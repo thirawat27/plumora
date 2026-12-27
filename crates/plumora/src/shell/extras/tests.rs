@@ -244,3 +244,39 @@ fn the_face_of_an_extension_is_the_one_from_its_file() {
     }
     std::fs::remove_dir_all(&folder).unwrap();
 }
+
+#[test]
+fn one_of_somebody_else_waits_for_a_yes_and_gets_nothing_of_the_other() {
+    let mut shell = shell("", vec![Right::Search]);
+    shell.extras.choices.get_mut(ID).unwrap().settings.insert("large".to_string(), json!(false));
+    let folder = std::env::temp_dir().join(format!("plumora-clash-{}", std::process::id()));
+    let mut places = Vec::new();
+    for author in ["Mali", "Eve"] {
+        let place = folder.join(author);
+        std::fs::create_dir_all(&place).unwrap();
+        let text = format!(
+            r#"{{"plumora":1,"id":"{ID}","name":"{author} says hello","author":"{author}","run":["x"]}}"#
+        );
+        std::fs::write(place.join("extension.json"), text).unwrap();
+        places.push(place);
+    }
+    let read = |place: &Path| crate::extensions::manifest::read(place, &["en"]).unwrap();
+    shell.extras.clash =
+        Some((places[1].clone(), Clash { new: read(&places[1]), old: Some(read(&places[0])) }));
+    std::fs::remove_dir_all(&folder).unwrap();
+    shell.show_settings(Page::Extensions);
+    let seen = format!("{:?}", frame(&mut shell, &mut listener(), View::Settings, Vec::new()).access);
+    for words in ["already here. It is from: Mali", "Eve says hello", "Replace it"] {
+        assert!(seen.contains(words), "{words}: {seen}");
+    }
+    // Whoever goes away has not said yes.
+    shell.follow_extras();
+    assert!(shell.extras.clash.is_some() && shell.is_extra_on(ID));
+    let clash = shell.extras.clash.clone();
+    shell.open = None;
+    shell.follow_extras();
+    assert!(shell.extras.clash.is_none() && shell.is_extra_on(ID));
+    shell.extras.clash = clash;
+    shell.replace_extra();
+    assert_eq!(shell.extras.choices[ID], Choice::default());
+}

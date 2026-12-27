@@ -24,6 +24,8 @@ pub struct Manifest {
     pub text: String,
     pub author: String,
     pub link: String,
+    /// Who has made it, as it says itself: the author, in the same language for everybody, and the link.
+    pub maker: (String, String),
     /// The name of a sign, or of a picture in its folder.
     pub icon: String,
     pub run: Vec<String>,
@@ -164,6 +166,7 @@ pub fn from_text(text: &str, languages: &[&str]) -> Result<Manifest, String> {
     ];
     needs.extend(simple.into_iter().filter(|(name, _)| wanted[name] == true).map(|(_, right)| right));
     let update = all["update"].as_u64().map_or(0, |seconds| seconds.min(86_400) as u32);
+    let link = all["link"].as_str().filter(|link| super::talk::is_address(link)).unwrap_or_default();
     let settings = list(&all["settings"]).take(SETTINGS).map(|one| setting(one, languages));
     Ok(Manifest {
         id: id.to_string(),
@@ -171,11 +174,8 @@ pub fn from_text(text: &str, languages: &[&str]) -> Result<Manifest, String> {
         name,
         text: say(&all["text"], TEXT),
         author: say(&all["author"], NAME),
-        link: all["link"]
-            .as_str()
-            .filter(|link| super::talk::is_address(link))
-            .unwrap_or_default()
-            .to_string(),
+        link: link.to_string(),
+        maker: (in_language(&all["author"], &["en"], NAME), link.to_string()),
         icon: clean_name(&all["icon"]),
         run,
         shows,

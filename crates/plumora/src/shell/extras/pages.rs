@@ -3,7 +3,7 @@
 
 use super::*;
 use crate::extensions::manifest::{Kind, Setting};
-use crate::shell::column::{Column, ROW, Sign};
+use crate::shell::column::{Column, ROW, Sign, told};
 use alovira::access::{AccessNode, Role};
 
 const NOTE: f32 = 60.0;
@@ -71,6 +71,7 @@ impl Shell {
         if self.extras.has_rooms == Some(false) {
             column.text(self, ui, self.say(Word::NoRoomHere), danger);
         }
+        self.ask_to_replace(ui, column);
         let all = self.extras.all.clone();
         if !all.is_empty() {
             column.card(ui, NOTE * all.len() as f32);
@@ -112,6 +113,33 @@ impl Shell {
         if self.deed_row(ui, row, "from folder", icons::FOLDER, self.say(Word::FromFolder)) {
             self.choose_extension(true);
         }
+    }
+
+    /// The one that waits for a yes, and who has made it and the one that is there: both only say so.
+    fn ask_to_replace(&mut self, ui: &mut Ui, column: &mut Column) {
+        let Some((_, clash)) = self.extras.clash.clone() else { return };
+        let color = ui.surface.text();
+        let question = format!("{}: {}", self.say(Word::AnotherIsHere), clash.from());
+        column.text(self, ui, &question, color);
+        let new = &clash.new;
+        let maker = if new.author.is_empty() { &new.link } else { &new.author };
+        let about = [maker, &new.version].into_iter().filter(|text| !text.is_empty());
+        let about = about.map(String::as_str).collect::<Vec<_>>().join("  ·  ");
+        column.card(ui, NOTE + ROW * 2.0);
+        let row = column.row(ui, NOTE);
+        self.row_text(ui, row, &Sign::Icon(icons::PACKAGE), (&new.name, &about), 0.0);
+        let own = ui.name("clash");
+        told(ui, own, Role::Label, row, &format!("{question}. {} {about}", new.name));
+        let row = column.row(ui, ROW);
+        let is_yes = self.deed_row(ui, row, "replace", icons::REFRESH, self.say(Word::ReplaceIt));
+        let row = column.row(ui, ROW);
+        if self.deed_row(ui, row, "keep", icons::SHIELD, self.say(Word::Keep)) {
+            self.extras.clash = None;
+        }
+        if is_yes {
+            self.replace_extra();
+        }
+        column.space(12.0);
     }
 
     /// Why it is off or does not work, if there is something to say.

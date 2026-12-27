@@ -66,13 +66,62 @@ fn safe(name: &str) -> Result<PathBuf, String> {
     if path.as_os_str().is_empty() || path.components().count() > DEPTH { Err(wrong()) } else { Ok(path) }
 }
 
-/// Installs what is at `source`, and tells what it is called. One that is there already is replaced.
-pub fn install(source: &Path, languages: &[&str]) -> Result<Manifest, String> {
-    let home = super::own_folder().ok_or("there is no home folder")?;
-    install_in(source, &home, languages)
+/// What has come of it.
+#[derive(Debug)]
+pub enum Outcome {
+    /// It is there. The second says whether it begins anew, because no older one of the same maker was there.
+    Installed(Box<Manifest>, bool),
+    /// Somebody else has made the one with this name that is there. Nothing was changed yet.
+    IsAnother(Box<Clash>),
 }
 
-fn install_in(source: &Path, home: &Path, languages: &[&str]) -> Result<Manifest, String> {
+/// Two with the same name for computers, and different makers. Both only say who they are: nothing proves it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Clash {
+    pub new: Manifest,
+    /// Whose the other one is, if its file can be read.
+    pub old: Option<Manifest>,
+}
+
+impl Clash {
+    /// Who has made the one that is there, for the person: what it says, or else its name.
+    pub fn from(&self) -> &str {
+        let Some(old) = &self.old else { return &self.new.id };
+        [&old.author, &old.link, &old.name].into_iter().find(|text| !text.is_empty()).unwrap_or(&old.id)
+    }
+
+    fn is_same(&self, other: &Self) -> bool {
+        let makers = |clash: &Self| (clash.new.maker.clone(), clash.old.clone().map(|old| old.maker));
+        self.new.id == other.new.id && makers(self) == makers(other)
+    }
+}
+
+/// Where extensions are: those of the person, those that come with the desktop, and what they all keep.
+struct Places {
+    own: PathBuf,
+    ours: PathBuf,
+    data: PathBuf,
+}
+
+/// Installs what is at `source`. A newer one of the same maker takes the place of the older one. One of somebody else
+/// does that only if the person has said yes to just that.
+pub fn install(source: &Path, languages: &[&str], agreed: Option<&Clash>) -> Result<Outcome, String> {
+    let none = "there is no home folder";
+    let places = Places {
+        own: super::own_folder().ok_or(none)?,
+        ours: super::OURS.into(),
+        data: super::all_data().ok_or(none)?,
+    };
+    install_at(source, &places, languages, agreed)
+}
+
+fn install_at(
+    source: &Path,
+    places: &Places,
+    languages: &[&str],
+    agreed: Option<&Clash>,
+) -> Result<Outcome, String> {
+    let home = &places.own;
     let named = |error: std::io::Error| format!("{}: {error}", source.display());
     let mut files = Files::default();
     if source.metadata().map_err(named)?.is_dir() {
@@ -99,11 +148,28 @@ fn install_in(source: &Path, home: &Path, languages: &[&str]) -> Result<Manifest
     let text = text.ok_or_else(|| format!("there is no {} in it", manifest::FILE))?;
     let manifest = manifest::from_text(&String::from_utf8_lossy(&text.bytes), languages)?;
 
-    std::fs::create_dir_all(home).map_err(|error| format!("{}: {error}", home.display()))?;
     let place = home.join(&manifest.id);
+    let ours = places.ours.join(&manifest.id);
+    let is_there = |place: &Path| place.symlink_metadata().is_ok();
+    // One of ours cannot be made newer by anybody, whoever that one says to be.
+    let is_ours = !is_there(&place) && is_there(&ours);
+    let old = manifest::read(if is_ours { &ours } else { &place }, languages).ok();
+    let is_same = !is_ours && old.as_ref().is_some_and(|old| old.maker == manifest.maker);
+    // Without a file that can be read nobody knows whose it was.
+    let old_mark = old.as_ref().map(|old| mark(&old.maker)).filter(|_| !is_ours);
+    let old_mark = old_mark.unwrap_or_else(|| if is_ours { OUR_MARK } else { "" }.to_string());
+    if !is_same && (is_ours || is_there(&place)) {
+        let clash = Clash { new: manifest.clone(), old };
+        if !agreed.is_some_and(|agreed| agreed.is_same(&clash)) {
+            return Ok(Outcome::IsAnother(Box::new(clash)));
+        }
+    }
+    std::fs::create_dir_all(home).map_err(|error| format!("{}: {error}", home.display()))?;
     // No extension is called like this, so nobody takes a half for a whole one.
     let (new, old) = (home.join(format!(".new-{}", manifest.id)), home.join(format!(".old-{}", manifest.id)));
-    let write = || -> std::io::Result<()> {
+    let new_mark = mark(&manifest.maker);
+    let mut has_changed = false;
+    let mut write = || -> std::io::Result<()> {
         clear(&new)?;
         clear(&old)?;
         std::fs::create_dir(&new)?;
@@ -113,6 +179,10 @@ fn install_in(source: &Path, home: &Path, languages: &[&str]) -> Result<Manifest
             let mode = if file.is_program { 0o755 } else { 0o644 };
             let mut options = std::fs::File::options();
             options.write(true).create_new(true).mode(mode).open(&path)?.write_all(&file.bytes)?;
+        }
+        if !is_same {
+            change_data(&places.data, &manifest.id, &old_mark, &new_mark)?;
+            has_changed = true;
         }
         if place.symlink_metadata().is_ok() {
             std::fs::rename(&place, &old)?;
@@ -126,10 +196,40 @@ fn install_in(source: &Path, home: &Path, languages: &[&str]) -> Result<Manifest
         if place.symlink_metadata().is_err() {
             _ = std::fs::rename(&old, &place);
         }
+        if has_changed {
+            _ = change_data(&places.data, &manifest.id, &new_mark, &old_mark);
+        }
         _ = clear(&new);
     }
     written.map_err(|error| format!("{}: {error}", place.display()))?;
-    Ok(manifest)
+    Ok(Outcome::Installed(Box::new(manifest), !is_same))
+}
+
+/// Between the name of an extension and a mark for its maker. No name of an extension has this sign.
+const MAKER: char = '~';
+/// The mark of those that come with the desktop: nobody else gets it by saying so.
+const OUR_MARK: &str = "ours";
+
+/// Puts aside what one has kept, and gives the next one what is left here of the same maker. So nobody reads what
+/// another one has written, and nothing is lost.
+fn change_data(data: &Path, id: &str, from: &str, to: &str) -> std::io::Result<()> {
+    let aside = |mark: &str| data.join(format!("{id}{MAKER}{mark}"));
+    let (now, from, to) = (data.join(id), aside(from), aside(to));
+    if now.symlink_metadata().is_ok() {
+        clear(&from)?;
+        std::fs::rename(&now, from)?;
+    }
+    if to.symlink_metadata().is_ok() { std::fs::rename(to, now) } else { Ok(()) }
+}
+
+/// Another one for each maker.
+fn mark(maker: &(String, String)) -> String {
+    let text = format!("{}\n{}", maker.0, maker.1);
+    // FNV-1a, twice from other starts: it stays the same in every version of the desktop.
+    let sum = |start: u64| {
+        text.bytes().fold(start, |sum, byte| (sum ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3))
+    };
+    format!("{:016x}{:016x}", sum(0xcbf2_9ce4_8422_2325), sum(0x6c62_272e_07bb_0142))
 }
 
 /// Takes one of the person away, with all that it has kept.
@@ -137,10 +237,23 @@ pub fn remove(id: &str) -> Result<(), String> {
     if !manifest::is_id(id) {
         return Err(format!("{id:?} is no extension"));
     }
-    for folder in
-        [super::own_folder().map(|home| home.join(id)), super::data_folder(id)].into_iter().flatten()
-    {
-        clear(&folder).map_err(|error| format!("{}: {error}", folder.display()))?;
+    let named = |folder: &Path, error: std::io::Error| format!("{}: {error}", folder.display());
+    if let Some(place) = super::own_folder().map(|home| home.join(id)) {
+        clear(&place).map_err(|error| named(&place, error))?;
+    }
+    super::all_data().map_or(Ok(()), |data| remove_data(&data, id).map_err(|error| named(&data, error)))
+}
+
+/// What it has kept, and what others with its name have left. One of ours that was behind it gets its own back.
+fn remove_data(data: &Path, id: &str) -> std::io::Result<()> {
+    clear(&data.join(id))?;
+    let start = format!("{id}{MAKER}");
+    for entry in data.read_dir().into_iter().flatten().flatten() {
+        match entry.file_name().to_string_lossy().strip_prefix(&start) {
+            Some(OUR_MARK) => std::fs::rename(entry.path(), data.join(id))?,
+            Some(_) => clear(&entry.path())?,
+            None => {}
+        }
     }
     Ok(())
 }
@@ -460,6 +573,81 @@ mod tests {
         std::fs::write(folder.join("file"), bytes).unwrap();
         let home = folder.join("home");
         (install_in(&folder.join("file"), &home, &["en"]), home)
+    }
+
+    fn places(home: &Path) -> Places {
+        let beside = |name: &str| home.with_file_name(name);
+        Places { own: home.to_path_buf(), ours: beside("ours"), data: beside("data") }
+    }
+
+    fn install_in(source: &Path, home: &Path, languages: &[&str]) -> Result<Manifest, String> {
+        match install_at(source, &places(home), languages, None)? {
+            Outcome::Installed(manifest, _) => Ok(*manifest),
+            Outcome::IsAnother(clash) => panic!("{clash:?}"),
+        }
+    }
+
+    #[test]
+    fn one_of_another_maker_asks_and_begins_anew() {
+        let folder = std::env::temp_dir().join(format!("plumora-makers-{}", std::process::id()));
+        let (home, id) = (folder.join("home"), "org.example.hello");
+        let places = places(&home);
+        std::fs::create_dir_all(places.data.join(id)).unwrap();
+        // One archive for each maker: its author and its link.
+        let source = |author: &str, link: &str| {
+            let source = folder.join(format!("{author}{}", link.len()));
+            std::fs::create_dir_all(&source).unwrap();
+            let more = format!("{{\"author\":\"{author}\",\"link\":\"{link}\",");
+            std::fs::write(source.join("extension.json"), HELLO.replacen('{', &more, 1)).unwrap();
+            source
+        };
+        let install = |source: &Path, agreed: Option<&Clash>| install_at(source, &places, &["en"], agreed);
+        let ask = |source: &Path, agreed: Option<&Clash>| match install(source, agreed).unwrap() {
+            Outcome::IsAnother(clash) => *clash,
+            other => panic!("{other:?}"),
+        };
+        let is_new = |outcome: Result<Outcome, String>| matches!(outcome, Ok(Outcome::Installed(_, true)));
+        let note = places.data.join(id).join("note");
+        let author = || manifest::read(&home.join(id), &["en"]).unwrap().author;
+
+        // The first one does not get what lies there from nobody knows whom.
+        std::fs::write(&note, "unknown").unwrap();
+        let mali = source("Mali", "https://mali.example");
+        assert!(is_new(install(&mali, None)) && !note.exists());
+        std::fs::create_dir_all(places.data.join(id)).unwrap();
+        std::fs::write(&note, "of Mali").unwrap();
+        // A newer one of the same maker keeps all.
+        assert!(matches!(install(&mali, None), Ok(Outcome::Installed(_, false))) && note.exists());
+        // Another author or another link has to ask, and until then nothing has changed.
+        let (eve, away) =
+            (source("Eve", "https://mali.example"), source("Mali", "https://eve.example/of/mali"));
+        let clash = ask(&eve, None);
+        assert_eq!((clash.from(), &clash.new.author[..], &author()[..]), ("Mali", "Eve", "Mali"));
+        assert!(note.exists());
+        // A yes is one for these two alone: the file can have changed since then.
+        assert_eq!(ask(&away, Some(&clash)).new.link, "https://eve.example/of/mali");
+        assert!(is_new(install(&eve, Some(&clash))));
+        assert!(author() == "Eve" && !note.exists());
+        // Whoever comes back finds what was left.
+        let clash = ask(&mali, None);
+        assert!(is_new(install(&mali, Some(&clash))));
+        assert_eq!(std::fs::read(&note).unwrap(), b"of Mali");
+        remove_data(&places.data, id).unwrap();
+        assert_eq!(places.data.read_dir().unwrap().count(), 0);
+
+        // One of ours: nobody else is its maker, whatever that one says.
+        std::fs::remove_dir_all(home.join(id)).unwrap();
+        std::fs::create_dir_all(&places.ours).unwrap();
+        std::fs::rename(&mali, places.ours.join(id)).unwrap();
+        std::fs::create_dir_all(places.data.join(id)).unwrap();
+        std::fs::write(&note, "ours").unwrap();
+        let mali = source("Mali", "https://mali.example");
+        let clash = ask(&mali, None);
+        assert!(is_new(install(&mali, Some(&clash))) && !note.exists());
+        assert!(matches!(install(&mali, None), Ok(Outcome::Installed(_, false))));
+        remove_data(&places.data, id).unwrap();
+        assert_eq!(std::fs::read(&note).unwrap(), b"ours");
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     fn is_empty(home: &Path) -> bool {

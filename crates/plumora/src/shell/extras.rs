@@ -5,6 +5,7 @@ mod pages;
 mod show;
 
 use super::*;
+use crate::extensions::install::{Clash, Outcome};
 use crate::extensions::manifest::{Action, Manifest, Right};
 use crate::extensions::run::{self, DISK, End, Heard, Order, Running};
 pub(super) use crate::extensions::talk::Found;
@@ -91,6 +92,8 @@ pub struct Extras {
     pub(super) has_rooms: Option<bool>,
     /// The paths of the folders that extensions ask for.
     folders: RefCell<HashMap<String, String>>,
+    /// One that waits for a yes, as it would take the place of one of somebody else.
+    pub(super) clash: Option<(PathBuf, Clash)>,
     /// What went wrong with the last thing that the person wanted.
     pub(super) trouble: Option<String>,
     /// How the names of the network were asked for when each one started.
@@ -273,11 +276,31 @@ impl Shell {
 
     /// Installs one, and shows its page: there the person sees what it wants before it is turned on.
     pub fn install_extra(&mut self, source: PathBuf) {
+        self.install_after(source, None);
+    }
+
+    /// The person has seen that somebody else has made the new one. The old one ends before anything changes.
+    pub(super) fn replace_extra(&mut self) {
+        let Some((source, clash)) = self.extras.clash.take() else { return };
+        self.distrust(&clash.new.id);
+        self.install_after(source, Some(clash));
+    }
+
+    fn install_after(&mut self, source: PathBuf, agreed: Option<Clash>) {
+        self.extras.clash = None;
         let language = self.language.clone();
-        let install = move || extensions::install::install(&source, &language.keys());
-        self.worker.ask("install extension", install, |shell, result| match result {
-            Ok(manifest) => {
-                if extensions::is_name_of_ours(&manifest.id) {
+        let install = move || {
+            let result = extensions::install::install(&source, &language.keys(), agreed.as_ref());
+            (source, result)
+        };
+        self.worker.ask("install extension", install, |shell, (source, result)| match result {
+            Ok(Outcome::IsAnother(clash)) => {
+                shell.extras.trouble = None;
+                shell.show_extensions();
+                shell.extras.clash = Some((source, *clash));
+            }
+            Ok(Outcome::Installed(manifest, is_new)) => {
+                if is_new {
                     shell.distrust(&manifest.id);
                 }
                 shell.extras.trouble = None;
@@ -292,10 +315,10 @@ impl Shell {
         });
     }
 
-    /// It takes the place of one of ours, but not what the person has allowed that one.
+    /// One of another maker takes this name, but gets nothing that the person has allowed or told the one before.
     fn distrust(&mut self, id: &str) {
         if let Some(choice) = self.extras.choices.get_mut(id) {
-            (choice.on, choice.allowed) = (false, Vec::new());
+            *choice = Choice::default();
             self.keep_extras();
             self.stop_extra(id);
             self.end_helpers(id);
@@ -625,6 +648,7 @@ impl Shell {
         let now = Instant::now();
         let is_seen = self.open == Some(View::Settings) && self.settings.is_at(Page::Extensions);
         if !is_seen {
+            self.extras.clash = None;
             self.keep_typed();
         }
         self.see_costs(is_seen);

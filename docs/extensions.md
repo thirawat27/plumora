@@ -238,8 +238,15 @@ network, a kernel before 6.12 and X11 programs, there is no safe room for those 
 
 Pack the folder as `.zip`, `.tar` or `.tar.gz`. People open it on the page **Extensions**. Links, devices and
 files that would land outside of the folder are refused, and so is more than 64 MB or 2000 files. A newer one
-replaces the older one and keeps its data and its settings. One that is called like one of those that come with
-Plumora takes its place, and has to ask for everything anew.
+replaces the older one and keeps its data and its settings.
+
+It is a newer one if its `id`, its `author` (the English one) and its `link` are the same. If the author or the link
+differs, the person is asked before it takes the place of the other. It then starts turned off, without rights and
+settings, and with an empty `/data`. What the other one has kept is put aside, and comes back only with one of the same
+author and link, or goes when the extension is removed. The same happens with an `id` of those that come with Plumora.
+
+**The author and the link are only what the file claims. There is no signature, and nobody checks them:** whoever wants
+to deceive can write the name of somebody else. So take extensions, and newer ones too, only from where you trust.
 
 Try it as people will: `plumora extension list` shows which are on, and what is wrong with a file. The
 page of an extension says why it was ended. Do not forget dark and light,

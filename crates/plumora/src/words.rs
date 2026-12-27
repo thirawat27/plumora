@@ -420,6 +420,8 @@ pub enum Word {
     TurnOff,
     LeadsAway,
     DamagedName,
+    AnotherIsHere,
+    ReplaceIt,
 }
 
 impl Word {
@@ -826,6 +828,8 @@ impl Word {
             Self::TurnOff => ["Turn off", "ปิดใช้", "إيقاف التشغيل", "Ausschalten", "Desactivar", "Désactiver", "Matikan", "Disattiva", "オフにする", "끄기", "Desativar", "Отключить", "Tắt", "关闭"],
             Self::LeadsAway => ["This link leads out of your visible folders", "ลิงก์นี้พาไปนอกโฟลเดอร์ที่คุณมองเห็น", "يقود هذا الرابط إلى خارج مجلداتك الظاهرة", "Diese Verknüpfung führt aus Ihren sichtbaren Ordnern hinaus", "Este enlace lleva fuera de sus carpetas visibles", "Ce lien mène hors de vos dossiers visibles", "Tautan ini mengarah ke luar folder Anda yang terlihat", "Questo collegamento porta fuori dalle cartelle visibili", "このリンクは、見えているフォルダーの外を指しています", "이 링크는 보이는 폴더 밖으로 연결됩니다", "Este link leva para fora das suas pastas visíveis", "Эта ссылка ведёт за пределы ваших видимых папок", "Liên kết này dẫn ra ngoài các thư mục bạn nhìn thấy", "此链接指向您可见文件夹之外的位置"],
             Self::DamagedName => ["Rename this file first. Its name is damaged", "เปลี่ยนชื่อไฟล์นี้ก่อน เพราะชื่อเสียหาย", "أعد تسمية هذا الملف أولا، فاسمه تالف", "Benennen Sie diese Datei zuerst um. Ihr Name ist beschädigt", "Cambie primero el nombre de este archivo; está dañado", "Renommez d’abord ce fichier : son nom est endommagé", "Ganti dahulu nama berkas ini karena namanya rusak", "Rinominare prima questo file: il nome è danneggiato", "先にこのファイルの名前を変更してください。名前が壊れています", "먼저 이 파일의 이름을 바꾸세요. 이름이 손상되었습니다", "Renomeie primeiro este arquivo. O nome está danificado", "Сначала переименуйте этот файл: его имя повреждено", "Hãy đổi tên tệp này trước vì tên bị hỏng", "请先重命名此文件，它的名称已损坏"],
+            Self::AnotherIsHere => ["Another extension with this name is already here. It is from", "มีส่วนขยายอื่นที่ใช้ชื่อนี้อยู่แล้ว เป็นของ", "توجد هنا بالفعل إضافة أخرى بهذا الاسم. وهي من", "Eine andere Erweiterung mit diesem Namen ist schon da. Sie ist von", "Ya hay otra extensión con este nombre. Es de", "Une autre extension porte déjà ce nom. Elle vient de", "Sudah ada ekstensi lain dengan nama ini. Pembuatnya", "C’è già un’altra estensione con questo nome. È di", "同じ名前の別の拡張機能がすでにあります。作者", "이 이름을 쓰는 다른 확장 기능이 이미 있습니다. 만든 사람", "Já existe outra extensão com este nome. Ela é de", "Другое расширение с таким именем уже есть. Его автор", "Đã có một tiện ích khác mang tên này. Tác giả", "已有另一个同名扩展，来自"],
+            Self::ReplaceIt => ["Replace it", "แทนที่", "استبدالها", "Ersetzen", "Reemplazarla", "La remplacer", "Ganti", "Sostituiscila", "置き換える", "바꾸기", "Substituir", "Заменить", "Thay thế", "替换"],
         }
     }
 }
