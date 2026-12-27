@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-look="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumora: a calm desktop for Linux</title>
+<meta name="description" content="A desktop for Linux whose windows arrange themselves, whose screens each have workspaces of their own, and whose start menu also finds files and does sums. Try it on the page.">
+<meta property="og:title" content="Plumora">
+<meta property="og:description" content="A calm desktop for Linux. เดสก์ท็อป Linux ที่หน้าต่างจัดที่ให้กันเอง">
+<meta property="og:image" content="https://thirawat27.github.io/plumora/pictures/desktop-light.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before anything is drawn: what was chosen at the last visit, or else English and the look of the computer.
+  (function (root) {
+    var kept = function (name) { try { return localStorage.getItem("plumora-" + name); } catch (error) { return null; } };
+    root.lang = kept("language") || "en";
+    root.dataset.look = kept("look") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.classList.add("alive");
+  })(document.documentElement);
+</script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="hills" viewBox="0 0 1366 768" preserveAspectRatio="none">
+    <path class="h1" d="M0 640C420 640 900 520 1366 130V768H0z"/><path class="h2" d="M0 740C500 730 980 600 1366 280V768H0z"/>
+    <path class="h3" d="M260 768C700 750 1080 640 1366 430V768z"/><path class="h4" d="M640 768C930 750 1180 680 1366 570V768z"/>
+  </symbol>
+</svg>
+
+<header class="desk" id="top">
+  <svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+  <div class="room">
+
+    <section class="window" id="w-plumora" data-free="4 6 56 66">
+      <div class="title"><img src="logo.svg" alt="">Plumora</div>
+      <div class="inside hello">
+        <h1><span lang="en">Windows that make room for each other.</span><span lang="th">หน้าต่าง<br>จัดที่ให้<wbr>กันเอง</span></h1>
+        <p lang="en">Plumora is a calm desktop for Linux. This page begins as one: arrange its windows, choose a colour, change the hour.</p>
+        <p lang="th">Plumora คือเดสก์ท็อป Linux ที่ใช้แล้วสบายตา หน้านี้เริ่มต้นด้วยเดสก์ท็อปจำลอง ลองจัดหน้าต่าง เลือกสี หรือเปลี่ยนเวลาได้เลย</p>
+        <div class="do">
+          <a class="button main" href="#get"><span lang="en">Install Plumora</span><span lang="th">ติดตั้ง Plumora</span></a>
+          <a class="button" href="https://github.com/thirawat27/plumora"><span lang="en">Code on GitHub</span><span lang="th">ดูโค้ดบน GitHub</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="w-arrange" data-free="50 3 44 40">
+      <div class="title"><img src="icons/windows-arranged.svg" alt=""><span lang="en">Multitasking</span><span lang="th">การทำงานหลายอย่าง</span></div>
+      <div class="inside">
+        <fieldset class="ways">
+          <legend><span lang="en">Arrange windows</span><span lang="th">จัดหน้าต่าง</span> <kbd>Super</kbd> <kbd>T</kbd></legend>
+          <label><input type="radio" name="way" value="none"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="3" y="3" width="20" height="13"/><rect x="12" y="8" width="22" height="15"/></svg><span lang="en">Freely</span><span lang="th">อิสระ</span></label>
+          <label><input type="radio" name="way" value="halves" checked><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="2" y="2" width="17" height="22"/><rect x="21" y="2" width="17" height="10"/><rect x="21" y="14" width="7.5" height="10"/><rect x="30.5" y="14" width="7.5" height="10"/></svg><span lang="en">In halves</span><span lang="th">แบ่งครึ่ง</span></label>
+          <label><input type="radio" name="way" value="main"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="2" y="2" width="17" height="22"/><rect x="21" y="2" width="17" height="6"/><rect x="21" y="10" width="17" height="6"/><rect x="21" y="18" width="17" height="6"/></svg><span lang="en">One large</span><span lang="th">หน้าต่างหลัก</span></label>
+          <label><input type="radio" name="way" value="row"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="2" y="2" width="17" height="22"/><rect x="21" y="2" width="17" height="22"/></svg><span lang="en">In a row</span><span lang="th">เรียงแถว</span></label>
+          <label><input type="radio" name="way" value="one"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="2" y="2" width="36" height="22"/></svg><span lang="en">One at a time</span><span lang="th">ทีละบาน</span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="window" id="w-look" data-free="56 34 36 44">
+      <div class="title"><img src="icons/palette.svg" alt=""><span lang="en">Personalize</span><span lang="th">ปรับแต่ง</span></div>
+      <div class="inside looks">
+        <div class="pick" id="accents" role="group" aria-label="Accent color / สีเน้น"></div>
+        <button class="switch" id="look" type="button" aria-pressed="false"><span lang="en">Dark mode</span><span lang="th">โหมดมืด</span><i></i></button>
+        <label class="hour"><span lang="en">The sky follows the hour</span><span lang="th">ท้องฟ้าเปลี่ยนตามเวลา</span><output id="hour-now"></output>
+          <input id="hour" type="range" min="0" max="1425" step="15"></label>
+      </div>
+    </section>
+
+    <section class="window" id="w-text" data-free="34 52 34 40">
+      <div class="title"><img src="icons/editor.svg" alt=""><span lang="en">Text Editor</span><span lang="th">แก้ไขข้อความ</span></div>
+      <div class="inside wrong">
+        <label for="wrong"><span lang="en">Typed in the wrong layout?</span><span lang="th">ลืมเปลี่ยนภาษาอีกแล้ว?</span></label>
+        <input id="wrong" value="l;ylfu" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="button" id="repair" type="button"><span lang="en">Repair it</span><span lang="th">แก้ให้ถูก</span> <kbd>Super</kbd> <kbd>⌫</kbd></button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bar" aria-label="Windows / หน้าต่าง">
+    <button type="button" data-window="w-plumora"><img src="logo.svg" alt=""><span>Plumora</span></button>
+    <button type="button" data-window="w-arrange"><img src="icons/windows-arranged.svg" alt=""><span lang="en">Multitasking</span><span lang="th">การทำงานหลายอย่าง</span></button>
+    <button type="button" data-window="w-look"><img src="icons/palette.svg" alt=""><span lang="en">Personalize</span><span lang="th">ปรับแต่ง</span></button>
+    <button type="button" data-window="w-text"><img src="icons/editor.svg" alt=""><span lang="en">Text Editor</span><span lang="th">แก้ไขข้อความ</span></button>
+    <button class="rest" id="language" type="button" aria-label="ไทย / English"><b lang="en">ไทย</b><b lang="th">EN</b></button>
+    <time><b></b><span></span></time>
+  </nav>
+</header>
+
+<main>
+<section class="part wide" id="screens">
+  <h2><span lang="en">Every screen is a desktop of its own</span><span lang="th">ทุกจอเป็นเดสก์ท็อปของตัวเอง</span></h2>
+  <p class="lede" lang="en">Change the workspace on one screen, and the other stays where it is. Try the numbers.</p>
+  <p class="lede" lang="th">เปลี่ยนพื้นที่ทำงานบนจอหนึ่ง อีกจอยังอยู่ที่เดิม ลองกดตัวเลขดู</p>
+  <div class="screens">
+    <figure class="screen" data-space="1">
+      <div class="glass"><svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+        <div class="space" data-of="1"><i style="--b:2 2 49 76"><img src="icons/mail.svg" alt=""></i><i style="--b:51 2 98 76"><img src="icons/calendar.svg" alt=""></i></div>
+        <div class="space" data-of="2"><i style="--b:2 2 98 76"><img src="icons/browser.svg" alt=""></i></div>
+        <div class="space" data-of="3"><i style="--b:2 2 49 76"><img src="icons/editor.svg" alt=""></i><i style="--b:51 2 98 38"><img src="icons/terminal.svg" alt=""></i><i style="--b:51 41 98 76"><img src="icons/files.svg" alt=""></i></div>
+        <div class="little"></div></div>
+      <figcaption><span lang="en">Your screen</span><span lang="th">จอของคุณ</span><span class="numbers" role="group" aria-label="Workspace / พื้นที่ทำงาน"></span></figcaption>
+    </figure>
+    <figure class="screen" id="other" data-space="2">
+      <div class="glass"><svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+        <div class="space" data-of="1"><i style="--b:2 2 98 76"><img src="icons/media.svg" alt=""></i></div>
+        <div class="space" data-of="2"><i style="--b:2 2 98 76"><img src="icons/pictures.svg" alt=""></i></div>
+        <div class="space" data-of="3"><i style="--b:2 2 49 76"><img src="icons/book.svg" alt=""></i><i style="--b:51 2 98 76"><img src="icons/note.svg" alt=""></i></div>
+        <div class="little"></div></div>
+      <figcaption><span lang="en">The projector</span><span lang="th">โปรเจกเตอร์</span><span class="numbers" role="group" aria-label="Workspace / พื้นที่ทำงาน"></span>
+        <button class="switch" id="stage" type="button" aria-pressed="false"><span lang="en">Stage</span><span lang="th">เวที</span><i></i></button></figcaption>
+    </figure>
+  </div>
+  <p class="aside" lang="en">A <b>stage</b> is the screen that others look at. The bar leaves it, and messages and menus open on yours. Hold its picture, and prepare the next window without anyone seeing it.</p>
+  <p class="aside" lang="th"><b>เวที</b>คือจอที่คนอื่นดูอยู่ แถบด้านล่างจะหายไป ข้อความและเมนูจะเปิดบนจอของคุณแทน และตรึงภาพไว้ได้ เพื่อเตรียมหน้าต่างถัดไปโดยไม่มีใครเห็น</p>
+</section>
+
+<section class="part wide two" id="menu">
+  <div>
+    <h2><span lang="en">One field for almost everything</span><span lang="th">ช่องเดียวที่ทำได้เกือบทุกอย่าง</span></h2>
+    <p class="lede" lang="en">Press <kbd>Super</kbd> and type.</p><p class="lede" lang="th">กด <kbd>Super</kbd> แล้วพิมพ์</p>
+    <dl class="typed">
+      <dt>fire</dt><dd><span lang="en">Programs, and windows that are open</span><span lang="th">โปรแกรมและหน้าต่างที่เปิดอยู่</span></dd>
+      <dt>report</dt><dd><span lang="en">Files in your home folder</span><span lang="th">ไฟล์ในโฟลเดอร์ของคุณ</span></dd>
+      <dt>12*350</dt><dd><span lang="en">The result. Enter copies it</span><span lang="th">ผลลัพธ์ กด Enter เพื่อคัดลอก</span></dd>
+      <dt>5 km in mi</dt><dd><span lang="en">Units, and Thai land measures such as ไร่</span><span lang="th">แปลงหน่วย รวมถึงไร่</span></dd>
+      <dt>25m</dt><dd><span lang="en">A timer, or time to focus without messages</span><span lang="th">จับเวลา หรือช่วงโฟกัสที่ไม่มีข้อความรบกวน</span></dd>
+      <dt>wallpaper</dt><dd><span lang="en">The page of the settings that has it</span><span lang="th">หน้าตั้งค่าที่เกี่ยวข้อง</span></dd>
+    </dl>
+  </div>
+  <img class="shot" src="pictures/search.png" width="1366" height="768" loading="lazy" alt="The start menu with the result of 12*350">
+</section>
+
+<section class="part wide" id="see">
+  <h2><span lang="en">The real desktop</span><span lang="th">ภาพจากเดสก์ท็อปจริง</span></h2>
+  <p class="lede" lang="en">Taken while it runs in a virtual machine. Select one to see it in full size.</p><p class="lede" lang="th">ถ่ายขณะใช้งานในเครื่องเสมือน กดที่ภาพเพื่อดูขนาดเต็ม</p>
+  <a class="tour" href="pictures/tour.webp"><picture><source srcset="pictures/tiled.png" media="(prefers-reduced-motion: reduce)"><img class="shot" src="pictures/tour.webp" width="1200" height="674" loading="lazy" alt="Half a minute with Plumora: the start menu, arranged windows, the overview, the panel and dark mode"></picture></a>
+  <ul class="pictures">
+    <li><a href="pictures/panel.png"><img src="pictures/panel.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">The panel, with the Thai calendar</span><span lang="th">แผงควบคุมกับปฏิทินไทย</span></a></li>
+    <li><a href="pictures/overview.png"><img src="pictures/overview.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">All windows at once</span><span lang="th">ดูทุกหน้าต่างพร้อมกัน</span></a></li>
+    <li><a href="pictures/settings-dark.png"><img src="pictures/settings-dark.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">Settings in one place</span><span lang="th">การตั้งค่าอยู่ที่เดียว</span></a></li>
+    <li><a href="pictures/clipboard.png"><img src="pictures/clipboard.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">What you copied before</span><span lang="th">สิ่งที่เคยคัดลอกไว้</span></a></li>
+    <li><a href="pictures/send.png"><img src="pictures/send.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">A file to the phone, by QR code</span><span lang="th">ส่งไฟล์เข้ามือถือด้วย QR</span></a></li>
+    <li><a href="pictures/lock.png"><img src="pictures/lock.png" width="1366" height="768" loading="lazy" alt=""><span lang="en">The lock screen</span><span lang="th">หน้าจอล็อก</span></a></li>
+  </ul>
+</section>
+
+<section class="part wide two turned" id="languages">
+  <div>
+    <h2><span lang="en">It speaks 26 languages</span><span lang="th">พูดได้ 26 ภาษา</span></h2>
+    <p class="names" lang="mul"><bdi>English</bdi> <bdi>ไทย</bdi> <bdi>العربية</bdi> <bdi>Deutsch</bdi> <bdi>Español</bdi> <bdi>Français</bdi> <bdi>Bahasa Indonesia</bdi> <bdi>Italiano</bdi> <bdi>日本語</bdi> <bdi>한국어</bdi> <bdi>Português</bdi> <bdi>Русский</bdi> <bdi>Tiếng Việt</bdi> <bdi>简体中文</bdi> <bdi class="new">繁體中文</bdi> <bdi class="new">فارسی</bdi> <bdi class="new">עברית</bdi> <bdi class="new">हिन्दी</bdi> <bdi class="new">ខ្មែរ</bdi> <bdi class="new">ລາວ</bdi> <bdi class="new">Bahasa Melayu</bdi> <bdi class="new">မြန်မာ</bdi> <bdi class="new">Nederlands</bdi> <bdi class="new">Polski</bdi> <bdi class="new">Türkçe</bdi> <bdi class="new">Українська</bdi></p>
+    <p class="aside" lang="en">The 12 fainter ones were translated by a machine and wait for native speakers. <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md#languages">Better a word in yours</a>.</p>
+    <p class="aside" lang="th">12 ภาษาที่สีจางแปลด้วยเครื่อง และยังรอเจ้าของภาษามาตรวจ <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md#languages">ช่วยแก้คำในภาษาของคุณ</a></p>
+  </div>
+  <img class="shot" src="pictures/arabic.png" width="1366" height="768" loading="lazy" alt="Plumora in Arabic, mirrored from right to left">
+</section>
+
+<section class="part wide" id="get">
+  <h2><span lang="en">Put it beside the desktop you have</span><span lang="th">ติดตั้งคู่กับเดสก์ท็อปเดิม</span></h2>
+  <p class="lede" lang="en">Install one package, log out, and choose “Plumora” at the login screen. Your other desktops stay as they are, and removing the package leaves nothing behind.</p>
+  <p class="lede" lang="th">ติดตั้งแพ็กเกจเดียว ออกจากระบบ แล้วเลือก "Plumora" ที่หน้าเข้าสู่ระบบ เดสก์ท็อปเดิมไม่เปลี่ยน และเมื่อถอนออกจะไม่เหลืออะไรทิ้งไว้</p>
+  <ul class="systems">
+    <li class="now"><h3>Debian 13</h3><p><span lang="en">Ready: version 0.1, with updates through apt</span><span lang="th">ใช้ได้แล้ว: รุ่น 0.1 อัปเดตผ่าน apt</span></p>
+      <a class="button main" href="https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13"><span lang="en">Read the steps</span><span lang="th">อ่านขั้นตอน</span></a></li>
+    <li><h3>Ubuntu 26.04<br>Arch<br>Fedora 44<br>openSUSE Tumbleweed</h3><p><span lang="en">From version 0.2 on. Until it is released, you can build the package yourself</span><span lang="th">เริ่มที่รุ่น 0.2 ระหว่างที่ยังไม่ปล่อยรุ่น สร้าง<span class="word">แพ็กเกจ</span>เองได้</span></p>
+      <a class="button" href="https://github.com/thirawat27/plumora/blob/main/docs/installing.md"><span lang="en">See what each one needs</span><span lang="th">ดูวิธีของแต่ละตัว</span></a></li>
+    <li><h3>Undora OS</h3><p><span lang="en">The whole system, with Plumora as its desktop and a way back from every change</span><span lang="th">ทั้งระบบที่ใช้ Plumora เป็นเดสก์ท็อป และย้อนกลับได้ทุกการเปลี่ยนแปลง</span></p>
+      <a class="button" href="https://thirawat27.github.io/undora-os/"><span lang="en">Meet Undora OS</span><span lang="th">รู้จัก Undora OS</span></a></li>
+  </ul>
+  <p class="aside" lang="en">Plumora is young: so far it was tested in virtual machines only, never on a real computer.</p>
+  <p class="aside" lang="th">Plumora ยังใหม่ ตอนนี้ทดสอบในเครื่องเสมือนเท่านั้น ยังไม่เคยลองบนเครื่องจริง</p>
+</section>
+</main>
+
+<footer class="wide">
+  <nav aria-label="Documents / เอกสาร">
+    <a href="https://github.com/thirawat27/plumora">GitHub</a>
+    <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md"><span lang="en">Everything it can do, and all keys</span><span lang="th">ความสามารถและปุ่มลัดทั้งหมด</span></a>
+    <a href="https://github.com/thirawat27/plumora/issues"><span lang="en">Report a problem</span><span lang="th">แจ้งปัญหา</span></a>
+  </nav>
+  <p lang="en">Made by <a href="https://github.com/thirawat27">Thirawat27</a> with Rust. Free software under the GPL.</p><p lang="th">สร้างโดย <a href="https://github.com/thirawat27">Thirawat27</a> ด้วย Rust เป็นซอฟต์แวร์เสรีภายใต้สัญญา GPL</p>
+</footer>
+</body>
+</html>
