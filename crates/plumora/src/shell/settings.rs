@@ -10,6 +10,7 @@ mod others;
 mod pages;
 mod rows;
 mod screens;
+mod senders;
 
 use acts::idle_place;
 use facts::{has_sounds, startup, text_size};
@@ -17,12 +18,14 @@ use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
-use others::{about_of, abouts, message_corner, slider_of};
+use others::{about_of, abouts, slider_of};
+pub(super) use others::{message_corner, message_time};
 use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
 
 use super::*;
+use crate::notices::{Rule, Sender};
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, fonts, read_color, to_hex, write_color};
@@ -178,6 +181,16 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    OldMessages,
+    MessageCounts,
+    QuietTimed,
+    QuietFrom,
+    QuietTo,
+    QuietShared,
+    QuietFull,
+    /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
+    Sender,
+    SenderPart(usize),
 }
 
 enum Row {
@@ -215,6 +228,8 @@ enum Row {
     Level(Word, f32, String),
     /// A question that waits for an answer.
     Keep(u64),
+    /// The way to what a program may do with its messages.
+    Sender(Sender, Rule),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -268,6 +283,8 @@ pub(super) struct Settings {
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
+    /// The program whose messages are looked at.
+    sender: String,
     /// What the lid and the power button do, in the words of logind.
     buttons: [String; 2],
     has_lid: bool,
@@ -373,7 +390,7 @@ impl Shell {
             if matches!(act, Act::Accent | Act::PointerColor | Act::Ground) {
                 return self.choose_color(ui, rest, act);
             }
-            if !matches!(act, Act::DateForm | Act::BarForm) {
+            if !matches!(act, Act::DateForm | Act::BarForm | Act::Sender) {
                 return self.show_list(ui, rest, act);
             }
         }
@@ -428,6 +445,7 @@ impl Shell {
             Act::Zone => Word::TimeZone,
             Act::Startup => Word::AtLogin,
             Act::Opener(kind) => OPENERS[kind],
+            Act::Sender => return self.name_of_sender(),
             _ => about_of(act).map_or(Word::Settings, |about| about.word),
         })
     }

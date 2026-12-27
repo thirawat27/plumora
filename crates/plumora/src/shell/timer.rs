@@ -87,10 +87,17 @@ impl Shell {
             self.stop_timer();
             self.cheer = Some(std::time::Instant::now());
             // The messages come again first, or this one would wait too.
-            let again = if timer.quiet { "makoctl mode -r do-not-disturb; " } else { "" };
+            let again = if !timer.quiet {
+                ""
+            } else if crate::notices::is_old() {
+                "makoctl mode -r do-not-disturb; "
+            } else {
+                self.set_quiet(false);
+                ""
+            };
             let script = format!(
                 "{again}undora sound complete & exec notify-send --app-name=timer \
-                 --icon=undora-timer --urgency=critical \"$1\" \"$2\""
+                 --icon=undora-timer --urgency=critical --hint=boolean:suppress-sound:true \"$1\" \"$2\""
             );
             let title = self.say(Word::TimeIsUp);
             return run(&["sh", "-c", &script, "sh", title, &clock(timer.length)]);

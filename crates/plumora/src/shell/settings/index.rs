@@ -97,7 +97,11 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 16] = [
+const BESIDE: [(Page, &[Word]); 17] = [
+    (
+        Page::Notifications,
+        &[Word::SenderAllowed, Word::SenderSound, Word::SenderPublic, Word::SenderBreaksIn],
+    ),
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),

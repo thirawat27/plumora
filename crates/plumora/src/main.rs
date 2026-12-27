@@ -15,6 +15,7 @@ mod lock;
 mod login;
 mod look;
 mod notice;
+mod notices;
 mod page;
 mod pictures;
 mod resources;
@@ -114,7 +115,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let known = matches!(
         words.iter().map(String::as_str).collect::<Vec<_>>()[..],
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
-            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
+            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard" | "messages"]
             | ["card", _, _]
             | ["wallpaper" | "start", _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
@@ -130,7 +131,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     );
     if !known {
         return Err(
-            "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
+            "it can be: menu, panel, messages, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
                     brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \

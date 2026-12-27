@@ -101,6 +101,7 @@ impl Shell {
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
+            Row::Sender(sender, rule) => self.show_sender(ui, place, number, &sender, rule),
         }
     }
 
@@ -215,7 +216,7 @@ impl Shell {
     }
 
     /// Where the picture of a row stands.
-    fn sign_of(&self, row: Rect) -> Rect {
+    pub(super) fn sign_of(&self, row: Rect) -> Rect {
         self.turn(row, rect(row.min.x + 14.0, row.min.y + 11.0, 30.0, 30.0))
     }
 
@@ -239,7 +240,7 @@ impl Shell {
     }
 
     /// What is so, in the room behind the name of a row that leads somewhere.
-    fn state_and_arrow(&self, ui: &mut Ui, row: Rect, end: Rect, text: &str) {
+    pub(super) fn state_and_arrow(&self, ui: &mut Ui, row: Rect, end: Rect, text: &str) {
         let state = rect(end.min.x, end.min.y, end.width() - 26.0, end.height());
         self.state_of(ui, self.turn(end, state), text);
         self.arrow(ui, row);

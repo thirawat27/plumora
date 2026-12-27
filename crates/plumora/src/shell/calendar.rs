@@ -28,7 +28,7 @@ impl Shell {
         let r = spot(ui, "messages", place, false);
         let icon = if self.quiet { icons::BELL_OFF } else { icons::BELL };
         ui.painter().icon(place.center(), 17.0, icon, color);
-        if !self.messages.is_empty() {
+        if self.has_news() {
             let mark = Rect::from_center_size(place.center() + vec2(7.0, -7.0), Vec2::splat(7.0));
             let accent = ui.ctx.theme.accent;
             ui.painter().fill(mark, Corners::Capsule, accent);

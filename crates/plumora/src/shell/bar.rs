@@ -209,6 +209,7 @@ impl Shell {
         let inner =
             Rect::from_center_size(inner.center() - vec2(0.0, up), inner.size() * (0.5 + 0.5 * there));
         ui.faded(there.clamp(0.0, 1.0), |ui| show_icon(ui, inner, app));
+        self.show_badge(ui, inner, app, window);
         let middle = MARGIN + 8.0 + place.center().x - ui.area().min.x;
         if let Some(window) = window {
             if name > 0.0 {

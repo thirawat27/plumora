@@ -49,7 +49,29 @@ fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
     lanes.lock().unwrap_or_else(|error| error.into_inner())
 }
 
+/// The way of a thread that stays, such as a service on the bus, to tell the shell something at any time.
+#[derive(Clone)]
+pub struct Line {
+    lane: String,
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Line {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((self.lane.clone(), 0, Box::new(news)));
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+    }
+}
+
 impl Worker {
+    /// Opens a line under a name that no lane has.
+    pub fn line(&self, name: &str) -> Line {
+        open(&self.lanes).entry(name.to_string()).or_default();
+        let button = self.bell.as_ref().map(|(button, _)| button.clone());
+        Line { lane: name.to_string(), sender: self.sender.clone(), button }
+    }
+
     /// Does something in its lane, and then tells the shell. An answer that is older than the last
     /// question in the lane is not told.
     pub fn ask<T: Send + 'static>(
@@ -199,6 +221,14 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_thread_that_stays_can_tell_something_again_and_again() {
+        let mut shell = Shell::default();
+        let line = shell.worker.line("service");
+        std::thread::spawn(move || (0..3).for_each(|_| line.tell(|shell| shell.here += 1))).join().unwrap();
+        assert!(shell.hear() && shell.here == 3);
     }
 
     #[test]

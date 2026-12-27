@@ -31,6 +31,9 @@ The release on GitHub takes its text from the section with the same version. Unt
 - The question of an AI goes away when somebody has answered it elsewhere
 - Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
   program
+- Messages of programs are drawn by the desktop itself: with all their buttons, pictures, progress and a line for an answer,
+  together for each program in the panel, with a number on the bar, and with rules for each program. "Do not disturb"
+  begins and ends by itself if you like. Super+N goes to them, and `old-messages` in the settings brings `mako` back
 - Packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed, beside Debian 13
 - A web page where you can try how windows arrange themselves: https://thirawat27.github.io/plumora/
 - A container to try the desktop in a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main`

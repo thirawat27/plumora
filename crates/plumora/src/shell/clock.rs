@@ -116,6 +116,16 @@ impl Now {
         dates::days(self.year, self.month, self.day.into())
     }
 
+    /// The time here, from seconds since 1970.
+    pub fn local(seconds: i64) -> Self {
+        Self::at(seconds + offset())
+    }
+
+    /// The minute of the day.
+    pub fn minute(&self) -> u32 {
+        self.minutes
+    }
+
     /// How long this minute still lasts.
     pub fn rest(&self) -> Duration {
         Duration::from_secs(u64::from(60 - self.second))

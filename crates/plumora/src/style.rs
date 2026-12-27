@@ -81,6 +81,24 @@ settings! {
     /// Whether the program of Xfce shows them, as it did before Plumora had its own.
     old_icons: bool = false => "old-icons", switch,
         Word::OldIcons, Act::OldIcons, [More(Page::Desk)], Then::Icons;
+    /// Whether mako shows the messages of programs, as it did before Plumora had its own.
+    old_messages: bool = false => "old-messages", switch,
+        Word::OldMessages, Act::OldMessages, [More(Page::Notifications)], Then::Nothing;
+    /// Whether the icons on the bar have the number of new messages, and what else their programs put there.
+    message_counts: bool = true => "message-counts", switch,
+        Word::MessageCounts, Act::MessageCounts, [First(Page::Notifications), More(Page::Bar)], Then::Nothing;
+    /// Whether messages only wait in the list between two times, which are minutes of the day.
+    quiet_timed: bool = false => "quiet-timed", switch,
+        Word::QuietTimed, Act::QuietTimed, [First(Page::Notifications)], Then::Nothing;
+    quiet_from: u32 = 1320 => "quiet-from", number(0..=1439, ""),
+        Word::QuietFrom, Act::QuietFrom, [More(Page::Notifications)], Then::Nothing;
+    quiet_to: u32 = 420 => "quiet-to", number(0..=1439, ""),
+        Word::QuietTo, Act::QuietTo, [More(Page::Notifications)], Then::Nothing;
+    /// Whether they do so while others see the screen, and while a program fills it.
+    quiet_shared: bool = true => "quiet-shared", switch,
+        Word::QuietShared, Act::QuietShared, [First(Page::Notifications)], Then::Nothing;
+    quiet_full: bool = true => "quiet-full", switch,
+        Word::QuietFull, Act::QuietFull, [First(Page::Notifications)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -491,6 +509,13 @@ mod tests {
             outline: false,
             icons: 0,
             old_icons: true,
+            old_messages: true,
+            message_counts: false,
+            quiet_timed: true,
+            quiet_from: 0,
+            quiet_to: 1425,
+            quiet_shared: false,
+            quiet_full: false,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -552,7 +577,8 @@ mod tests {
         let usual = Style::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
-        let later = "icons=medium\nold-icons=no\n";
+        let later = "icons=medium\nold-icons=no\nold-messages=no\nmessage-counts=yes\nquiet-timed=no\n\
+             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\n";
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
         assert!(usual.contains(later));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));

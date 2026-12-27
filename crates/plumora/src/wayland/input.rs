@@ -62,7 +62,9 @@ impl Desktop {
 
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
-        if code == ESCAPE && self.shell.login.is_none() {
+        if code == ESCAPE && self.shell.popups.has_keys {
+            self.shell.leave_popups();
+        } else if code == ESCAPE && self.shell.login.is_none() {
             self.shell.open = None;
             self.shell.leave_icon();
             self.refresh();
@@ -90,6 +92,9 @@ impl Desktop {
 
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
+        if self.shell.popups.has_keys {
+            return self.tell(Some(View::Popups.into()), event);
+        }
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
         self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
     }
@@ -180,7 +185,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                     desktop.use_board(|board| board.moved(POINTER, at));
                 }
             }
-            wl_pointer::Event::Button { button, state: WEnum::Value(state), .. } => {
+            wl_pointer::Event::Button { button, state: WEnum::Value(state), serial, .. } => {
+                desktop.serial = serial;
                 let down = state == wl_pointer::ButtonState::Pressed;
                 desktop.come(spot);
                 if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
@@ -242,7 +248,8 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
             {
                 desktop.use_board(|board| board.down(id, point(x, y)));
             }
-            wl_touch::Event::Down { surface, id, x, y, .. } if desktop.touched.is_none() => {
+            wl_touch::Event::Down { surface, id, x, y, serial, .. } if desktop.touched.is_none() => {
+                desktop.serial = serial;
                 if let Some(spot) = surface.data::<Spot>().copied() {
                     desktop.come(Some(spot));
                     desktop.touched = Some((spot, id, point(x, y)));
@@ -290,7 +297,13 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             wl_keyboard::Event::RepeatInfo { rate, delay } => {
                 (desktop.rhythm, desktop.held) = (Rhythm::new(rate, delay), None);
             }
-            wl_keyboard::Event::Key { key, state: WEnum::Value(wl_keyboard::KeyState::Pressed), .. } => {
+            wl_keyboard::Event::Key {
+                key,
+                state: WEnum::Value(wl_keyboard::KeyState::Pressed),
+                serial,
+                ..
+            } => {
+                desktop.serial = serial;
                 desktop.press(key, false);
                 // Another key such as Shift does not end the one that is held.
                 if desktop.is_repeated(key) {
@@ -321,6 +334,9 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 desktop.held = None;
                 desktop.shell.desk.has_keyboard = false;
                 let view = surface.data::<Spot>().map(|spot| spot.view);
+                if view == Some(View::Popups) {
+                    desktop.shell.leave_popups();
+                }
                 if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {
                     desktop.shell.open = None;
                     desktop.refresh();

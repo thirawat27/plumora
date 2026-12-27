@@ -25,8 +25,6 @@ while kill -0 "$LABWC_PID" 2>/dev/null && ! plumora; do sleep 1; done) >/dev/nul
 /usr/libexec/undora-xfce-icons) >/dev/null 2>&1 &
 # Once in a session; a desktop that starts again stays quiet. The sound system needs a moment.
 (sleep 1.5; undora sound service-login) >/dev/null 2>&1 &
-# Messages of programs.
-plumora-notify >/dev/null 2>&1 &
 # What was copied stays there after its program has ended, but only on this computer and only the
 # last 200, unless the person has turned it off. Password managers mark what is secret with a type of its own; that is left out.
 wl-paste --watch sh -c '[ "$(cat "$HOME/.config/plumora/clipboard" 2>/dev/null)" != off ] || exit 0

@@ -48,7 +48,10 @@ case $(readlink "/proc/$(pgrep -o -x labwc)/exe") in
 *) bad "it is the labwc of the system: $(/usr/lib/plumora/labwc/bin/labwc --version 2>&1)" ;;
 esac
 check "the session belongs to a seat" sh -c 'loginctl list-sessions --no-legend | grep -q seat0'
-for program in mako swayidle wl-paste polkit-mate-aut wireplumber pipewire; do
+messages() { person gdbus call --session --dest org.freedesktop.Notifications --object-path \
+    /org/freedesktop/Notifications --method org.freedesktop.Notifications.GetServerInformation | grep -q Plumora; }
+check "the desktop shows the messages itself" messages
+for program in swayidle wl-paste polkit-mate-aut wireplumber pipewire; do
     check "$program runs" pgrep -u plum "^$program"
 done
 # Programs open files through it.

@@ -127,6 +127,7 @@ impl Dispatch<toplevel::ZwlrForeignToplevelHandleV1, ()> for Desktop {
                     |wanted: u32| state.as_chunks().0.iter().any(|part| u32::from_ne_bytes(*part) == wanted);
                 window.active = is(active);
                 window.hidden = is(toplevel::State::Minimized as u32);
+                window.full = is(toplevel::State::Fullscreen as u32);
             }
             toplevel::Event::Done => desktop.list_windows(),
             toplevel::Event::Closed => {
