@@ -202,8 +202,8 @@ msgstr "Systémové zvuky"
 msgid "Text size"
 msgstr "Velikost textu"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Pro text v programech. Chcete-li zvětšit vše, použijte Obrazovku."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Pro plochu a pro text v programech. Chcete-li vše zvětšit, použijte Obrazovku."
 
 msgid "Pointer size"
 msgstr "Velikost ukazatele"
@@ -376,8 +376,8 @@ msgstr "Najít nastavení"
 msgid "Wallpaper"
 msgstr "Tapeta"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Vybrat obrázek"
@@ -628,8 +628,8 @@ msgstr "Na začátku"
 msgid "In the middle"
 msgstr "Uprostřed"
 
-msgid "Hide it while it is not used"
-msgstr "Skrývat, když se nepoužívá"
+msgid "Hide the bar"
+msgstr "Skrývat lištu"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Najeďte ukazatelem k okraji obrazovky a lišta se vrátí."
@@ -1072,8 +1072,8 @@ msgstr "V náhodném pořadí"
 msgid "Another picture in the evening"
 msgstr "Večer jiný obrázek"
 
-msgid "On this screen"
-msgstr "Na této obrazovce"
+msgid "For the screen"
+msgstr "Pro obrazovku"
 
 msgid "All"
 msgstr "Vše"
@@ -1276,7 +1276,7 @@ msgstr "Vyplnit obrazovku"
 msgid "Roll up"
 msgstr "Srolovat"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Odložit"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Místo toho lišta ukáže, které okno vás chce."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab zobrazuje"
 
-msgid "List"
+msgid "As a list"
 msgstr "Seznam"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Ukazatel čeká v rohu"
 msgid "Gestures on the touchpad"
 msgstr "Gesta na touchpadu"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Prsty"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Celá obrazovka"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl ukáže, kde je ukazatel"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Zesílit a zeslabit"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Pravé kliknutí"
 msgid "Drag"
 msgstr "Táhnout"
 
-msgid "Move away"
-msgstr "Odsunout"
+msgid "To another corner"
+msgstr "Do jiného rohu"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Například: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Takový program na tomto počítači není."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Soubor ~/.config/labwc/rc.xml je váš vlastní, takže změny provedené zde neplatí."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Nahradit"
 msgid "Skip"
 msgstr "Přeskočit"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopírování …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Přesouvání …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "K tomu nemáte oprávnění."
 msgid "The disk is full."
 msgstr "Disk je plný."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Už tam není."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Odpovědět"
 msgid "Send"
 msgstr "Odeslat"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Hlasitěji než 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Přední pravý"
 msgid "Center"
 msgstr "Středový"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Basy"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Aplikace, které teď přehrávají nebo nahrávají. Kliknutím někter
 msgid "Like all others"
 msgstr "Jako všechny ostatní"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Zvuk neodpovídá"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Zvuk po připojení zařízení"
 msgid "Sound when pulled out"
 msgstr "Zvuk po odpojení zařízení"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Zvuk vybité baterie"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programy se zavírají…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Tyto jsou ještě otevřené. Mohou obsahovat něco neuloženého."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Něco ještě pracuje a žádá o počkání."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Restartovat do nastavení firmwaru"
 
 msgid "Restart into {}"
 msgstr "Restartovat do {}"
-
-msgid "Switch to another person"
-msgstr "Přepnout na jiného uživatele"
 
 msgid "Copy a report about this computer"
 msgstr "Kopírovat zprávu o tomto počítači"
@@ -2200,7 +2197,7 @@ msgstr "Posouvat pomocí"
 msgid "Two fingers"
 msgstr "Dva prsty"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Okraj"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Tlak pro silnou čáru"
 
 msgid "Light"
 msgstr "Lehký"
+
+msgid "Firm"
+msgstr "Silný"
 
 msgid "Lower button of the pen"
 msgstr "Dolní tlačítko pera"
@@ -2368,7 +2368,7 @@ msgstr "Přidat"
 msgid "Remind me of appointments"
 msgstr "Připomínat události"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Jak dlouho předem"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Složka s kalendáři"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Soubory s příponou .ics v této složce se zobrazí v kalendáři."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Tohle je jiný disk, takže se na něm nic nesmazalo."
+
+msgid "When not in use"
+msgstr "Když se nepoužívá"
+
+msgid "Under a window"
+msgstr "Pod oknem"
+
+msgid "Main screen"
+msgstr "Hlavní obrazovka"
+
+msgid "At the end"
+msgstr "Na konci"
+
+msgid "Size of the bar"
+msgstr "Velikost lišty"
+
+msgid "Arrange the bar"
+msgstr "Uspořádat lištu"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Vyberte prvek a pak ho posuňte šipkami nebo odeberte."
+
+msgid "Screens with the bar"
+msgstr "Obrazovky s lištou"
+
+msgid "More bars"
+msgstr "Další lišty"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Vyberte okraj, u kterého chcete lištu změnit nebo přidat."
+
+msgid "Show the bars of"
+msgstr "Zobrazit lišty obrazovky"
+
+msgid "This screen has its own bars"
+msgstr "Tato obrazovka má vlastní lišty"
+
+msgid "Remove this bar"
+msgstr "Odebrat tuto lištu"
+
+msgid "As on the first day"
+msgstr "Jako první den"
+
+msgid "Settings of the bar"
+msgstr "Nastavení lišty"
+
+msgid "What goes on now"
+msgstr "Co právě probíhá"
+
+msgid "Network, sound and battery"
+msgstr "Síť, zvuk a baterie"
+
+msgid "Line"
+msgstr "Čára"
+
+msgid "Free space"
+msgstr "Volné místo"
+
+msgid "Next month"
+msgstr "Další měsíc"
+
+msgid "Previous month"
+msgstr "Předchozí měsíc"
+
+msgid "Play"
+msgstr "Přehrát"
+
+msgid "Forget this group"
+msgstr "Zapomenout tuto skupinu"
+
+msgid "Results"
+msgstr "Výsledky"
+
+msgid "Your own color"
+msgstr "Vlastní barva"
+
+msgid "Go to the bar"
+msgstr "Přejít na lištu"
+
+msgid "Screen reader"
+msgstr "Čtečka obrazovky"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Čtečka obrazovky Orca předčítá, co je na obrazovce."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Čtečka obrazovky ještě není nainstalovaná. Nainstalujte prosím balíček „orca“."
+
+msgid "Minimized"
+msgstr "Odložené"
+
+msgid "Extensions"
+msgstr "Rozšíření"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Každé běží v uzavřeném prostoru a dostane jen to, co povolíte. Když selže, plocha běží dál."
+
+msgid "It was turned off"
+msgstr "Bylo vypnuto"
+
+msgid "It ended with an error"
+msgstr "Skončilo chybou"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Potřebuje uzavřený prostor, který tu není možný"
+
+msgid "It sent too much at once"
+msgstr "Poslalo toho příliš najednou"
+
+msgid "What it said could not be understood"
+msgstr "Tomu, co poslalo, nebylo možné porozumět"
+
+msgid "It no longer answered"
+msgstr "Přestalo odpovídat"
+
+msgid "It used too much of the computer"
+msgstr "Využívalo počítač příliš"
+
+msgid "Install from a file"
+msgstr "Nainstalovat ze souboru"
+
+msgid "Install from a folder"
+msgstr "Nainstalovat ze složky"
+
+msgid "It asks for"
+msgstr "Požaduje"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Chce jen být zobrazeno"
+
+msgid "Use the internet and the home network"
+msgstr "Používat internet a domácí síť"
+
+msgid "Read the folder"
+msgstr "Číst složku"
+
+msgid "Put texts into the clipboard"
+msgstr "Vkládat texty do schránky"
+
+msgid "Start apps and open web pages"
+msgstr "Spouštět aplikace a otevírat webové stránky"
+
+msgid "Show messages"
+msgstr "Zobrazovat zprávy"
+
+msgid "See what you type into the search"
+msgstr "Vidět, co píšete do hledání"
+
+msgid "Read files that you choose for it"
+msgstr "Číst soubory, které mu vyberete"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Často se probouzet, což spotřebovává baterii"
+
+msgid "Things on the desktop"
+msgstr "Věci na ploše"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Přetáhněte je, kam chcete. Tečky v rohu ukazují, co která umí."
+
+msgid "Clock"
+msgstr "Hodiny"
+
+msgid "Photo frame"
+msgstr "Fotorámeček"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "Calendar"
+msgstr "Kalendář"
+
+msgid "App on the desktop"
+msgstr "Aplikace na ploše"
+
+msgid "Lock in place"
+msgstr "Zamknout na místě"
+
+msgid "With hands"
+msgstr "S ručičkami"
+
+msgid "Choose a folder"
+msgstr "Vybrat složku"
+
+msgid "Write something"
+msgstr "Napište něco"
+
+msgid "Weather"
+msgstr "Počasí"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Počasí v obci ze služby Open-Meteo.com. Služba vidí obec a vaši internetovou adresu. Pro soukromé použití je zdarma."
+
+msgid "Town"
+msgstr "Obec"
+
+msgid "Degrees Fahrenheit"
+msgstr "Stupně Fahrenheita"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Vyberte obec v nastavení tohoto rozšíření"
+
+msgid "Clear sky"
+msgstr "Jasno"
+
+msgid "Partly cloudy"
+msgstr "Polojasno"
+
+msgid "Cloudy"
+msgstr "Zataženo"
+
+msgid "Fog"
+msgstr "Mlha"
+
+msgid "Rain"
+msgstr "Déšť"
+
+msgid "Snow"
+msgstr "Sníh"
+
+msgid "Thunderstorm"
+msgstr "Bouřka"
+
+msgid "Wind"
+msgstr "Vítr"
+
+msgid "Humidity"
+msgstr "Vlhkost"
+
+msgid "Breaks"
+msgstr "Přestávky"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Připomíná, abyste vstali a odtrhli oči od obrazovky"
+
+msgid "Time between breaks"
+msgstr "Doba mezi přestávkami"
+
+msgid "Time for a break"
+msgstr "Čas na přestávku"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Vstaňte, protáhněte se a podívejte se do dálky."
+
+msgid "I had a break"
+msgstr "Přestávka hotová"
+
+msgid "World time"
+msgstr "Světový čas"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Čas v jiných městech. Zná ho i hledání: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Města oddělená čárkami"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Nová verze chce víc. Zůstane vypnutá, dokud to nepovolíte."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Tento počítač neumí vytvářet uzavřené prostory, proto běží jen rozšíření Plumory. Program bubblewrap chybí nebo nesmí pracovat."
+
+msgid "It was not installed"
+msgstr "Nenainstalovalo se"
+
+msgid "Allow and turn on"
+msgstr "Povolit a zapnout"
+
+msgid "Turn off"
+msgstr "Vypnout"
+
+msgid "This link leads out of your visible folders"
+msgstr "Tento odkaz vede mimo vaše viditelné složky"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Nejdřív tento soubor přejmenujte. Jeho název je poškozený"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Jiné rozšíření s tímto názvem už tu je. Pochází z"
+
+msgid "Replace it"
+msgstr "Nahradit"
+
+msgid "Lock screen"
+msgstr "Zamykací obrazovka"
+
+msgid "Screensaver"
+msgstr "Spořič obrazovky"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Objeví se, když počítač chvíli nikdo nepoužívá. Ukončí ho klávesa nebo ukazatel."
+
+msgid "Folder with the pictures"
+msgstr "Složka s obrázky"
+
+msgid "Unlocks without a password within"
+msgstr "Bez hesla se otevře po dobu"
+
+msgid "Digits"
+msgstr "Číslice"
+
+msgid "Hands"
+msgstr "Ručičky"
+
+msgid "Size of the clock"
+msgstr "Velikost hodin"
+
+msgid "Clock with seconds"
+msgstr "Hodiny se sekundami"
+
+msgid "Date below the clock"
+msgstr "Datum pod hodinami"
+
+msgid "Note for others"
+msgstr "Vzkaz pro ostatní"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Na zamčené obrazovce ho přečte každý, například „Vrátím se ve tři“."
+
+msgid "Blurred wallpaper"
+msgstr "Rozmazaná tapeta"
+
+msgid "What plays, with its buttons"
+msgstr "Co se přehrává, s tlačítky"
+
+msgid "How many messages have come"
+msgstr "Kolik zpráv přišlo"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Tlačítka pro uspání a vypnutí"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Použít starší zamykací obrazovku (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Obrazovka není zamčená"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Žádnou zamykací obrazovku se nepodařilo spustit. Než odejdete od počítače, odhlaste se."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Platnost tohoto účtu vypršela. Obraťte se na správce počítače."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Heslo teď nelze ověřit. Zkuste to znovu."
+
+msgid "Switch person"
+msgstr "Přepnout uživatele"
+
+msgid "Press again"
+msgstr "Stiskněte znovu"
+
+msgid "Mute"
+msgstr "Ztlumit"
+
+msgid "Shuffle"
+msgstr "Náhodné pořadí"
+
+msgid "Repeat"
+msgstr "Opakovat"
 
 msgid "It did not work: {}"
 msgstr "Nepovedlo se: {}"
@@ -2493,3 +2856,6 @@ msgstr "Podívejte se do kamery…"
 
 msgid "Once more"
 msgstr "Ještě jednou"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Čtečka obrazovky „Orca“ předčítá, co je na obrazovce. Ještě není nainstalovaná. Nainstalovat?"

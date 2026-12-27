@@ -202,8 +202,8 @@ msgstr "Systemlyde"
 msgid "Text size"
 msgstr "Tekststørrelse"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Til teksten i programmer. Gør alt større under Skærm."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Til skrivebordet og til teksten i programmer. Brug Skærm for at gøre alting større."
 
 msgid "Pointer size"
 msgstr "Markørstørrelse"
@@ -376,8 +376,8 @@ msgstr "Find en indstilling"
 msgid "Wallpaper"
 msgstr "Baggrundsbillede"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Vælg et billede"
@@ -628,8 +628,8 @@ msgstr "I starten"
 msgid "In the middle"
 msgstr "I midten"
 
-msgid "Hide it while it is not used"
-msgstr "Skjul den, når den ikke bruges"
+msgid "Hide the bar"
+msgstr "Skjul linjen"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Flyt markøren til skærmens kant, så kommer den tilbage."
@@ -1072,8 +1072,8 @@ msgstr "I tilfældig rækkefølge"
 msgid "Another picture in the evening"
 msgstr "Et andet billede om aftenen"
 
-msgid "On this screen"
-msgstr "På denne skærm"
+msgid "For the screen"
+msgstr "Til skærmen"
 
 msgid "All"
 msgstr "Alle"
@@ -1276,7 +1276,7 @@ msgstr "Fyld skærmen"
 msgid "Roll up"
 msgstr "Rul op"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Læg væk"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "I stedet viser linjen, hvilket vindue der vil dig noget."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab viser"
 
-msgid "List"
+msgid "As a list"
 msgstr "Liste"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Markøren venter i hjørnet i"
 msgid "Gestures on the touchpad"
 msgstr "Bevægelser på pegefeltet"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Fingre"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Hele skærmen"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl viser, hvor markøren er"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Kraftigere og svagere"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Højreklik"
 msgid "Drag"
 msgstr "Træk"
 
-msgid "Move away"
-msgstr "Flyt væk"
+msgid "To another corner"
+msgstr "Til et andet hjørne"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "F.eks.: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Det program findes ikke på denne computer."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Filen ~/.config/labwc/rc.xml er din egen, så det, der ændres her, gælder ikke."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Erstat"
 msgid "Skip"
 msgstr "Spring over"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopierer …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Flytter …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Du har ikke tilladelse til at gøre dette."
 msgid "The disk is full."
 msgstr "Disken er fuld."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Den er der ikke længere."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Svar"
 msgid "Send"
 msgstr "Send"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Højere end 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Forrest til højre"
 msgid "Center"
 msgstr "Center"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bas"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Apps, der afspiller eller optager nu. Et klik vælger en anden enhed til
 msgid "Like all others"
 msgstr "Som alle andre"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Lyden svarer ikke"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Lyd, når en enhed sættes i"
 msgid "Sound when pulled out"
 msgstr "Lyd, når en enhed tages ud"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Lyd ved tomt batteri"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programmerne lukkes…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Disse er stadig åbne. De kan have noget, der ikke er gemt."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Noget arbejder stadig og beder om at vente."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Genstart til firmwarens indstillinger"
 
 msgid "Restart into {}"
 msgstr "Genstart til {}"
-
-msgid "Switch to another person"
-msgstr "Skift til en anden bruger"
 
 msgid "Copy a report about this computer"
 msgstr "Kopier en rapport om computeren"
@@ -2200,7 +2197,7 @@ msgstr "Rul med"
 msgid "Two fingers"
 msgstr "To fingre"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Kanten"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Tryk for en tyk streg"
 
 msgid "Light"
 msgstr "Let"
+
+msgid "Firm"
+msgstr "Hårdt"
 
 msgid "Lower button of the pen"
 msgstr "Pennens nederste knap"
@@ -2368,7 +2368,7 @@ msgstr "Tilføj"
 msgid "Remind me of appointments"
 msgstr "Mind mig om aftaler"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Hvor længe før"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Mappe med kalendere"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Filer, der ender på .ics og lægges dér, vises i kalenderen."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Det er en anden disk, så intet på den blev slettet."
+
+msgid "When not in use"
+msgstr "Når den ikke bruges"
+
+msgid "Under a window"
+msgstr "Under et vindue"
+
+msgid "Main screen"
+msgstr "Hovedskærm"
+
+msgid "At the end"
+msgstr "I slutningen"
+
+msgid "Size of the bar"
+msgstr "Linjens størrelse"
+
+msgid "Arrange the bar"
+msgstr "Indret linjen"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Vælg en del, og flyt den så med pilene, eller fjern den."
+
+msgid "Screens with the bar"
+msgstr "Skærme med linjen"
+
+msgid "More bars"
+msgstr "Flere linjer"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Vælg en kant for at ændre dens linje eller tilføje en der."
+
+msgid "Show the bars of"
+msgstr "Vis linjerne for"
+
+msgid "This screen has its own bars"
+msgstr "Denne skærm har sine egne linjer"
+
+msgid "Remove this bar"
+msgstr "Fjern denne linje"
+
+msgid "As on the first day"
+msgstr "Som den første dag"
+
+msgid "Settings of the bar"
+msgstr "Indstillinger for linjen"
+
+msgid "What goes on now"
+msgstr "Det, der sker nu"
+
+msgid "Network, sound and battery"
+msgstr "Netværk, lyd og batteri"
+
+msgid "Line"
+msgstr "Streg"
+
+msgid "Free space"
+msgstr "Tom plads"
+
+msgid "Next month"
+msgstr "Næste måned"
+
+msgid "Previous month"
+msgstr "Forrige måned"
+
+msgid "Play"
+msgstr "Afspil"
+
+msgid "Forget this group"
+msgstr "Glem denne gruppe"
+
+msgid "Results"
+msgstr "Resultater"
+
+msgid "Your own color"
+msgstr "Din egen farve"
+
+msgid "Go to the bar"
+msgstr "Gå til linjen"
+
+msgid "Screen reader"
+msgstr "Skærmlæser"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Skærmlæseren Orca læser op, hvad der står på skærmen."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Skærmlæseren er ikke installeret endnu. Installer pakken »orca«."
+
+msgid "Minimized"
+msgstr "Lagt væk"
+
+msgid "Extensions"
+msgstr "Udvidelser"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Hver af dem kører i et lukket rum og får kun det, du tillader. Fejler den, kører skrivebordet videre."
+
+msgid "It was turned off"
+msgstr "Den blev slået fra"
+
+msgid "It ended with an error"
+msgstr "Den sluttede med en fejl"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Den kræver et lukket rum, som ikke er muligt her"
+
+msgid "It sent too much at once"
+msgstr "Den sagde for meget på én gang"
+
+msgid "What it said could not be understood"
+msgstr "Det, den sagde, kunne ikke forstås"
+
+msgid "It no longer answered"
+msgstr "Den svarede ikke længere"
+
+msgid "It used too much of the computer"
+msgstr "Den brugte for meget af computeren"
+
+msgid "Install from a file"
+msgstr "Installer fra en fil"
+
+msgid "Install from a folder"
+msgstr "Installer fra en mappe"
+
+msgid "It asks for"
+msgstr "Den beder om"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Den beder kun om at blive vist"
+
+msgid "Use the internet and the home network"
+msgstr "Bruge internettet og hjemmenetværket"
+
+msgid "Read the folder"
+msgstr "Læse mappen"
+
+msgid "Put texts into the clipboard"
+msgstr "Lægge tekster i udklipsholderen"
+
+msgid "Start apps and open web pages"
+msgstr "Starte apps og åbne websider"
+
+msgid "Show messages"
+msgstr "Vise beskeder"
+
+msgid "See what you type into the search"
+msgstr "Se, hvad du skriver i søgningen"
+
+msgid "Read files that you choose for it"
+msgstr "Læse filer, du vælger til den"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Vågne ofte, hvilket bruger batteri"
+
+msgid "Things on the desktop"
+msgstr "Ting på skrivebordet"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Træk dem hen, hvor du vil have dem. Prikkerne i hjørnet viser, hvad hver enkelt kan."
+
+msgid "Clock"
+msgstr "Ur"
+
+msgid "Photo frame"
+msgstr "Fotoramme"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "App on the desktop"
+msgstr "App på skrivebordet"
+
+msgid "Lock in place"
+msgstr "Lås på plads"
+
+msgid "With hands"
+msgstr "Med visere"
+
+msgid "Choose a folder"
+msgstr "Vælg en mappe"
+
+msgid "Write something"
+msgstr "Skriv noget"
+
+msgid "Weather"
+msgstr "Vejr"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Vejret i en by fra Open-Meteo.com. Tjenesten ser byen og din internetadresse. Den er gratis til privat brug."
+
+msgid "Town"
+msgstr "By"
+
+msgid "Degrees Fahrenheit"
+msgstr "Grader Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Vælg en by i indstillingerne for denne udvidelse"
+
+msgid "Clear sky"
+msgstr "Klart"
+
+msgid "Partly cloudy"
+msgstr "Delvist skyet"
+
+msgid "Cloudy"
+msgstr "Skyet"
+
+msgid "Fog"
+msgstr "Tåge"
+
+msgid "Rain"
+msgstr "Regn"
+
+msgid "Snow"
+msgstr "Sne"
+
+msgid "Thunderstorm"
+msgstr "Tordenvejr"
+
+msgid "Wind"
+msgstr "Vind"
+
+msgid "Humidity"
+msgstr "Luftfugtighed"
+
+msgid "Breaks"
+msgstr "Pauser"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Minder dig om at rejse dig og se væk fra skærmen"
+
+msgid "Time between breaks"
+msgstr "Tid mellem pauser"
+
+msgid "Time for a break"
+msgstr "Tid til en pause"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Rejs dig, stræk ud, og se ud i det fjerne."
+
+msgid "I had a break"
+msgstr "Jeg har holdt pause"
+
+msgid "World time"
+msgstr "Verdensur"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Tiden i andre byer. Søgningen kender den også: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Byer, adskilt af kommaer"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Den nye version beder om mere. Den er slået fra, indtil du tillader det."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Denne computer kan ikke lave lukkede rum, så kun Plumoras egne udvidelser kører. Programmet bubblewrap mangler eller må ikke arbejde."
+
+msgid "It was not installed"
+msgstr "Den blev ikke installeret"
+
+msgid "Allow and turn on"
+msgstr "Tillad og slå til"
+
+msgid "Turn off"
+msgstr "Slå fra"
+
+msgid "This link leads out of your visible folders"
+msgstr "Dette link fører ud af dine synlige mapper"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Omdøb først denne fil. Navnet er beskadiget"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Der er allerede en anden udvidelse med dette navn. Den er fra"
+
+msgid "Replace it"
+msgstr "Erstat den"
+
+msgid "Lock screen"
+msgstr "Låseskærm"
+
+msgid "Screensaver"
+msgstr "Pauseskærm"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Den kommer, når ingen har brugt computeren et stykke tid. En tast eller markøren afslutter den."
+
+msgid "Folder with the pictures"
+msgstr "Mappe med billederne"
+
+msgid "Unlocks without a password within"
+msgstr "Åbner uden adgangskode i"
+
+msgid "Digits"
+msgstr "Cifre"
+
+msgid "Hands"
+msgstr "Visere"
+
+msgid "Size of the clock"
+msgstr "Urets størrelse"
+
+msgid "Clock with seconds"
+msgstr "Ur med sekunder"
+
+msgid "Date below the clock"
+msgstr "Dato under uret"
+
+msgid "Note for others"
+msgstr "Besked til andre"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Alle kan læse den, mens skærmen er låst, f.eks. »Tilbage klokken tre«."
+
+msgid "Blurred wallpaper"
+msgstr "Sløret baggrundsbillede"
+
+msgid "What plays, with its buttons"
+msgstr "Det, der afspilles, med knapper"
+
+msgid "How many messages have come"
+msgstr "Hvor mange beskeder der er kommet"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Knapper til slumre og nedlukning"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Brug den gamle låseskærm (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Skærmen er ikke låst"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Ingen låseskærm kunne starte. Log ud, før du går fra computeren."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Denne konto er udløbet. Spørg den, der passer computeren."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Adgangskoden kan ikke tjekkes lige nu. Prøv igen."
+
+msgid "Switch person"
+msgstr "Skift bruger"
+
+msgid "Press again"
+msgstr "Tryk igen"
+
+msgid "Mute"
+msgstr "Slå lyden fra"
+
+msgid "Shuffle"
+msgstr "Bland"
+
+msgid "Repeat"
+msgstr "Gentag"
 
 msgid "It did not work: {}"
 msgstr "Det lykkedes ikke: {}"
@@ -2493,3 +2856,6 @@ msgstr "Se ind i kameraet…"
 
 msgid "Once more"
 msgstr "Én gang til"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Skærmlæseren »Orca« læser op, hvad der står på skærmen. Den er ikke installeret endnu. Vil du installere den?"

@@ -202,8 +202,8 @@ msgstr "Bunyi sistem"
 msgid "Text size"
 msgstr "Saiz teks"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Untuk teks dalam program. Untuk membesarkan semuanya, gunakan Paparan."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Untuk desktop dan teks dalam program. Untuk membesarkan semuanya, gunakan Paparan."
 
 msgid "Pointer size"
 msgstr "Saiz penuding"
@@ -376,8 +376,8 @@ msgstr "Cari tetapan"
 msgid "Wallpaper"
 msgstr "Kertas dinding"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Pilih gambar"
@@ -628,8 +628,8 @@ msgstr "Di permulaan"
 msgid "In the middle"
 msgstr "Di tengah"
 
-msgid "Hide it while it is not used"
-msgstr "Sembunyikan apabila tidak digunakan"
+msgid "Hide the bar"
+msgstr "Sembunyikan bar"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Gerakkan penuding ke tepi skrin dan bar akan muncul semula."
@@ -1072,8 +1072,8 @@ msgstr "Susunan rawak"
 msgid "Another picture in the evening"
 msgstr "Gambar lain pada waktu malam"
 
-msgid "On this screen"
-msgstr "Pada skrin ini"
+msgid "For the screen"
+msgstr "Untuk skrin"
 
 msgid "All"
 msgstr "Semua"
@@ -1276,7 +1276,7 @@ msgstr "Penuhi skrin"
 msgid "Roll up"
 msgstr "Gulung"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Minimumkan"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Sebaliknya, bar menunjukkan tetingkap mana yang memerlukan anda."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab menunjukkan"
 
-msgid "List"
+msgid "As a list"
 msgstr "Senarai"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Penuding menunggu di sudut selama"
 msgid "Gestures on the touchpad"
 msgstr "Gerak isyarat pada pad sentuh"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Jari"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Seluruh skrin"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl menunjukkan kedudukan penuding"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Besarkan dan kecilkan"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Klik kanan"
 msgid "Drag"
 msgstr "Seret"
 
-msgid "Move away"
-msgstr "Alihkan"
+msgid "To another corner"
+msgstr "Ke sudut lain"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Contohnya: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Program seperti itu tiada pada komputer ini."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Fail ~/.config/labwc/rc.xml ialah milik anda sendiri, jadi perubahan di sini tidak berkesan."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Ganti"
 msgid "Skip"
 msgstr "Langkau"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Menyalin …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Mengalih …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Anda tiada hak untuk melakukan ini."
 msgid "The disk is full."
 msgstr "Cakera penuh."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Ia sudah tiada di situ."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Balas"
 msgid "Send"
 msgstr "Hantar"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Lebih kuat daripada 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Depan kanan"
 msgid "Center"
 msgstr "Tengah"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bes"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Aplikasi yang sedang memain atau merakam. Klik untuk memilih peranti lai
 msgid "Like all others"
 msgstr "Seperti yang lain"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Sistem bunyi tidak menjawab"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Bunyi apabila dipasang"
 msgid "Sound when pulled out"
 msgstr "Bunyi apabila dicabut"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Bunyi bateri habis"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Program sedang ditutup…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Ini masih terbuka. Mungkin ada yang belum disimpan."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Sesuatu masih bekerja dan meminta menunggu."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Mulakan semula ke tetapan perisian tegar"
 
 msgid "Restart into {}"
 msgstr "Mulakan semula ke {}"
-
-msgid "Switch to another person"
-msgstr "Tukar kepada orang lain"
 
 msgid "Copy a report about this computer"
 msgstr "Salin laporan tentang komputer ini"
@@ -2200,7 +2197,7 @@ msgstr "Tatal dengan"
 msgid "Two fingers"
 msgstr "Dua jari"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Tepi"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Tekanan untuk garisan tebal"
 
 msgid "Light"
 msgstr "Ringan"
+
+msgid "Firm"
+msgstr "Kuat"
 
 msgid "Lower button of the pen"
 msgstr "Butang bawah pen"
@@ -2368,7 +2368,7 @@ msgstr "Tambah"
 msgid "Remind me of appointments"
 msgstr "Ingatkan saya tentang temu janji"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Berapa lama sebelumnya"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Folder kalendar"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Fail berakhiran .ics yang diletakkan di situ dipaparkan dalam kalendar."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Ini cakera lain, jadi tiada apa-apa di dalamnya dipadamkan."
+
+msgid "When not in use"
+msgstr "Apabila tidak digunakan"
+
+msgid "Under a window"
+msgstr "Di bawah tetingkap"
+
+msgid "Main screen"
+msgstr "Skrin utama"
+
+msgid "At the end"
+msgstr "Di penghujung"
+
+msgid "Size of the bar"
+msgstr "Saiz bar"
+
+msgid "Arrange the bar"
+msgstr "Susun bar"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Pilih satu bahagian, kemudian alihkannya dengan anak panah atau alih keluar."
+
+msgid "Screens with the bar"
+msgstr "Skrin yang ada bar"
+
+msgid "More bars"
+msgstr "Lagi bar"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Pilih satu tepi untuk mengubah barnya atau menambah bar di situ."
+
+msgid "Show the bars of"
+msgstr "Tunjukkan bar bagi"
+
+msgid "This screen has its own bars"
+msgstr "Skrin ini ada bar sendiri"
+
+msgid "Remove this bar"
+msgstr "Alih keluar bar ini"
+
+msgid "As on the first day"
+msgstr "Seperti hari pertama"
+
+msgid "Settings of the bar"
+msgstr "Tetapan bar"
+
+msgid "What goes on now"
+msgstr "Perkara yang sedang berlangsung"
+
+msgid "Network, sound and battery"
+msgstr "Rangkaian, bunyi dan bateri"
+
+msgid "Line"
+msgstr "Garisan pemisah"
+
+msgid "Free space"
+msgstr "Ruang kosong"
+
+msgid "Next month"
+msgstr "Bulan depan"
+
+msgid "Previous month"
+msgstr "Bulan lalu"
+
+msgid "Play"
+msgstr "Main"
+
+msgid "Forget this group"
+msgstr "Lupakan kumpulan ini"
+
+msgid "Results"
+msgstr "Hasil"
+
+msgid "Your own color"
+msgstr "Warna pilihan sendiri"
+
+msgid "Go to the bar"
+msgstr "Pergi ke bar"
+
+msgid "Screen reader"
+msgstr "Pembaca skrin"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Pembaca skrin Orca membacakan apa yang ada pada skrin."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Pembaca skrin belum dipasang. Sila pasang pakej “orca”."
+
+msgid "Minimized"
+msgstr "Diminimumkan"
+
+msgid "Extensions"
+msgstr "Sambungan tambahan"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Setiap satu berjalan dalam ruang tertutup dan hanya mendapat apa yang anda benarkan. Jika gagal, desktop terus berjalan."
+
+msgid "It was turned off"
+msgstr "Telah dimatikan"
+
+msgid "It ended with an error"
+msgstr "Berakhir dengan ralat"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Ia memerlukan ruang tertutup, yang tidak dapat disediakan di sini"
+
+msgid "It sent too much at once"
+msgstr "Ia menghantar terlalu banyak sekali gus"
+
+msgid "What it said could not be understood"
+msgstr "Apa yang dihantarnya tidak difahami"
+
+msgid "It no longer answered"
+msgstr "Ia tidak lagi menjawab"
+
+msgid "It used too much of the computer"
+msgstr "Ia menggunakan komputer terlalu banyak"
+
+msgid "Install from a file"
+msgstr "Pasang daripada fail"
+
+msgid "Install from a folder"
+msgstr "Pasang daripada folder"
+
+msgid "It asks for"
+msgstr "Ia meminta"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Ia hanya minta dipaparkan"
+
+msgid "Use the internet and the home network"
+msgstr "Menggunakan internet dan rangkaian rumah"
+
+msgid "Read the folder"
+msgstr "Membaca folder"
+
+msgid "Put texts into the clipboard"
+msgstr "Meletakkan teks pada papan keratan"
+
+msgid "Start apps and open web pages"
+msgstr "Memulakan aplikasi dan membuka halaman web"
+
+msgid "Show messages"
+msgstr "Menunjukkan pemberitahuan"
+
+msgid "See what you type into the search"
+msgstr "Melihat apa yang anda taip dalam carian"
+
+msgid "Read files that you choose for it"
+msgstr "Membaca fail yang anda pilih untuknya"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Kerap bangun, yang menggunakan bateri"
+
+msgid "Things on the desktop"
+msgstr "Benda pada desktop"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Seret ke tempat yang anda mahu. Titik di sudut menunjukkan apa yang boleh dilakukan oleh setiap satu."
+
+msgid "Clock"
+msgstr "Jam"
+
+msgid "Photo frame"
+msgstr "Bingkai foto"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Calendar"
+msgstr "Kalendar"
+
+msgid "App on the desktop"
+msgstr "Aplikasi pada desktop"
+
+msgid "Lock in place"
+msgstr "Kunci di tempatnya"
+
+msgid "With hands"
+msgstr "Dengan jarum"
+
+msgid "Choose a folder"
+msgstr "Pilih folder"
+
+msgid "Write something"
+msgstr "Tulis sesuatu"
+
+msgid "Weather"
+msgstr "Cuaca"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Cuaca di sesebuah bandar, daripada Open-Meteo.com. Perkhidmatan itu melihat bandar dan alamat internet anda. Percuma untuk kegunaan peribadi."
+
+msgid "Town"
+msgstr "Bandar"
+
+msgid "Degrees Fahrenheit"
+msgstr "Darjah Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Pilih bandar dalam tetapan sambungan tambahan ini"
+
+msgid "Clear sky"
+msgstr "Cerah"
+
+msgid "Partly cloudy"
+msgstr "Separa mendung"
+
+msgid "Cloudy"
+msgstr "Mendung"
+
+msgid "Fog"
+msgstr "Kabus"
+
+msgid "Rain"
+msgstr "Hujan"
+
+msgid "Snow"
+msgstr "Salji"
+
+msgid "Thunderstorm"
+msgstr "Ribut petir"
+
+msgid "Wind"
+msgstr "Angin"
+
+msgid "Humidity"
+msgstr "Kelembapan"
+
+msgid "Breaks"
+msgstr "Rehat"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Mengingatkan anda untuk berdiri dan mengalihkan pandangan daripada skrin"
+
+msgid "Time between breaks"
+msgstr "Masa antara rehat"
+
+msgid "Time for a break"
+msgstr "Masa untuk berehat"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Berdiri, regangkan badan dan pandang jauh."
+
+msgid "I had a break"
+msgstr "Saya sudah berehat"
+
+msgid "World time"
+msgstr "Waktu dunia"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Waktu di bandar lain. Carian juga mengetahuinya: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Bandar, dipisahkan dengan koma"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Versi baharu meminta lebih banyak. Ia kekal mati sehingga anda membenarkannya."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Komputer ini tidak dapat membuat ruang tertutup, jadi hanya sambungan tambahan Plumora yang berjalan. Program bubblewrap tiada atau tidak boleh berfungsi."
+
+msgid "It was not installed"
+msgstr "Ia tidak dipasang"
+
+msgid "Allow and turn on"
+msgstr "Benarkan dan hidupkan"
+
+msgid "Turn off"
+msgstr "Matikan"
+
+msgid "This link leads out of your visible folders"
+msgstr "Pautan ini menuju ke luar folder anda yang kelihatan"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Namakan semula fail ini dahulu. Namanya rosak"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Sambungan tambahan lain dengan nama ini sudah ada. Pembuatnya:"
+
+msgid "Replace it"
+msgstr "Gantikan"
+
+msgid "Lock screen"
+msgstr "Skrin kunci"
+
+msgid "Screensaver"
+msgstr "Penyelamat skrin"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ia muncul apabila tiada sesiapa menggunakan komputer buat seketika. Kekunci atau penuding menamatkannya."
+
+msgid "Folder with the pictures"
+msgstr "Folder gambar"
+
+msgid "Unlocks without a password within"
+msgstr "Dibuka tanpa kata laluan selama"
+
+msgid "Digits"
+msgstr "Digit"
+
+msgid "Hands"
+msgstr "Jarum"
+
+msgid "Size of the clock"
+msgstr "Saiz jam"
+
+msgid "Clock with seconds"
+msgstr "Jam dengan saat"
+
+msgid "Date below the clock"
+msgstr "Tarikh di bawah jam"
+
+msgid "Note for others"
+msgstr "Nota untuk orang lain"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Semua orang boleh membacanya semasa skrin dikunci, contohnya “Balik pukul tiga”."
+
+msgid "Blurred wallpaper"
+msgstr "Kertas dinding kabur"
+
+msgid "What plays, with its buttons"
+msgstr "Apa yang dimainkan, dengan butangnya"
+
+msgid "How many messages have come"
+msgstr "Berapa banyak pemberitahuan diterima"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Butang tidur dan matikan"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Guna skrin kunci lama (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Skrin tidak dikunci"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Tiada skrin kunci dapat dimulakan. Log keluar sebelum anda meninggalkan komputer."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Akaun ini sudah tamat tempoh. Tanya orang yang menjaga komputer."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Kata laluan tidak dapat diperiksa sekarang. Cuba lagi."
+
+msgid "Switch person"
+msgstr "Tukar pengguna"
+
+msgid "Press again"
+msgstr "Tekan sekali lagi"
+
+msgid "Mute"
+msgstr "Senyapkan"
+
+msgid "Shuffle"
+msgstr "Rombak susunan"
+
+msgid "Repeat"
+msgstr "Ulang"
 
 msgid "It did not work: {}"
 msgstr "Tidak berjaya: {}"
@@ -2493,3 +2856,6 @@ msgstr "Lihat ke dalam kamera…"
 
 msgid "Once more"
 msgstr "Sekali lagi"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Pembaca skrin “Orca” membaca dengan kuat apa yang ada pada skrin. Ia belum dipasang. Pasang?"

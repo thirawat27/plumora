@@ -202,8 +202,8 @@ msgstr "സിസ്റ്റം ശബ്ദങ്ങൾ"
 msgid "Text size"
 msgstr "അക്ഷര വലുപ്പം"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "പ്രോഗ്രാമുകളിലെ അക്ഷരങ്ങൾക്ക്. എല്ലാം വലുതാക്കാൻ ഡിസ്പ്ലേ ഉപയോഗിക്കുക."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ഡെസ്ക്ടോപ്പിനും പ്രോഗ്രാമുകളിലെ എഴുത്തിനും. എല്ലാം വലുതാക്കാൻ ഡിസ്പ്ലേ ഉപയോഗിക്കുക."
 
 msgid "Pointer size"
 msgstr "പോയിന്റർ വലുപ്പം"
@@ -376,8 +376,8 @@ msgstr "ക്രമീകരണം തിരയുക"
 msgid "Wallpaper"
 msgstr "വാൾപേപ്പർ"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
@@ -628,8 +628,8 @@ msgstr "തുടക്കത്തിൽ"
 msgid "In the middle"
 msgstr "നടുവിൽ"
 
-msgid "Hide it while it is not used"
-msgstr "ഉപയോഗിക്കാത്തപ്പോൾ മറയ്ക്കുക"
+msgid "Hide the bar"
+msgstr "ബാർ ഒളിപ്പിക്കുക"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "പോയിന്റർ സ്ക്രീനിന്റെ വക്കിലേക്ക് നീക്കിയാൽ അത് തിരികെ വരും."
@@ -1072,8 +1072,8 @@ msgstr "ക്രമമില്ലാതെ"
 msgid "Another picture in the evening"
 msgstr "വൈകുന്നേരം മറ്റൊരു ചിത്രം"
 
-msgid "On this screen"
-msgstr "ഈ സ്ക്രീനിൽ"
+msgid "For the screen"
+msgstr "ഏത് സ്ക്രീനിന്"
 
 msgid "All"
 msgstr "എല്ലാം"
@@ -1276,7 +1276,7 @@ msgstr "സ്ക്രീൻ നിറയ്ക്കുക"
 msgid "Roll up"
 msgstr "ചുരുട്ടുക"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "ചെറുതാക്കുക"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "പകരം, ഏത് ജാലകത്തിന് നിങ്ങ�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab കാണിക്കുന്നത്"
 
-msgid "List"
+msgid "As a list"
 msgstr "പട്ടിക"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "പോയിന്റർ മൂലയിൽ കാത്തിരിക�
 msgid "Gestures on the touchpad"
 msgstr "ടച്ച്പാഡിലെ ആംഗ്യങ്ങൾ"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "വിരലുകൾ"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "മുഴുവൻ സ്ക്രീൻ"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl അമർത്തിയാൽ പോയിന്റർ എവിടെയെന്ന് കാണിക്കും"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "കൂട്ടുക, കുറയ്ക്കുക"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "വലത് ക്ലിക്ക്"
 msgid "Drag"
 msgstr "വലിക്കുക"
 
-msgid "Move away"
-msgstr "നീക്കി മാറ്റുക"
+msgid "To another corner"
+msgstr "മറ്റൊരു മൂലയിലേക്ക് നീക്കുക"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ഉദാഹരണം: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ഈ കമ്പ്യൂട്ടറിൽ അങ്ങനെയൊരു പ്രോഗ്രാം ഇല്ല."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml ഫയൽ നിങ്ങളുടെ സ്വന്തമാണ്, അതിനാൽ ഇവിടെ മാറ്റുന്നത് ബാധകമാകില്ല."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "പകരം വയ്ക്കുക"
 msgid "Skip"
 msgstr "ഒഴിവാക്കുക"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "പകർത്തുന്നു …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "നീക്കുന്നു …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ഇത് ചെയ്യാൻ നിങ്ങൾക്ക് അനു
 msgid "The disk is full."
 msgstr "ഡിസ്ക് നിറഞ്ഞു."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "അത് ഇനി അവിടെയില്ല."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "മറുപടി"
 msgid "Send"
 msgstr "അയയ്ക്കുക"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-ത്തിലും ഉച്ചത്തിൽ"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "മുന്നിൽ വലത്"
 msgid "Center"
 msgstr "നടുവിൽ"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "ബാസ്"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "ഇപ്പോൾ പ്ലേ ചെയ്യുകയോ റെക്
 msgid "Like all others"
 msgstr "മറ്റെല്ലാം പോലെ"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ശബ്ദ സംവിധാനം പ്രതികരിക്കുന്നില്ല"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "ഡിവൈസ് കുത്തുമ്പോഴുള്ള ശബ�
 msgid "Sound when pulled out"
 msgstr "ഡിവൈസ് ഊരുമ്പോഴുള്ള ശബ്ദം"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "ബാറ്ററി തീരുമ്പോഴുള്ള ശബ്ദം"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "പ്രോഗ്രാമുകൾ അടയ്ക്കുന്ന�
 msgid "These are still open. They may have something that is not saved."
 msgstr "ഇവ ഇപ്പോഴും തുറന്നിരിക്കുന്നു. സേവ് ചെയ്യാത്ത എന്തെങ്കിലും ഇവയിൽ ഉണ്ടാകാം."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "എന്തോ ഇപ്പോഴും പ്രവർത്തിക്കുന്നു, കാത്തിരിക്കാൻ ആവശ്യപ്പെടുന്നു."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ഫേംവെയർ ക്രമീകരണങ്ങളിലേക�
 
 msgid "Restart into {}"
 msgstr "{}-ലേക്ക് പുനരാരംഭിക്കുക"
-
-msgid "Switch to another person"
-msgstr "മറ്റൊരു ഉപയോക്താവിലേക്ക് മാറുക"
 
 msgid "Copy a report about this computer"
 msgstr "ഈ കമ്പ്യൂട്ടറിനെക്കുറിച്ചുള്ള റിപ്പോർട്ട് പകർത്തുക"
@@ -2200,7 +2197,7 @@ msgstr "സ്ക്രോൾ ചെയ്യുന്നത്"
 msgid "Two fingers"
 msgstr "രണ്ടു വിരൽ"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "വക്ക്"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "കട്ടിയുള്ള വരയ്ക്കുള്ള മർ�
 
 msgid "Light"
 msgstr "ലഘുവായി"
+
+msgid "Firm"
+msgstr "അമർത്തി"
 
 msgid "Lower button of the pen"
 msgstr "പേനയുടെ താഴത്തെ ബട്ടൺ"
@@ -2368,7 +2368,7 @@ msgstr "ചേർക്കുക"
 msgid "Remind me of appointments"
 msgstr "അപ്പോയിന്റ്മെന്റുകൾ ഓർമ്മിപ്പിക്കുക"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "എത്ര നേരം മുമ്പ്"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "കലണ്ടറുകളുള്ള ഫോൾഡർ"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "അവിടെ ഇടുന്ന .ics എന്ന് അവസാനിക്കുന്ന ഫയലുകൾ കലണ്ടറിൽ കാണിക്കും."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ഇത് മറ്റൊരു ഡിസ്കാണ്, അതിനാൽ അതിലുള്ളതൊന്നും ഇല്ലാതാക്കിയിട്ടില്ല."
+
+msgid "When not in use"
+msgstr "ഉപയോഗിക്കാത്തപ്പോൾ"
+
+msgid "Under a window"
+msgstr "ജാലകത്തിനടിയിലാകുമ്പോൾ"
+
+msgid "Main screen"
+msgstr "പ്രധാന സ്ക്രീൻ"
+
+msgid "At the end"
+msgstr "അവസാനം"
+
+msgid "Size of the bar"
+msgstr "ബാറിന്റെ വലുപ്പം"
+
+msgid "Arrange the bar"
+msgstr "ബാർ അടുക്കുക"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ഒരു ഭാഗം തിരഞ്ഞെടുത്ത്, അമ്പടയാളങ്ങൾകൊണ്ട് നീക്കുക അല്ലെങ്കിൽ എടുത്തുമാറ്റുക."
+
+msgid "Screens with the bar"
+msgstr "ബാർ ഉള്ള സ്ക്രീനുകൾ"
+
+msgid "More bars"
+msgstr "കൂടുതൽ ബാറുകൾ"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ഒരു വക്കിലെ ബാർ മാറ്റാനോ അവിടെ ഒന്ന് ചേർക്കാനോ ആ വക്ക് തിരഞ്ഞെടുക്കുക."
+
+msgid "Show the bars of"
+msgstr "ഏത് സ്ക്രീനിന്റെ ബാറുകൾ കാണിക്കണം"
+
+msgid "This screen has its own bars"
+msgstr "ഈ സ്ക്രീനിന് സ്വന്തം ബാറുകളുണ്ട്"
+
+msgid "Remove this bar"
+msgstr "ഈ ബാർ നീക്കുക"
+
+msgid "As on the first day"
+msgstr "ആദ്യ ദിവസത്തെപ്പോലെ"
+
+msgid "Settings of the bar"
+msgstr "ബാറിന്റെ ക്രമീകരണങ്ങൾ"
+
+msgid "What goes on now"
+msgstr "ഇപ്പോൾ നടക്കുന്നത്"
+
+msgid "Network, sound and battery"
+msgstr "നെറ്റ്‌വർക്ക്, ശബ്ദം, ബാറ്ററി"
+
+msgid "Line"
+msgstr "വര"
+
+msgid "Free space"
+msgstr "ഒഴിവിടം"
+
+msgid "Next month"
+msgstr "അടുത്ത മാസം"
+
+msgid "Previous month"
+msgstr "കഴിഞ്ഞ മാസം"
+
+msgid "Play"
+msgstr "പ്ലേ ചെയ്യുക"
+
+msgid "Forget this group"
+msgstr "ഈ ഗ്രൂപ്പ് മറക്കുക"
+
+msgid "Results"
+msgstr "ഫലങ്ങൾ"
+
+msgid "Your own color"
+msgstr "സ്വന്തം നിറം"
+
+msgid "Go to the bar"
+msgstr "ബാറിലേക്ക് പോകുക"
+
+msgid "Screen reader"
+msgstr "സ്ക്രീൻ റീഡർ"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca സ്ക്രീൻ റീഡർ സ്ക്രീനിലുള്ളത് വായിച്ചുകേൾപ്പിക്കും."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "സ്ക്രീൻ റീഡർ ഇതുവരെ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. “orca” പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക."
+
+msgid "Minimized"
+msgstr "ചെറുതാക്കിയത്"
+
+msgid "Extensions"
+msgstr "എക്സ്റ്റൻഷനുകൾ"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ഓരോന്നും അടച്ച ഇടത്തിലാണ് പ്രവർത്തിക്കുന്നത്, നിങ്ങൾ അനുവദിക്കുന്നത് മാത്രമേ കിട്ടൂ. അത് പരാജയപ്പെട്ടാലും ഡെസ്ക്ടോപ്പ് തുടരും."
+
+msgid "It was turned off"
+msgstr "അത് ഓഫാക്കി"
+
+msgid "It ended with an error"
+msgstr "അത് പിശകോടെ അവസാനിച്ചു"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "അതിന് അടച്ച ഇടം വേണം, ഇവിടെ അത് സാധ്യമല്ല"
+
+msgid "It sent too much at once"
+msgstr "അത് ഒറ്റയടിക്ക് വളരെയധികം പറഞ്ഞു"
+
+msgid "What it said could not be understood"
+msgstr "അത് പറഞ്ഞത് മനസ്സിലാക്കാനായില്ല"
+
+msgid "It no longer answered"
+msgstr "അത് പിന്നെ പ്രതികരിച്ചില്ല"
+
+msgid "It used too much of the computer"
+msgstr "അത് കമ്പ്യൂട്ടർ വളരെയധികം ഉപയോഗിച്ചു"
+
+msgid "Install from a file"
+msgstr "ഫയലിൽനിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
+
+msgid "Install from a folder"
+msgstr "ഫോൾഡറിൽനിന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക"
+
+msgid "It asks for"
+msgstr "അത് ആവശ്യപ്പെടുന്നത്"
+
+msgid "It asks for nothing but to be shown"
+msgstr "കാണിക്കപ്പെടുക എന്നതല്ലാതെ ഒന്നും ആവശ്യപ്പെടുന്നില്ല"
+
+msgid "Use the internet and the home network"
+msgstr "ഇന്റർനെറ്റും വീട്ടിലെ നെറ്റ്‌വർക്കും ഉപയോഗിക്കുക"
+
+msgid "Read the folder"
+msgstr "ഫോൾഡർ വായിക്കുക"
+
+msgid "Put texts into the clipboard"
+msgstr "ക്ലിപ്പ്ബോർഡിൽ എഴുത്ത് വയ്ക്കുക"
+
+msgid "Start apps and open web pages"
+msgstr "ആപ്പുകൾ തുടങ്ങുകയും വെബ് പേജുകൾ തുറക്കുകയും ചെയ്യുക"
+
+msgid "Show messages"
+msgstr "അറിയിപ്പുകൾ കാണിക്കുക"
+
+msgid "See what you type into the search"
+msgstr "തിരയലിൽ നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നത് കാണുക"
+
+msgid "Read files that you choose for it"
+msgstr "നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫയലുകൾ വായിക്കുക"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ഇടയ്ക്കിടെ ഉണരുക, അത് ബാറ്ററി ഉപയോഗിക്കും"
+
+msgid "Things on the desktop"
+msgstr "ഡെസ്ക്ടോപ്പിലെ വസ്തുക്കൾ"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "വേണ്ടിടത്തേക്ക് വലിച്ചിടുക. ഓരോന്നിനും ചെയ്യാവുന്നത് അതിന്റെ മൂലയിലെ കുത്തുകൾ കാണിക്കും."
+
+msgid "Clock"
+msgstr "ക്ലോക്ക്"
+
+msgid "Photo frame"
+msgstr "ഫോട്ടോ ഫ്രെയിം"
+
+msgid "Note"
+msgstr "കുറിപ്പ്"
+
+msgid "Calendar"
+msgstr "കലണ്ടർ"
+
+msgid "App on the desktop"
+msgstr "ഡെസ്ക്ടോപ്പിലെ ആപ്പ്"
+
+msgid "Lock in place"
+msgstr "സ്ഥാനത്ത് ഉറപ്പിക്കുക"
+
+msgid "With hands"
+msgstr "സൂചികളോടെ"
+
+msgid "Choose a folder"
+msgstr "ഫോൾഡർ തിരഞ്ഞെടുക്കുക"
+
+msgid "Write something"
+msgstr "എന്തെങ്കിലും എഴുതുക"
+
+msgid "Weather"
+msgstr "കാലാവസ്ഥ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ഒരു പട്ടണത്തിലെ കാലാവസ്ഥ, Open-Meteo.com-ൽനിന്ന്. ആ സേവനം പട്ടണവും നിങ്ങളുടെ ഇന്റർനെറ്റ് വിലാസവും കാണും. സ്വകാര്യ ഉപയോഗത്തിന് സൗജന്യമാണ്."
+
+msgid "Town"
+msgstr "പട്ടണം"
+
+msgid "Degrees Fahrenheit"
+msgstr "ഡിഗ്രി ഫാരൻഹൈറ്റ്"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ഈ എക്സ്റ്റൻഷന്റെ ക്രമീകരണങ്ങളിൽ ഒരു പട്ടണം തിരഞ്ഞെടുക്കുക"
+
+msgid "Clear sky"
+msgstr "തെളിഞ്ഞത്"
+
+msgid "Partly cloudy"
+msgstr "ഭാഗികമായി മേഘാവൃതം"
+
+msgid "Cloudy"
+msgstr "മേഘാവൃതം"
+
+msgid "Fog"
+msgstr "മൂടൽമഞ്ഞ്"
+
+msgid "Rain"
+msgstr "മഴ"
+
+msgid "Snow"
+msgstr "മഞ്ഞുവീഴ്ച"
+
+msgid "Thunderstorm"
+msgstr "ഇടിമിന്നൽ"
+
+msgid "Wind"
+msgstr "കാറ്റ്"
+
+msgid "Humidity"
+msgstr "ഈർപ്പം"
+
+msgid "Breaks"
+msgstr "ഇടവേളകൾ"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "എഴുന്നേൽക്കാനും സ്ക്രീനിൽനിന്ന് കണ്ണെടുക്കാനും ഓർമ്മിപ്പിക്കും"
+
+msgid "Time between breaks"
+msgstr "ഇടവേളകൾക്കിടയിലെ സമയം"
+
+msgid "Time for a break"
+msgstr "ഇടവേളയ്ക്ക് സമയമായി"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "എഴുന്നേറ്റ് ഒന്ന് നിവരുക, ദൂരേക്ക് നോക്കുക."
+
+msgid "I had a break"
+msgstr "ഞാൻ ഇടവേള എടുത്തു"
+
+msgid "World time"
+msgstr "ലോക സമയം"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "മറ്റു പട്ടണങ്ങളിലെ സമയം. തിരയലിനും ഇത് അറിയാം: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "പട്ടണങ്ങൾ, കോമ ഇട്ട് വേർതിരിച്ച്"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "പുതിയ പതിപ്പ് കൂടുതൽ ആവശ്യപ്പെടുന്നു. നിങ്ങൾ അത് അനുവദിക്കുംവരെ അത് ഓഫായിരിക്കും."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ഈ കമ്പ്യൂട്ടറിന് അടച്ച ഇടങ്ങൾ ഉണ്ടാക്കാനാവില്ല, അതിനാൽ Plumora-യുടെ എക്സ്റ്റൻഷനുകൾ മാത്രം പ്രവർത്തിക്കും. bubblewrap പ്രോഗ്രാം ഇല്ല, അല്ലെങ്കിൽ അതിന് പ്രവർത്തിക്കാനാവില്ല."
+
+msgid "It was not installed"
+msgstr "അത് ഇൻസ്റ്റാൾ ആയില്ല"
+
+msgid "Allow and turn on"
+msgstr "അനുവദിച്ച് ഓണാക്കുക"
+
+msgid "Turn off"
+msgstr "ഓഫാക്കുക"
+
+msgid "This link leads out of your visible folders"
+msgstr "ഈ ലിങ്ക് നിങ്ങളുടെ കാണാവുന്ന ഫോൾഡറുകൾക്ക് പുറത്തേക്ക് പോകുന്നു"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ആദ്യം ഈ ഫയലിന്റെ പേര് മാറ്റുക. അതിന്റെ പേര് കേടായതാണ്"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ഇതേ പേരിലുള്ള മറ്റൊരു എക്സ്റ്റൻഷൻ ഇവിടെ ഇതിനകം ഉണ്ട്. അതിന്റെ നിർമ്മാതാവ്:"
+
+msgid "Replace it"
+msgstr "പകരം വയ്ക്കുക"
+
+msgid "Lock screen"
+msgstr "ലോക്ക് സ്ക്രീൻ"
+
+msgid "Screensaver"
+msgstr "സ്ക്രീൻസേവർ"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "കുറച്ചുനേരം ആരും കമ്പ്യൂട്ടർ ഉപയോഗിക്കാതിരിക്കുമ്പോൾ വരും. ഒരു കീയോ പോയിന്ററോ അത് അവസാനിപ്പിക്കും."
+
+msgid "Folder with the pictures"
+msgstr "ചിത്രങ്ങളുള്ള ഫോൾഡർ"
+
+msgid "Unlocks without a password within"
+msgstr "പാസ്‌വേഡ് ഇല്ലാതെ തുറക്കാവുന്ന സമയം"
+
+msgid "Digits"
+msgstr "അക്കങ്ങൾ"
+
+msgid "Hands"
+msgstr "സൂചികൾ"
+
+msgid "Size of the clock"
+msgstr "ക്ലോക്കിന്റെ വലുപ്പം"
+
+msgid "Clock with seconds"
+msgstr "സെക്കൻഡുള്ള ക്ലോക്ക്"
+
+msgid "Date below the clock"
+msgstr "ക്ലോക്കിനു താഴെ തീയതി"
+
+msgid "Note for others"
+msgstr "മറ്റുള്ളവർക്കുള്ള കുറിപ്പ്"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "സ്ക്രീൻ ലോക്കായിരിക്കുമ്പോൾ എല്ലാവർക്കും വായിക്കാം, ഉദാ. “മൂന്നു മണിക്ക് തിരിച്ചെത്തും”."
+
+msgid "Blurred wallpaper"
+msgstr "മങ്ങിച്ച വാൾപേപ്പർ"
+
+msgid "What plays, with its buttons"
+msgstr "ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്, ബട്ടണുകളോടെ"
+
+msgid "How many messages have come"
+msgstr "എത്ര അറിയിപ്പുകൾ വന്നു"
+
+msgid "Buttons to sleep and shut down"
+msgstr "മയങ്ങാനും ഷട്ട് ഡൗൺ ചെയ്യാനുമുള്ള ബട്ടണുകൾ"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "പഴയ ലോക്ക് സ്ക്രീൻ ഉപയോഗിക്കുക (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "സ്ക്രീൻ ലോക്ക് ചെയ്തിട്ടില്ല"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "ലോക്ക് സ്ക്രീൻ ഒന്നും തുടങ്ങാനായില്ല. കമ്പ്യൂട്ടർ വിട്ടുപോകും മുമ്പ് ലോഗൗട്ട് ചെയ്യുക."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ഈ അക്കൗണ്ടിന്റെ കാലാവധി കഴിഞ്ഞു. കമ്പ്യൂട്ടർ നോക്കിനടത്തുന്നയാളോട് ചോദിക്കുക."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "ഇപ്പോൾ പാസ്‌വേഡ് പരിശോധിക്കാനാവില്ല. വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Switch person"
+msgstr "ഉപയോക്താവിനെ മാറ്റുക"
+
+msgid "Press again"
+msgstr "വീണ്ടും അമർത്തുക"
+
+msgid "Mute"
+msgstr "നിശബ്ദമാക്കുക"
+
+msgid "Shuffle"
+msgstr "ക്രമരഹിതം"
+
+msgid "Repeat"
+msgstr "ആവർത്തിക്കുക"
 
 msgid "It did not work: {}"
 msgstr "നടന്നില്ല: {}"
@@ -2493,3 +2856,6 @@ msgstr "ക്യാമറയിലേക്ക് നോക്കുക…"
 
 msgid "Once more"
 msgstr "ഒന്നുകൂടി"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "“Orca” സ്ക്രീൻ റീഡർ സ്ക്രീനിലുള്ളത് ഉറക്കെ വായിക്കും. അത് ഇതുവരെ ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. ഇൻസ്റ്റാൾ ചെയ്യണോ?"

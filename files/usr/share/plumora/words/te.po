@@ -202,8 +202,8 @@ msgstr "సిస్టమ్ శబ్దాలు"
 msgid "Text size"
 msgstr "అక్షరాల పరిమాణం"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "ప్రోగ్రామ్‌లలోని అక్షరాల కోసం. అన్నింటినీ పెద్దవి చేయడానికి డిస్‌ప్లే వాడండి."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "డెస్క్‌టాప్ కోసం, ప్రోగ్రామ్‌లలోని వచనం కోసం. అన్నింటినీ పెద్దవిగా చేయడానికి డిస్‌ప్లే వాడండి."
 
 msgid "Pointer size"
 msgstr "పాయింటర్ పరిమాణం"
@@ -376,8 +376,8 @@ msgstr "సెట్టింగ్ వెతకండి"
 msgid "Wallpaper"
 msgstr "వాల్‌పేపర్"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "చిత్రం ఎంచుకో"
@@ -628,8 +628,8 @@ msgstr "మొదట్లో"
 msgid "In the middle"
 msgstr "మధ్యలో"
 
-msgid "Hide it while it is not used"
-msgstr "వాడనప్పుడు దాచు"
+msgid "Hide the bar"
+msgstr "పట్టీని దాచు"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "పాయింటర్‌ను తెర అంచుకు తీసుకెళ్తే అది తిరిగి వస్తుంది."
@@ -1072,8 +1072,8 @@ msgstr "యాదృచ్ఛిక క్రమంలో"
 msgid "Another picture in the evening"
 msgstr "సాయంత్రం మరో చిత్రం"
 
-msgid "On this screen"
-msgstr "ఈ తెరపై"
+msgid "For the screen"
+msgstr "ఏ తెరకు"
 
 msgid "All"
 msgstr "అన్నీ"
@@ -1276,7 +1276,7 @@ msgstr "తెర నింపు"
 msgid "Roll up"
 msgstr "పైకి చుట్టు"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "కనిష్ఠీకరించు"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "బదులుగా ఏ విండో మిమ్మల్ని �
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab చూపేది"
 
-msgid "List"
+msgid "As a list"
 msgstr "జాబితా"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "పాయింటర్ మూలలో వేచే సమయం"
 msgid "Gestures on the touchpad"
 msgstr "టచ్‌ప్యాడ్ సంజ్ఞలు"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "వేళ్లు"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "మొత్తం తెర"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl పాయింటర్ ఎక్కడుందో చూపుతుంది"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "ఎక్కువ, తక్కువ చేయి"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "కుడి క్లిక్"
 msgid "Drag"
 msgstr "లాగు"
 
-msgid "Move away"
-msgstr "పక్కకు తొలగు"
+msgid "To another corner"
+msgstr "మరో మూలకు తరలించు"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ఉదాహరణకు: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ఈ కంప్యూటర్‌లో అలాంటి ప్రోగ్రామ్ లేదు."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml ఫైల్ మీ సొంతం, కాబట్టి ఇక్కడ చేసే మార్పులు వర్తించవు."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "భర్తీ చేయి"
 msgid "Skip"
 msgstr "దాటవేయి"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "కాపీ అవుతోంది …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "తరలిస్తోంది …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ఇది చేయడానికి మీకు హక్కు ల�
 msgid "The disk is full."
 msgstr "డిస్క్ నిండింది."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "అది ఇక అక్కడ లేదు."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "జవాబివ్వు"
 msgid "Send"
 msgstr "పంపు"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 % కంటే ఎక్కువ ధ్వని"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "ముందు కుడి"
 msgid "Center"
 msgstr "మధ్య"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "బేస్"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "ఇప్పుడు ప్లే లేదా రికార్డ్
 msgid "Like all others"
 msgstr "మిగతా అన్నింటిలాగే"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ధ్వని వ్యవస్థ స్పందించడం లేదు"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "పరికరం పెట్టినప్పటి శబ్దం"
 msgid "Sound when pulled out"
 msgstr "పరికరం తీసినప్పటి శబ్దం"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "బ్యాటరీ ఖాళీ అయినప్పటి శబ్దం"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "ప్రోగ్రామ్‌లు మూసుకుంటున�
 msgid "These are still open. They may have something that is not saved."
 msgstr "ఇవి ఇంకా తెరిచే ఉన్నాయి. వాటిలో సేవ్ చేయనిది ఏదైనా ఉండవచ్చు."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "ఏదో ఇంకా పని చేస్తూ, వేచి ఉండమని కోరుతోంది."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ఫర్మ్‌వేర్ సెట్టింగ్‌లలో�
 
 msgid "Restart into {}"
 msgstr "{} లోకి పునఃప్రారంభించు"
-
-msgid "Switch to another person"
-msgstr "మరో వినియోగదారుకు మారు"
 
 msgid "Copy a report about this computer"
 msgstr "ఈ కంప్యూటర్ నివేదిక కాపీ చేయి"
@@ -2200,7 +2197,7 @@ msgstr "స్క్రోల్ చేసే విధానం"
 msgid "Two fingers"
 msgstr "రెండు వేళ్లు"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "అంచు"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "మందపాటి గీతకు ఒత్తిడి"
 
 msgid "Light"
 msgstr "తేలికగా"
+
+msgid "Firm"
+msgstr "గట్టిగా"
 
 msgid "Lower button of the pen"
 msgstr "పెన్ కింది బటన్"
@@ -2368,7 +2368,7 @@ msgstr "జోడించు"
 msgid "Remind me of appointments"
 msgstr "అపాయింట్‌మెంట్‌లను గుర్తుచేయి"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "ఎంత ముందుగా"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "క్యాలెండర్‌లు ఉన్న ఫోల్డర�
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "ఇందులో పెట్టిన .ics తో ముగిసే ఫైళ్లు క్యాలెండర్‌లో కనిపిస్తాయి."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ఇది వేరే డిస్క్, కాబట్టి దానిలో ఏదీ తొలగించలేదు."
+
+msgid "When not in use"
+msgstr "వాడకంలో లేనప్పుడు"
+
+msgid "Under a window"
+msgstr "విండో కిందకు వచ్చినప్పుడు"
+
+msgid "Main screen"
+msgstr "ప్రధాన తెర"
+
+msgid "At the end"
+msgstr "చివరలో"
+
+msgid "Size of the bar"
+msgstr "పట్టీ పరిమాణం"
+
+msgid "Arrange the bar"
+msgstr "పట్టీని అమర్చు"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ఒక భాగాన్ని ఎంచుకుని, బాణాలతో కదపండి లేదా తీసివేయండి."
+
+msgid "Screens with the bar"
+msgstr "పట్టీ ఉన్న తెరలు"
+
+msgid "More bars"
+msgstr "మరిన్ని పట్టీలు"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ఏదైనా అంచులోని పట్టీని మార్చడానికి లేదా అక్కడ ఒకటి చేర్చడానికి ఆ అంచును ఎంచుకోండి."
+
+msgid "Show the bars of"
+msgstr "దేని పట్టీలు చూపాలి"
+
+msgid "This screen has its own bars"
+msgstr "ఈ తెరకు సొంత పట్టీలు ఉన్నాయి"
+
+msgid "Remove this bar"
+msgstr "ఈ పట్టీని తీసివేయి"
+
+msgid "As on the first day"
+msgstr "మొదటి రోజులా"
+
+msgid "Settings of the bar"
+msgstr "పట్టీ సెట్టింగ్‌లు"
+
+msgid "What goes on now"
+msgstr "ఇప్పుడు జరుగుతున్నవి"
+
+msgid "Network, sound and battery"
+msgstr "నెట్‌వర్క్, ధ్వని, బ్యాటరీ"
+
+msgid "Line"
+msgstr "గీత"
+
+msgid "Free space"
+msgstr "ఖాళీ స్థలం"
+
+msgid "Next month"
+msgstr "వచ్చే నెల"
+
+msgid "Previous month"
+msgstr "గత నెల"
+
+msgid "Play"
+msgstr "ప్లే"
+
+msgid "Forget this group"
+msgstr "ఈ గుంపును మర్చిపో"
+
+msgid "Results"
+msgstr "ఫలితాలు"
+
+msgid "Your own color"
+msgstr "మీ సొంత రంగు"
+
+msgid "Go to the bar"
+msgstr "పట్టీకి వెళ్లు"
+
+msgid "Screen reader"
+msgstr "స్క్రీన్ రీడర్"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca స్క్రీన్ రీడర్ తెరపై ఉన్నదాన్ని చదివి వినిపిస్తుంది."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "స్క్రీన్ రీడర్ ఇంకా ఇన్‌స్టాల్ కాలేదు. “orca” ప్యాకేజీని ఇన్‌స్టాల్ చేయండి."
+
+msgid "Minimized"
+msgstr "కనిష్ఠీకరించబడింది"
+
+msgid "Extensions"
+msgstr "ఎక్స్‌టెన్షన్‌లు"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ప్రతిదీ మూసిన గదిలో నడుస్తుంది, మీరు అనుమతించినవే పొందుతుంది. అది విఫలమైనా డెస్క్‌టాప్ కొనసాగుతుంది."
+
+msgid "It was turned off"
+msgstr "అది ఆపివేయబడింది"
+
+msgid "It ended with an error"
+msgstr "అది లోపంతో ముగిసింది"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "దానికి మూసిన గది కావాలి, అది ఇక్కడ సాధ్యం కాదు"
+
+msgid "It sent too much at once"
+msgstr "అది ఒక్కసారే చాలా ఎక్కువ చెప్పింది"
+
+msgid "What it said could not be understood"
+msgstr "అది చెప్పినది అర్థం కాలేదు"
+
+msgid "It no longer answered"
+msgstr "అది ఇక స్పందించలేదు"
+
+msgid "It used too much of the computer"
+msgstr "అది కంప్యూటర్‌ను చాలా ఎక్కువ వాడింది"
+
+msgid "Install from a file"
+msgstr "ఫైల్ నుండి ఇన్‌స్టాల్ చేయి"
+
+msgid "Install from a folder"
+msgstr "ఫోల్డర్ నుండి ఇన్‌స్టాల్ చేయి"
+
+msgid "It asks for"
+msgstr "ఇది కోరేవి"
+
+msgid "It asks for nothing but to be shown"
+msgstr "చూపించడం తప్ప ఇది ఏమీ కోరదు"
+
+msgid "Use the internet and the home network"
+msgstr "ఇంటర్నెట్, ఇంటి నెట్‌వర్క్ వాడటం"
+
+msgid "Read the folder"
+msgstr "ఫోల్డర్ చదవడం"
+
+msgid "Put texts into the clipboard"
+msgstr "క్లిప్‌బోర్డ్‌లో వచనం పెట్టడం"
+
+msgid "Start apps and open web pages"
+msgstr "యాప్‌లు, వెబ్ పేజీలు తెరవడం"
+
+msgid "Show messages"
+msgstr "నోటిఫికేషన్‌లు చూపడం"
+
+msgid "See what you type into the search"
+msgstr "మీరు వెతుకులాటలో టైప్ చేసేది చూడటం"
+
+msgid "Read files that you choose for it"
+msgstr "మీరు దాని కోసం ఎంచుకున్న ఫైళ్లు చదవడం"
+
+msgid "Wake up often, which uses the battery"
+msgstr "తరచూ మేల్కొనడం, అది బ్యాటరీ వాడుతుంది"
+
+msgid "Things on the desktop"
+msgstr "డెస్క్‌టాప్‌పై వస్తువులు"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "కావలసిన చోటికి లాగండి. మూలలోని చుక్కలు ఒక్కొక్కటి ఏం చేయగలదో చూపుతాయి."
+
+msgid "Clock"
+msgstr "గడియారం"
+
+msgid "Photo frame"
+msgstr "ఫోటో ఫ్రేమ్"
+
+msgid "Note"
+msgstr "గమనిక"
+
+msgid "Calendar"
+msgstr "క్యాలెండర్"
+
+msgid "App on the desktop"
+msgstr "డెస్క్‌టాప్‌పై యాప్"
+
+msgid "Lock in place"
+msgstr "చోటులో లాక్ చేయి"
+
+msgid "With hands"
+msgstr "ముళ్లతో"
+
+msgid "Choose a folder"
+msgstr "ఫోల్డర్ ఎంచుకో"
+
+msgid "Write something"
+msgstr "ఏదైనా రాయండి"
+
+msgid "Weather"
+msgstr "వాతావరణం"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ఒక ఊరి వాతావరణం, Open-Meteo.com నుండి. ఆ సేవకు ఊరు, మీ ఇంటర్నెట్ చిరునామా కనిపిస్తాయి. వ్యక్తిగత వాడకానికి ఉచితం."
+
+msgid "Town"
+msgstr "ఊరు"
+
+msgid "Degrees Fahrenheit"
+msgstr "ఫారెన్‌హీట్ డిగ్రీలు"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ఈ ఎక్స్‌టెన్షన్ సెట్టింగ్‌లలో ఊరు ఎంచుకోండి"
+
+msgid "Clear sky"
+msgstr "నిర్మలం"
+
+msgid "Partly cloudy"
+msgstr "పాక్షికంగా మేఘావృతం"
+
+msgid "Cloudy"
+msgstr "మేఘావృతం"
+
+msgid "Fog"
+msgstr "పొగమంచు"
+
+msgid "Rain"
+msgstr "వర్షం"
+
+msgid "Snow"
+msgstr "మంచు"
+
+msgid "Thunderstorm"
+msgstr "ఉరుముల వాన"
+
+msgid "Wind"
+msgstr "గాలి"
+
+msgid "Humidity"
+msgstr "తేమ"
+
+msgid "Breaks"
+msgstr "విరామాలు"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "లేచి నిలబడమని, తెర నుండి చూపు తిప్పమని గుర్తుచేస్తుంది"
+
+msgid "Time between breaks"
+msgstr "విరామాల మధ్య సమయం"
+
+msgid "Time for a break"
+msgstr "విరామ సమయం"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "లేచి నిలబడి, ఒళ్లు విరుచుకుని, దూరంగా చూడండి."
+
+msgid "I had a break"
+msgstr "నేను విరామం తీసుకున్నాను"
+
+msgid "World time"
+msgstr "ప్రపంచ సమయం"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "ఇతర ఊళ్లలో సమయం. వెతుకులాటకు కూడా ఇది తెలుసు: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ఊళ్లు, మధ్యలో కామాలతో"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "కొత్త వెర్షన్ మరిన్ని అనుమతులు కోరుతోంది. మీరు అనుమతించే వరకు అది ఆఫ్‌లోనే ఉంటుంది."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ఈ కంప్యూటర్ మూసిన గదులు చేయలేదు, కాబట్టి Plumora ఎక్స్‌టెన్షన్‌లు మాత్రమే నడుస్తాయి. bubblewrap ప్రోగ్రామ్ లేదు లేదా పని చేయకపోవచ్చు."
+
+msgid "It was not installed"
+msgstr "ఇన్‌స్టాల్ కాలేదు"
+
+msgid "Allow and turn on"
+msgstr "అనుమతించి ఆన్ చేయి"
+
+msgid "Turn off"
+msgstr "ఆఫ్ చేయి"
+
+msgid "This link leads out of your visible folders"
+msgstr "ఈ లింక్ మీకు కనిపించే ఫోల్డర్‌ల వెలుపలికి వెళ్తుంది"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ముందు ఈ ఫైల్ పేరు మార్చండి. దీని పేరు పాడైంది"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ఈ పేరుతో మరో ఎక్స్‌టెన్షన్ ఇప్పటికే ఉంది. దాని తయారీదారు:"
+
+msgid "Replace it"
+msgstr "దాన్ని భర్తీ చేయి"
+
+msgid "Lock screen"
+msgstr "లాక్ తెర"
+
+msgid "Screensaver"
+msgstr "స్క్రీన్‌సేవర్"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "కొంతసేపు ఎవరూ కంప్యూటర్ వాడకపోతే వస్తుంది. ఒక కీ లేదా పాయింటర్ దాన్ని ముగిస్తుంది."
+
+msgid "Folder with the pictures"
+msgstr "చిత్రాలు ఉన్న ఫోల్డర్"
+
+msgid "Unlocks without a password within"
+msgstr "పాస్‌వర్డ్ లేకుండా తెరుచుకునే సమయం"
+
+msgid "Digits"
+msgstr "అంకెలు"
+
+msgid "Hands"
+msgstr "ముళ్లు"
+
+msgid "Size of the clock"
+msgstr "గడియారం పరిమాణం"
+
+msgid "Clock with seconds"
+msgstr "సెకన్లతో గడియారం"
+
+msgid "Date below the clock"
+msgstr "గడియారం కింద తేదీ"
+
+msgid "Note for others"
+msgstr "ఇతరులకు గమనిక"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "తెర లాక్ అయి ఉన్నప్పుడు అందరూ దీన్ని చదవగలరు, ఉదాహరణకు “మూడింటికి వస్తాను”."
+
+msgid "Blurred wallpaper"
+msgstr "మసక వాల్‌పేపర్"
+
+msgid "What plays, with its buttons"
+msgstr "వినిపిస్తున్నది, దాని బటన్‌లతో"
+
+msgid "How many messages have come"
+msgstr "ఎన్ని నోటిఫికేషన్‌లు వచ్చాయి"
+
+msgid "Buttons to sleep and shut down"
+msgstr "నిద్రావస్థ, షట్ డౌన్ బటన్‌లు"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "పాత లాక్ తెర వాడు (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "తెర లాక్ కాలేదు"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "ఏ లాక్ తెరా ప్రారంభం కాలేదు. కంప్యూటర్ వదిలి వెళ్లే ముందు లాగ్ అవుట్ చేయండి."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ఈ ఖాతా గడువు ముగిసింది. కంప్యూటర్‌ను చూసుకునే వారిని అడగండి."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "ఇప్పుడు పాస్‌వర్డ్ తనిఖీ చేయలేము. మళ్లీ ప్రయత్నించండి."
+
+msgid "Switch person"
+msgstr "వినియోగదారును మార్చు"
+
+msgid "Press again"
+msgstr "మళ్లీ నొక్కండి"
+
+msgid "Mute"
+msgstr "ధ్వని ఆపు"
+
+msgid "Shuffle"
+msgstr "యాదృచ్ఛిక క్రమం"
+
+msgid "Repeat"
+msgstr "పునరావృతం"
 
 msgid "It did not work: {}"
 msgstr "పని చేయలేదు: {}"
@@ -2493,3 +2856,6 @@ msgstr "కెమెరా వైపు చూడండి…"
 
 msgid "Once more"
 msgstr "మరోసారి"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "“Orca” స్క్రీన్ రీడర్ తెరపై ఉన్నదాన్ని చదివి వినిపిస్తుంది. అది ఇంకా ఇన్‌స్టాల్ కాలేదు. ఇన్‌స్టాల్ చేయాలా?"

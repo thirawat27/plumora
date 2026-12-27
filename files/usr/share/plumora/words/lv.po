@@ -202,8 +202,8 @@ msgstr "Sistēmas skaņas"
 msgid "Text size"
 msgstr "Teksta izmērs"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Tekstam programmās. Lai palielinātu visu, izmantojiet sadaļu Ekrāns."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Darbvirsmai un tekstam programmās. Lai palielinātu visu, izmantojiet sadaļu “Ekrāns”."
 
 msgid "Pointer size"
 msgstr "Rādītāja izmērs"
@@ -376,8 +376,8 @@ msgstr "Atrast iestatījumu"
 msgid "Wallpaper"
 msgstr "Fona attēls"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Izvēlēties attēlu"
@@ -628,8 +628,8 @@ msgstr "Sākumā"
 msgid "In the middle"
 msgstr "Vidū"
 
-msgid "Hide it while it is not used"
-msgstr "Slēpt, kad neizmanto"
+msgid "Hide the bar"
+msgstr "Paslēpt joslu"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Pievirziet rādītāju ekrāna malai, un josla atgriezīsies."
@@ -1072,8 +1072,8 @@ msgstr "Nejaušā secībā"
 msgid "Another picture in the evening"
 msgstr "Vakarā cits attēls"
 
-msgid "On this screen"
-msgstr "Šajā ekrānā"
+msgid "For the screen"
+msgstr "Ekrānam"
 
 msgid "All"
 msgstr "Visi"
@@ -1276,7 +1276,7 @@ msgstr "Aizpildīt ekrānu"
 msgid "Roll up"
 msgstr "Sarullēt"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Minimizēt"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Tā vietā josla parāda, kurš logs jūs gaida."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab rāda"
 
-msgid "List"
+msgid "As a list"
 msgstr "Sarakstu"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Rādītājs stūrī gaida"
 msgid "Gestures on the touchpad"
 msgstr "Žesti uz skārienpaliktņa"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Pirksti"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Viss ekrāns"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl parāda, kur ir rādītājs"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Stiprāk un vājāk"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Labais klikšķis"
 msgid "Drag"
 msgstr "Vilkt"
 
-msgid "Move away"
-msgstr "Pavirzīt nost"
+msgid "To another corner"
+msgstr "Uz citu stūri"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Piemēram: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Šādas programmas šajā datorā nav."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Fails ~/.config/labwc/rc.xml ir jūsu pašu, tāpēc šeit mainītais nedarbojas."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Aizstāt"
 msgid "Skip"
 msgstr "Izlaist"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopē …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Pārvieto …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Jums nav tiesību to darīt."
 msgid "The disk is full."
 msgstr "Disks ir pilns."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Tā tur vairs nav."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Atbildēt"
 msgid "Send"
 msgstr "Sūtīt"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Skaļāk par 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Priekšējais labais"
 msgid "Center"
 msgstr "Centrs"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Basi"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Programmas, kas pašlaik atskaņo vai ieraksta. Klikšķis izvēlas vien
 msgid "Like all others"
 msgstr "Kā visām pārējām"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Skaņas sistēma neatbild"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Ierīces pievienošanas skaņa"
 msgid "Sound when pulled out"
 msgstr "Ierīces atvienošanas skaņa"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Tukša akumulatora skaņa"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programmas tiek aizvērtas…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Šīs programmas vēl ir atvērtas. Tajās var būt nesaglabātas lietas."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Kaut kas vēl strādā un lūdz pagaidīt."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Restartēt aparātprogrammatūras iestatījumos"
 
 msgid "Restart into {}"
 msgstr "Restartēt sistēmā {}"
-
-msgid "Switch to another person"
-msgstr "Pārslēgties uz citu lietotāju"
 
 msgid "Copy a report about this computer"
 msgstr "Kopēt pārskatu par šo datoru"
@@ -2200,7 +2197,7 @@ msgstr "Ritināt ar"
 msgid "Two fingers"
 msgstr "Diviem pirkstiem"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Gar malu"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Spiediens resnai līnijai"
 
 msgid "Light"
 msgstr "Viegls"
+
+msgid "Firm"
+msgstr "Stiprs"
 
 msgid "Lower button of the pen"
 msgstr "Irbuļa apakšējā poga"
@@ -2368,7 +2368,7 @@ msgstr "Pievienot"
 msgid "Remind me of appointments"
 msgstr "Atgādināt par tikšanos"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Cik ilgi pirms tam"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Mape ar kalendāriem"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Tur ieliktie faili ar paplašinājumu .ics redzami kalendārā."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Šis ir cits disks, tāpēc nekas tajā netika izdzēsts."
+
+msgid "When not in use"
+msgstr "Kad netiek lietota"
+
+msgid "Under a window"
+msgstr "Zem loga"
+
+msgid "Main screen"
+msgstr "Galvenais ekrāns"
+
+msgid "At the end"
+msgstr "Beigās"
+
+msgid "Size of the bar"
+msgstr "Joslas izmērs"
+
+msgid "Arrange the bar"
+msgstr "Sakārtot joslu"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Izvēlieties daļu, pēc tam pārvietojiet to ar bultiņām vai noņemiet."
+
+msgid "Screens with the bar"
+msgstr "Ekrāni ar joslu"
+
+msgid "More bars"
+msgstr "Vēl joslas"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Izvēlieties malu, lai mainītu tās joslu vai pievienotu tur jaunu."
+
+msgid "Show the bars of"
+msgstr "Kura ekrāna joslas rādīt"
+
+msgid "This screen has its own bars"
+msgstr "Šim ekrānam ir savas joslas"
+
+msgid "Remove this bar"
+msgstr "Noņemt šo joslu"
+
+msgid "As on the first day"
+msgstr "Kā pirmajā dienā"
+
+msgid "Settings of the bar"
+msgstr "Joslas iestatījumi"
+
+msgid "What goes on now"
+msgstr "Kas notiek pašlaik"
+
+msgid "Network, sound and battery"
+msgstr "Tīkls, skaņa un akumulators"
+
+msgid "Line"
+msgstr "Līnija"
+
+msgid "Free space"
+msgstr "Brīva vieta"
+
+msgid "Next month"
+msgstr "Nākamais mēnesis"
+
+msgid "Previous month"
+msgstr "Iepriekšējais mēnesis"
+
+msgid "Play"
+msgstr "Atskaņot"
+
+msgid "Forget this group"
+msgstr "Aizmirst šo grupu"
+
+msgid "Results"
+msgstr "Rezultāti"
+
+msgid "Your own color"
+msgstr "Sava krāsa"
+
+msgid "Go to the bar"
+msgstr "Iet uz joslu"
+
+msgid "Screen reader"
+msgstr "Ekrāna lasītājs"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Ekrāna lasītājs Orca nolasa balsī, kas ir ekrānā."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ekrāna lasītājs vēl nav instalēts. Lūdzu, instalējiet pakotni „orca“."
+
+msgid "Minimized"
+msgstr "Minimizēts"
+
+msgid "Extensions"
+msgstr "Paplašinājumi"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Katrs darbojas noslēgtā telpā un saņem tikai to, ko atļaujat. Ja tas sabojājas, darbvirsma turpina darboties."
+
+msgid "It was turned off"
+msgstr "Tas tika izslēgts"
+
+msgid "It ended with an error"
+msgstr "Tas beidzās ar kļūdu"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Tam vajag noslēgtu telpu, bet šeit tā nav iespējama"
+
+msgid "It sent too much at once"
+msgstr "Tas uzreiz atsūtīja pārāk daudz"
+
+msgid "What it said could not be understood"
+msgstr "Atsūtīto neizdevās saprast"
+
+msgid "It no longer answered"
+msgstr "Tas vairs neatbildēja"
+
+msgid "It used too much of the computer"
+msgstr "Tas izmantoja pārāk daudz datora resursu"
+
+msgid "Install from a file"
+msgstr "Instalēt no faila"
+
+msgid "Install from a folder"
+msgstr "Instalēt no mapes"
+
+msgid "It asks for"
+msgstr "Tas prasa"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Tas prasa tikai, lai to parāda"
+
+msgid "Use the internet and the home network"
+msgstr "Izmantot internetu un mājas tīklu"
+
+msgid "Read the folder"
+msgstr "Lasīt mapi"
+
+msgid "Put texts into the clipboard"
+msgstr "Ielikt tekstus starpliktuvē"
+
+msgid "Start apps and open web pages"
+msgstr "Palaist programmas un atvērt tīmekļa lapas"
+
+msgid "Show messages"
+msgstr "Rādīt paziņojumus"
+
+msgid "See what you type into the search"
+msgstr "Redzēt, ko rakstāt meklēšanā"
+
+msgid "Read files that you choose for it"
+msgstr "Lasīt failus, ko tam izvēlaties"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Bieži mosties, kas tērē akumulatoru"
+
+msgid "Things on the desktop"
+msgstr "Lietas uz darbvirsmas"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Velciet tās, kur vēlaties. Punkti stūrī rāda, ko katra var."
+
+msgid "Clock"
+msgstr "Pulkstenis"
+
+msgid "Photo frame"
+msgstr "Foto rāmis"
+
+msgid "Note"
+msgstr "Piezīme"
+
+msgid "Calendar"
+msgstr "Kalendārs"
+
+msgid "App on the desktop"
+msgstr "Programma uz darbvirsmas"
+
+msgid "Lock in place"
+msgstr "Nostiprināt vietā"
+
+msgid "With hands"
+msgstr "Ar rādītājiem"
+
+msgid "Choose a folder"
+msgstr "Izvēlēties mapi"
+
+msgid "Write something"
+msgstr "Uzrakstiet kaut ko"
+
+msgid "Weather"
+msgstr "Laikapstākļi"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Laikapstākļi pilsētā no Open-Meteo.com. Šis dienests redz pilsētu un jūsu interneta adresi. Privātai lietošanai tas ir bez maksas."
+
+msgid "Town"
+msgstr "Pilsēta"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fārenheita grādi"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Izvēlieties pilsētu šī paplašinājuma iestatījumos"
+
+msgid "Clear sky"
+msgstr "Skaidrs"
+
+msgid "Partly cloudy"
+msgstr "Daļēji mākoņains"
+
+msgid "Cloudy"
+msgstr "Mākoņains"
+
+msgid "Fog"
+msgstr "Migla"
+
+msgid "Rain"
+msgstr "Lietus"
+
+msgid "Snow"
+msgstr "Sniegs"
+
+msgid "Thunderstorm"
+msgstr "Pērkona negaiss"
+
+msgid "Wind"
+msgstr "Vējš"
+
+msgid "Humidity"
+msgstr "Mitrums"
+
+msgid "Breaks"
+msgstr "Pārtraukumi"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Atgādina piecelties un novērsties no ekrāna"
+
+msgid "Time between breaks"
+msgstr "Laiks starp pārtraukumiem"
+
+msgid "Time for a break"
+msgstr "Laiks pārtraukumam"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Piecelieties, izstaipieties un paskatieties tālumā."
+
+msgid "I had a break"
+msgstr "Es atpūtos"
+
+msgid "World time"
+msgstr "Pasaules laiks"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Laiks citās pilsētās. To zina arī meklēšana: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Pilsētas, atdalītas ar komatiem"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Jaunā versija prasa vairāk. Tā paliek izslēgta, līdz to atļaujat."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Šis dators nevar izveidot noslēgtas telpas, tāpēc darbojas tikai Plumora paplašinājumi. Trūkst programmas bubblewrap vai tai nav atļauts darboties."
+
+msgid "It was not installed"
+msgstr "Tas netika instalēts"
+
+msgid "Allow and turn on"
+msgstr "Atļaut un ieslēgt"
+
+msgid "Turn off"
+msgstr "Izslēgt"
+
+msgid "This link leads out of your visible folders"
+msgstr "Šī saite ved ārā no jums redzamajām mapēm"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Vispirms pārdēvējiet šo failu. Tā nosaukums ir bojāts"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Cits paplašinājums ar šādu nosaukumu jau ir. Tā autors:"
+
+msgid "Replace it"
+msgstr "Aizstāt to"
+
+msgid "Lock screen"
+msgstr "Bloķēšanas ekrāns"
+
+msgid "Screensaver"
+msgstr "Ekrānsaudzētājs"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Tas parādās, kad kādu laiku neviens nelieto datoru. Taustiņš vai rādītājs to pārtrauc."
+
+msgid "Folder with the pictures"
+msgstr "Mape ar attēliem"
+
+msgid "Unlocks without a password within"
+msgstr "Bez paroles atveras vēl"
+
+msgid "Digits"
+msgstr "Cipari"
+
+msgid "Hands"
+msgstr "Rādītāji"
+
+msgid "Size of the clock"
+msgstr "Pulksteņa izmērs"
+
+msgid "Clock with seconds"
+msgstr "Pulkstenis ar sekundēm"
+
+msgid "Date below the clock"
+msgstr "Datums zem pulksteņa"
+
+msgid "Note for others"
+msgstr "Zīmīte citiem"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Kamēr ekrāns ir bloķēts, to var izlasīt visi, piemēram, „Būšu atpakaļ trijos“."
+
+msgid "Blurred wallpaper"
+msgstr "Izpludināts fona attēls"
+
+msgid "What plays, with its buttons"
+msgstr "Kas skan, ar pogām"
+
+msgid "How many messages have come"
+msgstr "Cik paziņojumu pienācis"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Iemidzināšanas un izslēgšanas pogas"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Lietot veco bloķēšanas ekrānu (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ekrāns nav bloķēts"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Neizdevās palaist nevienu bloķēšanas ekrānu. Pirms atstājat datoru, izrakstieties."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Šī konta derīgums ir beidzies. Vaicājiet datora pārzinim."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Paroli pašlaik nevar pārbaudīt. Mēģiniet vēlreiz."
+
+msgid "Switch person"
+msgstr "Mainīt lietotāju"
+
+msgid "Press again"
+msgstr "Nospiediet vēlreiz"
+
+msgid "Mute"
+msgstr "Izslēgt skaņu"
+
+msgid "Shuffle"
+msgstr "Jauktā secībā"
+
+msgid "Repeat"
+msgstr "Atkārtot"
 
 msgid "It did not work: {}"
 msgstr "Neizdevās: {}"
@@ -2493,3 +2856,6 @@ msgstr "Paskatieties kamerā…"
 
 msgid "Once more"
 msgstr "Vēlreiz"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Ekrāna lasītājs „Orca“ nolasa balsī, kas ir ekrānā. Tas vēl nav instalēts. Instalēt?"

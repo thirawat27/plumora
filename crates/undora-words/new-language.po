@@ -203,7 +203,7 @@ msgstr ""
 msgid "Text size"
 msgstr ""
 
-msgid "For the text in programs. To make everything larger, use Display."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
 msgstr ""
 
 msgid "Pointer size"
@@ -377,7 +377,7 @@ msgstr ""
 msgid "Wallpaper"
 msgstr ""
 
-msgid "Undora"
+msgid "Plumora"
 msgstr ""
 
 msgid "Choose a picture"
@@ -629,7 +629,7 @@ msgstr ""
 msgid "In the middle"
 msgstr ""
 
-msgid "Hide it while it is not used"
+msgid "Hide the bar"
 msgstr ""
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
@@ -1073,7 +1073,7 @@ msgstr ""
 msgid "Another picture in the evening"
 msgstr ""
 
-msgid "On this screen"
+msgid "For the screen"
 msgstr ""
 
 msgid "All"
@@ -1277,7 +1277,7 @@ msgstr ""
 msgid "Roll up"
 msgstr ""
 
-msgid "Put away"
+msgid "Minimize"
 msgstr ""
 
 msgid "Behind the others"
@@ -1325,7 +1325,7 @@ msgstr ""
 msgid "Alt+Tab shows"
 msgstr ""
 
-msgid "List"
+msgid "As a list"
 msgstr ""
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1367,7 +1367,7 @@ msgstr ""
 msgid "Gestures on the touchpad"
 msgstr ""
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr ""
 
 msgid "Swipe left"
@@ -1487,7 +1487,7 @@ msgstr ""
 msgid "Ctrl shows where the pointer is"
 msgstr ""
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr ""
 
 msgid "Magnification"
@@ -1514,7 +1514,7 @@ msgstr ""
 msgid "Drag"
 msgstr ""
 
-msgid "Move away"
+msgid "To another corner"
 msgstr ""
 
 msgid "Wi-Fi"
@@ -1715,7 +1715,7 @@ msgstr ""
 msgid "There is no such program on this computer."
 msgstr ""
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr ""
 
 msgid "Louder"
@@ -1916,10 +1916,10 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr ""
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr ""
 
 msgid "This did not work"
@@ -1931,7 +1931,7 @@ msgstr ""
 msgid "The disk is full."
 msgstr ""
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr ""
 
 msgid "A folder cannot go into itself."
@@ -2012,7 +2012,7 @@ msgstr ""
 msgid "Send"
 msgstr ""
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr ""
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2036,7 +2036,7 @@ msgstr ""
 msgid "Center"
 msgstr ""
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr ""
 
 msgid "Side left"
@@ -2063,7 +2063,7 @@ msgstr ""
 msgid "Like all others"
 msgstr ""
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr ""
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2084,7 +2084,7 @@ msgstr ""
 msgid "Sound when pulled out"
 msgstr ""
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr ""
 
 msgid "Sound of a screenshot"
@@ -2138,7 +2138,7 @@ msgstr ""
 msgid "These are still open. They may have something that is not saved."
 msgstr ""
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr ""
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgid "Restart into the settings of the firmware"
 msgstr ""
 
 msgid "Restart into {}"
-msgstr ""
-
-msgid "Switch to another person"
 msgstr ""
 
 msgid "Copy a report about this computer"
@@ -2201,7 +2198,7 @@ msgstr ""
 msgid "Two fingers"
 msgstr ""
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr ""
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgid "Pressure for a thick line"
 msgstr ""
 
 msgid "Light"
+msgstr ""
+
+msgid "Firm"
 msgstr ""
 
 msgid "Lower button of the pen"
@@ -2369,7 +2369,7 @@ msgstr ""
 msgid "Remind me of appointments"
 msgstr ""
 
-msgid "So long before"
+msgid "How long before"
 msgstr ""
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgid "Folder with calendars"
 msgstr ""
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr ""
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr ""
+
+msgid "When not in use"
+msgstr ""
+
+msgid "Under a window"
+msgstr ""
+
+msgid "Main screen"
+msgstr ""
+
+msgid "At the end"
+msgstr ""
+
+msgid "Size of the bar"
+msgstr ""
+
+msgid "Arrange the bar"
+msgstr ""
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr ""
+
+msgid "Screens with the bar"
+msgstr ""
+
+msgid "More bars"
+msgstr ""
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr ""
+
+msgid "Show the bars of"
+msgstr ""
+
+msgid "This screen has its own bars"
+msgstr ""
+
+msgid "Remove this bar"
+msgstr ""
+
+msgid "As on the first day"
+msgstr ""
+
+msgid "Settings of the bar"
+msgstr ""
+
+msgid "What goes on now"
+msgstr ""
+
+msgid "Network, sound and battery"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Free space"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Forget this group"
+msgstr ""
+
+msgid "Results"
+msgstr ""
+
+msgid "Your own color"
+msgstr ""
+
+msgid "Go to the bar"
+msgstr ""
+
+msgid "Screen reader"
+msgstr ""
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr ""
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr ""
+
+msgid "Minimized"
+msgstr ""
+
+msgid "Extensions"
+msgstr ""
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr ""
+
+msgid "It was turned off"
+msgstr ""
+
+msgid "It ended with an error"
+msgstr ""
+
+msgid "It needs a closed room, which is not possible here"
+msgstr ""
+
+msgid "It sent too much at once"
+msgstr ""
+
+msgid "What it said could not be understood"
+msgstr ""
+
+msgid "It no longer answered"
+msgstr ""
+
+msgid "It used too much of the computer"
+msgstr ""
+
+msgid "Install from a file"
+msgstr ""
+
+msgid "Install from a folder"
+msgstr ""
+
+msgid "It asks for"
+msgstr ""
+
+msgid "It asks for nothing but to be shown"
+msgstr ""
+
+msgid "Use the internet and the home network"
+msgstr ""
+
+msgid "Read the folder"
+msgstr ""
+
+msgid "Put texts into the clipboard"
+msgstr ""
+
+msgid "Start apps and open web pages"
+msgstr ""
+
+msgid "Show messages"
+msgstr ""
+
+msgid "See what you type into the search"
+msgstr ""
+
+msgid "Read files that you choose for it"
+msgstr ""
+
+msgid "Wake up often, which uses the battery"
+msgstr ""
+
+msgid "Things on the desktop"
+msgstr ""
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr ""
+
+msgid "Clock"
+msgstr ""
+
+msgid "Photo frame"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "App on the desktop"
+msgstr ""
+
+msgid "Lock in place"
+msgstr ""
+
+msgid "With hands"
+msgstr ""
+
+msgid "Choose a folder"
+msgstr ""
+
+msgid "Write something"
+msgstr ""
+
+msgid "Weather"
+msgstr ""
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr ""
+
+msgid "Town"
+msgstr ""
+
+msgid "Degrees Fahrenheit"
+msgstr ""
+
+msgid "Choose a town in the settings of this extension"
+msgstr ""
+
+msgid "Clear sky"
+msgstr ""
+
+msgid "Partly cloudy"
+msgstr ""
+
+msgid "Cloudy"
+msgstr ""
+
+msgid "Fog"
+msgstr ""
+
+msgid "Rain"
+msgstr ""
+
+msgid "Snow"
+msgstr ""
+
+msgid "Thunderstorm"
+msgstr ""
+
+msgid "Wind"
+msgstr ""
+
+msgid "Humidity"
+msgstr ""
+
+msgid "Breaks"
+msgstr ""
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr ""
+
+msgid "Time between breaks"
+msgstr ""
+
+msgid "Time for a break"
+msgstr ""
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr ""
+
+msgid "I had a break"
+msgstr ""
+
+msgid "World time"
+msgstr ""
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr ""
+
+msgid "Towns, with commas between them"
+msgstr ""
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr ""
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr ""
+
+msgid "It was not installed"
+msgstr ""
+
+msgid "Allow and turn on"
+msgstr ""
+
+msgid "Turn off"
+msgstr ""
+
+msgid "This link leads out of your visible folders"
+msgstr ""
+
+msgid "Rename this file first. Its name is damaged"
+msgstr ""
+
+msgid "Another extension with this name is already here. It is from"
+msgstr ""
+
+msgid "Replace it"
+msgstr ""
+
+msgid "Lock screen"
+msgstr ""
+
+msgid "Screensaver"
+msgstr ""
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr ""
+
+msgid "Folder with the pictures"
+msgstr ""
+
+msgid "Unlocks without a password within"
+msgstr ""
+
+msgid "Digits"
+msgstr ""
+
+msgid "Hands"
+msgstr ""
+
+msgid "Size of the clock"
+msgstr ""
+
+msgid "Clock with seconds"
+msgstr ""
+
+msgid "Date below the clock"
+msgstr ""
+
+msgid "Note for others"
+msgstr ""
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr ""
+
+msgid "Blurred wallpaper"
+msgstr ""
+
+msgid "What plays, with its buttons"
+msgstr ""
+
+msgid "How many messages have come"
+msgstr ""
+
+msgid "Buttons to sleep and shut down"
+msgstr ""
+
+msgid "Use the older lock screen (gtklock)"
+msgstr ""
+
+msgid "The screen is not locked"
+msgstr ""
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr ""
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr ""
+
+msgid "The password cannot be checked now. Try again."
+msgstr ""
+
+msgid "Switch person"
+msgstr ""
+
+msgid "Press again"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Shuffle"
+msgstr ""
+
+msgid "Repeat"
 msgstr ""
 
 msgid "It did not work: {}"
@@ -2493,4 +2856,7 @@ msgid "Look into the camera…"
 msgstr ""
 
 msgid "Once more"
+msgstr ""
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
 msgstr ""

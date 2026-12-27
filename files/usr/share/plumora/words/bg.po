@@ -202,8 +202,8 @@ msgstr "Системни звуци"
 msgid "Text size"
 msgstr "Размер на текста"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "За текста в програмите. За да уголемите всичко, отидете в „Екран“."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "За работния плот и за текста в програмите. За да уголемите всичко, използвайте „Екран“."
 
 msgid "Pointer size"
 msgstr "Размер на показалеца"
@@ -376,8 +376,8 @@ msgstr "Търсене на настройка"
 msgid "Wallpaper"
 msgstr "Тапет"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Избор на снимка"
@@ -628,8 +628,8 @@ msgstr "В началото"
 msgid "In the middle"
 msgstr "По средата"
 
-msgid "Hide it while it is not used"
-msgstr "Скриване, докато не се ползва"
+msgid "Hide the bar"
+msgstr "Скриване на лентата"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Преместете показалеца до ръба на екрана и тя се връща."
@@ -1072,8 +1072,8 @@ msgstr "В случаен ред"
 msgid "Another picture in the evening"
 msgstr "Друга снимка вечер"
 
-msgid "On this screen"
-msgstr "На този екран"
+msgid "For the screen"
+msgstr "За екрана"
 
 msgid "All"
 msgstr "Всички"
@@ -1276,7 +1276,7 @@ msgstr "Запълване на екрана"
 msgid "Roll up"
 msgstr "Навиване"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Прибиране"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Вместо това лентата показва кой прозор�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab показва"
 
-msgid "List"
+msgid "As a list"
 msgstr "Списък"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Показалецът чака в ъгъла"
 msgid "Gestures on the touchpad"
 msgstr "Жестове на тъчпада"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Пръсти"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Целият екран"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl показва къде е показалецът"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "По-силно и по-слабо"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Десен бутон"
 msgid "Drag"
 msgstr "Влачене"
 
-msgid "Move away"
-msgstr "Отместване"
+msgid "To another corner"
+msgstr "В друг ъгъл"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Например: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Няма такава програма на този компютър."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Файлът ~/.config/labwc/rc.xml е ваш собствен, затова промените тук не важат."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Заместване"
 msgid "Skip"
 msgstr "Пропускане"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Копиране …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Преместване …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Нямате право да направите това."
 msgid "The disk is full."
 msgstr "Дискът е пълен."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Вече го няма там."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Отговор"
 msgid "Send"
 msgstr "Изпращане"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "По-силно от 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Преден десен"
 msgid "Center"
 msgstr "Централен"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Бас"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Приложенията, които сега свирят или зап
 msgid "Like all others"
 msgstr "Като всички други"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Звукът не отговаря"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Звук при включване на устройство"
 msgid "Sound when pulled out"
 msgstr "Звук при изваждане на устройство"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Звук при празна батерия"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Програмите се затварят…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Тези са още отворени. Може да имат нещо незапазено."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Нещо още работи и моли да се изчака."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Рестартиране в настройките на фърмуера
 
 msgid "Restart into {}"
 msgstr "Рестартиране в {}"
-
-msgid "Switch to another person"
-msgstr "Превключване към друг потребител"
 
 msgid "Copy a report about this computer"
 msgstr "Копиране на доклад за компютъра"
@@ -2200,7 +2197,7 @@ msgstr "Превъртане с"
 msgid "Two fingers"
 msgstr "Два пръста"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Ръба"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Натиск за дебела линия"
 
 msgid "Light"
 msgstr "Лек"
+
+msgid "Firm"
+msgstr "Силен"
 
 msgid "Lower button of the pen"
 msgstr "Долен бутон на писалката"
@@ -2368,7 +2368,7 @@ msgstr "Добавяне"
 msgid "Remind me of appointments"
 msgstr "Напомняне за срещите"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Колко време преди това"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Папка с календари"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Файловете с окончание .ics, поставени там, се показват в календара."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Това е друг диск, затова нищо в него не беше изтрито."
+
+msgid "When not in use"
+msgstr "Когато не се ползва"
+
+msgid "Under a window"
+msgstr "Под прозорец"
+
+msgid "Main screen"
+msgstr "Основен екран"
+
+msgid "At the end"
+msgstr "В края"
+
+msgid "Size of the bar"
+msgstr "Размер на лентата"
+
+msgid "Arrange the bar"
+msgstr "Подреждане на лентата"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Изберете част, после я преместете със стрелките или я махнете."
+
+msgid "Screens with the bar"
+msgstr "Екрани с лентата"
+
+msgid "More bars"
+msgstr "Още ленти"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Изберете ръб, за да промените лентата му или да добавите там."
+
+msgid "Show the bars of"
+msgstr "Показване на лентите на"
+
+msgid "This screen has its own bars"
+msgstr "Този екран има свои ленти"
+
+msgid "Remove this bar"
+msgstr "Премахване на тази лента"
+
+msgid "As on the first day"
+msgstr "Както в първия ден"
+
+msgid "Settings of the bar"
+msgstr "Настройки на лентата"
+
+msgid "What goes on now"
+msgstr "Какво се случва сега"
+
+msgid "Network, sound and battery"
+msgstr "Мрежа, звук и батерия"
+
+msgid "Line"
+msgstr "Разделител"
+
+msgid "Free space"
+msgstr "Празно място"
+
+msgid "Next month"
+msgstr "Следващ месец"
+
+msgid "Previous month"
+msgstr "Предишен месец"
+
+msgid "Play"
+msgstr "Пускане"
+
+msgid "Forget this group"
+msgstr "Забравяне на тази група"
+
+msgid "Results"
+msgstr "Резултати"
+
+msgid "Your own color"
+msgstr "Собствен цвят"
+
+msgid "Go to the bar"
+msgstr "Към лентата"
+
+msgid "Screen reader"
+msgstr "Екранен четец"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Екранният четец Orca прочита на глас това на екрана."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Екранният четец още не е инсталиран. Инсталирайте пакета „orca“."
+
+msgid "Minimized"
+msgstr "Прибран"
+
+msgid "Extensions"
+msgstr "Разширения"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Всяко работи в затворено пространство и получава само каквото разрешите. Ако откаже, работният плот продължава."
+
+msgid "It was turned off"
+msgstr "Беше изключено"
+
+msgid "It ended with an error"
+msgstr "Приключи с грешка"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Нужно му е затворено пространство, което тук не е възможно"
+
+msgid "It sent too much at once"
+msgstr "Изпрати твърде много наведнъж"
+
+msgid "What it said could not be understood"
+msgstr "Изпратеното не можа да бъде разбрано"
+
+msgid "It no longer answered"
+msgstr "Вече не отговаряше"
+
+msgid "It used too much of the computer"
+msgstr "Използваше твърде много от компютъра"
+
+msgid "Install from a file"
+msgstr "Инсталиране от файл"
+
+msgid "Install from a folder"
+msgstr "Инсталиране от папка"
+
+msgid "It asks for"
+msgstr "Иска достъп за"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Иска само да се показва"
+
+msgid "Use the internet and the home network"
+msgstr "Ползване на интернет и домашната мрежа"
+
+msgid "Read the folder"
+msgstr "Четене на папката"
+
+msgid "Put texts into the clipboard"
+msgstr "Поставяне на текстове в клипборда"
+
+msgid "Start apps and open web pages"
+msgstr "Стартиране на приложения и отваряне на уеб страници"
+
+msgid "Show messages"
+msgstr "Показване на известия"
+
+msgid "See what you type into the search"
+msgstr "Виждане на това, което пишете в търсенето"
+
+msgid "Read files that you choose for it"
+msgstr "Четене на избраните от вас за него файлове"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Често събуждане, което хаби батерията"
+
+msgid "Things on the desktop"
+msgstr "Неща на работния плот"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Плъзнете ги където искате. Точките в ъгъла показват какво може всяко."
+
+msgid "Clock"
+msgstr "Часовник"
+
+msgid "Photo frame"
+msgstr "Фоторамка"
+
+msgid "Note"
+msgstr "Бележка"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgid "App on the desktop"
+msgstr "Приложение на работния плот"
+
+msgid "Lock in place"
+msgstr "Заключване на място"
+
+msgid "With hands"
+msgstr "Със стрелки"
+
+msgid "Choose a folder"
+msgstr "Избор на папка"
+
+msgid "Write something"
+msgstr "Напишете нещо"
+
+msgid "Weather"
+msgstr "Времето"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Времето в даден град от Open-Meteo.com. Услугата вижда града и вашия интернет адрес. Безплатна е за лично ползване."
+
+msgid "Town"
+msgstr "Град"
+
+msgid "Degrees Fahrenheit"
+msgstr "Градуси по Фаренхайт"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Изберете град в настройките на това разширение"
+
+msgid "Clear sky"
+msgstr "Ясно"
+
+msgid "Partly cloudy"
+msgstr "Разкъсана облачност"
+
+msgid "Cloudy"
+msgstr "Облачно"
+
+msgid "Fog"
+msgstr "Мъгла"
+
+msgid "Rain"
+msgstr "Дъжд"
+
+msgid "Snow"
+msgstr "Сняг"
+
+msgid "Thunderstorm"
+msgstr "Гръмотевична буря"
+
+msgid "Wind"
+msgstr "Вятър"
+
+msgid "Humidity"
+msgstr "Влажност"
+
+msgid "Breaks"
+msgstr "Почивки"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Напомня ви да станете и да отместите поглед от екрана"
+
+msgid "Time between breaks"
+msgstr "Време между почивките"
+
+msgid "Time for a break"
+msgstr "Време за почивка"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Станете, разтегнете се и погледнете в далечината."
+
+msgid "I had a break"
+msgstr "Направих почивка"
+
+msgid "World time"
+msgstr "Световно време"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Часът в други градове. Търсенето също го знае: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Градове, разделени със запетаи"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Новата версия иска повече. Остава изключено, докато не разрешите."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Този компютър не може да създава затворени пространства, затова работят само разширенията на Plumora. Програмата bubblewrap липсва или не може да работи."
+
+msgid "It was not installed"
+msgstr "Не беше инсталирано"
+
+msgid "Allow and turn on"
+msgstr "Разрешаване и включване"
+
+msgid "Turn off"
+msgstr "Изключване"
+
+msgid "This link leads out of your visible folders"
+msgstr "Тази връзка води извън видимите ви папки"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Първо преименувайте този файл. Името му е повредено"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Вече има друго разширение с това име. То е от"
+
+msgid "Replace it"
+msgstr "Заместване"
+
+msgid "Lock screen"
+msgstr "Заключен екран"
+
+msgid "Screensaver"
+msgstr "Скрийнсейвър"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Появява се, когато известно време никой не ползва компютъра. Клавиш или показалецът го спират."
+
+msgid "Folder with the pictures"
+msgstr "Папка със снимките"
+
+msgid "Unlocks without a password within"
+msgstr "Отваря се без парола за"
+
+msgid "Digits"
+msgstr "Цифри"
+
+msgid "Hands"
+msgstr "Стрелки"
+
+msgid "Size of the clock"
+msgstr "Размер на часовника"
+
+msgid "Clock with seconds"
+msgstr "Часовник със секунди"
+
+msgid "Date below the clock"
+msgstr "Дата под часовника"
+
+msgid "Note for others"
+msgstr "Бележка за другите"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Всеки може да я прочете при заключен екран, например „Ще се върна в три“."
+
+msgid "Blurred wallpaper"
+msgstr "Размазан тапет"
+
+msgid "What plays, with its buttons"
+msgstr "Какво се изпълнява, с бутони"
+
+msgid "How many messages have come"
+msgstr "Колко известия са дошли"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Бутони за приспиване и изключване"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Стар заключен екран (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Екранът не е заключен"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Заключен екран не можа да стартира. Излезте, преди да се отдалечите от компютъра."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Този профил е изтекъл. Обърнете се към отговарящия за компютъра."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Паролата не може да се провери сега. Опитайте пак."
+
+msgid "Switch person"
+msgstr "Смяна на потребител"
+
+msgid "Press again"
+msgstr "Натиснете пак"
+
+msgid "Mute"
+msgstr "Без звук"
+
+msgid "Shuffle"
+msgstr "Разбъркване"
+
+msgid "Repeat"
+msgstr "Повтаряне"
 
 msgid "It did not work: {}"
 msgstr "Не се получи: {}"
@@ -2493,3 +2856,6 @@ msgstr "Погледнете в камерата…"
 
 msgid "Once more"
 msgstr "Още веднъж"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Екранният четец „Orca“ прочита на глас това на екрана. Още не е инсталиран. Да се инсталира ли?"

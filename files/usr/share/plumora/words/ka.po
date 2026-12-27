@@ -202,8 +202,8 @@ msgstr "სისტემის ხმები"
 msgid "Text size"
 msgstr "ტექსტის ზომა"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "ეხება ტექსტს პროგრამებში. ყველაფრის გასადიდებლად გამოიყენეთ „ეკრანი“."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "სამუშაო მაგიდისა და პროგრამებში ტექსტისთვის. ყველაფრის გასადიდებლად გამოიყენეთ „ეკრანი“."
 
 msgid "Pointer size"
 msgstr "მაჩვენებლის ზომა"
@@ -376,8 +376,8 @@ msgstr "პარამეტრის ძებნა"
 msgid "Wallpaper"
 msgstr "ფონის სურათი"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "სურათის არჩევა"
@@ -628,8 +628,8 @@ msgstr "დასაწყისში"
 msgid "In the middle"
 msgstr "შუაში"
 
-msgid "Hide it while it is not used"
-msgstr "დამალვა, როცა არ გამოიყენება"
+msgid "Hide the bar"
+msgstr "პანელის დამალვა"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "მიიტანეთ მაჩვენებელი ეკრანის კიდესთან და დაბრუნდება."
@@ -1072,8 +1072,8 @@ msgstr "შემთხვევითი რიგით"
 msgid "Another picture in the evening"
 msgstr "საღამოს სხვა სურათი"
 
-msgid "On this screen"
-msgstr "ამ ეკრანზე"
+msgid "For the screen"
+msgstr "ეკრანისთვის"
 
 msgid "All"
 msgstr "ყველა"
@@ -1276,7 +1276,7 @@ msgstr "ეკრანის შევსება"
 msgid "Roll up"
 msgstr "სათაურის ზოლში აკეცვა"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "ჩაკეცვა"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "სამაგიეროდ, პანელი აჩვენებ
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab აჩვენებს"
 
-msgid "List"
+msgid "As a list"
 msgstr "სია"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "მაჩვენებელი კუთხეში იცდის"
 msgid "Gestures on the touchpad"
 msgstr "ჟესტები თაჩპედზე"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "თითები"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "მთელი ეკრანი"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl აჩვენებს, სად არის მაჩვენებელი"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "გაძლიერება და შესუსტება"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "მარჯვენა დაწკაპება"
 msgid "Drag"
 msgstr "გადათრევა"
 
-msgid "Move away"
-msgstr "განზე გაწევა"
+msgid "To another corner"
+msgstr "სხვა კუთხეში გადატანა"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "მაგალითად: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ასეთი პროგრამა ამ კომპიუტერზე არ არის."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "ფაილი ~/.config/labwc/rc.xml თქვენი საკუთარია, ამიტომ აქ შეცვლილი არ მოქმედებს."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "ჩანაცვლება"
 msgid "Skip"
 msgstr "გამოტოვება"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "კოპირდება …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "გადაიტანება …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ამის გაკეთების უფლება არ გ�
 msgid "The disk is full."
 msgstr "დისკი სავსეა."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "ის იქ აღარ არის."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "პასუხი"
 msgid "Send"
 msgstr "გაგზავნა"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-ზე ხმამაღლა"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "წინა მარჯვენა"
 msgid "Center"
 msgstr "ცენტრი"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "ბასი"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "აპები, რომლებიც ახლა უკრავ�
 msgid "Like all others"
 msgstr "როგორც ყველა სხვა"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ხმის სისტემა არ პასუხობს"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "მოწყობილობის შეერთების ხმ�
 msgid "Sound when pulled out"
 msgstr "მოწყობილობის გამოერთების ხმა"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "ცარიელი ბატარეის ხმა"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "პროგრამები იხურება…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "ესენი ჯერ ღიაა. შესაძლოა რამე შეუნახავი ჰქონდეთ."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "რაღაც ჯერ კიდევ მუშაობს და მოცდას ითხოვს."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "გადატვირთვა firmware-ის პარამეტ�
 
 msgid "Restart into {}"
 msgstr "გადატვირთვა: {}"
-
-msgid "Switch to another person"
-msgstr "სხვა მომხმარებელზე გადასვლა"
 
 msgid "Copy a report about this computer"
 msgstr "ამ კომპიუტერის ანგარიშგების კოპირება"
@@ -2200,7 +2197,7 @@ msgstr "გადახვევა"
 msgid "Two fingers"
 msgstr "ორი თითით"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "კიდით"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "დაწოლა სქელი ხაზისთვის"
 
 msgid "Light"
 msgstr "მსუბუქი"
+
+msgid "Firm"
+msgstr "ძლიერი"
 
 msgid "Lower button of the pen"
 msgstr "კალმის ქვედა ღილაკი"
@@ -2368,7 +2368,7 @@ msgstr "დამატება"
 msgid "Remind me of appointments"
 msgstr "შეხვედრების შეხსენება"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "რამდენით ადრე"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "საქაღალდე კალენდრებით"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "იქ ჩადებული .ics დაბოლოების ფაილები კალენდარში ჩანს."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ეს სხვა დისკია, ამიტომ მასზე არაფერი წაშლილა."
+
+msgid "When not in use"
+msgstr "როცა არ გამოიყენება"
+
+msgid "Under a window"
+msgstr "ფანჯრის ქვეშ"
+
+msgid "Main screen"
+msgstr "მთავარი ეკრანი"
+
+msgid "At the end"
+msgstr "ბოლოში"
+
+msgid "Size of the bar"
+msgstr "პანელის ზომა"
+
+msgid "Arrange the bar"
+msgstr "პანელის მოწყობა"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "აირჩიეთ ნაწილი, შემდეგ გადაადგილეთ ისრებით ან მოაშორეთ."
+
+msgid "Screens with the bar"
+msgstr "ეკრანები პანელით"
+
+msgid "More bars"
+msgstr "სხვა პანელები"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "აირჩიეთ კიდე, რომ შეცვალოთ მისი პანელი ან დაამატოთ იქ ახალი."
+
+msgid "Show the bars of"
+msgstr "რომელი ეკრანის პანელები გამოჩნდეს"
+
+msgid "This screen has its own bars"
+msgstr "ამ ეკრანს საკუთარი პანელები აქვს"
+
+msgid "Remove this bar"
+msgstr "ამ პანელის მოშორება"
+
+msgid "As on the first day"
+msgstr "როგორც პირველ დღეს"
+
+msgid "Settings of the bar"
+msgstr "პანელის პარამეტრები"
+
+msgid "What goes on now"
+msgstr "რა ხდება ახლა"
+
+msgid "Network, sound and battery"
+msgstr "ქსელი, ხმა და ბატარეა"
+
+msgid "Line"
+msgstr "ხაზი"
+
+msgid "Free space"
+msgstr "ცარიელი ადგილი"
+
+msgid "Next month"
+msgstr "შემდეგი თვე"
+
+msgid "Previous month"
+msgstr "წინა თვე"
+
+msgid "Play"
+msgstr "დაკვრა"
+
+msgid "Forget this group"
+msgstr "ამ ჯგუფის დავიწყება"
+
+msgid "Results"
+msgstr "შედეგები"
+
+msgid "Your own color"
+msgstr "საკუთარი ფერი"
+
+msgid "Go to the bar"
+msgstr "პანელზე გადასვლა"
+
+msgid "Screen reader"
+msgstr "ეკრანის წამკითხველი"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "ეკრანის წამკითხველი Orca ხმამაღლა კითხულობს იმას, რაც ეკრანზეა."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "ეკრანის წამკითხველი ჯერ დაყენებული არ არის. დააყენეთ პაკეტი „orca“."
+
+msgid "Minimized"
+msgstr "ჩაკეცილი"
+
+msgid "Extensions"
+msgstr "გაფართოებები"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "თითოეული დახურულ გარემოში მუშაობს და იღებს მხოლოდ იმას, რასაც დაუშვებთ. თუ ის გაფუჭდება, სამუშაო მაგიდა მუშაობას განაგრძობს."
+
+msgid "It was turned off"
+msgstr "გამოირთო"
+
+msgid "It ended with an error"
+msgstr "შეცდომით დასრულდა"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "სჭირდება დახურული გარემო, რაც აქ შეუძლებელია"
+
+msgid "It sent too much at once"
+msgstr "ერთბაშად ზედმეტად ბევრი გამოაგზავნა"
+
+msgid "What it said could not be understood"
+msgstr "გამოგზავნილის გაგება ვერ მოხერხდა"
+
+msgid "It no longer answered"
+msgstr "პასუხი შეწყვიტა"
+
+msgid "It used too much of the computer"
+msgstr "კომპიუტერს ზედმეტად ტვირთავდა"
+
+msgid "Install from a file"
+msgstr "ფაილიდან დაყენება"
+
+msgid "Install from a folder"
+msgstr "საქაღალდიდან დაყენება"
+
+msgid "It asks for"
+msgstr "ითხოვს"
+
+msgid "It asks for nothing but to be shown"
+msgstr "ჩვენების გარდა არაფერს ითხოვს"
+
+msgid "Use the internet and the home network"
+msgstr "ინტერნეტისა და საშინაო ქსელის გამოყენება"
+
+msgid "Read the folder"
+msgstr "საქაღალდის წაკითხვა"
+
+msgid "Put texts into the clipboard"
+msgstr "ტექსტების ბუფერში ჩადება"
+
+msgid "Start apps and open web pages"
+msgstr "აპების გაშვება და ვებგვერდების გახსნა"
+
+msgid "Show messages"
+msgstr "შეტყობინებების ჩვენება"
+
+msgid "See what you type into the search"
+msgstr "იმის დანახვა, რასაც ძებნაში კრეფთ"
+
+msgid "Read files that you choose for it"
+msgstr "იმ ფაილების წაკითხვა, რომლებსაც მისთვის აირჩევთ"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ხშირად გაღვიძება, რაც ბატარეას ხარჯავს"
+
+msgid "Things on the desktop"
+msgstr "ნივთები სამუშაო მაგიდაზე"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "გადაათრიეთ, სადაც გსურთ. კუთხის წერტილები აჩვენებს, რა შეუძლია თითოეულს."
+
+msgid "Clock"
+msgstr "საათი"
+
+msgid "Photo frame"
+msgstr "ფოტოჩარჩო"
+
+msgid "Note"
+msgstr "ჩანაწერი"
+
+msgid "Calendar"
+msgstr "კალენდარი"
+
+msgid "App on the desktop"
+msgstr "აპი სამუშაო მაგიდაზე"
+
+msgid "Lock in place"
+msgstr "ადგილზე დამაგრება"
+
+msgid "With hands"
+msgstr "ისრებით"
+
+msgid "Choose a folder"
+msgstr "საქაღალდის არჩევა"
+
+msgid "Write something"
+msgstr "დაწერეთ რამე"
+
+msgid "Weather"
+msgstr "ამინდი"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ქალაქის ამინდი Open-Meteo.com-იდან. ეს სერვისი ხედავს ქალაქს და თქვენს ინტერნეტმისამართს. პირადი გამოყენებისთვის უფასოა."
+
+msgid "Town"
+msgstr "ქალაქი"
+
+msgid "Degrees Fahrenheit"
+msgstr "ფარენჰაიტის გრადუსები"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "აირჩიეთ ქალაქი ამ გაფართოების პარამეტრებში"
+
+msgid "Clear sky"
+msgstr "მოწმენდილი"
+
+msgid "Partly cloudy"
+msgstr "ნაწილობრივ ღრუბლიანი"
+
+msgid "Cloudy"
+msgstr "ღრუბლიანი"
+
+msgid "Fog"
+msgstr "ნისლი"
+
+msgid "Rain"
+msgstr "წვიმა"
+
+msgid "Snow"
+msgstr "თოვლი"
+
+msgid "Thunderstorm"
+msgstr "ჭექა-ქუხილი"
+
+msgid "Wind"
+msgstr "ქარი"
+
+msgid "Humidity"
+msgstr "ტენიანობა"
+
+msgid "Breaks"
+msgstr "შესვენებები"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "გახსენებთ, რომ ადგეთ და ეკრანს მზერა მოაშოროთ"
+
+msgid "Time between breaks"
+msgstr "დრო შესვენებებს შორის"
+
+msgid "Time for a break"
+msgstr "შესვენების დროა"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ადექით, გაიზმორეთ და შორს გაიხედეთ."
+
+msgid "I had a break"
+msgstr "შევისვენე"
+
+msgid "World time"
+msgstr "მსოფლიო დრო"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "დრო სხვა ქალაქებში. ძებნამაც იცის: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ქალაქები, მძიმეებით გამოყოფილი"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "ახალი ვერსია მეტს ითხოვს. გამორთული დარჩება, სანამ ამას არ დაუშვებთ."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ამ კომპიუტერს დახურული გარემოს შექმნა არ შეუძლია, ამიტომ მხოლოდ Plumora-ს გაფართოებები მუშაობს. პროგრამა bubblewrap აკლია ან მუშაობის უფლება არ აქვს."
+
+msgid "It was not installed"
+msgstr "არ დაყენდა"
+
+msgid "Allow and turn on"
+msgstr "დაშვება და ჩართვა"
+
+msgid "Turn off"
+msgstr "გამორთვა"
+
+msgid "This link leads out of your visible folders"
+msgstr "ეს ბმული თქვენი ხილული საქაღალდეების გარეთ გადის"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ჯერ გადაარქვით ამ ფაილს. მისი სახელი დაზიანებულია"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ამ სახელის სხვა გაფართოება აქ უკვე არის. მისი ავტორი:"
+
+msgid "Replace it"
+msgstr "ჩანაცვლება"
+
+msgid "Lock screen"
+msgstr "ჩაკეტილი ეკრანი"
+
+msgid "Screensaver"
+msgstr "ეკრანმზოგი"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "ჩნდება, როცა კომპიუტერს ცოტა ხანს არავინ იყენებს. კლავიში ან მაჩვენებელი მას ასრულებს."
+
+msgid "Folder with the pictures"
+msgstr "საქაღალდე სურათებით"
+
+msgid "Unlocks without a password within"
+msgstr "პაროლის გარეშე კიდევ იხსნება"
+
+msgid "Digits"
+msgstr "ციფრები"
+
+msgid "Hands"
+msgstr "ისრები"
+
+msgid "Size of the clock"
+msgstr "საათის ზომა"
+
+msgid "Clock with seconds"
+msgstr "საათი წამებით"
+
+msgid "Date below the clock"
+msgstr "თარიღი საათის ქვემოთ"
+
+msgid "Note for others"
+msgstr "ბარათი სხვებისთვის"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "ყველას შეუძლია წაიკითხოს ჩაკეტილ ეკრანზე, მაგალითად „სამზე დავბრუნდები“."
+
+msgid "Blurred wallpaper"
+msgstr "ბუნდოვანი ფონის სურათი"
+
+msgid "What plays, with its buttons"
+msgstr "რა უკრავს, თავისი ღილაკებით"
+
+msgid "How many messages have come"
+msgstr "რამდენი შეტყობინება მოვიდა"
+
+msgid "Buttons to sleep and shut down"
+msgstr "ძილისა და გამორთვის ღილაკები"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "ძველი ჩამკეტი ეკრანის გამოყენება (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "ეკრანი ჩაკეტილი არ არის"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "ჩამკეტი ეკრანი ვერ გაეშვა. გამოდით ანგარიშიდან, სანამ კომპიუტერს დატოვებთ."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ამ ანგარიშს ვადა გაუვიდა. მიმართეთ კომპიუტერის მომვლელს."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "პაროლის შემოწმება ახლა შეუძლებელია. სცადეთ ხელახლა."
+
+msgid "Switch person"
+msgstr "მომხმარებლის შეცვლა"
+
+msgid "Press again"
+msgstr "კიდევ დააჭირეთ"
+
+msgid "Mute"
+msgstr "დადუმება"
+
+msgid "Shuffle"
+msgstr "არეული თანმიმდევრობით"
+
+msgid "Repeat"
+msgstr "გამეორება"
 
 msgid "It did not work: {}"
 msgstr "ვერ შესრულდა: {}"
@@ -2493,3 +2856,6 @@ msgstr "ჩაიხედეთ კამერაში…"
 
 msgid "Once more"
 msgstr "კიდევ ერთხელ"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "ეკრანის წამკითხველი „Orca“ ხმამაღლა კითხულობს იმას, რაც ეკრანზეა. ის ჯერ დაყენებული არ არის. დავაყენოთ?"

@@ -202,8 +202,8 @@ msgstr "Järjestelmän äänet"
 msgid "Text size"
 msgstr "Tekstin koko"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Ohjelmien tekstille. Kaiken saa suuremmaksi kohdassa Näyttö."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Työpöydälle ja ohjelmien tekstille. Jos haluat suurentaa kaiken, käytä kohtaa Näyttö."
 
 msgid "Pointer size"
 msgstr "Osoittimen koko"
@@ -376,8 +376,8 @@ msgstr "Etsi asetus"
 msgid "Wallpaper"
 msgstr "Taustakuva"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Valitse kuva"
@@ -628,8 +628,8 @@ msgstr "Alussa"
 msgid "In the middle"
 msgstr "Keskellä"
 
-msgid "Hide it while it is not used"
-msgstr "Piilota, kun ei käytetä"
+msgid "Hide the bar"
+msgstr "Piilota palkki"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Vie osoitin näytön reunaan, niin se palaa."
@@ -1072,8 +1072,8 @@ msgstr "Satunnaisessa järjestyksessä"
 msgid "Another picture in the evening"
 msgstr "Illalla toinen kuva"
 
-msgid "On this screen"
-msgstr "Tällä näytöllä"
+msgid "For the screen"
+msgstr "Näytölle"
 
 msgid "All"
 msgstr "Kaikki"
@@ -1276,7 +1276,7 @@ msgstr "Täytä näyttö"
 msgid "Roll up"
 msgstr "Rullaa kokoon"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Pienennä"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Sen sijaan palkki näyttää, mikä ikkuna tarvitsee sinua."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab näyttää"
 
-msgid "List"
+msgid "As a list"
 msgstr "Luettelo"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Osoitin odottaa kulmassa"
 msgid "Gestures on the touchpad"
 msgstr "Kosketuslevyn eleet"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Sormet"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Koko näyttö"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl näyttää, missä osoitin on"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Voimakkaampi ja heikompi"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Oikea napsautus"
 msgid "Drag"
 msgstr "Vedä"
 
-msgid "Move away"
-msgstr "Siirrä pois"
+msgid "To another corner"
+msgstr "Toiseen kulmaan"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Esimerkiksi: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Tällaista ohjelmaa ei ole tällä tietokoneella."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Tiedosto ~/.config/labwc/rc.xml on omasi, joten täällä tehdyt muutokset eivät ole voimassa."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Korvaa"
 msgid "Skip"
 msgstr "Ohita"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopioidaan …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Siirretään …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Sinulla ei ole oikeutta tehdä tätä."
 msgid "The disk is full."
 msgstr "Levy on täynnä."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Sitä ei enää ole."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Vastaa"
 msgid "Send"
 msgstr "Lähetä"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Kovempi kuin 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Edessä oikealla"
 msgid "Center"
 msgstr "Keskellä"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Basso"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Nyt toistavat tai tallentavat sovellukset. Napsautus valitsee yhdelle to
 msgid "Like all others"
 msgstr "Kuten kaikki muut"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Ääni ei vastaa"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Ääni laitetta kytkettäessä"
 msgid "Sound when pulled out"
 msgstr "Ääni laitetta irrotettaessa"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Tyhjän akun ääni"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Ohjelmia suljetaan…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Nämä ovat vielä auki. Niissä voi olla jotain tallentamatonta."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Jokin työskentelee vielä ja pyytää odottamaan."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Käynnistä uudelleen laiteohjelmiston asetuksiin"
 
 msgid "Restart into {}"
 msgstr "Käynnistä uudelleen: {}"
-
-msgid "Switch to another person"
-msgstr "Vaihda toiseen käyttäjään"
 
 msgid "Copy a report about this computer"
 msgstr "Kopioi raportti tästä tietokoneesta"
@@ -2200,7 +2197,7 @@ msgstr "Vieritys"
 msgid "Two fingers"
 msgstr "Kahdella sormella"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Reunalla"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Paine paksuun viivaan"
 
 msgid "Light"
 msgstr "Kevyt"
+
+msgid "Firm"
+msgstr "Voimakas"
 
 msgid "Lower button of the pen"
 msgstr "Kynän alempi painike"
@@ -2368,7 +2368,7 @@ msgstr "Lisää"
 msgid "Remind me of appointments"
 msgstr "Muistuta tapaamisista"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Kuinka paljon etukäteen"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Kalenterikansio"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Sinne lisätyt .ics-päätteiset tiedostot näkyvät kalenterissa."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Tämä on toinen levy, joten siltä ei poistettu mitään."
+
+msgid "When not in use"
+msgstr "Kun ei käytetä"
+
+msgid "Under a window"
+msgstr "Ikkunan alla"
+
+msgid "Main screen"
+msgstr "Päänäyttö"
+
+msgid "At the end"
+msgstr "Lopussa"
+
+msgid "Size of the bar"
+msgstr "Palkin koko"
+
+msgid "Arrange the bar"
+msgstr "Järjestä palkki"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Valitse osa ja siirrä sitä sitten nuolilla tai poista se."
+
+msgid "Screens with the bar"
+msgstr "Näytöt, joilla on palkki"
+
+msgid "More bars"
+msgstr "Lisää palkkeja"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Valitse reuna, niin voit muuttaa sen palkkia tai lisätä sinne palkin."
+
+msgid "Show the bars of"
+msgstr "Näytä palkit näytöltä"
+
+msgid "This screen has its own bars"
+msgstr "Tällä näytöllä on omat palkit"
+
+msgid "Remove this bar"
+msgstr "Poista tämä palkki"
+
+msgid "As on the first day"
+msgstr "Kuten ensimmäisenä päivänä"
+
+msgid "Settings of the bar"
+msgstr "Palkin asetukset"
+
+msgid "What goes on now"
+msgstr "Mitä nyt tapahtuu"
+
+msgid "Network, sound and battery"
+msgstr "Verkko, ääni ja akku"
+
+msgid "Line"
+msgstr "Viiva"
+
+msgid "Free space"
+msgstr "Tyhjä tila"
+
+msgid "Next month"
+msgstr "Seuraava kuukausi"
+
+msgid "Previous month"
+msgstr "Edellinen kuukausi"
+
+msgid "Play"
+msgstr "Toista"
+
+msgid "Forget this group"
+msgstr "Unohda tämä ryhmä"
+
+msgid "Results"
+msgstr "Tulokset"
+
+msgid "Your own color"
+msgstr "Oma väri"
+
+msgid "Go to the bar"
+msgstr "Siirry palkkiin"
+
+msgid "Screen reader"
+msgstr "Näytönlukija"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Näytönlukija Orca lukee ääneen, mitä näytöllä on."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Näytönlukijaa ei ole vielä asennettu. Asenna paketti ”orca”."
+
+msgid "Minimized"
+msgstr "Pienennetty"
+
+msgid "Extensions"
+msgstr "Laajennukset"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Jokainen toimii suljetussa tilassa ja saa vain sen, minkä sallit. Jos se kaatuu, työpöytä toimii edelleen."
+
+msgid "It was turned off"
+msgstr "Se kytkettiin pois"
+
+msgid "It ended with an error"
+msgstr "Se päättyi virheeseen"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Se tarvitsee suljetun tilan, joka ei ole tässä mahdollinen"
+
+msgid "It sent too much at once"
+msgstr "Se sanoi liikaa kerralla"
+
+msgid "What it said could not be understood"
+msgstr "Sen viestiä ei voitu ymmärtää"
+
+msgid "It no longer answered"
+msgstr "Se ei enää vastannut"
+
+msgid "It used too much of the computer"
+msgstr "Se käytti tietokonetta liikaa"
+
+msgid "Install from a file"
+msgstr "Asenna tiedostosta"
+
+msgid "Install from a folder"
+msgstr "Asenna kansiosta"
+
+msgid "It asks for"
+msgstr "Se pyytää lupaa"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Se pyytää vain saada näkyä"
+
+msgid "Use the internet and the home network"
+msgstr "Käyttää internetiä ja kotiverkkoa"
+
+msgid "Read the folder"
+msgstr "Lukea kansiota"
+
+msgid "Put texts into the clipboard"
+msgstr "Lisätä tekstejä leikepöydälle"
+
+msgid "Start apps and open web pages"
+msgstr "Käynnistää sovelluksia ja avata verkkosivuja"
+
+msgid "Show messages"
+msgstr "Näyttää viestejä"
+
+msgid "See what you type into the search"
+msgstr "Nähdä, mitä kirjoitat hakuun"
+
+msgid "Read files that you choose for it"
+msgstr "Lukea tiedostoja, jotka valitset sille"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Herätä usein, mikä kuluttaa akkua"
+
+msgid "Things on the desktop"
+msgstr "Työpöydän esineet"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Vedä ne haluamaasi paikkaan. Kulmassa olevat pisteet näyttävät, mitä kukin osaa."
+
+msgid "Clock"
+msgstr "Kello"
+
+msgid "Photo frame"
+msgstr "Valokuvakehys"
+
+msgid "Note"
+msgstr "Muistilappu"
+
+msgid "Calendar"
+msgstr "Kalenteri"
+
+msgid "App on the desktop"
+msgstr "Sovellus työpöydällä"
+
+msgid "Lock in place"
+msgstr "Lukitse paikalleen"
+
+msgid "With hands"
+msgstr "Viisareilla"
+
+msgid "Choose a folder"
+msgstr "Valitse kansio"
+
+msgid "Write something"
+msgstr "Kirjoita jotain"
+
+msgid "Weather"
+msgstr "Sää"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Paikkakunnan sää Open-Meteo.com-palvelusta. Palvelu näkee paikkakunnan ja internetosoitteesi. Yksityiskäyttöön se on maksuton."
+
+msgid "Town"
+msgstr "Paikkakunta"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fahrenheit-asteet"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Valitse paikkakunta tämän laajennuksen asetuksista"
+
+msgid "Clear sky"
+msgstr "Selkeää"
+
+msgid "Partly cloudy"
+msgstr "Puolipilvistä"
+
+msgid "Cloudy"
+msgstr "Pilvistä"
+
+msgid "Fog"
+msgstr "Sumua"
+
+msgid "Rain"
+msgstr "Sadetta"
+
+msgid "Snow"
+msgstr "Lumisadetta"
+
+msgid "Thunderstorm"
+msgstr "Ukkosta"
+
+msgid "Wind"
+msgstr "Tuuli"
+
+msgid "Humidity"
+msgstr "Ilmankosteus"
+
+msgid "Breaks"
+msgstr "Tauot"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Muistuttaa nousemaan ylös ja katsomaan pois näytöltä"
+
+msgid "Time between breaks"
+msgstr "Taukojen väli"
+
+msgid "Time for a break"
+msgstr "Tauon aika"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Nouse ylös, venyttele ja katso kauas."
+
+msgid "I had a break"
+msgstr "Pidin tauon"
+
+msgid "World time"
+msgstr "Maailmanaika"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Aika muissa kaupungeissa. Haku tuntee sen myös: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Kaupungit pilkuilla erotettuina"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Uusi versio pyytää enemmän. Se pysyy pois päältä, kunnes sallit sen."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Tämä tietokone ei voi luoda suljettuja tiloja, joten vain Plumoran laajennukset toimivat. Ohjelma bubblewrap puuttuu tai sen ei sallita toimia."
+
+msgid "It was not installed"
+msgstr "Sitä ei asennettu"
+
+msgid "Allow and turn on"
+msgstr "Salli ja ota käyttöön"
+
+msgid "Turn off"
+msgstr "Poista käytöstä"
+
+msgid "This link leads out of your visible folders"
+msgstr "Tämä linkki johtaa näkyvien kansioidesi ulkopuolelle"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Nimeä tämä tiedosto ensin uudelleen. Sen nimi on vioittunut"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Samanniminen laajennus on jo täällä. Sen tekijä:"
+
+msgid "Replace it"
+msgstr "Korvaa se"
+
+msgid "Lock screen"
+msgstr "Lukitusnäyttö"
+
+msgid "Screensaver"
+msgstr "Näytönsäästäjä"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Se tulee näkyviin, kun tietokonetta ei hetkeen käytetä. Näppäin tai osoitin lopettaa sen."
+
+msgid "Folder with the pictures"
+msgstr "Kuvien kansio"
+
+msgid "Unlocks without a password within"
+msgstr "Avautuu ilman salasanaa vielä"
+
+msgid "Digits"
+msgstr "Numeroina"
+
+msgid "Hands"
+msgstr "Viisareina"
+
+msgid "Size of the clock"
+msgstr "Kellon koko"
+
+msgid "Clock with seconds"
+msgstr "Kello sekunteineen"
+
+msgid "Date below the clock"
+msgstr "Päivämäärä kellon alla"
+
+msgid "Note for others"
+msgstr "Viesti muille"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Kaikki voivat lukea sen lukitulta näytöltä, esimerkiksi ”Takaisin kolmelta”."
+
+msgid "Blurred wallpaper"
+msgstr "Sumennettu taustakuva"
+
+msgid "What plays, with its buttons"
+msgstr "Mitä soi, painikkeineen"
+
+msgid "How many messages have come"
+msgstr "Montako viestiä on tullut"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Lepotila- ja sammutuspainikkeet"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Käytä vanhempaa lukitusnäyttöä (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Näyttöä ei ole lukittu"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Lukitusnäyttöä ei voitu käynnistää. Kirjaudu ulos ennen kuin poistut koneelta."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Tämä tili on vanhentunut. Kysy tietokoneen ylläpitäjältä."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Salasanaa ei voi nyt tarkistaa. Yritä uudelleen."
+
+msgid "Switch person"
+msgstr "Vaihda käyttäjää"
+
+msgid "Press again"
+msgstr "Paina uudelleen"
+
+msgid "Mute"
+msgstr "Mykistä"
+
+msgid "Shuffle"
+msgstr "Satunnaistoisto"
+
+msgid "Repeat"
+msgstr "Jatkuva toisto"
 
 msgid "It did not work: {}"
 msgstr "Ei onnistunut: {}"
@@ -2493,3 +2856,6 @@ msgstr "Katso kameraan…"
 
 msgid "Once more"
 msgstr "Vielä kerran"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Näytönlukija ”Orca” lukee ääneen, mitä näytöllä on. Sitä ei ole vielä asennettu. Asennetaanko?"

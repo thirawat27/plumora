@@ -202,8 +202,8 @@ msgstr "Sunete de sistem"
 msgid "Text size"
 msgstr "Mărimea textului"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Pentru textul din programe. Ca să măriți totul, folosiți Ecran."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Pentru desktop și pentru textul din programe. Ca să măriți totul, folosiți Ecran."
 
 msgid "Pointer size"
 msgstr "Mărimea indicatorului"
@@ -376,8 +376,8 @@ msgstr "Caută o setare"
 msgid "Wallpaper"
 msgstr "Fundal"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Alege o imagine"
@@ -628,8 +628,8 @@ msgstr "La început"
 msgid "In the middle"
 msgstr "La mijloc"
 
-msgid "Hide it while it is not used"
-msgstr "Ascunde când nu este folosită"
+msgid "Hide the bar"
+msgstr "Ascunde bara"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Duceți indicatorul la marginea ecranului și bara revine."
@@ -1072,8 +1072,8 @@ msgstr "În ordine aleatorie"
 msgid "Another picture in the evening"
 msgstr "Altă imagine seara"
 
-msgid "On this screen"
-msgstr "Pe acest ecran"
+msgid "For the screen"
+msgstr "Pentru ecran"
 
 msgid "All"
 msgstr "Toate"
@@ -1276,7 +1276,7 @@ msgstr "Umple ecranul"
 msgid "Roll up"
 msgstr "Strânge în bara de titlu"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Minimizează"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "În schimb, bara arată ce fereastră vă cere atenția."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab arată"
 
-msgid "List"
+msgid "As a list"
 msgstr "Listă"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Indicatorul așteaptă în colț"
 msgid "Gestures on the touchpad"
 msgstr "Gesturi pe touchpad"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Degete"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Tot ecranul"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl arată unde e indicatorul"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Mai mult și mai puțin"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Clic dreapta"
 msgid "Drag"
 msgstr "Tragere"
 
-msgid "Move away"
-msgstr "Dă indicatorul la o parte"
+msgid "To another corner"
+msgstr "În alt colț"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "De exemplu: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Nu există un astfel de program pe acest calculator."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Fișierul ~/.config/labwc/rc.xml este al dvs., așa că modificările de aici nu contează."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Înlocuiește"
 msgid "Skip"
 msgstr "Omite"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Se copiază …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Se mută …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Nu aveți dreptul să faceți asta."
 msgid "The disk is full."
 msgstr "Discul este plin."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Nu mai este acolo."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Răspunde"
 msgid "Send"
 msgstr "Trimite"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Mai tare de 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Față dreapta"
 msgid "Center"
 msgstr "Centru"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bas"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Aplicațiile care redau sau înregistrează acum. Un clic alege alt disp
 msgid "Like all others"
 msgstr "Ca toate celelalte"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Sunetul nu răspunde"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Sunet la introducerea unui dispozitiv"
 msgid "Sound when pulled out"
 msgstr "Sunet la scoaterea unui dispozitiv"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Sunet de baterie goală"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programele se închid…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Acestea sunt încă deschise. Pot avea ceva nesalvat."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Ceva încă lucrează și cere să așteptați."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Repornește în setările firmware"
 
 msgid "Restart into {}"
 msgstr "Repornește în {}"
-
-msgid "Switch to another person"
-msgstr "Treci la altă persoană"
 
 msgid "Copy a report about this computer"
 msgstr "Copiază un raport despre calculator"
@@ -2200,7 +2197,7 @@ msgstr "Derulare cu"
 msgid "Two fingers"
 msgstr "Două degete"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Marginea"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Apăsare pentru o linie groasă"
 
 msgid "Light"
 msgstr "Ușoară"
+
+msgid "Firm"
+msgstr "Fermă"
 
 msgid "Lower button of the pen"
 msgstr "Butonul de jos al stiloului"
@@ -2368,7 +2368,7 @@ msgstr "Adaugă"
 msgid "Remind me of appointments"
 msgstr "Amintește-mi de programări"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Cu cât timp înainte"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Dosar cu calendare"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Fișierele .ics puse acolo apar în calendar."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Acesta este alt disc, așa că nimic de pe el nu a fost șters."
+
+msgid "When not in use"
+msgstr "Când nu e folosită"
+
+msgid "Under a window"
+msgstr "Sub o fereastră"
+
+msgid "Main screen"
+msgstr "Ecranul principal"
+
+msgid "At the end"
+msgstr "La sfârșit"
+
+msgid "Size of the bar"
+msgstr "Mărimea barei"
+
+msgid "Arrange the bar"
+msgstr "Aranjează bara"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Alegeți un element, apoi mutați-l cu săgețile sau eliminați-l."
+
+msgid "Screens with the bar"
+msgstr "Ecranele cu bară"
+
+msgid "More bars"
+msgstr "Mai multe bare"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Alegeți o margine ca să îi modificați bara sau să adăugați una acolo."
+
+msgid "Show the bars of"
+msgstr "Afișează barele de pe"
+
+msgid "This screen has its own bars"
+msgstr "Acest ecran are propriile bare"
+
+msgid "Remove this bar"
+msgstr "Elimină această bară"
+
+msgid "As on the first day"
+msgstr "Ca în prima zi"
+
+msgid "Settings of the bar"
+msgstr "Setările barei"
+
+msgid "What goes on now"
+msgstr "Ce se întâmplă acum"
+
+msgid "Network, sound and battery"
+msgstr "Rețea, sunet și baterie"
+
+msgid "Line"
+msgstr "Separator"
+
+msgid "Free space"
+msgstr "Spațiu gol"
+
+msgid "Next month"
+msgstr "Luna următoare"
+
+msgid "Previous month"
+msgstr "Luna anterioară"
+
+msgid "Play"
+msgstr "Redă"
+
+msgid "Forget this group"
+msgstr "Uită acest grup"
+
+msgid "Results"
+msgstr "Rezultate"
+
+msgid "Your own color"
+msgstr "Culoare proprie"
+
+msgid "Go to the bar"
+msgstr "Mergi la bară"
+
+msgid "Screen reader"
+msgstr "Cititor de ecran"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Cititorul de ecran Orca citește ce este pe ecran."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Cititorul de ecran nu este încă instalat. Instalați pachetul „orca”."
+
+msgid "Minimized"
+msgstr "Minimizată"
+
+msgid "Extensions"
+msgstr "Extensii"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Fiecare rulează într-un spațiu închis și primește doar ce permiteți. Dacă dă greș, desktopul merge mai departe."
+
+msgid "It was turned off"
+msgstr "A fost dezactivată"
+
+msgid "It ended with an error"
+msgstr "S-a oprit cu o eroare"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Are nevoie de un spațiu închis, care aici nu e posibil"
+
+msgid "It sent too much at once"
+msgstr "A trimis prea mult deodată"
+
+msgid "What it said could not be understood"
+msgstr "Ce a trimis nu a putut fi înțeles"
+
+msgid "It no longer answered"
+msgstr "Nu a mai răspuns"
+
+msgid "It used too much of the computer"
+msgstr "A folosit prea mult din calculator"
+
+msgid "Install from a file"
+msgstr "Instalează din fișier"
+
+msgid "Install from a folder"
+msgstr "Instalează din dosar"
+
+msgid "It asks for"
+msgstr "Cere"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Cere doar să fie afișată"
+
+msgid "Use the internet and the home network"
+msgstr "Folosirea internetului și a rețelei de acasă"
+
+msgid "Read the folder"
+msgstr "Citirea dosarului"
+
+msgid "Put texts into the clipboard"
+msgstr "Punerea de texte în clipboard"
+
+msgid "Start apps and open web pages"
+msgstr "Pornirea aplicațiilor și deschiderea paginilor web"
+
+msgid "Show messages"
+msgstr "Afișarea de mesaje"
+
+msgid "See what you type into the search"
+msgstr "Vederea textului scris în căutare"
+
+msgid "Read files that you choose for it"
+msgstr "Citirea fișierelor pe care le alegeți pentru ea"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Trezire deasă, care consumă bateria"
+
+msgid "Things on the desktop"
+msgstr "Obiecte pe desktop"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Trageți-le unde doriți. Punctele din colțul lor arată ce poate face fiecare."
+
+msgid "Clock"
+msgstr "Ceas"
+
+msgid "Photo frame"
+msgstr "Ramă foto"
+
+msgid "Note"
+msgstr "Notiță"
+
+msgid "Calendar"
+msgstr "Calendar"
+
+msgid "App on the desktop"
+msgstr "Aplicație pe desktop"
+
+msgid "Lock in place"
+msgstr "Fixează pe loc"
+
+msgid "With hands"
+msgstr "Cu ace"
+
+msgid "Choose a folder"
+msgstr "Alege un dosar"
+
+msgid "Write something"
+msgstr "Scrieți ceva"
+
+msgid "Weather"
+msgstr "Vremea"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Vremea dintr-un oraș, de la Open-Meteo.com. Serviciul vede orașul și adresa dvs. de internet. Este gratuit pentru uz personal."
+
+msgid "Town"
+msgstr "Oraș"
+
+msgid "Degrees Fahrenheit"
+msgstr "Grade Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Alegeți un oraș în setările acestei extensii"
+
+msgid "Clear sky"
+msgstr "Senin"
+
+msgid "Partly cloudy"
+msgstr "Parțial noros"
+
+msgid "Cloudy"
+msgstr "Noros"
+
+msgid "Fog"
+msgstr "Ceață"
+
+msgid "Rain"
+msgstr "Ploaie"
+
+msgid "Snow"
+msgstr "Ninsoare"
+
+msgid "Thunderstorm"
+msgstr "Furtună"
+
+msgid "Wind"
+msgstr "Vânt"
+
+msgid "Humidity"
+msgstr "Umiditate"
+
+msgid "Breaks"
+msgstr "Pauze"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Vă amintește să vă ridicați și să nu mai priviți ecranul"
+
+msgid "Time between breaks"
+msgstr "Timpul dintre pauze"
+
+msgid "Time for a break"
+msgstr "E timpul pentru o pauză"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ridicați-vă, întindeți-vă și priviți în depărtare."
+
+msgid "I had a break"
+msgstr "Am făcut o pauză"
+
+msgid "World time"
+msgstr "Ora în lume"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Ora în alte orașe. O știe și căutarea: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Orașe, separate prin virgule"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Versiunea nouă cere mai mult. Rămâne dezactivată până permiteți."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Acest calculator nu poate crea spații închise, așa că rulează doar extensiile Plumora. Programul bubblewrap lipsește sau nu are voie să funcționeze."
+
+msgid "It was not installed"
+msgstr "Nu s-a instalat"
+
+msgid "Allow and turn on"
+msgstr "Permite și activează"
+
+msgid "Turn off"
+msgstr "Dezactivează"
+
+msgid "This link leads out of your visible folders"
+msgstr "Această legătură duce în afara dosarelor vizibile"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Redenumiți întâi fișierul. Numele lui este deteriorat"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Există deja o altă extensie cu acest nume. Autorul ei:"
+
+msgid "Replace it"
+msgstr "Înlocuiește-o"
+
+msgid "Lock screen"
+msgstr "Ecran de blocare"
+
+msgid "Screensaver"
+msgstr "Economizor de ecran"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Apare când nimeni nu folosește calculatorul o vreme. O tastă sau indicatorul îl oprește."
+
+msgid "Folder with the pictures"
+msgstr "Dosarul cu imagini"
+
+msgid "Unlocks without a password within"
+msgstr "Se deschide fără parolă timp de"
+
+msgid "Digits"
+msgstr "Cifre"
+
+msgid "Hands"
+msgstr "Ace"
+
+msgid "Size of the clock"
+msgstr "Mărimea ceasului"
+
+msgid "Clock with seconds"
+msgstr "Ceas cu secunde"
+
+msgid "Date below the clock"
+msgstr "Data sub ceas"
+
+msgid "Note for others"
+msgstr "Bilețel pentru alții"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Oricine îl poate citi cât ecranul e blocat, de pildă „Revin la trei”."
+
+msgid "Blurred wallpaper"
+msgstr "Fundal estompat"
+
+msgid "What plays, with its buttons"
+msgstr "Ce se redă, cu butoane"
+
+msgid "How many messages have come"
+msgstr "Câte mesaje au venit"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Butoane de repaus și oprire"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Folosește ecranul de blocare vechi (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ecranul nu este blocat"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Niciun ecran de blocare nu a putut porni. Deconectați-vă înainte de a pleca de la calculator."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Acest cont a expirat. Întrebați persoana care se ocupă de calculator."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Parola nu poate fi verificată acum. Încercați din nou."
+
+msgid "Switch person"
+msgstr "Schimbă persoana"
+
+msgid "Press again"
+msgstr "Apăsați din nou"
+
+msgid "Mute"
+msgstr "Dezactivează sunetul"
+
+msgid "Shuffle"
+msgstr "Ordine aleatorie"
+
+msgid "Repeat"
+msgstr "Repetă"
 
 msgid "It did not work: {}"
 msgstr "Nu a mers: {}"
@@ -2493,3 +2856,6 @@ msgstr "Priviți în cameră…"
 
 msgid "Once more"
 msgstr "Încă o dată"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Cititorul de ecran „Orca” citește cu voce tare ce este pe ecran. Nu este încă instalat. Îl instalați?"

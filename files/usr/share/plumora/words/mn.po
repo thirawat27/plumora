@@ -202,8 +202,8 @@ msgstr "Системийн дуу"
 msgid "Text size"
 msgstr "Үсгийн хэмжээ"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Программ доторх бичвэрт үйлчилнэ. Бүгдийг томруулах бол «Дэлгэц» хэсгийг ашиглана уу."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Ажлын тавцан болон программ доторх бичвэрт зориулна. Бүгдийг томруулах бол «Дэлгэц» хэсгийг ашиглана уу."
 
 msgid "Pointer size"
 msgstr "Заагчийн хэмжээ"
@@ -376,8 +376,8 @@ msgstr "Тохиргоо хайх"
 msgid "Wallpaper"
 msgstr "Ханын зураг"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Зураг сонгох"
@@ -628,8 +628,8 @@ msgstr "Эхэнд"
 msgid "In the middle"
 msgstr "Дунд нь"
 
-msgid "Hide it while it is not used"
-msgstr "Ашиглаагүй үед нуух"
+msgid "Hide the bar"
+msgstr "Мөрийг нуух"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Заагчийг дэлгэцийн ирмэгт аваачихад буцаж гарна."
@@ -1072,8 +1072,8 @@ msgstr "Санамсаргүй дарааллаар"
 msgid "Another picture in the evening"
 msgstr "Орой өөр зураг"
 
-msgid "On this screen"
-msgstr "Энэ дэлгэцэд"
+msgid "For the screen"
+msgstr "Аль дэлгэцэд"
 
 msgid "All"
 msgstr "Бүгд"
@@ -1276,7 +1276,7 @@ msgstr "Дэлгэц дүүргэх"
 msgid "Roll up"
 msgstr "Эвхэх"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Хураах"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Үүний оронд аль цонх таныг хүлээж байга
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab-д харагдах"
 
-msgid "List"
+msgid "As a list"
 msgstr "Жагсаалт"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Заагч буланд хүлээх хугацаа"
 msgid "Gestures on the touchpad"
 msgstr "Мэдрэгч самбарын дохио"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Хуруу"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Бүтэн дэлгэц"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl дарахад заагчийн байрыг харуулна"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Ихэсгэх, багасгах"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Баруун товшилт"
 msgid "Drag"
 msgstr "Чирэх"
 
-msgid "Move away"
-msgstr "Хөдөлгөж холдуулах"
+msgid "To another corner"
+msgstr "Өөр буланд шилжүүлэх"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Жишээ нь: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Ийм программ энэ компьютерт байхгүй."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml файл таных тул энд өөрчилсөн нь үйлчлэхгүй."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Солих"
 msgid "Skip"
 msgstr "Алгасах"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Хуулж байна …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Зөөж байна …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Танд үүнийг хийх эрх алга."
 msgid "The disk is full."
 msgstr "Диск дүүрсэн."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Тэр байхгүй болсон."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Хариулах"
 msgid "Send"
 msgstr "Илгээх"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-иас чанга"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Баруун урд"
 msgid "Center"
 msgstr "Төв"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Басс"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Одоо тоглуулж эсвэл бичиж буй аппууд. Т�
 msgid "Like all others"
 msgstr "Бусадтай адил"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Дууны систем хариу өгөхгүй байна"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Төхөөрөмж залгах дуу"
 msgid "Sound when pulled out"
 msgstr "Төхөөрөмж салгах дуу"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Батарей дуусах дуу"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Программуудыг хааж байна…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Эдгээр нь нээлттэй хэвээр. Хадгалаагүй зүйл байж магадгүй."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Ямар нэг зүйл ажиллаж байгаа бөгөөд хүлээхийг хүсэж байна."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Фирмварын тохиргоонд дахин асаах"
 
 msgid "Restart into {}"
 msgstr "{} руу дахин асаах"
-
-msgid "Switch to another person"
-msgstr "Өөр хүн рүү шилжих"
 
 msgid "Copy a report about this computer"
 msgstr "Компьютерын тайлан хуулах"
@@ -2200,7 +2197,7 @@ msgstr "Гүйлгэх арга"
 msgid "Two fingers"
 msgstr "Хоёр хуруу"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Ирмэг"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Бүдүүн зурааст шаардах даралт"
 
 msgid "Light"
 msgstr "Хөнгөн"
+
+msgid "Firm"
+msgstr "Хүчтэй"
 
 msgid "Lower button of the pen"
 msgstr "Үзэгний доод товч"
@@ -2368,7 +2368,7 @@ msgstr "Нэмэх"
 msgid "Remind me of appointments"
 msgstr "Уулзалтыг сануулах"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Хэдий хэр өмнө"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Хуанлитай хавтас"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Тэнд хийсэн .ics төгсгөлтэй файлууд хуанлид харагдана."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Энэ бол өөр диск тул түүн дээрх юу ч устаагүй."
+
+msgid "When not in use"
+msgstr "Ашиглаагүй үед"
+
+msgid "Under a window"
+msgstr "Цонхны доор байх үед"
+
+msgid "Main screen"
+msgstr "Үндсэн дэлгэц"
+
+msgid "At the end"
+msgstr "Төгсгөлд"
+
+msgid "Size of the bar"
+msgstr "Мөрийн хэмжээ"
+
+msgid "Arrange the bar"
+msgstr "Мөрийг янзлах"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Нэг хэсгийг сонгоод сумаар зөөнө үү, эсвэл хасна уу."
+
+msgid "Screens with the bar"
+msgstr "Мөртэй дэлгэцүүд"
+
+msgid "More bars"
+msgstr "Бусад мөр"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Ирмэг сонгож тэндхийн мөрийг өөрчлөх эсвэл шинээр нэмнэ үү."
+
+msgid "Show the bars of"
+msgstr "Мөрийг нь харуулах дэлгэц"
+
+msgid "This screen has its own bars"
+msgstr "Энэ дэлгэц өөрийн мөртэй"
+
+msgid "Remove this bar"
+msgstr "Энэ мөрийг хасах"
+
+msgid "As on the first day"
+msgstr "Анхны өдрийнх шиг"
+
+msgid "Settings of the bar"
+msgstr "Мөрийн тохиргоо"
+
+msgid "What goes on now"
+msgstr "Одоо юу явагдаж байна"
+
+msgid "Network, sound and battery"
+msgstr "Сүлжээ, дуу, батарей"
+
+msgid "Line"
+msgstr "Зураас"
+
+msgid "Free space"
+msgstr "Сул зай"
+
+msgid "Next month"
+msgstr "Дараагийн сар"
+
+msgid "Previous month"
+msgstr "Өмнөх сар"
+
+msgid "Play"
+msgstr "Тоглуулах"
+
+msgid "Forget this group"
+msgstr "Энэ бүлгийг мартах"
+
+msgid "Results"
+msgstr "Үр дүн"
+
+msgid "Your own color"
+msgstr "Өөрийн өнгө"
+
+msgid "Go to the bar"
+msgstr "Мөр рүү очих"
+
+msgid "Screen reader"
+msgstr "Дэлгэц уншигч"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca дэлгэц уншигч дэлгэцэн дээрх зүйлийг уншина."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Дэлгэц уншигч суулгаагүй байна. «orca» багцыг суулгана уу."
+
+msgid "Minimized"
+msgstr "Хураасан"
+
+msgid "Extensions"
+msgstr "Өргөтгөлүүд"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Тус бүр нь хаалттай орчинд ажиллаж, зөвхөн таны зөвшөөрснийг авна. Алдаа гарсан ч ажлын тавцан үргэлжилнэ."
+
+msgid "It was turned off"
+msgstr "Унтраасан байна"
+
+msgid "It ended with an error"
+msgstr "Алдаагаар дууссан"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Хаалттай орчин хэрэгтэй, энд боломжгүй"
+
+msgid "It sent too much at once"
+msgstr "Нэг дор хэт ихийг илгээсэн"
+
+msgid "What it said could not be understood"
+msgstr "Илгээснийг нь ойлгож чадсангүй"
+
+msgid "It no longer answered"
+msgstr "Хариу өгөхөө больсон"
+
+msgid "It used too much of the computer"
+msgstr "Компьютерыг хэт их ашигласан"
+
+msgid "Install from a file"
+msgstr "Файлаас суулгах"
+
+msgid "Install from a folder"
+msgstr "Хавтаснаас суулгах"
+
+msgid "It asks for"
+msgstr "Шаарддаг зүйл нь"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Харагдахаас өөр юу ч шаарддаггүй"
+
+msgid "Use the internet and the home network"
+msgstr "Интернэт, гэрийн сүлжээг ашиглах"
+
+msgid "Read the folder"
+msgstr "Хавтас унших"
+
+msgid "Put texts into the clipboard"
+msgstr "Санах самбарт бичвэр хийх"
+
+msgid "Start apps and open web pages"
+msgstr "Апп эхлүүлж, вэб хуудас нээх"
+
+msgid "Show messages"
+msgstr "Мэдэгдэл харуулах"
+
+msgid "See what you type into the search"
+msgstr "Хайлтад таны бичсэнийг харах"
+
+msgid "Read files that you choose for it"
+msgstr "Таны сонгосон файлуудыг унших"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Байнга сэрэх, батарей зарцуулна"
+
+msgid "Things on the desktop"
+msgstr "Ажлын тавцангийн зүйлс"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Хүссэн газраа чирнэ үү. Буланд байгаа цэгүүд тус бүр юу хийж чаддагийг харуулна."
+
+msgid "Clock"
+msgstr "Цаг"
+
+msgid "Photo frame"
+msgstr "Зургийн жааз"
+
+msgid "Note"
+msgstr "Тэмдэглэл"
+
+msgid "Calendar"
+msgstr "Хуанли"
+
+msgid "App on the desktop"
+msgstr "Ажлын тавцан дээрх апп"
+
+msgid "Lock in place"
+msgstr "Байранд түгжих"
+
+msgid "With hands"
+msgstr "Зүүтэй"
+
+msgid "Choose a folder"
+msgstr "Хавтас сонгох"
+
+msgid "Write something"
+msgstr "Ямар нэг зүйл бичнэ үү"
+
+msgid "Weather"
+msgstr "Цаг агаар"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Хотын цаг агаар, Open-Meteo.com-оос. Уг үйлчилгээ хот болон таны интернэт хаягийг харна. Хувийн хэрэглээнд үнэгүй."
+
+msgid "Town"
+msgstr "Хот"
+
+msgid "Degrees Fahrenheit"
+msgstr "Фаренгейт градус"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Энэ өргөтгөлийн тохиргоонд хот сонгоно уу"
+
+msgid "Clear sky"
+msgstr "Цэлмэг"
+
+msgid "Partly cloudy"
+msgstr "Багавтар үүлтэй"
+
+msgid "Cloudy"
+msgstr "Үүлтэй"
+
+msgid "Fog"
+msgstr "Манан"
+
+msgid "Rain"
+msgstr "Бороо"
+
+msgid "Snow"
+msgstr "Цас"
+
+msgid "Thunderstorm"
+msgstr "Аянга цахилгаан"
+
+msgid "Wind"
+msgstr "Салхи"
+
+msgid "Humidity"
+msgstr "Чийгшил"
+
+msgid "Breaks"
+msgstr "Завсарлага"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Босож, дэлгэцээс нүдээ салгахыг сануулна"
+
+msgid "Time between breaks"
+msgstr "Завсарлага хоорондын хугацаа"
+
+msgid "Time for a break"
+msgstr "Завсарлах цаг боллоо"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Босож, сунаад, хол харна уу."
+
+msgid "I had a break"
+msgstr "Би завсарласан"
+
+msgid "World time"
+msgstr "Дэлхийн цаг"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Бусад хотын цаг. Хайлт үүнийг мэднэ: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Хотууд, таслалаар тусгаарлана"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Шинэ хувилбар илүү ихийг шаарддаг. Зөвшөөрөх хүртэл унтраалттай байна."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Энэ компьютер хаалттай орчин үүсгэж чадахгүй тул зөвхөн Plumora-ийн өргөтгөлүүд ажиллана. bubblewrap программ байхгүй эсвэл ажиллах боломжгүй."
+
+msgid "It was not installed"
+msgstr "Суулгагдсангүй"
+
+msgid "Allow and turn on"
+msgstr "Зөвшөөрч асаах"
+
+msgid "Turn off"
+msgstr "Унтраах"
+
+msgid "This link leads out of your visible folders"
+msgstr "Энэ холбоос таны харагдах хавтсуудаас гадагш заана"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Эхлээд энэ файлын нэрийг солино уу. Нэр нь гэмтсэн байна"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Ийм нэртэй өөр өргөтгөл энд аль хэдийн байна. Зохиогч нь:"
+
+msgid "Replace it"
+msgstr "Солих"
+
+msgid "Lock screen"
+msgstr "Түгжсэн дэлгэц"
+
+msgid "Screensaver"
+msgstr "Дэлгэц амраагч"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Хэсэг хугацаанд компьютерыг хэн ч ашиглахгүй бол гарна. Товч эсвэл заагч түүнийг дуусгана."
+
+msgid "Folder with the pictures"
+msgstr "Зурагтай хавтас"
+
+msgid "Unlocks without a password within"
+msgstr "Нууц үггүй нээгдэх хугацаа"
+
+msgid "Digits"
+msgstr "Цифр"
+
+msgid "Hands"
+msgstr "Зүү"
+
+msgid "Size of the clock"
+msgstr "Цагийн хэмжээ"
+
+msgid "Clock with seconds"
+msgstr "Секундтэй цаг"
+
+msgid "Date below the clock"
+msgstr "Цагийн доор огноо"
+
+msgid "Note for others"
+msgstr "Бусдад үлдээх тэмдэглэл"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Дэлгэц түгжээтэй үед бүгд уншиж чадна, жишээ нь «Гурван цагт ирнэ»."
+
+msgid "Blurred wallpaper"
+msgstr "Бүдгэрүүлсэн ханын зураг"
+
+msgid "What plays, with its buttons"
+msgstr "Тоглуулж буй зүйл, товчтой"
+
+msgid "How many messages have come"
+msgstr "Ирсэн мэдэгдлийн тоо"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Унтуулах, унтраах товч"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Хуучин түгжээний дэлгэц ашиглах (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Дэлгэц түгжигдээгүй"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Түгжих дэлгэц эхэлсэнгүй. Компьютерээс холдохоосоо өмнө гарна уу."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Энэ бүртгэлийн хугацаа дууссан. Компьютерыг хариуцагчаас асууна уу."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Нууц үгийг одоо шалгах боломжгүй байна. Дахин оролдоно уу."
+
+msgid "Switch person"
+msgstr "Хэрэглэгч солих"
+
+msgid "Press again"
+msgstr "Дахин дарна уу"
+
+msgid "Mute"
+msgstr "Дууг хаах"
+
+msgid "Shuffle"
+msgstr "Санамсаргүй дараалал"
+
+msgid "Repeat"
+msgstr "Давтах"
 
 msgid "It did not work: {}"
 msgstr "Амжилтгүй боллоо: {}"
@@ -2493,3 +2856,6 @@ msgstr "Камер руу харна уу…"
 
 msgid "Once more"
 msgstr "Дахин нэг удаа"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "«Orca» дэлгэц уншигч дэлгэцэн дээрхийг чангаар уншина. Суулгаагүй байна. Суулгах уу?"

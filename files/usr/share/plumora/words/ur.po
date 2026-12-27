@@ -202,8 +202,8 @@ msgstr "سسٹم کی آوازیں"
 msgid "Text size"
 msgstr "متن کا سائز"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "پروگراموں کے متن کے لیے۔ سب کچھ بڑا کرنے کے لیے ڈسپلے استعمال کریں۔"
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ڈیسک ٹاپ اور پروگراموں کے متن کے لیے۔ سب کچھ بڑا کرنے کے لیے ڈسپلے استعمال کریں۔"
 
 msgid "Pointer size"
 msgstr "پوائنٹر کا سائز"
@@ -376,8 +376,8 @@ msgstr "ترتیبات میں تلاش کریں"
 msgid "Wallpaper"
 msgstr "وال پیپر"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "تصویر منتخب کریں"
@@ -628,8 +628,8 @@ msgstr "شروع میں"
 msgid "In the middle"
 msgstr "درمیان میں"
 
-msgid "Hide it while it is not used"
-msgstr "استعمال میں نہ ہو تو چھپا دیں"
+msgid "Hide the bar"
+msgstr "بار چھپائیں"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "پوائنٹر کو اسکرین کے کنارے پر لے جائیں تو بار واپس آ جاتی ہے۔"
@@ -1072,8 +1072,8 @@ msgstr "بے ترتیب"
 msgid "Another picture in the evening"
 msgstr "شام کو دوسری تصویر"
 
-msgid "On this screen"
-msgstr "اس اسکرین پر"
+msgid "For the screen"
+msgstr "اس اسکرین کے لیے"
 
 msgid "All"
 msgstr "تمام"
@@ -1276,7 +1276,7 @@ msgstr "اسکرین بھریں"
 msgid "Roll up"
 msgstr "لپیٹ دیں"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "چھوٹا کریں"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "اس کی جگہ بار دکھاتی ہے کہ کون سی ونڈو آپ
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab دکھاتا ہے"
 
-msgid "List"
+msgid "As a list"
 msgstr "فہرست"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "پوائنٹر کونے میں رکے"
 msgid "Gestures on the touchpad"
 msgstr "ٹچ پیڈ کے اشارے"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "انگلیاں"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "پوری اسکرین"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl دکھاتا ہے کہ پوائنٹر کہاں ہے"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "بڑھائیں اور گھٹائیں"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "دایاں کلک"
 msgid "Drag"
 msgstr "گھسیٹیں"
 
-msgid "Move away"
-msgstr "ایک طرف ہٹائیں"
+msgid "To another corner"
+msgstr "دوسرے کونے میں لے جائیں"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "جیسے: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "اس کمپیوٹر پر ایسا کوئی پروگرام نہیں۔"
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "فائل ~/.config/labwc/rc.xml آپ کی اپنی ہے، اس لیے یہاں کی تبدیلیاں اثر نہیں کرتیں۔"
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "بدل دیں"
 msgid "Skip"
 msgstr "چھوڑ دیں"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "کاپی ہو رہا ہے …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "منتقل ہو رہا ہے …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "آپ کو یہ کرنے کا حق نہیں۔"
 msgid "The disk is full."
 msgstr "ڈسک بھر گئی ہے۔"
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "یہ اب وہاں نہیں ہے۔"
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "جواب دیں"
 msgid "Send"
 msgstr "بھیجیں"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 % سے تیز آواز"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "سامنے دایاں"
 msgid "Center"
 msgstr "درمیان"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "بیس"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "وہ ایپس جو ابھی چلا یا ریکارڈ کر رہی ہیں�
 msgid "Like all others"
 msgstr "باقی سب جیسا"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "آواز کا نظام جواب نہیں دے رہا"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "آلہ لگانے کی آواز"
 msgid "Sound when pulled out"
 msgstr "آلہ نکالنے کی آواز"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "بیٹری ختم ہونے کی آواز"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "پروگرام بند ہو رہے ہیں…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "یہ ابھی کھلے ہیں۔ ان میں کچھ غیر محفوظ ہو سکتا ہے۔"
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "کوئی کام ابھی چل رہا ہے اور انتظار کا کہتا ہے۔"
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "فرم ویئر کی ترتیبات میں ری اسٹارٹ"
 
 msgid "Restart into {}"
 msgstr "{} میں ری اسٹارٹ"
-
-msgid "Switch to another person"
-msgstr "دوسرے صارف پر جائیں"
 
 msgid "Copy a report about this computer"
 msgstr "اس کمپیوٹر کی رپورٹ کاپی کریں"
@@ -2200,7 +2197,7 @@ msgstr "اسکرول کا طریقہ"
 msgid "Two fingers"
 msgstr "دو انگلیاں"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "کنارہ"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "موٹی لکیر کے لیے دباؤ"
 
 msgid "Light"
 msgstr "ہلکا"
+
+msgid "Firm"
+msgstr "زوردار"
 
 msgid "Lower button of the pen"
 msgstr "قلم کا نچلا بٹن"
@@ -2368,7 +2368,7 @@ msgstr "شامل کریں"
 msgid "Remind me of appointments"
 msgstr "ملاقاتوں کی یاد دہانی کریں"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "کتنی دیر پہلے"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "کیلنڈروں والا فولڈر"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "اس میں رکھی .ics پر ختم ہونے والی فائلیں کیلنڈر میں دکھائی دیتی ہیں۔"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "یہ دوسری ڈسک ہے، اس لیے اس میں سے کچھ حذف نہیں کیا گیا۔"
+
+msgid "When not in use"
+msgstr "استعمال میں نہ ہونے پر"
+
+msgid "Under a window"
+msgstr "ونڈو کے نیچے آنے پر"
+
+msgid "Main screen"
+msgstr "مرکزی اسکرین"
+
+msgid "At the end"
+msgstr "آخر میں"
+
+msgid "Size of the bar"
+msgstr "بار کا سائز"
+
+msgid "Arrange the bar"
+msgstr "بار ترتیب دیں"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ایک حصہ چنیں، پھر تیروں سے کھسکائیں یا ہٹا دیں۔"
+
+msgid "Screens with the bar"
+msgstr "بار والی اسکرینیں"
+
+msgid "More bars"
+msgstr "مزید باریں"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "کسی کنارے کی بار بدلنے یا وہاں نئی بار شامل کرنے کے لیے وہ کنارہ منتخب کریں۔"
+
+msgid "Show the bars of"
+msgstr "کس کی باریں دکھائیں"
+
+msgid "This screen has its own bars"
+msgstr "اس اسکرین کی اپنی باریں ہیں"
+
+msgid "Remove this bar"
+msgstr "یہ بار ہٹائیں"
+
+msgid "As on the first day"
+msgstr "پہلے دن جیسا"
+
+msgid "Settings of the bar"
+msgstr "بار کی ترتیبات"
+
+msgid "What goes on now"
+msgstr "ابھی کیا چل رہا ہے"
+
+msgid "Network, sound and battery"
+msgstr "نیٹ ورک، آواز اور بیٹری"
+
+msgid "Line"
+msgstr "لکیر"
+
+msgid "Free space"
+msgstr "خالی جگہ"
+
+msgid "Next month"
+msgstr "اگلا مہینہ"
+
+msgid "Previous month"
+msgstr "پچھلا مہینہ"
+
+msgid "Play"
+msgstr "چلائیں"
+
+msgid "Forget this group"
+msgstr "یہ گروپ بھول جائیں"
+
+msgid "Results"
+msgstr "نتائج"
+
+msgid "Your own color"
+msgstr "اپنا رنگ"
+
+msgid "Go to the bar"
+msgstr "بار پر جائیں"
+
+msgid "Screen reader"
+msgstr "اسکرین ریڈر"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "اسکرین ریڈر Orca اسکرین پر موجود چیزیں پڑھ کر سناتا ہے۔"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "اسکرین ریڈر ابھی انسٹال نہیں۔ براہ کرم “orca” پیکج انسٹال کریں۔"
+
+msgid "Minimized"
+msgstr "چھوٹی کی ہوئی"
+
+msgid "Extensions"
+msgstr "ایکسٹینشنز"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ہر ایک بند جگہ میں چلتی ہے اور صرف وہی پاتی ہے جس کی آپ اجازت دیں۔ یہ خراب ہو جائے تو بھی ڈیسک ٹاپ چلتا رہتا ہے۔"
+
+msgid "It was turned off"
+msgstr "اسے بند کر دیا گیا"
+
+msgid "It ended with an error"
+msgstr "یہ خرابی کے ساتھ بند ہوئی"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "اسے بند جگہ چاہیے، جو یہاں ممکن نہیں"
+
+msgid "It sent too much at once"
+msgstr "اس نے ایک ساتھ بہت کچھ بھیج دیا"
+
+msgid "What it said could not be understood"
+msgstr "اس کا بھیجا ہوا سمجھ نہیں آیا"
+
+msgid "It no longer answered"
+msgstr "اس نے جواب دینا چھوڑ دیا"
+
+msgid "It used too much of the computer"
+msgstr "اس نے کمپیوٹر کا بہت زیادہ استعمال کیا"
+
+msgid "Install from a file"
+msgstr "فائل سے انسٹال کریں"
+
+msgid "Install from a folder"
+msgstr "فولڈر سے انسٹال کریں"
+
+msgid "It asks for"
+msgstr "یہ مانگتی ہے"
+
+msgid "It asks for nothing but to be shown"
+msgstr "یہ صرف دکھائے جانے کی اجازت مانگتی ہے"
+
+msgid "Use the internet and the home network"
+msgstr "انٹرنیٹ اور گھر کا نیٹ ورک استعمال کرنا"
+
+msgid "Read the folder"
+msgstr "فولڈر پڑھنا"
+
+msgid "Put texts into the clipboard"
+msgstr "کلپ بورڈ میں متن رکھنا"
+
+msgid "Start apps and open web pages"
+msgstr "ایپس شروع کرنا اور ویب صفحات کھولنا"
+
+msgid "Show messages"
+msgstr "اطلاعات دکھانا"
+
+msgid "See what you type into the search"
+msgstr "تلاش میں آپ کا لکھا ہوا دیکھنا"
+
+msgid "Read files that you choose for it"
+msgstr "وہ فائلیں پڑھنا جو آپ اس کے لیے چنیں"
+
+msgid "Wake up often, which uses the battery"
+msgstr "بار بار جاگنا، جس سے بیٹری خرچ ہوتی ہے"
+
+msgid "Things on the desktop"
+msgstr "ڈیسک ٹاپ کی چیزیں"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "جہاں چاہیں گھسیٹیں۔ کونے کے نقطے بتاتے ہیں کہ ہر ایک کیا کر سکتی ہے۔"
+
+msgid "Clock"
+msgstr "گھڑی"
+
+msgid "Photo frame"
+msgstr "فوٹو فریم"
+
+msgid "Note"
+msgstr "نوٹ"
+
+msgid "Calendar"
+msgstr "کیلنڈر"
+
+msgid "App on the desktop"
+msgstr "ڈیسک ٹاپ پر ایپ"
+
+msgid "Lock in place"
+msgstr "جگہ پر لاک کریں"
+
+msgid "With hands"
+msgstr "سوئیوں والی"
+
+msgid "Choose a folder"
+msgstr "فولڈر منتخب کریں"
+
+msgid "Write something"
+msgstr "کچھ لکھیں"
+
+msgid "Weather"
+msgstr "موسم"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "کسی شہر کا موسم، Open-Meteo.com سے۔ یہ سروس شہر اور آپ کا انٹرنیٹ پتا دیکھتی ہے۔ ذاتی استعمال کے لیے مفت ہے۔"
+
+msgid "Town"
+msgstr "شہر"
+
+msgid "Degrees Fahrenheit"
+msgstr "ڈگری فارن ہائٹ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "اس ایکسٹینشن کی ترتیبات میں شہر چنیں"
+
+msgid "Clear sky"
+msgstr "صاف"
+
+msgid "Partly cloudy"
+msgstr "جزوی ابر آلود"
+
+msgid "Cloudy"
+msgstr "ابر آلود"
+
+msgid "Fog"
+msgstr "دھند"
+
+msgid "Rain"
+msgstr "بارش"
+
+msgid "Snow"
+msgstr "برف باری"
+
+msgid "Thunderstorm"
+msgstr "گرج چمک کے ساتھ بارش"
+
+msgid "Wind"
+msgstr "ہوا"
+
+msgid "Humidity"
+msgstr "نمی"
+
+msgid "Breaks"
+msgstr "وقفے"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "آپ کو اٹھنے اور اسکرین سے نظر ہٹانے کی یاد دلاتا ہے"
+
+msgid "Time between breaks"
+msgstr "وقفوں کے درمیان وقت"
+
+msgid "Time for a break"
+msgstr "وقفے کا وقت"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "اٹھیں، انگڑائی لیں اور دور دیکھیں۔"
+
+msgid "I had a break"
+msgstr "میں نے وقفہ لے لیا"
+
+msgid "World time"
+msgstr "عالمی وقت"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "دوسرے شہروں کا وقت۔ تلاش کو بھی یہ معلوم ہے: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "شہر، درمیان میں کوما"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "نیا ورژن زیادہ اجازت مانگتا ہے۔ آپ کی اجازت تک یہ بند رہے گی۔"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "یہ کمپیوٹر بند جگہیں نہیں بنا سکتا، اس لیے صرف Plumora کی ایکسٹینشنز چلتی ہیں۔ bubblewrap پروگرام موجود نہیں یا کام نہیں کر سکتا۔"
+
+msgid "It was not installed"
+msgstr "انسٹال نہیں ہو سکی"
+
+msgid "Allow and turn on"
+msgstr "اجازت دیں اور آن کریں"
+
+msgid "Turn off"
+msgstr "بند کریں"
+
+msgid "This link leads out of your visible folders"
+msgstr "یہ لنک آپ کے نظر آنے والے فولڈروں سے باہر جاتا ہے"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "پہلے اس فائل کا نام بدلیں۔ اس کا نام خراب ہے"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "اس نام کی ایک اور ایکسٹینشن پہلے سے ہے۔ اس کے بنانے والے:"
+
+msgid "Replace it"
+msgstr "اسے تبدیل کریں"
+
+msgid "Lock screen"
+msgstr "لاک اسکرین"
+
+msgid "Screensaver"
+msgstr "اسکرین سیور"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "کچھ دیر کوئی کمپیوٹر استعمال نہ کرے تو آتا ہے۔ کوئی کلید یا پوائنٹر اسے ختم کر دیتا ہے۔"
+
+msgid "Folder with the pictures"
+msgstr "تصاویر والا فولڈر"
+
+msgid "Unlocks without a password within"
+msgstr "بغیر پاس ورڈ کھلنے کا وقت"
+
+msgid "Digits"
+msgstr "ہندسے"
+
+msgid "Hands"
+msgstr "سوئیاں"
+
+msgid "Size of the clock"
+msgstr "گھڑی کا سائز"
+
+msgid "Clock with seconds"
+msgstr "سیکنڈ والی گھڑی"
+
+msgid "Date below the clock"
+msgstr "گھڑی کے نیچے تاریخ"
+
+msgid "Note for others"
+msgstr "دوسروں کے لیے نوٹ"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "اسکرین لاک ہو تو سب اسے پڑھ سکتے ہیں، جیسے “تین بجے واپس آؤں گا”۔"
+
+msgid "Blurred wallpaper"
+msgstr "دھندلا وال پیپر"
+
+msgid "What plays, with its buttons"
+msgstr "جو چل رہا ہے، اس کے بٹنوں سمیت"
+
+msgid "How many messages have come"
+msgstr "کتنی اطلاعات آئیں"
+
+msgid "Buttons to sleep and shut down"
+msgstr "سلیپ اور شٹ ڈاؤن کے بٹن"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "پرانی لاک اسکرین استعمال کریں (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "اسکرین لاک نہیں ہے"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "کوئی لاک اسکرین شروع نہ ہو سکی۔ کمپیوٹر چھوڑنے سے پہلے لاگ آؤٹ کریں۔"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "اس اکاؤنٹ کی مدت ختم ہو گئی ہے۔ کمپیوٹر کی دیکھ بھال کرنے والے سے پوچھیں۔"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "پاس ورڈ ابھی جانچا نہیں جا سکتا۔ دوبارہ کوشش کریں۔"
+
+msgid "Switch person"
+msgstr "صارف بدلیں"
+
+msgid "Press again"
+msgstr "دوبارہ دبائیں"
+
+msgid "Mute"
+msgstr "آواز بند کریں"
+
+msgid "Shuffle"
+msgstr "بے ترتیب"
+
+msgid "Repeat"
+msgstr "دہرائیں"
 
 msgid "It did not work: {}"
 msgstr "یہ نہیں ہو سکا: {}"
@@ -2493,3 +2856,6 @@ msgstr "کیمرے میں دیکھیں…"
 
 msgid "Once more"
 msgstr "ایک بار پھر"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "اسکرین ریڈر “Orca” اسکرین کی چیزیں پڑھ کر سناتا ہے۔ یہ ابھی انسٹال نہیں۔ انسٹال کریں؟"

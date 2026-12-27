@@ -202,8 +202,8 @@ msgstr "கணினி ஒலிகள்"
 msgid "Text size"
 msgstr "எழுத்தின் அளவு"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "நிரல்களில் உள்ள எழுத்துக்கு. எல்லாவற்றையும் பெரிதாக்க, திரைக்காட்சி அமைப்பைப் பயன்படுத்துங்கள்."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "முகப்புத்திரைக்கும் நிரல்களில் உள்ள உரைக்கும். அனைத்தையும் பெரிதாக்க, திரைக்காட்சியைப் பயன்படுத்துங்கள்."
 
 msgid "Pointer size"
 msgstr "சுட்டியின் அளவு"
@@ -376,8 +376,8 @@ msgstr "அமைப்பைத் தேடு"
 msgid "Wallpaper"
 msgstr "பின்னணிப் படம்"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "படத்தைத் தேர்ந்தெடு"
@@ -628,8 +628,8 @@ msgstr "தொடக்கத்தில்"
 msgid "In the middle"
 msgstr "நடுவில்"
 
-msgid "Hide it while it is not used"
-msgstr "பயன்படுத்தாதபோது மறை"
+msgid "Hide the bar"
+msgstr "பட்டையை மறை"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "சுட்டியைத் திரையின் ஓரத்துக்குக் கொண்டுசென்றால் அது திரும்ப வரும்."
@@ -1072,8 +1072,8 @@ msgstr "தற்போக்கு வரிசையில்"
 msgid "Another picture in the evening"
 msgstr "மாலையில் வேறு படம்"
 
-msgid "On this screen"
-msgstr "இந்தத் திரையில்"
+msgid "For the screen"
+msgstr "எந்தத் திரைக்கு"
 
 msgid "All"
 msgstr "அனைத்தும்"
@@ -1276,7 +1276,7 @@ msgstr "திரையை நிரப்பு"
 msgid "Roll up"
 msgstr "சுருட்டு"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "சிறிதாக்கு"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "அதற்குப் பதிலாக, எந்தச் சா�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab காட்டுவது"
 
-msgid "List"
+msgid "As a list"
 msgstr "பட்டியல்"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "சுட்டி மூலையில் காத்திருக�
 msgid "Gestures on the touchpad"
 msgstr "தொடுதளச் சைகைகள்"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "விரல்கள்"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "முழுத் திரை"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl அழுத்தினால் சுட்டி இருக்கும் இடம் தெரியும்"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "அதிகமாகவும் குறைவாகவும்"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "வலச்சொடுக்கு"
 msgid "Drag"
 msgstr "இழு"
 
-msgid "Move away"
-msgstr "விலக்கி வை"
+msgid "To another corner"
+msgstr "வேறு மூலைக்கு நகர்த்து"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "எடுத்துக்காட்டு: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "இந்தக் கணினியில் அப்படி ஒரு நிரல் இல்லை."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml கோப்பு உங்கள் சொந்தமானது; எனவே இங்கே செய்யும் மாற்றங்கள் செல்லாது."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "மாற்றீடு செய்"
 msgid "Skip"
 msgstr "தவிர்"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "நகலெடுக்கிறது …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "நகர்த்துகிறது …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "இதைச் செய்ய உங்களுக்கு உரி
 msgid "The disk is full."
 msgstr "வட்டு நிறைந்துவிட்டது."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "அது இப்போது அங்கே இல்லை."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "பதிலளி"
 msgid "Send"
 msgstr "அனுப்பு"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-ஐ விடச் சத்தமாக"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "முன் வலது"
 msgid "Center"
 msgstr "நடுவில்"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "தாழொலி"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "இப்போது ஒலிக்கும் அல்லது ப
 msgid "Like all others"
 msgstr "மற்ற எல்லாவற்றையும் போல"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ஒலி அமைப்பு பதிலளிக்கவில்லை"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "சாதனம் செருகும் ஒலி"
 msgid "Sound when pulled out"
 msgstr "சாதனம் எடுக்கும் ஒலி"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "மின்கலம் தீர்ந்த ஒலி"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "நிரல்கள் மூடப்படுகின்றன…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "இவை இன்னும் திறந்துள்ளன. அவற்றில் சேமிக்காதவை இருக்கலாம்."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "ஏதோ ஒன்று இன்னும் வேலை செய்கிறது, காத்திருக்கக் கேட்கிறது."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ஃபர்ம்வேர் அமைப்புகளுக்க�
 
 msgid "Restart into {}"
 msgstr "{}-க்குள் மறுதொடக்கு"
-
-msgid "Switch to another person"
-msgstr "வேறு பயனருக்கு மாறு"
 
 msgid "Copy a report about this computer"
 msgstr "இந்தக் கணினி பற்றிய அறிக்கையை நகலெடு"
@@ -2200,7 +2197,7 @@ msgstr "உருட்டும் முறை"
 msgid "Two fingers"
 msgstr "இரு விரல்கள்"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "ஓரம்"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "தடித்த கோட்டுக்கான அழுத்த�
 
 msgid "Light"
 msgstr "லேசு"
+
+msgid "Firm"
+msgstr "அழுத்தம்"
 
 msgid "Lower button of the pen"
 msgstr "பேனாவின் கீழ்ப் பொத்தான்"
@@ -2368,7 +2368,7 @@ msgstr "சேர்"
 msgid "Remind me of appointments"
 msgstr "சந்திப்புகளை எனக்கு நினைவூட்டு"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "எவ்வளவு முன்பாக"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "நாட்காட்டிகள் உள்ள கோப்பு�
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "அங்கே வைக்கப்படும் .ics என முடியும் கோப்புகள் நாட்காட்டியில் காட்டப்படும்."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "இது வேறொரு வட்டு, எனவே அதில் எதுவும் அழிக்கப்படவில்லை."
+
+msgid "When not in use"
+msgstr "பயன்படுத்தாதபோது"
+
+msgid "Under a window"
+msgstr "சாளரத்தின் கீழ் வரும்போது"
+
+msgid "Main screen"
+msgstr "முதன்மைத் திரை"
+
+msgid "At the end"
+msgstr "இறுதியில்"
+
+msgid "Size of the bar"
+msgstr "பட்டையின் அளவு"
+
+msgid "Arrange the bar"
+msgstr "பட்டையை அடுக்கு"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ஒரு பகுதியைத் தேர்ந்து, அம்புகளால் நகர்த்துங்கள் அல்லது அகற்றுங்கள்."
+
+msgid "Screens with the bar"
+msgstr "பட்டை உள்ள திரைகள்"
+
+msgid "More bars"
+msgstr "மேலும் பட்டைகள்"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ஓர் ஓரத்தின் பட்டையை மாற்ற அல்லது அங்கு ஒன்றைச் சேர்க்க அந்த ஓரத்தைத் தேர்ந்தெடுங்கள்."
+
+msgid "Show the bars of"
+msgstr "எதன் பட்டைகளைக் காட்டுவது"
+
+msgid "This screen has its own bars"
+msgstr "இந்தத் திரைக்குத் தனிப் பட்டைகள் உள்ளன"
+
+msgid "Remove this bar"
+msgstr "இந்தப் பட்டையை அகற்று"
+
+msgid "As on the first day"
+msgstr "முதல் நாளில் இருந்தபடி"
+
+msgid "Settings of the bar"
+msgstr "பட்டையின் அமைப்புகள்"
+
+msgid "What goes on now"
+msgstr "இப்போது நடப்பவை"
+
+msgid "Network, sound and battery"
+msgstr "பிணையம், ஒலி, மின்கலம்"
+
+msgid "Line"
+msgstr "கோடு"
+
+msgid "Free space"
+msgstr "காலி இடம்"
+
+msgid "Next month"
+msgstr "அடுத்த மாதம்"
+
+msgid "Previous month"
+msgstr "முந்தைய மாதம்"
+
+msgid "Play"
+msgstr "இயக்கு"
+
+msgid "Forget this group"
+msgstr "இந்தக் குழுவை மற"
+
+msgid "Results"
+msgstr "முடிவுகள்"
+
+msgid "Your own color"
+msgstr "உங்கள் சொந்த நிறம்"
+
+msgid "Go to the bar"
+msgstr "பட்டைக்குச் செல்"
+
+msgid "Screen reader"
+msgstr "திரைவாசிப்பான்"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca திரைவாசிப்பான் திரையில் உள்ளதை உரக்கப் படிக்கும்."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "திரைவாசிப்பான் இன்னும் நிறுவப்படவில்லை. “orca” தொகுப்பை நிறுவுங்கள்."
+
+msgid "Minimized"
+msgstr "சிறிதாக்கப்பட்டது"
+
+msgid "Extensions"
+msgstr "நீட்டிப்புகள்"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ஒவ்வொன்றும் மூடிய அறையில் இயங்கி, நீங்கள் அனுமதிப்பதை மட்டும் பெறும். அது செயலிழந்தாலும் முகப்புத்திரை தொடர்ந்து இயங்கும்."
+
+msgid "It was turned off"
+msgstr "அது அணைக்கப்பட்டது"
+
+msgid "It ended with an error"
+msgstr "அது பிழையுடன் முடிந்தது"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "அதற்கு மூடிய அறை தேவை; இங்கே அது சாத்தியமில்லை"
+
+msgid "It sent too much at once"
+msgstr "அது ஒரே நேரத்தில் அளவுக்கு மீறி அனுப்பியது"
+
+msgid "What it said could not be understood"
+msgstr "அது அனுப்பியதைப் புரிந்துகொள்ள முடியவில்லை"
+
+msgid "It no longer answered"
+msgstr "அது பதிலளிப்பதை நிறுத்தியது"
+
+msgid "It used too much of the computer"
+msgstr "அது கணினியின் வளங்களை அதிகமாகப் பயன்படுத்தியது"
+
+msgid "Install from a file"
+msgstr "கோப்பிலிருந்து நிறுவு"
+
+msgid "Install from a folder"
+msgstr "கோப்புறையிலிருந்து நிறுவு"
+
+msgid "It asks for"
+msgstr "அது கோருவது"
+
+msgid "It asks for nothing but to be shown"
+msgstr "காட்டப்படுவதைத் தவிர அது எதையும் கோரவில்லை"
+
+msgid "Use the internet and the home network"
+msgstr "இணையத்தையும் வீட்டுப் பிணையத்தையும் பயன்படுத்துதல்"
+
+msgid "Read the folder"
+msgstr "கோப்புறையைப் படித்தல்"
+
+msgid "Put texts into the clipboard"
+msgstr "பிடிப்புப்பலகையில் உரைகளை இடுதல்"
+
+msgid "Start apps and open web pages"
+msgstr "செயலிகளைத் தொடங்குதல், இணையப் பக்கங்களைத் திறத்தல்"
+
+msgid "Show messages"
+msgstr "அறிவிப்புகளைக் காட்டுதல்"
+
+msgid "See what you type into the search"
+msgstr "தேடலில் நீங்கள் தட்டச்சு செய்வதைப் பார்த்தல்"
+
+msgid "Read files that you choose for it"
+msgstr "நீங்கள் அதற்காகத் தேர்ந்தெடுக்கும் கோப்புகளைப் படித்தல்"
+
+msgid "Wake up often, which uses the battery"
+msgstr "அடிக்கடி விழித்தெழுதல்; இது மின்கலத்தைச் செலவழிக்கும்"
+
+msgid "Things on the desktop"
+msgstr "முகப்புத்திரையில் உள்ள பொருட்கள்"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "வேண்டிய இடத்துக்கு இழுத்து வையுங்கள். ஒவ்வொன்றாலும் என்ன முடியும் என்பதை அதன் மூலையில் உள்ள புள்ளிகள் காட்டும்."
+
+msgid "Clock"
+msgstr "கடிகாரம்"
+
+msgid "Photo frame"
+msgstr "படச்சட்டம்"
+
+msgid "Note"
+msgstr "குறிப்பு"
+
+msgid "Calendar"
+msgstr "நாட்காட்டி"
+
+msgid "App on the desktop"
+msgstr "முகப்புத்திரையில் செயலி"
+
+msgid "Lock in place"
+msgstr "இடத்தில் பூட்டு"
+
+msgid "With hands"
+msgstr "முட்களுடன்"
+
+msgid "Choose a folder"
+msgstr "கோப்புறையைத் தேர்ந்தெடு"
+
+msgid "Write something"
+msgstr "ஏதாவது எழுதுங்கள்"
+
+msgid "Weather"
+msgstr "வானிலை"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ஓர் ஊரின் வானிலை, Open-Meteo.com-இலிருந்து. அந்தச் சேவைக்கு ஊரும் உங்கள் இணைய முகவரியும் தெரியும். தனிப்பட்ட பயன்பாட்டுக்கு இலவசம்."
+
+msgid "Town"
+msgstr "ஊர்"
+
+msgid "Degrees Fahrenheit"
+msgstr "ஃபாரன்ஹீட் டிகிரி"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "இந்த நீட்டிப்பின் அமைப்புகளில் ஓர் ஊரைத் தேர்ந்தெடுங்கள்"
+
+msgid "Clear sky"
+msgstr "தெளிவான வானம்"
+
+msgid "Partly cloudy"
+msgstr "ஓரளவு மேகமூட்டம்"
+
+msgid "Cloudy"
+msgstr "மேகமூட்டம்"
+
+msgid "Fog"
+msgstr "மூடுபனி"
+
+msgid "Rain"
+msgstr "மழை"
+
+msgid "Snow"
+msgstr "பனிப்பொழிவு"
+
+msgid "Thunderstorm"
+msgstr "இடியுடன் மழை"
+
+msgid "Wind"
+msgstr "காற்று"
+
+msgid "Humidity"
+msgstr "ஈரப்பதம்"
+
+msgid "Breaks"
+msgstr "இடைவேளைகள்"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "எழுந்து நிற்கவும் திரையிலிருந்து பார்வையை விலக்கவும் நினைவூட்டும்"
+
+msgid "Time between breaks"
+msgstr "இடைவேளைகளுக்கு இடையே நேரம்"
+
+msgid "Time for a break"
+msgstr "இடைவேளைக்கான நேரம்"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "எழுந்து நின்று, உடலை நீட்டி, தொலைவில் பாருங்கள்."
+
+msgid "I had a break"
+msgstr "இடைவேளை எடுத்துவிட்டேன்"
+
+msgid "World time"
+msgstr "உலக நேரம்"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "பிற ஊர்களின் நேரம். தேடலுக்கும் இது தெரியும்: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ஊர்கள், காற்புள்ளியால் பிரித்து"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "புதிய பதிப்பு கூடுதலாகக் கோருகிறது. நீங்கள் அனுமதிக்கும் வரை அது அணைந்தே இருக்கும்."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "இந்தக் கணினியால் மூடிய அறைகளை உருவாக்க முடியாது; எனவே Plumora-இன் நீட்டிப்புகள் மட்டுமே இயங்கும். bubblewrap நிரல் இல்லை அல்லது அதற்கு இயங்க அனுமதியில்லை."
+
+msgid "It was not installed"
+msgstr "அது நிறுவப்படவில்லை"
+
+msgid "Allow and turn on"
+msgstr "அனுமதித்து இயக்கு"
+
+msgid "Turn off"
+msgstr "அணை"
+
+msgid "This link leads out of your visible folders"
+msgstr "இந்த இணைப்பு உங்களுக்குத் தெரியும் கோப்புறைகளுக்கு வெளியே செல்கிறது"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "முதலில் இந்தக் கோப்பின் பெயரை மாற்றுங்கள். அதன் பெயர் சேதமடைந்துள்ளது"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "இதே பெயரில் வேறொரு நீட்டிப்பு ஏற்கனவே உள்ளது. அது வந்த இடம்"
+
+msgid "Replace it"
+msgstr "அதை மாற்றீடு செய்"
+
+msgid "Lock screen"
+msgstr "பூட்டுத் திரை"
+
+msgid "Screensaver"
+msgstr "திரைக்காப்பு"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "சிறிது நேரம் யாரும் கணினியைப் பயன்படுத்தாவிட்டால் வரும். ஒரு விசையோ சுட்டியோ அதை முடிக்கும்."
+
+msgid "Folder with the pictures"
+msgstr "படங்கள் உள்ள கோப்புறை"
+
+msgid "Unlocks without a password within"
+msgstr "கடவுச்சொல் இன்றித் திறக்கும் நேரம்"
+
+msgid "Digits"
+msgstr "இலக்கங்கள்"
+
+msgid "Hands"
+msgstr "முட்கள்"
+
+msgid "Size of the clock"
+msgstr "கடிகாரத்தின் அளவு"
+
+msgid "Clock with seconds"
+msgstr "நொடிகளுடன் கடிகாரம்"
+
+msgid "Date below the clock"
+msgstr "கடிகாரத்தின் கீழே தேதி"
+
+msgid "Note for others"
+msgstr "பிறருக்கான குறிப்பு"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "திரை பூட்டியிருக்கும்போது எல்லோரும் படிக்கலாம், எடுத்துக்காட்டாக “மூன்று மணிக்கு வருகிறேன்”."
+
+msgid "Blurred wallpaper"
+msgstr "மங்கலான பின்னணிப் படம்"
+
+msgid "What plays, with its buttons"
+msgstr "ஒலிப்பவை, அதன் பொத்தான்களுடன்"
+
+msgid "How many messages have come"
+msgstr "வந்த அறிவிப்புகளின் எண்ணிக்கை"
+
+msgid "Buttons to sleep and shut down"
+msgstr "உறக்கம், அணைப்புப் பொத்தான்கள்"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "பழைய பூட்டுத் திரையைப் பயன்படுத்து (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "திரை பூட்டப்படவில்லை"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "பூட்டுத் திரை எதுவும் தொடங்கவில்லை. கணினியை விட்டுச் செல்லும் முன் வெளியேறுங்கள்."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "இந்தக் கணக்கு காலாவதியாகிவிட்டது. கணினியைப் பராமரிப்பவரிடம் கேளுங்கள்."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "கடவுச்சொல்லை இப்போது சரிபார்க்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+
+msgid "Switch person"
+msgstr "பயனரை மாற்று"
+
+msgid "Press again"
+msgstr "மீண்டும் அழுத்துங்கள்"
+
+msgid "Mute"
+msgstr "ஒலியை நிறுத்து"
+
+msgid "Shuffle"
+msgstr "கலைத்து இயக்கு"
+
+msgid "Repeat"
+msgstr "மீண்டும் இயக்கு"
 
 msgid "It did not work: {}"
 msgstr "வேலை செய்யவில்லை: {}"
@@ -2493,3 +2856,6 @@ msgstr "கேமராவைப் பாருங்கள்…"
 
 msgid "Once more"
 msgstr "இன்னொருமுறை"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "“Orca” திரைவாசிப்பான் திரையில் உள்ளதை உரக்கப் படிக்கும். அது இன்னும் நிறுவப்படவில்லை. நிறுவவா?"

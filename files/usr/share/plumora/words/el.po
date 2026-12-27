@@ -202,8 +202,8 @@ msgstr "Ήχοι συστήματος"
 msgid "Text size"
 msgstr "Μέγεθος κειμένου"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Για το κείμενο στα προγράμματα. Για να μεγαλώσουν όλα, δείτε την Οθόνη."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Για την επιφάνεια εργασίας και για το κείμενο στα προγράμματα. Για να μεγαλώσουν όλα, χρησιμοποιήστε την «Οθόνη»."
 
 msgid "Pointer size"
 msgstr "Μέγεθος δείκτη"
@@ -376,8 +376,8 @@ msgstr "Αναζήτηση ρύθμισης"
 msgid "Wallpaper"
 msgstr "Ταπετσαρία"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Επιλογή εικόνας"
@@ -628,8 +628,8 @@ msgstr "Στην αρχή"
 msgid "In the middle"
 msgstr "Στη μέση"
 
-msgid "Hide it while it is not used"
-msgstr "Απόκρυψη όταν δεν χρησιμοποιείται"
+msgid "Hide the bar"
+msgstr "Απόκρυψη της γραμμής"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Μετακινήστε τον δείκτη στην άκρη της οθόνης και θα εμφανιστεί ξανά."
@@ -1072,8 +1072,8 @@ msgstr "Με τυχαία σειρά"
 msgid "Another picture in the evening"
 msgstr "Άλλη εικόνα το βράδυ"
 
-msgid "On this screen"
-msgstr "Σε αυτή την οθόνη"
+msgid "For the screen"
+msgstr "Για την οθόνη"
 
 msgid "All"
 msgstr "Όλες"
@@ -1276,7 +1276,7 @@ msgstr "Γέμισμα της οθόνης"
 msgid "Roll up"
 msgstr "Τύλιγμα προς τα πάνω"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Ελαχιστοποίηση"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Αντ' αυτού, η γραμμή δείχνει ποιο παράθυ
 msgid "Alt+Tab shows"
 msgstr "Το Alt+Tab δείχνει"
 
-msgid "List"
+msgid "As a list"
 msgstr "Λίστα"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Ο δείκτης περιμένει στη γωνία για"
 msgid "Gestures on the touchpad"
 msgstr "Χειρονομίες στην επιφάνεια αφής"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Δάχτυλα"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Όλη η οθόνη"
 msgid "Ctrl shows where the pointer is"
 msgstr "Το Ctrl δείχνει πού είναι ο δείκτης"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Πιο δυνατά και πιο αδύναμα"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Δεξί κλικ"
 msgid "Drag"
 msgstr "Σύρσιμο"
 
-msgid "Move away"
-msgstr "Μετακίνηση"
+msgid "To another corner"
+msgstr "Σε άλλη γωνία"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Όπως: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Δεν υπάρχει τέτοιο πρόγραμμα σε αυτόν τον υπολογιστή."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Το αρχείο ~/.config/labwc/rc.xml είναι δικό σας, γι' αυτό όσα αλλάζετε εδώ δεν ισχύουν."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Αντικατάσταση"
 msgid "Skip"
 msgstr "Παράλειψη"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Αντιγραφή …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Μετακίνηση …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Δεν έχετε δικαίωμα να το κάνετε αυτό."
 msgid "The disk is full."
 msgstr "Ο δίσκος είναι γεμάτος."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Δεν υπάρχει πια."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Απάντηση"
 msgid "Send"
 msgstr "Αποστολή"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Πάνω από 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Εμπρός δεξί"
 msgid "Center"
 msgstr "Κεντρικό"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Μπάσα"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Οι εφαρμογές που παίζουν ή εγγράφουν τώ
 msgid "Like all others"
 msgstr "Όπως όλες οι άλλες"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Ο ήχος δεν απαντά"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Ήχος στη σύνδεση συσκευής"
 msgid "Sound when pulled out"
 msgstr "Ήχος στην αποσύνδεση συσκευής"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Ήχος άδειας μπαταρίας"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Τα προγράμματα κλείνουν…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Αυτά είναι ακόμη ανοιχτά. Ίσως έχουν κάτι που δεν αποθηκεύτηκε."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Κάτι δουλεύει ακόμη και ζητά να περιμένετε."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Επανεκκίνηση στις ρυθμίσεις του υλικολ
 
 msgid "Restart into {}"
 msgstr "Επανεκκίνηση σε {}"
-
-msgid "Switch to another person"
-msgstr "Εναλλαγή σε άλλο χρήστη"
 
 msgid "Copy a report about this computer"
 msgstr "Αντιγραφή αναφοράς για αυτόν τον υπολογιστή"
@@ -2200,7 +2197,7 @@ msgstr "Κύλιση με"
 msgid "Two fingers"
 msgstr "Δύο δάχτυλα"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Την άκρη"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Πίεση για χοντρή γραμμή"
 
 msgid "Light"
 msgstr "Ελαφριά"
+
+msgid "Firm"
+msgstr "Δυνατή"
 
 msgid "Lower button of the pen"
 msgstr "Κάτω κουμπί της γραφίδας"
@@ -2368,7 +2368,7 @@ msgstr "Προσθήκη"
 msgid "Remind me of appointments"
 msgstr "Υπενθύμιση ραντεβού"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Πόσο νωρίτερα"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Φάκελος με ημερολόγια"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Τα αρχεία με κατάληξη .ics που μπαίνουν εκεί εμφανίζονται στο ημερολόγιο."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Αυτός είναι άλλος δίσκος, γι’ αυτό δεν διαγράφηκε τίποτα από αυτόν."
+
+msgid "When not in use"
+msgstr "Όταν δεν χρησιμοποιείται"
+
+msgid "Under a window"
+msgstr "Κάτω από παράθυρο"
+
+msgid "Main screen"
+msgstr "Κύρια οθόνη"
+
+msgid "At the end"
+msgstr "Στο τέλος"
+
+msgid "Size of the bar"
+msgstr "Μέγεθος της γραμμής"
+
+msgid "Arrange the bar"
+msgstr "Τακτοποίηση της γραμμής"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Επιλέξτε ένα στοιχείο και μετακινήστε το με τα βέλη ή αφαιρέστε το."
+
+msgid "Screens with the bar"
+msgstr "Οθόνες με τη γραμμή"
+
+msgid "More bars"
+msgstr "Περισσότερες γραμμές"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Επιλέξτε μια άκρη, για να αλλάξετε τη γραμμή της ή να προσθέσετε μία."
+
+msgid "Show the bars of"
+msgstr "Εμφάνιση των γραμμών της"
+
+msgid "This screen has its own bars"
+msgstr "Αυτή η οθόνη έχει δικές της γραμμές"
+
+msgid "Remove this bar"
+msgstr "Αφαίρεση αυτής της γραμμής"
+
+msgid "As on the first day"
+msgstr "Όπως την πρώτη μέρα"
+
+msgid "Settings of the bar"
+msgstr "Ρυθμίσεις της γραμμής"
+
+msgid "What goes on now"
+msgstr "Τι γίνεται τώρα"
+
+msgid "Network, sound and battery"
+msgstr "Δίκτυο, ήχος και μπαταρία"
+
+msgid "Line"
+msgstr "Διαχωριστικό"
+
+msgid "Free space"
+msgstr "Κενός χώρος"
+
+msgid "Next month"
+msgstr "Επόμενος μήνας"
+
+msgid "Previous month"
+msgstr "Προηγούμενος μήνας"
+
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+msgid "Forget this group"
+msgstr "Λησμόνηση αυτής της ομάδας"
+
+msgid "Results"
+msgstr "Αποτελέσματα"
+
+msgid "Your own color"
+msgstr "Δικό σας χρώμα"
+
+msgid "Go to the bar"
+msgstr "Μετάβαση στη γραμμή"
+
+msgid "Screen reader"
+msgstr "Αναγνώστης οθόνης"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Ο αναγνώστης οθόνης Orca διαβάζει δυνατά ό,τι είναι στην οθόνη."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ο αναγνώστης οθόνης δεν έχει εγκατασταθεί ακόμη. Εγκαταστήστε το πακέτο «orca»."
+
+msgid "Minimized"
+msgstr "Ελαχιστοποιημένο"
+
+msgid "Extensions"
+msgstr "Επεκτάσεις"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Η καθεμιά τρέχει σε κλειστό χώρο και παίρνει μόνο όσα επιτρέπετε. Αν αποτύχει, η επιφάνεια εργασίας συνεχίζει."
+
+msgid "It was turned off"
+msgstr "Απενεργοποιήθηκε"
+
+msgid "It ended with an error"
+msgstr "Τερματίστηκε με σφάλμα"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Χρειάζεται κλειστό χώρο, που δεν είναι δυνατός εδώ"
+
+msgid "It sent too much at once"
+msgstr "Είπε πάρα πολλά με τη μία"
+
+msgid "What it said could not be understood"
+msgstr "Αυτό που είπε δεν ήταν κατανοητό"
+
+msgid "It no longer answered"
+msgstr "Δεν απαντούσε πια"
+
+msgid "It used too much of the computer"
+msgstr "Χρησιμοποιούσε υπερβολικά τον υπολογιστή"
+
+msgid "Install from a file"
+msgstr "Εγκατάσταση από αρχείο"
+
+msgid "Install from a folder"
+msgstr "Εγκατάσταση από φάκελο"
+
+msgid "It asks for"
+msgstr "Ζητά"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Δεν ζητά τίποτα εκτός από το να εμφανίζεται"
+
+msgid "Use the internet and the home network"
+msgstr "Χρήση του διαδικτύου και του οικιακού δικτύου"
+
+msgid "Read the folder"
+msgstr "Ανάγνωση του φακέλου"
+
+msgid "Put texts into the clipboard"
+msgstr "Τοποθέτηση κειμένων στο πρόχειρο"
+
+msgid "Start apps and open web pages"
+msgstr "Εκκίνηση εφαρμογών και άνοιγμα ιστοσελίδων"
+
+msgid "Show messages"
+msgstr "Εμφάνιση ειδοποιήσεων"
+
+msgid "See what you type into the search"
+msgstr "Να βλέπει όσα πληκτρολογείτε στην αναζήτηση"
+
+msgid "Read files that you choose for it"
+msgstr "Ανάγνωση αρχείων που επιλέγετε για αυτήν"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Συχνή αφύπνιση, που καταναλώνει μπαταρία"
+
+msgid "Things on the desktop"
+msgstr "Πράγματα στην επιφάνεια εργασίας"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Σύρετέ τα όπου θέλετε. Οι κουκκίδες στη γωνία τους δείχνουν τι μπορεί να κάνει το καθένα."
+
+msgid "Clock"
+msgstr "Ρολόι"
+
+msgid "Photo frame"
+msgstr "Κορνίζα φωτογραφίας"
+
+msgid "Note"
+msgstr "Σημείωση"
+
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
+msgid "App on the desktop"
+msgstr "Εφαρμογή στην επιφάνεια εργασίας"
+
+msgid "Lock in place"
+msgstr "Κλείδωμα στη θέση"
+
+msgid "With hands"
+msgstr "Με δείκτες"
+
+msgid "Choose a folder"
+msgstr "Επιλογή φακέλου"
+
+msgid "Write something"
+msgstr "Γράψτε κάτι"
+
+msgid "Weather"
+msgstr "Καιρός"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Ο καιρός σε μια πόλη, από το Open-Meteo.com. Η υπηρεσία βλέπει την πόλη και τη διεύθυνσή σας στο διαδίκτυο. Είναι δωρεάν για ιδιωτική χρήση."
+
+msgid "Town"
+msgstr "Πόλη"
+
+msgid "Degrees Fahrenheit"
+msgstr "Βαθμοί Φαρενάιτ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Επιλέξτε πόλη στις ρυθμίσεις αυτής της επέκτασης"
+
+msgid "Clear sky"
+msgstr "Αίθριος"
+
+msgid "Partly cloudy"
+msgstr "Λίγα σύννεφα"
+
+msgid "Cloudy"
+msgstr "Συννεφιά"
+
+msgid "Fog"
+msgstr "Ομίχλη"
+
+msgid "Rain"
+msgstr "Βροχή"
+
+msgid "Snow"
+msgstr "Χιόνι"
+
+msgid "Thunderstorm"
+msgstr "Καταιγίδα"
+
+msgid "Wind"
+msgstr "Άνεμος"
+
+msgid "Humidity"
+msgstr "Υγρασία"
+
+msgid "Breaks"
+msgstr "Διαλείμματα"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Σας θυμίζει να σηκώνεστε και να κοιτάτε μακριά από την οθόνη"
+
+msgid "Time between breaks"
+msgstr "Χρόνος μεταξύ διαλειμμάτων"
+
+msgid "Time for a break"
+msgstr "Ώρα για διάλειμμα"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Σηκωθείτε, τεντωθείτε και κοιτάξτε μακριά."
+
+msgid "I had a break"
+msgstr "Έκανα διάλειμμα"
+
+msgid "World time"
+msgstr "Παγκόσμια ώρα"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Η ώρα σε άλλες πόλεις. Τη βρίσκει και η αναζήτηση: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Πόλεις, χωρισμένες με κόμμα"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Η νέα έκδοση ζητά περισσότερα. Μένει ανενεργή μέχρι να το επιτρέψετε."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Αυτός ο υπολογιστής δεν μπορεί να δημιουργήσει κλειστούς χώρους, οπότε τρέχουν μόνο οι επεκτάσεις του Plumora. Το πρόγραμμα bubblewrap λείπει ή δεν του επιτρέπεται να λειτουργήσει."
+
+msgid "It was not installed"
+msgstr "Δεν εγκαταστάθηκε"
+
+msgid "Allow and turn on"
+msgstr "Να επιτραπεί και να ενεργοποιηθεί"
+
+msgid "Turn off"
+msgstr "Απενεργοποίηση"
+
+msgid "This link leads out of your visible folders"
+msgstr "Αυτός ο σύνδεσμος οδηγεί έξω από τους ορατούς φακέλους σας"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Μετονομάστε πρώτα αυτό το αρχείο. Το όνομά του είναι κατεστραμμένο"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Υπάρχει ήδη άλλη επέκταση με αυτό το όνομα. Προέρχεται από"
+
+msgid "Replace it"
+msgstr "Αντικατάστασή της"
+
+msgid "Lock screen"
+msgstr "Οθόνη κλειδώματος"
+
+msgid "Screensaver"
+msgstr "Προφύλαξη οθόνης"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Εμφανίζεται όταν κανείς δεν χρησιμοποιεί τον υπολογιστή για λίγο. Ένα πλήκτρο ή ο δείκτης το σταματά."
+
+msgid "Folder with the pictures"
+msgstr "Φάκελος με τις εικόνες"
+
+msgid "Unlocks without a password within"
+msgstr "Ανοίγει χωρίς κωδικό για"
+
+msgid "Digits"
+msgstr "Ψηφία"
+
+msgid "Hands"
+msgstr "Δείκτες"
+
+msgid "Size of the clock"
+msgstr "Μέγεθος ρολογιού"
+
+msgid "Clock with seconds"
+msgstr "Ρολόι με δευτερόλεπτα"
+
+msgid "Date below the clock"
+msgstr "Ημερομηνία κάτω από το ρολόι"
+
+msgid "Note for others"
+msgstr "Σημείωση για άλλους"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Όλοι μπορούν να τη διαβάσουν όσο η οθόνη είναι κλειδωμένη, π.χ. «Πίσω στις τρεις»."
+
+msgid "Blurred wallpaper"
+msgstr "Θολή ταπετσαρία"
+
+msgid "What plays, with its buttons"
+msgstr "Ό,τι παίζει, με τα κουμπιά του"
+
+msgid "How many messages have come"
+msgstr "Πόσες ειδοποιήσεις ήρθαν"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Κουμπιά αναστολής και τερματισμού"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Χρήση της παλιάς οθόνης κλειδώματος (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Η οθόνη δεν είναι κλειδωμένη"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Δεν μπόρεσε να ξεκινήσει οθόνη κλειδώματος. Αποσυνδεθείτε πριν φύγετε από τον υπολογιστή."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Αυτός ο λογαριασμός έληξε. Ρωτήστε όποιον φροντίζει τον υπολογιστή."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Δεν είναι δυνατός τώρα ο έλεγχος του κωδικού. Δοκιμάστε ξανά."
+
+msgid "Switch person"
+msgstr "Αλλαγή χρήστη"
+
+msgid "Press again"
+msgstr "Πατήστε ξανά"
+
+msgid "Mute"
+msgstr "Σίγαση"
+
+msgid "Shuffle"
+msgstr "Τυχαία σειρά"
+
+msgid "Repeat"
+msgstr "Επανάληψη"
 
 msgid "It did not work: {}"
 msgstr "Απέτυχε: {}"
@@ -2493,3 +2856,6 @@ msgstr "Κοιτάξτε στην κάμερα…"
 
 msgid "Once more"
 msgstr "Ακόμη μία φορά"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Ο αναγνώστης οθόνης «Orca» διαβάζει δυνατά ό,τι είναι στην οθόνη. Δεν έχει εγκατασταθεί ακόμη. Να εγκατασταθεί;"

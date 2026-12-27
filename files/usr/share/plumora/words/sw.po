@@ -202,8 +202,8 @@ msgstr "Sauti za mfumo"
 msgid "Text size"
 msgstr "Ukubwa wa maandishi"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Kwa maandishi ndani ya programu. Kukuza kila kitu, tumia Onyesho."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Kwa eneo-kazi, na maandishi katika programu. Ili kukuza kila kitu, tumia “Onyesho”."
 
 msgid "Pointer size"
 msgstr "Ukubwa wa kielekezi"
@@ -376,8 +376,8 @@ msgstr "Tafuta mpangilio"
 msgid "Wallpaper"
 msgstr "Mandhari"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Chagua picha"
@@ -628,8 +628,8 @@ msgstr "Mwanzoni"
 msgid "In the middle"
 msgstr "Katikati"
 
-msgid "Hide it while it is not used"
-msgstr "Ufiche usipotumika"
+msgid "Hide the bar"
+msgstr "Ficha upau"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Peleka kielekezi kwenye ukingo wa skrini, nao utarudi."
@@ -1072,8 +1072,8 @@ msgstr "Kwa mpangilio wa nasibu"
 msgid "Another picture in the evening"
 msgstr "Picha nyingine jioni"
 
-msgid "On this screen"
-msgstr "Kwenye skrini hii"
+msgid "For the screen"
+msgstr "Kwa skrini"
 
 msgid "All"
 msgstr "Zote"
@@ -1276,7 +1276,7 @@ msgstr "Jaza skrini"
 msgid "Roll up"
 msgstr "Kunja juu"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Punguza"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Badala yake upau unaonyesha dirisha linalokuhitaji."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab huonyesha"
 
-msgid "List"
+msgid "As a list"
 msgstr "Orodha"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Kielekezi husubiri kwenye kona kwa"
 msgid "Gestures on the touchpad"
 msgstr "Ishara za mikono kwenye padimguso"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Vidole"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Skrini nzima"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl huonyesha kielekezi kilipo"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Zaidi na pungufu"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Bofya kulia"
 msgid "Drag"
 msgstr "Buruta"
 
-msgid "Move away"
-msgstr "Sogeza kando"
+msgid "To another corner"
+msgstr "Peleka kona nyingine"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Kama vile: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Hakuna programu hiyo kwenye kompyuta hii."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Faili ~/.config/labwc/rc.xml ni yako mwenyewe, kwa hiyo kinachobadilishwa hapa hakihesabiki."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Badilisha"
 msgid "Skip"
 msgstr "Ruka"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Inanakili …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Inahamisha …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Huna ruhusa ya kufanya hili."
 msgid "The disk is full."
 msgstr "Diski imejaa."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Haipo tena."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Jibu"
 msgid "Send"
 msgstr "Tuma"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Sauti zaidi ya 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Mbele kulia"
 msgid "Center"
 msgstr "Katikati"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Besi"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Programu zinazocheza au kurekodi sasa. Kubofya huchagulia moja kifaa kin
 msgid "Like all others"
 msgstr "Kama nyingine zote"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Sauti haijibu"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Sauti ya kuchomeka kifaa"
 msgid "Sound when pulled out"
 msgstr "Sauti ya kuchomoa kifaa"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Sauti ya betri iliyoisha"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programu zinafungwa…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Hizi bado ziko wazi. Huenda zina kitu ambacho hakijahifadhiwa."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Kuna kitu bado kinafanya kazi na kinaomba usubiri."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Washa upya uingie kwenye mipangilio ya programu dhibiti"
 
 msgid "Restart into {}"
 msgstr "Washa upya uingie {}"
-
-msgid "Switch to another person"
-msgstr "Badilisha kwa mtumiaji mwingine"
 
 msgid "Copy a report about this computer"
 msgstr "Nakili ripoti kuhusu kompyuta hii"
@@ -2200,7 +2197,7 @@ msgstr "Sogeza kwa"
 msgid "Two fingers"
 msgstr "Vidole viwili"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Ukingo"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Shinikizo la mstari mnene"
 
 msgid "Light"
 msgstr "Hafifu"
+
+msgid "Firm"
+msgstr "Kwa nguvu"
 
 msgid "Lower button of the pen"
 msgstr "Kitufe cha chini cha kalamu"
@@ -2368,7 +2368,7 @@ msgstr "Ongeza"
 msgid "Remind me of appointments"
 msgstr "Nikumbushe miadi"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Muda gani kabla"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Folda yenye kalenda"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Faili zinazoishia kwa .ics zikiwekwa humo huonyeshwa kwenye kalenda."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Hii ni diski nyingine, kwa hivyo hakuna kilichofutwa ndani yake."
+
+msgid "When not in use"
+msgstr "Wakati hautumiki"
+
+msgid "Under a window"
+msgstr "Chini ya dirisha"
+
+msgid "Main screen"
+msgstr "Skrini kuu"
+
+msgid "At the end"
+msgstr "Mwishoni"
+
+msgid "Size of the bar"
+msgstr "Ukubwa wa upau"
+
+msgid "Arrange the bar"
+msgstr "Panga upau"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Chagua sehemu, kisha uisogeze kwa vishale au uiondoe."
+
+msgid "Screens with the bar"
+msgstr "Skrini zenye upau"
+
+msgid "More bars"
+msgstr "Pau zaidi"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Chagua ukingo ili ubadilishe upau wake, au uongeze mmoja hapo."
+
+msgid "Show the bars of"
+msgstr "Onyesha pau za"
+
+msgid "This screen has its own bars"
+msgstr "Skrini hii ina pau zake"
+
+msgid "Remove this bar"
+msgstr "Ondoa upau huu"
+
+msgid "As on the first day"
+msgstr "Kama siku ya kwanza"
+
+msgid "Settings of the bar"
+msgstr "Mipangilio ya upau"
+
+msgid "What goes on now"
+msgstr "Yanayoendelea sasa"
+
+msgid "Network, sound and battery"
+msgstr "Mtandao, sauti na betri"
+
+msgid "Line"
+msgstr "Mstari"
+
+msgid "Free space"
+msgstr "Nafasi tupu"
+
+msgid "Next month"
+msgstr "Mwezi ujao"
+
+msgid "Previous month"
+msgstr "Mwezi uliopita"
+
+msgid "Play"
+msgstr "Cheza"
+
+msgid "Forget this group"
+msgstr "Sahau kundi hili"
+
+msgid "Results"
+msgstr "Matokeo"
+
+msgid "Your own color"
+msgstr "Rangi yako mwenyewe"
+
+msgid "Go to the bar"
+msgstr "Nenda kwenye upau"
+
+msgid "Screen reader"
+msgstr "Kisoma skrini"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Kisoma skrini Orca husoma kwa sauti kilicho kwenye skrini."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Kisoma skrini bado hakijasakinishwa. Tafadhali sakinisha kifurushi cha “orca”."
+
+msgid "Minimized"
+msgstr "Imepunguzwa"
+
+msgid "Extensions"
+msgstr "Viendelezi"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Kila kimoja huendeshwa katika chumba kilichofungwa na hupata tu unachoruhusu. Kikishindwa, eneo-kazi linaendelea."
+
+msgid "It was turned off"
+msgstr "Kilizimwa"
+
+msgid "It ended with an error"
+msgstr "Kiliishia kwa hitilafu"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Kinahitaji chumba kilichofungwa, ambacho hakiwezekani hapa"
+
+msgid "It sent too much at once"
+msgstr "Kilisema mengi mno kwa mara moja"
+
+msgid "What it said could not be understood"
+msgstr "Kilichosema hakikuweza kueleweka"
+
+msgid "It no longer answered"
+msgstr "Hakikujibu tena"
+
+msgid "It used too much of the computer"
+msgstr "Kilitumia rasilimali nyingi mno za kompyuta"
+
+msgid "Install from a file"
+msgstr "Sakinisha kutoka faili"
+
+msgid "Install from a folder"
+msgstr "Sakinisha kutoka folda"
+
+msgid "It asks for"
+msgstr "Kinaomba"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Hakiombi chochote ila kuonyeshwa"
+
+msgid "Use the internet and the home network"
+msgstr "Kutumia intaneti na mtandao wa nyumbani"
+
+msgid "Read the folder"
+msgstr "Kusoma folda"
+
+msgid "Put texts into the clipboard"
+msgstr "Kuweka maandishi kwenye ubao wa kunakili"
+
+msgid "Start apps and open web pages"
+msgstr "Kuanzisha programu na kufungua kurasa za wavuti"
+
+msgid "Show messages"
+msgstr "Kuonyesha arifa"
+
+msgid "See what you type into the search"
+msgstr "Kuona unachocharaza kwenye utafutaji"
+
+msgid "Read files that you choose for it"
+msgstr "Kusoma faili unazokichagulia"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Kuamka mara kwa mara, jambo linalotumia betri"
+
+msgid "Things on the desktop"
+msgstr "Vitu kwenye eneo-kazi"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Viburute unapovitaka. Vitone kwenye kona yake vinaonyesha kila kimoja kinaweza kufanya nini."
+
+msgid "Clock"
+msgstr "Saa"
+
+msgid "Photo frame"
+msgstr "Fremu ya picha"
+
+msgid "Note"
+msgstr "Dokezo"
+
+msgid "Calendar"
+msgstr "Kalenda"
+
+msgid "App on the desktop"
+msgstr "Programu kwenye eneo-kazi"
+
+msgid "Lock in place"
+msgstr "Funga mahali pake"
+
+msgid "With hands"
+msgstr "Yenye mishale"
+
+msgid "Choose a folder"
+msgstr "Chagua folda"
+
+msgid "Write something"
+msgstr "Andika kitu"
+
+msgid "Weather"
+msgstr "Hali ya hewa"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Hali ya hewa ya mji, kutoka Open-Meteo.com. Huduma hiyo inaona mji na anwani yako ya intaneti. Ni bure kwa matumizi binafsi."
+
+msgid "Town"
+msgstr "Mji"
+
+msgid "Degrees Fahrenheit"
+msgstr "Digrii za Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Chagua mji katika mipangilio ya kiendelezi hiki"
+
+msgid "Clear sky"
+msgstr "Anga safi"
+
+msgid "Partly cloudy"
+msgstr "Mawingu kiasi"
+
+msgid "Cloudy"
+msgstr "Mawingu"
+
+msgid "Fog"
+msgstr "Ukungu"
+
+msgid "Rain"
+msgstr "Mvua"
+
+msgid "Snow"
+msgstr "Theluji"
+
+msgid "Thunderstorm"
+msgstr "Mvua ya radi"
+
+msgid "Wind"
+msgstr "Upepo"
+
+msgid "Humidity"
+msgstr "Unyevu"
+
+msgid "Breaks"
+msgstr "Mapumziko"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Hukukumbusha kusimama na kuondoa macho kwenye skrini"
+
+msgid "Time between breaks"
+msgstr "Muda kati ya mapumziko"
+
+msgid "Time for a break"
+msgstr "Wakati wa kupumzika"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Simama, jinyooshe, na utazame mbali."
+
+msgid "I had a break"
+msgstr "Nimepumzika"
+
+msgid "World time"
+msgstr "Saa za dunia"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Saa katika miji mingine. Utafutaji pia unazijua: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Miji, ikitenganishwa kwa koma"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Toleo jipya linaomba zaidi. Linabaki limezimwa hadi uruhusu hilo."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Kompyuta hii haiwezi kuunda vyumba vilivyofungwa, kwa hiyo viendelezi vya Plumora pekee ndivyo vinavyoendeshwa. Programu ya bubblewrap haipo au hairuhusiwi kufanya kazi."
+
+msgid "It was not installed"
+msgstr "Haikusakinishwa"
+
+msgid "Allow and turn on"
+msgstr "Ruhusu na uwashe"
+
+msgid "Turn off"
+msgstr "Zima"
+
+msgid "This link leads out of your visible folders"
+msgstr "Kiungo hiki kinaelekea nje ya folda zako zinazoonekana"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Badilisha jina la faili hii kwanza. Jina lake limeharibika"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Kiendelezi kingine chenye jina hili tayari kipo. Kinatoka kwa"
+
+msgid "Replace it"
+msgstr "Kibadilishe"
+
+msgid "Lock screen"
+msgstr "Skrini iliyofungwa"
+
+msgid "Screensaver"
+msgstr "Kihifadhi skrini"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Huja wakati hakuna anayetumia kompyuta kwa muda. Kitufe au kielekezi hukimaliza."
+
+msgid "Folder with the pictures"
+msgstr "Folda yenye picha"
+
+msgid "Unlocks without a password within"
+msgstr "Hufunguka bila nenosiri kwa"
+
+msgid "Digits"
+msgstr "Tarakimu"
+
+msgid "Hands"
+msgstr "Mishale"
+
+msgid "Size of the clock"
+msgstr "Ukubwa wa saa"
+
+msgid "Clock with seconds"
+msgstr "Saa yenye sekunde"
+
+msgid "Date below the clock"
+msgstr "Tarehe chini ya saa"
+
+msgid "Note for others"
+msgstr "Dokezo kwa wengine"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Kila mtu anaweza kulisoma skrini ikiwa imefungwa, kama vile “Nitarudi saa tisa”."
+
+msgid "Blurred wallpaper"
+msgstr "Mandhari yaliyotiwa ukungu"
+
+msgid "What plays, with its buttons"
+msgstr "Kinachochezwa, pamoja na vitufe vyake"
+
+msgid "How many messages have come"
+msgstr "Arifa ngapi zimefika"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Vitufe vya kulaza na kuzima"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Tumia skrini ya zamani ya kufunga (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Skrini haijafungwa"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Hakuna skrini ya kufunga iliyoweza kuanza. Ondoka kwenye akaunti kabla ya kuiacha kompyuta."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Akaunti hii imeisha muda. Muulize anayeitunza kompyuta."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Nenosiri haliwezi kuhakikiwa sasa. Jaribu tena."
+
+msgid "Switch person"
+msgstr "Badilisha mtumiaji"
+
+msgid "Press again"
+msgstr "Bonyeza tena"
+
+msgid "Mute"
+msgstr "Zima sauti"
+
+msgid "Shuffle"
+msgstr "Changanya"
+
+msgid "Repeat"
+msgstr "Rudia"
 
 msgid "It did not work: {}"
 msgstr "Haikufanikiwa: {}"
@@ -2493,3 +2856,6 @@ msgstr "Tazama kwenye kamera…"
 
 msgid "Once more"
 msgstr "Mara nyingine"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Kisoma skrini “Orca” husoma kwa sauti kilicho kwenye skrini. Bado hakijasakinishwa. Kisakinishwe?"

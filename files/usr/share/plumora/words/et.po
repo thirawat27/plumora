@@ -202,8 +202,8 @@ msgstr "Süsteemihelid"
 msgid "Text size"
 msgstr "Teksti suurus"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Rakenduste teksti jaoks. Kõige suurendamiseks kasutage jaotist Ekraan."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Töölauale ja programmide tekstile. Kõige suurendamiseks kasutage jaotist „Ekraan“."
 
 msgid "Pointer size"
 msgstr "Kursori suurus"
@@ -376,8 +376,8 @@ msgstr "Leia seade"
 msgid "Wallpaper"
 msgstr "Taustapilt"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Vali pilt"
@@ -628,8 +628,8 @@ msgstr "Alguses"
 msgid "In the middle"
 msgstr "Keskel"
 
-msgid "Hide it while it is not used"
-msgstr "Peida, kui seda ei kasutata"
+msgid "Hide the bar"
+msgstr "Peida riba"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Viige kursor ekraani serva ja riba tuleb tagasi."
@@ -1072,8 +1072,8 @@ msgstr "Juhuslikus järjekorras"
 msgid "Another picture in the evening"
 msgstr "Õhtul teine pilt"
 
-msgid "On this screen"
-msgstr "Sellel ekraanil"
+msgid "For the screen"
+msgstr "Ekraanile"
 
 msgid "All"
 msgstr "Kõik"
@@ -1276,7 +1276,7 @@ msgstr "Täida ekraan"
 msgid "Roll up"
 msgstr "Keri kokku"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Minimeeri"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Selle asemel näitab riba, milline aken teid vajab."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab näitab"
 
-msgid "List"
+msgid "As a list"
 msgstr "Loend"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Kursor ootab nurgas"
 msgid "Gestures on the touchpad"
 msgstr "Puuteplaadi žestid"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Sõrmed"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Terve ekraan"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl näitab, kus kursor on"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Tugevam ja nõrgem"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Paremklõps"
 msgid "Drag"
 msgstr "Lohista"
 
-msgid "Move away"
-msgstr "Liiguta eemale"
+msgid "To another corner"
+msgstr "Teise nurka"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Näiteks: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Sellist programmi selles arvutis pole."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Fail ~/.config/labwc/rc.xml on teie oma, seega siin tehtud muudatused ei kehti."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Asenda"
 msgid "Skip"
 msgstr "Jäta vahele"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopeerimine …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Teisaldamine …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Teil pole selleks õigust."
 msgid "The disk is full."
 msgstr "Ketas on täis."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Seda pole enam seal."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Vasta"
 msgid "Send"
 msgstr "Saada"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Valjem kui 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Eesmine parem"
 msgid "Center"
 msgstr "Keskmine"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bass"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Praegu esitavad või salvestavad rakendused. Klõps valib neist ühele t
 msgid "Like all others"
 msgstr "Nagu kõik teised"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Heli ei vasta"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Seadme ühendamise heli"
 msgid "Sound when pulled out"
 msgstr "Seadme eemaldamise heli"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Tühja aku heli"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programmid suletakse…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Need on veel avatud. Neis võib olla salvestamata asju."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Midagi veel töötab ja palub oodata."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Taaskäivita püsivara seadetesse"
 
 msgid "Restart into {}"
 msgstr "Taaskäivita: {}"
-
-msgid "Switch to another person"
-msgstr "Lülitu teisele kasutajale"
 
 msgid "Copy a report about this computer"
 msgstr "Kopeeri aruanne selle arvuti kohta"
@@ -2200,7 +2197,7 @@ msgstr "Kerimine"
 msgid "Two fingers"
 msgstr "Kahe sõrmega"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Servast"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Surve jämeda joone jaoks"
 
 msgid "Light"
 msgstr "Kerge"
+
+msgid "Firm"
+msgstr "Tugev"
 
 msgid "Lower button of the pen"
 msgstr "Pliiatsi alumine nupp"
@@ -2368,7 +2368,7 @@ msgstr "Lisa"
 msgid "Remind me of appointments"
 msgstr "Tuleta kohtumisi meelde"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Kui palju varem"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Kalendrite kaust"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Sinna pandud .ics-laiendiga failid kuvatakse kalendris."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "See on teine ketas, seega sealt midagi ei kustutatud."
+
+msgid "When not in use"
+msgstr "Kui ei kasutata"
+
+msgid "Under a window"
+msgstr "Akna all"
+
+msgid "Main screen"
+msgstr "Põhiekraan"
+
+msgid "At the end"
+msgstr "Lõpus"
+
+msgid "Size of the bar"
+msgstr "Riba suurus"
+
+msgid "Arrange the bar"
+msgstr "Korralda riba"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Valige osa ja seejärel liigutage seda nooltega või eemaldage see."
+
+msgid "Screens with the bar"
+msgstr "Ribaga ekraanid"
+
+msgid "More bars"
+msgstr "Veel ribasid"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Valige serv, et muuta selle riba või lisada sinna uus."
+
+msgid "Show the bars of"
+msgstr "Näita ribasid ekraanil"
+
+msgid "This screen has its own bars"
+msgstr "Sellel ekraanil on oma ribad"
+
+msgid "Remove this bar"
+msgstr "Eemalda see riba"
+
+msgid "As on the first day"
+msgstr "Nagu esimesel päeval"
+
+msgid "Settings of the bar"
+msgstr "Riba seaded"
+
+msgid "What goes on now"
+msgstr "Mis praegu toimub"
+
+msgid "Network, sound and battery"
+msgstr "Võrk, heli ja aku"
+
+msgid "Line"
+msgstr "Joon"
+
+msgid "Free space"
+msgstr "Tühi ruum"
+
+msgid "Next month"
+msgstr "Järgmine kuu"
+
+msgid "Previous month"
+msgstr "Eelmine kuu"
+
+msgid "Play"
+msgstr "Esita"
+
+msgid "Forget this group"
+msgstr "Unusta see rühm"
+
+msgid "Results"
+msgstr "Tulemused"
+
+msgid "Your own color"
+msgstr "Oma värv"
+
+msgid "Go to the bar"
+msgstr "Mine ribale"
+
+msgid "Screen reader"
+msgstr "Ekraanilugeja"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Ekraanilugeja Orca loeb ette, mis on ekraanil."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ekraanilugeja pole veel paigaldatud. Palun paigaldage pakett „orca“."
+
+msgid "Minimized"
+msgstr "Minimeeritud"
+
+msgid "Extensions"
+msgstr "Laiendused"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Igaüks töötab suletud ruumis ja saab ainult selle, mida lubate. Kui see ebaõnnestub, jätkab töölaud tööd."
+
+msgid "It was turned off"
+msgstr "See lülitati välja"
+
+msgid "It ended with an error"
+msgstr "See lõpetas veaga"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "See vajab suletud ruumi, mis pole siin võimalik"
+
+msgid "It sent too much at once"
+msgstr "See ütles korraga liiga palju"
+
+msgid "What it said could not be understood"
+msgstr "Selle öeldust ei saadud aru"
+
+msgid "It no longer answered"
+msgstr "See ei vastanud enam"
+
+msgid "It used too much of the computer"
+msgstr "See kasutas arvutit liiga palju"
+
+msgid "Install from a file"
+msgstr "Paigalda failist"
+
+msgid "Install from a folder"
+msgstr "Paigalda kaustast"
+
+msgid "It asks for"
+msgstr "See küsib luba"
+
+msgid "It asks for nothing but to be shown"
+msgstr "See küsib ainult enda näitamist"
+
+msgid "Use the internet and the home network"
+msgstr "Kasutada internetti ja koduvõrku"
+
+msgid "Read the folder"
+msgstr "Lugeda kausta"
+
+msgid "Put texts into the clipboard"
+msgstr "Panna tekste lõikelauale"
+
+msgid "Start apps and open web pages"
+msgstr "Käivitada rakendusi ja avada veebilehti"
+
+msgid "Show messages"
+msgstr "Näidata teateid"
+
+msgid "See what you type into the search"
+msgstr "Näha, mida te otsingusse tipite"
+
+msgid "Read files that you choose for it"
+msgstr "Lugeda faile, mille te selleks valite"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Sageli ärgata, mis kulutab akut"
+
+msgid "Things on the desktop"
+msgstr "Asjad töölaual"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Lohistage need sinna, kuhu soovite. Nurgas olevad punktid näitavad, mida igaüks oskab."
+
+msgid "Clock"
+msgstr "Kell"
+
+msgid "Photo frame"
+msgstr "Pildiraam"
+
+msgid "Note"
+msgstr "Märkus"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "App on the desktop"
+msgstr "Rakendus töölaual"
+
+msgid "Lock in place"
+msgstr "Lukusta paigale"
+
+msgid "With hands"
+msgstr "Osutitega"
+
+msgid "Choose a folder"
+msgstr "Vali kaust"
+
+msgid "Write something"
+msgstr "Kirjutage midagi"
+
+msgid "Weather"
+msgstr "Ilm"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Linna ilm teenusest Open-Meteo.com. Teenus näeb linna ja teie internetiaadressi. Eraviisiliseks kasutamiseks on see tasuta."
+
+msgid "Town"
+msgstr "Linn"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fahrenheiti kraadid"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Valige selle laienduse seadetes linn"
+
+msgid "Clear sky"
+msgstr "Selge"
+
+msgid "Partly cloudy"
+msgstr "Vahelduv pilvisus"
+
+msgid "Cloudy"
+msgstr "Pilves"
+
+msgid "Fog"
+msgstr "Udu"
+
+msgid "Rain"
+msgstr "Vihm"
+
+msgid "Snow"
+msgstr "Lumi"
+
+msgid "Thunderstorm"
+msgstr "Äike"
+
+msgid "Wind"
+msgstr "Tuul"
+
+msgid "Humidity"
+msgstr "Õhuniiskus"
+
+msgid "Breaks"
+msgstr "Pausid"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Tuletab meelde püsti tõusta ja ekraanilt pilk ära pöörata"
+
+msgid "Time between breaks"
+msgstr "Aeg pauside vahel"
+
+msgid "Time for a break"
+msgstr "Aeg puhata"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Tõuske püsti, sirutage ja vaadake kaugusesse."
+
+msgid "I had a break"
+msgstr "Tegin pausi"
+
+msgid "World time"
+msgstr "Maailma kellaajad"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Kellaaeg teistes linnades. Seda teab ka otsing: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Linnad, komadega eraldatud"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Uus versioon küsib rohkem. See jääb väljalülitatuks, kuni te seda lubate."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "See arvuti ei saa luua suletud ruume, seega töötavad ainult Plumora laiendused. Programm bubblewrap puudub või ei tohi töötada."
+
+msgid "It was not installed"
+msgstr "Seda ei paigaldatud"
+
+msgid "Allow and turn on"
+msgstr "Luba ja lülita sisse"
+
+msgid "Turn off"
+msgstr "Lülita välja"
+
+msgid "This link leads out of your visible folders"
+msgstr "See link viib teie nähtavatest kaustadest välja"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Nimetage enne see fail ümber. Selle nimi on rikutud"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Sama nimega laiendus on juba olemas. Selle tegija:"
+
+msgid "Replace it"
+msgstr "Asenda see"
+
+msgid "Lock screen"
+msgstr "Lukustuskuva"
+
+msgid "Screensaver"
+msgstr "Ekraanisäästja"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "See ilmub, kui keegi pole mõnda aega arvutit kasutanud. Klahv või kursor lõpetab selle."
+
+msgid "Folder with the pictures"
+msgstr "Piltide kaust"
+
+msgid "Unlocks without a password within"
+msgstr "Avaneb ilma paroolita veel"
+
+msgid "Digits"
+msgstr "Numbrid"
+
+msgid "Hands"
+msgstr "Osutid"
+
+msgid "Size of the clock"
+msgstr "Kella suurus"
+
+msgid "Clock with seconds"
+msgstr "Kell sekunditega"
+
+msgid "Date below the clock"
+msgstr "Kuupäev kella all"
+
+msgid "Note for others"
+msgstr "Teade teistele"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Lukustatud ekraanil saavad kõik seda lugeda, näiteks „Tagasi kell kolm“."
+
+msgid "Blurred wallpaper"
+msgstr "Hägune taustapilt"
+
+msgid "What plays, with its buttons"
+msgstr "Mis mängib, koos nuppudega"
+
+msgid "How many messages have come"
+msgstr "Mitu teadet on tulnud"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Unerežiimi ja väljalülituse nupud"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Kasuta vanemat lukustuskuva (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ekraan pole lukustatud"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Ükski lukustuskuva ei käivitunud. Logige välja, enne kui arvuti juurest lahkute."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "See konto on aegunud. Küsige arvuti haldajalt."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Parooli ei saa praegu kontrollida. Proovige uuesti."
+
+msgid "Switch person"
+msgstr "Vaheta kasutajat"
+
+msgid "Press again"
+msgstr "Vajutage uuesti"
+
+msgid "Mute"
+msgstr "Vaigista"
+
+msgid "Shuffle"
+msgstr "Juhuesitus"
+
+msgid "Repeat"
+msgstr "Korda"
 
 msgid "It did not work: {}"
 msgstr "See ei õnnestunud: {}"
@@ -2493,3 +2856,6 @@ msgstr "Vaadake kaamerasse…"
 
 msgid "Once more"
 msgstr "Veel kord"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Ekraanilugeja „Orca“ loeb ette, mis on ekraanil. See pole veel paigaldatud. Kas paigaldada?"

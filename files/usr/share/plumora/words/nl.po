@@ -202,8 +202,8 @@ msgstr "Systeemgeluiden"
 msgid "Text size"
 msgstr "Tekstgrootte"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Voor de tekst in programma’s. Gebruik ‘Beeldscherm’ om alles groter te maken."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Voor het bureaublad en voor de tekst in programma’s. Gebruik Beeldscherm om alles groter te maken."
 
 msgid "Pointer size"
 msgstr "Grootte van de aanwijzer"
@@ -376,8 +376,8 @@ msgstr "Instelling zoeken"
 msgid "Wallpaper"
 msgstr "Achtergrond"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Afbeelding kiezen"
@@ -628,8 +628,8 @@ msgstr "Aan het begin"
 msgid "In the middle"
 msgstr "In het midden"
 
-msgid "Hide it while it is not used"
-msgstr "Verbergen als hij niet wordt gebruikt"
+msgid "Hide the bar"
+msgstr "Taakbalk verbergen"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Beweeg de aanwijzer naar de schermrand en hij komt terug."
@@ -1072,8 +1072,8 @@ msgstr "In willekeurige volgorde"
 msgid "Another picture in the evening"
 msgstr "Andere afbeelding in de avond"
 
-msgid "On this screen"
-msgstr "Op dit scherm"
+msgid "For the screen"
+msgstr "Voor het scherm"
 
 msgid "All"
 msgstr "Alle"
@@ -1276,7 +1276,7 @@ msgstr "Scherm vullen"
 msgid "Roll up"
 msgstr "Oprollen"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Minimaliseren"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "De taakbalk laat in plaats daarvan zien welk venster aandacht vraagt."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab toont"
 
-msgid "List"
+msgid "As a list"
 msgstr "Lijst"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "De aanwijzer wacht in de hoek"
 msgid "Gestures on the touchpad"
 msgstr "Gebaren op het touchpad"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Vingers"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Hele scherm"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl toont waar de aanwijzer is"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Sterker en zwakker"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Rechtsklik"
 msgid "Drag"
 msgstr "Slepen"
 
-msgid "Move away"
-msgstr "Wegbewegen"
+msgid "To another corner"
+msgstr "Naar een andere hoek"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Zoals: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Zo’n programma is er niet op deze computer."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Het bestand ~/.config/labwc/rc.xml is je eigen bestand, daarom telt wat hier wordt gewijzigd niet."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Vervangen"
 msgid "Skip"
 msgstr "Overslaan"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopiëren …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Verplaatsen …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Je hebt niet het recht om dit te doen."
 msgid "The disk is full."
 msgstr "De schijf is vol."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Het is er niet meer."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Beantwoorden"
 msgid "Send"
 msgstr "Versturen"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Harder dan 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Rechtsvoor"
 msgid "Center"
 msgstr "Midden"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bas"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "De apps die nu afspelen of opnemen. Klik om voor een app een ander appar
 msgid "Like all others"
 msgstr "Zoals alle andere"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Het geluid reageert niet"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Geluid bij aansluiten"
 msgid "Sound when pulled out"
 msgstr "Geluid bij loskoppelen"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Geluid van een lege accu"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "De programma’s worden gesloten…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Deze zijn nog open. Mogelijk is er iets niet opgeslagen."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Iets is nog bezig en vraagt om te wachten."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Herstarten naar de firmware-instellingen"
 
 msgid "Restart into {}"
 msgstr "Herstarten naar {}"
-
-msgid "Switch to another person"
-msgstr "Naar een andere persoon wisselen"
 
 msgid "Copy a report about this computer"
 msgstr "Rapport over deze computer kopiëren"
@@ -2200,7 +2197,7 @@ msgstr "Scrollen met"
 msgid "Two fingers"
 msgstr "Twee vingers"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "De rand"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Druk voor een dikke lijn"
 
 msgid "Light"
 msgstr "Licht"
+
+msgid "Firm"
+msgstr "Stevig"
 
 msgid "Lower button of the pen"
 msgstr "Onderste knop van de pen"
@@ -2368,7 +2368,7 @@ msgstr "Toevoegen"
 msgid "Remind me of appointments"
 msgstr "Herinner mij aan afspraken"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Zo lang van tevoren"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Map met agenda’s"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Bestanden die op .ics eindigen en daar worden neergezet, staan in de agenda."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Dit is een andere schijf, dus er is niets op verwijderd."
+
+msgid "When not in use"
+msgstr "Als hij niet gebruikt wordt"
+
+msgid "Under a window"
+msgstr "Onder een venster"
+
+msgid "Main screen"
+msgstr "Hoofdscherm"
+
+msgid "At the end"
+msgstr "Aan het einde"
+
+msgid "Size of the bar"
+msgstr "Grootte van de taakbalk"
+
+msgid "Arrange the bar"
+msgstr "Taakbalk indelen"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Kies een onderdeel en verplaats het met de pijlen of haal het weg."
+
+msgid "Screens with the bar"
+msgstr "Schermen met de taakbalk"
+
+msgid "More bars"
+msgstr "Meer taakbalken"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Kies een rand om de taakbalk daar te wijzigen of er een toe te voegen."
+
+msgid "Show the bars of"
+msgstr "Taakbalken tonen van"
+
+msgid "This screen has its own bars"
+msgstr "Dit scherm heeft eigen taakbalken"
+
+msgid "Remove this bar"
+msgstr "Deze taakbalk verwijderen"
+
+msgid "As on the first day"
+msgstr "Zoals op de eerste dag"
+
+msgid "Settings of the bar"
+msgstr "Instellingen van de taakbalk"
+
+msgid "What goes on now"
+msgstr "Wat er nu loopt"
+
+msgid "Network, sound and battery"
+msgstr "Netwerk, geluid en accu"
+
+msgid "Line"
+msgstr "Scheidingslijn"
+
+msgid "Free space"
+msgstr "Lege ruimte"
+
+msgid "Next month"
+msgstr "Volgende maand"
+
+msgid "Previous month"
+msgstr "Vorige maand"
+
+msgid "Play"
+msgstr "Afspelen"
+
+msgid "Forget this group"
+msgstr "Deze groep vergeten"
+
+msgid "Results"
+msgstr "Resultaten"
+
+msgid "Your own color"
+msgstr "Eigen kleur"
+
+msgid "Go to the bar"
+msgstr "Naar de taakbalk"
+
+msgid "Screen reader"
+msgstr "Schermlezer"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "De schermlezer Orca leest voor wat er op het scherm staat."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "De schermlezer is nog niet geïnstalleerd. Installeer het pakket ‘orca’."
+
+msgid "Minimized"
+msgstr "Geminimaliseerd"
+
+msgid "Extensions"
+msgstr "Extensies"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Elke extensie draait in een afgesloten ruimte en krijgt alleen wat je toestaat. Als er een uitvalt, gaat het bureaublad door."
+
+msgid "It was turned off"
+msgstr "Uitgeschakeld"
+
+msgid "It ended with an error"
+msgstr "Gestopt met een fout"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Heeft een afgesloten ruimte nodig, en die is hier niet mogelijk"
+
+msgid "It sent too much at once"
+msgstr "Stuurde te veel tegelijk"
+
+msgid "What it said could not be understood"
+msgstr "Wat de extensie stuurde, was niet te begrijpen"
+
+msgid "It no longer answered"
+msgstr "Reageerde niet meer"
+
+msgid "It used too much of the computer"
+msgstr "Gebruikte te veel van de computer"
+
+msgid "Install from a file"
+msgstr "Installeren uit een bestand"
+
+msgid "Install from a folder"
+msgstr "Installeren uit een map"
+
+msgid "It asks for"
+msgstr "Vraagt om"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Vraagt niets, behalve om te worden getoond"
+
+msgid "Use the internet and the home network"
+msgstr "Internet en thuisnetwerk gebruiken"
+
+msgid "Read the folder"
+msgstr "Deze map lezen"
+
+msgid "Put texts into the clipboard"
+msgstr "Tekst op het klembord zetten"
+
+msgid "Start apps and open web pages"
+msgstr "Apps starten en webpagina’s openen"
+
+msgid "Show messages"
+msgstr "Meldingen tonen"
+
+msgid "See what you type into the search"
+msgstr "Zien wat je in het zoekveld typt"
+
+msgid "Read files that you choose for it"
+msgstr "Bestanden lezen die je ervoor kiest"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Vaak actief worden, wat de accu gebruikt"
+
+msgid "Things on the desktop"
+msgstr "Dingen op het bureaublad"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Sleep ze waar je wilt. De stippen op de hoek tonen wat elk kan."
+
+msgid "Clock"
+msgstr "Klok"
+
+msgid "Photo frame"
+msgstr "Fotolijst"
+
+msgid "Note"
+msgstr "Notitie"
+
+msgid "Calendar"
+msgstr "Agenda"
+
+msgid "App on the desktop"
+msgstr "App op het bureaublad"
+
+msgid "Lock in place"
+msgstr "Op de plek vastzetten"
+
+msgid "With hands"
+msgstr "Met wijzers"
+
+msgid "Choose a folder"
+msgstr "Kies een map"
+
+msgid "Write something"
+msgstr "Schrijf iets"
+
+msgid "Weather"
+msgstr "Weer"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Het weer in een plaats, van Open-Meteo.com. Die dienst ziet de plaats en je internetadres. Gratis voor privégebruik."
+
+msgid "Town"
+msgstr "Plaats"
+
+msgid "Degrees Fahrenheit"
+msgstr "Graden Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Kies een plaats in de instellingen van deze extensie"
+
+msgid "Clear sky"
+msgstr "Helder"
+
+msgid "Partly cloudy"
+msgstr "Half bewolkt"
+
+msgid "Cloudy"
+msgstr "Bewolkt"
+
+msgid "Fog"
+msgstr "Mist"
+
+msgid "Rain"
+msgstr "Regen"
+
+msgid "Snow"
+msgstr "Sneeuw"
+
+msgid "Thunderstorm"
+msgstr "Onweer"
+
+msgid "Wind"
+msgstr "Wind"
+
+msgid "Humidity"
+msgstr "Luchtvochtigheid"
+
+msgid "Breaks"
+msgstr "Pauzes"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Herinnert je eraan op te staan en van het scherm weg te kijken"
+
+msgid "Time between breaks"
+msgstr "Tijd tussen pauzes"
+
+msgid "Time for a break"
+msgstr "Tijd voor een pauze"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Sta op, rek je uit en kijk in de verte."
+
+msgid "I had a break"
+msgstr "Ik heb pauze genomen"
+
+msgid "World time"
+msgstr "Wereldtijd"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "De tijd in andere plaatsen. Zoeken kent die ook: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Plaatsen, met komma’s ertussen"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "De nieuwe versie vraagt meer. Ze blijft uit totdat je dat toestaat."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Deze computer kan geen afgesloten ruimten maken, dus alleen de extensies van Plumora draaien. Het programma bubblewrap ontbreekt of mag niet werken."
+
+msgid "It was not installed"
+msgstr "Niet geïnstalleerd"
+
+msgid "Allow and turn on"
+msgstr "Toestaan en inschakelen"
+
+msgid "Turn off"
+msgstr "Uitschakelen"
+
+msgid "This link leads out of your visible folders"
+msgstr "Deze koppeling leidt buiten je zichtbare mappen"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Wijzig eerst de naam van dit bestand. De naam is beschadigd"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Er is al een andere extensie met deze naam. Die komt van"
+
+msgid "Replace it"
+msgstr "Vervangen"
+
+msgid "Lock screen"
+msgstr "Vergrendelscherm"
+
+msgid "Screensaver"
+msgstr "Schermbeveiliging"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Verschijnt als niemand de computer een tijdje gebruikt. Een toets of de aanwijzer beëindigt het."
+
+msgid "Folder with the pictures"
+msgstr "Map met de afbeeldingen"
+
+msgid "Unlocks without a password within"
+msgstr "Opent zonder wachtwoord gedurende"
+
+msgid "Digits"
+msgstr "Cijfers"
+
+msgid "Hands"
+msgstr "Wijzers"
+
+msgid "Size of the clock"
+msgstr "Grootte van de klok"
+
+msgid "Clock with seconds"
+msgstr "Klok met seconden"
+
+msgid "Date below the clock"
+msgstr "Datum onder de klok"
+
+msgid "Note for others"
+msgstr "Briefje voor anderen"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Iedereen kan het lezen terwijl het scherm vergrendeld is, zoals ‘Om drie uur terug’."
+
+msgid "Blurred wallpaper"
+msgstr "Vervaagde achtergrond"
+
+msgid "What plays, with its buttons"
+msgstr "Wat er speelt, met knoppen"
+
+msgid "How many messages have come"
+msgstr "Hoeveel meldingen er zijn gekomen"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Knoppen voor slaapstand en afsluiten"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Oude vergrendelscherm gebruiken (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Het scherm is niet vergrendeld"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Geen vergrendelscherm kon starten. Meld je af voordat je de computer achterlaat."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Dit account is verlopen. Vraag het aan de beheerder van de computer."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Het wachtwoord kan nu niet worden gecontroleerd. Probeer het opnieuw."
+
+msgid "Switch person"
+msgstr "Andere persoon"
+
+msgid "Press again"
+msgstr "Druk nogmaals"
+
+msgid "Mute"
+msgstr "Dempen"
+
+msgid "Shuffle"
+msgstr "Willekeurige volgorde"
+
+msgid "Repeat"
+msgstr "Herhalen"
 
 msgid "It did not work: {}"
 msgstr "Het is niet gelukt: {}"
@@ -2493,3 +2856,6 @@ msgstr "Kijk in de camera…"
 
 msgid "Once more"
 msgstr "Nog een keer"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "De schermlezer ‘Orca’ leest voor wat er op het scherm staat. Die is nog niet geïnstalleerd. Installeren?"

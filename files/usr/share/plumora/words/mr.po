@@ -202,8 +202,8 @@ msgstr "सिस्टमचे आवाज"
 msgid "Text size"
 msgstr "मजकुराचा आकार"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "प्रोग्राममधील मजकुरासाठी. सर्वकाही मोठे करण्यासाठी डिस्प्ले वापरा."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "डेस्कटॉप आणि प्रोग्राममधील मजकुरासाठी. सर्वकाही मोठे करण्यासाठी डिस्प्ले वापरा."
 
 msgid "Pointer size"
 msgstr "पॉइंटरचा आकार"
@@ -376,8 +376,8 @@ msgstr "सेटिंग शोधा"
 msgid "Wallpaper"
 msgstr "वॉलपेपर"
 
-msgid "Undora"
-msgstr "Undora चे"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "चित्र निवडा"
@@ -628,8 +628,8 @@ msgstr "सुरुवातीला"
 msgid "In the middle"
 msgstr "मध्यभागी"
 
-msgid "Hide it while it is not used"
-msgstr "वापरात नसताना लपवा"
+msgid "Hide the bar"
+msgstr "पट्टी लपवा"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "पॉइंटर स्क्रीनच्या कडेला न्या, ती परत येईल."
@@ -1072,8 +1072,8 @@ msgstr "यादृच्छिक क्रमाने"
 msgid "Another picture in the evening"
 msgstr "संध्याकाळी दुसरे चित्र"
 
-msgid "On this screen"
-msgstr "या स्क्रीनवर"
+msgid "For the screen"
+msgstr "कोणत्या स्क्रीनसाठी"
 
 msgid "All"
 msgstr "सर्व"
@@ -1276,7 +1276,7 @@ msgstr "स्क्रीन भरा"
 msgid "Roll up"
 msgstr "गुंडाळा"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "लहान करा"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "त्याऐवजी कोणती विंडो तुम्ह
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab दाखवते"
 
-msgid "List"
+msgid "As a list"
 msgstr "यादी"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "पॉइंटर कोपऱ्यात थांबण्याच�
 msgid "Gestures on the touchpad"
 msgstr "टचपॅडवरील जेश्चर"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "बोटे"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "पूर्ण स्क्रीन"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl दाबल्यावर पॉइंटर कुठे आहे ते दिसते"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "वाढवा आणि कमी करा"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "उजवे क्लिक"
 msgid "Drag"
 msgstr "ओढा"
 
-msgid "Move away"
-msgstr "बाजूला हलवा"
+msgid "To another corner"
+msgstr "दुसऱ्या कोपऱ्यात हलवा"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "उदाहरणार्थ: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "या संगणकावर असा प्रोग्राम नाही."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml फाइल तुमची स्वतःची आहे, म्हणून इथले बदल लागू होत नाहीत."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "बदलून टाका"
 msgid "Skip"
 msgstr "वगळा"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "कॉपी होत आहे …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "हलवत आहे …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "तुम्हाला हे करण्याचा अधिका
 msgid "The disk is full."
 msgstr "डिस्क भरली आहे."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "ते आता तिथे नाही."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "उत्तर द्या"
 msgid "Send"
 msgstr "पाठवा"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 % पेक्षा मोठा आवाज"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "पुढे उजवा"
 msgid "Center"
 msgstr "मध्य"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "बेस"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "आत्ता वाजवणारी किंवा रेकॉर
 msgid "Like all others"
 msgstr "इतर सर्वांप्रमाणे"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "आवाज यंत्रणा प्रतिसाद देत नाही"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "उपकरण लावल्याचा आवाज"
 msgid "Sound when pulled out"
 msgstr "उपकरण काढल्याचा आवाज"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "बॅटरी संपल्याचा आवाज"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "प्रोग्राम बंद होत आहेत…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "हे अजून उघडे आहेत. त्यांत न जतन केलेले काही असू शकते."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "काहीतरी अजून चालू आहे आणि थांबण्यास सांगत आहे."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "फर्मवेअर सेटिंग्जमध्ये पु�
 
 msgid "Restart into {}"
 msgstr "{} मध्ये पुन्हा सुरू करा"
-
-msgid "Switch to another person"
-msgstr "दुसऱ्या वापरकर्त्यावर जा"
 
 msgid "Copy a report about this computer"
 msgstr "या संगणकाचा अहवाल कॉपी करा"
@@ -2200,7 +2197,7 @@ msgstr "स्क्रोल करण्याची पद्धत"
 msgid "Two fingers"
 msgstr "दोन बोटे"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "कड"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "जाड रेषेसाठी दाब"
 
 msgid "Light"
 msgstr "हलका"
+
+msgid "Firm"
+msgstr "जोरकस"
 
 msgid "Lower button of the pen"
 msgstr "पेनचे खालचे बटण"
@@ -2368,7 +2368,7 @@ msgstr "जोडा"
 msgid "Remind me of appointments"
 msgstr "भेटींची आठवण करून द्या"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "किती आधी"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "दिनदर्शिकांचे फोल्डर"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "तिथे ठेवलेल्या .ics फाइल दिनदर्शिकेत दिसतात."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ही दुसरी डिस्क आहे, त्यामुळे तिच्यावरील काहीही हटवले नाही."
+
+msgid "When not in use"
+msgstr "वापरात नसताना"
+
+msgid "Under a window"
+msgstr "विंडोखाली आल्यावर"
+
+msgid "Main screen"
+msgstr "मुख्य स्क्रीन"
+
+msgid "At the end"
+msgstr "शेवटी"
+
+msgid "Size of the bar"
+msgstr "पट्टीचा आकार"
+
+msgid "Arrange the bar"
+msgstr "पट्टीची मांडणी करा"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "एक भाग निवडा, मग बाणांनी हलवा किंवा काढून टाका."
+
+msgid "Screens with the bar"
+msgstr "पट्टी असलेल्या स्क्रीन"
+
+msgid "More bars"
+msgstr "आणखी पट्ट्या"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "एखाद्या कडेची पट्टी बदलण्यासाठी किंवा तिथे पट्टी जोडण्यासाठी ती कड निवडा."
+
+msgid "Show the bars of"
+msgstr "कोणाच्या पट्ट्या दाखवायच्या"
+
+msgid "This screen has its own bars"
+msgstr "या स्क्रीनच्या स्वतःच्या पट्ट्या आहेत"
+
+msgid "Remove this bar"
+msgstr "ही पट्टी काढा"
+
+msgid "As on the first day"
+msgstr "पहिल्या दिवसासारखे"
+
+msgid "Settings of the bar"
+msgstr "पट्टीची सेटिंग्ज"
+
+msgid "What goes on now"
+msgstr "सध्या काय चालू आहे"
+
+msgid "Network, sound and battery"
+msgstr "नेटवर्क, आवाज आणि बॅटरी"
+
+msgid "Line"
+msgstr "रेषा"
+
+msgid "Free space"
+msgstr "मोकळी जागा"
+
+msgid "Next month"
+msgstr "पुढचा महिना"
+
+msgid "Previous month"
+msgstr "मागचा महिना"
+
+msgid "Play"
+msgstr "चालवा"
+
+msgid "Forget this group"
+msgstr "हा गट विसरा"
+
+msgid "Results"
+msgstr "निकाल"
+
+msgid "Your own color"
+msgstr "तुमचा स्वतःचा रंग"
+
+msgid "Go to the bar"
+msgstr "पट्टीवर जा"
+
+msgid "Screen reader"
+msgstr "स्क्रीन रीडर"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca स्क्रीन रीडर स्क्रीनवरील मजकूर वाचून दाखवतो."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "स्क्रीन रीडर अजून इन्स्टॉल नाही. कृपया „orca“ पॅकेज इन्स्टॉल करा."
+
+msgid "Minimized"
+msgstr "लहान केलेली"
+
+msgid "Extensions"
+msgstr "एक्स्टेंशन"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "प्रत्येक एक बंद जागेत चालते आणि तुम्ही दिलेलेच मिळवते. ते बिघडले तरी डेस्कटॉप चालू राहतो."
+
+msgid "It was turned off"
+msgstr "ते बंद केले गेले"
+
+msgid "It ended with an error"
+msgstr "ते त्रुटीमुळे थांबले"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "त्याला बंद जागा लागते, जी इथे शक्य नाही"
+
+msgid "It sent too much at once"
+msgstr "त्याने एकदम खूप पाठवले"
+
+msgid "What it said could not be understood"
+msgstr "त्याने पाठवलेले समजले नाही"
+
+msgid "It no longer answered"
+msgstr "त्याने प्रतिसाद देणे बंद केले"
+
+msgid "It used too much of the computer"
+msgstr "त्याने संगणकाचा फार वापर केला"
+
+msgid "Install from a file"
+msgstr "फाइलमधून इन्स्टॉल करा"
+
+msgid "Install from a folder"
+msgstr "फोल्डरमधून इन्स्टॉल करा"
+
+msgid "It asks for"
+msgstr "त्याची मागणी"
+
+msgid "It asks for nothing but to be shown"
+msgstr "दिसण्याशिवाय काहीही मागत नाही"
+
+msgid "Use the internet and the home network"
+msgstr "इंटरनेट आणि घरचे नेटवर्क वापरणे"
+
+msgid "Read the folder"
+msgstr "फोल्डर वाचणे"
+
+msgid "Put texts into the clipboard"
+msgstr "क्लिपबोर्डमध्ये मजकूर ठेवणे"
+
+msgid "Start apps and open web pages"
+msgstr "ॲप सुरू करणे आणि वेब पेज उघडणे"
+
+msgid "Show messages"
+msgstr "सूचना दाखवणे"
+
+msgid "See what you type into the search"
+msgstr "शोधात तुम्ही टाइप केलेले पाहणे"
+
+msgid "Read files that you choose for it"
+msgstr "तुम्ही निवडलेल्या फाइल वाचणे"
+
+msgid "Wake up often, which uses the battery"
+msgstr "वारंवार जागे होणे, ज्याने बॅटरी खर्च होते"
+
+msgid "Things on the desktop"
+msgstr "डेस्कटॉपवरील वस्तू"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "त्या हव्या तिथे ओढा. कोपऱ्यातील ठिपके प्रत्येक वस्तू काय करू शकते ते दाखवतात."
+
+msgid "Clock"
+msgstr "घड्याळ"
+
+msgid "Photo frame"
+msgstr "फोटो फ्रेम"
+
+msgid "Note"
+msgstr "टीप"
+
+msgid "Calendar"
+msgstr "दिनदर्शिका"
+
+msgid "App on the desktop"
+msgstr "डेस्कटॉपवर ॲप"
+
+msgid "Lock in place"
+msgstr "जागेवर लॉक करा"
+
+msgid "With hands"
+msgstr "काट्यांसह"
+
+msgid "Choose a folder"
+msgstr "फोल्डर निवडा"
+
+msgid "Write something"
+msgstr "काहीतरी लिहा"
+
+msgid "Weather"
+msgstr "हवामान"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "एखाद्या गावाचे हवामान, Open-Meteo.com वरून. ती सेवा गाव आणि तुमचा इंटरनेट पत्ता पाहते. खाजगी वापरासाठी मोफत."
+
+msgid "Town"
+msgstr "गाव"
+
+msgid "Degrees Fahrenheit"
+msgstr "अंश फॅरनहाइट"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "या एक्स्टेंशनच्या सेटिंग्जमध्ये गाव निवडा"
+
+msgid "Clear sky"
+msgstr "निरभ्र"
+
+msgid "Partly cloudy"
+msgstr "अंशतः ढगाळ"
+
+msgid "Cloudy"
+msgstr "ढगाळ"
+
+msgid "Fog"
+msgstr "धुके"
+
+msgid "Rain"
+msgstr "पाऊस"
+
+msgid "Snow"
+msgstr "बर्फ"
+
+msgid "Thunderstorm"
+msgstr "वादळी पाऊस"
+
+msgid "Wind"
+msgstr "वारा"
+
+msgid "Humidity"
+msgstr "आर्द्रता"
+
+msgid "Breaks"
+msgstr "विश्रांती"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "उभे राहण्याची आणि स्क्रीनवरून नजर हटवण्याची आठवण करते"
+
+msgid "Time between breaks"
+msgstr "विश्रांतीमधील वेळ"
+
+msgid "Time for a break"
+msgstr "विश्रांतीची वेळ"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "उभे राहा, अंग ताणा आणि दूर पाहा."
+
+msgid "I had a break"
+msgstr "मी विश्रांती घेतली"
+
+msgid "World time"
+msgstr "जागतिक वेळ"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "इतर गावांमधील वेळ. शोधालाही ती माहीत आहे: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "गावे, स्वल्पविरामांनी वेगळी"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "नवी आवृत्ती अधिक मागते. तुम्ही परवानगी देईपर्यंत ते बंद राहते."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "हा संगणक बंद जागा तयार करू शकत नाही, म्हणून फक्त Plumora ची एक्स्टेंशन चालतात. bubblewrap प्रोग्राम नाही किंवा चालू शकत नाही."
+
+msgid "It was not installed"
+msgstr "ते इन्स्टॉल झाले नाही"
+
+msgid "Allow and turn on"
+msgstr "परवानगी देऊन सुरू करा"
+
+msgid "Turn off"
+msgstr "बंद करा"
+
+msgid "This link leads out of your visible folders"
+msgstr "हा दुवा तुमच्या दिसणाऱ्या फोल्डरबाहेर जातो"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "आधी या फाइलचे नाव बदला. तिचे नाव बिघडलेले आहे"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "या नावाचे दुसरे एक्स्टेंशन इथे आधीच आहे. त्याचा निर्माता:"
+
+msgid "Replace it"
+msgstr "बदलून टाका"
+
+msgid "Lock screen"
+msgstr "लॉक स्क्रीन"
+
+msgid "Screensaver"
+msgstr "स्क्रीनसेव्हर"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "काही वेळ कोणी संगणक वापरत नसताना येतो. कळ किंवा पॉइंटरने तो संपतो."
+
+msgid "Folder with the pictures"
+msgstr "चित्रांचे फोल्डर"
+
+msgid "Unlocks without a password within"
+msgstr "पासवर्डशिवाय उघडण्याचा काळ"
+
+msgid "Digits"
+msgstr "अंक"
+
+msgid "Hands"
+msgstr "काटे"
+
+msgid "Size of the clock"
+msgstr "घड्याळाचा आकार"
+
+msgid "Clock with seconds"
+msgstr "सेकंदांसह घड्याळ"
+
+msgid "Date below the clock"
+msgstr "घड्याळाखाली तारीख"
+
+msgid "Note for others"
+msgstr "इतरांसाठी टीप"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "स्क्रीन लॉक असताना प्रत्येकजण वाचू शकतो, उदा. „तीन वाजता परत येतो“."
+
+msgid "Blurred wallpaper"
+msgstr "धूसर वॉलपेपर"
+
+msgid "What plays, with its buttons"
+msgstr "सध्या वाजणारे, बटणांसह"
+
+msgid "How many messages have come"
+msgstr "किती सूचना आल्या"
+
+msgid "Buttons to sleep and shut down"
+msgstr "स्लीप आणि बंद करण्याची बटणे"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "जुनी लॉक स्क्रीन वापरा (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "स्क्रीन लॉक झालेली नाही"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "कोणतीही लॉक स्क्रीन सुरू होऊ शकली नाही. संगणक सोडण्याआधी लॉग आउट करा."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "या खात्याची मुदत संपली आहे. संगणक सांभाळणाऱ्याला विचारा."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "आत्ता पासवर्ड तपासता येत नाही. पुन्हा प्रयत्न करा."
+
+msgid "Switch person"
+msgstr "वापरकर्ता बदला"
+
+msgid "Press again"
+msgstr "पुन्हा दाबा"
+
+msgid "Mute"
+msgstr "आवाज बंद करा"
+
+msgid "Shuffle"
+msgstr "यादृच्छिक क्रम"
+
+msgid "Repeat"
+msgstr "पुन्हा वाजवा"
 
 msgid "It did not work: {}"
 msgstr "हे जमले नाही: {}"
@@ -2493,3 +2856,6 @@ msgstr "कॅमेऱ्याकडे पाहा…"
 
 msgid "Once more"
 msgstr "आणखी एकदा"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "„Orca“ स्क्रीन रीडर स्क्रीनवरील मजकूर मोठ्याने वाचतो. तो अजून इन्स्टॉल नाही. इन्स्टॉल करायचा?"

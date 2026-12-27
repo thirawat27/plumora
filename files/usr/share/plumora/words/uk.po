@@ -202,8 +202,8 @@ msgstr "Системні звуки"
 msgid "Text size"
 msgstr "Розмір тексту"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Для тексту в програмах. Щоб збільшити все, скористайтеся розділом «Екран»."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Для стільниці та тексту в програмах. Щоб збільшити все, скористайтеся розділом «Екран»."
 
 msgid "Pointer size"
 msgstr "Розмір вказівника"
@@ -376,8 +376,8 @@ msgstr "Знайти налаштування"
 msgid "Wallpaper"
 msgstr "Шпалери"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Вибрати зображення"
@@ -628,8 +628,8 @@ msgstr "На початку"
 msgid "In the middle"
 msgstr "Посередині"
 
-msgid "Hide it while it is not used"
-msgstr "Ховати, коли не використовується"
+msgid "Hide the bar"
+msgstr "Ховати панель завдань"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Підведіть вказівник до краю екрана, і вона повернеться."
@@ -1072,8 +1072,8 @@ msgstr "У випадковому порядку"
 msgid "Another picture in the evening"
 msgstr "Інше зображення ввечері"
 
-msgid "On this screen"
-msgstr "На цьому екрані"
+msgid "For the screen"
+msgstr "Для екрана"
 
 msgid "All"
 msgstr "Усі"
@@ -1276,7 +1276,7 @@ msgstr "На весь екран"
 msgid "Roll up"
 msgstr "Згорнути в заголовок"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Згорнути"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Натомість панель завдань показує, яке в
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab показує"
 
-msgid "List"
+msgid "As a list"
 msgstr "Список"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Вказівник чекає в куті"
 msgid "Gestures on the touchpad"
 msgstr "Жести на тачпаді"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Пальці"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Увесь екран"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl показує, де вказівник"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Збільшити й зменшити"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Правий клац"
 msgid "Drag"
 msgstr "Перетягнути"
 
-msgid "Move away"
-msgstr "Відвести вбік"
+msgid "To another corner"
+msgstr "В інший кут"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Наприклад: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Такої програми на цьому комп’ютері немає."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Файл ~/.config/labwc/rc.xml ваш власний, тому зміни тут не діють."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Замінити"
 msgid "Skip"
 msgstr "Пропустити"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Копіювання …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Переміщення …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Ви не маєте права це робити."
 msgid "The disk is full."
 msgstr "Диск заповнений."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Його там більше немає."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Відповісти"
 msgid "Send"
 msgstr "Надіслати"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Гучніше за 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Передній правий"
 msgid "Center"
 msgstr "Центр"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Бас"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Застосунки, що зараз відтворюють чи зап
 msgid "Like all others"
 msgstr "Як усі інші"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Звукова система не відповідає"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Звук під’єднання пристрою"
 msgid "Sound when pulled out"
 msgstr "Звук від’єднання пристрою"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Звук розрядженої батареї"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Програми закриваються…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Вони ще відкриті. У них може бути щось незбережене."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Щось іще працює й просить зачекати."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Перезапустити в налаштування прошивки"
 
 msgid "Restart into {}"
 msgstr "Перезапустити в {}"
-
-msgid "Switch to another person"
-msgstr "Перейти до іншого користувача"
 
 msgid "Copy a report about this computer"
 msgstr "Копіювати звіт про цей комп’ютер"
@@ -2200,7 +2197,7 @@ msgstr "Прокручувати"
 msgid "Two fingers"
 msgstr "Двома пальцями"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Краєм"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Натиск для товстої лінії"
 
 msgid "Light"
 msgstr "Легкий"
+
+msgid "Firm"
+msgstr "Сильний"
 
 msgid "Lower button of the pen"
 msgstr "Нижня кнопка пера"
@@ -2368,7 +2368,7 @@ msgstr "Додати"
 msgid "Remind me of appointments"
 msgstr "Нагадувати про зустрічі"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "За скільки часу"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Тека з календарями"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Покладені туди файли .ics показуються в календарі."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Це інший диск, тому на ньому нічого не видалено."
+
+msgid "When not in use"
+msgstr "Коли не використовується"
+
+msgid "Under a window"
+msgstr "Під вікном"
+
+msgid "Main screen"
+msgstr "Головний екран"
+
+msgid "At the end"
+msgstr "У кінці"
+
+msgid "Size of the bar"
+msgstr "Розмір панелі завдань"
+
+msgid "Arrange the bar"
+msgstr "Упорядкувати панель завдань"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Виберіть елемент, а потім перемістіть його стрілками або приберіть."
+
+msgid "Screens with the bar"
+msgstr "Екрани з панеллю завдань"
+
+msgid "More bars"
+msgstr "Більше панелей"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Виберіть край, щоб змінити його панель або додати там нову."
+
+msgid "Show the bars of"
+msgstr "Показувати панелі екрана"
+
+msgid "This screen has its own bars"
+msgstr "Цей екран має власні панелі"
+
+msgid "Remove this bar"
+msgstr "Прибрати цю панель"
+
+msgid "As on the first day"
+msgstr "Як у перший день"
+
+msgid "Settings of the bar"
+msgstr "Налаштування панелі завдань"
+
+msgid "What goes on now"
+msgstr "Що відбувається зараз"
+
+msgid "Network, sound and battery"
+msgstr "Мережа, звук і батарея"
+
+msgid "Line"
+msgstr "Роздільник"
+
+msgid "Free space"
+msgstr "Порожнє місце"
+
+msgid "Next month"
+msgstr "Наступний місяць"
+
+msgid "Previous month"
+msgstr "Попередній місяць"
+
+msgid "Play"
+msgstr "Відтворити"
+
+msgid "Forget this group"
+msgstr "Забути цю групу"
+
+msgid "Results"
+msgstr "Результати"
+
+msgid "Your own color"
+msgstr "Власний колір"
+
+msgid "Go to the bar"
+msgstr "Перейти до панелі завдань"
+
+msgid "Screen reader"
+msgstr "Читач екрана"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Читач екрана Orca озвучує те, що на екрані."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Читач екрана ще не встановлено. Установіть пакет «orca»."
+
+msgid "Minimized"
+msgstr "Згорнуте"
+
+msgid "Extensions"
+msgstr "Розширення"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Кожне працює в закритому просторі й отримує лише дозволене вами. Якщо воно зламається, робочий стіл працюватиме далі."
+
+msgid "It was turned off"
+msgstr "Його вимкнено"
+
+msgid "It ended with an error"
+msgstr "Воно завершилося з помилкою"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Йому потрібен закритий простір, який тут неможливий"
+
+msgid "It sent too much at once"
+msgstr "Воно надіслало забагато за раз"
+
+msgid "What it said could not be understood"
+msgstr "Те, що воно надіслало, незрозуміле"
+
+msgid "It no longer answered"
+msgstr "Воно перестало відповідати"
+
+msgid "It used too much of the computer"
+msgstr "Воно забирало забагато ресурсів комп’ютера"
+
+msgid "Install from a file"
+msgstr "Установити з файлу"
+
+msgid "Install from a folder"
+msgstr "Установити з теки"
+
+msgid "It asks for"
+msgstr "Воно просить"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Просить лише показуватися"
+
+msgid "Use the internet and the home network"
+msgstr "Користуватися інтернетом і домашньою мережею"
+
+msgid "Read the folder"
+msgstr "Читати теку"
+
+msgid "Put texts into the clipboard"
+msgstr "Класти тексти в буфер обміну"
+
+msgid "Start apps and open web pages"
+msgstr "Запускати застосунки й відкривати вебсторінки"
+
+msgid "Show messages"
+msgstr "Показувати сповіщення"
+
+msgid "See what you type into the search"
+msgstr "Бачити, що ви вводите в пошук"
+
+msgid "Read files that you choose for it"
+msgstr "Читати файли, які ви для нього виберете"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Часто прокидатися, що витрачає батарею"
+
+msgid "Things on the desktop"
+msgstr "Речі на робочому столі"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Перетягніть куди завгодно. Крапки в кутку показують, що вміє кожна."
+
+msgid "Clock"
+msgstr "Годинник"
+
+msgid "Photo frame"
+msgstr "Фоторамка"
+
+msgid "Note"
+msgstr "Нотатка"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgid "App on the desktop"
+msgstr "Застосунок на робочому столі"
+
+msgid "Lock in place"
+msgstr "Закріпити на місці"
+
+msgid "With hands"
+msgstr "Зі стрілками"
+
+msgid "Choose a folder"
+msgstr "Вибрати теку"
+
+msgid "Write something"
+msgstr "Напишіть щось"
+
+msgid "Weather"
+msgstr "Погода"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Погода в місті від Open-Meteo.com. Цей сервіс бачить місто й вашу інтернет-адресу. Для приватного користування безплатний."
+
+msgid "Town"
+msgstr "Місто"
+
+msgid "Degrees Fahrenheit"
+msgstr "Градуси Фаренгейта"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Виберіть місто в налаштуваннях цього розширення"
+
+msgid "Clear sky"
+msgstr "Ясно"
+
+msgid "Partly cloudy"
+msgstr "Мінлива хмарність"
+
+msgid "Cloudy"
+msgstr "Хмарно"
+
+msgid "Fog"
+msgstr "Туман"
+
+msgid "Rain"
+msgstr "Дощ"
+
+msgid "Snow"
+msgstr "Сніг"
+
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+msgid "Wind"
+msgstr "Вітер"
+
+msgid "Humidity"
+msgstr "Вологість"
+
+msgid "Breaks"
+msgstr "Перерви"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Нагадує встати й відвести очі від екрана"
+
+msgid "Time between breaks"
+msgstr "Час між перервами"
+
+msgid "Time for a break"
+msgstr "Час на перерву"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Встаньте, потягніться й подивіться вдалину."
+
+msgid "I had a break"
+msgstr "У мене була перерва"
+
+msgid "World time"
+msgstr "Світовий час"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Час в інших містах. Пошук теж його знає: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Міста через кому"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Нова версія просить більше. Вона лишається вимкненою, доки ви це не дозволите."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Цей комп’ютер не може створювати закриті простори, тому працюють лише розширення Plumora. Програми bubblewrap немає або вона не може працювати."
+
+msgid "It was not installed"
+msgstr "Не вдалося встановити"
+
+msgid "Allow and turn on"
+msgstr "Дозволити й увімкнути"
+
+msgid "Turn off"
+msgstr "Вимкнути"
+
+msgid "This link leads out of your visible folders"
+msgstr "Це посилання веде за межі ваших видимих тек"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Спершу перейменуйте цей файл. Його назва пошкоджена"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Тут уже є інше розширення з такою назвою. Його автор:"
+
+msgid "Replace it"
+msgstr "Замінити його"
+
+msgid "Lock screen"
+msgstr "Екран блокування"
+
+msgid "Screensaver"
+msgstr "Заставка"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "З’являється, коли комп’ютером деякий час не користуються. Клавіша або вказівник її прибирає."
+
+msgid "Folder with the pictures"
+msgstr "Тека із зображеннями"
+
+msgid "Unlocks without a password within"
+msgstr "Без пароля відкривається ще"
+
+msgid "Digits"
+msgstr "Цифри"
+
+msgid "Hands"
+msgstr "Стрілки"
+
+msgid "Size of the clock"
+msgstr "Розмір годинника"
+
+msgid "Clock with seconds"
+msgstr "Годинник із секундами"
+
+msgid "Date below the clock"
+msgstr "Дата під годинником"
+
+msgid "Note for others"
+msgstr "Записка для інших"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Її може прочитати кожен, поки екран заблоковано, наприклад «Повернуся о третій»."
+
+msgid "Blurred wallpaper"
+msgstr "Розмиті шпалери"
+
+msgid "What plays, with its buttons"
+msgstr "Що грає, з кнопками"
+
+msgid "How many messages have come"
+msgstr "Скільки прийшло сповіщень"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Кнопки сну та вимкнення"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Старий екран блокування (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Екран не заблоковано"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Жоден екран блокування не запустився. Вийдіть із системи, перш ніж відійти."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Термін дії цього облікового запису минув. Зверніться до того, хто дбає про комп’ютер."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Зараз неможливо перевірити пароль. Спробуйте ще раз."
+
+msgid "Switch person"
+msgstr "Змінити користувача"
+
+msgid "Press again"
+msgstr "Натисніть ще раз"
+
+msgid "Mute"
+msgstr "Вимкнути звук"
+
+msgid "Shuffle"
+msgstr "Випадковий порядок"
+
+msgid "Repeat"
+msgstr "Повторювати"
 
 msgid "It did not work: {}"
 msgstr "Не вдалося: {}"
@@ -2493,3 +2856,6 @@ msgstr "Подивіться в камеру…"
 
 msgid "Once more"
 msgstr "Ще раз"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Читач екрана «Orca» озвучує те, що на екрані. Його ще не встановлено. Установити?"

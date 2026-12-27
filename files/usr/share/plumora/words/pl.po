@@ -202,8 +202,8 @@ msgstr "Dźwięki systemowe"
 msgid "Text size"
 msgstr "Rozmiar tekstu"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Dotyczy tekstu w programach. Aby powiększyć wszystko, użyj sekcji „Ekran”."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Dla pulpitu i tekstu w programach. Aby powiększyć wszystko, użyj ustawień Ekran."
 
 msgid "Pointer size"
 msgstr "Rozmiar wskaźnika"
@@ -376,8 +376,8 @@ msgstr "Znajdź ustawienie"
 msgid "Wallpaper"
 msgstr "Tapeta"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Wybierz obraz"
@@ -628,8 +628,8 @@ msgstr "Na początku"
 msgid "In the middle"
 msgstr "Pośrodku"
 
-msgid "Hide it while it is not used"
-msgstr "Ukrywaj, gdy nie jest używany"
+msgid "Hide the bar"
+msgstr "Ukrywaj pasek zadań"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Przesuń wskaźnik do krawędzi ekranu, a pasek wróci."
@@ -1072,8 +1072,8 @@ msgstr "W losowej kolejności"
 msgid "Another picture in the evening"
 msgstr "Inny obraz wieczorem"
 
-msgid "On this screen"
-msgstr "Na tym ekranie"
+msgid "For the screen"
+msgstr "Dla ekranu"
 
 msgid "All"
 msgstr "Wszystkie"
@@ -1276,7 +1276,7 @@ msgstr "Wypełnij ekran"
 msgid "Roll up"
 msgstr "Zwiń"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Zminimalizuj"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Zamiast tego pasek zadań pokazuje, które okno czeka na Twoją uwagę."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab pokazuje"
 
-msgid "List"
+msgid "As a list"
 msgstr "Listę"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Wskaźnik czeka w rogu przez"
 msgid "Gestures on the touchpad"
 msgstr "Gesty na touchpadzie"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Palce"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Cały ekran"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl pokazuje, gdzie jest wskaźnik"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Mocniej i słabiej"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Kliknięcie prawym"
 msgid "Drag"
 msgstr "Przeciąganie"
 
-msgid "Move away"
-msgstr "Odsuń wskaźnik"
+msgid "To another corner"
+msgstr "Do innego rogu"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Na przykład: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Na tym komputerze nie ma takiego programu."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Plik ~/.config/labwc/rc.xml jest Twój własny, więc zmiany dokonane tutaj nie mają znaczenia."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Zastąp"
 msgid "Skip"
 msgstr "Pomiń"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopiowanie …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Przenoszenie …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Nie masz do tego uprawnień."
 msgid "The disk is full."
 msgstr "Dysk jest pełny."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Tego już tam nie ma."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Odpowiedz"
 msgid "Send"
 msgstr "Wyślij"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Głośniej niż 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Przód prawy"
 msgid "Center"
 msgstr "Środek"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bas"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Aplikacje, które teraz odtwarzają lub nagrywają. Kliknięcie wybiera 
 msgid "Like all others"
 msgstr "Jak wszystkie inne"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Dźwięk nie odpowiada"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Dźwięk podłączenia"
 msgid "Sound when pulled out"
 msgstr "Dźwięk odłączenia"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Dźwięk pustej baterii"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programy są zamykane…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Te są jeszcze otwarte. Mogą mieć niezapisane dane."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Coś jeszcze pracuje i prosi, by poczekać."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Uruchom ponownie do ustawień oprogramowania układowego"
 
 msgid "Restart into {}"
 msgstr "Uruchom ponownie do {}"
-
-msgid "Switch to another person"
-msgstr "Przełącz na innego użytkownika"
 
 msgid "Copy a report about this computer"
 msgstr "Kopiuj raport o tym komputerze"
@@ -2200,7 +2197,7 @@ msgstr "Przewijanie za pomocą"
 msgid "Two fingers"
 msgstr "Dwoma palcami"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Przy krawędzi"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Nacisk dla grubej linii"
 
 msgid "Light"
 msgstr "Lekki"
+
+msgid "Firm"
+msgstr "Mocny"
 
 msgid "Lower button of the pen"
 msgstr "Dolny przycisk pióra"
@@ -2368,7 +2368,7 @@ msgstr "Dodaj"
 msgid "Remind me of appointments"
 msgstr "Przypominaj o terminach"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Z jakim wyprzedzeniem"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Folder z kalendarzami"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Pliki z końcówką .ics umieszczone w nim są widoczne w kalendarzu."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "To inny dysk, więc nic z niego nie usunięto."
+
+msgid "When not in use"
+msgstr "Gdy nieużywany"
+
+msgid "Under a window"
+msgstr "Pod oknem"
+
+msgid "Main screen"
+msgstr "Ekran główny"
+
+msgid "At the end"
+msgstr "Na końcu"
+
+msgid "Size of the bar"
+msgstr "Rozmiar paska zadań"
+
+msgid "Arrange the bar"
+msgstr "Ułóż pasek zadań"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Wybierz element, potem przesuń go strzałkami lub usuń."
+
+msgid "Screens with the bar"
+msgstr "Ekrany z paskiem zadań"
+
+msgid "More bars"
+msgstr "Więcej pasków"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Wybierz krawędź, aby zmienić jej pasek lub dodać tam nowy."
+
+msgid "Show the bars of"
+msgstr "Pokaż paski ekranu"
+
+msgid "This screen has its own bars"
+msgstr "Ten ekran ma własne paski"
+
+msgid "Remove this bar"
+msgstr "Usuń ten pasek"
+
+msgid "As on the first day"
+msgstr "Jak pierwszego dnia"
+
+msgid "Settings of the bar"
+msgstr "Ustawienia paska zadań"
+
+msgid "What goes on now"
+msgstr "Co się teraz dzieje"
+
+msgid "Network, sound and battery"
+msgstr "Sieć, dźwięk i bateria"
+
+msgid "Line"
+msgstr "Separator"
+
+msgid "Free space"
+msgstr "Odstęp"
+
+msgid "Next month"
+msgstr "Następny miesiąc"
+
+msgid "Previous month"
+msgstr "Poprzedni miesiąc"
+
+msgid "Play"
+msgstr "Odtwórz"
+
+msgid "Forget this group"
+msgstr "Zapomnij tę grupę"
+
+msgid "Results"
+msgstr "Wyniki"
+
+msgid "Your own color"
+msgstr "Własny kolor"
+
+msgid "Go to the bar"
+msgstr "Przejdź do paska zadań"
+
+msgid "Screen reader"
+msgstr "Czytnik ekranu"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Czytnik ekranu Orca odczytuje to, co jest na ekranie."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Czytnik ekranu nie jest jeszcze zainstalowany. Zainstaluj pakiet „orca”."
+
+msgid "Minimized"
+msgstr "Zminimalizowane"
+
+msgid "Extensions"
+msgstr "Rozszerzenia"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Każde działa w zamkniętym środowisku i dostaje tylko to, na co zezwolisz. Gdy któreś zawiedzie, pulpit działa dalej."
+
+msgid "It was turned off"
+msgstr "Zostało wyłączone"
+
+msgid "It ended with an error"
+msgstr "Zakończyło się błędem"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Wymaga zamkniętego środowiska, którego tu nie da się utworzyć"
+
+msgid "It sent too much at once"
+msgstr "Wysłało za dużo naraz"
+
+msgid "What it said could not be understood"
+msgstr "Nie dało się zrozumieć, co wysłało"
+
+msgid "It no longer answered"
+msgstr "Przestało odpowiadać"
+
+msgid "It used too much of the computer"
+msgstr "Zużywało zbyt dużo zasobów komputera"
+
+msgid "Install from a file"
+msgstr "Zainstaluj z pliku"
+
+msgid "Install from a folder"
+msgstr "Zainstaluj z folderu"
+
+msgid "It asks for"
+msgstr "Prosi o"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Prosi tylko o wyświetlanie"
+
+msgid "Use the internet and the home network"
+msgstr "Korzystanie z internetu i sieci domowej"
+
+msgid "Read the folder"
+msgstr "Odczyt tego folderu"
+
+msgid "Put texts into the clipboard"
+msgstr "Umieszczanie tekstu w schowku"
+
+msgid "Start apps and open web pages"
+msgstr "Uruchamianie aplikacji i otwieranie stron"
+
+msgid "Show messages"
+msgstr "Pokazywanie powiadomień"
+
+msgid "See what you type into the search"
+msgstr "Widzenie tego, co wpisujesz w wyszukiwaniu"
+
+msgid "Read files that you choose for it"
+msgstr "Odczyt plików, które dla niego wybierzesz"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Częste wybudzanie, które zużywa baterię"
+
+msgid "Things on the desktop"
+msgstr "Rzeczy na pulpicie"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Przeciągnij je, gdzie chcesz. Kropki w rogu pokazują, co każda potrafi."
+
+msgid "Clock"
+msgstr "Zegar"
+
+msgid "Photo frame"
+msgstr "Ramka ze zdjęciem"
+
+msgid "Note"
+msgstr "Notatka"
+
+msgid "Calendar"
+msgstr "Kalendarz"
+
+msgid "App on the desktop"
+msgstr "Aplikacja na pulpicie"
+
+msgid "Lock in place"
+msgstr "Zablokuj w miejscu"
+
+msgid "With hands"
+msgstr "Ze wskazówkami"
+
+msgid "Choose a folder"
+msgstr "Wybierz folder"
+
+msgid "Write something"
+msgstr "Napisz coś"
+
+msgid "Weather"
+msgstr "Pogoda"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Pogoda w miejscowości, z Open-Meteo.com. Usługa widzi miejscowość i Twój adres internetowy. Bezpłatna do użytku prywatnego."
+
+msgid "Town"
+msgstr "Miejscowość"
+
+msgid "Degrees Fahrenheit"
+msgstr "Stopnie Fahrenheita"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Wybierz miejscowość w ustawieniach tego rozszerzenia"
+
+msgid "Clear sky"
+msgstr "Bezchmurnie"
+
+msgid "Partly cloudy"
+msgstr "Częściowe zachmurzenie"
+
+msgid "Cloudy"
+msgstr "Pochmurno"
+
+msgid "Fog"
+msgstr "Mgła"
+
+msgid "Rain"
+msgstr "Deszcz"
+
+msgid "Snow"
+msgstr "Śnieg"
+
+msgid "Thunderstorm"
+msgstr "Burza"
+
+msgid "Wind"
+msgstr "Wiatr"
+
+msgid "Humidity"
+msgstr "Wilgotność"
+
+msgid "Breaks"
+msgstr "Przerwy"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Przypomina, by wstać i oderwać wzrok od ekranu"
+
+msgid "Time between breaks"
+msgstr "Czas między przerwami"
+
+msgid "Time for a break"
+msgstr "Czas na przerwę"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Wstań, przeciągnij się i popatrz w dal."
+
+msgid "I had a break"
+msgstr "Przerwa zrobiona"
+
+msgid "World time"
+msgstr "Czas na świecie"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Godzina w innych miejscach. Wyszukiwanie też ją zna: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Miejscowości, oddzielone przecinkami"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Nowa wersja prosi o więcej. Pozostaje wyłączona, dopóki nie zezwolisz."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Ten komputer nie potrafi tworzyć zamkniętych środowisk, więc działają tylko rozszerzenia Plumory. Brakuje programu bubblewrap lub nie może on działać."
+
+msgid "It was not installed"
+msgstr "Nie zainstalowano"
+
+msgid "Allow and turn on"
+msgstr "Zezwól i włącz"
+
+msgid "Turn off"
+msgstr "Wyłącz"
+
+msgid "This link leads out of your visible folders"
+msgstr "To dowiązanie prowadzi poza Twoje widoczne foldery"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Najpierw zmień nazwę tego pliku. Jest uszkodzona"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Jest już inne rozszerzenie o tej nazwie. Jego twórca:"
+
+msgid "Replace it"
+msgstr "Zastąp je"
+
+msgid "Lock screen"
+msgstr "Ekran blokady"
+
+msgid "Screensaver"
+msgstr "Wygaszacz ekranu"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Pojawia się, gdy przez chwilę nikt nie używa komputera. Klawisz lub ruch wskaźnika go kończy."
+
+msgid "Folder with the pictures"
+msgstr "Folder z obrazami"
+
+msgid "Unlocks without a password within"
+msgstr "Otwiera się bez hasła przez"
+
+msgid "Digits"
+msgstr "Cyfry"
+
+msgid "Hands"
+msgstr "Wskazówki"
+
+msgid "Size of the clock"
+msgstr "Rozmiar zegara"
+
+msgid "Clock with seconds"
+msgstr "Zegar z sekundami"
+
+msgid "Date below the clock"
+msgstr "Data pod zegarem"
+
+msgid "Note for others"
+msgstr "Notatka dla innych"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Każdy może ją przeczytać na zablokowanym ekranie, np. „Wracam o trzeciej”."
+
+msgid "Blurred wallpaper"
+msgstr "Rozmyta tapeta"
+
+msgid "What plays, with its buttons"
+msgstr "To, co gra, z przyciskami"
+
+msgid "How many messages have come"
+msgstr "Ile przyszło powiadomień"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Przyciski uśpienia i wyłączenia"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Użyj starszego ekranu blokady (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ekran nie jest zablokowany"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Nie udało się uruchomić żadnego ekranu blokady. Wyloguj się, zanim odejdziesz od komputera."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "To konto wygasło. Zapytaj osobę, która opiekuje się komputerem."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Nie można teraz sprawdzić hasła. Spróbuj ponownie."
+
+msgid "Switch person"
+msgstr "Zmień użytkownika"
+
+msgid "Press again"
+msgstr "Naciśnij ponownie"
+
+msgid "Mute"
+msgstr "Wycisz"
+
+msgid "Shuffle"
+msgstr "Losowa kolejność"
+
+msgid "Repeat"
+msgstr "Powtarzaj"
 
 msgid "It did not work: {}"
 msgstr "Nie udało się: {}"
@@ -2493,3 +2856,6 @@ msgstr "Spójrz w kamerę…"
 
 msgid "Once more"
 msgstr "Jeszcze raz"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Czytnik ekranu „Orca” czyta na głos to, co jest na ekranie. Nie jest jeszcze zainstalowany. Zainstalować?"

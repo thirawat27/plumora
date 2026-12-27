@@ -202,8 +202,8 @@ msgstr "စနစ်အသံများ"
 msgid "Text size"
 msgstr "စာလုံးအရွယ်အစား"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "ပရိုဂရမ်များရှိ စာလုံးများအတွက် ဖြစ်သည်။ အားလုံးကို ပိုကြီးစေရန် “ဖန်သားပြင်” ကို သုံးပါ။"
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ဒက်စ်တော့နှင့် ပရိုဂရမ်များရှိ စာသားအတွက် ဖြစ်ပါသည်။ အရာအားလုံးကို ပိုကြီးစေရန် “ဖန်သားပြင်” ကို သုံးပါ။"
 
 msgid "Pointer size"
 msgstr "မြှားအရွယ်အစား"
@@ -376,8 +376,8 @@ msgstr "ဆက်တင် ရှာရန်"
 msgid "Wallpaper"
 msgstr "နောက်ခံပုံ"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "ရုပ်ပုံ ရွေးရန်"
@@ -628,8 +628,8 @@ msgstr "အစတွင်"
 msgid "In the middle"
 msgstr "အလယ်တွင်"
 
-msgid "Hide it while it is not used"
-msgstr "မသုံးချိန်တွင် ဝှက်ထားရန်"
+msgid "Hide the bar"
+msgstr "ဘားကို ဝှက်ရန်"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "မြှားကို ဖန်သားပြင် အစွန်းသို့ ရွှေ့လျှင် ပြန်ပေါ်လာမည်။"
@@ -1072,8 +1072,8 @@ msgstr "ကျပန်းအစဉ်ဖြင့်"
 msgid "Another picture in the evening"
 msgstr "ညနေတွင် အခြားရုပ်ပုံ"
 
-msgid "On this screen"
-msgstr "ဤဖန်သားပြင်တွင်"
+msgid "For the screen"
+msgstr "ဖန်သားပြင်အတွက်"
 
 msgid "All"
 msgstr "အားလုံး"
@@ -1276,7 +1276,7 @@ msgstr "ဖန်သားပြင် အပြည့်ချဲ့ရန်"
 msgid "Roll up"
 msgstr "လိပ်တင်ရန်"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "ချုံ့ထားရန်"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "ထို့အစား မည်သည့်ဝင်းဒိုး�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab တွင် ပြမည့်ပုံစံ"
 
-msgid "List"
+msgid "As a list"
 msgstr "စာရင်း"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "မြှား ထောင့်တွင် စောင့်ချ�
 msgid "Gestures on the touchpad"
 msgstr "တာ့ချ်ပက်ပေါ်ရှိ လက်ဟန်များ"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "လက်ချောင်းများ"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "ဖန်သားပြင်တစ်ခုလုံး"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl က မြှားနေရာကို ပြသည်"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "ပိုအားကောင်း/ပိုအားပျော့"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "ညာကလစ်"
 msgid "Drag"
 msgstr "ဆွဲရန်"
 
-msgid "Move away"
-msgstr "ရွှေ့ဖယ်ရန်"
+msgid "To another corner"
+msgstr "အခြားထောင့်သို့ ရွှေ့ရန်"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ဥပမာ- firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ဤကွန်ပျူတာတွင် ထိုသို့သော ပရိုဂရမ် မရှိပါ။"
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml ဖိုင်သည် သင့်ကိုယ်ပိုင်ဖြစ်သဖြင့် ဤနေရာတွင် ပြောင်းသည်များ အသက်မဝင်ပါ။"
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "အစားထိုးရန်"
 msgid "Skip"
 msgstr "ကျော်ရန်"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "ကူးယူနေသည် …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "ရွှေ့နေသည် …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ဤအရာ လုပ်ခွင့် သင့်တွင် မရ
 msgid "The disk is full."
 msgstr "ဒစ် ပြည့်နေပါသည်။"
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "၎င်း ထိုနေရာတွင် မရှိတော့ပါ။"
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "ပြန်စာ"
 msgid "Send"
 msgstr "ပို့ရန်"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 % ထက် ပိုကျယ်"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "ရှေ့ညာ"
 msgid "Center"
 msgstr "အလယ်"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "ဘေ့စ်"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "ယခု ဖွင့်နေ သို့မဟုတ် အသံသ
 msgid "Like all others"
 msgstr "အခြားအားလုံးအတိုင်း"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "အသံစနစ် မတုံ့ပြန်ပါ"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "စက်တပ်ချိန် အသံ"
 msgid "Sound when pulled out"
 msgstr "စက်ဖြုတ်ချိန် အသံ"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "ဘက်ထရီကုန်ချိန် အသံ"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "ပရိုဂရမ်များ ပိတ်နေသည်…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "ဤအရာများ ဖွင့်ထားဆဲ ဖြစ်သည်။ မသိမ်းရသေးသည်များ ရှိနိုင်သည်။"
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "တစ်ခုခု လုပ်ဆောင်နေဆဲဖြစ်ပြီး စောင့်ရန် တောင်းသည်။"
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ဖမ်းဝဲ ဆက်တင်များသို့ ပြန�
 
 msgid "Restart into {}"
 msgstr "{} သို့ ပြန်စရန်"
-
-msgid "Switch to another person"
-msgstr "အခြားသူသို့ ပြောင်းရန်"
 
 msgid "Copy a report about this computer"
 msgstr "ဤကွန်ပျူတာ အစီရင်ခံစာ ကူးယူရန်"
@@ -2200,7 +2197,7 @@ msgstr "လှိမ့်ပုံ"
 msgid "Two fingers"
 msgstr "လက်နှစ်ချောင်း"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "အစွန်း"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "မျဉ်းထူအတွက် ဖိအား"
 
 msgid "Light"
 msgstr "ပေါ့"
+
+msgid "Firm"
+msgstr "အားပြင်းပြင်း"
 
 msgid "Lower button of the pen"
 msgstr "ဘောပင်၏ အောက်ခလုတ်"
@@ -2368,7 +2368,7 @@ msgstr "ထည့်ရန်"
 msgid "Remind me of appointments"
 msgstr "ချိန်းဆိုမှုများကို သတိပေးရန်"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "မည်မျှကြိုတင်"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "ပြက္ခဒိန်များရှိ ဖိုင်တွ�
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "ထိုနေရာတွင် ထည့်ထားသော .ics ဖြင့်ဆုံးသည့် ဖိုင်များကို ပြက္ခဒိန်တွင် ပြသည်။"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ဤသည်မှာ အခြားဒစ်ခ်ဖြစ်သောကြောင့် ၎င်းပေါ်ရှိ မည်သည့်အရာကိုမျှ မဖျက်ခဲ့ပါ။"
+
+msgid "When not in use"
+msgstr "အသုံးမပြုချိန်"
+
+msgid "Under a window"
+msgstr "ဝင်းဒိုးအောက် ရောက်ချိန်"
+
+msgid "Main screen"
+msgstr "ပင်မဖန်သားပြင်"
+
+msgid "At the end"
+msgstr "အဆုံးတွင်"
+
+msgid "Size of the bar"
+msgstr "ဘား၏ အရွယ်အစား"
+
+msgid "Arrange the bar"
+msgstr "ဘားကို စီစဉ်ရန်"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "အစိတ်အပိုင်းတစ်ခု ရွေးပြီး မြှားများဖြင့် ရွှေ့ပါ သို့မဟုတ် ဖယ်ပါ။"
+
+msgid "Screens with the bar"
+msgstr "ဘားပါသော ဖန်သားပြင်များ"
+
+msgid "More bars"
+msgstr "နောက်ထပ်ဘားများ"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "အစွန်းတစ်ခု ရွေးပြီး ထိုနေရာရှိ ဘားကို ပြောင်းပါ သို့မဟုတ် ဘားအသစ် ထည့်ပါ။"
+
+msgid "Show the bars of"
+msgstr "ဘားများကို ပြမည့် ဖန်သားပြင်"
+
+msgid "This screen has its own bars"
+msgstr "ဤဖန်သားပြင်တွင် ကိုယ်ပိုင်ဘားများ ရှိသည်"
+
+msgid "Remove this bar"
+msgstr "ဤဘားကို ဖယ်ရှားရန်"
+
+msgid "As on the first day"
+msgstr "ပထမနေ့ကအတိုင်း"
+
+msgid "Settings of the bar"
+msgstr "ဘား၏ ဆက်တင်များ"
+
+msgid "What goes on now"
+msgstr "ယခု ဖြစ်နေသည်များ"
+
+msgid "Network, sound and battery"
+msgstr "ကွန်ရက်၊ အသံနှင့် ဘက်ထရီ"
+
+msgid "Line"
+msgstr "မျဉ်းကြောင်း"
+
+msgid "Free space"
+msgstr "နေရာလွတ်"
+
+msgid "Next month"
+msgstr "နောက်လ"
+
+msgid "Previous month"
+msgstr "ယခင်လ"
+
+msgid "Play"
+msgstr "ဖွင့်ရန်"
+
+msgid "Forget this group"
+msgstr "ဤအုပ်စုကို မေ့ရန်"
+
+msgid "Results"
+msgstr "ရလဒ်များ"
+
+msgid "Your own color"
+msgstr "ကိုယ်ပိုင်အရောင်"
+
+msgid "Go to the bar"
+msgstr "လုပ်ငန်းဘားသို့ သွားရန်"
+
+msgid "Screen reader"
+msgstr "ဖန်သားပြင်ဖတ်ကိရိယာ"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca ဖန်သားပြင်ဖတ်ကိရိယာက ဖန်သားပြင်ပေါ်ရှိသည်ကို ဖတ်ပြသည်။"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "ဖန်သားပြင်ဖတ်ကိရိယာ မထည့်သွင်းရသေးပါ။ “orca” ပက်ကေ့ဂျ်ကို ထည့်သွင်းပါ။"
+
+msgid "Minimized"
+msgstr "ချုံ့ထားသည်"
+
+msgid "Extensions"
+msgstr "တိုးချဲ့ချက်များ"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "တစ်ခုစီသည် ပိတ်ထားသောနေရာတွင် လုပ်ဆောင်ပြီး သင်ခွင့်ပြုသည်ကိုသာ ရသည်။ ပျက်သွားလျှင်လည်း ဒက်စ်တော့ ဆက်အလုပ်လုပ်သည်။"
+
+msgid "It was turned off"
+msgstr "ပိတ်ထားခဲ့သည်"
+
+msgid "It ended with an error"
+msgstr "အမှားဖြင့် ရပ်သွားသည်"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "ပိတ်ထားသောနေရာ လိုအပ်သော်လည်း ဤနေရာတွင် မဖြစ်နိုင်ပါ"
+
+msgid "It sent too much at once"
+msgstr "တစ်ပြိုင်နက် အလွန်များစွာ ပို့ခဲ့သည်"
+
+msgid "What it said could not be understood"
+msgstr "ပို့လိုက်သည်ကို နားမလည်နိုင်ပါ"
+
+msgid "It no longer answered"
+msgstr "ဆက်မတုံ့ပြန်တော့ပါ"
+
+msgid "It used too much of the computer"
+msgstr "ကွန်ပျူတာကို အလွန်အမင်း သုံးခဲ့သည်"
+
+msgid "Install from a file"
+msgstr "ဖိုင်မှ ထည့်သွင်းရန်"
+
+msgid "Install from a folder"
+msgstr "ဖိုင်တွဲမှ ထည့်သွင်းရန်"
+
+msgid "It asks for"
+msgstr "တောင်းဆိုသည်များ"
+
+msgid "It asks for nothing but to be shown"
+msgstr "ပြသခံရရန်မှလွဲ၍ ဘာမျှ မတောင်းပါ"
+
+msgid "Use the internet and the home network"
+msgstr "အင်တာနက်နှင့် အိမ်ကွန်ရက်ကို သုံးရန်"
+
+msgid "Read the folder"
+msgstr "ဖိုင်တွဲကို ဖတ်ရန်"
+
+msgid "Put texts into the clipboard"
+msgstr "ကလစ်ဘုတ်ထဲ စာသား ထည့်ရန်"
+
+msgid "Start apps and open web pages"
+msgstr "အက်ပ်များ စတင်ပြီး ဝဘ်စာမျက်နှာများ ဖွင့်ရန်"
+
+msgid "Show messages"
+msgstr "အကြောင်းကြားချက်များ ပြရန်"
+
+msgid "See what you type into the search"
+msgstr "ရှာဖွေရာတွင် သင်ရိုက်သည်ကို ကြည့်ရန်"
+
+msgid "Read files that you choose for it"
+msgstr "သင်ရွေးပေးသော ဖိုင်များကို ဖတ်ရန်"
+
+msgid "Wake up often, which uses the battery"
+msgstr "မကြာခဏ နိုးထရန် (ဘက်ထရီ ကုန်သည်)"
+
+msgid "Things on the desktop"
+msgstr "ဒက်စ်တော့ပေါ်ရှိ အရာများ"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "လိုချင်သောနေရာသို့ ဆွဲပါ။ ထောင့်ရှိ အစက်များက တစ်ခုစီ ဘာလုပ်နိုင်သည်ကို ပြသည်။"
+
+msgid "Clock"
+msgstr "နာရီ"
+
+msgid "Photo frame"
+msgstr "ဓာတ်ပုံဘောင်"
+
+msgid "Note"
+msgstr "မှတ်စု"
+
+msgid "Calendar"
+msgstr "ပြက္ခဒိန်"
+
+msgid "App on the desktop"
+msgstr "ဒက်စ်တော့ပေါ်ရှိ အက်ပ်"
+
+msgid "Lock in place"
+msgstr "နေရာတွင် လော့ခ်ချရန်"
+
+msgid "With hands"
+msgstr "လက်တံများဖြင့်"
+
+msgid "Choose a folder"
+msgstr "ဖိုင်တွဲ ရွေးရန်"
+
+msgid "Write something"
+msgstr "တစ်ခုခု ရေးပါ"
+
+msgid "Weather"
+msgstr "မိုးလေဝသ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Open-Meteo.com မှ မြို့တစ်မြို့၏ မိုးလေဝသ။ ထိုဝန်ဆောင်မှုသည် မြို့နှင့် သင့်အင်တာနက်လိပ်စာကို မြင်ရသည်။ ကိုယ်ရေးသုံးအတွက် အခမဲ့ ဖြစ်သည်။"
+
+msgid "Town"
+msgstr "မြို့"
+
+msgid "Degrees Fahrenheit"
+msgstr "ဖာရင်ဟိုက် ဒီဂရီ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ဤတိုးချဲ့ချက်၏ ဆက်တင်များတွင် မြို့တစ်မြို့ ရွေးပါ"
+
+msgid "Clear sky"
+msgstr "ကြည်လင်"
+
+msgid "Partly cloudy"
+msgstr "တိမ်အနည်းငယ်"
+
+msgid "Cloudy"
+msgstr "တိမ်ထူ"
+
+msgid "Fog"
+msgstr "မြူ"
+
+msgid "Rain"
+msgstr "မိုး"
+
+msgid "Snow"
+msgstr "နှင်း"
+
+msgid "Thunderstorm"
+msgstr "မိုးကြိုးမုန်တိုင်း"
+
+msgid "Wind"
+msgstr "လေ"
+
+msgid "Humidity"
+msgstr "စိုထိုင်းဆ"
+
+msgid "Breaks"
+msgstr "အနားယူချိန်များ"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "ထရန်နှင့် ဖန်သားပြင်မှ မျက်စိလွှဲရန် သတိပေးသည်"
+
+msgid "Time between breaks"
+msgstr "အနားယူချိန်များကြား အချိန်"
+
+msgid "Time for a break"
+msgstr "အနားယူချိန် ရောက်ပါပြီ"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ထရပ်ပြီး အကြောဆန့်ကာ အဝေးကို ကြည့်ပါ။"
+
+msgid "I had a break"
+msgstr "အနားယူပြီးပါပြီ"
+
+msgid "World time"
+msgstr "ကမ္ဘာ့အချိန်"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "အခြားမြို့များရှိ အချိန်။ ရှာဖွေရေးကလည်း သိသည်- time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "မြို့များ (ကော်မာခံပြီး)"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "ဗားရှင်းအသစ်က ပိုတောင်းဆိုသည်။ သင်ခွင့်မပြုမချင်း ပိတ်ထားမည်။"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ဤကွန်ပျူတာသည် ပိတ်ထားသောနေရာ မဖန်တီးနိုင်သဖြင့် Plumora ၏ တိုးချဲ့ချက်များသာ လုပ်ဆောင်သည်။ bubblewrap ပရိုဂရမ် မရှိပါ သို့မဟုတ် အလုပ်မလုပ်နိုင်ပါ။"
+
+msgid "It was not installed"
+msgstr "မထည့်သွင်းနိုင်ခဲ့ပါ"
+
+msgid "Allow and turn on"
+msgstr "ခွင့်ပြုပြီး ဖွင့်ရန်"
+
+msgid "Turn off"
+msgstr "ပိတ်ရန်"
+
+msgid "This link leads out of your visible folders"
+msgstr "ဤလင့်ခ်သည် သင်မြင်ရသော ဖိုင်တွဲများ အပြင်ဘက်သို့ ညွှန်းသည်"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ဤဖိုင်ကို အရင်အမည်ပြောင်းပါ။ ၎င်း၏အမည် ပျက်နေသည်"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ဤအမည်ဖြင့် အခြားတိုးချဲ့ချက် ရှိပြီးသား ဖြစ်သည်။ ပြုလုပ်သူ-"
+
+msgid "Replace it"
+msgstr "အစားထိုးရန်"
+
+msgid "Lock screen"
+msgstr "လော့ခ်ဖန်သားပြင်"
+
+msgid "Screensaver"
+msgstr "ဖန်သားပြင်ထိန်း"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "ခဏကြာ ကွန်ပျူတာကို မည်သူမျှ မသုံးလျှင် ပေါ်လာသည်။ ကီး သို့မဟုတ် မြှားက ပြီးဆုံးစေသည်။"
+
+msgid "Folder with the pictures"
+msgstr "ရုပ်ပုံများရှိ ဖိုင်တွဲ"
+
+msgid "Unlocks without a password within"
+msgstr "စကားဝှက်မလိုဘဲ ဖွင့်နိုင်သည့် ကြာချိန်"
+
+msgid "Digits"
+msgstr "ဂဏန်း"
+
+msgid "Hands"
+msgstr "လက်တံ"
+
+msgid "Size of the clock"
+msgstr "နာရီ အရွယ်အစား"
+
+msgid "Clock with seconds"
+msgstr "စက္ကန့်ပါ နာရီ"
+
+msgid "Date below the clock"
+msgstr "နာရီအောက်တွင် ရက်စွဲ"
+
+msgid "Note for others"
+msgstr "အခြားသူများအတွက် မှတ်စု"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "ဖန်သားပြင် လော့ခ်ချထားစဉ် လူတိုင်း ဖတ်နိုင်သည်၊ ဥပမာ “သုံးနာရီ ပြန်လာမည်”။"
+
+msgid "Blurred wallpaper"
+msgstr "ဝိုးတဝါး နောက်ခံပုံ"
+
+msgid "What plays, with its buttons"
+msgstr "ဖွင့်နေသည်များ (ခလုတ်များနှင့်)"
+
+msgid "How many messages have come"
+msgstr "အကြောင်းကြားချက် မည်မျှ ရောက်သည်"
+
+msgid "Buttons to sleep and shut down"
+msgstr "အိပ်စက်ရန်နှင့် စက်ပိတ်ရန် ခလုတ်များ"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "ဟောင်းသော လော့ခ်ဖန်သားပြင် သုံးရန် (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "ဖန်သားပြင် လော့ခ်မချထားပါ"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "လော့ခ်ဖန်သားပြင် မစတင်နိုင်ပါ။ ကွန်ပျူတာမှ မထွက်ခွာမီ အကောင့်မှ ထွက်ပါ။"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ဤအကောင့် သက်တမ်းကုန်သွားပြီ။ ကွန်ပျူတာကို ကြည့်ရှုသူအား မေးပါ။"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "စကားဝှက်ကို ယခု မစစ်ဆေးနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။"
+
+msgid "Switch person"
+msgstr "အသုံးပြုသူ ပြောင်းရန်"
+
+msgid "Press again"
+msgstr "ထပ်နှိပ်ပါ"
+
+msgid "Mute"
+msgstr "အသံပိတ်ရန်"
+
+msgid "Shuffle"
+msgstr "ကျပန်းဖွင့်ရန်"
+
+msgid "Repeat"
+msgstr "ထပ်ဖွင့်ရန်"
 
 msgid "It did not work: {}"
 msgstr "မအောင်မြင်ပါ- {}"
@@ -2493,3 +2856,6 @@ msgstr "ကင်မရာကို ကြည့်ပါ…"
 
 msgid "Once more"
 msgstr "နောက်တစ်ကြိမ်"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "“Orca” ဖန်သားပြင်ဖတ်ကိရိယာက ဖန်သားပြင်ပေါ်ရှိသည်ကို အသံထွက်ဖတ်သည်။ မထည့်သွင်းရသေးပါ။ ထည့်သွင်းမလား။"

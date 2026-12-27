@@ -202,8 +202,8 @@ msgstr "صداهای سیستم"
 msgid "Text size"
 msgstr "اندازهٔ متن"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "برای متن داخل برنامه‌ها. برای بزرگ‌تر کردن همه‌چیز، از «نمایشگر» استفاده کنید."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "برای میزکار و متن برنامه‌ها. برای بزرگ‌تر کردن همه چیز، از «نمایشگر» استفاده کنید."
 
 msgid "Pointer size"
 msgstr "اندازهٔ نشانگر"
@@ -376,8 +376,8 @@ msgstr "پیدا کردن تنظیم"
 msgid "Wallpaper"
 msgstr "کاغذدیواری"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "انتخاب تصویر"
@@ -628,8 +628,8 @@ msgstr "در ابتدا"
 msgid "In the middle"
 msgstr "در وسط"
 
-msgid "Hide it while it is not used"
-msgstr "پنهان شدن وقتی استفاده نمی‌شود"
+msgid "Hide the bar"
+msgstr "پنهان کردن نوار وظیفه"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "نشانگر را به لبهٔ صفحه ببرید تا برگردد."
@@ -1072,8 +1072,8 @@ msgstr "به ترتیب تصادفی"
 msgid "Another picture in the evening"
 msgstr "تصویری دیگر در شب"
 
-msgid "On this screen"
-msgstr "در این صفحه"
+msgid "For the screen"
+msgstr "برای کدام صفحه"
 
 msgid "All"
 msgstr "همه"
@@ -1276,7 +1276,7 @@ msgstr "پر کردن صفحه"
 msgid "Roll up"
 msgstr "جمع کردن"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "کوچک کردن"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "به‌جای آن، نوار وظیفه نشان می‌دهد کدام
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab نشان می‌دهد"
 
-msgid "List"
+msgid "As a list"
 msgstr "فهرست"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "نشانگر در گوشه منتظر می‌ماند"
 msgid "Gestures on the touchpad"
 msgstr "حرکت‌های تاچ‌پد"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "انگشت‌ها"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "کل صفحه"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl جای نشانگر را نشان می‌دهد"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "بیشتر و کمتر"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "کلیک راست"
 msgid "Drag"
 msgstr "کشیدن"
 
-msgid "Move away"
-msgstr "کنار بردن"
+msgid "To another corner"
+msgstr "بردن به گوشهٔ دیگر"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "مانند: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "چنین برنامه‌ای روی این رایانه نیست."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "فایل ~/.config/labwc/rc.xml متعلق به خود شماست، برای همین تغییرهای اینجا اعمال نمی‌شوند."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "جایگزینی"
 msgid "Skip"
 msgstr "رد کردن"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "در حال کپی …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "در حال جابه‌جایی …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "اجازهٔ انجام این کار را ندارید."
 msgid "The disk is full."
 msgstr "دیسک پر است."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "دیگر آنجا نیست."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "پاسخ"
 msgid "Send"
 msgstr "ارسال"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "بلندتر از 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "جلو راست"
 msgid "Center"
 msgstr "وسط"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "بم"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "برنامه‌هایی که اکنون پخش یا ضبط می‌کنن
 msgid "Like all others"
 msgstr "مانند بقیه"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "سیستم صدا پاسخ نمی‌دهد"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "صدای وصل شدن دستگاه"
 msgid "Sound when pulled out"
 msgstr "صدای جدا شدن دستگاه"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "صدای خالی شدن باتری"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "برنامه‌ها در حال بسته شدن‌اند…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "این‌ها هنوز بازند. شاید چیزی ذخیره‌نشده داشته باشند."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "چیزی هنوز در حال کار است و می‌خواهد صبر کنید."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "راه‌اندازی مجدد در تنظیمات میان‌افزار
 
 msgid "Restart into {}"
 msgstr "راه‌اندازی مجدد در {}"
-
-msgid "Switch to another person"
-msgstr "رفتن به کاربر دیگر"
 
 msgid "Copy a report about this computer"
 msgstr "کپی گزارشی دربارهٔ این رایانه"
@@ -2200,7 +2197,7 @@ msgstr "پیمایش با"
 msgid "Two fingers"
 msgstr "دو انگشت"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "لبه"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "فشار برای خط ضخیم"
 
 msgid "Light"
 msgstr "کم"
+
+msgid "Firm"
+msgstr "محکم"
 
 msgid "Lower button of the pen"
 msgstr "دکمهٔ پایینی قلم"
@@ -2368,7 +2368,7 @@ msgstr "افزودن"
 msgid "Remind me of appointments"
 msgstr "یادآوری قرارها"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "چه مدت پیش از آن"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "پوشهٔ تقویم‌ها"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "فایل‌های با پسوند .ics که در آن گذاشته شوند در تقویم نشان داده می‌شوند."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "این دیسک دیگری است، بنابراین چیزی روی آن حذف نشد."
+
+msgid "When not in use"
+msgstr "وقتی استفاده نمی‌شود"
+
+msgid "Under a window"
+msgstr "وقتی زیر پنجره است"
+
+msgid "Main screen"
+msgstr "صفحهٔ اصلی"
+
+msgid "At the end"
+msgstr "در انتها"
+
+msgid "Size of the bar"
+msgstr "اندازهٔ نوار وظیفه"
+
+msgid "Arrange the bar"
+msgstr "چیدن نوار وظیفه"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "بخشی را انتخاب کنید، سپس با پیکان‌ها جابه‌جا یا حذفش کنید."
+
+msgid "Screens with the bar"
+msgstr "صفحه‌های دارای نوار وظیفه"
+
+msgid "More bars"
+msgstr "نوارهای بیشتر"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "لبه‌ای را انتخاب کنید تا نوار آن را تغییر دهید یا نواری آنجا بیفزایید."
+
+msgid "Show the bars of"
+msgstr "نمایش نوارهای"
+
+msgid "This screen has its own bars"
+msgstr "این صفحه نوارهای خودش را دارد"
+
+msgid "Remove this bar"
+msgstr "حذف این نوار"
+
+msgid "As on the first day"
+msgstr "مثل روز اول"
+
+msgid "Settings of the bar"
+msgstr "تنظیمات نوار وظیفه"
+
+msgid "What goes on now"
+msgstr "آنچه اکنون در جریان است"
+
+msgid "Network, sound and battery"
+msgstr "شبکه، صدا و باتری"
+
+msgid "Line"
+msgstr "خط جداکننده"
+
+msgid "Free space"
+msgstr "فضای خالی"
+
+msgid "Next month"
+msgstr "ماه بعد"
+
+msgid "Previous month"
+msgstr "ماه قبل"
+
+msgid "Play"
+msgstr "پخش"
+
+msgid "Forget this group"
+msgstr "فراموش کردن این گروه"
+
+msgid "Results"
+msgstr "نتایج"
+
+msgid "Your own color"
+msgstr "رنگ دلخواه"
+
+msgid "Go to the bar"
+msgstr "رفتن به نوار وظیفه"
+
+msgid "Screen reader"
+msgstr "صفحه‌خوان"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "صفحه‌خوان Orca آنچه روی صفحه است را بلند می‌خواند."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "صفحه‌خوان هنوز نصب نشده است. لطفاً بستهٔ «orca» را نصب کنید."
+
+msgid "Minimized"
+msgstr "کوچک‌شده"
+
+msgid "Extensions"
+msgstr "افزونه‌ها"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "هرکدام در فضایی بسته اجرا می‌شود و فقط آنچه اجازه دهید دریافت می‌کند. اگر از کار بیفتد، میزکار ادامه می‌دهد."
+
+msgid "It was turned off"
+msgstr "خاموش شد"
+
+msgid "It ended with an error"
+msgstr "با خطا پایان یافت"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "به فضای بسته نیاز دارد که اینجا ممکن نیست"
+
+msgid "It sent too much at once"
+msgstr "یکباره بیش از حد داده فرستاد"
+
+msgid "What it said could not be understood"
+msgstr "آنچه گفت قابل فهم نبود"
+
+msgid "It no longer answered"
+msgstr "دیگر پاسخ نمی‌داد"
+
+msgid "It used too much of the computer"
+msgstr "بیش از حد از رایانه استفاده کرد"
+
+msgid "Install from a file"
+msgstr "نصب از فایل"
+
+msgid "Install from a folder"
+msgstr "نصب از پوشه"
+
+msgid "It asks for"
+msgstr "درخواست می‌کند"
+
+msgid "It asks for nothing but to be shown"
+msgstr "جز نمایش داده شدن چیزی نمی‌خواهد"
+
+msgid "Use the internet and the home network"
+msgstr "استفاده از اینترنت و شبکهٔ خانگی"
+
+msgid "Read the folder"
+msgstr "خواندن پوشهٔ"
+
+msgid "Put texts into the clipboard"
+msgstr "گذاشتن متن در حافظهٔ موقت"
+
+msgid "Start apps and open web pages"
+msgstr "اجرای برنامه‌ها و باز کردن صفحه‌های وب"
+
+msgid "Show messages"
+msgstr "نمایش پیام‌ها"
+
+msgid "See what you type into the search"
+msgstr "دیدن آنچه در جستجو تایپ می‌کنید"
+
+msgid "Read files that you choose for it"
+msgstr "خواندن فایل‌هایی که برای آن انتخاب می‌کنید"
+
+msgid "Wake up often, which uses the battery"
+msgstr "بیدار شدن پی‌درپی که باتری مصرف می‌کند"
+
+msgid "Things on the desktop"
+msgstr "اشیای روی میزکار"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "آن‌ها را به هرجا می‌خواهید بکشید. نقطه‌های گوشه‌شان نشان می‌دهند هرکدام چه می‌تواند بکند."
+
+msgid "Clock"
+msgstr "ساعت"
+
+msgid "Photo frame"
+msgstr "قاب عکس"
+
+msgid "Note"
+msgstr "یادداشت"
+
+msgid "Calendar"
+msgstr "تقویم"
+
+msgid "App on the desktop"
+msgstr "برنامه روی میزکار"
+
+msgid "Lock in place"
+msgstr "قفل کردن در جای خود"
+
+msgid "With hands"
+msgstr "عقربه‌ای"
+
+msgid "Choose a folder"
+msgstr "انتخاب پوشه"
+
+msgid "Write something"
+msgstr "چیزی بنویسید"
+
+msgid "Weather"
+msgstr "هوا"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "هوای یک شهر از Open-Meteo.com. آن سرویس نام شهر و نشانی اینترنتی شما را می‌بیند. برای استفادهٔ شخصی رایگان است."
+
+msgid "Town"
+msgstr "شهر"
+
+msgid "Degrees Fahrenheit"
+msgstr "درجهٔ فارنهایت"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "در تنظیمات این افزونه یک شهر انتخاب کنید"
+
+msgid "Clear sky"
+msgstr "صاف"
+
+msgid "Partly cloudy"
+msgstr "کمی ابری"
+
+msgid "Cloudy"
+msgstr "ابری"
+
+msgid "Fog"
+msgstr "مه"
+
+msgid "Rain"
+msgstr "باران"
+
+msgid "Snow"
+msgstr "برف"
+
+msgid "Thunderstorm"
+msgstr "رعدوبرق"
+
+msgid "Wind"
+msgstr "باد"
+
+msgid "Humidity"
+msgstr "رطوبت"
+
+msgid "Breaks"
+msgstr "استراحت‌ها"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "یادآوری می‌کند که بلند شوید و از صفحه چشم بردارید"
+
+msgid "Time between breaks"
+msgstr "فاصلهٔ بین استراحت‌ها"
+
+msgid "Time for a break"
+msgstr "وقت استراحت است"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "بلند شوید، کشش بدهید و به دوردست نگاه کنید."
+
+msgid "I had a break"
+msgstr "استراحت کردم"
+
+msgid "World time"
+msgstr "ساعت جهانی"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "ساعت در شهرهای دیگر. جستجو هم آن را می‌داند: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "شهرها، با ویرگول جدا شده"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "نسخهٔ جدید چیزهای بیشتری می‌خواهد. تا اجازه ندهید خاموش می‌ماند."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "این رایانه نمی‌تواند فضای بسته بسازد، بنابراین فقط افزونه‌های Plumora اجرا می‌شوند. برنامهٔ bubblewrap وجود ندارد یا اجازهٔ کار ندارد."
+
+msgid "It was not installed"
+msgstr "نصب نشد"
+
+msgid "Allow and turn on"
+msgstr "اجازه دادن و روشن کردن"
+
+msgid "Turn off"
+msgstr "خاموش کردن"
+
+msgid "This link leads out of your visible folders"
+msgstr "این پیوند به بیرون از پوشه‌های قابل‌دیدن شما می‌رود"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ابتدا نام این فایل را تغییر دهید. نام آن آسیب دیده است"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "افزونهٔ دیگری با همین نام از قبل اینجا هست. سازندهٔ آن:"
+
+msgid "Replace it"
+msgstr "جایگزین کردن آن"
+
+msgid "Lock screen"
+msgstr "صفحهٔ قفل"
+
+msgid "Screensaver"
+msgstr "محافظ صفحه"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "وقتی مدتی کسی از رایانه استفاده نکند نمایان می‌شود. یک کلید یا حرکت نشانگر آن را می‌بندد."
+
+msgid "Folder with the pictures"
+msgstr "پوشهٔ تصویرها"
+
+msgid "Unlocks without a password within"
+msgstr "بدون گذرواژه باز می‌شود تا"
+
+msgid "Digits"
+msgstr "رقمی"
+
+msgid "Hands"
+msgstr "عقربه‌ای"
+
+msgid "Size of the clock"
+msgstr "اندازهٔ ساعت"
+
+msgid "Clock with seconds"
+msgstr "ساعت با ثانیه"
+
+msgid "Date below the clock"
+msgstr "تاریخ زیر ساعت"
+
+msgid "Note for others"
+msgstr "یادداشت برای دیگران"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "هرکسی می‌تواند هنگام قفل بودن صفحه آن را بخواند، مثلاً «ساعت سه برمی‌گردم»."
+
+msgid "Blurred wallpaper"
+msgstr "کاغذدیواری محو"
+
+msgid "What plays, with its buttons"
+msgstr "آنچه پخش می‌شود، همراه دکمه‌ها"
+
+msgid "How many messages have come"
+msgstr "تعداد پیام‌های رسیده"
+
+msgid "Buttons to sleep and shut down"
+msgstr "دکمه‌های خواب و خاموش کردن"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "استفاده از صفحهٔ قفل قدیمی (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "صفحه قفل نشده است"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "هیچ صفحهٔ قفلی اجرا نشد. پیش از ترک رایانه خارج شوید."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "این حساب منقضی شده است. از مسئول رایانه بپرسید."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "اکنون نمی‌توان گذرواژه را بررسی کرد. دوباره امتحان کنید."
+
+msgid "Switch person"
+msgstr "تعویض کاربر"
+
+msgid "Press again"
+msgstr "دوباره فشار دهید"
+
+msgid "Mute"
+msgstr "بی‌صدا کردن"
+
+msgid "Shuffle"
+msgstr "پخش تصادفی"
+
+msgid "Repeat"
+msgstr "تکرار"
 
 msgid "It did not work: {}"
 msgstr "انجام نشد: {}"
@@ -2493,3 +2856,6 @@ msgstr "به دوربین نگاه کنید…"
 
 msgid "Once more"
 msgstr "یک بار دیگر"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "صفحه‌خوان «Orca» آنچه روی صفحه است را بلند می‌خواند. هنوز نصب نشده است. نصب شود؟"

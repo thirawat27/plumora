@@ -202,8 +202,8 @@ msgstr "ವ್ಯವಸ್ಥೆಯ ಧ್ವನಿಗಳು"
 msgid "Text size"
 msgstr "ಅಕ್ಷರ ಗಾತ್ರ"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "ಪ್ರೋಗ್ರಾಂಗಳಲ್ಲಿನ ಅಕ್ಷರಗಳಿಗೆ. ಎಲ್ಲವನ್ನೂ ದೊಡ್ಡದಾಗಿಸಲು ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಿ."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್ ಮತ್ತು ಪ್ರೋಗ್ರಾಂಗಳಲ್ಲಿನ ಪಠ್ಯಕ್ಕಾಗಿ. ಎಲ್ಲವನ್ನೂ ದೊಡ್ಡದಾಗಿಸಲು ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಿ."
 
 msgid "Pointer size"
 msgstr "ಪಾಯಿಂಟರ್ ಗಾತ್ರ"
@@ -376,8 +376,8 @@ msgstr "ಸೆಟ್ಟಿಂಗ್ ಹುಡುಕಿ"
 msgid "Wallpaper"
 msgstr "ವಾಲ್‌ಪೇಪರ್"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "ಚಿತ್ರ ಆರಿಸಿ"
@@ -628,8 +628,8 @@ msgstr "ಆರಂಭದಲ್ಲಿ"
 msgid "In the middle"
 msgstr "ಮಧ್ಯದಲ್ಲಿ"
 
-msgid "Hide it while it is not used"
-msgstr "ಬಳಸದಿದ್ದಾಗ ಮರೆಮಾಡಿ"
+msgid "Hide the bar"
+msgstr "ಪಟ್ಟಿಯನ್ನು ಮರೆಮಾಡಿ"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "ಪಾಯಿಂಟರ್ ಅನ್ನು ಪರದೆಯ ಅಂಚಿಗೆ ಸರಿಸಿದರೆ ಅದು ಮರಳಿ ಬರುತ್ತದೆ."
@@ -1072,8 +1072,8 @@ msgstr "ಯಾದೃಚ್ಛಿಕ ಕ್ರಮದಲ್ಲಿ"
 msgid "Another picture in the evening"
 msgstr "ಸಂಜೆ ಬೇರೆ ಚಿತ್ರ"
 
-msgid "On this screen"
-msgstr "ಈ ಪರದೆಯಲ್ಲಿ"
+msgid "For the screen"
+msgstr "ಈ ಪರದೆಗಾಗಿ"
 
 msgid "All"
 msgstr "ಎಲ್ಲವೂ"
@@ -1276,8 +1276,8 @@ msgstr "ಪರದೆ ತುಂಬಿ"
 msgid "Roll up"
 msgstr "ಸುರುಳಿ ಸುತ್ತಿ"
 
-msgid "Put away"
-msgstr "ಕುಗ್ಗಿಸಿ"
+msgid "Minimize"
+msgstr "ಚಿಕ್ಕದಾಗಿಸಿ"
 
 msgid "Behind the others"
 msgstr "ಇತರ ಕಿಟಕಿಗಳ ಹಿಂದೆ"
@@ -1324,7 +1324,7 @@ msgstr "ಬದಲಾಗಿ ಯಾವ ಕಿಟಕಿಗೆ ನೀವು ಬೇ�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab ತೋರಿಸುವುದು"
 
-msgid "List"
+msgid "As a list"
 msgstr "ಪಟ್ಟಿಕೆ"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "ಮೂಲೆಯಲ್ಲಿ ಪಾಯಿಂಟರ್ ಕಾಯುವ ಸ
 msgid "Gestures on the touchpad"
 msgstr "ಟಚ್‌ಪ್ಯಾಡ್ ಸನ್ನೆಗಳು"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "ಬೆರಳುಗಳು"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "ಪೂರ್ಣ ಪರದೆ"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl ಒತ್ತಿದರೆ ಪಾಯಿಂಟರ್ ಎಲ್ಲಿದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "ಹೆಚ್ಚು ಮತ್ತು ಕಡಿಮೆ ಬಲ"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "ಬಲ ಕ್ಲಿಕ್"
 msgid "Drag"
 msgstr "ಎಳೆಯಿರಿ"
 
-msgid "Move away"
-msgstr "ದೂರ ಸರಿಸಿ"
+msgid "To another corner"
+msgstr "ಇನ್ನೊಂದು ಮೂಲೆಗೆ ಸರಿಸಿ"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ಉದಾಹರಣೆಗೆ: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಅಂತಹ ಪ್ರೋಗ್ರಾಂ ಇಲ್ಲ."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml ಫೈಲ್ ನಿಮ್ಮದೇ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಮಾಡುವ ಬದಲಾವಣೆ ಅನ್ವಯವಾಗುವುದಿಲ್ಲ."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "ಬದಲಿಸಿ"
 msgid "Skip"
 msgstr "ಬಿಟ್ಟುಬಿಡಿ"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "ನಕಲಿಸಲಾಗುತ್ತಿದೆ …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "ಸರಿಸಲಾಗುತ್ತಿದೆ …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ಇದನ್ನು ಮಾಡಲು ನಿಮಗೆ ಹಕ್ಕಿಲ್
 msgid "The disk is full."
 msgstr "ಡಿಸ್ಕ್ ತುಂಬಿದೆ."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "ಅದು ಇನ್ನು ಅಲ್ಲಿಲ್ಲ."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "ಉತ್ತರಿಸಿ"
 msgid "Send"
 msgstr "ಕಳುಹಿಸಿ"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 % ಗಿಂತ ಜೋರು"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "ಮುಂಭಾಗ ಬಲ"
 msgid "Center"
 msgstr "ಮಧ್ಯ"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "ಬಾಸ್"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "ಈಗ ಪ್ಲೇ ಅಥವಾ ರೆಕಾರ್ಡ್ ಮಾಡು�
 msgid "Like all others"
 msgstr "ಉಳಿದೆಲ್ಲವುಗಳಂತೆ"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ಧ್ವನಿ ವ್ಯವಸ್ಥೆ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "ಸಾಧನ ಜೋಡಿಸಿದಾಗಿನ ಧ್ವನಿ"
 msgid "Sound when pulled out"
 msgstr "ಸಾಧನ ತೆಗೆದಾಗಿನ ಧ್ವನಿ"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "ಬ್ಯಾಟರಿ ಖಾಲಿಯಾದ ಧ್ವನಿ"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "ಪ್ರೋಗ್ರಾಂಗಳು ಮುಚ್ಚುತ್ತಿವ�
 msgid "These are still open. They may have something that is not saved."
 msgstr "ಇವು ಇನ್ನೂ ತೆರೆದಿವೆ. ಅವುಗಳಲ್ಲಿ ಉಳಿಸದ ಏನಾದರೂ ಇರಬಹುದು."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "ಏನೋ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದು, ಕಾಯಲು ಕೇಳುತ್ತಿದೆ."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ಫರ್ಮ್‌ವೇರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿ�
 
 msgid "Restart into {}"
 msgstr "{} ಗೆ ಮರುಪ್ರಾರಂಭಿಸಿ"
-
-msgid "Switch to another person"
-msgstr "ಇನ್ನೊಬ್ಬ ಬಳಕೆದಾರರಿಗೆ ಬದಲಿಸಿ"
 
 msgid "Copy a report about this computer"
 msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನ ವರದಿ ನಕಲಿಸಿ"
@@ -2200,7 +2197,7 @@ msgstr "ಸ್ಕ್ರೋಲ್ ಮಾಡುವ ವಿಧಾನ"
 msgid "Two fingers"
 msgstr "ಎರಡು ಬೆರಳುಗಳು"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "ಅಂಚು"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "ದಪ್ಪ ಗೆರೆಗೆ ಬೇಕಾದ ಒತ್ತಡ"
 
 msgid "Light"
 msgstr "ಹಗುರ"
+
+msgid "Firm"
+msgstr "ಗಟ್ಟಿ"
 
 msgid "Lower button of the pen"
 msgstr "ಪೆನ್‌ನ ಕೆಳಗಿನ ಬಟನ್"
@@ -2368,7 +2368,7 @@ msgstr "ಸೇರಿಸಿ"
 msgid "Remind me of appointments"
 msgstr "ಭೇಟಿಗಳನ್ನು ನೆನಪಿಸಿ"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "ಎಷ್ಟು ಮೊದಲು"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "ಕ್ಯಾಲೆಂಡರ್‌ಗಳ ಫೋಲ್ಡರ್"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "ಅಲ್ಲಿ ಇಟ್ಟ .ics ಅಂತ್ಯದ ಫೈಲ್‌ಗಳು ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ಕಾಣುತ್ತವೆ."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ಇದು ಬೇರೆ ಡಿಸ್ಕ್, ಆದ್ದರಿಂದ ಅದರಲ್ಲಿರುವ ಯಾವುದನ್ನೂ ಅಳಿಸಿಲ್ಲ."
+
+msgid "When not in use"
+msgstr "ಬಳಕೆಯಲ್ಲಿ ಇಲ್ಲದಾಗ"
+
+msgid "Under a window"
+msgstr "ಕಿಟಕಿಯ ಕೆಳಗಿರುವಾಗ"
+
+msgid "Main screen"
+msgstr "ಮುಖ್ಯ ಪರದೆ"
+
+msgid "At the end"
+msgstr "ಕೊನೆಯಲ್ಲಿ"
+
+msgid "Size of the bar"
+msgstr "ಪಟ್ಟಿಯ ಗಾತ್ರ"
+
+msgid "Arrange the bar"
+msgstr "ಪಟ್ಟಿಯನ್ನು ಜೋಡಿಸಿ"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ಒಂದು ಭಾಗ ಆರಿಸಿ, ನಂತರ ಬಾಣಗಳಿಂದ ಸರಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ."
+
+msgid "Screens with the bar"
+msgstr "ಪಟ್ಟಿ ಇರುವ ಪರದೆಗಳು"
+
+msgid "More bars"
+msgstr "ಇನ್ನಷ್ಟು ಪಟ್ಟಿಗಳು"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ಯಾವುದಾದರೂ ಅಂಚಿನ ಪಟ್ಟಿ ಬದಲಿಸಲು ಅಥವಾ ಅಲ್ಲಿ ಪಟ್ಟಿ ಸೇರಿಸಲು ಆ ಅಂಚನ್ನು ಆರಿಸಿ."
+
+msgid "Show the bars of"
+msgstr "ಯಾವ ಪರದೆಯ ಪಟ್ಟಿಗಳನ್ನು ತೋರಿಸಬೇಕು"
+
+msgid "This screen has its own bars"
+msgstr "ಈ ಪರದೆಗೆ ತನ್ನದೇ ಪಟ್ಟಿಗಳಿವೆ"
+
+msgid "Remove this bar"
+msgstr "ಈ ಪಟ್ಟಿಯನ್ನು ತೆಗೆದುಹಾಕಿ"
+
+msgid "As on the first day"
+msgstr "ಮೊದಲ ದಿನದಂತೆ"
+
+msgid "Settings of the bar"
+msgstr "ಪಟ್ಟಿಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "What goes on now"
+msgstr "ಈಗ ನಡೆಯುತ್ತಿರುವುದು"
+
+msgid "Network, sound and battery"
+msgstr "ನೆಟ್‌ವರ್ಕ್, ಧ್ವನಿ ಮತ್ತು ಬ್ಯಾಟರಿ"
+
+msgid "Line"
+msgstr "ಗೆರೆ"
+
+msgid "Free space"
+msgstr "ಖಾಲಿ ಜಾಗ"
+
+msgid "Next month"
+msgstr "ಮುಂದಿನ ತಿಂಗಳು"
+
+msgid "Previous month"
+msgstr "ಹಿಂದಿನ ತಿಂಗಳು"
+
+msgid "Play"
+msgstr "ಪ್ಲೇ"
+
+msgid "Forget this group"
+msgstr "ಈ ಗುಂಪನ್ನು ಮರೆತುಬಿಡಿ"
+
+msgid "Results"
+msgstr "ಫಲಿತಾಂಶಗಳು"
+
+msgid "Your own color"
+msgstr "ನಿಮ್ಮದೇ ಬಣ್ಣ"
+
+msgid "Go to the bar"
+msgstr "ಪಟ್ಟಿಗೆ ಹೋಗಿ"
+
+msgid "Screen reader"
+msgstr "ಪರದೆ ಓದುಗ"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "ಪರದೆ ಓದುಗ Orca ಪರದೆಯ ಮೇಲಿರುವುದನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "ಪರದೆ ಓದುಗ ಇನ್ನೂ ಸ್ಥಾಪನೆಯಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು “orca” ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪಿಸಿ."
+
+msgid "Minimized"
+msgstr "ಚಿಕ್ಕದಾಗಿಸಲಾಗಿದೆ"
+
+msgid "Extensions"
+msgstr "ವಿಸ್ತರಣೆಗಳು"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ಪ್ರತಿಯೊಂದೂ ಮುಚ್ಚಿದ ಕೋಣೆಯಲ್ಲಿ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ನೀವು ಅನುಮತಿಸಿದ್ದನ್ನು ಮಾತ್ರ ಪಡೆಯುತ್ತದೆ. ಅದು ವಿಫಲವಾದರೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ಮುಂದುವರಿಯುತ್ತದೆ."
+
+msgid "It was turned off"
+msgstr "ಅದನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ"
+
+msgid "It ended with an error"
+msgstr "ಅದು ದೋಷದೊಂದಿಗೆ ಕೊನೆಗೊಂಡಿತು"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "ಅದಕ್ಕೆ ಮುಚ್ಚಿದ ಕೋಣೆ ಬೇಕು, ಅದು ಇಲ್ಲಿ ಸಾಧ್ಯವಿಲ್ಲ"
+
+msgid "It sent too much at once"
+msgstr "ಅದು ಒಮ್ಮೆಗೇ ತುಂಬಾ ಹೆಚ್ಚು ಕಳುಹಿಸಿತು"
+
+msgid "What it said could not be understood"
+msgstr "ಅದು ಕಳುಹಿಸಿದ್ದು ಅರ್ಥವಾಗಲಿಲ್ಲ"
+
+msgid "It no longer answered"
+msgstr "ಅದು ಪ್ರತಿಕ್ರಿಯಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿತು"
+
+msgid "It used too much of the computer"
+msgstr "ಅದು ಕಂಪ್ಯೂಟರ್‌ನ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಹೆಚ್ಚು ಬಳಸಿತು"
+
+msgid "Install from a file"
+msgstr "ಫೈಲ್‌ನಿಂದ ಸ್ಥಾಪಿಸಿ"
+
+msgid "Install from a folder"
+msgstr "ಫೋಲ್ಡರ್‌ನಿಂದ ಸ್ಥಾಪಿಸಿ"
+
+msgid "It asks for"
+msgstr "ಅದು ಕೇಳುವುದು"
+
+msgid "It asks for nothing but to be shown"
+msgstr "ಅದು ಕಾಣಿಸಿಕೊಳ್ಳುವುದನ್ನು ಬಿಟ್ಟು ಬೇರೇನನ್ನೂ ಕೇಳುವುದಿಲ್ಲ"
+
+msgid "Use the internet and the home network"
+msgstr "ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಮನೆಯ ನೆಟ್‌ವರ್ಕ್ ಬಳಸುವುದು"
+
+msgid "Read the folder"
+msgstr "ಫೋಲ್ಡರ್ ಓದುವುದು"
+
+msgid "Put texts into the clipboard"
+msgstr "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ಪಠ್ಯ ಹಾಕುವುದು"
+
+msgid "Start apps and open web pages"
+msgstr "ಆ್ಯಪ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸುವುದು ಮತ್ತು ವೆಬ್ ಪುಟ ತೆರೆಯುವುದು"
+
+msgid "Show messages"
+msgstr "ಅಧಿಸೂಚನೆಗಳನ್ನು ತೋರಿಸುವುದು"
+
+msgid "See what you type into the search"
+msgstr "ನೀವು ಹುಡುಕಾಟದಲ್ಲಿ ಟೈಪ್ ಮಾಡುವುದನ್ನು ನೋಡುವುದು"
+
+msgid "Read files that you choose for it"
+msgstr "ನೀವು ಅದಕ್ಕಾಗಿ ಆರಿಸುವ ಫೈಲ್‌ಗಳನ್ನು ಓದುವುದು"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ಆಗಾಗ ಎಚ್ಚರಗೊಳ್ಳುವುದು, ಇದು ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ"
+
+msgid "Things on the desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿನ ವಸ್ತುಗಳು"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "ಅವುಗಳನ್ನು ಬೇಕಾದಲ್ಲಿಗೆ ಎಳೆಯಿರಿ. ಮೂಲೆಯ ಚುಕ್ಕೆಗಳು ಪ್ರತಿಯೊಂದು ಏನು ಮಾಡಬಲ್ಲದು ಎಂದು ತೋರಿಸುತ್ತವೆ."
+
+msgid "Clock"
+msgstr "ಗಡಿಯಾರ"
+
+msgid "Photo frame"
+msgstr "ಫೋಟೋ ಚೌಕಟ್ಟು"
+
+msgid "Note"
+msgstr "ಟಿಪ್ಪಣಿ"
+
+msgid "Calendar"
+msgstr "ಕ್ಯಾಲೆಂಡರ್"
+
+msgid "App on the desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಆ್ಯಪ್"
+
+msgid "Lock in place"
+msgstr "ಸ್ಥಳದಲ್ಲಿ ಲಾಕ್ ಮಾಡಿ"
+
+msgid "With hands"
+msgstr "ಮುಳ್ಳುಗಳೊಂದಿಗೆ"
+
+msgid "Choose a folder"
+msgstr "ಫೋಲ್ಡರ್ ಆರಿಸಿ"
+
+msgid "Write something"
+msgstr "ಏನಾದರೂ ಬರೆಯಿರಿ"
+
+msgid "Weather"
+msgstr "ಹವಾಮಾನ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ಊರಿನ ಹವಾಮಾನ, Open-Meteo.com ನಿಂದ. ಆ ಸೇವೆಗೆ ಊರು ಮತ್ತು ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ವಿಳಾಸ ತಿಳಿಯುತ್ತದೆ. ವೈಯಕ್ತಿಕ ಬಳಕೆಗೆ ಉಚಿತ."
+
+msgid "Town"
+msgstr "ಊರು"
+
+msgid "Degrees Fahrenheit"
+msgstr "ಫ್ಯಾರನ್‌ಹೀಟ್ ಡಿಗ್ರಿ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ಈ ವಿಸ್ತರಣೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಊರು ಆರಿಸಿ"
+
+msgid "Clear sky"
+msgstr "ನಿರ್ಮಲ"
+
+msgid "Partly cloudy"
+msgstr "ಭಾಗಶಃ ಮೋಡ"
+
+msgid "Cloudy"
+msgstr "ಮೋಡ ಕವಿದಿದೆ"
+
+msgid "Fog"
+msgstr "ಮಂಜು"
+
+msgid "Rain"
+msgstr "ಮಳೆ"
+
+msgid "Snow"
+msgstr "ಹಿಮ"
+
+msgid "Thunderstorm"
+msgstr "ಗುಡುಗುಸಹಿತ ಮಳೆ"
+
+msgid "Wind"
+msgstr "ಗಾಳಿ"
+
+msgid "Humidity"
+msgstr "ಆರ್ದ್ರತೆ"
+
+msgid "Breaks"
+msgstr "ವಿರಾಮಗಳು"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "ಎದ್ದು ನಿಲ್ಲಲು ಮತ್ತು ಪರದೆಯಿಂದ ಕಣ್ಣು ತೆಗೆಯಲು ನೆನಪಿಸುತ್ತದೆ"
+
+msgid "Time between breaks"
+msgstr "ವಿರಾಮಗಳ ನಡುವಿನ ಸಮಯ"
+
+msgid "Time for a break"
+msgstr "ವಿರಾಮದ ಸಮಯ"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ಎದ್ದು ನಿಂತು, ಮೈ ಚಾಚಿ, ದೂರ ನೋಡಿ."
+
+msgid "I had a break"
+msgstr "ನಾನು ವಿರಾಮ ತೆಗೆದುಕೊಂಡೆ"
+
+msgid "World time"
+msgstr "ವಿಶ್ವ ಸಮಯ"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "ಇತರ ಊರುಗಳ ಸಮಯ. ಹುಡುಕಾಟಕ್ಕೂ ಇದು ತಿಳಿದಿದೆ: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ಊರುಗಳು, ನಡುವೆ ಅಲ್ಪವಿರಾಮ ಇರಲಿ"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "ಹೊಸ ಆವೃತ್ತಿ ಹೆಚ್ಚಿನದನ್ನು ಕೇಳುತ್ತದೆ. ನೀವು ಅನುಮತಿಸುವವರೆಗೆ ಅದು ಆಫ್ ಆಗಿರುತ್ತದೆ."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್ ಮುಚ್ಚಿದ ಕೋಣೆಗಳನ್ನು ರಚಿಸಲಾರದು, ಆದ್ದರಿಂದ Plumora ವಿಸ್ತರಣೆಗಳು ಮಾತ್ರ ಚಲಿಸುತ್ತವೆ. bubblewrap ಪ್ರೋಗ್ರಾಂ ಇಲ್ಲ ಅಥವಾ ಕೆಲಸ ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ."
+
+msgid "It was not installed"
+msgstr "ಅದನ್ನು ಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Allow and turn on"
+msgstr "ಅನುಮತಿಸಿ ಆನ್ ಮಾಡಿ"
+
+msgid "Turn off"
+msgstr "ಆಫ್ ಮಾಡಿ"
+
+msgid "This link leads out of your visible folders"
+msgstr "ಈ ಕೊಂಡಿ ನಿಮ್ಮ ಕಾಣುವ ಫೋಲ್ಡರ್‌ಗಳ ಹೊರಗೆ ಒಯ್ಯುತ್ತದೆ"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ಮೊದಲು ಈ ಫೈಲ್‌ನ ಹೆಸರು ಬದಲಿಸಿ. ಅದರ ಹೆಸರು ಹಾಳಾಗಿದೆ"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ಈ ಹೆಸರಿನ ಇನ್ನೊಂದು ವಿಸ್ತರಣೆ ಈಗಾಗಲೇ ಇಲ್ಲಿದೆ. ಅದರ ತಯಾರಕರು:"
+
+msgid "Replace it"
+msgstr "ಅದನ್ನು ಬದಲಿಸಿ"
+
+msgid "Lock screen"
+msgstr "ಲಾಕ್ ಪರದೆ"
+
+msgid "Screensaver"
+msgstr "ಸ್ಕ್ರೀನ್‌ಸೇವರ್"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "ಸ್ವಲ್ಪ ಸಮಯ ಯಾರೂ ಕಂಪ್ಯೂಟರ್ ಬಳಸದಿದ್ದಾಗ ಇದು ಬರುತ್ತದೆ. ಕೀಲಿ ಅಥವಾ ಪಾಯಿಂಟರ್ ಇದನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ."
+
+msgid "Folder with the pictures"
+msgstr "ಚಿತ್ರಗಳ ಫೋಲ್ಡರ್"
+
+msgid "Unlocks without a password within"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ತೆರೆಯುವ ಅವಧಿ"
+
+msgid "Digits"
+msgstr "ಅಂಕಿಗಳು"
+
+msgid "Hands"
+msgstr "ಮುಳ್ಳುಗಳು"
+
+msgid "Size of the clock"
+msgstr "ಗಡಿಯಾರದ ಗಾತ್ರ"
+
+msgid "Clock with seconds"
+msgstr "ಸೆಕೆಂಡುಗಳಿರುವ ಗಡಿಯಾರ"
+
+msgid "Date below the clock"
+msgstr "ಗಡಿಯಾರದ ಕೆಳಗೆ ದಿನಾಂಕ"
+
+msgid "Note for others"
+msgstr "ಇತರರಿಗೆ ಟಿಪ್ಪಣಿ"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "ಪರದೆ ಲಾಕ್ ಆಗಿರುವಾಗ ಎಲ್ಲರೂ ಇದನ್ನು ಓದಬಹುದು, ಉದಾಹರಣೆಗೆ “ಮೂರಕ್ಕೆ ಹಿಂತಿರುಗುವೆ”."
+
+msgid "Blurred wallpaper"
+msgstr "ಮಸುಕಾದ ವಾಲ್‌ಪೇಪರ್"
+
+msgid "What plays, with its buttons"
+msgstr "ಪ್ಲೇ ಆಗುತ್ತಿರುವುದು, ಅದರ ಬಟನ್‌ಗಳೊಂದಿಗೆ"
+
+msgid "How many messages have come"
+msgstr "ಎಷ್ಟು ಅಧಿಸೂಚನೆಗಳು ಬಂದಿವೆ"
+
+msgid "Buttons to sleep and shut down"
+msgstr "ನಿದ್ರೆ ಮತ್ತು ಸ್ಥಗಿತ ಬಟನ್‌ಗಳು"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "ಹಳೆಯ ಲಾಕ್ ಪರದೆ ಬಳಸಿ (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "ಪರದೆ ಲಾಕ್ ಆಗಿಲ್ಲ"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "ಯಾವ ಲಾಕ್ ಪರದೆಯೂ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ. ಕಂಪ್ಯೂಟರ್ ಬಿಡುವ ಮೊದಲು ಲಾಗ್ ಔಟ್ ಮಾಡಿ."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ಈ ಖಾತೆಯ ಅವಧಿ ಮುಗಿದಿದೆ. ಕಂಪ್ಯೂಟರ್ ನೋಡಿಕೊಳ್ಳುವವರನ್ನು ಕೇಳಿ."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "ಈಗ ಪಾಸ್‌ವರ್ಡ್ ಪರಿಶೀಲಿಸಲಾಗದು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Switch person"
+msgstr "ಬಳಕೆದಾರ ಬದಲಿಸಿ"
+
+msgid "Press again"
+msgstr "ಮತ್ತೆ ಒತ್ತಿ"
+
+msgid "Mute"
+msgstr "ಧ್ವನಿ ನಿಲ್ಲಿಸಿ"
+
+msgid "Shuffle"
+msgstr "ಯಾದೃಚ್ಛಿಕ ಕ್ರಮ"
+
+msgid "Repeat"
+msgstr "ಪುನರಾವರ್ತಿಸಿ"
 
 msgid "It did not work: {}"
 msgstr "ಕೆಲಸ ಮಾಡಲಿಲ್ಲ: {}"
@@ -2493,3 +2856,6 @@ msgstr "ಕ್ಯಾಮೆರಾ ನೋಡಿ…"
 
 msgid "Once more"
 msgstr "ಇನ್ನೊಮ್ಮೆ"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "ಪರದೆ ಓದುಗ “Orca” ಪರದೆಯ ಮೇಲಿರುವುದನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ. ಅದು ಇನ್ನೂ ಸ್ಥಾಪನೆಯಾಗಿಲ್ಲ. ಸ್ಥಾಪಿಸಬೇಕೆ?"

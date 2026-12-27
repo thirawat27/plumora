@@ -202,8 +202,8 @@ msgstr "系統音效"
 msgid "Text size"
 msgstr "文字大小"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "適用於程式中的文字。若要放大所有內容，請使用「顯示器」。"
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "用於桌面和程式中的文字。若要放大所有內容，請使用「顯示器」。"
 
 msgid "Pointer size"
 msgstr "指標大小"
@@ -376,8 +376,8 @@ msgstr "尋找設定"
 msgid "Wallpaper"
 msgstr "桌布"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "選擇圖片"
@@ -628,8 +628,8 @@ msgstr "靠起始處"
 msgid "In the middle"
 msgstr "置中"
 
-msgid "Hide it while it is not used"
-msgstr "不使用時隱藏"
+msgid "Hide the bar"
+msgstr "隱藏工作列"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "將指標移到螢幕邊緣，它就會再出現。"
@@ -1072,8 +1072,8 @@ msgstr "隨機順序"
 msgid "Another picture in the evening"
 msgstr "傍晚換另一張圖片"
 
-msgid "On this screen"
-msgstr "在這個螢幕上"
+msgid "For the screen"
+msgstr "適用螢幕"
 
 msgid "All"
 msgstr "全部"
@@ -1276,7 +1276,7 @@ msgstr "填滿螢幕"
 msgid "Roll up"
 msgstr "捲起"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "最小化"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "改由工作列顯示哪個視窗需要您。"
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab 顯示方式"
 
-msgid "List"
+msgid "As a list"
 msgstr "清單"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "指標在角落停留"
 msgid "Gestures on the touchpad"
 msgstr "觸控板手勢"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "手指數"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "整個螢幕"
 msgid "Ctrl shows where the pointer is"
 msgstr "按 Ctrl 顯示指標位置"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "放大與縮小"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "按右鍵"
 msgid "Drag"
 msgstr "拖曳"
 
-msgid "Move away"
-msgstr "移開"
+msgid "To another corner"
+msgstr "移到另一個角落"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "例如：firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "這台電腦上沒有這個程式。"
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "檔案 ~/.config/labwc/rc.xml 是您自己維護的，因此這裡的變更不會生效。"
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "取代"
 msgid "Skip"
 msgstr "略過"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "正在複製 …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "正在移動 …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "您沒有權限執行此操作。"
 msgid "The disk is full."
 msgstr "磁碟已滿。"
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "它已不在那裡。"
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "回覆"
 msgid "Send"
 msgstr "傳送"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "音量可超過 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "右前"
 msgid "Center"
 msgstr "中置"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "重低音"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "目前正在播放或錄音的應用程式。按一下即可為它選擇
 msgid "Like all others"
 msgstr "與其他相同"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "音訊系統沒有回應"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "插入裝置音效"
 msgid "Sound when pulled out"
 msgstr "拔除裝置音效"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "電池耗盡音效"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "正在關閉程式…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "這些仍開著，可能有尚未儲存的內容。"
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "有工作仍在進行，要求稍候。"
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "重新啟動並進入韌體設定"
 
 msgid "Restart into {}"
 msgstr "重新啟動進入 {}"
-
-msgid "Switch to another person"
-msgstr "切換到其他使用者"
 
 msgid "Copy a report about this computer"
 msgstr "複製這台電腦的報告"
@@ -2200,7 +2197,7 @@ msgstr "捲動方式"
 msgid "Two fingers"
 msgstr "雙指"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "邊緣"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "畫粗線所需的筆壓"
 
 msgid "Light"
 msgstr "輕"
+
+msgid "Firm"
+msgstr "重"
 
 msgid "Lower button of the pen"
 msgstr "觸控筆下方按鈕"
@@ -2368,7 +2368,7 @@ msgstr "新增"
 msgid "Remind me of appointments"
 msgstr "提醒我行程"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "提前多久"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "行事曆資料夾"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "放在其中的 .ics 檔案會顯示在行事曆中。"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "這是另一個磁碟，因此其中的內容沒有被刪除。"
+
+msgid "When not in use"
+msgstr "未使用時"
+
+msgid "Under a window"
+msgstr "被視窗遮住時"
+
+msgid "Main screen"
+msgstr "主螢幕"
+
+msgid "At the end"
+msgstr "末端"
+
+msgid "Size of the bar"
+msgstr "工作列大小"
+
+msgid "Arrange the bar"
+msgstr "排列工作列"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "選擇一個部分，然後用箭頭移動或移除。"
+
+msgid "Screens with the bar"
+msgstr "顯示工作列的螢幕"
+
+msgid "More bars"
+msgstr "更多工作列"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "選擇一個邊緣，即可變更該處的工作列或新增一個。"
+
+msgid "Show the bars of"
+msgstr "顯示哪個螢幕的工作列"
+
+msgid "This screen has its own bars"
+msgstr "此螢幕使用自己的工作列"
+
+msgid "Remove this bar"
+msgstr "移除此工作列"
+
+msgid "As on the first day"
+msgstr "恢復成最初的樣子"
+
+msgid "Settings of the bar"
+msgstr "工作列設定"
+
+msgid "What goes on now"
+msgstr "目前進行中的事項"
+
+msgid "Network, sound and battery"
+msgstr "網路、聲音和電池"
+
+msgid "Line"
+msgstr "分隔線"
+
+msgid "Free space"
+msgstr "空白"
+
+msgid "Next month"
+msgstr "下個月"
+
+msgid "Previous month"
+msgstr "上個月"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Forget this group"
+msgstr "忘記此群組"
+
+msgid "Results"
+msgstr "結果"
+
+msgid "Your own color"
+msgstr "自選顏色"
+
+msgid "Go to the bar"
+msgstr "前往工作列"
+
+msgid "Screen reader"
+msgstr "螢幕閱讀器"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "螢幕閱讀器 Orca 會朗讀螢幕上的內容。"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "尚未安裝螢幕閱讀器。請安裝「orca」套件。"
+
+msgid "Minimized"
+msgstr "已最小化"
+
+msgid "Extensions"
+msgstr "擴充功能"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "每個擴充功能都在封閉環境中執行，只能取得您允許的內容。即使它出錯，桌面仍會繼續運作。"
+
+msgid "It was turned off"
+msgstr "已被關閉"
+
+msgid "It ended with an error"
+msgstr "因錯誤而結束"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "它需要封閉環境，但此處無法提供"
+
+msgid "It sent too much at once"
+msgstr "它一次傳送了太多內容"
+
+msgid "What it said could not be understood"
+msgstr "無法理解它傳送的內容"
+
+msgid "It no longer answered"
+msgstr "它不再回應"
+
+msgid "It used too much of the computer"
+msgstr "它使用了太多電腦資源"
+
+msgid "Install from a file"
+msgstr "從檔案安裝"
+
+msgid "Install from a folder"
+msgstr "從資料夾安裝"
+
+msgid "It asks for"
+msgstr "它要求"
+
+msgid "It asks for nothing but to be shown"
+msgstr "除了顯示以外不要求任何權限"
+
+msgid "Use the internet and the home network"
+msgstr "使用網際網路和家用網路"
+
+msgid "Read the folder"
+msgstr "讀取資料夾"
+
+msgid "Put texts into the clipboard"
+msgstr "將文字放入剪貼簿"
+
+msgid "Start apps and open web pages"
+msgstr "啟動應用程式和開啟網頁"
+
+msgid "Show messages"
+msgstr "顯示訊息"
+
+msgid "See what you type into the search"
+msgstr "查看您在搜尋中輸入的內容"
+
+msgid "Read files that you choose for it"
+msgstr "讀取您為它選擇的檔案"
+
+msgid "Wake up often, which uses the battery"
+msgstr "經常喚醒，會耗用電池"
+
+msgid "Things on the desktop"
+msgstr "桌面上的小工具"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "拖到您想要的位置。角落的圓點會顯示每個小工具能做什麼。"
+
+msgid "Clock"
+msgstr "時鐘"
+
+msgid "Photo frame"
+msgstr "相框"
+
+msgid "Note"
+msgstr "便條"
+
+msgid "Calendar"
+msgstr "行事曆"
+
+msgid "App on the desktop"
+msgstr "桌面上的應用程式"
+
+msgid "Lock in place"
+msgstr "固定位置"
+
+msgid "With hands"
+msgstr "指針式"
+
+msgid "Choose a folder"
+msgstr "選擇資料夾"
+
+msgid "Write something"
+msgstr "寫點什麼"
+
+msgid "Weather"
+msgstr "天氣"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "城鎮天氣，來自 Open-Meteo.com。該服務會看到城鎮和您的網路位址。私人使用免費。"
+
+msgid "Town"
+msgstr "城鎮"
+
+msgid "Degrees Fahrenheit"
+msgstr "華氏溫度"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "請在此擴充功能的設定中選擇城鎮"
+
+msgid "Clear sky"
+msgstr "晴朗"
+
+msgid "Partly cloudy"
+msgstr "局部多雲"
+
+msgid "Cloudy"
+msgstr "多雲"
+
+msgid "Fog"
+msgstr "霧"
+
+msgid "Rain"
+msgstr "雨"
+
+msgid "Snow"
+msgstr "雪"
+
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+msgid "Wind"
+msgstr "風"
+
+msgid "Humidity"
+msgstr "濕度"
+
+msgid "Breaks"
+msgstr "休息提醒"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "提醒您起身，讓眼睛離開螢幕"
+
+msgid "Time between breaks"
+msgstr "休息間隔"
+
+msgid "Time for a break"
+msgstr "該休息了"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "起來伸展一下，看看遠處。"
+
+msgid "I had a break"
+msgstr "我休息過了"
+
+msgid "World time"
+msgstr "世界時間"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "其他城鎮的時間。搜尋也查得到：time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "城鎮，以逗號分隔"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "新版本要求更多權限。在您允許之前會保持關閉。"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "這台電腦無法建立封閉環境，因此只有 Plumora 的擴充功能會執行。缺少 bubblewrap 程式，或它無法運作。"
+
+msgid "It was not installed"
+msgstr "未安裝成功"
+
+msgid "Allow and turn on"
+msgstr "允許並開啟"
+
+msgid "Turn off"
+msgstr "關閉"
+
+msgid "This link leads out of your visible folders"
+msgstr "這個連結指向您看得到的資料夾之外"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "請先重新命名這個檔案，它的名稱已損壞"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "已有另一個同名的擴充功能，作者是"
+
+msgid "Replace it"
+msgstr "取代它"
+
+msgid "Lock screen"
+msgstr "鎖定畫面"
+
+msgid "Screensaver"
+msgstr "螢幕保護程式"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "一段時間沒有人使用電腦時出現。按任意鍵或移動指標即可結束。"
+
+msgid "Folder with the pictures"
+msgstr "圖片資料夾"
+
+msgid "Unlocks without a password within"
+msgstr "免密碼即可開啟的時間"
+
+msgid "Digits"
+msgstr "數字"
+
+msgid "Hands"
+msgstr "指針"
+
+msgid "Size of the clock"
+msgstr "時鐘大小"
+
+msgid "Clock with seconds"
+msgstr "時鐘顯示秒數"
+
+msgid "Date below the clock"
+msgstr "時鐘下方顯示日期"
+
+msgid "Note for others"
+msgstr "給別人的留言"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "螢幕鎖定時所有人都能看到，例如「三點回來」。"
+
+msgid "Blurred wallpaper"
+msgstr "模糊桌布"
+
+msgid "What plays, with its buttons"
+msgstr "播放中的內容和按鈕"
+
+msgid "How many messages have come"
+msgstr "收到的訊息數量"
+
+msgid "Buttons to sleep and shut down"
+msgstr "睡眠和關機按鈕"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "使用舊版鎖定畫面 (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "螢幕未鎖定"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "無法啟動任何鎖定畫面。離開電腦前請先登出。"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "這個帳號已過期。請詢問管理這台電腦的人。"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "目前無法檢查密碼，請再試一次。"
+
+msgid "Switch person"
+msgstr "切換使用者"
+
+msgid "Press again"
+msgstr "再按一次"
+
+msgid "Mute"
+msgstr "靜音"
+
+msgid "Shuffle"
+msgstr "隨機播放"
+
+msgid "Repeat"
+msgstr "重複播放"
 
 msgid "It did not work: {}"
 msgstr "未成功：{}"
@@ -2493,3 +2856,6 @@ msgstr "請看鏡頭…"
 
 msgid "Once more"
 msgstr "再拍一次"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "螢幕閱讀器「Orca」會朗讀螢幕上的內容。目前尚未安裝。要安裝嗎？"

@@ -202,8 +202,8 @@ msgstr "Системски звуци"
 msgid "Text size"
 msgstr "Величина текста"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "За текст у програмима. Да све буде веће, отворите „Екран“."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "За радну површину и за текст у програмима. Да бисте увећали све, користите Екран."
 
 msgid "Pointer size"
 msgstr "Величина показивача"
@@ -376,8 +376,8 @@ msgstr "Нађи подешавање"
 msgid "Wallpaper"
 msgstr "Позадина"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Изабери слику"
@@ -628,8 +628,8 @@ msgstr "На почетку"
 msgid "In the middle"
 msgstr "У средини"
 
-msgid "Hide it while it is not used"
-msgstr "Скривај док се не користи"
+msgid "Hide the bar"
+msgstr "Сакривање траке"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Померите показивач до ивице екрана и она се враћа."
@@ -1072,8 +1072,8 @@ msgstr "Насумичним редом"
 msgid "Another picture in the evening"
 msgstr "Друга слика увече"
 
-msgid "On this screen"
-msgstr "На овом екрану"
+msgid "For the screen"
+msgstr "За екран"
 
 msgid "All"
 msgstr "Сви"
@@ -1276,7 +1276,7 @@ msgstr "Попуни екран"
 msgid "Roll up"
 msgstr "Умотај"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Спусти"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Уместо тога трака показује који прозор 
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab приказује"
 
-msgid "List"
+msgid "As a list"
 msgstr "Листу"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Показивач чека у углу"
 msgid "Gestures on the touchpad"
 msgstr "Покрети на тачпеду"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Прсти"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Цео екран"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl показује где је показивач"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Јаче и слабије"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Десни клик"
 msgid "Drag"
 msgstr "Превлачење"
 
-msgid "Move away"
-msgstr "Склони"
+msgid "To another corner"
+msgstr "У други угао"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "На пример: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Тог програма нема на овом рачунару."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Датотека ~/.config/labwc/rc.xml је ваша сопствена, па оно што се овде мења не важи."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Замени"
 msgid "Skip"
 msgstr "Прескочи"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Копира се …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Премешта се …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Немате право на ово."
 msgid "The disk is full."
 msgstr "Диск је пун."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Тога више нема."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Одговори"
 msgid "Send"
 msgstr "Пошаљи"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Гласније од 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Предњи десни"
 msgid "Center"
 msgstr "Средњи"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Бас"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Апликације које сада пуштају или снима�
 msgid "Like all others"
 msgstr "Као све остале"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Звук не одговара"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Звук при прикључивању уређаја"
 msgid "Sound when pulled out"
 msgstr "Звук при искључивању уређаја"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Звук празне батерије"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Програми се затварају…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Ови су још отворени. Можда у њима има нечег несачуваног."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Нешто још ради и тражи да се сачека."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Поново покрени у подешавања фирмвера"
 
 msgid "Restart into {}"
 msgstr "Поново покрени у {}"
-
-msgid "Switch to another person"
-msgstr "Пређи на другог корисника"
 
 msgid "Copy a report about this computer"
 msgstr "Копирај извештај о овом рачунару"
@@ -2200,7 +2197,7 @@ msgstr "Клизање помоћу"
 msgid "Two fingers"
 msgstr "Два прста"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Ивице"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Притисак за дебелу линију"
 
 msgid "Light"
 msgstr "Слаб"
+
+msgid "Firm"
+msgstr "Јак"
 
 msgid "Lower button of the pen"
 msgstr "Доњи тастер оловке"
@@ -2368,7 +2368,7 @@ msgstr "Додај"
 msgid "Remind me of appointments"
 msgstr "Подсећај ме на обавезе"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Колико раније"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Фасцикла са календарима"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Датотеке са наставком .ics које се тамо ставе приказују се у календару."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Ово је други диск, па ништа на њему није избрисано."
+
+msgid "When not in use"
+msgstr "Када се не користи"
+
+msgid "Under a window"
+msgstr "Испод прозора"
+
+msgid "Main screen"
+msgstr "Главни екран"
+
+msgid "At the end"
+msgstr "На крају"
+
+msgid "Size of the bar"
+msgstr "Величина траке"
+
+msgid "Arrange the bar"
+msgstr "Распореди траку"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Изаберите део, па га померите стрелицама или уклоните."
+
+msgid "Screens with the bar"
+msgstr "Екрани са траком"
+
+msgid "More bars"
+msgstr "Још трака"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Изаберите ивицу да бисте променили њену траку или тамо додали нову."
+
+msgid "Show the bars of"
+msgstr "Прикажи траке екрана"
+
+msgid "This screen has its own bars"
+msgstr "Овај екран има своје траке"
+
+msgid "Remove this bar"
+msgstr "Уклони ову траку"
+
+msgid "As on the first day"
+msgstr "Као првог дана"
+
+msgid "Settings of the bar"
+msgstr "Подешавања траке"
+
+msgid "What goes on now"
+msgstr "Шта се сада дешава"
+
+msgid "Network, sound and battery"
+msgstr "Мрежа, звук и батерија"
+
+msgid "Line"
+msgstr "Раздвајач"
+
+msgid "Free space"
+msgstr "Празан простор"
+
+msgid "Next month"
+msgstr "Следећи месец"
+
+msgid "Previous month"
+msgstr "Претходни месец"
+
+msgid "Play"
+msgstr "Пусти"
+
+msgid "Forget this group"
+msgstr "Заборави ову групу"
+
+msgid "Results"
+msgstr "Резултати"
+
+msgid "Your own color"
+msgstr "Сопствена боја"
+
+msgid "Go to the bar"
+msgstr "Иди на траку"
+
+msgid "Screen reader"
+msgstr "Читач екрана"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Читач екрана Orca наглас чита оно што је на екрану."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Читач екрана још није инсталиран. Инсталирајте пакет „orca“."
+
+msgid "Minimized"
+msgstr "Спуштен"
+
+msgid "Extensions"
+msgstr "Проширења"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Свако ради у затвореном простору и добија само оно што дозволите. Ако откаже, радна површ ради даље."
+
+msgid "It was turned off"
+msgstr "Искључено је"
+
+msgid "It ended with an error"
+msgstr "Завршило се грешком"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Треба му затворен простор, што овде није могуће"
+
+msgid "It sent too much at once"
+msgstr "Послало је превише одједном"
+
+msgid "What it said could not be understood"
+msgstr "Оно што је послало није могло да се разуме"
+
+msgid "It no longer answered"
+msgstr "Више није одговарало"
+
+msgid "It used too much of the computer"
+msgstr "Трошило је превише ресурса рачунара"
+
+msgid "Install from a file"
+msgstr "Инсталирај из датотеке"
+
+msgid "Install from a folder"
+msgstr "Инсталирај из фасцикле"
+
+msgid "It asks for"
+msgstr "Тражи"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Тражи само да буде приказано"
+
+msgid "Use the internet and the home network"
+msgstr "Коришћење интернета и кућне мреже"
+
+msgid "Read the folder"
+msgstr "Читање фасцикле"
+
+msgid "Put texts into the clipboard"
+msgstr "Стављање текста у клипборд"
+
+msgid "Start apps and open web pages"
+msgstr "Покретање апликација и отварање веб страница"
+
+msgid "Show messages"
+msgstr "Приказивање обавештења"
+
+msgid "See what you type into the search"
+msgstr "Увид у оно што куцате у претрагу"
+
+msgid "Read files that you choose for it"
+msgstr "Читање датотека које за њега изаберете"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Често буђење, што троши батерију"
+
+msgid "Things on the desktop"
+msgstr "Ствари на радној површи"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Превуците их где желите. Тачке у углу показују шта која уме."
+
+msgid "Clock"
+msgstr "Сат"
+
+msgid "Photo frame"
+msgstr "Рам за фотографије"
+
+msgid "Note"
+msgstr "Белешка"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgid "App on the desktop"
+msgstr "Апликација на радној површи"
+
+msgid "Lock in place"
+msgstr "Закључај на месту"
+
+msgid "With hands"
+msgstr "Са казаљкама"
+
+msgid "Choose a folder"
+msgstr "Изабери фасциклу"
+
+msgid "Write something"
+msgstr "Напишите нешто"
+
+msgid "Weather"
+msgstr "Време"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Временске прилике у граду, са Open-Meteo.com. Та услуга види град и вашу интернет адресу. Бесплатна је за приватну употребу."
+
+msgid "Town"
+msgstr "Град"
+
+msgid "Degrees Fahrenheit"
+msgstr "Степени Фаренхајта"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Изаберите град у подешавањима овог проширења"
+
+msgid "Clear sky"
+msgstr "Ведро"
+
+msgid "Partly cloudy"
+msgstr "Делимично облачно"
+
+msgid "Cloudy"
+msgstr "Облачно"
+
+msgid "Fog"
+msgstr "Магла"
+
+msgid "Rain"
+msgstr "Киша"
+
+msgid "Snow"
+msgstr "Снег"
+
+msgid "Thunderstorm"
+msgstr "Грмљавина"
+
+msgid "Wind"
+msgstr "Ветар"
+
+msgid "Humidity"
+msgstr "Влажност"
+
+msgid "Breaks"
+msgstr "Паузе"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Подсећа вас да устанете и склоните поглед са екрана"
+
+msgid "Time between breaks"
+msgstr "Време између пауза"
+
+msgid "Time for a break"
+msgstr "Време је за паузу"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Устаните, протегните се и погледајте у даљину."
+
+msgid "I had a break"
+msgstr "Пауза је направљена"
+
+msgid "World time"
+msgstr "Светско време"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Време у другим градовима. Зна га и претрага: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Градови, одвојени зарезима"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Нова верзија тражи више. Остаје искључена док то не дозволите."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Овај рачунар не може да направи затворене просторе, па раде само проширења из Plumora. Програм bubblewrap недостаје или не сме да ради."
+
+msgid "It was not installed"
+msgstr "Није инсталирано"
+
+msgid "Allow and turn on"
+msgstr "Дозволи и укључи"
+
+msgid "Turn off"
+msgstr "Искључи"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ова веза води ван ваших видљивих фасцикли"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Прво преименујте ову датотеку. Њено име је оштећено"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Друго проширење са овим именом већ постоји. Потиче од"
+
+msgid "Replace it"
+msgstr "Замени га"
+
+msgid "Lock screen"
+msgstr "Закључан екран"
+
+msgid "Screensaver"
+msgstr "Чувар екрана"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Појављује се кад неко време нико не користи рачунар. Прекида га тастер или показивач."
+
+msgid "Folder with the pictures"
+msgstr "Фасцикла са сликама"
+
+msgid "Unlocks without a password within"
+msgstr "Отвара се без лозинке још"
+
+msgid "Digits"
+msgstr "Цифре"
+
+msgid "Hands"
+msgstr "Казаљке"
+
+msgid "Size of the clock"
+msgstr "Величина сата"
+
+msgid "Clock with seconds"
+msgstr "Сат са секундама"
+
+msgid "Date below the clock"
+msgstr "Датум испод сата"
+
+msgid "Note for others"
+msgstr "Порука за друге"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Свако може да је прочита док је екран закључан, на пример „Враћам се у три“."
+
+msgid "Blurred wallpaper"
+msgstr "Замућена позадина"
+
+msgid "What plays, with its buttons"
+msgstr "Шта се пушта, са дугмадима"
+
+msgid "How many messages have come"
+msgstr "Колико је обавештења стигло"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Дугмад за спавање и искључивање"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Користи старији закључани екран (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Екран није закључан"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Закључавање екрана није могло да се покрене. Одјавите се пре него што оставите рачунар."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Овај налог је истекао. Обратите се ономе ко одржава рачунар."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Лозинка сада не може да се провери. Покушајте поново."
+
+msgid "Switch person"
+msgstr "Промени корисника"
+
+msgid "Press again"
+msgstr "Притисните поново"
+
+msgid "Mute"
+msgstr "Искључи звук"
+
+msgid "Shuffle"
+msgstr "Насумични редослед"
+
+msgid "Repeat"
+msgstr "Понављај"
 
 msgid "It did not work: {}"
 msgstr "Није успело: {}"
@@ -2493,3 +2856,6 @@ msgstr "Погледајте у камеру…"
 
 msgid "Once more"
 msgstr "Још једном"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Читач екрана „Orca“ наглас чита оно што је на екрану. Још није инсталиран. Инсталирати га?"

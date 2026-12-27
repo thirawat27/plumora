@@ -202,8 +202,8 @@ msgstr "Sistem səsləri"
 msgid "Text size"
 msgstr "Mətn ölçüsü"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Proqramlardakı mətn üçün. Hər şeyi böyütmək üçün Ekran bölməsinə keçin."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "İş masası və proqramlardakı mətn üçün. Hər şeyi böyütmək üçün “Ekran” bölməsindən istifadə edin."
 
 msgid "Pointer size"
 msgstr "Kursor ölçüsü"
@@ -376,8 +376,8 @@ msgstr "Ayar axtarın"
 msgid "Wallpaper"
 msgstr "Divar kağızı"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Şəkil seç"
@@ -628,8 +628,8 @@ msgstr "Başda"
 msgid "In the middle"
 msgstr "Ortada"
 
-msgid "Hide it while it is not used"
-msgstr "İşlənməyəndə gizlət"
+msgid "Hide the bar"
+msgstr "Paneli gizlət"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Kursoru ekranın kənarına aparın, panel qayıdacaq."
@@ -1072,8 +1072,8 @@ msgstr "Təsadüfi sıra ilə"
 msgid "Another picture in the evening"
 msgstr "Axşam başqa şəkil"
 
-msgid "On this screen"
-msgstr "Bu ekranda"
+msgid "For the screen"
+msgstr "Bu ekran üçün"
 
 msgid "All"
 msgstr "Hamısı"
@@ -1276,7 +1276,7 @@ msgstr "Ekranı doldur"
 msgid "Roll up"
 msgstr "Bük"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Gizlət"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Əvəzində panel hansı pəncərənin sizi istədiyini göstərir."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab göstərir"
 
-msgid "List"
+msgid "As a list"
 msgstr "Siyahı"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Kursorun küncdə gözləmə müddəti"
 msgid "Gestures on the touchpad"
 msgstr "Taçped jestləri"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Barmaqlar"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Bütün ekran"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl kursorun yerini göstərir"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Böyüt və kiçilt"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Sağ klik"
 msgid "Drag"
 msgstr "Sürü"
 
-msgid "Move away"
-msgstr "Kənara çək"
+msgid "To another corner"
+msgstr "Başqa küncə keçir"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Məsələn: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Bu kompüterdə belə proqram yoxdur."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "~/.config/labwc/rc.xml faylı sizin özünüzündür, ona görə burada dəyişdirilən keçərli olmur."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Əvəz et"
 msgid "Skip"
 msgstr "Ötür"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Köçürülür …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Daşınır …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Bunu etməyə icazəniz yoxdur."
 msgid "The disk is full."
 msgstr "Disk doludur."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Artıq orada deyil."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Cavab ver"
 msgid "Send"
 msgstr "Göndər"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-dən ucadan"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Ön sağ"
 msgid "Center"
 msgstr "Mərkəz"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bas"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Hazırda səs çalan və ya yazan tətbiqlər. Klik biri üçün başqa 
 msgid "Like all others"
 msgstr "Hamı kimi"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Səs sistemi cavab vermir"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Cihaz qoşulanda səs"
 msgid "Sound when pulled out"
 msgstr "Cihaz çıxarılanda səs"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Boş batareya səsi"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Proqramlar bağlanır…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Bunlar hələ açıqdır. Onlarda saxlanılmamış nəsə ola bilər."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Nəsə hələ işləyir və gözləməyi xahiş edir."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Mikroproqram ayarlarına yenidən başlat"
 
 msgid "Restart into {}"
 msgstr "{} sisteminə yenidən başlat"
-
-msgid "Switch to another person"
-msgstr "Başqa adama keç"
 
 msgid "Copy a report about this computer"
 msgstr "Bu kompüter haqqında hesabatı köçür"
@@ -2200,7 +2197,7 @@ msgstr "Sürüşdürmə üsulu"
 msgid "Two fingers"
 msgstr "İki barmaq"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Kənar"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Qalın xətt üçün təzyiq"
 
 msgid "Light"
 msgstr "Zəif"
+
+msgid "Firm"
+msgstr "Güclü"
 
 msgid "Lower button of the pen"
 msgstr "Qələmin aşağı düyməsi"
@@ -2368,7 +2368,7 @@ msgstr "Əlavə et"
 msgid "Remind me of appointments"
 msgstr "Görüşləri xatırlat"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Nə qədər əvvəl"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Təqvim qovluğu"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Ora qoyulan .ics ilə bitən fayllar təqvimdə göstərilir."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Bu, başqa diskdir, ona görə də oradakı heç nə silinməyib."
+
+msgid "When not in use"
+msgstr "İstifadə edilmədikdə"
+
+msgid "Under a window"
+msgstr "Pəncərə altında qaldıqda"
+
+msgid "Main screen"
+msgstr "Əsas ekran"
+
+msgid "At the end"
+msgstr "Sonda"
+
+msgid "Size of the bar"
+msgstr "Panelin ölçüsü"
+
+msgid "Arrange the bar"
+msgstr "Paneli düzənlə"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Bir hissə seçin, sonra oxlarla yerini dəyişin və ya götürün."
+
+msgid "Screens with the bar"
+msgstr "Panel olan ekranlar"
+
+msgid "More bars"
+msgstr "Əlavə panellər"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Bir kənar seçin ki, oradakı paneli dəyişəsiniz və ya ora panel əlavə edəsiniz."
+
+msgid "Show the bars of"
+msgstr "Panelləri göstərilən ekran"
+
+msgid "This screen has its own bars"
+msgstr "Bu ekranın öz panelləri var"
+
+msgid "Remove this bar"
+msgstr "Bu paneli sil"
+
+msgid "As on the first day"
+msgstr "İlk gündəki kimi"
+
+msgid "Settings of the bar"
+msgstr "Panelin ayarları"
+
+msgid "What goes on now"
+msgstr "Hazırda gedənlər"
+
+msgid "Network, sound and battery"
+msgstr "Şəbəkə, səs və batareya"
+
+msgid "Line"
+msgstr "Ayırıcı xətt"
+
+msgid "Free space"
+msgstr "Boş sahə"
+
+msgid "Next month"
+msgstr "Növbəti ay"
+
+msgid "Previous month"
+msgstr "Əvvəlki ay"
+
+msgid "Play"
+msgstr "Oxut"
+
+msgid "Forget this group"
+msgstr "Bu qrupu unut"
+
+msgid "Results"
+msgstr "Nəticələr"
+
+msgid "Your own color"
+msgstr "Öz rənginiz"
+
+msgid "Go to the bar"
+msgstr "Panelə keç"
+
+msgid "Screen reader"
+msgstr "Ekran oxuyucusu"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca ekran oxuyucusu ekrandakını səsləndirir."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ekran oxuyucusu hələ quraşdırılmayıb. «orca» paketini quraşdırın."
+
+msgid "Minimized"
+msgstr "Gizlədilib"
+
+msgid "Extensions"
+msgstr "Genişləndirmələr"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Hər biri qapalı otaqda işləyir və yalnız icazə verdiyinizi alır. Biri sıradan çıxsa, iş masası işləməyə davam edir."
+
+msgid "It was turned off"
+msgstr "Söndürülüb"
+
+msgid "It ended with an error"
+msgstr "Xəta ilə bitdi"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Ona qapalı otaq lazımdır, burada isə bu mümkün deyil"
+
+msgid "It sent too much at once"
+msgstr "Bir dəfəyə həddən çox məlumat göndərdi"
+
+msgid "What it said could not be understood"
+msgstr "Göndərdiyi anlaşılmadı"
+
+msgid "It no longer answered"
+msgstr "Artıq cavab vermirdi"
+
+msgid "It used too much of the computer"
+msgstr "Kompüterin resurslarından həddən çox istifadə etdi"
+
+msgid "Install from a file"
+msgstr "Fayldan quraşdır"
+
+msgid "Install from a folder"
+msgstr "Qovluqdan quraşdır"
+
+msgid "It asks for"
+msgstr "İstədiyi"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Yalnız göstərilmək istəyir"
+
+msgid "Use the internet and the home network"
+msgstr "İnternetdən və ev şəbəkəsindən istifadə etmək"
+
+msgid "Read the folder"
+msgstr "Qovluğu oxumaq"
+
+msgid "Put texts into the clipboard"
+msgstr "Mübadilə buferinə mətn qoymaq"
+
+msgid "Start apps and open web pages"
+msgstr "Tətbiqləri başlatmaq və veb səhifələri açmaq"
+
+msgid "Show messages"
+msgstr "Bildiriş göstərmək"
+
+msgid "See what you type into the search"
+msgstr "Axtarışda yazdığınızı görmək"
+
+msgid "Read files that you choose for it"
+msgstr "Onun üçün seçdiyiniz faylları oxumaq"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Tez-tez oyanmaq, bu batareyanı işlədir"
+
+msgid "Things on the desktop"
+msgstr "İş masasındakı əşyalar"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Onları istədiyiniz yerə sürüyün. Küncdəki nöqtələr hər birinin nə edə bildiyini göstərir."
+
+msgid "Clock"
+msgstr "Saat"
+
+msgid "Photo frame"
+msgstr "Foto çərçivəsi"
+
+msgid "Note"
+msgstr "Qeyd"
+
+msgid "Calendar"
+msgstr "Təqvim"
+
+msgid "App on the desktop"
+msgstr "İş masasında tətbiq"
+
+msgid "Lock in place"
+msgstr "Yerində kilidlə"
+
+msgid "With hands"
+msgstr "Əqrəblərlə"
+
+msgid "Choose a folder"
+msgstr "Qovluq seç"
+
+msgid "Write something"
+msgstr "Nəsə yazın"
+
+msgid "Weather"
+msgstr "Hava"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Open-Meteo.com-dan bir şəhərin hava məlumatı. Bu xidmət şəhəri və internet ünvanınızı görür. Şəxsi istifadə üçün pulsuzdur."
+
+msgid "Town"
+msgstr "Şəhər"
+
+msgid "Degrees Fahrenheit"
+msgstr "Farenheyt dərəcəsi"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Bu genişləndirmənin ayarlarında şəhər seçin"
+
+msgid "Clear sky"
+msgstr "Aydın"
+
+msgid "Partly cloudy"
+msgstr "Qismən buludlu"
+
+msgid "Cloudy"
+msgstr "Buludlu"
+
+msgid "Fog"
+msgstr "Duman"
+
+msgid "Rain"
+msgstr "Yağış"
+
+msgid "Snow"
+msgstr "Qar"
+
+msgid "Thunderstorm"
+msgstr "Göy gurultulu yağış"
+
+msgid "Wind"
+msgstr "Külək"
+
+msgid "Humidity"
+msgstr "Rütubət"
+
+msgid "Breaks"
+msgstr "Fasilələr"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Ayağa qalxmağı və gözünüzü ekrandan çəkməyi xatırladır"
+
+msgid "Time between breaks"
+msgstr "Fasilələr arası vaxt"
+
+msgid "Time for a break"
+msgstr "Fasilə vaxtıdır"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ayağa qalxın, gərnəşin və uzağa baxın."
+
+msgid "I had a break"
+msgstr "Fasilə etdim"
+
+msgid "World time"
+msgstr "Dünya saatı"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Başqa şəhərlərdə saat. Axtarış da bunu bilir: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Şəhərlər, aralarında vergül"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Yeni versiya daha çox icazə istəyir. Siz icazə verənə qədər sönülü qalır."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Bu kompüter qapalı otaqlar yarada bilmir, ona görə yalnız Plumora genişləndirmələri işləyir. bubblewrap proqramı yoxdur və ya işləyə bilmir."
+
+msgid "It was not installed"
+msgstr "Quraşdırılmadı"
+
+msgid "Allow and turn on"
+msgstr "İcazə ver və yandır"
+
+msgid "Turn off"
+msgstr "Söndür"
+
+msgid "This link leads out of your visible folders"
+msgstr "Bu keçid görünən qovluqlarınızdan kənara aparır"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Əvvəlcə bu faylın adını dəyişin. Adı zədələnib"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Bu adda başqa genişləndirmə artıq var. Mənbəyi:"
+
+msgid "Replace it"
+msgstr "Əvəz et"
+
+msgid "Lock screen"
+msgstr "Kilid ekranı"
+
+msgid "Screensaver"
+msgstr "Ekran qoruyucu"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Kompüterdən bir müddət istifadə olunmayanda açılır. Bir düymə və ya kursor onu bağlayır."
+
+msgid "Folder with the pictures"
+msgstr "Şəkillər qovluğu"
+
+msgid "Unlocks without a password within"
+msgstr "Parolsuz açılma müddəti"
+
+msgid "Digits"
+msgstr "Rəqəmlər"
+
+msgid "Hands"
+msgstr "Əqrəblər"
+
+msgid "Size of the clock"
+msgstr "Saatın ölçüsü"
+
+msgid "Clock with seconds"
+msgstr "Saniyəli saat"
+
+msgid "Date below the clock"
+msgstr "Saatın altında tarix"
+
+msgid "Note for others"
+msgstr "Başqaları üçün qeyd"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Ekran kilidli ikən hamı oxuya bilər, məsələn «Saat üçdə qayıdacağam»."
+
+msgid "Blurred wallpaper"
+msgstr "Bulanıq divar kağızı"
+
+msgid "What plays, with its buttons"
+msgstr "Oxunan musiqi və düymələri"
+
+msgid "How many messages have come"
+msgstr "Neçə bildiriş gəlib"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Yuxu və söndürmə düymələri"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Köhnə kilid ekranını işlət (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ekran kilidlənməyib"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Heç bir kilid ekranı başlaya bilmədi. Kompüterdən uzaqlaşmazdan əvvəl sistemdən çıxın."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Bu hesabın vaxtı bitib. Kompüterə cavabdeh şəxsə müraciət edin."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Parolu indi yoxlamaq mümkün deyil. Yenidən cəhd edin."
+
+msgid "Switch person"
+msgstr "Adamı dəyiş"
+
+msgid "Press again"
+msgstr "Yenə basın"
+
+msgid "Mute"
+msgstr "Səsi kəs"
+
+msgid "Shuffle"
+msgstr "Qarışıq sıra"
+
+msgid "Repeat"
+msgstr "Təkrarla"
 
 msgid "It did not work: {}"
 msgstr "Alınmadı: {}"
@@ -2493,3 +2856,6 @@ msgstr "Kameraya baxın…"
 
 msgid "Once more"
 msgstr "Bir daha"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "«Orca» ekran oxuyucusu ekrandakını səsləndirir. O hələ quraşdırılmayıb. Quraşdırılsın?"

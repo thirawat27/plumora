@@ -202,8 +202,8 @@ msgstr "Sistemos garsai"
 msgid "Text size"
 msgstr "Teksto dydis"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Tekstui programose. Norėdami viską padidinti, naudokite skyrių Ekranas."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Darbalaukiui ir tekstui programose. Norėdami viską padidinti, naudokite „Ekranas“."
 
 msgid "Pointer size"
 msgstr "Žymeklio dydis"
@@ -376,8 +376,8 @@ msgstr "Rasti nuostatą"
 msgid "Wallpaper"
 msgstr "Darbalaukio fonas"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Pasirinkti paveikslą"
@@ -628,8 +628,8 @@ msgstr "Pradžioje"
 msgid "In the middle"
 msgstr "Viduryje"
 
-msgid "Hide it while it is not used"
-msgstr "Slėpti, kai nenaudojama"
+msgid "Hide the bar"
+msgstr "Slėpti juostą"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Nuveskite žymeklį prie ekrano krašto, ir juosta sugrįš."
@@ -1072,8 +1072,8 @@ msgstr "Atsitiktine tvarka"
 msgid "Another picture in the evening"
 msgstr "Vakare kitas paveikslas"
 
-msgid "On this screen"
-msgstr "Šiame ekrane"
+msgid "For the screen"
+msgstr "Ekranui"
 
 msgid "All"
 msgstr "Visuose"
@@ -1276,7 +1276,7 @@ msgstr "Užpildyti ekraną"
 msgid "Roll up"
 msgstr "Suvynioti"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Suskleisti"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Vietoj to juosta parodo, kuris langas jūsų laukia."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab rodo"
 
-msgid "List"
+msgid "As a list"
 msgstr "Sąrašą"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Žymeklis kampe laukia"
 msgid "Gestures on the touchpad"
 msgstr "Gestai planšetėje"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Pirštai"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Visas ekranas"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl parodo, kur žymeklis"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Stipriau ir silpniau"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Dešinysis spustelėjimas"
 msgid "Drag"
 msgstr "Vilkti"
 
-msgid "Move away"
-msgstr "Patraukti"
+msgid "To another corner"
+msgstr "Į kitą kampą"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Pavyzdžiui: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Tokios programos šiame kompiuteryje nėra."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Failas ~/.config/labwc/rc.xml yra jūsų pačių, todėl tai, kas čia keičiama, negalioja."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Pakeisti"
 msgid "Skip"
 msgstr "Praleisti"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kopijuojama …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Perkeliama …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Neturite teisės to daryti."
 msgid "The disk is full."
 msgstr "Diskas pilnas."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "To ten nebėra."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Atsakyti"
 msgid "Send"
 msgstr "Siųsti"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Garsiau nei 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Priekinis dešinysis"
 msgid "Center"
 msgstr "Vidurys"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Žemieji dažniai"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Programos, kurios dabar groja ar įrašo. Spustelėjus vienai parenkamas
 msgid "Like all others"
 msgstr "Kaip visos kitos"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Garso sistema neatsako"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Įrenginio prijungimo garsas"
 msgid "Sound when pulled out"
 msgstr "Įrenginio atjungimo garsas"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Išsekusio akumuliatoriaus garsas"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Programos užveriamos…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Šios programos dar atvertos. Jose gali būti neįrašytų dalykų."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Kažkas dar dirba ir prašo palaukti."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Paleisti iš naujo į aparatinės programinės įrangos sąranką"
 
 msgid "Restart into {}"
 msgstr "Paleisti iš naujo į {}"
-
-msgid "Switch to another person"
-msgstr "Perjungti į kitą naudotoją"
 
 msgid "Copy a report about this computer"
 msgstr "Kopijuoti šio kompiuterio ataskaitą"
@@ -2200,7 +2197,7 @@ msgstr "Slinkti"
 msgid "Two fingers"
 msgstr "Dviem pirštais"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Kraštu"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Spaudimas storai linijai"
 
 msgid "Light"
 msgstr "Lengvas"
+
+msgid "Firm"
+msgstr "Stiprus"
 
 msgid "Lower button of the pen"
 msgstr "Apatinis rašiklio mygtukas"
@@ -2368,7 +2368,7 @@ msgstr "Pridėti"
 msgid "Remind me of appointments"
 msgstr "Priminti apie susitikimus"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Kiek iš anksto"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Aplankas su kalendoriais"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Ten padėti failai, kurių galūnė .ics, rodomi kalendoriuje."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Tai kitas diskas, todėl jame niekas nebuvo ištrinta."
+
+msgid "When not in use"
+msgstr "Kai nenaudojama"
+
+msgid "Under a window"
+msgstr "Po langu"
+
+msgid "Main screen"
+msgstr "Pagrindinis ekranas"
+
+msgid "At the end"
+msgstr "Pabaigoje"
+
+msgid "Size of the bar"
+msgstr "Juostos dydis"
+
+msgid "Arrange the bar"
+msgstr "Tvarkyti juostą"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Pasirinkite dalį, tada perkelkite ją rodyklėmis arba pašalinkite."
+
+msgid "Screens with the bar"
+msgstr "Ekranai su juosta"
+
+msgid "More bars"
+msgstr "Daugiau juostų"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Pasirinkite kraštą, kad pakeistumėte jo juostą arba ją ten pridėtumėte."
+
+msgid "Show the bars of"
+msgstr "Kurio ekrano juostas rodyti"
+
+msgid "This screen has its own bars"
+msgstr "Šis ekranas turi savo juostas"
+
+msgid "Remove this bar"
+msgstr "Pašalinti šią juostą"
+
+msgid "As on the first day"
+msgstr "Kaip pirmą dieną"
+
+msgid "Settings of the bar"
+msgstr "Juostos nuostatos"
+
+msgid "What goes on now"
+msgstr "Kas vyksta dabar"
+
+msgid "Network, sound and battery"
+msgstr "Tinklas, garsas ir akumuliatorius"
+
+msgid "Line"
+msgstr "Linija"
+
+msgid "Free space"
+msgstr "Tuščia vieta"
+
+msgid "Next month"
+msgstr "Kitas mėnuo"
+
+msgid "Previous month"
+msgstr "Ankstesnis mėnuo"
+
+msgid "Play"
+msgstr "Groti"
+
+msgid "Forget this group"
+msgstr "Pamiršti šią grupę"
+
+msgid "Results"
+msgstr "Rezultatai"
+
+msgid "Your own color"
+msgstr "Sava spalva"
+
+msgid "Go to the bar"
+msgstr "Eiti į juostą"
+
+msgid "Screen reader"
+msgstr "Ekrano skaityklė"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Ekrano skaityklė Orca balsu perskaito, kas yra ekrane."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ekrano skaityklė dar neįdiegta. Įdiekite paketą „orca“."
+
+msgid "Minimized"
+msgstr "Suskleistas"
+
+msgid "Extensions"
+msgstr "Plėtiniai"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Kiekvienas veikia uždarame kambaryje ir gauna tik tai, ką leidžiate. Jam sutrikus, darbalaukis veikia toliau."
+
+msgid "It was turned off"
+msgstr "Jis buvo išjungtas"
+
+msgid "It ended with an error"
+msgstr "Jis baigė darbą su klaida"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Jam reikia uždaro kambario, o čia tai neįmanoma"
+
+msgid "It sent too much at once"
+msgstr "Jis vienu metu atsiuntė per daug"
+
+msgid "What it said could not be understood"
+msgstr "Nepavyko suprasti, ką jis atsiuntė"
+
+msgid "It no longer answered"
+msgstr "Jis nebeatsakė"
+
+msgid "It used too much of the computer"
+msgstr "Jis naudojo per daug kompiuterio išteklių"
+
+msgid "Install from a file"
+msgstr "Įdiegti iš failo"
+
+msgid "Install from a folder"
+msgstr "Įdiegti iš aplanko"
+
+msgid "It asks for"
+msgstr "Jis prašo"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Jis prašo tik būti rodomas"
+
+msgid "Use the internet and the home network"
+msgstr "Naudotis internetu ir namų tinklu"
+
+msgid "Read the folder"
+msgstr "Skaityti aplanką"
+
+msgid "Put texts into the clipboard"
+msgstr "Dėti tekstus į iškarpinę"
+
+msgid "Start apps and open web pages"
+msgstr "Paleisti programas ir atverti tinklalapius"
+
+msgid "Show messages"
+msgstr "Rodyti pranešimus"
+
+msgid "See what you type into the search"
+msgstr "Matyti, ką rašote paieškoje"
+
+msgid "Read files that you choose for it"
+msgstr "Skaityti failus, kuriuos jam parenkate"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Dažnai pabusti, o tai eikvoja akumuliatorių"
+
+msgid "Things on the desktop"
+msgstr "Daiktai darbalaukyje"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Nutempkite juos kur norite. Taškai kampe rodo, ką kiekvienas gali."
+
+msgid "Clock"
+msgstr "Laikrodis"
+
+msgid "Photo frame"
+msgstr "Nuotraukų rėmelis"
+
+msgid "Note"
+msgstr "Užrašas"
+
+msgid "Calendar"
+msgstr "Kalendorius"
+
+msgid "App on the desktop"
+msgstr "Programa darbalaukyje"
+
+msgid "Lock in place"
+msgstr "Užfiksuoti vietoje"
+
+msgid "With hands"
+msgstr "Su rodyklėmis"
+
+msgid "Choose a folder"
+msgstr "Pasirinkti aplanką"
+
+msgid "Write something"
+msgstr "Parašykite ką nors"
+
+msgid "Weather"
+msgstr "Orai"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Miesto orai iš Open-Meteo.com. Ta tarnyba mato miestą ir jūsų interneto adresą. Asmeniniam naudojimui ji nemokama."
+
+msgid "Town"
+msgstr "Miestas"
+
+msgid "Degrees Fahrenheit"
+msgstr "Farenheito laipsniai"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Pasirinkite miestą šio plėtinio nuostatose"
+
+msgid "Clear sky"
+msgstr "Giedra"
+
+msgid "Partly cloudy"
+msgstr "Mažai debesuota"
+
+msgid "Cloudy"
+msgstr "Debesuota"
+
+msgid "Fog"
+msgstr "Rūkas"
+
+msgid "Rain"
+msgstr "Lietus"
+
+msgid "Snow"
+msgstr "Sniegas"
+
+msgid "Thunderstorm"
+msgstr "Perkūnija"
+
+msgid "Wind"
+msgstr "Vėjas"
+
+msgid "Humidity"
+msgstr "Drėgnis"
+
+msgid "Breaks"
+msgstr "Pertraukos"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Primena atsistoti ir atitraukti akis nuo ekrano"
+
+msgid "Time between breaks"
+msgstr "Laikas tarp pertraukų"
+
+msgid "Time for a break"
+msgstr "Metas pertraukai"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Atsistokite, pasirąžykite ir pažvelkite į tolį."
+
+msgid "I had a break"
+msgstr "Pertrauką padariau"
+
+msgid "World time"
+msgstr "Pasaulio laikas"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Laikas kituose miestuose. Paieška jį irgi žino: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Miestai, atskirti kableliais"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Nauja versija prašo daugiau. Ji lieka išjungta, kol neleisite."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Šis kompiuteris negali sukurti uždarų kambarių, todėl veikia tik Plumora plėtiniai. Programos bubblewrap nėra arba jai neleidžiama veikti."
+
+msgid "It was not installed"
+msgstr "Jis nebuvo įdiegtas"
+
+msgid "Allow and turn on"
+msgstr "Leisti ir įjungti"
+
+msgid "Turn off"
+msgstr "Išjungti"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ši nuoroda veda už jums matomų aplankų ribų"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Pirma pervadinkite šį failą. Jo pavadinimas sugadintas"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Jau yra kitas plėtinys tokiu pavadinimu. Jo autorius:"
+
+msgid "Replace it"
+msgstr "Pakeisti jį"
+
+msgid "Lock screen"
+msgstr "Užrakto ekranas"
+
+msgid "Screensaver"
+msgstr "Ekrano užsklanda"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ji pasirodo, kai kurį laiką niekas nesinaudoja kompiuteriu. Klavišas ar žymeklis ją užbaigia."
+
+msgid "Folder with the pictures"
+msgstr "Aplankas su paveikslais"
+
+msgid "Unlocks without a password within"
+msgstr "Be slaptažodžio atsiveria dar"
+
+msgid "Digits"
+msgstr "Skaitmenys"
+
+msgid "Hands"
+msgstr "Rodyklės"
+
+msgid "Size of the clock"
+msgstr "Laikrodžio dydis"
+
+msgid "Clock with seconds"
+msgstr "Laikrodis su sekundėmis"
+
+msgid "Date below the clock"
+msgstr "Data po laikrodžiu"
+
+msgid "Note for others"
+msgstr "Raštelis kitiems"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Kai ekranas užrakintas, jį gali perskaityti visi, pavyzdžiui, „Grįšiu trečią“."
+
+msgid "Blurred wallpaper"
+msgstr "Sulietas fonas"
+
+msgid "What plays, with its buttons"
+msgstr "Kas groja, su mygtukais"
+
+msgid "How many messages have come"
+msgstr "Kiek gauta pranešimų"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Užmigdymo ir išjungimo mygtukai"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Naudoti senesnį užrakto ekraną (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ekranas neužrakintas"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Nepavyko paleisti jokio užrakto ekrano. Prieš palikdami kompiuterį atsijunkite."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Šios paskyros galiojimas baigėsi. Kreipkitės į kompiuterio prižiūrėtoją."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Dabar slaptažodžio patikrinti negalima. Bandykite dar kartą."
+
+msgid "Switch person"
+msgstr "Keisti naudotoją"
+
+msgid "Press again"
+msgstr "Paspauskite dar kartą"
+
+msgid "Mute"
+msgstr "Nutildyti"
+
+msgid "Shuffle"
+msgstr "Maišyti"
+
+msgid "Repeat"
+msgstr "Kartoti"
 
 msgid "It did not work: {}"
 msgstr "Nepavyko: {}"
@@ -2493,3 +2856,6 @@ msgstr "Pažiūrėkite į kamerą…"
 
 msgid "Once more"
 msgstr "Dar kartą"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Ekrano skaityklė „Orca“ balsu perskaito, kas yra ekrane. Ji dar neįdiegta. Įdiegti?"

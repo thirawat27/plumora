@@ -202,8 +202,8 @@ msgstr "ສຽງຂອງລະບົບ"
 msgid "Text size"
 msgstr "ຂະໜາດຕົວໜັງສື"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "ໃຊ້ກັບຕົວໜັງສືໃນໂປຣແກຣມ ຖ້າຢາກໃຫ້ທຸກຢ່າງໃຫຍ່ຂຶ້ນ ໃຫ້ປັບທີ່ “ຈໍສະແດງຜົນ”"
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ສຳລັບເດັສທັອບ ແລະ ຂໍ້ຄວາມໃນໂປຣແກຣມ. ຖ້າຕ້ອງການຂະຫຍາຍທຸກຢ່າງ ໃຫ້ໃຊ້ “ຈໍສະແດງຜົນ”."
 
 msgid "Pointer size"
 msgstr "ຂະໜາດຕົວຊີ້"
@@ -376,8 +376,8 @@ msgstr "ຊອກຫາການຕັ້ງຄ່າ"
 msgid "Wallpaper"
 msgstr "ພາບພື້ນຫຼັງ"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "ເລືອກຮູບພາບ"
@@ -628,8 +628,8 @@ msgstr "ທີ່ຈຸດເລີ່ມ"
 msgid "In the middle"
 msgstr "ທາງກາງ"
 
-msgid "Hide it while it is not used"
-msgstr "ເຊື່ອງໄວ້ເມື່ອບໍ່ໄດ້ໃຊ້"
+msgid "Hide the bar"
+msgstr "ເຊື່ອງແຖບໜ້າວຽກ"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "ເລື່ອນຕົວຊີ້ໄປທີ່ຂອບຂອງຈໍ ແລ້ວມັນຈະກັບມາ"
@@ -1072,8 +1072,8 @@ msgstr "ລຳດັບແບບສຸ່ມ"
 msgid "Another picture in the evening"
 msgstr "ຮູບອື່ນໃນຕອນແລງ"
 
-msgid "On this screen"
-msgstr "ຢູ່ຈໍນີ້"
+msgid "For the screen"
+msgstr "ສຳລັບຈໍ"
 
 msgid "All"
 msgstr "ທັງໝົດ"
@@ -1276,7 +1276,7 @@ msgstr "ເຕັມຈໍ"
 msgid "Roll up"
 msgstr "ມ້ວນຂຶ້ນ"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "ຫຍໍ້ລົງ"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "ແຖບໜ້າວຽກຈະສະແດງວ່າໜ້າຕ່
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab ສະແດງ"
 
-msgid "List"
+msgid "As a list"
 msgstr "ລາຍຊື່"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "ຕົວຊີ້ລໍຖ້າໃນມຸມດົນ"
 msgid "Gestures on the touchpad"
 msgstr "ທ່າທາງເທິງທັດແພດ"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "ນິ້ວ"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "ເຕັມໜ້າຈໍ"
 msgid "Ctrl shows where the pointer is"
 msgstr "ກົດ Ctrl ເພື່ອສະແດງວ່າຕົວຊີ້ຢູ່ໃສ"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "ແຮງຂຶ້ນ ແລະ ອ່ອນລົງ"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "ຄລິກຂວາ"
 msgid "Drag"
 msgstr "ລາກ"
 
-msgid "Move away"
-msgstr "ເລື່ອນອອກ"
+msgid "To another corner"
+msgstr "ຍ້າຍໄປມຸມອື່ນ"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ເຊັ່ນ: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "ບໍ່ມີໂປຣແກຣມແບບນີ້ໃນຄອມພິວເຕີເຄື່ອງນີ້"
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "ໄຟລ໌ ~/.config/labwc/rc.xml ເປັນຂອງທ່ານເອງ ສິ່ງທີ່ປ່ຽນຢູ່ນີ້ຈຶ່ງບໍ່ມີຜົນ"
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "ແທນທີ່"
 msgid "Skip"
 msgstr "ຂ້າມ"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "ກຳລັງສຳເນົາ …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "ກຳລັງຍ້າຍ …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "ທ່ານບໍ່ມີສິດເຮັດສິ່ງນີ້"
 msgid "The disk is full."
 msgstr "ດິສເຕັມ"
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "ມັນບໍ່ຢູ່ບ່ອນນັ້ນອີກແລ້ວ"
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "ຕອບກັບ"
 msgid "Send"
 msgstr "ສົ່ງ"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "ດັງກວ່າ 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "ໜ້າຂວາ"
 msgid "Center"
 msgstr "ກາງ"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "ເບສ"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "ແອັບທີ່ກຳລັງຫຼິ້ນ ຫຼື ບັນ�
 msgid "Like all others"
 msgstr "ຄືກັບອັນອື່ນທັງໝົດ"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ລະບົບສຽງບໍ່ຕອບສະໜອງ"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "ສຽງເມື່ອສຽບອຸປະກອນ"
 msgid "Sound when pulled out"
 msgstr "ສຽງເມື່ອຖອດອຸປະກອນ"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "ສຽງແບັດເຕີຣີໝົດ"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "ກຳລັງປິດໂປຣແກຣມ…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "ອັນເຫຼົ່ານີ້ຍັງເປີດຢູ່ ອາດມີບາງຢ່າງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ"
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "ມີບາງຢ່າງຍັງເຮັດວຽກຢູ່ ແລະ ຂໍໃຫ້ລໍຖ້າ"
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ເລີ່ມໃໝ່ເຂົ້າການຕັ້ງຄ່າເ
 
 msgid "Restart into {}"
 msgstr "ເລີ່ມໃໝ່ເຂົ້າ {}"
-
-msgid "Switch to another person"
-msgstr "ປ່ຽນໄປຜູ້ໃຊ້ອື່ນ"
 
 msgid "Copy a report about this computer"
 msgstr "ສຳເນົາລາຍງານກ່ຽວກັບຄອມພິວເຕີເຄື່ອງນີ້"
@@ -2200,7 +2197,7 @@ msgstr "ເລື່ອນດ້ວຍ"
 msgid "Two fingers"
 msgstr "ສອງນິ້ວ"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "ຂອບ"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "ແຮງກົດສຳລັບເສັ້ນໜາ"
 
 msgid "Light"
 msgstr "ເບົາ"
+
+msgid "Firm"
+msgstr "ແຮງ"
 
 msgid "Lower button of the pen"
 msgstr "ປຸ່ມລຸ່ມຂອງປາກກາ"
@@ -2368,7 +2368,7 @@ msgstr "ເພີ່ມ"
 msgid "Remind me of appointments"
 msgstr "ເຕືອນຂ້ອຍເລື່ອງນັດໝາຍ"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "ລ່ວງໜ້າດົນເທົ່າໃດ"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "ໂຟນເດີປະຕິທິນ"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "ໄຟລ໌ທີ່ລົງທ້າຍດ້ວຍ .ics ແລະ ວາງໄວ້ບ່ອນນັ້ນ ຈະສະແດງໃນປະຕິທິນ"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ນີ້ແມ່ນດິສອື່ນ ສະນັ້ນບໍ່ມີຫຍັງໃນນັ້ນຖືກລຶບ"
+
+msgid "When not in use"
+msgstr "ເມື່ອບໍ່ໄດ້ໃຊ້"
+
+msgid "Under a window"
+msgstr "ເມື່ອຢູ່ໃຕ້ໜ້າຕ່າງ"
+
+msgid "Main screen"
+msgstr "ຈໍຫຼັກ"
+
+msgid "At the end"
+msgstr "ຢູ່ທ້າຍ"
+
+msgid "Size of the bar"
+msgstr "ຂະໜາດຂອງແຖບໜ້າວຽກ"
+
+msgid "Arrange the bar"
+msgstr "ຈັດລຽງແຖບໜ້າວຽກ"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ເລືອກສ່ວນໜຶ່ງ ແລ້ວຍ້າຍດ້ວຍລູກສອນ ຫຼື ເອົາອອກ"
+
+msgid "Screens with the bar"
+msgstr "ຈໍທີ່ມີແຖບໜ້າວຽກ"
+
+msgid "More bars"
+msgstr "ແຖບເພີ່ມເຕີມ"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ເລືອກຂອບໜຶ່ງ ເພື່ອປ່ຽນແຖບຂອງມັນ ຫຼື ເພີ່ມແຖບຢູ່ບ່ອນນັ້ນ"
+
+msgid "Show the bars of"
+msgstr "ສະແດງແຖບຂອງ"
+
+msgid "This screen has its own bars"
+msgstr "ຈໍນີ້ມີແຖບຂອງຕົນເອງ"
+
+msgid "Remove this bar"
+msgstr "ລຶບແຖບນີ້ອອກ"
+
+msgid "As on the first day"
+msgstr "ຄືກັບມື້ທຳອິດ"
+
+msgid "Settings of the bar"
+msgstr "ການຕັ້ງຄ່າແຖບໜ້າວຽກ"
+
+msgid "What goes on now"
+msgstr "ສິ່ງທີ່ກຳລັງດຳເນີນຢູ່"
+
+msgid "Network, sound and battery"
+msgstr "ເຄືອຂ່າຍ, ສຽງ ແລະ ແບັດເຕີຣີ"
+
+msgid "Line"
+msgstr "ເສັ້ນຂັ້ນ"
+
+msgid "Free space"
+msgstr "ບ່ອນຫວ່າງ"
+
+msgid "Next month"
+msgstr "ເດືອນຕໍ່ໄປ"
+
+msgid "Previous month"
+msgstr "ເດືອນກ່ອນ"
+
+msgid "Play"
+msgstr "ຫຼິ້ນ"
+
+msgid "Forget this group"
+msgstr "ລືມກຸ່ມນີ້"
+
+msgid "Results"
+msgstr "ຜົນການຊອກຫາ"
+
+msgid "Your own color"
+msgstr "ສີຂອງທ່ານເອງ"
+
+msgid "Go to the bar"
+msgstr "ໄປທີ່ແຖບໜ້າວຽກ"
+
+msgid "Screen reader"
+msgstr "ໂປຣແກຣມອ່ານໜ້າຈໍ"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "ໂປຣແກຣມອ່ານໜ້າຈໍ Orca ອ່ານອອກສຽງສິ່ງທີ່ຢູ່ເທິງຈໍ"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "ຍັງບໍ່ໄດ້ຕິດຕັ້ງໂປຣແກຣມອ່ານໜ້າຈໍ ກະລຸນາຕິດຕັ້ງແພັກເກດ “orca”"
+
+msgid "Minimized"
+msgstr "ຫຍໍ້ລົງແລ້ວ"
+
+msgid "Extensions"
+msgstr "ສ່ວນຂະຫຍາຍ"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "ແຕ່ລະອັນເຮັດວຽກໃນຫ້ອງປິດ ແລະ ໄດ້ສະເພາະສິ່ງທີ່ທ່ານອະນຸຍາດ ຖ້າມັນລົ້ມເຫຼວ ເດັສທັອບຍັງເຮັດວຽກຕໍ່"
+
+msgid "It was turned off"
+msgstr "ມັນຖືກປິດແລ້ວ"
+
+msgid "It ended with an error"
+msgstr "ມັນຈົບດ້ວຍຂໍ້ຜິດພາດ"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "ມັນຕ້ອງການຫ້ອງປິດ ເຊິ່ງຢູ່ນີ້ເຮັດບໍ່ໄດ້"
+
+msgid "It sent too much at once"
+msgstr "ມັນສົ່ງຫຼາຍເກີນໄປໃນເທື່ອດຽວ"
+
+msgid "What it said could not be understood"
+msgstr "ບໍ່ເຂົ້າໃຈສິ່ງທີ່ມັນສົ່ງມາ"
+
+msgid "It no longer answered"
+msgstr "ມັນບໍ່ຕອບສະໜອງອີກແລ້ວ"
+
+msgid "It used too much of the computer"
+msgstr "ມັນໃຊ້ຊັບພະຍາກອນຄອມພິວເຕີຫຼາຍເກີນໄປ"
+
+msgid "Install from a file"
+msgstr "ຕິດຕັ້ງຈາກໄຟລ໌"
+
+msgid "Install from a folder"
+msgstr "ຕິດຕັ້ງຈາກໂຟນເດີ"
+
+msgid "It asks for"
+msgstr "ມັນຂໍ"
+
+msgid "It asks for nothing but to be shown"
+msgstr "ມັນຂໍພຽງແຕ່ໃຫ້ໄດ້ສະແດງເທົ່ານັ້ນ"
+
+msgid "Use the internet and the home network"
+msgstr "ໃຊ້ອິນເຕີເນັດ ແລະ ເຄືອຂ່າຍໃນເຮືອນ"
+
+msgid "Read the folder"
+msgstr "ອ່ານໂຟນເດີ"
+
+msgid "Put texts into the clipboard"
+msgstr "ໃສ່ຂໍ້ຄວາມໃນຄລິບບອດ"
+
+msgid "Start apps and open web pages"
+msgstr "ເປີດແອັບ ແລະ ໜ້າເວັບ"
+
+msgid "Show messages"
+msgstr "ສະແດງການແຈ້ງເຕືອນ"
+
+msgid "See what you type into the search"
+msgstr "ເບິ່ງສິ່ງທີ່ທ່ານພິມໃນຊ່ອງຊອກຫາ"
+
+msgid "Read files that you choose for it"
+msgstr "ອ່ານໄຟລ໌ທີ່ທ່ານເລືອກໃຫ້"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ຕື່ນເລື້ອຍໆ ເຊິ່ງກິນແບັດເຕີຣີ"
+
+msgid "Things on the desktop"
+msgstr "ສິ່ງຂອງເທິງເດັສທັອບ"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "ລາກໄປບ່ອນທີ່ທ່ານຕ້ອງການ ຈຸດຢູ່ມຸມສະແດງວ່າແຕ່ລະອັນເຮັດຫຍັງໄດ້"
+
+msgid "Clock"
+msgstr "ໂມງ"
+
+msgid "Photo frame"
+msgstr "ກອບຮູບ"
+
+msgid "Note"
+msgstr "ບັນທຶກ"
+
+msgid "Calendar"
+msgstr "ປະຕິທິນ"
+
+msgid "App on the desktop"
+msgstr "ແອັບເທິງເດັສທັອບ"
+
+msgid "Lock in place"
+msgstr "ລັອກໄວ້ບ່ອນເດີມ"
+
+msgid "With hands"
+msgstr "ມີເຂັມ"
+
+msgid "Choose a folder"
+msgstr "ເລືອກໂຟນເດີ"
+
+msgid "Write something"
+msgstr "ຂຽນບາງຢ່າງ"
+
+msgid "Weather"
+msgstr "ສະພາບອາກາດ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "ສະພາບອາກາດຂອງເມືອງ ຈາກ Open-Meteo.com ບໍລິການນັ້ນຈະເຫັນເມືອງ ແລະ ທີ່ຢູ່ອິນເຕີເນັດຂອງທ່ານ ໃຊ້ສ່ວນຕົວໄດ້ຟຣີ"
+
+msgid "Town"
+msgstr "ເມືອງ"
+
+msgid "Degrees Fahrenheit"
+msgstr "ອົງສາຟາເຣນຮາຍ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ເລືອກເມືອງໃນການຕັ້ງຄ່າຂອງສ່ວນຂະຫຍາຍນີ້"
+
+msgid "Clear sky"
+msgstr "ທ້ອງຟ້າແຈ່ມໃສ"
+
+msgid "Partly cloudy"
+msgstr "ມີເມກບາງສ່ວນ"
+
+msgid "Cloudy"
+msgstr "ມີເມກຫຼາຍ"
+
+msgid "Fog"
+msgstr "ໝອກ"
+
+msgid "Rain"
+msgstr "ຝົນ"
+
+msgid "Snow"
+msgstr "ຫິມະ"
+
+msgid "Thunderstorm"
+msgstr "ພາຍຸຝົນຟ້າຄະນອງ"
+
+msgid "Wind"
+msgstr "ລົມ"
+
+msgid "Humidity"
+msgstr "ຄວາມຊຸ່ມ"
+
+msgid "Breaks"
+msgstr "ການພັກ"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "ເຕືອນໃຫ້ທ່ານລຸກຢືນ ແລະ ລະສາຍຕາຈາກຈໍ"
+
+msgid "Time between breaks"
+msgstr "ໄລຍະຫ່າງລະຫວ່າງການພັກ"
+
+msgid "Time for a break"
+msgstr "ຮອດເວລາພັກແລ້ວ"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ລຸກຢືນ ຢຽດຕົວ ແລະ ເບິ່ງໄກໆ"
+
+msgid "I had a break"
+msgstr "ຂ້ອຍພັກແລ້ວ"
+
+msgid "World time"
+msgstr "ເວລາໂລກ"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "ເວລາໃນເມືອງອື່ນ ຊ່ອງຊອກຫາກໍຮູ້ຈັກ: time tokyo"
+
+msgid "Towns, with commas between them"
+msgstr "ເມືອງ ຂັ້ນດ້ວຍເຄື່ອງໝາຍ ,"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "ຮຸ່ນໃໝ່ຂໍສິດຫຼາຍຂຶ້ນ ມັນຈະປິດຢູ່ຈົນກວ່າທ່ານອະນຸຍາດ"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ຄອມພິວເຕີເຄື່ອງນີ້ສ້າງຫ້ອງປິດບໍ່ໄດ້ ຈຶ່ງມີແຕ່ສ່ວນຂະຫຍາຍຂອງ Plumora ເທົ່ານັ້ນທີ່ເຮັດວຽກ ໂປຣແກຣມ bubblewrap ຂາດໄປ ຫຼື ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຮັດວຽກ"
+
+msgid "It was not installed"
+msgstr "ບໍ່ໄດ້ຕິດຕັ້ງ"
+
+msgid "Allow and turn on"
+msgstr "ອະນຸຍາດແລະເປີດ"
+
+msgid "Turn off"
+msgstr "ປິດ"
+
+msgid "This link leads out of your visible folders"
+msgstr "ລິ້ງນີ້ພາອອກໄປນອກໂຟນເດີທີ່ທ່ານເຫັນໄດ້"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ປ່ຽນຊື່ໄຟລ໌ນີ້ກ່ອນ ຊື່ຂອງມັນເສຍຫາຍ"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "ມີສ່ວນຂະຫຍາຍອື່ນຊື່ນີ້ຢູ່ແລ້ວ ມັນມາຈາກ"
+
+msgid "Replace it"
+msgstr "ແທນທີ່"
+
+msgid "Lock screen"
+msgstr "ໜ້າຈໍລັອກ"
+
+msgid "Screensaver"
+msgstr "ພາບພັກຈໍ"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "ມັນຂຶ້ນມາເມື່ອບໍ່ມີໃຜໃຊ້ຄອມພິວເຕີຈັກໜ້ອຍ ກົດປຸ່ມ ຫຼື ເລື່ອນຕົວຊີ້ເພື່ອປິດ"
+
+msgid "Folder with the pictures"
+msgstr "ໂຟນເດີຮູບພາບ"
+
+msgid "Unlocks without a password within"
+msgstr "ເປີດໄດ້ໂດຍບໍ່ໃຊ້ລະຫັດຜ່ານພາຍໃນ"
+
+msgid "Digits"
+msgstr "ຕົວເລກ"
+
+msgid "Hands"
+msgstr "ເຂັມ"
+
+msgid "Size of the clock"
+msgstr "ຂະໜາດໂມງ"
+
+msgid "Clock with seconds"
+msgstr "ໂມງທີ່ມີວິນາທີ"
+
+msgid "Date below the clock"
+msgstr "ວັນທີຢູ່ລຸ່ມໂມງ"
+
+msgid "Note for others"
+msgstr "ບັນທຶກໃຫ້ຄົນອື່ນ"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "ທຸກຄົນອ່ານໄດ້ຂະນະທີ່ຈໍລັອກຢູ່ ເຊັ່ນ “ກັບມາສາມໂມງ”"
+
+msgid "Blurred wallpaper"
+msgstr "ພາບພື້ນຫຼັງມົວ"
+
+msgid "What plays, with its buttons"
+msgstr "ສິ່ງທີ່ກຳລັງຫຼິ້ນ ພ້ອມປຸ່ມຄວບຄຸມ"
+
+msgid "How many messages have come"
+msgstr "ມີການແຈ້ງເຕືອນເຂົ້າມາຈັກອັນ"
+
+msgid "Buttons to sleep and shut down"
+msgstr "ປຸ່ມພັກເຄື່ອງ ແລະ ປິດເຄື່ອງ"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "ໃຊ້ໜ້າຈໍລັອກແບບເກົ່າ (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "ໜ້າຈໍບໍ່ໄດ້ລັອກ"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "ໜ້າຈໍລັອກເລີ່ມບໍ່ໄດ້ ກະລຸນາອອກຈາກລະບົບກ່ອນລຸກຈາກຄອມພິວເຕີ"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "ບັນຊີນີ້ໝົດອາຍຸແລ້ວ ຖາມຜູ້ດູແລຄອມພິວເຕີ"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "ຕອນນີ້ກວດລະຫັດຜ່ານບໍ່ໄດ້ ລອງອີກຄັ້ງ"
+
+msgid "Switch person"
+msgstr "ປ່ຽນຜູ້ໃຊ້"
+
+msgid "Press again"
+msgstr "ກົດອີກຄັ້ງ"
+
+msgid "Mute"
+msgstr "ປິດສຽງ"
+
+msgid "Shuffle"
+msgstr "ຫຼິ້ນແບບສຸ່ມ"
+
+msgid "Repeat"
+msgstr "ຫຼິ້ນຊ້ຳ"
 
 msgid "It did not work: {}"
 msgstr "ເຮັດບໍ່ສຳເລັດ: {}"
@@ -2493,3 +2856,6 @@ msgstr "ເບິ່ງເຂົ້າໄປໃນກ້ອງ…"
 
 msgid "Once more"
 msgstr "ອີກເທື່ອໜຶ່ງ"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "ໂປຣແກຣມອ່ານໜ້າຈໍ “Orca” ອ່ານອອກສຽງສິ່ງທີ່ຢູ່ເທິງຈໍ ຍັງບໍ່ໄດ້ຕິດຕັ້ງ ຕິດຕັ້ງບໍ?"

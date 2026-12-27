@@ -202,8 +202,8 @@ msgstr "Sons del sistema"
 msgid "Text size"
 msgstr "Mida del text"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Per al text dels programes. Per fer-ho tot més gran, aneu a Pantalla."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Per a l’escriptori i per al text dels programes. Per fer-ho tot més gran, aneu a Pantalla."
 
 msgid "Pointer size"
 msgstr "Mida del punter"
@@ -376,8 +376,8 @@ msgstr "Cerca un paràmetre"
 msgid "Wallpaper"
 msgstr "Fons de pantalla"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Tria una imatge"
@@ -628,8 +628,8 @@ msgstr "Al començament"
 msgid "In the middle"
 msgstr "Al mig"
 
-msgid "Hide it while it is not used"
-msgstr "Amaga-la quan no es faci servir"
+msgid "Hide the bar"
+msgstr "Amaga la barra"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Moveu el punter a la vora de la pantalla i tornarà."
@@ -1072,8 +1072,8 @@ msgstr "En ordre aleatori"
 msgid "Another picture in the evening"
 msgstr "Una altra imatge al vespre"
 
-msgid "On this screen"
-msgstr "En aquesta pantalla"
+msgid "For the screen"
+msgstr "Per a la pantalla"
 
 msgid "All"
 msgstr "Totes"
@@ -1276,7 +1276,7 @@ msgstr "Omple la pantalla"
 msgid "Roll up"
 msgstr "Enrotlla"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Amaga"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "En canvi, la barra mostra quina finestra us reclama."
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab mostra"
 
-msgid "List"
+msgid "As a list"
 msgstr "Llista"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "El punter espera a la cantonada"
 msgid "Gestures on the touchpad"
 msgstr "Gestos al ratolí tàctil"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Dits"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Tota la pantalla"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl mostra on és el punter"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Augmenta i redueix"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Clic dret"
 msgid "Drag"
 msgstr "Arrossega"
 
-msgid "Move away"
-msgstr "Aparta"
+msgid "To another corner"
+msgstr "A una altra cantonada"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Per exemple: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Aquest programa no existeix en aquest ordinador."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "El fitxer ~/.config/labwc/rc.xml és vostre, per això els canvis d’aquí no compten."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Substitueix"
 msgid "Skip"
 msgstr "Omet"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "S’està copiant …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "S’està movent …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "No teniu permís per fer això."
 msgid "The disk is full."
 msgstr "El disc és ple."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Ja no hi és."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Respon"
 msgid "Send"
 msgstr "Envia"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Més fort que 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Davant dreta"
 msgid "Center"
 msgstr "Centre"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Baixos"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Les aplicacions que ara reprodueixen o enregistren. Un clic en tria un a
 msgid "Like all others"
 msgstr "Com totes les altres"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "El so no respon"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "So en endollar un dispositiu"
 msgid "Sound when pulled out"
 msgstr "So en desendollar un dispositiu"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "So de bateria buida"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "S’estan tancant els programes…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Encara són oberts. Potser tenen alguna cosa sense desar."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Encara hi ha alguna cosa en marxa que demana esperar."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Reinicia a la configuració del microprogramari"
 
 msgid "Restart into {}"
 msgstr "Reinicia a {}"
-
-msgid "Switch to another person"
-msgstr "Canvia a una altra persona"
 
 msgid "Copy a report about this computer"
 msgstr "Copia un informe d’aquest ordinador"
@@ -2200,7 +2197,7 @@ msgstr "Desplaça amb"
 msgid "Two fingers"
 msgstr "Dos dits"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "La vora"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Pressió per a una línia gruixuda"
 
 msgid "Light"
 msgstr "Suau"
+
+msgid "Firm"
+msgstr "Fort"
 
 msgid "Lower button of the pen"
 msgstr "Botó inferior del llapis"
@@ -2368,7 +2368,7 @@ msgstr "Afegeix"
 msgid "Remind me of appointments"
 msgstr "Recorda’m les cites"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Amb quanta antelació"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Carpeta de calendaris"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Els fitxers acabats en .ics que hi poseu es mostren al calendari."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Aquest és un altre disc, i per això no s’hi ha suprimit res."
+
+msgid "When not in use"
+msgstr "Quan no s’usa"
+
+msgid "Under a window"
+msgstr "Sota una finestra"
+
+msgid "Main screen"
+msgstr "Pantalla principal"
+
+msgid "At the end"
+msgstr "Al final"
+
+msgid "Size of the bar"
+msgstr "Mida de la barra"
+
+msgid "Arrange the bar"
+msgstr "Organitza la barra"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Trieu un element i després moveu-lo amb les fletxes o traieu-lo."
+
+msgid "Screens with the bar"
+msgstr "Pantalles amb la barra"
+
+msgid "More bars"
+msgstr "Més barres"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Trieu una vora per canviar-ne la barra o per afegir-n’hi una."
+
+msgid "Show the bars of"
+msgstr "Mostra les barres de"
+
+msgid "This screen has its own bars"
+msgstr "Aquesta pantalla té barres pròpies"
+
+msgid "Remove this bar"
+msgstr "Elimina aquesta barra"
+
+msgid "As on the first day"
+msgstr "Com el primer dia"
+
+msgid "Settings of the bar"
+msgstr "Paràmetres de la barra"
+
+msgid "What goes on now"
+msgstr "El que passa ara"
+
+msgid "Network, sound and battery"
+msgstr "Xarxa, so i bateria"
+
+msgid "Line"
+msgstr "Línia"
+
+msgid "Free space"
+msgstr "Espai buit"
+
+msgid "Next month"
+msgstr "Mes següent"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Play"
+msgstr "Reprodueix"
+
+msgid "Forget this group"
+msgstr "Oblida aquest grup"
+
+msgid "Results"
+msgstr "Resultats"
+
+msgid "Your own color"
+msgstr "Color propi"
+
+msgid "Go to the bar"
+msgstr "Ves a la barra"
+
+msgid "Screen reader"
+msgstr "Lector de pantalla"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "El lector de pantalla Orca llegeix en veu alta el que hi ha a la pantalla."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "El lector de pantalla encara no està instal·lat. Instal·leu el paquet «orca»."
+
+msgid "Minimized"
+msgstr "Amagada"
+
+msgid "Extensions"
+msgstr "Extensions"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Cada una s’executa en un espai tancat i només té el que permeteu. Si falla, l’escriptori continua."
+
+msgid "It was turned off"
+msgstr "S’ha desactivat"
+
+msgid "It ended with an error"
+msgstr "Ha acabat amb un error"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Necessita un espai tancat, que aquí no és possible"
+
+msgid "It sent too much at once"
+msgstr "Ha dit massa coses de cop"
+
+msgid "What it said could not be understood"
+msgstr "No s’ha pogut entendre el que ha dit"
+
+msgid "It no longer answered"
+msgstr "Ja no responia"
+
+msgid "It used too much of the computer"
+msgstr "Feia servir massa l’ordinador"
+
+msgid "Install from a file"
+msgstr "Instal·la des d’un fitxer"
+
+msgid "Install from a folder"
+msgstr "Instal·la des d’una carpeta"
+
+msgid "It asks for"
+msgstr "Demana"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Només demana que se la mostri"
+
+msgid "Use the internet and the home network"
+msgstr "Usar internet i la xarxa de casa"
+
+msgid "Read the folder"
+msgstr "Llegir la carpeta"
+
+msgid "Put texts into the clipboard"
+msgstr "Posar textos al porta-retalls"
+
+msgid "Start apps and open web pages"
+msgstr "Iniciar aplicacions i obrir pàgines web"
+
+msgid "Show messages"
+msgstr "Mostrar missatges"
+
+msgid "See what you type into the search"
+msgstr "Veure el que escriviu a la cerca"
+
+msgid "Read files that you choose for it"
+msgstr "Llegir els fitxers que li trieu"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Despertar-se sovint, cosa que gasta bateria"
+
+msgid "Things on the desktop"
+msgstr "Coses a l’escriptori"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Arrossegueu-les on vulgueu. Els punts de la cantonada mostren què pot fer cadascuna."
+
+msgid "Clock"
+msgstr "Rellotge"
+
+msgid "Photo frame"
+msgstr "Marc de fotos"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Calendar"
+msgstr "Calendari"
+
+msgid "App on the desktop"
+msgstr "Aplicació a l’escriptori"
+
+msgid "Lock in place"
+msgstr "Fixa al lloc"
+
+msgid "With hands"
+msgstr "Amb agulles"
+
+msgid "Choose a folder"
+msgstr "Tria una carpeta"
+
+msgid "Write something"
+msgstr "Escriviu alguna cosa"
+
+msgid "Weather"
+msgstr "El temps"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "El temps d’una població, d’Open-Meteo.com. El servei veu la població i la vostra adreça d’internet. És gratuït per a ús privat."
+
+msgid "Town"
+msgstr "Població"
+
+msgid "Degrees Fahrenheit"
+msgstr "Graus Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Trieu una població als paràmetres d’aquesta extensió"
+
+msgid "Clear sky"
+msgstr "Serè"
+
+msgid "Partly cloudy"
+msgstr "Parcialment ennuvolat"
+
+msgid "Cloudy"
+msgstr "Ennuvolat"
+
+msgid "Fog"
+msgstr "Boira"
+
+msgid "Rain"
+msgstr "Pluja"
+
+msgid "Snow"
+msgstr "Neu"
+
+msgid "Thunderstorm"
+msgstr "Tempesta"
+
+msgid "Wind"
+msgstr "Vent"
+
+msgid "Humidity"
+msgstr "Humitat"
+
+msgid "Breaks"
+msgstr "Pauses"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Us recorda que us aixequeu i aparteu la vista de la pantalla"
+
+msgid "Time between breaks"
+msgstr "Temps entre pauses"
+
+msgid "Time for a break"
+msgstr "És hora d’una pausa"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Aixequeu-vos, estireu-vos i mireu lluny."
+
+msgid "I had a break"
+msgstr "He fet una pausa"
+
+msgid "World time"
+msgstr "Hora mundial"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "L’hora d’altres poblacions. La cerca també la sap: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Poblacions, separades per comes"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "La versió nova demana més. Està desactivada fins que ho permeteu."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Aquest ordinador no pot crear espais tancats, per això només funcionen les extensions de Plumora. El programa bubblewrap no hi és o no pot funcionar."
+
+msgid "It was not installed"
+msgstr "No s’ha instal·lat"
+
+msgid "Allow and turn on"
+msgstr "Permet i activa"
+
+msgid "Turn off"
+msgstr "Desactiva"
+
+msgid "This link leads out of your visible folders"
+msgstr "Aquest enllaç porta fora de les vostres carpetes visibles"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Canvieu primer el nom d’aquest fitxer. El nom està malmès"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Ja hi ha una altra extensió amb aquest nom. És de"
+
+msgid "Replace it"
+msgstr "Substitueix-la"
+
+msgid "Lock screen"
+msgstr "Pantalla de bloqueig"
+
+msgid "Screensaver"
+msgstr "Estalvi de pantalla"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Apareix quan ningú fa servir l’ordinador una estona. Una tecla o el punter l’aturen."
+
+msgid "Folder with the pictures"
+msgstr "Carpeta de les imatges"
+
+msgid "Unlocks without a password within"
+msgstr "S’obre sense contrasenya durant"
+
+msgid "Digits"
+msgstr "Xifres"
+
+msgid "Hands"
+msgstr "Agulles"
+
+msgid "Size of the clock"
+msgstr "Mida del rellotge"
+
+msgid "Clock with seconds"
+msgstr "Rellotge amb segons"
+
+msgid "Date below the clock"
+msgstr "Data sota el rellotge"
+
+msgid "Note for others"
+msgstr "Nota per als altres"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Tothom la pot llegir amb la pantalla bloquejada, com ara «Torno a les tres»."
+
+msgid "Blurred wallpaper"
+msgstr "Fons desenfocat"
+
+msgid "What plays, with its buttons"
+msgstr "El que sona, amb botons"
+
+msgid "How many messages have come"
+msgstr "Quants missatges han arribat"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Botons per suspendre i apagar"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Usa la pantalla de bloqueig antiga (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "La pantalla no està bloquejada"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "No s’ha pogut iniciar cap pantalla de bloqueig. Tanqueu la sessió abans d’allunyar-vos."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Aquest compte ha caducat. Demaneu ajuda a qui gestiona l’ordinador."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Ara no es pot comprovar la contrasenya. Torneu-ho a provar."
+
+msgid "Switch person"
+msgstr "Canvia de persona"
+
+msgid "Press again"
+msgstr "Torneu a prémer"
+
+msgid "Mute"
+msgstr "Silencia"
+
+msgid "Shuffle"
+msgstr "Barreja"
+
+msgid "Repeat"
+msgstr "Repeteix"
 
 msgid "It did not work: {}"
 msgstr "No ha funcionat: {}"
@@ -2493,3 +2856,6 @@ msgstr "Mireu la càmera…"
 
 msgid "Once more"
 msgstr "Una altra vegada"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "El lector de pantalla «Orca» llegeix en veu alta el que hi ha a la pantalla. Encara no està instal·lat. Voleu instal·lar-lo?"

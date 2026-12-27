@@ -202,8 +202,8 @@ msgstr "Rendszerhangok"
 msgid "Text size"
 msgstr "Szövegméret"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "A programok szövegéhez. Ha mindent nagyítana, használja a Kijelzőt."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Az asztalhoz és a programok szövegéhez. Ha mindent nagyobbra szeretne, használja a Kijelző lapot."
 
 msgid "Pointer size"
 msgstr "Mutató mérete"
@@ -376,8 +376,8 @@ msgstr "Beállítás keresése"
 msgid "Wallpaper"
 msgstr "Háttérkép"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Kép választása"
@@ -628,8 +628,8 @@ msgstr "Az elején"
 msgid "In the middle"
 msgstr "Középen"
 
-msgid "Hide it while it is not used"
-msgstr "Elrejtés, amíg nem használják"
+msgid "Hide the bar"
+msgstr "A sáv elrejtése"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Vigye a mutatót a képernyő szélére, és a sáv visszatér."
@@ -1072,8 +1072,8 @@ msgstr "Véletlen sorrendben"
 msgid "Another picture in the evening"
 msgstr "Este másik kép"
 
-msgid "On this screen"
-msgstr "Ezen a képernyőn"
+msgid "For the screen"
+msgstr "Melyik képernyőre"
 
 msgid "All"
 msgstr "Mind"
@@ -1276,7 +1276,7 @@ msgstr "Képernyő kitöltése"
 msgid "Roll up"
 msgstr "Címsorba gördítés"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "Kis méretre"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Ehelyett a sáv mutatja, melyik ablak kér figyelmet."
 msgid "Alt+Tab shows"
 msgstr "Az Alt+Tab ezt mutatja"
 
-msgid "List"
+msgid "As a list"
 msgstr "Lista"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "A mutató a sarokban vár"
 msgid "Gestures on the touchpad"
 msgstr "Kézmozdulatok az érintőpadon"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Ujjak"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Teljes képernyő"
 msgid "Ctrl shows where the pointer is"
 msgstr "A Ctrl megmutatja, hol a mutató"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Erősebb és gyengébb"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Jobb kattintás"
 msgid "Drag"
 msgstr "Húzás"
 
-msgid "Move away"
-msgstr "Elmozdítás"
+msgid "To another corner"
+msgstr "Másik sarokba"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Például: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Ilyen program nincs ezen a számítógépen."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "A ~/.config/labwc/rc.xml fájl a sajátja, ezért az itteni módosítások nem érvényesek."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Csere"
 msgid "Skip"
 msgstr "Kihagyás"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Másolás …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Áthelyezés …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Ehhez nincs jogosultsága."
 msgid "The disk is full."
 msgstr "A lemez megtelt."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Már nincs ott."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Válasz"
 msgid "Send"
 msgstr "Küldés"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "100 %-nál hangosabban"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Jobb első"
 msgid "Center"
 msgstr "Középső"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Mélyhang"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "A most lejátszó vagy felvevő alkalmazások. Kattintással másik eszk
 msgid "Like all others"
 msgstr "Mint a többi"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "A hangrendszer nem válaszol"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Eszköz csatlakoztatásának hangja"
 msgid "Sound when pulled out"
 msgstr "Eszköz kihúzásának hangja"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Lemerült akkumulátor hangja"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "A programok bezárulnak…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Ezek még nyitva vannak. Lehet, hogy van bennük nem mentett tartalom."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "Valami még dolgozik, és várakozást kér."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "Újraindítás a firmware beállításaiba"
 
 msgid "Restart into {}"
 msgstr "Újraindítás ide: {}"
-
-msgid "Switch to another person"
-msgstr "Váltás másik felhasználóra"
 
 msgid "Copy a report about this computer"
 msgstr "Jelentés másolása erről a számítógépről"
@@ -2200,7 +2197,7 @@ msgstr "Görgetés ezzel"
 msgid "Two fingers"
 msgstr "Két ujj"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "A széle"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Nyomás a vastag vonalhoz"
 
 msgid "Light"
 msgstr "Enyhe"
+
+msgid "Firm"
+msgstr "Erős"
 
 msgid "Lower button of the pen"
 msgstr "A toll alsó gombja"
@@ -2368,7 +2368,7 @@ msgstr "Hozzáadás"
 msgid "Remind me of appointments"
 msgstr "Emlékeztessen az időpontokra"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Ennyivel előtte"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Naptárakat tartalmazó mappa"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Az ide tett .ics végű fájlok megjelennek a naptárban."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Ez egy másik lemez, ezért semmi nem törlődött róla."
+
+msgid "When not in use"
+msgstr "Amikor nincs használatban"
+
+msgid "Under a window"
+msgstr "Ablak alatt"
+
+msgid "Main screen"
+msgstr "Fő képernyő"
+
+msgid "At the end"
+msgstr "A végén"
+
+msgid "Size of the bar"
+msgstr "A sáv mérete"
+
+msgid "Arrange the bar"
+msgstr "A sáv elrendezése"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Válasszon egy elemet, majd mozgassa a nyilakkal, vagy vegye le."
+
+msgid "Screens with the bar"
+msgstr "Képernyők a sávval"
+
+msgid "More bars"
+msgstr "További sávok"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Válasszon egy szélt az ottani sáv módosításához vagy új hozzáadásához."
+
+msgid "Show the bars of"
+msgstr "Melyik képernyő sávjai"
+
+msgid "This screen has its own bars"
+msgstr "Ennek a képernyőnek saját sávjai vannak"
+
+msgid "Remove this bar"
+msgstr "A sáv eltávolítása"
+
+msgid "As on the first day"
+msgstr "Mint az első napon"
+
+msgid "Settings of the bar"
+msgstr "A sáv beállításai"
+
+msgid "What goes on now"
+msgstr "Ami most zajlik"
+
+msgid "Network, sound and battery"
+msgstr "Hálózat, hang és akkumulátor"
+
+msgid "Line"
+msgstr "Vonal"
+
+msgid "Free space"
+msgstr "Üres hely"
+
+msgid "Next month"
+msgstr "Következő hónap"
+
+msgid "Previous month"
+msgstr "Előző hónap"
+
+msgid "Play"
+msgstr "Lejátszás"
+
+msgid "Forget this group"
+msgstr "Csoport elfelejtése"
+
+msgid "Results"
+msgstr "Találatok"
+
+msgid "Your own color"
+msgstr "Saját szín"
+
+msgid "Go to the bar"
+msgstr "Ugrás a sávra"
+
+msgid "Screen reader"
+msgstr "Képernyőolvasó"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Az Orca képernyőolvasó felolvassa, ami a képernyőn van."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "A képernyőolvasó még nincs telepítve. Telepítse az „orca” csomagot."
+
+msgid "Minimized"
+msgstr "Kis méretre téve"
+
+msgid "Extensions"
+msgstr "Bővítmények"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Mindegyik zárt térben fut, és csak azt kapja meg, amit engedélyez. Ha hibázik, az asztal tovább működik."
+
+msgid "It was turned off"
+msgstr "Ki lett kapcsolva"
+
+msgid "It ended with an error"
+msgstr "Hibával állt le"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Zárt tér kell neki, ami itt nem lehetséges"
+
+msgid "It sent too much at once"
+msgstr "Túl sokat küldött egyszerre"
+
+msgid "What it said could not be understood"
+msgstr "Amit küldött, nem volt érthető"
+
+msgid "It no longer answered"
+msgstr "Már nem válaszolt"
+
+msgid "It used too much of the computer"
+msgstr "Túl sokat használt a gép erőforrásaiból"
+
+msgid "Install from a file"
+msgstr "Telepítés fájlból"
+
+msgid "Install from a folder"
+msgstr "Telepítés mappából"
+
+msgid "It asks for"
+msgstr "Ezt kéri"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Csak megjelenni szeretne"
+
+msgid "Use the internet and the home network"
+msgstr "Az internet és az otthoni hálózat használata"
+
+msgid "Read the folder"
+msgstr "A mappa olvasása"
+
+msgid "Put texts into the clipboard"
+msgstr "Szövegek vágólapra helyezése"
+
+msgid "Start apps and open web pages"
+msgstr "Alkalmazások indítása és weboldalak megnyitása"
+
+msgid "Show messages"
+msgstr "Üzenetek megjelenítése"
+
+msgid "See what you type into the search"
+msgstr "A keresőbe beírtak megtekintése"
+
+msgid "Read files that you choose for it"
+msgstr "Az Ön által kiválasztott fájlok olvasása"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Gyakori felébredés, ami fogyasztja az akkumulátort"
+
+msgid "Things on the desktop"
+msgstr "Elemek az asztalon"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Húzza őket, ahová szeretné. A sarkukban lévő pontok mutatják, mire képesek."
+
+msgid "Clock"
+msgstr "Óra"
+
+msgid "Photo frame"
+msgstr "Képkeret"
+
+msgid "Note"
+msgstr "Jegyzet"
+
+msgid "Calendar"
+msgstr "Naptár"
+
+msgid "App on the desktop"
+msgstr "Alkalmazás az asztalon"
+
+msgid "Lock in place"
+msgstr "Rögzítés a helyén"
+
+msgid "With hands"
+msgstr "Mutatókkal"
+
+msgid "Choose a folder"
+msgstr "Mappa választása"
+
+msgid "Write something"
+msgstr "Írjon valamit"
+
+msgid "Weather"
+msgstr "Időjárás"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Egy település időjárása az Open-Meteo.com-ról. A szolgáltatás látja a települést és az internetcímét. Magáncélra ingyenes."
+
+msgid "Town"
+msgstr "Település"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fahrenheit-fok"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Válasszon települést a bővítmény beállításaiban"
+
+msgid "Clear sky"
+msgstr "Derült"
+
+msgid "Partly cloudy"
+msgstr "Részben felhős"
+
+msgid "Cloudy"
+msgstr "Felhős"
+
+msgid "Fog"
+msgstr "Köd"
+
+msgid "Rain"
+msgstr "Eső"
+
+msgid "Snow"
+msgstr "Hó"
+
+msgid "Thunderstorm"
+msgstr "Zivatar"
+
+msgid "Wind"
+msgstr "Szél"
+
+msgid "Humidity"
+msgstr "Páratartalom"
+
+msgid "Breaks"
+msgstr "Szünetek"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Emlékezteti, hogy álljon fel, és nézzen el a képernyőről"
+
+msgid "Time between breaks"
+msgstr "Idő a szünetek között"
+
+msgid "Time for a break"
+msgstr "Ideje szünetet tartani"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Álljon fel, nyújtózzon, és nézzen a távolba."
+
+msgid "I had a break"
+msgstr "Tartottam szünetet"
+
+msgid "World time"
+msgstr "Világóra"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Az idő más településeken. A kereső is tudja: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Települések, vesszővel elválasztva"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Az új változat több engedélyt kér. Kikapcsolva marad, amíg nem engedélyezi."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Ez a számítógép nem tud zárt tereket létrehozni, ezért csak a Plumora bővítményei futnak. A bubblewrap program hiányzik, vagy nem működhet."
+
+msgid "It was not installed"
+msgstr "Nem lett telepítve"
+
+msgid "Allow and turn on"
+msgstr "Engedélyezés és bekapcsolás"
+
+msgid "Turn off"
+msgstr "Kikapcsolás"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ez a link a látható mappáin kívülre vezet"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Előbb nevezze át ezt a fájlt. A neve sérült"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Már van itt egy ilyen nevű bővítmény. Készítője:"
+
+msgid "Replace it"
+msgstr "Lecserélés"
+
+msgid "Lock screen"
+msgstr "Zárképernyő"
+
+msgid "Screensaver"
+msgstr "Képernyővédő"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Akkor jelenik meg, ha egy ideig senki sem használja a gépet. Egy billentyű vagy a mutató leállítja."
+
+msgid "Folder with the pictures"
+msgstr "A képek mappája"
+
+msgid "Unlocks without a password within"
+msgstr "Jelszó nélkül nyílik még"
+
+msgid "Digits"
+msgstr "Számjegyek"
+
+msgid "Hands"
+msgstr "Mutatók"
+
+msgid "Size of the clock"
+msgstr "Az óra mérete"
+
+msgid "Clock with seconds"
+msgstr "Óra másodpercekkel"
+
+msgid "Date below the clock"
+msgstr "Dátum az óra alatt"
+
+msgid "Note for others"
+msgstr "Üzenet másoknak"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Zárolt képernyőn bárki elolvashatja, például: „Háromkor jövök”."
+
+msgid "Blurred wallpaper"
+msgstr "Elmosott háttérkép"
+
+msgid "What plays, with its buttons"
+msgstr "Az éppen szóló zene, gombokkal"
+
+msgid "How many messages have come"
+msgstr "Hány üzenet érkezett"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Alvás és leállítás gombok"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "A régebbi zárképernyő használata (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "A képernyő nincs zárolva"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Nem indult el zárképernyő. Jelentkezzen ki, mielőtt otthagyja a gépet."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Ez a fiók lejárt. Forduljon a gép gondozójához."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "A jelszó most nem ellenőrizhető. Próbálja újra."
+
+msgid "Switch person"
+msgstr "Felhasználóváltás"
+
+msgid "Press again"
+msgstr "Nyomja meg újra"
+
+msgid "Mute"
+msgstr "Némítás"
+
+msgid "Shuffle"
+msgstr "Keverés"
+
+msgid "Repeat"
+msgstr "Ismétlés"
 
 msgid "It did not work: {}"
 msgstr "Nem sikerült: {}"
@@ -2493,3 +2856,6 @@ msgstr "Nézzen a kamerába…"
 
 msgid "Once more"
 msgstr "Még egyszer"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Az „Orca” képernyőolvasó felolvassa, ami a képernyőn van. Még nincs telepítve. Telepíti?"

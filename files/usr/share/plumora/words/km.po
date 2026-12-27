@@ -202,8 +202,8 @@ msgstr "សំឡេងប្រព័ន្ធ"
 msgid "Text size"
 msgstr "ទំហំអក្សរ"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "សម្រាប់​អក្សរ​ក្នុង​កម្មវិធី។ ដើម្បី​ពង្រីក​អ្វីៗ​ទាំងអស់ សូម​ប្រើ​«ការបង្ហាញ»។"
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "សម្រាប់ផ្ទៃតុ និងអក្សរក្នុងកម្មវិធី។ ដើម្បីពង្រីកអ្វីៗទាំងអស់ សូមប្រើ «ការបង្ហាញ»។"
 
 msgid "Pointer size"
 msgstr "ទំហំទ្រនិច"
@@ -376,8 +376,8 @@ msgstr "ស្វែងរកការកំណត់"
 msgid "Wallpaper"
 msgstr "ផ្ទាំងរូបភាព"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "ជ្រើសរើសរូបភាព"
@@ -628,8 +628,8 @@ msgstr "នៅដើម"
 msgid "In the middle"
 msgstr "នៅកណ្ដាល"
 
-msgid "Hide it while it is not used"
-msgstr "លាក់​វា​ពេល​មិន​ប្រើ"
+msgid "Hide the bar"
+msgstr "លាក់របារភារកិច្ច"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "រំកិល​ទ្រនិច​ទៅ​គែម​អេក្រង់ នោះ​វា​នឹង​ត្រឡប់​មក​វិញ។"
@@ -1072,8 +1072,8 @@ msgstr "តាមលំដាប់ចៃដន្យ"
 msgid "Another picture in the evening"
 msgstr "រូបភាពផ្សេងនៅពេលល្ងាច"
 
-msgid "On this screen"
-msgstr "លើអេក្រង់នេះ"
+msgid "For the screen"
+msgstr "សម្រាប់អេក្រង់"
 
 msgid "All"
 msgstr "ទាំងអស់"
@@ -1276,7 +1276,7 @@ msgstr "ពេញអេក្រង់"
 msgid "Roll up"
 msgstr "រមូរឡើង"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "បង្រួម"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "ជំនួស​វិញ របារ​ភារកិច្ច​�
 msgid "Alt+Tab shows"
 msgstr "Alt+Tab បង្ហាញ"
 
-msgid "List"
+msgid "As a list"
 msgstr "បញ្ជី"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "ទ្រនិចរង់ចាំនៅជ្រុងរយៈពេ
 msgid "Gestures on the touchpad"
 msgstr "កាយវិការលើបន្ទះប៉ះ"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "ម្រាមដៃ"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "អេក្រង់ទាំងមូល"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ctrl បង្ហាញទីតាំងទ្រនិច"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "ខ្លាំងជាង និងខ្សោយជាង"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "ចុចស្ដាំ"
 msgid "Drag"
 msgstr "អូស"
 
-msgid "Move away"
-msgstr "រំកិលចេញ"
+msgid "To another corner"
+msgstr "ផ្លាស់ទៅជ្រុងផ្សេង"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "ឧទាហរណ៍៖ firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "គ្មានកម្មវិធីបែបនេះលើកុំព្យូទ័រនេះទេ។"
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "ឯកសារ ~/.config/labwc/rc.xml ជា​របស់​អ្នក​ផ្ទាល់ ដូច្នេះ​អ្វី​ដែល​ប្ដូរ​នៅ​ទីនេះ​មិន​មាន​ប្រសិទ្ធភាព​ទេ។"
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "ជំនួស"
 msgid "Skip"
 msgstr "រំលង"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "កំពុងចម្លង …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "កំពុងផ្លាស់ទី …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "អ្នកគ្មានសិទ្ធិធ្វើការនេ
 msgid "The disk is full."
 msgstr "ថាសពេញ។"
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "វាលែងនៅទីនោះហើយ។"
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "ឆ្លើយតប"
 msgid "Send"
 msgstr "ផ្ញើ"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "ខ្លាំងជាង 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "ខាងមុខស្ដាំ"
 msgid "Center"
 msgstr "កណ្ដាល"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "សំឡេងបាស"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "កម្មវិធី​ដែល​កំពុង​ចាក់ �
 msgid "Like all others"
 msgstr "ដូចផ្សេងៗទៀត"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "ប្រព័ន្ធសំឡេងមិនឆ្លើយតប"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "សំឡេងពេលដោតឧបករណ៍"
 msgid "Sound when pulled out"
 msgstr "សំឡេងពេលដកឧបករណ៍"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "សំឡេងថ្មអស់"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "កំពុងបិទកម្មវិធី…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "ទាំងនេះ​នៅ​បើក​នៅឡើយ។ វា​អាច​មាន​អ្វី​ដែល​មិនទាន់​រក្សាទុក។"
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "មាន​អ្វីមួយ​នៅតែ​ដំណើរការ ហើយ​សុំ​ឱ្យ​រង់ចាំ។"
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "ចាប់ផ្ដើមឡើងវិញចូលការកំណ
 
 msgid "Restart into {}"
 msgstr "ចាប់ផ្ដើមឡើងវិញចូល {}"
-
-msgid "Switch to another person"
-msgstr "ប្ដូរទៅអ្នកប្រើផ្សេង"
 
 msgid "Copy a report about this computer"
 msgstr "ចម្លងរបាយការណ៍អំពីកុំព្យូទ័រនេះ"
@@ -2200,7 +2197,7 @@ msgstr "រំកិល​ដោយ"
 msgid "Two fingers"
 msgstr "ម្រាមដៃពីរ"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "តាមគែម"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "កម្លាំងសង្កត់សម្រាប់បន្ទ
 
 msgid "Light"
 msgstr "ស្រាល"
+
+msgid "Firm"
+msgstr "ខ្លាំង"
 
 msgid "Lower button of the pen"
 msgstr "ប៊ូតុងខាងក្រោមរបស់ប៊ិច"
@@ -2368,7 +2368,7 @@ msgstr "បន្ថែម"
 msgid "Remind me of appointments"
 msgstr "រំលឹកខ្ញុំអំពីការណាត់ជួប"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "មុនប៉ុន្មាន"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "ថតដែលមានប្រតិទិន"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "ឯកសារ​ដែល​បញ្ចប់​ដោយ .ics ហើយ​ដាក់​នៅ​ទីនោះ នឹង​បង្ហាញ​ក្នុង​ប្រតិទិន។"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "នេះជាថាសផ្សេង ដូច្នេះគ្មានអ្វីនៅលើវាត្រូវបានលុបទេ។"
+
+msgid "When not in use"
+msgstr "ពេលមិនប្រើ"
+
+msgid "Under a window"
+msgstr "ពេលនៅក្រោមបង្អួច"
+
+msgid "Main screen"
+msgstr "អេក្រង់មេ"
+
+msgid "At the end"
+msgstr "នៅខាងចុង"
+
+msgid "Size of the bar"
+msgstr "ទំហំរបារភារកិច្ច"
+
+msgid "Arrange the bar"
+msgstr "រៀបចំរបារភារកិច្ច"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "ជ្រើសផ្នែកមួយ រួចផ្លាស់ទីវាដោយព្រួញ ឬដកវាចេញ។"
+
+msgid "Screens with the bar"
+msgstr "អេក្រង់ដែលមានរបារភារកិច្ច"
+
+msgid "More bars"
+msgstr "របារផ្សេងទៀត"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "ជ្រើសគែមមួយ ដើម្បីប្ដូររបាររបស់វា ឬបន្ថែមរបារនៅទីនោះ។"
+
+msgid "Show the bars of"
+msgstr "បង្ហាញរបាររបស់"
+
+msgid "This screen has its own bars"
+msgstr "អេក្រង់នេះមានរបារផ្ទាល់ខ្លួន"
+
+msgid "Remove this bar"
+msgstr "ដករបារនេះចេញ"
+
+msgid "As on the first day"
+msgstr "ដូចថ្ងៃដំបូង"
+
+msgid "Settings of the bar"
+msgstr "ការកំណត់របារភារកិច្ច"
+
+msgid "What goes on now"
+msgstr "អ្វីដែលកំពុងដំណើរការ"
+
+msgid "Network, sound and battery"
+msgstr "បណ្ដាញ សំឡេង និងថ្ម"
+
+msgid "Line"
+msgstr "បន្ទាត់ខណ្ឌ"
+
+msgid "Free space"
+msgstr "កន្លែងទំនេរ"
+
+msgid "Next month"
+msgstr "ខែបន្ទាប់"
+
+msgid "Previous month"
+msgstr "ខែមុន"
+
+msgid "Play"
+msgstr "ចាក់"
+
+msgid "Forget this group"
+msgstr "បំភ្លេចក្រុមនេះ"
+
+msgid "Results"
+msgstr "លទ្ធផល"
+
+msgid "Your own color"
+msgstr "ពណ៌ផ្ទាល់ខ្លួន"
+
+msgid "Go to the bar"
+msgstr "ទៅកាន់របារភារកិច្ច"
+
+msgid "Screen reader"
+msgstr "កម្មវិធីអានអេក្រង់"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "កម្មវិធី​អាន​អេក្រង់ Orca អាន​អ្វី​ដែល​មាន​លើ​អេក្រង់​ឱ្យ​ឮ។"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "មិនទាន់​បាន​ដំឡើង​កម្មវិធី​អាន​អេក្រង់​ទេ។ សូម​ដំឡើង​កញ្ចប់ «orca»។"
+
+msgid "Minimized"
+msgstr "បានបង្រួម"
+
+msgid "Extensions"
+msgstr "ផ្នែកបន្ថែម"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "នីមួយៗ​ដំណើរការ​ក្នុង​បន្ទប់​បិទ​ជិត ហើយ​ទទួល​បាន​តែ​អ្វី​ដែល​អ្នក​អនុញ្ញាត។ បើ​វា​បរាជ័យ ផ្ទៃតុ​នៅតែ​ដំណើរការ។"
+
+msgid "It was turned off"
+msgstr "វាត្រូវបានបិទ"
+
+msgid "It ended with an error"
+msgstr "វាបានបញ្ចប់ដោយមានកំហុស"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "វា​ត្រូវការ​បន្ទប់​បិទ​ជិត ដែល​មិន​អាច​មាន​នៅ​ទីនេះ"
+
+msgid "It sent too much at once"
+msgstr "វាផ្ញើច្រើនពេកក្នុងពេលតែមួយ"
+
+msgid "What it said could not be understood"
+msgstr "មិនអាចយល់អ្វីដែលវាផ្ញើបានទេ"
+
+msgid "It no longer answered"
+msgstr "វាលែងឆ្លើយតប"
+
+msgid "It used too much of the computer"
+msgstr "វាប្រើធនធានកុំព្យូទ័រច្រើនពេក"
+
+msgid "Install from a file"
+msgstr "ដំឡើងពីឯកសារ"
+
+msgid "Install from a folder"
+msgstr "ដំឡើងពីថត"
+
+msgid "It asks for"
+msgstr "វាស្នើសុំ"
+
+msgid "It asks for nothing but to be shown"
+msgstr "វាសុំតែបង្ហាញខ្លួនប៉ុណ្ណោះ"
+
+msgid "Use the internet and the home network"
+msgstr "ប្រើអ៊ីនធឺណិត និងបណ្ដាញក្នុងផ្ទះ"
+
+msgid "Read the folder"
+msgstr "អានថត"
+
+msgid "Put texts into the clipboard"
+msgstr "ដាក់អត្ថបទក្នុងក្ដារតម្បៀតខ្ទាស់"
+
+msgid "Start apps and open web pages"
+msgstr "ចាប់ផ្ដើមកម្មវិធី និងបើកគេហទំព័រ"
+
+msgid "Show messages"
+msgstr "បង្ហាញការជូនដំណឹង"
+
+msgid "See what you type into the search"
+msgstr "មើលអ្វីដែលអ្នកវាយក្នុងការស្វែងរក"
+
+msgid "Read files that you choose for it"
+msgstr "អានឯកសារដែលអ្នកជ្រើសឱ្យវា"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ភ្ញាក់ញឹកញាប់ ដែលស៊ីថ្ម"
+
+msgid "Things on the desktop"
+msgstr "របស់លើផ្ទៃតុ"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "អូស​វា​ទៅ​កន្លែង​ដែល​អ្នក​ចង់​បាន។ ចំណុច​នៅ​ជ្រុង​របស់​វា​បង្ហាញ​អ្វី​ដែល​វា​នីមួយៗ​អាច​ធ្វើ​បាន។"
+
+msgid "Clock"
+msgstr "នាឡិកា"
+
+msgid "Photo frame"
+msgstr "ស៊ុមរូបថត"
+
+msgid "Note"
+msgstr "កំណត់ចំណាំ"
+
+msgid "Calendar"
+msgstr "ប្រតិទិន"
+
+msgid "App on the desktop"
+msgstr "កម្មវិធីលើផ្ទៃតុ"
+
+msgid "Lock in place"
+msgstr "ចាក់សោនៅនឹងកន្លែង"
+
+msgid "With hands"
+msgstr "មានទ្រនិច"
+
+msgid "Choose a folder"
+msgstr "ជ្រើសរើសថត"
+
+msgid "Write something"
+msgstr "សរសេរអ្វីមួយ"
+
+msgid "Weather"
+msgstr "អាកាសធាតុ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "អាកាសធាតុ​ក្នុង​ទីក្រុង​មួយ ពី Open-Meteo.com។ សេវា​នោះ​ឃើញ​ទីក្រុង និង​អាសយដ្ឋាន​អ៊ីនធឺណិត​របស់​អ្នក។ វា​ឥតគិតថ្លៃ​សម្រាប់​ការប្រើ​ផ្ទាល់ខ្លួន។"
+
+msgid "Town"
+msgstr "ទីក្រុង"
+
+msgid "Degrees Fahrenheit"
+msgstr "អង្សាហ្វារិនហៃ"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "ជ្រើស​ទីក្រុង​ក្នុង​ការកំណត់​នៃ​ផ្នែក​បន្ថែម​នេះ"
+
+msgid "Clear sky"
+msgstr "មេឃស្រឡះ"
+
+msgid "Partly cloudy"
+msgstr "មានពពកខ្លះ"
+
+msgid "Cloudy"
+msgstr "មានពពកច្រើន"
+
+msgid "Fog"
+msgstr "អ័ព្ទ"
+
+msgid "Rain"
+msgstr "ភ្លៀង"
+
+msgid "Snow"
+msgstr "ព្រិល"
+
+msgid "Thunderstorm"
+msgstr "ព្យុះផ្គររន្ទះ"
+
+msgid "Wind"
+msgstr "ខ្យល់"
+
+msgid "Humidity"
+msgstr "សំណើម"
+
+msgid "Breaks"
+msgstr "ការសម្រាក"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "រំលឹក​អ្នក​ឱ្យ​ក្រោក​ឈរ និង​ងាក​ភ្នែក​ចេញ​ពី​អេក្រង់"
+
+msgid "Time between breaks"
+msgstr "ចន្លោះពេលសម្រាក"
+
+msgid "Time for a break"
+msgstr "ដល់ពេលសម្រាកហើយ"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ក្រោកឈរ ពត់ខ្លួន ហើយមើលទៅឆ្ងាយ។"
+
+msgid "I had a break"
+msgstr "ខ្ញុំបានសម្រាកហើយ"
+
+msgid "World time"
+msgstr "ម៉ោងពិភពលោក"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "ម៉ោង​នៅ​ទីក្រុង​ផ្សេងៗ។ ការស្វែងរក​ក៏​ស្គាល់​វា​ដែរ៖ time tokyo។"
+
+msgid "Towns, with commas between them"
+msgstr "ទីក្រុង ខណ្ឌដោយសញ្ញាក្បៀស"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "កំណែ​ថ្មី​ស្នើសុំ​ច្រើន​ជាងមុន។ វា​នៅ​បិទ​រហូត​ដល់​អ្នក​អនុញ្ញាត។"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "កុំព្យូទ័រ​នេះ​មិន​អាច​បង្កើត​បន្ទប់​បិទ​ជិត​បាន​ទេ ដូច្នេះ​មាន​តែ​ផ្នែក​បន្ថែម​របស់ Plumora ប៉ុណ្ណោះ​ដែល​ដំណើរការ។ បាត់​កម្មវិធី bubblewrap ឬ​វា​មិន​ត្រូវ​បាន​អនុញ្ញាត​ឱ្យ​ដំណើរការ។"
+
+msgid "It was not installed"
+msgstr "វាមិនត្រូវបានដំឡើងទេ"
+
+msgid "Allow and turn on"
+msgstr "អនុញ្ញាត ហើយបើក"
+
+msgid "Turn off"
+msgstr "បិទ"
+
+msgid "This link leads out of your visible folders"
+msgstr "តំណនេះនាំចេញពីថតដែលអ្នកមើលឃើញ"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "ប្ដូរឈ្មោះឯកសារនេះជាមុន។ ឈ្មោះរបស់វាខូច"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "មានផ្នែកបន្ថែមផ្សេងដែលមានឈ្មោះនេះរួចហើយ។ វាមកពី"
+
+msgid "Replace it"
+msgstr "ជំនួសវា"
+
+msgid "Lock screen"
+msgstr "អេក្រង់ចាក់សោ"
+
+msgid "Screensaver"
+msgstr "ធាតុរក្សាអេក្រង់"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "វា​លេចឡើង​ពេល​គ្មាន​នរណា​ប្រើ​កុំព្យូទ័រ​មួយ​រយៈ។ គ្រាប់ចុច ឬ​ទ្រនិច​បញ្ចប់​វា។"
+
+msgid "Folder with the pictures"
+msgstr "ថតដែលមានរូបភាព"
+
+msgid "Unlocks without a password within"
+msgstr "បើកដោយមិនបាច់ពាក្យសម្ងាត់ក្នុងរយៈពេល"
+
+msgid "Digits"
+msgstr "លេខ"
+
+msgid "Hands"
+msgstr "ទ្រនិចនាឡិកា"
+
+msgid "Size of the clock"
+msgstr "ទំហំនាឡិកា"
+
+msgid "Clock with seconds"
+msgstr "នាឡិកាមានវិនាទី"
+
+msgid "Date below the clock"
+msgstr "កាលបរិច្ឆេទក្រោមនាឡិកា"
+
+msgid "Note for others"
+msgstr "ចំណាំសម្រាប់អ្នកដទៃ"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "គ្រប់គ្នា​អាច​អាន​វា​ពេល​អេក្រង់​ចាក់សោ ដូចជា «ត្រឡប់មកវិញម៉ោង 3»។"
+
+msgid "Blurred wallpaper"
+msgstr "ផ្ទាំងរូបភាពព្រិល"
+
+msgid "What plays, with its buttons"
+msgstr "អ្វីដែលកំពុងចាក់ ជាមួយប៊ូតុងរបស់វា"
+
+msgid "How many messages have come"
+msgstr "ចំនួនការជូនដំណឹងដែលបានមក"
+
+msgid "Buttons to sleep and shut down"
+msgstr "ប៊ូតុងដេក និងបិទម៉ាស៊ីន"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "ប្រើអេក្រង់ចាក់សោចាស់ (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "អេក្រង់មិនបានចាក់សោទេ"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "គ្មាន​អេក្រង់​ចាក់សោ​អាច​ចាប់ផ្ដើម​បាន​ទេ។ សូម​ចេញ​មុន​ពេល​អ្នក​ចាក​ចេញ​ពី​កុំព្យូទ័រ។"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "គណនី​នេះ​ផុត​កំណត់​ហើយ។ សូម​សួរ​អ្នក​ដែល​មើលថែ​កុំព្យូទ័រ។"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "មិនអាចពិនិត្យពាក្យសម្ងាត់ឥឡូវនេះបានទេ។ សូមព្យាយាមម្ដងទៀត។"
+
+msgid "Switch person"
+msgstr "ប្ដូរអ្នកប្រើ"
+
+msgid "Press again"
+msgstr "ចុចម្ដងទៀត"
+
+msgid "Mute"
+msgstr "បិទសំឡេង"
+
+msgid "Shuffle"
+msgstr "ចាក់ច្របល់"
+
+msgid "Repeat"
+msgstr "ចាក់ឡើងវិញ"
 
 msgid "It did not work: {}"
 msgstr "មិនបានសម្រេច៖ {}"
@@ -2493,3 +2856,6 @@ msgstr "សូមមើលចូលកាមេរ៉ា…"
 
 msgid "Once more"
 msgstr "ម្ដងទៀត"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "កម្មវិធី​អាន​អេក្រង់ «Orca» អាន​អ្វី​ដែល​មាន​លើ​អេក្រង់​ឱ្យ​ឮ។ មិនទាន់​បាន​ដំឡើង​វា​ទេ។ ដំឡើង​ឬ?"

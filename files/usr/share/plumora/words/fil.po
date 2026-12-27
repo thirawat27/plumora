@@ -202,8 +202,8 @@ msgstr "Mga tunog ng system"
 msgid "Text size"
 msgstr "Laki ng teksto"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Para sa teksto sa mga program. Para palakihin ang lahat, gamitin ang Display."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Para sa desktop at sa teksto sa mga program. Para palakihin ang lahat, gamitin ang Display."
 
 msgid "Pointer size"
 msgstr "Laki ng pointer"
@@ -376,8 +376,8 @@ msgstr "Maghanap ng setting"
 msgid "Wallpaper"
 msgstr "Wallpaper"
 
-msgid "Undora"
-msgstr "Sa Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Pumili ng larawan"
@@ -628,8 +628,8 @@ msgstr "Sa simula"
 msgid "In the middle"
 msgstr "Sa gitna"
 
-msgid "Hide it while it is not used"
-msgstr "Itago kapag hindi ginagamit"
+msgid "Hide the bar"
+msgstr "Itago ang bar"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Ilipat ang pointer sa gilid ng screen, at babalik ito."
@@ -1072,8 +1072,8 @@ msgstr "Sa pasumalang ayos"
 msgid "Another picture in the evening"
 msgstr "Ibang larawan sa gabi"
 
-msgid "On this screen"
-msgstr "Sa screen na ito"
+msgid "For the screen"
+msgstr "Para sa screen"
 
 msgid "All"
 msgstr "Lahat"
@@ -1276,7 +1276,7 @@ msgstr "Punuin ang screen"
 msgid "Roll up"
 msgstr "Irolyo pataas"
 
-msgid "Put away"
+msgid "Minimize"
 msgstr "I-minimize"
 
 msgid "Behind the others"
@@ -1324,7 +1324,7 @@ msgstr "Sa halip, ipinapakita ng bar kung aling window ang may kailangan sa iyo.
 msgid "Alt+Tab shows"
 msgstr "Ipinapakita ng Alt+Tab ang"
 
-msgid "List"
+msgid "As a list"
 msgstr "Listahan"
 
 msgid "Alt+Tab goes through all workspaces"
@@ -1366,7 +1366,7 @@ msgstr "Naghihintay ang pointer sa sulok nang"
 msgid "Gestures on the touchpad"
 msgstr "Mga galaw sa touchpad"
 
-msgid "Fingers"
+msgid "What the fingers do"
 msgstr "Mga daliri"
 
 msgid "Swipe left"
@@ -1486,7 +1486,7 @@ msgstr "Buong screen"
 msgid "Ctrl shows where the pointer is"
 msgstr "Ipinapakita ng Ctrl kung nasaan ang pointer"
 
-msgid "Stronger and weaker"
+msgid "Magnify more or less"
 msgstr "Palakasin at pahinain"
 
 msgid "Magnification"
@@ -1513,8 +1513,8 @@ msgstr "Right click"
 msgid "Drag"
 msgstr "Humila"
 
-msgid "Move away"
-msgstr "Ilayo"
+msgid "To another corner"
+msgstr "Sa ibang sulok"
 
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -1714,7 +1714,7 @@ msgstr "Halimbawa: firefox --private-window"
 msgid "There is no such program on this computer."
 msgstr "Walang ganitong program sa computer na ito."
 
-msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
 msgstr "Sarili mo ang file na ~/.config/labwc/rc.xml, kaya walang bisa ang binago rito."
 
 msgid "Louder"
@@ -1915,10 +1915,10 @@ msgstr "Palitan"
 msgid "Skip"
 msgstr "Laktawan"
 
-msgid "Copying …"
+msgid "Copying…"
 msgstr "Kinokopya …"
 
-msgid "Moving …"
+msgid "Moving…"
 msgstr "Inililipat …"
 
 msgid "This did not work"
@@ -1930,7 +1930,7 @@ msgstr "Wala kang karapatang gawin ito."
 msgid "The disk is full."
 msgstr "Puno na ang disk."
 
-msgid "It is no longer there."
+msgid "This file or folder is no longer there."
 msgstr "Wala na ito roon."
 
 msgid "A folder cannot go into itself."
@@ -2011,7 +2011,7 @@ msgstr "Sumagot"
 msgid "Send"
 msgstr "Ipadala"
 
-msgid "Louder than 100 %"
+msgid "Louder than 100%"
 msgstr "Mas malakas sa 100 %"
 
 msgid "Good for quiet recordings. Others can sound harsh."
@@ -2035,7 +2035,7 @@ msgstr "Harap kanan"
 msgid "Center"
 msgstr "Gitna"
 
-msgid "Bass"
+msgid "Bass speaker"
 msgstr "Bass"
 
 msgid "Side left"
@@ -2062,7 +2062,7 @@ msgstr "Ang mga app na tumutugtog o nagre-record ngayon. I-click para pumili ng 
 msgid "Like all others"
 msgstr "Gaya ng lahat ng iba"
 
-msgid "The sound does not answer"
+msgid "The sound system does not answer"
 msgstr "Hindi sumasagot ang tunog"
 
 msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
@@ -2083,7 +2083,7 @@ msgstr "Tunog kapag may isinaksak"
 msgid "Sound when pulled out"
 msgstr "Tunog kapag may hinugot"
 
-msgid "Sound of an empty battery"
+msgid "Sound of an almost empty battery"
 msgstr "Tunog ng ubos na baterya"
 
 msgid "Sound of a screenshot"
@@ -2137,7 +2137,7 @@ msgstr "Nagsasara ang mga program…"
 msgid "These are still open. They may have something that is not saved."
 msgstr "Bukas pa ang mga ito. Maaaring may hindi pa naka-save."
 
-msgid "Something still works and asks to wait."
+msgid "Something is still working and asks you to wait."
 msgstr "May gumagana pa at humihiling na maghintay."
 
 msgid "Do it anyway"
@@ -2151,9 +2151,6 @@ msgstr "I-restart papunta sa mga setting ng firmware"
 
 msgid "Restart into {}"
 msgstr "I-restart papunta sa {}"
-
-msgid "Switch to another person"
-msgstr "Lumipat sa ibang tao"
 
 msgid "Copy a report about this computer"
 msgstr "Kopyahin ang ulat tungkol sa computer na ito"
@@ -2200,7 +2197,7 @@ msgstr "Mag-scroll gamit ang"
 msgid "Two fingers"
 msgstr "Dalawang daliri"
 
-msgid "The edge"
+msgid "Edge of the touchpad"
 msgstr "Ang gilid"
 
 msgid "Right click on the touchpad"
@@ -2238,6 +2235,9 @@ msgstr "Diin para sa makapal na guhit"
 
 msgid "Light"
 msgstr "Magaan"
+
+msgid "Firm"
+msgstr "Madiin"
 
 msgid "Lower button of the pen"
 msgstr "Ibabang button ng pen"
@@ -2368,7 +2368,7 @@ msgstr "Magdagdag"
 msgid "Remind me of appointments"
 msgstr "Ipaalala ang mga tipanan"
 
-msgid "So long before"
+msgid "How long before"
 msgstr "Gaano kaaga bago nito"
 
 msgid "Calendars from the web"
@@ -2388,6 +2388,369 @@ msgstr "Folder ng mga kalendaryo"
 
 msgid "Files that end in .ics and are put there are shown in the calendar."
 msgstr "Ang mga file na .ics na inilagay roon ay lalabas sa kalendaryo."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Ibang disk ito, kaya walang nabura sa laman nito."
+
+msgid "When not in use"
+msgstr "Kapag hindi ginagamit"
+
+msgid "Under a window"
+msgstr "Sa ilalim ng window"
+
+msgid "Main screen"
+msgstr "Pangunahing screen"
+
+msgid "At the end"
+msgstr "Sa dulo"
+
+msgid "Size of the bar"
+msgstr "Laki ng bar"
+
+msgid "Arrange the bar"
+msgstr "Ayusin ang bar"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Pumili ng bahagi, saka ilipat ito gamit ang mga arrow o alisin."
+
+msgid "Screens with the bar"
+msgstr "Mga screen na may bar"
+
+msgid "More bars"
+msgstr "Iba pang mga bar"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Pumili ng gilid para baguhin ang bar nito, o magdagdag doon."
+
+msgid "Show the bars of"
+msgstr "Ipakita ang mga bar ng"
+
+msgid "This screen has its own bars"
+msgstr "May sariling mga bar ang screen na ito"
+
+msgid "Remove this bar"
+msgstr "Alisin ang bar na ito"
+
+msgid "As on the first day"
+msgstr "Gaya noong unang araw"
+
+msgid "Settings of the bar"
+msgstr "Mga setting ng bar"
+
+msgid "What goes on now"
+msgstr "Mga nagaganap ngayon"
+
+msgid "Network, sound and battery"
+msgstr "Network, tunog at baterya"
+
+msgid "Line"
+msgstr "Linya"
+
+msgid "Free space"
+msgstr "Bakanteng espasyo"
+
+msgid "Next month"
+msgstr "Susunod na buwan"
+
+msgid "Previous month"
+msgstr "Nakaraang buwan"
+
+msgid "Play"
+msgstr "I-play"
+
+msgid "Forget this group"
+msgstr "Kalimutan ang grupong ito"
+
+msgid "Results"
+msgstr "Mga resulta"
+
+msgid "Your own color"
+msgstr "Sariling kulay"
+
+msgid "Go to the bar"
+msgstr "Pumunta sa bar"
+
+msgid "Screen reader"
+msgstr "Screen reader"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Binabasa nang malakas ng screen reader na Orca ang nasa screen."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Hindi pa naka-install ang screen reader. Paki-install ang package na “orca”."
+
+msgid "Minimized"
+msgstr "Naka-minimize"
+
+msgid "Extensions"
+msgstr "Mga extension"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Bawat isa ay tumatakbo sa saradong silid at tanging pinayagan mo ang nakukuha. Kung pumalya, tuloy ang desktop."
+
+msgid "It was turned off"
+msgstr "Pinatay ito"
+
+msgid "It ended with an error"
+msgstr "Natapos ito dahil sa error"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Kailangan nito ng saradong silid, na hindi posible rito"
+
+msgid "It sent too much at once"
+msgstr "Sobra ang sinabi nito nang sabay-sabay"
+
+msgid "What it said could not be understood"
+msgstr "Hindi maintindihan ang sinabi nito"
+
+msgid "It no longer answered"
+msgstr "Hindi na ito sumasagot"
+
+msgid "It used too much of the computer"
+msgstr "Sobra ang paggamit nito sa computer"
+
+msgid "Install from a file"
+msgstr "Mag-install mula sa file"
+
+msgid "Install from a folder"
+msgstr "Mag-install mula sa folder"
+
+msgid "It asks for"
+msgstr "Hinihingi nito"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Wala itong hinihingi kundi ang maipakita"
+
+msgid "Use the internet and the home network"
+msgstr "Gamitin ang internet at network sa bahay"
+
+msgid "Read the folder"
+msgstr "Basahin ang folder na"
+
+msgid "Put texts into the clipboard"
+msgstr "Maglagay ng teksto sa clipboard"
+
+msgid "Start apps and open web pages"
+msgstr "Magbukas ng mga app at web page"
+
+msgid "Show messages"
+msgstr "Magpakita ng mga mensahe"
+
+msgid "See what you type into the search"
+msgstr "Makita ang tina-type mo sa paghahanap"
+
+msgid "Read files that you choose for it"
+msgstr "Basahin ang mga file na pinili mo para rito"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Madalas gumising, na umuubos ng baterya"
+
+msgid "Things on the desktop"
+msgstr "Mga bagay sa desktop"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Hilahin sila kung saan mo gusto. Ipinapakita ng mga tuldok sa sulok ang kayang gawin ng bawat isa."
+
+msgid "Clock"
+msgstr "Orasan"
+
+msgid "Photo frame"
+msgstr "Frame ng larawan"
+
+msgid "Note"
+msgstr "Tala"
+
+msgid "Calendar"
+msgstr "Kalendaryo"
+
+msgid "App on the desktop"
+msgstr "App sa desktop"
+
+msgid "Lock in place"
+msgstr "I-lock sa puwesto"
+
+msgid "With hands"
+msgstr "May mga kamay"
+
+msgid "Choose a folder"
+msgstr "Pumili ng folder"
+
+msgid "Write something"
+msgstr "Magsulat ng kahit ano"
+
+msgid "Weather"
+msgstr "Panahon"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Ang panahon sa isang bayan, mula sa Open-Meteo.com. Nakikita ng serbisyong iyon ang bayan at ang address mo sa internet. Libre ito para sa pribadong gamit."
+
+msgid "Town"
+msgstr "Bayan"
+
+msgid "Degrees Fahrenheit"
+msgstr "Degree Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Pumili ng bayan sa mga setting ng extension na ito"
+
+msgid "Clear sky"
+msgstr "Maaliwalas"
+
+msgid "Partly cloudy"
+msgstr "Bahagyang maulap"
+
+msgid "Cloudy"
+msgstr "Maulap"
+
+msgid "Fog"
+msgstr "Hamog"
+
+msgid "Rain"
+msgstr "Ulan"
+
+msgid "Snow"
+msgstr "Niyebe"
+
+msgid "Thunderstorm"
+msgstr "Bagyong may kulog"
+
+msgid "Wind"
+msgstr "Hangin"
+
+msgid "Humidity"
+msgstr "Halumigmig"
+
+msgid "Breaks"
+msgstr "Mga pahinga"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Pinaaalalahanan ka na tumayo at tumingin palayo sa screen"
+
+msgid "Time between breaks"
+msgstr "Oras sa pagitan ng mga pahinga"
+
+msgid "Time for a break"
+msgstr "Oras na para magpahinga"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Tumayo, mag-inat, at tumingin sa malayo."
+
+msgid "I had a break"
+msgstr "Nagpahinga na ako"
+
+msgid "World time"
+msgstr "Oras sa mundo"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Ang oras sa ibang mga bayan. Alam din ito ng paghahanap: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Mga bayan, pinaghihiwalay ng kuwit"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Mas marami ang hinihingi ng bagong bersiyon. Mananatili itong patay hanggang payagan mo."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Hindi makagawa ng saradong silid ang computer na ito, kaya mga extension lang ng Plumora ang tumatakbo. Wala ang program na bubblewrap o hindi ito pinapayagang gumana."
+
+msgid "It was not installed"
+msgstr "Hindi ito na-install"
+
+msgid "Allow and turn on"
+msgstr "Payagan at buksan"
+
+msgid "Turn off"
+msgstr "Patayin"
+
+msgid "This link leads out of your visible folders"
+msgstr "Palabas sa mga nakikita mong folder ang link na ito"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Palitan muna ang pangalan ng file na ito. Sira ang pangalan nito"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "May isa pang extension na may ganitong pangalan dito na. Ang gumawa:"
+
+msgid "Replace it"
+msgstr "Palitan ito"
+
+msgid "Lock screen"
+msgstr "Lock screen"
+
+msgid "Screensaver"
+msgstr "Screensaver"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Lumalabas ito kapag matagal nang walang gumagamit ng computer. Tinatapos ito ng isang key o ng pointer."
+
+msgid "Folder with the pictures"
+msgstr "Folder ng mga larawan"
+
+msgid "Unlocks without a password within"
+msgstr "Nagbubukas nang walang password sa loob ng"
+
+msgid "Digits"
+msgstr "Mga numero"
+
+msgid "Hands"
+msgstr "Mga kamay"
+
+msgid "Size of the clock"
+msgstr "Laki ng orasan"
+
+msgid "Clock with seconds"
+msgstr "Orasan na may segundo"
+
+msgid "Date below the clock"
+msgstr "Petsa sa ibaba ng orasan"
+
+msgid "Note for others"
+msgstr "Tala para sa iba"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Mababasa ito ng lahat habang naka-lock ang screen, gaya ng “Babalik ng alas-tres”."
+
+msgid "Blurred wallpaper"
+msgstr "Pinalabong wallpaper"
+
+msgid "What plays, with its buttons"
+msgstr "Ang tumutugtog, kasama ang mga button nito"
+
+msgid "How many messages have come"
+msgstr "Ilang mensahe ang dumating"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Mga button para i-sleep at i-shut down"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Gamitin ang lumang lock screen (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Hindi naka-lock ang screen"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Walang lock screen na nakapagsimula. Mag-log out bago iwan ang computer."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Nag-expire na ang account na ito. Magtanong sa nangangalaga sa computer."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Hindi masuri ang password ngayon. Subukan muli."
+
+msgid "Switch person"
+msgstr "Magpalit ng tao"
+
+msgid "Press again"
+msgstr "Pindutin muli"
+
+msgid "Mute"
+msgstr "I-mute"
+
+msgid "Shuffle"
+msgstr "I-shuffle"
+
+msgid "Repeat"
+msgstr "Ulitin"
 
 msgid "It did not work: {}"
 msgstr "Hindi ito gumana: {}"
@@ -2493,3 +2856,6 @@ msgstr "Tumingin sa camera…"
 
 msgid "Once more"
 msgstr "Isa pa"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Binabasa nang malakas ng screen reader na “Orca” ang nasa screen. Hindi pa ito naka-install. I-install?"
