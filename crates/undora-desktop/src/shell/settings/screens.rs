@@ -115,6 +115,16 @@ impl Shell {
             self.worker.tell("screens", system::restore_screens);
         }
     }
+
+    /// The last screen that was on is gone. What somebody tried was tried on that one, and cannot be undone
+    /// without it.
+    pub fn last_screen_went(&mut self) {
+        // The login ends with its screen.
+        if self.login.is_none() {
+            (self.settings.before, self.settings.scale) = (None, None);
+            self.worker.tell("screens", system::wake_screens);
+        }
+    }
 }
 
 /// The scale with which a window still has room on this screen.
@@ -127,6 +137,18 @@ pub(super) fn most_scale(screen: &Screen) -> u32 {
 mod tests {
     use super::*;
     use crate::system::Mode;
+
+    #[test]
+    fn a_trial_ends_with_the_last_screen() {
+        let mut shell = Shell::default();
+        shell.settings.before = Some((vec![Screen::default()], Instant::now()));
+        (shell.settings.scale, shell.settings_due) = (Some(150), Some(Instant::now()));
+        shell.settings.waiting = vec![Act::Scale];
+        shell.last_screen_went();
+        // The window closes with its screen, and has nothing to undo, nor to try.
+        shell.settle(true);
+        assert!(shell.settings.before.is_none());
+    }
 
     #[test]
     fn nothing_becomes_too_large_for_the_screen() {

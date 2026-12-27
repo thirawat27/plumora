@@ -200,6 +200,20 @@ pub fn restore_screens() {
     }
 }
 
+/// Turns on what is off, because nothing shows a picture any more. What was chosen stays written down as it is,
+/// for the next time that the other screen is there.
+pub fn wake_screens() {
+    if let Some(mut wanted) = awake(&screens(), &kept("screens").unwrap_or_default()) {
+        set_screens(&mut wanted);
+    }
+}
+
+/// The compositor can still count one that was pulled out, and then as one that is on.
+fn awake(screens: &[Screen], text: &str) -> Option<Vec<Screen>> {
+    let off: Vec<Screen> = screens.iter().filter(|screen| !screen.on).cloned().collect();
+    as_kept(&off, text)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -278,6 +292,17 @@ mod tests {
         assert_eq!(as_kept(&screens, ""), None);
         let dark = as_kept(&screens[..1], "Virtual-1 - 100 normal 0 off\n").unwrap();
         assert!(dark[0].on);
+        // Somebody works with the large screen alone, and pulls it out: it is gone, or still in the list.
+        let kept = "Virtual-1 1366x768@75000 125 normal 0 on\nHDMI-A-1 - 100 normal 0 off\n";
+        for left in [&screens[..], &screens[1..]] {
+            let new = awake(left, kept).unwrap();
+            assert_eq!((new.len(), &new[0].name[..], new[0].on), (1, "HDMI-A-1", true));
+        }
+        // This does not begin again when that screen comes, and it goes off when the other one is back.
+        let alone = [Screen { on: true, ..screens[1].clone() }];
+        assert_eq!((as_kept(&alone, kept), awake(&alone, kept), awake(&[], kept)), (None, None, None));
+        let both = [screens[0].clone(), alone[0].clone()];
+        assert!(as_kept(&both, kept).unwrap().iter().all(|screen| screen.on == (screen.name == "Virtual-1")));
         // What nobody would write.
         let odd = as_kept(&screens, "Virtual-1 9x9@1 9999 sideways x on\n").unwrap();
         assert_eq!((odd[0].mode, odd[0].scale, odd[0].turn), (screens[0].mode, 100, 0));

@@ -23,6 +23,10 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
 - Two pictures of the screen in one second are two files
 - What is open fits on the screen again when the screen gets another size
+- When the last screen that is on is unplugged, one that was turned off in the settings goes on again
+- A change in the settings is kept, also when another page is opened right after it
+- `undora contain --net` keeps a program away from the X11 programs too, and does not start it beside them where the
+  kernel is older than Linux 6.12
 - The question of an AI goes away when somebody has answered it elsewhere
 - Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
   program

@@ -5,9 +5,12 @@ use std::io::{ErrorKind, Result, Write};
 use std::path::Path;
 
 /// Writes a file in one step: whoever reads it finds what was there or what is new, and never a half. A link
-/// stays, and so do the rights of the file.
+/// stays, and so do the rights of the file. If nothing is new, nothing is written: the disk takes its time.
 pub fn write_whole(path: &Path, contents: &[u8]) -> Result<()> {
     let place = fs::canonicalize(path).unwrap_or(path.to_path_buf());
+    if fs::read(&place).is_ok_and(|there| there == contents) {
+        return Ok(());
+    }
     let mut name = std::ffi::OsString::from(".");
     name.push(place.file_name().unwrap_or_default());
     name.push(".new");
@@ -18,6 +21,8 @@ pub fn write_whole(path: &Path, contents: &[u8]) -> Result<()> {
             file.set_permissions(data.permissions())?;
         }
         file.write_all(contents)?;
+        // Else the new name can be on the disk before what is in it, and the power goes in between.
+        file.sync_all()?;
         fs::rename(&new, &place)
     });
     if written.is_err() {
@@ -38,7 +43,7 @@ pub fn text_of(path: &Path) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::os::unix::fs::{PermissionsExt, symlink};
+    use std::os::unix::fs::{MetadataExt, PermissionsExt, symlink};
 
     #[test]
     fn a_file_changes_in_one_step() {
@@ -52,6 +57,12 @@ mod tests {
         assert_eq!(text_of(&file).unwrap(), "two");
         assert!(fs::symlink_metadata(&link).unwrap().is_symlink());
         assert_eq!(fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o600);
+
+        // What is there already is not written again.
+        let number = || fs::metadata(&file).unwrap().ino();
+        let before = number();
+        write_whole(&file, b"two").unwrap();
+        assert_eq!(number(), before);
 
         // Where nothing can be written, the old one stays and nothing is left over.
         fs::create_dir(folder.join(".own.new")).unwrap();

@@ -332,7 +332,7 @@ pub fn pointer_theme(color: u32) -> String {
 fn paint_pointers(color: u32, theme: &str) -> std::io::Result<()> {
     let Some(home) = std::env::var_os("HOME") else { return Ok(()) };
     let own = Path::new(&home).join(".local/share/icons");
-    if theme != POINTER_THEME && !own.join(theme).exists() {
+    if theme != POINTER_THEME && !is_painted(&own.join(theme)) {
         let from = Path::new("/usr/share/icons").join(POINTER_THEME);
         let new = own.join(format!(".{theme}"));
         _ = std::fs::remove_dir_all(&new);
@@ -350,9 +350,18 @@ fn paint_pointers(color: u32, theme: &str) -> std::io::Result<()> {
                 std::fs::write(place, paint(std::fs::read(file.path())?, color))?;
             }
         }
+        _ = std::fs::remove_dir_all(own.join(theme));
         std::fs::rename(new, own.join(theme))?;
     }
     forget_others(&own, POINTER_THEME, theme)
+}
+
+/// Whether all pointers are there. A computer that lost its power after it painted can leave empty ones.
+fn is_painted(theme: &Path) -> bool {
+    let is_full = |file: &Path| file.symlink_metadata().is_ok_and(|file| file.len() > 0);
+    is_full(&theme.join("index.theme"))
+        && std::fs::read_dir(theme.join("cursors"))
+            .is_ok_and(|files| files.flatten().all(|file| is_full(&file.path())))
 }
 
 /// Takes away the themes that we made for the colors before this one. Their names are ours: that of
@@ -573,6 +582,21 @@ mod tests {
         assert_eq!(after(&file("cc.png")), Some(file("d.webp")));
         assert_eq!(after(Path::new("/no/such/folder/a.png")), None);
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn pointers_that_the_power_left_empty_are_painted_again() {
+        let theme = std::env::temp_dir().join(format!("undora-pointers-{}", std::process::id()));
+        assert!(!is_painted(&theme));
+        std::fs::create_dir_all(theme.join("cursors")).unwrap();
+        for file in ["index.theme", "cursors/default"] {
+            std::fs::write(theme.join(file), "x").unwrap();
+        }
+        std::os::unix::fs::symlink("default", theme.join("cursors/arrow")).unwrap();
+        assert!(is_painted(&theme));
+        std::fs::write(theme.join("cursors/default"), "").unwrap();
+        assert!(!is_painted(&theme));
+        std::fs::remove_dir_all(&theme).unwrap();
     }
 
     #[test]

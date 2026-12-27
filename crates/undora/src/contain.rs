@@ -4,11 +4,17 @@
 //! Its windows come through a door of their own, behind which the compositor gives nothing but windows:
 //! other programs may take pictures of the screen and type for the person. A program that is made to
 //! break out still has the kernel and the graphics card to try.
+//!
+//! With `--net` it is in the network of the system, and that is also the way to sockets that have a name but
+//! no file. Through the one of Xwayland a program reads what is typed into the X11 programs. Landlock, a part
+//! of the kernel, keeps all of them away.
 
 use crate::run;
 use std::ffi::{OsStr, OsString};
 use std::io::{BufRead, BufReader};
+use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::os::unix::fs::PermissionsExt;
+use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 
@@ -86,6 +92,7 @@ pub fn start(words: &[&str]) -> Result<String, String> {
     let home = real(&run::home()?)?;
     let folder = order.folder.map(|folder| own_folder(folder, &home)).transpose()?;
     let program = find(order.program, folder.as_deref())?;
+    let fence = if order.net { fence()? } else { None };
     let runtime = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
     let socket = |name: OsString| Some(runtime.as_ref()?.join(name)).filter(|socket| socket.exists());
     let has_windows = std::env::var_os("WAYLAND_DISPLAY").is_some_and(|name| !name.is_empty());
@@ -102,16 +109,81 @@ pub fn start(words: &[&str]) -> Result<String, String> {
         arguments: order.arguments,
     };
     // This program waits: the room ends with the one that has opened it.
-    let status = Command::new("bwrap")
-        .args(build(&room))
-        .status()
-        .map_err(|error| format!("cannot run bwrap: {error}"));
+    let mut bwrap = Command::new("bwrap");
+    bwrap.args(build(&room));
+    if let Some(fence) = fence {
+        // SAFETY: what runs between the fork and the start of the program is two calls of the kernel.
+        unsafe { bwrap.pre_exec(move || enter(&fence)) };
+    }
+    let status = bwrap.status().map_err(|error| format!("cannot run bwrap: {error}"));
     if let Some((mut door, _)) = door {
         drop(door.stdin.take());
         _ = door.wait();
     }
     let status = status?;
     std::process::exit(status.code().unwrap_or(1))
+}
+
+// The C library is there already, and Landlock has no functions of its own in it.
+unsafe extern "C" {
+    fn syscall(number: std::ffi::c_long, ...) -> std::ffi::c_long;
+    fn prctl(option: std::ffi::c_int, ...) -> std::ffi::c_int;
+}
+/// These numbers are the same on every processor.
+const LANDLOCK_CREATE_RULESET: std::ffi::c_long = 444;
+const LANDLOCK_RESTRICT_SELF: std::ffi::c_long = 446;
+const LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET: u64 = 1;
+const PR_SET_NO_NEW_PRIVS: std::ffi::c_int = 38;
+
+/// `struct landlock_ruleset_attr` of Linux 6.12.
+#[repr(C)]
+struct Rules {
+    handled_access_fs: u64,
+    handled_access_net: u64,
+    scoped: u64,
+}
+
+/// What keeps a program with the network away from the sockets of others that have no file. Where the kernel
+/// cannot do that, there is no room with the network beside the X11 programs.
+fn fence() -> Result<Option<OwnedFd>, String> {
+    if let Ok(fence) = make_fence() {
+        return Ok(Some(fence));
+    }
+    // Their names can be anything.
+    let sockets = std::fs::read("/proc/net/unix").map_err(|error| format!("/proc/net/unix: {error}"))?;
+    if has_x11(&String::from_utf8_lossy(&sockets)) {
+        let why = "with --net the program could read what is typed into X11 programs, and this kernel cannot \
+                   prevent it: that needs Linux 6.12 with Landlock. Nothing was started";
+        return Err(why.to_string());
+    }
+    Ok(None)
+}
+
+/// Whether X11 programs can come through a socket without a file.
+fn has_x11(sockets: &str) -> bool {
+    sockets.lines().any(|line| line.contains(" @/tmp/.X11-unix/"))
+}
+
+/// It says nothing about files: who may not reach all of them may not mount either, and Bubblewrap has to.
+fn make_fence() -> std::io::Result<OwnedFd> {
+    let scoped = LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET;
+    let rules = Rules { handled_access_fs: 0, handled_access_net: 0, scoped };
+    // SAFETY: the kernel only reads the rules, and what it returns belongs to nobody else.
+    unsafe {
+        let file = syscall(LANDLOCK_CREATE_RULESET, &raw const rules, size_of::<Rules>(), 0_u32);
+        if file < 0 { Err(std::io::Error::last_os_error()) } else { Ok(OwnedFd::from_raw_fd(file as _)) }
+    }
+}
+
+/// Puts this thread, and all that it starts, behind the fence for ever.
+fn enter(fence: &OwnedFd) -> std::io::Result<()> {
+    let (yes, no) = (1 as std::ffi::c_ulong, 0 as std::ffi::c_ulong);
+    // SAFETY: both only change what this thread may do. The kernel wants the first one before the second.
+    let is_done = unsafe {
+        prctl(PR_SET_NO_NEW_PRIVS, yes, no, no, no) == 0
+            && syscall(LANDLOCK_RESTRICT_SELF, fence.as_raw_fd(), 0_u32) == 0
+    };
+    if is_done { Ok(()) } else { Err(std::io::Error::last_os_error()) }
 }
 
 /// Lets the desktop open the door to the windows, which it keeps open as long as this program holds its
@@ -325,6 +397,48 @@ mod tests {
         // The folder /etc is there already.
         let own = Room { net: true, names: "/etc/resolv.conf".into(), ..room() };
         assert!(!self::line(&own).contains("resolv.conf"));
+    }
+
+    #[test]
+    fn the_network_leads_to_no_socket_of_others() {
+        use std::os::linux::net::SocketAddrExt;
+        use std::os::unix::net::{SocketAddr, UnixListener, UnixStream};
+        let Ok(fence) = make_fence() else {
+            let x11 = format!("/tmp/.X11-unix/undora-{}", std::process::id());
+            let _x11 = UnixListener::bind_addr(&SocketAddr::from_abstract_name(x11).unwrap()).unwrap();
+            assert!(super::fence().unwrap_err().contains("X11"));
+            // Unlike `eprintln`, this is seen although the test ends well.
+            let note = "NOT TESTED: this kernel cannot keep a program away from sockets without a file\n";
+            return std::io::Write::write_all(&mut std::io::stderr(), note.as_bytes()).unwrap();
+        };
+        let name = |what: &str| {
+            SocketAddr::from_abstract_name(format!("undora-{what}-{}", std::process::id())).unwrap()
+        };
+        let (outside, inside) = (name("outside"), name("inside"));
+        let _outside = UnixListener::bind_addr(&outside).unwrap();
+        let there = outside.clone();
+        let room = std::thread::spawn(move || {
+            UnixStream::connect_addr(&there).unwrap();
+            enter(&fence).unwrap();
+            let error = UnixStream::connect_addr(&there).unwrap_err();
+            assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
+            // The programs in the room still find each other.
+            let _inside = UnixListener::bind_addr(&inside).unwrap();
+            UnixStream::connect_addr(&inside).unwrap();
+        });
+        room.join().unwrap();
+        // Only that thread is behind it.
+        UnixStream::connect_addr(&outside).unwrap();
+    }
+
+    #[test]
+    fn the_sockets_of_x11_are_found() {
+        let line = |name: &str| format!("Num Type Path\n0000: 00000002 00010000 0001 01 26017 {name}\n");
+        assert!(has_x11(&line("@/tmp/.X11-unix/X0")));
+        // One with a file is not in the room.
+        for name in ["/tmp/.X11-unix/X0", "@/tmp/dbus-1", ""] {
+            assert!(!has_x11(&line(name)), "{name}");
+        }
     }
 
     #[test]

@@ -47,6 +47,8 @@ impl Shell {
         if check(name, value).is_err() {
             return;
         }
+        // What the hand has just changed comes first, else one of the two is lost.
+        self.settle(true);
         if let Some(name) = name.strip_prefix(INPUT) {
             if let Some(hands) = Hands::read().with(name, value) {
                 hands.set();

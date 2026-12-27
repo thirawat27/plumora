@@ -234,6 +234,23 @@ mod tests {
     }
 
     #[test]
+    fn a_change_that_waits_is_not_lost_on_another_page() {
+        let mut shell = Shell { open: Some(View::Settings), ..Default::default() };
+        let wait = |shell: &mut Shell| {
+            shell.settings.text_size = 150;
+            shell.later(Act::TextSize);
+        };
+        shell.turn_to(Page::Accessibility);
+        wait(&mut shell);
+        shell.turn_to(Page::Bar);
+        assert!(shell.settings.waiting.is_empty() && shell.settings_due.is_none());
+        // Nor when a program changes something else meanwhile.
+        wait(&mut shell);
+        shell.change_setting("contrast", "yes");
+        assert!(shell.contrast && shell.settings.waiting.is_empty());
+    }
+
+    #[test]
     fn the_processor_has_a_name() {
         let name = |text| processor(text).unwrap_or_default();
         assert_eq!(

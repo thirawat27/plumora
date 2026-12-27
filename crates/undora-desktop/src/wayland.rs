@@ -127,6 +127,8 @@ pub struct Desktop {
     pub pictures: Option<Pictures>,
     /// The window whose picture was above the bar last.
     peeked: Option<u32>,
+    /// Whether there was a screen that is on, the last time that somebody looked.
+    has_screens: bool,
     failure: Option<String>,
 }
 
@@ -305,6 +307,7 @@ impl Desktop {
             space_groups: Vec::new(),
             pictures: None,
             peeked: None,
+            has_screens: false,
             failure: None,
         })
     }
@@ -423,6 +426,11 @@ impl Desktop {
 
     /// Makes the screen the way the shell wants it.
     fn follow(&mut self, handle: &QueueHandle<Self>) -> Result<(), Box<dyn Error>> {
+        // Not while the events are read: when one screen takes the place of another, the old one can go first.
+        let had_screens = std::mem::replace(&mut self.has_screens, !self.screens.is_empty());
+        if had_screens && !self.has_screens {
+            self.shell.last_screen_went();
+        }
         if self.staged != self.shell.stage {
             self.set_stage(handle);
         }

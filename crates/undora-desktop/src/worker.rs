@@ -4,6 +4,7 @@ use crate::shell::Shell;
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::os::unix::net::UnixStream;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 
@@ -77,7 +78,8 @@ impl Worker {
         std::thread::spawn(move || {
             let mut next = Some(job);
             while let Some(job) = next {
-                job();
+                // One that fails has said why. The lane is not closed because of it.
+                _ = catch_unwind(AssertUnwindSafe(job));
                 let mut lanes = open(&lanes);
                 let known = lanes.entry(lane.clone()).or_default();
                 next = known.waiting.take();
@@ -168,6 +170,20 @@ mod tests {
         open_gate.send(()).unwrap();
         wait(&worker, "volume");
         assert_eq!(*done.lock().unwrap(), [0, 99]);
+    }
+
+    #[test]
+    fn a_job_that_fails_does_not_stop_the_others() {
+        let mut shell = Shell::default();
+        let (open_gate, gate) = channel::<()>();
+        shell.worker.tell("look", move || {
+            gate.recv().unwrap();
+            panic!("this is a part of the test");
+        });
+        shell.worker.ask("look", || true, |shell, dark| shell.dark = dark);
+        open_gate.send(()).unwrap();
+        wait(&shell.worker, "look");
+        assert!(shell.hear() && shell.dark);
     }
 
     #[test]

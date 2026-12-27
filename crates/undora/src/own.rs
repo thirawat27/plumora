@@ -37,7 +37,8 @@ pub fn set_face() -> Result<String, String> {
     }
     std::fs::create_dir_all(PICTURES).map_err(|error| format!("{PICTURES}: {error}"))?;
     let file = Path::new(PICTURES).join(&name);
-    std::fs::write(&file, picture).map_err(|error| format!("{}: {error}", file.display()))?;
+    undora_shared::files::write_whole(&file, &picture)
+        .map_err(|error| format!("{}: {error}", file.display()))?;
     Ok(format!("{name} has a new picture"))
 }
 

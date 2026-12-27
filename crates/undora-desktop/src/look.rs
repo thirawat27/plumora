@@ -66,7 +66,7 @@ fn write_accent(style: &Style, dark: bool) -> std::io::Result<String> {
             color = hex(accent),
         );
         std::fs::create_dir_all(themes.join(&theme).join("gtk-3.0"))?;
-        std::fs::write(themes.join(&theme).join("gtk-3.0/gtk.css"), old)?;
+        write_whole(&themes.join(&theme).join("gtk-3.0/gtk.css"), old.as_bytes())?;
     }
     crate::style::forget_others(&themes, "Undora", &theme)?;
     Ok(theme)
@@ -221,14 +221,21 @@ pub fn write_frames(style: &Style, dark: bool) -> std::io::Result<()> {
         text += &format!("border.width: {}\nwindow.active.border.color: {accent}\n", style.frame);
     }
     let place = home.join(".config/labwc/themerc-override");
-    let is_ours = std::fs::read_to_string(&place).is_ok_and(|there| there.starts_with(MADE));
-    if !text.is_empty() && (is_ours || !place.exists()) {
-        std::fs::create_dir_all(home.join(".config/labwc"))?;
-        std::fs::write(&place, format!("{MADE}\n{text}"))?;
-    } else if is_ours {
-        std::fs::remove_file(&place)?;
-    }
+    set_frames(&place, &text)?;
     link(dark, theme, &home.join(".local/share/themes/Undora/openbox-3"))
+}
+
+/// An empty file is ours too: a full disk has left it.
+fn set_frames(place: &std::path::Path, text: &str) -> std::io::Result<()> {
+    let there = std::fs::read_to_string(place);
+    let is_ours = there.is_ok_and(|there| there.is_empty() || there.starts_with(MADE));
+    if !text.is_empty() && (is_ours || !place.exists()) {
+        std::fs::create_dir_all(place.parent().unwrap())?;
+        write_whole(place, format!("{MADE}\n{text}").as_bytes())?;
+    } else if is_ours {
+        std::fs::remove_file(place)?;
+    }
+    Ok(())
 }
 
 /// Puts the link there or takes it away; anything else in its place is not ours.
@@ -256,6 +263,26 @@ mod tests {
         assert_eq!(with_ours(&first, "").trim_end(), own);
         assert_eq!(with_ours("", ""), "");
         assert_eq!(with_ours(&format!("{}\na\nmine\n", OURS[0]), ""), "a\nmine\n");
+    }
+
+    #[test]
+    fn frames_that_a_full_disk_left_empty_come_back() {
+        let folder = std::env::temp_dir().join(format!("undora-frames-{}", std::process::id()));
+        let file = folder.join("labwc/themerc-override");
+        let there = || std::fs::read_to_string(&file).unwrap();
+        set_frames(&file, "border.width: 2\n").unwrap();
+        assert_eq!(there(), format!("{MADE}\nborder.width: 2\n"));
+        std::fs::write(&file, "").unwrap();
+        set_frames(&file, "border.width: 3\n").unwrap();
+        assert_eq!(there(), format!("{MADE}\nborder.width: 3\n"));
+        set_frames(&file, "").unwrap();
+        assert!(!file.exists());
+        // What the person wrote stays.
+        std::fs::write(&file, "border.width: 9\n").unwrap();
+        set_frames(&file, "border.width: 3\n").unwrap();
+        set_frames(&file, "").unwrap();
+        assert_eq!(there(), "border.width: 9\n");
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

@@ -398,6 +398,8 @@ impl Shell {
     }
 
     pub(super) fn turn_to(&mut self, page: Page) {
+        // The next page reads what is kept, and would forget what still waits.
+        self.settle(true);
         // A command can ask for a page that is not there.
         let page = if self.has_page(page) { page } else { Page::default() };
         (self.settings.page, self.settings.list) = (page, None);

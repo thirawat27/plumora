@@ -403,14 +403,14 @@ pub fn input(language: &str) -> Result<String, String> {
     let home = home()?;
     let folder = home.join(".config/fcitx5");
     let profile = folder.join("profile");
-    // The choice of a person who has set it up already stays.
-    if !profile.exists() {
+    // The choice of a person who has set it up already stays. An empty file is what a full disk has left.
+    if !profile.metadata().is_ok_and(|profile| profile.len() > 0) {
         let text = format!(
             "[Groups/0]\nName=Default\nDefault Layout=us\nDefaultIM={method}\n\n[Groups/0/Items/0]\nName=keyboard-us\n\
              Layout=\n\n[Groups/0/Items/1]\nName={method}\nLayout=\n\n[GroupOrder]\n0=Default\n"
         );
         std::fs::create_dir_all(&folder)
-            .and_then(|()| std::fs::write(&profile, text))
+            .and_then(|()| undora_shared::files::write_whole(&profile, text.as_bytes()))
             .map_err(|error| format!("{}: {error}", profile.display()))?;
     }
     start_alone("fcitx5", &["-d", "-r"])?;
