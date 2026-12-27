@@ -320,14 +320,19 @@ impl Shell {
     fn show_popup(&mut self, ui: &mut Ui, place: Rect, card: &Shown, look: Look, (there, away): (f32, f32)) {
         let corners = self.style.corners as f32 * 4.0 / 3.0;
         let screen = ui.ctx.screen();
-        let glass = self.glass(View::Popups, screen.size()).map(|glass| glass.part_of(screen, place));
+        let behind = self.glass(View::Popups, screen.size());
+        let glass = behind.as_ref().map(|glass| glass.part_of(screen, place));
         let is_above = self.popups.corner().0;
         let draw = |shell: &mut Self, ui: &mut Ui| {
             for edge in (1..=card.others.min(2)).rev() {
                 let (by, down) = (edge as f32 * 10.0, if is_above { 1.0 } else { -1.0 } * edge as f32 * EDGE);
                 let below =
                     rect(place.min.x + by, place.min.y + down, place.width() - 2.0 * by, place.height());
-                Panel::new(("below", card.message.id, edge), below).corners(corners).show(ui, |_| {});
+                Panel::new(("below", card.message.id, edge), below).corners(corners).show(ui, |ui| {
+                    if let Some(glass) = &behind {
+                        glass.part_of(screen, below).paint(ui, below, corners);
+                    }
+                });
             }
             Panel::new(("popup", card.message.id), place).corners(corners).padding(PADDING).show(ui, |ui| {
                 if let Some(glass) = &glass {

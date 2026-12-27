@@ -164,7 +164,7 @@ impl Notices {
             self.send(Job::Serve(!is_old));
         }
         if before.is_none_or(|(_, before, _)| before != has_signs) {
-            self.send(Job::Signs(has_signs && !is_old));
+            self.send(Job::Signs(has_signs));
         }
         if let Some(shared) = &self.shared {
             shared.open().rest = rest;

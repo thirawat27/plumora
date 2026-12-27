@@ -84,15 +84,32 @@ fn marks(text: &Marked, accent: Color) -> Vec<Span> {
     text.parts.iter().map(|part| Span::new(part.range.clone(), mark(part.look))).collect()
 }
 
-/// The picture of a message, which each view has in its own memory.
-fn image(ui: &mut Ui, small: &Small) -> Option<ImageId> {
-    let id = Id::new("picture of a message").with(small.number);
-    if let Some(known) = ui.ctx.get::<Option<ImageId>>(id) {
-        return Some(known);
+/// More pictures than messages can be there at once. The oldest go for new ones.
+const MOST_PICTURES: usize = 120;
+
+type Known = Rc<RefCell<Vec<(u64, ImageId)>>>;
+
+/// The pictures of messages that a view has in its own memory. What is not asked for in a while is
+/// forgotten, and the pictures would stay behind.
+fn known_images(ui: &mut Ui) -> Known {
+    let id = Id::new("pictures of messages");
+    let known = ui.ctx.get::<Known>(id);
+    ui.ctx.set(id, known.clone());
+    known
+}
+
+/// The picture of a message.
+fn image(ui: &mut Ui, known: &Known, small: &Small) -> Option<ImageId> {
+    let mut known = known.borrow_mut();
+    if let Some((_, image)) = known.iter().find(|(number, _)| *number == small.number) {
+        return Some(*image);
     }
-    let image = ui.ctx.add_image(small.side, small.side, small.pixels.clone());
-    ui.ctx.set(id, image);
-    image
+    let image = ui.ctx.add_image(small.side, small.side, small.pixels.clone())?;
+    if known.len() >= MOST_PICTURES {
+        ui.ctx.remove_image(known.remove(0).1);
+    }
+    known.push((small.number, image));
+    Some(image)
 }
 
 /// Drawings for the names that programs give their buttons.
@@ -131,6 +148,7 @@ impl Shell {
         };
         let small = TextStyle::new(12.0).max_lines(1);
         let since = self.time_since(message.when);
+        let has_name = has_name && !message.sender.name.is_empty();
         let head = if has_name { format!("{} · {since}", message.sender.name) } else { since };
         self.write(ui, line(self, area.min.y, if has_name { 90.0 } else { 34.0 }, HEAD), &head, small, quiet);
 
@@ -178,11 +196,14 @@ impl Shell {
 
     /// The picture that it brings with the logo of its program beside it, or the logo alone.
     fn show_picture(&self, ui: &mut Ui, place: Rect, message: &Notice) {
-        let own = message.picture.as_ref().and_then(|small| image(ui, small));
+        let known = known_images(ui);
+        let own = message.picture.as_ref().and_then(|small| image(ui, &known, small));
         let own = own.or_else(|| message.icon.as_deref().and_then(|icon| picture(ui, icon)));
         let logo = message.sender.logo.as_deref().and_then(|logo| picture(ui, logo));
         // Many programs send their own logo as the picture.
-        let is_logo = |icon: &Path| message.sender.logo.as_ref().is_some_and(|logo| logo.file_stem() == icon.file_stem());
+        let is_logo = |icon: &Path| {
+            message.sender.logo.as_ref().is_some_and(|logo| logo.file_stem() == icon.file_stem())
+        };
         let is_same = message.picture.is_none() && message.icon.as_deref().is_some_and(is_logo);
         match (own, logo.filter(|_| !is_same)) {
             (Some(own), logo) => {

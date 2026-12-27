@@ -180,6 +180,7 @@ Super is the key with the Windows logo on most keyboards.
 |---|---|
 | Super | Start menu |
 | Super+A | Panel |
+| Super+N | Messages: those that have just come, or the list in the panel |
 | Super+Tab | Overview |
 | Super+I | Settings |
 | Super+E | Files |

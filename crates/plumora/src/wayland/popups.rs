@@ -30,7 +30,7 @@ impl Desktop {
             Some(view @ (View::Start | View::Quick)) if ((view == View::Quick) == is_first) == is_right => {
                 let (width, height) = shell.size(view);
                 let used: f32 = shell.popups.places.iter().map(|place| place.height() + 8.0).sum();
-                let has_room = height as f32 + BAR_ZONE as f32 + used < shell.screen.1 as f32;
+                let has_room = height as f32 + BAR_ZONE + used < shell.screen.1 as f32;
                 if style.bar_above != is_above && has_room { 0 } else { width as i32 }
             }
             _ => 0,
@@ -55,7 +55,10 @@ impl Desktop {
     pub(super) fn follow_popups(&mut self, handle: &QueueHandle<Self>) {
         let touched = self.touched.as_ref().map(|(spot, ..)| *spot);
         let is_at = |spot: Option<Spot>| spot.is_some_and(|spot| spot.view == View::Popups);
-        self.shell.popups.is_held = is_at(self.pointed) || is_at(touched);
+        // The compositor does not always say that a card below the pointer has gone.
+        let is_below = |place: &Rect| place.contains(self.pointer_at);
+        let is_pointed = is_at(self.pointed) && self.shell.popups.places.iter().any(is_below);
+        self.shell.popups.is_held = is_pointed || is_at(touched);
         for (id, key) in std::mem::take(&mut self.shell.notices.wanted) {
             self.ask_token(id, key, handle);
         }
@@ -73,7 +76,12 @@ impl Desktop {
             return;
         }
         if !self.panes.iter().any(|pane| pane.spot.view == View::Popups) {
-            self.popups = PopupsFace { corner: face.corner, stage: face.stage, middle: face.middle, ..Default::default() };
+            self.popups = PopupsFace {
+                corner: face.corner,
+                stage: face.stage,
+                middle: face.middle,
+                ..Default::default()
+            };
             self.open(View::Popups.into(), handle);
         }
         let is_changed = std::mem::take(&mut self.shell.popups.is_changed);
