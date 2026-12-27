@@ -293,6 +293,10 @@ impl Entry {
     /// What its file says when it is on or off, and starts so late. Nothing if that of the system says it.
     fn file_for(&self, on: bool, delay: u32) -> Option<String> {
         let as_system = self.system.as_ref().and_then(|text| World::delay_of(text)).unwrap_or(0) == delay;
+        // What the person has written into a file of their own stays.
+        let plain = |text: &str| with(text, &["Hidden", ENABLED, DELAY].map(|key| (key, None)));
+        let as_system =
+            as_system && self.system.as_ref().is_some_and(|text| plain(text) == plain(&self.text));
         if on && as_system && !self.is_own {
             let system = self.system.as_deref().unwrap_or_default();
             let is_on = values(system).get("Hidden") != Some(&"true")
@@ -644,6 +648,16 @@ mod tests {
         again = world().read("a.desktop", Some(late), None).unwrap();
         assert!(again.is_on && again.is_own && again.delay == 20);
         assert_eq!(again.file_for(true, 0), Some(file("")));
+    }
+
+    #[test]
+    fn what_the_person_has_written_stays() {
+        let own = file("").replace("Exec=sh -c a", "Exec=sh -c mine");
+        let off = world().read("a.desktop", Some(own.clone()), Some(file(""))).unwrap();
+        let off = off.file_for(false, 0).unwrap();
+        let again = world().read("a.desktop", Some(off), Some(file(""))).unwrap();
+        // On again it is as it was, and not that of the system.
+        assert_eq!(again.file_for(true, 0), Some(own));
     }
 
     #[test]

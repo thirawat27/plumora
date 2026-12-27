@@ -320,6 +320,9 @@ impl Desktop {
 
     /// The program that is dragged from has said what it is.
     pub(super) fn hear_guest(&mut self) {
+        if std::mem::take(&mut self.shell.desk.has_new_way) {
+            self.tell_way();
+        }
         let Some((turn, text)) = self.shell.desk.answer.take() else { return };
         let Some(guest) = self.transfer.guest.as_mut().filter(|_| self.transfer.turn == turn) else { return };
         let list = List::read(&text);
@@ -370,8 +373,9 @@ impl Desktop {
         }
         let Some(guest) = self.transfer.guest.take() else { return };
         let way = guest.way;
-        // It ends well only if it was taken.
-        if way.is_some() {
+        let files = self.shell.desk.over.as_ref().is_some_and(|over| !over.files.is_empty());
+        // It ends well only if it was taken. After an answer that never came nothing was.
+        if way.is_some() && (files || !guest.addresses.is_empty()) {
             guest.offer.finish();
         }
         guest.offer.destroy();
@@ -402,7 +406,8 @@ impl List {
         let mut list = Self::default();
         for line in text.split(['\n', '\r', '\0']).map(str::trim).filter(|line| !line.is_empty()) {
             match path_of(line) {
-                Some(path) if path.is_absolute() => list.files.push(path),
+                // Without a `/` at its end: with it a link would be the folder to which it leads.
+                Some(path) if path.is_absolute() => list.files.push(path.components().collect()),
                 _ if line == "cut" => list.is_cut = true,
                 _ if line.starts_with("https://") || line.starts_with("http://") => {
                     list.addresses.push(line.to_string());
@@ -611,6 +616,15 @@ mod tests {
         assert_eq!(list.addresses, ["https://undora.org/x"]);
         assert!(!list.is_cut);
         assert_eq!(List::read(b""), List::default());
+    }
+
+    #[test]
+    fn a_link_with_a_line_behind_it_is_still_a_link() {
+        // With a `/` at its end the system would take the folder to which it leads.
+        for text in ["file:///home/a/link/", "file:///home/a/link//", "file:///home/a/link/."] {
+            assert_eq!(List::read(text.as_bytes()).files[0].as_os_str(), "/home/a/link", "{text}");
+        }
+        assert_eq!(List::read(b"file:///").files[0].as_os_str(), "/");
     }
 
     #[test]

@@ -828,6 +828,7 @@ pub enum Word {
     NoCalendar,
     CalendarFiles,
     CalendarFilesNote,
+    OtherDisk,
 }
 
 impl Word {
@@ -1639,6 +1640,7 @@ impl Word {
             Self::NoCalendar => ["There is no calendar at this address", "ไม่พบปฏิทินที่ที่อยู่นี้", "لا يوجد تقويم في هذا العنوان", "Unter dieser Adresse ist kein Kalender", "No hay ningún calendario en esta dirección", "Aucun calendrier à cette adresse", "Tidak ada kalender di alamat ini", "Nessun calendario a questo indirizzo", "このアドレスにカレンダーがありません", "이 주소에는 캘린더가 없습니다", "Não há calendário neste endereço", "По этому адресу нет календаря", "Không có lịch ở địa chỉ này", "此地址没有日历"],
             Self::CalendarFiles => ["Folder with calendars", "โฟลเดอร์ปฏิทิน", "مجلد التقاويم", "Ordner mit Kalendern", "Carpeta de calendarios", "Dossier des calendriers", "Folder kalender", "Cartella dei calendari", "カレンダーのフォルダー", "캘린더 폴더", "Pasta de calendários", "Папка с календарями", "Thư mục lịch", "日历文件夹"],
             Self::CalendarFilesNote => ["Files that end in .ics and are put there are shown in the calendar.", "ไฟล์ที่ลงท้ายด้วย .ics ในโฟลเดอร์นี้จะแสดงในปฏิทิน", "تظهر في التقويم الملفات المنتهية بـ .ics الموضوعة هناك.", "Dateien mit der Endung .ics in diesem Ordner erscheinen im Kalender.", "Los archivos .ics que pongas ahí aparecen en el calendario.", "Les fichiers .ics placés là apparaissent dans le calendrier.", "Berkas .ics yang ditaruh di sana tampil di kalender.", "I file .ics messi lì compaiono nel calendario.", "ここに置いた .ics ファイルはカレンダーに表示されます。", "이 폴더에 넣은 .ics 파일이 캘린더에 표시됩니다.", "Os arquivos .ics colocados ali aparecem no calendário.", "Файлы .ics из этой папки видны в календаре.", "Các tệp .ics đặt ở đó sẽ hiện trong lịch.", "放入此文件夹的 .ics 文件会显示在日历中。"],
+            Self::OtherDisk => ["This is another disk, so nothing on it was deleted.", "นี่เป็นอีกดิสก์หนึ่ง จึงไม่ได้ลบอะไรในนั้น", "هذا قرص آخر، لذلك لم يُحذف منه شيء.", "Das ist ein anderer Datenträger, darauf wurde nichts gelöscht.", "Es otro disco, así que no se ha borrado nada de él.", "C’est un autre disque, rien n’y a été supprimé.", "Ini disk lain, jadi tidak ada isinya yang dihapus.", "È un altro disco, quindi non vi è stato eliminato nulla.", "別のディスクのため、中身は何も削除していません。", "다른 디스크이므로 그 안의 내용은 삭제하지 않았습니다.", "É outro disco, por isso nada nele foi excluído.", "Это другой диск, на нём ничего не удалено.", "Đây là một đĩa khác nên không có gì trong đó bị xóa.", "这是另一个磁盘，其中的内容没有删除。"],
         }
     }
 }

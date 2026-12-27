@@ -482,11 +482,7 @@ fn take_in(new: &Path, archive: &Path, share: &Path) -> Result<Vec<(Kind, String
     for (folder, name, kinds) in found.into_iter().take(MOST) {
         let place = share.join(if kinds.contains(&Kind::Programs) { "themes" } else { "icons" });
         fs::create_dir_all(&place)?;
-        let (place, old) = (place.join(&name), new.join(format!(".old-{name}")));
-        if place.symlink_metadata().is_ok() {
-            fs::rename(&place, &old)?;
-        }
-        fs::rename(&folder, &place).inspect_err(|_| _ = fs::rename(&old, &place))?;
+        crate::files::change_places(&folder, &place.join(&name))?;
         added.extend(kinds.into_iter().map(|kind| (kind, name.clone())));
     }
     Ok(added)
@@ -589,6 +585,7 @@ mod tests {
         assert_eq!(take("/Oak.tar.xz").unwrap(), [(Kind::Programs, name("Oak"))]);
         assert!(share.join("themes/Oak/gtk-3.20/gtk.css").is_file());
         assert!(!share.join("themes/Oak/gtk-3.0").exists());
+        assert_eq!(fs::read_dir(share.join("themes/Oak")).unwrap().count(), 1);
         fill(&[("a/readme", "")]);
         assert!(take("/a.zip").is_err());
         fs::remove_dir_all(&folder).unwrap();
