@@ -41,10 +41,10 @@ impl Shell {
             Kind::Clock { zone, name, .. } if name.is_empty() => things::name_of_zone(zone),
             Kind::Clock { name, .. } => name.clone(),
             Kind::Photo(path) => path.file_name().unwrap_or_default().to_string_lossy().into_owned(),
-            Kind::Note(name) => {
+            Kind::Note(_) => {
                 let note = self.things.notes.get(&thing.id);
                 let first = note.and_then(|note| note.text.lines().find(|line| !line.trim().is_empty()));
-                first.map_or_else(|| name.clone(), |line| line.trim().chars().take(60).collect())
+                first.map_or_else(String::new, |line| line.trim().chars().take(60).collect())
             }
             Kind::Launcher(app) => return (self.app_name(app), kind),
             Kind::Extension(id) => return (self.extra(id).map_or(id, |one| &one.name).to_string(), kind),

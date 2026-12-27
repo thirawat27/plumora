@@ -95,6 +95,8 @@ impl Shell {
         let style = TextStyle::new(13.0).max_lines(1);
         for (index, (word, icon, state, part)) in lines.into_iter().enumerate() {
             let row = rect(area.min.x, area.min.y + high * index as f32, area.width(), high);
+            let name = Id::new(("line", index));
+            told(ui, name, Role::Label, row, &format!("{} {state}", self.say(word)));
             let sign = self.turn(row, rect(row.min.x, row.center().y - 10.0, 20.0, 20.0));
             ui.painter().icon(sign.center(), 19.0, icon, accent);
             let line = rect(row.min.x + 32.0, row.min.y + 6.0, row.width() - 32.0, 20.0);

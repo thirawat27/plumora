@@ -221,10 +221,7 @@ impl Shell {
         let place = column.place(42.0);
         let is_question = !on || !asks.is_empty();
         let (r, ink) = tile(ui, "turn", place, is_question);
-        let word = match (is_question, rights.is_empty()) {
-            (false, _) => Word::Off,
-            (true, _) => Word::TurnOn,
-        };
+        let word = if is_question { Word::TurnOn } else { Word::Off };
         label(ui, place, self.say(word), TextStyle::new(14.0).weight(Weight::Bold).max_lines(1), ink, 0.5);
         ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
         if r.clicked {

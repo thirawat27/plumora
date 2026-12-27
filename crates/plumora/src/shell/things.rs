@@ -7,6 +7,7 @@ mod photo;
 
 use super::extras::{Popup, forget_images, image_of, tidy_images};
 use super::*;
+use crate::shell::column::told;
 use crate::things::{self, CLOCK, Kind, Place, Thing};
 use alovira::access::{AccessNode, Role};
 use meter::Meter;
@@ -534,7 +535,9 @@ impl Shell {
                 let bold = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
                 let color = ui.surface.text();
                 let title = rect(area.min.x + 6.0, area.min.y, area.width() - 12.0, 28.0);
-                self.write(ui, title, &self.language.month(now.year, now.month), bold, color);
+                let month = self.language.month(now.year, now.month);
+                self.write(ui, title, &month, bold, color);
+                told(ui, Id::new("month"), Role::Label, area, &format!("{} {month}", now.day));
                 self.days(ui, area, 0);
             }
             Kind::Media => self.draw_media(ui, area),
@@ -561,6 +564,8 @@ impl Shell {
             (false, false) => (name, String::new()),
         };
         let first = if second.is_empty() { first.to_string() } else { format!("{first} · {second}") };
+        let time = now.time(self.style.half_days);
+        told(ui, Id::new("time"), Role::Label, area, &format!("{first} {time}"));
         let bold = |size: f32| TextStyle::new(size).weight(Weight::Bold).max_lines(1);
         if !hands {
             let time = rect(area.min.x, area.min.y, area.width(), 46.0);
@@ -594,8 +599,6 @@ impl Shell {
         ui.painter().fill(Rect::from_center_size(middle, Vec2::splat(9.0)), Corners::Capsule, accent);
         let line = rect(area.min.x, area.max.y - 24.0, area.width(), 24.0);
         label(ui, line, &first, bold(13.5), color, 0.5);
-        let time = now.time(self.style.half_days);
-        ui.describe(|| AccessNode::new(Id::new("time"), Role::Label, area, format!("{first} {time}")));
     }
 
     fn draw_launcher(&mut self, ui: &mut Ui, area: Rect, id: &str) {
@@ -628,6 +631,7 @@ impl Shell {
         let quiet = ui.surface.secondary();
         let line = self.turn(area, rect(area.min.x + 54.0, area.min.y, area.width() - 58.0, area.height()));
         self.label(ui, line, self.say(Word::Music), TextStyle::new(14.0).max_lines(1), quiet);
+        told(ui, Id::new("music"), Role::Label, area, self.say(Word::Music));
     }
 
     /// The players tell it themselves, so nobody has to ask again and again.
@@ -672,6 +676,7 @@ impl Shell {
         let state = if self.is_extra_on(id) { self.why_ended(id) } else { self.say(Word::Off).to_string() };
         let line = rect(area.min.x, sign.max.y + 28.0, area.width(), 20.0);
         label(ui, line, &state, TextStyle::new(12.0).max_lines(1), quiet, 0.5);
+        told(ui, Id::new("extension"), Role::Label, area, &format!("{name} {state}"));
     }
 
     // ---- Notes
@@ -709,12 +714,19 @@ impl Shell {
             return;
         }
         let file = things::notes().map(|folder| folder.join(format!("{name}.txt")));
-        // It is small, or somebody else has put something large there.
-        let is_small =
-            |file: &PathBuf| file.metadata().is_ok_and(|about| about.is_file() && about.len() < 1 << 20);
-        let text =
-            file.filter(is_small).and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default();
-        self.things.notes.insert(id, Note { text, due: None });
+        let Some(file) = file.filter(|file| std::fs::symlink_metadata(file).is_ok()) else {
+            self.things.notes.insert(id, Note { text: String::new(), due: None });
+            return;
+        };
+        let is_small = file.metadata().is_ok_and(|about| about.is_file() && about.len() < 1 << 20);
+        let text = is_small.then(|| std::fs::read_to_string(&file).ok()).flatten();
+        if text.is_none() {
+            // Somebody else has put something there that is no note. It stays as it is, and this one gets a
+            // file of its own.
+            eprintln!("{}: this is no text, and is left alone", file.display());
+            self.change_thing(id, |thing| thing.kind = new_note());
+        }
+        self.things.notes.insert(id, Note { text: text.unwrap_or_default(), due: None });
     }
 
     /// Writes the notes whose hand rests, or this one at once.

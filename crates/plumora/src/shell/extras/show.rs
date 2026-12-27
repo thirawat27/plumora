@@ -2,6 +2,8 @@
 
 use super::*;
 use crate::extensions::talk::{Button, Ink};
+use crate::shell::column::told;
+use alovira::access::{AccessNode, Role};
 use std::f32::consts::TAU;
 
 /// What a view of extensions shows.
@@ -170,6 +172,9 @@ impl Shell {
             let Some(sign) = self.extras.shown.get(id).and_then(|shown| shown.bar.clone()) else { continue };
             let is_open = self.open == Some(View::Extra) && self.extras.popup == Some(Popup::Of(id.clone()));
             let r = spot(ui, ("extra", id), place, is_open);
+            let name = self.extra(id).map(|manifest| &manifest.name[..]).unwrap_or_default();
+            let hint = if sign.hint.is_empty() { name } else { &sign.hint };
+            told(ui, r.id, Role::Button, place, format!("{hint} {}", sign.text).trim());
             let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
             let mut text = place.shrink(10.0);
             if !sign.icon.is_empty() || sign.text.is_empty() {
@@ -253,6 +258,11 @@ impl Shell {
             let corner = vec2((width + 8.0) * (index % 2) as f32, 8.0 + TILE * (index / 2) as f32);
             let place = self.turn(area, rect(area.min.x + corner.x, top + corner.y, width, 52.0));
             let (r, color) = tile(ui, ("extra", &id), place, sign.on);
+            ui.describe(|| {
+                AccessNode::new(r.id, Role::Switch, place, sign.text.as_str())
+                    .toggled(sign.on)
+                    .value(sign.state.as_str())
+            });
             let icon = self.turn(place, rect(place.min.x + 12.0, place.min.y + 17.0, 18.0, 18.0));
             if !self.show_extra_sign(ui, &id, icon, &sign.icon, color) {
                 show_drawing(ui, icon.expand(3.0), "extensions");
@@ -386,6 +396,7 @@ impl Shell {
         for (index, (id, action)) in actions.iter().enumerate() {
             let place = rect(area.min.x, top, area.width(), LINE - 2.0);
             let r = spot(ui, ("action", index), place, false);
+            told(ui, r.id, Role::MenuItem, place, &action.name);
             let icon = self.turn(place, rect(place.min.x + 10.0, place.min.y + 9.0, 20.0, 20.0));
             if !self.show_extra_sign(ui, id, icon, &action.icon, color) {
                 show_drawing(ui, icon, "extensions");
@@ -489,6 +500,11 @@ impl Shell {
         let bold = usual.weight(Weight::Bold);
         // A little away from the edge, where the ground of a button begins.
         let inner = rect(place.min.x + 4.0, place.min.y, place.width() - 8.0, place.height());
+        if let Some(words) = words_of(row) {
+            let role = if matches!(row, Line::Title(_)) { Role::Heading } else { Role::Label };
+            let own = ui.name(("words", name));
+            told(ui, own, role, place, &words);
+        }
         match row {
             Line::Title(text) => self.write(ui, inner, text, bold, color),
             Line::Text(text, ink, is_bold) => {
@@ -514,8 +530,12 @@ impl Shell {
                 write(ui, line, note, TextStyle::new(13.0).max_lines(1), quiet, 0.5);
             }
             Line::Item { id: own, icon, title, text, end, on } => {
-                if !own.is_empty() && spot(ui, ("item", name), place, *on).clicked {
-                    events.push((own.clone(), None));
+                if !own.is_empty() {
+                    let r = spot(ui, ("item", name), place, *on);
+                    told(ui, r.id, Role::Button, place, &[&title[..], text, end].join(" "));
+                    if r.clicked {
+                        events.push((own.clone(), None));
+                    }
                 } else if *on {
                     ui.painter().fill(place, 10.0, self.tint());
                 }
@@ -569,6 +589,8 @@ impl Shell {
                         TextStyle::new(13.0).max_lines(1),
                         ink,
                     );
+                    let words = if button.text.is_empty() { &button.icon } else { &button.text };
+                    told(ui, r.id, Role::Button, own, words);
                     if r.clicked {
                         events.push((button.id.clone(), None));
                     }
@@ -580,6 +602,7 @@ impl Shell {
                 self.write(ui, self.turn(place, line), text, usual, color);
                 let end = self.turn(place, rect(place.max.x - 54.0, place.center().y - 12.0, 44.0, 24.0));
                 self.show_switch(ui, r.id, end, *on);
+                ui.describe(|| AccessNode::new(r.id, Role::Switch, place, text.as_str()).toggled(*on));
                 if r.clicked {
                     events.push((own.clone(), Some((Value::from(!on), false))));
                 }
@@ -677,6 +700,17 @@ fn need_of(ui: &mut Ui, button: &Button) -> f32 {
     let text = width_of(ui, &button.text, &TextStyle::new(13.0).max_lines(1), 400.0);
     let sign = if button.icon.is_empty() { 0.0 } else { 18.0 };
     text + sign + if sign > 0.0 && text > 0.0 { 8.0 } else { 0.0 } + 24.0
+}
+
+/// What a reader says about a row that is only read.
+fn words_of(row: &Line) -> Option<String> {
+    Some(match row {
+        Line::Title(text) | Line::Text(text, ..) => text.clone(),
+        Line::Value { text, note, .. } => format!("{text} {note}"),
+        Line::Item { id, title, text, end, .. } if id.is_empty() => format!("{title} {text} {end}"),
+        Line::Progress { text, value } => format!("{text} {:.0} %", value * 100.0),
+        _ => return None,
+    })
 }
 
 fn heights(ui: &mut Ui, rows: &[Line], width: f32) -> f32 {

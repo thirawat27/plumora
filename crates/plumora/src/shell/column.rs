@@ -7,6 +7,11 @@ use alovira::access::{AccessNode, Role};
 pub(super) const ROW: f32 = 52.0;
 const GAP: f32 = 12.0;
 
+/// What a screen reader says about something that is drawn here.
+pub(super) fn told(ui: &mut Ui, id: Id, role: Role, place: Rect, name: &str) {
+    ui.describe(|| AccessNode::new(id, role, place, name));
+}
+
 /// Goes down a page, row by row.
 pub(super) struct Column {
     /// All of it, as wide as the rows.

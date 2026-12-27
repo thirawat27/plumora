@@ -5,7 +5,7 @@ use alovira::input::Event;
 
 /// A shell on one screen, which writes nothing: only what the tests look at is in it.
 fn shell(all: Vec<Thing>) -> Shell {
-    let mut shell = Shell { screen: (1280, 800), ..Shell::default() };
+    let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Shell::default() };
     let rooms = HashMap::from([(7, vec2(1280.0, 740.0))]);
     shell.things.screens = all.iter().map(|thing| (thing.id, 7)).collect();
     shell.things.rooms = rooms;
@@ -68,7 +68,9 @@ fn a_thing_goes_where_the_hand_lets_it_go() {
     assert_eq!(shell.thing_corner(3 | GHOST, 7), before + vec2(200.0, 90.0));
     show(&mut shell, vec![Event::PointerUp]);
     assert_eq!(shell.moved_thing(), None);
-    assert_eq!(shell.thing_corner(3, 7), before + vec2(200.0, 90.0));
+    // It lines up with the others, a few points away at most.
+    let away = shell.thing_corner(3, 7) - before - vec2(200.0, 90.0);
+    assert!(away.length() < 8.0, "{away:?}");
 }
 
 #[test]

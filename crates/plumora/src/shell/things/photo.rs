@@ -49,6 +49,7 @@ impl Shell {
             let quiet = ui.surface.secondary();
             label(ui, line, self.say(Word::OwnPicture), TextStyle::new(13.0).max_lines(1), quiet, 0.5);
         }
+        told(ui, Id::new("photo"), Role::Image, area, self.say(Word::PhotoFrame));
         if is_ghost {
             return;
         }

@@ -206,7 +206,7 @@ impl Shell {
         if self.is_extra_on(id) != on {
             self.switch_extra(id, on);
         }
-        if self.extras.page.as_deref() == Some(id) && self.open != Some(View::Settings) {
+        if on && !self.is_extra_on(id) {
             self.show_settings(Page::Extensions);
             self.extras.page = Some(id.to_string());
         }
@@ -396,7 +396,7 @@ impl Shell {
         let why = self.why_ended(id);
         let name = self.extra(id).map_or(id, |manifest| &manifest.name).to_string();
         self.turn_extra_off(id);
-        self.show_message(&name, &title, &why);
+        self.show_message(&name, &name, &format!("{title}\n{why}"));
     }
 
     /// The reason in the language of the person.

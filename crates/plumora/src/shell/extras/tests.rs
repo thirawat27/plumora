@@ -5,25 +5,18 @@ const ID: &str = "org.example.hello";
 
 /// A shell with an extension that is on, and whose program does not run.
 fn shell(needs: &str, allowed: Vec<Right>) -> Shell {
-    let folder = std::env::temp_dir().join(format!("plumora-extras-{}-{}", std::process::id(), needs.len()));
-    std::fs::create_dir_all(&folder).unwrap();
     let text = format!(
         r#"{{"plumora":1,"id":"{ID}","version":"1","name":"Hello","run":["./x"],
             "shows":["bar","tile","desktop","search"],{needs}
             "settings":[{{"name":"large","type":"switch","label":"Large","usual":true}}]}}"#
     );
-    std::fs::write(folder.join("extension.json"), text).unwrap();
-    let manifest = manifest(&folder);
-    std::fs::remove_dir_all(&folder).unwrap();
-    let mut shell = Shell { screen: (1280, 800), ..Shell::default() };
+    let manifest = crate::extensions::manifest::from_text(&text, &["en"]);
+    let folder = PathBuf::from("/nowhere");
+    let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Shell::default() };
     shell.extras.all = vec![Installed { id: ID.to_string(), folder, is_ours: false, manifest }];
     shell.extras.choices.insert(ID.to_string(), Choice { on: true, allowed, ..Choice::default() });
     shell.extras.shown.insert(ID.to_string(), Shown::default());
     shell
-}
-
-fn manifest(folder: &Path) -> Result<Manifest, String> {
-    crate::extensions::manifest::read(folder, &["en"])
 }
 
 fn say(shell: &mut Shell, line: &str) {

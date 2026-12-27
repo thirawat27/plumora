@@ -109,10 +109,29 @@ mod tests {
 
     #[test]
     fn our_files_are_right() {
-        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../files/usr/share/plumora/extensions");
-        for name in ["weather", "breaks", "world-time"] {
+        const FILES: [(&str, &str); 3] = [
+            (
+                "weather",
+                include_str!(
+                    "../../../../files/usr/share/plumora/extensions/org.plumora.weather/extension.json"
+                ),
+            ),
+            (
+                "breaks",
+                include_str!(
+                    "../../../../files/usr/share/plumora/extensions/org.plumora.breaks/extension.json"
+                ),
+            ),
+            (
+                "world-time",
+                include_str!(
+                    "../../../../files/usr/share/plumora/extensions/org.plumora.world-time/extension.json"
+                ),
+            ),
+        ];
+        for (name, text) in FILES {
             let id = format!("org.plumora.{name}");
-            let mut own = manifest::read(&folder.join(&id), &["en"]).unwrap();
+            let mut own = manifest::from_text(text, &["en"]).unwrap();
             assert_eq!(
                 (own.id.as_str(), &own.run[..]),
                 (id.as_str(), &["plumora", "extension", "run", name].map(String::from)[..])

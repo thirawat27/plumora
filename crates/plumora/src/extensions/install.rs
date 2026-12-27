@@ -209,7 +209,9 @@ const BLOCK: usize = 512;
 fn untar(bytes: &[u8], files: &mut Files) -> Result<(), String> {
     let broken = || "this is no .zip or .tar file, or it is damaged".to_string();
     let (mut at, mut long) = (0, None);
-    while let Some(head) = bytes.get(at..at + BLOCK) {
+    loop {
+        // Without its end it was cut off, and files may be missing.
+        let head = bytes.get(at..at + BLOCK).ok_or_else(broken)?;
         if head.iter().all(|byte| *byte == 0) {
             break;
         }
