@@ -138,8 +138,7 @@ impl Desktop {
             format!("{}\t{}\t{title}\n", window.number, clean(&window.app))
         });
         let text: String = lines.take(100).collect();
-        if let Err(error) = UnixDatagram::unbound().and_then(|socket| socket.send_to(text.as_bytes(), place))
-        {
+        if let Err(error) = crate::page::tell(place, &text) {
             eprintln!("{}: {error}", place.display());
         }
     }

@@ -1,11 +1,10 @@
 //! What another program shows or asks, in the look of the settings. See `undora_shared::page`.
 
 use super::*;
-use crate::page::{HERE, PAGE, is_there};
+use crate::page::{HERE, PAGE, is_there, tell};
 use alovira::input::Key;
 use compare::{Look, Side};
 use std::collections::VecDeque;
-use std::os::unix::net::UnixDatagram;
 use std::time::Instant;
 use undora_shared::page::{Answer, Field, Mark, Page, Row, Way};
 
@@ -152,13 +151,12 @@ impl Shell {
             if !is_ours(file, PAGE) {
                 return Err("this is no page".into());
             }
-            let page = std::fs::read_to_string(file)?;
+            let page = crate::page::read(file)?;
             // The program may be ended at any time, and then nobody else would take it away.
             _ = std::fs::remove_file(file);
             self.add_page(Page::from_text(&page), place.clone());
         }
-        UnixDatagram::unbound()?.send_to(HERE.as_bytes(), &place)?;
-        Ok(())
+        Ok(tell(&place, HERE)?)
     }
 
     /// A question comes before what is only being done.
@@ -242,12 +240,7 @@ impl Shell {
         let Some(mut first) = self.pages.all.pop_front() else { return };
         // An empty one says that the page was closed.
         let text = answer.map_or(String::new(), |answer| answer.to_text());
-        let sent = UnixDatagram::unbound().and_then(|socket| {
-            // The program can be slow, but the desktop never waits.
-            socket.set_nonblocking(true)?;
-            socket.send_to(text.as_bytes(), &first.place)
-        });
-        if let Err(error) = sent {
+        if let Err(error) = tell(&first.place, &text) {
             eprintln!("{}: {error}", first.place.display());
         }
         first.values.iter_mut().for_each(String::clear);
@@ -654,6 +647,7 @@ mod tests {
     use super::body::LABEL;
     use super::*;
     use alovira::input::Event;
+    use std::os::unix::net::UnixDatagram;
 
     /// A program that waits for the answer.
     struct Program {
