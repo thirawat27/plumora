@@ -49,6 +49,10 @@ pub enum Word {
     DiskIsGone,
     SystemSays,
     ChoosePassword,
+    FromFile,
+    FromCamera,
+    LookHere,
+    OnceMore,
 }
 
 impl Word {
@@ -91,6 +95,10 @@ impl Word {
             Self::DiskIsGone => ["The disk could not be read or written. Plug it in again, then try once more.", "อ่านหรือเขียนดิสก์ไม่ได้ ถอดแล้วเสียบใหม่ จากนั้นลองอีกครั้ง", "تعذّرت القراءة من القرص أو الكتابة عليه. أعد توصيله ثم حاول مجددًا.", "Der Datenträger ließ sich nicht lesen oder beschreiben. Stecken Sie ihn neu an und versuchen Sie es noch einmal.", "No se pudo leer o escribir en el disco. Vuelva a conectarlo e inténtelo otra vez.", "Impossible de lire ou d’écrire sur le disque. Rebranchez-le, puis réessayez.", "Disk tidak dapat dibaca atau ditulis. Colokkan lagi, lalu coba sekali lagi.", "Il disco non può essere letto o scritto. Ricollegalo e riprova.", "ディスクを読み書きできませんでした。接続し直してからもう一度試してください。", "디스크를 읽거나 쓸 수 없습니다. 다시 연결한 뒤 한 번 더 시도하세요.", "Não foi possível ler ou gravar no disco. Conecte-o de novo e tente outra vez.", "Не удалось прочитать диск или записать на него. Подключите его заново и попробуйте ещё раз.", "Không đọc hoặc ghi được đĩa. Hãy cắm lại rồi thử lần nữa.", "无法读写磁盘。请重新插入，然后再试一次。"],
             Self::SystemSays => ["What the system says", "ข้อความจากระบบ", "ما يقوله النظام", "Was das System meldet", "Lo que dice el sistema", "Ce que dit le système", "Pesan dari sistem", "Che cosa dice il sistema", "システムのメッセージ", "시스템 메시지", "O que o sistema diz", "Сообщение системы", "Thông báo của hệ thống", "系统信息"],
             Self::ChoosePassword => ["Choose a password first", "ตั้งรหัสผ่านก่อน", "اختر كلمة مرور أولًا", "Wählen Sie zuerst ein Passwort", "Elija primero una contraseña", "Choisissez d’abord un mot de passe", "Pilih kata sandi dahulu", "Scegli prima una password", "先にパスワードを決めてください", "먼저 암호를 정하세요", "Escolha primeiro uma senha", "Сначала придумайте пароль", "Hãy đặt mật khẩu trước", "请先设置密码"],
+            Self::FromFile => ["A picture that is there already", "เลือกรูปที่มีอยู่แล้ว", "صورة موجودة بالفعل", "Ein Bild, das schon da ist", "Una imagen que ya existe", "Une image déjà présente", "Gambar yang sudah ada", "Un’immagine già presente", "すでにある画像", "이미 있는 사진", "Uma imagem que já existe", "Уже готовая картинка", "Ảnh đã có sẵn", "已有的图片"],
+            Self::FromCamera => ["Take one with the camera", "ถ่ายด้วยกล้อง", "التقاط صورة بالكاميرا", "Eins mit der Kamera aufnehmen", "Hacer una con la cámara", "En prendre une avec la caméra", "Ambil dengan kamera", "Scattane una con la fotocamera", "カメラで撮る", "카메라로 찍기", "Tirar uma com a câmera", "Снять камерой", "Chụp bằng máy ảnh", "用摄像头拍一张"],
+            Self::LookHere => ["Look into the camera…", "มองที่กล้อง…", "انظر إلى الكاميرا…", "Bitte in die Kamera schauen…", "Mira a la cámara…", "Regardez la caméra…", "Lihat ke kamera…", "Guarda nella fotocamera…", "カメラを見てください…", "카메라를 봐 주세요…", "Olhe para a câmera…", "Посмотрите в камеру…", "Hãy nhìn vào máy ảnh…", "请看摄像头…"],
+            Self::OnceMore => ["Once more", "ถ่ายใหม่", "مرة أخرى", "Noch einmal", "Otra vez", "Encore une fois", "Sekali lagi", "Ancora una volta", "もう一度", "다시 찍기", "Mais uma vez", "Ещё раз", "Chụp lại", "再拍一次"],
         }
     }
 
@@ -179,6 +187,10 @@ mod tests {
             DiskIsGone,
             SystemSays,
             ChoosePassword,
+            FromFile,
+            FromCamera,
+            LookHere,
+            OnceMore,
         ] {
             assert!(word.all().iter().all(|text| !text.contains("{}") && !text.is_empty()), "{word:?}");
         }

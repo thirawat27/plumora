@@ -18,6 +18,7 @@ URL: https://github.com/thirawat27/plumora
 Requires: /usr/bin/awk /usr/bin/cliphist /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
 Requires: /usr/bin/foot /usr/bin/fuzzel /usr/bin/grim /usr/bin/gsettings /usr/bin/gtklock /usr/bin/labwc
 Requires: /usr/bin/mako /usr/bin/notify-send /usr/bin/pgrep /usr/bin/pkexec /usr/bin/pw-play /usr/bin/rsvg-convert
+Requires: /usr/bin/pw-cat /usr/bin/pw-cli /usr/bin/pw-dump /usr/bin/pw-metadata /usr/bin/pw-record
 Requires: /usr/bin/setpriv /usr/bin/slurp /usr/bin/swayidle /usr/bin/thunar /usr/bin/wl-copy /usr/bin/wlopm
 Requires: /usr/bin/wlr-randr /usr/bin/wpctl /usr/bin/wtype /usr/bin/xdg-open /usr/bin/xdg-user-dirs-update
 Requires: /usr/bin/gzip /usr/bin/xfconf-query /usr/bin/zenity /usr/bin/Xwayland

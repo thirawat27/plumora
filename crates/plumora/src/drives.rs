@@ -39,6 +39,11 @@ impl Sort {
         (Self::Player, "player"),
     ];
 
+    /// Whether it comes over the USB, which has a sound of its own for that.
+    pub fn is_heard(self) -> bool {
+        matches!(self, Self::Stick | Self::Camera | Self::Player)
+    }
+
     pub fn picture(self) -> &'static str {
         match self {
             Self::Stick => "usb",
@@ -170,6 +175,8 @@ pub struct Say {
     pub device: String,
     pub buttons: Vec<(Button, String)>,
     pub is_bad: bool,
+    /// Whether something else makes the sound.
+    pub is_silent: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -718,8 +725,12 @@ fn show(bus: &Connection, say: &Say) -> zbus::Result<u32> {
         say.buttons.iter().flat_map(|(button, name)| [key(*button), name.as_str()]).collect();
     let picture = format!("/usr/share/plumora/icons/{}.svg", say.picture);
     let urgency = if say.is_bad { 2_u8 } else { 1 };
-    let hints: HashMap<&str, Value> =
-        [("urgency", Value::from(urgency)), ("category", Value::from("device"))].into();
+    let hints: HashMap<&str, Value> = [
+        ("urgency", Value::from(urgency)),
+        ("category", Value::from("device")),
+        ("suppress-sound", say.is_silent.into()),
+    ]
+    .into();
     // The text can have signs that make it bold; what stands on a stick has none.
     let text = say.text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
     let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];

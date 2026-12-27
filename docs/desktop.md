@@ -26,6 +26,7 @@ The programs that belong to the system, such as backups and trying a program out
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
   are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
   Old programs for X11 that only know the way before this one have no sign.
+- An orange sign appears while a program uses the microphone or the camera. The panel says which one.
 
 **The start menu** opens with the Super key. It has your favorites, all programs, the categories, your folders with the
 bookmarks of the file manager, and the files that you used last. Drag a favorite to another place, or move it with
@@ -57,7 +58,8 @@ it in a terminal. A folder, a file or an address opens. No shell reads the line,
 
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
-the computer, and the way to screenshots, screen recording and copying text.
+the computer, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
+five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
 
 **Messages** of programs come in a corner, with their pictures, all their buttons and a line for an answer. They stay
 while the pointer is on them, and never take the keyboard by themselves. Super+N goes to them, and without one to the
@@ -68,6 +70,11 @@ The number on the icon of a program says how many are new; programs can also sho
 one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
 a hotspot. If a network wants a login on a web page, a button opens that page. Networks of a company or a school, and all
 other details, are set up in `nm-connection-editor`. This needs NetworkManager.
+
+**Before the session ends** there are ten seconds to think again; "Power" in the settings changes that, and 0 ends it at
+once. Then the programs are asked to close. One that still has something to save, and one that must not be interrupted,
+is named: stay, or end anyway. The same question offers to restart into the firmware or another system, and to let
+somebody else log in beside you, where the computer can do that. Right-click the button to be asked without a countdown.
 
 **The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
 your nests, which are sets of programs that open together.
@@ -216,23 +223,23 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
-| Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
+| Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
 | Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | Every key of the desktop, with a search: press another one, add a second one, take one away, or set them back. Your own open a program, run a command or show a page. A key that is taken says by what, and can be taken over |
 | Connections | Network, Bluetooth, printers |
 | Phones and devices | Connect my devices |
-| Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do |
+| Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do, and the time to think before the session ends |
 | Apps | The programs for the web, mail, files, the terminal and sums. "Files open with" has those for texts, documents, pictures, music, films and code |
 | Open at login | What starts by itself, also what other programs have put there: turn it off, let it wait some seconds, start it now, add a program or a command |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
-| Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
+| Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
-| About | The version, the hardware, the name of the computer and the author |
+| About | The version, the hardware, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
 
 `plumora theme <archive>` adds icons, pointers or looks for programs from a tar or zip file, for you alone, in
 `~/.local/share`. `plumora look save <file>` keeps the look with its pictures in one file, and `plumora look take <file>`

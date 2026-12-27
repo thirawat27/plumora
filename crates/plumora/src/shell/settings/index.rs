@@ -130,14 +130,25 @@ const BESIDE: [(Page, &[Word]); 21] = [
         &[Word::SenderAllowed, Word::SenderSound, Word::SenderPublic, Word::SenderBreaksIn],
     ),
     (Page::Windows, &[Word::Stage]),
-    (Page::About, &[Word::ComputerName]),
+    (Page::About, &[Word::ComputerName, Word::CopyReport]),
     (
         Page::Look,
         &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
     ),
     (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
-    (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
+    (
+        Page::Sound,
+        &[
+            Word::PlayOn,
+            Word::Microphone,
+            Word::ListenWith,
+            Word::Mixer,
+            Word::SoundBalance,
+            Word::TestSpeakers,
+            Word::SoundPort,
+        ],
+    ),
     (
         Page::Connections,
         &[Word::Network, Word::WiFi, Word::Vpn, Word::Hotspot, Word::Bluetooth, Word::Printers],

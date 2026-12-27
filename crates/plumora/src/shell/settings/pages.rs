@@ -116,7 +116,7 @@ impl Shell {
             Page::Accessibility => self.accessibility_page(&mut card),
             Page::Language => {}
             Page::Display => self.display_page(&mut card),
-            Page::Sound => self.sound_page(&mut card),
+            Page::Sound => self.sound_cards(&mut card),
             Page::Mouse => self.mouse_page(&mut card),
             Page::Keyboard => self.keyboard_page(&mut card),
             Page::Connections => self.connections_page(&mut card),
@@ -405,42 +405,6 @@ impl Shell {
         card(rows, Some(Word::EveningNote));
     }
 
-    fn sound_page(&self, card: Add) {
-        let own = &self.settings;
-        let name = |devices: &[Device]| {
-            let chosen = devices.iter().find(|device| device.chosen);
-            chosen.map_or(self.say(Word::Missing).to_string(), |device| device.name.clone())
-        };
-        let out = self.say(Word::PlayOn).to_string();
-        card(
-            vec![
-                Row::Slide(
-                    Word::Volume,
-                    self.volume,
-                    percent((self.volume * 100.0).round() as u32),
-                    Act::Volume,
-                ),
-                Row::List(out, name(&own.sound[0]), Act::Output),
-            ],
-            None,
-        );
-        let with = self.say(Word::ListenWith).to_string();
-        let mut rows = vec![Row::List(with, name(&own.sound[1]), Act::Input)];
-        if let Some(hearing) = own.hearing {
-            rows.insert(
-                0,
-                Row::Slide(
-                    Word::Microphone,
-                    hearing,
-                    percent((hearing * 100.0).round() as u32),
-                    Act::Hearing,
-                ),
-            );
-        }
-        card(rows, None);
-        card(self.row(Act::Sounds).into_iter().chain([Row::Door(2)]).collect(), None);
-    }
-
     fn mouse_page(&self, card: Add) {
         let speed = self.settings.hands.speed;
         let mut rows: Vec<Row> = self.theme_row(Act::PointerTheme).into_iter().collect();
@@ -539,6 +503,7 @@ impl Shell {
             rows.insert(0, Row::Pick(Word::LidClosed, button(0), Act::Lid));
         }
         card(rows, None);
+        card(self.rows([Act::LeaveTime]), Some(Word::LeaveNote));
     }
 
     fn apps_page(&self, card: Add) {
@@ -703,6 +668,8 @@ impl Shell {
         });
         card(facts.collect(), None);
         card(vec![Row::Ask(Word::ComputerName, own.host.clone(), Act::HostName)], None);
+        let state = if own.reported { self.name(Word::Copied) } else { String::new() };
+        card(vec![Row::Ask(Word::CopyReport, state, Act::CopyReport)], Some(Word::ReportNote));
         card(vec![Row::Door(14)], None);
     }
 

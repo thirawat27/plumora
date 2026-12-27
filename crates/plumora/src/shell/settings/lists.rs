@@ -82,15 +82,6 @@ impl Shell {
                 let modes = screen.modes.iter();
                 modes.map(|mode| Choice::new(mode.name(), Some(*mode) == screen.mode)).collect()
             }),
-            Act::Output | Act::Input => {
-                let look = if act == Act::Input { "microphone" } else { "sound" };
-                let devices = own.sound[usize::from(act == Act::Input)].iter();
-                devices
-                    .map(|device| {
-                        Choice::new(device.name.clone(), device.chosen).with(Look::Drawing(look), "")
-                    })
-                    .collect()
-            }
             Act::Layout => {
                 let is_on = |code: &str| {
                     own.hands.layouts.iter().any(|layout| layout.split('(').next() == Some(code))
@@ -159,6 +150,9 @@ impl Shell {
                     })
                     .collect()
             }),
+            Act::Output | Act::Input | Act::Port(_) | Act::Profile(_) | Act::PlayOn(_) | Act::Event(_) => {
+                self.sound_offers(act)
+            }
             Act::PluggedIn(sort) => {
                 let now = &own.plugged_in[sort];
                 let ways = [(Plugged::Ask, Word::AskFirst), (Plugged::Open, Word::OpenFolder)];

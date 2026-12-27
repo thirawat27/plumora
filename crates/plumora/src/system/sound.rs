@@ -40,15 +40,31 @@ fn read_devices(text: &str) -> [Vec<Device>; 2] {
     found
 }
 
+/// How loud the sound is, and whether it is silent.
+pub fn playing() -> Option<(f32, bool)> {
+    read_sound(&ask(&["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"])?)
+}
+
+/// From `Volume: 0.40 [MUTED]`.
+fn read_sound(text: &str) -> Option<(f32, bool)> {
+    Some((text.split_whitespace().nth(1)?.parse().ok()?, text.contains("[MUTED]")))
+}
+
 /// How loud the microphone is.
-pub fn hearing() -> Option<f32> {
-    let answer = ask(&["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"])?;
-    answer.split_whitespace().nth(1)?.parse().ok()
+pub fn hearing() -> Option<(f32, bool)> {
+    read_sound(&ask(&["wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"])?)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn silence_is_seen() {
+        assert_eq!(read_sound("Volume: 0.40 [MUTED]\n"), Some((0.4, true)));
+        assert_eq!(read_sound("Volume: 1.00\n"), Some((1.0, false)));
+        assert_eq!(read_sound(""), None);
+    }
 
     #[test]
     fn devices_are_read() {

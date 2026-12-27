@@ -118,6 +118,7 @@ impl Desktop {
                     return;
                 }
             }
+            ["leave", way] => self.shell.leave_by_word(way),
             ["card", picture, text] => self.shell.show_card(picture, text),
             _ => return,
         }

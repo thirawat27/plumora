@@ -10,8 +10,11 @@ use std::sync::LazyLock;
 
 pub mod frames;
 mod hands;
+pub mod pipes;
+pub mod plugged;
 pub mod programs;
 mod screens;
+pub mod seat;
 pub mod shortcuts;
 mod sound;
 pub mod startup;
@@ -23,7 +26,7 @@ pub use hands::{Hands, INPUT, known_layouts};
 #[cfg(test)]
 pub use screens::Mode;
 pub use screens::{Screen, keep_screens, restore_screens, screens, set_screens, wake_screens};
-pub use sound::{Device, hearing, sound_devices};
+pub use sound::{hearing, playing, sound_devices};
 pub use time::{is_clock_right, offset_of, zone, zones};
 pub use trash::{delete_old_trash, is_old_trash_deleted};
 

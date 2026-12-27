@@ -253,14 +253,16 @@ impl Shell {
         self.help(move |helper| {
             _ = std::fs::create_dir_all(&folder);
             match make(&folder) {
-                Ok(path) => helper.teller.tell(move |shell| {
-                    shell.remember(vec![Step::Made(path.clone())]);
-                    if let Some(cell) = cell {
-                        shell.stand_at(std::slice::from_ref(&path), cell);
-                    }
-                    shell.desk.is_named_next = Some(path);
-                    shell.read_icons();
-                }),
+                Ok(path) => {
+                    helper.teller.tell(move |shell| {
+                        shell.remember(vec![Step::Made(path.clone())]);
+                        if let Some(cell) = cell {
+                            shell.stand_at(std::slice::from_ref(&path), cell);
+                        }
+                        shell.desk.is_named_next = Some(path);
+                        shell.read_icons();
+                    });
+                }
                 Err(error) => helper.tell_failures(&[Failure { path: folder, error }]),
             }
         });
@@ -283,10 +285,12 @@ impl Shell {
                 files::rename(&path, OsStr::new(&name)).map(|step| vec![step])
             };
             match result {
-                Ok(steps) => helper.teller.tell(move |shell| {
-                    shell.remember(steps);
-                    shell.read_icons();
-                }),
+                Ok(steps) => {
+                    helper.teller.tell(move |shell| {
+                        shell.remember(steps);
+                        shell.read_icons();
+                    });
+                }
                 Err(error) => helper.tell_failures(&[Failure { path, error }]),
             }
         });

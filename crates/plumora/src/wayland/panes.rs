@@ -86,9 +86,13 @@ impl Desktop {
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => {
-                (Layer::Overlay, Anchor::empty())
-            }
+            View::Card
+            | View::Settings
+            | View::Emoji
+            | View::Sheet
+            | View::Run
+            | View::Page
+            | View::Leave => (Layer::Overlay, Anchor::empty()),
             View::Overview => (Layer::Top, Anchor::all()),
             View::Level => (Layer::Overlay, Anchor::Bottom),
             // In the layer of the bar, which came first and keeps its place.
@@ -157,6 +161,7 @@ impl Desktop {
             | View::Run
             | View::Page
             | View::Tray
+            | View::Leave
             | View::Settings => {
                 match view {
                     View::Choices => {

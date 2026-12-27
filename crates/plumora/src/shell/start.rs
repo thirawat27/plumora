@@ -1,5 +1,6 @@
 //! The start menu: the programs, and what the search finds besides them.
 
+use super::leave::End;
 use super::*;
 use crate::habits::Habits;
 use crate::places::Place;
@@ -74,6 +75,13 @@ impl Shelf {
             Self::Recent => Word::LastFiles,
         }
     }
+}
+
+/// What the foot of the menu does to end.
+#[derive(Clone, Copy)]
+enum Out {
+    Run(&'static [&'static str]),
+    End(End),
 }
 
 /// What the menu knows, and what is done with it now.
@@ -578,18 +586,23 @@ impl Shell {
     }
 
     /// The ways to end the session, with those that only some computers have.
-    fn ends(&self) -> Vec<(Icon, Word, &'static [&'static str])> {
+    fn ends(&self) -> Vec<(Icon, Word, Out)> {
         let ways = self.energy.ways;
-        let all: [(bool, Icon, Word, &[&str]); 7] = [
-            (true, icons::LOCK, Word::Lock, &["plumora-lock"]),
-            (true, icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
-            (true, icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
-            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, &["systemctl", "hibernate"]),
-            (ways.later, icons::BED, Word::SleepThenHibernate, &["systemctl", "suspend-then-hibernate"]),
-            (true, icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
-            (true, icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
+        let all = [
+            (true, icons::LOCK, Word::Lock, Out::Run(&["plumora-lock"])),
+            (true, icons::SIGN_OUT, Word::LogOut, Out::End(End::LogOut)),
+            (true, icons::MOON, Word::Sleep, Out::Run(&["systemctl", "suspend"])),
+            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, Out::Run(&["systemctl", "hibernate"])),
+            (
+                ways.later,
+                icons::BED,
+                Word::SleepThenHibernate,
+                Out::Run(&["systemctl", "suspend-then-hibernate"]),
+            ),
+            (true, icons::REFRESH, Word::Restart, Out::End(End::Restart)),
+            (true, icons::POWER, Word::ShutDown, Out::End(End::ShutDown)),
         ];
-        all.into_iter().filter(|way| way.0).map(|(_, icon, word, command)| (icon, word, command)).collect()
+        all.into_iter().filter(|way| way.0).map(|(_, icon, word, way)| (icon, word, way)).collect()
     }
 
     fn foot_lines(&self) -> f32 {
@@ -603,7 +616,7 @@ impl Shell {
             let ways = self.ends();
             let in_line = ways.len().div_ceil(self.foot_lines() as usize);
             let width = area.width() / in_line as f32;
-            for (index, (icon, word, command)) in ways.into_iter().enumerate() {
+            for (index, (icon, word, way)) in ways.into_iter().enumerate() {
                 let corner = vec2(width * (index % in_line) as f32, LINE * (index / in_line) as f32);
                 let place = rect(area.min.x + corner.x, area.min.y + corner.y, width - 6.0, LINE - 4.0);
                 let place = self.turn(area, place);
@@ -614,9 +627,14 @@ impl Shell {
                 let style = TextStyle::new(13.0).max_lines(2);
                 self.write(ui, self.turn(place, text), self.say(word), style, color);
                 ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
-                if r.clicked {
-                    self.open = None;
-                    run(command);
+                match way {
+                    Out::Run(command) if r.clicked => {
+                        self.open = None;
+                        run(command);
+                    }
+                    // The other button of the mouse asks without hurry.
+                    Out::End(end) if r.clicked || r.secondary_clicked => self.leave(end, !r.clicked),
+                    _ => {}
                 }
             }
             return;
@@ -635,6 +653,7 @@ impl Shell {
             ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
             if r.clicked && index == 0 {
                 self.ending = true;
+                self.ask_ways_out();
             } else if r.clicked {
                 self.toggle(View::Settings);
             }

@@ -12,9 +12,9 @@ use crate::system::is_whole;
 use crate::words::Language;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
+use undora_shared::events;
 
 /// How our own tools call themselves. People know all of them as one.
 const OURS: [&str; 8] = ["battery", "network", "timer", "picture", "undora", "Undora OS", "Plumora", "AI"];
@@ -82,8 +82,6 @@ struct Wardrobe {
     apps: Vec<App>,
     read: Option<Instant>,
     known: HashMap<(String, String), Sender>,
-    /// Whether others saw the screen, and when that was.
-    is_shared: Option<(bool, Instant)>,
     played: Option<Instant>,
     newcomers: Limit,
 }
@@ -93,14 +91,20 @@ impl Wardrobe {
     fn dress(&mut self, shared: &Shared, mut message: Message) -> (Option<Message>, Option<String>) {
         message.sender = self.who(&message.entry, &message.program);
         let is_ours = message.sender.key == OUR_KEY;
-        let (rule, rest, is_quiet, is_full) = {
+        let (rule, rest, is_quiet, is_full, is_shared) = {
             let mut state = shared.open();
             // Somebody who calls himself something else every time cannot push out all others.
             let is_known = state.rules.all().iter().any(|(sender, _)| *sender == message.sender);
             if !is_known && self.newcomers.may("", Instant::now()) && state.rules.learn(&message.sender) {
                 state.has_new_rules = true;
             }
-            (state.rules.of(&message.sender.key), state.rest, state.store.is_quiet, state.is_full)
+            (
+                state.rules.of(&message.sender.key),
+                state.rest,
+                state.store.is_quiet,
+                state.is_full,
+                state.is_shared,
+            )
         };
         if !rule.is_allowed {
             return (None, None);
@@ -112,10 +116,9 @@ impl Wardrobe {
         }
         let is_quiet = is_quiet || rest.is_time(Now::read().minute()) || rest.when_full && is_full;
         let way = rules::Way::new(rule, message.urgency, is_quiet);
-        let mut is_hidden =
-            || message.urgency < 2 && !rule.breaks_in && rest.when_shared && self.sees_screen();
+        let is_hidden = message.urgency < 2 && !rule.breaks_in && rest.when_shared && is_shared;
         let was_up = message.pops_up;
-        let comes = way.pops_up && !message.was_shown && !is_hidden();
+        let comes = way.pops_up && !message.was_shown && !is_hidden;
         message.pops_up =
             comes && (was_up || shared.open().store.may_pop_up(&message.sender.key, Instant::now()));
         let has_sound = way.sounds && message.pops_up && !was_up && !message.is_silent;
@@ -168,21 +171,6 @@ impl Wardrobe {
         find(&self.apps)
     }
 
-    /// Whether others see the screen, or it is recorded. That is looked at only when a message comes, and not
-    /// again for the next few.
-    fn sees_screen(&mut self) -> bool {
-        const TIME: Duration = Duration::from_secs(3);
-        if let Some((known, since)) = self.is_shared
-            && since.elapsed() < TIME
-        {
-            return known;
-        }
-        let output = Command::new("timeout").args(["2", "pw-dump", "--no-colors"]).output();
-        let is_shared = output.is_ok_and(|output| shows_screen(&output.stdout));
-        self.is_shared = Some((is_shared, Instant::now()));
-        is_shared
-    }
-
     /// Plays a sound of our theme. Many messages at once make one noise.
     fn play(&mut self, name: &str) {
         if self.played.is_some_and(|played| played.elapsed() < PAUSE) {
@@ -195,7 +183,15 @@ impl Wardrobe {
         }
         let is_ours = |name: &str| {
             let is_name = !name.is_empty() && name.bytes().all(|c| c.is_ascii_lowercase() || c == b'-');
-            is_name && Path::new(&format!("/usr/share/sounds/plumora/stereo/{name}.wav")).exists()
+            let is_event = || events::EVENTS.iter().any(|(_, sound)| *sound == name);
+            // Whoever has chosen a sound for messages hears no other one.
+            let is_usual = || {
+                let chosen = events::read(&crate::shell::kept(events::FILE).unwrap_or_default());
+                chosen[0] == events::Sound::Usual
+            };
+            is_name
+                && Path::new(&format!("/usr/share/sounds/plumora/stereo/{name}.wav")).exists()
+                && (is_event() || is_usual())
         };
         crate::shell::run(&["undora", "sound", if is_ours(name) { name } else { "message-new-instant" }]);
     }
@@ -230,33 +226,9 @@ fn find_pictures(message: &mut Message) {
     }
 }
 
-/// Whether PipeWire hands somebody a picture of the screen.
-fn shows_screen(text: &[u8]) -> bool {
-    let all: serde_json::Value = serde_json::from_slice(text).unwrap_or_default();
-    let is_screen = |node: &serde_json::Value| {
-        let props = &node["info"]["props"];
-        let is = |key: &str, value: &str| props[key].as_str() == Some(value);
-        let name = props["node.name"].as_str().unwrap_or_default();
-        let is_portal = name.starts_with("xdg-desktop-portal") || name.starts_with("xdpw");
-        is("media.class", "Video/Source") && (is("media.role", "Screen") || is_portal)
-    };
-    all.as_array().into_iter().flatten().any(is_screen)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn a_shared_screen_is_known_from_a_camera() {
-        let node = |props: &str| format!(r#"[{{"info":{{"props":{{{props}}}}}}},{{"info":null}}]"#);
-        let is_shared = |props: &str| shows_screen(node(props).as_bytes());
-        assert!(is_shared(r#""media.class":"Video/Source","node.name":"xdpw-screencast""#));
-        assert!(is_shared(r#""media.class":"Video/Source","media.role":"Screen""#));
-        assert!(!is_shared(r#""media.class":"Video/Source","media.role":"Camera","node.name":"v4l2""#));
-        assert!(!is_shared(r#""media.class":"Audio/Sink""#));
-        assert!(!shows_screen(b"") && !shows_screen(b"{}") && !shows_screen(b"[3]"));
-    }
 
     #[test]
     fn a_program_is_known_by_its_file_or_its_name() {

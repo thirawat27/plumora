@@ -11,6 +11,7 @@ use undora_shared::page::{Answer, Field, Mark, Page, Row, Way};
 
 mod body;
 mod lines;
+mod strength;
 
 pub(super) const EDGE: f32 = 24.0;
 /// How often it is looked whether the program is still there that waits for the answer.
@@ -503,6 +504,11 @@ impl Shell {
             let label = rect(room.min.x + 2.0, top, room.width() - 4.0, 20.0);
             self.write(ui, label, &field.name, TextStyle::new(12.5).max_lines(1), quiet);
             top += field_height(field);
+            if asked.is_new_password(index) {
+                // The name of the field needs the start of the line.
+                let end = rect(label.min.x + label.width() * 0.4, label.min.y, label.width() * 0.6, 20.0);
+                self.show_strength(ui, self.turn(label, end), &asked.values[index]);
+            }
             let value = &mut asked.values[index];
             if !field.choices.is_empty() {
                 let choices: Vec<(String, bool)> =

@@ -48,6 +48,12 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed, beside Debian 13
 - A web page where you can try how windows arrange themselves: https://thirawat27.github.io/plumora/
 - A container to try the desktop in a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main`
+- Sound: up to 150 %, balance, connectors, profiles, a test of the speakers, the level of the microphone, volume and output
+  of each program, and an own sound for each event. The bar shows when a program uses the microphone or the camera
+- What plays has a cover, a position, shuffle, repeat and a choice of players
+- Some seconds to think before the session ends, with the names of the programs that hold it up, and the ways into the
+  firmware, into another system and to another person
+- A report about the computer to copy, how strong a new password is, and a picture of you from the camera
 - The driver through which the desktop draws, Vulkan, is installed always. Without it the bar and the menus were missing
 - The desktop no longer ends when it draws the icons before the size of the screen is known
 - Services that belong to a session, such as the portal through which programs open files, begin and end with it

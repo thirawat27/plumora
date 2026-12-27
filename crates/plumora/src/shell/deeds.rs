@@ -81,6 +81,7 @@ impl Shell {
             What::End => {
                 self.search.clear();
                 (self.open, self.ending) = (Some(View::Start), true);
+                self.ask_ways_out();
             }
         }
     }

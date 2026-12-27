@@ -537,8 +537,10 @@ impl Desktop {
             self.shell.end_settings();
         }
         self.shell.rest_networks();
+        self.shell.rest_meter();
         self.shell.forget_card();
         self.shell.follow_pages();
+        self.shell.follow_leave();
         self.shell.forget_level();
         if std::mem::take(&mut self.shell.moved) {
             self.close(View::Choices.into());
@@ -552,6 +554,7 @@ impl Desktop {
         self.follow_popups(handle);
         self.fit_panel();
         self.fit_page();
+        self.fit_leave();
         self.move_clicks();
         self.fit_tray();
         self.ask_for_front(handle);
@@ -583,6 +586,7 @@ impl Desktop {
             View::Quick,
             View::Card,
             View::Page,
+            View::Leave,
             View::Choices,
             View::Overview,
             View::Settings,
@@ -673,6 +677,18 @@ impl Desktop {
                 pane.surface.commit();
                 pane.due = Some(Instant::now());
             }
+        }
+    }
+
+    /// The question before the end names more or less than before.
+    fn fit_leave(&mut self) {
+        if !std::mem::take(&mut self.shell.leaving.resized) {
+            return;
+        }
+        let size = self.shell.size(View::Leave);
+        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Leave && !pane.leaving) {
+            pane.layer.set_size(size.0, size.1);
+            pane.surface.commit();
         }
     }
 

@@ -6,6 +6,7 @@ pub mod apt;
 pub mod command;
 pub mod dialog;
 pub mod distro;
+pub mod events;
 pub mod files;
 pub mod layout;
 pub mod page;

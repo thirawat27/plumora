@@ -94,7 +94,8 @@ impl Shell {
         let trusting = ai::width(task.as_ref(), area.width());
         // Whoever has a touchscreen may have no other keyboard.
         let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
-        let free = area.width() - 114.0 - status - keys - counting - staging - cup - trusting;
+        let watched = self.width_of_watchers();
+        let free = area.width() - 114.0 - status - watched - keys - counting - staging - cup - trusting;
         let signs = self.divide_tray(ui, area.width(), free);
         let free = free - signs.width;
         shown.truncate((free / 48.0).max(1.0) as usize);
@@ -128,8 +129,12 @@ impl Shell {
         self.places.insert(self.here, places);
         self.point_at(ui, pointed);
 
-        let timer =
-            rect(area.max.x - status - signs.width - keys - counting, area.min.y, counting - 4.0, BUTTON);
+        let end = area.max.x - status - watched;
+        if watched > 0.0 {
+            self.show_watchers(ui, self.turn(area, rect(end, area.min.y, watched, BUTTON)));
+        }
+        let end = end - signs.width;
+        let timer = rect(end - keys - counting, area.min.y, counting - 4.0, BUTTON);
         self.show_timer(ui, self.turn(area, timer));
         if self.stage.is_some() {
             let place = rect(timer.min.x - staging, area.min.y, staging - 4.0, BUTTON);
@@ -152,7 +157,7 @@ impl Shell {
                 self.toggle_board();
             }
         }
-        let place = rect(area.max.x - status - signs.width, area.min.y, signs.width, BUTTON);
+        let place = rect(end, area.min.y, signs.width, BUTTON);
         self.show_tray(ui, area, place, &signs);
         let status = self.turn(area, rect(area.max.x - status, area.min.y, status, BUTTON));
         let r = spot(ui, "quick", status, self.open == Some(View::Quick));
@@ -327,7 +332,7 @@ impl Shell {
     }
 
     pub(super) fn volume_icon(&self) -> Icon {
-        if self.volume > 0.0 && !self.muted { icons::SPEAKER } else { icons::SPEAKER_MUTE }
+        Self::sound_sign(self.volume, self.muted, false)
     }
 }
 

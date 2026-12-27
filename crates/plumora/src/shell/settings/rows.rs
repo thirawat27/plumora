@@ -157,6 +157,7 @@ impl Shell {
             }
             Row::Thing(thing) => self.show_thing(ui, place, number, &thing),
             Row::Sender(sender, rule) => self.show_sender(ui, place, number, &sender, rule),
+            Row::Sound(part) => self.show_sound_row(ui, place, number, part),
         }
     }
 
@@ -225,6 +226,7 @@ impl Shell {
         let drawing = match act {
             Act::Opener(kind) => KINDS.get(kind).map(|kind| kind.picture),
             Act::PluggedIn(sort) => drives::Sort::ALL.get(sort).map(|(sort, _)| sort.picture()),
+            Act::Event(event) => sounds::OF_EVENTS.get(usize::from(event)).map(|(_, drawing)| *drawing),
             _ => None,
         };
         let has_sign = self.reaction_of(act).is_some();
@@ -440,6 +442,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::Sound(part) => part.height(),
         Row::TitleBar => frames::TITLE_ROW,
         _ => shortcuts::height(row).unwrap_or(ROW),
     }

@@ -152,6 +152,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["wallpaper", _, _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
             | ["dark", "on" | "off"]
+            | ["leave", "log-out" | "restart" | "shut-down"]
             | ["timer", _]
             | ["start" | "open", _, _]
             | ["window", "show" | "hide" | "close" | "maximize" | "fullscreen" | "restore", _]
@@ -169,7 +170,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, drives, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
-                    arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
+                    arrange none | halves | main | row | one, dark on | off, timer <seconds>, leave log-out | restart | shut-down, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),

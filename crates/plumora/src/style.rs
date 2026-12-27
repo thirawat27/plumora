@@ -263,6 +263,12 @@ settings! {
         Word::QuietShared, Act::QuietShared, [First(Page::Notifications)], Then::Nothing;
     quiet_full: bool = true => "quiet-full", switch,
         Word::QuietFull, Act::QuietFull, [First(Page::Notifications)], Then::Nothing;
+    /// Whether the sound can become louder than what was recorded.
+    louder: bool = false => "louder", switch,
+        Word::BeyondFull, Act::Louder, [First(Page::Sound)], Then::Nothing;
+    /// How many seconds there are to think again before the session ends. 0 is at once.
+    leave_time: u32 = 10 => "leave-time", number(0..=60, " s"),
+        Word::LeaveTime, Act::LeaveTime, [First(Page::Power)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -970,6 +976,8 @@ mod tests {
             quiet_to: 1425,
             quiet_shared: false,
             quiet_full: false,
+            louder: true,
+            leave_time: 0,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -1068,7 +1076,7 @@ mod tests {
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
              picture-evening=\npictures=\nold-messages=no\nmessage-counts=yes\nquiet-timed=no\n\
-             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\n";
+             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\nlouder=no\nleave-time=10\n";
         let signs = "tray=yes\ntray-signs=\n";
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";

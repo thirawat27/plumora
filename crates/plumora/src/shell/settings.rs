@@ -11,10 +11,12 @@ mod look_file;
 mod looks;
 mod others;
 mod pages;
+mod report;
 mod rows;
 mod screens;
 mod senders;
 mod shortcuts;
+mod sounds;
 mod startup;
 mod themes;
 
@@ -45,7 +47,7 @@ use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_he
 use crate::system::programs::{Doers, KINDS, OF_THE_DESKTOP, set_doer};
 use crate::system::shortcuts::User;
 use crate::system::startup::{Entry, start_all};
-use crate::system::{self, Device, Hands, Screen};
+use crate::system::{self, Hands, Screen};
 use crate::themes::{Kind, Theme};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
@@ -91,6 +93,8 @@ pub enum Act {
     Night,
     AiConnect,
     CopyConnection,
+    CopyReport,
+    LeaveTime,
     AiLevel,
     StopAi,
     Animations,
@@ -182,10 +186,17 @@ pub enum Act {
     Order,
     Mirror,
     Brightness,
-    Volume,
+    Louder,
     Output,
     Input,
-    Hearing,
+    /// The socket of the way out, or of the one in.
+    Port(bool),
+    /// How the card with this number works.
+    Profile(u32),
+    /// Where the program with this number plays.
+    PlayOn(u32),
+    /// A place in `EVENTS`.
+    Event(u8),
     Speed,
     Natural,
     Left,
@@ -389,6 +400,8 @@ enum Row {
     Drive(usize),
     /// The way to what a program may do with its messages.
     Sender(Sender, Rule),
+    /// Something about the sound.
+    Sound(sounds::Part),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -433,8 +446,6 @@ pub(super) struct Settings {
     /// How the screens were before the last change, until somebody says that it is good.
     before: Option<(Vec<Screen>, Instant)>,
     mirrors: bool,
-    sound: [Vec<Device>; 2],
-    hearing: Option<f32>,
     pub(super) hands: Hands,
     idle: [system::Idle; 2],
     /// Whether the page shows those for the battery.
@@ -451,6 +462,8 @@ pub(super) struct Settings {
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
+    /// The sounds for what happens, in the order of `EVENTS`.
+    events: [undora_shared::events::Sound; undora_shared::events::EVENTS.len()],
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
@@ -485,6 +498,8 @@ pub(super) struct Settings {
     ai_done: Vec<(String, String)>,
     /// Whether the connection for them was just copied.
     copied: bool,
+    /// Whether the report about the computer was.
+    reported: bool,
     powers: Vec<Power>,
     /// What is in use and all there is, of the memory and of the disk, in bytes.
     memory: Option<(u64, u64)>,
@@ -631,6 +646,9 @@ impl Shell {
     fn name_of_list(&self, act: Act) -> String {
         if self.reaction_of(act).is_some() {
             return self.name_of_trigger(act);
+        }
+        if let Some(name) = self.name_of_sound_list(act) {
+            return name;
         }
         self.name(match act {
             Act::Mode => Word::Resolution,
