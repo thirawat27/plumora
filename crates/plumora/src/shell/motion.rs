@@ -181,7 +181,10 @@ impl Shell {
         let spaces: Vec<&Space> = self.spaces_here().collect();
         let Some(now) = spaces.iter().position(|space| space.active) else { return };
         let next = if is_up { now.checked_sub(1) } else { Some(now + 1) };
-        if let Some(space) = next.and_then(|next| spaces.get(next)) {
+        let next = next.filter(|next| *next < spaces.len());
+        let around = if is_up { spaces.len() - 1 } else { 0 };
+        let next = next.or((self.style.round && around != now).then_some(around));
+        if let Some(space) = next.map(|next| spaces[next]) {
             self.wishes.push(Wish::Go(space.screen, space.number));
         }
     }
@@ -297,10 +300,20 @@ mod tests {
         assert_eq!(went(&mut shell), 0);
         shell.roll(at, -8.0);
         assert_eq!(went(&mut shell), 1);
-        // There is nothing before the first one, and another way starts again.
+        // They go round: the last one comes before the first one.
+        shell.roll(at, 15.0);
+        assert!(matches!(shell.wishes[..], [Wish::Go(0, 2)]));
+        shell.wishes.clear();
+        // Else there is nothing before the first one, and another way starts again.
+        shell.style.round = false;
         shell.roll(at, 15.0);
         shell.roll(at, -14.0);
         shell.roll(at, 14.0);
+        assert_eq!(went(&mut shell), 0);
+        // One alone never goes to itself.
+        (shell.style.round, shell.spaces) = (true, vec![space(1)]);
+        shell.roll(at, 15.0);
+        shell.roll(at, -15.0);
         assert_eq!(went(&mut shell), 0);
     }
 

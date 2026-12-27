@@ -699,7 +699,8 @@ impl Desktop {
             let texture = frame.texture.create_view(&Default::default());
             let size = (canvas.config.width, canvas.config.height);
             self.shell.here = match pane.spot.screen {
-                0 => popups,
+                // One that is open keeps its screen, wherever the pointer goes.
+                0 => pane.screen.unwrap_or(popups),
                 screen => screen,
             };
             let theme = shell::theme(&self.shell);
