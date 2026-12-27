@@ -5,7 +5,7 @@ use crate::keys::Keys;
 use crate::pictures::Pictures;
 use crate::shell::{self, BAR_ZONE, Face, Now, Painted, Paper, Shell, Space, State, View, Window, Wish};
 use alovira::context::{Repaint, Viewport};
-use alovira::input::Event;
+use alovira::input::{Event, Modifiers};
 use alovira::prelude::*;
 use alovira::wgpu::{Gpu, Renderer, wgpu};
 use alovira::{Embedded, Power};
@@ -46,6 +46,7 @@ mod icons;
 mod input;
 mod panes;
 mod repeat;
+mod transfer;
 mod typist;
 mod wake;
 mod windows;
@@ -54,6 +55,7 @@ mod words;
 use icons::Icons;
 use panes::{Pane, Spot};
 use repeat::{Held, Rhythm};
+use transfer::Transfer;
 use typist::Typist;
 use wake::Wake;
 use windows::SpaceGroup;
@@ -118,6 +120,11 @@ pub struct Desktop {
     /// The view below the pointer, and below the finger.
     pointed: Option<Spot>,
     pointer_at: Vec2,
+    /// Whether a button is held that went down on the free desktop.
+    is_grabbed: bool,
+    /// The keys such as Shift that are held.
+    modifiers: Modifiers,
+    transfer: Transfer,
     touched: Option<(Spot, i32, Vec2)>,
     windows: HashMap<u32, (toplevel::ZwlrForeignToplevelHandleV1, Window)>,
     space_manager: Option<spaces::ExtWorkspaceManagerV1>,
@@ -261,6 +268,13 @@ impl Desktop {
         globals: &GlobalList,
         handle: &QueueHandle<Desktop>,
     ) -> Result<Desktop, Box<dyn Error>> {
+        let seat = globals.bind(handle, 1..=5, ()).ok();
+        let mut shell = shell;
+        let transfer = match shell.login {
+            Some(_) => Transfer::default(),
+            None => Transfer::new(globals, seat.as_ref(), handle),
+        };
+        shell.desk.can_drag = transfer.can_drag();
         Ok(Desktop {
             shell,
             connection: connection.clone(),
@@ -281,7 +295,7 @@ impl Desktop {
             barred: None,
             tucked: Vec::new(),
             staged: None,
-            seat: globals.bind(handle, 1..=5, ()).ok(),
+            seat,
             pointer: None,
             pointers: globals.bind(handle, 1..=1, ()).ok(),
             pointer_look: None,
@@ -300,6 +314,9 @@ impl Desktop {
             panes: Vec::new(),
             pointed: None,
             pointer_at: Vec2::ZERO,
+            is_grabbed: false,
+            modifiers: Modifiers::default(),
+            transfer,
             touched: None,
             windows: HashMap::new(),
             space_manager: None,
@@ -437,6 +454,8 @@ impl Desktop {
         self.show_papers(handle)?;
         self.follow_papers(handle)?;
         self.follow_icons(handle);
+        self.hear_guest();
+        self.follow_errands(handle);
         if self.shell.open != Some(View::Settings) {
             self.shell.end_settings();
         }

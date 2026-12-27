@@ -8,6 +8,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Plumora has a repository and versions of its own. The package, the program, the session and the folders with the
   settings are called `plumora`
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
+- Several icons at once, copy and paste, and dragging between the desktop, the file manager and other programs. Ctrl+Z takes
+  back what was done last, and names are written on the desktop itself. Disks, small pictures and an order of the icons are there too
 - A logo of its own, a feather
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its
   languages. Zenity shows only what chooses a file or a folder, and helps where the desktop does not run

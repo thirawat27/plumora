@@ -2,18 +2,28 @@
 //! is comes from GIO, as in the file manager, which also renames files and shows their properties.
 
 use crate::apps::{self, App};
+use crate::files;
 use crate::system::ask;
 use rustix::event::{PollFd, PollFlags};
-use rustix::fs::inotify;
+use rustix::fs::{Access, inotify};
 use std::collections::HashMap;
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::fs::File;
 use std::os::fd::OwnedFd;
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::time::{Duration, SystemTime};
+use std::sync::{LazyLock, Mutex};
+use std::time::SystemTime;
+
+mod cells;
+mod disks;
+mod small;
+
+pub use cells::{Cell, Places, arrange_all, follow_name, key_of};
+pub use disks::{Disk, Disks, let_go, open as open_disk};
+pub use small::make as make_small;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Item {
@@ -27,12 +37,39 @@ pub struct Item {
     pub picture: Option<PathBuf>,
     pub since: Option<SystemTime>,
     /// The address and the kind of a file of which the file manager could make a small picture.
-    pub wish: Option<(String, String)>,
+    pub wish: Option<small::Wish>,
+    /// Whether it leads to another place, and whether nobody here can read it.
+    pub is_link: bool,
+    pub is_closed: bool,
+    /// A link to something that is no longer there.
+    pub is_lost: bool,
+    pub size: u64,
+    /// When it was changed last, in seconds since 1970.
+    pub time: i64,
+    /// Such as `image/png`.
+    pub mime: String,
+    /// What is behind a drive.
+    pub disk: Option<Disk>,
 }
 
 impl Item {
-    fn new(key: String, name: Option<String>, path: PathBuf, kind: Kind) -> Self {
-        Self { key, name, path, kind, picture: None, since: None, wish: None }
+    pub fn new(key: String, name: Option<String>, path: PathBuf, kind: Kind) -> Self {
+        Self {
+            key,
+            name,
+            path,
+            kind,
+            picture: None,
+            since: None,
+            wish: None,
+            is_link: false,
+            is_closed: false,
+            is_lost: false,
+            size: 0,
+            time: 0,
+            mime: String::new(),
+            disk: None,
+        }
     }
 
     fn drawn(mut self, picture: Option<PathBuf>) -> Self {
@@ -45,13 +82,24 @@ impl Item {
     pub fn is_file(&self) -> bool {
         !self.key.contains('/')
     }
+
+    /// Whether files can be put into it.
+    pub fn takes_files(&self) -> bool {
+        match self.kind {
+            Kind::Home | Kind::Trash | Kind::Folder => true,
+            Kind::Drive => !self.path.as_os_str().is_empty(),
+            _ => false,
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
     Home,
     Trash,
-    /// A disk that was plugged in.
+    Computer,
+    Network,
+    /// A disk that was plugged in. Without a path it is not open yet.
     Drive,
     Folder,
     File,
@@ -60,10 +108,33 @@ pub enum Kind {
     Stranger,
     /// An address in the web.
     Link(String),
+    /// The folder with everything on the desktop: so many have found no room.
+    More(usize),
 }
 
-/// A column and a row, from the first corner.
-pub type Cell = (u32, u32);
+/// What comes first among the files. Folders are always before them.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum Order {
+    #[default]
+    Name,
+    Kind,
+    /// The largest first.
+    Size,
+    /// The newest first.
+    Date,
+}
+
+/// What the person wants to see beside the files.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Wanted {
+    pub home: bool,
+    pub trash: bool,
+    pub computer: bool,
+    pub network: bool,
+    pub order: Order,
+    /// Without an answer of the service for them, they are those that somebody has mounted.
+    pub disks: Option<Vec<Disk>>,
+}
 
 // ---- What is there
 
@@ -74,10 +145,28 @@ pub fn folder() -> Option<PathBuf> {
     folder_in(&std::fs::read_to_string(settings.join("user-dirs.dirs")).unwrap_or_default(), &home)
 }
 
+/// The documents of which the person wants copies, by their names.
+pub fn templates() -> Vec<PathBuf> {
+    let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
+    let settings = std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from);
+    let text = std::fs::read_to_string(settings.join("user-dirs.dirs")).unwrap_or_default();
+    let folder = named_folder(&text, "XDG_TEMPLATES_DIR", "Templates", &home);
+    let entries = folder.and_then(|folder| folder.read_dir().ok()).into_iter().flatten().flatten();
+    let is_shown = |path: &PathBuf| !path.file_name().unwrap_or_default().as_bytes().starts_with(b".");
+    let mut files: Vec<PathBuf> =
+        entries.map(|entry| entry.path()).filter(is_shown).filter(|path| path.is_file()).collect();
+    files.sort_by_cached_key(|path| apps::dictionary(&shown_name(path)));
+    files
+}
+
 /// From lines such as `XDG_DESKTOP_DIR="$HOME/Desktop"`.
 fn folder_in(text: &str, home: &Path) -> Option<PathBuf> {
-    let line = text.lines().find_map(|line| line.trim().strip_prefix("XDG_DESKTOP_DIR="));
-    let Some(line) = line else { return Some(home.join("Desktop")) };
+    named_folder(text, "XDG_DESKTOP_DIR", "Desktop", home)
+}
+
+fn named_folder(text: &str, name: &str, usual: &str, home: &Path) -> Option<PathBuf> {
+    let line = text.lines().find_map(|line| line.trim().strip_prefix(name)?.strip_prefix('='));
+    let Some(line) = line else { return Some(home.join(usual)) };
     let value = line.trim().trim_matches('"').replace("\\\"", "\"");
     let folder = match value.strip_prefix("$HOME") {
         Some(rest) => home.join(rest.trim_start_matches('/')),
@@ -88,35 +177,59 @@ fn folder_in(text: &str, home: &Path) -> Option<PathBuf> {
 }
 
 /// Everything that stands on the desktop, in the order in which it takes its places.
-pub fn read(languages: &[&str]) -> Vec<Item> {
+pub fn read(languages: &[&str], wanted: &Wanted) -> Vec<Item> {
     let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
-    let place = |key: &str, path: PathBuf, kind: Kind, names: &[&str]| {
-        let name = (kind == Kind::Drive).then(|| shown_name(&path));
-        Item::new(key.to_string(), name, path, kind).drawn(apps::drawing(names))
-    };
-    let mut items = vec![
-        place("/home", home, Kind::Home, &["user-home", "folder"]),
-        place("/trash", PathBuf::from("trash:///"), Kind::Trash, &["user-trash"]),
+    let trash = if files::has_trash() { "user-trash-full" } else { "user-trash" };
+    let places: [(bool, &str, PathBuf, Kind, &[&str]); 4] = [
+        (wanted.computer, "/computer", "computer:///".into(), Kind::Computer, &["computer"]),
+        (wanted.home, "/home", home, Kind::Home, &["user-home", "folder"]),
+        (
+            wanted.network,
+            "/network",
+            "network:///".into(),
+            Kind::Network,
+            &["network-workgroup", "folder-remote"],
+        ),
+        (wanted.trash, "/trash", "trash:///".into(), Kind::Trash, &[trash, "user-trash"]),
     ];
-    let mounts = std::fs::read("/proc/self/mountinfo").unwrap_or_default();
-    items.extend(drives(&mounts, &std::env::var("USER").unwrap_or_default()).into_iter().map(|path| {
-        place(
-            &format!("/drive{}", path.display()),
-            path,
-            Kind::Drive,
-            &["drive-removable-media", "drive-harddisk"],
-        )
+    let places = places.into_iter().filter(|(is_wanted, ..)| *is_wanted);
+    let mut items: Vec<Item> = places
+        .map(|(_, key, path, kind, names)| {
+            Item::new(key.to_string(), None, path, kind).drawn(apps::drawing(names))
+        })
+        .collect();
+    let mounted = || {
+        let mounts = std::fs::read("/proc/self/mountinfo").unwrap_or_default();
+        let points = drives(&mounts, &std::env::var("USER").unwrap_or_default());
+        points.into_iter().map(Disk::at).collect()
+    };
+    items.extend(wanted.disks.clone().unwrap_or_else(mounted).into_iter().map(|disk| {
+        let names = if disk.is_optical {
+            ["media-optical", "drive-optical"]
+        } else {
+            ["drive-removable-media", "drive-harddisk"]
+        };
+        let (key, name) = (format!("/drive/{}", key_of(OsStr::new(&disk.id))), Some(plain(&disk.name)));
+        let mut item = Item::new(key, name, disk.place.clone().unwrap_or_default(), Kind::Drive);
+        item.disk = Some(disk);
+        item.drawn(apps::drawing(&names))
     }));
     if let Some(folder) = folder() {
-        items.extend(files(&folder, languages));
+        items.extend(files(&folder, languages, wanted.order));
+        items.push(Item::new("/more".into(), None, folder, Kind::More(0)).drawn(apps::drawing(&["folder"])));
     }
     items
 }
 
-fn shown_name(path: &Path) -> String {
-    let name = path.file_name().unwrap_or(path.as_os_str()).to_string_lossy();
-    // The name of a file can have a line of its own in it.
-    name.replace(|letter: char| letter.is_control(), " ")
+pub fn shown_name(path: &Path) -> String {
+    plain(&path.file_name().unwrap_or(path.as_os_str()).to_string_lossy())
+}
+
+/// The name of a file can have a line of its own in it, or a sign that turns the letters after it around, so
+/// that a program looks like a picture.
+fn plain(name: &str) -> String {
+    let is_turn = |letter: char| matches!(letter, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
+    name.replace(|letter: char| letter.is_control(), " ").replace(is_turn, "\u{FFFD}")
 }
 
 /// The disks that the file manager has mounted for this person.
@@ -147,14 +260,14 @@ fn unescaped(text: &[u8]) -> Vec<u8> {
     plain
 }
 
-fn files(folder: &Path, languages: &[&str]) -> Vec<Item> {
+fn files(folder: &Path, languages: &[&str], order: Order) -> Vec<Item> {
     let is_shown = |path: &PathBuf| {
         let name = path.file_name().unwrap_or_default().as_bytes();
         !name.starts_with(b".") && !name.ends_with(b"~")
     };
     let entries = folder.read_dir().into_iter().flatten().flatten();
     let paths: Vec<PathBuf> = entries.map(|entry| entry.path()).filter(is_shown).collect();
-    let facts = facts(&paths);
+    let facts = known_facts(&paths);
     let mut items: Vec<Item> = paths
         .into_iter()
         .map(|path| {
@@ -162,17 +275,35 @@ fn files(folder: &Path, languages: &[&str]) -> Vec<Item> {
             item(path, &facts, languages)
         })
         .collect();
-    items.sort_by_cached_key(|item| {
-        let name = item.name.as_deref().unwrap_or_default();
-        (item.kind != Kind::Folder, apps::dictionary(name))
-    });
+    sort(&mut items, order);
     items
 }
 
+fn sort(items: &mut [Item], order: Order) {
+    items.sort_by_cached_key(|item| {
+        let is_folder = item.kind == Kind::Folder;
+        let mime = if order == Order::Kind && !is_folder { item.mime.clone() } else { String::new() };
+        let number = match order {
+            Order::Size if !is_folder => u64::MAX - item.size,
+            Order::Date => u64::MAX - item.time.max(0) as u64,
+            _ => 0,
+        };
+        (!is_folder, mime, number, apps::dictionary(item.name.as_deref().unwrap_or_default()))
+    });
+}
+
 fn item(path: PathBuf, facts: &Facts, languages: &[&str]) -> Item {
-    let key = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let key = key_of(path.file_name().unwrap_or_default());
     let kind = if path.is_dir() { Kind::Folder } else { Kind::File };
     let mut item = Item::new(key, Some(shown_name(&path)), path, kind);
+    let access = if item.kind == Kind::Folder { Access::READ_OK | Access::EXEC_OK } else { Access::READ_OK };
+    item.is_closed = rustix::fs::access(&item.path, access).is_err();
+    if let Ok(data) = item.path.symlink_metadata() {
+        (item.is_link, item.size, item.time) = (data.is_symlink(), data.len(), data.mtime());
+    }
+    item.is_lost = item.is_link && !item.path.exists();
+    item.is_closed &= !item.is_lost;
+    item.mime = facts.kind.clone();
     if item.kind == Kind::File && item.path.extension().is_some_and(|end| end == "desktop") {
         item.kind = Kind::Stranger;
         let text = std::fs::read_to_string(&item.path).unwrap_or_default();
@@ -191,16 +322,19 @@ fn item(path: PathBuf, facts: &Facts, languages: &[&str]) -> Item {
         Kind::Link(_) => "text-html",
         _ => "text-x-generic",
     };
-    let thumbnail = || facts.thumbnail.clone().filter(|file| file.is_file());
+    let can_be_small = item.kind == Kind::File && !item.is_closed && small::can_be_small(&facts.kind);
+    let made = || small::find(&facts.address, small::time_of(&item.path)?);
+    let thumbnail = || {
+        let known = facts.thumbnail.clone().filter(|file| file.is_file());
+        known.or_else(|| can_be_small.then(made).flatten())
+    };
     let drawing = || {
         // The name of a program that is a stranger is in its file, and its picture would be too.
         let names = facts.icons.iter().map(String::as_str).filter(|_| item.kind != Kind::Stranger);
         apps::drawing(&names.chain([usual]).collect::<Vec<_>>())
     };
     let own = item.picture.take().or_else(thumbnail);
-    let can_be_small =
-        ["image/", "video/", "application/pdf"].iter().any(|kind| facts.kind.starts_with(kind));
-    if item.kind == Kind::File && own.is_none() && can_be_small {
+    if own.is_none() && can_be_small {
         item.wish = Some((facts.address.clone(), facts.kind.clone()));
     }
     let picture = own.or_else(drawing);
@@ -253,6 +387,38 @@ struct Facts {
     address: String,
     /// Such as `image/png`.
     kind: String,
+}
+
+/// What tells whether a file is still as it was.
+type Stamp = (u64, u64, i64, i64, i64, i64);
+
+/// Asks only about what is new or has changed: a folder can have thousands of files, and one of them changes.
+fn known_facts(paths: &[PathBuf]) -> HashMap<PathBuf, Facts> {
+    static KNOWN: LazyLock<Mutex<HashMap<PathBuf, (Stamp, Facts)>>> = LazyLock::new(Mutex::default);
+    let stamp = |path: &PathBuf| {
+        let data = path.symlink_metadata().ok()?;
+        // What a file may start is always asked for again.
+        let is_plain = data.is_file() && path.extension().is_none_or(|end| end != "desktop");
+        let times = (data.mtime(), data.mtime_nsec(), data.ctime(), data.ctime_nsec());
+        is_plain.then_some((data.ino(), data.size(), times.0, times.1, times.2, times.3))
+    };
+    let stamps: Vec<Option<Stamp>> = paths.iter().map(stamp).collect();
+    let mut known = KNOWN.lock().unwrap_or_else(|error| error.into_inner());
+    let mut found = HashMap::with_capacity(paths.len());
+    let mut new = Vec::new();
+    for (path, stamp) in paths.iter().zip(&stamps) {
+        match known.remove(path).filter(|(then, _)| Some(*then) == *stamp) {
+            Some((_, facts)) => _ = found.insert(path.clone(), facts),
+            None => new.push(path.clone()),
+        }
+    }
+    found.extend(facts(&new));
+    let kept = paths
+        .iter()
+        .zip(stamps)
+        .filter_map(|(path, stamp)| Some((path.clone(), (stamp?, found.get(path)?.clone()))));
+    *known = kept.collect();
+    found
 }
 
 fn facts(paths: &[PathBuf]) -> HashMap<PathBuf, Facts> {
@@ -328,35 +494,6 @@ pub fn written(path: &Path) -> String {
     address
 }
 
-/// Lets small pictures be made of these files, by the same program as for the file manager, and waits a
-/// while for them. Whether there is one now.
-pub fn make_small(files: &[(PathBuf, (String, String))]) -> bool {
-    let list = |part: fn(&(String, String)) -> &String| {
-        let texts = files.iter().map(|(_, wish)| format!("\"{}\"", part(wish).replace(['"', '\\'], "")));
-        format!("[{}]", texts.collect::<Vec<_>>().join(","))
-    };
-    let (addresses, kinds) = (list(|(address, _)| address), list(|(_, kind)| kind));
-    let name = "org.freedesktop.thumbnails.Thumbnailer1";
-    let begin = ["gdbus", "call", "--session", "--dest", name];
-    let place = ["--object-path", "/org/freedesktop/thumbnails/Thumbnailer1", "--method"];
-    let end = [&format!("{name}.Queue"), addresses.as_str(), kinds.as_str(), "large", "default", "0"];
-    if ask(&[&begin[..], &place, &end].concat()).is_none() {
-        return false;
-    }
-    let paths: Vec<PathBuf> = files.iter().map(|(path, _)| path.clone()).collect();
-    let mut count = 0;
-    for _ in 0..20 {
-        std::thread::sleep(Duration::from_millis(500));
-        let now = facts(&paths).values().filter(|facts| facts.thumbnail.is_some()).count();
-        // Of some none can be made.
-        if now == paths.len() || (now > 0 && now == count) {
-            return true;
-        }
-        count = now;
-    }
-    count > 0
-}
-
 // ---- What is done with it
 
 /// Asks the file manager for something that it has a window for.
@@ -366,10 +503,6 @@ fn ask_manager(method: &str, arguments: &[&str]) {
     words.extend(["--object-path", "/org/xfce/FileManager", "--method", &method]);
     words.extend(arguments);
     apps::start(&words.into_iter().map(str::to_string).collect::<Vec<_>>());
-}
-
-pub fn rename(path: &Path) {
-    ask_manager("RenameFile", &[&address_of(path), "", ""]);
 }
 
 pub fn show_properties(path: &Path) {
@@ -388,78 +521,9 @@ pub fn empty_trash() {
     apps::start(&words.iter().chain(&more).map(|word| word.to_string()).collect::<Vec<_>>());
 }
 
-/// The file manager asks what to do if there is one with this name. On another disk it makes a copy.
-pub fn put_into(path: &Path, folder: &Path, is_other_disk: bool) {
-    let one = format!("['{}']", address_of(path));
-    let way = if is_other_disk { "CopyInto" } else { "MoveInto" };
-    ask_manager(way, &["", &one, &address_of(folder), "", ""]);
-}
-
-pub fn move_to_trash(path: &Path) {
-    apps::start(&["gio".into(), "trash".into(), "--".into(), path.to_string_lossy().into_owned()]);
-}
-
-pub fn eject(path: &Path) {
-    // Not every disk can be put out; the others are only let go.
-    let words = "gio mount --eject \"$1\" || gio mount --unmount \"$1\"";
-    apps::start(&["sh", "-c", words, "sh", &path.to_string_lossy()].map(str::to_string));
-}
-
-// ---- Where it stands
-
-/// Gives everything a cell: the one that it had, or the first that is free, down the first column and then
-/// down the next. What finds no room gets none.
-pub fn arrange(keys: &[&str], had: &HashMap<String, Cell>, (columns, rows): Cell) -> Vec<Option<Cell>> {
-    let mut taken = std::collections::HashSet::new();
-    let mut cells: Vec<Option<Cell>> = keys
-        .iter()
-        .map(|key| {
-            let cell = had.get(*key).copied().filter(|(column, row)| *column < columns && *row < rows);
-            cell.filter(|cell| taken.insert(*cell))
-        })
-        .collect();
-    let mut free = (0..columns).flat_map(|column| (0..rows).map(move |row| (column, row)));
-    for cell in cells.iter_mut().filter(|cell| cell.is_none()) {
-        *cell = free.find(|cell| !taken.contains(cell));
-    }
-    cells
-}
-
-/// The cells as they are kept: a line for each, with the name at its end.
-pub fn write_cells(cells: &HashMap<String, Cell>) -> String {
-    // Such a name would be a line of its own.
-    let cells = cells.iter().filter(|(key, _)| !key.contains('\n'));
-    let mut cells: Vec<(&Cell, &String)> = cells.map(|(key, cell)| (cell, key)).collect();
-    cells.sort();
-    cells.iter().map(|((column, row), key)| format!("{column} {row} {key}\n")).collect()
-}
-
-pub fn read_cells(text: &str) -> HashMap<String, Cell> {
-    let read = |line: &str| {
-        let (column, rest) = line.split_once(' ')?;
-        let (row, key) = rest.split_once(' ')?;
-        Some((key.to_string(), (column.parse().ok()?, row.parse().ok()?)))
-    };
-    text.lines().filter_map(read).collect()
-}
-
-/// Gives a file that was renamed the cell of its old name: exactly one has gone, and one has come.
-pub fn follow_name(cells: &mut HashMap<String, Cell>, before: &[Item], now: &[Item]) {
-    let only = |these: &[Item], others: &[Item]| {
-        let mut new = these.iter().filter(|item| others.iter().all(|other| other.key != item.key));
-        new.next().filter(|_| new.next().is_none()).map(|item| item.key.clone())
-    };
-    if let (Some(old), Some(new)) = (only(before, now), only(now, before))
-        && !cells.contains_key(&new)
-        && let Some(cell) = cells.remove(&old)
-    {
-        cells.insert(new, cell);
-    }
-}
-
 // ---- When it changes
 
-/// Tells when something comes to the folder of the desktop or leaves it, and when a disk does.
+/// Tells when something comes to the folder of the desktop or to the trash or leaves it, and when a disk does.
 pub struct Watch {
     changes: OwnedFd,
     /// The number of the folder of the settings among those that are watched.
@@ -487,6 +551,11 @@ impl Watch {
         if let Some(folder) = folder() {
             _ = inotify::add_watch(&self.changes, &folder, on | On::MOVE_SELF | On::ONLYDIR);
         }
+        // The trash looks different when something is in it. The first file that goes there makes its folder.
+        if let Some(trash) = files::trash_folder() {
+            let on = On::CREATE | On::DELETE | On::MOVE | On::ONLYDIR;
+            _ = inotify::add_watch(&self.changes, trash.join("files"), on);
+        }
     }
 
     pub fn files(&self) -> [PollFd<'_>; 2] {
@@ -513,6 +582,7 @@ impl Watch {
 
 #[cfg(test)]
 mod tests {
+    use super::cells::{arrange, read_cells, write_cells};
     use super::*;
 
     fn cells(all: &[(&str, Cell)]) -> HashMap<String, Cell> {

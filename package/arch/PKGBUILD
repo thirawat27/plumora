@@ -19,7 +19,8 @@ optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of th
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
     'noto-fonts-emoji: emoji' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
     'qrencode: send to a phone' 'ristretto: pictures' 'swappy: draw on a screenshot'
-    'tesseract: text out of a picture' 'tumbler: small pictures of files' 'wf-recorder: record the screen'
+    'tesseract: text out of a picture' 'tumbler: small pictures of files' 'udisks2: disks and sticks on the desktop'
+    'wf-recorder: record the screen'
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'
     'wl-mirror: the same picture on two screens' 'xarchiver: archives in a window' 'xfce4-taskmanager: tasks')
 options=(!strip !debug)

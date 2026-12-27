@@ -1,6 +1,6 @@
 //! The trash as the specification of freedesktop.org has it, so that the file manager shows the same one.
 
-use super::{Step, end_of, rename_new};
+use super::{Step, disk_of, end_of, rename_new};
 use crate::desk::written;
 use std::ffi::{OsStr, OsString};
 use std::fs::DirBuilder;
@@ -29,7 +29,7 @@ pub fn put(path: &Path, date: &str) -> Result<Step> {
 
 /// What is on the disk of the home folder goes into this trash.
 pub(super) fn put_into(path: &Path, date: &str, home: &Path) -> Result<Step> {
-    let disk = path.symlink_metadata()?.dev();
+    let disk = disk_of(path)?;
     let parent = path.parent().ok_or(ErrorKind::InvalidInput)?.canonicalize()?;
     let real = parent.join(path.file_name().ok_or(ErrorKind::InvalidInput)?);
     make_private(home)?;

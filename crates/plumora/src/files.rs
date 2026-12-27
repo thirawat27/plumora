@@ -78,9 +78,16 @@ impl Progress {
 /// What was done, so that it can be undone.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
-    Moved { from: PathBuf, to: PathBuf },
+    Moved {
+        from: PathBuf,
+        to: PathBuf,
+    },
     /// With the file that tells where it was.
-    Trashed { from: PathBuf, to: PathBuf, note: PathBuf },
+    Trashed {
+        from: PathBuf,
+        to: PathBuf,
+        note: PathBuf,
+    },
     Made(PathBuf),
 }
 
@@ -210,8 +217,19 @@ fn is_already_in(source: &Path, folder: &Path) -> bool {
 
 /// Whether something in a folder can be moved there without a copy.
 pub fn is_same_disk(source: &Path, folder: &Path) -> bool {
-    let disk = |data: Result<std::fs::Metadata>| data.ok().map(|data| data.dev());
-    disk(source.symlink_metadata()).is_some_and(|one| disk(folder.metadata()) == Some(one))
+    disk_of(source).is_ok_and(|one| folder.metadata().is_ok_and(|folder| folder.dev() == one))
+}
+
+/// The number of a disk. That of a plain file is not asked for: where one file system lies above another, as
+/// on a system that runs from a stick, it is a different one than that of its folder.
+fn disk_of(path: &Path) -> Result<u64> {
+    let own = path.symlink_metadata()?;
+    if own.is_dir() {
+        return Ok(own.dev());
+    }
+    let folder =
+        path.parent().filter(|folder| !folder.as_os_str().is_empty()).ok_or(ErrorKind::InvalidInput)?;
+    Ok(folder.metadata()?.dev())
 }
 
 // ---- Jobs
@@ -219,7 +237,8 @@ pub fn is_same_disk(source: &Path, folder: &Path) -> bool {
 /// The names that are taken in the folder already.
 pub fn clashes(job: &Job) -> Vec<OsString> {
     let sources = job.sources.iter().filter(|source| !is_already_in(source, &job.folder));
-    let names = sources.filter(|source| source.symlink_metadata().is_ok()).filter_map(|source| source.file_name());
+    let names =
+        sources.filter(|source| source.symlink_metadata().is_ok()).filter_map(|source| source.file_name());
     names.filter(|name| job.folder.join(name).symlink_metadata().is_ok()).map(OsStr::to_os_string).collect()
 }
 
@@ -342,7 +361,10 @@ pub fn delete(paths: &[PathBuf]) -> Outcome {
             Ok(_) => std::fs::remove_file(path),
             Err(error) => Err(error),
         };
-        outcome.add(path, result.or_else(|error| if error.kind() == ErrorKind::NotFound { Ok(()) } else { Err(error) }));
+        outcome.add(
+            path,
+            result.or_else(|error| if error.kind() == ErrorKind::NotFound { Ok(()) } else { Err(error) }),
+        );
     }
     outcome
 }

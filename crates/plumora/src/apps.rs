@@ -152,7 +152,8 @@ pub fn opening(id: &str, file: &str) -> Option<Vec<String>> {
     texts_of(id).iter().find_map(|text| opening_in(text, file))
 }
 
-fn opening_in(text: &str, file: &str) -> Option<Vec<String>> {
+/// The same for the text of its file.
+pub fn opening_in(text: &str, file: &str) -> Option<Vec<String>> {
     let command = *values(text, "Desktop Entry").get("Exec")?;
     ["%f", "%F", "%u", "%U"].iter().any(|field| command.contains(field)).then(|| split(command, Some(file)))
 }

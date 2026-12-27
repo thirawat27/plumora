@@ -128,6 +128,26 @@ impl Keys {
         (!text.is_empty() && !text.contains(char::is_control)).then(|| text.to_string())
     }
 
+    /// The letter that a key has in a shortcut such as Ctrl+C. Where the layout has other letters, it is that
+    /// of the next one with Latin letters, or else what most keyboards have there.
+    pub fn latin(&self, code: u32) -> Option<char> {
+        const ROWS: [(u32, &str); 3] = [(16, "qwertyuiop"), (30, "asdfghjkl"), (44, "zxcvbnm")];
+        let on = xkb_state_component::XKB_STATE_LAYOUT_EFFECTIVE;
+        // SAFETY: `new` returns only with a state and a keymap.
+        let (on, count) = unsafe {
+            (
+                (self.library.xkb_state_serialize_layout)(self.state, on),
+                (self.library.xkb_keymap_num_layouts)(self.keymap),
+            )
+        };
+        let typed = |layout| self.letter(code + LATER, layout, 0).filter(char::is_ascii_alphanumeric);
+        let usual = || {
+            let (first, row) = ROWS.iter().rev().find(|(first, _)| *first <= code)?;
+            row.chars().nth((code - first) as usize)
+        };
+        std::iter::once(on).chain(0..count).find_map(typed).or_else(usual)
+    }
+
     /// Whether a key comes again while it is held. Those such as Shift do not.
     pub fn repeats(&self, code: u32) -> bool {
         // SAFETY: `new` returns only with a keymap.

@@ -44,6 +44,14 @@ pub const ICONS: [(&str, Label); 4] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// What comes first among the files on the desktop, as in `desk::Order`.
+pub const ORDERS: [(&str, Label); 4] = [
+    ("name", Label::Say(Word::SortName)),
+    ("kind", Label::Say(Word::SortKind)),
+    ("size", Label::Say(Word::SortSize)),
+    ("date", Label::Say(Word::BarDate)),
+];
+
 settings! {
     #[derive(Clone, Debug, Eq, PartialEq)]
     Style, LOOK;
@@ -81,6 +89,29 @@ settings! {
     /// Whether the program of Xfce shows them, as it did before Plumora had its own.
     old_icons: bool = false => "old-icons", switch,
         Word::OldIcons, Act::OldIcons, [More(Page::Desk)], Then::Icons;
+    /// In which order the files on the desktop come: a place in `ORDERS`.
+    icon_order: usize = 0 => "icon-order", choice(ORDERS),
+        Word::SortBy, Act::IconOrder, [More(Page::Desk)], Then::Nothing;
+    /// Whether they always stand in this order, and nobody moves them.
+    icons_sorted: bool = false => "icons-sorted", switch,
+        Word::KeepSorted, Act::IconsSorted, [More(Page::Desk)], Then::Nothing;
+    /// The name of the screen with the icons. Without it that is the first one.
+    icon_screen: String = String::new() => "icon-screen",
+        own(
+            |all, value| all.icon_screen = value.replace(char::is_control, ""),
+            |all| all.icon_screen.clone()
+        ),
+        Word::IconScreen, Act::IconScreen, [More(Page::Desk)], Then::Nothing;
+    icon_home: bool = true => "icon-home", switch,
+        Word::HomeFolder, Act::IconHome, [More(Page::Desk)], Then::Nothing;
+    icon_trash: bool = true => "icon-trash", switch,
+        Word::Trash, Act::IconTrash, [More(Page::Desk)], Then::Nothing;
+    icon_drives: bool = true => "icon-drives", switch,
+        Word::DrivesOnDesk, Act::IconDrives, [More(Page::Desk)], Then::Nothing;
+    icon_computer: bool = false => "icon-computer", switch,
+        Word::Computer, Act::IconComputer, [More(Page::Desk)], Then::Nothing;
+    icon_network: bool = false => "icon-network", switch,
+        Word::Network, Act::IconNetwork, [More(Page::Desk)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -422,6 +453,19 @@ pub fn frame(
     (width, height): (u32, u32),
     style: &Style,
 ) -> Result<String, Box<dyn std::error::Error>> {
+    let data = data_of(picture)?;
+    let ground = style.ground.unwrap_or(0x2B2C35);
+    let fit = if style.whole { "meet" } else { "slice" };
+    Ok(format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" width=\"{width}\" \
+         height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>\
+         <image width=\"{width}\" height=\"{height}\" \
+         preserveAspectRatio=\"xMidYMid {fit}\" href=\"{data}\"/></svg>"
+    ))
+}
+
+/// A picture as an address that can stand in a drawing.
+pub fn data_of(picture: &Path) -> Result<String, Box<dyn std::error::Error>> {
     const MOST: u64 = 100 << 20;
     if std::fs::metadata(picture)?.len() > MOST {
         return Err("the picture is too large".into());
@@ -434,15 +478,7 @@ pub fn frame(
         [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => "webp",
         _ => return Err("this is not a PNG, JPEG, GIF or WebP picture".into()),
     };
-    let ground = style.ground.unwrap_or(0x2B2C35);
-    let fit = if style.whole { "meet" } else { "slice" };
-    Ok(format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" width=\"{width}\" \
-         height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>\
-         <image width=\"{width}\" height=\"{height}\" \
-         preserveAspectRatio=\"xMidYMid {fit}\" href=\"data:image/{kind};base64,{}\"/></svg>",
-        base64(&bytes)
-    ))
+    Ok(format!("data:image/{kind};base64,{}", base64(&bytes)))
 }
 
 /// The picture that comes after this one in its folder, and the first one after the last.
@@ -491,6 +527,14 @@ mod tests {
             outline: false,
             icons: 0,
             old_icons: true,
+            icon_order: 3,
+            icons_sorted: true,
+            icon_screen: "HDMI-A-1".to_string(),
+            icon_home: false,
+            icon_trash: false,
+            icon_drives: false,
+            icon_computer: true,
+            icon_network: true,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -552,7 +596,8 @@ mod tests {
         let usual = Style::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
-        let later = "icons=medium\nold-icons=no\n";
+        let later = "icons=medium\nold-icons=no\nicon-order=name\nicons-sorted=no\nicon-screen=\n\
+             icon-home=yes\nicon-trash=yes\nicon-drives=yes\nicon-computer=no\nicon-network=no\n";
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
         assert!(usual.contains(later));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));

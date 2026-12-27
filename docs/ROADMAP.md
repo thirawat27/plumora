@@ -8,7 +8,7 @@ Last updated: 2026-12-27.
 stages. labwc stays, and [a compositor of our own](../experiments/compositor/README.md) is tried beside it.
 
 **The security updates of our labwc are a duty of this project.** It brings newer copies of wlroots, libdrm, wayland and others in a folder
-of its own: `labwc/sources`. A new version of labwc or wlroots needs the two patches to be adapted.
+of its own: `labwc/sources`. A new version of labwc or wlroots needs the patches to be adapted.
 
 ## On other distributions
 

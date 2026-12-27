@@ -72,9 +72,7 @@ fn is_root() -> bool {
 
 #[test]
 fn names_get_numbers() {
-    let next = |name: &str, is_folder: bool| {
-        next_name(OsStr::new(name), is_folder).into_string().unwrap()
-    };
+    let next = |name: &str, is_folder: bool| next_name(OsStr::new(name), is_folder).into_string().unwrap();
     assert_eq!(next("a.txt", false), "a (2).txt");
     assert_eq!(next("a (2).txt", false), "a (3).txt");
     assert_eq!(next("a (1).txt", false), "a (1) (2).txt");
@@ -213,7 +211,7 @@ fn what_fails_leaves_everything_as_it_was() {
         return eprintln!("nothing is forbidden here");
     }
     let secret = room.make("from/secret", "secret");
-    set_permissions(&secret, Permissions::from_mode(0)).unwrap();
+    set_permissions(&secret, Permissions::from_mode(0o000)).unwrap();
     let done = do_it(Way::Copy, &[&room.0.join("from")], &room.0.join("to"));
     assert_eq!(done.failures[0].error.kind(), ErrorKind::PermissionDenied);
     assert_eq!(room.names("to"), ["from"]);
@@ -258,7 +256,10 @@ fn what_is_thrown_away_comes_back() {
     let path = room.make("ไฟล์ 1.txt", "first");
     let first = throw(&path);
     let note = room.text("home/Trash/info/ไฟล์ 1.txt.trashinfo");
-    assert!(note.starts_with("[Trash Info]\nPath=/") && note.ends_with("%201.txt\nDeletionDate=2026-12-28T10:00:00\n"));
+    assert!(
+        note.starts_with("[Trash Info]\nPath=/")
+            && note.ends_with("%201.txt\nDeletionDate=2026-12-28T10:00:00\n")
+    );
     room.make("ไฟล์ 1.txt", "second");
     let second = throw(&path);
     assert_eq!(room.names("home/Trash/files"), ["ไฟล์ 1.2.txt", "ไฟล์ 1.txt"]);

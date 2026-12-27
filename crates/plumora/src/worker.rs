@@ -32,6 +32,23 @@ pub struct Worker {
     bell: Option<(Arc<UnixStream>, UnixStream)>,
 }
 
+/// The lane of a `Teller`. Nothing is asked in it, so that all its news count.
+const TOLD: &str = "told";
+
+/// Tells the shell something from another thread.
+#[derive(Clone)]
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((TOLD.to_string(), 0, Box::new(news)));
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+    }
+}
+
 impl Default for Worker {
     fn default() -> Self {
         let bell = UnixStream::pair().and_then(|(button, bell)| {
@@ -91,6 +108,13 @@ impl Worker {
     /// Does something of which nobody needs to hear.
     pub fn tell(&self, lane: &str, work: impl FnOnce() + Send + 'static) {
         self.ask(lane, work, |_, ()| {});
+    }
+
+    /// For a thread that has news again and again, and is not a job in a lane.
+    pub fn teller(&self) -> Teller {
+        let mut lanes = open(&self.lanes);
+        lanes.entry(TOLD.to_string()).or_default();
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
     }
 
     /// Whether something is still done in a lane.

@@ -1,7 +1,9 @@
 //! Copies one file or a whole folder.
 
 use super::{ENTRY, Progress};
-use rustix::fs::{self as sys, AtFlags, CWD, FileType, Mode, OFlags, SeekFrom, Timespec, Timestamps, XattrFlags};
+use rustix::fs::{
+    self as sys, AtFlags, CWD, FileType, Mode, OFlags, SeekFrom, Timespec, Timestamps, XattrFlags,
+};
 use rustix::io::Errno;
 use std::fs::{File, Metadata, OpenOptions, Permissions};
 use std::io::{ErrorKind, Read, Result, Write};

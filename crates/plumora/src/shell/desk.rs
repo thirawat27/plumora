@@ -1,17 +1,29 @@
-//! The icons on the desktop: how they stand there, and what the pointer and the keys do with them.
+//! The icons on the desktop: which there are and where they stand. What the hand and the keys do with them is
+//! in `hand`, what happens to the files in `deeds`, and how they look in `draw`.
 
 use super::choices::{Choice, Choices};
 use super::*;
-use crate::desk::{self, Cell, Item, Kind};
+use crate::desk::{self, Cell, Disk, Disks, Item, Kind, Order, Places, Wanted};
+use crate::files::Step;
 use crate::system;
-use alovira::input::Key;
 use std::collections::HashSet;
+
+mod deeds;
+mod draw;
+mod hand;
+mod menu;
+
+pub use deeds::{Clip, Errand};
+pub use draw::forget_pictures;
+pub use hand::Over;
+use hand::{Band, Held};
+pub(super) use menu::{FIELD, List, Naming};
 
 /// The file with the places of the icons.
 const PLACES: &str = "icons";
 
-/// How far the pointer goes with a pressed button before that moves an icon.
-const REACH: f32 = 8.0;
+/// The key of what leads to the files for which there is no room.
+const MORE: &str = "/more";
 
 /// So long the desktop waits for more changes in its folder: one seldom comes alone.
 const REST: Duration = Duration::from_millis(150);
@@ -22,19 +34,55 @@ pub type IconsFace = (u32, Option<String>, [bool; 3], usize, u32, String);
 #[derive(Default)]
 pub struct Desk {
     items: Vec<Item>,
-    /// The language in which they were read last.
-    read: Option<usize>,
+    /// The language in which they were read last, and what was wanted.
+    read: Option<(usize, Wanted)>,
     /// The cells that were chosen, by the keys of the items, also of a disk that is not there now.
     cells: HashMap<String, Cell>,
+    /// Those on screens of all sizes. Those of this one are in `cells`.
+    all_cells: Places,
     /// Whether they may not be written down yet.
     is_new: bool,
     /// Where each item stands on this screen.
     places: Vec<Option<Cell>>,
     /// The size of the screen without the bar, once that is known.
     room: Option<Vec2>,
-    /// What the keys are for.
+    /// What stands in the last cell if there is not enough room for all.
+    more: Option<Item>,
+    /// Whether they lose their places as soon as they come in another order.
+    is_sorted_anew: bool,
+    /// What the keys are for: the last one that was chosen.
     selected: Option<String>,
+    /// All that are chosen. If it is empty, only that one is.
+    chosen: HashSet<String>,
+    /// Where a choice with Shift begins.
+    anchor: Option<String>,
     held: Option<Held>,
+    band: Option<Band>,
+    /// What is dragged over the icons, by us or by another program.
+    pub over: Option<Over>,
+    /// Whether the compositor can carry files from here to other programs.
+    pub can_drag: bool,
+    /// Whether there are files in the clipboard.
+    pub can_paste: bool,
+    /// What we have put there ourselves.
+    clip: Clip,
+    /// What `wayland::transfer` does next.
+    pub errands: Vec<Errand>,
+    /// What a program says about the files that it carries over the icons, with the number of that question.
+    pub answer: Option<(u32, Vec<u8>)>,
+    /// What can be undone, the last one at the end.
+    done: Vec<Vec<Step>>,
+    /// A new file whose name can be changed as soon as it is there.
+    is_named_next: Option<PathBuf>,
+    /// Where the menu of the free desktop was opened.
+    asked_at: Option<Vec2>,
+    /// The documents that can be made as a copy.
+    templates: Vec<PathBuf>,
+    /// The names of the screens on which the icons could be.
+    pub screens: Vec<String>,
+    disks: Option<Disks>,
+    /// Nothing as long as the service for them has said nothing. Without the service there is no list.
+    known_disks: Option<Option<Vec<Disk>>>,
     /// Whether the wallpaper is bright below the icons.
     bright: bool,
     /// Whether the icons of Xfce need white letters there or dark ones. Without it they know it themselves.
@@ -45,26 +93,7 @@ pub struct Desk {
     /// Changes whenever the icons do, or their places.
     turn: u32,
     /// The files of which small pictures were wanted already.
-    wished: HashSet<(PathBuf, String)>,
-}
-
-/// An icon below a pressed button.
-struct Held {
-    key: String,
-    from: Vec2,
-    at: Vec2,
-    moves: bool,
-}
-
-/// Under this name the interface that draws the icons remembers their pictures.
-const PICTURES: &str = "icons";
-
-/// The picture of a file, with the time of that file, and with its size if it could be read.
-#[derive(Clone)]
-struct Picture {
-    path: PathBuf,
-    since: Option<SystemTime>,
-    image: Option<(ImageId, Vec2)>,
+    wished: HashSet<(PathBuf, i64)>,
 }
 
 impl Shell {
@@ -112,57 +141,104 @@ impl Shell {
         }
     }
 
-    /// Reads what is on the desktop, if that has not been done in this language.
+    /// What the person wants to see there.
+    fn wanted_icons(&self) -> Wanted {
+        let (style, own) = (&self.style, &self.desk);
+        Wanted {
+            home: style.icon_home,
+            trash: style.icon_trash,
+            computer: style.icon_computer,
+            network: style.icon_network,
+            order: [Order::Name, Order::Kind, Order::Size, Order::Date][style.icon_order.min(3)],
+            disks: if style.icon_drives {
+                own.known_disks.clone().unwrap_or_else(|| Some(Vec::new()))
+            } else {
+                Some(Vec::new())
+            },
+        }
+    }
+
+    /// Reads what is on the desktop, if that has not been done in this language or something else is wanted.
     pub fn follow_desk(&mut self) {
-        if self.desk.read != Some(self.language.index) {
+        if !self.style.icon_drives {
+            (self.desk.disks, self.desk.known_disks) = (None, None);
+        } else if self.desk.disks.is_none() {
+            let teller = self.worker.teller();
+            self.desk.disks = Some(Disks::follow(move |disks| {
+                teller.tell(move |shell| shell.desk.known_disks = Some(disks));
+            }));
+        }
+        let now = (self.language.index, self.wanted_icons());
+        if self.desk.read.as_ref() != Some(&now) {
+            // Whoever wants another order wants to see it.
+            self.desk.is_sorted_anew |=
+                self.desk.read.as_ref().is_some_and(|(_, was)| was.order != now.1.order);
             self.read_icons();
         }
     }
 
     /// Nobody sees them now, or hears when they change.
     pub fn forget_icons(&mut self) {
-        self.desk.read = None;
-        (self.desk.has_keyboard, self.desk.held) = (false, None);
+        let own = &mut self.desk;
+        (own.read, own.disks, own.known_disks) = (None, None, None);
+        (own.has_keyboard, own.held, own.band, own.over) = (false, None, None, None);
     }
 
     pub fn read_icons(&mut self) {
-        let is_first = self.desk.read.replace(self.language.index).is_none();
+        let wanted = self.wanted_icons();
+        let is_first = self.desk.read.replace((self.language.index, wanted.clone())).is_none();
         let language = self.language.clone();
         let read = move || {
             std::thread::sleep(if is_first { Duration::ZERO } else { REST });
-            desk::read(&language.keys())
+            desk::read(&language.keys(), &wanted)
         };
         self.worker.ask("icons", read, Self::take_icons);
     }
 
-    fn take_icons(&mut self, items: Vec<Item>) {
+    fn take_icons(&mut self, mut items: Vec<Item>) {
         let own = &mut self.desk;
-        if own.items.is_empty() {
-            own.cells = desk::read_cells(&kept(PLACES).unwrap_or_default());
+        own.more = items.pop_if(|item| matches!(item.kind, Kind::More(_))).or(own.more.take());
+        if own.items.is_empty() && own.cells.is_empty() {
+            own.all_cells = Places::read(&kept(PLACES).unwrap_or_default());
+            if let Some(room) = own.room {
+                own.cells = own.all_cells.of(size_of_room(room)).clone();
+            }
         } else {
             desk::follow_name(&mut own.cells, &own.items, &items);
         }
-        // A disk that comes back stands where it was. So does everything if the folder cannot be read now.
-        if items.iter().any(Item::is_file) {
-            own.cells.retain(|key, _| key.contains('/') || items.iter().any(|item| item.key == *key));
+        if std::mem::take(&mut own.is_sorted_anew) {
+            own.cells.clear();
         }
-        own.selected.take_if(|key| items.iter().all(|item| item.key != *key));
+        // A disk that comes back stands where it was. So does everything if the folder cannot be read now.
+        let keys: HashSet<&str> = items.iter().map(|item| item.key.as_str()).collect();
+        if items.iter().any(Item::is_file) {
+            let is_there = |key: &String| key.contains('/') || keys.contains(key.as_str());
+            own.cells.retain(|key, _| is_there(key));
+            own.all_cells.each().for_each(|cells| cells.retain(|key, _| is_there(key)));
+        }
+        own.selected.take_if(|key| !keys.contains(key.as_str()));
+        own.anchor.take_if(|key| !keys.contains(key.as_str()));
+        own.chosen.retain(|key| keys.contains(key.as_str()));
         own.items = items;
         self.place_icons();
+        self.name_new_icon();
+        self.wish_for_pictures();
+    }
 
-        let wished = &mut self.desk.wished;
-        let new = self.desk.items.iter().filter_map(|item| Some((item.path.clone(), item.wish.clone()?)));
-        let new: Vec<_> = new.filter(|(path, wish)| wished.insert((path.clone(), wish.0.clone()))).collect();
+    /// Has small pictures made of what has none yet, a few at a time.
+    fn wish_for_pictures(&mut self) {
+        const MOST: usize = 24;
+        if self.worker.is_busy("small pictures") {
+            return;
+        }
+        let own = &mut self.desk;
+        let shown = own.items.iter().zip(&own.places).filter(|(_, place)| place.is_some());
+        let new = shown.filter_map(|(item, _)| Some((item.path.clone(), item.wish.clone()?, item.time)));
+        let new = new.filter(|(path, _, time)| own.wished.insert((path.clone(), *time))).take(MOST);
+        let new: Vec<_> = new.map(|(path, wish, _)| (path, wish)).collect();
         if !new.is_empty() {
-            self.worker.ask(
-                "small pictures",
-                move || desk::make_small(&new),
-                |shell, done| {
-                    if done {
-                        shell.read_icons();
-                    }
-                },
-            );
+            // Also if there are none now, the next ones can still get theirs.
+            self.worker.ask("small pictures", move || desk::make_small(&new), |shell, _| shell.read_icons());
         }
     }
 
@@ -173,7 +249,14 @@ impl Shell {
         let room = Some(vec2(width as f32, height as f32));
         // The keyboard on the screen covers some of them for a while.
         if self.board.is_none() && self.desk.room != room {
-            self.desk.room = room;
+            let own = &mut self.desk;
+            if let Some(before) = own.room {
+                *own.all_cells.of(size_of_room(before)) = own.cells.clone();
+                own.cells = own.all_cells.of((width, height)).clone();
+            } else if own.cells.is_empty() {
+                own.cells = own.all_cells.of((width, height)).clone();
+            }
+            own.room = room;
             self.place_icons();
         }
     }
@@ -197,51 +280,89 @@ impl Shell {
         ((room.x / cell.x).max(1.0) as u32, (room.y / cell.y).max(1.0) as u32)
     }
 
+    /// Where a cell is in the room, from the side where the language starts.
     fn cell_place(&self, (column, row): Cell) -> Rect {
         let cell = self.cell_size();
-        rect(MARGIN + cell.x * column as f32, MARGIN + cell.y * row as f32, cell.x, cell.y)
+        let place = rect(MARGIN + cell.x * column as f32, MARGIN + cell.y * row as f32, cell.x, cell.y);
+        self.turn(Rect::from_min_size(Vec2::ZERO, self.icons_room()), place)
     }
 
     fn cell_at(&self, at: Vec2) -> Cell {
         let (cell, (columns, rows)) = (self.cell_size(), self.grid());
+        let left = if self.language.starts_right() { self.icons_room().x - at.x } else { at.x };
         let index = |at: f32, size: f32, count: u32| (((at - MARGIN) / size).max(0.0) as u32).min(count - 1);
-        (index(at.x, cell.x, columns), index(at.y, cell.y, rows))
+        (index(left, cell.x, columns), index(at.y, cell.y, rows))
     }
 
     pub(super) fn place_icons(&mut self) {
         if self.desk.room.is_none() {
             return;
         }
-        let grid = self.grid();
+        let (grid, is_sorted) = (self.grid(), self.style.icons_sorted);
         let own = &mut self.desk;
+        own.items.retain(|item| item.key != MORE);
         let keys: Vec<&str> = own.items.iter().map(|item| item.key.as_str()).collect();
-        own.places = desk::arrange(&keys, &own.cells, grid);
+        let none = HashMap::new();
+        let (places, more) = desk::arrange_all(&keys, if is_sorted { &none } else { &own.cells }, grid);
+        own.places = places;
         own.turn += 1;
         // What is new stays where it came. What stands elsewhere only because this screen is too small
         // goes back on a larger one.
         for (item, place) in own.items.iter().zip(&own.places) {
-            if let Some(cell) = place {
-                own.cells.entry(item.key.clone()).or_insert(*cell);
+            if let Some(cell) = place.filter(|_| !is_sorted) {
+                own.cells.entry(item.key.clone()).or_insert(cell);
             }
+        }
+        if let (Some(cell), Some(item)) = (more, &own.more) {
+            let rest = own.places.iter().filter(|place| place.is_none()).count();
+            own.items.push(Item { kind: Kind::More(rest), ..item.clone() });
+            own.places.push(Some(cell));
         }
         own.is_new = true;
     }
 
     /// Writes down where they stand, if that has changed.
     pub fn keep_icons(&mut self) {
-        if std::mem::take(&mut self.desk.is_new) {
-            let text = desk::write_cells(&self.desk.cells);
+        if std::mem::take(&mut self.desk.is_new)
+            && let Some(room) = self.desk.room
+        {
+            *self.desk.all_cells.of(size_of_room(room)) = self.desk.cells.clone();
+            let text = self.desk.all_cells.write();
             if kept(PLACES).as_deref() != Some(&text) {
                 kept::keep(PLACES, &text);
             }
         }
     }
 
+    /// Lets them move up where there is nothing between them.
+    fn line_up_icons(&mut self) {
+        let own = &mut self.desk;
+        let mut all: Vec<(Cell, String)> = own
+            .items
+            .iter()
+            .zip(&own.places)
+            .filter_map(|(item, cell)| Some(((*cell)?, item.key.clone())))
+            .collect();
+        all.sort();
+        own.cells.clear();
+        let rows = self.grid().1;
+        let cells = (0..).map(|index| (index / rows, index % rows));
+        self.desk.cells = all.into_iter().map(|(_, key)| key).filter(|key| key != MORE).zip(cells).collect();
+        self.place_icons();
+    }
+
+    /// Whether the icons need the whole screen for what is done with them.
+    fn is_icon_moved(&self) -> bool {
+        let own = &self.desk;
+        let is_band = own.band.as_ref().is_some_and(|band| band.moves);
+        own.held.as_ref().is_some_and(|held| held.moves) || is_band
+    }
+
     /// So wide is the view with them: the rest of the desktop needs no memory. An icon that is moved can go
     /// everywhere.
     pub(super) fn icons_width(&self) -> u32 {
         let room = self.icons_room().x;
-        if self.desk.held.as_ref().is_some_and(|held| held.moves) {
+        if self.is_icon_moved() {
             return room as u32;
         }
         let columns = self.desk.places.iter().flatten().map(|(column, _)| column + 1).max().unwrap_or(1);
@@ -250,13 +371,14 @@ impl Shell {
         if room > 0.0 { width.min(room) as u32 } else { width as u32 }
     }
 
-    // ---- What is done with them
+    // ---- Which are chosen
 
     /// Once neither the keyboard nor what an icon offers is here, no icon is chosen any more.
     pub fn follow_selection(&mut self) {
-        let is_used = self.desk.has_keyboard || self.open == Some(View::Choices);
+        self.follow_naming();
+        let is_used = self.desk.has_keyboard || self.open == Some(View::Choices) || self.desk.over.is_some();
         if std::mem::replace(&mut self.desk.was_used, is_used) && !is_used {
-            self.desk.selected = None;
+            self.leave_icon();
         }
     }
 
@@ -269,7 +391,31 @@ impl Shell {
     }
 
     pub fn leave_icon(&mut self) {
-        self.desk.selected = None;
+        let own = &mut self.desk;
+        if !own.chosen.is_empty() {
+            own.turn += 1;
+        }
+        (own.selected, own.anchor) = (None, None);
+        own.chosen.clear();
+    }
+
+    fn choose_only(&mut self, key: &str) {
+        let own = &mut self.desk;
+        own.chosen = HashSet::from([key.to_string()]);
+        (own.selected, own.anchor) = (Some(key.to_string()), Some(key.to_string()));
+        own.turn += 1;
+    }
+
+    fn choose_all(&mut self) {
+        let own = &mut self.desk;
+        own.chosen = own.items.iter().filter(|item| item.key != MORE).map(|item| item.key.clone()).collect();
+        own.selected = own.selected.take().or_else(|| own.items.first().map(|item| item.key.clone()));
+        own.turn += 1;
+    }
+
+    fn is_chosen(&self, key: &str) -> bool {
+        self.desk.chosen.contains(key)
+            || self.desk.selected.as_deref() == Some(key) && self.desk.chosen.is_empty()
     }
 
     fn selected(&self) -> Option<&Item> {
@@ -277,10 +423,23 @@ impl Shell {
         self.desk.items.iter().find(|item| item.key == *key)
     }
 
+    /// Everything that is chosen, in the order in which it stands there.
+    fn chosen(&self) -> Vec<Item> {
+        self.desk.items.iter().filter(|item| self.is_chosen(&item.key)).cloned().collect()
+    }
+
+    /// The files among them.
+    fn chosen_files(&self) -> Vec<PathBuf> {
+        self.chosen().into_iter().filter(Item::is_file).map(|item| item.path).collect()
+    }
+
     pub(super) fn name_of_item(&self, item: &Item) -> String {
         let word = match item.kind {
             Kind::Home => Word::HomeFolder,
             Kind::Trash => Word::Trash,
+            Kind::Computer => Word::Computer,
+            Kind::Network => Word::Network,
+            Kind::More(count) => return self.say(Word::MoreIcons).replace("{}", &count.to_string()),
             _ => return item.name.clone().unwrap_or_default(),
         };
         self.say(word).to_string()
@@ -292,337 +451,23 @@ impl Shell {
         let cell = index.and_then(|index| *self.desk.places.get(index)?);
         cell.map_or(Vec2::splat(MARGIN), |cell| self.cell_place(cell).center())
     }
-
-    pub fn rename_icon(&mut self) {
-        if let Some(item) = self.selected().filter(|item| item.is_file()).cloned() {
-            self.use_item(&item, Choice::Rename);
-        }
-    }
-
-    /// Shows what can be done with the one that the keys are for.
-    pub fn offer_icon(&mut self) {
-        if let Some(item) = self.selected().cloned() {
-            let at = self.middle_of_item(&item.key);
-            self.show_these(Choices::Item { item, at });
-        }
-    }
-
-    fn open_item(&mut self, item: &Item, at: Vec2) {
-        let path = item.path.to_string_lossy();
-        match &item.kind {
-            Kind::Program(app) => self.begin(app),
-            Kind::Link(address) => run(&["gio", "open", address]),
-            // Nobody has allowed it yet.
-            Kind::Stranger => self.show_these(Choices::Item { item: item.clone(), at }),
-            _ => run(&["gio", "open", &path]),
-        }
-    }
-
-    pub(super) fn use_item(&mut self, item: &Item, choice: Choice) {
-        let path = &item.path;
-        match choice {
-            Choice::OpenIt => self.open_item(item, Vec2::ZERO),
-            Choice::OpenWith => desk::choose_program(path),
-            Choice::Trust => {
-                let path = path.clone();
-                let languages = self.language.clone();
-                let read = move || {
-                    desk::trust(&path);
-                    let text = std::fs::read_to_string(&path).unwrap_or_default();
-                    apps::from_file(&path, &text, &languages.keys())
-                };
-                self.worker.ask("trust", read, |shell, app| {
-                    shell.read_icons();
-                    if let Some(app) = app {
-                        shell.begin(&app);
-                    }
-                });
-            }
-            Choice::Rename => desk::rename(path),
-            Choice::ToTrash => desk::move_to_trash(path),
-            Choice::EmptyTrash => desk::empty_trash(),
-            Choice::Eject => desk::eject(path),
-            Choice::Properties => desk::show_properties(path),
-            Choice::Open | Choice::Pin | Choice::Unpin | Choice::Close => {}
-        }
-    }
-
-    /// An icon was let go: in the trash, in a folder, or in another cell, whose icon then takes its old one.
-    fn drop_icon(&mut self, key: &str, at: Vec2) {
-        let target = self.cell_at(at);
-        let own = &self.desk;
-        let index = |wanted: &dyn Fn(usize) -> bool| (0..own.items.len()).find(|index| wanted(*index));
-        let Some(moved) = index(&|index| own.items[index].key == key) else { return };
-        let there = index(&|index| own.places.get(index) == Some(&Some(target)));
-        if there == Some(moved) {
-            return;
-        }
-        if let Some(other) = there.map(|there| &own.items[there])
-            && own.items[moved].is_file()
-        {
-            let path = &own.items[moved].path;
-            match other.kind {
-                Kind::Trash => return desk::move_to_trash(path),
-                Kind::Home | Kind::Folder => return desk::put_into(path, &other.path, false),
-                Kind::Drive => return desk::put_into(path, &other.path, true),
-                _ => {}
-            }
-        }
-        let old = own.places.get(moved).copied().flatten();
-        if let (Some(there), Some(old)) = (there, old) {
-            let other = self.desk.items[there].key.clone();
-            self.desk.cells.insert(other, old);
-        }
-        self.desk.cells.insert(key.to_string(), target);
-        self.place_icons();
-    }
-
-    // ---- How they are drawn
-
-    pub(super) fn show_icons(&mut self, ui: &mut Ui) {
-        self.use_icon_keys(ui);
-        let id = ui.name("desktop");
-        let ground = ui.interact(id, ui.ctx.screen(), Sense::Click);
-        if ground.pressed || ground.secondary_clicked {
-            self.desk.selected = None;
-        }
-        let mut pictures: Vec<Picture> = ui.ctx.get(Id::new(PICTURES));
-        let mut used = Vec::new();
-        for index in 0..self.desk.items.len() {
-            let Some(cell) = self.desk.places.get(index).copied().flatten() else { continue };
-            let (item, place) = (self.desk.items[index].clone(), self.cell_place(cell).shrink(2.0));
-            let id = ui.name(&item.key);
-            let r = ui.interact(id, place, Sense::Drag);
-            let is_moved = self.follow_hand(ui, &item, &r);
-            let is_target = self.is_target(&item, cell);
-            let strength = match self.desk.selected.as_ref() == Some(&item.key) {
-                _ if is_target => 1.0,
-                true => 0.8,
-                false if r.hovered && !is_moved => 0.35,
-                false => 0.0,
-            };
-            let strength = ui.ctx.animate(id.with("light"), strength, Motion::SMOOTH);
-            if strength > 0.0 {
-                let color = if r.hovered && strength < 0.36 { Color::WHITE } else { ui.ctx.theme.accent };
-                ui.painter().fill(place, 10.0, color.fade(strength * 0.5));
-            }
-            let picture = picture_of(ui, &mut pictures, &item);
-            used.extend(picture.map(|(image, _)| image));
-            ui.faded(if is_moved { 0.35 } else { 1.0 }, |ui| self.draw_icon(ui, &item, picture, place));
-        }
-        // The one in the hand is above all others.
-        if let Some(held) = self.desk.held.as_ref().filter(|held| held.moves) {
-            let item = self.desk.items.iter().find(|item| item.key == held.key).cloned();
-            let place = Rect::from_center_size(held.at, self.cell_size() - Vec2::splat(4.0));
-            if let Some(item) = item {
-                let picture = picture_of(ui, &mut pictures, &item);
-                ui.faded(0.85, |ui| self.draw_icon(ui, &item, picture, place));
-            }
-        }
-        pictures.retain(|picture| {
-            let gone = picture.image.filter(|(image, _)| !used.contains(image));
-            if let Some((image, _)) = gone {
-                ui.ctx.remove_image(image);
-            }
-            gone.is_none()
-        });
-        ui.ctx.set(Id::new(PICTURES), pictures);
-    }
-
-    /// Whether the icon in the hand would go into this one.
-    fn is_target(&self, item: &Item, cell: Cell) -> bool {
-        let takes = matches!(item.kind, Kind::Home | Kind::Trash | Kind::Drive | Kind::Folder);
-        let held = self.desk.held.as_ref().filter(|held| held.moves && held.key != item.key);
-        let is_file = |held: &&Held| self.desk.items.iter().any(|it| it.key == held.key && it.is_file());
-        takes && held.filter(is_file).is_some_and(|held| self.cell_at(held.at) == cell)
-    }
-
-    /// What the pointer does with an icon. Whether it moves it.
-    fn follow_hand(&mut self, ui: &mut Ui, item: &Item, r: &Response) -> bool {
-        let at = r.pointer.unwrap_or(r.rect.center());
-        if r.pressed || r.secondary_clicked {
-            self.desk.selected = Some(item.key.clone());
-            // Those that were drawn before this one have changed too.
-            ui.ctx.request_repaint();
-        }
-        if r.secondary_clicked {
-            self.desk.held = None;
-            self.show_these(Choices::Item { item: item.clone(), at });
-        } else if r.double_clicked {
-            self.desk.held = None;
-            self.open_item(item, at);
-        } else if r.pressed {
-            self.desk.held = Some(Held { key: item.key.clone(), from: at, at, moves: false });
-        }
-        let is_canceled = ui.ctx.input.canceled;
-        let Some(held) = self.desk.held.as_mut().filter(|held| held.key == item.key) else { return false };
-        if r.held {
-            held.at = at;
-            held.moves |= at.distance(held.from) > REACH;
-            return held.moves;
-        }
-        let was_moved = held.moves;
-        self.desk.held = None;
-        if was_moved && r.released && !is_canceled {
-            self.drop_icon(&item.key, at);
-        }
-        ui.ctx.request_repaint();
-        false
-    }
-
-    /// The arrows go from one to the next, and a letter to the next one that begins with it.
-    fn use_icon_keys(&mut self, ui: &mut Ui) {
-        for key in ui.ctx.input.take_keys() {
-            let way = match key {
-                Key::Left => vec2(-1.0, 0.0),
-                Key::Right => vec2(1.0, 0.0),
-                Key::Up => vec2(0.0, -1.0),
-                Key::Down => vec2(0.0, 1.0),
-                Key::Enter => {
-                    if let Some(item) = self.selected().cloned() {
-                        let at = self.middle_of_item(&item.key);
-                        self.open_item(&item, at);
-                    }
-                    continue;
-                }
-                Key::Delete => {
-                    if let Some(item) = self.selected().filter(|item| item.is_file()).cloned() {
-                        self.desk.selected = None;
-                        self.use_item(&item, Choice::ToTrash);
-                    }
-                    continue;
-                }
-                _ => continue,
-            };
-            let now = self.desk.items.iter().position(|item| Some(&item.key) == self.desk.selected.as_ref());
-            if let Some(next) = next_to(&self.desk.places, now, way) {
-                self.desk.selected = Some(self.desk.items[next].key.clone());
-            }
-        }
-        let typed = ui.ctx.input.text.trim().to_lowercase();
-        if let Some(letter) = typed.chars().next() {
-            let names: Vec<String> = self.desk.items.iter().map(|item| self.name_of_item(item)).collect();
-            let now = self.desk.items.iter().position(|item| Some(&item.key) == self.desk.selected.as_ref());
-            let first = now.map_or(0, |now| now + 1);
-            let count = names.len();
-            let begins = |index: &usize| {
-                self.desk.places.get(*index).is_some_and(Option::is_some)
-                    && names[*index].to_lowercase().starts_with(letter)
-            };
-            if let Some(next) = (first..first + count).map(|index| index % count).find(begins) {
-                self.desk.selected = Some(self.desk.items[next].key.clone());
-            }
-        }
-    }
-
-    fn draw_icon(&self, ui: &mut Ui, item: &Item, picture: Option<(ImageId, Vec2)>, place: Rect) {
-        let size = self.picture_size();
-        let frame = rect(place.center().x - size / 2.0, place.min.y + 6.0, size, size);
-        if let Some((image, shape)) = picture {
-            // A small picture of a file is not always a square.
-            let fitting = shape * (size / shape.x.max(shape.y).max(1.0));
-            ui.painter().image(Rect::from_center_size(frame.center(), fitting), 0.0, image);
-        }
-        let name = self.name_of_item(item);
-        let text = rect(place.min.x + 2.0, frame.max.y + 4.0, place.width() - 4.0, 16.0);
-        for (index, line) in two_lines(ui, &name, text.width()).iter().enumerate() {
-            let place = rect(text.min.x, text.min.y + 16.0 * index as f32, text.width(), text.height());
-            self.write_name(ui, place, line);
-        }
-    }
-
-    /// Letters that can be read on every wallpaper: with an edge in the other color.
-    fn write_name(&self, ui: &mut Ui, place: Rect, text: &str) {
-        let (ink, edge) =
-            if self.desk.bright { (clock::DARK_INK, Color::WHITE) } else { (Color::WHITE, clock::DARK_INK) };
-        let mut line = |by: Vec2, color: Color| {
-            let place = rect(place.min.x + by.x, place.min.y + by.y, place.width(), place.height());
-            write(ui, place, text, name_style(), color, 0.5);
-        };
-        for step in 0..8 {
-            let (down, right) = (step as f32 * std::f32::consts::TAU / 8.0).sin_cos();
-            line(vec2(right, down), edge.fade(0.45));
-        }
-        line(Vec2::ZERO, ink);
-    }
 }
 
-fn name_style() -> TextStyle {
-    TextStyle::new(12.5).max_lines(1)
-}
-
-/// A long name goes on in a second line, and ends there with dots.
-fn two_lines(ui: &mut Ui, name: &str, width: f32) -> Vec<String> {
-    let layout = ui.ctx.text.layout(name, &name_style().max_lines(0), Some(width));
-    if layout.lines.len() < 2 {
-        return vec![name.to_string()];
-    }
-    let mut letters = name.char_indices().map(|(index, _)| index);
-    let second = letters.find(|index| layout.line_of(*index) > 0).unwrap_or(name.len());
-    let (first, rest) = name.split_at(second);
-    [first, rest].iter().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
-}
-
-/// The one that is nearest in the direction of an arrow. The first arrow finds the first one.
-fn next_to(places: &[Option<Cell>], now: Option<usize>, way: Vec2) -> Option<usize> {
-    let point = |(column, row): Cell| vec2(column as f32, row as f32);
-    let all = places.iter().enumerate().filter_map(|(index, place)| Some((index, (*place)?)));
-    let Some(from) = now.and_then(|now| *places.get(now)?).map(point) else {
-        return all.min_by_key(|(_, cell)| *cell).map(|(index, _)| index);
-    };
-    let far = |cell: Cell| {
-        let by = point(cell) - from;
-        let (along, beside) = (by.x * way.x + by.y * way.y, (by.x * way.y - by.y * way.x).abs());
-        (along > 0.0).then_some(along + beside * 4.0)
-    };
-    let near = all.filter_map(|(index, cell)| Some((index, far(cell)?)));
-    near.min_by(|one, other| one.1.total_cmp(&other.1)).map(|(index, _)| index)
-}
-
-/// The picture of an item, which is read again when its file has become another one.
-fn picture_of(ui: &mut Ui, pictures: &mut Vec<Picture>, item: &Item) -> Option<(ImageId, Vec2)> {
-    let path = item.picture.as_ref()?;
-    if let Some(known) = pictures.iter().find(|known| known.path == *path && known.since == item.since) {
-        return known.image;
-    }
-    let image = match read_png(path) {
-        Ok((width, height, pixels)) => {
-            let shape = vec2(width as f32, height as f32);
-            ui.ctx.add_image(width, height, pixels).map(|image| (image, shape))
-        }
-        Err(error) => {
-            eprintln!("{}: {error}", path.display());
-            None
-        }
-    };
-    pictures.push(Picture { path: path.clone(), since: item.since, image });
-    image
-}
-
-/// Takes the pictures out of the interface, which draws something else next.
-pub fn forget_pictures(ctx: &mut Context) {
-    let pictures: Vec<Picture> = ctx.get(Id::new(PICTURES));
-    pictures.iter().filter_map(|picture| picture.image).for_each(|(image, _)| ctx.remove_image(image));
-    ctx.set(Id::new(PICTURES), Vec::<Picture>::new());
+fn size_of_room(room: Vec2) -> Cell {
+    (room.x as u32, room.y as u32)
 }
 
 #[cfg(test)]
 mod tests {
+    use super::draw::two_lines;
     use super::*;
     use alovira::context::Viewport;
-    use alovira::input::Event;
+    use alovira::input::{Event, Key, Modifiers};
 
     fn item(key: &str, kind: Kind) -> Item {
         let name = key.trim_start_matches('/').to_string();
-        Item {
-            key: key.to_string(),
-            name: Some(name),
-            path: Path::new("/nowhere").join(key.trim_start_matches('/')),
-            kind,
-            picture: None,
-            since: None,
-            wish: None,
-        }
+        let path = Path::new("/nowhere").join(&name);
+        Item::new(key.to_string(), Some(name), path, kind)
     }
 
     /// Two columns of three: the home folder, the trash, and files.
@@ -783,5 +628,154 @@ mod tests {
             // Nothing is lost but the space between them.
             assert_eq!(lines.concat().replace(' ', ""), name.replace(' ', ""));
         }
+    }
+
+    fn with(modifiers: &str) -> Event {
+        let (shift, ctrl) = (modifiers.contains("shift"), modifiers.contains("ctrl"));
+        Event::Modifiers(Modifiers { shift, ctrl, command: ctrl, ..Modifiers::default() })
+    }
+
+    fn all_chosen(shell: &Shell) -> Vec<String> {
+        shell.chosen().into_iter().map(|item| item.key).collect()
+    }
+
+    #[test]
+    fn several_are_chosen_with_ctrl_shift_and_a_frame() {
+        let mut shell = desktop(&["a", "b", "c"]);
+        let mut ctx = Context::default();
+        let place = |shell: &Shell, cell| shell.cell_place(cell).center();
+        let mut click = |shell: &mut Shell, keys: &str, cell: Cell| {
+            let at = Event::PointerMoved(place(shell, cell));
+            let events = [with(keys), at.clone(), at, Event::PointerDown, Event::PointerUp, with("")];
+            use_them(shell, &mut ctx, &events);
+            all_chosen(shell)
+        };
+        assert_eq!(click(&mut shell, "", (0, 2)), ["a"]);
+        assert_eq!(click(&mut shell, "ctrl", (1, 1)), ["a", "c"]);
+        assert_eq!(click(&mut shell, "ctrl", (0, 2)), ["c"]);
+        // From the last one that was clicked without Shift up to this one, as they stand there.
+        assert_eq!(click(&mut shell, "shift", (0, 1)), ["/trash", "a"]);
+        assert_eq!(click(&mut shell, "shift", (1, 1)), ["a", "b", "c"]);
+        assert_eq!(click(&mut shell, "shift", (1, 0)), ["a", "b"]);
+        // A click on one of them leaves only that one.
+        assert_eq!(click(&mut shell, "", (0, 2)), ["a"]);
+        // Beside them nothing is lost with Ctrl.
+        assert_eq!(click(&mut shell, "ctrl", (1, 2)), ["a"]);
+        assert!(click(&mut shell, "", (1, 2)).is_empty());
+
+        let (from, to) = (place(&shell, (1, 2)), place(&shell, (1, 0)));
+        let events = [Event::PointerMoved(from), Event::PointerDown, Event::PointerMoved(to)];
+        use_them(&mut shell, &mut ctx, &events);
+        assert_eq!((all_chosen(&shell), shell.icons_width()), (vec!["b".to_string(), "c".to_string()], 260));
+        // One is enough if the frame becomes smaller again.
+        let back = place(&shell, (1, 1));
+        use_them(&mut shell, &mut ctx, &[Event::PointerMoved(back), Event::PointerUp]);
+        assert_eq!(all_chosen(&shell), ["c"]);
+        assert!(shell.desk.band.is_none());
+        let everything = [with("ctrl"), Event::Key(Key::Char('a')), with("shift"), Event::Key(Key::Home)];
+        use_them(&mut shell, &mut ctx, &everything[..2]);
+        assert_eq!(all_chosen(&shell).len(), 5);
+        use_them(&mut shell, &mut ctx, &everything[2..]);
+        assert_eq!(all_chosen(&shell), ["/home", "/trash", "a", "b", "c"]);
+    }
+
+    #[test]
+    fn all_that_are_chosen_move_together() {
+        let mut shell = desktop(&["a", "b"]);
+        let keys = ["/home".to_string(), "/trash".to_string()];
+        shell.desk.chosen = keys.iter().cloned().collect();
+        let to = shell.cell_place((1, 1)).center();
+        shell.drop_icons(&keys, "/home", to, None);
+        assert_eq!((cell_of(&shell, "/home"), cell_of(&shell, "/trash")), (Some((1, 1)), Some((1, 2))));
+        assert_eq!((cell_of(&shell, "a"), cell_of(&shell, "b")), (Some((0, 2)), Some((1, 0))));
+        // At the edge they come as near as there is room, and none is above another.
+        let to = shell.cell_place((1, 2)).center();
+        shell.drop_icons(&keys, "/home", to, None);
+        let cells: HashSet<Cell> = shell.desk.places.iter().flatten().copied().collect();
+        assert_eq!(cells.len(), 4);
+    }
+
+    #[test]
+    fn they_begin_where_the_language_does() {
+        let mut shell = desktop(&["a"]);
+        let left = shell.cell_place((0, 0));
+        let arabic = crate::words::LANGUAGES.iter().position(|(code, _)| code.starts_with("ar")).unwrap();
+        shell.language = Language::new(arabic);
+        let right = shell.cell_place((0, 0));
+        assert_eq!((right.max.x, right.min.y), (260.0 - left.min.x, left.min.y));
+        for cell in [(0, 0), (1, 0), (0, 2), (1, 2)] {
+            assert_eq!(shell.cell_at(shell.cell_place(cell).center()), cell);
+        }
+        // The view is narrower than the room, and stands at its right side.
+        let at = vec2(259.0, 5.0);
+        assert_eq!(shell.in_room(vec2(119.0, 5.0), 120), at);
+        assert_eq!(shell.of_paper(at, 120), vec2(119.0, 5.0));
+        // The left arrow goes on there.
+        let mut ctx = Context::default();
+        let keys = [Key::Down, Key::Left].map(Event::Key);
+        use_them(&mut shell, &mut ctx, &keys);
+        assert_eq!(shell.desk.selected.as_deref(), Some("/home"));
+    }
+
+    #[test]
+    fn what_finds_no_room_is_told() {
+        let mut shell = desktop(&[]);
+        let mut items = shell.desk.items.clone();
+        items.extend(["a", "b", "c", "d", "e"].map(|name| item(name, Kind::File)));
+        items.push(item(MORE, Kind::More(0)));
+        shell.take_icons(items);
+        let last = shell.desk.items.last().unwrap();
+        assert_eq!((last.key.as_str(), &last.kind), (MORE, &Kind::More(2)));
+        assert_eq!(cell_of(&shell, MORE), Some((1, 2)));
+        assert_eq!(shell.name_of_item(last), "2 more");
+        shell.choose_all();
+        assert!(!all_chosen(&shell).contains(&MORE.to_string()));
+        // It goes as soon as there is room.
+        shell.give_icons_room(400, 420);
+        assert!(shell.desk.items.iter().all(|item| item.key != MORE));
+        assert!(shell.desk.places.iter().all(Option::is_some));
+    }
+
+    #[test]
+    fn a_name_is_looked_at_before_it_is_given() {
+        let mut shell = desktop(&["a.txt", "b.txt"]);
+        shell.choose_only("a.txt");
+        shell.rename_icon();
+        assert_eq!(shell.open, Some(View::Choices));
+        let mut answer = |new: &str| {
+            let Some(Choices::Name(naming)) = &mut shell.choices else { panic!("there is no field") };
+            naming.type_in(new);
+            shell.new_name().map(|new| new.map(|(item, name)| (item.key, name)))
+        };
+        assert_eq!(answer("a.txt"), Ok(None));
+        assert_eq!(answer("c.txt"), Ok(Some(("a.txt".to_string(), "c.txt".to_string()))));
+        assert_eq!([answer(" "), answer("a/b"), answer("..")], [const { Err(Word::BadName) }; 3]);
+        assert_eq!(answer("b.txt"), Err(Word::IsThere));
+        // Escape leaves the old one.
+        shell.leave_naming();
+        assert!(shell.choices.is_none());
+    }
+
+    #[test]
+    fn the_desktop_offers_what_can_be_done() {
+        let mut shell = desktop(&["a", "b"]);
+        let words = |shell: &Shell, list| -> Vec<Word> {
+            shell.lines_of_desk(list).into_iter().map(|(_, word, _)| word).collect()
+        };
+        assert!(!words(&shell, List::All).contains(&Word::Undo));
+        shell.desk.done.push(Vec::new());
+        assert!(words(&shell, List::All).contains(&Word::Undo));
+        assert_eq!(words(&shell, List::Documents), [Word::EmptyDocument]);
+        assert!(shell.is_on(Choice::Sort(0)) && !shell.is_on(Choice::Sort(1)));
+        // With several there is nothing that is only for one.
+        shell.choose_all();
+        let item = shell.desk.items[2].clone();
+        let lines: Vec<Word> = shell.lines_of_item(&item).into_iter().map(|(_, word, _)| word).collect();
+        assert_eq!(lines, [Word::OpenIt, Word::Cut, Word::Copy, Word::ToTrash]);
+        assert_eq!(shell.name_of_items(&item), "a and more: 3");
+        shell.choose_only("a");
+        let lines: Vec<Word> = shell.lines_of_item(&item).into_iter().map(|(_, word, _)| word).collect();
+        let after = [Word::Cut, Word::Copy, Word::Rename, Word::ToTrash, Word::Properties];
+        assert_eq!((lines.len(), &lines[2..]), (7, &after[..]));
     }
 }
