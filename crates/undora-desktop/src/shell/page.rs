@@ -105,6 +105,8 @@ fn width(page: &Page) -> f32 {
         _ if page.rows.iter().any(|row| !row.file.is_empty()) => 940.0,
         _ if page.is_table() => 680.0,
         Way::Facts | Way::Doors if is_alone(page) => 560.0,
+        // The groups stand beside each other.
+        Way::Doors if groups(page) > 2 => 1060.0,
         Way::Facts | Way::Doors => 780.0,
         Way::One | Way::Several => 640.0,
     }
@@ -113,6 +115,11 @@ fn width(page: &Page) -> f32 {
 /// Whether the few cards of a page stand below each other.
 fn is_alone(page: &Page) -> bool {
     matches!(page.way, Way::Facts | Way::Doors) && !page.is_table() && page.rows.len() < 4
+}
+
+/// How many groups the rows of a page have.
+fn groups(page: &Page) -> usize {
+    page.rows.chunk_by(|row, next| row.group == next.group).count()
 }
 
 /// About how high it is, until it is drawn for the first time and that is known.
@@ -418,7 +425,11 @@ impl Shell {
                 let room = (area.max.y - below - top).max(40.0);
                 let window = rect(area.min.x, top, wide, room);
                 ui.at(Id::new("text"), window, |ui| {
-                    Scroll::vertical().height(room).show(ui, |ui| {
+                    let scroll = Scroll::vertical();
+                    if page.fields.is_empty() {
+                        self.scroll_by_key(ui, &scroll, high - room);
+                    }
+                    roll(ui, &scroll, room, |ui| {
                         let wide = wide - 12.0;
                         let high = self.lines(ui, window, 0.0, wide, &page.text, style, None, None);
                         let all = ui.allocate(vec2(wide, high));
@@ -906,6 +917,55 @@ mod tests {
         press(&mut shell, &mut ctx, &[Key::Down, Key::Right, Key::Down, Key::Left, Key::Enter]);
         let answer = Answer::from_text(&program.hears().unwrap()).unwrap();
         assert_eq!((answer.button.as_str(), answer.rows), ("row", vec!["id2".to_string()]));
+    }
+
+    /// As many doors in as many groups as the tools of Undora OS have, with texts that need two lines.
+    fn tools() -> Page {
+        let row = |(index, row): (usize, Row)| Row {
+            name: "A name of a tool that is quite long".to_string(),
+            text: "What it does, in so many words that they go on below".to_string(),
+            value: if index % 3 == 1 { "Off".to_string() } else { String::new() },
+            group: ["This computer", "Files", "Programs", "Screen"]
+                [usize::from(index > 4) + usize::from(index > 7) + usize::from(index > 10)]
+            .to_string(),
+            ..row
+        };
+        let rows = rows(13).into_iter().enumerate().map(row).collect();
+        let text = String::new();
+        Page { text, yes: String::new(), no: String::new(), ..question(Way::Doors, rows) }
+    }
+
+    #[test]
+    fn all_tools_are_seen_at_once() {
+        let program = Program::new("tools");
+        for screen in [(1024, 768), (1280, 800), (1366, 768), (1920, 1080)] {
+            let (mut shell, mut ctx) = open(tools(), &program);
+            shell.screen = screen;
+            frame(&mut shell, &mut ctx, View::Page, Vec::new());
+            frame(&mut shell, &mut ctx, View::Page, Vec::new());
+            let high = shell.pages.all[0].height;
+            assert!(high < shell.highest_page() + 2.0 * EDGE, "{high} on {screen:?}");
+        }
+    }
+
+    #[test]
+    fn the_arrows_reach_every_group() {
+        let program = Program::new("groups");
+        for (screen, keys, last) in [
+            ((1280, 800), &[Key::Down, Key::Right, Key::Right][..], "id12"),
+            // Here it has to be rolled as well.
+            ((800, 600), &[Key::Down, Key::Right][..], "id12"),
+            ((800, 600), &[Key::Down][..], "id7"),
+        ] {
+            let (mut shell, mut ctx) = open(tools(), &program);
+            shell.screen = screen;
+            frame(&mut shell, &mut ctx, View::Page, Vec::new());
+            press(&mut shell, &mut ctx, keys);
+            press(&mut shell, &mut ctx, &[Key::Down; 9]);
+            press(&mut shell, &mut ctx, &[Key::Enter]);
+            let answer = Answer::from_text(&program.hears().unwrap()).unwrap();
+            assert_eq!(answer.rows, [last.to_string()], "{screen:?}");
+        }
     }
 
     #[test]

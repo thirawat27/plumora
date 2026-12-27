@@ -328,7 +328,7 @@ impl Shell {
             Rect::from_min_max(vec2(area.min.x, area.min.y + 48.0), vec2(area.min.x + SIDE, area.max.y));
         let side = self.turn(area, side);
         ui.at(Id::new("side"), side, |ui| {
-            Scroll::vertical().height(side.height()).show(ui, |ui| self.side(ui, entered));
+            roll(ui, &Scroll::vertical(), side.height(), |ui| self.side(ui, entered));
         });
         let middle = self.turn(area, rect(area.min.x + SIDE + 14.0, area.min.y, 1.0, area.height()));
         ui.painter().line(middle.min, vec2(middle.min.x, area.max.y), 1.0, line);
@@ -381,7 +381,7 @@ impl Shell {
             return;
         }
         ui.at(Id::new(("page", self.settings.page as usize, self.settings.list.is_some())), rest, |ui| {
-            Scroll::vertical().height(rest.height()).show(ui, |ui| self.show_page(ui));
+            roll(ui, &Scroll::vertical(), rest.height(), |ui| self.show_page(ui));
         });
     }
 

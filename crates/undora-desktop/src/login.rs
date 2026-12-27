@@ -238,7 +238,7 @@ impl Shell {
     fn show_people(&self, login: &mut Login, ui: &mut Ui, list: Rect) {
         let (color, accent, count) = (ui.surface.text(), ui.ctx.theme.accent, login.people.len());
         ui.at(Id::new("people"), list, |ui| {
-            let scroll = Scroll::vertical().height(list.height());
+            let scroll = Scroll::vertical();
             if login.answer.is_none()
                 && let Some(next) = next_person(ui, login.chosen, count)
             {
@@ -247,7 +247,7 @@ impl Shell {
                 let offset = PERSON * (next + 1) as f32 - list.height();
                 scroll.scroll_to(ui, vec2(0.0, offset.max(0.0)));
             }
-            scroll.show(ui, |ui| {
+            shell::roll(ui, &scroll, list.height(), |ui| {
                 let place = ui.allocate(vec2(ui.available_width(), PERSON * count as f32));
                 for index in 0..count {
                     let top = place.min.y + PERSON * index as f32;

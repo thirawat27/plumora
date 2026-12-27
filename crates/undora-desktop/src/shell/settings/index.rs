@@ -136,6 +136,8 @@ impl Shell {
         let count: usize = shown.iter().map(|(_, pages)| pages.len()).sum();
         let height = shown.len() as f32 * 34.0 + count as f32 * 36.0;
         let area = ui.allocate(vec2(ui.available_width(), height.max(30.0)));
+        // The bar for scrolling stands beside them.
+        let area = rect(area.min.x, area.min.y, area.width() - 10.0, area.height());
         let mut top = area.min.y;
         let first = shown.first().map(|(_, pages)| pages[0].0);
         let mut chosen = first.filter(|_| entered && !wanted.is_empty());
@@ -143,12 +145,12 @@ impl Shell {
             self.write(ui, area, self.say(Word::NothingFound), TextStyle::new(13.0), quiet);
         }
         for (group, pages) in shown {
-            let place = self.turn(area, rect(area.min.x + 10.0, top, area.width() - 20.0, 24.0));
+            let place = self.turn(area, rect(area.min.x + 10.0, top, area.width() - 14.0, 24.0));
             let bold = TextStyle::new(12.0).weight(Weight::Bold).max_lines(1);
             self.write(ui, place, self.say(group), bold, quiet);
             top += 26.0;
             for (page, drawing, word) in pages {
-                let place = self.turn(area, rect(area.min.x, top, area.width() - 6.0, 34.0));
+                let place = self.turn(area, rect(area.min.x, top, area.width(), 34.0));
                 let r = spot(ui, ("side", *word as usize), place, false);
                 let above = BELOW.contains(&(self.settings.page, *page)) && wanted.is_empty();
                 if self.settings.page == *page || above {

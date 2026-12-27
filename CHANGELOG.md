@@ -17,6 +17,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - An error says what can be done about it, such as when there is no internet or the disk is full. What was typed into a
   form stays when something in it was wrong
 - The arrow keys go from tool to tool in a window with several of them. A long word on a button is there to its end
+- Tools in several groups stand in columns, so that all of them are seen at once. What does not fit dissolves at its edge,
+  with a bar beside it, and the keyboard rolls it to its end
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
 - Two pictures of the screen in one second are two files

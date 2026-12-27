@@ -124,7 +124,7 @@ impl Shell {
             self.write(ui, place, self.say(Word::NothingFound), TextStyle::new(13.5), quiet);
         }
         ui.at(Id::new("programs"), list, |ui| {
-            Scroll::vertical().height(list.height()).show(ui, |ui| {
+            roll(ui, &Scroll::vertical(), list.height(), |ui| {
                 let rows = found.len().div_ceil(2);
                 let all = ui.allocate(vec2(ui.available_width(), ROW * (rows + others.len()) as f32));
                 let (first, last) = if is_sum { (1, rows + 1) } else { (0, rows) };

@@ -64,7 +64,7 @@ impl Shell {
             write(ui, place, self.say(Word::NoWindows), TextStyle::new(16.0), color, 0.5);
         }
         ui.at(Id::new("windows"), list, |ui| {
-            Scroll::vertical().height(list.height()).show(ui, |ui| {
+            roll(ui, &Scroll::vertical(), list.height(), |ui| {
                 let (wide, columns) = columns((list.width(), list.height()), windows.len());
                 let card = (wide, card_height(wide));
                 let rows = windows.len().div_ceil(columns);

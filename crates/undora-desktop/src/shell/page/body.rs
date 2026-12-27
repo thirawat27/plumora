@@ -10,6 +10,9 @@ const FILES: f32 = 470.0;
 /// How wide the list beside a file is.
 const LIST: f32 = 340.0;
 
+/// How narrow the column of a group of doors may be.
+const NARROWEST: f32 = 280.0;
+
 /// Where the texts of a card with a picture begin.
 const FACT: f32 = 58.0;
 
@@ -29,10 +32,11 @@ struct Spot {
 
 /// The parts of a door, see `door_parts`.
 struct Door {
-    /// How wide the sign with the value is.
+    /// How wide the sign with the value is, and how far its middle is below that of the door.
     value: f32,
-    /// How wide the texts may be.
-    wide: f32,
+    below: f32,
+    /// How wide the name and the text may be.
+    wide: [f32; 2],
     /// How high the name is, both texts, and the door.
     name: f32,
     whole: f32,
@@ -40,11 +44,11 @@ struct Door {
 }
 
 fn door_name() -> TextStyle {
-    TextStyle::new(13.5).weight(Weight::Semibold).max_lines(2)
+    TextStyle::new(13.5).weight(Weight::Semibold).max_lines(3)
 }
 
 fn door_text() -> TextStyle {
-    TextStyle::new(12.5).max_lines(2)
+    TextStyle::new(12.5).max_lines(3)
 }
 
 fn cell_name() -> TextStyle {
@@ -65,6 +69,23 @@ fn columns(width: f32) -> [(f32, f32); 3] {
         (start + first + gap, second),
         (start + first + second + 2.0 * gap, room - first - second),
     ]
+}
+
+/// In which column each group stands. They keep their order, and the longest column is as short as it can be.
+fn columns_of(groups: usize, count: usize, high: impl Fn(&[usize]) -> f32) -> Vec<usize> {
+    let mut best = vec![0; groups];
+    let mut least = high(&best);
+    let mut now = best.clone();
+    // The next way to go on: a group later in the row begins a new column.
+    while let Some(at) = (1..groups).rev().find(|at| now[*at] == now[at - 1] && now[*at] + 1 < count) {
+        let column = now[at] + 1;
+        now[at..].fill(column);
+        let high = high(&now);
+        if high < least - 0.5 {
+            (best, least) = (now.clone(), high);
+        }
+    }
+    best
 }
 
 fn door_value() -> TextStyle {
@@ -124,7 +145,7 @@ impl Shell {
         // The bar for scrolling stands beside them, where the page is empty.
         let window = rect(room.min.x, room.min.y, room.width() + 14.0, room.height());
         ui.at(Id::new("rows"), window, |ui| {
-            let scroll = Scroll::vertical().height(room.height());
+            let scroll = Scroll::vertical();
             if asked.page.way == Way::Doors {
                 // The arrows go from door to door.
             } else if asked.page.way == Way::One {
@@ -132,7 +153,7 @@ impl Shell {
             } else {
                 self.scroll_by_key(ui, &scroll, whole - room.height());
             }
-            scroll.show(ui, |ui| {
+            roll(ui, &scroll, room.height(), |ui| {
                 let all = ui.allocate(vec2(room.width(), whole));
                 self.show_spots(ui, asked, all.min, &spots, all.width(), done);
             });
@@ -142,6 +163,9 @@ impl Shell {
 
     /// Where all rows stand below each other, from the corner of the first one, and how high that is.
     fn places(&self, ui: &mut Ui, page: &Page, width: f32) -> (Vec<Spot>, f32) {
+        if page.way == Way::Doors && groups(page) > 2 {
+            return self.places_of_groups(ui, page, width);
+        }
         let (mut spots, mut top, mut group): (Vec<Spot>, f32, &str) = (Vec::new(), 0.0, "");
         let is_cards = matches!(page.way, Way::Facts | Way::Doors) && !page.is_table();
         // The first card of a row that waits for the one beside it.
@@ -218,6 +242,55 @@ impl Shell {
         (spots, if is_cards { top - BETWEEN } else { top })
     }
 
+    /// Doors in several groups: each group stands below the one before it or begins the next column, so that
+    /// all of them are seen at once.
+    fn places_of_groups(&self, ui: &mut Ui, page: &Page, width: f32) -> (Vec<Spot>, f32) {
+        let groups: Vec<&[Row]> = page.rows.chunk_by(|row, next| row.group == next.group).collect();
+        let count = ((width + GAP) / (NARROWEST + GAP)).floor().clamp(1.0, groups.len() as f32);
+        let wide = (width + GAP) / count - GAP;
+        let doors: Vec<f32> = page.rows.iter().map(|row| self.door_parts(ui, row, wide).high).collect();
+        let highest = doors.iter().copied().fold(0.0, f32::max);
+        let of_column = |columns: &[usize], doors: &[f32]| {
+            let mut ends = vec![-GAP; count as usize];
+            let mut index = 0;
+            for (rows, column) in groups.iter().zip(columns) {
+                let label = if rows[0].group.is_empty() { 0.0 } else { LABEL };
+                let high: f32 = doors[index..index + rows.len()].iter().map(|high| high + BETWEEN).sum();
+                ends[*column] += GAP + label + high - BETWEEN;
+                index += rows.len();
+            }
+            ends.into_iter().fold(0.0, f32::max)
+        };
+        // All doors are equally high where there is room for that, below the title and the text.
+        let room = self.highest_page() - if page.text.is_empty() { 54.0 } else { 84.0 };
+        let even = vec![highest; doors.len()];
+        let mut columns = columns_of(groups.len(), count as usize, |columns| of_column(columns, &even));
+        let is_even = of_column(&columns, &even) <= room;
+        let doors = if is_even { even } else { doors };
+        if !is_even {
+            columns = columns_of(groups.len(), count as usize, |columns| of_column(columns, &doors));
+        }
+        let (mut spots, mut index) = (Vec::new(), 0);
+        let mut ends = vec![-GAP; count as usize];
+        for (rows, column) in groups.iter().zip(columns) {
+            let (left, end) = ((wide + GAP) * column as f32, &mut ends[column]);
+            *end += GAP;
+            if !rows[0].group.is_empty() {
+                let place = rect(left, *end, wide, LABEL);
+                spots.push(Spot { index, is_label: true, place, is_first: true });
+                *end += LABEL;
+            }
+            for _ in *rows {
+                let place = rect(left, *end, wide, doors[index]);
+                spots.push(Spot { index, is_label: false, place, is_first: true });
+                *end += doors[index] + BETWEEN;
+                index += 1;
+            }
+            *end -= BETWEEN;
+        }
+        (spots, ends.into_iter().fold(0.0, f32::max))
+    }
+
     fn row_height(&self, ui: &mut Ui, page: &Page, row: &Row, width: f32) -> f32 {
         let quiet = TextStyle::new(12.5);
         match page.way {
@@ -246,15 +319,24 @@ impl Shell {
         highs.fold(0.0_f32, f32::max).max(CELL - 24.0) + 24.0
     }
 
-    /// How the texts of a door divide its room. A long name or text goes on in a second line.
+    /// How the texts of a door divide its room. A long name or text goes on in a second line. Where they need
+    /// more than that beside the sign with the value, only the text stands beside it.
     fn door_parts(&self, ui: &mut Ui, row: &Row, width: f32) -> Door {
         let value =
             if row.value.is_empty() { 0.0 } else { width_of(ui, &row.value, &door_value(), 120.0) + 20.0 };
-        let wide = width - 62.0 - 14.0 - if value > 0.0 { value + 8.0 } else { 0.0 };
-        let name = self.lines(ui, Rect::ZERO, 0.0, wide, &row.name, door_name(), None, None);
-        let text = self.lines(ui, Rect::ZERO, 0.0, wide, &row.text, door_text(), None, None);
-        let whole = name + text;
-        Door { value, wide, name, whole, high: (whole + 24.0).max(66.0) }
+        let full = width - 62.0 - 14.0;
+        let beside = full - if value > 0.0 { value + 8.0 } else { 0.0 };
+        let mut high = |wide: f32, text: &str, style: TextStyle| {
+            self.lines(ui, Rect::ZERO, 0.0, wide, text, style, None, None)
+        };
+        let is_short = high(beside, &row.name, door_name())
+            <= high(beside, &row.name, door_name().max_lines(2))
+            && high(beside, &row.text, door_text()) <= high(beside, &row.text, door_text().max_lines(2));
+        let wide = [if is_short { beside } else { full }, beside];
+        let name = high(wide[0], &row.name, door_name());
+        let whole = name + high(wide[1], &row.text, door_text());
+        let below = if is_short { 0.0 } else { name / 2.0 };
+        Door { value, below, wide, name, whole, high: (whole + 24.0).max(66.0) }
     }
 
     fn action_width(&self, ui: &mut Ui, row: &Row) -> f32 {
@@ -294,8 +376,11 @@ impl Shell {
                 spot.place.height(),
             );
             let place = self.turn(all, place);
-            // Of a long list only what can be seen is drawn.
-            if place.max.y < seen.min.y - 80.0 || place.min.y > seen.max.y + 80.0 {
+            // Of a long list only what can be seen is drawn. The keyboard can go only to what is drawn, so
+            // the cards, of which there are few, are always there.
+            if (spots.len() > 60 || matches!(asked.page.way, Way::One | Way::Several))
+                && (place.max.y < seen.min.y - 80.0 || place.min.y > seen.max.y + 80.0)
+            {
                 continue;
             }
             if spot.is_label {
@@ -474,9 +559,9 @@ impl Shell {
         let sign = self.turn(place, rect(place.min.x + 14.0, place.center().y - 18.0, 36.0, 36.0));
         show_drawing(ui, sign, &row.icon);
         // Whether it is on, or what else is so, at the end.
-        let Door { value, wide, name, whole, .. } = self.door_parts(ui, row, place.width());
+        let Door { value, below, wide, name, whole, .. } = self.door_parts(ui, row, place.width());
         if value > 0.0 {
-            let chip = rect(place.max.x - value - 14.0, place.center().y - 12.0, value, 24.0);
+            let chip = rect(place.max.x - value - 14.0, place.center().y + below - 12.0, value, 24.0);
             let chip = self.turn(place, chip);
             let ground =
                 if row.mark == Mark::None { ui.surface.strong_fill() } else { tone(ui, row.mark).fade(0.2) };
@@ -484,9 +569,12 @@ impl Shell {
             label(ui, chip, &row.value, door_value(), color, 0.5);
         }
         let top = place.center().y - whole / 2.0;
-        let room = self.turn(place, rect(place.min.x + 62.0, top, wide, whole));
-        self.lines(ui, room, top, wide, &row.name, door_name(), Some(color), None);
-        self.lines(ui, room, top + name, wide, &row.text, door_text(), Some(quiet), None);
+        let texts = [(&row.name, door_name(), color), (&row.text, door_text(), quiet)];
+        for (index, (text, style, ink)) in texts.into_iter().enumerate() {
+            let room = self.turn(place, rect(place.min.x + 62.0, top, wide[index], whole));
+            let top = top + if index == 0 { 0.0 } else { name };
+            self.lines(ui, room, top, wide[index], text, style, Some(ink), None);
+        }
         if r.clicked {
             *done = Some(Done::Answer(asked.row(index)));
         }
@@ -676,7 +764,8 @@ fn next_door(from: Rect, way: Vec2, doors: &[(Id, Rect)]) -> Option<usize> {
         let by = place.center() - from.center();
         let (along, beside) = (by.x * way.x + by.y * way.y, (by.x * way.y).abs() + (by.y * way.x).abs());
         // Those beside each other are not below each other.
-        (along > 4.0 && (way.x == 0.0 || beside < 4.0)).then_some(along * 2.0 + beside)
+        let is_below = place.min.x < from.max.x - 1.0 && from.min.x < place.max.x - 1.0;
+        (along > 4.0 && is_below == (way.x == 0.0)).then_some(along * 2.0 + beside)
     };
     let all = doors.iter().enumerate().filter_map(|(index, (_, place))| Some((far(place)?, index)));
     all.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, index)| index)
@@ -737,7 +826,7 @@ fn show_text(ui: &mut Ui, lines: &[(Side, String)], body: Rect) {
     let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
     let (more, less) = (ui.ctx.theme.success, ui.ctx.theme.danger);
     let whole = lines.len() as f32 * LINE;
-    Scroll::vertical().height(body.height()).show(ui, |ui| {
+    roll(ui, &Scroll::vertical(), body.height(), |ui| {
         let all = ui.allocate(vec2(body.width(), whole.max(1.0)));
         let seen = ui.clip();
         let mut style = TextStyle::new(12.0).max_lines(1);
@@ -762,4 +851,26 @@ fn show_text(ui: &mut Ui, lines: &[(Side, String)], body: Rect) {
             write(ui, text, line, style, ink, 0.0);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::columns_of;
+
+    #[test]
+    fn groups_stand_in_columns_that_are_as_short_as_they_can_be() {
+        let of = |groups: &[usize], count: usize| {
+            columns_of(groups.len(), count, |columns| {
+                let mut ends = vec![0; count];
+                groups.iter().zip(columns).for_each(|(rows, column)| ends[*column] += rows + 1);
+                ends.into_iter().max().unwrap() as f32
+            })
+        };
+        assert_eq!(of(&[5, 3, 3, 2], 3), [0, 1, 2, 2]);
+        assert_eq!(of(&[5, 3, 3, 2], 2), [0, 0, 1, 1]);
+        assert_eq!(of(&[5, 3, 3, 2], 1), [0; 4]);
+        assert_eq!(of(&[1, 1, 9], 3), [0, 0, 1]);
+        assert_eq!(of(&[2, 2, 2, 2], 4), [0, 1, 2, 3]);
+        assert_eq!(of(&[4], 1), [0]);
+    }
 }

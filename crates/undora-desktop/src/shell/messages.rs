@@ -59,9 +59,13 @@ impl Shell {
             return write(ui, place, self.say(Word::NothingNew), TextStyle::new(13.0), quiet, 0.5);
         }
         ui.at(Id::new("messages"), list, |ui| {
-            Scroll::vertical().height(list.height()).show(ui, |ui| {
+            roll(ui, &Scroll::vertical(), list.height(), |ui| {
                 const ROW: f32 = 54.0;
-                let place = ui.allocate(vec2(ui.available_width(), ROW * self.messages.len() as f32));
+                let high = ROW * self.messages.len() as f32;
+                let place = ui.allocate(vec2(ui.available_width(), high));
+                // The bar for scrolling stands beside them.
+                let beside = if high > list.height() { 10.0 } else { 0.0 };
+                let place = rect(place.min.x, place.min.y, place.width() - beside, high);
                 for (index, message) in self.messages.iter().enumerate() {
                     let row = rect(place.min.x, place.min.y + ROW * index as f32, place.width(), ROW - 6.0);
                     let ground = ui.surface.fill().fade(0.6);

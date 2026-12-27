@@ -30,8 +30,12 @@ impl Shell {
             }
             if let Some(color) = color {
                 // Each line for itself, because each has a width of its own.
+                let end = layout.lines.last().map_or(0, |last| last.end);
                 for part in &layout.lines {
                     let text = with_its_number(line.get(part.start..part.end).unwrap_or_default().trim_end());
+                    // What does not fit into the last line is not simply gone.
+                    let is_cut = part.end == end && end < line.trim_end().len();
+                    let text = if is_cut { format!("{text}\u{2026}") } else { text.to_string() };
                     let own = ui.ctx.text.layout(&text, &style, None);
                     let left = place.min.x + (width - own.size.x) * side;
                     ui.painter().text(vec2(left, top + part.rect.min.y), &own, color);

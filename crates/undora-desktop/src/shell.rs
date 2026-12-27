@@ -43,6 +43,7 @@ mod paper;
 mod parts;
 mod peek;
 mod quick;
+mod roll;
 pub mod settings;
 mod sheet;
 mod sky;
@@ -64,6 +65,8 @@ pub use paper::{Painted, Paper, is_bright, is_bright_below_icons};
 use parts::*;
 pub use parts::{picture, spot, width_of, write};
 pub use peek::Peek;
+pub use roll::roll;
+use roll::{FADE, show_rest};
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
@@ -490,7 +493,7 @@ impl Shell {
             if view != View::Quick || self.board.is_none() || whole <= area.height() {
                 return draw(self, ui);
             }
-            Scroll::vertical().height(area.height()).show(ui, |ui| {
+            roll(ui, &Scroll::vertical(), area.height(), |ui| {
                 let all = ui.allocate(vec2(area.width(), whole));
                 ui.at(Id::new("all of it"), all, |ui| draw(self, ui));
             });

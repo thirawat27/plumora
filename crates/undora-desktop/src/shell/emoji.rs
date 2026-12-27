@@ -123,7 +123,7 @@ impl Shell {
         }
         ui.at(Id::new(("emoji-group", picker.group)), list, |ui| {
             ui.spacing = 0.0;
-            let scroll = Scroll::vertical().height(list.height());
+            let scroll = Scroll::vertical().height(list.height()).fade(FADE, FADE);
             if has_moved {
                 let (top, now) = (CELL * (marked / COLUMNS) as f32, scroll.offset(ui).y);
                 let wanted = now.min(top).max(top + CELL - list.height());
@@ -131,8 +131,10 @@ impl Shell {
                     scroll.scroll_to(ui, vec2(0.0, wanted));
                 }
             }
-            scroll.show_rows(ui, CELL, emoji.len().div_ceil(COLUMNS), |ui, rows| {
+            let (count, mut top) = (emoji.len().div_ceil(COLUMNS), list.min.y);
+            scroll.show_rows(ui, CELL, count, |ui, rows| {
                 let all = ui.allocate(vec2(ui.available_width(), CELL * rows.len() as f32));
+                top = all.min.y - CELL * rows.start as f32;
                 // The bar for scrolling stands beside them.
                 let wide = (all.width() - 14.0) / COLUMNS as f32;
                 let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
@@ -151,6 +153,7 @@ impl Shell {
                     }
                 }
             });
+            show_rest(ui, list, top, CELL * count as f32);
         });
         let recent = chosen.map(|emoji| used(&picker.recent, emoji));
         ui.ctx.set(id, picker);

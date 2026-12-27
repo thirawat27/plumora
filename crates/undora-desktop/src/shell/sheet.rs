@@ -161,16 +161,16 @@ impl Shell {
             if list.width() < TWO { vec![&groups] } else { groups.chunks(2).collect() };
         let high = columns.iter().map(|groups| height(groups)).fold(0.0, f32::max);
         ui.at(Id::new("shortcuts"), list, |ui| {
-            let scroll = Scroll::vertical().height(list.height());
+            let scroll = Scroll::vertical();
             self.scroll_by_key(ui, &scroll, high - list.height());
-            scroll.show(ui, |ui| {
+            roll(ui, &scroll, list.height(), |ui| {
                 let all = ui.allocate(vec2(ui.available_width(), high));
                 // The bar for scrolling stands beside them.
-                let room = all.width() - 12.0;
-                let wide = (room + BETWEEN) / columns.len() as f32 - BETWEEN;
+                let room = rect(all.min.x, all.min.y, all.width() - 12.0, high);
+                let wide = (room.width() + BETWEEN) / columns.len() as f32 - BETWEEN;
                 for (index, groups) in columns.iter().enumerate() {
                     let left = all.min.x + (wide + BETWEEN) * index as f32;
-                    self.show_keys(ui, self.turn(all, rect(left, all.min.y, wide, high)), groups);
+                    self.show_keys(ui, self.turn(room, rect(left, all.min.y, wide, high)), groups);
                 }
             });
         });
@@ -178,11 +178,17 @@ impl Shell {
 
     pub(super) fn scroll_by_key(&self, ui: &mut Ui, scroll: &Scroll, most: f32) {
         let mut by = 0.0;
-        while ui.ctx.input.take_key(Key::Up) {
-            by -= 3.0 * LINE;
-        }
-        while ui.ctx.input.take_key(Key::Down) {
-            by += 3.0 * LINE;
+        for (key, way) in [
+            (Key::Up, -3.0 * LINE),
+            (Key::Down, 3.0 * LINE),
+            (Key::PageUp, -8.0 * LINE),
+            (Key::PageDown, 8.0 * LINE),
+            (Key::Home, -most),
+            (Key::End, most),
+        ] {
+            while ui.ctx.input.take_key(key) {
+                by += way;
+            }
         }
         if by != 0.0 {
             let wanted = (scroll.offset(ui).y + by).min(most).max(0.0);

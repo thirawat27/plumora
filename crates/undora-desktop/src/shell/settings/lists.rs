@@ -205,7 +205,7 @@ impl Shell {
         let all = cards.iter().map(|card| height(card.len())).sum::<f32>();
         let mut clicked = None;
         ui.at(Id::new(("list", self.settings.page as usize)), area, |ui| {
-            Scroll::vertical().height(area.height()).show(ui, |ui| {
+            roll(ui, &Scroll::vertical(), area.height(), |ui| {
                 let place = ui.allocate(vec2(ui.available_width(), all.max(LINE)));
                 let place = rect(place.min.x, place.min.y, place.width() - 10.0, place.height());
                 if all == 0.0 {

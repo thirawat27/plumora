@@ -344,10 +344,12 @@ fn known_key(code: u32) -> Option<Key> {
         57 => Key::Space,
         102 => Key::Home,
         103 => Key::Up,
+        104 => Key::PageUp,
         105 => Key::Left,
         106 => Key::Right,
         107 => Key::End,
         108 => Key::Down,
+        109 => Key::PageDown,
         111 => Key::Delete,
         _ => return None,
     })
