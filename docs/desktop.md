@@ -20,6 +20,8 @@ The programs that belong to the system, such as backups and trying a program out
 - It holds the start menu, the overview, the programs that are kept there and the open ones with their names.
 - Rest the pointer on a program to see its windows as they look now. Press the wheel on it for another window, and
   right-click it to keep it on the bar, open one more window or close it.
+- Drag a program along the bar to another place, or move it there with its menu. Those that are kept there stay in that
+  order, the others until you log out. Escape, or letting go beside the bar, puts it back.
 - On the right are the network (how strong it is, a cable, a VPN, or that there is no internet), the volume, the battery
   of a laptop and the time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
 - Beside them are the signs of programs that run in the background, such as a chat. A click opens the program, a
