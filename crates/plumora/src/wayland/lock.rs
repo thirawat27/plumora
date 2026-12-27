@@ -42,8 +42,11 @@ mod screens;
 use saver::Saver;
 use screens::Screen;
 
-/// After "locked" the compositor can still show the desktop for a moment, where our picture is not seen.
+/// After "locked" the compositor can still show the desktop for a moment. A screen that has not shown our picture
+/// after this time may be off, which the compositor is asked then.
 const MOMENT: Duration = Duration::from_millis(400);
+/// One that is on and shows nothing for so long after that belongs to a session that is not in front.
+const LATEST: Duration = Duration::from_secs(2);
 /// A password that nobody goes on with goes away.
 const FORGOTTEN: Duration = Duration::from_secs(30);
 /// The programs that know how it should look have so much time.
@@ -65,6 +68,7 @@ struct Lock {
     is_refused: bool,
     /// Whether the guard knows that nothing can be seen.
     is_told: bool,
+    dark: light::Question,
     screens: Vec<Screen>,
     /// The screen with the card.
     used: Option<u32>,
@@ -145,6 +149,7 @@ pub fn run(words: &[String], link: OwnedFd) -> Result<(), Box<dyn Error>> {
         locked: None,
         is_refused: false,
         is_told: false,
+        dark: light::Question::default(),
         screens: Vec::new(),
         used: None,
         power: globals.bind(&handle, 1..=1, ()).ok(),
@@ -278,6 +283,7 @@ impl Lock {
                 }
                 return Err("something else has locked the screen".into());
             }
+            self.ask_dark(&handle, now);
             if !self.is_told && self.is_covered(now) {
                 self.is_told = true;
                 link.say(guard::LOCKED);
@@ -340,8 +346,8 @@ impl Lock {
 
     /// Whether nothing of the desktop can be seen any more. "Locked" alone does not say that.
     fn is_covered(&self, now: Instant) -> bool {
-        let is_shown = || self.screens.iter().all(|screen| screen.is_shown);
-        self.locked.is_some_and(|since| is_shown() || since + MOMENT <= now)
+        let screens = self.screens.iter().map(|screen| (screen.is_shown, screen.is_dark));
+        self.locked.is_some() && is_covered(self.dark.answered.map(|since| now - since), screens)
     }
 
     /// Whether the person is back: PAM has said so, or a screensaver has ended soon enough.
@@ -508,7 +514,12 @@ impl Lock {
     fn due(&self) -> Option<Instant> {
         let has_deeds = self.shell.as_ref().and_then(|shell| shell.locked.as_ref());
         let deeds = has_deeds.filter(|locked| !locked.deeds.is_empty()).map(|_| Instant::now());
-        let covered = self.locked.filter(|_| !self.is_told).map(|since| since + MOMENT);
+        // Between the two the compositor has the word.
+        let covered = match self.dark.answered {
+            _ if self.is_told => None,
+            Some(since) => Some(since + LATEST),
+            None => self.locked.filter(|_| self.dark.asked.is_none()).map(|since| since + MOMENT),
+        };
         let forgotten = self.typed.map(|typed| typed + FORGOTTEN);
         let all = [deeds, covered, forgotten, self.talk.due(), self.news, self.music];
         let again = self.again.map(|held| held.due);
@@ -520,6 +531,13 @@ impl Lock {
     fn redraw(&mut self, now: Instant) {
         self.screens.iter_mut().for_each(|screen| screen.due = Some(now));
     }
+}
+
+/// Whether nothing of the desktop can be seen. Of each screen it is known whether our picture was there, and whether it
+/// is off. As long as the compositor has not answered this question, it may still show the desktop.
+fn is_covered(answered: Option<Duration>, mut screens: impl Iterator<Item = (bool, bool)>) -> bool {
+    answered.is_some_and(|time| time >= LATEST)
+        || screens.all(|(is_shown, is_dark)| is_shown || (answered.is_some() && is_dark))
 }
 
 /// What the view was told last.
@@ -548,4 +566,22 @@ fn flush(connection: &Connection) -> Result<(), Box<dyn Error>> {
 fn boot_time() -> Duration {
     let now = clock_gettime(ClockId::Boottime);
     Duration::new(now.tv_sec.max(0) as u64, now.tv_nsec.clamp(0, 999_999_999) as u32)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_is_locked_only_when_nothing_can_be_seen() {
+        let covered = |answered: Option<u64>, screens: &[(bool, bool)]| {
+            is_covered(answered.map(Duration::from_millis), screens.iter().copied())
+        };
+        let (shown, dark, late) = ((true, false), (false, true), (false, false));
+        assert!(covered(None, &[shown, shown]) && covered(None, &[]));
+        // A compositor that hangs has perhaps not even begun to hide the desktop.
+        assert!(!covered(None, &[shown, late]) && !covered(None, &[dark]));
+        assert!(covered(Some(0), &[shown, dark]) && !covered(Some(0), &[dark, late]));
+        assert!(covered(Some(2000), &[late]));
+    }
 }

@@ -1,7 +1,7 @@
 //! Locks the screen, and keeps it locked. The guard starts the lock screen again whenever that ends without
 //! having been opened. It draws nothing and asks nobody, so that there is little that can go wrong in it.
 
-use super::pam;
+use super::pam::{self, PATH};
 use crate::style::Style;
 use crate::words::{Language, Word};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
@@ -23,10 +23,15 @@ pub const IMPOSSIBLE: u8 = b'F';
 /// The person is back.
 pub const OPENED: u8 = b'O';
 
-/// So long the computer waits for the lock before it takes the old one.
-const PATIENCE: Duration = Duration::from_secs(10);
+/// So long the computer waits for the lock before it takes the old one. Both together have to be there in five
+/// seconds: then the computer sleeps, whether it is locked or not.
+const PATIENCE: Duration = Duration::from_secs(4);
 /// The other lock may have come only now, and its picture a moment later.
 const MOMENT: Duration = Duration::from_millis(300);
+/// So long a screensaver that has only begun may take until it hears that somebody wants a real lock.
+const DEAF: Duration = Duration::from_secs(1);
+/// The answer whether there is a password can come from another computer. Without one there is a password.
+const ANSWER: Duration = Duration::from_secs(1);
 /// A lock screen that lived so long was not broken from the start.
 const LIFE: Duration = Duration::from_secs(20);
 
@@ -47,19 +52,34 @@ pub fn ear() -> Option<PathBuf> {
     crate::socket().map(|socket| socket.with_file_name("plumora-lock"))
 }
 
-pub fn tell(word: &str) {
-    if let (Some(ear), Ok(socket)) = (ear(), UnixDatagram::unbound())
-        && socket.set_nonblocking(true).is_ok()
-    {
-        // Mostly there is no lock.
-        _ = socket.send_to(word.as_bytes(), ear);
+/// Says whether a lock hears it. Mostly there is none.
+pub fn tell(word: &str) -> bool {
+    let (Some(ear), Ok(socket)) = (ear(), UnixDatagram::unbound()) else { return false };
+    socket.set_nonblocking(true).is_ok() && socket.send_to(word.as_bytes(), ear).is_ok()
+}
+
+/// Ends the time without a password of the lock that is there.
+fn harden() {
+    let until = Instant::now() + DEAF;
+    while !tell("harden") && Instant::now() < until {
+        std::thread::sleep(Duration::from_millis(20));
     }
 }
 
 /// Whether the account has no password: whoever has none could not come back, such as in the trial system.
 fn has_no_password() -> bool {
-    let output = Command::new("passwd").arg("--status").stderr(Stdio::null()).output();
-    output.is_ok_and(|output| is_open_account(&String::from_utf8_lossy(&output.stdout)))
+    let mut command = Command::new("passwd");
+    // Not one of the same name in a folder of the person.
+    command.arg("--status").env("PATH", PATH).stdin(Stdio::null()).stderr(Stdio::null());
+    says_open(command, ANSWER)
+}
+
+/// Whether a program says in time that the account is open.
+fn says_open(mut command: Command, most: Duration) -> bool {
+    let (give, take) = std::sync::mpsc::channel();
+    std::thread::spawn(move || give.send(command.output()));
+    let output = take.recv_timeout(most).ok().and_then(Result::ok);
+    output.is_some_and(|output| is_open_account(&String::from_utf8_lossy(&output.stdout)))
 }
 
 fn is_open_account(answer: &str) -> bool {
@@ -89,21 +109,30 @@ pub fn lock(words: &[String]) -> Result<(), Box<dyn Error>> {
     }
     let mut front = None;
     if !style.old_lock {
-        if is_free || pam::is_there() {
+        let can_ask = is_free || pam::is_there();
+        if !can_ask {
+            eprintln!("there is no PAM that could check a password");
+        }
+        for is_last in [false, true].into_iter().filter(|_| can_ask) {
             match start(is_saver, is_free) {
                 Ok(word) => front = Some(word),
                 Err(error) => eprintln!("the lock does not start: {error}"),
             }
-        } else {
-            eprintln!("there is no PAM that could check a password");
-        }
-        match front.as_mut().and_then(|front| wait(front, PATIENCE)) {
-            Some(LOCKED) => return Ok(()),
-            Some(TAKEN) => {
-                std::thread::sleep(MOMENT);
-                return Ok(());
+            match front.as_mut().and_then(|front| wait(front, PATIENCE)) {
+                // It was locked, and the person is back already.
+                Some(LOCKED | OPENED) => return Ok(()),
+                Some(TAKEN) => {
+                    if !is_saver {
+                        harden();
+                    }
+                    std::thread::sleep(MOMENT);
+                    // The other one may just have ended with the right password. Then this one locks.
+                    if is_saver || is_last {
+                        return Ok(());
+                    }
+                }
+                _ => break,
             }
-            _ => {}
         }
         if is_free {
             return Err("the screensaver does not start".into());
@@ -168,6 +197,7 @@ fn wait(front: &mut OwnedFd, most: Duration) -> Option<u8> {
 fn old_lock(behind: bool) -> bool {
     let run = |own: Option<String>| {
         let mut command = Command::new("gtklock");
+        command.env("PATH", PATH);
         command.args(behind.then_some("--daemonize"));
         command.args(own.iter().flat_map(|own| ["--config", own]));
         let done = command.stdin(Stdio::null()).stdout(Stdio::null()).status();
@@ -313,9 +343,12 @@ fn follow(link: UnixStream, front: &mut Option<std::fs::File>, pid: Option<Pid>)
         loop {
             let length = (&link).read(&mut word);
             match length.map(|length| (length, word[0])) {
-                Ok((1, OPENED)) => is_open = true,
-                Ok((1, word @ (LOCKED | TAKEN | IMPOSSIBLE))) => {
-                    last = Some(word);
+                Ok((1, word @ (LOCKED | TAKEN | IMPOSSIBLE | OPENED))) => {
+                    if word == OPENED {
+                        is_open = true
+                    } else {
+                        last = Some(word)
+                    }
                     if let Some(mut waiting) = waiting.take() {
                         _ = waiting.write_all(&[word]);
                     }
@@ -405,5 +438,33 @@ mod tests {
         assert_eq!(hear(b"LO"), (true, Some(LOCKED)));
         assert_eq!(hear(b"D"), (false, Some(TAKEN)));
         assert_eq!(hear(b"L?x"), (false, Some(LOCKED)));
+    }
+
+    #[test]
+    fn who_waits_hears_of_a_person_who_is_back_at_once() {
+        // Without this word gtklock would lock again what a screensaver has just opened.
+        let (own, mut its) = UnixStream::pair().unwrap();
+        its.write_all(&[OPENED]).unwrap();
+        drop(its);
+        let (mut heard, front) = std::io::pipe().unwrap();
+        let mut front = Some(std::fs::File::from(OwnedFd::from(front)));
+        assert_eq!(follow(own, &mut front, None), (true, None));
+        drop(front);
+        let mut words = Vec::new();
+        heard.read_to_end(&mut words).unwrap();
+        assert_eq!(words, [OPENED]);
+    }
+
+    #[test]
+    fn an_answer_that_does_not_come_means_that_there_is_a_password() {
+        let says = |words: &str| {
+            let mut command = Command::new("sh");
+            command.args(["-c", words]);
+            says_open(command, Duration::from_millis(500))
+        };
+        assert!(says("echo plum NP"));
+        let start = Instant::now();
+        assert!(!says("sleep 5; echo plum NP") && start.elapsed() < Duration::from_secs(3));
+        assert!(!says_open(Command::new("/nothing"), ANSWER));
     }
 }

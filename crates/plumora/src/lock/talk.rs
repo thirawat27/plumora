@@ -1,7 +1,7 @@
 //! The conversation with PAM, seen from the screen. It waits for nothing: what the other processes say is
 //! heard when it comes, and what was typed is handed over when somebody asks for it.
 
-use super::pam::{LONGEST, sign};
+use super::pam::{LONGEST, PATH, sign};
 use super::secret::{MOST, Secret, wipe};
 use crate::shell::media::clean;
 use rustix::net::{AddressFamily, RecvFlags, SendFlags, SocketFlags, SocketType, recv, send, socketpair};
@@ -76,7 +76,7 @@ impl Check {
                 || matches!(name, "LANG" | "LANGUAGE" | "HOME" | "USER" | "LOGNAME")
         };
         command.envs(std::env::vars_os().filter(|(name, _)| name.to_str().is_some_and(is_known)));
-        command.env("PATH", "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin");
+        command.env("PATH", PATH);
         let child = command.spawn()?;
         Ok(Self::over(own, Some(child)))
     }

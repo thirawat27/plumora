@@ -48,6 +48,8 @@ pub(super) struct Screen {
     pub paper: Option<(u32, u32)>,
     /// Whether that was on the screen.
     pub is_shown: bool,
+    /// Whether it was off when we asked, so that it shows nothing.
+    pub is_dark: bool,
     /// Since when it has the picture of the screensaver.
     pub picture: Option<Instant>,
     upper: Option<Upper>,
@@ -118,6 +120,7 @@ impl Lock {
             base: None,
             paper: None,
             is_shown: false,
+            is_dark: false,
             picture: None,
             upper: None,
             events: Vec::new(),

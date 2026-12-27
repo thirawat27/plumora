@@ -21,6 +21,9 @@ pub mod sign {
     pub const EXPIRED: u8 = b'X';
 }
 
+/// Where the programs of the system are, before those that the person has put elsewhere.
+pub const PATH: &str = "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+
 /// The longest message, with its sign.
 pub const LONGEST: usize = 1024;
 
