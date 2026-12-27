@@ -58,6 +58,9 @@ impl Group {
     }
 }
 
+/// Our own files give programs of others a better name, or hide them.
+const OURS: &str = "/usr/share/undora/applications";
+
 /// The later folder wins: Undora names and hides programs of Debian, a person has the last word.
 pub fn folders() -> [String; 6] {
     let home = std::env::var("HOME").unwrap_or_default();
@@ -65,10 +68,16 @@ pub fn folders() -> [String; 6] {
         "/var/lib/flatpak/exports/share/applications".to_string(),
         format!("{home}/.local/share/flatpak/exports/share/applications"),
         "/usr/share/applications".to_string(),
-        "/usr/share/undora/applications".to_string(),
+        OURS.to_string(),
         "/usr/local/share/applications".to_string(),
         format!("{home}/.local/share/applications"),
     ]
+}
+
+/// Whether a file is one of ours for a program that is not installed. It must not show that program.
+fn is_idle(folder: &str, text: &str) -> bool {
+    let command = values(text, "Desktop Entry").get("Exec").map(|command| split(command, None));
+    folder == OURS && command.is_some_and(|command| command.first().is_some_and(|program| !is_there(program)))
 }
 
 /// How deep the folders in these can be. Wine makes four for the menus of Windows.
@@ -111,8 +120,11 @@ fn texts_of(id: &str) -> Vec<String> {
     if id.contains('/') {
         return Vec::new();
     }
-    let files = folders().into_iter().rev().filter_map(|folder| file_of(Path::new(&folder), id, DEPTH));
-    let texts: Vec<String> = files.filter_map(|file| std::fs::read_to_string(file).ok()).collect();
+    let read = |folder: String| {
+        let text = std::fs::read_to_string(file_of(Path::new(&folder), id, DEPTH)?).ok()?;
+        (!is_idle(&folder, &text)).then_some(text)
+    };
+    let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
     let is_shown = texts.first().is_some_and(|text| parse(id, text, &[]).is_some());
     if is_shown { texts } else { Vec::new() }
 }
@@ -163,7 +175,11 @@ pub fn installed(language: &Language) -> Vec<App> {
     let mut found: BTreeMap<String, App> = BTreeMap::new();
     for folder in folders() {
         for (id, path) in files_in(Path::new(&folder), "", DEPTH) {
-            match std::fs::read_to_string(&path).ok().and_then(|text| parse(&id, &text, &language.keys())) {
+            let text = std::fs::read_to_string(&path).unwrap_or_default();
+            if is_idle(&folder, &text) {
+                continue;
+            }
+            match parse(&id, &text, &language.keys()) {
                 Some(app) => found.insert(id, app),
                 None => found.remove(&id),
             };
@@ -397,6 +413,10 @@ impl App {
         if !is_there(&words[0]) {
             return tell_missing(&words[0]);
         }
+        // Without systemd, as in a container, there are no groups.
+        if !has_groups(std::env::var_os("XDG_RUNTIME_DIR")) {
+            return start(&words);
+        }
         // In a group of its own: a program that uses up the memory is ended without the desktop.
         // Its name tells `resources` whose it is.
         let since = std::time::UNIX_EPOCH.elapsed().unwrap_or_default().as_nanos();
@@ -405,6 +425,11 @@ impl App {
             ["systemd-run", "--user", "--scope", "--slice=app.slice", "--collect", "--quiet", &name, "--"];
         start(&group.map(str::to_string).into_iter().chain(words).collect::<Vec<_>>());
     }
+}
+
+/// Whether systemd runs for this person. `systemd-run` would start nothing without it.
+fn has_groups(folder: Option<std::ffi::OsString>) -> bool {
+    folder.is_some_and(|folder| Path::new(&folder).join("systemd/private").exists())
 }
 
 /// Starts a program and forgets it; the thread only waits so that no dead process stays.
@@ -503,6 +528,27 @@ mod tests {
     fn a_program_that_is_not_there_is_known_before_it_starts() {
         assert_eq!(["sh", "/bin/sh"].map(is_there), [true; 2]);
         assert_eq!(["undora-no-such-program", "/etc/passwd", "/etc", ""].map(is_there), [false; 4]);
+    }
+
+    #[test]
+    fn groups_need_systemd() {
+        let folder = std::env::temp_dir().join(format!("undora-groups-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("systemd")).unwrap();
+        assert!(!has_groups(None));
+        assert!(!has_groups(Some(folder.clone().into())));
+        std::fs::write(folder.join("systemd/private"), "").unwrap();
+        assert!(has_groups(Some(folder.clone().into())));
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn our_name_for_a_program_that_is_not_installed_does_not_show_it() {
+        let text =
+            |program: &str| format!("[Desktop Entry]\nType=Application\nName=Store\nExec={program} %U\n");
+        assert!(is_idle(OURS, &text("undora-no-such-program")));
+        assert!(!is_idle(OURS, &text("sh")));
+        // Others may name a program that only they can find.
+        assert!(!is_idle("/usr/share/applications", &text("undora-no-such-program")));
     }
 
     #[test]

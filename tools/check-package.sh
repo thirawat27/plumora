@@ -71,6 +71,12 @@ ls /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/mate-polkit/polkit-m
     fail "the window for passwords is in none of the folders of autostart"
 [ -r /etc/pam.d/gtklock ] || [ -r /usr/lib/pam.d/gtklock ] || fail "gtklock has no PAM rules: nobody could unlock"
 
+for file in /usr/share/undora/applications/*.desktop; do
+    program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$file" | head -n 1) name=$(basename "$file" .desktop)
+    command -v "$program" > /dev/null || ! undora-desktop apps | cut -f 1 | grep -qxF "$name" ||
+        fail "the menu shows $name, which is not installed"
+done
+
 for language in ar el he hi km lo my ru th vi; do
     fc-list ":lang=$language" file | grep -q . || fail "no font has the letters of the language $language"
 done
