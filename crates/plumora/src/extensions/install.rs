@@ -2,69 +2,16 @@
 //! what it likes, so only plain files and folders come out of it, below one new folder, and not too many.
 
 use super::manifest::{self, Manifest};
-use std::collections::HashSet;
-use std::io::{Read, Write};
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-use std::path::{Component, Path, PathBuf};
-use std::process::{Command, Stdio};
+use crate::unpack::{self, Rules, unpack};
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
 
 /// The file itself, and all that is in it.
-const PACKED: u64 = 32 << 20;
-const ALL: usize = 64 << 20;
-const FILES: usize = 2000;
-const DEPTH: usize = 12;
-
-/// A file that belongs to an extension.
-#[derive(Debug, PartialEq)]
-struct File {
-    path: PathBuf,
-    bytes: Vec<u8>,
-    is_program: bool,
-}
-
-/// What comes out, with the limits for all of it.
-#[derive(Default)]
-struct Files {
-    all: Vec<File>,
-    size: usize,
-    known: HashSet<PathBuf>,
-}
-
-impl Files {
-    fn add(&mut self, name: &str, bytes: Vec<u8>, is_program: bool) -> Result<(), String> {
-        let path = safe(name)?;
-        self.size += bytes.len();
-        if self.size > ALL || self.all.len() >= FILES {
-            return Err("it is too large".to_string());
-        }
-        if !self.known.insert(path.clone()) {
-            return Err(format!("{name:?} is in it twice"));
-        }
-        self.all.push(File { path, bytes, is_program });
-        Ok(())
-    }
-
-    fn left(&self) -> usize {
-        ALL.saturating_sub(self.size)
-    }
-}
-
-/// The name of a file below the new folder. Nothing leads out of it.
-fn safe(name: &str) -> Result<PathBuf, String> {
-    let wrong = || format!("{name:?} is no name for a file of an extension");
-    if name.len() > 400 || name.contains(char::is_control) || name.contains('\\') {
-        return Err(wrong());
-    }
-    let mut path = PathBuf::new();
-    for part in Path::new(name).components() {
-        match part {
-            Component::Normal(part) => path.push(part),
-            Component::CurDir => {}
-            _ => return Err(wrong()),
-        }
-    }
-    if path.as_os_str().is_empty() || path.components().count() > DEPTH { Err(wrong()) } else { Ok(path) }
-}
+const RULES: Rules =
+    Rules { largest: 32 << 20, most: 64 << 20, files: 2000, depth: 12, name: 400, only_files: true };
+/// Where an extension waits until it is known what it is. None is called like this, so nobody takes a half for a
+/// whole one.
+const NEW: &str = ".new";
 
 /// What has come of it.
 #[derive(Debug)]
@@ -121,32 +68,31 @@ fn install_at(
     languages: &[&str],
     agreed: Option<&Clash>,
 ) -> Result<Outcome, String> {
+    let new = places.own.join(NEW);
+    let result = clear(&new).map_err(|error| format!("{}: {error}", new.display()));
+    let result = result.and_then(|()| install_from(source, &new, places, languages, agreed));
+    _ = clear(&new);
+    result
+}
+
+fn install_from(
+    source: &Path,
+    new: &Path,
+    places: &Places,
+    languages: &[&str],
+    agreed: Option<&Clash>,
+) -> Result<Outcome, String> {
     let home = &places.own;
     let named = |error: std::io::Error| format!("{}: {error}", source.display());
-    let mut files = Files::default();
-    if source.metadata().map_err(named)?.is_dir() {
-        walk(source, "", &mut files, 0)?;
+    let is_folder = source.metadata().map_err(named)?.is_dir();
+    std::fs::create_dir_all(new).map_err(|error| format!("{}: {error}", new.display()))?;
+    if is_folder {
+        walk(source, "", &mut unpack::Place::new(new, RULES), 0)?;
     } else {
-        let mut bytes = Vec::new();
-        let file = std::fs::File::open(source).map_err(named)?;
-        // A pipe or a device never ends.
-        if !file.metadata().map_err(named)?.is_file() {
-            return Err(format!("{} is no file", source.display()));
-        }
-        file.take(PACKED + 1).read_to_end(&mut bytes).map_err(named)?;
-        if bytes.len() as u64 > PACKED {
-            return Err("it is too large".to_string());
-        }
-        match &bytes[..] {
-            [b'P', b'K', 3 | 5, ..] => unzip(&bytes, &mut files)?,
-            [0x1f, 0x8b, ..] => untar(&inflate(bytes, ALL + (FILES << 11))?, &mut files)?,
-            _ => untar(&bytes, &mut files)?,
-        }
+        unpack(source, new, RULES).map_err(named)?;
     }
-    let files = without_top(files.all)?;
-    let text = files.iter().find(|file| file.path == Path::new(manifest::FILE));
-    let text = text.ok_or_else(|| format!("there is no {} in it", manifest::FILE))?;
-    let manifest = manifest::from_text(&String::from_utf8_lossy(&text.bytes), languages)?;
+    let new = &without_top(new).ok_or_else(|| format!("there is no {} in it", manifest::FILE))?;
+    let manifest = manifest::read(new, languages)?;
 
     let place = home.join(&manifest.id);
     let ours = places.ours.join(&manifest.id);
@@ -164,22 +110,11 @@ fn install_at(
             return Ok(Outcome::IsAnother(Box::new(clash)));
         }
     }
-    std::fs::create_dir_all(home).map_err(|error| format!("{}: {error}", home.display()))?;
-    // No extension is called like this, so nobody takes a half for a whole one.
-    let (new, old) = (home.join(format!(".new-{}", manifest.id)), home.join(format!(".old-{}", manifest.id)));
+    let old = home.join(format!(".old-{}", manifest.id));
     let new_mark = mark(&manifest.maker);
     let mut has_changed = false;
     let mut write = || -> std::io::Result<()> {
-        clear(&new)?;
         clear(&old)?;
-        std::fs::create_dir(&new)?;
-        for file in &files {
-            let path = new.join(&file.path);
-            std::fs::create_dir_all(path.parent().unwrap_or(&new))?;
-            let mode = if file.is_program { 0o755 } else { 0o644 };
-            let mut options = std::fs::File::options();
-            options.write(true).create_new(true).mode(mode).open(&path)?.write_all(&file.bytes)?;
-        }
         if !is_same {
             change_data(&places.data, &manifest.id, &old_mark, &new_mark)?;
             has_changed = true;
@@ -187,7 +122,7 @@ fn install_at(
         if place.symlink_metadata().is_ok() {
             std::fs::rename(&place, &old)?;
         }
-        std::fs::rename(&new, &place)?;
+        std::fs::rename(new, &place)?;
         clear(&old)
     };
     let written = write();
@@ -199,7 +134,6 @@ fn install_at(
         if has_changed {
             _ = change_data(&places.data, &manifest.id, &new_mark, &old_mark);
         }
-        _ = clear(&new);
     }
     written.map_err(|error| format!("{}: {error}", place.display()))?;
     Ok(Outcome::Installed(Box::new(manifest), !is_same))
@@ -295,8 +229,9 @@ fn flatten(folder: &Path) -> std::io::Result<()> {
     Ok(())
 }
 
-fn walk(folder: &Path, above: &str, files: &mut Files, depth: usize) -> Result<(), String> {
-    if depth > DEPTH {
+/// Copies a folder, by the same rules as for an archive.
+fn walk(folder: &Path, above: &str, into: &mut unpack::Place, depth: usize) -> Result<(), String> {
+    if depth > RULES.depth {
         return Err("its folders are too deep".to_string());
     }
     let named = |path: &Path, error: std::io::Error| format!("{}: {error}", path.display());
@@ -311,13 +246,11 @@ fn walk(folder: &Path, above: &str, files: &mut Files, depth: usize) -> Result<(
         let name = format!("{above}{name}");
         let about = entry.metadata().map_err(|error| named(&path, error))?;
         if about.is_dir() {
-            walk(&path, &format!("{name}/"), files, depth + 1)?;
+            walk(&path, &format!("{name}/"), into, depth + 1)?;
         } else if about.is_file() {
-            if about.len() > files.left() as u64 {
-                return Err("it is too large".to_string());
-            }
-            let bytes = std::fs::read(&path).map_err(|error| named(&path, error))?;
-            files.add(&name, bytes, about.permissions().mode() & 0o100 != 0)?;
+            let runs = about.permissions().mode() & 0o100 != 0;
+            let copy = |mut file| into.file(&name, (about.len(), runs), &mut file);
+            std::fs::File::open(&path).and_then(copy).map_err(|error| named(&path, error))?;
         } else {
             return Err(format!("{name:?} is a link or a device, and no extension may have such a thing"));
         }
@@ -325,192 +258,21 @@ fn walk(folder: &Path, above: &str, files: &mut Files, depth: usize) -> Result<(
     Ok(())
 }
 
-/// Many files hold one folder with everything in it.
-fn without_top(files: Vec<File>) -> Result<Vec<File>, String> {
-    if files.iter().any(|file| file.path == Path::new(manifest::FILE)) {
-        return Ok(files);
+/// Many files hold one folder with everything in it. Beside it there can be nothing.
+fn without_top(new: &Path) -> Option<PathBuf> {
+    let is_whole = |folder: &Path| folder.join(manifest::FILE).is_file();
+    if is_whole(new) {
+        return Some(new.to_path_buf());
     }
-    let top = files.first().and_then(|file| file.path.components().next());
-    let top = top.map(|part| PathBuf::from(part.as_os_str())).unwrap_or_default();
-    let inside = |mut file: File| {
-        file.path = file.path.strip_prefix(&top).ok()?.to_path_buf();
-        Some(file)
-    };
-    files
-        .into_iter()
-        .map(inside)
-        .collect::<Option<_>>()
-        .ok_or(format!("there is no {} in it", manifest::FILE))
-}
-
-// ---- .tar
-
-const BLOCK: usize = 512;
-
-fn untar(bytes: &[u8], files: &mut Files) -> Result<(), String> {
-    let broken = || "this is no .zip or .tar file, or it is damaged".to_string();
-    let (mut at, mut long) = (0, None);
-    loop {
-        // Without its end it was cut off, and files may be missing.
-        let head = bytes.get(at..at + BLOCK).ok_or_else(broken)?;
-        if head.iter().all(|byte| *byte == 0) {
-            break;
-        }
-        let text = |from: usize, length: usize| {
-            let field = &head[from..from + length];
-            let end = field.iter().position(|byte| *byte == 0).unwrap_or(length);
-            std::str::from_utf8(&field[..end]).map(str::to_string).map_err(|_| broken())
-        };
-        let number = |from: usize, length: usize| -> Result<usize, String> {
-            usize::from_str_radix(text(from, length)?.trim(), 8).map_err(|_| broken())
-        };
-        let sum: usize = head
-            .iter()
-            .enumerate()
-            .map(|(at, byte)| if (148..156).contains(&at) { 32 } else { usize::from(*byte) })
-            .sum();
-        if number(148, 8)? != sum {
-            return Err(broken());
-        }
-        let size = number(124, 12)?;
-        let start = at + BLOCK;
-        let content = start.checked_add(size).and_then(|end| bytes.get(start..end)).ok_or_else(broken)?;
-        at = start + size.div_ceil(BLOCK) * BLOCK;
-        let mut name = text(0, 100)?;
-        if head[257..262] == *b"ustar" && !text(345, 155)?.is_empty() && head[262] != b' ' {
-            name = format!("{}/{name}", text(345, 155)?);
-        }
-        let kind = head[156];
-        match kind {
-            // A name that is too long for the field, in the way of GNU and in that of POSIX.
-            b'L' => {
-                let end = content.iter().position(|byte| *byte == 0).unwrap_or(size);
-                long = Some(std::str::from_utf8(&content[..end]).map_err(|_| broken())?.to_string());
-                continue;
-            }
-            b'x' => {
-                long = path_of(content).or(long);
-                continue;
-            }
-            b'g' => continue,
-            _ => {}
-        }
-        let name = long.take().unwrap_or(name);
-        match kind {
-            b'5' => {}
-            0 | b'0' | b'7' => files.add(&name, content.to_vec(), number(100, 8)? & 0o100 != 0)?,
-            _ => {
-                return Err(format!(
-                    "{name:?} is a link or a device, and no extension may have such a thing"
-                ));
-            }
-        }
-    }
-    if files.all.is_empty() { Err(broken()) } else { Ok(()) }
-}
-
-/// From lines such as `30 path=some/long/name`.
-fn path_of(mut content: &[u8]) -> Option<String> {
-    let mut found = None;
-    while let Some(space) = content.iter().position(|byte| *byte == b' ') {
-        let length: usize = std::str::from_utf8(&content[..space]).ok()?.parse().ok()?;
-        let line = content.get(space + 1..length.checked_sub(1)?)?;
-        if let Some(path) = line.strip_prefix(b"path=") {
-            found = Some(std::str::from_utf8(path).ok()?.to_string());
-        }
-        // The last line can have lost its end.
-        content = content.get(length..).unwrap_or_default();
-    }
-    found
-}
-
-// ---- .zip
-
-fn unzip(bytes: &[u8], files: &mut Files) -> Result<(), String> {
-    let broken = || "this .zip file is damaged".to_string();
-    let short =
-        |at: usize| bytes.get(at..at + 2).map(|two| usize::from(u16::from_le_bytes([two[0], two[1]])));
-    let long = |at: usize| Some(short(at)? | short(at + 2)? << 16);
-    // The list stands at the end, before a comment.
-    let ends = (0..=bytes.len().saturating_sub(22)).rev().take(1 << 16);
-    let end = ends.into_iter().find(|at| bytes[*at..].starts_with(b"PK\x05\x06")).ok_or_else(broken)?;
-    let (count, mut at) = (short(end + 10).ok_or_else(broken)?, long(end + 16).ok_or_else(broken)?);
-    // Each entry is read once. Those that lie over each other would be the same bytes again and again.
-    let mut unread = bytes.len();
-    for _ in 0..count {
-        let read = || {
-            bytes.get(at..)?.starts_with(b"PK\x01\x02").then_some(())?;
-            let (flags, way, sum) = (short(at + 8)?, short(at + 10)?, long(at + 16)?);
-            let (packed, size) = (long(at + 20)?, long(at + 24)?);
-            let (name, extra, comment) = (short(at + 28)?, short(at + 30)?, short(at + 32)?);
-            let mode = if *bytes.get(at + 5)? == 3 { long(at + 38)? >> 16 } else { 0 };
-            let start = long(at + 42)?;
-            let text = std::str::from_utf8(bytes.get(at + 46..at + 46 + name)?).ok()?.to_string();
-            // The name stands there a second time, and may have another length.
-            bytes.get(start..)?.starts_with(b"PK\x03\x04").then_some(())?;
-            let start = start + 30 + short(start + 26)? + short(start + 28)?;
-            let content = bytes.get(start..start.checked_add(packed)?)?;
-            Some((flags, way, sum, size, mode, text, content, 46 + name + extra + comment))
-        };
-        let (flags, way, sum, size, mode, name, content, length) = read().ok_or_else(broken)?;
-        at += length;
-        if name.ends_with('/') {
-            continue;
-        }
-        if flags & 1 != 0 {
-            return Err("it has a password".to_string());
-        }
-        if mode & 0o170_000 != 0 && mode & 0o170_000 != 0o100_000 {
-            return Err(format!("{name:?} is a link or a device, and no extension may have such a thing"));
-        }
-        if size > files.left() {
-            return Err("it is too large".to_string());
-        }
-        unread = unread.checked_sub(content.len()).ok_or_else(broken)?;
-        let content = match way {
-            0 if content.len() == size => content.to_vec(),
-            8 => {
-                // The same numbers stand around it in a file of gzip, which every system can read.
-                let mut packed = b"\x1f\x8b\x08\0\0\0\0\0\0\xff".to_vec();
-                packed.extend(content);
-                packed.extend((sum as u32).to_le_bytes());
-                packed.extend((size as u32).to_le_bytes());
-                inflate(packed, size)?
-            }
-            _ => return Err(broken()),
-        };
-        files.add(&name, content, mode & 0o100 != 0)?;
-    }
-    Ok(())
-}
-
-/// What gzip makes of it, if that is not more than `most`.
-fn inflate(packed: Vec<u8>, most: usize) -> Result<Vec<u8>, String> {
-    let mut gzip = Command::new("gzip");
-    let gzip = gzip.arg("-dc").stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
-    let mut child = gzip.spawn().map_err(|error| format!("gzip: {error}"))?;
-    let (input, output) = (child.stdin.take(), child.stdout.take());
-    let writer = std::thread::spawn(move || input.map(|mut input| input.write_all(&packed)));
-    let mut bytes = Vec::new();
-    let read = output.map(|output| output.take(most as u64 + 1).read_to_end(&mut bytes));
-    if bytes.len() > most {
-        _ = child.kill();
-    }
-    _ = writer.join();
-    let is_whole = child.wait().is_ok_and(|status| status.success());
-    if bytes.len() > most {
-        return Err("it is too large".to_string());
-    }
-    if !is_whole || !matches!(read, Some(Ok(_))) {
-        return Err("it is damaged".to_string());
-    }
-    Ok(bytes)
+    let mut all = new.read_dir().ok()?.flatten().map(|entry| entry.path());
+    all.next().filter(|top| all.next().is_none() && is_whole(top))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    const BLOCK: usize = 512;
     const HELLO: &str = r#"{"plumora":1,"id":"org.example.hello","name":"Hello","run":["./hello.sh"]}"#;
 
     /// A file of a .tar: its name, its kind, its rights and what is in it.
@@ -699,40 +461,6 @@ mod tests {
     }
 
     #[test]
-    fn nothing_in_a_zip_file_is_read_again_and_again() {
-        // Three names for the same bytes: the list says where each one starts.
-        let same = "x".repeat(4000);
-        let files = [("a", 0o100_644, same.as_bytes()), ("b", 0o100_644, b""), ("c", 0o100_644, b"")];
-        let mut bytes = zip(&files);
-        let mut files = Files::default();
-        unzip(&bytes, &mut files).unwrap();
-        assert_eq!((files.all.len(), files.size), (3, 4000));
-        let entries: Vec<usize> =
-            (0..bytes.len() - 4).filter(|at| bytes[*at..].starts_with(b"PK\x01\x02")).collect();
-        for at in &entries[1..] {
-            let first = bytes[entries[0] + 16..entries[0] + 28].to_vec();
-            bytes[at + 16..at + 28].copy_from_slice(&first);
-            bytes[at + 42..at + 46].fill(0);
-        }
-        assert!(unzip(&bytes, &mut Files::default()).unwrap_err().contains("damaged"));
-    }
-
-    #[test]
-    fn a_line_about_a_name_can_be_cut_off() {
-        for (content, path) in [
-            (&b"13 path=abcd\n"[..], Some("abcd")),
-            (b"13 path=abcd", Some("abcd")),
-            (b"14 path=abcd", None),
-            (b"5 abc", None),
-            (b"0 a", None),
-            (b"1 a", None),
-            (b"99999999999999999999 a", None),
-        ] {
-            assert_eq!(path_of(content).as_deref(), path, "{content:?}");
-        }
-    }
-
-    #[test]
     fn whatever_an_extension_has_left_can_be_removed() {
         let folder = std::env::temp_dir().join(format!("plumora-remove-{}", std::process::id()));
         std::fs::create_dir_all(folder.join("own/closed/in")).unwrap();
@@ -801,27 +529,15 @@ mod tests {
             assert!(manifest.is_err() && is_empty(&home), "{index}");
             done(&home);
         }
-        // Whatever stands in the numbers of the list, it ends.
-        for at in 0..whole.len() {
-            let mut bytes = whole.clone();
-            bytes[at] = 0xff;
-            _ = unzip(&bytes, &mut Files::default());
+        // Whatever stands in the numbers of the list, it ends, and nothing is half there.
+        for (whole, count) in [(&whole, whole.len()), (&tar, BLOCK)] {
+            for at in 0..count {
+                let mut bytes = whole.clone();
+                bytes[at] = if count == BLOCK { 0x37 } else { 0xff };
+                let (_, home) = install("numbers", &bytes);
+                assert!(!home.join(NEW).exists());
+                done(&home);
+            }
         }
-        for at in 0..BLOCK {
-            let mut bytes = tar.clone();
-            bytes[at] = 0x37;
-            _ = untar(&bytes, &mut Files::default());
-        }
-    }
-
-    #[test]
-    fn a_small_file_does_not_become_a_large_one() {
-        let zeros = |count: usize| {
-            let mut gzip = Command::new("sh");
-            gzip.args(["-c", &format!("head -c {count} /dev/zero | gzip -9")]);
-            gzip.output().unwrap().stdout
-        };
-        assert_eq!(inflate(zeros(100_000), 100_000).unwrap().len(), 100_000);
-        assert_eq!(inflate(zeros(300_000_000), 1 << 20).unwrap_err(), "it is too large");
     }
 }

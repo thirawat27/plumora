@@ -2,7 +2,7 @@
 //! and the pictures of the wallpaper. Themes and fonts are only named in it.
 
 use super::*;
-use crate::unpack::{pack, unpack};
+use crate::unpack::{THEME, pack, unpack};
 use std::io::{Error, ErrorKind, Result};
 
 /// The file with the settings, and the pictures by the settings that name them.
@@ -54,7 +54,7 @@ fn read(file: &Path, now: &Style, home: &Path) -> Result<(Style, Option<bool>, O
     let new = home.join(".local/share/plumora/.look-new");
     _ = std::fs::remove_dir_all(&new);
     std::fs::create_dir_all(&new)?;
-    let text = unpack(file, &new).and_then(|()| {
+    let text = unpack(file, &new, THEME).and_then(|()| {
         let text = new.join(SETTINGS);
         if !text.metadata()?.is_file() || text.metadata()?.len() > 1 << 20 {
             return Err(Error::new(ErrorKind::InvalidData, "these are no settings"));
