@@ -42,6 +42,8 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
     zwlr_layer_surface_v1::{self as layer_surface, Anchor, KeyboardInteractivity},
 };
 
+mod awake;
+mod dim;
 mod icons;
 mod input;
 mod panes;
@@ -52,6 +54,8 @@ mod wake;
 mod windows;
 mod words;
 
+use awake::Keeper;
+use dim::Dim;
 use icons::Icons;
 use panes::{Pane, Spot};
 use places::Places;
@@ -132,6 +136,9 @@ pub struct Desktop {
     peeked: Option<u32>,
     /// Whether there was a screen that is on, the last time that somebody looked.
     has_screens: bool,
+    /// What keeps the screens on, and what makes them darker.
+    keeper: Keeper,
+    dim: Dim,
     failure: Option<String>,
 }
 
@@ -151,6 +158,8 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.has_pictures = desktop.pictures.is_some();
         desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
         desktop.shell.can_type = desktop.typing.is_some();
+        desktop.keeper = Keeper::new(&globals, &handle);
+        desktop.dim = Dim::new(&globals, &handle);
     }
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
@@ -162,6 +171,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     } else {
         desktop.shell.listen();
         desktop.shell.start_programs();
+        desktop.shell.start_energy();
     }
     let wishes = if is_login { Err(std::io::Error::other("nobody has logged in")) } else { wishes() };
     if !is_login && let Err(error) = &wishes {
@@ -182,7 +192,8 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         while let Some(length) = wishes.as_ref().ok().and_then(|socket| socket.recv(&mut word).ok()) {
             desktop.wish(&word[..length]);
         }
-        if wake.as_ref().is_some_and(Wake::has_jumped) | desktop.shell.hear() {
+        if wake.as_ref().is_some_and(Wake::has_jumped) | desktop.shell.hear() | desktop.shell.follow_energy()
+        {
             desktop.refresh();
         }
         // Also while nobody shows them: what was heard is gone then.
@@ -313,6 +324,8 @@ impl Desktop {
             pictures: None,
             peeked: None,
             has_screens: false,
+            keeper: Keeper::default(),
+            dim: Dim::default(),
             failure: None,
         })
     }
@@ -338,7 +351,8 @@ impl Desktop {
     fn time_to_rest(&self) -> Option<Timespec> {
         let panes = self.panes.iter().filter(|pane| pane.canvas.is_some()).filter_map(Pane::next);
         let pictures = self.pictures.as_ref().and_then(Pictures::due);
-        let others = [pictures, self.tidy, self.icons.rest, self.shell.programs_due()];
+        let energy = self.shell.energy_due();
+        let others = [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due];
         let wait = panes.chain(others.into_iter().flatten()).chain(self.held.map(|held| held.due)).min();
         let wait = wait.map(|due| due.saturating_duration_since(Instant::now()));
         wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ })
@@ -360,6 +374,7 @@ impl Desktop {
         self.places.remove(screen);
         ALWAYS.iter().for_each(|view| self.close(Spot { view: *view, screen }));
         self.close(Spot { view: View::Icons, screen });
+        self.uncover(screen);
         self.shell.forget_screen(screen);
         self.used = self.used.filter(|used| *used != screen);
         self.shell.stage = self.shell.stage.filter(|stage| *stage != screen);
@@ -455,6 +470,8 @@ impl Desktop {
             self.close(View::Choices.into());
         }
         self.follow_board(handle);
+        self.follow_keeper(handle);
+        self.follow_dim(handle)?;
         self.follow_views(handle);
         self.fit_panel();
         self.fit_page();

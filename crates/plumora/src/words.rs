@@ -389,6 +389,15 @@ pub enum Word {
     LikeOthers,
     SaveLook,
     TakeLook,
+    StayAwake,
+    DimAfter,
+    WhenIdle,
+    OnCable,
+    OnBattery,
+    WhenCritical,
+    Hibernate,
+    SleepThenHibernate,
+    KeyLight,
 }
 
 impl Word {
@@ -764,6 +773,15 @@ impl Word {
             Self::LikeOthers => ["As on all", "เหมือนทุกจอ", "كما في الكل", "Wie auf allen", "Como en todas", "Comme partout", "Seperti semua", "Come su tutti", "すべてと同じ", "모두와 같게", "Como em todas", "Как на всех", "Như tất cả", "与全部相同"],
             Self::SaveLook => ["Save this look as a file", "บันทึกหน้าตานี้เป็นไฟล์", "حفظ هذا المظهر في ملف", "Dieses Aussehen als Datei speichern", "Guardar este aspecto en un archivo", "Enregistrer cette apparence", "Simpan tampilan ini sebagai berkas", "Salva questo aspetto in un file", "この外観をファイルに保存", "이 모양을 파일로 저장", "Salvar esta aparência em um arquivo", "Сохранить этот вид в файл", "Lưu giao diện này thành tệp", "将此外观保存为文件"],
             Self::TakeLook => ["Take a look from a file", "ใช้หน้าตาจากไฟล์", "أخذ مظهر من ملف", "Aussehen aus einer Datei übernehmen", "Tomar un aspecto de un archivo", "Reprendre une apparence d'un fichier", "Ambil tampilan dari berkas", "Prendi un aspetto da un file", "ファイルの外観を使う", "파일에서 모양 가져오기", "Usar a aparência de um arquivo", "Взять вид из файла", "Lấy giao diện từ tệp", "使用文件中的外观"],
+            Self::StayAwake => ["Stay awake", "ไม่ให้หลับ", "البقاء مستيقظًا", "Wach bleiben", "Mantener activo", "Rester éveillé", "Tetap terjaga", "Resta attivo", "スリープしない", "절전 안 함", "Manter ativo", "Не засыпать", "Luôn thức", "保持唤醒"],
+            Self::DimAfter => ["Dim the screen after", "หรี่จอเมื่อไม่ใช้นาน", "تعتيم الشاشة بعد", "Bildschirm dimmen nach", "Atenuar la pantalla tras", "Assombrir l’écran après", "Redupkan layar setelah", "Attenua lo schermo dopo", "画面を暗くするまで", "화면 어둡게 하기", "Escurecer a tela após", "Приглушить экран через", "Làm mờ màn hình sau", "屏幕变暗时间"],
+            Self::WhenIdle => ["When nobody is there", "เมื่อไม่มีคนใช้", "عند عدم الاستخدام", "Wenn niemand da ist", "Cuando no hay nadie", "En cas d’inactivité", "Saat tidak digunakan", "Quando non c’è nessuno", "使っていないとき", "사용하지 않을 때", "Quando ninguém usa", "Когда никого нет", "Khi không ai dùng", "无人使用时"],
+            Self::OnCable => ["Plugged in", "เสียบปลั๊ก", "موصول بالكهرباء", "Am Netz", "Enchufado", "Sur secteur", "Tersambung listrik", "Collegato", "電源接続時", "전원 연결 시", "Na tomada", "От сети", "Cắm điện", "接通电源"],
+            Self::OnBattery => ["On battery", "ใช้แบตเตอรี่", "على البطارية", "Im Akkubetrieb", "Con batería", "Sur batterie", "Dengan baterai", "A batteria", "バッテリー使用時", "배터리 사용 시", "Na bateria", "От батареи", "Dùng pin", "使用电池"],
+            Self::WhenCritical => ["When the battery is almost empty", "เมื่อแบตเตอรี่ใกล้หมด", "عندما توشك البطارية على النفاد", "Wenn der Akku fast leer ist", "Cuando la batería esté casi agotada", "Quand la batterie est presque vide", "Saat baterai hampir habis", "Quando la batteria è quasi scarica", "バッテリーがほぼ空のとき", "배터리가 거의 없을 때", "Quando a bateria estiver quase no fim", "Когда батарея почти разряжена", "Khi pin sắp cạn", "电池即将耗尽时"],
+            Self::Hibernate => ["Hibernate", "จำศีล", "إسبات", "Tiefschlaf", "Hibernar", "Veille prolongée", "Hibernasi", "Iberna", "休止状態", "최대 절전", "Hibernar", "Гибернация", "Ngủ đông", "休眠"],
+            Self::SleepThenHibernate => ["Sleep, then hibernate", "พักเครื่อง แล้วจำศีล", "سكون ثم إسبات", "Ruhezustand, dann Tiefschlaf", "Suspender y luego hibernar", "Veille, puis veille prolongée", "Tidur, lalu hibernasi", "Sospendi, poi iberna", "スリープ後に休止状態", "절전 후 최대 절전", "Suspender e depois hibernar", "Сон, затем гибернация", "Ngủ, rồi ngủ đông", "睡眠后休眠"],
+            Self::KeyLight => ["Keyboard light", "ไฟแป้นพิมพ์", "إضاءة لوحة المفاتيح", "Tastaturlicht", "Luz del teclado", "Éclairage du clavier", "Lampu papan ketik", "Luce della tastiera", "キーボードの明かり", "키보드 조명", "Luz do teclado", "Подсветка клавиатуры", "Đèn bàn phím", "键盘背光"],
         }
     }
 }

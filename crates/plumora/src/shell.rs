@@ -30,6 +30,7 @@ mod computer;
 mod deeds;
 mod desk;
 mod emoji;
+mod energy;
 mod frost;
 mod kept;
 pub mod level;
@@ -158,7 +159,7 @@ pub struct State {
     language: String,
     style: Style,
     network: Option<Network>,
-    switches: [bool; 6],
+    switches: [bool; 7],
     pins: Vec<String>,
 }
 
@@ -244,6 +245,9 @@ pub struct Shell {
     /// Whether it is on, if there is one.
     bluetooth: Option<bool>,
     power: Option<Power>,
+    energy: energy::Energy,
+    /// Whether the screens are darker, because nobody seems to be there.
+    pub dimmed: bool,
     /// Whether a low battery has changed that, and what it was before.
     saved_power: Option<Power>,
     /// Whether that was done for the battery as it is now.
@@ -342,6 +346,7 @@ impl Shell {
                 self.muted || self.volume == 0.0,
                 self.timer.is_some(),
                 self.board.is_some(),
+                self.is_awake(),
             ],
             pins: self.pins.clone(),
         }
@@ -517,8 +522,10 @@ impl Shell {
             self.files.read();
             // Programs may have come or gone since the last time.
             self.read_apps();
+            self.ask_ways();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
+            self.energy.is_open = false;
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();

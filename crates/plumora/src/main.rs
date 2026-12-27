@@ -5,6 +5,7 @@
 #![cfg(target_os = "linux")]
 
 mod apps;
+mod awake;
 mod bus;
 mod dates;
 mod desk;
@@ -18,6 +19,7 @@ mod look;
 mod notice;
 mod page;
 mod pictures;
+mod power;
 mod resources;
 mod setting;
 mod shell;
@@ -132,11 +134,13 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["ai"]
             | ["ai", "changed"]
             | ["stage", _, _]
+            | ["idle", "dim" | "sleep" | "back"]
+            | ["locked", "yes" | "no"]
     );
     if !known {
         return Err(
             "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \

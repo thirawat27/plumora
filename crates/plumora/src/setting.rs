@@ -87,6 +87,7 @@ pub enum Label {
     Say(Word),
     /// The same in every language.
     Sign(&'static str),
+    Minutes(u32),
 }
 
 pub struct Limits {

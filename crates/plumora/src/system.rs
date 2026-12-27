@@ -111,22 +111,51 @@ pub fn set_opener(kinds: &[&str], name: &str) {
 
 // ---- When nobody is there
 
-/// After how many minutes the screen goes dark, locks, and the computer sleeps. 0 is never.
-pub fn idle() -> [u32; 3] {
+/// After how many minutes the screen dims, goes dark and locks, and the computer sleeps. 0 is never.
+pub type Idle = [u32; 4];
+
+const IDLE: [&str; 4] = ["dim", "dark", "lock", "sleep"];
+/// Nobody waits longer than a day.
+const DAY: u32 = 24 * 60;
+
+/// With the cable, and with the battery.
+pub fn idle() -> [Idle; 2] {
     read_idle(&kept("idle").unwrap_or_default())
 }
 
-fn read_idle(text: &str) -> [u32; 3] {
-    let value = |name: &str, usual: u32| {
+fn read_idle(text: &str) -> [Idle; 2] {
+    let value = |name: &str| {
         let line = text.lines().find_map(|line| line.strip_prefix(name)?.strip_prefix('='));
-        line.and_then(|value| value.parse().ok()).unwrap_or(usual)
+        line.and_then(|value| value.parse().ok()).map(|minutes: u32| minutes.min(DAY))
     };
-    [value("dark", 0), value("lock", 10), value("sleep", 0)]
+    let fill = |own: [Option<u32>; 4], usual: Idle| std::array::from_fn(|at| own[at].unwrap_or(usual[at]));
+    let cable = IDLE.map(value);
+    // What was chosen before there were two is for both.
+    let battery = std::array::from_fn(|at| value(&format!("battery-{}", IDLE[at])).or(cable[at]));
+    [fill(cable, [0, 0, 10, 0]), fill(battery, [3, 5, 10, 20])]
 }
 
-pub fn set_idle([dark, lock, sleep]: [u32; 3]) {
-    keep("idle", &format!("dark={dark}\nlock={lock}\nsleep={sleep}\n"));
-    run(&["/usr/libexec/plumora-idle"]);
+fn idle_text([cable, battery]: [Idle; 2]) -> String {
+    let lines = |before: &str, all: Idle| -> String {
+        IDLE.iter().zip(all).map(|(name, minutes)| format!("{before}{name}={minutes}\n")).collect()
+    };
+    lines("", cable) + &lines("battery-", battery)
+}
+
+/// From `0,0,10,0`, in the order above.
+pub fn read_minutes(text: &str) -> Option<Idle> {
+    let all: Option<Vec<u32>> = text.split(',').map(|part| part.trim().parse().ok()).collect();
+    all?.try_into().ok().filter(|all: &Idle| all.iter().all(|minutes| *minutes <= DAY))
+}
+
+pub fn set_idle(all: [Idle; 2], on_battery: bool) {
+    keep("idle", &idle_text(all));
+    follow_idle(on_battery);
+}
+
+/// Waits from now on as long as the person wants it with the cable, or with the battery.
+pub fn follow_idle(on_battery: bool) {
+    run(&["/usr/libexec/plumora-idle", if on_battery { "battery" } else { "cable" }]);
 }
 
 /// What the lid and the power button do, in the words of logind, which has these two to begin with.
@@ -220,8 +249,19 @@ mod tests {
 
     #[test]
     fn a_lock_after_ten_minutes_is_usual() {
-        assert_eq!(read_idle(""), [0, 10, 0]);
-        assert_eq!(read_idle("dark=5\nlock=0\nsleep=30\n"), [5, 0, 30]);
-        assert_eq!(read_idle("lock=soon\n"), [0, 10, 0]);
+        assert_eq!(read_idle(""), [[0, 0, 10, 0], [3, 5, 10, 20]]);
+        assert_eq!(read_idle("dark=5\nlock=0\nsleep=30\n"), [[0, 5, 0, 30], [3, 5, 0, 30]]);
+        assert_eq!(read_idle("lock=soon\n")[0], [0, 0, 10, 0]);
+    }
+
+    #[test]
+    fn the_battery_has_times_of_its_own() {
+        let both = [[0, 15, 20, 0], [1, 2, 3, 4]];
+        assert_eq!(read_idle(&idle_text(both)), both);
+        assert_eq!(read_idle("dark=99999999\nbattery-dark=-1\n"), [[0, DAY, 10, 0], [3, DAY, 10, 20]]);
+        assert_eq!(read_minutes("0,5, 10,0"), Some([0, 5, 10, 0]));
+        for text in ["", "1,2,3", "1,2,3,4,5", "1,2,3,x", "1,2,3,1441", "-1,2,3,4"] {
+            assert_eq!(read_minutes(text), None, "{text}");
+        }
     }
 }

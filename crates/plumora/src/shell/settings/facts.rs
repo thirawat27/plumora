@@ -95,9 +95,15 @@ impl Shell {
                 return asked(self, page, ask, |shell, phones| shell.settings.phones = phones);
             }
             Page::Power => {
-                own.idle = system::idle();
+                let on_battery = self.is_on_battery();
+                let own = &mut self.settings;
+                (own.idle, own.idle_battery) = (system::idle(), on_battery);
                 (own.buttons, own.has_lid) = (system::buttons(), system::has_lid());
-                return asked(self, page, powers, |shell, powers| shell.settings.powers = powers);
+                self.ask_ways();
+                let ask = || (powers(), critical_end());
+                return asked(self, page, ask, |shell, (powers, critical)| {
+                    (shell.settings.powers, shell.settings.critical) = (powers, critical);
+                });
             }
             Page::Apps => {
                 own.startup = startup();

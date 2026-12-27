@@ -45,3 +45,5 @@ The release on GitHub takes its text from the section with the same version. Unt
   each screen, one across all, two colours that flow into each other, and one for the evening. Movements are calm, usual or
   lively, and as fast as you like. A look is one file for another computer
 - Messages start once at the login. Before, their service failed in the background
+- The computer stays awake when you or a program want that. Times of their own for the cable and the battery, dimming
+  before the screen goes dark, hibernation, the light of the keyboard, and the batteries of mouse, headset, phone and UPS

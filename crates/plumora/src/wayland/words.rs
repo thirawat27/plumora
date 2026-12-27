@@ -39,6 +39,8 @@ impl Desktop {
             ["read-again"] => self.shell.read_again(),
             ["languages"] => self.shell.show_languages(),
             ["level", kind, value, muted] => self.shell.show_level(kind, value, muted),
+            ["idle", what] => self.shell.idle(what),
+            ["locked", on] => return self.shell.tell_locked(on == "yes"),
             ["fix-typing"] => {
                 let layouts = self.keys.as_ref().map(Keys::layouts).unwrap_or_default();
                 let words = ["undora", "fix-typing"].map(str::to_string);

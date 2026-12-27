@@ -17,6 +17,9 @@ pub(super) const PINNED: [&str; 8] = [
     "org.gnome.Software",
 ];
 
+/// From one line of the ways to end to the next.
+const LINE: f32 = 46.0;
+
 /// What the start menu shows first, after those.
 const FAVORITES: [&str; 9] = [
     "atril",
@@ -112,7 +115,9 @@ impl Shell {
         const SIDE: f32 = 164.0;
         const FOOT: f32 = 52.0;
         let top = field.rect.max.y + 12.0;
-        let bottom = area.max.y - FOOT;
+        // Some computers have more ways to end than fit beside each other.
+        let more = if self.ending { self.foot_lines() - 1.0 } else { 0.0 };
+        let bottom = area.max.y - FOOT - more * LINE;
         self.shelves(ui, rect(area.min.x, top, SIDE, bottom - 8.0 - top), wanted.is_empty());
 
         let list = Rect::from_min_max(vec2(area.min.x + SIDE + 12.0, top), vec2(area.max.x, bottom - 8.0));
@@ -165,7 +170,7 @@ impl Shell {
             });
         });
         ui.painter().line(vec2(area.min.x, bottom), vec2(area.max.x, bottom), 1.0, line);
-        self.foot(ui, rect(area.min.x, bottom + 10.0, area.width(), FOOT - 10.0));
+        self.foot(ui, rect(area.min.x, bottom + 10.0, area.width(), FOOT - 10.0 + more * LINE));
         if asked.is_some() {
             (self.asked, self.ending) = (asked, false);
         }
@@ -291,6 +296,25 @@ impl Shell {
         self.write(ui, self.turn(place, text(23.0)), &note, TextStyle::new(11.5).max_lines(1), quiet);
     }
 
+    /// The ways to end the session, with those that only some computers have.
+    fn ends(&self) -> Vec<(Icon, Word, &'static [&'static str])> {
+        let ways = self.energy.ways;
+        let all: [(bool, Icon, Word, &[&str]); 7] = [
+            (true, icons::LOCK, Word::Lock, &["plumora-lock"]),
+            (true, icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
+            (true, icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
+            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, &["systemctl", "hibernate"]),
+            (ways.later, icons::BED, Word::SleepThenHibernate, &["systemctl", "suspend-then-hibernate"]),
+            (true, icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
+            (true, icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
+        ];
+        all.into_iter().filter(|way| way.0).map(|(_, icon, word, command)| (icon, word, command)).collect()
+    }
+
+    fn foot_lines(&self) -> f32 {
+        if self.ends().len() > 5 { 2.0 } else { 1.0 }
+    }
+
     /// Who uses the computer, and how to end.
     fn foot(&mut self, ui: &mut Ui, area: Rect) {
         let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
@@ -316,16 +340,12 @@ impl Shell {
             return;
         }
         if self.ending {
-            const WAYS: [(Icon, Word, &[&str]); 5] = [
-                (icons::LOCK, Word::Lock, &["plumora-lock"]),
-                (icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
-                (icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
-                (icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
-                (icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
-            ];
-            let width = area.width() / WAYS.len() as f32;
-            for (index, (icon, word, command)) in WAYS.into_iter().enumerate() {
-                let place = rect(area.min.x + width * index as f32, area.min.y, width - 6.0, area.height());
+            let ways = self.ends();
+            let in_line = ways.len().div_ceil(self.foot_lines() as usize);
+            let width = area.width() / in_line as f32;
+            for (index, (icon, word, command)) in ways.into_iter().enumerate() {
+                let corner = vec2(width * (index % in_line) as f32, LINE * (index / in_line) as f32);
+                let place = rect(area.min.x + corner.x, area.min.y + corner.y, width - 6.0, LINE - 4.0);
                 let place = self.turn(area, place);
                 let r = spot(ui, ("end", index), place, false);
                 let sign = self.turn(place, rect(place.min.x + 10.0, place.min.y, 18.0, place.height()));

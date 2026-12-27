@@ -125,6 +125,11 @@ pub fn is_there(place: &Path) -> bool {
 mod tests {
     use super::*;
 
+    /// A program that another test starts at this moment holds a closed socket until it really runs.
+    fn becomes(is_so: impl Fn() -> bool) -> bool {
+        (0..200).any(|_| is_so() || (std::thread::sleep(std::time::Duration::from_millis(10)), false).1)
+    }
+
     #[test]
     fn a_socket_without_its_program_is_empty() {
         let place = std::env::temp_dir().join(format!("undora-there-{}", std::process::id()));
@@ -132,7 +137,7 @@ mod tests {
         let socket = UnixDatagram::bind(&place).unwrap();
         assert!(is_there(&place));
         drop(socket);
-        assert!(place.exists() && !is_there(&place));
+        assert!(place.exists() && becomes(|| !is_there(&place)));
         std::fs::remove_file(place).unwrap();
     }
 
@@ -146,7 +151,7 @@ mod tests {
         drop(first);
         std::fs::remove_file(&place).unwrap();
         let _second = UnixDatagram::bind(&place).unwrap();
-        assert!(is_there(&place) && !listens(&one));
+        assert!(is_there(&place) && becomes(|| !listens(&one)));
         std::fs::remove_file(place).unwrap();
     }
 }

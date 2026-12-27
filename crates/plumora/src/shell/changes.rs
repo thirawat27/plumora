@@ -24,6 +24,8 @@ pub fn all() -> String {
 pub fn check(name: &str, value: &str) -> Result<(), String> {
     let other = OTHERS.iter().find(|other| other.now.is_some() && other.setting.about.name == name);
     let (is_known, is_possible) = match (other, name.strip_prefix(INPUT)) {
+        // A list of minutes is the only one here that has no kind of its own.
+        (Some(_), _) if name.starts_with("idle-") => (true, system::read_minutes(value).is_some()),
         (Some(other), _) => (true, other.setting.can_be(value)),
         (None, Some(name)) => {
             let is_known = system::INPUT.iter().any(|setting| setting.about.name == name);

@@ -437,13 +437,36 @@ impl Shell {
         if let Some((level, _)) = self.battery {
             rows.push(Row::Level(Word::Battery, level as f32 / 100.0, format!("{level}%")));
         }
+        if let Some(light) = self.energy.light {
+            rows.push(Row::Slide(
+                Word::KeyLight,
+                light.part(),
+                percent((light.part() * 100.0) as u32),
+                Act::KeyLight,
+            ));
+        }
         card(rows, None);
-        let words = [Word::ScreenOff, Word::LockAfter, Word::SleepAfter];
-        let row = |(index, word): (usize, &Word)| {
-            let value = own.idle[index];
+        card(self.rows([Act::Awake]), None);
+        card(self.devices().iter().cloned().map(Row::Device).collect(), None);
+
+        let is_battery = self.battery.is_some() && own.idle_battery;
+        let mut rows = Vec::new();
+        if self.battery.is_some() {
+            let sources = [Word::OnCable, Word::OnBattery].into_iter().enumerate();
+            let sources = sources.map(|(index, word)| (self.name(word), (index == 1) == is_battery));
+            rows.push(Row::Pick(Word::WhenIdle, sources.collect(), Act::IdleSource));
+        }
+        let words = [Word::DimAfter, Word::ScreenOff, Word::LockAfter, Word::SleepAfter];
+        rows.extend(words.iter().enumerate().map(|(index, word)| {
+            let value = own.idle[usize::from(is_battery)][index];
             Row::Slide(*word, idle_place(value), self.minutes_or_never(value), Act::Idle(index))
-        };
-        card(words.iter().enumerate().map(row).collect(), None);
+        }));
+        card(rows, None);
+        if self.battery.is_some() {
+            let ways = self.critical_ways().into_iter();
+            let ways = ways.map(|way| (self.name(ENDS[way].1), way == own.critical));
+            card(vec![Row::Pick(Word::WhenCritical, ways.collect(), Act::Critical)], None);
+        }
         let button = |place: usize| {
             let ways = BUTTONS[place].1.iter();
             ways.map(|(way, word)| (self.name(*word), own.buttons[place] == *way)).collect()

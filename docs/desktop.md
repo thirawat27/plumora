@@ -123,6 +123,14 @@ there at the login and on the lock screen.
   back when it runs short. A low battery saves energy. It covers the programs started from the desktop.
 - Half of the memory can hold compressed data, and if a program fills all of it, only that program is closed.
 - The energy mode is saving, balanced or fast, where the computer has them.
+- **Stay awake**, behind "Power" in the panel, keeps the screen on for 30 minutes, one or two hours, or until you turn it
+  off; a cup on the bar says so. Below it are the programs that ask for the same, such as a film, each with a switch to
+  refuse it. A program in a closed room can keep the screen on only for three hours after you have touched the computer.
+- With the cable and with the battery the screen dims, goes dark and locks, and the computer sleeps, after times of their
+  own. It always dims 15 seconds before: move the pointer to go on.
+- At 10 % the battery warns, and at 3 % the computer sleeps, hibernates or shuts down, as you choose. You have
+  30 seconds to plug it in before that. A UPS counts as a battery. Mouse, keyboard, headset and phone say when theirs is low.
+- Hibernating is offered where the system can do it.
 - "Resources" under "Storage" in the settings shows which programs hold the most memory.
 
 ## The settings, page by page
@@ -147,7 +155,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Shortcuts | A program for each of the keys Super+F1 to Super+F6, and the most used keys |
 | Connections | Network, Bluetooth, printers |
 | Phones and devices | Connect my devices |
-| Power | The energy mode, the battery, when the screen turns off, locks and sleeps, and what the lid and the power button do |
+| Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do |
 | Apps | Which program opens what, and what starts at the login |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, the tools |
 | Resources | Sharing by itself, memory, the largest programs |

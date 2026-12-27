@@ -100,6 +100,7 @@ impl Shell {
                 self.show_caps(ui, end, &shortcut.caps());
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
+            Row::Device(device) => self.show_battery_of(ui, place, &device),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
         }
     }
@@ -185,8 +186,21 @@ impl Shell {
         }
     }
 
+    /// The battery of something else than the computer, with its picture.
+    fn show_battery_of(&self, ui: &mut Ui, row: Rect, device: &crate::power::Device) {
+        show_drawing(ui, self.sign_of(row), drawing_of(device.kind));
+        let rest = self.turn(row, rect(row.min.x + 42.0, row.min.y, row.width() - 42.0, row.height()));
+        let end = self.name_of(ui, rest, &self.name_of_device(device));
+        let sign = if device.charging { "⚡ " } else { "" };
+        self.show_part(ui, end, device.level as f32 / 100.0, &format!("{sign}{}%", device.level));
+    }
+
     fn how_full(&self, ui: &mut Ui, row: Rect, word: Word, part: f32, text: &str) {
         let end = self.name_of(ui, row, self.say(word));
+        self.show_part(ui, end, part, text);
+    }
+
+    fn show_part(&self, ui: &mut Ui, end: Rect, part: f32, text: &str) {
         let state = self.turn(end, rect(end.max.x - 130.0, end.min.y, 130.0, end.height()));
         self.state_of(ui, state, text);
         let bar = self.turn(end, rect(end.min.x, end.center().y - 4.0, end.width() - 142.0, 8.0));
@@ -262,7 +276,7 @@ impl Shell {
         r.clicked
     }
 
-    pub(super) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
+    pub(in crate::shell) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
         let ground = if on { ui.ctx.theme.accent } else { ui.surface.secondary().fade(0.5) };
         ui.painter().fill(place, 12.0, ground);
         let along = ui.ctx.animate(id.with("along"), if on { 1.0 } else { 0.0 }, Motion::SMOOTH);

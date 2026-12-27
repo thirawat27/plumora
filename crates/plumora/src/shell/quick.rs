@@ -28,25 +28,12 @@ impl Shell {
         let rest = Rect::from_min_max(vec2(area.min.x, top + 10.0), area.max);
         // On a low screen the calendar has no room, and the messages are there from the start.
         let has_room = rest.height() > 210.0;
-        if self.reading || !has_room {
+        if self.energy.is_open {
+            self.show_energy(ui, rest);
+        } else if self.reading || !has_room {
             self.read(ui, rest, has_room);
         } else {
             self.month(ui, rest);
-        }
-    }
-
-    /// How the computer uses its energy, and how much the battery still has.
-    fn energy(&self) -> String {
-        let power = Power::ALL.iter().find(|(power, ..)| Some(*power) == self.power);
-        let energy = self.say(power.map_or(Word::Missing, |(.., word)| *word));
-        match self.battery {
-            // A line begins in its own direction: a number in front would fall off its edge.
-            Some((level, _)) if power.is_some() && self.language.starts_right() => {
-                format!("{energy} · {level}%")
-            }
-            Some((level, _)) if power.is_some() => format!("{level}% · {energy}"),
-            Some((level, _)) => format!("{level}%"),
-            None => energy.to_string(),
         }
     }
 
@@ -54,7 +41,7 @@ impl Shell {
     fn tiles(&mut self, ui: &mut Ui, area: Rect) {
         let on = |on: bool| if on { Word::On } else { Word::Off };
         let connected = if self.network.is_some() { Word::Connected } else { Word::NotConnected };
-        let energy = self.energy();
+        let energy = self.energy_line();
         let tiles = [
             (self.network_icon(), Word::Network, self.say(connected), self.network.is_some()),
             (
@@ -63,7 +50,12 @@ impl Shell {
                 self.say(self.bluetooth.map_or(Word::Missing, on)),
                 self.bluetooth == Some(true),
             ),
-            (icons::BOLT, Word::Power, &energy, self.power.is_some_and(|power| power != Power::Balanced)),
+            (
+                if self.is_awake() { icons::COFFEE } else { icons::BOLT },
+                Word::Power,
+                &energy,
+                self.is_awake() || self.power.is_some_and(|power| power != Power::Balanced),
+            ),
             (
                 if self.quiet { icons::BELL_OFF } else { icons::BELL },
                 Word::DoNotDisturb,
@@ -147,16 +139,7 @@ impl Shell {
                 self.open = None;
                 run(if tile == 0 { &["nm-connection-editor"] } else { &["blueman-manager"] });
             }
-            2 => {
-                let now = self.power;
-                let next = move || {
-                    // Not every computer has all three.
-                    let there = powers();
-                    let now = there.iter().position(|power| Some(*power) == now)?;
-                    Some(there[(now + 1) % there.len()]).filter(|next| tell_power(*next))
-                };
-                self.worker.ask("power", next, |shell, next| shell.power = next.or(shell.power));
-            }
+            2 => self.toggle_energy(),
             _ => self.set_quiet(!self.quiet),
         }
     }

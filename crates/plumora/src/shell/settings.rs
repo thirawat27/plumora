@@ -24,6 +24,7 @@ use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
 
+use super::energy::{ENDS, awake_now, critical_end, drawing_of};
 use super::*;
 use crate::letters::{Family, Samples};
 use crate::resources;
@@ -168,8 +169,15 @@ pub enum Act {
     Layout,
     Language,
     Power,
-    /// The place in `system::idle`.
+    /// The place in one of the two `system::idle`.
     Idle(usize),
+    /// Which of them the page shows, and each of them for programs.
+    IdleSource,
+    IdleCable,
+    IdleBattery,
+    Awake,
+    Critical,
+    KeyLight,
     /// The place in `system::KINDS`.
     Opener(usize),
     Startup,
@@ -236,6 +244,8 @@ enum Row {
     Keys(&'static sheet::Shortcut),
     /// How full something is.
     Level(Word, f32, String),
+    /// The battery of a mouse or a headset.
+    Device(crate::power::Device),
     /// A question that waits for an answer.
     Keep(u64),
 }
@@ -285,7 +295,11 @@ pub(super) struct Settings {
     sound: [Vec<Device>; 2],
     hearing: Option<f32>,
     hands: Hands,
-    idle: [u32; 3],
+    idle: [system::Idle; 2],
+    /// Whether the page shows those for the battery.
+    idle_battery: bool,
+    /// The place in `ENDS`.
+    critical: usize,
     openers: Vec<(Option<String>, Vec<String>)>,
     /// The places in `LANGUAGES` that are built, for a computer with the desktop alone.
     built: Vec<usize>,

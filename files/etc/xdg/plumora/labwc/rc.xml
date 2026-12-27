@@ -131,6 +131,9 @@
     <keybind key="XF86_AudioPrev"><action name="Execute" command="plumora previous"/></keybind>
     <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="plumora brighter"/></keybind>
     <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="plumora darker"/></keybind>
+    <keybind key="XF86_KbdBrightnessUp"><action name="Execute" command="plumora keys-brighter"/></keybind>
+    <keybind key="XF86_KbdBrightnessDown"><action name="Execute" command="plumora keys-darker"/></keybind>
+    <keybind key="XF86_KbdLightOnOff"><action name="Execute" command="plumora keys-light"/></keybind>
     <keybind key="C-A-t"><action name="Execute" command="foot"/></keybind>
   </keyboard>
 </labwc_config>
