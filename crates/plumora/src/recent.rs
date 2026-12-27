@@ -10,6 +10,7 @@ const MOST: usize = 40;
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Recent {
     pub path: PathBuf,
+    pub is_folder: bool,
     /// The program that used it last: its name, and what opens a file with it.
     pub app: String,
     pub command: String,
@@ -32,7 +33,11 @@ pub fn read() -> Vec<Recent> {
     let text = file().and_then(|file| text_of(&file).ok()).unwrap_or_default();
     let mut all = parse(&text);
     all.sort_by(|a, b| b.when.cmp(&a.when));
-    all.into_iter().filter(|recent| recent.path.exists()).take(MOST).collect()
+    let there = |recent: Recent| {
+        let is_folder = recent.path.metadata().ok()?.is_dir();
+        Some(Recent { is_folder, ..recent })
+    };
+    all.into_iter().filter_map(there).take(MOST).collect()
 }
 
 /// Takes one out of the list, or all.
@@ -68,6 +73,7 @@ fn parse(text: &str) -> Vec<Recent> {
         let app = apps.filter_map(|(at, _)| tag(&part[at..], "<bookmark:application ")).max_by_key(used);
         Some(Recent {
             path: path_of(&value(head, "href")?)?,
+            is_folder: false,
             app: app.and_then(|app| value(app, "name")).unwrap_or_default(),
             command: app.and_then(|app| value(app, "exec")).unwrap_or_default(),
             when: value(head, "modified").or_else(|| value(head, "added")).unwrap_or_default(),

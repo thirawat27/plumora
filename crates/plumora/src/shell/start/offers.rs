@@ -387,7 +387,9 @@ mod tests {
         for entry in [Entry::File("/no/a.txt".into()), Entry::Recent(Recent::default())] {
             shell.offer_entry(&entry, Vec2::ZERO);
             let last = shell.menu.offer.as_ref().map_or(0, |offer| offer.groups.iter().flatten().count()) - 1;
-            for (key, wanted) in [(Key::Up, last), (Key::Down, 0), (Key::Down, 1), (Key::Up, 0), (Key::Up, last)] {
+            for (key, wanted) in
+                [(Key::Up, last), (Key::Down, 0), (Key::Down, 1), (Key::Up, 0), (Key::Up, last)]
+            {
                 crate::shell::tests::frame(&mut shell, &mut ctx, View::Start, vec![Event::Key(key)]);
                 assert_eq!(shell.menu.offer.as_ref().and_then(|offer| offer.marked), Some(wanted));
             }

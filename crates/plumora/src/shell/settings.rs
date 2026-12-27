@@ -12,8 +12,8 @@ mod rows;
 mod screens;
 
 use acts::idle_place;
-pub(super) use facts::startup;
 use facts::{has_sounds, text_size};
+pub(super) use facts::{keeps_recent, startup};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};

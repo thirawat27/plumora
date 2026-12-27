@@ -145,7 +145,7 @@ impl Shell {
         let small = TextStyle::new(12.0).max_lines(1);
         let title = |ui: &mut Ui, word: Word| {
             let row = ui.allocate(vec2(all, NAME));
-            let row = self.turn(row, rect(row.min.x + 4.0, row.min.y, wide - 8.0, NAME));
+            let row = rect(row.min.x + 4.0, row.min.y, wide - 8.0, NAME);
             self.write(ui, row, self.say(word), small, quiet);
         };
         // Its ring stands around it, and would be cut at the edge.

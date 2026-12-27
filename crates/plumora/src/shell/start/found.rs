@@ -321,8 +321,8 @@ impl Shell {
                 ("", say(deed.name), state.map(say).unwrap_or_default())
             }
             Entry::Try(name) => ("try", name.clone(), say(Word::TryOut)),
-            Entry::File(path) => words_of_file(path, ""),
-            Entry::Recent(recent) => words_of_file(&recent.path, &recent.app),
+            Entry::File(path) => words_of_file(path, path.is_dir(), ""),
+            Entry::Recent(recent) => words_of_file(&recent.path, recent.is_folder, &recent.app),
             Entry::Place(place) => {
                 (place.drawing, self.name_of_place(place).to_string(), short_path(&place.address))
             }
@@ -401,10 +401,10 @@ fn short_path(path: &str) -> String {
     }
 }
 
-fn words_of_file(path: &Path, app: &str) -> (&'static str, String, String) {
+fn words_of_file(path: &Path, is_folder: bool, app: &str) -> (&'static str, String, String) {
     let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let folder = path.parent().map(|folder| short_path(&folder.to_string_lossy())).unwrap_or_default();
-    let icon = if path.is_dir() { "folder" } else { undora_shared::page::drawing_of(&name) };
+    let icon = if is_folder { "folder" } else { undora_shared::page::drawing_of(&name) };
     (icon, name, if app.is_empty() { folder } else { format!("{app} · {folder}") })
 }
 

@@ -149,9 +149,16 @@ impl Shell {
             (shell.menu.places, shell.menu.found) = (places, None);
         });
         if self.style.menu_recent {
-            self.worker.ask("recent", crate::recent::read, |shell, recent| {
-                (shell.menu.recent, shell.menu.found) = (recent, None);
-            });
+            // Somebody who wants no such list has none here, whatever other programs still write.
+            let read =
+                || Some(crate::recent::read()).filter(|all| all.is_empty() || settings::keeps_recent());
+            self.worker.ask(
+                "recent",
+                move || read().unwrap_or_default(),
+                |shell, recent| {
+                    (shell.menu.recent, shell.menu.found) = (recent, None);
+                },
+            );
         }
         self.read_commands();
         self.worker.ask("card", crate::graphics::other_card, |shell, card| shell.menu.card = card);
