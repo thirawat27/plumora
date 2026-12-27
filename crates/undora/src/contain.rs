@@ -10,6 +10,7 @@
 //! of the kernel, keeps all of them away.
 
 pub mod extension;
+mod filter;
 
 use crate::run;
 use std::ffi::{OsStr, OsString};

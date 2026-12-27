@@ -2,7 +2,7 @@
 //! sound, no graphics card and no files but its own. The desktop starts it and talks to it through its input and
 //! output, see docs/extensions.md.
 
-use super::{clean_bwrap, enter, fence, own_folder, real};
+use super::{clean_bwrap, enter, fence, filter, own_folder, real};
 use crate::run;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::fs::MetadataExt;
@@ -110,6 +110,9 @@ pub fn limit(words: &[&str], is_room: bool) -> Result<String, String> {
         if unsafe { setrlimit64(resource, &[most, most]) } != 0 {
             return Err(format!("a limit cannot be set: {}", std::io::Error::last_os_error()));
         }
+    }
+    if is_room {
+        filter::enter().map_err(|error| format!("the calls of the kernel cannot be limited: {error}"))?;
     }
     // SAFETY: whoever works for the person comes first; if that fails, nothing is lost.
     unsafe { nice(10) };
