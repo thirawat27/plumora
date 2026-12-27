@@ -27,6 +27,28 @@ pub(super) fn message_corner() -> usize {
     CORNERS.iter().position(|(name, _)| *name == kept.trim()).unwrap_or(1)
 }
 
+/// How long the computer stays awake, in the order of `energy::TIMES`.
+const AWAKE: [(&str, Label); 5] = [
+    ("no", Label::Say(Word::Off)),
+    ("30", Label::Sign("30 min")),
+    ("60", Label::Sign("1 h")),
+    ("120", Label::Sign("2 h")),
+    ("yes", Label::Say(Word::On)),
+];
+
+/// What happens with an empty battery, in the order of `ENDS`.
+const CRITICAL: [(&str, Label); 4] = [
+    (ENDS[0].0, Label::Say(ENDS[0].1)),
+    (ENDS[1].0, Label::Say(ENDS[1].1)),
+    (ENDS[2].0, Label::Say(ENDS[2].1)),
+    (ENDS[3].0, Label::Say(ENDS[3].1)),
+];
+
+/// After how many minutes the screen dims, goes dark and locks, and the computer sleeps, such as `0,0,10,0`.
+fn minutes_of(source: usize) -> String {
+    system::idle()[source].map(|minutes| minutes.to_string()).join(",")
+}
+
 const fn about(name: &'static str, word: Word, act: Act, places: &'static [Place]) -> About {
     About { name, word, act, places, then: Then::Nothing }
 }
@@ -174,6 +196,35 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
         },
         now: None,
     },
+    Other {
+        setting: Setting {
+            about: about("awake", Word::StayAwake, Act::Awake, &[First(Page::Power)]),
+            kind: Kind::Choice(Shell::awake_place, Shell::stay_awake, &AWAKE),
+        },
+        now: Some(|| AWAKE[awake_now()].0.to_string()),
+    },
+    // These three have rows of their own: which ones depends on the battery.
+    Other {
+        setting: Setting {
+            about: about("critical", Word::WhenCritical, Act::Critical, &[]),
+            kind: Kind::Choice(|shell| shell.settings.critical, Shell::set_critical, &CRITICAL),
+        },
+        now: Some(|| CRITICAL[critical_end()].0.to_string()),
+    },
+    Other {
+        setting: Setting {
+            about: about("idle-cable", Word::OnCable, Act::IdleCable, &[]),
+            kind: Kind::Own(|shell, text| shell.set_minutes(0, text), |_| minutes_of(0)),
+        },
+        now: Some(|| minutes_of(0)),
+    },
+    Other {
+        setting: Setting {
+            about: about("idle-battery", Word::OnBattery, Act::IdleBattery, &[]),
+            kind: Kind::Own(|shell, text| shell.set_minutes(1, text), |_| minutes_of(1)),
+        },
+        now: Some(|| minutes_of(1)),
+    },
 ];
 
 /// What there is to know about every setting of the three tables.
@@ -204,6 +255,24 @@ pub(super) fn slider_of(act: Act) -> Option<(f32, f32)> {
 }
 
 impl Shell {
+    /// The places in `ENDS` that this computer can do.
+    pub(super) fn critical_ways(&self) -> Vec<usize> {
+        (0..ENDS.len()).filter(|way| ENDS[*way].1 != Word::Hibernate || self.energy.ways.hibernate).collect()
+    }
+
+    pub(super) fn set_critical(&mut self, place: usize) {
+        self.settings.critical = place;
+        keep("critical", &format!("{}\n", ENDS[place].0));
+    }
+
+    fn set_minutes(&mut self, source: usize, text: &str) {
+        let Some(minutes) = system::read_minutes(text) else { return };
+        let mut all = system::idle();
+        all[source] = minutes;
+        self.settings.idle = all;
+        system::set_idle(all, self.is_on_battery());
+    }
+
     /// The rows of these settings, as their kinds want them.
     pub(super) fn rows<const N: usize>(&self, acts: [Act; N]) -> Vec<Row> {
         acts.into_iter().filter_map(|act| self.row(act)).collect()

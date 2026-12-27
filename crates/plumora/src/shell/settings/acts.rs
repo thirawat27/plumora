@@ -180,6 +180,12 @@ impl Shell {
                     self.set_power(*power);
                 }
             }
+            Act::IdleSource => self.settings.idle_battery = index == 1,
+            Act::Critical => {
+                if let Some(place) = self.critical_ways().get(index).copied() {
+                    self.set_critical(place);
+                }
+            }
             Act::Opener(kind) => {
                 let Some((now, all)) = self.settings.openers.get_mut(kind) else { return };
                 if let Some(id) = all.get(index).cloned() {
@@ -244,6 +250,7 @@ impl Shell {
             Act::Volume => self.set_volume(place),
             // A black screen would hide the way back.
             Act::Brightness => self.set_brightness(place.max(DARKEST)),
+            Act::KeyLight => self.set_key_light(place),
             Act::Hearing => {
                 own.hearing = Some(place);
                 self.worker.tell("hearing", move || {
@@ -263,7 +270,7 @@ impl Shell {
             }
             Act::Idle(index) => {
                 let value = idle_minutes(place);
-                if std::mem::replace(&mut own.idle[index], value) != value {
+                if std::mem::replace(&mut own.idle[usize::from(own.idle_battery)][index], value) != value {
                     self.later(act);
                 }
             }
@@ -305,7 +312,7 @@ impl Shell {
                     keep("message-time", &format!("{}\n", self.settings.message_time));
                     run(&["plumora-notify"]);
                 }
-                Act::Idle(_) => system::set_idle(self.settings.idle),
+                Act::Idle(_) => system::set_idle(self.settings.idle, self.is_on_battery()),
                 Act::Scale => {
                     if let Some(scale) = self.settings.scale.take() {
                         self.change_screen(|screen| screen.scale = scale);

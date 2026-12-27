@@ -8,7 +8,7 @@ const BATTERY: f32 = 68.0;
 /// Between the last of these signs and the clock, with a line in the middle.
 const BESIDE_CLOCK: f32 = 25.0;
 
-/// How often the battery is read, where there is one.
+/// How often the battery is read, where there is one and no UPower.
 const BATTERY_TIME: Duration = Duration::from_secs(5);
 
 /// While something moves, the bar is drawn many times in a second.
@@ -37,19 +37,11 @@ impl Shell {
         if !self.is_look_due() {
             return;
         }
-        let before = self.battery;
-        (self.network, self.battery) = (network(), battery());
-        self.save_energy();
-        if is_warning_due(before, self.battery) {
-            let (title, text) = (self.say(Word::BatteryLow), self.say(Word::PlugIn));
-            run(&[
-                "notify-send",
-                "--urgency=critical",
-                "--icon=battery-low",
-                "--app-name=battery",
-                title,
-                text,
-            ]);
+        self.network = network();
+        // UPower tells by itself when something changes.
+        if self.asks_battery() {
+            let before = std::mem::replace(&mut self.battery, battery());
+            self.follow_battery(before, self.battery.is_some() && crate::power::is_draining());
         }
     }
 
@@ -91,11 +83,12 @@ impl Shell {
         let counting = if self.timer.is_some() { timer::WIDTH } else { 0.0 };
         let mut shown = self.shown();
         let staging = if self.stage.is_some() { stage::WIDTH } else { 0.0 };
+        let cup = if self.is_awake() { energy::WIDTH } else { 0.0 };
         let task = ai::task();
         let trusting = ai::width(task.as_ref(), area.width());
         // Whoever has a touchscreen may have no other keyboard.
         let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
-        let free = area.width() - 114.0 - status - keys - counting - staging - trusting;
+        let free = area.width() - 114.0 - status - keys - counting - staging - cup - trusting;
         shown.truncate((free / 48.0).max(1.0) as usize);
         let style = bar_text();
         let names: Vec<f32> = shown
@@ -133,8 +126,12 @@ impl Shell {
             let place = rect(timer.min.x - staging, area.min.y, staging - 4.0, BUTTON);
             self.show_stage(ui, self.turn(area, place));
         }
+        if cup > 0.0 {
+            let place = rect(timer.min.x - staging - cup, area.min.y, BUTTON, BUTTON);
+            self.show_cup(ui, self.turn(area, place));
+        }
         if trusting > 0.0 {
-            let place = rect(timer.min.x - staging - trusting, area.min.y, trusting - 4.0, BUTTON);
+            let place = rect(timer.min.x - staging - cup - trusting, area.min.y, trusting - 4.0, BUTTON);
             self.show_ai(ui, self.turn(area, place), task.as_ref());
         }
         if keys > 0.0 {
@@ -156,7 +153,8 @@ impl Shell {
         // The clock changes at the next full minute, and with it what the system tells; the battery
         // is read more often, because its charger can come and go.
         let rest = if self.style.seconds { Now::rest_of_second() } else { Now::read().rest() };
-        ui.ctx.request_repaint_after(if self.battery.is_some() { rest.min(BATTERY_TIME) } else { rest });
+        let reads = self.battery.is_some() && self.asks_battery();
+        ui.ctx.request_repaint_after(if reads { rest.min(BATTERY_TIME) } else { rest });
     }
 
     /// The buttons of the start menu and of the overview.

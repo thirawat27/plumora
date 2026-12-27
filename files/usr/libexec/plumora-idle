@@ -1,16 +1,58 @@
 #!/bin/sh
-# What happens when nobody touches the computer. The settings write the minutes, and start this again.
-dark=0 lock=10 sleep=0
-file="$HOME/.config/plumora/idle"
-if [ -r "$file" ]; then
-    while IFS='=' read -r name minutes; do
-        case $minutes in '' | *[!0-9]*) continue ;; esac
-        case $name in dark) dark=$minutes ;; lock) lock=$minutes ;; sleep) sleep=$minutes ;; esac
-    done < "$file"
+# What happens when nobody touches the computer. The settings write the minutes, and start this again, also
+# when the cable comes or goes: with `cable` or `battery`, and without a word the kernel knows it.
+source=$1
+if [ -z "$source" ]; then
+    source=cable
+    for supply in /sys/class/power_supply/*; do
+        [ "$(cat "$supply/type" 2>/dev/null)" = Battery ] || continue
+        # A mouse has a battery too.
+        [ "$(cat "$supply/scope" 2>/dev/null)" != Device ] || continue
+        [ "$(cat "$supply/status" 2>/dev/null)" != Discharging ] || source=battery
+    done
 fi
+
+# These are the ones that the desktop shows too, see `system.rs`. What was chosen before there were two is for both.
+file="$HOME/.config/plumora/idle"
+minutes() {
+    value=
+    [ ! -r "$file" ] || value=$(sed -n "s/^$1=\([0-9]\{1,4\}\)$/\1/p" "$file" | tail -n 1)
+    if [ -z "$value" ] && [ "$1" != "${1#battery-}" ]; then
+        value=$(minutes "${1#battery-}" '')
+    fi
+    echo "${value:-$2}"
+}
+if [ "$source" = battery ]; then
+    dim=$(minutes battery-dim 3) dark=$(minutes battery-dark 5) lock=$(minutes battery-lock 10)
+    sleep=$(minutes battery-sleep 20)
+else
+    dim=$(minutes dim 0) dark=$(minutes dark 0) lock=$(minutes lock 10) sleep=$(minutes sleep 0)
+fi
+
+# The screen always becomes darker a moment before something happens: whoever is there moves the pointer.
+first=0
+for time in "$dark" "$lock" "$sleep"; do
+    [ "$time" = 0 ] || { [ "$first" != 0 ] && [ "$first" -le "$time" ]; } || first=$time
+done
+warn=$((dim * 60))
+[ "$first" = 0 ] || { [ "$warn" != 0 ] && [ "$warn" -lt $((first * 60 - 15)) ]; } || warn=$((first * 60 - 15))
+
 set -- -w before-sleep plumora-lock lock plumora-lock
+[ "$warn" = 0 ] || set -- "$@" timeout "$warn" 'plumora idle dim' resume 'plumora idle back'
 [ "$lock" = 0 ] || set -- "$@" timeout $((lock * 60)) plumora-lock
 [ "$dark" = 0 ] || set -- "$@" timeout $((dark * 60)) "wlopm --off '*'" resume "wlopm --on '*'"
-[ "$sleep" = 0 ] || set -- "$@" timeout $((sleep * 60)) 'systemctl suspend'
-pkill -x -U "$(id -u)" swayidle
+# The desktop knows whether a program still works. Without a desktop nobody does.
+[ "$sleep" = 0 ] || set -- "$@" timeout $((sleep * 60)) 'plumora idle sleep || systemctl suspend' \
+    resume 'plumora idle back'
+
+# Only the last one stays, also when two start at once. It keeps its number when it becomes swayidle.
+own="${XDG_RUNTIME_DIR:-$HOME/.cache}/plumora-idle"
+exec 9>>"$own"
+flock 9
+read -r last < "$own"
+case $(cat "/proc/${last:-none}/comm" 2>/dev/null) in
+    swayidle | plumora-idle) kill "$last" ;;
+esac
+echo $$ > "$own"
+exec 9>&-
 exec swayidle "$@" >/dev/null 2>&1

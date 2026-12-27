@@ -1,13 +1,21 @@
-//! Shows for a moment how loud the sound or how bright the screen is, after a key for it.
+//! Shows for a moment how loud the sound or how bright the screen or the keys are, after a key for it.
 
 use super::*;
+use crate::power::{Step, step_light};
 use std::time::Instant;
 
 /// How long it stays after the last key.
 const TIME: Duration = Duration::from_millis(1600);
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum What {
+    Sound,
+    Light,
+    Keys,
+}
+
 pub struct Level {
-    light: bool,
+    what: What,
     value: f32,
     muted: bool,
     since: Instant,
@@ -25,6 +33,17 @@ pub fn change(words: &[String]) -> Option<Vec<String>> {
     const SINK: &str = "@DEFAULT_AUDIO_SINK@";
     let percent = |text: &str| text.parse::<u32>().ok().filter(|percent| *percent <= 100);
     let key = words.first()?.as_str();
+    let step = match key {
+        "keys-brighter" => Some(Step::More),
+        "keys-darker" => Some(Step::Less),
+        "keys-light" => Some(Step::Turn),
+        _ => None,
+    };
+    if let Some(step) = step.filter(|_| words.len() == 1) {
+        // Without such a light there is nothing to show.
+        let value = step_light(step).map_or(String::new(), |light| format!("{:.2}", light.part()));
+        return Some(["level", "keys", &value, "false"].map(str::to_string).to_vec());
+    }
     match (key, &words[1..]) {
         ("volume", [value]) => call(&["wpctl", "set-volume", SINK, &format!("{}%", percent(value)?)]),
         ("brightness", [value]) => {
@@ -49,13 +68,19 @@ pub fn change(words: &[String]) -> Option<Vec<String>> {
 impl Shell {
     pub fn show_level(&mut self, kind: &str, value: &str, muted: &str) {
         let Ok(value) = value.parse::<f32>() else { return };
-        let (light, value, muted) = (kind == "light", value.clamp(0.0, 1.0), muted == "true");
-        if light {
-            self.brightness = Some(value);
-        } else {
-            (self.volume, self.muted) = (value, muted);
+        let (value, muted) = (value.clamp(0.0, 1.0), muted == "true");
+        let what = match kind {
+            "light" => What::Light,
+            "keys" => What::Keys,
+            _ => What::Sound,
+        };
+        match what {
+            What::Light => self.brightness = Some(value),
+            // UPower tells it.
+            What::Keys => {}
+            What::Sound => (self.volume, self.muted) = (value, muted),
         }
-        self.level = Some(Level { light, value, muted, since: Instant::now() });
+        self.level = Some(Level { what, value, muted, since: Instant::now() });
     }
 
     pub fn forget_level(&mut self) {
@@ -67,7 +92,8 @@ impl Shell {
         let area = ui.area();
         let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
         let icon = match level {
-            Level { light: true, .. } => icons::SUN,
+            Level { what: What::Light, .. } => icons::SUN,
+            Level { what: What::Keys, .. } => icons::KEYBOARD,
             Level { muted, value, .. } if *muted || *value == 0.0 => icons::SPEAKER_MUTE,
             _ => icons::SPEAKER,
         };

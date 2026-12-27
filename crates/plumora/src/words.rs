@@ -354,6 +354,16 @@ pub enum Word {
     Copy,
     OnlyThen,
     OnlyNow,
+    StayAwake,
+    DimAfter,
+    WhenIdle,
+    OnCable,
+    OnBattery,
+    BatteryCritical,
+    WhenCritical,
+    Hibernate,
+    SleepThenHibernate,
+    KeyLight,
 }
 
 impl Word {
@@ -694,6 +704,16 @@ impl Word {
             Self::Copy => ["Copy", "คัดลอก", "نسخ", "Kopieren", "Copiar", "Copier", "Salin", "Copia", "コピー", "복사", "Copiar", "Копировать", "Sao chép", "复制"],
             Self::OnlyThen => ["Only in this version", "มีเฉพาะในรุ่นนี้", "في هذه النسخة فقط", "Nur in dieser Version", "Solo en esta versión", "Seulement dans cette version", "Hanya di versi ini", "Solo in questa versione", "この版だけ", "이 버전에만", "Só nesta versão", "Только в этой версии", "Chỉ có trong bản này", "仅此版本有"],
             Self::OnlyNow => ["Only in the file of today", "มีเฉพาะในไฟล์ตอนนี้", "في ملف اليوم فقط", "Nur in der heutigen Datei", "Solo en el archivo actual", "Seulement dans le fichier actuel", "Hanya di file sekarang", "Solo nel file di oggi", "今のファイルだけ", "지금 파일에만", "Só no arquivo atual", "Только в нынешнем файле", "Chỉ có trong tệp hiện tại", "仅当前文件有"],
+            Self::StayAwake => ["Stay awake", "ไม่ให้หลับ", "البقاء مستيقظًا", "Wach bleiben", "Mantener activo", "Rester éveillé", "Tetap terjaga", "Resta attivo", "スリープしない", "절전 안 함", "Manter ativo", "Не засыпать", "Luôn thức", "保持唤醒"],
+            Self::DimAfter => ["Dim the screen after", "หรี่จอเมื่อไม่ใช้นาน", "تعتيم الشاشة بعد", "Bildschirm dimmen nach", "Atenuar la pantalla tras", "Assombrir l’écran après", "Redupkan layar setelah", "Attenua lo schermo dopo", "画面を暗くするまで", "화면 어둡게 하기", "Escurecer a tela após", "Приглушить экран через", "Làm mờ màn hình sau", "屏幕变暗时间"],
+            Self::WhenIdle => ["When nobody is there", "เมื่อไม่มีคนใช้", "عند عدم الاستخدام", "Wenn niemand da ist", "Cuando no hay nadie", "En cas d’inactivité", "Saat tidak digunakan", "Quando non c’è nessuno", "使っていないとき", "사용하지 않을 때", "Quando ninguém usa", "Когда никого нет", "Khi không ai dùng", "无人使用时"],
+            Self::OnCable => ["Plugged in", "เสียบปลั๊ก", "موصول بالكهرباء", "Am Netz", "Enchufado", "Sur secteur", "Tersambung listrik", "Collegato", "電源接続時", "전원 연결 시", "Na tomada", "От сети", "Cắm điện", "接通电源"],
+            Self::OnBattery => ["On battery", "ใช้แบตเตอรี่", "على البطارية", "Im Akkubetrieb", "Con batería", "Sur batterie", "Dengan baterai", "A batteria", "バッテリー使用時", "배터리 사용 시", "Na bateria", "От батареи", "Dùng pin", "使用电池"],
+            Self::BatteryCritical => ["The battery is almost empty", "แบตเตอรี่ใกล้หมดแล้ว", "البطارية على وشك النفاد", "Der Akku ist fast leer", "La batería está casi agotada", "La batterie est presque vide", "Baterai hampir habis", "La batteria è quasi scarica", "バッテリーがほぼ空です", "배터리가 거의 없습니다", "A bateria está quase no fim", "Батарея почти разряжена", "Pin sắp cạn", "电池即将耗尽"],
+            Self::WhenCritical => ["When the battery is almost empty", "เมื่อแบตเตอรี่ใกล้หมด", "عندما توشك البطارية على النفاد", "Wenn der Akku fast leer ist", "Cuando la batería esté casi agotada", "Quand la batterie est presque vide", "Saat baterai hampir habis", "Quando la batteria è quasi scarica", "バッテリーがほぼ空のとき", "배터리가 거의 없을 때", "Quando a bateria estiver quase no fim", "Когда батарея почти разряжена", "Khi pin sắp cạn", "电池即将耗尽时"],
+            Self::Hibernate => ["Hibernate", "จำศีล", "إسبات", "Tiefschlaf", "Hibernar", "Veille prolongée", "Hibernasi", "Iberna", "休止状態", "최대 절전", "Hibernar", "Гибернация", "Ngủ đông", "休眠"],
+            Self::SleepThenHibernate => ["Sleep, then hibernate", "พักเครื่อง แล้วจำศีล", "سكون ثم إسبات", "Ruhezustand, dann Tiefschlaf", "Suspender y luego hibernar", "Veille, puis veille prolongée", "Tidur, lalu hibernasi", "Sospendi, poi iberna", "スリープ後に休止状態", "절전 후 최대 절전", "Suspender e depois hibernar", "Сон, затем гибернация", "Ngủ, rồi ngủ đông", "睡眠后休眠"],
+            Self::KeyLight => ["Keyboard light", "ไฟแป้นพิมพ์", "إضاءة لوحة المفاتيح", "Tastaturlicht", "Luz del teclado", "Éclairage du clavier", "Lampu papan ketik", "Luce della tastiera", "キーボードの明かり", "키보드 조명", "Luz do teclado", "Подсветка клавиатуры", "Đèn bàn phím", "键盘背光"],
         }
     }
 }

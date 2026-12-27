@@ -49,7 +49,25 @@ fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
     lanes.lock().unwrap_or_else(|error| error.into_inner())
 }
 
+/// For a service of ours in a thread of its own, which tells the shell what nobody has asked for.
+#[derive(Clone)]
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((String::new(), 0, Box::new(news)));
+        _ = self.button.as_deref().map(|mut button| button.write(&[1]));
+    }
+}
+
 impl Worker {
+    pub fn teller(&self) -> Teller {
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
+    }
+
     /// Does something in its lane, and then tells the shell. An answer that is older than the last
     /// question in the lane is not told.
     pub fn ask<T: Send + 'static>(
@@ -116,7 +134,9 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
+        // What comes from a teller has no lane, and is always new.
+        let is_new =
+            |lane: &str, turn: u64| lane.is_empty() || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
     }
 }
@@ -199,6 +219,17 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_service_is_heard_without_a_question() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        std::thread::spawn(move || teller.tell(|shell| shell.dark = true)).join().unwrap();
+        let mut bell = shell.worker.bell().unwrap().try_clone().unwrap();
+        assert!(bell.read(&mut [0; 1]).is_ok());
+        assert!(shell.hear() && shell.dark);
+        assert!(!shell.hear());
     }
 
     #[test]
