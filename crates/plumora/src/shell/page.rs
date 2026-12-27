@@ -1,16 +1,16 @@
 //! What another program shows or asks, in the look of the settings. See `undora_shared::page`.
 
 use super::*;
-use crate::page::{HERE, PAGE, is_there};
+use crate::page::{HERE, PAGE, is_there, tell};
 use alovira::input::Key;
 use compare::{Look, Side};
 use std::collections::VecDeque;
-use std::os::unix::net::UnixDatagram;
 use std::time::Instant;
-use undora_shared::page::{Answer, Field, Mark, Page, Row, Way};
+use undora_shared::page::{Answer, Field, Mark, Page, Row, Way, wipe};
 
 mod body;
 mod lines;
+mod strength;
 
 pub(super) const EDGE: f32 = 24.0;
 /// How often it is looked whether the program is still there that waits for the answer.
@@ -64,7 +64,7 @@ impl Asked {
             height: guess(&page),
             chosen: first,
             ticks: vec![true; page.rows.len()],
-            values: page.fields.iter().map(|field| field.value.clone()).collect(),
+            values: page.fields.iter().map(value_of).collect(),
             is_bare: vec![false; page.fields.len()],
             look: None,
             page,
@@ -96,6 +96,13 @@ impl Asked {
     fn has_files(&self) -> bool {
         self.page.rows.iter().any(|row| !row.file.is_empty())
     }
+}
+
+/// What stands in a field at first. A password has room from the start: a text that grows would leave copies.
+fn value_of(field: &Field) -> String {
+    let mut value = String::with_capacity(if field.secret { 512 } else { 0 });
+    value.push_str(&field.value);
+    value
 }
 
 /// How wide a page is. A question is as wide as a line that is easy to read.
@@ -152,13 +159,12 @@ impl Shell {
             if !is_ours(file, PAGE) {
                 return Err("this is no page".into());
             }
-            let page = std::fs::read_to_string(file)?;
+            let page = crate::page::read(file)?;
             // The program may be ended at any time, and then nobody else would take it away.
             _ = std::fs::remove_file(file);
             self.add_page(Page::from_text(&page), place.clone());
         }
-        UnixDatagram::unbound()?.send_to(HERE.as_bytes(), &place)?;
-        Ok(())
+        Ok(tell(&place, HERE)?)
     }
 
     /// A question comes before what is only being done.
@@ -241,16 +247,14 @@ impl Shell {
     fn end_page(&mut self, answer: Option<Answer>) {
         let Some(mut first) = self.pages.all.pop_front() else { return };
         // An empty one says that the page was closed.
-        let text = answer.map_or(String::new(), |answer| answer.to_text());
-        let sent = UnixDatagram::unbound().and_then(|socket| {
-            // The program can be slow, but the desktop never waits.
-            socket.set_nonblocking(true)?;
-            socket.send_to(text.as_bytes(), &first.place)
-        });
-        if let Err(error) = sent {
+        let mut text = answer.as_ref().map_or(String::new(), Answer::to_text);
+        if let Err(error) = tell(&first.place, &text) {
             eprintln!("{}: {error}", first.place.display());
         }
-        first.values.iter_mut().for_each(String::clear);
+        // One of them can be a password.
+        wipe(&mut text);
+        answer.into_iter().for_each(|mut answer| answer.wipe());
+        first.values.iter_mut().for_each(wipe);
         self.pages.gone = Some(first);
     }
 
@@ -301,6 +305,7 @@ impl Shell {
             top = self.show_title(ui, asked, top, &mut done);
             top = self.show_state(ui, asked, top);
         }
+        self.tell_page(ui, &asked.page);
         let mut wanted = top - area.min.y;
         let (fields, buttons) =
             (self.fields_height(asked), if has_buttons(&asked.page) { BUTTON } else { 0.0 });
@@ -321,6 +326,19 @@ impl Shell {
             self.page_moved = true;
         }
         done
+    }
+
+    pub(super) fn name_of_page(&self) -> String {
+        self.pages.all.front().map_or(String::new(), |asked| asked.page.title.clone())
+    }
+
+    /// A page comes by itself, so what it says is read out.
+    fn tell_page(&self, ui: &mut Ui, page: &Page) {
+        if ui.ctx.accessibility() {
+            let texts = [&page.title, &page.head, &page.text].map(|text| text.trim().replace('\n', ". "));
+            let texts: Vec<String> = texts.into_iter().filter(|text| !text.is_empty()).collect();
+            announce(ui, &texts.join(". "));
+        }
     }
 
     /// The keys that do not belong to a field or a button.
@@ -359,6 +377,7 @@ impl Shell {
         let area = ui.area();
         let place = self.turn(area, rect(area.max.x - 32.0, area.min.y + 3.0, 32.0, 32.0));
         let (r, color) = (spot(ui, "close", place, false), ui.surface.secondary());
+        named(ui, &r, self.say(Word::Close));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if r.clicked {
             *done = Some(Done::Close);
@@ -411,6 +430,7 @@ impl Shell {
         if let Some(icon) = corner.or(page.no.is_empty().then_some(icons::CLOSE)) {
             let place = self.turn(area, rect(area.max.x - 32.0, area.min.y, 32.0, 32.0));
             let r = spot(ui, "close", place, false);
+            named(ui, &r, self.say(if page.busy { Word::PutAside } else { Word::Close }));
             ui.painter().icon(place.center(), 18.0, icon, quiet);
             if r.clicked {
                 *done = Some(Done::Close);
@@ -495,7 +515,7 @@ impl Shell {
     fn show_fields(&self, ui: &mut Ui, asked: &mut Asked, room: Rect, done: &mut Option<Done>) {
         let quiet = ui.surface.secondary();
         let count = asked.page.fields.len();
-        let mut ids = Vec::new();
+        let (mut ids, mut eyes) = (Vec::new(), Vec::new());
         let mut entered = None;
         let mut top = room.min.y;
         for (index, field) in asked.page.fields.iter().enumerate() {
@@ -503,8 +523,14 @@ impl Shell {
             let label = rect(room.min.x + 2.0, top, room.width() - 4.0, 20.0);
             self.write(ui, label, &field.name, TextStyle::new(12.5).max_lines(1), quiet);
             top += field_height(field);
+            if asked.is_new_password(index) {
+                // The name of the field needs the start of the line.
+                let end = rect(label.min.x + label.width() * 0.4, label.min.y, label.width() * 0.6, 20.0);
+                self.show_strength(ui, self.turn(label, end), &asked.values[index]);
+            }
             let value = &mut asked.values[index];
             if !field.choices.is_empty() {
+                group(ui, Rect::from_min_max(label.min, row.max), &field.name);
                 let choices: Vec<(String, bool)> =
                     field.choices.iter().map(|choice| (choice.clone(), choice == value)).collect();
                 if let Some(chosen) = self.one_of(ui, row, ("choices", index), &choices) {
@@ -526,9 +552,13 @@ impl Shell {
             });
             if field.secret {
                 let eye = self.turn(row, rect(row.max.x - 38.0, row.min.y + 4.0, 32.0, 30.0));
-                // The Tab key goes to the next field and not to this.
+                // The Tab key goes to the next field first, and to this after all of them.
                 let id = ui.name(("eye", index));
                 let r = ui.interact(id, eye, Sense::Click);
+                eyes.push(r);
+                told::tell(ui, (id, eye), Role::Switch, self.say(Word::ShowPassword), |node| {
+                    node.toggled(asked.is_bare[index])
+                });
                 if r.hovered {
                     ui.ctx.set_cursor(Cursor::Hand);
                 }
@@ -538,6 +568,10 @@ impl Shell {
                     asked.is_bare[index] = !asked.is_bare[index];
                 }
             }
+        }
+        for eye in &eyes {
+            ui.focusable(eye);
+            ui.focus_ring(eye.id, eye.rect, 8.0);
         }
         // Somebody can type at once.
         let first = !ui.ctx.get::<bool>(Id::new(("typed", asked.number)));
@@ -654,6 +688,7 @@ mod tests {
     use super::body::LABEL;
     use super::*;
     use alovira::input::Event;
+    use std::os::unix::net::UnixDatagram;
 
     /// A program that waits for the answer.
     struct Program {
@@ -1037,6 +1072,33 @@ mod tests {
                     assert!(wide <= screen.0 && high <= screen.1, "{wide} {high}");
                 }
             }
+        }
+    }
+
+    #[test]
+    fn every_question_can_be_heard() {
+        let program = Program::new("heard");
+        let field = |name: &str, secret: bool, choices: &[&str]| Field {
+            name: name.to_string(),
+            secret,
+            choices: choices.iter().map(|choice| choice.to_string()).collect(),
+            ..Field::default()
+        };
+        let mut all = vec![table(3)];
+        for way in [Way::Facts, Way::Doors, Way::One, Way::Several] {
+            all.push(question(way, rows(4)));
+        }
+        all[1].rows[1].action = "Repair".to_string();
+        let fields =
+            vec![field("Name", false, &[]), field("Password", true, &[]), field("Kind", false, &["A", "B"])];
+        all.push(Page { fields, ..question(Way::Facts, Vec::new()) });
+        for page in all {
+            let way = page.way;
+            let (mut shell, _) = open(page, &program);
+            shell.language = Language::new(0);
+            let parts = told::tests::go_through(&mut shell, View::Page);
+            let news = parts.iter().find(|part| part.is_news).unwrap();
+            assert_eq!(news.node.name, "Title. Shall it be done?", "{way:?}");
         }
     }
 }

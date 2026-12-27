@@ -141,14 +141,11 @@ impl Shell {
     }
 
     pub(super) fn write_startup(&mut self, index: usize) {
-        let Some(entry) = self.settings.startup.get_mut(index) else { return };
-        if let Err(error) = entry.change(entry.is_on, entry.delay) {
-            eprintln!("autostart: {error}");
-            self.read_startup();
-        }
+        let Some(mut entry) = self.settings.startup.get(index).cloned() else { return };
+        self.after_startup(move || entry.change(entry.is_on, entry.delay));
     }
 
-    pub(super) fn show_thing(&mut self, ui: &mut Ui, row: Rect, number: (usize, usize), thing: &Thing) {
+    pub(super) fn show_starter(&mut self, ui: &mut Ui, row: Rect, number: (usize, usize), thing: &Thing) {
         let wide = if thing.turn.is_some() { 72.0 } else { 0.0 };
         let rest = self.turn(row, rect(row.min.x, row.min.y, row.width() - wide, row.height()));
         let r = spot(ui, ("thing", number), rest, false);
@@ -179,6 +176,7 @@ impl Shell {
         let Some(turn) = thing.turn else { return };
         let switch = self.turn(row, rect(row.max.x - 70.0, row.min.y, 70.0, row.height()));
         let turned = spot(ui, ("turn thing", number), switch, false);
+        told::tell(ui, (turned.id, switch), Role::Switch, &thing.name, |node| node.toggled(thing.is_on));
         let place = self.turn(switch, rect(switch.max.x - 58.0, row.center().y - 12.0, 44.0, 24.0));
         self.show_switch(ui, turned.id, place, thing.is_on);
         if turned.clicked {
@@ -198,6 +196,21 @@ mod tests {
         let mut shell = Shell::default();
         shell.start_later(3, 0.5);
         assert!(shell.settings.startup.is_empty());
+    }
+
+    #[test]
+    fn what_is_typed_first_is_searched() {
+        let mut shell = Shell { open: Some(View::Settings), screen: (1366, 768), ..Default::default() };
+        let mut ctx = Context::default();
+        frame(&mut shell, &mut ctx, View::Settings, Vec::new());
+        frame(&mut shell, &mut ctx, View::Settings, vec![alovira::input::Event::Text("clock".to_string())]);
+        assert_eq!(shell.settings.search, "clock");
+        // And so it is when the window opens again.
+        shell.end_settings();
+        ctx.set_focus(None);
+        frame(&mut shell, &mut ctx, View::Settings, Vec::new());
+        frame(&mut shell, &mut ctx, View::Settings, vec![alovira::input::Event::Text("a".to_string())]);
+        assert_eq!(shell.settings.search, "a");
     }
 
     #[test]

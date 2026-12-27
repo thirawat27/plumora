@@ -188,10 +188,11 @@ impl Store {
         said
     }
 
-    /// The next message for which somebody has to look for a picture.
-    pub fn undressed(&self) -> Option<Arc<Message>> {
+    /// The next message for which somebody has to look for a picture, and that does not wait for one.
+    pub fn undressed_but(&self, waits: impl Fn(&Message) -> bool) -> Option<Arc<Message>> {
+        let all = self.list.iter().filter(|message| message.is_undressed && !waits(message));
         // One that changes again and again does not keep the others waiting.
-        self.list.iter().filter(|message| message.is_undressed).min_by_key(|message| message.turn).cloned()
+        all.min_by_key(|message| message.turn).cloned()
     }
 
     /// Its picture is there, and it can be seen. Not if the program has changed it meanwhile.
@@ -368,6 +369,11 @@ impl Message {
         }
     }
 
+    /// Whether the desktop itself wants an answer, such as whether a device may come in.
+    pub fn is_question(&self) -> bool {
+        self.sender.key == super::dress::OUR_KEY && !self.actions.is_empty()
+    }
+
     /// Whether there is anything that its program wants to hear.
     pub fn can_answer(&self) -> bool {
         self.has_default || !self.actions.is_empty() || self.reply.is_some()
@@ -438,6 +444,10 @@ mod tests {
     }
 
     impl Store {
+        fn undressed(&self) -> Option<Arc<Message>> {
+            self.undressed_but(|_| false)
+        }
+
         /// Takes a message and makes it pop up, as the thread for the pictures does.
         fn show(&mut self, note: &Note) -> u32 {
             let (id, _) = self.take(note, None, ":1.5", 100);

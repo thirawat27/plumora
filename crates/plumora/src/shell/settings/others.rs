@@ -1,5 +1,6 @@
 //! The settings that are not in the files `style` and `hands`, and what the pages take from all tables.
 
+use super::sounds::{OF_EVENTS, event_of, set_event};
 use super::*;
 use crate::setting::Place::{First, More};
 use crate::setting::{About, Kind, Label, Limits, Place, Setting, Then, find};
@@ -65,6 +66,18 @@ fn yes(on: bool) -> String {
     if on { "yes" } else { "no" }.to_string()
 }
 
+/// The sound for one of `EVENTS`. It has a list, and for programs it is `usual`, `none` or a file.
+const fn event<const EVENT: usize>(name: &'static str) -> Other {
+    let act = Act::Event(EVENT as u8);
+    Other {
+        setting: Setting {
+            about: about(name, OF_EVENTS[EVENT].0, act, &[More(Page::Sound)]),
+            kind: Kind::Own(set_event::<EVENT>, event_of::<EVENT>),
+        },
+        now: Some(sounds::event::<EVENT>),
+    }
+}
+
 pub(in crate::shell) static OTHERS: &[Other] = &[
     Other {
         setting: Setting {
@@ -104,6 +117,18 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
             ),
         },
         now: Some(|| yes(has_sounds())),
+    },
+    Other {
+        setting: Setting {
+            about: about(
+                "screen-reader",
+                Word::ScreenReader,
+                Act::ScreenReader,
+                &[First(Page::Accessibility)],
+            ),
+            kind: Kind::Switch(|shell| shell.reader.is_wanted, Shell::set_reader),
+        },
+        now: Some(|| yes(crate::reader::is_wanted())),
     },
     Other {
         setting: Setting {
@@ -234,6 +259,15 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
         },
         now: Some(|| minutes_of(1)),
     },
+    event::<0>("sound-message"),
+    event::<1>("sound-login"),
+    event::<2>("sound-logout"),
+    event::<3>("sound-plugged"),
+    event::<4>("sound-unplugged"),
+    event::<5>("sound-battery"),
+    event::<6>("sound-picture"),
+    event::<7>("sound-volume"),
+    event::<8>("sound-timer"),
 ];
 
 /// What there is to know about every setting of the three tables.
@@ -402,6 +436,7 @@ impl Shell {
             Then::Icons => self.tell_old_icons(),
             Then::Letters => letters::tell(&self.style),
             Then::Themes => self.tell_themes(),
+            Then::Devices => self.follow_senses(),
             _ => {}
         }
     }

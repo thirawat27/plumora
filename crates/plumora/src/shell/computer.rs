@@ -27,17 +27,11 @@ const EMPTY: u32 = 10;
 pub(super) const DARKEST: f32 = 0.05;
 
 impl Shell {
-    /// Asks the sound system, which is not ready yet when the desktop starts, and what else
-    /// other programs may have changed.
+    /// Asks what other programs may have changed. The sound tells that by itself.
     pub fn listen(&mut self) {
         // What the person is changing now is known here first.
-        if !self.worker.is_busy("sound") {
-            self.worker.ask("sound", sound, |shell, sound| {
-                (shell.volume, shell.muted) = sound.unwrap_or((shell.volume, shell.muted));
-            });
-        }
         if !self.worker.is_busy("brightness") {
-            self.brightness = brightness();
+            self.see_light(brightness());
         }
         if !self.worker.is_busy("power") {
             self.worker.ask("power", power, |shell, power| shell.power = power);
@@ -68,6 +62,7 @@ impl Shell {
                 self.set_picture(&next.to_string_lossy());
             }
         }
+        self.follow_plans();
         let evening = is_evening(minutes);
         if self.evening.replace(evening) != Some(evening) {
             crate::system::delete_old_trash();
@@ -124,18 +119,10 @@ impl Shell {
         );
     }
 
-    pub(super) fn set_volume(&mut self, level: f32) {
-        self.volume = level;
-        self.worker.tell("sound", move || {
-            apps::call(&["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", &format!("{level:.2}")]);
-        });
-    }
-
     pub(super) fn set_brightness(&mut self, level: f32) {
         self.brightness = Some(level);
-        self.worker.tell("brightness", move || {
-            apps::call(&["brightnessctl", "--quiet", "set", &format!("{:.0}%", level * 100.0)]);
-        });
+        let level = self.light_for(level);
+        self.worker.tell("brightness", move || devices::give_light(level));
     }
 }
 
@@ -284,17 +271,6 @@ fn is_recording() -> bool {
         .is_some_and(|folder| Path::new(&folder).join("undora-recording").exists())
 }
 
-/// How loud it is, and whether it is silent.
-pub(super) fn sound() -> Option<(f32, bool)> {
-    let output = std::process::Command::new("wpctl").args(["get-volume", "@DEFAULT_AUDIO_SINK@"]).output();
-    read_sound(&String::from_utf8_lossy(&output.ok()?.stdout))
-}
-
-/// From `Volume: 0.40 [MUTED]`.
-fn read_sound(text: &str) -> Option<(f32, bool)> {
-    Some((text.split_whitespace().nth(1)?.parse().ok()?, text.contains("[MUTED]")))
-}
-
 /// Whether a picture has been there for so many minutes. Nobody knows that of one from the future: the
 /// clock was wrong when it came.
 fn is_picture_due(since: SystemTime, now: SystemTime, minutes: u32) -> bool {
@@ -415,12 +391,5 @@ mod tests {
         add("BAT1", &[("type", "Battery"), ("capacity", "50"), ("status", "Charging")]);
         assert_eq!(battery_in(&folder), Some((75, true)));
         std::fs::remove_dir_all(&folder).unwrap();
-    }
-
-    #[test]
-    fn silence_is_seen() {
-        assert_eq!(read_sound("Volume: 0.40 [MUTED]\n"), Some((0.4, true)));
-        assert_eq!(read_sound("Volume: 1.00\n"), Some((1.0, false)));
-        assert_eq!(read_sound(""), None);
     }
 }

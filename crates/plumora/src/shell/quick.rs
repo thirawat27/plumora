@@ -23,9 +23,32 @@ impl Shell {
         self.tiles(ui, area);
         self.buttons(ui, area, area.min.y + 122.0);
         let top = self.sliders(ui, area, area.min.y + 258.0) + 36.0;
+        self.show_who_watches(ui, area, top);
+        let top = top + self.height_of_watchers();
         self.follow_media(ui);
-        self.show_media(ui, area, top);
-        let top = top + self.media_height() + 12.0;
+        // On a very low screen the card gives way to those who watch. The keys still work.
+        let height = self.media_height();
+        let height = if top + height > area.max.y { 0.0 } else { height };
+        if height > 0.0 {
+            self.show_media(ui, area, top, true);
+        }
+        let top = top + height;
+        let height = self.prints_height();
+        let height = if top + height > area.max.y { 0.0 } else { height };
+        if height > 0.0 {
+            self.show_prints(ui, area, top);
+        }
+        let top = top + height;
+        let height = self.extra_tiles_height();
+        let height = if top + height > area.max.y { 0.0 } else { height };
+        if height > 0.0 {
+            self.extra_tiles(ui, area, top);
+        }
+        let top = top + height + 12.0;
+        // Less than a title and a message has no room.
+        if area.max.y - top < 100.0 {
+            return;
+        }
         let line = ui.surface.separator();
         ui.painter().line(vec2(area.min.x, top), vec2(area.max.x, top), 1.0, line);
         let rest = Rect::from_min_max(vec2(area.min.x, top + 10.0), area.max);
@@ -73,6 +96,10 @@ impl Shell {
             let corner = area.min + vec2((width + 8.0) * (index % 2) as f32, 60.0 * (index / 2) as f32);
             let place = self.turn(area, rect(corner.x, corner.y, width, 52.0));
             let (r, color) = tile(ui, ("tile", index), place, on);
+            // The others lead to a program, or go from one way to the next.
+            if index == 3 {
+                told::tell(ui, (r.id, r.rect), Role::Switch, self.say(name), |node| node.toggled(on));
+            }
             let sign = self.turn(place, rect(place.min.x + 12.0, place.min.y, 18.0, 52.0));
             match icon {
                 Some(icon) => ui.painter().icon(sign.center(), 18.0, icon, color),
@@ -110,6 +137,9 @@ impl Shell {
             let corner = vec2((width + 8.0) * (index % 3) as f32, 66.0 * (index / 3) as f32);
             let place = self.turn(area, rect(area.min.x + corner.x, top + corner.y, width, 58.0));
             let (r, color) = tile(ui, ("button", index), place, on);
+            if matches!(button, Button::Dark | Button::Night | Button::Airplane) {
+                is_a(ui, &r, Role::Switch, |node| node.toggled(on));
+            }
             ui.painter().icon(vec2(place.center().x, place.min.y + 20.0), 19.0, icon, color);
             let text = rect(place.min.x + 4.0, place.min.y + 34.0, width - 8.0, 18.0);
             label(ui, text, self.say(name), TextStyle::new(12.0).max_lines(1), color, 0.5);
@@ -124,19 +154,35 @@ impl Shell {
         let color = ui.surface.text();
         let sign = self.turn(area, rect(area.min.x, top, 36.0, 36.0));
         let r = spot(ui, "sound", sign, false);
+        told::tell(ui, (r.id, r.rect), Role::Switch, self.say(Word::Mute), |node| node.toggled(self.muted));
         ui.painter().icon(sign.center(), 19.0, self.volume_icon(), color);
         if r.clicked {
-            self.open = None;
-            run(&["pavucontrol"]);
+            self.mute_way(false);
         }
-        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0, 32.0));
+        // A computer that can be turned has the lock for that at the end of the last slider.
+        let beside = if self.devices.is_turning() && self.can_turn() { 44.0 } else { 0.0 };
+        let less = if self.brightness.is_none() { beside } else { 0.0 };
+        let end = self.turn(area, rect(area.max.x - 32.0 - less, top + 2.0, 32.0, 32.0));
+        let r = spot(ui, "more sound", end, false);
+        named(ui, &r, self.say(Word::Mixer));
+        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        ui.painter().icon(end.center(), 16.0, way, color);
+        if r.clicked {
+            self.show_settings(settings::Page::Sound);
+        }
+        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 80.0 - less, 32.0));
         self.slide_volume(ui, place);
         if self.brightness.is_some() {
             top += 44.0;
             let sign = self.turn(area, rect(area.min.x, top, 36.0, 36.0));
             ui.painter().icon(sign.center(), 19.0, icons::SUN, color);
-            let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0, 32.0));
+            let place =
+                self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0 - beside, 32.0));
             self.slide_brightness(ui, place);
+        }
+        if beside > 0.0 {
+            let place = self.turn(area, rect(area.max.x - 36.0, top, 36.0, 36.0));
+            self.show_turning(ui, place);
         }
         top
     }
@@ -154,9 +200,8 @@ impl Shell {
     }
 
     fn slide_volume(&mut self, ui: &mut Ui, place: Rect) {
-        let (mut level, label) = (self.volume, self.say(Word::Volume));
-        ui.at(Id::new("slider"), place, |ui| ui.add(Slider::new(label, &mut level, 0.0..=1.0)));
-        if level != self.volume {
+        let what = (self.say(Word::Volume), self.volume);
+        if let Some(level) = self.slide_sound(ui, place, "slider", what) {
             self.set_volume(level);
         }
     }

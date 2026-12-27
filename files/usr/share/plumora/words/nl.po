@@ -10,12 +10,6 @@ msgstr "Op een rij"
 msgid "One at a time"
 msgstr "Eén tegelijk"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Hoek van het scherm opent alle vensters"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Beweeg de aanwijzer naar de hoek linksboven."
-
 msgid "Faster pictures in games"
 msgstr "Sneller beeld in games"
 
@@ -526,9 +520,6 @@ msgstr "Gekleurd kader"
 msgid "Number of workspaces"
 msgstr "Aantal werkbladen"
 
-msgid "Swipe with three fingers"
-msgstr "Vegen met drie vingers"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T wijzigt dit. Super+pijltoetsen verplaatsen een geschikt venster, Super+F laat het zweven."
 
@@ -991,6 +982,1413 @@ msgstr "Alleen in deze versie"
 msgid "Only in the file of today"
 msgstr "Alleen in het huidige bestand"
 
+msgid "Font of titles"
+msgstr "Lettertype van titels"
+
+msgid "Font of documents"
+msgstr "Lettertype van documenten"
+
+msgid "Font of code and the terminal"
+msgstr "Lettertype van code en terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Een geopende terminal houdt zijn lettertype tot je een nieuwe opent."
+
+msgid "As in the interface"
+msgstr "Zoals in de interface"
+
+msgid "Smooth letters"
+msgstr "Letters gladmaken"
+
+msgid "In gray"
+msgstr "In grijs"
+
+msgid "In color"
+msgstr "In kleur"
+
+msgid "Fit letters to the pixels"
+msgstr "Letters op de pixels uitlijnen"
+
+msgid "Slightly"
+msgstr "Licht"
+
+msgid "Fully"
+msgstr "Volledig"
+
+msgid "Order of the colors in a pixel"
+msgstr "Volgorde van de kleuren in een pixel"
+
+msgid "Kind of movement"
+msgstr "Soort beweging"
+
+msgid "Calm"
+msgstr "Rustig"
+
+msgid "Usual"
+msgstr "Gewoon"
+
+msgid "Lively"
+msgstr "Levendig"
+
+msgid "Speed of movement"
+msgstr "Snelheid van beweging"
+
+msgid "Icons"
+msgstr "Pictogrammen"
+
+msgid "Shape of the pointer"
+msgstr "Vorm van de aanwijzer"
+
+msgid "Look of programs"
+msgstr "Uiterlijk van programma’s"
+
+msgid "Add from a file"
+msgstr "Toevoegen uit een bestand"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Pictogrammen, aanwijzers en uiterlijk voor programma’s, ingepakt als tar of zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Niets in dit bestand kan worden toegevoegd"
+
+msgid "Stretched"
+msgstr "Uitgerekt"
+
+msgid "Side by side"
+msgstr "Naast elkaar"
+
+msgid "Across all screens"
+msgstr "Over alle schermen"
+
+msgid "Into a second color"
+msgstr "Verloop naar een tweede kleur"
+
+msgid "Second color"
+msgstr "Tweede kleur"
+
+msgid "In random order"
+msgstr "In willekeurige volgorde"
+
+msgid "Another picture in the evening"
+msgstr "Andere afbeelding in de avond"
+
+msgid "On this screen"
+msgstr "Op dit scherm"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "As on all"
+msgstr "Zoals overal"
+
+msgid "Save this look as a file"
+msgstr "Dit uiterlijk als bestand opslaan"
+
+msgid "Take a look from a file"
+msgstr "Uiterlijk uit een bestand overnemen"
+
+msgid "Stay awake"
+msgstr "Wakker blijven"
+
+msgid "Dim the screen after"
+msgstr "Scherm dimmen na"
+
+msgid "When nobody is there"
+msgstr "Als er niemand is"
+
+msgid "Plugged in"
+msgstr "Met netstroom"
+
+msgid "On battery"
+msgstr "Op de accu"
+
+msgid "When the battery is almost empty"
+msgstr "Als de accu bijna leeg is"
+
+msgid "Hibernate"
+msgstr "Sluimerstand"
+
+msgid "Sleep, then hibernate"
+msgstr "Slaapstand, daarna sluimerstand"
+
+msgid "Keyboard light"
+msgstr "Toetsenbordverlichting"
+
+msgid "Programs in the background"
+msgstr "Programma’s op de achtergrond"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programma’s zoals chats tonen hier dat ze actief zijn. Wat niet past, staat achter de pijl."
+
+msgid "Where each sign stands"
+msgstr "Plek van elk pictogram"
+
+msgid "On the bar"
+msgstr "Op de taakbalk"
+
+msgid "Behind the arrow"
+msgstr "Achter de pijl"
+
+msgid "No program shows a sign now"
+msgstr "Geen programma toont nu een pictogram"
+
+msgid "This program does not answer"
+msgstr "Dit programma reageert niet"
+
+msgid "There is nothing in this menu"
+msgstr "Dit menu is leeg"
+
+msgid "Places"
+msgstr "Locaties"
+
+msgid "Recent files"
+msgstr "Recente bestanden"
+
+msgid "Clear this list"
+msgstr "Deze lijst wissen"
+
+msgid "Nothing here yet"
+msgstr "Hier is nog niets"
+
+msgid "New"
+msgstr "Nieuw"
+
+msgid "Add to favorites"
+msgstr "Aan favorieten toevoegen"
+
+msgid "Remove from favorites"
+msgstr "Uit favorieten verwijderen"
+
+msgid "Put on the desktop"
+msgstr "Op het bureaublad zetten"
+
+msgid "No longer open at login"
+msgstr "Niet meer openen bij aanmelden"
+
+msgid "Hide from the menu"
+msgstr "Uit het menu verbergen"
+
+msgid "Show in the menu"
+msgstr "In het menu tonen"
+
+msgid "Hidden apps"
+msgstr "Verborgen apps"
+
+msgid "Remove this app"
+msgstr "Deze app verwijderen"
+
+msgid "Open with the other graphics card"
+msgstr "Openen met de andere grafische kaart"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Icon"
+msgstr "Pictogram"
+
+msgid "Command"
+msgstr "Opdracht"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Undo all changes"
+msgstr "Alle wijzigingen ongedaan maken"
+
+msgid "Run a command"
+msgstr "Opdracht uitvoeren"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab vult aan, Ctrl+Enter voert uit in een terminal."
+
+msgid "There is no program “{}”."
+msgstr "Er is geen programma ‘{}’."
+
+msgid "Show in its folder"
+msgstr "In de map tonen"
+
+msgid "Open with {}"
+msgstr "Openen met {}"
+
+msgid "Remove from this list"
+msgstr "Uit deze lijst verwijderen"
+
+msgid "Width of the start menu"
+msgstr "Breedte van het startmenu"
+
+msgid "Height of the start menu"
+msgstr "Hoogte van het startmenu"
+
+msgid "Columns in the start menu"
+msgstr "Kolommen in het startmenu"
+
+msgid "Icons in the start menu"
+msgstr "Pictogrammen in het startmenu"
+
+msgid "Most used apps first"
+msgstr "Meest gebruikte apps eerst"
+
+msgid "Favorites in the start menu"
+msgstr "Favorieten in het startmenu"
+
+msgid "Categories in the start menu"
+msgstr "Categorieën in het startmenu"
+
+msgid "Places in the start menu"
+msgstr "Locaties in het startmenu"
+
+msgid "Recent files in the start menu"
+msgstr "Recente bestanden in het startmenu"
+
+msgid "Title bars"
+msgstr "Titelbalken"
+
+msgid "Workspaces"
+msgstr "Werkbladen"
+
+msgid "Corners and gestures"
+msgstr "Hoeken en gebaren"
+
+msgid "Order of the buttons"
+msgstr "Volgorde van de knoppen"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Kies een knop en verplaats hem met de pijlen of haal hem weg."
+
+msgid "Double click on the title"
+msgstr "Dubbelklik op de titel"
+
+msgid "Middle click on the title"
+msgstr "Middelklik op de titel"
+
+msgid "Right click on the title"
+msgstr "Rechtsklik op de titel"
+
+msgid "Wheel on the title"
+msgstr "Wiel op de titel"
+
+msgid "Fill the screen"
+msgstr "Scherm vullen"
+
+msgid "Roll up"
+msgstr "Oprollen"
+
+msgid "Put away"
+msgstr "Minimaliseren"
+
+msgid "Behind the others"
+msgstr "Achter de andere"
+
+msgid "Always on top"
+msgstr "Altijd bovenop"
+
+msgid "On all workspaces"
+msgstr "Op alle werkbladen"
+
+msgid "Menu of the window"
+msgstr "Menu van het venster"
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Change the size"
+msgstr "Grootte wijzigen"
+
+msgid "To another workspace"
+msgstr "Naar een ander werkblad"
+
+msgid "To the next screen"
+msgstr "Naar het volgende scherm"
+
+msgid "Icon of the program"
+msgstr "Pictogram van het programma"
+
+msgid "Key for moving a window anywhere"
+msgstr "Toets om een venster overal te verplaatsen"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Houd ingedrukt en sleep: de linkerknop verplaatst het venster, de rechter wijzigt de grootte."
+
+msgid "Width of the edge for resizing"
+msgstr "Breedte van de rand voor grootte wijzigen"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programma’s kunnen niet vanzelf naar voren komen"
+
+msgid "The bar shows which window wants you instead."
+msgstr "De taakbalk laat in plaats daarvan zien welk venster aandacht vraagt."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab toont"
+
+msgid "List"
+msgstr "Lijst"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab gaat langs alle werkbladen"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab blijft op dit scherm"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab verschijnt na"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Alleen vensters van dit werkblad op de taakbalk"
+
+msgid "Names of the workspaces"
+msgstr "Namen van de werkbladen"
+
+msgid "The first one comes after the last"
+msgstr "Na het laatste komt het eerste"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Venster naar de zijkant slepen om van werkblad te wisselen"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Houd het venster even aan de linker- of rechterrand van het scherm."
+
+msgid "The corners of the screen do something"
+msgstr "De hoeken van het scherm doen iets"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Beweeg de aanwijzer naar een hoek. Er gebeurt niets zolang een programma het scherm vult."
+
+msgid "Corner"
+msgstr "Hoek"
+
+msgid "The pointer waits in the corner for"
+msgstr "De aanwijzer wacht in de hoek"
+
+msgid "Gestures on the touchpad"
+msgstr "Gebaren op het touchpad"
+
+msgid "Fingers"
+msgstr "Vingers"
+
+msgid "Swipe left"
+msgstr "Naar links vegen"
+
+msgid "Swipe right"
+msgstr "Naar rechts vegen"
+
+msgid "Swipe up"
+msgstr "Omhoog vegen"
+
+msgid "Swipe down"
+msgstr "Omlaag vegen"
+
+msgid "Pinch together"
+msgstr "Samenknijpen"
+
+msgid "Spread apart"
+msgstr "Spreiden"
+
+msgid "Rest and hold"
+msgstr "Laten rusten en vasthouden"
+
+msgid "Edge of the touchscreen"
+msgstr "Rand van het aanraakscherm"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Veeg met één vinger vanaf de rand het scherm in."
+
+msgid "Show the desktop"
+msgstr "Bureaublad tonen"
+
+msgid "Next workspace"
+msgstr "Volgend werkblad"
+
+msgid "Previous workspace"
+msgstr "Vorig werkblad"
+
+msgid "Add a workspace"
+msgstr "Werkblad toevoegen"
+
+msgid "Remove this workspace"
+msgstr "Dit werkblad verwijderen"
+
+msgid "Sticky keys"
+msgstr "Plaktoetsen"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt en de Windows-toets gelden na één keer drukken voor de volgende toets. Twee keer zet ze vast, een derde keer laat ze los."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Vragen na vijf keer Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Plaktoetsen inschakelen?"
+
+msgid "Turn on"
+msgstr "Inschakelen"
+
+msgid "Not now"
+msgstr "Niet nu"
+
+msgid "Do not ask again"
+msgstr "Niet meer vragen"
+
+msgid "Slow keys"
+msgstr "Trage toetsen"
+
+msgid "Hold each key for"
+msgstr "Elke toets ingedrukt houden gedurende"
+
+msgid "Ignore repeated presses"
+msgstr "Herhaald indrukken negeren"
+
+msgid "Ignore the same key for"
+msgstr "Dezelfde toets negeren gedurende"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Melden als Caps Lock of Num Lock verandert"
+
+msgid "Sounds for these keys"
+msgstr "Geluiden voor deze toetsen"
+
+msgid "Move the pointer with the number pad"
+msgstr "Aanwijzer bewegen met het numerieke toetsenblok"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Als Num Lock uit is: 5 klikt, + klikt twee keer, 0 houdt vast en , laat los. / * - kiezen de linker-, middelste of rechterknop."
+
+msgid "Speed with the number pad"
+msgstr "Snelheid met het toetsenblok"
+
+msgid "Time until full speed"
+msgstr "Tijd tot volle snelheid"
+
+msgid "Click by resting the pointer"
+msgstr "Klikken door de aanwijzer stil te houden"
+
+msgid "Rest before the click"
+msgstr "Rust vóór de klik"
+
+msgid "Right click by holding the left button"
+msgstr "Rechtsklik door de linkerknop ingedrukt te houden"
+
+msgid "Hold the button for"
+msgstr "Knop ingedrukt houden gedurende"
+
+msgid "Flash instead of a sound"
+msgstr "Flits in plaats van geluid"
+
+msgid "Window title"
+msgstr "Venstertitel"
+
+msgid "Whole screen"
+msgstr "Hele scherm"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl toont waar de aanwijzer is"
+
+msgid "Stronger and weaker"
+msgstr "Sterker en zwakker"
+
+msgid "Magnification"
+msgstr "Vergroting"
+
+msgid "It magnifies"
+msgstr "Wat wordt vergroot"
+
+msgid "Around the pointer"
+msgstr "Rond de aanwijzer"
+
+msgid "Follow what is typed"
+msgstr "Meebewegen met wat wordt getypt"
+
+msgid "Click"
+msgstr "Klik"
+
+msgid "Double click"
+msgstr "Dubbelklik"
+
+msgid "Right click"
+msgstr "Rechtsklik"
+
+msgid "Drag"
+msgstr "Slepen"
+
+msgid "Move away"
+msgstr "Wegbewegen"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Bekabeld netwerk"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobiele data"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Andere apparaten gaan online via deze computer. Intussen verlaat hij zijn eigen Wi-Fi-netwerk."
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Disconnect"
+msgstr "Verbreken"
+
+msgid "Forget"
+msgstr "Vergeten"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "Almost there…"
+msgstr "Bijna klaar…"
+
+msgid "Hidden network"
+msgstr "Verborgen netwerk"
+
+msgid "Name of the network"
+msgstr "Naam van het netwerk"
+
+msgid "Search again"
+msgstr "Opnieuw zoeken"
+
+msgid "Searching…"
+msgstr "Zoeken…"
+
+msgid "No internet"
+msgstr "Geen internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Deze computer is verbonden, maar het netwerk bereikt het internet niet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Dit netwerk wil dat je je eerst op een webpagina aanmeldt."
+
+msgid "Open the login page"
+msgstr "Aanmeldpagina openen"
+
+msgid "Saved"
+msgstr "Opgeslagen"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Dit netwerk heeft geen wachtwoord. Anderen in de buurt kunnen mogelijk meelezen."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Dit netwerk vraagt een account van een bedrijf of school. Voer het in bij de netwerkdetails."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "De beveiliging van dit netwerk is verouderd en makkelijk te kraken. Het kan alleen in de netwerkdetails worden ingesteld."
+
+msgid "Network details"
+msgstr "Netwerkdetails"
+
+msgid "The connection did not work. Try again."
+msgstr "De verbinding is niet gelukt. Probeer het opnieuw."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Het netwerk heeft deze computer geweigerd. Misschien is het wachtwoord fout of is het netwerk te ver weg."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Het netwerk reageert niet. De router herstarten kan helpen."
+
+msgid "This network is not nearby any more."
+msgstr "Dit netwerk is niet meer in de buurt."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Je mag dit niet wijzigen. Vraag het aan de beheerder van deze computer."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "De netwerkdienst reageert niet. Probeer het zo opnieuw."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Netwerken kunnen hier niet worden gekozen, omdat NetworkManager niet draait op deze computer."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Deze computer heeft geen Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Een toets of schakelaar op de computer heeft Wi-Fi uitgeschakeld."
+
+msgid "The password has at least 8 characters."
+msgstr "Het wachtwoord heeft minstens 8 tekens."
+
+msgid "No cable"
+msgstr "Geen kabel"
+
+msgid "All networks"
+msgstr "Alle netwerken"
+
+msgid "No networks nearby"
+msgstr "Geen netwerken in de buurt"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Dit VPN vraagt het wachtwoord op een manier die hier niet kan worden getoond. Sla het wachtwoord op in de netwerkdetails en zet het VPN weer aan."
+
+msgid "Private key"
+msgstr "Privésleutel"
+
+msgid "Password of the certificate"
+msgstr "Wachtwoord van het certificaat"
+
+msgid "Show the password"
+msgstr "Wachtwoord tonen"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "My shortcuts"
+msgstr "Mijn sneltoetsen"
+
+msgid "New shortcut"
+msgstr "Nieuwe sneltoets"
+
+msgid "Press the new keys"
+msgstr "Druk op de nieuwe toetsen"
+
+msgid "Esc cancels."
+msgstr "Esc annuleert."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Kies hier de vast te houden toetsen en druk dan op de laatste."
+
+msgid "Used by: {}"
+msgstr "In gebruik door: {}"
+
+msgid "Take over"
+msgstr "Overnemen"
+
+msgid "Other keys"
+msgstr "Andere toetsen"
+
+msgid "Use anyway"
+msgstr "Toch gebruiken"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Veel apps gebruiken deze toetsen zelf. Ze krijgen ze dan niet meer."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Deze toets is om te typen. Houd er Ctrl, Alt of Super bij ingedrukt."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 tot F12 zijn van het systeem zelf. Ze zijn de uitweg als een scherm vastloopt."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Deze toetsen wisselen de taal van het toetsenbord. Op de pagina Toetsenbord staan andere daarvoor."
+
+msgid "Change"
+msgstr "Wijzigen"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Add other keys"
+msgstr "Andere toetsen toevoegen"
+
+msgid "Set back to"
+msgstr "Terugzetten naar"
+
+msgid "Set all shortcuts back"
+msgstr "Alle sneltoetsen herstellen"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "De toetsen van het bureaublad zijn dan weer zoals op de eerste dag. Mijn sneltoetsen blijven waar hun toetsen vrij zijn."
+
+msgid "Open an app"
+msgstr "Een app openen"
+
+msgid "Open a page or turn a switch"
+msgstr "Een pagina openen of een schakelaar omzetten"
+
+msgid "Such as: firefox --private-window"
+msgstr "Zoals: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Zo’n programma is er niet op deze computer."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Het bestand ~/.config/labwc/rc.xml is je eigen bestand, daarom telt wat hier wordt gewijzigd niet."
+
+msgid "Louder"
+msgstr "Harder"
+
+msgid "Quieter"
+msgstr "Zachter"
+
+msgid "Sound off or on"
+msgstr "Geluid uit of aan"
+
+msgid "Play or pause"
+msgstr "Afspelen of pauzeren"
+
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgid "Next track"
+msgstr "Volgend nummer"
+
+msgid "Previous track"
+msgstr "Vorig nummer"
+
+msgid "Brighter screen"
+msgstr "Scherm helderder"
+
+msgid "Darker screen"
+msgstr "Scherm donkerder"
+
+msgid "Previous window"
+msgstr "Vorig venster"
+
+msgid "Screenshot of the whole screen"
+msgstr "Schermafdruk van het hele scherm"
+
+msgid "Show the window put aside"
+msgstr "Apart gezet venster tonen"
+
+msgid "Calculator"
+msgstr "Rekenmachine"
+
+msgid "Documents"
+msgstr "Documenten"
+
+msgid "Spreadsheets"
+msgstr "Spreadsheets"
+
+msgid "Presentations"
+msgstr "Presentaties"
+
+msgid "Source code"
+msgstr "Broncode"
+
+msgid "Files open with"
+msgstr "Bestanden openen met"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Deze starten als je je aanmeldt. Zet uit wat je niet nodig hebt: de computer is dan eerder klaar."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Het bureaublad doet dit zelf, dus het blijft uit"
+
+msgid "From the system"
+msgstr "Van het systeem"
+
+msgid "Wait before it starts"
+msgstr "Wachten voordat het start"
+
+msgid "Start now"
+msgstr "Nu starten"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Wat is aangesloten"
+
+msgid "When a USB drive comes"
+msgstr "Bij aansluiten van een USB-station"
+
+msgid "When a memory card comes"
+msgstr "Bij plaatsen van een geheugenkaart"
+
+msgid "When a disc comes"
+msgstr "Bij plaatsen van een schijfje"
+
+msgid "When a camera comes"
+msgstr "Bij aansluiten van een camera"
+
+msgid "When a phone or player comes"
+msgstr "Bij aansluiten van een telefoon of speler"
+
+msgid "Open the folder"
+msgstr "Map openen"
+
+msgid "Do nothing"
+msgstr "Niets doen"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Aangesloten. Wil je het openen?"
+
+msgid "You can take it out now."
+msgstr "Je kunt het nu verwijderen."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Nog in gebruik door {}. Sluit het en probeer het opnieuw."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Een programma gebruikt het nog. Sluit de bestanden en probeer het opnieuw."
+
+msgid "Please wait, leave it in"
+msgstr "Even wachten, laten zitten"
+
+msgid "Locked with a password"
+msgstr "Vergrendeld met een wachtwoord"
+
+msgid "Password for {}"
+msgstr "Wachtwoord voor {}"
+
+msgid "It could not be opened."
+msgstr "Openen is niet gelukt."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Uitwerpen is niet gelukt. Laat het zitten en probeer het opnieuw."
+
+msgid "USB drive"
+msgstr "USB-station"
+
+msgid "Memory card"
+msgstr "Geheugenkaart"
+
+msgid "Disc"
+msgstr "Schijfje"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Phone or player"
+msgstr "Telefoon of speler"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Select all"
+msgstr "Alles selecteren"
+
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgid "New document"
+msgstr "Nieuw document"
+
+msgid "Empty document"
+msgstr "Leeg document"
+
+msgid "Sort by"
+msgstr "Sorteren op"
+
+msgid "Kind"
+msgstr "Soort"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Keep the icons sorted"
+msgstr "Pictogrammen gesorteerd houden"
+
+msgid "Close the gaps"
+msgstr "Gaten dichten"
+
+msgid "Delete forever"
+msgstr "Definitief verwijderen"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "‘{}’ wordt verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+msgid "There is no trash for this place."
+msgstr "Voor deze plek is er geen prullenbak."
+
+msgid "{} and more: {}"
+msgstr "{} en meer: {}"
+
+msgid "This name is already there"
+msgstr "Deze naam bestaat al"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nAls je vervangt, gaat de oude naar de prullenbak."
+
+msgid "Keep both"
+msgstr "Beide behouden"
+
+msgid "Replace"
+msgstr "Vervangen"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Copying …"
+msgstr "Kopiëren …"
+
+msgid "Moving …"
+msgstr "Verplaatsen …"
+
+msgid "This did not work"
+msgstr "Dit is niet gelukt"
+
+msgid "You do not have the right to do this."
+msgstr "Je hebt niet het recht om dit te doen."
+
+msgid "The disk is full."
+msgstr "De schijf is vol."
+
+msgid "It is no longer there."
+msgstr "Het is er niet meer."
+
+msgid "A folder cannot go into itself."
+msgstr "Een map kan niet in zichzelf."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Dit kan geen naam zijn. Hij mag niet leeg zijn en geen ‘/’ bevatten."
+
+msgid "{} more"
+msgstr "nog {}"
+
+msgid "Drives and USB sticks"
+msgstr "Stations en USB-sticks"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Deze staan op het bureaublad naast de bestanden."
+
+msgid "Screen with the icons"
+msgstr "Scherm met de pictogrammen"
+
+msgid "Show messages with mako"
+msgstr "Meldingen tonen met mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Getallen op de pictogrammen van programma’s"
+
+msgid "Do not disturb at set times"
+msgstr "Niet storen op vaste tijden"
+
+msgid "Starts at"
+msgstr "Begint om"
+
+msgid "Ends at"
+msgstr "Eindigt om"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Niet storen terwijl het scherm wordt gedeeld"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Niet storen terwijl een programma het scherm vult"
+
+msgid "Every program that sends something appears here."
+msgstr "Elk programma dat iets stuurt, verschijnt hier."
+
+msgid "Allow messages"
+msgstr "Meldingen toestaan"
+
+msgid "Show on the screen"
+msgstr "Op het scherm tonen"
+
+msgid "Play a sound"
+msgstr "Een geluid afspelen"
+
+msgid "Show the text on the lock screen"
+msgstr "Tekst op het vergrendelscherm tonen"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Ook verschijnen bij ‘Niet storen’"
+
+msgid "Only in the list"
+msgstr "Alleen in de lijst"
+
+msgid "Now"
+msgstr "Nu"
+
+msgid "{} min ago"
+msgstr "{} min geleden"
+
+msgid "{} h ago"
+msgstr "{} u geleden"
+
+msgid "Remove all"
+msgstr "Alles verwijderen"
+
+msgid "Reply"
+msgstr "Beantwoorden"
+
+msgid "Send"
+msgstr "Versturen"
+
+msgid "Louder than 100 %"
+msgstr "Harder dan 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Goed voor zachte opnamen. Andere kunnen schel klinken."
+
+msgid "Balance left and right"
+msgstr "Balans links en rechts"
+
+msgid "Connector"
+msgstr "Aansluiting"
+
+msgid "Test the speakers"
+msgstr "Luidsprekers testen"
+
+msgid "Front left"
+msgstr "Linksvoor"
+
+msgid "Front right"
+msgstr "Rechtsvoor"
+
+msgid "Center"
+msgstr "Midden"
+
+msgid "Bass"
+msgstr "Bas"
+
+msgid "Side left"
+msgstr "Zijkant links"
+
+msgid "Side right"
+msgstr "Zijkant rechts"
+
+msgid "Back left"
+msgstr "Linksachter"
+
+msgid "Back right"
+msgstr "Rechtsachter"
+
+msgid "What it hears now"
+msgstr "Wat hij nu hoort"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Hoe een apparaat werkt: met of zonder microfoon, of via HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "De apps die nu afspelen of opnemen. Klik om voor een app een ander apparaat te kiezen."
+
+msgid "Like all others"
+msgstr "Zoals alle andere"
+
+msgid "The sound does not answer"
+msgstr "Het geluid reageert niet"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire draait niet. Het start gewoonlijk bij het aanmelden, en deze pagina volgt zodra het er is."
+
+msgid "Sound of a notification"
+msgstr "Geluid van een melding"
+
+msgid "Sound at login"
+msgstr "Geluid bij aanmelden"
+
+msgid "Sound at logout"
+msgstr "Geluid bij afmelden"
+
+msgid "Sound when plugged in"
+msgstr "Geluid bij aansluiten"
+
+msgid "Sound when pulled out"
+msgstr "Geluid bij loskoppelen"
+
+msgid "Sound of an empty battery"
+msgstr "Geluid van een lege accu"
+
+msgid "Sound of a screenshot"
+msgstr "Geluid van een schermafdruk"
+
+msgid "Sound of louder and quieter"
+msgstr "Geluid van harder en zachter"
+
+msgid "Sound of the timer"
+msgstr "Geluid van de timer"
+
+msgid "Usual sound"
+msgstr "Gewoon geluid"
+
+msgid "No sound"
+msgstr "Geen geluid"
+
+msgid "Choose a file"
+msgstr "Bestand kiezen"
+
+msgid "{} uses the microphone"
+msgstr "{} gebruikt de microfoon"
+
+msgid "{} uses the camera"
+msgstr "{} gebruikt de camera"
+
+msgid "Position in the song"
+msgstr "Positie in het nummer"
+
+msgid "Time to think again before the end"
+msgstr "Bedenktijd voor het einde"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Voordat de computer wordt afgesloten of herstart, en voordat je je afmeldt. Met 0 gebeurt het meteen."
+
+msgid "Shut the computer down?"
+msgstr "De computer afsluiten?"
+
+msgid "Restart the computer?"
+msgstr "De computer herstarten?"
+
+msgid "Log out?"
+msgstr "Afmelden?"
+
+msgid "By itself in {} s"
+msgstr "Vanzelf over {} s"
+
+msgid "The programs are closing…"
+msgstr "De programma’s worden gesloten…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Deze zijn nog open. Mogelijk is er iets niet opgeslagen."
+
+msgid "Something still works and asks to wait."
+msgstr "Iets is nog bezig en vraagt om te wachten."
+
+msgid "Do it anyway"
+msgstr "Toch doen"
+
+msgid "Stay"
+msgstr "Blijven"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Herstarten naar de firmware-instellingen"
+
+msgid "Restart into {}"
+msgstr "Herstarten naar {}"
+
+msgid "Switch to another person"
+msgstr "Naar een andere persoon wisselen"
+
+msgid "Copy a report about this computer"
+msgstr "Rapport over deze computer kopiëren"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardware en versies, voor wie je helpt. Er staan geen namen, serienummers of adressen in."
+
+msgid "Copied"
+msgstr "Gekopieerd"
+
+msgid "Weak"
+msgstr "Zwak"
+
+msgid "Fair"
+msgstr "Matig"
+
+msgid "Good"
+msgstr "Goed"
+
+msgid "Strong"
+msgstr "Stevig"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Touchpad uit zolang er een muis is"
+
+msgid "Speed of the touchpad"
+msgstr "Snelheid van het touchpad"
+
+msgid "Faster with a quick finger"
+msgstr "Sneller bij een snelle vinger"
+
+msgid "Page follows the fingers"
+msgstr "Pagina volgt de vingers"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Scrolsnelheid van het touchpad"
+
+msgid "Scroll with"
+msgstr "Scrollen met"
+
+msgid "Two fingers"
+msgstr "Twee vingers"
+
+msgid "The edge"
+msgstr "De rand"
+
+msgid "Right click on the touchpad"
+msgstr "Rechtsklikken op het touchpad"
+
+msgid "In the corner"
+msgstr "In de hoek"
+
+msgid "Tap, then hold to drag"
+msgstr "Tikken en vasthouden om te slepen"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Slepen gaat door als de vinger loskomt"
+
+msgid "Distance before dragging starts"
+msgstr "Afstand voordat slepen begint"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Scrollen door te bewegen met de middelste knop ingedrukt"
+
+msgid "The touchscreen is"
+msgstr "Het aanraakscherm is"
+
+msgid "Pen and tablet"
+msgstr "Pen en tablet"
+
+msgid "The pen writes on"
+msgstr "De pen schrijft op"
+
+msgid "Tablet for the left hand"
+msgstr "Tablet voor de linkerhand"
+
+msgid "Pressure for a thick line"
+msgstr "Druk voor een dikke lijn"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Lower button of the pen"
+msgstr "Onderste knop van de pen"
+
+msgid "Upper button of the pen"
+msgstr "Bovenste knop van de pen"
+
+msgid "Middle click"
+msgstr "Middelklik"
+
+msgid "The pen moves like a mouse"
+msgstr "De pen beweegt als een muis"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Snelheid van de pen als muis"
+
+msgid "Unused at the left"
+msgstr "Ongebruikt aan de linkerkant"
+
+msgid "Unused at the top"
+msgstr "Ongebruikt aan de bovenkant"
+
+msgid "Width in use"
+msgstr "Gebruikte breedte"
+
+msgid "Height in use"
+msgstr "Gebruikte hoogte"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm voor breedte of hoogte loopt door tot het einde van de tablet."
+
+msgid "Try the pen here"
+msgstr "Probeer de pen hier"
+
+msgid "Turn the picture with the computer"
+msgstr "Beeld meedraaien met de computer"
+
+msgid "Brightness follows the room"
+msgstr "Helderheid volgt de ruimte"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "In een donkere ruimte wordt het scherm donkerder, maar nooit helderder dan je hebt ingesteld."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Dit Thunderbolt-apparaat toestaan?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Zo’n apparaat kan alles in het geheugen lezen. Sta alleen toe wat je vertrouwt."
+
+msgid "Once"
+msgstr "Eenmalig"
+
+msgid "Always"
+msgstr "Altijd"
+
+msgid "Allowed"
+msgstr "Toegestaan"
+
+msgid "Nothing was plugged in yet"
+msgstr "Er is nog niets aangesloten"
+
+msgid "Printing"
+msgstr "Bezig met afdrukken"
+
+msgid "Waiting to print"
+msgstr "Wacht op afdrukken"
+
+msgid "The printer has no paper"
+msgstr "De printer heeft geen papier"
+
+msgid "Paper is stuck in the printer"
+msgstr "Er zit papier vast in de printer"
+
+msgid "The printer has no ink"
+msgstr "De printer heeft geen inkt"
+
+msgid "The printer is low on ink"
+msgstr "De inkt van de printer raakt op"
+
+msgid "The printer is open"
+msgstr "De printer staat open"
+
+msgid "The printer does not answer"
+msgstr "De printer reageert niet"
+
+msgid "The printer needs you"
+msgstr "De printer heeft je nodig"
+
+msgid "The printer is paused"
+msgstr "De printer is gepauzeerd"
+
+msgid "Graphics cards"
+msgstr "Grafische kaarten"
+
+msgid "Draws the desktop"
+msgstr "Tekent het bureaublad"
+
+msgid "For games and large programs"
+msgstr "Voor games en grote programma’s"
+
+msgid "Appointments"
+msgstr "Afspraken"
+
+msgid "New appointment"
+msgstr "Nieuwe afspraak"
+
+msgid "What is it?"
+msgstr "Waar gaat het om?"
+
+msgid "All day"
+msgstr "Hele dag"
+
+msgid "Begins"
+msgstr "Begint"
+
+msgid "Ends"
+msgstr "Eindigt"
+
+msgid "Nothing planned"
+msgstr "Niets gepland"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Remind me of appointments"
+msgstr "Herinner mij aan afspraken"
+
+msgid "So long before"
+msgstr "Zo lang van tevoren"
+
+msgid "Calendars from the web"
+msgstr "Agenda’s van het web"
+
+msgid "Address of a calendar"
+msgstr "Adres van een agenda"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Wordt eens per uur gelezen, maar niet bij energiebesparing of als het netwerk geld kost."
+
+msgid "There is no calendar at this address"
+msgstr "Op dit adres staat geen agenda"
+
+msgid "Folder with calendars"
+msgstr "Map met agenda’s"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Bestanden die op .ics eindigen en daar worden neergezet, staan in de agenda."
+
 msgid "It did not work: {}"
 msgstr "Het is niet gelukt: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Hiervoor is het volledige Undora OS nodig, het pakket ‘undora’. Hier
 
 msgid "Install"
 msgstr "Installeren"
-
-msgid "Not now"
-msgstr "Niet nu"
 
 msgid "Installing {} …"
 msgstr "{} installeren …"
@@ -1086,3 +2481,15 @@ msgstr "Wat het systeem meldt"
 
 msgid "Choose a password first"
 msgstr "Kies eerst een wachtwoord"
+
+msgid "A picture that is there already"
+msgstr "Een afbeelding die er al is"
+
+msgid "Take one with the camera"
+msgstr "Er een maken met de camera"
+
+msgid "Look into the camera…"
+msgstr "Kijk in de camera…"
+
+msgid "Once more"
+msgstr "Nog een keer"

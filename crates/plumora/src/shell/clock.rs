@@ -21,14 +21,33 @@ impl Shell {
     /// in both looks; a shadow keeps it readable on a picture of the person.
     pub(super) fn clock(&mut self, ui: &mut Ui) {
         let area = ui.ctx.screen();
-        self.write_clock(ui, area, self.bright);
+        let thing = self.large_clock();
+        self.hold_thing(ui, crate::things::CLOCK, area, thing.locked);
+        self.large_letters(ui);
+    }
+
+    /// Without a hand, as the picture that follows it.
+    pub(super) fn large_letters(&self, ui: &mut Ui) {
+        let area = ui.ctx.screen();
+        // A larger one has larger letters.
+        let (scale, bright) = (area.height() / 132.0, self.bright);
+        let usual = rect(0.0, 0.0, area.width() / scale, area.height() / scale);
+        let is_moved = self.moved_thing().is_some_and(|(id, _)| id == crate::things::CLOCK);
+        ui.faded(if is_moved { 0.6 } else { 1.0 }, |ui| {
+            if scale == 1.0 {
+                return self.write_clock(ui, area, bright);
+            }
+            let transform = Transform::scale(scale).around((0.0, 0.0));
+            ui.transformed(transform, |ui| self.write_clock(ui, usual, bright));
+        });
         ui.ctx.request_repaint_after(Now::read().rest());
     }
 
     pub(super) fn write_clock(&self, ui: &mut Ui, area: Rect, bright: bool) {
         let now = Now::read();
-        // Where the icons of the desktop do not begin.
-        let side = if self.language.starts_right() { 0.0 } else { 1.0 };
+        // At the edge where it stands, which is the one where the icons of the desktop do not begin, unless the
+        // person has moved it.
+        let side = if self.large_clock().place.right { 1.0 } else { 0.0 };
         let area = rect(area.min.x + MARGIN, area.min.y, area.width() - 2.0 * MARGIN, area.height());
         let date = now.date(&self.style.date, &self.language);
         let time = now.time(self.style.half_days);
@@ -58,12 +77,12 @@ impl Shell {
 }
 
 pub struct Now {
-    pub(super) year: i64,
-    pub(super) month: u32,
-    pub(super) day: u32,
-    pub(super) weekday: usize,
-    pub(super) minutes: u32,
-    pub(super) second: u32,
+    pub year: i64,
+    pub month: u32,
+    pub day: u32,
+    pub weekday: usize,
+    pub minutes: u32,
+    pub second: u32,
 }
 
 impl Now {
@@ -84,7 +103,7 @@ impl Now {
     }
 
     /// From seconds since 1970 in local time.
-    pub(super) fn at(seconds: i64) -> Self {
+    pub fn at(seconds: i64) -> Self {
         let (days, rest) = (seconds.div_euclid(86_400), seconds.rem_euclid(86_400) as u32);
         // Days since 0000-03-01, in years that end with the leap day.
         let shifted = days + 719_468;
@@ -183,8 +202,7 @@ pub(super) fn offset() -> i64 {
     {
         return *offset;
     }
-    // This name of a zone is a path of its own.
-    let offset = crate::system::offset_of("/etc/localtime").unwrap_or(0);
+    let offset = crate::system::zone::Zone::here().offset(seconds as i64);
     *known = Some((asked, offset));
     offset
 }

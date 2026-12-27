@@ -57,26 +57,22 @@ pub(super) fn anchor_of_bar(edge: Edge) -> Anchor {
     anchor_of(&[edge]) | ends
 }
 
-fn set_away(layer: &layer_surface::ZwlrLayerSurfaceV1, away: Sides) {
+fn set_away(layer: &Larger, away: Sides) {
     let [top, right, bottom, left] = away.whole();
     layer.set_margin(top, right, bottom, left);
 }
 
 impl Desktop {
     /// Puts a view where the bars leave room for it.
-    pub(super) fn stand(&self, layer: &layer_surface::ZwlrLayerSurfaceV1, view: View, screen: Option<u32>) {
+    pub(super) fn stand(&self, layer: &Larger, view: View, screen: Option<u32>) {
         let stand = self.shell.stand(view, screen.unwrap_or(self.shell.bars.used));
         layer.set_anchor(anchor_of(&stand.edges));
         set_away(layer, stand.away);
     }
 
-    /// The large clock and the icons make room for bars that go away only below windows.
-    pub(super) fn stand_on_desk(&self, layer: &layer_surface::ZwlrLayerSurfaceV1, spot: Spot) {
-        let mut away = self.shell.away_on_desk(spot.screen);
-        if spot.view == View::Clock {
-            Edge::ALL.into_iter().for_each(|edge| *away.at(edge) += 12.0);
-        }
-        set_away(layer, away);
+    /// The icons make room for bars that go away only below windows. The things do the same, see `follow_things`.
+    pub(super) fn stand_on_desk(&self, layer: &Larger, screen: u32) {
+        set_away(layer, self.shell.away_on_desk(screen));
     }
 
     /// Opens the bars that the person wants, and closes the others.
@@ -102,11 +98,8 @@ impl Desktop {
             if there.as_ref() == Some(&wanted) {
                 continue;
             }
-            let is_on_desk = |pane: &&Pane| {
-                pane.spot.screen == screen && matches!(pane.spot.view, View::Clock | View::Icons)
-            };
-            for pane in self.panes.iter().filter(is_on_desk) {
-                self.stand_on_desk(&pane.layer, pane.spot);
+            for pane in self.panes.iter().filter(|pane| pane.spot == Spot::on(View::Icons, screen)) {
+                self.stand_on_desk(&pane.layer, screen);
                 pane.surface.commit();
             }
             let edges = |faces: &[Face]| faces.iter().map(|face| face.edge).collect::<Vec<_>>();
@@ -154,7 +147,7 @@ impl Desktop {
     }
 
     /// Sets up the surface of a bar that has just been made.
-    pub(super) fn begin_bar(&self, spot: Spot, layer: &layer_surface::ZwlrLayerSurfaceV1) -> f32 {
+    pub(super) fn begin_bar(&self, spot: Spot, layer: &Larger) -> f32 {
         let bars = self.shell.bars_on(spot.screen);
         let Some(bar) = bars.iter().find(|bar| bar.edge == spot.edge) else { return 1.0 };
         // Windows end beside the bar, unless it goes away.
@@ -196,7 +189,7 @@ impl Desktop {
     /// While a program is dragged its bar has the keyboard, so that Escape comes there. Where something else has it,
     /// the key comes all the same.
     pub(super) fn lend_keys(&mut self) {
-        let is_free = self.shell.open.is_none() && !self.shell.desk.has_keyboard;
+        let is_free = self.shell.open.is_none() && !self.shell.desk.has_keyboard && !self.shell.is_in_bar;
         let wanted = self.shell.carrying().filter(|_| is_free);
         let before = std::mem::replace(&mut self.bars.with_keys, wanted);
         if before == wanted {
@@ -206,6 +199,10 @@ impl Desktop {
         {
             let Some((screen, edge)) = bar else { continue };
             let spot = Spot { view: View::Bar, screen, edge };
+            // The key for the bar was pressed meanwhile.
+            if Some(spot) == self.reach.bar {
+                continue;
+            }
             if let Some(pane) = self.panes.iter().find(|pane| pane.spot == spot) {
                 pane.layer.set_keyboard_interactivity(keys);
                 pane.surface.commit();
@@ -216,12 +213,15 @@ impl Desktop {
     /// Takes the bars away that nobody uses, if the person wants that. A few points of them stay at the edge,
     /// which the pointer finds.
     pub(super) fn tuck_bars(&mut self) {
-        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices | View::Tray));
+        let in_use = matches!(
+            self.shell.open,
+            Some(View::Start | View::Quick | View::Choices | View::Extra | View::Tray)
+        );
         let touched = self.touched.as_ref().map(|(spot, ..)| *spot);
         for screen in self.bars.open.iter().map(|(screen, _)| *screen).collect::<Vec<_>>() {
             for bar in self.shell.bars_on(screen).iter().filter(|bar| bar.hides != NEVER) {
                 let spot = Spot { view: View::Bar, screen, edge: bar.edge };
-                let is_at = self.pointed == Some(spot) || touched == Some(spot);
+                let is_at = [self.pointed, touched, self.reach.bar].contains(&Some(spot));
                 let is_used = in_use
                     && self.used.is_none_or(|used| used == screen)
                     && self.shell.is_bar_from(screen, bar.edge);

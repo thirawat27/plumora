@@ -10,12 +10,6 @@ msgstr "V vrsti"
 msgid "One at a time"
 msgstr "Po eno"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Kot zaslona pokaže vsa okna"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Premaknite kazalec v zgornji levi kot."
-
 msgid "Faster pictures in games"
 msgstr "Hitrejša slika v igrah"
 
@@ -526,9 +520,6 @@ msgstr "Barvni okvir"
 msgid "Number of workspaces"
 msgstr "Število delovnih površin"
 
-msgid "Swipe with three fingers"
-msgstr "Poteg s tremi prsti"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "S Super+T to spremenite. Super+puščične tipke premikajo razporejeno okno, Super+F ga sprosti."
 
@@ -991,6 +982,1413 @@ msgstr "Samo v tej različici"
 msgid "Only in the file of today"
 msgstr "Samo v današnji datoteki"
 
+msgid "Font of titles"
+msgstr "Pisava naslovov oken"
+
+msgid "Font of documents"
+msgstr "Pisava dokumentov"
+
+msgid "Font of code and the terminal"
+msgstr "Pisava za kodo in terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Odprt terminal obdrži pisavo, dokler ne odprete novega."
+
+msgid "As in the interface"
+msgstr "Kot v vmesniku"
+
+msgid "Smooth letters"
+msgstr "Glajenje pisave"
+
+msgid "In gray"
+msgstr "V sivinah"
+
+msgid "In color"
+msgstr "Barvno"
+
+msgid "Fit letters to the pixels"
+msgstr "Prilagodi pisavo slikovnim pikam"
+
+msgid "Slightly"
+msgstr "Rahlo"
+
+msgid "Fully"
+msgstr "Popolnoma"
+
+msgid "Order of the colors in a pixel"
+msgstr "Vrstni red barv v slikovni piki"
+
+msgid "Kind of movement"
+msgstr "Vrsta gibanja"
+
+msgid "Calm"
+msgstr "Mirno"
+
+msgid "Usual"
+msgstr "Običajno"
+
+msgid "Lively"
+msgstr "Živahno"
+
+msgid "Speed of movement"
+msgstr "Hitrost gibanja"
+
+msgid "Icons"
+msgstr "Ikone"
+
+msgid "Shape of the pointer"
+msgstr "Oblika kazalca"
+
+msgid "Look of programs"
+msgstr "Videz programov"
+
+msgid "Add from a file"
+msgstr "Dodaj iz datoteke"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikone, kazalci in videzi za programe, stisnjeni kot tar ali zip."
+
+msgid "Nothing in this file can be added"
+msgstr "V tej datoteki ni ničesar, kar bi bilo mogoče dodati"
+
+msgid "Stretched"
+msgstr "Raztegnjena"
+
+msgid "Side by side"
+msgstr "Ena ob drugi"
+
+msgid "Across all screens"
+msgstr "Čez vse zaslone"
+
+msgid "Into a second color"
+msgstr "Prehod v drugo barvo"
+
+msgid "Second color"
+msgstr "Druga barva"
+
+msgid "In random order"
+msgstr "V naključnem vrstnem redu"
+
+msgid "Another picture in the evening"
+msgstr "Zvečer druga slika"
+
+msgid "On this screen"
+msgstr "Na tem zaslonu"
+
+msgid "All"
+msgstr "Vsi"
+
+msgid "As on all"
+msgstr "Kot na vseh"
+
+msgid "Save this look as a file"
+msgstr "Shrani ta videz v datoteko"
+
+msgid "Take a look from a file"
+msgstr "Prevzemi videz iz datoteke"
+
+msgid "Stay awake"
+msgstr "Ostani buden"
+
+msgid "Dim the screen after"
+msgstr "Zatemni zaslon po"
+
+msgid "When nobody is there"
+msgstr "Ko ni nikogar"
+
+msgid "Plugged in"
+msgstr "Na elektriki"
+
+msgid "On battery"
+msgstr "Na bateriji"
+
+msgid "When the battery is almost empty"
+msgstr "Ko je baterija skoraj prazna"
+
+msgid "Hibernate"
+msgstr "Mirovanje"
+
+msgid "Sleep, then hibernate"
+msgstr "Pripravljenost, nato mirovanje"
+
+msgid "Keyboard light"
+msgstr "Osvetlitev tipkovnice"
+
+msgid "Programs in the background"
+msgstr "Programi v ozadju"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programi, na primer za klepet, tu kažejo, da tečejo. Za kar ni prostora, je za puščico."
+
+msgid "Where each sign stands"
+msgstr "Kje stoji vsaka ikona"
+
+msgid "On the bar"
+msgstr "V vrstici"
+
+msgid "Behind the arrow"
+msgstr "Za puščico"
+
+msgid "No program shows a sign now"
+msgstr "Zdaj noben program ne kaže ikone"
+
+msgid "This program does not answer"
+msgstr "Ta program se ne odziva"
+
+msgid "There is nothing in this menu"
+msgstr "V tem meniju ni ničesar"
+
+msgid "Places"
+msgstr "Mesta"
+
+msgid "Recent files"
+msgstr "Nedavne datoteke"
+
+msgid "Clear this list"
+msgstr "Počisti ta seznam"
+
+msgid "Nothing here yet"
+msgstr "Tu še ni ničesar"
+
+msgid "New"
+msgstr "Novo"
+
+msgid "Add to favorites"
+msgstr "Dodaj med priljubljene"
+
+msgid "Remove from favorites"
+msgstr "Odstrani iz priljubljenih"
+
+msgid "Put on the desktop"
+msgstr "Daj na namizje"
+
+msgid "No longer open at login"
+msgstr "Ne odpiraj več ob prijavi"
+
+msgid "Hide from the menu"
+msgstr "Skrij iz menija"
+
+msgid "Show in the menu"
+msgstr "Pokaži v meniju"
+
+msgid "Hidden apps"
+msgstr "Skriti programi"
+
+msgid "Remove this app"
+msgstr "Odstrani ta program"
+
+msgid "Open with the other graphics card"
+msgstr "Odpri z drugo grafično kartico"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "Icon"
+msgstr "Ikona"
+
+msgid "Command"
+msgstr "Ukaz"
+
+msgid "Category"
+msgstr "Kategorija"
+
+msgid "Save"
+msgstr "Shrani"
+
+msgid "Undo all changes"
+msgstr "Razveljavi vse spremembe"
+
+msgid "Run a command"
+msgstr "Zaženi ukaz"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab ga dopolni, Ctrl+Enter ga zažene v terminalu."
+
+msgid "There is no program “{}”."
+msgstr "Programa »{}« ni."
+
+msgid "Show in its folder"
+msgstr "Pokaži v mapi"
+
+msgid "Open with {}"
+msgstr "Odpri s programom {}"
+
+msgid "Remove from this list"
+msgstr "Odstrani s tega seznama"
+
+msgid "Width of the start menu"
+msgstr "Širina menija Start"
+
+msgid "Height of the start menu"
+msgstr "Višina menija Start"
+
+msgid "Columns in the start menu"
+msgstr "Stolpci v meniju Start"
+
+msgid "Icons in the start menu"
+msgstr "Ikone v meniju Start"
+
+msgid "Most used apps first"
+msgstr "Najpogosteje uporabljeni programi najprej"
+
+msgid "Favorites in the start menu"
+msgstr "Priljubljene v meniju Start"
+
+msgid "Categories in the start menu"
+msgstr "Kategorije v meniju Start"
+
+msgid "Places in the start menu"
+msgstr "Mesta v meniju Start"
+
+msgid "Recent files in the start menu"
+msgstr "Nedavne datoteke v meniju Start"
+
+msgid "Title bars"
+msgstr "Naslovne vrstice"
+
+msgid "Workspaces"
+msgstr "Delovne površine"
+
+msgid "Corners and gestures"
+msgstr "Koti in poteze"
+
+msgid "Order of the buttons"
+msgstr "Vrstni red gumbov"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Izberite gumb, nato ga premaknite s puščicami ali odstranite."
+
+msgid "Double click on the title"
+msgstr "Dvojni klik na naslov"
+
+msgid "Middle click on the title"
+msgstr "Srednji klik na naslov"
+
+msgid "Right click on the title"
+msgstr "Desni klik na naslov"
+
+msgid "Wheel on the title"
+msgstr "Kolesce na naslovu"
+
+msgid "Fill the screen"
+msgstr "Zapolni zaslon"
+
+msgid "Roll up"
+msgstr "Zvij"
+
+msgid "Put away"
+msgstr "Pomanjšaj"
+
+msgid "Behind the others"
+msgstr "Za druge"
+
+msgid "Always on top"
+msgstr "Vedno na vrhu"
+
+msgid "On all workspaces"
+msgstr "Na vseh delovnih površinah"
+
+msgid "Menu of the window"
+msgstr "Meni okna"
+
+msgid "Move"
+msgstr "Premakni"
+
+msgid "Change the size"
+msgstr "Spremeni velikost"
+
+msgid "To another workspace"
+msgstr "Na drugo delovno površino"
+
+msgid "To the next screen"
+msgstr "Na naslednji zaslon"
+
+msgid "Icon of the program"
+msgstr "Ikona programa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Tipka za premikanje okna s katerega koli mesta"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Držite jo in vlecite: levi gumb premika okno, desni mu spreminja velikost."
+
+msgid "Width of the edge for resizing"
+msgstr "Širina roba za spreminjanje velikosti"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programi ne morejo sami priti v ospredje"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Namesto tega vrstica pokaže, katero okno vas potrebuje."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab pokaže"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab gre čez vse delovne površine"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab ostane na tem zaslonu"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab se prikaže po"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "V vrstici le okna te delovne površine"
+
+msgid "Names of the workspaces"
+msgstr "Imena delovnih površin"
+
+msgid "The first one comes after the last"
+msgstr "Za zadnjo pride prva"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Povlecite okno ob stran za menjavo delovne površine"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Za trenutek pridržite okno ob levem ali desnem robu zaslona."
+
+msgid "The corners of the screen do something"
+msgstr "Koti zaslona nekaj sprožijo"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Premaknite kazalec v kot. Ko program zapolnjuje zaslon, se ne zgodi nič."
+
+msgid "Corner"
+msgstr "Kot"
+
+msgid "The pointer waits in the corner for"
+msgstr "Kazalec čaka v kotu"
+
+msgid "Gestures on the touchpad"
+msgstr "Poteze na sledilni ploščici"
+
+msgid "Fingers"
+msgstr "Prsti"
+
+msgid "Swipe left"
+msgstr "Poteg v levo"
+
+msgid "Swipe right"
+msgstr "Poteg v desno"
+
+msgid "Swipe up"
+msgstr "Poteg navzgor"
+
+msgid "Swipe down"
+msgstr "Poteg navzdol"
+
+msgid "Pinch together"
+msgstr "Približevanje prstov"
+
+msgid "Spread apart"
+msgstr "Razmikanje prstov"
+
+msgid "Rest and hold"
+msgstr "Položite in pridržite"
+
+msgid "Edge of the touchscreen"
+msgstr "Rob zaslona na dotik"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Z enim prstom povlecite od roba v zaslon."
+
+msgid "Show the desktop"
+msgstr "Pokaži namizje"
+
+msgid "Next workspace"
+msgstr "Naslednja delovna površina"
+
+msgid "Previous workspace"
+msgstr "Prejšnja delovna površina"
+
+msgid "Add a workspace"
+msgstr "Dodaj delovno površino"
+
+msgid "Remove this workspace"
+msgstr "Odstrani to delovno površino"
+
+msgid "Sticky keys"
+msgstr "Lepljive tipke"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt in tipka Windows po enem pritisku veljajo za naslednjo tipko. Dva pritiska jih zakleneta, tretji sprosti."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Vprašaj po petih pritiskih tipke Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Vklopim lepljive tipke?"
+
+msgid "Turn on"
+msgstr "Vklopi"
+
+msgid "Not now"
+msgstr "Ne zdaj"
+
+msgid "Do not ask again"
+msgstr "Ne sprašuj več"
+
+msgid "Slow keys"
+msgstr "Počasne tipke"
+
+msgid "Hold each key for"
+msgstr "Vsako tipko držite"
+
+msgid "Ignore repeated presses"
+msgstr "Prezri ponovljene pritiske"
+
+msgid "Ignore the same key for"
+msgstr "Prezri isto tipko za"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Pokaži spremembo Caps Lock in Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "Zvoki za te tipke"
+
+msgid "Move the pointer with the number pad"
+msgstr "Premikanje kazalca s številsko tipkovnico"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Ko je Num Lock izklopljen: 5 klikne, + klikne dvakrat, 0 drži in , spusti. / * - izberejo levi, srednji ali desni gumb."
+
+msgid "Speed with the number pad"
+msgstr "Hitrost s številsko tipkovnico"
+
+msgid "Time until full speed"
+msgstr "Čas do polne hitrosti"
+
+msgid "Click by resting the pointer"
+msgstr "Klik z mirovanjem kazalca"
+
+msgid "Rest before the click"
+msgstr "Mirovanje pred klikom"
+
+msgid "Right click by holding the left button"
+msgstr "Desni klik z držanjem levega gumba"
+
+msgid "Hold the button for"
+msgstr "Gumb držite"
+
+msgid "Flash instead of a sound"
+msgstr "Utrip namesto zvoka"
+
+msgid "Window title"
+msgstr "Naslov okna"
+
+msgid "Whole screen"
+msgstr "Cel zaslon"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl pokaže, kje je kazalec"
+
+msgid "Stronger and weaker"
+msgstr "Močneje in šibkeje"
+
+msgid "Magnification"
+msgstr "Povečava"
+
+msgid "It magnifies"
+msgstr "Povečuje se"
+
+msgid "Around the pointer"
+msgstr "Okolica kazalca"
+
+msgid "Follow what is typed"
+msgstr "Sledi tipkanju"
+
+msgid "Click"
+msgstr "Klik"
+
+msgid "Double click"
+msgstr "Dvojni klik"
+
+msgid "Right click"
+msgstr "Desni klik"
+
+msgid "Drag"
+msgstr "Vlečenje"
+
+msgid "Move away"
+msgstr "Umakni"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Žično omrežje"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobilni podatki"
+
+msgid "Hotspot"
+msgstr "Dostopna točka"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Druge naprave gredo na internet prek tega računalnika. Ta medtem zapusti svoje omrežje Wi-Fi."
+
+msgid "Connect"
+msgstr "Poveži"
+
+msgid "Disconnect"
+msgstr "Prekini povezavo"
+
+msgid "Forget"
+msgstr "Pozabi"
+
+msgid "Connecting…"
+msgstr "Povezovanje …"
+
+msgid "Almost there…"
+msgstr "Skoraj smo …"
+
+msgid "Hidden network"
+msgstr "Skrito omrežje"
+
+msgid "Name of the network"
+msgstr "Ime omrežja"
+
+msgid "Search again"
+msgstr "Išči znova"
+
+msgid "Searching…"
+msgstr "Iskanje …"
+
+msgid "No internet"
+msgstr "Ni interneta"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Ta računalnik je povezan, vendar omrežje ne doseže interneta."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "To omrežje zahteva, da se najprej prijavite na spletni strani."
+
+msgid "Open the login page"
+msgstr "Odpri prijavno stran"
+
+msgid "Saved"
+msgstr "Shranjeno"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "To omrežje nima gesla. Drugi v bližini morda lahko berejo, kar se pošilja."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "To omrežje zahteva račun podjetja ali šole. Vnesite ga v podrobnostih omrežja."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Zaščita tega omrežja je zastarela in jo je lahko zlomiti. Nastaviti ga je mogoče le v podrobnostih omrežja."
+
+msgid "Network details"
+msgstr "Podrobnosti omrežja"
+
+msgid "The connection did not work. Try again."
+msgstr "Povezava ni uspela. Poskusite znova."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Omrežje je ta računalnik zavrnilo. Geslo je morda napačno ali pa je omrežje predaleč."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Omrežje se ne odziva. Pomaga lahko ponovni zagon usmerjevalnika."
+
+msgid "This network is not nearby any more."
+msgstr "Tega omrežja ni več v bližini."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Tega ne smete spreminjati. Obrnite se na osebo, ki skrbi za ta računalnik."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Omrežna storitev se ne odziva. Poskusite znova čez trenutek."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Omrežij tu ni mogoče izbirati, ker NetworkManager na tem računalniku ne teče."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Ta računalnik nima Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Tipka ali stikalo na računalniku je izklopilo Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Geslo ima vsaj 8 znakov."
+
+msgid "No cable"
+msgstr "Ni kabla"
+
+msgid "All networks"
+msgstr "Vsa omrežja"
+
+msgid "No networks nearby"
+msgstr "V bližini ni omrežij"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Ta VPN zahteva geslo na način, ki ga tu ni mogoče prikazati. Shranite geslo v podrobnostih omrežja in nato znova vklopite VPN."
+
+msgid "Private key"
+msgstr "Zasebni ključ"
+
+msgid "Password of the certificate"
+msgstr "Geslo potrdila"
+
+msgid "Show the password"
+msgstr "Pokaži geslo"
+
+msgid "Cancel"
+msgstr "Prekliči"
+
+msgid "Back"
+msgstr "Nazaj"
+
+msgid "My shortcuts"
+msgstr "Moje bližnjice"
+
+msgid "New shortcut"
+msgstr "Nova bližnjica"
+
+msgid "Press the new keys"
+msgstr "Pritisnite nove tipke"
+
+msgid "Esc cancels."
+msgstr "Esc prekliče."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Tu izberite držane tipke, nato pritisnite zadnjo."
+
+msgid "Used by: {}"
+msgstr "Uporablja: {}"
+
+msgid "Take over"
+msgstr "Prevzemi"
+
+msgid "Other keys"
+msgstr "Druge tipke"
+
+msgid "Use anyway"
+msgstr "Vseeno uporabi"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Veliko programov te tipke uporablja samih. Ne bodo jih več prejeli."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Ta tipka je za tipkanje. Hkrati držite Ctrl, Alt ali Super."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 do F12 pripadajo sistemu samemu. So izhod v sili, ko zaslon obvisi."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Te tipke menjajo jezik tipkovnice. Druge za to so na strani Tipkovnica."
+
+msgid "Change"
+msgstr "Spremeni"
+
+msgid "Remove"
+msgstr "Odstrani"
+
+msgid "Add other keys"
+msgstr "Dodaj druge tipke"
+
+msgid "Set back to"
+msgstr "Povrni na"
+
+msgid "Set all shortcuts back"
+msgstr "Ponastavi vse bližnjice"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Tipke namizja bodo nato kot prvi dan. Moje bližnjice ostanejo, kjer so njihove tipke proste."
+
+msgid "Open an app"
+msgstr "Odpri program"
+
+msgid "Open a page or turn a switch"
+msgstr "Odpri stran ali preklopi stikalo"
+
+msgid "Such as: firefox --private-window"
+msgstr "Na primer: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Takega programa na tem računalniku ni."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Datoteka ~/.config/labwc/rc.xml je vaša lastna, zato spremembe tukaj ne veljajo."
+
+msgid "Louder"
+msgstr "Glasneje"
+
+msgid "Quieter"
+msgstr "Tišje"
+
+msgid "Sound off or on"
+msgstr "Izklopi ali vklopi zvok"
+
+msgid "Play or pause"
+msgstr "Predvajaj ali začasno ustavi"
+
+msgid "Pause"
+msgstr "Začasno ustavi"
+
+msgid "Next track"
+msgstr "Naslednja skladba"
+
+msgid "Previous track"
+msgstr "Prejšnja skladba"
+
+msgid "Brighter screen"
+msgstr "Svetlejši zaslon"
+
+msgid "Darker screen"
+msgstr "Temnejši zaslon"
+
+msgid "Previous window"
+msgstr "Prejšnje okno"
+
+msgid "Screenshot of the whole screen"
+msgstr "Posnetek celega zaslona"
+
+msgid "Show the window put aside"
+msgstr "Pokaži odloženo okno"
+
+msgid "Calculator"
+msgstr "Računalo"
+
+msgid "Documents"
+msgstr "Dokumenti"
+
+msgid "Spreadsheets"
+msgstr "Preglednice"
+
+msgid "Presentations"
+msgstr "Predstavitve"
+
+msgid "Source code"
+msgstr "Izvorna koda"
+
+msgid "Files open with"
+msgstr "Datoteke se odpirajo s programom"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Ti se zaženejo ob prijavi. Izklopite, česar ne potrebujete: računalnik bo prej pripravljen."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "To namizje opravi samo, zato ostane izklopljeno"
+
+msgid "From the system"
+msgstr "Iz sistema"
+
+msgid "Wait before it starts"
+msgstr "Počakaj pred zagonom"
+
+msgid "Start now"
+msgstr "Zaženi zdaj"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Priključene naprave"
+
+msgid "When a USB drive comes"
+msgstr "Ob priklopu pogona USB"
+
+msgid "When a memory card comes"
+msgstr "Ob vstavitvi pomnilniške kartice"
+
+msgid "When a disc comes"
+msgstr "Ob vstavitvi plošče"
+
+msgid "When a camera comes"
+msgstr "Ob priklopu fotoaparata"
+
+msgid "When a phone or player comes"
+msgstr "Ob priklopu telefona ali predvajalnika"
+
+msgid "Open the folder"
+msgstr "Odpri mapo"
+
+msgid "Do nothing"
+msgstr "Ne naredi nič"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Naprava je priključena. Jo želite odpreti?"
+
+msgid "You can take it out now."
+msgstr "Zdaj jo lahko odstranite."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Še vedno jo uporablja {}. Zaprite ga in poskusite znova."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Nek program jo še uporablja. Zaprite njegove datoteke in poskusite znova."
+
+msgid "Please wait, leave it in"
+msgstr "Počakajte, pustite priključeno"
+
+msgid "Locked with a password"
+msgstr "Zaklenjeno z geslom"
+
+msgid "Password for {}"
+msgstr "Geslo za {}"
+
+msgid "It could not be opened."
+msgstr "Ni bilo mogoče odpreti."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ni bilo mogoče izvreči. Pustite priključeno in poskusite znova."
+
+msgid "USB drive"
+msgstr "Pogon USB"
+
+msgid "Memory card"
+msgstr "Pomnilniška kartica"
+
+msgid "Disc"
+msgstr "Plošča"
+
+msgid "Camera"
+msgstr "Fotoaparat"
+
+msgid "Phone or player"
+msgstr "Telefon ali predvajalnik"
+
+msgid "Cut"
+msgstr "Izreži"
+
+msgid "Paste"
+msgstr "Prilepi"
+
+msgid "Select all"
+msgstr "Izberi vse"
+
+msgid "New folder"
+msgstr "Nova mapa"
+
+msgid "New document"
+msgstr "Nov dokument"
+
+msgid "Empty document"
+msgstr "Prazen dokument"
+
+msgid "Sort by"
+msgstr "Razvrsti po"
+
+msgid "Kind"
+msgstr "Vrsta"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Keep the icons sorted"
+msgstr "Ikone naj bodo vedno razvrščene"
+
+msgid "Close the gaps"
+msgstr "Zapolni vrzeli"
+
+msgid "Delete forever"
+msgstr "Izbriši za vedno"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "»{}« bo izbrisano. Tega ni mogoče razveljaviti."
+
+msgid "There is no trash for this place."
+msgstr "Za to mesto ni koša."
+
+msgid "{} and more: {}"
+msgstr "{} in še: {}"
+
+msgid "This name is already there"
+msgstr "To ime že obstaja"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nČe zamenjate, gre stari v koš."
+
+msgid "Keep both"
+msgstr "Obdrži oba"
+
+msgid "Replace"
+msgstr "Zamenjaj"
+
+msgid "Skip"
+msgstr "Preskoči"
+
+msgid "Copying …"
+msgstr "Kopiranje …"
+
+msgid "Moving …"
+msgstr "Premikanje …"
+
+msgid "This did not work"
+msgstr "To ni uspelo"
+
+msgid "You do not have the right to do this."
+msgstr "Za to nimate pravic."
+
+msgid "The disk is full."
+msgstr "Disk je poln."
+
+msgid "It is no longer there."
+msgstr "Ni ga več."
+
+msgid "A folder cannot go into itself."
+msgstr "Mape ni mogoče premakniti same vase."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "To ne more biti ime. Ne sme biti prazno ali vsebovati »/«."
+
+msgid "{} more"
+msgstr "Še {}"
+
+msgid "Drives and USB sticks"
+msgstr "Pogoni in ključki USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Stojijo na namizju ob datotekah."
+
+msgid "Screen with the icons"
+msgstr "Zaslon z ikonami"
+
+msgid "Show messages with mako"
+msgstr "Prikazuj obvestila z mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Številke na ikonah programov"
+
+msgid "Do not disturb at set times"
+msgstr "Ne moti ob nastavljenih urah"
+
+msgid "Starts at"
+msgstr "Začne se ob"
+
+msgid "Ends at"
+msgstr "Konča se ob"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ne moti med deljenjem zaslona"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ne moti, ko program zapolnjuje zaslon"
+
+msgid "Every program that sends something appears here."
+msgstr "Tu se prikaže vsak program, ki kaj pošlje."
+
+msgid "Allow messages"
+msgstr "Dovoli obvestila"
+
+msgid "Show on the screen"
+msgstr "Prikaži na zaslonu"
+
+msgid "Play a sound"
+msgstr "Predvajaj zvok"
+
+msgid "Show the text on the lock screen"
+msgstr "Prikaži besedilo na zaklenjenem zaslonu"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Prikaži tudi med »Ne moti«"
+
+msgid "Only in the list"
+msgstr "Samo na seznamu"
+
+msgid "Now"
+msgstr "Pravkar"
+
+msgid "{} min ago"
+msgstr "pred {} min"
+
+msgid "{} h ago"
+msgstr "pred {} h"
+
+msgid "Remove all"
+msgstr "Odstrani vse"
+
+msgid "Reply"
+msgstr "Odgovori"
+
+msgid "Send"
+msgstr "Pošlji"
+
+msgid "Louder than 100 %"
+msgstr "Glasneje od 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Dobro za tihe posnetke. Drugi lahko zvenijo popačeno."
+
+msgid "Balance left and right"
+msgstr "Ravnovesje levo in desno"
+
+msgid "Connector"
+msgstr "Priključek"
+
+msgid "Test the speakers"
+msgstr "Preizkusi zvočnike"
+
+msgid "Front left"
+msgstr "Spredaj levo"
+
+msgid "Front right"
+msgstr "Spredaj desno"
+
+msgid "Center"
+msgstr "Sredina"
+
+msgid "Bass"
+msgstr "Nizkotonec"
+
+msgid "Side left"
+msgstr "Ob strani levo"
+
+msgid "Side right"
+msgstr "Ob strani desno"
+
+msgid "Back left"
+msgstr "Zadaj levo"
+
+msgid "Back right"
+msgstr "Zadaj desno"
+
+msgid "What it hears now"
+msgstr "Kaj zdaj sliši"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Kako naprava deluje: z mikrofonom ali brez njega, ali prek HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Programi, ki zdaj predvajajo ali snemajo. S klikom enemu izberete drugo napravo."
+
+msgid "Like all others"
+msgstr "Kot vsi drugi"
+
+msgid "The sound does not answer"
+msgstr "Zvok se ne odziva"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ne teče. Običajno se zažene ob prijavi, ta stran pa se osveži, takoj ko je na voljo."
+
+msgid "Sound of a notification"
+msgstr "Zvok obvestila"
+
+msgid "Sound at login"
+msgstr "Zvok ob prijavi"
+
+msgid "Sound at logout"
+msgstr "Zvok ob odjavi"
+
+msgid "Sound when plugged in"
+msgstr "Zvok ob priklopu naprave"
+
+msgid "Sound when pulled out"
+msgstr "Zvok ob odklopu naprave"
+
+msgid "Sound of an empty battery"
+msgstr "Zvok prazne baterije"
+
+msgid "Sound of a screenshot"
+msgstr "Zvok posnetka zaslona"
+
+msgid "Sound of louder and quieter"
+msgstr "Zvok pri spreminjanju glasnosti"
+
+msgid "Sound of the timer"
+msgstr "Zvok odštevalnika"
+
+msgid "Usual sound"
+msgstr "Običajni zvok"
+
+msgid "No sound"
+msgstr "Brez zvoka"
+
+msgid "Choose a file"
+msgstr "Izberi datoteko"
+
+msgid "{} uses the microphone"
+msgstr "{} uporablja mikrofon"
+
+msgid "{} uses the camera"
+msgstr "{} uporablja kamero"
+
+msgid "Position in the song"
+msgstr "Mesto v skladbi"
+
+msgid "Time to think again before the end"
+msgstr "Čas za premislek pred koncem"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Pred izklopom ali ponovnim zagonom računalnika in pred odjavo. Pri 0 se to zgodi takoj."
+
+msgid "Shut the computer down?"
+msgstr "Izklopim računalnik?"
+
+msgid "Restart the computer?"
+msgstr "Ponovno zaženem računalnik?"
+
+msgid "Log out?"
+msgstr "Se želite odjaviti?"
+
+msgid "By itself in {} s"
+msgstr "Samodejno čez {} s"
+
+msgid "The programs are closing…"
+msgstr "Programi se zapirajo …"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Ti so še odprti. Morda imajo kaj neshranjenega."
+
+msgid "Something still works and asks to wait."
+msgstr "Nekaj še dela in prosi, da počakate."
+
+msgid "Do it anyway"
+msgstr "Vseeno izvedi"
+
+msgid "Stay"
+msgstr "Ostani"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Ponovni zagon v nastavitve vdelane programske opreme"
+
+msgid "Restart into {}"
+msgstr "Ponovni zagon v {}"
+
+msgid "Switch to another person"
+msgstr "Preklopi na drugega uporabnika"
+
+msgid "Copy a report about this computer"
+msgstr "Kopiraj poročilo o tem računalniku"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Strojna oprema in različice za tiste, ki vam pomagajo. Brez imen, serijskih številk in naslovov."
+
+msgid "Copied"
+msgstr "Kopirano"
+
+msgid "Weak"
+msgstr "Šibko"
+
+msgid "Fair"
+msgstr "Srednje"
+
+msgid "Good"
+msgstr "Dobro"
+
+msgid "Strong"
+msgstr "Močan"
+
+msgid "Touchpad"
+msgstr "Sledilna ploščica"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Izklopi ploščico, ko je priključena miška"
+
+msgid "Speed of the touchpad"
+msgstr "Hitrost sledilne ploščice"
+
+msgid "Faster with a quick finger"
+msgstr "Hitreje pri hitrem gibu prsta"
+
+msgid "Page follows the fingers"
+msgstr "Stran sledi prstom"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Hitrost drsenja s ploščico"
+
+msgid "Scroll with"
+msgstr "Drsenje z"
+
+msgid "Two fingers"
+msgstr "Dvema prstoma"
+
+msgid "The edge"
+msgstr "Robom"
+
+msgid "Right click on the touchpad"
+msgstr "Desni klik na ploščici"
+
+msgid "In the corner"
+msgstr "V kotu"
+
+msgid "Tap, then hold to drag"
+msgstr "Tapnite in pridržite za vlečenje"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Vlečenje se nadaljuje, ko dvignete prst"
+
+msgid "Distance before dragging starts"
+msgstr "Razdalja pred začetkom vlečenja"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Drsenje s premikanjem ob pritisnjenem srednjem gumbu"
+
+msgid "The touchscreen is"
+msgstr "Zaslon na dotik je"
+
+msgid "Pen and tablet"
+msgstr "Pisalo in tablica"
+
+msgid "The pen writes on"
+msgstr "Pisalo piše na"
+
+msgid "Tablet for the left hand"
+msgstr "Tablica za levo roko"
+
+msgid "Pressure for a thick line"
+msgstr "Pritisk za debelo črto"
+
+msgid "Light"
+msgstr "Rahel"
+
+msgid "Lower button of the pen"
+msgstr "Spodnji gumb pisala"
+
+msgid "Upper button of the pen"
+msgstr "Zgornji gumb pisala"
+
+msgid "Middle click"
+msgstr "Srednji klik"
+
+msgid "The pen moves like a mouse"
+msgstr "Pisalo se premika kot miška"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Hitrost pisala kot miške"
+
+msgid "Unused at the left"
+msgstr "Neuporabljeno na levi"
+
+msgid "Unused at the top"
+msgstr "Neuporabljeno zgoraj"
+
+msgid "Width in use"
+msgstr "Uporabljena širina"
+
+msgid "Height in use"
+msgstr "Uporabljena višina"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm pri širini ali višini sega do roba tablice."
+
+msgid "Try the pen here"
+msgstr "Tukaj preizkusite pisalo"
+
+msgid "Turn the picture with the computer"
+msgstr "Obračaj sliko skupaj z računalnikom"
+
+msgid "Brightness follows the room"
+msgstr "Svetlost se prilagaja prostoru"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "V temnem prostoru se zaslon zatemni, nikoli pa ne postane svetlejši, kot ste nastavili."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Dovolim to napravo Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Takšna naprava lahko bere vse v pomnilniku. Dovolite le tisto, čemur zaupate."
+
+msgid "Once"
+msgstr "Enkrat"
+
+msgid "Always"
+msgstr "Vedno"
+
+msgid "Allowed"
+msgstr "Dovoljeno"
+
+msgid "Nothing was plugged in yet"
+msgstr "Nič še ni bilo priključeno"
+
+msgid "Printing"
+msgstr "Tiskanje"
+
+msgid "Waiting to print"
+msgstr "Čaka na tiskanje"
+
+msgid "The printer has no paper"
+msgstr "V tiskalniku ni papirja"
+
+msgid "Paper is stuck in the printer"
+msgstr "Papir se je zagozdil v tiskalniku"
+
+msgid "The printer has no ink"
+msgstr "V tiskalniku ni črnila"
+
+msgid "The printer is low on ink"
+msgstr "Tiskalniku zmanjkuje črnila"
+
+msgid "The printer is open"
+msgstr "Tiskalnik je odprt"
+
+msgid "The printer does not answer"
+msgstr "Tiskalnik se ne odziva"
+
+msgid "The printer needs you"
+msgstr "Tiskalnik potrebuje vašo pomoč"
+
+msgid "The printer is paused"
+msgstr "Tiskalnik je začasno ustavljen"
+
+msgid "Graphics cards"
+msgstr "Grafične kartice"
+
+msgid "Draws the desktop"
+msgstr "Izrisuje namizje"
+
+msgid "For games and large programs"
+msgstr "Za igre in velike programe"
+
+msgid "Appointments"
+msgstr "Dogodki"
+
+msgid "New appointment"
+msgstr "Nov dogodek"
+
+msgid "What is it?"
+msgstr "Za kaj gre?"
+
+msgid "All day"
+msgstr "Ves dan"
+
+msgid "Begins"
+msgstr "Začetek"
+
+msgid "Ends"
+msgstr "Konec"
+
+msgid "Nothing planned"
+msgstr "Nič ni načrtovano"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Remind me of appointments"
+msgstr "Opominjaj me na dogodke"
+
+msgid "So long before"
+msgstr "Koliko prej"
+
+msgid "Calendars from the web"
+msgstr "Koledarji s spleta"
+
+msgid "Address of a calendar"
+msgstr "Naslov koledarja"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Prebere se enkrat na uro, vendar ne med varčevanjem z energijo ali kjer omrežje stane denar."
+
+msgid "There is no calendar at this address"
+msgstr "Na tem naslovu ni koledarja"
+
+msgid "Folder with calendars"
+msgstr "Mapa s koledarji"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Datoteke s končnico .ics, ki jih daste tja, se prikažejo v koledarju."
+
 msgid "It did not work: {}"
 msgstr "Ni uspelo: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Za to je potreben celoten Undora OS, paket »undora«. Tu je nameščeno
 
 msgid "Install"
 msgstr "Namesti"
-
-msgid "Not now"
-msgstr "Ne zdaj"
 
 msgid "Installing {} …"
 msgstr "Nameščanje: {} …"
@@ -1086,3 +2481,15 @@ msgstr "Kaj sporoča sistem"
 
 msgid "Choose a password first"
 msgstr "Najprej izberite geslo"
+
+msgid "A picture that is there already"
+msgstr "Slika, ki je že tu"
+
+msgid "Take one with the camera"
+msgstr "Posnemite jo s kamero"
+
+msgid "Look into the camera…"
+msgstr "Poglejte v kamero …"
+
+msgid "Once more"
+msgstr "Še enkrat"

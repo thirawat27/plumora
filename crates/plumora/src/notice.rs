@@ -87,6 +87,7 @@ fn dressed<'a>(message: &'a Value, icon: &'a str, stays: bool) -> bus::Notice<'a
         category: text(message, "category"),
         entry: text(message, "desktop-entry"),
         stays,
+        ..Default::default()
     }
 }
 

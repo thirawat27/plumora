@@ -19,10 +19,13 @@ pub(in crate::shell) enum Entry {
     Timer(u64, bool),
     /// Of the settings.
     Page((settings::Page, &'static str, Word)),
-    File(PathBuf),
+    /// With whether it is a folder.
+    File(PathBuf, bool),
     /// One that is open: its number, its title and its program.
     Window(u32, String, App),
     Deed(deeds::Deed),
+    /// What an extension has found: its identifier, and that.
+    Extra(String, extras::Found),
     /// A program that is not installed.
     Try(String),
     Place(Place),
@@ -210,6 +213,10 @@ impl Shell {
         let (score, pages) = best(self.pages_for(wanted), |(_, _, word)| says(*word).max(20), OTHERS);
         add(score, Word::Settings, pages.into_iter().map(Entry::Page).collect());
 
+        let extras = self.found_by_extras();
+        let (score, extras) = best(extras, |(_, found)| find::fits(&found.title, wanted).max(1), OTHERS);
+        add(score, Word::Extensions, extras.into_iter().map(|(id, one)| Entry::Extra(id, one)).collect());
+
         let places = self.menu.places.iter().filter(|_| self.style.menu_places).cloned();
         let (score, places) = best(places, |place| find::fits(self.name_of_place(place), wanted), OTHERS);
         let recent = self.menu.recent.iter().filter(|_| self.style.menu_recent).cloned();
@@ -220,11 +227,16 @@ impl Shell {
             recent.iter().any(|recent| recent.path == *path)
                 || places.iter().any(|place| Path::new(&place.address) == path)
         };
+        // Asked once, and not whenever it is drawn.
+        let file = |path: PathBuf| {
+            let is_folder = path.is_dir();
+            Entry::File(path, is_folder)
+        };
         let files = self.files.find(wanted, 8 + 2 * OTHERS).into_iter().filter(|path| !is_known(path));
         let (of_files, files) = best(files, |path| find::fits(&name(path), wanted), 8);
         add(score, Word::Places, places.into_iter().map(Entry::Place).collect());
         add(of_recent, Word::LastFiles, recent.into_iter().map(Entry::Recent).collect());
-        add(of_files.saturating_sub(1), Word::Files, files.into_iter().map(Entry::File).collect());
+        add(of_files.saturating_sub(1), Word::Files, files.into_iter().map(file).collect());
 
         let program = typed.split_whitespace().next().unwrap_or_default();
         let is_command = self.menu.commands.binary_search_by(|name| name.as_str().cmp(program)).is_ok();
@@ -274,8 +286,9 @@ impl Shell {
             }
             Entry::Window(number, ..) => self.wishes.push(Wish::Activate(*number)),
             Entry::Deed(deed) => self.do_deed(deed),
+            Entry::Extra(id, found) => self.choose_extra(id, found),
             Entry::Try(name) => run(&["undora", "try", name]),
-            Entry::File(path) => open_file(path),
+            Entry::File(path, _) => open_file(path),
             Entry::Recent(recent) => open_file(&recent.path),
             Entry::Place(place) => run(&["gio", "open", &place.address]),
             Entry::Command(line) => self.run_line(line.clone(), in_terminal),
@@ -320,8 +333,9 @@ impl Shell {
                 let state = self.is_done(deed).map(|done| if done { Word::On } else { Word::Off });
                 ("", say(deed.name), state.map(say).unwrap_or_default())
             }
+            Entry::Extra(id, found) => ("extensions", found.title.clone(), self.about_found(id, found)),
             Entry::Try(name) => ("try", name.clone(), say(Word::TryOut)),
-            Entry::File(path) => words_of_file(path, path.is_dir(), ""),
+            Entry::File(path, is_folder) => words_of_file(path, *is_folder, ""),
             Entry::Recent(recent) => words_of_file(&recent.path, recent.is_folder, &recent.app),
             Entry::Place(place) => {
                 (place.drawing, self.name_of_place(place).to_string(), short_path(&place.address))
@@ -353,6 +367,8 @@ impl Shell {
             Entry::Hidden(_, is_open) => {
                 let icon = if *is_open { icons::EYE_OFF } else { icons::EYE };
                 ui.painter().icon(sign.center(), 18.0, icon, quiet);
+            }
+            Entry::Extra(id, found) if self.show_extra_sign(ui, id, sign.shrink(5.0), &found.icon, color) => {
             }
             _ => show_drawing(ui, sign, drawing),
         }

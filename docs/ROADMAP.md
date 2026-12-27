@@ -1,79 +1,137 @@
 # The plan
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
 
-## Now: 0.2
+- [What 0.2 has](#what-02-has)
+- [Not tried yet](#not-tried-yet)
+- [Still open in 0.2](#still-open-in-02)
+- [Left out on purpose](#left-out-on-purpose)
+- [What comes next](#what-comes-next)
+- [Other distributions](#other-distributions)
+- [Programs of others](#programs-of-others)
 
-[The design of the next Plumora](superpowers/specs/2026-12-27-plumora-next-design.md) has goals that can be measured, and four
-stages. labwc stays, and [a compositor of our own](../experiments/compositor/README.md) is tried beside it.
+## What 0.2 has
 
-**The security updates of our labwc are a duty of this project.** It brings newer copies of wlroots, libdrm, wayland and others in a folder
-of its own: `labwc/sources`. A new version of labwc or wlroots needs the patches to be adapted.
+0.2 is the first version of Plumora with a repository and packages of its own. It brings what people know from Cinnamon and
+missed here:
 
-## On other distributions
+| Part | What came in 0.2 |
+|---|---|
+| Bar | Any edge, several bars, other ones on each screen, a size, three ways to hide, and parts that people arrange. Signs of programs in the background |
+| Start menu | Favorites, folders and bookmarks, the last files, a menu for each program, and a line for commands |
+| Desktop | Icons with all steps back, and things beside them: clocks, photos, notes, programs, the month, what plays, how busy the computer is |
+| Messages | Drawn by the desktop, with buttons, answers, pictures, rules for each program, and times for "Do not disturb" |
+| Calendar | Appointments from files, from the web and your own, with reminders |
+| Lock screen | Our own, with a note for others, music, the number of messages, and a clock or pictures before it |
+| Windows | Buttons and clicks of the title bar, the menu of a window, Alt+Tab in three forms, names for workspaces, corners of the screen, gestures |
+| Look | Fonts for each use, icons, pointers and looks of others from a file, a wallpaper for each screen and for the evening, the speed of movements, a look as one file |
+| Keys and programs | Every shortcut can be changed, programs that open at login, the usual programs, what happens when something is plugged in |
+| Networks | Wi-Fi, hidden networks, cables, VPN, mobile data, a hotspot, and the login page of a hotel |
+| Sound | Balance, connectors, up to 150 %, each program, the level of the microphone, own sounds |
+| Power | Times for the cable and the battery, hibernation, staying awake, the batteries of all devices |
+| Devices | Touchpad, pen, touchscreen, sensors, Thunderbolt, the queue of the printer, the second graphics card |
+| Help | A screen reader, sticky and slow keys, clicks by resting, a pointer moved by the number pad, a flash for sounds, a magnifier of the whole screen |
+| Extensions | Programs in a closed room that add to the bar, the panel, the search, the menu of files and the desktop. [How to write one](extensions.md) |
+| Languages | 62, of which 48 were translated by a machine |
 
-Since 2026-12-27 there is [a package for each of these](installing.md), built on the distribution itself and with labwc from the same
+[The desktop](desktop.md) describes all of it, and [the changes](../CHANGELOG.md) list it one by one. [The
+design](superpowers/specs/2026-12-27-plumora-next-design.md) of 0.2 has goals that can be measured. Those that are not
+reached are below.
+
+**The security updates of our labwc are a duty of this project.** It brings newer copies of wlroots, libdrm, wayland and
+others in a folder of its own: `labwc/sources`. A new version of labwc or wlroots needs the patches to be adapted.
+
+## Not tried yet
+
+- **A real computer.** Everything was tried in virtual machines and in sessions without a screen. Nothing is known about
+  graphics cards, about sleeping and waking up, or about lost pictures. Touchpads, pens, Bluetooth, Wi-Fi, Thunderbolt,
+  sensors and batteries were imitated or not there.
+- **People.** Nobody who depends on a screen reader has used Plumora, and no native speaker has read 48 of the languages.
+- **Weeks of use**, and the same computer with KDE Plasma, GNOME and Cinnamon beside it, to compare the memory.
+- 64-bit ARM on any distribution but Debian, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
+  Manjaro, CachyOS and Nobara.
+
+## Still open in 0.2
+
+- Dragging an icon with a finger to another program: labwc and wlroots start that only for a mouse.
+- Disks that ask for a password are opened in the file manager.
+- An input method, such as for Chinese, does not work in the field for the name of an icon.
+- Windows that open again after the login come back empty and not in their old place. What was not saved is not kept.
+- The bar and the panels are like frosted glass for the wallpaper, not for the windows behind them.
+- Appointments are read from the web and not written there, and there is no login to an account of Google or Nextcloud.
+- There are no color profiles for screens, and no HDR.
+
+## Left out on purpose
+
+- **Signs of old programs for X11** on the bar (XEmbed). Wayland has no way for them, so a second program would have to run only
+  for that. Programs that use the way of today, StatusNotifierItem, have theirs.
+- **An effect for each movement of a window.** The movements of windows, which labwc draws, are on or off. The calm, usual and
+  lively ones, and their speed, are those of the desktop itself. More would make our patches larger, and each new labwc harder
+  to follow.
+- **Applets, desklets and extensions of Cinnamon** do not run here. Those of Plumora are programs outside of the desktop. They
+  cannot draw freely, and one that hangs or crashes does not take the desktop with it.
+- **A store for extensions.** Nobody checks them and there are no signatures, so there is no list that looks as if somebody did.
+- **An X11 session.** Plumora is for Wayland, and programs for X11 run through Xwayland.
+
+## What comes next
+
+1. **Three real computers**: one with Intel or AMD, one with NVIDIA, one laptop with a touchpad and a battery. What breaks there
+   comes before everything else.
+2. **Updates that come by themselves**: a package source for Ubuntu, Arch, Fedora and openSUSE, with signed packages. Only
+   Debian has one.
+3. **Native speakers** for the 48 languages, and people who use a screen reader every day.
+4. **Measuring**: memory and lost pictures beside KDE Plasma, GNOME and Cinnamon.
+5. **Windows that come back to their place**, tabs for windows, and blur of what is behind a panel. The last two would make
+   our patches much larger, so they may wait for [a compositor of our own](../experiments/compositor/README.md), which is
+   tried beside labwc. It replaces labwc only when it passes all checks, needs no more memory, and has run on three real
+   computers.
+6. The old parts leave once ours were tried on real computers: `gtklock`, `mako` and, on Undora OS, `xfdesktop`. Until then
+   `old-lock`, `old-messages` and `old-icons` in the settings bring them back.
+
+Version 1.0 brings nothing new: it is the one in which every goal of the design is met on real computers.
+
+## Other distributions
+
+There is [a package for each of these](installing.md), built on the distribution itself and with labwc from the same
 sources: Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Every change of the code is tried on each of them by
 [GitHub](../.github/workflows/ci.yml):
 
-- **Installed and removed** in a container of the distribution: every library is there, no file of another package changes, every
-  language has letters, and nothing is left behind. `undora add` brings Wine and the ways to type Chinese, Japanese and Korean.
-- **Used** in a virtual machine: the login, every view, windows, a question, the lock screen with a wrong and the right password, another
-  keyboard, Thai, the portal through which programs open files, and the labwc of the distribution where ours cannot start.
+- **Installed and removed** in a container of the distribution: every library is there, no file of another package changes,
+  every language has letters, and nothing is left behind. `undora add` brings Wine and the ways to type Chinese, Japanese and
+  Korean.
+- **Used** in a virtual machine: the login, every view, windows, a question, the lock screen with a wrong and the right
+  password, another keyboard, Thai, the portal through which programs open files, and the labwc of the distribution where
+  ours cannot start.
 
-**Not tried yet:** a real computer, a graphics card, 64-bit ARM on any of them but Debian, what is built on them, such as Linux Mint,
-Manjaro, CachyOS and Nobara, and SELinux on Fedora, which the virtual machine does not turn on.
+**What it costs.** Our labwc uses the libraries of the distribution. Ubuntu and Fedora keep them for the life of a version.
+Arch and Tumbleweed change them at any time; the session then takes their own labwc until there is a new package.
 
-**What it costs.** Our labwc uses the libraries of the distribution. Ubuntu and Fedora keep them for the life of a version. Arch and
-Tumbleweed change them at any time; the session then takes their own labwc until there is a new package. A package repository
-for each one, from which updates come by themselves, does not exist yet, except for Debian.
+**Others need more:** Ubuntu 24.04 and Debian 12 have libraries that are too old for our labwc or for the desktop, and Fedora
+43 has no gtklock. NixOS, Void, Gentoo and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no
+systemd, on which the session relies.
 
-**Others need more:** Ubuntu 24.04 and Debian 12 have libraries that are too old for our labwc or for the desktop, and Fedora 43 has no
-gtklock. NixOS, Void, Gentoo and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no systemd, on
-which the session relies.
+## Programs of others
 
-## More parts of its own
-
-Wished by the owner on 2026-12-27, and put off on the same day: **nothing is replaced for now**, and Plumora keeps using good
-programs of others. The bar, the menu, the panel, the overview, the settings, the emoji, the keyboard on the screen, the
-icons and the questions are our own already. If it comes to that, this is the order in which it pays:
+Plumora keeps using good programs of others, and replaces one only where that pays. This is the order in which it would:
 
 | | Part | Today | Why our own |
 |---|---|---|---|
-| 1 | Icons on the desktop | **Our own** since 2026-12-27, see below. `xfdesktop` stays installed on Undora OS | Seen all day, and a plain Debian had none, because `xfdesktop` paints over our wallpaper there |
-| 2 | Lock screen | `gtklock`, with our look | One screen with the login, which is our own already: all languages, the keyboard on the screen, music |
-| 3 | Password of the administrator | `mate-polkit` | The look and the words of the desktop where people must trust what they see |
-| 4 | Questions and progress | **Our own** since 2026-12-27, see `undora_shared::page`. `zenity` still chooses files and folders | The same look as the settings, and no program to start for each question |
-| 5 | Messages | **Our own** since 2026-12-28. `mako` stays installed, for the setting `old-messages` and while the desktop does not run | Answers and several buttons in a message, and one list with the panel |
-| 6 | Clipboard history and other lists | `fuzzel` | Pictures and pinned entries, in the look of the start menu |
-| 7 | Networks and sound in detail | `nm-connection-editor`, `pavucontrol` | Pages of the settings instead of windows of their own |
-| 8 | Pen for screenshots | `swappy`, `slurp` | Choose, draw and save in one step |
-| 9 | Task manager | `xfce4-taskmanager` | Grows out of the page "Resources" |
-| 10 | File manager | `Thunar` of Xfce | The largest of them, and only when all others are done. Restore points and backups could be part of it |
+| 1 | Password of the administrator | `mate-polkit` | The look and the words of the desktop where people must trust what they see |
+| 2 | Clipboard history | `cliphist`, shown by `fuzzel` | Pictures and pinned entries, in the look of the start menu |
+| 3 | Pen for screenshots | `slurp`, `swappy` | Choose, draw and save in one step |
+| 4 | Networks of a company or a school, sound in detail | `nm-connection-editor`, `pavucontrol` | What remains beside the pages of the settings |
+| 5 | Task manager | `xfce4-taskmanager` | Grows out of the page "Resources" |
+| 6 | File manager | `Thunar` of Xfce | The largest of them, and only when all others are done |
 
 - **One at a time**, each in a version of its own. The old part stays installed until the new one does everything that
   people use of it, and can be brought back with one setting.
-- **The lock screen and the password** protect the computer. They come only after a security review and tests with a
-  program that crashes, a screen that is unplugged, and wrong passwords.
+- **The password of the administrator** comes only after a security review and tests that attack it, as
+  [the lock screen](superpowers/specs/2026-12-28-lock-screen-design.md) had.
 - **Memory** is measured before and after. A part that needs more than the one it replaces has to be worth it.
 - **What stays with others:** labwc and wlroots with our patches, Firefox, the store, the installer Calamares, printing,
-  scanning, KDE Connect, and the programs for text, pictures, music and PDF. Others maintain them well, Debian brings
-  their security updates, and none of them is what makes Undora different.
+  scanning, KDE Connect, and the programs for text, pictures, music and PDF. Others maintain them well, the distribution brings
+  their security updates, and none of them is what makes Plumora different.
 
-**The icons on the desktop** are drawn by `plumora` in a view of their own (`shell/desk.rs`, `wayland/icons.rs`), and
-everything that touches a file is in `files.rs`. Several can be chosen, moved, opened, copied, thrown away and dragged to
-other programs and back (`wayland/transfer.rs`); a name is written on the desktop itself; the last steps can be taken back.
-Disks come from udisks2 or GIO, small pictures from tumbler or from us. They begin at the right in Arabic, Persian and Hebrew,
-and what finds no room is behind the last one. Thunar does what needs a window: properties, another app.
-
-On Undora OS without a graphics card the desktop held 105 MB with the first version of them and 76 MB without, and the whole
-system went from 555 to 516 MB, because `xfdesktop` does not run any more (2026-12-27); what draws them goes back one second
-after the last use. With 5000 files on the desktop it needs about 45 MB more. A computer with a graphics card has not been
-measured yet.
-
-`old-icons=yes` in the settings brings `xfdesktop` back on Undora OS. It can go once ours were tried on real computers.
-Still missing:
-
-- dragging with a finger to other programs: labwc and wlroots start that only for a mouse
-- disks that ask for a password: they are opened in the file manager
-- an input method, such as for Chinese, in the field for a name
+What the icons on the desktop cost was measured on Undora OS without a graphics card on 2026-12-27: the desktop held 105 MB
+with the first version of them and 76 MB without, and the whole system went from 555 to 516 MB, because `xfdesktop` does not
+run any more. With 5000 files on the desktop it needs about 45 MB more. The parts that came after them are not in these numbers.

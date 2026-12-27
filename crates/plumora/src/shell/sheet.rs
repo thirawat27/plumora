@@ -40,11 +40,12 @@ static SPACES: [Shortcut; 5] = [
     on(Word::NextScreen, &["W-grave"]),
     on(Word::WindowToScreen, &["W-o"]),
 ];
-static DESKTOP: [Shortcut; 10] = [
+static DESKTOP: [Shortcut; 11] = [
     on(Word::StartMenu, &["Super_L"]),
     on(Word::RunCommand, &["A-F2"]),
     on(Word::QuickPanel, &["W-a"]),
-    on(Word::Tray, &["W-b"]),
+    on(Word::ToBar, &["W-b"]),
+    on(Word::Tray, &["W-S-b"]),
     on(Word::Messages, &["W-n"]),
     on(Word::Settings, &["W-i"]),
     on(Word::Files, &["W-e"]),
@@ -52,7 +53,7 @@ static DESKTOP: [Shortcut; 10] = [
     on(Word::Lock, &["W-l"]),
     on(Word::KeysPage, &["W-slash"]),
 ];
-static TOOLS: [Shortcut; 9] = [
+static TOOLS: [Shortcut; 10] = [
     on(Word::Emoji, &["W-period"]),
     on(Word::ScreenKeys, &["C-W-o"]),
     on(Word::ClipboardKept, &["W-v"]),
@@ -62,6 +63,7 @@ static TOOLS: [Shortcut; 9] = [
     on(Word::DrawOnPicture, &["W-S-d"]),
     on(Word::PickColor, &["W-S-c"]),
     on(Word::Record, &["W-S-r"]),
+    on(Word::ScreenReader, &["W-A-r"]),
 ];
 
 /// All of them. A group can have more than one part.
@@ -106,6 +108,9 @@ static MORE: [(Word, &[Shortcut]); 4] = [
             on(Word::DarkerScreen, &["XF86MonBrightnessDown"]),
             on(Word::KeyLight, &["XF86KbdBrightnessUp", "XF86KbdBrightnessDown"]),
             on(Word::KeyLight, &["XF86KbdLightOnOff"]),
+            on(Word::Touchpad, &["XF86TouchpadToggle"]),
+            on(Word::Touchpad, &["XF86TouchpadOn", "XF86TouchpadOff"]),
+            on(Word::TurnsItself, &["XF86RotationLockToggle"]),
         ],
     ),
 ];
@@ -140,7 +145,10 @@ pub(super) fn entries() -> &'static [Entry] {
             let is_one = deeds.windows(2).all(|two| two[0] == two[1]);
             for (deed, key) in deeds.into_iter().zip(shortcut.keys) {
                 let sign = match cap(key.rsplit('-').next().unwrap_or(key)) {
-                    Cap::Key(sign) if !is_one => Some(sign.trim_start_matches("Keys ").to_string()),
+                    Cap::Key(sign) if !is_one => {
+                        let short = ["Keys ", "Touchpad "].iter().find_map(|start| sign.strip_prefix(start));
+                        Some(short.unwrap_or(&sign).to_string())
+                    }
                     _ => None,
                 };
                 let entry = Entry { deed, group, word: shortcut.word, sign };
@@ -160,7 +168,7 @@ const OWN: usize = 2;
 
 const HEAD: f32 = 36.0;
 const TITLE: f32 = 27.0;
-const LINE: f32 = 24.0;
+const LINE: f32 = 23.5;
 const GAP: f32 = 10.0;
 /// Between two columns, and the least width of both with which there are two.
 const BETWEEN: f32 = 32.0;
@@ -305,6 +313,7 @@ impl Shell {
         self.write(ui, self.turn(area, title), self.say(Word::KeysPage), bold, color);
         let place = self.turn(area, rect(area.max.x - 34.0, area.min.y - 6.0, 34.0, 34.0));
         let close = spot(ui, "close", place, false);
+        named(ui, &close, self.say(Word::Close));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if close.clicked {
             self.open = None;
@@ -318,7 +327,10 @@ impl Shell {
         let high = columns.iter().map(|groups| height(groups)).fold(0.0, f32::max);
         ui.at(Id::new("shortcuts"), list, |ui| {
             let scroll = Scroll::vertical();
-            self.scroll_by_key(ui, &scroll, high - list.height());
+            // With a screen reader the arrow keys go from one to the next.
+            if !ui.ctx.accessibility() {
+                self.scroll_by_key(ui, &scroll, high - list.height());
+            }
             roll(ui, &scroll, list.height(), |ui| {
                 let all = ui.allocate(vec2(ui.available_width(), high));
                 // The bar for scrolling stands beside them.
@@ -402,6 +414,14 @@ impl Shell {
             top = title.max.y;
             for (name, caps) in lines {
                 let row = rect(column.min.x, top, column.width(), LINE);
+                if ui.ctx.accessibility() {
+                    let keys = caps.iter().map(|cap| match cap {
+                        Cap::Key(name) => name.as_str(),
+                        Cap::Sign(sign) => sign,
+                    });
+                    let words = format!("{name}: {}", keys.collect::<Vec<&str>>().join(" "));
+                    told::passage_of(ui, &words, row, &words);
+                }
                 let free = row.width() - self.show_caps(ui, row, caps) - 12.0;
                 let place = self.turn(row, rect(row.min.x, row.min.y, free, LINE));
                 let style = fitting(ui, name, free);

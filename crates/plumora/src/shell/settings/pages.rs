@@ -117,11 +117,14 @@ impl Shell {
             Page::Accessibility => self.accessibility_page(&mut card),
             Page::Language => {}
             Page::Display => self.display_page(&mut card),
-            Page::Sound => self.sound_page(&mut card),
+            Page::Sound => self.sound_cards(&mut card),
             Page::Mouse => self.mouse_page(&mut card),
+            Page::Touchpad => self.touchpad_page(&mut card),
+            Page::Pen => self.pen_page(&mut card),
             Page::Keyboard => self.keyboard_page(&mut card),
             Page::Connections => self.connections_page(&mut card),
             Page::Phones => self.phones_page(&mut card),
+            Page::Thunderbolt => self.thunder_page(&mut card),
             Page::Power => self.power_page(&mut card),
             Page::Apps => self.apps_page(&mut card),
             Page::Startup => self.startup_page(&mut card),
@@ -129,11 +132,15 @@ impl Shell {
             Page::Storage => self.storage_page(&mut card),
             Page::Resources => self.resources_page(&mut card),
             Page::Time => self.time_page(&mut card),
+            Page::Calendar => self.calendar_page(&mut card),
             Page::Account => self.account_page(&mut card),
             Page::Privacy => self.privacy_page(&mut card),
             Page::Ai => self.ai_page(&mut card),
             Page::Care => self.care_page(&mut card),
             Page::About => self.about_page(&mut card),
+            // They draw themselves.
+            Page::Extensions | Page::Things => {}
+            Page::Lock => self.lock_page(&mut card),
         }
         cards
     }
@@ -142,6 +149,7 @@ impl Shell {
         match row {
             Row::Switch(word, ..) | Row::Pick(word, ..) => self.is_there(*word),
             Row::Door(door) => self.is_there(PAGES[*door].1),
+            Row::Below(page) => self.has_page(*page),
             _ => true,
         }
     }
@@ -327,6 +335,9 @@ impl Shell {
     }
 
     fn accessibility_page(&self, card: Add) {
+        let is_there = crate::reader::is_installed();
+        let note = if is_there { Word::ReaderNote } else { Word::ReaderMissing };
+        card(self.rows([Act::ScreenReader]), Some(note));
         card(self.rows([Act::TextSize]), Some(Word::TextNote));
         card(self.rows([Act::PointerSize, Act::FindPointer, Act::Contrast, Act::Animations]), None);
         let hands = &self.settings.hands;
@@ -392,6 +403,8 @@ impl Shell {
             rows.push(Row::Switch(Word::Mirror, own.mirrors, Act::Mirror));
         }
         rows.extend(self.row(Act::VariableRate));
+        rows.extend(self.touch_row());
+        rows.extend(self.row(Act::TurnsItself));
         if let Some(brightness) = self.brightness {
             rows.push(Row::Slide(
                 Word::Brightness,
@@ -401,48 +414,13 @@ impl Shell {
             ));
         }
         card(rows, None);
+        card(self.rows([Act::LightOfRoom]), Some(Word::LightOfRoomNote));
         let warmth = self.style.warmth;
         let mut rows = self.rows([Act::Night, Act::WarmEvening]);
         // To the right it becomes warmer, which are fewer kelvin.
         let place = (5500 - warmth.min(5500)) as f32 / 3000.0;
         rows.insert(1, Row::Slide(Word::Warmth, place, format!("{warmth} K"), Act::Warmth));
         card(rows, Some(Word::EveningNote));
-    }
-
-    fn sound_page(&self, card: Add) {
-        let own = &self.settings;
-        let name = |devices: &[Device]| {
-            let chosen = devices.iter().find(|device| device.chosen);
-            chosen.map_or(self.say(Word::Missing).to_string(), |device| device.name.clone())
-        };
-        let out = self.say(Word::PlayOn).to_string();
-        card(
-            vec![
-                Row::Slide(
-                    Word::Volume,
-                    self.volume,
-                    percent((self.volume * 100.0).round() as u32),
-                    Act::Volume,
-                ),
-                Row::List(out, name(&own.sound[0]), Act::Output),
-            ],
-            None,
-        );
-        let with = self.say(Word::ListenWith).to_string();
-        let mut rows = vec![Row::List(with, name(&own.sound[1]), Act::Input)];
-        if let Some(hearing) = own.hearing {
-            rows.insert(
-                0,
-                Row::Slide(
-                    Word::Microphone,
-                    hearing,
-                    percent((hearing * 100.0).round() as u32),
-                    Act::Hearing,
-                ),
-            );
-        }
-        card(rows, None);
-        card(self.row(Act::Sounds).into_iter().chain([Row::Door(2)]).collect(), None);
     }
 
     fn mouse_page(&self, card: Add) {
@@ -456,10 +434,10 @@ impl Shell {
         card(rows, None);
         let text = format!("{:+.0}", speed * 100.0);
         let mut rows = vec![Row::Slide(Word::PointerSpeed, (speed + 1.0) / 2.0, text, Act::Speed)];
-        rows.extend(self.rows([Act::Faster, Act::Double, Act::Left, Act::Middle]));
+        rows.extend(self.rows([Act::Faster, Act::Double, Act::DragFrom, Act::Left, Act::Middle]));
         card(rows, None);
-        card(self.rows([Act::Wheel, Act::Natural]), Some(Word::NaturalNote));
-        card(self.rows([Act::Tap, Act::Typing]), None);
+        card(self.rows([Act::Wheel, Act::HeldScroll, Act::Natural]), Some(Word::NaturalNote));
+        card(vec![Row::Below(Page::Touchpad), Row::Below(Page::Pen)], None);
     }
 
     fn keyboard_page(&self, card: Add) {
@@ -478,7 +456,7 @@ impl Shell {
     fn connections_page(&self, card: Add) {
         card(vec![Row::Networks(self.networks_height())], None);
         card(vec![Row::Door(0), Row::Door(1), Row::Door(3)], None);
-        card(vec![Row::Below(Page::Phones)], None);
+        card(vec![Row::Below(Page::Phones), Row::Below(Page::Thunderbolt)], None);
     }
 
     fn phones_page(&self, card: Add) {
@@ -543,6 +521,7 @@ impl Shell {
             rows.insert(0, Row::Pick(Word::LidClosed, button(0), Act::Lid));
         }
         card(rows, None);
+        card(self.rows([Act::LeaveTime]), Some(Word::LeaveNote));
     }
 
     fn apps_page(&self, card: Add) {
@@ -624,6 +603,7 @@ impl Shell {
         let day = |day: usize| (self.language.long_day(day).to_string(), day == self.language.first_day);
         let mut rows = vec![Row::Pick(Word::WeekStart, WEEK_STARTS.map(day).to_vec(), Act::WeekStart)];
         rows.extend(self.row(Act::WeekNumbers));
+        rows.push(Row::Below(Page::Calendar));
         if self.language.has_two_years() {
             let year = |since_christ: bool| {
                 let mut language = self.language.clone();
@@ -651,7 +631,33 @@ impl Shell {
         let mut rows = vec![Row::Switch(Word::RecentFiles, own.recent, Act::Recent)];
         rows.extend(self.row(Act::Clipboard));
         card(rows, Some(Word::ClipboardNote));
-        card(vec![Row::Door(9)], None);
+        card(vec![Row::Below(Page::Lock), Row::Door(9)], None);
+    }
+
+    fn lock_page(&self, card: Add) {
+        let style = &self.style;
+        let mut rows = self.rows([Act::Saver]);
+        if style.lock_saver == 2 {
+            let folder = style.lock_folder.as_deref().and_then(Path::file_name);
+            let folder = folder.map(|name| name.to_string_lossy().into_owned());
+            rows.push(Row::Ask(Word::SaverFolder, folder.unwrap_or_default(), Act::SaverFolder));
+        }
+        if style.lock_saver > 0 {
+            rows.extend(self.row(Act::Grace));
+        }
+        card(rows, Some(Word::SaverNote));
+        let mut rows = self.rows([Act::LockClock]);
+        if style.lock_clock > 0 {
+            rows.extend(self.rows([Act::ClockSize, Act::LockSeconds]));
+        }
+        rows.extend(self.row(Act::LockDate));
+        card(rows, None);
+        card(
+            vec![Row::Ask(Word::LockNote, style.lock_note.clone(), Act::LockNote)],
+            Some(Word::LockNoteNote),
+        );
+        card(self.rows([Act::LockBlurred, Act::LockMusic, Act::LockMissed, Act::LockWays]), None);
+        card(self.rows([Act::OldLock]), None);
     }
 
     fn ai_page(&self, card: Add) {
@@ -683,7 +689,7 @@ impl Shell {
             let abouts = [Word::AskFirstAbout, Word::HelperAbout, Word::AutomaticAbout];
             let mut rows = vec![Row::Pick(Word::AiLevel, names, Act::AiLevel)];
             if level > 0 {
-                let end = Now::at(until as i64).time(self.style.half_days);
+                let end = Now::at(until as i64 + clock::offset()).time(self.style.half_days);
                 rows.push(Row::Ask(Word::StopAi, self.say(Word::Until).replace("{}", &end), Act::StopAi));
             }
             card(rows, Some(abouts[level]));
@@ -706,7 +712,10 @@ impl Shell {
             Row::Fact(word.map_or("Linux".to_string(), |word| self.name(word)), fact.clone())
         });
         card(facts.collect(), None);
+        card(self.graphics_rows(), None);
         card(vec![Row::Ask(Word::ComputerName, own.host.clone(), Act::HostName)], None);
+        let state = if own.reported { self.name(Word::Copied) } else { String::new() };
+        card(vec![Row::Ask(Word::CopyReport, state, Act::CopyReport)], Some(Word::ReportNote));
         card(vec![Row::Door(14)], None);
     }
 
@@ -877,15 +886,17 @@ mod tests {
         assert!(shell.language.has_two_years(), "the count of the years needs a language with two");
         let act_of = |row: &Row| match row {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
-            Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
+            Row::List(_, _, act) | Row::Colors(_, _, _, act) | Row::Ask(_, _, act) => Some(*act),
             Row::TitleBar => Some(Act::TitleButtons),
             Row::Bars => Some(Act::MoreBars),
             Row::BarParts(_) => Some(Act::BarParts),
             Row::SpaceName(index) => Some(Act::SpaceName(*index)),
             _ => None,
         };
-        // Rows that need something: a border, a second color, colors in the letters, two screens.
+        // Rows that need something: a border, a second color, colors in the letters, pictures before the lock, two
+        // screens.
         (shell.style.fit, shell.style.gradient, shell.style.smoothing) = (1, 1, 2);
+        shell.style.lock_saver = 2;
         for (number, name) in [(1, "DP-1"), (2, "DP-2")] {
             shell.output(number).name = name.to_string();
         }
@@ -929,5 +940,64 @@ mod tests {
                 assert!(!shell.pages_for(&shell.say(word).to_lowercase()).is_empty(), "{word:?}");
             }
         }
+    }
+
+    #[test]
+    fn every_page_can_be_heard_and_reached_with_the_keyboard() {
+        let mode = system::Mode { size: (1366, 768), rate: 60_000 };
+        let screen = |name: &str| Screen {
+            name: name.to_string(),
+            title: name.to_string(),
+            on: true,
+            modes: vec![mode],
+            mode: Some(mode),
+            scale: 100,
+            ..Default::default()
+        };
+        let way = |name: &str| {
+            let mut way = system::pipes::Way::default();
+            (way.name, way.chosen, way.volumes) = (name.to_string(), true, vec![0.5; 2]);
+            way.channels = ["FL", "FR"].map(str::to_string).to_vec();
+            way
+        };
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        let all: Vec<Page> = shell.pages_for("").iter().map(|(page, ..)| *page).collect();
+        for page in all.iter().chain(BELOW.iter().map(|(page, _)| page)) {
+            // Not by `turn_to`, which asks this computer about itself.
+            (shell.settings.page, shell.settings.list) = (*page, None);
+            (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
+            let own = &mut shell.sound.now;
+            (own.there, own.outputs, own.inputs) = (true, vec![way("Speakers")], vec![way("Microphone")]);
+            shell.settings.openers = KINDS.iter().map(|_| Doers::default()).collect();
+            (shell.settings.text_size, shell.settings.read) = (100, Some(*page));
+            let parts = told::tests::go_through(&mut shell, View::Settings);
+            if *page == Page::Accessibility {
+                let (now, ends) = told::tests::slider(&parts, "Text size");
+                assert_eq!((now, ends.place(ends.0), ends.place(ends.1)), (100.0, 0.0, 1.0));
+            }
+            // More than the list of the pages and the way out.
+            let more = parts.iter().rposition(|part| part.node.name == "Close").unwrap();
+            assert!(parts.len() > more + 1, "{page:?} says nothing");
+        }
+    }
+
+    #[test]
+    fn every_list_can_be_heard() {
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        for act in [Act::Font, Act::Layout, Act::Language, Act::Startup(0), Act::DateForm, Act::Opener(0)] {
+            shell.settings.page = Page::Language;
+            shell.settings.fonts = ["Noto Sans", "Noto Serif"]
+                .map(|name| crate::letters::Family { name: name.to_string(), fits: true, is_even: false })
+                .to_vec();
+            (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
+            shell.settings.read = Some(Page::Language);
+            told::tests::go_through(&mut shell, View::Settings);
+        }
+        shell.settings.list = None;
+        shell.settings.search = "text".to_string();
+        let parts = told::tests::go_through(&mut shell, View::Settings);
+        assert!(parts.iter().any(|part| part.is_news));
     }
 }

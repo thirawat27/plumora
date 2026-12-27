@@ -18,6 +18,10 @@ impl Shell {
         side: Option<f32>,
     ) -> f32 {
         let side = side.unwrap_or(if self.language.starts_right() { 1.0 } else { 0.0 });
+        if color.is_some() {
+            // All of it, also what does not fit.
+            told::tell_text(ui, rect(place.min.x, top + 1.0, width, style.size), text, &style);
+        }
         for line in text.lines() {
             if line.trim().is_empty() {
                 top += style.size * 0.6;

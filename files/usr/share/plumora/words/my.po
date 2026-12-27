@@ -10,12 +10,6 @@ msgstr "တစ်တန်းတည်း"
 msgid "One at a time"
 msgstr "တစ်ခုချင်း"
 
-msgid "Corner of the screen opens all windows"
-msgstr "ဖန်သားပြင်​ထောင့်က ဝင်းဒိုး​အားလုံးကို ဖွင့်ပေးသည်"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "မြှားကို ဘယ်ဘက်​အပေါ်ထောင့်သို့ ရွှေ့ပါ။"
-
 msgid "Faster pictures in games"
 msgstr "ဂိမ်းများတွင် ပိုမြန်သော ရုပ်ပုံများ"
 
@@ -526,9 +520,6 @@ msgstr "အရောင်ပါ ဘောင်"
 msgid "Number of workspaces"
 msgstr "အလုပ်ခွင် အရေအတွက်"
 
-msgid "Swipe with three fingers"
-msgstr "လက်သုံးချောင်းဖြင့် ပွတ်ဆွဲရန်"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T ဖြင့် ပြောင်းနိုင်သည်။ Super+မြှားကီးများက စီထားသော​ဝင်းဒိုးကို ရွှေ့ပြီး Super+F က မျှောထား​ပေးသည်။"
 
@@ -991,6 +982,1413 @@ msgstr "ဤဗားရှင်းတွင်သာ"
 msgid "Only in the file of today"
 msgstr "ယခုဖိုင်တွင်သာ"
 
+msgid "Font of titles"
+msgstr "ခေါင်းစဉ်များ၏ ဖောင့်"
+
+msgid "Font of documents"
+msgstr "စာရွက်စာတမ်းများ၏ ဖောင့်"
+
+msgid "Font of code and the terminal"
+msgstr "ကုဒ်နှင့် တာမီနယ်၏ ဖောင့်"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "ဖွင့်ထားသော တာမီနယ်သည် အသစ်မဖွင့်မချင်း ၎င်း၏ဖောင့်ကို ထားသည်။"
+
+msgid "As in the interface"
+msgstr "အင်တာဖေ့စ်အတိုင်း"
+
+msgid "Smooth letters"
+msgstr "စာလုံးများ ချောမွေ့စေရန်"
+
+msgid "In gray"
+msgstr "မီးခိုးရောင်"
+
+msgid "In color"
+msgstr "အရောင်"
+
+msgid "Fit letters to the pixels"
+msgstr "စာလုံးများကို ပစ်ဇယ်နှင့် ကိုက်ညှိရန်"
+
+msgid "Slightly"
+msgstr "အနည်းငယ်"
+
+msgid "Fully"
+msgstr "အပြည့်"
+
+msgid "Order of the colors in a pixel"
+msgstr "ပစ်ဇယ်တစ်ခုရှိ အရောင်များ၏ အစဉ်"
+
+msgid "Kind of movement"
+msgstr "လှုပ်ရှားမှု အမျိုးအစား"
+
+msgid "Calm"
+msgstr "ငြိမ်သက်"
+
+msgid "Usual"
+msgstr "ပုံမှန်"
+
+msgid "Lively"
+msgstr "တက်ကြွ"
+
+msgid "Speed of movement"
+msgstr "လှုပ်ရှားမှု အမြန်နှုန်း"
+
+msgid "Icons"
+msgstr "အိုင်ကွန်များ"
+
+msgid "Shape of the pointer"
+msgstr "မြှားပုံသဏ္ဌာန်"
+
+msgid "Look of programs"
+msgstr "ပရိုဂရမ်များ၏ အသွင်အပြင်"
+
+msgid "Add from a file"
+msgstr "ဖိုင်မှ ထည့်ရန်"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "tar သို့မဟုတ် zip အဖြစ် ထုပ်ထားသော အိုင်ကွန်၊ မြှားနှင့် ပရိုဂရမ် အသွင်အပြင်များ။"
+
+msgid "Nothing in this file can be added"
+msgstr "ဤဖိုင်ထဲမှ ဘာမျှ ထည့်၍ မရပါ"
+
+msgid "Stretched"
+msgstr "ဆွဲဆန့်ထား"
+
+msgid "Side by side"
+msgstr "ဘေးချင်းယှဉ်"
+
+msgid "Across all screens"
+msgstr "ဖန်သားပြင်အားလုံးကို ဖြတ်၍"
+
+msgid "Into a second color"
+msgstr "ဒုတိယအရောင်သို့ ရောစပ်ရန်"
+
+msgid "Second color"
+msgstr "ဒုတိယအရောင်"
+
+msgid "In random order"
+msgstr "ကျပန်းအစဉ်ဖြင့်"
+
+msgid "Another picture in the evening"
+msgstr "ညနေတွင် အခြားရုပ်ပုံ"
+
+msgid "On this screen"
+msgstr "ဤဖန်သားပြင်တွင်"
+
+msgid "All"
+msgstr "အားလုံး"
+
+msgid "As on all"
+msgstr "အားလုံးအတိုင်း"
+
+msgid "Save this look as a file"
+msgstr "ဤအသွင်ကို ဖိုင်အဖြစ် သိမ်းရန်"
+
+msgid "Take a look from a file"
+msgstr "ဖိုင်မှ အသွင်ယူရန်"
+
+msgid "Stay awake"
+msgstr "နိုးနေစေရန်"
+
+msgid "Dim the screen after"
+msgstr "ဖန်သားပြင် မှိန်မည့်အချိန်"
+
+msgid "When nobody is there"
+msgstr "မည်သူမျှ မရှိချိန်"
+
+msgid "Plugged in"
+msgstr "ပလပ်ထိုးထားချိန်"
+
+msgid "On battery"
+msgstr "ဘက်ထရီသုံးချိန်"
+
+msgid "When the battery is almost empty"
+msgstr "ဘက်ထရီ ကုန်ခါနီးချိန်"
+
+msgid "Hibernate"
+msgstr "ဟိုက်ဘာနိတ်"
+
+msgid "Sleep, then hibernate"
+msgstr "အိပ်စက်ပြီး ဟိုက်ဘာနိတ်"
+
+msgid "Keyboard light"
+msgstr "ကီးဘုတ်မီး"
+
+msgid "Programs in the background"
+msgstr "နောက်ခံပရိုဂရမ်များ"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "ချတ်ကဲ့သို့ ပရိုဂရမ်များ လုပ်ဆောင်နေသည်ကို ဤနေရာတွင် ပြသည်။ နေရာမဆံ့သည်များ မြှားနောက်တွင် ရှိသည်။"
+
+msgid "Where each sign stands"
+msgstr "အိုင်ကွန်တစ်ခုစီ၏ နေရာ"
+
+msgid "On the bar"
+msgstr "လုပ်ငန်းဘားပေါ်"
+
+msgid "Behind the arrow"
+msgstr "မြှားနောက်တွင်"
+
+msgid "No program shows a sign now"
+msgstr "ယခု ပရိုဂရမ် မည်သည်မျှ အိုင်ကွန် မပြပါ"
+
+msgid "This program does not answer"
+msgstr "ဤပရိုဂရမ် မတုံ့ပြန်ပါ"
+
+msgid "There is nothing in this menu"
+msgstr "ဤမီနူးတွင် ဘာမျှ မရှိပါ"
+
+msgid "Places"
+msgstr "နေရာများ"
+
+msgid "Recent files"
+msgstr "မကြာမီက ဖိုင်များ"
+
+msgid "Clear this list"
+msgstr "ဤစာရင်းကို ရှင်းရန်"
+
+msgid "Nothing here yet"
+msgstr "ဤနေရာတွင် ဘာမျှ မရှိသေးပါ"
+
+msgid "New"
+msgstr "အသစ်"
+
+msgid "Add to favorites"
+msgstr "အနှစ်သက်ဆုံးများသို့ ထည့်ရန်"
+
+msgid "Remove from favorites"
+msgstr "အနှစ်သက်ဆုံးများမှ ဖယ်ရှားရန်"
+
+msgid "Put on the desktop"
+msgstr "ဒက်စ်တော့ပေါ် တင်ရန်"
+
+msgid "No longer open at login"
+msgstr "ဝင်ချိန်တွင် ဆက်မဖွင့်ရန်"
+
+msgid "Hide from the menu"
+msgstr "မီနူးမှ ဝှက်ရန်"
+
+msgid "Show in the menu"
+msgstr "မီနူးတွင် ပြရန်"
+
+msgid "Hidden apps"
+msgstr "ဝှက်ထားသော အက်ပ်များ"
+
+msgid "Remove this app"
+msgstr "ဤအက်ပ်ကို ဖြုတ်ရန်"
+
+msgid "Open with the other graphics card"
+msgstr "အခြား ဂရပ်ဖစ်ကတ်ဖြင့် ဖွင့်ရန်"
+
+msgid "Name"
+msgstr "အမည်"
+
+msgid "Icon"
+msgstr "အိုင်ကွန်"
+
+msgid "Command"
+msgstr "အမိန့်"
+
+msgid "Category"
+msgstr "အမျိုးအစား"
+
+msgid "Save"
+msgstr "သိမ်းရန်"
+
+msgid "Undo all changes"
+msgstr "ပြောင်းလဲမှုအားလုံး ပြန်ဖျက်ရန်"
+
+msgid "Run a command"
+msgstr "အမိန့် လုပ်ဆောင်ရန်"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab က ဖြည့်စွက်ပြီး Ctrl+Enter က တာမီနယ်တွင် လုပ်ဆောင်သည်။"
+
+msgid "There is no program “{}”."
+msgstr "“{}” ပရိုဂရမ် မရှိပါ။"
+
+msgid "Show in its folder"
+msgstr "၎င်း၏ဖိုင်တွဲတွင် ပြရန်"
+
+msgid "Open with {}"
+msgstr "{} ဖြင့် ဖွင့်ရန်"
+
+msgid "Remove from this list"
+msgstr "ဤစာရင်းမှ ဖယ်ရှားရန်"
+
+msgid "Width of the start menu"
+msgstr "စတင်မီနူး အကျယ်"
+
+msgid "Height of the start menu"
+msgstr "စတင်မီနူး အမြင့်"
+
+msgid "Columns in the start menu"
+msgstr "စတင်မီနူးရှိ ကော်လံများ"
+
+msgid "Icons in the start menu"
+msgstr "စတင်မီနူးရှိ အိုင်ကွန်များ"
+
+msgid "Most used apps first"
+msgstr "အသုံးအများဆုံး အက်ပ်များ အရင်"
+
+msgid "Favorites in the start menu"
+msgstr "စတင်မီနူးတွင် အနှစ်သက်ဆုံးများ"
+
+msgid "Categories in the start menu"
+msgstr "စတင်မီနူးတွင် အမျိုးအစားများ"
+
+msgid "Places in the start menu"
+msgstr "စတင်မီနူးတွင် နေရာများ"
+
+msgid "Recent files in the start menu"
+msgstr "စတင်မီနူးတွင် မကြာမီက ဖိုင်များ"
+
+msgid "Title bars"
+msgstr "ခေါင်းစဉ်ဘားများ"
+
+msgid "Workspaces"
+msgstr "အလုပ်ခွင်များ"
+
+msgid "Corners and gestures"
+msgstr "ထောင့်နှင့် လက်ဟန်များ"
+
+msgid "Order of the buttons"
+msgstr "ခလုတ်များ အစဉ်"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "ခလုတ်တစ်ခု ရွေးပြီး မြှားများဖြင့် ရွှေ့ပါ သို့မဟုတ် ဖယ်ပါ။"
+
+msgid "Double click on the title"
+msgstr "ခေါင်းစဉ်ကို နှစ်ချက်နှိပ်ခြင်း"
+
+msgid "Middle click on the title"
+msgstr "ခေါင်းစဉ်ကို အလယ်ကလစ်"
+
+msgid "Right click on the title"
+msgstr "ခေါင်းစဉ်ကို ညာကလစ်"
+
+msgid "Wheel on the title"
+msgstr "ခေါင်းစဉ်ပေါ်တွင် မောက်စ်ဘီး"
+
+msgid "Fill the screen"
+msgstr "ဖန်သားပြင် အပြည့်ချဲ့ရန်"
+
+msgid "Roll up"
+msgstr "လိပ်တင်ရန်"
+
+msgid "Put away"
+msgstr "ချုံ့ထားရန်"
+
+msgid "Behind the others"
+msgstr "အခြားများ၏ နောက်သို့"
+
+msgid "Always on top"
+msgstr "အမြဲ အပေါ်ဆုံးတွင်"
+
+msgid "On all workspaces"
+msgstr "အလုပ်ခွင်အားလုံးတွင်"
+
+msgid "Menu of the window"
+msgstr "ဝင်းဒိုး မီနူး"
+
+msgid "Move"
+msgstr "ရွှေ့ရန်"
+
+msgid "Change the size"
+msgstr "အရွယ်အစား ပြောင်းရန်"
+
+msgid "To another workspace"
+msgstr "အခြား အလုပ်ခွင်သို့"
+
+msgid "To the next screen"
+msgstr "နောက်ဖန်သားပြင်သို့"
+
+msgid "Icon of the program"
+msgstr "ပရိုဂရမ် အိုင်ကွန်"
+
+msgid "Key for moving a window anywhere"
+msgstr "ဝင်းဒိုးကို မည်သည့်နေရာမှမဆို ရွှေ့ရန်ကီး"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "ဖိထားပြီး ဆွဲပါ- ဘယ်ခလုတ်က ဝင်းဒိုးကို ရွှေ့ပြီး ညာခလုတ်က အရွယ်ပြောင်းသည်။"
+
+msgid "Width of the edge for resizing"
+msgstr "အရွယ်ပြောင်းရန် အစွန်းအကျယ်"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "ပရိုဂရမ်များ သူ့ဘာသာ ရှေ့သို့ မလာနိုင်ပါ"
+
+msgid "The bar shows which window wants you instead."
+msgstr "ထို့အစား မည်သည့်ဝင်းဒိုးက သင့်ကို လိုသည်ကို လုပ်ငန်းဘားက ပြသည်။"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab တွင် ပြမည့်ပုံစံ"
+
+msgid "List"
+msgstr "စာရင်း"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab က အလုပ်ခွင်အားလုံးကို ဖြတ်သည်"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab က ဤဖန်သားပြင်တွင်သာ"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ပေါ်မည့်အချိန်"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "လုပ်ငန်းဘားတွင် ဤအလုပ်ခွင်၏ ဝင်းဒိုးများသာ"
+
+msgid "Names of the workspaces"
+msgstr "အလုပ်ခွင် အမည်များ"
+
+msgid "The first one comes after the last"
+msgstr "နောက်ဆုံးပြီးလျှင် ပထမ ပြန်လာသည်"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "အလုပ်ခွင်ပြောင်းရန် ဝင်းဒိုးကို ဘေးသို့ ဆွဲပါ"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "ဝင်းဒိုးကို ဖန်သားပြင်၏ ဘယ် သို့မဟုတ် ညာအစွန်းတွင် ခဏ ကိုင်ထားပါ။"
+
+msgid "The corners of the screen do something"
+msgstr "ဖန်သားပြင်ထောင့်များက တစ်ခုခုလုပ်သည်"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "မြှားကို ထောင့်တစ်ခုသို့ ရွှေ့ပါ။ ပရိုဂရမ်က ဖန်သားပြင်အပြည့် ယူထားစဉ် ဘာမျှ မဖြစ်ပါ။"
+
+msgid "Corner"
+msgstr "ထောင့်"
+
+msgid "The pointer waits in the corner for"
+msgstr "မြှား ထောင့်တွင် စောင့်ချိန်"
+
+msgid "Gestures on the touchpad"
+msgstr "တာ့ချ်ပက်ပေါ်ရှိ လက်ဟန်များ"
+
+msgid "Fingers"
+msgstr "လက်ချောင်းများ"
+
+msgid "Swipe left"
+msgstr "ဘယ်သို့ ပွတ်ဆွဲ"
+
+msgid "Swipe right"
+msgstr "ညာသို့ ပွတ်ဆွဲ"
+
+msgid "Swipe up"
+msgstr "အပေါ်သို့ ပွတ်ဆွဲ"
+
+msgid "Swipe down"
+msgstr "အောက်သို့ ပွတ်ဆွဲ"
+
+msgid "Pinch together"
+msgstr "လက်ချောင်း စုချုံ့"
+
+msgid "Spread apart"
+msgstr "လက်ချောင်း ဖြန့်"
+
+msgid "Rest and hold"
+msgstr "တင်ပြီး ဖိထား"
+
+msgid "Edge of the touchscreen"
+msgstr "ထိတွေ့မျက်နှာပြင် အစွန်း"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "လက်တစ်ချောင်းဖြင့် အစွန်းမှ ဖန်သားပြင်အတွင်းသို့ ပွတ်ဆွဲပါ။"
+
+msgid "Show the desktop"
+msgstr "ဒက်စ်တော့ ပြရန်"
+
+msgid "Next workspace"
+msgstr "နောက် အလုပ်ခွင်"
+
+msgid "Previous workspace"
+msgstr "ယခင် အလုပ်ခွင်"
+
+msgid "Add a workspace"
+msgstr "အလုပ်ခွင် ထည့်ရန်"
+
+msgid "Remove this workspace"
+msgstr "ဤအလုပ်ခွင်ကို ဖယ်ရှားရန်"
+
+msgid "Sticky keys"
+msgstr "ကပ်ကီးများ"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift၊ Ctrl၊ Alt နှင့် Windows ကီးကို တစ်ချက်နှိပ်လျှင် နောက်ကီးအတွက် သက်ရောက်သည်။ နှစ်ချက်နှိပ်လျှင် လော့ခ်ချပြီး တတိယအကြိမ်တွင် လွှတ်သည်။"
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift ငါးကြိမ် နှိပ်ပြီးနောက် မေးရန်"
+
+msgid "Turn on sticky keys?"
+msgstr "ကပ်ကီးများ ဖွင့်မလား။"
+
+msgid "Turn on"
+msgstr "ဖွင့်ရန်"
+
+msgid "Not now"
+msgstr "ယခုမဟုတ်ပါ"
+
+msgid "Do not ask again"
+msgstr "ထပ်မမေးပါနှင့်"
+
+msgid "Slow keys"
+msgstr "ကီးနှေး"
+
+msgid "Hold each key for"
+msgstr "ကီးတစ်ခုစီ ဖိထားရမည့်ကြာချိန်"
+
+msgid "Ignore repeated presses"
+msgstr "ထပ်ခါနှိပ်မှုကို လျစ်လျူရှုရန်"
+
+msgid "Ignore the same key for"
+msgstr "တူညီသောကီးကို လျစ်လျူရှုမည့်ကြာချိန်"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock သို့မဟုတ် Num Lock ပြောင်းလျှင် ပြရန်"
+
+msgid "Sounds for these keys"
+msgstr "ဤကီးများအတွက် အသံများ"
+
+msgid "Move the pointer with the number pad"
+msgstr "ဂဏန်းပက်ဖြင့် မြှားရွှေ့ရန်"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock ပိတ်ထားစဉ်- 5 က ကလစ်၊ + က နှစ်ချက်ကလစ်၊ 0 က ဖိထား၊ . က လွှတ်သည်။ / * - က ဘယ်၊ အလယ် သို့မဟုတ် ညာခလုတ်ကို ရွေးသည်။"
+
+msgid "Speed with the number pad"
+msgstr "ဂဏန်းပက်ဖြင့် အမြန်နှုန်း"
+
+msgid "Time until full speed"
+msgstr "အမြန်နှုန်းအပြည့် ရောက်ချိန်"
+
+msgid "Click by resting the pointer"
+msgstr "မြှားကို ရပ်ထားခြင်းဖြင့် ကလစ်ရန်"
+
+msgid "Rest before the click"
+msgstr "ကလစ်မီ ရပ်ချိန်"
+
+msgid "Right click by holding the left button"
+msgstr "ဘယ်ခလုတ် ဖိထားခြင်းဖြင့် ညာကလစ်"
+
+msgid "Hold the button for"
+msgstr "ခလုတ် ဖိထားရမည့်ကြာချိန်"
+
+msgid "Flash instead of a sound"
+msgstr "အသံအစား မှိတ်တုတ်ပြရန်"
+
+msgid "Window title"
+msgstr "ဝင်းဒိုး ခေါင်းစဉ်"
+
+msgid "Whole screen"
+msgstr "ဖန်သားပြင်တစ်ခုလုံး"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl က မြှားနေရာကို ပြသည်"
+
+msgid "Stronger and weaker"
+msgstr "ပိုအားကောင်း/ပိုအားပျော့"
+
+msgid "Magnification"
+msgstr "ချဲ့နှုန်း"
+
+msgid "It magnifies"
+msgstr "ချဲ့မည့်အရာ"
+
+msgid "Around the pointer"
+msgstr "မြှားပတ်လည်"
+
+msgid "Follow what is typed"
+msgstr "ရိုက်သည့်နေရာ လိုက်ရန်"
+
+msgid "Click"
+msgstr "ကလစ်"
+
+msgid "Double click"
+msgstr "နှစ်ချက်ကလစ်"
+
+msgid "Right click"
+msgstr "ညာကလစ်"
+
+msgid "Drag"
+msgstr "ဆွဲရန်"
+
+msgid "Move away"
+msgstr "ရွှေ့ဖယ်ရန်"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "ကြိုးကွန်ရက်"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "မိုဘိုင်းဒေတာ"
+
+msgid "Hotspot"
+msgstr "ဟော့စပေါ့"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "အခြားစက်များ ဤကွန်ပျူတာမှတစ်ဆင့် အွန်လိုင်းရသည်။ ထိုအချိန်တွင် ၎င်း၏ကိုယ်ပိုင် Wi-Fi ကွန်ရက်မှ ထွက်သည်။"
+
+msgid "Connect"
+msgstr "ချိတ်ဆက်ရန်"
+
+msgid "Disconnect"
+msgstr "ဖြတ်ရန်"
+
+msgid "Forget"
+msgstr "မေ့ရန်"
+
+msgid "Connecting…"
+msgstr "ချိတ်ဆက်နေသည်…"
+
+msgid "Almost there…"
+msgstr "ပြီးခါနီးပြီ…"
+
+msgid "Hidden network"
+msgstr "ဝှက်ထားသော ကွန်ရက်"
+
+msgid "Name of the network"
+msgstr "ကွန်ရက်အမည်"
+
+msgid "Search again"
+msgstr "ထပ်ရှာရန်"
+
+msgid "Searching…"
+msgstr "ရှာနေသည်…"
+
+msgid "No internet"
+msgstr "အင်တာနက် မရှိပါ"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "ဤကွန်ပျူတာ ချိတ်ဆက်ထားသော်လည်း ကွန်ရက်က အင်တာနက်သို့ မရောက်ပါ။"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "ဤကွန်ရက်က ဝဘ်စာမျက်နှာတွင် အရင်ဝင်ရန် တောင်းသည်။"
+
+msgid "Open the login page"
+msgstr "ဝင်ရန်စာမျက်နှာ ဖွင့်ရန်"
+
+msgid "Saved"
+msgstr "သိမ်းထားသည်"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "ဤကွန်ရက်တွင် စကားဝှက် မရှိပါ။ အနီးရှိသူများ ပို့သည်ကို ဖတ်နိုင်ကောင်း ဖတ်နိုင်သည်။"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "ဤကွန်ရက်သည် ကုမ္ပဏီ သို့မဟုတ် ကျောင်းအကောင့် လိုအပ်သည်။ ကွန်ရက်အသေးစိတ်တွင် ထည့်ပါ။"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "ဤကွန်ရက်၏ ကာကွယ်မှု ခေတ်နောက်ကျပြီး ဖောက်ရလွယ်သည်။ ကွန်ရက်အသေးစိတ်တွင်သာ သတ်မှတ်နိုင်သည်။"
+
+msgid "Network details"
+msgstr "ကွန်ရက် အသေးစိတ်"
+
+msgid "The connection did not work. Try again."
+msgstr "ချိတ်ဆက်မှု မအောင်မြင်ပါ။ ထပ်ကြိုးစားပါ။"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "ကွန်ရက်က ဤကွန်ပျူတာကို ငြင်းပယ်သည်။ စကားဝှက် မှားနိုင်သည် သို့မဟုတ် ကွန်ရက် အလွန်ဝေးနိုင်သည်။"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "ကွန်ရက် မတုံ့ပြန်ပါ။ ၎င်း၏ ရောက်တာကို ပြန်ဖွင့်ခြင်းက ကူညီနိုင်သည်။"
+
+msgid "This network is not nearby any more."
+msgstr "ဤကွန်ရက် အနီးတွင် မရှိတော့ပါ။"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "ဤအရာကို ပြောင်းခွင့် သင့်တွင် မရှိပါ။ ဤကွန်ပျူတာကို ကြည့်ရှုသူအား မေးပါ။"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "ကွန်ရက်ဝန်ဆောင်မှု မတုံ့ပြန်ပါ။ ခဏအကြာ ထပ်ကြိုးစားပါ။"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "ဤကွန်ပျူတာတွင် NetworkManager မလုပ်ဆောင်သဖြင့် ဤနေရာတွင် ကွန်ရက်ရွေး၍ မရပါ။"
+
+msgid "This computer has no Wi-Fi."
+msgstr "ဤကွန်ပျူတာတွင် Wi-Fi မရှိပါ။"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "ကွန်ပျူတာပေါ်ရှိ ကီး သို့မဟုတ် ခလုတ်က Wi-Fi ကို ပိတ်ထားသည်။"
+
+msgid "The password has at least 8 characters."
+msgstr "စကားဝှက်တွင် အနည်းဆုံး စာလုံး 8 လုံး ရှိသည်။"
+
+msgid "No cable"
+msgstr "ကေဘယ်ကြိုး မရှိပါ"
+
+msgid "All networks"
+msgstr "ကွန်ရက်အားလုံး"
+
+msgid "No networks nearby"
+msgstr "အနီးတွင် ကွန်ရက် မရှိပါ"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "ဤ VPN က စကားဝှက်ကို ဤနေရာတွင် မပြနိုင်သည့် နည်းဖြင့် မေးသည်။ စကားဝှက်ကို ကွန်ရက်အသေးစိတ်တွင် သိမ်းပြီး VPN ကို ပြန်ဖွင့်ပါ။"
+
+msgid "Private key"
+msgstr "သီးသန့်ကီး"
+
+msgid "Password of the certificate"
+msgstr "လက်မှတ်၏ စကားဝှက်"
+
+msgid "Show the password"
+msgstr "စကားဝှက် ပြရန်"
+
+msgid "Cancel"
+msgstr "မလုပ်တော့ပါ"
+
+msgid "Back"
+msgstr "နောက်သို့"
+
+msgid "My shortcuts"
+msgstr "ကျွန်ုပ်၏ ဖြတ်လမ်းကီးများ"
+
+msgid "New shortcut"
+msgstr "ဖြတ်လမ်းကီးအသစ်"
+
+msgid "Press the new keys"
+msgstr "ကီးအသစ်များကို နှိပ်ပါ"
+
+msgid "Esc cancels."
+msgstr "Esc က ပယ်ဖျက်သည်။"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "ဖိထားမည့်ကီးများကို ဤနေရာတွင် ရွေးပြီး နောက်ဆုံးကီးကို နှိပ်ပါ။"
+
+msgid "Used by: {}"
+msgstr "သုံးနေသူ- {}"
+
+msgid "Take over"
+msgstr "လွှဲယူရန်"
+
+msgid "Other keys"
+msgstr "အခြားကီးများ"
+
+msgid "Use anyway"
+msgstr "မည်သို့ပင်ဖြစ်စေ သုံးရန်"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "အက်ပ်များစွာက ဤကီးများကို သူ့ဘာသာ သုံးသည်။ ၎င်းတို့ ဆက်မရတော့ပါ။"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "ဤကီးသည် စာရိုက်ရန် ဖြစ်သည်။ Ctrl၊ Alt သို့မဟုတ် Super ကို တွဲဖိပါ။"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 မှ F12 အထိသည် စနစ်ပိုင်ဖြစ်သည်။ ဖန်သားပြင် ရပ်တန့်နေလျှင် ထွက်ရန်လမ်း ဖြစ်သည်။"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "ဤကီးများက ကီးဘုတ်ဘာသာစကား ပြောင်းသည်။ ၎င်းအတွက် ကီးဘုတ်စာမျက်နှာတွင် အခြားကီးများ ရှိသည်။"
+
+msgid "Change"
+msgstr "ပြောင်းရန်"
+
+msgid "Remove"
+msgstr "ဖယ်ရှားရန်"
+
+msgid "Add other keys"
+msgstr "အခြားကီးများ ထည့်ရန်"
+
+msgid "Set back to"
+msgstr "ဤသို့ ပြန်ထားရန်-"
+
+msgid "Set all shortcuts back"
+msgstr "ဖြတ်လမ်းကီးအားလုံး ပြန်သတ်မှတ်ရန်"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "ထို့နောက် ဒက်စ်တော့ကီးများ ပထမနေ့အတိုင်း ဖြစ်မည်။ ကီးလွတ်သော ကျွန်ုပ်၏ ဖြတ်လမ်းကီးများ ဆက်ရှိမည်။"
+
+msgid "Open an app"
+msgstr "အက်ပ် ဖွင့်ရန်"
+
+msgid "Open a page or turn a switch"
+msgstr "စာမျက်နှာ ဖွင့်ရန် သို့မဟုတ် ခလုတ် ပြောင်းရန်"
+
+msgid "Such as: firefox --private-window"
+msgstr "ဥပမာ- firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "ဤကွန်ပျူတာတွင် ထိုသို့သော ပရိုဂရမ် မရှိပါ။"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "~/.config/labwc/rc.xml ဖိုင်သည် သင့်ကိုယ်ပိုင်ဖြစ်သဖြင့် ဤနေရာတွင် ပြောင်းသည်များ အသက်မဝင်ပါ။"
+
+msgid "Louder"
+msgstr "အသံတိုးချဲ့ရန်"
+
+msgid "Quieter"
+msgstr "အသံလျှော့ရန်"
+
+msgid "Sound off or on"
+msgstr "အသံ ပိတ်/ဖွင့်"
+
+msgid "Play or pause"
+msgstr "ဖွင့်ရန်/ခေတ္တရပ်ရန်"
+
+msgid "Pause"
+msgstr "ခေတ္တရပ်ရန်"
+
+msgid "Next track"
+msgstr "နောက်တစ်ပုဒ်"
+
+msgid "Previous track"
+msgstr "ယခင်တစ်ပုဒ်"
+
+msgid "Brighter screen"
+msgstr "ဖန်သားပြင် ပိုလင်းရန်"
+
+msgid "Darker screen"
+msgstr "ဖန်သားပြင် ပိုမှောင်ရန်"
+
+msgid "Previous window"
+msgstr "ယခင် ဝင်းဒိုး"
+
+msgid "Screenshot of the whole screen"
+msgstr "ဖန်သားပြင်တစ်ခုလုံး စခရင်ရှော့"
+
+msgid "Show the window put aside"
+msgstr "ဘေးဖယ်ထားသော ဝင်းဒိုး ပြရန်"
+
+msgid "Calculator"
+msgstr "ဂဏန်းပေါင်းစက်"
+
+msgid "Documents"
+msgstr "စာရွက်စာတမ်းများ"
+
+msgid "Spreadsheets"
+msgstr "စာရင်းဇယားများ"
+
+msgid "Presentations"
+msgstr "တင်ဆက်မှုများ"
+
+msgid "Source code"
+msgstr "ရင်းမြစ်ကုဒ်"
+
+msgid "Files open with"
+msgstr "ဖိုင်များ ဖွင့်မည့်အက်ပ်"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "ဤအရာများ ဝင်ချိန်တွင် စတင်သည်။ မလိုသည်ကို ပိတ်ပါ- ကွန်ပျူတာ ပိုမြန်မြန် အသင့်ဖြစ်မည်။"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "ဒက်စ်တော့က ဤအရာကို သူ့ဘာသာ လုပ်သဖြင့် ပိတ်ထားဆဲ"
+
+msgid "From the system"
+msgstr "စနစ်မှ"
+
+msgid "Wait before it starts"
+msgstr "မစမီ စောင့်ရန်"
+
+msgid "Start now"
+msgstr "ယခု စရန်"
+
+msgid "{} s"
+msgstr "{} စက္ကန့်"
+
+msgid "What is plugged in"
+msgstr "တပ်ထားသည်များ"
+
+msgid "When a USB drive comes"
+msgstr "USB ဒရိုက် တပ်လျှင်"
+
+msgid "When a memory card comes"
+msgstr "မမ်မိုရီကတ် တပ်လျှင်"
+
+msgid "When a disc comes"
+msgstr "ဒစ် ထည့်လျှင်"
+
+msgid "When a camera comes"
+msgstr "ကင်မရာ ချိတ်လျှင်"
+
+msgid "When a phone or player comes"
+msgstr "ဖုန်း သို့မဟုတ် ပလေယာ ချိတ်လျှင်"
+
+msgid "Open the folder"
+msgstr "ဖိုင်တွဲ ဖွင့်ရန်"
+
+msgid "Do nothing"
+msgstr "ဘာမျှမလုပ်ရန်"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "တပ်ထားပြီ။ ဖွင့်မလား။"
+
+msgid "You can take it out now."
+msgstr "ယခု ထုတ်နိုင်ပါပြီ။"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} က ၎င်းကို သုံးနေဆဲ။ ပိတ်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "ပရိုဂရမ်တစ်ခုက သုံးနေဆဲ။ ၎င်း၏ဖိုင်များ ပိတ်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "Please wait, leave it in"
+msgstr "ခဏစောင့်ပါ၊ မဖြုတ်ပါနှင့်"
+
+msgid "Locked with a password"
+msgstr "စကားဝှက်ဖြင့် လော့ခ်ချထားသည်"
+
+msgid "Password for {}"
+msgstr "{} အတွက် စကားဝှက်"
+
+msgid "It could not be opened."
+msgstr "ဖွင့်၍ မရပါ။"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "ထုတ်၍ မရပါ။ မဖြုတ်ဘဲ ထပ်ကြိုးစားပါ။"
+
+msgid "USB drive"
+msgstr "USB ဒရိုက်"
+
+msgid "Memory card"
+msgstr "မမ်မိုရီကတ်"
+
+msgid "Disc"
+msgstr "ဒစ်"
+
+msgid "Camera"
+msgstr "ကင်မရာ"
+
+msgid "Phone or player"
+msgstr "ဖုန်း သို့မဟုတ် ပလေယာ"
+
+msgid "Cut"
+msgstr "ဖြတ်ရန်"
+
+msgid "Paste"
+msgstr "ကူးထည့်ရန်"
+
+msgid "Select all"
+msgstr "အားလုံးရွေးရန်"
+
+msgid "New folder"
+msgstr "ဖိုင်တွဲအသစ်"
+
+msgid "New document"
+msgstr "စာရွက်စာတမ်းအသစ်"
+
+msgid "Empty document"
+msgstr "အလွတ် စာရွက်စာတမ်း"
+
+msgid "Sort by"
+msgstr "စီစဉ်ပုံ"
+
+msgid "Kind"
+msgstr "အမျိုးအစား"
+
+msgid "Size"
+msgstr "အရွယ်အစား"
+
+msgid "Keep the icons sorted"
+msgstr "အိုင်ကွန်များ အမြဲစီထားရန်"
+
+msgid "Close the gaps"
+msgstr "ကွက်လပ်များ ပိတ်ရန်"
+
+msgid "Delete forever"
+msgstr "အပြီးဖျက်ရန်"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” ကို ဖျက်ပါမည်။ ပြန်ယူ၍ မရပါ။"
+
+msgid "There is no trash for this place."
+msgstr "ဤနေရာအတွက် အမှိုက်ပုံး မရှိပါ။"
+
+msgid "{} and more: {}"
+msgstr "{} နှင့် ထပ်မံ- {}"
+
+msgid "This name is already there"
+msgstr "ဤအမည် ရှိပြီးသားဖြစ်သည်"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nအစားထိုးလျှင် အဟောင်းက အမှိုက်ပုံးသို့ ရောက်မည်။"
+
+msgid "Keep both"
+msgstr "နှစ်ခုစလုံး ထားရန်"
+
+msgid "Replace"
+msgstr "အစားထိုးရန်"
+
+msgid "Skip"
+msgstr "ကျော်ရန်"
+
+msgid "Copying …"
+msgstr "ကူးယူနေသည် …"
+
+msgid "Moving …"
+msgstr "ရွှေ့နေသည် …"
+
+msgid "This did not work"
+msgstr "မအောင်မြင်ပါ"
+
+msgid "You do not have the right to do this."
+msgstr "ဤအရာ လုပ်ခွင့် သင့်တွင် မရှိပါ။"
+
+msgid "The disk is full."
+msgstr "ဒစ် ပြည့်နေပါသည်။"
+
+msgid "It is no longer there."
+msgstr "၎င်း ထိုနေရာတွင် မရှိတော့ပါ။"
+
+msgid "A folder cannot go into itself."
+msgstr "ဖိုင်တွဲကို ၎င်းအတွင်းသို့ ထည့်၍ မရပါ။"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "ဤအရာကို အမည်အဖြစ် သုံး၍ မရပါ။ အလွတ်မဖြစ်ရ၊ “/” မပါရပါ။"
+
+msgid "{} more"
+msgstr "နောက်ထပ် {} ခု"
+
+msgid "Drives and USB sticks"
+msgstr "ဒရိုက်နှင့် USB စတစ်များ"
+
+msgid "These stand on the desktop beside the files."
+msgstr "ဤအရာများ ဒက်စ်တော့ပေါ်တွင် ဖိုင်များဘေး ရှိသည်။"
+
+msgid "Screen with the icons"
+msgstr "အိုင်ကွန်များရှိ ဖန်သားပြင်"
+
+msgid "Show messages with mako"
+msgstr "mako ဖြင့် အကြောင်းကြားချက်များ ပြရန်"
+
+msgid "Numbers on the icons of programs"
+msgstr "ပရိုဂရမ် အိုင်ကွန်ပေါ်တွင် ဂဏန်းများ"
+
+msgid "Do not disturb at set times"
+msgstr "သတ်မှတ်ချိန်များတွင် မနှောင့်ယှက်ရ"
+
+msgid "Starts at"
+msgstr "စချိန်"
+
+msgid "Ends at"
+msgstr "ပြီးချိန်"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "ဖန်သားပြင် မျှဝေစဉ် မနှောင့်ယှက်ရ"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "ပရိုဂရမ်က ဖန်သားပြင်အပြည့်ယူစဉ် မနှောင့်ယှက်ရ"
+
+msgid "Every program that sends something appears here."
+msgstr "တစ်ခုခု ပို့သော ပရိုဂရမ်တိုင်း ဤနေရာတွင် ပေါ်သည်။"
+
+msgid "Allow messages"
+msgstr "အကြောင်းကြားချက်များ ခွင့်ပြုရန်"
+
+msgid "Show on the screen"
+msgstr "ဖန်သားပြင်ပေါ်တွင် ပြရန်"
+
+msgid "Play a sound"
+msgstr "အသံဖွင့်ရန်"
+
+msgid "Show the text on the lock screen"
+msgstr "လော့ခ်ဖန်သားပြင်တွင် စာသား ပြရန်"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "“မနှောင့်ယှက်ရ” အတွင်းလည်း ပြရန်"
+
+msgid "Only in the list"
+msgstr "စာရင်းတွင်သာ"
+
+msgid "Now"
+msgstr "ယခုပင်"
+
+msgid "{} min ago"
+msgstr "{} မိနစ် အကြာက"
+
+msgid "{} h ago"
+msgstr "{} နာရီ အကြာက"
+
+msgid "Remove all"
+msgstr "အားလုံး ဖယ်ရှားရန်"
+
+msgid "Reply"
+msgstr "ပြန်စာ"
+
+msgid "Send"
+msgstr "ပို့ရန်"
+
+msgid "Louder than 100 %"
+msgstr "100 % ထက် ပိုကျယ်"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "အသံတိုးသော အသံသွင်းချက်များအတွက် ကောင်းသည်။ အခြားများ ကြမ်းတမ်းသလို ကြားရနိုင်သည်။"
+
+msgid "Balance left and right"
+msgstr "ဘယ်ညာ ဟန်ချက်"
+
+msgid "Connector"
+msgstr "ချိတ်ဆက်ပေါက်"
+
+msgid "Test the speakers"
+msgstr "စပီကာများ စမ်းရန်"
+
+msgid "Front left"
+msgstr "ရှေ့ဘယ်"
+
+msgid "Front right"
+msgstr "ရှေ့ညာ"
+
+msgid "Center"
+msgstr "အလယ်"
+
+msgid "Bass"
+msgstr "ဘေ့စ်"
+
+msgid "Side left"
+msgstr "ဘေးဘယ်"
+
+msgid "Side right"
+msgstr "ဘေးညာ"
+
+msgid "Back left"
+msgstr "နောက်ဘယ်"
+
+msgid "Back right"
+msgstr "နောက်ညာ"
+
+msgid "What it hears now"
+msgstr "ယခု ကြားနေသည်"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "စက်အလုပ်လုပ်ပုံ- မိုက်ခရိုဖုန်းပါ/မပါ သို့မဟုတ် HDMI မှတစ်ဆင့်။"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "ယခု ဖွင့်နေ သို့မဟုတ် အသံသွင်းနေသော အက်ပ်များ။ ကလစ်နှိပ်၍ အခြားစက် ရွေးနိုင်သည်။"
+
+msgid "Like all others"
+msgstr "အခြားအားလုံးအတိုင်း"
+
+msgid "The sound does not answer"
+msgstr "အသံစနစ် မတုံ့ပြန်ပါ"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire မလုပ်ဆောင်ပါ။ ပုံမှန်အားဖြင့် ဝင်ချိန်တွင် စတင်ပြီး ရောက်လာသည်နှင့် ဤစာမျက်နှာ လိုက်ပြောင်းသည်။"
+
+msgid "Sound of a notification"
+msgstr "အကြောင်းကြားချက် အသံ"
+
+msgid "Sound at login"
+msgstr "ဝင်ချိန် အသံ"
+
+msgid "Sound at logout"
+msgstr "ထွက်ချိန် အသံ"
+
+msgid "Sound when plugged in"
+msgstr "စက်တပ်ချိန် အသံ"
+
+msgid "Sound when pulled out"
+msgstr "စက်ဖြုတ်ချိန် အသံ"
+
+msgid "Sound of an empty battery"
+msgstr "ဘက်ထရီကုန်ချိန် အသံ"
+
+msgid "Sound of a screenshot"
+msgstr "စခရင်ရှော့ အသံ"
+
+msgid "Sound of louder and quieter"
+msgstr "အသံတိုး/လျှော့ချိန် အသံ"
+
+msgid "Sound of the timer"
+msgstr "တိုင်မာ အသံ"
+
+msgid "Usual sound"
+msgstr "ပုံမှန် အသံ"
+
+msgid "No sound"
+msgstr "အသံမဲ့"
+
+msgid "Choose a file"
+msgstr "ဖိုင် ရွေးရန်"
+
+msgid "{} uses the microphone"
+msgstr "{} က မိုက်ခရိုဖုန်း သုံးနေသည်"
+
+msgid "{} uses the camera"
+msgstr "{} က ကင်မရာ သုံးနေသည်"
+
+msgid "Position in the song"
+msgstr "သီချင်းအတွင်း နေရာ"
+
+msgid "Time to think again before the end"
+msgstr "မပြီးဆုံးမီ ထပ်စဉ်းစားချိန်"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "ကွန်ပျူတာ ပိတ်ခြင်း၊ ပြန်စခြင်း သို့မဟုတ် အကောင့်မှထွက်ခြင်း မပြုမီ။ 0 ဆိုလျှင် ချက်ချင်း ဖြစ်သည်။"
+
+msgid "Shut the computer down?"
+msgstr "ကွန်ပျူတာ ပိတ်မလား။"
+
+msgid "Restart the computer?"
+msgstr "ကွန်ပျူတာ ပြန်စမလား။"
+
+msgid "Log out?"
+msgstr "အကောင့်မှ ထွက်မလား။"
+
+msgid "By itself in {} s"
+msgstr "{} စက္ကန့်အတွင်း အလိုအလျောက်"
+
+msgid "The programs are closing…"
+msgstr "ပရိုဂရမ်များ ပိတ်နေသည်…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "ဤအရာများ ဖွင့်ထားဆဲ ဖြစ်သည်။ မသိမ်းရသေးသည်များ ရှိနိုင်သည်။"
+
+msgid "Something still works and asks to wait."
+msgstr "တစ်ခုခု လုပ်ဆောင်နေဆဲဖြစ်ပြီး စောင့်ရန် တောင်းသည်။"
+
+msgid "Do it anyway"
+msgstr "မည်သို့ပင်ဖြစ်စေ လုပ်ရန်"
+
+msgid "Stay"
+msgstr "ဆက်နေရန်"
+
+msgid "Restart into the settings of the firmware"
+msgstr "ဖမ်းဝဲ ဆက်တင်များသို့ ပြန်စရန်"
+
+msgid "Restart into {}"
+msgstr "{} သို့ ပြန်စရန်"
+
+msgid "Switch to another person"
+msgstr "အခြားသူသို့ ပြောင်းရန်"
+
+msgid "Copy a report about this computer"
+msgstr "ဤကွန်ပျူတာ အစီရင်ခံစာ ကူးယူရန်"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "သင့်ကို ကူညီသူများအတွက် ဟာ့ဒ်ဝဲနှင့် ဗားရှင်းများ။ အမည်၊ အမှတ်စဉ်နှင့် လိပ်စာ မပါပါ။"
+
+msgid "Copied"
+msgstr "ကူးယူပြီး"
+
+msgid "Weak"
+msgstr "အားနည်း"
+
+msgid "Fair"
+msgstr "အသင့်အတင့်"
+
+msgid "Good"
+msgstr "ကောင်း"
+
+msgid "Strong"
+msgstr "ပြင်း"
+
+msgid "Touchpad"
+msgstr "တာ့ချ်ပက်"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "မောက်စ်ရှိချိန် တာ့ချ်ပက် ပိတ်ရန်"
+
+msgid "Speed of the touchpad"
+msgstr "တာ့ချ်ပက် အမြန်နှုန်း"
+
+msgid "Faster with a quick finger"
+msgstr "လက်ချောင်း မြန်လျှင် ပိုမြန်ရန်"
+
+msgid "Page follows the fingers"
+msgstr "စာမျက်နှာ လက်ချောင်းနောက် လိုက်ရန်"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "တာ့ချ်ပက် လှိမ့်နှုန်း"
+
+msgid "Scroll with"
+msgstr "လှိမ့်ပုံ"
+
+msgid "Two fingers"
+msgstr "လက်နှစ်ချောင်း"
+
+msgid "The edge"
+msgstr "အစွန်း"
+
+msgid "Right click on the touchpad"
+msgstr "တာ့ချ်ပက်ပေါ်တွင် ညာကလစ်"
+
+msgid "In the corner"
+msgstr "ထောင့်တွင်"
+
+msgid "Tap, then hold to drag"
+msgstr "တို့ပြီး ဖိထားကာ ဆွဲရန်"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "လက်ချောင်း ကြွလျှင်လည်း ဆွဲခြင်း ဆက်ရန်"
+
+msgid "Distance before dragging starts"
+msgstr "ဆွဲခြင်း မစမီ အကွာအဝေး"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "အလယ်ခလုတ် ဖိထားပြီး ရွှေ့ကာ လှိမ့်ရန်"
+
+msgid "The touchscreen is"
+msgstr "ထိတွေ့မျက်နှာပြင်"
+
+msgid "Pen and tablet"
+msgstr "ဘောပင်နှင့် တက်ဘလက်"
+
+msgid "The pen writes on"
+msgstr "ဘောပင် ရေးမည့်နေရာ"
+
+msgid "Tablet for the left hand"
+msgstr "ဘယ်လက်အတွက် တက်ဘလက်"
+
+msgid "Pressure for a thick line"
+msgstr "မျဉ်းထူအတွက် ဖိအား"
+
+msgid "Light"
+msgstr "ပေါ့"
+
+msgid "Lower button of the pen"
+msgstr "ဘောပင်၏ အောက်ခလုတ်"
+
+msgid "Upper button of the pen"
+msgstr "ဘောပင်၏ အပေါ်ခလုတ်"
+
+msgid "Middle click"
+msgstr "အလယ်ကလစ်"
+
+msgid "The pen moves like a mouse"
+msgstr "ဘောပင်သည် မောက်စ်ကဲ့သို့ ရွေ့သည်"
+
+msgid "Speed of the pen as a mouse"
+msgstr "မောက်စ်အဖြစ် ဘောပင် အမြန်နှုန်း"
+
+msgid "Unused at the left"
+msgstr "ဘယ်ဘက်တွင် မသုံးသည့်နေရာ"
+
+msgid "Unused at the top"
+msgstr "အပေါ်ဘက်တွင် မသုံးသည့်နေရာ"
+
+msgid "Width in use"
+msgstr "သုံးသည့် အကျယ်"
+
+msgid "Height in use"
+msgstr "သုံးသည့် အမြင့်"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "အကျယ် သို့မဟုတ် အမြင့်အတွက် 0 mm ဆိုလျှင် တက်ဘလက် အဆုံးအထိ ဖြစ်သည်။"
+
+msgid "Try the pen here"
+msgstr "ဘောပင်ကို ဤနေရာတွင် စမ်းပါ"
+
+msgid "Turn the picture with the computer"
+msgstr "ကွန်ပျူတာနှင့်အတူ ရုပ်ပုံ လှည့်ရန်"
+
+msgid "Brightness follows the room"
+msgstr "အခန်းအလိုက် တောက်ပမှု"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "မှောင်သောအခန်းတွင် ဖန်သားပြင် ပိုမှောင်လာသော်လည်း သင်သတ်မှတ်ထားသည်ထက် ဘယ်တော့မျှ မတောက်ပါ။"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "ဤ Thunderbolt စက်ကို ခွင့်ပြုမလား။"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "ဤသို့သော စက်သည် မှတ်ဉာဏ်ထဲရှိ အရာအားလုံးကို ဖတ်နိုင်သည်။ သင်ယုံကြည်သည်ကိုသာ ခွင့်ပြုပါ။"
+
+msgid "Once"
+msgstr "တစ်ကြိမ်"
+
+msgid "Always"
+msgstr "အမြဲ"
+
+msgid "Allowed"
+msgstr "ခွင့်ပြုထားသည်"
+
+msgid "Nothing was plugged in yet"
+msgstr "ဘာမျှ မတပ်ရသေးပါ"
+
+msgid "Printing"
+msgstr "ပရင့်ထုတ်နေသည်"
+
+msgid "Waiting to print"
+msgstr "ပရင့်ထုတ်ရန် စောင့်နေသည်"
+
+msgid "The printer has no paper"
+msgstr "ပရင်တာတွင် စက္ကူ မရှိပါ"
+
+msgid "Paper is stuck in the printer"
+msgstr "ပရင်တာတွင် စက္ကူ ညပ်နေသည်"
+
+msgid "The printer has no ink"
+msgstr "ပရင်တာတွင် မင် ကုန်ပါပြီ"
+
+msgid "The printer is low on ink"
+msgstr "ပရင်တာတွင် မင် နည်းနေသည်"
+
+msgid "The printer is open"
+msgstr "ပရင်တာ အဖုံးဖွင့်နေသည်"
+
+msgid "The printer does not answer"
+msgstr "ပရင်တာ မတုံ့ပြန်ပါ"
+
+msgid "The printer needs you"
+msgstr "ပရင်တာက သင့်အကူအညီ လိုသည်"
+
+msgid "The printer is paused"
+msgstr "ပရင်တာ ခေတ္တရပ်ထားသည်"
+
+msgid "Graphics cards"
+msgstr "ဂရပ်ဖစ်ကတ်များ"
+
+msgid "Draws the desktop"
+msgstr "ဒက်စ်တော့ကို ရေးဆွဲသည်"
+
+msgid "For games and large programs"
+msgstr "ဂိမ်းနှင့် ပရိုဂရမ်ကြီးများအတွက်"
+
+msgid "Appointments"
+msgstr "ချိန်းဆိုမှုများ"
+
+msgid "New appointment"
+msgstr "ချိန်းဆိုမှုအသစ်"
+
+msgid "What is it?"
+msgstr "ဘာအကြောင်းလဲ။"
+
+msgid "All day"
+msgstr "တစ်နေကုန်"
+
+msgid "Begins"
+msgstr "စချိန်"
+
+msgid "Ends"
+msgstr "ပြီးချိန်"
+
+msgid "Nothing planned"
+msgstr "ဘာမျှ စီစဉ်မထားပါ"
+
+msgid "Add"
+msgstr "ထည့်ရန်"
+
+msgid "Remind me of appointments"
+msgstr "ချိန်းဆိုမှုများကို သတိပေးရန်"
+
+msgid "So long before"
+msgstr "မည်မျှကြိုတင်"
+
+msgid "Calendars from the web"
+msgstr "ဝဘ်မှ ပြက္ခဒိန်များ"
+
+msgid "Address of a calendar"
+msgstr "ပြက္ခဒိန် လိပ်စာ"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "တစ်နာရီတစ်ကြိမ် ဖတ်သည်။ သို့သော် ပါဝါချွေတာစဉ် သို့မဟုတ် ငွေကုန်သော ကွန်ရက်တွင် မဖတ်ပါ။"
+
+msgid "There is no calendar at this address"
+msgstr "ဤလိပ်စာတွင် ပြက္ခဒိန် မရှိပါ"
+
+msgid "Folder with calendars"
+msgstr "ပြက္ခဒိန်များရှိ ဖိုင်တွဲ"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "ထိုနေရာတွင် ထည့်ထားသော .ics ဖြင့်ဆုံးသည့် ဖိုင်များကို ပြက္ခဒိန်တွင် ပြသည်။"
+
 msgid "It did not work: {}"
 msgstr "မအောင်မြင်ပါ- {}"
 
@@ -999,9 +2397,6 @@ msgstr "ဤအရာအတွက် Undora OS တစ်ခုလုံး ဖြ
 
 msgid "Install"
 msgstr "ထည့်သွင်းရန်"
-
-msgid "Not now"
-msgstr "ယခုမဟုတ်ပါ"
 
 msgid "Installing {} …"
 msgstr "{} ကို ထည့်သွင်းနေသည် …"
@@ -1086,3 +2481,15 @@ msgstr "စနစ်၏ မက်ဆေ့ချ်"
 
 msgid "Choose a password first"
 msgstr "စကားဝှက်ကို အရင်ရွေးပါ"
+
+msgid "A picture that is there already"
+msgstr "ရှိပြီးသား ရုပ်ပုံ"
+
+msgid "Take one with the camera"
+msgstr "ကင်မရာဖြင့် တစ်ပုံရိုက်ရန်"
+
+msgid "Look into the camera…"
+msgstr "ကင်မရာကို ကြည့်ပါ…"
+
+msgid "Once more"
+msgstr "နောက်တစ်ကြိမ်"

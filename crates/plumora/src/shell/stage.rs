@@ -13,8 +13,8 @@ impl Shell {
         let ink = ground.contrasting();
         let pill = Rect::from_center_size(place.center(), vec2(place.width() - 4.0, 30.0));
         ui.painter().fill(pill, Corners::Capsule, ground);
-        // A bar at the side has room for the sign alone.
-        let is_narrow = place.width() <= BUTTON;
+        // A bar at the side has room for the sign alone. Its size makes parts of a point of its width.
+        let is_narrow = place.width() < BUTTON + 2.0;
         let sign = self.turn(pill, rect(pill.min.x + 6.0, pill.min.y, 24.0, pill.height()));
         let sign = if is_narrow { pill } else { sign };
         if r.hovered {

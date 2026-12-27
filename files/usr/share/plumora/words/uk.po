@@ -10,12 +10,6 @@ msgstr "В ряд"
 msgid "One at a time"
 msgstr "По одному"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Кут екрана відкриває всі вікна"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Перемістіть вказівник у верхній лівий кут."
-
 msgid "Faster pictures in games"
 msgstr "Швидша картинка в іграх"
 
@@ -526,9 +520,6 @@ msgstr "Кольорова рамка"
 msgid "Number of workspaces"
 msgstr "Кількість робочих просторів"
 
-msgid "Swipe with three fingers"
-msgstr "Жест трьома пальцями"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T змінює це. Super+стрілки переміщують упорядковане вікно, Super+F робить його вільним."
 
@@ -991,6 +982,1413 @@ msgstr "Лише в цій версії"
 msgid "Only in the file of today"
 msgstr "Лише в теперішньому файлі"
 
+msgid "Font of titles"
+msgstr "Шрифт заголовків"
+
+msgid "Font of documents"
+msgstr "Шрифт документів"
+
+msgid "Font of code and the terminal"
+msgstr "Шрифт коду та термінала"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Відкритий термінал зберігає свій шрифт, доки ви не відкриєте новий."
+
+msgid "As in the interface"
+msgstr "Як в інтерфейсі"
+
+msgid "Smooth letters"
+msgstr "Згладжувати літери"
+
+msgid "In gray"
+msgstr "Сірими тонами"
+
+msgid "In color"
+msgstr "У кольорі"
+
+msgid "Fit letters to the pixels"
+msgstr "Підганяти літери під пікселі"
+
+msgid "Slightly"
+msgstr "Трохи"
+
+msgid "Fully"
+msgstr "Повністю"
+
+msgid "Order of the colors in a pixel"
+msgstr "Порядок кольорів у пікселі"
+
+msgid "Kind of movement"
+msgstr "Вид руху"
+
+msgid "Calm"
+msgstr "Спокійний"
+
+msgid "Usual"
+msgstr "Звичайний"
+
+msgid "Lively"
+msgstr "Жвавий"
+
+msgid "Speed of movement"
+msgstr "Швидкість руху"
+
+msgid "Icons"
+msgstr "Значки"
+
+msgid "Shape of the pointer"
+msgstr "Форма вказівника"
+
+msgid "Look of programs"
+msgstr "Вигляд програм"
+
+msgid "Add from a file"
+msgstr "Додати з файлу"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Значки, вказівники та вигляди для програм, запаковані в tar або zip."
+
+msgid "Nothing in this file can be added"
+msgstr "У цьому файлі немає чого додати"
+
+msgid "Stretched"
+msgstr "Розтягнуто"
+
+msgid "Side by side"
+msgstr "Поруч"
+
+msgid "Across all screens"
+msgstr "Через усі екрани"
+
+msgid "Into a second color"
+msgstr "Перехід у другий колір"
+
+msgid "Second color"
+msgstr "Другий колір"
+
+msgid "In random order"
+msgstr "У випадковому порядку"
+
+msgid "Another picture in the evening"
+msgstr "Інше зображення ввечері"
+
+msgid "On this screen"
+msgstr "На цьому екрані"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "As on all"
+msgstr "Як на всіх"
+
+msgid "Save this look as a file"
+msgstr "Зберегти цей вигляд у файл"
+
+msgid "Take a look from a file"
+msgstr "Узяти вигляд із файлу"
+
+msgid "Stay awake"
+msgstr "Не засинати"
+
+msgid "Dim the screen after"
+msgstr "Притемнити екран через"
+
+msgid "When nobody is there"
+msgstr "Коли нікого немає"
+
+msgid "Plugged in"
+msgstr "Від мережі"
+
+msgid "On battery"
+msgstr "Від батареї"
+
+msgid "When the battery is almost empty"
+msgstr "Коли батарея майже порожня"
+
+msgid "Hibernate"
+msgstr "Гібернація"
+
+msgid "Sleep, then hibernate"
+msgstr "Сон, потім гібернація"
+
+msgid "Keyboard light"
+msgstr "Підсвітка клавіатури"
+
+msgid "Programs in the background"
+msgstr "Програми у фоні"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Програми на кшталт чатів показують тут, що працюють. Те, що не вміщується, — за стрілкою."
+
+msgid "Where each sign stands"
+msgstr "Місце кожного значка"
+
+msgid "On the bar"
+msgstr "На панелі завдань"
+
+msgid "Behind the arrow"
+msgstr "За стрілкою"
+
+msgid "No program shows a sign now"
+msgstr "Зараз жодна програма не показує значок"
+
+msgid "This program does not answer"
+msgstr "Ця програма не відповідає"
+
+msgid "There is nothing in this menu"
+msgstr "У цьому меню нічого немає"
+
+msgid "Places"
+msgstr "Місця"
+
+msgid "Recent files"
+msgstr "Нещодавні файли"
+
+msgid "Clear this list"
+msgstr "Очистити цей список"
+
+msgid "Nothing here yet"
+msgstr "Тут ще нічого немає"
+
+msgid "New"
+msgstr "Нове"
+
+msgid "Add to favorites"
+msgstr "Додати до вибраного"
+
+msgid "Remove from favorites"
+msgstr "Прибрати з вибраного"
+
+msgid "Put on the desktop"
+msgstr "Покласти на робочий стіл"
+
+msgid "No longer open at login"
+msgstr "Більше не відкривати під час входу"
+
+msgid "Hide from the menu"
+msgstr "Сховати з меню"
+
+msgid "Show in the menu"
+msgstr "Показувати в меню"
+
+msgid "Hidden apps"
+msgstr "Приховані застосунки"
+
+msgid "Remove this app"
+msgstr "Видалити цей застосунок"
+
+msgid "Open with the other graphics card"
+msgstr "Відкрити на іншій відеокарті"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Icon"
+msgstr "Значок"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Undo all changes"
+msgstr "Скасувати всі зміни"
+
+msgid "Run a command"
+msgstr "Виконати команду"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab доповнює, Ctrl+Enter виконує в терміналі."
+
+msgid "There is no program “{}”."
+msgstr "Немає програми «{}»."
+
+msgid "Show in its folder"
+msgstr "Показати в теці"
+
+msgid "Open with {}"
+msgstr "Відкрити за допомогою {}"
+
+msgid "Remove from this list"
+msgstr "Прибрати з цього списку"
+
+msgid "Width of the start menu"
+msgstr "Ширина меню «Пуск»"
+
+msgid "Height of the start menu"
+msgstr "Висота меню «Пуск»"
+
+msgid "Columns in the start menu"
+msgstr "Стовпці в меню «Пуск»"
+
+msgid "Icons in the start menu"
+msgstr "Значки в меню «Пуск»"
+
+msgid "Most used apps first"
+msgstr "Спершу найуживаніші застосунки"
+
+msgid "Favorites in the start menu"
+msgstr "Вибране в меню «Пуск»"
+
+msgid "Categories in the start menu"
+msgstr "Категорії в меню «Пуск»"
+
+msgid "Places in the start menu"
+msgstr "Місця в меню «Пуск»"
+
+msgid "Recent files in the start menu"
+msgstr "Нещодавні файли в меню «Пуск»"
+
+msgid "Title bars"
+msgstr "Заголовки вікон"
+
+msgid "Workspaces"
+msgstr "Робочі простори"
+
+msgid "Corners and gestures"
+msgstr "Кути й жести"
+
+msgid "Order of the buttons"
+msgstr "Порядок кнопок"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Виберіть кнопку, а потім перемістіть її стрілками чи приберіть."
+
+msgid "Double click on the title"
+msgstr "Подвійний клац на заголовку"
+
+msgid "Middle click on the title"
+msgstr "Середній клац на заголовку"
+
+msgid "Right click on the title"
+msgstr "Правий клац на заголовку"
+
+msgid "Wheel on the title"
+msgstr "Коліщатко на заголовку"
+
+msgid "Fill the screen"
+msgstr "На весь екран"
+
+msgid "Roll up"
+msgstr "Згорнути в заголовок"
+
+msgid "Put away"
+msgstr "Згорнути"
+
+msgid "Behind the others"
+msgstr "Позаду інших"
+
+msgid "Always on top"
+msgstr "Завжди поверх"
+
+msgid "On all workspaces"
+msgstr "На всіх робочих просторах"
+
+msgid "Menu of the window"
+msgstr "Меню вікна"
+
+msgid "Move"
+msgstr "Перемістити"
+
+msgid "Change the size"
+msgstr "Змінити розмір"
+
+msgid "To another workspace"
+msgstr "На інший робочий простір"
+
+msgid "To the next screen"
+msgstr "На наступний екран"
+
+msgid "Icon of the program"
+msgstr "Значок програми"
+
+msgid "Key for moving a window anywhere"
+msgstr "Клавіша для переміщення вікна будь-де"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Тримайте й тягніть: ліва кнопка переміщує вікно, права змінює його розмір."
+
+msgid "Width of the edge for resizing"
+msgstr "Ширина краю для зміни розміру"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Програми не виходять наперед самі"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Натомість панель завдань показує, яке вікно вас кличе."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab показує"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab обходить усі робочі простори"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab лишається на цьому екрані"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab з’являється через"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "На панелі лише вікна цього простору"
+
+msgid "Names of the workspaces"
+msgstr "Назви робочих просторів"
+
+msgid "The first one comes after the last"
+msgstr "Після останнього йде перший"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Перетягніть вікно вбік, щоб змінити простір"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Затримайте вікно на мить біля лівого чи правого краю екрана."
+
+msgid "The corners of the screen do something"
+msgstr "Кути екрана виконують дії"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Перемістіть вказівник у кут. Нічого не відбувається, поки програма займає весь екран."
+
+msgid "Corner"
+msgstr "Кут"
+
+msgid "The pointer waits in the corner for"
+msgstr "Вказівник чекає в куті"
+
+msgid "Gestures on the touchpad"
+msgstr "Жести на тачпаді"
+
+msgid "Fingers"
+msgstr "Пальці"
+
+msgid "Swipe left"
+msgstr "Змах ліворуч"
+
+msgid "Swipe right"
+msgstr "Змах праворуч"
+
+msgid "Swipe up"
+msgstr "Змах угору"
+
+msgid "Swipe down"
+msgstr "Змах униз"
+
+msgid "Pinch together"
+msgstr "Звести пальці"
+
+msgid "Spread apart"
+msgstr "Розвести пальці"
+
+msgid "Rest and hold"
+msgstr "Покласти й тримати"
+
+msgid "Edge of the touchscreen"
+msgstr "Край сенсорного екрана"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Проведіть одним пальцем від краю всередину екрана."
+
+msgid "Show the desktop"
+msgstr "Показати робочий стіл"
+
+msgid "Next workspace"
+msgstr "Наступний робочий простір"
+
+msgid "Previous workspace"
+msgstr "Попередній робочий простір"
+
+msgid "Add a workspace"
+msgstr "Додати робочий простір"
+
+msgid "Remove this workspace"
+msgstr "Видалити цей простір"
+
+msgid "Sticky keys"
+msgstr "Залипання клавіш"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt і клавіша Windows після одного натискання діють на наступну клавішу. Два натискання фіксують їх, третє відпускає."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Питати після п’яти натискань Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Увімкнути залипання клавіш?"
+
+msgid "Turn on"
+msgstr "Увімкнути"
+
+msgid "Not now"
+msgstr "Не зараз"
+
+msgid "Do not ask again"
+msgstr "Більше не питати"
+
+msgid "Slow keys"
+msgstr "Повільні клавіші"
+
+msgid "Hold each key for"
+msgstr "Тримати кожну клавішу"
+
+msgid "Ignore repeated presses"
+msgstr "Ігнорувати повторні натискання"
+
+msgid "Ignore the same key for"
+msgstr "Ігнорувати ту саму клавішу протягом"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Показувати зміни Caps Lock і Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "Звуки для цих клавіш"
+
+msgid "Move the pointer with the number pad"
+msgstr "Керувати вказівником із цифрового блока"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Коли Num Lock вимкнено: 5 клацає, + клацає двічі, 0 утримує, а . відпускає. / * - вибирають ліву, середню чи праву кнопку."
+
+msgid "Speed with the number pad"
+msgstr "Швидкість із цифрового блока"
+
+msgid "Time until full speed"
+msgstr "Час до повної швидкості"
+
+msgid "Click by resting the pointer"
+msgstr "Клацати, коли вказівник завмер"
+
+msgid "Rest before the click"
+msgstr "Затримка перед клацанням"
+
+msgid "Right click by holding the left button"
+msgstr "Правий клац утриманням лівої кнопки"
+
+msgid "Hold the button for"
+msgstr "Тримати кнопку"
+
+msgid "Flash instead of a sound"
+msgstr "Спалах замість звуку"
+
+msgid "Window title"
+msgstr "Заголовок вікна"
+
+msgid "Whole screen"
+msgstr "Увесь екран"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl показує, де вказівник"
+
+msgid "Stronger and weaker"
+msgstr "Збільшити й зменшити"
+
+msgid "Magnification"
+msgstr "Ступінь збільшення"
+
+msgid "It magnifies"
+msgstr "Що збільшується"
+
+msgid "Around the pointer"
+msgstr "Навколо вказівника"
+
+msgid "Follow what is typed"
+msgstr "Стежити за введенням"
+
+msgid "Click"
+msgstr "Клац"
+
+msgid "Double click"
+msgstr "Подвійний клац"
+
+msgid "Right click"
+msgstr "Правий клац"
+
+msgid "Drag"
+msgstr "Перетягнути"
+
+msgid "Move away"
+msgstr "Відвести вбік"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Дротова мережа"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Мобільні дані"
+
+msgid "Hotspot"
+msgstr "Точка доступу"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Інші пристрої виходять в інтернет через цей комп’ютер. На цей час він залишає власну мережу Wi-Fi."
+
+msgid "Connect"
+msgstr "Під’єднати"
+
+msgid "Disconnect"
+msgstr "Від’єднати"
+
+msgid "Forget"
+msgstr "Забути"
+
+msgid "Connecting…"
+msgstr "Підключення…"
+
+msgid "Almost there…"
+msgstr "Майже готово…"
+
+msgid "Hidden network"
+msgstr "Прихована мережа"
+
+msgid "Name of the network"
+msgstr "Назва мережі"
+
+msgid "Search again"
+msgstr "Шукати знову"
+
+msgid "Searching…"
+msgstr "Пошук…"
+
+msgid "No internet"
+msgstr "Немає інтернету"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Комп’ютер підключений, але мережа не має доступу до інтернету."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Ця мережа вимагає спершу увійти на вебсторінці."
+
+msgid "Open the login page"
+msgstr "Відкрити сторінку входу"
+
+msgid "Saved"
+msgstr "Збережено"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Ця мережа не має пароля. Інші поблизу можуть читати те, що передається."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Для цієї мережі потрібен обліковий запис компанії чи школи. Введіть його в параметрах мережі."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Захист цієї мережі застарілий і легко зламується. Налаштувати її можна лише в параметрах мережі."
+
+msgid "Network details"
+msgstr "Параметри мережі"
+
+msgid "The connection did not work. Try again."
+msgstr "Підключитися не вдалося. Спробуйте ще раз."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Мережа відхилила цей комп’ютер. Можливо, пароль неправильний або мережа задалеко."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Мережа не відповідає. Може допомогти перезапуск роутера."
+
+msgid "This network is not nearby any more."
+msgstr "Цієї мережі вже немає поблизу."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Вам не дозволено це змінювати. Зверніться до того, хто дбає про цей комп’ютер."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Служба мережі не відповідає. Спробуйте за мить."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Тут не можна вибирати мережі, бо на цьому комп’ютері не працює NetworkManager."
+
+msgid "This computer has no Wi-Fi."
+msgstr "На цьому комп’ютері немає Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wi-Fi вимкнено клавішею або перемикачем на комп’ютері."
+
+msgid "The password has at least 8 characters."
+msgstr "Пароль має щонайменше 8 символів."
+
+msgid "No cable"
+msgstr "Немає кабелю"
+
+msgid "All networks"
+msgstr "Усі мережі"
+
+msgid "No networks nearby"
+msgstr "Немає мереж поблизу"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Цей VPN запитує пароль у спосіб, який тут неможливо показати. Збережіть пароль у параметрах мережі, а потім увімкніть VPN знову."
+
+msgid "Private key"
+msgstr "Приватний ключ"
+
+msgid "Password of the certificate"
+msgstr "Пароль сертифіката"
+
+msgid "Show the password"
+msgstr "Показати пароль"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "My shortcuts"
+msgstr "Мої сполучення"
+
+msgid "New shortcut"
+msgstr "Нове сполучення"
+
+msgid "Press the new keys"
+msgstr "Натисніть нові клавіші"
+
+msgid "Esc cancels."
+msgstr "Esc скасовує."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Виберіть тут утримувані клавіші, а потім натисніть останню."
+
+msgid "Used by: {}"
+msgstr "Використовується: {}"
+
+msgid "Take over"
+msgstr "Перепризначити"
+
+msgid "Other keys"
+msgstr "Інші клавіші"
+
+msgid "Use anyway"
+msgstr "Усе одно використати"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Багато застосунків самі використовують ці клавіші. Вони більше їх не отримуватимуть."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Ця клавіша потрібна для набору. Тримайте з нею Ctrl, Alt або Super."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1–F12 належать самій системі. Це вихід, коли екран зависає."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Ці клавіші змінюють мову клавіатури. Інші для цього є на сторінці «Клавіатура»."
+
+msgid "Change"
+msgstr "Змінити"
+
+msgid "Remove"
+msgstr "Прибрати"
+
+msgid "Add other keys"
+msgstr "Додати інші клавіші"
+
+msgid "Set back to"
+msgstr "Повернути на"
+
+msgid "Set all shortcuts back"
+msgstr "Скинути всі сполучення"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Клавіші робочого столу стануть як першого дня. Мої сполучення лишаться там, де їхні клавіші вільні."
+
+msgid "Open an app"
+msgstr "Відкрити застосунок"
+
+msgid "Open a page or turn a switch"
+msgstr "Відкрити сторінку чи перемкнути налаштування"
+
+msgid "Such as: firefox --private-window"
+msgstr "Наприклад: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Такої програми на цьому комп’ютері немає."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Файл ~/.config/labwc/rc.xml ваш власний, тому зміни тут не діють."
+
+msgid "Louder"
+msgstr "Гучніше"
+
+msgid "Quieter"
+msgstr "Тихіше"
+
+msgid "Sound off or on"
+msgstr "Вимкнути чи ввімкнути звук"
+
+msgid "Play or pause"
+msgstr "Відтворення чи пауза"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Next track"
+msgstr "Наступна доріжка"
+
+msgid "Previous track"
+msgstr "Попередня доріжка"
+
+msgid "Brighter screen"
+msgstr "Яскравіший екран"
+
+msgid "Darker screen"
+msgstr "Темніший екран"
+
+msgid "Previous window"
+msgstr "Попереднє вікно"
+
+msgid "Screenshot of the whole screen"
+msgstr "Знімок усього екрана"
+
+msgid "Show the window put aside"
+msgstr "Показати відкладене вікно"
+
+msgid "Calculator"
+msgstr "Калькулятор"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "Spreadsheets"
+msgstr "Електронні таблиці"
+
+msgid "Presentations"
+msgstr "Презентації"
+
+msgid "Source code"
+msgstr "Вихідний код"
+
+msgid "Files open with"
+msgstr "Файли відкриваються в"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Вони запускаються під час входу. Вимкніть непотрібне: комп’ютер буде готовий швидше."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Робочий стіл робить це сам, тому це вимкнено"
+
+msgid "From the system"
+msgstr "Від системи"
+
+msgid "Wait before it starts"
+msgstr "Зачекати перед запуском"
+
+msgid "Start now"
+msgstr "Запустити зараз"
+
+msgid "{} s"
+msgstr "{} с"
+
+msgid "What is plugged in"
+msgstr "Що під’єднано"
+
+msgid "When a USB drive comes"
+msgstr "Коли під’єднано USB-накопичувач"
+
+msgid "When a memory card comes"
+msgstr "Коли вставлено картку пам’яті"
+
+msgid "When a disc comes"
+msgstr "Коли вставлено диск"
+
+msgid "When a camera comes"
+msgstr "Коли під’єднано камеру"
+
+msgid "When a phone or player comes"
+msgstr "Коли під’єднано телефон чи плеєр"
+
+msgid "Open the folder"
+msgstr "Відкрити теку"
+
+msgid "Do nothing"
+msgstr "Нічого не робити"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Під’єднано. Відкрити?"
+
+msgid "You can take it out now."
+msgstr "Тепер можна вийняти."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Ще використовується: {}. Закрийте й спробуйте знову."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Програма ще використовує це. Закрийте її файли й спробуйте знову."
+
+msgid "Please wait, leave it in"
+msgstr "Зачекайте, не виймайте"
+
+msgid "Locked with a password"
+msgstr "Захищено паролем"
+
+msgid "Password for {}"
+msgstr "Пароль для {}"
+
+msgid "It could not be opened."
+msgstr "Не вдалося відкрити."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Не вдалося вийняти. Не від’єднуйте й спробуйте знову."
+
+msgid "USB drive"
+msgstr "USB-накопичувач"
+
+msgid "Memory card"
+msgstr "Картка пам’яті"
+
+msgid "Disc"
+msgstr "Диск"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Phone or player"
+msgstr "Телефон чи плеєр"
+
+msgid "Cut"
+msgstr "Вирізати"
+
+msgid "Paste"
+msgstr "Вставити"
+
+msgid "Select all"
+msgstr "Виділити все"
+
+msgid "New folder"
+msgstr "Нова тека"
+
+msgid "New document"
+msgstr "Новий документ"
+
+msgid "Empty document"
+msgstr "Порожній документ"
+
+msgid "Sort by"
+msgstr "Сортувати за"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Keep the icons sorted"
+msgstr "Тримати значки впорядкованими"
+
+msgid "Close the gaps"
+msgstr "Прибрати проміжки"
+
+msgid "Delete forever"
+msgstr "Видалити назавжди"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» буде видалено. Це не можна скасувати."
+
+msgid "There is no trash for this place."
+msgstr "Для цього місця немає кошика."
+
+msgid "{} and more: {}"
+msgstr "{} та інші: {}"
+
+msgid "This name is already there"
+msgstr "Така назва вже є"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nЯкщо замінити, старе піде в кошик."
+
+msgid "Keep both"
+msgstr "Залишити обидва"
+
+msgid "Replace"
+msgstr "Замінити"
+
+msgid "Skip"
+msgstr "Пропустити"
+
+msgid "Copying …"
+msgstr "Копіювання …"
+
+msgid "Moving …"
+msgstr "Переміщення …"
+
+msgid "This did not work"
+msgstr "Не вдалося"
+
+msgid "You do not have the right to do this."
+msgstr "Ви не маєте права це робити."
+
+msgid "The disk is full."
+msgstr "Диск заповнений."
+
+msgid "It is no longer there."
+msgstr "Його там більше немає."
+
+msgid "A folder cannot go into itself."
+msgstr "Теку не можна покласти в саму себе."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Така назва неможлива. Вона не може бути порожньою чи містити «/»."
+
+msgid "{} more"
+msgstr "Ще {}"
+
+msgid "Drives and USB sticks"
+msgstr "Диски й флешки"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Вони стоять на робочому столі поруч із файлами."
+
+msgid "Screen with the icons"
+msgstr "Екран зі значками"
+
+msgid "Show messages with mako"
+msgstr "Показувати сповіщення через mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Числа на значках програм"
+
+msgid "Do not disturb at set times"
+msgstr "Не турбувати в задані години"
+
+msgid "Starts at"
+msgstr "Починається о"
+
+msgid "Ends at"
+msgstr "Закінчується о"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Не турбувати під час показу екрана"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Не турбувати, коли програма на весь екран"
+
+msgid "Every program that sends something appears here."
+msgstr "Тут з’являється кожна програма, що щось надсилає."
+
+msgid "Allow messages"
+msgstr "Дозволити сповіщення"
+
+msgid "Show on the screen"
+msgstr "Показувати на екрані"
+
+msgid "Play a sound"
+msgstr "Відтворювати звук"
+
+msgid "Show the text on the lock screen"
+msgstr "Показувати текст на екрані блокування"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Показувати й у режимі «Не турбувати»"
+
+msgid "Only in the list"
+msgstr "Лише в списку"
+
+msgid "Now"
+msgstr "Щойно"
+
+msgid "{} min ago"
+msgstr "{} хв тому"
+
+msgid "{} h ago"
+msgstr "{} год тому"
+
+msgid "Remove all"
+msgstr "Прибрати все"
+
+msgid "Reply"
+msgstr "Відповісти"
+
+msgid "Send"
+msgstr "Надіслати"
+
+msgid "Louder than 100 %"
+msgstr "Гучніше за 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Добре для тихих записів. Інші можуть звучати різко."
+
+msgid "Balance left and right"
+msgstr "Баланс лівого й правого"
+
+msgid "Connector"
+msgstr "Роз’єм"
+
+msgid "Test the speakers"
+msgstr "Перевірити динаміки"
+
+msgid "Front left"
+msgstr "Передній лівий"
+
+msgid "Front right"
+msgstr "Передній правий"
+
+msgid "Center"
+msgstr "Центр"
+
+msgid "Bass"
+msgstr "Бас"
+
+msgid "Side left"
+msgstr "Боковий лівий"
+
+msgid "Side right"
+msgstr "Боковий правий"
+
+msgid "Back left"
+msgstr "Задній лівий"
+
+msgid "Back right"
+msgstr "Задній правий"
+
+msgid "What it hears now"
+msgstr "Що чути зараз"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Режим пристрою: з мікрофоном чи без, або через HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Застосунки, що зараз відтворюють чи записують. Клацніть, щоб вибрати для одного з них інший пристрій."
+
+msgid "Like all others"
+msgstr "Як усі інші"
+
+msgid "The sound does not answer"
+msgstr "Звукова система не відповідає"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire не працює. Зазвичай він запускається під час входу; сторінка оновиться, щойно він з’явиться."
+
+msgid "Sound of a notification"
+msgstr "Звук сповіщення"
+
+msgid "Sound at login"
+msgstr "Звук під час входу"
+
+msgid "Sound at logout"
+msgstr "Звук під час виходу"
+
+msgid "Sound when plugged in"
+msgstr "Звук під’єднання пристрою"
+
+msgid "Sound when pulled out"
+msgstr "Звук від’єднання пристрою"
+
+msgid "Sound of an empty battery"
+msgstr "Звук розрядженої батареї"
+
+msgid "Sound of a screenshot"
+msgstr "Звук знімка екрана"
+
+msgid "Sound of louder and quieter"
+msgstr "Звук зміни гучності"
+
+msgid "Sound of the timer"
+msgstr "Звук таймера"
+
+msgid "Usual sound"
+msgstr "Звичайний звук"
+
+msgid "No sound"
+msgstr "Без звуку"
+
+msgid "Choose a file"
+msgstr "Вибрати файл"
+
+msgid "{} uses the microphone"
+msgstr "{} використовує мікрофон"
+
+msgid "{} uses the camera"
+msgstr "{} використовує камеру"
+
+msgid "Position in the song"
+msgstr "Позиція в пісні"
+
+msgid "Time to think again before the end"
+msgstr "Час подумати перед завершенням"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Перед вимкненням чи перезапуском комп’ютера та перед виходом із системи. Якщо 0 — одразу."
+
+msgid "Shut the computer down?"
+msgstr "Вимкнути комп’ютер?"
+
+msgid "Restart the computer?"
+msgstr "Перезапустити комп’ютер?"
+
+msgid "Log out?"
+msgstr "Вийти з системи?"
+
+msgid "By itself in {} s"
+msgstr "Само через {} с"
+
+msgid "The programs are closing…"
+msgstr "Програми закриваються…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Вони ще відкриті. У них може бути щось незбережене."
+
+msgid "Something still works and asks to wait."
+msgstr "Щось іще працює й просить зачекати."
+
+msgid "Do it anyway"
+msgstr "Усе одно виконати"
+
+msgid "Stay"
+msgstr "Залишитися"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Перезапустити в налаштування прошивки"
+
+msgid "Restart into {}"
+msgstr "Перезапустити в {}"
+
+msgid "Switch to another person"
+msgstr "Перейти до іншого користувача"
+
+msgid "Copy a report about this computer"
+msgstr "Копіювати звіт про цей комп’ютер"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Обладнання й версії для тих, хто вам допомагає. Без імен, серійних номерів та адрес."
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Weak"
+msgstr "Слабкий"
+
+msgid "Fair"
+msgstr "Задовільний"
+
+msgid "Good"
+msgstr "Добрий"
+
+msgid "Strong"
+msgstr "Сильний"
+
+msgid "Touchpad"
+msgstr "Тачпад"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Вимикати тачпад, коли є миша"
+
+msgid "Speed of the touchpad"
+msgstr "Швидкість тачпада"
+
+msgid "Faster with a quick finger"
+msgstr "Швидше за швидкого руху пальця"
+
+msgid "Page follows the fingers"
+msgstr "Сторінка рухається за пальцями"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Швидкість прокручування тачпадом"
+
+msgid "Scroll with"
+msgstr "Прокручувати"
+
+msgid "Two fingers"
+msgstr "Двома пальцями"
+
+msgid "The edge"
+msgstr "Краєм"
+
+msgid "Right click on the touchpad"
+msgstr "Правий клац на тачпаді"
+
+msgid "In the corner"
+msgstr "У кутку"
+
+msgid "Tap, then hold to drag"
+msgstr "Торкніться й тримайте, щоб тягнути"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Тягнути далі після підняття пальця"
+
+msgid "Distance before dragging starts"
+msgstr "Відстань до початку перетягування"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Прокручувати рухом із середньою кнопкою"
+
+msgid "The touchscreen is"
+msgstr "Сенсорний екран — це"
+
+msgid "Pen and tablet"
+msgstr "Перо й планшет"
+
+msgid "The pen writes on"
+msgstr "Перо пише на"
+
+msgid "Tablet for the left hand"
+msgstr "Планшет для лівої руки"
+
+msgid "Pressure for a thick line"
+msgstr "Натиск для товстої лінії"
+
+msgid "Light"
+msgstr "Легкий"
+
+msgid "Lower button of the pen"
+msgstr "Нижня кнопка пера"
+
+msgid "Upper button of the pen"
+msgstr "Верхня кнопка пера"
+
+msgid "Middle click"
+msgstr "Середній клац"
+
+msgid "The pen moves like a mouse"
+msgstr "Перо рухається як миша"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Швидкість пера в режимі миші"
+
+msgid "Unused at the left"
+msgstr "Не використовувати зліва"
+
+msgid "Unused at the top"
+msgstr "Не використовувати зверху"
+
+msgid "Width in use"
+msgstr "Робоча ширина"
+
+msgid "Height in use"
+msgstr "Робоча висота"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 мм для ширини чи висоти — до краю планшета."
+
+msgid "Try the pen here"
+msgstr "Спробуйте перо тут"
+
+msgid "Turn the picture with the computer"
+msgstr "Повертати зображення з комп’ютером"
+
+msgid "Brightness follows the room"
+msgstr "Яскравість за освітленням кімнати"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "У темній кімнаті екран темнішає, але ніколи не стає яскравішим, ніж ви задали."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Дозволити цей пристрій Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Такий пристрій може читати всю пам’ять. Дозволяйте лише те, чому довіряєте."
+
+msgid "Once"
+msgstr "Один раз"
+
+msgid "Always"
+msgstr "Завжди"
+
+msgid "Allowed"
+msgstr "Дозволено"
+
+msgid "Nothing was plugged in yet"
+msgstr "Ще нічого не під’єднували"
+
+msgid "Printing"
+msgstr "Друк"
+
+msgid "Waiting to print"
+msgstr "Очікує друку"
+
+msgid "The printer has no paper"
+msgstr "У принтері немає паперу"
+
+msgid "Paper is stuck in the printer"
+msgstr "У принтері застряг папір"
+
+msgid "The printer has no ink"
+msgstr "У принтері немає чорнила"
+
+msgid "The printer is low on ink"
+msgstr "У принтері мало чорнила"
+
+msgid "The printer is open"
+msgstr "Принтер відкритий"
+
+msgid "The printer does not answer"
+msgstr "Принтер не відповідає"
+
+msgid "The printer needs you"
+msgstr "Принтер потребує вашої уваги"
+
+msgid "The printer is paused"
+msgstr "Принтер призупинено"
+
+msgid "Graphics cards"
+msgstr "Відеокарти"
+
+msgid "Draws the desktop"
+msgstr "Малює робочий стіл"
+
+msgid "For games and large programs"
+msgstr "Для ігор і великих програм"
+
+msgid "Appointments"
+msgstr "Зустрічі"
+
+msgid "New appointment"
+msgstr "Нова зустріч"
+
+msgid "What is it?"
+msgstr "Про що?"
+
+msgid "All day"
+msgstr "Увесь день"
+
+msgid "Begins"
+msgstr "Початок"
+
+msgid "Ends"
+msgstr "Кінець"
+
+msgid "Nothing planned"
+msgstr "Нічого не заплановано"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Remind me of appointments"
+msgstr "Нагадувати про зустрічі"
+
+msgid "So long before"
+msgstr "За скільки часу"
+
+msgid "Calendars from the web"
+msgstr "Календарі з інтернету"
+
+msgid "Address of a calendar"
+msgstr "Адреса календаря"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Читається раз на годину, але не під час економії енергії чи в платній мережі."
+
+msgid "There is no calendar at this address"
+msgstr "За цією адресою немає календаря"
+
+msgid "Folder with calendars"
+msgstr "Тека з календарями"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Покладені туди файли .ics показуються в календарі."
+
 msgid "It did not work: {}"
 msgstr "Не вдалося: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Для цього потрібна вся Undora OS, пакет «undora
 
 msgid "Install"
 msgstr "Установити"
-
-msgid "Not now"
-msgstr "Не зараз"
 
 msgid "Installing {} …"
 msgstr "Установлення {} …"
@@ -1086,3 +2481,15 @@ msgstr "Повідомлення системи"
 
 msgid "Choose a password first"
 msgstr "Спершу оберіть пароль"
+
+msgid "A picture that is there already"
+msgstr "Зображення, яке вже є"
+
+msgid "Take one with the camera"
+msgstr "Зняти камерою"
+
+msgid "Look into the camera…"
+msgstr "Подивіться в камеру…"
+
+msgid "Once more"
+msgstr "Ще раз"

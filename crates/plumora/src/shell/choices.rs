@@ -6,7 +6,6 @@ use super::roll::roll;
 use super::*;
 use crate::desk::{Item, Kind};
 use alovira::input::Key;
-use alovira::{AccessNode, Role};
 
 pub enum Choices {
     /// Those of a program, above its place on the bar.
@@ -33,6 +32,7 @@ pub(super) type Line = (Icon, Word, Choice);
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Choice {
     Open,
+    OtherCard,
     Pin,
     Unpin,
     ToLeft,
@@ -63,6 +63,8 @@ pub(super) enum Choice {
     DeskSettings,
     ArrangeBar,
     BarSettings,
+    /// What extensions can do with it.
+    Extensions,
 }
 
 const LINES_OF_BAR: [Line; 2] = [
@@ -104,6 +106,7 @@ impl Shell {
         let step = |to_right| self.can_step(app, windows.first().copied(), to_right);
         let all = [
             (known, (icons::WINDOW_PLUS, Word::NewWindow, Choice::Open)),
+            (known && self.fast_card().is_some(), (icons::PROCESSOR, Word::OtherCard, Choice::OtherCard)),
             (known, pin),
             (step(false), (icons::ARROW_LEFT, Word::ToLeft, Choice::ToLeft)),
             (step(true), (icons::ARROW_RIGHT, Word::ToRight, Choice::ToRight)),
@@ -165,17 +168,25 @@ impl Shell {
         Some((at.y - MARGIN).clamp(0.0, (self.icons_room().y - height).max(0.0)) as i32)
     }
 
+    pub(super) fn name_of_choices(&self) -> String {
+        match &self.choices {
+            Some(Choices::App { app, .. }) => app.name.clone(),
+            Some(Choices::Bar { .. }) => self.name(Word::BarPage),
+            Some(Choices::Item { item, .. }) => self.name_of_items(item),
+            Some(Choices::Desk { list, .. }) => self.title_of_desk(*list).to_string(),
+            Some(Choices::Name(_)) => self.say(Word::Rename).to_string(),
+            None => String::new(),
+        }
+    }
+
     pub(super) fn show_choices(&mut self, ui: &mut Ui) {
         let Some(choices) = &self.choices else { return };
         let area = ui.area();
         let quiet = ui.surface.secondary();
         let mut chosen = None;
         let name = match choices {
-            Choices::App { app, .. } => app.name.clone(),
-            Choices::Item { item, .. } => self.name_of_items(item),
-            Choices::Desk { list, .. } => self.title_of_desk(*list).to_string(),
             Choices::Name(_) => return self.show_naming(ui),
-            Choices::Bar { .. } => self.name(Word::BarPage),
+            _ => self.name_of_choices(),
         };
         let mut title = rect(area.min.x + 12.0, area.min.y, area.width() - 24.0, 32.0);
         let is_below = matches!(choices, Choices::Desk { list, .. } if *list != List::All);
@@ -184,7 +195,7 @@ impl Shell {
             let icon = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             let sign = self.turn(area, rect(area.min.x + 12.0, area.min.y, 18.0, 32.0));
             ui.painter().icon(sign.center(), 16.0, icon, quiet);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name.clone()));
+            named(ui, &r, &name);
             let back = if self.language.starts_right() { Key::Right } else { Key::Left };
             if r.clicked || ui.ctx.input.take_key(back) {
                 chosen = Some(Choice::Show(List::All));
@@ -225,13 +236,14 @@ impl Shell {
         match self.choices.take() {
             Some(Choices::App { app, windows, .. }) => match choice {
                 Choice::Open => self.begin(&app),
+                Choice::OtherCard => self.begin_on(&app, true),
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
                 Choice::ToLeft | Choice::ToRight => {
                     self.step_on_bar(&app, windows.first().copied(), choice == Choice::ToRight)
                 }
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
-            Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
+            Some(Choices::Item { item, at }) => self.use_item(&item, choice, at),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
             Some(Choices::Bar { middle }) => {
                 // The settings take a moment, and it would be empty until they are there.
@@ -269,7 +281,7 @@ impl Shell {
                 let end = self.turn(place, rect(place.max.x - 28.0, place.min.y, 18.0, place.height()));
                 ui.painter().icon(end.center(), 16.0, sign, color);
             }
-            ui.describe(|| AccessNode::new(r.id, Role::MenuItem, place, name).selected(is_on).disabled(!can));
+            told::tell(ui, (r.id, place), Role::MenuItem, &name, |node| node.selected(is_on).disabled(!can));
             if r.clicked && can {
                 chosen = Some(choice);
             }

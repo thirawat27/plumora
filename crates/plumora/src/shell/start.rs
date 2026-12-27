@@ -1,11 +1,11 @@
 //! The start menu: the programs, and what the search finds besides them.
 
 use super::carry::{Held, sorted};
+use super::leave::End;
 use super::*;
 use crate::habits::Habits;
 use crate::places::Place;
 use crate::recent::Recent;
-use alovira::access::{AccessNode, Role};
 use alovira::input::Key;
 
 mod form;
@@ -77,6 +77,13 @@ impl Shelf {
     }
 }
 
+/// What the foot of the menu does to end.
+#[derive(Clone, Copy)]
+enum Out {
+    Run(&'static [&'static str]),
+    End(End),
+}
+
 /// What the menu knows, and what is done with it now.
 #[derive(Default)]
 pub(super) struct Menu {
@@ -90,8 +97,6 @@ pub(super) struct Menu {
     /// The programs that the person has taken out, and whether they are shown all the same.
     hidden: Vec<App>,
     shows_hidden: bool,
-    /// What makes a program use the second graphics card, if there is one.
-    card: Option<Vec<(String, String)>>,
     /// The place in the list that Enter opens.
     marked: usize,
     /// Whether the arrows have chosen it. While somebody types, they move in the text.
@@ -111,9 +116,9 @@ pub(super) struct Menu {
 }
 
 /// Everything from which a list is made, and that can change while the menu is there: what is typed, the shelf,
-/// the columns, and how many programs, windows and files there are.
+/// the columns, how many programs, windows and files there are, and what extensions have found.
 #[derive(Clone, Debug, PartialEq)]
-struct Source(String, Shelf, usize, [usize; 3]);
+struct Source(String, Shelf, usize, [usize; 4]);
 
 /// What the person has put first, or what is usual.
 fn read_favorites(text: Option<String>) -> Vec<String> {
@@ -159,7 +164,7 @@ impl Shell {
             );
         }
         self.read_commands();
-        self.worker.ask("card", crate::graphics::other_card, |shell, card| shell.menu.card = card);
+        self.look_at_devices();
     }
 
     pub(super) fn read_commands(&mut self) {
@@ -185,7 +190,8 @@ impl Shell {
 
     /// What makes this program use the second graphics card, if it wants that or the person does.
     pub(super) fn card_for(&self, app: &App, is_wanted: bool) -> Vec<(String, String)> {
-        self.menu.card.clone().filter(|_| is_wanted || app.is_heavy).unwrap_or_default()
+        let card = self.fast_card().filter(|_| is_wanted || app.is_heavy);
+        card.map(|card| card.environment.clone()).unwrap_or_default()
     }
 
     /// Escape first puts back what is dragged on a bar, and closes what is open in the menu before the menu
@@ -266,6 +272,9 @@ impl Shell {
             self.show_shelves(ui, column, &shelves);
         }
         self.menu.marked = self.menu.marked.min(found.entries.len().saturating_sub(1));
+        if !self.search.trim().is_empty() {
+            self.tell_found(ui, &found);
+        }
         let list = self.turn(area, list);
         self.show_found(ui, list, &found, has_moved);
         ui.painter().line(vec2(area.min.x, bottom), vec2(area.max.x, bottom), 1.0, line);
@@ -274,8 +283,10 @@ impl Shell {
 
     /// The list for what is typed, or the one of the shelf. It is made again when something of it is new.
     fn list(&mut self, columns: usize) -> Rc<Found> {
-        let counts = [self.apps.len(), self.windows.len(), self.files.count()];
-        let source = Source(self.search.trim().to_string(), self.shelf, columns, counts);
+        let wanted = self.search.trim().to_string();
+        self.ask_extras(&wanted.to_lowercase());
+        let counts = [self.apps.len(), self.windows.len(), self.files.count(), self.extras.finds];
+        let source = Source(wanted, self.shelf, columns, counts);
         if let Some((_, found)) = self.menu.found.as_ref().filter(|(known, _)| *known == source) {
             return found.clone();
         }
@@ -457,6 +468,9 @@ impl Shell {
                     if is_marked {
                         ui.painter().fill(place, 10.0, tint);
                     }
+                    if is_marked && self.menu.is_chosen {
+                        told::is_at(ui, r.id);
+                    }
                     let is_held = match (&self.menu.held, entry) {
                         (Some(held), Entry::App(app)) => held.moves && held.id == app.id,
                         _ => false,
@@ -498,6 +512,20 @@ impl Shell {
         }
     }
 
+    /// How much was found, and what the Enter key takes.
+    fn tell_found(&self, ui: &mut Ui, found: &Found) {
+        if !ui.ctx.accessibility() {
+            return;
+        }
+        match found.entries.first() {
+            Some(first) => {
+                let (name, count) = (self.name_of_entry(first), found.entries.len());
+                announce(ui, &format!("{name}. {}: {count}", self.say(Word::Results)));
+            }
+            None => announce(ui, self.say(Word::NothingFound)),
+        }
+    }
+
     /// Whether something else was typed since this was asked last.
     fn is_new_list(&self, ui: &mut Ui) -> bool {
         let id = Id::new("what was typed");
@@ -520,7 +548,7 @@ impl Shell {
             Entry::App(app) => spot(ui, ("start", &app.id), place, false),
             _ => spot(ui, ("other", index), place, false),
         };
-        ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.name_of_entry(entry)));
+        named(ui, &r, &self.name_of_entry(entry));
         if let (true, Entry::App(app), Some(at)) = (can_drag, entry, r.pointer) {
             if r.pressed {
                 self.menu.held = Some(Held::new(app.id.clone(), at));
@@ -541,6 +569,10 @@ impl Shell {
             let top = column.min.y + step * index as f32;
             let place = self.turn(area, rect(column.min.x, top, column.width(), step - 2.0));
             let r = spot(ui, ("shelf", index), place, false);
+            is_a(ui, &r, Role::Tab, |node| node.selected(is_marked && self.shelf == shelf));
+            if self.menu.on_shelves && self.shelf == shelf {
+                told::is_at(ui, r.id);
+            }
             if is_marked && self.shelf == shelf {
                 ui.painter().fill(place, 10.0, tint);
                 if self.menu.on_shelves {
@@ -554,8 +586,6 @@ impl Shell {
             let text = self.turn(place, text);
             let name = self.say(shelf.name());
             self.label(ui, text, name, TextStyle::new(13.5).max_lines(1), color);
-            let is_on = is_marked && self.shelf == shelf;
-            ui.describe(|| AccessNode::new(r.id, Role::Tab, place, name).selected(is_on));
             if r.clicked {
                 self.shelf = shelf;
                 self.search.clear();
@@ -566,18 +596,23 @@ impl Shell {
     }
 
     /// The ways to end the session, with those that only some computers have.
-    fn ends(&self) -> Vec<(Icon, Word, &'static [&'static str])> {
+    fn ends(&self) -> Vec<(Icon, Word, Out)> {
         let ways = self.energy.ways;
-        let all: [(bool, Icon, Word, &[&str]); 7] = [
-            (true, icons::LOCK, Word::Lock, &["plumora-lock"]),
-            (true, icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
-            (true, icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
-            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, &["systemctl", "hibernate"]),
-            (ways.later, icons::BED, Word::SleepThenHibernate, &["systemctl", "suspend-then-hibernate"]),
-            (true, icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
-            (true, icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
+        let all = [
+            (true, icons::LOCK, Word::Lock, Out::Run(&["plumora-lock"])),
+            (true, icons::SIGN_OUT, Word::LogOut, Out::End(End::LogOut)),
+            (true, icons::MOON, Word::Sleep, Out::Run(&["systemctl", "suspend"])),
+            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, Out::Run(&["systemctl", "hibernate"])),
+            (
+                ways.later,
+                icons::BED,
+                Word::SleepThenHibernate,
+                Out::Run(&["systemctl", "suspend-then-hibernate"]),
+            ),
+            (true, icons::REFRESH, Word::Restart, Out::End(End::Restart)),
+            (true, icons::POWER, Word::ShutDown, Out::End(End::ShutDown)),
         ];
-        all.into_iter().filter(|way| way.0).map(|(_, icon, word, command)| (icon, word, command)).collect()
+        all.into_iter().filter(|way| way.0).map(|(_, icon, word, way)| (icon, word, way)).collect()
     }
 
     fn foot_lines(&self) -> f32 {
@@ -591,7 +626,7 @@ impl Shell {
             let ways = self.ends();
             let in_line = ways.len().div_ceil(self.foot_lines() as usize);
             let width = area.width() / in_line as f32;
-            for (index, (icon, word, command)) in ways.into_iter().enumerate() {
+            for (index, (icon, word, way)) in ways.into_iter().enumerate() {
                 let corner = vec2(width * (index % in_line) as f32, LINE * (index / in_line) as f32);
                 let place = rect(area.min.x + corner.x, area.min.y + corner.y, width - 6.0, LINE - 4.0);
                 let place = self.turn(area, place);
@@ -601,10 +636,15 @@ impl Shell {
                 let text = rect(place.min.x + 36.0, place.min.y, width - 46.0, place.height());
                 let style = TextStyle::new(13.0).max_lines(2);
                 self.write(ui, self.turn(place, text), self.say(word), style, color);
-                ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
-                if r.clicked {
-                    self.open = None;
-                    run(command);
+                named(ui, &r, self.say(word));
+                match way {
+                    Out::Run(command) if r.clicked => {
+                        self.open = None;
+                        run(command);
+                    }
+                    // The other button of the mouse asks without hurry.
+                    Out::End(end) if r.clicked || r.secondary_clicked => self.leave(end, !r.clicked),
+                    _ => {}
                 }
             }
             return;
@@ -618,11 +658,11 @@ impl Shell {
             let place = rect(area.max.x - 40.0 - 44.0 * index as f32, area.min.y + 1.0, 40.0, 40.0);
             let place = self.turn(area, place);
             let r = spot(ui, ("foot", index), place, false);
+            named(ui, &r, self.say(if index == 0 { Word::ShutDown } else { Word::Settings }));
             ui.painter().icon(place.center(), 19.0, icon, color);
-            let word = [Word::Power, Word::Settings][index];
-            ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
             if r.clicked && index == 0 {
                 self.ending = true;
+                self.ask_ways_out();
             } else if r.clicked {
                 self.toggle(View::Settings);
             }
@@ -742,5 +782,14 @@ mod tests {
         assert!(shell.menu.offer.is_some());
         assert!(shell.step_back() && shell.menu.offer.is_none());
         assert!(!shell.step_back());
+    }
+
+    #[test]
+    fn every_shelf_can_be_heard() {
+        let mut shell = told::tests::desktop();
+        for shelf in [Shelf::Favorites, Shelf::All, Shelf::Places, Shelf::Recent] {
+            shell.shelf = shelf;
+            told::tests::go_through(&mut shell, View::Start);
+        }
     }
 }

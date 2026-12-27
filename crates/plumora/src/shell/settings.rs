@@ -5,6 +5,7 @@ mod acts;
 mod bars;
 mod facts;
 mod frames;
+mod gear;
 mod gestures;
 mod index;
 mod lists;
@@ -12,18 +13,20 @@ mod look_file;
 mod looks;
 mod others;
 mod pages;
+mod report;
 mod rows;
 mod screens;
 mod senders;
 mod shortcuts;
 mod small;
+mod sounds;
 mod startup;
 mod themes;
 
 use acts::idle_place;
 use bars::{Arranging, OfBar};
-pub(super) use facts::keeps_recent;
-use facts::{has_sounds, text_size};
+use facts::has_sounds;
+pub(super) use facts::{keeps_recent, text_size};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
@@ -49,7 +52,7 @@ use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_he
 use crate::system::programs::{Doers, KINDS, OF_THE_DESKTOP, set_doer};
 use crate::system::shortcuts::User;
 use crate::system::startup::{Entry, start_all};
-use crate::system::{self, Device, Hands, Screen};
+use crate::system::{self, Hands, Screen};
 use crate::themes::{Kind, Theme};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
@@ -72,9 +75,12 @@ pub enum Page {
     Display,
     Sound,
     Mouse,
+    Touchpad,
+    Pen,
     Keyboard,
     Keys,
     Connections,
+    Thunderbolt,
     Phones,
     Power,
     Apps,
@@ -83,11 +89,15 @@ pub enum Page {
     Storage,
     Resources,
     Time,
+    Calendar,
     Account,
     Privacy,
     Ai,
     Care,
     About,
+    Extensions,
+    Things,
+    Lock,
 }
 
 /// What a row changes.
@@ -96,6 +106,8 @@ pub enum Act {
     Night,
     AiConnect,
     CopyConnection,
+    CopyReport,
+    LeaveTime,
     AiLevel,
     StopAi,
     Animations,
@@ -187,6 +199,7 @@ pub enum Act {
     TextSize,
     PointerSize,
     Contrast,
+    ScreenReader,
     UseScreen,
     Mode,
     Scale,
@@ -194,10 +207,17 @@ pub enum Act {
     Order,
     Mirror,
     Brightness,
-    Volume,
+    Louder,
     Output,
     Input,
-    Hearing,
+    /// The socket of the way out, or of the one in.
+    Port(bool),
+    /// How the card with this number works.
+    Profile(u32),
+    /// Where the program with this number plays.
+    PlayOn(u32),
+    /// A place in `EVENTS`.
+    Event(u8),
     Speed,
     Natural,
     Left,
@@ -335,6 +355,48 @@ pub enum Act {
     /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
     Sender,
     SenderPart(usize),
+    Pad,
+    PadAlone,
+    PadSpeed,
+    PadFaster,
+    PadNatural,
+    PadWheel,
+    PadScroll,
+    PadClick,
+    TapDrag,
+    DragLock,
+    DragFrom,
+    HeldScroll,
+    TouchScreen,
+    PenScreen,
+    PenLeft,
+    PenTip,
+    PenFirst,
+    PenSecond,
+    PenAsMouse,
+    PenSpeed,
+    PenFromLeft,
+    PenFromTop,
+    PenWidth,
+    PenHeight,
+    TurnsItself,
+    LightOfRoom,
+    Reminders,
+    RemindBefore,
+    /// The lock screen.
+    Saver,
+    SaverFolder,
+    Grace,
+    LockClock,
+    ClockSize,
+    LockSeconds,
+    LockDate,
+    LockNote,
+    LockBlurred,
+    LockMusic,
+    LockMissed,
+    LockWays,
+    OldLock,
 }
 
 enum Row {
@@ -376,6 +438,15 @@ enum Row {
     Level(Word, f32, String),
     /// The battery of a mouse or a headset.
     Device(crate::power::Device),
+    /// A place for a pen.
+    PenTest,
+    /// A Thunderbolt device, by its place in the list.
+    Thunder(usize),
+    /// A calendar from the net, and a field for the next one.
+    WebCalendar(usize),
+    NewCalendar,
+    /// The way to the folder with calendars.
+    CalendarFolder,
     /// A question that waits for an answer.
     Keep(u64),
     /// Where the sign of a program stands: its place among them, its name, and what is chosen.
@@ -406,6 +477,8 @@ enum Row {
     Drive(usize),
     /// The way to what a program may do with its messages.
     Sender(Sender, Rule),
+    /// Something about the sound.
+    Sound(sounds::Part),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -433,6 +506,8 @@ pub(super) struct Settings {
     paper_of: String,
     /// What is typed above the pages.
     search: String,
+    /// Whether the search has the focus already, once the window is open.
+    has_begun: bool,
     /// What the list shows that is open in the place of the page.
     list: Option<Act>,
     /// The list, the language and the screen for which the choices were put together.
@@ -450,9 +525,12 @@ pub(super) struct Settings {
     /// How the screens were before the last change, until somebody says that it is good.
     before: Option<(Vec<Screen>, Instant)>,
     mirrors: bool,
-    sound: [Vec<Device>; 2],
-    hearing: Option<f32>,
     pub(super) hands: Hands,
+    /// The address of a calendar that somebody types, and whether the last one was none.
+    address: String,
+    has_failed: bool,
+    /// What somebody has drawn to try a pen.
+    strokes: Vec<Vec<Vec2>>,
     idle: [system::Idle; 2],
     /// Whether the page shows those for the battery.
     idle_battery: bool,
@@ -468,6 +546,8 @@ pub(super) struct Settings {
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
+    /// The sounds for what happens, in the order of `EVENTS`.
+    events: [undora_shared::events::Sound; undora_shared::events::EVENTS.len()],
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
@@ -502,6 +582,8 @@ pub(super) struct Settings {
     ai_done: Vec<(String, String)>,
     /// Whether the connection for them was just copied.
     copied: bool,
+    /// Whether the report about the computer was.
+    reported: bool,
     powers: Vec<Power>,
     /// What is in use and all there is, of the memory and of the disk, in bytes.
     memory: Option<(u64, u64)>,
@@ -543,6 +625,10 @@ impl Shell {
             // A field has a ground of its own only on glass; here nobody would see where it is.
             ui.surface.glass = true;
             let field = ui.add(TextField::new(hint, &mut self.settings.search).search().width(SIDE));
+            if !std::mem::replace(&mut self.settings.has_begun, true) {
+                ui.ctx.set_focus(Some(field.id));
+            }
+            told::is_search(ui, &field);
             entered = field.submitted(ui);
         });
         let side =
@@ -562,12 +648,14 @@ impl Shell {
         let mut start = body.min.x;
         let mut title = self.say(page).to_string();
         let above = BELOW.iter().find(|(page, _)| *page == self.settings.page).map(|(_, above)| *above);
-        if self.settings.list.is_some() || above.is_some() {
+        let open_one = self.name_of_open_one();
+        if self.settings.list.is_some() || above.is_some() || open_one.is_some() {
             let place = self.turn(body, rect(body.min.x, body.min.y, 34.0, 34.0));
             let r = spot(ui, "back", place, false);
+            named(ui, &r, self.say(Word::Back));
             let way = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             ui.painter().icon(place.center(), 18.0, way, color);
-            if r.clicked && self.settings.list.take().is_none() {
+            if r.clicked && !self.leave_open_one() && self.settings.list.take().is_none() {
                 self.turn_to(above.unwrap_or(Page::Look));
             }
             start += 44.0;
@@ -575,11 +663,13 @@ impl Shell {
         if let Some(act) = self.settings.list {
             title = self.name_of_list(act);
         }
+        title = open_one.unwrap_or(title);
         let bold = TextStyle::new(22.0).weight(Weight::Bold).max_lines(1);
         let place = rect(start, body.min.y, body.max.x - start - 48.0, 36.0);
         self.write(ui, self.turn(body, place), &title, bold, color);
         let place = self.turn(body, rect(body.max.x - 34.0, body.min.y, 34.0, 34.0));
         let r = spot(ui, "close", place, false);
+        named(ui, &r, self.say(Word::Close));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if r.clicked {
             self.open = None;
@@ -609,8 +699,29 @@ impl Shell {
         ui.at(Id::new(("page", self.settings.page as usize, self.settings.list.is_some())), rest, |ui| {
             let scroll = Scroll::vertical();
             self.reveal_network(ui, &scroll, rest);
-            roll(ui, &scroll, rest.height(), |ui| self.show_page(ui));
+            roll(ui, &scroll, rest.height(), |ui| match self.settings.page {
+                Page::Extensions => self.extensions_page(ui),
+                Page::Things => self.things_page(ui),
+                _ => self.show_page(ui),
+            });
         });
+    }
+
+    /// The name of the extension or the thing whose page is open.
+    fn name_of_open_one(&self) -> Option<String> {
+        match self.settings.page {
+            Page::Extensions => self.name_of_open_extra(),
+            Page::Things => self.name_of_open_thing(),
+            _ => None,
+        }
+    }
+
+    fn leave_open_one(&mut self) -> bool {
+        match self.settings.page {
+            Page::Extensions => self.leave_extra(),
+            Page::Things => self.leave_thing(),
+            _ => false,
+        }
     }
 
     pub fn show_languages(&mut self) {
@@ -631,6 +742,8 @@ impl Shell {
         // A command can ask for a page that is not there.
         let page = if self.has_page(page) { page } else { Page::default() };
         (self.settings.page, self.settings.list) = (page, None);
+        // Such a page begins with its list.
+        (self.extras.page, self.things.page) = (None, None);
         // Somebody who searches does not have to look for the rest as well.
         self.settings.is_open = !self.settings.search.trim().is_empty();
         self.read_settings();
@@ -649,6 +762,9 @@ impl Shell {
     fn name_of_list(&self, act: Act) -> String {
         if self.reaction_of(act).is_some() {
             return self.name_of_trigger(act);
+        }
+        if let Some(name) = self.name_of_sound_list(act) {
+            return name;
         }
         self.name(match act {
             Act::Mode => Word::Resolution,
@@ -677,8 +793,11 @@ impl Shell {
         self.settle(true);
         self.undo_screens();
         self.settings.scale = None;
+        self.settings.strokes.clear();
+        self.settings.address.clear();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
+        self.settings.has_begun = false;
         self.settings.paper_of.clear();
     }
 
@@ -748,6 +867,9 @@ impl Shell {
         self.tell_themes();
         letters::tell(&self.style);
         self.style.tell_windows(self.dark);
+        if (before.turns, before.dims) != (self.style.turns, self.style.dims) {
+            self.follow_senses();
+        }
         // A list that is open marks what is chosen now.
         self.settings.listed = None;
     }

@@ -49,6 +49,8 @@ pub struct Popups {
     spread: Option<String>,
     /// Where the cards are, for the pointer.
     pub places: Vec<Rect>,
+    /// What a screen reader shall say of them.
+    said: Vec<String>,
     /// Whether they have to be drawn again.
     pub is_changed: bool,
     /// Whether the keys go to the first message of the list, and whether Tab does the last step to it.
@@ -96,6 +98,10 @@ impl Popups {
             match wanted().find(|message| message.id == card.message.id) {
                 Some(message) => {
                     if message.turn != card.message.turn {
+                        // The state of a download would be read out all the time.
+                        if message.level.is_none() && words_of(message) != words_of(&card.message) {
+                            self.said.push(words_of(message));
+                        }
                         (card.message, card.left) = (message.clone(), message.time(self.seconds));
                         self.is_changed = true;
                     }
@@ -111,6 +117,7 @@ impl Popups {
         for message in wanted() {
             if !self.cards.iter().any(|card| card.message.id == message.id) {
                 let left = message.time(self.seconds);
+                self.said.push(words_of(message));
                 self.cards.insert(0, Card { message: message.clone(), left, gone: None });
                 self.is_changed = true;
             }
@@ -146,12 +153,15 @@ impl Popups {
         [gone, next].into_iter().flatten().min()
     }
 
-    /// The cards from the corner on: first what is urgent. Many of one program are one.
+    /// The cards from the corner on: first what is urgent, then what the desktop asks. Many of
+    /// one program are one.
     fn shown(&self) -> Vec<Shown> {
-        let is_calm = |card: &&Card| card.message.urgency < 2;
-        let urgent = self.cards.iter().filter(|card| !is_calm(card));
+        let is_urgent = |card: &&Card| card.message.urgency >= 2;
+        let asks = |card: &&Card| !is_urgent(card) && card.message.is_question();
+        let is_calm = |card: &&Card| !is_urgent(card) && !asks(card);
+        let first = self.cards.iter().filter(is_urgent).chain(self.cards.iter().filter(asks));
         let calm: Vec<&Card> = self.cards.iter().filter(is_calm).collect();
-        let mut shown: Vec<Shown> = urgent.map(|card| card.shown(0)).collect();
+        let mut shown: Vec<Shown> = first.map(|card| card.shown(0)).collect();
         for (index, card) in calm.iter().enumerate() {
             let key = &card.message.sender.key;
             let is_brother = |other: &&&Card| other.message.sender.key == *key && other.gone.is_none();
@@ -164,6 +174,13 @@ impl Popups {
         }
         shown
     }
+}
+
+/// What a message says, and whose it is.
+fn words_of(message: &Notice) -> String {
+    let words = [&message.sender.name, &message.title, &message.text.text];
+    let words = words.into_iter().map(|text| text.trim()).filter(|text| !text.is_empty());
+    words.collect::<Vec<_>>().join(". ")
 }
 
 impl Card {
@@ -197,6 +214,10 @@ impl Shell {
         }
         let is_read = self.open == Some(View::Quick) && self.reading;
         let over = self.popups.follow(&self.notices.list, Instant::now(), self.still, is_read);
+        let said = std::mem::take(&mut self.popups.said);
+        if !said.is_empty() {
+            self.say_aloud(&said.join(". "));
+        }
         if !over.is_empty() {
             self.notices.rest(&over);
             self.popups.follow(&self.notices.list, Instant::now(), self.still, is_read);
@@ -212,6 +233,10 @@ impl Shell {
     /// The thread that hears the programs has something new.
     pub fn hear_notices(&mut self) {
         self.notices.look();
+        if self.is_locked {
+            // The lock asks what it is.
+            crate::lock::guard::tell("news");
+        }
     }
 
     /// Begins to show the messages of programs.
@@ -364,7 +389,7 @@ impl Shell {
         let r = ui.interact(id, place, Sense::Click);
         ui.focusable(&r);
         ui.focus_ring(id, place.shrink(4.0), (corners - 4.0).max(0.0));
-        named(ui, &r, &format!("{}: {}. {}", message.sender.name, message.title, message.text.text));
+        named(ui, &r, &words_of(message));
         if r.hovered && message.has_default && message.is_open {
             ui.ctx.set_cursor(Cursor::Hand);
         }
@@ -418,11 +443,6 @@ impl Shell {
             (self.open, self.popups.has_keys) = (None, true);
         }
     }
-}
-
-/// Gives a button of ours its name for those who cannot see it.
-pub(super) fn named(ui: &mut Ui, r: &Response, name: &str) {
-    ui.describe(|| alovira::access::AccessNode::new(r.id, alovira::access::Role::Button, r.rect, name));
 }
 
 #[cfg(test)]
@@ -500,6 +520,20 @@ mod tests {
     }
 
     #[test]
+    fn a_question_is_not_below_a_reminder() {
+        let mut popups = Popups { seconds: 6, ..Default::default() };
+        let actions = vec![("once".to_string(), "Once".to_string())];
+        let asks = |id: u32, key: &str| {
+            Arc::new(Notice { actions: actions.clone(), ..Notice::clone(&message(id, key)) })
+        };
+        let list = [asks(1, "undora"), asks(2, "undora"), asks(3, "mail")];
+        let list: Vec<_> = list.into_iter().chain((4..=6).map(|id| message(id, "undora"))).collect();
+        popups.follow(&list, Instant::now(), true, false);
+        let shown: Vec<_> = popups.shown().iter().map(|card| (card.message.id, card.others)).collect();
+        assert_eq!(shown, [(2, 0), (1, 0), (6, 2), (3, 0)]);
+    }
+
+    #[test]
     fn the_stack_leaves_most_of_the_screen_free() {
         let mut shell = Shell { screen: (1024, 768), ..Default::default() };
         shell.popups.seconds = 6;
@@ -514,5 +548,28 @@ mod tests {
         assert!((3..12).contains(&places.len()), "{places:?}");
         assert!(places.iter().all(|place| place.max.y <= height as f32 && place.min.y >= 0.0));
         assert!(places.windows(2).all(|two| two[0].max.y <= two[1].min.y));
+    }
+
+    #[test]
+    fn a_message_is_read_out_once_and_its_buttons_have_names() {
+        let mut shell = told::tests::desktop();
+        shell.popups.seconds = 6;
+        let mut first = Notice::clone(&message(1, "Mail"));
+        first.actions = vec![("yes".into(), "Answer".into())];
+        shell.notices.list = vec![Arc::new(first.clone())];
+        shell.follow_notices();
+        assert!(shell.popups.said.is_empty(), "it was not given to the screen reader");
+        let mut said = |change: &dyn Fn(&mut Notice)| {
+            first.turn += 1;
+            change(&mut first);
+            shell.popups.follow(&[Arc::new(first.clone())], Instant::now(), true, false);
+            std::mem::take(&mut shell.popups.said)
+        };
+        assert!(said(&|_| {}).is_empty());
+        assert_eq!(said(&|message| message.title = "Bye".into()), ["Mail. Bye"]);
+        // A download would say every step.
+        assert!(said(&|message| (message.level, message.title) = (Some(3), "3%".into())).is_empty());
+        let parts = told::tests::go_through(&mut shell, View::Popups);
+        assert!(told::tests::has(&parts, Role::Button, "Answer"));
     }
 }

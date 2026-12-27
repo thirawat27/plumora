@@ -10,12 +10,6 @@ msgstr "පේළියට"
 msgid "One at a time"
 msgstr "වරකට එකක්"
 
-msgid "Corner of the screen opens all windows"
-msgstr "තිරයේ කෙළවරෙන් සියලු කවුළු පෙන්වයි"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "දර්ශකය ඉහළ වම් කෙළවරට ගෙන යන්න."
-
 msgid "Faster pictures in games"
 msgstr "ක්‍රීඩාවල වේගවත් රූප"
 
@@ -526,9 +520,6 @@ msgstr "වර්ණවත් රාමුව"
 msgid "Number of workspaces"
 msgstr "වැඩබිම් ගණන"
 
-msgid "Swipe with three fingers"
-msgstr "ඇඟිලි තුනකින් ස්වයිප් කරන්න"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T මෙය වෙනස් කරයි. Super+ඊතල යතුරු පිළිවෙළ කළ කවුළුවක් ගෙන යයි, Super+F එය පාවෙන්න හරියි."
 
@@ -991,6 +982,1413 @@ msgstr "මෙම අනුවාදයේ පමණයි"
 msgid "Only in the file of today"
 msgstr "අද ගොනුවේ පමණයි"
 
+msgid "Font of titles"
+msgstr "මාතෘකාවල අකුරු විලාසය"
+
+msgid "Font of documents"
+msgstr "ලේඛනවල අකුරු විලාසය"
+
+msgid "Font of code and the terminal"
+msgstr "කේත සහ ටර්මිනලයේ අකුරු විලාසය"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "විවෘත ටර්මිනලයක් ඔබ අලුත් එකක් අරින තුරු තම අකුරු විලාසය තබා ගනී."
+
+msgid "As in the interface"
+msgstr "අතුරු මුහුණතේ මෙන්"
+
+msgid "Smooth letters"
+msgstr "අකුරු සුමට කරන්න"
+
+msgid "In gray"
+msgstr "අළු පැහැයෙන්"
+
+msgid "In color"
+msgstr "වර්ණයෙන්"
+
+msgid "Fit letters to the pixels"
+msgstr "අකුරු පික්සලවලට ගළපන්න"
+
+msgid "Slightly"
+msgstr "මඳක්"
+
+msgid "Fully"
+msgstr "සම්පූර්ණයෙන්"
+
+msgid "Order of the colors in a pixel"
+msgstr "පික්සලයක වර්ණ අනුපිළිවෙළ"
+
+msgid "Kind of movement"
+msgstr "චලන වර්ගය"
+
+msgid "Calm"
+msgstr "සන්සුන්"
+
+msgid "Usual"
+msgstr "සාමාන්‍ය"
+
+msgid "Lively"
+msgstr "ජීවමාන"
+
+msgid "Speed of movement"
+msgstr "චලන වේගය"
+
+msgid "Icons"
+msgstr "අයිකන"
+
+msgid "Shape of the pointer"
+msgstr "දර්ශකයේ හැඩය"
+
+msgid "Look of programs"
+msgstr "වැඩසටහන්වල පෙනුම"
+
+msgid "Add from a file"
+msgstr "ගොනුවකින් එක් කරන්න"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "වැඩසටහන් සඳහා අයිකන, දර්ශක සහ පෙනුම්, tar හෝ zip ලෙස ඇසුරුම් කළ."
+
+msgid "Nothing in this file can be added"
+msgstr "මෙම ගොනුවේ එක් කළ හැකි කිසිවක් නැත"
+
+msgid "Stretched"
+msgstr "ඇද දිගු කළ"
+
+msgid "Side by side"
+msgstr "එක පැත්තකින් එක"
+
+msgid "Across all screens"
+msgstr "සියලු තිර හරහා"
+
+msgid "Into a second color"
+msgstr "දෙවන වර්ණයකට මිශ්‍ර වන"
+
+msgid "Second color"
+msgstr "දෙවන වර්ණය"
+
+msgid "In random order"
+msgstr "අහඹු පිළිවෙළට"
+
+msgid "Another picture in the evening"
+msgstr "සවසට වෙනත් පින්තූරයක්"
+
+msgid "On this screen"
+msgstr "මෙම තිරයේ"
+
+msgid "All"
+msgstr "සියල්ල"
+
+msgid "As on all"
+msgstr "සියල්ලේ මෙන්"
+
+msgid "Save this look as a file"
+msgstr "මෙම පෙනුම ගොනුවක් ලෙස සුරකින්න"
+
+msgid "Take a look from a file"
+msgstr "ගොනුවකින් පෙනුමක් ගන්න"
+
+msgid "Stay awake"
+msgstr "අවදිව තබන්න"
+
+msgid "Dim the screen after"
+msgstr "තිරය අඳුරු කිරීමට පෙර කාලය"
+
+msgid "When nobody is there"
+msgstr "කිසිවෙකු නැති විට"
+
+msgid "Plugged in"
+msgstr "චාජරය සම්බන්ධ විට"
+
+msgid "On battery"
+msgstr "බැටරියෙන් ක්‍රියා කරන විට"
+
+msgid "When the battery is almost empty"
+msgstr "බැටරිය අවසන් වීමට ආසන්න විට"
+
+msgid "Hibernate"
+msgstr "හයිබර්නේට්"
+
+msgid "Sleep, then hibernate"
+msgstr "නින්ද, පසුව හයිබර්නේට්"
+
+msgid "Keyboard light"
+msgstr "යතුරුපුවරු ආලෝකය"
+
+msgid "Programs in the background"
+msgstr "පසුබිම් වැඩසටහන්"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "චැට් වැනි වැඩසටහන් ඒවා ධාවනය වන බව මෙහි පෙන්වයි. ඉඩ නැති දේ ඊතලය පිටුපස ඇත."
+
+msgid "Where each sign stands"
+msgstr "එක් එක් ලකුණ පවතින තැන"
+
+msgid "On the bar"
+msgstr "තීරුවේ"
+
+msgid "Behind the arrow"
+msgstr "ඊතලය පිටුපස"
+
+msgid "No program shows a sign now"
+msgstr "දැන් කිසිම වැඩසටහනක් ලකුණක් නොපෙන්වයි"
+
+msgid "This program does not answer"
+msgstr "මෙම වැඩසටහන ප්‍රතිචාර නොදක්වයි"
+
+msgid "There is nothing in this menu"
+msgstr "මෙම මෙනුවේ කිසිවක් නැත"
+
+msgid "Places"
+msgstr "ස්ථාන"
+
+msgid "Recent files"
+msgstr "මෑත ගොනු"
+
+msgid "Clear this list"
+msgstr "මෙම ලැයිස්තුව හිස් කරන්න"
+
+msgid "Nothing here yet"
+msgstr "තවම මෙහි කිසිවක් නැත"
+
+msgid "New"
+msgstr "නව"
+
+msgid "Add to favorites"
+msgstr "ප්‍රියතමවලට එක් කරන්න"
+
+msgid "Remove from favorites"
+msgstr "ප්‍රියතමවලින් ඉවත් කරන්න"
+
+msgid "Put on the desktop"
+msgstr "වැඩතලයට දමන්න"
+
+msgid "No longer open at login"
+msgstr "පිවිසෙන විට තවදුරටත් නොඅරින්න"
+
+msgid "Hide from the menu"
+msgstr "මෙනුවෙන් සඟවන්න"
+
+msgid "Show in the menu"
+msgstr "මෙනුවේ පෙන්වන්න"
+
+msgid "Hidden apps"
+msgstr "සැඟවූ යෙදුම්"
+
+msgid "Remove this app"
+msgstr "මෙම යෙදුම ඉවත් කරන්න"
+
+msgid "Open with the other graphics card"
+msgstr "අනෙක් ග්‍රැෆික් කාඩ්පතෙන් අරින්න"
+
+msgid "Name"
+msgstr "නම"
+
+msgid "Icon"
+msgstr "අයිකනය"
+
+msgid "Command"
+msgstr "විධානය"
+
+msgid "Category"
+msgstr "ප්‍රවර්ගය"
+
+msgid "Save"
+msgstr "සුරකින්න"
+
+msgid "Undo all changes"
+msgstr "සියලු වෙනස්කම් පෙරසේ කරන්න"
+
+msgid "Run a command"
+msgstr "විධානයක් ධාවනය කරන්න"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab සම්පූර්ණ කරයි, Ctrl+Enter ටර්මිනලයක ධාවනය කරයි."
+
+msgid "There is no program “{}”."
+msgstr "“{}” නමින් වැඩසටහනක් නැත."
+
+msgid "Show in its folder"
+msgstr "එහි ෆෝල්ඩරයේ පෙන්වන්න"
+
+msgid "Open with {}"
+msgstr "{} මගින් අරින්න"
+
+msgid "Remove from this list"
+msgstr "මෙම ලැයිස්තුවෙන් ඉවත් කරන්න"
+
+msgid "Width of the start menu"
+msgstr "ආරම්භක මෙනුවේ පළල"
+
+msgid "Height of the start menu"
+msgstr "ආරම්භක මෙනුවේ උස"
+
+msgid "Columns in the start menu"
+msgstr "ආරම්භක මෙනුවේ තීරු ගණන"
+
+msgid "Icons in the start menu"
+msgstr "ආරම්භක මෙනුවේ අයිකන"
+
+msgid "Most used apps first"
+msgstr "වැඩිපුරම භාවිත වන යෙදුම් මුලින්"
+
+msgid "Favorites in the start menu"
+msgstr "ආරම්භක මෙනුවේ ප්‍රියතම"
+
+msgid "Categories in the start menu"
+msgstr "ආරම්භක මෙනුවේ ප්‍රවර්ග"
+
+msgid "Places in the start menu"
+msgstr "ආරම්භක මෙනුවේ ස්ථාන"
+
+msgid "Recent files in the start menu"
+msgstr "ආරම්භක මෙනුවේ මෑත ගොනු"
+
+msgid "Title bars"
+msgstr "මාතෘකා තීරු"
+
+msgid "Workspaces"
+msgstr "වැඩබිම්"
+
+msgid "Corners and gestures"
+msgstr "කෙළවර සහ ඉංගිත"
+
+msgid "Order of the buttons"
+msgstr "බොත්තම්වල පිළිවෙළ"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "බොත්තමක් තෝරා, ඊතලවලින් එය ගෙන යන්න හෝ ඉවත් කරන්න."
+
+msgid "Double click on the title"
+msgstr "මාතෘකාව මත ද්විත්ව ක්ලික්"
+
+msgid "Middle click on the title"
+msgstr "මාතෘකාව මත මැද ක්ලික්"
+
+msgid "Right click on the title"
+msgstr "මාතෘකාව මත දකුණු ක්ලික්"
+
+msgid "Wheel on the title"
+msgstr "මාතෘකාව මත රෝදය"
+
+msgid "Fill the screen"
+msgstr "තිරය පුරවන්න"
+
+msgid "Roll up"
+msgstr "මාතෘකා තීරුවට හකුළන්න"
+
+msgid "Put away"
+msgstr "අවම කරන්න"
+
+msgid "Behind the others"
+msgstr "අනෙක් ඒවා පිටුපසට"
+
+msgid "Always on top"
+msgstr "සැමවිටම ඉහළින්"
+
+msgid "On all workspaces"
+msgstr "සියලු වැඩබිම්වල"
+
+msgid "Menu of the window"
+msgstr "කවුළුවේ මෙනුව"
+
+msgid "Move"
+msgstr "ගෙන යන්න"
+
+msgid "Change the size"
+msgstr "ප්‍රමාණය වෙනස් කරන්න"
+
+msgid "To another workspace"
+msgstr "වෙනත් වැඩබිමකට"
+
+msgid "To the next screen"
+msgstr "ඊළඟ තිරයට"
+
+msgid "Icon of the program"
+msgstr "වැඩසටහනේ අයිකනය"
+
+msgid "Key for moving a window anywhere"
+msgstr "ඕනෑම තැනකින් කවුළුවක් ගෙන යන යතුර"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "එය ඔබාගෙන ඇදගෙන යන්න: වම් බොත්තම කවුළුව ගෙන යයි, දකුණු බොත්තම ප්‍රමාණය වෙනස් කරයි."
+
+msgid "Width of the edge for resizing"
+msgstr "ප්‍රමාණය වෙනස් කිරීමේ දාරයේ පළල"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "වැඩසටහන්වලට තනිවම ඉදිරියට පැමිණිය නොහැක"
+
+msgid "The bar shows which window wants you instead."
+msgstr "ඒ වෙනුවට තීරුව ඔබේ අවධානය අවශ්‍ය කවුළුව පෙන්වයි."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab පෙන්වන්නේ"
+
+msgid "List"
+msgstr "ලැයිස්තුව"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab සියලු වැඩබිම් හරහා යයි"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab මෙම තිරයේම රැඳේ"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab දිස්වීමට පෙර කාලය"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "තීරුවේ මෙම වැඩබිමේ කවුළු පමණයි"
+
+msgid "Names of the workspaces"
+msgstr "වැඩබිම්වල නම්"
+
+msgid "The first one comes after the last"
+msgstr "අවසන් එකට පසු පළමු එක එයි"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "වැඩබිම මාරු කිරීමට කවුළුව පැත්තට ඇදගෙන යන්න"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "කවුළුව තිරයේ වම් හෝ දකුණු දාරයේ මොහොතක් අල්ලාගෙන සිටින්න."
+
+msgid "The corners of the screen do something"
+msgstr "තිරයේ කෙළවර යමක් කරයි"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "දර්ශකය කෙළවරකට ගෙන යන්න. වැඩසටහනක් තිරය පුරවා ඇති විට කිසිවක් නොවේ."
+
+msgid "Corner"
+msgstr "කෙළවර"
+
+msgid "The pointer waits in the corner for"
+msgstr "දර්ශකය කෙළවරේ රැඳිය යුතු කාලය"
+
+msgid "Gestures on the touchpad"
+msgstr "ස්පර්ශ පුවරුවේ ඉංගිත"
+
+msgid "Fingers"
+msgstr "ඇඟිලි"
+
+msgid "Swipe left"
+msgstr "වමට ස්වයිප්"
+
+msgid "Swipe right"
+msgstr "දකුණට ස්වයිප්"
+
+msgid "Swipe up"
+msgstr "ඉහළට ස්වයිප්"
+
+msgid "Swipe down"
+msgstr "පහළට ස්වයිප්"
+
+msgid "Pinch together"
+msgstr "ඇඟිලි ළං කිරීම"
+
+msgid "Spread apart"
+msgstr "ඇඟිලි ඈත් කිරීම"
+
+msgid "Rest and hold"
+msgstr "තබා අල්ලාගෙන සිටීම"
+
+msgid "Edge of the touchscreen"
+msgstr "ස්පර්ශ තිරයේ දාරය"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "එක් ඇඟිල්ලකින් දාරයේ සිට තිරය තුළට ස්වයිප් කරන්න."
+
+msgid "Show the desktop"
+msgstr "වැඩතලය පෙන්වන්න"
+
+msgid "Next workspace"
+msgstr "ඊළඟ වැඩබිම"
+
+msgid "Previous workspace"
+msgstr "පෙර වැඩබිම"
+
+msgid "Add a workspace"
+msgstr "වැඩබිමක් එක් කරන්න"
+
+msgid "Remove this workspace"
+msgstr "මෙම වැඩබිම ඉවත් කරන්න"
+
+msgid "Sticky keys"
+msgstr "ඇලෙන යතුරු"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt සහ Windows යතුර එක් වරක් එබූ පසු ඊළඟ යතුරට බලපායි. දෙවරක් එබීමෙන් ඒවා අගුළු වැටේ, තුන්වන වර මුදා හරියි."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift පස් වරක් එබූ පසු අසන්න"
+
+msgid "Turn on sticky keys?"
+msgstr "ඇලෙන යතුරු සක්‍රිය කරන්නද?"
+
+msgid "Turn on"
+msgstr "සක්‍රිය කරන්න"
+
+msgid "Not now"
+msgstr "දැන් නොවේ"
+
+msgid "Do not ask again"
+msgstr "නැවත නොඅසන්න"
+
+msgid "Slow keys"
+msgstr "මන්දගාමී යතුරු"
+
+msgid "Hold each key for"
+msgstr "එක් එක් යතුර ඔබාගෙන සිටිය යුතු කාලය"
+
+msgid "Ignore repeated presses"
+msgstr "නැවත නැවත එබීම් නොසලකන්න"
+
+msgid "Ignore the same key for"
+msgstr "එකම යතුර නොසලකන කාලය"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock හෝ Num Lock වෙනස් වන විට පෙන්වන්න"
+
+msgid "Sounds for these keys"
+msgstr "මෙම යතුරු සඳහා ශබ්ද"
+
+msgid "Move the pointer with the number pad"
+msgstr "අංක පුවරුවෙන් දර්ශකය චලනය කරන්න"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock අක්‍රිය විට: 5 ක්ලික් කරයි, + දෙවරක් ක්ලික් කරයි, 0 ඔබාගෙන සිටියි, . මුදා හරියි. / * - වම්, මැද හෝ දකුණු බොත්තම තෝරයි."
+
+msgid "Speed with the number pad"
+msgstr "අංක පුවරුවෙන් වේගය"
+
+msgid "Time until full speed"
+msgstr "පූර්ණ වේගයට කාලය"
+
+msgid "Click by resting the pointer"
+msgstr "දර්ශකය නවතා ක්ලික් කිරීම"
+
+msgid "Rest before the click"
+msgstr "ක්ලික් කිරීමට පෙර නවතින කාලය"
+
+msgid "Right click by holding the left button"
+msgstr "වම් බොත්තම අල්ලාගෙන දකුණු ක්ලික් කිරීම"
+
+msgid "Hold the button for"
+msgstr "බොත්තම ඔබාගෙන සිටිය යුතු කාලය"
+
+msgid "Flash instead of a sound"
+msgstr "ශබ්දය වෙනුවට දැල්වීම"
+
+msgid "Window title"
+msgstr "කවුළු මාතෘකාව"
+
+msgid "Whole screen"
+msgstr "මුළු තිරය"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl දර්ශකය ඇති තැන පෙන්වයි"
+
+msgid "Stronger and weaker"
+msgstr "වැඩි සහ අඩු කරන්න"
+
+msgid "Magnification"
+msgstr "විශාලනය"
+
+msgid "It magnifies"
+msgstr "විශාල වන්නේ"
+
+msgid "Around the pointer"
+msgstr "දර්ශකය වටා"
+
+msgid "Follow what is typed"
+msgstr "ටයිප් කරන තැන අනුගමනය කරන්න"
+
+msgid "Click"
+msgstr "ක්ලික්"
+
+msgid "Double click"
+msgstr "ද්විත්ව ක්ලික්"
+
+msgid "Right click"
+msgstr "දකුණු ක්ලික්"
+
+msgid "Drag"
+msgstr "ඇදීම"
+
+msgid "Move away"
+msgstr "දර්ශකය ඉවතට ගන්න"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "රැහැන් ජාලය"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "ජංගම දත්ත"
+
+msgid "Hotspot"
+msgstr "හොට්ස්පොට්"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "අනෙක් උපාංග මෙම පරිගණකය හරහා අන්තර්ජාලයට යයි. ඒ අතරතුර එය තම Wi-Fi ජාලයෙන් ඉවත් වේ."
+
+msgid "Connect"
+msgstr "සම්බන්ධ කරන්න"
+
+msgid "Disconnect"
+msgstr "විසන්ධි කරන්න"
+
+msgid "Forget"
+msgstr "අමතක කරන්න"
+
+msgid "Connecting…"
+msgstr "සම්බන්ධ වෙමින්…"
+
+msgid "Almost there…"
+msgstr "ආසන්නයි…"
+
+msgid "Hidden network"
+msgstr "සැඟවුණු ජාලය"
+
+msgid "Name of the network"
+msgstr "ජාලයේ නම"
+
+msgid "Search again"
+msgstr "නැවත සොයන්න"
+
+msgid "Searching…"
+msgstr "සොයමින්…"
+
+msgid "No internet"
+msgstr "අන්තර්ජාලය නැත"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "මෙම පරිගණකය සම්බන්ධ වී ඇත, නමුත් ජාලය අන්තර්ජාලයට ළඟා නොවේ."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "මෙම ජාලයට පළමුව වෙබ් පිටුවකින් පිවිසිය යුතුයි."
+
+msgid "Open the login page"
+msgstr "පිවිසුම් පිටුව අරින්න"
+
+msgid "Saved"
+msgstr "සුරැකි"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "මෙම ජාලයට මුරපදයක් නැත. අසල සිටින අන් අයට යවන දේ කියවිය හැකි වනු ඇත."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "මෙම ජාලයට සමාගමක හෝ පාසලක ගිණුමක් අවශ්‍යයි. එය ජාල විස්තරවල ඇතුළත් කරන්න."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "මෙම ජාලයේ ආරක්ෂාව යල්පැන ඇති අතර පහසුවෙන් බිඳිය හැක. එය සැකසිය හැක්කේ ජාල විස්තරවල පමණි."
+
+msgid "Network details"
+msgstr "ජාල විස්තර"
+
+msgid "The connection did not work. Try again."
+msgstr "සම්බන්ධ වීම සාර්ථක නොවීය. නැවත උත්සාහ කරන්න."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "ජාලය මෙම පරිගණකය ප්‍රතික්ෂේප කළේය. මුරපදය වැරදි විය හැක, නැතහොත් ජාලය ඉතා දුරයි."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "ජාලය ප්‍රතිචාර නොදක්වයි. එහි රවුටරය නැවත පණගැන්වීම උපකාර විය හැක."
+
+msgid "This network is not nearby any more."
+msgstr "මෙම ජාලය තවදුරටත් අසල නැත."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "ඔබට මෙය වෙනස් කිරීමට අවසර නැත. මෙම පරිගණකය බලාගන්නා කෙනාගෙන් අසන්න."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "ජාල සේවාව ප්‍රතිචාර නොදක්වයි. මොහොතකින් නැවත උත්සාහ කරන්න."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "මෙම පරිගණකයේ NetworkManager ධාවනය නොවන නිසා මෙහි ජාල තේරිය නොහැක."
+
+msgid "This computer has no Wi-Fi."
+msgstr "මෙම පරිගණකයේ Wi-Fi නැත."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "පරිගණකයේ යතුරක් හෝ ස්විචයක් Wi-Fi අක්‍රිය කර ඇත."
+
+msgid "The password has at least 8 characters."
+msgstr "මුරපදයේ අවම වශයෙන් අක්ෂර 8ක් ඇත."
+
+msgid "No cable"
+msgstr "කේබලයක් නැත"
+
+msgid "All networks"
+msgstr "සියලු ජාල"
+
+msgid "No networks nearby"
+msgstr "අසල ජාල නැත"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "මෙම VPN එහි මුරපදය අසන්නේ මෙහි පෙන්විය නොහැකි ආකාරයටයි. මුරපදය ජාල විස්තරවල සුරැක, VPN නැවත සක්‍රිය කරන්න."
+
+msgid "Private key"
+msgstr "පෞද්ගලික යතුර"
+
+msgid "Password of the certificate"
+msgstr "සහතිකයේ මුරපදය"
+
+msgid "Show the password"
+msgstr "මුරපදය පෙන්වන්න"
+
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+msgid "Back"
+msgstr "ආපසු"
+
+msgid "My shortcuts"
+msgstr "මගේ කෙටිමං"
+
+msgid "New shortcut"
+msgstr "නව කෙටිමඟ"
+
+msgid "Press the new keys"
+msgstr "නව යතුරු ඔබන්න"
+
+msgid "Esc cancels."
+msgstr "Esc අවලංගු කරයි."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "අල්ලාගෙන සිටිය යුතු යතුරු මෙහි තෝරා, අවසන් යතුර ඔබන්න."
+
+msgid "Used by: {}"
+msgstr "භාවිත කරන්නේ: {}"
+
+msgid "Take over"
+msgstr "පවරා ගන්න"
+
+msgid "Other keys"
+msgstr "වෙනත් යතුරු"
+
+msgid "Use anyway"
+msgstr "කෙසේ වුවත් භාවිත කරන්න"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "බොහෝ යෙදුම් මෙම යතුරු තමන්ම භාවිත කරයි. ඒවාට තවදුරටත් ඒවා නොලැබේ."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "මෙම යතුර ටයිප් කිරීමටයි. ඒ සමඟ Ctrl, Alt හෝ Super අල්ලාගෙන සිටින්න."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 සිට F12 දක්වා පද්ධතියටම අයත්ය. තිරයක් හිරවූ විට පිටවීමේ මාර්ගය ඒවාය."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "මෙම යතුරු යතුරුපුවරුවේ භාෂාව මාරු කරයි. ඒ සඳහා යතුරුපුවරු පිටුවේ වෙනත් යතුරු ඇත."
+
+msgid "Change"
+msgstr "වෙනස් කරන්න"
+
+msgid "Remove"
+msgstr "ඉවත් කරන්න"
+
+msgid "Add other keys"
+msgstr "වෙනත් යතුරු එක් කරන්න"
+
+msgid "Set back to"
+msgstr "නැවත සකසන්නේ:"
+
+msgid "Set all shortcuts back"
+msgstr "සියලු කෙටිමං යළි සකසන්න"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "එවිට වැඩතලයේ යතුරු පළමු දිනයේ මෙන් වේ. යතුරු නිදහස්ව ඇති මගේ කෙටිමං රැඳේ."
+
+msgid "Open an app"
+msgstr "යෙදුමක් අරින්න"
+
+msgid "Open a page or turn a switch"
+msgstr "පිටුවක් අරින්න හෝ ස්විචයක් මාරු කරන්න"
+
+msgid "Such as: firefox --private-window"
+msgstr "උදා: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "මෙම පරිගණකයේ එවැනි වැඩසටහනක් නැත."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "~/.config/labwc/rc.xml ගොනුව ඔබේම එකකි, එබැවින් මෙහි කරන වෙනස්කම් බලපාන්නේ නැත."
+
+msgid "Louder"
+msgstr "හඬ වැඩි කරන්න"
+
+msgid "Quieter"
+msgstr "හඬ අඩු කරන්න"
+
+msgid "Sound off or on"
+msgstr "ශබ්දය නවතන්න හෝ සක්‍රිය කරන්න"
+
+msgid "Play or pause"
+msgstr "වාදනය හෝ විරාම"
+
+msgid "Pause"
+msgstr "විරාම"
+
+msgid "Next track"
+msgstr "ඊළඟ ගීතය"
+
+msgid "Previous track"
+msgstr "පෙර ගීතය"
+
+msgid "Brighter screen"
+msgstr "තිරය දීප්තිමත් කරන්න"
+
+msgid "Darker screen"
+msgstr "තිරය අඳුරු කරන්න"
+
+msgid "Previous window"
+msgstr "පෙර කවුළුව"
+
+msgid "Screenshot of the whole screen"
+msgstr "මුළු තිරයේ තිර රුව"
+
+msgid "Show the window put aside"
+msgstr "පසෙකින් තැබූ කවුළුව පෙන්වන්න"
+
+msgid "Calculator"
+msgstr "ගණක යන්ත්‍රය"
+
+msgid "Documents"
+msgstr "ලේඛන"
+
+msgid "Spreadsheets"
+msgstr "පැතුරුම්පත්"
+
+msgid "Presentations"
+msgstr "ඉදිරිපත් කිරීම්"
+
+msgid "Source code"
+msgstr "මූල කේතය"
+
+msgid "Files open with"
+msgstr "ගොනු අරින යෙදුම්"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "මේවා ඔබ පිවිසෙන විට ඇරඹේ. අවශ්‍ය නැති ඒවා අක්‍රිය කරන්න: පරිගණකය ඉක්මනින් සූදානම් වේ."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "වැඩතලය මෙය තනිවම කරන නිසා එය අක්‍රියව පවතී"
+
+msgid "From the system"
+msgstr "පද්ධතියෙන්"
+
+msgid "Wait before it starts"
+msgstr "ඇරඹීමට පෙර රැඳී සිටින කාලය"
+
+msgid "Start now"
+msgstr "දැන් අරඹන්න"
+
+msgid "{} s"
+msgstr "තත්පර {}"
+
+msgid "What is plugged in"
+msgstr "සම්බන්ධ කළ දේ"
+
+msgid "When a USB drive comes"
+msgstr "USB ධාවකයක් සම්බන්ධ කළ විට"
+
+msgid "When a memory card comes"
+msgstr "මතක කාඩ්පතක් ඇතුළු කළ විට"
+
+msgid "When a disc comes"
+msgstr "තැටියක් ඇතුළු කළ විට"
+
+msgid "When a camera comes"
+msgstr "කැමරාවක් සම්බන්ධ කළ විට"
+
+msgid "When a phone or player comes"
+msgstr "දුරකථනයක් හෝ ප්ලේයරයක් සම්බන්ධ කළ විට"
+
+msgid "Open the folder"
+msgstr "ෆෝල්ඩරය අරින්න"
+
+msgid "Do nothing"
+msgstr "කිසිවක් නොකරන්න"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "එය සම්බන්ධ කර ඇත. ඔබට එය ඇරීමට අවශ්‍යද?"
+
+msgid "You can take it out now."
+msgstr "දැන් ඔබට එය ගලවා ගත හැක."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} තවමත් භාවිත කරයි. එය වසා නැවත උත්සාහ කරන්න."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "වැඩසටහනක් තවමත් එය භාවිත කරයි. එහි ගොනු වසා නැවත උත්සාහ කරන්න."
+
+msgid "Please wait, leave it in"
+msgstr "කරුණාකර රැඳී සිටින්න, ගලවන්න එපා"
+
+msgid "Locked with a password"
+msgstr "මුරපදයකින් අගුළු දමා ඇත"
+
+msgid "Password for {}"
+msgstr "{} සඳහා මුරපදය"
+
+msgid "It could not be opened."
+msgstr "එය ඇරිය නොහැකි විය."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "එය ඉවතට ගත නොහැකි විය. එය සම්බන්ධව තබා නැවත උත්සාහ කරන්න."
+
+msgid "USB drive"
+msgstr "USB ධාවකය"
+
+msgid "Memory card"
+msgstr "මතක කාඩ්පත"
+
+msgid "Disc"
+msgstr "තැටිය"
+
+msgid "Camera"
+msgstr "කැමරාව"
+
+msgid "Phone or player"
+msgstr "දුරකථනය හෝ ප්ලේයරය"
+
+msgid "Cut"
+msgstr "කපන්න"
+
+msgid "Paste"
+msgstr "අලවන්න"
+
+msgid "Select all"
+msgstr "සියල්ල තෝරන්න"
+
+msgid "New folder"
+msgstr "නව ෆෝල්ඩරය"
+
+msgid "New document"
+msgstr "නව ලේඛනය"
+
+msgid "Empty document"
+msgstr "හිස් ලේඛනය"
+
+msgid "Sort by"
+msgstr "පිළිවෙළ කරන ආකාරය"
+
+msgid "Kind"
+msgstr "වර්ගය"
+
+msgid "Size"
+msgstr "ප්‍රමාණය"
+
+msgid "Keep the icons sorted"
+msgstr "අයිකන පිළිවෙළට තබන්න"
+
+msgid "Close the gaps"
+msgstr "හිඩැස් වසන්න"
+
+msgid "Delete forever"
+msgstr "ස්ථිරවම මකන්න"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” මැකෙනු ඇත. මෙය පෙරසේ කළ නොහැක."
+
+msgid "There is no trash for this place."
+msgstr "මෙම ස්ථානයට කුණු කූඩයක් නැත."
+
+msgid "{} and more: {}"
+msgstr "{} සහ තවත්: {}"
+
+msgid "This name is already there"
+msgstr "මේ නම දැනටමත් ඇත"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nඔබ එය ප්‍රතිස්ථාපනය කළහොත්, පැරණි එක කුණු කූඩයට යයි."
+
+msgid "Keep both"
+msgstr "දෙකම තබා ගන්න"
+
+msgid "Replace"
+msgstr "ප්‍රතිස්ථාපනය කරන්න"
+
+msgid "Skip"
+msgstr "මඟ හරින්න"
+
+msgid "Copying …"
+msgstr "පිටපත් කරමින් …"
+
+msgid "Moving …"
+msgstr "ගෙන යමින් …"
+
+msgid "This did not work"
+msgstr "මෙය සාර්ථක නොවීය"
+
+msgid "You do not have the right to do this."
+msgstr "ඔබට මෙය කිරීමට අයිතියක් නැත."
+
+msgid "The disk is full."
+msgstr "තැටිය පිරී ඇත."
+
+msgid "It is no longer there."
+msgstr "එය තවදුරටත් එහි නැත."
+
+msgid "A folder cannot go into itself."
+msgstr "ෆෝල්ඩරයකට තමන් තුළටම යා නොහැක."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "මෙය නමක් විය නොහැක. එය හිස් හෝ “/” අඩංගු නොවිය යුතුය."
+
+msgid "{} more"
+msgstr "තවත් {}"
+
+msgid "Drives and USB sticks"
+msgstr "ධාවක සහ USB ස්ටික්"
+
+msgid "These stand on the desktop beside the files."
+msgstr "මේවා වැඩතලයේ ගොනු අසල පෙන්වයි."
+
+msgid "Screen with the icons"
+msgstr "අයිකන ඇති තිරය"
+
+msgid "Show messages with mako"
+msgstr "mako මගින් දැනුම්දීම් පෙන්වන්න"
+
+msgid "Numbers on the icons of programs"
+msgstr "වැඩසටහන් අයිකන මත අංක"
+
+msgid "Do not disturb at set times"
+msgstr "නියමිත වේලාවලදී බාධා නොකරන්න"
+
+msgid "Starts at"
+msgstr "ආරම්භ වන වේලාව"
+
+msgid "Ends at"
+msgstr "අවසන් වන වේලාව"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "තිරය බෙදාගන්නා විට බාධා නොකරන්න"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "වැඩසටහනක් තිරය පුරවා ඇති විට බාධා නොකරන්න"
+
+msgid "Every program that sends something appears here."
+msgstr "යමක් යවන සෑම වැඩසටහනක්ම මෙහි පෙන්වයි."
+
+msgid "Allow messages"
+msgstr "දැනුම්දීම්වලට ඉඩ දෙන්න"
+
+msgid "Show on the screen"
+msgstr "තිරයේ පෙන්වන්න"
+
+msgid "Play a sound"
+msgstr "ශබ්දයක් වාදනය කරන්න"
+
+msgid "Show the text on the lock screen"
+msgstr "අගුළු තිරයේ පෙළ පෙන්වන්න"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "“බාධා නොකරන්න” අතරතුරත් පෙන්වන්න"
+
+msgid "Only in the list"
+msgstr "ලැයිස්තුවේ පමණයි"
+
+msgid "Now"
+msgstr "දැන්"
+
+msgid "{} min ago"
+msgstr "මිනිත්තු {}කට පෙර"
+
+msgid "{} h ago"
+msgstr "පැය {}කට පෙර"
+
+msgid "Remove all"
+msgstr "සියල්ල ඉවත් කරන්න"
+
+msgid "Reply"
+msgstr "පිළිතුරු දෙන්න"
+
+msgid "Send"
+msgstr "යවන්න"
+
+msgid "Louder than 100 %"
+msgstr "100 % ට වඩා වැඩි හඬ"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "අඩු හඬ පටිගත කිරීම් සඳහා හොඳයි. අනෙක් ඒවා රළු ලෙස ඇසිය හැක."
+
+msgid "Balance left and right"
+msgstr "වම සහ දකුණ සමතුලිතතාව"
+
+msgid "Connector"
+msgstr "සම්බන්ධකය"
+
+msgid "Test the speakers"
+msgstr "ස්පීකර් පරීක්ෂා කරන්න"
+
+msgid "Front left"
+msgstr "ඉදිරිපස වම"
+
+msgid "Front right"
+msgstr "ඉදිරිපස දකුණ"
+
+msgid "Center"
+msgstr "මැද"
+
+msgid "Bass"
+msgstr "බාස්"
+
+msgid "Side left"
+msgstr "පැත්ත වම"
+
+msgid "Side right"
+msgstr "පැත්ත දකුණ"
+
+msgid "Back left"
+msgstr "පිටුපස වම"
+
+msgid "Back right"
+msgstr "පිටුපස දකුණ"
+
+msgid "What it hears now"
+msgstr "දැන් එයට ඇසෙන දේ"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "උපාංගයක් ක්‍රියා කරන ආකාරය: මයික්‍රොෆෝනය සහිතව හෝ රහිතව, නැතහොත් HDMI හරහා."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "දැන් වාදනය හෝ පටිගත කරන යෙදුම්. ක්ලික් කර එකකට වෙනත් උපාංගයක් තෝරන්න."
+
+msgid "Like all others"
+msgstr "අනෙක් සියල්ල මෙන්"
+
+msgid "The sound does not answer"
+msgstr "ශබ්ද පද්ධතිය ප්‍රතිචාර නොදක්වයි"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ධාවනය නොවේ. එය සාමාන්‍යයෙන් පිවිසෙන විට ඇරඹේ, එය පැමිණි වහාම මෙම පිටුව යාවත්කාලීන වේ."
+
+msgid "Sound of a notification"
+msgstr "දැනුම්දීමක ශබ්දය"
+
+msgid "Sound at login"
+msgstr "පිවිසෙන විට ශබ්දය"
+
+msgid "Sound at logout"
+msgstr "නික්මෙන විට ශබ්දය"
+
+msgid "Sound when plugged in"
+msgstr "උපාංගයක් සම්බන්ධ කරන විට ශබ්දය"
+
+msgid "Sound when pulled out"
+msgstr "උපාංගයක් ගලවන විට ශබ්දය"
+
+msgid "Sound of an empty battery"
+msgstr "බැටරිය අවසන් වන විට ශබ්දය"
+
+msgid "Sound of a screenshot"
+msgstr "තිර රුවක ශබ්දය"
+
+msgid "Sound of louder and quieter"
+msgstr "හඬ වැඩි අඩු කිරීමේ ශබ්දය"
+
+msgid "Sound of the timer"
+msgstr "ටයිමරයේ ශබ්දය"
+
+msgid "Usual sound"
+msgstr "සුපුරුදු ශබ්දය"
+
+msgid "No sound"
+msgstr "ශබ්දයක් නැත"
+
+msgid "Choose a file"
+msgstr "ගොනුවක් තෝරන්න"
+
+msgid "{} uses the microphone"
+msgstr "{} මයික්‍රොෆෝනය භාවිත කරයි"
+
+msgid "{} uses the camera"
+msgstr "{} කැමරාව භාවිත කරයි"
+
+msgid "Position in the song"
+msgstr "ගීතයේ ස්ථානය"
+
+msgid "Time to think again before the end"
+msgstr "අවසන් කිරීමට පෙර සිතා බැලීමට කාලය"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "පරිගණකය වසා දැමීමට හෝ යළි ඇරඹීමට පෙර, සහ ඔබ නික්මීමට පෙර. 0 නම් එය වහාම සිදු වේ."
+
+msgid "Shut the computer down?"
+msgstr "පරිගණකය වසා දමන්නද?"
+
+msgid "Restart the computer?"
+msgstr "පරිගණකය යළි අරඹන්නද?"
+
+msgid "Log out?"
+msgstr "නික්මෙන්නද?"
+
+msgid "By itself in {} s"
+msgstr "තත්පර {}කින් තනිවම"
+
+msgid "The programs are closing…"
+msgstr "වැඩසටහන් වැසෙමින්…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "මේවා තවමත් විවෘතයි. ඒවායේ නොසුරැකි දේ තිබිය හැක."
+
+msgid "Something still works and asks to wait."
+msgstr "යමක් තවමත් ක්‍රියා කරන අතර රැඳී සිටින්නැයි ඉල්ලයි."
+
+msgid "Do it anyway"
+msgstr "කෙසේ වුවත් කරන්න"
+
+msgid "Stay"
+msgstr "රැඳී සිටින්න"
+
+msgid "Restart into the settings of the firmware"
+msgstr "යළි අරඹා ස්ථිර මෘදුකාංග සැකසුම් වෙත යන්න"
+
+msgid "Restart into {}"
+msgstr "යළි අරඹා {} වෙත යන්න"
+
+msgid "Switch to another person"
+msgstr "වෙනත් පුද්ගලයෙකුට මාරු වන්න"
+
+msgid "Copy a report about this computer"
+msgstr "මෙම පරිගණකය පිළිබඳ වාර්තාවක් පිටපත් කරන්න"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "ඔබට උදව් කරන අය සඳහා දෘඩාංග සහ අනුවාද. නම්, අනුක්‍රමික අංක හෝ ලිපින එහි නැත."
+
+msgid "Copied"
+msgstr "පිටපත් කළා"
+
+msgid "Weak"
+msgstr "දුර්වල"
+
+msgid "Fair"
+msgstr "මධ්‍යස්ථ"
+
+msgid "Good"
+msgstr "හොඳ"
+
+msgid "Strong"
+msgstr "තද"
+
+msgid "Touchpad"
+msgstr "ස්පර්ශ පුවරුව"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "මූසිකයක් ඇති විට ස්පර්ශ පුවරුව අක්‍රිය කරන්න"
+
+msgid "Speed of the touchpad"
+msgstr "ස්පර්ශ පුවරුවේ වේගය"
+
+msgid "Faster with a quick finger"
+msgstr "ඇඟිල්ල ඉක්මන් වන විට වඩා වේගවත්"
+
+msgid "Page follows the fingers"
+msgstr "පිටුව ඇඟිලි අනුගමනය කරයි"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "ස්පර්ශ පුවරුවේ අනුචලන වේගය"
+
+msgid "Scroll with"
+msgstr "අනුචලනය කරන ක්‍රමය"
+
+msgid "Two fingers"
+msgstr "ඇඟිලි දෙකකින්"
+
+msgid "The edge"
+msgstr "දාරයෙන්"
+
+msgid "Right click on the touchpad"
+msgstr "ස්පර්ශ පුවරුවේ දකුණු ක්ලික්"
+
+msgid "In the corner"
+msgstr "කෙළවරේ"
+
+msgid "Tap, then hold to drag"
+msgstr "තට්ටු කර, අල්ලාගෙන ඇද ගෙන යන්න"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "ඇඟිල්ල එසවූ පසුත් ඇදීම පවතී"
+
+msgid "Distance before dragging starts"
+msgstr "ඇදීම ඇරඹීමට පෙර දුර"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "මැද බොත්තම ඔබාගෙන චලනය කර අනුචලනය"
+
+msgid "The touchscreen is"
+msgstr "ස්පර්ශ තිරය යනු"
+
+msgid "Pen and tablet"
+msgstr "පෑන සහ ටැබ්ලටය"
+
+msgid "The pen writes on"
+msgstr "පෑන ලියන්නේ"
+
+msgid "Tablet for the left hand"
+msgstr "වම් අතට ටැබ්ලටය"
+
+msgid "Pressure for a thick line"
+msgstr "ඝන රේඛාවකට පීඩනය"
+
+msgid "Light"
+msgstr "සැහැල්ලු"
+
+msgid "Lower button of the pen"
+msgstr "පෑනේ පහළ බොත්තම"
+
+msgid "Upper button of the pen"
+msgstr "පෑනේ ඉහළ බොත්තම"
+
+msgid "Middle click"
+msgstr "මැද ක්ලික්"
+
+msgid "The pen moves like a mouse"
+msgstr "පෑන මූසිකයක් මෙන් චලනය වේ"
+
+msgid "Speed of the pen as a mouse"
+msgstr "මූසිකයක් ලෙස පෑනේ වේගය"
+
+msgid "Unused at the left"
+msgstr "වම් පසින් භාවිත නොවන"
+
+msgid "Unused at the top"
+msgstr "ඉහළින් භාවිත නොවන"
+
+msgid "Width in use"
+msgstr "භාවිත වන පළල"
+
+msgid "Height in use"
+msgstr "භාවිත වන උස"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "පළල හෝ උස සඳහා 0 mm යනු ටැබ්ලටයේ කෙළවර දක්වාය."
+
+msgid "Try the pen here"
+msgstr "පෑන මෙහි අත්හදා බලන්න"
+
+msgid "Turn the picture with the computer"
+msgstr "පරිගණකය සමඟ රූපය කරකවන්න"
+
+msgid "Brightness follows the room"
+msgstr "කාමරයේ ආලෝකය අනුව දීප්තිය"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "අඳුරු කාමරයක තිරය අඳුරු වේ, නමුත් ඔබ සැකසූවාට වඩා කිසි විටෙක දීප්තිමත් නොවේ."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "මෙම Thunderbolt උපාංගයට ඉඩ දෙන්නද?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "එවැනි උපාංගයකට මතකයේ ඇති සියල්ල කියවිය හැක. ඔබ විශ්වාස කරන දේට පමණක් ඉඩ දෙන්න."
+
+msgid "Once"
+msgstr "එක් වරක්"
+
+msgid "Always"
+msgstr "සැමවිටම"
+
+msgid "Allowed"
+msgstr "ඉඩ දී ඇත"
+
+msgid "Nothing was plugged in yet"
+msgstr "තවම කිසිවක් සම්බන්ධ කර නැත"
+
+msgid "Printing"
+msgstr "මුද්‍රණය වෙමින්"
+
+msgid "Waiting to print"
+msgstr "මුද්‍රණය වන තුරු රැඳී සිටී"
+
+msgid "The printer has no paper"
+msgstr "මුද්‍රකයේ කඩදාසි නැත"
+
+msgid "Paper is stuck in the printer"
+msgstr "මුද්‍රකයේ කඩදාසි හිරවී ඇත"
+
+msgid "The printer has no ink"
+msgstr "මුද්‍රකයේ තීන්ත අවසන්"
+
+msgid "The printer is low on ink"
+msgstr "මුද්‍රකයේ තීන්ත අඩුයි"
+
+msgid "The printer is open"
+msgstr "මුද්‍රකය විවෘතව ඇත"
+
+msgid "The printer does not answer"
+msgstr "මුද්‍රකය ප්‍රතිචාර නොදක්වයි"
+
+msgid "The printer needs you"
+msgstr "මුද්‍රකයට ඔබේ අවධානය අවශ්‍යයි"
+
+msgid "The printer is paused"
+msgstr "මුද්‍රකය විරාම කර ඇත"
+
+msgid "Graphics cards"
+msgstr "ග්‍රැෆික් කාඩ්පත්"
+
+msgid "Draws the desktop"
+msgstr "වැඩතලය අඳියි"
+
+msgid "For games and large programs"
+msgstr "ක්‍රීඩා සහ විශාල වැඩසටහන් සඳහා"
+
+msgid "Appointments"
+msgstr "හමුවීම්"
+
+msgid "New appointment"
+msgstr "නව හමුවීමක්"
+
+msgid "What is it?"
+msgstr "කුමක් පිළිබඳවද?"
+
+msgid "All day"
+msgstr "දවස පුරා"
+
+msgid "Begins"
+msgstr "ආරම්භය"
+
+msgid "Ends"
+msgstr "අවසානය"
+
+msgid "Nothing planned"
+msgstr "කිසිවක් සැලසුම් කර නැත"
+
+msgid "Add"
+msgstr "එක් කරන්න"
+
+msgid "Remind me of appointments"
+msgstr "හමුවීම් මට මතක් කරන්න"
+
+msgid "So long before"
+msgstr "කොපමණ කලින්ද"
+
+msgid "Calendars from the web"
+msgstr "වෙබයේ දින දර්ශන"
+
+msgid "Address of a calendar"
+msgstr "දින දර්ශනයක ලිපිනය"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "පැයකට වරක් කියවේ, නමුත් බලය ඉතිරි කරන විට හෝ ජාලයට මුදල් යන විට නොවේ."
+
+msgid "There is no calendar at this address"
+msgstr "මෙම ලිපිනයේ දින දර්ශනයක් නැත"
+
+msgid "Folder with calendars"
+msgstr "දින දර්ශන ඇති ෆෝල්ඩරය"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "එහි දමන .ics ලෙස අවසන් වන ගොනු දින දර්ශනයේ පෙන්වයි."
+
 msgid "It did not work: {}"
 msgstr "එය සාර්ථක වූයේ නැත: {}"
 
@@ -999,9 +2397,6 @@ msgstr "මේ සඳහා සම්පූර්ණ Undora OS, එනම් “
 
 msgid "Install"
 msgstr "ස්ථාපනය කරන්න"
-
-msgid "Not now"
-msgstr "දැන් නොවේ"
 
 msgid "Installing {} …"
 msgstr "{} ස්ථාපනය කරමින් …"
@@ -1086,3 +2481,15 @@ msgstr "පද්ධතිය පවසන දේ"
 
 msgid "Choose a password first"
 msgstr "මුලින් මුරපදයක් තෝරන්න"
+
+msgid "A picture that is there already"
+msgstr "දැනටමත් ඇති පින්තූරයක්"
+
+msgid "Take one with the camera"
+msgstr "කැමරාවෙන් එකක් ගන්න"
+
+msgid "Look into the camera…"
+msgstr "කැමරාව දෙස බලන්න…"
+
+msgid "Once more"
+msgstr "තවත් වරක්"

@@ -3,6 +3,7 @@
 use super::bars::Rail;
 use super::rail::Row;
 use super::*;
+use alovira::input::Key;
 
 /// What moves less than this is still a click.
 const REACH: f32 = 8.0;
@@ -260,12 +261,28 @@ impl Shell {
             self.put(&all, from, to);
         }
     }
+
+    /// With Ctrl the arrow keys along the bar move the program that has the keyboard, like a favorite in the start menu.
+    pub(super) fn step_by_key(&mut self, ui: &mut Ui, app: &App, window: Option<u32>) {
+        let ways = match (self.bars.now.is_upright(), self.language.starts_right()) {
+            (true, _) => [Key::Up, Key::Down],
+            (_, true) => [Key::Right, Key::Left],
+            _ => [Key::Left, Key::Right],
+        };
+        for (key, is_later) in ways.into_iter().zip([false, true]) {
+            while ui.ctx.input.take_key(key) {
+                if let Some((all, from, to)) = self.step_of(app, window, is_later) {
+                    self.put(&all, from, to);
+                    ui.ctx.request_repaint();
+                }
+            }
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bars::Parts;
     use alovira::context::Viewport;
     use alovira::input::{Event, Touch};
 
@@ -274,7 +291,7 @@ mod tests {
     /// Four programs that are always there, of which "b" has two windows and "gone" is not installed, and three
     /// windows of others. Nothing moves by itself.
     fn shell(edge: Edge) -> Shell {
-        let style = Style { bar_above: edge as usize, bar_parts: Parts::read("apps//"), ..Style::default() };
+        let style = Style { bar_above: edge as usize, ..Style::default() };
         let mut shell = Shell {
             screen: (1280, 768),
             language: Language::new(0),
@@ -478,6 +495,27 @@ mod tests {
             assert_eq!((row(&hand.shell).as_str(), hand.shell.pins.len()), (USUAL, 5));
             assert!(hand.shell.wishes.is_empty() && hand.shell.starting.is_empty());
             assert!(hand.shell.bars.carried.is_none() && kept("bar").is_none());
+        }
+    }
+
+    #[test]
+    fn the_arrow_keys_move_the_program_that_has_the_keyboard() {
+        use alovira::input::Modifiers;
+        let _folder = Folder::new("carry-keys");
+        for edge in [Edge::Bottom, Edge::Left] {
+            let mut hand = Hand::new(shell(edge));
+            let [back, on] = if edge.is_upright() { [Key::Up, Key::Down] } else { [Key::Left, Key::Right] };
+            // By the two buttons at the start, "a" and both windows of "b" to "c".
+            for _ in 0..6 {
+                hand.step(Event::Key(Key::Tab));
+            }
+            hand.step(Event::Modifiers(Modifiers { ctrl: true, ..Modifiers::default() }));
+            hand.step(Event::Key(on));
+            assert_eq!(row(&hand.shell), "a b1 b3 d c x2 y4 z5", "{edge:?}");
+            for _ in 0..5 {
+                hand.step(Event::Key(back));
+            }
+            assert_eq!(choices::pins(), ["c", "a", "gone", "b", "d"]);
         }
     }
 

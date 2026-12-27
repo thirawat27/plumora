@@ -1,6 +1,5 @@
 //! How one message is drawn, where it pops up and in the list.
 
-use super::popups::named;
 use super::*;
 use crate::notices::{self, Look as Mark, Marked, Message as Notice, Small};
 use alovira::text::{Mark as Letters, TextLayout};
@@ -330,10 +329,8 @@ fn show_links(ui: &mut Ui, at: Vec2, layout: &TextLayout, text: &Marked) -> bool
             if line == 0 {
                 ui.focusable(&r);
                 ui.focus_ring(id, place, 4.0);
-                ui.describe(|| {
-                    let name = text.text.get(part.range.clone()).unwrap_or_default();
-                    alovira::access::AccessNode::new(id, alovira::access::Role::Link, place, name)
-                });
+                let name = text.text.get(part.range.clone()).unwrap_or_default();
+                told::tell(ui, (id, place), Role::Link, name, |node| node);
             }
             if r.clicked {
                 run(&["xdg-open", address]);

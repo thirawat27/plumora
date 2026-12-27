@@ -105,6 +105,26 @@ pub const SIZES: [(&str, Label); 3] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// What is there before the lock asks for the password.
+pub const SAVERS: [(&str, Label); 3] = [
+    ("none", Label::Say(Word::Nothing)),
+    ("clock", Label::Say(Word::LockClock)),
+    ("pictures", Label::Say(Word::Pictures)),
+];
+
+/// The clock of the lock screen.
+pub const LOCK_CLOCKS: [(&str, Label); 3] = [
+    ("hidden", Label::Say(Word::Hidden)),
+    ("digits", Label::Say(Word::Digits)),
+    ("hands", Label::Say(Word::ClockHands)),
+];
+
+pub const CLOCK_SIZES: [(&str, Label); 3] = [
+    ("small", Label::Say(Word::Small)),
+    ("medium", Label::Say(Word::Medium)),
+    ("large", Label::Say(Word::Large)),
+];
+
 /// What comes first among the files on the desktop, as in `desk::Order`.
 pub const ORDERS: [(&str, Label); 4] = [
     ("name", Label::Say(Word::SortName)),
@@ -264,6 +284,12 @@ settings! {
         Word::QuietShared, Act::QuietShared, [First(Page::Notifications)], Then::Nothing;
     quiet_full: bool = true => "quiet-full", switch,
         Word::QuietFull, Act::QuietFull, [First(Page::Notifications)], Then::Nothing;
+    /// Whether the sound can become louder than what was recorded.
+    louder: bool = false => "louder", switch,
+        Word::BeyondFull, Act::Louder, [First(Page::Sound)], Then::Nothing;
+    /// How many seconds there are to think again before the session ends. 0 is at once.
+    leave_time: u32 = 10 => "leave-time", number(0..=60, " s"),
+        Word::LeaveTime, Act::LeaveTime, [First(Page::Power)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -364,7 +390,7 @@ settings! {
         Word::MenuIcons, Act::MenuIcons, [First(Page::Bar)], Then::Nothing;
     /// Whether what is used most stands before what comes first in a dictionary.
     menu_often: bool = false => "menu-often", switch,
-        Word::MenuOften, Act::MenuOften, [First(Page::Bar)], Then::Nothing;
+        Word::MenuOften, Act::MenuOften, [More(Page::Bar)], Then::Nothing;
     /// What the start menu has beside all programs.
     menu_favorites: bool = true => "menu-favorites", switch,
         Word::MenuFavorites, Act::MenuFavorites, [More(Page::Bar)], Then::Nothing;
@@ -416,6 +442,17 @@ settings! {
             |all| if all.since_christ { "yes" } else { "no" }.to_string()
         ),
         Word::YearCount, Act::YearCount, [More(Page::Time)], Then::Calendar;
+    /// Whether the picture turns with a computer that is held in another way.
+    turns: bool = true => "turns", switch,
+        Word::TurnsItself, Act::TurnsItself, [First(Page::Display)], Then::Devices;
+    /// Whether the screen becomes darker in a dark room.
+    dims: bool = false => "light-of-room", switch,
+        Word::LightOfRoom, Act::LightOfRoom, [First(Page::Display)], Then::Devices;
+    /// Whether a message comes before an appointment, and so many minutes before it.
+    remind: bool = true => "reminders", switch,
+        Word::Reminders, Act::Reminders, [First(Page::Calendar)], Then::Nothing;
+    remind_before: u32 = 10 => "remind-before", number(0..=120, " min"),
+        Word::RemindBefore, Act::RemindBefore, [First(Page::Calendar)], Then::Nothing;
     /// A picture in the place of our wallpaper.
     picture: Option<PathBuf> = None => "picture",
         own(
@@ -508,6 +545,45 @@ settings! {
             |all| bars::write_own_bars(&all.own_bars)
         ),
         Word::OwnBars, Act::OwnBars, [First(Page::BarParts)], Then::Nothing;
+    /// What the lock shows until somebody comes: a place in `SAVERS`.
+    lock_saver: usize = 0 => "lock-saver", choice(SAVERS),
+        Word::Saver, Act::Saver, [First(Page::Lock)], Then::Nothing;
+    /// Where its pictures are. Without a folder it is that of the person for pictures.
+    lock_folder: Option<PathBuf> = None => "lock-folder",
+        own(
+            |all, value| all.lock_folder = Some(PathBuf::from(value)).filter(|path| path.is_absolute()),
+            |all| all.lock_folder.as_ref().map(|path| path.display().to_string()).unwrap_or_default()
+        ),
+        Word::SaverFolder, Act::SaverFolder, [First(Page::Lock)], Then::Nothing;
+    /// For so many seconds it opens without a password.
+    lock_grace: u32 = 5 => "lock-grace", number(0..=600, 0..=60, " s"),
+        Word::Grace, Act::Grace, [First(Page::Lock)], Then::Nothing;
+    /// A place in `LOCK_CLOCKS`, and one in `CLOCK_SIZES`.
+    lock_clock: usize = 1 => "lock-clock", choice(LOCK_CLOCKS),
+        Word::LockClock, Act::LockClock, [First(Page::Lock)], Then::Nothing;
+    lock_size: usize = 1 => "lock-clock-size", choice(CLOCK_SIZES),
+        Word::ClockSize, Act::ClockSize, [First(Page::Lock)], Then::Nothing;
+    lock_seconds: bool = false => "lock-seconds", switch,
+        Word::LockSeconds, Act::LockSeconds, [More(Page::Lock)], Then::Nothing;
+    lock_date: bool = true => "lock-date", switch,
+        Word::LockDate, Act::LockDate, [More(Page::Lock)], Then::Nothing;
+    /// What others can read there.
+    lock_note: String = String::new() => "lock-note",
+        own(|all, value| if is_note(value) { all.lock_note = value.to_string() }, |all| all.lock_note.clone()),
+        Word::LockNote, Act::LockNote, [First(Page::Lock)], Then::Nothing;
+    /// Whether the wallpaper is blurred there.
+    lock_blurred: bool = true => "lock-blurred", switch,
+        Word::LockBlurred, Act::LockBlurred, [First(Page::Lock)], Then::Nothing;
+    lock_music: bool = true => "lock-music", switch,
+        Word::LockMusic, Act::LockMusic, [First(Page::Lock)], Then::Nothing;
+    lock_missed: bool = true => "lock-messages", switch,
+        Word::LockMissed, Act::LockMissed, [First(Page::Lock)], Then::Nothing;
+    /// Whether everybody can put the computer to sleep there, or end it.
+    lock_ways: bool = true => "lock-buttons", switch,
+        Word::LockWays, Act::LockWays, [First(Page::Lock)], Then::Nothing;
+    /// Whether gtklock locks the screen, as it did before Plumora could.
+    old_lock: bool = false => "old-lock", switch,
+        Word::OldLock, Act::OldLock, [More(Page::Lock)], Then::Nothing;
 }
 
 /// The pictures of single screens, by the names of these. One without a path is our wallpaper.
@@ -668,6 +744,13 @@ fn space_names<'a>(names: impl Iterator<Item = &'a str>) -> Vec<String> {
     names
 }
 
+/// A note fits on the lock screen, in one line of a file and in a few of the screen.
+pub fn is_note(text: &str) -> bool {
+    text.chars().count() <= LONGEST_NOTE && !text.contains(char::is_control)
+}
+
+const LONGEST_NOTE: usize = 200;
+
 /// The name goes into files of others.
 pub fn is_font(name: &str) -> bool {
     !name.is_empty() && name.chars().all(|c| c.is_alphanumeric() || " -_.+".contains(c))
@@ -788,8 +871,17 @@ pub fn frame(
     style: &Style,
     part: Part,
 ) -> Result<String, Box<dyn std::error::Error>> {
-    let (kind, bytes) = read_picture(picture)?;
-    let (wide, high) = size_of(&bytes).ok_or("the picture is broken")?;
+    framed(&read_picture(picture)?, (width, height), style, part)
+}
+
+/// The same for what is in a file.
+pub fn framed(
+    bytes: &[u8],
+    (width, height): (u32, u32),
+    style: &Style,
+    part: Part,
+) -> Result<String, Box<dyn std::error::Error>> {
+    let (kind, wide, high) = kind_of(bytes)?;
     let ground = style.ground.unwrap_or(0x2B2C35);
     let all = [0.0, 0.0, f64::from(width), f64::from(height)];
     let own = [f64::from(wide), f64::from(high)];
@@ -805,7 +897,7 @@ pub fn frame(
     let image = format!(
         "<image x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" preserveAspectRatio=\"{keeps}\" \
          href=\"data:image/{kind};base64,{}\"/>",
-        base64(&bytes)
+        base64(bytes)
     );
     let drawing = if FITS[style.fit].0 == "tiled" {
         format!(
@@ -823,31 +915,35 @@ pub fn frame(
 
 /// A picture as an address that can stand in a drawing.
 pub fn data_of(picture: &Path) -> Result<String, Box<dyn std::error::Error>> {
-    let (kind, bytes) = read_picture(picture)?;
+    let bytes = read_picture(picture)?;
+    let (kind, ..) = kind_of(&bytes)?;
     Ok(format!("data:image/{kind};base64,{}", base64(&bytes)))
 }
 
-/// What is in a picture, and its kind.
-fn read_picture(picture: &Path) -> Result<(&'static str, Vec<u8>), Box<dyn std::error::Error>> {
+fn read_picture(picture: &Path) -> std::io::Result<Vec<u8>> {
     const MOST: u64 = 100 << 20;
+    if std::fs::metadata(picture)?.len() > MOST {
+        return Err(std::io::Error::other("the picture is too large"));
+    }
+    std::fs::read(picture)
+}
+
+/// The kind of a picture, and its width and height.
+fn kind_of(bytes: &[u8]) -> Result<(&'static str, u32, u32), Box<dyn std::error::Error>> {
     /// More than any screen has: the program that draws it would need a gigabyte.
     const MOST_POINTS: u64 = 250_000_000;
-    if std::fs::metadata(picture)?.len() > MOST {
-        return Err("the picture is too large".into());
-    }
-    let bytes = std::fs::read(picture)?;
-    let kind = match &bytes[..] {
+    let kind = match bytes {
         [0x89, b'P', b'N', b'G', ..] => "png",
         [0xFF, 0xD8, ..] => "jpeg",
         [b'G', b'I', b'F', ..] => "gif",
         [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => "webp",
         _ => return Err("this is not a PNG, JPEG, GIF or WebP picture".into()),
     };
-    let (wide, high) = size_of(&bytes).ok_or("the picture is broken")?;
+    let (wide, high) = size_of(bytes).ok_or("the picture is broken")?;
     if u64::from(wide) * u64::from(high) > MOST_POINTS {
         return Err("the picture has too many points".into());
     }
-    Ok((kind, bytes))
+    Ok((kind, wide, high))
 }
 
 /// Where a screen stands among all of them: its corner and its size, as parts of the whole.
@@ -991,6 +1087,8 @@ mod tests {
             quiet_to: 1425,
             quiet_shared: false,
             quiet_full: false,
+            louder: true,
+            leave_time: 0,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -1059,11 +1157,28 @@ mod tests {
             corner_delay: 200,
             gestures: reactions::read("overview,,,,desktop"),
             touch_edges: reactions::read("menu"),
+            turns: false,
+            dims: true,
+            remind: false,
+            remind_before: 45,
             bar_size: 72,
             bar_parts: Parts::read("clock/start/tray"),
             bar_screens: 1,
             more_bars: bars::read_bars("top size=44 hides=covered; left parts=start//"),
             own_bars: bars::read_own_bars("DP-1: none | HDMI-A-1: right"),
+            lock_saver: 2,
+            lock_folder: Some(PathBuf::from("/home/a/My = pictures")),
+            lock_grace: 600,
+            lock_clock: 2,
+            lock_size: 0,
+            lock_seconds: true,
+            lock_date: false,
+            lock_note: "Back at 3 = \"ก\"".to_string(),
+            lock_blurred: false,
+            lock_music: false,
+            lock_missed: false,
+            lock_ways: false,
+            old_lock: true,
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -1094,14 +1209,25 @@ mod tests {
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
              picture-evening=\npictures=\nold-messages=no\nmessage-counts=yes\nquiet-timed=no\n\
-             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\n";
+             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\nlouder=no\nleave-time=10\n";
+        let locks = "lock-saver=none\nlock-folder=\nlock-grace=5\nlock-clock=digits\nlock-clock-size=medium\n\
+             lock-seconds=no\nlock-date=yes\nlock-note=\nlock-blurred=yes\nlock-music=yes\nlock-messages=yes\n\
+             lock-buttons=yes\nold-lock=no\n";
         let signs = "tray=yes\ntray-signs=\n";
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";
+        let devices = "turns=yes\nlight-of-room=no\nreminders=yes\nremind-before=10\n";
+        let file = file.replace("picture=/", &format!("{devices}picture=/"));
         let file = file.replace("buttons-left", &format!("{signs}{menu}buttons-left"));
         let last = &usual[usual.find("title-buttons=").unwrap()..];
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")) + last);
-        assert!(usual.contains(later) && usual.contains(signs) && usual.contains(menu));
+        assert!(
+            last.ends_with(locks)
+                && usual.contains(later)
+                && usual.contains(signs)
+                && usual.contains(menu)
+                && usual.contains(devices)
+        );
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
 

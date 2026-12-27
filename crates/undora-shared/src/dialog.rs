@@ -563,12 +563,12 @@ pub fn no_markup(text: &str) -> String {
 /// A message in the corner that goes away by itself.
 pub fn notify(title: &str, text: &str) {
     let icon = subject(title, text).map_or("undora".to_string(), |name| format!("undora-{name}"));
-    message("Undora OS", &icon, title, text);
+    message("Undora OS", &icon, title, text, &[]);
 }
 
 /// The same with one of the icons in `assets/notices`.
 pub fn notify_as(icon: &str, title: &str, text: &str) {
-    message("Undora OS", &format!("undora-{icon}"), title, text);
+    message("Undora OS", &format!("undora-{icon}"), title, text, &[]);
 }
 
 /// Says where a file is, with the picture itself if it is one.
@@ -580,15 +580,17 @@ pub fn notify_of_file(title: &str, file: &str) {
         .map(|rest| format!("~{rest}"));
     let text = short.as_deref().unwrap_or(file);
     if file.ends_with(".png") {
-        message("picture", file, title, text);
+        // It has a sound of its own.
+        message("picture", file, title, text, &["--hint=boolean:suppress-sound:true"]);
     } else {
-        message("Undora OS", "undora-media", title, text);
+        message("Undora OS", "undora-media", title, text, &[]);
     }
 }
 
-fn message(program: &str, icon: &str, title: &str, text: &str) {
+fn message(program: &str, icon: &str, title: &str, text: &str, more: &[&str]) {
     let text = no_markup(text);
-    let words = [&format!("--app-name={program}"), &format!("--icon={icon}"), "--", title, &text];
+    let (program, icon) = (format!("--app-name={program}"), format!("--icon={icon}"));
+    let words = [&[program.as_str(), icon.as_str()], more, &["--", title, text.as_str()]].concat();
     if let Err(error) = run::output("notify-send", &words) {
         eprintln!("undora: {error}");
     }

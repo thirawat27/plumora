@@ -18,6 +18,9 @@ pub struct Again {
 impl Shell {
     /// Looks whether other programs are open now.
     pub fn follow_programs(&mut self) {
+        if self.is_leaving() {
+            return self.go_when_all_is_closed();
+        }
         if !self.style.reopen {
             self.again = Again::default();
             return;
@@ -36,6 +39,14 @@ impl Shell {
     pub fn keep_programs(&mut self) {
         if self.again.due.take_if(|due| *due <= Instant::now()).is_some() {
             keep(NAME, &self.again.open.iter().map(|id| format!("{id}\n")).collect::<String>());
+        }
+    }
+
+    /// The session ends, and its windows go: what is open now counts.
+    pub(super) fn keep_programs_now(&mut self) {
+        if let Some(due) = &mut self.again.due {
+            *due = Instant::now();
+            self.keep_programs();
         }
     }
 

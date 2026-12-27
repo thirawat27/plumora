@@ -10,12 +10,6 @@ msgstr "Qatorda"
 msgid "One at a time"
 msgstr "Bittalab"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Ekran burchagi hamma oynani ochadi"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Kursorni yuqori chap burchakka olib boring."
-
 msgid "Faster pictures in games"
 msgstr "O‘yinlarda tezroq tasvir"
 
@@ -526,9 +520,6 @@ msgstr "Rangli ramka"
 msgid "Number of workspaces"
 msgstr "Ish maydonlari soni"
 
-msgid "Swipe with three fingers"
-msgstr "Uch barmoq bilan surish"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Buni Super+T o‘zgartiradi. Super+strelka tugmalari joylashtirilgan oynani suradi, Super+F uni erkin qiladi."
 
@@ -991,6 +982,1413 @@ msgstr "Faqat shu versiyada"
 msgid "Only in the file of today"
 msgstr "Faqat bugungi faylda"
 
+msgid "Font of titles"
+msgstr "Sarlavhalar shrifti"
+
+msgid "Font of documents"
+msgstr "Hujjatlar shrifti"
+
+msgid "Font of code and the terminal"
+msgstr "Kod va terminal shrifti"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Ochiq terminal yangisini ochmaguningizcha o‘z shriftida qoladi."
+
+msgid "As in the interface"
+msgstr "Interfeysdagidek"
+
+msgid "Smooth letters"
+msgstr "Harflarni silliqlash"
+
+msgid "In gray"
+msgstr "Kulrangda"
+
+msgid "In color"
+msgstr "Rangli"
+
+msgid "Fit letters to the pixels"
+msgstr "Harflarni piksellarga moslash"
+
+msgid "Slightly"
+msgstr "Biroz"
+
+msgid "Fully"
+msgstr "To‘liq"
+
+msgid "Order of the colors in a pixel"
+msgstr "Pikseldagi ranglar tartibi"
+
+msgid "Kind of movement"
+msgstr "Harakat turi"
+
+msgid "Calm"
+msgstr "Sokin"
+
+msgid "Usual"
+msgstr "Odatiy"
+
+msgid "Lively"
+msgstr "Jonli"
+
+msgid "Speed of movement"
+msgstr "Harakat tezligi"
+
+msgid "Icons"
+msgstr "Belgilar"
+
+msgid "Shape of the pointer"
+msgstr "Kursor shakli"
+
+msgid "Look of programs"
+msgstr "Dasturlar ko‘rinishi"
+
+msgid "Add from a file"
+msgstr "Fayldan qo‘shish"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Dasturlar uchun belgilar, kursorlar va ko‘rinishlar, tar yoki zip holida."
+
+msgid "Nothing in this file can be added"
+msgstr "Bu faylda qo‘shib bo‘ladigan narsa yo‘q"
+
+msgid "Stretched"
+msgstr "Cho‘zilgan"
+
+msgid "Side by side"
+msgstr "Yonma-yon"
+
+msgid "Across all screens"
+msgstr "Barcha ekranlar bo‘ylab"
+
+msgid "Into a second color"
+msgstr "Ikkinchi rangga o‘tish"
+
+msgid "Second color"
+msgstr "Ikkinchi rang"
+
+msgid "In random order"
+msgstr "Tasodifiy tartibda"
+
+msgid "Another picture in the evening"
+msgstr "Kechqurun boshqa rasm"
+
+msgid "On this screen"
+msgstr "Shu ekranda"
+
+msgid "All"
+msgstr "Hammasi"
+
+msgid "As on all"
+msgstr "Hammasidagidek"
+
+msgid "Save this look as a file"
+msgstr "Bu ko‘rinishni faylga saqlash"
+
+msgid "Take a look from a file"
+msgstr "Ko‘rinishni fayldan olish"
+
+msgid "Stay awake"
+msgstr "Uyg‘oq turish"
+
+msgid "Dim the screen after"
+msgstr "Ekran xiralashish vaqti"
+
+msgid "When nobody is there"
+msgstr "Hech kim yo‘qligida"
+
+msgid "Plugged in"
+msgstr "Quvvatga ulangan"
+
+msgid "On battery"
+msgstr "Batareyada"
+
+msgid "When the battery is almost empty"
+msgstr "Batareya deyarli bo‘shaganda"
+
+msgid "Hibernate"
+msgstr "Gibernatsiya"
+
+msgid "Sleep, then hibernate"
+msgstr "Uyqu, keyin gibernatsiya"
+
+msgid "Keyboard light"
+msgstr "Klaviatura yoritgichi"
+
+msgid "Programs in the background"
+msgstr "Fondagi dasturlar"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Chat kabi dasturlar ishlayotganini shu yerda ko‘rsatadi. Sig‘maganlari strelka ortida."
+
+msgid "Where each sign stands"
+msgstr "Har bir belgining joyi"
+
+msgid "On the bar"
+msgstr "Panelda"
+
+msgid "Behind the arrow"
+msgstr "Strelka ortida"
+
+msgid "No program shows a sign now"
+msgstr "Hozir hech bir dastur belgi ko‘rsatmayapti"
+
+msgid "This program does not answer"
+msgstr "Bu dastur javob bermayapti"
+
+msgid "There is nothing in this menu"
+msgstr "Bu menyuda hech narsa yo‘q"
+
+msgid "Places"
+msgstr "Joylar"
+
+msgid "Recent files"
+msgstr "Oxirgi fayllar"
+
+msgid "Clear this list"
+msgstr "Bu ro‘yxatni tozalash"
+
+msgid "Nothing here yet"
+msgstr "Bu yerda hali hech narsa yo‘q"
+
+msgid "New"
+msgstr "Yangi"
+
+msgid "Add to favorites"
+msgstr "Sevimlilarga qo‘shish"
+
+msgid "Remove from favorites"
+msgstr "Sevimlilardan olib tashlash"
+
+msgid "Put on the desktop"
+msgstr "Ish stoliga qo‘yish"
+
+msgid "No longer open at login"
+msgstr "Tizimga kirganda endi ochilmasin"
+
+msgid "Hide from the menu"
+msgstr "Menyudan yashirish"
+
+msgid "Show in the menu"
+msgstr "Menyuda ko‘rsatish"
+
+msgid "Hidden apps"
+msgstr "Yashirin ilovalar"
+
+msgid "Remove this app"
+msgstr "Bu ilovani olib tashlash"
+
+msgid "Open with the other graphics card"
+msgstr "Boshqa grafik kartada ochish"
+
+msgid "Name"
+msgstr "Nomi"
+
+msgid "Icon"
+msgstr "Belgi"
+
+msgid "Command"
+msgstr "Buyruq"
+
+msgid "Category"
+msgstr "Toifa"
+
+msgid "Save"
+msgstr "Saqlash"
+
+msgid "Undo all changes"
+msgstr "Barcha o‘zgarishlarni bekor qilish"
+
+msgid "Run a command"
+msgstr "Buyruq bajarish"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab to‘ldiradi, Ctrl+Enter terminalda bajaradi."
+
+msgid "There is no program “{}”."
+msgstr "«{}» degan dastur yo‘q."
+
+msgid "Show in its folder"
+msgstr "Jildida ko‘rsatish"
+
+msgid "Open with {}"
+msgstr "{} bilan ochish"
+
+msgid "Remove from this list"
+msgstr "Bu ro‘yxatdan olib tashlash"
+
+msgid "Width of the start menu"
+msgstr "Boshlash menyusi eni"
+
+msgid "Height of the start menu"
+msgstr "Boshlash menyusi bo‘yi"
+
+msgid "Columns in the start menu"
+msgstr "Boshlash menyusidagi ustunlar"
+
+msgid "Icons in the start menu"
+msgstr "Boshlash menyusidagi belgilar"
+
+msgid "Most used apps first"
+msgstr "Ko‘p ishlatiladigan ilovalar avval"
+
+msgid "Favorites in the start menu"
+msgstr "Boshlash menyusida sevimlilar"
+
+msgid "Categories in the start menu"
+msgstr "Boshlash menyusida toifalar"
+
+msgid "Places in the start menu"
+msgstr "Boshlash menyusida joylar"
+
+msgid "Recent files in the start menu"
+msgstr "Boshlash menyusida oxirgi fayllar"
+
+msgid "Title bars"
+msgstr "Sarlavha qatorlari"
+
+msgid "Workspaces"
+msgstr "Ish maydonlari"
+
+msgid "Corners and gestures"
+msgstr "Burchaklar va imo-ishoralar"
+
+msgid "Order of the buttons"
+msgstr "Tugmalar tartibi"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Tugmani tanlang, so‘ng strelkalar bilan suring yoki olib tashlang."
+
+msgid "Double click on the title"
+msgstr "Sarlavhani ikki marta bosish"
+
+msgid "Middle click on the title"
+msgstr "Sarlavhani o‘rta tugmada bosish"
+
+msgid "Right click on the title"
+msgstr "Sarlavhani o‘ng tugmada bosish"
+
+msgid "Wheel on the title"
+msgstr "Sarlavha ustida g‘ildirak"
+
+msgid "Fill the screen"
+msgstr "Ekranni to‘ldirish"
+
+msgid "Roll up"
+msgstr "Yig‘ib qo‘yish"
+
+msgid "Put away"
+msgstr "Kichraytirish"
+
+msgid "Behind the others"
+msgstr "Boshqalar orqasiga"
+
+msgid "Always on top"
+msgstr "Doim ustida"
+
+msgid "On all workspaces"
+msgstr "Barcha ish maydonlarida"
+
+msgid "Menu of the window"
+msgstr "Oyna menyusi"
+
+msgid "Move"
+msgstr "Ko‘chirish"
+
+msgid "Change the size"
+msgstr "O‘lchamini o‘zgartirish"
+
+msgid "To another workspace"
+msgstr "Boshqa ish maydoniga"
+
+msgid "To the next screen"
+msgstr "Keyingi ekranga"
+
+msgid "Icon of the program"
+msgstr "Dastur belgisi"
+
+msgid "Key for moving a window anywhere"
+msgstr "Oynani istalgan joyidan surish tugmasi"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Bosib turib suring: chap tugma oynani ko‘chiradi, o‘ng tugma o‘lchamini o‘zgartiradi."
+
+msgid "Width of the edge for resizing"
+msgstr "O‘lcham o‘zgartirish chetining eni"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Dasturlar o‘zicha oldinga chiqmasin"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Buning o‘rniga panel qaysi oyna sizni chaqirayotganini ko‘rsatadi."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab ko‘rsatadi"
+
+msgid "List"
+msgstr "Ro‘yxat"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab barcha ish maydonlarini aylansin"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab shu ekranda qolsin"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab chiqishidan oldingi vaqt"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Panelda faqat shu ish maydoni oynalari"
+
+msgid "Names of the workspaces"
+msgstr "Ish maydonlari nomlari"
+
+msgid "The first one comes after the last"
+msgstr "Oxirgisidan keyin birinchisi keladi"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Oynani chetga surib ish maydonini almashtirish"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Oynani ekranning chap yoki o‘ng chetida bir zum ushlab turing."
+
+msgid "The corners of the screen do something"
+msgstr "Ekran burchaklari biror ish qilsin"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Kursorni burchakka olib boring. Dastur ekranni to‘ldirganda hech narsa bo‘lmaydi."
+
+msgid "Corner"
+msgstr "Burchak"
+
+msgid "The pointer waits in the corner for"
+msgstr "Kursor burchakda kutadi"
+
+msgid "Gestures on the touchpad"
+msgstr "Sensorli paneldagi imo-ishoralar"
+
+msgid "Fingers"
+msgstr "Barmoqlar"
+
+msgid "Swipe left"
+msgstr "Chapga surish"
+
+msgid "Swipe right"
+msgstr "O‘ngga surish"
+
+msgid "Swipe up"
+msgstr "Tepaga surish"
+
+msgid "Swipe down"
+msgstr "Pastga surish"
+
+msgid "Pinch together"
+msgstr "Barmoqlarni yaqinlashtirish"
+
+msgid "Spread apart"
+msgstr "Barmoqlarni yoyish"
+
+msgid "Rest and hold"
+msgstr "Qo‘yib ushlab turish"
+
+msgid "Edge of the touchscreen"
+msgstr "Sensorli ekran cheti"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Bir barmoq bilan chetdan ekran ichiga suring."
+
+msgid "Show the desktop"
+msgstr "Ish stolini ko‘rsatish"
+
+msgid "Next workspace"
+msgstr "Keyingi ish maydoni"
+
+msgid "Previous workspace"
+msgstr "Oldingi ish maydoni"
+
+msgid "Add a workspace"
+msgstr "Ish maydoni qo‘shish"
+
+msgid "Remove this workspace"
+msgstr "Bu ish maydonini olib tashlash"
+
+msgid "Sticky keys"
+msgstr "Yopishqoq tugmalar"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt va Windows tugmasi bir bosishda keyingi tugmaga ta’sir qiladi. Ikki bosish ularni qulflaydi, uchinchisi bo‘shatadi."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift besh marta bosilsa so‘rash"
+
+msgid "Turn on sticky keys?"
+msgstr "Yopishqoq tugmalar yoqilsinmi?"
+
+msgid "Turn on"
+msgstr "Yoqish"
+
+msgid "Not now"
+msgstr "Hozir emas"
+
+msgid "Do not ask again"
+msgstr "Boshqa so‘ramaslik"
+
+msgid "Slow keys"
+msgstr "Sekin tugmalar"
+
+msgid "Hold each key for"
+msgstr "Har bir tugmani ushlab turish vaqti"
+
+msgid "Ignore repeated presses"
+msgstr "Takroriy bosishlarni e’tiborsiz qoldirish"
+
+msgid "Ignore the same key for"
+msgstr "Bir xil tugmani e’tiborsiz qoldirish vaqti"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock yoki Num Lock o‘zgarsa ko‘rsatish"
+
+msgid "Sounds for these keys"
+msgstr "Bu tugmalar uchun tovushlar"
+
+msgid "Move the pointer with the number pad"
+msgstr "Kursorni raqamli klaviatura bilan boshqarish"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock o‘chiqligida: 5 bosadi, + ikki marta bosadi, 0 ushlab turadi, . qo‘yib yuboradi. / * - chap, o‘rta yoki o‘ng tugmani tanlaydi."
+
+msgid "Speed with the number pad"
+msgstr "Raqamli klaviaturadagi tezlik"
+
+msgid "Time until full speed"
+msgstr "To‘liq tezlikkacha vaqt"
+
+msgid "Click by resting the pointer"
+msgstr "Kursor to‘xtab turganda bosish"
+
+msgid "Rest before the click"
+msgstr "Bosishdan oldin kutish"
+
+msgid "Right click by holding the left button"
+msgstr "Chap tugmani ushlab, o‘ng tugmani bosish"
+
+msgid "Hold the button for"
+msgstr "Tugmani ushlab turish vaqti"
+
+msgid "Flash instead of a sound"
+msgstr "Tovush o‘rniga ekran chaqnashi"
+
+msgid "Window title"
+msgstr "Oyna sarlavhasi"
+
+msgid "Whole screen"
+msgstr "Butun ekran"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl kursor qayerdaligini ko‘rsatadi"
+
+msgid "Stronger and weaker"
+msgstr "Kuchaytirish va susaytirish"
+
+msgid "Magnification"
+msgstr "Kattalashtirish darajasi"
+
+msgid "It magnifies"
+msgstr "Kattalashtiriladigan joy"
+
+msgid "Around the pointer"
+msgstr "Kursor atrofida"
+
+msgid "Follow what is typed"
+msgstr "Yozilayotganiga ergashish"
+
+msgid "Click"
+msgstr "Bosish"
+
+msgid "Double click"
+msgstr "Ikki marta bosish"
+
+msgid "Right click"
+msgstr "O‘ng tugma bilan bosish"
+
+msgid "Drag"
+msgstr "Sudrash"
+
+msgid "Move away"
+msgstr "Chetga surish"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Simli tarmoq"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobil internet"
+
+msgid "Hotspot"
+msgstr "Ulanish nuqtasi"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Boshqa qurilmalar shu kompyuter orqali internetga chiqadi. Bu paytda u o‘z Wi-Fi tarmog‘idan uziladi."
+
+msgid "Connect"
+msgstr "Ulanish"
+
+msgid "Disconnect"
+msgstr "Uzish"
+
+msgid "Forget"
+msgstr "Unutish"
+
+msgid "Connecting…"
+msgstr "Ulanmoqda…"
+
+msgid "Almost there…"
+msgstr "Deyarli tayyor…"
+
+msgid "Hidden network"
+msgstr "Yashirin tarmoq"
+
+msgid "Name of the network"
+msgstr "Tarmoq nomi"
+
+msgid "Search again"
+msgstr "Qayta qidirish"
+
+msgid "Searching…"
+msgstr "Qidirilmoqda…"
+
+msgid "No internet"
+msgstr "Internet yo‘q"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Kompyuter ulangan, lekin tarmoq internetga yetmayapti."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Bu tarmoq avval veb-sahifada kirishni talab qiladi."
+
+msgid "Open the login page"
+msgstr "Kirish sahifasini ochish"
+
+msgid "Saved"
+msgstr "Saqlangan"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Bu tarmoqda parol yo‘q. Yaqindagi boshqalar yuborilganni o‘qiy olishi mumkin."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Bu tarmoqqa korxona yoki maktab hisobi kerak. Uni tarmoq tafsilotlarida kiriting."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Bu tarmoq himoyasi eskirgan va oson buziladi. Uni faqat tarmoq tafsilotlarida sozlash mumkin."
+
+msgid "Network details"
+msgstr "Tarmoq tafsilotlari"
+
+msgid "The connection did not work. Try again."
+msgstr "Ulanib bo‘lmadi. Qayta urinib ko‘ring."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Tarmoq bu kompyuterni qabul qilmadi. Parol noto‘g‘ri yoki tarmoq juda uzoqda bo‘lishi mumkin."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Tarmoq javob bermayapti. Routerni qayta yoqish yordam berishi mumkin."
+
+msgid "This network is not nearby any more."
+msgstr "Bu tarmoq endi yaqin atrofda emas."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Buni o‘zgartirishga ruxsatingiz yo‘q. Kompyuterga qaraydigan kishidan so‘rang."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Tarmoq xizmati javob bermayapti. Birozdan so‘ng qayta urinib ko‘ring."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Bu kompyuterda NetworkManager ishlamayotgani uchun bu yerda tarmoq tanlab bo‘lmaydi."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Bu kompyuterda Wi-Fi yo‘q."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Kompyuterdagi tugma yoki uzgich Wi-Fi ni o‘chirgan."
+
+msgid "The password has at least 8 characters."
+msgstr "Parol kamida 8 belgidan iborat."
+
+msgid "No cable"
+msgstr "Kabel yo‘q"
+
+msgid "All networks"
+msgstr "Barcha tarmoqlar"
+
+msgid "No networks nearby"
+msgstr "Yaqin atrofda tarmoq yo‘q"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Bu VPN parolini shu yerda ko‘rsatib bo‘lmaydigan usulda so‘raydi. Parolni tarmoq tafsilotlarida saqlab, VPN ni qayta yoqing."
+
+msgid "Private key"
+msgstr "Maxfiy kalit"
+
+msgid "Password of the certificate"
+msgstr "Sertifikat paroli"
+
+msgid "Show the password"
+msgstr "Parolni ko‘rsatish"
+
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgid "Back"
+msgstr "Orqaga"
+
+msgid "My shortcuts"
+msgstr "Tezkor tugmalarim"
+
+msgid "New shortcut"
+msgstr "Yangi tezkor tugma"
+
+msgid "Press the new keys"
+msgstr "Yangi tugmalarni bosing"
+
+msgid "Esc cancels."
+msgstr "Esc bekor qiladi."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Ushlab turiladigan tugmalarni shu yerda tanlab, oxirgisini bosing."
+
+msgid "Used by: {}"
+msgstr "Ishlatmoqda: {}"
+
+msgid "Take over"
+msgstr "O‘ziga olish"
+
+msgid "Other keys"
+msgstr "Boshqa tugmalar"
+
+msgid "Use anyway"
+msgstr "Baribir ishlatish"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Ko‘p ilovalar bu tugmalarni o‘zi ishlatadi. Endi bu tugmalar ularga yetib bormaydi."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Bu tugma yozish uchun. U bilan Ctrl, Alt yoki Super ni ushlang."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 dan F12 gacha tizimning o‘ziga tegishli. Ekran qotib qolsa, chiqish yo‘li shular."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Bu tugmalar klaviatura tilini almashtiradi. Klaviatura sahifasida buning uchun boshqalari bor."
+
+msgid "Change"
+msgstr "O‘zgartirish"
+
+msgid "Remove"
+msgstr "Olib tashlash"
+
+msgid "Add other keys"
+msgstr "Boshqa tugmalar qo‘shish"
+
+msgid "Set back to"
+msgstr "Bunga qaytarish:"
+
+msgid "Set all shortcuts back"
+msgstr "Barcha tezkor tugmalarni tiklash"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Shunda ish stoli tugmalari birinchi kundagidek bo‘ladi. Tezkor tugmalarim tugmasi bo‘sh bo‘lsa, qoladi."
+
+msgid "Open an app"
+msgstr "Ilova ochish"
+
+msgid "Open a page or turn a switch"
+msgstr "Sahifa ochish yoki sozlamani yoqib-o‘chirish"
+
+msgid "Such as: firefox --private-window"
+msgstr "Masalan: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Bu kompyuterda bunday dastur yo‘q."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "~/.config/labwc/rc.xml fayli o‘zingizniki, shuning uchun bu yerdagi o‘zgarishlar hisobga olinmaydi."
+
+msgid "Louder"
+msgstr "Ovozni oshirish"
+
+msgid "Quieter"
+msgstr "Ovozni pasaytirish"
+
+msgid "Sound off or on"
+msgstr "Ovozni o‘chirish yoki yoqish"
+
+msgid "Play or pause"
+msgstr "Ijro yoki pauza"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Next track"
+msgstr "Keyingi trek"
+
+msgid "Previous track"
+msgstr "Oldingi trek"
+
+msgid "Brighter screen"
+msgstr "Ekranni yorqinroq qilish"
+
+msgid "Darker screen"
+msgstr "Ekranni xiraroq qilish"
+
+msgid "Previous window"
+msgstr "Oldingi oyna"
+
+msgid "Screenshot of the whole screen"
+msgstr "Butun ekran skrinshoti"
+
+msgid "Show the window put aside"
+msgstr "Chetga olingan oynani ko‘rsatish"
+
+msgid "Calculator"
+msgstr "Kalkulyator"
+
+msgid "Documents"
+msgstr "Hujjatlar"
+
+msgid "Spreadsheets"
+msgstr "Elektron jadvallar"
+
+msgid "Presentations"
+msgstr "Taqdimotlar"
+
+msgid "Source code"
+msgstr "Manba kodi"
+
+msgid "Files open with"
+msgstr "Fayllar ochiladigan ilova"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Bular tizimga kirganda ishga tushadi. Kerakmaslarini o‘chiring: kompyuter tezroq tayyor bo‘ladi."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Ish stoli buni o‘zi qiladi, shuning uchun o‘chiq turadi"
+
+msgid "From the system"
+msgstr "Tizimdan"
+
+msgid "Wait before it starts"
+msgstr "Ishga tushishdan oldin kutish"
+
+msgid "Start now"
+msgstr "Hozir ishga tushirish"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Ulangan narsalar"
+
+msgid "When a USB drive comes"
+msgstr "USB disk ulanganda"
+
+msgid "When a memory card comes"
+msgstr "Xotira kartasi qo‘yilganda"
+
+msgid "When a disc comes"
+msgstr "Disk solinganda"
+
+msgid "When a camera comes"
+msgstr "Kamera ulanganda"
+
+msgid "When a phone or player comes"
+msgstr "Telefon yoki pleyer ulanganda"
+
+msgid "Open the folder"
+msgstr "Jildni ochish"
+
+msgid "Do nothing"
+msgstr "Hech narsa qilmaslik"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "U ulandi. Ochmoqchimisiz?"
+
+msgid "You can take it out now."
+msgstr "Endi chiqarib olishingiz mumkin."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} hali foydalanmoqda. Uni yopib, qayta urinib ko‘ring."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Dastur hali foydalanmoqda. Fayllarini yopib, qayta urinib ko‘ring."
+
+msgid "Please wait, leave it in"
+msgstr "Kuting, chiqarmang"
+
+msgid "Locked with a password"
+msgstr "Parol bilan qulflangan"
+
+msgid "Password for {}"
+msgstr "{} uchun parol"
+
+msgid "It could not be opened."
+msgstr "Uni ochib bo‘lmadi."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Uni chiqarib bo‘lmadi. Ulangan holda qoldirib, qayta urinib ko‘ring."
+
+msgid "USB drive"
+msgstr "USB disk"
+
+msgid "Memory card"
+msgstr "Xotira kartasi"
+
+msgid "Disc"
+msgstr "Disk"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Phone or player"
+msgstr "Telefon yoki pleyer"
+
+msgid "Cut"
+msgstr "Qirqib olish"
+
+msgid "Paste"
+msgstr "Qo‘yish"
+
+msgid "Select all"
+msgstr "Hammasini belgilash"
+
+msgid "New folder"
+msgstr "Yangi jild"
+
+msgid "New document"
+msgstr "Yangi hujjat"
+
+msgid "Empty document"
+msgstr "Bo‘sh hujjat"
+
+msgid "Sort by"
+msgstr "Saralash"
+
+msgid "Kind"
+msgstr "Turi"
+
+msgid "Size"
+msgstr "O‘lcham"
+
+msgid "Keep the icons sorted"
+msgstr "Belgilar tartibli tursin"
+
+msgid "Close the gaps"
+msgstr "Bo‘sh joylarni yopish"
+
+msgid "Delete forever"
+msgstr "Butunlay o‘chirish"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» o‘chiriladi. Buni qaytarib bo‘lmaydi."
+
+msgid "There is no trash for this place."
+msgstr "Bu joy uchun chiqindi qutisi yo‘q."
+
+msgid "{} and more: {}"
+msgstr "{} va yana: {}"
+
+msgid "This name is already there"
+msgstr "Bu nom allaqachon bor"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nAlmashtirsangiz, eskisi chiqindi qutisiga ketadi."
+
+msgid "Keep both"
+msgstr "Ikkalasini qoldirish"
+
+msgid "Replace"
+msgstr "Almashtirish"
+
+msgid "Skip"
+msgstr "O‘tkazib yuborish"
+
+msgid "Copying …"
+msgstr "Nusxalanmoqda …"
+
+msgid "Moving …"
+msgstr "Ko‘chirilmoqda …"
+
+msgid "This did not work"
+msgstr "Amalga oshmadi"
+
+msgid "You do not have the right to do this."
+msgstr "Buni qilishga huquqingiz yo‘q."
+
+msgid "The disk is full."
+msgstr "Disk to‘la."
+
+msgid "It is no longer there."
+msgstr "U endi u yerda yo‘q."
+
+msgid "A folder cannot go into itself."
+msgstr "Jildni o‘zining ichiga solib bo‘lmaydi."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Bu nom bo‘la olmaydi. U bo‘sh bo‘lmasligi va ichida «/» bo‘lmasligi kerak."
+
+msgid "{} more"
+msgstr "Yana {} ta"
+
+msgid "Drives and USB sticks"
+msgstr "Disklar va USB fleshkalar"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Ular ish stolida fayllar yonida turadi."
+
+msgid "Screen with the icons"
+msgstr "Belgilar turadigan ekran"
+
+msgid "Show messages with mako"
+msgstr "Xabarlarni mako bilan ko‘rsatish"
+
+msgid "Numbers on the icons of programs"
+msgstr "Dastur belgilaridagi raqamlar"
+
+msgid "Do not disturb at set times"
+msgstr "Belgilangan vaqtda bezovta qilinmasin"
+
+msgid "Starts at"
+msgstr "Boshlanish vaqti"
+
+msgid "Ends at"
+msgstr "Tugash vaqti"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ekran ulashilganda bezovta qilinmasin"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Dastur ekranni to‘ldirganda bezovta qilinmasin"
+
+msgid "Every program that sends something appears here."
+msgstr "Biror narsa yuborgan har bir dastur shu yerda chiqadi."
+
+msgid "Allow messages"
+msgstr "Xabarlarga ruxsat berish"
+
+msgid "Show on the screen"
+msgstr "Ekranda ko‘rsatish"
+
+msgid "Play a sound"
+msgstr "Tovush chiqarish"
+
+msgid "Show the text on the lock screen"
+msgstr "Matnni qulf ekranida ko‘rsatish"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "«Bezovta qilinmasin» paytida ham chiqsin"
+
+msgid "Only in the list"
+msgstr "Faqat ro‘yxatda"
+
+msgid "Now"
+msgstr "Hozir"
+
+msgid "{} min ago"
+msgstr "{} daq oldin"
+
+msgid "{} h ago"
+msgstr "{} soat oldin"
+
+msgid "Remove all"
+msgstr "Hammasini olib tashlash"
+
+msgid "Reply"
+msgstr "Javob berish"
+
+msgid "Send"
+msgstr "Yuborish"
+
+msgid "Louder than 100 %"
+msgstr "100 % dan baland ovoz"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Past yozuvlar uchun yaxshi. Boshqalari dag‘al eshitilishi mumkin."
+
+msgid "Balance left and right"
+msgstr "Chap va o‘ng muvozanati"
+
+msgid "Connector"
+msgstr "Ulagich"
+
+msgid "Test the speakers"
+msgstr "Karnaylarni sinash"
+
+msgid "Front left"
+msgstr "Old chap"
+
+msgid "Front right"
+msgstr "Old o‘ng"
+
+msgid "Center"
+msgstr "Markaz"
+
+msgid "Bass"
+msgstr "Bass"
+
+msgid "Side left"
+msgstr "Yon chap"
+
+msgid "Side right"
+msgstr "Yon o‘ng"
+
+msgid "Back left"
+msgstr "Orqa chap"
+
+msgid "Back right"
+msgstr "Orqa o‘ng"
+
+msgid "What it hears now"
+msgstr "Hozir eshitayotgani"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Qurilma ishlash usuli: mikrofonli yoki mikrofonsiz, yoki HDMI orqali."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Hozir ijro etayotgan yoki yozayotgan ilovalar. Bosib, biriga boshqa qurilma tanlang."
+
+msgid "Like all others"
+msgstr "Boshqalar kabi"
+
+msgid "The sound does not answer"
+msgstr "Ovoz tizimi javob bermayapti"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ishlamayapti. U odatda tizimga kirganda ishga tushadi, tushishi bilan bu sahifa yangilanadi."
+
+msgid "Sound of a notification"
+msgstr "Bildirishnoma tovushi"
+
+msgid "Sound at login"
+msgstr "Kirish tovushi"
+
+msgid "Sound at logout"
+msgstr "Chiqish tovushi"
+
+msgid "Sound when plugged in"
+msgstr "Qurilma ulanganda tovush"
+
+msgid "Sound when pulled out"
+msgstr "Qurilma uzilganda tovush"
+
+msgid "Sound of an empty battery"
+msgstr "Batareya bo‘shaganda tovush"
+
+msgid "Sound of a screenshot"
+msgstr "Skrinshot tovushi"
+
+msgid "Sound of louder and quieter"
+msgstr "Ovoz balandlashishi va pasayishi tovushi"
+
+msgid "Sound of the timer"
+msgstr "Taymer tovushi"
+
+msgid "Usual sound"
+msgstr "Odatiy tovush"
+
+msgid "No sound"
+msgstr "Tovushsiz"
+
+msgid "Choose a file"
+msgstr "Fayl tanlash"
+
+msgid "{} uses the microphone"
+msgstr "{} mikrofondan foydalanmoqda"
+
+msgid "{} uses the camera"
+msgstr "{} kameradan foydalanmoqda"
+
+msgid "Position in the song"
+msgstr "Qo‘shiqdagi o‘rin"
+
+msgid "Time to think again before the end"
+msgstr "Tugatishdan oldin o‘ylash vaqti"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Kompyuter o‘chishi yoki qayta yoqilishidan va tizimdan chiqishingizdan oldin. 0 bo‘lsa, darhol bo‘ladi."
+
+msgid "Shut the computer down?"
+msgstr "Kompyuter o‘chirilsinmi?"
+
+msgid "Restart the computer?"
+msgstr "Kompyuter qayta yoqilsinmi?"
+
+msgid "Log out?"
+msgstr "Tizimdan chiqilsinmi?"
+
+msgid "By itself in {} s"
+msgstr "{} s dan so‘ng o‘z-o‘zidan"
+
+msgid "The programs are closing…"
+msgstr "Dasturlar yopilmoqda…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Bular hali ochiq. Ularda saqlanmagan narsa bo‘lishi mumkin."
+
+msgid "Something still works and asks to wait."
+msgstr "Nimadir hali ishlamoqda va kutishni so‘rayapti."
+
+msgid "Do it anyway"
+msgstr "Baribir bajarish"
+
+msgid "Stay"
+msgstr "Qolish"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Mikrodastur sozlamalariga qayta yoqish"
+
+msgid "Restart into {}"
+msgstr "{} ga qayta yoqish"
+
+msgid "Switch to another person"
+msgstr "Boshqa foydalanuvchiga o‘tish"
+
+msgid "Copy a report about this computer"
+msgstr "Kompyuter haqida hisobotni nusxalash"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Sizga yordam beradiganlar uchun qurilma va versiyalar. Unda ism, seriya raqami yoki manzil yo‘q."
+
+msgid "Copied"
+msgstr "Nusxalandi"
+
+msgid "Weak"
+msgstr "Kuchsiz"
+
+msgid "Fair"
+msgstr "O‘rtacha"
+
+msgid "Good"
+msgstr "Yaxshi"
+
+msgid "Strong"
+msgstr "Kuchli"
+
+msgid "Touchpad"
+msgstr "Sensorli panel"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Sichqoncha borida sensorli panel o‘chsin"
+
+msgid "Speed of the touchpad"
+msgstr "Sensorli panel tezligi"
+
+msgid "Faster with a quick finger"
+msgstr "Barmoq tez bo‘lsa, tezroq"
+
+msgid "Page follows the fingers"
+msgstr "Sahifa barmoqlarga ergashadi"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Sensorli panelda aylantirish tezligi"
+
+msgid "Scroll with"
+msgstr "Aylantirish usuli"
+
+msgid "Two fingers"
+msgstr "Ikki barmoq"
+
+msgid "The edge"
+msgstr "Chet qismi"
+
+msgid "Right click on the touchpad"
+msgstr "Sensorli panelda o‘ng tugma"
+
+msgid "In the corner"
+msgstr "Burchakda"
+
+msgid "Tap, then hold to drag"
+msgstr "Teging, so‘ng bosib turib suring"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Barmoq ko‘tarilsa ham surish davom etsin"
+
+msgid "Distance before dragging starts"
+msgstr "Surish boshlanguncha masofa"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "O‘rta tugmani bosib, harakat bilan aylantirish"
+
+msgid "The touchscreen is"
+msgstr "Sensorli ekran bu"
+
+msgid "Pen and tablet"
+msgstr "Qalam va planshet"
+
+msgid "The pen writes on"
+msgstr "Qalam yozadigan joy"
+
+msgid "Tablet for the left hand"
+msgstr "Chap qo‘l uchun planshet"
+
+msgid "Pressure for a thick line"
+msgstr "Qalin chiziq uchun bosim"
+
+msgid "Light"
+msgstr "Yengil"
+
+msgid "Lower button of the pen"
+msgstr "Qalamning pastki tugmasi"
+
+msgid "Upper button of the pen"
+msgstr "Qalamning yuqori tugmasi"
+
+msgid "Middle click"
+msgstr "O‘rta tugma bilan bosish"
+
+msgid "The pen moves like a mouse"
+msgstr "Qalam sichqonchadek harakatlansin"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Qalamning sichqoncha rejimidagi tezligi"
+
+msgid "Unused at the left"
+msgstr "Chapda ishlatilmaydi"
+
+msgid "Unused at the top"
+msgstr "Tepada ishlatilmaydi"
+
+msgid "Width in use"
+msgstr "Ishlatiladigan eni"
+
+msgid "Height in use"
+msgstr "Ishlatiladigan bo‘yi"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Eni yoki bo‘yi 0 mm bo‘lsa, planshet oxirigacha."
+
+msgid "Try the pen here"
+msgstr "Qalamni shu yerda sinang"
+
+msgid "Turn the picture with the computer"
+msgstr "Tasvir kompyuter bilan birga burilsin"
+
+msgid "Brightness follows the room"
+msgstr "Yorqinlik xonaga moslashsin"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Qorong‘i xonada ekran xiralashadi, lekin siz qo‘yganidan yorqin bo‘lmaydi."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Bu Thunderbolt qurilmasiga ruxsat berilsinmi?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Bunday qurilma xotiradagi hamma narsani o‘qiy oladi. Faqat ishonganingizga ruxsat bering."
+
+msgid "Once"
+msgstr "Bir marta"
+
+msgid "Always"
+msgstr "Doim"
+
+msgid "Allowed"
+msgstr "Ruxsat berilgan"
+
+msgid "Nothing was plugged in yet"
+msgstr "Hali hech narsa ulanmagan"
+
+msgid "Printing"
+msgstr "Chop etilmoqda"
+
+msgid "Waiting to print"
+msgstr "Chop etishni kutmoqda"
+
+msgid "The printer has no paper"
+msgstr "Printerda qog‘oz yo‘q"
+
+msgid "Paper is stuck in the printer"
+msgstr "Printerda qog‘oz tiqilib qoldi"
+
+msgid "The printer has no ink"
+msgstr "Printerda siyoh yo‘q"
+
+msgid "The printer is low on ink"
+msgstr "Printerda siyoh kam"
+
+msgid "The printer is open"
+msgstr "Printer ochiq"
+
+msgid "The printer does not answer"
+msgstr "Printer javob bermayapti"
+
+msgid "The printer needs you"
+msgstr "Printer e’tiboringizni kutmoqda"
+
+msgid "The printer is paused"
+msgstr "Printer pauzada"
+
+msgid "Graphics cards"
+msgstr "Grafik kartalar"
+
+msgid "Draws the desktop"
+msgstr "Ish stolini chizadi"
+
+msgid "For games and large programs"
+msgstr "O‘yinlar va katta dasturlar uchun"
+
+msgid "Appointments"
+msgstr "Uchrashuvlar"
+
+msgid "New appointment"
+msgstr "Yangi uchrashuv"
+
+msgid "What is it?"
+msgstr "Nima haqida?"
+
+msgid "All day"
+msgstr "Kun bo‘yi"
+
+msgid "Begins"
+msgstr "Boshlanishi"
+
+msgid "Ends"
+msgstr "Tugashi"
+
+msgid "Nothing planned"
+msgstr "Rejalashtirilgan narsa yo‘q"
+
+msgid "Add"
+msgstr "Qo‘shish"
+
+msgid "Remind me of appointments"
+msgstr "Uchrashuvlarni eslatish"
+
+msgid "So long before"
+msgstr "Qancha oldin"
+
+msgid "Calendars from the web"
+msgstr "Internetdagi taqvimlar"
+
+msgid "Address of a calendar"
+msgstr "Taqvim manzili"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Soatda bir o‘qiladi, lekin quvvat tejashda yoki pullik tarmoqda emas."
+
+msgid "There is no calendar at this address"
+msgstr "Bu manzilda taqvim yo‘q"
+
+msgid "Folder with calendars"
+msgstr "Taqvimlar jildi"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Unga solingan .ics bilan tugaydigan fayllar taqvimda ko‘rinadi."
+
 msgid "It did not work: {}"
 msgstr "Amalga oshmadi: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Buning uchun to‘liq Undora OS, ya’ni «undora» paketi kerak. Bu yer
 
 msgid "Install"
 msgstr "O‘rnatish"
-
-msgid "Not now"
-msgstr "Hozir emas"
 
 msgid "Installing {} …"
 msgstr "{} o‘rnatilmoqda …"
@@ -1086,3 +2481,15 @@ msgstr "Tizim xabari"
 
 msgid "Choose a password first"
 msgstr "Avval parol tanlang"
+
+msgid "A picture that is there already"
+msgstr "Mavjud rasm"
+
+msgid "Take one with the camera"
+msgstr "Kamera bilan suratga olish"
+
+msgid "Look into the camera…"
+msgstr "Kameraga qarang…"
+
+msgid "Once more"
+msgstr "Yana bir marta"

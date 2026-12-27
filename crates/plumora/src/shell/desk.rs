@@ -13,10 +13,11 @@ mod draw;
 mod hand;
 mod menu;
 
+pub(super) use deeds::filled;
 pub use deeds::{Clip, Errand};
 pub use draw::forget_pictures;
 pub use hand::Over;
-use hand::{Band, Held};
+use hand::{Band, Held, Near};
 pub(super) use menu::{FIELD, List, Naming};
 
 /// The file with the places of the icons.
@@ -46,6 +47,8 @@ pub struct Desk {
     places: Vec<Option<Cell>>,
     /// The size of the screen without the bar, once that is known.
     room: Option<Vec2>,
+    /// The number of the screen on which they are.
+    pub screen: u32,
     /// What stands in the last cell if there is not enough room for all.
     more: Option<Item>,
     /// Whether they lose their places as soon as they come in another order.
@@ -60,6 +63,9 @@ pub struct Desk {
     band: Option<Band>,
     /// What is dragged over the icons, by us or by another program.
     pub over: Option<Over>,
+    near: Option<Near>,
+    /// Whether it is known only now what would happen to them.
+    pub has_new_way: bool,
     /// Whether the compositor can carry files from here to other programs.
     pub can_drag: bool,
     /// Whether there are files in the clipboard.
@@ -173,9 +179,11 @@ impl Shell {
         let wanted = self.wanted_icons();
         let is_first = self.desk.read.replace((self.language.index, wanted.clone())).is_none();
         let language = self.language.clone();
+        let teller = self.worker.teller();
+        let again: desk::Again = std::sync::Arc::new(move || _ = teller.tell(Shell::read_icons));
         let read = move || {
             std::thread::sleep(if is_first { Duration::ZERO } else { REST });
-            desk::read(&language.keys(), &wanted)
+            desk::read(&language.keys(), &wanted, &again)
         };
         self.worker.ask("icons", read, Self::take_icons);
     }
@@ -272,20 +280,6 @@ impl Shell {
         self.turn(Rect::from_min_size(Vec2::ZERO, self.icons_room()), place)
     }
 
-    /// Those below the large clock, where nothing is put by itself. On a very small screen each one counts.
-    fn cells_of_clock(&self) -> Vec<Cell> {
-        const FEW: u32 = 24;
-        let ((columns, rows), room) = (self.grid(), self.icons_room());
-        if !self.style.clock || columns * rows < FEW {
-            return Vec::new();
-        }
-        // The view is wider than what is written there.
-        let size = vec2(270.0, self.size(View::Clock).1 as f32);
-        let clock = self.turn(Rect::from_min_size(Vec2::ZERO, room), Rect::from_min_size(room - size, size));
-        let all = (0..columns).flat_map(|column| (0..rows).map(move |row| (column, row)));
-        all.filter(|cell| self.cell_place(*cell).shrink(6.0).intersects(clock)).collect()
-    }
-
     fn cell_at(&self, at: Vec2) -> Cell {
         let (cell, (columns, rows)) = (self.cell_size(), self.grid());
         let left = if self.language.starts_right() { self.icons_room().x - at.x } else { at.x };
@@ -297,13 +291,16 @@ impl Shell {
         if self.desk.room.is_none() {
             return;
         }
-        let (grid, is_sorted, by_hand) = (self.grid(), self.style.icons_sorted, self.cells_of_clock());
+        let (grid, is_sorted) = (self.grid(), self.style.icons_sorted);
+        let [covered, mut by_hand] = self.covered_cells(self.desk.screen, grid, |cell| self.cell_place(cell));
+        by_hand.extend(&covered);
+        // One whose cell is covered comes back when there is room again.
+        let mut had = if is_sorted { HashMap::new() } else { self.desk.cells.clone() };
+        had.retain(|_, cell| !covered.contains(cell));
         let own = &mut self.desk;
         own.items.retain(|item| item.key != MORE);
         let keys: Vec<&str> = own.items.iter().map(|item| item.key.as_str()).collect();
-        let none = HashMap::new();
-        let (places, more) =
-            desk::arrange_all(&keys, if is_sorted { &none } else { &own.cells }, grid, &by_hand);
+        let (places, more) = desk::arrange_all(&keys, &had, grid, &by_hand);
         own.places = places;
         own.turn += 1;
         // What is new stays where it came. What stands elsewhere only because this screen is too small
@@ -319,6 +316,13 @@ impl Shell {
             own.places.push(Some(cell));
         }
         own.is_new = true;
+    }
+
+    /// Where they stand: the corner and the size of each.
+    pub(super) fn icon_places(&self) -> Vec<crate::things::Taken> {
+        let places = self.desk.places.iter().flatten().map(|cell| self.cell_place(*cell));
+        let places = places.map(|place| ((place.min.x, place.min.y), (place.width(), place.height())));
+        if self.here == self.desk.screen { places.collect() } else { Vec::new() }
     }
 
     /// Writes down where they stand, if that has changed.
@@ -464,6 +468,7 @@ fn size_of_room(room: Vec2) -> Cell {
 mod tests {
     use super::draw::two_lines;
     use super::*;
+    use crate::files::Way;
     use alovira::context::Viewport;
     use alovira::input::{Event, Key, Modifiers};
 
@@ -574,6 +579,27 @@ mod tests {
         use_them(&mut shell, &mut ctx, &[Event::PointerMoved(to), Event::SecondaryClick]);
         assert_eq!(shell.open, Some(View::Choices));
         assert!(matches!(&shell.choices, Some(Choices::Item { item, .. }) if item.key == "a"));
+    }
+
+    #[test]
+    fn the_hand_does_not_wait_for_a_disk() {
+        let mut shell = desktop(&[]);
+        let mut folder = item("a", Kind::Folder);
+        folder.path = std::env::temp_dir();
+        shell.desk.items.push(folder.clone());
+        shell.place_icons();
+        let at = shell.cell_place(cell_of(&shell, "a").unwrap()).center();
+        shell.carry(Some(Over { at, files: vec![folder.path], keys: Vec::new() }));
+        // Nobody has looked yet, and a disk in the network can take long to answer.
+        assert_eq!(shell.way_of_drop(), Way::Copy);
+        while !shell.hear() {
+            std::thread::yield_now();
+        }
+        assert!(std::mem::take(&mut shell.desk.has_new_way));
+        assert_eq!(shell.way_of_drop(), Way::Move);
+        // At another time another disk can be there.
+        shell.carry(None);
+        assert_eq!(shell.way_of_drop(), Way::Copy);
     }
 
     #[test]
@@ -780,5 +806,14 @@ mod tests {
         let lines: Vec<Word> = shell.lines_of_item(&item).into_iter().map(|(_, word, _)| word).collect();
         let after = [Word::Cut, Word::Copy, Word::Rename, Word::ToTrash, Word::Properties];
         assert_eq!((lines.len(), &lines[2..]), (7, &after[..]));
+    }
+
+    #[test]
+    fn the_icons_can_be_heard() {
+        let mut shell = desktop(&["a", "b"]);
+        shell.choose_only("a");
+        let parts = told::tests::go_through(&mut shell, View::Icons);
+        let marked = told::focus_of(&parts, None, View::Icons);
+        assert_eq!(parts.iter().find(|part| Some(part.node.id) == marked).unwrap().node.name, "a");
     }
 }

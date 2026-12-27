@@ -1,5 +1,6 @@
 //! How the mouse, the touchpad and the keyboard behave, in the files of labwc.
 
+use super::pointers::{self, CLICKS, PEN_BUTTONS, Pointers, SCROLLS, TIPS};
 use super::*;
 use crate::reactions::is_program;
 use crate::setting::Place::{First, More};
@@ -47,7 +48,7 @@ settings! {
     left: bool = false => "left", switch,
         Word::LeftHanded, Act::Left, [First(Page::Mouse)], Then::Hands;
     tap: bool = true => "tap", switch,
-        Word::Tap, Act::Tap, [First(Page::Mouse)], Then::Hands;
+        Word::Tap, Act::Tap, [First(Page::Touchpad)], Then::Hands;
     /// How often a held key comes in a second, and after how many thousandths of one.
     rate: u32 = 25 => "rate", number(1..=100, 10..=60, " / s"),
         Word::RepeatRate, Act::Rate, [More(Page::Keyboard)], Then::Hands;
@@ -64,7 +65,7 @@ settings! {
         Word::Faster, Act::Faster, [More(Page::Mouse)], Then::Hands;
     /// Whether the touchpad rests while somebody types.
     typing: bool = true => "typing", switch,
-        Word::WhileTyping, Act::Typing, [More(Page::Mouse)], Then::Hands;
+        Word::WhileTyping, Act::Typing, [First(Page::Touchpad)], Then::Hands;
     /// Whether both buttons at once are the one in the middle.
     middle: bool = false => "middle", switch,
         Word::MiddleClick, Act::Middle, [More(Page::Mouse)], Then::Hands;
@@ -82,6 +83,69 @@ settings! {
     keys: [String; 6] = Default::default() => "keys",
         own(read_keys, |all| all.keys.join(",")),
         Word::KeysPage, Act::Key(0), [First(Page::Keys)], Then::Hands;
+    /// How far the pointer goes with a button held before something moves with it.
+    drag: u32 = 8 => "drag", number(1..=100, 1..=40, " px"),
+        Word::DragFrom, Act::DragFrom, [More(Page::Mouse)], Then::Hands;
+    /// Whether the page moves with the mouse while its middle button is held.
+    held_scroll: bool = false => "held-scroll", switch,
+        Word::HeldScroll, Act::HeldScroll, [More(Page::Mouse)], Then::Hands;
+    /// Whether the touchpad does anything, and whether it does while there is a mouse.
+    pad: bool = true => "touchpad", switch,
+        Word::Touchpad, Act::Pad, [First(Page::Touchpad)], Then::Hands;
+    pad_alone: bool = false => "touchpad-alone", switch,
+        Word::PadAlone, Act::PadAlone, [First(Page::Touchpad)], Then::Hands;
+    pad_speed: f32 = 0.0 => "touchpad-speed",
+        own(
+            |all, value| all.pad_speed = value.parse().unwrap_or(0.0_f32).clamp(-1.0, 1.0),
+            |all| format!("{:.2}", all.pad_speed)
+        ),
+        Word::PadSpeed, Act::PadSpeed, [First(Page::Touchpad)], Then::Hands;
+    pad_faster: bool = true => "touchpad-faster", switch,
+        Word::PadFaster, Act::PadFaster, [More(Page::Touchpad)], Then::Hands;
+    /// The page follows the fingers, as on phones and on the touchpads of other systems.
+    pad_natural: bool = true => "touchpad-natural", switch,
+        Word::PadNatural, Act::PadNatural, [First(Page::Touchpad)], Then::Hands;
+    pad_wheel: u32 = 100 => "touchpad-wheel", number(25..=300, "%"),
+        Word::PadWheel, Act::PadWheel, [More(Page::Touchpad)], Then::Hands;
+    pad_scroll: usize = 0 => "touchpad-scroll", choice(SCROLLS),
+        Word::PadScroll, Act::PadScroll, [First(Page::Touchpad)], Then::Hands;
+    click: usize = 0 => "touchpad-click", choice(CLICKS),
+        Word::PadClick, Act::PadClick, [More(Page::Touchpad)], Then::Hands;
+    /// Whether a tap and then a finger that stays moves something, and whether that goes on for a moment
+    /// after the finger has left.
+    tap_drag: bool = true => "tap-drag", switch,
+        Word::TapDrag, Act::TapDrag, [More(Page::Touchpad)], Then::Hands;
+    drag_lock: bool = false => "drag-lock", switch,
+        Word::DragLock, Act::DragLock, [More(Page::Touchpad)], Then::Hands;
+    /// The screen below the finger, or below the pen. Empty is the one that fits by itself.
+    touch_screen: String = String::new() => "touch-screen",
+        own(|all, value| all.touch_screen = name_of_screen(value), |all| all.touch_screen.clone()),
+        Word::TouchScreen, Act::TouchScreen, [First(Page::Display)], Then::Hands;
+    pen_screen: String = String::new() => "pen-screen",
+        own(|all, value| all.pen_screen = name_of_screen(value), |all| all.pen_screen.clone()),
+        Word::PenScreen, Act::PenScreen, [First(Page::Pen)], Then::Hands;
+    pen_left: bool = false => "pen-left-handed", switch,
+        Word::PenLeft, Act::PenLeft, [First(Page::Pen)], Then::Hands;
+    pen_tip: usize = 1 => "pen-tip", choice(TIPS),
+        Word::PenTip, Act::PenTip, [First(Page::Pen)], Then::Hands;
+    pen_first: usize = 0 => "pen-button", choice(PEN_BUTTONS),
+        Word::PenButton, Act::PenFirst, [First(Page::Pen)], Then::Hands;
+    pen_second: usize = 1 => "pen-second-button", choice(PEN_BUTTONS),
+        Word::PenSecondButton, Act::PenSecond, [First(Page::Pen)], Then::Hands;
+    /// Whether the pointer goes on from where it is, as with a mouse, and how far.
+    pen_as_mouse: bool = false => "pen-as-mouse", switch,
+        Word::PenAsMouse, Act::PenAsMouse, [More(Page::Pen)], Then::Hands;
+    pen_speed: u32 = 100 => "pen-speed", number(25..=300, "%"),
+        Word::PenSpeed, Act::PenSpeed, [More(Page::Pen)], Then::Hands;
+    /// The part of the tablet that is used, in millimeters. 0 is up to its end.
+    pen_from_left: u32 = 0 => "pen-from-left", number(0..=600, 0..=300, " mm"),
+        Word::PenFromLeft, Act::PenFromLeft, [More(Page::Pen)], Then::Hands;
+    pen_from_top: u32 = 0 => "pen-from-top", number(0..=600, 0..=300, " mm"),
+        Word::PenFromTop, Act::PenFromTop, [More(Page::Pen)], Then::Hands;
+    pen_width: u32 = 0 => "pen-width", number(0..=600, 0..=400, " mm"),
+        Word::PenWidth, Act::PenWidth, [More(Page::Pen)], Then::Hands;
+    pen_height: u32 = 0 => "pen-height", number(0..=600, 0..=300, " mm"),
+        Word::PenHeight, Act::PenHeight, [More(Page::Pen)], Then::Hands;
     /// The keyboards with their variants, such as `us` and `de(nodeadkeys)`.
     layouts: Vec<String> = Vec::new() => "layouts",
         own(read_own_layouts, |all| all.layouts.join(",")),
@@ -152,6 +216,10 @@ fn read_own_layouts(hands: &mut Hands, value: &str) {
     hands.layouts = value.split(',').filter(is_safe).map(str::to_string).collect();
 }
 
+fn name_of_screen(value: &str) -> String {
+    if pointers::is_screen(value) { value.to_string() } else { String::new() }
+}
+
 const OURS: &str = "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
 const OUR_BLOCK: [&str; 2] = ["# Plumora settings", "# End of the Plumora settings"];
 
@@ -208,26 +276,8 @@ impl Hands {
 
     /// The part of the settings of labwc that belongs to the hands. It is read together with that
     /// of the system.
-    fn window_settings(&self, style: &Style) -> String {
+    fn window_settings(&self, style: &Style, pointers: &str) -> String {
         let yes = |on: bool| if on { "yes" } else { "no" };
-        // A touchpad with settings of its own does not look at those of all devices.
-        let device = |name: &str| {
-            format!(
-                "    <device category=\"{name}\">\n      <pointerSpeed>{:.2}</pointerSpeed>\n      \
-                 <naturalScroll>{}</naturalScroll>\n      <leftHanded>{}</leftHanded>\n      \
-                 <tap>{}</tap>\n      <scrollFactor>{:.2}</scrollFactor>\n      \
-                 <accelProfile>{}</accelProfile>\n      <disableWhileTyping>{}</disableWhileTyping>\n      \
-                 <middleEmulation>{}</middleEmulation>\n    </device>\n",
-                self.speed,
-                yes(self.natural),
-                yes(self.left),
-                yes(self.tap),
-                self.wheel as f32 / 100.0,
-                if self.faster { "adaptive" } else { "flat" },
-                yes(self.typing),
-                yes(self.middle)
-            )
-        };
         let mut keys = frames::keys(style);
         for (index, name) in
             self.keys.iter().enumerate().filter(|(_, name)| !name.is_empty() && is_program(name))
@@ -248,13 +298,13 @@ impl Hands {
              <focus><followMouse>{}</followMouse></focus>\n  \
              <snapping><range>{range}</range></snapping>\n  \
              <mouse>\n    <doubleClickTime>{}</doubleClickTime>\n{}  </mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
-             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n{}{}  </plumora>\n  \
+             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <reader>{}</reader>\n{}{}  </plumora>\n  \
              <magnifier><width>{lens}</width><height>{high}</height><initScale>{:.2}</initScale></magnifier>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
              <theme>\n    <icon>{}</icon>\n    <titlebar><layout>{}</layout></titlebar>\n    \
              <dropShadows>{}</dropShadows>\n    <cornerRadius>{}</cornerRadius>\n    \
-             <font><name>{}</name><size>10</size></font>\n  </theme>\n  <libinput>\n{}{}  </libinput>\n</labwc_config>\n",
+             <font><name>{}</name><size>10</size></font>\n  </theme>\n{pointers}</labwc_config>\n",
             style.gap,
             yes(style.variable_rate),
             if style.games { "fullscreen" } else { "no" },
@@ -269,6 +319,7 @@ impl Hands {
             yes(!crate::shell::is_still()),
             style.others,
             yes(style.screens),
+            yes(crate::reader::is_wanted()),
             frames::ours(style),
             self.help(),
             self.magnifier_size as f32 / 100.0,
@@ -278,9 +329,7 @@ impl Hands {
             frames::buttons(style),
             yes(style.shadows),
             style.corners,
-            style.title_font(),
-            device("default"),
-            device("touchpad")
+            style.title_font()
         )
     }
 
@@ -328,6 +377,13 @@ impl Hands {
             "double-click",
             &self.double.to_string(),
         ]);
+        run(&[
+            "gsettings",
+            "set",
+            "org.gnome.desktop.peripherals.mouse",
+            "drag-threshold",
+            &self.drag.to_string(),
+        ]);
         run(&["labwc", "--reconfigure"]);
     }
 
@@ -336,13 +392,14 @@ impl Hands {
     pub fn write(&self) {
         let style = Style::read();
         keep("hands", &self.text());
+        let windows = self.window_settings(&style, &self.pointers());
         let Some(folder) = home(".config/labwc") else { return };
         let written = std::fs::create_dir_all(&folder).and_then(|()| {
             let own = folder.join("rc.xml");
             // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
             if text_of(&own).is_ok_and(|there| there.is_empty() || there.contains(OURS)) {
                 let keys = shortcuts::Shortcuts::kept().bindings();
-                write_whole(&own, with_keys(&self.window_settings(&style), &keys).as_bytes())?;
+                write_whole(&own, with_keys(&windows, &keys).as_bytes())?;
             }
             let file = folder.join("environment");
             let there = text_of(&file)?;
@@ -352,6 +409,24 @@ impl Hands {
         });
         if let Err(error) = written {
             eprintln!("the settings of the mouse and the keyboard were not kept: {error}");
+        }
+    }
+
+    fn pointers(&self) -> String {
+        pointers::settings_of(self, &pointers::plugged_screens(), Pointers::read().pen_on_glass)
+    }
+
+    /// A touchscreen or a pen belongs to a screen, which can have come since these files were written. Until then
+    /// a finger does not hit what is below it on a screen that is turned, or on one of two.
+    pub fn follow_screens() {
+        let there = Pointers::read();
+        if there.glasses.is_empty() && !there.pen_on_glass {
+            return;
+        }
+        let hands = Self::read();
+        let written = home(".config/labwc/rc.xml").and_then(|file| text_of(&file).ok()).unwrap_or_default();
+        if !written.contains(&hands.pointers()) {
+            hands.set();
         }
     }
 }
@@ -468,6 +543,12 @@ mod tests {
             magnifier_whole: true,
             magnifier_size: 300,
             magnifier_focus: true,
+            pad: false,
+            pad_speed: 0.25,
+            click: 1,
+            touch_screen: "eDP-1".to_string(),
+            pen_width: 120,
+            ..Hands::default()
         };
         assert_eq!(hands.layouts, ["us", "de(nodeadkeys)", "th"]);
         assert_eq!(Hands::from_text(&hands.text()), hands);
@@ -477,12 +558,15 @@ mod tests {
         let text = hands.environment(&Style::default(), "");
         assert!(text.contains("XKB_DEFAULT_LAYOUT=us,de,th\nXKB_DEFAULT_VARIANT=,nodeadkeys,"));
         assert_eq!(
-            hands.window_settings(&Style::default()).matches("<leftHanded>yes</leftHanded>").count(),
+            hands
+                .window_settings(&Style::default(), &pointers::settings_of(&hands, &[], false))
+                .matches("<leftHanded>yes</leftHanded>")
+                .count(),
             2
         );
         assert!(text.contains("XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle,caps:escape"));
         let style = Style { buttons_left: true, snap: false, place: 1, ..Style::default() };
-        let text = hands.window_settings(&style);
+        let text = hands.window_settings(&style, &pointers::settings_of(&hands, &[], false));
         for part in [
             "<keybind key=\"W-F1\"><action name=\"Execute\" command=\"plumora start foot.desktop\"/>",
             "<keybind key=\"W-F3\">",
@@ -497,7 +581,7 @@ mod tests {
         assert!(!text.contains("W-F2"));
         // The name of a program comes from a file, and goes into one that starts programs.
         let odd = Hands { keys: ["a\"/><b", "", "", "", "", ""].map(str::to_string), ..Hands::default() };
-        assert!(!odd.window_settings(&style).contains("W-F1"));
+        assert!(!odd.window_settings(&style, "").contains("W-F1"));
         assert_eq!(Hands::from_text(&odd.text()).keys[0], "");
     }
 
@@ -506,7 +590,12 @@ mod tests {
     fn a_file_of_the_first_version_is_read_as_before() {
         let file = "speed=-0.50\nnatural=yes\nleft=yes\ntap=no\nrate=40\ndelay=300\npointer=48\nwheel=250\n\
              faster=no\ntyping=no\nmiddle=yes\ndouble=300\nnumbers=yes\ncaps=caps:escape\n\
-             change=grp:alt_shift_toggle\nkeys=foot.desktop,,a-b_c.d,,,\nlayouts=us,de(nodeadkeys),th\n";
+             change=grp:alt_shift_toggle\nkeys=foot.desktop,,a-b_c.d,,,\ndrag=20\nheld-scroll=yes\ntouchpad=no\ntouchpad-alone=yes\n\
+             touchpad-speed=0.25\ntouchpad-faster=no\ntouchpad-natural=no\ntouchpad-wheel=50\n\
+             touchpad-scroll=edge\ntouchpad-click=clickfinger\ntap-drag=no\ndrag-lock=yes\n\
+             touch-screen=eDP-1\npen-screen=HDMI-A-1\npen-left-handed=yes\npen-tip=firm\npen-button=middle\n\
+             pen-second-button=left\npen-as-mouse=yes\npen-speed=50\npen-from-left=5\npen-from-top=6\n\
+             pen-width=120\npen-height=80\nlayouts=us,de(nodeadkeys),th\n";
         let hands = Hands::from_text(file);
         // Every line says something else than usual, so that none can be lost without being seen.
         let usual = Hands::default().text();
@@ -523,7 +612,7 @@ mod tests {
 
     #[test]
     fn the_compositor_hears_what_helps() {
-        let text = |hands: &Hands| hands.window_settings(&Style::default());
+        let text = |hands: &Hands| hands.window_settings(&Style::default(), "");
         let usual = text(&Hands::default());
         for part in [
             "<stickyKeys>no</stickyKeys>",
@@ -564,7 +653,7 @@ mod tests {
 
     #[test]
     fn shortcuts_stand_with_the_other_keys() {
-        let settings = Hands::default().window_settings(&Style::default());
+        let settings = Hands::default().window_settings(&Style::default(), "");
         let text = with_keys(&settings, "    <keybind key=\"W-q\"/>\n");
         assert!(text.contains("<keybind key=\"W-q\"/>\n  </keyboard>\n"));
         assert_eq!(with_keys(&settings, ""), settings);

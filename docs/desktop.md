@@ -20,14 +20,15 @@ The programs that belong to the system, such as backups and trying a program out
 - It holds the start menu, the overview, the programs that are kept there and the open ones with their names.
 - Rest the pointer on a program to see its windows as they look now. Press the wheel on it for another window, and
   right-click it to keep it on the bar, open one more window or close it.
-- Drag a program along the bar to another place, or move it there with its menu. Those that are kept there stay in that
-  order, the others until you log out. Escape, or letting go beside the bar, puts it back.
+- Drag a program along the bar to another place, or move it with its menu or, after Super+B, with Ctrl+arrow keys. Those
+  that are kept there stay in that order, the others until you log out. Escape, or letting go beside the bar, puts it back.
 - On the right are the network (how strong it is, a cable, a VPN, or that there is no internet), the volume, the battery
   of a laptop and the time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
 - Beside them are the signs of programs that run in the background, such as a chat. A click opens the program, a
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
-  are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
+  are behind the small arrow; one that calls for attention comes out. Super+Shift+B lists all of them for the keyboard.
   Old programs for X11 that only know the way before this one have no sign.
+- An orange sign appears while a program uses the microphone or the camera. The panel says which one.
 - Right-click a free place of the bar and choose "Arrange the bar" to put it at another edge, also at the left or the
   right, to make it smaller or larger, and to move, add or remove its parts. "As on the first day" brings the usual one
   back, and so does `plumora usual`, together with the rest of the look.
@@ -65,17 +66,29 @@ it in a terminal. A folder, a file or an address opens. No shell reads the line,
 
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
-the computer, and the way to screenshots, screen recording and copying text.
+the computer, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
+five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
+While something prints, the panel also lists the jobs with what the printer needs, and a button that cancels each of them.
 
 **Messages** of programs come in a corner, with their pictures, all their buttons and a line for an answer. They stay
 while the pointer is on them, and never take the keyboard by themselves. Super+N goes to them, and without one to the
 list in the panel: there they stand together for each program until you remove them or log out, but never on the disk.
 The number on the icon of a program says how many are new; programs can also show there how far something is.
 
+**Appointments** are the points below the days of the calendar. A click on a day lists them and adds your own. They come from
+files that end in `.ics` in `~/.local/share/calendars`, and from addresses that you add under "Appointments" in the settings.
+Only addresses with HTTPS are read, once an hour, but not while saving energy or on a metered network. A message reminds
+you some minutes before, and of what takes a whole day in the morning.
+
 **Networks** open with a click on the network in the panel, and stand on the page Connections of the settings too. Choose
 one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
 a hotspot. If a network wants a login on a web page, a button opens that page. Networks of a company or a school, and all
 other details, are set up in `nm-connection-editor`. This needs NetworkManager.
+
+**Before the session ends** there are ten seconds to think again; "Power" in the settings changes that, and 0 ends it at
+once. Then the programs are asked to close. One that still has something to save, and one that must not be interrupted,
+is named: stay, or end anyway. The same question offers to restart into the firmware or another system, and to let
+somebody else log in beside you, where the computer can do that. Right-click the button to be asked without a countdown.
 
 **The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
 your nests, which are sets of programs that open together.
@@ -86,6 +99,15 @@ Ctrl+C, Ctrl+X and Ctrl+V share them with the file manager, and Ctrl+Z takes bac
 programs and from them; Ctrl copies, Shift moves, and Escape leaves everything as it was. The clock has letters and an edge that fit what
 is behind them, dark on a bright picture and white on a dark one. It goes when a window covers it, and comes back when the
 place is free.
+
+**Things on the desktop** are more clocks for other towns, a photo or a whole folder of them, notes, programs, the
+month, what plays, and how busy the computer is. Add them on the page "Things on the desktop" of the settings. Drag them to
+their place, and right-click them for their size, to lock them and to remove them. The icons make room for them. Notes
+are plain text files in `~/.local/share/plumora/notes`.
+
+**Extensions** add more to the bar, the panel, the search, the menu of files and the desktop. They are programs of
+others that run in a closed room, with only what you allowed. The weather, breaks and the time elsewhere come with
+Plumora and are off at first. [How to write one](extensions.md)
 
 ## Windows and workspaces
 
@@ -158,12 +180,37 @@ all of them: what you press acts on the screen with the pointer, and the others 
   resolution. What you choose under "Scale" stays.
 - For the same workspace on all screens, turn off "Each screen has its own workspaces".
 
+## With a screen reader
+
+**Orca reads the desktop aloud**: the bar, the menus, the settings, questions, messages and the login. Super+Alt+R starts
+and ends it, also at the login, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
+session. Plumora recommends the package `orca`; without it, the switch offers to install it.
+
+- **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
+  part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.
+- **Only Orca hears what you type** into other programs, and only while the switch is on: no program that merely asks, none
+  in a closed room, and nobody while the screen is locked.
+
 ## Without a keyboard
 
 **The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
 Shift counts for one letter, and after a second tap until the third. The windows make room for it. It opens with
 Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. The
-login has it too, with a button for more contrast beside it. The lock screen has not.
+login has it too, with a button for more contrast beside it, and the lock screen at the end of the field for the password.
+
+## The lock screen
+
+Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login:
+the clock, your picture, the field for the password, the layout of the keys, the battery, what plays, and which programs have
+sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume, brightness and the keys for music work; no other shortcut does.
+
+- **A note for others**, such as "Back at three", and what else is shown, are on the page "Lock screen" of the settings.
+- **A clock or pictures of a folder** can come first when nobody uses the computer. For the first seconds, five unless you
+  choose others, any key brings the desktop back; after that it asks for the password. `Super+L` asks at once.
+- A finger or a card works where PAM is set up for it, and the password always works beside it.
+- `plumora setting old-lock yes` brings back gtklock, the lock from before. It also comes by itself if ours cannot start.
+  Any program of the same person can end gtklock, and then the screen is open. Ours stays locked when that happens.
+- What it protects against, and how, is in [its design](superpowers/specs/2026-12-28-lock-screen-design.md).
 
 ## Help with keys, pointer and sounds
 
@@ -190,6 +237,8 @@ All of this is under "Accessibility" in the settings, off at first, and works in
   messages and make it ring. Off at first, because it waits for connections from your network. Using the phone as a mouse
   is not expected to work here.
 - **Printers and scanners** in the same network are found by themselves.
+- **Two graphics cards:** right-click a program on the bar to start it with the fast one, or use `plumora fast <program>`.
+- A page for a touchpad, a pen or Thunderbolt, and everything else about a device, is only there where the device is.
 
 ## Memory, processor and battery
 
@@ -211,38 +260,46 @@ All of this is under "Accessibility" in the settings, off at first, and works in
 
 Super+I opens them, and the field at the top searches in all pages. Each page begins with what most people come for;
 "More options" at its end shows the rest, and a search shows everything at once. Shortcuts are reached from
-"Keyboard", phones from "Connections", and resources from "Storage", so that the list at the side stays short.
+"Keyboard", phones from "Connections", resources from "Storage", things from "Desktop", and the lock screen from
+"Privacy", so that the list at the side stays short.
 
 | Page | What it changes |
 |---|---|
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons, their size, their order, their screen and which places they show, or those of Xfce instead; the clock and its outline |
+| Things on the desktop | What stands on the desktop, its size, its screen and whether it is locked |
 | Bar | A picture of the desktop with its bars as they are now. Their edge, their size and their parts, bars at other edges and on other screens, the apps at the start or in the middle, hidden while it is not used or below a window, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, the battery in percent, and only the windows of this workspace. The signs of programs in the background, and which of them stand on the bar or behind the arrow. The size of the start menu, its icons and its parts |
 | Multitasking | How windows arrange themselves, faster pictures in games, the gap, where a new window opens, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, whether a program can come to the front by itself, and what Alt+Tab shows: pictures, icons or a list, of which workspaces and screens, and after what time |
 | Title bars | The buttons, their order and side, what the clicks and the wheel do, the key for moving a window that is taken anywhere, and how wide the edge for changing its size is |
 | Workspaces | How many and their names, whether the first one comes after the last, windows of this workspace only on the bar, dragging a window to the next one, and whether each screen has its own |
 | Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
 | Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
-| Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
+| Accessibility | The screen reader, the size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
-| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
-| Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
-| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
+| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
+| Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
+| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
+| Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
+| Pen | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | Every key of the desktop, with a search: press another one, add a second one, take one away, or set them back. Your own open a program, run a command or show a page. A key that is taken says by what, and can be taken over |
 | Connections | Network, Bluetooth, printers |
+| Thunderbolt | The devices, and which of them may come in once or always |
 | Phones and devices | Connect my devices |
-| Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do |
+| Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do, and the time to think before the session ends |
 | Apps | The programs for the web, mail, files, the terminal and sums. "Files open with" has those for texts, documents, pictures, music, films and code |
 | Open at login | What starts by itself, also what other programs have put there: turn it off, let it wait some seconds, start it now, add a program or a command |
+| Extensions | What each one shows, what it may do, its settings, and what it costs; install one from a file or a folder, and remove it |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
-| Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
+| Appointments | Reminders, calendars from the web, the folder with calendars |
+| Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
+| Lock screen | The clock, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
-| About | The version, the hardware, the name of the computer and the author |
+| About | The version, the hardware, which graphics card draws the desktop, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
 
 `plumora theme <archive>` adds icons, pointers or looks for programs from a tar or zip file, for you alone, in
 `~/.local/share`. `plumora look save <file>` keeps the look with its pictures in one file, and `plumora look take <file>`
@@ -273,7 +330,8 @@ Super is the key with the Windows logo on most keyboards.
 | Super+E | Files |
 | Ctrl+Alt+T | Terminal |
 | Super+L | Lock the screen |
-| Super+B | Programs in the background |
+| Super+B | To the bar and back |
+| Super+Shift+B | Programs in the background |
 | Super+V | Clipboard history |
 | Super+. | Emoji: the arrow keys and Enter type one into the window below |
 | Ctrl+Super+O | Keyboard on the screen |
@@ -297,8 +355,10 @@ Super is the key with the Windows logo on most keyboards.
 | Super+\`, Super+O, Super+Shift+O | Next screen, send the window there, swap two screens |
 | Super+P, Super+Shift+P | Stage, hold its picture |
 | Super+Plus, Super+Minus | Magnifier |
+| Super+Alt+R | Screen reader |
 | Super+F1 to F6 | The programs that you chose under "Shortcuts" |
 | Keys for sound and brightness | Change them, and show how far |
+| Keys for the touchpad and for turning the screen | Turn them off and on, and show which |
 | Keys for music | Pause and go on, the next one, the one before |
 
 "Shortcuts" in the settings changes them. What you choose there is kept in `~/.config/plumora/shortcuts`, and the desktop

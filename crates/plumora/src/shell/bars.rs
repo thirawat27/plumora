@@ -164,7 +164,7 @@ impl Shell {
         taken
     }
 
-    /// What the icons and the large clock leave free beside that: the place of the bars that only go away while
+    /// What the icons and the things leave free beside that: the place of the bars that only go away while
     /// a window covers them.
     pub fn away_on_desk(&self, screen: u32) -> Sides {
         let mut away = Sides::default();
@@ -253,17 +253,27 @@ impl Shell {
         }
     }
 
-    /// Where the view of the large clock is, which is so large.
-    pub(super) fn place_of_clock(&self, screen: u32, size: Vec2) -> Rect {
-        const AWAY: f32 = 12.0;
-        let (all, taken, away) = (self.size_of(screen), self.taken(screen), self.away_on_desk(screen));
-        let left = if self.language.starts_right() {
-            taken.left + away.left + AWAY
-        } else {
-            all.x - taken.right - away.right - AWAY - size.x
-        };
-        let top = all.y - taken.bottom - away.bottom - AWAY - size.y;
-        rect(left, top, size.x, size.y)
+    /// The room for what stands on the desktop, on a screen of this size: what all bars leave that do not go away
+    /// from there.
+    pub fn room_on_desk(&self, screen: u32, size: Vec2) -> Vec2 {
+        let (taken, away) = (self.taken(screen), self.away_on_desk(screen));
+        vec2(
+            (size.x - taken.left - taken.right - away.left - away.right).max(0.0),
+            (size.y - taken.top - taken.bottom - away.top - away.bottom).max(0.0),
+        )
+    }
+
+    /// Where that room begins.
+    pub fn corner_of_desk(&self, screen: u32) -> Vec2 {
+        let (taken, away) = (self.taken(screen), self.away_on_desk(screen));
+        vec2(taken.left + away.left, taken.top + away.top)
+    }
+
+    /// Something that stands so far from the corner of that room.
+    fn on_desk(&self, screen: u32, (left, top): (f32, f32)) -> Stand {
+        let away = self.away_on_desk(screen);
+        let away = Sides { left: left + away.left, top: top + away.top, ..Sides::default() };
+        Stand { edges: vec![Edge::Top, Edge::Left], away }
     }
 
     /// The place of a part that is so far from the start of the bar, and so long. It is mirrored for languages
@@ -320,12 +330,18 @@ impl Shell {
         match view {
             View::Choices => match self.choices_at() {
                 // What the desktop offers stands where the pointer is.
-                Some((left, top)) => Stand {
-                    edges: vec![Edge::Top, Edge::Left],
-                    away: Sides { left, top, ..Sides::default() },
-                },
+                Some(at) => self.on_desk(screen, at),
                 None => self.beside(screen, edge, self.middle_of_choices(), size),
             },
+            View::Extra => match self.popup_at() {
+                Some(at) => self.on_desk(screen, at),
+                None => self.beside(screen, edge, self.extras.at.x, size),
+            },
+            View::Clock | View::Thing(_) => {
+                let id = if let View::Thing(id) = view { id } else { crate::things::CLOCK };
+                let corner = self.thing_corner(id, screen);
+                self.on_desk(screen, (corner.x, corner.y))
+            }
             View::Tray => self.beside(screen, edge, self.middle_of_tray(), size),
             View::Peek | View::Tip => {
                 let known = if view == View::Peek { self.peek_at() } else { self.tip_at() };

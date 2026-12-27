@@ -218,14 +218,18 @@ fn read_terminals(text: &str) -> Vec<String> {
 
 fn keep_terminal(id: &str) {
     let file = super::config().join(TERMINALS);
-    // What else is in it stays, after the new one.
-    let before = std::fs::read_to_string(&file).unwrap_or_default();
+    if let Err(error) = std::fs::create_dir_all(super::config()).and_then(|()| put_first(&file, id)) {
+        eprintln!("{}: {error}", file.display());
+    }
+}
+
+/// What else is in the list stays, after the new one.
+fn put_first(file: &Path, id: &str) -> std::io::Result<()> {
+    let before = undora_shared::files::text_of(file)?;
     let name = format!("{id}.desktop");
     let others = before.lines().filter(|line| line.trim() != name);
     let text: String = std::iter::once(name.as_str()).chain(others).map(|line| format!("{line}\n")).collect();
-    if let Err(error) = std::fs::create_dir_all(super::config()).and_then(|()| std::fs::write(&file, text)) {
-        eprintln!("{}: {error}", file.display());
-    }
+    undora_shared::files::write_whole(file, text.as_bytes())
 }
 
 /// A program that needs a terminal, with the words that open one before its own. Reads only files.
@@ -315,6 +319,18 @@ mod tests {
     fn a_list_of_terminals_is_read() {
         let text = "# mine\n/execarg_default:a.desktop:-e\n-no.desktop\norg.kde.konsole.desktop:new\nfoot.desktop\nnonsense\n\n";
         assert_eq!(read_terminals(text), ["org.kde.konsole", "foot"]);
+    }
+
+    #[test]
+    fn a_list_that_cannot_be_read_stays() {
+        let file = std::env::temp_dir().join(format!("undora-terminals-{}", std::process::id()));
+        std::fs::write(&file, "# mine\na.desktop\nfoot.desktop\n").unwrap();
+        put_first(&file, "foot").unwrap();
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), "foot.desktop\n# mine\na.desktop\n");
+        std::fs::write(&file, b"# caf\xe9\na.desktop\n").unwrap();
+        assert!(put_first(&file, "foot").is_err());
+        assert_eq!(std::fs::read(&file).unwrap(), b"# caf\xe9\na.desktop\n");
+        std::fs::remove_file(&file).unwrap();
     }
 
     #[test]

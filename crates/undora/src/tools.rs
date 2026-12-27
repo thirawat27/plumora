@@ -3,7 +3,7 @@
 use crate::distro::{self, Family};
 use crate::run::{self, copy, filter, home, output, start, start_alone, with_rights};
 use crate::words::Word;
-use crate::{dialog, layout, reader};
+use crate::{dialog, events, layout, reader};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -148,6 +148,7 @@ pub fn picture(everything: bool) -> Result<String, String> {
     let file = new_file("PICTURES", "png")?;
     std::fs::write(&file, &contents).map_err(|error| format!("{}: {error}", file.display()))?;
     copy("image/png", &contents)?;
+    std::thread::spawn(|| sound("screen-capture"));
     dialog::notify_of_file(Word::PictureSaved.say(), &file.to_string_lossy());
     Ok(String::new())
 }
@@ -273,8 +274,14 @@ pub fn clipboard() -> Result<String, String> {
 }
 
 /// Sets of packages that a person can add with one click. Only these: root installs them.
-const EXTRAS: [(&str, &str); 5] =
-    [("wine", "Wine"), ("wine32", "Wine"), ("ja", "Mozc"), ("ko", "Hangul"), ("zh", "Pinyin")];
+const EXTRAS: [(&str, &str); 6] = [
+    ("wine", "Wine"),
+    ("wine32", "Wine"),
+    ("ja", "Mozc"),
+    ("ko", "Hangul"),
+    ("zh", "Pinyin"),
+    ("orca", "Orca"),
+];
 
 /// The packages of a set. Each family has names of its own for some of them.
 fn packages(name: &str, family: Family) -> Vec<&'static str> {
@@ -284,6 +291,9 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         ("wine32", Family::Debian) => return vec!["wine", "wine64", "wine32:i386"],
         ("wine32", Family::Suse) => return vec!["wine", "wine-32bit"],
         ("wine" | "wine32", _) => return vec!["wine"],
+        // Orca alone has no voice: that is only recommended, and those are not installed here.
+        ("orca", Family::Debian) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", _) => return vec!["orca", "espeak-ng"],
         _ => {}
     }
     let typing = match name {
@@ -417,6 +427,18 @@ pub fn input(language: &str) -> Result<String, String> {
     Ok(String::new())
 }
 
+/// Offers the screen reader where there is none, and turns it on as soon as it is there.
+pub fn screen_reader() -> Result<String, String> {
+    if !Path::new("/usr/bin/orca").exists() {
+        let is_wanted = dialog::ask("Orca", Word::NeedReader.say(), Word::Install.say(), Word::NotNow.say());
+        if !is_wanted || !add_with_window("orca")? {
+            return Ok(String::new());
+        }
+    }
+    start("plumora", &["setting", "screen-reader", "yes"])?;
+    Ok(String::new())
+}
+
 /// Changes the password of the person. The system itself asks whether they may do that.
 pub fn change_password() -> Result<String, String> {
     let title = Word::ChangePassword.say();
@@ -434,7 +456,13 @@ pub fn change_password() -> Result<String, String> {
 pub fn sound(name: &str) {
     let on = output("gsettings", &["get", "org.gnome.desktop.sound", "event-sounds"]);
     if on.is_ok_and(|on| on == "true") && name.bytes().all(|c| c.is_ascii_lowercase() || c == b'-') {
-        let _ = output("pw-play", &[&format!("/usr/share/sounds/plumora/stereo/{name}.wav")]);
+        let kept = home().map(|home| home.join(".config/plumora").join(events::FILE)).unwrap_or_default();
+        let Some(file) = events::file(name, &std::fs::read_to_string(kept).unwrap_or_default()) else {
+            return;
+        };
+        // A whole song is no sound for a message. What only tells something is not listed as a program.
+        let play = ["10", "pw-play", "--media-role", "Notification", &file.to_string_lossy()];
+        let _ = output("timeout", &play);
     }
 }
 

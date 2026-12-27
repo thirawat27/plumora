@@ -319,6 +319,21 @@ pub fn ways() -> Ways {
     Ways { hibernate: can("CanHibernate"), later: can("CanSuspendThenHibernate") }
 }
 
+/// Whether something may be different after this signal. Another one is no reason to ask for everything.
+fn says_something(signal: &Message) -> bool {
+    signal.header().member().is_some_and(|name| {
+        matches!(
+            name.as_str(),
+            "NameOwnerChanged"
+                | "PropertiesChanged"
+                | "DeviceAdded"
+                | "DeviceRemoved"
+                | "BrightnessChanged"
+                | "BrightnessChangedWithSource"
+        )
+    })
+}
+
 /// Tells the shell what UPower says, now and after every change, for as long as the desktop runs. Without
 /// UPower it tells nothing, and waits until there is one.
 pub fn watch(teller: Teller) {
@@ -337,6 +352,9 @@ pub fn watch(teller: Teller) {
         for signal in signals {
             let signal = signal?;
             if signal.message_type() != Type::Signal {
+                continue;
+            }
+            if !says_something(&signal) {
                 continue;
             }
             let names = signal.body();
@@ -403,6 +421,16 @@ mod tests {
             ("EnergyFull", Value::F64(full)),
         ];
         read("/a", &facts(&all)).unwrap()
+    }
+
+    #[test]
+    fn only_a_change_is_a_reason_to_ask() {
+        let is_one = |interface: &str, member: &str| {
+            says_something(&Message::signal("/a", interface, member).unwrap().build(&()).unwrap())
+        };
+        assert!(is_one("org.freedesktop.DBus.Properties", "PropertiesChanged"));
+        assert!(is_one(UPOWER, "DeviceAdded") && is_one(LIGHT, "BrightnessChanged"));
+        assert!(!is_one("org.freedesktop.DBus.Mock", "MethodCalled"));
     }
 
     #[test]

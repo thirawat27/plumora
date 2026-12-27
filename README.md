@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/plumora.svg" width="128" alt="The logo of Plumora"></p>
 <h1 align="center">Plumora</h1>
-<p align="center">A calm desktop for Linux: a floating bar, a start menu that also finds files and does sums, windows that arrange themselves, separate workspaces on every screen, and settings in one place.</p>
+<p align="center">A calm desktop for Linux: a bar wherever you want it, a start menu that also finds files and does sums, windows that arrange themselves, separate workspaces on every screen, and settings in one place.</p>
 <p align="center"><b><a href="https://thirawat27.github.io/plumora/">Try it in the browser</a></b></p>
 <p align="center">Made by <a href="https://github.com/thirawat27">Thirawat27</a> · The desktop of <a href="https://github.com/thirawat27/undora-os">Undora OS</a></p>
 
@@ -35,7 +35,7 @@ All pictures are of the running desktop, in English unless they say something el
 <td width="50%"><img src="docs/screenshots/settings-dark.png" alt="The settings in dark mode with a teal accent"><br>Any color for the accent, here in dark mode</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/settings-bar.png" alt="The settings of the bar"><br>The bar above or below, at the start or in the middle</td>
+<td width="50%"><img src="docs/screenshots/settings-bar.png" alt="The settings of the bar"><br>The settings of the bar</td>
 <td width="50%"><img src="docs/screenshots/languages.png" alt="The list of languages"><br>The languages, with a search</td>
 </tr>
 <tr>
@@ -48,16 +48,38 @@ All pictures are of the running desktop, in English unless they say something el
 </tr>
 </table>
 
-## What sets it apart
+## What you can do with it
 
-- The bar, the menu, the panel, the overview and the settings are one program in Rust, so they look and behave alike.
-- Every screen is a desktop of its own, with its own workspaces, bar and overview.
-- Windows stay where you put them, or arrange themselves in halves, in a row or one at a time.
-- Text typed in the wrong keyboard layout is repaired with one shortcut.
-- It speaks 62 languages. 48 of them were translated by a machine and wait for native speakers.
-- It stands beside the desktops that are there already, and changes nothing for them.
+- **Arrange everything.** The bar stands at any edge of the screen, as large as you like, and there can be several, or other
+  ones on each screen. You choose what stands on it, and where. Clocks, photos, notes and what plays have a place on the
+  desktop.
+- **Let the windows make room for each other**, in halves, in a row or one at a time, or put them where you want them. Super+T
+  changes between these.
+- **Type to find.** Press Super and type for a program, a file, an open window or a setting, for a sum or for a timer.
+- **Answer messages** where they appear. Each program has its own rules, and "Do not disturb" can begin and end by itself.
+- **See your appointments** in the calendar, your own and those from the web, with a reminder before they begin.
+- **Take back what you did to the files on the desktop**, step by step with Ctrl+Z.
+- **Leave the computer with a note**, such as "Back at three". The lock screen is Plumora's own. It shows what plays and how
+  many messages have come, but not what is in them, and it stays shut when a part of it crashes.
+- **Use it without seeing, or with one hand.** The screen reader Orca reads the desktop aloud, and everything is reached with
+  the keyboard. There are sticky keys, a pointer that clicks when it rests, a flash in place of sounds, a magnifier and a
+  keyboard on the screen.
+- **Add more with extensions.** Each one runs in a closed room, and gets only what you allowed. The weather, breaks and the time
+  elsewhere come with Plumora.
 
 [The desktop](docs/desktop.md) has every page of the settings and all keys.
+
+## What is different here
+
+- Every screen is a desktop of its own, with its own workspaces, bar and overview.
+- A screen that others look at, such as a projector, can be a stage: the bar and the messages leave it, and its picture can be
+  held while you prepare the next window.
+- Text typed in the wrong keyboard layout is repaired with one shortcut.
+- The bar, the menu, the panel, the lock and the settings are one program, written in Rust, so they look and behave alike.
+- It speaks 62 languages. 48 of them were translated by a machine, and [every correction is welcome](docs/desktop.md#languages).
+- It stands beside the desktops that are there already, and changes nothing for them.
+
+What it does not have yet, and what is left out on purpose, is in [the plan](docs/ROADMAP.md).
 
 ## Try it with Docker
 
@@ -70,53 +92,21 @@ you stop it. [More about the container](docs/installing.md#try-it-in-a-container
 
 ## Install it
 
-A container cannot be the desktop of a computer, so to use Plumora every day you install its package, `plumora`, for
-Debian 13, Ubuntu 26.04, Arch, Fedora 44 or openSUSE Tumbleweed. Until version 0.2 is released, you can [take them out of the container](docs/installing.md#packages-out-of-the-container) or build them. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
+To use Plumora every day, install its package, `plumora`, on Debian, Ubuntu, Arch, Fedora or openSUSE Tumbleweed, and choose
+"Plumora" at the login. Until version 0.2 is released, you can
+[take the packages out of the container](docs/installing.md#packages-out-of-the-container).
 
-## Build it
+[Installing Plumora](docs/installing.md) says which versions these are for, has the steps for each one, and tells how to
+remove it again.
 
-On Debian 13, or on Windows through WSL2 with Debian. It needs:
+## Take part
 
-- [Rust](https://rustup.rs/) 1.92 or newer, and [Zig](https://ziglang.org/download/) (0.17.1 is used here), which only links the desktop
-  for Linux
-- In Debian:
-
-```sh
-sudo apt install --no-install-recommends ca-certificates curl gcc libc6-dev librsvg2-bin mkosi
-rustup target add x86_64-unknown-linux-musl x86_64-unknown-linux-gnu
-```
-
-| Command | What it does |
-|---|---|
-| `cargo plumora package` | Builds the package in `~/.cache/plumora`. The first time it also builds labwc, which takes some minutes and has to run as root |
-| `cargo plumora unit` | Runs the tests of the command `undora` |
-| `cargo plumora parts <new folder>` | Builds what is the same on all distributions, for [the package of another one](docs/installing.md#build-the-package-yourself) |
-| `cargo plumora words` | Brings the files with translations up to date with the texts in the code |
-| `sudo sh tools/check-desktop-package.sh <plumora.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
-| `tools/check-package.sh`, `tools/machine/start` | The same in a container of another distribution, and its use in a virtual machine. Their first lines say how |
-| `sh tools/make-site.sh <new folder>` | Puts the web page together |
-
-The last word can be the architecture, `amd64` or `arm64`. If WSL has more than one system, set `UNDORA_WSL_DISTRO` to the
-one to use.
-
-## What is where
-
-| Folder | What it holds |
-|---|---|
-| `crates/plumora` | The bar, the menu, the panel, the settings, the icons on the desktop and the login screen |
-| `crates/undora` | The command `undora` with the tools: pictures, recording, text out of pictures, typing |
-| `crates/undora-shared` | Windows and what else the tools share with the rest of Undora OS |
-| `crates/undora-words` | Reads the translations that are files, one for each language |
-| `crates/undora-cursors`, `undora-sounds`, `undora-wallpapers` | Make the pointers, the sounds and the wallpapers from code |
-| `crates/undora-icons-screen` | Lets the desktop icons of Xfce work with labwc, for those who want them back |
-| `labwc` | The sources of labwc and wlroots, with our patches |
-| `files` | Settings and scripts, as they lie on the computer |
-| `package` | `collect` puts all files together, `make` builds the package of the distribution on which it runs, and each family has a folder |
-| `web` | [The web page](https://thirawat27.github.io/plumora/) |
-| `experiments` | A compositor of our own, which is not a part of Plumora yet |
-
-[What Plumora asks of the system](docs/plumora.md) is the contract with the rest of Undora OS, and [the plan](docs/ROADMAP.md) says
-what comes next.
+- **Tell what is wrong** in [an issue](https://github.com/thirawat27/plumora/issues). "About" in the settings has a report
+  about your computer to copy, without names, addresses and serial numbers.
+- **Better a word** in your language: [how that works](docs/desktop.md#languages).
+- **Write an extension**, in any language: [a first one](docs/extensions.md) has two short files.
+- **Build it:** [what it needs, and the commands](docs/installing.md#build-it). [What Plumora asks of the
+  system](docs/plumora.md) has the folders of the source, and the contract with the rest of Undora OS.
 
 ## License
 

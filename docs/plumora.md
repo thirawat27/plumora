@@ -1,9 +1,9 @@
 # What Plumora asks of the system
 
-Last updated: 2026-12-27. Plumora is the desktop, the package and the program `plumora`. It also works without the rest of Undora OS, and [on other
-distributions](installing.md). The
-rest of Undora OS is the package `undora`. This page is the contract between the two: what the desktop calls, what it
-gets, and what it does without it. Whoever changes one side looks here first.
+Last updated: 2026-12-28. Plumora is the desktop, the package and the program `plumora`. It also works without the rest of
+Undora OS, and [on other distributions](installing.md). The rest of Undora OS is the package `undora`.
+This page is the contract between the two: what the desktop calls, what it gets, and what it does without it. Whoever changes
+one side looks here first.
 
 ## One command, two programs
 
@@ -87,8 +87,8 @@ if they are there. The last one shows the icons of Xfce for those who want them 
 
 The package `undora` depends on `plumora`, so these are always there.
 
-- The tools `undora picture all`, `color`, `draw`, `input <language>`, `sound <name>`, `windows-program <file>` and
-  `prompt …`, and `plumora-lock`.
+- The tools `undora picture all`, `color`, `draw`, `input <language>`, `screen-reader`, `sound <name>`,
+  `windows-program <file>` and `prompt …`, and `plumora-lock`.
 - `plumora-session login` and `plumora login` for the login screen.
 - `plumora` with `ai changed`, `apps`, `actions`, `start`, `open`, `find`, `windows`, `window`, `arrange`,
   `workspace`, `volume`, `brightness`, `dark`, `wallpaper`, `setting` and `timer`, for [the tools of an AI](https://github.com/thirawat27/undora-os/blob/main/docs/ai.md).
@@ -103,3 +103,19 @@ The package `undora` depends on `plumora`, so these are always there.
 - If a part is missing all the same, the tools work, and the commands of the system say how to repair the packages.
 - `tools/check-desktop-package.sh` installs the desktop without the system, calls commands of both kinds, and compares
   what they say.
+
+## What is where
+
+| Folder of the source | What it holds |
+|---|---|
+| `crates/plumora` | The bar, the menu, the panel, the settings, the icons and things on the desktop, the lock and the login screen |
+| `crates/undora` | The command `undora` with the tools: pictures, recording, text out of pictures, typing, the closed room |
+| `crates/undora-shared` | Windows and what else the tools share with the rest of Undora OS |
+| `crates/undora-words` | Reads the translations that are files, one for each language |
+| `crates/undora-cursors`, `undora-sounds`, `undora-wallpapers` | Make the pointers, the sounds and the wallpapers from code |
+| `crates/undora-icons-screen` | Lets the desktop icons of Xfce work with labwc, for those who want them back |
+| `labwc` | The sources of labwc and wlroots, with our patches |
+| `files` | Settings and scripts, as they lie on the computer |
+| `package` | `collect` puts all files together, `make` builds the package of the distribution on which it runs, and each family has a folder |
+| `web` | [The web page](https://thirawat27.github.io/plumora/) |
+| `experiments` | A compositor of our own, which is not a part of Plumora yet |

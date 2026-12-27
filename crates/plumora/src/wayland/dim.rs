@@ -1,12 +1,19 @@
 //! Makes all screens darker before they go dark or lock, so that whoever is still there can move the pointer.
 
 use super::*;
+use wayland_protocols::ext::idle_notify::v1::client::ext_idle_notification_v1::{
+    Event as Idle, ExtIdleNotificationV1,
+};
+use wayland_protocols::ext::idle_notify::v1::client::ext_idle_notifier_v1::ExtIdleNotifierV1;
 use wayland_protocols::wp::viewporter::client::{wp_viewport::WpViewport, wp_viewporter::WpViewporter};
 
 /// How much of the light goes, how long that takes, and the time between two steps of it.
 const DARKNESS: f32 = 0.65;
 const TIME: Duration = Duration::from_millis(600);
 const STEP: Duration = Duration::from_millis(40);
+
+/// So long nobody has done anything when it is asked who comes back, in thousandths of a second.
+const REST: u32 = 100;
 
 /// The number of the screen that it covers.
 #[derive(Clone, Copy)]
@@ -25,6 +32,9 @@ pub(super) struct Dim {
     /// Makes one point as large as a screen.
     viewports: Option<WpViewporter>,
     covers: Vec<Cover>,
+    /// Tells that somebody is back, also if the program is gone that has said that nobody is there.
+    idle: Option<ExtIdleNotifierV1>,
+    back: Option<ExtIdleNotificationV1>,
     /// Since when, and when the next step is due.
     since: Option<Instant>,
     pub(super) due: Option<Instant>,
@@ -32,7 +42,8 @@ pub(super) struct Dim {
 
 impl Dim {
     pub(super) fn new(globals: &GlobalList, handle: &QueueHandle<Desktop>) -> Self {
-        Self { viewports: globals.bind(handle, 1..=1, ()).ok(), ..Default::default() }
+        let (viewports, idle) = (globals.bind(handle, 1..=1, ()).ok(), globals.bind(handle, 1..=1, ()).ok());
+        Self { viewports, idle, ..Default::default() }
     }
 }
 
@@ -47,12 +58,15 @@ impl Desktop {
         if !self.shell.dimmed {
             self.dim.covers.drain(..).for_each(Cover::end);
             (self.dim.since, self.dim.due) = (None, None);
+            _ = self.dim.back.take().map(|back| back.destroy());
             return Ok(());
         }
         let now = Instant::now();
         if self.dim.since.is_none() {
             (self.dim.since, self.dim.due) = (Some(now), Some(now));
             self.cover(handle);
+            let idle = self.dim.idle.as_ref().zip(self.seat.as_ref());
+            self.dim.back = idle.map(|(idle, seat)| idle.get_idle_notification(REST, seat, handle, ()));
         }
         if self.dim.due.is_some_and(|due| due <= now) {
             let since = now - self.dim.since.unwrap_or(now);
@@ -159,6 +173,23 @@ impl Dispatch<layer_surface::ZwlrLayerSurfaceV1, Shade> for Desktop {
     }
 }
 
+impl Dispatch<ExtIdleNotificationV1, ()> for Desktop {
+    fn event(
+        desktop: &mut Self,
+        _: &ExtIdleNotificationV1,
+        event: Idle,
+        _: &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let Idle::Resumed = event {
+            desktop.shell.idle("back");
+            desktop.refresh();
+        }
+    }
+}
+
+delegate_noop!(Desktop: ExtIdleNotifierV1);
 delegate_noop!(Desktop: WpViewporter);
 delegate_noop!(Desktop: WpViewport);
 

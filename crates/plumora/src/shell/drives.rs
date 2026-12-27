@@ -96,6 +96,7 @@ impl Shell {
                 button(Button::Settings, Word::Settings),
             ],
             is_bad: false,
+            is_silent: device.sort.is_heard(),
         }
     }
 
@@ -164,6 +165,7 @@ impl Shell {
             device: device.id.clone(),
             buttons: again.map(|(button, word)| (button, self.say(word).to_string())).into_iter().collect(),
             is_bad: result.is_err(),
+            is_silent: false,
         })));
     }
 
@@ -175,6 +177,7 @@ impl Shell {
             return;
         }
         let r = spot(ui, "drives", place, false);
+        named(ui, &r, self.say(Word::PluggedIn));
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 17.0, icons::USB, color);
         if r.clicked {
@@ -193,6 +196,7 @@ impl Shell {
         let color = ui.surface.text();
         let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
         let r = spot(ui, "back", back, false);
+        named(ui, &r, self.say(Word::Back));
         let icon = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
         ui.painter().icon(back.center(), 17.0, icon, color);
         if r.clicked {
@@ -248,6 +252,7 @@ impl Shell {
             return;
         }
         let out = spot(ui, ("eject", &device.id), end, false);
+        named(ui, &out, &format!("{}: {name}", self.say(Word::Eject)));
         ui.painter().icon(end.center(), 18.0, icons::EJECT, color);
         if out.clicked {
             self.eject(device);
@@ -325,5 +330,15 @@ mod tests {
                 frame(&mut shell, &mut ctx, View::Quick, Vec::new());
             }
         }
+    }
+
+    #[test]
+    fn what_is_plugged_in_can_be_heard() {
+        let (mut shell, _orders) = shell();
+        shell.language = Language::new(0);
+        shell.drives.all = vec![device("a", drives::Sort::Stick, None)];
+        told::tests::go_through(&mut shell, View::Quick);
+        shell.drives.is_shown = true;
+        told::tests::go_through(&mut shell, View::Quick);
     }
 }

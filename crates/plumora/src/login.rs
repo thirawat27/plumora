@@ -1,7 +1,8 @@
 //! The login screen: who are you, and the password. greetd asks PAM and starts the session.
 
-use crate::shell::{self, Now, Shell, View};
+use crate::shell::{self, Now, Shell, View, told};
 use crate::words::Word;
+use alovira::access::Role;
 use alovira::icons;
 use alovira::input::Key;
 use alovira::prelude::*;
@@ -51,22 +52,31 @@ const GUEST: &str = "undora-guest";
 
 /// The face stands on the upper edge of the card, half of it outside.
 const FACE: f32 = 46.0;
-const PADDING: f32 = 26.0;
+pub const PADDING: f32 = 26.0;
 /// A row in the list of people, with the gap below it.
 const PERSON: f32 = 50.0;
 
 /// What helps to log in, and how the computer rests. The words of the last ones are for `systemctl`.
 const KEYS: &str = "keyboard";
 const CONTRAST: &str = "contrast";
-const WAYS: [(Icon, Word, &str); 5] = [
+const READER: &str = "screen-reader";
+const WAYS: [(Icon, Word, &str); 6] = [
+    (icons::SPEAKER, Word::ScreenReader, READER),
     (icons::KEYBOARD, Word::Keyboard, KEYS),
     (icons::CONTRAST, Word::Contrast, CONTRAST),
     (icons::MOON, Word::Sleep, "suspend"),
     (icons::REFRESH, Word::Restart, "reboot"),
     (icons::POWER, Word::ShutDown, "poweroff"),
 ];
-const WAY: f32 = 84.0;
-const WAYS_WIDTH: f32 = WAYS.len() as f32 * WAY + 12.0;
+
+/// The name of the first one is longer in most languages.
+fn way_width(way: &str) -> f32 {
+    if way == READER { 132.0 } else { 84.0 }
+}
+
+fn ways_width(ways: &[(Icon, Word, &str)]) -> f32 {
+    ways.iter().map(|(.., way)| way_width(way)).sum::<f32>() + 12.0
+}
 
 impl Login {
     pub fn new() -> Self {
@@ -158,6 +168,11 @@ fn ask(greetd: &mut (impl Read + Write), message: &Value) -> Result<Value, Failu
     }
 }
 
+/// The color of bad news. The usual red is hard to read in small letters on a dark card.
+pub fn alarm(ui: &Ui) -> Color {
+    ui.ctx.theme.danger.lerp(Color::WHITE, 0.4 * ui.surface.darkness)
+}
+
 impl Shell {
     pub fn log_in(&mut self, ui: &mut Ui) {
         let Some(mut login) = self.login.take() else { return };
@@ -188,24 +203,34 @@ impl Shell {
         }
         Panel::new("login", card).corners(26.0).padding(PADDING).show(ui, |ui| self.card_of(&mut login, ui));
 
-        let place = rect(screen.max.x - WAYS_WIDTH - 20.0, screen.max.y - 88.0, WAYS_WIDTH, 68.0);
+        // Orca reads nothing out before somebody has started it here.
+        let ways = self.ways();
+        let wide = ways_width(ways);
+        let place = rect(screen.max.x - wide - 20.0, screen.max.y - 88.0, wide, 68.0);
         let place = self.turn(screen, place);
         Panel::new("ways", place).corners(18.0).padding(6.0).show(ui, |ui| {
             let (area, color) = (ui.area(), ui.surface.text());
-            for (index, (icon, name, way)) in WAYS.into_iter().enumerate() {
-                let button = rect(area.min.x + WAY * index as f32, area.min.y, WAY, 56.0);
+            let mut left = area.min.x;
+            for (index, (icon, name, way)) in ways.iter().copied().enumerate() {
+                let button = rect(left, area.min.y, way_width(way), 56.0);
+                left += button.width();
                 let button = self.turn(area, button);
                 let on = match way {
+                    READER => self.reader.is_on,
                     KEYS => self.board.is_some(),
                     CONTRAST => self.contrast,
                     _ => false,
                 };
                 let r = shell::spot(ui, ("way", index), button, on);
                 ui.painter().icon(button.center() - vec2(0.0, 9.0), 19.0, icon, color);
-                let text = rect(button.min.x + 3.0, button.min.y + 33.0, WAY - 6.0, 18.0);
+                let text = rect(button.min.x + 3.0, button.min.y + 33.0, button.width() - 6.0, 18.0);
                 shell::label(ui, text, self.say(name), TextStyle::new(11.5).max_lines(1), color, 0.5);
+                if matches!(way, READER | KEYS | CONTRAST) {
+                    told::tell(ui, (r.id, r.rect), Role::Switch, "", |node| node.toggled(on));
+                }
                 match way {
                     _ if !r.clicked => {}
+                    READER => self.toggle_reader(),
                     KEYS => self.toggle_board(),
                     // Until somebody has logged in, whose own choice then counts.
                     CONTRAST => self.contrast = !self.contrast,
@@ -217,6 +242,10 @@ impl Shell {
         let wait = if login.answer.is_some() { Duration::from_millis(80) } else { Now::read().rest() };
         ui.ctx.request_repaint_after(wait);
         self.login = Some(login);
+    }
+
+    fn ways(&self) -> &'static [(Icon, Word, &'static str)] {
+        if self.reader.is_offered { &WAYS } else { &WAYS[1..] }
     }
 
     fn card_of(&mut self, login: &mut Login, ui: &mut Ui) {
@@ -235,18 +264,19 @@ impl Shell {
         let guest = login.people.get(login.chosen).is_some_and(|person| person.name == GUEST);
         let entered = self.password_field(login, ui, row(top, 48.0), guest);
         top += 56.0;
-        let clicked = self.enter_button(ui, row(top, 44.0), login.answer.is_some());
+        let clicked = self.enter_button(ui, row(top, 44.0), login.answer.is_some(), Word::LogIn);
         if (entered || clicked) && login.answer.is_none() {
             login.enter();
         }
         top += 54.0;
         let (text, color) = match &login.failure {
-            Some(Failure::Other(error)) => (error.clone(), ui.ctx.theme.danger),
+            Some(Failure::Other(error)) => (error.clone(), alarm(ui)),
             // This is why a password is wrong, if it is.
             _ if login.capitals && !guest => (self.say(Word::CapsLockOn).to_string(), ui.surface.text()),
-            Some(Failure::Wrong) => (self.say(Word::WrongPassword).to_string(), ui.ctx.theme.danger),
+            Some(Failure::Wrong) => (self.say(Word::WrongPassword).to_string(), alarm(ui)),
             None => return,
         };
+        told::announce(ui, &text);
         shell::write(ui, row(top, 36.0), &text, TextStyle::new(13.0).max_lines(2), color, 0.5);
     }
 
@@ -269,6 +299,9 @@ impl Shell {
                     let top = place.min.y + PERSON * index as f32;
                     let row = rect(place.min.x, top, place.width(), PERSON - 4.0);
                     let r = shell::spot(ui, ("person", index), row, false);
+                    told::tell(ui, (r.id, r.rect), Role::Radio, "", |node| {
+                        node.selected(index == login.chosen)
+                    });
                     if index == login.chosen {
                         ui.painter().fill(row, 12.0, self.tint());
                     }
@@ -287,7 +320,7 @@ impl Shell {
     }
 
     /// The only one who may log in, large, with a greeting.
-    fn show_person(&self, person: &Person, ui: &mut Ui, area: Rect) {
+    pub fn show_person(&self, person: &Person, ui: &mut Ui, area: Rect) {
         let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
         // A ring with the colors of the phoenix.
         let center = vec2(area.center().x, area.min.y - PADDING);
@@ -325,6 +358,9 @@ impl Shell {
         if !guest {
             let eye = self.turn(row, rect(row.max.x - 42.0, row.min.y - 2.0, 42.0, 42.0));
             let r = shell::spot(ui, "eye", eye, login.is_shown);
+            told::tell(ui, (r.id, r.rect), Role::Switch, self.say(Word::ShowPassword), |node| {
+                node.toggled(login.is_shown)
+            });
             let icon = if login.is_shown { icons::EYE_OFF } else { icons::EYE };
             let quiet = ui.surface.secondary();
             ui.painter().icon(eye.center(), 19.0, icon, quiet);
@@ -336,7 +372,7 @@ impl Shell {
     }
 
     /// Says whether it was clicked. While a password is checked, it is `busy`.
-    fn enter_button(&self, ui: &mut Ui, place: Rect, busy: bool) -> bool {
+    pub fn enter_button(&self, ui: &mut Ui, place: Rect, busy: bool, word: Word) -> bool {
         let accent = ui.ctx.theme.accent;
         let r = shell::spot(ui, "enter", place, false);
         let strength = if busy { 0.55 } else { 1.0 };
@@ -345,7 +381,7 @@ impl Shell {
         }
         let light = accent.lerp(Color::WHITE, if r.hovered { 0.24 } else { 0.14 });
         ui.painter().fill(place, 14.0, Paint::vertical(light.fade(strength), accent.fade(strength)));
-        let word = self.say(if busy { Word::Checking } else { Word::LogIn });
+        let word = self.say(if busy { Word::Checking } else { word });
         shell::write(ui, place, word, TextStyle::new(14.5).weight(Weight::Bold), Color::WHITE, 0.5);
         if !busy {
             let turned = self.language.starts_right();
@@ -401,7 +437,7 @@ impl Shell {
         let all = widths.iter().map(|width| SIGN + width + GAP).sum::<f32>() - GAP;
         let place = rect(screen.min.x + 20.0, screen.max.y - 64.0, all + 32.0, 44.0);
         // On a narrow screen the buttons at the other side need the room.
-        if place.max.x > screen.max.x - WAYS_WIDTH - 36.0 {
+        if place.max.x > screen.max.x - ways_width(self.ways()) - 36.0 {
             return;
         }
         Panel::new("facts", self.turn(screen, place)).corners(18.0).padding(0.0).show(ui, |ui| {
@@ -452,7 +488,7 @@ pub fn show_face(ui: &mut Ui, place: Rect, [name, full]: [&str; 2], accent: Colo
     ui.painter().fill(place, Corners::Capsule, accent);
     let first: String = full.chars().take(1).flat_map(char::to_uppercase).collect();
     let style = TextStyle::new(place.height() * 0.45).weight(Weight::Bold);
-    shell::write(ui, place, &first, style, Color::WHITE, 0.5);
+    shell::draw_text(ui, place, &first, style, Color::WHITE, 0.5);
 }
 
 /// Shows the login on the whole screen, until the session may start.
@@ -523,5 +559,21 @@ mod tests {
         let (result, asked) = try_with(vec![secret.clone(), secret]);
         assert!(result == Err(Failure::Other("Password:".into())) && !asked.contains("start_session"));
         assert!(try_with(vec![good.clone(), good]).0.is_ok());
+    }
+
+    #[test]
+    fn the_login_can_be_heard() {
+        let person = |name: &str| Person { name: name.into(), full: name.to_uppercase() };
+        for people in [vec![person("a")], vec![person("a"), person("b"), person("c")]] {
+            let count = people.len();
+            let login = Login { people, computer: "undora".to_string(), ..Default::default() };
+            let mut shell = told::tests::desktop();
+            shell.login = Some(login);
+            shell.reader.is_offered = true;
+            let parts = told::tests::go_through(&mut shell, View::Login);
+            assert!(told::tests::has(&parts, Role::Switch, "Screen reader"));
+            let people = parts.iter().filter(|part| part.node.role == Role::Radio).count();
+            assert_eq!(people, if count == 1 { 0 } else { count });
+        }
     }
 }

@@ -11,7 +11,6 @@ mod wire;
 use super::bars::Rail;
 use super::*;
 use crate::bars::Edge;
-use alovira::access::{AccessNode, Role};
 use bus::Service;
 use icon::Image;
 use item::{Place, Sign, Status};
@@ -34,6 +33,8 @@ pub(super) const FOR_PROGRAMS: f32 = 192.0;
 /// How long the pointer rests before a sign says what it is.
 const REST: Duration = Duration::from_millis(500);
 const TIP: f32 = 320.0;
+/// So long the compositor may need for the word for a program, before another click asks again.
+const PATIENCE: Duration = Duration::from_secs(1);
 
 /// Gets what brings the word to the program, which it has to hear first.
 type Call = Box<dyn FnOnce(&mut Shell, Option<Message>)>;
@@ -55,7 +56,8 @@ pub struct Tray {
     pub(super) tip: Option<Tip>,
     /// What waits for the word with which a program can take the front, and for whom it is.
     calls: Vec<(Place, Arc<Sign>, Call)>,
-    has_asked: bool,
+    /// Since when the compositor is asked for that word.
+    asked: Option<Instant>,
     /// Whether what is open has another size or place now.
     pub moved: bool,
     /// Whether that was open already, perhaps on another screen.
@@ -194,6 +196,11 @@ impl Shell {
         }
     }
 
+    /// The bus of the session has ended, and with it this service.
+    fn lose_tray(&mut self, service: &Arc<Service>) {
+        self.tray.service.take_if(|own| Arc::ptr_eq(own, service));
+    }
+
     fn take_signs(&mut self, signs: Vec<(Place, Arc<Sign>)>) {
         if !self.style.tray && !signs.is_empty() {
             return;
@@ -257,7 +264,7 @@ impl Shell {
                 && matches!(self.tray.popup.levels.first(), Some(Level::Signs { .. }));
             let r = spot(ui, "tray", arrow, is_open);
             let name = self.say(Word::Tray);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name).expanded(is_open));
+            told::tell(ui, (r.id, r.rect), Role::Button, name, |node| node.expanded(is_open));
             let sign = match self.bars.now {
                 Edge::Bottom => icons::CHEVRON_UP,
                 Edge::Top => icons::CHEVRON_DOWN,
@@ -281,7 +288,7 @@ impl Shell {
             left += SIGN + label;
             let middle = self.middle_on_bar(area, spot_place);
             let r = spot(ui, ("sign", &known.owner, &known.path), spot_place, self.shows_menu_of(&known));
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, said(&sign)));
+            named(ui, &r, &said(&sign));
             let wide = spot_place.width() - label;
             let drawn =
                 self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, wide, spot_place.height()));
@@ -323,12 +330,14 @@ impl Shell {
 
     /// Where on the edge of the screen a sign is, for a program that opens something beside it.
     fn edge_at(&self, middle: f32) -> (i32, i32) {
-        let (width, height) = (self.screen.0 as i32, self.screen.1 as i32);
+        let zoom = if self.zoom > 0.0 { self.zoom } else { 1.0 };
+        let [width, height, middle] =
+            [self.screen.0 as f32, self.screen.1 as f32, middle].map(|way| (way * zoom) as i32);
         match self.bars.now {
-            Edge::Bottom => (middle as i32, height),
-            Edge::Top => (middle as i32, 0),
-            Edge::Left => (0, middle as i32),
-            Edge::Right => (width, middle as i32),
+            Edge::Bottom => (middle, height),
+            Edge::Top => (middle, 0),
+            Edge::Left => (0, middle),
+            Edge::Right => (width, middle),
         }
     }
 
@@ -398,12 +407,20 @@ impl Shell {
 
     /// Whether somebody has to ask the compositor for the word.
     pub fn wants_front(&mut self) -> bool {
-        !self.tray.calls.is_empty() && !std::mem::replace(&mut self.tray.has_asked, true)
+        let is_new = self.tray.asked.is_none_or(|asked| asked.elapsed() > PATIENCE);
+        if self.tray.calls.is_empty() || !is_new {
+            return false;
+        }
+        // What was clicked before an answer that never came is not what the person wants now.
+        let old = self.tray.calls.len() - 1;
+        self.tray.calls.drain(..old);
+        self.tray.asked = Some(Instant::now());
+        true
     }
 
     /// The word is there, or empty if the compositor has none.
     pub fn take_front(&mut self, word: &str) {
-        self.tray.has_asked = false;
+        self.tray.asked = None;
         for (place, sign, call) in std::mem::take(&mut self.tray.calls) {
             let token = Service::front(&place, &sign, word);
             call(self, token);

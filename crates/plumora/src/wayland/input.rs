@@ -17,6 +17,8 @@ const F5: u32 = 63;
 /// With Shift the same as the menu key, for keyboards that do not have that one.
 const F10: u32 = 68;
 const MENU: u32 = 127;
+/// With Windows and Alt it starts the screen reader, also before the login.
+const R: u32 = 19;
 
 impl Desktop {
     /// Gives the pointer a picture, while it is over one of the views.
@@ -88,11 +90,15 @@ impl Desktop {
             self.refresh();
         } else if code == ESCAPE && self.shell.login.is_none() {
             self.shell.leave_naming();
-            if self.shell.open.take().is_none() {
+            let was_in_bar = std::mem::take(&mut self.shell.is_in_bar);
+            if self.shell.open.take().is_none() && !was_in_bar {
                 // What was open goes first, and the icons stay chosen.
                 self.shell.leave_icon();
             }
             self.refresh();
+        } else if typed == R && !again && self.shell.login.is_some() && self.is_reader_key() {
+            // In a session the compositor knows this key.
+            self.shell.toggle_reader();
         } else if (is_menu || matches!(code, F2 | F5)) && !again && self.are_icons_used() {
             // What opens is on the screen of the icons.
             self.come(self.icons_spot());
@@ -100,6 +106,10 @@ impl Desktop {
                 F2 => self.shell.rename_icon(),
                 F5 => self.shell.read_icons(),
                 _ => self.shell.offer_icon(),
+            }
+        } else if is_menu {
+            if !again {
+                self.press_menu();
             }
         } else if known_key(code) == Some(Key::Tab) && !held.shift && self.completes_line() {
             self.tell_open(Event::Key(COMPLETE));
@@ -142,15 +152,13 @@ impl Desktop {
 
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
-        if self.shell.popups.has_keys {
-            return self.tell(Some(View::Popups.into()), event);
-        }
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
-        self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
+        let thing = || self.typed_thing();
+        self.tell(self.keyboard_spot().or_else(icons).or_else(thing), event);
     }
 
     fn are_icons_used(&self) -> bool {
-        self.shell.open.is_none() && self.shell.desk.has_keyboard
+        self.keyboard_spot().is_none() && self.shell.desk.has_keyboard
     }
 }
 
@@ -215,6 +223,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
     ) {
         let spot = desktop.pointed;
         let view = spot.map(|spot| spot.view);
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             wl_pointer::Event::Enter { serial, surface, surface_x, surface_y } => {
                 desktop.pointer_now = (serial, None);
@@ -253,7 +263,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                 desktop.come(spot);
                 let is_free = view == Some(View::Wallpaper);
                 let (spot, at) = desktop.on_icons(spot, desktop.pointer_at);
-                if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
+                if down && matches!(view, Some(View::Wallpaper | View::Icons | View::Clock | View::Thing(_)))
+                {
                     if !desktop.shell.is_asked() {
                         desktop.shell.open = None;
                     }
@@ -322,6 +333,8 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             // Every finger has a key of its own there. Elsewhere only the first one counts.
             wl_touch::Event::Down { surface, id, x, y, .. }
@@ -406,6 +419,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
                 desktop.hear_layout(group);
+                desktop.hold_modifiers(mods_depressed | mods_latched | mods_locked);
                 if let Some(keys) = &mut desktop.keys {
                     keys.hold(mods_depressed, mods_latched, mods_locked, group);
                     desktop.modifiers = keys.modifiers();
@@ -424,12 +438,23 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Enter { surface, .. } => {
                 let (spot, _) = desktop.on_icons(surface.data::<Spot>().copied(), Vec2::ZERO);
+                desktop.reach(spot);
                 desktop.shell.desk.has_keyboard = spot.is_some_and(|spot| spot.view == View::Icons);
+                if let Some(View::Thing(id)) = spot.map(|spot| spot.view) {
+                    desktop.shell.things.has_keyboard = Some(id);
+                    desktop.tell(desktop.typed_thing(), Event::Focus(true));
+                }
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
+                desktop.reach(None);
                 let had_icons = std::mem::take(&mut desktop.shell.desk.has_keyboard);
+                if desktop.shell.things.has_keyboard.is_some() {
+                    desktop.tell(desktop.typed_thing(), Event::Focus(false));
+                    desktop.shell.things.has_keyboard = None;
+                    desktop.shell.follow_notes(true);
+                }
                 // One that was closed does not count: the same view may be open elsewhere now.
                 let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
                 let view = pane.map(|pane| pane.spot.view);
@@ -456,10 +481,6 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             _ => {}
         }
     }
-}
-
-fn point(x: f64, y: f64) -> Vec2 {
-    vec2(x as f32, y as f32)
 }
 
 /// Keys that mean the same on every keyboard.

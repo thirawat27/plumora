@@ -36,6 +36,7 @@ pub(super) const SECTIONS: [Section; 3] = [
         &[
             (Page::Look, "palette", Word::Personalize),
             (Page::Desk, "wallpaper", Word::DesktopPage),
+            (Page::Things, "things", Word::ThingsPage),
             (Page::Bar, "bar", Word::BarPage),
             (Page::BarParts, "bar", Word::ArrangeBar),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
@@ -53,10 +54,13 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Display, "display", Word::Display),
             (Page::Sound, "sound", Word::Volume),
             (Page::Mouse, "mouse", Word::Mouse),
+            (Page::Touchpad, "touchpad", Word::Touchpad),
+            (Page::Pen, "pen", Word::Pen),
             (Page::Keyboard, "keyboard", Word::Keyboard),
             (Page::Keys, "shortcuts", Word::KeysPage),
             (Page::Connections, "network", Word::Connections),
             (Page::Phones, "phone", Word::Phones),
+            (Page::Thunderbolt, "thunderbolt", Word::Thunderbolt),
             (Page::Power, "energy", Word::Power),
         ],
     ),
@@ -66,11 +70,14 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Apps, "program", Word::Apps),
             (Page::OpensWith, "file-document", Word::OpensWith),
             (Page::Startup, "startup", Word::AtLogin),
+            (Page::Extensions, "extensions", Word::Extensions),
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
+            (Page::Calendar, "calendar", Word::Appointments),
             (Page::Account, "users", Word::Account),
             (Page::Privacy, "security", Word::Privacy),
+            (Page::Lock, "lock", Word::LockPage),
             (Page::Ai, "ai", Word::AiPrograms),
             (Page::Care, "tools", Word::Care),
             (Page::About, "computer", Word::About),
@@ -80,16 +87,22 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 9] = [
+pub(super) const BELOW: [(Page, Page); 15] = [
     (Page::BarParts, Page::Bar),
+    (Page::Things, Page::Desk),
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
     (Page::Gestures, Page::Windows),
     (Page::Keys, Page::Keyboard),
+    (Page::Touchpad, Page::Mouse),
+    (Page::Pen, Page::Mouse),
+    (Page::Thunderbolt, Page::Connections),
+    (Page::Calendar, Page::Time),
     (Page::Phones, Page::Connections),
     (Page::OpensWith, Page::Apps),
     (Page::Startup, Page::Apps),
     (Page::Resources, Page::Storage),
+    (Page::Lock, Page::Privacy),
 ];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.
@@ -112,7 +125,7 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 22] = [
+const BESIDE: [(Page, &[Word]); 25] = [
     (
         Page::BarParts,
         &[
@@ -126,6 +139,8 @@ const BESIDE: [(Page, &[Word]); 22] = [
             Word::UsualBar,
         ],
     ),
+    (Page::Extensions, &[Word::FromFile, Word::Weather, Word::Breaks, Word::WorldTime]),
+    (Page::Things, &[Word::Clock, Word::PhotoFrame, Word::Note, Word::Calendar, Word::Launcher]),
     (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
     (
         Page::Gestures,
@@ -145,14 +160,26 @@ const BESIDE: [(Page, &[Word]); 22] = [
         &[Word::SenderAllowed, Word::SenderSound, Word::SenderPublic, Word::SenderBreaksIn],
     ),
     (Page::Windows, &[Word::Stage]),
-    (Page::About, &[Word::ComputerName]),
+    (Page::About, &[Word::ComputerName, Word::CopyReport, Word::GraphicsCards]),
     (
         Page::Look,
         &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
     ),
+    (Page::Calendar, &[Word::WebCalendars, Word::CalendarFiles, Word::NewAppointment]),
     (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
-    (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
+    (
+        Page::Sound,
+        &[
+            Word::PlayOn,
+            Word::Microphone,
+            Word::ListenWith,
+            Word::Mixer,
+            Word::SoundBalance,
+            Word::TestSpeakers,
+            Word::SoundPort,
+        ],
+    ),
     (
         Page::Connections,
         &[Word::Network, Word::WiFi, Word::Vpn, Word::Hotspot, Word::Bluetooth, Word::Printers],
@@ -231,6 +258,9 @@ impl Shell {
         let mut top = area.min.y;
         let first = shown.first().map(|(_, pages)| pages[0].0);
         let mut chosen = first.filter(|_| entered && !wanted.is_empty());
+        if !wanted.is_empty() {
+            self.tell_pages(ui, &shown, count);
+        }
         if shown.is_empty() {
             self.write(ui, area, self.say(Word::NothingFound), TextStyle::new(13.0), quiet);
         }
@@ -243,7 +273,9 @@ impl Shell {
                 let place = self.turn(area, rect(area.min.x, top, area.width(), 34.0));
                 let r = spot(ui, ("side", *word as usize), place, false);
                 let above = BELOW.contains(&(self.settings.page, *page)) && wanted.is_empty();
-                if self.settings.page == *page || above {
+                let is_now = self.settings.page == *page || above;
+                is_a(ui, &r, Role::Tab, |node| node.selected(is_now));
+                if is_now {
                     ui.painter().fill(place, 10.0, self.tint());
                 }
                 let sign = rect(place.min.x + 10.0, place.min.y + 5.0, 24.0, 24.0);
@@ -260,6 +292,16 @@ impl Shell {
         }
         if let Some(page) = chosen {
             self.turn_to(page);
+        }
+    }
+
+    /// How many pages were found, and which one the Enter key opens.
+    fn tell_pages(&self, ui: &mut Ui, shown: &[(Word, Vec<&'static Entry>)], count: usize) {
+        match shown.first() {
+            Some((_, pages)) => {
+                announce(ui, &format!("{}. {}: {count}", self.say(pages[0].2), self.say(Word::Results)));
+            }
+            None => announce(ui, self.say(Word::NothingFound)),
         }
     }
 
@@ -293,7 +335,7 @@ impl Shell {
 
     /// Whether this computer has what a page or a row with this name is for.
     pub(super) fn is_there(&self, word: Word) -> bool {
-        self.whole || !OF_THE_SYSTEM.contains(&word)
+        (self.whole || !OF_THE_SYSTEM.contains(&word)) && self.has_gear(word)
     }
 
     pub(super) fn has_page(&self, page: Page) -> bool {

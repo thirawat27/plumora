@@ -11,7 +11,7 @@ const PATIENCE: Duration = Duration::from_millis(100);
 const FRAME: Duration = Duration::from_millis(7);
 
 /// A view, and the number of its screen. What opens and closes is there only once, with the number 0.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub(super) struct Spot {
     pub(super) view: View,
     pub(super) screen: u32,
@@ -37,7 +37,8 @@ pub(super) struct Pane {
     /// The screen on which it was opened, if that was known.
     pub(super) screen: Option<u32>,
     pub(super) surface: wl_surface::WlSurface,
-    pub(super) layer: layer_surface::ZwlrLayerSurfaceV1,
+    pub(super) layer: Larger,
+    /// As the compositor counts it, see `Pane::room`.
     pub(super) size: (u32, u32),
     pub(super) scale: i32,
     /// How much larger a bar is than usual.
@@ -50,6 +51,8 @@ pub(super) struct Pane {
     pub(super) drawn: Option<(Instant, bool)>,
     /// Whether it is no longer wanted, and only still on its way out.
     pub(super) leaving: bool,
+    /// What a screen reader knows of it, while there is one.
+    pub(super) reading: Option<Reading>,
     /// The wallpaper that it shows, or that is being drawn for it.
     pub(super) wallpaper: Option<Wallpaper>,
 }
@@ -57,6 +60,12 @@ pub(super) struct Pane {
 impl Pane {
     /// When it can be drawn next, if something has to be.
     pub(super) fn next(&self) -> Option<Instant> {
+        // What nobody sees, because a window covers it, waits until the compositor has shown the last picture.
+        let is_hidden =
+            matches!(self.spot.view, View::Thing(_)) && self.drawn.is_some_and(|(_, shown)| !shown);
+        if is_hidden && self.events.is_empty() {
+            return None;
+        }
         let due = if self.events.is_empty() { self.due? } else { Instant::now() };
         let rest = |shown: bool| if shown { FRAME } else { PATIENCE };
         Some(self.drawn.map_or(due, |(drawn, shown)| due.max(drawn + rest(shown))))
@@ -92,16 +101,17 @@ impl Desktop {
             View::Wallpaper => (Layer::Background, Anchor::all()),
             // Above the wallpaper, which came first.
             View::Icons => (Layer::Background, Anchor::Top | Anchor::Bottom | self.first_side()),
-            // Above the icons, below every window, and on the other side.
-            View::Clock if self.shell.language.starts_right() => {
-                (Layer::Bottom, Anchor::Bottom | Anchor::Left)
-            }
-            View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
+            // Above the icons, below every window. `follow_things` puts them where they stand.
+            View::Clock | View::Thing(_) => (Layer::Bottom, Anchor::Top | Anchor::Left),
             View::Bar => (Layer::Top, bars::anchor_of_bar(spot.edge)),
             // In the middle.
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => {
-                (Layer::Overlay, Anchor::empty())
-            }
+            View::Card
+            | View::Settings
+            | View::Emoji
+            | View::Sheet
+            | View::Run
+            | View::Page
+            | View::Leave => (Layer::Overlay, Anchor::empty()),
             View::Overview => (Layer::Top, Anchor::all()),
             View::Level => (Layer::Overlay, Anchor::Bottom),
             // In the layer of the bar, which came first and keeps its place.
@@ -110,6 +120,7 @@ impl Desktop {
             // Beside a bar, or in a corner: `stand` puts them there.
             View::Clicks
             | View::Choices
+            | View::Extra
             | View::Peek
             | View::Tray
             | View::Tip
@@ -122,6 +133,7 @@ impl Desktop {
             self.screens.iter().find(|(known, ..)| Some(*known) == screen).map(|(_, output, _)| output);
         let name = format!("undora-{view:?}").to_lowercase();
         let layer = self.layers.get_layer_surface(&surface, output, layer, name, handle, spot);
+        let layer = Larger::new(layer, self.shell.zoom);
         let size = self.shell.size(view);
         layer.set_anchor(anchor);
         layer.set_size(size.0, size.1);
@@ -136,12 +148,13 @@ impl Desktop {
                 match view {
                     View::Peek | View::Tip => self.stand(&layer, view, screen),
                     View::Level => layer.set_margin(12, 12, 40, 12),
-                    _ => self.stand_on_desk(&layer, spot),
+                    _ => {}
                 }
             }
             View::Bar => zoom = self.begin_bar(spot, &layer),
             // The icons take the keyboard only when they are clicked, see `follow_icons`.
-            View::Icons => self.stand_on_desk(&layer, spot),
+            View::Icons => self.stand_on_desk(&layer, spot.screen),
+            View::Thing(_) => {}
             View::Clicks => self.stand(&layer, view, screen),
             // Its cards take the pointer, see `follow_popups`, and never the keyboard by themselves.
             View::Popups => {
@@ -157,14 +170,18 @@ impl Desktop {
             | View::Card
             | View::Login
             | View::Choices
+            | View::Extra
             | View::Overview
             | View::Emoji
             | View::Sheet
             | View::Run
             | View::Page
             | View::Tray
+            | View::Leave
             | View::Settings => {
-                if matches!(view, View::Choices | View::Tray | View::Start | View::Quick) {
+                let stands =
+                    matches!(view, View::Choices | View::Extra | View::Tray | View::Start | View::Quick);
+                if stands {
                     self.stand(&layer, view, screen);
                 }
                 layer.set_keyboard_interactivity(self.keys_for(view))
@@ -185,6 +202,7 @@ impl Desktop {
             due,
             drawn: None,
             leaving: false,
+            reading: None,
             wallpaper: None,
         });
     }
@@ -218,6 +236,7 @@ impl Desktop {
         if spot.view == View::Bar {
             self.bars.forget(spot);
         }
+        self.things.forget(spot);
         self.touched = self.touched.filter(|(touched, ..)| *touched != spot);
     }
 
@@ -304,7 +323,12 @@ impl Desktop {
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot == spot) else { return Ok(()) };
         let Some(pixels) = pixels else { return Ok(()) };
         let scale = pane.scale as u32;
-        self.shell.bright = shell::is_bright(&pixels, size, scale);
+        let (points, factor) = (pane.room(), pane.pixels());
+        self.shell.bright = match self.shell.moved_clock(spot.screen, vec2(points.0 as f32, points.1 as f32))
+        {
+            Some(place) => shell::is_bright_behind(&pixels, size, factor, place),
+            None => shell::is_bright(&pixels, size, scale),
+        };
         self.shell.follow_wallpaper(spot.screen, &pixels, size);
         if has_icons {
             let is_ours = self.shell.paper(spot.screen).is_ours() && self.shell.style.dim == 0;
@@ -394,7 +418,7 @@ impl Desktop {
         (config.width, config.height) = pixels;
         target.configure(&gpu.device, &config);
         let mut ready = || self.spare.take_if(|(ready, _)| *ready == kind).map(|(_, ui)| ui);
-        let ui = (!matches!(spot.view, View::Clock | View::Icons))
+        let ui = (!things::is_thing(spot.view) && spot.view != View::Icons)
             .then(|| ready().unwrap_or_else(|| interface(gpu, kind)));
         pane.canvas = Some(Canvas { target, config, ui });
         Ok(())
@@ -404,7 +428,7 @@ impl Desktop {
 /// How the views are drawn. It is the same for all of
 /// them, so one asks for all: at each question Mesa takes the list of everything that the compositor
 /// offers, and cannot give it back. The compositor kept all of these lists until the logout.
-fn usual_config(
+pub(super) fn usual_config(
     gpu: &Gpu,
     target: &wgpu::Surface,
 ) -> Result<(wgpu::SurfaceConfiguration, Kind), Box<dyn Error>> {

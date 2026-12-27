@@ -15,7 +15,7 @@
   <windowSwitcher><osd style="thumbnail"/></windowSwitcher>
   <desktops number="4" prefix=""><popupTime>700</popupTime></desktops>
   <!-- What our labwc can do beyond that of Debian. The settings change it for a person. -->
-  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens>
+  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens><reader>no</reader>
     <gesture fingers="3" direction="left"><action name="GoToDesktop" to="right" wrap="yes"/></gesture>
     <gesture fingers="3" direction="right"><action name="GoToDesktop" to="left" wrap="yes"/></gesture>
     <gesture fingers="3" direction="up"><action name="Execute" command="plumora overview"/></gesture>
@@ -25,6 +25,15 @@
     <windowRule identifier="polkit-mate-authentication-agent-1"><action name="ToggleAlwaysOnTop"/></windowRule>
   </windowRules>
   <magnifier><width>640</width><height>360</height><initScale>1.5</initScale><increment>0.5</increment></magnifier>
+  <!-- Where there is nothing of the desktop yet, or not any more, a click opens no menu with a terminal. -->
+  <mouse>
+    <default/>
+    <context name="Root">
+      <mousebind button="Left" action="Press"/>
+      <mousebind button="Right" action="Press"/>
+      <mousebind button="Middle" action="Press"/>
+    </context>
+  </mouse>
   <!-- The keys that people know from Windows. The settings show each of them, and change them for a person. -->
   <keyboard>
     <default/>
@@ -66,7 +75,8 @@
     <keybind key="Super_L" onRelease="yes"><action name="Execute" command="plumora menu"/></keybind>
     <keybind key="W-a"><action name="Execute" command="plumora panel"/></keybind>
     <keybind key="W-n"><action name="Execute" command="plumora messages"/></keybind>
-    <keybind key="W-b"><action name="Execute" command="plumora tray"/></keybind>
+    <keybind key="W-b"><action name="Execute" command="plumora bar"/></keybind>
+    <keybind key="W-S-b"><action name="Execute" command="plumora tray"/></keybind>
     <!-- The programs that the person has chosen for these. -->
     <keybind key="W-e"><action name="Execute" command="plumora program files"/></keybind>
     <keybind key="XF86Explorer"><action name="Execute" command="plumora program files"/></keybind>
@@ -87,6 +97,8 @@
     <keybind key="W-slash"><action name="Execute" command="plumora shortcuts"/></keybind>
     <keybind key="W-period"><action name="Execute" command="plumora emoji"/></keybind>
     <keybind key="C-W-o"><action name="Execute" command="plumora keyboard"/></keybind>
+    <!-- The screen reader has all keys for itself, except this one, which also ends it. -->
+    <keybind key="W-A-r" overrideInhibition="yes"><action name="Execute" command="plumora screen-reader"/></keybind>
     <keybind key="C-W-Left"><action name="GoToDesktop" to="left"/></keybind>
     <keybind key="C-W-Right"><action name="GoToDesktop" to="right"/></keybind>
     <!-- The magnifier follows the pointer. -->
@@ -138,19 +150,24 @@
     <keybind key="W-S-c"><action name="Execute" command="undora color"/></keybind>
     <keybind key="W-S-d"><action name="Execute" command="undora draw"/></keybind>
     <keybind key="Print"><action name="Execute" command="undora picture all"/></keybind>
-    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="plumora louder"/></keybind>
-    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="plumora quieter"/></keybind>
-    <keybind key="XF86_AudioMute"><action name="Execute" command="plumora mute"/></keybind>
+    <keybind key="XF86_AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="plumora louder"/></keybind>
+    <keybind key="XF86_AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="plumora quieter"/></keybind>
+    <keybind key="XF86_AudioMute" allowWhenLocked="yes"><action name="Execute" command="plumora mute"/></keybind>
     <!-- "Pause" and "stop" never start what is paused already. -->
-    <keybind key="XF86_AudioPlay"><action name="Execute" command="plumora play"/></keybind>
-    <keybind key="XF86_AudioPause"><action name="Execute" command="plumora pause"/></keybind>
-    <keybind key="XF86_AudioStop"><action name="Execute" command="plumora pause"/></keybind>
-    <keybind key="XF86_AudioNext"><action name="Execute" command="plumora next"/></keybind>
-    <keybind key="XF86_AudioPrev"><action name="Execute" command="plumora previous"/></keybind>
-    <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="plumora brighter"/></keybind>
-    <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="plumora darker"/></keybind>
-    <keybind key="XF86_KbdBrightnessUp"><action name="Execute" command="plumora keys-brighter"/></keybind>
-    <keybind key="XF86_KbdBrightnessDown"><action name="Execute" command="plumora keys-darker"/></keybind>
-    <keybind key="XF86_KbdLightOnOff"><action name="Execute" command="plumora keys-light"/></keybind>
+    <keybind key="XF86_AudioPlay" allowWhenLocked="yes"><action name="Execute" command="plumora play"/></keybind>
+    <keybind key="XF86_AudioPause" allowWhenLocked="yes"><action name="Execute" command="plumora pause"/></keybind>
+    <keybind key="XF86_AudioStop" allowWhenLocked="yes"><action name="Execute" command="plumora pause"/></keybind>
+    <keybind key="XF86_AudioNext" allowWhenLocked="yes"><action name="Execute" command="plumora next"/></keybind>
+    <keybind key="XF86_AudioPrev" allowWhenLocked="yes"><action name="Execute" command="plumora previous"/></keybind>
+    <keybind key="XF86_MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="plumora brighter"/></keybind>
+    <keybind key="XF86_MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="plumora darker"/></keybind>
+    <keybind key="XF86_KbdBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="plumora keys-brighter"/></keybind>
+    <keybind key="XF86_KbdBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="plumora keys-darker"/></keybind>
+    <keybind key="XF86_KbdLightOnOff" allowWhenLocked="yes"><action name="Execute" command="plumora keys-light"/></keybind>
+    <!-- Some computers have one key for both, others one for each. -->
+    <keybind key="XF86_TouchpadToggle"><action name="Execute" command="plumora touchpad"/></keybind>
+    <keybind key="XF86_TouchpadOn"><action name="Execute" command="plumora touchpad on"/></keybind>
+    <keybind key="XF86_TouchpadOff"><action name="Execute" command="plumora touchpad off"/></keybind>
+    <keybind key="XF86_RotationLockToggle"><action name="Execute" command="plumora turning"/></keybind>
   </keyboard>
 </labwc_config>

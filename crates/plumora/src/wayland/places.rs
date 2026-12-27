@@ -37,11 +37,6 @@ impl Dispatch<ZxdgOutputV1, u32> for Desktop {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
-        let screen = desktop.shell.output(*number);
-        match event {
-            Event::LogicalPosition { x, y } => screen.corner = [x, y].map(f64::from),
-            Event::LogicalSize { width, height } => screen.size = [width, height].map(f64::from),
-            _ => {}
-        }
+        desktop.shell.output(*number).learn(event);
     }
 }

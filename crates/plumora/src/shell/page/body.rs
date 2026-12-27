@@ -404,6 +404,7 @@ impl Shell {
     fn show_change(&self, ui: &mut Ui, asked: &Asked, place: Rect, own: &Spot) {
         let row = &asked.page.rows[own.index];
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        passage(ui, own.index, place);
         if !own.is_first {
             let line = ui.surface.separator();
             let (from, to) = (vec2(place.min.x + 14.0, place.min.y), vec2(place.max.x - 14.0, place.min.y));
@@ -433,6 +434,7 @@ impl Shell {
             _ => ui.surface.fill().fade(0.55),
         };
         ui.painter().fill(place, 14.0, ground);
+        passage(ui, index, place);
         let bold = TextStyle::new(13.5).weight(Weight::Semibold).max_lines(1);
         let small = TextStyle::new(12.5);
         let start = if row.icon.is_empty() { 16.0 } else { FACT };
@@ -464,6 +466,8 @@ impl Shell {
             if side > 0.0 {
                 let button = rect(place.max.x - side - 2.0, place.center().y - 17.0, side - 12.0, 34.0);
                 let (r, ink) = tile(ui, ("action", index), self.turn(place, button), true);
+                let name = [row.action.as_str(), &row.name].join(" ");
+                named(ui, &r, name.trim());
                 let style = TextStyle::new(13.0).weight(Weight::Semibold).max_lines(1);
                 label(ui, r.rect.shrink(3.0), &row.action, style, ink, 0.5);
                 if r.clicked {
@@ -601,6 +605,9 @@ impl Shell {
             ui.painter().fill(self.turn(inside, bar), 1.5, accent);
         }
         let r = spot(ui, ("choice", index), inside, false);
+        is_a(ui, &r, if is_several { Role::CheckBox } else { Role::Radio }, |node| {
+            if is_several { node.toggled(is_on) } else { node.selected(is_on) }
+        });
         let mut start = place.min.x + 16.0;
         if is_several {
             let tick = self.turn(place, rect(start, place.center().y - 10.0, 20.0, 20.0));

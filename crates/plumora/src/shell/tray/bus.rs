@@ -34,6 +34,8 @@ const TOGETHER: Duration = Duration::from_millis(100);
 /// How often one that does not answer is asked again, and after which time.
 const TRIES: u32 = 3;
 const TRY_AGAIN: Duration = Duration::from_secs(5);
+/// Nor is a bus that is not there looked for more often than this after some time.
+const LONGEST_PAUSE: Duration = Duration::from_secs(60);
 /// How many signs there can be, and how many of one program.
 const MOST: usize = 64;
 const MOST_OF_ONE: usize = 16;
@@ -146,11 +148,21 @@ impl Watcher {
     async fn status_notifier_host_registered(emitter: &SignalEmitter<'_>) -> zbus::Result<()>;
 }
 
-/// Begins to look for signs, in a thread that goes on until `stop`.
+/// Begins to look for signs, in a thread that goes on until `stop`. A bus that ends can come back.
 pub fn start(teller: Teller) {
     let run = move || {
-        if let Err(error) = run(teller) {
-            eprintln!("the signs of programs in the background are not shown: {error}");
+        let mut pause = TRY_AGAIN;
+        loop {
+            let start = Instant::now();
+            match run(teller.clone()) {
+                Ok(true) => return,
+                Ok(false) => eprintln!("the bus of the session has ended"),
+                Err(error) => {
+                    eprintln!("the signs of programs in the background are not shown: {error}");
+                }
+            }
+            pause = if start.elapsed() > LONGEST_PAUSE { TRY_AGAIN } else { (pause * 2).min(LONGEST_PAUSE) };
+            std::thread::sleep(pause);
         }
     };
     if let Err(error) = std::thread::Builder::new().name("tray".into()).spawn(run) {
@@ -158,7 +170,8 @@ pub fn start(teller: Teller) {
     }
 }
 
-fn run(teller: Teller) -> zbus::Result<()> {
+/// Returns whether nobody wants to see signs any more.
+fn run(teller: Teller) -> zbus::Result<bool> {
     let known = Arc::new(OnceLock::new());
     let bus = connection::Builder::session()?
         .method_timeout(PATIENCE)
@@ -190,8 +203,11 @@ fn run(teller: Teller) -> zbus::Result<()> {
     let mut state = service.open();
     state.items.clear();
     service.tell(&mut state);
+    let is_over = state.is_over;
     drop(state);
-    Ok(())
+    let lost = service.clone();
+    service.teller.tell(move |shell| shell.lose_tray(&lost));
+    Ok(is_over)
 }
 
 fn spawn(work: impl FnOnce() + Send + 'static) {

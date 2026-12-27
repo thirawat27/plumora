@@ -152,6 +152,7 @@ impl Shell {
 
     pub(super) fn show_start_button(&mut self, ui: &mut Ui, start: Rect) {
         let r = spot(ui, "start", start, self.is_open_here(View::Start));
+        self.tell_view(ui, &r, View::Start);
         if let Some(logo) = picture(ui, &self.logo_file(64)) {
             self.phoenix(ui, &r, start.center(), logo);
         }
@@ -162,6 +163,7 @@ impl Shell {
 
     pub(super) fn show_overview_button(&mut self, ui: &mut Ui, all: Rect) {
         let r = spot(ui, "overview", all, self.is_open_here(View::Overview));
+        self.tell_view(ui, &r, View::Overview);
         let place = lively(ui, &r, Rect::from_center_size(all.center(), Vec2::splat(30.0)));
         show_drawing(ui, place, "overview");
         // Which workspace this screen shows, where that can differ from the others.
@@ -195,6 +197,7 @@ impl Shell {
         let asking = ui.ctx.animate(id.with("wants"), if wants { 1.0 } else { 0.0 }, Motion::SMOOTH);
         ui.painter().fill(place, 12.0, ATTENTION.fade(0.24 * asking));
         let r = spot(ui, id, place, active);
+        self.tell_app(ui, &r, app, window);
         let inner = rect(place.min.x + 7.0, place.min.y + 7.0, 30.0, 30.0);
         let inner = lively(ui, &r, self.turn(place, inner));
         let up = self.jump(ui, id, app, window.is_some());
@@ -221,6 +224,9 @@ impl Shell {
             };
             ui.painter().fill(mark, Corners::Capsule, color);
         }
+        if r.focused && ui.ctx.input.modifiers.ctrl {
+            self.step_by_key(ui, app, window.map(|window| window.number));
+        }
         if let Some(at) = r.pointer.filter(|_| r.pressed) {
             self.take_up(app, window, at);
         }
@@ -238,6 +244,46 @@ impl Shell {
             self.offer(app, window, middle);
         }
         window.filter(|_| r.hovered && !r.held && !self.was_carried()).map(|window| (window.number, middle))
+    }
+
+    /// A button that opens a view, and whether that is open.
+    fn tell_view(&self, ui: &mut Ui, r: &Response, view: View) {
+        told::tell(ui, (r.id, r.rect), Role::Button, &self.name_of_view(view), |node| {
+            node.expanded(self.is_open_here(view))
+        });
+    }
+
+    /// A program or a window on the bar, with its state.
+    fn tell_app(&self, ui: &mut Ui, r: &Response, app: &App, window: Option<&Window>) {
+        let name = window.map_or(app.name.as_str(), |window| name_of(window, app));
+        // Several windows can have the same title, and a title does not always say whose it is.
+        let mut name =
+            if name.contains(&app.name) { name.to_string() } else { format!("{name}, {}", app.name) };
+        if window.is_some_and(|window| window.hidden) {
+            name = format!("{name}, {}", self.say(Word::IsPutAway));
+        }
+        told::tell(ui, (r.id, r.rect), Role::Button, &name, |node| match window {
+            Some(window) => node.selected(window.active),
+            None => node,
+        });
+    }
+
+    /// What the signs at the end of the bar mean, and the time.
+    pub(super) fn tell_status(&self, ui: &mut Ui, r: &Response, (time, date): &(String, String)) {
+        if !ui.ctx.accessibility() {
+            return;
+        }
+        let sound = if self.muted { self.say(Word::Off).to_string() } else { percent(self.volume) };
+        let mut all = vec![time.clone(), date.clone()];
+        all.push(format!("{}: {}", self.say(Word::Network), self.network_state()));
+        all.push(format!("{}: {sound}", self.say(Word::Volume)));
+        if let Some((level, _)) = self.battery {
+            all.push(format!("{}: {level}%", self.say(Word::Battery)));
+        }
+        all.retain(|text| !text.is_empty());
+        told::tell(ui, (r.id, r.rect), Role::Button, &all.join(", "), |node| {
+            node.expanded(self.is_open_here(View::Quick))
+        });
     }
 
     /// The time and the date on a bar of this width. A small screen needs the room for programs.
@@ -342,8 +388,12 @@ impl Shell {
     }
 
     pub(super) fn volume_icon(&self) -> Icon {
-        if self.volume > 0.0 && !self.muted { icons::SPEAKER } else { icons::SPEAKER_MUTE }
+        Self::sound_sign(self.volume, self.muted, false)
     }
+}
+
+pub(super) fn percent(part: f32) -> String {
+    format!("{:.0}%", part * 100.0)
 }
 
 /// The names of the windows on the bar.

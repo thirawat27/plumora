@@ -19,7 +19,7 @@ diff labwc-0.20.3.orig/include/magnifier.h labwc-0.20.3/include/magnifier.h
 diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-access.h
 --- /dev/null
 +++ labwc-0.20.3/include/undora-access.h
-@@ -0,0 +1,53 @@
+@@ -0,0 +1,56 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_ACCESS_H
 +#define LABWC_UNDORA_ACCESS_H
@@ -39,6 +39,7 @@ diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-acces
 +struct wlr_input_device;
 +struct wlr_keyboard;
 +struct wlr_pointer_button_event;
++struct wlr_scene_node;
 +
 +/* Before and while the settings are read: <plumora><access> */
 +void undora_access_defaults(void);
@@ -65,6 +66,8 @@ diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-acces
 +bool undora_access_focus(double *x, double *y);
 +/* The programs of X11 ring too */
 +void undora_access_xwayland_ready(void);
++/* Whether this is the part of the scene with the signs, which are above the lock too */
++bool undora_access_is_above(struct wlr_scene_node *node);
 +
 +/*
 + * For tests: with UNDORA_VIRTUAL_KEYS_ARE_REAL=1 the keys of a virtual keyboard
@@ -428,7 +431,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
 diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 --- /dev/null
 +++ labwc-0.20.3/src/undora-access.c
-@@ -0,0 +1,1764 @@
+@@ -0,0 +1,1777 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _DEFAULT_SOURCE
 +#include "undora-access.h"
@@ -731,6 +734,10 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +static void
 +play(const char *name)
 +{
++	/* Whoever is near would hear how somebody types a password */
++	if (server.session_lock_manager->locked) {
++		return;
++	}
 +	char command[64];
 +	snprintf(command, sizeof(command), "undora sound %s", name);
 +	spawn_async_no_shell(command);
@@ -946,6 +953,12 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +	}
 +}
 +
++bool
++undora_access_is_above(struct wlr_scene_node *node)
++{
++	return pictures && node == &pictures->node;
++}
++
 +static void
 +start_flash(struct view *view)
 +{
@@ -1001,6 +1014,9 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +static void
 +ring_bell(struct view *view)
 +{
++	if (server.session_lock_manager->locked) {
++		return;
++	}
 +	if (now.flash) {
 +		start_flash(view);
 +	} else if (now_ms() - bell_at > 300) {

@@ -53,9 +53,11 @@ pub struct Teller {
 }
 
 impl Teller {
-    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
-        _ = self.sender.send((String::new(), 0, Box::new(news)));
+    /// Says whether the desktop is still there.
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) -> bool {
+        let is_heard = self.sender.send((String::new(), 0, Box::new(news))).is_ok();
         _ = self.button.as_deref().map(|mut button| button.write(&[1]));
+        is_heard
     }
 }
 
@@ -238,7 +240,7 @@ mod tests {
         let mut shell = Shell::default();
         let teller = shell.worker.teller();
         std::thread::spawn(move || {
-            (1..=5).for_each(|here| teller.tell(move |shell| shell.here += here * here))
+            (1..=5).for_each(|here| _ = teller.tell(move |shell| shell.here += here * here))
         })
         .join()
         .unwrap();
@@ -251,8 +253,20 @@ mod tests {
     fn a_thread_that_stays_can_tell_something_again_and_again() {
         let mut shell = Shell::default();
         let teller = shell.worker.teller();
-        std::thread::spawn(move || (0..3).for_each(|_| teller.tell(|shell| shell.here += 1))).join().unwrap();
+        std::thread::spawn(move || (0..3).for_each(|_| _ = teller.tell(|shell| shell.here += 1)))
+            .join()
+            .unwrap();
         assert!(shell.hear() && shell.here == 3);
+    }
+
+    #[test]
+    fn a_thread_hears_that_the_desktop_has_ended() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        assert!(teller.tell(|shell| shell.here += 1) && teller.tell(|shell| shell.here += 1));
+        assert!(shell.hear() && shell.here == 2);
+        drop(shell);
+        assert!(!teller.tell(|_| {}));
     }
 
     #[test]

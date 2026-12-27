@@ -10,12 +10,6 @@ msgstr "Egy sorban"
 msgid "One at a time"
 msgstr "Egyenként"
 
-msgid "Corner of the screen opens all windows"
-msgstr "A képernyő sarka megnyit minden ablakot"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Vigye a mutatót a bal felső sarokba."
-
 msgid "Faster pictures in games"
 msgstr "Gyorsabb kép a játékokban"
 
@@ -526,9 +520,6 @@ msgstr "Színes keret"
 msgid "Number of workspaces"
 msgstr "Munkaterületek száma"
 
-msgid "Swipe with three fingers"
-msgstr "Húzás három ujjal"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Ezt a Super+T váltja. A Super+nyilak mozgatják az elrendezett ablakot, a Super+F lebegővé teszi."
 
@@ -991,6 +982,1413 @@ msgstr "Csak ebben a változatban"
 msgid "Only in the file of today"
 msgstr "Csak a mai fájlban"
 
+msgid "Font of titles"
+msgstr "Címsorok betűtípusa"
+
+msgid "Font of documents"
+msgstr "Dokumentumok betűtípusa"
+
+msgid "Font of code and the terminal"
+msgstr "Kód és terminál betűtípusa"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "A nyitott terminál megtartja a betűtípusát, amíg újat nem nyit."
+
+msgid "As in the interface"
+msgstr "Mint a felületen"
+
+msgid "Smooth letters"
+msgstr "Betűsimítás"
+
+msgid "In gray"
+msgstr "Szürkeárnyalatos"
+
+msgid "In color"
+msgstr "Színes"
+
+msgid "Fit letters to the pixels"
+msgstr "Betűk igazítása a képpontokhoz"
+
+msgid "Slightly"
+msgstr "Enyhén"
+
+msgid "Fully"
+msgstr "Teljesen"
+
+msgid "Order of the colors in a pixel"
+msgstr "A színek sorrendje egy képpontban"
+
+msgid "Kind of movement"
+msgstr "A mozgás fajtája"
+
+msgid "Calm"
+msgstr "Nyugodt"
+
+msgid "Usual"
+msgstr "Szokásos"
+
+msgid "Lively"
+msgstr "Élénk"
+
+msgid "Speed of movement"
+msgstr "A mozgás sebessége"
+
+msgid "Icons"
+msgstr "Ikonok"
+
+msgid "Shape of the pointer"
+msgstr "A mutató alakja"
+
+msgid "Look of programs"
+msgstr "Programok kinézete"
+
+msgid "Add from a file"
+msgstr "Hozzáadás fájlból"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikonok, mutatók és programkinézetek tar vagy zip csomagban."
+
+msgid "Nothing in this file can be added"
+msgstr "Ebben a fájlban nincs semmi hozzáadható"
+
+msgid "Stretched"
+msgstr "Nyújtva"
+
+msgid "Side by side"
+msgstr "Egymás mellett"
+
+msgid "Across all screens"
+msgstr "Minden képernyőn át"
+
+msgid "Into a second color"
+msgstr "Átmenet második színbe"
+
+msgid "Second color"
+msgstr "Második szín"
+
+msgid "In random order"
+msgstr "Véletlen sorrendben"
+
+msgid "Another picture in the evening"
+msgstr "Este másik kép"
+
+msgid "On this screen"
+msgstr "Ezen a képernyőn"
+
+msgid "All"
+msgstr "Mind"
+
+msgid "As on all"
+msgstr "Mint mindegyiken"
+
+msgid "Save this look as a file"
+msgstr "A kinézet mentése fájlba"
+
+msgid "Take a look from a file"
+msgstr "Kinézet átvétele fájlból"
+
+msgid "Stay awake"
+msgstr "Maradjon ébren"
+
+msgid "Dim the screen after"
+msgstr "Képernyő halványítása ennyi után"
+
+msgid "When nobody is there"
+msgstr "Ha senki sincs ott"
+
+msgid "Plugged in"
+msgstr "Hálózati árammal"
+
+msgid "On battery"
+msgstr "Akkumulátorról"
+
+msgid "When the battery is almost empty"
+msgstr "Ha az akkumulátor majdnem lemerült"
+
+msgid "Hibernate"
+msgstr "Hibernálás"
+
+msgid "Sleep, then hibernate"
+msgstr "Alvás, majd hibernálás"
+
+msgid "Keyboard light"
+msgstr "Billentyűzetfény"
+
+msgid "Programs in the background"
+msgstr "Háttérben futó programok"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "A csevegőhöz hasonló programok itt jelzik, hogy futnak. Ami nem fér ki, a nyíl mögött van."
+
+msgid "Where each sign stands"
+msgstr "Az egyes jelek helye"
+
+msgid "On the bar"
+msgstr "A sávon"
+
+msgid "Behind the arrow"
+msgstr "A nyíl mögött"
+
+msgid "No program shows a sign now"
+msgstr "Most egy program sem mutat jelet"
+
+msgid "This program does not answer"
+msgstr "Ez a program nem válaszol"
+
+msgid "There is nothing in this menu"
+msgstr "Ebben a menüben nincs semmi"
+
+msgid "Places"
+msgstr "Helyek"
+
+msgid "Recent files"
+msgstr "Legutóbbi fájlok"
+
+msgid "Clear this list"
+msgstr "A lista törlése"
+
+msgid "Nothing here yet"
+msgstr "Itt még nincs semmi"
+
+msgid "New"
+msgstr "Új"
+
+msgid "Add to favorites"
+msgstr "Hozzáadás a kedvencekhez"
+
+msgid "Remove from favorites"
+msgstr "Eltávolítás a kedvencekből"
+
+msgid "Put on the desktop"
+msgstr "Kihelyezés az asztalra"
+
+msgid "No longer open at login"
+msgstr "Ne nyíljon meg bejelentkezéskor"
+
+msgid "Hide from the menu"
+msgstr "Elrejtés a menüből"
+
+msgid "Show in the menu"
+msgstr "Megjelenítés a menüben"
+
+msgid "Hidden apps"
+msgstr "Rejtett alkalmazások"
+
+msgid "Remove this app"
+msgstr "Alkalmazás eltávolítása"
+
+msgid "Open with the other graphics card"
+msgstr "Megnyitás a másik videokártyával"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Command"
+msgstr "Parancs"
+
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Undo all changes"
+msgstr "Minden módosítás visszavonása"
+
+msgid "Run a command"
+msgstr "Parancs futtatása"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "A Tab kiegészíti, a Ctrl+Enter terminálban futtatja."
+
+msgid "There is no program “{}”."
+msgstr "Nincs „{}” nevű program."
+
+msgid "Show in its folder"
+msgstr "Megjelenítés a mappájában"
+
+msgid "Open with {}"
+msgstr "Megnyitás ezzel: {}"
+
+msgid "Remove from this list"
+msgstr "Eltávolítás a listából"
+
+msgid "Width of the start menu"
+msgstr "A Start menü szélessége"
+
+msgid "Height of the start menu"
+msgstr "A Start menü magassága"
+
+msgid "Columns in the start menu"
+msgstr "Oszlopok a Start menüben"
+
+msgid "Icons in the start menu"
+msgstr "Ikonok a Start menüben"
+
+msgid "Most used apps first"
+msgstr "A leggyakoribb alkalmazások elöl"
+
+msgid "Favorites in the start menu"
+msgstr "Kedvencek a Start menüben"
+
+msgid "Categories in the start menu"
+msgstr "Kategóriák a Start menüben"
+
+msgid "Places in the start menu"
+msgstr "Helyek a Start menüben"
+
+msgid "Recent files in the start menu"
+msgstr "Legutóbbi fájlok a Start menüben"
+
+msgid "Title bars"
+msgstr "Címsorok"
+
+msgid "Workspaces"
+msgstr "Munkaterületek"
+
+msgid "Corners and gestures"
+msgstr "Sarkok és kézmozdulatok"
+
+msgid "Order of the buttons"
+msgstr "A gombok sorrendje"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Válasszon egy gombot, majd mozgassa a nyilakkal, vagy vegye le."
+
+msgid "Double click on the title"
+msgstr "Dupla kattintás a címsoron"
+
+msgid "Middle click on the title"
+msgstr "Középső kattintás a címsoron"
+
+msgid "Right click on the title"
+msgstr "Jobb kattintás a címsoron"
+
+msgid "Wheel on the title"
+msgstr "Görgő a címsoron"
+
+msgid "Fill the screen"
+msgstr "Képernyő kitöltése"
+
+msgid "Roll up"
+msgstr "Címsorba gördítés"
+
+msgid "Put away"
+msgstr "Kis méretre"
+
+msgid "Behind the others"
+msgstr "A többi mögé"
+
+msgid "Always on top"
+msgstr "Mindig felül"
+
+msgid "On all workspaces"
+msgstr "Minden munkaterületen"
+
+msgid "Menu of the window"
+msgstr "Az ablak menüje"
+
+msgid "Move"
+msgstr "Áthelyezés"
+
+msgid "Change the size"
+msgstr "Átméretezés"
+
+msgid "To another workspace"
+msgstr "Másik munkaterületre"
+
+msgid "To the next screen"
+msgstr "A következő képernyőre"
+
+msgid "Icon of the program"
+msgstr "A program ikonja"
+
+msgid "Key for moving a window anywhere"
+msgstr "Billentyű az ablak bárhonnan való mozgatásához"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Tartsa lenyomva és húzza: a bal gomb mozgatja az ablakot, a jobb átméretezi."
+
+msgid "Width of the edge for resizing"
+msgstr "Az átméretező szegély szélessége"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "A programok nem kerülhetnek maguktól előtérbe"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Ehelyett a sáv mutatja, melyik ablak kér figyelmet."
+
+msgid "Alt+Tab shows"
+msgstr "Az Alt+Tab ezt mutatja"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Az Alt+Tab minden munkaterületet bejár"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Az Alt+Tab ezen a képernyőn marad"
+
+msgid "Alt+Tab appears after"
+msgstr "Az Alt+Tab megjelenése ennyi után"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "A sávon csak e munkaterület ablakai"
+
+msgid "Names of the workspaces"
+msgstr "A munkaterületek nevei"
+
+msgid "The first one comes after the last"
+msgstr "Az utolsó után az első jön"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Ablak oldalra húzása munkaterületet vált"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Tartsa az ablakot egy pillanatig a képernyő bal vagy jobb szélén."
+
+msgid "The corners of the screen do something"
+msgstr "A képernyősarkok műveletet indítanak"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Vigye a mutatót egy sarokba. Teljes képernyős programnál nem történik semmi."
+
+msgid "Corner"
+msgstr "Sarok"
+
+msgid "The pointer waits in the corner for"
+msgstr "A mutató a sarokban vár"
+
+msgid "Gestures on the touchpad"
+msgstr "Kézmozdulatok az érintőpadon"
+
+msgid "Fingers"
+msgstr "Ujjak"
+
+msgid "Swipe left"
+msgstr "Húzás balra"
+
+msgid "Swipe right"
+msgstr "Húzás jobbra"
+
+msgid "Swipe up"
+msgstr "Húzás felfelé"
+
+msgid "Swipe down"
+msgstr "Húzás lefelé"
+
+msgid "Pinch together"
+msgstr "Összecsippentés"
+
+msgid "Spread apart"
+msgstr "Széthúzás"
+
+msgid "Rest and hold"
+msgstr "Rátenni és tartani"
+
+msgid "Edge of the touchscreen"
+msgstr "Az érintőképernyő széle"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Húzza egy ujjal a szélről a képernyő belseje felé."
+
+msgid "Show the desktop"
+msgstr "Asztal megjelenítése"
+
+msgid "Next workspace"
+msgstr "Következő munkaterület"
+
+msgid "Previous workspace"
+msgstr "Előző munkaterület"
+
+msgid "Add a workspace"
+msgstr "Munkaterület hozzáadása"
+
+msgid "Remove this workspace"
+msgstr "Munkaterület eltávolítása"
+
+msgid "Sticky keys"
+msgstr "Ragadós billentyűk"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "A Shift, a Ctrl, az Alt és a Windows billentyű egy lenyomás után a következő billentyűre érvényes. Kettő rögzíti, a harmadik feloldja."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Kérdezzen öt Shift-lenyomás után"
+
+msgid "Turn on sticky keys?"
+msgstr "Bekapcsolja a ragadós billentyűket?"
+
+msgid "Turn on"
+msgstr "Bekapcsolás"
+
+msgid "Not now"
+msgstr "Most nem"
+
+msgid "Do not ask again"
+msgstr "Ne kérdezze újra"
+
+msgid "Slow keys"
+msgstr "Lassú billentyűk"
+
+msgid "Hold each key for"
+msgstr "Minden billentyűt tartani kell"
+
+msgid "Ignore repeated presses"
+msgstr "Ismételt lenyomások figyelmen kívül hagyása"
+
+msgid "Ignore the same key for"
+msgstr "Azonos billentyű figyelmen kívül hagyása"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock és Num Lock váltás jelzése"
+
+msgid "Sounds for these keys"
+msgstr "Hangok ezekhez a billentyűkhöz"
+
+msgid "Move the pointer with the number pad"
+msgstr "Mutató mozgatása a számbillentyűzettel"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Kikapcsolt Num Lock mellett: az 5 kattint, a + duplán kattint, a 0 lenyomva tart, a . elenged. / * - a bal, középső vagy jobb gombot választja."
+
+msgid "Speed with the number pad"
+msgstr "Sebesség a számbillentyűzettel"
+
+msgid "Time until full speed"
+msgstr "A teljes sebesség eléréséig"
+
+msgid "Click by resting the pointer"
+msgstr "Kattintás a mutató megállításával"
+
+msgid "Rest before the click"
+msgstr "Várakozás a kattintás előtt"
+
+msgid "Right click by holding the left button"
+msgstr "Jobb kattintás a bal gomb nyomva tartásával"
+
+msgid "Hold the button for"
+msgstr "A gombot tartani kell"
+
+msgid "Flash instead of a sound"
+msgstr "Felvillanás hang helyett"
+
+msgid "Window title"
+msgstr "Ablakcím"
+
+msgid "Whole screen"
+msgstr "Teljes képernyő"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "A Ctrl megmutatja, hol a mutató"
+
+msgid "Stronger and weaker"
+msgstr "Erősebb és gyengébb"
+
+msgid "Magnification"
+msgstr "Nagyítás mértéke"
+
+msgid "It magnifies"
+msgstr "Mit nagyítson"
+
+msgid "Around the pointer"
+msgstr "A mutató környékét"
+
+msgid "Follow what is typed"
+msgstr "Kövesse a gépelést"
+
+msgid "Click"
+msgstr "Kattintás"
+
+msgid "Double click"
+msgstr "Dupla kattintás"
+
+msgid "Right click"
+msgstr "Jobb kattintás"
+
+msgid "Drag"
+msgstr "Húzás"
+
+msgid "Move away"
+msgstr "Elmozdítás"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Vezetékes hálózat"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobiladatok"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Más eszközök ezen a számítógépen át interneteznek. Közben a gép elhagyja a saját Wi-Fi-hálózatát."
+
+msgid "Connect"
+msgstr "Csatlakozás"
+
+msgid "Disconnect"
+msgstr "Bontás"
+
+msgid "Forget"
+msgstr "Elfelejtés"
+
+msgid "Connecting…"
+msgstr "Csatlakozás…"
+
+msgid "Almost there…"
+msgstr "Mindjárt kész…"
+
+msgid "Hidden network"
+msgstr "Rejtett hálózat"
+
+msgid "Name of the network"
+msgstr "A hálózat neve"
+
+msgid "Search again"
+msgstr "Újrakeresés"
+
+msgid "Searching…"
+msgstr "Keresés…"
+
+msgid "No internet"
+msgstr "Nincs internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "A számítógép csatlakozott, de a hálózat nem éri el az internetet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Ez a hálózat előbb bejelentkezést kér egy weboldalon."
+
+msgid "Open the login page"
+msgstr "Bejelentkezési oldal megnyitása"
+
+msgid "Saved"
+msgstr "Mentett"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Ennek a hálózatnak nincs jelszava. A közelben lévők talán elolvashatják, amit küld."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Ehhez a hálózathoz céges vagy iskolai fiók kell. Adja meg a hálózat részleteinél."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "A hálózat védelme elavult és könnyen feltörhető. Csak a hálózat részleteinél állítható be."
+
+msgid "Network details"
+msgstr "Hálózat részletei"
+
+msgid "The connection did not work. Try again."
+msgstr "A csatlakozás nem sikerült. Próbálja újra."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "A hálózat elutasította a számítógépet. Lehet, hogy hibás a jelszó, vagy túl messze a hálózat."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "A hálózat nem válaszol. A router újraindítása segíthet."
+
+msgid "This network is not nearby any more."
+msgstr "Ez a hálózat már nincs a közelben."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Nincs engedélye ezt módosítani. Forduljon a számítógép gondozójához."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "A hálózati szolgáltatás nem válaszol. Próbálja újra kicsit később."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Itt nem lehet hálózatot választani, mert a NetworkManager nem fut ezen a számítógépen."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Ebben a számítógépben nincs Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Egy billentyű vagy kapcsoló a gépen kikapcsolta a Wi-Fit."
+
+msgid "The password has at least 8 characters."
+msgstr "A jelszó legalább 8 karakteres."
+
+msgid "No cable"
+msgstr "Nincs kábel"
+
+msgid "All networks"
+msgstr "Minden hálózat"
+
+msgid "No networks nearby"
+msgstr "Nincs hálózat a közelben"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Ez a VPN úgy kéri a jelszót, hogy az itt nem jeleníthető meg. Mentse a jelszót a hálózat részleteinél, majd kapcsolja be újra a VPN-t."
+
+msgid "Private key"
+msgstr "Titkos kulcs"
+
+msgid "Password of the certificate"
+msgstr "A tanúsítvány jelszava"
+
+msgid "Show the password"
+msgstr "Jelszó megjelenítése"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "My shortcuts"
+msgstr "Saját gyorsbillentyűk"
+
+msgid "New shortcut"
+msgstr "Új gyorsbillentyű"
+
+msgid "Press the new keys"
+msgstr "Nyomja le az új billentyűket"
+
+msgid "Esc cancels."
+msgstr "Az Esc megszakítja."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Válassza ki itt a nyomva tartott billentyűket, majd nyomja le az utolsót."
+
+msgid "Used by: {}"
+msgstr "Használja: {}"
+
+msgid "Take over"
+msgstr "Átvétel"
+
+msgid "Other keys"
+msgstr "Más billentyűk"
+
+msgid "Use anyway"
+msgstr "Mégis ez"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Sok alkalmazás maga is használja ezeket a billentyűket. Ezután nem kapják meg őket."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Ez a billentyű gépelésre való. Tartsa vele a Ctrl, az Alt vagy a Super billentyűt."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "A Ctrl+Alt+F1–F12 magáé a rendszeré. Ezekkel lehet kijutni, ha lefagy a képernyő."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Ezek a billentyűk a billentyűzet nyelvét váltják. A Billentyűzet oldalon ehhez mások is vannak."
+
+msgid "Change"
+msgstr "Módosítás"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Add other keys"
+msgstr "További billentyűk hozzáadása"
+
+msgid "Set back to"
+msgstr "Visszaállítás erre:"
+
+msgid "Set all shortcuts back"
+msgstr "Minden gyorsbillentyű visszaállítása"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Az asztal billentyűi olyanok lesznek, mint az első napon. A saját gyorsbillentyűk ott maradnak, ahol szabadok a billentyűik."
+
+msgid "Open an app"
+msgstr "Alkalmazás megnyitása"
+
+msgid "Open a page or turn a switch"
+msgstr "Oldal megnyitása vagy kapcsoló átváltása"
+
+msgid "Such as: firefox --private-window"
+msgstr "Például: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Ilyen program nincs ezen a számítógépen."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "A ~/.config/labwc/rc.xml fájl a sajátja, ezért az itteni módosítások nem érvényesek."
+
+msgid "Louder"
+msgstr "Hangosabban"
+
+msgid "Quieter"
+msgstr "Halkabban"
+
+msgid "Sound off or on"
+msgstr "Hang ki vagy be"
+
+msgid "Play or pause"
+msgstr "Lejátszás vagy szünet"
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Next track"
+msgstr "Következő szám"
+
+msgid "Previous track"
+msgstr "Előző szám"
+
+msgid "Brighter screen"
+msgstr "Világosabb képernyő"
+
+msgid "Darker screen"
+msgstr "Sötétebb képernyő"
+
+msgid "Previous window"
+msgstr "Előző ablak"
+
+msgid "Screenshot of the whole screen"
+msgstr "A teljes képernyő képe"
+
+msgid "Show the window put aside"
+msgstr "A félretett ablak megjelenítése"
+
+msgid "Calculator"
+msgstr "Számológép"
+
+msgid "Documents"
+msgstr "Dokumentumok"
+
+msgid "Spreadsheets"
+msgstr "Táblázatok"
+
+msgid "Presentations"
+msgstr "Bemutatók"
+
+msgid "Source code"
+msgstr "Forráskód"
+
+msgid "Files open with"
+msgstr "Fájlok megnyitása ezzel"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Ezek bejelentkezéskor indulnak. Kapcsolja ki, amire nincs szüksége: a gép hamarabb elkészül."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Ezt az asztal maga végzi, ezért kikapcsolva marad"
+
+msgid "From the system"
+msgstr "A rendszertől"
+
+msgid "Wait before it starts"
+msgstr "Várakozás indítás előtt"
+
+msgid "Start now"
+msgstr "Indítás most"
+
+msgid "{} s"
+msgstr "{} mp"
+
+msgid "What is plugged in"
+msgstr "Csatlakoztatott eszközök"
+
+msgid "When a USB drive comes"
+msgstr "USB-meghajtó csatlakoztatásakor"
+
+msgid "When a memory card comes"
+msgstr "Memóriakártya behelyezésekor"
+
+msgid "When a disc comes"
+msgstr "Lemez behelyezésekor"
+
+msgid "When a camera comes"
+msgstr "Fényképezőgép csatlakoztatásakor"
+
+msgid "When a phone or player comes"
+msgstr "Telefon vagy lejátszó csatlakoztatásakor"
+
+msgid "Open the folder"
+msgstr "Mappa megnyitása"
+
+msgid "Do nothing"
+msgstr "Ne tegyen semmit"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Csatlakoztatva. Megnyitja?"
+
+msgid "You can take it out now."
+msgstr "Most már kiveheti."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Még használja: {}. Zárja be, és próbálja újra."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Egy program még használja. Zárja be a fájljait, és próbálja újra."
+
+msgid "Please wait, leave it in"
+msgstr "Kérem, várjon, ne vegye ki"
+
+msgid "Locked with a password"
+msgstr "Jelszóval zárolva"
+
+msgid "Password for {}"
+msgstr "Jelszó ehhez: {}"
+
+msgid "It could not be opened."
+msgstr "Nem sikerült megnyitni."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Nem sikerült kiadni. Hagyja bent, és próbálja újra."
+
+msgid "USB drive"
+msgstr "USB-meghajtó"
+
+msgid "Memory card"
+msgstr "Memóriakártya"
+
+msgid "Disc"
+msgstr "Lemez"
+
+msgid "Camera"
+msgstr "Fényképezőgép"
+
+msgid "Phone or player"
+msgstr "Telefon vagy lejátszó"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Select all"
+msgstr "Az összes kijelölése"
+
+msgid "New folder"
+msgstr "Új mappa"
+
+msgid "New document"
+msgstr "Új dokumentum"
+
+msgid "Empty document"
+msgstr "Üres dokumentum"
+
+msgid "Sort by"
+msgstr "Rendezés eszerint"
+
+msgid "Kind"
+msgstr "Típus"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Keep the icons sorted"
+msgstr "Ikonok rendezve tartása"
+
+msgid "Close the gaps"
+msgstr "Hézagok megszüntetése"
+
+msgid "Delete forever"
+msgstr "Végleges törlés"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}” törlődni fog. Ez nem vonható vissza."
+
+msgid "There is no trash for this place."
+msgstr "Ehhez a helyhez nincs Kuka."
+
+msgid "{} and more: {}"
+msgstr "{} és még: {}"
+
+msgid "This name is already there"
+msgstr "Ez a név már létezik"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nHa lecseréli, a régi a Kukába kerül."
+
+msgid "Keep both"
+msgstr "Mindkettő megtartása"
+
+msgid "Replace"
+msgstr "Csere"
+
+msgid "Skip"
+msgstr "Kihagyás"
+
+msgid "Copying …"
+msgstr "Másolás …"
+
+msgid "Moving …"
+msgstr "Áthelyezés …"
+
+msgid "This did not work"
+msgstr "Ez nem sikerült"
+
+msgid "You do not have the right to do this."
+msgstr "Ehhez nincs jogosultsága."
+
+msgid "The disk is full."
+msgstr "A lemez megtelt."
+
+msgid "It is no longer there."
+msgstr "Már nincs ott."
+
+msgid "A folder cannot go into itself."
+msgstr "Mappa nem kerülhet saját magába."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Ez nem lehet név. Nem lehet üres, és nem tartalmazhat „/” jelet."
+
+msgid "{} more"
+msgstr "Még {}"
+
+msgid "Drives and USB sticks"
+msgstr "Meghajtók és pendrive-ok"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Ezek a fájlok mellett, az asztalon jelennek meg."
+
+msgid "Screen with the icons"
+msgstr "Az ikonok képernyője"
+
+msgid "Show messages with mako"
+msgstr "Üzenetek megjelenítése mako programmal"
+
+msgid "Numbers on the icons of programs"
+msgstr "Számok a programok ikonjain"
+
+msgid "Do not disturb at set times"
+msgstr "Ne zavarjanak megadott időben"
+
+msgid "Starts at"
+msgstr "Kezdete"
+
+msgid "Ends at"
+msgstr "Vége"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ne zavarjanak képernyőmegosztás közben"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ne zavarjanak teljes képernyős programnál"
+
+msgid "Every program that sends something appears here."
+msgstr "Itt megjelenik minden program, amely küld valamit."
+
+msgid "Allow messages"
+msgstr "Üzenetek engedélyezése"
+
+msgid "Show on the screen"
+msgstr "Megjelenítés a képernyőn"
+
+msgid "Play a sound"
+msgstr "Hang lejátszása"
+
+msgid "Show the text on the lock screen"
+msgstr "Szöveg a zárképernyőn"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "„Ne zavarjanak” alatt is jelenjen meg"
+
+msgid "Only in the list"
+msgstr "Csak a listában"
+
+msgid "Now"
+msgstr "Épp most"
+
+msgid "{} min ago"
+msgstr "{} perce"
+
+msgid "{} h ago"
+msgstr "{} órája"
+
+msgid "Remove all"
+msgstr "Összes eltávolítása"
+
+msgid "Reply"
+msgstr "Válasz"
+
+msgid "Send"
+msgstr "Küldés"
+
+msgid "Louder than 100 %"
+msgstr "100 %-nál hangosabban"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Halk felvételekhez jó. Mások torzak lehetnek."
+
+msgid "Balance left and right"
+msgstr "Bal–jobb egyensúly"
+
+msgid "Connector"
+msgstr "Csatlakozó"
+
+msgid "Test the speakers"
+msgstr "Hangszórók kipróbálása"
+
+msgid "Front left"
+msgstr "Bal első"
+
+msgid "Front right"
+msgstr "Jobb első"
+
+msgid "Center"
+msgstr "Középső"
+
+msgid "Bass"
+msgstr "Mélyhang"
+
+msgid "Side left"
+msgstr "Bal oldalsó"
+
+msgid "Side right"
+msgstr "Jobb oldalsó"
+
+msgid "Back left"
+msgstr "Bal hátsó"
+
+msgid "Back right"
+msgstr "Jobb hátsó"
+
+msgid "What it hears now"
+msgstr "Amit most hall"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Hogyan működjön az eszköz: a mikrofonjával vagy anélkül, vagy HDMI-n át."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "A most lejátszó vagy felvevő alkalmazások. Kattintással másik eszközt választhat."
+
+msgid "Like all others"
+msgstr "Mint a többi"
+
+msgid "The sound does not answer"
+msgstr "A hangrendszer nem válaszol"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "A PipeWire nem fut. Általában bejelentkezéskor indul, és ez az oldal frissül, amint elérhető."
+
+msgid "Sound of a notification"
+msgstr "Értesítés hangja"
+
+msgid "Sound at login"
+msgstr "Bejelentkezés hangja"
+
+msgid "Sound at logout"
+msgstr "Kijelentkezés hangja"
+
+msgid "Sound when plugged in"
+msgstr "Eszköz csatlakoztatásának hangja"
+
+msgid "Sound when pulled out"
+msgstr "Eszköz kihúzásának hangja"
+
+msgid "Sound of an empty battery"
+msgstr "Lemerült akkumulátor hangja"
+
+msgid "Sound of a screenshot"
+msgstr "Képernyőkép hangja"
+
+msgid "Sound of louder and quieter"
+msgstr "Hangerő-állítás hangja"
+
+msgid "Sound of the timer"
+msgstr "Időzítő hangja"
+
+msgid "Usual sound"
+msgstr "Szokásos hang"
+
+msgid "No sound"
+msgstr "Nincs hang"
+
+msgid "Choose a file"
+msgstr "Fájl választása"
+
+msgid "{} uses the microphone"
+msgstr "{} használja a mikrofont"
+
+msgid "{} uses the camera"
+msgstr "{} használja a kamerát"
+
+msgid "Position in the song"
+msgstr "Pozíció a számban"
+
+msgid "Time to think again before the end"
+msgstr "Gondolkodási idő a befejezés előtt"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Leállítás, újraindítás és kijelentkezés előtt. 0 esetén azonnal megtörténik."
+
+msgid "Shut the computer down?"
+msgstr "Leállítja a számítógépet?"
+
+msgid "Restart the computer?"
+msgstr "Újraindítja a számítógépet?"
+
+msgid "Log out?"
+msgstr "Kijelentkezik?"
+
+msgid "By itself in {} s"
+msgstr "Magától {} mp múlva"
+
+msgid "The programs are closing…"
+msgstr "A programok bezárulnak…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Ezek még nyitva vannak. Lehet, hogy van bennük nem mentett tartalom."
+
+msgid "Something still works and asks to wait."
+msgstr "Valami még dolgozik, és várakozást kér."
+
+msgid "Do it anyway"
+msgstr "Mégis folytatás"
+
+msgid "Stay"
+msgstr "Maradok"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Újraindítás a firmware beállításaiba"
+
+msgid "Restart into {}"
+msgstr "Újraindítás ide: {}"
+
+msgid "Switch to another person"
+msgstr "Váltás másik felhasználóra"
+
+msgid "Copy a report about this computer"
+msgstr "Jelentés másolása erről a számítógépről"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardver és verziók a segítőknek. Nevek, sorozatszámok és címek nincsenek benne."
+
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Weak"
+msgstr "Gyenge"
+
+msgid "Fair"
+msgstr "Közepes"
+
+msgid "Good"
+msgstr "Jó"
+
+msgid "Strong"
+msgstr "Erős"
+
+msgid "Touchpad"
+msgstr "Érintőpad"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Érintőpad ki, amíg van egér"
+
+msgid "Speed of the touchpad"
+msgstr "Érintőpad sebessége"
+
+msgid "Faster with a quick finger"
+msgstr "Gyors ujjnál gyorsabb"
+
+msgid "Page follows the fingers"
+msgstr "Az oldal követi az ujjakat"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Az érintőpad görgetési sebessége"
+
+msgid "Scroll with"
+msgstr "Görgetés ezzel"
+
+msgid "Two fingers"
+msgstr "Két ujj"
+
+msgid "The edge"
+msgstr "A széle"
+
+msgid "Right click on the touchpad"
+msgstr "Jobb kattintás az érintőpadon"
+
+msgid "In the corner"
+msgstr "A sarokban"
+
+msgid "Tap, then hold to drag"
+msgstr "Koppintás, majd tartás a húzáshoz"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "A húzás az ujj felemelése után is folytatódik"
+
+msgid "Distance before dragging starts"
+msgstr "Távolság a húzás kezdete előtt"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Görgetés mozgatással, lenyomott középső gombbal"
+
+msgid "The touchscreen is"
+msgstr "Az érintőképernyő"
+
+msgid "Pen and tablet"
+msgstr "Toll és rajztábla"
+
+msgid "The pen writes on"
+msgstr "A toll erre ír"
+
+msgid "Tablet for the left hand"
+msgstr "Rajztábla bal kézhez"
+
+msgid "Pressure for a thick line"
+msgstr "Nyomás a vastag vonalhoz"
+
+msgid "Light"
+msgstr "Enyhe"
+
+msgid "Lower button of the pen"
+msgstr "A toll alsó gombja"
+
+msgid "Upper button of the pen"
+msgstr "A toll felső gombja"
+
+msgid "Middle click"
+msgstr "Középső kattintás"
+
+msgid "The pen moves like a mouse"
+msgstr "A toll egérként mozog"
+
+msgid "Speed of the pen as a mouse"
+msgstr "A toll sebessége egérként"
+
+msgid "Unused at the left"
+msgstr "Kihagyott sáv balra"
+
+msgid "Unused at the top"
+msgstr "Kihagyott sáv fent"
+
+msgid "Width in use"
+msgstr "Használt szélesség"
+
+msgid "Height in use"
+msgstr "Használt magasság"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm szélesség vagy magasság a rajztábla végéig tart."
+
+msgid "Try the pen here"
+msgstr "Próbálja ki itt a tollat"
+
+msgid "Turn the picture with the computer"
+msgstr "A kép elfordul a géppel"
+
+msgid "Brightness follows the room"
+msgstr "A fényerő a helyiséghez igazodik"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Sötét szobában a képernyő elsötétül, de sosem lesz világosabb, mint ahogy beállította."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Engedélyezi ezt a Thunderbolt-eszközt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Egy ilyen eszköz a teljes memóriát olvashatja. Csak azt engedélyezze, amiben megbízik."
+
+msgid "Once"
+msgstr "Egyszer"
+
+msgid "Always"
+msgstr "Mindig"
+
+msgid "Allowed"
+msgstr "Engedélyezve"
+
+msgid "Nothing was plugged in yet"
+msgstr "Még semmit sem csatlakoztattak"
+
+msgid "Printing"
+msgstr "Nyomtatás"
+
+msgid "Waiting to print"
+msgstr "Nyomtatásra vár"
+
+msgid "The printer has no paper"
+msgstr "A nyomtatóban nincs papír"
+
+msgid "Paper is stuck in the printer"
+msgstr "Elakadt a papír a nyomtatóban"
+
+msgid "The printer has no ink"
+msgstr "A nyomtatóban nincs tinta"
+
+msgid "The printer is low on ink"
+msgstr "A nyomtatóban kevés a tinta"
+
+msgid "The printer is open"
+msgstr "A nyomtató nyitva van"
+
+msgid "The printer does not answer"
+msgstr "A nyomtató nem válaszol"
+
+msgid "The printer needs you"
+msgstr "A nyomtató beavatkozást kér"
+
+msgid "The printer is paused"
+msgstr "A nyomtató szünetel"
+
+msgid "Graphics cards"
+msgstr "Videokártyák"
+
+msgid "Draws the desktop"
+msgstr "Az asztalt rajzolja"
+
+msgid "For games and large programs"
+msgstr "Játékokhoz és nagy programokhoz"
+
+msgid "Appointments"
+msgstr "Időpontok"
+
+msgid "New appointment"
+msgstr "Új időpont"
+
+msgid "What is it?"
+msgstr "Miről van szó?"
+
+msgid "All day"
+msgstr "Egész nap"
+
+msgid "Begins"
+msgstr "Kezdete"
+
+msgid "Ends"
+msgstr "Vége"
+
+msgid "Nothing planned"
+msgstr "Nincs terv"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Remind me of appointments"
+msgstr "Emlékeztessen az időpontokra"
+
+msgid "So long before"
+msgstr "Ennyivel előtte"
+
+msgid "Calendars from the web"
+msgstr "Webes naptárak"
+
+msgid "Address of a calendar"
+msgstr "Egy naptár címe"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Óránként olvassa be, de energiatakarékos módban és fizetős hálózaton nem."
+
+msgid "There is no calendar at this address"
+msgstr "Ezen a címen nincs naptár"
+
+msgid "Folder with calendars"
+msgstr "Naptárakat tartalmazó mappa"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Az ide tett .ics végű fájlok megjelennek a naptárban."
+
 msgid "It did not work: {}"
 msgstr "Nem sikerült: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Ehhez a teljes Undora OS, az „undora“ csomag szükséges. Itt csak a
 
 msgid "Install"
 msgstr "Telepítés"
-
-msgid "Not now"
-msgstr "Most nem"
 
 msgid "Installing {} …"
 msgstr "Telepítés: {} …"
@@ -1086,3 +2481,15 @@ msgstr "A rendszer üzenete"
 
 msgid "Choose a password first"
 msgstr "Előbb válasszon jelszót"
+
+msgid "A picture that is there already"
+msgstr "Egy már meglévő kép"
+
+msgid "Take one with the camera"
+msgstr "Fénykép készítése kamerával"
+
+msgid "Look into the camera…"
+msgstr "Nézzen a kamerába…"
+
+msgid "Once more"
+msgstr "Még egyszer"

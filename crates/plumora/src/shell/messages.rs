@@ -40,6 +40,7 @@ impl Shell {
         if has_back {
             let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
             let r = spot(ui, "back", back, false);
+            named(ui, &r, self.say(Word::Back));
             let turned = self.language.starts_right();
             let icon = if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             ui.painter().icon(back.center(), 17.0, icon, color);
@@ -56,7 +57,7 @@ impl Shell {
         if !is_empty {
             let place = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
             let r = spot(ui, "clear", place, false);
-            popups::named(ui, &r, self.say(Word::RemoveAll));
+            named(ui, &r, self.say(Word::RemoveAll));
             ui.painter().icon(place.center(), 17.0, icons::TRASH, color);
             if r.clicked {
                 self.messages.clear();
@@ -87,6 +88,7 @@ impl Shell {
                     let row = rect(place.min.x, place.min.y + ROW * index as f32, place.width(), ROW - 6.0);
                     let ground = ui.surface.fill().fade(0.6);
                     ui.painter().fill(row, 10.0, ground);
+                    passage(ui, index, row);
                     let place = self.turn(row, rect(row.min.x + 10.0, row.min.y + 8.0, 32.0, 32.0));
                     if let Some(drawing) = message.picture.as_ref().and_then(|path| picture(ui, path)) {
                         ui.painter().image(place, 0.0, drawing);

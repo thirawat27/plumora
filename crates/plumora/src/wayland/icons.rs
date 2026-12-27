@@ -41,14 +41,14 @@ impl Desktop {
             let paper = spot.filter(|spot| spot.view == View::Wallpaper)?;
             let is_there = |pane: &&Pane| pane.spot.view == View::Icons && pane.canvas.is_some();
             let pane = self.panes.iter().find(is_there).filter(|pane| pane.spot.screen == paper.screen)?;
-            Some((pane.spot, self.shell.of_paper(at, pane.size.0)))
+            Some((pane.spot, self.shell.of_paper(at, pane.room().0)))
         };
         icons().map_or((spot, at), |(spot, at)| (Some(spot), at))
     }
 
     /// How wide their view is now.
     pub(super) fn icons_width(&self) -> u32 {
-        self.panes.iter().find(|pane| pane.spot.view == View::Icons).map_or(0, |pane| pane.size.0)
+        self.panes.iter().find(|pane| pane.spot.view == View::Icons).map_or(0, |pane| pane.room().0)
     }
 
     pub(super) fn icons_spot(&self) -> Option<Spot> {
@@ -84,14 +84,13 @@ impl Desktop {
         self.shell.follow_selection();
         self.shell.keep_icons();
         let paper = |pane: &&Pane| pane.spot.view == View::Wallpaper && Some(pane.spot.screen) == screen;
-        let paper =
-            self.panes.iter().find(paper).filter(|pane| pane.wallpaper.is_some()).map(|pane| pane.size);
+        let paper = self.panes.iter().find(paper).filter(|pane| pane.wallpaper.is_some()).map(Pane::room);
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Icons) else { return };
         let Some((width, _)) = paper.filter(|_| pane.canvas.is_some()) else { return };
         let (taken, away) = (self.shell.taken(pane.spot.screen), self.shell.away_on_desk(pane.spot.screen));
         self.shell.give_icons_room(
             width.saturating_sub((taken.left + taken.right + away.left + away.right) as u32),
-            pane.size.1,
+            pane.room().1,
         );
         let (width, _) = self.shell.size(View::Icons);
         if self.icons.width != width {
@@ -134,12 +133,13 @@ impl Desktop {
         if is_used(pane.spot) || pane.next().is_some() {
             return;
         }
+        let pixels = pane.pixels();
         let Some(canvas) = &mut pane.canvas else { return };
         let Some(mut ui) = canvas.ui.take() else { return };
         self.tidy.get_or_insert(Instant::now() + TIDY);
         if let (None, Some((_, kind))) = (&self.spare, &self.usual) {
             shell::forget_pictures(&mut ui.ctx);
-            forget(&mut ui, (canvas.config.width, canvas.config.height), pane.scale as f32);
+            forget(&mut ui, (canvas.config.width, canvas.config.height), pixels);
             self.spare = Some((*kind, ui));
         }
     }
