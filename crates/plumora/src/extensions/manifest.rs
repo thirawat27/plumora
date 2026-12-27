@@ -310,11 +310,11 @@ impl Right {
     }
 }
 
-/// Only what `undora contain` would open too, and no way back to the home folder.
+/// Only what `undora contain` would open too, no way back to the home folder, and no letters that hide the others.
 fn is_folder(name: &str) -> bool {
     let below = |rest: &str| {
         let is_part = |part: &str| !part.is_empty() && !part.starts_with('.');
-        rest.len() <= 200 && !rest.contains(char::is_control) && rest.split('/').all(is_part)
+        rest.len() <= 200 && clean(rest, 200) == rest && rest.split('/').all(is_part)
     };
     FOLDERS.contains(&name) || name.strip_prefix("~/").is_some_and(below)
 }
@@ -397,6 +397,16 @@ mod tests {
         assert!(is_id("org.example.hello-2"));
         for id in ["", "hello", "..", "a..b", "a/b.c", "A.b", ".a", "a.", "-a.b", "a.b c", &"a.".repeat(60)] {
             assert!(!is_id(id), "{id}");
+        }
+    }
+
+    #[test]
+    fn a_folder_is_called_like_it_is_shown() {
+        assert!(is_folder("~/Music/Old ones") && is_folder("~/เพลง/เก่า") && is_folder("~/موسيقى"));
+        for name in
+            ["~/a\u{202e}cisuM", "~/a\u{2066}b", "~/a\u{2028}b", "~/a\nb", "~/Music ", "~/../x", "~/.ssh"]
+        {
+            assert!(!is_folder(name), "{name:?}");
         }
     }
 
