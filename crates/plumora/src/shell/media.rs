@@ -401,6 +401,31 @@ mod tests {
     }
 
     #[test]
+    fn nothing_leaves_the_panel_on_a_very_low_screen() {
+        use crate::system::pipes::{Ear, Sounds};
+        let mut ctx = Context::default();
+        for (count, brightness) in [(0, None), (2, None), (3, Some(0.5))] {
+            let mut shell = Shell { screen: (910, 512), still: true, brightness, ..Default::default() };
+            shell.hear_player(Some(Player { title: "A".into(), artist: "B".into(), ..Default::default() }));
+            let ear = |number| Ear { name: format!("Call {number}"), file: String::new(), camera: false };
+            shell.sound.now =
+                Sounds { there: true, ears: (0..count).map(ear).collect(), ..Default::default() };
+            let (width, height) = shell.size(View::Quick);
+            let inside = rect(0.0, 0.0, width as f32, height as f32).shrink(MARGIN);
+            let output = frame(&mut shell, &mut ctx, View::Quick, Vec::new());
+            for draw in &output.draws.draws {
+                if let alovira::internals::paint::Op::Text { origin, layout, .. } = &draw.op {
+                    let end = *origin + layout.size;
+                    assert!(
+                        inside.contains(*origin) && inside.contains(end),
+                        "{count}: {origin:?} to {end:?}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
     fn the_calendar_fits_beside_the_card_on_a_low_screen() {
         let mut ctx = Context::default();
         for language in [0, 2, 11] {

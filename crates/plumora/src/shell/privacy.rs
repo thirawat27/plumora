@@ -69,6 +69,9 @@ impl Shell {
         let color = ui.surface.text();
         for (index, (name, icon, camera)) in self.watchers().into_iter().enumerate() {
             let line = rect(area.min.x, top + 10.0 + LINE * index as f32, area.width(), LINE - 4.0);
+            if line.max.y > area.max.y {
+                break;
+            }
             let r = spot(ui, ("watcher", index), line, true);
             let sign = self.turn(line, rect(line.min.x + 10.0, line.min.y + 5.0, 20.0, 20.0));
             match icon.as_deref().and_then(|icon| picture(ui, icon)) {

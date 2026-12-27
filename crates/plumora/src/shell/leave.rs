@@ -368,7 +368,9 @@ impl Shell {
             let r = spot(ui, ("link", index), place, false);
             let (icon, text) = match &link {
                 Link::Firmware => (icons::GEAR, self.say(Word::IntoFirmware).to_string()),
-                Link::System(_, name) => (icons::REFRESH, self.say(Word::IntoSystem).replace("{}", name)),
+                Link::System(_, name) => {
+                    (icons::REFRESH, self.say(Word::IntoSystem).replace("{}", &apart(name)))
+                }
                 Link::Switch => (icons::USER, self.say(Word::SwitchPerson).to_string()),
             };
             self.line(ui, place, icon, &text, color);
@@ -463,6 +465,11 @@ impl Shell {
 /// The line that says how many more there are, if there are.
 fn rest_height(count: usize) -> f32 {
     if count > MOST { 28.0 } else { 0.0 }
+}
+
+/// A name that keeps its own direction, so that `6.12-arch` does not become `arch-6.12` in Arabic.
+fn apart(name: &str) -> String {
+    format!("\u{2068}{name}\u{2069}")
 }
 
 #[cfg(test)]
