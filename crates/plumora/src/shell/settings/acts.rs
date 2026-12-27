@@ -324,7 +324,9 @@ impl Shell {
             }
         }
         if hands {
-            self.settings.hands.set();
+            let hands = self.settings.hands.clone();
+            hands.set();
+            self.follow_hands(&hands);
         }
         if windows {
             self.style.keep();

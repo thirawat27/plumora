@@ -626,7 +626,7 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +void
 +undora_access_defaults(void)
 +{
-+	want = (struct options){ .five = true, .speed = 800, .ramp = 800 };
++	want = (struct options){ .five = true, .signs = true, .speed = 800, .ramp = 800 };
 +}
 +
 +static int

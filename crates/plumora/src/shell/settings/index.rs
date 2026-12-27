@@ -101,7 +101,7 @@ const BESIDE: [(Page, &[Word]); 16] = [
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),
-    (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
+    (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
     (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
     (Page::Connections, &[Word::Network, Word::Bluetooth, Word::Printers]),

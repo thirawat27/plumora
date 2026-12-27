@@ -145,9 +145,10 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     if !is_login {
         desktop.pictures = Pictures::new(&globals, &handle);
         desktop.shell.has_pictures = desktop.pictures.is_some();
-        desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
-        desktop.shell.can_type = desktop.typing.is_some();
     }
+    // Also before the login: somebody who cannot use a keyboard has a password too.
+    desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
+    desktop.shell.can_type = desktop.typing.is_some();
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
             desktop.add_screen(globals.registry(), global.name, &handle);
@@ -450,6 +451,7 @@ impl Desktop {
         self.follow_views(handle);
         self.fit_panel();
         self.fit_page();
+        self.move_clicks();
         self.follow_pointer();
         self.follow_clock();
         self.place_bars(handle);
@@ -485,12 +487,14 @@ impl Desktop {
             View::Sheet,
             View::Board,
             View::Level,
+            View::Clicks,
             View::Peek,
         ] {
             let leaving = self.panes.iter().find(|pane| pane.spot.view == view).map(|pane| pane.leaving);
             let wanted = match view {
                 View::Level => self.shell.level.is_some(),
                 View::Board => self.shell.board.is_some(),
+                View::Clicks => self.shell.access.hover,
                 View::Peek => self.shell.peek.as_ref().is_some_and(|peek| peek.shown),
                 _ => self.shell.open == Some(view),
             };

@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+pub mod access;
 mod again;
 mod ai;
 mod bar;
@@ -63,7 +64,7 @@ use motion::{lively, presence};
 pub use overview::Space;
 pub use paper::{Painted, Paper, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{picture, spot, width_of, write};
+pub use parts::{label, picture, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -108,6 +109,8 @@ pub enum View {
     Sheet,
     /// The keyboard on the screen. It stays while others open.
     Board,
+    /// What a pointer that rests does next.
+    Clicks,
     Login,
 }
 
@@ -213,6 +216,7 @@ pub struct Shell {
     /// Whether the choices belong to another place now.
     pub moved: bool,
     pub level: Option<level::Level>,
+    pub access: access::Access,
     /// What is typed in the start menu.
     search: String,
     files: Files,
@@ -294,7 +298,7 @@ pub struct Shell {
 impl Shell {
     pub fn new() -> Self {
         let language = Language::of_session();
-        let shell = Self {
+        let mut shell = Self {
             apps: apps::installed(&language),
             pins: choices::pins(),
             smart: settings::is_smart(),
@@ -304,6 +308,7 @@ impl Shell {
             battery: battery(),
             ..Self::before_login()
         };
+        shell.follow_hands(&crate::system::Hands::read());
         let (dark, style) = (shell.dark, shell.style.clone());
         shell.worker.tell("look", move || look::keep_together(dark, &style));
         shell.take_old_size();
@@ -373,6 +378,7 @@ impl Shell {
             View::Emoji => (430.0, 440.0),
             View::Sheet => (900.0, 600.0),
             View::Board => self.board_size(),
+            View::Clicks => Self::clicks_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
         (fit(width, self.screen.0 as f32), fit(height, high))
@@ -476,6 +482,7 @@ impl Shell {
             View::Emoji => ("emoji", 16.0.into(), Self::show_emoji),
             View::Sheet => ("sheet", 24.0.into(), Self::show_sheet),
             View::Board => ("board", 10.0.into(), Self::show_board),
+            View::Clicks => ("clicks", 8.0.into(), Self::show_clicks),
         };
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);

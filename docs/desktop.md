@@ -106,8 +106,26 @@ all of them: what you press acts on the screen with the pointer, and the others 
 
 **The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
 Shift counts for one letter, and after a second tap until the third. The windows make room for it. It opens with
-Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. It is not
-there at the login and on the lock screen.
+Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. The
+login has it too, with a button for more contrast beside it. The lock screen has not.
+
+## Help with keys, pointer and sounds
+
+All of this is under "Accessibility" in the settings, off at first, and works in every program:
+
+- **Sticky keys**: Shift, Ctrl, Alt and the Windows key count for the next key after one press, and stay after two. The
+  third press, or two keys at once, lets them go. A sign at the top of the screen shows what is held. Shift five times
+  asks whether to turn this on, and at the login and on the lock screen does so at once.
+- **Slow keys and repeated presses**: a key counts only after a time, or not a second time too soon.
+- **The number pad moves the pointer** while Num Lock is off. 5 clicks, + clicks twice, 0 holds and . lets go. / * and -
+  choose the button.
+- **A pointer that rests clicks**, with a ring that shows how long it takes. A small panel says whether the next one is a
+  click, a double or right click, or a drag. Holding the left button can be a right click.
+- **A flash instead of a sound**, of the title of the window or the whole screen, for the bell of a program and for
+  notifications.
+- **A magnifier** around the pointer or of the whole screen, which can go where you type if an input method such as
+  fcitx tells where that is.
+- **Ctrl alone** shows rings around the pointer.
 
 ## Phones and other devices
 
@@ -138,7 +156,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
-| Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
+| Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |

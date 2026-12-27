@@ -178,6 +178,27 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    Sticky,
+    StickyAsk,
+    SlowKeys,
+    SlowTime,
+    BounceKeys,
+    BounceTime,
+    LockSign,
+    KeySounds,
+    MouseKeys,
+    MouseKeysSpeed,
+    MouseKeysRamp,
+    HoverClick,
+    HoverTime,
+    HoldClick,
+    HoldTime,
+    Flash,
+    FindPointer,
+    Magnifier,
+    MagnifierKind,
+    MagnifierSize,
+    MagnifierFocus,
 }
 
 enum Row {
@@ -254,7 +275,7 @@ pub(super) struct Settings {
     mirrors: bool,
     sound: [Vec<Device>; 2],
     hearing: Option<f32>,
-    hands: Hands,
+    pub(super) hands: Hands,
     idle: [u32; 3],
     openers: Vec<(Option<String>, Vec<String>)>,
     /// The places in `LANGUAGES` that are built, for a computer with the desktop alone.
@@ -489,6 +510,7 @@ impl Shell {
         }
         self.dark = look::is_dark();
         self.take_style(Style::read());
+        self.follow_hands(&Hands::read());
         self.set_dark(self.dark);
     }
 

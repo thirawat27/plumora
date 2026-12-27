@@ -55,6 +55,19 @@ const PADDING: f32 = 26.0;
 /// A row in the list of people, with the gap below it.
 const PERSON: f32 = 50.0;
 
+/// What helps to log in, and how the computer rests. The words of the last ones are for `systemctl`.
+const KEYS: &str = "keyboard";
+const CONTRAST: &str = "contrast";
+const WAYS: [(Icon, Word, &str); 5] = [
+    (icons::KEYBOARD, Word::Keyboard, KEYS),
+    (icons::CONTRAST, Word::Contrast, CONTRAST),
+    (icons::MOON, Word::Sleep, "suspend"),
+    (icons::REFRESH, Word::Restart, "reboot"),
+    (icons::POWER, Word::ShutDown, "poweroff"),
+];
+const WAY: f32 = 84.0;
+const WAYS_WIDTH: f32 = WAYS.len() as f32 * WAY + 12.0;
+
 impl Login {
     pub fn new() -> Self {
         let people = people(&std::fs::read_to_string("/etc/passwd").unwrap_or_default());
@@ -175,25 +188,28 @@ impl Shell {
         }
         Panel::new("login", card).corners(26.0).padding(PADDING).show(ui, |ui| self.card_of(&mut login, ui));
 
-        const WAYS: [(Icon, Word, &str); 3] = [
-            (icons::MOON, Word::Sleep, "suspend"),
-            (icons::REFRESH, Word::Restart, "reboot"),
-            (icons::POWER, Word::ShutDown, "poweroff"),
-        ];
-        const WAY: f32 = 84.0;
-        let place = rect(screen.max.x - 3.0 * WAY - 32.0, screen.max.y - 88.0, 3.0 * WAY + 12.0, 68.0);
+        let place = rect(screen.max.x - WAYS_WIDTH - 20.0, screen.max.y - 88.0, WAYS_WIDTH, 68.0);
         let place = self.turn(screen, place);
         Panel::new("ways", place).corners(18.0).padding(6.0).show(ui, |ui| {
             let (area, color) = (ui.area(), ui.surface.text());
             for (index, (icon, name, way)) in WAYS.into_iter().enumerate() {
                 let button = rect(area.min.x + WAY * index as f32, area.min.y, WAY, 56.0);
                 let button = self.turn(area, button);
-                let r = shell::spot(ui, ("way", index), button, false);
+                let on = match way {
+                    KEYS => self.board.is_some(),
+                    CONTRAST => self.contrast,
+                    _ => false,
+                };
+                let r = shell::spot(ui, ("way", index), button, on);
                 ui.painter().icon(button.center() - vec2(0.0, 9.0), 19.0, icon, color);
                 let text = rect(button.min.x + 3.0, button.min.y + 33.0, WAY - 6.0, 18.0);
-                shell::write(ui, text, self.say(name), TextStyle::new(11.5).max_lines(1), color, 0.5);
-                if r.clicked {
-                    shell::run(&["systemctl", way]);
+                shell::label(ui, text, self.say(name), TextStyle::new(11.5).max_lines(1), color, 0.5);
+                match way {
+                    _ if !r.clicked => {}
+                    KEYS => self.toggle_board(),
+                    // Until somebody has logged in, whose own choice then counts.
+                    CONTRAST => self.contrast = !self.contrast,
+                    _ => shell::run(&["systemctl", way]),
                 }
             }
         });
@@ -385,7 +401,7 @@ impl Shell {
         let all = widths.iter().map(|width| SIGN + width + GAP).sum::<f32>() - GAP;
         let place = rect(screen.min.x + 20.0, screen.max.y - 64.0, all + 32.0, 44.0);
         // On a narrow screen the buttons at the other side need the room.
-        if place.max.x > screen.max.x - 300.0 {
+        if place.max.x > screen.max.x - WAYS_WIDTH - 36.0 {
             return;
         }
         Panel::new("facts", self.turn(screen, place)).corners(18.0).padding(0.0).show(ui, |ui| {
