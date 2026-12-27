@@ -1,5 +1,5 @@
 //! The command `undora`: the tools of the desktop. What it does not know it hands to `undora-system` of the
-//! package `undora`, so that all of Undora OS has one command. It runs on Linux only: `cargo undora unit`
+//! package `undora`, so that all of Undora OS has one command. It runs on Linux only: `cargo plumora unit`
 //! tests it from Windows.
 #![cfg(target_os = "linux")]
 

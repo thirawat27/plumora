@@ -1,0 +1,17 @@
+#!/bin/sh
+# Makes the package for Debian out of what package/collect has put together, which it changes:
+# build <folder> <version> <architecture> <file.deb>
+set -eu
+umask 022
+[ $# -eq 4 ] || { sed -n '2,/^set/s/^# //p' "$0" >&2; exit 2; }
+root=$1 version=$2 architecture=$3 file=$4
+here=$(dirname "$0")
+size=$(du -sk "$root" | cut -f1)
+mkdir "$root/DEBIAN"
+for part in control postinst postrm triggers; do
+    sed -e "s/@VERSION@/$version/" -e "s/@SIZE@/$size/" -e "s/@ARCHITECTURE@/$architecture/" \
+        "$here/$part" > "$root/DEBIAN/$part"
+done
+chmod 755 "$root"/DEBIAN/p*
+(cd "$root" && find etc -type f | sed 's|^|/|' | sort) > "$root/DEBIAN/conffiles"
+dpkg-deb --root-owner-group -Zxz --build "$root" "$file"

@@ -43,6 +43,21 @@ fn home(path: &str) -> Option<PathBuf> {
     Some(Path::new(&std::env::var_os("HOME")?).join(path))
 }
 
+/// The name of the system with its version, such as `Debian GNU/Linux 13 (trixie)`.
+pub fn name() -> String {
+    ["/etc/os-release", "/usr/lib/os-release"]
+        .iter()
+        .find_map(|file| read_name(&std::fs::read_to_string(file).ok()?))
+        .unwrap_or_else(|| "Linux".to_string())
+}
+
+/// The file has the form of a shell: with quotes, without, or with a sign that is written as `\"`.
+fn read_name(text: &str) -> Option<String> {
+    let value = text.lines().find_map(|line| line.trim().strip_prefix("PRETTY_NAME="))?;
+    let name = value.trim_matches(['"', '\'']).replace('\\', "");
+    (!name.trim().is_empty()).then_some(name)
+}
+
 // ---- Languages
 
 /// The places in `LANGUAGES` of those that the system has built. The list of the languages needs it
@@ -177,6 +192,16 @@ mod tests {
         assert_eq!(read_languages("C\nC.utf8\nde_AT.utf8\nen_US.utf8\nPOSIX\nth_TH.utf8\n"), [0, 1]);
         assert!(read_languages("").is_empty());
         assert!(languages().iter().all(|index| *index < LANGUAGES.len()));
+    }
+
+    #[test]
+    fn a_system_has_a_name() {
+        let debian = "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\n";
+        assert_eq!(read_name(debian).as_deref(), Some("Debian GNU/Linux 13 (trixie)"));
+        assert_eq!(read_name("ID=arch\nPRETTY_NAME='Arch Linux'").as_deref(), Some("Arch Linux"));
+        assert_eq!(read_name("PRETTY_NAME=Alpine").as_deref(), Some("Alpine"));
+        assert!(read_name("NAME=x\nPRETTY_NAME=\"\"").is_none() && read_name("").is_none());
+        assert!(!name().is_empty());
     }
 
     #[test]

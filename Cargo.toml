@@ -7,17 +7,18 @@ members = [
     "crates/undora-icons-screen",
     "crates/undora-shared",
     "crates/undora-sounds",
-    "crates/undora-system",
     "crates/undora-wallpapers",
     "crates/undora-words",
-    "tools/undora-dev",
+    "tools/plumora-dev",
 ]
-# These run on Linux only: `undora`, `undora-shared` and `undora-system`, which `cargo undora unit` tests, and
-# `undora-desktop` and `undora-icons-screen`.
-default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undora-wallpapers", "crates/undora-words", "tools/undora-dev"]
+# A workspace of its own: see its README.
+exclude = ["experiments"]
+# These run on Linux only: `undora` and `undora-shared`, which `cargo plumora unit` tests, and `undora-desktop` and
+# `undora-icons-screen`.
+default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undora-wallpapers", "crates/undora-words", "tools/plumora-dev"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0-dev"
 edition = "2024"
 license = "GPL-3.0-only"
 rust-version = "1.92"

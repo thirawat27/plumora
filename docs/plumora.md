@@ -9,10 +9,11 @@ gets, and what it does without it. Whoever changes one side looks here first.
 | Program | Package | What it does |
 |---|---|---|
 | `/usr/bin/undora` (`crates/undora`) | `undora-desktop` | The tools of the desktop. It hands over everything else |
-| `/usr/libexec/undora-system` (`crates/undora-system`) | `undora` | Restore points, backups, accounts, AI and all that works on the whole computer |
+| `/usr/libexec/undora-system` (`crates/undora-system` in [undora-os](https://github.com/thirawat27/undora-os)) | `undora` | Restore points, backups, accounts, AI and all that works on the whole computer |
 
-`crates/undora-shared` has what both need: running other programs, windows, and `apt`. The words are those of each side: a text
-that only the system says is in `crates/undora-system/src/words.rs`, and its translations beyond the 14 languages are in
+`crates/undora-shared` has what both need: running other programs, windows, and `apt`. Undora OS takes this crate from here, from
+the same commit as the package of the desktop, so the two always fit. The words are those of each side: a text
+that only the system says is in its own repository, and its translations beyond the 14 languages are in
 `/usr/share/undora/system-words`, beside those of the desktop in `/usr/share/undora/words`. A file of a person in
 `/usr/local/share/undora/words` counts for both and comes first.
 
@@ -89,14 +90,15 @@ The package `undora` depends on `undora-desktop`, so these are always there.
   `prompt …`, and `undora-lock`.
 - `undora-session login` and `undora-desktop login` for the login screen.
 - `undora-desktop` with `ai changed`, `apps`, `actions`, `start`, `open`, `find`, `windows`, `window`, `arrange`,
-  `workspace`, `volume`, `brightness`, `dark`, `wallpaper`, `setting` and `timer`, for [the tools of an AI](ai.md).
+  `workspace`, `volume`, `brightness`, `dark`, `wallpaper`, `setting` and `timer`, for [the tools of an AI](https://github.com/thirawat27/undora-os/blob/main/docs/ai.md).
 - The polkit actions `org.undora.as-admin` and `org.undora.set-own`, which let `/usr/bin/undora` through.
 - `undora send` waits at the ports 47800 to 47809, which the firewall leaves open.
 
 ## Versions and updates
 
-- `undora` needs `undora-desktop` in the same version. `undora-desktop` never needs `undora`; it only says
-  `Breaks: undora (<< its own version)`.
+- Plumora and Undora OS count their versions apart. `undora` needs the `undora-desktop` with which it was built, or a newer
+  one. `undora-desktop` never needs `undora`; it only says `Breaks: undora (<< 0.2.0~)`, the first version with
+  `undora-system`. Raise that number only when this contract changes in a way that an older `undora` cannot follow.
 - So `apt` unpacks `undora` first. Until the desktop follows, the old `/usr/bin/undora` works together with the new
   `undora-system`: an `undora` of 0.1 still does everything itself. The other way round, the services, the firewall and
   the hooks of `apt` would call a program that is not there yet. `dpkg` refuses to install that.

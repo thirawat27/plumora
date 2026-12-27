@@ -147,7 +147,7 @@ fn address(path: &Path) -> String {
 mod tests {
     use super::*;
 
-    const LAYOUT: &str = include_str!("../../../image/mkosi.extra/etc/xdg/undora/gtklock/undora.ui");
+    const LAYOUT: &str = include_str!("../../../files/etc/xdg/undora/gtklock/undora.ui");
 
     #[test]
     fn a_name_cannot_break_the_layout() {

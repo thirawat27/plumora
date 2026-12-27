@@ -1,7 +1,7 @@
-# Plumora, the desktop of Undora OS
+# The desktop
 
-Last updated: 2026-12-26. What the desktop can do, what every page of the settings holds, and all keys.
-The programs that belong to the system, such as backups and trying a program out, are in [The tools](tools.md).
+Last updated: 2026-12-27. What the desktop can do, what every page of the settings holds, and all keys.
+The programs that belong to the system, such as backups and trying a program out, are in [The tools](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
 
 - [The parts of the desktop](#the-parts-of-the-desktop)
 - [Windows and workspaces](#windows-and-workspaces)
@@ -111,7 +111,7 @@ there at the login and on the lock screen.
 
 ## Phones and other devices
 
-- **Send to a phone:** right-click a file and scan the QR code. It needs no app ([how](tools.md)).
+- **Send to a phone:** right-click a file and scan the QR code. It needs no app ([how](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md)).
 - **Connect my devices** in the settings turns on KDE Connect: pair a phone with its app, send files both ways, see its
   messages and make it ring. Off at first, because it waits for connections from your network. Using the phone as a mouse
   is not expected to work here.
@@ -214,7 +214,7 @@ does not touch it.
 
 Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a
 task manager, the store and a terminal. All of them come from Debian and can be removed or replaced. The store and `apt`
-bring everything else from Debian; Flathub, non-free programs and Windows programs can be [turned on](tools.md).
+bring everything else from Debian; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
 
 ## Languages
 
@@ -236,7 +236,7 @@ Thai and Vietnamese.
   programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
   `/usr/local/share/undora/words/` under the code of the language, such as `sw.po`, translate as much as you like, and log
   in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
-  as those about backups, are in [a file of their own](../crates/undora-system/new-language.po); add them at the end of yours.
+  as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
   Send it to the project, and everybody gets it.
 - In a terminal the commands speak English on a Thai system, because Thai does not fit its cells well.
   `touch ~/.config/undora-thai-terminal` changes that.

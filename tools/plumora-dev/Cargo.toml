@@ -1,6 +1,6 @@
 [package]
-name = "undora-dev"
-description = "Builds, runs and tests the Undora OS image"
+name = "plumora-dev"
+description = "Builds and tests Plumora and its packages"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

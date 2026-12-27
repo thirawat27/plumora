@@ -2016,6 +2016,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
+name = "plumora-dev"
+version = "0.2.0-dev"
+dependencies = [
+ "undora-words",
+]
+
+[[package]]
 name = "png"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2359,15 +2366,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_spanned"
-version = "1.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
-dependencies = [
- "serde_core",
-]
-
-[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2668,21 +2666,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "toml"
-version = "1.2.3+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
-dependencies = [
- "indexmap",
- "serde_core",
- "serde_spanned",
- "toml_datetime",
- "toml_parser",
- "toml_writer",
- "winnow",
-]
-
-[[package]]
 name = "toml_datetime"
 version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2711,12 +2694,6 @@ checksum = "0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a"
 dependencies = [
  "winnow",
 ]
-
-[[package]]
-name = "toml_writer"
-version = "1.2.0+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tracing"
@@ -2779,18 +2756,18 @@ dependencies = [
 
 [[package]]
 name = "undora"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "undora-shared",
 ]
 
 [[package]]
 name = "undora-cursors"
-version = "0.1.0"
+version = "0.2.0-dev"
 
 [[package]]
 name = "undora-desktop"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "alovira",
  "png",
@@ -2808,47 +2785,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "undora-dev"
-version = "0.1.0"
-dependencies = [
- "undora-words",
-]
-
-[[package]]
 name = "undora-icons-screen"
-version = "0.1.0"
+version = "0.2.0-dev"
 
 [[package]]
 name = "undora-shared"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "undora-words",
 ]
 
 [[package]]
 name = "undora-sounds"
-version = "0.1.0"
-
-[[package]]
-name = "undora-system"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "toml",
- "undora-shared",
-]
+version = "0.2.0-dev"
 
 [[package]]
 name = "undora-wallpapers"
-version = "0.1.0"
+version = "0.2.0-dev"
 dependencies = [
  "png",
 ]
 
 [[package]]
 name = "undora-words"
-version = "0.1.0"
+version = "0.2.0-dev"
 
 [[package]]
 name = "unicode-bidi"

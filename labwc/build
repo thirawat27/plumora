@@ -31,7 +31,7 @@ inside() {
             --wrap-mode=nodownload $options && ninja -j "$(nproc)" -C "/tmp/build-$name" install; } \
             > "/tmp/$name.log" 2>&1 </dev/null || { tail -n 40 "/tmp/$name.log" >&2; exit 1; }
         for license in "$source/LICENSE" "$source/COPYING"; do
-            [ ! -f "$license" ] || install -D -m 644 "$license" "$result/share/doc/undora/labwc/$name"
+            [ ! -f "$license" ] || install -D -m 644 "$license" "$result/share/doc/undora-desktop/labwc/$name"
         done
     done
     install -D -m 755 -t "$result/lib/undora/labwc/bin" "$prefix/bin/labwc"

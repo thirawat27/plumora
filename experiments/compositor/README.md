@@ -3,8 +3,8 @@
 A small Wayland compositor in Rust on [Smithay](https://github.com/Smithay/smithay) 0.7.1. It opens a window in another
 session and shows one program in it, which gets the keyboard and the pointer. The session ends with that program.
 
-It is **not a part of Undora OS**, which uses labwc. This folder is a workspace of its own, so no build, image or package of
-Undora contains it. Why it exists, what it has cost and what comes next is in
+It is **not a part of Plumora**, which uses labwc. This folder is a workspace of its own, so no build and no package
+contains it. Why it exists, what it has cost and what comes next is in
 [the design of the next Plumora](../../docs/superpowers/specs/2026-12-27-plumora-next-design.md).
 
 ## Run it

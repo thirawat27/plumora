@@ -1,0 +1,78 @@
+# Checks every change: first the code, then the package, which is installed on a plain Debian and removed again.
+# How Plumora behaves in a whole system is checked in thirawat27/undora-os, in virtual machines.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # release.yml runs the same checks.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target x86_64-unknown-linux-musl && rustup default stable
+      # Without this library the tests of the keyboard would skip themselves.
+      - name: Install the keyboard library
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libxkbcommon0 xkb-data
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: code-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --exclude undora --exclude undora-shared --locked
+      - run: cargo plumora unit
+
+  package:
+    needs: code
+    strategy:
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04, folder: plumora }
+          - { architecture: arm64, runner: ubuntu-24.04-arm, folder: plumora/arm64 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    # The package is made with the tools of Debian trixie, whatever the runner is.
+    container:
+      image: debian:trixie
+      options: --privileged
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/tools
+      - name: Build the package
+        run: cargo plumora package ${{ matrix.architecture }}
+      - name: Install it on a plain Debian, and remove it
+        run: sh tools/check-desktop-package.sh ~/.cache/${{ matrix.folder }}/undora-desktop_*.deb ~/plain
+      - name: Collect the package
+        run: mkdir out && cp ~/.cache/${{ matrix.folder }}/undora-desktop_*.deb out/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.architecture }}
+          path: out
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

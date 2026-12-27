@@ -8,27 +8,6 @@ root=$1
 here=$(dirname "$0")
 share=$root/usr/share
 
-# Our settings for programs count only in our desktop: see undora-session. On Undora OS they are also
-# for programs without its variables, such as those of root.
-sed 's/:Undora\]$/]/' "$share/glib-2.0/schemas/90_undora.gschema.override" \
-    > "$share/glib-2.0/schemas/91_undora-system.gschema.override"
-ln -s undora/mimeapps.list "$root/etc/xdg/mimeapps.list"
-mkdir "$root/etc/xdg/gtk-3.0"
-ln -s ../undora/gtk-3.0/settings.ini "$root/etc/xdg/gtk-3.0/settings.ini"
-
-# GLib leaves a program in English as a whole if it has no words of its own in the language, also
-# the dialogs that GTK has translated. An empty catalog is enough for the one that opens files. These
-# are the languages of ours for which Debian has none.
-for language in ar ko th vi; do
-    mkdir -p "$share/locale/$language/LC_MESSAGES"
-    # One entry, the header: its original is empty, its translation is 40 bytes long.
-    {
-        printf '\336\022\004\225\000\000\000\000\001\000\000\000\034\000\000\000\044\000\000\000'
-        printf '\000\000\000\000\054\000\000\000\000\000\000\000\054\000\000\000\050\000\000\000\055\000\000\000'
-        printf '\000Content-Type: text/plain; charset=UTF-8\n\000'
-    } > "$share/locale/$language/LC_MESSAGES/xdg-desktop-portal-gtk.mo"
-done
-
 # The pictures come from drawings.
 draw() { rsvg-convert --width "$2" --height "$3" --output "$4" "$1"; }
 for size in 16 24 32 48 64 128 256 512; do

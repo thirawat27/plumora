@@ -4,7 +4,7 @@ Architecture: @ARCHITECTURE@
 Section: x11
 Priority: optional
 Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
-Homepage: https://github.com/thirawat27/undora-os
+Homepage: https://github.com/thirawat27/plumora
 Installed-Size: @SIZE@
 Depends: cliphist, dbus-user-session, dconf-gsettings-backend, fontconfig, fonts-noto-core, foot, fuzzel, grim,
  gsettings-desktop-schemas, gtklock, labwc, libc6, libegl1, libglib2.0-bin, libnotify-bin, libpam-systemd,
@@ -18,7 +18,7 @@ Recommends: 7zip, atril, brightnessctl, bubblewrap, celluloid, firefox-esr, font
  nm-connection-editor, pavucontrol, power-profiles-daemon, qrencode, qt6-gtk-platformtheme, qt6-wayland,
  ristretto, rtkit, swappy, tesseract-ocr, thunar-volman, tumbler, wf-recorder, wl-mirror, xarchiver,
  xfce4-taskmanager
-Breaks: undora (<< @VERSION@)
+Breaks: undora (<< 0.2.0~)
 Suggests: blueman, gnome-software, kdeconnect, simple-scan, system-config-printer
 Description: Plumora, the desktop of Undora OS
  A bar, a start menu, settings and tools around labwc, with a look of their own. The login screen

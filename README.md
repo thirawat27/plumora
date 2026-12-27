@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/plumora.svg" width="128" alt="The logo of Plumora"></p>
+<p align="center"><img src="assets/logo/plumora.svg" width="128" alt="The logo of Plumora"></p>
 <h1 align="center">Plumora</h1>
 <p align="center">A calm desktop for Debian 13, written in Rust: a floating bar, a start menu that also finds and counts, a panel, an overview, and settings in one place.</p>
 <p align="center">Made by <a href="https://github.com/thirawat27">Thirawat27</a> · The desktop of <a href="https://github.com/thirawat27/undora-os">Undora OS</a></p>
@@ -6,10 +6,7 @@
 ![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode and the accent color](docs/screenshots/tour.webp)
 
 > [!NOTE]
-> **The code is not here yet.** Plumora is still developed in [thirawat27/undora-os](https://github.com/thirawat27/undora-os), in
-> `crates/undora-desktop`, and moves here with its history. Until then, please report problems
-> [there](https://github.com/thirawat27/undora-os/issues). It has been tested in virtual machines only, never on a real
-> computer.
+> Plumora has been tested in virtual machines only, never on a real computer. There is no release yet.
 
 ## Showcase
 
@@ -56,14 +53,58 @@ All pictures are of the running desktop, in Thai unless they say something else.
   draws them.
 - [labwc](https://labwc.github.io/) arranges the windows, on Wayland.
 - It speaks 26 languages. 12 of them were translated by a machine and wait for native speakers.
-- It works alone on a Debian 13, beside the desktops that are there already. Icons on the desktop are so far only there on
-  Undora OS.
+- It works alone on a Debian 13, beside the desktops that are there already, and changes nothing for them.
+
+[The desktop](docs/desktop.md) has every page of the settings and all keys.
 
 ## Install it
 
-The packages come with the first release of Undora OS.
+Plumora is the package `undora-desktop`. It comes with the first release of Undora OS.
 [Install only the desktop on Debian 13](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13)
 has the steps and says whether they work already.
+
+**On another distribution** there is no package yet. [The plan](docs/ROADMAP.md#on-other-distributions) says what is missing.
+
+## Build it
+
+On Debian 13, or on Windows through WSL2 with Debian. It needs:
+
+- [Rust](https://rustup.rs/) 1.92 or newer, and [Zig](https://ziglang.org/download/) (0.17.1 is used here), which only links the desktop
+  for Linux
+- In Debian:
+
+```sh
+sudo apt install --no-install-recommends ca-certificates curl gcc libc6-dev librsvg2-bin mkosi
+rustup target add x86_64-unknown-linux-musl x86_64-unknown-linux-gnu
+```
+
+| Command | What it does |
+|---|---|
+| `cargo plumora package` | Builds the package in `~/.cache/plumora`. The first time it also builds labwc, which takes some minutes and has to run as root |
+| `cargo plumora unit` | Runs the tests of the command `undora` |
+| `cargo plumora words` | Brings the files with translations up to date with the texts in the code |
+| `sudo sh tools/check-desktop-package.sh <undora-desktop.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
+
+The last word can be the architecture, `amd64` or `arm64`. If WSL has more than one system, set `UNDORA_WSL_DISTRO` to the
+one to use.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| `crates/undora-desktop` | The bar, the menu, the panel, the settings, the icons on the desktop and the login screen |
+| `crates/undora` | The command `undora` with the tools: pictures, recording, text out of pictures, typing |
+| `crates/undora-shared` | Windows and what else the tools share with the rest of Undora OS |
+| `crates/undora-words` | Reads the translations that are files, one for each language |
+| `crates/undora-cursors`, `undora-sounds`, `undora-wallpapers` | Make the pointers, the sounds and the wallpapers from code |
+| `crates/undora-icons-screen` | Lets the desktop icons of Xfce work with labwc, for those who want them back |
+| `labwc` | The sources of labwc and wlroots, with our patches |
+| `files` | Settings and scripts, as they lie on the computer |
+| `package` | `collect` puts all files together for any distribution; `debian` makes the package out of them |
+| `experiments` | A compositor of our own, which is not a part of Plumora yet |
+
+[What Plumora asks of the system](docs/plumora.md) is the contract with the rest of Undora OS, and [the plan](docs/ROADMAP.md) says
+what comes next.
 
 ## License
 

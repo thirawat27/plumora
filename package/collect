@@ -1,0 +1,39 @@
+#!/bin/sh
+# Puts all files of Plumora into a folder, as they are on a computer. It knows nothing of a distribution, so
+# each kind of package can begin with it:
+#
+# collect <new folder> <programs> <desktop> <sounds> <cursors> <wallpapers> <labwc>
+#
+# These are the folders with what cargo has built and made, and `usr` with what labwc/build has built.
+# `cargo plumora package` calls it. It needs rsvg-convert.
+set -eu
+umask 022
+[ $# -eq 7 ] || { sed -n '2,/^set/s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+root=$1 programs=$2 desktop=$3 sounds=$4 cursors=$5 wallpapers=$6 labwc=$7
+here=$(cd "$(dirname "$0")" && pwd)
+project=$(dirname "$here")
+assets=$project/assets
+cp -r "$project/files" "$root"
+# Not every system on which this is built keeps the rights of a file.
+find "$root" -type d -exec chmod 755 {} +
+find "$root" -type f -exec chmod 644 {} +
+chmod 755 "$root"/usr/bin/* "$root"/usr/libexec/*
+cp -r "$labwc" "$root/"
+install -D -m 755 "$programs/undora" "$root/usr/bin/undora"
+install -D -m 755 "$desktop/undora-desktop" "$root/usr/bin/undora-desktop"
+install -D -m 644 "$desktop/libundora_icons_screen.so" "$root/usr/lib/undora/icons-screen.so"
+share=$root/usr/share
+install -D -m 644 -t "$share/backgrounds/undora" "$assets"/wallpaper/*.svg
+install -D -m 644 -t "$share/backgrounds/undora/more" "$wallpapers"/*.png
+install -D -m 644 -t "$share/undora/papers" "$wallpapers"/small/*.png
+install -D -m 644 -t "$share/undora/logo" "$assets"/logo/*.svg
+install -D -m 644 -t "$share/sounds/undora" "$sounds/index.theme"
+install -D -m 644 -t "$share/sounds/undora/stereo" "$sounds"/stereo/*.wav
+pointer=$share/icons/Undora-Pointer
+install -D -m 644 -t "$pointer" "$cursors/index.theme"
+install -D -m 644 -t "$pointer/cursors" "$cursors"/cursors/*
+while read -r name other; do ln -s "$name" "$pointer/cursors/$other"; done < "$cursors/links"
+install -D -m 644 -t "$share/undora/icons" "$assets"/icons/*.svg
+install -D -m 644 -t "$share/undora/notices" "$assets"/notices/*.svg
+install -D -m 644 "$project/LICENSE" "$share/doc/undora-desktop/copyright"
+sh "$here/generate" "$root"

@@ -2,7 +2,7 @@
 
 Date: 2026-12-27. State: the owner has chosen the compositor (way A, with C as an experiment beside it) and
 that everything planned for 0.2 to 0.5 comes in one version, 0.2.
-The repository of its own comes first: [its design](2026-12-27-plumora-own-repository-design.md).
+The repository of its own comes first: [its design](https://github.com/thirawat27/undora-os/blob/main/docs/superpowers/specs/2026-12-27-plumora-own-repository-design.md).
 
 ## Goal
 

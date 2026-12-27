@@ -285,7 +285,7 @@ mod tests {
     use super::super::tests::frame;
     use super::*;
 
-    const SETTINGS: &str = include_str!("../../../../image/mkosi.extra/etc/xdg/undora/labwc/rc.xml");
+    const SETTINGS: &str = include_str!("../../../../files/etc/xdg/undora/labwc/rc.xml");
 
     fn all() -> impl Iterator<Item = &'static Shortcut> {
         GROUPS.iter().flat_map(|(_, parts)| parts.iter()).flat_map(|part| part.iter())
