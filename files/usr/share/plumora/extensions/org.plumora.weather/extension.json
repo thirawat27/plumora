@@ -1,0 +1,18 @@
+{
+  "plumora": 1,
+  "id": "org.plumora.weather",
+  "version": "1.0",
+  "name": "Weather",
+  "text": "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use.",
+  "author": "Plumora",
+  "link": "https://open-meteo.com/en/terms",
+  "icon": "cloud-sun",
+  "run": ["plumora", "extension", "run", "weather"],
+  "shows": ["bar", "desktop"],
+  "needs": { "network": true, "programs": true },
+  "update": 1800,
+  "settings": [
+    { "name": "town", "type": "text", "label": "Town", "hint": "Bangkok", "usual": "" },
+    { "name": "fahrenheit", "type": "switch", "label": "Degrees Fahrenheit", "usual": false }
+  ]
+}

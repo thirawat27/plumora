@@ -22,6 +22,9 @@ The release on GitHub takes its text from the section with the same version. Unt
   with a bar beside it, and the keyboard rolls it to its end
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
+- Things for the desktop: clocks of other towns, photos, notes, programs, the month, what plays and how busy the computer is
+- Extensions: programs in a closed room that add to the bar, the panel, the search, the menu of files and the desktop.
+  The weather, breaks and the time elsewhere come with it. `docs/extensions.md` says how to write one
 - Two pictures of the screen in one second are two files
 - What is open fits on the screen again when the screen gets another size
 - When the last screen that is on is unplugged, one that was turned off in the settings goes on again

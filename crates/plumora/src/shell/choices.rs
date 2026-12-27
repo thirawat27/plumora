@@ -31,6 +31,8 @@ pub(super) enum Choice {
     EmptyTrash,
     Eject,
     Properties,
+    /// What extensions can do with it.
+    Extensions,
 }
 
 const WIDTH: f32 = 250.0;
@@ -51,7 +53,13 @@ impl Shell {
     fn choices_of(&self, choices: &Choices) -> Vec<(Icon, Word, Choice)> {
         let (app, windows) = match choices {
             Choices::App { app, windows, .. } => (app, windows),
-            Choices::Item { item, .. } => return choices_of_item(item, crate::desk::has_trash),
+            Choices::Item { item, .. } => {
+                let mut all = choices_of_item(item, crate::desk::has_trash);
+                if item.is_file() && !self.actions_for(&item.path).is_empty() {
+                    all.push((icons::EXTENSION, Word::Extensions, Choice::Extensions));
+                }
+                return all;
+            }
         };
         // A window whose program has no file can only be closed.
         let known = !app.command.is_empty();
@@ -127,6 +135,9 @@ impl Shell {
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
+            Some(Choices::Item { item, at }) if choice == Choice::Extensions => {
+                self.show_popup(Popup::Files(item.path), at);
+            }
             Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
             None => {}
         }

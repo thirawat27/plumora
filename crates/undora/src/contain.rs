@@ -9,6 +9,8 @@
 //! no file. Through the one of Xwayland a program reads what is typed into the X11 programs. Landlock, a part
 //! of the kernel, keeps all of them away.
 
+pub mod extension;
+
 use crate::run;
 use std::ffi::{OsStr, OsString};
 use std::io::{BufRead, BufReader};

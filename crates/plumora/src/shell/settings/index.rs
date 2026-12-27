@@ -36,6 +36,7 @@ pub(super) const SECTIONS: [Section; 3] = [
         &[
             (Page::Look, "palette", Word::Personalize),
             (Page::Desk, "wallpaper", Word::DesktopPage),
+            (Page::Things, "things", Word::ThingsPage),
             (Page::Bar, "bar", Word::BarPage),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
             (Page::Notifications, "message", Word::Messages),
@@ -60,6 +61,7 @@ pub(super) const SECTIONS: [Section; 3] = [
         Word::System,
         &[
             (Page::Apps, "program", Word::Apps),
+            (Page::Extensions, "extensions", Word::Extensions),
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
@@ -74,8 +76,12 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 3] =
-    [(Page::Keys, Page::Keyboard), (Page::Phones, Page::Connections), (Page::Resources, Page::Storage)];
+pub(super) const BELOW: [(Page, Page); 4] = [
+    (Page::Keys, Page::Keyboard),
+    (Page::Phones, Page::Connections),
+    (Page::Resources, Page::Storage),
+    (Page::Things, Page::Desk),
+];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.
 const OF_THE_SYSTEM: [Word; 15] = [
@@ -97,7 +103,9 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 16] = [
+const BESIDE: [(Page, &[Word]); 18] = [
+    (Page::Extensions, &[Word::FromFile, Word::Weather, Word::Breaks, Word::WorldTime]),
+    (Page::Things, &[Word::Clock, Word::PhotoFrame, Word::Note, Word::Calendar, Word::Launcher]),
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),

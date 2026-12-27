@@ -21,14 +21,27 @@ impl Shell {
     /// in both looks; a shadow keeps it readable on a picture of the person.
     pub(super) fn clock(&mut self, ui: &mut Ui) {
         let area = ui.ctx.screen();
-        self.write_clock(ui, area, self.bright);
+        let thing = self.large_clock();
+        self.hold_thing(ui, crate::things::CLOCK, area, thing.locked);
+        // A larger one has larger letters.
+        let (scale, bright) = (area.height() / 132.0, self.bright);
+        let usual = rect(0.0, 0.0, area.width() / scale, area.height() / scale);
+        let is_moved = self.moved_thing().is_some_and(|(id, _)| id == crate::things::CLOCK);
+        ui.faded(if is_moved { 0.6 } else { 1.0 }, |ui| {
+            if scale == 1.0 {
+                return self.write_clock(ui, area, bright);
+            }
+            let transform = Transform::scale(scale).around((0.0, 0.0));
+            ui.transformed(transform, |ui| self.write_clock(ui, usual, bright));
+        });
         ui.ctx.request_repaint_after(Now::read().rest());
     }
 
     pub(super) fn write_clock(&self, ui: &mut Ui, area: Rect, bright: bool) {
         let now = Now::read();
-        // At the right in every language: the icons of the desktop begin at the left in all of them.
-        let side = 1.0;
+        // At the edge where it stands. That is the right one in every language, unless the person has moved it:
+        // the icons of the desktop begin at the left in all of them.
+        let side = if self.large_clock().place.right { 1.0 } else { 0.0 };
         let area = rect(area.min.x + MARGIN, area.min.y, area.width() - 2.0 * MARGIN, area.height());
         let date = now.date(&self.style.date, &self.language);
         let time = now.time(self.style.half_days);

@@ -1,0 +1,113 @@
+use super::*;
+use crate::shell::tests::{frame, listener};
+
+const ID: &str = "org.example.hello";
+
+/// A shell with an extension that is on, and whose program does not run.
+fn shell(needs: &str, allowed: Vec<Right>) -> Shell {
+    let folder = std::env::temp_dir().join(format!("plumora-extras-{}-{}", std::process::id(), needs.len()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let text = format!(
+        r#"{{"plumora":1,"id":"{ID}","version":"1","name":"Hello","run":["./x"],
+            "shows":["bar","tile","desktop","search"],{needs}
+            "settings":[{{"name":"large","type":"switch","label":"Large","usual":true}}]}}"#
+    );
+    std::fs::write(folder.join("extension.json"), text).unwrap();
+    let manifest = manifest(&folder);
+    std::fs::remove_dir_all(&folder).unwrap();
+    let mut shell = Shell { screen: (1280, 800), ..Shell::default() };
+    shell.extras.all = vec![Installed { id: ID.to_string(), folder, is_ours: false, manifest }];
+    shell.extras.choices.insert(ID.to_string(), Choice { on: true, allowed, ..Choice::default() });
+    shell.extras.shown.insert(ID.to_string(), Shown::default());
+    shell
+}
+
+fn manifest(folder: &Path) -> Result<Manifest, String> {
+    crate::extensions::manifest::read(folder, &["en"])
+}
+
+fn say(shell: &mut Shell, line: &str) {
+    shell.take_said(ID, Said::read(line.as_bytes()), false);
+}
+
+const ROWS: &str = r#"[{"type":"title","text":"A"},{"type":"text","text":"one\ntwo","color":"quiet"},
+    {"type":"value","icon":"sun","text":"27°","note":"clear"},{"type":"item","icon":"nothing","title":"t","text":"x","end":"e","id":"i"},
+    {"type":"button","id":"b","text":"Press me","icon":"check","strong":true},
+    {"type":"buttons","buttons":[{"id":"1","text":"1"},{"id":"2","icon":"plus"}]},
+    {"type":"switch","id":"s","text":"On","on":true},{"type":"slider","id":"v","text":"Much","least":5,"most":1,"value":1e300},
+    {"type":"choice","id":"c","text":"Which","choices":[{"value":"a","label":"A"}],"value":"z"},
+    {"type":"field","id":"f","hint":"Type","value":"abc"},{"type":"picture","file":"no.png","height":90},
+    {"type":"progress","text":"p","value":-7},{"type":"divider"},
+    {"type":"list","rows":[{"type":"item","title":"inner"},{"type":"list","rows":[]}]},{"type":"of a later version"}]"#;
+
+#[test]
+fn all_that_it_can_show_is_drawn() {
+    let mut shell = shell("", vec![Right::Search]);
+    say(&mut shell, r#"{"type":"bar","icon":"sun","text":"27°","number":1000000,"progress":0.5}"#);
+    say(&mut shell, r#"{"type":"tile","icon":"coffee","text":"Awake","state":"On","on":true}"#);
+    say(&mut shell, &format!(r#"{{"type":"view","title":"Hello","rows":{ROWS}}}"#).replace('\n', " "));
+    say(&mut shell, &format!(r#"{{"type":"desktop","title":"Hello","rows":{ROWS}}}"#).replace('\n', " "));
+    let mut ctx = listener();
+    let bar = format!("{:?}", frame(&mut shell, &mut ctx, View::Bar, Vec::new()).access);
+    assert!(bar.contains("Hello") && bar.contains("27°"), "{bar}");
+    let panel = format!("{:?}", frame(&mut shell, &mut ctx, View::Quick, Vec::new()).access);
+    assert!(panel.contains("Awake"), "{panel}");
+    shell.show_popup(Popup::Of(ID.to_string()), vec2(900.0, -1.0));
+    assert_eq!(shell.open, Some(View::Extra));
+    let view = format!("{:?}", frame(&mut shell, &mut ctx, View::Extra, Vec::new()).access);
+    assert!(view.contains("Press me") && view.contains("inner") && view.contains("abc"), "{view}");
+    // It is never higher than the room for it, however much stands in it.
+    assert!(shell.size(View::Extra).1 <= 700);
+}
+
+#[test]
+fn what_was_not_asked_for_does_nothing() {
+    let mut shell = shell("", Vec::new());
+    // Without the right, and without a click, all of this has no effect at all.
+    say(&mut shell, r#"{"type":"message","title":"x","text":"y"}"#);
+    assert!(shell.extras.shown[ID].messages.is_empty());
+    let number = shell.extras.wanted.1;
+    say(
+        &mut shell,
+        &format!(r#"{{"type":"results","number":{},"results":[{{"id":"a","title":"late"}}]}}"#, number + 1),
+    );
+    assert!(shell.extras.found.is_empty());
+}
+
+#[test]
+fn whoever_fails_three_times_stays_off() {
+    let mut shell = shell("", Vec::new());
+    for time in 1..=3 {
+        assert!(shell.is_extra_on(ID), "{time}");
+        shell.has_failed(ID, End::Hangs);
+    }
+    assert!(!shell.is_extra_on(ID));
+    assert!(!shell.why_ended(ID).is_empty());
+}
+
+#[test]
+fn more_rights_are_asked_for_first() {
+    let shell = shell(r#""needs":{"network":true,"read":["pictures"]},"#, vec![Right::Network]);
+    let asks = shell.extras.all[0].asks_for(&shell.extras.choices[ID]);
+    assert_eq!(asks, [Right::Read("pictures".to_string()), Right::Search]);
+}
+
+#[test]
+fn a_field_keeps_what_was_typed() {
+    let mut shell = shell("", Vec::new());
+    let field =
+        |value: &str| format!(r#"{{"type":"view","rows":[{{"type":"field","id":"f","value":"{value}"}}]}}"#);
+    say(&mut shell, &field("a"));
+    shell.extras.shown.get_mut(ID).unwrap().fields.get_mut("f").unwrap().1 = "typed".to_string();
+    say(&mut shell, &field("a"));
+    assert_eq!(shell.extras.shown[ID].fields["f"].1, "typed");
+    say(&mut shell, &field("b"));
+    assert_eq!(shell.extras.shown[ID].fields["f"].1, "b");
+}
+
+#[test]
+fn actions_fit_to_the_kind_of_a_file() {
+    let kinds = |all: &[&str]| all.iter().map(|kind| kind.to_string()).collect::<Vec<_>>();
+    assert!(fits(&[], "image/png") && fits(&kinds(&["text/*", "image/*"]), kind_of(Path::new("/a/B.PNG"))));
+    assert!(!fits(&kinds(&["text/plain"]), kind_of(Path::new("/a/b.md"))));
+}

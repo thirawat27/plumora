@@ -105,6 +105,11 @@ fn tool<'a>(arguments: &'a [&'a str]) -> Option<Tool<'a>> {
         ["set-own", "password"] => Box::new(own::set_own_password),
         ["set-own", "face"] => Box::new(own::set_face),
         ["people", "face", "--window"] => Box::new(|| or_tell(own::face_window())),
+        // For the desktop alone: the rooms of its extensions.
+        ["contain", "--extension", words @ ..] => Box::new(|| contain::extension::start(words)),
+        ["contain", "--extensions"] => Box::new(contain::extension::can),
+        ["contain", "--limits", words @ ..] => Box::new(|| contain::extension::limit(words, true)),
+        ["contain", "--limits-only", words @ ..] => Box::new(|| contain::extension::limit(words, false)),
         ["contain", words @ ..] => Box::new(|| or_tell(contain::start(words))),
         ["send", paths @ ..] => Box::new(|| share::send(paths)),
         ["fix-typing", layouts @ ..] => Box::new(|| or_tell(tools::fix_typing(layouts))),

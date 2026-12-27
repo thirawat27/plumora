@@ -9,6 +9,7 @@ mod bus;
 mod dates;
 mod desk;
 mod door;
+mod extensions;
 mod find;
 mod keys;
 mod lock;
@@ -22,6 +23,7 @@ mod setting;
 mod shell;
 mod style;
 mod system;
+mod things;
 mod units;
 mod wayland;
 mod words;
@@ -82,6 +84,11 @@ fn main() -> ExitCode {
             Ok(())
         }
         Some("windows") if words.len() == 1 => windows(),
+        Some("extension") if words.len() == 3 && words[1] == "run" => extensions::ours::run(&words[2]),
+        Some("extension") if words[1..] == ["list"] => {
+            print!("{}", extensions::list(&Language::of_session()));
+            Ok(())
+        }
         Some("setting") if words.len() == 1 => {
             print!("{}", shell::changes::all());
             Ok(())
@@ -96,6 +103,9 @@ fn main() -> ExitCode {
         }
     }
 }
+
+/// The longest word for the desktop, in bytes: a hundred files with long names.
+const LONGEST: usize = 1 << 16;
 
 /// Where the desktop listens. Only the person can write there.
 fn socket() -> Option<PathBuf> {
@@ -127,6 +137,13 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["ai"]
             | ["ai", "changed"]
             | ["stage", _, _]
+            | ["extensions" | "things"]
+            | ["extension", "install" | "remove" | "on" | "off", _]
+            | ["extension", "files", _, _, _, ..]
+            | ["things", "add", "clock" | "note" | "month" | "media" | "resources"]
+            | ["things", "add", "clock" | "photo" | "launcher" | "extension", _]
+            | ["things", "remove", _]
+            | ["things", "photo", _, _]
     );
     if !known {
         return Err(
@@ -136,6 +153,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, setting [<name> <value>], \
+                    extensions, extension [list | install <path> | remove | on | off <name>], \
+                    things [add <kind> [<what>] | remove <number>], \
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),
         );
@@ -154,6 +173,18 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         };
         if !is_possible {
             return Err(format!("{id} cannot {verb} {what}").into());
+        }
+    }
+    if words.len() == 3 && words[..2] == ["extension", "install"] {
+        // The desktop is in another folder.
+        let path = std::path::absolute(&words[2])?;
+        path.metadata().map_err(|error| format!("{}: {error}", path.display()))?;
+        return send(&[words[0].clone(), words[1].clone(), path.to_string_lossy().into_owned()]);
+    }
+    if words.len() == 3 && matches!(words[1].as_str(), "on" | "off" | "remove") && words[0] == "extension" {
+        let all = extensions::installed(&Language::of_session());
+        if all.iter().all(|one| one.id != words[2]) {
+            return Err(format!("there is no extension {}", words[2]).into());
         }
     }
     send(words)
@@ -186,6 +217,9 @@ fn send(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     // Our labwc tells the programs that a key starts on which screen the pointer is.
     if let Ok(screen) = std::env::var("UNDORA_SCREEN") {
         word += &format!("\0{ON_SCREEN}{screen}");
+    }
+    if word.len() > LONGEST {
+        return Err("this is too much at once".into());
     }
     UnixDatagram::unbound()?
         .send_to(word.as_bytes(), socket)

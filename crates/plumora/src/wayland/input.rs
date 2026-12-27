@@ -91,7 +91,8 @@ impl Desktop {
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
-        self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
+        let thing = || self.typed_thing();
+        self.tell(self.shell.open.map(Spot::from).or_else(icons).or_else(thing), event);
     }
 
     fn are_icons_used(&self) -> bool {
@@ -183,7 +184,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
             wl_pointer::Event::Button { button, state: WEnum::Value(state), .. } => {
                 let down = state == wl_pointer::ButtonState::Pressed;
                 desktop.come(spot);
-                if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
+                if down && matches!(view, Some(View::Wallpaper | View::Icons | View::Clock | View::Thing(_)))
+                {
                     if !desktop.shell.is_asked() {
                         desktop.shell.open = None;
                     }
@@ -315,11 +317,20 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             wl_keyboard::Event::Enter { surface, .. } => {
                 let view = surface.data::<Spot>().map(|spot| spot.view);
                 desktop.shell.desk.has_keyboard = view == Some(View::Icons);
+                if let Some(View::Thing(id)) = view {
+                    desktop.shell.things.has_keyboard = Some(id);
+                    desktop.tell(desktop.typed_thing(), Event::Focus(true));
+                }
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
                 desktop.shell.desk.has_keyboard = false;
+                if desktop.shell.things.has_keyboard.is_some() {
+                    desktop.tell(desktop.typed_thing(), Event::Focus(false));
+                    desktop.shell.things.has_keyboard = None;
+                    desktop.shell.follow_notes(true);
+                }
                 let view = surface.data::<Spot>().map(|spot| spot.view);
                 if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {
                     desktop.shell.open = None;

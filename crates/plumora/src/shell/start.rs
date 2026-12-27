@@ -60,6 +60,8 @@ impl Shelf {
 
 /// What the search finds besides programs.
 pub(super) enum Other {
+    /// What an extension has found: its identifier, and that.
+    Extra(String, extras::Found),
     Sum(String),
     /// In seconds, and whether messages wait meanwhile.
     Timer(u64, bool),
@@ -199,6 +201,7 @@ impl Shell {
             others.extend(windows.map(|(number, title, app)| Other::Window(number, title, app)));
             others.extend(self.deeds_for(wanted).into_iter().map(Other::Deed));
             others.extend(self.pages_for(wanted).into_iter().map(Other::Page));
+            others.extend(self.extras_for(wanted).into_iter().map(|(id, found)| Other::Extra(id, found)));
             others.extend(self.files.find(wanted, 8).into_iter().map(Other::File));
             // The last hope: Debian may have it, if this is Undora OS.
             if self.whole && found.is_empty() && others.is_empty() {
@@ -244,6 +247,7 @@ impl Shell {
             Other::Window(number, ..) => self.wishes.push(Wish::Activate(*number)),
             Other::Deed(deed) => self.do_deed(deed),
             Other::Try(name) => run(&["undora", "try", name]),
+            Other::Extra(id, found) => self.choose_extra(id, found),
             Other::File(path) => run(&["gio", "open", &path.to_string_lossy()]),
         }
     }
@@ -274,6 +278,10 @@ impl Shell {
                 ("", self.say(deed.name).to_string(), self.say(state.unwrap_or(Word::Tools)).to_string())
             }
             Other::Try(name) => ("try", name.clone(), self.say(Word::TryOut).to_string()),
+            Other::Extra(id, found) => {
+                let own = self.show_extra_sign(ui, id, sign.shrink(5.0), &found.icon, color);
+                (if own { "" } else { "extensions" }, found.title.clone(), self.about_found(id, found))
+            }
             Other::File(path) => {
                 let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
                 let home = std::env::var("HOME").unwrap_or_default();

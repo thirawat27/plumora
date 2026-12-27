@@ -6,7 +6,6 @@ impl Shell {
     pub(super) fn month(&mut self, ui: &mut Ui, area: Rect) {
         let now = Now::read();
         let (year, month) = now.month_after(self.turned);
-        let (first, days) = month_shape(year, month);
         let color = ui.surface.text();
         let title = self.turn(area, rect(area.min.x + 6.0, area.min.y, area.width() - 126.0, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold);
@@ -37,6 +36,15 @@ impl Shell {
             self.reading = true;
         }
 
+        self.days(ui, area, self.turned);
+    }
+
+    /// The days of a month below its name, which comes so many months after this one.
+    pub(super) fn days(&self, ui: &mut Ui, area: Rect, turned: i64) {
+        let now = Now::read();
+        let (year, month) = now.month_after(turned);
+        let (first, days) = month_shape(year, month);
+        let color = ui.surface.text();
         // Lower on a low screen: the names of the days and up to six weeks have to fit.
         let high = ((area.height() - 36.0) / 7.0).min(30.0);
         // The numbers of the weeks have a narrow column of their own before the days.
@@ -64,7 +72,7 @@ impl Shell {
         for day in 1..=days {
             let index = empty + day as usize - 1;
             let place = self.turn(area, cell(index % 7, 1 + index / 7));
-            let today = day == now.day && self.turned == 0;
+            let today = day == now.day && turned == 0;
             if today {
                 let mark = Rect::from_center_size(place.center(), Vec2::splat(high.min(28.0)));
                 ui.painter().fill(mark, Corners::Capsule, accent);

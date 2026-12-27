@@ -10,7 +10,7 @@ const PATIENCE: Duration = Duration::from_millis(100);
 const FRAME: Duration = Duration::from_millis(7);
 
 /// A view, and the number of its screen. What opens and closes is there only once, with the number 0.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub(super) struct Spot {
     pub(super) view: View,
     pub(super) screen: u32,
@@ -44,6 +44,12 @@ pub(super) struct Pane {
 impl Pane {
     /// When it can be drawn next, if something has to be.
     pub(super) fn next(&self) -> Option<Instant> {
+        // What nobody sees, because a window covers it, waits until the compositor has shown the last picture.
+        let is_hidden =
+            matches!(self.spot.view, View::Thing(_)) && self.drawn.is_some_and(|(_, shown)| !shown);
+        if is_hidden && self.events.is_empty() {
+            return None;
+        }
         let due = if self.events.is_empty() { self.due? } else { Instant::now() };
         let rest = |shown: bool| if shown { FRAME } else { PATIENCE };
         Some(self.drawn.map_or(due, |(drawn, shown)| due.max(drawn + rest(shown))))
@@ -74,6 +80,8 @@ impl Desktop {
             View::Icons => (Layer::Background, Anchor::Top | Anchor::Bottom | Anchor::Left),
             // Above the icons, below every window.
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
+            View::Thing(_) => (Layer::Bottom, Anchor::Top | Anchor::Left),
+            View::Extra if self.shell.popup_top().is_some() => (Layer::Overlay, Anchor::Top | Anchor::Left),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
             View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => {
@@ -86,7 +94,7 @@ impl Desktop {
             View::Choices if self.shell.choices_top().is_some() => {
                 (Layer::Overlay, Anchor::Top | Anchor::Left)
             }
-            View::Choices | View::Peek => (Layer::Overlay, edge | Anchor::Left),
+            View::Choices | View::Extra | View::Peek => (Layer::Overlay, edge | Anchor::Left),
             View::Login => (Layer::Top, Anchor::all()),
             // The menu stands where the language starts.
             View::Start | View::Quick => {
@@ -120,7 +128,7 @@ impl Desktop {
             // Windows end above the bar.
             View::Bar if beside == 0 => layer.set_exclusive_zone(BAR_ZONE as i32),
             // The icons take the keyboard only when they are clicked, see `follow_icons`.
-            View::Bar | View::Icons => {}
+            View::Bar | View::Icons | View::Thing(_) => {}
             // The windows make room, so that what is typed can be seen. The keyboard stays theirs.
             View::Board => layer.set_exclusive_zone(size.1 as i32),
             View::Start
@@ -128,6 +136,7 @@ impl Desktop {
             | View::Card
             | View::Login
             | View::Choices
+            | View::Extra
             | View::Overview
             | View::Emoji
             | View::Sheet
@@ -137,6 +146,10 @@ impl Desktop {
                     View::Choices => {
                         let top = self.shell.choices_top().unwrap_or(beside);
                         layer.set_margin(top, 0, beside, self.shell.choices_left());
+                    }
+                    View::Extra => {
+                        let top = self.shell.popup_top().unwrap_or(beside);
+                        layer.set_margin(top, 0, beside, self.shell.popup_left());
                     }
                     View::Start | View::Quick => layer.set_margin(beside, 0, beside, 0),
                     _ => {}
@@ -231,7 +244,7 @@ impl Desktop {
         if !wanted.1 {
             return;
         }
-        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices));
+        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices | View::Extra));
         let here = self.used;
         for pane in self.panes.iter_mut().filter(|pane| pane.spot.view == View::Bar) {
             let screen = pane.spot.screen;
@@ -295,7 +308,10 @@ impl Desktop {
         let scale = pane.scale as u32;
         // The compositor takes only a picture that fits its scale.
         pane.surface.set_buffer_scale(pane.scale);
-        self.shell.bright = shell::is_bright(&pixels, size, scale);
+        self.shell.bright = match self.shell.moved_clock(spot.screen, size, scale) {
+            Some(place) => shell::is_bright_behind(&pixels, size, scale, place),
+            None => shell::is_bright(&pixels, size, scale),
+        };
         self.shell.follow_wallpaper(spot.screen, &pixels, size);
         if has_icons {
             let style = &self.shell.style;
@@ -373,7 +389,7 @@ impl Desktop {
         (config.width, config.height) = pixels;
         target.configure(&gpu.device, &config);
         let mut ready = || self.spare.take_if(|(ready, _)| *ready == kind).map(|(_, ui)| ui);
-        let ui = (!matches!(spot.view, View::Clock | View::Icons))
+        let ui = (!things::is_thing(spot.view) && spot.view != View::Icons)
             .then(|| ready().unwrap_or_else(|| interface(gpu, kind)));
         pane.canvas = Some(Canvas { target, config, ui });
         Ok(())

@@ -95,7 +95,9 @@ impl Shell {
         let trusting = ai::width(task.as_ref(), area.width());
         // Whoever has a touchscreen may have no other keyboard.
         let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
-        let free = area.width() - 114.0 - status - keys - counting - staging - trusting;
+        let extras = self.extras_on_bar(ui, area.width());
+        let adding: f32 = extras.iter().map(|(_, width)| width + 4.0).sum();
+        let free = area.width() - 114.0 - status - keys - counting - staging - trusting - adding;
         shown.truncate((free / 48.0).max(1.0) as usize);
         let style = bar_text();
         let names: Vec<f32> = shown
@@ -137,6 +139,7 @@ impl Shell {
             let place = rect(timer.min.x - staging - trusting, area.min.y, trusting - 4.0, BUTTON);
             self.show_ai(ui, self.turn(area, place), task.as_ref());
         }
+        self.show_extras(ui, area, timer.min.x - staging - trusting - adding, &extras);
         if keys > 0.0 {
             let place = self.turn(area, rect(timer.max.x + 4.0, area.min.y, BUTTON, BUTTON));
             let r = spot(ui, "board", place, self.board.is_some());

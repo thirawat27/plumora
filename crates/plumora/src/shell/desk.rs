@@ -32,6 +32,8 @@ pub struct Desk {
     places: Vec<Option<Cell>>,
     /// The size of the screen without the bar, once that is known.
     room: Option<Vec2>,
+    /// The number of the screen on which they are.
+    pub screen: u32,
     /// What the keys are for.
     selected: Option<String>,
     held: Option<Held>,
@@ -213,9 +215,15 @@ impl Shell {
             return;
         }
         let grid = self.grid();
+        // What covers a cell stands in it first, under a name that no file has.
+        let covered = self.covered_cells(self.desk.screen, grid, |cell| self.cell_place(cell));
+        let names: Vec<String> = (0..covered.len()).map(|index| format!("\0{index}")).collect();
         let own = &mut self.desk;
-        let keys: Vec<&str> = own.items.iter().map(|item| item.key.as_str()).collect();
-        own.places = desk::arrange(&keys, &own.cells, grid);
+        let keys: Vec<&str> =
+            names.iter().map(String::as_str).chain(own.items.iter().map(|item| item.key.as_str())).collect();
+        let mut cells = own.cells.clone();
+        cells.extend(names.iter().cloned().zip(covered));
+        own.places = desk::arrange(&keys, &cells, grid).split_off(names.len());
         own.turn += 1;
         // What is new stays where it came. What stands elsewhere only because this screen is too small
         // goes back on a larger one.
@@ -225,6 +233,13 @@ impl Shell {
             }
         }
         own.is_new = true;
+    }
+
+    /// Where they stand: the corner and the size of each.
+    pub(super) fn icon_places(&self) -> Vec<crate::things::Taken> {
+        let places = self.desk.places.iter().flatten().map(|cell| self.cell_place(*cell));
+        let places = places.map(|place| ((place.min.x, place.min.y), (place.width(), place.height())));
+        if self.here == self.desk.screen { places.collect() } else { Vec::new() }
     }
 
     /// Writes down where they stand, if that has changed.
@@ -343,7 +358,7 @@ impl Shell {
             Choice::EmptyTrash => desk::empty_trash(),
             Choice::Eject => desk::eject(path),
             Choice::Properties => desk::show_properties(path),
-            Choice::Open | Choice::Pin | Choice::Unpin | Choice::Close => {}
+            Choice::Open | Choice::Pin | Choice::Unpin | Choice::Close | Choice::Extensions => {}
         }
     }
 
@@ -354,7 +369,10 @@ impl Shell {
         let index = |wanted: &dyn Fn(usize) -> bool| (0..own.items.len()).find(|index| wanted(*index));
         let Some(moved) = index(&|index| own.items[index].key == key) else { return };
         let there = index(&|index| own.places.get(index) == Some(&Some(target)));
-        if there == Some(moved) {
+        // Below something on the desktop nobody would find it.
+        let is_covered =
+            || self.covered_cells(own.screen, self.grid(), |cell| self.cell_place(cell)).contains(&target);
+        if there == Some(moved) || there.is_none() && is_covered() {
             return;
         }
         if let Some(other) = there.map(|there| &own.items[there])

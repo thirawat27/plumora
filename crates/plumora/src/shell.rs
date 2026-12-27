@@ -25,11 +25,13 @@ mod card;
 pub mod changes;
 mod choices;
 mod clock;
+mod column;
 mod compare;
 mod computer;
 mod deeds;
 mod desk;
 mod emoji;
+mod extras;
 mod frost;
 mod kept;
 pub mod level;
@@ -49,6 +51,7 @@ mod sheet;
 mod sky;
 mod stage;
 mod start;
+mod things;
 mod timer;
 
 pub use bar::show_battery;
@@ -57,11 +60,12 @@ pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
 pub use desk::{IconsFace, forget_pictures};
+use extras::Popup;
 pub use kept::{keep, kept};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
-pub use paper::{Painted, Paper, is_bright, is_bright_below_icons};
+pub use paper::{Painted, Paper, is_bright, is_bright_behind, is_bright_below_icons};
 use parts::*;
 pub use parts::{picture, spot, width_of, write};
 pub use peek::Peek;
@@ -70,6 +74,7 @@ use roll::{FADE, show_rest};
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
+pub use things::{GHOST, ThingFace, forget_thing};
 
 /// Space around everything that floats, in which its shadow falls.
 pub const MARGIN: f32 = 10.0;
@@ -79,7 +84,7 @@ pub const BAR_ZONE: f32 = BAR_HEIGHT + MARGIN;
 const BUTTON: f32 = 44.0;
 const ROW: f32 = 48.0;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum View {
     Wallpaper,
     /// The files on the desktop.
@@ -109,6 +114,10 @@ pub enum View {
     /// The keyboard on the screen. It stays while others open.
     Board,
     Login,
+    /// What an extension shows when it is clicked, or the menu of a thing on the desktop.
+    Extra,
+    /// Something on the desktop with this number.
+    Thing(u32),
 }
 
 /// A window of a program.
@@ -289,6 +298,8 @@ pub struct Shell {
     pub login: Option<Login>,
     /// Asks other programs, for which nobody who draws can wait.
     pub worker: Worker,
+    pub extras: extras::Extras,
+    pub things: things::Things,
 }
 
 impl Shell {
@@ -302,6 +313,7 @@ impl Shell {
             nests: nest::kept_nests(),
             network: network(),
             battery: battery(),
+            things: things::kept_things(),
             ..Self::before_login()
         };
         let (dark, style) = (shell.dark, shell.style.clone());
@@ -356,14 +368,18 @@ impl Shell {
         let (width, height) = match view {
             View::Wallpaper | View::Login | View::Overview => return (0, 0),
             // It is there before the size of the screen is known, and fits on every one.
-            View::Clock => return ((400.0 + 2.0 * MARGIN) as u32, (112.0 + 2.0 * MARGIN) as u32),
+            View::Clock => return self.thing_size(crate::things::CLOCK),
+            View::Thing(id) => return self.thing_size(id),
             View::Bar => return (0, (BAR_HEIGHT + 2.0 * MARGIN) as u32),
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
             View::Start => (620.0, 500.0),
-            View::Quick => {
-                (372.0, if self.brightness.is_some() { 670.0 } else { 626.0 } + self.media_height())
-            }
+            View::Quick => (
+                372.0,
+                if self.brightness.is_some() { 670.0 } else { 626.0 }
+                    + self.media_height()
+                    + self.extra_tiles_height(),
+            ),
             View::Card => (420.0, 520.0),
             View::Page => self.page_size(),
             View::Choices => self.choices_size(),
@@ -373,6 +389,7 @@ impl Shell {
             View::Emoji => (430.0, 440.0),
             View::Sheet => (900.0, 600.0),
             View::Board => self.board_size(),
+            View::Extra => self.popup_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
         (fit(width, self.screen.0 as f32), fit(height, high))
@@ -476,6 +493,8 @@ impl Shell {
             View::Emoji => ("emoji", 16.0.into(), Self::show_emoji),
             View::Sheet => ("sheet", 24.0.into(), Self::show_sheet),
             View::Board => ("board", 10.0.into(), Self::show_board),
+            View::Extra => ("extra", 16.0.into(), Self::show_extra),
+            View::Thing(id) => return self.show_thing(ui, id),
         };
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);
@@ -541,6 +560,7 @@ impl Shell {
 
     pub fn set_dark(&mut self, on: bool) {
         self.dark = on;
+        self.tell_look();
         look::tell_programs(on, &self.style);
     }
 }
@@ -571,6 +591,13 @@ mod tests {
         ctx.theme = theme(shell);
         let size = Viewport::new(vec2(width as f32, height as f32), 1.0);
         ctx.run(size, 0.0, events, |ctx| Ui::root(ctx, |ui| _ = shell.show(view, ui, false)))
+    }
+
+    /// One that tells what a screen reader would read.
+    pub(super) fn listener() -> Context {
+        let mut ctx = Context::default();
+        ctx.set_accessibility(true);
+        ctx
     }
 
     #[test]

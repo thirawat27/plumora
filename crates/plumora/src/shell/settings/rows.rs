@@ -220,7 +220,7 @@ impl Shell {
     }
 
     /// Writes the name of a row, and returns the room at its end.
-    pub(super) fn name_of(&self, ui: &mut Ui, row: Rect, name: &str) -> Rect {
+    pub(in crate::shell) fn name_of(&self, ui: &mut Ui, row: Rect, name: &str) -> Rect {
         let color = ui.surface.text();
         let half = row.width() * 0.4;
         let text = self.turn(row, rect(row.min.x + 16.0, row.min.y, half - 20.0, row.height()));
@@ -232,7 +232,7 @@ impl Shell {
     }
 
     /// What is so, at the end of a row.
-    pub(super) fn state_of(&self, ui: &mut Ui, place: Rect, text: &str) {
+    pub(in crate::shell) fn state_of(&self, ui: &mut Ui, place: Rect, text: &str) {
         let quiet = ui.surface.secondary();
         let side = if self.language.starts_right() { 0.0 } else { 1.0 };
         write(ui, place, text, TextStyle::new(13.0).max_lines(1), quiet, side);
@@ -262,7 +262,7 @@ impl Shell {
         r.clicked
     }
 
-    pub(super) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
+    pub(in crate::shell) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
         let ground = if on { ui.ctx.theme.accent } else { ui.surface.secondary().fade(0.5) };
         ui.painter().fill(place, 12.0, ground);
         let along = ui.ctx.animate(id.with("along"), if on { 1.0 } else { 0.0 }, Motion::SMOOTH);

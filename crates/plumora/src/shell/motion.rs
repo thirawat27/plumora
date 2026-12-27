@@ -11,15 +11,17 @@ impl Shell {
     /// taken away.
     pub fn show(&mut self, view: View, ui: &mut Ui, leaving: bool) -> bool {
         let (scale, way) = match view {
-            View::Wallpaper | View::Icons | View::Clock | View::Login => (1.0, 0.0),
+            View::Wallpaper | View::Icons | View::Clock | View::Login | View::Thing(_) => (1.0, 0.0),
             View::Bar => (1.0, 40.0),
             View::Overview => (1.0, 0.0),
             View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => (0.94, 0.0),
-            View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
+            View::Start | View::Quick | View::Choices | View::Extra | View::Peek | View::Level => {
+                (0.95, 12.0)
+            }
             View::Board => (1.0, 40.0),
         };
-        let is_still =
-            self.still || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login);
+        let is_still = self.still
+            || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login | View::Thing(_));
         let there = presence(ui, Id::new("presence"), !leaving, is_still);
         let screen = ui.ctx.screen();
         // The point that stays where it is, near what has opened the view.
@@ -172,6 +174,9 @@ impl Shell {
         }
         let is_up = self.turned_by > 0.0;
         self.turned_by = 0.0;
+        if self.turn_over_extra(at, Some(if is_up { 1 } else { -1 })) {
+            return;
+        }
         if self.sound_place.contains(at) {
             return run(&["plumora", if is_up { "louder" } else { "quieter" }]);
         }
@@ -185,6 +190,9 @@ impl Shell {
 
     /// The wheel was pressed: another window of the program.
     pub fn press_wheel(&mut self, at: Vec2) {
+        if self.turn_over_extra(at, None) {
+            return;
+        }
         let app = self
             .places
             .get(&self.here)

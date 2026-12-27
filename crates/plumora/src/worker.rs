@@ -105,6 +105,12 @@ impl Worker {
         }
     }
 
+    /// For a thread that stays and has something to tell now and then. Everything that it says is told.
+    pub fn voice(&self) -> Voice {
+        open(&self.lanes).entry(VOICE.to_string()).or_default();
+        Voice { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
+    }
+
     /// The file that can be read when there is something new.
     pub fn bell(&self) -> Option<&UnixStream> {
         self.bell.as_ref().map(|(_, bell)| bell)
@@ -118,6 +124,22 @@ impl Worker {
         let lanes = open(&self.lanes);
         let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
+    }
+}
+
+/// The lane of those who tell without having been asked. Its turn is always 0.
+const VOICE: &str = "voice";
+
+#[derive(Clone)]
+pub struct Voice {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Voice {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((VOICE.to_string(), 0, Box::new(news)));
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
     }
 }
 
@@ -199,6 +221,14 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_voice_is_always_heard() {
+        let mut shell = Shell::default();
+        let voice = shell.worker.voice();
+        std::thread::spawn(move || (0..3).for_each(|_| voice.tell(|shell| shell.here += 1))).join().unwrap();
+        assert!(shell.hear() && shell.here == 3);
     }
 
     #[test]

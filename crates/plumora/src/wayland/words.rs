@@ -102,6 +102,20 @@ impl Desktop {
                     return;
                 }
             }
+            ["extension", "install", path] => self.shell.install_extra(path.into()),
+            ["extension", "remove", id] => self.shell.remove_extra(id),
+            ["extension", what @ ("on" | "off"), id] => self.shell.wish_extra(id, what == "on"),
+            ["extension", "files", id, action, ref files @ ..] => {
+                self.shell.do_with_files(id, action, files.iter().map(Into::into).collect());
+            }
+            ["extensions"] => self.shell.show_extensions(),
+            ["things"] => self.shell.show_things_page(None),
+            ["things", "add", kind] => self.shell.add_thing_by_name(kind, ""),
+            ["things", "add", kind, what] => self.shell.add_thing_by_name(kind, what),
+            ["things", "remove", id] => id.parse().map(|id| self.shell.remove_thing(id)).unwrap_or_default(),
+            ["things", "photo", id, path] => {
+                id.parse().map(|id| self.shell.set_photo(id, path)).unwrap_or_default();
+            }
             ["card", picture, text] => self.shell.show_card(picture, text),
             _ => return,
         }

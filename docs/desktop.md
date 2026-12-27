@@ -48,6 +48,15 @@ the pointer, and the arrows, Enter, F2 and Delete work on the chosen one. The cl
 is behind them, dark on a bright picture and white on a dark one. It goes when a window covers it, and comes back when the
 place is free.
 
+**Things on the desktop** are more clocks for other towns, a photo or a whole folder of them, notes, programs, the
+month, what plays, and how busy the computer is. Add them on the page "Things on the desktop" of the settings. Drag them to
+their place, and right-click them for their size, to lock them and to remove them. The icons make room for them. Notes
+are plain text files in `~/.local/share/plumora/notes`.
+
+**Extensions** add more to the bar, the panel, the search, the menu of files and the desktop. They are programs of
+others that run in a closed room, with only what you allowed. The weather, breaks and the time elsewhere come with
+Plumora and are off at first. [How to write one](extensions.md)
+
 ## Windows and workspaces
 
 | What | How |
@@ -129,12 +138,13 @@ there at the login and on the lock screen.
 
 Super+I opens them, and the field at the top searches in all pages. Each page begins with what most people come for;
 "More options" at its end shows the rest, and a search shows everything at once. Shortcuts are reached from
-"Keyboard", phones from "Connections", and resources from "Storage", so that the list at the side stays short.
+"Keyboard", phones from "Connections", resources from "Storage", and things from "Desktop", so that the list at the side stays short.
 
 | Page | What it changes |
 |---|---|
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the font, how round the corners are, how solid the panels are and whether they look like frosted glass, animations, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture or one colour; how the picture fits, how dark it is, and the next one of its folder after some time; the icons and their size, or those of Xfce instead; the clock and its outline |
+| Things on the desktop | What stands on the desktop, its size, its screen and whether it is locked |
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
@@ -149,6 +159,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Phones and devices | Connect my devices |
 | Power | The energy mode, the battery, when the screen turns off, locks and sleeps, and what the lid and the power button do |
 | Apps | Which program opens what, and what starts at the login |
+| Extensions | What each one shows, what it may do, its settings, and what it costs; install one from a file or a folder, and remove it |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, the tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
