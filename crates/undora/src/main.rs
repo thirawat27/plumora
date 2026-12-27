@@ -268,7 +268,10 @@ mod tests {
             .stderr(Stdio::piped())
             .spawn()
             .unwrap();
-        writeln!(child.stdin.take().unwrap(), "from {}", child.id()).unwrap();
+        // One that does not read may have ended already.
+        if let Err(error) = writeln!(child.stdin.take().unwrap(), "from {}", child.id()) {
+            assert_eq!(error.kind(), std::io::ErrorKind::BrokenPipe);
+        }
         child.wait_with_output().unwrap()
     }
 
