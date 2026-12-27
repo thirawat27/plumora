@@ -12,6 +12,8 @@ const CHOICES: usize = 40;
 const RESULTS: usize = 5;
 const SHORT: usize = 200;
 const LONG: usize = 4000;
+/// All long texts of a view together. Each letter is laid out again whenever something is said.
+const LETTERS: usize = 20_000;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Said {
@@ -246,8 +248,26 @@ fn found(all: &Value) -> Option<Found> {
 }
 
 fn board(all: &Value) -> Board {
-    let mut left = ROWS;
-    Board { title: short(&all["title"]), rows: rows(&all["rows"], &mut left, true) }
+    let (mut left, mut letters) = (ROWS, LETTERS);
+    let mut rows = rows(&all["rows"], &mut left, true);
+    shorten(&mut rows, &mut letters);
+    Board { title: short(&all["title"]), rows }
+}
+
+/// Cuts the texts where all letters are used up.
+fn shorten(rows: &mut [Row], left: &mut usize) {
+    for row in rows {
+        match row {
+            Row::Text(text, ..) => {
+                if let Some((end, _)) = text.char_indices().nth(*left) {
+                    text.truncate(end);
+                }
+                *left -= text.chars().count();
+            }
+            Row::List(rows) => shorten(rows, left),
+            _ => {}
+        }
+    }
 }
 
 fn rows(all: &Value, left: &mut usize, can_have_lists: bool) -> Vec<Row> {
@@ -383,6 +403,12 @@ mod tests {
         };
         let count = |row: &Row| if let Row::List(rows) = row { 1 + rows.len() } else { 1 };
         assert!(board.rows.iter().map(count).sum::<usize>() <= ROWS);
+        let text = format!(r#"{{"type":"text","text":"{}"}},"#, "ก".repeat(3000)).repeat(4);
+        let lists = format!(r#"{{"type":"list","rows":[{text}7]}},"#).repeat(5);
+        let Said::View(board) = read(&format!("{{\"type\":\"view\",\"rows\":[{lists}7]}}")) else { panic!() };
+        let letters = |row: &Row| if let Row::Text(text, ..) = row { text.chars().count() } else { 0 };
+        let inner = |row: &Row| if let Row::List(rows) = row { rows.iter().map(letters).sum() } else { 0 };
+        assert_eq!(board.rows.iter().map(inner).sum::<usize>(), LETTERS);
         let text = "x".repeat(100_000);
         let Said::Bar(Some(sign)) = read(&format!("{{\"type\":\"bar\",\"text\":\"{text}\"}}")) else {
             panic!()

@@ -217,7 +217,7 @@ What it can use:
 | Files | 64 MB for each, 256 open ones |
 | Lines | 256 KB each. 10 a second; for a short time 40 at once |
 | Rows | 200 in a view |
-| Texts | 200 letters, in a `text` row 4000 |
+| Texts | 200 letters, in a `text` row 4000, and 20 000 in all of these together |
 
 An extension that wants more is slowed down, or ended with the reason on its page. The same happens to one that
 says nonsense or does not read its input. One that has failed is started again; after the third time within ten
