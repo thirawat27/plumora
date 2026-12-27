@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/undora",
+    "crates/undora-cursors",
+    "crates/undora-desktop",
+    "crates/undora-icons-screen",
+    "crates/undora-shared",
+    "crates/undora-sounds",
+    "crates/undora-system",
+    "crates/undora-wallpapers",
+    "crates/undora-words",
+    "tools/undora-dev",
+]
+# These run on Linux only: `undora`, `undora-shared` and `undora-system`, which `cargo undora unit` tests, and
+# `undora-desktop` and `undora-icons-screen`.
+default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undora-wallpapers", "crates/undora-words", "tools/undora-dev"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+rust-version = "1.92"
