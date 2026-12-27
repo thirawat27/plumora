@@ -115,6 +115,8 @@ too. On the others, install the file of the new version in the same way as the f
 
 **To another desktop:** log out and choose it at the login screen. Plumora does not change it.
 
+**To the usual look:** `plumora usual` brings back the look and the bar of the first day.
+
 **To an older part of Plumora:** `plumora setting old-lock yes` brings back the lock screen gtklock, and
 `plumora setting old-messages yes` lets mako show the messages. `no` in place of `yes` ends that.
 

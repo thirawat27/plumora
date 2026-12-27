@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plumora: a calm desktop for Linux</title>
-<meta name="description" content="A desktop for Linux whose windows arrange themselves, whose screens each have workspaces of their own, and whose start menu also finds files and does sums. Try it on the page.">
+<meta name="description" content="A desktop for Linux whose windows arrange themselves, whose bar stands where you want it, and whose start menu also finds files and does sums. Try it on the page.">
 <meta property="og:title" content="Plumora">
 <meta property="og:description" content="A calm desktop for Linux. เดสก์ท็อป Linux ที่หน้าต่างจัดที่ให้กันเอง">
 <meta property="og:image" content="https://thirawat27.github.io/plumora/pictures/desktop-light.png">
@@ -135,6 +135,45 @@
   <img class="shot" src="pictures/search.png" width="1366" height="768" loading="lazy" alt="The start menu with the result of 12*350">
 </section>
 
+<section class="part wide two turned" id="yours">
+  <div>
+    <h2><span lang="en">Put things where you want them</span><span lang="th">จัดทุกอย่างในแบบของคุณ</span></h2>
+    <p class="lede" lang="en">The bar stands at any edge, as large as you like. Try one.</p>
+    <p class="lede" lang="th">แถบงานอยู่ขอบไหนก็ได้ ใหญ่เล็กตามใจ ลองเลือกดู</p>
+    <fieldset class="edges">
+      <legend><span lang="en">Edge of the screen</span><span lang="th">ขอบจอ</span></legend>
+      <label><input type="radio" name="edge" value="bottom" checked><span lang="en">Below</span><span lang="th">ด้านล่าง</span></label>
+      <label><input type="radio" name="edge" value="top"><span lang="en">Above</span><span lang="th">ด้านบน</span></label>
+      <label><input type="radio" name="edge" value="left"><span lang="en">Left</span><span lang="th">ด้านซ้าย</span></label>
+      <label><input type="radio" name="edge" value="right"><span lang="en">Right</span><span lang="th">ด้านขวา</span></label>
+    </fieldset>
+    <label class="tick"><input type="checkbox" name="more"><span lang="en">One more bar</span><span lang="th">เพิ่มอีกแถบ</span></label>
+    <label class="tick"><input type="checkbox" name="things" checked><span lang="en">Things on the desktop</span><span lang="th">วางของไว้บน<span class="word">เดสก์ท็อป</span></span></label>
+    <p class="aside" lang="en">You choose what stands on the bar and in which order, and each screen can have bars of its own. The desktop takes clocks, photos, notes, the month and what plays.</p>
+    <p class="aside" lang="th">เลือกได้ว่าบนแถบมีอะไรและเรียงอย่างไร แต่ละจอมีแถบของตัวเองได้ ส่วนบน<span class="word">เดสก์ท็อป</span>วางนาฬิกา รูปถ่าย โน้ต ปฏิทิน และเพลงที่กำลังเล่นได้</p>
+  </div>
+  <div class="glass own" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg>
+    <div class="things"><b>10:24</b><p><span lang="en">Water the plants</span><span lang="th">อย่าลืมรดน้ำต้นไม้</span></p><img src="icons/pictures.svg" alt=""></div>
+    <div class="strip"><i></i><img src="icons/files.svg" alt=""><img src="icons/browser.svg" alt=""><img src="icons/mail.svg" alt=""><b>10:24</b></div>
+    <div class="strip second"><img src="icons/workspaces.svg" alt=""><img src="icons/media.svg" alt=""><img src="icons/calculator.svg" alt=""></div>
+  </div>
+</section>
+
+<section class="part wide" id="day">
+  <h2><span lang="en">Done where it comes up</span><span lang="th">จัดการได้ตรงนั้นเลย</span></h2>
+  <ul class="three">
+    <li><img src="icons/mail.svg" alt="" width="48" height="48"><h3><span lang="en">Answer in the message</span><span lang="th">ตอบได้ในข้อความ</span></h3>
+      <p lang="en">Its buttons, pictures and a line for your answer are in the message itself. Each program has rules of its own, and “Do not disturb” can begin and end by itself.</p>
+      <p lang="th">ปุ่ม รูป และช่องพิมพ์ตอบอยู่ในข้อความที่เด้งขึ้นมา ตั้งกฎแยกแต่ละโปรแกรมได้ และให้โหมดห้ามรบกวนเปิดปิดเองตามเวลาก็ได้</p></li>
+    <li><img src="icons/calendar.svg" alt="" width="48" height="48"><h3><span lang="en">See what is coming</span><span lang="th">รู้ว่ามีนัดอะไร</span></h3>
+      <p lang="en">The calendar has your appointments, also those from the web, and a message reminds you before they begin.</p>
+      <p lang="th">ปฏิทินรวมนัดของคุณกับปฏิทินจากเว็บไว้ด้วยกัน และเตือนก่อนถึงเวลา</p></li>
+    <li><img src="icons/folder-desktop.svg" alt="" width="48" height="48"><h3><span lang="en">Take it back</span><span lang="th">ทำพลาดก็ย้อนได้</span></h3>
+      <p lang="en">Moved, renamed or thrown away a file on the desktop? <kbd>Ctrl</kbd> <kbd>Z</kbd> takes back one step after the other.</p>
+      <p lang="th">ย้าย เปลี่ยนชื่อ หรือทิ้งไฟล์บน<span class="word">เดสก์ท็อป</span>ผิดไป กด <kbd>Ctrl</kbd> <kbd>Z</kbd> ย้อนกลับได้ทีละขั้น</p></li>
+  </ul>
+</section>
+
 <section class="part wide" id="see">
   <h2><span lang="en">The real desktop</span><span lang="th">ภาพจากเดสก์ท็อปจริง</span></h2>
   <p class="lede" lang="en">Taken while it runs in a virtual machine. Select one to see it in full size.</p><p class="lede" lang="th">ถ่ายขณะใช้งานในเครื่องเสมือน กดที่ภาพเพื่อดูขนาดเต็ม</p>
@@ -149,11 +188,56 @@
   </ul>
 </section>
 
+<section class="part wide two turned" id="lock">
+  <div class="glass locked" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg>
+    <div><b>10:38</b><p><span lang="en">Back at three</span><span lang="th">กลับมาบ่ายสาม</span></p><i>• • • • •</i></div>
+  </div>
+  <div>
+    <h2><span lang="en">A lock screen of its own</span><span lang="th">หน้าจอล็อกของเราเอง</span></h2>
+    <ul class="points">
+      <li><span lang="en">Leave a note for whoever comes by.</span><span lang="th">ฝากข้อความไว้ให้คนที่เดินมาหา</span></li>
+      <li><span lang="en">The music goes on, with its buttons.</span><span lang="th">เพลงเล่นต่อ และมีปุ่มควบคุมให้</span></li>
+      <li><span lang="en">You see how many messages have come. Nobody sees what is in them.</span><span lang="th">เห็นว่ามีข้อความเข้ามากี่ข้อความ แต่ไม่มีใครเห็นเนื้อหา</span></li>
+      <li><span lang="en">A clock or your photos can come first.</span><span lang="th">ให้แสดงนาฬิกาหรือรูปถ่ายของคุณก่อนก็ได้</span></li>
+    </ul>
+    <p class="aside" lang="en">If the lock crashes, the screen stays shut, and the lock comes back by itself.</p>
+    <p class="aside" lang="th">ถ้าตัวล็อกขัดข้อง หน้าจอจะยังล็อกอยู่ แล้วตัวล็อกจะเปิดกลับขึ้นมาเอง</p>
+  </div>
+</section>
+
+<section class="part wide" id="help">
+  <h2><span lang="en">Use it your way</span><span lang="th">ใช้ในแบบที่คุณถนัด</span></h2>
+  <p class="lede" lang="en">Help for seeing, hearing and moving is part of the desktop.</p>
+  <p class="lede" lang="th">ตัวช่วยด้านการมองเห็น การได้ยิน และการเคลื่อนไหวมีมาใน<span class="word">เดสก์ท็อป</span>แล้ว</p>
+  <dl class="helps">
+    <div><dt><span lang="en">It reads aloud</span><span lang="th">อ่านออกเสียงให้ฟัง</span></dt><dd><span lang="en">The screen reader Orca reads the bar, the menus, the settings and the messages.</span><span lang="th">โปรแกรม Orca อ่านแถบงาน เมนู การตั้งค่า และข้อความให้ฟัง</span> <kbd>Super</kbd> <kbd>Alt</kbd> <kbd>R</kbd></dd></div>
+    <div><dt><span lang="en">Only the keyboard</span><span lang="th">ใช้แค่คีย์บอร์ด</span></dt><dd><span lang="en">Everything is reached without a mouse, the bar too.</span><span lang="th">ไปได้ทุกที่โดยไม่ต้องใช้เมาส์ รวมถึงแถบงาน</span> <kbd>Super</kbd> <kbd>B</kbd></dd></div>
+    <div><dt><span lang="en">One key after the other</span><span lang="th">กดทีละปุ่ม</span></dt><dd><span lang="en">Shift, Ctrl and Alt can wait for the next key. A key can count only after a moment.</span><span lang="th">ให้ Shift, Ctrl และ Alt รอปุ่มถัดไปได้ หรือให้นับเฉพาะปุ่มที่กดค้างไว้ครู่หนึ่ง</span></dd></div>
+    <div><dt><span lang="en">Without a click</span><span lang="th">ไม่ต้องคลิก</span></dt><dd><span lang="en">A pointer that rests can click by itself, and the number pad can move it.</span><span lang="th">วางตัวชี้นิ่ง ๆ ให้คลิกเองได้ หรือเลื่อนตัวชี้ด้วยแป้นตัวเลข</span></dd></div>
+    <div><dt><span lang="en">Larger and clearer</span><span lang="th">ใหญ่และชัดขึ้น</span></dt><dd><span lang="en">Larger texts, more contrast, and a magnifier for a part of the screen or all of it.</span><span lang="th">ตัวหนังสือใหญ่ขึ้น สีตัดกันชัดขึ้น และแว่นขยายบางส่วนหรือทั้งจอ</span></dd></div>
+    <div><dt><span lang="en">Seen, not heard</span><span lang="th">เห็นแทนได้ยิน</span></dt><dd><span lang="en">The screen can flash in place of a sound.</span><span lang="th">ให้หน้าจอกะพริบแทนเสียงได้</span></dd></div>
+  </dl>
+</section>
+
+<section class="part wide" id="extensions">
+  <h2><span lang="en">Extensions stay in a closed room</span><span lang="th">ส่วนขยายอยู่ในห้องปิด</span></h2>
+  <p class="lede" lang="en">An extension is a small program that says what it wants to show, and Plumora draws it: on the bar, in the panel, in the search or on the desktop. If one crashes, the desktop goes on.</p>
+  <p class="lede" lang="th">ส่วนขยายเป็นโปรแกรมเล็ก ๆ ที่บอกว่าอยากแสดงอะไร แล้ว Plumora วาดให้ ทั้งบนแถบงาน ในแผงควบคุม ในช่องค้นหา หรือบน<span class="word">เดสก์ท็อป</span> ถ้าตัวไหนพัง <span class="word">เดสก์ท็อป</span>ยังทำงานต่อ</p>
+  <div class="may">
+    <div><h3><span lang="en">Only if you allow it</span><span lang="th">ได้เมื่อคุณอนุญาต</span></h3>
+      <ul><li><span lang="en">The internet</span><span lang="th">อินเทอร์เน็ต</span></li><li><span lang="en">Reading the folders that it names</span><span lang="th">อ่านโฟลเดอร์ที่ระบุไว้</span></li><li><span lang="en">Showing messages</span><span lang="th">แสดงข้อความแจ้งเตือน</span></li><li><span lang="en">Starting your programs</span><span lang="th">เปิดโปรแกรมในเครื่อง</span></li></ul></div>
+    <div><h3><span lang="en">Never</span><span lang="th">ไม่ได้เลย</span></h3>
+      <ul><li><span lang="en">Your windows</span><span lang="th">หน้าต่างของคุณ</span></li><li><span lang="en">What you type into other programs</span><span lang="th">สิ่งที่คุณพิมพ์ในโปรแกรมอื่น</span></li><li><span lang="en">What you have copied</span><span lang="th">สิ่งที่คุณคัดลอกไว้</span></li><li><span lang="en">Your passwords</span><span lang="th">รหัสผ่านของคุณ</span></li></ul></div>
+  </div>
+  <p class="aside" lang="en">The weather, breaks and the time in other towns come with Plumora, and are off at first. <a href="https://github.com/thirawat27/plumora/blob/main/docs/extensions.md">Write one yourself</a>, in any language.</p>
+  <p class="aside" lang="th">มีสภาพอากาศ เตือนพัก และเวลาของเมืองอื่นมาให้แล้ว โดยปิดไว้ก่อน <a href="https://github.com/thirawat27/plumora/blob/main/docs/extensions.md">เขียนส่วนขยายเอง</a>ก็ได้ ด้วยภาษาโปรแกรมใดก็ได้</p>
+</section>
+
 <section class="part wide two turned" id="languages">
   <div>
     <h2><span lang="en">It speaks 62 languages</span><span lang="th">พูดได้ 62 ภาษา</span></h2>
     <p class="names" lang="mul"><bdi>English</bdi> <bdi>ไทย</bdi> <bdi>العربية</bdi> <bdi>Deutsch</bdi> <bdi>Español</bdi> <bdi>Français</bdi> <bdi>Bahasa Indonesia</bdi> <bdi>Italiano</bdi> <bdi>日本語</bdi> <bdi>한국어</bdi> <bdi>Português</bdi> <bdi>Русский</bdi> <bdi>Tiếng Việt</bdi> <bdi>简体中文</bdi> <bdi class="new">繁體中文</bdi> <bdi class="new">فارسی</bdi> <bdi class="new">עברית</bdi> <bdi class="new">हिन्दी</bdi> <bdi class="new">ខ្មែរ</bdi> <bdi class="new">ລາວ</bdi> <bdi class="new">Bahasa Melayu</bdi> <bdi class="new">မြန်မာ</bdi> <bdi class="new">Nederlands</bdi> <bdi class="new">Polski</bdi> <bdi class="new">Türkçe</bdi> <bdi class="new">Українська</bdi> <bdi class="new">Azərbaycanca</bdi> <bdi class="new">Български</bdi> <bdi class="new">বাংলা</bdi> <bdi class="new">Català</bdi> <bdi class="new">Čeština</bdi> <bdi class="new">Dansk</bdi> <bdi class="new">Ελληνικά</bdi> <bdi class="new">Eesti</bdi> <bdi class="new">Suomi</bdi> <bdi class="new">Filipino</bdi> <bdi class="new">ગુજરાતી</bdi> <bdi class="new">Hrvatski</bdi> <bdi class="new">Magyar</bdi> <bdi class="new">Հայերեն</bdi> <bdi class="new">ქართული</bdi> <bdi class="new">Қазақша</bdi> <bdi class="new">ಕನ್ನಡ</bdi> <bdi class="new">Lietuvių</bdi> <bdi class="new">Latviešu</bdi> <bdi class="new">മലയാളം</bdi> <bdi class="new">Монгол</bdi> <bdi class="new">मराठी</bdi> <bdi class="new">Norsk</bdi> <bdi class="new">नेपाली</bdi> <bdi class="new">ਪੰਜਾਬੀ</bdi> <bdi class="new">Română</bdi> <bdi class="new">සිංහල</bdi> <bdi class="new">Slovenčina</bdi> <bdi class="new">Slovenščina</bdi> <bdi class="new">Српски</bdi> <bdi class="new">Svenska</bdi> <bdi class="new">Kiswahili</bdi> <bdi class="new">தமிழ்</bdi> <bdi class="new">తెలుగు</bdi> <bdi class="new">اردو</bdi> <bdi class="new">Oʻzbekcha</bdi></p>
-    <p class="aside" lang="en">The 48 fainter ones were translated by a machine and wait for native speakers. <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md#languages">Better a word in yours</a>.</p>
+    <p class="aside" lang="en">The 48 fainter ones were translated by a machine, and no native speaker has read them yet. <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md#languages">Correct a word in yours</a>.</p>
     <p class="aside" lang="th">48 ภาษาที่สีจางแปลด้วยเครื่อง และยังรอเจ้าของภาษามาตรวจ <a href="https://github.com/thirawat27/plumora/blob/main/docs/desktop.md#languages">ช่วยแก้คำในภาษาของคุณ</a></p>
   </div>
   <img class="shot" src="pictures/arabic.png" width="1366" height="768" loading="lazy" alt="Plumora in Arabic, mirrored from right to left">
@@ -161,17 +245,15 @@
 
 <section class="part wide" id="get">
   <h2><span lang="en">Put it beside the desktop you have</span><span lang="th">ติดตั้งคู่กับเดสก์ท็อปเดิม</span></h2>
-  <p class="lede" lang="en">Install one package, log out, and choose “Plumora” at the login screen. Your other desktops stay as they are, and removing the package leaves nothing behind.</p>
-  <p class="lede" lang="th">ติดตั้งแพ็กเกจเดียว ออกจากระบบ แล้วเลือก "Plumora" ที่หน้าเข้าสู่ระบบ เดสก์ท็อปเดิมไม่เปลี่ยน และเมื่อถอนออกจะไม่เหลืออะไรทิ้งไว้</p>
+  <p class="lede" lang="en">Install one package, log out, and choose “Plumora” at the login screen. Your other desktops stay as they are. Removing the package takes all of it away again; only your own settings stay in your home folder.</p>
+  <p class="lede" lang="th">ติดตั้งแพ็กเกจเดียว ออกจากระบบ แล้วเลือก "Plumora" ที่หน้าเข้าสู่ระบบ เดสก์ท็อปเดิมไม่เปลี่ยน ถอนแพ็กเกจเมื่อไรก็หายไปทั้งหมด เหลือแค่การตั้งค่าของคุณในโฟลเดอร์ส่วนตัว</p>
   <ul class="systems">
-    <li class="now"><h3>Debian 13</h3><p><span lang="en">Ready: version 0.1, with updates through apt</span><span lang="th">ใช้ได้แล้ว: รุ่น 0.1 อัปเดตผ่าน apt</span></p>
-      <a class="button main" href="https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13"><span lang="en">Read the steps</span><span lang="th">อ่านขั้นตอน</span></a></li>
-    <li><h3><span lang="en">First a look, with Docker</span><span lang="th">ลองก่อนด้วย Docker</span></h3><p><span lang="en">The real desktop in a page of your browser. Nothing on your computer changes</span><span lang="th">เดสก์ท็อปตัวจริงในหน้าเบราว์เซอร์ ไม่เปลี่ยนอะไรในเครื่องคุณ</span></p>
+    <li class="now"><h3><span lang="en">First a look, with Docker</span><span lang="th">ลองก่อนด้วย Docker</span></h3><p><span lang="en">The real desktop in a page of your browser. Nothing on your computer changes.</span><span lang="th">เดสก์ท็อปตัวจริงในหน้าเบราว์เซอร์ ไม่เปลี่ยนอะไรในเครื่องคุณ</span></p>
       <code class="command">docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main</code>
       <p><span lang="en">Then open</span><span lang="th">แล้วเปิด</span> <a href="http://localhost:6080">localhost:6080</a></p></li>
-    <li><h3>Ubuntu 26.04<br>Arch<br>Fedora 44<br>openSUSE Tumbleweed</h3><p><span lang="en">From version 0.2 on. Until it is released, the container has the packages</span><span lang="th">เริ่มที่รุ่น 0.2 ระหว่างที่ยังไม่ปล่อยรุ่น ดึง<span class="word">แพ็กเกจ</span>จากคอนเทนเนอร์ได้</span></p>
-      <a class="button" href="https://github.com/thirawat27/plumora/blob/main/docs/installing.md"><span lang="en">See what each one needs</span><span lang="th">ดูวิธีของแต่ละตัว</span></a></li>
-    <li><h3>Undora OS</h3><p><span lang="en">The whole system, with Plumora as its desktop and a way back from every change</span><span lang="th">ทั้งระบบที่ใช้ Plumora เป็นเดสก์ท็อป และย้อนกลับได้ทุกการเปลี่ยนแปลง</span></p>
+    <li><h3>Debian, Ubuntu, Arch, Fedora, openSUSE</h3><p><span lang="en">A package for each, from version 0.2 on. Until it is released, the container has them.</span><span lang="th">มี<span class="word">แพ็กเกจ</span>ให้แต่ละตัว เริ่มที่รุ่น 0.2 ระหว่างที่ยังไม่ปล่อยรุ่น ดึงจากคอนเทนเนอร์ได้</span></p>
+      <a class="button main" href="https://github.com/thirawat27/plumora/blob/main/docs/installing.md"><span lang="en">Read the steps</span><span lang="th">อ่านขั้นตอน</span></a></li>
+    <li><h3>Undora OS</h3><p><span lang="en">The whole system, with Plumora as its desktop and a way back from every change.</span><span lang="th">ทั้งระบบที่ใช้ Plumora เป็นเดสก์ท็อป และย้อนกลับได้ทุกการเปลี่ยนแปลง</span></p>
       <a class="button" href="https://thirawat27.github.io/undora-os/"><span lang="en">Meet Undora OS</span><span lang="th">รู้จัก Undora OS</span></a></li>
   </ul>
   <p class="aside" lang="en">Plumora is young: so far it was tested in virtual machines only, never on a real computer.</p>
