@@ -111,8 +111,8 @@ pub fn start(words: &[&str]) -> Result<String, String> {
         arguments: order.arguments,
     };
     // This program waits: the room ends with the one that has opened it.
-    let mut bwrap = Command::new("bwrap");
-    bwrap.args(build(&room));
+    let mut bwrap = Command::new("env");
+    bwrap.args(clean_bwrap()).args(build(&room));
     if let Some(fence) = fence {
         // SAFETY: what runs between the fork and the start of the program is two calls of the kernel.
         unsafe { bwrap.pre_exec(move || enter(&fence)) };
@@ -124,6 +124,12 @@ pub fn start(words: &[&str]) -> Result<String, String> {
     }
     let status = status?;
     std::process::exit(status.code().unwrap_or(1))
+}
+
+/// Bubblewrap without the variables of the session, for the program `env`. The first process of a room is
+/// Bubblewrap, and whoever is in there reads with what variables that one was started.
+fn clean_bwrap() -> [String; 3] {
+    ["-i".to_string(), format!("PATH={}", PROGRAMS[..2].join(":")), "bwrap".to_string()]
 }
 
 // The C library is there already, and Landlock has no functions of its own in it.
@@ -387,6 +393,21 @@ mod tests {
             assert!(!line.contains(part), "{part} is in {line}");
         }
         assert!(!GIVEN.contains(&"DBUS_SESSION_BUS_ADDRESS") && !GIVEN.contains(&"DISPLAY"));
+    }
+
+    #[test]
+    fn nobody_in_the_room_reads_the_variables_of_the_session() {
+        // They stand in `/proc/1/environ` there, whatever the program itself was given.
+        let mut env = Command::new("env");
+        env.env("PLUMORA_SECRET", "1").args(clean_bwrap());
+        let words: Vec<_> = env.get_args().map(OsStr::to_owned).collect();
+        assert_eq!(words.last().unwrap(), "bwrap");
+        let mut env = Command::new("env");
+        env.env("PLUMORA_SECRET", "1").args(&words[..words.len() - 1]).args(["cat", "/proc/self/environ"]);
+        assert_eq!(
+            String::from_utf8(env.output().unwrap().stdout).unwrap(),
+            "PATH=/usr/local/bin:/usr/bin\0"
+        );
     }
 
     #[test]

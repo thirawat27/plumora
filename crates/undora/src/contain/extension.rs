@@ -2,7 +2,7 @@
 //! sound, no graphics card and no files but its own. The desktop starts it and talks to it through its input and
 //! output, see docs/extensions.md.
 
-use super::{enter, fence, own_folder, real};
+use super::{clean_bwrap, enter, fence, own_folder, real};
 use crate::run;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::fs::MetadataExt;
@@ -51,7 +51,10 @@ unsafe extern "C" {
     fn setrlimit64(resource: i32, limit: *const [u64; 2]) -> i32;
     fn nice(more: i32) -> i32;
     fn prctl(option: i32, ...) -> i32;
+    fn close_range(first: u32, last: u32, flags: i32) -> i32;
 }
+/// Closes them only when another program starts.
+const CLOSE_RANGE_CLOEXEC: i32 = 4;
 const PR_SET_PDEATHSIG: i32 = 1;
 const SIGKILL: std::ffi::c_ulong = 9;
 
@@ -120,6 +123,10 @@ fn open(words: &[&str]) -> Result<String, String> {
     if run::is_root() {
         return Err("a room for root would not be closed; start it without sudo".to_string());
     }
+    // Already now: the desktop can end while the room is built, and then nobody would end the room.
+    // SAFETY: it only asks for the end of this process, and of what it becomes, with that of the desktop.
+    unsafe { prctl(PR_SET_PDEATHSIG, SIGKILL) };
+    keep_files_out()?;
     let (folder, data) = (real(Path::new(order.folder))?, real(Path::new(order.data))?);
     let variables = GIVEN.iter().filter_map(|name| Some((*name, std::env::var_os(name)?))).collect();
     if let Err(why) = can() {
@@ -144,18 +151,25 @@ fn open(words: &[&str]) -> Result<String, String> {
     let room = Room { folder, data, variables, net: order.net, shown, program: order.program };
     let mut command = if has_slices() {
         let mut systemd = Command::new("systemd-run");
-        systemd.args(slice());
-        systemd.arg("bwrap");
+        systemd.args(slice()).arg("env");
         systemd
     } else {
-        Command::new("bwrap")
+        Command::new("env")
     };
-    command.args(build(&room));
+    command.args(clean_bwrap()).args(build(&room));
     if let Some(fence) = fence {
         // SAFETY: what runs between the fork and the start of the program is two calls of the kernel.
         unsafe { command.pre_exec(move || enter(&fence)) };
     }
     Err(format!("cannot run bwrap: {}", command.exec()))
+}
+
+/// What the desktop, or who has started it, left open goes along to every program that does not say no: a
+/// terminal, for example, in which the person types.
+fn keep_files_out() -> Result<(), String> {
+    // SAFETY: nothing is closed here, only what starts next does not get it.
+    let is_done = unsafe { close_range(3, u32::MAX, CLOSE_RANGE_CLOEXEC) } == 0;
+    if is_done { Ok(()) } else { Err(format!("open files: {}", std::io::Error::last_os_error())) }
 }
 
 /// Ours are as trustworthy as the desktop itself, but only if nobody else could have written them.
@@ -164,8 +178,6 @@ fn is_ours(folder: &Path) -> bool {
 }
 
 fn open_ours(folder: &Path, data: &Path, variables: Vec<(&str, OsString)>, program: &[&str]) -> String {
-    // SAFETY: it only asks for the end of this process with that of the desktop.
-    unsafe { prctl(PR_SET_PDEATHSIG, SIGKILL) };
     let own = std::env::current_exe().unwrap_or_else(|_| "undora".into());
     let mut command = Command::new(own);
     command.env_clear().envs(variables).env("PATH", PROGRAMS).env("HOME", data).current_dir(folder);
@@ -317,6 +329,55 @@ mod tests {
         assert_eq!(closed.matches(" --bind ").count(), 1);
         room.net = true;
         assert!(line(&room).contains(" --share-net ") && line(&room).contains("/etc/resolv.conf"));
+    }
+
+    #[test]
+    fn no_open_file_goes_along() {
+        use std::os::fd::AsRawFd;
+        unsafe extern "C" {
+            fn dup(file: i32) -> i32;
+        }
+        let file = std::fs::File::open("/dev/zero").unwrap();
+        // SAFETY: a copy without the mark that it stays here, as other programs leave them.
+        let copy = unsafe { dup(file.as_raw_fd()) };
+        keep_files_out().unwrap();
+        let there = Command::new("readlink").arg(format!("/proc/self/fd/{copy}")).output().unwrap();
+        assert_ne!(String::from_utf8_lossy(&there.stdout).trim(), "/dev/zero");
+    }
+
+    #[test]
+    fn a_room_that_is_being_built_ends_with_the_desktop() {
+        const INSIDE: &str = "PLUMORA_TEST_ROOM";
+        if let Some(folder) = std::env::var_os(INSIDE) {
+            let folder = folder.to_string_lossy().into_owned();
+            _ = open(&["org.a", &folder, &folder, "--", "true"]);
+            return;
+        }
+        let folder = std::env::temp_dir().join(format!("undora-room-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        // A Bubblewrap that is slow to say whether there can be a room.
+        std::fs::write(folder.join("bwrap"), "#!/bin/sh\n: > \"${0%/*}/asked\"\nexec sleep 20\n").unwrap();
+        let mode = std::os::unix::fs::PermissionsExt::from_mode(0o755);
+        std::fs::set_permissions(folder.join("bwrap"), mode).unwrap();
+        let name = "contain::extension::tests::a_room_that_is_being_built_ends_with_the_desktop";
+        let mut desktop = Command::new("sh");
+        desktop.args(["-c", "\"$0\" --exact \"$1\" > /dev/null & echo $! > \"$2/room\"; exec sleep 20"]);
+        desktop.arg(std::env::current_exe().unwrap()).arg(name).arg(&folder).env(INSIDE, &folder);
+        let mut desktop =
+            desktop.env("PATH", format!("{}:{PROGRAMS}:/bin", folder.display())).spawn().unwrap();
+        let wait = |is_done: &dyn Fn() -> bool| {
+            (0..100).any(|_| is_done() || std::thread::sleep(std::time::Duration::from_millis(50)) != ())
+        };
+        let was_asked = wait(&|| folder.join("asked").exists());
+        desktop.kill().unwrap();
+        desktop.wait().unwrap();
+        let room = std::fs::read_to_string(folder.join("room")).unwrap();
+        let stat = format!("/proc/{}/stat", room.trim());
+        // Nobody may have looked at its end yet.
+        let is_gone = || std::fs::read_to_string(&stat).map_or(true, |stat| stat.contains(") Z "));
+        let has_ended = wait(&is_gone);
+        std::fs::remove_dir_all(&folder).unwrap();
+        assert!(has_ended && (was_asked || run::is_root()));
     }
 
     #[test]
