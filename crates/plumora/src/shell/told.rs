@@ -86,6 +86,11 @@ fn note(ui: &mut Ui, work: impl FnOnce(&mut Notes)) {
     ui.ctx.set(id, notes);
 }
 
+/// Whether somebody hears what is here. What nobody can use, such as a bar in small in the settings, is a picture.
+fn hears(ui: &Ui) -> bool {
+    ui.ctx.accessibility() && ui.is_enabled()
+}
+
 /// Says what something is. What is said of the same thing later counts more, and a name that is empty is
 /// that of the texts on it.
 pub fn tell(
@@ -95,7 +100,7 @@ pub fn tell(
     name: &str,
     more: impl FnOnce(AccessNode) -> AccessNode,
 ) {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return;
     }
     let clip = ui.clip();
@@ -115,14 +120,14 @@ pub(super) fn is_a(ui: &mut Ui, r: &Response, role: Role, more: impl FnOnce(Acce
 
 /// The keys of the view have marked this, which does not have the keyboard itself.
 pub(super) fn is_at(ui: &mut Ui, id: Id) {
-    if ui.ctx.accessibility() {
+    if hears(ui) {
         note(ui, |notes| notes.at = Some(id));
     }
 }
 
 /// Parts that belong together have one name, such as the ways of a setting.
 pub(super) fn group(ui: &mut Ui, place: Rect, name: &str) {
-    if ui.ctx.accessibility() {
+    if hears(ui) {
         let id = ui.id().with(("group", name, place.min.y as i32));
         tell(ui, (id, place), Role::Group, name, |node| node);
     }
@@ -135,7 +140,7 @@ pub(super) fn passage(ui: &mut Ui, name: impl Hash, place: Rect) {
 
 /// The same with words of its own, where those on the screen make sense only to the eye.
 pub(super) fn passage_of(ui: &mut Ui, name: impl Hash, place: Rect, words: &str) {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return;
     }
     let id = ui.id().with(("passage", name));
@@ -155,7 +160,7 @@ pub(super) fn walk(
     (first, count, line): (usize, usize, usize),
     onward: Key,
 ) -> Option<usize> {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return None;
     }
     let id = ui.id().with(("walk", name));
@@ -198,7 +203,7 @@ pub fn announce(ui: &mut Ui, text: &str) {
 
 /// A line that stands somewhere. Large ones are headings.
 pub(super) fn tell_text(ui: &mut Ui, place: Rect, text: &str, style: &TextStyle) {
-    if ui.ctx.accessibility() && !text.trim().is_empty() {
+    if hears(ui) && !text.trim().is_empty() {
         let role =
             if style.size >= 16.0 && style.weight == Weight::Bold { Role::Heading } else { Role::Label };
         let id = ui.id().with(("text", text, place.min.x as i32, place.min.y as i32));
@@ -208,6 +213,9 @@ pub(super) fn tell_text(ui: &mut Ui, place: Rect, text: &str, style: &TextStyle)
 
 /// Every place that can be clicked is told, and the arrow keys can go there.
 pub(super) fn tell_spot(ui: &mut Ui, r: &mut Response) {
+    if !ui.is_enabled() {
+        return;
+    }
     if ui.ctx.shows_focus(r.id) && ui.ctx.take::<Menu>(Id::new(NOTES)).is_some() {
         r.secondary_clicked = true;
     }
@@ -709,6 +717,15 @@ pub mod tests {
         shell.plans.day = None;
         shell.networks.is_open = true;
         go_through(&mut shell, View::Quick);
+    }
+
+    #[test]
+    fn the_bars_in_small_say_nothing() {
+        let mut shell = desktop();
+        shell.show_settings(super::super::settings::Page::BarParts);
+        let parts = go_through(&mut shell, View::Settings);
+        assert!(!has(&parts, Role::Button, "Letter.txt, Mousepad, Put away"), "{parts:?}");
+        assert!(!has(&parts, Role::Button, "Terminal"), "{parts:?}");
     }
 
     #[test]

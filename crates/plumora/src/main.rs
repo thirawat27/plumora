@@ -282,7 +282,8 @@ fn shows_something(words: &[&str]) -> bool {
             | ["settings", _]
             | ["card", _, _]
             | ["look", "take", _]
-            | ["extension", "install" | "damaged" | "files", ..]
+            | ["leave" | "theme", _]
+            | ["extension", "install" | "damaged" | "files" | "on", ..]
     )
 }
 
