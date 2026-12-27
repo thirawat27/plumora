@@ -92,8 +92,10 @@ pub fn read<const N: usize>(text: &str) -> [Reaction; N] {
     std::array::from_fn(|_| parts.next().map(Reaction::read).unwrap_or_default())
 }
 
+/// The same line, without the places at the end that do nothing.
 pub fn write(all: &[Reaction]) -> String {
-    all.iter().map(Reaction::text).collect::<Vec<_>>().join(",")
+    let last = all.iter().rposition(|reaction| *reaction != Reaction::default()).unwrap_or(0);
+    all.iter().take(last + 1).map(Reaction::text).collect::<Vec<_>>().join(",")
 }
 
 /// Whether the name of a program can stand in the files of others.
@@ -146,7 +148,9 @@ mod tests {
         assert_eq!(all[1], Reaction::Start("org.mozilla.firefox".to_string()));
         // What comes from a file goes into one that starts programs.
         assert_eq!(all[2..], [Reaction::default(), Reaction::default()]);
-        assert_eq!(write(&all), "overview,start:org.mozilla.firefox,nothing,nothing");
+        assert_eq!(write(&all), "overview,start:org.mozilla.firefox");
+        assert_eq!(write(&read::<3>("")), "nothing");
+        assert_eq!(write(&read::<3>("nothing,menu,nothing")), "nothing,menu");
         assert_eq!(read::<4>(&write(&all)), all);
         assert_eq!((read(""), read("start:")), <([Reaction; 2], [Reaction; 1])>::default());
     }
