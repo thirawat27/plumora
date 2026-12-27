@@ -478,9 +478,10 @@ fn read_facts(text: &str) -> HashMap<PathBuf, Facts> {
     all
 }
 
-/// `file:///a%20b` is `/a b`.
+/// `file:///a%20b` is `/a b`, and so is `file://localhost/a%20b`.
 pub fn path_of(address: &str) -> Option<PathBuf> {
-    let text = address.strip_prefix("file://")?.as_bytes();
+    let text = address.strip_prefix("file://")?;
+    let text = text.strip_prefix("localhost").filter(|path| path.starts_with('/')).unwrap_or(text).as_bytes();
     let mut plain = Vec::with_capacity(text.len());
     let mut at = 0;
     while at < text.len() {
@@ -680,6 +681,9 @@ mod tests {
         assert_eq!(address_of(Path::new("/a b")), "file:///a%20b");
         assert_eq!(path_of("file:///100%"), Some("/100%".into()));
         assert_eq!(path_of("trash:///"), None);
+        // Some programs name the computer.
+        assert_eq!(path_of("file://localhost/a%20b"), Some("/a b".into()));
+        assert_eq!(path_of("file://localhosts/a"), Some("localhosts/a".into()));
     }
 
     /// As GIO 2.84 writes it.
