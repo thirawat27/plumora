@@ -19,6 +19,7 @@ type Read = fn(&[PathBuf]) -> Option<Small>;
 #[derive(Clone)]
 struct Job {
     began: Instant,
+    /// Stays there: a helper that has found something is one that is back.
     found: Arc<Mutex<Option<Option<Small>>>>,
 }
 
@@ -70,7 +71,7 @@ impl Readers {
         let of = (message.id, message.turn);
         if let Some(place) = self.waiting.iter().position(|waiting| waiting.of == of) {
             let job = self.waiting.remove(place).job;
-            return Got::Picture(job.and_then(|job| job.open().take()).flatten());
+            return Got::Picture(job.and_then(|job| job.open().clone()).flatten());
         }
         // An empty name is of a message before it was changed.
         let names = message.icons.iter().filter(|name| !name.is_empty());
