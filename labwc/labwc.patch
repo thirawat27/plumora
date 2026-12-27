@@ -26,15 +26,16 @@ diff labwc-0.20.3.orig/include/action.h labwc-0.20.3/include/action.h
 diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.h
 --- labwc-0.20.3.orig/include/config/rcxml.h
 +++ labwc-0.20.3/include/config/rcxml.h
-@@ -11,6 +11,7 @@
+@@ -11,6 +11,8 @@
  #include "common/font.h"
  #include "common/node-type.h"
  #include "config/types.h"
++#include "plumora.h"
 +#include "undora.h"
  
  #define BUTTON_MAP_MAX 16
  
-@@ -78,6 +79,21 @@
+@@ -78,6 +80,21 @@
  	bool xdg_shell_server_side_deco;
  	bool hide_maximized_window_titlebar;
  	int gap;
@@ -1060,16 +1061,15 @@ diff labwc-0.20.3.orig/src/foreign-toplevel/foreign.c labwc-0.20.3/src/foreign-t
 diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
 --- labwc-0.20.3.orig/src/input/cursor.c
 +++ labwc-0.20.3/src/input/cursor.c
-@@ -37,6 +37,8 @@
+@@ -37,6 +37,7 @@
  #include "ssd.h"
  #include "view.h"
  #include "xwayland.h"
-+#include "plumora.h"
 +#include "undora.h"
  
  #if WLR_HAS_LIBINPUT_BACKEND
  	#include <wlr/backend/libinput.h>
-@@ -305,6 +307,7 @@
+@@ -305,6 +306,7 @@
  
  	view_move(view, x, y);
  	overlay_update(&server.seat);
@@ -1077,7 +1077,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  }
  
  static void
-@@ -543,6 +546,7 @@
+@@ -543,6 +545,7 @@
  	struct seat *seat = &server.seat;
  	struct wlr_seat *wlr_seat = seat->wlr_seat;
  
@@ -1085,7 +1085,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  	ssd_update_hovered_button(ctx->node);
  
  	if (server.input_mode != LAB_INPUT_STATE_PASSTHROUGH) {
-@@ -1103,6 +1107,11 @@
+@@ -1103,6 +1106,11 @@
  	bool consumed_by_frame_context = false;
  	uint32_t modifiers = keyboard_get_all_modifiers(&server.seat);
  
@@ -1191,28 +1191,20 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
 diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
 --- labwc-0.20.3.orig/src/input/keyboard.c
 +++ labwc-0.20.3/src/input/keyboard.c
-@@ -16,6 +16,7 @@
- #include "input/ime.h"
- #include "input/key-state.h"
- #include "labwc.h"
-+#include "plumora.h"
- #include "menu/menu.h"
- #include "session-lock.h"
- #include "view.h"
-@@ -545,6 +546,12 @@
- 		}
- 	}
- 
+@@ -548,6 +548,12 @@
+ 	/*
+ 	 * Handle compositor keybinds
+ 	 */
 +	if (!locked && keyinfo.translated.nr_syms > 0
 +			&& plumora_handle_key(keyinfo.translated.syms[0])) {
 +		key_state_store_pressed_key_as_bound(event->keycode);
 +		return LAB_KEY_HANDLED_TRUE;
 +	}
 +
- 	/*
- 	 * Handle compositor keybinds
- 	 */
-@@ -664,6 +671,9 @@
+ 	cur_keybind = match_keybinding(&keyinfo, keyboard->is_virtual);
+ 	if (cur_keybind && (!locked || cur_keybind->allow_when_locked)) {
+ 		/*
+@@ -664,6 +670,9 @@
  		wlr_seat_keyboard_notify_key(wlr_seat, event->time_msec,
  			event->keycode, event->state);
  	}
@@ -2769,7 +2761,7 @@ diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
 diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 --- labwc-0.20.3.orig/src/undora.c
 +++ labwc-0.20.3/src/undora.c
-@@ -0,0 +1,1518 @@
+@@ -0,0 +1,1517 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "undora.h"
@@ -2793,7 +2785,6 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +#include "layers.h"
 +#include "node.h"
 +#include "output.h"
-+#include "plumora.h"
 +#include "show-desktop.h"
 +#include "ssd.h"
 +#include "view.h"
@@ -4596,15 +4587,7 @@ diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
 diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
 --- labwc-0.20.3.orig/src/xwayland.c
 +++ labwc-0.20.3/src/xwayland.c
-@@ -20,6 +20,7 @@
- #include "labwc.h"
- #include "node.h"
- #include "output.h"
-+#include "plumora.h"
- #include "view.h"
- #include "view-impl-common.h"
- #include "window-rules.h"
-@@ -436,6 +437,8 @@
+@@ -436,6 +436,8 @@
  	wl_list_remove(&xwayland_view->set_window_type.link);
  	wl_list_remove(&xwayland_view->set_icon.link);
  	wl_list_remove(&xwayland_view->focus_in.link);
@@ -4613,7 +4596,7 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  
  	wl_list_remove(&xwayland_view->on_view.always_on_top.link);
  
-@@ -521,6 +524,11 @@
+@@ -521,6 +523,11 @@
  
  	if (window_rules_get_property(view, "ignoreFocusRequest") == LAB_PROP_TRUE) {
  		wlr_log(WLR_INFO, "Ignoring focus request due to window rule configuration");
@@ -4625,7 +4608,7 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  		return;
  	}
  
-@@ -528,6 +536,25 @@
+@@ -528,6 +535,25 @@
  }
  
  static void
@@ -4651,7 +4634,7 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  handle_request_close(struct wl_listener *listener, void *data)
  {
  	struct xwayland_view *xwayland_view =
-@@ -1037,6 +1064,8 @@
+@@ -1037,6 +1063,8 @@
  	CONNECT_SIGNAL(xsurface, xwayland_view, set_window_type);
  	CONNECT_SIGNAL(xsurface, xwayland_view, set_icon);
  	CONNECT_SIGNAL(xsurface, xwayland_view, focus_in);
