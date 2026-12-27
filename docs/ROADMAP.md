@@ -68,7 +68,7 @@ and what finds no room is behind the last one. Thunar does what needs a window: 
 
 On Undora OS without a graphics card the desktop held 105 MB with the first version of them and 76 MB without, and the whole
 system went from 555 to 516 MB, because `xfdesktop` does not run any more (2026-12-27); what draws them goes back one second
-after the last use. With 5000 files on the desktop it needs about 38 MB more. A computer with a graphics card has not been
+after the last use. With 5000 files on the desktop it needs about 45 MB more. A computer with a graphics card has not been
 measured yet.
 
 `old-icons=yes` in the settings brings `xfdesktop` back on Undora OS. It can go once ours were tried on real computers.
