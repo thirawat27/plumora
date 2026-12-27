@@ -161,7 +161,7 @@ impl Shell {
         let in_terminal = ui.ctx.input.modifiers.ctrl;
         let field = ui.at(Id::new("line"), field, |ui| self.run_field(ui)).inner;
         if entered {
-            return self.run_line(self.runner.text.clone(), in_terminal);
+            self.run_line(self.runner.text.clone(), in_terminal);
         }
 
         let top = field.rect.max.y + 10.0;

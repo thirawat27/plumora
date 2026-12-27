@@ -15,6 +15,8 @@ pub(super) struct Form {
     pictures: Vec<(String, PathBuf)>,
     /// Whether the keyboard goes to the first field.
     is_new: bool,
+    /// The fields. Enter in one of them keeps everything.
+    fields: Vec<Id>,
     /// Why it was not kept.
     error: String,
     /// The program that is not there.
@@ -47,7 +49,8 @@ impl Shell {
                     now,
                     is_changed,
                     pictures: Vec::new(),
-                is_new: true,
+                    is_new: true,
+                    fields: Vec::new(),
                     error: String::new(),
                     missing: String::new(),
                 });
@@ -79,6 +82,9 @@ impl Shell {
         let bold = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, &form.app.name, bold, color);
 
+        let is_typing = ui.ctx.focus().is_some_and(|focus| form.fields.contains(&focus));
+        let entered = is_typing && ui.ctx.input.take_key(Key::Enter);
+
         let list = Rect::from_min_max(
             vec2(area.min.x, area.min.y + HEAD),
             vec2(area.max.x, area.max.y - FOOT - 6.0),
@@ -102,7 +108,7 @@ impl Shell {
             write(ui, save, word, style, accent.contrasting(), 0.5);
             ui.focus_ring(r.id, save, 12.0);
             ui.describe(|| AccessNode::new(r.id, Role::Button, save, word));
-            is_saved = can_save && r.clicked;
+            is_saved = can_save && (r.clicked || entered);
         });
         let rest = rect(foot.min.x, foot.min.y, foot.width() - wide - 12.0, foot.height());
         let mut is_set_back = false;
@@ -119,6 +125,7 @@ impl Shell {
             is_set_back = r.clicked;
         }
         if is_left {
+            ui.ctx.request_repaint();
             return;
         }
         let id = form.app.id.clone();
@@ -166,12 +173,15 @@ impl Shell {
             "" => String::new(),
             name => self.say(Word::NoProgram).replace("{}", name),
         };
-        if field(ui, Word::AppCommand, &mut form.now.command, missing).changed {
+        let command = field(ui, Word::AppCommand, &mut form.now.command, missing);
+        if command.changed {
             form.missing.clear();
         }
-        if field(ui, Word::AppIcon, &mut form.now.icon, String::new()).changed {
+        let icon = field(ui, Word::AppIcon, &mut form.now.icon, String::new());
+        if icon.changed {
             self.look_for_pictures(&form.now.icon);
         }
+        form.fields = vec![name.id, command.id, icon.id];
         if !form.pictures.is_empty() {
             let row = ui.allocate(vec2(all, 48.0));
             let step = (wide / PICTURES as f32).min(52.0);

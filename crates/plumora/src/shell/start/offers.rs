@@ -42,7 +42,7 @@ struct Facts {
     can_remove: bool,
 }
 
-const WIDTH: f32 = 270.0;
+const WIDTH: f32 = 230.0;
 const LINE: f32 = 34.0;
 const GAP: f32 = 9.0;
 const EDGE: f32 = 6.0;
@@ -128,11 +128,11 @@ impl Shell {
     pub(super) fn show_offer(&mut self, ui: &mut Ui) {
         let Some(mut offer) = self.menu.offer.take() else { return };
         let count = offer.groups.iter().map(Vec::len).sum::<usize>();
-        for (key, by) in [(Key::Up, count - 1), (Key::Down, 1)] {
-            while ui.ctx.input.take_key(key) {
-                let start = if by == 1 { count - 1 } else { 0 };
-                offer.marked = Some((offer.marked.unwrap_or(start) + by) % count);
-            }
+        while ui.ctx.input.take_key(Key::Up) {
+            offer.marked = Some(offer.marked.filter(|marked| *marked > 0).unwrap_or(count) - 1);
+        }
+        while ui.ctx.input.take_key(Key::Down) {
+            offer.marked = Some(offer.marked.map_or(0, |marked| (marked + 1) % count));
         }
         let entered = ui.ctx.input.take_key(Key::Enter);
         // They are for the choices, and not for what is below them.
@@ -141,7 +141,11 @@ impl Shell {
         let (screen, mut chosen) = (ui.ctx.screen(), entered.then_some(offer.marked).flatten());
         let high = LINE * count as f32 + GAP * (offer.groups.len() - 1) as f32;
         let room = screen.shrink(MARGIN + 6.0);
-        let size = vec2(WIDTH, high + 2.0 * EDGE).min(room.size());
+        // As wide as the longest line, with its icon and the edges.
+        let style = TextStyle::new(13.5).max_lines(1);
+        let lines = offer.groups.iter().flatten();
+        let wide = lines.map(|(_, text, _)| width_of(ui, text, &style, 420.0) + 76.0).fold(WIDTH, f32::max);
+        let size = vec2(wide, high + 2.0 * EDGE).min(room.size());
         let left = if self.language.starts_right() { offer.at.x - size.x } else { offer.at.x };
         let corner = vec2(
             left.clamp(room.min.x, room.max.x - size.x),
@@ -187,6 +191,7 @@ impl Shell {
         let choice = chosen.and_then(|index| offer.groups.iter().flatten().nth(index));
         if let Some((.., choice)) = choice {
             let choice = choice.clone();
+            ui.ctx.request_repaint();
             self.choose_offer(&offer.entry, choice);
         } else if !is_over || is_inside {
             self.menu.offer = Some(offer);
@@ -320,6 +325,7 @@ fn show_in_folder(path: &Path) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alovira::input::Event;
 
     fn choices(groups: Vec<Vec<Line>>) -> Vec<Choice> {
         groups.into_iter().flatten().map(|(.., choice)| choice).collect()
@@ -371,5 +377,20 @@ mod tests {
         );
         assert_eq!(shell.lines_of_file(&recent(""))[0].len(), 1);
         assert_eq!(shell.lines_of_file(&Entry::File("/a".into())).concat().len(), 2);
+    }
+
+    #[test]
+    fn the_arrows_go_round() {
+        let mut ctx = Context::new(alovira::text::TextEngine::new());
+        let mut shell = Shell { open: Some(View::Start), screen: (1366, 768), ..Default::default() };
+        // With two of them, a step back is as long as one on.
+        for entry in [Entry::File("/no/a.txt".into()), Entry::Recent(Recent::default())] {
+            shell.offer_entry(&entry, Vec2::ZERO);
+            let last = shell.menu.offer.as_ref().map_or(0, |offer| offer.groups.iter().flatten().count()) - 1;
+            for (key, wanted) in [(Key::Up, last), (Key::Down, 0), (Key::Down, 1), (Key::Up, 0), (Key::Up, last)] {
+                crate::shell::tests::frame(&mut shell, &mut ctx, View::Start, vec![Event::Key(key)]);
+                assert_eq!(shell.menu.offer.as_ref().and_then(|offer| offer.marked), Some(wanted));
+            }
+        }
     }
 }

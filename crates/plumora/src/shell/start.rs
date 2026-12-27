@@ -238,7 +238,9 @@ impl Shell {
         let has_moved = self.walk_list(ui, &found, &shelves);
         let (entered, in_terminal) = self.take_enter(ui);
         if entered && let Some(entry) = found.entries.get(self.menu.marked) {
-            return self.open_entry(&entry.clone(), in_terminal);
+            self.open_entry(entry, in_terminal);
+            found = self.list(columns);
+            ui.ctx.request_repaint();
         }
 
         let glass = std::mem::replace(&mut ui.surface.glass, true);
@@ -696,9 +698,14 @@ mod tests {
     fn a_menu_with_nothing_in_it_can_be_used() {
         let (mut shell, mut ctx) = (shell(&[]), context());
         for style in [true, false] {
-            (shell.style.menu_favorites, shell.style.menu_places, shell.style.menu_recent) = (style, style, style);
+            (shell.style.menu_favorites, shell.style.menu_places, shell.style.menu_recent) =
+                (style, style, style);
             shell.shelf = shell.shown_shelves()[0].1;
-            press(&mut shell, &mut ctx, &[Key::Down, Key::Up, Key::Left, Key::Right, Key::PageDown, Key::Enter]);
+            press(
+                &mut shell,
+                &mut ctx,
+                &[Key::Down, Key::Up, Key::Left, Key::Right, Key::PageDown, Key::Enter],
+            );
             assert!(shell.offer_by_key());
             frame(&mut shell, &mut ctx, View::Start, Vec::new());
             assert!(shell.menu.offer.is_none() && shell.open == Some(View::Start));
