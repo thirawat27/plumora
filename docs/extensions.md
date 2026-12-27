@@ -110,7 +110,7 @@ The person reads this in plain words before it is turned on, and is asked again 
 | In `needs` | |
 | --- | --- |
 | `"network": true` | The internet and the network at home. Without this there is no network at all. |
-| `"read": ["pictures", "~/My notes"]` | Reads these folders: `desktop`, `documents`, `downloads`, `music`, `pictures`, `videos`, or one below the home folder that is not hidden. In the room they are `/read/pictures` and `/read/My notes`. |
+| `"read": ["pictures", "~/My notes"]` | Reads these folders: `desktop`, `documents`, `downloads`, `music`, `pictures`, `videos`, or one below the home folder that is not hidden. Its name has no space at its end, and no letters that turn the direction of the others. In the room they are `/read/pictures` and `/read/My notes`. |
 | `"clipboard": true` | Puts a text into the clipboard. Nobody can read the clipboard. |
 | `"programs": true` | Starts programs that are installed, and opens pages in the browser |
 | `"messages": true` | Shows messages |
