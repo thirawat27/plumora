@@ -176,9 +176,10 @@ figcaption .switch { margin-left: auto; font-weight: 400; min-height: 36px; }
 .names bdi { display: inline-block; margin-right: .6em; }
 .names .new { opacity: .62; }
 
-.systems { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.systems { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .systems li { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.5rem; border-radius: 14px; background: var(--window); }
 .systems p { color: var(--soft); margin-bottom: auto; }
+.command { font: .85rem/1.6 ui-monospace, monospace; padding: .7rem .9rem; border-radius: 8px; background: var(--ground, rgb(0 0 0 / .06)); overflow-wrap: anywhere; user-select: all; }
 .systems .now { box-shadow: inset 0 0 0 2px var(--mark); }
 
 footer { margin-top: clamp(5rem, 11vw, 9rem) !important; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 1rem; }

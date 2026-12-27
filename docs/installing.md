@@ -1,7 +1,8 @@
 # Installing Plumora
 
 Plumora is the package `undora-desktop`. The login screen then offers "Plumora", beside the desktops that are there already,
-and nothing changes for them. There is no release with these packages yet; until then [build them](#build-the-package-yourself).
+and nothing changes for them. There is no release with these packages yet; until then
+[take them out of the container](#packages-out-of-the-container) or [build them](#build-the-package-yourself).
 
 | Distribution | Package | Install it | Remove it |
 |---|---|---|---|
@@ -23,6 +24,36 @@ What only [Undora OS](https://github.com/thirawat27/undora-os) has, such as rest
 - **Arch:** the lock screen speaks English in the languages that gtklock itself does not know. Pacman would refuse a later
   gtklock that brings a file which is there already.
 - **openSUSE** has neither Galculator nor Xarchiver. The start menu does sums itself, and archives open with another program.
+
+## Try it in a container
+
+`ghcr.io/thirawat27/plumora` is Debian with Plumora and a page that shows it, for x86-64 and ARM. It needs only Docker: no
+graphics card and no Wayland.
+
+```sh
+docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main
+```
+
+Open http://localhost:6080. The desktop takes the size of the page. Add `-e LANG=th_TH.UTF-8` before the name of the image for
+Thai, or the same for another language.
+
+- **There is no password.** `127.0.0.1` in the command lets only your own computer in; do not leave it out.
+- The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with the
+  pointer.
+- There is no sound, and nothing in the panel about networks: these need a real computer.
+- `main` is the newest code that has passed all checks. When there is a release, `latest` and its number are that release.
+
+## Packages out of the container
+
+The image also has the packages of all distributions, from the same build:
+
+```sh
+docker run --rm ghcr.io/thirawat27/plumora:main package ubuntu > undora-desktop.deb
+```
+
+The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`. `package`
+alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > undora-desktop.deb"`.
+The table above has the command that installs the file.
 
 ## Build the package yourself
 

@@ -63,7 +63,8 @@ icons are our own already. If it comes to that, this is the order in which it pa
 **The icons on the desktop** are drawn by `undora-desktop` in a view of their own (`shell/desk.rs`, `wayland/icons.rs`).
 They can be moved, opened, renamed and thrown away with the pointer and the keys, take the names and pictures of programs,
 and ask before a program starts that nobody has allowed. Thunar does what needs a window: another name, properties, another
-app. In a trial without a graphics card they need 13 MB, and `xfdesktop` 28 MB (PSS, 2026-12-27); what draws them goes back
+app. On Undora OS without a graphics card the desktop holds 105 MB with them and 76 MB without, and the whole system
+went from 555 to 516 MB, because `xfdesktop` does not run any more (2026-12-27); what draws them goes back
 one second after the last use. A computer with a graphics card has not been measured yet.
 
 `old-icons=yes` in the settings brings `xfdesktop` back on Undora OS. It can go once ours also does what is missing:

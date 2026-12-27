@@ -59,13 +59,22 @@ All pictures are of the running desktop, in Thai unless they say something else.
 
 [The desktop](docs/desktop.md) has every page of the settings and all keys.
 
+## Try it with Docker
+
+```sh
+docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main
+```
+
+Then open http://localhost:6080: that is the real desktop, in a page. Nothing on your computer changes, and nothing stays when
+you stop it. [More about the container](docs/installing.md#try-it-in-a-container).
+
 ## Install it
 
-Plumora is the package `undora-desktop`. Version 0.1 is in the package repository of Undora OS, for
+A container cannot be the desktop of a computer, so to use Plumora every day you install its package, `undora-desktop`. Version 0.1 is in the package repository of Undora OS, for
 [Debian 13](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13).
 
 From 0.2 on there are also packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Until that version is released,
-you can build them yourself. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
+you can [take them out of the container](docs/installing.md#packages-out-of-the-container) or build them. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
 
 ## Build it
 

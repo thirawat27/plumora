@@ -126,3 +126,10 @@ jobs:
           name: pictures-${{ matrix.name }}
           path: pictures
           retention-days: 7
+
+  docker:
+    needs: distribution
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker.yml

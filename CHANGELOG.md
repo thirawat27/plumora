@@ -10,7 +10,10 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A logo of its own, a feather
 - Packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed, beside Debian 13
 - A web page where you can try how windows arrange themselves: https://thirawat27.github.io/plumora/
+- A container to try the desktop in a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main`
 - The driver through which the desktop draws, Vulkan, is installed always. Without it the bar and the menus were missing
 - The desktop no longer ends when it draws the icons before the size of the screen is known
 - Services that belong to a session, such as the portal through which programs open files, begin and end with it
+- The start menu and the bar no longer show programs that are not installed
+- Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has
