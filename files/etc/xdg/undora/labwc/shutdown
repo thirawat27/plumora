@@ -1,3 +1,5 @@
+# The services of this session end with it.
+systemctl --user stop plumora-session.target
 # The services of the person can go on after this session. If another desktop follows, they must not
 # read the settings of this one. D-Bus can only change a variable, and hands it on to systemd, which
 # can also forget it: so systemd comes last.

@@ -1,7 +1,7 @@
 #!/bin/sh
 # The desktop: labwc puts the windows on the screen, undora-desktop is everything around them.
 export XDG_CURRENT_DESKTOP=Undora:labwc:wlroots XDG_SESSION_TYPE=wayland
-# Our settings for programs come before those of Debian, and only here: other desktops keep theirs.
+# Our settings for programs come before those of the system, and only here: other desktops keep theirs.
 export XDG_CONFIG_DIRS="/etc/xdg/undora:${XDG_CONFIG_DIRS:-/etc/xdg}"
 if [ -e /usr/share/undora/system ]; then
     # Undora OS: Thai, unless the installer or the person has chosen another language, such as en_US.UTF-8.
@@ -9,8 +9,11 @@ if [ -e /usr/share/undora/system ]; then
     [ ! -r /etc/locale.conf ] || . /etc/locale.conf
     case $LANG in "" | C*) LANG=th_TH.UTF-8 ;; esac
 else
-    # The desktop on another Debian: the language of the login, or that of the system.
-    [ -n "${LANG:-}" ] || [ ! -r /etc/default/locale ] || . /etc/default/locale
+    # The desktop on another system: the language of the login, or that of the system. Debian keeps it in the
+    # first of these files, all others in the second.
+    for file in /etc/default/locale /etc/locale.conf; do
+        [ -n "${LANG:-}" ] || [ ! -r "$file" ] || . "$file"
+    done
     LANG=${LANG:-C.UTF-8}
     # What we write into the settings of GNOME, such as the theme, stays out of GNOME itself.
     export DCONF_PROFILE=/usr/share/undora/dconf-profile
@@ -19,7 +22,18 @@ fi
 export LANG
 # The keyboard that the installer or the person has chosen, or the usual one of the language.
 XKBLAYOUT= XKBVARIANT= XKBMODEL= XKBOPTIONS=
-[ ! -r /etc/default/keyboard ] || . /etc/default/keyboard
+if [ -r /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+else
+    # Systems other than Debian. Some installers only write the second file, which is for X11.
+    [ ! -r /etc/vconsole.conf ] || . /etc/vconsole.conf
+    x11=/etc/X11/xorg.conf.d/00-keyboard.conf
+    if [ -z "$XKBLAYOUT" ] && [ -r "$x11" ]; then
+        option() { sed -n "s/^[[:space:]]*Option[[:space:]]*\"$1\"[[:space:]]*\"\([^\"]*\)\".*/\1/p" "$x11" | head -n 1; }
+        XKBLAYOUT=$(option XkbLayout) XKBVARIANT=$(option XkbVariant)
+        XKBMODEL=$(option XkbModel) XKBOPTIONS=$(option XkbOptions)
+    fi
+fi
 case ${XKBLAYOUT:-us} in us)
     layout=$(sh /usr/libexec/undora-keyboard "$LANG")
     case $layout in
@@ -61,10 +75,11 @@ draws_3d() {
     return 1
 }
 draws_3d || export WLR_RENDERER="${WLR_RENDERER:-pixman}"
-# A newer labwc than that of Debian 13, which gives pictures of the windows. Where it cannot start,
-# such as after a change of its libraries, that of Debian does the work, without the pictures.
+# Our labwc gives pictures of the windows, and moves and arranges them. Where it cannot start, such as after a
+# change of its libraries, that of the system does the work, without all this.
 newer=/usr/lib/undora/labwc/bin
-! "$newer/labwc" --version >/dev/null 2>&1 || export PATH="$newer:$PATH"
+"$newer/labwc" --version >/dev/null 2>&1 || newer=/usr/lib/undora/other-labwc
+export PATH="$newer:$PATH"
 # A login may set off alarms that wake the computer, and gives this right to every program in it. A
 # portal has not got it, may not look at programs with more rights than its own, and refuses them.
 plain="setpriv --ambient-caps -all --inh-caps -all"

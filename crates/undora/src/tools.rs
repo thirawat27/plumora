@@ -1,8 +1,9 @@
-//! The small tools of the desktop: each one joins programs of Debian to one step for a person.
+//! The small tools of the desktop: each one joins programs of others to one step for a person.
 
+use crate::distro::{self, Family};
 use crate::run::{self, copy, filter, home, output, start, start_alone, with_rights};
 use crate::words::Word;
-use crate::{apt, dialog, layout, reader};
+use crate::{dialog, layout, reader};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -265,13 +266,36 @@ pub fn clipboard() -> Result<String, String> {
 }
 
 /// Sets of packages that a person can add with one click. Only these: root installs them.
-const EXTRAS: [(&str, &str, &[&str]); 5] = [
-    ("wine", "Wine", &["wine", "wine64"]),
-    ("wine32", "Wine", &["wine", "wine64", "wine32:i386"]),
-    ("ja", "Mozc", &["fcitx5", "fcitx5-mozc", "fcitx5-frontend-gtk3", "fcitx5-frontend-qt6"]),
-    ("ko", "Hangul", &["fcitx5", "fcitx5-hangul", "fcitx5-frontend-gtk3", "fcitx5-frontend-qt6"]),
-    ("zh", "Pinyin", &["fcitx5", "fcitx5-chinese-addons", "fcitx5-frontend-gtk3", "fcitx5-frontend-qt6"]),
-];
+const EXTRAS: [(&str, &str); 5] =
+    [("wine", "Wine"), ("wine32", "Wine"), ("ja", "Mozc"), ("ko", "Hangul"), ("zh", "Pinyin")];
+
+/// The packages of a set. Each family has names of its own for some of them.
+fn packages(name: &str, family: Family) -> Vec<&'static str> {
+    // On Debian and openSUSE the part of Wine for programs of 32 bits is a package of its own.
+    match (name, family) {
+        ("wine", Family::Debian) => return vec!["wine", "wine64"],
+        ("wine32", Family::Debian) => return vec!["wine", "wine64", "wine32:i386"],
+        ("wine32", Family::Suse) => return vec!["wine", "wine-32bit"],
+        ("wine" | "wine32", _) => return vec!["wine"],
+        _ => {}
+    }
+    let typing = match name {
+        "ja" => "fcitx5-mozc",
+        "ko" => "fcitx5-hangul",
+        _ => "fcitx5-chinese-addons",
+    };
+    let toolkits = match family {
+        Family::Debian => ["fcitx5-frontend-gtk3", "fcitx5-frontend-qt6"],
+        Family::Arch | Family::Fedora => ["fcitx5-gtk", "fcitx5-qt"],
+        Family::Suse => ["fcitx5-gtk3", "fcitx5-qt6"],
+    };
+    [&["fcitx5", typing][..], &toolkits].concat()
+}
+
+fn known_family() -> Result<Family, String> {
+    distro::family()
+        .ok_or_else(|| "Plumora does not know how programs are installed on this system".to_string())
+}
 
 /// Wine starts programs for Intel processors only on such a processor.
 fn check_wine() -> Result<(), String> {
@@ -286,20 +310,17 @@ pub fn add(name: &str) -> Result<String, String> {
     if name.starts_with("wine") {
         check_wine()?;
     }
-    let (_, title, packages) =
-        EXTRAS.iter().find(|(known, ..)| *known == name).ok_or_else(|| format!("{name} is not known"))?;
-    if packages.iter().any(|package| package.ends_with(":i386")) {
-        output("dpkg", &["--add-architecture", "i386"])?;
-    }
-    apt::get(&[], "update", &[])?;
-    apt::get(&["--no-install-recommends"], "install", packages)?;
+    let (_, title) =
+        EXTRAS.iter().find(|(known, _)| *known == name).ok_or_else(|| format!("{name} is not known"))?;
+    let family = known_family()?;
+    family.install(&packages(name, family))?;
     Ok(format!("{title} is ready"))
 }
 
 /// Installs a set for a person who has said yes, with a window meanwhile. Polkit asks who they are,
 /// and `false` is somebody who did not say it.
 fn add_with_window(name: &str) -> Result<bool, String> {
-    let title = EXTRAS.iter().find(|(known, ..)| *known == name).map_or(name, |(_, title, _)| *title);
+    let title = EXTRAS.iter().find(|(known, _)| *known == name).map_or(name, |(_, title)| *title);
     match dialog::wait_for_admin(title, &Word::Installing.with(title), &["add", name]) {
         Ok(Some(())) => {
             dialog::notify_as("install", title, &Word::Installed.with(title));
@@ -324,13 +345,15 @@ pub fn windows_program(path: &str) -> Result<String, String> {
     let is_installer = file.extension().is_some_and(|end| end.eq_ignore_ascii_case("msi"));
     // An installer may bring programs of either kind.
     let small = is_installer || needs_32_bit(&start_of_file[..length]);
-    if !apt::has("wine") || small && !apt::has("wine32:i386") {
+    let family = known_family()?;
+    let set = if small { "wine32" } else { "wine" };
+    if !packages(set, family).iter().all(|package| *package == "wine64" || family.has(package)) {
         let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let text = Word::NeedWine.with(&name);
         if !dialog::ask("Wine", &text, Word::Install.say(), Word::NotNow.say()) {
             return Ok(String::new());
         }
-        if !add_with_window(if small { "wine32" } else { "wine" })? {
+        if !add_with_window(set)? {
             return Ok(String::new());
         }
     }

@@ -5,6 +5,7 @@
 pub mod apt;
 pub mod command;
 pub mod dialog;
+pub mod distro;
 pub mod layout;
 pub mod people;
 pub mod run;

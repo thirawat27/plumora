@@ -46,7 +46,10 @@ pub fn need(program: &str, package: &str) -> Result<(), String> {
     if std::env::split_paths(&folders).any(|folder| folder.join(program).is_file()) {
         return Ok(());
     }
-    Err(format!("{package} is not installed. This installs it: sudo apt install {package}"))
+    Err(match crate::distro::family() {
+        Some(family) => format!("{package} is not installed. This installs it: {} {package}", family.how()),
+        None => format!("{package} is not installed"),
+    })
 }
 
 /// Runs a program that a person watches: it uses this terminal.
@@ -313,7 +316,9 @@ mod tests {
     #[test]
     fn a_missing_program_names_its_package() {
         assert_eq!(need("sh", "dash"), Ok(()));
-        assert!(need("no-such-program", "its-package").unwrap_err().ends_with("apt install its-package"));
+        assert!(
+            need("no-such-program", "its-package").unwrap_err().starts_with("its-package is not installed")
+        );
     }
 
     #[test]

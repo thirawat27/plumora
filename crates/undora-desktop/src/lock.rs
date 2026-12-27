@@ -5,7 +5,7 @@ use crate::login::{face_of, people};
 use crate::shell::Now;
 use crate::style::{Style, to_hex, write_color};
 use crate::words::{LANGUAGES, Language, Word};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const SYSTEM: &str = "/etc/xdg/undora/gtklock";
 
@@ -91,8 +91,10 @@ fn colors(style: &Style, dark: bool, face: Option<&Path>) -> String {
     text
 }
 
-/// gtklock itself has words in few languages. Writes a catalog of them for each of ours that has none.
-pub fn write_words(folder: &Path) -> std::io::Result<()> {
+/// gtklock itself has words in few languages. Writes a catalog of them for each of ours that has none, and
+/// returns the new files.
+pub fn write_words(folder: &Path) -> std::io::Result<Vec<PathBuf>> {
+    let mut written = Vec::new();
     for (index, (locale, _)) in LANGUAGES.iter().enumerate().skip(1) {
         let locale = locale.split('.').next().unwrap_or(locale);
         let short = locale.split('_').next().unwrap_or(locale);
@@ -111,8 +113,9 @@ pub fn write_words(folder: &Path) -> std::io::Result<()> {
         ];
         std::fs::create_dir_all(folder.join(name).join("LC_MESSAGES"))?;
         std::fs::write(file(name), catalog(&words))?;
+        written.push(file(name));
     }
-    Ok(())
+    Ok(written)
 }
 
 /// The form in which gettext reads words: a head, where each original and each translation is, and

@@ -3,10 +3,16 @@ unset MALLOC_TRIM_THRESHOLD_ MALLOC_MMAP_THRESHOLD_
 # Programs that others start, such as the portal, find the screen through this, and the settings.
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE LANG \
     XDG_CONFIG_DIRS ${DCONF_PROFILE:+DCONF_PROFILE}
+# The services that belong to a session, such as the portal. After a crash those of the last one may still be there.
+systemctl --user stop plumora-session.target
+systemctl --user --no-block start plumora-session.target
 # The folders Documents, Pictures and so on, in the language of the first session.
 xdg-user-dirs-update
 # Asks for the password when a program needs more rights.
-/usr/libexec/polkit-mate-authentication-agent-1 >/dev/null 2>&1 &
+for agent in /usr/libexec /usr/lib/mate-polkit /usr/lib/polkit-mate /usr/lib64/mate-polkit; do
+    [ ! -x "$agent/polkit-mate-authentication-agent-1" ] || break
+done
+"$agent/polkit-mate-authentication-agent-1" >/dev/null 2>&1 &
 # The desktop starts again if it ends, for example after the screen was removed. It must not
 # outlive this session: it would show a second bar in the next one.
 # The settings make it give back what it needed only for a moment, a third of its memory.

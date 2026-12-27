@@ -234,7 +234,8 @@ impl Hands {
             }
             let file = folder.join("environment");
             let there = std::fs::read_to_string(&file).unwrap_or_default();
-            let options = own_options(&std::fs::read_to_string(KEYBOARD).unwrap_or_default());
+            let options = KEYBOARD.iter().find_map(|file| std::fs::read_to_string(file).ok());
+            let options = own_options(&options.unwrap_or_default());
             std::fs::write(&file, with_block(&there, &self.environment(&style, &options)))
         });
         if let Err(error) = written {
@@ -253,9 +254,9 @@ impl Hands {
     }
 }
 
-/// Where Debian keeps the keyboard. `undora-session` begins with it, but the file of the compositor
-/// comes later and replaces that.
-const KEYBOARD: &str = "/etc/default/keyboard";
+/// Where Debian and then all others keep the keyboard, in the same form. `undora-session` begins with it,
+/// but the file of the compositor comes later and replaces that.
+const KEYBOARD: [&str; 2] = ["/etc/default/keyboard", "/etc/vconsole.conf"];
 
 /// The options in that file, without what could be more than a name for the compositor.
 fn own_options(text: &str) -> String {

@@ -47,7 +47,10 @@ fn main() -> ExitCode {
         }
         // For the package.
         Some("lock-words") if words.len() == 2 => {
-            lock::write_words(std::path::Path::new(&words[1])).map_err(Into::into)
+            // The package has to know them.
+            let show =
+                |files: Vec<std::path::PathBuf>| files.iter().for_each(|file| println!("{}", file.display()));
+            lock::write_words(std::path::Path::new(&words[1])).map(show).map_err(Into::into)
         }
         // For `undora contain`.
         Some("door") if words.len() == 2 => door::keep(std::path::Path::new(&words[1])),

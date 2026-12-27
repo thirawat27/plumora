@@ -5,8 +5,17 @@ use crate::find;
 use crate::units;
 
 /// Programs that are on the bar until the person chooses others, if they are installed.
-pub(super) const PINNED: [&str; 5] =
-    ["thunar", "firefox-esr", "foot", "org.xfce.mousepad", "org.gnome.Software"];
+pub(super) const PINNED: [&str; 8] = [
+    "thunar",
+    // Debian, Arch and openSUSE, Fedora, and the snap of Ubuntu each give Firefox another name.
+    "firefox-esr",
+    "firefox",
+    "org.mozilla.firefox",
+    "firefox_firefox",
+    "foot",
+    "org.xfce.mousepad",
+    "org.gnome.Software",
+];
 
 /// What the start menu shows first, after those.
 const FAVORITES: [&str; 9] = [
@@ -191,7 +200,7 @@ impl Shell {
             others.extend(self.deeds_for(wanted).into_iter().map(Other::Deed));
             others.extend(self.pages_for(wanted).into_iter().map(Other::Page));
             others.extend(self.files.find(wanted, 8).into_iter().map(Other::File));
-            // The last hope: Debian may have it.
+            // The last hope: Debian may have it, if this is Undora OS.
             if self.whole && found.is_empty() && others.is_empty() {
                 others.push(Other::Try(wanted.to_string()));
             }
