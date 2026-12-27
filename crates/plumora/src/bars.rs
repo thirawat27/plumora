@@ -55,7 +55,7 @@ pub const SCREENS: [(&str, Label); 2] =
 
 /// How high a bar is, or how wide one at the side.
 pub const USUAL_SIZE: u32 = 56;
-pub const SMALLEST: u32 = 42;
+pub const SMALLEST: u32 = 44;
 pub const LARGEST: u32 = 88;
 
 /// What can stand on a bar.
@@ -163,9 +163,10 @@ impl Parts {
         if parts.all().next().is_none() { Self::default() } else { parts }
     }
 
+    /// Without the empty groups at the end.
     pub fn text(&self) -> String {
         let names = |group: &Vec<Part>| group.iter().map(|part| part.name()).collect::<Vec<_>>().join(",");
-        self.0.iter().map(names).collect::<Vec<_>>().join("/")
+        self.0.iter().map(names).collect::<Vec<_>>().join("/").trim_end_matches('/').to_string()
     }
 
     pub fn all(&self) -> impl Iterator<Item = Part> {
@@ -376,6 +377,7 @@ mod tests {
         // What a later version knows is left out, and what stands there twice.
         let parts = Parts::read("start,weather,start,line,line/clock/clock,space/programs");
         assert_eq!(parts.text(), "start,line,line/clock/space");
+        assert_eq!(Parts::read("start").text(), "start");
         let long = Parts::read(&"line,".repeat(1000));
         assert_eq!(long.all().count(), Parts::MOST);
     }
@@ -387,13 +389,13 @@ mod tests {
             "top",
             "left size=44; right hides=covered",
             "top size=88 hides=yes parts=start//clock",
-            "bottom parts=/programs/; top; left; right",
+            "bottom parts=/programs; top parts=start; left; right",
         ] {
             assert_eq!(write_bars(&read_bars(text)), text);
         }
         assert_eq!(
             write_bars(&read_bars("top;;  top size=60;middle; left size=9 hides=x a=b c")),
-            "top; left size=42"
+            "top; left size=44"
         );
         assert_eq!(write_bars(&read_bars("top size=many; left size=4000000000000")), "top; left");
         for text in ["", "DP-1: left | HDMI-A-1: none", "eDP-1: bottom; top size=44"] {

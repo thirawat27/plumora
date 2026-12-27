@@ -224,15 +224,28 @@ impl Shell {
             if style.seconds { now.time_with_seconds(style.half_days) } else { now.time(style.half_days) };
         let is_small = width < 1200.0 && style.bar_form == dates::FULL;
         let form = if is_small { dates::SHORT } else { &style.bar_form };
-        let date = if style.bar_date { now.date(form, &self.language) } else { String::new() };
+        let date = if style.bar_date && !self.is_bar_small() {
+            now.date(form, &self.language)
+        } else {
+            String::new()
+        };
         (time, date)
+    }
+
+    /// Whether the bar is so small that nobody could read its second line.
+    pub(super) fn is_bar_small(&self) -> bool {
+        self.bar_now().zoom() < 0.9
+    }
+
+    pub(super) fn shows_percent(&self) -> bool {
+        self.style.bar_percent && !self.is_bar_small()
     }
 
     /// Where the network, the sound and the battery end: the clock stands right beside them.
     pub(super) fn end_of_signs(&self, ui: &mut Ui) -> f32 {
         match self.battery {
             None => BATTERY - 8.0,
-            Some((level, _)) if self.style.bar_percent => {
+            Some((level, _)) if self.shows_percent() => {
                 BATTERY + 30.0 + width_of(ui, &format!("{level}%"), &percent_style(), 60.0)
             }
             Some(_) => BATTERY + 26.0,
@@ -273,7 +286,7 @@ impl Shell {
             let place =
                 |left: f32, width: f32| rect(status.min.x + BATTERY + left, status.min.y, width, BUTTON);
             show_battery(ui, self.turn(status, place(0.0, 26.0)), level, charging);
-            if self.style.bar_percent {
+            if self.shows_percent() {
                 let side = if self.language.starts_right() { 1.0 } else { 0.0 };
                 let place = self.turn(status, place(30.0, 60.0));
                 write(ui, place, &format!("{level}%"), percent_style(), color, side);
@@ -297,10 +310,10 @@ impl Shell {
             rect(place.min.x, place.min.y, place.width(), height)
         };
         let side = if self.language.starts_right() { 0.0 } else { 1.0 };
-        let place = if self.style.bar_date { right(4.0, 19.0) } else { right(0.0, BUTTON) };
+        let place = if !date.is_empty() { right(4.0, 19.0) } else { right(0.0, BUTTON) };
         write(ui, self.turn(status, place), time, bar_time_style(), color, side);
         let quiet = ui.surface.secondary();
-        if self.style.bar_date {
+        if !date.is_empty() {
             write(ui, self.turn(status, right(22.0, 17.0)), date, TextStyle::new(12.0), quiet, side);
         }
     }

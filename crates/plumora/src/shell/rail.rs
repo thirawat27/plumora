@@ -230,7 +230,7 @@ impl Shell {
     }
 
     fn high_signs(&self) -> f32 {
-        let level = if self.style.bar_percent { LEVEL } else { 0.0 };
+        let level = if self.shows_percent() { LEVEL } else { 0.0 };
         2.0 * AROUND + 2.0 * SIGN + if self.battery.is_some() { SIGN + level } else { 0.0 }
     }
 
@@ -253,7 +253,14 @@ impl Shell {
             lines.insert(1, time.rsplit(':').next().unwrap_or_default().to_string());
         }
         let form = if matches!(self.language.code(), "ja" | "ko" | "zh") { "M/d" } else { "d MMM" };
-        (lines, if style.bar_date { now.date(form, &self.language) } else { String::new() })
+        (
+            lines,
+            if style.bar_date && !self.is_bar_small() {
+                now.date(form, &self.language)
+            } else {
+                String::new()
+            },
+        )
     }
 
     /// The same parts on a bar at the side: one below the other. Tells where the sound is.
@@ -272,7 +279,7 @@ impl Shell {
             sound = Some(of_sound);
             if let Some((level, charging)) = self.battery {
                 show_battery(ui, line(SIGN), level, charging);
-                if self.style.bar_percent {
+                if self.shows_percent() {
                     let style = TextStyle::new(11.0).max_lines(1);
                     write(ui, line(LEVEL), &format!("{level}%"), style, color, 0.5);
                 }

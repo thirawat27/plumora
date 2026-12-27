@@ -225,7 +225,9 @@ impl Shell {
             },
             Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
-            Some(Choices::Bar { .. }) => {
+            Some(Choices::Bar { middle }) => {
+                // The settings take a moment, and it would be empty until they are there.
+                self.choices = Some(Choices::Bar { middle });
                 self.show_settings(if choice == Choice::ArrangeBar { Page::BarParts } else { Page::Bar })
             }
             Some(Choices::Name(_)) | None => {}
