@@ -45,5 +45,5 @@ pub fn send_messages_to(screen: Option<&str>, frozen: bool) {
     {
         eprintln!("messages can appear on the stage: {error}");
     }
-    run(&["plumora-notify"]);
+    crate::notices::tell_mako();
 }

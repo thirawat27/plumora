@@ -19,6 +19,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 pub mod access;
 mod again;
 mod ai;
+mod badges;
 mod bar;
 mod board;
 mod calendar;
@@ -34,7 +35,9 @@ mod drives;
 mod emoji;
 mod energy;
 mod frost;
+mod inbox;
 mod kept;
+mod letter;
 pub mod level;
 pub mod media;
 mod messages;
@@ -46,6 +49,7 @@ mod page;
 mod paper;
 mod parts;
 mod peek;
+mod popups;
 mod quick;
 mod roll;
 mod run;
@@ -123,6 +127,8 @@ pub enum View {
     /// What a pointer that rests does next.
     Clicks,
     Login,
+    /// The messages that have just come. It opens beside all others.
+    Popups,
     /// The signs of programs behind the arrow, or the menu of one.
     Tray,
     /// What a sign says, while the pointer rests on it.
@@ -143,6 +149,8 @@ pub struct Window {
     pub away: bool,
     /// The numbers of the screens on which it is.
     pub screens: Vec<u32>,
+    /// Whether it fills the screen.
+    pub full: bool,
 }
 
 /// How a window looks, made small: 8 bit RGBA.
@@ -254,6 +262,11 @@ pub struct Shell {
     pub pasted: Option<(View, String)>,
     pub drives: drives::Drives,
     messages: Vec<Message>,
+    pub notices: crate::notices::Notices,
+    pub popups: popups::Popups,
+    answer: Option<popups::Answer>,
+    /// The programs of which the list shows all messages.
+    unfolded: Vec<String>,
     /// Whether all radios are off. `None` is a computer without one.
     flying: Option<bool>,
     /// Whether messages wait there without showing up.
@@ -408,6 +421,7 @@ impl Shell {
             View::Wallpaper | View::Login | View::Overview => return (0, 0),
             // It is there before the size of the screen is known, and fits on every one.
             View::Clock => return ((400.0 + 2.0 * MARGIN) as u32, (112.0 + 2.0 * MARGIN) as u32),
+            View::Popups => return self.popups_size(),
             View::Bar => return (0, (BAR_HEIGHT + 2.0 * MARGIN) as u32),
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
@@ -519,6 +533,7 @@ impl Shell {
             View::Icons => return self.show_icons(ui),
             View::Login => return self.log_in(ui),
             View::Overview => return self.overview(ui, there),
+            View::Popups => return self.show_popups(ui),
             View::Bar => ("bar", (8.0, 6.0).into(), Self::bar),
             View::Start => ("start", 16.0.into(), Self::start),
             View::Quick => ("quick", 16.0.into(), Self::quick),

@@ -1,5 +1,5 @@
-//! Lets a program take the front after a click on its sign. A program cannot do that by itself: it needs a
-//! word from the compositor, which gives one to whoever was clicked.
+//! Lets a program take the front after a click on its sign or on its message. A program cannot do that by
+//! itself: it needs a word from the compositor, which gives one to whoever was clicked.
 
 use super::*;
 use wayland_protocols::xdg::activation::v1::client::xdg_activation_token_v1 as word;
@@ -21,24 +21,43 @@ impl Desktop {
         let (Some(manager), Some(seat)) = (&self.front.manager, &self.seat) else {
             return self.shell.take_front("");
         };
-        let word = manager.get_activation_token(handle, ());
+        let word = manager.get_activation_token(handle, None);
         word.set_serial(self.front.pressed, seat);
+        word.commit();
+    }
+
+    /// Tells a program about a click on its message, as soon as there is a word for it.
+    pub(super) fn tell_program(&mut self, id: u32, key: String, handle: &QueueHandle<Self>) {
+        let (Some(manager), Some(seat)) = (&self.front.manager, &self.seat) else {
+            return self.shell.notices.act(id, &key, None);
+        };
+        let word = manager.get_activation_token(handle, Some((id, key)));
+        word.set_serial(self.front.pressed, seat);
+        let from = self.panes.iter().find(|pane| matches!(pane.spot.view, View::Popups | View::Quick));
+        if let Some(pane) = from {
+            word.set_surface(&pane.surface);
+        }
         word.commit();
     }
 }
 
-impl Dispatch<word::XdgActivationTokenV1, ()> for Desktop {
+/// With the message that was clicked and its button, or without one for a sign.
+type Clicked = Option<(u32, String)>;
+
+impl Dispatch<word::XdgActivationTokenV1, Clicked> for Desktop {
     fn event(
         desktop: &mut Self,
         word: &word::XdgActivationTokenV1,
         event: word::Event,
-        _: &(),
+        clicked: &Clicked,
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
         if let word::Event::Done { token } = event {
             word.destroy();
-            desktop.shell.take_front(&token);
+            let Some((id, key)) = clicked else { return desktop.shell.take_front(&token) };
+            desktop.shell.notices.act(*id, key, Some(token));
+            desktop.refresh();
         }
     }
 }

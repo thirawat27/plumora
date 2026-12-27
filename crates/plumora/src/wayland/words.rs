@@ -28,6 +28,7 @@ impl Desktop {
         match parts[..] {
             ["menu"] => self.shell.toggle(View::Start),
             ["panel"] => self.shell.toggle(View::Quick),
+            ["messages"] => self.shell.go_to_messages(),
             ["tiling"] => self.shell.next_tiling(),
             ["overview"] => self.shell.toggle(View::Overview),
             ["settings"] => self.shell.toggle(View::Settings),

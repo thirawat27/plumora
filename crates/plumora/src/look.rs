@@ -174,7 +174,9 @@ pub fn tell_programs(dark: bool, style: &Style) {
     tell_icons(dark, style);
     tell_accent(style, dark);
     // Messages have no look that changes by itself.
-    crate::apps::start(&["sh", "-c", "sleep 1; exec plumora-notify"].map(str::to_string));
+    if crate::notices::is_old() {
+        crate::apps::start(&["sh", "-c", "sleep 1; exec plumora-notify"].map(str::to_string));
+    }
     if let Err(error) = write_frames(style, dark) {
         eprintln!("the frames of the windows keep their look: {error}");
     }

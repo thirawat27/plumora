@@ -71,7 +71,10 @@ impl Desktop {
         let code = self.keys.as_ref().map_or(code, |keys| keys.usual_code(code));
         let held = self.modifiers;
         let is_menu = code == MENU || code == F10 && held.shift;
-        if code == ESCAPE && self.shell.step_back() || is_menu && !again && self.shell.offer_by_key() {
+        if code == ESCAPE && self.shell.popups.has_keys {
+            self.shell.leave_popups();
+            self.refresh();
+        } else if code == ESCAPE && self.shell.step_back() || is_menu && !again && self.shell.offer_by_key() {
             self.refresh();
         } else if code == ESCAPE && self.shell.login.is_none() {
             self.shell.leave_naming();
@@ -129,6 +132,9 @@ impl Desktop {
 
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
+        if self.shell.popups.has_keys {
+            return self.tell(Some(View::Popups.into()), event);
+        }
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
         self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
     }
@@ -415,6 +421,9 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 // One that was closed does not count: the same view may be open elsewhere now.
                 let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
                 let view = pane.map(|pane| pane.spot.view);
+                if view == Some(View::Popups) {
+                    desktop.shell.leave_popups();
+                }
                 let is_of_icons = had_icons && matches!(desktop.shell.open, Some(View::Choices | View::Page));
                 if is_of_icons && desktop.shell.is_asked() {
                     // The question stays, and takes the keyboard itself from now on.

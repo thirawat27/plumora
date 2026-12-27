@@ -50,6 +50,7 @@ mod icons;
 mod input;
 mod panes;
 mod places;
+mod popups;
 mod recorder;
 mod repeat;
 mod transfer;
@@ -64,6 +65,7 @@ use front::Front;
 use icons::Icons;
 use panes::{Pane, Spot};
 use places::Places;
+use popups::PopupsFace;
 use recorder::Recorder;
 use repeat::{Held, Rhythm};
 use transfer::{Own, Transfer};
@@ -149,6 +151,7 @@ pub struct Desktop {
     pub pictures: Option<Pictures>,
     /// The window whose picture was above the bar last.
     peeked: Option<u32>,
+    popups: PopupsFace,
     /// Whether there was a screen that is on, the last time that somebody looked.
     has_screens: bool,
     /// What keeps the screens on, and what makes them darker.
@@ -192,6 +195,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.open(View::Login.into(), &handle);
     } else {
         desktop.shell.listen();
+        desktop.shell.begin_notices();
         desktop.shell.start_programs();
         desktop.shell.start_energy();
         desktop.shell.follow_drives();
@@ -386,6 +390,7 @@ impl Desktop {
             space_groups: Vec::new(),
             pictures: None,
             peeked: None,
+            popups: PopupsFace::default(),
             has_screens: false,
             keeper: Keeper::default(),
             dim: Dim::default(),
@@ -415,8 +420,9 @@ impl Desktop {
     fn time_to_rest(&self) -> Option<Timespec> {
         let panes = self.panes.iter().filter(|pane| pane.canvas.is_some()).filter_map(Pane::next);
         let pictures = self.pictures.as_ref().and_then(Pictures::due);
-        let energy = self.shell.energy_due();
-        let others = [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due];
+        let (energy, popups) = (self.shell.energy_due(), self.shell.popups.due());
+        let others =
+            [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due, popups];
         let wait = panes.chain(others.into_iter().flatten()).chain(self.held.map(|held| held.due)).min();
         let wait = wait.map(|due| due.saturating_duration_since(Instant::now()));
         wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ })
@@ -543,6 +549,7 @@ impl Desktop {
         self.shell.follow_tray();
         self.follow_views(handle);
         self.follow_recorder(handle);
+        self.follow_popups(handle);
         self.fit_panel();
         self.fit_page();
         self.move_clicks();

@@ -108,11 +108,18 @@ pub fn picture(message: &Value) -> Option<PathBuf> {
     }
     let own = || {
         let file = file(icon).filter(|file| file.metadata().is_ok_and(|file| file.len() <= LARGEST));
-        let file = file.or_else(|| named(icon, &KNOWN[..2])).or_else(|| apps::logo(icon));
-        file.or_else(|| named(icon, &KNOWN)).filter(|_| !PLAIN.contains(&icon))
+        file.or_else(|| known(icon))
     };
     let picture = own().or_else(|| logo(message)).and_then(|file| apps::as_png(&file));
     picture.or_else(|| apps::as_png(&usual()))
+}
+
+/// The picture that belongs to the name of an icon, if that says anything.
+pub fn known(icon: &str) -> Option<PathBuf> {
+    if PLAIN.contains(&icon) {
+        return None;
+    }
+    named(icon, &KNOWN[..2]).or_else(|| apps::logo(icon)).or_else(|| named(icon, &KNOWN))
 }
 
 /// The logo of the program that has sent it.
@@ -120,16 +127,16 @@ fn logo(message: &Value) -> Option<PathBuf> {
     ["desktop-entry", "app-name"].iter().find_map(|key| apps::logo(text(message, key)))
 }
 
-fn usual() -> PathBuf {
+pub fn usual() -> PathBuf {
     notice("message")
 }
 
-fn notice(name: &str) -> PathBuf {
+pub fn notice(name: &str) -> PathBuf {
     PathBuf::from(format!("/usr/share/plumora/notices/{name}.svg"))
 }
 
 /// The file, if the sender names one and not only an icon.
-fn file(icon: &str) -> Option<PathBuf> {
+pub fn file(icon: &str) -> Option<PathBuf> {
     let path = desk::path_of(icon).unwrap_or_else(|| PathBuf::from(icon));
     path.is_absolute().then_some(path)
 }

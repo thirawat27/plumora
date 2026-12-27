@@ -1,7 +1,7 @@
 //! The messages that went by, in the panel.
 
 use super::*;
-use crate::notice;
+use crate::{notice, notices};
 use std::path::PathBuf;
 
 pub(super) struct Message {
@@ -14,7 +14,10 @@ impl Shell {
     /// Whether messages wait without showing up.
     pub(super) fn set_quiet(&mut self, on: bool) {
         self.quiet = on;
-        self.worker.tell("quiet", move || silence(on));
+        notices::set_quiet(on);
+        if notices::is_old() {
+            self.worker.tell("quiet", move || silence(on));
+        }
     }
 
     /// Another program may have changed that.
@@ -24,9 +27,16 @@ impl Shell {
         }
     }
 
+    /// Whether there is something that nobody has read. Mako does not know what was read.
+    pub(super) fn has_news(&self) -> bool {
+        let is_new = self.notices.list.iter().any(|message| message.is_new);
+        if notices::is_old() { !self.messages.is_empty() } else { is_new }
+    }
+
     /// The last messages, the newest first, and a way back to the calendar.
     pub(super) fn read(&mut self, ui: &mut Ui, area: Rect, has_back: bool) {
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        let is_old = notices::is_old();
         if has_back {
             let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
             let r = spot(ui, "back", back, false);
@@ -42,22 +52,28 @@ impl Shell {
         let bold = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, self.say(Word::Messages), bold, color);
         self.drives_button(ui, self.turn(area, rect(area.max.x - 70.0, area.min.y, 32.0, 32.0)));
-        if !self.messages.is_empty() {
+        let is_empty = if is_old { self.messages.is_empty() } else { self.notices.list.is_empty() };
+        if !is_empty {
             let place = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
             let r = spot(ui, "clear", place, false);
+            popups::named(ui, &r, self.say(Word::RemoveAll));
             ui.painter().icon(place.center(), 17.0, icons::TRASH, color);
             if r.clicked {
                 self.messages.clear();
                 self.worker.forget("messages");
+                self.notices.clear(None);
                 // Mako has no other way to forget them.
-                run(&["plumora-notify"]);
+                notices::tell_mako();
             }
         }
 
         let list = Rect::from_min_max(area.min + vec2(0.0, 38.0), area.max);
-        if self.messages.is_empty() {
+        if is_empty {
             let place = rect(list.min.x, list.min.y, list.width(), list.height().min(120.0));
             return write(ui, place, self.say(Word::NothingNew), TextStyle::new(13.0), quiet, 0.5);
+        }
+        if !is_old {
+            return self.show_inbox(ui, list);
         }
         ui.at(Id::new("messages"), list, |ui| {
             roll(ui, &Scroll::vertical(), list.height(), |ui| {
@@ -89,6 +105,9 @@ impl Shell {
 
 /// What mako has shown, the newest first.
 pub(super) fn messages() -> Vec<Message> {
+    if !notices::is_old() {
+        return Vec::new();
+    }
     let picture =
         |message: &serde_json::Value| Message { picture: notice::picture(message), ..plain(message) };
     notice::list("ListHistory").iter().map(picture).collect()
@@ -118,6 +137,9 @@ pub(super) fn silence(on: bool) {
 }
 
 pub(super) fn is_quiet() -> bool {
+    if !notices::is_old() {
+        return notices::is_quiet();
+    }
     let output = std::process::Command::new("makoctl").arg("mode").output();
     output.is_ok_and(|output| {
         String::from_utf8_lossy(&output.stdout).lines().any(|mode| mode == "do-not-disturb")

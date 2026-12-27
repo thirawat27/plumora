@@ -13,6 +13,7 @@ mod others;
 mod pages;
 mod rows;
 mod screens;
+mod senders;
 mod shortcuts;
 mod startup;
 mod themes;
@@ -24,7 +25,8 @@ use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
-use others::{about_of, abouts, message_corner, slider_of};
+use others::{about_of, abouts, slider_of};
+pub(super) use others::{message_corner, message_time};
 pub(super) use pages::gigabytes;
 use pages::{Add, BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS};
 use rows::GAP;
@@ -36,6 +38,7 @@ use super::energy::{ENDS, awake_now, critical_end, drawing_of};
 use super::*;
 use crate::drives::{self, Then as Plugged};
 use crate::letters::{Family, Samples};
+use crate::notices::{Rule, Sender};
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_hex, write_color};
@@ -310,6 +313,16 @@ pub enum Act {
     NewProgram,
     NewPage,
     NewCommand,
+    OldMessages,
+    MessageCounts,
+    QuietTimed,
+    QuietFrom,
+    QuietTo,
+    QuietShared,
+    QuietFull,
+    /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
+    Sender,
+    SenderPart(usize),
 }
 
 enum Row {
@@ -374,6 +387,8 @@ enum Row {
     Thing(Thing),
     /// Something that is plugged in, by its place.
     Drive(usize),
+    /// The way to what a program may do with its messages.
+    Sender(Sender, Rule),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -439,6 +454,8 @@ pub(super) struct Settings {
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
+    /// The program whose messages are looked at.
+    sender: String,
     /// What the lid and the power button do, in the words of logind.
     buttons: [String; 2],
     has_lid: bool,
@@ -564,7 +581,7 @@ impl Shell {
             if matches!(act, Act::Accent | Act::PointerColor | Act::Ground | Act::GroundEnd) {
                 return self.choose_color(ui, rest, act);
             }
-            if !matches!(act, Act::DateForm | Act::BarForm | Act::TraySigns) && !is_form(act) {
+            if !matches!(act, Act::DateForm | Act::BarForm | Act::TraySigns | Act::Sender) && !is_form(act) {
                 return self.show_list(ui, rest, act);
             }
         }
@@ -632,6 +649,7 @@ impl Shell {
             Act::NewProgram => Word::OpenApp,
             Act::NewPage => Word::PageOrSwitch,
             Act::NewCommand => Word::RunCommand,
+            Act::Sender => return self.name_of_sender(),
             _ => about_of(act).map_or(Word::Settings, |about| about.word),
         })
     }

@@ -99,6 +99,7 @@ impl Desktop {
             }
             View::Choices | View::Peek | View::Tray | View::Tip => (Layer::Overlay, edge | Anchor::Left),
             View::Login => (Layer::Top, Anchor::all()),
+            View::Popups => (Layer::Overlay, self.popups_anchor()),
             // The menu stands where the language starts.
             View::Start | View::Quick => {
                 let left = (view == View::Start) != self.shell.language.starts_right();
@@ -136,6 +137,12 @@ impl Desktop {
             View::Clicks => {
                 let (top, bottom) = self.clicks_corner().1;
                 layer.set_margin(top, 0, bottom, 0);
+            }
+            // Its cards take the pointer, see `follow_popups`, and never the keyboard by themselves.
+            View::Popups => {
+                let nothing = self.compositor.create_region(handle, ());
+                surface.set_input_region(Some(&nothing));
+                nothing.destroy();
             }
             // The windows make room, so that what is typed can be seen. The keyboard stays theirs.
             View::Board => layer.set_exclusive_zone(size.1 as i32),

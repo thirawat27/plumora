@@ -14,7 +14,7 @@ pub(in crate::shell) struct Other {
 }
 
 /// Where messages can appear, in the words of mako.
-pub(super) const CORNERS: [(&str, Label); 4] = [
+pub(in crate::shell) const CORNERS: [(&str, Label); 4] = [
     ("top-left", Label::Sign("\u{2196}")),
     ("top-right", Label::Sign("\u{2197}")),
     ("bottom-left", Label::Sign("\u{2199}")),
@@ -22,9 +22,14 @@ pub(super) const CORNERS: [(&str, Label); 4] = [
 ];
 
 /// The place in `CORNERS` that is kept, or the usual one.
-pub(super) fn message_corner() -> usize {
+pub(in crate::shell) fn message_corner() -> usize {
     let kept = kept("message-corner").unwrap_or_default();
     CORNERS.iter().position(|(name, _)| *name == kept.trim()).unwrap_or(1)
+}
+
+/// How many seconds a message is shown.
+pub(in crate::shell) fn message_time() -> u32 {
+    kept("message-time").and_then(|text| text.trim().parse().ok()).unwrap_or(6)
 }
 
 /// How long the computer stays awake, in the order of `energy::TIMES`.
@@ -137,7 +142,8 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
                 |shell, index| {
                     shell.settings.message_corner = index;
                     keep("message-corner", &format!("{}\n", CORNERS[index].0));
-                    run(&["plumora-notify"]);
+                    shell.popups.read_settings();
+                    crate::notices::tell_mako();
                 },
                 &CORNERS,
             ),

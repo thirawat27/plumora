@@ -3,17 +3,19 @@
 if [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/mako/config" ]; then exec mako; fi
 look=light
 case $(gsettings get org.gnome.desktop.interface color-scheme) in *dark*) look=dark ;; esac
-# It forgets that the person wants to be left alone.
-case $(makoctl mode 2>/dev/null) in
-*do-not-disturb*) { sleep 0.5; makoctl mode -a do-not-disturb; } & ;;
-esac
-pkill -x -U "$(id -u)" mako
-read -r seconds < "$HOME/.config/plumora/message-time" 2>/dev/null
+# It forgets that the person wants to be left alone. Without one, makoctl would wait for the one that starts here.
+if pgrep -x -U "$(id -u)" mako >/dev/null; then
+    case $(makoctl mode 2>/dev/null) in
+    *do-not-disturb*) { sleep 0.5; makoctl mode -a do-not-disturb; } & ;;
+    esac
+    pkill -x -U "$(id -u)" mako
+fi
+read -r seconds 2>/dev/null < "$HOME/.config/plumora/message-time"
 case ${seconds:-} in '' | *[!0-9]*) seconds=6 ;; esac
-read -r corner < "$HOME/.config/plumora/message-corner" 2>/dev/null
+read -r corner 2>/dev/null < "$HOME/.config/plumora/message-corner"
 case ${corner:-} in top-left | bottom-left | bottom-right) ;; *) corner=top-right ;; esac
 # The picture stands where the language starts.
 case ${LANG:-} in ar* | ckb* | dv* | fa* | he* | ps* | sd* | ug* | ur*) side=right ;; *) side=left ;; esac
 # Messages stay off the screen that others look at.
-read -r screen _ < "$XDG_RUNTIME_DIR/undora-messages" 2>/dev/null
+read -r screen _ 2>/dev/null < "$XDG_RUNTIME_DIR/undora-messages"
 exec mako -c "/etc/xdg/mako/plumora-$look" --default-timeout "${seconds}000" --anchor "$corner" --icon-location "$side" ${screen:+--output "$screen"}

@@ -148,7 +148,7 @@ impl Desktop {
 
     /// Asks for text for what is open. It comes later, see `hear_pasted`.
     pub(super) fn paste_text(&mut self) {
-        let (Some(offer), Some(view)) = (self.transfer.clipboard.clone(), self.shell.open) else { return };
+        let (Some(offer), Some(view)) = (self.transfer.clipboard.clone(), self.typed_view()) else { return };
         let Some(kind) = offer.data::<Kinds>().and_then(|kinds| kinds.first_of(&TEXTS)) else { return };
         self.receive(&offer, kind, move |shell, text| {
             let text = String::from_utf8_lossy(&text).chars().take(MOST_LETTERS).collect();
@@ -156,10 +156,15 @@ impl Desktop {
         });
     }
 
+    /// The view that gets what is typed.
+    fn typed_view(&self) -> Option<View> {
+        if self.shell.popups.has_keys { Some(View::Popups) } else { self.shell.open }
+    }
+
     pub(super) fn hear_pasted(&mut self) {
         // Whatever has opened since then did not ask for it.
         if let Some((view, text)) = self.shell.pasted.take()
-            && self.shell.open == Some(view)
+            && self.typed_view() == Some(view)
         {
             self.tell_open(Event::Paste(text));
         }

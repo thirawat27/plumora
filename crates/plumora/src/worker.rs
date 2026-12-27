@@ -248,6 +248,14 @@ mod tests {
     }
 
     #[test]
+    fn a_thread_that_stays_can_tell_something_again_and_again() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        std::thread::spawn(move || (0..3).for_each(|_| teller.tell(|shell| shell.here += 1))).join().unwrap();
+        assert!(shell.hear() && shell.here == 3);
+    }
+
+    #[test]
     fn the_bell_rings_for_an_answer() {
         let mut shell = Shell::default();
         shell.worker.tell("look", || {});

@@ -44,7 +44,7 @@ icons and the questions are our own already. If it comes to that, this is the or
 | 2 | Lock screen | `gtklock`, with our look | One screen with the login, which is our own already: all languages, the keyboard on the screen, music |
 | 3 | Password of the administrator | `mate-polkit` | The look and the words of the desktop where people must trust what they see |
 | 4 | Questions and progress | **Our own** since 2026-12-27, see `undora_shared::page`. `zenity` still chooses files and folders | The same look as the settings, and no program to start for each question |
-| 5 | Messages | `mako`, with our icons | Answers and several buttons in a message, and one list with the panel |
+| 5 | Messages | **Our own** since 2026-12-28. `mako` stays installed, for the setting `old-messages` and while the desktop does not run | Answers and several buttons in a message, and one list with the panel |
 | 6 | Clipboard history and other lists | `fuzzel` | Pictures and pinned entries, in the look of the start menu |
 | 7 | Networks and sound in detail | `nm-connection-editor`, `pavucontrol` | Pages of the settings instead of windows of their own |
 | 8 | Pen for screenshots | `swappy`, `slurp` | Choose, draw and save in one step |

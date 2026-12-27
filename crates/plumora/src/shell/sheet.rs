@@ -40,11 +40,12 @@ static SPACES: [Shortcut; 5] = [
     on(Word::NextScreen, &["W-grave"]),
     on(Word::WindowToScreen, &["W-o"]),
 ];
-static DESKTOP: [Shortcut; 9] = [
+static DESKTOP: [Shortcut; 10] = [
     on(Word::StartMenu, &["Super_L"]),
     on(Word::RunCommand, &["A-F2"]),
     on(Word::QuickPanel, &["W-a"]),
     on(Word::Tray, &["W-b"]),
+    on(Word::Messages, &["W-n"]),
     on(Word::Settings, &["W-i"]),
     on(Word::Files, &["W-e"]),
     on(Word::Terminal, &["C-A-t"]),

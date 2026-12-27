@@ -245,6 +245,24 @@ settings! {
     pictures: Pictures = Pictures::default() => "pictures",
         own(|all, value| all.pictures = Pictures::read(value), |all| all.pictures.text()),
         Word::OnScreen, Act::OnScreen, [First(Page::Desk)], Then::Paper;
+    /// Whether mako shows the messages of programs, as it did before Plumora had its own.
+    old_messages: bool = false => "old-messages", switch,
+        Word::OldMessages, Act::OldMessages, [More(Page::Notifications)], Then::Nothing;
+    /// Whether the icons on the bar have the number of new messages, and what else their programs put there.
+    message_counts: bool = true => "message-counts", switch,
+        Word::MessageCounts, Act::MessageCounts, [First(Page::Notifications), More(Page::Bar)], Then::Nothing;
+    /// Whether messages only wait in the list between two times, which are minutes of the day.
+    quiet_timed: bool = false => "quiet-timed", switch,
+        Word::QuietTimed, Act::QuietTimed, [First(Page::Notifications)], Then::Nothing;
+    quiet_from: u32 = 1320 => "quiet-from", number(0..=1439, ""),
+        Word::QuietFrom, Act::QuietFrom, [More(Page::Notifications)], Then::Nothing;
+    quiet_to: u32 = 420 => "quiet-to", number(0..=1439, ""),
+        Word::QuietTo, Act::QuietTo, [More(Page::Notifications)], Then::Nothing;
+    /// Whether they do so while others see the screen, and while a program fills it.
+    quiet_shared: bool = true => "quiet-shared", switch,
+        Word::QuietShared, Act::QuietShared, [First(Page::Notifications)], Then::Nothing;
+    quiet_full: bool = true => "quiet-full", switch,
+        Word::QuietFull, Act::QuietFull, [First(Page::Notifications)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -945,6 +963,13 @@ mod tests {
             shuffle: true,
             picture_evening: Some(PathBuf::from("/night.png")),
             pictures: Pictures::read("DP-1:/a = b.png//HDMI-A-1:"),
+            old_messages: true,
+            message_counts: false,
+            quiet_timed: true,
+            quiet_from: 0,
+            quiet_to: 1425,
+            quiet_shared: false,
+            quiet_full: false,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -1042,7 +1067,8 @@ mod tests {
              font-title=\nfont-document=Noto Sans\nfont-code=Noto Sans Mono\n\
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
-             picture-evening=\npictures=\n";
+             picture-evening=\npictures=\nold-messages=no\nmessage-counts=yes\nquiet-timed=no\n\
+             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\n";
         let signs = "tray=yes\ntray-signs=\n";
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";

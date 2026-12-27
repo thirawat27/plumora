@@ -95,6 +95,17 @@ pub(super) struct Glass {
 }
 
 impl Glass {
+    /// What is behind a place on a view as large as `screen`.
+    pub(super) fn part_of(&self, screen: Rect, place: Rect) -> Self {
+        let scale = vec2(self.part.width() / screen.width(), self.part.height() / screen.height());
+        let from = self.part.min + {
+            let away = place.min - screen.min;
+            vec2(away.x * scale.x, away.y * scale.y)
+        };
+        let part = rect(from.x, from.y, place.width() * scale.x, place.height() * scale.y);
+        Self { frost: self.frost.clone(), part, ..*self }
+    }
+
     pub(super) fn paint(&self, ui: &mut Ui, place: Rect, corners: f32) {
         if let Some(image) = self.frost.image(ui) {
             let light = self.light;
@@ -163,6 +174,13 @@ impl Shell {
                 let (at_right, at_top) = self.clicks_side();
                 let left = if at_right { screen.x - size.x } else { 0.0 };
                 vec2(left, if at_top { top } else { floor - size.y })
+            }
+            View::Popups => {
+                let (is_above, is_right) = self.popups.corner();
+                vec2(
+                    if is_right { screen.x - size.x } else { 0.0 },
+                    if is_above { top } else { floor - size.y },
+                )
             }
             _ => middle,
         };

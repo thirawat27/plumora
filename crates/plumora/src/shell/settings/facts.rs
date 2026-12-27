@@ -59,8 +59,7 @@ impl Shell {
             Page::Connections => self.begin_networks(),
             Page::Bar | Page::Care | Page::Desk => {}
             Page::Notifications => {
-                own.message_time =
-                    kept("message-time").and_then(|text| text.trim().parse().ok()).unwrap_or(6);
+                own.message_time = message_time();
                 own.message_corner = message_corner();
                 self.ask_quiet();
                 return asked(self, page, has_sounds, |shell, sounds| shell.settings.sounds = sounds);

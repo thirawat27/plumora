@@ -156,6 +156,7 @@ impl Shell {
                 }
             }
             Row::Thing(thing) => self.show_thing(ui, place, number, &thing),
+            Row::Sender(sender, rule) => self.show_sender(ui, place, number, &sender, rule),
         }
     }
 
@@ -318,7 +319,7 @@ impl Shell {
     }
 
     /// What is so, in the room behind the name of a row that leads somewhere.
-    fn state_and_arrow(&self, ui: &mut Ui, row: Rect, end: Rect, text: &str) {
+    pub(super) fn state_and_arrow(&self, ui: &mut Ui, row: Rect, end: Rect, text: &str) {
         let state = rect(end.min.x, end.min.y, end.width() - 26.0, end.height());
         self.state_of(ui, self.turn(end, state), text);
         self.arrow(ui, row);

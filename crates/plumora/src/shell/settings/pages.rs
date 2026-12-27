@@ -91,6 +91,9 @@ impl Shell {
         if let Some(act) = self.settings.list.filter(|act| is_form(*act)) {
             return self.cards_of_keys(act);
         }
+        if self.settings.list == Some(Act::Sender) {
+            return self.sender_cards();
+        }
         let mut cards = Vec::new();
         let mut card = |mut rows: Vec<Row>, note: Option<Word>| {
             let count = rows.len();
@@ -283,7 +286,14 @@ impl Shell {
     fn bar_page(&self, card: Add) {
         card(self.rows([Act::BarPlace, Act::BarApps, Act::Solid]), None);
         card(self.rows([Act::BarHides]), Some(Word::BarHidesNote));
-        let mut rows = self.rows([Act::BarNames, Act::BarHere, Act::BarPercent, Act::Seconds, Act::BarDate]);
+        let mut rows = self.rows([
+            Act::BarNames,
+            Act::BarHere,
+            Act::MessageCounts,
+            Act::BarPercent,
+            Act::Seconds,
+            Act::BarDate,
+        ]);
         if self.style.bar_date {
             let form = Now::read().date(&self.style.bar_form, &self.language);
             rows.push(Row::List(self.name(Word::BarForm), form, Act::BarForm));
@@ -303,7 +313,13 @@ impl Shell {
 
     fn notifications_page(&self, card: Add) {
         card(self.rows([Act::Quiet]), Some(Word::QuietNote));
-        card(self.rows([Act::MessageTime, Act::MessageCorner]), None);
+        let mut rows = self.rows([Act::QuietTimed]);
+        rows.extend(self.quiet_times());
+        rows.extend(self.rows([Act::QuietShared, Act::QuietFull]));
+        card(rows, None);
+        card(self.rows([Act::MessageTime, Act::MessageCorner, Act::MessageCounts]), None);
+        card(self.rows([Act::OldMessages]), None);
+        card(self.senders(), Some(Word::SendersNote));
     }
 
     fn accessibility_page(&self, card: Add) {

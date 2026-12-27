@@ -290,6 +290,7 @@ impl Shell {
             }
             Act::Board => self.toggle_board(),
             Act::Corner(_) | Act::Gesture(_) | Act::TouchEdge(_) => self.take_reaction(act, index),
+            Act::SenderPart(part) => self.change_sender(part),
             // These are slid.
             _ => {}
         }
@@ -348,6 +349,8 @@ impl Shell {
             }
             // In steps of a hundred. To the right it becomes warmer, which are fewer kelvin.
             Act::Warmth => self.slide_to(act, 5500 - (place * 30.0).round() as u32 * 100),
+            // In quarters of an hour.
+            Act::QuietFrom | Act::QuietTo => self.slide_to(act, ((value + 7) / 15 * 15).min(1425)),
             _ => self.slide_to(act, value),
         }
     }
@@ -382,7 +385,8 @@ impl Shell {
                 }
                 Act::MessageTime => {
                     keep("message-time", &format!("{}\n", self.settings.message_time));
-                    run(&["plumora-notify"]);
+                    self.popups.read_settings();
+                    crate::notices::tell_mako();
                 }
                 Act::Idle(_) => system::set_idle(self.settings.idle, self.is_on_battery()),
                 Act::Scale => {

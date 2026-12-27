@@ -56,8 +56,13 @@ Typing searches. The best comes first:
 it in a terminal. A folder, a file or an address opens. No shell reads the line, so that `|` and `$` mean nothing.
 
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
-the energy mode, volume and brightness, what a program plays, the calendar, the messages that went by with "Do not
-disturb", the languages, the health of the computer, and the way to screenshots, screen recording and copying text.
+the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
+the computer, and the way to screenshots, screen recording and copying text.
+
+**Messages** of programs come in a corner, with their pictures, all their buttons and a line for an answer. They stay
+while the pointer is on them, and never take the keyboard by themselves. Super+N goes to them, and without one to the
+list in the panel: there they stand together for each program until you remove them or log out, but never on the disk.
+The number on the icon of a program says how many are new; programs can also show there how far something is.
 
 **Networks** open with a click on the network in the panel, and stand on the page Connections of the settings too. Choose
 one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
@@ -207,7 +212,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Title bars | The buttons, their order and side, what the clicks and the wheel do, the key for moving a window that is taken anywhere, and how wide the edge for changing its size is |
 | Workspaces | How many and their names, whether the first one comes after the last, windows of this workspace only on the bar, dragging a window to the next one, and whether each screen has its own |
 | Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
-| Notifications | "Do not disturb", how long a message stays and in which corner |
+| Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
@@ -251,6 +256,7 @@ Super is the key with the Windows logo on most keyboards.
 |---|---|
 | Super | Start menu |
 | Super+A | Panel |
+| Super+N | Messages: those that have just come, or the list in the panel |
 | Super+Tab | Overview |
 | Alt+F2 | Run a command |
 | Super+I | Settings |
