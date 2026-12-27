@@ -286,6 +286,8 @@ impl Lock {
             self.ask_dark(&handle, now);
             if !self.is_told && self.is_covered(now) {
                 self.is_told = true;
+                // Whoever hears it may switch the screens, and as long as we ask about them nobody else can.
+                flush(&self.connection)?;
                 link.say(guard::LOCKED);
                 self.listen();
             }
