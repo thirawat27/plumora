@@ -10,6 +10,7 @@ use std::sync::LazyLock;
 
 mod hands;
 mod screens;
+pub mod shortcuts;
 mod sound;
 mod time;
 mod trash;

@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::system::Hands;
+use crate::system::shortcuts::{Combo, Shortcuts, User, deed_of};
 use alovira::input::Key;
 
 /// What some keys do, with the names that the compositor has for them in `rc.xml`.
@@ -65,6 +66,88 @@ pub(super) static GROUPS: [(Word, &[&[Shortcut]]); 4] = [
     (Word::DesktopPage, &[&DESKTOP]),
     (Word::Tools, &[&TOOLS, std::slice::from_ref(&MAGNIFIER)]),
 ];
+/// What has a key besides, which people see on it or know without a sheet. The settings show it too.
+static MORE: [(Word, &[Shortcut]); 4] = [
+    (
+        Word::WindowKeys,
+        &[
+            on(Word::PreviousWindow, &["A-S-Tab"]),
+            on(Word::PutAside, &["W-A-s"]),
+            on(Word::ShowAside, &["W-s"]),
+            on(Word::WindowMenu, &["A-space"]),
+            on(Word::ShowDesktop, &["W-d"]),
+        ],
+    ),
+    (
+        Word::DesktopPage,
+        &[
+            on(Word::Browser, &["XF86HomePage"]),
+            on(Word::Mail, &["XF86Mail"]),
+            on(Word::Calculator, &["XF86Calculator"]),
+        ],
+    ),
+    (Word::Tools, &[on(Word::Screenshot, &["W-S-s"]), on(Word::WholePicture, &["Print"])]),
+    (
+        Word::Media,
+        &[
+            on(Word::Louder, &["XF86AudioRaiseVolume"]),
+            on(Word::Quieter, &["XF86AudioLowerVolume"]),
+            on(Word::SoundOff, &["XF86AudioMute"]),
+            on(Word::PlayOrPause, &["XF86AudioPlay"]),
+            on(Word::OnlyPause, &["XF86AudioPause"]),
+            on(Word::NextPiece, &["XF86AudioNext"]),
+            on(Word::PreviousPiece, &["XF86AudioPrev"]),
+            on(Word::Brighter, &["XF86MonBrightnessUp"]),
+            on(Word::DarkerScreen, &["XF86MonBrightnessDown"]),
+        ],
+    ),
+];
+
+/// One thing that the desktop does by a key: its place in `deeds`, and what it is called.
+pub(super) struct Entry {
+    pub deed: usize,
+    pub group: Word,
+    pub word: Word,
+    /// Where one name stands for several, such as a number or an arrow.
+    sign: Option<String>,
+}
+
+impl Entry {
+    pub(super) fn name(&self, language: &Language) -> String {
+        let word = language.say(self.word);
+        self.sign.as_ref().map_or_else(|| word.to_string(), |sign| format!("{word} {sign}"))
+    }
+}
+
+/// All of them, in the order in which the settings show them. Where a thing is on two lines, the last one says
+/// it best.
+pub(super) fn entries() -> &'static [Entry] {
+    static ENTRIES: std::sync::LazyLock<Vec<Entry>> = std::sync::LazyLock::new(|| {
+        let more = MORE.iter().map(|(group, part)| (*group, *part));
+        let usual = GROUPS.iter().flat_map(|(group, parts)| parts.iter().map(|part| (*group, *part)));
+        let mut entries: Vec<Entry> = Vec::new();
+        for (group, shortcut) in
+            usual.chain(more).flat_map(|(group, part)| part.iter().map(move |it| (group, it)))
+        {
+            let deeds: Vec<usize> = shortcut.keys.iter().filter_map(|key| deed_of(key)).collect();
+            let is_one = deeds.windows(2).all(|two| two[0] == two[1]);
+            for (deed, key) in deeds.into_iter().zip(shortcut.keys) {
+                let sign = match cap(key.rsplit('-').next().unwrap_or(key)) {
+                    Cap::Key(sign) if !is_one => Some(sign),
+                    _ => None,
+                };
+                let entry = Entry { deed, group, word: shortcut.word, sign };
+                match entries.iter_mut().find(|known| known.deed == deed) {
+                    Some(known) => *known = entry,
+                    None => entries.push(entry),
+                }
+            }
+        }
+        entries
+    });
+    &ENTRIES
+}
+
 /// Behind this group come the programs that the person has given a key.
 const OWN: usize = 2;
 
@@ -85,9 +168,29 @@ pub(super) enum Cap {
     Sign(&'static str),
 }
 
+impl Cap {
+    pub(super) fn text(&self) -> &str {
+        match self {
+            Self::Key(name) => name,
+            Self::Sign(sign) => sign,
+        }
+    }
+}
+
 impl Shortcut {
-    pub(super) fn caps(&self) -> Vec<Cap> {
+    fn caps(&self) -> Vec<Cap> {
         caps(self.keys)
+    }
+
+    /// Those that the person has now. Nothing is left of one whose keys were all taken away.
+    pub(super) fn caps_now(&self, all: &Shortcuts) -> Vec<Cap> {
+        let mut own: Vec<usize> = self.keys.iter().filter_map(|key| deed_of(key)).collect();
+        own.dedup();
+        if !own.iter().any(|deed| all.is_changed(User::Deed(*deed))) {
+            return self.caps();
+        }
+        let keys: Vec<Combo> = own.iter().flat_map(|deed| all.keys(User::Deed(*deed))).cloned().collect();
+        caps_of(&keys)
     }
 }
 
@@ -106,7 +209,7 @@ fn caps(keys: &[&str]) -> Vec<Cap> {
         caps.extend(same[0].0.split('-').filter(|held| !held.is_empty()).map(cap));
         match same {
             // More than there are arrows.
-            [first, .., last] if same.len() > 4 => {
+            [first, .., last] if same.len() > 4 && are_in_a_row(same) => {
                 caps.extend([cap(&first.1), Cap::Sign("\u{2013}"), cap(&last.1)]);
             }
             _ => caps.extend(same.iter().map(|(_, last)| cap(last))),
@@ -115,10 +218,21 @@ fn caps(keys: &[&str]) -> Vec<Cap> {
     caps
 }
 
+/// Whether they are digits that follow each other.
+fn are_in_a_row(keys: &[(String, String)]) -> bool {
+    let digit = |key: &(String, String)| key.1.parse::<u32>().ok().filter(|digit| *digit < 10);
+    keys.windows(2).all(|two| digit(&two[0]).is_some_and(|first| digit(&two[1]) == Some(first + 1)))
+}
+
+pub(super) fn caps_of(keys: &[Combo]) -> Vec<Cap> {
+    let names: Vec<String> = keys.iter().map(Combo::to_string).collect();
+    caps(&names.iter().map(String::as_str).collect::<Vec<_>>())
+}
+
 /// What is printed on a key.
 fn cap(name: &str) -> Cap {
     Cap::Key(match name {
-        "W" | "Super_L" => "Super".to_string(),
+        "W" | "Super_L" | "Super_R" => "Super".to_string(),
         "C" => "Ctrl".to_string(),
         "A" => "Alt".to_string(),
         "S" => "Shift".to_string(),
@@ -132,9 +246,41 @@ fn cap(name: &str) -> Cap {
         "grave" => "`".to_string(),
         "plus" => "+".to_string(),
         "minus" => "\u{2212}".to_string(),
+        "Return" => "Enter".to_string(),
+        "space" => "Space".to_string(),
+        "Prior" => "Page Up".to_string(),
+        "Next" => "Page Down".to_string(),
+        "XF86AudioRaiseVolume" => "Volume +".to_string(),
+        "XF86AudioLowerVolume" => "Volume \u{2212}".to_string(),
+        "XF86MonBrightnessUp" => "Light +".to_string(),
+        "XF86MonBrightnessDown" => "Light \u{2212}".to_string(),
         _ if name.len() == 1 => name.to_uppercase(),
-        _ => name.to_string(),
+        _ => match (name.strip_prefix("KP_"), name.strip_prefix("XF86")) {
+            (Some(key), _) => match key {
+                "Add" => "Num +".to_string(),
+                "Subtract" => "Num \u{2212}".to_string(),
+                _ => format!("Num {key}"),
+            },
+            (_, Some(key)) => apart(key.trim_start_matches("Audio")),
+            // Such as those for accents and brackets.
+            _ => match crate::keys::letter_of(name) {
+                Some(letter) => letter.to_uppercase().collect(),
+                None => name.replace('_', " "),
+            },
+        },
     })
+}
+
+/// `HomePage` in two words.
+fn apart(name: &str) -> String {
+    let mut text = String::new();
+    for letter in name.chars() {
+        if letter.is_ascii_uppercase() && text.ends_with(|last: char| last.is_ascii_lowercase()) {
+            text.push(' ');
+        }
+        text.push(if letter == '_' { ' ' } else { letter });
+    }
+    text
 }
 
 /// A name and its keys.
@@ -204,11 +350,25 @@ impl Shell {
             ui.ctx.set(id, own.clone());
             own
         });
-        let line = |shortcut: &Shortcut| (self.say(shortcut.word).to_string(), shortcut.caps());
+        let id = Id::new("all-keys");
+        let all = ui.ctx.try_get::<Rc<Shortcuts>>(id).unwrap_or_else(|| {
+            let all = Rc::new(Shortcuts::kept());
+            ui.ctx.set(id, all.clone());
+            all
+        });
+        let line = |shortcut: &Shortcut| {
+            let caps = shortcut.caps_now(&all);
+            (!caps.is_empty()).then(|| (self.say(shortcut.word).to_string(), caps))
+        };
         let mut groups: Vec<(Word, Vec<Line>)> = GROUPS
             .iter()
-            .map(|(word, parts)| (*word, parts.iter().flat_map(|part| part.iter()).map(line).collect()))
+            .map(|(word, parts)| {
+                (*word, parts.iter().flat_map(|part| part.iter()).filter_map(line).collect())
+            })
             .collect();
+        for own in all.own.iter().filter(|own| !own.keys.is_empty()) {
+            groups[OWN].1.push((self.name_of_own(&own.what), caps_of(&own.keys)));
+        }
         for (index, id) in own.iter().enumerate().filter(|(_, id)| !id.is_empty()) {
             groups[OWN].1.push((self.app_name(id), caps(&[&format!("W-F{}", index + 1)])));
         }
@@ -245,16 +405,8 @@ impl Shell {
     /// Draws keys at the end of a row, and returns how much of it they need. They stand in the order in
     /// which they are pressed, in every language.
     pub(super) fn show_caps(&self, ui: &mut Ui, row: Rect, caps: &[Cap]) -> f32 {
-        const SPACE: f32 = 4.0;
-        let style = TextStyle::new(11.5).weight(Weight::Medium).max_lines(1);
-        let wide: Vec<f32> = caps
-            .iter()
-            .map(|cap| match cap {
-                Cap::Key(name) => (width_of(ui, name, &style, 120.0) + 12.0).max(CAP + 2.0),
-                Cap::Sign(sign) => width_of(ui, sign, &style, 40.0),
-            })
-            .collect();
-        let all = wide.iter().map(|wide| wide + SPACE).sum::<f32>() - SPACE;
+        let style = CAP_STYLE;
+        let (wide, all) = widths(ui, caps);
         let place = self.turn(row, rect(row.max.x - all, row.center().y - CAP / 2.0, all, CAP));
         let (ground, edge) = (ui.surface.fill(), ui.surface.separator());
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
@@ -273,6 +425,24 @@ impl Shell {
         }
         all
     }
+
+    pub(super) fn width_of_caps(&self, ui: &mut Ui, caps: &[Cap]) -> f32 {
+        widths(ui, caps).1
+    }
+}
+
+const SPACE: f32 = 4.0;
+const CAP_STYLE: TextStyle = TextStyle::new(11.5).weight(Weight::Medium).max_lines(1);
+
+/// How wide each key is, and all of them with what is between them.
+fn widths(ui: &mut Ui, caps: &[Cap]) -> (Vec<f32>, f32) {
+    let wide = caps.iter().map(|cap| match cap {
+        Cap::Key(name) => (width_of(ui, name, &CAP_STYLE, 120.0) + 12.0).max(CAP + 2.0),
+        Cap::Sign(sign) => width_of(ui, sign, &CAP_STYLE, 40.0),
+    });
+    let wide: Vec<f32> = wide.collect();
+    let all = wide.iter().map(|wide| wide + SPACE).sum::<f32>() - SPACE;
+    (wide, all.max(0.0))
 }
 
 /// A little smaller where a long word would else lose its end.
@@ -290,6 +460,7 @@ fn height(groups: &[(Word, Vec<Line>)]) -> f32 {
 mod tests {
     use super::super::tests::frame;
     use super::*;
+    use crate::system::shortcuts::deeds;
 
     const SETTINGS: &str = include_str!("../../../../files/etc/xdg/plumora/labwc/rc.xml");
 
@@ -303,6 +474,41 @@ mod tests {
             let bound = format!("<keybind key=\"{key}\"");
             assert_eq!(SETTINGS.matches(&bound).count(), 1, "{key}");
         }
+    }
+
+    #[test]
+    fn everything_with_a_key_has_a_name() {
+        let shell = Shell { language: Language::new(0), ..Default::default() };
+        let mut names: Vec<String> = entries().iter().map(|entry| entry.name(&shell.language)).collect();
+        let count = names.len();
+        for (index, deed) in deeds().iter().enumerate() {
+            // The keyboard has a key for "stop" besides that for "pause", and both do the same.
+            assert!(entries().iter().any(|entry| entry.deed == index), "{} has no name", deed.name);
+        }
+        names.sort();
+        names.dedup();
+        assert_eq!(names.len(), count, "{names:?}");
+    }
+
+    #[test]
+    fn the_sheet_follows_what_was_changed() {
+        let text = |shortcut: &Shortcut, all: &Shortcuts| {
+            let caps = shortcut.caps_now(all).into_iter().map(|cap| match cap {
+                Cap::Key(name) => name,
+                Cap::Sign(sign) => sign.to_string(),
+            });
+            caps.collect::<Vec<_>>().join(" ")
+        };
+        let mut all = Shortcuts::default();
+        let deed = |key: &str| User::Deed(deed_of(key).unwrap());
+        assert_eq!(text(&SPACES[0], &all), "Super 1 \u{2013} 9");
+        all.give(deed("W-1"), Combo::read("C-A-1").unwrap(), Some(0));
+        all.take(deed("W-9"), 0);
+        assert_eq!(text(&SPACES[0], &all), "Ctrl Alt 1 / Super 2 \u{2013} 8");
+        all.take(deed("W-5"), 0);
+        assert_eq!(text(&SPACES[0], &all), "Ctrl Alt 1 / Super 2 3 4 6 7 8");
+        all.take(deed("W-a"), 0);
+        assert_eq!(text(&DESKTOP[1], &all), "");
     }
 
     #[test]
@@ -321,6 +527,7 @@ mod tests {
         assert_eq!(text(&["W-A-s", "W-s"]), "Super Alt S / Super S");
         assert_eq!(text(&["W-S-s", "Print"]), "Super Shift S / Print");
         assert_eq!(text(&["W-1", "W-2", "W-3", "W-4", "W-5"]), "Super 1 \u{2013} 5");
+        assert_eq!(text(&["XF86HomePage", "XF86AudioPlay", "KP_Add"]), "Home Page Play Num +");
         // No name of the compositor is left over.
         for cap in all().flat_map(Shortcut::caps) {
             let Cap::Key(name) = cap else { continue };

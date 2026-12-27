@@ -265,6 +265,8 @@ pub struct Shell {
     turn_of_frost: u64,
     /// The keyboard on the screen, while it is there.
     pub board: Option<Board>,
+    /// Whether the compositor gives keys that do something else to whoever records a shortcut.
+    pub can_have_all_keys: bool,
     /// Whether the compositor lets it type, and whether there is a touchscreen, which needs it most.
     pub can_type: bool,
     pub has_touch: bool,

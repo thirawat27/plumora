@@ -126,6 +126,11 @@ const BESIDE: [(Page, &[Word]); 16] = [
     (Page::Privacy, &[Word::Firewall, Word::RecentFiles, Word::Lock, Word::Security]),
 ];
 
+/// A page with its picture and its name.
+pub(super) fn entry_of(page: Page) -> Option<&'static Entry> {
+    SECTIONS.iter().flat_map(|(_, pages)| pages.iter()).find(|(known, ..)| *known == page)
+}
+
 impl Shell {
     /// All pages, or those in which something has the name that is searched. The key Enter opens the
     /// first one that was found.

@@ -116,7 +116,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
             | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
             | ["card", _, _]
-            | ["wallpaper" | "start", _]
+            | ["wallpaper" | "start" | "switch", _]
+            | ["settings", _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
             | ["dark", "on" | "off"]
             | ["timer", _]
@@ -130,7 +131,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     );
     if !known {
         return Err(
-            "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
+            "it can be: menu, panel, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
                     brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
@@ -139,6 +140,16 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),
         );
+    }
+    if let [what, name] = words {
+        let is_there = match what.as_str() {
+            "settings" => shell::Page::named(name).is_some(),
+            "switch" => shell::changes::is_switch(name),
+            _ => true,
+        };
+        if !is_there {
+            return Err(format!("there is no {what} {name}").into());
+        }
     }
     if let [setting, name, value] = words
         && setting == "setting"

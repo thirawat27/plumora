@@ -62,6 +62,8 @@ impl Desktop {
 
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
+        let typed = code;
+        let code = self.keys.as_ref().map_or(code, |keys| keys.usual_code(code));
         if code == ESCAPE && self.shell.login.is_none() {
             self.shell.open = None;
             self.shell.leave_icon();
@@ -76,7 +78,7 @@ impl Desktop {
             if known == Key::Space {
                 self.tell_open(Event::Text(" ".to_string()));
             }
-        } else if let Some(text) = self.keys.as_ref().and_then(|keys| keys.text(code)) {
+        } else if let Some(text) = self.keys.as_ref().and_then(|keys| keys.text(typed)) {
             self.tell_open(Event::Text(text));
         }
     }
@@ -291,6 +293,10 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 (desktop.rhythm, desktop.held) = (Rhythm::new(rate, delay), None);
             }
             wl_keyboard::Event::Key { key, state: WEnum::Value(wl_keyboard::KeyState::Pressed), .. } => {
+                if desktop.record(key, true) {
+                    desktop.held = None;
+                    return;
+                }
                 desktop.press(key, false);
                 // Another key such as Shift does not end the one that is held.
                 if desktop.is_repeated(key) {
@@ -298,6 +304,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 }
             }
             wl_keyboard::Event::Key { key, state: WEnum::Value(wl_keyboard::KeyState::Released), .. } => {
+                desktop.record(key, false);
                 desktop.held = desktop.held.filter(|held| !held.is(key));
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
@@ -311,6 +318,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                         desktop.refresh();
                     }
                 }
+                desktop.record_held();
             }
             wl_keyboard::Event::Enter { surface, .. } => {
                 let view = surface.data::<Spot>().map(|spot| spot.view);

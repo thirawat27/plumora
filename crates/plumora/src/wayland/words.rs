@@ -31,6 +31,11 @@ impl Desktop {
             ["tiling"] => self.shell.next_tiling(),
             ["overview"] => self.shell.toggle(View::Overview),
             ["settings"] => self.shell.toggle(View::Settings),
+            ["settings", page] => match shell::Page::named(page) {
+                Some(page) => self.shell.show_settings(page),
+                None => return,
+            },
+            ["switch", name] => self.shell.turn_switch(name),
             ["emoji"] => self.shell.toggle(View::Emoji),
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),

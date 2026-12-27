@@ -27,6 +27,10 @@ impl Shell {
         let is_on = |name: &str| kept(name).is_none_or(|text| text.trim() != "off");
         self.worker.forget("settings");
         let page = self.settings.page;
+        // These show what has a key.
+        if matches!(page, Page::Keys | Page::Windows | Page::Accessibility) {
+            self.read_shortcuts();
+        }
         let own = &mut self.settings;
         match page {
             Page::Look | Page::Windows => {

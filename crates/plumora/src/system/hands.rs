@@ -221,6 +221,12 @@ impl Hands {
         lines.join("\n")
     }
 
+    /// Whether the file of the compositor is written here, and not by the person.
+    pub fn are_followed() -> bool {
+        let text = home(".config/labwc/rc.xml").map(|file| text_of(&file));
+        text.is_none_or(|text| text.is_ok_and(|text| text.is_empty() || text.contains(OURS)))
+    }
+
     /// Keeps them, and lets the compositor read them at once.
     pub fn set(&self) {
         let style = Style::read();
@@ -230,7 +236,8 @@ impl Hands {
             let own = folder.join("rc.xml");
             // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
             if text_of(&own).is_ok_and(|there| there.is_empty() || there.contains(OURS)) {
-                write_whole(&own, self.window_settings(&style).as_bytes())?;
+                let keys = shortcuts::Shortcuts::kept().bindings();
+                write_whole(&own, with_keys(&self.window_settings(&style), &keys).as_bytes())?;
             }
             let file = folder.join("environment");
             let there = text_of(&file)?;
@@ -252,6 +259,11 @@ impl Hands {
         ]);
         run(&["labwc", "--reconfigure"]);
     }
+}
+
+/// The settings with the shortcuts of the person behind the keys that are there.
+fn with_keys(settings: &str, keys: &str) -> String {
+    settings.replacen("  </keyboard>\n", &format!("{keys}  </keyboard>\n"), 1)
 }
 
 /// Where Debian and then all others keep the keyboard, in the same form. `plumora-session` begins with it,
@@ -389,6 +401,14 @@ mod tests {
         let few = Hands::from_text("speed=7\nrate=0\ndelay=5000\npointer=1\nof-later=yes\nwheel=x\ncaps=x\n");
         let wanted = Hands { speed: 1.0, rate: 1, delay: 2000, pointer: 16, ..Hands::default() };
         assert_eq!(few, wanted);
+    }
+
+    #[test]
+    fn shortcuts_stand_with_the_other_keys() {
+        let settings = Hands::default().window_settings(&Style::default());
+        let text = with_keys(&settings, "    <keybind key=\"W-q\"/>\n");
+        assert!(text.contains("<keybind key=\"W-q\"/>\n  </keyboard>\n"));
+        assert_eq!(with_keys(&settings, ""), settings);
     }
 
     #[test]

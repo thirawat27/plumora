@@ -10,6 +10,7 @@ mod others;
 mod pages;
 mod rows;
 mod screens;
+mod shortcuts;
 
 use acts::idle_place;
 use facts::{has_sounds, startup, text_size};
@@ -21,11 +22,13 @@ use others::{about_of, abouts, message_corner, slider_of};
 use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
+use shortcuts::is_form;
 
 use super::*;
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, fonts, read_color, to_hex, write_color};
+use crate::system::shortcuts::User;
 use crate::system::{self, Device, Hands, Screen};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
@@ -178,6 +181,16 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    /// The keys of one thing, and what can be done with them.
+    Shortcut(User),
+    AddKeys(User),
+    ForgetKeys(User),
+    AllKeysBack,
+    /// A new shortcut, and what it can be for.
+    NewShortcut,
+    NewProgram,
+    NewPage,
+    NewCommand,
 }
 
 enum Row {
@@ -215,6 +228,20 @@ enum Row {
     Level(Word, f32, String),
     /// A question that waits for an answer.
     Keep(u64),
+    /// The name of what stands below, without a ground.
+    Heading(Word),
+    /// A picture or a sign with a name, and what a click does.
+    Way(&'static str, Word, Act),
+    Button(Icon, Word, Act),
+    /// Those of the page of the shortcuts: its search, one of them with its keys and whether they were changed,
+    /// one combination with its place, the keys of the first day, and the place for new ones.
+    FindKeys,
+    Shortcut(User, String, Vec<sheet::Cap>, bool),
+    OneOfKeys(User, usize, Vec<sheet::Cap>),
+    KeysWere(User, Vec<sheet::Cap>),
+    KeysBack,
+    Recorder,
+    CommandField,
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -303,6 +330,19 @@ pub(super) struct Settings {
     disk: Option<(u64, u64)>,
     largest: Vec<(String, u64)>,
     facts: Vec<(Option<Word>, String)>,
+    pub(super) mine: shortcuts::Mine,
+}
+
+impl Page {
+    /// What a command calls it.
+    pub fn name(self) -> String {
+        format!("{self:?}").to_lowercase()
+    }
+
+    pub fn named(name: &str) -> Option<Self> {
+        let mut all = SECTIONS.iter().flat_map(|(_, pages)| pages.iter()).map(|(page, ..)| *page);
+        all.find(|page| page.name() == name)
+    }
 }
 
 impl Settings {
@@ -369,11 +409,12 @@ impl Shell {
         }
         let rest = Rect::from_min_max(vec2(body.min.x, body.min.y + 50.0), body.max);
         self.follow_list();
+        self.follow_recorder();
         if let Some(act) = self.open_list() {
             if matches!(act, Act::Accent | Act::PointerColor | Act::Ground) {
                 return self.choose_color(ui, rest, act);
             }
-            if !matches!(act, Act::DateForm | Act::BarForm) {
+            if !matches!(act, Act::DateForm | Act::BarForm) && !is_form(act) {
                 return self.show_list(ui, rest, act);
             }
         }
@@ -390,7 +431,7 @@ impl Shell {
     }
 
     /// Opens the settings on a page, or turns to it if they are open.
-    pub(super) fn show_settings(&mut self, page: Page) {
+    pub fn show_settings(&mut self, page: Page) {
         if self.open != Some(View::Settings) {
             self.toggle(View::Settings);
         }
@@ -428,6 +469,11 @@ impl Shell {
             Act::Zone => Word::TimeZone,
             Act::Startup => Word::AtLogin,
             Act::Opener(kind) => OPENERS[kind],
+            Act::Shortcut(user) => return self.name_of_user(user),
+            Act::NewShortcut => Word::NewKeys,
+            Act::NewProgram => Word::OpenApp,
+            Act::NewPage => Word::PageOrSwitch,
+            Act::NewCommand => Word::RunCommand,
             _ => about_of(act).map_or(Word::Settings, |about| about.word),
         })
     }

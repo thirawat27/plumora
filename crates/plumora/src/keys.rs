@@ -5,7 +5,7 @@ use std::os::fd::OwnedFd;
 use std::os::unix::fs::FileExt;
 use xkbcommon_dl::{
     XkbCommon, xkb_context, xkb_context_flags, xkb_keymap, xkb_keymap_compile_flags, xkb_keymap_format,
-    xkb_state, xkb_state_component, xkbcommon_option,
+    xkb_keysym_flags, xkb_rule_names, xkb_state, xkb_state_component, xkbcommon_option,
 };
 
 /// The keymap of the compositor, and which of its keys are held.
@@ -110,6 +110,23 @@ impl Keys {
         [SPACE, ENTER].iter().all(|(code, symbol)| self.symbol(code + LATER, 0, 0) == Some(*symbol))
     }
 
+    /// The code that a key has on a real keyboard, for those that do something. A tool that types numbers its
+    /// own from one, which is the code of Escape.
+    pub fn usual_code(&self, code: u32) -> u32 {
+        #[rustfmt::skip]
+        const CODES: [(u32, u32); 17] = [
+            (0xFF1B, 1), (0xFF08, 14), (0xFF09, 15), (0xFF0D, 28), (0x20, 57), (0xFFBF, 60), (0xFFC7, 68),
+            (0xFF50, 102), (0xFF52, 103), (0xFF55, 104), (0xFF51, 105), (0xFF53, 106), (0xFF57, 107),
+            (0xFF54, 108), (0xFF56, 109), (0xFFFF, 111), (0xFF67, 127),
+        ];
+        const NONE: u32 = 0;
+        if self.is_whole() {
+            return code;
+        }
+        let symbol = self.symbol(code + LATER, 0, 0);
+        CODES.iter().find(|(known, _)| Some(*known) == symbol).map_or(NONE, |(_, code)| *code)
+    }
+
     /// Takes over which modifiers are held, and which layout is on.
     pub fn hold(&mut self, held: u32, latched: u32, locked: u32, layout: u32) {
         // SAFETY: `new` returns only with a state.
@@ -147,6 +164,70 @@ impl Keys {
         // SAFETY: `new` returns only with a keymap.
         let count = unsafe { (self.library.xkb_keymap_num_layouts)(self.keymap) };
         (0..count as usize).map(|index| self.names.get(index).cloned().unwrap_or_default()).collect()
+    }
+
+    /// What a key is called in a shortcut, by its code in the kernel: its letter in the first layout that has
+    /// Latin ones, so that it is the same while somebody types Thai.
+    pub fn name(&self, code: u32) -> Option<String> {
+        const DIGITS: std::ops::RangeInclusive<u32> = 2..=11;
+        // SAFETY: `new` returns only with a keymap.
+        let count = unsafe { (self.library.xkb_keymap_num_layouts)(self.keymap) };
+        let symbols: Vec<u32> =
+            (0..count).filter_map(|layout| self.symbol(code + LATER, layout, 0)).collect();
+        let is_plain = |symbol: &u32| matches!(*symbol, 0x20 | 0x30..=0x39 | 0x61..=0x7A | 0xFE00..=0xFFFF | 0x1000_0000..);
+        if let Some(symbol) = symbols.iter().copied().find(is_plain) {
+            return self.name_of(symbol);
+        }
+        // Where the digits need Shift, people still call the keys after them.
+        if DIGITS.contains(&code) && self.is_whole() {
+            return Some(((code - 1) % 10).to_string());
+        }
+        if let Some(symbol) = symbols.into_iter().find(|symbol| (0x21..=0xFF).contains(symbol)) {
+            return self.name_of(symbol);
+        }
+        // The compositor finds this key in the same way.
+        let latin = Self::latin()?;
+        latin.name_of(latin.symbol(code + LATER, 0, 0)?)
+    }
+
+    fn latin() -> Option<Self> {
+        Self::made(|library, context| {
+            let none = std::ptr::null();
+            let names = xkb_rule_names {
+                rules: none,
+                model: none,
+                layout: c"us".as_ptr(),
+                variant: none,
+                options: none,
+            };
+            // SAFETY: the library only reads the names, which live until it returns.
+            unsafe {
+                let flags = xkb_keymap_compile_flags::XKB_KEYMAP_COMPILE_NO_FLAGS;
+                (library.xkb_keymap_new_from_names)(context, &names, flags)
+            }
+        })
+    }
+
+    fn name_of(&self, symbol: u32) -> Option<String> {
+        let mut text = [0_u8; 64];
+        // SAFETY: the library writes at most `text.len()` bytes.
+        let length = unsafe {
+            (self.library.xkb_keysym_get_name)(symbol, text.as_mut_ptr().cast::<c_char>(), text.len())
+        };
+        let name = std::str::from_utf8(text.get(..usize::try_from(length).ok()?)?).ok()?;
+        (!name.is_empty()).then(|| name.to_string())
+    }
+
+    /// Whether Ctrl, Super, Alt and Shift are held.
+    pub fn held(&self) -> [bool; 4] {
+        // SAFETY: `new` returns only with a state, and each name ends with a zero.
+        [c"Control", c"Mod4", c"Mod1", c"Shift"].map(|name| unsafe {
+            (self.library.xkb_state_mod_name_is_active)(
+                self.state,
+                name.as_ptr(),
+                xkb_state_component::XKB_STATE_MODS_EFFECTIVE,
+            ) == 1
+        })
     }
 
     /// The only symbol of a key in a layout, by its code in X11. The level says with which modifiers.
@@ -203,6 +284,18 @@ impl Keys {
         }
         layouts
     }
+}
+
+/// The letter of a key by the name that xkb has for it, such as `Udiaeresis`.
+pub fn letter_of(name: &str) -> Option<char> {
+    let library = xkbcommon_option()?;
+    let name = std::ffi::CString::new(name).ok()?;
+    // SAFETY: the library reads the name up to its zero, and gives back numbers.
+    let letter = unsafe {
+        let symbol = (library.xkb_keysym_from_name)(name.as_ptr(), xkb_keysym_flags::XKB_KEYSYM_NO_FLAGS);
+        (library.xkb_keysym_to_utf32)(symbol)
+    };
+    char::from_u32(letter).filter(|letter| !letter.is_control() && !letter.is_whitespace())
 }
 
 /// The accent of a dead key, which waits for the letter below it. The symbols stand one after the other.
@@ -281,6 +374,34 @@ mod tests {
         assert_eq!(keys.text(1), None);
         assert!(keys.repeats(16));
         assert_eq!(keys.layouts(), ["qQ", "ๆ๐"]);
+        // This one has no Enter: its first key is a letter, whatever its code.
+        assert_eq!([keys.usual_code(16), keys.usual_code(1)], [0, 0]);
+    }
+
+    #[test]
+    fn a_key_has_its_latin_name_in_every_layout() {
+        let named = |symbols: &str| {
+            let text = format!(
+                "xkb_keymap {{ xkb_keycodes {{ include \"evdev+aliases(qwerty)\" }}; xkb_types {{ include \"complete\" }};
+                xkb_compat {{ include \"complete\" }}; xkb_symbols {{ include \"pc+{symbols}+inet(evdev)\" }}; }};"
+            );
+            let keys = Keys::new(text.as_bytes())?;
+            // Q, 1, the key after the letters, the space, Print, F5, volume and Super.
+            let codes = [16, 2, 12, 57, 99, 63, 115, 125];
+            Some(codes.map(|code| keys.name(code).unwrap_or_default()).join(" "))
+        };
+        let Some(both) = named("us+th:2") else { return eprintln!("no xkbcommon here") };
+        let rest = "space Print F5 XF86AudioRaiseVolume Super_L";
+        assert_eq!(both, format!("q 1 minus {rest}"));
+        for (symbols, wanted) in
+            [("th+us:2", "q 1 minus"), ("th", "q 1 minus"), ("fr", "a 1 parenright"), ("de", "q 1 ssharp")]
+        {
+            assert_eq!(named(symbols).unwrap(), format!("{wanted} {rest}"), "{symbols}");
+        }
+        assert_eq!(
+            [letter_of("ssharp"), letter_of("minus"), letter_of("Print")],
+            [Some('ß'), Some('-'), None]
+        );
     }
 
     #[test]

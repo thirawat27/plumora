@@ -497,7 +497,7 @@ pub fn call(words: &[&str]) -> bool {
 }
 
 /// Whether there is a program with this name, or at this place.
-fn is_there(program: &str) -> bool {
+pub fn is_there(program: &str) -> bool {
     let is_program = |path: &Path| {
         path.metadata().is_ok_and(|file| file.is_file() && file.permissions().mode() & 0o111 != 0)
     };

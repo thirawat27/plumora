@@ -37,7 +37,7 @@ impl Shell {
 
     /// Does what a row is for, with the place of what was chosen.
     pub(in crate::shell) fn act(&mut self, act: Act, index: usize) {
-        if self.choose(act, index) {
+        if self.choose(act, index) || self.act_on_keys(act, index) {
             return;
         }
         match act {
@@ -312,6 +312,10 @@ impl Shell {
                     }
                 }
                 Act::Animations => windows = true,
+                Act::AllKeysBack => {
+                    self.hand_over_shortcuts();
+                    hands = true;
+                }
                 act => match about_of(act).map(|about| about.then) {
                     Some(Then::Hands) => hands = true,
                     Some(Then::Windows) => windows = true,

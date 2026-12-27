@@ -32,6 +32,14 @@ impl Choice {
         Self { name, detail: String::new(), look: Look::None, on }
     }
 
+    pub(super) fn program(app: &App) -> Self {
+        Self::new(app.name.clone(), false).with(Look::Program(app.icon.clone()), "")
+    }
+
+    pub(super) fn drawing(name: String, drawing: &'static str, detail: &str) -> Self {
+        Self::new(name, false).with(Look::Drawing(drawing), detail)
+    }
+
     fn with(self, look: Look, detail: impl Into<String>) -> Self {
         Self { look, detail: detail.into(), ..self }
     }
@@ -140,6 +148,7 @@ impl Shell {
                     })
                     .collect()
             }),
+            Act::NewProgram | Act::NewPage => self.offers_for_keys(act),
             _ => Vec::new(),
         }
     }
@@ -233,7 +242,8 @@ impl Shell {
         });
         if let Some(index) = clicked {
             self.act(act, index);
-            if !takes_several(act) {
+            // What was chosen can lead further.
+            if !takes_several(act) && self.settings.list == Some(act) {
                 self.settings.list = None;
             }
             self.choices_now = self.offers(act);

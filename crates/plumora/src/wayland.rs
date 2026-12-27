@@ -45,6 +45,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 mod icons;
 mod input;
 mod panes;
+mod recorder;
 mod repeat;
 mod typist;
 mod wake;
@@ -53,6 +54,7 @@ mod words;
 
 use icons::Icons;
 use panes::{Pane, Spot};
+use recorder::Recorder;
 use repeat::{Held, Rhythm};
 use typist::Typist;
 use wake::Wake;
@@ -103,6 +105,7 @@ pub struct Desktop {
     keyboard: Option<wl_keyboard::WlKeyboard>,
     touch: Option<wl_touch::WlTouch>,
     keys: Option<Keys>,
+    recorder: Recorder,
     held: Option<Held>,
     rhythm: Rhythm,
     /// Makes keyboards such as the one on the screen, and types for that one while it is there.
@@ -147,6 +150,8 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.has_pictures = desktop.pictures.is_some();
         desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
         desktop.shell.can_type = desktop.typing.is_some();
+        desktop.recorder = Recorder::new(&globals, &handle);
+        desktop.shell.can_have_all_keys = desktop.recorder.is_possible();
     }
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
@@ -289,6 +294,7 @@ impl Desktop {
             keyboard: None,
             touch: None,
             keys: None,
+            recorder: Recorder::default(),
             held: None,
             rhythm: Rhythm::default(),
             typing: None,
@@ -448,6 +454,7 @@ impl Desktop {
         }
         self.follow_board(handle);
         self.follow_views(handle);
+        self.follow_recorder(handle);
         self.fit_panel();
         self.fit_page();
         self.follow_pointer();

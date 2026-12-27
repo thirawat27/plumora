@@ -2,6 +2,7 @@
 
 use super::settings::OTHERS;
 use super::*;
+use crate::setting::{Kind, Setting};
 use crate::system::{self, Hands};
 
 /// Before the names of the settings of mouse and keyboard.
@@ -42,7 +43,57 @@ pub fn check(name: &str, value: &str) -> Result<(), String> {
     if is_possible { Ok(()) } else { Err(format!("{name} cannot be {value:?}")) }
 }
 
+/// The switches among them, by their names and their words.
+pub(super) fn switches() -> Vec<(String, Word)> {
+    fn of<T>(table: &'static [Setting<T>], start: &str) -> Vec<(String, Word)> {
+        let switches = table.iter().filter(|setting| matches!(setting.kind, Kind::Switch(..)));
+        switches.map(|setting| (format!("{start}{}", setting.about.name), setting.about.word)).collect()
+    }
+    let others =
+        OTHERS.iter().filter(|other| other.now.is_some() && matches!(other.setting.kind, Kind::Switch(..)));
+    let others = others.map(|other| (other.setting.about.name.to_string(), other.setting.about.word));
+    let dark = (DARK.to_string(), Word::DarkMode);
+    let mut all: Vec<(String, Word)> = std::iter::once(dark).chain(others).collect();
+    all.extend(of(style::LOOK, ""));
+    all.extend(of(system::INPUT, INPUT));
+    all
+}
+
+/// The look is no setting in a table, but people turn it like one.
+const DARK: &str = "dark";
+
+pub fn is_switch(name: &str) -> bool {
+    switches().iter().any(|(known, _)| known == name)
+}
+
 impl Shell {
+    /// Turns a switch the other way.
+    pub fn turn_switch(&mut self, name: &str) {
+        if name == DARK {
+            return self.set_dark(!self.dark);
+        }
+        if !is_switch(name) {
+            return;
+        }
+        let other = OTHERS.iter().find(|other| other.setting.about.name == name).and_then(|other| other.now);
+        let (name, known) = (name.to_string(), name.to_string());
+        // Some of them have to be asked of other programs.
+        let now = move || match other {
+            Some(now) => now(),
+            None => {
+                let line = |text: &str| Some(text.strip_prefix(&name)?.strip_prefix('=')?.to_string());
+                let hands = Hands::read().text();
+                let hands = hands.lines().map(|line| format!("{INPUT}{line}"));
+                let style = Style::read().text();
+                let mut all = style.lines().map(str::to_string).chain(hands);
+                all.find_map(|text| line(&text)).unwrap_or_default()
+            }
+        };
+        self.worker.ask("switch", now, move |shell, now| {
+            shell.change_setting(&known, if now == "yes" { "no" } else { "yes" });
+        });
+    }
+
     pub fn change_setting(&mut self, name: &str, value: &str) {
         if check(name, value).is_err() {
             return;

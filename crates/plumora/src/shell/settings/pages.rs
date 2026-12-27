@@ -4,7 +4,7 @@ use super::*;
 use crate::setting::Place;
 
 /// Puts rows that stand together on a page, with what there is to say about them.
-type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
+pub(super) type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
 
 /// Monday, Saturday and Sunday: somewhere in the world weeks start on them.
 pub(super) const WEEK_STARTS: [usize; 3] = [0, 5, 6];
@@ -76,6 +76,9 @@ impl Shell {
     fn all_cards(&self) -> Vec<Card> {
         if let Some(act @ (Act::DateForm | Act::BarForm)) = self.settings.list {
             return self.form_cards(act);
+        }
+        if let Some(act) = self.settings.list.filter(|act| is_form(*act)) {
+            return self.cards_of_keys(act);
         }
         let mut cards = Vec::new();
         let mut card = |mut rows: Vec<Row>, note: Option<Word>| {
@@ -178,18 +181,6 @@ impl Shell {
             rows.push(Row::List(self.name(Word::BarForm), form, Act::BarForm));
         }
         card(rows, None);
-    }
-
-    fn keys_page(&self, card: Add) {
-        let own = &self.settings;
-        let key = |(index, id): (usize, &String)| {
-            let name = if id.is_empty() { self.name(Word::Nothing) } else { self.app_name(id) };
-            Row::List(format!("Super+F{}", index + 1), name, Act::Key(index))
-        };
-        card(own.hands.keys.iter().enumerate().map(key).collect(), Some(Word::KeysNote));
-        for (_, parts) in &sheet::GROUPS {
-            card(parts.iter().flat_map(|part| part.iter()).map(Row::Keys).collect(), None);
-        }
     }
 
     fn notifications_page(&self, card: Add) {
