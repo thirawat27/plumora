@@ -20,6 +20,9 @@ const BREATH: Duration = Duration::from_millis(100);
 /// An empty password that was wrong is not sent again so soon: a cat on the Enter key would close the account.
 const PAUSE: Duration = Duration::from_secs(30);
 
+/// What waits so long for its turn, because a module hangs, is forgotten: the person may have gone.
+const TURN: Duration = Duration::from_secs(30);
+
 /// How a try has ended that did not open.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Failure {
@@ -265,6 +268,10 @@ impl Talk {
             }
             self.checks[index].is_checking = false;
         }
+        if self.since.is_some_and(|since| since + TURN <= now) {
+            self.forget();
+            is_new = true;
+        }
         self.hand_over(now);
         is_new
     }
@@ -313,7 +320,7 @@ impl Talk {
     /// When `step` has something to do although nobody has said anything.
     pub fn due(&self) -> Option<Instant> {
         let is_waiting = self.checks.len() == 1 && !self.checks[0].is_checking;
-        self.since.filter(|_| is_waiting).map(|since| since + PATIENCE)
+        self.since.map(|since| since + if is_waiting { PATIENCE } else { TURN })
     }
 
     pub fn files(&self) -> impl Iterator<Item = BorrowedFd<'_>> {
@@ -427,7 +434,7 @@ mod tests {
         talk.enter(&mut typed("a"), now);
         assert_eq!((count(), talk.due()), (index + 1, Some(now + PATIENCE)));
         talk.step(now + PATIENCE);
-        assert_eq!((count(), talk.due()), (index + 2, None));
+        assert_eq!((count(), talk.due()), (index + 2, Some(now + TURN)));
         say(index + 1, b"P");
         talk.step(now + PATIENCE);
         assert_eq!((answered(index), answered(index + 1)), (None, Some(b".a".to_vec())));
@@ -439,6 +446,22 @@ mod tests {
         say(index, b"Y");
         talk.step(now + 9 * PATIENCE);
         assert!(talk.is_open());
+    }
+
+    #[test]
+    fn nothing_waits_for_ever_behind_a_module_that_hangs() {
+        let (mut talk, now, index) = (Talk::with(start).unwrap(), Instant::now(), count());
+        talk.enter(&mut typed("wrong"), now);
+        say(index, b"P");
+        talk.step(now);
+        talk.enter(&mut typed("right"), now);
+        assert_eq!(talk.due(), Some(now + TURN));
+        talk.step(now + TURN);
+        assert!(talk.waiting.is_empty() && talk.due().is_none());
+        // Hours later nobody is there who has typed it.
+        say(index, b"N");
+        talk.step(now + 100 * TURN);
+        assert_eq!((count(), talk.is_busy()), (index + 1, false));
     }
 
     #[test]
