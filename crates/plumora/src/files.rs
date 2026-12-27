@@ -13,8 +13,10 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 
 mod copy;
+mod remove;
 mod trash;
 
+pub use remove::remove;
 pub use trash::{has_trash, trash_folder};
 
 /// No file system has longer names.
@@ -392,19 +394,7 @@ pub fn throw_away(paths: &[PathBuf], date: &str) -> Outcome {
 
 /// Removes everything for ever. Links go, and what they lead to stays.
 pub fn delete(paths: &[PathBuf]) -> Outcome {
-    let mut outcome = Outcome::default();
-    for path in paths {
-        let result = match path.symlink_metadata() {
-            Ok(data) if data.is_dir() => std::fs::remove_dir_all(path),
-            Ok(_) => std::fs::remove_file(path),
-            Err(error) => Err(error),
-        };
-        outcome.add(
-            path,
-            result.or_else(|error| if error.kind() == ErrorKind::NotFound { Ok(()) } else { Err(error) }),
-        );
-    }
-    outcome
+    Outcome { failures: paths.iter().flat_map(|path| remove(path)).collect(), ..Outcome::default() }
 }
 
 /// Gives a file another name in its folder.

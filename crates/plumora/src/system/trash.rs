@@ -1,6 +1,7 @@
 //! What has been in the trash for long.
 
 use super::*;
+use crate::files::Failure;
 
 /// How many days something stays in the trash when the person wants it to go by itself.
 const DAYS_IN_TRASH: i64 = 30;
@@ -29,14 +30,13 @@ fn clean_trash(trash: &Path, today: i64) {
             continue;
         }
         let file = trash.join("files").join(name);
-        let gone = match std::fs::symlink_metadata(&file) {
-            Ok(what) if what.is_dir() => std::fs::remove_dir_all(&file),
-            Ok(_) => std::fs::remove_file(&file),
-            Err(_) => Ok(()),
-        };
-        if let Err(error) = gone.and_then(|()| std::fs::remove_file(&note)) {
-            eprintln!("{}: {error}", file.display());
+        let mut failures = crate::files::remove(&file);
+        if failures.is_empty()
+            && let Err(error) = std::fs::remove_file(&note)
+        {
+            failures.push(Failure { path: note, error });
         }
+        failures.iter().for_each(|failure| eprintln!("{}: {}", failure.path.display(), failure.error));
     }
 }
 

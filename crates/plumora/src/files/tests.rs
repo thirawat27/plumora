@@ -514,3 +514,60 @@ fn a_copy_to_another_disk_is_written_when_it_is_done() {
         _ => eprintln!("nobody can tell here whether it is written"),
     }
 }
+
+/// Runs a test once more where it can mount something that nobody else sees. Whether this is there.
+fn can_mount(test: &str) -> bool {
+    if std::env::var_os("PLUMORA_CAN_MOUNT").is_some() {
+        return true;
+    }
+    let apart = || std::process::Command::new("unshare");
+    if !apart().args(["-rm", "true"]).status().is_ok_and(|status| status.success()) {
+        eprintln!("nothing can be mounted here");
+        return false;
+    }
+    let own = std::env::current_exe().unwrap();
+    let words = ["--exact", test, "--nocapture"];
+    let done = apart().arg("-rm").arg(own).args(words).env("PLUMORA_CAN_MOUNT", "1").output().unwrap();
+    assert!(done.status.success(), "{}", String::from_utf8_lossy(&[done.stdout, done.stderr].concat()));
+    false
+}
+
+fn mount(words: &[&OsStr]) {
+    assert!(std::process::Command::new("mount").args(words).status().unwrap().success());
+}
+
+#[test]
+fn deleting_stops_at_another_disk() {
+    if !can_mount("files::tests::deleting_stops_at_another_disk") {
+        return;
+    }
+    let room = Room::new("mounted");
+    room.make("elsewhere/b", "stays");
+    room.make("a/deep/c", "goes");
+    room.make("a/d", "goes");
+    let (disk, twice) = (room.0.join("a/disk"), room.0.join("a/deep/twice"));
+    [&disk, &twice].into_iter().for_each(|folder| create_dir(folder).unwrap());
+    let [tmpfs, kind, bind] = ["tmpfs", "-t", "--bind"].map(OsStr::new);
+    mount(&[kind, tmpfs, tmpfs, disk.as_os_str()]);
+    mount(&[bind, room.0.join("elsewhere").as_os_str(), twice.as_os_str()]);
+    room.make("a/disk/e", "stays");
+
+    let done = delete(&[room.0.join("a")]);
+    let mut left: Vec<_> =
+        done.failures.iter().map(|failure| (&failure.path, failure.error.kind())).collect();
+    left.sort_by_key(|(path, _)| *path);
+    assert_eq!((room.text("a/disk/e"), room.text("elsewhere/b")), ("stays".into(), "stays".into()));
+    assert_eq!(left, [(&twice, ErrorKind::CrossesDevices), (&disk, ErrorKind::CrossesDevices)]);
+    assert_eq!(
+        (room.names("a"), room.names("a/deep")),
+        (vec!["deep".into(), "disk".into()], vec!["twice".into()])
+    );
+    // Also if it is the disk itself.
+    assert_eq!(delete(std::slice::from_ref(&disk)).failures.len(), 1);
+    assert_eq!(room.text("a/disk/e"), "stays");
+    for place in [&disk, &twice] {
+        assert!(std::process::Command::new("umount").arg(place).status().unwrap().success());
+    }
+    assert!(delete(&[room.0.join("a")]).failures.is_empty());
+    assert_eq!(room.names(""), ["elsewhere"]);
+}

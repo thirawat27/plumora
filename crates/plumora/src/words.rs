@@ -701,6 +701,7 @@ pub enum Word {
     Reply,
     SendReply,
     MoreMessages,
+    OtherDisk,
 }
 
 impl Word {
@@ -1385,6 +1386,7 @@ impl Word {
             Self::Reply => ["Reply", "ตอบกลับ", "رد", "Antworten", "Responder", "Répondre", "Balas", "Rispondi", "返信", "답장", "Responder", "Ответить", "Trả lời", "回复"],
             Self::SendReply => ["Send", "ส่ง", "إرسال", "Senden", "Enviar", "Envoyer", "Kirim", "Invia", "送信", "보내기", "Enviar", "Отправить", "Gửi", "发送"],
             Self::MoreMessages => ["{} more", "อีก {} ข้อความ", "{} أخرى", "{} weitere", "{} más", "{} de plus", "{} lagi", "Altri {}", "ほか {} 件", "{}개 더", "Mais {}", "Ещё {}", "Thêm {}", "还有 {} 条"],
+            Self::OtherDisk => ["This is another disk, so nothing on it was deleted.", "นี่เป็นอีกดิสก์หนึ่ง จึงไม่ได้ลบอะไรในนั้น", "هذا قرص آخر، لذلك لم يُحذف منه شيء.", "Das ist ein anderer Datenträger, darauf wurde nichts gelöscht.", "Es otro disco, así que no se ha borrado nada de él.", "C’est un autre disque, rien n’y a été supprimé.", "Ini disk lain, jadi tidak ada isinya yang dihapus.", "È un altro disco, quindi non vi è stato eliminato nulla.", "別のディスクのため、中身は何も削除していません。", "다른 디스크이므로 그 안의 내용은 삭제하지 않았습니다.", "É outro disco, por isso nada nele foi excluído.", "Это другой диск, на нём ничего не удалено.", "Đây là một đĩa khác nên không có gì trong đó bị xóa.", "这是另一个磁盘，其中的内容没有删除。"],
         }
     }
 }
