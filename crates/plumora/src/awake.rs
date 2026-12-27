@@ -12,9 +12,10 @@ use zbus::blocking::{Connection, connection};
 use zbus::fdo::{self, RequestNameFlags};
 use zbus::message::Header;
 
-/// More at once is no program that means well.
-const MOST: usize = 128;
+/// More of one process at once is no program that means well. Each has its own, however many there are.
 const MOST_OF_ONE: usize = 16;
+/// So many programs are shown, and so many refusals are remembered.
+const MOST: usize = 128;
 const LONGEST: usize = 60;
 /// So long counts that a program says once that somebody is there. They repeat it before the minute is over.
 const LEASE: Duration = Duration::from_secs(60);
@@ -34,8 +35,8 @@ struct Request {
     number: u32,
     /// The name of its connection on the bus.
     client: String,
-    /// The number of its process, once the bus has told it. Until then the request does not count.
-    process: Option<u32>,
+    /// The number of its process, as the bus tells it.
+    process: u32,
     wish: Wish,
     name: String,
     reason: String,
@@ -61,9 +62,9 @@ struct Requests {
 }
 
 impl Requests {
-    fn add(&mut self, client: &str, wish: Wish, name: &str, reason: &str) -> Option<u32> {
-        let own = self.all.iter().filter(|request| request.client == client).count();
-        if self.all.len() >= MOST || own >= MOST_OF_ONE {
+    fn add(&mut self, client: &str, process: u32, wish: Wish, name: &str, reason: &str) -> Option<u32> {
+        // Another connection gives a program no more room.
+        if self.all.iter().filter(|request| request.process == process).count() >= MOST_OF_ONE {
             return None;
         }
         loop {
@@ -76,19 +77,13 @@ impl Requests {
         self.all.push(Request {
             number: self.last,
             client: client.to_string(),
-            process: None,
+            process,
             wish,
             name: line(name, LONGEST),
             reason: line(reason, LONGEST),
             until: None,
         });
         Some(self.last)
-    }
-
-    fn know(&mut self, number: u32, process: u32) {
-        if let Some(request) = self.all.iter_mut().find(|request| request.number == number) {
-            request.process = Some(process);
-        }
     }
 
     /// Nobody ends what another program has asked for.
@@ -102,7 +97,7 @@ impl Requests {
         let all = &self.all;
         // One that has only opened another connection stays refused.
         self.refused.retain(|process| {
-            all.iter().any(|request| request.process == Some(*process))
+            all.iter().any(|request| request.process == *process)
                 || Path::new(&format!("/proc/{process}")).exists()
         });
     }
@@ -112,17 +107,16 @@ impl Requests {
     }
 
     fn holds(&self, wishes: &[Wish]) -> bool {
-        let is_allowed = |process: &u32| !self.refused.contains(process);
         self.all
             .iter()
-            .any(|request| wishes.contains(&request.wish) && request.process.as_ref().is_some_and(is_allowed))
+            .any(|request| wishes.contains(&request.wish) && !self.refused.contains(&request.process))
     }
 
     /// Each program once, with the first reason that it gives.
     fn askers(&self) -> Vec<Asker> {
         let mut askers: Vec<Asker> = Vec::new();
         for request in &self.all {
-            let Some(process) = request.process else { continue };
+            let process = request.process;
             match askers.iter_mut().find(|asker| asker.process == process) {
                 Some(asker) if asker.reason.is_empty() => asker.reason.clone_from(&request.reason),
                 Some(_) => {}
@@ -134,6 +128,7 @@ impl Requests {
                 }),
             }
         }
+        askers.truncate(MOST);
         askers
     }
 
@@ -220,15 +215,13 @@ impl Service {
         reason: &str,
     ) -> fdo::Result<u32> {
         let client = client(head)?;
-        let number = self.table.open().add(&client, wish, name, reason);
+        let process = process_of(bus, &client).await?;
+        let number = self.table.open().add(&client, process, wish, name, reason);
         let number = number.ok_or_else(|| fdo::Error::LimitsExceeded("too many requests".to_string()))?;
         // The program can have gone before its request was written down, and then nobody hears of that again.
-        match process_of(bus, &client).await {
-            Ok(process) => self.table.open().know(number, process),
-            Err(error) => {
-                self.table.open().end(&client, number);
-                return Err(error);
-            }
+        if let Err(error) = process_of(bus, &client).await {
+            self.table.open().end(&client, number);
+            return Err(error);
         }
         self.tell();
         Ok(number)
@@ -373,9 +366,7 @@ mod tests {
     use super::*;
 
     fn ask(requests: &mut Requests, client: &str, process: u32, wish: Wish) -> u32 {
-        let number = requests.add(client, wish, &format!("program {process}"), "a film").unwrap();
-        requests.know(number, process);
-        number
+        requests.add(client, process, wish, &format!("program {process}"), "a film").unwrap()
     }
 
     #[test]
@@ -413,13 +404,15 @@ mod tests {
     #[test]
     fn a_program_that_never_stops_asking_is_stopped() {
         let mut requests = Requests::default();
-        let mut count = |client: &str| {
-            (0..1000).filter(|_| requests.add(client, Wish::Screen, "a", "b").is_some()).count()
+        let mut count = |client: usize, process: u32| {
+            let client = format!(":1.{client}");
+            (0..100).filter(|_| requests.add(&client, process, Wish::Screen, "a", "b").is_some()).count()
         };
-        assert_eq!(count(":1.1"), MOST_OF_ONE);
-        assert_eq!((2..100).map(|client| count(&format!(":1.{client}"))).sum::<usize>(), MOST - MOST_OF_ONE);
-        // Nobody knows yet who they are.
-        assert!(!requests.holds(&[Wish::Screen]) && requests.askers().is_empty());
+        // Many connections are still one program.
+        assert_eq!((0..100).map(|client| count(client, 1)).sum::<usize>(), MOST_OF_ONE);
+        // However many ask, each other program has as much room as before.
+        assert!((2..200).all(|process| count(100 + process as usize, process) == MOST_OF_ONE));
+        assert_eq!(requests.askers().len(), MOST);
     }
 
     #[test]
@@ -446,8 +439,7 @@ mod tests {
     #[test]
     fn what_a_program_says_is_one_short_line() {
         let mut requests = Requests::default();
-        let number = requests.add(":1.1", Wish::Screen, "a\n\u{202E}b\u{7}", &"x".repeat(1 << 20)).unwrap();
-        requests.know(number, 1);
+        requests.add(":1.1", 1, Wish::Screen, "a\n\u{202E}b\u{7}", &"x".repeat(1 << 20)).unwrap();
         let asker = &requests.askers()[0];
         assert_eq!((asker.name.as_str(), asker.reason.chars().count()), ("a b", LONGEST));
     }

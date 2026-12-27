@@ -1,7 +1,7 @@
 //! Gives every message its picture and its program, and decides whether it pops up. All of this can take a
 //! moment, so that it has a thread of its own. The same thread keeps the messages for the next start.
 
-use super::picture::Small;
+use super::readers::{Got, Readers};
 use super::rules::{self, Sender};
 use super::store::{Limit, Message};
 use super::{PAUSE, Shared, State, keep, server};
@@ -36,15 +36,16 @@ const MOST_KNOWN: usize = 64;
 /// How long the list of the programs counts when one is not in it.
 const APPS_TIME: Duration = Duration::from_secs(60);
 
-pub(super) fn run(shared: &Shared) {
+pub(super) fn run(shared: &Arc<Shared>) {
     let mut wardrobe = Wardrobe::default();
     loop {
-        let message = wait(shared);
+        let message = wait(shared, &mut wardrobe.readers);
         // A picture that breaks something is no reason to show nothing any more.
         let dressed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             wardrobe.dress(shared, Message::clone(&message))
         }));
-        let (dressed, sound) = dressed.unwrap_or_else(|_| (Some(Message::clone(&message)), None));
+        let dressed = dressed.unwrap_or_else(|_| Some((Some(Message::clone(&message)), None)));
+        let Some((dressed, sound)) = dressed else { continue };
         let id = message.id;
         let is_shown = dressed.as_ref().is_some_and(|message| message.pops_up);
         shared.change(|store| {
@@ -57,11 +58,24 @@ pub(super) fn run(shared: &Shared) {
     }
 }
 
+/// Wakes this thread, for a helper that has read a picture.
+fn ring(shared: &Arc<Shared>) -> impl Fn() + Clone + Send + 'static {
+    let shared = shared.clone();
+    move || {
+        // Whoever looks now has not seen it, and does not wait yet.
+        drop(shared.open());
+        shared.work.notify_one();
+    }
+}
+
 /// Waits for a message that needs something, and writes down meanwhile what is new.
-fn wait(shared: &Shared) -> Arc<Message> {
+fn wait(shared: &Arc<Shared>, readers: &mut Readers) -> Arc<Message> {
     let mut state = shared.open();
     loop {
-        if let Some(message) = state.store.undressed() {
+        let store = &state.store;
+        readers.keep(|id, turn| store.get(id).is_some_and(|message| message.turn == turn));
+        readers.go_on(ring(shared));
+        if let Some(message) = store.undressed_but(|message| readers.holds(message)) {
             return message;
         }
         let rest = state.kept.map_or(Duration::ZERO, |kept| PAUSE.saturating_sub(kept.elapsed()));
@@ -79,7 +93,10 @@ fn wait(shared: &Shared) -> Arc<Message> {
             }
             state = shared.open();
         } else if is_new {
-            let woken = shared.work.wait_timeout(state, rest);
+            let woken = shared.work.wait_timeout(state, readers.next().map_or(rest, |next| next.min(rest)));
+            state = woken.unwrap_or_else(|error| error.into_inner()).0;
+        } else if let Some(next) = readers.next() {
+            let woken = shared.work.wait_timeout(state, next);
             state = woken.unwrap_or_else(|error| error.into_inner()).0;
         } else {
             state = shared.work.wait(state).unwrap_or_else(|error| error.into_inner());
@@ -87,9 +104,12 @@ fn wait(shared: &Shared) -> Arc<Message> {
     }
 }
 
+type Dressed = (Option<Message>, Option<String>);
+
 /// What is known about programs and their pictures.
 #[derive(Default)]
 struct Wardrobe {
+    readers: Readers,
     apps: Vec<App>,
     read: Option<Instant>,
     known: HashMap<(String, String), Sender>,
@@ -99,7 +119,8 @@ struct Wardrobe {
 
 impl Wardrobe {
     /// The message as it is shown, or nothing if the person does not want it. And its sound, if it has one.
-    fn dress(&mut self, shared: &Shared, mut message: Message) -> (Option<Message>, Option<String>) {
+    /// Nothing at all while a helper reads its picture.
+    fn dress(&mut self, shared: &Arc<Shared>, mut message: Message) -> Option<Dressed> {
         message.sender = self.who(&message.entry, &message.program);
         let is_ours = message.sender.key == OUR_KEY;
         let (rule, rest, is_quiet, is_full, is_shared) = {
@@ -118,9 +139,14 @@ impl Wardrobe {
             )
         };
         if !rule.is_allowed {
-            return (None, None);
+            return Some((None, None));
         }
-        find_pictures(&mut message);
+        match self.readers.picture_of(&message, ring(shared)) {
+            Got::Later => return None,
+            Got::Picture(Some(picture)) => message.picture = Some(Arc::new(picture)),
+            Got::Picture(None) => {}
+        }
+        find_icon(&mut message);
         if is_ours && message.program == "battery" {
             // The bar shows it too, and the charger may be in long before anybody closes this.
             message.lasts = message.lasts.or(Some(Duration::from_secs(60)));
@@ -137,7 +163,7 @@ impl Wardrobe {
             "battery" if is_ours => "battery-low".to_string(),
             _ => message.sound.clone(),
         });
-        (Some(message), sound)
+        Some((Some(message), sound))
     }
 
     /// The program that has sent something.
@@ -217,21 +243,12 @@ fn ours() -> Sender {
     Sender { key: OUR_KEY.to_string(), name: name.to_string(), logo: Some(logo) }
 }
 
-/// What the message shows: the picture that it brings, or a file, or the icon that it names. Without any of
-/// them its program has a logo.
-fn find_pictures(message: &mut Message) {
-    message.icon = None;
+/// What the message shows besides the picture that it brings, or that is in a file: the icon that it names.
+/// Without any of them its program has a logo.
+fn find_icon(message: &mut Message) {
     // What was there before the message was changed is not its own.
-    let is_own = |name: &&String| !name.is_empty();
-    for name in message.icons.iter().filter(is_own) {
-        if let Some(file) = notice::file(name) {
-            if message.picture.is_none() {
-                message.picture = Small::from_file(&file).map(Arc::new);
-            }
-        } else if message.icon.is_none() {
-            message.icon = notice::known(name).and_then(|file| apps::as_png(&file));
-        }
-    }
+    let mut own = message.icons.iter().filter(|name| !name.is_empty() && notice::file(name).is_none());
+    message.icon = own.find_map(|name| notice::known(name).and_then(|file| apps::as_png(&file)));
     if message.program == "picture" && message.sender.key == OUR_KEY {
         message.icon = apps::as_png(&notice::notice("camera"));
     }

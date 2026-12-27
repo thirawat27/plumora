@@ -6,6 +6,7 @@ mod dress;
 mod keep;
 mod marks;
 mod picture;
+mod readers;
 mod rules;
 mod server;
 mod signs;

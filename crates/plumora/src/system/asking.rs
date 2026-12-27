@@ -149,7 +149,8 @@ fn open() -> std::sync::MutexGuard<'static, Open> {
 
 #[cfg(test)]
 mod tests {
-    use super::Open;
+    use super::{End, NAME, Open, PLACE, end_of};
+    use zbus::message::Message;
 
     #[test]
     fn a_question_can_be_taken_back_before_it_is_shown() {
@@ -162,6 +163,16 @@ mod tests {
         // One that was answered is nobody's any more.
         let three = open.begin("stick");
         assert!(open.is_shown(three, Some(9)) && open.end(three) && open.take_back("stick").is_empty());
+    }
+
+    #[test]
+    fn only_who_shows_a_message_says_what_was_clicked() {
+        let click = |from: &str, number: u32| {
+            let signal = Message::signal(PLACE, NAME, "ActionInvoked").unwrap().sender(from).unwrap();
+            end_of(&signal.build(&(number, "eject")).unwrap(), 7, ":1.5")
+        };
+        assert!(click(":1.9", 7).is_none() && click(":1.5", 8).is_none());
+        assert!(matches!(click(":1.5", 7), Some(End::Answer(Some(key))) if key == "eject"));
     }
 
     #[test]

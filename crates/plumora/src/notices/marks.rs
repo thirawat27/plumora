@@ -154,6 +154,37 @@ fn is_link(address: &str) -> bool {
         && !address.contains(|letter: char| letter.is_whitespace() || is_harmful(letter))
 }
 
+/// The address of a mail without the files that it would attach: some mail programs take them without a word.
+fn without_files(address: String) -> String {
+    let is_mail = beginning(&address, 7).eq_ignore_ascii_case("mailto:");
+    let Some((to, about)) = address.split_once('?').filter(|_| is_mail) else { return address };
+    let is_file = |part: &&str| {
+        let mut name = part.split('=').next().unwrap_or_default().to_string();
+        // Somebody can have written the signs of the signs as numbers too.
+        while let Some(plain) = without_numbers(&name) {
+            name = plain;
+        }
+        let name = name.split('=').next().unwrap_or_default();
+        let name = name.rsplit(['?', '&', ';']).next().unwrap_or_default().trim();
+        ["attach", "attachment"].iter().any(|known| known.eq_ignore_ascii_case(name))
+    };
+    let kept: Vec<&str> = about.split('&').filter(|part| !is_file(part)).collect();
+    if kept.is_empty() { to.to_string() } else { format!("{to}?{}", kept.join("&")) }
+}
+
+/// A text with the signs that were written as numbers, such as `%61`. Nothing if it has none.
+fn without_numbers(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let (mut plain, mut at) = (Vec::new(), 0);
+    while at < bytes.len() {
+        let digit = |place: usize| bytes.get(place).and_then(|byte| char::from(*byte).to_digit(16));
+        let number = (bytes[at] == b'%').then(|| Some(digit(at + 1)? * 16 + digit(at + 2)?)).flatten();
+        plain.push(number.map_or(bytes[at], |number| number as u8));
+        at += if number.is_some() { 3 } else { 1 };
+    }
+    (plain.len() < bytes.len()).then(|| String::from_utf8_lossy(&plain).into_owned())
+}
+
 /// Reads the text of a message.
 pub fn read(text: &str) -> Marked {
     let mut marked = Marked::default();
@@ -192,7 +223,7 @@ pub fn read(text: &str) -> Marked {
                         let address = value(mark, "href").map(plain).filter(|address| is_link(address));
                         if let Some(address) = address.filter(|_| marked.links.len() < MOST_LINKS) {
                             open.push((name, at, Look::Link(marked.links.len())));
-                            marked.links.push(address);
+                            marked.links.push(without_files(address));
                         }
                     }
                     "br" | "p" => {
@@ -294,6 +325,24 @@ mod tests {
         }
         assert_eq!(read("<a class='x' href = 'mailto:a@b.org'>a</a>").links, ["mailto:a@b.org"]);
         assert!(read("<a xhref=\"https://a.org\">a</a>").links.is_empty());
+    }
+
+    #[test]
+    fn a_link_attaches_no_file() {
+        let link = |address: &str| read(&format!("<a href=\"{address}\">a</a>")).links.concat();
+        for (address, kept) in [
+            ("mailto:a@b.org?attach=/etc/passwd", "mailto:a@b.org"),
+            ("MailTo:a@b.org?subject=Hi&amp;ATTACH=/a&amp;body=b", "MailTo:a@b.org?subject=Hi&body=b"),
+            ("mailto:a@b.org?Attachment=/a&cc=c@d.org", "mailto:a@b.org?cc=c@d.org"),
+            ("mailto:a@b.org?at%74ach=/a&%2541ttachment=/b&attach%3D/c&attach", "mailto:a@b.org"),
+            ("mailto:?x?attach=/a&;attach=/b&%26attach=/c&subject=a", "mailto:?subject=a"),
+            // What only looks like it stays.
+            ("mailto:a@b.org?subject=attach=1&body=100%&attached=1", ""),
+            ("mailto:attach@b.org", ""),
+            ("https://a.org/?attach=1", ""),
+        ] {
+            assert_eq!(link(address), if kept.is_empty() { address } else { kept }, "{address}");
+        }
     }
 
     #[test]

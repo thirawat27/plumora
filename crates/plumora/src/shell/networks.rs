@@ -109,6 +109,14 @@ impl Networks {
         (self.is_shown, self.hotspot) = (false, None);
     }
 
+    /// Takes over what NetworkManager asks. If it asks no more, nobody needs what was typed for it.
+    fn follow_question(&mut self, now: &Option<Arc<Question>>) {
+        if self.question.is_some() && now.is_none() {
+            self.wipe();
+        }
+        self.question.clone_from(now);
+    }
+
     fn net(&self, entry: &Entry) -> Option<&Net> {
         let Entry::Net(ssid, guard) = entry else { return None };
         self.lists.nets.iter().find(|net| net.ssid == *ssid && net.guard == *guard)
@@ -185,7 +193,7 @@ impl Shell {
         let Some(service) = self.networks.service.clone() else { return };
         let inside = service.look();
         self.networks.phase = inside.phase;
-        self.networks.question.clone_from(&inside.question);
+        self.networks.follow_question(&inside.question);
         if inside.phase == Phase::Ready {
             self.network.clone_from(&inside.link);
         }
@@ -202,7 +210,7 @@ impl Shell {
         let own = &mut self.networks;
         if own.turn != Some(inside.turn) {
             (own.turn, own.phase) = (Some(inside.turn), inside.phase);
-            own.question.clone_from(&inside.question);
+            own.follow_question(&inside.question);
             let before = own.place_in_list();
             own.lists = inside.world.lists();
             // One that is new counts as a saved one while it is tried, and goes back when that failed.
@@ -685,6 +693,24 @@ mod tests {
         shell.networks.teller = Some(shell.worker.teller());
         shell.show_networks_in_panel();
         shell
+    }
+
+    #[test]
+    fn a_question_that_is_taken_back_leaves_no_password() {
+        let mut shell = with(world::tests::at_home());
+        let service = shell.networks.service.clone().unwrap();
+        for takes_over in [Shell::follow_networks, Shell::read_networks] {
+            service.look().question = Some(Arc::new(service::tests::asked()));
+            shell.be_asked_for_network();
+            shell.networks.secret(0).0.push_str("typed");
+            shell.follow_networks();
+            assert_eq!(shell.networks.secret(0).0, "typed");
+            let mut inside = service.look();
+            (inside.question, inside.turn) = (None, inside.turn + 1);
+            drop(inside);
+            takes_over(&mut shell);
+            assert!(shell.networks.question.is_none() && shell.networks.secrets.is_empty());
+        }
     }
 
     #[test]
