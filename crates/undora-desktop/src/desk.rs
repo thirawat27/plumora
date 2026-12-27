@@ -298,7 +298,7 @@ fn read_facts(text: &str) -> HashMap<PathBuf, Facts> {
 }
 
 /// `file:///a%20b` is `/a b`.
-fn path_of(address: &str) -> Option<PathBuf> {
+pub fn path_of(address: &str) -> Option<PathBuf> {
     let text = address.strip_prefix("file://")?.as_bytes();
     let mut plain = Vec::with_capacity(text.len());
     let mut at = 0;

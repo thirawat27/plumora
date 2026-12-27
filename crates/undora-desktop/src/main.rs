@@ -5,6 +5,7 @@
 #![cfg(target_os = "linux")]
 
 mod apps;
+mod bus;
 mod dates;
 mod desk;
 mod door;
@@ -13,6 +14,7 @@ mod keys;
 mod lock;
 mod login;
 mod look;
+mod notice;
 mod page;
 mod pictures;
 mod resources;
@@ -58,6 +60,10 @@ fn main() -> ExitCode {
         // For the windows of the tools.
         Some("page") if words.len() == 1 => page::ask(false),
         Some("page") if words[1..] == ["?"] => page::ask(true),
+        // For mako, which has a new message.
+        Some("message") if words.len() == 2 || words.len() == 3 => {
+            notice::arrive(&words[1], words.get(2).map(String::as_str)).map_err(Into::into)
+        }
         // For the tools of an AI.
         Some("apps") if words.len() == 1 => {
             for app in apps::installed(&Language::of_session()) {

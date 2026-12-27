@@ -23,7 +23,11 @@ max-visible=4
 max-history=30
 default-timeout=6000
 group-by=app-name,summary
-on-notify=exec undora sound message-new-instant
+# This gives it a picture if it has none, and makes the sound.
+on-notify=exec undora-desktop message "$id"
+
+[expiring=0]
+on-notify=exec undora-desktop message "$id" stays
 
 [body=""]
 format=<span weight="600" size="108%%">%s</span>
@@ -53,3 +57,8 @@ on-notify=none
 
 [mode=do-not-disturb urgency=critical]
 invisible=0
+on-notify=exec undora-desktop message "$id" quiet
+
+# There is no word in it, because this one is not translated.
+[hidden]
+format=<span weight="600">+%h</span>

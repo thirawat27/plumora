@@ -1,10 +1,13 @@
 //! The messages that went by, in the panel.
 
 use super::*;
+use crate::notice;
+use std::path::PathBuf;
 
 pub(super) struct Message {
     title: String,
     text: String,
+    picture: Option<PathBuf>,
 }
 
 impl Shell {
@@ -63,7 +66,13 @@ impl Shell {
                     let row = rect(place.min.x, place.min.y + ROW * index as f32, place.width(), ROW - 6.0);
                     let ground = ui.surface.fill().fade(0.6);
                     ui.painter().fill(row, 10.0, ground);
-                    let line = |top: f32| rect(row.min.x + 12.0, row.min.y + top, row.width() - 24.0, 19.0);
+                    let place = self.turn(row, rect(row.min.x + 10.0, row.min.y + 8.0, 32.0, 32.0));
+                    if let Some(drawing) = message.picture.as_ref().and_then(|path| picture(ui, path)) {
+                        ui.painter().image(place, 0.0, drawing);
+                    }
+                    let line = |top: f32| {
+                        self.turn(row, rect(row.min.x + 52.0, row.min.y + top, row.width() - 64.0, 19.0))
+                    };
                     let bold = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
                     self.write(ui, line(5.0), &message.title, bold, color);
                     self.write(ui, line(24.0), &message.text, TextStyle::new(12.0).max_lines(1), quiet);
@@ -73,19 +82,17 @@ impl Shell {
     }
 }
 
-/// What mako has shown, the newest first. `makoctl` leaves out the text.
+/// What mako has shown, the newest first.
 pub(super) fn messages() -> Vec<Message> {
-    let mut command = std::process::Command::new("busctl");
-    command.args(["--user", "--json=short", "--timeout=1", "call", "org.freedesktop.Notifications"]);
-    let output = command.args(["/fr/emersion/Mako", "fr.emersion.Mako", "ListHistory"]).output();
-    output.map(|output| read_messages(&output.stdout)).unwrap_or_default()
+    let picture =
+        |message: &serde_json::Value| Message { picture: notice::picture(message), ..plain(message) };
+    notice::list("ListHistory").iter().map(picture).collect()
 }
 
-fn read_messages(answer: &[u8]) -> Vec<Message> {
-    let answer: serde_json::Value = serde_json::from_slice(answer).unwrap_or_default();
-    let messages = answer["data"][0].as_array().map(Vec::as_slice).unwrap_or_default();
-    let text = |message: &serde_json::Value, key: &str| {
-        let text = message[key]["data"].as_str().unwrap_or_default();
+/// The words of a message, without the signs that programs may write into it.
+fn plain(message: &serde_json::Value) -> Message {
+    let text = |key: &str| {
+        let text = notice::text(message, key);
         // Programs may make parts of it bold.
         let text = ["<b>", "</b>", "<i>", "</i>", "<u>", "</u>"]
             .iter()
@@ -97,10 +104,7 @@ fn read_messages(answer: &[u8]) -> Vec<Message> {
                 .fold(text, |text, (code, sign)| text.replace(code, sign));
         text.split_whitespace().collect::<Vec<_>>().join(" ")
     };
-    messages
-        .iter()
-        .map(|message| Message { title: text(message, "summary"), text: text(message, "body") })
-        .collect()
+    Message { title: text("summary"), text: text("body"), picture: None }
 }
 
 /// For the worker: it waits until mako knows it.
@@ -124,14 +128,12 @@ mod tests {
         let answer = r#"{"type":"aa{sv}","data":[[
             {"summary":{"type":"s","data":"สำรองแล้ว"},"body":{"type":"s","data":"<b>2</b>\nfiles &amp; more &quot;it&apos;s&#39;&quot; &amp;lt;"}},
             {"summary":{"type":"s","data":"Second"}}]]}"#;
-        let messages = read_messages(answer.as_bytes());
+        let messages = notice::read(answer.as_bytes()).iter().map(plain).collect::<Vec<_>>();
         assert_eq!(messages.len(), 2);
         assert_eq!(
             (messages[0].title.as_str(), messages[0].text.as_str()),
             ("สำรองแล้ว", "2 files & more \"it's'\" &lt;")
         );
         assert_eq!((messages[1].title.as_str(), messages[1].text.as_str()), ("Second", ""));
-        assert!(read_messages(b"").is_empty());
-        assert!(read_messages(b"[]").is_empty());
     }
 }

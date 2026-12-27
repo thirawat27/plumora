@@ -297,6 +297,36 @@ fn icon_or(name: &str, other: &str) -> Option<PathBuf> {
     find_icon(name).or_else(|| find_icon(other)).and_then(|file| as_png(&file))
 }
 
+/// The logo of a program that says only its name: the one of its file or of its windows, or the one
+/// that people see. A logo can also have that name itself.
+pub fn logo(name: &str) -> Option<PathBuf> {
+    if name.is_empty() || name.contains('/') {
+        return None;
+    }
+    let of = |text: &str| values(text, "Desktop Entry").get("Icon").and_then(|icon| find_icon(icon));
+    let read = |path: PathBuf| std::fs::read_to_string(path).ok();
+    let folders = || folders().into_iter().rev();
+    let by_file = || folders().find_map(|folder| of(&read(file_of(Path::new(&folder), name, DEPTH)?)?));
+    let mut all = folders().flat_map(|folder| files_in(Path::new(&folder), "", DEPTH));
+    let mut by_name = || {
+        all.find_map(|(id, path)| {
+            read(path).filter(|text| is_called(&id, text, name)).and_then(|text| of(&text))
+        })
+    };
+    by_file().or_else(&mut by_name).or_else(|| find_icon(name)).or_else(|| find_icon(&name.to_lowercase()))
+}
+
+fn is_called(id: &str, text: &str, name: &str) -> bool {
+    let is_it = |other: &str| other.to_lowercase() == name.to_lowercase();
+    // Not the end of a long name: `org.a.Files` is not `org.b.Files`.
+    let short = id.rsplit('.').next().filter(|_| !name.contains('.'));
+    is_it(id)
+        || short.is_some_and(is_it)
+        || values(text, "Desktop Entry").iter().any(|(key, value)| {
+            (*key == "Name" || key.starts_with("Name[") || *key == "StartupWMClass") && is_it(value)
+        })
+}
+
 fn find_icon(name: &str) -> Option<PathBuf> {
     if name.starts_with('/') {
         return Some(PathBuf::from(name)).filter(|path| path.is_file());
@@ -339,7 +369,7 @@ pub fn drawing(names: &[&str]) -> Option<PathBuf> {
 }
 
 /// Drawings become pictures once, and again after the program has brought a new one.
-fn as_png(file: &Path) -> Option<PathBuf> {
+pub fn as_png(file: &Path) -> Option<PathBuf> {
     if file.extension().is_some_and(|end| end == "png") {
         return Some(file.to_path_buf());
     }
@@ -528,6 +558,15 @@ mod tests {
     fn a_program_that_is_not_there_is_known_before_it_starts() {
         assert_eq!(["sh", "/bin/sh"].map(is_there), [true; 2]);
         assert_eq!(["undora-no-such-program", "/etc/passwd", "/etc", ""].map(is_there), [false; 4]);
+    }
+
+    #[test]
+    fn a_message_finds_the_program_that_sent_it() {
+        let text = "[Desktop Entry]\nName=Files\nName[th]=ไฟล์\nStartupWMClass=Thunar\n[Desktop Action a]\nName=New\n";
+        let is_it = |name: &str| is_called("org.xfce.thunar", text, name);
+        assert!(["org.xfce.Thunar", "thunar", "files", "ไฟล์"].iter().all(|name| is_it(name)));
+        assert!(!["org.gnome.thunar", "New", "xfce", "File"].iter().any(|name| is_it(name)));
+        assert!(logo("").is_none() && logo("../a").is_none());
     }
 
     #[test]

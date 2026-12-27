@@ -20,6 +20,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
 - Two pictures of the screen in one second are two files
+- Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
+  program
 - Packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed, beside Debian 13
 - A web page where you can try how windows arrange themselves: https://thirawat27.github.io/plumora/
 - A container to try the desktop in a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main`

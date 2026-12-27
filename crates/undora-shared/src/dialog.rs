@@ -136,18 +136,30 @@ pub fn ask_for_ai(seconds: u32, page: Page, plain: &str, [yes, no]: [String; 2])
 
 /// Asks whether what the rows show may be done: what it is, how it is now, and how it is after that.
 pub fn compare(page: Page) -> bool {
-    let page = Page { way: Way::Facts, ..page };
+    // Much can follow from it, and somebody may still be typing or only looking: it needs the button.
+    let page = Page { way: Way::Facts, enter: false, ..page };
     if let Some(answer) = show(&page) {
         return answer.is_some();
     }
-    let mut words = ["--list", "--width=620", "--height=440"].map(str::to_string).to_vec();
+    // With `--multiple` no row is marked at first, as if only that one were meant.
+    let mut words = ["--list", "--imagelist", "--multiple", "--print-column=2"].map(str::to_string).to_vec();
+    let height = (220 + 48 * page.rows.len()).clamp(300, 560);
+    words.extend(["--width=800".to_string(), format!("--height={height}")]);
     words.push(format!("--text={}", no_markup(&page.text)));
     words.extend([format!("--ok-label={}", page.yes), format!("--cancel-label={}", page.no)]);
+    words.push("--column=".to_string());
     words.extend(page.columns.iter().map(|name| format!("--column={name}")));
-    let cells = page.rows.iter().flat_map(|row| [&row.name, &row.now, &row.value].map(String::clone));
+    let cells = page
+        .rows
+        .iter()
+        .flat_map(|row| [file_of(&row.icon), row.name.clone(), row.now.clone(), row.value.clone()]);
     words.extend(after_all_options(cells));
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
-    zenity(&page.title, &words).is_some()
+    // For Zenity a double click on a row is a yes. Somebody who only looks at the table must not start it.
+    zenity(&page.title, &words).is_some_and(|row| {
+        let icon = picture(&page.title, &page.text);
+        row.is_empty() || question(&icon, 0, &page.title, &page.text, &page.yes, &page.no)
+    })
 }
 
 /// 0 seconds wait for ever.
@@ -192,14 +204,18 @@ fn help(error: &str) -> Option<Word> {
         ),
         (Word::DiskIsGone, &["Input/output error", "No such device", "Transport endpoint is not connected"]),
     ];
-    CAUSES.iter().find(|(_, signs)| signs.iter().any(|sign| error.contains(sign))).map(|(word, _)| *word)
+    // Programs written in Go say the same in small letters.
+    let error = error.to_lowercase();
+    let is_it = |signs: &[&str]| signs.iter().any(|sign| error.contains(&sign.to_lowercase()));
+    CAUSES.iter().find(|(_, signs)| is_it(signs)).map(|(word, _)| *word)
 }
 
 /// Whether an error is already a sentence for people, and not the words of a command.
 fn is_sentence(error: &str) -> bool {
     let first = error.chars().next().unwrap_or_default();
     let start: String = error.chars().take(14).collect();
-    !first.is_ascii() || first.is_uppercase() && !start.contains(':')
+    !first.is_ascii()
+        || first.is_uppercase() && !start.contains([':', '(']) && error.trim().lines().count() == 1
 }
 
 /// Says that something did not work, what helps if that is known, and what the system says about it.
@@ -287,11 +303,15 @@ pub fn menu(title: &str, yes: &str, doors: Vec<Row>) -> Option<String> {
     words.push(format!("--ok-label={yes}"));
     words.push(format!("--cancel-label={}", Word::Close.say()));
     words.extend([(); 4].map(|()| "--column=".to_string()));
-    let picture = |icon: &str| format!("/usr/share/undora/icons/{icon}.svg");
-    let cells = doors.rows.into_iter().flat_map(|row| [picture(&row.icon), row.id, row.name, row.value]);
+    let cells = doors.rows.into_iter().flat_map(|row| [file_of(&row.icon), row.id, row.name, row.value]);
     words.extend(after_all_options(cells));
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     zenity(title, &words).filter(|answer| !answer.is_empty())
+}
+
+/// The file with a drawing.
+fn file_of(icon: &str) -> String {
+    format!("/usr/share/undora/icons/{icon}.svg")
 }
 
 /// The cells of a table. A name that begins with a hyphen would be an option before the `--`.
@@ -621,6 +641,8 @@ mod tests {
         assert!(is_sentence("Plug the disk in") && is_sentence("เสียบดิสก์ก่อน") && !is_sentence(""));
         assert!(!is_sentence("E: Unable to locate package") && !is_sentence("/a: Permission denied"));
         assert!(!is_sentence("Error: no such file"));
+        assert!(!is_sentence("Save(<data/a7>) failed: open /a") && !is_sentence("Reading lists\nE: failed"));
+        assert_eq!(help("Save(<data/a7>) failed: sync /a: no such device"), Some(Word::DiskIsGone));
     }
 
     #[test]
