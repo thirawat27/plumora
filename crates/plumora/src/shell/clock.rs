@@ -23,6 +23,12 @@ impl Shell {
         let area = ui.ctx.screen();
         let thing = self.large_clock();
         self.hold_thing(ui, crate::things::CLOCK, area, thing.locked);
+        self.large_letters(ui);
+    }
+
+    /// Without a hand, as the picture that follows it.
+    pub(super) fn large_letters(&self, ui: &mut Ui) {
+        let area = ui.ctx.screen();
         // A larger one has larger letters.
         let (scale, bright) = (area.height() / 132.0, self.bright);
         let usual = rect(0.0, 0.0, area.width() / scale, area.height() / scale);

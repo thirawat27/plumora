@@ -56,6 +56,8 @@ pub struct Things {
 
 struct Held {
     id: u32,
+    /// Where the hand has taken it. The large clock is on the others too.
+    screen: u32,
     from: Vec2,
     by: Vec2,
     moves: bool,
@@ -135,7 +137,7 @@ impl Shell {
     /// The one that is moved now, and its ghost's screen.
     pub fn moved_thing(&self) -> Option<(u32, u32)> {
         let held = self.things.held.as_ref().filter(|held| held.moves)?;
-        Some((held.id, self.screen_of(held.id)))
+        Some((held.id, held.screen))
     }
 
     /// The edges from which it is measured, the right one and the lower one, and how far it is from them.
@@ -403,12 +405,12 @@ impl Shell {
         let Some(thing) = self.thing(id).cloned() else {
             // The ghost of a large clock that nobody has moved before.
             if id == GHOST {
-                self.clock(ui)
+                self.large_letters(ui)
             }
             return;
         };
         if thing.kind == Kind::Large {
-            return self.clock(ui);
+            return self.large_letters(ui);
         }
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);
@@ -468,10 +470,13 @@ impl Shell {
             return;
         }
         if r.pressed {
-            self.things.held = Some(Held { id, from: at, by: Vec2::ZERO, moves: false });
+            self.things.held = Some(Held { id, screen: self.here, from: at, by: Vec2::ZERO, moves: false });
         }
         let is_canceled = ui.ctx.input.canceled;
-        let Some(held) = self.things.held.as_mut().filter(|held| held.id == id) else { return };
+        let Some(held) = self.things.held.as_mut().filter(|held| (held.id, held.screen) == (id, self.here))
+        else {
+            return;
+        };
         if r.held {
             let by = at - held.from;
             held.moves |= by.length() > REACH;

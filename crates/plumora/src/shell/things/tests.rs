@@ -74,6 +74,31 @@ fn a_thing_goes_where_the_hand_lets_it_go() {
 }
 
 #[test]
+fn the_large_clock_can_be_moved_too() {
+    let mut shell = shell(vec![Thing { locked: false, ..things::usual_clock() }]);
+    let (mut ctx, mut of_ghost, mut of_other) = (listener(), listener(), listener());
+    shell.style.clock = true;
+    let before = shell.thing_corner(CLOCK, 7);
+    let from = vec2(300.0, 60.0);
+    for event in
+        [Event::PointerMoved(from), Event::PointerDown, Event::PointerMoved(from - vec2(300.0, 160.0))]
+    {
+        _ = frame(&mut shell, &mut ctx, View::Clock, vec![event]);
+    }
+    // Its second picture and the clock of another screen are drawn meanwhile.
+    _ = frame(&mut shell, &mut of_ghost, View::Thing(CLOCK | GHOST), Vec::new());
+    assert_eq!(shell.moved_thing(), Some((CLOCK, 7)));
+    shell.here = 8;
+    _ = frame(&mut shell, &mut of_other, View::Clock, Vec::new());
+    shell.here = 7;
+    assert_eq!(shell.moved_thing(), Some((CLOCK, 7)));
+    _ = frame(&mut shell, &mut ctx, View::Clock, vec![Event::PointerUp]);
+    assert_eq!(shell.moved_thing(), None);
+    let away = shell.thing_corner(CLOCK, 7) - before + vec2(300.0, 160.0);
+    assert!(away.length() < 8.0, "{away:?}");
+}
+
+#[test]
 fn a_locked_thing_stays() {
     let mut shell = shell(vec![Thing { locked: true, ..thing(3, Kind::Month) }]);
     let mut ctx = listener();

@@ -98,8 +98,7 @@ impl Shell {
         if self.menu_line(ui, row(), icons::GEAR, Word::More) {
             self.show_things_page(Some(Open::One(id)));
         }
-        let word = if id == CLOCK { Word::Hidden } else { Word::Remove };
-        if self.menu_line(ui, row(), icons::TRASH, word) {
+        if self.menu_line(ui, row(), icons::TRASH, Word::Remove) {
             self.open = None;
             self.remove_thing(id);
         }
