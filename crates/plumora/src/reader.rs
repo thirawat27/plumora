@@ -27,6 +27,10 @@ const PATIENCE: Duration = Duration::from_secs(2);
 /// So long it can take to end, and until then no second one starts.
 const FAREWELL: Duration = Duration::from_secs(8);
 
+/// So long the last news can be found in the tree, and so much of it.
+const FRESH: Duration = Duration::from_secs(10);
+const LONGEST: usize = 1000;
+
 #[derive(Default)]
 pub struct Reader {
     /// Whether some screen reader is there now, also one that somebody has started in another way.
@@ -36,6 +40,10 @@ pub struct Reader {
     /// Whether the login has a button for it.
     pub is_offered: bool,
     left: Option<Instant>,
+    /// What it shall say by itself, with a number, for a moment.
+    pub news: Option<(u64, String, Instant)>,
+    /// The screen whose bar says it.
+    pub speaker: Option<u32>,
     /// What it wants from the parts of the views: the view with its screen, the part and the deed.
     pub asked: Vec<((View, u32), u64, AccessRequest)>,
 }
@@ -118,6 +126,21 @@ impl Shell {
             }
             if on { start(is_leaving) } else { stop() }
         });
+    }
+
+    /// Lets a screen reader say something at once, such as a message that has come.
+    pub fn say_aloud(&mut self, text: &str) {
+        if !self.reader.is_on || text.trim().is_empty() {
+            return;
+        }
+        let number = self.reader.news.as_ref().map_or(0, |(number, ..)| number + 1);
+        self.reader.news = Some((number, text.chars().take(LONGEST).collect(), Instant::now()));
+    }
+
+    /// The news that belong into the tree now.
+    pub fn news(&self) -> Option<(u64, &str)> {
+        let (number, text, since) = self.reader.news.as_ref()?;
+        (since.elapsed() < FRESH).then_some((*number, text))
     }
 
     /// The key for it. One that has ended by itself comes back.

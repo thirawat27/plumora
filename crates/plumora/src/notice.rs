@@ -58,6 +58,8 @@ pub fn arrive(id: &str, how: Option<&str>) -> Result<(), String> {
             Err(error) => eprintln!("a message stays without a picture: {error}"),
         }
     }
+    // For a screen reader. Without a desktop, or with an older one, there is nobody to tell.
+    _ = crate::send(&["message", id].map(str::to_string));
     if how == Some("quiet") {
         return Ok(());
     }

@@ -102,6 +102,17 @@ all of them: what you press acts on the screen with the pointer, and the others 
   resolution. What you choose under "Scale" stays.
 - For the same workspace on all screens, turn off "Each screen has its own workspaces".
 
+## With a screen reader
+
+**Orca reads the desktop aloud**: the bar, the menus, the settings, questions, messages and the login. Super+Alt+R starts
+and ends it, also at the login, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
+session. Plumora recommends the package `orca`; without it, the switch says what is missing.
+
+- **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
+  part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.
+- **Only Orca hears what you type** into other programs, and only while the switch is on: no program that merely asks, none
+  in a closed room, and nobody while the screen is locked.
+
 ## Without a keyboard
 
 **The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
@@ -138,7 +149,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
-| Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
+| Accessibility | The screen reader, the size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
@@ -203,6 +214,8 @@ Super is the key with the Windows logo on most keyboards.
 | Super+\`, Super+O, Super+Shift+O | Next screen, send the window there, swap two screens |
 | Super+P, Super+Shift+P | Stage, hold its picture |
 | Super+Plus, Super+Minus | Magnifier |
+| Super+B | To the bar and back |
+| Super+Alt+R | Screen reader |
 | Super+F1 to F6 | The programs that you chose under "Shortcuts" |
 | Keys for sound and brightness | Change them, and show how far |
 | Keys for music | Pause and go on, the next one, the one before |

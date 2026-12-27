@@ -271,6 +271,12 @@ fn takes_texts(role: Role) -> bool {
     matches!(role, Button | Link | Switch | CheckBox | Radio | Tab | MenuItem | ListItem | Progress | Meter)
 }
 
+/// Something that is said once, for `Shell::say_aloud`.
+pub fn news(number: u64, text: &str) -> Part {
+    let node = AccessNode::new(Id::new((NEWS, number)), Role::Label, Rect::ZERO, text);
+    Part { node, group: None, is_news: true, can_focus: false }
+}
+
 /// What the view that was just drawn has told.
 pub fn gather(ui: &mut Ui) -> Vec<Part> {
     let id = Id::new(NOTES);
@@ -454,7 +460,14 @@ pub mod tests {
         for _ in 0..400 {
             let (_, focus) = hear(shell, &mut ctx, view, vec![Event::Key(Key::Tab)]);
             // What was rolled away comes into view with the next picture.
-            let (parts, _) = hear(shell, &mut ctx, view, Vec::new());
+            let (parts, now) = hear(shell, &mut ctx, view, Vec::new());
+            let here = focus_of(&parts, now, view);
+            let is_told = here.is_some_and(|here| parts.iter().any(|part| part.node.id == here));
+            assert!(
+                is_told || view == View::Level,
+                "{view:?}: the Tab key leads to nothing that is told, after {} parts",
+                reached.len()
+            );
             for part in parts {
                 if !all.iter().any(|known| known.node.id == part.node.id) {
                     all.push(part);

@@ -17,7 +17,7 @@ optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of th
     'bubblewrap: a closed room for programs' 'celluloid: videos' 'firefox: the web' 'galculator: calculator'
     'gammastep: night light' 'gvfs: network folders and the bin' 'mousepad: texts' 'networkmanager: networks'
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
-    'noto-fonts-emoji: emoji' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
+    'noto-fonts-emoji: emoji' 'orca: screen reader' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
     'qrencode: send to a phone' 'ristretto: pictures' 'swappy: draw on a screenshot'
     'tesseract: text out of a picture' 'tumbler: small pictures of files' 'wf-recorder: record the screen'
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'

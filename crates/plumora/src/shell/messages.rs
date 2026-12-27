@@ -96,6 +96,22 @@ pub(super) fn messages() -> Vec<Message> {
     notice::list("ListHistory").iter().map(picture).collect()
 }
 
+impl Shell {
+    /// Lets a screen reader say a message that has come.
+    pub fn say_message(&mut self, id: &str) {
+        let Some(id) = id.parse::<u64>().ok().filter(|_| self.reader.is_on) else { return };
+        let find = move || {
+            let all = notice::list("ListNotifications");
+            all.iter().find(|message| message["id"]["data"].as_u64() == Some(id)).map(plain)
+        };
+        self.worker.ask(&format!("message {id}"), find, |shell, message| {
+            if let Some(Message { title, text, .. }) = message {
+                shell.say_aloud(&[title, text].join(". "));
+            }
+        });
+    }
+}
+
 /// The words of a message, without the signs that programs may write into it.
 fn plain(message: &serde_json::Value) -> Message {
     let text = |key: &str| {

@@ -41,3 +41,5 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has
 - Messages start once at the login. Before, their service failed in the background
+- Blind people can use the desktop: Orca reads all of it, the login too, and starts with Super+Alt+R. Every part is reached
+  with the keyboard, the bar with Super+B

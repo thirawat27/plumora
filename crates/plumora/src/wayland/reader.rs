@@ -37,6 +37,8 @@ pub(super) struct Reach {
     has_both: bool,
     /// Whether the views were told to a screen reader the last time.
     was_read: bool,
+    /// The number of the last news.
+    said: Option<u64>,
 }
 
 /// Gives the tree to the thread that talks with the screen reader.
@@ -92,10 +94,16 @@ pub(super) fn show(
     reading: &mut Option<Reading>,
     spot: Spot,
     shell: &Shell,
-    (parts, focus): Told,
+    (mut parts, focus): Told,
     (size, scale): ((u32, u32), f32),
     at: Option<Spot>,
 ) -> Option<Duration> {
+    if shell.reader.speaker == Some(spot.screen)
+        && spot.view == View::Bar
+        && let Some((number, text)) = shell.news()
+    {
+        parts.push(told::news(number, text));
+    }
     let size = vec2(size.0 as f32, size.1 as f32) / scale;
     let focus = focus_of(&parts, focus, spot.view);
     let is_new = reading.is_none();
@@ -191,6 +199,13 @@ impl Desktop {
         }
         if !is_on {
             self.shell.reader.asked.clear();
+        }
+        // Only one of the bars says the news, or they would come twice.
+        self.shell.reader.speaker =
+            self.panes.iter().find(|pane| pane.spot.view == View::Bar).map(|pane| pane.spot.screen);
+        let number = self.shell.reader.news.as_ref().map(|(number, ..)| *number);
+        if std::mem::replace(&mut self.reach.said, number) != number {
+            self.redraw(|view| view == View::Bar);
         }
         for pane in self.panes.iter_mut().filter(|pane| pane.leaving) {
             pane.reading = None;

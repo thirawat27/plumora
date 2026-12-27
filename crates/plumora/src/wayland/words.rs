@@ -37,6 +37,7 @@ impl Desktop {
             ["bar"] => {
                 (self.shell.open, self.shell.is_in_bar) = (None, !self.shell.is_in_bar);
             }
+            ["message", id] => self.shell.say_message(id),
             ["screen-reader"] => self.shell.toggle_reader(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
