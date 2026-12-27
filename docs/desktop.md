@@ -200,7 +200,9 @@ login has it too, with a button for more contrast beside it, and the lock screen
 
 Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login:
 the clock, your picture, the field for the password, the layout of the keys, the battery, what plays, and which programs have
-sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume, brightness and the keys for music work; no other shortcut does.
+sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume,
+brightness and the keys for music work; no other shortcut does. What would open a panel waits or is refused until the
+screen is open again.
 
 - **A note for others**, such as "Back at three", and what else is shown, are on the page "Lock screen" of the settings.
 - **A clock or pictures of a folder** can come first when nobody uses the computer. For the first seconds, five unless you
