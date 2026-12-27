@@ -309,6 +309,9 @@ impl Desktop {
 
     /// The program that is dragged from has said what it is.
     pub(super) fn hear_guest(&mut self) {
+        if std::mem::take(&mut self.shell.desk.has_new_way) {
+            self.tell_way();
+        }
         let Some((turn, text)) = self.shell.desk.answer.take() else { return };
         let Some(guest) = self.transfer.guest.as_mut().filter(|_| self.transfer.turn == turn) else { return };
         let list = List::read(&text);
