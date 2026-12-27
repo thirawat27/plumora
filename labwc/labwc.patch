@@ -1082,6 +1082,18 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  	ssd_update_hovered_button(ctx->node);
  
  	if (server.input_mode != LAB_INPUT_STATE_PASSTHROUGH) {
+@@ -1103,6 +1107,11 @@
+ 	bool consumed_by_frame_context = false;
+ 	uint32_t modifiers = keyboard_get_all_modifiers(&server.seat);
+ 
++	/* A key that was held for the mouse does nothing of its own when it is let go. */
++	if (modifiers) {
++		keyboard_reset_current_keybind();
++	}
++
+ 	wl_list_for_each(mousebind, &rc.mousebinds, link) {
+ 		if (ctx->type == LAB_NODE_CLIENT
+ 				&& !mousebind->override_inhibition
 diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
 --- labwc-0.20.3.orig/src/input/gestures.c
 +++ labwc-0.20.3/src/input/gestures.c
