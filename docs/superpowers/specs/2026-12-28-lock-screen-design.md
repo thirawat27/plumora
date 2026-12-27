@@ -25,6 +25,9 @@ One more thing is open by the design of the protocol: a program of the same pers
 a lock itself. It is then the client of the lock, and can open it. Only the compositor could refuse that, and it cannot
 tell our screen from another program of the same person. Somebody at the keyboard has no program there to do it with.
 
+And a program of the same person can start the real lock with its own library in it (`LD_PRELOAD`), or read the keys in the memory of the
+compositor where the kernel allows it (`kernel.yama.ptrace_scope` is 0). Whoever has such a program loses the password in many other ways too.
+
 ## What must never happen
 
 1. The desktop is seen while the screen is locked, not for one frame.
@@ -75,15 +78,17 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 - Each output has a surface with an opaque picture in shared memory: the wallpaper, or one color until it is
   drawn. It has no alpha channel. What moves is drawn on a second surface above it, so a graphics driver that fails leaves the wallpaper and never a hole.
 - A new output or a new size: the compositor shows black until we have answered with a picture of the right size.
-- labwc sends "locked" up to 0.1 s before it hides the desktop. Therefore the screen says "locked" only after the
-  compositor has shown our picture on every output, or, for outputs that show nothing (switched off), after 0.4 s, when the compositor's own
-  black is up.
+- The compositor says "locked" before its next picture, so the desktop can still be there. Therefore the screen says "locked" only after the
+  compositor has shown our picture on every output. After 0.4 s it asks which outputs are switched off: those count as covered. One that is on and
+  shows nothing for 2 s after the answer counts too, because it belongs to a session that is not in front. Without an answer the
+  compositor hangs, and nobody says "locked".
 - Our patch `labwc-lock.patch` closes gaps of labwc: the black comes at once; the lock is put above everything again before
   each picture; a held stage screen goes on; the window switcher, open menus, a window that is moved, dragged icons and the name of the workspace end.
 
 ### 2. Nothing is typed into programs
 
-- The compositor gives the keyboard only to the lock surfaces. Only the keys for volume, brightness and media have
+- The compositor gives the keyboard only to the lock surfaces. With our patch it takes keys and pointer from every program in the moment of the lock, not only
+  when the lock has its first picture: an open start menu had them until then, and a window in which a button was held. Only the keys for volume, brightness and media have
   `allowWhenLocked` in `rc.xml`. They start `plumora <word>`, which opens nothing.
 - The compositor lets one program at a time switch a screen off or on, and `plumora-idle` needs that. The lock therefore asks only
   for a moment, when somebody comes after two seconds of rest.
@@ -101,16 +106,16 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 
 ### 4. "Locked" is true
 
-- The front waits for the word of the screen, through the guard, at most 10 s. If there is none, it starts gtklock with
+- The front waits for the word of the screen, through the guard, at most 4 s. If there is none, it starts gtklock with
   `--daemonize`. If that fails too, it ends with an error and shows a message that stays: the screen is not locked.
-- `swayidle -w` waits for `plumora-lock` before the computer sleeps.
-- If a lock is there already, the compositor refuses the second one. That is success: the screen is locked. The front still waits
-  0.3 s, so that the first one has its picture up.
+- `swayidle -w` waits for `plumora-lock` before the computer sleeps. systemd gives it 5 s (`InhibitDelayMaxSec`); then the computer sleeps in any case.
+- If a lock is there already, the compositor refuses the second one. The front then takes the time without a password from the first one, waits
+  0.3 s, so that this one has its picture up, and tries once more: the first one may just have been opened. A second refusal is success.
 
 ### 5. The password
 
 - It lies in one page of memory of its own: locked (`mlock`), left out of dumps (`MADV_DONTDUMP`) and of children (`MADV_WIPEONFORK`), wiped
-  after use, after 30 s without a key, and at the end. It never becomes a `String`. The field draws only dots, and there is no way to show it.
+  after use, after 30 s without a key or behind a module that hangs, and at the end. It never becomes a `String`. The field draws only dots, and there is no way to show it.
 - It goes to the check through a socket without a name, and there into the memory that PAM wants (`malloc`, which PAM's
   modules wipe and free). It is in no command line, no environment, no log and no file.
 - `PR_SET_DUMPABLE 0` keeps other programs of the person from attaching to the processes or reading `/proc/<pid>/mem`. It is lost at every `exec`, so it is the first
@@ -122,7 +127,7 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 ### 6. The way in stays open
 
 - PAM's own service file is chosen once per check: `/etc/pam.d/plumora-lock` if an administrator has made one, else
-  `system-auth` (Arch, Fedora) or `common-auth` (Debian, Ubuntu, openSUSE), which hold what all programs share, else `login`. That one is
+  `system-auth` (Arch, Fedora) or `common-auth` (Debian, Ubuntu, openSUSE), which hold what all programs share, else `login`. A file that the person may not read does not count, since PAM would take `other` in its place. The last one is
   last because it refuses everybody in the minutes before a planned end of the computer. Not `other`: that refuses always.
 - `faillock` and the like are shown in their own words. A check that ends without a question is tried once more and then waits for the
   person, so that a module that refuses cannot start checks without an end.
@@ -132,12 +137,13 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
   `common-account` is asked for separately.
 - Modules that ask more than once, such as a one-time code, get their question shown in the field's place, with visible letters where PAM wants them.
 - A module that waits for a finger or a card has its text shown. The password can still be typed: a second check takes it, and whichever says yes first counts. There are never more than two.
-- A screen that draws nothing for 20 s because it hangs ends itself with an alarm, and the guard brings a new one.
+- A screen that draws nothing for 20 s because it hangs ends itself with an alarm, and the guard brings a new one. If that hangs too, such as with a
+  graphics driver that does not answer, the next one is the plain one.
 - If the screen fails three times within 20 s, the guard starts it plain: a field with dots on one color, drawn without fonts or a graphics driver, and so without words. If that fails five times too, the guard tries
-  gtklock, which can take the lock over. After that it goes on trying every 5 s.
+  gtklock, which can take the lock over (it also opens when a program ends it with SIGTERM). After that it goes on trying every 5 s.
 - If guard and screen are killed in the same moment, the session stays shut and black. Any later `plumora-lock`
   (`loginctl lock-session` from another console, or `plumora-idle` before sleep) takes the lock over. The console with a login always works.
-- `old-lock` in the settings brings gtklock back for good.
+- `old-lock` in the settings brings gtklock back for good. It is the weaker lock: any program of the person can open it with `pkill gtklock`.
 
 ## What others see on the lock
 
