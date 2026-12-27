@@ -148,10 +148,38 @@ pub fn remove(id: &str) -> Result<(), String> {
 fn clear(folder: &Path) -> std::io::Result<()> {
     match folder.symlink_metadata() {
         // Links are taken away, and not followed.
-        Ok(about) if about.is_dir() => std::fs::remove_dir_all(folder),
+        Ok(about) if about.is_dir() => std::fs::remove_dir_all(folder).or_else(|_| {
+            flatten(folder)?;
+            std::fs::remove_dir_all(folder)
+        }),
         Ok(_) => std::fs::remove_file(folder),
         Err(_) => Ok(()),
     }
+}
+
+/// Puts all folders below one beside each other, and opens them. An extension can have closed them, or have put so
+/// many into each other that no path is long enough. Its room has to be gone.
+fn flatten(folder: &Path) -> std::io::Result<()> {
+    let open = |folder: &Path| std::fs::set_permissions(folder, PermissionsExt::from_mode(0o700));
+    open(folder)?;
+    let (mut waiting, mut count) = (vec![folder.to_path_buf()], 0_u64);
+    while let Some(next) = waiting.pop() {
+        // Those that are moved here meanwhile need no second look.
+        let entries: Vec<_> = next.read_dir()?.collect::<Result<_, _>>()?;
+        for entry in entries.into_iter().filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_dir())) {
+            let mut place = entry.path();
+            open(&place)?;
+            if next != folder {
+                while place.symlink_metadata().is_ok() {
+                    count += 1;
+                    place = folder.join(format!(".{count}"));
+                }
+                std::fs::rename(entry.path(), &place)?;
+            }
+            waiting.push(place);
+        }
+    }
+    Ok(())
 }
 
 fn walk(folder: &Path, above: &str, files: &mut Files, depth: usize) -> Result<(), String> {
@@ -277,7 +305,8 @@ fn path_of(mut content: &[u8]) -> Option<String> {
         if let Some(path) = line.strip_prefix(b"path=") {
             found = Some(std::str::from_utf8(path).ok()?.to_string());
         }
-        content = &content[length..];
+        // The last line can have lost its end.
+        content = content.get(length..).unwrap_or_default();
     }
     found
 }
@@ -476,6 +505,46 @@ mod tests {
             assert!(manifest.is_err() && is_empty(&home), "{index}: {manifest:?}");
             done(&home);
         }
+    }
+
+    #[test]
+    fn a_line_about_a_name_can_be_cut_off() {
+        for (content, path) in [
+            (&b"13 path=abcd\n"[..], Some("abcd")),
+            (b"13 path=abcd", Some("abcd")),
+            (b"14 path=abcd", None),
+            (b"5 abc", None),
+            (b"0 a", None),
+            (b"1 a", None),
+            (b"99999999999999999999 a", None),
+        ] {
+            assert_eq!(path_of(content).as_deref(), path, "{content:?}");
+        }
+    }
+
+    #[test]
+    fn whatever_an_extension_has_left_can_be_removed() {
+        let folder = std::env::temp_dir().join(format!("plumora-remove-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("own/closed/in")).unwrap();
+        std::fs::write(folder.join("own/closed/in/file"), "x").unwrap();
+        std::fs::write(folder.join("own/.1"), "x").unwrap();
+        std::fs::create_dir(folder.join("outside")).unwrap();
+        std::fs::write(folder.join("outside/file"), "x").unwrap();
+        std::os::unix::fs::symlink("../outside", folder.join("own/link")).unwrap();
+        // Deeper than any path can say, and than files can be open.
+        let (deep, next) = (folder.join("own/deep"), folder.join("own/next"));
+        std::fs::create_dir(&deep).unwrap();
+        for _ in 0..1500 {
+            std::fs::create_dir(&next).unwrap();
+            std::fs::rename(&deep, next.join("a folder with a name")).unwrap();
+            std::fs::rename(&next, &deep).unwrap();
+        }
+        for closed in ["own/closed/in", "own/closed", "own"] {
+            std::fs::set_permissions(folder.join(closed), PermissionsExt::from_mode(0)).unwrap();
+        }
+        clear(&folder.join("own")).unwrap();
+        assert!(!folder.join("own").exists() && folder.join("outside/file").exists());
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]
