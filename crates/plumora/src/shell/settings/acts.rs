@@ -200,6 +200,7 @@ impl Shell {
                 }
             }
             Act::Mirror => self.mirror(),
+            Act::TouchScreen | Act::PenScreen => self.choose_screen(act, index),
             Act::Key(key) => {
                 let app = index.checked_sub(1).and_then(|index| self.apps.get(index));
                 let id = app.map(|app| app.id.clone()).unwrap_or_default();
@@ -312,6 +313,10 @@ impl Shell {
             Act::KeyLight => self.set_key_light(place),
             Act::Speed => {
                 own.hands.speed = place * 2.0 - 1.0;
+                self.later(act);
+            }
+            Act::PadSpeed => {
+                own.hands.pad_speed = place * 2.0 - 1.0;
                 self.later(act);
             }
             Act::Scale => {

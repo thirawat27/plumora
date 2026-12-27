@@ -4,6 +4,7 @@
 //! screen, so this program opens the surfaces and lets Alovira paint into them.
 #![cfg(target_os = "linux")]
 
+mod agenda;
 mod apps;
 mod awake;
 mod bus;
@@ -14,7 +15,6 @@ mod door;
 mod drives;
 mod files;
 mod find;
-mod graphics;
 mod habits;
 mod keys;
 mod launchers;
@@ -142,9 +142,11 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                 | "shortcuts"
                 | "keyboard"
                 | "tray"
+                | "turning"
                 | "run"
                 | "drives"
                 | "messages"]
+            | ["fast", _]
             | ["card", _, _]
             | ["wallpaper" | "start" | "theme" | "switch", _]
             | ["settings", _]
@@ -167,8 +169,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, messages, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, drives, usual, read-again, lock-look <folder>, \
-                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, touchpad [on | off], turning, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, drives, usual, read-again, lock-look <folder>, \
+                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], fast <program>, \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, leave log-out | restart | shut-down, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \

@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::power::{Step, step_light};
-use crate::system::{self, pipes, pipes::LOUDEST};
+use crate::system::{self, Hands, Pointers, pipes, pipes::LOUDEST};
 use std::time::Instant;
 
 /// What one press of a key changes.
@@ -40,6 +40,9 @@ pub fn change(words: &[String]) -> Option<Vec<String>> {
     let percent = |text: &str, most: u32| text.parse::<u32>().ok().filter(|percent| *percent <= most);
     let most = || if Style::read().louder { LOUDEST } else { 1.0 };
     let key = words.first()?.as_str();
+    if key == "touchpad" {
+        return touchpad(&words[1..]);
+    }
     let step = match key {
         "keys-brighter" => Some(Step::More),
         "keys-darker" => Some(Step::Less),
@@ -97,17 +100,41 @@ fn change_sound(new: impl Fn(f32) -> f32) -> Option<(f32, bool)> {
     crate::apps::call(&words).then_some((new, muted))
 }
 
+/// The key beside a touchpad, which turns it off and on. Without a touchpad it does nothing.
+fn touchpad(words: &[String]) -> Option<Vec<String>> {
+    let mut hands = Hands::read();
+    hands.pad = match words {
+        [] => !hands.pad,
+        [word] if word == "on" => true,
+        [word] if word == "off" => false,
+        _ => return None,
+    };
+    if !Pointers::read().touchpad {
+        return Some(Vec::new());
+    }
+    hands.set();
+    let value = if hands.pad { "1" } else { "0" };
+    Some(["level", "touchpad", value, "false"].map(str::to_string).to_vec())
+}
+
 impl Shell {
     pub fn show_level(&mut self, kind: &str, value: &str, muted: &str) {
         let Ok(value) = value.parse::<f32>() else { return };
-        let (value, muted) = (value.clamp(0.0, if kind == "sound" { LOUDEST } else { 1.0 }), muted == "true");
+        if kind == "touchpad" {
+            return self.touchpad_is(value > 0.0);
+        }
+        let (mut value, muted) =
+            (value.clamp(0.0, if kind == "sound" { LOUDEST } else { 1.0 }), muted == "true");
         let what = match kind {
             "light" => What::Light,
             "keys" => What::Keys,
             _ => What::Sound,
         };
         match what {
-            What::Light => self.brightness = Some(value),
+            What::Light => {
+                self.see_light(Some(value));
+                value = self.brightness.unwrap_or(value);
+            }
             // UPower tells it.
             What::Keys => {}
             What::Sound => (self.volume, self.muted) = (value, muted),
@@ -141,7 +168,11 @@ impl Shell {
             let state = self.say(if *on { Word::On } else { Word::Off });
             let width = width_of(ui, state, &bold, area.width() / 3.0) + 1.0;
             let place = rect(area.min.x + 38.0, area.min.y, area.width() - 50.0 - width, area.height());
-            self.label(ui, self.turn(area, place), name, bold, color);
+            // A long name goes on in a second line.
+            let is_long = width_of(ui, name, &bold, f32::MAX) > place.width();
+            let two_lines = TextStyle::new(13.0).weight(Weight::Bold).max_lines(2);
+            let style = if is_long { two_lines } else { bold };
+            self.write(ui, self.turn(area, place), name, style, color);
             let place = rect(area.max.x - width, area.min.y, width, area.height());
             let ink = if *on { accent } else { ui.surface.secondary() };
             self.label(ui, self.turn(area, place), state, bold, ink);

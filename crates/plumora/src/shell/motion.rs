@@ -51,11 +51,18 @@ impl Shell {
         self.starting.push((app.id.clone(), Instant::now()));
     }
 
-    /// What a key of the person starts.
-    pub fn start_by_name(&mut self, id: &str) {
+    /// What a key of the person starts, also on the fast graphics card.
+    pub fn start_by_name(&mut self, id: &str, other_card: bool) {
         if let Some(app) = self.apps.iter().find(|app| app.id == id).cloned() {
-            self.begin(&app);
+            return self.begin_on(&app, other_card);
         }
+        // It can have been installed since the programs were read.
+        let id = id.to_string();
+        self.read_apps_and(move |shell| {
+            if let Some(app) = shell.apps.iter().find(|app| app.id == id).cloned() {
+                shell.begin_on(&app, other_card);
+            }
+        });
     }
 
     /// The logo as a picture of 64 or 128 points: the bird of Undora OS, or one of its feathers where Plumora

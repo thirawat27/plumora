@@ -97,8 +97,6 @@ pub(super) struct Menu {
     /// The programs that the person has taken out, and whether they are shown all the same.
     hidden: Vec<App>,
     shows_hidden: bool,
-    /// What makes a program use the second graphics card, if there is one.
-    card: Option<Vec<(String, String)>>,
     /// The place in the list that Enter opens.
     marked: usize,
     /// Whether the arrows have chosen it. While somebody types, they move in the text.
@@ -173,7 +171,7 @@ impl Shell {
             );
         }
         self.read_commands();
-        self.worker.ask("card", crate::graphics::other_card, |shell, card| shell.menu.card = card);
+        self.look_at_devices();
     }
 
     pub(super) fn read_commands(&mut self) {
@@ -199,7 +197,8 @@ impl Shell {
 
     /// What makes this program use the second graphics card, if it wants that or the person does.
     pub(super) fn card_for(&self, app: &App, is_wanted: bool) -> Vec<(String, String)> {
-        self.menu.card.clone().filter(|_| is_wanted || app.is_heavy).unwrap_or_default()
+        let card = self.fast_card().filter(|_| is_wanted || app.is_heavy);
+        card.map(|card| card.environment.clone()).unwrap_or_default()
     }
 
     /// Escape closes what is open in the menu before the menu itself. Whether there was something.

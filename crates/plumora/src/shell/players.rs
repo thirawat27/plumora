@@ -241,7 +241,8 @@ impl Shell {
         let more = lines as f32 * LINE;
         // The panel with the calendar, and this card in it.
         let usual = if self.brightness.is_some() { 670.0 } else { 626.0 };
-        let all = usual + self.height_of_watchers() + plain + more + 10.0 + 2.0 * MARGIN;
+        let all =
+            usual + self.height_of_watchers() + self.prints_height() + plain + more + 10.0 + 2.0 * MARGIN;
         let has_room = self.screen.1 as f32 - BAR_ZONE - self.board_height() >= all;
         if has_room || self.players.is_open { plain + more } else { plain }
     }

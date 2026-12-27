@@ -420,6 +420,17 @@ settings! {
             |all| if all.since_christ { "yes" } else { "no" }.to_string()
         ),
         Word::YearCount, Act::YearCount, [More(Page::Time)], Then::Calendar;
+    /// Whether the picture turns with a computer that is held in another way.
+    turns: bool = true => "turns", switch,
+        Word::TurnsItself, Act::TurnsItself, [First(Page::Display)], Then::Devices;
+    /// Whether the screen becomes darker in a dark room.
+    dims: bool = false => "light-of-room", switch,
+        Word::LightOfRoom, Act::LightOfRoom, [First(Page::Display)], Then::Devices;
+    /// Whether a message comes before an appointment, and so many minutes before it.
+    remind: bool = true => "reminders", switch,
+        Word::Reminders, Act::Reminders, [First(Page::Calendar)], Then::Nothing;
+    remind_before: u32 = 10 => "remind-before", number(0..=120, " min"),
+        Word::RemindBefore, Act::RemindBefore, [First(Page::Calendar)], Then::Nothing;
     /// A picture in the place of our wallpaper.
     picture: Option<PathBuf> = None => "picture",
         own(
@@ -1046,6 +1057,10 @@ mod tests {
             corner_delay: 200,
             gestures: reactions::read("overview,,,,desktop"),
             touch_edges: reactions::read("menu"),
+            turns: false,
+            dims: true,
+            remind: false,
+            remind_before: 45,
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -1080,10 +1095,14 @@ mod tests {
         let signs = "tray=yes\ntray-signs=\n";
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";
+        let devices = "turns=yes\nlight-of-room=no\nreminders=yes\nremind-before=10\n";
+        let file = file.replace("picture=/", &format!("{devices}picture=/"));
         let file = file.replace("buttons-left", &format!("{signs}{menu}buttons-left"));
         let last = &usual[usual.find("title-buttons=").unwrap()..];
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")) + last);
-        assert!(usual.contains(later) && usual.contains(signs) && usual.contains(menu));
+        assert!(
+            usual.contains(later) && usual.contains(signs) && usual.contains(menu) && usual.contains(devices)
+        );
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
 

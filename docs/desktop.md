@@ -60,11 +60,17 @@ it in a terminal. A folder, a file or an address opens. No shell reads the line,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
 the computer, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
 five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
+While something prints, the panel also lists the jobs with what the printer needs, and a button that cancels each of them.
 
 **Messages** of programs come in a corner, with their pictures, all their buttons and a line for an answer. They stay
 while the pointer is on them, and never take the keyboard by themselves. Super+N goes to them, and without one to the
 list in the panel: there they stand together for each program until you remove them or log out, but never on the disk.
 The number on the icon of a program says how many are new; programs can also show there how far something is.
+
+**Appointments** are the points below the days of the calendar. A click on a day lists them and adds your own. They come from
+files that end in `.ics` in `~/.local/share/calendars`, and from addresses that you add under "Appointments" in the settings.
+Only addresses with HTTPS are read, once an hour, but not while saving energy or on a metered network. A message reminds
+you some minutes before, and of what takes a whole day in the morning.
 
 **Networks** open with a click on the network in the panel, and stand on the page Connections of the settings too. Choose
 one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
@@ -187,6 +193,8 @@ All of this is under "Accessibility" in the settings, off at first, and works in
   messages and make it ring. Off at first, because it waits for connections from your network. Using the phone as a mouse
   is not expected to work here.
 - **Printers and scanners** in the same network are found by themselves.
+- **Two graphics cards:** right-click a program on the bar to start it with the fast one, or use `plumora fast <program>`.
+- A page for a touchpad, a pen or Thunderbolt, and everything else about a device, is only there where the device is.
 
 ## Memory, processor and battery
 
@@ -222,12 +230,15 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
-| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
+| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
 | Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
-| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
+| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
+| Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
+| Pen | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | Every key of the desktop, with a search: press another one, add a second one, take one away, or set them back. Your own open a program, run a command or show a page. A key that is taken says by what, and can be taken over |
 | Connections | Network, Bluetooth, printers |
+| Thunderbolt | The devices, and which of them may come in once or always |
 | Phones and devices | Connect my devices |
 | Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do, and the time to think before the session ends |
 | Apps | The programs for the web, mail, files, the terminal and sums. "Files open with" has those for texts, documents, pictures, music, films and code |
@@ -235,11 +246,12 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
+| Appointments | Reminders, calendars from the web, the folder with calendars |
 | Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
-| About | The version, the hardware, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
+| About | The version, the hardware, which graphics card draws the desktop, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
 
 `plumora theme <archive>` adds icons, pointers or looks for programs from a tar or zip file, for you alone, in
 `~/.local/share`. `plumora look save <file>` keeps the look with its pictures in one file, and `plumora look take <file>`
@@ -296,6 +308,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+Plus, Super+Minus | Magnifier |
 | Super+F1 to F6 | The programs that you chose under "Shortcuts" |
 | Keys for sound and brightness | Change them, and show how far |
+| Keys for the touchpad and for turning the screen | Turn them off and on, and show which |
 | Keys for music | Pause and go on, the next one, the one before |
 
 "Shortcuts" in the settings changes them. What you choose there is kept in `~/.config/plumora/shortcuts`, and the desktop

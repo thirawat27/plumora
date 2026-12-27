@@ -56,6 +56,8 @@ impl Shell {
                     (shell.settings.languages, shell.settings.listed) = (languages, None);
                 }
             }),
+            Page::Calendar => self.read_calendars(),
+            Page::Thunderbolt => self.look_at_thunder(),
             Page::Connections => self.begin_networks(),
             Page::Bar | Page::Care | Page::Desk => {}
             Page::Notifications => {
@@ -69,7 +71,8 @@ impl Shell {
                 own.contrast = self.contrast;
                 return asked(self, page, text_size, |shell, size| shell.settings.text_size = size);
             }
-            Page::Display => {
+            Page::Display | Page::Pen => {
+                own.hands = Hands::read();
                 let ask = || (system::screens(), is_running("wl-mirror"));
                 return asked(self, page, ask, |shell, (screens, mirrors)| {
                     let own = &mut shell.settings;
@@ -89,7 +92,7 @@ impl Shell {
                 own.hands = Hands::read();
                 self.find_themes(&[Kind::Pointers]);
             }
-            Page::Keyboard | Page::Keys => own.hands = Hands::read(),
+            Page::Touchpad | Page::Keyboard | Page::Keys => own.hands = Hands::read(),
             Page::Phones => {
                 let there = Path::new("/usr/bin/kdeconnectd").exists();
                 let ask = move || there.then(|| is_running("kdeconnectd"));
@@ -141,6 +144,8 @@ impl Shell {
                 own.copied = false;
             }
             Page::About => {
+                self.look_at_cards();
+                let own = &mut self.settings;
                 let host = std::fs::read_to_string("/proc/sys/kernel/hostname").unwrap_or_default();
                 own.host = host.trim().to_string();
                 own.reported = false;

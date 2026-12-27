@@ -94,8 +94,10 @@ impl Shell {
         let trusting = ai::width(task.as_ref(), area.width());
         // Whoever has a touchscreen may have no other keyboard.
         let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
+        let printing = if self.prints_something() { BUTTON + 4.0 } else { 0.0 };
         let watched = self.width_of_watchers();
-        let free = area.width() - 114.0 - status - watched - keys - counting - staging - cup - trusting;
+        let free =
+            area.width() - 114.0 - status - watched - keys - counting - staging - cup - trusting - printing;
         let signs = self.divide_tray(ui, area.width(), free);
         let free = free - signs.width;
         shown.truncate((free / 48.0).max(1.0) as usize);
@@ -147,6 +149,10 @@ impl Shell {
         if trusting > 0.0 {
             let place = rect(timer.min.x - staging - cup - trusting, area.min.y, trusting - 4.0, BUTTON);
             self.show_ai(ui, self.turn(area, place), task.as_ref());
+        }
+        if printing > 0.0 {
+            let left = timer.min.x - staging - cup - trusting - printing;
+            self.show_print_sign(ui, self.turn(area, rect(left, area.min.y, BUTTON, BUTTON)));
         }
         if keys > 0.0 {
             let place = self.turn(area, rect(timer.max.x + 4.0, area.min.y, BUTTON, BUTTON));

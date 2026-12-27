@@ -43,6 +43,7 @@ impl Desktop {
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
             ["tray"] => self.shell.toggle_tray(),
+            ["turning"] => self.shell.toggle_turning(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
             ["read-again"] => self.shell.read_again(),
@@ -67,7 +68,7 @@ impl Desktop {
                     crate::apps::start(&command);
                 }
             }
-            ["start", id] => self.shell.start_by_name(id),
+            ["start", id] => self.shell.start_by_name(id, false),
             ["arrange", way] => self.shell.arrange(way),
             ["dark", on] => self.shell.set_dark(on == "on"),
             ["timer", seconds] => match seconds.parse() {
@@ -87,6 +88,7 @@ impl Desktop {
                     });
                 }
             }
+            ["fast", program] => self.shell.start_by_name(program, true),
             ["windows", place] => return self.tell_windows(place),
             ["workspace", number] => {
                 let first = self.shell.spaces.first().map_or(0, |space| space.screen);

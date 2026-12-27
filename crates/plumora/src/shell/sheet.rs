@@ -106,6 +106,9 @@ static MORE: [(Word, &[Shortcut]); 4] = [
             on(Word::DarkerScreen, &["XF86MonBrightnessDown"]),
             on(Word::KeyLight, &["XF86KbdBrightnessUp", "XF86KbdBrightnessDown"]),
             on(Word::KeyLight, &["XF86KbdLightOnOff"]),
+            on(Word::Touchpad, &["XF86TouchpadToggle"]),
+            on(Word::Touchpad, &["XF86TouchpadOn", "XF86TouchpadOff"]),
+            on(Word::TurnsItself, &["XF86RotationLockToggle"]),
         ],
     ),
 ];
@@ -140,7 +143,10 @@ pub(super) fn entries() -> &'static [Entry] {
             let is_one = deeds.windows(2).all(|two| two[0] == two[1]);
             for (deed, key) in deeds.into_iter().zip(shortcut.keys) {
                 let sign = match cap(key.rsplit('-').next().unwrap_or(key)) {
-                    Cap::Key(sign) if !is_one => Some(sign.trim_start_matches("Keys ").to_string()),
+                    Cap::Key(sign) if !is_one => {
+                        let short = ["Keys ", "Touchpad "].iter().find_map(|start| sign.strip_prefix(start));
+                        Some(short.unwrap_or(&sign).to_string())
+                    }
                     _ => None,
                 };
                 let entry = Entry { deed, group, word: shortcut.word, sign };

@@ -424,6 +424,7 @@ impl Shell {
             Then::Icons => self.tell_old_icons(),
             Then::Letters => letters::tell(&self.style),
             Then::Themes => self.tell_themes(),
+            Then::Devices => self.follow_senses(),
             _ => {}
         }
     }

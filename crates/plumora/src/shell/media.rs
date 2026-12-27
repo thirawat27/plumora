@@ -169,9 +169,13 @@ impl Media {
 }
 
 impl Shell {
+    pub(super) fn has_card(&self) -> bool {
+        self.media.player.is_some()
+    }
+
     /// How much higher the panel is for the card.
     pub(super) fn media_height(&self) -> f32 {
-        if self.media.player.is_some() { self.height_of_card(CARD) + SPACE } else { 0.0 }
+        if self.has_card() { self.height_of_card(CARD) + SPACE } else { 0.0 }
     }
 
     /// Asks who plays, when the panel opens and as long as it is open.

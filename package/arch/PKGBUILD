@@ -13,11 +13,11 @@ depends=(cliphist dbus dconf fontconfig foot fuzzel gawk glib2 glibc gzip grim g
     pipewire-pulse polkit procps-ng slurp swayidle systemd thunar tzdata util-linux vulkan-icd-loader vulkan-swrast wayland
     wireplumber wl-clipboard wlopm wlr-randr wtype xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-user-dirs
     xdg-utils xfconf xkeyboard-config xorg-xwayland zenity)
-optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of the screen'
-    'bubblewrap: a closed room for programs' 'bzip2: themes packed with it' 'celluloid: videos' 'dnsmasq: a hotspot'
+optdepends=('7zip: archives' 'atril: documents' 'bolt: Thunderbolt' 'brightnessctl: brightness of the screen'
+    'bubblewrap: a closed room for programs' 'bzip2: themes packed with it' 'celluloid: videos' 'curl: calendars from the web' 'dnsmasq: a hotspot'
     'firefox: the web' 'galculator: calculator'
     'gammastep: night light' 'gvfs: network folders and the bin' 'gvfs-gphoto2: cameras'
-    'gvfs-mtp: phones and players' 'mousepad: texts' 'networkmanager: networks'
+    'gvfs-mtp: phones and players' 'iio-sensor-proxy: a screen that turns' 'mousepad: texts' 'networkmanager: networks'
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
     'noto-fonts-emoji: emoji' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
     'qrencode: send to a phone' 'ristretto: pictures' 'swappy: draw on a screenshot'

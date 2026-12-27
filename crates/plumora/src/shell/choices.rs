@@ -31,6 +31,7 @@ pub(super) type Line = (Icon, Word, Choice);
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Choice {
     Open,
+    OtherCard,
     Pin,
     Unpin,
     Close,
@@ -91,6 +92,7 @@ impl Shell {
         };
         let all = [
             (known, (icons::WINDOW_PLUS, Word::NewWindow, Choice::Open)),
+            (known && self.fast_card().is_some(), (icons::PROCESSOR, Word::OtherCard, Choice::OtherCard)),
             (known, pin),
             (!windows.is_empty(), (icons::CLOSE, Word::Close, Choice::Close)),
         ];
@@ -200,6 +202,7 @@ impl Shell {
         match self.choices.take() {
             Some(Choices::App { app, windows, .. }) => match choice {
                 Choice::Open => self.begin(&app),
+                Choice::OtherCard => self.begin_on(&app, true),
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },

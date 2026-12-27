@@ -31,6 +31,7 @@ mod compare;
 mod computer;
 mod deeds;
 mod desk;
+mod devices;
 mod drives;
 mod emoji;
 mod energy;
@@ -50,6 +51,7 @@ mod page;
 mod paper;
 mod parts;
 mod peek;
+mod plans;
 mod players;
 mod popups;
 mod privacy;
@@ -224,6 +226,8 @@ pub struct Shell {
     pins: Vec<String>,
     choices: Option<choices::Choices>,
     pub desk: desk::Desk,
+    pub devices: devices::Devices,
+    plans: plans::Plans,
     /// Whether the compositor gives pictures of the windows, and those that there are.
     pub has_pictures: bool,
     pub pictures: HashMap<u32, Picture>,
@@ -441,6 +445,7 @@ impl Shell {
                 372.0,
                 if self.brightness.is_some() { 670.0 } else { 626.0 }
                     + self.media_height()
+                    + self.prints_height()
                     + self.height_of_watchers(),
             ),
             View::Card => (420.0, 520.0),
@@ -609,17 +614,25 @@ impl Shell {
             self.energy.is_open = false;
             self.networks.is_open = false;
             self.drives.is_shown = false;
+            self.leave_day();
+            self.read_agenda();
+            self.look_at_prints();
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();
         } else if self.open == Some(View::Settings) {
             self.listen();
+            self.look_at_devices();
             self.read_settings();
         }
     }
 
     /// Some need a picture that has to be drawn first, which takes a moment.
     fn read_apps(&mut self) {
+        self.read_apps_and(|_| {});
+    }
+
+    fn read_apps_and(&mut self, then: impl FnOnce(&mut Self) + Send + 'static) {
         let language = self.language.clone();
         self.worker.ask(
             "apps",
@@ -629,6 +642,7 @@ impl Shell {
                 shell.meet_apps(hidden);
                 // An icon can have come with them.
                 shell.strangers.borrow_mut().clear();
+                then(shell);
             },
         );
     }

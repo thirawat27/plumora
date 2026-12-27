@@ -17,7 +17,18 @@ use std::time::{Duration, Instant};
 use undora_shared::events;
 
 /// How our own tools call themselves. People know all of them as one.
-const OURS: [&str; 8] = ["battery", "network", "timer", "picture", "undora", "Undora OS", "Plumora", "AI"];
+const OURS: [&str; 10] = [
+    "battery",
+    "calendar",
+    "network",
+    "thunderbolt",
+    "timer",
+    "picture",
+    "undora",
+    "Undora OS",
+    "Plumora",
+    "AI",
+];
 
 /// So many senders are known without looking again.
 const MOST_KNOWN: usize = 64;

@@ -102,6 +102,11 @@ impl Shell {
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Device(device) => self.show_battery_of(ui, place, &device),
+            Row::PenTest => self.pen_test(ui, place),
+            Row::Thunder(index) => self.show_thunder(ui, place, index),
+            Row::WebCalendar(index) => self.show_web_calendar(ui, place, index),
+            Row::NewCalendar => self.add_calendar(ui, place),
+            Row::CalendarFolder => self.show_calendar_folder(ui, place),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
             Row::Sign(index, name, wanted) => {
                 let sign = self.sign_of(place).shrink(3.0);
@@ -442,6 +447,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::PenTest => gear::TEST,
         Row::Sound(part) => part.height(),
         Row::TitleBar => frames::TITLE_ROW,
         _ => shortcuts::height(row).unwrap_or(ROW),

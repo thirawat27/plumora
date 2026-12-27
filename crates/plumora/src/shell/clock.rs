@@ -58,12 +58,12 @@ impl Shell {
 }
 
 pub struct Now {
-    pub(super) year: i64,
-    pub(super) month: u32,
-    pub(super) day: u32,
-    pub(super) weekday: usize,
-    pub(super) minutes: u32,
-    pub(super) second: u32,
+    pub year: i64,
+    pub month: u32,
+    pub day: u32,
+    pub weekday: usize,
+    pub minutes: u32,
+    pub second: u32,
 }
 
 impl Now {
@@ -84,7 +84,7 @@ impl Now {
     }
 
     /// From seconds since 1970 in local time.
-    pub(super) fn at(seconds: i64) -> Self {
+    pub fn at(seconds: i64) -> Self {
         let (days, rest) = (seconds.div_euclid(86_400), seconds.rem_euclid(86_400) as u32);
         // Days since 0000-03-01, in years that end with the leap day.
         let shifted = days + 719_468;
@@ -183,8 +183,7 @@ pub(super) fn offset() -> i64 {
     {
         return *offset;
     }
-    // This name of a zone is a path of its own.
-    let offset = crate::system::offset_of("/etc/localtime").unwrap_or(0);
+    let offset = crate::system::zone::Zone::here().offset(seconds as i64);
     *known = Some((asked, offset));
     offset
 }

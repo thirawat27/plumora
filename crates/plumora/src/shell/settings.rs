@@ -4,6 +4,7 @@
 mod acts;
 mod facts;
 mod frames;
+mod gear;
 mod gestures;
 mod index;
 mod lists;
@@ -69,9 +70,12 @@ pub enum Page {
     Display,
     Sound,
     Mouse,
+    Touchpad,
+    Pen,
     Keyboard,
     Keys,
     Connections,
+    Thunderbolt,
     Phones,
     Power,
     Apps,
@@ -80,6 +84,7 @@ pub enum Page {
     Storage,
     Resources,
     Time,
+    Calendar,
     Account,
     Privacy,
     Ai,
@@ -334,6 +339,34 @@ pub enum Act {
     /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
     Sender,
     SenderPart(usize),
+    Pad,
+    PadAlone,
+    PadSpeed,
+    PadFaster,
+    PadNatural,
+    PadWheel,
+    PadScroll,
+    PadClick,
+    TapDrag,
+    DragLock,
+    DragFrom,
+    HeldScroll,
+    TouchScreen,
+    PenScreen,
+    PenLeft,
+    PenTip,
+    PenFirst,
+    PenSecond,
+    PenAsMouse,
+    PenSpeed,
+    PenFromLeft,
+    PenFromTop,
+    PenWidth,
+    PenHeight,
+    TurnsItself,
+    LightOfRoom,
+    Reminders,
+    RemindBefore,
 }
 
 enum Row {
@@ -373,6 +406,15 @@ enum Row {
     Level(Word, f32, String),
     /// The battery of a mouse or a headset.
     Device(crate::power::Device),
+    /// A place for a pen.
+    PenTest,
+    /// A Thunderbolt device, by its place in the list.
+    Thunder(usize),
+    /// A calendar from the net, and a field for the next one.
+    WebCalendar(usize),
+    NewCalendar,
+    /// The way to the folder with calendars.
+    CalendarFolder,
     /// A question that waits for an answer.
     Keep(u64),
     /// Where the sign of a program stands: its place among them, its name, and what is chosen.
@@ -447,6 +489,11 @@ pub(super) struct Settings {
     before: Option<(Vec<Screen>, Instant)>,
     mirrors: bool,
     pub(super) hands: Hands,
+    /// The address of a calendar that somebody types, and whether the last one was none.
+    address: String,
+    has_failed: bool,
+    /// What somebody has drawn to try a pen.
+    strokes: Vec<Vec<Vec2>>,
     idle: [system::Idle; 2],
     /// Whether the page shows those for the battery.
     idle_battery: bool,
@@ -677,6 +724,8 @@ impl Shell {
         self.settle(true);
         self.undo_screens();
         self.settings.scale = None;
+        self.settings.strokes.clear();
+        self.settings.address.clear();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
         self.settings.paper_of.clear();
@@ -747,6 +796,9 @@ impl Shell {
         self.tell_themes();
         letters::tell(&self.style);
         self.style.tell_windows(self.dark);
+        if (before.turns, before.dims) != (self.style.turns, self.style.dims) {
+            self.follow_senses();
+        }
         // A list that is open marks what is chosen now.
         self.settings.listed = None;
     }

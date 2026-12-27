@@ -2,9 +2,10 @@
 //! over GIO. A thread of its own waits for them. It tells the shell what is there; the shell says what to do.
 
 use crate::apps;
+use crate::bus::Notice;
 use crate::lock;
 use crate::shell::{keep, kept, run};
-use crate::system::{ask, programs};
+use crate::system::{ask, asking, programs};
 use crate::worker::Teller;
 use rustix::net::netlink::{self, SocketAddrNetlink};
 use rustix::net::{AddressFamily, RecvFlags, SocketFlags, SocketType, bind, recv, socket_with};
@@ -199,12 +200,10 @@ pub enum Event {
     Mounted,
     /// These cameras and players are there now, and whether they were before us.
     Cables(Vec<Device>, bool),
-    /// Somebody has clicked in the message with this number.
-    Clicked(u32, String),
+    /// Somebody has clicked in the message about this device.
+    Clicked(String, String),
     /// An order has ended.
     Done(Box<Device>, bool, Result<(), Trouble>),
-    /// The question about a device has this number.
-    Said(u32, String),
 }
 
 // ---- What there is
@@ -488,28 +487,16 @@ struct Service {
     disks: Option<Connection>,
     /// Whether their service has answered the last time.
     has_disks: bool,
-    session: Option<Connection>,
     /// Those of the disks, and those of the cables.
     known: [Vec<Device>; 2],
     /// Those with which something is done now.
     busy: HashSet<String>,
-    /// The numbers of the messages that wait for an answer, with their devices.
-    said: HashMap<u32, String>,
 }
 
 impl Service {
     fn new(teller: Teller, events: Sender<Event>) -> Self {
         let known = [Vec::new(), Vec::new()];
-        Self {
-            teller,
-            events,
-            disks: None,
-            has_disks: false,
-            session: None,
-            known,
-            busy: HashSet::new(),
-            said: HashMap::new(),
-        }
+        Self { teller, events, disks: None, has_disks: false, known, busy: HashSet::new() }
     }
 
     fn run(mut self, events: &Receiver<Event>) {
@@ -577,9 +564,7 @@ impl Service {
             Event::Cables(now, first) => self.compare(1, now, first),
             Event::Order(Order::Say(say)) => self.say(*say),
             Event::Order(order) => self.obey(order),
-            Event::Said(number, device) => _ = self.said.insert(number, device),
-            Event::Clicked(number, key) => {
-                let Some(device) = self.said.remove(&number) else { return };
+            Event::Clicked(device, key) => {
                 let button = Button::ALL.iter().find(|(_, name)| *name == key).map(|(button, _)| *button);
                 if let Some(button) = button {
                     self.teller.tell(move |shell| shell.answer_about_drive(&device, button));
@@ -622,16 +607,11 @@ impl Service {
         self.tell(new, is_same);
     }
 
-    /// Closes the messages about these.
-    fn take_back(&mut self, devices: &[Device]) {
-        let is_about = |id: &String| devices.iter().any(|device| device.id == *id);
-        for (number, _) in self.said.extract_if(|_, id| is_about(id)) {
-            let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
-            if let Some(bus) = &self.session
-                && let Ok(messages) = Proxy::new(bus, place[0], place[1], place[0])
-            {
-                _ = messages.call_noreply("CloseNotification", &(number,));
-            }
+    /// Closes the messages about these, without waiting for whoever shows them.
+    fn take_back(&self, devices: &[Device]) {
+        let gone: Vec<String> = devices.iter().map(|device| device.id.clone()).collect();
+        if !gone.is_empty() {
+            std::thread::spawn(move || gone.iter().for_each(|id| asking::take_back(id)));
         }
     }
 
@@ -678,66 +658,31 @@ impl Service {
         });
     }
 
-    fn say(&mut self, say: Say) {
-        if self.session.is_none() {
-            self.session = Connection::session().inspect_err(|error| eprintln!("drives: {error}")).ok();
-            if let Some(bus) = &self.session
-                && let Err(error) = follow_answers(bus, &self.events)
-            {
-                eprintln!("drives: {error}");
-            }
-        }
-        let Some(bus) = self.session.clone() else { return };
+    fn say(&self, say: Say) {
         let events = self.events.clone();
-        // Whoever shows it may not answer.
-        std::thread::spawn(move || match show(&bus, &say) {
-            Ok(number) if !say.buttons.is_empty() => _ = events.send(Event::Said(number, say.device)),
-            Ok(_) => {}
-            Err(error) => eprintln!("drives: {error}"),
+        std::thread::spawn(move || {
+            let key = |button: Button| {
+                Button::ALL.iter().find(|(known, _)| *known == button).map_or("", |(_, key)| *key)
+            };
+            let actions = say.buttons.iter().map(|(button, name)| (key(*button), name.as_str())).collect();
+            let notice = Notice {
+                program: "Plumora",
+                icon: &format!("/usr/share/plumora/icons/{}.svg", say.picture),
+                title: &say.title,
+                text: &say.text,
+                actions,
+                urgency: if say.is_bad { 2 } else { 1 },
+                category: "device",
+                // One that is bad stays long enough to be read, and not for ever.
+                seconds: if say.is_bad { 20 } else { 0 },
+                is_silent: say.is_silent,
+                ..Default::default()
+            };
+            if let Some(key) = asking::ask(&say.device, &notice) {
+                _ = events.send(Event::Clicked(say.device, key));
+            }
         });
     }
-}
-
-fn follow_answers(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> {
-    let rule = MatchRule::builder()
-        .msg_type(Type::Signal)
-        .interface("org.freedesktop.Notifications")?
-        .member("ActionInvoked")?
-        .build();
-    let signals = MessageIterator::for_match_rule(rule, bus, Some(16))?;
-    let events = events.clone();
-    std::thread::spawn(move || {
-        for signal in signals.flatten() {
-            if let Ok((number, key)) = signal.body().deserialize::<(u32, String)>()
-                && events.send(Event::Clicked(number, key)).is_err()
-            {
-                return;
-            }
-        }
-    });
-    Ok(())
-}
-
-fn show(bus: &Connection, say: &Say) -> zbus::Result<u32> {
-    let key =
-        |button: Button| Button::ALL.iter().find(|(known, _)| *known == button).map_or("", |(_, key)| key);
-    let buttons: Vec<&str> =
-        say.buttons.iter().flat_map(|(button, name)| [key(*button), name.as_str()]).collect();
-    let picture = format!("/usr/share/plumora/icons/{}.svg", say.picture);
-    let urgency = if say.is_bad { 2_u8 } else { 1 };
-    let hints: HashMap<&str, Value> = [
-        ("urgency", Value::from(urgency)),
-        ("category", Value::from("device")),
-        ("suppress-sound", say.is_silent.into()),
-    ]
-    .into();
-    // The text can have signs that make it bold; what stands on a stick has none.
-    let text = say.text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
-    let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
-    // One that is bad stays long enough to be read, and not for ever.
-    let time = if say.is_bad { 20_000 } else { -1 };
-    let body = ("Plumora", 0_u32, picture, &say.title, text, buttons, hints, time);
-    bus.call_method(Some(place[0]), place[1], Some(place[0]), "Notify", &body)?.body().deserialize()
 }
 
 // ---- What is done

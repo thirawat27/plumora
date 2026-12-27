@@ -82,7 +82,7 @@ impl Shell {
         first.extend(
             facts.actions.into_iter().map(|(_, name, command)| (icons::PLAY, name, Choice::Action(command))),
         );
-        if self.menu.card.is_some() {
+        if self.fast_card().is_some() {
             first.push(line(icons::PROCESSOR, Word::OtherCard, Choice::OtherCard));
         }
         if self.menu.hidden.iter().any(|hidden| hidden.id == app.id) {
@@ -349,7 +349,7 @@ mod tests {
         assert!(has(shell.lines_of_app(&app, facts(true, false)), Choice::AtLogin(false)));
         assert!(!has(shell.lines_of_app(&app, facts(true, false)), Choice::Remove));
         assert!(!has(shell.lines_of_app(&app, facts(true, true)), Choice::OtherCard));
-        shell.menu.card = Some(Vec::new());
+        shell.devices.cards = Some(crate::system::cards::two());
         shell.menu.favorites = vec!["a".to_string()];
         shell.pins = vec!["a".to_string()];
         let all = choices(shell.lines_of_app(&app, facts(false, true)));

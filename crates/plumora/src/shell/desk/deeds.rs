@@ -453,15 +453,11 @@ impl Helper {
         let text = format!("{name}\n{why}");
         let notice = bus::Notice {
             program: "Plumora",
-            replaces: 0,
             icon: "/usr/share/plumora/notices/warning.svg",
             title: self.say(Word::NotDone),
             text: &text,
-            actions: Vec::new(),
             urgency: 1,
-            category: "",
-            entry: "",
-            stays: false,
+            ..Default::default()
         };
         if let Err(error) = bus::show(&notice) {
             eprintln!("{text}: {error}");
