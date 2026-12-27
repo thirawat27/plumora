@@ -28,6 +28,10 @@ const MOST_LETTERS: usize = 10_000;
 const PATIENCE: Duration = Duration::from_secs(5);
 const MOST: usize = 16 << 20;
 
+/// So many kinds of an offer are looked at, and none with a longer name.
+const MOST_KINDS: usize = 200;
+const LONGEST_KIND: usize = 200;
+
 /// What an offer of a program can be read as.
 #[derive(Default)]
 pub(super) struct Kinds(Mutex<Vec<String>>);
@@ -36,6 +40,13 @@ impl Kinds {
     /// The best way in which it gives files.
     fn of_files(&self) -> Option<&'static str> {
         self.first_of(&[COPIED, LIST])
+    }
+
+    fn add(&self, kind: String) {
+        let mut known = self.0.lock().unwrap_or_else(|error| error.into_inner());
+        if known.len() < MOST_KINDS && kind.len() <= LONGEST_KIND {
+            known.push(kind);
+        }
     }
 
     fn first_of(&self, kinds: &[&'static str]) -> Option<&'static str> {
@@ -520,9 +531,7 @@ impl Dispatch<WlDataOffer, Kinds> for Desktop {
         _: &QueueHandle<Self>,
     ) {
         match event {
-            wl_data_offer::Event::Offer { mime_type } => {
-                kinds.0.lock().unwrap_or_else(|error| error.into_inner()).push(mime_type);
-            }
+            wl_data_offer::Event::Offer { mime_type } => kinds.add(mime_type),
             wl_data_offer::Event::Action { dnd_action: WEnum::Value(action) } => {
                 let guest = desktop.transfer.guest.as_mut().filter(|guest| guest.offer == *offer);
                 if let Some(guest) = guest {
