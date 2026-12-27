@@ -136,12 +136,12 @@ impl Desktop {
                 match view {
                     View::Peek | View::Tip => self.stand(&layer, view, screen),
                     View::Level => layer.set_margin(12, 12, 40, 12),
-                    _ => layer.set_margin(12, 12, 12, 12),
+                    _ => self.stand_on_desk(&layer, spot),
                 }
             }
             View::Bar => zoom = self.begin_bar(spot, &layer),
             // The icons take the keyboard only when they are clicked, see `follow_icons`.
-            View::Icons => {}
+            View::Icons => self.stand_on_desk(&layer, spot),
             View::Clicks => self.stand(&layer, view, screen),
             // Its cards take the pointer, see `follow_popups`, and never the keyboard by themselves.
             View::Popups => {

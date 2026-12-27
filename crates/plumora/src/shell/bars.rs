@@ -1,7 +1,7 @@
 //! Where the bars are, and where stands what opens beside them. Everything here is in the points of the screen.
 
 use super::*;
-use crate::bars::{Bar, Edge, NEVER, Part};
+use crate::bars::{Bar, COVERED, Edge, NEVER, Part};
 
 /// So much of a bar that has gone away stays at the edge, where the pointer finds it.
 const LEFT: f32 = 4.0;
@@ -152,6 +152,16 @@ impl Shell {
             *taken.at(bar.edge) = bar.zone();
         }
         taken
+    }
+
+    /// What the icons and the large clock leave free beside that: the place of the bars that only go away while
+    /// a window covers them.
+    pub fn away_on_desk(&self, screen: u32) -> Sides {
+        let mut away = Sides::default();
+        for bar in self.bars_on(screen).iter().filter(|bar| bar.hides == COVERED) {
+            *away.at(bar.edge) = bar.zone();
+        }
+        away
     }
 
     /// The bar beside which something has opened, on this screen.
@@ -362,6 +372,11 @@ impl Shell {
             along((Edge::Left, Edge::Right), (taken.left, taken.right), (all.x, size.x)),
             along((Edge::Top, Edge::Bottom), (taken.top, taken.bottom), (all.y, size.y)),
         )
+    }
+
+    /// Whether that is open and belongs to the bar that is drawn now, whose button is lit then.
+    pub fn is_open_here(&self, view: View) -> bool {
+        self.open == Some(view) && self.is_bar_from(self.bars.used, self.bars.now)
     }
 
     /// Whether something has opened beside this bar, or would.

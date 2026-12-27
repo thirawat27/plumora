@@ -98,8 +98,15 @@ impl Shell {
 
     /// The programs that have room, with their names if all of these have it too. At least one is always there.
     pub(super) fn programs_for(&self, ui: &mut Ui, free: f32, upright: bool) -> Row {
+        let is_used =
+            |(_, window): &(App, Option<Window>)| window.as_ref().is_some_and(|window| window.active);
         let mut shown = self.shown();
-        shown.truncate((free / 48.0).max(1.0) as usize);
+        let most = (free / 48.0).max(1.0) as usize;
+        // A bar at the side holds few: the window that is used stays among them.
+        if upright && let Some(used) = shown.iter().skip(most).position(is_used) {
+            shown.swap(most - 1, most + used);
+        }
+        shown.truncate(most);
         let style = bar_text();
         let mut names: Vec<f32> = shown
             .iter()
@@ -133,7 +140,7 @@ impl Shell {
     }
 
     pub(super) fn show_start_button(&mut self, ui: &mut Ui, start: Rect) {
-        let r = spot(ui, "start", start, self.open == Some(View::Start));
+        let r = spot(ui, "start", start, self.is_open_here(View::Start));
         if let Some(logo) = picture(ui, &self.logo_file(64)) {
             self.phoenix(ui, &r, start.center(), logo);
         }
@@ -143,7 +150,7 @@ impl Shell {
     }
 
     pub(super) fn show_overview_button(&mut self, ui: &mut Ui, all: Rect) {
-        let r = spot(ui, "overview", all, self.open == Some(View::Overview));
+        let r = spot(ui, "overview", all, self.is_open_here(View::Overview));
         let place = lively(ui, &r, Rect::from_center_size(all.center(), Vec2::splat(30.0)));
         show_drawing(ui, place, "overview");
         // Which workspace this screen shows, where that can differ from the others.

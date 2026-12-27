@@ -26,6 +26,12 @@ The programs that belong to the system, such as backups and trying a program out
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
   are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
   Old programs for X11 that only know the way before this one have no sign.
+- Right-click a free place of the bar and choose "Arrange the bar" to put it at another edge, also at the left or the
+  right, to make it smaller or larger, and to move, add or remove its parts. "As on the first day" brings the usual one
+  back, and so does `plumora usual`, together with the rest of the look.
+- It can hide while it is not used, or only below a window. It comes back when the pointer touches its edge, and with the
+  Super key.
+- Every edge can have a bar of its own. In a script: `plumora setting more-bars "top size=44 parts=start//clock; left"`.
 
 **The start menu** opens with the Super key. It has your favorites, all programs, the categories, your folders with the
 bookmarks of the file manager, and the files that you used last. Drag a favorite to another place, or move it with
@@ -142,6 +148,8 @@ all of them: what you press acts on the screen with the pointer, and the others 
   messages and menus open on your own screen. While its picture is held, you can prepare the next window without anyone
   seeing it. A sign on your own bar shows both, and a click on it ends them.
 - **Unplug a screen** and its windows go to another one. Plug it in again and they return to their workspace.
+- **The bars** are the same on every screen, only on the main one, or different on each: choose that under "Arrange the
+  bar". A screen that comes back has its bars again, and one bar always stays.
 - "Display" in the settings changes the resolution, the scale, the rotation and the order of the screens, turns one off,
   or shows the same on both. A new resolution goes back by itself after 15 seconds unless you keep it.
 - **A screen with fine dots**, such as one with 4K on a laptop, gets larger texts by itself, from its size and its
@@ -207,7 +215,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 |---|---|
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons, their size, their order, their screen and which places they show, or those of Xfce instead; the clock and its outline |
-| Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, the battery in percent, and only the windows of this workspace. The signs of programs in the background, and which of them stand on the bar or behind the arrow. The size of the start menu, its icons and its parts |
+| Bar | Its edge, its size and its parts, bars at other edges and on other screens, the apps at the start or in the middle, hidden while it is not used or below a window, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, the battery in percent, and only the windows of this workspace. The signs of programs in the background, and which of them stand on the bar or behind the arrow. The size of the start menu, its icons and its parts |
 | Multitasking | How windows arrange themselves, faster pictures in games, the gap, where a new window opens, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, whether a program can come to the front by itself, and what Alt+Tab shows: pictures, icons or a list, of which workspaces and screens, and after what time |
 | Title bars | The buttons, their order and side, what the clicks and the wheel do, the key for moving a window that is taken anywhere, and how wide the edge for changing its size is |
 | Workspaces | How many and their names, whether the first one comes after the last, windows of this workspace only on the bar, dragging a window to the next one, and whether each screen has its own |

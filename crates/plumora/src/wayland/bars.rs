@@ -68,6 +68,15 @@ impl Desktop {
         set_away(layer, stand.away);
     }
 
+    /// The large clock and the icons make room for bars that go away only below windows.
+    pub(super) fn stand_on_desk(&self, layer: &layer_surface::ZwlrLayerSurfaceV1, spot: Spot) {
+        let mut away = self.shell.away_on_desk(spot.screen);
+        if spot.view == View::Clock {
+            Edge::ALL.into_iter().for_each(|edge| *away.at(edge) += 12.0);
+        }
+        set_away(layer, away);
+    }
+
     /// Opens the bars that the person wants, and closes the others.
     pub(super) fn open_bars(&mut self, handle: &QueueHandle<Self>) {
         if self.shell.login.is_some() {
@@ -91,6 +100,13 @@ impl Desktop {
             if there.as_ref() == Some(&wanted) {
                 continue;
             }
+            let is_on_desk = |pane: &&Pane| {
+                pane.spot.screen == screen && matches!(pane.spot.view, View::Clock | View::Icons)
+            };
+            for pane in self.panes.iter().filter(is_on_desk) {
+                self.stand_on_desk(&pane.layer, pane.spot);
+                pane.surface.commit();
+            }
             let edges = |faces: &[Face]| faces.iter().map(|face| face.edge).collect::<Vec<_>>();
             if there.as_ref().is_some_and(|there| edges(there) == edges(&wanted)) {
                 bars.iter().for_each(|bar| self.dress_bar(screen, bar));
@@ -112,6 +128,8 @@ impl Desktop {
         let is_it = |spot: &Spot| spot.view == View::Bar && spot.screen == screen;
         let there: Vec<Spot> = self.panes.iter().map(|pane| pane.spot).filter(is_it).collect();
         there.into_iter().for_each(|spot| self.close(spot));
+        // Nobody tells that the pointer has left what is gone.
+        self.shell.forget_peek(screen);
     }
 
     /// Gives the surface of a bar its size, its room and its place.

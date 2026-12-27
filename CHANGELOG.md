@@ -66,3 +66,5 @@ The release on GitHub takes its text from the section with the same version. Unt
   before the screen goes dark, hibernation, the light of the keyboard, and the batteries of mouse, headset, phone and UPS
 - Programs that run in the background, such as a chat, have a sign on the bar with their menu. The settings say which
   stand on the bar and which behind an arrow, and Super+B lists them all
+- The bar stands at any edge of the screen, in the size that you like, with the parts that you choose, and hides always or
+  only below windows. There can be several, also other ones on each screen

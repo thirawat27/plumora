@@ -46,9 +46,10 @@ impl Shell {
         }
     }
 
-    /// A screen is gone, and with it the bar on which the pointer was.
-    pub(super) fn forget_peek(&mut self, screen: u32) {
+    /// The bars of a screen are gone, and with them the one on which the pointer was.
+    pub fn forget_peek(&mut self, screen: u32) {
         self.peek.take_if(|peek| peek.bar.0 == screen);
+        self.tray.tip.take_if(|tip| tip.bar.0 == screen);
     }
 
     /// The edge of its bar, and the middle of its place there.

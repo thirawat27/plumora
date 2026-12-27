@@ -211,7 +211,7 @@ impl Shell {
         texts: &(String, String),
     ) {
         let name = if piece == Piece::Part(Part::Clock) { "bar clock" } else { "quick" };
-        let r = spot(ui, name, place, self.open == Some(View::Quick));
+        let r = spot(ui, name, place, self.is_open_here(View::Quick));
         let sound = match piece {
             _ if rail.upright => self.show_upright(ui, piece, place),
             Piece::Status => Some(self.show_status(ui, place, texts)),

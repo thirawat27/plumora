@@ -64,7 +64,7 @@ pub struct Tray {
 pub struct Tip {
     text: String,
     /// The screen and the edge of its bar, and where its sign is along that.
-    bar: (u32, Edge),
+    pub(super) bar: (u32, Edge),
     middle: f32,
     size: Vec2,
     since: Instant,
