@@ -1,6 +1,7 @@
 <p align="center"><img src="assets/logo/plumora.svg" width="128" alt="The logo of Plumora"></p>
 <h1 align="center">Plumora</h1>
 <p align="center">A calm desktop for Linux: a floating bar, a start menu that also finds files and does sums, windows that arrange themselves, separate workspaces on every screen, and settings in one place.</p>
+<p align="center"><b><a href="https://thirawat27.github.io/plumora/">Try it in the browser</a></b></p>
 <p align="center">Made by <a href="https://github.com/thirawat27">Thirawat27</a> · The desktop of <a href="https://github.com/thirawat27/undora-os">Undora OS</a></p>
 
 ![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode and the accent color](docs/screenshots/tour.webp)
@@ -60,11 +61,11 @@ All pictures are of the running desktop, in Thai unless they say something else.
 
 ## Install it
 
-Plumora is the package `undora-desktop`. It comes with the first release of Undora OS.
-[Install only the desktop on Debian 13](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13)
-has the steps and says whether they work already.
+Plumora is the package `undora-desktop`. Version 0.1 is in the package repository of Undora OS, for
+[Debian 13](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13).
 
-**On another distribution** there is no package yet. [The plan](docs/ROADMAP.md#on-other-distributions) says what is missing.
+From 0.2 on there are also packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Until that version is released,
+you can build them yourself. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
 
 ## Build it
 
@@ -83,8 +84,11 @@ rustup target add x86_64-unknown-linux-musl x86_64-unknown-linux-gnu
 |---|---|
 | `cargo plumora package` | Builds the package in `~/.cache/plumora`. The first time it also builds labwc, which takes some minutes and has to run as root |
 | `cargo plumora unit` | Runs the tests of the command `undora` |
+| `cargo plumora parts <new folder>` | Builds what is the same on all distributions, for [the package of another one](docs/installing.md#build-the-package-yourself) |
 | `cargo plumora words` | Brings the files with translations up to date with the texts in the code |
 | `sudo sh tools/check-desktop-package.sh <undora-desktop.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
+| `tools/check-package.sh`, `tools/machine/start` | The same in a container of another distribution, and its use in a virtual machine. Their first lines say how |
+| `sh tools/make-site.sh <new folder>` | Puts the web page together |
 
 The last word can be the architecture, `amd64` or `arm64`. If WSL has more than one system, set `UNDORA_WSL_DISTRO` to the
 one to use.
@@ -101,7 +105,8 @@ one to use.
 | `crates/undora-icons-screen` | Lets the desktop icons of Xfce work with labwc, for those who want them back |
 | `labwc` | The sources of labwc and wlroots, with our patches |
 | `files` | Settings and scripts, as they lie on the computer |
-| `package` | `collect` puts all files together for any distribution; `debian` makes the package out of them |
+| `package` | `collect` puts all files together, `make` builds the package of the distribution on which it runs, and each family has a folder |
+| `web` | [The web page](https://thirawat27.github.io/plumora/) |
 | `experiments` | A compositor of our own, which is not a part of Plumora yet |
 
 [What Plumora asks of the system](docs/plumora.md) is the contract with the rest of Undora OS, and [the plan](docs/ROADMAP.md) says

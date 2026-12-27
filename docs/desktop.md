@@ -213,8 +213,8 @@ does not touch it.
 ## The programs that come with it
 
 Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a
-task manager, the store and a terminal. All of them come from Debian and can be removed or replaced. The store and `apt`
-bring everything else from Debian; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
+task manager, the store and a terminal. All of them come from the distribution and can be removed or replaced. The store
+and the package manager bring everything else; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
 
 ## Languages
 

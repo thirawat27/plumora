@@ -1,6 +1,7 @@
 # What Plumora asks of the system
 
-Last updated: 2026-12-27. Plumora is the desktop, the package `undora-desktop`. It also works alone on a Debian 13. The
+Last updated: 2026-12-27. Plumora is the desktop, the package `undora-desktop`. It also works without the rest of Undora OS, and [on other
+distributions](installing.md). The
 rest of Undora OS is the package `undora`. This page is the contract between the two: what the desktop calls, what it
 gets, and what it does without it. Whoever changes one side looks here first.
 
@@ -11,7 +12,7 @@ gets, and what it does without it. Whoever changes one side looks here first.
 | `/usr/bin/undora` (`crates/undora`) | `undora-desktop` | The tools of the desktop. It hands over everything else |
 | `/usr/libexec/undora-system` (`crates/undora-system` in [undora-os](https://github.com/thirawat27/undora-os)) | `undora` | Restore points, backups, accounts, AI and all that works on the whole computer |
 
-`crates/undora-shared` has what both need: running other programs, windows, and `apt`. Undora OS takes this crate from here, from
+`crates/undora-shared` has what both need: running other programs, windows, and the package manager. Undora OS takes this crate from here, from
 the same commit as the package of the desktop, so the two always fit. The words are those of each side: a text
 that only the system says is in its own repository, and its translations beyond the 14 languages are in
 `/usr/share/undora/system-words`, beside those of the desktop in `/usr/share/undora/words`. A file of a person in

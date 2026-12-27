@@ -12,55 +12,25 @@ of its own: `labwc/sources`. A new version of labwc or wlroots needs the two pat
 
 ## On other distributions
 
-Wished by the owner on 2026-12-27: Plumora shall run on all distributions that many people use. Today there is a package for
-Debian 13 only. Nothing below has been tried yet; it was measured and looked up on 2026-12-27.
+Since 2026-12-27 there is [a package for each of these](installing.md), built on the distribution itself and with labwc from the same
+sources: Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Every change of the code is tried on each of them by
+[GitHub](../.github/workflows/ci.yml):
 
-**What is ready.** The desktop is one program that needs nothing but glibc 2.39, and the command `undora` needs nothing at all, so
-both can run as they are on Ubuntu 24.04, Fedora 40, openSUSE Tumbleweed and Arch or newer. `package/collect` puts all files
-together and knows nothing of a distribution.
+- **Installed and removed** in a container of the distribution: every library is there, no file of another package changes, every
+  language has letters, and nothing is left behind. `undora add` brings Wine and the ways to type Chinese, Japanese and Korean.
+- **Used** in a virtual machine: the login, every view, windows, a question, the lock screen with a wrong and the right password, another
+  keyboard, Thai, the portal through which programs open files, and the labwc of the distribution where ours cannot start.
 
-**What is missing:**
+**Not tried yet:** a real computer, a graphics card, 64-bit ARM on any of them but Debian, what is built on them, such as Linux Mint,
+Manjaro, CachyOS and Nobara, and SELinux on Fedora, which the virtual machine does not turn on.
 
-| | Why |
-|---|---|
-| labwc for each distribution | Ours is built with the libraries of Debian 13 and needs about 30 of them, some under names that others do not have, such as `libxml2.so.2`. It has to be built on each one, from the same sources |
-| A package in the form of each one | Other names for the programs that Plumora needs, and other ways to run something after the installation |
-| Installing from the desktop | `undora add`, which gets Wine and the ways to type Chinese, Japanese and Korean, calls `apt` and `dpkg` |
-| Where settings are | Debian keeps the keyboard in `/etc/default/keyboard`, others in `/etc/vconsole.conf` and `/etc/X11/xorg.conf.d`; the language is in `/etc/locale.conf` |
-| Where programs are | The window for passwords, `polkit-mate-authentication-agent-1`, is in another folder on Arch, and Firefox is `firefox-esr` only on Debian |
-| Checks | An installation in a container of each one, as `tools/check-desktop-package.sh` does for Debian, and a session in a virtual machine |
+**What it costs.** Our labwc uses the libraries of the distribution. Ubuntu and Fedora keep them for the life of a version. Arch and
+Tumbleweed change them at any time; the session then takes their own labwc until there is a new package. A package repository
+for each one, from which updates come by themselves, does not exist yet, except for Debian.
 
-**Do they have what Plumora needs?** The versions in their own packages, from [Repology](https://repology.org/):
-
-| | labwc | gtklock | wlopm | cliphist |
-|---|---|---|---|---|
-| Debian 13 (today) | 0.8.3 | 4.0.0 | 0.1.0 | 0.5.0 |
-| Ubuntu 26.04 | 0.9.3 | 4.0.0 | 1.0.0 | 0.5.0 |
-| Fedora 44 | 0.9.6 | 4.0.0 | 1.0.0 | 0.7.0 |
-| Arch | 0.20.3 | 5.0.1 | 1.0.0 | 0.7.0 |
-| openSUSE Tumbleweed | 0.20.3 | 5.0.1 | 1.0.0 | 0.7.0 |
-
-Fedora 43 has no gtklock, so the lock screen would be missing there. Ubuntu 24.04 has all of them, but the oldest ones.
-
-**The ways:**
-
-| | Way | Good | Bad |
-|---|---|---|---|
-| **A** (proposed) | A package of its own for each family, with labwc built there | Fits each system, gets its updates, and leaves nothing behind | One more package to build and check for each family |
-| B | One archive with all libraries for every system | One file | About 30 libraries whose security updates become our duty. Drivers of graphics cards do not fit into it |
-| C | Only the source code, and others make the packages | Little work | Nobody has it until somebody does it |
-
-**The order in way A.** Each family is a step of its own, and the next one begins when the one before has passed its checks:
-
-1. **What is the same for all:** one place in the code that knows how a system installs programs and where it keeps the keyboard,
-   the language and the programs. On Debian nothing changes.
-2. **Ubuntu 26.04** and what is built on it: the same form of package, so the smallest step.
-3. **Arch**, with Manjaro, EndeavourOS and CachyOS: the newest libraries, and `makepkg`.
-4. **Fedora 44**, with Nobara: RPM, and SELinux, which has to let the lock screen work.
-5. **openSUSE Tumbleweed:** RPM again, with other names.
-
-Later, if somebody wants to look after them: NixOS, Void, Gentoo and Alpine. The last one has no glibc and no systemd, on which
-the session relies.
+**Others need more:** Ubuntu 24.04 and Debian 12 have libraries that are too old for our labwc or for the desktop, and Fedora 43 has no
+gtklock. NixOS, Void, Gentoo and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no systemd, on
+which the session relies.
 
 ## More parts of its own
 
