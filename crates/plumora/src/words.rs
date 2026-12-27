@@ -416,6 +416,8 @@ pub enum Word {
     ItsName,
     WantsMore,
     NoRoomHere,
+    WasNotInstalled,
+    TurnOff,
 }
 
 impl Word {
@@ -818,6 +820,8 @@ impl Word {
             Self::ItsName => ["Name", "ชื่อ", "الاسم", "Name", "Nombre", "Nom", "Nama", "Nome", "名前", "이름", "Nome", "Название", "Tên", "名称"],
             Self::WantsMore => ["The new version asks for more. It stays off until you allow that.", "รุ่นใหม่ขอสิทธิ์เพิ่ม จะปิดไว้จนกว่าคุณจะอนุญาต", "يطلب الإصدار الجديد المزيد، ويبقى متوقفا حتى تسمح بذلك.", "Die neue Version möchte mehr. Sie bleibt aus, bis Sie es erlauben.", "La nueva versión pide más. Seguirá desactivada hasta que lo permita.", "La nouvelle version demande davantage. Elle reste désactivée jusqu’à votre accord.", "Versi baru meminta lebih banyak. Tetap mati sampai Anda mengizinkannya.", "La nuova versione chiede di più. Resta disattivata finché non lo consente.", "新しい版はさらに許可を求めています。許可するまでオフのままです。", "새 버전이 더 많은 권한을 요청합니다. 허용할 때까지 꺼져 있습니다.", "A nova versão pede mais. Ela fica desativada até você permitir.", "Новая версия просит больше. Она отключена, пока вы не разрешите.", "Phiên bản mới yêu cầu thêm quyền. Nó sẽ tắt cho đến khi bạn cho phép.", "新版本请求更多权限。在您允许之前会保持关闭。"],
             Self::NoRoomHere => ["This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work.", "เครื่องนี้สร้างห้องปิดไม่ได้ จึงใช้ได้เฉพาะส่วนขยายของ Plumora เพราะไม่มีโปรแกรม bubblewrap หรือถูกห้ามทำงาน", "لا يستطيع هذا الحاسوب إنشاء غرف مغلقة، لذلك تعمل إضافات Plumora فقط. برنامج bubblewrap غير موجود أو غير مسموح له بالعمل.", "Dieser Computer kann keine abgeschlossenen Räume bilden, daher laufen nur die Erweiterungen von Plumora. Das Programm bubblewrap fehlt oder darf nicht arbeiten.", "Este equipo no puede crear espacios cerrados; solo funcionan las extensiones de Plumora. Falta el programa bubblewrap o no puede trabajar.", "Cet ordinateur ne peut pas créer d’espaces fermés ; seules les extensions de Plumora fonctionnent. Le programme bubblewrap manque ou n’a pas le droit de travailler.", "Komputer ini tidak dapat membuat ruang tertutup, jadi hanya ekstensi Plumora yang berjalan. Program bubblewrap tidak ada atau tidak boleh bekerja.", "Questo computer non può creare spazi chiusi, quindi funzionano solo le estensioni di Plumora. Il programma bubblewrap manca o non può lavorare.", "このコンピューターでは閉じた部屋を作れないため、Plumora の拡張機能だけが動きます。bubblewrap がないか、動作を許可されていません。", "이 컴퓨터는 닫힌 공간을 만들 수 없어 Plumora의 확장 기능만 실행됩니다. bubblewrap 프로그램이 없거나 작동할 수 없습니다.", "Este computador não consegue criar espaços fechados, então só as extensões do Plumora funcionam. O programa bubblewrap falta ou não pode trabalhar.", "Этот компьютер не может создавать закрытые комнаты, поэтому работают только расширения Plumora. Программы bubblewrap нет, или ей запрещено работать.", "Máy này không tạo được phòng kín nên chỉ các tiện ích của Plumora chạy được. Thiếu chương trình bubblewrap hoặc nó không được phép hoạt động.", "此电脑无法创建封闭空间，因此只有 Plumora 的扩展可以运行。缺少 bubblewrap 程序，或它无法工作。"],
+            Self::WasNotInstalled => ["It was not installed", "ติดตั้งไม่ได้", "لم يتم التثبيت", "Es wurde nicht installiert", "No se ha instalado", "Installation impossible", "Tidak terpasang", "Non è stata installata", "インストールできませんでした", "설치하지 못했습니다", "Não foi instalada", "Не удалось установить", "Chưa được cài đặt", "未能安装"],
+            Self::TurnOff => ["Turn off", "ปิดใช้", "إيقاف التشغيل", "Ausschalten", "Desactivar", "Désactiver", "Matikan", "Disattiva", "オフにする", "끄기", "Desativar", "Отключить", "Tắt", "关闭"],
         }
     }
 }
@@ -861,7 +865,11 @@ impl Language {
         // Only what can be a name goes to a program.
         let is_name = locale.len() < 40
             && locale.chars().all(|sign| sign.is_ascii_alphanumeric() || "_-.@".contains(sign));
-        if is_name && parts(locale).0.len() >= 2 { Self::of(find(locale), &in_utf8(locale)) } else { Self::new(0) }
+        if is_name && parts(locale).0.len() >= 2 {
+            Self::of(find(locale), &in_utf8(locale))
+        } else {
+            Self::new(0)
+        }
     }
 
     pub fn new(index: usize) -> Self {

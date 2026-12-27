@@ -248,7 +248,7 @@ impl Shell {
             }
             Err(error) => {
                 shell.show_extensions();
-                shell.extras.trouble = Some(error);
+                shell.extras.trouble = Some(format!("{}: {error}", shell.say(Word::WasNotInstalled)));
             }
         });
     }

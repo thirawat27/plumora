@@ -76,8 +76,11 @@ pub fn list(language: &Language) -> String {
     let line = |one: &Installed| {
         let state = match &one.manifest {
             Err(error) => error.as_str(),
-            Ok(_) if choices.get(&one.id).is_some_and(|choice| choice.on) => "on",
-            Ok(_) => "off",
+            Ok(_) => match choices.get(&one.id).filter(|choice| choice.on) {
+                None => "off",
+                Some(choice) if one.asks_for(choice).is_empty() => "on",
+                Some(_) => "asks for more",
+            },
         };
         format!("{}\t{}\t{state}\n", one.id, one.name())
     };
