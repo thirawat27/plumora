@@ -5,28 +5,52 @@ use super::screens::On;
 use super::*;
 use crate::lock::secret::wipe;
 use crate::shell::{Board, Layout, POINTER, Typed};
-use crate::wayland::input::known_key;
 use alovira::input::{Event, Key, Touch};
 use wayland_client::protocol::wl_keyboard::{KeyState, KeymapFormat};
 use wayland_client::{Dispatch, QueueHandle, WEnum};
 
-/// Codes of the kernel for the main button of a mouse and for Escape.
+/// The code of the kernel for the main button of a mouse.
 const LEFT: u32 = 0x110;
-const ESCAPE: u32 = 1;
+
+/// What a key does here.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Does {
+    Known(Key),
+    Clear,
+    Letter,
+}
+
+/// By the symbol, and not by the place of the key as elsewhere: a person whose keymap has Backspace on Caps Lock must get
+/// in too, and so must a program that types for somebody.
+fn does(symbol: u32) -> Does {
+    Does::Known(match symbol {
+        0xFF1B => return Does::Clear,
+        0xFF08 | 0xFFFF => Key::Backspace,
+        0xFF09 | 0xFE20 => Key::Tab,
+        0xFF0D | 0xFF8D | 0xFE34 => Key::Enter,
+        0x20 => Key::Space,
+        0xFF50 => Key::Home,
+        0xFF51 => Key::Left,
+        0xFF52 => Key::Up,
+        0xFF53 => Key::Right,
+        0xFF54 => Key::Down,
+        0xFF57 => Key::End,
+        _ => return Does::Letter,
+    })
+}
 
 impl Lock {
     /// A key goes down, or comes again while it is held.
     fn press(&mut self, code: u32, is_board: bool, now: Instant) {
         let is_at_field = self.is_at_field();
-        match known_key(code) {
-            Some(Key::Enter) if is_at_field => self.enter(now),
-            Some(Key::Backspace) => {
+        match self.does(code, is_board) {
+            Does::Known(Key::Enter) if is_at_field => self.enter(now),
+            Does::Known(Key::Backspace) => {
                 self.secret.pop();
                 self.go_on(now);
             }
-            Some(Key::Space) if !is_at_field => self.tell_used(Event::Key(Key::Space), now),
-            Some(key) if key != Key::Space => self.tell_used(Event::Key(key), now),
-            _ if code == ESCAPE => {
+            Does::Known(key) if key != Key::Space || !is_at_field => self.tell_used(Event::Key(key), now),
+            Does::Clear => {
                 self.secret.clear();
                 self.talk.forget();
                 self.go_on(now);
@@ -43,6 +67,11 @@ impl Lock {
                 wipe(&mut text);
             }
         }
+    }
+
+    fn does(&self, code: u32, is_board: bool) -> Does {
+        let keys = if is_board { &self.board_keys } else { &self.keys };
+        does(keys.as_ref().map_or(0, |keys| keys.symbol_now(code)))
     }
 
     /// Something in the field has changed, so what was wrong counts no more.
@@ -76,11 +105,13 @@ impl Lock {
 
     /// Whether a key comes again while it is held.
     fn is_repeated(&self, code: u32) -> bool {
-        let known = known_key(code);
-        code != ESCAPE
-            && known != Some(Key::Enter)
-            && (known != Some(Key::Space) || self.is_at_field())
-            && self.keys.as_ref().is_some_and(|keys| keys.repeats(code))
+        // Space also presses a button, which nobody wants again and again.
+        let is_repeated = match self.does(code, false) {
+            Does::Clear | Does::Known(Key::Enter) => false,
+            Does::Known(Key::Space) => self.is_at_field(),
+            _ => true,
+        };
+        is_repeated && self.keys.as_ref().is_some_and(|keys| keys.repeats(code))
     }
 
     fn tell_used(&mut self, event: Event, now: Instant) {

@@ -1,0 +1,232 @@
+The lock holds: nothing is above it, nothing goes on below it, and no input method hears a password.
+It is applied after labwc.patch. Part of Undora OS, under the license of labwc (GPL-2.0-only).
+
+--- a/include/session-lock.h
++++ b/include/session-lock.h
+@@ -34,4 +34,7 @@
+ void session_lock_output_create(struct session_lock_manager *manager, struct output *output);
+ void session_lock_update_for_layout_change(void);
+ 
++/* Nothing may be above the lock while the session is locked */
++void session_lock_keep_on_top(struct output *output);
++
+ #endif /* LABWC_SESSION_LOCK_H */
+--- a/include/undora.h
++++ b/include/undora.h
+@@ -86,6 +86,7 @@
+ void undora_toggle_stage(void);
+ void undora_toggle_frozen(void);
+ void undora_leave_stage(void);
++void undora_thaw(void);
+ /* Returns true if the screen shows nothing new */
+ bool undora_is_frozen(struct output *output);
+ void undora_picture_shown(struct output *output);
+--- a/src/input/ime.c
++++ b/src/input/ime.c
+@@ -17,6 +17,7 @@
+ #include "labwc.h"
+ #include "node.h"
+ #include "output.h"
++#include "session-lock.h"
+ 
+ #define SAME_CLIENT(wlr_obj1, wlr_obj2) \
+ 	(wl_resource_get_client((wlr_obj1)->resource) \
+@@ -49,6 +50,11 @@
+ 		return NULL;
+ 	}
+ 
++	/* Every program can be an input method. None hears a password. */
++	if (server.session_lock_manager->locked) {
++		return NULL;
++	}
++
+ 	/*
+ 	 * Input-methods often use virtual keyboard to send raw key signals
+ 	 * instead of sending encoded text via set_preedit_string and
+--- a/src/output.c
++++ b/src/output.c
+@@ -278,6 +278,7 @@
+ 	}
+ 
+ 	bool more = undora_animate();
++	session_lock_keep_on_top(output);
+ 
+ 	pending->tearing_page_flip = output_get_tearing_allowance(output);
+ 
+--- a/src/session-lock.c
++++ b/src/session-lock.c
+@@ -4,12 +4,17 @@
+ #include <assert.h>
+ #include <wlr/types/wlr_output_layout.h>
+ #include <wlr/types/wlr_scene.h>
++#include <wlr/types/wlr_seat.h>
+ #include <wlr/types/wlr_session_lock_v1.h>
+ #include "common/mem.h"
+ #include "common/scene-helpers.h"
++#include "cycle.h"
+ #include "labwc.h"
++#include "menu/menu.h"
+ #include "node.h"
+ #include "output.h"
++#include "overlay.h"
++#include "undora.h"
+ 
+ struct session_lock_output {
+ 	struct wlr_scene_tree *tree;
+@@ -17,7 +22,6 @@
+ 	struct session_lock_manager *manager;
+ 	struct output *output;
+ 	struct wlr_session_lock_surface_v1 *surface;
+-	struct wl_event_source *blank_timer;
+ 
+ 	struct wl_list link; /* session_lock_manager.lock_outputs */
+ 
+@@ -164,7 +168,6 @@
+ 	wl_list_remove(&output->commit.link);
+ 	wl_list_remove(&output->destroy.link);
+ 	wl_list_remove(&output->link);
+-	wl_event_source_remove(output->blank_timer);
+ 	free(output);
+ }
+ 
+@@ -196,12 +199,34 @@
+ 	wlr_scene_node_set_position(&output->session_lock_tree->node, box.x, box.y);
+ }
+ 
+-static int
+-handle_output_blank_timeout(void *data)
++static bool
++is_lock_tree(struct wlr_scene_node *node)
+ {
+-	struct session_lock_output *lock_output = data;
+-	wlr_scene_node_set_enabled(&lock_output->background->node, true);
+-	return 0;
++	struct output *output;
++	wl_list_for_each(output, &server.outputs, link) {
++		if (node == &output->session_lock_tree->node) {
++			return true;
++		}
++	}
++	return false;
++}
++
++void
++session_lock_keep_on_top(struct output *output)
++{
++	if (!server.session_lock_manager || !server.session_lock_manager->locked) {
++		return;
++	}
++	/* What was created later is above, such as the name of a workspace */
++	struct wlr_scene_node *tree = &output->session_lock_tree->node;
++	struct wl_list *children = &server.scene->tree.children;
++	for (struct wl_list *link = tree->link.next; link != children; link = link->next) {
++		struct wlr_scene_node *above = wl_container_of(link, above, link);
++		if (!is_lock_tree(above)) {
++			wlr_scene_node_raise_to_top(tree);
++			return;
++		}
++	}
+ }
+ 
+ void
+@@ -223,17 +248,8 @@
+ 	float black[4] = { 0.f, 0.f, 0.f, 1.f };
+ 	struct wlr_scene_rect *background = lab_wlr_scene_rect_create(tree, 0, 0, black);
+ 
+-	/*
+-	 * Delay blanking output by 100ms to prevent flicker. If the session is
+-	 * already locked, blank immediately.
+-	 */
+-	lock_output->blank_timer =
+-		wl_event_loop_add_timer(server.wl_event_loop,
+-			handle_output_blank_timeout, lock_output);
+-	if (!manager->locked) {
+-		wlr_scene_node_set_enabled(&background->node, false);
+-		wl_event_source_timer_update(lock_output->blank_timer, 100);
+-	}
++	/* Black at once: the client hears "locked" before the next frame */
++	wlr_scene_node_raise_to_top(&output->session_lock_tree->node);
+ 
+ 	align_session_lock_tree(output);
+ 
+@@ -303,6 +319,25 @@
+ 	manager->lock = NULL;
+ }
+ 
++/* Ends everything that is above the windows or holds the pointer */
++static void
++end_what_goes_on(void)
++{
++	struct seat *seat = &server.seat;
++	undora_thaw();
++	if (server.input_mode == LAB_INPUT_STATE_CYCLE) {
++		cycle_finish(/*switch_focus*/ false);
++	} else if (server.input_mode == LAB_INPUT_STATE_MENU) {
++		menu_close_root();
++	} else if (server.grabbed_view) {
++		interactive_cancel(server.grabbed_view);
++	}
++	overlay_finish(seat);
++	/* An open menu of a program, and something that is dragged */
++	wlr_seat_pointer_end_grab(seat->wlr_seat);
++	wlr_seat_touch_end_grab(seat->wlr_seat);
++}
++
+ static void
+ handle_new_session_lock(struct wl_listener *listener, void *data)
+ {
+@@ -322,6 +357,8 @@
+ 	}
+ 	assert(wl_list_empty(&manager->lock_outputs));
+ 
++	end_what_goes_on();
++
+ 	/* Remember the focused view to restore it on unlock */
+ 	manager->last_active_view = server.active_view;
+ 	seat_focus_surface(&server.seat, NULL);
+--- a/src/undora.c
++++ b/src/undora.c
+@@ -21,6 +21,7 @@
+ #include "layers.h"
+ #include "node.h"
+ #include "output.h"
++#include "session-lock.h"
+ #include "show-desktop.h"
+ #include "ssd.h"
+ #include "view.h"
+@@ -577,7 +578,7 @@
+ 	}
+ 	static bool was_in_corner;
+ 	bool in_corner = output && is_in_corner(output);
+-	if (in_corner && !was_in_corner) {
++	if (in_corner && !was_in_corner && !server.session_lock_manager->locked) {
+ 		spawn_async_no_shell("plumora overview");
+ 	}
+ 	was_in_corner = in_corner;
+@@ -989,6 +990,16 @@
+ 	}
+ }
+ 
++/* A picture that stands still would go on to show the desktop */
++void
++undora_thaw(void)
++{
++	if (frozen) {
++		thaw();
++		tell_desktop();
++	}
++}
++
+ bool
+ undora_is_frozen(struct output *output)
+ {
+@@ -1502,7 +1513,8 @@
+ bool
+ undora_swipe_begin(uint32_t fingers)
+ {
+-	swiping = rc.undora_swipe && fingers == 3;
++	swiping = rc.undora_swipe && fingers == 3
++		&& !server.session_lock_manager->locked;
+ 	swiped_x = swiped_y = 0;
+ 	return swiping;
+ }

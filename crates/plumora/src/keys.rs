@@ -155,6 +155,12 @@ impl Keys {
         if is_letter { length } else { 0 }
     }
 
+    /// The symbol of a key as it is now, by the numbers of X11: a keymap can have Backspace elsewhere.
+    pub fn symbol_now(&self, code: u32) -> u32 {
+        // SAFETY: `new` returns only with a state.
+        unsafe { (self.library.xkb_state_key_get_one_sym)(self.state, code + LATER) }
+    }
+
     /// Another one with the same keymap, on which nothing is held.
     pub fn again(&self) -> Option<Self> {
         Self::new(&self.keymap()?)

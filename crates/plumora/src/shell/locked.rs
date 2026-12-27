@@ -79,7 +79,7 @@ const GAP: f32 = 12.0;
 const FLOOR: f32 = 100.0;
 
 /// The height of the card without a message below its button.
-const CARD: f32 = 256.0;
+const CARD: f32 = 246.0;
 /// The face stands so far above the card.
 const FACE: f32 = 46.0;
 

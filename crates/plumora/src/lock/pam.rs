@@ -24,9 +24,10 @@ pub mod sign {
 /// The longest message, with its sign.
 pub const LONGEST: usize = 1024;
 
-/// The files that say what PAM does, the best one first. An administrator can make the first one, and
-/// our package brings it where it knows what has to stand in it. The second one is there in every distribution.
-const SERVICES: [&str; 4] = ["plumora-lock", "login", "system-auth", "common-auth"];
+/// The files that say what PAM does, the best one first. An administrator can make the first one. The next two
+/// have what is the same for all programs, on Fedora and Arch and on Debian, Ubuntu and openSUSE. The last one is there in
+/// every distribution, but refuses everybody in the minutes before a planned end of the computer.
+const SERVICES: [&str; 4] = ["plumora-lock", "system-auth", "common-auth", "login"];
 const FOLDERS: [&str; 3] = ["/etc/pam.d", "/usr/lib/pam.d", "/usr/etc/pam.d"];
 
 // The numbers of PAM on Linux.
@@ -371,7 +372,8 @@ mod tests {
         let there =
             |files: &'static [&str]| service(move |path| files.iter().any(|file| path == Path::new(file)));
         assert_eq!(there(&["/etc/pam.d/login", "/usr/lib/pam.d/plumora-lock"]), Some("plumora-lock"));
-        assert_eq!(there(&["/etc/pam.d/common-auth", "/usr/lib/pam.d/login"]), Some("login"));
+        assert_eq!(there(&["/etc/pam.d/common-auth", "/usr/lib/pam.d/login"]), Some("common-auth"));
+        assert_eq!(there(&["/usr/lib/pam.d/login"]), Some("login"));
         // That one refuses everybody.
         assert_eq!(there(&["/etc/pam.d/other"]), None);
     }
