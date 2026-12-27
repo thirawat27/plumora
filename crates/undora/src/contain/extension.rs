@@ -9,9 +9,8 @@ use std::os::unix::fs::MetadataExt;
 use std::os::unix::process::CommandExt;
 use std::path::{Component, Path, PathBuf};
 use std::process::{Command, Stdio};
+use undora_shared::ROOM_IS_OPEN;
 
-/// Tells the desktop that there is no room, and not that the extension has failed.
-const NO_ROOM: i32 = 125;
 /// Those that come with the desktop: they may run where rooms are not possible.
 const OURS: &str = "/usr/share/plumora/extensions";
 const PROGRAMS: &str = "/usr/local/bin:/usr/bin";
@@ -85,7 +84,7 @@ pub fn start(words: &[&str]) -> Result<String, String> {
     // It becomes the room itself, so nothing comes back from there.
     let error = open(words).unwrap_or_else(|error| error);
     eprintln!("{error}");
-    std::process::exit(NO_ROOM)
+    std::process::exit(1)
 }
 
 /// Whether there can be a room on this computer: says nothing, or why not.
@@ -116,6 +115,7 @@ pub fn limit(words: &[&str], is_room: bool) -> Result<String, String> {
     }
     // SAFETY: whoever works for the person comes first; if that fails, nothing is lost.
     unsafe { nice(10) };
+    println!("{ROOM_IS_OPEN}");
     let error = Command::new(program).args(arguments).exec();
     eprintln!("{program}: {error}");
     std::process::exit(127)

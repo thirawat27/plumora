@@ -15,6 +15,7 @@ use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc::{Receiver, SyncSender, TrySendError, sync_channel};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
+use undora_shared::ROOM_IS_OPEN;
 
 /// So many lines and bytes in a second are read, and this many times as much at once.
 const LINES: f32 = 10.0;
@@ -28,8 +29,6 @@ const NONSENSE: u32 = 20;
 const WAITING: usize = 32;
 /// Between the end of its input and the end of its room.
 const FAREWELL: Duration = Duration::from_millis(1500);
-/// What `undora contain --extension` ends with when there is no room.
-const NO_ROOM: i32 = 125;
 /// So long a program for files may work.
 const LONGEST: Duration = Duration::from_secs(120);
 
@@ -289,7 +288,9 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
             _ = child.upgrade().map(|child| kill(&child));
         });
     }
-    let end = output.and_then(|output| hear(BufReader::new(output), tell));
+    let mut output = output.map(BufReader::new);
+    let is_open = output.as_mut().is_some_and(|output| is_room_open(output));
+    let end = output.filter(|_| is_open).and_then(|output| hear(output, tell));
     let status = last_words(own, end.is_some());
     if let Some(end) = end {
         eprintln!("the extension {} was ended: {end:?}", order.id);
@@ -297,8 +298,20 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
     }
     _ = complaints.join();
     let words = std::mem::take(&mut *open(&last));
+    how_it_ended(is_open, status, words)
+}
+
+/// Before the program itself, `undora` says that there is a room. With what an extension ends says nothing about
+/// that: every number can be its own.
+fn is_room_open(output: &mut impl BufRead) -> bool {
+    let mut line = Vec::new();
+    _ = output.take(ROOM_IS_OPEN.len() as u64 + 1).read_until(b'\n', &mut line);
+    line.strip_suffix(b"\n") == Some(ROOM_IS_OPEN.as_bytes())
+}
+
+fn how_it_ended(is_open: bool, status: Option<ExitStatus>, words: String) -> End {
     match status {
-        Some(status) if status.code() == Some(NO_ROOM) => End::NoRoom(words),
+        _ if !is_open => End::NoRoom(words),
         Some(status) if !status.success() => End::Failed(words),
         // It has closed its output, and nobody can hear it any more.
         _ => End::Done,
@@ -505,6 +518,24 @@ mod tests {
             }
         });
         (all.into_inner(), end)
+    }
+
+    #[test]
+    fn only_undora_says_whether_there_is_a_room() {
+        use std::os::unix::process::ExitStatusExt;
+        let end = |output: &str, code: i32| {
+            let is_open = is_room_open(&mut output.as_bytes());
+            how_it_ended(is_open, Some(ExitStatus::from_raw(code << 8)), "x".to_string())
+        };
+        let room = format!("{ROOM_IS_OPEN}\n{{\"plumora\":1}}\n");
+        assert_eq!([end(&room, 125), end(&room, 1)], [End::Failed("x".into()), End::Failed("x".into())]);
+        assert_eq!(end(&room, 0), End::Done);
+        for output in ["", "{\"plumora\":1}\n", ROOM_IS_OPEN, &"x".repeat(1000)] {
+            assert_eq!([end(output, 125), end(output, 1)], [End::NoRoom("x".into()), End::NoRoom("x".into())]);
+        }
+        // What follows is still there.
+        let mut output = room.as_bytes();
+        assert!(is_room_open(&mut output) && output == b"{\"plumora\":1}\n");
     }
 
     #[test]
