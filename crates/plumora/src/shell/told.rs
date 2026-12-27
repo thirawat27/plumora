@@ -605,6 +605,11 @@ pub mod tests {
         app
     }
 
+    /// The window that is put away, as the bar says it.
+    fn letter() -> String {
+        format!("Letter.txt, Mousepad, {}", Language::new(0).say(Word::IsPutAway))
+    }
+
     pub fn desktop() -> Shell {
         let window = |number, app: &str, title: &str| Window {
             number,
@@ -641,7 +646,7 @@ pub mod tests {
     fn everything_on_the_bar_has_a_name_and_a_state() {
         let parts = go_through(&mut desktop(), View::Bar);
         assert!(has(&parts, Role::Button, "Start menu"));
-        assert!(has(&parts, Role::Button, "Letter.txt, Mousepad, Minimized"));
+        assert!(has(&parts, Role::Button, &letter()));
         let window = parts.iter().find(|part| part.node.name == "Terminal").unwrap();
         assert_eq!(window.node.selected, Some(true));
     }
@@ -724,7 +729,7 @@ pub mod tests {
         let mut shell = desktop();
         shell.show_settings(super::super::settings::Page::BarParts);
         let parts = go_through(&mut shell, View::Settings);
-        assert!(!has(&parts, Role::Button, "Letter.txt, Mousepad, Minimized"), "{parts:?}");
+        assert!(!has(&parts, Role::Button, &letter()), "{parts:?}");
         assert!(!has(&parts, Role::Button, "Terminal"), "{parts:?}");
     }
 
