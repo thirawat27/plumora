@@ -33,7 +33,10 @@ osd.window-switcher.style-thumbnail.item.width: 230
 osd.window-switcher.style-thumbnail.item.height: 180
 osd.window-switcher.style-thumbnail.item.padding: 10
 osd.window-switcher.style-thumbnail.item.active.border.width: 2
+osd.window-switcher.style-classic.item.active.border.width: 1
 osd.window-switcher.style-thumbnail.item.active.border.color: #6a57d5
+osd.window-switcher.style-classic.item.active.border.color: #6a57d5
 osd.window-switcher.style-thumbnail.item.active.bg.color: #e2ddfa
+osd.window-switcher.style-classic.item.active.bg.color: #e2ddfa
 osd.window-switcher.style-thumbnail.item.icon.size: 36
 osd.window-switcher.preview.border.color: #6a57d5

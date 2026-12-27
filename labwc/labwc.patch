@@ -1427,11 +1427,8 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  		rules.anchor = XDG_POSITIONER_ANCHOR_TOP_LEFT;
  		rules.gravity = XDG_POSITIONER_GRAVITY_BOTTOM_LEFT;
  	} else {
-@@ -909,8 +952,11 @@
- 	assert(menu);
- 
+@@ -911,6 +954,8 @@
  	reset_menu(menu);
-+	menu->goes_left = menu->parent && menu->parent->goes_left;
  
  	struct workspace *workspace;
 +	struct view *view = menu->triggered_by_view;
@@ -1439,7 +1436,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  
  	/*
  	 * <action name="SendToDesktop"><follow> is true by default so
-@@ -918,26 +964,31 @@
+@@ -918,26 +963,33 @@
  	 */
  	struct buf buf = BUF_INIT;
  	wl_list_for_each(workspace, &server.workspaces.all, link) {
@@ -1478,10 +1475,12 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
 -		_("Always on Visible Workspace"), NULL, false);
 -	item_add_action(item, "ToggleOmnipresent");
 -
++	/* A name in another script does not turn the menu */
++	menu->goes_left = menu->parent && menu->parent->goes_left;
  	menu_create_scene(menu);
  }
  
-@@ -1251,6 +1302,32 @@
+@@ -1251,6 +1303,32 @@
  	_close(menu);
  }
  
@@ -1514,7 +1513,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  static void
  open_menu(struct menu *menu, struct wlr_box anchor_rect)
  {
-@@ -1258,6 +1335,8 @@
+@@ -1258,6 +1336,8 @@
  		update_client_list_combined_menu();
  	} else if (!strcmp(menu->id, "client-send-to-menu")) {
  		update_client_send_to_menu();

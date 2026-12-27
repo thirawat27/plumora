@@ -152,8 +152,9 @@ pub enum Wish {
     Size(u32, Size),
     /// Goes to a workspace: the number of its screen, or 0 for all, and its own.
     Go(u32, u32),
-    /// Takes a workspace away, with the same two numbers. Its windows come to the one before it.
-    RemoveSpace(u32, u32),
+    /// Takes the workspace with this number away on every screen, since all have the same names. Its windows
+    /// come to the one before it.
+    RemoveSpace(u32),
 }
 
 /// See `Shell::state`.

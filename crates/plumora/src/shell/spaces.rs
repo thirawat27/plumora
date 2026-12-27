@@ -149,7 +149,7 @@ impl Shell {
     }
 
     fn remove_space(&mut self, space: &Space) {
-        self.wishes.push(Wish::RemoveSpace(space.screen, space.number));
+        self.wishes.push(Wish::RemoveSpace(space.number));
         let index = space.number as usize - 1;
         if index < self.style.space_names.len() {
             self.style.space_names.remove(index);
@@ -178,7 +178,7 @@ mod tests {
         shell.style.space_names = ["a", "b", "c"].map(str::to_string).to_vec();
         shell.remove_space(&Space { number: 2, ..Default::default() });
         assert_eq!((shell.style.spaces, &shell.style.space_names[..]), (3, &["a".into(), "c".into()][..]));
-        assert!(matches!(shell.wishes[..], [Wish::RemoveSpace(0, 2)]));
+        assert!(matches!(shell.wishes[..], [Wish::RemoveSpace(2)]));
         // Nobody can be without one.
         for _ in 0..5 {
             shell.remove_space(&Space { number: 1, ..Default::default() });
