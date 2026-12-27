@@ -817,14 +817,16 @@ fn unlock(bus: &Connection, id: &str, question: Box<Question>) -> Result<String,
     // The question goes away with the stick.
     let is_there = || bus.call_method(Some(DISKS), id, properties, "GetAll", &(&part,)).is_ok();
     loop {
-        let password = match page.show_while(is_there) {
-            Shown::Answered(answer) if answer.button == "yes" => answer.fields.into_iter().next(),
+        let mut answer = match page.show_while(is_there) {
+            Shown::Answered(answer) => answer,
             Shown::Nowhere => return Err(Trouble::Other),
-            _ => None,
+            Shown::Closed => return Err(Trouble::Given),
         };
-        let password = password.ok_or(Trouble::Given)?;
-        let clear: zbus::Result<OwnedObjectPath> =
-            order(bus, id, "Encrypted", "Unlock", &(password, options()));
+        let password = answer.fields.first().filter(|_| answer.button == "yes");
+        let clear: Option<zbus::Result<OwnedObjectPath>> =
+            password.map(|password| order(bus, id, "Encrypted", "Unlock", &(password, options())));
+        answer.wipe();
+        let clear = clear.ok_or(Trouble::Given)?;
         match clear {
             Ok(path) => return Ok(path.to_string()),
             Err(zbus::Error::MethodError(name, ..)) if name.as_str() == format!("{DISKS}.Error.Failed") => {

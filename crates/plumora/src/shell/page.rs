@@ -6,7 +6,7 @@ use alovira::input::Key;
 use compare::{Look, Side};
 use std::collections::VecDeque;
 use std::time::Instant;
-use undora_shared::page::{Answer, Field, Mark, Page, Row, Way};
+use undora_shared::page::{Answer, Field, Mark, Page, Row, Way, wipe};
 
 mod body;
 mod lines;
@@ -63,7 +63,7 @@ impl Asked {
             height: guess(&page),
             chosen: first,
             ticks: vec![true; page.rows.len()],
-            values: page.fields.iter().map(|field| field.value.clone()).collect(),
+            values: page.fields.iter().map(value_of).collect(),
             is_bare: vec![false; page.fields.len()],
             look: None,
             page,
@@ -95,6 +95,13 @@ impl Asked {
     fn has_files(&self) -> bool {
         self.page.rows.iter().any(|row| !row.file.is_empty())
     }
+}
+
+/// What stands in a field at first. A password has room from the start: a text that grows would leave copies.
+fn value_of(field: &Field) -> String {
+    let mut value = String::with_capacity(if field.secret { 512 } else { 0 });
+    value.push_str(&field.value);
+    value
 }
 
 /// How wide a page is. A question is as wide as a line that is easy to read.
@@ -239,11 +246,14 @@ impl Shell {
     fn end_page(&mut self, answer: Option<Answer>) {
         let Some(mut first) = self.pages.all.pop_front() else { return };
         // An empty one says that the page was closed.
-        let text = answer.map_or(String::new(), |answer| answer.to_text());
+        let mut text = answer.as_ref().map_or(String::new(), Answer::to_text);
         if let Err(error) = tell(&first.place, &text) {
             eprintln!("{}: {error}", first.place.display());
         }
-        first.values.iter_mut().for_each(String::clear);
+        // One of them can be a password.
+        wipe(&mut text);
+        answer.into_iter().for_each(|mut answer| answer.wipe());
+        first.values.iter_mut().for_each(wipe);
         self.pages.gone = Some(first);
     }
 
