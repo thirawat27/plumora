@@ -330,6 +330,8 @@ impl Shell {
     ) -> (Option<f32>, bool) {
         let button = self.turn(end, rect(end.min.x, end.center().y - 16.0, 32.0, 32.0));
         let r = spot(ui, ("silence", name), button, false);
+        let mute = format!("{}: {label}", self.say(Word::Mute));
+        told::tell(ui, (r.id, r.rect), Role::Switch, &mute, |node| node.toggled(muted));
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
         let ink = if muted { quiet } else { color };
         ui.painter().icon(button.center(), 18.0, Self::sound_sign(volume, muted, hears), ink);

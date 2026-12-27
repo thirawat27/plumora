@@ -297,6 +297,7 @@ impl Shell {
         if let Some(on) = song.shuffles {
             let place = rect(line.min.x, line.min.y + 2.0, SIDE, SIDE);
             let r = spot(ui, "shuffle", place, false);
+            told::tell(ui, (r.id, r.rect), Role::Switch, self.say(Word::MixPieces), |node| node.toggled(on));
             ui.painter().icon(place.center(), 17.0, icons::SHUFFLE, if on { accent } else { color });
             if on {
                 ui.painter().fill(dot_below(place), Corners::Capsule, accent);
@@ -310,6 +311,9 @@ impl Shell {
         if let Some(now) = song.repeats {
             let place = rect(line.max.x - SIDE, line.min.y + 2.0, SIDE, SIDE);
             let r = spot(ui, "repeat", place, false);
+            let one = if now == Repeat::One { ": 1" } else { "" };
+            let name = format!("{}{one}", self.say(Word::RepeatIt));
+            told::tell(ui, (r.id, r.rect), Role::Switch, &name, |node| node.toggled(now != Repeat::Nothing));
             let ink = if now == Repeat::Nothing { color } else { accent };
             ui.painter().icon(place.center(), 17.0, icons::REPEAT, ink);
             if now != Repeat::Nothing {
@@ -378,7 +382,10 @@ impl Shell {
             let r = spot(ui, ("player", index), place, is_shown);
             let sign = Rect::from_center_size(place.center(), vec2(22.0, 22.0));
             let short = short_name(&name);
-            match self.app_with_sound(&short, &short).and_then(|app| app.icon.as_deref()) {
+            let app = self.app_with_sound(&short, &short);
+            let called = app.map_or(&short[..], |app| &app.name).to_string();
+            told::tell(ui, (r.id, r.rect), Role::Radio, &called, |node| node.selected(is_shown));
+            match app.and_then(|app| app.icon.as_deref()) {
                 Some(icon) if let Some(icon) = picture(ui, icon) => ui.painter().image(sign, 0.0, icon),
                 _ => show_drawing(ui, sign, "media"),
             }

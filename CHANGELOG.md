@@ -20,6 +20,8 @@ The release on GitHub takes its text from the section with the same version. Unt
   their places there too, and the panel lists what is plugged in and ejects it
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its
   languages. Zenity shows only what chooses a file or a folder, and helps where the desktop does not run
+- A lock screen of its own, one with the login: a note for others, music, the number of messages, the keyboard on the screen,
+  and a clock or pictures before it. It starts again by itself if it crashes, and the screen stays shut meanwhile
 - `plumora page` shows such a window for a script or another program, also with a table of what is now and what will be
 - `plumora read-again` takes over what another program has written into the settings of the desktop
 - 36 more languages, from Azerbaijani to Uzbek: 62 in all. 48 of them were translated by a machine and wait for native
@@ -31,6 +33,9 @@ The release on GitHub takes its text from the section with the same version. Unt
   with a bar beside it, and the keyboard rolls it to its end
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
+- Things for the desktop: clocks of other towns, photos, notes, programs, the month, what plays and how busy the computer is
+- Extensions: programs in a closed room that add to the bar, the panel, the search, the menu of files and the desktop.
+  The weather, breaks and the time elsewhere come with it. `docs/extensions.md` says how to write one
 - Two pictures of the screen in one second are two files
 - The title bar, the menu of a window, Alt+Tab, the workspaces, every corner of the screen, and gestures on the touchpad
   and the touchscreen do what you choose. A window that wants you has a mark on the bar
@@ -39,6 +44,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A change in the settings is kept, also when another page is opened right after it
 - `undora contain --net` keeps a program away from the X11 programs too, and does not start it beside them where the
   kernel is older than Linux 6.12
+- `undora contain` keeps programs away from the keys that you have in the kernel, and from open files that its words do
+  not name
 - The question of an AI goes away when somebody has answered it elsewhere
 - Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
   program
@@ -77,3 +84,6 @@ The release on GitHub takes its text from the section with the same version. Unt
   stand on the bar and which behind an arrow, and Super+B lists them all
 - The bar stands at any edge of the screen, in the size that you like, with the parts that you choose, and hides always or
   only below windows. There can be several, also other ones on each screen
+  stand on the bar and which behind an arrow, and Super+Shift+B lists them all
+- Blind people can use the desktop: Orca reads all of it, the login too, and starts with Super+Alt+R. Every part is reached
+  with the keyboard, the bar with Super+B

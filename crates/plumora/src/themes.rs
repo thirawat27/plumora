@@ -3,7 +3,7 @@
 
 use crate::apps;
 use crate::style::{Style, read_color};
-use crate::unpack::unpack;
+use crate::unpack::{THEME, unpack};
 use std::collections::{BTreeMap, HashSet};
 use std::ffi::OsStr;
 use std::fs;
@@ -435,7 +435,7 @@ pub fn add(archive: &Path) -> Result<Vec<(Kind, String)>> {
     let new = share.join(".plumora-new");
     _ = fs::remove_dir_all(&new);
     fs::create_dir_all(&new)?;
-    let added = unpack(archive, &new).and_then(|()| take_in(&new, archive, &share));
+    let added = unpack(archive, &new, THEME).and_then(|()| take_in(&new, archive, &share));
     _ = fs::remove_dir_all(&new);
     added
 }

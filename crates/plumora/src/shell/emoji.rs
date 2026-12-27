@@ -144,6 +144,7 @@ impl Shell {
                     let corner = all.min + vec2(wide * column as f32, CELL * row as f32);
                     let place = self.turn(all, rect(corner.x, corner.y, wide, CELL).shrink(2.0));
                     let r = spot(ui, ("emoji", index), place, index == marked);
+                    is_a(ui, &r, Role::ListItem, |node| node.selected(index == marked));
                     if index == marked {
                         ui.painter().stroke(place, 12.0, 2.0, accent);
                     }
@@ -168,6 +169,8 @@ impl Shell {
             let left = row.min.x + wide * group as f32;
             let place = self.turn(row, rect(left + 1.0, row.min.y, wide - 2.0, row.height()));
             let r = spot(ui, ("group", group), place, false);
+            let name = if group == 0 { self.say(Word::Recent) } else { "" };
+            told::tell(ui, (r.id, r.rect), Role::Tab, name, |node| node.selected(picker.group == group));
             if r.clicked {
                 (picker.group, picker.marked) = (group, 0);
             }

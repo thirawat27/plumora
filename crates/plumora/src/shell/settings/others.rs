@@ -120,6 +120,18 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
     },
     Other {
         setting: Setting {
+            about: about(
+                "screen-reader",
+                Word::ScreenReader,
+                Act::ScreenReader,
+                &[First(Page::Accessibility)],
+            ),
+            kind: Kind::Switch(|shell| shell.reader.is_wanted, Shell::set_reader),
+        },
+        now: Some(|| yes(crate::reader::is_wanted())),
+    },
+    Other {
+        setting: Setting {
             about: about("contrast", Word::Contrast, Act::Contrast, &[First(Page::Accessibility)]),
             kind: Kind::Switch(
                 |shell| shell.settings.contrast,

@@ -138,6 +138,9 @@ impl Shell {
             Page::Ai => self.ai_page(&mut card),
             Page::Care => self.care_page(&mut card),
             Page::About => self.about_page(&mut card),
+            // They draw themselves.
+            Page::Extensions | Page::Things => {}
+            Page::Lock => self.lock_page(&mut card),
         }
         cards
     }
@@ -332,6 +335,9 @@ impl Shell {
     }
 
     fn accessibility_page(&self, card: Add) {
+        let is_there = crate::reader::is_installed();
+        let note = if is_there { Word::ReaderNote } else { Word::ReaderMissing };
+        card(self.rows([Act::ScreenReader]), Some(note));
         card(self.rows([Act::TextSize]), Some(Word::TextNote));
         card(self.rows([Act::PointerSize, Act::FindPointer, Act::Contrast, Act::Animations]), None);
         let hands = &self.settings.hands;
@@ -625,7 +631,33 @@ impl Shell {
         let mut rows = vec![Row::Switch(Word::RecentFiles, own.recent, Act::Recent)];
         rows.extend(self.row(Act::Clipboard));
         card(rows, Some(Word::ClipboardNote));
-        card(vec![Row::Door(9)], None);
+        card(vec![Row::Below(Page::Lock), Row::Door(9)], None);
+    }
+
+    fn lock_page(&self, card: Add) {
+        let style = &self.style;
+        let mut rows = self.rows([Act::Saver]);
+        if style.lock_saver == 2 {
+            let folder = style.lock_folder.as_deref().and_then(Path::file_name);
+            let folder = folder.map(|name| name.to_string_lossy().into_owned());
+            rows.push(Row::Ask(Word::SaverFolder, folder.unwrap_or_default(), Act::SaverFolder));
+        }
+        if style.lock_saver > 0 {
+            rows.extend(self.row(Act::Grace));
+        }
+        card(rows, Some(Word::SaverNote));
+        let mut rows = self.rows([Act::LockClock]);
+        if style.lock_clock > 0 {
+            rows.extend(self.rows([Act::ClockSize, Act::LockSeconds]));
+        }
+        rows.extend(self.row(Act::LockDate));
+        card(rows, None);
+        card(
+            vec![Row::Ask(Word::LockNote, style.lock_note.clone(), Act::LockNote)],
+            Some(Word::LockNoteNote),
+        );
+        card(self.rows([Act::LockBlurred, Act::LockMusic, Act::LockMissed, Act::LockWays]), None);
+        card(self.rows([Act::OldLock]), None);
     }
 
     fn ai_page(&self, card: Add) {
@@ -854,15 +886,17 @@ mod tests {
         assert!(shell.language.has_two_years(), "the count of the years needs a language with two");
         let act_of = |row: &Row| match row {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
-            Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
+            Row::List(_, _, act) | Row::Colors(_, _, _, act) | Row::Ask(_, _, act) => Some(*act),
             Row::TitleBar => Some(Act::TitleButtons),
             Row::Bars => Some(Act::MoreBars),
             Row::BarParts(_) => Some(Act::BarParts),
             Row::SpaceName(index) => Some(Act::SpaceName(*index)),
             _ => None,
         };
-        // Rows that need something: a border, a second color, colors in the letters, two screens.
+        // Rows that need something: a border, a second color, colors in the letters, pictures before the lock, two
+        // screens.
         (shell.style.fit, shell.style.gradient, shell.style.smoothing) = (1, 1, 2);
+        shell.style.lock_saver = 2;
         for (number, name) in [(1, "DP-1"), (2, "DP-2")] {
             shell.output(number).name = name.to_string();
         }
@@ -906,5 +940,64 @@ mod tests {
                 assert!(!shell.pages_for(&shell.say(word).to_lowercase()).is_empty(), "{word:?}");
             }
         }
+    }
+
+    #[test]
+    fn every_page_can_be_heard_and_reached_with_the_keyboard() {
+        let mode = system::Mode { size: (1366, 768), rate: 60_000 };
+        let screen = |name: &str| Screen {
+            name: name.to_string(),
+            title: name.to_string(),
+            on: true,
+            modes: vec![mode],
+            mode: Some(mode),
+            scale: 100,
+            ..Default::default()
+        };
+        let way = |name: &str| {
+            let mut way = system::pipes::Way::default();
+            (way.name, way.chosen, way.volumes) = (name.to_string(), true, vec![0.5; 2]);
+            way.channels = ["FL", "FR"].map(str::to_string).to_vec();
+            way
+        };
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        let all: Vec<Page> = shell.pages_for("").iter().map(|(page, ..)| *page).collect();
+        for page in all.iter().chain(BELOW.iter().map(|(page, _)| page)) {
+            // Not by `turn_to`, which asks this computer about itself.
+            (shell.settings.page, shell.settings.list) = (*page, None);
+            (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
+            let own = &mut shell.sound.now;
+            (own.there, own.outputs, own.inputs) = (true, vec![way("Speakers")], vec![way("Microphone")]);
+            shell.settings.openers = KINDS.iter().map(|_| Doers::default()).collect();
+            (shell.settings.text_size, shell.settings.read) = (100, Some(*page));
+            let parts = told::tests::go_through(&mut shell, View::Settings);
+            if *page == Page::Accessibility {
+                let (now, ends) = told::tests::slider(&parts, "Text size");
+                assert_eq!((now, ends.place(ends.0), ends.place(ends.1)), (100.0, 0.0, 1.0));
+            }
+            // More than the list of the pages and the way out.
+            let more = parts.iter().rposition(|part| part.node.name == "Close").unwrap();
+            assert!(parts.len() > more + 1, "{page:?} says nothing");
+        }
+    }
+
+    #[test]
+    fn every_list_can_be_heard() {
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        for act in [Act::Font, Act::Layout, Act::Language, Act::Startup(0), Act::DateForm, Act::Opener(0)] {
+            shell.settings.page = Page::Language;
+            shell.settings.fonts = ["Noto Sans", "Noto Serif"]
+                .map(|name| crate::letters::Family { name: name.to_string(), fits: true, is_even: false })
+                .to_vec();
+            (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
+            shell.settings.read = Some(Page::Language);
+            told::tests::go_through(&mut shell, View::Settings);
+        }
+        shell.settings.list = None;
+        shell.settings.search = "text".to_string();
+        let parts = told::tests::go_through(&mut shell, View::Settings);
+        assert!(parts.iter().any(|part| part.is_news));
     }
 }

@@ -3,7 +3,6 @@
 use super::*;
 use crate::commands::{self, Line, Ways};
 use crate::system::programs;
-use alovira::access::{AccessNode, Role};
 use alovira::input::{Event, Key};
 
 pub(super) const SIZE: (f32, f32) = (560.0, 372.0);
@@ -201,6 +200,7 @@ impl Shell {
                     let place = rect(all.min.x, top, all.width() - 12.0, LINE_HIGH - 2.0);
                     let r = spot(ui, ("line", index), place, false);
                     if self.runner.marked == Some(index) {
+                        told::is_at(ui, r.id);
                         let tint = self.tint();
                         ui.painter().fill(place, 10.0, tint);
                     }
@@ -211,7 +211,7 @@ impl Shell {
                         Offer::Way(word) => (icons::TERMINAL, word.as_str()),
                     };
                     self.line(ui, place, icon, text, color);
-                    ui.describe(|| AccessNode::new(r.id, Role::Button, place, text.to_string()));
+                    named(ui, &r, text);
                     if r.clicked {
                         chosen = Some(index);
                     }
@@ -237,7 +237,7 @@ impl Shell {
             ui.painter().icon(sign.center(), 16.0, icons::TRASH, quiet);
             let text = self.turn(place, rect(place.min.x + 36.0, place.min.y, wide - 42.0, place.height()));
             self.write(ui, text, word, style, quiet);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, place, word));
+            named(ui, &r, word);
             ui.focus_ring(r.id, place, 12.0);
             if r.clicked {
                 self.runner.history.clear();
@@ -413,5 +413,15 @@ mod tests {
         shell.run_line(" ".to_string(), false);
         wait(&mut shell);
         assert_eq!(shell.open, Some(View::Run));
+    }
+
+    #[test]
+    fn what_the_arrows_have_marked_is_heard() {
+        let mut shell = told::tests::desktop();
+        (shell.open, shell.runner) = (Some(View::Run), runner("m", 0, &["mpv", "mv"], &["mv a"]));
+        told::tests::go_through(&mut shell, View::Run);
+        shell.runner.step(true);
+        let parts = told::tests::go_through(&mut shell, View::Run);
+        assert!(parts.iter().any(|part| part.is_at && part.node.name == "mv a"), "{parts:?}");
     }
 }

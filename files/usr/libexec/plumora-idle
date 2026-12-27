@@ -39,7 +39,7 @@ warn=$((dim * 60))
 
 set -- -w before-sleep plumora-lock lock plumora-lock
 [ "$warn" = 0 ] || set -- "$@" timeout "$warn" 'plumora idle dim' resume 'plumora idle back'
-[ "$lock" = 0 ] || set -- "$@" timeout $((lock * 60)) plumora-lock
+[ "$lock" = 0 ] || set -- "$@" timeout $((lock * 60)) 'plumora-lock --saver'
 [ "$dark" = 0 ] || set -- "$@" timeout $((dark * 60)) "wlopm --off '*'" resume "wlopm --on '*'"
 # The desktop knows whether a program still works. Without a desktop nobody does.
 [ "$sleep" = 0 ] || set -- "$@" timeout $((sleep * 60)) 'plumora idle sleep || systemctl suspend' \

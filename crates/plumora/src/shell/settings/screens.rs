@@ -27,6 +27,7 @@ impl Shell {
             let place = rect(left, area.center().y - tall / 2.0, wide, tall).shrink(3.0);
             let r = spot(ui, ("screen", index), place, false);
             let is_chosen = index == self.settings.screen;
+            is_a(ui, &r, Role::Radio, |node| node.selected(is_chosen));
             let ground = if is_chosen { self.tint() } else { ui.surface.strong_fill() };
             ui.painter().fill(place, 8.0, ground.fade(if screen.on { 1.0 } else { 0.5 }));
             if is_chosen {

@@ -26,6 +26,9 @@ impl Desktop {
             }
             parts.pop();
         }
+        if self.shell.is_locked && crate::shows_something(&parts) {
+            return;
+        }
         match parts[..] {
             ["menu"] => {
                 self.shell.use_bar_with(Part::Start);
@@ -52,6 +55,11 @@ impl Desktop {
             ["keyboard"] => self.shell.toggle_board(),
             ["tray"] => self.shell.toggle_tray(),
             ["turning"] => self.shell.toggle_turning(),
+            ["bar"] => {
+                self.shell.leave_popups();
+                (self.shell.open, self.shell.is_in_bar) = (None, !self.shell.is_in_bar);
+            }
+            ["screen-reader"] => self.shell.toggle_reader(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
             ["read-again"] => self.shell.read_again(),
@@ -98,6 +106,18 @@ impl Desktop {
             }
             ["fast", program] => self.shell.start_by_name(program, true),
             ["windows", place] => return self.tell_windows(place),
+            // For the lock screen. It is told by the worker, because the messages may be in use.
+            ["missed", place, since] => {
+                let (place, since) = (std::path::PathBuf::from(place), since.parse());
+                if let (true, Ok(since)) = (crate::lock::missed::is_place(&place), since) {
+                    let tell = move || {
+                        let text = crate::lock::missed::all(since);
+                        _ = UnixDatagram::unbound().and_then(|own| own.send_to(text.as_bytes(), place));
+                    };
+                    self.shell.worker.tell("missed", tell);
+                }
+                return;
+            }
             ["workspace", number] => {
                 let first = self.shell.spaces.first().map_or(0, |space| space.screen);
                 // Each screen can have workspaces of its own.
@@ -129,6 +149,21 @@ impl Desktop {
                 }
             }
             ["leave", way] => self.shell.leave_by_word(way),
+            ["extension", "install", path] => self.shell.install_extra(path.into()),
+            ["extension", "damaged", id, name] => self.shell.tell_damaged(id, name),
+            ["extension", "remove", id] => self.shell.remove_extra(id),
+            ["extension", what @ ("on" | "off"), id] => self.shell.wish_extra(id, what == "on"),
+            ["extension", "files", id, action, ref files @ ..] => {
+                self.shell.do_with_files(id, action, files.iter().map(Into::into).collect());
+            }
+            ["extensions"] => self.shell.show_extensions(),
+            ["things"] => self.shell.show_things_page(None),
+            ["things", "add", kind] => self.shell.add_thing_by_name(kind, ""),
+            ["things", "add", kind, what] => self.shell.add_thing_by_name(kind, what),
+            ["things", "remove", id] => id.parse().map(|id| self.shell.remove_thing(id)).unwrap_or_default(),
+            ["things", "photo", id, path] => {
+                id.parse().map(|id| self.shell.set_photo(id, path)).unwrap_or_default();
+            }
             ["card", picture, text] => self.shell.show_card(picture, text),
             _ => return,
         }
@@ -137,10 +172,8 @@ impl Desktop {
 
     /// Answers a program of the same person: only that one can listen in this folder.
     fn tell_windows(&self, place: &str) {
-        let Some(own) = crate::socket() else { return };
         let place = std::path::Path::new(place);
-        let name = place.file_name().and_then(|name| name.to_str()).unwrap_or_default();
-        if place.parent() != own.parent() || !name.starts_with(crate::ANSWER) {
+        if !crate::lock::missed::is_place(place) {
             return;
         }
         let clean = |text: &str| text.replace(|c: char| c.is_control(), " ");

@@ -264,9 +264,10 @@ impl Shell {
     }
 
     /// NetworkManager asks for a password.
-    fn be_asked_for_network(&mut self) {
+    pub(super) fn be_asked_for_network(&mut self) {
         self.follow_networks();
-        if self.networks.question.is_some() {
+        // Behind the lock nobody would see it.
+        if self.networks.question.is_some() && !self.is_locked {
             self.networks.wipe();
             self.networks.is_new = true;
             if !self.sees_networks() {
@@ -908,5 +909,19 @@ mod tests {
         for page in ["", "https://a.example/", "file:///etc/passwd", "http://a b", "--help", "http://a/'x"] {
             assert_eq!(page_of_portal(page), "http://nmcheck.gnome.org/", "{page}");
         }
+    }
+
+    #[test]
+    fn everything_in_the_list_can_be_heard() {
+        let shell = &mut with(world::tests::at_home());
+        told::tests::go_through(shell, View::Quick);
+        for net in shell.networks.lists.nets.clone() {
+            let entry = Entry::Net(net.ssid.clone(), net.guard);
+            shell.networks.failure = Some((entry.clone(), Failure::Refused));
+            shell.networks.chosen = Some(entry);
+            told::tests::go_through(shell, View::Quick);
+        }
+        shell.networks.chosen = Some(Entry::Hidden);
+        told::tests::go_through(shell, View::Quick);
     }
 }

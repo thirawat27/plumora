@@ -1,7 +1,7 @@
 //! How the icons on the desktop look.
 
 use super::*;
-use alovira::{AccessNode, Role};
+use alovira::access::AccessRequest;
 
 /// The memory of the interface for their pictures.
 const PICTURES: &str = "icons";
@@ -39,6 +39,7 @@ impl Shell {
             let item = self.desk.items[index].clone();
             let place = moved_by(self.cell_place(cell).shrink(2.0), shift);
             let id = ui.name(&item.key);
+            let is_wanted = ui.ctx.take_access(id, |asked| matches!(asked, AccessRequest::Click)).is_some();
             let r = ui.interact(id, place, Sense::Drag);
             let at = in_room(r.pointer.unwrap_or(r.rect.center()));
             let is_moved = self.follow_hand(ui, &item, &r, at) || self.is_carried(&item.key);
@@ -61,7 +62,14 @@ impl Shell {
                 ui.painter().stroke(place, 10.0, 2.0, accent);
             }
             let name = self.name_of_item(&item);
-            ui.describe(|| AccessNode::new(id, Role::ListItem, place, name).selected(is_chosen));
+            told::tell(ui, (id, place), Role::ListItem, &name, |node| node.selected(is_chosen));
+            if is_at {
+                told::is_at(ui, id);
+            }
+            if is_wanted {
+                self.choose_only(&item.key);
+                self.open_item(&item, at);
+            }
             let picture = self.image_of(ui, &mut pictures, &item);
             used.extend(picture.map(|(image, _)| image));
             let is_cut = self.desk.clip.is_cut && self.desk.clip.paths.contains(&item.path);
@@ -140,7 +148,7 @@ impl Shell {
             if self.desk.bright { (clock::DARK_INK, Color::WHITE) } else { (Color::WHITE, clock::DARK_INK) };
         let mut line = |by: Vec2, color: Color| {
             let place = rect(place.min.x + by.x, place.min.y + by.y, place.width(), place.height());
-            write(ui, place, text, name_style(), color, 0.5);
+            draw_text(ui, place, text, name_style(), color, 0.5);
         };
         for step in 0..8 {
             let (down, right) = (step as f32 * std::f32::consts::TAU / 8.0).sin_cos();

@@ -1,12 +1,55 @@
-//! The look of the lock screen, which is that of the login: gtklock reads it from these files.
-//! It locks and asks for the password itself, and without these files it has the look of the system.
+//! The lock screen. `guard` keeps it there, `pam` checks the password in a process of its own, and
+//! `wayland/lock.rs` shows it. How it holds is in `docs/superpowers/specs/2026-12-28-lock-screen-design.md`.
+//!
+//! What stands here is the look of gtklock, which takes its place if it cannot start. It is that of the login:
+//! gtklock reads it from these files. It locks and asks for the password itself, and without them it has
+//! the look of the system.
 
 use crate::login::{face_of, people};
 use crate::shell::Now;
 use crate::style::{Style, to_hex, write_color};
 use crate::words::{LANGUAGES, Language, Word};
-use std::os::unix::fs::MetadataExt;
+use rustix::fd::OwnedFd;
+use std::error::Error;
+use std::fs::File;
+use std::io::IsTerminal;
+use std::os::unix::fs::FileTypeExt;
 use std::path::{Path, PathBuf};
+
+pub mod guard;
+pub mod missed;
+pub mod pam;
+pub mod secret;
+pub mod talk;
+
+/// One of the processes that make up the lock. Its input and output lead to the one that has started it, and
+/// nothing that it starts gets them.
+pub fn part(name: &str, words: &[String]) -> Result<(), Box<dyn Error>> {
+    guard::hide(match name {
+        "lock-guard" => c"plumora-guard",
+        "lock-screen" => c"plumora-locked",
+        _ => c"plumora-check",
+    });
+    let nothing = File::options().read(true).write(true).open("/dev/null")?;
+    let input = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stdin(), 3)?;
+    let output = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stdout(), 3)?;
+    rustix::stdio::dup2_stdin(&nothing)?;
+    rustix::stdio::dup2_stdout(&nothing)?;
+    // A terminal or a program that listens can go, and then every word would end this process.
+    let errors: OwnedFd = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stderr(), 3)?;
+    let errors = File::from(errors);
+    if errors.is_terminal() || errors.metadata().is_ok_and(|it| it.file_type().is_fifo()) {
+        rustix::stdio::dup2_stderr(&nothing)?;
+    }
+    match name {
+        "lock-guard" => guard::keep(words, input, output),
+        "lock-screen" => crate::wayland::lock::run(words, input),
+        _ => {
+            pam::check(input);
+            Ok(())
+        }
+    }
+}
 
 const SYSTEM: &str = "/etc/xdg/plumora/gtklock";
 
@@ -15,19 +58,18 @@ const SYSTEM: &str = "/etc/xdg/plumora/gtklock";
 pub fn is_there() -> bool {
     let own = rustix::process::getuid().as_raw();
     Path::new("/proc").read_dir().into_iter().flatten().flatten().any(|process| {
-        // That of somebody else who is logged in, too, is before another screen.
-        if process.metadata().map_or(true, |folder| folder.uid() != own) {
-            return false;
-        }
-        let words = std::fs::read(process.path().join("cmdline")).unwrap_or_default();
-        let mut words = words.split(|byte| *byte == 0).map(String::from_utf8_lossy);
-        let program = words.next().unwrap_or_default();
-        match program.rsplit('/').next() {
-            Some("gtklock") => true,
-            Some("plumora") => words.next().as_deref() == Some("lock"),
-            _ => false,
-        }
+        // Everything else about our own is hidden, also from this person.
+        std::fs::read_to_string(process.path().join("status")).is_ok_and(|status| is_lock(&status, own))
     })
+}
+
+/// Whether a process is a lock of the person with this number. That of somebody else who is logged in, too, is before
+/// another screen.
+fn is_lock(status: &str, own: u32) -> bool {
+    let value = |name: &str| status.lines().find_map(|line| line.strip_prefix(name));
+    let is_one =
+        value("Name:\t").is_some_and(|name| ["gtklock", "plumora-guard", "plumora-locked"].contains(&name));
+    is_one && value("Uid:\t").and_then(|uids| uids.split('\t').next()) == Some(&own.to_string())
 }
 
 /// Writes the settings, the layout and the colors into this folder, and tells where the settings are.

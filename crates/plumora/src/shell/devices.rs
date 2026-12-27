@@ -171,7 +171,7 @@ impl Shell {
     /// The button in the panel that holds the picture as it is.
     pub(super) fn show_turning(&mut self, ui: &mut Ui, place: Rect) {
         let r = spot(ui, "turning", place, !self.style.turns);
-        popups::named(ui, &r, self.say(Word::TurnsItself));
+        named(ui, &r, self.say(Word::TurnsItself));
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 19.0, icons::ROTATE_LEFT, color);
         if !self.style.turns {
@@ -347,7 +347,7 @@ impl Shell {
     pub(super) fn show_print_sign(&mut self, ui: &mut Ui, place: Rect) {
         let need = self.devices.prints.need();
         let r = spot(ui, "prints", place, false);
-        popups::named(ui, &r, self.say(need.map_or(Word::IsPrinting, word_of)));
+        named(ui, &r, self.say(need.map_or(Word::IsPrinting, word_of)));
         let (icon, color) = match need {
             Some(_) => (icons::PRINT_ALERT, ui.ctx.theme.warning),
             None => (icons::PRINT, ui.surface.text()),
@@ -404,7 +404,7 @@ impl Shell {
             self.write(ui, text(20.0), &state, TextStyle::new(12.0).max_lines(1), quiet);
             let place = self.turn(row, rect(row.max.x - 36.0, row.min.y + 4.0, 32.0, 32.0));
             let r = spot(ui, ("end print", job.number), place, false);
-            popups::named(ui, &r, &format!("{}: {name}", self.say(Word::Cancel)));
+            named(ui, &r, &format!("{}: {name}", self.say(Word::Cancel)));
             ui.painter().icon(place.center(), 16.0, icons::CLOSE, color);
             if r.clicked {
                 ended = Some(job.number);

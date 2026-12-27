@@ -1,7 +1,7 @@
 //! A month in the panel.
 
 use super::*;
-use alovira::{AccessNode, Role};
+use alovira::input::Key;
 
 impl Shell {
     pub(super) fn month(&mut self, ui: &mut Ui, area: Rect) {
@@ -10,7 +10,6 @@ impl Shell {
         }
         let now = Now::read();
         let (year, month) = now.month_after(self.turned);
-        let (first, days) = month_shape(year, month);
         let color = ui.surface.text();
         let title = self.turn(area, rect(area.min.x + 6.0, area.min.y, area.width() - 162.0, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold);
@@ -21,6 +20,7 @@ impl Shell {
             let place = rect(area.max.x - 34.0 - 36.0 * index as f32, area.min.y, 32.0, 32.0);
             let place = self.turn(area, place);
             let r = spot(ui, ("month", index), place, false);
+            named(ui, &r, self.say(if way > 0 { Word::NextMonth } else { Word::LastMonth }));
             let icon = if self.language.starts_right() { turned } else { icon };
             ui.painter().icon(place.center(), 17.0, icon, color);
             if r.clicked {
@@ -31,6 +31,9 @@ impl Shell {
 
         let place = self.turn(area, rect(area.max.x - 112.0, area.min.y, 32.0, 32.0));
         let r = spot(ui, "messages", place, false);
+        let count = self.messages.len();
+        let name = if count > 0 { format!(", {count}") } else { String::new() };
+        named(ui, &r, &(self.say(Word::Messages).to_string() + &name));
         let icon = if self.quiet { icons::BELL_OFF } else { icons::BELL };
         ui.painter().icon(place.center(), 17.0, icon, color);
         if self.has_news() {
@@ -44,6 +47,18 @@ impl Shell {
         let place = rect(area.max.x - 148.0, area.min.y, 32.0, 32.0);
         self.drives_button(ui, self.turn(area, place));
 
+        if let Some(day) = self.days(ui, area, self.turned, true) {
+            self.plans.day = Some(day);
+        }
+    }
+
+    /// The days of a month below its name, which comes so many months after this one. Tells which of them
+    /// was opened, where they can be.
+    pub(super) fn days(&self, ui: &mut Ui, area: Rect, turned: i64, can_open: bool) -> Option<i64> {
+        let now = Now::read();
+        let (year, month) = now.month_after(turned);
+        let (first, days) = month_shape(year, month);
+        let color = ui.surface.text();
         // Lower on a low screen: the names of the days and up to six weeks have to fit.
         let high = ((area.height() - 36.0) / 7.0).min(30.0);
         // The numbers of the weeks have a narrow column of their own before the days.
@@ -68,28 +83,48 @@ impl Shell {
             let week = dates::week(year, month, thursday).to_string();
             write(ui, self.turn(area, place), &week, TextStyle::new(10.5), quiet, 0.5);
         }
+        // The arrows go from day to day for those who hear them.
+        let days_place = Rect::from_min_max(cell(0, 1).min, cell(6, 6).max);
+        let place = self.turn(area, days_place);
+        let begin = if turned == 0 { now.day as usize - 1 } else { 0 };
+        let title = self.language.month(year, month);
+        let onward = if self.language.starts_right() { Key::Left } else { Key::Right };
+        let marked =
+            told::walk(ui, &title, place, (begin, days as usize, 7), onward).map(|day| day as u32 + 1);
+        let mut opened = None;
         for day in 1..=days {
             let index = empty + day as usize - 1;
             let place = self.turn(area, cell(index % 7, 1 + index / 7));
-            let today = day == now.day && self.turned == 0;
-            let r = spot(ui, ("day", day), place, false);
-            ui.describe(|| {
-                let number = crate::agenda::day_of(year, month, day.into());
-                let date = Now::at(number * 86_400).date(dates::FULL, &self.language);
-                AccessNode::new(r.id, Role::Button, r.rect, date)
-            });
-            if r.clicked {
-                self.plans.day = Some(crate::agenda::day_of(year, month, day.into()));
+            let today = day == now.day && turned == 0;
+            let mut own = ui.id().with(("day", day));
+            if can_open {
+                // Who hears them goes there with the arrows, and not with the Tab key from one to the next.
+                let is_heard = ui.ctx.accessibility();
+                let r = if is_heard { pointer_spot } else { spot }(ui, ("day", day), place, false);
+                own = r.id;
+                if r.clicked || marked == Some(day) && ui.ctx.input.take_key(Key::Enter) {
+                    opened = Some(crate::agenda::day_of(year, month, day.into()));
+                }
             }
             if today {
                 let mark = Rect::from_center_size(place.center(), Vec2::splat(high.min(28.0)));
                 ui.painter().fill(mark, Corners::Capsule, accent);
             }
             let color = if today { accent.contrasting() } else { color };
+            if marked == Some(day) {
+                ui.painter().stroke(place, 8.0, 2.0, accent);
+            }
+            told::tell(ui, (own, place), Role::ListItem, "", |mut node| {
+                let weekday = (first + day as usize - 1) % 7;
+                let date = dates::Date { year, month, day, weekday };
+                node.name = dates::write(dates::FULL, &self.language, date);
+                node.selected(marked == Some(day))
+            });
             write(ui, place, &day.to_string(), TextStyle::new(13.0), color, 0.5);
             let count = self.count_on(year, month, day.into());
             self.show_points(ui, place, count, if today { color } else { accent });
         }
+        opened
     }
 }
 

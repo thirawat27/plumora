@@ -264,6 +264,10 @@ impl Shell {
         (WIDTH, 2.0 * 24.0 + HEAD + list + buttons + links)
     }
 
+    pub(super) fn name_of_leave(&self) -> String {
+        self.leaving.now.as_ref().map_or(String::new(), |leave| self.say(leave.end.face().2).to_string())
+    }
+
     pub(super) fn show_leave(&mut self, ui: &mut Ui) {
         let Some(leave) = &self.leaving.now else { return };
         let (end, step) = (leave.end, leave.step.clone());

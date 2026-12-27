@@ -9,6 +9,7 @@ use crate::style::{self, Style};
 use crate::words::{LANGUAGES, Language, Word};
 use crate::worker::Worker;
 use crate::{letters, look};
+use alovira::access::Role;
 use alovira::icons;
 use alovira::prelude::*;
 use std::cell::RefCell;
@@ -29,6 +30,7 @@ mod card;
 pub mod changes;
 mod choices;
 mod clock;
+mod column;
 mod compare;
 mod computer;
 mod deeds;
@@ -37,12 +39,14 @@ mod devices;
 mod drives;
 mod emoji;
 mod energy;
+mod extras;
 mod frost;
 mod inbox;
 mod kept;
 pub mod leave;
 mod letter;
 pub mod level;
+mod locked;
 pub mod media;
 mod messages;
 mod motion;
@@ -68,7 +72,9 @@ mod sounds;
 mod spaces;
 mod stage;
 mod start;
+mod things;
 mod timer;
+pub mod told;
 mod tray;
 
 pub use bar::show_battery;
@@ -78,14 +84,17 @@ pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
 pub use desk::{Clip, Errand, IconsFace, Over, forget_pictures};
+use extras::Popup;
 pub use kept::{keep, keep_in, keep_secret, kept};
+pub use locked::{Deed, Locked, SaverLook, is_bright_above, looks};
+pub use media::{clean, hear_changes};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
-use paper::Output;
-pub use paper::{Painted, Paper, convert, is_bright, is_bright_below_icons};
+pub use paper::Output;
+pub use paper::{Painted, Paper, convert, is_bright, is_bright_behind, is_bright_below_icons};
 use parts::*;
-pub use parts::{decode_png, label, picture, read_png, spot, width_of, write};
+pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -93,6 +102,8 @@ pub use run::COMPLETE;
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
+pub use things::{GHOST, ThingFace, forget_thing};
+use told::{announce, group, is_a, named, passage};
 pub use tray::{read_wishes, write_wishes};
 
 /// Space around everything that floats, in which its shadow falls.
@@ -103,7 +114,7 @@ pub const BAR_ZONE: f32 = BAR_HEIGHT + MARGIN;
 const BUTTON: f32 = 44.0;
 const ROW: f32 = 48.0;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum View {
     Wallpaper,
     /// The files on the desktop.
@@ -145,6 +156,10 @@ pub enum View {
     Tray,
     /// What a sign says, while the pointer rests on it.
     Tip,
+    /// What an extension shows when it is clicked, or the menu of a thing on the desktop.
+    Extra,
+    /// Something on the desktop with this number.
+    Thing(u32),
 }
 
 /// A window of a program.
@@ -214,6 +229,11 @@ pub struct Shell {
     strangers: RefCell<HashMap<String, Option<PathBuf>>>,
     pub wishes: Vec<Wish>,
     pub open: Option<View>,
+    /// Whether the bar has the keyboard.
+    pub is_in_bar: bool,
+    pub reader: crate::reader::Reader,
+    /// Whether the lock is before the screen, so that nothing may be read out.
+    pub is_locked: bool,
     pub dark: bool,
     /// Whether the rest of Undora OS is there, and not only its desktop on another Debian.
     whole: bool,
@@ -360,10 +380,14 @@ pub struct Shell {
     card: Option<(PathBuf, String)>,
     /// There before a session, and then it is all there is.
     pub login: Option<Login>,
+    /// There while the screen is locked, in a process of its own.
+    pub locked: Option<Locked>,
     /// Asks other programs, for which nobody who draws can wait.
     pub worker: Worker,
     /// The signs of programs that run in the background.
     pub tray: tray::Tray,
+    pub extras: extras::Extras,
+    pub things: things::Things,
 }
 
 impl Shell {
@@ -378,6 +402,7 @@ impl Shell {
             menu: start::Menu::kept(),
             network: network().into(),
             battery: battery(),
+            things: things::kept_things(),
             ..Self::before_login()
         };
         shell.follow_hands(&crate::system::Hands::read());
@@ -445,7 +470,8 @@ impl Shell {
         let (width, height) = match view {
             View::Wallpaper | View::Login | View::Overview => return (0, 0),
             // It is there before the size of the screen is known, and fits on every one.
-            View::Clock => return ((400.0 + 2.0 * MARGIN) as u32, (112.0 + 2.0 * MARGIN) as u32),
+            View::Clock => return self.thing_size(crate::things::CLOCK),
+            View::Thing(id) => return self.thing_size(id),
             View::Popups => return self.popups_size(),
             View::Bar => {
                 let bar = self.bar_now();
@@ -460,7 +486,8 @@ impl Shell {
                 if self.brightness.is_some() { 670.0 } else { 626.0 }
                     + self.media_height()
                     + self.prints_height()
-                    + self.height_of_watchers(),
+                    + self.height_of_watchers()
+                    + self.extra_tiles_height(),
             ),
             View::Card => (420.0, 520.0),
             View::Page => self.page_size(),
@@ -470,12 +497,13 @@ impl Shell {
             View::Settings => (920.0, 620.0),
             View::Level => (300.0, 52.0),
             View::Emoji => (430.0, 440.0),
-            View::Sheet => (900.0, 640.0),
+            View::Sheet => (900.0, 666.0),
             View::Run => run::SIZE,
             View::Board => self.board_size(),
             View::Tray => self.tray_size(),
             View::Tip => self.tip_size(),
             View::Clicks => Self::clicks_size(),
+            View::Extra => self.popup_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
         (fit(width, self.room().x), fit(height, high))
@@ -586,6 +614,8 @@ impl Shell {
             View::Tray => ("tray", 8.0.into(), Self::show_tray_popup),
             View::Tip => ("tip", (12.0, 6.0).into(), Self::show_tip),
             View::Clicks => ("clicks", 8.0.into(), Self::show_clicks),
+            View::Extra => ("extra", 16.0.into(), Self::show_extra),
+            View::Thing(id) => return self.show_thing(ui, id),
         };
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);
@@ -666,6 +696,7 @@ impl Shell {
 
     pub fn set_dark(&mut self, on: bool) {
         self.dark = on;
+        self.tell_look();
         look::tell_programs(on, &self.style);
         self.follow_themes();
     }
@@ -697,6 +728,13 @@ mod tests {
         ctx.theme = theme(shell);
         let size = Viewport::new(vec2(width as f32, height as f32), 1.0);
         ctx.run(size, 0.0, events, |ctx| Ui::root(ctx, |ui| _ = shell.show(view, ui, false)))
+    }
+
+    /// One that tells what a screen reader would read.
+    pub(super) fn listener() -> Context {
+        let mut ctx = Context::default();
+        ctx.set_accessibility(true);
+        ctx
     }
 
     #[test]

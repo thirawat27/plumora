@@ -26,6 +26,7 @@ Requires: gsettings-desktop-schemas mate-polkit papirus-icon-theme pipewire-puls
 Requires: xdg-desktop-portal-wlr xkeyboard-config
 # These are loaded while it runs, so rpm does not see them.
 Requires: libEGL.so.1()(64bit) libvulkan.so.1()(64bit) libwayland-client.so.0()(64bit) libxkbcommon.so.0()(64bit)
+Requires: libpam.so.0()(64bit)
 %if 0%{?suse_version}
 # The letters of the languages that Plumora speaks.
 Requires: google-noto-sans-arabic-fonts google-noto-sans-armenian-fonts google-noto-sans-bengali-fonts
@@ -48,7 +49,7 @@ Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts
 Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
 Recommends: firefox galculator google-noto-sans-cjk-vf-fonts nm-connection-editor xarchiver
 %endif
-Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq gammastep gvfs iio-sensor-proxy mousepad
+Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq gammastep gvfs iio-sensor-proxy mousepad orca
 Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy switcheroo-control tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
 
 %description

@@ -12,7 +12,10 @@ impl Shell {
     pub fn show(&mut self, view: View, ui: &mut Ui, leaving: bool) -> bool {
         let (scale, way) = way_of(view, self.style.movement);
         let is_still = self.still
-            || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups);
+            || matches!(
+                view,
+                View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups | View::Thing(_)
+            );
         let there = presence(ui, Id::new("presence"), !leaving, is_still);
         let screen = ui.ctx.screen();
         // The point that stays where it is, near what has opened the view.
@@ -27,6 +30,7 @@ impl Shell {
         let scale = 1.0 - (1.0 - scale) * (1.0 - there);
         let shift = (fixed - ui.area().min) * (1.0 - scale) + vec2(0.0, way * (1.0 - there));
         let transform = Transform::scale(scale).around((0.0, 0.0)).shifted(shift);
+        told::begin(ui);
         ui.faded(there.clamp(0.0, 1.0), |ui| {
             if there == 1.0 || scale == 1.0 && shift == Vec2::ZERO {
                 self.view(view, ui, there);
@@ -34,6 +38,7 @@ impl Shell {
                 ui.transformed(transform, |ui| self.view(view, ui, there));
             }
         });
+        told::end(ui);
         !leaving || there > 0.03
     }
 
@@ -141,6 +146,7 @@ impl Shell {
         let ashes = self.closed();
         let style = TextStyle::new(13.0).max_lines(1);
         let title = self.say(Word::JustClosed);
+        group(ui, row, title);
         let wide = self.ashes_title(ui);
         ui.painter().fill(row, Corners::Capsule, ground);
         let color = ui.surface.secondary();
@@ -154,6 +160,7 @@ impl Shell {
             let left = row.min.x + wide + 48.0 * index as f32;
             let place = self.turn(row, rect(left, row.min.y + 4.0, 44.0, row.height() - 8.0));
             let r = spot(ui, ("ash", &app.id), place, false);
+            named(ui, &r, &app.name);
             let icon = lively(ui, &r, Rect::from_center_size(place.center(), Vec2::splat(30.0)));
             show_icon(ui, icon, app);
             if r.clicked {
@@ -182,6 +189,9 @@ impl Shell {
         }
         let is_up = self.turned_by > 0.0;
         self.turned_by = 0.0;
+        if self.turn_over_extra(at, Some(if is_up { 1 } else { -1 })) {
+            return;
+        }
         if self.bars.sounds.get(&self.bar_here()).is_some_and(|place| place.contains(at)) {
             return run(&["plumora", if is_up { "louder" } else { "quieter" }]);
         }
@@ -198,7 +208,7 @@ impl Shell {
 
     /// The wheel was pressed: another window of the program.
     pub fn press_wheel(&mut self, at: Vec2) {
-        if self.press_sign(at) {
+        if self.press_sign(at) || self.turn_over_extra(at, None) {
             return;
         }
         let app = self
@@ -262,12 +272,13 @@ pub(super) fn lively(ui: &mut Ui, r: &Response, place: Rect) -> Rect {
 fn way_of(view: View, movement: usize) -> (f32, f32) {
     let (scale, way) = match view {
         View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups => (1.0, 0.0),
+        View::Thing(_) => (1.0, 0.0),
         View::Bar => (1.0, 40.0),
         View::Overview => (1.0, 0.0),
         View::Card | View::Settings | View::Emoji | View::Sheet => (0.94, 0.0),
         View::Run | View::Page | View::Leave => (0.94, 0.0),
         View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
-        View::Tray | View::Tip | View::Clicks => (0.95, 12.0),
+        View::Tray | View::Tip | View::Clicks | View::Extra => (0.95, 12.0),
         View::Board => (1.0, 40.0),
     };
     let far = [0.0, 1.0, 2.0][movement];

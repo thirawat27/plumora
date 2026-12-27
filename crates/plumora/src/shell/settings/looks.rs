@@ -20,6 +20,7 @@ impl Shell {
             let x = area.min.x + (width + 14.0) * index as f32;
             let place = self.turn(area, rect(x, area.min.y, width, area.height()));
             let r = spot(ui, ("look", index), place, true);
+            is_a(ui, &r, Role::Radio, |node| node.selected(dark == self.dark));
             if dark == self.dark {
                 let accent = ui.ctx.theme.accent;
                 ui.painter().stroke(place, 12.0, 2.0, accent);
@@ -61,6 +62,8 @@ impl Shell {
                 }
                 None => self.style.picture == file && (index > 0 || self.style.ground.is_none()),
             };
+            let title = if index == 0 { self.say(Word::Ours).to_string() } else { capital(name) };
+            told::tell(ui, (r.id, r.rect), Role::Radio, &title, |node| node.selected(is_now));
             if is_now {
                 let accent = ui.ctx.theme.accent;
                 ui.painter().stroke(place.shrink(1.0), 12.0, 2.5, accent);
@@ -77,6 +80,7 @@ impl Shell {
 
     /// Colors to begin with, and at the end the way to every other one.
     pub(super) fn colors(&mut self, ui: &mut Ui, row: Rect, word: Word, colors: &[u32], now: u32, act: Act) {
+        group(ui, row, self.say(word));
         let end = self.name_of(ui, row, self.say(word));
         let color = ui.surface.text();
         let own = !colors.contains(&now);
@@ -86,6 +90,9 @@ impl Shell {
             let place = self.turn(end, rect(end.max.x - from_end, end.center().y - 16.0, 32.0, 32.0));
             let r = spot(ui, (word as usize, index), place, false);
             let is_now = colors.get(index).map_or(own, |color| *color == now);
+            let title =
+                colors.get(index).map_or(self.say(Word::OwnColor).to_string(), |color| write_color(*color));
+            told::tell(ui, (r.id, r.rect), Role::Radio, &title, |node| node.selected(is_now));
             let shown = colors.get(index).copied().unwrap_or(now);
             if index < colors.len() || own {
                 ui.painter().fill(place.shrink(5.0), Corners::Capsule, Color::hex(shown));
@@ -191,6 +198,12 @@ fn rainbow(ui: &mut Ui, center: Vec2, radius: f32) {
         let start = turn * part as f32;
         ui.painter().arc(center, radius / 2.0, radius, start, turn * 1.1, [color; 2]);
     }
+}
+
+/// The name of one of our wallpapers is that of its file.
+fn capital(name: &str) -> String {
+    let mut letters = name.chars();
+    letters.next().map_or(String::new(), |first| first.to_uppercase().chain(letters).collect())
 }
 
 #[cfg(test)]

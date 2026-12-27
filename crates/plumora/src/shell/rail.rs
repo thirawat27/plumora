@@ -3,7 +3,7 @@
 use super::bars::Rail;
 use super::*;
 use crate::bars::{Bar, Part, Parts};
-use alovira::access::{AccessNode, Role};
+use alovira::access::Role;
 
 /// Between two parts.
 pub(super) const BETWEEN: f32 = 4.0;
@@ -48,6 +48,8 @@ pub(super) enum Piece {
     /// The signs with the clock right behind them, which are one button.
     Status,
     Doing(usize),
+    /// What an extension shows, by its place among them.
+    Extra(usize),
 }
 
 /// The pieces of the three groups of a bar, with what each needs along it.
@@ -103,6 +105,8 @@ impl Shell {
                             let long = if rail.upright { long.min(BUTTON) } else { long };
                             pieces.extend((long > 0.0).then_some((Piece::Doing(index), long)));
                         }
+                        let extras = self.extras_on_bar(ui, rail.long(), rail.upright);
+                        pieces.extend(extras.into_iter().map(|(index, long)| (Piece::Extra(index), long)));
                         continue;
                     }
                     // They share what is left.
@@ -148,6 +152,7 @@ impl Shell {
         }
         let all = [0, 1, 2].map(|group| pieces[group].iter().map(|(_, long)| long + BETWEEN).sum());
         let (mut has_row, mut has_signs) = (false, false);
+        self.extras.places.remove(&self.bar_here());
         for (group, mut start) in pieces.into_iter().zip(starts(long, all)) {
             for (piece, long) in group {
                 match piece {
@@ -174,11 +179,13 @@ impl Shell {
         if !has_signs {
             self.show_tray(ui, rail, 0.0, &tray::Shown::default());
         }
+        extras::tidy_images(ui);
     }
 
     fn draw_piece(&mut self, ui: &mut Ui, piece: Piece, rail: Rail, place: Rect, texts: &(String, String)) {
         match piece {
             Piece::Doing(index) => (DOINGS[index].1)(self, ui, place),
+            Piece::Extra(index) => self.show_extra_on_bar(ui, rail, place, index),
             Piece::Status | Piece::Part(Part::Signs | Part::Clock) => {
                 self.show_panel_button(ui, piece, rail, place, texts);
             }
@@ -214,6 +221,7 @@ impl Shell {
     ) {
         let name = if piece == Piece::Part(Part::Clock) { "bar clock" } else { "quick" };
         let r = spot(ui, name, place, self.is_open_here(View::Quick));
+        self.tell_status(ui, &r, texts);
         let sound = match piece {
             _ if rail.upright => self.show_upright(ui, piece, place),
             Piece::Status => Some(self.show_status(ui, place, texts)),
@@ -327,7 +335,7 @@ impl Shell {
             let name = names.get((space.number as usize).wrapping_sub(1)).filter(|name| !name.is_empty());
             let name =
                 name.cloned().unwrap_or_else(|| format!("{} {}", self.say(Word::SpacesPage), space.number));
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name).selected(space.active));
+            told::tell(ui, (r.id, r.rect), Role::Button, &name, |node| node.selected(space.active));
             if r.clicked && !space.active {
                 chosen = Some(Wish::Go(space.screen, space.number));
             }
@@ -340,8 +348,7 @@ impl Shell {
         let r = spot(ui, "show desktop", place, false);
         let sign = lively(ui, &r, Rect::from_center_size(place.center(), Vec2::splat(28.0)));
         show_drawing(ui, sign, "folder-desktop");
-        let name = self.say(Word::ShowDesktop);
-        ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name));
+        named(ui, &r, self.say(Word::ShowDesktop));
         if r.clicked {
             self.clear_desktop();
         }
@@ -368,6 +375,9 @@ impl Shell {
 
     fn show_board_button(&mut self, ui: &mut Ui, place: Rect) {
         let r = spot(ui, "board", place, self.board.is_some());
+        told::tell(ui, (r.id, r.rect), Role::Button, self.say(Word::ScreenKeys), |node| {
+            node.toggled(self.board.is_some())
+        });
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 19.0, icons::KEYBOARD, color);
         if r.clicked {

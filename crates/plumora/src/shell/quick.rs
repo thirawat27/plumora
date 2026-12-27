@@ -30,13 +30,19 @@ impl Shell {
         let height = self.media_height();
         let height = if top + height > area.max.y { 0.0 } else { height };
         if height > 0.0 {
-            self.show_media(ui, area, top);
+            self.show_media(ui, area, top, true);
         }
         let top = top + height;
         let height = self.prints_height();
         let height = if top + height > area.max.y { 0.0 } else { height };
         if height > 0.0 {
             self.show_prints(ui, area, top);
+        }
+        let top = top + height;
+        let height = self.extra_tiles_height();
+        let height = if top + height > area.max.y { 0.0 } else { height };
+        if height > 0.0 {
+            self.extra_tiles(ui, area, top);
         }
         let top = top + height + 12.0;
         // Less than a title and a message has no room.
@@ -90,6 +96,10 @@ impl Shell {
             let corner = area.min + vec2((width + 8.0) * (index % 2) as f32, 60.0 * (index / 2) as f32);
             let place = self.turn(area, rect(corner.x, corner.y, width, 52.0));
             let (r, color) = tile(ui, ("tile", index), place, on);
+            // The others lead to a program, or go from one way to the next.
+            if index == 3 {
+                told::tell(ui, (r.id, r.rect), Role::Switch, self.say(name), |node| node.toggled(on));
+            }
             let sign = self.turn(place, rect(place.min.x + 12.0, place.min.y, 18.0, 52.0));
             match icon {
                 Some(icon) => ui.painter().icon(sign.center(), 18.0, icon, color),
@@ -127,6 +137,9 @@ impl Shell {
             let corner = vec2((width + 8.0) * (index % 3) as f32, 66.0 * (index / 3) as f32);
             let place = self.turn(area, rect(area.min.x + corner.x, top + corner.y, width, 58.0));
             let (r, color) = tile(ui, ("button", index), place, on);
+            if matches!(button, Button::Dark | Button::Night | Button::Airplane) {
+                is_a(ui, &r, Role::Switch, |node| node.toggled(on));
+            }
             ui.painter().icon(vec2(place.center().x, place.min.y + 20.0), 19.0, icon, color);
             let text = rect(place.min.x + 4.0, place.min.y + 34.0, width - 8.0, 18.0);
             label(ui, text, self.say(name), TextStyle::new(12.0).max_lines(1), color, 0.5);
@@ -141,6 +154,7 @@ impl Shell {
         let color = ui.surface.text();
         let sign = self.turn(area, rect(area.min.x, top, 36.0, 36.0));
         let r = spot(ui, "sound", sign, false);
+        told::tell(ui, (r.id, r.rect), Role::Switch, self.say(Word::Mute), |node| node.toggled(self.muted));
         ui.painter().icon(sign.center(), 19.0, self.volume_icon(), color);
         if r.clicked {
             self.mute_way(false);
@@ -150,6 +164,7 @@ impl Shell {
         let less = if self.brightness.is_none() { beside } else { 0.0 };
         let end = self.turn(area, rect(area.max.x - 32.0 - less, top + 2.0, 32.0, 32.0));
         let r = spot(ui, "more sound", end, false);
+        named(ui, &r, self.say(Word::Mixer));
         let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
         ui.painter().icon(end.center(), 16.0, way, color);
         if r.clicked {

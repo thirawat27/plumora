@@ -253,6 +253,11 @@ impl Shell {
     }
 
     pub fn tell_locked(&mut self, on: bool) {
+        self.is_locked = on;
+        if !on {
+            // It has waited, or its time is over.
+            self.be_asked_for_network();
+        }
         let table = self.energy.table.clone();
         self.worker.tell("locked", move || table.tell_locked(on));
     }
@@ -445,6 +450,7 @@ impl Shell {
     /// The cup on the bar, for as long as the person wants the computer to stay awake.
     pub(super) fn show_cup(&mut self, ui: &mut Ui, place: Rect) {
         let r = spot(ui, "awake", place, false);
+        named(ui, &r, self.say(Word::StayAwake));
         let accent = ui.ctx.theme.accent;
         ui.painter().icon(place.center(), 19.0, icons::COFFEE, accent);
         if r.clicked {
@@ -467,6 +473,7 @@ impl Shell {
         let color = ui.surface.text();
         let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
         let r = spot(ui, "back", back, false);
+        named(ui, &r, self.say(Word::Back));
         let turned = self.language.starts_right();
         ui.painter().icon(
             back.center(),
@@ -483,6 +490,7 @@ impl Shell {
         // The rest is on its page.
         let way = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
         let r = spot(ui, "energy settings", way, false);
+        named(ui, &r, self.say(Word::Settings));
         ui.painter().icon(way.center(), 17.0, icons::GEAR, color);
         if r.clicked {
             self.toggle(View::Settings);
@@ -592,6 +600,7 @@ impl Shell {
         let ground = ui.surface.fill().fade(0.6);
         ui.painter().fill(row, 10.0, ground);
         let r = spot(ui, ("asker", asker.process), row, false);
+        is_a(ui, &r, Role::Switch, |node| node.toggled(asker.allowed));
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
         let sign = self.turn(row, rect(row.min.x + 10.0, row.min.y, 22.0, row.height()));
         ui.painter().icon(
@@ -782,5 +791,14 @@ mod tests {
         assert_eq!(shell.name_of_device(&device), "UPS");
         shell.energy.supply = Some(Supply { devices: vec![device; 3], ..Default::default() });
         assert_eq!(shell.energy_height(), least + CHOICE + HEAD + CHOICE + HEAD + 3.0 * LINE);
+    }
+
+    #[test]
+    fn the_list_in_the_panel_can_be_heard() {
+        let mut shell = told::tests::desktop();
+        let asker = Asker { process: 7, name: "Videos".into(), reason: "A film".into(), allowed: true };
+        (shell.energy.is_open, shell.energy.asked.askers) = (true, vec![asker]);
+        let parts = told::tests::go_through(&mut shell, View::Quick);
+        assert!(told::tests::has(&parts, Role::Switch, "Videos, A film"));
     }
 }

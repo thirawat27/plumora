@@ -72,7 +72,7 @@ impl Shell {
         let r = spot(ui, "back", back, false);
         let arrow = if self.language.starts_right() { icons::ARROW_RIGHT } else { icons::ARROW_LEFT };
         ui.painter().icon(back.center(), 18.0, arrow, color);
-        ui.describe(|| AccessNode::new(r.id, Role::Button, back, self.say(Word::Undo)));
+        named(ui, &r, self.say(Word::Undo));
         let is_left = r.clicked;
         let sign = self.turn(area, rect(area.min.x + 50.0, area.min.y + 6.0, 32.0, 32.0));
         if let Some(icon) = form.picture.as_deref().and_then(|path| picture(ui, path)) {
@@ -107,7 +107,7 @@ impl Shell {
             ui.painter().fill(save, 12.0, accent);
             write(ui, save, word, style, accent.contrasting(), 0.5);
             ui.focus_ring(r.id, save, 12.0);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, save, word));
+            named(ui, &r, word);
             is_saved = can_save && (r.clicked || entered);
         });
         let rest = rect(foot.min.x, foot.min.y, foot.width() - wide - 12.0, foot.height());
@@ -121,7 +121,7 @@ impl Shell {
             let place = self.turn(foot, rect(rest.min.x, rest.min.y, wide, rest.height()));
             let r = spot(ui, "set back", place, false);
             self.line(ui, place, icons::UNDO, text, color);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, place, text));
+            named(ui, &r, text);
             is_set_back = r.clicked;
         }
         if is_left {
@@ -194,7 +194,7 @@ impl Shell {
                 if let Some(icon) = picture(ui, path) {
                     ui.painter().image(Rect::from_center_size(place.center(), Vec2::splat(32.0)), 0.0, icon);
                 }
-                ui.describe(|| AccessNode::new(r.id, Role::Button, place, name.clone()));
+                named(ui, &r, name);
                 if r.clicked {
                     chosen = Some((name.clone(), path.clone()));
                 }
@@ -222,7 +222,7 @@ impl Shell {
         let switch = self.turn(row, rect(row.max.x - 52.0, row.min.y + 8.0, 44.0, 24.0));
         self.show_switch(ui, r.id, switch, form.now.shown);
         let is_on = form.now.shown;
-        ui.describe(|| AccessNode::new(r.id, Role::Switch, row, self.say(Word::ShowApp)).selected(is_on));
+        told::tell(ui, (r.id, row), Role::Switch, self.say(Word::ShowApp), |node| node.selected(is_on));
         if r.clicked {
             form.now.shown = !is_on;
         }

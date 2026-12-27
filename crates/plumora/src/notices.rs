@@ -297,18 +297,16 @@ pub fn set_quiet(on: bool) {
 }
 
 /// A message for the lock screen.
-#[cfg_attr(not(test), expect(dead_code, reason = "the lock screen will show them"))]
 #[derive(Clone, Debug, PartialEq)]
 pub struct Missed {
+    pub id: u32,
     pub sender: Sender,
     /// What it says, if the person allows its program to show that to everybody.
     pub words: Option<(String, String)>,
-    pub when: u64,
 }
 
 /// The messages that came after a time, in seconds since 1970, the newest first: for a lock screen that gives
 /// the time at which it began. In a process of its own it hears of them about a second later.
-#[expect(dead_code, reason = "the lock screen will show them")]
 pub fn missed(since: u64) -> Vec<Missed> {
     let read = || {
         let (mut store, rules) = (Store::default(), Rules::load());
@@ -327,7 +325,7 @@ fn missed_in(store: &Store, rules: &Rules, since: u64) -> Vec<Missed> {
     list.map(|message| {
         let is_public = rules.of(&message.sender.key).is_public;
         let words = is_public.then(|| (message.title.clone(), message.text.text.clone()));
-        Missed { sender: message.sender.clone(), words, when: message.when }
+        Missed { id: message.id, sender: message.sender.clone(), words }
     })
     .collect()
 }
@@ -358,8 +356,8 @@ mod tests {
         rules.set("a", 3, true);
         let words = Some(("Hello".to_string(), String::new()));
         let expected = [
-            Missed { sender: sender("b"), words: None, when: 9 },
-            Missed { sender: sender("a"), words, when: 5 },
+            Missed { sender: sender("b"), words: None, id: 2 },
+            Missed { sender: sender("a"), words, id: 1 },
         ];
         assert_eq!(missed_in(&store, &rules, 5), expected);
         assert!(missed_in(&store, &rules, 10).is_empty());

@@ -60,6 +60,7 @@ impl Shell {
             Page::Thunderbolt => self.look_at_thunder(),
             Page::Connections => self.begin_networks(),
             Page::Bar | Page::BarParts | Page::Care | Page::Desk => {}
+            Page::Extensions | Page::Things | Page::Lock => {}
             Page::Notifications => {
                 own.message_time = message_time();
                 own.message_corner = message_corner();

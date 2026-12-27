@@ -112,6 +112,8 @@ impl Shell {
         let Some(timer) = self.timer else { return };
         let left = Duration::from_secs(timer.end).saturating_sub(now());
         let r = spot(ui, "timer", place, false);
+        // Its time would be read out every second.
+        named(ui, &r, &format!("{} {}", self.say(Word::Timer), clock(timer.length)));
         let (color, accent, ground) = (ui.surface.text(), ui.ctx.theme.accent, ui.surface.fill());
         // A bar at the side has room for the sign alone. Its size makes parts of a point of its width.
         let is_narrow = place.width() < BUTTON + 2.0;

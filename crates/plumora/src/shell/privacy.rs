@@ -23,6 +23,14 @@ impl Shell {
     /// The sign on the bar. A click shows in the panel who it is.
     pub(super) fn show_watchers(&mut self, ui: &mut Ui, place: Rect) {
         let r = spot(ui, "watchers", place, false);
+        if ui.ctx.accessibility() {
+            let all: Vec<String> = self
+                .watchers()
+                .iter()
+                .map(|(name, _, camera)| self.words_of_watcher(name, *camera))
+                .collect();
+            named(ui, &r, &all.join(", "));
+        }
         let ground = Color::hex(0xC4500C);
         let pill = Rect::from_center_size(place.center(), vec2(place.width() - 4.0, 28.0));
         ui.painter().fill(pill, Corners::Capsule, ground);
@@ -59,6 +67,10 @@ impl Shell {
         found
     }
 
+    fn words_of_watcher(&self, name: &str, camera: bool) -> String {
+        self.say(if camera { Word::UsesCamera } else { Word::UsesMicrophone }).replace("{}", name)
+    }
+
     /// How much higher the panel is for them.
     pub(super) fn height_of_watchers(&self) -> f32 {
         match self.watchers().len() {
@@ -81,8 +93,7 @@ impl Shell {
                 Some(icon) => ui.painter().image(sign, 0.0, icon),
                 None => show_drawing(ui, sign, if camera { "camera" } else { "microphone" }),
             }
-            let word = if camera { Word::UsesCamera } else { Word::UsesMicrophone };
-            let text = self.say(word).replace("{}", &name);
+            let text = self.words_of_watcher(&name, camera);
             let place = self.turn(line, rect(line.min.x + 40.0, line.min.y, line.width() - 76.0, LINE - 4.0));
             self.label(ui, place, &text, TextStyle::new(12.5).max_lines(1), color);
             let end = self.turn(line, rect(line.max.x - 30.0, line.min.y, 20.0, LINE - 4.0));

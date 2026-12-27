@@ -5,7 +5,6 @@ use super::*;
 use crate::habits::Habits;
 use crate::places::Place;
 use crate::recent::Recent;
-use alovira::access::{AccessNode, Role};
 use alovira::input::Key;
 
 mod form;
@@ -115,9 +114,9 @@ pub(super) struct Menu {
 }
 
 /// Everything from which a list is made, and that can change while the menu is there: what is typed, the shelf,
-/// the columns, and how many programs, windows and files there are.
+/// the columns, how many programs, windows and files there are, and what extensions have found.
 #[derive(Clone, Debug, PartialEq)]
-struct Source(String, Shelf, usize, [usize; 3]);
+struct Source(String, Shelf, usize, [usize; 4]);
 
 /// A favorite in the hand.
 struct Held {
@@ -277,6 +276,9 @@ impl Shell {
             self.show_shelves(ui, column, &shelves);
         }
         self.menu.marked = self.menu.marked.min(found.entries.len().saturating_sub(1));
+        if !self.search.trim().is_empty() {
+            self.tell_found(ui, &found);
+        }
         let list = self.turn(area, list);
         self.show_found(ui, list, &found, has_moved);
         ui.painter().line(vec2(area.min.x, bottom), vec2(area.max.x, bottom), 1.0, line);
@@ -285,8 +287,10 @@ impl Shell {
 
     /// The list for what is typed, or the one of the shelf. It is made again when something of it is new.
     fn list(&mut self, columns: usize) -> Rc<Found> {
-        let counts = [self.apps.len(), self.windows.len(), self.files.count()];
-        let source = Source(self.search.trim().to_string(), self.shelf, columns, counts);
+        let wanted = self.search.trim().to_string();
+        self.ask_extras(&wanted.to_lowercase());
+        let counts = [self.apps.len(), self.windows.len(), self.files.count(), self.extras.finds];
+        let source = Source(wanted, self.shelf, columns, counts);
         if let Some((_, found)) = self.menu.found.as_ref().filter(|(known, _)| *known == source) {
             return found.clone();
         }
@@ -474,6 +478,9 @@ impl Shell {
                     if is_marked {
                         ui.painter().fill(place, 10.0, tint);
                     }
+                    if is_marked && self.menu.is_chosen {
+                        told::is_at(ui, r.id);
+                    }
                     let is_held = match (&self.menu.held, entry) {
                         (Some(held), Entry::App(app)) => held.moves && held.id == app.id,
                         _ => false,
@@ -515,6 +522,20 @@ impl Shell {
         }
     }
 
+    /// How much was found, and what the Enter key takes.
+    fn tell_found(&self, ui: &mut Ui, found: &Found) {
+        if !ui.ctx.accessibility() {
+            return;
+        }
+        match found.entries.first() {
+            Some(first) => {
+                let (name, count) = (self.name_of_entry(first), found.entries.len());
+                announce(ui, &format!("{name}. {}: {count}", self.say(Word::Results)));
+            }
+            None => announce(ui, self.say(Word::NothingFound)),
+        }
+    }
+
     /// Whether something else was typed since this was asked last.
     fn is_new_list(&self, ui: &mut Ui) -> bool {
         let id = Id::new("what was typed");
@@ -538,7 +559,7 @@ impl Shell {
             Entry::App(app) => spot(ui, ("start", &app.id), place, false),
             _ => spot(ui, ("other", index), place, false),
         };
-        ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.name_of_entry(entry)));
+        named(ui, &r, &self.name_of_entry(entry));
         if let (true, Entry::App(app), Some(at)) = (can_drag, entry, r.pointer) {
             if r.pressed {
                 self.menu.held = Some(Held { id: app.id.clone(), from: at, at, moves: false });
@@ -560,6 +581,10 @@ impl Shell {
             let top = column.min.y + step * index as f32;
             let place = self.turn(area, rect(column.min.x, top, column.width(), step - 2.0));
             let r = spot(ui, ("shelf", index), place, false);
+            is_a(ui, &r, Role::Tab, |node| node.selected(is_marked && self.shelf == shelf));
+            if self.menu.on_shelves && self.shelf == shelf {
+                told::is_at(ui, r.id);
+            }
             if is_marked && self.shelf == shelf {
                 ui.painter().fill(place, 10.0, tint);
                 if self.menu.on_shelves {
@@ -573,8 +598,6 @@ impl Shell {
             let text = self.turn(place, text);
             let name = self.say(shelf.name());
             self.label(ui, text, name, TextStyle::new(13.5).max_lines(1), color);
-            let is_on = is_marked && self.shelf == shelf;
-            ui.describe(|| AccessNode::new(r.id, Role::Tab, place, name).selected(is_on));
             if r.clicked {
                 self.shelf = shelf;
                 self.search.clear();
@@ -625,7 +648,7 @@ impl Shell {
                 let text = rect(place.min.x + 36.0, place.min.y, width - 46.0, place.height());
                 let style = TextStyle::new(13.0).max_lines(2);
                 self.write(ui, self.turn(place, text), self.say(word), style, color);
-                ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
+                named(ui, &r, self.say(word));
                 match way {
                     Out::Run(command) if r.clicked => {
                         self.open = None;
@@ -647,9 +670,8 @@ impl Shell {
             let place = rect(area.max.x - 40.0 - 44.0 * index as f32, area.min.y + 1.0, 40.0, 40.0);
             let place = self.turn(area, place);
             let r = spot(ui, ("foot", index), place, false);
+            named(ui, &r, self.say(if index == 0 { Word::ShutDown } else { Word::Settings }));
             ui.painter().icon(place.center(), 19.0, icon, color);
-            let word = [Word::Power, Word::Settings][index];
-            ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(word)));
             if r.clicked && index == 0 {
                 self.ending = true;
                 self.ask_ways_out();
@@ -772,5 +794,14 @@ mod tests {
         assert!(shell.menu.offer.is_some());
         assert!(shell.step_back() && shell.menu.offer.is_none());
         assert!(!shell.step_back());
+    }
+
+    #[test]
+    fn every_shelf_can_be_heard() {
+        let mut shell = told::tests::desktop();
+        for shelf in [Shelf::Favorites, Shelf::All, Shelf::Places, Shelf::Recent] {
+            shell.shelf = shelf;
+            told::tests::go_through(&mut shell, View::Start);
+        }
     }
 }

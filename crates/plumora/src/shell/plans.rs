@@ -265,7 +265,7 @@ impl Shell {
         let color = ui.surface.text();
         let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
         let r = spot(ui, "back", back, false);
-        popups::named(ui, &r, self.say(Word::Back));
+        named(ui, &r, self.say(Word::Back));
         let turned = self.language.starts_right();
         ui.painter().icon(
             back.center(),
@@ -288,7 +288,7 @@ impl Shell {
         }
         let place = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
         let r = spot(ui, "new appointment", place, false);
-        popups::named(ui, &r, self.say(Word::NewAppointment));
+        named(ui, &r, self.say(Word::NewAppointment));
         ui.painter().icon(place.center(), 17.0, icons::PLUS, color);
         if r.clicked {
             self.plans.form = Some(self.new_form(day));
@@ -348,7 +348,7 @@ impl Shell {
         if self.plans.leaving.as_deref() != Some(uid) {
             let place = self.turn(row, rect(row.max.x - 36.0, row.min.y + 4.0, 32.0, 32.0));
             let r = spot(ui, ("remove", index), place, false);
-            popups::named(ui, &r, &format!("{}: {title}", self.say(Word::Remove)));
+            named(ui, &r, &format!("{}: {title}", self.say(Word::Remove)));
             let color = ui.surface.text();
             ui.painter().icon(place.center(), 16.0, icons::TRASH, color);
             if r.clicked {

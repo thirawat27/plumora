@@ -38,6 +38,8 @@ impl Shell {
         self.write(ui, self.turn(area, title), lines.next().unwrap_or_default(), bold, color);
         let place = self.turn(area, rect(area.max.x - 34.0, area.min.y + 4.0, 34.0, 34.0));
         let r = spot(ui, "close", place, false);
+        named(ui, &r, self.say(Word::Close));
+        announce(ui, &text.replace('\n', ". "));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if r.clicked {
             self.open = None;

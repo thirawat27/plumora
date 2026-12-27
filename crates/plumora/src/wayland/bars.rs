@@ -68,13 +68,9 @@ impl Desktop {
         set_away(layer, stand.away);
     }
 
-    /// The large clock and the icons make room for bars that go away only below windows.
-    pub(super) fn stand_on_desk(&self, layer: &Larger, spot: Spot) {
-        let mut away = self.shell.away_on_desk(spot.screen);
-        if spot.view == View::Clock {
-            Edge::ALL.into_iter().for_each(|edge| *away.at(edge) += 12.0);
-        }
-        set_away(layer, away);
+    /// The icons make room for bars that go away only below windows. The things do the same, see `follow_things`.
+    pub(super) fn stand_on_desk(&self, layer: &Larger, screen: u32) {
+        set_away(layer, self.shell.away_on_desk(screen));
     }
 
     /// Opens the bars that the person wants, and closes the others.
@@ -100,11 +96,8 @@ impl Desktop {
             if there.as_ref() == Some(&wanted) {
                 continue;
             }
-            let is_on_desk = |pane: &&Pane| {
-                pane.spot.screen == screen && matches!(pane.spot.view, View::Clock | View::Icons)
-            };
-            for pane in self.panes.iter().filter(is_on_desk) {
-                self.stand_on_desk(&pane.layer, pane.spot);
+            for pane in self.panes.iter().filter(|pane| pane.spot == Spot::on(View::Icons, screen)) {
+                self.stand_on_desk(&pane.layer, screen);
                 pane.surface.commit();
             }
             let edges = |faces: &[Face]| faces.iter().map(|face| face.edge).collect::<Vec<_>>();
@@ -194,12 +187,15 @@ impl Desktop {
     /// Takes the bars away that nobody uses, if the person wants that. A few points of them stay at the edge,
     /// which the pointer finds.
     pub(super) fn tuck_bars(&mut self) {
-        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices | View::Tray));
+        let in_use = matches!(
+            self.shell.open,
+            Some(View::Start | View::Quick | View::Choices | View::Extra | View::Tray)
+        );
         let touched = self.touched.as_ref().map(|(spot, ..)| *spot);
         for screen in self.bars.open.iter().map(|(screen, _)| *screen).collect::<Vec<_>>() {
             for bar in self.shell.bars_on(screen).iter().filter(|bar| bar.hides != NEVER) {
                 let spot = Spot { view: View::Bar, screen, edge: bar.edge };
-                let is_at = self.pointed == Some(spot) || touched == Some(spot);
+                let is_at = [self.pointed, touched, self.reach.bar].contains(&Some(spot));
                 let is_used = in_use
                     && self.used.is_none_or(|used| used == screen)
                     && self.shell.is_bar_from(screen, bar.edge);

@@ -83,12 +83,15 @@ impl Shell {
             let whole =
                 self.turn(place, rect(place.min.x, place.min.y, place.width() - 38.0, place.height()));
             let r = spot(ui, ("nest", index), whole, false);
+            let names: Vec<&str> = nest.iter().map(|app| app.name.as_str()).collect();
+            named(ui, &r, &names.join(", "));
             for (at, app) in nest.iter().take(ICONS).enumerate() {
                 let icon = rect(place.min.x + 12.0 + 34.0 * at as f32, place.min.y + 9.0, 30.0, 30.0);
                 let icon = lively(ui, &r, self.turn(place, icon));
                 show_icon(ui, icon, app);
             }
             let x = spot(ui, ("forget", index), close, false);
+            named(ui, &x, self.say(Word::ForgetGroup));
             let color = ui.surface.secondary();
             ui.painter().icon(close.center(), 14.0, icons::CLOSE, color);
             if x.clicked {

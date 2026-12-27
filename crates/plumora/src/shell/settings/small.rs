@@ -100,7 +100,8 @@ impl Shell {
         if self.style.clock {
             let (width, height) = self.size(View::Clock);
             let clock = vec2(width as f32, height as f32);
-            let place = self.place_of_clock(screen, clock);
+            let corner = self.corner_of_desk(screen) + self.thing_corner(crate::things::CLOCK, screen);
+            let place = Rect::from_min_size(corner, clock);
             let bright = self.bright;
             drawn(ui, Id::new("small clock"), place, 1.0, &mut |ui, area| self.write_clock(ui, area, bright));
         }
@@ -108,6 +109,7 @@ impl Shell {
         let before = (self.here, self.bars.now);
         let sounds = std::mem::take(&mut self.bars.sounds);
         let places = std::mem::take(&mut self.places);
+        let extras = std::mem::take(&mut self.extras.places);
         let signs = self.begin_small_tray();
         self.here = screen;
         let mut all = Vec::new();
@@ -123,7 +125,7 @@ impl Shell {
         }
         self.end_small_tray(ui, signs);
         (self.here, self.bars.now) = before;
-        (self.bars.sounds, self.places) = (sounds, places);
+        (self.bars.sounds, self.places, self.extras.places) = (sounds, places, extras);
         all
     }
 

@@ -1,6 +1,7 @@
 //! The wallpaper: ours, a picture of the person, or one color.
 
 use super::*;
+use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_v1;
 
 /// A screen, and where it stands in the points of the desktop.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -9,6 +10,22 @@ pub struct Output {
     pub name: String,
     pub corner: [f64; 2],
     pub size: [f64; 2],
+}
+
+impl Output {
+    /// Takes over what the compositor says about it, and tells whether that is new.
+    pub fn learn(&mut self, event: zxdg_output_v1::Event) -> bool {
+        let before = self.clone();
+        match event {
+            zxdg_output_v1::Event::LogicalPosition { x, y } => self.corner = [x, y].map(f64::from),
+            zxdg_output_v1::Event::LogicalSize { width, height } => {
+                self.size = [width, height].map(f64::from)
+            }
+            zxdg_output_v1::Event::Name { name } => self.name = name,
+            _ => {}
+        }
+        *self != before
+    }
 }
 
 /// What a wallpaper is drawn from. It is drawn again only when something of this changes.
@@ -98,6 +115,11 @@ impl Shell {
         }
     }
 
+    /// All screens that there are, for the lock.
+    pub fn set_outputs(&mut self, outputs: Vec<Output>) {
+        self.outputs = outputs;
+    }
+
     /// What is known about a screen.
     pub fn output(&mut self, number: u32) -> &mut Output {
         let place = self.outputs.iter().position(|output| output.number == number).unwrap_or_else(|| {
@@ -141,6 +163,13 @@ impl Shell {
     }
 }
 
+/// The same behind the large clock, where the person has put it.
+pub fn is_bright_behind(pixels: &[u8], (width, height): (u32, u32), scale: f32, place: Rect) -> bool {
+    let at = |at: f32, most: u32| ((at.max(0.0) * scale) as u32).min(most);
+    let first = (at(place.min.x, width), at(place.min.y, height));
+    is_bright_at(pixels, width, first, (at(place.max.x, width), at(place.max.y, height)))
+}
+
 /// Whether a wallpaper is bright behind the large clock, which stands above the bar at the end.
 pub fn is_bright(pixels: &[u8], (width, height): (u32, u32), scale: u32) -> bool {
     let bottom = height.saturating_sub(BAR_ZONE as u32 * scale);
@@ -153,7 +182,12 @@ pub fn is_bright_below_icons(pixels: &[u8], (width, height): (u32, u32), scale: 
     is_bright_at(pixels, width, (0, 0), ((200 * scale).min(width), height))
 }
 
-fn is_bright_at(pixels: &[u8], width: u32, (left, top): (u32, u32), (right, bottom): (u32, u32)) -> bool {
+pub(super) fn is_bright_at(
+    pixels: &[u8],
+    width: u32,
+    (left, top): (u32, u32),
+    (right, bottom): (u32, u32),
+) -> bool {
     let (mut sum, mut count) = (0, 0);
     for y in (top..bottom).step_by(4) {
         for x in (left..right).step_by(4) {
@@ -256,6 +290,17 @@ fn draw_wallpaper(
         }
     }
     Some(cut)
+}
+
+/// A picture of the person, cut so that it fills a frame of this size. 8 bit RGBA.
+pub(super) fn photo(picture: &Path, size: (u32, u32)) -> Option<(u32, u32, Vec<u8>)> {
+    let read = || -> Result<_, Box<dyn std::error::Error>> {
+        let drawing = style::frame(picture, size, &Style::default(), style::Part::default())?;
+        let picture =
+            convert(std::process::Command::new("rsvg-convert").arg("--unlimited"), drawing.as_bytes())?;
+        decode_png(std::io::Cursor::new(picture), 64 << 20)
+    };
+    read().map_err(|error| eprintln!("{}: {error}", picture.display())).ok()
 }
 
 /// What a program makes of its input. It has to read all of it before it writes anything.

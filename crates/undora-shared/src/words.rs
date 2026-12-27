@@ -53,6 +53,7 @@ pub enum Word {
     FromCamera,
     LookHere,
     OnceMore,
+    NeedReader,
 }
 
 impl Word {
@@ -99,6 +100,7 @@ impl Word {
             Self::FromCamera => ["Take one with the camera", "ถ่ายด้วยกล้อง", "التقاط صورة بالكاميرا", "Eins mit der Kamera aufnehmen", "Hacer una con la cámara", "En prendre une avec la caméra", "Ambil dengan kamera", "Scattane una con la fotocamera", "カメラで撮る", "카메라로 찍기", "Tirar uma com a câmera", "Снять камерой", "Chụp bằng máy ảnh", "用摄像头拍一张"],
             Self::LookHere => ["Look into the camera…", "มองที่กล้อง…", "انظر إلى الكاميرا…", "Bitte in die Kamera schauen…", "Mira a la cámara…", "Regardez la caméra…", "Lihat ke kamera…", "Guarda nella fotocamera…", "カメラを見てください…", "카메라를 봐 주세요…", "Olhe para a câmera…", "Посмотрите в камеру…", "Hãy nhìn vào máy ảnh…", "请看摄像头…"],
             Self::OnceMore => ["Once more", "ถ่ายใหม่", "مرة أخرى", "Noch einmal", "Otra vez", "Encore une fois", "Sekali lagi", "Ancora una volta", "もう一度", "다시 찍기", "Mais uma vez", "Ещё раз", "Chụp lại", "再拍一次"],
+            Self::NeedReader => ["The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?", "โปรแกรมอ่านหน้าจอ “Orca” อ่านสิ่งที่อยู่บนหน้าจอออกเสียง แต่ยังไม่ได้ติดตั้ง ติดตั้งเลยไหม", "يقرأ قارئ الشاشة “Orca” ما يظهر على الشاشة بصوت عالٍ، وهو غير مثبت بعد. هل تريد تثبيته؟", "Der Bildschirmleser „Orca“ liest vor, was auf dem Bildschirm steht. Er ist noch nicht installiert. Installieren?", "El lector de pantalla «Orca» lee en voz alta lo que hay en la pantalla. Aún no está instalado. ¿Instalarlo?", "Le lecteur d’écran « Orca » lit à voix haute ce qui est à l’écran. Il n’est pas encore installé. L’installer ?", "Pembaca layar “Orca” membacakan isi layar. Program ini belum terpasang. Pasang?", "Il lettore dello schermo «Orca» legge ad alta voce ciò che è sullo schermo. Non è ancora installato. Installarlo?", "スクリーンリーダー「Orca」は画面の内容を読み上げます。まだインストールされていません。インストールしますか？", "화면 읽기 프로그램 “Orca”는 화면의 내용을 소리 내어 읽어 줍니다. 아직 설치되지 않았습니다. 설치할까요?", "O leitor de tela “Orca” lê em voz alta o que está na tela. Ainda não está instalado. Instalar?", "Программа «Orca» читает вслух то, что на экране. Она ещё не установлена. Установить?", "Trình đọc màn hình “Orca” đọc to những gì trên màn hình. Chương trình chưa được cài. Cài ngay?", "屏幕阅读器“Orca”会朗读屏幕上的内容，目前尚未安装。要安装吗？"],
         }
     }
 
@@ -191,6 +193,7 @@ mod tests {
             FromCamera,
             LookHere,
             OnceMore,
+            NeedReader,
         ] {
             assert!(word.all().iter().all(|text| !text.contains("{}") && !text.is_empty()), "{word:?}");
         }

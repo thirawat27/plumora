@@ -41,7 +41,7 @@ icons and the questions are our own already. If it comes to that, this is the or
 | | Part | Today | Why our own |
 |---|---|---|---|
 | 1 | Icons on the desktop | **Our own** since 2026-12-27, see below. `xfdesktop` stays installed on Undora OS | Seen all day, and a plain Debian had none, because `xfdesktop` paints over our wallpaper there |
-| 2 | Lock screen | `gtklock`, with our look | One screen with the login, which is our own already: all languages, the keyboard on the screen, music |
+| 2 | Lock screen | **Our own** since 2026-12-28, see [its design](superpowers/specs/2026-12-28-lock-screen-design.md). `gtklock` stays as the way back | One screen with the login, which is our own already: all languages, the keyboard on the screen, music |
 | 3 | Password of the administrator | `mate-polkit` | The look and the words of the desktop where people must trust what they see |
 | 4 | Questions and progress | **Our own** since 2026-12-27, see `undora_shared::page`. `zenity` still chooses files and folders | The same look as the settings, and no program to start for each question |
 | 5 | Messages | **Our own** since 2026-12-28. `mako` stays installed, for the setting `old-messages` and while the desktop does not run | Answers and several buttons in a message, and one list with the panel |

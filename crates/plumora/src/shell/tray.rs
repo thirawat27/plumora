@@ -11,7 +11,6 @@ mod wire;
 use super::bars::Rail;
 use super::*;
 use crate::bars::Edge;
-use alovira::access::{AccessNode, Role};
 use bus::Service;
 use icon::Image;
 use item::{Place, Sign, Status};
@@ -265,7 +264,7 @@ impl Shell {
                 && matches!(self.tray.popup.levels.first(), Some(Level::Signs { .. }));
             let r = spot(ui, "tray", arrow, is_open);
             let name = self.say(Word::Tray);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name).expanded(is_open));
+            told::tell(ui, (r.id, r.rect), Role::Button, name, |node| node.expanded(is_open));
             let sign = match self.bars.now {
                 Edge::Bottom => icons::CHEVRON_UP,
                 Edge::Top => icons::CHEVRON_DOWN,
@@ -289,7 +288,7 @@ impl Shell {
             left += SIGN + label;
             let middle = self.middle_on_bar(area, spot_place);
             let r = spot(ui, ("sign", &known.owner, &known.path), spot_place, self.shows_menu_of(&known));
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, said(&sign)));
+            named(ui, &r, &said(&sign));
             let wide = spot_place.width() - label;
             let drawn =
                 self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, wide, spot_place.height()));

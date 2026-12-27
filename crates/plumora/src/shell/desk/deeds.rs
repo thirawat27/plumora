@@ -530,7 +530,7 @@ fn new_place(step: &Step) -> Option<PathBuf> {
 }
 
 /// Puts words where a text has `{}`. What is in the words stays as it is.
-fn filled(text: &str, words: &[&str]) -> String {
+pub(in crate::shell) fn filled(text: &str, words: &[&str]) -> String {
     let mut words = words.iter();
     let mut parts = text.split("{}");
     let first = parts.next().unwrap_or_default().to_string();

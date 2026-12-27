@@ -40,6 +40,7 @@ impl Shell {
         }
         let width = needs.iter().sum::<f32>() + gaps + more;
         let row = rect(screen.center().x - width / 2.0, top, width, HEIGHT);
+        group(ui, row, self.say(Word::SpacesPage));
         let mut left = row.min.x;
         for (space, width) in spaces.iter().zip(needs) {
             let place = self.turn(row, rect(left, top, width, HEIGHT));
@@ -75,6 +76,7 @@ impl Shell {
         let accent = ui.ctx.theme.accent;
         ui.painter().fill(place, 12.0, if space.active { accent } else { ground });
         let r = spot(ui, ("space", space.number), place, false);
+        is_a(ui, &r, Role::Tab, |node| node.selected(space.active));
         let ink = if space.active { accent.contrasting() } else { ui.surface.text() };
         if !space.active {
             write(ui, place.shrink(6.0), &space.name, bold, ink, 0.5);
@@ -89,6 +91,7 @@ impl Shell {
         let button = |left: f32| rect(place.min.x + left, place.center().y - 14.0, 28.0, 28.0);
         let pencil = self.turn(place, button(3.0));
         let pen = spot(ui, ("name space", space.number), pencil, false);
+        named(ui, &pen, self.say(Word::Rename));
         ui.painter().icon(pencil.center(), 15.0, icons::PENCIL, ink);
         if pen.clicked || r.clicked {
             let name = self.style.space_names.get(space.number as usize - 1).cloned();
@@ -107,6 +110,7 @@ impl Shell {
 
     /// What a sign does, below it while the pointer is there.
     fn explain(&self, ui: &mut Ui, r: &Response, place: Rect, word: Word) {
+        named(ui, r, self.say(word));
         if r.hovered {
             let quiet = ui.surface.secondary();
             let below = Rect::from_center_size(vec2(place.center().x, place.max.y + 24.0), vec2(320.0, 20.0));
@@ -135,6 +139,7 @@ impl Shell {
         });
         let check = self.turn(place, rect(place.max.x - 40.0, place.center().y - 16.0, 32.0, 32.0));
         let r = spot(ui, ("name done", space.number), check, false);
+        named(ui, &r, self.say(Word::Save));
         ui.painter().icon(check.center(), 18.0, icons::CHECK, accent);
         if done || r.clicked {
             let Some((number, name, _)) = self.naming.take() else { return };
