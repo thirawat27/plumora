@@ -59,7 +59,7 @@ place is free.
 | Change how much space each one gets | Drag the edge of a window |
 | Leave one window out of it | Super+F |
 | Go to the window beside | Super+Alt with the arrow keys |
-| Change the workspace | Super+1 to 9, Ctrl+Super+Left or Right, or a swipe with three fingers. A swipe up opens the overview |
+| Change the workspace | Super+1 to 9, Ctrl+Super+Left or Right, a swipe with three fingers, or drag a window to the side if the settings allow it. A swipe up opens the overview |
 | Take the window to a workspace | Super+Shift+1 to 9 |
 | Put a window aside and call it from any workspace | Super+Alt+S puts it there, Super+S shows and hides it |
 | Bring back what was closed last | Super+Z |
@@ -67,7 +67,22 @@ place is free.
 The settings change the gap between windows, a frame in the accent colour, how solid the windows without the focus are,
 the number of workspaces and the movement.
 
-**A corner that opens all windows:** when it is turned on, moving the pointer into the upper left corner opens the overview.
+**The menu of a window** opens with a right click on its title or with Alt+Space: always on top, on all workspaces, to
+another workspace or screen, roll up, move, change the size, fill, put away and close. What is in effect has a mark.
+
+**The title bar** can have more buttons, in any order and on both sides. A double click, a middle click, a right click and
+the wheel on it do what you choose.
+
+**A window that wants you** has an orange mark on the bar. In the settings you can keep programs from coming to the front by
+themselves; while you type, a new window then waits behind yours with this mark.
+
+**Workspaces** have names if you like. The overview names the one you are on, removes it, and adds another one. The windows
+of a workspace that is removed come to the one before it.
+
+**Corners and gestures:** each corner of the screen can open all windows, the start menu or a program, show the desktop or
+lock, at once or after a moment. The corners rest while a program fills the screen. The same can be chosen for swipes with
+three, four or five fingers on the touchpad, for pinching and for fingers that rest on it, and for a swipe from an edge of a
+touchscreen. A swipe to the next workspace follows the fingers.
 
 **Faster pictures in games:** when it is turned on, a game that fills the screen no longer waits for it. It reacts faster,
 and the picture can tear.
@@ -136,7 +151,10 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the font, how round the corners are, how solid the panels are and whether they look like frosted glass, animations, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture or one colour; how the picture fits, how dark it is, and the next one of its folder after some time; the icons and their size, or those of Xfce instead; the clock and its outline |
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
-| Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
+| Multitasking | How windows arrange themselves, faster pictures in games, the gap, where a new window opens, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, whether a program can come to the front by itself, and what Alt+Tab shows: pictures, icons or a list, of which workspaces and screens, and after what time |
+| Title bars | The buttons, their order and side, what the clicks and the wheel do, the key for moving a window that is taken anywhere, and how wide the edge for changing its size is |
+| Workspaces | How many and their names, whether the first one comes after the last, windows of this workspace only on the bar, dragging a window to the next one, and whether each screen has its own |
+| Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |

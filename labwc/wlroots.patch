@@ -1,6 +1,7 @@
 Lets a tree of the scene have two round corners at the bottom, and be drawn less solid: a picture of a
 window is a rectangle, and only what draws it can leave out its corners.
 The picture of a window for other programs keeps what is clear in it, such as the shadow around it.
+Two more states of a window for the shell: it asks for attention (1001), and its workspace is not seen (1002).
 Part of Undora OS, under the license of wlroots (MIT).
 
 diff wlroots-0.20.2.orig/include/wlr/types/wlr_foreign_toplevel_management_v1.h wlroots-0.20.2/include/wlr/types/wlr_foreign_toplevel_management_v1.h

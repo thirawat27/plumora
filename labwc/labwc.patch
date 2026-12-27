@@ -1,6 +1,9 @@
 What Undora OS adds to labwc. The corners at the bottom of a window have the radius of those at the top.
-The new file src/undora.c has the rest: windows that arrange themselves, a stash, movement and fading,
-and a swipe with three fingers. It needs wlroots.patch.
+The new file src/undora.c has windows that arrange themselves, a stash, movement, fading and the workspace
+that follows the fingers. The new file src/plumora.c has the corners of the screen, gestures on the touchpad,
+swipes from the edges of a touchscreen, a window that is dragged to the next workspace, and windows that ask
+for attention. The menu of a window marks what is in effect. A workspace can be removed by the shell.
+include/plumora.h says how all this is written in rc.xml. It needs wlroots.patch.
 Part of Undora OS, under the license of labwc (GPL-2.0-only).
 
 diff labwc-0.20.3.orig/include/action.h labwc-0.20.3/include/action.h

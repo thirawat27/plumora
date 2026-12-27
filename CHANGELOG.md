@@ -23,6 +23,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
 - Two pictures of the screen in one second are two files
+- The title bar, the menu of a window, Alt+Tab, the workspaces, every corner of the screen, and gestures on the touchpad
+  and the touchscreen do what you choose. A window that wants you has a mark on the bar
 - What is open fits on the screen again when the screen gets another size
 - When the last screen that is on is unplugged, one that was turned off in the settings goes on again
 - A change in the settings is kept, also when another page is opened right after it
