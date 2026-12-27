@@ -42,6 +42,8 @@ pub struct Page {
     pub head: String,
     pub text: String,
     pub way: Way,
+    /// With names the rows that tell how things are stand in a table: what it is, now, and after.
+    pub columns: [String; 3],
     pub rows: Vec<Row>,
     pub fields: Vec<Field>,
     /// The button that says yes, and the one that closes the window. An empty one is not there.
@@ -69,6 +71,8 @@ pub struct Row {
     pub text: String,
     /// What stands at the end.
     pub value: String,
+    /// In a table: what it is now, before it becomes `value`.
+    pub now: String,
     /// How full it is, in percent.
     pub share: Option<u8>,
     /// Rows with the same one stand together below it.
@@ -155,6 +159,10 @@ impl Row {
 }
 
 impl Page {
+    pub fn is_table(&self) -> bool {
+        self.way == Way::Facts && self.columns.iter().any(|name| !name.is_empty())
+    }
+
     pub fn to_text(&self) -> String {
         let is = |on: bool| if on { "1" } else { "" };
         let mut text = [
@@ -162,6 +170,7 @@ impl Page {
             line(&["head", name_of(&MARKS, &self.mark), &self.head, &self.text]),
             line(&["buttons", &self.yes, &self.no, is(self.enter)]),
             line(&["way", name_of(&WAYS, &self.way), &self.beside]),
+            line(&["columns", &self.columns[0], &self.columns[1], &self.columns[2]]),
             line(&["time", &self.seconds.to_string(), is(self.busy)]),
         ]
         .concat();
@@ -183,6 +192,7 @@ impl Page {
                 &row.group,
                 &row.action,
                 &row.file,
+                &row.now,
             ]);
         }
         for field in &self.fields {
@@ -213,6 +223,7 @@ impl Page {
                     [way, page.beside] = rest(&words);
                     page.way = named(&WAYS, &way);
                 }
+                "columns" => page.columns = rest(&words),
                 "time" => {
                     let [seconds, busy] = rest(&words);
                     (page.seconds, page.busy) = (seconds.parse().unwrap_or(0), !busy.is_empty());
@@ -222,10 +233,22 @@ impl Page {
                     page.more.push((word, label));
                 }
                 "row" => {
-                    let [id, icon, mark, name, text, value, share, group, action, file] = rest(&words);
+                    let [id, icon, mark, name, text, value, share, group, action, file, now] = rest(&words);
                     let mark = named(&MARKS, &mark);
                     let share = share.parse().ok();
-                    page.rows.push(Row { id, icon, mark, name, text, value, share, group, action, file });
+                    page.rows.push(Row {
+                        id,
+                        icon,
+                        mark,
+                        name,
+                        text,
+                        value,
+                        now,
+                        share,
+                        group,
+                        action,
+                        file,
+                    });
                 }
                 "field" => {
                     let [name, value, secret] = rest(&words);
@@ -344,6 +367,7 @@ mod tests {
             name: "a\tb\\n".to_string(),
             text: "two\nlines".to_string(),
             value: "1.5 GB".to_string(),
+            now: "2 GB".to_string(),
             share: Some(93),
             group: "วันนี้".to_string(),
             action: "Open".to_string(),
@@ -356,6 +380,7 @@ mod tests {
             head: "Everything is fine".to_string(),
             text: "\\ \t \n".to_string(),
             way: Way::One,
+            columns: ["What", "Now", "After"].map(str::to_string),
             rows: vec![row, Row::default()],
             fields: vec![
                 Field { name: "Password".to_string(), secret: true, ..Default::default() },

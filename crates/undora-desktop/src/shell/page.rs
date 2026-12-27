@@ -103,6 +103,7 @@ fn width(page: &Page) -> f32 {
     match page.way {
         _ if page.rows.is_empty() => 440.0,
         _ if page.rows.iter().any(|row| !row.file.is_empty()) => 940.0,
+        _ if page.is_table() => 680.0,
         Way::Doors if page.rows.len() < 4 => 560.0,
         Way::Facts | Way::Doors => 780.0,
         Way::One | Way::Several => 640.0,
@@ -115,6 +116,7 @@ fn guess(page: &Page) -> f32 {
     let lines: f32 = page.text.lines().map(|line| (line.chars().count() as f32 / room).ceil().max(0.5)).sum();
     let rows = page.rows.len() as f32;
     let rows = match page.way {
+        _ if page.is_table() => 40.0 + rows * 46.0,
         Way::Facts | Way::Doors => (rows / 2.0).ceil() * 76.0,
         Way::One | Way::Several => rows * 58.0,
     };
@@ -652,6 +654,24 @@ mod tests {
         }
     }
 
+    fn table(count: usize) -> Page {
+        let row = |(index, row): (usize, Row)| Row {
+            name: if index == 1 {
+                "~/.config/a/very/long/path/to/a/file.of.settings".to_string()
+            } else {
+                row.name
+            },
+            now: if index == 2 { "\u{2013}".to_string() } else { "Own".to_string() },
+            value: "From the folder that was chosen a moment ago".to_string(),
+            text: String::new(),
+            group: String::new(),
+            ..row
+        };
+        let rows = rows(count).into_iter().enumerate().map(row).collect();
+        let columns = ["What", "Now", "After"].map(str::to_string);
+        Page { columns, ..question(Way::Facts, rows) }
+    }
+
     fn open(page: Page, program: &Program) -> (Shell, Context) {
         let mut shell = Shell { screen: (1280, 800), still: true, ..Shell::default() };
         shell.add_page(page, program.place.clone());
@@ -846,6 +866,8 @@ mod tests {
             question(Way::One, rows(5).into_iter().map(file).collect()),
             question(Way::Several, rows(7)),
             question(Way::Doors, rows(13)),
+            table(3),
+            table(60),
             Page { fields, ..question(Way::Facts, Vec::new()) },
             Page { busy: true, ..question(Way::Facts, Vec::new()) },
         ];

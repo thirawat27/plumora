@@ -132,6 +132,22 @@ pub fn ask_for_ai(seconds: u32, title: &str, text: &str, yes: &str, no: &str) ->
     question("--icon=undora-ai", seconds, title, text, yes, no)
 }
 
+/// Asks whether what the rows show may be done: what it is, how it is now, and how it is after that.
+pub fn compare(page: Page) -> bool {
+    let page = Page { way: Way::Facts, ..page };
+    if let Some(answer) = show(&page) {
+        return answer.is_some();
+    }
+    let mut words = ["--list", "--width=620", "--height=440"].map(str::to_string).to_vec();
+    words.push(format!("--text={}", no_markup(&page.text)));
+    words.extend([format!("--ok-label={}", page.yes), format!("--cancel-label={}", page.no)]);
+    words.extend(page.columns.iter().map(|name| format!("--column={name}")));
+    let cells = page.rows.iter().flat_map(|row| [&row.name, &row.now, &row.value].map(String::clone));
+    words.extend(after_all_options(cells));
+    let words: Vec<&str> = words.iter().map(String::as_str).collect();
+    zenity(&page.title, &words).is_some()
+}
+
 /// 0 seconds wait for ever.
 fn question(picture: &str, seconds: u32, title: &str, text: &str, yes: &str, no: &str) -> bool {
     let end = format!("--timeout={seconds}");

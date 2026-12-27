@@ -227,13 +227,17 @@ printf '%s\t%s\t%s\t%s\n' title 'Holiday pictures' folder-pictures '' \
 | `head` | `good`, `care`, `bad` or nothing, a line in bold, and a text |
 | `buttons` | The one that says yes, the one that closes, and `1` if Enter may say yes |
 | `way` | What a click on a row does: `one` chooses it, `several` ticks it, `doors` answers at once. Without a word the rows only tell how things are |
-| `row` | A word for the answer, a picture, a mark as above, a name, a text, a value, how full it is in percent, a heading for the rows that belong together, a button, and a file to look into |
+| `row` | A word for the answer, a picture, a mark as above, a name, a text, a value, how full it is in percent, a heading for the rows that belong together, a button, a file to look into, and what it is now |
+| `columns` | Three names. Then the rows that only tell how things are stand in a table: the name, what it is now, and the value it gets |
 | `field` | Its name, what stands in it, `1` for a password, and the choices if there are some |
 | `more` | One more button: the word for the answer, and what stands on it |
 | `time` | The seconds after which it closes, and `1` while something is being done |
 
 `\t`, `\n` and `\\` stand for a tab, a new line and a backslash. A password goes from the desktop to the script and is not
 kept.
+
+A script that writes into `~/.config/undora` calls `undora-desktop read-again` afterwards. Without it the next change in the
+settings brings back what was there before.
 
 ## The programs that come with it
 

@@ -13,6 +13,10 @@ const LIST: f32 = 340.0;
 /// Where the texts of a card with a picture begin.
 const FACT: f32 = 58.0;
 
+/// How high the names of the columns are, and a row of a table with one line.
+const COLUMNS: f32 = 34.0;
+const CELL: f32 = 46.0;
+
 /// Where a row stands in the whole of them.
 struct Spot {
     /// The number of the row, or that of the first one below a label.
@@ -43,6 +47,26 @@ fn door_text() -> TextStyle {
     TextStyle::new(12.5).max_lines(2)
 }
 
+fn cell_name() -> TextStyle {
+    TextStyle::new(13.5).weight(Weight::Semibold).max_lines(2)
+}
+
+fn cell_text() -> TextStyle {
+    TextStyle::new(13.0).max_lines(2)
+}
+
+/// Where the three columns begin in a row of a table and how wide they are, after the pictures.
+fn columns(width: f32) -> [(f32, f32); 3] {
+    let (start, gap) = (58.0, 16.0);
+    let room = width - start - 16.0 - 2.0 * gap;
+    let [first, second] = [0.42, 0.26].map(|part| (room * part).floor());
+    [
+        (start, first),
+        (start + first + gap, second),
+        (start + first + second + 2.0 * gap, room - first - second),
+    ]
+}
+
 fn door_value() -> TextStyle {
     TextStyle::new(12.0).weight(Weight::Medium).max_lines(1)
 }
@@ -61,6 +85,17 @@ impl Shell {
         room: Rect,
         done: &mut Option<Done>,
     ) -> f32 {
+        if asked.page.is_table() {
+            // The names of the columns stay where they are while the rows are rolled.
+            let quiet = ui.surface.secondary();
+            let small = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
+            for ((left, wide), name) in columns(room.width()).into_iter().zip(&asked.page.columns) {
+                let place = rect(room.min.x + left, room.min.y, wide, COLUMNS - 6.0);
+                self.write(ui, self.turn(room, place), name, small, quiet);
+            }
+            let below = rect(room.min.x, room.min.y + COLUMNS, room.width(), room.height() - COLUMNS);
+            return COLUMNS + self.show_rolled(ui, asked, below, done);
+        }
         if !asked.has_files() {
             return self.show_rolled(ui, asked, room, done);
         }
@@ -98,7 +133,7 @@ impl Shell {
     /// Where all rows stand below each other, from the corner of the first one, and how high that is.
     fn places(&self, ui: &mut Ui, page: &Page, width: f32) -> (Vec<Spot>, f32) {
         let (mut spots, mut top, mut group): (Vec<Spot>, f32, &str) = (Vec::new(), 0.0, "");
-        let is_cards = matches!(page.way, Way::Facts | Way::Doors);
+        let is_cards = matches!(page.way, Way::Facts | Way::Doors) && !page.is_table();
         // The first card of a row that waits for the one beside it.
         let mut half: Option<f32> = None;
         // Without another one it takes the whole width.
@@ -127,6 +162,7 @@ impl Shell {
                 Way::Doors => {
                     self.door_parts(ui, row, if is_alone { width } else { (width - BETWEEN) / 2.0 }).high
                 }
+                Way::Facts if page.is_table() => self.cell_height(ui, row, width),
                 way => self.row_height(ui, way, row, width),
             };
             if !is_cards {
@@ -192,6 +228,15 @@ impl Shell {
         }
     }
 
+    fn cell_height(&self, ui: &mut Ui, row: &Row, width: f32) -> f32 {
+        let texts = [(&row.name, cell_name()), (&row.now, cell_text()), (&row.value, cell_text())];
+        let highs = columns(width)
+            .into_iter()
+            .zip(texts)
+            .map(|((_, wide), (text, style))| self.lines(ui, Rect::ZERO, 0.0, wide, text, style, None, None));
+        highs.fold(0.0_f32, f32::max).max(CELL - 24.0) + 24.0
+    }
+
     /// How the texts of a door divide its room. A long name or text goes on in a second line.
     fn door_parts(&self, ui: &mut Ui, row: &Row, width: f32) -> Door {
         let value =
@@ -219,7 +264,7 @@ impl Shell {
         let all = rect(corner.x, corner.y, width, 0.0);
         let seen = ui.clip();
         // All rows of a group stand on one ground.
-        if matches!(asked.page.way, Way::One | Way::Several) {
+        if matches!(asked.page.way, Way::One | Way::Several) || asked.page.is_table() {
             for rows in spots.split(|spot| spot.is_label) {
                 let ([first, ..], Some(last)) = (rows, rows.last()) else { continue };
                 for part in rows.chunk_by(|_, next| !next.is_first) {
@@ -251,10 +296,35 @@ impl Shell {
                 continue;
             }
             match asked.page.way {
+                Way::Facts if asked.page.is_table() => self.show_change(ui, asked, place, spot),
                 Way::Facts => self.show_fact(ui, asked, place, spot.index, done),
                 Way::Doors => self.show_door(ui, asked, place, spot.index, done),
                 Way::One | Way::Several => self.show_option(ui, asked, place, spot, done),
             }
+        }
+    }
+
+    /// What something is now and what it will be, in the three columns of a table.
+    fn show_change(&self, ui: &mut Ui, asked: &Asked, place: Rect, own: &Spot) {
+        let row = &asked.page.rows[own.index];
+        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        if !own.is_first {
+            let line = ui.surface.separator();
+            let (from, to) = (vec2(place.min.x + 14.0, place.min.y), vec2(place.max.x - 14.0, place.min.y));
+            ui.painter().line(from, to, 1.0, line);
+        }
+        let sign = self.turn(place, rect(place.min.x + 16.0, place.center().y - 14.0, 28.0, 28.0));
+        self.show_sign(ui, sign, row);
+        let texts = [
+            (&row.name, cell_name(), color),
+            (&row.now, cell_text(), quiet),
+            (&row.value, cell_text().weight(Weight::Medium), color),
+        ];
+        for ((left, wide), (text, style, ink)) in columns(place.width()).into_iter().zip(texts) {
+            let high = self.lines(ui, Rect::ZERO, 0.0, wide, text, style, None, None);
+            let top = place.center().y - high / 2.0;
+            let cell = self.turn(place, rect(place.min.x + left, top, wide, high));
+            self.lines(ui, cell, top, wide, text, style, Some(ink), None);
         }
     }
 
