@@ -497,3 +497,20 @@ fn a_file_with_holes_that_gets_shorter_has_changed() {
     });
     assert_eq!(done.unwrap_err().kind(), ErrorKind::ResourceBusy);
 }
+
+#[test]
+fn a_copy_to_another_disk_is_written_when_it_is_done() {
+    let (room, other) = (Room::new("written"), Room::in_folder(Path::new("/var/tmp"), "written"));
+    let path = room.make("a", &"text".repeat(1 << 20));
+    let is_other = !is_same_disk(&path, &other.0);
+    assert!(do_it(Way::Copy, &[&path], &other.0).failures.is_empty());
+    // It tells which parts have no place on the disk yet.
+    let told = std::process::Command::new("/usr/sbin/filefrag").arg("-v").arg(other.0.join("a")).output();
+    match told {
+        Ok(told) if is_other && told.status.success() => {
+            let told = String::from_utf8_lossy(&told.stdout).into_owned();
+            assert!(!told.contains("delalloc"), "{told}");
+        }
+        _ => eprintln!("nobody can tell here whether it is written"),
+    }
+}

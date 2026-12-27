@@ -281,6 +281,15 @@ pub fn run(job: &Job, progress: &Progress) -> Outcome {
             break;
         }
     }
+    // Whoever hears that it is done takes the stick out.
+    let is_far = job.sources.iter().any(|source| !is_same_disk(source, &job.folder));
+    if job.way == Way::Copy
+        && is_far
+        && !outcome.steps.is_empty()
+        && let Err(error) = copy::write_out(&job.folder)
+    {
+        outcome.failures.push(Failure { path: job.folder.clone(), error });
+    }
     outcome
 }
 
