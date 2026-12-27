@@ -119,7 +119,7 @@ impl Shell {
                 self.settings.title_button = Some(*button);
                 self.set_title_sides(&new);
             }
-            let plus = vec2(place.max.x - 1.0, place.min.y + 3.0);
+            let plus = vec2(place.max.x - 5.0, place.min.y + 7.0);
             let accent = ui.ctx.theme.accent;
             ui.painter().icon(plus, 11.0, icons::PLUS, accent);
         }
