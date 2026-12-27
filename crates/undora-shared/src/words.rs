@@ -42,6 +42,7 @@ pub enum Word {
     Password,
     PasswordAgain,
     NotTheSame,
+    Continue,
 }
 
 impl Word {
@@ -77,6 +78,7 @@ impl Word {
             Self::Password => ["Password", "รหัสผ่าน", "كلمة المرور", "Passwort", "Contraseña", "Mot de passe", "Kata sandi", "Password", "パスワード", "암호", "Senha", "Пароль", "Mật khẩu", "密码"],
             Self::PasswordAgain => ["The same again", "พิมพ์ซ้ำอีกครั้ง", "مرة أخرى", "Noch einmal", "Otra vez", "Encore une fois", "Sekali lagi", "Ancora una volta", "もう一度", "한 번 더", "Mais uma vez", "Ещё раз", "Nhập lại", "再输入一次"],
             Self::NotTheSame => ["The two passwords are not the same", "รหัสผ่านสองช่องไม่ตรงกัน", "كلمتا المرور غير متطابقتين", "Die beiden Passwörter sind verschieden", "Las dos contraseñas no coinciden", "Les deux mots de passe sont différents", "Kedua kata sandi tidak sama", "Le due password non coincidono", "2 つのパスワードが一致しません", "두 암호가 다릅니다", "As duas senhas são diferentes", "Пароли не совпадают", "Hai mật khẩu không giống nhau", "两次输入的密码不一致"],
+            Self::Continue => ["Continue", "ดำเนินการต่อ", "متابعة", "Weiter", "Continuar", "Continuer", "Lanjutkan", "Continua", "続ける", "계속", "Continuar", "Продолжить", "Tiếp tục", "继续"],
         }
     }
 

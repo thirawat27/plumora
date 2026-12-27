@@ -940,6 +940,12 @@ msgstr "Geen meldingen"
 msgid "Checking…"
 msgstr "Controleren…"
 
+msgid "Same as now"
+msgstr "Gelijk aan nu"
+
+msgid "This file cannot be shown here"
+msgstr "Dit bestand kan hier niet worden getoond"
+
 msgid "The password is wrong. Try again."
 msgstr "Het wachtwoord is onjuist. Probeer het opnieuw."
 
@@ -1053,3 +1059,6 @@ msgstr "Nog een keer hetzelfde"
 
 msgid "The two passwords are not the same"
 msgstr "De twee wachtwoorden zijn niet gelijk"
+
+msgid "Continue"
+msgstr "Doorgaan"

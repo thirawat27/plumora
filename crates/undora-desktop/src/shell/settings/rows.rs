@@ -271,7 +271,7 @@ impl Shell {
     }
 
     /// Buttons side by side, of which one is on. Returns the one that was clicked.
-    fn one_of(
+    pub(in crate::shell) fn one_of(
         &self,
         ui: &mut Ui,
         place: Rect,

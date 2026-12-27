@@ -184,7 +184,9 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                 let down = state == wl_pointer::ButtonState::Pressed;
                 desktop.come(spot);
                 if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
-                    desktop.shell.open = None;
+                    if !desktop.shell.is_asked() {
+                        desktop.shell.open = None;
+                    }
                     desktop.shell.leave_icon();
                     desktop.refresh();
                 }
@@ -319,7 +321,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 desktop.held = None;
                 desktop.shell.desk.has_keyboard = false;
                 let view = surface.data::<Spot>().map(|spot| spot.view);
-                if view == desktop.shell.open && desktop.shell.login.is_none() {
+                if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {
                     desktop.shell.open = None;
                     desktop.refresh();
                 }

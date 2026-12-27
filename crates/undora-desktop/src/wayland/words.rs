@@ -95,6 +95,12 @@ impl Desktop {
                 let others = self.screens.iter().find(|(number, ..)| screen.is_some_and(|it| it != *number));
                 shell::send_messages_to(others.map(|(.., name)| name.as_str()), self.shell.frozen);
             }
+            ["page", file, place] => {
+                if let Err(error) = self.shell.take_page(file, place) {
+                    eprintln!("page: {error}");
+                    return;
+                }
+            }
             ["card", picture, text] => self.shell.show_card(picture, text),
             _ => return,
         }

@@ -94,7 +94,7 @@ pub fn width_of(ui: &mut Ui, text: &str, style: &TextStyle, most: f32) -> f32 {
 
 /// Alovira leaves out a number at the start of a line that is read from the right, unless a mark for
 /// the direction stands before it.
-fn with_its_number(text: &str) -> Cow<'_, str> {
+pub(super) fn with_its_number(text: &str) -> Cow<'_, str> {
     let is_right = |letter: char| ('\u{590}'..='\u{8FF}').contains(&letter) && !letter.is_numeric();
     if text.starts_with(|first: char| first.is_ascii_digit()) && text.contains(is_right) {
         Cow::Owned(format!("\u{200F}{text}"))

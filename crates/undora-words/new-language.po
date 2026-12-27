@@ -941,6 +941,12 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
+msgid "Same as now"
+msgstr ""
+
+msgid "This file cannot be shown here"
+msgstr ""
+
 msgid "The password is wrong. Try again."
 msgstr ""
 
@@ -1053,4 +1059,7 @@ msgid "The same again"
 msgstr ""
 
 msgid "The two passwords are not the same"
+msgstr ""
+
+msgid "Continue"
 msgstr ""

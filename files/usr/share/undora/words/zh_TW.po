@@ -940,6 +940,12 @@ msgstr "沒有通知"
 msgid "Checking…"
 msgstr "正在檢查…"
 
+msgid "Same as now"
+msgstr "與目前相同"
+
+msgid "This file cannot be shown here"
+msgstr "無法在此顯示這個檔案"
+
 msgid "The password is wrong. Try again."
 msgstr "密碼錯誤，請再試一次。"
 
@@ -1053,3 +1059,6 @@ msgstr "再輸入一次"
 
 msgid "The two passwords are not the same"
 msgstr "兩次輸入的密碼不同"
+
+msgid "Continue"
+msgstr "繼續"

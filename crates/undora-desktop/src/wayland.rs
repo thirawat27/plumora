@@ -418,6 +418,7 @@ impl Desktop {
             self.shell.end_settings();
         }
         self.shell.forget_card();
+        self.shell.follow_pages();
         self.shell.forget_level();
         if std::mem::take(&mut self.shell.moved) {
             self.close(View::Choices.into());
@@ -425,6 +426,7 @@ impl Desktop {
         self.follow_board(handle);
         self.follow_views(handle);
         self.fit_panel();
+        self.fit_page();
         self.follow_pointer();
         self.follow_clock();
         self.place_bars(handle);
@@ -452,6 +454,7 @@ impl Desktop {
             View::Start,
             View::Quick,
             View::Card,
+            View::Page,
             View::Choices,
             View::Overview,
             View::Settings,
@@ -486,6 +489,19 @@ impl Desktop {
             let size = self.shell.size(View::Quick);
             // The compositor answers with it, and then the panel is drawn again.
             pane.layer.set_size(size.0, size.1);
+            pane.surface.commit();
+        }
+    }
+
+    /// Each page is as high as what it shows, and one can follow another in the same place.
+    fn fit_page(&mut self) {
+        if !std::mem::take(&mut self.shell.page_moved) {
+            return;
+        }
+        let (size, keys) = (self.shell.size(View::Page), self.keys_for(View::Page));
+        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Page && !pane.leaving) {
+            pane.layer.set_size(size.0, size.1);
+            pane.layer.set_keyboard_interactivity(keys);
             pane.surface.commit();
         }
     }

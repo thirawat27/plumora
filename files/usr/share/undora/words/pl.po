@@ -940,6 +940,12 @@ msgstr "Brak powiadomień"
 msgid "Checking…"
 msgstr "Sprawdzanie…"
 
+msgid "Same as now"
+msgstr "Taki sam jak teraz"
+
+msgid "This file cannot be shown here"
+msgstr "Tego pliku nie można tu pokazać"
+
 msgid "The password is wrong. Try again."
 msgstr "Hasło jest nieprawidłowe. Spróbuj ponownie."
 
@@ -1053,3 +1059,6 @@ msgstr "Jeszcze raz to samo"
 
 msgid "The two passwords are not the same"
 msgstr "Hasła nie są takie same"
+
+msgid "Continue"
+msgstr "Dalej"

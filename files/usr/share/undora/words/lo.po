@@ -940,6 +940,12 @@ msgstr "ບໍ່ມີການແຈ້ງເຕືອນ"
 msgid "Checking…"
 msgstr "ກຳລັງກວດສອບ…"
 
+msgid "Same as now"
+msgstr "ຄືກັບໄຟລ໌ປັດຈຸບັນ"
+
+msgid "This file cannot be shown here"
+msgstr "ສະແດງໄຟລ໌ນີ້ຢູ່ນີ້ບໍ່ໄດ້"
+
 msgid "The password is wrong. Try again."
 msgstr "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ ລອງອີກຄັ້ງ"
 
@@ -1053,3 +1059,6 @@ msgstr "ພິມອີກຄັ້ງ"
 
 msgid "The two passwords are not the same"
 msgstr "ລະຫັດຜ່ານສອງອັນບໍ່ຄືກັນ"
+
+msgid "Continue"
+msgstr "ສືບຕໍ່"

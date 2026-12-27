@@ -2775,6 +2775,7 @@ dependencies = [
  "raw-window-handle",
  "rustix 1.1.7",
  "serde_json",
+ "undora-shared",
  "undora-words",
  "wayland-backend",
  "wayland-client",

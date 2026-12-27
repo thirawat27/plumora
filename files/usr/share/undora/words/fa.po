@@ -940,6 +940,12 @@ msgstr "اعلانی نیست"
 msgid "Checking…"
 msgstr "در حال بررسی…"
 
+msgid "Same as now"
+msgstr "همانند پروندهٔ کنونی"
+
+msgid "This file cannot be shown here"
+msgstr "این پرونده را نمی‌توان اینجا نشان داد"
+
 msgid "The password is wrong. Try again."
 msgstr "گذرواژه اشتباه است. دوباره امتحان کنید."
 
@@ -1053,3 +1059,6 @@ msgstr "تکرار همان گذرواژه"
 
 msgid "The two passwords are not the same"
 msgstr "دو گذرواژه یکسان نیستند"
+
+msgid "Continue"
+msgstr "ادامه"

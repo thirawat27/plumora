@@ -76,7 +76,9 @@ impl Desktop {
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
-            View::Card | View::Settings | View::Emoji | View::Sheet => (Layer::Overlay, Anchor::empty()),
+            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => {
+                (Layer::Overlay, Anchor::empty())
+            }
             View::Overview => (Layer::Top, Anchor::all()),
             View::Level => (Layer::Overlay, Anchor::Bottom),
             // In the layer of the bar, which came first and keeps its place.
@@ -129,6 +131,7 @@ impl Desktop {
             | View::Overview
             | View::Emoji
             | View::Sheet
+            | View::Page
             | View::Settings => {
                 match view {
                     View::Choices => {
@@ -138,7 +141,7 @@ impl Desktop {
                     View::Start | View::Quick => layer.set_margin(beside, 0, beside, 0),
                     _ => {}
                 }
-                layer.set_keyboard_interactivity(KeyboardInteractivity::Exclusive)
+                layer.set_keyboard_interactivity(self.keys_for(view))
             }
         }
         surface.commit();
@@ -182,6 +185,7 @@ impl Desktop {
     pub(super) fn leave(&mut self, view: View, leaving: bool, handle: &QueueHandle<Self>) {
         // The keyboard on the screen has nothing on its keys any more, and the windows get its room.
         let is_gone = self.shell.still || matches!(view, View::Card | View::Level | View::Board);
+        let keys = self.keys_for(view);
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == view) else { return };
         if leaving && (is_gone || pane.canvas.is_none()) {
             return self.close(view.into());
@@ -197,9 +201,18 @@ impl Desktop {
             pane.layer.set_keyboard_interactivity(KeyboardInteractivity::None);
         } else {
             pane.surface.set_input_region(None);
-            pane.layer.set_keyboard_interactivity(KeyboardInteractivity::Exclusive);
+            pane.layer.set_keyboard_interactivity(keys);
         }
         pane.surface.commit();
+    }
+
+    /// A page that only says that something is done leaves the keyboard to the windows.
+    pub(super) fn keys_for(&self, view: View) -> KeyboardInteractivity {
+        if view == View::Page && self.shell.is_page_busy() {
+            KeyboardInteractivity::None
+        } else {
+            KeyboardInteractivity::Exclusive
+        }
     }
 
     /// Puts the bars where the person wants them, and those that hide away while nobody uses them.

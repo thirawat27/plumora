@@ -940,6 +940,12 @@ msgstr "कोई सूचना नहीं"
 msgid "Checking…"
 msgstr "जाँच हो रही है…"
 
+msgid "Same as now"
+msgstr "अभी की फ़ाइल जैसी ही"
+
+msgid "This file cannot be shown here"
+msgstr "यह फ़ाइल यहाँ नहीं दिखाई जा सकती"
+
 msgid "The password is wrong. Try again."
 msgstr "पासवर्ड गलत है। फिर से कोशिश करें।"
 
@@ -1053,3 +1059,6 @@ msgstr "पासवर्ड दोबारा"
 
 msgid "The two passwords are not the same"
 msgstr "दोनों पासवर्ड एक जैसे नहीं हैं"
+
+msgid "Continue"
+msgstr "जारी रखें"

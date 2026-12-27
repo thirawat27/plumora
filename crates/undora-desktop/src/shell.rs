@@ -25,6 +25,7 @@ mod card;
 pub mod changes;
 mod choices;
 mod clock;
+mod compare;
 mod computer;
 mod deeds;
 mod desk;
@@ -37,6 +38,7 @@ mod messages;
 mod motion;
 mod nest;
 mod overview;
+mod page;
 mod paper;
 mod parts;
 mod peek;
@@ -95,6 +97,8 @@ pub enum View {
     Level,
     /// A picture that a tool shows, such as a QR code.
     Card,
+    /// What another program shows or asks.
+    Page,
     /// Emoji to type.
     Emoji,
     /// All shortcuts.
@@ -272,6 +276,10 @@ pub struct Shell {
     sharing: crate::resources::Sharing,
     warm: bool,
     recording: bool,
+    /// What other programs show, the first one now and the others after it.
+    pages: page::Pages,
+    /// Whether the first one has another size now, or is another one.
+    pub page_moved: bool,
     /// The picture of the card, and its lines.
     card: Option<(PathBuf, String)>,
     /// There before a session, and then it is all there is.
@@ -354,6 +362,7 @@ impl Shell {
                 (372.0, if self.brightness.is_some() { 670.0 } else { 626.0 } + self.media_height())
             }
             View::Card => (420.0, 520.0),
+            View::Page => self.page_size(),
             View::Choices => self.choices_size(),
             View::Peek => (Self::PEEK.0 + 20.0, Self::PEEK.1 + 20.0),
             View::Settings => (920.0, 620.0),
@@ -451,6 +460,7 @@ impl Shell {
             View::Start => ("start", 16.0.into(), Self::start),
             View::Quick => ("quick", 16.0.into(), Self::quick),
             View::Card => ("card", 24.0.into(), Self::card),
+            View::Page => ("page", page::EDGE.into(), Self::show_asked),
             View::Choices => ("choices", 8.0.into(), Self::show_choices),
             View::Peek => ("peek", 10.0.into(), Self::show_peek),
             View::Settings => ("settings", 20.0.into(), Self::settings),

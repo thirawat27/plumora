@@ -940,6 +940,12 @@ msgstr "אין התראות"
 msgid "Checking…"
 msgstr "בבדיקה…"
 
+msgid "Same as now"
+msgstr "זהה לקובץ הנוכחי"
+
+msgid "This file cannot be shown here"
+msgstr "אי אפשר להציג את הקובץ הזה כאן"
+
 msgid "The password is wrong. Try again."
 msgstr "הסיסמה שגויה. נא לנסות שוב."
 
@@ -1053,3 +1059,6 @@ msgstr "אותה סיסמה שוב"
 
 msgid "The two passwords are not the same"
 msgstr "שתי הסיסמאות לא זהות"
+
+msgid "Continue"
+msgstr "המשך"

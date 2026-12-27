@@ -72,6 +72,9 @@ done
 person undora-desktop emoji
 sleep 1
 
+failed=$(person systemctl --user --failed --no-legend --plain)
+if [ -n "$failed" ]; then bad "parts of the session have stopped: $failed"; else ok "all parts of the session run"; fi
+
 # Windows of others.
 person sh -c 'foot >/dev/null 2>&1 </dev/null & thunar >/dev/null 2>&1 </dev/null & mousepad >/dev/null 2>&1 </dev/null &'
 sleep 6
@@ -87,9 +90,11 @@ pkill -i -x thunar
 printf 'MZ' > /home/plum/program.exe
 person sh -c 'undora windows-program /home/plum/program.exe >/dev/null 2>&1 </dev/null &'
 sleep 4
-check "a question has a window" pgrep -x zenity
+check "a question has a window" pgrep -f 'undora-desktop page'
+if pgrep -x zenity >/dev/null; then bad "the question comes from Zenity"; pkill -x zenity; fi
 ask shot question
-pkill -x zenity
+pause=2 ask key esc
+if pgrep -f 'undora-desktop page' >/dev/null; then bad "Escape does not close a question"; else ok "Escape closes a question"; fi
 
 # The lock: a wrong password and the right one, typed at the keyboard of the machine.
 person sh -c 'undora-lock >/dev/null 2>&1 </dev/null &'

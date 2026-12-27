@@ -13,6 +13,7 @@ mod keys;
 mod lock;
 mod login;
 mod look;
+mod page;
 mod pictures;
 mod resources;
 mod setting;
@@ -54,6 +55,9 @@ fn main() -> ExitCode {
         }
         // For `undora contain`.
         Some("door") if words.len() == 2 => door::keep(std::path::Path::new(&words[1])),
+        // For the windows of the tools.
+        Some("page") if words.len() == 1 => page::ask(false),
+        Some("page") if words[1..] == ["?"] => page::ask(true),
         // For the tools of an AI.
         Some("apps") if words.len() == 1 => {
             for app in apps::installed(&Language::of_session()) {

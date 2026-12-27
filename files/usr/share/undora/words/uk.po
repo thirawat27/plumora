@@ -940,6 +940,12 @@ msgstr "Немає сповіщень"
 msgid "Checking…"
 msgstr "Перевірка…"
 
+msgid "Same as now"
+msgstr "Такий самий, як зараз"
+
+msgid "This file cannot be shown here"
+msgstr "Цей файл не можна показати тут"
+
 msgid "The password is wrong. Try again."
 msgstr "Неправильний пароль. Спробуйте ще раз."
 
@@ -1053,3 +1059,6 @@ msgstr "Те саме ще раз"
 
 msgid "The two passwords are not the same"
 msgstr "Паролі не збігаються"
+
+msgid "Continue"
+msgstr "Продовжити"

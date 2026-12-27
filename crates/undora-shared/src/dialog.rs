@@ -1,5 +1,7 @@
-//! Windows and messages of the tools. Zenity draws them, so that they look like other programs.
+//! Windows and messages of the tools. The desktop draws them, see `page`. Where it does not run, or is still
+//! the one from before an update, Zenity does.
 
+use crate::page::{self, Answer, Field, Page, Row, Shown, Way};
 use crate::run;
 use crate::words::{Texts, Word, say};
 use std::process::{Child, Command, Stdio};
@@ -73,13 +75,60 @@ pub fn add_pictures(pictures: Pictures) {
 /// The layout of Zenity with the picture above the text, which the package `undora` makes.
 const LAYOUT: (&str, &str) = ("G_RESOURCE_OVERLAYS", "/org/gnome/Zenity=/usr/share/undora/zenity");
 
+/// The drawing in `assets/icons` for one in `assets/notices`.
+fn drawing(notice: &str) -> &str {
+    match notice {
+        "info" => "message",
+        "network-off" => "network",
+        same => same,
+    }
+}
+
+/// A page of the desktop with the picture of its subject and a button that closes it.
+pub fn page(title: &str, text: &str) -> Page {
+    Page {
+        title: title.to_string(),
+        icon: drawing(subject(title, text).unwrap_or("tools")).to_string(),
+        text: text.to_string(),
+        no: Word::Close.say().to_string(),
+        enter: true,
+        ..Page::default()
+    }
+}
+
+/// Shows a page. `Some(None)` is one that was closed, and without a desktop there is `None`: then it is
+/// Zenity's turn.
+pub fn show(page: &Page) -> Option<Option<Answer>> {
+    match page.show() {
+        Shown::Nowhere => None,
+        Shown::Closed => Some(None),
+        Shown::Answered(answer) => Some(Some(answer)),
+    }
+}
+
 /// Asks for a decision; everything but the button counts as no.
 pub fn ask(title: &str, text: &str, yes: &str, no: &str) -> bool {
+    let page = Page { yes: yes.to_string(), no: no.to_string(), ..page(title, text) };
+    if let Some(answer) = show(&page) {
+        return answer.is_some();
+    }
     question(&picture(title, text), 0, title, text, yes, no)
 }
 
 /// The question of an AI. After some seconds it counts as no.
 pub fn ask_for_ai(seconds: u32, title: &str, text: &str, yes: &str, no: &str) -> bool {
+    // Somebody who types meanwhile must not say yes with the Enter key.
+    let page = Page {
+        icon: "ai".to_string(),
+        yes: yes.to_string(),
+        no: no.to_string(),
+        seconds,
+        enter: false,
+        ..page(title, text)
+    };
+    if let Some(answer) = show(&page) {
+        return answer.is_some();
+    }
     question("--icon=undora-ai", seconds, title, text, yes, no)
 }
 
@@ -96,6 +145,9 @@ fn question(picture: &str, seconds: u32, title: &str, text: &str, yes: &str, no:
 }
 
 pub fn tell(title: &str, text: &str) {
+    if show(&page(title, text)).is_some() {
+        return;
+    }
     let label = format!("--ok-label={}", Word::Close.say());
     let picture = picture(title, text);
     zenity(title, &["--info", &picture, "--no-markup", &format!("--text={text}"), &room(text), &label]);
@@ -103,6 +155,9 @@ pub fn tell(title: &str, text: &str) {
 
 pub fn fail(title: &str, error: &str) {
     let (text, label) = (Word::Failed.with(error), format!("--ok-label={}", Word::Close.say()));
+    if show(&Page { icon: "error".to_string(), ..page(title, &text) }).is_some() {
+        return;
+    }
     let picture = "--icon=undora-error";
     zenity(title, &["--info", picture, "--no-markup", &format!("--text={text}"), &room(&text), &label]);
 }
@@ -124,37 +179,57 @@ fn room(text: &str) -> String {
     format!("--width={}", if long { 330 } else { 200 })
 }
 
-/// Shows a table. The first column is hidden and names the row that was chosen.
-pub fn choose(title: &str, text: &str, yes: &str, columns: &[&str], rows: &[Vec<String>]) -> Option<String> {
-    let mut words = ["--list", "--hide-column=1", "--print-column=1"].map(str::to_string).to_vec();
+/// Shows rows of which one is chosen. Zenity has no place for `more`, so its answer is always a yes.
+pub fn choose(page: Page) -> Option<Answer> {
+    let page = Page { way: Way::One, ..page };
+    if let Some(answer) = show(&page) {
+        return answer.filter(|answer| answer.rows.iter().any(|id| !id.is_empty()));
+    }
+    let mut words =
+        ["--list", "--hide-header", "--hide-column=1", "--print-column=1"].map(str::to_string).to_vec();
     words.extend(["--width=620", "--height=440"].map(str::to_string));
-    if !text.is_empty() {
-        words.push(format!("--text={}", no_markup(text)));
+    if !page.text.is_empty() {
+        words.push(format!("--text={}", no_markup(&page.text)));
     }
-    words.push(format!("--ok-label={yes}"));
-    words.push(format!("--cancel-label={}", Word::Close.say()));
-    words.push("--column=".to_string());
-    if columns.iter().all(|column| column.is_empty()) {
-        words.push("--hide-header".to_string());
-    }
-    words.extend(columns.iter().map(|column| format!("--column={column}")));
-    words.extend(after_all_options(rows.iter().flatten().cloned()));
+    words.push(format!("--ok-label={}", page.yes));
+    words.push(format!("--cancel-label={}", page.no));
+    words.extend([(); 4].map(|()| "--column=".to_string()));
+    words.extend(after_all_options(page.rows.iter().flat_map(cells)));
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
-    zenity(title, &words).filter(|answer| !answer.is_empty())
+    let id = zenity(&page.title, &words).filter(|id| !id.is_empty())?;
+    Some(Answer { button: "yes".to_string(), rows: vec![id], ..Answer::default() })
 }
 
-/// Shows what can be opened: each row has the name of its icon, the word for the answer, what the
-/// person reads, and its state.
-pub fn menu(title: &str, yes: &str, rows: &[[String; 4]]) -> Option<String> {
+/// A row for the table of Zenity: the word for the answer, the name with the heading above it, and the rest.
+fn cells(row: &Row) -> [String; 4] {
+    let name = format!("{} {}", row.group, row.name).trim().to_string();
+    [row.id.clone(), name, row.text.clone(), row.value.clone()]
+}
+
+fn first_row(answer: Option<Answer>) -> Option<String> {
+    answer?.rows.into_iter().next().filter(|id| !id.is_empty())
+}
+
+fn secret(name: Word) -> Field {
+    Field { name: name.say().to_string(), secret: true, ..Field::default() }
+}
+
+/// Shows what can be opened, with a picture, and with the state of it as the value.
+pub fn menu(title: &str, yes: &str, doors: Vec<Row>) -> Option<String> {
+    // One click opens what stands there.
+    let doors = Page { way: Way::Doors, rows: doors, no: String::new(), ..page(title, "") };
+    if let Some(answer) = show(&doors) {
+        return first_row(answer);
+    }
     let mut words = ["--list", "--imagelist", "--hide-header", "--hide-column=2", "--print-column=2"]
         .map(str::to_string)
         .to_vec();
     words.extend(["--width=620", "--height=680"].map(str::to_string));
     words.push(format!("--ok-label={yes}"));
     words.push(format!("--cancel-label={}", Word::Close.say()));
-    words.extend(rows[0].iter().map(|_| "--column=".to_string()));
+    words.extend([(); 4].map(|()| "--column=".to_string()));
     let picture = |icon: &str| format!("/usr/share/undora/icons/{icon}.svg");
-    let cells = rows.iter().flat_map(|[icon, rest @ ..]| [&[picture(icon)], &rest[..]].concat());
+    let cells = doors.rows.into_iter().flat_map(|row| [picture(&row.icon), row.id, row.name, row.value]);
     words.extend(after_all_options(cells));
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     zenity(title, &words).filter(|answer| !answer.is_empty())
@@ -167,6 +242,11 @@ fn after_all_options(cells: impl Iterator<Item = String>) -> impl Iterator<Item 
 
 /// Asks for a line of text.
 pub fn entry(title: &str, text: &str) -> Option<String> {
+    let page =
+        Page { fields: vec![Field::default()], yes: Word::Continue.say().to_string(), ..page(title, text) };
+    if let Some(answer) = show(&page) {
+        return answer.and_then(|answer| answer.fields.into_iter().next());
+    }
     zenity(title, &["--entry", &format!("--text={}", fold(text)), "--width=440"])
 }
 
@@ -176,6 +256,10 @@ pub fn folder(title: &str) -> Option<String> {
 
 /// A window that says that something takes a while; `Child::kill` closes it.
 pub fn wait(title: &str, text: &str) -> Option<Child> {
+    if page::has_desktop() {
+        let busy = Page { busy: true, no: String::new(), enter: false, ..page(title, text) };
+        return busy.begin().ok();
+    }
     Command::new("zenity")
         .args(["--progress", "--pulsate", "--no-cancel", "--width=440"])
         .args([format!("--title={title}"), format!("--text={}", no_markup(text))])
@@ -205,7 +289,17 @@ pub fn done(window: &mut Option<Child>) {
 }
 
 /// Like `choose`, but several rows can be ticked, and all are at first.
-pub fn check(title: &str, text: &str, yes: &str, rows: &[Vec<String>]) -> Option<Vec<String>> {
+pub fn check(title: &str, text: &str, yes: &str, rows: Vec<Row>) -> Option<Vec<String>> {
+    let several = Page {
+        way: Way::Several,
+        rows,
+        yes: yes.to_string(),
+        no: Word::NotNow.say().to_string(),
+        ..page(title, text)
+    };
+    if let Some(answer) = show(&several) {
+        return answer.map(|answer| answer.rows);
+    }
     let mut words: Vec<String> =
         ["--list", "--checklist", "--hide-header", "--hide-column=2", "--print-column=2", "--separator=\n"]
             .map(str::to_string)
@@ -213,8 +307,8 @@ pub fn check(title: &str, text: &str, yes: &str, rows: &[Vec<String>]) -> Option
     words.extend(["--width=620", "--height=440", "--column="].map(str::to_string));
     words.extend([format!("--text={}", no_markup(text)), format!("--ok-label={yes}")]);
     words.push(format!("--cancel-label={}", Word::NotNow.say()));
-    words.extend(rows[0].iter().map(|_| "--column=".to_string()));
-    let cells = rows.iter().flat_map(|row| [&["TRUE".to_string()], &row[..]].concat());
+    words.extend([(); 4].map(|()| "--column=".to_string()));
+    let cells = several.rows.iter().flat_map(|row| [&["TRUE".to_string()], &cells(row)[..]].concat());
     words.extend(after_all_options(cells));
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
     let answer = zenity(title, &words)?;
@@ -223,6 +317,15 @@ pub fn check(title: &str, text: &str, yes: &str, rows: &[Vec<String>]) -> Option
 
 /// Asks for a password; `Some(None)` means that the second one was another than the first.
 pub fn password(title: &str, text: &str, twice: bool) -> Option<Option<String>> {
+    let names = [Word::Password, Word::PasswordAgain];
+    let fields = names.iter().take(1 + usize::from(twice)).map(|word| secret(*word)).collect();
+    let icon = "password".to_string();
+    let page = Page { icon, fields, yes: Word::Continue.say().to_string(), ..page(title, text) };
+    if let Some(answer) = show(&page) {
+        let fields = answer?.fields;
+        let first = fields.first()?.clone();
+        return Some(fields.iter().all(|field| *field == first).then_some(first));
+    }
     let mut words = vec!["--forms".to_string(), "--width=440".to_string(), "--separator=\n".to_string()];
     words.extend([
         format!("--text={}", no_markup(&fold(text))),
@@ -241,6 +344,22 @@ pub fn password(title: &str, text: &str, twice: bool) -> Option<Option<String>> 
 
 /// Asks for a new person: two names, the password twice, and what they may do, with a word before it.
 pub fn person(title: &str, entries: &[&str; 2], may: &str, rights: &[&str; 2]) -> Option<[String; 5]> {
+    let mut fields: Vec<Field> =
+        entries.iter().map(|name| Field { name: name.to_string(), ..Field::default() }).collect();
+    fields.extend([secret(Word::Password), secret(Word::PasswordAgain)]);
+    let choices = rights.map(str::to_string);
+    fields.push(Field {
+        name: may.to_string(),
+        value: choices[0].clone(),
+        choices: choices.to_vec(),
+        secret: false,
+    });
+    let yes = Word::Continue.say().to_string();
+    let page = Page { icon: "users".to_string(), fields, yes, ..page(title, "") };
+    if let Some(answer) = show(&page) {
+        let mut answers = answer?.fields.into_iter();
+        return Some(std::array::from_fn(|_| answers.next().unwrap_or_default()));
+    }
     let mut words = vec!["--forms".to_string(), "--width=440".to_string(), "--separator=\n".to_string()];
     words.push("--text=".to_string());
     words.extend(entries.iter().map(|entry| format!("--add-entry={entry}")));
@@ -377,6 +496,26 @@ mod tests {
         for (name, _) in PICTURES {
             assert!(NOTICES.contains(name), "{name}");
         }
+    }
+
+    #[test]
+    fn every_window_has_a_drawing() {
+        for notice in NOTICES.into_iter().chain(["ai"]) {
+            let file = format!("../../assets/icons/{}.svg", drawing(notice));
+            assert!(std::fs::exists(&file).unwrap(), "{file}");
+        }
+    }
+
+    #[test]
+    fn a_row_can_be_in_a_table() {
+        let row = Row { value: "3 kB".to_string(), ..Row::new("a", "file-text", "10:00") };
+        assert_eq!(cells(&row), ["a", "10:00", "", "3 kB"]);
+        assert_eq!(cells(&Row { group: "Today".to_string(), ..row })[1], "Today 10:00");
+        let answer = |rows: &[&str]| {
+            Some(Answer { rows: rows.iter().map(ToString::to_string).collect(), ..Answer::default() })
+        };
+        assert_eq!([first_row(None), first_row(answer(&[])), first_row(answer(&[""]))], [None, None, None]);
+        assert_eq!(first_row(answer(&["a", "b"])).as_deref(), Some("a"));
     }
 
     #[test]

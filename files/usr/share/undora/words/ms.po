@@ -940,6 +940,12 @@ msgstr "Tiada pemberitahuan"
 msgid "Checking…"
 msgstr "Menyemak…"
 
+msgid "Same as now"
+msgstr "Sama seperti sekarang"
+
+msgid "This file cannot be shown here"
+msgstr "Fail ini tidak dapat ditunjukkan di sini"
+
 msgid "The password is wrong. Try again."
 msgstr "Kata laluan salah. Cuba lagi."
 
@@ -1053,3 +1059,6 @@ msgstr "Sekali lagi"
 
 msgid "The two passwords are not the same"
 msgstr "Kedua-dua kata laluan tidak sama"
+
+msgid "Continue"
+msgstr "Teruskan"

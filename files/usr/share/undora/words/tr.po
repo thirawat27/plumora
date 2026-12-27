@@ -940,6 +940,12 @@ msgstr "Bildirim yok"
 msgid "Checking…"
 msgstr "Denetleniyor…"
 
+msgid "Same as now"
+msgstr "Şimdikiyle aynı"
+
+msgid "This file cannot be shown here"
+msgstr "Bu dosya burada gösterilemiyor"
+
 msgid "The password is wrong. Try again."
 msgstr "Parola yanlış. Yeniden deneyin."
 
@@ -1053,3 +1059,6 @@ msgstr "Parolayı yeniden girin"
 
 msgid "The two passwords are not the same"
 msgstr "İki parola aynı değil"
+
+msgid "Continue"
+msgstr "Devam et"

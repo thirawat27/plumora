@@ -278,7 +278,7 @@ impl Shell {
                 let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
                 let home = std::env::var("HOME").unwrap_or_default();
                 let folder = path.parent().map(|folder| folder.display().to_string()).unwrap_or_default();
-                let icon = if path.is_dir() { "folder" } else { drawing_of(&name) };
+                let icon = if path.is_dir() { "folder" } else { undora_shared::page::drawing_of(&name) };
                 (icon, name, folder.replacen(&home, "~", 1))
             }
         };
@@ -356,28 +356,5 @@ impl Shell {
                 self.toggle(View::Settings);
             }
         }
-    }
-}
-
-/// Which picture a file has, by the end of its name.
-fn drawing_of(name: &str) -> &'static str {
-    let end = name.rsplit_once('.').map(|(_, end)| end.to_lowercase()).unwrap_or_default();
-    match end.as_str() {
-        "pdf" => "file-pdf",
-        "doc" | "docx" | "odt" | "rtf" => "file-document",
-        "xls" | "xlsx" | "ods" | "csv" => "file-sheet",
-        "ppt" | "pptx" | "odp" => "file-slides",
-        "png" | "jpg" | "jpeg" | "webp" | "gif" | "svg" | "bmp" | "avif" | "heic" => "file-picture",
-        "mp3" | "ogg" | "opus" | "flac" | "wav" | "m4a" => "file-sound",
-        "mp4" | "mkv" | "webm" | "mov" | "avi" => "file-video",
-        "zip" | "7z" | "rar" | "tar" | "gz" | "xz" | "zst" | "bz2" => "file-archive",
-        "deb" | "flatpakref" | "appimage" => "file-package",
-        "exe" | "msi" => "file-windows",
-        "ttf" | "otf" | "woff2" => "file-font",
-        "html" | "htm" => "file-web",
-        "rs" | "py" | "js" | "ts" | "c" | "h" | "cpp" | "sh" | "json" | "toml" | "yaml" | "yml" | "css" => {
-            "file-code"
-        }
-        _ => "file-text",
     }
 }

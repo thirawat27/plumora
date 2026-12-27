@@ -1,0 +1,44 @@
+//! Texts of more than one line.
+
+use super::*;
+
+impl Shell {
+    /// Writes a text from above to below, and says where it ends. Without a color it only measures. `side` is
+    /// as in `write`; without one it is where the language starts.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn lines(
+        &self,
+        ui: &mut Ui,
+        place: Rect,
+        mut top: f32,
+        width: f32,
+        text: &str,
+        style: TextStyle,
+        color: Option<Color>,
+        side: Option<f32>,
+    ) -> f32 {
+        let side = side.unwrap_or(if self.language.starts_right() { 1.0 } else { 0.0 });
+        for line in text.lines() {
+            if line.trim().is_empty() {
+                top += style.size * 0.6;
+                continue;
+            }
+            let line = with_its_number(line);
+            let mut layout = ui.ctx.text.layout(&line, &style, None);
+            if layout.size.x > width {
+                layout = ui.ctx.text.layout(&line, &style, Some(width));
+            }
+            if let Some(color) = color {
+                // Each line for itself, because each has a width of its own.
+                for part in &layout.lines {
+                    let text = with_its_number(line.get(part.start..part.end).unwrap_or_default().trim_end());
+                    let own = ui.ctx.text.layout(&text, &style, None);
+                    let left = place.min.x + (width - own.size.x) * side;
+                    ui.painter().text(vec2(left, top + part.rect.min.y), &own, color);
+                }
+            }
+            top += layout.size.y + 2.0;
+        }
+        top
+    }
+}

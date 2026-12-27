@@ -332,6 +332,9 @@ pub enum Word {
     Until,
     CapsLockOn,
     Checking,
+    /// The file of today is the same as this one.
+    SameAsNow,
+    NoPreview,
     WrongPassword,
     AfterLogin,
     Messages,
@@ -672,6 +675,8 @@ impl Word {
             Self::DoNotDisturb => ["Do not disturb", "ห้ามรบกวน", "عدم الإزعاج", "Nicht stören", "No molestar", "Ne pas déranger", "Jangan ganggu", "Non disturbare", "おやすみモード", "방해 금지", "Não perturbe", "Не беспокоить", "Không làm phiền", "勿扰"],
             Self::NothingNew => ["No notifications", "ไม่มีการแจ้งเตือน", "لا إشعارات", "Keine Benachrichtigungen", "Sin notificaciones", "Aucune notification", "Tidak ada notifikasi", "Nessuna notifica", "通知はありません", "알림 없음", "Sem notificações", "Нет уведомлений", "Không có thông báo", "没有通知"],
             Self::Checking => ["Checking…", "กำลังตรวจสอบ…", "جارٍ التحقق…", "Wird geprüft…", "Comprobando…", "Vérification…", "Memeriksa…", "Verifica…", "確認中…", "확인 중…", "Verificando…", "Проверка…", "Đang kiểm tra…", "正在验证…"],
+            Self::SameAsNow => ["Same as now", "เหมือนไฟล์ปัจจุบัน", "مطابق للملف الحالي", "Wie die heutige Datei", "Igual que ahora", "Identique à l’actuel", "Sama dengan sekarang", "Uguale a ora", "今と同じ", "지금과 같음", "Igual ao atual", "Как сейчас", "Giống tệp hiện tại", "与当前相同"],
+            Self::NoPreview => ["This file cannot be shown here", "แสดงไฟล์นี้ที่นี่ไม่ได้", "لا يمكن عرض هذا الملف هنا", "Diese Datei lässt sich hier nicht zeigen", "Este archivo no se puede mostrar aquí", "Ce fichier ne peut pas être affiché ici", "Berkas ini tidak bisa ditampilkan di sini", "Questo file non si può mostrare qui", "このファイルはここでは表示できません", "이 파일은 여기서 볼 수 없습니다", "Este arquivo não pode ser mostrado aqui", "Этот файл нельзя показать здесь", "Không thể hiển thị tệp này ở đây", "此处无法显示该文件"],
             Self::WrongPassword => ["The password is wrong. Try again.", "รหัสผ่านไม่ถูกต้อง ลองอีกครั้ง", "كلمة المرور غير صحيحة. حاول مرة أخرى.", "Das Passwort ist falsch. Bitte noch einmal.", "La contraseña es incorrecta. Inténtalo de nuevo.", "Mot de passe incorrect. Réessayez.", "Kata sandi salah. Coba lagi.", "Password errata. Riprova.", "パスワードが違います。もう一度入力してください。", "암호가 틀렸습니다. 다시 시도하세요.", "Senha incorreta. Tente de novo.", "Неверный пароль. Попробуйте ещё раз.", "Sai mật khẩu. Hãy thử lại.", "密码错误，请重试。"],
             Self::AfterLogin => ["Apps change after you log in again", "แอปจะเปลี่ยนภาษาหลังเข้าสู่ระบบใหม่", "تتغير التطبيقات بعد تسجيل الدخول مجددا", "Apps wechseln nach erneuter Anmeldung", "Las aplicaciones cambian al iniciar sesión de nuevo", "Les applis changent à la prochaine connexion", "Aplikasi berubah setelah masuk lagi", "Le app cambiano al prossimo accesso", "アプリには次回ログイン後に反映されます", "앱은 다시 로그인하면 바뀝니다", "Os aplicativos mudam no próximo login", "Приложения сменят язык после входа", "Ứng dụng đổi sau khi đăng nhập lại", "重新登录后应用会切换语言"],
             Self::NewWindow => ["New window", "เปิดหน้าต่างใหม่", "نافذة جديدة", "Neues Fenster", "Ventana nueva", "Nouvelle fenêtre", "Jendela baru", "Nuova finestra", "新しいウィンドウ", "새 창", "Nova janela", "Новое окно", "Cửa sổ mới", "新窗口"],

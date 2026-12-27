@@ -176,7 +176,7 @@ impl Shell {
         });
     }
 
-    fn scroll_by_key(&self, ui: &mut Ui, scroll: &Scroll, most: f32) {
+    pub(super) fn scroll_by_key(&self, ui: &mut Ui, scroll: &Scroll, most: f32) {
         let mut by = 0.0;
         while ui.ctx.input.take_key(Key::Up) {
             by -= 3.0 * LINE;

@@ -210,6 +210,31 @@ Super is the key with the Windows logo on most keyboards.
 To change one, put your own `<keybind>` into `~/.config/labwc/rc.xml`. It is added to those of the system, and an update
 does not touch it.
 
+## Questions from a script
+
+A script can ask in the look of the desktop. `undora-desktop page` takes the window from its input, one part in each line
+with tabs between the words, and prints what was answered. It prints nothing when the window was closed.
+
+```sh
+printf '%s\t%s\t%s\t%s\n' title 'Holiday pictures' folder-pictures '' \
+    head '' 'Copy them now?' 'There are 214 on the camera.' \
+    buttons Copy Later 1 | undora-desktop page | grep -q '^button.yes$' && echo copying
+```
+
+| Line | What follows the word |
+|---|---|
+| `title` | The title, and a picture by the name it has in `assets/icons` |
+| `head` | `good`, `care`, `bad` or nothing, a line in bold, and a text |
+| `buttons` | The one that says yes, the one that closes, and `1` if Enter may say yes |
+| `way` | What a click on a row does: `one` chooses it, `several` ticks it, `doors` answers at once. Without a word the rows only tell how things are |
+| `row` | A word for the answer, a picture, a mark as above, a name, a text, a value, how full it is in percent, a heading for the rows that belong together, a button, and a file to look into |
+| `field` | Its name, what stands in it, `1` for a password, and the choices if there are some |
+| `more` | One more button: the word for the answer, and what stands on it |
+| `time` | The seconds after which it closes, and `1` while something is being done |
+
+`\t`, `\n` and `\\` stand for a tab, a new line and a backslash. A password goes from the desktop to the script and is not
+kept.
+
 ## The programs that come with it
 
 Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a

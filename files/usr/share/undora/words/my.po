@@ -940,6 +940,12 @@ msgstr "အကြောင်းကြားချက် မရှိပါ"
 msgid "Checking…"
 msgstr "စစ်ဆေးနေသည်…"
 
+msgid "Same as now"
+msgstr "ယခုဖိုင်နှင့် တူညီသည်"
+
+msgid "This file cannot be shown here"
+msgstr "ဤဖိုင်ကို ဤနေရာတွင် မပြနိုင်ပါ"
+
 msgid "The password is wrong. Try again."
 msgstr "စကားဝှက် မှားနေသည်။ ထပ်စမ်းကြည့်ပါ။"
 
@@ -1053,3 +1059,6 @@ msgstr "ထပ်ရိုက်ပါ"
 
 msgid "The two passwords are not the same"
 msgstr "စကားဝှက်နှစ်ခု မတူပါ"
+
+msgid "Continue"
+msgstr "ဆက်လုပ်ရန်"

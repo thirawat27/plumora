@@ -7,6 +7,7 @@ pub mod command;
 pub mod dialog;
 pub mod distro;
 pub mod layout;
+pub mod page;
 pub mod people;
 pub mod run;
 pub mod words;
