@@ -131,11 +131,14 @@ impl<'a> Copier<'a> {
             std::io::copy(&mut (&source).take(PART), &mut target)?;
             return target.flush();
         }
+        // What is behind the end looks like a hole.
+        let is_shorter = |at: u64| source.metadata().is_ok_and(|now| now.len() < at);
         let mut at = 0;
         while at < size {
             // The holes in a file need no room, and stay holes.
             let (begin, end) = match sys::seek(&source, SeekFrom::Data(at)) {
                 Ok(begin) => (begin, sys::seek(&source, SeekFrom::Hole(begin)).unwrap_or(size).min(size)),
+                Err(Errno::NXIO) if is_shorter(size) => return Err(ErrorKind::ResourceBusy.into()),
                 Err(Errno::NXIO) => (size, size),
                 Err(_) => (at, size),
             };
@@ -143,6 +146,9 @@ impl<'a> Copier<'a> {
             at = begin.min(size);
             while at < end {
                 let count = self.copy_part(&source, &target, at, (end - at).min(PART))?;
+                if count == 0 && is_shorter(at) {
+                    return Err(ErrorKind::ResourceBusy.into());
+                }
                 if count == 0 {
                     // Somebody has made it shorter.
                     return target.set_len(at);

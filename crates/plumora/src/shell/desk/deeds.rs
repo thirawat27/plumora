@@ -548,6 +548,8 @@ fn reason(error: &std::io::Error) -> Option<Word> {
         ErrorKind::InvalidInput => Word::IntoItself,
         ErrorKind::InvalidFilename => Word::BadName,
         ErrorKind::AlreadyExists => Word::IsThere,
+        // It has changed while it was copied.
+        ErrorKind::ResourceBusy => Word::StillUsed,
         _ => return None,
     })
 }
@@ -618,6 +620,7 @@ mod tests {
         let error = std::io::Error::from_raw_os_error(rustix::io::Errno::INVAL.raw_os_error());
         assert_eq!(reason(&error), Some(Word::BadName));
         assert_eq!(reason(&ErrorKind::InvalidInput.into()), Some(Word::IntoItself));
+        assert_eq!(reason(&ErrorKind::ResourceBusy.into()), Some(Word::StillUsed));
     }
 
     #[test]

@@ -1,6 +1,6 @@
 use super::*;
 use std::fs::{Permissions, create_dir, create_dir_all, read, read_link, set_permissions, write};
-use std::os::unix::fs::{PermissionsExt, symlink};
+use std::os::unix::fs::{FileExt, PermissionsExt, symlink};
 
 const DATE: &str = "2026-12-28T10:00:00";
 
@@ -477,4 +477,23 @@ fn another_file_of_the_same_size_and_time_stays() {
     std::fs::rename(&other, &path).unwrap();
     assert_eq!(copier.remove_sources().unwrap_err().kind(), ErrorKind::ResourceBusy);
     assert!(!copier.has_removed && room.text("a") == "two");
+}
+
+#[test]
+fn a_file_with_holes_that_gets_shorter_has_changed() {
+    let room = Room::new("shorter");
+    let path = room.0.join("a");
+    let file = std::fs::File::create(&path).unwrap();
+    const STEP: u64 = 1 << 20;
+    (0..20_000).for_each(|part| _ = file.write_at(b"x", part * STEP).unwrap());
+    let progress = Progress::default();
+    let done = std::thread::scope(|scope| {
+        let copy = scope.spawn(|| Copier::new(&progress).copy(&path, &room.0.join("b")));
+        while progress.done.load(Relaxed) < 100 * STEP {
+            std::thread::yield_now();
+        }
+        file.set_len(STEP).unwrap();
+        copy.join().unwrap()
+    });
+    assert_eq!(done.unwrap_err().kind(), ErrorKind::ResourceBusy);
 }
