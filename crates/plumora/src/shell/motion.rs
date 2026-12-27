@@ -16,6 +16,7 @@ impl Shell {
             View::Overview => (1.0, 0.0),
             View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => (0.94, 0.0),
             View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
+            View::Tray | View::Tip => (0.95, 12.0),
             View::Board => (1.0, 40.0),
         };
         let is_still =
@@ -161,6 +162,9 @@ impl Shell {
 
     /// The wheel on the bar: the sound above its sign, else the workspaces.
     pub fn roll(&mut self, at: Vec2, distance: f32) {
+        if self.turn_sign(at, distance) {
+            return;
+        }
         // One step of most wheels. A touchpad sends many small ones.
         const STEP: f32 = 15.0;
         if self.turned_by * distance < 0.0 {
@@ -185,6 +189,9 @@ impl Shell {
 
     /// The wheel was pressed: another window of the program.
     pub fn press_wheel(&mut self, at: Vec2) {
+        if self.press_sign(at) {
+            return;
+        }
         let app = self
             .places
             .get(&self.here)

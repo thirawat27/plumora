@@ -137,7 +137,7 @@ fn file_name(address: &str) -> Option<String> {
 
 /// One line of a text that any page of the web can have written, without signs that turn its
 /// direction, and no longer than a card can ever show.
-fn clean(text: &str) -> String {
+pub(super) fn clean(text: &str) -> String {
     const LONGEST: usize = 120;
     let turns = |c: &char| matches!(c, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
     let text = text.chars().filter(|c| !turns(c)).map(|c| if c.is_control() { ' ' } else { c });

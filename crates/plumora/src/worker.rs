@@ -45,6 +45,20 @@ impl Default for Worker {
     }
 }
 
+/// For a service that goes on all the time, and tells the shell something whenever there is something new.
+#[derive(Clone)]
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((String::new(), 0, Box::new(news)));
+        _ = self.button.as_deref().map(|mut button| button.write(&[1]));
+    }
+}
+
 fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
     lanes.lock().unwrap_or_else(|error| error.into_inner())
 }
@@ -93,6 +107,11 @@ impl Worker {
         self.ask(lane, work, |_, ()| {});
     }
 
+    /// Everything that is told with it arrives, in the same order.
+    pub fn teller(&self) -> Teller {
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
+    }
+
     /// Whether something is still done in a lane.
     pub fn is_busy(&self, lane: &str) -> bool {
         open(&self.lanes).get(lane).is_some_and(|lane| lane.is_busy)
@@ -116,7 +135,9 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
+        // A service has no lane.
+        let is_new =
+            |lane: &str, turn: u64| lane.is_empty() || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
     }
 }
@@ -199,6 +220,20 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_service_tells_everything_in_its_order() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        std::thread::spawn(move || {
+            (1..=5).for_each(|here| teller.tell(move |shell| shell.here += here * here))
+        })
+        .join()
+        .unwrap();
+        assert!(shell.worker.bell().unwrap().read(&mut [0; 1]).is_ok());
+        assert!(shell.hear());
+        assert_eq!(shell.here, 55);
     }
 
     #[test]

@@ -42,6 +42,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
     zwlr_layer_surface_v1::{self as layer_surface, Anchor, KeyboardInteractivity},
 };
 
+mod front;
 mod icons;
 mod input;
 mod panes;
@@ -51,6 +52,7 @@ mod wake;
 mod windows;
 mod words;
 
+use front::Front;
 use icons::Icons;
 use panes::{Pane, Spot};
 use repeat::{Held, Rhythm};
@@ -130,6 +132,7 @@ pub struct Desktop {
     /// Whether there was a screen that is on, the last time that somebody looked.
     has_screens: bool,
     failure: Option<String>,
+    front: Front,
 }
 
 pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
@@ -147,6 +150,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.has_pictures = desktop.pictures.is_some();
         desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
         desktop.shell.can_type = desktop.typing.is_some();
+        desktop.front.manager = globals.bind(&handle, 1..=1, ()).ok();
     }
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
@@ -309,6 +313,7 @@ impl Desktop {
             peeked: None,
             has_screens: false,
             failure: None,
+            front: Front::default(),
         })
     }
 
@@ -447,9 +452,12 @@ impl Desktop {
             self.close(View::Choices.into());
         }
         self.follow_board(handle);
+        self.shell.follow_tray();
         self.follow_views(handle);
         self.fit_panel();
         self.fit_page();
+        self.fit_tray();
+        self.ask_for_front(handle);
         self.follow_pointer();
         self.follow_clock();
         self.place_bars(handle);
@@ -486,12 +494,15 @@ impl Desktop {
             View::Board,
             View::Level,
             View::Peek,
+            View::Tray,
+            View::Tip,
         ] {
             let leaving = self.panes.iter().find(|pane| pane.spot.view == view).map(|pane| pane.leaving);
             let wanted = match view {
                 View::Level => self.shell.level.is_some(),
                 View::Board => self.shell.board.is_some(),
                 View::Peek => self.shell.peek.as_ref().is_some_and(|peek| peek.shown),
+                View::Tip => self.shell.has_tip(),
                 _ => self.shell.open == Some(view),
             };
             match (wanted, leaving) {
@@ -526,6 +537,24 @@ impl Desktop {
             pane.layer.set_size(size.0, size.1);
             pane.layer.set_keyboard_interactivity(keys);
             pane.surface.commit();
+        }
+    }
+
+    /// The menus of the signs follow each other in one place, and each is as high as its lines.
+    fn fit_tray(&mut self) {
+        if !std::mem::take(&mut self.shell.tray.moved) {
+            return;
+        }
+        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
+        for (view, left) in [(View::Tray, self.shell.tray_left()), (View::Tip, self.shell.tip_left())] {
+            let size = self.shell.size(view);
+            let is_it = |pane: &&mut Pane| pane.spot.view == view && !pane.leaving;
+            if let Some(pane) = self.panes.iter_mut().find(is_it) {
+                pane.layer.set_size(size.0, size.1);
+                pane.layer.set_margin(beside, 0, beside, left);
+                pane.surface.commit();
+                pane.due = Some(Instant::now());
+            }
         }
     }
 

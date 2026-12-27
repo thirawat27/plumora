@@ -178,6 +178,9 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    Tray,
+    /// Where each sign of a program stands.
+    TraySigns,
 }
 
 enum Row {
@@ -215,6 +218,8 @@ enum Row {
     Level(Word, f32, String),
     /// A question that waits for an answer.
     Keep(u64),
+    /// Where the sign of a program stands: its place among them, its name, and what is chosen.
+    Sign(usize, String, Option<bool>),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -373,7 +378,7 @@ impl Shell {
             if matches!(act, Act::Accent | Act::PointerColor | Act::Ground) {
                 return self.choose_color(ui, rest, act);
             }
-            if !matches!(act, Act::DateForm | Act::BarForm) {
+            if !matches!(act, Act::DateForm | Act::BarForm | Act::TraySigns) {
                 return self.show_list(ui, rest, act);
             }
         }
@@ -443,6 +448,7 @@ impl Shell {
 
     pub fn forget_screen(&mut self, screen: u32) {
         self.places.remove(&screen);
+        self.forget_signs(screen);
         // The bar that would take it away is gone.
         self.forget_peek(screen);
     }

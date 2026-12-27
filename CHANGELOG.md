@@ -41,3 +41,5 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has
 - Messages start once at the login. Before, their service failed in the background
+- Programs that run in the background, such as a chat, have a sign on the bar with their menu. The settings say which
+  stand on the bar and which behind an arrow, and Super+B lists them all
