@@ -132,6 +132,11 @@ fn service(is_there: impl Fn(&Path) -> bool) -> Option<&'static str> {
     SERVICES.into_iter().find(has)
 }
 
+/// In place of a file that only the administrator can read PAM takes `other`, and that may let everybody in.
+fn can_read(path: &Path) -> bool {
+    std::fs::File::open(path).and_then(|file| file.metadata()).is_ok_and(|about| about.is_file())
+}
+
 /// Where the rules for the account stand, if not in the service itself: `common-auth` has only those for the password.
 fn accounts_of(service: &str) -> &str {
     if service == "common-auth" { "common-account" } else { service }
@@ -146,7 +151,7 @@ fn is_kept_out(result: c_int, service: &str) -> bool {
 
 /// Whether a password can be checked on this computer.
 pub fn is_there() -> bool {
-    service(Path::is_file).is_some() && Pam::open().is_some()
+    service(can_read).is_some() && Pam::open().is_some()
 }
 
 /// The name of whoever has started this. Not from the environment, which says what it likes.
@@ -280,7 +285,7 @@ pub fn check(screen: OwnedFd) {
 fn ask(screen: &OwnedFd) -> Result<(), (u8, String)> {
     let no = |text: &str| (sign::NO, text.to_string());
     let pam = Pam::open().ok_or_else(|| no("libpam.so.0 is missing"))?;
-    let service = service(Path::is_file).ok_or_else(|| no("PAM has no service for this"))?;
+    let service = service(can_read).ok_or_else(|| no("PAM has no service for this"))?;
     let accounts = accounts_of(service);
     let named = |name: &str| CString::new(name).map_err(|_| no("PAM"));
     let (service, other) = (named(service)?, named(accounts)?);
@@ -408,6 +413,12 @@ mod tests {
         // A password that is too old (12), or a server that does not answer (9), is no reason.
         assert!(![SUCCESS, 12, 9].iter().any(|result| is_kept_out(*result, "system-auth")));
         assert!(is_kept_out(EXPIRED, "login") && !is_kept_out(WRONG, "login"));
+    }
+
+    #[test]
+    fn only_a_file_that_can_be_read_has_rules() {
+        assert!(can_read(Path::new("/etc/passwd")));
+        assert!(!["/etc", "/etc/nothing"].iter().any(|path| can_read(Path::new(path))));
     }
 
     #[test]
