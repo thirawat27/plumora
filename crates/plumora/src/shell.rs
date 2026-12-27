@@ -72,7 +72,7 @@ mod timer;
 mod tray;
 
 pub use bar::show_battery;
-use bar::{bar_time_style, middle_of, name_of, width_of_clock};
+use bar::{bar_time_style, name_of, width_of_clock};
 pub use bars::{Bars, Sides};
 pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};

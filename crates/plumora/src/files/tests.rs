@@ -616,7 +616,14 @@ fn what_a_copy_has_left_goes_after_a_day() {
     assert_eq!(room.text("elsewhere/b"), "stays");
     // It is no longer written.
     drop(copier);
-    remove::clear_left_overs(&job, later(25));
+    // A program that another test starts has the lock too until its own file is read.
+    for _ in 0..100 {
+        remove::clear_left_overs(&job, later(25));
+        if !there(&held) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
     assert!(!there(&held) && there(&kept[0]));
 }
 

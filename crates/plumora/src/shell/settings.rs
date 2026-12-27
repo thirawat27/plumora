@@ -18,6 +18,7 @@ mod rows;
 mod screens;
 mod senders;
 mod shortcuts;
+mod small;
 mod sounds;
 mod startup;
 mod themes;
@@ -392,6 +393,8 @@ enum Row {
     Screens,
     /// The desktop with its dates, and forms for one of them.
     DatePreview,
+    /// The whole desktop with its bars.
+    BarPreview,
     Forms(Act),
     Logo,
     Switch(Word, bool, Act),

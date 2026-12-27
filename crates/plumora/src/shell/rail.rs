@@ -463,6 +463,35 @@ mod tests {
     }
 
     #[test]
+    fn the_used_window_stays_on_an_upright_bar() {
+        let of = |used: u32| -> Vec<Window> {
+            let window = |number| Window {
+                number,
+                app: format!("program {number}"),
+                active: number == used,
+                ..Default::default()
+            };
+            (1..=12).map(window).collect()
+        };
+        let mut ctx = Context::default();
+        for used in [1, 4, 5, 12] {
+            let mut shell = Shell { windows: of(used), ..on(Edge::Left, "programs") };
+            ctx.theme = theme(&shell);
+            let size = alovira::context::Viewport::new(vec2(76.0, 300.0), 1.0);
+            let mut row = Row::default();
+            _ = ctx.run(size, 0.0, Vec::new(), |ctx| {
+                Ui::root(ctx, |ui| row = shell.programs_for(ui, 4.0 * 48.0, true));
+            });
+            let shown: Vec<u32> =
+                row.shown.iter().filter_map(|(_, window)| Some(window.as_ref()?.number)).collect();
+            assert_eq!((row.shown.len(), row.width), (4, 4.0 * 48.0));
+            assert!(shown.contains(&used), "{used} is not in {shown:?}");
+            // None has the focus: they stand as they came.
+            shell.windows.iter_mut().for_each(|window| window.active = false);
+        }
+    }
+
+    #[test]
     fn the_desktop_is_shown_and_hidden_again() {
         let window = |number, hidden| Window { number, hidden, ..Default::default() };
         let mut shell = Shell {

@@ -4,10 +4,9 @@ use super::*;
 use crate::bars::{Bar, Edge, HIDINGS, LARGEST, Part, Parts, SMALLEST};
 use alovira::access::{AccessNode, Role};
 
-/// The screen in small, with its bars.
-pub(super) const SCREEN_ROW: f32 = 148.0;
-const SCREEN: Vec2 = Vec2::new(212.0, 124.0);
-const THICK: f32 = 22.0;
+/// The desktop in small, and how thick its edges are for the pointer and the finger.
+pub(super) const SCREEN_ROW: f32 = small::DESKTOP + 24.0;
+const THICK: f32 = 28.0;
 /// A part on the page, and the line in which it stands.
 const CHIP: f32 = 36.0;
 const LINE: f32 = 44.0;
@@ -205,34 +204,42 @@ impl Shell {
         }
     }
 
-    /// The screen in small: a click on an edge chooses the bar that is there, or puts one there.
+    /// The desktop in small: a click on an edge chooses the bar that is there, or puts one there.
     pub(super) fn show_bars(&mut self, ui: &mut Ui, row: Rect) {
         let mut bars = self.arranged();
         let chosen = bars.get(self.arranged_bar(&bars)).map(|bar| bar.edge);
-        let screen = Rect::from_center_size(row.center(), SCREEN);
-        let (ground, accent) = (ui.surface.strong_fill(), ui.ctx.theme.accent);
-        ui.painter().fill(screen, 12.0, ground);
-        let inner = screen.shrink(5.0);
+        let own = self.arranged_screen();
+        let own = own.and_then(|name| self.outputs.iter().find(|output| output.name == name));
+        let screen = own.map_or(self.here, |output| output.number);
+        // This page can show other bars than this screen has.
+        let kept = (self.style.own_bars.clone(), self.style.bar_screens);
+        if own.is_none() {
+            (self.style.own_bars, self.style.bar_screens) = (Vec::new(), 0);
+        }
+        let (desktop, places) = self.show_small(ui, row, screen);
+        (self.style.own_bars, self.style.bar_screens) = kept;
+        self.follow_small_clock(ui);
         for (edge, word) in Edge::ALL.into_iter().zip([Word::Below, Word::Above, Word::AtLeft, Word::AtRight])
         {
             // Those at the sides stand between the others.
             let side =
-                rect(inner.min.x, inner.min.y + THICK + 4.0, THICK, inner.height() - 2.0 * THICK - 8.0);
+                rect(desktop.min.x, desktop.min.y + THICK, THICK, (desktop.height() - 2.0 * THICK).max(0.0));
             let place = match edge {
-                Edge::Bottom => rect(inner.min.x, inner.max.y - THICK, inner.width(), THICK),
-                Edge::Top => rect(inner.min.x, inner.min.y, inner.width(), THICK),
+                Edge::Bottom => rect(desktop.min.x, desktop.max.y - THICK, desktop.width(), THICK),
+                Edge::Top => rect(desktop.min.x, desktop.min.y, desktop.width(), THICK),
                 Edge::Left => side,
-                Edge::Right => rect(inner.max.x - THICK, side.min.y, THICK, side.height()),
+                Edge::Right => rect(desktop.max.x - THICK, side.min.y, THICK, side.height()),
             };
             let r = spot(ui, ("bar at", edge), place, false);
             let is_there = bars.iter().any(|bar| bar.edge == edge);
             let is_chosen = chosen == Some(edge);
-            if is_there {
-                let color = if is_chosen { accent } else { accent.fade(0.35) };
-                ui.painter().fill(place, 7.0, color);
-            } else {
-                let quiet = ui.surface.secondary();
-                ui.painter().icon(place.center(), 13.0, icons::PLUS, quiet);
+            let accent = ui.ctx.theme.accent;
+            if !is_there {
+                let sign = Rect::from_center_size(place.center(), Vec2::splat(18.0));
+                ui.painter().fill(sign, Corners::Capsule, accent);
+                ui.painter().icon(sign.center(), 11.0, icons::PLUS, accent.contrasting());
+            } else if let Some((_, bar)) = places.iter().find(|(known, _)| is_chosen && *known == edge) {
+                ui.painter().stroke(bar.expand(2.5), 6.0, 2.0, accent);
             }
             let name = format!("{}: {}", self.say(Word::BarPage), self.say(word));
             ui.describe(|| {
@@ -390,6 +397,8 @@ impl Shell {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alovira::context::{Context, Viewport};
+    use alovira::input::{Event, Key, Touch};
 
     fn with_screens() -> Shell {
         let mut shell = Shell::default();
@@ -414,6 +423,77 @@ mod tests {
         assert_eq!((shell.bars_on(1).len(), shell.bars_on(2).len()), (1, 0));
         shell.act(Act::OfBar(OfBar::Own), 0);
         assert_eq!(shell.style, Style::default());
+    }
+
+    /// How somebody presses what is on the page.
+    #[derive(Clone, Copy, Debug)]
+    enum Hand {
+        Pointer,
+        Finger,
+        Keys,
+    }
+
+    /// Draws the parts of the only bar, and tells what is there for those who cannot see it.
+    fn draw(shell: &mut Shell, ctx: &mut Context, events: Vec<Event>) -> Vec<AccessNode> {
+        ctx.theme = theme(shell);
+        ctx.set_accessibility(true);
+        let size = Viewport::new(vec2(700.0, 500.0), 1.0);
+        let output = ctx.run(size, 0.0, events, |ctx| {
+            Ui::root(ctx, |ui| {
+                let parts = shell.style.bars()[0].parts.clone();
+                shell.show_bar_parts(ui, rect(0.0, 0.0, 700.0, 500.0), &parts);
+            })
+        });
+        output.access.unwrap_or_default()
+    }
+
+    fn press(shell: &mut Shell, ctx: &mut Context, hand: Hand, name: &str) {
+        let nodes = draw(shell, ctx, Vec::new());
+        // A group comes before its parts, and no part is called as one.
+        let node = nodes.iter().find(|node| node.name == name);
+        let node = node.unwrap_or_else(|| panic!("there is no {name}")).clone();
+        // Beside the parts of a group.
+        let at = vec2(node.rect.max.x - 6.0, node.rect.center().y);
+        let steps = match hand {
+            Hand::Pointer => vec![Event::PointerMoved(at), Event::PointerDown, Event::PointerUp],
+            Hand::Finger => vec![Event::Touch(Touch::Down, at), Event::Touch(Touch::Up, at)],
+            Hand::Keys => {
+                let mut left = 60;
+                while ctx.focus() != Some(node.id) {
+                    draw(shell, ctx, vec![Event::Key(Key::Tab)]);
+                    left -= 1;
+                    assert!(left > 0, "Tab does not come to {name}");
+                }
+                vec![Event::Key(Key::Enter)]
+            }
+        };
+        steps.into_iter().for_each(|step| _ = draw(shell, ctx, vec![step]));
+    }
+
+    #[test]
+    fn parts_are_arranged_with_the_pointer_a_finger_and_keys() {
+        for hand in [Hand::Pointer, Hand::Finger, Hand::Keys] {
+            let (mut shell, mut ctx) =
+                (Shell { language: Language::new(0), ..Default::default() }, Context::default());
+            shell.style.bar_parts = Parts::read("start,overview,line//clock");
+            let word = |word: Word| Language::new(0).say(word).to_string();
+            let mut step = |name: String, wanted: &str| {
+                press(&mut shell, &mut ctx, hand, &name);
+                assert_eq!(shell.style.bar_parts.text(), wanted, "{hand:?}: {name}");
+            };
+            let usual = "start,overview,line//clock";
+            step(word(Part::Overview.word()), usual);
+            step(word(Word::ToRight), "start,line,overview//clock");
+            step(word(Word::ToRight), "start,line/overview/clock");
+            step(word(Word::ToLeft), "start,line,overview//clock");
+            step(word(Word::AtEnd), "start,line//clock,overview");
+            step(word(Word::Remove), "start,line//clock");
+            step(
+                format!("{}: {}", word(Word::AddPart), word(Part::Desktop.word())),
+                "start,line,desktop//clock",
+            );
+            step(word(Word::Remove), "start,line//clock");
+        }
     }
 
     #[test]

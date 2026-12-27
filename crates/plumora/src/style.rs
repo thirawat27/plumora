@@ -370,7 +370,7 @@ settings! {
         Word::MenuIcons, Act::MenuIcons, [First(Page::Bar)], Then::Nothing;
     /// Whether what is used most stands before what comes first in a dictionary.
     menu_often: bool = false => "menu-often", switch,
-        Word::MenuOften, Act::MenuOften, [First(Page::Bar)], Then::Nothing;
+        Word::MenuOften, Act::MenuOften, [More(Page::Bar)], Then::Nothing;
     /// What the start menu has beside all programs.
     menu_favorites: bool = true => "menu-favorites", switch,
         Word::MenuFavorites, Act::MenuFavorites, [More(Page::Bar)], Then::Nothing;
