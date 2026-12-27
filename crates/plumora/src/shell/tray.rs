@@ -32,6 +32,8 @@ const FOR_PROGRAMS: f32 = 192.0;
 /// How long the pointer rests before a sign says what it is.
 const REST: Duration = Duration::from_millis(500);
 const TIP: f32 = 320.0;
+/// So long the compositor may need for the word for a program, before another click asks again.
+const PATIENCE: Duration = Duration::from_secs(1);
 
 /// Gets what brings the word to the program, which it has to hear first.
 type Call = Box<dyn FnOnce(&mut Shell, Option<Message>)>;
@@ -51,7 +53,8 @@ pub struct Tray {
     pub(super) tip: Option<Tip>,
     /// What waits for the word with which a program can take the front, and for whom it is.
     calls: Vec<(Place, Arc<Sign>, Call)>,
-    has_asked: bool,
+    /// Since when the compositor is asked for that word.
+    asked: Option<Instant>,
     /// Whether what is open has another size or place now.
     pub moved: bool,
     /// Whether that was open already, perhaps on another screen.
@@ -176,6 +179,11 @@ impl Shell {
         } else {
             service.stop();
         }
+    }
+
+    /// The bus of the session has ended, and with it this service.
+    fn lose_tray(&mut self, service: &Arc<Service>) {
+        self.tray.service.take_if(|own| Arc::ptr_eq(own, service));
     }
 
     fn take_signs(&mut self, signs: Vec<(Place, Arc<Sign>)>) {
@@ -360,12 +368,20 @@ impl Shell {
 
     /// Whether somebody has to ask the compositor for the word.
     pub fn wants_front(&mut self) -> bool {
-        !self.tray.calls.is_empty() && !std::mem::replace(&mut self.tray.has_asked, true)
+        let is_new = self.tray.asked.is_none_or(|asked| asked.elapsed() > PATIENCE);
+        if self.tray.calls.is_empty() || !is_new {
+            return false;
+        }
+        // What was clicked before an answer that never came is not what the person wants now.
+        let old = self.tray.calls.len() - 1;
+        self.tray.calls.drain(..old);
+        self.tray.asked = Some(Instant::now());
+        true
     }
 
     /// The word is there, or empty if the compositor has none.
     pub fn take_front(&mut self, word: &str) {
-        self.tray.has_asked = false;
+        self.tray.asked = None;
         for (place, sign, call) in std::mem::take(&mut self.tray.calls) {
             let token = Service::front(&place, &sign, word);
             call(self, token);
