@@ -9,6 +9,7 @@ use crate::words::Word;
 use std::fs::File;
 use std::io::{self, Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpListener, TcpStream, UdpSocket};
+use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, mpsc};
@@ -59,15 +60,15 @@ impl Shared {
 /// What the file manager calls with everything that is selected.
 pub fn send(paths: &[&str]) -> Result<String, String> {
     let title = Word::Send.say();
-    let (path, packed) = match paths {
-        [path] if Path::new(path).is_file() => (PathBuf::from(path), false),
+    let result = match paths {
+        [path] if Path::new(path).is_file() => serve(Path::new(path)),
         [] => return Err("name a file".to_string()),
-        _ => (pack(paths)?, true),
+        _ => {
+            let cache = run::cache().ok_or("HOME is not set")?.join("undora");
+            let own = Own::new(&cache).map_err(|error| format!("{}: {error}", cache.display()))?;
+            serve(&pack(paths, &own.0)?)
+        }
     };
-    let result = serve(&path);
-    if packed {
-        let _ = std::fs::remove_file(&path);
-    }
     match result {
         Ok(Some(name)) => {
             dialog::notify(title, &Word::Sent.with(&name));
@@ -83,13 +84,29 @@ pub fn send(paths: &[&str]) -> Result<String, String> {
     }
 }
 
+/// A folder that nobody else can read, for one archive. It goes with it, also if something fails.
+struct Own(PathBuf);
+
+impl Own {
+    fn new(cache: &Path) -> io::Result<Self> {
+        std::fs::create_dir_all(cache)?;
+        // Two can be sent at once, and both can have the same name.
+        let folder = cache.join(format!("send-{}", secret()?));
+        std::fs::DirBuilder::new().mode(0o700).create(&folder)?;
+        Ok(Self(folder))
+    }
+}
+
+impl Drop for Own {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
 /// Folders and several files become one archive that every phone can open.
-fn pack(paths: &[&str]) -> Result<PathBuf, String> {
-    let cache = run::cache().ok_or("HOME is not set")?.join("undora");
-    std::fs::create_dir_all(&cache).map_err(|error| format!("{}: {error}", cache.display()))?;
+fn pack(paths: &[&str], folder: &Path) -> Result<PathBuf, String> {
     let name = Path::new(paths[0]).file_name().map_or("files".into(), |name| name.to_string_lossy());
-    let archive = cache.join(format!("{name}.zip"));
-    let _ = std::fs::remove_file(&archive);
+    let archive = folder.join(format!("{name}.zip"));
     let target = archive.to_string_lossy().into_owned();
     // A file may be called `a?.txt`, which must not bring `ab.txt` along.
     let mut words = vec!["a", "-tzip", "-bd", "-y", "-spd", "--", &target];
@@ -350,6 +367,22 @@ mod tests {
         );
         assert!(ask(&shared, "GET /s3cret/file HTTP/1.1\r\n\r\n").0.starts_with("HTTP/1.1 404"));
         std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn each_archive_has_a_folder_of_its_own() {
+        use std::os::unix::fs::PermissionsExt;
+        let cache = std::env::temp_dir().join(format!("undora-own-{}", std::process::id()));
+        let (one, other) = (Own::new(&cache).unwrap(), Own::new(&cache).unwrap());
+        assert_ne!(one.0, other.0);
+        assert_eq!(one.0.metadata().unwrap().permissions().mode() & 0o777, 0o700);
+        std::fs::write(one.0.join("a.zip"), "a").unwrap();
+        std::fs::write(other.0.join("a.zip"), "b").unwrap();
+        drop(one);
+        assert_eq!(std::fs::read_to_string(other.0.join("a.zip")).unwrap(), "b");
+        drop(other);
+        // It has to be empty for that.
+        std::fs::remove_dir(&cache).unwrap();
     }
 
     #[test]
