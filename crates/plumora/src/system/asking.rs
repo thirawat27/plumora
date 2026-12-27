@@ -13,11 +13,50 @@ use zbus::zvariant::Value;
 const PLACE: &str = "/org/freedesktop/Notifications";
 const NAME: &str = "org.freedesktop.Notifications";
 
-/// The numbers of those that wait, by what they are about.
-static OPEN: Mutex<Vec<(String, u32)>> = Mutex::new(Vec::new());
+static OPEN: Mutex<Open> = Mutex::new(Open { list: Vec::new(), count: 0 });
+
+/// Those that wait for an answer.
+#[derive(Default)]
+struct Open {
+    /// Which one it is, what it is about, and the number of its message as soon as it has one.
+    list: Vec<(u64, String, Option<u32>)>,
+    count: u64,
+}
+
+impl Open {
+    fn begin(&mut self, about: &str) -> u64 {
+        self.count += 1;
+        self.list.push((self.count, about.to_string(), None));
+        self.count
+    }
+
+    /// Its message has this number now. Returns whether nobody has taken it back in the meantime.
+    fn is_shown(&mut self, which: u64, number: Option<u32>) -> bool {
+        let one = self.list.iter_mut().find(|(known, ..)| *known == which);
+        one.map(|(.., known)| *known = number).is_some()
+    }
+
+    fn end(&mut self, which: u64) -> bool {
+        let before = self.list.len();
+        self.list.retain(|(known, ..)| *known != which);
+        self.list.len() < before
+    }
+
+    /// The messages that nobody needs any more. One that has no number yet goes as soon as it gets one.
+    fn take_back(&mut self, about: &str) -> Vec<u32> {
+        self.list.extract_if(.., |(_, known, _)| known == about).filter_map(|(.., number)| number).collect()
+    }
+}
 
 /// The short name of the button that was pressed. `default` is a click on the message itself.
 pub fn ask(about: &str, notice: &Notice) -> Option<String> {
+    let which = open().begin(about);
+    let answer = wait(which, notice);
+    // Nobody hears of an answer to what was taken back.
+    if open().end(which) { answer } else { None }
+}
+
+fn wait(which: u64, notice: &Notice) -> Option<String> {
     let bus = Connection::session().ok()?;
     // Before the message, so that a quick answer is heard too.
     let signals = MessageIterator::from(&bus);
@@ -43,18 +82,16 @@ pub fn ask(about: &str, notice: &Notice) -> Option<String> {
         let answer = bus.call_method(Some(NAME), PLACE, Some(NAME), "Notify", &words).ok()?;
         let number: u32 = answer.body().deserialize().ok()?;
         let shower = answer.header().sender().map(|name| name.to_string())?;
-        open().push((about.to_string(), number));
+        if !open().is_shown(which, Some(number)) {
+            close(&bus, number);
+            return None;
+        }
         let end = signals.find_map(|signal| end_of(&signal, number, &shower));
-        if let End::ShowerLeft = end.as_ref()? {
-            std::thread::sleep(Duration::from_secs(1));
+        match end? {
+            End::Answer(answer) => return answer,
+            End::ShowerLeft => _ = open().is_shown(which, None),
         }
-        let mut open = open();
-        // Somebody has taken it back in the meantime.
-        let place = open.iter().position(|(_, known)| *known == number)?;
-        open.swap_remove(place);
-        if let Some(End::Answer(answer)) = end {
-            return answer;
-        }
+        std::thread::sleep(Duration::from_secs(1));
     }
     None
 }
@@ -94,22 +131,39 @@ fn as_text(text: &str) -> String {
 
 /// Takes a question away that nobody can answer any more.
 pub fn take_back(about: &str) {
-    let taken: Vec<_> = open().extract_if(.., |(known, _)| known == about).collect();
+    let taken = open().take_back(about);
     if taken.is_empty() {
         return;
     }
     let Ok(bus) = Connection::session() else { return };
-    for (_, number) in taken {
-        _ = bus.call_method(Some(NAME), PLACE, Some(NAME), "CloseNotification", &(number,));
-    }
+    taken.into_iter().for_each(|number| close(&bus, number));
 }
 
-fn open() -> std::sync::MutexGuard<'static, Vec<(String, u32)>> {
+fn close(bus: &Connection, number: u32) {
+    _ = bus.call_method(Some(NAME), PLACE, Some(NAME), "CloseNotification", &(number,));
+}
+
+fn open() -> std::sync::MutexGuard<'static, Open> {
     OPEN.lock().unwrap_or_else(|error| error.into_inner())
 }
 
 #[cfg(test)]
 mod tests {
+    use super::Open;
+
+    #[test]
+    fn a_question_can_be_taken_back_before_it_is_shown() {
+        let mut open = Open::default();
+        let (one, two) = (open.begin("stick"), open.begin("disk"));
+        assert!(open.take_back("stick").is_empty() && !open.is_shown(one, Some(7)) && !open.end(one));
+        assert!(open.is_shown(two, Some(8)));
+        assert_eq!(open.take_back("disk"), [8]);
+        assert!(!open.end(two));
+        // One that was answered is nobody's any more.
+        let three = open.begin("stick");
+        assert!(open.is_shown(three, Some(9)) && open.end(three) && open.take_back("stick").is_empty());
+    }
+
     #[test]
     fn a_name_has_no_marks() {
         assert_eq!(super::as_text("<b>R&D</b>\n10:00"), "&lt;b&gt;R&amp;D&lt;/b&gt;\n10:00");
