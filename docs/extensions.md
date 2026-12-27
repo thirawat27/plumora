@@ -227,7 +227,7 @@ Plumora closes the room with [Bubblewrap](https://github.com/containers/bubblewr
 where the system forbids it, extensions do not run**, and their page says so. Only those that come with Plumora
 itself run there, as they are as trustworthy as the desktop. The sums for all processes together are kept by
 systemd. Without it Plumora looks at them once a minute, so an extension can use more for a short time. With the
-network, a kernel before 6.12 and X11 programs, there is no safe room either.
+network, a kernel before 6.12 and X11 programs, there is no safe room for those of others either.
 
 ## Give it to others
 

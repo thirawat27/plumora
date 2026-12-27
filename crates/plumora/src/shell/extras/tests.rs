@@ -27,11 +27,13 @@ const ROWS: &str = r#"[{"type":"title","text":"A"},{"type":"text","text":"one\nt
     {"type":"value","icon":"sun","text":"27°","note":"clear"},{"type":"item","icon":"nothing","title":"t","text":"x","end":"e","id":"i"},
     {"type":"button","id":"b","text":"Press me","icon":"check","strong":true},
     {"type":"buttons","buttons":[{"id":"1","text":"1"},{"id":"2","icon":"plus"}]},
-    {"type":"switch","id":"s","text":"On","on":true},{"type":"slider","id":"v","text":"Much","least":5,"most":1,"value":1e300},
+    {"type":"of a later version"}]"#;
+
+const MORE: &str = r#"[{"type":"switch","id":"s","text":"On","on":true},{"type":"slider","id":"v","text":"Much","least":5,"most":1,"value":1e300},{"type":"slider","id":"l","text":"Loud","least":0,"most":9,"value":1e300},
     {"type":"choice","id":"c","text":"Which","choices":[{"value":"a","label":"A"}],"value":"z"},
     {"type":"field","id":"f","hint":"Type","value":"abc"},{"type":"picture","file":"no.png","height":90},
     {"type":"progress","text":"p","value":-7},{"type":"divider"},
-    {"type":"list","rows":[{"type":"item","title":"inner"},{"type":"list","rows":[]}]},{"type":"of a later version"}]"#;
+    {"type":"list","rows":[{"type":"item","title":"inner"},{"type":"list","rows":[]}]}]"#;
 
 #[test]
 fn all_that_it_can_show_is_drawn() {
@@ -46,9 +48,18 @@ fn all_that_it_can_show_is_drawn() {
     let panel = format!("{:?}", frame(&mut shell, &mut ctx, View::Quick, Vec::new()).access);
     assert!(panel.contains("Awake"), "{panel}");
     shell.show_popup(Popup::Of(ID.to_string()), vec2(900.0, -1.0));
+    // It is as high as its rows only after the first look at them.
+    _ = frame(&mut shell, &mut ctx, View::Extra, Vec::new());
     assert_eq!(shell.open, Some(View::Extra));
     let view = format!("{:?}", frame(&mut shell, &mut ctx, View::Extra, Vec::new()).access);
-    assert!(view.contains("Press me") && view.contains("inner") && view.contains("abc"), "{view}");
+    assert!(view.contains("Press me") && view.contains("27°"), "{view}");
+    say(&mut shell, &format!(r#"{{"type":"view","title":"Hello","rows":{MORE}}}"#).replace('\n', " "));
+    _ = frame(&mut shell, &mut ctx, View::Extra, Vec::new());
+    let view = format!("{:?}", frame(&mut shell, &mut ctx, View::Extra, Vec::new()).access);
+    assert!(
+        view.contains("inner") && view.contains("abc") && view.contains("Loud") && !view.contains("Much"),
+        "{view}"
+    );
     // It is never higher than the room for it, however much stands in it.
     assert!(shell.size(View::Extra).1 <= 700);
 }

@@ -193,7 +193,7 @@ impl Shell {
         };
         let bold = TextStyle::new(17.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, line(6.0, 26.0), &manifest.name, bold, color);
-        let by = if one.is_ours { self.say(Word::Ours) } else { &manifest.author };
+        let by = &manifest.author[..];
         let about = [by, &manifest.version].into_iter().filter(|text| !text.is_empty()).collect::<Vec<_>>();
         self.write(ui, line(34.0, 20.0), &about.join("  ·  "), TextStyle::new(12.5).max_lines(1), quiet);
         if !manifest.text.is_empty() {

@@ -136,7 +136,11 @@ fn open(words: &[&str]) -> Result<String, String> {
     for (name, file) in order.files {
         shown.push((Path::new("/files").join(below(name)?), real(Path::new(file))?));
     }
-    let fence = if order.net { fence()? } else { None };
+    let fence = match order.net.then(fence) {
+        // Ours do not look at the X11 programs, and an older kernel is no reason to go without the weather.
+        Some(Err(why)) if !is_ours(&folder) => return Err(why),
+        fence => fence.and_then(Result::ok).flatten(),
+    };
     let room = Room { folder, data, variables, net: order.net, shown, program: order.program };
     let mut command = if has_slices() {
         let mut systemd = Command::new("systemd-run");
