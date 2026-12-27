@@ -1,6 +1,7 @@
 //! A window on the bar shows its picture while the pointer rests on it.
 
 use super::*;
+use crate::bars::Edge;
 use std::time::Instant;
 
 /// How long the pointer rests before.
@@ -11,9 +12,9 @@ const HEIGHT: f32 = 196.0;
 /// The window below the pointer.
 pub struct Peek {
     pub window: u32,
-    /// The screen with the bar.
-    screen: u32,
-    /// Where the middle of its place is, from the left.
+    /// The screen with the bar, and the edge of that.
+    bar: (u32, Edge),
+    /// Where the middle of its place is, along the bar.
     middle: f32,
     since: Instant,
     pub shown: bool,
@@ -25,16 +26,17 @@ impl Shell {
     /// The bar tells on which window the pointer is.
     pub(super) fn point_at(&mut self, ui: &mut Ui, pointed: Option<(u32, f32)>) {
         let Some((window, middle)) = pointed.filter(|_| self.has_pictures && self.open.is_none()) else {
-            // The bars of the other screens know nothing of it.
-            if self.open.is_some() || self.peek.as_ref().is_some_and(|peek| peek.screen == self.here) {
+            // The other bars know nothing of it.
+            if self.open.is_some() || self.peek.as_ref().is_some_and(|peek| peek.bar == self.bar_here()) {
                 self.peek = None;
             }
             return;
         };
         // Beside one that is shown there is no wait.
         let shown = self.peek.as_ref().is_some_and(|peek| peek.shown);
-        if self.peek.as_ref().is_none_or(|peek| (peek.window, peek.screen) != (window, self.here)) {
-            self.peek = Some(Peek { window, screen: self.here, middle, since: Instant::now(), shown });
+        let bar = self.bar_here();
+        if self.peek.as_ref().is_none_or(|peek| (peek.window, peek.bar) != (window, bar)) {
+            self.peek = Some(Peek { window, bar, middle, since: Instant::now(), shown });
         }
         let Some(peek) = &mut self.peek else { return };
         peek.middle = middle;
@@ -44,15 +46,15 @@ impl Shell {
         }
     }
 
-    /// A screen is gone, and with it the bar on which the pointer was.
-    pub(super) fn forget_peek(&mut self, screen: u32) {
-        self.peek.take_if(|peek| peek.screen == screen);
+    /// The bars of a screen are gone, and with them the one on which the pointer was.
+    pub fn forget_peek(&mut self, screen: u32) {
+        self.peek.take_if(|peek| peek.bar.0 == screen);
+        self.tray.tip.take_if(|tip| tip.bar.0 == screen);
     }
 
-    pub fn peek_left(&self) -> i32 {
-        let width = WIDTH + 2.0 * MARGIN;
-        let middle = self.peek.as_ref().map_or(0.0, |peek| peek.middle);
-        (middle - width / 2.0).clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
+    /// The edge of its bar, and the middle of its place there.
+    pub(super) fn peek_at(&self) -> Option<(Edge, f32)> {
+        self.peek.as_ref().map(|peek| (peek.bar.1, peek.middle))
     }
 
     pub(super) fn show_peek(&mut self, ui: &mut Ui) {
@@ -139,7 +141,8 @@ mod tests {
     fn the_pictures_of_closed_windows_leave_the_memory() {
         let window = |number| Window { number, ..Default::default() };
         let picture = || Picture { size: (1, 1), pixels: Rc::new(vec![255; 4]), turn: 1 };
-        let peek = |window| Peek { window, screen: 0, middle: 0.0, since: Instant::now(), shown: true };
+        let peek =
+            |window| Peek { window, bar: (0, Edge::Bottom), middle: 0.0, since: Instant::now(), shown: true };
         let mut shell = Shell {
             windows: vec![window(1), window(2)],
             pictures: HashMap::from([(1, picture()), (2, picture())]),
@@ -161,7 +164,13 @@ mod tests {
 
     #[test]
     fn a_picture_goes_with_its_screen() {
-        let peek = |screen| Peek { window: 1, screen, middle: 0.0, since: Instant::now(), shown: true };
+        let peek = |screen| Peek {
+            window: 1,
+            bar: (screen, Edge::Bottom),
+            middle: 0.0,
+            since: Instant::now(),
+            shown: true,
+        };
         let mut shell = Shell { peek: Some(peek(2)), ..Default::default() };
         shell.forget_screen(1);
         assert!(shell.peek.is_some());

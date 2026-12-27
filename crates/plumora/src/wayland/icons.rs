@@ -63,7 +63,7 @@ impl Desktop {
             self.shell.desk.screens = names().cloned().collect();
         }
         let screen = self.icons_screen().filter(|_| self.shell.has_icons());
-        let (wanted, there) = (screen.map(|screen| Spot { view: View::Icons, screen }), self.icons_spot());
+        let (wanted, there) = (screen.map(|screen| Spot::on(View::Icons, screen)), self.icons_spot());
         if wanted != there {
             if let Some(there) = there {
                 self.close(there);
@@ -87,7 +87,11 @@ impl Desktop {
         let paper = self.panes.iter().find(paper).filter(|pane| pane.wallpaper.is_some()).map(Pane::room);
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Icons) else { return };
         let Some((width, _)) = paper.filter(|_| pane.canvas.is_some()) else { return };
-        self.shell.give_icons_room(width, pane.room().1);
+        let (taken, away) = (self.shell.taken(pane.spot.screen), self.shell.away_on_desk(pane.spot.screen));
+        self.shell.give_icons_room(
+            width.saturating_sub((taken.left + taken.right + away.left + away.right) as u32),
+            pane.room().1,
+        );
         let (width, _) = self.shell.size(View::Icons);
         if self.icons.width != width {
             self.icons.width = width;

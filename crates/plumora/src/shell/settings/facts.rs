@@ -59,7 +59,7 @@ impl Shell {
             Page::Calendar => self.read_calendars(),
             Page::Thunderbolt => self.look_at_thunder(),
             Page::Connections => self.begin_networks(),
-            Page::Bar | Page::Care | Page::Desk => {}
+            Page::Bar | Page::BarParts | Page::Care | Page::Desk => {}
             Page::Notifications => {
                 own.message_time = message_time();
                 own.message_corner = message_corner();

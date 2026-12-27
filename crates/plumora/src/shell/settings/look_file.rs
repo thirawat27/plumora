@@ -17,9 +17,11 @@ const MOST: u64 = 100 << 20;
 /// What a file of a look can change, and nothing else: not the clock, the light of the screens or what
 /// starts, and not the screens that only this computer has.
 fn is_look(about: &crate::setting::About) -> bool {
-    let is_page =
-        |page: Page| matches!(page, Page::Look | Page::Desk | Page::Bar | Page::Windows | Page::Mouse);
-    about.places.iter().all(|place| is_page(place.page())) && about.act != Act::OnScreen
+    let is_page = |page: Page| {
+        matches!(page, Page::Look | Page::Desk | Page::Bar | Page::BarParts | Page::Windows | Page::Mouse)
+    };
+    let is_of_screens = matches!(about.act, Act::OnScreen | Act::BarScreens | Act::OwnBars);
+    about.places.iter().all(|place| is_page(place.page())) && !is_of_screens
 }
 
 /// Whether a picture is on every computer with this desktop.

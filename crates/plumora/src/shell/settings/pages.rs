@@ -107,6 +107,7 @@ impl Shell {
             Page::Look => self.look_page(&mut card),
             Page::Desk => self.desk_page(&mut card),
             Page::Bar => self.bar_page(&mut card),
+            Page::BarParts => self.bar_parts_page(&mut card),
             Page::Keys => self.keys_page(&mut card),
             Page::Notifications => self.notifications_page(&mut card),
             Page::Windows => self.windows_page(&mut card),
@@ -289,7 +290,9 @@ impl Shell {
     }
 
     fn bar_page(&self, card: Add) {
-        card(self.rows([Act::BarPlace, Act::BarApps, Act::Solid]), None);
+        let mut rows = self.rows([Act::BarPlace, Act::BarSize, Act::BarApps, Act::Solid]);
+        rows.push(Row::Below(Page::BarParts));
+        card(rows, None);
         card(self.rows([Act::BarHides]), Some(Word::BarHidesNote));
         let mut rows = self.rows([
             Act::BarNames,
@@ -852,6 +855,8 @@ mod tests {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
             Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
             Row::TitleBar => Some(Act::TitleButtons),
+            Row::Bars => Some(Act::MoreBars),
+            Row::BarParts(_) => Some(Act::BarParts),
             Row::SpaceName(index) => Some(Act::SpaceName(*index)),
             _ => None,
         };

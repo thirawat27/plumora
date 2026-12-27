@@ -60,7 +60,7 @@ impl Pane {
 
     /// How many pixels one of its points has.
     pub(super) fn pixels(&self) -> f32 {
-        self.scale as f32 * self.layer.zoom
+        self.scale as f32 * self.layer.zoom * self.zoom
     }
 }
 

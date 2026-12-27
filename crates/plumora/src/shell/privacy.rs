@@ -26,12 +26,15 @@ impl Shell {
         let ground = Color::hex(0xC4500C);
         let pill = Rect::from_center_size(place.center(), vec2(place.width() - 4.0, 28.0));
         ui.painter().fill(pill, Corners::Capsule, ground);
-        let mut left = pill.min.x + 8.0;
+        let count = [false, true].iter().filter(|camera| self.is_watched_by(**camera)).count() as f32;
+        // A bar at the side has less room for them.
+        let wide = SIGN.min((pill.width() - 4.0) / count.max(1.0));
+        let mut left = pill.center().x - wide * count / 2.0;
         for (camera, icon) in [(false, icons::MICROPHONE), (true, icons::WEBCAM)] {
             if self.is_watched_by(camera) {
-                let sign = self.turn(pill, rect(left, pill.min.y, SIGN, pill.height()));
+                let sign = self.turn(pill, rect(left, pill.min.y, wide, pill.height()));
                 ui.painter().icon(sign.center(), 17.0, icon, ground.contrasting());
-                left += SIGN;
+                left += wide;
             }
         }
         if r.clicked {

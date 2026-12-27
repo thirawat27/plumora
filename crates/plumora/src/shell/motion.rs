@@ -182,7 +182,7 @@ impl Shell {
         }
         let is_up = self.turned_by > 0.0;
         self.turned_by = 0.0;
-        if self.sound_place.contains(at) {
+        if self.bars.sounds.get(&self.bar_here()).is_some_and(|place| place.contains(at)) {
             return run(&["plumora", if is_up { "louder" } else { "quieter" }]);
         }
         let spaces: Vec<&Space> = self.spaces_here().collect();
@@ -203,7 +203,7 @@ impl Shell {
         }
         let app = self
             .places
-            .get(&self.here)
+            .get(&self.bar_here())
             .into_iter()
             .flatten()
             .find(|(place, _)| place.contains(at))

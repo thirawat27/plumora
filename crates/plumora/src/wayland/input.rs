@@ -29,6 +29,11 @@ impl Desktop {
     }
 
     pub(super) fn tell(&mut self, spot: Option<Spot>, event: Event) {
+        let event = match event {
+            Event::PointerMoved(at) => Event::PointerMoved(self.in_view(spot, at)),
+            Event::Touch(what, at) => Event::Touch(what, self.in_view(spot, at)),
+            event => event,
+        };
         // The wallpaper is never drawn by an interface, which would take its events away again.
         let spot = spot.filter(|spot| spot.view != View::Wallpaper);
         if let Some(pane) = self.panes.iter_mut().find(|pane| Some(pane.spot) == spot) {
@@ -276,7 +281,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                     (LEFT, false) => desktop.tell(spot, Event::PointerUp),
                     (RIGHT, true) => desktop.tell(spot, Event::SecondaryClick),
                     (MIDDLE, true) if view == Some(View::Bar) => {
-                        desktop.shell.press_wheel(desktop.pointer_at)
+                        let at = desktop.in_view(spot, desktop.pointer_at);
+                        desktop.shell.press_wheel(at)
                     }
                     _ => {}
                 }
@@ -293,7 +299,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                 };
                 if view == Some(View::Bar) {
                     desktop.come(spot);
-                    desktop.shell.roll(desktop.pointer_at, distance);
+                    let at = desktop.in_view(spot, desktop.pointer_at);
+                    desktop.shell.roll(at, distance);
                 } else {
                     desktop.tell(spot, Event::Scroll(way));
                 }

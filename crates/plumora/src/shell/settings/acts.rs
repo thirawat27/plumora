@@ -44,7 +44,11 @@ impl Shell {
         if act == Act::Buttons {
             return self.change_side(index == 0);
         }
-        if self.choose(act, index) || self.act_on_keys(act, index) || self.act_on_startup(act, index) {
+        if self.choose(act, index)
+            || self.act_on_keys(act, index)
+            || self.act_on_startup(act, index)
+            || self.act_on_bars(act, index)
+        {
             return;
         }
         match act {
@@ -308,6 +312,7 @@ impl Shell {
         let value = (least + place * (most - least)).round() as u32;
         let own = &mut self.settings;
         match act {
+            Act::OfBar(_) => self.slide_bar(place),
             // A black screen would hide the way back.
             Act::Brightness => self.set_brightness(place.max(DARKEST)),
             Act::KeyLight => self.set_key_light(place),

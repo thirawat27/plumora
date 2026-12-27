@@ -3,7 +3,7 @@
 use crate::desk::Watch;
 use crate::keys::Keys;
 use crate::pictures::Pictures;
-use crate::shell::{self, BAR_ZONE, Face, Now, Painted, Paper, Shell, Space, State, View, Window, Wish};
+use crate::shell::{self, Face, Now, Painted, Paper, Shell, Space, State, View, Window, Wish};
 use alovira::context::Command;
 use alovira::context::{Repaint, Viewport};
 use alovira::input::{Event, Modifiers};
@@ -44,6 +44,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 };
 
 mod awake;
+mod bars;
 mod dim;
 mod front;
 mod icons;
@@ -61,6 +62,7 @@ mod windows;
 mod words;
 
 use awake::Keeper;
+use bars::Bars;
 use dim::Dim;
 use front::Front;
 use icons::Icons;
@@ -79,8 +81,8 @@ use words::wishes;
 /// How long after a view has gone its memory goes back: another one often follows at once.
 const TIDY: Duration = Duration::from_secs(3);
 
-/// What every screen has.
-const ALWAYS: [View; 3] = [View::Wallpaper, View::Clock, View::Bar];
+/// What every screen has, beside its bars.
+const ALWAYS: [View; 2] = [View::Wallpaper, View::Clock];
 
 pub struct Desktop {
     pub shell: Shell,
@@ -105,10 +107,7 @@ pub struct Desktop {
     state: Option<State>,
     /// When memory that is free goes back to the system.
     tidy: Option<Instant>,
-    /// Whether the bars are above and whether they hide, as they were set up, and the screens on
-    /// which they are away.
-    barred: Option<(bool, bool)>,
-    tucked: Vec<u32>,
+    bars: Bars,
     /// The stage for which the views are set up.
     staged: Option<u32>,
     seat: Option<wl_seat::WlSeat>,
@@ -360,8 +359,7 @@ impl Desktop {
             state: None,
             // The start needs much for a moment, such as the drawing of the wallpaper.
             tidy: Some(Instant::now() + TIDY),
-            barred: None,
-            tucked: Vec::new(),
+            bars: Bars::default(),
             staged: None,
             seat,
             pointer: None,
@@ -439,15 +437,16 @@ impl Desktop {
         self.screens.push((screen, output, String::new()));
         let views = if self.shell.login.is_some() { &ALWAYS[..1] } else { &ALWAYS };
         for view in views {
-            self.open(Spot { view: *view, screen }, handle);
+            self.open(Spot::on(*view, screen), handle);
         }
     }
 
     fn remove_screen(&mut self, screen: u32) {
         self.screens.retain(|(known, ..)| *known != screen);
         self.places.remove(screen);
-        ALWAYS.iter().for_each(|view| self.close(Spot { view: *view, screen }));
-        self.close(Spot { view: View::Icons, screen });
+        ALWAYS.iter().for_each(|view| self.close(Spot::on(*view, screen)));
+        self.close_bars(screen);
+        self.close(Spot::on(View::Icons, screen));
         self.uncover(screen);
         self.shell.forget_screen(screen);
         self.used = self.used.filter(|used| *used != screen);
@@ -463,8 +462,9 @@ impl Desktop {
         // The compositor chooses the screen if nobody here knows which one is used.
         let smallest = || papers.clone().min_by_key(|pane| pane.size.0 * pane.size.1);
         if let Some(pane) = papers.clone().find(used).or_else(smallest) {
-            self.shell.screen = pane.room();
+            (self.shell.screen, self.shell.bars.used) = (pane.room(), pane.spot.screen);
         }
+        self.shell.bars.sizes = papers.map(|pane| (pane.spot.screen, pane.room())).collect();
     }
 
     /// A screen has another size now: what is open would reach out of a smaller one. That the pointer goes to
@@ -486,6 +486,9 @@ impl Desktop {
     fn come(&mut self, spot: Option<Spot>) {
         if let Some(spot) = spot.filter(|spot| spot.screen != 0 && Some(spot.screen) != self.shell.stage) {
             self.shell.here = spot.screen;
+            if spot.view == View::Bar {
+                self.shell.bars.now = spot.edge;
+            }
             if self.used != Some(spot.screen) {
                 self.used = Some(spot.screen);
                 self.measure();
@@ -509,13 +512,13 @@ impl Desktop {
                 continue;
             }
             for view in ALWAYS {
-                self.close(Spot { view, screen });
+                self.close(Spot::on(view, screen));
                 if view == View::Wallpaper || self.shell.stage != Some(screen) {
-                    self.open(Spot { view, screen }, handle);
+                    self.open(Spot::on(view, screen), handle);
                 }
             }
             // They come again above the new wallpaper.
-            self.close(Spot { view: View::Icons, screen });
+            self.close(Spot::on(View::Icons, screen));
         }
         self.used = self.popup_screen();
         self.measure();
@@ -554,6 +557,7 @@ impl Desktop {
         self.follow_keeper(handle);
         self.follow_dim(handle)?;
         self.shell.follow_tray();
+        self.open_bars(handle);
         self.follow_views(handle);
         self.follow_recorder(handle);
         self.follow_popups(handle);
@@ -565,7 +569,7 @@ impl Desktop {
         self.ask_for_front(handle);
         self.follow_pointer();
         self.follow_clock();
-        self.place_bars(handle);
+        self.tuck_bars();
         self.take_pictures(handle);
         for wish in std::mem::take(&mut self.shell.wishes) {
             self.fulfil(wish);
@@ -616,7 +620,7 @@ impl Desktop {
                 _ => self.shell.open == Some(view),
             };
             // A sign was used on another screen than the one before.
-            if matches!(view, View::Tray | View::Tip)
+            if matches!(view, View::Tray | View::Tip | View::Peek)
                 && wanted
                 && pane.is_some_and(|pane| pane.screen != self.popup_screen())
                 && (leaving == Some(true) || self.shell.tray.elsewhere)
@@ -672,15 +676,15 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.tray.moved) {
             return;
         }
-        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
-        for (view, left) in [(View::Tray, self.shell.tray_left()), (View::Tip, self.shell.tip_left())] {
+        for view in [View::Tray, View::Tip] {
             let size = self.shell.size(view);
-            let is_it = |pane: &&mut Pane| pane.spot.view == view && !pane.leaving;
-            if let Some(pane) = self.panes.iter_mut().find(is_it) {
+            let is_it = |pane: &Pane| pane.spot.view == view && !pane.leaving;
+            if let Some(index) = self.panes.iter().position(is_it) {
+                let pane = &self.panes[index];
                 pane.layer.set_size(size.0, size.1);
-                pane.layer.set_margin(beside, 0, beside, left);
+                self.stand(&pane.layer, view, pane.screen);
                 pane.surface.commit();
-                pane.due = Some(Instant::now());
+                self.panes[index].due = Some(Instant::now());
             }
         }
     }
@@ -756,11 +760,11 @@ impl Desktop {
         };
         if self.peeked != Some(window) {
             self.peeked = Some(window);
-            if let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Peek) {
-                let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
-                pane.layer.set_margin(beside, 0, beside, self.shell.peek_left());
+            if let Some(index) = self.panes.iter().position(|pane| pane.spot.view == View::Peek) {
+                let pane = &self.panes[index];
+                self.stand(&pane.layer, View::Peek, pane.screen);
                 pane.surface.commit();
-                pane.due = Some(Instant::now());
+                self.panes[index].due = Some(Instant::now());
             }
         }
     }
@@ -807,6 +811,9 @@ impl Desktop {
                 0 => pane.screen.unwrap_or(popups),
                 screen => screen,
             };
+            if pane.spot.view == View::Bar {
+                self.shell.bars.now = pane.spot.edge;
+            }
             let theme = shell::theme(&self.shell);
             let mut program =
                 Show { shell: &mut self.shell, view: pane.spot.view, leaving: pane.leaving, is_there: true };

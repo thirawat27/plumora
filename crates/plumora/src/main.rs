@@ -7,6 +7,7 @@
 mod agenda;
 mod apps;
 mod awake;
+mod bars;
 mod bus;
 mod commands;
 mod dates;

@@ -1,5 +1,6 @@
 //! What the person has made their own about the look, kept in ~/.config/plumora/style.
 
+use crate::bars::{self, Bar, EDGES, HIDINGS, OwnBars, Parts, SCREENS};
 use crate::dates;
 use crate::look;
 use crate::reactions::{self, GESTURES, Reaction};
@@ -334,13 +335,14 @@ settings! {
     /// Whether the dark look comes in the evening.
     dark_evening: bool = false => "dark-evening", switch,
         Word::DarkEvening, Act::DarkEvening, [First(Page::Look)], Then::Evening;
-    bar_above: bool = false => "bar-above", either((false, Word::Below), (true, Word::Above)),
+    /// The edge of the bar: a place in `EDGES`.
+    bar_above: usize = 0 => "bar-above", choice(EDGES),
         Word::BarPlace, Act::BarPlace, [First(Page::Bar)], Then::Nothing;
     /// Whether the bar has the programs in the middle.
     bar_middle: bool = false => "bar-middle", either((false, Word::AtStart), (true, Word::InMiddle)),
         Word::BarApps, Act::BarApps, [First(Page::Bar)], Then::Nothing;
-    /// Whether the bar goes away while nobody uses it.
-    bar_hides: bool = false => "bar-hides", switch,
+    /// When the bar goes away: a place in `HIDINGS`.
+    bar_hides: usize = 0 => "bar-hides", choice(HIDINGS),
         Word::BarHides, Act::BarHides, [First(Page::Bar)], Then::Nothing;
     /// What the bar shows: the names of the windows, the date, and how full the battery is.
     bar_names: bool = true => "bar-names", switch,
@@ -504,6 +506,25 @@ settings! {
     touch_edges: [Reaction; 4] = Default::default() => "touch-edges",
         own(|all, value| all.touch_edges = reactions::read(value), |all| reactions::write(&all.touch_edges)),
         Word::TouchEdges, Act::TouchEdge(0), [More(Page::Gestures)], Then::Windows;
+    /// How high the bar is, or how wide at the side, and what stands on it.
+    bar_size: u32 = bars::USUAL_SIZE => "bar-size", number(bars::SMALLEST..=bars::LARGEST, " px"),
+        Word::BarSize, Act::BarSize, [First(Page::Bar)], Then::Nothing;
+    bar_parts: Parts = Parts::default() => "bar-parts",
+        own(|all, value| all.bar_parts = Parts::read(value), |all| all.bar_parts.text()),
+        Word::ArrangeBar, Act::BarParts, [First(Page::BarParts)], Then::Nothing;
+    /// Which screens have the bars: a place in `SCREENS`.
+    bar_screens: usize = 0 => "bar-screens", choice(SCREENS),
+        Word::BarScreens, Act::BarScreens, [First(Page::BarParts)], Then::Nothing;
+    /// Those beside the first one, and those of single screens in the place of all these.
+    more_bars: Vec<Bar> = Vec::new() => "more-bars",
+        own(|all, value| all.more_bars = bars::read_bars(value), |all| bars::write_bars(&all.more_bars)),
+        Word::MoreBars, Act::MoreBars, [First(Page::BarParts)], Then::Nothing;
+    own_bars: OwnBars = Vec::new() => "own-bars",
+        own(
+            |all, value| all.own_bars = bars::read_own_bars(value),
+            |all| bars::write_own_bars(&all.own_bars)
+        ),
+        Word::OwnBars, Act::OwnBars, [First(Page::BarParts)], Then::Nothing;
 }
 
 /// The pictures of single screens, by the names of these. One without a path is our wallpaper.
@@ -1004,9 +1025,9 @@ mod tests {
             warmth: 2500,
             warm_evening: true,
             dark_evening: true,
-            bar_above: true,
+            bar_above: 3,
             bar_middle: true,
-            bar_hides: true,
+            bar_hides: 2,
             bar_names: false,
             bar_date: false,
             bar_percent: false,
@@ -1061,6 +1082,11 @@ mod tests {
             dims: true,
             remind: false,
             remind_before: 45,
+            bar_size: 72,
+            bar_parts: Parts::read("clock/start/tray"),
+            bar_screens: 1,
+            more_bars: bars::read_bars("top size=44 hides=covered; left parts=start//"),
+            own_bars: bars::read_own_bars("DP-1: none | HDMI-A-1: right"),
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());

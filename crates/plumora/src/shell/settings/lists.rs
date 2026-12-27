@@ -428,14 +428,14 @@ impl Shell {
         }
         // Everything is as large as on the desktop, and drawn in the same way.
         let zone = rect(area.min.x + MARGIN, 0.0, area.width() - 2.0 * MARGIN, BAR);
-        let top = if self.style.bar_above { area.min.y + MARGIN } else { area.max.y - MARGIN - BAR };
+        let top = if self.style.bar_above == 1 { area.min.y + MARGIN } else { area.max.y - MARGIN - BAR };
         let bar = rect(zone.min.x, top, zone.width(), BAR);
         let corners = self.style.corners as f32 * 4.0 / 3.0;
         ui.painter().shadow(bar, corners, 10.0, Color::BLACK.fade(0.18));
         ui.painter().fill(bar, corners, crate::look::ground(dark).fade(self.style.solid as f32 / 100.0));
         self.small_bar(ui, Rect::from_min_max(bar.min + vec2(8.0, 6.0), bar.max - vec2(8.0, 6.0)));
         if self.style.clock {
-            let top = if self.style.bar_above { bar.max.y } else { area.min.y };
+            let top = if self.style.bar_above == 1 { bar.max.y } else { area.min.y };
             self.write_clock(ui, rect(area.min.x, top + 6.0, area.width(), 112.0), self.bright);
         }
         let now = Now::read();
