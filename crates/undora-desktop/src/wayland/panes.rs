@@ -339,7 +339,7 @@ impl Desktop {
             } else {
                 self.paint(spot, pixels, handle)?;
             }
-            self.measure();
+            self.follow_screen();
             return Ok(());
         }
         if let (Some(canvas), Some(gpu)) = (&mut pane.canvas, &self.gpu) {

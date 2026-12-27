@@ -362,12 +362,19 @@ impl Desktop {
         let used = |pane: &&Pane| Some(pane.spot.screen) == self.used;
         // The compositor chooses the screen if nobody here knows which one is used.
         let smallest = || papers.clone().min_by_key(|pane| pane.size.0 * pane.size.1);
-        let Some(size) = papers.clone().find(used).or_else(smallest).map(|pane| pane.size) else { return };
-        if size == self.shell.screen {
+        if let Some(pane) = papers.clone().find(used).or_else(smallest) {
+            self.shell.screen = pane.size;
+        }
+    }
+
+    /// A screen has another size now: what is open would reach out of a smaller one. That the pointer goes to
+    /// another screen changes nothing for what is open.
+    fn follow_screen(&mut self) {
+        let before = self.shell.screen;
+        self.measure();
+        if self.shell.screen == before {
             return;
         }
-        self.shell.screen = size;
-        // What is open would reach out of a screen that is smaller now.
         self.fit_popups();
         let open = self.shell.open;
         self.panes.iter_mut().filter(|pane| Some(pane.spot.view) == open).for_each(|pane| {
