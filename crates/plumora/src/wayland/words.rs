@@ -34,6 +34,7 @@ impl Desktop {
             ["emoji"] => self.shell.toggle(View::Emoji),
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
+            ["tray"] => self.shell.toggle_tray(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
             ["read-again"] => self.shell.read_again(),

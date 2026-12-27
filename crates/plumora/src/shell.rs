@@ -51,6 +51,7 @@ mod sky;
 mod stage;
 mod start;
 mod timer;
+mod tray;
 
 pub use bar::show_battery;
 use bar::{middle_of, name_of};
@@ -72,6 +73,7 @@ use roll::{FADE, show_rest};
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
+pub use tray::{read_wishes, write_wishes};
 
 /// Space around everything that floats, in which its shadow falls.
 pub const MARGIN: f32 = 10.0;
@@ -111,6 +113,10 @@ pub enum View {
     /// The keyboard on the screen. It stays while others open.
     Board,
     Login,
+    /// The signs of programs behind the arrow, or the menu of one.
+    Tray,
+    /// What a sign says, while the pointer rests on it.
+    Tip,
 }
 
 /// A window of a program.
@@ -296,6 +302,8 @@ pub struct Shell {
     pub login: Option<Login>,
     /// Asks other programs, for which nobody who draws can wait.
     pub worker: Worker,
+    /// The signs of programs that run in the background.
+    pub tray: tray::Tray,
 }
 
 impl Shell {
@@ -381,6 +389,8 @@ impl Shell {
             View::Emoji => (430.0, 440.0),
             View::Sheet => (900.0, 600.0),
             View::Board => self.board_size(),
+            View::Tray => self.tray_size(),
+            View::Tip => self.tip_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
         (fit(width, self.screen.0 as f32), fit(height, high))
@@ -484,6 +494,8 @@ impl Shell {
             View::Emoji => ("emoji", 16.0.into(), Self::show_emoji),
             View::Sheet => ("sheet", 24.0.into(), Self::show_sheet),
             View::Board => ("board", 10.0.into(), Self::show_board),
+            View::Tray => ("tray", 8.0.into(), Self::show_tray_popup),
+            View::Tip => ("tip", (12.0, 6.0).into(), Self::show_tip),
         };
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);

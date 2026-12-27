@@ -25,6 +25,8 @@ impl From<View> for Spot {
 /// A view on a screen.
 pub(super) struct Pane {
     pub(super) spot: Spot,
+    /// The screen on which it was opened, if that was known.
+    pub(super) screen: Option<u32>,
     pub(super) surface: wl_surface::WlSurface,
     pub(super) layer: layer_surface::ZwlrLayerSurfaceV1,
     pub(super) size: (u32, u32),
@@ -86,7 +88,7 @@ impl Desktop {
             View::Choices if self.shell.choices_top().is_some() => {
                 (Layer::Overlay, Anchor::Top | Anchor::Left)
             }
-            View::Choices | View::Peek => (Layer::Overlay, edge | Anchor::Left),
+            View::Choices | View::Peek | View::Tray | View::Tip => (Layer::Overlay, edge | Anchor::Left),
             View::Login => (Layer::Top, Anchor::all()),
             // The menu stands where the language starts.
             View::Start | View::Quick => {
@@ -107,12 +109,13 @@ impl Desktop {
         match view {
             View::Wallpaper => layer.set_exclusive_zone(-1),
             // The pointer reaches what is below it.
-            View::Clock | View::Level | View::Peek => {
+            View::Clock | View::Level | View::Peek | View::Tip => {
                 let nothing = self.compositor.create_region(handle, ());
                 surface.set_input_region(Some(&nothing));
                 nothing.destroy();
                 match view {
                     View::Peek => layer.set_margin(beside, 0, beside, self.shell.peek_left()),
+                    View::Tip => layer.set_margin(beside, 0, beside, self.shell.tip_left()),
                     View::Level => layer.set_margin(12, 12, 40, 12),
                     _ => layer.set_margin(12, 12, 12, 12),
                 }
@@ -132,12 +135,14 @@ impl Desktop {
             | View::Emoji
             | View::Sheet
             | View::Page
+            | View::Tray
             | View::Settings => {
                 match view {
                     View::Choices => {
                         let top = self.shell.choices_top().unwrap_or(beside);
                         layer.set_margin(top, 0, beside, self.shell.choices_left());
                     }
+                    View::Tray => layer.set_margin(beside, 0, beside, self.shell.tray_left()),
                     View::Start | View::Quick => layer.set_margin(beside, 0, beside, 0),
                     _ => {}
                 }
@@ -148,6 +153,7 @@ impl Desktop {
         let due = Some(Instant::now());
         self.panes.push(Pane {
             spot,
+            screen,
             surface,
             layer,
             size,
@@ -191,7 +197,7 @@ impl Desktop {
             return self.close(view.into());
         }
         (pane.leaving, pane.due) = (leaving, Some(Instant::now()));
-        if view == View::Peek {
+        if matches!(view, View::Peek | View::Tip) {
             return;
         }
         if leaving {
@@ -231,7 +237,7 @@ impl Desktop {
         if !wanted.1 {
             return;
         }
-        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices));
+        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices | View::Tray));
         let here = self.used;
         for pane in self.panes.iter_mut().filter(|pane| pane.spot.view == View::Bar) {
             let screen = pane.spot.screen;

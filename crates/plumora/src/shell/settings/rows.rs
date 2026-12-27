@@ -102,6 +102,19 @@ impl Shell {
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Device(device) => self.show_battery_of(ui, place, &device),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
+            Row::Sign(index, name, wanted) => {
+                let sign = self.sign_of(place).shrink(3.0);
+                self.show_sign_of(ui, sign, index);
+                let rest = rect(place.min.x + 42.0, place.min.y, place.width() - 42.0, place.height());
+                let end = self.name_of(ui, self.turn(place, rest), &name);
+                let ways =
+                    [(Word::Automatic, None), (Word::OnBar, Some(true)), (Word::BehindArrow, Some(false))];
+                let choices = ways.map(|(word, way)| (self.name(word), way == wanted));
+                if let Some(chosen) = self.one_of(ui, end, number, &choices) {
+                    self.choose_sign(index, ways[chosen].1);
+                    self.later(Act::TraySigns);
+                }
+            }
         }
     }
 

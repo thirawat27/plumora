@@ -119,7 +119,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let known = matches!(
         words.iter().map(String::as_str).collect::<Vec<_>>()[..],
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
-            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
+            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard" | "tray"]
             | ["card", _, _]
             | ["wallpaper" | "start" | "theme", _]
             | ["look", "save" | "take", _]
@@ -140,7 +140,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \

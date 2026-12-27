@@ -45,11 +45,7 @@ impl Default for Worker {
     }
 }
 
-fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
-    lanes.lock().unwrap_or_else(|error| error.into_inner())
-}
-
-/// For a service of ours in a thread of its own, which tells the shell what nobody has asked for.
+/// For a service that goes on all the time, and tells the shell something whenever there is something new.
 #[derive(Clone)]
 pub struct Teller {
     sender: Sender<(String, u64, News)>,
@@ -63,11 +59,11 @@ impl Teller {
     }
 }
 
-impl Worker {
-    pub fn teller(&self) -> Teller {
-        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
-    }
+fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
+    lanes.lock().unwrap_or_else(|error| error.into_inner())
+}
 
+impl Worker {
     /// Does something in its lane, and then tells the shell. An answer that is older than the last
     /// question in the lane is not told.
     pub fn ask<T: Send + 'static>(
@@ -109,6 +105,11 @@ impl Worker {
     /// Does something of which nobody needs to hear.
     pub fn tell(&self, lane: &str, work: impl FnOnce() + Send + 'static) {
         self.ask(lane, work, |_, ()| {});
+    }
+
+    /// Everything that is told with it arrives, in the same order.
+    pub fn teller(&self) -> Teller {
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
     }
 
     /// Whether something is still done in a lane.
@@ -230,6 +231,20 @@ mod tests {
         assert!(bell.read(&mut [0; 1]).is_ok());
         assert!(shell.hear() && shell.dark);
         assert!(!shell.hear());
+    }
+
+    #[test]
+    fn a_service_tells_everything_in_its_order() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        std::thread::spawn(move || {
+            (1..=5).for_each(|here| teller.tell(move |shell| shell.here += here * here))
+        })
+        .join()
+        .unwrap();
+        assert!(shell.worker.bell().unwrap().read(&mut [0; 1]).is_ok());
+        assert!(shell.hear());
+        assert_eq!(shell.here, 55);
     }
 
     #[test]

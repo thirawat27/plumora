@@ -6,6 +6,7 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -386,7 +387,10 @@ pub fn as_png(file: &Path) -> Option<PathBuf> {
     let picture = folder.join(format!("{:016x}.png", key.finish()));
     // A computer that lost its power while it drew can leave an empty picture.
     if !picture.metadata().is_ok_and(|picture| picture.len() > 0) {
-        let new = picture.with_extension("new");
+        // Two can want the same one at once, such as two signs beside each other on the bar.
+        static TURN: AtomicU32 = AtomicU32::new(0);
+        let turn = TURN.fetch_add(1, Ordering::Relaxed);
+        let new = picture.with_extension(format!("{}-{turn}", std::process::id()));
         std::fs::create_dir_all(&folder).ok()?;
         let made = Command::new("rsvg-convert")
             .args(["--width", "96", "--height", "96", "--keep-aspect-ratio", "--output"])

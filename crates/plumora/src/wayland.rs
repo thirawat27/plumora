@@ -44,6 +44,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 
 mod awake;
 mod dim;
+mod front;
 mod icons;
 mod input;
 mod panes;
@@ -56,6 +57,7 @@ mod words;
 
 use awake::Keeper;
 use dim::Dim;
+use front::Front;
 use icons::Icons;
 use panes::{Pane, Spot};
 use places::Places;
@@ -140,6 +142,7 @@ pub struct Desktop {
     keeper: Keeper,
     dim: Dim,
     failure: Option<String>,
+    front: Front,
 }
 
 pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
@@ -160,6 +163,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.can_type = desktop.typing.is_some();
         desktop.keeper = Keeper::new(&globals, &handle);
         desktop.dim = Dim::new(&globals, &handle);
+        desktop.front.manager = globals.bind(&handle, 1..=1, ()).ok();
     }
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
@@ -327,6 +331,7 @@ impl Desktop {
             keeper: Keeper::default(),
             dim: Dim::default(),
             failure: None,
+            front: Front::default(),
         })
     }
 
@@ -472,9 +477,12 @@ impl Desktop {
         self.follow_board(handle);
         self.follow_keeper(handle);
         self.follow_dim(handle)?;
+        self.shell.follow_tray();
         self.follow_views(handle);
         self.fit_panel();
         self.fit_page();
+        self.fit_tray();
+        self.ask_for_front(handle);
         self.follow_pointer();
         self.follow_clock();
         self.place_bars(handle);
@@ -511,14 +519,27 @@ impl Desktop {
             View::Board,
             View::Level,
             View::Peek,
+            View::Tray,
+            View::Tip,
         ] {
-            let leaving = self.panes.iter().find(|pane| pane.spot.view == view).map(|pane| pane.leaving);
+            let pane = self.panes.iter().find(|pane| pane.spot.view == view);
+            let mut leaving = pane.map(|pane| pane.leaving);
             let wanted = match view {
                 View::Level => self.shell.level.is_some(),
                 View::Board => self.shell.board.is_some(),
                 View::Peek => self.shell.peek.as_ref().is_some_and(|peek| peek.shown),
+                View::Tip => self.shell.has_tip(),
                 _ => self.shell.open == Some(view),
             };
+            // A sign was used on another screen than the one before.
+            if matches!(view, View::Tray | View::Tip)
+                && wanted
+                && pane.is_some_and(|pane| pane.screen != self.popup_screen())
+                && (leaving == Some(true) || self.shell.tray.elsewhere)
+            {
+                self.close(view.into());
+                leaving = None;
+            }
             match (wanted, leaving) {
                 (true, None) => self.open(view.into(), handle),
                 (true, Some(true)) => self.leave(view, false, handle),
@@ -526,6 +547,7 @@ impl Desktop {
                 _ => {}
             }
         }
+        self.shell.tray.elsewhere = false;
     }
 
     /// The open panel becomes higher when something plays, and lower when that has ended.
@@ -551,6 +573,24 @@ impl Desktop {
             pane.layer.set_size(size.0, size.1);
             pane.layer.set_keyboard_interactivity(keys);
             pane.surface.commit();
+        }
+    }
+
+    /// The menus of the signs follow each other in one place, and each is as high as its lines.
+    fn fit_tray(&mut self) {
+        if !std::mem::take(&mut self.shell.tray.moved) {
+            return;
+        }
+        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
+        for (view, left) in [(View::Tray, self.shell.tray_left()), (View::Tip, self.shell.tip_left())] {
+            let size = self.shell.size(view);
+            let is_it = |pane: &&mut Pane| pane.spot.view == view && !pane.leaving;
+            if let Some(pane) = self.panes.iter_mut().find(is_it) {
+                pane.layer.set_size(size.0, size.1);
+                pane.layer.set_margin(beside, 0, beside, left);
+                pane.surface.commit();
+                pane.due = Some(Instant::now());
+            }
         }
     }
 

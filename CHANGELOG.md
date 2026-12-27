@@ -47,3 +47,5 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Messages start once at the login. Before, their service failed in the background
 - The computer stays awake when you or a program want that. Times of their own for the cable and the battery, dimming
   before the screen goes dark, hibernation, the light of the keyboard, and the batteries of mouse, headset, phone and UPS
+- Programs that run in the background, such as a chat, have a sign on the bar with their menu. The settings say which
+  stand on the bar and which behind an arrow, and Super+B lists them all

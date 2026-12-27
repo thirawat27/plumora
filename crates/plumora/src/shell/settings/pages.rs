@@ -77,6 +77,12 @@ impl Shell {
         if let Some(act @ (Act::DateForm | Act::BarForm)) = self.settings.list {
             return self.form_cards(act);
         }
+        if self.settings.list == Some(Act::TraySigns) {
+            let signs = self.signs_to_choose().into_iter();
+            let rows: Vec<Row> = signs.map(|(index, name, wanted)| Row::Sign(index, name, wanted)).collect();
+            let note = if rows.is_empty() { Word::NoSigns } else { Word::TrayNote };
+            return vec![Card { rows, note: Some(note) }];
+        }
         let mut cards = Vec::new();
         let mut card = |mut rows: Vec<Row>, note: Option<Word>| {
             let count = rows.len();
@@ -250,6 +256,12 @@ impl Shell {
             rows.push(Row::List(self.name(Word::BarForm), form, Act::BarForm));
         }
         card(rows, None);
+        let mut rows = self.rows([Act::Tray]);
+        if self.style.tray {
+            let count = self.signs_to_choose().len().to_string();
+            rows.push(Row::List(self.name(Word::TraySigns), count, Act::TraySigns));
+        }
+        card(rows, Some(Word::TrayNote));
     }
 
     fn keys_page(&self, card: Add) {

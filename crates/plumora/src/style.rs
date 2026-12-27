@@ -4,7 +4,7 @@ use crate::dates;
 use crate::look;
 use crate::setting::Place::{First, More};
 use crate::setting::{self, About, Kind, Label, Limits, Setting, Then, settings};
-use crate::shell::{Act, Page, keep, kept, run};
+use crate::shell::{Act, Page, keep, kept, read_wishes, run, write_wishes};
 use crate::system::Hands;
 use crate::themes::{self, is_name};
 use crate::words::Word;
@@ -285,6 +285,13 @@ settings! {
         Word::BarDate, Act::BarDate, [First(Page::Bar)], Then::Nothing;
     bar_percent: bool = true => "bar-percent", switch,
         Word::BarPercent, Act::BarPercent, [More(Page::Bar)], Then::Nothing;
+    /// Whether the bar shows the signs of programs that run in the background.
+    tray: bool = true => "tray", switch,
+        Word::Tray, Act::Tray, [First(Page::Bar)], Then::Nothing;
+    /// Which of them are always on the bar, or always behind the arrow, by the names of their programs.
+    tray_signs: Vec<(String, bool)> = Vec::new() => "tray-signs",
+        own(|all, value| all.tray_signs = read_wishes(value), |all| write_wishes(&all.tray_signs)),
+        Word::TraySigns, Act::TraySigns, [First(Page::Bar)], Then::Nothing;
     /// Whether the windows have their buttons at the left.
     buttons_left: bool = false => "buttons-left", either((true, Word::AtLeft), (false, Word::AtRight)),
         Word::Buttons, Act::Buttons, [First(Page::Windows)], Then::Windows;
@@ -793,6 +800,8 @@ mod tests {
             bar_names: false,
             bar_date: false,
             bar_percent: false,
+            tray: false,
+            tray_signs: vec![("nm-applet".to_string(), false), ("แชท".to_string(), true)],
             buttons_left: true,
             shadows: false,
             snap: false,
@@ -837,8 +846,10 @@ mod tests {
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
              picture-evening=\npictures=\n";
+        let signs = "tray=yes\ntray-signs=\n";
+        let file = file.replace("buttons-left", &format!("{signs}buttons-left"));
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
-        assert!(usual.contains(later));
+        assert!(usual.contains(later) && usual.contains(signs));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
 

@@ -22,6 +22,10 @@ The programs that belong to the system, such as backups and trying a program out
   right-click it to keep it on the bar, open one more window or close it.
 - On the right are the network (with another sign for a cable than for Wi-Fi), the volume, the battery of a laptop and the
   time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
+- Beside them are the signs of programs that run in the background, such as a chat. A click opens the program, a
+  right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
+  are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
+  Old programs for X11 that only know the way before this one have no sign.
 
 **The start menu** opens with the Super key. It lists the programs by category, and typing searches:
 
@@ -143,7 +147,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 |---|---|
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons and their size, or those of Xfce instead; the clock and its outline |
-| Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
+| Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent. The signs of programs in the background, and which of them stand on the bar or behind the arrow |
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
@@ -193,6 +197,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+E | Files |
 | Ctrl+Alt+T | Terminal |
 | Super+L | Lock the screen |
+| Super+B | Programs in the background |
 | Super+V | Clipboard history |
 | Super+. | Emoji: the arrow keys and Enter type one into the window below |
 | Ctrl+Super+O | Keyboard on the screen |

@@ -398,6 +398,14 @@ pub enum Word {
     Hibernate,
     SleepThenHibernate,
     KeyLight,
+    Tray,
+    TrayNote,
+    TraySigns,
+    OnBar,
+    BehindArrow,
+    NoSigns,
+    NoAnswer,
+    EmptyMenu,
 }
 
 impl Word {
@@ -782,6 +790,14 @@ impl Word {
             Self::Hibernate => ["Hibernate", "จำศีล", "إسبات", "Tiefschlaf", "Hibernar", "Veille prolongée", "Hibernasi", "Iberna", "休止状態", "최대 절전", "Hibernar", "Гибернация", "Ngủ đông", "休眠"],
             Self::SleepThenHibernate => ["Sleep, then hibernate", "พักเครื่อง แล้วจำศีล", "سكون ثم إسبات", "Ruhezustand, dann Tiefschlaf", "Suspender y luego hibernar", "Veille, puis veille prolongée", "Tidur, lalu hibernasi", "Sospendi, poi iberna", "スリープ後に休止状態", "절전 후 최대 절전", "Suspender e depois hibernar", "Сон, затем гибернация", "Ngủ, rồi ngủ đông", "睡眠后休眠"],
             Self::KeyLight => ["Keyboard light", "ไฟแป้นพิมพ์", "إضاءة لوحة المفاتيح", "Tastaturlicht", "Luz del teclado", "Éclairage du clavier", "Lampu papan ketik", "Luce della tastiera", "キーボードの明かり", "키보드 조명", "Luz do teclado", "Подсветка клавиатуры", "Đèn bàn phím", "键盘背光"],
+            Self::Tray => ["Programs in the background", "แอปที่ทำงานเบื้องหลัง", "البرامج في الخلفية", "Programme im Hintergrund", "Programas en segundo plano", "Programmes en arrière-plan", "Program di latar belakang", "Programmi in background", "バックグラウンドのアプリ", "백그라운드 앱", "Programas em segundo plano", "Программы в фоне", "Ứng dụng chạy nền", "后台程序"],
+            Self::TrayNote => ["Programs such as chats show here that they run. What has no room is behind the arrow.", "แอปอย่างแชทแสดงที่นี่ว่ากำลังทำงาน ส่วนที่ไม่มีที่พอจะอยู่หลังลูกศร", "تُظهر برامج مثل الدردشة هنا أنها تعمل. وما لا يتسع له المكان يكون خلف السهم.", "Programme wie Chats zeigen hier, dass sie laufen. Was keinen Platz hat, steht hinter dem Pfeil.", "Programas como los chats muestran aquí que están activos. Lo que no cabe está tras la flecha.", "Des programmes comme les messageries montrent ici qu'ils tournent. Le reste est derrière la flèche.", "Program seperti obrolan menunjukkan di sini bahwa ia berjalan. Yang tidak muat ada di balik panah.", "Programmi come le chat mostrano qui che sono attivi. Ciò che non ci sta è dietro la freccia.", "チャットなどのアプリが動いていることを示します。入りきらないものは矢印の中にあります。", "채팅 같은 앱이 실행 중임을 여기에 표시합니다. 자리가 없으면 화살표 뒤에 있습니다.", "Programas como chats mostram aqui que estão ativos. O que não cabe fica atrás da seta.", "Программы, например чаты, показывают здесь, что они работают. Остальные — за стрелкой.", "Các ứng dụng như trò chuyện cho thấy ở đây rằng chúng đang chạy. Phần không đủ chỗ nằm sau mũi tên.", "聊天等程序在这里显示它们正在运行。放不下的在箭头后面。"],
+            Self::TraySigns => ["Where each sign stands", "ตำแหน่งของแต่ละสัญลักษณ์", "مكان كل رمز", "Platz jedes Symbols", "Lugar de cada icono", "Place de chaque icône", "Tempat setiap ikon", "Posto di ogni icona", "各アイコンの場所", "각 아이콘의 위치", "Lugar de cada ícone", "Место каждого значка", "Vị trí của từng biểu tượng", "每个图标的位置"],
+            Self::OnBar => ["On the bar", "บนแถบ", "على الشريط", "Auf der Leiste", "En la barra", "Sur la barre", "Di bilah", "Sulla barra", "バーの上", "막대 위", "Na barra", "На панели", "Trên thanh", "在栏上"],
+            Self::BehindArrow => ["Behind the arrow", "หลังลูกศร", "خلف السهم", "Hinter dem Pfeil", "Tras la flecha", "Derrière la flèche", "Di balik panah", "Dietro la freccia", "矢印の中", "화살표 뒤", "Atrás da seta", "За стрелкой", "Sau mũi tên", "在箭头后面"],
+            Self::NoSigns => ["No program shows a sign now", "ตอนนี้ไม่มีแอปที่แสดงสัญลักษณ์", "لا يعرض أي برنامج رمزًا الآن", "Gerade zeigt kein Programm ein Symbol", "Ningún programa muestra un icono ahora", "Aucun programme ne montre d'icône", "Tidak ada program yang menampilkan ikon", "Nessun programma mostra un'icona ora", "アイコンを出しているアプリはありません", "지금 아이콘을 표시하는 앱이 없습니다", "Nenhum programa mostra um ícone agora", "Сейчас ни у одной программы нет значка", "Hiện không ứng dụng nào có biểu tượng", "现在没有程序显示图标"],
+            Self::NoAnswer => ["This program does not answer", "แอปนี้ไม่ตอบสนอง", "هذا البرنامج لا يستجيب", "Dieses Programm antwortet nicht", "Este programa no responde", "Ce programme ne répond pas", "Program ini tidak menjawab", "Questo programma non risponde", "このアプリは応答していません", "이 앱이 응답하지 않습니다", "Este programa não responde", "Программа не отвечает", "Ứng dụng này không phản hồi", "此程序没有响应"],
+            Self::EmptyMenu => ["There is nothing in this menu", "ไม่มีอะไรในเมนูนี้", "لا شيء في هذه القائمة", "In diesem Menü ist nichts", "No hay nada en este menú", "Ce menu est vide", "Tidak ada apa pun di menu ini", "Questo menu è vuoto", "このメニューは空です", "이 메뉴는 비어 있습니다", "Não há nada neste menu", "В этом меню ничего нет", "Trình đơn này trống", "此菜单为空"],
         }
     }
 }

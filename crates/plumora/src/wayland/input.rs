@@ -180,7 +180,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                     desktop.use_board(|board| board.moved(POINTER, at));
                 }
             }
-            wl_pointer::Event::Button { button, state: WEnum::Value(state), .. } => {
+            wl_pointer::Event::Button { serial, button, state: WEnum::Value(state), .. } => {
+                desktop.front.pressed = serial;
                 let down = state == wl_pointer::ButtonState::Pressed;
                 desktop.come(spot);
                 if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
@@ -242,7 +243,8 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
             {
                 desktop.use_board(|board| board.down(id, point(x, y)));
             }
-            wl_touch::Event::Down { surface, id, x, y, .. } if desktop.touched.is_none() => {
+            wl_touch::Event::Down { serial, surface, id, x, y, .. } if desktop.touched.is_none() => {
+                desktop.front.pressed = serial;
                 if let Some(spot) = surface.data::<Spot>().copied() {
                     desktop.come(Some(spot));
                     desktop.touched = Some((spot, id, point(x, y)));
@@ -290,7 +292,13 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             wl_keyboard::Event::RepeatInfo { rate, delay } => {
                 (desktop.rhythm, desktop.held) = (Rhythm::new(rate, delay), None);
             }
-            wl_keyboard::Event::Key { key, state: WEnum::Value(wl_keyboard::KeyState::Pressed), .. } => {
+            wl_keyboard::Event::Key {
+                serial,
+                key,
+                state: WEnum::Value(wl_keyboard::KeyState::Pressed),
+                ..
+            } => {
+                desktop.front.pressed = serial;
                 desktop.press(key, false);
                 // Another key such as Shift does not end the one that is held.
                 if desktop.is_repeated(key) {
@@ -320,8 +328,14 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
                 desktop.shell.desk.has_keyboard = false;
-                let view = surface.data::<Spot>().map(|spot| spot.view);
-                if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {
+                // One that was closed does not count: the same view may be open elsewhere now.
+                let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
+                let view = pane.map(|pane| pane.spot.view);
+                if view.is_some()
+                    && view == desktop.shell.open
+                    && desktop.shell.login.is_none()
+                    && !desktop.shell.is_asked()
+                {
                     desktop.shell.open = None;
                     desktop.refresh();
                 }
