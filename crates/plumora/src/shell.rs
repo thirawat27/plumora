@@ -63,7 +63,7 @@ use bar::{middle_of, name_of};
 pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
-pub use desk::{IconsFace, forget_pictures};
+pub use desk::{Clip, Errand, IconsFace, Over, forget_pictures};
 pub use kept::{keep, keep_in, keep_secret, kept};
 use messages::*;
 use motion::{lively, presence};
@@ -71,7 +71,7 @@ pub use overview::Space;
 use paper::Output;
 pub use paper::{Painted, Paper, convert, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{decode_png, label, picture, spot, width_of, write};
+pub use parts::{decode_png, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -250,6 +250,8 @@ pub struct Shell {
     ending: bool,
     /// Whether the panel lists the messages in place of the calendar.
     reading: bool,
+    /// Text from the clipboard, and the view that has asked for it.
+    pub pasted: Option<(View, String)>,
     pub drives: drives::Drives,
     messages: Vec<Message>,
     /// Whether all radios are off. `None` is a computer without one.

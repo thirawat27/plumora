@@ -23,9 +23,32 @@ impl Icons {
 }
 
 impl Desktop {
-    /// The first screen has them, but never the stage.
+    /// The one that the person has chosen has them, or else the first one, but never the stage.
     pub(super) fn icons_screen(&self) -> Option<u32> {
-        self.screens.iter().map(|(screen, ..)| *screen).find(|screen| Some(*screen) != self.shell.stage)
+        let wanted = &self.shell.style.icon_screen;
+        let mut screens = self.screens.iter().filter(|(screen, ..)| Some(*screen) != self.shell.stage);
+        let chosen = screens.clone().find(|(.., name)| !wanted.is_empty() && name == wanted);
+        if chosen.is_none() && !wanted.is_empty() && screens.clone().any(|(.., name)| name.is_empty()) {
+            // The compositor says at once how it is called.
+            return None;
+        }
+        chosen.or_else(|| screens.next()).map(|(screen, ..)| *screen)
+    }
+
+    /// The free desktop beside the icons belongs to them: where a point of the wallpaper is in their view.
+    pub(super) fn on_icons(&self, spot: Option<Spot>, at: Vec2) -> (Option<Spot>, Vec2) {
+        let icons = || {
+            let paper = spot.filter(|spot| spot.view == View::Wallpaper)?;
+            let is_there = |pane: &&Pane| pane.spot.view == View::Icons && pane.canvas.is_some();
+            let pane = self.panes.iter().find(is_there).filter(|pane| pane.spot.screen == paper.screen)?;
+            Some((pane.spot, self.shell.of_paper(at, pane.size.0)))
+        };
+        icons().map_or((spot, at), |(spot, at)| (Some(spot), at))
+    }
+
+    /// How wide their view is now.
+    pub(super) fn icons_width(&self) -> u32 {
+        self.panes.iter().find(|pane| pane.spot.view == View::Icons).map_or(0, |pane| pane.size.0)
     }
 
     pub(super) fn icons_spot(&self) -> Option<Spot> {
@@ -33,6 +56,12 @@ impl Desktop {
     }
 
     pub(super) fn follow_icons(&mut self, handle: &QueueHandle<Self>) {
+        let stage = self.shell.stage;
+        let names =
+            || self.screens.iter().filter(|(screen, ..)| Some(*screen) != stage).map(|(.., name)| name);
+        if !names().eq(&self.shell.desk.screens) {
+            self.shell.desk.screens = names().cloned().collect();
+        }
         let screen = self.icons_screen().filter(|_| self.shell.has_icons());
         let (wanted, there) = (screen.map(|screen| Spot { view: View::Icons, screen }), self.icons_spot());
         if wanted != there {
@@ -71,7 +100,15 @@ impl Desktop {
             self.icons.takes_keys = true;
             pane.layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
             pane.surface.commit();
+            // A click beside them is for them too.
+            let is_paper =
+                |pane: &&Pane| pane.spot.view == View::Wallpaper && Some(pane.spot.screen) == screen;
+            if let Some(paper) = self.panes.iter().find(is_paper) {
+                paper.layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
+                paper.surface.commit();
+            }
         }
+        let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Icons) else { return };
         let face = Some(self.shell.icons_face());
         if self.icons.face != face {
             self.icons.face = face;

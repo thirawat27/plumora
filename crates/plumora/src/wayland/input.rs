@@ -13,9 +13,10 @@ const MIDDLE: u32 = 0x112;
 const ESCAPE: u32 = 1;
 /// To give an icon another name, and to see what can be done with it.
 const F2: u32 = 60;
-const MENU: u32 = 127;
-/// With Shift the same, for keyboards that do not have that one.
+const F5: u32 = 63;
+/// With Shift the same as the menu key, for keyboards that do not have that one.
 const F10: u32 = 68;
+const MENU: u32 = 127;
 
 impl Desktop {
     /// Gives the pointer a picture, while it is over one of the views.
@@ -58,26 +59,46 @@ impl Desktop {
     fn lose_touch(&mut self) {
         self.use_board(|board| board.let_go(|finger| finger != POINTER));
         if let Some((view, _, at)) = self.touched.take() {
-            self.tell(Some(view), Event::Touch(Touch::Canceled, at));
+            let (spot, at) = self.on_icons(Some(view), at);
+            self.tell(spot, Event::Touch(Touch::Canceled, at));
         }
     }
 
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
+        self.tell_open(Event::Modifiers(self.modifiers));
         let typed = code;
         let code = self.keys.as_ref().map_or(code, |keys| keys.usual_code(code));
-        let is_shifted = || self.keys.as_ref().is_some_and(|keys| keys.modifiers().shift);
-        let is_menu = code == MENU || code == F10 && is_shifted();
+        let held = self.modifiers;
+        let is_menu = code == MENU || code == F10 && held.shift;
         if code == ESCAPE && self.shell.step_back() || is_menu && !again && self.shell.offer_by_key() {
             self.refresh();
         } else if code == ESCAPE && self.shell.login.is_none() {
-            self.shell.open = None;
-            self.shell.leave_icon();
+            self.shell.leave_naming();
+            if self.shell.open.take().is_none() {
+                // What was open goes first, and the icons stay chosen.
+                self.shell.leave_icon();
+            }
             self.refresh();
-        } else if matches!(code, F2 | MENU) && !again && self.are_icons_used() {
-            if code == F2 { self.shell.rename_icon() } else { self.shell.offer_icon() }
-        } else if known_key(code) == Some(Key::Tab) && !is_shifted() && self.completes_line() {
+        } else if (is_menu || matches!(code, F2 | F5)) && !again && self.are_icons_used() {
+            // What opens is on the screen of the icons.
+            self.come(self.icons_spot());
+            match code {
+                F2 => self.shell.rename_icon(),
+                F5 => self.shell.read_icons(),
+                _ => self.shell.offer_icon(),
+            }
+        } else if known_key(code) == Some(Key::Tab) && !held.shift && self.completes_line() {
             self.tell_open(Event::Key(COMPLETE));
+        } else if held.ctrl
+            && !held.alt
+            && let Some(letter) = self.keys.as_ref().and_then(|keys| keys.letter_of_shortcut(typed))
+        {
+            if letter == 'v' && !self.are_icons_used() {
+                self.paste_text();
+            } else {
+                self.tell_open(Event::Key(Key::Char(letter)));
+            }
         } else if let Some(known) = known_key(code) {
             // Space also presses a button, which nobody wants again and again.
             if !(again && known == Key::Space) {
@@ -94,7 +115,8 @@ impl Desktop {
     /// Whether there is a line for the Tab key, also one that is not in its field yet.
     fn completes_line(&self) -> bool {
         let mut panes = self.panes.iter();
-        let is_typed = panes.any(|pane| pane.spot.view == View::Run && !pane.events.is_empty());
+        let is_text = |event: &Event| matches!(event, Event::Text(_) | Event::Paste(_));
+        let is_typed = panes.any(|pane| pane.spot.view == View::Run && pane.events.iter().any(is_text));
         self.shell.completes_line() || self.shell.open == Some(View::Run) && is_typed
     }
 
@@ -191,7 +213,15 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
             }
             wl_pointer::Event::Motion { surface_x, surface_y, .. } => {
                 desktop.pointer_at = point(surface_x, surface_y);
-                desktop.tell(spot, Event::PointerMoved(point(surface_x, surface_y)));
+                if view == Some(View::Wallpaper) {
+                    // Without a button nothing there follows the pointer.
+                    let (spot, at) = desktop.on_icons(spot, desktop.pointer_at);
+                    if desktop.is_grabbed {
+                        desktop.tell(spot, Event::PointerMoved(at));
+                    }
+                } else {
+                    desktop.tell(spot, Event::PointerMoved(point(surface_x, surface_y)));
+                }
                 if view == Some(View::Board) {
                     let at = desktop.pointer_at;
                     desktop.use_board(|board| board.moved(POINTER, at));
@@ -200,13 +230,31 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
             wl_pointer::Event::Button { serial, button, state: WEnum::Value(state), .. } => {
                 desktop.front.pressed = serial;
                 let down = state == wl_pointer::ButtonState::Pressed;
+                desktop.transfer.serial = serial;
+                if down && button == LEFT {
+                    desktop.transfer.press = serial;
+                }
                 desktop.come(spot);
+                let is_free = view == Some(View::Wallpaper);
+                let (spot, at) = desktop.on_icons(spot, desktop.pointer_at);
                 if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
                     if !desktop.shell.is_asked() {
                         desktop.shell.open = None;
                     }
-                    desktop.shell.leave_icon();
+                    // Beside the icons, or on their screen, they know themselves what a click means.
+                    if spot.is_some_and(|spot| spot.view == View::Wallpaper) {
+                        desktop.shell.leave_icon();
+                    }
                     desktop.refresh();
+                }
+                if down {
+                    desktop.tell(spot, Event::Modifiers(desktop.modifiers));
+                }
+                if is_free && (down || desktop.is_grabbed) {
+                    desktop.tell(spot, Event::PointerMoved(at));
+                }
+                if button == LEFT {
+                    desktop.is_grabbed = is_free && down;
                 }
                 match (button, down) {
                     // A key goes down at once, and stays as long as the button.
@@ -223,6 +271,9 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                         desktop.shell.press_wheel(desktop.pointer_at)
                     }
                     _ => {}
+                }
+                if is_free && !desktop.is_grabbed {
+                    desktop.tell(spot, Event::PointerLeft);
                 }
             }
             wl_pointer::Event::Axis { axis: WEnum::Value(axis), value, .. } => {
@@ -265,7 +316,9 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
                 if let Some(spot) = surface.data::<Spot>().copied() {
                     desktop.come(Some(spot));
                     desktop.touched = Some((spot, id, point(x, y)));
-                    desktop.tell(Some(spot), Event::Touch(Touch::Down, point(x, y)));
+                    let (spot, at) = desktop.on_icons(Some(spot), point(x, y));
+                    desktop.tell(spot, Event::Modifiers(desktop.modifiers));
+                    desktop.tell(spot, Event::Touch(Touch::Down, at));
                 }
             }
             wl_touch::Event::Motion { id, x, y, .. } => {
@@ -274,14 +327,16 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
                     && *finger == id
                 {
                     *at = point(x, y);
-                    let view = *view;
-                    desktop.tell(Some(view), Event::Touch(Touch::Moved, point(x, y)));
+                    let (spot, at) = (*view, point(x, y));
+                    let (spot, at) = desktop.on_icons(Some(spot), at);
+                    desktop.tell(spot, Event::Touch(Touch::Moved, at));
                 }
             }
             wl_touch::Event::Up { id, .. } => {
                 desktop.use_board(|board| board.up(id));
                 if let Some((view, _, at)) = desktop.touched.take_if(|(_, finger, _)| *finger == id) {
-                    desktop.tell(Some(view), Event::Touch(Touch::Up, at));
+                    let (spot, at) = desktop.on_icons(Some(view), at);
+                    desktop.tell(spot, Event::Touch(Touch::Up, at));
                 }
             }
             wl_touch::Event::Cancel => {
@@ -315,6 +370,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 state: WEnum::Value(wl_keyboard::KeyState::Pressed),
                 ..
             } => {
+                desktop.transfer.serial = serial;
                 desktop.front.pressed = serial;
                 if desktop.record(key, true) {
                     desktop.held = None;
@@ -334,7 +390,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 desktop.hear_layout(group);
                 if let Some(keys) = &mut desktop.keys {
                     keys.hold(mods_depressed, mods_latched, mods_locked, group);
-                    let held = keys.modifiers();
+                    desktop.modifiers = keys.modifiers();
                     if let Some(login) = &mut desktop.shell.login {
                         login.layout = keys.layout();
                         // The second modifier is Caps Lock in every layout.
@@ -343,24 +399,29 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                     }
                     // Only what is open wants to know: Shift alone draws nothing on the desktop.
                     if desktop.shell.open.is_some() {
-                        desktop.tell_open(Event::Modifiers(held));
+                        desktop.tell_open(Event::Modifiers(desktop.modifiers));
                     }
                 }
                 desktop.record_held();
             }
             wl_keyboard::Event::Enter { surface, .. } => {
-                let view = surface.data::<Spot>().map(|spot| spot.view);
-                desktop.shell.desk.has_keyboard = view == Some(View::Icons);
+                let (spot, _) = desktop.on_icons(surface.data::<Spot>().copied(), Vec2::ZERO);
+                desktop.shell.desk.has_keyboard = spot.is_some_and(|spot| spot.view == View::Icons);
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
-                desktop.shell.desk.has_keyboard = false;
+                let had_icons = std::mem::take(&mut desktop.shell.desk.has_keyboard);
                 // One that was closed does not count: the same view may be open elsewhere now.
                 let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
                 let view = pane.map(|pane| pane.spot.view);
-                if view.is_some()
-                    && view == desktop.shell.open
+                let is_of_icons = had_icons && matches!(desktop.shell.open, Some(View::Choices | View::Page));
+                if is_of_icons && desktop.shell.is_asked() {
+                    // The question stays, and takes the keyboard itself from now on.
+                    desktop.shell.page_moved = true;
+                    desktop.refresh();
+                }
+                if (view.is_some() && view == desktop.shell.open || is_of_icons)
                     && desktop.shell.login.is_none()
                     && !desktop.shell.is_asked()
                 {

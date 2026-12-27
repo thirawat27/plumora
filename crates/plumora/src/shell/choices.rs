@@ -1,8 +1,12 @@
 //! What a program on the bar or something on the desktop offers after a click with the other button, and
 //! which programs are always there.
 
+use super::desk::{FIELD, List, Naming};
+use super::roll::roll;
 use super::*;
 use crate::desk::{Item, Kind};
+use alovira::input::Key;
+use alovira::{AccessNode, Role};
 
 pub enum Choices {
     /// Those of a program, above its place on the bar.
@@ -15,7 +19,14 @@ pub enum Choices {
     },
     /// Those of something on the desktop, where the pointer is in the room that the bar leaves.
     Item { item: Item, at: Vec2 },
+    /// Those of the free desktop.
+    Desk { list: List, at: Vec2 },
+    /// The field for another name of an icon.
+    Name(Naming),
 }
+
+/// Its picture, its name and what it does.
+pub(super) type Line = (Icon, Word, Choice);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Choice {
@@ -31,6 +42,21 @@ pub(super) enum Choice {
     EmptyTrash,
     Eject,
     Properties,
+    Cut,
+    Copy,
+    Paste,
+    /// More about a line, and back to all of them.
+    Show(List),
+    NewFolder,
+    /// An empty one, or a copy of a template.
+    Document(usize),
+    Undo,
+    SelectAll,
+    Sort(usize),
+    KeepSorted,
+    LineUp,
+    Size(usize),
+    DeskSettings,
 }
 
 const WIDTH: f32 = 250.0;
@@ -48,10 +74,12 @@ impl Shell {
         self.moved = true;
     }
 
-    fn choices_of(&self, choices: &Choices) -> Vec<(Icon, Word, Choice)> {
+    fn choices_of(&self, choices: &Choices) -> Vec<Line> {
         let (app, windows) = match choices {
             Choices::App { app, windows, .. } => (app, windows),
-            Choices::Item { item, .. } => return choices_of_item(item, crate::desk::has_trash),
+            Choices::Item { item, .. } => return self.lines_of_item(item),
+            Choices::Desk { list, .. } => return self.lines_of_desk(*list),
+            Choices::Name(_) => return Vec::new(),
         };
         // A window whose program has no file can only be closed.
         let known = !app.command.is_empty();
@@ -70,16 +98,27 @@ impl Shell {
     }
 
     pub(super) fn choices_size(&self) -> (f32, f32) {
+        if let Some(Choices::Name(naming)) = &self.choices {
+            return (FIELD.0 + 16.0, naming.height() + 16.0);
+        }
         let lines = self.choices.as_ref().map_or(0, |choices| self.choices_of(choices).len());
         (WIDTH, 34.0 + LINE * lines as f32 + 16.0)
     }
 
     /// How far from the left edge the choices stand, so that they are above what was clicked.
     pub fn choices_left(&self) -> i32 {
-        let width = WIDTH + 2.0 * MARGIN;
+        let width = self.choices_size().0 + 2.0 * MARGIN;
         let left = match &self.choices {
             Some(Choices::App { middle, .. }) => middle - width / 2.0,
-            Some(Choices::Item { at, .. }) => at.x - MARGIN,
+            // From the pointer to where the language goes.
+            Some(Choices::Item { at, .. } | Choices::Desk { at, .. }) => {
+                if self.language.starts_right() {
+                    at.x + MARGIN - width
+                } else {
+                    at.x - MARGIN
+                }
+            }
+            Some(Choices::Name(naming)) => naming.at.x - (FIELD.0 + 16.0) / 2.0 - MARGIN,
             None => 0.0,
         };
         left.clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
@@ -87,7 +126,11 @@ impl Shell {
 
     /// The same from above, for something on the desktop. The bar offers next to itself.
     pub fn choices_top(&self) -> Option<i32> {
-        let Some(Choices::Item { at, .. }) = &self.choices else { return None };
+        let at = match &self.choices {
+            Some(Choices::Item { at, .. } | Choices::Desk { at, .. }) => *at,
+            Some(Choices::Name(naming)) => naming.at - vec2(0.0, 12.0),
+            _ => return None,
+        };
         let height = self.size(View::Choices).1 as f32;
         Some((at.y - MARGIN).clamp(0.0, (self.icons_room().y - height).max(0.0)) as i32)
     }
@@ -101,22 +144,55 @@ impl Shell {
     pub(super) fn show_choices(&mut self, ui: &mut Ui) {
         let Some(choices) = &self.choices else { return };
         let area = ui.area();
-        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        let quiet = ui.surface.secondary();
+        let mut chosen = None;
         let name = match choices {
             Choices::App { app, .. } => app.name.clone(),
-            Choices::Item { item, .. } => self.name_of_item(item),
+            Choices::Item { item, .. } => self.name_of_items(item),
+            Choices::Desk { list, .. } => self.title_of_desk(*list).to_string(),
+            Choices::Name(_) => return self.show_naming(ui),
         };
-        let title = rect(area.min.x + 12.0, area.min.y, area.width() - 24.0, 32.0);
+        let mut title = rect(area.min.x + 12.0, area.min.y, area.width() - 24.0, 32.0);
+        let is_below = matches!(choices, Choices::Desk { list, .. } if *list != List::All);
+        if is_below {
+            let r = spot(ui, "back", rect(area.min.x, area.min.y, area.width(), 32.0), false);
+            let icon = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
+            let sign = self.turn(area, rect(area.min.x + 12.0, area.min.y, 18.0, 32.0));
+            ui.painter().icon(sign.center(), 16.0, icon, quiet);
+            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name.clone()));
+            let back = if self.language.starts_right() { Key::Right } else { Key::Left };
+            if r.clicked || ui.ctx.input.take_key(back) {
+                chosen = Some(Choice::Show(List::All));
+            }
+            title = self.turn(area, rect(area.min.x + 42.0, area.min.y, area.width() - 54.0, 32.0));
+        }
         let bold = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, &name, bold, quiet);
-        let mut chosen = None;
-        for (index, (icon, word, choice)) in self.choices_of(choices).into_iter().enumerate() {
-            let top = area.min.y + 34.0 + LINE * index as f32;
-            let place = rect(area.min.x, top, area.width(), LINE - 2.0);
-            let r = spot(ui, ("choice", index), place, false);
-            self.line(ui, place, icon, self.say(word), color);
-            if r.clicked {
-                chosen = Some(choice);
+        let lines = self.choices_of(choices);
+        let room = rect(area.min.x, area.min.y + 34.0, area.width(), area.height() - 34.0);
+        let high = LINE * lines.len() as f32;
+        if high > room.height() + 1.0 {
+            // A long list on a small screen.
+            let of_list = ui.at(Id::new("choices"), room, |ui| {
+                roll(ui, &Scroll::vertical(), room.height(), |ui| {
+                    let all = ui.allocate(vec2(room.width() - 10.0, high));
+                    self.show_lines(ui, all, lines)
+                })
+            });
+            chosen = chosen.or(of_list.inner);
+        } else {
+            chosen = chosen.or(self.show_lines(ui, room, lines));
+        }
+        for (key, by) in [(Key::Up, -1), (Key::Down, 1)] {
+            while ui.ctx.input.take_key(key) {
+                ui.ctx.move_focus(by);
+            }
+        }
+        // Without a focus the way begins at one of the ends.
+        for (key, by) in [(Key::Home, 1), (Key::End, -1)] {
+            if ui.ctx.input.take_key(key) {
+                ui.ctx.set_focus(None);
+                ui.ctx.move_focus(by);
             }
         }
         let Some(choice) = chosen else { return };
@@ -128,8 +204,44 @@ impl Shell {
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
             Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
-            None => {}
+            Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
+            Some(Choices::Name(_)) | None => {}
         }
+    }
+
+    /// The one that was clicked.
+    fn show_lines(&self, ui: &mut Ui, area: Rect, lines: Vec<Line>) -> Option<Choice> {
+        let color = ui.surface.text();
+        let mut chosen = None;
+        for (index, (icon, word, choice)) in lines.into_iter().enumerate() {
+            let place = rect(area.min.x, area.min.y + LINE * index as f32, area.width(), LINE - 2.0);
+            // The clipboard is known only while the keyboard is here, so that the line stays.
+            let can = self.is_possible(choice);
+            let color = if can { color } else { ui.surface.tertiary() };
+            let r = spot(ui, ("choice", index), place, false);
+            let name = match choice {
+                Choice::Document(index) => self.name_of_document(index),
+                _ => None,
+            };
+            let name = name.unwrap_or_else(|| self.say(word).to_string());
+            self.line(ui, place, icon, &name, color);
+            let (is_on, leads) = (self.is_on(choice), matches!(choice, Choice::Show(_)));
+            let sign = match self.language.starts_right() {
+                _ if is_on => Some(icons::CHECK),
+                _ if !leads => None,
+                true => Some(icons::CHEVRON_LEFT),
+                false => Some(icons::CHEVRON_RIGHT),
+            };
+            if let Some(sign) = sign {
+                let end = self.turn(place, rect(place.max.x - 28.0, place.min.y, 18.0, place.height()));
+                ui.painter().icon(end.center(), 16.0, sign, color);
+            }
+            ui.describe(|| AccessNode::new(r.id, Role::MenuItem, place, name).selected(is_on).disabled(!can));
+            if r.clicked && can {
+                chosen = Some(choice);
+            }
+        }
+        chosen
     }
 
     /// A picture and a word, from the side where the language starts.
@@ -152,7 +264,7 @@ impl Shell {
 }
 
 /// What can be done with something on the desktop.
-fn choices_of_item(item: &Item, has_trash: fn() -> bool) -> Vec<(Icon, Word, Choice)> {
+pub(super) fn choices_of_item(item: &Item, has_trash: fn() -> bool) -> Vec<Line> {
     let open = (icons::OPEN_OUTSIDE, Word::OpenIt, Choice::OpenIt);
     let of_file = [
         (icons::PENCIL, Word::Rename, Choice::Rename),
@@ -218,14 +330,8 @@ mod tests {
 
     #[test]
     fn choices_fit_what_is_on_the_desktop() {
-        let item = |key: &str, kind: Kind| Item {
-            key: key.to_string(),
-            name: Some("name".to_string()),
-            path: PathBuf::new(),
-            kind,
-            picture: None,
-            since: None,
-            wish: None,
+        let item = |key: &str, kind: Kind| {
+            Item::new(key.to_string(), Some("name".to_string()), PathBuf::new(), kind)
         };
         let words = |item: Item, has_trash: fn() -> bool| -> Vec<Word> {
             choices_of_item(&item, has_trash).into_iter().map(|(_, word, _)| word).collect()

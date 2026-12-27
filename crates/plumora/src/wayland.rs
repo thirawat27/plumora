@@ -4,8 +4,9 @@ use crate::desk::Watch;
 use crate::keys::Keys;
 use crate::pictures::Pictures;
 use crate::shell::{self, BAR_ZONE, Face, Now, Painted, Paper, Shell, Space, State, View, Window, Wish};
+use alovira::context::Command;
 use alovira::context::{Repaint, Viewport};
-use alovira::input::Event;
+use alovira::input::{Event, Modifiers};
 use alovira::prelude::*;
 use alovira::wgpu::{Gpu, Renderer, wgpu};
 use alovira::{Embedded, Power};
@@ -51,6 +52,7 @@ mod panes;
 mod places;
 mod recorder;
 mod repeat;
+mod transfer;
 mod typist;
 mod wake;
 mod windows;
@@ -64,6 +66,7 @@ use panes::{Pane, Spot};
 use places::Places;
 use recorder::Recorder;
 use repeat::{Held, Rhythm};
+use transfer::{Own, Transfer};
 use typist::Typist;
 use wake::Wake;
 use windows::SpaceGroup;
@@ -130,6 +133,13 @@ pub struct Desktop {
     /// The view below the pointer, and below the finger.
     pointed: Option<Spot>,
     pointer_at: Vec2,
+    /// Whether a button is held that went down on the free desktop.
+    is_grabbed: bool,
+    /// Since when there is time for what moves.
+    began: Instant,
+    /// The keys such as Shift that are held.
+    modifiers: Modifiers,
+    transfer: Transfer,
     touched: Option<(Spot, i32, Vec2)>,
     windows: HashMap<u32, (toplevel::ZwlrForeignToplevelHandleV1, Window)>,
     space_manager: Option<spaces::ExtWorkspaceManagerV1>,
@@ -210,6 +220,9 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
             desktop.refresh();
         }
         // Also while nobody shows them: what was heard is gone then.
+        if is_mounted {
+            desktop.shell.look_at_drives();
+        }
         if (watch.as_ref().is_some_and(Watch::has_changed) | is_mounted) && desktop.shell.has_icons() {
             desktop.shell.read_icons();
         }
@@ -264,6 +277,31 @@ fn interface(gpu: &Gpu, (format, see_through): Kind) -> Embedded {
     ui
 }
 
+/// One frame, as `Embedded::draw` makes it. What a field copies comes back: Alovira would give it to the clipboard
+/// of X11, and wait for that. Also when the next frame is due, and what the pointer looks like.
+fn paint(
+    ui: &mut Embedded,
+    target: &wgpu::TextureView,
+    (size, scale): ((u32, u32), f32),
+    (events, time): (Vec<Event>, f64),
+    program: &mut impl Program,
+) -> (Repaint, Cursor, Option<String>) {
+    ui.renderer.take_measurements(|id, measured| _ = ui.ctx.set_measurement(id, measured));
+    let viewport = Viewport::new(vec2(size.0 as f32, size.1 as f32) / scale, scale);
+    let out = ui.ctx.run(viewport, time, events, |ctx| Ui::root(ctx, |ui| program.ui(ui)));
+    let mut copied = None;
+    for command in &out.commands {
+        match command {
+            Command::Copy(text) => copied = Some(text.clone()),
+            command => ui.renderer.apply(command),
+        }
+    }
+    ui.renderer.render(target, viewport, &out, &mut ui.ctx.text);
+    // What lies behind glass is known a little later, and may change the color of its text.
+    let repaint = if ui.renderer.is_measuring() { Repaint::Now } else { out.repaint };
+    (repaint, out.cursor, copied)
+}
+
 /// Takes everything out of a picture with an empty frame that nobody sees. Alovira 0.10 remembers
 /// what was in the last one when the size changes, and ends if the first one of the new size is
 /// still empty, as in the overview.
@@ -289,6 +327,13 @@ impl Desktop {
         globals: &GlobalList,
         handle: &QueueHandle<Desktop>,
     ) -> Result<Desktop, Box<dyn Error>> {
+        let seat = globals.bind(handle, 1..=5, ()).ok();
+        let mut shell = shell;
+        let transfer = match shell.login {
+            Some(_) => Transfer::default(),
+            None => Transfer::new(globals, seat.as_ref(), handle),
+        };
+        shell.desk.can_drag = transfer.can_drag();
         Ok(Desktop {
             shell,
             connection: connection.clone(),
@@ -310,7 +355,7 @@ impl Desktop {
             barred: None,
             tucked: Vec::new(),
             staged: None,
-            seat: globals.bind(handle, 1..=5, ()).ok(),
+            seat,
             pointer: None,
             pointers: globals.bind(handle, 1..=1, ()).ok(),
             pointer_look: None,
@@ -330,6 +375,10 @@ impl Desktop {
             panes: Vec::new(),
             pointed: None,
             pointer_at: Vec2::ZERO,
+            is_grabbed: false,
+            began: Instant::now(),
+            modifiers: Modifiers::default(),
+            transfer,
             touched: None,
             windows: HashMap::new(),
             space_manager: None,
@@ -475,6 +524,9 @@ impl Desktop {
         self.show_papers(handle)?;
         self.follow_papers(handle)?;
         self.follow_icons(handle);
+        self.hear_guest();
+        self.hear_pasted();
+        self.follow_errands(handle);
         if self.shell.open != Some(View::Settings) {
             self.shell.end_settings();
         }
@@ -702,6 +754,7 @@ impl Desktop {
         let now = Instant::now();
         let mut gone = Vec::new();
         let mut look = None;
+        let mut copied = None;
         let popups = self.popup_screen().or(self.screens.first().map(|(number, ..)| *number)).unwrap_or(0);
         for pane in &mut self.panes {
             if pane.next().is_none_or(|due| due > Instant::now()) {
@@ -743,11 +796,10 @@ impl Desktop {
                 }
                 (None, None) => continue,
             };
-            for event in pane.events.drain(..) {
-                ui.event(event);
-            }
             ui.ctx.theme = theme;
-            let painted = ui.draw(&texture, size, pane.scale as f32, &mut program);
+            let news = (std::mem::take(&mut pane.events), self.began.elapsed().as_secs_f64());
+            let (repaint, cursor, text) = paint(ui, &texture, (size, pane.scale as f32), news, &mut program);
+            copied = text.or(copied);
             if let Some((_, ui)) = &mut borrowed {
                 forget(ui, size, pane.scale as f32);
                 self.spare = borrowed;
@@ -756,7 +808,7 @@ impl Desktop {
                 self.icons.rest_later(now);
             }
             if self.pointed == Some(pane.spot) {
-                look = Some(match painted.cursor {
+                look = Some(match cursor {
                     Cursor::Hand => Pointer::Pointer,
                     Cursor::Text => Pointer::Text,
                     Cursor::Grab => Pointer::Grab,
@@ -770,13 +822,16 @@ impl Desktop {
             pane.surface.frame(handle, pane.spot);
             gpu.queue.present(frame);
             pane.drawn = Some((now, false));
-            pane.due = match painted.repaint {
+            pane.due = match repaint {
                 // What still moves in the borrowed interface belongs to another view.
                 _ if pane.spot.view == View::Clock => Some(now + Now::read().rest()),
                 Repaint::Now => Some(now),
                 Repaint::After(wait) => Some(now + wait),
                 Repaint::Wait => None,
             };
+        }
+        if let Some(text) = copied {
+            self.offer(Own::Text(text), handle);
         }
         if let Some(look) = look {
             self.look(look);

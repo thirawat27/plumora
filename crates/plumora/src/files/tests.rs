@@ -1,0 +1,336 @@
+use super::*;
+use std::fs::{Permissions, create_dir, create_dir_all, read, read_link, set_permissions, write};
+use std::os::unix::fs::{PermissionsExt, symlink};
+
+const DATE: &str = "2026-12-28T10:00:00";
+
+/// A folder that goes with the test.
+struct Room(PathBuf);
+
+impl Room {
+    fn new(name: &str) -> Self {
+        Self::in_folder(&std::env::temp_dir(), name)
+    }
+
+    fn in_folder(folder: &Path, name: &str) -> Self {
+        let place = folder.join(format!("plumora-files-{name}-{}", std::process::id()));
+        create_dir_all(&place).unwrap();
+        Self(place)
+    }
+
+    /// Another disk, if this computer has one for everybody.
+    fn elsewhere(name: &str) -> Option<Self> {
+        let is_other = |folder: &&Path| {
+            folder.metadata().is_ok_and(|data| data.dev() != std::env::temp_dir().metadata().unwrap().dev())
+        };
+        let found = [Path::new("/dev/shm"), Path::new("/var/tmp")].into_iter().find(is_other);
+        if found.is_none() {
+            eprintln!("no other disk here");
+        }
+        found.map(|folder| Self::in_folder(folder, name))
+    }
+
+    fn make(&self, name: &str, text: &str) -> PathBuf {
+        let path = self.0.join(name);
+        create_dir_all(path.parent().unwrap()).unwrap();
+        write(&path, text).unwrap();
+        path
+    }
+
+    /// Everything in it, also what is hidden.
+    fn names(&self, folder: &str) -> Vec<String> {
+        let entries = self.0.join(folder).read_dir().unwrap().flatten();
+        let mut names: Vec<String> =
+            entries.map(|entry| entry.file_name().to_string_lossy().into_owned()).collect();
+        names.sort();
+        names
+    }
+
+    fn text(&self, name: &str) -> String {
+        String::from_utf8(read(self.0.join(name)).unwrap()).unwrap()
+    }
+}
+
+impl Drop for Room {
+    fn drop(&mut self) {
+        copy::remove_own(&self.0);
+    }
+}
+
+fn job(way: Way, sources: &[&Path], folder: &Path, clash: Clash) -> Job {
+    let sources = sources.iter().map(|path| path.to_path_buf()).collect();
+    Job { way, sources, folder: folder.to_path_buf(), clash, date: DATE.to_string() }
+}
+
+fn do_it(way: Way, sources: &[&Path], folder: &Path) -> Outcome {
+    run(&job(way, sources, folder, Clash::Both), &Progress::default())
+}
+
+fn is_root() -> bool {
+    rustix::process::getuid().is_root()
+}
+
+#[test]
+fn names_get_numbers() {
+    let next = |name: &str, is_folder: bool| next_name(OsStr::new(name), is_folder).into_string().unwrap();
+    assert_eq!(next("a.txt", false), "a (2).txt");
+    assert_eq!(next("a (2).txt", false), "a (3).txt");
+    assert_eq!(next("a (1).txt", false), "a (1) (2).txt");
+    assert_eq!(next("a (9).tar.gz", false), "a (10).tar.gz");
+    assert_eq!(next("version 1.2", true), "version 1.2 (2)");
+    assert_eq!(next(".bashrc", false), ".bashrc (2)");
+    assert_eq!(next("Dr. Who comes", false), "Dr. Who comes (2)");
+    assert_eq!(next("(2).txt", false), "(2) (2).txt");
+    assert_eq!(next("a (4294967295)", false), "a (4294967295) (2)");
+    // Every letter here has three bytes, and none is cut in two.
+    let long = format!("{}.txt", "ก".repeat(83));
+    let name = next(&long, false);
+    assert!(name.len() <= LONGEST && name.ends_with("ก (2).txt"), "{}", name.len());
+    let odd = next_name(&OsString::from_vec([&[0xFF; 250][..], b".text"].concat()), false);
+    assert_eq!(odd.len(), LONGEST);
+}
+
+#[test]
+fn some_names_are_none() {
+    for bad in ["", ".", "..", "a/b", "a\0b"] {
+        assert!(!is_name(OsStr::new(bad)), "{bad:?}");
+    }
+    assert!(!is_name(OsStr::new(&"a".repeat(256))) && is_name(OsStr::new(&"a".repeat(255))));
+    assert!(is_name(OsStr::new("two\nlines")) && is_name(OsStr::new("...")));
+}
+
+#[test]
+fn a_folder_is_copied_as_it_is() {
+    let room = Room::new("copy");
+    room.make("from/a.txt", "one");
+    room.make("from/deep/er/b", "two");
+    let odd = room.0.join("from").join(OsStr::from_bytes(b"odd\xFF\nname"));
+    write(&odd, "three").unwrap();
+    symlink("/etc/passwd", room.0.join("from/link")).unwrap();
+    symlink("nowhere", room.0.join("from/broken")).unwrap();
+    let script = room.make("from/run", "#!/bin/sh\n");
+    set_permissions(&script, Permissions::from_mode(0o755)).unwrap();
+    set_permissions(room.0.join("from/deep"), Permissions::from_mode(0o555)).unwrap();
+    create_dir(room.0.join("to")).unwrap();
+
+    let progress = Progress::default();
+    let done = run(&job(Way::Copy, &[&room.0.join("from")], &room.0.join("to"), Clash::Both), &progress);
+    assert!(done.failures.is_empty(), "{:?}", done.failures);
+    assert_eq!(progress.share(), 100);
+    assert_eq!(room.names("to"), ["from"]);
+    assert_eq!(room.names("to/from"), room.names("from"));
+    assert_eq!((room.text("to/from/a.txt"), room.text("to/from/deep/er/b")), ("one".into(), "two".into()));
+    assert_eq!(read_link(room.0.join("to/from/link")).unwrap(), Path::new("/etc/passwd"));
+    let mode = |name: &str| room.0.join(name).metadata().unwrap().mode() & 0o777;
+    assert_eq!((mode("to/from/run"), mode("to/from/deep")), (0o755, 0o555));
+    let time = |name: &str| room.0.join(name).metadata().unwrap().modified().unwrap();
+    assert_eq!(time("to/from/a.txt"), time("from/a.txt"));
+}
+
+#[test]
+fn large_files_and_holes_are_copied() {
+    let room = Room::new("large");
+    let bytes: Vec<u8> = (0..9_000_000_u32).map(|number| (number % 251) as u8).collect();
+    let path = room.0.join("large");
+    write(&path, &bytes).unwrap();
+    let hole = std::fs::File::create(room.0.join("hole")).unwrap();
+    std::os::unix::fs::FileExt::write_all_at(&hole, b"end", 40_000_000).unwrap();
+    hole.set_len(50_000_000).unwrap();
+    create_dir(room.0.join("to")).unwrap();
+    let done = do_it(Way::Copy, &[&path, &room.0.join("hole")], &room.0.join("to"));
+    assert!(done.failures.is_empty());
+    assert!(read(room.0.join("to/large")).unwrap() == bytes);
+    assert!(read(room.0.join("to/hole")).unwrap() == read(room.0.join("hole")).unwrap());
+}
+
+#[test]
+fn nothing_is_written_over() {
+    let room = Room::new("clash");
+    let (one, two) = (room.make("a/x.txt", "new"), room.make("b/x.txt", "other"));
+    room.make("to/x.txt", "old");
+    let to = room.0.join("to");
+    assert_eq!(clashes(&job(Way::Copy, &[&one, &two], &to, Clash::Both)), ["x.txt", "x.txt"]);
+    let done = do_it(Way::Move, &[&one, &two], &to);
+    assert!(done.failures.is_empty() && !one.exists() && !two.exists());
+    let texts = ["to/x.txt", "to/x (2).txt", "to/x (3).txt"].map(|name| room.text(name));
+    assert_eq!(texts, ["old", "new", "other"]);
+
+    // Undone, both are where they were.
+    assert!(undo(done.steps, DATE).failures.is_empty());
+    assert_eq!((room.text("a/x.txt"), room.text("b/x.txt")), ("new".into(), "other".into()));
+    assert_eq!(room.names("to"), ["x.txt"]);
+
+    // One that is left out changes nothing.
+    let done = run(&job(Way::Move, &[&one], &to, Clash::Skip), &Progress::default());
+    assert!(done.steps.is_empty() && done.failures.is_empty() && one.exists());
+    // A copy beside itself gets a number without a question.
+    assert!(clashes(&job(Way::Copy, &[&one], &room.0.join("a"), Clash::Both)).is_empty());
+    let done = run(&job(Way::Copy, &[&one], &room.0.join("a"), Clash::Replace), &Progress::default());
+    assert_eq!(done.steps, [Step::Made(room.0.join("a/x (2).txt"))]);
+    // And moved to where it is, it stays.
+    assert!(do_it(Way::Move, &[&one], &room.0.join("a")).steps.is_empty() && one.exists());
+}
+
+#[test]
+fn a_folder_does_not_go_into_itself() {
+    let room = Room::new("itself");
+    room.make("a/b/c", "text");
+    let a = room.0.join("a");
+    symlink("a", room.0.join("link")).unwrap();
+    for (way, folder) in [(Way::Copy, "a/b"), (Way::Move, "a/b"), (Way::Copy, "a"), (Way::Move, "link/b")] {
+        let done = do_it(way, &[&a], &room.0.join(folder));
+        assert_eq!(done.failures.len(), 1, "{way:?} {folder}");
+        assert_eq!((room.names("a"), room.names("a/b")), (vec!["b".to_string()], vec!["c".to_string()]));
+    }
+    // What replaces the folder in which it is would go away with it.
+    room.make("a/a/inner", "inner");
+    let done = run(&job(Way::Move, &[&room.0.join("a/a")], &room.0, Clash::Replace), &Progress::default());
+    assert!(done.failures.is_empty(), "{:?}", done.failures);
+    assert_eq!((room.names("a (2)"), room.names("a")), (vec!["inner".to_string()], vec!["b".to_string()]));
+}
+
+#[test]
+fn what_fails_leaves_everything_as_it_was() {
+    let room = Room::new("fails");
+    room.make("from/good", "good");
+    // A device is nothing that can be copied.
+    let device = Path::new("/dev/null");
+    create_dir(room.0.join("to")).unwrap();
+    let done = do_it(Way::Copy, &[device, &room.0.join("gone"), &room.0.join("from")], &room.0.join("to"));
+    let kinds: Vec<ErrorKind> = done.failures.iter().map(|failure| failure.error.kind()).collect();
+    assert_eq!(kinds, [ErrorKind::Unsupported, ErrorKind::NotFound]);
+    assert_eq!(room.names("to"), ["from"]);
+
+    // Somebody has stopped it.
+    let progress = Progress::default();
+    progress.stop();
+    let done = run(&job(Way::Copy, &[&room.0.join("from")], &room.0.join("to"), Clash::Both), &progress);
+    assert!(done.is_stopped && done.failures.is_empty() && room.names("to") == ["from"]);
+
+    if is_root() {
+        return eprintln!("nothing is forbidden here");
+    }
+    let secret = room.make("from/secret", "secret");
+    set_permissions(&secret, Permissions::from_mode(0o000)).unwrap();
+    let done = do_it(Way::Copy, &[&room.0.join("from")], &room.0.join("to"));
+    assert_eq!(done.failures[0].error.kind(), ErrorKind::PermissionDenied);
+    assert_eq!(room.names("to"), ["from"]);
+}
+
+#[test]
+fn another_disk_gets_a_copy_first() {
+    let (room, Some(other)) = (Room::new("disk"), Room::elsewhere("disk")) else { return };
+    room.make("from/a", "one");
+    room.make("from/deep/b", "two");
+    symlink("a", room.0.join("from/link")).unwrap();
+    let from = room.0.join("from");
+    assert!(!is_same_disk(&from, &other.0) && is_same_disk(&from, &room.0));
+    let done = do_it(Way::Move, &[&from], &other.0);
+    assert!(done.failures.is_empty(), "{:?}", done.failures);
+    assert!(!from.exists());
+    assert_eq!((other.text("from/a"), other.text("from/deep/b")), ("one".into(), "two".into()));
+    assert!(undo(done.steps, DATE).failures.is_empty());
+    assert_eq!(room.names("from"), ["a", "deep", "link"]);
+    assert!(other.names("").is_empty());
+}
+
+#[test]
+fn what_came_during_a_copy_stays() {
+    let room = Room::new("meanwhile");
+    let (one, two) = (room.make("from/one", "1"), room.make("from/two", "2"));
+    let progress = Progress::default();
+    let mut copier = Copier::new(&progress);
+    copier.copy(&room.0.join("from"), &room.0.join("to")).unwrap();
+    write(&one, "longer").unwrap();
+    room.make("from/three", "3");
+    assert!(copier.remove_sources().is_err());
+    assert!(!two.exists());
+    assert_eq!(room.names("from"), ["one", "three"]);
+}
+
+#[test]
+fn what_is_thrown_away_comes_back() {
+    let room = Room::new("trash");
+    let trash = room.0.join("home/Trash");
+    let throw = |path: &Path| trash::put_into(path, DATE, &trash).unwrap();
+    let path = room.make("ไฟล์ 1.txt", "first");
+    let first = throw(&path);
+    let note = room.text("home/Trash/info/ไฟล์ 1.txt.trashinfo");
+    assert!(
+        note.starts_with("[Trash Info]\nPath=/")
+            && note.ends_with("%201.txt\nDeletionDate=2026-12-28T10:00:00\n")
+    );
+    room.make("ไฟล์ 1.txt", "second");
+    let second = throw(&path);
+    assert_eq!(room.names("home/Trash/files"), ["ไฟล์ 1.2.txt", "ไฟล์ 1.txt"]);
+    // The place is taken again, so that the older one gets a number.
+    assert!(undo(vec![first, second], DATE).failures.is_empty());
+    assert_eq!((room.text("ไฟล์ 1.txt"), room.text("ไฟล์ 1 (2).txt")), ("second".into(), "first".into()));
+    assert!(room.names("home/Trash/info").is_empty());
+
+    // A link goes, and not what it leads to. The longest name finds room for the note.
+    let link = room.0.join("b".repeat(255));
+    symlink(&path, &link).unwrap();
+    let step = throw(&link);
+    assert!(path.exists() && link.symlink_metadata().is_err());
+    let Step::Trashed { to, note, .. } = &step else { panic!() };
+    assert!(to.symlink_metadata().unwrap().is_symlink() && note.exists());
+    // Somebody has emptied the trash meanwhile.
+    std::fs::remove_file(to).unwrap();
+    assert_eq!(undo(vec![step], DATE).failures[0].error.kind(), ErrorKind::NotFound);
+}
+
+#[test]
+fn a_disk_has_a_trash_of_its_own() {
+    let (room, Some(other)) = (Room::new("own-trash"), Room::elsewhere("own-trash")) else { return };
+    let path = other.make("file", "text");
+    let top = other.0.parent().unwrap();
+    let own = format!(".Trash-{}", rustix::process::getuid().as_raw());
+    let was_there = top.join(&own).exists();
+    let step = trash::put_into(&path, DATE, &room.0.join("Trash")).unwrap();
+    let Step::Trashed { to, .. } = &step else { panic!() };
+    assert!(to.starts_with(top) && !to.starts_with(&other.0), "{}", to.display());
+    assert!(undo(vec![step], DATE).failures.is_empty() && path.exists());
+    if !was_there {
+        copy::remove_own(&top.join(own));
+    }
+}
+
+#[test]
+fn deleting_follows_no_link() {
+    let room = Room::new("delete");
+    let kept = room.make("kept/file", "text");
+    create_dir(room.0.join("gone")).unwrap();
+    symlink(room.0.join("kept"), room.0.join("gone/link")).unwrap();
+    symlink(room.0.join("kept"), room.0.join("alone")).unwrap();
+    let done = delete(&[room.0.join("gone"), room.0.join("alone"), room.0.join("never")]);
+    assert!(done.failures.is_empty() && kept.exists());
+    assert_eq!(room.names(""), ["kept"]);
+}
+
+#[test]
+fn a_name_is_changed_only_into_a_free_one() {
+    let room = Room::new("rename");
+    let (one, two) = (room.make("one", "1"), room.make("two", "2"));
+    assert_eq!(rename(&one, OsStr::new("two")).unwrap_err().kind(), ErrorKind::AlreadyExists);
+    assert!(rename(&one, OsStr::new("../out")).is_err());
+    let step = rename(&one, OsStr::new("ใหม่")).unwrap();
+    assert_eq!((room.text("ใหม่"), room.text("two")), ("1".into(), "2".into()));
+    undo(vec![step], DATE);
+    assert!(one.exists() && two.exists());
+}
+
+#[test]
+fn new_ones_find_a_free_name() {
+    let room = Room::new("new");
+    for name in ["New folder", "New folder (2)"] {
+        assert_eq!(make_folder(&room.0, "New folder").unwrap(), room.0.join(name));
+    }
+    let name = OsStr::new("Letter.txt");
+    assert_eq!(make_file(&room.0, name, None).unwrap(), room.0.join("Letter.txt"));
+    let template = room.make("templates/Letter.txt", "Dear");
+    assert_eq!(make_file(&room.0, name, Some(&template)).unwrap(), room.0.join("Letter (2).txt"));
+    assert_eq!(room.text("Letter (2).txt"), "Dear");
+    assert!(make_file(&room.0, name, Some(&room.0.join("none"))).is_err());
+    assert_eq!(room.names("").len(), 5);
+}

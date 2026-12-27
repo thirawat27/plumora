@@ -127,6 +127,7 @@ impl Shell {
                 self.style.change = CHANGES_OF_PICTURE[index].0;
                 self.follow(Then::NextPicture);
             }
+            Act::IconScreen => self.choose_icon_screen(index),
             Act::HostName => {
                 // Its window would be behind this one.
                 self.open = None;
@@ -292,6 +293,13 @@ impl Shell {
             // These are slid.
             _ => {}
         }
+    }
+
+    /// The first one stands for the first screen, whichever that is.
+    fn choose_icon_screen(&mut self, index: usize) {
+        let name = index.checked_sub(1).and_then(|index| self.desk.screens.get(index));
+        self.style.icon_screen = name.cloned().unwrap_or_default();
+        self.style.keep();
     }
 
     /// The least and the most that a slider gives.

@@ -12,6 +12,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - Networks are chosen in the panel and in the settings: Wi-Fi with its password, hidden networks, cables, VPN, mobile
   data, a hotspot and the login page of a hotel. The bar shows when there is no internet
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
+- Several icons at once, copy and paste, and dragging between the desktop, the file manager and other programs. Ctrl+Z takes
+  back what was done last, and names are written on the desktop itself. Disks, small pictures and an order of the icons are there too
 - A logo of its own, a feather
 - Every key of the desktop can be changed in the settings, own ones start a program, a command or a page. What starts at the
   login, the usual programs, and what happens when a USB drive, a card, a disc, a camera or a phone is plugged in have

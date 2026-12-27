@@ -27,8 +27,8 @@ impl Shell {
 
     pub(super) fn write_clock(&self, ui: &mut Ui, area: Rect, bright: bool) {
         let now = Now::read();
-        // At the right in every language: the icons of the desktop begin at the left in all of them.
-        let side = 1.0;
+        // Where the icons of the desktop do not begin.
+        let side = if self.language.starts_right() { 0.0 } else { 1.0 };
         let area = rect(area.min.x + MARGIN, area.min.y, area.width() - 2.0 * MARGIN, area.height());
         let date = now.date(&self.style.date, &self.language);
         let time = now.time(self.style.half_days);

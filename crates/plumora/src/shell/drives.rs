@@ -29,6 +29,11 @@ impl Shell {
         _ = self.drives.service.as_ref().map(|service| service.send(Event::Order(order)));
     }
 
+    /// Something was opened or closed somewhere, perhaps not by us.
+    pub fn look_at_drives(&self) {
+        _ = self.drives.service.as_ref().map(|service| service.send(Event::Mounted));
+    }
+
     pub(super) fn drives_here(&self) -> &[Device] {
         &self.drives.all
     }
@@ -43,7 +48,7 @@ impl Shell {
         }
     }
 
-    fn name_of_drive(&self, device: &Device) -> String {
+    pub(super) fn name_of_drive(&self, device: &Device) -> String {
         if device.name.is_empty() {
             self.say(Self::word_of_drive(device.sort)).into()
         } else {
@@ -128,15 +133,6 @@ impl Shell {
 
     pub(super) fn eject(&self, device: &Device) {
         self.order(Order::Eject(device.id.clone()));
-    }
-
-    /// Takes out what is open at a place, such as the one of an icon on the desktop.
-    pub(super) fn eject_at(&self, place: &Path) {
-        match self.drives.all.iter().find(|device| device.place.as_deref() == Some(place)) {
-            Some(device) => self.eject(device),
-            // Something that another program has opened there.
-            None => crate::desk::eject(place),
-        }
     }
 
     /// Something was opened or taken out, or it did not work.

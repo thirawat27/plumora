@@ -202,6 +202,16 @@ impl Shell {
         vec![Row::Pick(Word::Wallpaper, pictures, Act::Picture), Row::Papers]
     }
 
+    /// Only where there is a choice.
+    fn row_of_screens(&self) -> Option<Row> {
+        let screens = &self.desk.screens;
+        let now = screens.iter().position(|name| *name == self.style.icon_screen);
+        let names = std::iter::once(self.name(Word::Automatic)).chain(screens.iter().cloned());
+        let is_now = |index: usize| index == now.map_or(0, |now| now + 1);
+        let names = names.enumerate().map(|(index, name)| (name, is_now(index))).collect();
+        (screens.len() > 1).then_some(Row::Pick(Word::IconScreen, names, Act::IconScreen))
+    }
+
     fn desk_page(&self, card: Add) {
         let style = &self.style;
         let now = match &style.picture {
@@ -252,7 +262,17 @@ impl Shell {
         let name = evening.map_or(self.name(Word::OwnPicture), |name| name.to_string_lossy().into_owned());
         let pictures = vec![(self.name(Word::Off), evening.is_none()), (name, evening.is_some())];
         card(vec![Row::Pick(Word::EveningPicture, pictures, Act::EveningPicture)], Some(Word::EveningNote));
-        card(self.rows([Act::Icons, Act::OldIcons]), None);
+        let mut rows = self.rows([Act::Icons, Act::OldIcons]);
+        if self.has_icons() {
+            rows.extend(self.rows([Act::IconOrder, Act::IconsSorted]));
+            rows.extend(self.row_of_screens());
+        }
+        card(rows, None);
+        if self.has_icons() {
+            let places =
+                [Act::IconHome, Act::IconTrash, Act::IconDrives, Act::IconComputer, Act::IconNetwork];
+            card(self.rows(places), Some(Word::OnDesk));
+        }
         let mut rows = self.rows([Act::DeskClock]);
         if style.clock {
             rows.extend(self.row(Act::Outline));
@@ -848,6 +868,8 @@ mod tests {
             shell.output(number).name = name.to_string();
         }
         shell.style.hot_corner = true;
+        // One more is only there with a second screen.
+        shell.desk.screens = vec!["eDP-1".to_string(), "HDMI-A-1".to_string()];
         for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
             shell.settings.page = *page;
             // Some rows are only there for a picture of one's own, others for a color.

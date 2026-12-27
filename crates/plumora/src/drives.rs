@@ -54,6 +54,8 @@ impl Sort {
 pub struct Device {
     /// Its path on the bus, or its address for GIO.
     pub id: String,
+    /// The same when it comes back.
+    pub key: String,
     /// Empty if it has none.
     pub name: String,
     /// In bytes, or 0 if nobody knows.
@@ -63,6 +65,9 @@ pub struct Device {
     pub place: Option<PathBuf>,
     /// Whether it needs a password first.
     pub is_locked: bool,
+    /// Whether it is a part of the computer that somebody has opened, or something else that did not come by
+    /// itself.
+    pub is_inner: bool,
     way: Way,
 }
 
@@ -80,7 +85,11 @@ impl Device {
     /// Whether two of them come out together, as two parts of one stick do.
     pub fn is_with(&self, other: &Self) -> bool {
         match (&self.way, &other.way) {
-            (Way::Drive { drive, .. }, Way::Drive { drive: with, .. }) => drive == with,
+            (Way::Drive { drive, .. }, Way::Drive { drive: with, .. })
+                if !self.is_inner && !other.is_inner =>
+            {
+                drive == with
+            }
             _ => self.id == other.id,
         }
     }
@@ -179,6 +188,8 @@ pub enum Event {
     Order(Order),
     /// Something is different on the bus.
     Changed,
+    /// Something was opened or closed somewhere.
+    Mounted,
     /// These cameras and players are there now, and whether they were before us.
     Cables(Vec<Device>, bool),
     /// Somebody has clicked in the message with this number.
@@ -239,14 +250,26 @@ fn devices(objects: &Objects) -> Vec<Device> {
         let first: Vec<u8> = places.into_iter().next()?.into_iter().take_while(|byte| *byte != 0).collect();
         Some(PathBuf::from(std::ffi::OsString::from_vec(first))).filter(|place| place.is_absolute())
     };
+    // What the computer is made of stays out.
+    let comes = |path: &str| {
+        let block = part(path, "Block").filter(|block| !is(block, "HintSystem"));
+        block.is_some_and(|block| part(&path_of(block, "Drive"), "Drive").is_some())
+    };
     let mut found = Vec::new();
     for path in objects.keys().map(|path| path.as_str()) {
         let Some(block) = part(path, "Block") else { continue };
         let drive_path = path_of(block, "Drive");
-        let Some(drive) = part(&drive_path, "Drive") else { continue };
-        if is(block, "HintSystem") || is(block, "HintIgnore") {
+        let is_inner = !comes(path);
+        // Unless somebody has opened it like a stick. What is behind a password belongs to its stick.
+        let is_opened = || {
+            place(path).is_some_and(|place| is_for_media(&place))
+                && !comes(&path_of(block, "CryptoBackingDevice"))
+        };
+        if is(block, "HintIgnore") || is_inner && !is_opened() {
             continue;
         }
+        let none = Properties::new();
+        let drive = part(&drive_path, "Drive").unwrap_or(&none);
         let is_locked = part(path, "Encrypted").is_some();
         let tracks: u32 = get(drive, "OpticalNumAudioTracks").unwrap_or_default();
         let is_music = tracks > 0 && is(drive, "Optical");
@@ -265,22 +288,25 @@ fn devices(objects: &Objects) -> Vec<Device> {
             label(path),
             clean(&maker),
         ];
-        let is_drive_ejected = is(drive, "Ejectable") || is(drive, "Optical");
+        let is_drive_ejected = !is_inner && (is(drive, "Ejectable") || is(drive, "Optical"));
+        let own = text(block, "IdUUID");
         let sort = sort_of(drive);
         found.push(Device {
             id: path.to_string(),
+            key: if own.is_empty() { path.rsplit('/').next().unwrap_or(path).to_string() } else { own },
             name: names.into_iter().find(|name| !name.is_empty()).unwrap_or_default(),
             size: get(block, "Size").unwrap_or_default(),
             sort,
             place: clear.as_deref().map_or_else(|| place(path), place),
             is_locked: is_locked && clear.is_none(),
+            is_inner,
             way: {
                 let music = || {
                     let name = String::from_utf8(get(block, "Device")?).ok()?;
                     Some(format!("cdda://{}/", name.trim_end_matches('\0').strip_prefix("/dev/")?))
                 };
                 // A reader for cards that is turned off would not see the next one.
-                let turns_off = sort == Sort::Stick && is(drive, "CanPowerOff");
+                let turns_off = !is_inner && sort == Sort::Stick && is(drive, "CanPowerOff");
                 let music = music().filter(|_| is_music);
                 Way::Drive { drive: drive_path, clear, music, ejects: is_drive_ejected, turns_off }
             },
@@ -289,6 +315,42 @@ fn devices(objects: &Objects) -> Vec<Device> {
     found.sort_by(|a, b| (a.sort as u8, &a.id).cmp(&(b.sort as u8, &b.id)));
     found.truncate(MOST);
     found
+}
+
+fn is_for_media(place: &Path) -> bool {
+    place.starts_with("/media") || place.starts_with("/run/media")
+}
+
+/// What is open for this person. That is all that is known without the service for the disks.
+fn mounted() -> Vec<Device> {
+    let mounts = std::fs::read("/proc/self/mountinfo").unwrap_or_default();
+    let place = |place: PathBuf| {
+        let id = place.to_string_lossy().into_owned();
+        Device {
+            key: id.clone(),
+            name: clean(&place.file_name().unwrap_or_default().to_string_lossy()),
+            size: 0,
+            sort: Sort::Stick,
+            is_locked: false,
+            is_inner: true,
+            way: Way::Address(id.clone()),
+            place: Some(place),
+            id,
+        }
+    };
+    let person = std::env::var("USER").unwrap_or_default();
+    crate::desk::drives(&mounts, &person).into_iter().take(MOST).map(place).collect()
+}
+
+/// Two copies of one disk have the same number, and two phones can have the same name.
+fn with_own_keys(mut devices: Vec<Device>) -> Vec<Device> {
+    let mut seen = HashSet::new();
+    for device in &mut devices {
+        if !seen.insert(device.key.clone()) {
+            device.key.clone_from(&device.id);
+        }
+    }
+    devices
 }
 
 fn sort_of(drive: &Properties) -> Sort {
@@ -328,13 +390,17 @@ fn read_volumes(text: &str) -> Vec<Device> {
                 continue;
             }
             last = Some(found.len());
+            // The address has the number of the plug in it.
+            let key = if name.is_empty() { address.to_string() } else { name.clone() };
             found.push(Device {
                 id: address.to_string(),
+                key,
                 name: std::mem::take(&mut name),
                 size: 0,
                 sort,
                 place: None,
                 is_locked: false,
+                is_inner: false,
                 way: Way::Address(address.to_string()),
             });
         } else if after("Mount(").is_some()
@@ -498,6 +564,9 @@ impl Service {
     fn take(&mut self, event: Event) {
         match event {
             Event::Changed => self.look_at_disks(),
+            // With the service it is known already.
+            Event::Mounted if self.has_disks => {}
+            Event::Mounted => self.look_at_disks(),
             Event::Cables(now, first) => self.compare(1, now, first),
             Event::Order(Order::Say(say)) => self.say(*say),
             Event::Order(order) => self.obey(order),
@@ -526,7 +595,7 @@ impl Service {
         // Without the service there is nothing. What it knows when it comes back is not new.
         let objects = self.disks.as_ref().and_then(|bus| ask(bus).ok());
         let first = !std::mem::replace(&mut self.has_disks, objects.is_some());
-        self.compare(0, devices(&objects.unwrap_or_default()), first);
+        self.compare(0, objects.map_or_else(mounted, |objects| devices(&objects)), first);
     }
 
     /// Tells the shell what is there now, and what of it is new.
@@ -534,8 +603,11 @@ impl Service {
         let before = std::mem::replace(&mut self.known[half], now);
         let now = &self.known[half];
         let is_in = |all: &[Device], device: &Device| all.iter().any(|known| known.id == device.id);
-        let new: Vec<Device> =
-            now.iter().filter(|device| !first && !is_in(&before, device)).cloned().collect();
+        let new: Vec<Device> = now
+            .iter()
+            .filter(|device| !first && !device.is_inner && !is_in(&before, device))
+            .cloned()
+            .collect();
         // Nobody needs to answer about something that is gone.
         let gone: Vec<Device> = before.iter().filter(|device| !is_in(now, device)).cloned().collect();
         let is_same = before == *now;
@@ -557,7 +629,7 @@ impl Service {
     }
 
     fn tell(&self, new: Vec<Device>, is_same: bool) {
-        let all: Vec<Device> = self.known.concat();
+        let all = with_own_keys(self.known.concat());
         let busy: Vec<String> = self.busy.iter().cloned().collect();
         // Behind a lock nothing opens by itself.
         let is_locked = !new.is_empty() && lock::is_there();
@@ -851,7 +923,8 @@ pub mod tests {
             turns_off: true,
         };
         let (name, place) = (id.to_string(), place.map(PathBuf::from));
-        Device { id: id.to_string(), name, size: 32_000_000_000, sort, place, is_locked: false, way }
+        let (id, key, size) = (id.to_string(), format!("{id}-key"), 32_000_000_000);
+        Device { id, key, name, size, sort, place, is_locked: false, is_inner: false, way }
     }
 
     fn value<'a>(value: impl Into<Value<'a>>) -> OwnedValue {
@@ -900,12 +973,33 @@ pub mod tests {
         add(&mut all, "sdb", "Block", vec![on("usb")]);
         add(&mut all, "loop0", "Block", vec![on("nothing")]);
         add(&mut all, "loop0", "Filesystem", vec![]);
+        add(&mut all, "sda2", "Block", vec![on("disk"), ("HintSystem", value(true))]);
+        add(&mut all, "sda2", "Filesystem", vec![("MountPoints", value(vec![b"/\0".to_vec()]))]);
         add(&mut all, "x", "Block", vec![("Drive", value("text")), ("IdLabel", value(7_u32))]);
         let found = devices(&all);
         assert_eq!(found.len(), 1, "{found:?}");
         assert_eq!((found[0].name.as_str(), found[0].size, found[0].sort), ("MYSTICK", 5, Sort::Stick));
         assert_eq!(found[0].place.as_deref(), Some(Path::new("/media/me/a b")));
         assert!(matches!(&found[0].way, Way::Drive { turns_off: true, ejects: false, .. }));
+    }
+
+    #[test]
+    fn what_somebody_has_opened_is_there_without_coming() {
+        let mut all = Objects::new();
+        stick(&mut all);
+        add(&mut all, "disk", "Drive", vec![("Ejectable", value(true)), ("CanPowerOff", value(true))]);
+        for name in ["sda3", "sda4"] {
+            let own = [("HintSystem", value(true)), ("IdUUID", value("7"))];
+            add(&mut all, name, "Block", [on("disk")].into_iter().chain(own).collect());
+            let place = format!("/media/me/{name}\0").into_bytes();
+            add(&mut all, name, "Filesystem", vec![("MountPoints", value(vec![place]))]);
+        }
+        let found = with_own_keys(devices(&all));
+        assert_eq!(found.iter().map(|one| one.is_inner).collect::<Vec<_>>(), [true, true, false]);
+        // The other part stays, and so does the drive.
+        assert!(!found[0].is_with(&found[1]) && found[0].is_with(&found[0]));
+        assert!(matches!(&found[0].way, Way::Drive { turns_off: false, ejects: false, .. }));
+        assert_eq!(found.iter().map(|one| one.key.as_str()).collect::<Vec<_>>(), ["7", "/a/sda4", "sdb1"]);
     }
 
     #[test]

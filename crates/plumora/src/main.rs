@@ -12,6 +12,7 @@ mod dates;
 mod desk;
 mod door;
 mod drives;
+mod files;
 mod find;
 mod graphics;
 mod habits;

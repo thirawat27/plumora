@@ -65,6 +65,11 @@ pub(super) struct Canvas {
 }
 
 impl Desktop {
+    /// Where the language starts.
+    fn first_side(&self) -> Anchor {
+        if self.shell.language.starts_right() { Anchor::Right } else { Anchor::Left }
+    }
+
     pub(super) fn open(&mut self, spot: Spot, handle: &QueueHandle<Self>) {
         let view = spot.view;
         let edge = if self.shell.style.bar_above { Anchor::Top } else { Anchor::Bottom };
@@ -73,8 +78,11 @@ impl Desktop {
             View::Wallpaper if self.shell.stage == Some(spot.screen) => (Layer::Bottom, Anchor::all()),
             View::Wallpaper => (Layer::Background, Anchor::all()),
             // Above the wallpaper, which came first.
-            View::Icons => (Layer::Background, Anchor::Top | Anchor::Bottom | Anchor::Left),
-            // Above the icons, below every window.
+            View::Icons => (Layer::Background, Anchor::Top | Anchor::Bottom | self.first_side()),
+            // Above the icons, below every window, and on the other side.
+            View::Clock if self.shell.language.starts_right() => {
+                (Layer::Bottom, Anchor::Bottom | Anchor::Left)
+            }
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
@@ -240,9 +248,12 @@ impl Desktop {
         pane.surface.commit();
     }
 
-    /// A page that only says that something is done leaves the keyboard to the windows.
+    /// A page that only says that something is done leaves the keyboard to the windows. What opens while
+    /// the icons have it leaves it to them, as no compositor would give it back to them afterwards. The keys
+    /// come all the same.
     pub(super) fn keys_for(&self, view: View) -> KeyboardInteractivity {
-        if view == View::Page && self.shell.is_page_busy() {
+        let is_of_icons = matches!(view, View::Choices | View::Page) && self.shell.desk.has_keyboard;
+        if is_of_icons || view == View::Page && self.shell.is_page_busy() {
             KeyboardInteractivity::None
         } else {
             KeyboardInteractivity::Exclusive

@@ -177,6 +177,17 @@ impl Shell {
         }
     }
 
+    /// Tells how far something is that the desktop does itself. Without a share its page goes away.
+    pub(super) fn set_share(&mut self, place: &Path, share: Option<u8>) {
+        let Some(index) = self.pages.all.iter().position(|asked| asked.place == place) else { return };
+        if share.is_none() {
+            let asked = self.pages.all.remove(index);
+            self.pages.gone = asked.filter(|asked| asked.is_shown);
+        } else if let Some(row) = self.pages.all[index].page.rows.first_mut() {
+            row.share = share;
+        }
+    }
+
     /// Shows the first page unless something else is open, and tells the program when it was closed.
     pub fn follow_pages(&mut self) {
         loop {

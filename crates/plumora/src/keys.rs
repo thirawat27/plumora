@@ -115,9 +115,9 @@ impl Keys {
     /// is. Caps Lock can be Escape, and a tool that types numbers its own keys from one, the code of Escape.
     pub fn usual_code(&self, code: u32) -> u32 {
         #[rustfmt::skip]
-        const CODES: [(u32, u32); 17] = [
-            (0xFF1B, 1), (0xFF08, 14), (0xFF09, 15), (0xFF0D, 28), (0x20, 57), (0xFFBF, 60), (0xFFC7, 68),
-            (0xFF50, 102), (0xFF52, 103), (0xFF55, 104), (0xFF51, 105), (0xFF53, 106), (0xFF57, 107),
+        const CODES: [(u32, u32); 18] = [
+            (0xFF1B, 1), (0xFF08, 14), (0xFF09, 15), (0xFF0D, 28), (0x20, 57), (0xFFBF, 60), (0xFFC2, 63),
+            (0xFFC7, 68), (0xFF50, 102), (0xFF52, 103), (0xFF55, 104), (0xFF51, 105), (0xFF53, 106), (0xFF57, 107),
             (0xFF54, 108), (0xFF56, 109), (0xFFFF, 111), (0xFF67, 127),
         ];
         const NONE: u32 = 0;
@@ -157,6 +157,16 @@ impl Keys {
         };
         let text = std::str::from_utf8(text.get(..usize::try_from(length).ok()?)?).ok()?;
         (!text.is_empty() && !text.contains(char::is_control)).then(|| text.to_string())
+    }
+
+    /// The letter that a key has in a shortcut such as Ctrl+C: as its name, but first what the layout has that is
+    /// on now.
+    pub fn letter_of_shortcut(&self, code: u32) -> Option<char> {
+        let on = xkb_state_component::XKB_STATE_LAYOUT_EFFECTIVE;
+        // SAFETY: `new` returns only with a state.
+        let on = unsafe { (self.library.xkb_state_serialize_layout)(self.state, on) };
+        let typed = self.letter(code + LATER, on, 0).filter(char::is_ascii_alphanumeric);
+        typed.or_else(|| self.name(code)?.parse().ok()).filter(char::is_ascii_alphanumeric)
     }
 
     /// Whether a key comes again while it is held. Those such as Shift do not.

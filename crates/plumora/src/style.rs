@@ -104,6 +104,14 @@ pub const SIZES: [(&str, Label); 3] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// What comes first among the files on the desktop, as in `desk::Order`.
+pub const ORDERS: [(&str, Label); 4] = [
+    ("name", Label::Say(Word::SortName)),
+    ("kind", Label::Say(Word::SortKind)),
+    ("size", Label::Say(Word::SortSize)),
+    ("date", Label::Say(Word::BarDate)),
+];
+
 settings! {
     #[derive(Clone, Debug, Eq, PartialEq)]
     Style, LOOK;
@@ -141,6 +149,29 @@ settings! {
     /// Whether the program of Xfce shows them, as it did before Plumora had its own.
     old_icons: bool = false => "old-icons", switch,
         Word::OldIcons, Act::OldIcons, [More(Page::Desk)], Then::Icons;
+    /// In which order the files on the desktop come: a place in `ORDERS`.
+    icon_order: usize = 0 => "icon-order", choice(ORDERS),
+        Word::SortBy, Act::IconOrder, [More(Page::Desk)], Then::Nothing;
+    /// Whether they always stand in this order, and nobody moves them.
+    icons_sorted: bool = false => "icons-sorted", switch,
+        Word::KeepSorted, Act::IconsSorted, [More(Page::Desk)], Then::Nothing;
+    /// The name of the screen with the icons. Without it that is the first one.
+    icon_screen: String = String::new() => "icon-screen",
+        own(
+            |all, value| all.icon_screen = value.replace(char::is_control, ""),
+            |all| all.icon_screen.clone()
+        ),
+        Word::IconScreen, Act::IconScreen, [More(Page::Desk)], Then::Nothing;
+    icon_home: bool = true => "icon-home", switch,
+        Word::HomeFolder, Act::IconHome, [More(Page::Desk)], Then::Nothing;
+    icon_trash: bool = true => "icon-trash", switch,
+        Word::Trash, Act::IconTrash, [More(Page::Desk)], Then::Nothing;
+    icon_drives: bool = true => "icon-drives", switch,
+        Word::DrivesOnDesk, Act::IconDrives, [More(Page::Desk)], Then::Nothing;
+    icon_computer: bool = false => "icon-computer", switch,
+        Word::Computer, Act::IconComputer, [More(Page::Desk)], Then::Nothing;
+    icon_network: bool = false => "icon-network", switch,
+        Word::Network, Act::IconNetwork, [More(Page::Desk)], Then::Nothing;
     /// For the names of the windows. Without one they have that of the interface.
     font_title: String = String::new() => "font-title",
         own(
@@ -718,24 +749,8 @@ pub fn frame(
     style: &Style,
     part: Part,
 ) -> Result<String, Box<dyn std::error::Error>> {
-    const MOST: u64 = 100 << 20;
-    /// More than any screen has: the program that draws it would need a gigabyte.
-    const MOST_POINTS: u64 = 250_000_000;
-    if std::fs::metadata(picture)?.len() > MOST {
-        return Err("the picture is too large".into());
-    }
-    let bytes = std::fs::read(picture)?;
-    let kind = match &bytes[..] {
-        [0x89, b'P', b'N', b'G', ..] => "png",
-        [0xFF, 0xD8, ..] => "jpeg",
-        [b'G', b'I', b'F', ..] => "gif",
-        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => "webp",
-        _ => return Err("this is not a PNG, JPEG, GIF or WebP picture".into()),
-    };
+    let (kind, bytes) = read_picture(picture)?;
     let (wide, high) = size_of(&bytes).ok_or("the picture is broken")?;
-    if u64::from(wide) * u64::from(high) > MOST_POINTS {
-        return Err("the picture has too many points".into());
-    }
     let ground = style.ground.unwrap_or(0x2B2C35);
     let all = [0.0, 0.0, f64::from(width), f64::from(height)];
     let own = [f64::from(wide), f64::from(high)];
@@ -765,6 +780,35 @@ pub fn frame(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" width=\"{width}\" \
          height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>{drawing}</svg>"
     ))
+}
+
+/// A picture as an address that can stand in a drawing.
+pub fn data_of(picture: &Path) -> Result<String, Box<dyn std::error::Error>> {
+    let (kind, bytes) = read_picture(picture)?;
+    Ok(format!("data:image/{kind};base64,{}", base64(&bytes)))
+}
+
+/// What is in a picture, and its kind.
+fn read_picture(picture: &Path) -> Result<(&'static str, Vec<u8>), Box<dyn std::error::Error>> {
+    const MOST: u64 = 100 << 20;
+    /// More than any screen has: the program that draws it would need a gigabyte.
+    const MOST_POINTS: u64 = 250_000_000;
+    if std::fs::metadata(picture)?.len() > MOST {
+        return Err("the picture is too large".into());
+    }
+    let bytes = std::fs::read(picture)?;
+    let kind = match &bytes[..] {
+        [0x89, b'P', b'N', b'G', ..] => "png",
+        [0xFF, 0xD8, ..] => "jpeg",
+        [b'G', b'I', b'F', ..] => "gif",
+        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => "webp",
+        _ => return Err("this is not a PNG, JPEG, GIF or WebP picture".into()),
+    };
+    let (wide, high) = size_of(&bytes).ok_or("the picture is broken")?;
+    if u64::from(wide) * u64::from(high) > MOST_POINTS {
+        return Err("the picture has too many points".into());
+    }
+    Ok((kind, bytes))
 }
 
 /// Where a screen stands among all of them: its corner and its size, as parts of the whole.
@@ -877,6 +921,14 @@ mod tests {
             outline: false,
             icons: 0,
             old_icons: true,
+            icon_order: 3,
+            icons_sorted: true,
+            icon_screen: "HDMI-A-1".to_string(),
+            icon_home: false,
+            icon_trash: false,
+            icon_drives: false,
+            icon_computer: true,
+            icon_network: true,
             font_title: "Loma".to_string(),
             font_document: "Loma".to_string(),
             font_code: "Loma".to_string(),
@@ -985,7 +1037,9 @@ mod tests {
         let usual = Style::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
-        let later = "icons=medium\nold-icons=no\nfont-title=\nfont-document=Noto Sans\nfont-code=Noto Sans Mono\n\
+        let later = "icons=medium\nold-icons=no\nicon-order=name\nicons-sorted=no\nicon-screen=\n\
+             icon-home=yes\nicon-trash=yes\nicon-drives=yes\nicon-computer=no\nicon-network=no\n\
+             font-title=\nfont-document=Noto Sans\nfont-code=Noto Sans Mono\n\
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
              picture-evening=\npictures=\n";
