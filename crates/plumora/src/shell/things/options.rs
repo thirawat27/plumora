@@ -254,11 +254,19 @@ impl Shell {
             Kind::Note(_) => new_note(),
             // The folder with the pictures of the person, until they choose another.
             Kind::Photo(_) => {
-                let own = crate::extensions::run::folder_of("pictures");
-                Kind::Photo(own.or_else(crate::shell::things::home).unwrap_or_default())
+                let find = || crate::extensions::run::folder_of("pictures");
+                self.worker.ask("folder of pictures", find, |shell, own| {
+                    let folder = own.or_else(crate::shell::things::home).unwrap_or_default();
+                    shell.open_new_thing(Kind::Photo(folder));
+                });
+                return;
             }
             other => other,
         };
+        self.open_new_thing(kind);
+    }
+
+    fn open_new_thing(&mut self, kind: Kind) {
         if let Some(id) = self.add_thing(kind) {
             self.things.page = Some(Open::One(id));
         }

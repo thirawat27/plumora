@@ -531,7 +531,10 @@ mod tests {
         assert_eq!([end(&room, 125), end(&room, 1)], [End::Failed("x".into()), End::Failed("x".into())]);
         assert_eq!(end(&room, 0), End::Done);
         for output in ["", "{\"plumora\":1}\n", ROOM_IS_OPEN, &"x".repeat(1000)] {
-            assert_eq!([end(output, 125), end(output, 1)], [End::NoRoom("x".into()), End::NoRoom("x".into())]);
+            assert_eq!(
+                [end(output, 125), end(output, 1)],
+                [End::NoRoom("x".into()), End::NoRoom("x".into())]
+            );
         }
         // What follows is still there.
         let mut output = room.as_bytes();

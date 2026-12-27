@@ -185,3 +185,11 @@ fn pictures_take_no_more_than_there_is_room_for() {
         assert!(shell.extras.shown[ID].is_loading && shell.extras.shown[ID].pictures.is_empty());
     }
 }
+
+#[test]
+fn nobody_waits_for_the_place_of_a_folder() {
+    let shell = shell(r#""needs":{"read":["pictures"]},"#, Vec::new());
+    // Another program knows it, and is asked beside the drawing.
+    let (_, text) = shell.right_in_words(&Right::Read("pictures".to_string()));
+    assert!(text.ends_with(": pictures") && shell.worker.is_busy("folder pictures"), "{text}");
+}

@@ -150,17 +150,32 @@ impl Shell {
         run(&["sh", "-c", words, "sh", &title, kind]);
     }
 
-    fn right_in_words(&self, right: &Right) -> (Icon, String) {
+    /// Where a folder is. Another program knows that, so its name stands there until the answer has come.
+    fn place_of_folder(&self, folder: &str) -> String {
+        let mut known = self.extras.folders.borrow_mut();
+        if let Some(place) = known.get(folder) {
+            return place.clone();
+        }
+        known.insert(folder.to_string(), folder.to_string());
+        let name = folder.to_string();
+        let find = {
+            let name = name.clone();
+            move || run::folder_of(&name)
+        };
+        self.worker.ask(&format!("folder {folder}"), find, move |shell, place| {
+            if let Some(place) = place {
+                shell.extras.folders.borrow_mut().insert(name, place.to_string_lossy().into_owned());
+            }
+        });
+        folder.to_string()
+    }
+
+    pub(super) fn right_in_words(&self, right: &Right) -> (Icon, String) {
         let say = |word: Word| self.say(word).to_string();
         match right {
             Right::Network => (icons::GLOBE, say(Word::RightNetwork)),
             Right::Read(folder) => {
-                let mut known = self.extras.folders.borrow_mut();
-                let place = known.entry(folder.clone()).or_insert_with(|| {
-                    let place = run::folder_of(folder);
-                    place.map_or_else(|| folder.clone(), |path| path.to_string_lossy().into_owned())
-                });
-                (icons::FOLDER, format!("{}: {place}", self.say(Word::RightRead)))
+                (icons::FOLDER, format!("{}: {}", self.say(Word::RightRead), self.place_of_folder(folder)))
             }
             Right::Copy => (icons::COPY, say(Word::RightCopy)),
             Right::Programs => (icons::ROCKET, say(Word::RightPrograms)),
