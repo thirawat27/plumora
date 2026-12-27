@@ -18,7 +18,7 @@ use undora_shared::page::{Mark, Page, Shown};
 use zbus::blocking::{Connection, MessageIterator, Proxy};
 use zbus::proxy::MethodFlags;
 use zbus::zvariant::{OwnedObjectPath, OwnedValue, Value};
-use zbus::{MatchRule, message::Type};
+use zbus::{MatchRule, Message, message::Type};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Sort {
@@ -192,12 +192,12 @@ pub enum Event {
     Mounted,
     /// These cameras and players are there now, and whether they were before us.
     Cables(Vec<Device>, bool),
-    /// Somebody has clicked in the message with this number.
-    Clicked(u32, String),
+    /// This one on the bus says that somebody has clicked in the message with this number.
+    Clicked((String, u32), String),
     /// An order has ended.
     Done(Box<Device>, bool, Result<(), Trouble>),
     /// The question about a device has this number.
-    Said(u32, String),
+    Said((String, u32), String),
 }
 
 // ---- What there is
@@ -486,8 +486,9 @@ struct Service {
     known: [Vec<Device>; 2],
     /// Those with which something is done now.
     busy: HashSet<String>,
-    /// The numbers of the messages that wait for an answer, with their devices.
-    said: HashMap<u32, String>,
+    /// Who shows the messages that wait for an answer, and their numbers, with their devices. Everybody can
+    /// say that somebody has clicked; only who shows it knows.
+    said: HashMap<(String, u32), String>,
 }
 
 impl Service {
@@ -618,7 +619,7 @@ impl Service {
     /// Closes the messages about these.
     fn take_back(&mut self, devices: &[Device]) {
         let is_about = |id: &String| devices.iter().any(|device| device.id == *id);
-        for (number, _) in self.said.extract_if(|_, id| is_about(id)) {
+        for ((_, number), _) in self.said.extract_if(|_, id| is_about(id)) {
             let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
             if let Some(bus) = &self.session
                 && let Ok(messages) = Proxy::new(bus, place[0], place[1], place[0])
@@ -702,7 +703,7 @@ fn follow_answers(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> 
     std::thread::spawn(move || {
         for signal in signals.flatten() {
             if let Ok((number, key)) = signal.body().deserialize::<(u32, String)>()
-                && events.send(Event::Clicked(number, key)).is_err()
+                && events.send(Event::Clicked((sender(&signal), number), key)).is_err()
             {
                 return;
             }
@@ -711,7 +712,12 @@ fn follow_answers(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> 
     Ok(())
 }
 
-fn show(bus: &Connection, say: &Say) -> zbus::Result<u32> {
+fn sender(message: &Message) -> String {
+    message.header().sender().map(ToString::to_string).unwrap_or_default()
+}
+
+/// Shows a message. Returns who does that, and its number there.
+fn show(bus: &Connection, say: &Say) -> zbus::Result<(String, u32)> {
     let key =
         |button: Button| Button::ALL.iter().find(|(known, _)| *known == button).map_or("", |(_, key)| key);
     let buttons: Vec<&str> =
@@ -726,7 +732,8 @@ fn show(bus: &Connection, say: &Say) -> zbus::Result<u32> {
     // One that is bad stays long enough to be read, and not for ever.
     let time = if say.is_bad { 20_000 } else { -1 };
     let body = ("Plumora", 0_u32, picture, &say.title, text, buttons, hints, time);
-    bus.call_method(Some(place[0]), place[1], Some(place[0]), "Notify", &body)?.body().deserialize()
+    let answer = bus.call_method(Some(place[0]), place[1], Some(place[0]), "Notify", &body)?;
+    Ok((sender(&answer), answer.body().deserialize()?))
 }
 
 // ---- What is done
@@ -1051,6 +1058,18 @@ pub mod tests {
             read_volumes("").is_empty() && read_volumes("Mount(0): a -> b\nactivation_root=\n").is_empty()
         );
         assert!(is_for_gio(b"libudev\0ACTION=add\0ID_MTP_DEVICE=1\0") && !is_for_gio(b"ID_MTP_DEVICE=0"));
+    }
+
+    #[test]
+    fn only_who_shows_a_message_says_what_was_clicked() {
+        let worker = crate::worker::Worker::default();
+        let mut service = Service::new(worker.teller(), std::sync::mpsc::channel().0);
+        let from = |name: &str| (name.to_string(), 7);
+        service.take(Event::Said(from(":1.5"), "stick".to_string()));
+        service.take(Event::Clicked(from(":1.9"), "eject".to_string()));
+        assert_eq!(service.said.len(), 1);
+        service.take(Event::Clicked(from(":1.5"), "eject".to_string()));
+        assert!(service.said.is_empty());
     }
 
     #[test]
