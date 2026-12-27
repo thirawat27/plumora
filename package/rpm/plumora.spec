@@ -25,6 +25,7 @@ Requires: gsettings-desktop-schemas mate-polkit papirus-icon-theme pipewire-puls
 Requires: xdg-desktop-portal-wlr xkeyboard-config
 # These are loaded while it runs, so rpm does not see them.
 Requires: libEGL.so.1()(64bit) libvulkan.so.1()(64bit) libwayland-client.so.0()(64bit) libxkbcommon.so.0()(64bit)
+Requires: libpam.so.0()(64bit)
 %if 0%{?suse_version}
 # The letters of the languages that Plumora speaks.
 Requires: google-noto-sans-arabic-fonts google-noto-sans-armenian-fonts google-noto-sans-bengali-fonts

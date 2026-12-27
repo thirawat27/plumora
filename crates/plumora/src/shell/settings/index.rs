@@ -72,6 +72,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Time, "clock", Word::DateTime),
             (Page::Account, "users", Word::Account),
             (Page::Privacy, "security", Word::Privacy),
+            (Page::Lock, "lock", Word::LockPage),
             (Page::Ai, "ai", Word::AiPrograms),
             (Page::Care, "tools", Word::Care),
             (Page::About, "computer", Word::About),
@@ -81,7 +82,7 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 9] = [
+pub(super) const BELOW: [(Page, Page); 10] = [
     (Page::Things, Page::Desk),
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
@@ -91,6 +92,7 @@ pub(super) const BELOW: [(Page, Page); 9] = [
     (Page::OpensWith, Page::Apps),
     (Page::Startup, Page::Apps),
     (Page::Resources, Page::Storage),
+    (Page::Lock, Page::Privacy),
 ];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.

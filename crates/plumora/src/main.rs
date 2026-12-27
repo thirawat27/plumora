@@ -71,6 +71,9 @@ fn main() -> ExitCode {
             system::restore_screens();
             login::run()
         }
+        Some("lock") => lock::guard::lock(&words[1..]),
+        // The other parts of the lock, which only it starts.
+        Some(part @ ("lock-guard" | "lock-screen" | "lock-check")) => lock::part(part, &words[1..]),
         Some("lock-look") if words.len() == 2 => {
             lock::write_look(std::path::Path::new(&words[1])).map(|settings| println!("{settings}"))
         }
@@ -211,7 +214,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, messages, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock-look <folder>, \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock [--saver], lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
@@ -221,6 +224,9 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),
         );
+    }
+    if shows_something(&words.iter().map(String::as_str).collect::<Vec<_>>()) && lock::guard::tell("") {
+        return Err("the screen is locked".into());
     }
     if let [what, name] = words {
         let is_there = match what.as_str() {
@@ -263,18 +269,40 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     send(words)
 }
 
+/// Whether a word opens something of the desktop. While the screen is locked that would only stand behind the lock.
+fn shows_something(words: &[&str]) -> bool {
+    matches!(
+        words,
+        ["menu" | "panel" | "messages" | "overview" | "settings" | "emoji" | "run" | "drives" | "shortcuts"]
+            | ["keyboard" | "tray" | "bar" | "languages" | "fix-typing" | "ai" | "extensions" | "things"]
+            | ["settings", _]
+            | ["card", _, _]
+            | ["look", "take", _]
+            | ["extension", "install" | "damaged" | "files", ..]
+    )
+}
+
 /// Prints the windows, which only the desktop knows: number, program and title.
 fn windows() -> Result<(), Box<dyn std::error::Error>> {
+    print!("{}", question(&["windows"])?);
+    Ok(())
+}
+
+/// What the desktop answers to a word, behind which there can be more.
+fn question(words: &[&str]) -> Result<String, Box<dyn std::error::Error>> {
     let place = socket().ok_or("there is no session")?;
     let place = place.with_file_name(format!("{ANSWER}{}", std::process::id()));
+    // One that a process with the same number has left.
+    _ = std::fs::remove_file(&place);
     let own = UnixDatagram::bind(&place)?;
     own.set_read_timeout(Some(std::time::Duration::from_secs(2)))?;
     let mut text = vec![0; 1 << 16];
-    let length = send(&["windows".to_string(), place.to_string_lossy().into_owned()])
-        .and_then(|()| own.recv(&mut text).map_err(|error| format!("no answer: {error}").into()));
+    let mut words: Vec<String> = words.iter().map(|word| word.to_string()).collect();
+    words.insert(1, place.to_string_lossy().into_owned());
+    let length =
+        send(&words).and_then(|()| own.recv(&mut text).map_err(|error| format!("no answer: {error}").into()));
     _ = std::fs::remove_file(&place);
-    print!("{}", String::from_utf8_lossy(&text[..length?]));
-    Ok(())
+    Ok(String::from_utf8_lossy(&text[..length?]).into_owned())
 }
 
 /// How the sockets that wait for an answer are called.

@@ -230,6 +230,10 @@ impl Shell {
     /// The thread that hears the programs has something new.
     pub fn hear_notices(&mut self) {
         self.notices.look();
+        if self.is_locked {
+            // The lock asks what it is.
+            crate::lock::guard::tell("news");
+        }
     }
 
     /// Begins to show the messages of programs.

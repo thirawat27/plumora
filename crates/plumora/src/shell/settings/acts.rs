@@ -291,6 +291,20 @@ impl Shell {
             Act::Board => self.toggle_board(),
             Act::Corner(_) | Act::Gesture(_) | Act::TouchEdge(_) => self.take_reaction(act, index),
             Act::SenderPart(part) => self.change_sender(part),
+            Act::LockNote => {
+                // Its window would be behind this one.
+                self.open = None;
+                let words = "note=$(zenity --entry --width=420 --title=\"$1\" --text=\"$1\" --entry-text=\"$2\") \
+                             && exec plumora setting lock-note \"$note\"";
+                run(&["sh", "-c", words, "sh", self.say(Word::LockNote), &self.style.lock_note]);
+            }
+            Act::SaverFolder => {
+                self.open = None;
+                let title = format!("--title={}", self.say(Word::SaverFolder));
+                let words = "folder=$(zenity --file-selection --directory \"$@\") \
+                             && exec plumora setting lock-folder \"$folder\"";
+                run(&["sh", "-c", words, "sh", &title]);
+            }
             // These are slid.
             _ => {}
         }

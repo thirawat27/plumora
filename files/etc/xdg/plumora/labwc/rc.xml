@@ -141,19 +141,19 @@
     <keybind key="W-S-c"><action name="Execute" command="undora color"/></keybind>
     <keybind key="W-S-d"><action name="Execute" command="undora draw"/></keybind>
     <keybind key="Print"><action name="Execute" command="undora picture all"/></keybind>
-    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="plumora louder"/></keybind>
-    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="plumora quieter"/></keybind>
-    <keybind key="XF86_AudioMute"><action name="Execute" command="plumora mute"/></keybind>
+    <keybind key="XF86_AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="plumora louder"/></keybind>
+    <keybind key="XF86_AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="plumora quieter"/></keybind>
+    <keybind key="XF86_AudioMute" allowWhenLocked="yes"><action name="Execute" command="plumora mute"/></keybind>
     <!-- "Pause" and "stop" never start what is paused already. -->
-    <keybind key="XF86_AudioPlay"><action name="Execute" command="plumora play"/></keybind>
-    <keybind key="XF86_AudioPause"><action name="Execute" command="plumora pause"/></keybind>
-    <keybind key="XF86_AudioStop"><action name="Execute" command="plumora pause"/></keybind>
-    <keybind key="XF86_AudioNext"><action name="Execute" command="plumora next"/></keybind>
-    <keybind key="XF86_AudioPrev"><action name="Execute" command="plumora previous"/></keybind>
-    <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="plumora brighter"/></keybind>
-    <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="plumora darker"/></keybind>
-    <keybind key="XF86_KbdBrightnessUp"><action name="Execute" command="plumora keys-brighter"/></keybind>
-    <keybind key="XF86_KbdBrightnessDown"><action name="Execute" command="plumora keys-darker"/></keybind>
-    <keybind key="XF86_KbdLightOnOff"><action name="Execute" command="plumora keys-light"/></keybind>
+    <keybind key="XF86_AudioPlay" allowWhenLocked="yes"><action name="Execute" command="plumora play"/></keybind>
+    <keybind key="XF86_AudioPause" allowWhenLocked="yes"><action name="Execute" command="plumora pause"/></keybind>
+    <keybind key="XF86_AudioStop" allowWhenLocked="yes"><action name="Execute" command="plumora pause"/></keybind>
+    <keybind key="XF86_AudioNext" allowWhenLocked="yes"><action name="Execute" command="plumora next"/></keybind>
+    <keybind key="XF86_AudioPrev" allowWhenLocked="yes"><action name="Execute" command="plumora previous"/></keybind>
+    <keybind key="XF86_MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="plumora brighter"/></keybind>
+    <keybind key="XF86_MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="plumora darker"/></keybind>
+    <keybind key="XF86_KbdBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="plumora keys-brighter"/></keybind>
+    <keybind key="XF86_KbdBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="plumora keys-darker"/></keybind>
+    <keybind key="XF86_KbdLightOnOff" allowWhenLocked="yes"><action name="Execute" command="plumora keys-light"/></keybind>
   </keyboard>
 </labwc_config>

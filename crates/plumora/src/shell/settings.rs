@@ -19,8 +19,8 @@ mod startup;
 mod themes;
 
 use acts::idle_place;
-pub(super) use facts::keeps_recent;
-use facts::{has_sounds, text_size};
+use facts::has_sounds;
+pub(super) use facts::{keeps_recent, text_size};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
@@ -85,6 +85,7 @@ pub enum Page {
     About,
     Extensions,
     Things,
+    Lock,
 }
 
 /// What a row changes.
@@ -326,6 +327,20 @@ pub enum Act {
     /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
     Sender,
     SenderPart(usize),
+    /// The lock screen.
+    Saver,
+    SaverFolder,
+    Grace,
+    LockClock,
+    ClockSize,
+    LockSeconds,
+    LockDate,
+    LockNote,
+    LockBlurred,
+    LockMusic,
+    LockMissed,
+    LockWays,
+    OldLock,
 }
 
 enum Row {

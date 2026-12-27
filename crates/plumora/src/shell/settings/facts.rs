@@ -57,7 +57,7 @@ impl Shell {
                 }
             }),
             Page::Connections => self.begin_networks(),
-            Page::Bar | Page::Care | Page::Desk | Page::Extensions | Page::Things => {}
+            Page::Bar | Page::Care | Page::Desk | Page::Extensions | Page::Things | Page::Lock => {}
             Page::Notifications => {
                 own.message_time = message_time();
                 own.message_corner = message_corner();
@@ -159,7 +159,7 @@ pub(super) fn has_sounds() -> bool {
 }
 
 /// How large the letters of programs are, in percent.
-pub(super) fn text_size() -> u32 {
+pub(in crate::shell) fn text_size() -> u32 {
     let factor = system::setting(INTERFACE, "text-scaling-factor").parse::<f32>().unwrap_or(1.0);
     (factor * 100.0).round() as u32
 }

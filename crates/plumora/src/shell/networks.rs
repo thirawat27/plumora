@@ -250,9 +250,10 @@ impl Shell {
     }
 
     /// NetworkManager asks for a password.
-    fn be_asked_for_network(&mut self) {
+    pub(super) fn be_asked_for_network(&mut self) {
         self.follow_networks();
-        if self.networks.question.is_some() {
+        // Behind the lock nobody would see it.
+        if self.networks.question.is_some() && !self.is_locked {
             self.networks.wipe();
             self.networks.is_new = true;
             if !self.sees_networks() {

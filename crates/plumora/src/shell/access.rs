@@ -70,8 +70,8 @@ impl Shell {
 
     fn ask_sticky(&mut self) {
         const LANE: &str = "sticky";
-        // Shift again, while the question is still there.
-        if self.worker.is_busy(LANE) {
+        // Shift again, while the question is still there. Nobody would see it behind the lock.
+        if self.is_locked || self.worker.is_busy(LANE) {
             return;
         }
         let say = |word: Word| self.say(word).to_string();

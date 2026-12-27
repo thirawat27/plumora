@@ -8,6 +8,7 @@ Homepage: https://github.com/thirawat27/plumora
 Installed-Size: @SIZE@
 Depends: cliphist, dbus-user-session, dconf-gsettings-backend, fontconfig, fonts-noto-core, foot, fuzzel, grim,
  gsettings-desktop-schemas, gtklock, labwc, libc6, libegl1, libglib2.0-bin, libnotify-bin, libpam-systemd,
+ libpam0g,
  librsvg2-bin, librsvg2-common, libvulkan1, libwayland-client0, libxkbcommon0, login,
  mako-notifier, mate-polkit, mesa-vulkan-drivers, papirus-icon-theme, pipewire-bin, pipewire-pulse, pkexec, procps,
  slurp, swayidle, thunar, tzdata, wireplumber, wl-clipboard, wlopm, wlr-randr, wtype, xdg-desktop-portal-gtk, xdg-desktop-portal-wlr,

@@ -254,6 +254,10 @@ impl Shell {
 
     pub fn tell_locked(&mut self, on: bool) {
         self.is_locked = on;
+        if !on {
+            // It has waited, or its time is over.
+            self.be_asked_for_network();
+        }
         let table = self.energy.table.clone();
         self.worker.tell("locked", move || table.tell_locked(on));
     }

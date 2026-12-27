@@ -135,6 +135,7 @@ impl Shell {
             Page::About => self.about_page(&mut card),
             // They draw themselves.
             Page::Extensions | Page::Things => {}
+            Page::Lock => self.lock_page(&mut card),
         }
         cards
     }
@@ -652,7 +653,33 @@ impl Shell {
         let mut rows = vec![Row::Switch(Word::RecentFiles, own.recent, Act::Recent)];
         rows.extend(self.row(Act::Clipboard));
         card(rows, Some(Word::ClipboardNote));
-        card(vec![Row::Door(9)], None);
+        card(vec![Row::Below(Page::Lock), Row::Door(9)], None);
+    }
+
+    fn lock_page(&self, card: Add) {
+        let style = &self.style;
+        let mut rows = self.rows([Act::Saver]);
+        if style.lock_saver == 2 {
+            let folder = style.lock_folder.as_deref().and_then(Path::file_name);
+            let folder = folder.map(|name| name.to_string_lossy().into_owned());
+            rows.push(Row::Ask(Word::SaverFolder, folder.unwrap_or_default(), Act::SaverFolder));
+        }
+        if style.lock_saver > 0 {
+            rows.extend(self.row(Act::Grace));
+        }
+        card(rows, Some(Word::SaverNote));
+        let mut rows = self.rows([Act::LockClock]);
+        if style.lock_clock > 0 {
+            rows.extend(self.rows([Act::ClockSize, Act::LockSeconds]));
+        }
+        rows.extend(self.row(Act::LockDate));
+        card(rows, None);
+        card(
+            vec![Row::Ask(Word::LockNote, style.lock_note.clone(), Act::LockNote)],
+            Some(Word::LockNoteNote),
+        );
+        card(self.rows([Act::LockBlurred, Act::LockMusic, Act::LockMissed, Act::LockWays]), None);
+        card(self.rows([Act::OldLock]), None);
     }
 
     fn ai_page(&self, card: Add) {
@@ -878,13 +905,15 @@ mod tests {
         assert!(shell.language.has_two_years(), "the count of the years needs a language with two");
         let act_of = |row: &Row| match row {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
-            Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
+            Row::List(_, _, act) | Row::Colors(_, _, _, act) | Row::Ask(_, _, act) => Some(*act),
             Row::TitleBar => Some(Act::TitleButtons),
             Row::SpaceName(index) => Some(Act::SpaceName(*index)),
             _ => None,
         };
-        // Rows that need something: a border, a second color, colors in the letters, two screens.
+        // Rows that need something: a border, a second color, colors in the letters, pictures before the lock, two
+        // screens.
         (shell.style.fit, shell.style.gradient, shell.style.smoothing) = (1, 1, 2);
+        shell.style.lock_saver = 2;
         for (number, name) in [(1, "DP-1"), (2, "DP-2")] {
             shell.output(number).name = name.to_string();
         }

@@ -469,7 +469,7 @@ impl Desktop {
 /// How the views are drawn. It is the same for all of
 /// them, so one asks for all: at each question Mesa takes the list of everything that the compositor
 /// offers, and cannot give it back. The compositor kept all of these lists until the logout.
-fn usual_config(
+pub(super) fn usual_config(
     gpu: &Gpu,
     target: &wgpu::Surface,
 ) -> Result<(wgpu::SurfaceConfiguration, Kind), Box<dyn Error>> {

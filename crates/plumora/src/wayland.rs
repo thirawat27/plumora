@@ -48,6 +48,7 @@ mod dim;
 mod front;
 mod icons;
 mod input;
+pub mod lock;
 mod panes;
 mod places;
 mod popups;

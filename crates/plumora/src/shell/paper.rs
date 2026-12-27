@@ -1,6 +1,7 @@
 //! The wallpaper: ours, a picture of the person, or one color.
 
 use super::*;
+use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_v1;
 
 /// A screen, and where it stands in the points of the desktop.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -9,6 +10,22 @@ pub struct Output {
     pub name: String,
     pub corner: [f64; 2],
     pub size: [f64; 2],
+}
+
+impl Output {
+    /// Takes over what the compositor says about it, and tells whether that is new.
+    pub fn learn(&mut self, event: zxdg_output_v1::Event) -> bool {
+        let before = self.clone();
+        match event {
+            zxdg_output_v1::Event::LogicalPosition { x, y } => self.corner = [x, y].map(f64::from),
+            zxdg_output_v1::Event::LogicalSize { width, height } => {
+                self.size = [width, height].map(f64::from)
+            }
+            zxdg_output_v1::Event::Name { name } => self.name = name,
+            _ => {}
+        }
+        *self != before
+    }
 }
 
 /// What a wallpaper is drawn from. It is drawn again only when something of this changes.
@@ -98,6 +115,11 @@ impl Shell {
         }
     }
 
+    /// All screens that there are, for the lock.
+    pub fn set_outputs(&mut self, outputs: Vec<Output>) {
+        self.outputs = outputs;
+    }
+
     /// What is known about a screen.
     pub fn output(&mut self, number: u32) -> &mut Output {
         let place = self.outputs.iter().position(|output| output.number == number).unwrap_or_else(|| {
@@ -160,7 +182,12 @@ pub fn is_bright_below_icons(pixels: &[u8], (width, height): (u32, u32), scale: 
     is_bright_at(pixels, width, (0, 0), ((200 * scale).min(width), height))
 }
 
-fn is_bright_at(pixels: &[u8], width: u32, (left, top): (u32, u32), (right, bottom): (u32, u32)) -> bool {
+pub(super) fn is_bright_at(
+    pixels: &[u8],
+    width: u32,
+    (left, top): (u32, u32),
+    (right, bottom): (u32, u32),
+) -> bool {
     let (mut sum, mut count) = (0, 0);
     for y in (top..bottom).step_by(4) {
         for x in (left..right).step_by(4) {

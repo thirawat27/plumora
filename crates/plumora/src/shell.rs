@@ -42,6 +42,7 @@ mod inbox;
 mod kept;
 mod letter;
 pub mod level;
+mod locked;
 pub mod media;
 mod messages;
 mod motion;
@@ -75,10 +76,12 @@ use computer::*;
 pub use desk::{Clip, Errand, IconsFace, Over, forget_pictures};
 use extras::Popup;
 pub use kept::{keep, keep_in, keep_secret, kept};
+pub use locked::{Deed, Locked, SaverLook, is_bright_above, looks};
+pub use media::{clean, hear_changes};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
-use paper::Output;
+pub use paper::Output;
 pub use paper::{Painted, Paper, convert, is_bright, is_bright_behind, is_bright_below_icons};
 use parts::*;
 pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
@@ -355,6 +358,8 @@ pub struct Shell {
     card: Option<(PathBuf, String)>,
     /// There before a session, and then it is all there is.
     pub login: Option<Login>,
+    /// There while the screen is locked, in a process of its own.
+    pub locked: Option<Locked>,
     /// Asks other programs, for which nobody who draws can wait.
     pub worker: Worker,
     /// The signs of programs that run in the background.
