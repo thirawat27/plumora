@@ -207,8 +207,11 @@ impl Shell {
         let all = rect(area.min.x, top + SPACE, area.width(), self.height_of_card(CARD));
         ui.painter().fill(all, 12.0, ground);
         let card = rect(all.min.x, all.min.y, all.width(), CARD);
-        let names = rect(card.min.x, card.min.y, card.width() - 3.0 * 36.0 - 12.0, CARD);
-        let unfolds = self.can_unfold(CARD) && spot(ui, "card", self.turn(card, names), false).clicked;
+        let can_unfold = self.can_unfold(CARD);
+        let is_large = all.height() > CARD;
+        let height = if is_large { CARD - 8.0 } else { CARD };
+        let names = rect(card.min.x, card.min.y, card.width() - 3.0 * 36.0 - 12.0, height);
+        let unfolds = can_unfold && spot(ui, "card", self.turn(card, names), false).clicked;
         let start = if self.has_cover() { 58.0 } else { 14.0 };
         self.show_cover(ui, card);
 
@@ -216,8 +219,14 @@ impl Shell {
         let buttons = rect(card.max.x - 8.0 - 3.0 * SIDE, card.min.y + 10.0, 3.0 * SIDE, SIDE);
         let line = |top: f32, height: f32| {
             let left = card.min.x + start;
-            self.turn(card, rect(left, card.min.y + top, buttons.min.x - 8.0 - left, height))
+            let sign = if can_unfold { 18.0 } else { 0.0 };
+            self.turn(card, rect(left, card.min.y + top, buttons.min.x - 8.0 - sign - left, height))
         };
+        if can_unfold {
+            let sign = self.turn(card, rect(buttons.min.x - 24.0, card.min.y, 16.0, CARD));
+            let icon = if is_large { icons::CHEVRON_UP } else { icons::CHEVRON_DOWN };
+            ui.painter().icon(sign.center(), 14.0, icon, quiet);
+        }
         let title = if player.title.is_empty() { self.say(Word::Music) } else { &player.title };
         let bold = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
         if player.artist.is_empty() {

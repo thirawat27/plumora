@@ -14,8 +14,9 @@ use std::time::{Duration, Instant};
 
 /// As loud as a device or a program can become here, where 1 is what was recorded.
 pub const LOUDEST: f32 = 1.5;
-/// Between silence and this nobody hears anything, but the channels keep their part of it.
-const SILENT: f32 = 0.0005;
+/// Up to this nobody hears anything, 80 dB below what was recorded. Channels that are not alike stay here
+/// in place of complete silence, so that they keep their parts: PipeWire tells six digits of a volume.
+const SILENT: f32 = 0.047;
 /// How long a name of a program or a device can be. Any program can give itself one.
 const LONGEST: usize = 80;
 
@@ -93,13 +94,14 @@ pub struct Ear {
 /// How loud something with these channels is: as its loudest one.
 pub fn loudness(volumes: &[f32]) -> f32 {
     let loudest = volumes.iter().copied().fold(0.0, f32::max);
-    if loudest <= SILENT * 2.0 { 0.0 } else { loudest }
+    if loudest <= SILENT * 1.02 { 0.0 } else { loudest }
 }
 
 /// The same channels, louder or quieter. Each keeps its part.
 pub fn as_loud(volumes: &[f32], new: f32) -> Vec<f32> {
-    let new = new.clamp(SILENT, LOUDEST);
     let loudest = volumes.iter().copied().fold(0.0, f32::max);
+    let are_alike = volumes.iter().all(|volume| loudest - volume < 0.001);
+    let new = new.clamp(if are_alike { 0.0 } else { SILENT }, LOUDEST);
     let part = |volume: &f32| if loudest > 0.0 { (volume / loudest).clamp(0.0, 1.0) } else { 1.0 };
     volumes.iter().map(|volume| new * part(volume)).collect()
 }
@@ -860,6 +862,11 @@ mod tests {
         let silent = as_loud(&[0.5, 0.25], 0.0);
         assert_eq!(loudness(&silent), 0.0);
         near(&as_loud(&silent, 1.0), &[1.0, 0.5]);
+        // The way over PipeWire, with its six digits.
+        let told: Vec<f32> =
+            silent.iter().map(|volume| ((volume.powi(3) * 1e6).round() / 1e6).cbrt()).collect();
+        assert!(loudness(&told) == 0.0 && (as_loud(&told, 1.0)[1] - 0.5).abs() < 0.02, "{told:?}");
+        assert_eq!(as_loud(&[0.5, 0.5], 0.0), [0.0, 0.0]);
         assert_eq!(way(&[0.5, 0.5]).balance(), Some(0.0));
         assert_eq!(way(&[0.5]).balance(), None);
         near(&way(&[0.8, 0.8, 0.3]).balanced(0.5), &[0.4, 0.8, 0.3]);

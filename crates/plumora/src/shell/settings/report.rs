@@ -7,8 +7,8 @@ use super::*;
 use std::io::Write;
 use std::process::{Command, Stdio};
 
-/// Settings that show what a person has or likes, and not how the desktop works.
-const OWN: [&str; 1] = ["picture"];
+/// Settings with a text of the person, which can say anything.
+const OWN: [&str; 3] = ["picture", "date", "bar-form"];
 
 impl Shell {
     pub(super) fn copy_report(&mut self) {
@@ -136,7 +136,8 @@ mod tests {
     #[test]
     fn a_report_names_nobody() {
         let picture = Some(PathBuf::from("/home/mali/me.png"));
-        let style = Style { corners: 3, picture, ..Style::default() };
+        let date = "'mali' dd".to_string();
+        let style = Style { corners: 3, picture, date, ..Style::default() };
         assert_eq!(changed(&style), "corners=3");
         assert_eq!(changed(&Style::default()), "");
         let text = report(&style, "th_TH.UTF-8");

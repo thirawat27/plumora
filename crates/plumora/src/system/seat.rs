@@ -1,7 +1,8 @@
 //! What logind and the login manager can do beyond ending the session, and what holds that up.
 
 use std::time::Duration;
-use zbus::blocking::{Connection, Proxy, connection};
+use zbus::blocking::{Connection, Proxy, connection, proxy};
+use zbus::proxy::CacheProperties;
 use zbus::zvariant::OwnedObjectPath;
 
 const LOGIND: [&str; 3] =
@@ -36,14 +37,29 @@ fn bus() -> zbus::Result<Connection> {
     connection::Builder::system()?.method_timeout(Duration::from_secs(2)).build()
 }
 
-fn proxy(bus: &Connection, [name, place, kind]: [&'static str; 3]) -> zbus::Result<Proxy<'static>> {
-    Proxy::new(bus, name, place, kind)
+fn service(bus: &Connection, [name, place, kind]: [&'static str; 3]) -> zbus::Result<Proxy<'static>> {
+    service_at(bus, name, place.to_string(), kind)
+}
+
+fn service_at(
+    bus: &Connection,
+    name: &'static str,
+    place: String,
+    kind: &'static str,
+) -> zbus::Result<Proxy<'static>> {
+    // Every property is asked for once.
+    proxy::Builder::new(bus)
+        .destination(name)?
+        .path(place)?
+        .interface(kind)?
+        .cache_properties(CacheProperties::No)
+        .build()
 }
 
 /// Who holds up the end of the computer. The reasons are words of programs.
 pub fn holders() -> Vec<Holder> {
     type Inhibitor = (String, String, String, String, u32, u32);
-    let ask = || proxy(&bus()?, LOGIND)?.call::<_, _, Vec<Inhibitor>>("ListInhibitors", &());
+    let ask = || service(&bus()?, LOGIND)?.call::<_, _, Vec<Inhibitor>>("ListInhibitors", &());
     let all = ask().inspect_err(|error| eprintln!("logind does not say who holds up the end: {error}"));
     let all = all.unwrap_or_default().into_iter();
     all.filter_map(|(what, who, why, mode, ..)| read_holder(&what, &who, &why, &mode)).collect()
@@ -65,11 +81,11 @@ fn clean(text: &str) -> String {
 pub fn ways() -> Ways {
     let Ok(bus) = bus() else { return Ways::default() };
     let can = |question: &str| {
-        let answer = proxy(&bus, LOGIND).and_then(|logind| logind.call::<_, _, String>(question, &()));
+        let answer = service(&bus, LOGIND).and_then(|logind| logind.call::<_, _, String>(question, &()));
         // With "challenge" it asks for the password.
         answer.is_ok_and(|answer| answer == "yes" || answer == "challenge")
     };
-    let entries = || proxy(&bus, LOGIND)?.get_property::<Vec<String>>("BootLoaderEntries");
+    let entries = || service(&bus, LOGIND)?.get_property::<Vec<String>>("BootLoaderEntries");
     let systems = if can("CanRebootToBootLoaderEntry") { entries().unwrap_or_default() } else { Vec::new() };
     Ways {
         firmware: can("CanRebootToFirmwareSetup"),
@@ -106,7 +122,7 @@ fn read_systems(entries: &[String]) -> Vec<(String, String)> {
 
 fn seat(bus: &Connection) -> Option<Proxy<'static>> {
     let place = std::env::var("XDG_SEAT_PATH").ok()?;
-    Proxy::new(bus, SEAT[0], place, SEAT[1]).ok()
+    service_at(bus, SEAT[0], place, SEAT[1]).ok()
 }
 
 fn has_gdm(bus: &Connection) -> bool {
@@ -127,7 +143,7 @@ pub fn switch() -> zbus::Result<()> {
     if let Some(seat) = seat(&bus) {
         return seat.call("SwitchToGreeter", &());
     }
-    proxy(&bus, GDM)?.call::<_, _, OwnedObjectPath>("CreateTransientDisplay", &()).map(|_| ())
+    service(&bus, GDM)?.call::<_, _, OwnedObjectPath>("CreateTransientDisplay", &()).map(|_| ())
 }
 
 #[cfg(test)]

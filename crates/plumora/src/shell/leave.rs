@@ -131,6 +131,7 @@ impl Shell {
         self.leaving.now =
             Some(Leave { end, into: None, step: Step::Asking(until), is_shown, anyway: false });
         self.leaving.turn += 1;
+        self.leaving.resized = true;
         if !is_shown {
             return self.close_all();
         }
@@ -258,7 +259,9 @@ impl Shell {
         let list = if rows == 0 { 0.0 } else { rows.min(MOST) as f32 * ROW + rest_height(rows) };
         let links = self.links().len();
         let links = if links == 0 { 0.0 } else { links as f32 * LINK + 18.0 };
-        (WIDTH, 2.0 * 24.0 + HEAD + list + 14.0 + BUTTONS + links)
+        let is_going = self.leaving.now.as_ref().is_some_and(|leave| leave.step == Step::Going);
+        let buttons = if is_going { 0.0 } else { 14.0 + BUTTONS };
+        (WIDTH, 2.0 * 24.0 + HEAD + list + buttons + links)
     }
 
     pub(super) fn show_leave(&mut self, ui: &mut Ui) {
@@ -288,7 +291,9 @@ impl Shell {
             Step::Held(_) => self.say(Word::HoldsItUp).to_string(),
             Step::Open => self.say(Word::StillOpen).to_string(),
         };
-        self.write(ui, line(30.0, 36.0), &text, TextStyle::new(13.0).max_lines(2), quiet);
+        // The time that is left has its line below.
+        let height = if matches!(step, Step::Asking(_)) { 24.0 } else { 36.0 };
+        self.write(ui, line(30.0, height), &text, TextStyle::new(13.0).max_lines(2), quiet);
         if let Step::Asking(Some(until)) = &step {
             self.show_time_left(ui, rect(area.min.x, area.min.y + 62.0, area.width(), 4.0), *until);
         }

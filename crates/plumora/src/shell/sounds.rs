@@ -24,6 +24,8 @@ pub struct Sound {
     /// Whether PipeWire was heard of at all, or its absence.
     pub(super) is_known: bool,
     meter: Option<Arc<Meter>>,
+    /// What it has shown last, and when it is looked at again.
+    heard: (usize, Duration),
 }
 
 impl Sound {
@@ -246,17 +248,24 @@ impl Shell {
 
     // ---- What the microphone hears
 
-    /// How loud it is there now, from 0 to 1. It listens for as long as somebody asks.
-    pub(super) fn heard(&mut self, ui: &mut Ui) -> f32 {
-        const OFTEN: Duration = Duration::from_millis(50);
-        let Some(way) = self.sound.way(true) else { return 0.0 };
+    /// How loud it is there now, in so many parts. It listens for as long as somebody asks.
+    pub(super) fn heard(&mut self, ui: &mut Ui, parts: usize) -> usize {
+        const OFTEN: Duration = Duration::from_millis(60);
+        /// While nothing changes, there is less to draw.
+        const SELDOM: Duration = Duration::from_millis(300);
+        let Some(way) = self.sound.way(true) else { return 0 };
         let serial = way.serial;
         let is_right = |meter: &Arc<Meter>| meter.serial == serial && meter.is_listening();
         if !self.sound.meter.as_ref().is_some_and(is_right) {
             self.sound.meter = Some(Meter::start(serial));
         }
-        ui.ctx.request_repaint_after(OFTEN);
-        self.sound.meter.as_ref().map_or(0.0, |meter| meter.read())
+        let level = self.sound.meter.as_ref().map_or(0.0, |meter| meter.read());
+        let level = (level * parts as f32).round() as usize;
+        let (before, pause) = self.sound.heard;
+        let pause = if before == level { (pause * 2).clamp(OFTEN, SELDOM) } else { OFTEN };
+        self.sound.heard = (level, pause);
+        ui.ctx.request_repaint_after(pause);
+        level
     }
 }
 
@@ -303,7 +312,7 @@ impl Meter {
     }
 
     fn is_wanted(&self) -> bool {
-        const PATIENCE: u64 = 500;
+        const PATIENCE: u64 = 1500;
         let asked = self.asked.load(Ordering::Relaxed);
         self.began.elapsed().as_millis() as u64 <= asked.saturating_add(PATIENCE)
     }
@@ -432,7 +441,7 @@ mod tests {
             level: AtomicU32::new(0),
             asked: AtomicU64::new(asked),
         };
-        assert!(!meter(9_000).is_wanted() && meter(9_990).is_wanted());
+        assert!(!meter(8_000).is_wanted() && meter(9_990).is_wanted());
         let ended = meter(ENDED);
         ended.read();
         assert!(!ended.is_listening());

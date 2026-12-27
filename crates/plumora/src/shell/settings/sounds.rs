@@ -399,15 +399,14 @@ impl Shell {
 
     fn show_meter(&mut self, ui: &mut Ui, row: Rect) {
         let end = self.name_of(ui, row, self.say(Word::HeardNow));
-        let level = self.heard(ui);
         const PARTS: usize = 24;
+        let level = self.heard(ui, PARTS);
         let (accent, ground, loud) = (ui.ctx.theme.accent, ui.surface.strong_fill(), ui.ctx.theme.danger);
         let width = (end.width() + 3.0) / PARTS as f32 - 3.0;
         for part in 0..PARTS {
             let left = end.min.x + (width + 3.0) * part as f32;
             let place = self.turn(end, rect(left, end.center().y - 7.0, width, 14.0));
-            let is_on = level * PARTS as f32 > part as f32 + 0.5;
-            let color = if !is_on {
+            let color = if part >= level {
                 ground
             } else if part + 2 >= PARTS {
                 loud
