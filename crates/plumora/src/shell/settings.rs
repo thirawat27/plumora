@@ -12,7 +12,8 @@ mod rows;
 mod screens;
 
 use acts::idle_place;
-use facts::{has_sounds, startup, text_size};
+pub(super) use facts::text_size;
+use facts::{has_sounds, startup};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
@@ -58,6 +59,7 @@ pub enum Page {
     Ai,
     Care,
     About,
+    Lock,
 }
 
 /// What a row changes.
@@ -178,6 +180,20 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    /// The lock screen.
+    Saver,
+    SaverFolder,
+    Grace,
+    LockClock,
+    ClockSize,
+    LockSeconds,
+    LockDate,
+    LockNote,
+    LockBlurred,
+    LockMusic,
+    LockMissed,
+    LockWays,
+    OldLock,
 }
 
 enum Row {

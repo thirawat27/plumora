@@ -336,7 +336,7 @@ fn point(x: f64, y: f64) -> Vec2 {
 }
 
 /// Keys that mean the same on every keyboard.
-fn known_key(code: u32) -> Option<Key> {
+pub(super) fn known_key(code: u32) -> Option<Key> {
     Some(match code {
         14 => Key::Backspace,
         15 => Key::Tab,

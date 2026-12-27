@@ -43,6 +43,7 @@ pub fn text<'a>(message: &'a Value, key: &str) -> &'a str {
 /// Mako starts this for a new message: it gets a picture if it has none, and makes its sound. `how` says
 /// that it `stays` until somebody closes it, or that it is `quiet`.
 pub fn arrive(id: &str, how: Option<&str>) -> Result<(), String> {
+    crate::lock::guard::tell("news");
     let find = || {
         let id = id.parse::<u64>().ok()?;
         list("ListNotifications").into_iter().find(|message| message["id"]["data"].as_u64() == Some(id))

@@ -111,6 +111,7 @@ impl Shell {
             Page::Ai => self.ai_page(&mut card),
             Page::Care => self.care_page(&mut card),
             Page::About => self.about_page(&mut card),
+            Page::Lock => self.lock_page(&mut card),
         }
         cards
     }
@@ -468,7 +469,33 @@ impl Shell {
         let mut rows = vec![Row::Switch(Word::RecentFiles, own.recent, Act::Recent)];
         rows.extend(self.row(Act::Clipboard));
         card(rows, Some(Word::ClipboardNote));
-        card(vec![Row::Door(9)], None);
+        card(vec![Row::Below(Page::Lock), Row::Door(9)], None);
+    }
+
+    fn lock_page(&self, card: Add) {
+        let style = &self.style;
+        let mut rows = self.rows([Act::Saver]);
+        if style.lock_saver == 2 {
+            let folder = style.lock_folder.as_deref().and_then(Path::file_name);
+            let folder = folder.map(|name| name.to_string_lossy().into_owned());
+            rows.push(Row::Ask(Word::SaverFolder, folder.unwrap_or_default(), Act::SaverFolder));
+        }
+        if style.lock_saver > 0 {
+            rows.extend(self.row(Act::Grace));
+        }
+        card(rows, Some(Word::SaverNote));
+        let mut rows = self.rows([Act::LockClock]);
+        if style.lock_clock > 0 {
+            rows.extend(self.rows([Act::ClockSize, Act::LockSeconds]));
+        }
+        rows.extend(self.row(Act::LockDate));
+        card(rows, None);
+        card(
+            vec![Row::Ask(Word::LockNote, style.lock_note.clone(), Act::LockNote)],
+            Some(Word::LockNoteNote),
+        );
+        card(self.rows([Act::LockBlurred, Act::LockMusic, Act::LockMissed, Act::LockWays]), None);
+        card(self.rows([Act::OldLock]), None);
     }
 
     fn ai_page(&self, card: Add) {
@@ -694,10 +721,12 @@ mod tests {
         assert!(shell.language.has_two_years(), "the count of the years needs a language with two");
         let act_of = |row: &Row| match row {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
-            Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
+            Row::List(_, _, act) | Row::Colors(_, _, _, act) | Row::Ask(_, _, act) => Some(*act),
             _ => None,
         };
         shell.style.whole = true;
+        // The screensaver with pictures has all of its rows.
+        shell.style.lock_saver = 2;
         for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
             shell.settings.page = *page;
             // Some rows are only there for a picture of one's own, others for a color.

@@ -44,6 +44,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 
 mod icons;
 mod input;
+pub mod lock;
 mod panes;
 mod repeat;
 mod typist;

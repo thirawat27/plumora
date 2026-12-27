@@ -76,6 +76,18 @@ impl Desktop {
                 }
             }
             ["windows", place] => return self.tell_windows(place),
+            // For the lock screen. It is told by the worker, because mako can take its time.
+            ["missed", place] => {
+                let place = std::path::PathBuf::from(place);
+                if crate::lock::missed::is_place(&place) {
+                    let tell = move || {
+                        let text = crate::lock::missed::all();
+                        _ = UnixDatagram::unbound().and_then(|own| own.send_to(text.as_bytes(), place));
+                    };
+                    self.shell.worker.tell("missed", tell);
+                }
+                return;
+            }
             ["workspace", number] => {
                 let first = self.shell.spaces.first().map_or(0, |space| space.screen);
                 // Each screen can have workspaces of its own.
@@ -110,10 +122,8 @@ impl Desktop {
 
     /// Answers a program of the same person: only that one can listen in this folder.
     fn tell_windows(&self, place: &str) {
-        let Some(own) = crate::socket() else { return };
         let place = std::path::Path::new(place);
-        let name = place.file_name().and_then(|name| name.to_str()).unwrap_or_default();
-        if place.parent() != own.parent() || !name.starts_with(crate::ANSWER) {
+        if !crate::lock::missed::is_place(place) {
             return;
         }
         let clean = |text: &str| text.replace(|c: char| c.is_control(), " ");

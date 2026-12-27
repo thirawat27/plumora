@@ -85,7 +85,12 @@ pub fn is_bright_below_icons(pixels: &[u8], (width, height): (u32, u32), scale: 
     is_bright_at(pixels, width, (0, 0), ((200 * scale).min(width), height))
 }
 
-fn is_bright_at(pixels: &[u8], width: u32, (left, top): (u32, u32), (right, bottom): (u32, u32)) -> bool {
+pub(super) fn is_bright_at(
+    pixels: &[u8],
+    width: u32,
+    (left, top): (u32, u32),
+    (right, bottom): (u32, u32),
+) -> bool {
     let (mut sum, mut count) = (0, 0);
     for y in (top..bottom).step_by(4) {
         for x in (left..right).step_by(4) {
@@ -145,7 +150,7 @@ fn draw_wallpaper(
 }
 
 /// What a program makes of its input. It has to read all of it before it writes anything.
-fn convert(program: &mut std::process::Command, input: &[u8]) -> std::io::Result<Vec<u8>> {
+pub(super) fn convert(program: &mut std::process::Command, input: &[u8]) -> std::io::Result<Vec<u8>> {
     let pipe = std::process::Stdio::piped;
     let mut program = program.stdin(pipe()).stdout(pipe()).spawn()?;
     let written = program.stdin.take().map_or(Ok(()), |mut to| std::io::Write::write_all(&mut to, input));

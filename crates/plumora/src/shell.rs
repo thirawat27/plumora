@@ -33,6 +33,7 @@ mod emoji;
 mod frost;
 mod kept;
 pub mod level;
+mod locked;
 pub mod media;
 mod messages;
 mod motion;
@@ -58,6 +59,7 @@ pub use clock::{Face, Now};
 use computer::*;
 pub use desk::{IconsFace, forget_pictures};
 pub use kept::{keep, kept};
+pub use locked::{Deed, Locked, SaverLook, is_bright_above, looks};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
@@ -287,6 +289,8 @@ pub struct Shell {
     card: Option<(PathBuf, String)>,
     /// There before a session, and then it is all there is.
     pub login: Option<Login>,
+    /// There while the screen is locked, in a process of its own.
+    pub locked: Option<Locked>,
     /// Asks other programs, for which nobody who draws can wait.
     pub worker: Worker,
 }

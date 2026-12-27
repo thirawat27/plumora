@@ -51,7 +51,7 @@ const GUEST: &str = "undora-guest";
 
 /// The face stands on the upper edge of the card, half of it outside.
 const FACE: f32 = 46.0;
-const PADDING: f32 = 26.0;
+pub const PADDING: f32 = 26.0;
 /// A row in the list of people, with the gap below it.
 const PERSON: f32 = 50.0;
 
@@ -219,7 +219,7 @@ impl Shell {
         let guest = login.people.get(login.chosen).is_some_and(|person| person.name == GUEST);
         let entered = self.password_field(login, ui, row(top, 48.0), guest);
         top += 56.0;
-        let clicked = self.enter_button(ui, row(top, 44.0), login.answer.is_some());
+        let clicked = self.enter_button(ui, row(top, 44.0), login.answer.is_some(), Word::LogIn);
         if (entered || clicked) && login.answer.is_none() {
             login.enter();
         }
@@ -271,7 +271,7 @@ impl Shell {
     }
 
     /// The only one who may log in, large, with a greeting.
-    fn show_person(&self, person: &Person, ui: &mut Ui, area: Rect) {
+    pub fn show_person(&self, person: &Person, ui: &mut Ui, area: Rect) {
         let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
         // A ring with the colors of the phoenix.
         let center = vec2(area.center().x, area.min.y - PADDING);
@@ -320,7 +320,7 @@ impl Shell {
     }
 
     /// Says whether it was clicked. While a password is checked, it is `busy`.
-    fn enter_button(&self, ui: &mut Ui, place: Rect, busy: bool) -> bool {
+    pub fn enter_button(&self, ui: &mut Ui, place: Rect, busy: bool, word: Word) -> bool {
         let accent = ui.ctx.theme.accent;
         let r = shell::spot(ui, "enter", place, false);
         let strength = if busy { 0.55 } else { 1.0 };
@@ -329,7 +329,7 @@ impl Shell {
         }
         let light = accent.lerp(Color::WHITE, if r.hovered { 0.24 } else { 0.14 });
         ui.painter().fill(place, 14.0, Paint::vertical(light.fade(strength), accent.fade(strength)));
-        let word = self.say(if busy { Word::Checking } else { Word::LogIn });
+        let word = self.say(if busy { Word::Checking } else { word });
         shell::write(ui, place, word, TextStyle::new(14.5).weight(Weight::Bold), Color::WHITE, 0.5);
         if !busy {
             let turned = self.language.starts_right();

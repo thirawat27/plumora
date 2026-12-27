@@ -20,7 +20,7 @@ const PLAYER: &str = "org.mpris.MediaPlayer2.Player";
 /// What the panel knows about the players.
 #[derive(Default)]
 pub struct Media {
-    player: Option<Player>,
+    pub(super) player: Option<Player>,
     /// When they are asked next.
     pub(super) due: Option<Instant>,
     /// Whether the card has come or gone, so that the panel needs another size.
@@ -29,14 +29,14 @@ pub struct Media {
 
 /// A program that plays something, or could.
 #[derive(Clone, Debug, Default, PartialEq)]
-struct Player {
+pub(super) struct Player {
     /// Its name on the bus.
     name: String,
-    playing: bool,
-    title: String,
-    artist: String,
-    can_go_back: bool,
-    can_go_on: bool,
+    pub(super) playing: bool,
+    pub(super) title: String,
+    pub(super) artist: String,
+    pub(super) can_go_back: bool,
+    pub(super) can_go_on: bool,
 }
 
 /// Does what a key means. This happens in the program that the key has started, as with the sound:
@@ -64,7 +64,7 @@ fn call(words: &[&str]) -> Option<String> {
 }
 
 /// The player that the buttons and the keys are for.
-fn player() -> Option<Player> {
+pub(super) fn player() -> Option<Player> {
     let bus = "org.freedesktop.DBus";
     let names = read_names(&call(&[bus, "/org/freedesktop/DBus", bus, "ListNames"])?);
     let about = |name: &String| {
@@ -81,6 +81,13 @@ fn player() -> Option<Player> {
         eprintln!("{}: {error}", file.display());
     }
     Some(player)
+}
+
+/// The place of the picture of what plays, if it is a file on this computer.
+pub(super) fn picture_of(player: &Player) -> Option<PathBuf> {
+    let words = [&player.name, PLACE, "org.freedesktop.DBus.Properties", "Get", "ss", PLAYER, "Metadata"];
+    let answer: Value = serde_json::from_str(&call(&words)?).ok()?;
+    crate::desk::path_of(answer["data"][0]["data"]["mpris:artUrl"]["data"].as_str()?)
 }
 
 /// The one that is heard, else the one that was heard last: what a key has paused goes on with the
@@ -137,7 +144,7 @@ fn file_name(address: &str) -> Option<String> {
 
 /// One line of a text that any page of the web can have written, without signs that turn its
 /// direction, and no longer than a card can ever show.
-fn clean(text: &str) -> String {
+pub fn clean(text: &str) -> String {
     const LONGEST: usize = 120;
     let turns = |c: &char| matches!(c, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
     let text = text.chars().filter(|c| !turns(c)).map(|c| if c.is_control() { ' ' } else { c });
@@ -170,7 +177,7 @@ impl Shell {
         ui.ctx.request_repaint_after(due - now);
     }
 
-    fn hear_player(&mut self, player: Option<Player>) {
+    pub(super) fn hear_player(&mut self, player: Option<Player>) {
         self.media.resized |= self.media.player.is_some() != player.is_some();
         self.media.player = player;
     }
@@ -221,7 +228,7 @@ impl Shell {
     }
 
     /// Tells the player on the card. Not in the lane, where a second click would replace the first.
-    fn press_media(&mut self, deed: &str) {
+    pub(super) fn press_media(&mut self, deed: &str) {
         let Some(player) = &mut self.media.player else { return };
         run(&[
             "busctl",

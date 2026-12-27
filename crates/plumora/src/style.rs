@@ -44,6 +44,26 @@ pub const ICONS: [(&str, Label); 4] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// What is there before the lock asks for the password.
+pub const SAVERS: [(&str, Label); 3] = [
+    ("none", Label::Say(Word::Nothing)),
+    ("clock", Label::Say(Word::LockClock)),
+    ("pictures", Label::Say(Word::Pictures)),
+];
+
+/// The clock of the lock screen.
+pub const LOCK_CLOCKS: [(&str, Label); 3] = [
+    ("hidden", Label::Say(Word::Hidden)),
+    ("digits", Label::Say(Word::Digits)),
+    ("hands", Label::Say(Word::ClockHands)),
+];
+
+pub const CLOCK_SIZES: [(&str, Label); 3] = [
+    ("small", Label::Say(Word::Small)),
+    ("medium", Label::Say(Word::Medium)),
+    ("large", Label::Say(Word::Large)),
+];
+
 settings! {
     #[derive(Clone, Debug, Eq, PartialEq)]
     Style, LOOK;
@@ -210,6 +230,45 @@ settings! {
             |all| all.picture.as_ref().map(|path| path.display().to_string()).unwrap_or_default()
         ),
         Word::Wallpaper, Act::Picture, [First(Page::Desk)], Then::Paper;
+    /// What the lock shows until somebody comes: a place in `SAVERS`.
+    lock_saver: usize = 0 => "lock-saver", choice(SAVERS),
+        Word::Saver, Act::Saver, [First(Page::Lock)], Then::Nothing;
+    /// Where its pictures are. Without a folder it is that of the person for pictures.
+    lock_folder: Option<PathBuf> = None => "lock-folder",
+        own(
+            |all, value| all.lock_folder = Some(PathBuf::from(value)).filter(|path| path.is_absolute()),
+            |all| all.lock_folder.as_ref().map(|path| path.display().to_string()).unwrap_or_default()
+        ),
+        Word::SaverFolder, Act::SaverFolder, [First(Page::Lock)], Then::Nothing;
+    /// For so many seconds it opens without a password.
+    lock_grace: u32 = 5 => "lock-grace", number(0..=600, 0..=60, " s"),
+        Word::Grace, Act::Grace, [First(Page::Lock)], Then::Nothing;
+    /// A place in `LOCK_CLOCKS`, and one in `CLOCK_SIZES`.
+    lock_clock: usize = 1 => "lock-clock", choice(LOCK_CLOCKS),
+        Word::LockClock, Act::LockClock, [First(Page::Lock)], Then::Nothing;
+    lock_size: usize = 1 => "lock-clock-size", choice(CLOCK_SIZES),
+        Word::ClockSize, Act::ClockSize, [First(Page::Lock)], Then::Nothing;
+    lock_seconds: bool = false => "lock-seconds", switch,
+        Word::LockSeconds, Act::LockSeconds, [More(Page::Lock)], Then::Nothing;
+    lock_date: bool = true => "lock-date", switch,
+        Word::LockDate, Act::LockDate, [More(Page::Lock)], Then::Nothing;
+    /// What others can read there.
+    lock_note: String = String::new() => "lock-note",
+        own(|all, value| if is_note(value) { all.lock_note = value.to_string() }, |all| all.lock_note.clone()),
+        Word::LockNote, Act::LockNote, [First(Page::Lock)], Then::Nothing;
+    /// Whether the wallpaper is blurred there.
+    lock_blurred: bool = true => "lock-blurred", switch,
+        Word::LockBlurred, Act::LockBlurred, [First(Page::Lock)], Then::Nothing;
+    lock_music: bool = true => "lock-music", switch,
+        Word::LockMusic, Act::LockMusic, [First(Page::Lock)], Then::Nothing;
+    lock_missed: bool = true => "lock-messages", switch,
+        Word::LockMissed, Act::LockMissed, [First(Page::Lock)], Then::Nothing;
+    /// Whether everybody can put the computer to sleep there, or end it.
+    lock_ways: bool = true => "lock-buttons", switch,
+        Word::LockWays, Act::LockWays, [First(Page::Lock)], Then::Nothing;
+    /// Whether gtklock locks the screen, as it did before Plumora could.
+    old_lock: bool = false => "old-lock", switch,
+        Word::OldLock, Act::OldLock, [More(Page::Lock)], Then::Nothing;
 }
 
 /// `#2f6fe0`, also without the sign or in the short form `#26e`.
@@ -291,6 +350,13 @@ impl Style {
 pub fn is_form(form: &str) -> bool {
     !form.trim().is_empty() && form.chars().count() <= dates::LONGEST && !form.contains(char::is_control)
 }
+
+/// A note fits on the lock screen, in one line of a file and in a few of the screen.
+pub fn is_note(text: &str) -> bool {
+    text.chars().count() <= LONGEST_NOTE && !text.contains(char::is_control)
+}
+
+const LONGEST_NOTE: usize = 200;
 
 /// The name goes into files of others.
 pub fn is_font(name: &str) -> bool {
@@ -426,8 +492,16 @@ pub fn frame(
     if std::fs::metadata(picture)?.len() > MOST {
         return Err("the picture is too large".into());
     }
-    let bytes = std::fs::read(picture)?;
-    let kind = match &bytes[..] {
+    framed(&std::fs::read(picture)?, (width, height), style)
+}
+
+/// The same for what was in the file.
+pub fn framed(
+    bytes: &[u8],
+    (width, height): (u32, u32),
+    style: &Style,
+) -> Result<String, Box<dyn std::error::Error>> {
+    let kind = match bytes {
         [0x89, b'P', b'N', b'G', ..] => "png",
         [0xFF, 0xD8, ..] => "jpeg",
         [b'G', b'I', b'F', ..] => "gif",
@@ -441,7 +515,7 @@ pub fn frame(
          height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>\
          <image width=\"{width}\" height=\"{height}\" \
          preserveAspectRatio=\"xMidYMid {fit}\" href=\"data:image/{kind};base64,{}\"/></svg>",
-        base64(&bytes)
+        base64(bytes)
     ))
 }
 
@@ -528,6 +602,19 @@ mod tests {
             reopen: true,
             swipe: false,
             variable_rate: true,
+            lock_saver: 2,
+            lock_folder: Some(PathBuf::from("/home/a/My = pictures")),
+            lock_grace: 600,
+            lock_clock: 2,
+            lock_size: 0,
+            lock_seconds: true,
+            lock_date: false,
+            lock_note: "Back at 3 = \"ก\"".to_string(),
+            lock_blurred: false,
+            lock_music: false,
+            lock_missed: false,
+            lock_ways: false,
+            old_lock: true,
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -553,7 +640,10 @@ mod tests {
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
         let later = "icons=medium\nold-icons=no\n";
-        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
+        let last = "lock-saver=none\nlock-folder=\nlock-grace=5\nlock-clock=digits\nlock-clock-size=medium\n\
+             lock-seconds=no\nlock-date=yes\nlock-note=\nlock-blurred=yes\nlock-music=yes\nlock-messages=yes\n\
+             lock-buttons=yes\nold-lock=no\n";
+        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")) + last);
         assert!(usual.contains(later));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));

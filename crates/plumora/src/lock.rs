@@ -1,11 +1,56 @@
-//! The look of the lock screen, which is that of the login: gtklock reads it from these files.
-//! It locks and asks for the password itself, and without these files it has the look of the system.
+//! The lock screen. `guard` keeps it there, `pam` checks the password in a process of its own, and
+//! `wayland/lock.rs` shows it. How it holds is in `docs/superpowers/specs/2026-12-28-lock-screen-design.md`.
+//!
+//! What stands here is the look of gtklock, which takes its place if it cannot start. It is that of the login:
+//! gtklock reads it from these files. It locks and asks for the password itself, and without them it has
+//! the look of the system.
 
 use crate::login::{face_of, people};
 use crate::shell::Now;
 use crate::style::{Style, to_hex, write_color};
 use crate::words::{LANGUAGES, Language, Word};
+use rustix::fd::OwnedFd;
+use std::error::Error;
+use std::fs::File;
+use std::io::IsTerminal;
+use std::os::unix::fs::FileTypeExt;
 use std::path::{Path, PathBuf};
+
+pub mod guard;
+pub mod missed;
+pub mod pam;
+pub mod players;
+pub mod secret;
+pub mod talk;
+
+/// One of the processes that make up the lock. Its input and output lead to the one that has started it, and
+/// nothing that it starts gets them.
+pub fn part(name: &str, words: &[String]) -> Result<(), Box<dyn Error>> {
+    guard::hide(match name {
+        "lock-guard" => c"plumora-guard",
+        "lock-screen" => c"plumora-locked",
+        _ => c"plumora-check",
+    });
+    let nothing = File::options().read(true).write(true).open("/dev/null")?;
+    let input = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stdin(), 3)?;
+    let output = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stdout(), 3)?;
+    rustix::stdio::dup2_stdin(&nothing)?;
+    rustix::stdio::dup2_stdout(&nothing)?;
+    // A terminal or a program that listens can go, and then every word would end this process.
+    let errors: OwnedFd = rustix::io::fcntl_dupfd_cloexec(rustix::stdio::stderr(), 3)?;
+    let errors = File::from(errors);
+    if errors.is_terminal() || errors.metadata().is_ok_and(|it| it.file_type().is_fifo()) {
+        rustix::stdio::dup2_stderr(&nothing)?;
+    }
+    match name {
+        "lock-guard" => guard::keep(words, input, output),
+        "lock-screen" => crate::wayland::lock::run(words, input),
+        _ => {
+            pam::check(input);
+            Ok(())
+        }
+    }
+}
 
 const SYSTEM: &str = "/etc/xdg/plumora/gtklock";
 

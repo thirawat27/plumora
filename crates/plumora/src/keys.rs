@@ -128,6 +128,38 @@ impl Keys {
         (!text.is_empty() && !text.contains(char::is_control)).then(|| text.to_string())
     }
 
+    /// The same for a secret, into memory of whoever asks: no copy stays anywhere else. Says how long it is.
+    /// `accents` waits for the letter below an accent, if there is a table of them.
+    pub fn text_into(&self, code: u32, accents: Option<&Accents>, text: &mut [u8]) -> usize {
+        let start = text.as_mut_ptr().cast::<c_char>();
+        let written = match accents.map(|accents| accents.feed(self, code)) {
+            Some(Fed::Waits) => return 0,
+            // SAFETY: the library writes at most `text.len()` bytes, and a zero after the last one.
+            Some(Fed::Done) => unsafe {
+                let accents = accents.map_or(std::ptr::null_mut(), |accents| accents.state);
+                (xkbcommon_dl::xkbcommon_compose_handle().xkb_compose_state_get_utf8)(
+                    accents,
+                    start,
+                    text.len(),
+                )
+            },
+            // SAFETY: as above.
+            _ => unsafe {
+                (self.library.xkb_state_key_get_utf8)(self.state, code + LATER, start, text.len())
+            },
+        };
+        let length = usize::try_from(written).unwrap_or(0);
+        // One that does not fit is cut, and one with Ctrl is no letter.
+        let is_letter = length < text.len()
+            && std::str::from_utf8(&text[..length]).is_ok_and(|text| !text.contains(char::is_control));
+        if is_letter { length } else { 0 }
+    }
+
+    /// Another one with the same keymap, on which nothing is held.
+    pub fn again(&self) -> Option<Self> {
+        Self::new(&self.keymap()?)
+    }
+
     /// Whether a key comes again while it is held. Those such as Shift do not.
     pub fn repeats(&self, code: u32) -> bool {
         // SAFETY: `new` returns only with a keymap.
@@ -202,6 +234,76 @@ impl Keys {
             }
         }
         layouts
+    }
+}
+
+/// Joins accents with the letter that comes after them, as the locale has it.
+pub struct Accents {
+    state: *mut xkbcommon_dl::xkb_compose_state,
+}
+
+enum Fed {
+    /// It is an accent, or the end of nothing.
+    Waits,
+    /// They have become a letter.
+    Done,
+    /// It has nothing to do with them.
+    Plain,
+}
+
+impl Accents {
+    pub fn of_session() -> Option<Self> {
+        use xkbcommon_dl::{xkb_compose_compile_flags, xkb_compose_state_flags};
+        let (plain, library) = (xkbcommon_option()?, xkbcommon_dl::xkbcommon_compose_option()?);
+        let named = |name: &&str| std::env::var(name).ok().filter(|value| !value.is_empty());
+        let locale = ["LC_ALL", "LC_CTYPE", "LANG"].iter().find_map(named)?;
+        let locale = std::ffi::CString::new(locale).ok()?;
+        // SAFETY: each object is only made from one that is not null. Each keeps what it was made from, so that
+        // the first ones can be given back at once.
+        unsafe {
+            let context = (plain.xkb_context_new)(xkb_context_flags::XKB_CONTEXT_NO_FLAGS);
+            if context.is_null() {
+                return None;
+            }
+            let flags = xkb_compose_compile_flags::XKB_COMPOSE_COMPILE_NO_FLAGS;
+            let table = (library.xkb_compose_table_new_from_locale)(context, locale.as_ptr(), flags);
+            (plain.xkb_context_unref)(context);
+            if table.is_null() {
+                return None;
+            }
+            let flags = xkb_compose_state_flags::XKB_COMPOSE_STATE_NO_FLAGS;
+            let state = (library.xkb_compose_state_new)(table, flags);
+            (library.xkb_compose_table_unref)(table);
+            (!state.is_null()).then_some(Self { state })
+        }
+    }
+
+    fn feed(&self, keys: &Keys, code: u32) -> Fed {
+        use xkbcommon_dl::xkb_compose_status as Status;
+        let library = xkbcommon_dl::xkbcommon_compose_handle();
+        // SAFETY: both have a state as long as they live.
+        unsafe {
+            let symbol = (keys.library.xkb_state_key_get_one_sym)(keys.state, code + LATER);
+            (library.xkb_compose_state_feed)(self.state, symbol);
+            match (library.xkb_compose_state_get_status)(self.state) {
+                Status::XKB_COMPOSE_COMPOSING | Status::XKB_COMPOSE_CANCELLED => Fed::Waits,
+                Status::XKB_COMPOSE_COMPOSED => Fed::Done,
+                Status::XKB_COMPOSE_NOTHING => Fed::Plain,
+            }
+        }
+    }
+
+    /// Forgets an accent that waits.
+    pub fn reset(&self) {
+        // SAFETY: as above.
+        unsafe { (xkbcommon_dl::xkbcommon_compose_handle().xkb_compose_state_reset)(self.state) };
+    }
+}
+
+impl Drop for Accents {
+    fn drop(&mut self) {
+        // SAFETY: nothing uses it after this.
+        unsafe { (xkbcommon_dl::xkbcommon_compose_handle().xkb_compose_state_unref)(self.state) };
     }
 }
 

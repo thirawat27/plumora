@@ -9,7 +9,7 @@ if [ -r "$file" ]; then
     done < "$file"
 fi
 set -- -w before-sleep plumora-lock lock plumora-lock
-[ "$lock" = 0 ] || set -- "$@" timeout $((lock * 60)) plumora-lock
+[ "$lock" = 0 ] || set -- "$@" timeout $((lock * 60)) 'plumora-lock --saver'
 [ "$dark" = 0 ] || set -- "$@" timeout $((dark * 60)) "wlopm --off '*'" resume "wlopm --on '*'"
 [ "$sleep" = 0 ] || set -- "$@" timeout $((sleep * 60)) 'systemctl suspend'
 pkill -x -U "$(id -u)" swayidle
