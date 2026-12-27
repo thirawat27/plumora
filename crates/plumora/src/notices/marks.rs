@@ -74,7 +74,25 @@ pub fn line(text: &str, most: usize) -> String {
 
 /// A title has no marks: what looks like one is a part of it.
 pub fn title(text: &str) -> String {
-    line(text, LONGEST_TITLE)
+    let mut title = String::new();
+    for letter in line(text, LONGEST_TITLE).chars() {
+        if can_end(&title, letter) {
+            title.push(MAY_END);
+        }
+        title.push(letter);
+    }
+    title
+}
+
+/// Where a line may end, although nobody sees anything there.
+const MAY_END: char = '\u{200B}';
+
+/// Thai and Lao have no spaces between words, and a line that ends anywhere tears syllables apart. One of
+/// them always begins at a vowel that is written before its consonant, such as เ or ไ.
+fn can_end(text: &str, next: char) -> bool {
+    let is_first = |letter: char| matches!(letter, '\u{E40}'..='\u{E44}' | '\u{EC0}'..='\u{EC4}');
+    let is_joined = |last: char| matches!(last, '\u{E01}'..='\u{EFF}') && !is_first(last);
+    is_first(next) && text.chars().next_back().is_some_and(is_joined)
 }
 
 /// What stands for one character, such as `&amp;`, and how many bytes that takes.
@@ -235,6 +253,9 @@ impl Marked {
         if letter == ' ' && (self.text.is_empty() || self.text.ends_with([' ', '\n'])) {
             return false;
         }
+        if can_end(&self.text, letter) {
+            self.text.push(MAY_END);
+        }
         self.text.push(letter);
         true
     }
@@ -291,6 +312,9 @@ mod tests {
         assert_eq!(title("a\u{7}\u{1b}[31m b\u{202E}gpj.exe\n\nc  "), "a[31m bgpj.exe c");
         assert_eq!(read("a\0b\u{202E}c&#7;&#x202E;d\r\n\n\n\ne").text, "abcd\n\ne");
         assert_eq!(read("  \n  a").text, "a");
+        // A line of Thai ends before a syllable.
+        assert_eq!(title("ครั้งเพื่อไป เเละ"), "ครั้ง\u{200B}เพื่อ\u{200B}ไป เเละ");
+        assert_eq!(read("ครั้ง<b>เพื่อ</b>").text, "ครั้ง\u{200B}เพื่อ");
         // What joins letters stays.
         assert_eq!(title("👩\u{200D}🚀"), "👩\u{200D}🚀");
     }

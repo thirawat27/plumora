@@ -271,6 +271,8 @@ impl Mouth {
                     eprintln!("mako does not start, and the messages stay here: {error}");
                     IS_OLD.store(false, Ordering::Release);
                     self.serve();
+                } else if self.shared.open().store.is_quiet {
+                    crate::shell::run(&["makoctl", "mode", "-a", "do-not-disturb"]);
                 }
             }
             Job::Signs(on) => {

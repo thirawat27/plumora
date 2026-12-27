@@ -14,10 +14,10 @@ impl Shell {
     /// Whether messages wait without showing up.
     pub(super) fn set_quiet(&mut self, on: bool) {
         self.quiet = on;
-        if !notices::is_old() {
-            return notices::set_quiet(on);
+        notices::set_quiet(on);
+        if notices::is_old() {
+            self.worker.tell("quiet", move || silence(on));
         }
-        self.worker.tell("quiet", move || silence(on));
     }
 
     /// Another program may have changed that.

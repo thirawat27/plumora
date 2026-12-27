@@ -8,6 +8,8 @@ pub(super) struct PopupsFace {
     corner: (bool, bool),
     /// Others look at this screen, and the messages leave it.
     stage: Option<u32>,
+    /// What is open in the middle. Whatever opens last lies above the others.
+    middle: Option<View>,
     margin: (i32, i32),
     size: (u32, u32),
     has_keys: bool,
@@ -36,6 +38,7 @@ impl Desktop {
         PopupsFace {
             corner,
             stage: shell.stage,
+            middle: shell.open.filter(|view| !matches!(view, View::Start | View::Quick | View::Overview)),
             margin: (beside, down),
             size: shell.size(View::Popups),
             has_keys: shell.popups.has_keys,
@@ -61,14 +64,16 @@ impl Desktop {
         let is_wanted = !self.shell.popups.is_empty() && !self.screens.is_empty();
         let is_there = self.panes.iter().any(|pane| pane.spot.view == View::Popups);
         let face = self.popups_face();
-        if is_there && (!is_wanted || (self.popups.corner, self.popups.stage) != (face.corner, face.stage)) {
+        let is_covered = face.middle.is_some() && self.popups.middle != face.middle;
+        let is_elsewhere = (self.popups.corner, self.popups.stage) != (face.corner, face.stage);
+        if is_there && (!is_wanted || is_elsewhere || is_covered) {
             self.close(View::Popups.into());
         }
         if !is_wanted {
             return;
         }
         if !self.panes.iter().any(|pane| pane.spot.view == View::Popups) {
-            self.popups = PopupsFace { corner: face.corner, stage: face.stage, ..Default::default() };
+            self.popups = PopupsFace { corner: face.corner, stage: face.stage, middle: face.middle, ..Default::default() };
             self.open(View::Popups.into(), handle);
         }
         let is_changed = std::mem::take(&mut self.shell.popups.is_changed);
