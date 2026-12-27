@@ -149,7 +149,7 @@ impl Lock {
     /// Somebody has come. Says whether what they did is used up by that: it has ended the screensaver or
     /// switched the screens on, and nobody could see where else it goes.
     pub(super) fn stir(&mut self, now: Instant) -> bool {
-        let was_dark = self.light();
+        let was_dark = self.light(now);
         self.is_given |= self.is_free;
         let Some(saver) = self.saver.take() else {
             self.wake(now);

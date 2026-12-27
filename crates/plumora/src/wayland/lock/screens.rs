@@ -19,13 +19,10 @@ use wayland_client::globals::GlobalListContents;
 use wayland_client::protocol::{
     wl_buffer, wl_callback, wl_region, wl_registry, wl_shm_pool, wl_subsurface, wl_surface,
 };
-use wayland_client::{Dispatch, QueueHandle, WEnum, delegate_noop};
+use wayland_client::{Dispatch, QueueHandle, delegate_noop};
 use wayland_protocols::ext::session_lock::v1::client::{
     ext_session_lock_surface_v1::{self as lock_surface, ExtSessionLockSurfaceV1},
     ext_session_lock_v1 as session_lock,
-};
-use wayland_protocols_wlr::output_power_management::v1::client::zwlr_output_power_v1::{
-    self as output_power, ZwlrOutputPowerV1,
 };
 
 /// The screen of a surface, and whether it is the one above.
@@ -40,7 +37,7 @@ const LEAST: (f32, f32) = (640.0, 480.0);
 
 pub(super) struct Screen {
     pub number: u32,
-    output: wl_output::WlOutput,
+    pub output: wl_output::WlOutput,
     surface: wl_surface::WlSurface,
     role: ExtSessionLockSurfaceV1,
     /// In points, once the compositor has told it.
@@ -58,8 +55,6 @@ pub(super) struct Screen {
     pub due: Option<Instant>,
     /// The last frame is not on the screen yet.
     is_waiting: bool,
-    power: Option<ZwlrOutputPowerV1>,
-    pub is_off: bool,
 }
 
 struct Upper {
@@ -88,9 +83,6 @@ impl Screen {
 
     fn end(mut self) {
         self.lower();
-        if let Some(power) = &self.power {
-            power.destroy();
-        }
         self.role.destroy();
         self.surface.destroy();
         if self.output.version() >= 3 {
@@ -116,7 +108,6 @@ impl Lock {
         let output: wl_output::WlOutput = registry.bind(number, 3, handle, ());
         let surface = self.compositor.create_surface(handle, On { screen: number, is_upper: false });
         let role = self.lock.get_lock_surface(&surface, &output, handle, number);
-        let power = self.power.as_ref().map(|power| power.get_output_power(&output, handle, number));
         self.screens.push(Screen {
             number,
             output,
@@ -132,8 +123,6 @@ impl Lock {
             events: Vec::new(),
             due: None,
             is_waiting: false,
-            power,
-            is_off: false,
         });
         self.used.get_or_insert(number);
     }
@@ -151,17 +140,6 @@ impl Lock {
 
     pub(super) fn screen(&mut self, number: u32) -> Option<&mut Screen> {
         self.screens.iter_mut().find(|screen| screen.number == number)
-    }
-
-    /// Switches the screens on. Whether all of them were off.
-    pub(super) fn light(&mut self) -> bool {
-        let was_dark = !self.screens.is_empty() && self.screens.iter().all(|screen| screen.is_off);
-        for screen in self.screens.iter().filter(|screen| screen.is_off) {
-            if let Some(power) = &screen.power {
-                power.set_mode(output_power::Mode::On);
-            }
-        }
-        was_dark
     }
 
     /// Answers a new size at once with a picture that has it.
@@ -473,30 +451,6 @@ impl Dispatch<wl_callback::WlCallback, On> for Lock {
     }
 }
 
-impl Dispatch<ZwlrOutputPowerV1, u32> for Lock {
-    fn event(
-        lock: &mut Self,
-        power: &ZwlrOutputPowerV1,
-        event: output_power::Event,
-        number: &u32,
-        _: &Connection,
-        _: &QueueHandle<Self>,
-    ) {
-        let Some(screen) = lock.screen(*number) else { return };
-        match event {
-            output_power::Event::Mode { mode: WEnum::Value(mode) } => {
-                screen.is_off = mode == output_power::Mode::Off;
-                (screen.is_waiting, screen.due) = (false, Some(Instant::now()));
-            }
-            output_power::Event::Failed => {
-                power.destroy();
-                (screen.power, screen.is_off) = (None, false);
-            }
-            _ => {}
-        }
-    }
-}
-
 impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for Lock {
     fn event(
         lock: &mut Self,
@@ -542,5 +496,4 @@ delegate_noop!(Lock: ignore wl_shm_pool::WlShmPool);
 delegate_noop!(Lock: ignore wl_output::WlOutput);
 delegate_noop!(Lock: ignore WpCursorShapeManagerV1);
 delegate_noop!(Lock: ignore WpCursorShapeDeviceV1);
-delegate_noop!(Lock: ignore ZwlrOutputPowerManagerV1);
 delegate_noop!(Lock: ignore ExtSessionLockManagerV1);

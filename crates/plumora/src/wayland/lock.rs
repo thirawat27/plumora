@@ -34,6 +34,7 @@ use wayland_protocols::wp::cursor_shape::v1::client::{
 use wayland_protocols_wlr::output_power_management::v1::client::zwlr_output_power_manager_v1::ZwlrOutputPowerManagerV1;
 
 mod hands;
+mod light;
 mod rough;
 mod saver;
 mod screens;
@@ -68,6 +69,8 @@ struct Lock {
     /// The screen with the card.
     used: Option<u32>,
     power: Option<ZwlrOutputPowerManagerV1>,
+    /// When somebody has done something last.
+    seen: Option<Instant>,
 
     /// Without it only the rough picture is there: at the start, and if the usual one does not work.
     shell: Option<Shell>,
@@ -145,6 +148,7 @@ pub fn run(words: &[String], link: OwnedFd) -> Result<(), Box<dyn Error>> {
         screens: Vec::new(),
         used: None,
         power: globals.bind(&handle, 1..=1, ()).ok(),
+        seen: None,
         shell: None,
         is_rough: has("--plain"),
         factor: 1.0,
@@ -407,7 +411,9 @@ impl Lock {
             self.redraw(now);
         }
         let mut word = [0; 16];
-        while let Some(length) = self.ear.as_ref().and_then(|ear| ear.recv(&mut word).ok()) {
+        // Whoever talks without an end does not keep it from the keys.
+        for _ in 0..16 {
+            let Some(length) = self.ear.as_ref().and_then(|ear| ear.recv(&mut word).ok()) else { break };
             match &word[..length] {
                 b"harden" => {
                     if let Some(saver) = &mut self.saver {
