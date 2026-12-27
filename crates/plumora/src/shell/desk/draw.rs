@@ -178,11 +178,11 @@ impl Shell {
 impl Shell {
     /// The picture that the hand carries to other programs: that of the first icon, with those of two more
     /// behind it if there are more. Its colors are as the compositor wants them, blue first.
-    pub fn picture_to_carry(&self, keys: &[String], scale: u32) -> Option<Pixels> {
+    pub fn picture_to_carry(&self, files: &[PathBuf], scale: u32) -> Option<Pixels> {
         const STEP: u32 = 7;
-        let item = |key: &String| self.desk.items.iter().find(|item| item.key == *key);
+        let item = |file: &PathBuf| self.desk.items.iter().find(|item| item.is_file() && item.path == *file);
         let size = self.picture_size() as u32 * scale;
-        let files = keys.iter().filter_map(item).filter_map(|item| item.picture.as_ref());
+        let files = files.iter().filter_map(item).filter_map(|item| item.picture.as_ref());
         let pictures: Vec<Pixels> = files.take(3).filter_map(|file| read_png(file).ok()).collect();
         let step = STEP * scale;
         let side = size + step * pictures.len().saturating_sub(1) as u32;

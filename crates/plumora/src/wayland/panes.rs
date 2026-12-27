@@ -214,10 +214,11 @@ impl Desktop {
         pane.surface.commit();
     }
 
-    /// A page that only says that something is done leaves the keyboard to the windows. A menu of the icons
-    /// leaves it to them, as no compositor would give it back to them afterwards. Its keys come all the same.
+    /// A page that only says that something is done leaves the keyboard to the windows. What opens while
+    /// the icons have it leaves it to them, as no compositor would give it back to them afterwards. The keys
+    /// come all the same.
     pub(super) fn keys_for(&self, view: View) -> KeyboardInteractivity {
-        let is_of_icons = view == View::Choices && self.shell.desk.has_keyboard;
+        let is_of_icons = matches!(view, View::Choices | View::Page) && self.shell.desk.has_keyboard;
         if is_of_icons || view == View::Page && self.shell.is_page_busy() {
             KeyboardInteractivity::None
         } else {

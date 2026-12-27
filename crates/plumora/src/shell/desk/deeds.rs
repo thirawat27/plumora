@@ -465,7 +465,7 @@ impl Helper {
         let notice = bus::Notice {
             program: "Plumora",
             replaces: 0,
-            icon: "warning",
+            icon: "/usr/share/plumora/notices/warning.svg",
             title: self.say(Word::NotDone),
             text: &text,
             actions: Vec::new(),

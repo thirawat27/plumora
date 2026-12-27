@@ -61,7 +61,8 @@ places folder-pictures folder-pictures
 places folder-videos folder-videos
 places folder-desktop user-desktop
 places home user-home go-home
-places trash user-trash user-trash-full
+places trash user-trash
+places trash-full user-trash-full
 places computer computer
 places disk drive-harddisk drive-harddisk-system
 places usb drive-harddisk-usb drive-removable-media drive-removable-media-usb

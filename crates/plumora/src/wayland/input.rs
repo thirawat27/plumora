@@ -69,8 +69,10 @@ impl Desktop {
         let is_menu = code == MENU || code == F10 && self.modifiers.shift;
         if code == ESCAPE && self.shell.login.is_none() {
             self.shell.leave_naming();
-            self.shell.open = None;
-            self.shell.leave_icon();
+            if self.shell.open.take().is_none() {
+                // What was open goes first, and the icons stay chosen.
+                self.shell.leave_icon();
+            }
             self.refresh();
         } else if (is_menu || matches!(code, F2 | F5)) && !again && self.are_icons_used() {
             // What opens is on the screen of the icons.
@@ -381,7 +383,12 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 desktop.held = None;
                 let had_icons = std::mem::take(&mut desktop.shell.desk.has_keyboard);
                 let view = surface.data::<Spot>().map(|spot| spot.view);
-                let is_of_icons = had_icons && desktop.shell.open == Some(View::Choices);
+                let is_of_icons = had_icons && matches!(desktop.shell.open, Some(View::Choices | View::Page));
+                if is_of_icons && desktop.shell.is_asked() {
+                    // The question stays, and takes the keyboard itself from now on.
+                    desktop.shell.page_moved = true;
+                    desktop.refresh();
+                }
                 if (view == desktop.shell.open || is_of_icons)
                     && desktop.shell.login.is_none()
                     && !desktop.shell.is_asked()

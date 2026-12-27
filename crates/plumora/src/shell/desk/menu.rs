@@ -34,8 +34,15 @@ impl Naming {
     }
 }
 
+impl Naming {
+    /// With room for what is wrong, which is a sentence.
+    pub fn height(&self) -> f32 {
+        FIELD.1 + if self.problem.is_some() { 46.0 } else { 0.0 }
+    }
+}
+
 /// The size of the field with its edge.
-pub(in crate::shell) const FIELD: (f32, f32) = (260.0, 40.0);
+pub(in crate::shell) const FIELD: (f32, f32) = (300.0, 40.0);
 
 impl Shell {
     /// What can be done with an icon, or with all that are chosen if it is one of them.
@@ -269,6 +276,9 @@ impl Shell {
         let is_whole = is_inside || naming.item.kind == Kind::Folder;
         let end = naming.old.len() - crate::files::end_of(naming.old.as_bytes(), is_whole);
         match naming.step {
+            // What was typed is not chosen again, so that it can be repaired.
+            1 if naming.problem.is_some() => ui.ctx.input.apply(&Event::Key(Key::End), 0.0),
+            _ if naming.problem.is_some() => {}
             1 => ui.ctx.input.apply(&Event::Key(Key::Home), 0.0),
             2 => {
                 let shift = Modifiers { shift: true, ..Modifiers::default() };
@@ -296,13 +306,10 @@ impl Shell {
             match self.new_name() {
                 Err(problem) => {
                     if let Some(Choices::Name(naming)) = &mut self.choices {
-                        naming.problem = Some(problem);
-                        // The field keeps the keyboard, with what was typed.
-                        naming.step = 3;
+                        // It opens again with room for the sentence, and with what was typed.
+                        (naming.problem, naming.step) = (Some(problem), 0);
+                        self.moved = true;
                     }
-                    ui.ctx.set_focus(Some(field.id));
-                    self.moved = false;
-                    ui.ctx.request_repaint();
                 }
                 Ok(_) => {
                     self.open = None;

@@ -98,8 +98,8 @@ impl Shell {
     }
 
     pub(super) fn choices_size(&self) -> (f32, f32) {
-        if let Some(Choices::Name(_)) = &self.choices {
-            return (FIELD.0 + 16.0, FIELD.1 + 16.0);
+        if let Some(Choices::Name(naming)) = &self.choices {
+            return (FIELD.0 + 16.0, naming.height() + 16.0);
         }
         let lines = self.choices.as_ref().map_or(0, |choices| self.choices_of(choices).len());
         (WIDTH, 34.0 + LINE * lines as f32 + 16.0)
@@ -107,7 +107,7 @@ impl Shell {
 
     /// How far from the left edge the choices stand, so that they are above what was clicked.
     pub fn choices_left(&self) -> i32 {
-        let width = WIDTH + 2.0 * MARGIN;
+        let width = self.choices_size().0 + 2.0 * MARGIN;
         let left = match &self.choices {
             Some(Choices::App { middle, .. }) => middle - width / 2.0,
             // From the pointer to where the language goes.
@@ -185,6 +185,13 @@ impl Shell {
         }
         for (key, by) in [(Key::Up, -1), (Key::Down, 1)] {
             while ui.ctx.input.take_key(key) {
+                ui.ctx.move_focus(by);
+            }
+        }
+        // Without a focus the way begins at one of the ends.
+        for (key, by) in [(Key::Home, 1), (Key::End, -1)] {
+            if ui.ctx.input.take_key(key) {
+                ui.ctx.set_focus(None);
                 ui.ctx.move_focus(by);
             }
         }

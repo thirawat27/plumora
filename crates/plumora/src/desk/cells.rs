@@ -72,8 +72,13 @@ impl Places {
 }
 
 /// Gives everything a cell: the one that it had, or the first that is free, down the first column and then
-/// down the next. What finds no room gets none.
-pub fn arrange(keys: &[&str], had: &HashMap<String, Cell>, (columns, rows): Cell) -> Vec<Option<Cell>> {
+/// down the next. What finds no room gets none. In some cells stands only what was put there by hand.
+pub fn arrange(
+    keys: &[&str],
+    had: &HashMap<String, Cell>,
+    (columns, rows): Cell,
+    by_hand: &[Cell],
+) -> Vec<Option<Cell>> {
     let mut taken = HashSet::new();
     let mut cells: Vec<Option<Cell>> = keys
         .iter()
@@ -84,7 +89,7 @@ pub fn arrange(keys: &[&str], had: &HashMap<String, Cell>, (columns, rows): Cell
         .collect();
     let mut free = (0..columns).flat_map(|column| (0..rows).map(move |row| (column, row)));
     for cell in cells.iter_mut().filter(|cell| cell.is_none()) {
-        *cell = free.find(|cell| !taken.contains(cell));
+        *cell = free.find(|cell| !taken.contains(cell) && !by_hand.contains(cell));
     }
     cells
 }
@@ -93,14 +98,17 @@ pub fn arrange(keys: &[&str], had: &HashMap<String, Cell>, (columns, rows): Cell
 pub fn arrange_all(
     keys: &[&str],
     had: &HashMap<String, Cell>,
-    (columns, rows): Cell,
+    grid: Cell,
+    by_hand: &[Cell],
 ) -> (Vec<Option<Cell>>, Option<Cell>) {
-    if keys.len() <= columns as usize * rows as usize {
-        return (arrange(keys, had, (columns, rows)), None);
+    let cells = arrange(keys, had, grid, by_hand);
+    if cells.iter().all(Option::is_some) {
+        return (cells, None);
     }
-    let last = (columns - 1, rows - 1);
+    let mut all = (0..grid.0).flat_map(|column| (0..grid.1).map(move |row| (column, row)));
+    let last = all.rfind(|cell| !by_hand.contains(cell)).unwrap_or((grid.0 - 1, grid.1 - 1));
     let had = had.iter().filter(|(_, cell)| **cell != last).map(|(key, cell)| (key.clone(), *cell)).collect();
-    let mut cells = arrange(keys, &had, (columns, rows));
+    let mut cells = arrange(keys, &had, grid, by_hand);
     cells.iter_mut().filter(|cell| **cell == Some(last)).for_each(|cell| *cell = None);
     (cells, Some(last))
 }
@@ -176,11 +184,16 @@ mod tests {
     #[test]
     fn nothing_is_lost_on_a_small_screen() {
         let had = HashMap::from([("c".to_string(), (1, 1))]);
-        let (cells, more) = arrange_all(&["a", "b", "c", "d"], &had, (2, 2));
+        let (cells, more) = arrange_all(&["a", "b", "c", "d"], &had, (2, 2), &[]);
         assert_eq!((cells.iter().flatten().count(), more), (4, None));
-        let (cells, more) = arrange_all(&["a", "b", "c", "d", "e"], &had, (2, 2));
+        let (cells, more) = arrange_all(&["a", "b", "c", "d", "e"], &had, (2, 2), &[]);
         assert_eq!(cells, [Some((0, 0)), Some((0, 1)), Some((1, 0)), None, None]);
         assert_eq!(more, Some((1, 1)));
-        assert_eq!(arrange_all(&["a", "b"], &had, (1, 1)), (vec![None, None], Some((0, 0))));
+        assert_eq!(arrange_all(&["a", "b"], &had, (1, 1), &[]), (vec![None, None], Some((0, 0))));
+        // Below the clock stands only what was put there, and the way to the rest is beside it.
+        let clock = [(1, 1)];
+        assert_eq!(arrange_all(&["x", "y", "z"], &HashMap::new(), (2, 2), &clock).0[2], Some((1, 0)));
+        let (cells, more) = arrange_all(&["w", "x", "y", "z"], &HashMap::new(), (2, 2), &clock);
+        assert_eq!((cells, more), (vec![Some((0, 0)), Some((0, 1)), None, None], Some((1, 0))));
     }
 }

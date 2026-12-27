@@ -177,7 +177,7 @@ impl Desktop {
         device.start_drag(Some(&source), &pane.surface, Some(&picture), self.transfer.press);
         // The compositor has the button from now on, and the view never hears that it was let go.
         pane.events.extend([Event::Focus(false), Event::PointerLeft, Event::Focus(true)]);
-        if let Some((width, height, pixels)) = self.shell.picture_to_carry(&keys, pane.scale as u32) {
+        if let Some((width, height, pixels)) = self.shell.picture_to_carry(&files, pane.scale as u32) {
             let scale = pane.scale;
             let (width, height) = (width as i32, height as i32);
             picture.set_buffer_scale(scale);

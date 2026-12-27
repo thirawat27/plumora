@@ -287,6 +287,20 @@ impl Shell {
         self.turn(Rect::from_min_size(Vec2::ZERO, self.icons_room()), place)
     }
 
+    /// Those below the large clock, where nothing is put by itself. On a very small screen each one counts.
+    fn cells_of_clock(&self) -> Vec<Cell> {
+        const FEW: u32 = 24;
+        let ((columns, rows), room) = (self.grid(), self.icons_room());
+        if !self.style.clock || columns * rows < FEW {
+            return Vec::new();
+        }
+        // The view is wider than what is written there.
+        let size = vec2(270.0, self.size(View::Clock).1 as f32);
+        let clock = self.turn(Rect::from_min_size(Vec2::ZERO, room), Rect::from_min_size(room - size, size));
+        let all = (0..columns).flat_map(|column| (0..rows).map(move |row| (column, row)));
+        all.filter(|cell| self.cell_place(*cell).shrink(6.0).intersects(clock)).collect()
+    }
+
     fn cell_at(&self, at: Vec2) -> Cell {
         let (cell, (columns, rows)) = (self.cell_size(), self.grid());
         let left = if self.language.starts_right() { self.icons_room().x - at.x } else { at.x };
@@ -298,12 +312,13 @@ impl Shell {
         if self.desk.room.is_none() {
             return;
         }
-        let (grid, is_sorted) = (self.grid(), self.style.icons_sorted);
+        let (grid, is_sorted, by_hand) = (self.grid(), self.style.icons_sorted, self.cells_of_clock());
         let own = &mut self.desk;
         own.items.retain(|item| item.key != MORE);
         let keys: Vec<&str> = own.items.iter().map(|item| item.key.as_str()).collect();
         let none = HashMap::new();
-        let (places, more) = desk::arrange_all(&keys, if is_sorted { &none } else { &own.cells }, grid);
+        let (places, more) =
+            desk::arrange_all(&keys, if is_sorted { &none } else { &own.cells }, grid, &by_hand);
         own.places = places;
         own.turn += 1;
         // What is new stays where it came. What stands elsewhere only because this screen is too small

@@ -6,6 +6,7 @@ use crate::files;
 use crate::system::ask;
 use rustix::event::{PollFd, PollFlags};
 use rustix::fs::{Access, inotify};
+use std::cell::RefCell;
 use std::collections::HashMap;
 use std::ffi::{OsStr, OsString};
 use std::fs::File;
@@ -288,8 +289,24 @@ fn sort(items: &mut [Item], order: Order) {
             Order::Date => u64::MAX - item.time.max(0) as u64,
             _ => 0,
         };
-        (!is_folder, mime, number, apps::dictionary(item.name.as_deref().unwrap_or_default()))
+        (!is_folder, mime, number, in_order(item.name.as_deref().unwrap_or_default()))
     });
+}
+
+/// The name for an order in which 2 comes before 10.
+fn in_order(name: &str) -> String {
+    let mut all = String::new();
+    let name = apps::dictionary(name);
+    let mut rest = name.as_str();
+    while let Some(start) = rest.find(|letter: char| letter.is_ascii_digit()) {
+        let end =
+            rest[start..].find(|letter: char| !letter.is_ascii_digit()).map_or(rest.len(), |end| start + end);
+        let number = rest[start..end].trim_start_matches('0');
+        // A longer number is a larger one. No name has more than 255 letters.
+        all.push_str(&format!("{}{:03}{number}", &rest[..start], number.len()));
+        rest = &rest[end..];
+    }
+    all + rest
 }
 
 fn item(path: PathBuf, facts: &Facts, languages: &[&str]) -> Item {
@@ -528,6 +545,8 @@ pub struct Watch {
     changes: OwnedFd,
     /// The number of the folder of the settings among those that are watched.
     settings: Option<i32>,
+    /// As long as there is no trash, the folder in which it or one above it will be, and the name of that.
+    above_trash: RefCell<Option<(i32, OsString)>>,
     mounts: File,
 }
 
@@ -539,7 +558,12 @@ impl Watch {
         let settings = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config"));
         let on = inotify::WatchFlags::MOVED_TO | inotify::WatchFlags::ONLYDIR;
         let settings = settings.and_then(|settings| inotify::add_watch(&changes, &settings, on).ok());
-        let watch = Self { changes, settings, mounts: File::open("/proc/self/mountinfo")? };
+        let watch = Self {
+            changes,
+            settings,
+            above_trash: RefCell::default(),
+            mounts: File::open("/proc/self/mountinfo")?,
+        };
         watch.follow_folder();
         Ok(watch)
     }
@@ -551,10 +575,32 @@ impl Watch {
         if let Some(folder) = folder() {
             _ = inotify::add_watch(&self.changes, &folder, on | On::MOVE_SELF | On::ONLYDIR);
         }
-        // The trash looks different when something is in it. The first file that goes there makes its folder.
+        // The trash looks different when something is in it.
         if let Some(trash) = files::trash_folder() {
-            let on = On::CREATE | On::DELETE | On::MOVE | On::ONLYDIR;
-            _ = inotify::add_watch(&self.changes, trash.join("files"), on);
+            self.follow_trash(&trash.join("files"));
+        }
+    }
+
+    /// The first file that goes there makes the folder.
+    fn follow_trash(&self, files: &Path) {
+        use inotify::WatchFlags as On;
+        let on = On::CREATE | On::DELETE | On::MOVE | On::ONLYDIR;
+        // One folder after the other can come while this looks for them.
+        for _ in files.ancestors() {
+            self.above_trash.take();
+            if inotify::add_watch(&self.changes, files, on).is_ok() {
+                return;
+            }
+            let mut above = files.ancestors().zip(files.ancestors().skip(1));
+            let found = above.find_map(|(next, folder)| {
+                let number = inotify::add_watch(&self.changes, folder, On::CREATE | On::ONLYDIR).ok()?;
+                Some((next, (number, next.file_name()?.to_os_string())))
+            });
+            let Some((next, above)) = found else { return };
+            self.above_trash.replace(Some(above));
+            if !next.exists() {
+                return;
+            }
         }
     }
 
@@ -571,7 +617,13 @@ impl Watch {
         while let Ok(event) = news.next() {
             // Much is written in the folder of the settings that is nothing for the desktop.
             let is_file = event.file_name().is_some_and(|name| name.to_bytes() == b"user-dirs.dirs");
-            is_new |= Some(event.wd()) != self.settings || is_file;
+            is_new |= match (&*self.above_trash.borrow(), event.file_name()) {
+                _ if Some(event.wd()) == self.settings => is_file,
+                (Some((above, next)), Some(name)) if event.wd() == *above => {
+                    name.to_bytes() == next.as_bytes()
+                }
+                _ => true,
+            };
         }
         if is_new {
             self.follow_folder();
@@ -587,6 +639,14 @@ mod tests {
 
     fn cells(all: &[(&str, Cell)]) -> HashMap<String, Cell> {
         all.iter().map(|(key, cell)| (key.to_string(), *cell)).collect()
+    }
+
+    #[test]
+    fn numbers_in_names_are_numbers() {
+        let mut names = ["note 10", "Note 2", "note 1b", "note", "note 002", "note 1", "10", "9", "a"];
+        names.sort_by_cached_key(|name| in_order(name));
+        assert_eq!(names, ["9", "10", "a", "note", "note 1", "note 1b", "Note 2", "note 002", "note 10"]);
+        assert_eq!(in_order(&"9".repeat(255)).len(), 258);
     }
 
     #[test]
@@ -646,11 +706,11 @@ mod tests {
     #[test]
     fn everything_finds_a_cell_and_keeps_it() {
         let had = cells(&[("b", (1, 1)), ("far", (9, 9))]);
-        let found = arrange(&["a", "b", "far", "c"], &had, (2, 2));
+        let found = arrange(&["a", "b", "far", "c"], &had, (2, 2), &[]);
         assert_eq!(found, [Some((0, 0)), Some((1, 1)), Some((0, 1)), Some((1, 0))]);
         // One too many, and two that want the same.
         let had = cells(&[("a", (0, 0)), ("b", (0, 0))]);
-        assert_eq!(arrange(&["a", "b", "c"], &had, (1, 2)), [Some((0, 0)), Some((0, 1)), None]);
+        assert_eq!(arrange(&["a", "b", "c"], &had, (1, 2), &[]), [Some((0, 0)), Some((0, 1)), None]);
     }
 
     #[test]
@@ -714,7 +774,12 @@ mod tests {
                 inotify::init(inotify::CreateFlags::NONBLOCK | inotify::CreateFlags::CLOEXEC).unwrap();
             let on = inotify::WatchFlags::CREATE | inotify::WatchFlags::MOVED_TO;
             let number = inotify::add_watch(&changes, folder, on).unwrap();
-            Watch { changes, settings: Some(number), mounts: File::open("/proc/self/mountinfo").unwrap() }
+            Watch {
+                changes,
+                settings: Some(number),
+                above_trash: Default::default(),
+                mounts: File::open("/proc/self/mountinfo").unwrap(),
+            }
         };
         let folder = std::env::temp_dir().join(format!("undora-watch-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
@@ -727,6 +792,21 @@ mod tests {
         let desktop = Watch { settings: None, ..watch(&folder) };
         std::fs::write(folder.join("new"), "").unwrap();
         assert!(desktop.has_changed());
+        let (quiet, home) = (folder.join("quiet"), folder.join("home"));
+        std::fs::create_dir(&quiet).unwrap();
+        std::fs::create_dir(&home).unwrap();
+        // The trash is not there at first, and its folders come one right after the other.
+        let trash = Watch { settings: None, ..watch(&quiet) };
+        let files = home.join("share/Trash/files");
+        trash.follow_trash(&files);
+        std::fs::write(home.join("noise"), "").unwrap();
+        assert!(!trash.has_changed());
+        std::fs::create_dir_all(&files).unwrap();
+        assert!(trash.has_changed());
+        trash.follow_trash(&files);
+        assert!(trash.above_trash.borrow().is_none());
+        std::fs::write(files.join("first"), "").unwrap();
+        assert!(trash.has_changed());
         std::fs::remove_dir_all(folder).unwrap();
     }
 }
