@@ -13,6 +13,8 @@ pub(super) struct Form {
     /// The picture for the name that is typed, and others with such a name.
     picture: Option<PathBuf>,
     pictures: Vec<(String, PathBuf)>,
+    /// Whether the keyboard goes to the first field.
+    is_new: bool,
     /// Why it was not kept.
     error: String,
     /// The program that is not there.
@@ -45,6 +47,7 @@ impl Shell {
                     now,
                     is_changed,
                     pictures: Vec::new(),
+                is_new: true,
                     error: String::new(),
                     missing: String::new(),
                 });
@@ -154,7 +157,11 @@ impl Shell {
             ui.allocate(vec2(all, field.rect.height() + GAP));
             field.inner
         };
-        field(ui, Word::AppName, &mut form.now.name, String::new());
+        let name = field(ui, Word::AppName, &mut form.now.name, String::new());
+        if std::mem::take(&mut form.is_new) {
+            ui.ctx.set_focus(Some(name.id));
+            ui.ctx.request_repaint();
+        }
         let missing = match form.missing.as_str() {
             "" => String::new(),
             name => self.say(Word::NoProgram).replace("{}", name),

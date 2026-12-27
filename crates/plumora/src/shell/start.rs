@@ -364,21 +364,23 @@ impl Shell {
         self.menu.marked = next;
     }
 
-    /// Puts a favorite at the place of another one. Those that are not installed keep their neighbours.
     fn move_favorite(&mut self, from: usize, to: usize) {
-        let shown = self.favorites();
-        let (Some(one), Some(other)) = (shown.get(from), shown.get(to)) else { return };
-        if one.id == other.id {
-            return;
+        if let Some(sorted) = self.sorted_favorites(from, to) {
+            (self.menu.favorites, self.menu.found) = (sorted, None);
+            self.keep_favorites();
         }
+    }
+
+    /// The favorites with one at the place of another. Those that are not installed keep their neighbours.
+    fn sorted_favorites(&self, from: usize, to: usize) -> Option<Vec<String>> {
+        let shown = self.favorites();
+        let (one, other) = (shown.get(from)?, shown.get(to).filter(|_| from != to)?);
         let place = |all: &[String], id: &str| all.iter().position(|known| known == id);
         let mut all = self.menu.favorites.clone();
-        let Some(now) = place(&all, &one.id) else { return };
-        let id = all.remove(now);
-        let Some(next) = place(&all, &other.id) else { return };
+        let id = all.remove(place(&all, &one.id)?);
+        let next = place(&all, &other.id)?;
         all.insert(if to > from { next + 1 } else { next }, id);
-        self.menu.favorites = all;
-        self.keep_favorites();
+        Some(all)
     }
 
     fn show_found(&mut self, ui: &mut Ui, list: Rect, found: &Found, has_moved: bool) {
@@ -620,4 +622,102 @@ fn drag_spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect) -> Response {
     ui.focusable(&r);
     ui.focus_ring(id, place, 12.0);
     r
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::shell::tests::frame;
+    use alovira::input::Event;
+
+    fn shell(ids: &[&str]) -> Shell {
+        let mut shell = Shell { open: Some(View::Start), language: Language::new(0), ..Default::default() };
+        shell.screen = (1366, 768);
+        shell.apps = ids.iter().map(|id| App::unknown(id, id, None)).collect();
+        shell.menu.favorites = ids.iter().map(|id| id.to_string()).collect();
+        shell
+    }
+
+    fn context() -> Context {
+        Context::new(alovira::text::TextEngine::new())
+    }
+
+    fn press(shell: &mut Shell, ctx: &mut Context, keys: &[Key]) {
+        for key in keys {
+            frame(shell, ctx, View::Start, vec![Event::Key(*key)]);
+        }
+    }
+
+    #[test]
+    fn what_is_typed_before_the_first_picture_is_not_lost() {
+        let (mut shell, mut ctx) = (shell(&["paint"]), context());
+        let events = ["p", "a"].map(|text| Event::Text(text.to_string())).to_vec();
+        frame(&mut shell, &mut ctx, View::Start, events);
+        frame(&mut shell, &mut ctx, View::Start, vec![Event::Text("i".to_string())]);
+        frame(&mut shell, &mut ctx, View::Start, Vec::new());
+        assert_eq!(shell.search, "pai");
+    }
+
+    #[test]
+    fn the_arrows_reach_the_list_and_the_shelves() {
+        let (mut shell, mut ctx) = (shell(&["a", "b", "c", "d", "e"]), context());
+        frame(&mut shell, &mut ctx, View::Start, Vec::new());
+        // The first key only shows where the keyboard is.
+        press(&mut shell, &mut ctx, &[Key::Down]);
+        assert_eq!((shell.menu.marked, shell.menu.is_chosen), (0, true));
+        press(&mut shell, &mut ctx, &[Key::Right, Key::Down]);
+        assert_eq!(shell.menu.marked, 3);
+        press(&mut shell, &mut ctx, &[Key::Left, Key::Left]);
+        assert!(shell.menu.on_shelves);
+        press(&mut shell, &mut ctx, &[Key::Down, Key::Right]);
+        assert_eq!((shell.shelf, shell.menu.on_shelves, shell.menu.marked), (Shelf::All, false, 0));
+
+        // From right to left they are the other way round.
+        shell.language = Language::new(2);
+        press(&mut shell, &mut ctx, &[Key::Left]);
+        assert_eq!(shell.menu.marked, 1);
+    }
+
+    #[test]
+    fn a_favorite_goes_to_another_place() {
+        let mut shell = shell(&["a", "b", "c", "d"]);
+        // One that is not installed now stays where it is.
+        shell.menu.favorites.insert(1, "gone".to_string());
+        shell.menu.favorites = shell.sorted_favorites(0, 2).unwrap();
+        assert_eq!(shell.menu.favorites, ["gone", "b", "c", "a", "d"]);
+        shell.menu.favorites = shell.sorted_favorites(3, 0).unwrap();
+        assert_eq!(shell.menu.favorites, ["gone", "d", "b", "c", "a"]);
+        assert!(shell.sorted_favorites(1, 1).is_none() && shell.sorted_favorites(1, 9).is_none());
+        assert_eq!(read_favorites(Some(" a \n\nb\n".to_string())), ["a", "b"]);
+        assert!(read_favorites(None).len() > 3 && read_favorites(Some(String::new())).is_empty());
+    }
+
+    #[test]
+    fn a_menu_with_nothing_in_it_can_be_used() {
+        let (mut shell, mut ctx) = (shell(&[]), context());
+        for style in [true, false] {
+            (shell.style.menu_favorites, shell.style.menu_places, shell.style.menu_recent) = (style, style, style);
+            shell.shelf = shell.shown_shelves()[0].1;
+            press(&mut shell, &mut ctx, &[Key::Down, Key::Up, Key::Left, Key::Right, Key::PageDown, Key::Enter]);
+            assert!(shell.offer_by_key());
+            frame(&mut shell, &mut ctx, View::Start, Vec::new());
+            assert!(shell.menu.offer.is_none() && shell.open == Some(View::Start));
+        }
+        assert_eq!(shell.shown_shelves().len(), 1);
+    }
+
+    #[test]
+    fn escape_closes_first_what_is_on_top() {
+        let (mut shell, mut ctx) = (shell(&["a", "b"]), context());
+        press(&mut shell, &mut ctx, &[Key::Down]);
+        assert!(shell.offer_by_key());
+        frame(&mut shell, &mut ctx, View::Start, Vec::new());
+        while shell.worker.is_busy("offer") {
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        shell.hear();
+        assert!(shell.menu.offer.is_some());
+        assert!(shell.step_back() && shell.menu.offer.is_none());
+        assert!(!shell.step_back());
+    }
 }

@@ -167,6 +167,13 @@ impl Shell {
         let top = field.rect.max.y + 10.0;
         let list = Rect::from_min_max(vec2(area.min.x, top), vec2(area.max.x, area.max.y - FOOT - 6.0));
         let offers = self.runner.offers();
+        let is_empty = offers.is_empty() && self.runner.text.is_empty() && self.runner.history.is_empty();
+        if is_empty {
+            let middle = list.center();
+            ui.painter().icon(middle - vec2(0.0, 18.0), 44.0, icons::TERMINAL, quiet.fade(0.5));
+            let note = Rect::from_center_size(middle + vec2(0.0, 30.0), vec2(list.width() - 60.0, 36.0));
+            write(ui, note, self.say(Word::RunNote), TextStyle::new(12.5).max_lines(2), quiet, 0.5);
+        }
         let mut chosen = None;
         let has_moved = std::mem::take(&mut self.runner.is_new);
         ui.at(Id::new("lines"), list, |ui| {
@@ -237,6 +244,9 @@ impl Shell {
                 self.worker.tell("keep history", || commands::keep_history(&[]));
             }
             left -= wide + 8.0;
+        }
+        if is_empty {
+            return;
         }
         let note = self.turn(foot, rect(foot.min.x + 4.0, foot.min.y, left - 4.0, foot.height()));
         self.label(ui, note, self.say(Word::RunNote), TextStyle::new(12.0).max_lines(2), quiet);
