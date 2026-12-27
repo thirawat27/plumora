@@ -850,4 +850,18 @@ mod tests {
             assert_eq!(page_of_portal(page), "http://nmcheck.gnome.org/", "{page}");
         }
     }
+
+    #[test]
+    fn everything_in_the_list_can_be_heard() {
+        let shell = &mut with(world::tests::at_home());
+        told::tests::go_through(shell, View::Quick);
+        for net in shell.networks.lists.nets.clone() {
+            let entry = Entry::Net(net.ssid.clone(), net.guard);
+            shell.networks.failure = Some((entry.clone(), Failure::Refused));
+            shell.networks.chosen = Some(entry);
+            told::tests::go_through(shell, View::Quick);
+        }
+        shell.networks.chosen = Some(Entry::Hidden);
+        told::tests::go_through(shell, View::Quick);
+    }
 }

@@ -211,4 +211,9 @@ mod tests {
         shell.follow_hands(&Hands::default());
         assert!(!shell.access.hover && shell.access.next == 0);
     }
+
+    #[test]
+    fn the_kinds_of_a_click_have_names() {
+        told::tests::go_through(&mut told::tests::desktop(), View::Clicks);
+    }
 }

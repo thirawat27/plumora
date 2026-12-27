@@ -49,6 +49,7 @@ pub enum Word {
     DiskIsGone,
     SystemSays,
     ChoosePassword,
+    NeedReader,
 }
 
 impl Word {
@@ -91,6 +92,7 @@ impl Word {
             Self::DiskIsGone => ["The disk could not be read or written. Plug it in again, then try once more.", "อ่านหรือเขียนดิสก์ไม่ได้ ถอดแล้วเสียบใหม่ จากนั้นลองอีกครั้ง", "تعذّرت القراءة من القرص أو الكتابة عليه. أعد توصيله ثم حاول مجددًا.", "Der Datenträger ließ sich nicht lesen oder beschreiben. Stecken Sie ihn neu an und versuchen Sie es noch einmal.", "No se pudo leer o escribir en el disco. Vuelva a conectarlo e inténtelo otra vez.", "Impossible de lire ou d’écrire sur le disque. Rebranchez-le, puis réessayez.", "Disk tidak dapat dibaca atau ditulis. Colokkan lagi, lalu coba sekali lagi.", "Il disco non può essere letto o scritto. Ricollegalo e riprova.", "ディスクを読み書きできませんでした。接続し直してからもう一度試してください。", "디스크를 읽거나 쓸 수 없습니다. 다시 연결한 뒤 한 번 더 시도하세요.", "Não foi possível ler ou gravar no disco. Conecte-o de novo e tente outra vez.", "Не удалось прочитать диск или записать на него. Подключите его заново и попробуйте ещё раз.", "Không đọc hoặc ghi được đĩa. Hãy cắm lại rồi thử lần nữa.", "无法读写磁盘。请重新插入，然后再试一次。"],
             Self::SystemSays => ["What the system says", "ข้อความจากระบบ", "ما يقوله النظام", "Was das System meldet", "Lo que dice el sistema", "Ce que dit le système", "Pesan dari sistem", "Che cosa dice il sistema", "システムのメッセージ", "시스템 메시지", "O que o sistema diz", "Сообщение системы", "Thông báo của hệ thống", "系统信息"],
             Self::ChoosePassword => ["Choose a password first", "ตั้งรหัสผ่านก่อน", "اختر كلمة مرور أولًا", "Wählen Sie zuerst ein Passwort", "Elija primero una contraseña", "Choisissez d’abord un mot de passe", "Pilih kata sandi dahulu", "Scegli prima una password", "先にパスワードを決めてください", "먼저 암호를 정하세요", "Escolha primeiro uma senha", "Сначала придумайте пароль", "Hãy đặt mật khẩu trước", "请先设置密码"],
+            Self::NeedReader => ["The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?", "โปรแกรมอ่านหน้าจอ “Orca” อ่านสิ่งที่อยู่บนหน้าจอออกเสียง แต่ยังไม่ได้ติดตั้ง ติดตั้งเลยไหม", "يقرأ قارئ الشاشة “Orca” ما يظهر على الشاشة بصوت عالٍ، وهو غير مثبت بعد. هل تريد تثبيته؟", "Der Bildschirmleser „Orca“ liest vor, was auf dem Bildschirm steht. Er ist noch nicht installiert. Installieren?", "El lector de pantalla «Orca» lee en voz alta lo que hay en la pantalla. Aún no está instalado. ¿Instalarlo?", "Le lecteur d’écran « Orca » lit à voix haute ce qui est à l’écran. Il n’est pas encore installé. L’installer ?", "Pembaca layar “Orca” membacakan isi layar. Program ini belum terpasang. Pasang?", "Il lettore dello schermo «Orca» legge ad alta voce ciò che è sullo schermo. Non è ancora installato. Installarlo?", "スクリーンリーダー「Orca」は画面の内容を読み上げます。まだインストールされていません。インストールしますか？", "화면 읽기 프로그램 “Orca”는 화면의 내용을 소리 내어 읽어 줍니다. 아직 설치되지 않았습니다. 설치할까요?", "O leitor de tela “Orca” lê em voz alta o que está na tela. Ainda não está instalado. Instalar?", "Программа «Orca» читает вслух то, что на экране. Она ещё не установлена. Установить?", "Trình đọc màn hình “Orca” đọc to những gì trên màn hình. Chương trình chưa được cài. Cài ngay?", "屏幕阅读器“Orca”会朗读屏幕上的内容，目前尚未安装。要安装吗？"],
         }
     }
 
@@ -179,6 +181,7 @@ mod tests {
             DiskIsGone,
             SystemSays,
             ChoosePassword,
+            NeedReader,
         ] {
             assert!(word.all().iter().all(|text| !text.contains("{}") && !text.is_empty()), "{word:?}");
         }

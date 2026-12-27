@@ -323,6 +323,9 @@ impl Shell {
     }
 
     fn accessibility_page(&self, card: Add) {
+        let is_there = crate::reader::is_installed();
+        let note = if is_there { Word::ReaderNote } else { Word::ReaderMissing };
+        card(self.rows([Act::ScreenReader]), Some(note));
         card(self.rows([Act::TextSize]), Some(Word::TextNote));
         card(self.rows([Act::PointerSize, Act::FindPointer, Act::Contrast, Act::Animations]), None);
         let hands = &self.settings.hands;
@@ -923,5 +926,58 @@ mod tests {
                 assert!(!shell.pages_for(&shell.say(word).to_lowercase()).is_empty(), "{word:?}");
             }
         }
+    }
+
+    #[test]
+    fn every_page_can_be_heard_and_reached_with_the_keyboard() {
+        let mode = system::Mode { size: (1366, 768), rate: 60_000 };
+        let screen = |name: &str| Screen {
+            name: name.to_string(),
+            title: name.to_string(),
+            on: true,
+            modes: vec![mode],
+            mode: Some(mode),
+            scale: 100,
+            ..Default::default()
+        };
+        let device = |name: &str| Device { number: String::new(), name: name.to_string(), chosen: true };
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        let all: Vec<Page> = shell.pages_for("").iter().map(|(page, ..)| *page).collect();
+        for page in all.iter().chain(BELOW.iter().map(|(page, _)| page)) {
+            // Not by `turn_to`, which asks this computer about itself.
+            (shell.settings.page, shell.settings.list) = (*page, None);
+            (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
+            shell.settings.sound = [vec![device("Speakers")], vec![device("Microphone")]];
+            shell.settings.openers = KINDS.iter().map(|_| Doers::default()).collect();
+            (shell.settings.text_size, shell.settings.read) = (100, Some(*page));
+            let parts = told::tests::go_through(&mut shell, View::Settings);
+            if *page == Page::Accessibility {
+                let (now, ends) = told::tests::slider(&parts, "Text size");
+                assert_eq!((now, ends.place(ends.0), ends.place(ends.1)), (100.0, 0.0, 1.0));
+            }
+            // More than the list of the pages and the way out.
+            let more = parts.iter().rposition(|part| part.node.name == "Close").unwrap();
+            assert!(parts.len() > more + 1, "{page:?} says nothing");
+        }
+    }
+
+    #[test]
+    fn every_list_can_be_heard() {
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        for act in [Act::Font, Act::Layout, Act::Language, Act::Startup(0), Act::DateForm, Act::Opener(0)] {
+            shell.settings.page = Page::Language;
+            shell.settings.fonts = ["Noto Sans", "Noto Serif"]
+                .map(|name| crate::letters::Family { name: name.to_string(), fits: true, is_even: false })
+                .to_vec();
+            (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
+            shell.settings.read = Some(Page::Language);
+            told::tests::go_through(&mut shell, View::Settings);
+        }
+        shell.settings.list = None;
+        shell.settings.search = "text".to_string();
+        let parts = told::tests::go_through(&mut shell, View::Settings);
+        assert!(parts.iter().any(|part| part.is_news));
     }
 }

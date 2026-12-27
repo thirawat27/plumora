@@ -175,6 +175,7 @@ pub enum Act {
     TextSize,
     PointerSize,
     Contrast,
+    ScreenReader,
     UseScreen,
     Mode,
     Scale,
@@ -525,6 +526,7 @@ impl Shell {
             // A field has a ground of its own only on glass; here nobody would see where it is.
             ui.surface.glass = true;
             let field = ui.add(TextField::new(hint, &mut self.settings.search).search().width(SIDE));
+            told::is_search(ui, &field);
             entered = field.submitted(ui);
         });
         let side =
@@ -547,6 +549,7 @@ impl Shell {
         if self.settings.list.is_some() || above.is_some() {
             let place = self.turn(body, rect(body.min.x, body.min.y, 34.0, 34.0));
             let r = spot(ui, "back", place, false);
+            named(ui, &r, self.say(Word::Back));
             let way = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             ui.painter().icon(place.center(), 18.0, way, color);
             if r.clicked && self.settings.list.take().is_none() {
@@ -562,6 +565,7 @@ impl Shell {
         self.write(ui, self.turn(body, place), &title, bold, color);
         let place = self.turn(body, rect(body.max.x - 34.0, body.min.y, 34.0, 34.0));
         let r = spot(ui, "close", place, false);
+        named(ui, &r, self.say(Word::Close));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if r.clicked {
             self.open = None;

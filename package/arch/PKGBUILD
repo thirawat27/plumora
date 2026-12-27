@@ -19,7 +19,7 @@ optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of th
     'gammastep: night light' 'gvfs: network folders and the bin' 'gvfs-gphoto2: cameras'
     'gvfs-mtp: phones and players' 'mousepad: texts' 'networkmanager: networks'
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
-    'noto-fonts-emoji: emoji' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
+    'noto-fonts-emoji: emoji' 'orca: screen reader' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
     'qrencode: send to a phone' 'ristretto: pictures' 'swappy: draw on a screenshot'
     'switcheroo-control: the second graphics card'
     'tesseract: text out of a picture' 'tumbler: small pictures of files'

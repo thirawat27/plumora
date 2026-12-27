@@ -781,4 +781,13 @@ mod tests {
         let after = [Word::Cut, Word::Copy, Word::Rename, Word::ToTrash, Word::Properties];
         assert_eq!((lines.len(), &lines[2..]), (7, &after[..]));
     }
+
+    #[test]
+    fn the_icons_can_be_heard() {
+        let mut shell = desktop(&["a", "b"]);
+        shell.choose_only("a");
+        let parts = told::tests::go_through(&mut shell, View::Icons);
+        let marked = told::focus_of(&parts, None, View::Icons);
+        assert_eq!(parts.iter().find(|part| Some(part.node.id) == marked).unwrap().node.name, "a");
+    }
 }

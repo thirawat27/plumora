@@ -17,6 +17,8 @@ const F5: u32 = 63;
 /// With Shift the same as the menu key, for keyboards that do not have that one.
 const F10: u32 = 68;
 const MENU: u32 = 127;
+/// With Windows and Alt it starts the screen reader, also before the login.
+const R: u32 = 19;
 
 impl Desktop {
     /// Gives the pointer a picture, while it is over one of the views.
@@ -78,11 +80,15 @@ impl Desktop {
             self.refresh();
         } else if code == ESCAPE && self.shell.login.is_none() {
             self.shell.leave_naming();
-            if self.shell.open.take().is_none() {
+            let was_in_bar = std::mem::take(&mut self.shell.is_in_bar);
+            if self.shell.open.take().is_none() && !was_in_bar {
                 // What was open goes first, and the icons stay chosen.
                 self.shell.leave_icon();
             }
             self.refresh();
+        } else if typed == R && !again && self.shell.login.is_some() && self.is_reader_key() {
+            // In a session the compositor knows this key.
+            self.shell.toggle_reader();
         } else if (is_menu || matches!(code, F2 | F5)) && !again && self.are_icons_used() {
             // What opens is on the screen of the icons.
             self.come(self.icons_spot());
@@ -90,6 +96,10 @@ impl Desktop {
                 F2 => self.shell.rename_icon(),
                 F5 => self.shell.read_icons(),
                 _ => self.shell.offer_icon(),
+            }
+        } else if is_menu {
+            if !again {
+                self.press_menu();
             }
         } else if known_key(code) == Some(Key::Tab) && !held.shift && self.completes_line() {
             self.tell_open(Event::Key(COMPLETE));
@@ -132,15 +142,12 @@ impl Desktop {
 
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
-        if self.shell.popups.has_keys {
-            return self.tell(Some(View::Popups.into()), event);
-        }
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
-        self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
+        self.tell(self.keyboard_spot().or_else(icons), event);
     }
 
     fn are_icons_used(&self) -> bool {
-        self.shell.open.is_none() && self.shell.desk.has_keyboard
+        self.keyboard_spot().is_none() && self.shell.desk.has_keyboard
     }
 }
 
@@ -394,6 +401,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
                 desktop.hear_layout(group);
+                desktop.hold_modifiers(mods_depressed | mods_latched | mods_locked);
                 if let Some(keys) = &mut desktop.keys {
                     keys.hold(mods_depressed, mods_latched, mods_locked, group);
                     desktop.modifiers = keys.modifiers();
@@ -412,11 +420,13 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Enter { surface, .. } => {
                 let (spot, _) = desktop.on_icons(surface.data::<Spot>().copied(), Vec2::ZERO);
+                desktop.reach(spot);
                 desktop.shell.desk.has_keyboard = spot.is_some_and(|spot| spot.view == View::Icons);
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
+                desktop.reach(None);
                 let had_icons = std::mem::take(&mut desktop.shell.desk.has_keyboard);
                 // One that was closed does not count: the same view may be open elsewhere now.
                 let pane = desktop.panes.iter().find(|pane| pane.surface == surface);

@@ -1,7 +1,6 @@
 //! The messages in the panel, together for each program.
 
 use super::letter::Look;
-use super::popups::named;
 use super::*;
 use crate::notices::Message as Notice;
 use std::sync::Arc;
@@ -132,10 +131,7 @@ impl Shell {
         let count = (group.len() - FEW).to_string();
         let text = self.say(Word::MoreMessages).replace("{}", &count);
         let r = spot(ui, ("rest", key), row, false);
-        ui.describe(|| {
-            alovira::access::AccessNode::new(r.id, alovira::access::Role::Button, r.rect, text.as_str())
-                .expanded(is_open)
-        });
+        told::tell(ui, (r.id, r.rect), Role::Button, &text, |node| node.expanded(is_open));
         let accent = ui.ctx.theme.accent;
         let way = if is_open { icons::CHEVRON_UP } else { icons::CHEVRON_DOWN };
         if is_open {
@@ -175,5 +171,20 @@ mod tests {
             groups(&list).iter().map(|group| group.iter().map(|message| message.id).collect()).collect();
         assert_eq!(ids, [vec![5, 2], vec![4], vec![3, 1]]);
         assert!(groups(&[]).is_empty());
+    }
+
+    #[test]
+    fn every_message_can_be_heard() {
+        let message = |id: u32, title: &str| {
+            let sender = Sender { key: "mail".into(), name: "Mail".into(), ..Default::default() };
+            let text = crate::notices::Marked { text: "Text".into(), ..Default::default() };
+            let (title, is_ready) = (title.to_string(), true);
+            Arc::new(Notice { id, sender, title, text, is_ready, ..Default::default() })
+        };
+        let mut shell = Shell { reading: true, ..told::tests::desktop() };
+        shell.notices.list = vec![message(1, "One"), message(2, "Two")];
+        let parts = told::tests::go_through(&mut shell, View::Quick);
+        assert!(told::tests::has(&parts, Role::Button, "Two. Text"));
+        assert!(told::tests::has(&parts, Role::Button, "Remove all: Mail"));
     }
 }

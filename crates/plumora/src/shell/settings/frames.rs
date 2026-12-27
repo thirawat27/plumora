@@ -132,6 +132,7 @@ impl Shell {
         } else {
             (spot(ui, ("title button", button), place, false), ui.surface.text())
         };
+        named(ui, &r, self.say(BUTTONS[button].1));
         ui.painter().icon(place.center(), 16.0, SIGNS[button], ink);
         r.clicked
     }

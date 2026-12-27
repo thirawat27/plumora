@@ -49,6 +49,8 @@ pub struct Popups {
     spread: Option<String>,
     /// Where the cards are, for the pointer.
     pub places: Vec<Rect>,
+    /// What a screen reader shall say of them.
+    said: Vec<String>,
     /// Whether they have to be drawn again.
     pub is_changed: bool,
     /// Whether the keys go to the first message of the list, and whether Tab does the last step to it.
@@ -96,6 +98,10 @@ impl Popups {
             match wanted().find(|message| message.id == card.message.id) {
                 Some(message) => {
                     if message.turn != card.message.turn {
+                        // The state of a download would be read out all the time.
+                        if message.level.is_none() && words_of(message) != words_of(&card.message) {
+                            self.said.push(words_of(message));
+                        }
                         (card.message, card.left) = (message.clone(), message.time(self.seconds));
                         self.is_changed = true;
                     }
@@ -111,6 +117,7 @@ impl Popups {
         for message in wanted() {
             if !self.cards.iter().any(|card| card.message.id == message.id) {
                 let left = message.time(self.seconds);
+                self.said.push(words_of(message));
                 self.cards.insert(0, Card { message: message.clone(), left, gone: None });
                 self.is_changed = true;
             }
@@ -166,6 +173,13 @@ impl Popups {
     }
 }
 
+/// What a message says, and whose it is.
+fn words_of(message: &Notice) -> String {
+    let words = [&message.sender.name, &message.title, &message.text.text];
+    let words = words.into_iter().map(|text| text.trim()).filter(|text| !text.is_empty());
+    words.collect::<Vec<_>>().join(". ")
+}
+
 impl Card {
     fn shown(&self, others: usize) -> Shown {
         Shown { message: self.message.clone(), is_gone: self.gone.is_some(), others }
@@ -197,6 +211,10 @@ impl Shell {
         }
         let is_read = self.open == Some(View::Quick) && self.reading;
         let over = self.popups.follow(&self.notices.list, Instant::now(), self.still, is_read);
+        let said = std::mem::take(&mut self.popups.said);
+        if !said.is_empty() {
+            self.say_aloud(&said.join(". "));
+        }
         if !over.is_empty() {
             self.notices.rest(&over);
             self.popups.follow(&self.notices.list, Instant::now(), self.still, is_read);
@@ -364,7 +382,7 @@ impl Shell {
         let r = ui.interact(id, place, Sense::Click);
         ui.focusable(&r);
         ui.focus_ring(id, place.shrink(4.0), (corners - 4.0).max(0.0));
-        named(ui, &r, &format!("{}: {}. {}", message.sender.name, message.title, message.text.text));
+        named(ui, &r, &words_of(message));
         if r.hovered && message.has_default && message.is_open {
             ui.ctx.set_cursor(Cursor::Hand);
         }
@@ -418,11 +436,6 @@ impl Shell {
             (self.open, self.popups.has_keys) = (None, true);
         }
     }
-}
-
-/// Gives a button of ours its name for those who cannot see it.
-pub(super) fn named(ui: &mut Ui, r: &Response, name: &str) {
-    ui.describe(|| alovira::access::AccessNode::new(r.id, alovira::access::Role::Button, r.rect, name));
 }
 
 #[cfg(test)]
@@ -514,5 +527,28 @@ mod tests {
         assert!((3..12).contains(&places.len()), "{places:?}");
         assert!(places.iter().all(|place| place.max.y <= height as f32 && place.min.y >= 0.0));
         assert!(places.windows(2).all(|two| two[0].max.y <= two[1].min.y));
+    }
+
+    #[test]
+    fn a_message_is_read_out_once_and_its_buttons_have_names() {
+        let mut shell = told::tests::desktop();
+        shell.popups.seconds = 6;
+        let mut first = Notice::clone(&message(1, "Mail"));
+        first.actions = vec![("yes".into(), "Answer".into())];
+        shell.notices.list = vec![Arc::new(first.clone())];
+        shell.follow_notices();
+        assert!(shell.popups.said.is_empty(), "it was not given to the screen reader");
+        let mut said = |change: &dyn Fn(&mut Notice)| {
+            first.turn += 1;
+            change(&mut first);
+            shell.popups.follow(&[Arc::new(first.clone())], Instant::now(), true, false);
+            std::mem::take(&mut shell.popups.said)
+        };
+        assert!(said(&|_| {}).is_empty());
+        assert_eq!(said(&|message| message.title = "Bye".into()), ["Mail. Bye"]);
+        // A download would say every step.
+        assert!(said(&|message| (message.level, message.title) = (Some(3), "3%".into())).is_empty());
+        let parts = told::tests::go_through(&mut shell, View::Popups);
+        assert!(told::tests::has(&parts, Role::Button, "Answer"));
     }
 }

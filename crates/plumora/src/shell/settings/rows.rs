@@ -71,13 +71,14 @@ impl Shell {
                 }
             }
             Row::Pick(word, choices, act) => {
+                group(ui, place, self.say(word));
                 let end = self.name_of(ui, place, self.say(word));
                 if let Some(index) = self.one_of(ui, end, number, &choices) {
                     self.act(act, index);
                 }
             }
             Row::Slide(word, value, text, act) => {
-                if let Some(value) = self.show_slider(ui, place, number, (word, value, &text)) {
+                if let Some(value) = self.show_slider(ui, place, number, (word, value, &text, act)) {
                     self.slide(act, value);
                 }
             }
@@ -93,10 +94,12 @@ impl Shell {
             Row::Networks(_) => self.networks_on_page(ui, place),
             Row::Door(door) => self.door(ui, place, door),
             Row::Fact(name, fact) => {
+                passage(ui, number, place);
                 let end = self.name_of(ui, place, &name);
                 self.state_of(ui, end, &fact);
             }
             Row::Keys(shortcut) => {
+                passage(ui, number, place);
                 let end = self.name_of(ui, place, self.say(shortcut.word));
                 self.show_caps(ui, end, &shortcut.caps_now(&self.settings.mine.all));
             }
@@ -200,7 +203,7 @@ impl Shell {
         ui: &mut Ui,
         row: Rect,
         number: (usize, usize),
-        (word, value, text): (Word, f32, &str),
+        (word, value, text, act): (Word, f32, &str, Act),
     ) -> Option<f32> {
         let end = self.name_of(ui, row, self.say(word));
         let state = self.turn(end, rect(end.max.x - 64.0, end.min.y, 64.0, end.height()));
@@ -208,6 +211,9 @@ impl Shell {
         let before = value.clamp(0.0, 1.0);
         let (mut now, label) = (before, self.say(word));
         let slider = self.turn(end, rect(end.min.x, end.min.y, end.width() - 74.0, end.height()));
+        if let ends @ (_, 2.0..) = self.span(act) {
+            told::measure(ui, slider, ends);
+        }
         ui.at(Id::new(("slide", number)), slider, |ui| ui.add(Slider::new(label, &mut now, 0.0..=1.0)));
         (now != before).then_some(now)
     }
@@ -255,6 +261,7 @@ impl Shell {
     }
 
     fn how_full(&self, ui: &mut Ui, row: Rect, word: Word, part: f32, text: &str) {
+        passage(ui, ("full", word as usize), row);
         let end = self.name_of(ui, row, self.say(word));
         self.show_part(ui, end, part, text);
     }
@@ -272,6 +279,7 @@ impl Shell {
     /// Whether the new picture of the screen is good, for so many seconds.
     fn ask_to_keep(&mut self, ui: &mut Ui, row: Rect, number: (usize, usize), seconds: u64) {
         let text = format!("{} ({seconds})", self.say(Word::KeepScreen));
+        announce(ui, self.say(Word::KeepScreen));
         let place = rect(row.min.x + 16.0, row.min.y, row.width() - 260.0, row.height());
         let (style, color) = (TextStyle::new(13.5).max_lines(2), ui.surface.text());
         self.write(ui, self.turn(row, place), &text, style, color);
@@ -334,6 +342,7 @@ impl Shell {
 
     fn switch(&self, ui: &mut Ui, row: Rect, word: Word, on: bool) -> bool {
         let r = spot(ui, ("switch", word as usize), row, false);
+        is_a(ui, &r, Role::Switch, |node| node.toggled(on));
         let color = ui.surface.text();
         let text = self.turn(row, rect(row.min.x + 16.0, row.min.y, row.width() - 90.0, row.height()));
         self.write(ui, text, self.say(word), TextStyle::new(13.5).max_lines(2), color);
@@ -348,6 +357,19 @@ impl Shell {
         let along = ui.ctx.animate(id.with("along"), if on { 1.0 } else { 0.0 }, Motion::SMOOTH);
         let knob = self.turn(place, rect(place.min.x + 3.0 + 20.0 * along, place.min.y + 3.0, 18.0, 18.0));
         ui.painter().fill(knob, 9.0, Color::WHITE);
+    }
+
+    /// The arrows to the corners of the screen in words. Others are words already, or names of keys.
+    fn name_of_sign(&self, sign: &str) -> String {
+        let (high, side) = match sign {
+            "\u{2196}" => (Word::Above, Word::AtLeft),
+            "\u{2197}" => (Word::Above, Word::AtRight),
+            "\u{2199}" => (Word::Below, Word::AtLeft),
+            "\u{2198}" => (Word::Below, Word::AtRight),
+            "\u{2014}" => return self.say(Word::Nothing).to_string(),
+            _ => return sign.to_string(),
+        };
+        format!("{}, {}", self.say(high), self.say(side))
     }
 
     /// Buttons side by side, of which one is on. Returns the one that was clicked.
@@ -369,6 +391,7 @@ impl Shell {
         for (index, ((text, on), width)) in choices.iter().zip(share_width(&needs, part)).enumerate() {
             let place = self.turn(place, rect(x, place.min.y, width, place.height()));
             let (r, ink) = tile(ui, ("one of", name, index), place, *on);
+            told::tell(ui, (r.id, r.rect), Role::Radio, &self.name_of_sign(text), |node| node.selected(*on));
             label(ui, place.shrink(3.0), text, style(text), ink, 0.5);
             x += width + 6.0;
             if r.clicked {
@@ -380,6 +403,8 @@ impl Shell {
 
     fn more(&mut self, ui: &mut Ui, row: Rect) {
         let r = spot(ui, "more", row, false);
+        let is_open = self.shows_all();
+        is_a(ui, &r, Role::Button, |node| node.expanded(is_open));
         let accent = ui.ctx.theme.accent;
         let is_date = self.settings.list.is_some();
         let word = if is_date { Word::OwnForm } else { Word::More };

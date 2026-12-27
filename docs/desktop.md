@@ -24,7 +24,7 @@ The programs that belong to the system, such as backups and trying a program out
   of a laptop and the time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
 - Beside them are the signs of programs that run in the background, such as a chat. A click opens the program, a
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
-  are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
+  are behind the small arrow; one that calls for attention comes out. Super+Shift+B lists all of them for the keyboard.
   Old programs for X11 that only know the way before this one have no sign.
 
 **The start menu** opens with the Super key. It has your favorites, all programs, the categories, your folders with the
@@ -148,6 +148,17 @@ all of them: what you press acts on the screen with the pointer, and the others 
   resolution. What you choose under "Scale" stays.
 - For the same workspace on all screens, turn off "Each screen has its own workspaces".
 
+## With a screen reader
+
+**Orca reads the desktop aloud**: the bar, the menus, the settings, questions, messages and the login. Super+Alt+R starts
+and ends it, also at the login, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
+session. Plumora recommends the package `orca`; without it, the switch offers to install it.
+
+- **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
+  part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.
+- **Only Orca hears what you type** into other programs, and only while the switch is on: no program that merely asks, none
+  in a closed room, and nobody while the screen is locked.
+
 ## Without a keyboard
 
 **The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
@@ -213,7 +224,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Workspaces | How many and their names, whether the first one comes after the last, windows of this workspace only on the bar, dragging a window to the next one, and whether each screen has its own |
 | Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
 | Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
-| Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
+| Accessibility | The screen reader, the size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
@@ -263,7 +274,8 @@ Super is the key with the Windows logo on most keyboards.
 | Super+E | Files |
 | Ctrl+Alt+T | Terminal |
 | Super+L | Lock the screen |
-| Super+B | Programs in the background |
+| Super+B | To the bar and back |
+| Super+Shift+B | Programs in the background |
 | Super+V | Clipboard history |
 | Super+. | Emoji: the arrow keys and Enter type one into the window below |
 | Ctrl+Super+O | Keyboard on the screen |
@@ -287,6 +299,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+\`, Super+O, Super+Shift+O | Next screen, send the window there, swap two screens |
 | Super+P, Super+Shift+P | Stage, hold its picture |
 | Super+Plus, Super+Minus | Magnifier |
+| Super+Alt+R | Screen reader |
 | Super+F1 to F6 | The programs that you chose under "Shortcuts" |
 | Keys for sound and brightness | Change them, and show how far |
 | Keys for music | Pause and go on, the next one, the one before |

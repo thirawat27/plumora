@@ -179,6 +179,7 @@ impl Shell {
         let Some(turn) = thing.turn else { return };
         let switch = self.turn(row, rect(row.max.x - 70.0, row.min.y, 70.0, row.height()));
         let turned = spot(ui, ("turn thing", number), switch, false);
+        told::tell(ui, (turned.id, switch), Role::Switch, &thing.name, |node| node.toggled(thing.is_on));
         let place = self.turn(switch, rect(switch.max.x - 58.0, row.center().y - 12.0, 44.0, 24.0));
         self.show_switch(ui, turned.id, place, thing.is_on);
         if turned.clicked {

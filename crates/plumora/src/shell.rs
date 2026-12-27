@@ -8,6 +8,7 @@ use crate::style::{self, Style};
 use crate::words::{LANGUAGES, Language, Word};
 use crate::worker::Worker;
 use crate::{letters, look};
+use alovira::access::Role;
 use alovira::icons;
 use alovira::prelude::*;
 use std::cell::RefCell;
@@ -60,6 +61,7 @@ mod spaces;
 mod stage;
 mod start;
 mod timer;
+pub mod told;
 mod tray;
 
 pub use bar::show_battery;
@@ -75,7 +77,7 @@ pub use overview::Space;
 use paper::Output;
 pub use paper::{Painted, Paper, convert, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{decode_png, label, picture, read_png, spot, width_of, write};
+pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -83,6 +85,7 @@ pub use run::COMPLETE;
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
+use told::{announce, group, is_a, named, passage};
 pub use tray::{read_wishes, write_wishes};
 
 /// Space around everything that floats, in which its shadow falls.
@@ -201,6 +204,11 @@ pub struct Shell {
     strangers: RefCell<HashMap<String, Option<PathBuf>>>,
     pub wishes: Vec<Wish>,
     pub open: Option<View>,
+    /// Whether the bar has the keyboard.
+    pub is_in_bar: bool,
+    pub reader: crate::reader::Reader,
+    /// Whether the lock is before the screen, so that nothing may be read out.
+    pub is_locked: bool,
     pub dark: bool,
     /// Whether the rest of Undora OS is there, and not only its desktop on another Debian.
     whole: bool,
@@ -436,7 +444,7 @@ impl Shell {
             View::Settings => (920.0, 620.0),
             View::Level => (300.0, 52.0),
             View::Emoji => (430.0, 440.0),
-            View::Sheet => (900.0, 640.0),
+            View::Sheet => (900.0, 666.0),
             View::Run => run::SIZE,
             View::Board => self.board_size(),
             View::Tray => self.tray_size(),

@@ -178,10 +178,11 @@ impl Shell {
                             let row = rect(all.min.x, top, all.width(), LINE - 1.0);
                             let r = spot(ui, ("offer", index), row, false);
                             if offer.marked == Some(index) {
+                                told::is_at(ui, r.id);
                                 ui.painter().fill(row, 10.0, tint);
                             }
                             self.line(ui, row, *icon, text, color);
-                            ui.describe(|| AccessNode::new(r.id, Role::MenuItem, row, text.clone()));
+                            told::tell(ui, (r.id, row), Role::MenuItem, text, |node| node);
                             if r.clicked {
                                 chosen = Some(index);
                             }

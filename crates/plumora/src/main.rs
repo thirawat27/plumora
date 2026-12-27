@@ -4,6 +4,7 @@
 //! screen, so this program opens the surfaces and lets Alovira paint into them.
 #![cfg(target_os = "linux")]
 
+mod access;
 mod apps;
 mod awake;
 mod bus;
@@ -29,6 +30,7 @@ mod pictures;
 mod places;
 mod power;
 mod reactions;
+mod reader;
 mod recent;
 mod resources;
 mod setting;
@@ -141,6 +143,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                 | "emoji"
                 | "shortcuts"
                 | "keyboard"
+                | "bar"
+                | "screen-reader"
                 | "tray"
                 | "run"
                 | "drives"
@@ -166,7 +170,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, messages, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, drives, usual, read-again, lock-look <folder>, \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \

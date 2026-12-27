@@ -65,4 +65,6 @@ The release on GitHub takes its text from the section with the same version. Unt
 - The computer stays awake when you or a program want that. Times of their own for the cable and the battery, dimming
   before the screen goes dark, hibernation, the light of the keyboard, and the batteries of mouse, headset, phone and UPS
 - Programs that run in the background, such as a chat, have a sign on the bar with their menu. The settings say which
-  stand on the bar and which behind an arrow, and Super+B lists them all
+  stand on the bar and which behind an arrow, and Super+Shift+B lists them all
+- Blind people can use the desktop: Orca reads all of it, the login too, and starts with Super+Alt+R. Every part is reached
+  with the keyboard, the bar with Super+B

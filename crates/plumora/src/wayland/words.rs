@@ -43,6 +43,11 @@ impl Desktop {
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
             ["tray"] => self.shell.toggle_tray(),
+            ["bar"] => {
+                self.shell.leave_popups();
+                (self.shell.open, self.shell.is_in_bar) = (None, !self.shell.is_in_bar);
+            }
+            ["screen-reader"] => self.shell.toggle_reader(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
             ["read-again"] => self.shell.read_again(),

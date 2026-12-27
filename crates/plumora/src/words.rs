@@ -701,6 +701,18 @@ pub enum Word {
     Reply,
     SendReply,
     MoreMessages,
+    NextMonth,
+    LastMonth,
+    Play,
+    ForgetGroup,
+    Results,
+    OwnColor,
+    ToBar,
+    ScreenReader,
+    ReaderNote,
+    ReaderMissing,
+    /// A window of which only the button on the bar is seen.
+    IsPutAway,
 }
 
 impl Word {
@@ -1385,6 +1397,17 @@ impl Word {
             Self::Reply => ["Reply", "ตอบกลับ", "رد", "Antworten", "Responder", "Répondre", "Balas", "Rispondi", "返信", "답장", "Responder", "Ответить", "Trả lời", "回复"],
             Self::SendReply => ["Send", "ส่ง", "إرسال", "Senden", "Enviar", "Envoyer", "Kirim", "Invia", "送信", "보내기", "Enviar", "Отправить", "Gửi", "发送"],
             Self::MoreMessages => ["{} more", "อีก {} ข้อความ", "{} أخرى", "{} weitere", "{} más", "{} de plus", "{} lagi", "Altri {}", "ほか {} 件", "{}개 더", "Mais {}", "Ещё {}", "Thêm {}", "还有 {} 条"],
+            Self::NextMonth => ["Next month", "เดือนถัดไป", "الشهر التالي", "Nächster Monat", "Mes siguiente", "Mois suivant", "Bulan berikutnya", "Mese successivo", "次の月", "다음 달", "Próximo mês", "Следующий месяц", "Tháng sau", "下个月"],
+            Self::LastMonth => ["Previous month", "เดือนก่อนหน้า", "الشهر السابق", "Voriger Monat", "Mes anterior", "Mois précédent", "Bulan sebelumnya", "Mese precedente", "前の月", "이전 달", "Mês anterior", "Предыдущий месяц", "Tháng trước", "上个月"],
+            Self::Play => ["Play", "เล่น", "تشغيل", "Abspielen", "Reproducir", "Lire", "Putar", "Riproduci", "再生", "재생", "Reproduzir", "Воспроизвести", "Phát", "播放"],
+            Self::ForgetGroup => ["Forget this group", "ลืมกลุ่มนี้", "نسيان هذه المجموعة", "Diese Gruppe vergessen", "Olvidar este grupo", "Oublier ce groupe", "Lupakan kelompok ini", "Dimentica questo gruppo", "このグループを忘れる", "이 그룹 잊기", "Esquecer este grupo", "Забыть эту группу", "Quên nhóm này", "忘记此组"],
+            Self::Results => ["Results", "ผลลัพธ์", "النتائج", "Treffer", "Resultados", "Résultats", "Hasil", "Risultati", "結果", "결과", "Resultados", "Результаты", "Kết quả", "结果"],
+            Self::OwnColor => ["Your own color", "สีที่เลือกเอง", "لونك الخاص", "Eigene Farbe", "Color propio", "Couleur personnelle", "Warna sendiri", "Colore personale", "自分の色", "직접 고른 색", "Cor própria", "Свой цвет", "Màu riêng", "自选颜色"],
+            Self::ToBar => ["Go to the bar", "ไปที่แถบ", "الانتقال إلى الشريط", "Zur Leiste gehen", "Ir a la barra", "Aller à la barre", "Pergi ke bilah", "Vai alla barra", "バーに移動", "표시줄로 이동", "Ir para a barra", "Перейти к панели", "Đến thanh", "转到任务栏"],
+            Self::ScreenReader => ["Screen reader", "โปรแกรมอ่านหน้าจอ", "قارئ الشاشة", "Bildschirmleser", "Lector de pantalla", "Lecteur d’écran", "Pembaca layar", "Lettore dello schermo", "スクリーンリーダー", "화면 읽기 프로그램", "Leitor de tela", "Чтение с экрана", "Trình đọc màn hình", "屏幕阅读器"],
+            Self::ReaderNote => ["The screen reader Orca reads out what is on the screen.", "โปรแกรมอ่านหน้าจอ Orca จะอ่านสิ่งที่อยู่บนหน้าจอออกเสียง", "يقرأ قارئ الشاشة Orca ما يظهر على الشاشة بصوت مسموع.", "Der Bildschirmleser Orca liest vor, was auf dem Bildschirm steht.", "El lector de pantalla Orca lee en voz alta lo que hay en la pantalla.", "Le lecteur d’écran Orca lit à voix haute ce qui est à l’écran.", "Pembaca layar Orca membacakan apa yang ada di layar.", "Il lettore dello schermo Orca legge ad alta voce ciò che è sullo schermo.", "スクリーンリーダー Orca が画面の内容を読み上げます。", "화면 읽기 프로그램 Orca가 화면의 내용을 소리 내어 읽습니다.", "O leitor de tela Orca lê em voz alta o que está na tela.", "Программа Orca читает вслух то, что на экране.", "Trình đọc màn hình Orca đọc to những gì trên màn hình.", "屏幕阅读器 Orca 会朗读屏幕上的内容。"],
+            Self::ReaderMissing => ["The screen reader is not installed yet. Please install the package “orca”.", "ยังไม่ได้ติดตั้งโปรแกรมอ่านหน้าจอ โปรดติดตั้งแพ็กเกจ “orca”", "قارئ الشاشة غير مثبت بعد. يرجى تثبيت الحزمة “orca”.", "Der Bildschirmleser ist noch nicht installiert. Bitte das Paket „orca“ installieren.", "El lector de pantalla aún no está instalado. Instale el paquete «orca».", "Le lecteur d’écran n’est pas encore installé. Veuillez installer le paquet « orca ».", "Pembaca layar belum terpasang. Silakan pasang paket “orca”.", "Il lettore dello schermo non è ancora installato. Installare il pacchetto «orca».", "スクリーンリーダーはまだインストールされていません。パッケージ「orca」をインストールしてください。", "화면 읽기 프로그램이 아직 설치되지 않았습니다. “orca” 패키지를 설치해 주세요.", "O leitor de tela ainda não está instalado. Instale o pacote “orca”.", "Программа чтения с экрана ещё не установлена. Установите пакет «orca».", "Chưa cài trình đọc màn hình. Vui lòng cài gói “orca”.", "屏幕阅读器尚未安装。请安装软件包“orca”。"],
+            Self::IsPutAway => ["Put away", "ย่อเก็บอยู่", "مصغّرة", "Abgelegt", "Minimizada", "Réduite", "Dikecilkan", "Ridotta", "しまってあります", "최소화됨", "Minimizada", "Свёрнуто", "Đã thu nhỏ", "已最小化"],
         }
     }
 }

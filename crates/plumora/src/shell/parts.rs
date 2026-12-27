@@ -8,6 +8,15 @@ const SMALLEST: f32 = 0.8;
 
 /// A place that can be clicked, and shows when the pointer is over it.
 pub fn spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
+    let mut r = pointer_spot(ui, name, place, on);
+    ui.focusable(&r);
+    ui.focus_ring(r.id, place, 12.0);
+    told::tell_spot(ui, &mut r);
+    r
+}
+
+/// The same for what the keyboard and a screen reader have in another way.
+pub(super) fn pointer_spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
     let id = ui.name(name);
     let r = ui.interact(id, place, Sense::Click);
     if r.hovered {
@@ -23,8 +32,6 @@ pub fn spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> R
     let strength = ui.ctx.animate(id.with("light"), strength, Motion::SMOOTH);
     let color = ui.surface.fill().fade(strength);
     ui.painter().fill(place, 12.0, color);
-    ui.focusable(&r);
-    ui.focus_ring(id, place, 12.0);
     r
 }
 
@@ -58,7 +65,7 @@ pub(super) fn show_letters(ui: &mut Ui, place: Rect, letters: &str, ground: Colo
     ui.painter().fill(place, Corners::Capsule, ground);
     let size = if letters.chars().count() > 2 { 9.5 } else { 11.5 };
     let color = ui.surface.text();
-    write(ui, place, letters, TextStyle::new(size).weight(Weight::Bold).max_lines(1), color, 0.5);
+    draw_text(ui, place, letters, TextStyle::new(size).weight(Weight::Bold).max_lines(1), color, 0.5);
 }
 
 /// A picture from a file. It is read once for each view, because each has its own memory.
@@ -80,6 +87,12 @@ pub fn picture(ui: &mut Ui, path: &Path) -> Option<ImageId> {
 
 /// Text in the middle of a place: `side` is 0 at the left, 0.5 in the middle and 1 at the right.
 pub fn write(ui: &mut Ui, place: Rect, text: &str, style: TextStyle, color: Color, side: f32) {
+    told::tell_text(ui, place, text, &style);
+    draw_text(ui, place, text, style, color, side);
+}
+
+/// The same for letters that are only a picture, of which a screen reader says nothing.
+pub fn draw_text(ui: &mut Ui, place: Rect, text: &str, style: TextStyle, color: Color, side: f32) {
     // Without a width first: a line that is read from the right would stand at its end.
     let text = &with_its_number(text);
     let mut layout = ui.ctx.text.layout(text, &style, None);

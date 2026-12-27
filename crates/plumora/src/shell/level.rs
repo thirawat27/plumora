@@ -105,6 +105,20 @@ impl Shell {
             Level { muted, value, .. } if *muted || *value == 0.0 => icons::SPEAKER_MUTE,
             _ => icons::SPEAKER,
         };
+        let name = match level {
+            Level { sign: Some((_, name, _)), .. } => name,
+            Level { what: What::Light, .. } => self.say(Word::Brightness),
+            Level { what: What::Keys, .. } => self.say(Word::KeyLight),
+            _ => self.say(Word::Volume),
+        };
+        let state = match level {
+            Level { sign: Some((.., on)), .. } => {
+                self.say(if *on { Word::On } else { Word::Off }).to_string()
+            }
+            _ if level.muted => self.say(Word::Off).to_string(),
+            _ => format!("{:.0}%", level.value * 100.0),
+        };
+        announce(ui, &format!("{name}: {state}"));
         let sign = self.turn(area, rect(area.min.x, area.min.y, 24.0, area.height()));
         ui.painter().icon(sign.center(), 20.0, icon, color);
         if let Some((_, name, on)) = &level.sign {

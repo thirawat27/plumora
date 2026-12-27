@@ -1,7 +1,6 @@
 //! How the networks look, in the panel and on their page of the settings.
 
 use super::*;
-use alovira::access::{AccessNode, Role};
 
 const LINE: f32 = 50.0;
 const FIELD: f32 = 48.0;
@@ -203,7 +202,7 @@ impl Shell {
         let r = spot(ui, ("sign", name as usize), place, false);
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 18.0, icon, color);
-        ui.describe(|| AccessNode::new(r.id, Role::Button, place, self.say(name)));
+        named(ui, &r, self.say(name));
         r.clicked
     }
 
@@ -216,7 +215,7 @@ impl Shell {
             let inner = Rect::from_center_size(place.center(), vec2(18.0, 18.0));
             ui.at(Id::new("searching"), inner, |ui| ui.add(Spinner::new().diameter(18.0)));
             let name = self.say(Word::Searching);
-            ui.describe(|| AccessNode::new(Id::new("searching now"), Role::Label, place, name));
+            told::tell(ui, (Id::new("searching now"), place), Role::Label, name, |node| node);
         } else if self.sign_button(ui, place, icons::REFRESH, Word::SearchAgain) {
             self.search_networks();
         }
@@ -649,7 +648,7 @@ impl Shell {
                 let ink = if is_warning { color } else { ui.surface.text() };
                 self.write(ui, self.turn(row, place), &text, note_style(), ink);
                 let id = ui.name(("note", number));
-                ui.describe(|| AccessNode::new(id, Role::Label, row, text));
+                told::tell(ui, (id, row), Role::Label, &text, |node| node);
                 None
             }
             Piece::Fact(word, text) => {
@@ -722,9 +721,9 @@ impl Shell {
             }
         }
         let r = r?;
-        ui.describe(|| {
-            let role = if is_on.is_some() { Role::Switch } else { Role::Button };
-            let mut node = AccessNode::new(r.id, role, row, line.name).value(line.state);
+        let role = if is_on.is_some() { Role::Switch } else { Role::Button };
+        told::tell(ui, (r.id, row), role, &line.name, |node| {
+            let mut node = node.value(line.state);
             node.toggled = is_on;
             if matches!(line.end, End::Lock | End::Way(_)) { node.expanded(line.is_open) } else { node }
         });
@@ -769,7 +768,7 @@ impl Shell {
             let icon = if is_shown { icons::EYE_OFF } else { icons::EYE };
             ui.painter().icon(eye.center(), 19.0, icon, quiet);
             let name = self.say(Word::ShowPassword);
-            ui.describe(|| AccessNode::new(r.id, Role::Switch, eye, name).toggled(is_shown));
+            told::tell(ui, (r.id, eye), Role::Switch, name, |node| node.toggled(is_shown));
             if r.clicked {
                 self.networks.is_shown = !is_shown;
                 // Whoever looks at a password goes on typing.

@@ -248,7 +248,7 @@ impl Hands {
              <focus><followMouse>{}</followMouse></focus>\n  \
              <snapping><range>{range}</range></snapping>\n  \
              <mouse>\n    <doubleClickTime>{}</doubleClickTime>\n{}  </mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
-             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n{}{}  </plumora>\n  \
+             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <reader>{}</reader>\n{}{}  </plumora>\n  \
              <magnifier><width>{lens}</width><height>{high}</height><initScale>{:.2}</initScale></magnifier>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
@@ -269,6 +269,7 @@ impl Hands {
             yes(!crate::shell::is_still()),
             style.others,
             yes(style.screens),
+            yes(crate::reader::is_wanted()),
             frames::ours(style),
             self.help(),
             self.magnifier_size as f32 / 100.0,

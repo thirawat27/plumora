@@ -311,7 +311,7 @@ impl Shell {
         let mut text = rect(head.min.x + 12.0, head.min.y, head.width() - 24.0, head.height());
         if can_go_back {
             let r = spot(ui, "back", head, false);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, title.as_str()).expanded(true));
+            told::tell(ui, (r.id, r.rect), Role::Button, &title, |node| node.expanded(true));
             let way = if is_ltr { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
             let sign = self.turn(head, rect(head.min.x + 8.0, head.min.y, 18.0, head.height()));
             ui.painter().icon(sign.center(), 16.0, way, color);
@@ -429,16 +429,17 @@ impl Shell {
                 let main = if row.has_more() { at(0.0, end - 6.0) } else { place };
                 let r = spot(ui, ("sign", &known.owner, &known.path), main, is_chosen);
                 self.focus_chosen(ui, &r, is_chosen);
-                ui.describe(|| AccessNode::new(r.id, Role::MenuItem, r.rect, said(sign)));
+                told::tell(ui, (r.id, r.rect), Role::MenuItem, &said(sign), |node| {
+                    if row.has_more() { node.expanded(false) } else { node }
+                });
                 let drawn = Rect::from_center_size(at(10.0, 22.0).center(), Vec2::splat(DRAWN));
                 show_sign(ui, drawn, sign);
                 self.write(ui, at(42.0, end - 52.0), &sign.name, line_style(), color);
                 let mut deed = r.clicked.then_some((index, Deed::Use));
                 if row.has_more() {
                     let more = at(end - 4.0, 34.0);
-                    let r = spot(ui, ("more", &known.owner, &known.path), more, false);
-                    let name = format!("{}, {}", sign.name, self.say(Word::More));
-                    ui.describe(|| AccessNode::new(r.id, Role::MenuItem, r.rect, name).expanded(false));
+                    // With the keyboard it is the arrow to the side.
+                    let r = pointer_spot(ui, ("more", &known.owner, &known.path), more, false);
                     ui.painter().icon(more.center(), 16.0, way, color);
                     deed = r.clicked.then_some((index, Deed::More)).or(deed);
                 }
@@ -456,8 +457,7 @@ impl Shell {
                 if !line.is_off {
                     let r = spot(ui, ("line", index), place, is_chosen);
                     self.focus_chosen(ui, &r, is_chosen);
-                    ui.describe(|| {
-                        let node = AccessNode::new(r.id, Role::MenuItem, r.rect, line.label.as_str());
+                    told::tell(ui, (r.id, r.rect), Role::MenuItem, &line.label, |node| {
                         let node = if line.has_more { node.expanded(false) } else { node };
                         match line.mark {
                             Mark::Check(on) | Mark::Radio(on) => node.toggled(on),
@@ -722,5 +722,20 @@ pub mod tests {
         assert!(few.draws.draws.len() < 200, "{}", few.draws.draws.len());
         press(&mut shell, &mut ctx, Key::End);
         assert_eq!(shell.tray.popup.chosen, Some(999));
+    }
+
+    #[test]
+    fn a_menu_and_the_list_of_signs_can_be_heard() {
+        let on = Line { mark: Mark::Check(true), ..line(1, "Loud", None) };
+        let mut shell = with_menu(vec![on, line(2, "Quit", None)]);
+        shell.language = Language::new(0);
+        let parts = told::tests::go_through(&mut shell, View::Tray);
+        assert!(told::tests::has(&parts, Role::MenuItem, "Quit"));
+        let loud = parts.iter().find(|part| part.node.name == "Loud").unwrap();
+        assert_eq!(loud.node.toggled, Some(true));
+        shell.open = None;
+        shell.toggle_tray();
+        let parts = told::tests::go_through(&mut shell, View::Tray);
+        assert!(told::tests::has(&parts, Role::MenuItem, "Chat"));
     }
 }

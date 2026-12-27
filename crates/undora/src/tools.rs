@@ -273,8 +273,14 @@ pub fn clipboard() -> Result<String, String> {
 }
 
 /// Sets of packages that a person can add with one click. Only these: root installs them.
-const EXTRAS: [(&str, &str); 5] =
-    [("wine", "Wine"), ("wine32", "Wine"), ("ja", "Mozc"), ("ko", "Hangul"), ("zh", "Pinyin")];
+const EXTRAS: [(&str, &str); 6] = [
+    ("wine", "Wine"),
+    ("wine32", "Wine"),
+    ("ja", "Mozc"),
+    ("ko", "Hangul"),
+    ("zh", "Pinyin"),
+    ("orca", "Orca"),
+];
 
 /// The packages of a set. Each family has names of its own for some of them.
 fn packages(name: &str, family: Family) -> Vec<&'static str> {
@@ -284,6 +290,9 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         ("wine32", Family::Debian) => return vec!["wine", "wine64", "wine32:i386"],
         ("wine32", Family::Suse) => return vec!["wine", "wine-32bit"],
         ("wine" | "wine32", _) => return vec!["wine"],
+        // Orca alone has no voice: that is only recommended, and those are not installed here.
+        ("orca", Family::Debian) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", _) => return vec!["orca", "espeak-ng"],
         _ => {}
     }
     let typing = match name {
@@ -414,6 +423,18 @@ pub fn input(language: &str) -> Result<String, String> {
             .map_err(|error| format!("{}: {error}", profile.display()))?;
     }
     start_alone("fcitx5", &["-d", "-r"])?;
+    Ok(String::new())
+}
+
+/// Offers the screen reader where there is none, and turns it on as soon as it is there.
+pub fn screen_reader() -> Result<String, String> {
+    if !Path::new("/usr/bin/orca").exists() {
+        let is_wanted = dialog::ask("Orca", Word::NeedReader.say(), Word::Install.say(), Word::NotNow.say());
+        if !is_wanted || !add_with_window("orca")? {
+            return Ok(String::new());
+        }
+    }
+    start("plumora", &["setting", "screen-reader", "yes"])?;
     Ok(String::new())
 }
 

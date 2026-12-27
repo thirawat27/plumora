@@ -9,7 +9,6 @@ mod popup;
 mod wire;
 
 use super::*;
-use alovira::access::{AccessNode, Role};
 use bus::Service;
 use icon::Image;
 use item::{Place, Sign, Status};
@@ -245,7 +244,7 @@ impl Shell {
                 && matches!(self.tray.popup.levels.first(), Some(Level::Signs { .. }));
             let r = spot(ui, "tray", arrow, is_open);
             let name = self.say(Word::Tray);
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name).expanded(is_open));
+            told::tell(ui, (r.id, r.rect), Role::Button, name, |node| node.expanded(is_open));
             let sign = if self.style.bar_above { icons::CHEVRON_DOWN } else { icons::CHEVRON_UP };
             let color = ui.surface.text();
             ui.painter().icon(arrow.center(), 16.0, sign, color);
@@ -268,7 +267,7 @@ impl Shell {
             left += SIGN + label;
             let middle = middle_of(spot_place);
             let r = spot(ui, ("sign", &known.owner, &known.path), spot_place, self.shows_menu_of(&known));
-            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, said(&sign)));
+            named(ui, &r, &said(&sign));
             let drawn = self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, SIGN, place.height()));
             let drawn = lively(ui, &r, Rect::from_center_size(drawn.center(), Vec2::splat(DRAWN)));
             show_sign(ui, drawn, &sign);
