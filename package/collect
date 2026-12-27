@@ -17,23 +17,23 @@ cp -r "$project/files" "$root"
 # Not every system on which this is built keeps the rights of a file.
 find "$root" -type d -exec chmod 755 {} +
 find "$root" -type f -exec chmod 644 {} +
-chmod 755 "$root"/usr/bin/* "$root"/usr/libexec/* "$root"/usr/lib/undora/other-labwc/*
+chmod 755 "$root"/usr/bin/* "$root"/usr/libexec/* "$root"/usr/lib/plumora/other-labwc/*
 cp -r "$labwc" "$root/"
 install -D -m 755 "$programs/undora" "$root/usr/bin/undora"
-install -D -m 755 "$desktop/undora-desktop" "$root/usr/bin/undora-desktop"
-install -D -m 644 "$desktop/libundora_icons_screen.so" "$root/usr/lib/undora/icons-screen.so"
+install -D -m 755 "$desktop/plumora" "$root/usr/bin/plumora"
+install -D -m 644 "$desktop/libundora_icons_screen.so" "$root/usr/lib/plumora/icons-screen.so"
 share=$root/usr/share
-install -D -m 644 -t "$share/backgrounds/undora" "$assets"/wallpaper/*.svg
-install -D -m 644 -t "$share/backgrounds/undora/more" "$wallpapers"/*.png
-install -D -m 644 -t "$share/undora/papers" "$wallpapers"/small/*.png
-install -D -m 644 -t "$share/undora/logo" "$assets"/logo/*.svg
-install -D -m 644 -t "$share/sounds/undora" "$sounds/index.theme"
-install -D -m 644 -t "$share/sounds/undora/stereo" "$sounds"/stereo/*.wav
-pointer=$share/icons/Undora-Pointer
+install -D -m 644 -t "$share/backgrounds/plumora" "$assets"/wallpaper/*.svg
+install -D -m 644 -t "$share/backgrounds/plumora/more" "$wallpapers"/*.png
+install -D -m 644 -t "$share/plumora/papers" "$wallpapers"/small/*.png
+install -D -m 644 -t "$share/plumora/logo" "$assets"/logo/*.svg
+install -D -m 644 -t "$share/sounds/plumora" "$sounds/index.theme"
+install -D -m 644 -t "$share/sounds/plumora/stereo" "$sounds"/stereo/*.wav
+pointer=$share/icons/Plumora-Pointer
 install -D -m 644 -t "$pointer" "$cursors/index.theme"
 install -D -m 644 -t "$pointer/cursors" "$cursors"/cursors/*
 while read -r name other; do ln -s "$name" "$pointer/cursors/$other"; done < "$cursors/links"
-install -D -m 644 -t "$share/undora/icons" "$assets"/icons/*.svg
-install -D -m 644 -t "$share/undora/notices" "$assets"/notices/*.svg
-install -D -m 644 "$project/LICENSE" "$share/doc/undora-desktop/copyright"
+install -D -m 644 -t "$share/plumora/icons" "$assets"/icons/*.svg
+install -D -m 644 -t "$share/plumora/notices" "$assets"/notices/*.svg
+install -D -m 644 "$project/LICENSE" "$share/doc/plumora/copyright"
 sh "$here/generate" "$root"

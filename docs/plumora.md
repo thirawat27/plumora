@@ -1,6 +1,6 @@
 # What Plumora asks of the system
 
-Last updated: 2026-12-27. Plumora is the desktop, the package `undora-desktop`. It also works without the rest of Undora OS, and [on other
+Last updated: 2026-12-27. Plumora is the desktop, the package and the program `plumora`. It also works without the rest of Undora OS, and [on other
 distributions](installing.md). The
 rest of Undora OS is the package `undora`. This page is the contract between the two: what the desktop calls, what it
 gets, and what it does without it. Whoever changes one side looks here first.
@@ -9,14 +9,14 @@ gets, and what it does without it. Whoever changes one side looks here first.
 
 | Program | Package | What it does |
 |---|---|---|
-| `/usr/bin/undora` (`crates/undora`) | `undora-desktop` | The tools of the desktop. It hands over everything else |
+| `/usr/bin/undora` (`crates/undora`) | `plumora` | The tools of the desktop. It hands over everything else |
 | `/usr/libexec/undora-system` (`crates/undora-system` in [undora-os](https://github.com/thirawat27/undora-os)) | `undora` | Restore points, backups, accounts, AI and all that works on the whole computer |
 
 `crates/undora-shared` has what both need: running other programs, windows, and the package manager. Undora OS takes this crate from here, from
 the same commit as the package of the desktop, so the two always fit. The words are those of each side: a text
 that only the system says is in its own repository, and its translations beyond the 14 languages are in
-`/usr/share/undora/system-words`, beside those of the desktop in `/usr/share/undora/words`. A file of a person in
-`/usr/local/share/undora/words` counts for both and comes first.
+`/usr/share/undora/system-words`, beside those of the desktop in `/usr/share/plumora/words`. A file of a person in
+`/usr/local/share/plumora/words` counts for both and comes first.
 
 - Everybody calls `undora`: people, the desktop, the services, the hooks of `apt` and polkit. Nobody calls
   `undora-system`, so that a command can change its side without anybody noticing.
@@ -47,7 +47,7 @@ The desktop does not wait for them unless it says so here. A window tells the pe
 | Command | Where | What it does or answers |
 |---|---|---|
 | `undora language` | Settings, *Language* | The desktop waits. One line for each language of Debian: locale, own name with the country, English name, divided by tabs |
-| `undora language use <locale>` | Settings, *Language* | Gets what is missing, asks for the password if it has to, and writes `~/.config/undora/language` |
+| `undora language use <locale>` | Settings, *Language* | Gets what is missing, asks for the password if it has to, and writes `~/.config/plumora/language` |
 | `undora try <package or words>` | Start menu, when nothing was found | The window that tries a program out |
 | `undora doctor --window` | Panel, settings | The health of the computer |
 | `undora security --window` | Settings | What protects the computer |
@@ -85,25 +85,21 @@ if they are there. The last one shows the icons of Xfce for those who want them 
 
 ## What the system asks of the desktop
 
-The package `undora` depends on `undora-desktop`, so these are always there.
+The package `undora` depends on `plumora`, so these are always there.
 
 - The tools `undora picture all`, `color`, `draw`, `input <language>`, `sound <name>`, `windows-program <file>` and
-  `prompt …`, and `undora-lock`.
-- `undora-session login` and `undora-desktop login` for the login screen.
-- `undora-desktop` with `ai changed`, `apps`, `actions`, `start`, `open`, `find`, `windows`, `window`, `arrange`,
+  `prompt …`, and `plumora-lock`.
+- `plumora-session login` and `plumora login` for the login screen.
+- `plumora` with `ai changed`, `apps`, `actions`, `start`, `open`, `find`, `windows`, `window`, `arrange`,
   `workspace`, `volume`, `brightness`, `dark`, `wallpaper`, `setting` and `timer`, for [the tools of an AI](https://github.com/thirawat27/undora-os/blob/main/docs/ai.md).
 - The polkit actions `org.undora.as-admin` and `org.undora.set-own`, which let `/usr/bin/undora` through.
 - `undora send` waits at the ports 47800 to 47809, which the firewall leaves open.
 
 ## Versions and updates
 
-- Plumora and Undora OS count their versions apart. `undora` needs the `undora-desktop` with which it was built, or a newer
-  one. `undora-desktop` never needs `undora`; it only says `Breaks: undora (<< 0.2.0~)`, the first version with
-  `undora-system`. Raise that number only when this contract changes in a way that an older `undora` cannot follow.
-- So `apt` unpacks `undora` first. Until the desktop follows, the old `/usr/bin/undora` works together with the new
-  `undora-system`: an `undora` of 0.1 still does everything itself. The other way round, the services, the firewall and
-  the hooks of `apt` would call a program that is not there yet. `dpkg` refuses to install that.
-- If it happens all the same, for example with `--force-breaks`, the tools work, and the commands of the system say how
-  to repair the packages.
+- Plumora and Undora OS count their versions apart. `undora` needs the `plumora` with which it was built, or a newer
+  one. `plumora` never needs `undora`. When this contract changes in a way that an older `undora` cannot follow, `plumora`
+  says `Breaks: undora (<< <the first version that can>)`; `apt` then unpacks `undora` first.
+- If a part is missing all the same, the tools work, and the commands of the system say how to repair the packages.
 - `tools/check-desktop-package.sh` installs the desktop without the system, calls commands of both kinds, and compares
   what they say.

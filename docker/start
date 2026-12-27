@@ -12,7 +12,7 @@ help() { sed -n '2,/^set/s/^# \{0,1\}//p' "$0"; }
 package() {
     case ${1:-} in
     "") ls -1 /packages; return ;;
-    debian) file=$(ls /packages/undora-desktop_*_"$(dpkg --print-architecture)".deb | grep -v -- -ubuntu) ;;
+    debian) file=$(ls /packages/plumora_*_"$(dpkg --print-architecture)".deb | grep -v -- -ubuntu) ;;
     ubuntu) file=$(ls /packages/*-ubuntu*.deb) ;;
     arch) file=$(ls /packages/*.pkg.tar.zst) ;;
     fedora) file=$(ls /packages/*.fc*.rpm) ;;
@@ -31,7 +31,7 @@ try() {
     export XDG_RUNTIME_DIR USER="${USER:-plum}"
     # There is no screen and no keyboard here: wlroots makes up a screen, and the browser sends the keys.
     export WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman
-    dbus-run-session undora-session > /tmp/session.log 2>&1 &
+    dbus-run-session plumora-session > /tmp/session.log 2>&1 &
     session=$!
     left=100
     until [ -S "$XDG_RUNTIME_DIR/wayland-0" ]; do

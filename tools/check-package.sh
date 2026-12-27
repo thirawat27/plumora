@@ -15,23 +15,23 @@ case " $ID ${ID_LIKE:-} " in
 *" debian "*)
     ready() { apt-get --quiet=2 update; }
     add() { apt-get --yes --no-install-recommends install "$1"; }
-    drop() { dpkg --purge undora-desktop; }
-    owned() { dpkg --listfiles undora-desktop; } ;;
+    drop() { dpkg --purge plumora; }
+    owned() { dpkg --listfiles plumora; } ;;
 *" arch "*)
     ready() { pacman -Syu --noconfirm; }
     add() { pacman -U --noconfirm "$1"; }
-    drop() { pacman -R --noconfirm undora-desktop; }
-    owned() { pacman -Qlq undora-desktop | sed 's|/$||'; } ;;
+    drop() { pacman -R --noconfirm plumora; }
+    owned() { pacman -Qlq plumora | sed 's|/$||'; } ;;
 *" fedora "*)
     ready() { dnf --assumeyes install diffutils findutils; }
     add() { dnf --assumeyes --setopt=install_weak_deps=False install "$1"; }
-    drop() { rpm --erase undora-desktop; }
-    owned() { rpm --query --list undora-desktop; } ;;
+    drop() { rpm --erase plumora; }
+    owned() { rpm --query --list plumora; } ;;
 *" suse "*)
     ready() { zypper --non-interactive --gpg-auto-import-keys refresh && zypper --non-interactive install diffutils findutils; }
     add() { zypper --non-interactive install --allow-unsigned-rpm --no-recommends "$1"; }
-    drop() { rpm --erase undora-desktop; }
-    owned() { rpm --query --list undora-desktop; } ;;
+    drop() { rpm --erase plumora; }
+    owned() { rpm --query --list plumora; } ;;
 *) echo "this does not know $ID"; exit 1 ;;
 esac
 shot() {
@@ -58,22 +58,22 @@ quiet add "$package"
 shot /tmp/with
 owned | sort > /tmp/owned
 
-labwc=/usr/lib/undora/labwc/bin/labwc
+labwc=/usr/lib/plumora/labwc/bin/labwc
 "$labwc" --version
-ldd "$labwc" /usr/bin/undora-desktop | grep 'not found' | complain "libraries are missing"
+ldd "$labwc" /usr/bin/plumora | grep 'not found' | complain "libraries are missing"
 
 [ "$(undora fix-layout 'l;ylfu')" = 'สวัสดี' ]
 ! undora restore-point list 2> /tmp/said
 grep -qF 'needs the package `undora`' /tmp/said
-grep -q zenity_info_image /usr/share/undora/zenity/zenity.ui || fail "the windows of Zenity are not fitted"
+grep -q zenity_info_image /usr/share/plumora/zenity/zenity.ui || fail "the windows of Zenity are not fitted"
 ls /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 \
     /usr/lib/polkit-mate/polkit-mate-authentication-agent-1 2>/dev/null | grep -q . ||
     fail "the window for passwords is in none of the folders of autostart"
 [ -r /etc/pam.d/gtklock ] || [ -r /usr/lib/pam.d/gtklock ] || fail "gtklock has no PAM rules: nobody could unlock"
 
-for file in /usr/share/undora/applications/*.desktop; do
+for file in /usr/share/plumora/applications/*.desktop; do
     program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$file" | head -n 1) name=$(basename "$file" .desktop)
-    command -v "$program" > /dev/null || ! undora-desktop apps | cut -f 1 | grep -qxF "$name" ||
+    command -v "$program" > /dev/null || ! plumora apps | cut -f 1 | grep -qxF "$name" ||
         fail "the menu shows $name, which is not installed"
 done
 
@@ -92,7 +92,7 @@ done
 says() { # what it shall say, and the variables of the login
     wanted=$1
     shift
-    said=$(env -i HOME=/tmp/home PATH="/tmp/fake:$PATH" "$@" undora-session)
+    said=$(env -i HOME=/tmp/home PATH="/tmp/fake:$PATH" "$@" plumora-session)
     [ "$said" = "$wanted" ] || fail "$*: the session says '$said' and not '$wanted'"
 }
 says "de_DE.UTF-8 de  grp:win_space_toggle" LANG=de_DE.UTF-8

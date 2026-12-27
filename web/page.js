@@ -104,7 +104,7 @@ else {
   room.addEventListener("pointerdown", () => clearTimeout(begin), { once: true });
 }
 
-// The sky of the hour, with the colors of the desktop (see crates/undora-desktop/src/shell/sky.rs).
+// The sky of the hour, with the colors of the desktop (see crates/plumora/src/shell/sky.rs).
 const NIGHT = [["b9c3ee", "cfc8f3", "dccdee"], ["4a5a96", "655fa3", "82709f"]];
 const DAY = [["cfdcfb", "e9e2fa", "f7e4ec"], ["6f86c4", "8f86c9", "b18fc0"]];
 const SKIES = [

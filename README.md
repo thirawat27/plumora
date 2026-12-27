@@ -70,11 +70,8 @@ you stop it. [More about the container](docs/installing.md#try-it-in-a-container
 
 ## Install it
 
-A container cannot be the desktop of a computer, so to use Plumora every day you install its package, `undora-desktop`. Version 0.1 is in the package repository of Undora OS, for
-[Debian 13](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13).
-
-From 0.2 on there are also packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Until that version is released,
-you can [take them out of the container](docs/installing.md#packages-out-of-the-container) or build them. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
+A container cannot be the desktop of a computer, so to use Plumora every day you install its package, `plumora`, for
+Debian 13, Ubuntu 26.04, Arch, Fedora 44 or openSUSE Tumbleweed. Until version 0.2 is released, you can [take them out of the container](docs/installing.md#packages-out-of-the-container) or build them. [Installing Plumora](docs/installing.md) has the steps, and says what is different on each one.
 
 ## Build it
 
@@ -95,7 +92,7 @@ rustup target add x86_64-unknown-linux-musl x86_64-unknown-linux-gnu
 | `cargo plumora unit` | Runs the tests of the command `undora` |
 | `cargo plumora parts <new folder>` | Builds what is the same on all distributions, for [the package of another one](docs/installing.md#build-the-package-yourself) |
 | `cargo plumora words` | Brings the files with translations up to date with the texts in the code |
-| `sudo sh tools/check-desktop-package.sh <undora-desktop.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
+| `sudo sh tools/check-desktop-package.sh <plumora.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
 | `tools/check-package.sh`, `tools/machine/start` | The same in a container of another distribution, and its use in a virtual machine. Their first lines say how |
 | `sh tools/make-site.sh <new folder>` | Puts the web page together |
 
@@ -106,7 +103,7 @@ one to use.
 
 | Folder | What it holds |
 |---|---|
-| `crates/undora-desktop` | The bar, the menu, the panel, the settings, the icons on the desktop and the login screen |
+| `crates/plumora` | The bar, the menu, the panel, the settings, the icons on the desktop and the login screen |
 | `crates/undora` | The command `undora` with the tools: pictures, recording, text out of pictures, typing |
 | `crates/undora-shared` | Windows and what else the tools share with the rest of Undora OS |
 | `crates/undora-words` | Reads the translations that are files, one for each language |

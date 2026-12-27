@@ -1,4 +1,4 @@
-# Copy this file to files/usr/share/undora/words under the name of your language, such as sw.po,
+# Copy this file to files/usr/share/plumora/words under the name of your language, such as sw.po,
 # or pt_PT.po for one country. A text without a translation is shown in English. {} stands for a name or a number.
 msgid ""
 msgstr ""

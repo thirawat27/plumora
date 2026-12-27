@@ -11,7 +11,7 @@ pub mod source;
 /// Where they are: first what the person who runs the computer has put there, then those of the desktop
 /// and of the rest of the system.
 const FOLDERS: [&str; 3] =
-    ["/usr/local/share/undora/words", "/usr/share/undora/words", "/usr/share/undora/system-words"];
+    ["/usr/local/share/plumora/words", "/usr/share/plumora/words", "/usr/share/undora/system-words"];
 
 /// The texts of one language, by the English ones.
 #[derive(Debug, Default, PartialEq)]

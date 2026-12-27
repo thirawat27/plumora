@@ -3,7 +3,7 @@ resolver = "3"
 members = [
     "crates/undora",
     "crates/undora-cursors",
-    "crates/undora-desktop",
+    "crates/plumora",
     "crates/undora-icons-screen",
     "crates/undora-shared",
     "crates/undora-sounds",
@@ -13,7 +13,7 @@ members = [
 ]
 # A workspace of its own: see its README.
 exclude = ["experiments"]
-# These run on Linux only: `undora` and `undora-shared`, which `cargo plumora unit` tests, and `undora-desktop` and
+# These run on Linux only: `undora` and `undora-shared`, which `cargo plumora unit` tests, and `plumora` and
 # `undora-icons-screen`.
 default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undora-wallpapers", "crates/undora-words", "tools/plumora-dev"]
 

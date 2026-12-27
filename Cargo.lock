@@ -2016,6 +2016,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
+name = "plumora"
+version = "0.2.0-dev"
+dependencies = [
+ "alovira",
+ "png",
+ "pollster",
+ "raw-window-handle",
+ "rustix 1.1.7",
+ "serde_json",
+ "undora-shared",
+ "undora-words",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wayland-protocols-misc",
+ "wayland-protocols-wlr",
+ "xkbcommon-dl",
+]
+
+[[package]]
 name = "plumora-dev"
 version = "0.2.0-dev"
 dependencies = [
@@ -2764,26 +2784,6 @@ dependencies = [
 [[package]]
 name = "undora-cursors"
 version = "0.2.0-dev"
-
-[[package]]
-name = "undora-desktop"
-version = "0.2.0-dev"
-dependencies = [
- "alovira",
- "png",
- "pollster",
- "raw-window-handle",
- "rustix 1.1.7",
- "serde_json",
- "undora-shared",
- "undora-words",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "wayland-protocols-misc",
- "wayland-protocols-wlr",
- "xkbcommon-dl",
-]
 
 [[package]]
 name = "undora-icons-screen"

@@ -1,4 +1,4 @@
-//! Writes the Undora theme of mouse pointers into a folder.
+//! Writes the Plumora theme of mouse pointers into a folder.
 
 mod pointers;
 mod shape;
@@ -9,8 +9,8 @@ use std::path::Path;
 use std::process::ExitCode;
 
 const THEME: &str = "[Icon Theme]
-Name=Undora
-Comment=The mouse pointers of Undora OS
+Name=Plumora
+Comment=The mouse pointers of Plumora
 ";
 /// The usual ones, and those for screens on which everything is larger.
 const SIZES: [u32; 6] = [24, 30, 36, 48, 64, 96];

@@ -282,7 +282,7 @@ impl Card {
         filter("qrencode", &["-s", "10", "-m", "2", "-o", &place], address.as_bytes())?;
         let card = Self(Some(picture.clone()));
         let text = format!("{}\n{}\n{}", Word::ScanMe.say(), name, Word::OnlyOnce.say());
-        run::output("undora-desktop", &["card", &place, &text])?;
+        run::output("plumora", &["card", &place, &text])?;
         Ok(card)
     }
 

@@ -1,0 +1,62 @@
+#!/bin/sh
+# Makes what follows from the programs of this system. A package calls it after its installation and when Zenity
+# has changed, and with `undo` before it is removed. It changes nothing else: the desktop leaves other desktops alone.
+set -eu
+zenity=/usr/share/plumora/zenity
+# The words of the lock that we have made, one file in a line. All others belong to gtklock.
+words=/usr/share/plumora/lock-words
+
+if [ "${1:-}" = undo ]; then
+    rm -rf "$zenity"
+    [ ! -r "$words" ] || while read -r file; do
+        rm -f "$file"
+        rmdir -p --ignore-fail-on-non-empty "${file%/*}" 2>/dev/null || true
+    done < "$words"
+    rm -f "$words"
+    exit
+fi
+
+# The lock itself has words in few languages. Pacman stops when a new version of gtklock brings a file that is
+# there already, so on Arch the lock speaks English in the other languages.
+[ -x /usr/bin/pacman ] || plumora lock-words /usr/share/locale >> "$words"
+
+# Zenity shows the picture of a message beside the text. The tools use this copy of its layout,
+# where the picture is above it: see crates/undora-shared/src/dialog.rs. It is made again when Zenity
+# is updated, and without it the windows are those of Zenity.
+[ -x /usr/bin/zenity ] || exit 0
+mkdir -p "$zenity"
+# The layout is inside the program, as a text or packed. `gresource` would find it too, but Fedora and Arch have that
+# only among the tools for developers.
+layout() {
+    tr '\000' '\n' < /usr/bin/zenity | LC_ALL=C awk '
+        /<interface/ { on = 1; text = "" }
+        on { text = text $0 "\n" }
+        /<\/interface>/ {
+            if (on && text ~ /zenity_info_image/) { printf "%s", text; exit }
+            on = 0
+        }'
+    # What begins with these two bytes may be packed by zlib. gzip reads it behind a head of its own, and complains
+    # about the end, which is another one.
+    LC_ALL=C grep -abo "$(printf 'x\332')" /usr/bin/zenity | while IFS=: read -r place _; do
+        { printf '\037\213\010\0\0\0\0\0\0\0' && tail -c "+$((place + 3))" /usr/bin/zenity; } |
+            gzip -dc 2>/dev/null | tr -d '\000' | grep -a . | sed 's/></>\n</g' > "$zenity/part" || true
+        ! grep -q zenity_info_image "$zenity/part" || { cat "$zenity/part"; break; }
+    done
+    rm -f "$zenity/part"
+}
+layout | awk '
+    /<object class="GtkBox"/ { box = NR }
+    { line[NR] = $0 }
+    /<object class="GtkImage" id="zenity_(info|question|warning|error)_image"/ { above[box] = 1 }
+    END {
+        for (i = 1; i <= NR; i++) {
+            if (line[i] ~ /id="zenity_(info|question|warning|error)_text"/)
+                line[i] = line[i] "<property name=\"justify\">center</property>"
+            print line[i] (above[i] ? "<property name=\"orientation\">vertical</property>" : "")
+        }
+    }' > "$zenity/zenity.new"
+if grep -q zenity_info_image "$zenity/zenity.new"; then
+    mv "$zenity/zenity.new" "$zenity/zenity.ui"
+else
+    rm -rf "$zenity"
+fi

@@ -1,5 +1,5 @@
 //! Loaded into `xfdesktop` with `LD_PRELOAD`, so that it shows icons on the wallpaper of
-//! `undora-desktop` instead of black.
+//! `plumora` instead of black.
 //!
 //! libxfce4windowing 4.20.2 forgets on which screens a workspace is when labwc tells it so before
 //! it knows the screens, which is always. Then `xfdesktop` waits for its background and paints

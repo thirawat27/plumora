@@ -22,7 +22,7 @@ wait_for() { # seconds, and a command
         sleep 0.2
     done
 }
-answers() { person undora-desktop menu && person undora-desktop menu; }
+answers() { person plumora menu && person plumora menu; }
 of_session() { tr '\0' '\n' < "/proc/$(pgrep -o -x labwc)/environ" | sed -n "s/^$1=//p"; }
 again() { # ends the session; the login begins the next one
     pkill -x labwc
@@ -42,10 +42,10 @@ if ! wait_for 90 answers; then
     exit 1
 fi
 sleep 8
-first=$(pgrep -o -x undora-desktop)
+first=$(pgrep -o -x plumora)
 case $(readlink "/proc/$(pgrep -o -x labwc)/exe") in
-/usr/lib/undora/*) ok "our labwc draws the windows" ;;
-*) bad "it is the labwc of the system: $(/usr/lib/undora/labwc/bin/labwc --version 2>&1)" ;;
+/usr/lib/plumora/*) ok "our labwc draws the windows" ;;
+*) bad "it is the labwc of the system: $(/usr/lib/plumora/labwc/bin/labwc --version 2>&1)" ;;
 esac
 check "the session belongs to a seat" sh -c 'loginctl list-sessions --no-legend | grep -q seat0'
 for program in mako swayidle wl-paste polkit-mate-aut wireplumber pipewire; do
@@ -61,15 +61,15 @@ ask shot desktop
 # A card goes away when another view opens. So a view that does not open is seen.
 card=/run/user/$number/card.png
 for view in menu panel overview settings shortcuts emoji; do
-    person cp /usr/share/undora/logo/undora-64.png "$card"
-    person undora-desktop card "$card" Card
+    person cp /usr/share/plumora/logo/undora-64.png "$card"
+    person plumora card "$card" Card
     sleep 1
-    person undora-desktop "$view"
+    person plumora "$view"
     sleep 1.5
     if [ -e "$card" ]; then bad "$view does not open"; else ok "$view opens"; fi
     ask shot "$view"
 done
-person undora-desktop emoji
+person plumora emoji
 sleep 1
 
 stopped=$(person systemctl --user --failed --no-legend --plain)
@@ -90,14 +90,14 @@ pkill -i -x thunar
 printf 'MZ' > /home/plum/program.exe
 person sh -c 'undora windows-program /home/plum/program.exe >/dev/null 2>&1 </dev/null &'
 sleep 4
-check "a question has a window" pgrep -f 'undora-desktop page'
+check "a question has a window" pgrep -f 'plumora page'
 if pgrep -x zenity >/dev/null; then bad "the question comes from Zenity"; pkill -x zenity; fi
 ask shot question
 pause=2 ask key esc
-if pgrep -f 'undora-desktop page' >/dev/null; then bad "Escape does not close a question"; else ok "Escape closes a question"; fi
+if pgrep -f 'plumora page' >/dev/null; then bad "Escape does not close a question"; else ok "Escape closes a question"; fi
 
 # The lock: a wrong password and the right one, typed at the keyboard of the machine.
-person sh -c 'undora-lock >/dev/null 2>&1 </dev/null &'
+person sh -c 'plumora-lock >/dev/null 2>&1 </dev/null &'
 sleep 4
 check "the screen is locked" pgrep -x gtklock
 ask shot lock
@@ -114,7 +114,7 @@ else
     ok "the right password unlocks"
 fi
 
-second=$(pgrep -o -x undora-desktop)
+second=$(pgrep -o -x plumora)
 [ -n "$first" ] && [ "$first" = "$second" ] && ok "the desktop never ended" || bad "the desktop ended and began again: $first, $second"
 echo "memory of the desktop: $(awk '/^Pss:/ { print $2 " kB" }' "/proc/$second/smaps_rollup")"
 
@@ -130,17 +130,17 @@ again || bad "the session does not come back"
     bad "the keyboard of the session is $(of_session XKB_DEFAULT_LAYOUT) $(of_session XKB_DEFAULT_VARIANT)"
 
 # Thai, as the settings write it.
-person sh -c 'mkdir -p ~/.config/undora && echo th_TH.UTF-8 > ~/.config/undora/language'
+person sh -c 'mkdir -p ~/.config/plumora && echo th_TH.UTF-8 > ~/.config/plumora/language'
 again || bad "the session in Thai does not start"
 [ "$(of_session LANG)" = th_TH.UTF-8 ] && ok "the session is in Thai" || bad "the session is in $(of_session LANG)"
 check "the portal answers in the next session too" portal
-person undora-desktop menu
+person plumora menu
 ask shot thai
 
 locale -a | grep -qi '^th_TH' || bad "this machine has no Thai, so the date is half in English"
 
 # After a change of a library our labwc may not start. Then that of the system does the work.
-mv /usr/lib/undora/labwc/bin/labwc /usr/lib/undora/labwc/bin/away
+mv /usr/lib/plumora/labwc/bin/labwc /usr/lib/plumora/labwc/bin/away
 again || bad "without our labwc there is no session"
 case $(readlink "/proc/$(pgrep -o -x labwc)/exe") in
 /usr/bin/labwc) ok "the labwc of the system takes over" ;;
@@ -148,7 +148,7 @@ case $(readlink "/proc/$(pgrep -o -x labwc)/exe") in
 esac
 ! pgrep -x labnag > /dev/null || bad "the labwc of the system complains above the desktop"
 ask shot fallback
-mv /usr/lib/undora/labwc/bin/away /usr/lib/undora/labwc/bin/labwc
+mv /usr/lib/plumora/labwc/bin/away /usr/lib/plumora/labwc/bin/labwc
 
 crashes=$(journalctl --boot --no-pager --output=cat --grep='segfault|dumped core|panicked' 2>/dev/null | sort | uniq -c | head -n 20)
 [ -z "$crashes" ] && ok "nothing crashed" || bad "programs crashed: $crashes"

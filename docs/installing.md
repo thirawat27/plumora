@@ -1,16 +1,16 @@
 # Installing Plumora
 
-Plumora is the package `undora-desktop`. The login screen then offers "Plumora", beside the desktops that are there already,
+The package is called `plumora`. The login screen then offers "Plumora", beside the desktops that are there already,
 and nothing changes for them. There is no release with these packages yet; until then
 [take them out of the container](#packages-out-of-the-container) or [build them](#build-the-package-yourself).
 
 | Distribution | Package | Install it | Remove it |
 |---|---|---|---|
-| Debian 13 | `undora-desktop_…_amd64.deb` or `…_arm64.deb` | `sudo apt install ./undora-desktop_….deb` | `sudo apt purge undora-desktop` |
-| Ubuntu 26.04 | `undora-desktop_…-ubuntu26.04_amd64.deb` | `sudo apt install ./undora-desktop_….deb` | `sudo apt purge undora-desktop` |
-| Arch | `undora-desktop-…-x86_64.pkg.tar.zst` | `sudo pacman -U undora-desktop-….pkg.tar.zst` | `sudo pacman -R undora-desktop` |
-| Fedora 44 | `undora-desktop-….fc44.x86_64.rpm` | `sudo dnf install ./undora-desktop-….rpm` | `sudo dnf remove undora-desktop` |
-| openSUSE Tumbleweed | `undora-desktop-….tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./undora-desktop-….rpm` | `sudo zypper remove undora-desktop` |
+| Debian 13 | `plumora_…_amd64.deb` or `…_arm64.deb` | `sudo apt install ./plumora_….deb` | `sudo apt purge plumora` |
+| Ubuntu 26.04 | `plumora_…-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_….deb` | `sudo apt purge plumora` |
+| Arch | `plumora-…-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-….pkg.tar.zst` | `sudo pacman -R plumora` |
+| Fedora 44 | `plumora-….fc44.x86_64.rpm` | `sudo dnf install ./plumora-….rpm` | `sudo dnf remove plumora` |
+| openSUSE Tumbleweed | `plumora-….tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-….rpm` | `sudo zypper remove plumora` |
 
 A package is for the version of the distribution in its name, because our labwc uses the libraries of that version. Arch and
 Tumbleweed get new libraries all the time. When our labwc does not start after such an update, the session takes the labwc
@@ -48,11 +48,11 @@ Thai, or the same for another language.
 The image also has the packages of all distributions, from the same build:
 
 ```sh
-docker run --rm ghcr.io/thirawat27/plumora:main package ubuntu > undora-desktop.deb
+docker run --rm ghcr.io/thirawat27/plumora:main package ubuntu > plumora.deb
 ```
 
 The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`. `package`
-alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > undora-desktop.deb"`.
+alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > plumora.deb"`.
 The table above has the command that installs the file.
 
 ## Build the package yourself
@@ -73,5 +73,5 @@ docker run --rm --volume "$PWD:/work" fedora:44 sh /work/package/make /work/part
 files. `tools/machine/start` logs in and uses it in a virtual machine.
 
 **Another distribution:** `package/collect` puts all files together, `package/needs` has the names of what labwc needs to be
-built, and `files/usr/libexec/undora-fit` runs after the installation and, with `undo`, before the removal. The session needs
+built, and `files/usr/libexec/plumora-fit` runs after the installation and, with `undo`, before the removal. The session needs
 systemd and glibc 2.39 or newer.

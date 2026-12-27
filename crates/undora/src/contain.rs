@@ -190,9 +190,9 @@ fn enter(fence: &OwnedFd) -> std::io::Result<()> {
 /// input. Without a door there is no room: the usual socket would show it the whole screen.
 fn open_door(runtime: &Path) -> Result<(Child, PathBuf), String> {
     let path = runtime.join(format!("undora-room-{}", std::process::id()));
-    let mut order = Command::new("undora-desktop");
+    let mut order = Command::new("plumora");
     let order = order.arg("door").arg(&path).stdin(Stdio::piped()).stdout(Stdio::piped());
-    let mut door = order.spawn().map_err(|error| format!("cannot run undora-desktop: {error}"))?;
+    let mut door = order.spawn().map_err(|error| format!("cannot run plumora: {error}"))?;
     let mut answer = String::new();
     let said = door.stdout.take().map(|said| BufReader::new(said).read_line(&mut answer));
     if said.is_some_and(|said| said.is_ok()) && answer == "open\n" {

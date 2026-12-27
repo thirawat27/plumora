@@ -1,6 +1,6 @@
 //! A window that the desktop draws for a program: what it shows, and what the person has answered.
 //!
-//! The program `undora-desktop page` takes the page to the desktop that runs and waits for the answer, so
+//! The program `plumora page` takes the page to the desktop that runs and waits for the answer, so
 //! that the window has the look of the settings. Both sides read and write the lines below.
 
 use std::io::Write;
@@ -291,7 +291,7 @@ impl Page {
             Ok(output) if output.status.code().is_none() => Shown::Closed,
             Ok(_) => Shown::Nowhere,
             Err(error) => {
-                eprintln!("undora: cannot run undora-desktop: {error}");
+                eprintln!("undora: cannot run plumora: {error}");
                 Shown::Nowhere
             }
         }
@@ -299,7 +299,7 @@ impl Page {
 
     /// Shows the page for as long as the program runs that this gives.
     pub fn begin(&self) -> std::io::Result<Child> {
-        let mut child = Command::new("undora-desktop")
+        let mut child = Command::new("plumora")
             .arg("page")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -362,7 +362,7 @@ pub fn drawing_of(name: &str) -> &'static str {
 pub fn has_desktop() -> bool {
     static KNOWN: OnceLock<bool> = OnceLock::new();
     *KNOWN.get_or_init(|| {
-        let asked = Command::new("undora-desktop")
+        let asked = Command::new("plumora")
             .args(["page", "?"])
             .stdin(Stdio::null())
             .stdout(Stdio::null())

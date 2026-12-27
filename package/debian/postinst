@@ -2,4 +2,4 @@
 # Runs after the files of the desktop were unpacked, and when Zenity has changed. The desktop must not
 # change anything else in the system: on Undora OS that belongs to the package `undora`.
 set -eu
-case $1 in configure | triggered) /usr/libexec/undora-fit ;; esac
+case $1 in configure | triggered) /usr/libexec/plumora-fit ;; esac

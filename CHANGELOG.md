@@ -5,13 +5,14 @@ The release on GitHub takes its text from the section with the same version. Unt
 
 ## 0.2.0
 
-- Plumora has a repository and versions of its own
+- Plumora has a repository and versions of its own. The package, the program, the session and the folders with the
+  settings are called `plumora`
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
 - A logo of its own, a feather
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its
   languages. Zenity shows only what chooses a file or a folder, and helps where the desktop does not run
-- `undora-desktop page` shows such a window for a script or another program, also with a table of what is now and what will be
-- `undora-desktop read-again` takes over what another program has written into the settings of the desktop
+- `plumora page` shows such a window for a script or another program, also with a table of what is now and what will be
+- `plumora read-again` takes over what another program has written into the settings of the desktop
 - 36 more languages, from Azerbaijani to Uzbek: 62 in all. 48 of them were translated by a machine and wait for native
   speakers
 - An error says what can be done about it, such as when there is no internet or the disk is full. What was typed into a

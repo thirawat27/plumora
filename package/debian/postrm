@@ -3,9 +3,8 @@
 set -eu
 case $1 in
 remove | abort-install | disappear)
-    # What undora-fit has made; dpkg removes the rest. The words of the lock may also be those of Debian, and
-    # version 0.1.0 has not written down which ones are ours.
-    rm -rf /usr/share/undora/zenity /usr/share/undora/lock-words
+    # What plumora-fit has made; dpkg removes the rest. The words of the lock may also be those of Debian.
+    rm -rf /usr/share/plumora/zenity /usr/share/plumora/lock-words
     for words in /usr/share/locale/*/LC_MESSAGES/gtklock.mo; do
         [ ! -e "$words" ] || dpkg --search "$words" >/dev/null 2>&1 || rm "$words"
         rmdir --parents --ignore-fail-on-non-empty "${words%/*}" 2>/dev/null || true

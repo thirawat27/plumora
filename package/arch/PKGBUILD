@@ -1,6 +1,6 @@
 # Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
 # package/make calls this with the files that package/collect has put together.
-pkgname=undora-desktop
+pkgname=plumora
 pkgver=$PACKAGE_VERSION
 pkgrel=1
 pkgdesc='Plumora, a calm desktop with a floating bar, a start menu, windows that arrange themselves, and settings in one place'
@@ -23,10 +23,10 @@ optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of th
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'
     'wl-mirror: the same picture on two screens' 'xarchiver: archives in a window' 'xfce4-taskmanager: tasks')
 options=(!strip !debug)
-install=undora-desktop.install
+install=plumora.install
 backup=($(cd "$PACKAGE_ROOT" && find etc -type f))
 
 package() {
     cp -r --no-dereference --preserve=mode,links "$PACKAGE_ROOT/." "$pkgdir/"
-    install -D -m 644 "$startdir/undora-desktop.hook" "$pkgdir/usr/share/libalpm/hooks/undora-desktop.hook"
+    install -D -m 644 "$startdir/plumora.hook" "$pkgdir/usr/share/libalpm/hooks/plumora.hook"
 }

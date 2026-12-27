@@ -8,7 +8,7 @@ set -eu
 files=$(readlink -f "$1") here=$(dirname "$(readlink -f "$0")")
 mkdir -p "$2"
 result=$(readlink -f "$2")/usr
-prefix=/usr/lib/undora/labwc
+prefix=/usr/lib/plumora/labwc
 export PATH="$prefix/bin:$PATH" LD_LIBRARY_PATH="$prefix/lib" LC_ALL=C.UTF-8
 export PKG_CONFIG_PATH="$prefix/lib/pkgconfig:$prefix/share/pkgconfig"
 # Also the libraries of the system that load one of these, such as Mesa, shall get the same copy.
@@ -35,13 +35,13 @@ grep -v '^#' "$here/sources" | while read -r _ file _ options; do
         --wrap-mode=nodownload -Dwerror=false $options && ninja -j "$(nproc)" -C "/tmp/build-$name" install; } \
         > "/tmp/$name.log" 2>&1 </dev/null || { tail -n 40 "/tmp/$name.log" >&2; exit 1; }
     for license in "$source/LICENSE" "$source/COPYING"; do
-        [ ! -f "$license" ] || install -D -m 644 "$license" "$result/share/doc/undora-desktop/labwc/$name"
+        [ ! -f "$license" ] || install -D -m 644 "$license" "$result/share/doc/plumora/labwc/$name"
     done
 done
-install -D -m 755 -t "$result/lib/undora/labwc/bin" "$prefix/bin/labwc"
-mkdir -p "$result/lib/undora/labwc/lib"
+install -D -m 755 -t "$result/lib/plumora/labwc/bin" "$prefix/bin/labwc"
+mkdir -p "$result/lib/plumora/labwc/lib"
 ldd "$prefix/bin/labwc" | sed -n "s|.* => \($prefix/lib/[^ ]*\) .*|\1|p" | while read -r library; do
-    install -m 644 "$library" "$result/lib/undora/labwc/lib/"
+    install -m 644 "$library" "$result/lib/plumora/labwc/lib/"
 done
 # Without the folder of the others it must still find all of them.
 env -u LD_LIBRARY_PATH "$prefix/bin/labwc" --version

@@ -58,7 +58,7 @@ ExecStart=-/sbin/agetty --autologin plum --noclear %I linux
 END
 # As a login screen does it: a session on the first seat, and then the program of the session.
 # shellcheck disable=SC2016
-echo '[ "$(tty)" != /dev/tty1 ] || exec undora-session >> /home/plum/session.log 2>&1' > /home/plum/.bash_profile
+echo '[ "$(tty)" != /dev/tty1 ] || exec plumora-session >> /home/plum/session.log 2>&1' > /home/plum/.bash_profile
 chown plum /home/plum/.bash_profile
 install -m 755 "$here/inside.sh" /usr/local/sbin/plumora-test
 cat > /etc/systemd/system/plumora-test.service <<'END'

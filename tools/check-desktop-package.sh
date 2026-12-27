@@ -1,7 +1,7 @@
 #!/bin/sh
-# Installs the package undora-desktop on a plain Debian 13 in a folder, and compares the files, the users,
+# Installs the package plumora on a plain Debian 13 in a folder, and compares the files, the users,
 # the services and the diversions before, with and after it:
-# check-desktop-package.sh <undora-desktop.deb> <new folder> [folder with packages, as in ~/.cache/undora/packages]
+# check-desktop-package.sh <plumora.deb> <new folder> [folder with packages, as in ~/.cache/undora/packages]
 # It needs Debian 13, root, 3 GB, and the lists of `apt-get update`. With the last word it loads nothing: it
 # takes the lists and the packages that the build of the image has left there. No session is started; that
 # needs a computer with a screen.
@@ -65,7 +65,7 @@ echo "a Debian with $(wc -l < "$work/files") packages"
 while read -r file; do
     dpkg-deb --fsys-tarfile "$work/packages/$file" | tar -x -p --keep-directory-symlink -C "$root"
 done < "$work/files"
-cp "$package" "$work/packages/undora-desktop.deb"
+cp "$package" "$work/packages/plumora.deb"
 
 # Runs inside of the folder.
 cat > "$work/inside" <<'END'
@@ -85,7 +85,7 @@ printf 'root:x:0:\nmail:x:8:\nshadow:x:42:\nutmp:x:43:\nstaff:x:50:\n' > /etc/gr
 printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
 chmod 755 /usr/sbin/policy-rc.d
 cd /work/packages
-mv undora-desktop.deb ..
+mv plumora.deb ..
 {
     dpkg --force-depends --install base-passwd_*.deb
     dpkg --force-depends --unpack ./*.deb
@@ -93,12 +93,12 @@ mv undora-desktop.deb ..
 } > /work/log 2>&1 || { tail -n 30 /work/log; exit 1; }
 [ -z "$(dpkg --audit)" ]
 shot before
-dpkg --install /work/undora-desktop.deb >> /work/log 2>&1 || { tail -n 30 /work/log; exit 1; }
+dpkg --install /work/plumora.deb >> /work/log 2>&1 || { tail -n 30 /work/log; exit 1; }
 [ -z "$(dpkg --audit)" ]
 shot with
-dpkg --listfiles undora-desktop | sed 's/^/./' > /work/owned
-/usr/lib/undora/labwc/bin/labwc --version
-! ldd /usr/lib/undora/labwc/bin/labwc /usr/bin/undora-desktop | grep 'not found'
+dpkg --listfiles plumora | sed 's/^/./' > /work/owned
+/usr/lib/plumora/labwc/bin/labwc --version
+! ldd /usr/lib/plumora/labwc/bin/labwc /usr/bin/plumora | grep 'not found'
 
 # The tools of the command work without the rest of Undora OS, and what needs it says so: see docs/plumora.md.
 [ "$(undora fix-layout 'l;ylfu')" = 'สวัสดี' ]
@@ -115,14 +115,14 @@ done
 mkdir -p /tmp/fake /tmp/home
 printf '#!/bin/sh\necho "$LANG $XKB_DEFAULT_LAYOUT $XKB_DEFAULT_OPTIONS $XDG_CONFIG_DIRS"\n' > /tmp/fake/labwc
 chmod 755 /tmp/fake/labwc
-mv /usr/lib/undora/labwc/bin/labwc /tmp/ours
+mv /usr/lib/plumora/labwc/bin/labwc /tmp/ours
 mv /etc/default /tmp/default
 mkdir /etc/default
 says() { # what it shall say, and the variables of the login
     wanted=$1
     shift
-    said=$(env -i HOME=/tmp/home PATH="/tmp/fake:$PATH" "$@" undora-session)
-    [ "$said" = "$wanted /etc/xdg/undora:/etc/xdg" ] || { echo "$*: the session says: $said"; exit 1; }
+    said=$(env -i HOME=/tmp/home PATH="/tmp/fake:$PATH" "$@" plumora-session)
+    [ "$said" = "$wanted /etc/xdg/plumora:/etc/xdg" ] || { echo "$*: the session says: $said"; exit 1; }
 }
 says "de_DE.UTF-8 de grp:win_space_toggle" LANG=de_DE.UTF-8
 says "C.UTF-8 us grp:win_space_toggle" LANG=
@@ -139,9 +139,9 @@ says "th_TH.UTF-8 us,th grp:win_space_toggle" LANG=de_DE.UTF-8
 rm /usr/share/undora/system
 rmdir /etc/default
 mv /tmp/default /etc/default
-mv /tmp/ours /usr/lib/undora/labwc/bin/labwc
+mv /tmp/ours /usr/lib/plumora/labwc/bin/labwc
 
-dpkg --purge undora-desktop >> /work/log 2>&1 || { tail -n 30 /work/log; exit 1; }
+dpkg --purge plumora >> /work/log 2>&1 || { tail -n 30 /work/log; exit 1; }
 shot after
 END
 
@@ -164,7 +164,7 @@ unshare --mount --pid --fork --propagation private sh -eu -c '
 
 # What programs of Debian write again whenever files come or go.
 caches='^\./usr/share/(glib-2\.0/schemas/gschemas\.compiled|icons/[^/]*/icon-theme\.cache|applications/mimeinfo\.cache|mime/.*) '
-# What undora-fit makes.
+# What plumora-fit makes.
 made='^\./usr/share/(undora/zenity(/.*)?|undora/lock-words|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
 cd "$work"
 failed=0

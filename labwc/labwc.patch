@@ -19,7 +19,7 @@ diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.
  	bool hide_maximized_window_titlebar;
  	int gap;
 +
-+	/* <undora>, see undora.h */
++	/* <plumora>, see undora.h */
 +	enum undora_tiling undora_tiling;
 +	bool undora_animations;
 +	bool undora_swipe;
@@ -351,21 +351,21 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  		} else {
  			rc.xdg_shell_server_side_deco = true;
  		}
-+	} else if (!strcasecmp(nodename, "tiling.undora")) {
++	} else if (!strcasecmp(nodename, "tiling.plumora")) {
 +		rc.undora_tiling = !strcasecmp(content, "halves") ? UNDORA_TILING_HALVES
 +			: !strcasecmp(content, "main") ? UNDORA_TILING_MAIN
 +			: !strcasecmp(content, "row") ? UNDORA_TILING_ROW
 +			: !strcasecmp(content, "one") ? UNDORA_TILING_ONE
 +			: UNDORA_TILING_NONE;
-+	} else if (!strcasecmp(nodename, "animations.undora")) {
++	} else if (!strcasecmp(nodename, "animations.plumora")) {
 +		set_bool(content, &rc.undora_animations);
-+	} else if (!strcasecmp(nodename, "swipe.undora")) {
++	} else if (!strcasecmp(nodename, "swipe.plumora")) {
 +		set_bool(content, &rc.undora_swipe);
-+	} else if (!strcasecmp(nodename, "screens.undora")) {
++	} else if (!strcasecmp(nodename, "screens.plumora")) {
 +		set_bool(content, &rc.undora_screens);
-+	} else if (!strcasecmp(nodename, "corner.undora")) {
++	} else if (!strcasecmp(nodename, "corner.plumora")) {
 +		set_bool(content, &rc.undora_corner);
-+	} else if (!strcasecmp(nodename, "solid.undora")) {
++	} else if (!strcasecmp(nodename, "solid.plumora")) {
 +		rc.undora_solid = CLAMP(atoi(content), 20, 100);
  	} else if (!strcmp(nodename, "gap.core")) {
  		rc.gap = atoi(content);
@@ -1389,7 +1389,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	static bool was_in_corner;
 +	bool in_corner = output && is_in_corner(output);
 +	if (in_corner && !was_in_corner) {
-+		spawn_async_no_shell("undora-desktop overview");
++		spawn_async_no_shell("plumora overview");
 +	}
 +	was_in_corner = in_corner;
 +}
@@ -1739,7 +1739,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +tell_desktop(void)
 +{
 +	char command[256];
-+	snprintf(command, sizeof(command), "undora-desktop stage '%s' %s",
++	snprintf(command, sizeof(command), "plumora stage '%s' %s",
 +		stage ? stage->wlr_output->name : "", frozen ? "frozen" : "live");
 +	spawn_async_no_shell(command);
 +}
@@ -2343,7 +2343,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +			workspaces_switch_to(next, /* update_focus */ true);
 +		}
 +	} else if (swiped_y < -SWIPE) {
-+		spawn_async_no_shell("undora-desktop overview");
++		spawn_async_no_shell("plumora overview");
 +	}
 +	return true;
 +}

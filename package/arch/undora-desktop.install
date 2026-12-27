@@ -1,3 +1,0 @@
-post_install() { /usr/libexec/undora-fit; }
-post_upgrade() { /usr/libexec/undora-fit; }
-pre_remove() { /usr/libexec/undora-fit undo; }

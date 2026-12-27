@@ -4,8 +4,8 @@ use crate::package::project;
 use undora_words::source::Set;
 
 const WORDS: Set = Set {
-    sources: &["crates/undora-desktop/src/words.rs", "crates/undora-shared/src/words.rs"],
-    folder: "files/usr/share/undora/words",
+    sources: &["crates/plumora/src/words.rs", "crates/undora-shared/src/words.rs"],
+    folder: "files/usr/share/plumora/words",
     template: "crates/undora-words/new-language.po",
 };
 
@@ -33,8 +33,8 @@ mod tests {
     #[test]
     fn programs_have_a_name_in_every_language() {
         let files = [
-            ("files/usr/share/undora/applications", "\nName[{}]="),
-            ("files/etc/xdg/undora/Thunar/uca.xml", "<name xml:lang=\"{}\">"),
+            ("files/usr/share/plumora/applications", "\nName[{}]="),
+            ("files/etc/xdg/plumora/Thunar/uca.xml", "<name xml:lang=\"{}\">"),
             ("files/usr/share/polkit-1/actions", "<message xml:lang=\"{}\">"),
         ];
         let nameless = WORDS.nameless(&project(), &files).unwrap();

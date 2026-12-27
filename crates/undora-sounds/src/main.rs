@@ -7,8 +7,8 @@ use std::path::Path;
 use std::process::ExitCode;
 
 const THEME: &str = "[Sound Theme]
-Name=Undora
-Comment=The sounds of Undora OS
+Name=Plumora
+Comment=The sounds of Plumora
 Directories=stereo
 
 [stereo]

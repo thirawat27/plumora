@@ -10,7 +10,7 @@ fail() { echo "$1" >&2; docker exec $name sh -c 'tail -n 40 /tmp/*.log' >&2 || t
 inside() { docker exec --env WAYLAND_DISPLAY=wayland-0 $name sh -c 'export XDG_RUNTIME_DIR=$(dirname /tmp/tmp.*/wayland-0); '"$1"; }
 
 # The packages come out as they went in.
-docker run --rm "$image" package | grep -q '^undora-desktop'
+docker run --rm "$image" package | grep -q '^plumora'
 for distribution in debian ubuntu arch fedora opensuse; do
     docker run --rm "$image" package $distribution > "$pictures/package"
     [ "$(wc -c < "$pictures/package")" -gt 5000000 ] || fail "the package for $distribution is too small"
@@ -28,7 +28,7 @@ for language in en_US th_TH; do
         sleep 1
     done
     left=60
-    until inside 'undora-desktop menu && undora-desktop menu' 2> /dev/null; do
+    until inside 'plumora menu && plumora menu' 2> /dev/null; do
         left=$((left - 1))
         [ $left -gt 0 ] || fail "the desktop does not answer"
         sleep 1
@@ -47,8 +47,8 @@ while b"RFB 003" not in data:
     assert more, data
     data += more
 END
-    inside 'grim /tmp/desktop.png; undora-desktop menu; sleep 2; grim /tmp/menu.png; undora-desktop menu
-        undora-desktop start foot; undora-desktop start thunar; sleep 6; grim /tmp/windows.png'
+    inside 'grim /tmp/desktop.png; plumora menu; sleep 2; grim /tmp/menu.png; plumora menu
+        plumora start foot; plumora start thunar; sleep 6; grim /tmp/windows.png'
     for picture in desktop menu windows; do docker cp --quiet $name:/tmp/$picture.png "$pictures/$language-$picture.png"; done
     inside 'pgrep -x foot > /dev/null && pgrep -i -x thunar > /dev/null' || fail "programs do not open"
     docker rm --force $name > /dev/null

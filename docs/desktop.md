@@ -164,7 +164,7 @@ The desktop, the login and the lock write the date in full, such as "Saturday, 2
 short form on the bar. "Date and time" offers eight forms with today's date in each of them, and buttons for the weekday, the month, the
 year, their order and what stands between them. A small picture of the desktop shows the result at once.
 
-Another form can be written into `~/.config/undora/style` as `date=` and `bar-form=`: `d` is a day, `M` a month and `y` a
+Another form can be written into `~/.config/plumora/style` as `date=` and `bar-form=`: `d` is a day, `M` a month and `y` a
 year, more letters write more, and other words stand between apostrophes. `dddd d MMMM yyyy` is "Saturday 26 December 2026".
 
 ## All keys
@@ -212,13 +212,13 @@ does not touch it.
 
 ## Questions from a script
 
-A script can ask in the look of the desktop. `undora-desktop page` takes the window from its input, one part in each line
+A script can ask in the look of the desktop. `plumora page` takes the window from its input, one part in each line
 with tabs between the words, and prints what was answered. It prints nothing when the window was closed.
 
 ```sh
 printf '%s\t%s\t%s\t%s\n' title 'Holiday pictures' folder-pictures '' \
     head '' 'Copy them now?' 'There are 214 on the camera.' \
-    buttons Copy Later 1 | undora-desktop page | grep -q '^button.yes$' && echo copying
+    buttons Copy Later 1 | plumora page | grep -q '^button.yes$' && echo copying
 ```
 
 | Line | What follows the word |
@@ -236,7 +236,7 @@ printf '%s\t%s\t%s\t%s\n' title 'Holiday pictures' folder-pictures '' \
 `\t`, `\n` and `\\` stand for a tab, a new line and a backslash. A password goes from the desktop to the script and is not
 kept.
 
-A script that writes into `~/.config/undora` calls `undora-desktop read-again` afterwards. Without it the next change in the
+A script that writes into `~/.config/plumora` calls `plumora read-again` afterwards. Without it the next change in the
 settings brings back what was there before.
 
 ## The programs that come with it
@@ -267,7 +267,7 @@ Thai and Vietnamese.
 - In a terminal, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
 - **Add a language to Undora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
   programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
-  `/usr/local/share/undora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
+  `/usr/local/share/plumora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
   in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
   as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
   Send it to the project, and everybody gets it.

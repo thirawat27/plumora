@@ -6,7 +6,7 @@ COPY packages/ /packages/
 COPY start /usr/local/bin/plumora
 # wayvnc shows the desktop, and noVNC is the page that a browser opens. The other programs are for trying it.
 RUN apt-get update \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/undora-desktop_*_"$TARGETARCH".deb \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/plumora_*_"$TARGETARCH".deb \
         dbus-x11 firefox-esr fonts-noto-color-emoji galculator locales-all mousepad novnc ristretto wayvnc websockify \
         xfce4-taskmanager \
     && rm -rf /var/lib/apt/lists/* \

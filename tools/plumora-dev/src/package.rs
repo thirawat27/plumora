@@ -51,7 +51,7 @@ pub fn build(arch: &'static Arch) -> Result<(), String> {
     check_emulation(arch)?;
     let cache = arch.cache(&linux::script("printf %s \"$HOME\"")?);
     let version = env!("CARGO_PKG_VERSION");
-    let file = format!("{cache}/undora-desktop_{version}_{}.deb", arch.debian);
+    let file = format!("{cache}/plumora_{version}_{}.deb", arch.debian);
     let part = |path: PathBuf| linux::path(&path).map(|path| quote(&path));
     let script = format!(
         r#"set -eu
@@ -59,7 +59,7 @@ cache={cache}
 project={project}
 mkdir -p "$cache/work" "$cache/packages"
 sh "$project/labwc/build" "$cache" {mkosi}
-rm -rf "$cache/root" "$cache"/undora-desktop_*.deb
+rm -rf "$cache/root" "$cache"/plumora_*.deb
 sh "$project/package/collect" "$cache/root" {programs} {desktop} {sounds} {cursors} {wallpapers} "$cache/labwc/usr"
 sh "$project/package/debian/build" "$cache/root" {ordered} {debian} {file}
 rm -rf "$cache/root"
@@ -89,7 +89,7 @@ pub fn parts(arch: &'static Arch, folder: &str) -> Result<(), String> {
     std::fs::create_dir(&folder).map_err(|error| format!("{}: {error}", folder.display()))?;
     copy(&build_command(arch)?.join("undora"), &to("programs/undora"))?;
     let desktop = build_desktop(arch)?;
-    for name in ["undora-desktop", "libundora_icons_screen.so"] {
+    for name in ["plumora", "libundora_icons_screen.so"] {
         copy(&desktop.join(name), &to("desktop").join(name))?;
     }
     for name in ["sounds", "cursors", "wallpapers"] {
@@ -159,7 +159,7 @@ fn build_desktop(arch: &Arch) -> Result<PathBuf, String> {
             "--target",
             &target,
             "--package",
-            "undora-desktop",
+            "plumora",
             "--package",
             "undora-icons-screen",
             "--target-dir",

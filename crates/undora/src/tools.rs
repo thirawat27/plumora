@@ -260,7 +260,7 @@ pub fn clipboard() -> Result<String, String> {
     let look =
         output("gsettings", &["get", "org.gnome.desktop.interface", "color-scheme"]).unwrap_or_default();
     let look = if look.contains("dark") { "dark" } else { "light" };
-    let config = format!("--config=/etc/xdg/fuzzel/undora-{look}.ini");
+    let config = format!("--config=/etc/xdg/fuzzel/plumora-{look}.ini");
     let Ok(chosen) = filter("fuzzel", &["--dmenu", "--with-nth=2", &config], &list) else {
         return Ok(String::new());
     };
@@ -434,7 +434,7 @@ pub fn change_password() -> Result<String, String> {
 pub fn sound(name: &str) {
     let on = output("gsettings", &["get", "org.gnome.desktop.sound", "event-sounds"]);
     if on.is_ok_and(|on| on == "true") && name.bytes().all(|c| c.is_ascii_lowercase() || c == b'-') {
-        let _ = output("pw-play", &[&format!("/usr/share/sounds/undora/stereo/{name}.wav")]);
+        let _ = output("pw-play", &[&format!("/usr/share/sounds/plumora/stereo/{name}.wav")]);
     }
 }
 

@@ -67,9 +67,9 @@ jobs:
       - name: Build the package
         run: cargo plumora package ${{ matrix.architecture }}
       - name: Install it on a plain Debian, and remove it
-        run: sh tools/check-desktop-package.sh ~/.cache/${{ matrix.folder }}/undora-desktop_*.deb ~/plain
+        run: sh tools/check-desktop-package.sh ~/.cache/${{ matrix.folder }}/plumora_*.deb ~/plain
       - name: Collect the package
-        run: mkdir out && cp ~/.cache/${{ matrix.folder }}/undora-desktop_*.deb out/
+        run: mkdir out && cp ~/.cache/${{ matrix.folder }}/plumora_*.deb out/
       - uses: actions/upload-artifact@v7
         with:
           name: package-debian-${{ matrix.architecture }}

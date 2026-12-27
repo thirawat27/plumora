@@ -60,7 +60,7 @@ icons and the questions are our own already. If it comes to that, this is the or
   scanning, KDE Connect, and the programs for text, pictures, music and PDF. Others maintain them well, Debian brings
   their security updates, and none of them is what makes Undora different.
 
-**The icons on the desktop** are drawn by `undora-desktop` in a view of their own (`shell/desk.rs`, `wayland/icons.rs`).
+**The icons on the desktop** are drawn by `plumora` in a view of their own (`shell/desk.rs`, `wayland/icons.rs`).
 They can be moved, opened, renamed and thrown away with the pointer and the keys, take the names and pictures of programs,
 and ask before a program starts that nobody has allowed. Thunar does what needs a window: another name, properties, another
 app. On Undora OS without a graphics card the desktop holds 105 MB with them and 76 MB without, and the whole system

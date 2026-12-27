@@ -39,12 +39,12 @@ version=$(cat "$parts/version")
 case $kind in
 ubuntu)
     # Those that our labwc takes from the system.
-    libraries=$(ldd "$work/root/usr/lib/undora/labwc/bin/labwc" | sed -n 's|.* => \(/[^ ]*\) .*|\1|p' |
+    libraries=$(ldd "$work/root/usr/lib/plumora/labwc/bin/labwc" | sed -n 's|.* => \(/[^ ]*\) .*|\1|p' |
         grep -v /undora/ | xargs readlink -f | xargs dpkg --search | sed 's/:.*//' | sort -u | paste -sd, | sed 's/,/, /g')
     architecture=$(dpkg --print-architecture)
     # An Ubuntu with the package of another one would get a labwc that does not start.
     sh "$here/debian/build" "$work/root" "$(echo "$version" | sed 's/-/~/')+ubuntu$VERSION_ID" "$architecture" \
-        "$out/undora-desktop_$version-ubuntu${VERSION_ID}_$architecture.deb" "$libraries" ;;
+        "$out/plumora_$version-ubuntu${VERSION_ID}_$architecture.deb" "$libraries" ;;
 arch)
     # makepkg does not work as root.
     id builder >/dev/null 2>&1 || useradd --create-home builder
@@ -58,18 +58,18 @@ fedora | suse)
     (cd "$work/root" && {
         find etc ! -type d -printf '%%config(noreplace) "/%p"\n'
         find usr ! -type d -printf '"/%p"\n'
-        find etc/xdg/undora usr/lib/undora usr/share/undora usr/share/icons/Undora* usr/share/themes/Undora* \
-            usr/share/backgrounds/undora usr/share/sounds/undora usr/share/doc/undora-desktop \
+        find etc/xdg/plumora usr/lib/plumora usr/share/plumora usr/share/icons/Plumora* usr/share/themes/Plumora* \
+            usr/share/backgrounds/plumora usr/share/sounds/plumora usr/share/doc/plumora \
             -type d -printf '%%dir "/%p"\n'
     }) > "$work/files.list"
     # Fedora has a number, and Tumbleweed only the day of its version.
     place=tw
     [ "$kind" = suse ] || place=fc$VERSION_ID
     # The libraries that our labwc brings are no others than these.
-    private=$(ls "$work/root/usr/lib/undora/labwc/lib" | sed 's/\.so.*//' | sort -u | paste -sd'|')
+    private=$(ls "$work/root/usr/lib/plumora/labwc/lib" | sed 's/\.so.*//' | sort -u | paste -sd'|')
     rpmbuild -bb --quiet --define "_topdir $work/rpm" --define "_rpmdir $work/rpms" --define "root $work/root" \
         --define "list $work/files.list" --define "number $(echo "$version" | sed 's/-/~/')" \
-        --define "place $place" --define "private $private" "$here/rpm/undora-desktop.spec"
+        --define "place $place" --define "private $private" "$here/rpm/plumora.spec"
     cp "$work"/rpms/*/*.rpm "$out/" ;;
 esac
 ls -l "$out"

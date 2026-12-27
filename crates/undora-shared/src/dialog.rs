@@ -73,7 +73,7 @@ pub fn add_pictures(pictures: Pictures) {
     let _ = MORE.set(pictures);
 }
 /// The layout of Zenity with the picture above the text, which the package `undora` makes.
-const LAYOUT: (&str, &str) = ("G_RESOURCE_OVERLAYS", "/org/gnome/Zenity=/usr/share/undora/zenity");
+const LAYOUT: (&str, &str) = ("G_RESOURCE_OVERLAYS", "/org/gnome/Zenity=/usr/share/plumora/zenity");
 
 /// The drawing in `assets/icons` for one in `assets/notices`.
 fn drawing(notice: &str) -> &str {
@@ -320,7 +320,7 @@ pub fn menu(title: &str, yes: &str, doors: Vec<Row>) -> Option<String> {
 
 /// The file with a drawing.
 fn file_of(icon: &str) -> String {
-    format!("/usr/share/undora/icons/{icon}.svg")
+    format!("/usr/share/plumora/icons/{icon}.svg")
 }
 
 /// The cells of a table. A name that begins with a hyphen would be an option before the `--`.
