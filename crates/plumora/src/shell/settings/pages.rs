@@ -653,7 +653,7 @@ impl Shell {
             let abouts = [Word::AskFirstAbout, Word::HelperAbout, Word::AutomaticAbout];
             let mut rows = vec![Row::Pick(Word::AiLevel, names, Act::AiLevel)];
             if level > 0 {
-                let end = Now::at(until as i64).time(self.style.half_days);
+                let end = Now::at(until as i64 + clock::offset()).time(self.style.half_days);
                 rows.push(Row::Ask(Word::StopAi, self.say(Word::Until).replace("{}", &end), Act::StopAi));
             }
             card(rows, Some(abouts[level]));
