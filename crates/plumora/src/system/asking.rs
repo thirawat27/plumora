@@ -33,8 +33,8 @@ pub fn ask(about: &str, notice: &Notice) -> Option<String> {
     ]);
     hints.retain(|_, value| !matches!(value, Value::Str(text) if text.is_empty()));
     let time = if notice.stays { 0 } else { -1 };
-    let words =
-        (notice.program, notice.replaces, notice.icon, notice.title, notice.text, actions, hints, time);
+    let text = as_text(notice.text);
+    let words = (notice.program, notice.replaces, notice.icon, notice.title, &text, actions, hints, time);
     let answer = bus.call_method(Some(NAME), PLACE, Some(NAME), "Notify", &words).ok()?;
     let number: u32 = answer.body().deserialize().ok()?;
     let shower = answer.header().sender().map(|name| name.to_string());
@@ -74,6 +74,12 @@ pub fn ask(about: &str, notice: &Notice) -> Option<String> {
     pressed
 }
 
+/// The text of a message can have marks for bold letters and links. The name of a device or of an appointment has
+/// none, whatever it looks like.
+fn as_text(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 /// Takes a question away that nobody can answer any more.
 pub fn take_back(about: &str) {
     let numbers: Vec<u32> =
@@ -89,4 +95,12 @@ pub fn take_back(about: &str) {
 
 fn open() -> std::sync::MutexGuard<'static, Vec<(String, u32)>> {
     OPEN.lock().unwrap_or_else(|error| error.into_inner())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn a_name_has_no_marks() {
+        assert_eq!(super::as_text("<b>R&D</b>\n10:00"), "&lt;b&gt;R&amp;D&lt;/b&gt;\n10:00");
+    }
 }
