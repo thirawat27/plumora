@@ -471,6 +471,8 @@ pub(super) struct Settings {
     paper_of: String,
     /// What is typed above the pages.
     search: String,
+    /// Whether the search has the focus already, once the window is open.
+    has_begun: bool,
     /// What the list shows that is open in the place of the page.
     list: Option<Act>,
     /// The list, the language and the screen for which the choices were put together.
@@ -587,6 +589,9 @@ impl Shell {
             // A field has a ground of its own only on glass; here nobody would see where it is.
             ui.surface.glass = true;
             let field = ui.add(TextField::new(hint, &mut self.settings.search).search().width(SIDE));
+            if !std::mem::replace(&mut self.settings.has_begun, true) {
+                ui.ctx.set_focus(Some(field.id));
+            }
             entered = field.submitted(ui);
         });
         let side =
@@ -728,6 +733,7 @@ impl Shell {
         self.settings.address.clear();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
+        self.settings.has_begun = false;
         self.settings.paper_of.clear();
     }
 
