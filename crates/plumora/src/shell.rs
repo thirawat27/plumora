@@ -37,6 +37,7 @@ pub mod media;
 mod messages;
 mod motion;
 mod nest;
+mod networks;
 mod overview;
 mod page;
 mod paper;
@@ -156,7 +157,7 @@ pub struct State {
     open: Option<View>,
     language: String,
     style: Style,
-    network: Option<Network>,
+    network: networks::Link,
     switches: [bool; 6],
     pins: Vec<String>,
 }
@@ -234,7 +235,8 @@ pub struct Shell {
     muted: bool,
     pub media: media::Media,
     /// What connects the computer, if anything does.
-    network: Option<Network>,
+    network: networks::Link,
+    networks: networks::Networks,
     battery: Option<(u32, bool)>,
     /// When these two were read.
     looked: Option<std::time::Instant>,
@@ -294,19 +296,20 @@ pub struct Shell {
 impl Shell {
     pub fn new() -> Self {
         let language = Language::of_session();
-        let shell = Self {
+        let mut shell = Self {
             apps: apps::installed(&language),
             pins: choices::pins(),
             smart: settings::is_smart(),
             timer: timer::kept_timer(),
             nests: nest::kept_nests(),
-            network: network(),
+            network: network().into(),
             battery: battery(),
             ..Self::before_login()
         };
         let (dark, style) = (shell.dark, shell.style.clone());
         shell.worker.tell("look", move || look::keep_together(dark, &style));
         shell.take_old_size();
+        shell.follow_service();
         shell
     }
 
@@ -331,7 +334,7 @@ impl Shell {
             open: self.open,
             language: self.language.locale().to_string(),
             style: self.style.clone(),
-            network: self.network,
+            network: self.network.clone(),
             switches: [
                 self.dark,
                 self.still,
@@ -490,7 +493,8 @@ impl Shell {
             // Its switches do not move together, so that it is rolled where the keyboard on the screen
             // leaves too little room for them.
             let whole = self.size_in(view, f32::MAX).1 as f32 - screen.height() + area.height();
-            if view != View::Quick || self.board.is_none() || whole <= area.height() {
+            let rolls = view == View::Quick && self.board.is_some() && !self.networks.is_open;
+            if !rolls || whole <= area.height() {
                 return draw(self, ui);
             }
             roll(ui, &Scroll::vertical(), area.height(), |ui| {
@@ -516,6 +520,7 @@ impl Shell {
             self.read_apps();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
+            self.networks.is_open = false;
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();

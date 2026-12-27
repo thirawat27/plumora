@@ -334,6 +334,7 @@ impl Shell {
     }
 
     fn connections_page(&self, card: Add) {
+        card(vec![Row::Networks(self.networks_height())], None);
         card(vec![Row::Door(0), Row::Door(1), Row::Door(3)], None);
         card(vec![Row::Below(Page::Phones)], None);
     }

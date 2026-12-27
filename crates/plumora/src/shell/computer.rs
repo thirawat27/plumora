@@ -140,8 +140,9 @@ impl Shell {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Network {
     Cable,
-    /// Wi-Fi or a modem.
+    /// Wi-Fi, or a modem where no more is known.
     Radio,
+    Mobile,
 }
 
 /// The cable before the radio, as the system itself chooses between them.

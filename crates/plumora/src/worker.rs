@@ -24,6 +24,21 @@ struct Lane {
 
 type Lanes = Arc<Mutex<HashMap<String, Lane>>>;
 
+/// For a thread that lives as long as the desktop, and has something to tell again and again.
+#[derive(Clone)]
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        // A lane begins with the turn 1. The desktop has ended if nobody listens.
+        _ = self.sender.send((String::new(), 0, Box::new(news)));
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+    }
+}
+
 pub struct Worker {
     lanes: Lanes,
     sender: Sender<(String, u64, News)>,
@@ -93,6 +108,10 @@ impl Worker {
         self.ask(lane, work, |_, ()| {});
     }
 
+    pub fn teller(&self) -> Teller {
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
+    }
+
     /// Whether something is still done in a lane.
     pub fn is_busy(&self, lane: &str) -> bool {
         open(&self.lanes).get(lane).is_some_and(|lane| lane.is_busy)
@@ -116,7 +135,8 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
+        let is_new =
+            |lane: &str, turn: u64| turn == 0 || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
     }
 }
@@ -199,6 +219,19 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_thread_of_its_own_is_heard_every_time() {
+        let mut shell = Shell::default();
+        let teller = shell.worker.teller();
+        std::thread::spawn(move || (0..3).for_each(|_| teller.tell(|shell| shell.screen.0 += 1)))
+            .join()
+            .unwrap();
+        let mut rung = [0; 1];
+        assert!(shell.worker.bell().unwrap().try_clone().unwrap().read(&mut rung).is_ok());
+        assert!(shell.hear() && !shell.hear());
+        assert_eq!(shell.screen.0, 3);
     }
 
     #[test]

@@ -7,6 +7,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 
 - Plumora has a repository and versions of its own. The package, the program, the session and the folders with the
   settings are called `plumora`
+- Networks are chosen in the panel and in the settings: Wi-Fi with its password, hidden networks, cables, VPN, mobile
+  data, a hotspot and the login page of a hotel. The bar shows when there is no internet
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
 - A logo of its own, a feather
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its

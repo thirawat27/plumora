@@ -5,7 +5,7 @@ use crate::setting::About;
 
 /// The settings that have a program of their own, each with its picture.
 pub(super) const PAGES: [(&str, Word, &[&str]); 17] = [
-    ("network", Word::Network, &["nm-connection-editor"]),
+    ("network", Word::NetworkDetails, &["nm-connection-editor"]),
     ("bluetooth", Word::Bluetooth, &["blueman-manager"]),
     ("sound", Word::Mixer, &["pavucontrol"]),
     ("printer", Word::Printers, &["system-config-printer"]),
@@ -104,7 +104,10 @@ const BESIDE: [(Page, &[Word]); 16] = [
     (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
     (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
-    (Page::Connections, &[Word::Network, Word::Bluetooth, Word::Printers]),
+    (
+        Page::Connections,
+        &[Word::Network, Word::WiFi, Word::Vpn, Word::Hotspot, Word::Bluetooth, Word::Printers],
+    ),
     (Page::Phones, &[Word::ConnectDevices, Word::PairAndSend]),
     (
         Page::Power,
