@@ -44,7 +44,7 @@ impl Shell {
         if act == Act::Buttons {
             return self.change_side(index == 0);
         }
-        if self.choose(act, index) {
+        if self.choose(act, index) || self.act_on_keys(act, index) || self.act_on_startup(act, index) {
             return;
         }
         match act {
@@ -233,20 +233,33 @@ impl Shell {
                 }
             }
             Act::Opener(kind) => {
-                let Some((now, all)) = self.settings.openers.get_mut(kind) else { return };
-                if let Some(id) = all.get(index).cloned() {
-                    system::set_opener(system::KINDS[kind], &id);
-                    *now = Some(id);
-                }
+                let Some(doers) = self.settings.openers.get_mut(kind) else { return };
+                let Some(id) = doers.all.get(index).cloned() else { return };
+                doers.now = Some(id.clone());
+                // It writes a list for every type of file. Another choice in the meantime counts more.
+                let lane = format!("opener {}", KINDS[kind].name);
+                self.worker.ask(
+                    &lane,
+                    move || set_doer(kind, &id),
+                    move |shell, doers| {
+                        if let Some(known) = shell.settings.openers.get_mut(kind) {
+                            *known = doers;
+                        }
+                    },
+                );
             }
-            Act::Startup => {
-                let Some(id) = self.apps.get(index).map(|app| app.id.clone()) else { return };
-                let startup = &mut self.settings.startup;
-                match startup.iter().position(|known| *known == id) {
-                    Some(place) => _ = startup.remove(place),
-                    None => startup.push(id),
-                }
-                keep("startup", &(startup.join("\n") + "\n"));
+            Act::PluggedIn(sort) => {
+                let way = match index {
+                    0 => Plugged::Ask,
+                    1 => Plugged::Open,
+                    2 => Plugged::Nothing,
+                    _ => match self.apps.get(index - 3) {
+                        Some(app) => Plugged::Program(app.id.clone()),
+                        None => return,
+                    },
+                };
+                self.settings.plugged_in[sort] = way;
+                drives::keep_choices(&self.settings.plugged_in);
             }
             Act::Phones => self.connect_phones(self.settings.phones != Some(true)),
             Act::AutoTime => {
@@ -318,6 +331,7 @@ impl Shell {
                     self.later(act);
                 }
             }
+            Act::StartsLater(index) => self.start_later(index, place),
             Act::Idle(index) => {
                 let value = idle_minutes(place);
                 if std::mem::replace(&mut own.idle[usize::from(own.idle_battery)][index], value) != value {
@@ -369,6 +383,11 @@ impl Shell {
                     }
                 }
                 Act::Animations => windows = true,
+                Act::StartsLater(index) => self.write_startup(index),
+                Act::AllKeysBack => {
+                    self.hand_over_shortcuts();
+                    hands = true;
+                }
                 act => match about_of(act).map(|about| about.then) {
                     Some(Then::Hands) => hands = true,
                     Some(Then::Windows) => windows = true,

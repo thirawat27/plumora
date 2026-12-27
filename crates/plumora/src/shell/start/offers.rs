@@ -3,6 +3,7 @@
 use super::found::Entry;
 use super::*;
 use crate::launchers;
+use crate::system::startup;
 use alovira::Order;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -38,7 +39,8 @@ pub(super) struct Offer {
 /// What the files of a program tell.
 struct Facts {
     actions: Vec<(String, String, Vec<String>)>,
-    at_login: bool,
+    /// Nothing for what the desktop does itself.
+    at_login: Option<bool>,
     can_remove: bool,
 }
 
@@ -56,7 +58,7 @@ impl Shell {
                 let id = app.id.clone();
                 let ask = move || Facts {
                     actions: apps::actions(&id, &language),
-                    at_login: settings::startup().contains(&id),
+                    at_login: startup::program(&id, language.keys()),
                     can_remove: launchers::own_file(&id).is_some() || store().is_some(),
                 };
                 self.worker.ask("offer", ask, move |shell, facts| {
@@ -97,7 +99,9 @@ impl Shell {
         }
         places.push(turn(self.pins.contains(&app.id), icons::PIN, [Word::Pin, Word::Unpin], Choice::Pin));
         places.push(line(icons::DISPLAY, Word::ToDesktop, Choice::Desktop));
-        places.push(turn(facts.at_login, icons::ROCKET, [Word::AtLogin, Word::NotAtLogin], Choice::AtLogin));
+        if let Some(is_on) = facts.at_login {
+            places.push(turn(is_on, icons::ROCKET, [Word::AtLogin, Word::NotAtLogin], Choice::AtLogin));
+        }
         let mut own = vec![
             line(icons::PENCIL, Word::Properties, Choice::Properties),
             line(icons::EYE_OFF, Word::HideApp, Choice::Show(false)),
@@ -243,12 +247,12 @@ impl Shell {
                 });
             }
             Choice::AtLogin(on) => {
-                let mut startup = settings::startup();
-                startup.retain(|known| *known != id);
-                if on {
-                    startup.push(id);
-                }
-                keep("startup", &startup.iter().map(|id| format!("{id}\n")).collect::<String>());
+                let language = self.language.clone();
+                self.worker.tell("launcher", move || {
+                    if let Err(error) = startup::set_program(&id, on, language.keys()) {
+                        eprintln!("{id} at the login: {error}");
+                    }
+                });
             }
             Choice::Properties => self.open_form(app),
             Choice::Show(on) => {
@@ -337,7 +341,7 @@ mod tests {
         let app = App::unknown("a", "A", None);
         let facts = |at_login: bool, can_remove: bool| Facts {
             actions: vec![("new".into(), "New".into(), vec!["a".into()])],
-            at_login,
+            at_login: Some(at_login),
             can_remove,
         };
         let has = |groups: Vec<Vec<Line>>, choice: Choice| choices(groups).contains(&choice);

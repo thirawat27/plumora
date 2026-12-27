@@ -1,8 +1,8 @@
 //! The services on the bus of the session by which programs keep the screen on or the computer awake, such as
 //! while a film plays or a file is copied. The desktop shows who does, and the person can refuse it.
 
+use crate::lock;
 use crate::power::line;
-use crate::system;
 use crate::worker::Teller;
 use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -297,19 +297,14 @@ impl Saver {
 
     /// Whether the screen is locked.
     async fn get_active(&self) -> bool {
-        is_locked()
+        lock::is_there()
     }
 
     async fn lock(&self) {
-        if !is_locked() {
+        if !lock::is_there() {
             crate::shell::run(&["plumora-lock"]);
         }
     }
-}
-
-/// The lock is there also when the desktop has started again, so that nothing is remembered here.
-fn is_locked() -> bool {
-    system::ask(&["pgrep", "-x", "-U", &rustix::process::getuid().as_raw().to_string(), "gtklock"]).is_some()
 }
 
 struct Work(Service);

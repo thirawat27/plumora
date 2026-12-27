@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::commands::{self, Line, Ways};
+use crate::system::programs;
 use alovira::access::{AccessNode, Role};
 use alovira::input::{Event, Key};
 
@@ -322,9 +323,7 @@ impl Shell {
                     }
                     Line::Open(address) => ["gio", "open", &address].map(str::to_string).to_vec(),
                     // The window stays, so that the answer can be read.
-                    Line::Program(words) if in_terminal => {
-                        ["foot", "--hold", "--"].map(str::to_string).into_iter().chain(words).collect()
-                    }
+                    Line::Program(words) if in_terminal => programs::in_open_terminal(&words),
                     Line::Program(words) => words,
                 };
                 apps::start(&words);

@@ -10,8 +10,11 @@ use std::sync::LazyLock;
 
 pub mod frames;
 mod hands;
+pub mod programs;
 mod screens;
+pub mod shortcuts;
 mod sound;
+pub mod startup;
 mod time;
 mod trash;
 pub mod window_menu;
@@ -35,6 +38,19 @@ pub fn ask(words: &[&str]) -> Option<String> {
 pub fn is_whole() -> bool {
     static WHOLE: LazyLock<bool> = LazyLock::new(|| Path::new("/usr/share/undora/system").exists());
     *WHOLE
+}
+
+/// The folder in which programs keep what a person has chosen.
+fn config() -> PathBuf {
+    let own = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
+    own.unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
+}
+
+/// The folders of the system for the same, the most important first.
+fn config_dirs() -> Vec<PathBuf> {
+    let folders = std::env::var_os("XDG_CONFIG_DIRS").filter(|folders| !folders.is_empty());
+    let folders = folders.unwrap_or_else(|| "/etc/xdg".into());
+    std::env::split_paths(&folders).filter(|folder| folder.is_absolute()).collect()
 }
 
 fn is_done(command: &mut Command) -> bool {
@@ -76,22 +92,7 @@ fn read_languages(text: &str) -> Vec<usize> {
 
 // ---- Programs
 
-/// What people open, and the kinds of files that belong to it. The first one tells who does it now.
-pub const KINDS: [&[&str]; 7] = [
-    &["x-scheme-handler/https", "x-scheme-handler/http", "text/html"],
-    &["x-scheme-handler/mailto"],
-    &["image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp", "image/svg+xml"],
-    &["video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo"],
-    &["audio/mpeg", "audio/flac", "audio/ogg", "audio/x-wav", "audio/mp4"],
-    &["text/plain", "text/markdown"],
-    &["application/pdf"],
-];
-
-/// Who opens a kind of file, and who else could, by the names of their files.
-pub fn openers(kind: &str) -> (Option<String>, Vec<String>) {
-    ask(&["gio", "mime", kind]).map(|text| read_openers(&text)).unwrap_or_default()
-}
-
+/// Who opens a kind of file, and who else could, by the names of their files, as `gio mime` tells it.
 fn read_openers(text: &str) -> (Option<String>, Vec<String>) {
     let mut lines = text.lines();
     let first = lines.next().filter(|line| line.starts_with("Default"));
@@ -103,12 +104,6 @@ fn read_openers(text: &str) -> (Option<String>, Vec<String>) {
         }
     }
     (now, all)
-}
-
-pub fn set_opener(kinds: &[&str], name: &str) {
-    for kind in kinds {
-        _ = ask(&["gio", "mime", kind, name]);
-    }
 }
 
 // ---- When nobody is there

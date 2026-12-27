@@ -27,6 +27,10 @@ impl Shell {
         let is_on = |name: &str| kept(name).is_none_or(|text| text.trim() != "off");
         self.worker.forget("settings");
         let page = self.settings.page;
+        // These show what has a key.
+        if matches!(page, Page::Keys | Page::Windows | Page::Accessibility) {
+            self.read_shortcuts();
+        }
         let own = &mut self.settings;
         match page {
             Page::Titles | Page::Spaces | Page::Gestures => {}
@@ -107,12 +111,13 @@ impl Shell {
                     (shell.settings.powers, shell.settings.critical) = (powers, critical);
                 });
             }
-            Page::Apps => {
-                own.startup = startup();
-                let ask = || system::KINDS.iter().map(|kinds| system::openers(kinds[0])).collect();
+            Page::Apps | Page::OpensWith => {
+                let ask = system::programs::doers;
                 return asked(self, page, ask, |shell, openers| shell.settings.openers = openers);
             }
+            Page::Startup => self.read_startup(),
             Page::Storage => {
+                own.plugged_in = drives::choices();
                 own.old_trash = system::is_old_trash_deleted();
                 return asked(self, page, room, |shell, disk| shell.settings.disk = disk);
             }
@@ -163,11 +168,6 @@ pub(super) fn text_size() -> u32 {
 /// Whether programs may note which files were used. Asks a program, and waits for it.
 pub(in crate::shell) fn keeps_recent() -> bool {
     system::setting(PRIVACY, "remember-recent-files") != "false"
-}
-
-pub(in crate::shell) fn startup() -> Vec<String> {
-    let text = kept("startup").unwrap_or_default();
-    text.lines().filter(|line| !line.is_empty()).map(str::to_string).collect()
 }
 
 /// What is in use on the disk, and its size, in bytes.

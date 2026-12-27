@@ -341,7 +341,7 @@ impl Shell {
             Choice::Rename => desk::rename(path),
             Choice::ToTrash => desk::move_to_trash(path),
             Choice::EmptyTrash => desk::empty_trash(),
-            Choice::Eject => desk::eject(path),
+            Choice::Eject => self.eject_at(path),
             Choice::Properties => desk::show_properties(path),
             Choice::Open | Choice::Pin | Choice::Unpin | Choice::Close => {}
         }

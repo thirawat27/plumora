@@ -33,6 +33,8 @@ impl Shell {
         let has_room = rest.height() > 210.0;
         if self.energy.is_open {
             self.show_energy(ui, rest);
+        } else if self.drives.is_shown {
+            self.show_drives(ui, rest);
         } else if self.reading || !has_room {
             self.read(ui, rest, has_room);
         } else {

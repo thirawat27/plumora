@@ -163,6 +163,55 @@ fn texts_of(id: &str) -> Vec<String> {
     if is_shown { texts } else { Vec::new() }
 }
 
+/// The texts of the files of a program that a menu can show, as `texts_of`, but without looking for its icon.
+fn plain_texts_of(id: &str) -> Vec<String> {
+    if id.contains('/') {
+        return Vec::new();
+    }
+    let read = |folder: String| {
+        let text = std::fs::read_to_string(file_of(Path::new(&folder), id, DEPTH)?).ok()?;
+        (!is_idle(&folder, &text)).then_some(text)
+    };
+    let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
+    if texts.first().is_some_and(|text| is_for_people(text)) { texts } else { Vec::new() }
+}
+
+fn is_for_people(text: &str) -> bool {
+    let values = values(text, "Desktop Entry");
+    let is_hidden = ["NoDisplay", "Hidden"].iter().any(|key| values.get(key) == Some(&"true"));
+    !is_hidden && values.get("Type") == Some(&"Application")
+}
+
+/// What the file of a program says under a key. Ours for the programs of others only have a few.
+pub fn value_of(id: &str, key: &str) -> Option<String> {
+    let find = |text: &String| values(text, "Desktop Entry").get(key).map(|value| value.to_string());
+    plain_texts_of(id).iter().find_map(find)
+}
+
+/// Whether a program has no window of its own.
+pub fn is_for_terminal(id: &str) -> bool {
+    value_of(id, "Terminal").is_some_and(|value| value.trim() == "true")
+}
+
+/// The words that start a program.
+pub fn command_of(id: &str) -> Option<Vec<String>> {
+    Some(split(&value_of(id, "Exec")?, None)).filter(|words| !words.is_empty())
+}
+
+/// The names of the files of all programs, without anything else about them.
+pub fn ids() -> Vec<String> {
+    let files = folders().into_iter().flat_map(|folder| files_in(Path::new(&folder), "", DEPTH));
+    let mut ids: Vec<String> = files.map(|(id, _)| id).collect();
+    ids.sort();
+    ids.dedup();
+    ids
+}
+
+/// One program, by the name of its file.
+pub fn by_id(id: &str) -> Option<App> {
+    plain_texts_of(id).iter().find_map(|text| parse(id, text, &[]))
+}
+
 /// What a program can do right from its icon: a short name, the name for people, and the command.
 pub fn actions(id: &str, language: &Language) -> Vec<(String, String, Vec<String>)> {
     let of = |text: &String| actions_in(text, &language.keys());
@@ -296,6 +345,8 @@ fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Optio
 /// is opened, or stay empty.
 pub fn split(command: &str, file: Option<&str>) -> Vec<String> {
     let (mut words, mut word, mut quoted, mut any) = (Vec::new(), String::new(), false, false);
+    // In every value of such a file one backslash is written as two, before the rules for quotes.
+    let command = command.replace("\\\\", "\\");
     let mut letters = command.chars();
     while let Some(letter) = letters.next() {
         match letter {
@@ -534,7 +585,7 @@ impl App {
     pub fn start_with(&self, variables: &[(String, String)]) {
         let mut words = self.command.clone();
         if self.terminal {
-            words.insert(0, "foot".to_string());
+            words = crate::system::programs::in_terminal(&words);
         }
         // `systemd-run` starts all the same, and only it would know that there is nothing to start.
         if !is_there(&words[0]) {

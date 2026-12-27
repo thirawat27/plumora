@@ -13,26 +13,35 @@ mod others;
 mod pages;
 mod rows;
 mod screens;
+mod shortcuts;
+mod startup;
 mod themes;
 
 use acts::idle_place;
+pub(super) use facts::keeps_recent;
 use facts::{has_sounds, text_size};
-pub(super) use facts::{keeps_recent, startup};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
 use others::{about_of, abouts, message_corner, slider_of};
-use pages::{Add, BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
+pub(super) use pages::gigabytes;
+use pages::{Add, BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
+use shortcuts::is_form;
+use startup::Thing;
 
 use super::energy::{ENDS, awake_now, critical_end, drawing_of};
 use super::*;
+use crate::drives::{self, Then as Plugged};
 use crate::letters::{Family, Samples};
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_hex, write_color};
+use crate::system::programs::{Doers, KINDS, OF_THE_DESKTOP, set_doer};
+use crate::system::shortcuts::User;
+use crate::system::startup::{Entry, start_all};
 use crate::system::{self, Device, Hands, Screen};
 use crate::themes::{Kind, Theme};
 use crate::words::IN_ENGLISH;
@@ -61,6 +70,8 @@ pub enum Page {
     Phones,
     Power,
     Apps,
+    OpensWith,
+    Startup,
     Storage,
     Resources,
     Time,
@@ -193,9 +204,18 @@ pub enum Act {
     Awake,
     Critical,
     KeyLight,
-    /// The place in `system::KINDS`.
+    /// The place in `system::programs::KINDS`.
     Opener(usize),
-    Startup,
+    /// One of what starts with the session, its switch, its wait, and what else there is to do with it.
+    Startup(usize),
+    StartsIt(usize),
+    StartsLater(usize),
+    StartNow(usize),
+    ForgetStart(usize),
+    StartProgram,
+    StartCommand,
+    /// What happens when something of a sort is plugged in.
+    PluggedIn(usize),
     Smart,
     Phones,
     AutoTime,
@@ -272,6 +292,16 @@ pub enum Act {
     MagnifierKind,
     MagnifierSize,
     MagnifierFocus,
+    /// The keys of one thing, and what can be done with them.
+    Shortcut(User),
+    AddKeys(User),
+    ForgetKeys(User),
+    AllKeysBack,
+    /// A new shortcut, and what it can be for.
+    NewShortcut,
+    NewProgram,
+    NewPage,
+    NewCommand,
 }
 
 enum Row {
@@ -319,6 +349,23 @@ enum Row {
     TitleBar,
     /// The name of a workspace.
     SpaceName(usize),
+    /// The name of what stands below, without a ground.
+    Heading(Word),
+    /// A picture or a sign with a name, and what a click does.
+    Way(&'static str, Word, Act),
+    Button(Icon, Word, Act),
+    /// Those of the page of the shortcuts: its search, one of them with its keys and whether they were changed,
+    /// one combination with its place, the keys of the first day, and the place for new ones.
+    FindKeys,
+    Shortcut(User, String, Vec<sheet::Cap>, bool),
+    OneOfKeys(User, usize, Vec<sheet::Cap>),
+    KeysWere(User, Vec<sheet::Cap>),
+    KeysBack,
+    Recorder,
+    CommandField,
+    Thing(Thing),
+    /// Something that is plugged in, by its place.
+    Drive(usize),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -371,12 +418,13 @@ pub(super) struct Settings {
     idle_battery: bool,
     /// The place in `ENDS`.
     critical: usize,
-    openers: Vec<(Option<String>, Vec<String>)>,
+    openers: Vec<Doers>,
     /// The places in `LANGUAGES` that are built, for a computer with the desktop alone.
     built: Vec<usize>,
     /// Those of Debian in which the desktop itself has no words: the locale, the name, and that in English.
     languages: Vec<(String, String, String)>,
-    startup: Vec<String>,
+    startup: Vec<Entry>,
+    plugged_in: [Plugged; 5],
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
@@ -420,6 +468,19 @@ pub(super) struct Settings {
     facts: Vec<(Option<Word>, String)>,
     /// The button of the title bar that is chosen: a place in `BUTTONS` of `system::frames`.
     title_button: Option<usize>,
+    pub(super) mine: shortcuts::Mine,
+}
+
+impl Page {
+    /// What a command calls it.
+    pub fn name(self) -> String {
+        format!("{self:?}").to_lowercase()
+    }
+
+    pub fn named(name: &str) -> Option<Self> {
+        let mut all = SECTIONS.iter().flat_map(|(_, pages)| pages.iter()).map(|(page, ..)| *page);
+        all.find(|page| page.name() == name)
+    }
 }
 
 impl Settings {
@@ -490,11 +551,12 @@ impl Shell {
             self.follow_samples(ui, Act::Font, &[]);
             self.settings.samples.clear();
         }
+        self.follow_recorder();
         if let Some(act) = self.open_list() {
             if matches!(act, Act::Accent | Act::PointerColor | Act::Ground | Act::GroundEnd) {
                 return self.choose_color(ui, rest, act);
             }
-            if !matches!(act, Act::DateForm | Act::BarForm | Act::TraySigns) {
+            if !matches!(act, Act::DateForm | Act::BarForm | Act::TraySigns) && !is_form(act) {
                 return self.show_list(ui, rest, act);
             }
         }
@@ -513,7 +575,7 @@ impl Shell {
     }
 
     /// Opens the settings on a page, or turns to it if they are open.
-    pub(super) fn show_settings(&mut self, page: Page) {
+    pub fn show_settings(&mut self, page: Page) {
         if self.open != Some(View::Settings) {
             self.toggle(View::Settings);
         }
@@ -542,8 +604,6 @@ impl Shell {
     }
 
     fn name_of_list(&self, act: Act) -> String {
-        const OPENERS: [Word; 7] =
-            [Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::TextFiles, Word::Pdf];
         if self.reaction_of(act).is_some() {
             return self.name_of_trigger(act);
         }
@@ -552,8 +612,18 @@ impl Shell {
             Act::Output => Word::PlayOn,
             Act::Input => Word::ListenWith,
             Act::Zone => Word::TimeZone,
-            Act::Startup => Word::AtLogin,
-            Act::Opener(kind) => OPENERS[kind],
+            Act::Startup(index) => {
+                return self.settings.startup.get(index).map_or_else(String::new, |one| one.app.name.clone());
+            }
+            Act::PluggedIn(sort) => pages::PLUGGED_IN[sort],
+            Act::StartProgram => Word::OpenApp,
+            Act::StartCommand => Word::RunCommand,
+            Act::Opener(kind) => KINDS[kind].word,
+            Act::Shortcut(user) => return self.name_of_user(user),
+            Act::NewShortcut => Word::NewKeys,
+            Act::NewProgram => Word::OpenApp,
+            Act::NewPage => Word::PageOrSwitch,
+            Act::NewCommand => Word::RunCommand,
             _ => about_of(act).map_or(Word::Settings, |about| about.word),
         })
     }
@@ -578,20 +648,17 @@ impl Shell {
 
     /// Starts what the person wants after every login, but not again when only the desktop does.
     pub fn start_programs(&self) {
-        let Some(folder) = std::env::var_os("XDG_RUNTIME_DIR") else { return };
-        let session = std::env::var("LABWC_PID").unwrap_or_default();
-        let mark = Path::new(&folder).join("undora-started");
-        if std::fs::read_to_string(&mark).is_ok_and(|text| text == session) {
-            return;
-        }
-        _ = std::fs::write(mark, session);
-        let ids = startup();
         let before = self.last_programs();
-        let is_wanted = |app: &&App| ids.contains(&app.id) || before.contains(&app.id);
-        self.apps.iter().filter(is_wanted).for_each(App::start);
-        if kept("phones").is_some_and(|text| text.trim() == "on") {
-            run(&["kdeconnectd"]);
-        }
+        let before: Vec<App> = self.apps.iter().filter(|app| before.contains(&app.id)).cloned().collect();
+        let language = self.language.clone();
+        // Some come later than others.
+        std::thread::spawn(move || {
+            start_all(language.keys(), before, || {
+                if kept("phones").is_some_and(|text| text.trim() == "on") {
+                    run(&["kdeconnectd"]);
+                }
+            });
+        });
     }
 
     /// The programs of GTK follow, as they do with the look.

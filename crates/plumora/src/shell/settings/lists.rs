@@ -39,6 +39,14 @@ impl Choice {
         Self { name, detail: String::new(), look: Look::None, on }
     }
 
+    pub(super) fn program(app: &App) -> Self {
+        Self::new(app.name.clone(), false).with(Look::Program(app.icon.clone()), "")
+    }
+
+    pub(super) fn drawing(name: String, drawing: &'static str, detail: &str) -> Self {
+        Self::new(name, false).with(Look::Drawing(drawing), detail)
+    }
+
     pub(super) fn with(self, look: Look, detail: impl Into<String>) -> Self {
         Self { look, detail: detail.into(), ..self }
     }
@@ -50,7 +58,7 @@ impl Choice {
 
 /// Of these there can be several, so each has a switch and the list stays open.
 fn takes_several(act: Act) -> bool {
-    matches!(act, Act::Layout | Act::Startup)
+    matches!(act, Act::Layout)
 }
 
 /// The places of all choices, with those that are on before the others when there are many.
@@ -135,7 +143,6 @@ impl Shell {
                 });
                 ours.chain(others).collect()
             }
-            Act::Startup => self.apps.iter().map(|app| program(app, own.startup.contains(&app.id))).collect(),
             Act::Key(index) => {
                 let now = &own.hands.keys[index];
                 let none = Choice::new(self.name(Word::Nothing), now.is_empty());
@@ -143,9 +150,8 @@ impl Shell {
                     .chain(self.apps.iter().map(|app| program(app, app.id == *now)))
                     .collect()
             }
-            Act::Opener(kind) => own.openers.get(kind).map_or(Vec::new(), |(now, all)| {
-                let known =
-                    |id: &String| self.apps.iter().find(|app| app.id == id.trim_end_matches(".desktop"));
+            Act::Opener(kind) => own.openers.get(kind).map_or(Vec::new(), |Doers { now, all }| {
+                let known = |id: &String| self.apps.iter().find(|app| app.id == *id);
                 all.iter()
                     .map(|id| {
                         let on = Some(id) == now.as_ref();
@@ -153,6 +159,15 @@ impl Shell {
                     })
                     .collect()
             }),
+            Act::PluggedIn(sort) => {
+                let now = &own.plugged_in[sort];
+                let ways = [(Plugged::Ask, Word::AskFirst), (Plugged::Open, Word::OpenFolder)];
+                let ways = ways.into_iter().chain([(Plugged::Nothing, Word::DoNothing)]);
+                let ways = ways.map(|(way, word)| Choice::new(self.name(word), way == *now));
+                let is_it = |app: &App| *now == Plugged::Program(app.id.clone());
+                ways.chain(self.apps.iter().map(|app| program(app, is_it(app)))).collect()
+            }
+            Act::NewProgram | Act::NewPage | Act::StartProgram => self.offers_for_keys(act),
             act => match self.reaction_of(act) {
                 Some(now) => {
                     let usual = USUAL.iter().enumerate().map(|(index, usual)| {
@@ -266,7 +281,8 @@ impl Shell {
         }
         if let Some(index) = clicked {
             self.act(act, index);
-            if !takes_several(act) {
+            // What was chosen can lead further.
+            if !takes_several(act) && self.settings.list == Some(act) {
                 self.settings.list = None;
             }
             self.choices_now = self.offers(act);

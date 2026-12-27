@@ -38,9 +38,10 @@ impl Shell {
             }
         }
         let start = if has_back { 38.0 } else { 6.0 };
-        let title = self.turn(area, rect(area.min.x + start, area.min.y, area.width() - 42.0 - start, 32.0));
+        let title = self.turn(area, rect(area.min.x + start, area.min.y, area.width() - 78.0 - start, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, self.say(Word::Messages), bold, color);
+        self.drives_button(ui, self.turn(area, rect(area.max.x - 70.0, area.min.y, 32.0, 32.0)));
         if !self.messages.is_empty() {
             let place = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
             let r = spot(ui, "clear", place, false);

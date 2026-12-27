@@ -25,11 +25,14 @@
     <windowRule identifier="polkit-mate-authentication-agent-1"><action name="ToggleAlwaysOnTop"/></windowRule>
   </windowRules>
   <magnifier><width>640</width><height>360</height><initScale>1.5</initScale><increment>0.5</increment></magnifier>
-  <!-- The keys that people know from Windows. -->
+  <!-- The keys that people know from Windows. The settings show each of them, and change them for a person. -->
   <keyboard>
     <default/>
     <keybind key="A-F4"><action name="Close"/></keybind>
     <keybind key="A-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow"/></keybind>
+    <keybind key="A-space"><action name="ShowMenu" menu="client-menu" atCursor="no"/></keybind>
+    <keybind key="W-d"><action name="ToggleShowDesktop"/></keybind>
     <!-- A half, and with a second arrow a quarter. Up and down fill the screen and put away what has no half.
          A window that fills the screen keeps the half that it had, so that both are asked for. -->
     <keybind key="W-Left"><action name="SnapToEdge" direction="left" combine="yes"/></keybind>
@@ -63,7 +66,15 @@
     <keybind key="Super_L" onRelease="yes"><action name="Execute" command="plumora menu"/></keybind>
     <keybind key="W-a"><action name="Execute" command="plumora panel"/></keybind>
     <keybind key="W-b"><action name="Execute" command="plumora tray"/></keybind>
-    <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
+    <!-- The programs that the person has chosen for these. -->
+    <keybind key="W-e"><action name="Execute" command="plumora program files"/></keybind>
+    <keybind key="XF86Explorer"><action name="Execute" command="plumora program files"/></keybind>
+    <keybind key="XF86HomePage"><action name="Execute" command="plumora program web"/></keybind>
+    <keybind key="XF86WWW"><action name="Execute" command="plumora program web"/></keybind>
+    <keybind key="XF86Mail"><action name="Execute" command="plumora program mail"/></keybind>
+    <keybind key="XF86Calculator"><action name="Execute" command="plumora program calculator"/></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="plumora program terminal"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="plumora program terminal"/></keybind>
     <keybind key="W-l"><action name="Execute" command="plumora-lock"/></keybind>
     <keybind key="W-v"><action name="Execute" command="undora clipboard"/></keybind>
     <!-- All windows, and the workspaces: to one, or to one with the window. -->
@@ -140,6 +151,5 @@
     <keybind key="XF86_KbdBrightnessUp"><action name="Execute" command="plumora keys-brighter"/></keybind>
     <keybind key="XF86_KbdBrightnessDown"><action name="Execute" command="plumora keys-darker"/></keybind>
     <keybind key="XF86_KbdLightOnOff"><action name="Execute" command="plumora keys-light"/></keybind>
-    <keybind key="C-A-t"><action name="Execute" command="foot"/></keybind>
   </keyboard>
 </labwc_config>

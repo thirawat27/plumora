@@ -48,7 +48,7 @@ Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-dri
 Recommends: firefox galculator google-noto-sans-cjk-vf-fonts nm-connection-editor xarchiver
 %endif
 Recommends: 7zip atril brightnessctl bubblewrap bzip2 celluloid dnsmasq gammastep gvfs mousepad
-Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy tumbler upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
+Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
 Suggests: switcheroo-control
 
 %description

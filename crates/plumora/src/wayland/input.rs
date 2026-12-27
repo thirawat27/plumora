@@ -64,6 +64,8 @@ impl Desktop {
 
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
+        let typed = code;
+        let code = self.keys.as_ref().map_or(code, |keys| keys.usual_code(code));
         let is_shifted = || self.keys.as_ref().is_some_and(|keys| keys.modifiers().shift);
         let is_menu = code == MENU || code == F10 && is_shifted();
         if code == ESCAPE && self.shell.step_back() || is_menu && !again && self.shell.offer_by_key() {
@@ -84,7 +86,7 @@ impl Desktop {
             if known == Key::Space {
                 self.tell_open(Event::Text(" ".to_string()));
             }
-        } else if let Some(text) = self.keys.as_ref().and_then(|keys| keys.text(code)) {
+        } else if let Some(text) = self.keys.as_ref().and_then(|keys| keys.text(typed)) {
             self.tell_open(Event::Text(text));
         }
     }
@@ -98,9 +100,9 @@ impl Desktop {
 
     /// Whether a key comes again while it is held. Enter answers a question only once.
     fn is_repeated(&self, code: u32) -> bool {
-        code != ESCAPE
-            && known_key(code) != Some(Key::Enter)
-            && self.keys.as_ref().is_some_and(|keys| keys.repeats(code))
+        let Some(keys) = &self.keys else { return false };
+        let usual = keys.usual_code(code);
+        usual != ESCAPE && known_key(usual) != Some(Key::Enter) && keys.repeats(code)
     }
 
     /// Keys are for what is open, or else for the icons if they were clicked last.
@@ -314,6 +316,10 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 ..
             } => {
                 desktop.front.pressed = serial;
+                if desktop.record(key, true) {
+                    desktop.held = None;
+                    return;
+                }
                 desktop.press(key, false);
                 // Another key such as Shift does not end the one that is held.
                 if desktop.is_repeated(key) {
@@ -321,6 +327,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 }
             }
             wl_keyboard::Event::Key { key, state: WEnum::Value(wl_keyboard::KeyState::Released), .. } => {
+                desktop.record(key, false);
                 desktop.held = desktop.held.filter(|held| !held.is(key));
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
@@ -339,6 +346,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                         desktop.tell_open(Event::Modifiers(held));
                     }
                 }
+                desktop.record_held();
             }
             wl_keyboard::Event::Enter { surface, .. } => {
                 let view = surface.data::<Spot>().map(|spot| spot.view);

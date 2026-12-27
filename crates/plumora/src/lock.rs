@@ -5,9 +5,30 @@ use crate::login::{face_of, people};
 use crate::shell::Now;
 use crate::style::{Style, to_hex, write_color};
 use crate::words::{LANGUAGES, Language, Word};
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 const SYSTEM: &str = "/etc/xdg/plumora/gtklock";
+
+/// Whether a lock is before the screen: gtklock, or our own. It is there also when the desktop has started again,
+/// so that nothing is remembered here.
+pub fn is_there() -> bool {
+    let own = rustix::process::getuid().as_raw();
+    Path::new("/proc").read_dir().into_iter().flatten().flatten().any(|process| {
+        // That of somebody else who is logged in, too, is before another screen.
+        if process.metadata().map_or(true, |folder| folder.uid() != own) {
+            return false;
+        }
+        let words = std::fs::read(process.path().join("cmdline")).unwrap_or_default();
+        let mut words = words.split(|byte| *byte == 0).map(String::from_utf8_lossy);
+        let program = words.next().unwrap_or_default();
+        match program.rsplit('/').next() {
+            Some("gtklock") => true,
+            Some("plumora") => words.next().as_deref() == Some("lock"),
+            _ => false,
+        }
+    })
+}
 
 /// Writes the settings, the layout and the colors into this folder, and tells where the settings are.
 pub fn write_look(folder: &Path) -> Result<String, Box<dyn std::error::Error>> {

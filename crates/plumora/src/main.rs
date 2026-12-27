@@ -11,6 +11,7 @@ mod commands;
 mod dates;
 mod desk;
 mod door;
+mod drives;
 mod find;
 mod graphics;
 mod habits;
@@ -94,6 +95,13 @@ fn main() -> ExitCode {
             Ok(())
         }
         Some("windows") if words.len() == 1 => windows(),
+        // Whatever program the person has chosen for the web, the folders and so on.
+        Some("program") if words.len() == 2 || words.len() == 3 => {
+            let tell =
+                |words: &[&str]| send(&words.iter().map(|word| word.to_string()).collect::<Vec<_>>()).is_ok();
+            let folder = words.get(2).map(std::path::Path::new);
+            system::programs::start(&words[1], folder, tell).map_err(Into::into)
+        }
         Some("setting") if words.len() == 1 => {
             print!("{}", shell::changes::all());
             Ok(())
@@ -126,9 +134,10 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let known = matches!(
         words.iter().map(String::as_str).collect::<Vec<_>>()[..],
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
-            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard" | "tray" | "run"]
+            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard" | "tray" | "run" | "drives"]
             | ["card", _, _]
-            | ["wallpaper" | "start" | "theme", _]
+            | ["wallpaper" | "start" | "theme" | "switch", _]
+            | ["settings", _]
             | ["look", "save" | "take", _]
             | ["wallpaper", _, _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
@@ -146,15 +155,25 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     );
     if !known {
         return Err(
-            "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, usual, read-again, lock-look <folder>, \
+            "it can be: menu, panel, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, tray, run, drives, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
-                    window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, setting [<name> <value>], \
+                    window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),
         );
+    }
+    if let [what, name] = words {
+        let is_there = match what.as_str() {
+            "settings" => shell::Page::named(name).is_some(),
+            "switch" => shell::changes::is_switch(name),
+            _ => true,
+        };
+        if !is_there {
+            return Err(format!("there is no {what} {name}").into());
+        }
     }
     if let [setting, name, value] = words
         && setting == "setting"

@@ -16,7 +16,7 @@ Recommends: 7zip, atril, brightnessctl, bubblewrap, bzip2, celluloid, firefox-es
  fonts-noto-color-emoji, fonts-noto-mono, fonts-powerline, fonts-tlwg-mono-otf, galculator, gammastep,
  gnome-themes-extra, gvfs, gvfs-backends, mousepad, network-manager,
  nm-connection-editor, pavucontrol, power-profiles-daemon, qrencode, qt6-gtk-platformtheme, qt6-wayland,
- ristretto, rtkit, swappy, tesseract-ocr, thunar-volman, tumbler, upower, wf-recorder, wl-mirror, xarchiver,
+ ristretto, rtkit, swappy, tesseract-ocr, tumbler, udisks2, upower, wf-recorder, wl-mirror, xarchiver,
  xfce4-taskmanager, xz-utils, zstd
 Suggests: blueman, gnome-software, kdeconnect, simple-scan, switcheroo-control, system-config-printer
 Description: Plumora, the desktop of Undora OS

@@ -63,6 +63,8 @@ pub(super) const SECTIONS: [Section; 3] = [
         Word::System,
         &[
             (Page::Apps, "program", Word::Apps),
+            (Page::OpensWith, "file-document", Word::OpensWith),
+            (Page::Startup, "startup", Word::AtLogin),
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
@@ -77,12 +79,14 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 6] = [
+pub(super) const BELOW: [(Page, Page); 8] = [
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
     (Page::Gestures, Page::Windows),
     (Page::Keys, Page::Keyboard),
     (Page::Phones, Page::Connections),
+    (Page::OpensWith, Page::Apps),
+    (Page::Startup, Page::Apps),
     (Page::Resources, Page::Storage),
 ];
 
@@ -106,7 +110,7 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 18] = [
+const BESIDE: [(Page, &[Word]); 20] = [
     (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
     (
         Page::Gestures,
@@ -152,14 +156,46 @@ const BESIDE: [(Page, &[Word]); 18] = [
             Word::KeyLight,
         ],
     ),
-    (Page::Apps, &[Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::AtLogin]),
-    (Page::Storage, &[Word::Disk, Word::Trash]),
+    (Page::Apps, &[Word::Browser, Word::Mail, Word::Files, Word::Terminal, Word::Calculator]),
+    (Page::Startup, &[Word::OpenApp, Word::RunCommand]),
+    (
+        Page::OpensWith,
+        &[
+            Word::TextFiles,
+            Word::Documents,
+            Word::Tables,
+            Word::Slides,
+            Word::Pdf,
+            Word::Pictures,
+            Word::Music,
+            Word::Video,
+            Word::SourceCode,
+        ],
+    ),
+    (
+        Page::Storage,
+        &[
+            Word::Disk,
+            Word::Trash,
+            Word::PluggedIn,
+            Word::UsbSticks,
+            Word::MemoryCards,
+            Word::Discs,
+            Word::CamerasCome,
+            Word::PlayersCome,
+        ],
+    ),
     (Page::Resources, &[Word::Memory, Word::TaskManager]),
     (Page::Time, &[Word::AutoTime, Word::TimeZone]),
     (Page::Account, &[Word::ChangePassword, Word::Guest, Word::People, Word::MyPicture, Word::AutoLogin]),
     (Page::Ai, &[Word::AiConnect, Word::CopyConnection, Word::AiLevel, Word::StopAi]),
     (Page::Privacy, &[Word::Firewall, Word::RecentFiles, Word::Lock, Word::Security]),
 ];
+
+/// A page with its picture and its name.
+pub(super) fn entry_of(page: Page) -> Option<&'static Entry> {
+    SECTIONS.iter().flat_map(|(_, pages)| pages.iter()).find(|(known, ..)| *known == page)
+}
 
 impl Shell {
     /// All pages, or those in which something has the name that is searched. The key Enter opens the

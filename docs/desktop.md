@@ -212,12 +212,13 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
 | Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
-| Shortcuts | A program for each of the keys Super+F1 to Super+F6, and the most used keys |
+| Shortcuts | Every key of the desktop, with a search: press another one, add a second one, take one away, or set them back. Your own open a program, run a command or show a page. A key that is taken says by what, and can be taken over |
 | Connections | Network, Bluetooth, printers |
 | Phones and devices | Connect my devices |
 | Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do |
-| Apps | Which program opens what, and what starts at the login |
-| Storage | How full the disk is, the trash and whether it empties itself after 30 days, the tools |
+| Apps | The programs for the web, mail, files, the terminal and sums. "Files open with" has those for texts, documents, pictures, music, films and code |
+| Open at login | What starts by itself, also what other programs have put there: turn it off, let it wait some seconds, start it now, add a program or a command |
+| Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
 | Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
@@ -282,8 +283,16 @@ Super is the key with the Windows logo on most keyboards.
 | Keys for sound and brightness | Change them, and show how far |
 | Keys for music | Pause and go on, the next one, the one before |
 
-To change one, put your own `<keybind>` into `~/.config/labwc/rc.xml`. It is added to those of the system, and an update
-does not touch it.
+"Shortcuts" in the settings changes them. What you choose there is kept in `~/.config/plumora/shortcuts`, and the desktop
+writes it into `~/.config/labwc/rc.xml`. If you would rather write that file yourself, delete its second line: from then on
+the settings leave it alone, and an update does not touch it.
+Ctrl+Alt+F1 to F12 belong to the computer itself and cannot be used. `plumora settings <page>` opens a page from a script.
+
+## What is plugged in
+
+A message asks what to do with a new USB drive, card, disc, camera or phone, unless "Storage" says something else. Nothing
+is opened while the screen is locked. The panel (Super+A) lists what is plugged in: a click opens it, and the button at its
+end ejects it. Wait for "You can take it out now". If a program still uses it, the message names the program.
 
 ## Questions from a script
 

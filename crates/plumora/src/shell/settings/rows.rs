@@ -3,10 +3,6 @@
 use super::*;
 use std::sync::LazyLock;
 
-/// For what opens a kind of file, in the order of `system::KINDS`.
-const PICTURES_OF_OPENERS: [&str; 7] =
-    ["browser", "mail", "file-picture", "file-video", "file-sound", "file-text", "file-pdf"];
-
 const ROW: f32 = 52.0;
 
 const NOTE: f32 = 40.0;
@@ -29,7 +25,8 @@ impl Shell {
             if !matches!(
                 card.rows[..],
                 [] | [Row::Looks | Row::Logo | Row::DatePreview | Row::Forms(_) | Row::Networks(_)]
-            ) {
+            ) && !matches!(card.rows[..], [Row::Heading(_) | Row::FindKeys])
+            {
                 let color = ui.surface.fill().fade(0.5);
                 ui.painter().fill(ground, 14.0, color);
             }
@@ -101,7 +98,7 @@ impl Shell {
             }
             Row::Keys(shortcut) => {
                 let end = self.name_of(ui, place, self.say(shortcut.word));
-                self.show_caps(ui, end, &shortcut.caps());
+                self.show_caps(ui, end, &shortcut.caps_now(&self.settings.mine.all));
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Device(device) => self.show_battery_of(ui, place, &device),
@@ -121,6 +118,44 @@ impl Shell {
             }
             Row::TitleBar => self.title_bar(ui, place),
             Row::SpaceName(index) => self.space_name_row(ui, place, index),
+            Row::Heading(word) => {
+                let quiet = ui.surface.secondary();
+                let bold = TextStyle::new(12.5).weight(Weight::Bold).max_lines(1);
+                let text = rect(place.min.x + 4.0, place.min.y + 4.0, place.width() - 8.0, 20.0);
+                self.write(ui, text, self.say(word), bold, quiet);
+            }
+            Row::Way(drawing, word, act) => {
+                let r = spot(ui, ("way", number), place, false);
+                show_drawing(ui, self.sign_of(place), drawing);
+                self.name_beside(ui, place, self.say(word));
+                self.arrow(ui, place);
+                if r.clicked {
+                    self.act(act, 0);
+                }
+            }
+            Row::Button(icon, word, act) => {
+                let r = spot(ui, ("button", number), place, false);
+                let accent = ui.ctx.theme.accent;
+                let sign = self.sign_of(place).center();
+                ui.painter().icon(vec2(sign.x, place.center().y), 18.0, icon, accent);
+                self.name_beside(ui, place, self.say(word));
+                if r.clicked {
+                    self.act(act, 0);
+                }
+            }
+            Row::FindKeys => self.find_keys(ui, place),
+            Row::Shortcut(user, name, caps, new) => self.show_shortcut(ui, place, user, &name, &caps, new),
+            Row::OneOfKeys(user, index, caps) => self.show_one_of_keys(ui, place, user, index, &caps),
+            Row::KeysWere(user, caps) => self.show_keys_before(ui, place, user, &caps),
+            Row::KeysBack => self.ask_keys_back(ui, place),
+            Row::Recorder => self.show_recorder(ui, place),
+            Row::CommandField => self.command_field(ui, place),
+            Row::Drive(index) => {
+                if let Some(device) = self.drives_here().get(index).cloned() {
+                    self.show_drive(ui, place, &device);
+                }
+            }
+            Row::Thing(thing) => self.show_thing(ui, place, number, &thing),
         }
     }
 
@@ -187,8 +222,8 @@ impl Shell {
         let r = spot(ui, ("list", number), row, false);
         // What has a picture of its own shows it before its name.
         let drawing = match act {
-            Act::Opener(kind) => PICTURES_OF_OPENERS.get(kind).copied(),
-            Act::Startup => Some("startup"),
+            Act::Opener(kind) => KINDS.get(kind).map(|kind| kind.picture),
+            Act::PluggedIn(sort) => drives::Sort::ALL.get(sort).map(|(sort, _)| sort.picture()),
             _ => None,
         };
         let has_sign = self.reaction_of(act).is_some();
@@ -251,8 +286,15 @@ impl Shell {
         }
     }
 
+    /// The name of a row that has a picture before it.
+    pub(super) fn name_beside(&self, ui: &mut Ui, row: Rect, name: &str) {
+        let text = rect(row.min.x + 58.0, row.min.y, row.width() - 110.0, row.height());
+        let (style, color) = (TextStyle::new(13.5).max_lines(1), ui.surface.text());
+        self.label(ui, self.turn(row, text), name, style, color);
+    }
+
     /// Where the picture of a row stands.
-    fn sign_of(&self, row: Rect) -> Rect {
+    pub(super) fn sign_of(&self, row: Rect) -> Rect {
         self.turn(row, rect(row.min.x + 14.0, row.min.y + 11.0, 30.0, 30.0))
     }
 
@@ -282,7 +324,7 @@ impl Shell {
         self.arrow(ui, row);
     }
 
-    fn arrow(&self, ui: &mut Ui, row: Rect) {
+    pub(super) fn arrow(&self, ui: &mut Ui, row: Rect) {
         let color = ui.surface.text();
         let sign = self.turn(row, rect(row.max.x - 38.0, row.min.y, 24.0, row.height())).center();
         let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
@@ -398,6 +440,6 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
         Row::TitleBar => frames::TITLE_ROW,
-        _ => ROW,
+        _ => shortcuts::height(row).unwrap_or(ROW),
     }
 }
