@@ -209,7 +209,7 @@ impl Wardrobe {
 }
 
 /// The key of what our own tools say.
-const OUR_KEY: &str = "undora";
+pub(super) const OUR_KEY: &str = "undora";
 
 fn ours() -> Sender {
     let (name, logo) = if is_whole() { ("Undora OS", "undora") } else { ("Plumora", "plumora") };

@@ -368,6 +368,11 @@ impl Message {
         }
     }
 
+    /// Whether the desktop itself wants an answer, such as whether a device may come in.
+    pub fn is_question(&self) -> bool {
+        self.sender.key == super::dress::OUR_KEY && !self.actions.is_empty()
+    }
+
     /// Whether there is anything that its program wants to hear.
     pub fn can_answer(&self) -> bool {
         self.has_default || !self.actions.is_empty() || self.reply.is_some()

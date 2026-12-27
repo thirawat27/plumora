@@ -146,12 +146,15 @@ impl Popups {
         [gone, next].into_iter().flatten().min()
     }
 
-    /// The cards from the corner on: first what is urgent. Many of one program are one.
+    /// The cards from the corner on: first what is urgent, then what the desktop asks. Many of
+    /// one program are one.
     fn shown(&self) -> Vec<Shown> {
-        let is_calm = |card: &&Card| card.message.urgency < 2;
-        let urgent = self.cards.iter().filter(|card| !is_calm(card));
+        let is_urgent = |card: &&Card| card.message.urgency >= 2;
+        let asks = |card: &&Card| !is_urgent(card) && card.message.is_question();
+        let is_calm = |card: &&Card| !is_urgent(card) && !asks(card);
+        let first = self.cards.iter().filter(is_urgent).chain(self.cards.iter().filter(asks));
         let calm: Vec<&Card> = self.cards.iter().filter(is_calm).collect();
-        let mut shown: Vec<Shown> = urgent.map(|card| card.shown(0)).collect();
+        let mut shown: Vec<Shown> = first.map(|card| card.shown(0)).collect();
         for (index, card) in calm.iter().enumerate() {
             let key = &card.message.sender.key;
             let is_brother = |other: &&&Card| other.message.sender.key == *key && other.gone.is_none();
@@ -497,6 +500,20 @@ mod tests {
         assert_eq!(shown(&popups), [(6, 0), (5, 0), (4, 0), (3, 0), (2, 0), (1, 0)]);
         popups.follow(&[], Instant::now(), true, false);
         assert!(popups.is_empty() && popups.spread.is_none());
+    }
+
+    #[test]
+    fn a_question_is_not_below_a_reminder() {
+        let mut popups = Popups { seconds: 6, ..Default::default() };
+        let actions = vec![("once".to_string(), "Once".to_string())];
+        let asks = |id: u32, key: &str| {
+            Arc::new(Notice { actions: actions.clone(), ..Notice::clone(&message(id, key)) })
+        };
+        let list = [asks(1, "undora"), asks(2, "undora"), asks(3, "mail")];
+        let list: Vec<_> = list.into_iter().chain((4..=6).map(|id| message(id, "undora"))).collect();
+        popups.follow(&list, Instant::now(), true, false);
+        let shown: Vec<_> = popups.shown().iter().map(|card| (card.message.id, card.others)).collect();
+        assert_eq!(shown, [(2, 0), (1, 0), (6, 2), (3, 0)]);
     }
 
     #[test]
