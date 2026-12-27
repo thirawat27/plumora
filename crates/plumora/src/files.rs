@@ -11,6 +11,7 @@ use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
+use std::time::SystemTime;
 
 mod copy;
 mod remove;
@@ -186,7 +187,9 @@ pub fn change_places(new: &Path, place: &Path) -> Result<()> {
     match renameat_with(CWD, new, CWD, place, RenameFlags::EXCHANGE) {
         Err(Errno::NOENT) => std::fs::rename(new, place),
         Err(Errno::INVAL | Errno::NOSYS | Errno::OPNOTSUPP) => {
-            let old = hidden_name(new.parent().ok_or(ErrorKind::InvalidInput)?);
+            // For a moment it is the only one, so it has no name that a copy has.
+            let mut old = hidden_name(new.parent().ok_or(ErrorKind::InvalidInput)?).into_os_string();
+            old.push("-old");
             std::fs::rename(place, &old)?;
             std::fs::rename(new, place).inspect_err(|_| _ = std::fs::rename(&old, place))?;
             std::fs::rename(old, new)
@@ -218,6 +221,15 @@ fn with_free_name(
 fn hidden_name(folder: &Path) -> PathBuf {
     let number = RandomState::new().build_hasher().finish();
     folder.join(format!(".plumora-{}-{number:016x}", std::process::id()))
+}
+
+/// Whether something has exactly such a name.
+fn is_hidden_name(name: &OsStr) -> bool {
+    let name = name.to_str().and_then(|name| name.strip_prefix(".plumora-")?.split_once('-'));
+    name.is_some_and(|(program, number)| {
+        let is_program = !program.is_empty() && program.bytes().all(|byte| byte.is_ascii_digit());
+        is_program && number.len() == 16 && number.bytes().all(|byte| b"0123456789abcdef".contains(&byte))
+    })
 }
 
 fn is_folder(path: &Path) -> bool {
@@ -263,6 +275,7 @@ pub fn clashes(job: &Job) -> Vec<OsString> {
 
 /// Copies or moves everything into a folder. What fails stays where it was, and nothing of it is left there.
 pub fn run(job: &Job, progress: &Progress) -> Outcome {
+    remove::clear_left_overs(job, SystemTime::now());
     let is_copied = |source: &&PathBuf| job.way == Way::Copy || !is_same_disk(source, &job.folder);
     let all = job.sources.iter().filter(is_copied).map(|source| copy::size_of(source, progress)).sum();
     progress.all.store(all, Relaxed);

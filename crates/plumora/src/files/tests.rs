@@ -571,3 +571,57 @@ fn deleting_stops_at_another_disk() {
     assert!(delete(&[room.0.join("a")]).failures.is_empty());
     assert_eq!(room.names(""), ["elsewhere"]);
 }
+
+#[test]
+fn what_a_copy_has_left_goes_after_a_day() {
+    let room = Room::new("left");
+    let later = |hours: u64| SystemTime::now() + std::time::Duration::from_secs(hours * 3600);
+    let path = room.make("a", "new");
+    let job = job(Way::Copy, &[&path], &room.0.join("to"), Clash::Both);
+    let (file, folder, held) = (hidden_name(&job.folder), hidden_name(&job.folder), hidden_name(&job.folder));
+    room.make("elsewhere/b", "stays");
+    create_dir_all(folder.join("closed")).unwrap();
+    write(folder.join("closed/c"), "part").unwrap();
+    symlink(room.0.join("elsewhere"), folder.join("link")).unwrap();
+    set_permissions(folder.join("closed"), Permissions::from_mode(0o555)).unwrap();
+    write(&file, "part").unwrap();
+    // What another one still writes, a link, and what only looks like one.
+    let mut kept = vec![hidden_name(&job.folder), held.clone()];
+    symlink(room.0.join("elsewhere"), &kept[0]).unwrap();
+    let progress = Progress::default();
+    let mut copier = Copier::new(&progress);
+    copier.copy(&path, &held).unwrap();
+    let odd = [".plumora-7", ".plumora-7-12", ".plumora--0123456789abcdef", ".plumora-7-0123456789ABCDEF"];
+    let more = [".plumora-7-0123456789abcdef.txt", ".plumora-7-0123456789abcdef-old", ".plumora-new"];
+    kept.extend(odd.iter().chain(&more).map(|name| room.make(&format!("to/{name}"), "mine")));
+    let there = |path: &PathBuf| path.symlink_metadata().is_ok();
+
+    remove::clear_left_overs(&job, later(23));
+    assert!(there(&file) && there(&folder));
+    // Somebody takes something out of it.
+    let rescue = Job { sources: vec![folder.join("closed/c")], ..job.clone() };
+    remove::clear_left_overs(&rescue, later(25));
+    assert!(there(&file) && there(&folder));
+    remove::clear_left_overs(&job, later(25));
+    assert!(!there(&file) && !there(&folder));
+    assert!(kept.iter().all(there), "{:?}", room.names("to"));
+    assert_eq!(room.text("elsewhere/b"), "stays");
+    // It is no longer written.
+    drop(copier);
+    remove::clear_left_overs(&job, later(25));
+    assert!(!there(&held) && there(&kept[0]));
+}
+
+#[test]
+fn what_somebody_else_has_left_stays() {
+    if !is_root() {
+        return eprintln!("only root can give something away");
+    }
+    let room = Room::new("others");
+    let job = job(Way::Copy, &[], &room.0, Clash::Both);
+    let path = hidden_name(&room.0);
+    write(&path, "theirs").unwrap();
+    std::os::unix::fs::chown(&path, Some(4242), None).unwrap();
+    remove::clear_left_overs(&job, SystemTime::now() + std::time::Duration::from_secs(90_000));
+    assert!(path.exists());
+}

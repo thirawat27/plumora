@@ -1,13 +1,20 @@
 //! Removes for ever, and never more than was meant: no link is followed, and what is on another disk stays.
 
-use super::Failure;
+use super::{Failure, Job, is_hidden_name};
 use rustix::fd::{AsRawFd, OwnedFd};
-use rustix::fs::{self as sys, AtFlags, Dir, FileType, Mode, OFlags};
+use rustix::fs::{self as sys, AtFlags, CWD, Dir, FileType, Mode, OFlags};
 use rustix::io::Errno;
 use std::ffi::OsString;
+use std::fs::File;
 use std::io::{ErrorKind, Result};
 use std::os::unix::ffi::OsStringExt;
+use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+/// So long a copy that was cut off stays. Another computer can write to the same disk, and not every one
+/// tells the others about its locks.
+const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
 /// A folder of which the rest still has to go.
 struct Level {
@@ -93,4 +100,41 @@ fn names_of(folder: &OwnedFd) -> Result<Vec<OsString>> {
     let names = Dir::read_from(folder)?.map(|entry| Ok(entry?.file_name().to_bytes().to_vec()));
     let names = names.filter(|name| !matches!(name.as_deref(), Ok(b"." | b"..")));
     names.map(|name| name.map(OsString::from_vec)).collect()
+}
+
+/// Removes what copies into the folder of a job have left that were cut off, such as by a power cut. None of
+/// them is the only one: what is moved goes from its old place only after the new one has its name.
+pub fn clear_left_overs(job: &Job, now: SystemTime) {
+    let is_from_one = |source: &PathBuf| {
+        let real = source.canonicalize().unwrap_or_default();
+        source.iter().chain(&real).any(is_hidden_name)
+    };
+    // Somebody has found one, and wants to keep what is in it.
+    if job.sources.iter().any(is_from_one) {
+        return;
+    }
+    let Ok(entries) = job.folder.read_dir() else { return };
+    for entry in entries.flatten().filter(|entry| is_hidden_name(&entry.file_name())) {
+        let path = entry.path();
+        // It is held until it is gone.
+        let Some(_lock) = left_over(&path, now) else { continue };
+        let mut failures = Vec::new();
+        if let Err(error) = remove_all(&path, true, &mut failures) {
+            eprintln!("{}: {error}", path.display());
+        }
+    }
+}
+
+/// Opens one, if it is old, belongs to this person and nobody writes it.
+fn left_over(path: &Path, now: SystemTime) -> Option<File> {
+    let is_plain = |data: &std::fs::Metadata| data.is_file() || data.is_dir();
+    path.symlink_metadata().ok().filter(is_plain)?;
+    let flags = OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC;
+    let file = File::from(sys::openat(CWD, path, flags, Mode::empty()).ok()?);
+    let data = file.metadata().ok().filter(is_plain)?;
+    // The copy has the time of the old one, and only the other time tells when it was written.
+    let written = UNIX_EPOCH + Duration::from_secs(data.ctime().max(data.mtime()).try_into().ok()?);
+    let is_old = now.duration_since(written).is_ok_and(|age| age > DAY);
+    let is_own = data.uid() == rustix::process::getuid().as_raw();
+    (is_old && is_own && file.try_lock().is_ok()).then_some(file)
 }

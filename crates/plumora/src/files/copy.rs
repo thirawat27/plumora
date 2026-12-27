@@ -47,12 +47,14 @@ pub struct Copier<'a> {
     space: Vec<u8>,
     /// The numbers of the folder that is made.
     own: Option<(u64, u64)>,
+    /// Tells other programs that the copy is still written.
+    lock: Option<File>,
     pub has_removed: bool,
 }
 
 impl<'a> Copier<'a> {
     pub fn new(progress: &'a Progress) -> Self {
-        Self { progress, copied: Vec::new(), space: Vec::new(), own: None, has_removed: false }
+        Self { progress, copied: Vec::new(), space: Vec::new(), own: None, lock: None, has_removed: false }
     }
 
     /// The new one must not be there. If this fails, a part of it can be.
@@ -84,6 +86,7 @@ impl<'a> Copier<'a> {
             }
             std::fs::DirBuilder::new().mode(0o700).create(&to)?;
             if self.own.is_none() {
+                self.hold(File::open(&to));
                 let new = to.symlink_metadata()?;
                 self.own = Some((new.dev(), new.ino()));
             }
@@ -94,6 +97,11 @@ impl<'a> Copier<'a> {
             next.extend(inside);
         }
         Ok(())
+    }
+
+    /// Not every disk knows locks, and a copy is a good one without them.
+    fn hold(&mut self, file: Result<File>) {
+        self.lock = file.ok().filter(|file| file.try_lock().is_ok());
     }
 
     fn finish(&mut self, from: PathBuf, to: &Path, data: Metadata) {
@@ -125,6 +133,9 @@ impl<'a> Copier<'a> {
             return Err(ErrorKind::Unsupported.into());
         }
         let mut target = OpenOptions::new().write(true).create_new(true).mode(0o600).open(to)?;
+        if self.own.is_none() {
+            self.hold(target.try_clone());
+        }
         let size = data.len();
         if size == 0 {
             // Some files of the kernel say so and have something in them all the same.
