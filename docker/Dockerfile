@@ -3,7 +3,7 @@
 FROM debian:trixie
 ARG TARGETARCH
 COPY packages/ /packages/
-COPY start /usr/local/bin/plumora
+COPY start /usr/local/bin/try-plumora
 # wayvnc shows the desktop, and noVNC is the page that a browser opens. The other programs are for trying it.
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /packages/plumora_*_"$TARGETARCH".deb \
@@ -16,5 +16,5 @@ USER plum
 WORKDIR /home/plum
 ENV LANG=en_US.UTF-8
 EXPOSE 6080
-ENTRYPOINT ["plumora"]
+ENTRYPOINT ["try-plumora"]
 CMD ["try"]

@@ -117,11 +117,11 @@ shot /tmp/after
 
 # What the programs of the distribution write again whenever files come or go.
 caches='^/(usr/share/(glib-2\.0/schemas/gschemas\.compiled|icons/[^/]*/icon-theme\.cache|icons/[^/]*|icons|applications/mimeinfo\.cache|applications|mime/.*|mime)|etc/(ld\.so\.cache|\.updated)|var/\.updated|etc|var|usr/lib/fontconfig/cache/.*) '
-made='^/usr/share/(undora/zenity(/.*)?|undora/lock-words|undora|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
+made='^/usr/share/(plumora/zenity(/.*)?|plumora/lock-words|plumora|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
 for shot in before with after; do grep -Ev "$caches" "/tmp/$shot" > "/tmp/$shot.lines"; done
 LC_ALL=C comm -23 /tmp/before.lines /tmp/with.lines | complain "Plumora changes or removes files that were there"
 LC_ALL=C comm -13 /tmp/before.lines /tmp/with.lines > /tmp/new
-grep '^/etc/' /tmp/new | grep -Ev '^/etc/xdg/(undora|mako|fuzzel)[/ ]' | complain "it puts files into /etc that others read" || true
+grep '^/etc/' /tmp/new | grep -Ev '^/etc/xdg/(plumora|mako|fuzzel)[/ ]' | complain "it puts files into /etc that others read" || true
 grep -Ev "$made" /tmp/new | cut -d ' ' -f 1 | grep -vxFf /tmp/owned | complain "the package does not know these files" || true
 diff /tmp/before.lines /tmp/after.lines | complain "after its removal this is different" || true
 

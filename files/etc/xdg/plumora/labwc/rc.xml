@@ -2,8 +2,8 @@
 <labwc_config>
   <core><gap>8</gap></core>
   <theme>
-    <name>Undora</name>
-    <icon>Undora</icon>
+    <name>Plumora</name>
+    <icon>Plumora</icon>
     <!-- For a window whose program has none. -->
     <fallbackAppIcon>/usr/share/plumora/logo/undora.svg</fallbackAppIcon>
     <titlebar><layout>icon:iconify,max,close</layout><showTitle>yes</showTitle></titlebar>

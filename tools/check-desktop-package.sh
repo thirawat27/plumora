@@ -131,12 +131,13 @@ printf 'XKBLAYOUT=fr\nXKBOPTIONS=ctrl:nocaps\n' > /etc/default/keyboard
 says "fr_FR.UTF-8 fr grp:win_space_toggle,ctrl:nocaps" LANG=
 says "de_DE.UTF-8 fr grp:win_space_toggle,ctrl:nocaps" LANG=de_DE.UTF-8
 # On Undora OS nothing chosen means Thai, whatever the login says.
+mkdir /usr/share/undora
 : > /usr/share/undora/system
 rm /etc/default/*
 mv /etc/locale.conf /tmp/locale.conf 2>/dev/null || true
 says "th_TH.UTF-8 us,th grp:win_space_toggle" LANG=de_DE.UTF-8
 [ ! -e /tmp/locale.conf ] || mv /tmp/locale.conf /etc/
-rm /usr/share/undora/system
+rm -r /usr/share/undora
 rmdir /etc/default
 mv /tmp/default /etc/default
 mv /tmp/ours /usr/lib/plumora/labwc/bin/labwc
@@ -165,7 +166,7 @@ unshare --mount --pid --fork --propagation private sh -eu -c '
 # What programs of Debian write again whenever files come or go.
 caches='^\./usr/share/(glib-2\.0/schemas/gschemas\.compiled|icons/[^/]*/icon-theme\.cache|applications/mimeinfo\.cache|mime/.*) '
 # What plumora-fit makes.
-made='^\./usr/share/(undora/zenity(/.*)?|undora/lock-words|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
+made='^\./usr/share/(plumora/zenity(/.*)?|plumora/lock-words|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
 cd "$work"
 failed=0
 complain() { # the title; the lines come from the input
@@ -176,7 +177,7 @@ LC_ALL=C comm -23 before.lines with.lines > gone
 complain "the desktop changes or removes files that were there" < gone
 LC_ALL=C comm -13 before.lines with.lines > new
 complain "it puts files into /etc that others read" <<END
-$(grep '^\./etc/' new | grep -Ev '^\./etc/xdg/(undora|mako|fuzzel)[/ ]' || true)
+$(grep '^\./etc/' new | grep -Ev '^\./etc/xdg/(plumora|mako|fuzzel)[/ ]' || true)
 END
 complain "dpkg does not know these files" <<END
 $(grep -Ev "$made" new | cut -d ' ' -f 1 | grep -vxFf owned || true)
