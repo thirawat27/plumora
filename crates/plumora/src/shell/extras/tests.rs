@@ -163,3 +163,25 @@ fn a_stranger_with_the_name_of_ours_has_to_ask() {
     shell.distrust(ID);
     assert!(!shell.is_extra_on(ID) && shell.extras.all[0].asks_for(&shell.extras.choices[ID]).len() == 2);
 }
+
+#[test]
+fn pictures_take_no_more_than_there_is_room_for() {
+    let folder = std::env::temp_dir().join(format!("plumora-pictures-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let mut file = Vec::new();
+    let mut writer = png::Encoder::new(&mut file, 100, 100);
+    writer.set_color(png::ColorType::Rgba);
+    writer.write_header().unwrap().write_image_data(&[0; 40_000]).unwrap();
+    std::fs::write(folder.join("a.png"), file).unwrap();
+    // The same file has many names.
+    let names: BTreeSet<String> = (0..50).map(|count| format!("{}a.png", "./".repeat(count))).collect();
+    let pictures = read_pictures(&folder, None, names.clone(), 100_000);
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert_eq!((pictures.len(), pictures.iter().filter(|(_, picture)| picture.is_some()).count()), (50, 2));
+    // While some are read, nothing more is asked for: neither threads nor lanes become many.
+    let mut shell = shell("", vec![Right::Search]);
+    for name in names {
+        say(&mut shell, &format!(r#"{{"type":"bar","icon":"{name}"}}"#));
+        assert!(shell.extras.shown[ID].is_loading && shell.extras.shown[ID].pictures.is_empty());
+    }
+}

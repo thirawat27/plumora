@@ -369,7 +369,10 @@ mod tests {
         let mut desktop =
             desktop.env("PATH", format!("{}:{PROGRAMS}:/bin", folder.display())).spawn().unwrap();
         let wait = |is_done: &dyn Fn() -> bool| {
-            (0..100).any(|_| is_done() || std::thread::sleep(std::time::Duration::from_millis(50)) != ())
+            (0..100).any(|_| {
+                std::thread::sleep(std::time::Duration::from_millis(50));
+                is_done()
+            })
         };
         let was_asked = wait(&|| folder.join("asked").exists());
         desktop.kill().unwrap();

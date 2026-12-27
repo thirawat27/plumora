@@ -7,7 +7,9 @@ use crate::shell::Shell;
 use crate::worker::Voice;
 use rustix::fs::{Mode, OFlags, ResolveFlags};
 use serde_json::Value;
+use std::collections::HashSet;
 use std::io::{BufRead, BufReader, Read, Write};
+use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc::{Receiver, SyncSender, TrySendError, sync_channel};
@@ -119,8 +121,14 @@ pub fn read_inside(folder: &Path, name: &str, most: u64) -> std::io::Result<Vec<
     Ok(bytes)
 }
 
-/// Its first process, as long as it runs.
-type Room = Arc<Mutex<Option<Child>>>;
+/// Its first process, as long as it runs, and whether it was ended. That can be before it is there.
+#[derive(Default)]
+struct Place {
+    child: Option<Child>,
+    is_over: bool,
+}
+
+type Room = Arc<Mutex<Place>>;
 
 /// The other end of an extension that runs.
 pub struct Running {
@@ -138,7 +146,7 @@ fn open<T>(shared: &Mutex<T>) -> MutexGuard<'_, T> {
 
 /// Starts it. What it says goes to `hear` on the thread that draws, and so does its end.
 pub fn start(order: Order, number: u64, voice: Voice, hear: fn(&mut Shell, u64, &str, Heard)) -> Running {
-    let child = Arc::new(Mutex::new(None));
+    let child = Room::default();
     let (ear, told) = sync_channel(WAITING);
     // There is room for it: nothing was told yet.
     _ = ear.try_send(order.hello.to_string());
@@ -199,7 +207,7 @@ impl Running {
 
     /// Its first process, from which the others come.
     pub fn process(&self) -> Option<u32> {
-        open(&self.child).as_ref().map(Child::id)
+        open(&self.child).child.as_ref().map(Child::id)
     }
 }
 
@@ -211,22 +219,39 @@ impl Drop for Running {
     }
 }
 
-fn kill(child: &Mutex<Option<Child>>) {
-    if let Some(child) = open(child).as_mut() {
+fn kill(room: &Mutex<Place>) {
+    let mut room = open(room);
+    room.is_over = true;
+    if let Some(child) = room.child.as_mut() {
         _ = child.kill();
     }
+}
+
+/// Now it is there.
+fn put(room: &Mutex<Place>, mut child: Child) {
+    let mut room = open(room);
+    if room.is_over {
+        _ = child.kill();
+    }
+    room.child = Some(child);
 }
 
 /// Reads until its end.
 fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)) -> End {
     let words = order.words().and_then(|words| {
-        std::fs::create_dir_all(&order.data).map_err(|error| format!("{}: {error}", order.data.display()))?;
+        // Nobody else comes in here: it could leave a program that runs with the rights of the person.
+        let made = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&order.data);
+        made.map_err(|error| format!("{}: {error}", order.data.display()))?;
         Ok(words)
     });
     let words = match words {
         Ok(words) => words,
         Err(error) => return End::NoRoom(error),
     };
+    // One that seldom runs for long would never be seen by who looks now and then.
+    if size_of(&order.data, DISK) > DISK {
+        return End::Costly;
+    }
     let mut command = Command::new("undora");
     command.args(words).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = match command.spawn() {
@@ -234,7 +259,7 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
         Err(error) => return End::NoRoom(format!("undora: {error}")),
     };
     let (input, output, errors) = (child.stdin.take(), child.stdout.take(), child.stderr.take());
-    *open(own) = Some(child);
+    put(own, child);
     std::thread::spawn(move || {
         let Some(mut input) = input else { return };
         for line in told {
@@ -282,7 +307,7 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
 
 /// How it has ended by itself, for which it has a moment. Whatever is left of it is ended.
 fn last_words(own: &Room, is_bad: bool) -> Option<ExitStatus> {
-    let mut child = open(own).take()?;
+    let mut child = open(own).child.take()?;
     for _ in 0..if is_bad { 0 } else { 20 } {
         if let Ok(Some(status)) = child.try_wait() {
             return Some(status);
@@ -364,31 +389,72 @@ impl Budget {
 
 // ---- What it costs
 
+/// So many bytes may it keep on the disk.
+pub const DISK: u64 = 100 << 20;
+
+/// The folders in `/proc` of a process and of all that come from it.
+fn family(process: u32) -> Vec<PathBuf> {
+    let folder = |process: u32| PathBuf::from(format!("/proc/{process}"));
+    let (mut all, mut index) = (vec![folder(process)], 0);
+    // The room allows fewer than this.
+    while index < all.len() && index < 200 {
+        for task in all[index].join("task").read_dir().into_iter().flatten().flatten() {
+            let children = std::fs::read_to_string(task.path().join("children")).unwrap_or_default();
+            all.extend(children.split_whitespace().filter_map(|number| number.parse().ok()).map(folder));
+        }
+        index += 1;
+    }
+    all
+}
+
 /// The memory in bytes, and the time of the processor so far, of a process and all that come from it.
 pub fn cost(process: u32) -> (u64, Duration) {
     let (page, ticks) = (rustix::param::page_size() as u64, rustix::param::clock_ticks_per_second());
-    let (mut all, mut index) = (vec![process], 0);
     let (mut memory, mut time) = (0, 0);
-    // The room allows fewer than this.
-    while index < all.len() && index < 200 {
-        let folder = PathBuf::from(format!("/proc/{}", all[index]));
-        index += 1;
+    for folder in family(process) {
         let read = |name: &str| std::fs::read_to_string(folder.join(name)).unwrap_or_default();
-        memory += own_pages(&read("statm")) * page;
+        memory += own_pages(&read("statm")) * page + shared_memory(&read("status"));
         time += ticks_of(&read("stat"));
-        for task in folder.join("task").read_dir().into_iter().flatten().flatten() {
-            let children = std::fs::read_to_string(task.path().join("children")).unwrap_or_default();
-            all.extend(children.split_whitespace().filter_map(|number| number.parse::<u32>().ok()));
-        }
     }
     (memory, Duration::from_millis(time * 1000 / ticks.max(1)))
+}
+
+/// What these processes hold in files that have no name any more, or never had one: bytes of memory, and bytes on
+/// the disk. Whoever does not let us look holds more than anybody may.
+pub fn held(process: u32) -> (u64, u64) {
+    let (mut known, mut sizes) = (HashSet::new(), (0, 0));
+    for folder in family(process) {
+        let files = match folder.join("fd").read_dir() {
+            Ok(files) => files,
+            Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => return (0, u64::MAX),
+            // It has ended meanwhile.
+            Err(_) => continue,
+        };
+        for file in files.flatten().map(|file| file.path()) {
+            let Ok(about) = file.metadata() else { continue };
+            if about.is_file() && about.nlink() == 0 && known.insert((about.dev(), about.ino())) {
+                let is_memory = file
+                    .read_link()
+                    .is_ok_and(|name| name.as_os_str().as_encoded_bytes().starts_with(b"/memfd:"));
+                let size = if is_memory { &mut sizes.0 } else { &mut sizes.1 };
+                *size += about.blocks() * 512;
+            }
+        }
+    }
+    sizes
 }
 
 /// How large all files in a folder are. It stops where it is more than `most`, or where nobody can count them.
 pub fn size_of(folder: &Path, most: u64) -> u64 {
     let (mut folders, mut size, mut count) = (vec![folder.to_path_buf()], 0, 0);
     while let Some(folder) = folders.pop() {
-        for entry in folder.read_dir().into_iter().flatten().flatten() {
+        let entries = match folder.read_dir() {
+            Ok(entries) => entries,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            // It was closed, or lies deeper than a path can say.
+            Err(_) => return most + 1,
+        };
+        for entry in entries.flatten() {
             // This does not follow links.
             let Ok(about) = entry.metadata() else { continue };
             count += 1;
@@ -410,6 +476,13 @@ fn own_pages(statm: &str) -> u64 {
     let mut numbers = statm.split(' ').skip(1).map(|number| number.parse::<u64>().unwrap_or(0));
     let (all, shared) = (numbers.next().unwrap_or(0), numbers.next().unwrap_or(0));
     all.saturating_sub(shared)
+}
+
+/// Memory that several processes can share, but that is no file: `RssShmem:   12 kB`.
+fn shared_memory(status: &str) -> u64 {
+    let line = status.lines().find_map(|line| line.strip_prefix("RssShmem:"));
+    let number = line.and_then(|line| line.split_whitespace().next()?.parse::<u64>().ok());
+    number.unwrap_or(0) << 10
 }
 
 /// For itself and in the kernel, with that of children that have ended.
@@ -486,6 +559,45 @@ mod tests {
         std::fs::write(folder.join("own/large"), "01234567890").unwrap();
         assert!(read("large").is_err());
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn one_that_was_ended_before_it_was_there_ends_all_the_same() {
+        let room = Room::default();
+        kill(&room);
+        put(&room, Command::new("sleep").arg("20").spawn().unwrap());
+        let then = Instant::now();
+        assert!(!open(&room).child.as_mut().unwrap().wait().unwrap().success());
+        assert!(then.elapsed() < Duration::from_secs(10));
+    }
+
+    #[test]
+    fn nothing_can_be_hidden_from_who_counts() {
+        let folder = std::env::temp_dir().join(format!("plumora-count-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("own")).unwrap();
+        std::fs::write(folder.join("own/file"), vec![1; 20_000]).unwrap();
+        assert!((20_000..40_000).contains(&size_of(&folder, 1 << 20)));
+        assert_eq!((size_of(&folder, 10_000), size_of(&folder.join("nothing"), 10)), (10_001, 0));
+        // A file that is deleted and still open.
+        let words = "exec 5> \"$0/gone\"; rm \"$0/gone\"; head -c 3000000 /dev/zero >&5; echo; exec sleep 20";
+        let mut child =
+            Command::new("sh").args(["-c", words]).arg(&folder).stdout(Stdio::piped()).spawn().unwrap();
+        child.stdout.take().unwrap().read_exact(&mut [0]).unwrap();
+        assert!(size_of(&folder, 1 << 20) < 40_000);
+        assert!(held(child.id()).1 >= 3_000_000, "{:?}", held(child.id()));
+        child.kill().unwrap();
+        child.wait().unwrap();
+        // Deeper than a path can say.
+        let (deep, next) = (folder.join("deep"), folder.join("next"));
+        std::fs::create_dir(&deep).unwrap();
+        for _ in 0..300 {
+            std::fs::create_dir(&next).unwrap();
+            std::fs::rename(&deep, next.join("a folder with a name")).unwrap();
+            std::fs::rename(&next, &deep).unwrap();
+        }
+        assert_eq!(size_of(&folder, 1 << 30), (1 << 30) + 1);
+        std::fs::remove_dir_all(&folder).unwrap();
+        assert_eq!((shared_memory("VmRSS: 9 kB\nRssShmem:\t  12 kB\n"), shared_memory("")), (12 << 10, 0));
     }
 
     #[test]

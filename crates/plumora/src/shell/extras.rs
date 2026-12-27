@@ -6,7 +6,7 @@ mod show;
 
 use super::*;
 use crate::extensions::manifest::{Action, Manifest, Right};
-use crate::extensions::run::{self, End, Heard, Order, Running};
+use crate::extensions::run::{self, DISK, End, Heard, Order, Running};
 pub(super) use crate::extensions::talk::Found;
 use crate::extensions::talk::{Board as Rows, Row as Line, Said, Sign};
 use crate::extensions::{self, Choice, Installed, VERSION};
@@ -30,17 +30,18 @@ const MESSAGES: usize = 3;
 /// How often it is looked at what they cost, and more often while the person sees that.
 const LOOK: Duration = Duration::from_secs(60);
 const LOOK_NOW: Duration = Duration::from_secs(3);
-/// More than this is too much: bytes of memory, a part of one processor, and bytes on the disk.
+/// More than this is too much: bytes of memory, and a part of one processor.
 const MEMORY: u64 = 400 << 20;
 const PROCESSOR: f32 = 0.6;
-const DISK: u64 = 100 << 20;
 /// How long the hand may rest before the search asks the extensions.
 const PAUSE: Duration = Duration::from_millis(150);
 /// Pictures of one extension that are kept ready, in bytes.
 const PICTURES: usize = 48 << 20;
 
-/// 8 bit RGBA. One that cannot be shown is empty.
-type Pixels = Option<Rc<(u32, u32, Vec<u8>)>>;
+/// 8 bit RGBA.
+type Picture = (u32, u32, Vec<u8>);
+/// One that cannot be shown is empty.
+type Pixels = Option<Rc<Picture>>;
 
 #[derive(Default)]
 pub struct Extras {
@@ -104,6 +105,8 @@ pub(super) struct Shown {
     /// What the person types into its fields: what it has said, and what stands there now.
     pub fields: BTreeMap<String, (String, String)>,
     pub pictures: BTreeMap<String, Pixels>,
+    /// Whether some of them are read now.
+    is_loading: bool,
     clicked: Option<Instant>,
     /// What it has done since then.
     deeds: usize,
@@ -589,31 +592,22 @@ impl Shell {
         }
         wanted.retain(|name| is_picture(name));
         shown.pictures.retain(|name, _| wanted.contains(name));
-        let mut size: usize = shown.pictures.values().flatten().map(|picture| picture.2.len()).sum();
-        for name in wanted {
-            if shown.pictures.contains_key(&name) {
-                continue;
-            }
-            // Until it is read, and for ever if that is not possible.
-            shown.pictures.insert(name.clone(), None);
-            if size >= PICTURES {
-                continue;
-            }
-            size += 1 << 20;
-            let (folder, data, id) = (folder.clone(), data.clone(), id.to_string());
-            let (wanted, lane) = (name.clone(), format!("picture {id} {name}"));
-            self.worker.ask(
-                &lane,
-                move || read_picture(&folder, data.as_deref(), &wanted),
-                move |shell, picture| {
-                    let shown = shell.extras.shown.get_mut(&id);
-                    if let Some(place) = shown.and_then(|shown| shown.pictures.get_mut(&name)) {
-                        *place = picture.map(Rc::new);
-                        shell.extras.turn += 1;
-                    }
-                },
-            );
+        let size: usize = shown.pictures.values().flatten().map(|picture| picture.2.len()).sum();
+        wanted.retain(|name| !shown.pictures.contains_key(name));
+        // One after the other: all at once would take the memory of all, whatever is kept of them.
+        if wanted.is_empty() || std::mem::replace(&mut shown.is_loading, true) {
+            return;
         }
+        let id = id.to_string();
+        let read = move || read_pictures(&folder, data.as_deref(), wanted, PICTURES.saturating_sub(size));
+        self.worker.ask(&format!("pictures {id}"), read, move |shell, pictures| {
+            let Some(shown) = shell.extras.shown.get_mut(&id) else { return };
+            shown.is_loading = false;
+            shown.pictures.extend(pictures.into_iter().map(|(name, picture)| (name, picture.map(Rc::new))));
+            shell.extras.turn += 1;
+            // It can have said something else meanwhile.
+            shell.load_pictures(&id);
+        });
     }
 
     // ---- What goes on by itself
@@ -685,23 +679,35 @@ impl Shell {
     }
 
     fn look_at_costs(&mut self) {
+        let own = &self.extras;
+        let all = own.running.iter().chain(own.helpers.values().map(|(id, helper)| (id, helper)));
         let running: Vec<(String, u32)> =
-            self.extras.running.iter().filter_map(|(id, one)| Some((id.clone(), one.process()?))).collect();
-        let pause = if self.extras.is_seen { LOOK_NOW } else { LOOK };
-        self.extras.look = (!self.extras.running.is_empty()).then(|| Instant::now() + pause);
+            all.filter_map(|(id, one)| Some((id.clone(), one.process()?))).collect();
+        let pause = if own.is_seen { LOOK_NOW } else { LOOK };
+        let is_nobody_there = own.running.is_empty() && own.helpers.is_empty();
+        self.extras.look = (!is_nobody_there).then(|| Instant::now() + pause);
         if running.is_empty() {
             return;
         }
         let look = move || {
             let look = |(id, process): (String, u32)| {
                 let (memory, time) = run::cost(process);
-                let disk = extensions::data_folder(&id).map_or(0, |folder| run::size_of(&folder, DISK));
-                (id, process, memory, time, disk)
+                let folder = extensions::data_folder(&id).unwrap_or_default();
+                let (hidden, gone) = run::held(process);
+                let disk = run::size_of(&folder, DISK).saturating_add(gone);
+                (id, process, memory + hidden, time, disk)
             };
             running.into_iter().map(look).collect::<Vec<_>>()
         };
         self.worker.ask("cost of extensions", look, |shell, costs| {
             for (id, process, memory, time, disk) in costs {
+                let is_it = |helper: &&mut (String, Running)| helper.1.process() == Some(process);
+                if let Some((_, helper)) = shell.extras.helpers.values_mut().find(is_it) {
+                    if memory > MEMORY || disk > DISK {
+                        helper.end();
+                    }
+                    continue;
+                }
                 if shell.extras.running.get(&id).and_then(Running::process) != Some(process) {
                     continue;
                 }
@@ -945,6 +951,21 @@ fn pictures_in(rows: &[Line], wanted: &mut BTreeSet<String>) {
             _ => {}
         }
     }
+}
+
+/// These pictures, as long as there is room for them. One that cannot be shown stays empty.
+fn read_pictures(
+    folder: &Path,
+    data: Option<&Path>,
+    wanted: BTreeSet<String>,
+    mut left: usize,
+) -> Vec<(String, Option<Picture>)> {
+    let read = |name: String| {
+        let picture = read_picture(folder, data, &name).filter(|(.., pixels)| pixels.len() <= left);
+        left -= picture.as_ref().map_or(0, |(.., pixels)| pixels.len());
+        (name, picture)
+    };
+    wanted.into_iter().map(read).collect()
 }
 
 /// A picture of an extension: only from its own folder or from its data, and not too large.

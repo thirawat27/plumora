@@ -540,7 +540,7 @@ mod tests {
             std::fs::rename(&next, &deep).unwrap();
         }
         for closed in ["own/closed/in", "own/closed", "own"] {
-            std::fs::set_permissions(folder.join(closed), PermissionsExt::from_mode(0)).unwrap();
+            std::fs::set_permissions(folder.join(closed), PermissionsExt::from_mode(0o0)).unwrap();
         }
         clear(&folder.join("own")).unwrap();
         assert!(!folder.join("own").exists() && folder.join("outside/file").exists());
