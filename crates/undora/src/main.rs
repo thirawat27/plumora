@@ -30,7 +30,8 @@ const SYSTEM: System = System { mark: "/usr/share/undora/system", program: "/usr
 /// The tools, for a person. `undora commands` prints them, and `undora-system` shows them below its own.
 const COMMANDS: &str = "  password                        changes your own password
   contain [--net] [--folder <path>] <program> [argument...]
-                                  runs a program that does not see your files, and no network
+                                  runs a program that does not see your files, and no network. Of the files that
+                                  are open it gets 0, 1, 2, and those that its words name, as <(...) does
   send <file...>                  shows a QR code with which a phone loads the file, once
   copy-text                       copies the text in a part of the screen
   copy-text <picture>             prints the text in a picture

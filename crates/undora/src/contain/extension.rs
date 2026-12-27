@@ -2,7 +2,7 @@
 //! sound, no graphics card and no files but its own. The desktop starts it and talks to it through its input and
 //! output, see docs/extensions.md.
 
-use super::{clean_bwrap, enter, fence, filter, own_folder, real};
+use super::{clean_bwrap, enter, fence, filter, hand_over_only, own_folder, real};
 use crate::run;
 use std::ffi::{OsStr, OsString};
 use std::os::unix::fs::MetadataExt;
@@ -50,10 +50,7 @@ unsafe extern "C" {
     fn setrlimit64(resource: i32, limit: *const [u64; 2]) -> i32;
     fn nice(more: i32) -> i32;
     fn prctl(option: i32, ...) -> i32;
-    fn close_range(first: u32, last: u32, flags: i32) -> i32;
 }
-/// Closes them only when another program starts.
-const CLOSE_RANGE_CLOEXEC: i32 = 4;
 const PR_SET_PDEATHSIG: i32 = 1;
 const SIGKILL: std::ffi::c_ulong = 9;
 
@@ -170,9 +167,7 @@ fn open(words: &[&str]) -> Result<String, String> {
 /// What the desktop, or who has started it, left open goes along to every program that does not say no: a
 /// terminal, for example, in which the person types.
 fn keep_files_out() -> Result<(), String> {
-    // SAFETY: nothing is closed here, only what starts next does not get it.
-    let is_done = unsafe { close_range(3, u32::MAX, CLOSE_RANGE_CLOEXEC) } == 0;
-    if is_done { Ok(()) } else { Err(format!("open files: {}", std::io::Error::last_os_error())) }
+    hand_over_only(&[]).map_err(|error| format!("open files: {error}"))
 }
 
 /// Ours are as trustworthy as the desktop itself, but only if nobody else could have written them.

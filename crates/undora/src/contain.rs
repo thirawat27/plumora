@@ -14,7 +14,7 @@ mod filter;
 
 use crate::run;
 use std::ffi::{OsStr, OsString};
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, PipeReader, Write};
 use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::process::CommandExt;
@@ -88,6 +88,8 @@ struct Room<'a> {
 /// Runs the program and ends as it does.
 pub fn start(words: &[&str]) -> Result<String, String> {
     let order = read(words)?;
+    // Before anything of our own is open.
+    let mut files = named_files(order.arguments);
     if run::is_root() {
         return Err("a room for root would not be closed; start it without sudo".to_string());
     }
@@ -112,12 +114,17 @@ pub fn start(words: &[&str]) -> Result<String, String> {
         arguments: order.arguments,
     };
     // This program waits: the room ends with the one that has opened it.
+    let filter =
+        open_filter().map_err(|error| format!("the calls of the kernel cannot be limited: {error}"))?;
+    files.push(filter.as_raw_fd());
     let mut bwrap = Command::new("env");
-    bwrap.args(clean_bwrap()).args(build(&room));
-    if let Some(fence) = fence {
-        // SAFETY: what runs between the fork and the start of the program is two calls of the kernel.
-        unsafe { bwrap.pre_exec(move || enter(&fence)) };
-    }
+    bwrap.args(clean_bwrap()).args(["--seccomp", &filter.as_raw_fd().to_string()]).args(build(&room));
+    let prepare = move || {
+        hand_over_only(&files)?;
+        fence.as_ref().map_or(Ok(()), enter)
+    };
+    // SAFETY: what runs between the fork and the start of the program is a few calls of the kernel.
+    unsafe { bwrap.pre_exec(prepare) };
     let status = bwrap.status().map_err(|error| format!("cannot run bwrap: {error}"));
     if let Some((mut door, _)) = door {
         drop(door.stdin.take());
@@ -133,11 +140,47 @@ fn clean_bwrap() -> [String; 3] {
     ["-i".to_string(), format!("PATH={}", PROGRAMS[..2].join(":")), "bwrap".to_string()]
 }
 
+/// The open files that the words for a program name, such as `/dev/fd/63`, which a shell makes of `<(ls)`: whoever
+/// writes that hands them over.
+fn named_files(arguments: &[&str]) -> Vec<i32> {
+    let numbers = arguments.iter().flat_map(|word| {
+        ["/dev/fd/", "/proc/self/fd/"].into_iter().flat_map(|place| word.split(place).skip(1))
+    });
+    let number = |text: &str| text.split(|c: char| !c.is_ascii_digit()).next()?.parse::<i32>().ok();
+    // SAFETY: it only asks for the marks of a number, whether there is a file or not.
+    let is_open = |file: &i32| *file > 2 && unsafe { fcntl(*file, F_GETFD) } >= 0;
+    numbers.filter_map(number).filter(is_open).collect()
+}
+
+/// Only these open files, and the first three, go along to what starts next: whoever has started this one may have
+/// left others open, such as a terminal in which the person types.
+fn hand_over_only(files: &[i32]) -> std::io::Result<()> {
+    // SAFETY: nothing is closed here. The files only get or lose the mark that they stay behind.
+    let is_done = unsafe {
+        close_range(3, u32::MAX, CLOSE_RANGE_CLOEXEC) == 0
+            && files.iter().all(|file| fcntl(*file, F_SETFD, 0) == 0)
+    };
+    if is_done { Ok(()) } else { Err(std::io::Error::last_os_error()) }
+}
+
+/// What keeps a program away from the keys of the person, for Bubblewrap to read. A pipe has room for it.
+fn open_filter() -> std::io::Result<PipeReader> {
+    let (reader, mut writer) = std::io::pipe()?;
+    writer.write_all(&filter::for_programs())?;
+    Ok(reader)
+}
+
 // The C library is there already, and Landlock has no functions of its own in it.
 unsafe extern "C" {
     fn syscall(number: std::ffi::c_long, ...) -> std::ffi::c_long;
     fn prctl(option: std::ffi::c_int, ...) -> std::ffi::c_int;
+    fn fcntl(file: std::ffi::c_int, order: std::ffi::c_int, ...) -> std::ffi::c_int;
+    fn close_range(first: u32, last: u32, flags: std::ffi::c_int) -> std::ffi::c_int;
 }
+const F_GETFD: std::ffi::c_int = 1;
+const F_SETFD: std::ffi::c_int = 2;
+/// Closes them only when another program starts.
+const CLOSE_RANGE_CLOEXEC: std::ffi::c_int = 4;
 /// These numbers are the same on every processor.
 const LANDLOCK_CREATE_RULESET: std::ffi::c_long = 444;
 const LANDLOCK_RESTRICT_SELF: std::ffi::c_long = 446;
@@ -409,6 +452,29 @@ mod tests {
             String::from_utf8(env.output().unwrap().stdout).unwrap(),
             "PATH=/usr/local/bin:/usr/bin\0"
         );
+    }
+
+    #[test]
+    fn only_the_files_that_are_named_go_along() {
+        unsafe extern "C" {
+            fn dup(file: i32) -> i32;
+        }
+        let file = std::fs::File::open("/dev/zero").unwrap();
+        // SAFETY: copies without the mark that they stay here, as other programs leave them.
+        let [named, other] = [(); 2].map(|()| unsafe { dup(file.as_raw_fd()) });
+        let words =
+            [format!("--file=/dev/fd/{named}"), "/dev/fd/0 /dev/fd/ /dev/fd/x".into(), "/dev/fd/900".into()];
+        let words = words.each_ref().map(String::as_str);
+        assert_eq!(named_files(&words), [named]);
+        assert_eq!(named_files(&[&format!("a:/proc/self/fd/{other},b")]), [other]);
+        let files = named_files(&words);
+        let mut there = Command::new("sh");
+        there.args(["-c", "readlink /proc/self/fd/$0; readlink /proc/self/fd/$1; echo"]);
+        there.args([named.to_string(), other.to_string()]);
+        // SAFETY: it is a few calls of the kernel.
+        unsafe { there.pre_exec(move || hand_over_only(&files)) };
+        let there = String::from_utf8(there.output().unwrap().stdout).unwrap();
+        assert_eq!(there.matches("/dev/zero").count(), 1, "{there}");
     }
 
     #[test]
