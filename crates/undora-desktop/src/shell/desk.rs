@@ -73,7 +73,7 @@ impl Shell {
         self.login.is_none() && self.style.icons > 0 && !self.has_old_icons()
     }
 
-    /// On another Debian the icons of Xfce belong to Xfce, and paint over our wallpaper.
+    /// On another system the icons of Xfce belong to Xfce, and paint over our wallpaper.
     pub fn has_old_icons(&self) -> bool {
         self.whole && self.style.old_icons
     }
@@ -245,7 +245,9 @@ impl Shell {
             return room as u32;
         }
         let columns = self.desk.places.iter().flatten().map(|(column, _)| column + 1).max().unwrap_or(1);
-        (2.0 * MARGIN + self.cell_size().x * columns as f32).min(room) as u32
+        let width = 2.0 * MARGIN + self.cell_size().x * columns as f32;
+        // They may open before the size of the screen is known, and a surface must have a width.
+        if room > 0.0 { width.min(room) as u32 } else { width as u32 }
     }
 
     // ---- What is done with them
@@ -759,6 +761,14 @@ mod tests {
         shell.open = None;
         shell.follow_selection();
         assert_eq!(shell.desk.selected, None);
+    }
+
+    #[test]
+    fn the_icons_have_a_width_before_the_screen_is_known() {
+        // A compositor ends a program that asks for a surface without a width.
+        let shell = Shell::default();
+        assert_eq!(shell.screen, (0, 0));
+        assert!(shell.size(View::Icons).0 >= 96, "{:?}", shell.size(View::Icons));
     }
 
     #[test]
