@@ -318,6 +318,9 @@ fn a_name_is_changed_only_into_a_free_one() {
     assert_eq!((room.text("ใหม่"), room.text("two")), ("1".into(), "2".into()));
     undo(vec![step], DATE);
     assert!(one.exists() && two.exists());
+    // Two names of one file are not one name.
+    std::fs::hard_link(&one, room.0.join("One")).unwrap();
+    assert!(!is_same_file(&one, &room.0.join("One")) && rename(&one, OsStr::new("One")).is_err());
 }
 
 #[test]

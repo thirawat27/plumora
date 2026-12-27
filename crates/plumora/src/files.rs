@@ -163,12 +163,24 @@ fn cut(text: &[u8], most: usize) -> &[u8] {
     &text[..end]
 }
 
+/// Whether the new name finds the file itself, because a disk such as that of a stick does not tell `a` from
+/// `A`. Two names of one file are something else: then the folder has both.
+fn is_same_file(from: &Path, to: &Path) -> bool {
+    let number = |path: &Path| path.symlink_metadata().ok().map(|data| (data.dev(), data.ino()));
+    let has_name = |folder: &Path| {
+        let files = folder.read_dir().into_iter().flatten().flatten();
+        files.into_iter().any(|file| Some(file.file_name().as_os_str()) == to.file_name())
+    };
+    number(from).is_some_and(|one| number(to) == Some(one)) && !to.parent().is_none_or(has_name)
+}
+
 /// Gives something a name, unless there is something with this name.
 fn rename_new(from: &Path, to: &Path) -> Result<()> {
     match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
+        Err(Errno::EXIST) if is_same_file(from, to) => std::fs::rename(from, to),
         // Not every file system can look and rename in one step.
         Err(Errno::INVAL | Errno::NOSYS | Errno::OPNOTSUPP) => {
-            if to.symlink_metadata().is_ok() {
+            if to.symlink_metadata().is_ok() && !is_same_file(from, to) {
                 return Err(ErrorKind::AlreadyExists.into());
             }
             std::fs::rename(from, to)
