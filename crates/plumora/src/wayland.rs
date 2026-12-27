@@ -499,7 +499,14 @@ impl Desktop {
                 _ => self.shell.open == Some(view),
             };
             match (wanted, leaving) {
-                (true, None) => self.open(view.into(), handle),
+                (true, None) => {
+                    self.open(view.into(), handle);
+                    // What opens last is above the others, and this has to be reached beside all of them. It comes
+                    // again below, as it is further on in the list.
+                    if !matches!(view, View::Clicks | View::Peek | View::Level) {
+                        self.close(View::Clicks.into());
+                    }
+                }
                 (true, Some(true)) => self.leave(view, false, handle),
                 (false, Some(false)) => self.leave(view, true, handle),
                 _ => {}

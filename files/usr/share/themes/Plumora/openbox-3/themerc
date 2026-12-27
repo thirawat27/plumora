@@ -35,5 +35,6 @@ osd.window-switcher.style-thumbnail.item.padding: 10
 osd.window-switcher.style-thumbnail.item.active.border.width: 2
 osd.window-switcher.style-thumbnail.item.active.border.color: #6a57d5
 osd.window-switcher.style-thumbnail.item.active.bg.color: #e2ddfa
+magnifier.border.color: #6a57d5
 osd.window-switcher.style-thumbnail.item.icon.size: 36
 osd.window-switcher.preview.border.color: #6a57d5

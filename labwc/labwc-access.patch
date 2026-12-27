@@ -19,7 +19,7 @@ diff labwc-0.20.3.orig/include/magnifier.h labwc-0.20.3/include/magnifier.h
 diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-access.h
 --- /dev/null
 +++ labwc-0.20.3/include/undora-access.h
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,53 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_ACCESS_H
 +#define LABWC_UNDORA_ACCESS_H
@@ -52,6 +52,7 @@ diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-acces
 +bool undora_access_has_mouse_keys(void);
 +/* Caps Lock and Num Lock may have changed */
 +void undora_access_modifiers(struct wlr_keyboard *keyboard);
++void undora_access_joins(struct wlr_keyboard *keyboard, struct wlr_keyboard *others);
 +/* The pointer has moved */
 +void undora_access_moved(void);
 +/* Returns true if the button waits, as it may become a click with the right one */
@@ -262,7 +263,7 @@ diff labwc-0.20.3.orig/src/magnifier.c labwc-0.20.3/src/magnifier.c
  }
  
  static void
-@@ -245,11 +270,36 @@ enable_magnifier(bool enable)
+@@ -245,11 +270,39 @@ enable_magnifier(bool enable)
  		: server.direct_scanout_enabled;
  }
  
@@ -270,6 +271,9 @@ diff labwc-0.20.3.orig/src/magnifier.c labwc-0.20.3/src/magnifier.c
 +magnifier_turn(bool on)
 +{
 +	struct output *output;
++	if (on && !magnify_on) {
++		mag_scale = rc.mag_scale;
++	}
 +	enable_magnifier(on);
 +	wl_list_for_each(output, &server.outputs, link) {
 +		if (output_is_usable(output)) {
@@ -299,7 +303,7 @@ diff labwc-0.20.3.orig/src/magnifier.c labwc-0.20.3/src/magnifier.c
  
  	struct output *output = output_nearest_to_cursor();
  	if (output) {
-@@ -268,13 +318,15 @@ magnifier_set_scale(enum magnify_dir dir)
+@@ -268,13 +321,15 @@ magnifier_set_scale(enum magnify_dir dir)
  			mag_scale += rc.mag_increment;
  		} else {
  			enable_magnifier(true);
@@ -339,7 +343,17 @@ diff labwc-0.20.3.orig/src/seat.c labwc-0.20.3/src/seat.c
  #include "view.h"
  
  #if WLR_HAS_LIBINPUT_BACKEND
-@@ -559,7 +560,7 @@ static void
+@@ -486,6 +487,9 @@ new_keyboard(struct seat *seat, struct wlr_input_device *device, bool is_virtual
+ 	 * than the other way around.
+ 	 */
+ 	keyboard_set_numlock(kb);
++	if (!is_virtual) {
++		undora_access_joins(kb, &seat->keyboard_group->keyboard);
++	}
+ 
+ 	if (is_virtual) {
+ 		/* key repeat information is usually synchronized via the keyboard group */
+@@ -559,7 +563,7 @@ static void
  seat_update_capabilities(struct seat *seat)
  {
  	struct input *input = NULL;
@@ -348,7 +362,7 @@ diff labwc-0.20.3.orig/src/seat.c labwc-0.20.3/src/seat.c
  
  	wl_list_for_each(input, &seat->inputs, link) {
  		switch (input->wlr_input_device->type) {
-@@ -645,6 +646,11 @@ handle_new_virtual_keyboard(struct wl_listener *listener, void *data)
+@@ -645,6 +649,11 @@ handle_new_virtual_keyboard(struct wl_listener *listener, void *data)
  	struct seat *seat = wl_container_of(listener, seat, new_virtual_keyboard);
  	struct wlr_virtual_keyboard_v1 *virtual_keyboard = data;
  	struct wlr_input_device *device = &virtual_keyboard->keyboard.base;
@@ -360,7 +374,7 @@ diff labwc-0.20.3.orig/src/seat.c labwc-0.20.3/src/seat.c
  
  	struct input *input = new_keyboard(seat, device, true);
  	device->data = input;
-@@ -796,6 +802,9 @@ seat_reconfigure(void)
+@@ -796,6 +805,9 @@ seat_reconfigure(void)
  	cursor_reload(seat);
  	overlay_finish(seat);
  	keyboard_reset_current_keybind();
@@ -414,7 +428,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
 diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 --- /dev/null
 +++ labwc-0.20.3/src/undora-access.c
-@@ -0,0 +1,1748 @@
+@@ -0,0 +1,1764 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _DEFAULT_SOURCE
 +#include "undora-access.h"
@@ -725,6 +739,8 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +void
 +undora_access_magnified(bool on)
 +{
++	/* The settings that come next are compared with this */
++	now.magnify = on;
 +	tell("magnifier", on ? "on" : "off");
 +}
 +
@@ -1703,6 +1719,20 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +		return true;
 +	}
 +	return false;
++}
++
++/*
++ * A keyboard that joins the others gives them its modifiers. What is held there,
++ * by a hand or by us, would be lost while the sign still shows it.
++ */
++void
++undora_access_joins(struct wlr_keyboard *keyboard, struct wlr_keyboard *others)
++{
++	if (others->modifiers.depressed) {
++		wlr_keyboard_notify_modifiers(keyboard, others->modifiers.depressed,
++			keyboard->modifiers.latched, keyboard->modifiers.locked,
++			others->modifiers.group);
++	}
 +}
 +
 +void
