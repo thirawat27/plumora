@@ -251,6 +251,27 @@ pub enum Act {
     Gesture(usize),
     /// The place in `EDGES`.
     TouchEdge(usize),
+    Sticky,
+    StickyAsk,
+    SlowKeys,
+    SlowTime,
+    BounceKeys,
+    BounceTime,
+    LockSign,
+    KeySounds,
+    MouseKeys,
+    MouseKeysSpeed,
+    MouseKeysRamp,
+    HoverClick,
+    HoverTime,
+    HoldClick,
+    HoldTime,
+    Flash,
+    FindPointer,
+    Magnifier,
+    MagnifierKind,
+    MagnifierSize,
+    MagnifierFocus,
 }
 
 enum Row {
@@ -342,7 +363,7 @@ pub(super) struct Settings {
     mirrors: bool,
     sound: [Vec<Device>; 2],
     hearing: Option<f32>,
-    hands: Hands,
+    pub(super) hands: Hands,
     idle: [system::Idle; 2],
     /// Whether the page shows those for the battery.
     idle_battery: bool,
@@ -593,6 +614,7 @@ impl Shell {
         }
         self.dark = look::is_dark();
         self.take_style(Style::read());
+        self.follow_hands(&Hands::read());
         self.set_dark(self.dark);
     }
 

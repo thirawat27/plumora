@@ -259,7 +259,7 @@ fn way_of(view: View, movement: usize) -> (f32, f32) {
         View::Overview => (1.0, 0.0),
         View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => (0.94, 0.0),
         View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
-        View::Tray | View::Tip => (0.95, 12.0),
+        View::Tray | View::Tip | View::Clicks => (0.95, 12.0),
         View::Board => (1.0, 40.0),
     };
     let far = [0.0, 1.0, 2.0][movement];

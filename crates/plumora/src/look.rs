@@ -225,6 +225,7 @@ pub fn write_frames(style: &Style, dark: bool) -> std::io::Result<()> {
             text += &format!("osd.window-switcher.{osd}{part}.color: {accent}\n");
         }
         text += &format!("osd.window-switcher.style-thumbnail.item.active.bg.color: {back}\n");
+        text += &format!("magnifier.border.color: {accent}\n");
     }
     if style.frame > 0 {
         text += &format!("border.width: {}\nwindow.active.border.color: {accent}\n", style.frame);

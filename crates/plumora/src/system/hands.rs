@@ -23,6 +23,13 @@ pub const CHANGES: [(&str, Label); 4] = [
     ("grp:caps_toggle", Label::Sign("Caps Lock")),
 ];
 
+/// What flashes in place of a sound, in the words of our labwc.
+pub const FLASHES: [(&str, Label); 3] = [
+    ("none", Label::Say(Word::Off)),
+    ("title", Label::Say(Word::FlashTitle)),
+    ("screen", Label::Say(Word::FlashScreen)),
+];
+
 settings! {
     /// How the mouse, the touchpad and the keyboard behave.
     #[derive(Clone, Debug, PartialEq)]
@@ -79,6 +86,57 @@ settings! {
     layouts: Vec<String> = Vec::new() => "layouts",
         own(read_own_layouts, |all| all.layouts.join(",")),
         Word::Layouts, Act::Layout, [First(Page::Keyboard)], Then::Hands;
+    /// Whether Shift, Ctrl, Alt and Super stay after they were let go, and whether five times Shift asks for it.
+    sticky: bool = false => "sticky", switch,
+        Word::StickyKeys, Act::Sticky, [First(Page::Accessibility)], Then::Hands;
+    sticky_ask: bool = true => "sticky-ask", switch,
+        Word::StickyAsk, Act::StickyAsk, [More(Page::Accessibility)], Then::Hands;
+    /// Whether a key counts only after it was held, for so many thousandths of a second.
+    slow: bool = false => "slow-keys", switch,
+        Word::SlowKeys, Act::SlowKeys, [First(Page::Accessibility)], Then::Hands;
+    slow_time: u32 = 300 => "slow-time", number(50..=5000, 50..=2000, " ms"),
+        Word::SlowTime, Act::SlowTime, [First(Page::Accessibility)], Then::Hands;
+    /// Whether the same key does not count again within a time.
+    bounce: bool = false => "bounce-keys", switch,
+        Word::BounceKeys, Act::BounceKeys, [More(Page::Accessibility)], Then::Hands;
+    bounce_time: u32 = 500 => "bounce-time", number(50..=5000, 50..=2000, " ms"),
+        Word::BounceTime, Act::BounceTime, [More(Page::Accessibility)], Then::Hands;
+    lock_sign: bool = true => "lock-sign", switch,
+        Word::LockSign, Act::LockSign, [More(Page::Accessibility)], Then::Hands;
+    key_sounds: bool = false => "key-sounds", switch,
+        Word::KeySounds, Act::KeySounds, [More(Page::Accessibility)], Then::Hands;
+    /// Whether the number pad moves the pointer, how far in a second, and how long it takes to be that fast.
+    mouse_keys: bool = false => "mouse-keys", switch,
+        Word::MouseKeys, Act::MouseKeys, [First(Page::Accessibility)], Then::Hands;
+    mouse_keys_speed: u32 = 800 => "mouse-keys-speed", number(50..=5000, 100..=3000, " px/s"),
+        Word::MouseKeysSpeed, Act::MouseKeysSpeed, [First(Page::Accessibility)], Then::Hands;
+    mouse_keys_ramp: u32 = 800 => "mouse-keys-ramp", number(0..=5000, 0..=3000, " ms"),
+        Word::MouseKeysRamp, Act::MouseKeysRamp, [More(Page::Accessibility)], Then::Hands;
+    /// Whether a pointer that rests clicks.
+    hover: bool = false => "hover-click", switch,
+        Word::HoverClick, Act::HoverClick, [First(Page::Accessibility)], Then::Hands;
+    hover_time: u32 = 1200 => "hover-time", number(200..=5000, 200..=4000, " ms"),
+        Word::HoverTime, Act::HoverTime, [First(Page::Accessibility)], Then::Hands;
+    /// Whether the left button is the right one when it is held.
+    hold: bool = false => "hold-click", switch,
+        Word::HoldClick, Act::HoldClick, [More(Page::Accessibility)], Then::Hands;
+    hold_time: u32 = 1200 => "hold-time", number(200..=5000, 200..=4000, " ms"),
+        Word::HoldTime, Act::HoldTime, [More(Page::Accessibility)], Then::Hands;
+    /// A place in `FLASHES`.
+    flash: usize = 0 => "flash", choice(FLASHES),
+        Word::Flash, Act::Flash, [First(Page::Accessibility)], Then::Hands;
+    find_pointer: bool = false => "find-pointer", switch,
+        Word::FindPointer, Act::FindPointer, [More(Page::Accessibility)], Then::Hands;
+    /// Whether the magnifier is on, whether it takes the whole screen, how strong it is in percent, and
+    /// whether it goes where somebody types.
+    magnifier: bool = false => "magnifier", switch,
+        Word::Magnifier, Act::Magnifier, [First(Page::Accessibility)], Then::Hands;
+    magnifier_whole: bool = false => "magnifier-whole", either((false, Word::MagnifierLens), (true, Word::FlashScreen)),
+        Word::MagnifierKind, Act::MagnifierKind, [First(Page::Accessibility)], Then::Hands;
+    magnifier_size: u32 = 150 => "magnifier-size", number(125..=1000, 125..=600, "%"),
+        Word::MagnifierSize, Act::MagnifierSize, [First(Page::Accessibility)], Then::Hands;
+    magnifier_focus: bool = false => "magnifier-focus", switch,
+        Word::MagnifierFocus, Act::MagnifierFocus, [First(Page::Accessibility)], Then::Hands;
 }
 
 fn read_keys(hands: &mut Hands, value: &str) {
@@ -120,6 +178,34 @@ impl Hands {
         setting::text(INPUT, self)
     }
 
+    /// What helps those who cannot use a keyboard or a mouse as usual, for our labwc. Another one does not
+    /// know these elements.
+    fn help(&self) -> String {
+        let yes = |on: bool| if on { "yes" } else { "no" };
+        // Nothing is what 0 thousandths mean.
+        let time = |on: bool, time: u32| if on { time } else { 0 };
+        let parts = [
+            ("stickyKeys", yes(self.sticky).to_string()),
+            ("fiveShifts", yes(self.sticky_ask).to_string()),
+            ("slowKeys", time(self.slow, self.slow_time).to_string()),
+            ("bounceKeys", time(self.bounce, self.bounce_time).to_string()),
+            ("lockSigns", yes(self.lock_sign).to_string()),
+            ("keySounds", yes(self.key_sounds).to_string()),
+            ("mouseKeys", yes(self.mouse_keys).to_string()),
+            ("mouseSpeed", self.mouse_keys_speed.to_string()),
+            ("mouseRamp", self.mouse_keys_ramp.to_string()),
+            ("hoverClick", time(self.hover, self.hover_time).to_string()),
+            ("holdClick", time(self.hold, self.hold_time).to_string()),
+            ("flash", FLASHES[self.flash].0.to_string()),
+            ("findPointer", yes(self.find_pointer).to_string()),
+            ("magnify", yes(self.magnifier).to_string()),
+            ("magnifyFocus", yes(self.magnifier_focus).to_string()),
+        ];
+        let parts: String =
+            parts.iter().map(|(name, value)| format!("      <{name}>{value}</{name}>\n")).collect();
+        format!("    <access>\n{parts}    </access>\n")
+    }
+
     /// The part of the settings of labwc that belongs to the hands. It is read together with that
     /// of the system.
     fn window_settings(&self, style: &Style) -> String {
@@ -154,6 +240,7 @@ impl Hands {
         }
         let numbers = if self.numbers { "    <numlock>on</numlock>\n" } else { "" };
         let range = if style.snap { 10 } else { 0 };
+        let (lens, high) = if self.magnifier_whole { (-1, -1) } else { (640, 360) };
         format!(
             "<?xml version=\"1.0\"?>\n{OURS}\n<labwc_config>\n  <core><gap>{}</gap><adaptiveSync>{}</adaptiveSync><allowTearing>{}</allowTearing></core>\n  \
              {}\n  {}\n  <resize><minimumArea>{}</minimumArea></resize>\n  \
@@ -161,7 +248,8 @@ impl Hands {
              <focus><followMouse>{}</followMouse></focus>\n  \
              <snapping><range>{range}</range></snapping>\n  \
              <mouse>\n    <doubleClickTime>{}</doubleClickTime>\n{}  </mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
-             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n{}  </plumora>\n  \
+             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n{}{}  </plumora>\n  \
+             <magnifier><width>{lens}</width><height>{high}</height><initScale>{:.2}</initScale></magnifier>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
              <theme>\n    <icon>{}</icon>\n    <titlebar><layout>{}</layout></titlebar>\n    \
@@ -182,6 +270,8 @@ impl Hands {
             style.others,
             yes(style.screens),
             frames::ours(style),
+            self.help(),
+            self.magnifier_size as f32 / 100.0,
             self.rate,
             self.delay,
             crate::themes::Kind::Icons.form(&style.icon_theme, false).as_deref().unwrap_or("Plumora"),
@@ -222,6 +312,22 @@ impl Hands {
 
     /// Keeps them, and lets the compositor read them at once.
     pub fn set(&self) {
+        self.write();
+        let size = self.pointer.to_string();
+        run(&["gsettings", "set", "org.gnome.desktop.interface", "cursor-size", &size]);
+        run(&[
+            "gsettings",
+            "set",
+            "org.gnome.desktop.peripherals.mouse",
+            "double-click",
+            &self.double.to_string(),
+        ]);
+        run(&["labwc", "--reconfigure"]);
+    }
+
+    /// Keeps them. The compositor reads them only when somebody tells it, so that this is enough for what it
+    /// does already.
+    pub fn write(&self) {
         let style = Style::read();
         keep("hands", &self.text());
         let Some(folder) = home(".config/labwc") else { return };
@@ -240,16 +346,6 @@ impl Hands {
         if let Err(error) = written {
             eprintln!("the settings of the mouse and the keyboard were not kept: {error}");
         }
-        let size = self.pointer.to_string();
-        run(&["gsettings", "set", "org.gnome.desktop.interface", "cursor-size", &size]);
-        run(&[
-            "gsettings",
-            "set",
-            "org.gnome.desktop.peripherals.mouse",
-            "double-click",
-            &self.double.to_string(),
-        ]);
-        run(&["labwc", "--reconfigure"]);
     }
 }
 
@@ -339,6 +435,27 @@ mod tests {
             change: 1,
             keys: ["foot.desktop", "", "a-b_c.d", "", "", ""].map(str::to_string),
             layouts: layouts("us,de,th", ",nodeadkeys"),
+            sticky: true,
+            sticky_ask: false,
+            slow: true,
+            slow_time: 400,
+            bounce: true,
+            bounce_time: 700,
+            lock_sign: false,
+            key_sounds: true,
+            mouse_keys: true,
+            mouse_keys_speed: 1000,
+            mouse_keys_ramp: 0,
+            hover: true,
+            hover_time: 900,
+            hold: true,
+            hold_time: 800,
+            flash: 2,
+            find_pointer: true,
+            magnifier: true,
+            magnifier_whole: true,
+            magnifier_size: 300,
+            magnifier_focus: true,
         };
         assert_eq!(hands.layouts, ["us", "de(nodeadkeys)", "th"]);
         assert_eq!(Hands::from_text(&hands.text()), hands);
@@ -382,12 +499,55 @@ mod tests {
         // Every line says something else than usual, so that none can be lost without being seen.
         let usual = Hands::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
-        assert_eq!(hands.text(), file);
+        // What came later follows it, and is as usual.
+        let later = hands.text().strip_prefix(file).unwrap().to_string();
+        assert!(usual.ends_with(&later) && later.starts_with("sticky=no\n"));
         assert_eq!((hands.speed, hands.caps, hands.change), (-0.5, 2, 1));
 
         let few = Hands::from_text("speed=7\nrate=0\ndelay=5000\npointer=1\nof-later=yes\nwheel=x\ncaps=x\n");
         let wanted = Hands { speed: 1.0, rate: 1, delay: 2000, pointer: 16, ..Hands::default() };
         assert_eq!(few, wanted);
+    }
+
+    #[test]
+    fn the_compositor_hears_what_helps() {
+        let text = |hands: &Hands| hands.window_settings(&Style::default());
+        let usual = text(&Hands::default());
+        for part in [
+            "<stickyKeys>no</stickyKeys>",
+            "<fiveShifts>yes</fiveShifts>",
+            // The time is kept, but does not count while the switch is off.
+            "<slowKeys>0</slowKeys>",
+            "<hoverClick>0</hoverClick>",
+            "<flash>none</flash>",
+            "<magnify>no</magnify>",
+            "<width>640</width><height>360</height><initScale>1.50</initScale>",
+        ] {
+            assert!(usual.contains(part), "{part} is not in {usual}");
+        }
+        let helped = Hands {
+            sticky: true,
+            slow: true,
+            bounce: true,
+            bounce_time: 50,
+            hold: true,
+            flash: 1,
+            magnifier: true,
+            magnifier_whole: true,
+            magnifier_size: 250,
+            ..Hands::default()
+        };
+        let helped = text(&helped);
+        for part in [
+            "<stickyKeys>yes</stickyKeys>",
+            "<slowKeys>300</slowKeys>",
+            "<bounceKeys>50</bounceKeys>",
+            "<holdClick>1200</holdClick>",
+            "<flash>title</flash>",
+            "<width>-1</width><height>-1</height><initScale>2.50</initScale>",
+        ] {
+            assert!(helped.contains(part), "{part} is not in {helped}");
+        }
     }
 
     #[test]

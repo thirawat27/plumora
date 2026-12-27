@@ -18,6 +18,8 @@ pub struct Level {
     what: What,
     value: f32,
     muted: bool,
+    /// Something that is on or off now, in place of all that: its drawing and its name.
+    sign: Option<(Icon, String, bool)>,
     since: Instant,
 }
 
@@ -80,7 +82,12 @@ impl Shell {
             What::Keys => {}
             What::Sound => (self.volume, self.muted) = (value, muted),
         }
-        self.level = Some(Level { what, value, muted, since: Instant::now() });
+        self.level = Some(Level { what, value, muted, sign: None, since: Instant::now() });
+    }
+
+    pub(super) fn show_on_or_off(&mut self, icon: Icon, name: String, on: bool) {
+        let sign = Some((icon, name, on));
+        self.level = Some(Level { what: What::Sound, value: 0.0, muted: false, sign, since: Instant::now() });
     }
 
     pub fn forget_level(&mut self) {
@@ -92,6 +99,7 @@ impl Shell {
         let area = ui.area();
         let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
         let icon = match level {
+            Level { sign: Some((icon, ..)), .. } => *icon,
             Level { what: What::Light, .. } => icons::SUN,
             Level { what: What::Keys, .. } => icons::KEYBOARD,
             Level { muted, value, .. } if *muted || *value == 0.0 => icons::SPEAKER_MUTE,
@@ -99,6 +107,17 @@ impl Shell {
         };
         let sign = self.turn(area, rect(area.min.x, area.min.y, 24.0, area.height()));
         ui.painter().icon(sign.center(), 20.0, icon, color);
+        if let Some((_, name, on)) = &level.sign {
+            let bold = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
+            let state = self.say(if *on { Word::On } else { Word::Off });
+            let width = width_of(ui, state, &bold, area.width() / 3.0) + 1.0;
+            let place = rect(area.min.x + 38.0, area.min.y, area.width() - 50.0 - width, area.height());
+            self.label(ui, self.turn(area, place), name, bold, color);
+            let place = rect(area.max.x - width, area.min.y, width, area.height());
+            let ink = if *on { accent } else { ui.surface.secondary() };
+            self.label(ui, self.turn(area, place), state, bold, ink);
+            return ui.ctx.request_repaint_after(TIME.saturating_sub(level.since.elapsed()));
+        }
         let line = rect(area.min.x + 38.0, area.center().y - 3.0, area.width() - 84.0, 6.0);
         let ground = ui.surface.fill();
         ui.painter().fill(self.turn(area, line), Corners::Capsule, ground);

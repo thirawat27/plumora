@@ -15,6 +15,8 @@ const fn on(word: Word, keys: &'static [&'static str]) -> Shortcut {
 }
 
 pub(super) static MAGNIFIER: Shortcut = on(Word::Magnifier, &["W-plus", "W-minus"]);
+/// The same keys below the switch of the magnifier.
+pub(super) static CLOSER: Shortcut = on(Word::MagnifierKeys, MAGNIFIER.keys);
 pub(super) static STAGE: [Shortcut; 3] =
     [on(Word::SwapScreens, &["W-S-o"]), on(Word::Stage, &["W-p"]), on(Word::Frozen, &["W-S-p"])];
 

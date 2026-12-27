@@ -291,12 +291,32 @@ impl Shell {
 
     fn accessibility_page(&self, card: Add) {
         card(self.rows([Act::TextSize]), Some(Word::TextNote));
-        let mut rows = self.rows([Act::PointerSize, Act::Contrast, Act::Animations]);
-        rows.insert(1, Row::Keys(&sheet::MAGNIFIER));
+        card(self.rows([Act::PointerSize, Act::FindPointer, Act::Contrast, Act::Animations]), None);
+        let hands = &self.settings.hands;
+        // How something is done stands there only while it is done.
+        let with = |switch: Act, on: bool, more: &[Act]| -> Vec<Row> {
+            let more = if on { more } else { &[] };
+            std::iter::once(&switch).chain(more).filter_map(|act| self.row(*act)).collect()
+        };
+        let more = [Act::MagnifierKind, Act::MagnifierSize, Act::MagnifierFocus];
+        let mut rows = with(Act::Magnifier, hands.magnifier, &more);
+        rows.push(Row::Keys(&sheet::CLOSER));
         card(rows, None);
         if self.can_type {
             card(vec![Row::Switch(Word::ScreenKeys, self.board.is_some(), Act::Board)], None);
         }
+        card(self.rows([Act::Sticky, Act::StickyAsk]), Some(Word::StickyNote));
+        let mut rows = with(Act::SlowKeys, hands.slow, &[Act::SlowTime]);
+        rows.extend(with(Act::BounceKeys, hands.bounce, &[Act::BounceTime]));
+        rows.extend(self.rows([Act::LockSign, Act::KeySounds]));
+        card(rows, None);
+        let more = [Act::MouseKeysSpeed, Act::MouseKeysRamp];
+        let note = hands.mouse_keys.then_some(Word::MouseKeysNote);
+        card(with(Act::MouseKeys, hands.mouse_keys, &more), note);
+        let mut rows = with(Act::HoverClick, hands.hover, &[Act::HoverTime]);
+        rows.extend(with(Act::HoldClick, hands.hold, &[Act::HoldTime]));
+        card(rows, None);
+        card(self.rows([Act::Flash]), None);
     }
 
     fn display_page(&self, card: Add) {
@@ -818,6 +838,11 @@ mod tests {
             // Some rows are only there for a picture of one's own, others for a color.
             let mut acts = Vec::new();
             for (picture, ground) in [(Some("/a.png".into()), None), (None, Some(0))] {
+                // How a help is done has a row only while it is on.
+                let on = ground.is_some();
+                let hands = &mut shell.settings.hands;
+                (hands.slow, hands.bounce, hands.mouse_keys) = (on, on, on);
+                (hands.hover, hands.hold, hands.magnifier) = (on, on, on);
                 (shell.style.picture, shell.style.ground) = (picture, ground);
                 acts.extend(shell.all_cards().iter().flat_map(|card| &card.rows).filter_map(act_of));
             }

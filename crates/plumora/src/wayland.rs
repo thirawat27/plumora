@@ -159,12 +159,13 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     if !is_login {
         desktop.pictures = Pictures::new(&globals, &handle);
         desktop.shell.has_pictures = desktop.pictures.is_some();
-        desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
-        desktop.shell.can_type = desktop.typing.is_some();
         desktop.keeper = Keeper::new(&globals, &handle);
         desktop.dim = Dim::new(&globals, &handle);
         desktop.front.manager = globals.bind(&handle, 1..=1, ()).ok();
     }
+    // Also before the login: somebody who cannot use a keyboard has a password too.
+    desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
+    desktop.shell.can_type = desktop.typing.is_some();
     for global in globals.contents().clone_list() {
         if global.interface == wl_output::WlOutput::interface().name {
             desktop.add_screen(globals.registry(), global.name, &handle);
@@ -481,6 +482,7 @@ impl Desktop {
         self.follow_views(handle);
         self.fit_panel();
         self.fit_page();
+        self.move_clicks();
         self.fit_tray();
         self.ask_for_front(handle);
         self.follow_pointer();
@@ -519,8 +521,9 @@ impl Desktop {
             View::Run,
             View::Board,
             View::Level,
-            View::Peek,
             View::Tray,
+            View::Clicks,
+            View::Peek,
             View::Tip,
         ] {
             let pane = self.panes.iter().find(|pane| pane.spot.view == view);
@@ -528,6 +531,7 @@ impl Desktop {
             let wanted = match view {
                 View::Level => self.shell.level.is_some(),
                 View::Board => self.shell.board.is_some(),
+                View::Clicks => self.shell.access.hover,
                 View::Peek => self.shell.peek.as_ref().is_some_and(|peek| peek.shown),
                 View::Tip => self.shell.has_tip(),
                 _ => self.shell.open == Some(view),
@@ -542,7 +546,14 @@ impl Desktop {
                 leaving = None;
             }
             match (wanted, leaving) {
-                (true, None) => self.open(view.into(), handle),
+                (true, None) => {
+                    self.open(view.into(), handle);
+                    // What opens last is above the others, and this has to be reached beside all of them. It comes
+                    // again below, as it is further on in the list.
+                    if !matches!(view, View::Clicks | View::Peek | View::Tip | View::Level) {
+                        self.close(View::Clicks.into());
+                    }
+                }
                 (true, Some(true)) => self.leave(view, false, handle),
                 (false, Some(false)) => self.leave(view, true, handle),
                 _ => {}

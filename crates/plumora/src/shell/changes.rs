@@ -67,6 +67,7 @@ impl Shell {
         if let Some(name) = name.strip_prefix(INPUT) {
             if let Some(hands) = Hands::read().with(name, value) {
                 hands.set();
+                self.follow_hands(&hands);
             }
         } else if let Some(style) = self.style.with(name, value) {
             self.take_style(style);

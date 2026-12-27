@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+pub mod access;
 mod again;
 mod ai;
 mod bar;
@@ -68,7 +69,7 @@ pub use overview::Space;
 use paper::Output;
 pub use paper::{Painted, Paper, convert, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{decode_png, picture, spot, width_of, write};
+pub use parts::{decode_png, label, picture, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -117,6 +118,8 @@ pub enum View {
     Run,
     /// The keyboard on the screen. It stays while others open.
     Board,
+    /// What a pointer that rests does next.
+    Clicks,
     Login,
     /// The signs of programs behind the arrow, or the menu of one.
     Tray,
@@ -234,6 +237,7 @@ pub struct Shell {
     /// Whether the choices belong to another place now.
     pub moved: bool,
     pub level: Option<level::Level>,
+    pub access: access::Access,
     /// What is typed in the start menu.
     search: String,
     files: Files,
@@ -322,7 +326,7 @@ pub struct Shell {
 impl Shell {
     pub fn new() -> Self {
         let language = Language::of_session();
-        let shell = Self {
+        let mut shell = Self {
             apps: apps::installed(&language),
             pins: choices::pins(),
             smart: settings::is_smart(),
@@ -333,6 +337,7 @@ impl Shell {
             battery: battery(),
             ..Self::before_login()
         };
+        shell.follow_hands(&crate::system::Hands::read());
         let (dark, style) = (shell.dark, shell.style.clone());
         shell.worker.tell("look", move || look::keep_together(dark, &style));
         shell.tell_window_menu();
@@ -413,6 +418,7 @@ impl Shell {
             View::Board => self.board_size(),
             View::Tray => self.tray_size(),
             View::Tip => self.tip_size(),
+            View::Clicks => Self::clicks_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
         (fit(width, self.screen.0 as f32), fit(height, high))
@@ -519,6 +525,7 @@ impl Shell {
             View::Board => ("board", 10.0.into(), Self::show_board),
             View::Tray => ("tray", 8.0.into(), Self::show_tray_popup),
             View::Tip => ("tip", (12.0, 6.0).into(), Self::show_tip),
+            View::Clicks => ("clicks", 8.0.into(), Self::show_clicks),
         };
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);

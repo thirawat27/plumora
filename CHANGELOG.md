@@ -41,6 +41,9 @@ The release on GitHub takes its text from the section with the same version. Unt
 - The driver through which the desktop draws, Vulkan, is installed always. Without it the bar and the menus were missing
 - The desktop no longer ends when it draws the icons before the size of the screen is known
 - Services that belong to a session, such as the portal through which programs open files, begin and end with it
+- Help for those who cannot use a keyboard or a mouse as usual, under "Accessibility": sticky, slow and repeated keys, a
+  pointer that the number pad moves, clicks by resting or holding, a flash in place of sounds, signs for Caps Lock and Num
+  Lock, and a magnifier for the whole screen. The login has the keyboard on the screen and more contrast
 - The start menu and the bar no longer show programs that are not installed
 - Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has

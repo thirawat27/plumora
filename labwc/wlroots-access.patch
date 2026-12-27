@@ -1,0 +1,64 @@
+A filter that sees every key before anything else does, for the sticky and slow keys of labwc-access.patch.
+And a keyboard that is unplugged lets go of Shift and the like, also for the other keyboards.
+Part of Undora OS, under the license of wlroots (MIT).
+
+diff wlroots-0.20.2.orig/include/wlr/types/wlr_keyboard.h wlroots-0.20.2/include/wlr/types/wlr_keyboard.h
+--- wlroots-0.20.2.orig/include/wlr/types/wlr_keyboard.h
++++ wlroots-0.20.2/include/wlr/types/wlr_keyboard.h
+@@ -158,4 +158,15 @@ void wlr_keyboard_led_update(struct wlr_keyboard *keyboard, uint32_t leds);
+  */
+ uint32_t wlr_keyboard_get_modifiers(struct wlr_keyboard *keyboard);
+ 
++/**
++ * Undora OS: the filter sees every key of a device before anything else does,
++ * and keeps it to itself by returning true. NULL takes the filter away.
++ *
++ * wlr_keyboard_pass_key() sends a key past the filter.
++ */
++void wlr_keyboard_set_key_filter(bool (*filter)(struct wlr_keyboard *keyboard,
++	struct wlr_keyboard_key_event *event));
++void wlr_keyboard_pass_key(struct wlr_keyboard *keyboard,
++	struct wlr_keyboard_key_event *event);
++
+ #endif
+diff wlroots-0.20.2.orig/types/wlr_keyboard.c wlroots-0.20.2/types/wlr_keyboard.c
+--- wlroots-0.20.2.orig/types/wlr_keyboard.c
++++ wlroots-0.20.2/types/wlr_keyboard.c
+@@ -107,8 +107,23 @@ void wlr_keyboard_notify_modifiers(struct wlr_keyboard *keyboard,
+ 	keyboard_led_update(keyboard);
+ }
+ 
++static bool (*key_filter)(struct wlr_keyboard *keyboard,
++	struct wlr_keyboard_key_event *event);
++
++void wlr_keyboard_set_key_filter(bool (*filter)(struct wlr_keyboard *keyboard,
++		struct wlr_keyboard_key_event *event)) {
++	key_filter = filter;
++}
++
+ void wlr_keyboard_notify_key(struct wlr_keyboard *keyboard,
+ 		struct wlr_keyboard_key_event *event) {
++	if (key_filter == NULL || !key_filter(keyboard, event)) {
++		wlr_keyboard_pass_key(keyboard, event);
++	}
++}
++
++void wlr_keyboard_pass_key(struct wlr_keyboard *keyboard,
++		struct wlr_keyboard_key_event *event) {
+ 	keyboard_key_update(keyboard, event);
+ 	wl_signal_emit_mutable(&keyboard->events.key, event);
+ 
+@@ -169,10 +184,11 @@ void wlr_keyboard_finish(struct wlr_keyboard *kb) {
+ 		struct wlr_keyboard_key_event event = {
+ 			.time_msec = time_msec,
+ 			.keycode = kb->keycodes[kb->num_keycodes - 1],
+-			.update_state = false,
++			// A modifier must not stay with the other keyboards of the group
++			.update_state = true,
+ 			.state = WL_KEYBOARD_KEY_STATE_RELEASED,
+ 		};
+-		wlr_keyboard_notify_key(kb, &event);  // updates num_keycodes
++		wlr_keyboard_pass_key(kb, &event);  // updates num_keycodes
+ 	}
+ 
+ 	wlr_input_device_finish(&kb->base);

@@ -85,6 +85,7 @@ impl Desktop {
             View::Level => (Layer::Overlay, Anchor::Bottom),
             // In the layer of the bar, which came first and keeps its place.
             View::Board => (Layer::Top, Anchor::Bottom),
+            View::Clicks => (Layer::Overlay, self.clicks_corner().0),
             View::Choices if self.shell.choices_top().is_some() => {
                 (Layer::Overlay, Anchor::Top | Anchor::Left)
             }
@@ -124,6 +125,10 @@ impl Desktop {
             View::Bar if beside == 0 => layer.set_exclusive_zone(BAR_ZONE as i32),
             // The icons take the keyboard only when they are clicked, see `follow_icons`.
             View::Bar | View::Icons => {}
+            View::Clicks => {
+                let (top, bottom) = self.clicks_corner().1;
+                layer.set_margin(top, 0, bottom, 0);
+            }
             // The windows make room, so that what is typed can be seen. The keyboard stays theirs.
             View::Board => layer.set_exclusive_zone(size.1 as i32),
             View::Start
@@ -166,6 +171,28 @@ impl Desktop {
             leaving: false,
             wallpaper: None,
         });
+    }
+
+    /// To which edges the panel for the clicks belongs, and how far it stays away from those above and below.
+    fn clicks_corner(&self) -> (Anchor, (i32, i32)) {
+        let (at_right, at_top) = self.shell.clicks_side();
+        let side = if at_right { Anchor::Right } else { Anchor::Left };
+        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
+        (side | if at_top { Anchor::Top } else { Anchor::Bottom }, (beside, beside))
+    }
+
+    /// The person wants it in another corner.
+    pub(super) fn move_clicks(&mut self) {
+        if !std::mem::take(&mut self.shell.access.moved) {
+            return;
+        }
+        let (anchor, (top, bottom)) = self.clicks_corner();
+        if let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Clicks) {
+            pane.layer.set_anchor(anchor);
+            pane.layer.set_margin(top, 0, bottom, 0);
+            pane.surface.commit();
+            pane.due = Some(Instant::now());
+        }
     }
 
     pub(super) fn close(&mut self, spot: Spot) {

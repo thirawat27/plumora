@@ -159,6 +159,11 @@ impl Shell {
             View::Tip => vec2(self.tip_left() as f32, beside),
             View::Level | View::Board => vec2(middle.x, floor - size.y),
             View::Overview => Vec2::ZERO,
+            View::Clicks => {
+                let (at_right, at_top) = self.clicks_side();
+                let left = if at_right { screen.x - size.x } else { 0.0 };
+                vec2(left, if at_top { top } else { floor - size.y })
+            }
             _ => middle,
         };
         let part = rect(corner.x / screen.x, corner.y / screen.y, size.x / screen.x, size.y / screen.y);

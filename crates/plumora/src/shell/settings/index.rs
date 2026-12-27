@@ -127,7 +127,7 @@ const BESIDE: [(Page, &[Word]); 18] = [
         Page::Look,
         &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
     ),
-    (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
+    (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
     (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
     (Page::Connections, &[Word::Network, Word::Bluetooth, Word::Printers]),

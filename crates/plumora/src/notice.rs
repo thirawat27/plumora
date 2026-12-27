@@ -1,6 +1,6 @@
 //! Gives every message a picture. Mako shows only one that the sender names, and many programs name none.
 
-use crate::{apps, bus, desk};
+use crate::{apps, bus, desk, shell};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -59,6 +59,9 @@ pub fn arrive(id: &str, how: Option<&str>) -> Result<(), String> {
         }
     }
     if how == Some("quiet") {
+        return Ok(());
+    }
+    if shell::access::flash() {
         return Ok(());
     }
     Command::new("undora")
