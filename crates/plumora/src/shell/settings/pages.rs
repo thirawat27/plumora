@@ -370,8 +370,8 @@ impl Shell {
             ));
         }
         card(rows, None);
-        card(self.devices().iter().cloned().map(Row::Device).collect(), None);
         card(self.rows([Act::Awake]), None);
+        card(self.devices().iter().cloned().map(Row::Device).collect(), None);
 
         let is_battery = self.battery.is_some() && own.idle_battery;
         let mut rows = Vec::new();

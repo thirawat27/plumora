@@ -30,6 +30,7 @@ pub(super) const ENDS: [End; 4] = [
     ("nothing", Word::Nothing, ""),
 ];
 const HIBERNATE: usize = 1;
+const SHUT_DOWN: usize = 2;
 
 /// The person wants the computer to stay awake.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -149,17 +150,18 @@ fn chosen_end() -> Option<usize> {
 }
 
 /// What happens with an empty battery on a computer with these ways to sleep.
-fn end_for(chosen: Option<usize>, ways: Ways) -> usize {
+fn end_for(chosen: Option<usize>, ways: Ways, is_ups: bool) -> usize {
     match chosen {
+        Some(other) if other != HIBERNATE => other,
         // The work is lost when the computer sleeps until nothing is left, but not on the disk.
-        None if ways.hibernate => HIBERNATE,
-        Some(HIBERNATE) if !ways.hibernate => 0,
-        chosen => chosen.unwrap_or(0),
+        _ if ways.hibernate => HIBERNATE,
+        _ if is_ups => SHUT_DOWN,
+        _ => 0,
     }
 }
 
 pub(super) fn critical_end() -> usize {
-    chosen_end().unwrap_or_else(|| end_for(None, power::ways()))
+    chosen_end().unwrap_or_else(|| end_for(None, power::ways(), power::has_only_ups()))
 }
 
 fn show(notice: &Notice) {
@@ -281,6 +283,10 @@ impl Shell {
         self.energy.drains
     }
 
+    fn has_only_ups(&self) -> bool {
+        self.energy.supply.as_ref().is_some_and(|supply| supply.is_ups)
+    }
+
     /// Whether nobody tells by itself how full the battery is.
     pub(super) fn asks_battery(&self) -> bool {
         self.energy.supply.is_none()
@@ -294,6 +300,8 @@ impl Shell {
         }
         if std::mem::replace(&mut self.energy.drains, drains) != drains {
             system::follow_idle(drains);
+            // The time begins anew.
+            self.dimmed = false;
         }
         self.follow_danger();
     }
@@ -320,7 +328,7 @@ impl Shell {
             self.energy.danger = Danger::None;
             return;
         }
-        let (_, word, command) = ENDS[end_for(chosen_end(), self.energy.ways)];
+        let (_, word, command) = ENDS[end_for(chosen_end(), self.energy.ways, self.has_only_ups())];
         let (danger, step) = self.energy.danger.next(level, !command.is_empty(), Instant::now());
         self.energy.danger = danger;
         let plug = self.say(Word::PlugIn);
@@ -446,9 +454,13 @@ impl Shell {
 
     /// The lengths, with the one that is on.
     fn times(&self) -> Vec<(String, bool)> {
-        let names = [self.say(Word::Off), "30 min", "1 h", "2 h", self.say(Word::On)];
         let now = self.awake_place();
-        names.iter().enumerate().map(|(index, name)| (name.to_string(), index == now)).collect()
+        let name = |length: &Option<u32>| match length {
+            None => self.say(Word::Off).to_string(),
+            Some(0) => self.say(Word::On).to_string(),
+            Some(minutes) => format!("{minutes} {}", self.say(Word::Minutes)),
+        };
+        TIMES.iter().enumerate().map(|(index, length)| (name(length), index == now)).collect()
     }
 
     pub(super) fn show_energy(&mut self, ui: &mut Ui, area: Rect) {
@@ -705,9 +717,13 @@ mod tests {
     #[test]
     fn the_end_is_one_that_the_computer_can() {
         let (none, all) = (Ways::default(), Ways { hibernate: true, later: true });
-        assert_eq!([end_for(None, none), end_for(None, all)], [0, HIBERNATE]);
-        assert_eq!([end_for(Some(HIBERNATE), none), end_for(Some(HIBERNATE), all)], [0, HIBERNATE]);
-        assert_eq!([end_for(Some(2), all), end_for(Some(3), none)], [2, 3]);
+        let end = |chosen: Option<usize>, ways: Ways| end_for(chosen, ways, false);
+        assert_eq!([end(None, none), end(None, all)], [0, HIBERNATE]);
+        assert_eq!([end(Some(HIBERNATE), none), end(Some(HIBERNATE), all)], [0, HIBERNATE]);
+        assert_eq!([end(Some(2), all), end(Some(3), none)], [2, 3]);
+        // A computer that sleeps loses its work with the UPS.
+        assert_eq!([end_for(None, none, true), end_for(None, all, true)], [SHUT_DOWN, HIBERNATE]);
+        assert_eq!([end_for(Some(0), none, true), end_for(Some(HIBERNATE), none, true)], [0, SHUT_DOWN]);
     }
 
     #[test]

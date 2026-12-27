@@ -30,9 +30,9 @@ pub(super) fn message_corner() -> usize {
 /// How long the computer stays awake, in the order of `energy::TIMES`.
 const AWAKE: [(&str, Label); 5] = [
     ("no", Label::Say(Word::Off)),
-    ("30", Label::Sign("30 min")),
-    ("60", Label::Sign("1 h")),
-    ("120", Label::Sign("2 h")),
+    ("30", Label::Minutes(30)),
+    ("60", Label::Minutes(60)),
+    ("120", Label::Minutes(120)),
     ("yes", Label::Say(Word::On)),
 ];
 
@@ -298,6 +298,7 @@ impl Shell {
                 let name = |label: &Label| match label {
                     Label::Say(word) => self.name(*word),
                     Label::Sign(sign) => sign.to_string(),
+                    Label::Minutes(minutes) => format!("{minutes} {}", self.say(Word::Minutes)),
                 };
                 let choices = names.iter().enumerate();
                 let choices = choices.map(|(index, (_, label))| (name(label), index == now));

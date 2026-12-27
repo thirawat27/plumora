@@ -88,6 +88,8 @@ pub struct Light {
 pub struct Supply {
     /// Of the computer, or of the UPS where that is all there is.
     pub battery: Option<(u32, bool)>,
+    /// Whether that is a UPS, with which the computer goes off at once when it is empty, also asleep.
+    pub is_ups: bool,
     /// Whether the computer lives from it now.
     pub drains: bool,
     pub devices: Vec<Device>,
@@ -160,6 +162,7 @@ fn together(entries: Vec<Entry>) -> Supply {
     let (own, others): (Vec<Entry>, Vec<Entry>) = entries.into_iter().partition(|entry| entry.supplies);
     let (own, ups): (Vec<Entry>, Vec<Entry>) =
         own.into_iter().partition(|entry| entry.device.kind == Kind::Computer);
+    let is_ups = own.is_empty() && !ups.is_empty();
     let (main, rest) = if own.is_empty() { (ups, Vec::new()) } else { (own, ups) };
     let knows_all = main.iter().all(|entry| entry.full > 0.0);
     let weight = |entry: &Entry| if knows_all { entry.full } else { 1.0 };
@@ -168,6 +171,7 @@ fn together(entries: Vec<Entry>) -> Supply {
     let charging = main.iter().any(|entry| entry.device.charging);
     Supply {
         battery: (!main.is_empty()).then(|| (level.round().clamp(0.0, 100.0) as u32, charging)),
+        is_ups,
         drains: !charging && main.iter().any(|entry| entry.drains),
         devices: rest.into_iter().chain(others).map(|entry| entry.device).collect(),
         light: None,
@@ -219,6 +223,11 @@ fn supply(bus: &Connection) -> zbus::Result<Supply> {
     }
     supply.light = light_on(bus).map(|(_, light)| light);
     Ok(supply)
+}
+
+/// For whoever asks without the desktop.
+pub fn has_only_ups() -> bool {
+    system().and_then(|bus| supply(&bus)).is_ok_and(|supply| supply.is_ups)
 }
 
 /// The light below the keys, and its path. Newer versions of UPower have one for each keyboard, and not all
@@ -410,9 +419,11 @@ mod tests {
     fn a_ups_counts_where_there_is_no_other_battery() {
         let supply = together(vec![battery(3, 30.0, 2, true, 0.0), battery(5, 8.0, 2, false, 0.0)]);
         assert_eq!((supply.battery, supply.drains), (Some((30, false)), true));
+        assert!(supply.is_ups);
         assert_eq!(supply.devices.iter().map(|device| device.kind).collect::<Vec<_>>(), [Kind::Mouse]);
         let supply = together(vec![battery(3, 30.0, 2, true, 0.0), battery(2, 80.0, 1, true, 0.0)]);
         assert_eq!((supply.battery, supply.drains), (Some((80, true)), false));
+        assert!(!supply.is_ups);
         assert_eq!(supply.devices.iter().map(|device| device.kind).collect::<Vec<_>>(), [Kind::Ups]);
     }
 

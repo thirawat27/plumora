@@ -33,12 +33,16 @@ pub fn write_look(folder: &Path) -> Result<String, Box<dyn std::error::Error>> {
     std::fs::write(own("css"), read("style.css")? + &colors)?;
 
     let kept = |line: &&str| {
-        !["layout=", "style=", "time-format=", "date-format="].iter().any(|own| line.starts_with(own))
+        !["layout=", "style=", "time-format=", "date-format=", "lock-command=", "unlock-command="]
+            .iter()
+            .any(|own| line.starts_with(own))
     };
     let system = read("config.ini")?;
     let mut settings: String = system.lines().filter(kept).flat_map(|line| [line, "\n"]).collect();
     settings += &format!("layout={}\nstyle={}\n", own("ui").display(), own("css").display());
     settings += &crate::dates::for_lock();
+    // Programs ask the desktop whether the screen is locked.
+    settings += "lock-command=plumora locked yes\nunlock-command=plumora locked no\n";
     std::fs::write(own("ini"), settings)?;
     Ok(own("ini").display().to_string())
 }

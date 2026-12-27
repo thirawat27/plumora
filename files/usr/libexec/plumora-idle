@@ -16,7 +16,7 @@ fi
 file="$HOME/.config/plumora/idle"
 minutes() {
     value=
-    [ ! -r "$file" ] || value=$(sed -n "s/^$1=\([0-9]\{1,4\}\)$/\1/p" "$file" | tail -n 1)
+    [ ! -r "$file" ] || value=$(sed -n "s/^$1=0*\([0-9]\{1,4\}\)$/\1/p" "$file" | tail -n 1)
     if [ -z "$value" ] && [ "$1" != "${1#battery-}" ]; then
         value=$(minutes "${1#battery-}" '')
     fi
@@ -47,6 +47,7 @@ set -- -w before-sleep plumora-lock lock plumora-lock
 
 # Only the last one stays, also when two start at once. It keeps its number when it becomes swayidle.
 own="${XDG_RUNTIME_DIR:-$HOME/.cache}/plumora-idle"
+mkdir -p "${own%/*}"
 exec 9>>"$own"
 flock 9
 read -r last < "$own"
