@@ -713,6 +713,71 @@ pub enum Word {
     ReaderMissing,
     /// A window of which only the button on the bar is seen.
     IsPutAway,
+    Extensions,
+    ExtensionsNote,
+    ExtensionStopped,
+    ItFailed,
+    NoRoom,
+    SaysTooMuch,
+    SaysNonsense,
+    DoesNotAnswer,
+    TakesTooMuch,
+    FromFile,
+    FromFolder,
+    ItAsksFor,
+    AsksNothing,
+    RightNetwork,
+    RightRead,
+    RightCopy,
+    RightPrograms,
+    RightMessages,
+    RightSearch,
+    RightFiles,
+    RightWake,
+    ThingsPage,
+    ThingsNote,
+    Add,
+    Clock,
+    PhotoFrame,
+    Note,
+    Calendar,
+    Launcher,
+    Locked,
+    WithHands,
+    ChooseFolder,
+    WriteHere,
+    Weather,
+    WeatherAbout,
+    Town,
+    Fahrenheit,
+    TownMissing,
+    SkyClear,
+    SkyPartly,
+    SkyCloudy,
+    SkyFog,
+    SkyRain,
+    SkySnow,
+    SkyStorm,
+    Wind,
+    Humidity,
+    Breaks,
+    BreaksAbout,
+    BreakAfter,
+    BreakNow,
+    BreakText,
+    BreakDone,
+    WorldTime,
+    WorldTimeAbout,
+    Towns,
+    WantsMore,
+    NoRoomHere,
+    WasNotInstalled,
+    AllowAndTurnOn,
+    TurnOff,
+    LeadsAway,
+    DamagedName,
+    AnotherIsHere,
+    ReplaceIt,
 }
 
 impl Word {
@@ -1408,6 +1473,71 @@ impl Word {
             Self::ReaderNote => ["The screen reader Orca reads out what is on the screen.", "โปรแกรมอ่านหน้าจอ Orca จะอ่านสิ่งที่อยู่บนหน้าจอออกเสียง", "يقرأ قارئ الشاشة Orca ما يظهر على الشاشة بصوت مسموع.", "Der Bildschirmleser Orca liest vor, was auf dem Bildschirm steht.", "El lector de pantalla Orca lee en voz alta lo que hay en la pantalla.", "Le lecteur d’écran Orca lit à voix haute ce qui est à l’écran.", "Pembaca layar Orca membacakan apa yang ada di layar.", "Il lettore dello schermo Orca legge ad alta voce ciò che è sullo schermo.", "スクリーンリーダー Orca が画面の内容を読み上げます。", "화면 읽기 프로그램 Orca가 화면의 내용을 소리 내어 읽습니다.", "O leitor de tela Orca lê em voz alta o que está na tela.", "Программа Orca читает вслух то, что на экране.", "Trình đọc màn hình Orca đọc to những gì trên màn hình.", "屏幕阅读器 Orca 会朗读屏幕上的内容。"],
             Self::ReaderMissing => ["The screen reader is not installed yet. Please install the package “orca”.", "ยังไม่ได้ติดตั้งโปรแกรมอ่านหน้าจอ โปรดติดตั้งแพ็กเกจ “orca”", "قارئ الشاشة غير مثبت بعد. يرجى تثبيت الحزمة “orca”.", "Der Bildschirmleser ist noch nicht installiert. Bitte das Paket „orca“ installieren.", "El lector de pantalla aún no está instalado. Instale el paquete «orca».", "Le lecteur d’écran n’est pas encore installé. Veuillez installer le paquet « orca ».", "Pembaca layar belum terpasang. Silakan pasang paket “orca”.", "Il lettore dello schermo non è ancora installato. Installare il pacchetto «orca».", "スクリーンリーダーはまだインストールされていません。パッケージ「orca」をインストールしてください。", "화면 읽기 프로그램이 아직 설치되지 않았습니다. “orca” 패키지를 설치해 주세요.", "O leitor de tela ainda não está instalado. Instale o pacote “orca”.", "Программа чтения с экрана ещё не установлена. Установите пакет «orca».", "Chưa cài trình đọc màn hình. Vui lòng cài gói “orca”.", "屏幕阅读器尚未安装。请安装软件包“orca”。"],
             Self::IsPutAway => ["Put away", "ย่อเก็บอยู่", "مصغّرة", "Abgelegt", "Minimizada", "Réduite", "Dikecilkan", "Ridotta", "しまってあります", "최소화됨", "Minimizada", "Свёрнуто", "Đã thu nhỏ", "已最小化"],
+            Self::Extensions => ["Extensions", "ส่วนขยาย", "الإضافات", "Erweiterungen", "Extensiones", "Extensions", "Ekstensi", "Estensioni", "拡張機能", "확장 기능", "Extensões", "Расширения", "Tiện ích mở rộng", "扩展"],
+            Self::ExtensionsNote => ["Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on.", "แต่ละตัวทำงานในห้องปิดและได้เฉพาะสิ่งที่คุณอนุญาต หากพัง เดสก์ท็อปยังทำงานต่อ", "تعمل كل إضافة في غرفة مغلقة ولا تحصل إلا على ما تسمح به. وإن تعطلت يستمر سطح المكتب.", "Jede läuft in einem abgeschlossenen Raum und bekommt nur, was Sie erlauben. Fällt sie aus, läuft der Desktop weiter.", "Cada una se ejecuta en un espacio cerrado y recibe solo lo que usted permite. Si falla, el escritorio sigue.", "Chacune fonctionne dans un espace fermé et n’obtient que ce que vous autorisez. Si elle échoue, le bureau continue.", "Masing-masing berjalan di ruang tertutup dan hanya mendapat yang Anda izinkan. Jika gagal, desktop tetap berjalan.", "Ognuna funziona in uno spazio chiuso e riceve solo ciò che lei consente. Se si blocca, il desktop continua.", "それぞれ閉じた部屋で動き、許可したものだけを使えます。止まってもデスクトップは動き続けます。", "각각 닫힌 공간에서 실행되며 허용한 것만 받습니다. 실패해도 데스크톱은 계속됩니다.", "Cada uma roda em um espaço fechado e recebe só o que você permite. Se falhar, a área de trabalho continua.", "Каждое работает в закрытой комнате и получает только то, что вы разрешили. При сбое рабочий стол продолжает работать.", "Mỗi tiện ích chạy trong phòng kín và chỉ nhận những gì bạn cho phép. Nếu lỗi, màn hình vẫn chạy tiếp.", "每个扩展都在封闭空间中运行，只能获得您允许的内容。即使出错，桌面也会继续运行。"],
+            Self::ExtensionStopped => ["It was turned off", "ถูกปิดแล้ว", "تم إيقافها", "Sie wurde ausgeschaltet", "Se ha desactivado", "Elle a été désactivée", "Telah dimatikan", "È stata disattivata", "オフにしました", "꺼졌습니다", "Foi desativada", "Отключено", "Đã bị tắt", "已关闭"],
+            Self::ItFailed => ["It ended with an error", "จบด้วยข้อผิดพลาด", "انتهت بخطأ", "Sie endete mit einem Fehler", "Terminó con un error", "Elle s’est arrêtée sur une erreur", "Berakhir dengan kesalahan", "Si è chiusa con un errore", "エラーで終了しました", "오류로 종료되었습니다", "Terminou com um erro", "Завершено с ошибкой", "Đã kết thúc vì lỗi", "因错误而结束"],
+            Self::NoRoom => ["It needs a closed room, which is not possible here", "ต้องใช้ห้องปิด ซึ่งเครื่องนี้ทำไม่ได้", "تحتاج إلى غرفة مغلقة، وهذا غير ممكن هنا", "Sie braucht einen abgeschlossenen Raum, der hier nicht möglich ist", "Necesita un espacio cerrado, que aquí no es posible", "Elle a besoin d’un espace fermé, impossible ici", "Perlu ruang tertutup, yang tidak dimungkinkan di sini", "Ha bisogno di uno spazio chiuso, qui non possibile", "閉じた部屋が必要ですが、ここでは使えません", "닫힌 공간이 필요하지만 여기서는 만들 수 없습니다", "Precisa de um espaço fechado, que não é possível aqui", "Нужна закрытая комната, а здесь она невозможна", "Cần phòng kín, nhưng ở đây không thể tạo", "需要封闭空间，但此电脑无法提供"],
+            Self::SaysTooMuch => ["It said too much at once", "ส่งข้อมูลมากเกินไปในคราวเดียว", "أرسلت الكثير دفعة واحدة", "Sie sagte zu viel auf einmal", "Dijo demasiado de una vez", "Elle en a dit trop à la fois", "Mengirim terlalu banyak sekaligus", "Ha inviato troppo in una volta", "一度に送りすぎました", "한 번에 너무 많이 보냈습니다", "Enviou demais de uma vez", "Отправило слишком много сразу", "Gửi quá nhiều cùng lúc", "一次发送的内容过多"],
+            Self::SaysNonsense => ["What it said could not be understood", "อ่านสิ่งที่ส่งมาไม่เข้าใจ", "تعذر فهم ما أرسلته", "Was sie sagte, war nicht zu verstehen", "No se entendió lo que dijo", "Ce qu’elle a dit est incompréhensible", "Yang dikirim tidak dapat dipahami", "Ciò che ha inviato non si capisce", "内容を理解できませんでした", "보낸 내용을 이해할 수 없습니다", "Não foi possível entender o que enviou", "Отправленное не удалось понять", "Không hiểu được nội dung đã gửi", "无法理解它发送的内容"],
+            Self::DoesNotAnswer => ["It no longer answered", "ไม่ตอบสนองแล้ว", "لم تعد تستجيب", "Sie antwortete nicht mehr", "Dejó de responder", "Elle ne répondait plus", "Tidak lagi merespons", "Non rispondeva più", "応答しなくなりました", "더 이상 응답하지 않습니다", "Parou de responder", "Перестало отвечать", "Không còn phản hồi", "不再响应"],
+            Self::TakesTooMuch => ["It used too much of the computer", "ใช้ทรัพยากรเครื่องมากเกินไป", "استهلكت الكثير من موارد الحاسوب", "Sie brauchte zu viel vom Computer", "Usó demasiado el equipo", "Elle utilisait trop l’ordinateur", "Memakai terlalu banyak sumber daya komputer", "Usava troppo il computer", "コンピューターを使いすぎました", "컴퓨터 자원을 너무 많이 사용했습니다", "Usou demais o computador", "Заняло слишком много ресурсов", "Dùng quá nhiều tài nguyên máy", "占用的电脑资源过多"],
+            Self::FromFile => ["Install from a file", "ติดตั้งจากไฟล์", "تثبيت من ملف", "Aus Datei installieren", "Instalar desde un archivo", "Installer depuis un fichier", "Pasang dari berkas", "Installa da un file", "ファイルからインストール", "파일에서 설치", "Instalar de um arquivo", "Установить из файла", "Cài từ tệp", "从文件安装"],
+            Self::FromFolder => ["Install from a folder", "ติดตั้งจากโฟลเดอร์", "تثبيت من مجلد", "Aus Ordner installieren", "Instalar desde una carpeta", "Installer depuis un dossier", "Pasang dari folder", "Installa da una cartella", "フォルダーからインストール", "폴더에서 설치", "Instalar de uma pasta", "Установить из папки", "Cài từ thư mục", "从文件夹安装"],
+            Self::ItAsksFor => ["It asks for", "สิ่งที่ขอใช้", "تطلب", "Sie möchte", "Solicita", "Elle demande", "Meminta", "Chiede", "要求するもの", "요청 항목", "Ela pede", "Запрашивает", "Yêu cầu", "它请求"],
+            Self::AsksNothing => ["It asks for nothing but to be shown", "ไม่ขออะไรนอกจากแสดงผล", "لا تطلب سوى أن تظهر", "Sie möchte nur angezeigt werden", "Solo pide mostrarse", "Elle demande seulement à s’afficher", "Hanya meminta untuk ditampilkan", "Chiede solo di essere mostrata", "表示する以外に何も要求しません", "표시되는 것 외에는 요청하지 않습니다", "Pede apenas para ser exibida", "Просит только показ на экране", "Chỉ yêu cầu được hiển thị", "除显示外不请求任何权限"],
+            Self::RightNetwork => ["Use the internet and the home network", "ใช้อินเทอร์เน็ตและเครือข่ายในบ้าน", "استخدام الإنترنت والشبكة المنزلية", "Internet und Heimnetz nutzen", "Usar internet y la red de casa", "Utiliser Internet et le réseau local", "Memakai internet dan jaringan rumah", "Usare internet e la rete di casa", "インターネットと家庭内ネットワークを使う", "인터넷과 홈 네트워크 사용", "Usar a internet e a rede de casa", "Использовать интернет и домашнюю сеть", "Dùng internet và mạng trong nhà", "使用互联网和家庭网络"],
+            Self::RightRead => ["Read the folder", "อ่านโฟลเดอร์", "قراءة المجلد", "Ordner lesen", "Leer la carpeta", "Lire le dossier", "Membaca folder", "Leggere la cartella", "フォルダーを読む", "폴더 읽기", "Ler a pasta", "Читать папку", "Đọc thư mục", "读取文件夹"],
+            Self::RightCopy => ["Put texts into the clipboard", "ใส่ข้อความลงคลิปบอร์ด", "وضع نصوص في الحافظة", "Texte in die Zwischenablage legen", "Poner textos en el portapapeles", "Placer des textes dans le presse-papiers", "Menaruh teks ke papan klip", "Mettere testi negli appunti", "クリップボードに文字を入れる", "클립보드에 텍스트 넣기", "Colocar textos na área de transferência", "Помещать текст в буфер обмена", "Đặt văn bản vào bảng nhớ tạm", "将文本放入剪贴板"],
+            Self::RightPrograms => ["Start apps and open web pages", "เปิดแอปและหน้าเว็บ", "تشغيل التطبيقات وفتح صفحات الويب", "Apps starten und Webseiten öffnen", "Abrir aplicaciones y páginas web", "Lancer des applications et ouvrir des pages web", "Menjalankan aplikasi dan membuka halaman web", "Avviare app e aprire pagine web", "アプリやウェブページを開く", "앱 실행 및 웹 페이지 열기", "Abrir aplicativos e páginas da web", "Запускать приложения и открывать веб-страницы", "Mở ứng dụng và trang web", "启动应用并打开网页"],
+            Self::RightMessages => ["Show messages", "แสดงข้อความแจ้งเตือน", "عرض الإشعارات", "Nachrichten anzeigen", "Mostrar mensajes", "Afficher des messages", "Menampilkan pesan", "Mostrare messaggi", "メッセージを表示する", "메시지 표시", "Mostrar mensagens", "Показывать сообщения", "Hiện thông báo", "显示消息"],
+            Self::RightSearch => ["See what you type into the search", "เห็นสิ่งที่คุณพิมพ์ในช่องค้นหา", "رؤية ما تكتبه في البحث", "Sehen, was Sie in die Suche tippen", "Ver lo que escribe en la búsqueda", "Voir ce que vous tapez dans la recherche", "Melihat yang Anda ketik di pencarian", "Vedere ciò che scrive nella ricerca", "検索に入力した内容を見る", "검색에 입력한 내용 보기", "Ver o que você digita na busca", "Видеть, что вы вводите в поиск", "Thấy nội dung bạn gõ khi tìm kiếm", "查看您在搜索中输入的内容"],
+            Self::RightFiles => ["Read files that you choose for it", "อ่านไฟล์ที่คุณเลือกให้", "قراءة الملفات التي تختارها لها", "Dateien lesen, die Sie dafür auswählen", "Leer los archivos que usted elija", "Lire les fichiers que vous choisissez", "Membaca berkas yang Anda pilih", "Leggere i file che lei sceglie", "選んだファイルを読む", "선택한 파일 읽기", "Ler os arquivos que você escolher", "Читать выбранные вами файлы", "Đọc các tệp bạn chọn", "读取您为它选择的文件"],
+            Self::RightWake => ["Wake up often, which uses the battery", "ทำงานถี่ ซึ่งเปลืองแบตเตอรี่", "العمل بشكل متكرر، مما يستهلك البطارية", "Oft aufwachen, das kostet Akku", "Activarse a menudo, lo que gasta batería", "Se réveiller souvent, ce qui use la batterie", "Sering aktif, yang memakai baterai", "Attivarsi spesso, il che consuma batteria", "頻繁に動作する（バッテリーを使います）", "자주 깨어남(배터리 사용)", "Ativar-se com frequência, o que gasta bateria", "Часто просыпаться, что расходует заряд", "Hoạt động thường xuyên, tốn pin", "频繁唤醒，会消耗电量"],
+            Self::ThingsPage => ["Things on the desktop", "สิ่งบนเดสก์ท็อป", "أشياء على سطح المكتب", "Dinge auf dem Desktop", "Cosas en el escritorio", "Objets sur le bureau", "Benda di desktop", "Oggetti sul desktop", "デスクトップに置くもの", "바탕 화면 도구", "Itens na área de trabalho", "Предметы на рабочем столе", "Vật trên màn hình", "桌面小部件"],
+            Self::ThingsNote => ["Drag them where you want them. The dots at their corner show what each one can do.", "ลากไปวางตรงไหนก็ได้ จุดที่มุมจะบอกว่าแต่ละชิ้นทำอะไรได้", "اسحبها إلى حيث تريد. تعرض النقاط في الزاوية ما يمكن لكل منها فعله.", "Ziehen Sie sie, wohin Sie möchten. Die Punkte an der Ecke zeigen, was jedes kann.", "Arrástrelas donde quiera. Los puntos de la esquina muestran qué puede hacer cada una.", "Faites-les glisser où vous voulez. Les points dans le coin montrent ce que chacun sait faire.", "Seret ke tempat yang Anda mau. Titik di sudut menunjukkan apa yang bisa dilakukan.", "Trascinateli dove volete. I punti nell’angolo mostrano cosa può fare ognuno.", "好きな場所へドラッグできます。隅の点を押すと、できることが表示されます。", "원하는 곳으로 끌어다 놓으세요. 모서리의 점을 누르면 할 수 있는 일이 표시됩니다.", "Arraste para onde quiser. Os pontos no canto mostram o que cada um pode fazer.", "Перетащите их куда угодно. Точки в углу покажут, что можно сделать.", "Kéo chúng đến nơi bạn muốn. Dấu chấm ở góc cho biết mỗi vật làm được gì.", "可拖到任意位置。角落的圆点会显示每个部件的功能。"],
+            Self::Add => ["Add", "เพิ่ม", "إضافة", "Hinzufügen", "Añadir", "Ajouter", "Tambah", "Aggiungi", "追加", "추가", "Adicionar", "Добавить", "Thêm", "添加"],
+            Self::Clock => ["Clock", "นาฬิกา", "ساعة", "Uhr", "Reloj", "Horloge", "Jam", "Orologio", "時計", "시계", "Relógio", "Часы", "Đồng hồ", "时钟"],
+            Self::PhotoFrame => ["Photo frame", "กรอบรูป", "إطار صور", "Bilderrahmen", "Marco de fotos", "Cadre photo", "Bingkai foto", "Cornice per foto", "フォトフレーム", "사진 액자", "Porta-retratos", "Фоторамка", "Khung ảnh", "相框"],
+            Self::Note => ["Note", "โน้ต", "ملاحظة", "Notiz", "Nota", "Note", "Catatan", "Nota", "メモ", "메모", "Nota", "Заметка", "Ghi chú", "便笺"],
+            Self::Calendar => ["Calendar", "ปฏิทิน", "تقويم", "Kalender", "Calendario", "Calendrier", "Kalender", "Calendario", "カレンダー", "달력", "Calendário", "Календарь", "Lịch", "日历"],
+            Self::Launcher => ["App on the desktop", "แอปบนเดสก์ท็อป", "تطبيق على سطح المكتب", "App auf dem Desktop", "Aplicación en el escritorio", "Application sur le bureau", "Aplikasi di desktop", "App sul desktop", "デスクトップのアプリ", "바탕 화면의 앱", "Aplicativo na área de trabalho", "Приложение на рабочем столе", "Ứng dụng trên màn hình", "桌面应用"],
+            Self::Locked => ["Lock in place", "ล็อกตำแหน่ง", "تثبيت في مكانه", "Am Platz festhalten", "Fijar en su sitio", "Verrouiller sur place", "Kunci di tempat", "Blocca in posizione", "位置を固定", "위치 고정", "Fixar no lugar", "Закрепить на месте", "Khóa vị trí", "锁定位置"],
+            Self::WithHands => ["With hands", "แบบเข็ม", "بعقارب", "Mit Zeigern", "Con agujas", "Avec des aiguilles", "Dengan jarum", "Con lancette", "針で表示", "바늘로 표시", "Com ponteiros", "Со стрелками", "Dạng kim", "指针式"],
+            Self::ChooseFolder => ["Choose a folder", "เลือกโฟลเดอร์", "اختيار مجلد", "Ordner wählen", "Elegir una carpeta", "Choisir un dossier", "Pilih folder", "Scegli una cartella", "フォルダーを選ぶ", "폴더 선택", "Escolher uma pasta", "Выбрать папку", "Chọn thư mục", "选择文件夹"],
+            Self::WriteHere => ["Write something", "เขียนอะไรสักหน่อย", "اكتب شيئا", "Schreiben Sie etwas", "Escriba algo", "Écrivez quelque chose", "Tulis sesuatu", "Scriva qualcosa", "何か書いてください", "무언가 적어 보세요", "Escreva algo", "Напишите что-нибудь", "Viết gì đó", "写点什么"],
+            Self::Weather => ["Weather", "สภาพอากาศ", "الطقس", "Wetter", "Tiempo", "Météo", "Cuaca", "Meteo", "天気", "날씨", "Clima", "Погода", "Thời tiết", "天气"],
+            Self::WeatherAbout => ["The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use.", "สภาพอากาศของเมืองที่เลือก จาก Open-Meteo.com บริการนี้เห็นชื่อเมืองและที่อยู่อินเทอร์เน็ตของคุณ ใช้ส่วนตัวได้ฟรี", "طقس المدينة من Open-Meteo.com. ترى هذه الخدمة المدينة وعنوانك على الإنترنت، وهي مجانية للاستخدام الشخصي.", "Das Wetter in einem Ort, von Open-Meteo.com. Der Dienst sieht den Ort und Ihre Internetadresse. Er ist für private Nutzung kostenlos.", "El tiempo en una ciudad, de Open-Meteo.com. El servicio ve la ciudad y su dirección de internet. Es gratis para uso privado.", "La météo d’une ville, par Open-Meteo.com. Ce service voit la ville et votre adresse Internet. Il est gratuit pour un usage privé.", "Cuaca di sebuah kota, dari Open-Meteo.com. Layanan ini melihat kota dan alamat internet Anda. Gratis untuk pemakaian pribadi.", "Il meteo di una città, da Open-Meteo.com. Il servizio vede la città e il suo indirizzo internet. È gratuito per uso privato.", "Open-Meteo.com による町の天気です。このサービスには町の名前とインターネットのアドレスが伝わります。個人利用は無料です。", "Open-Meteo.com에서 제공하는 도시 날씨입니다. 이 서비스는 도시와 인터넷 주소를 볼 수 있습니다. 개인용은 무료입니다.", "O clima de uma cidade, da Open-Meteo.com. O serviço vê a cidade e seu endereço na internet. É grátis para uso pessoal.", "Погода в городе от Open-Meteo.com. Сервис видит город и ваш интернет-адрес. Для личного использования бесплатно.", "Thời tiết của một thành phố, từ Open-Meteo.com. Dịch vụ này thấy thành phố và địa chỉ internet của bạn. Miễn phí cho cá nhân.", "城市天气，来自 Open-Meteo.com。该服务会看到城市和您的网络地址。个人使用免费。"],
+            Self::Town => ["Town", "เมือง", "المدينة", "Ort", "Ciudad", "Ville", "Kota", "Città", "町", "도시", "Cidade", "Город", "Thành phố", "城市"],
+            Self::Fahrenheit => ["Degrees Fahrenheit", "องศาฟาเรนไฮต์", "درجات فهرنهايت", "Grad Fahrenheit", "Grados Fahrenheit", "Degrés Fahrenheit", "Derajat Fahrenheit", "Gradi Fahrenheit", "華氏で表示", "화씨로 표시", "Graus Fahrenheit", "Градусы Фаренгейта", "Độ Fahrenheit", "华氏度"],
+            Self::TownMissing => ["Choose a town in the settings of this extension", "เลือกเมืองในการตั้งค่าของส่วนขยายนี้", "اختر مدينة في إعدادات هذه الإضافة", "Wählen Sie einen Ort in den Einstellungen dieser Erweiterung", "Elija una ciudad en los ajustes de esta extensión", "Choisissez une ville dans les réglages de cette extension", "Pilih kota di pengaturan ekstensi ini", "Scelga una città nelle impostazioni di questa estensione", "この拡張機能の設定で町を選んでください", "이 확장 기능의 설정에서 도시를 선택하세요", "Escolha uma cidade nas configurações desta extensão", "Выберите город в настройках этого расширения", "Chọn thành phố trong cài đặt của tiện ích này", "请在此扩展的设置中选择城市"],
+            Self::SkyClear => ["Clear", "ท้องฟ้าแจ่มใส", "صاف", "Klar", "Despejado", "Dégagé", "Cerah", "Sereno", "晴れ", "맑음", "Céu limpo", "Ясно", "Trời quang", "晴"],
+            Self::SkyPartly => ["Partly cloudy", "มีเมฆบางส่วน", "غائم جزئيا", "Teils bewölkt", "Parcialmente nublado", "Partiellement nuageux", "Berawan sebagian", "Parzialmente nuvoloso", "晴れ時々くもり", "구름 조금", "Parcialmente nublado", "Переменная облачность", "Có mây rải rác", "局部多云"],
+            Self::SkyCloudy => ["Cloudy", "มีเมฆมาก", "غائم", "Bewölkt", "Nublado", "Nuageux", "Berawan", "Nuvoloso", "くもり", "흐림", "Nublado", "Облачно", "Nhiều mây", "多云"],
+            Self::SkyFog => ["Fog", "หมอก", "ضباب", "Nebel", "Niebla", "Brouillard", "Kabut", "Nebbia", "霧", "안개", "Neblina", "Туман", "Sương mù", "雾"],
+            Self::SkyRain => ["Rain", "ฝน", "مطر", "Regen", "Lluvia", "Pluie", "Hujan", "Pioggia", "雨", "비", "Chuva", "Дождь", "Mưa", "雨"],
+            Self::SkySnow => ["Snow", "หิมะ", "ثلج", "Schnee", "Nieve", "Neige", "Salju", "Neve", "雪", "눈", "Neve", "Снег", "Tuyết", "雪"],
+            Self::SkyStorm => ["Thunderstorm", "พายุฝนฟ้าคะนอง", "عاصفة رعدية", "Gewitter", "Tormenta", "Orage", "Badai petir", "Temporale", "雷雨", "뇌우", "Trovoada", "Гроза", "Dông", "雷雨"],
+            Self::Wind => ["Wind", "ลม", "الرياح", "Wind", "Viento", "Vent", "Angin", "Vento", "風", "바람", "Vento", "Ветер", "Gió", "风"],
+            Self::Humidity => ["Humidity", "ความชื้น", "الرطوبة", "Luftfeuchtigkeit", "Humedad", "Humidité", "Kelembapan", "Umidità", "湿度", "습도", "Umidade", "Влажность", "Độ ẩm", "湿度"],
+            Self::Breaks => ["Breaks", "พักสายตา", "فترات الراحة", "Pausen", "Descansos", "Pauses", "Istirahat", "Pause", "休憩", "휴식", "Pausas", "Перерывы", "Nghỉ giải lao", "休息提醒"],
+            Self::BreaksAbout => ["Reminds you to stand up and to look away from the screen", "เตือนให้ลุกขึ้นและละสายตาจากหน้าจอ", "تذكرك بالوقوف وإبعاد نظرك عن الشاشة", "Erinnert Sie daran, aufzustehen und vom Bildschirm wegzusehen", "Le recuerda levantarse y apartar la vista de la pantalla", "Vous rappelle de vous lever et de quitter l’écran des yeux", "Mengingatkan Anda untuk berdiri dan melihat jauh dari layar", "Le ricorda di alzarsi e di distogliere lo sguardo dallo schermo", "立ち上がって画面から目を離すように知らせます", "일어나서 화면에서 눈을 떼도록 알려 줍니다", "Lembra você de se levantar e tirar os olhos da tela", "Напоминает встать и отвести взгляд от экрана", "Nhắc bạn đứng dậy và rời mắt khỏi màn hình", "提醒您起身并让眼睛离开屏幕"],
+            Self::BreakAfter => ["Time between breaks", "เวลาระหว่างการพัก", "الوقت بين فترات الراحة", "Zeit zwischen Pausen", "Tiempo entre descansos", "Temps entre les pauses", "Waktu antar istirahat", "Tempo tra le pause", "休憩の間隔", "휴식 간격", "Tempo entre pausas", "Время между перерывами", "Thời gian giữa các lần nghỉ", "休息间隔"],
+            Self::BreakNow => ["Time for a break", "ได้เวลาพักแล้ว", "حان وقت الراحة", "Zeit für eine Pause", "Hora de un descanso", "C’est l’heure d’une pause", "Saatnya istirahat", "È ora di una pausa", "休憩の時間です", "쉴 시간입니다", "Hora de uma pausa", "Пора сделать перерыв", "Đến giờ nghỉ", "该休息了"],
+            Self::BreakText => ["Stand up, stretch, and look into the distance.", "ลุกขึ้น ยืดเส้นยืดสาย แล้วมองไปไกล ๆ", "قف وتمدد وانظر إلى البعيد.", "Stehen Sie auf, strecken Sie sich und sehen Sie in die Ferne.", "Levántese, estírese y mire a lo lejos.", "Levez-vous, étirez-vous et regardez au loin.", "Berdirilah, regangkan badan, dan lihat ke kejauhan.", "Si alzi, si stiri e guardi lontano.", "立ち上がって体を伸ばし、遠くを見てください。", "일어나 몸을 펴고 먼 곳을 바라보세요.", "Levante-se, alongue-se e olhe para longe.", "Встаньте, потянитесь и посмотрите вдаль.", "Đứng dậy, vươn vai và nhìn ra xa.", "站起来伸展一下，看看远处。"],
+            Self::BreakDone => ["I had a break", "พักแล้ว", "أخذت راحة", "Ich habe Pause gemacht", "Ya descansé", "J’ai fait une pause", "Saya sudah istirahat", "Ho fatto una pausa", "休憩しました", "쉬었습니다", "Já descansei", "Перерыв сделан", "Tôi đã nghỉ", "我休息过了"],
+            Self::WorldTime => ["World time", "เวลาทั่วโลก", "الوقت حول العالم", "Weltzeit", "Hora mundial", "Heure mondiale", "Waktu dunia", "Ora nel mondo", "世界の時刻", "세계 시각", "Hora mundial", "Мировое время", "Giờ thế giới", "世界时间"],
+            Self::WorldTimeAbout => ["The time in other towns. The search also knows it: time tokyo.", "เวลาในเมืองอื่น ค้นหาได้ด้วย เช่น time tokyo", "الوقت في مدن أخرى. يعرفه البحث أيضا: time tokyo.", "Die Zeit in anderen Orten. Auch die Suche kennt sie: time tokyo.", "La hora en otras ciudades. La búsqueda también la sabe: time tokyo.", "L’heure dans d’autres villes. La recherche la connaît aussi : time tokyo.", "Waktu di kota lain. Pencarian juga mengetahuinya: time tokyo.", "L’ora in altre città. Anche la ricerca la conosce: time tokyo.", "ほかの町の時刻です。検索でも調べられます: time tokyo", "다른 도시의 시각입니다. 검색에서도 알 수 있습니다: time tokyo", "A hora em outras cidades. A busca também sabe: time tokyo.", "Время в других городах. Поиск тоже его знает: time tokyo.", "Giờ ở các thành phố khác. Tìm kiếm cũng biết: time tokyo.", "其他城市的时间。搜索也能查询：time tokyo。"],
+            Self::Towns => ["Towns, with commas between them", "เมือง คั่นด้วยจุลภาค", "المدن، وبينها فواصل", "Orte, mit Kommas dazwischen", "Ciudades, separadas por comas", "Villes, séparées par des virgules", "Kota, dipisahkan koma", "Città, separate da virgole", "町（コンマで区切る）", "도시(쉼표로 구분)", "Cidades, separadas por vírgulas", "Города через запятую", "Các thành phố, cách nhau bằng dấu phẩy", "城市，用逗号分隔"],
+            Self::WantsMore => ["The new version asks for more. It stays off until you allow that.", "รุ่นใหม่ขอสิทธิ์เพิ่ม จะปิดไว้จนกว่าคุณจะอนุญาต", "يطلب الإصدار الجديد المزيد، ويبقى متوقفا حتى تسمح بذلك.", "Die neue Version möchte mehr. Sie bleibt aus, bis Sie es erlauben.", "La nueva versión pide más. Seguirá desactivada hasta que lo permita.", "La nouvelle version demande davantage. Elle reste désactivée jusqu’à votre accord.", "Versi baru meminta lebih banyak. Tetap mati sampai Anda mengizinkannya.", "La nuova versione chiede di più. Resta disattivata finché non lo consente.", "新しい版はさらに許可を求めています。許可するまでオフのままです。", "새 버전이 더 많은 권한을 요청합니다. 허용할 때까지 꺼져 있습니다.", "A nova versão pede mais. Ela fica desativada até você permitir.", "Новая версия просит больше. Она отключена, пока вы не разрешите.", "Phiên bản mới yêu cầu thêm quyền. Nó sẽ tắt cho đến khi bạn cho phép.", "新版本请求更多权限。在您允许之前会保持关闭。"],
+            Self::NoRoomHere => ["This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work.", "เครื่องนี้สร้างห้องปิดไม่ได้ จึงใช้ได้เฉพาะส่วนขยายของ Plumora เพราะไม่มีโปรแกรม bubblewrap หรือถูกห้ามทำงาน", "لا يستطيع هذا الحاسوب إنشاء غرف مغلقة، لذلك تعمل إضافات Plumora فقط. برنامج bubblewrap غير موجود أو غير مسموح له بالعمل.", "Dieser Computer kann keine abgeschlossenen Räume bilden, daher laufen nur die Erweiterungen von Plumora. Das Programm bubblewrap fehlt oder darf nicht arbeiten.", "Este equipo no puede crear espacios cerrados; solo funcionan las extensiones de Plumora. Falta el programa bubblewrap o no puede trabajar.", "Cet ordinateur ne peut pas créer d’espaces fermés ; seules les extensions de Plumora fonctionnent. Le programme bubblewrap manque ou n’a pas le droit de travailler.", "Komputer ini tidak dapat membuat ruang tertutup, jadi hanya ekstensi Plumora yang berjalan. Program bubblewrap tidak ada atau tidak boleh bekerja.", "Questo computer non può creare spazi chiusi, quindi funzionano solo le estensioni di Plumora. Il programma bubblewrap manca o non può lavorare.", "このコンピューターでは閉じた部屋を作れないため、Plumora の拡張機能だけが動きます。bubblewrap がないか、動作を許可されていません。", "이 컴퓨터는 닫힌 공간을 만들 수 없어 Plumora의 확장 기능만 실행됩니다. bubblewrap 프로그램이 없거나 작동할 수 없습니다.", "Este computador não consegue criar espaços fechados, então só as extensões do Plumora funcionam. O programa bubblewrap falta ou não pode trabalhar.", "Этот компьютер не может создавать закрытые комнаты, поэтому работают только расширения Plumora. Программы bubblewrap нет, или ей запрещено работать.", "Máy này không tạo được phòng kín nên chỉ các tiện ích của Plumora chạy được. Thiếu chương trình bubblewrap hoặc nó không được phép hoạt động.", "此电脑无法创建封闭空间，因此只有 Plumora 的扩展可以运行。缺少 bubblewrap 程序，或它无法工作。"],
+            Self::WasNotInstalled => ["It was not installed", "ติดตั้งไม่ได้", "لم يتم التثبيت", "Es wurde nicht installiert", "No se ha instalado", "Installation impossible", "Tidak terpasang", "Non è stata installata", "インストールできませんでした", "설치하지 못했습니다", "Não foi instalada", "Не удалось установить", "Chưa được cài đặt", "未能安装"],
+            Self::AllowAndTurnOn => ["Allow and turn on", "อนุญาตและเปิดใช้", "السماح والتشغيل", "Erlauben und einschalten", "Permitir y activar", "Autoriser et activer", "Izinkan dan nyalakan", "Consenti e attiva", "許可してオンにする", "허용하고 켜기", "Permitir e ativar", "Разрешить и включить", "Cho phép và bật", "允许并开启"],
+            Self::TurnOff => ["Turn off", "ปิดใช้", "إيقاف التشغيل", "Ausschalten", "Desactivar", "Désactiver", "Matikan", "Disattiva", "オフにする", "끄기", "Desativar", "Отключить", "Tắt", "关闭"],
+            Self::LeadsAway => ["This link leads out of your visible folders", "ลิงก์นี้พาไปนอกโฟลเดอร์ที่คุณมองเห็น", "يقود هذا الرابط إلى خارج مجلداتك الظاهرة", "Diese Verknüpfung führt aus Ihren sichtbaren Ordnern hinaus", "Este enlace lleva fuera de sus carpetas visibles", "Ce lien mène hors de vos dossiers visibles", "Tautan ini mengarah ke luar folder Anda yang terlihat", "Questo collegamento porta fuori dalle cartelle visibili", "このリンクは、見えているフォルダーの外を指しています", "이 링크는 보이는 폴더 밖으로 연결됩니다", "Este link leva para fora das suas pastas visíveis", "Эта ссылка ведёт за пределы ваших видимых папок", "Liên kết này dẫn ra ngoài các thư mục bạn nhìn thấy", "此链接指向您可见文件夹之外的位置"],
+            Self::DamagedName => ["Rename this file first. Its name is damaged", "เปลี่ยนชื่อไฟล์นี้ก่อน เพราะชื่อเสียหาย", "أعد تسمية هذا الملف أولا، فاسمه تالف", "Benennen Sie diese Datei zuerst um. Ihr Name ist beschädigt", "Cambie primero el nombre de este archivo; está dañado", "Renommez d’abord ce fichier : son nom est endommagé", "Ganti dahulu nama berkas ini karena namanya rusak", "Rinominare prima questo file: il nome è danneggiato", "先にこのファイルの名前を変更してください。名前が壊れています", "먼저 이 파일의 이름을 바꾸세요. 이름이 손상되었습니다", "Renomeie primeiro este arquivo. O nome está danificado", "Сначала переименуйте этот файл: его имя повреждено", "Hãy đổi tên tệp này trước vì tên bị hỏng", "请先重命名此文件，它的名称已损坏"],
+            Self::AnotherIsHere => ["Another extension with this name is already here. It is from", "มีส่วนขยายอื่นที่ใช้ชื่อนี้อยู่แล้ว เป็นของ", "توجد هنا بالفعل إضافة أخرى بهذا الاسم. وهي من", "Eine andere Erweiterung mit diesem Namen ist schon da. Sie ist von", "Ya hay otra extensión con este nombre. Es de", "Une autre extension porte déjà ce nom. Elle vient de", "Sudah ada ekstensi lain dengan nama ini. Pembuatnya", "C’è già un’altra estensione con questo nome. È di", "同じ名前の別の拡張機能がすでにあります。作者", "이 이름을 쓰는 다른 확장 기능이 이미 있습니다. 만든 사람", "Já existe outra extensão com este nome. Ela é de", "Другое расширение с таким именем уже есть. Его автор", "Đã có một tiện ích khác mang tên này. Tác giả", "已有另一个同名扩展，来自"],
+            Self::ReplaceIt => ["Replace it", "แทนที่", "استبدالها", "Ersetzen", "Reemplazarla", "La remplacer", "Ganti", "Sostituiscila", "置き換える", "바꾸기", "Substituir", "Заменить", "Thay thế", "替换"],
         }
     }
 }
@@ -1444,6 +1574,18 @@ impl Language {
         let index = find(&locale);
         // Its brothers have the same words, and their own calendar. A name without a language is English.
         if parts(&locale).0.len() < 2 { Self::new(index) } else { Self::of(index, &locale) }
+    }
+
+    /// The one with this name, or English.
+    pub fn from_locale(locale: &str) -> Self {
+        // Only what can be a name goes to a program.
+        let is_name = locale.len() < 40
+            && locale.chars().all(|sign| sign.is_ascii_alphanumeric() || "_-.@".contains(sign));
+        if is_name && parts(locale).0.len() >= 2 {
+            Self::of(find(locale), &in_utf8(locale))
+        } else {
+            Self::new(0)
+        }
     }
 
     pub fn new(index: usize) -> Self {
@@ -1578,6 +1720,13 @@ impl Language {
     }
 }
 
+/// The whole name: `sr_RS@latin` alone is an old one with other letters, or none at all.
+fn in_utf8(locale: &str) -> String {
+    let (name, kind) = locale.split_once('@').map_or((locale, ""), |(name, kind)| (name, kind));
+    let name = name.split('.').next().unwrap_or(name);
+    if kind.is_empty() { format!("{name}.UTF-8") } else { format!("{name}.UTF-8@{kind}") }
+}
+
 /// The language of a name such as `sr_RS@latin`, which is `sr`, and with its country `sr_RS`.
 fn parts(locale: &str) -> (&str, &str) {
     let place = locale.split(['.', '@']).next().unwrap_or_default();
@@ -1663,5 +1812,12 @@ mod tests {
     fn right_to_left_is_known() {
         assert!(Language::from_calendar(find("ar_SA"), "").starts_right());
         assert!(!Language::from_calendar(find("de"), "").starts_right());
+    }
+
+    #[test]
+    fn a_locale_is_asked_in_utf8() {
+        let all = ["th_TH", "th_TH.TIS-620", "sr_RS@latin", "de_DE.UTF-8"].map(in_utf8);
+        assert_eq!(all, ["th_TH.UTF-8", "th_TH.UTF-8", "sr_RS.UTF-8@latin", "de_DE.UTF-8"]);
+        assert_eq!(Language::from_locale("th_TH").keys(), ["th_TH", "th"]);
     }
 }

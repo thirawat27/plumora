@@ -133,6 +133,8 @@ impl Shell {
             Page::Ai => self.ai_page(&mut card),
             Page::Care => self.care_page(&mut card),
             Page::About => self.about_page(&mut card),
+            // They draw themselves.
+            Page::Extensions | Page::Things => {}
         }
         cards
     }

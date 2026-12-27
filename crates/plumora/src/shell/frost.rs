@@ -165,6 +165,8 @@ impl Shell {
             View::Bar => vec2(0.0, if above { 0.0 } else { screen.y - size.y }),
             View::Start | View::Quick => vec2(if is_first { 0.0 } else { screen.x - size.x }, beside),
             View::Choices => self.choices_corner(beside),
+            View::Extra => self.popup_corner(beside),
+            View::Thing(id) => self.thing_on_screen(id),
             View::Peek => vec2(self.peek_left() as f32, beside),
             View::Tray => vec2(self.tray_left() as f32, beside),
             View::Tip => vec2(self.tip_left() as f32, beside),

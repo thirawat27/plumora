@@ -36,6 +36,7 @@ pub(super) const SECTIONS: [Section; 3] = [
         &[
             (Page::Look, "palette", Word::Personalize),
             (Page::Desk, "wallpaper", Word::DesktopPage),
+            (Page::Things, "things", Word::ThingsPage),
             (Page::Bar, "bar", Word::BarPage),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
             (Page::Titles, "title-bar", Word::TitleBars),
@@ -65,6 +66,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Apps, "program", Word::Apps),
             (Page::OpensWith, "file-document", Word::OpensWith),
             (Page::Startup, "startup", Word::AtLogin),
+            (Page::Extensions, "extensions", Word::Extensions),
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
@@ -79,7 +81,8 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 8] = [
+pub(super) const BELOW: [(Page, Page); 9] = [
+    (Page::Things, Page::Desk),
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
     (Page::Gestures, Page::Windows),
@@ -110,7 +113,9 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 21] = [
+const BESIDE: [(Page, &[Word]); 23] = [
+    (Page::Extensions, &[Word::FromFile, Word::Weather, Word::Breaks, Word::WorldTime]),
+    (Page::Things, &[Word::Clock, Word::PhotoFrame, Word::Note, Word::Calendar, Word::Launcher]),
     (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
     (
         Page::Gestures,

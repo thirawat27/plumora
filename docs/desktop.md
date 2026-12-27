@@ -79,6 +79,15 @@ programs and from them; Ctrl copies, Shift moves, and Escape leaves everything a
 is behind them, dark on a bright picture and white on a dark one. It goes when a window covers it, and comes back when the
 place is free.
 
+**Things on the desktop** are more clocks for other towns, a photo or a whole folder of them, notes, programs, the
+month, what plays, and how busy the computer is. Add them on the page "Things on the desktop" of the settings. Drag them to
+their place, and right-click them for their size, to lock them and to remove them. The icons make room for them. Notes
+are plain text files in `~/.local/share/plumora/notes`.
+
+**Extensions** add more to the bar, the panel, the search, the menu of files and the desktop. They are programs of
+others that run in a closed room, with only what you allowed. The weather, breaks and the time elsewhere come with
+Plumora and are off at first. [How to write one](extensions.md)
+
 ## Windows and workspaces
 
 | What | How |
@@ -212,12 +221,13 @@ All of this is under "Accessibility" in the settings, off at first, and works in
 
 Super+I opens them, and the field at the top searches in all pages. Each page begins with what most people come for;
 "More options" at its end shows the rest, and a search shows everything at once. Shortcuts are reached from
-"Keyboard", phones from "Connections", and resources from "Storage", so that the list at the side stays short.
+"Keyboard", phones from "Connections", resources from "Storage", and things from "Desktop", so that the list at the side stays short.
 
 | Page | What it changes |
 |---|---|
 | Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
 | Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons, their size, their order, their screen and which places they show, or those of Xfce instead; the clock and its outline |
+| Things on the desktop | What stands on the desktop, its size, its screen and whether it is locked |
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, the battery in percent, and only the windows of this workspace. The signs of programs in the background, and which of them stand on the bar or behind the arrow. The size of the start menu, its icons and its parts |
 | Multitasking | How windows arrange themselves, faster pictures in games, the gap, where a new window opens, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, whether a program can come to the front by itself, and what Alt+Tab shows: pictures, icons or a list, of which workspaces and screens, and after what time |
 | Title bars | The buttons, their order and side, what the clicks and the wheel do, the key for moving a window that is taken anywhere, and how wide the edge for changing its size is |
@@ -236,6 +246,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Power | The energy mode, the batteries, also of a mouse or a headset, the light of the keyboard, staying awake, when the screen dims, turns off, locks and sleeps with the cable and with the battery, what happens when that is almost empty, and what the lid and the power button do |
 | Apps | The programs for the web, mail, files, the terminal and sums. "Files open with" has those for texts, documents, pictures, music, films and code |
 | Open at login | What starts by itself, also what other programs have put there: turn it off, let it wait some seconds, start it now, add a program or a command |
+| Extensions | What each one shows, what it may do, its settings, and what it costs; install one from a file or a folder, and remove it |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |

@@ -16,6 +16,10 @@ pub mod words;
 /// At these `undora send` waits for a phone, and the firewall leaves them open for it.
 pub const PORTS: (u16, u16) = (47800, 47809);
 
+/// The first line out of the room of an extension, before its program starts: whatever ends after it was no fault
+/// of the room.
+pub const ROOM_IS_OPEN: &str = "{\"type\":\"room\"}";
+
 /// The size of a file, for a person.
 pub fn readable(bytes: u64) -> String {
     const UNITS: [&str; 5] = ["B", "kB", "MB", "GB", "TB"];

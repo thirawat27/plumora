@@ -25,7 +25,9 @@ impl Shell {
         let top = self.sliders(ui, area, area.min.y + 258.0) + 36.0;
         self.follow_media(ui);
         self.show_media(ui, area, top);
-        let top = top + self.media_height() + 12.0;
+        let top = top + self.media_height();
+        self.extra_tiles(ui, area, top);
+        let top = top + self.extra_tiles_height() + 12.0;
         let line = ui.surface.separator();
         ui.painter().line(vec2(area.min.x, top), vec2(area.max.x, top), 1.0, line);
         let rest = Rect::from_min_max(vec2(area.min.x, top + 10.0), area.max);

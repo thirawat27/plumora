@@ -9,8 +9,8 @@ const PAUSE: Duration = Duration::from_secs(2);
 /// How long a player may take to do what a button says, before it is asked how it is now.
 const MOMENT: Duration = Duration::from_millis(400);
 /// How high the card is, and the space above it.
-const CARD: f32 = 56.0;
-const SPACE: f32 = 10.0;
+pub(super) const CARD: f32 = 56.0;
+pub(super) const SPACE: f32 = 10.0;
 
 // The names of MPRIS, which players of all kinds follow.
 const START: &str = "org.mpris.MediaPlayer2.";
@@ -81,6 +81,33 @@ fn player() -> Option<Player> {
         eprintln!("{}: {error}", file.display());
     }
     Some(player)
+}
+
+/// Tells whenever a player comes, goes, or plays something else. It only comes back with an error.
+pub(super) fn hear_changes(tell: &dyn Fn()) -> Result<(), Box<dyn std::error::Error>> {
+    use zbus::blocking::{Connection, MessageIterator, fdo::DBusProxy};
+    let connection = Connection::session()?;
+    let bus = DBusProxy::new(&connection)?;
+    let rules = [
+        "type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',\
+         path='/org/mpris/MediaPlayer2'",
+        "type='signal',sender='org.freedesktop.DBus',member='NameOwnerChanged',\
+         arg0namespace='org.mpris.MediaPlayer2'",
+    ];
+    for rule in rules {
+        bus.add_match_rule(rule.try_into()?)?;
+    }
+    for message in MessageIterator::from(connection) {
+        let message = message?;
+        let header = message.header();
+        let member = header.member().map(|member| member.as_str().to_string()).unwrap_or_default();
+        if member == "PropertiesChanged" || member == "NameOwnerChanged" {
+            tell();
+            // Some players tell each part of a song in a message of its own.
+            std::thread::sleep(MOMENT / 2);
+        }
+    }
+    Err("the bus has gone".into())
 }
 
 /// The one that is heard, else the one that was heard last: what a key has paused goes on with the
@@ -168,6 +195,20 @@ impl Shell {
         }
         self.media.due = Some(due);
         ui.ctx.request_repaint_after(due - now);
+    }
+
+    /// Asks once who plays, for the card on the desktop.
+    pub(super) fn ask_players(&mut self) {
+        self.worker.ask("media", player, Self::hear_player);
+    }
+
+    pub(super) fn has_player(&self) -> bool {
+        self.media.player.is_some()
+    }
+
+    /// All that the card shows.
+    pub(super) fn media_face(&self) -> String {
+        format!("{:?}", self.media.player)
     }
 
     fn hear_player(&mut self, player: Option<Player>) {

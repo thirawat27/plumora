@@ -143,7 +143,8 @@ impl Desktop {
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
-        self.tell(self.keyboard_spot().or_else(icons), event);
+        let thing = || self.typed_thing();
+        self.tell(self.keyboard_spot().or_else(icons).or_else(thing), event);
     }
 
     fn are_icons_used(&self) -> bool {
@@ -250,7 +251,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                 desktop.come(spot);
                 let is_free = view == Some(View::Wallpaper);
                 let (spot, at) = desktop.on_icons(spot, desktop.pointer_at);
-                if down && matches!(view, Some(View::Wallpaper | View::Icons)) {
+                if down && matches!(view, Some(View::Wallpaper | View::Icons | View::Clock | View::Thing(_)))
+                {
                     if !desktop.shell.is_asked() {
                         desktop.shell.open = None;
                     }
@@ -422,12 +424,21 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 let (spot, _) = desktop.on_icons(surface.data::<Spot>().copied(), Vec2::ZERO);
                 desktop.reach(spot);
                 desktop.shell.desk.has_keyboard = spot.is_some_and(|spot| spot.view == View::Icons);
+                if let Some(View::Thing(id)) = spot.map(|spot| spot.view) {
+                    desktop.shell.things.has_keyboard = Some(id);
+                    desktop.tell(desktop.typed_thing(), Event::Focus(true));
+                }
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
                 desktop.reach(None);
                 let had_icons = std::mem::take(&mut desktop.shell.desk.has_keyboard);
+                if desktop.shell.things.has_keyboard.is_some() {
+                    desktop.tell(desktop.typed_thing(), Event::Focus(false));
+                    desktop.shell.things.has_keyboard = None;
+                    desktop.shell.follow_notes(true);
+                }
                 // One that was closed does not count: the same view may be open elsewhere now.
                 let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
                 let view = pane.map(|pane| pane.spot.view);

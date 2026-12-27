@@ -83,6 +83,8 @@ pub enum Page {
     Ai,
     Care,
     About,
+    Extensions,
+    Things,
 }
 
 /// What a row changes.
@@ -546,13 +548,14 @@ impl Shell {
         let mut start = body.min.x;
         let mut title = self.say(page).to_string();
         let above = BELOW.iter().find(|(page, _)| *page == self.settings.page).map(|(_, above)| *above);
-        if self.settings.list.is_some() || above.is_some() {
+        let open_one = self.name_of_open_one();
+        if self.settings.list.is_some() || above.is_some() || open_one.is_some() {
             let place = self.turn(body, rect(body.min.x, body.min.y, 34.0, 34.0));
             let r = spot(ui, "back", place, false);
             named(ui, &r, self.say(Word::Back));
             let way = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             ui.painter().icon(place.center(), 18.0, way, color);
-            if r.clicked && self.settings.list.take().is_none() {
+            if r.clicked && !self.leave_open_one() && self.settings.list.take().is_none() {
                 self.turn_to(above.unwrap_or(Page::Look));
             }
             start += 44.0;
@@ -560,6 +563,7 @@ impl Shell {
         if let Some(act) = self.settings.list {
             title = self.name_of_list(act);
         }
+        title = open_one.unwrap_or(title);
         let bold = TextStyle::new(22.0).weight(Weight::Bold).max_lines(1);
         let place = rect(start, body.min.y, body.max.x - start - 48.0, 36.0);
         self.write(ui, self.turn(body, place), &title, bold, color);
@@ -595,8 +599,29 @@ impl Shell {
         ui.at(Id::new(("page", self.settings.page as usize, self.settings.list.is_some())), rest, |ui| {
             let scroll = Scroll::vertical();
             self.reveal_network(ui, &scroll, rest);
-            roll(ui, &scroll, rest.height(), |ui| self.show_page(ui));
+            roll(ui, &scroll, rest.height(), |ui| match self.settings.page {
+                Page::Extensions => self.extensions_page(ui),
+                Page::Things => self.things_page(ui),
+                _ => self.show_page(ui),
+            });
         });
+    }
+
+    /// The name of the extension or the thing whose page is open.
+    fn name_of_open_one(&self) -> Option<String> {
+        match self.settings.page {
+            Page::Extensions => self.name_of_open_extra(),
+            Page::Things => self.name_of_open_thing(),
+            _ => None,
+        }
+    }
+
+    fn leave_open_one(&mut self) -> bool {
+        match self.settings.page {
+            Page::Extensions => self.leave_extra(),
+            Page::Things => self.leave_thing(),
+            _ => false,
+        }
     }
 
     pub fn show_languages(&mut self) {
@@ -617,6 +642,8 @@ impl Shell {
         // A command can ask for a page that is not there.
         let page = if self.has_page(page) { page } else { Page::default() };
         (self.settings.page, self.settings.list) = (page, None);
+        // Such a page begins with its list.
+        (self.extras.page, self.things.page) = (None, None);
         // Somebody who searches does not have to look for the rest as well.
         self.settings.is_open = !self.settings.search.trim().is_empty();
         self.read_settings();

@@ -158,7 +158,7 @@ impl Shell {
                     self.show_drive(ui, place, &device);
                 }
             }
-            Row::Thing(thing) => self.show_thing(ui, place, number, &thing),
+            Row::Thing(thing) => self.show_starter(ui, place, number, &thing),
             Row::Sender(sender, rule) => self.show_sender(ui, place, number, &sender, rule),
         }
     }
@@ -308,7 +308,7 @@ impl Shell {
     }
 
     /// Writes the name of a row, and returns the room at its end.
-    pub(super) fn name_of(&self, ui: &mut Ui, row: Rect, name: &str) -> Rect {
+    pub(in crate::shell) fn name_of(&self, ui: &mut Ui, row: Rect, name: &str) -> Rect {
         let color = ui.surface.text();
         let half = row.width() * 0.4;
         let text = self.turn(row, rect(row.min.x + 16.0, row.min.y, half - 20.0, row.height()));
@@ -320,7 +320,7 @@ impl Shell {
     }
 
     /// What is so, at the end of a row.
-    pub(super) fn state_of(&self, ui: &mut Ui, place: Rect, text: &str) {
+    pub(in crate::shell) fn state_of(&self, ui: &mut Ui, place: Rect, text: &str) {
         let quiet = ui.surface.secondary();
         let side = if self.language.starts_right() { 0.0 } else { 1.0 };
         write(ui, place, text, TextStyle::new(13.0).max_lines(1), quiet, side);

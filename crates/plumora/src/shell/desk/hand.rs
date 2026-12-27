@@ -258,7 +258,9 @@ impl Shell {
             let files = moved.iter().filter(|item| item.is_file()).map(|item| item.path.clone()).collect();
             return self.take_files(files, at, way);
         }
-        if self.style.icons_sorted {
+        // Below something on the desktop nobody would find it.
+        let [covered, _] = self.covered_cells(own.screen, self.grid(), |cell| self.cell_place(cell));
+        if self.style.icons_sorted || covered.contains(&target) {
             return;
         }
         let cell_of = |key: &str| {
@@ -279,9 +281,10 @@ impl Shell {
             free.push(old);
             new.push((key.clone(), cell));
         }
-        // At the edge of the screen two can want the same cell. One of them finds another one.
+        // At the edge of the screen two can want the same cell. One of them finds another one, and so does
+        // what would stand below something.
         let mut taken = HashSet::new();
-        new.retain(|(_, cell)| taken.insert(*cell));
+        new.retain(|(_, cell)| !covered.contains(cell) && taken.insert(*cell));
         free.retain(|cell| !taken.contains(cell));
         let there: Vec<String> = taken
             .iter()

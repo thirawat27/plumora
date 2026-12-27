@@ -31,6 +31,9 @@ The release on GitHub takes its text from the section with the same version. Unt
   with a bar beside it, and the keyboard rolls it to its end
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
+- Things for the desktop: clocks of other towns, photos, notes, programs, the month, what plays and how busy the computer is
+- Extensions: programs in a closed room that add to the bar, the panel, the search, the menu of files and the desktop.
+  The weather, breaks and the time elsewhere come with it. `docs/extensions.md` says how to write one
 - Two pictures of the screen in one second are two files
 - The title bar, the menu of a window, Alt+Tab, the workspaces, every corner of the screen, and gestures on the touchpad
   and the touchscreen do what you choose. A window that wants you has a mark on the bar
@@ -39,6 +42,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A change in the settings is kept, also when another page is opened right after it
 - `undora contain --net` keeps a program away from the X11 programs too, and does not start it beside them where the
   kernel is older than Linux 6.12
+- `undora contain` keeps programs away from the keys that you have in the kernel, and from open files that its words do
+  not name
 - The question of an AI goes away when somebody has answered it elsewhere
 - Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
   program

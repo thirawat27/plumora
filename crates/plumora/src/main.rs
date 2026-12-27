@@ -13,6 +13,7 @@ mod dates;
 mod desk;
 mod door;
 mod drives;
+mod extensions;
 mod files;
 mod find;
 mod graphics;
@@ -38,6 +39,7 @@ mod shell;
 mod style;
 mod system;
 mod themes;
+mod things;
 mod units;
 mod unpack;
 mod wayland;
@@ -45,6 +47,7 @@ mod words;
 mod worker;
 
 use crate::words::Language;
+use std::ffi::OsString;
 use std::os::unix::net::UnixDatagram;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -52,7 +55,13 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     // `plumora menu` opens or closes the start menu of the desktop that runs already;
     // labwc starts it for the Windows key.
-    let words: Vec<String> = std::env::args().skip(1).collect();
+    let words = match texts(std::env::args_os().skip(1).collect()) {
+        Ok(words) => words,
+        Err(error) => {
+            eprintln!("plumora: {error}");
+            return ExitCode::FAILURE;
+        }
+    };
     let result = match words.first().map(String::as_str) {
         None => {
             system::restore_screens();
@@ -106,6 +115,11 @@ fn main() -> ExitCode {
             let folder = words.get(2).map(std::path::Path::new);
             system::programs::start(&words[1], folder, tell).map_err(Into::into)
         }
+        Some("extension") if words.len() == 3 && words[1] == "run" => extensions::ours::run(&words[2]),
+        Some("extension") if words[1..] == ["list"] => {
+            print!("{}", extensions::list(&Language::of_session()));
+            Ok(())
+        }
         Some("setting") if words.len() == 1 => {
             print!("{}", shell::changes::all());
             Ok(())
@@ -120,6 +134,25 @@ fn main() -> ExitCode {
         }
     }
 }
+
+/// The words of a command. A name can be other bytes, such as one from an old disk. Files are chosen for extensions in
+/// a file manager, which does not show what a command says, so that the desktop tells it there.
+fn texts(words: Vec<OsString>) -> Result<Vec<String>, String> {
+    let Some(damaged) = words.iter().find(|word| word.to_str().is_none()) else {
+        return Ok(words.iter().map(|word| word.to_string_lossy().into_owned()).collect());
+    };
+    let name = damaged.to_string_lossy().into_owned();
+    if let [extension, files, id, _, _, ..] = &words[..]
+        && extension == "extension"
+        && files == "files"
+    {
+        return Ok(["extension", "damaged", &id.to_string_lossy(), &name].map(str::to_string).to_vec());
+    }
+    Err(format!("{name}: this name is not valid Unicode; rename it first"))
+}
+
+/// The longest word for the desktop, in bytes: a hundred files with long names.
+const LONGEST: usize = 1 << 16;
 
 /// Where the desktop listens. Only the person can write there.
 fn socket() -> Option<PathBuf> {
@@ -166,6 +199,14 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["stage", _, _]
             | ["idle", "dim" | "sleep" | "back"]
             | ["locked", "yes" | "no"]
+            | ["extensions" | "things"]
+            | ["extension", "install" | "remove" | "on" | "off", _]
+            | ["extension", "files", _, _, _, ..]
+            | ["extension", "damaged", _, _]
+            | ["things", "add", "clock" | "note" | "month" | "media" | "resources"]
+            | ["things", "add", "clock" | "photo" | "launcher" | "extension", _]
+            | ["things", "remove", _]
+            | ["things", "photo", _, _]
     );
     if !known {
         return Err(
@@ -175,6 +216,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \
+                    extensions, extension [list | install <path> | remove | on | off <name>], \
+                    things [add <kind> [<what>] | remove <number>], \
                     apps, actions <program>, windows, find <name>, ai"
                 .into(),
         );
@@ -203,6 +246,18 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         };
         if !is_possible {
             return Err(format!("{id} cannot {verb} {what}").into());
+        }
+    }
+    if words.len() == 3 && words[..2] == ["extension", "install"] {
+        // The desktop is in another folder.
+        let path = std::path::absolute(&words[2])?;
+        path.metadata().map_err(|error| format!("{}: {error}", path.display()))?;
+        return send(&[words[0].clone(), words[1].clone(), path.to_string_lossy().into_owned()]);
+    }
+    if words.len() == 3 && matches!(words[1].as_str(), "on" | "off" | "remove") && words[0] == "extension" {
+        let all = extensions::installed(&Language::of_session());
+        if all.iter().all(|one| one.id != words[2]) {
+            return Err(format!("there is no extension {}", words[2]).into());
         }
     }
     send(words)
@@ -236,8 +291,27 @@ fn send(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if let Ok(screen) = std::env::var("UNDORA_SCREEN") {
         word += &format!("\0{ON_SCREEN}{screen}");
     }
+    if word.len() > LONGEST {
+        return Err("this is too much at once".into());
+    }
     UnixDatagram::unbound()?
         .send_to(word.as_bytes(), socket)
         .map_err(|error| format!("no desktop answers: {error}"))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::ffi::OsStringExt;
+
+    #[test]
+    fn a_name_that_is_no_text_is_told_and_ends_nothing() {
+        let words = |all: &[&[u8]]| texts(all.iter().map(|word| OsString::from_vec(word.to_vec())).collect());
+        assert_eq!(words(&[b"menu", "ก".as_bytes()]).unwrap(), ["menu", "ก"]);
+        let chosen =
+            words(&[b"extension", b"files", b"org.a", b"count", b"/good", b"/lat\xe9n.txt"]).unwrap();
+        assert_eq!(chosen, ["extension", "damaged", "org.a", "/lat\u{fffd}n.txt"]);
+        assert!(words(&[b"wallpaper", b"/lat\xe9n.png"]).unwrap_err().contains("rename it"));
+    }
 }

@@ -57,7 +57,7 @@ impl Shell {
                 }
             }),
             Page::Connections => self.begin_networks(),
-            Page::Bar | Page::Care | Page::Desk => {}
+            Page::Bar | Page::Care | Page::Desk | Page::Extensions | Page::Things => {}
             Page::Notifications => {
                 own.message_time = message_time();
                 own.message_corner = message_corner();

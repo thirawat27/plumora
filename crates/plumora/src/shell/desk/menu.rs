@@ -81,6 +81,7 @@ impl Shell {
             if chosen.iter().any(Item::is_file) {
                 lines.extend([cut, copy, (icons::TRASH, Word::ToTrash, Choice::ToTrash)]);
             }
+            lines.extend(self.line_of_extensions(item));
             return lines;
         }
         let mut lines = super::super::choices::choices_of_item(item, crate::files::has_trash);
@@ -95,7 +96,23 @@ impl Shell {
         let first = [Choice::Rename, Choice::ToTrash, Choice::Eject];
         let place = lines.iter().position(|(_, _, choice)| first.contains(choice)).unwrap_or(lines.len());
         lines.splice(place..place, more);
+        lines.extend(self.line_of_extensions(item));
         lines
+    }
+
+    /// If extensions can do something with it, and with all that are chosen together with it.
+    fn line_of_extensions(&self, item: &Item) -> Option<Line> {
+        let files = self.files_with(item);
+        let can = !files.is_empty() && !self.actions_for(&files).is_empty();
+        can.then_some((icons::EXTENSION, Word::Extensions, Choice::Extensions))
+    }
+
+    /// The files that are meant when something is chosen for this one.
+    fn files_with(&self, item: &Item) -> Vec<PathBuf> {
+        if self.is_chosen(&item.key) {
+            return self.chosen_files();
+        }
+        item.is_file().then(|| item.path.clone()).into_iter().collect()
     }
 
     pub(in crate::shell) fn lines_of_desk(&self, list: List) -> Vec<Line> {
@@ -196,7 +213,7 @@ impl Shell {
         }
     }
 
-    pub(in crate::shell) fn use_item(&mut self, item: &Item, choice: Choice) {
+    pub(in crate::shell) fn use_item(&mut self, item: &Item, choice: Choice, at: Vec2) {
         let path = &item.path;
         if !self.is_chosen(&item.key) {
             self.choose_only(&item.key);
@@ -229,6 +246,10 @@ impl Shell {
             Choice::EmptyTrash => desk::empty_trash(),
             Choice::Eject => _ = item.disk.as_ref().map(|disk| self.eject(disk)),
             Choice::Properties => desk::show_properties(path),
+            Choice::Extensions => {
+                let files = self.files_with(item);
+                self.open_popup(Popup::Files(files), at);
+            }
             _ => {}
         }
     }

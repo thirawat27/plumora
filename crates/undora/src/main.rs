@@ -30,7 +30,8 @@ const SYSTEM: System = System { mark: "/usr/share/undora/system", program: "/usr
 /// The tools, for a person. `undora commands` prints them, and `undora-system` shows them below its own.
 const COMMANDS: &str = "  password                        changes your own password
   contain [--net] [--folder <path>] <program> [argument...]
-                                  runs a program that does not see your files, and no network
+                                  runs a program that does not see your files, and no network. Of the files that
+                                  are open it gets 0, 1, 2, and those that its words name, as <(...) does
   send <file...>                  shows a QR code with which a phone loads the file, once
   copy-text                       copies the text in a part of the screen
   copy-text <picture>             prints the text in a picture
@@ -105,6 +106,11 @@ fn tool<'a>(arguments: &'a [&'a str]) -> Option<Tool<'a>> {
         ["set-own", "password"] => Box::new(own::set_own_password),
         ["set-own", "face"] => Box::new(own::set_face),
         ["people", "face", "--window"] => Box::new(|| or_tell(own::face_window())),
+        // For the desktop alone: the rooms of its extensions.
+        ["contain", "--extension", words @ ..] => Box::new(|| contain::extension::start(words)),
+        ["contain", "--extensions"] => Box::new(contain::extension::can),
+        ["contain", "--limits", words @ ..] => Box::new(|| contain::extension::limit(words, true)),
+        ["contain", "--limits-only", words @ ..] => Box::new(|| contain::extension::limit(words, false)),
         ["contain", words @ ..] => Box::new(|| or_tell(contain::start(words))),
         ["send", paths @ ..] => Box::new(|| share::send(paths)),
         ["fix-typing", layouts @ ..] => Box::new(|| or_tell(tools::fix_typing(layouts))),

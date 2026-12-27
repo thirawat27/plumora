@@ -148,7 +148,7 @@ impl Shell {
         }
     }
 
-    pub(super) fn show_thing(&mut self, ui: &mut Ui, row: Rect, number: (usize, usize), thing: &Thing) {
+    pub(super) fn show_starter(&mut self, ui: &mut Ui, row: Rect, number: (usize, usize), thing: &Thing) {
         let wide = if thing.turn.is_some() { 72.0 } else { 0.0 };
         let rest = self.turn(row, rect(row.min.x, row.min.y, row.width() - wide, row.height()));
         let r = spot(ui, ("thing", number), rest, false);

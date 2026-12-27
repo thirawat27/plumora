@@ -141,6 +141,13 @@ impl Shell {
     }
 }
 
+/// The same behind the large clock, where the person has put it.
+pub fn is_bright_behind(pixels: &[u8], (width, height): (u32, u32), scale: u32, place: Rect) -> bool {
+    let at = |at: f32, most: u32| ((at.max(0.0) as u32) * scale).min(most);
+    let first = (at(place.min.x, width), at(place.min.y, height));
+    is_bright_at(pixels, width, first, (at(place.max.x, width), at(place.max.y, height)))
+}
+
 /// Whether a wallpaper is bright behind the large clock, which stands above the bar at the end.
 pub fn is_bright(pixels: &[u8], (width, height): (u32, u32), scale: u32) -> bool {
     let bottom = height.saturating_sub(BAR_ZONE as u32 * scale);
@@ -256,6 +263,17 @@ fn draw_wallpaper(
         }
     }
     Some(cut)
+}
+
+/// A picture of the person, cut so that it fills a frame of this size. 8 bit RGBA.
+pub(super) fn photo(picture: &Path, size: (u32, u32)) -> Option<(u32, u32, Vec<u8>)> {
+    let read = || -> Result<_, Box<dyn std::error::Error>> {
+        let drawing = style::frame(picture, size, &Style::default(), style::Part::default())?;
+        let picture =
+            convert(std::process::Command::new("rsvg-convert").arg("--unlimited"), drawing.as_bytes())?;
+        decode_png(std::io::Cursor::new(picture), 64 << 20)
+    };
+    read().map_err(|error| eprintln!("{}: {error}", picture.display())).ok()
 }
 
 /// What a program makes of its input. It has to read all of it before it writes anything.

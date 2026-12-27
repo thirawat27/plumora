@@ -108,9 +108,9 @@ pub(super) struct Menu {
 }
 
 /// Everything from which a list is made, and that can change while the menu is there: what is typed, the shelf,
-/// the columns, and how many programs, windows and files there are.
+/// the columns, how many programs, windows and files there are, and what extensions have found.
 #[derive(Clone, Debug, PartialEq)]
-struct Source(String, Shelf, usize, [usize; 3]);
+struct Source(String, Shelf, usize, [usize; 4]);
 
 /// A favorite in the hand.
 struct Held {
@@ -280,8 +280,10 @@ impl Shell {
 
     /// The list for what is typed, or the one of the shelf. It is made again when something of it is new.
     fn list(&mut self, columns: usize) -> Rc<Found> {
-        let counts = [self.apps.len(), self.windows.len(), self.files.count()];
-        let source = Source(self.search.trim().to_string(), self.shelf, columns, counts);
+        let wanted = self.search.trim().to_string();
+        self.ask_extras(&wanted.to_lowercase());
+        let counts = [self.apps.len(), self.windows.len(), self.files.count(), self.extras.finds];
+        let source = Source(wanted, self.shelf, columns, counts);
         if let Some((_, found)) = self.menu.found.as_ref().filter(|(known, _)| *known == source) {
             return found.clone();
         }

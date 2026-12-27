@@ -23,6 +23,8 @@ pub(in crate::shell) enum Entry {
     /// One that is open: its number, its title and its program.
     Window(u32, String, App),
     Deed(deeds::Deed),
+    /// What an extension has found: its identifier, and that.
+    Extra(String, extras::Found),
     /// A program that is not installed.
     Try(String),
     Place(Place),
@@ -210,6 +212,10 @@ impl Shell {
         let (score, pages) = best(self.pages_for(wanted), |(_, _, word)| says(*word).max(20), OTHERS);
         add(score, Word::Settings, pages.into_iter().map(Entry::Page).collect());
 
+        let extras = self.found_by_extras();
+        let (score, extras) = best(extras, |(_, found)| find::fits(&found.title, wanted).max(1), OTHERS);
+        add(score, Word::Extensions, extras.into_iter().map(|(id, one)| Entry::Extra(id, one)).collect());
+
         let places = self.menu.places.iter().filter(|_| self.style.menu_places).cloned();
         let (score, places) = best(places, |place| find::fits(self.name_of_place(place), wanted), OTHERS);
         let recent = self.menu.recent.iter().filter(|_| self.style.menu_recent).cloned();
@@ -274,6 +280,7 @@ impl Shell {
             }
             Entry::Window(number, ..) => self.wishes.push(Wish::Activate(*number)),
             Entry::Deed(deed) => self.do_deed(deed),
+            Entry::Extra(id, found) => self.choose_extra(id, found),
             Entry::Try(name) => run(&["undora", "try", name]),
             Entry::File(path) => open_file(path),
             Entry::Recent(recent) => open_file(&recent.path),
@@ -320,6 +327,7 @@ impl Shell {
                 let state = self.is_done(deed).map(|done| if done { Word::On } else { Word::Off });
                 ("", say(deed.name), state.map(say).unwrap_or_default())
             }
+            Entry::Extra(id, found) => ("extensions", found.title.clone(), self.about_found(id, found)),
             Entry::Try(name) => ("try", name.clone(), say(Word::TryOut)),
             Entry::File(path) => words_of_file(path, path.is_dir(), ""),
             Entry::Recent(recent) => words_of_file(&recent.path, recent.is_folder, &recent.app),
@@ -353,6 +361,8 @@ impl Shell {
             Entry::Hidden(_, is_open) => {
                 let icon = if *is_open { icons::EYE_OFF } else { icons::EYE };
                 ui.painter().icon(sign.center(), 18.0, icon, quiet);
+            }
+            Entry::Extra(id, found) if self.show_extra_sign(ui, id, sign.shrink(5.0), &found.icon, color) => {
             }
             _ => show_drawing(ui, sign, drawing),
         }

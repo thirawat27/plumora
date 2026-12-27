@@ -139,11 +139,11 @@ pub(super) fn passage_of(ui: &mut Ui, name: impl Hash, place: Rect, words: &str)
         return;
     }
     let id = ui.id().with(("passage", name));
-    let r = ui.interact(id, place, Sense::Hover);
-    ui.focusable(&r);
+    // The pointer still finds what lies below: a thing on the desktop is held by its texts.
+    ui.ctx.focusable(id, place);
     ui.focus_ring(id, place, 12.0);
     note(ui, |notes| notes.spots.push((id, place)));
-    tell(ui, (r.id, r.rect), Role::ListItem, words, |node| node);
+    tell(ui, (id, place), Role::ListItem, words, |node| node);
 }
 
 /// Lets the arrow keys go through many small things that belong together, for those who hear them. They begin
@@ -478,6 +478,10 @@ impl Shell {
             View::Tray => Word::Tray,
             View::Clicks => Word::HoverClick,
             View::Choices => return self.name_of_choices(),
+            View::Extra => return self.name_of_popup(),
+            View::Thing(id) => {
+                return self.name_of_thing(id);
+            }
             View::Page => return self.name_of_page(),
             View::Card => return self.card.as_ref().map_or(String::new(), |(_, text)| first_line(text)),
             View::Wallpaper | View::Clock | View::Peek | View::Board | View::Tip => return String::new(),

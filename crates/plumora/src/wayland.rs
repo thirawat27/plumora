@@ -54,6 +54,7 @@ mod popups;
 mod reader;
 mod recorder;
 mod repeat;
+mod things;
 mod transfer;
 mod typist;
 mod wake;
@@ -101,6 +102,7 @@ pub struct Desktop {
     /// What the large clock shows.
     face: Option<Face>,
     icons: Icons,
+    things: things::Things,
     /// What all views have shown last.
     state: Option<State>,
     /// When memory that is free goes back to the system.
@@ -199,6 +201,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     } else {
         desktop.shell.listen();
         desktop.shell.begin_notices();
+        desktop.shell.read_extras();
         desktop.shell.start_programs();
         desktop.shell.start_energy();
         desktop.shell.follow_drives();
@@ -216,7 +219,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     });
     let mut is_mounted = false;
 
-    let mut word = [0; 4096];
+    let mut word = vec![0; crate::LONGEST];
     loop {
         // First of all: while something moves, there is always more to do below, and a key had to wait
         // until it stood still.
@@ -245,6 +248,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
             return Ok(());
         }
         desktop.rest_icons();
+        desktop.rest_things();
         desktop.tidy_up();
         desktop.shell.keep_programs();
         connection.flush()?;
@@ -357,6 +361,7 @@ impl Desktop {
             spare: None,
             face: None,
             icons: Icons::default(),
+            things: things::Things::default(),
             state: None,
             // The start needs much for a moment, such as the drawing of the wallpaper.
             tidy: Some(Instant::now() + TIDY),
@@ -426,9 +431,10 @@ impl Desktop {
         let panes = self.panes.iter().filter(|pane| pane.canvas.is_some()).filter_map(Pane::next);
         let pictures = self.pictures.as_ref().and_then(Pictures::due);
         let (energy, popups) = (self.shell.energy_due(), self.shell.popups.due());
-        let others =
-            [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due, popups];
-        let wait = panes.chain(others.into_iter().flatten()).chain(self.held.map(|held| held.due)).min();
+        let others = [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due]
+            .into_iter()
+            .chain([popups, self.things.rest, self.shell.extras_due(), self.shell.notes_due()]);
+        let wait = panes.chain(others.flatten()).chain(self.held.map(|held| held.due)).min();
         let wait = wait.map(|due| due.saturating_duration_since(Instant::now()));
         wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ })
     }
@@ -538,6 +544,8 @@ impl Desktop {
         self.hear_guest();
         self.hear_pasted();
         self.follow_errands(handle);
+        self.shell.follow_extras();
+        self.follow_things(handle);
         if self.shell.open != Some(View::Settings) {
             self.shell.end_settings();
         }
@@ -547,6 +555,7 @@ impl Desktop {
         self.shell.forget_level();
         if std::mem::take(&mut self.shell.moved) {
             self.close(View::Choices.into());
+            self.close(View::Extra.into());
         }
         self.follow_board(handle);
         self.follow_keeper(handle);
@@ -561,6 +570,7 @@ impl Desktop {
         self.move_clicks();
         self.fit_tray();
         self.ask_for_front(handle);
+        self.fit_extra();
         self.follow_pointer();
         self.follow_clock();
         self.place_bars(handle);
@@ -590,6 +600,7 @@ impl Desktop {
             View::Card,
             View::Page,
             View::Choices,
+            View::Extra,
             View::Overview,
             View::Settings,
             View::Emoji,
@@ -792,7 +803,10 @@ impl Desktop {
                 screen => screen,
             };
             let theme = shell::theme(&self.shell);
-            if let (View::Icons, None, Some((_, kind))) = (pane.spot.view, &canvas.ui, &self.usual) {
+            let is_thing = things::is_thing(pane.spot.view);
+            // A thing that somebody uses remembers what the hand does.
+            let is_used = pane.spot.view == View::Icons || is_thing && !pane.events.is_empty();
+            if let (true, None, Some((_, kind))) = (is_used, &canvas.ui, &self.usual) {
                 let spare = self.spare.take_if(|(ready, _)| ready == kind).map(|(_, ui)| ui);
                 canvas.ui = Some(spare.unwrap_or_else(|| interface(gpu, *kind)));
                 // The next view needs a spare one.
@@ -825,11 +839,14 @@ impl Desktop {
                 reader::show(&mut pane.reading, pane.spot, &self.shell, told, size, self.reach.at)
             });
             if let Some((_, ui)) = &mut borrowed {
+                shell::forget_thing(&mut ui.ctx);
                 forget(ui, size, pane.scale as f32);
                 self.spare = borrowed;
             }
             if pane.spot.view == View::Icons {
                 self.icons.rest_later(now);
+            } else if is_thing && canvas.ui.is_some() {
+                self.things.rest_later(now);
             }
             if self.pointed == Some(pane.spot) {
                 look = Some(match cursor {
@@ -846,14 +863,22 @@ impl Desktop {
             pane.surface.frame(handle, pane.spot);
             gpu.queue.present(frame);
             pane.drawn = Some((now, false));
-            pane.due = match repaint {
-                // What still moves in the borrowed interface belongs to another view.
-                _ if pane.spot.view == View::Clock => Some(now + Now::read().rest()),
+            let own = match repaint {
+                // What still moves in a borrowed interface belongs to another view.
+                _ if canvas.ui.is_none() => None,
                 Repaint::Now => Some(now),
                 Repaint::After(wait) => Some(now + wait),
                 Repaint::Wait => None,
             };
-            pane.due = [pane.due, read_again.map(|wait| now + wait)].into_iter().flatten().min();
+            let rest = match pane.spot.view {
+                View::Clock => Some(Now::read().rest()),
+                View::Thing(id) => self.shell.thing_rest(id),
+                _ => None,
+            };
+            pane.due = [own, rest.map(|rest| now + rest), read_again.map(|wait| now + wait)]
+                .into_iter()
+                .flatten()
+                .min();
         }
         if let Some(text) = copied {
             self.offer(Own::Text(text), handle);
@@ -883,7 +908,7 @@ impl Desktop {
     /// Draws everything again, because something that all views show has changed. The large clock
     /// has a look of its own, see `follow_clock`, and so have the icons.
     fn refresh(&mut self) {
-        self.redraw(|view| !matches!(view, View::Clock | View::Icons));
+        self.redraw(|view| !matches!(view, View::Clock | View::Icons | View::Thing(_)));
     }
 
     /// Draws the large clock again only when it would look different. While a view is open there is no

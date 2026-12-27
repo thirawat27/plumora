@@ -12,7 +12,10 @@ impl Shell {
     pub fn show(&mut self, view: View, ui: &mut Ui, leaving: bool) -> bool {
         let (scale, way) = way_of(view, self.style.movement);
         let is_still = self.still
-            || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups);
+            || matches!(
+                view,
+                View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups | View::Thing(_)
+            );
         let there = presence(ui, Id::new("presence"), !leaving, is_still);
         let screen = ui.ctx.screen();
         // The point that stays where it is, near what has opened the view.
@@ -179,6 +182,9 @@ impl Shell {
         }
         let is_up = self.turned_by > 0.0;
         self.turned_by = 0.0;
+        if self.turn_over_extra(at, Some(if is_up { 1 } else { -1 })) {
+            return;
+        }
         if self.sound_place.contains(at) {
             return run(&["plumora", if is_up { "louder" } else { "quieter" }]);
         }
@@ -195,7 +201,7 @@ impl Shell {
 
     /// The wheel was pressed: another window of the program.
     pub fn press_wheel(&mut self, at: Vec2) {
-        if self.press_sign(at) {
+        if self.press_sign(at) || self.turn_over_extra(at, None) {
             return;
         }
         let app = self
@@ -259,11 +265,12 @@ pub(super) fn lively(ui: &mut Ui, r: &Response, place: Rect) -> Rect {
 fn way_of(view: View, movement: usize) -> (f32, f32) {
     let (scale, way) = match view {
         View::Wallpaper | View::Icons | View::Clock | View::Login | View::Popups => (1.0, 0.0),
+        View::Thing(_) => (1.0, 0.0),
         View::Bar => (1.0, 40.0),
         View::Overview => (1.0, 0.0),
         View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => (0.94, 0.0),
         View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
-        View::Tray | View::Tip | View::Clicks => (0.95, 12.0),
+        View::Tray | View::Tip | View::Clicks | View::Extra => (0.95, 12.0),
         View::Board => (1.0, 40.0),
     };
     let far = [0.0, 1.0, 2.0][movement];

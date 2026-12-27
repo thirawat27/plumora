@@ -56,6 +56,8 @@ pub(super) enum Choice {
     LineUp,
     Size(usize),
     DeskSettings,
+    /// What extensions can do with it.
+    Extensions,
 }
 
 const WIDTH: f32 = 250.0;
@@ -210,7 +212,7 @@ impl Shell {
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
-            Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
+            Some(Choices::Item { item, at }) => self.use_item(&item, choice, at),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
             Some(Choices::Name(_)) | None => {}
         }
