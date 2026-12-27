@@ -117,6 +117,12 @@ impl Networks {
         self.failure.as_ref().filter(|(known, _)| known == entry).map(|(_, failure)| *failure)
     }
 
+    /// Where the network stands that is open.
+    fn place_in_list(&self) -> Option<usize> {
+        let Some(Entry::Net(ssid, guard)) = &self.chosen else { return None };
+        self.lists.nets.iter().position(|net| net.ssid == *ssid && net.guard == *guard)
+    }
+
     /// Whether a network has to be told a password, which is so if the saved one was turned away.
     fn needs_password(&self, net: &Net) -> bool {
         let entry = Entry::Net(net.ssid.clone(), net.guard);
@@ -191,7 +197,12 @@ impl Shell {
         if own.turn != Some(inside.turn) {
             (own.turn, own.phase) = (Some(inside.turn), inside.phase);
             own.question.clone_from(&inside.question);
+            let before = own.place_in_list();
             own.lists = inside.world.lists();
+            // One that is new counts as a saved one while it is tried, and goes back when that failed.
+            if own.failure.is_some() || own.doing.is_some() {
+                own.seeks |= own.place_in_list() != before;
+            }
         }
         drop(inside);
         let is_there = |on: bool| on == own.lists.wifi_on;
@@ -686,6 +697,25 @@ mod tests {
     }
 
     #[test]
+    fn a_network_that_moves_in_the_list_is_followed() {
+        let mut shell = with(world::tests::at_home());
+        let entry = Entry::Net(b"Grandma".to_vec(), Guard::Password);
+        shell.networks.chosen = Some(entry.clone());
+        shell.networks.failure = Some((entry, Failure::Refused));
+        let mut change = |change: &dyn Fn(&mut world::World)| {
+            let service = shell.networks.service.clone().unwrap();
+            change(&mut service.look().world);
+            service.look().turn += 1;
+            shell.networks.seeks = false;
+            shell.read_networks();
+            shell.networks.seeks
+        };
+        assert!(!change(&|_| {}));
+        assert!(change(&|world| _ = world.remove("/known/3")));
+        assert!(!change(&|_| {}));
+    }
+
+    #[test]
     fn a_password_has_to_be_long_enough() {
         let long = |text: &str| Secret(text.to_string());
         assert!(is_too_short(&long("1234567"), false) && !is_too_short(&long("12345678"), false));
@@ -751,6 +781,34 @@ mod tests {
         assert_eq!([wait(1, None), wait(1, begun())], [None, None]);
         assert_eq!(wait(100, None), Some(Failure::Silent));
         assert_eq!(wait(100, begun()), Some(Failure::NoAddress));
+    }
+
+    #[test]
+    fn all_that_a_network_needs_is_seen() {
+        let mut ctx = Context::new(alovira::text::TextEngine::new());
+        let mut shell = with(world::tests::at_home());
+        shell.networks.lists.nets = (0..9)
+            .map(|number| Net {
+                ssid: vec![number],
+                name: number.to_string(),
+                ..shell.networks.lists.nets[1].clone()
+            })
+            .map(|net| Net { known: Vec::new(), guard: Guard::Password, ..net })
+            .collect();
+        shell.networks.shows_all = true;
+        let entry = Entry::Net(vec![8], Guard::Password);
+        for failure in [None, Some(Failure::Refused)] {
+            shell.networks.chosen = Some(entry.clone());
+            shell.networks.failure = failure.map(|failure| (entry.clone(), failure));
+            (shell.networks.is_new, shell.networks.seeks) = (true, true);
+            for _ in 0..4 {
+                frame(&mut shell, &mut ctx, View::Quick, Vec::new());
+            }
+            shell.networks.seeks = true;
+            frame(&mut shell, &mut ctx, View::Quick, Vec::new());
+            let place = shell.networks.found.take().unwrap();
+            assert!(place.max.y < shell.size(View::Quick).1 as f32 - 20.0, "{failure:?}: {place:?}");
+        }
     }
 
     #[test]
