@@ -21,6 +21,10 @@ pub struct App {
     pub group: Group,
     /// The name of its windows, if its file says so.
     window: String,
+    /// What people also call it, in small letters.
+    words: String,
+    /// Whether it wants the stronger one of two graphics cards.
+    pub is_heavy: bool,
 }
 
 /// The groups of the start menu.
@@ -42,7 +46,17 @@ impl Group {
         }
     }
 
-    fn of(categories: &str) -> Self {
+    /// What a file says of a program that belongs here.
+    pub fn category(self) -> &'static str {
+        match self {
+            Self::Office => "Office;",
+            Self::Media => "AudioVideo;",
+            Self::Tools => "Utility;",
+            Self::System => "System;",
+        }
+    }
+
+    pub fn of(categories: &str) -> Self {
         let has = |names: &[&str]| categories.split(';').any(|category| names.contains(&category));
         if has(&["PackageManager", "Settings", "TerminalEmulator", "Monitor", "Installer"]) {
             Self::System
@@ -99,6 +113,18 @@ fn files_in(folder: &Path, before: &str, depth: usize) -> Vec<(String, PathBuf)>
     files
 }
 
+/// All of them, for a folder as in `folders`.
+pub fn files_below(folder: &Path) -> Vec<(String, PathBuf)> {
+    files_in(folder, "", DEPTH)
+}
+
+/// The text of such a file. Something else with its name could be endless, or never answer.
+fn text_in(path: &Path) -> Option<String> {
+    const LARGEST: u64 = 1 << 20;
+    let is_right = path.metadata().is_ok_and(|file| file.is_file() && file.len() <= LARGEST);
+    is_right.then(|| std::fs::read_to_string(path).ok())?
+}
+
 /// The other way: the file of a program. Not every `-` in its name is a folder.
 fn file_of(folder: &Path, id: &str, depth: usize) -> Option<PathBuf> {
     let file = folder.join(format!("{id}.desktop"));
@@ -114,17 +140,24 @@ fn file_of(folder: &Path, id: &str, depth: usize) -> Option<PathBuf> {
     })
 }
 
-/// The texts of the files of a program that is in the start menu. The first is the one that is shown;
-/// it can say less than the one of the program itself, such as ours that has the name in every language.
-fn texts_of(id: &str) -> Vec<String> {
+/// The files of a program with their texts, also of one that the start menu hides. The first is the one that
+/// counts; it can say less than the one of the program itself, such as ours that has the name in every
+/// language.
+pub fn files_of(id: &str) -> Vec<(PathBuf, String)> {
     if id.contains('/') {
         return Vec::new();
     }
     let read = |folder: String| {
-        let text = std::fs::read_to_string(file_of(Path::new(&folder), id, DEPTH)?).ok()?;
-        (!is_idle(&folder, &text)).then_some(text)
+        let path = file_of(Path::new(&folder), id, DEPTH)?;
+        let text = text_in(&path)?;
+        (!is_idle(&folder, &text)).then_some((path, text))
     };
-    let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
+    folders().into_iter().rev().filter_map(read).collect()
+}
+
+/// The texts of the files of a program that is in the start menu.
+fn texts_of(id: &str) -> Vec<String> {
+    let texts: Vec<String> = files_of(id).into_iter().map(|(_, text)| text).collect();
     let is_shown = texts.first().is_some_and(|text| parse(id, text, &[]).is_some());
     if is_shown { texts } else { Vec::new() }
 }
@@ -158,7 +191,7 @@ fn opening_in(text: &str, file: &str) -> Option<Vec<String>> {
 }
 
 /// One part of a .desktop file.
-fn values<'a>(text: &'a str, part: &str) -> BTreeMap<&'a str, &'a str> {
+pub fn values<'a>(text: &'a str, part: &str) -> BTreeMap<&'a str, &'a str> {
     let mut values = BTreeMap::new();
     let mut inside = false;
     for line in text.lines().map(str::trim) {
@@ -175,7 +208,7 @@ pub fn installed(language: &Language) -> Vec<App> {
     let mut found: BTreeMap<String, App> = BTreeMap::new();
     for folder in folders() {
         for (id, path) in files_in(Path::new(&folder), "", DEPTH) {
-            let text = std::fs::read_to_string(&path).unwrap_or_default();
+            let text = text_in(&path).unwrap_or_default();
             if is_idle(&folder, &text) {
                 continue;
             }
@@ -193,7 +226,21 @@ pub fn installed(language: &Language) -> Vec<App> {
 fn parse(id: &str, text: &str, languages: &[&str]) -> Option<App> {
     let values = values(text, "Desktop Entry");
     let is_hidden = ["NoDisplay", "Hidden"].iter().any(|key| values.get(key) == Some(&"true"));
-    if is_hidden { None } else { program(id, &values, languages) }
+    // A program can be only for some desktops, or its file can be there without it.
+    let is_named = |key: &str| values.get(key).map(|names| names.split(';').any(is_our_name));
+    let is_elsewhere = is_named("OnlyShowIn") == Some(false) || is_named("NotShowIn") == Some(true);
+    let is_gone = values.get("TryExec").is_some_and(|program| !program.is_empty() && !is_there(program));
+    if is_hidden || is_elsewhere || is_gone { None } else { program(id, &values, languages) }
+}
+
+/// Whether a file means this desktop. The session has the same names.
+fn is_our_name(name: &str) -> bool {
+    ["Plumora", "labwc", "wlroots"].contains(&name)
+}
+
+/// The program of a text that stands for the one with this name.
+pub fn from_text(id: &str, text: &str, languages: &[&str]) -> Option<App> {
+    program(id, &values(text, "Desktop Entry"), languages)
 }
 
 /// The program of a file that stands somewhere else, such as on the desktop.
@@ -209,7 +256,7 @@ pub fn link(text: &str, languages: &[&str]) -> Option<(String, String)> {
     is_web.then(|| Some((name_in(&values, languages)?.to_string(), address.to_string())))?
 }
 
-fn name_in<'a>(values: &BTreeMap<&'a str, &'a str>, languages: &[&str]) -> Option<&'a str> {
+pub fn name_in<'a>(values: &BTreeMap<&'a str, &'a str>, languages: &[&str]) -> Option<&'a str> {
     let own = languages.iter().find_map(|language| values.get(format!("Name[{language}]").as_str()));
     own.or(values.get("Name")).copied()
 }
@@ -226,6 +273,10 @@ fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Optio
     }
     let categories = values.get("Categories").copied().unwrap_or_default();
     let group = Group::of(categories);
+    let own =
+        |key: &str| languages.iter().find_map(|language| values.get(format!("{key}[{language}]").as_str()));
+    let words = ["GenericName", "Keywords"].map(|key| [own(key), values.get(key)]);
+    let words = words.into_iter().flatten().flatten().map(|words| words.to_lowercase().replace(';', " "));
     Some(App {
         id: id.to_string(),
         name: name.to_string(),
@@ -235,12 +286,14 @@ fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Optio
         icon: icon(values.get("Icon").copied().unwrap_or(id)),
         group,
         window: values.get("StartupWMClass").copied().unwrap_or_default().to_string(),
+        words: words.collect::<Vec<_>>().join(" "),
+        is_heavy: yes("PrefersNonDefaultGPU") || yes("X-KDE-RunOnDiscreteGpu"),
     })
 }
 
 /// The words of a command: quotes hold words together, and fields such as `%U` have the file that
 /// is opened, or stay empty.
-fn split(command: &str, file: Option<&str>) -> Vec<String> {
+pub fn split(command: &str, file: Option<&str>) -> Vec<String> {
     let (mut words, mut word, mut quoted, mut any) = (Vec::new(), String::new(), false, false);
     let mut letters = command.chars();
     while let Some(letter) = letters.next() {
@@ -327,7 +380,28 @@ fn is_called(id: &str, text: &str, name: &str) -> bool {
         })
 }
 
+/// The picture with this name and no other.
+pub fn icon_named(name: &str) -> Option<PathBuf> {
+    find_icon(name).and_then(|file| as_png(&file))
+}
+
+/// Where most pictures of programs are.
+pub fn icon_folders() -> [String; 5] {
+    let home = std::env::var("HOME").unwrap_or_default();
+    [
+        "/usr/share/icons/Plumora/scalable/apps".to_string(),
+        "/usr/share/icons/Papirus/64x64/apps".to_string(),
+        "/usr/share/icons/hicolor/scalable/apps".to_string(),
+        "/usr/share/pixmaps".to_string(),
+        format!("{home}/.local/share/icons/hicolor/scalable/apps"),
+    ]
+}
+
 fn find_icon(name: &str) -> Option<PathBuf> {
+    // The name alone would find a folder, or something in another one.
+    if name.is_empty() || name.contains("../") {
+        return None;
+    }
     if name.starts_with('/') {
         return Some(PathBuf::from(name)).filter(|path| path.is_file());
     }
@@ -407,6 +481,8 @@ impl App {
             icon,
             group: Group::Tools,
             window: String::new(),
+            words: String::new(),
+            is_heavy: false,
         }
     }
 
@@ -429,12 +505,23 @@ impl App {
         file.is_some_and(|file| file.eq_ignore_ascii_case(window))
     }
 
-    /// Whether a search, in small letters, finds one of its names.
-    pub fn fits(&self, wanted: &str) -> bool {
-        [&self.name, &self.english, &self.id].iter().any(|name| name.to_lowercase().contains(wanted))
+    /// How well a search, in small letters, finds one of its names. 0 is not at all.
+    pub fn fits(&self, wanted: &str) -> u32 {
+        // What it is called comes before what it is called elsewhere, and that before what it does.
+        let names = [(&self.name, 0), (&self.english, 5), (&self.id, 15), (&self.words, 25)];
+        names
+            .iter()
+            .map(|(name, less)| crate::find::fits(name, wanted).saturating_sub(*less))
+            .max()
+            .unwrap_or(0)
     }
 
     pub fn start(&self) {
+        self.start_with(&[]);
+    }
+
+    /// Starts it, with some variables more.
+    pub fn start_with(&self, variables: &[(String, String)]) {
         let mut words = self.command.clone();
         if self.terminal {
             words.insert(0, "foot".to_string());
@@ -445,7 +532,7 @@ impl App {
         }
         // Without systemd, as in a container, there are no groups.
         if !has_groups(std::env::var_os("XDG_RUNTIME_DIR")) {
-            return start(&words);
+            return start_with(&words, variables);
         }
         // In a group of its own: a program that uses up the memory is ended without the desktop.
         // Its name tells `resources` whose it is.
@@ -453,7 +540,7 @@ impl App {
         let name = format!("--unit={}{since}", crate::resources::group(&self.id));
         let group =
             ["systemd-run", "--user", "--scope", "--slice=app.slice", "--collect", "--quiet", &name, "--"];
-        start(&group.map(str::to_string).into_iter().chain(words).collect::<Vec<_>>());
+        start_with(&group.map(str::to_string).into_iter().chain(words).collect::<Vec<_>>(), variables);
     }
 }
 
@@ -464,8 +551,12 @@ fn has_groups(folder: Option<std::ffi::OsString>) -> bool {
 
 /// Starts a program and forgets it; the thread only waits so that no dead process stays.
 pub fn start(words: &[String]) {
+    start_with(words, &[]);
+}
+
+fn start_with(words: &[String], variables: &[(String, String)]) {
     let mut command = Command::new(&words[0]);
-    command.args(&words[1..]);
+    command.args(&words[1..]).envs(variables.iter().map(|(name, value)| (name, value)));
     // Meant for the desktop only; other programs keep the usual ways of the C library.
     for name in ["MALLOC_ARENA_MAX", "MALLOC_TRIM_THRESHOLD_", "MALLOC_MMAP_THRESHOLD_"] {
         command.env_remove(name);
@@ -497,7 +588,7 @@ pub fn call(words: &[&str]) -> bool {
 }
 
 /// Whether there is a program with this name, or at this place.
-fn is_there(program: &str) -> bool {
+pub fn is_there(program: &str) -> bool {
     let is_program = |path: &Path| {
         path.metadata().is_ok_and(|file| file.is_file() && file.permissions().mode() & 0o111 != 0)
     };
@@ -591,6 +682,27 @@ mod tests {
     }
 
     #[test]
+    fn some_programs_are_not_for_this_desktop() {
+        let is_shown = |line: &str| {
+            let text = format!("[Desktop Entry]\nType=Application\nName=a\nExec=a\n{line}\n");
+            parse("a", &text, &[]).is_some()
+        };
+        for line in ["", "OnlyShowIn=XFCE;Plumora;", "NotShowIn=GNOME;", "TryExec=sh", "TryExec="] {
+            assert!(is_shown(line), "{line}");
+        }
+        for line in ["OnlyShowIn=GNOME;", "NotShowIn=KDE;labwc;", "TryExec=undora-no-such-program"] {
+            assert!(!is_shown(line), "{line}");
+        }
+    }
+
+    #[test]
+    fn what_is_no_file_is_not_read() {
+        assert!(text_in(Path::new("/dev/zero")).is_none() && text_in(Path::new("/")).is_none());
+        assert!(text_in(Path::new("/etc/passwd")).is_some());
+        assert!(find_icon("").is_none() && find_icon("../../../etc/passwd").is_none());
+    }
+
+    #[test]
     fn thai_names_are_sorted_like_in_a_dictionary() {
         let mut names = ["ไฟล์", "Firefox", "ร้านแอป", "เครือข่าย", "จับภาพ", "เ"];
         names.sort_by_key(|name| dictionary(name));
@@ -613,7 +725,7 @@ mod tests {
         assert!(parse("a", &format!("{text}[Desktop Entry]\nNoDisplay=true\n"), &["th"]).is_none());
         let brazil = "[Desktop Entry]\nType=Application\nName=a\nName[pt]=b\nName[pt_BR]=c\nExec=x\n";
         assert_eq!(parse("a", brazil, &["pt_BR", "pt"]).unwrap().name, "c");
-        assert!(parse("a", brazil, &["pt"]).unwrap().fits("a"));
+        assert!(parse("a", brazil, &["pt"]).unwrap().fits("a") > 0);
         let editor = parse("org.xfce.mousepad", brazil, &[]).unwrap();
         assert_eq!(
             ["Mousepad", "org.xfce.mousepad", "org.other.mousepad", ""].map(|name| editor.owns(name)),
@@ -623,7 +735,11 @@ mod tests {
         let code = parse("com.microsoft.VSCode", &code, &[]).unwrap();
         assert_eq!(["vs-code", "code", ""].map(|name| code.owns(name)), [true, false, false]);
         assert_eq!(["Code", "files", ""].map(|name| code.runs_as(name)), [true, false, false]);
-        assert!(parse("Mousepad", text, &["th"]).unwrap().fits("mouse"));
+        assert!(parse("Mousepad", text, &["th"]).unwrap().fits("mouse") > 0);
+        let words = format!("{text}GenericName=File Manager\nKeywords=folder;disk;\n")
+            .replace("[Other]\nName=No\n", "");
+        let app = parse("a", &words, &[]).unwrap();
+        assert!(app.fits("files") > app.fits("disk") && app.fits("disk") > 0 && app.fits("isk") == 0);
         let actions = format!(
             "{text}Actions=new;gone;\n[Desktop Action new]\nName=New\nName[th]=ใหม่\nExec=files --new %U\n"
         )
@@ -633,6 +749,9 @@ mod tests {
         assert_eq!(opening_in(text, "/a b"), None);
         let opening = opening_in(&text.replace("Exec=files", "Exec=files -- %U"), "/a b");
         assert_eq!(opening.unwrap(), ["files", "--", "/a b"]);
+        for group in [Group::Office, Group::Media, Group::Tools, Group::System] {
+            assert_eq!(Group::of(group.category()), group);
+        }
         assert_eq!(Group::of("Graphics;Viewer;"), Group::Media);
         assert_eq!(Group::of("Office;Viewer;"), Group::Office);
         assert_eq!(Group::of("System;TerminalEmulator;"), Group::System);

@@ -11,6 +11,20 @@ pub fn kept(name: &str) -> Option<String> {
     std::fs::read_to_string(choices_folder()?.join(name)).ok()
 }
 
+/// The same for what nobody else may read.
+pub fn keep_secret(name: &str, text: &str) {
+    use std::os::unix::fs::OpenOptionsExt;
+    let Some(folder) = choices_folder() else { return };
+    // What is written then has the rights of the file that is there.
+    let made = std::fs::create_dir_all(&folder).and_then(|()| {
+        std::fs::OpenOptions::new().append(true).create(true).mode(0o600).open(folder.join(name))
+    });
+    match made {
+        Ok(_) => keep(name, text),
+        Err(error) => eprintln!("the {name} was not kept: {error}"),
+    }
+}
+
 /// Keeps it in one step: whoever reads the file finds what was there or what is new, and never a half.
 pub fn keep(name: &str, text: &str) {
     let Some(folder) = choices_folder() else { return };

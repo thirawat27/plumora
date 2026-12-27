@@ -218,6 +218,9 @@ impl Shell {
                 self.settings.recent = !self.settings.recent;
                 let value = if self.settings.recent { "true" } else { "false" };
                 run(&["gsettings", "set", PRIVACY, "remember-recent-files", value]);
+                if !self.settings.recent {
+                    self.forget_files(None);
+                }
             }
             Act::Board => self.toggle_board(),
             // These are slid.

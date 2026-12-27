@@ -76,7 +76,7 @@ impl Desktop {
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => {
+            View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => {
                 (Layer::Overlay, Anchor::empty())
             }
             View::Overview => (Layer::Top, Anchor::all()),
@@ -131,6 +131,7 @@ impl Desktop {
             | View::Overview
             | View::Emoji
             | View::Sheet
+            | View::Run
             | View::Page
             | View::Settings => {
                 match view {
@@ -376,8 +377,26 @@ impl Desktop {
         let ui = (!matches!(spot.view, View::Clock | View::Icons))
             .then(|| ready().unwrap_or_else(|| interface(gpu, kind)));
         pane.canvas = Some(Canvas { target, config, ui });
+        if matches!(spot.view, View::Start | View::Run) {
+            take_keyboard(&self.memory, pane, handle)?;
+        }
         Ok(())
     }
+}
+
+/// The compositor gives the keyboard to a view with its first picture. That takes a moment to draw, in which
+/// somebody types already, so that one with nothing on it goes before.
+fn take_keyboard(memory: &wl_shm::WlShm, pane: &Pane, handle: &QueueHandle<Desktop>) -> std::io::Result<()> {
+    let side = pane.scale;
+    let file = std::fs::File::from(memfd_create("undora-nothing", MemfdFlags::CLOEXEC)?);
+    file.set_len(side as u64 * side as u64 * 4)?;
+    let pool = memory.create_pool(file.as_fd(), side * side * 4, handle, ());
+    let buffer = pool.create_buffer(0, side, side, side * 4, wl_shm::Format::Argb8888, handle, ());
+    pool.destroy();
+    pane.surface.attach(Some(&buffer), 0, 0);
+    pane.surface.damage_buffer(0, 0, side, side);
+    pane.surface.commit();
+    Ok(())
 }
 
 /// How the views are drawn. It is the same for all of

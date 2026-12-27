@@ -32,6 +32,7 @@ impl Desktop {
             ["overview"] => self.shell.toggle(View::Overview),
             ["settings"] => self.shell.toggle(View::Settings),
             ["emoji"] => self.shell.toggle(View::Emoji),
+            ["run"] => self.shell.toggle(View::Run),
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
             ["rebirth"] => self.shell.rebirth(),

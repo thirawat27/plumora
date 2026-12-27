@@ -14,7 +14,7 @@ impl Shell {
             View::Wallpaper | View::Icons | View::Clock | View::Login => (1.0, 0.0),
             View::Bar => (1.0, 40.0),
             View::Overview => (1.0, 0.0),
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => (0.94, 0.0),
+            View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => (0.94, 0.0),
             View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
             View::Board => (1.0, 40.0),
         };
@@ -46,7 +46,14 @@ impl Shell {
 
     /// Starts a program and remembers it, so that its place on the bar can show that it comes.
     pub(super) fn begin(&mut self, app: &App) {
-        app.start();
+        self.begin_on(app, false);
+    }
+
+    /// The same on the second graphics card, if there is one and the person wants that.
+    pub(super) fn begin_on(&mut self, app: &App, other_card: bool) {
+        app.start_with(&self.card_for(app, other_card));
+        self.menu.habits.start(&app.id);
+        self.keep_habits();
         self.starting.retain(|(id, _)| *id != app.id);
         self.starting.push((app.id.clone(), Instant::now()));
     }

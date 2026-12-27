@@ -44,6 +44,13 @@ pub const ICONS: [(&str, Label); 4] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// How large the icons of the start menu are.
+pub const SIZES: [(&str, Label); 3] = [
+    ("small", Label::Say(Word::Small)),
+    ("medium", Label::Say(Word::Medium)),
+    ("large", Label::Say(Word::Large)),
+];
+
 settings! {
     #[derive(Clone, Debug, Eq, PartialEq)]
     Style, LOOK;
@@ -161,6 +168,28 @@ settings! {
         Word::BarDate, Act::BarDate, [First(Page::Bar)], Then::Nothing;
     bar_percent: bool = true => "bar-percent", switch,
         Word::BarPercent, Act::BarPercent, [More(Page::Bar)], Then::Nothing;
+    /// The size of the start menu, how many programs stand side by side in it, and how large their icons
+    /// are: a place in `SIZES`.
+    menu_width: u32 = 620 => "menu-width", number(480..=1000, " px"),
+        Word::MenuWidth, Act::MenuWidth, [First(Page::Bar)], Then::Nothing;
+    menu_height: u32 = 500 => "menu-height", number(380..=900, " px"),
+        Word::MenuHeight, Act::MenuHeight, [First(Page::Bar)], Then::Nothing;
+    menu_columns: u32 = 2 => "menu-columns", number(1..=4, ""),
+        Word::MenuColumns, Act::MenuColumns, [More(Page::Bar)], Then::Nothing;
+    menu_icons: usize = 1 => "menu-icons", choice(SIZES),
+        Word::MenuIcons, Act::MenuIcons, [First(Page::Bar)], Then::Nothing;
+    /// Whether what is used most stands before what comes first in a dictionary.
+    menu_often: bool = false => "menu-often", switch,
+        Word::MenuOften, Act::MenuOften, [First(Page::Bar)], Then::Nothing;
+    /// What the start menu has beside all programs.
+    menu_favorites: bool = true => "menu-favorites", switch,
+        Word::MenuFavorites, Act::MenuFavorites, [More(Page::Bar)], Then::Nothing;
+    menu_groups: bool = true => "menu-categories", switch,
+        Word::MenuGroups, Act::MenuGroups, [More(Page::Bar)], Then::Nothing;
+    menu_places: bool = true => "menu-places", switch,
+        Word::MenuPlaces, Act::MenuPlaces, [More(Page::Bar)], Then::Nothing;
+    menu_recent: bool = true => "menu-recent", switch,
+        Word::MenuRecent, Act::MenuRecent, [More(Page::Bar)], Then::Nothing;
     /// Whether the windows have their buttons at the left.
     buttons_left: bool = false => "buttons-left", either((true, Word::AtLeft), (false, Word::AtRight)),
         Word::Buttons, Act::Buttons, [First(Page::Windows)], Then::Windows;
@@ -528,6 +557,15 @@ mod tests {
             reopen: true,
             swipe: false,
             variable_rate: true,
+            menu_width: 480,
+            menu_height: 900,
+            menu_columns: 4,
+            menu_icons: 2,
+            menu_often: true,
+            menu_favorites: false,
+            menu_groups: false,
+            menu_places: false,
+            menu_recent: false,
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -553,8 +591,11 @@ mod tests {
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
         let later = "icons=medium\nold-icons=no\n";
-        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
-        assert!(usual.contains(later));
+        let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
+             menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";
+        let file = file.replace("half-days", &format!("{later}half-days"));
+        assert_eq!(style.text(), file.replace("buttons-left", &format!("{menu}buttons-left")));
+        assert!(usual.contains(later) && usual.contains(menu));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
 

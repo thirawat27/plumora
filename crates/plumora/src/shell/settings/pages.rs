@@ -178,6 +178,10 @@ impl Shell {
             rows.push(Row::List(self.name(Word::BarForm), form, Act::BarForm));
         }
         card(rows, None);
+        let size = [Act::MenuWidth, Act::MenuHeight, Act::MenuColumns, Act::MenuIcons];
+        card(self.rows(size), None);
+        let parts = [Act::MenuOften, Act::MenuFavorites, Act::MenuGroups, Act::MenuPlaces, Act::MenuRecent];
+        card(self.rows(parts), None);
     }
 
     fn keys_page(&self, card: Add) {

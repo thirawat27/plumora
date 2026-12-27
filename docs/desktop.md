@@ -23,7 +23,18 @@ The programs that belong to the system, such as backups and trying a program out
 - On the right are the network (with another sign for a cable than for Wi-Fi), the volume, the battery of a laptop and the
   time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
 
-**The start menu** opens with the Super key. It lists the programs by category, and typing searches:
+**The start menu** opens with the Super key. It has your favorites, all programs, the categories, your folders with the
+bookmarks of the file manager, and the files that you used last. Drag a favorite to another place, or move it with
+Ctrl+arrow keys. The arrow keys go everywhere, also to the left into the list of the parts.
+
+Right-click a program, or press the menu key or Shift+F10, for what it can do itself and to start it on the other graphics
+card (needs `switcheroo-control`), to keep it among the favorites, on the bar or on the desktop, to open it at login, and
+to change its name, icon, command and category or hide it. That writes a file of your own into
+`~/.local/share/applications`, and "Undo all changes" takes it back. "Remove this app" opens it in GNOME Software or
+Discover. The size of the menu, its icons and what it shows are in Settings under Bar. Without "Remember recent files" in
+the settings under Privacy the list of files is empty, and stays so.
+
+Typing searches. The best comes first:
 
 | Type | What you get |
 |---|---|
@@ -31,10 +42,14 @@ The programs that belong to the system, such as backups and trying a program out
 | `dark`, `wallpaper` | The page of the settings that has it |
 | The title of a window, such as `inbox` | That open window |
 | `record`, `night`, `restart` | An action. Those that end the session only open the row with the buttons for it |
-| `report` | Files in your home folder, by name; hidden ones are left out |
+| `report` | Files in your home folder, folders and bookmarks, by name; hidden ones are left out |
 | `12*3`, `5 km in mi`, `2 ไร่` | The result. Enter copies it |
 | `25m`, `1h 30m` | A timer, and "Focus", which also holds messages back |
+| `htop -t` | That command. Ctrl+Enter runs it in a terminal |
 | `gimp`, if it is not installed | A way to try it before you install it |
+
+**Alt+F2** runs a command. Tab completes programs and paths, the arrow keys bring back earlier commands, and Ctrl+Enter runs
+it in a terminal. A folder, a file or an address opens. No shell reads the line, so that `|` and `$` mean nothing.
 
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages that went by with "Do not
@@ -176,6 +191,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super | Start menu |
 | Super+A | Panel |
 | Super+Tab | Overview |
+| Alt+F2 | Run a command |
 | Super+I | Settings |
 | Super+E | Files |
 | Ctrl+Alt+T | Terminal |

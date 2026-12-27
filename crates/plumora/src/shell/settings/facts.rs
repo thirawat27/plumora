@@ -146,7 +146,7 @@ pub(super) fn text_size() -> u32 {
     (factor * 100.0).round() as u32
 }
 
-pub(super) fn startup() -> Vec<String> {
+pub(in crate::shell) fn startup() -> Vec<String> {
     let text = kept("startup").unwrap_or_default();
     text.lines().filter(|line| !line.is_empty()).map(str::to_string).collect()
 }

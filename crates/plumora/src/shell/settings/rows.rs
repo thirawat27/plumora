@@ -262,7 +262,7 @@ impl Shell {
         r.clicked
     }
 
-    pub(super) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
+    pub(in crate::shell) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
         let ground = if on { ui.ctx.theme.accent } else { ui.surface.secondary().fade(0.5) };
         ui.painter().fill(place, 12.0, ground);
         let along = ui.ctx.animate(id.with("along"), if on { 1.0 } else { 0.0 }, Motion::SMOOTH);
