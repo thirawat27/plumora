@@ -100,6 +100,11 @@ impl Shell {
                 self.show_caps(ui, end, &shortcut.caps());
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
+            Row::PenTest => self.pen_test(ui, place),
+            Row::Thunder(index) => self.show_thunder(ui, place, index),
+            Row::WebCalendar(index) => self.show_web_calendar(ui, place, index),
+            Row::NewCalendar => self.add_calendar(ui, place),
+            Row::CalendarFolder => self.show_calendar_folder(ui, place),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
         }
     }
@@ -215,7 +220,7 @@ impl Shell {
     }
 
     /// Where the picture of a row stands.
-    fn sign_of(&self, row: Rect) -> Rect {
+    pub(super) fn sign_of(&self, row: Rect) -> Rect {
         self.turn(row, rect(row.min.x + 14.0, row.min.y + 11.0, 30.0, 30.0))
     }
 
@@ -245,7 +250,7 @@ impl Shell {
         self.arrow(ui, row);
     }
 
-    fn arrow(&self, ui: &mut Ui, row: Rect) {
+    pub(super) fn arrow(&self, ui: &mut Ui, row: Rect) {
         let color = ui.surface.text();
         let sign = self.turn(row, rect(row.max.x - 38.0, row.min.y, 24.0, row.height())).center();
         let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
@@ -262,7 +267,7 @@ impl Shell {
         r.clicked
     }
 
-    pub(super) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
+    pub(in crate::shell) fn show_switch(&self, ui: &mut Ui, id: Id, place: Rect, on: bool) {
         let ground = if on { ui.ctx.theme.accent } else { ui.surface.secondary().fade(0.5) };
         ui.painter().fill(place, 12.0, ground);
         let along = ui.ctx.animate(id.with("along"), if on { 1.0 } else { 0.0 }, Motion::SMOOTH);
@@ -360,6 +365,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::PenTest => gear::TEST,
         _ => ROW,
     }
 }

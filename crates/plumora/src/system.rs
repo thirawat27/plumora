@@ -8,13 +8,22 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::LazyLock;
 
+pub mod asking;
+pub mod cards;
 mod hands;
+mod pointers;
+pub mod prints;
 mod screens;
+pub mod sensors;
 mod sound;
+pub mod thunder;
 mod time;
 mod trash;
+pub mod wires;
+pub mod zone;
 
 pub use hands::{Hands, INPUT, known_layouts};
+pub use pointers::Pointers;
 #[cfg(test)]
 pub use screens::Mode;
 pub use screens::{Screen, keep_screens, restore_screens, screens, set_screens, wake_screens};

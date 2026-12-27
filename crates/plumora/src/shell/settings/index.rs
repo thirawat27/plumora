@@ -49,10 +49,13 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Display, "display", Word::Display),
             (Page::Sound, "sound", Word::Volume),
             (Page::Mouse, "mouse", Word::Mouse),
+            (Page::Touchpad, "touchpad", Word::Touchpad),
+            (Page::Pen, "pen", Word::Pen),
             (Page::Keyboard, "keyboard", Word::Keyboard),
             (Page::Keys, "shortcuts", Word::KeysPage),
             (Page::Connections, "network", Word::Connections),
             (Page::Phones, "phone", Word::Phones),
+            (Page::Thunderbolt, "thunderbolt", Word::Thunderbolt),
             (Page::Power, "energy", Word::Power),
         ],
     ),
@@ -63,6 +66,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
+            (Page::Calendar, "calendar", Word::Appointments),
             (Page::Account, "users", Word::Account),
             (Page::Privacy, "security", Word::Privacy),
             (Page::Ai, "ai", Word::AiPrograms),
@@ -74,8 +78,15 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 3] =
-    [(Page::Keys, Page::Keyboard), (Page::Phones, Page::Connections), (Page::Resources, Page::Storage)];
+pub(super) const BELOW: [(Page, Page); 7] = [
+    (Page::Keys, Page::Keyboard),
+    (Page::Touchpad, Page::Mouse),
+    (Page::Pen, Page::Mouse),
+    (Page::Phones, Page::Connections),
+    (Page::Thunderbolt, Page::Connections),
+    (Page::Calendar, Page::Time),
+    (Page::Resources, Page::Storage),
+];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.
 const OF_THE_SYSTEM: [Word; 15] = [
@@ -97,9 +108,10 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 16] = [
+const BESIDE: [(Page, &[Word]); 17] = [
     (Page::Windows, &[Word::Stage]),
-    (Page::About, &[Word::ComputerName]),
+    (Page::About, &[Word::ComputerName, Word::GraphicsCards]),
+    (Page::Calendar, &[Word::WebCalendars, Word::CalendarFiles, Word::NewAppointment]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),
     (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
@@ -203,7 +215,7 @@ impl Shell {
 
     /// Whether this computer has what a page or a row with this name is for.
     pub(super) fn is_there(&self, word: Word) -> bool {
-        self.whole || !OF_THE_SYSTEM.contains(&word)
+        (self.whole || !OF_THE_SYSTEM.contains(&word)) && self.has_gear(word)
     }
 
     pub(super) fn has_page(&self, page: Page) -> bool {

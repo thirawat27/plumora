@@ -22,7 +22,9 @@ impl Shell {
         let top = self.sliders(ui, area, area.min.y + 258.0) + 36.0;
         self.follow_media(ui);
         self.show_media(ui, area, top);
-        let top = top + self.media_height() + 12.0;
+        let top = top + self.media_height();
+        self.show_prints(ui, area, top);
+        let top = top + self.prints_height() + 12.0;
         let line = ui.surface.separator();
         ui.painter().line(vec2(area.min.x, top), vec2(area.max.x, top), 1.0, line);
         let rest = Rect::from_min_max(vec2(area.min.x, top + 10.0), area.max);
@@ -129,14 +131,22 @@ impl Shell {
             self.open = None;
             run(&["pavucontrol"]);
         }
-        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0, 32.0));
+        // A computer that can be turned has the lock for that at the end of the last slider.
+        let beside = if self.devices.is_turning() && self.can_turn() { 44.0 } else { 0.0 };
+        let less = if self.brightness.is_none() { beside } else { 0.0 };
+        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0 - less, 32.0));
         self.slide_volume(ui, place);
         if self.brightness.is_some() {
             top += 44.0;
             let sign = self.turn(area, rect(area.min.x, top, 36.0, 36.0));
             ui.painter().icon(sign.center(), 19.0, icons::SUN, color);
-            let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0, 32.0));
+            let place =
+                self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0 - beside, 32.0));
             self.slide_brightness(ui, place);
+        }
+        if beside > 0.0 {
+            let place = self.turn(area, rect(area.max.x - 36.0, top, 36.0, 36.0));
+            self.show_turning(ui, place);
         }
         top
     }

@@ -4,6 +4,9 @@ use super::*;
 
 impl Shell {
     pub(super) fn month(&mut self, ui: &mut Ui, area: Rect) {
+        if let Some(day) = self.plans.day {
+            return self.show_open_day(ui, area, day);
+        }
         let now = Now::read();
         let (year, month) = now.month_after(self.turned);
         let (first, days) = month_shape(year, month);
@@ -21,6 +24,7 @@ impl Shell {
             ui.painter().icon(place.center(), 17.0, icon, color);
             if r.clicked {
                 self.turned += way;
+                self.read_agenda();
             }
         }
 
@@ -65,12 +69,17 @@ impl Shell {
             let index = empty + day as usize - 1;
             let place = self.turn(area, cell(index % 7, 1 + index / 7));
             let today = day == now.day && self.turned == 0;
+            if spot(ui, ("day", day), place, false).clicked {
+                self.plans.day = Some(crate::agenda::day_of(year, month, day.into()));
+            }
             if today {
                 let mark = Rect::from_center_size(place.center(), Vec2::splat(high.min(28.0)));
                 ui.painter().fill(mark, Corners::Capsule, accent);
             }
             let color = if today { accent.contrasting() } else { color };
             write(ui, place, &day.to_string(), TextStyle::new(13.0), color, 0.5);
+            let count = self.count_on(year, month, day.into());
+            self.show_points(ui, place, count, if today { color } else { accent });
         }
     }
 }

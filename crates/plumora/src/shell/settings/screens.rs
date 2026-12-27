@@ -80,6 +80,18 @@ impl Shell {
         });
     }
 
+    /// Whether somebody looks at a trial now, which goes back if nobody says that it is good.
+    pub(in crate::shell) fn tries_screens(&self) -> bool {
+        self.settings.before.is_some()
+    }
+
+    /// The screens stand in another way now, and nobody has to say whether that is good.
+    pub(in crate::shell) fn take_screens(&mut self, screens: Vec<Screen>) {
+        if !self.tries_screens() {
+            (self.settings.screens, self.settings.listed) = (screens, None);
+        }
+    }
+
     pub(super) fn undo_screens(&mut self) {
         if let Some((before, _)) = self.settings.before.take() {
             self.tell_screens(before, false);
@@ -112,7 +124,11 @@ impl Shell {
     /// A screen was plugged in. While somebody tries something, only that counts.
     pub fn screen_came(&mut self) {
         if self.settings.before.is_none() && self.login.is_none() {
-            self.worker.tell("screens", system::restore_screens);
+            let restore = || {
+                system::restore_screens();
+                Hands::follow_screens();
+            };
+            self.worker.ask("screens", restore, |shell, ()| shell.turn_screen());
         }
     }
 

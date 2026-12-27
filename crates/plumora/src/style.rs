@@ -203,6 +203,17 @@ settings! {
             |all| if all.since_christ { "yes" } else { "no" }.to_string()
         ),
         Word::YearCount, Act::YearCount, [More(Page::Time)], Then::Calendar;
+    /// Whether the picture turns with a computer that is held in another way.
+    turns: bool = true => "turns", switch,
+        Word::TurnsItself, Act::TurnsItself, [First(Page::Display)], Then::Devices;
+    /// Whether the screen becomes darker in a dark room.
+    dims: bool = false => "light-of-room", switch,
+        Word::LightOfRoom, Act::LightOfRoom, [First(Page::Display)], Then::Devices;
+    /// Whether a message comes before an appointment, and so many minutes before it.
+    remind: bool = true => "reminders", switch,
+        Word::Reminders, Act::Reminders, [First(Page::Calendar)], Then::Nothing;
+    remind_before: u32 = 10 => "remind-before", number(0..=120, " min"),
+        Word::RemindBefore, Act::RemindBefore, [First(Page::Calendar)], Then::Nothing;
     /// A picture in the place of our wallpaper.
     picture: Option<PathBuf> = None => "picture",
         own(
@@ -528,6 +539,10 @@ mod tests {
             reopen: true,
             swipe: false,
             variable_rate: true,
+            turns: false,
+            dims: true,
+            remind: false,
+            remind_before: 45,
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -553,8 +568,10 @@ mod tests {
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
         let later = "icons=medium\nold-icons=no\n";
-        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
-        assert!(usual.contains(later));
+        let devices = "turns=yes\nlight-of-room=no\nreminders=yes\nremind-before=10\n";
+        let with_icons = file.replace("half-days", &format!("{later}half-days"));
+        assert_eq!(style.text(), with_icons.replace("picture=/", &format!("{devices}picture=/")));
+        assert!(usual.contains(later) && usual.contains(devices));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
 

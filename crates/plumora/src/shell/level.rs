@@ -1,12 +1,15 @@
 //! Shows for a moment how loud the sound or how bright the screen is, after a key for it.
 
 use super::*;
+use crate::system::{Hands, Pointers};
 use std::time::Instant;
 
 /// How long it stays after the last key.
 const TIME: Duration = Duration::from_millis(1600);
 
 pub struct Level {
+    /// What is on or off now, for a key that knows nothing between the two.
+    state: Option<(Icon, Word, bool)>,
     light: bool,
     value: f32,
     muted: bool,
@@ -25,6 +28,9 @@ pub fn change(words: &[String]) -> Option<Vec<String>> {
     const SINK: &str = "@DEFAULT_AUDIO_SINK@";
     let percent = |text: &str| text.parse::<u32>().ok().filter(|percent| *percent <= 100);
     let key = words.first()?.as_str();
+    if key == "touchpad" {
+        return touchpad(&words[1..]);
+    }
     match (key, &words[1..]) {
         ("volume", [value]) => call(&["wpctl", "set-volume", SINK, &format!("{}%", percent(value)?)]),
         ("brightness", [value]) => {
@@ -46,16 +52,43 @@ pub fn change(words: &[String]) -> Option<Vec<String>> {
     Some(vec!["level".to_string(), kind.to_string(), format!("{value:.2}"), muted.to_string()])
 }
 
+/// The key beside a touchpad, which turns it off and on. Without a touchpad it does nothing.
+fn touchpad(words: &[String]) -> Option<Vec<String>> {
+    let mut hands = Hands::read();
+    hands.pad = match words {
+        [] => !hands.pad,
+        [word] if word == "on" => true,
+        [word] if word == "off" => false,
+        _ => return None,
+    };
+    if !Pointers::read().touchpad {
+        return Some(Vec::new());
+    }
+    hands.set();
+    let value = if hands.pad { "1" } else { "0" };
+    Some(["level", "touchpad", value, "false"].map(str::to_string).to_vec())
+}
+
 impl Shell {
     pub fn show_level(&mut self, kind: &str, value: &str, muted: &str) {
         let Ok(value) = value.parse::<f32>() else { return };
-        let (light, value, muted) = (kind == "light", value.clamp(0.0, 1.0), muted == "true");
+        let (light, mut value, muted) = (kind == "light", value.clamp(0.0, 1.0), muted == "true");
+        if kind == "touchpad" {
+            return self.touchpad_is(value > 0.0);
+        }
         if light {
-            self.brightness = Some(value);
+            self.see_light(Some(value));
+            value = self.brightness.unwrap_or(value);
         } else {
             (self.volume, self.muted) = (value, muted);
         }
-        self.level = Some(Level { light, value, muted, since: Instant::now() });
+        self.level = Some(Level { state: None, light, value, muted, since: Instant::now() });
+    }
+
+    /// Shows for a moment that something is on or off now.
+    pub(super) fn show_whether(&mut self, icon: Icon, word: Word, on: bool) {
+        let state = Some((icon, word, on));
+        self.level = Some(Level { state, light: false, value: 0.0, muted: false, since: Instant::now() });
     }
 
     pub fn forget_level(&mut self) {
@@ -66,6 +99,18 @@ impl Shell {
         let Some(level) = &self.level else { return };
         let area = ui.area();
         let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
+        if let Some((icon, word, on)) = level.state {
+            let sign = self.turn(area, rect(area.min.x, area.min.y, 24.0, area.height()));
+            ui.painter().icon(sign.center(), 20.0, icon, color);
+            let text = rect(area.min.x + 38.0, area.min.y, area.width() - 104.0, area.height());
+            let style = TextStyle::new(13.0).max_lines(2);
+            self.write(ui, self.turn(area, text), self.say(word), style, color);
+            let end = self.turn(area, rect(area.max.x - 58.0, area.min.y, 58.0, area.height()));
+            let (bold, ink) = (TextStyle::new(13.0).weight(Weight::Bold), if on { accent } else { color });
+            let side = if self.language.starts_right() { 0.0 } else { 1.0 };
+            label(ui, end, self.say(if on { Word::On } else { Word::Off }), bold.max_lines(1), ink, side);
+            return ui.ctx.request_repaint_after(TIME.saturating_sub(level.since.elapsed()));
+        }
         let icon = match level {
             Level { light: true, .. } => icons::SUN,
             Level { muted, value, .. } if *muted || *value == 0.0 => icons::SPEAKER_MUTE,

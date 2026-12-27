@@ -158,6 +158,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     } else {
         desktop.shell.listen();
         desktop.shell.start_programs();
+        desktop.shell.start_devices();
     }
     let wishes = if is_login { Err(std::io::Error::other("nobody has logged in")) } else { wishes() };
     if !is_login && let Err(error) = &wishes {

@@ -32,6 +32,24 @@ pub struct Worker {
     bell: Option<(Arc<UnixStream>, UnixStream)>,
 }
 
+/// For a thread of its own, which finds out something new again and again.
+#[derive(Clone)]
+pub struct Teller {
+    lane: String,
+    turn: u64,
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    /// Whether the desktop still listens.
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) -> bool {
+        let is_heard = self.sender.send((self.lane.clone(), self.turn, Box::new(news))).is_ok();
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+        is_heard
+    }
+}
+
 impl Default for Worker {
     fn default() -> Self {
         let bell = UnixStream::pair().and_then(|(button, bell)| {
@@ -91,6 +109,15 @@ impl Worker {
     /// Does something of which nobody needs to hear.
     pub fn tell(&self, lane: &str, work: impl FnOnce() + Send + 'static) {
         self.ask(lane, work, |_, ()| {});
+    }
+
+    /// What tells the shell something in this lane from now on, in the place of an earlier one.
+    pub fn teller(&self, lane: &str) -> Teller {
+        let mut lanes = open(&self.lanes);
+        let known = lanes.entry(lane.to_string()).or_default();
+        known.turn += 1;
+        let button = self.bell.as_ref().map(|(button, _)| button.clone());
+        Teller { lane: lane.to_string(), turn: known.turn, sender: self.sender.clone(), button }
     }
 
     /// Whether something is still done in a lane.
@@ -199,6 +226,21 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn a_teller_is_heard_until_there_is_another_one() {
+        let mut shell = Shell::default();
+        let first = shell.worker.teller("devices");
+        assert!(first.tell(|shell| shell.still = true));
+        assert!(first.tell(|shell| shell.dark = true));
+        assert!(shell.hear() && shell.dark && shell.still);
+        let second = shell.worker.teller("devices");
+        first.tell(|shell| shell.dark = false);
+        assert!(!shell.hear() && shell.dark);
+        assert!(second.tell(|shell| shell.dark = false) && shell.hear() && !shell.dark);
+        drop(shell);
+        assert!(!second.tell(|_| {}));
     }
 
     #[test]

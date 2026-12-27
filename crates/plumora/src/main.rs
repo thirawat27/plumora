@@ -4,6 +4,7 @@
 //! screen, so this program opens the surfaces and lets Alovira paint into them.
 #![cfg(target_os = "linux")]
 
+mod agenda;
 mod apps;
 mod bus;
 mod dates;
@@ -114,6 +115,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let known = matches!(
         words.iter().map(String::as_str).collect::<Vec<_>>()[..],
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
+            | ["turning"]
+            | ["fast", _]
             | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
             | ["card", _, _]
             | ["wallpaper" | "start", _]
@@ -131,8 +134,8 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
-                    card <picture> <text>, wallpaper <picture>, start <program> [<action>], \
+                    brighter, darker, touchpad [on | off], turning, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
+                    card <picture> <text>, wallpaper <picture>, start <program> [<action>], fast <program>, \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, setting [<name> <value>], \

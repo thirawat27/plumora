@@ -67,6 +67,12 @@ impl Shell {
                 let modes = screen.modes.iter();
                 modes.map(|mode| Choice::new(mode.name(), Some(*mode) == screen.mode)).collect()
             }),
+            Act::TouchScreen | Act::PenScreen => {
+                let screens = self.screens_for(act).into_iter();
+                screens
+                    .map(|(title, name, on)| Choice::new(title, on).with(Look::Drawing("display"), name))
+                    .collect()
+            }
             Act::Output | Act::Input => {
                 let look = if act == Act::Input { "microphone" } else { "sound" };
                 let devices = own.sound[usize::from(act == Act::Input)].iter();

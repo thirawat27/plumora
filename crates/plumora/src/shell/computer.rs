@@ -37,7 +37,7 @@ impl Shell {
             });
         }
         if !self.worker.is_busy("brightness") {
-            self.brightness = brightness();
+            self.see_light(brightness());
         }
         if !self.worker.is_busy("power") {
             self.worker.ask("power", power, |shell, power| shell.power = power);
@@ -65,6 +65,7 @@ impl Shell {
                 self.set_picture(&next.to_string_lossy());
             }
         }
+        self.follow_plans();
         let evening = is_evening(minutes);
         if self.evening.replace(evening) != Some(evening) {
             crate::system::delete_old_trash();
@@ -130,9 +131,8 @@ impl Shell {
 
     pub(super) fn set_brightness(&mut self, level: f32) {
         self.brightness = Some(level);
-        self.worker.tell("brightness", move || {
-            apps::call(&["brightnessctl", "--quiet", "set", &format!("{:.0}%", level * 100.0)]);
-        });
+        let level = self.light_for(level);
+        self.worker.tell("brightness", move || devices::give_light(level));
     }
 }
 

@@ -4,7 +4,7 @@ use super::*;
 use crate::setting::Place;
 
 /// Puts rows that stand together on a page, with what there is to say about them.
-type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
+pub(super) type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
 
 /// Monday, Saturday and Sunday: somewhere in the world weeks start on them.
 pub(super) const WEEK_STARTS: [usize; 3] = [0, 5, 6];
@@ -98,14 +98,18 @@ impl Shell {
             Page::Display => self.display_page(&mut card),
             Page::Sound => self.sound_page(&mut card),
             Page::Mouse => self.mouse_page(&mut card),
+            Page::Touchpad => self.touchpad_page(&mut card),
+            Page::Pen => self.pen_page(&mut card),
             Page::Keyboard => self.keyboard_page(&mut card),
             Page::Connections => self.connections_page(&mut card),
             Page::Phones => self.phones_page(&mut card),
+            Page::Thunderbolt => self.thunder_page(&mut card),
             Page::Power => self.power_page(&mut card),
             Page::Apps => self.apps_page(&mut card),
             Page::Storage => self.storage_page(&mut card),
             Page::Resources => self.resources_page(&mut card),
             Page::Time => self.time_page(&mut card),
+            Page::Calendar => self.calendar_page(&mut card),
             Page::Account => self.account_page(&mut card),
             Page::Privacy => self.privacy_page(&mut card),
             Page::Ai => self.ai_page(&mut card),
@@ -119,6 +123,7 @@ impl Shell {
         match row {
             Row::Switch(word, ..) | Row::Pick(word, ..) => self.is_there(*word),
             Row::Door(door) => self.is_there(PAGES[*door].1),
+            Row::Below(page) => self.has_page(*page),
             _ => true,
         }
     }
@@ -254,6 +259,8 @@ impl Shell {
             rows.push(Row::Switch(Word::Mirror, own.mirrors, Act::Mirror));
         }
         rows.extend(self.row(Act::VariableRate));
+        rows.extend(self.touch_row());
+        rows.extend(self.row(Act::TurnsItself));
         if let Some(brightness) = self.brightness {
             rows.push(Row::Slide(
                 Word::Brightness,
@@ -263,6 +270,7 @@ impl Shell {
             ));
         }
         card(rows, None);
+        card(self.rows([Act::LightOfRoom]), Some(Word::LightOfRoomNote));
         let warmth = self.style.warmth;
         let mut rows = self.rows([Act::Night, Act::WarmEvening]);
         // To the right it becomes warmer, which are fewer kelvin.
@@ -314,10 +322,10 @@ impl Shell {
         card(rows, None);
         let text = format!("{:+.0}", speed * 100.0);
         let mut rows = vec![Row::Slide(Word::PointerSpeed, (speed + 1.0) / 2.0, text, Act::Speed)];
-        rows.extend(self.rows([Act::Faster, Act::Double, Act::Left, Act::Middle]));
+        rows.extend(self.rows([Act::Faster, Act::Double, Act::DragFrom, Act::Left, Act::Middle]));
         card(rows, None);
-        card(self.rows([Act::Wheel, Act::Natural]), Some(Word::NaturalNote));
-        card(self.rows([Act::Tap, Act::Typing]), None);
+        card(self.rows([Act::Wheel, Act::HeldScroll, Act::Natural]), Some(Word::NaturalNote));
+        card(vec![Row::Below(Page::Touchpad), Row::Below(Page::Pen)], None);
     }
 
     fn keyboard_page(&self, card: Add) {
@@ -335,7 +343,7 @@ impl Shell {
 
     fn connections_page(&self, card: Add) {
         card(vec![Row::Door(0), Row::Door(1), Row::Door(3)], None);
-        card(vec![Row::Below(Page::Phones)], None);
+        card(vec![Row::Below(Page::Phones), Row::Below(Page::Thunderbolt)], None);
     }
 
     fn phones_page(&self, card: Add) {
@@ -441,6 +449,7 @@ impl Shell {
         let day = |day: usize| (self.language.long_day(day).to_string(), day == self.language.first_day);
         let mut rows = vec![Row::Pick(Word::WeekStart, WEEK_STARTS.map(day).to_vec(), Act::WeekStart)];
         rows.extend(self.row(Act::WeekNumbers));
+        rows.push(Row::Below(Page::Calendar));
         if self.language.has_two_years() {
             let year = |since_christ: bool| {
                 let mut language = self.language.clone();
@@ -523,6 +532,7 @@ impl Shell {
             Row::Fact(word.map_or("Linux".to_string(), |word| self.name(word)), fact.clone())
         });
         card(facts.collect(), None);
+        card(self.graphics_rows(), None);
         card(vec![Row::Ask(Word::ComputerName, own.host.clone(), Act::HostName)], None);
         card(vec![Row::Door(14)], None);
     }

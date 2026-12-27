@@ -131,6 +131,11 @@
     <keybind key="XF86_AudioPrev"><action name="Execute" command="plumora previous"/></keybind>
     <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="plumora brighter"/></keybind>
     <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="plumora darker"/></keybind>
+    <!-- Some computers have one key for both, others one for each. -->
+    <keybind key="XF86_TouchpadToggle"><action name="Execute" command="plumora touchpad"/></keybind>
+    <keybind key="XF86_TouchpadOn"><action name="Execute" command="plumora touchpad on"/></keybind>
+    <keybind key="XF86_TouchpadOff"><action name="Execute" command="plumora touchpad off"/></keybind>
+    <keybind key="XF86_RotationLockToggle"><action name="Execute" command="plumora turning"/></keybind>
     <keybind key="C-A-t"><action name="Execute" command="foot"/></keybind>
   </keyboard>
 </labwc_config>

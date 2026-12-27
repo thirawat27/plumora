@@ -58,6 +58,13 @@ impl Shell {
         }
     }
 
+    /// The same, drawn by the fast graphics card.
+    pub fn start_fast_by_name(&mut self, id: &str) {
+        if let Some(app) = self.apps.iter().find(|app| app.id == id).cloned() {
+            self.start_fast(&app);
+        }
+    }
+
     /// The logo as a picture of 64 or 128 points: the bird of Undora OS, or one of its feathers where Plumora
     /// is alone.
     pub(super) fn logo_file(&self, size: u32) -> PathBuf {

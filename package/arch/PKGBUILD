@@ -13,12 +13,14 @@ depends=(cliphist dbus dconf fontconfig foot fuzzel gawk glib2 glibc gzip grim g
     pipewire-pulse polkit procps-ng slurp swayidle systemd thunar tzdata util-linux vulkan-icd-loader vulkan-swrast wayland
     wireplumber wl-clipboard wlopm wlr-randr wtype xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-user-dirs
     xdg-utils xfconf xkeyboard-config xorg-xwayland zenity)
-optdepends=('7zip: archives' 'atril: documents' 'brightnessctl: brightness of the screen'
-    'bubblewrap: a closed room for programs' 'celluloid: videos' 'firefox: the web' 'galculator: calculator'
-    'gammastep: night light' 'gvfs: network folders and the bin' 'mousepad: texts' 'networkmanager: networks'
+optdepends=('7zip: archives' 'atril: documents' 'bolt: Thunderbolt' 'brightnessctl: brightness of the screen'
+    'bubblewrap: a closed room for programs' 'celluloid: videos' 'curl: calendars from the web' 'firefox: the web' 'galculator: calculator'
+    'gammastep: night light' 'gvfs: network folders and the bin' 'iio-sensor-proxy: a screen that turns'
+    'mousepad: texts' 'networkmanager: networks'
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
     'noto-fonts-emoji: emoji' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
     'qrencode: send to a phone' 'ristretto: pictures' 'swappy: draw on a screenshot'
+    'switcheroo-control: two graphics cards'
     'tesseract: text out of a picture' 'tumbler: small pictures of files' 'wf-recorder: record the screen'
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'
     'wl-mirror: the same picture on two screens' 'xarchiver: archives in a window' 'xfce4-taskmanager: tasks')

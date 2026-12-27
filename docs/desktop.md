@@ -39,6 +39,12 @@ The programs that belong to the system, such as backups and trying a program out
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages that went by with "Do not
 disturb", the languages, the health of the computer, and the way to screenshots, screen recording and copying text.
+While something prints, it also lists the jobs with what the printer needs, and a button that cancels each of them.
+
+**Appointments** are the points below the days of the calendar. A click on a day lists them and adds your own. They come from
+files that end in `.ics` in `~/.local/share/calendars`, and from addresses that you add under "Appointments" in the settings.
+Only addresses with HTTPS are read, once an hour, but not while saving energy or on a metered network. A message reminds
+you some minutes before; for whole days there is none.
 
 **The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
 your nests, which are sets of programs that open together.
@@ -116,6 +122,8 @@ there at the login and on the lock screen.
   messages and make it ring. Off at first, because it waits for connections from your network. Using the phone as a mouse
   is not expected to work here.
 - **Printers and scanners** in the same network are found by themselves.
+- **Two graphics cards:** right-click a program on the bar to start it with the fast one, or use `plumora fast <program>`.
+- A page for a touchpad, a pen or Thunderbolt, and everything else about a device, is only there where the device is.
 
 ## Memory, processor and battery
 
@@ -140,23 +148,27 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Notifications | "Do not disturb", how long a message stays and in which corner |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
-| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
+| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
-| Mouse and touchpad | Any colour and size for the pointer, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
+| Mouse and touchpad | Any colour and size for the pointer, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
+| Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
+| Pen | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | A program for each of the keys Super+F1 to Super+F6, and the most used keys |
 | Connections | Network, Bluetooth, printers |
+| Thunderbolt | The devices, and which of them may come in once or always |
 | Phones and devices | Connect my devices |
 | Power | The energy mode, the battery, when the screen turns off, locks and sleeps, and what the lid and the power button do |
 | Apps | Which program opens what, and what starts at the login |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, the tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
+| Appointments | Reminders, calendars from the web, the folder with calendars |
 | Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
-| About | The version, the hardware, the name of the computer and the author |
+| About | The version, the hardware, which graphics card draws the desktop, the name of the computer and the author |
 
 ### The date as you like it
 
@@ -205,6 +217,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+Plus, Super+Minus | Magnifier |
 | Super+F1 to F6 | The programs that you chose under "Shortcuts" |
 | Keys for sound and brightness | Change them, and show how far |
+| Keys for the touchpad and for turning the screen | Turn them off and on, and show which |
 | Keys for music | Pause and go on, the next one, the one before |
 
 To change one, put your own `<keybind>` into `~/.config/labwc/rc.xml`. It is added to those of the system, and an update

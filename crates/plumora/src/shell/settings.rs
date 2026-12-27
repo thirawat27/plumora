@@ -3,6 +3,7 @@
 
 mod acts;
 mod facts;
+mod gear;
 mod index;
 mod lists;
 mod looks;
@@ -44,15 +45,19 @@ pub enum Page {
     Display,
     Sound,
     Mouse,
+    Touchpad,
+    Pen,
     Keyboard,
     Keys,
     Connections,
+    Thunderbolt,
     Phones,
     Power,
     Apps,
     Storage,
     Resources,
     Time,
+    Calendar,
     Account,
     Privacy,
     Ai,
@@ -178,6 +183,34 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    Pad,
+    PadAlone,
+    PadSpeed,
+    PadFaster,
+    PadNatural,
+    PadWheel,
+    PadScroll,
+    PadClick,
+    TapDrag,
+    DragLock,
+    DragFrom,
+    HeldScroll,
+    TouchScreen,
+    PenScreen,
+    PenLeft,
+    PenTip,
+    PenFirst,
+    PenSecond,
+    PenAsMouse,
+    PenSpeed,
+    PenFromLeft,
+    PenFromTop,
+    PenWidth,
+    PenHeight,
+    TurnsItself,
+    LightOfRoom,
+    Reminders,
+    RemindBefore,
 }
 
 enum Row {
@@ -213,6 +246,15 @@ enum Row {
     Keys(&'static sheet::Shortcut),
     /// How full something is.
     Level(Word, f32, String),
+    /// A place for a pen.
+    PenTest,
+    /// A Thunderbolt device, by its place in the list.
+    Thunder(usize),
+    /// A calendar from the net, and a field for the next one.
+    WebCalendar(usize),
+    NewCalendar,
+    /// The way to the folder with calendars.
+    CalendarFolder,
     /// A question that waits for an answer.
     Keep(u64),
 }
@@ -255,6 +297,11 @@ pub(super) struct Settings {
     sound: [Vec<Device>; 2],
     hearing: Option<f32>,
     hands: Hands,
+    /// The address of a calendar that somebody types, and whether the last one was none.
+    address: String,
+    has_failed: bool,
+    /// What somebody has drawn to try a pen.
+    strokes: Vec<Vec<Vec2>>,
     idle: [u32; 3],
     openers: Vec<(Option<String>, Vec<String>)>,
     /// The places in `LANGUAGES` that are built, for a computer with the desktop alone.
@@ -437,6 +484,8 @@ impl Shell {
         self.settle(true);
         self.undo_screens();
         self.settings.scale = None;
+        self.settings.strokes.clear();
+        self.settings.address.clear();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
     }
@@ -505,6 +554,9 @@ impl Shell {
         }
         look::tell_accent(&self.style, self.dark);
         self.style.tell_windows(self.dark);
+        if (before.turns, before.dims) != (self.style.turns, self.style.dims) {
+            self.follow_senses();
+        }
     }
 
     /// The next way in which the windows arrange themselves.

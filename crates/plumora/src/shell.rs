@@ -29,6 +29,7 @@ mod compare;
 mod computer;
 mod deeds;
 mod desk;
+mod devices;
 mod emoji;
 mod frost;
 mod kept;
@@ -42,6 +43,7 @@ mod page;
 mod paper;
 mod parts;
 mod peek;
+mod plans;
 mod quick;
 mod roll;
 pub mod settings;
@@ -184,6 +186,8 @@ pub struct Shell {
     pins: Vec<String>,
     choices: Option<choices::Choices>,
     pub desk: desk::Desk,
+    pub devices: devices::Devices,
+    plans: plans::Plans,
     /// Whether the compositor gives pictures of the windows, and those that there are.
     pub has_pictures: bool,
     pub pictures: HashMap<u32, Picture>,
@@ -361,9 +365,12 @@ impl Shell {
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
             View::Start => (620.0, 500.0),
-            View::Quick => {
-                (372.0, if self.brightness.is_some() { 670.0 } else { 626.0 } + self.media_height())
-            }
+            View::Quick => (
+                372.0,
+                if self.brightness.is_some() { 670.0 } else { 626.0 }
+                    + self.media_height()
+                    + self.prints_height(),
+            ),
             View::Card => (420.0, 520.0),
             View::Page => self.page_size(),
             View::Choices => self.choices_size(),
@@ -512,15 +519,20 @@ impl Shell {
             self.search.clear();
             (self.shelf, self.ending, self.asked) = (Shelf::Favorites, false, None);
             self.files.read();
+            self.look_at_devices();
             // Programs may have come or gone since the last time.
             self.read_apps();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
+            self.leave_day();
+            self.read_agenda();
+            self.look_at_prints();
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();
         } else if self.open == Some(View::Settings) {
             self.listen();
+            self.look_at_devices();
             self.read_settings();
         }
     }

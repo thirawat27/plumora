@@ -40,4 +40,7 @@ The release on GitHub takes its text from the section with the same version. Unt
 - The start menu and the bar no longer show programs that are not installed
 - Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has
+- Appointments in the calendar of the panel, from files, from addresses on the web and your own, with a reminder before
+  them. Everything about touchpads, pens and touchscreens can be set. The screen turns with the computer and can follow the
+  light of the room. The bar shows what is printed, and Thunderbolt devices ask before they come in
 - Messages start once at the login. Before, their service failed in the background

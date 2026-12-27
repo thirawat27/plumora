@@ -47,8 +47,8 @@ Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts
 Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
 Recommends: firefox galculator google-noto-sans-cjk-vf-fonts nm-connection-editor xarchiver
 %endif
-Recommends: 7zip atril brightnessctl bubblewrap celluloid gammastep gvfs mousepad pavucontrol power-profiles-daemon
-Recommends: qrencode ristretto swappy tumbler wf-recorder wl-mirror xfce4-taskmanager /usr/bin/tesseract
+Recommends: 7zip atril bolt brightnessctl bubblewrap celluloid curl gammastep gvfs iio-sensor-proxy mousepad
+Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy switcheroo-control tumbler wf-recorder wl-mirror xfce4-taskmanager /usr/bin/tesseract
 
 %description
 A floating bar, a start menu that also finds files and does sums, windows that arrange themselves, and settings

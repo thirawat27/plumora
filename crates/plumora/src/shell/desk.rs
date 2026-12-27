@@ -343,7 +343,7 @@ impl Shell {
             Choice::EmptyTrash => desk::empty_trash(),
             Choice::Eject => desk::eject(path),
             Choice::Properties => desk::show_properties(path),
-            Choice::Open | Choice::Pin | Choice::Unpin | Choice::Close => {}
+            Choice::Open | Choice::OpenFast | Choice::Pin | Choice::Unpin | Choice::Close => {}
         }
     }
 

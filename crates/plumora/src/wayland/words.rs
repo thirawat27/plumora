@@ -34,6 +34,7 @@ impl Desktop {
             ["emoji"] => self.shell.toggle(View::Emoji),
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
+            ["turning"] => self.shell.toggle_turning(),
             ["rebirth"] => self.shell.rebirth(),
             ["usual"] => self.shell.usual_look(),
             ["read-again"] => self.shell.read_again(),
@@ -75,6 +76,7 @@ impl Desktop {
                     });
                 }
             }
+            ["fast", program] => self.shell.start_fast_by_name(program),
             ["windows", place] => return self.tell_windows(place),
             ["workspace", number] => {
                 let first = self.shell.spaces.first().map_or(0, |space| space.screen);

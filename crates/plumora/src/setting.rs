@@ -58,6 +58,8 @@ pub enum Then {
     Hands,
     /// Another program draws the icons on the desktop, or hears how large they are.
     Icons,
+    /// The sensors wake up or go to sleep.
+    Devices,
 }
 
 pub struct Setting<T: 'static> {

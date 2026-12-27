@@ -152,6 +152,7 @@ impl Shell {
                 }
             }
             Act::Mirror => self.mirror(),
+            Act::TouchScreen | Act::PenScreen => self.choose_screen(act, index),
             Act::Output | Act::Input => {
                 let devices = &mut self.settings.sound[usize::from(act == Act::Input)];
                 let Some(number) = devices.get(index).map(|device| device.number.clone()) else { return };
@@ -252,6 +253,10 @@ impl Shell {
             }
             Act::Speed => {
                 own.hands.speed = place * 2.0 - 1.0;
+                self.later(act);
+            }
+            Act::PadSpeed => {
+                own.hands.pad_speed = place * 2.0 - 1.0;
                 self.later(act);
             }
             Act::Scale => {
