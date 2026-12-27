@@ -334,3 +334,147 @@ fn new_ones_find_a_free_name() {
     assert!(make_file(&room.0, name, Some(&room.0.join("none"))).is_err());
     assert_eq!(room.names("").len(), 5);
 }
+
+#[test]
+fn what_another_one_has_begun_is_not_touched() {
+    let room = Room::new("begun");
+    let path = room.make("a", "new");
+    // A desktop with the same number was killed here, or one on another computer copies to this disk.
+    let begun: Vec<String> =
+        (0..300).map(|number| format!(".plumora-{}-{number}", std::process::id())).collect();
+    begun.iter().for_each(|name| _ = room.make(&format!("to/{name}"), "only here"));
+    let done = do_it(Way::Copy, &[&path], &room.0.join("to"));
+    assert!(done.failures.is_empty(), "{:?}", done.failures);
+    assert!(begun.iter().all(|name| room.0.join("to").join(name).exists()));
+    assert_eq!(room.text("to/a"), "new");
+}
+
+#[test]
+fn a_folder_that_is_there_twice_is_not_copied_into_itself() {
+    let room = Room::new("twice");
+    room.make("a/b", "text");
+    // As it is when the folder is mounted a second time, and the copy goes to the other place.
+    let progress = Progress::default();
+    let done = Copier::new(&progress).copy(&room.0.join("a"), &room.0.join("a/new"));
+    assert_eq!(done.unwrap_err().kind(), ErrorKind::InvalidInput);
+}
+
+#[test]
+fn a_very_deep_folder_is_copied() {
+    let room = Room::new("deep");
+    let mut path = room.0.join("from");
+    while path.as_os_str().len() < 3900 {
+        path.push("d");
+    }
+    create_dir_all(&path).unwrap();
+    write(path.join("end"), "text").unwrap();
+    create_dir(room.0.join("to")).unwrap();
+    // Not one file is open for each folder.
+    let files = rustix::process::getrlimit(rustix::process::Resource::Nofile);
+    let few = rustix::process::Rlimit { current: Some(1024), ..files };
+    rustix::process::setrlimit(rustix::process::Resource::Nofile, few).unwrap();
+    let from = room.0.join("from");
+    let to = room.0.join("to");
+    // The threads that do this have no more room than others.
+    let done = std::thread::spawn(move || do_it(Way::Copy, &[&from], &to)).join().unwrap();
+    rustix::process::setrlimit(rustix::process::Resource::Nofile, files).unwrap();
+    assert!(done.failures.is_empty(), "{:?}", done.failures);
+    let end = room.0.join("to").join(path.strip_prefix(&room.0).unwrap()).join("end");
+    assert_eq!(read(end).unwrap(), b"text");
+}
+
+#[test]
+fn rights_for_one_person_are_not_for_the_whole_group() {
+    let room = Room::new("rights");
+    let path = room.make("a", "secret");
+    // The owner reads and writes, the person 4242 reads, the group nothing, and nobody else.
+    let mut rights = 2_u32.to_le_bytes().to_vec();
+    for (tag, right, person) in [(1_u16, 6_u16, !0_u32), (2, 4, 4242), (4, 0, !0), (16, 4, !0), (32, 0, !0)] {
+        rights.extend([&tag.to_le_bytes()[..], &right.to_le_bytes(), &person.to_le_bytes()].concat());
+    }
+    const NAME: &str = "system.posix_acl_access";
+    let flags = rustix::fs::XattrFlags::empty();
+    if let Err(error) = rustix::fs::lsetxattr(&path, NAME, &rights, flags) {
+        return eprintln!("no such rights here: {error}");
+    }
+    create_dir(room.0.join("to")).unwrap();
+    assert!(do_it(Way::Copy, &[&path], &room.0.join("to")).failures.is_empty());
+    let mut there = [0; 256];
+    let length = rustix::fs::lgetxattr(room.0.join("to/a"), NAME, &mut there[..]);
+    assert_eq!(length.map(|length| &there[..length]), Ok(&rights[..]));
+}
+
+#[test]
+fn half_a_move_is_undone_without_a_loss() {
+    let (room, Some(other)) = (Room::new("half"), Room::elsewhere("half")) else { return };
+    if is_root() {
+        return eprintln!("nothing is forbidden here");
+    }
+    room.make("from/a", "one");
+    room.make("from/closed/b", "two");
+    set_permissions(room.0.join("from/closed"), Permissions::from_mode(0o555)).unwrap();
+    let done = do_it(Way::Move, &[&room.0.join("from")], &other.0);
+    // One went, and the other one could not.
+    assert_eq!((done.failures.len(), room.names("from")), (1, vec!["closed".to_string()]));
+    undo(done.steps, DATE);
+    assert_eq!(room.text("from/closed/b"), "two");
+    assert_eq!(room.text("from (2)/a"), "one");
+}
+
+#[test]
+fn what_cannot_be_replaced_stays() {
+    if is_root() {
+        return eprintln!("nothing is forbidden here");
+    }
+    let room = Room::new("replace");
+    room.make("from/a/new", "new");
+    room.make("to/a/old", "old");
+    // A folder in which nobody may write cannot go to another one.
+    set_permissions(room.0.join("from/a"), Permissions::from_mode(0o555)).unwrap();
+    let job = job(Way::Move, &[&room.0.join("from/a")], &room.0.join("to"), Clash::Replace);
+    let done = run(&job, &Progress::default());
+    assert_eq!((done.failures.len(), done.steps.len()), (1, 0));
+    assert_eq!((room.text("to/a/old"), room.text("from/a/new")), ("old".into(), "new".into()));
+}
+
+#[test]
+fn a_trash_of_somebody_else_gets_nothing() {
+    let room = Room::new("strange-trash");
+    let own = room.0.join(format!(".Trash-{}", rustix::process::getuid().as_raw()));
+    create_dir(&own).unwrap();
+    assert_eq!(trash::trash_of_disk(&room.0).unwrap(), own);
+    if !is_root() {
+        return eprintln!("only root can give something away");
+    }
+    std::os::unix::fs::chown(&own, Some(4242), None).unwrap();
+    assert!(trash::trash_of_disk(&room.0).is_err());
+}
+
+#[test]
+fn two_change_places() {
+    let room = Room::new("places");
+    room.make("new/a", "new");
+    let (new, place) = (room.0.join("new"), room.0.join("place"));
+    change_places(&new, &place).unwrap();
+    assert_eq!((room.names(""), room.text("place/a")), (vec!["place".to_string()], "new".into()));
+    room.make("new/a", "newer");
+    change_places(&new, &place).unwrap();
+    assert_eq!((room.text("place/a"), room.text("new/a")), ("newer".into(), "new".into()));
+    assert!(change_places(&room.0.join("none"), &place).is_err());
+    assert_eq!(room.text("place/a"), "newer");
+}
+
+#[test]
+fn another_file_of_the_same_size_and_time_stays() {
+    let room = Room::new("same");
+    let path = room.make("a", "one");
+    let time = path.metadata().unwrap().modified().unwrap();
+    let progress = Progress::default();
+    let mut copier = Copier::new(&progress);
+    copier.copy(&path, &room.0.join("b")).unwrap();
+    let other = room.make("other", "two");
+    std::fs::File::options().write(true).open(&other).unwrap().set_modified(time).unwrap();
+    std::fs::rename(&other, &path).unwrap();
+    assert_eq!(copier.remove_sources().unwrap_err().kind(), ErrorKind::ResourceBusy);
+    assert!(!copier.has_removed && room.text("a") == "two");
+}

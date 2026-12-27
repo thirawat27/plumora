@@ -5,11 +5,12 @@ use crate::files::copy::Copier;
 use rustix::fs::{CWD, RenameFlags, renameat_with};
 use rustix::io::Errno;
 use std::ffi::{OsStr, OsString};
+use std::hash::{BuildHasher, Hasher, RandomState};
 use std::io::{Error, ErrorKind, Result};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 
 mod copy;
 mod trash;
@@ -177,6 +178,21 @@ fn rename_new(from: &Path, to: &Path) -> Result<()> {
     }
 }
 
+/// Gives something a name in one step, so that there is always one of them. What had the name before is then
+/// where the new one was.
+pub fn change_places(new: &Path, place: &Path) -> Result<()> {
+    match renameat_with(CWD, new, CWD, place, RenameFlags::EXCHANGE) {
+        Err(Errno::NOENT) => std::fs::rename(new, place),
+        Err(Errno::INVAL | Errno::NOSYS | Errno::OPNOTSUPP) => {
+            let old = hidden_name(new.parent().ok_or(ErrorKind::InvalidInput)?);
+            std::fs::rename(place, &old)?;
+            std::fs::rename(new, place).inspect_err(|_| _ = std::fs::rename(&old, place))?;
+            std::fs::rename(old, new)
+        }
+        result => Ok(result?),
+    }
+}
+
 /// Tries one name after the other until one is free.
 fn with_free_name(
     folder: &Path,
@@ -195,10 +211,11 @@ fn with_free_name(
     }
 }
 
-/// A name for what is not complete yet. Nobody sees it on the desktop.
+/// A name for what is not complete yet. Nobody sees it on the desktop. Another computer can copy to the same
+/// disk, and one that has lost its power can have left something there: no two of them have the same.
 fn hidden_name(folder: &Path) -> PathBuf {
-    static COUNT: AtomicU32 = AtomicU32::new(0);
-    folder.join(format!(".plumora-{}-{}", std::process::id(), COUNT.fetch_add(1, Relaxed)))
+    let number = RandomState::new().build_hasher().finish();
+    folder.join(format!(".plumora-{}-{number:016x}", std::process::id()))
 }
 
 fn is_folder(path: &Path) -> bool {
@@ -251,7 +268,15 @@ pub fn run(job: &Job, progress: &Progress) -> Outcome {
     // Two of the same name can come from two folders. The second is no clash with what was there before.
     let mut own = Vec::new();
     for source in &job.sources {
+        let before = outcome.steps.len();
         let result = put(job, source, &mut own, progress, &mut outcome.steps);
+        if result.is_err() && matches!(&outcome.steps[before..], [Step::Trashed { .. }]) {
+            // The new one did not come, so the old one keeps its place.
+            let steps = outcome.steps.split_off(before);
+            if !undo(steps.clone(), &job.date).failures.is_empty() {
+                outcome.steps.extend(steps);
+            }
+        }
         if !outcome.add(source, result) {
             break;
         }
@@ -278,7 +303,9 @@ fn put(
         return Err(ErrorKind::InvalidInput.into());
     }
     let wanted = job.folder.join(name);
-    let clash = if is_there || own.contains(&wanted) { Clash::Both } else { job.clash };
+    // On some disks `A` and `a` are the same name.
+    let is_own = own.iter().any(|own| *own == wanted || is_same(own, &wanted));
+    let clash = if is_there || is_own { Clash::Both } else { job.clash };
     let mut old = wanted.symlink_metadata().is_ok().then_some(wanted);
     match clash {
         Clash::Skip if old.is_some() => return Ok(()),
@@ -333,10 +360,12 @@ fn put(
         steps.push(Step::Made(to));
         return Ok(());
     }
-    let removed = copier.remove_sources();
+    // The new name has to be on the disk too, else the power can go and the only copy is a hidden one.
+    let removed = copy::write_out(&job.folder).and_then(|()| copier.remove_sources());
     steps.push(match removed {
-        Ok(()) => Step::Moved { from: source.to_path_buf(), to },
-        Err(_) => Step::Made(to),
+        // What has gone is only in the new one, and has to come back from there.
+        Err(_) if !copier.has_removed => Step::Made(to),
+        _ => Step::Moved { from: source.to_path_buf(), to },
     });
     removed
 }
@@ -441,6 +470,7 @@ fn move_back(from: &Path, to: &Path) -> Result<()> {
         copy::remove_own(&hidden);
         return Err(error);
     }
+    copy::write_out(folder)?;
     copier.remove_sources()
 }
 
