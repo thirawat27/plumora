@@ -1,21 +1,30 @@
 # The desktop
 
-Last updated: 2026-12-27. What the desktop can do, what every page of the settings holds, and all keys.
+Last updated: 2026-12-28. What the desktop can do, what every page of the settings holds, and all keys.
 The programs that belong to the system, such as backups and trying a program out, are in [The tools](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
 
-- [The parts of the desktop](#the-parts-of-the-desktop)
+- [The parts of the desktop](#the-parts-of-the-desktop): [The bar](#the-bar), [The start menu](#the-start-menu), [The panel](#the-panel), [Messages](#messages), [Appointments](#appointments), [Networks](#networks)
+- [On the desktop](#on-the-desktop): [Icons, the wallpaper and the clock](#icons-the-wallpaper-and-the-clock), [Things on the desktop](#things-on-the-desktop)
 - [Windows and workspaces](#windows-and-workspaces)
 - [Several screens](#several-screens)
+- [The lock screen](#the-lock-screen)
+- [Before the session ends](#before-the-session-ends)
+- [Help](#help): [With a screen reader](#with-a-screen-reader), [Help with keys, pointer and sounds](#help-with-keys-pointer-and-sounds), [Without a keyboard](#without-a-keyboard)
+- [Extensions](#extensions)
 - [Phones and other devices](#phones-and-other-devices)
+- [What is plugged in](#what-is-plugged-in)
 - [Memory, processor and battery](#memory-processor-and-battery)
 - [The settings, page by page](#the-settings-page-by-page)
 - [All keys](#all-keys)
 - [The programs that come with it](#the-programs-that-come-with-it)
 - [Languages](#languages)
+- [Questions from a script](#questions-from-a-script)
 
 ## The parts of the desktop
 
-**The bar** floats at the bottom and moves to the edge when a window fills the screen.
+### The bar
+
+**The bar** floats at the bottom at first, and moves to the edge when a window fills the screen.
 
 - It holds the start menu, the overview, the programs that are kept there and the open ones with their names.
 - Rest the pointer on a program to see its windows as they look now. Press the wheel on it for another window, and
@@ -33,6 +42,8 @@ The programs that belong to the system, such as backups and trying a program out
 - It can hide while it is not used, or only below a window. It comes back when the pointer touches its edge, and with the
   Super key.
 - Every edge can have a bar of its own. In a script: `plumora setting more-bars "top size=44 parts=start//clock; left"`.
+
+### The start menu
 
 **The start menu** opens with the Super key. It has your favorites, all programs, the categories, your folders with the
 bookmarks of the file manager, and the files that you used last. Drag a favorite to another place, or move it with
@@ -62,34 +73,38 @@ Typing searches. The best comes first:
 **Alt+F2** runs a command. Tab completes programs and paths, the arrow keys bring back earlier commands, and Ctrl+Enter runs
 it in a terminal. A folder, a file or an address opens. No shell reads the line, so that `|` and `$` mean nothing.
 
+### The panel
+
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
 the computer, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
 five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
 While something prints, the panel also lists the jobs with what the printer needs, and a button that cancels each of them.
 
+### Messages
+
 **Messages** of programs come in a corner, with their pictures, all their buttons and a line for an answer. They stay
 while the pointer is on them, and never take the keyboard by themselves. Super+N goes to them, and without one to the
 list in the panel: there they stand together for each program until you remove them or log out, but never on the disk.
 The number on the icon of a program says how many are new; programs can also show there how far something is.
+
+### Appointments
 
 **Appointments** are the points below the days of the calendar. A click on a day lists them and adds your own. They come from
 files that end in `.ics` in `~/.local/share/calendars`, and from addresses that you add under "Appointments" in the settings.
 Only addresses with HTTPS are read, once an hour, but not while saving energy or on a metered network. A message reminds
 you some minutes before, and of what takes a whole day in the morning.
 
+### Networks
+
 **Networks** open with a click on the network in the panel, and stand on the page Connections of the settings too. Choose
 one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
 a hotspot. If a network wants a login on a web page, a button opens that page. Networks of a company or a school, and all
 other details, are set up in `nm-connection-editor`. This needs NetworkManager.
 
-**Before the session ends** there are ten seconds to think again; "Power" in the settings changes that, and 0 ends it at
-once. Then the programs are asked to close. One that still has something to save, and one that must not be interrupted,
-is named: stay, or end anyway. The same question offers to restart into the firmware or another system, and to let
-somebody else log in beside you, where the computer can do that. Right-click the button to be asked without a countdown.
+## On the desktop
 
-**The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
-your nests, which are sets of programs that open together.
+### Icons, the wallpaper and the clock
 
 **The desktop itself** has icons, a wallpaper whose sky follows the time of day, and a large clock. The icons move with
 the pointer, and the arrows, Enter, F2 and Delete work on the chosen ones. A frame around them, Ctrl or Shift chooses several,
@@ -98,16 +113,17 @@ programs and from them; Ctrl copies, Shift moves, and Escape leaves everything a
 is behind them, dark on a bright picture and white on a dark one. It goes when a window covers it, and comes back when the
 place is free.
 
+### Things on the desktop
+
 **Things on the desktop** are more clocks for other towns, a photo or a whole folder of them, notes, programs, the
 month, what plays, and how busy the computer is. Add them on the page "Things on the desktop" of the settings. Drag them to
 their place, and right-click them for their size, to lock them and to remove them. The icons make room for them. Notes
 are plain text files in `~/.local/share/plumora/notes`.
 
-**Extensions** add more to the bar, the panel, the search, the menu of files and the desktop. They are programs of
-others that run in a closed room, with only what you allowed. The weather, breaks and the time elsewhere come with
-Plumora and are off at first. [How to write one](extensions.md)
-
 ## Windows and workspaces
+
+**The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
+your nests, which are sets of programs that open together.
 
 | What | How |
 |---|---|
@@ -123,7 +139,7 @@ Plumora and are off at first. [How to write one](extensions.md)
 | Put a window aside and call it from any workspace | Super+Alt+S puts it there, Super+S shows and hides it |
 | Bring back what was closed last | Super+Z |
 
-The settings change the gap between windows, a frame in the accent colour, how solid the windows without the focus are,
+The settings change the gap between windows, a frame in the accent color, how solid the windows without the focus are,
 the number of workspaces and the movement.
 
 **The menu of a window** opens with a right click on its title or with Alt+Space: always on top, on all workspaces, to
@@ -151,7 +167,7 @@ login. They come back as new windows; what was not saved is not kept.
 
 The bar and the panels are like frosted glass, through which the wallpaper shines. That is computed once for each
 wallpaper and not again for every picture, so it costs almost nothing. Windows behind a panel are therefore not seen
-through it. There are no tabs that group windows, and there are no plugins.
+through it. There are no tabs that group windows.
 
 ## Several screens
 
@@ -178,27 +194,9 @@ all of them: what you press acts on the screen with the pointer, and the others 
   resolution. What you choose under "Scale" stays.
 - For the same workspace on all screens, turn off "Each screen has its own workspaces".
 
-## With a screen reader
-
-**Orca reads the desktop aloud**: the bar, the menus, the settings, questions, messages and the login. Super+Alt+R starts
-and ends it, also at the login, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
-session. Plumora recommends the package `orca`; without it, the switch offers to install it.
-
-- **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
-  part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.
-- **Only Orca hears what you type** into other programs, and only while the switch is on: no program that merely asks, none
-  in a closed room, and nobody while the screen is locked.
-
-## Without a keyboard
-
-**The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
-Shift counts for one letter, and after a second tap until the third. The windows make room for it. It opens with
-Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. The
-login has it too, with a button for more contrast beside it, and the lock screen at the end of the field for the password.
-
 ## The lock screen
 
-Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login:
+Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login of Undora OS:
 the clock, your picture, the field for the password, the layout of the keys, the battery, what plays, and which programs have
 sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume,
 brightness and the keys for music work; no other shortcut does. What would open a panel waits or is refused until the
@@ -212,13 +210,34 @@ screen is open again.
   Any program of the same person can end gtklock, and then the screen is open. Ours stays locked when that happens.
 - What it protects against, and how, is in [its design](superpowers/specs/2026-12-28-lock-screen-design.md).
 
-## Help with keys, pointer and sounds
+## Before the session ends
+
+**Before the session ends** there are ten seconds to think again; "Power" in the settings changes that, and 0 ends it at
+once. Then the programs are asked to close. One that still has something to save, and one that must not be interrupted,
+is named: stay, or end anyway. The same question offers to restart into the firmware or another system, and to let
+somebody else log in beside you, where the computer can do that. Right-click the button to be asked without a countdown.
+
+## Help
+
+### With a screen reader
+
+**Orca reads the desktop aloud**: the bar, the menus, the settings, questions and messages. Super+Alt+R starts
+and ends it, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
+session. Plumora recommends the package `orca`; without it, the switch offers to install it.
+The login of Undora OS is read too, with the same key; that of another distribution is its own, such as GDM or SDDM.
+
+- **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
+  part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.
+- **Only Orca hears what you type** into other programs, and only while the switch is on: no program that merely asks, none
+  in a closed room, and nobody while the screen is locked.
+
+### Help with keys, pointer and sounds
 
 All of this is under "Accessibility" in the settings, off at first, and works in every program:
 
 - **Sticky keys**: Shift, Ctrl, Alt and the Windows key count for the next key after one press, and stay after two. The
   third press, or two keys at once, lets them go. A sign at the top of the screen shows what is held. Shift five times
-  asks whether to turn this on, and at the login and on the lock screen does so at once.
+  asks whether to turn this on, and on the lock screen and at the login of Undora OS does so at once.
 - **Slow keys and repeated presses**: a key counts only after a time, or not a second time too soon.
 - **The number pad moves the pointer** while Num Lock is off. 5 clicks, + clicks twice, 0 holds and . lets go. / * and -
   choose the button.
@@ -230,6 +249,19 @@ All of this is under "Accessibility" in the settings, off at first, and works in
   fcitx tells where that is.
 - **Ctrl alone** shows rings around the pointer.
 
+### Without a keyboard
+
+**The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
+Shift counts for one letter, and after a second tap until the third. The windows make room for it. It opens with
+Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. The
+lock screen has it at the end of the field for the password. So has the login of Undora OS, with a button for more contrast.
+
+## Extensions
+
+**Extensions** add more to the bar, the panel, the search, the menu of files and the desktop. They are programs of
+others that run in a closed room, with only what you allowed. The weather, breaks and the time elsewhere come with
+Plumora and are off at first. [How to write one](extensions.md)
+
 ## Phones and other devices
 
 - **Send to a phone:** right-click a file and scan the QR code. It needs no app ([how](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md)).
@@ -239,6 +271,12 @@ All of this is under "Accessibility" in the settings, off at first, and works in
 - **Printers and scanners** in the same network are found by themselves.
 - **Two graphics cards:** right-click a program on the bar to start it with the fast one, or use `plumora fast <program>`.
 - A page for a touchpad, a pen or Thunderbolt, and everything else about a device, is only there where the device is.
+
+## What is plugged in
+
+A message asks what to do with a new USB drive, card, disc, camera or phone, unless "Storage" says something else. Nothing
+is opened while the screen is locked. The panel (Super+A) lists what is plugged in: a click opens it, and the button at its
+end ejects it. Wait for "You can take it out now". If a program still uses it, the message names the program.
 
 ## Memory, processor and battery
 
@@ -265,8 +303,8 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 
 | Page | What it changes |
 |---|---|
-| Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
-| Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons, their size, their order, their screen and which places they show, or those of Xfce instead; the clock and its outline |
+| Personalize | Light or dark, dark by itself in the evening, any accent color or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
+| Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one color or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons, their size, their order, their screen and which places they show, or those of Xfce instead; the clock and its outline |
 | Things on the desktop | What stands on the desktop, its size, its screen and whether it is locked |
 | Bar | Its edge, its size and its parts, bars at other edges and on other screens, the apps at the start or in the middle, hidden while it is not used or below a window, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, the battery in percent, and only the windows of this workspace. The signs of programs in the background, and which of them stand on the bar or behind the arrow. The size of the start menu, its icons and its parts |
 | Multitasking | How windows arrange themselves, faster pictures in games, the gap, where a new window opens, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, whether a program can come to the front by itself, and what Alt+Tab shows: pictures, icons or a list, of which workspaces and screens, and after what time |
@@ -278,7 +316,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
 | Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
-| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
+| Mouse and touchpad | Any color and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
 | Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
 | Pen | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
@@ -308,7 +346,7 @@ screen. A terminal that is already open keeps its font.
 
 ### The date as you like it
 
-The desktop, the login and the lock write the date in full, such as "Saturday, 26 December 2026". A narrow screen gets the
+The desktop, the lock screen and the login of Undora OS write the date in full, such as "Saturday, 26 December 2026". A narrow screen gets the
 short form on the bar. "Date and time" offers eight forms with today's date in each of them, and buttons for the weekday, the month, the
 year, their order and what stands between them. A small picture of the desktop shows the result at once.
 
@@ -366,11 +404,40 @@ writes it into `~/.config/labwc/rc.xml`. If you would rather write that file you
 the settings leave it alone, and an update does not touch it.
 Ctrl+Alt+F1 to F12 belong to the computer itself and cannot be used. `plumora settings <page>` opens a page from a script.
 
-## What is plugged in
+## The programs that come with it
 
-A message asks what to do with a new USB drive, card, disc, camera or phone, unless "Storage" says something else. Nothing
-is opened while the screen is locked. The panel (Super+A) lists what is plugged in: a click opens it, and the button at its
-end ejects it. Wait for "You can take it out now". If a program still uses it, the message names the program.
+Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a
+task manager, the store and a terminal. All of them come from the distribution and can be removed or replaced. The store
+and the package manager bring everything else; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
+
+## Languages
+
+Plumora speaks 62 languages. These 14 are its own: Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
+Thai and Vietnamese.
+
+- The desktop changes at once, and programs after the next login. Arabic, Hebrew, Persian and Urdu are mirrored, from right
+  to left.
+- Thai uses the Buddhist calendar with weeks that begin on Monday.
+- Chinese, Japanese and Korean get their input method when you choose them.
+- On Undora OS, text in pictures is read in these 14 languages.
+- **More languages** at the end of the list leads to all others of Debian, more than 300 with their countries, such as
+  Icelandic, Welsh or Zulu. Undora OS builds the language, installs the words of Firefox and a dictionary where Debian has
+  them, and sets the usual keyboard. Plumora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
+  Burmese, Catalan, Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, Georgian, Greek,
+  Gujarati, Hebrew, Hindi, Hungarian, Kannada, Kazakh, Khmer, Lao, Latvian, Lithuanian, Malay, Malayalam, Marathi,
+  Mongolian, Nepali, Norwegian, Persian, Polish, Punjabi, Romanian, Serbian, Sinhala, Slovak, Slovenian, Swahili,
+  Swedish, Tamil, Telugu, Turkish, Ukrainian, Urdu and Uzbek. In the others it is English.
+- **These translations were made by a machine** and no native speaker has read them yet. If a word is wrong or strange,
+  please tell the project, or better it yourself as described below.
+- In a terminal, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
+- **Add a language to Plumora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
+  programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
+  `/usr/local/share/plumora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
+  in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
+  as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
+  Send it to the project, and everybody gets it.
+- In a terminal the commands speak English on a Thai system, because Thai does not fit its cells well.
+  `touch ~/.config/undora-thai-terminal` changes that.
 
 ## Questions from a script
 
@@ -400,38 +467,3 @@ kept.
 
 A script that writes into `~/.config/plumora` calls `plumora read-again` afterwards. Without it the next change in the
 settings brings back what was there before.
-
-## The programs that come with it
-
-Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a
-task manager, the store and a terminal. All of them come from the distribution and can be removed or replaced. The store
-and the package manager bring everything else; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
-
-## Languages
-
-Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
-Thai and Vietnamese.
-
-- The desktop changes at once, and programs after the next login. Arabic, Hebrew, Persian and Urdu are mirrored, from right
-  to left.
-- Thai uses the Buddhist calendar with weeks that begin on Monday.
-- Chinese, Japanese and Korean get their input method when you choose them.
-- On Undora OS, text in pictures is read in these 14 languages.
-- **More languages** at the end of the list leads to all others of Debian, more than 300 with their countries, such as
-  Icelandic, Welsh or Zulu. Undora builds the language, installs the words of Firefox and a dictionary where Debian has
-  them, and sets the usual keyboard. Undora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
-  Burmese, Catalan, Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, Georgian, Greek,
-  Gujarati, Hebrew, Hindi, Hungarian, Kannada, Kazakh, Khmer, Lao, Latvian, Lithuanian, Malay, Malayalam, Marathi,
-  Mongolian, Nepali, Norwegian, Persian, Polish, Punjabi, Romanian, Serbian, Sinhala, Slovak, Slovenian, Swahili,
-  Swedish, Tamil, Telugu, Turkish, Ukrainian, Urdu and Uzbek. In the others it is English.
-- **These translations were made by a machine** and no native speaker has read them yet. If a word is wrong or strange,
-  please tell the project, or better it yourself as described below.
-- In a terminal, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
-- **Add a language to Undora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
-  programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
-  `/usr/local/share/plumora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
-  in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
-  as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
-  Send it to the project, and everybody gets it.
-- In a terminal the commands speak English on a Thai system, because Thai does not fit its cells well.
-  `touch ~/.config/undora-thai-terminal` changes that.
