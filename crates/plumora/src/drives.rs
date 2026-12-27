@@ -536,29 +536,23 @@ impl Service {
         let new: Vec<Device> =
             now.iter().filter(|device| !first && !is_in(&before, device)).cloned().collect();
         // Nobody needs to answer about something that is gone.
-        let gone: Vec<u32> = self
-            .said
-            .iter()
-            .filter(|(_, id)| {
-                before.iter().any(|known| known.id == **id) && !now.iter().any(|known| known.id == **id)
-            })
-            .map(|(number, _)| *number)
-            .collect();
-        for number in gone {
-            self.said.remove(&number);
-            if let Some(bus) = &self.session {
-                let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
-                _ = bus.call_method(
-                    Some(place[0]),
-                    place[1],
-                    Some(place[0]),
-                    "CloseNotification",
-                    &(number,),
-                );
+        let gone: Vec<Device> = before.iter().filter(|device| !is_in(now, device)).cloned().collect();
+        let is_same = before == *now;
+        self.take_back(&gone);
+        self.tell(new, is_same);
+    }
+
+    /// Closes the messages about these.
+    fn take_back(&mut self, devices: &[Device]) {
+        let is_about = |id: &String| devices.iter().any(|device| device.id == *id);
+        for (number, _) in self.said.extract_if(|_, id| is_about(id)) {
+            let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
+            if let Some(bus) = &self.session
+                && let Ok(messages) = Proxy::new(bus, place[0], place[1], place[0])
+            {
+                _ = messages.call_noreply("CloseNotification", &(number,));
             }
         }
-        let is_same = before == *now;
-        self.tell(new, is_same);
     }
 
     fn tell(&self, new: Vec<Device>, is_same: bool) {
@@ -582,10 +576,12 @@ impl Service {
         if self.known.iter().flatten().any(|other| device.is_with(other) && self.busy.contains(&other.id)) {
             return;
         }
-        self.busy.insert(device.id.clone());
-        self.tell(Vec::new(), true);
         let with: Vec<Device> =
             self.known.iter().flatten().filter(|other| device.is_with(other)).cloned().collect();
+        // What was said about it before is over.
+        self.take_back(&with);
+        self.busy.insert(device.id.clone());
+        self.tell(Vec::new(), true);
         let (bus, events) = (self.disks.clone(), self.events.clone());
         std::thread::spawn(move || {
             let is_out = matches!(order, Order::Eject(_));
