@@ -11,6 +11,9 @@ const BESIDE_CLOCK: f32 = 25.0;
 /// How often the battery is read, where there is one and no UPower.
 const BATTERY_TIME: Duration = Duration::from_secs(5);
 
+/// Behind a window that asks for attention.
+const ATTENTION: Color = Color::hex(0xFF8A2B);
+
 /// While something moves, the bar is drawn many times in a second.
 const LOOK_TIME: Duration = Duration::from_secs(1);
 
@@ -49,16 +52,19 @@ impl Shell {
     fn shown(&self) -> Vec<(App, Option<Window>)> {
         let is_of = |window: &Window, app: &App| app.owns(&window.app);
         let mut shown = Vec::new();
+        // One that asks for attention is shown wherever it is.
+        let is_listed = |window: &&Window| !(self.style.bar_here && window.away) || window.wants;
         let pinned: Vec<&App> = self.known(&self.pins).collect();
         for app in &pinned {
             let before = shown.len();
-            let windows = self.windows_here().filter(|window| is_of(window, app));
+            let windows = self.windows_here().filter(is_listed).filter(|window| is_of(window, app));
             shown.extend(windows.map(|window| ((*app).clone(), Some(window.clone()))));
             if shown.len() == before {
                 shown.push(((*app).clone(), None));
             }
         }
-        for window in self.windows_here().filter(|window| !pinned.iter().any(|app| is_of(window, app))) {
+        let others = self.windows_here().filter(is_listed);
+        for window in others.filter(|window| !pinned.iter().any(|app| is_of(window, app))) {
             shown.push((self.app_of(window), Some(window.clone())));
         }
         shown
@@ -185,7 +191,7 @@ impl Shell {
             let mark = Rect::from_center_size(all.center() + vec2(11.0, 9.0), vec2(16.0, 16.0));
             ui.painter().fill(mark, Corners::Capsule, accent);
             let style = TextStyle::new(10.5).weight(Weight::Bold).max_lines(1);
-            write(ui, mark, &space.name, style, accent.contrasting(), 0.5);
+            write(ui, mark, &space.number.to_string(), style, accent.contrasting(), 0.5);
         }
         if r.clicked {
             self.toggle(View::Overview);
@@ -204,6 +210,9 @@ impl Shell {
         name: f32,
     ) -> Option<(u32, f32)> {
         let active = window.is_some_and(|window| window.active);
+        let wants = window.is_some_and(|window| window.wants);
+        let asking = ui.ctx.animate(id.with("wants"), if wants { 1.0 } else { 0.0 }, Motion::SMOOTH);
+        ui.painter().fill(place, 12.0, ATTENTION.fade(0.24 * asking));
         let r = spot(ui, id, place, active);
         let inner = rect(place.min.x + 7.0, place.min.y + 7.0, 30.0, 30.0);
         let inner = lively(ui, &r, self.turn(place, inner));
@@ -219,11 +228,15 @@ impl Shell {
                 let color = ui.surface.text();
                 self.write(ui, self.turn(place, text), name_of(window, app), bar_text(), color);
             }
-            let width = if active { 18.0 } else { 5.0 };
+            let width = if active || wants { 18.0 } else { 5.0 };
             let width = ui.ctx.animate(r.id.with("mark"), width, Motion::SMOOTH);
             let center = vec2(place.center().x, place.max.y - 2.5);
             let mark = Rect::from_center_size(center, vec2(width, 3.5));
-            let color = if active { ui.ctx.theme.accent } else { ui.surface.secondary() };
+            let color = match (active, wants) {
+                (true, _) => ui.ctx.theme.accent,
+                (_, true) => ATTENTION,
+                _ => ui.surface.secondary(),
+            };
             ui.painter().fill(mark, Corners::Capsule, color);
         }
         if r.clicked {

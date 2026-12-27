@@ -2,10 +2,12 @@
 
 use crate::dates;
 use crate::look;
+use crate::reactions::{self, GESTURES, Reaction};
 use crate::setting::Place::{First, More};
 use crate::setting::{self, About, Kind, Label, Limits, Setting, Then, settings};
 use crate::shell::{Act, Page, keep, kept, read_wishes, run, write_wishes};
 use crate::system::Hands;
+use crate::system::frames::{self, CLICKS, MOVE_KEYS, SWITCHERS, WHEELS};
 use crate::themes::{self, is_name};
 use crate::words::Word;
 use alovira::prelude::Color;
@@ -229,13 +231,13 @@ settings! {
         Word::Frame, Act::Frame, [More(Page::Windows)], Then::Windows;
     /// How many workspaces there are.
     spaces: u32 = 4 => "spaces", number(1..=9, ""),
-        Word::Workspaces, Act::Spaces, [First(Page::Windows)], Then::Windows;
+        Word::Workspaces, Act::Spaces, [First(Page::Spaces)], Then::Windows;
     /// Whether every screen has workspaces of its own.
     screens: bool = true => "screens", switch,
-        Word::EachScreen, Act::EachScreen, [First(Page::Windows)], Then::Windows;
-    /// Whether three fingers on the touchpad change the workspace.
+        Word::EachScreen, Act::EachScreen, [First(Page::Spaces)], Then::Windows;
+    /// Whether `gestures` do anything.
     swipe: bool = true => "swipe", switch,
-        Word::Swipe, Act::Swipe, [More(Page::Windows)], Then::Windows;
+        Word::Gestures, Act::Swipe, [First(Page::Gestures)], Then::Windows;
     /// Whether the screens may draw as often as a game or a video has pictures.
     variable_rate: bool = false => "variable-rate", switch,
         Word::VariableRate, Act::VariableRate, [More(Page::Display)], Then::Windows;
@@ -246,9 +248,9 @@ settings! {
     /// Whether the accent follows the picture of the wallpaper.
     accent_of_picture: bool = false => "accent-of-picture", switch,
         Word::AccentOfPicture, Act::AccentOfPicture, [First(Page::Look)], Then::FollowPicture;
-    /// Whether the pointer in the first corner of a screen opens the overview.
+    /// Whether `corner_actions` do anything.
     hot_corner: bool = false => "hot-corner", switch,
-        Word::HotCorner, Act::HotCorner, [More(Page::Windows)], Then::Windows;
+        Word::HotCorners, Act::HotCorner, [First(Page::Gestures)], Then::Windows;
     /// Whether a program that fills the screen may show a picture before the last one is over.
     games: bool = false => "games", switch,
         Word::Games, Act::Games, [More(Page::Windows)], Then::Windows;
@@ -323,7 +325,7 @@ settings! {
         Word::MenuRecent, Act::MenuRecent, [More(Page::Bar)], Then::Nothing;
     /// Whether the windows have their buttons at the left.
     buttons_left: bool = false => "buttons-left", either((true, Word::AtLeft), (false, Word::AtRight)),
-        Word::Buttons, Act::Buttons, [First(Page::Windows)], Then::Windows;
+        Word::Buttons, Act::Buttons, [First(Page::Titles)], Then::Windows;
     shadows: bool = true => "shadows", switch,
         Word::Shadows, Act::Shadows, [More(Page::Windows)], Then::Windows;
     /// Whether a window fills a half when it is dragged to an edge.
@@ -370,6 +372,72 @@ settings! {
             |all| all.picture.as_ref().map(|path| path.display().to_string()).unwrap_or_default()
         ),
         Word::Wallpaper, Act::Picture, [First(Page::Desk)], Then::Paper;
+    /// The buttons on the title of a window, in the words of labwc. Without any it is as `buttons_left` says.
+    title_buttons: String = String::new() => "title-buttons",
+        own(
+            |all, value| all.title_buttons = frames::read_sides(value).map(|sides| frames::write_sides(&sides)).unwrap_or_default(),
+            |all| all.title_buttons.clone()
+        ),
+        Word::ButtonOrder, Act::TitleButtons, [First(Page::Titles)], Then::Windows;
+    /// What a click on the title does: places in `CLICKS`, and in `WHEELS`.
+    title_double: usize = 1 => "title-double", choice(CLICKS),
+        Word::DoubleOnTitle, Act::DoubleOnTitle, [First(Page::Titles)], Then::Windows;
+    title_middle: usize = 0 => "title-middle", choice(CLICKS),
+        Word::MiddleOnTitle, Act::MiddleOnTitle, [First(Page::Titles)], Then::Windows;
+    title_right: usize = 7 => "title-right", choice(CLICKS),
+        Word::RightOnTitle, Act::RightOnTitle, [First(Page::Titles)], Then::Windows;
+    title_wheel: usize = 2 => "title-wheel", choice(WHEELS),
+        Word::WheelOnTitle, Act::WheelOnTitle, [First(Page::Titles)], Then::Windows;
+    /// The key with which the mouse takes a window anywhere: a place in `MOVE_KEYS`.
+    move_key: usize = 0 => "move-key", choice(MOVE_KEYS),
+        Word::MoveKey, Act::MoveKey, [First(Page::Titles)], Then::Windows;
+    /// How far from a window its edge can still be taken.
+    grip: u32 = 8 => "grip", number(1..=40, " px"),
+        Word::Grip, Act::Grip, [First(Page::Titles)], Then::Windows;
+    /// Whether only the person decides which window is worked with.
+    keep_focus: bool = false => "keep-focus", switch,
+        Word::KeepFocus, Act::KeepFocus, [First(Page::Windows)], Then::Windows;
+    /// How Alt+Tab shows the windows: a place in `SWITCHERS`. Then which ones, and after how many
+    /// thousandths of a second.
+    switcher: usize = 0 => "switcher", choice(SWITCHERS),
+        Word::Switcher, Act::Switcher, [First(Page::Windows)], Then::Windows;
+    switch_all: bool = false => "switch-all", switch,
+        Word::SwitchAll, Act::SwitchAll, [More(Page::Windows)], Then::Windows;
+    switch_here: bool = false => "switch-here", switch,
+        Word::SwitchHere, Act::SwitchHere, [More(Page::Windows)], Then::Windows;
+    switch_delay: u32 = 0 => "switch-delay", number(0..=1000, " ms"),
+        Word::SwitchDelay, Act::SwitchDelay, [More(Page::Windows)], Then::Windows;
+    /// Whether the bar leaves out the windows of other workspaces.
+    bar_here: bool = false => "bar-here", switch,
+        Word::BarHere, Act::BarHere, [First(Page::Spaces), More(Page::Bar)], Then::Nothing;
+    /// The names of the workspaces. One without a name has its number.
+    space_names: Vec<String> = Vec::new() => "space-names",
+        own(
+            |all, value| all.space_names = space_names(value.split(BETWEEN_NAMES)),
+            |all| space_names(all.space_names.iter().map(String::as_str)).join("|")
+        ),
+        Word::SpaceNames, Act::SpaceName(0), [First(Page::Spaces)], Then::Windows;
+    /// Whether the first workspace comes after the last one.
+    round: bool = true => "round", switch,
+        Word::Round, Act::Round, [First(Page::Spaces)], Then::Windows;
+    /// Whether a window that is held at the side of the screen turns to the next workspace.
+    turn: bool = false => "turn", switch,
+        Word::Turn, Act::TurnSpace, [First(Page::Spaces)], Then::Windows;
+    /// What the corners of the screen do, in the order of `CORNERS`, and after how many thousandths of a
+    /// second.
+    corner_actions: [Reaction; 4] = reactions::usual_corners() => "corner-actions",
+        own(|all, value| all.corner_actions = reactions::read(value), |all| reactions::write(&all.corner_actions)),
+        Word::CornerActions, Act::Corner(0), [First(Page::Gestures)], Then::Windows;
+    corner_delay: u32 = 0 => "corner-delay", number(0..=2000, 0..=1000, " ms"),
+        Word::CornerDelay, Act::CornerDelay, [More(Page::Gestures)], Then::Windows;
+    /// What the fingers on the touchpad do: all of `WAYS` for each of `FINGERS`.
+    gestures: [Reaction; GESTURES] = reactions::usual_gestures() => "gestures",
+        own(|all, value| all.gestures = reactions::read(value), |all| reactions::write(&all.gestures)),
+        Word::GestureActions, Act::Gesture(0), [First(Page::Gestures)], Then::Windows;
+    /// What a finger does that comes from an edge of the touchscreen, in the order of `EDGES`.
+    touch_edges: [Reaction; 4] = Default::default() => "touch-edges",
+        own(|all, value| all.touch_edges = reactions::read(value), |all| reactions::write(&all.touch_edges)),
+        Word::TouchEdges, Act::TouchEdge(0), [More(Page::Gestures)], Then::Windows;
 }
 
 /// The pictures of single screens, by the names of these. One without a path is our wallpaper.
@@ -511,6 +579,23 @@ impl Style {
 /// A date in one line, and not without anything to see.
 pub fn is_form(form: &str) -> bool {
     !form.trim().is_empty() && form.chars().count() <= dates::LONGEST && !form.contains(char::is_control)
+}
+
+/// Between the names of the workspaces, so that no name can have it.
+const BETWEEN_NAMES: char = '|';
+/// As many letters as a small tile can show.
+const LONGEST_NAME: usize = 24;
+
+/// A name for a workspace as somebody types it, without what it cannot have.
+pub fn space_name(name: &str) -> String {
+    name.chars().filter(|c| !c.is_control() && *c != BETWEEN_NAMES).take(LONGEST_NAME).collect()
+}
+
+/// All names, without those at the end that say nothing.
+fn space_names<'a>(names: impl Iterator<Item = &'a str>) -> Vec<String> {
+    let mut names: Vec<String> = names.map(|name| space_name(name.trim())).collect();
+    names.truncate(names.iter().rposition(|name| !name.is_empty()).map_or(0, |last| last + 1));
+    names
 }
 
 /// The name goes into files of others.
@@ -856,6 +941,26 @@ mod tests {
             menu_groups: false,
             menu_places: false,
             menu_recent: false,
+            title_buttons: "close:icon".to_string(),
+            title_double: 2,
+            title_middle: 3,
+            title_right: 4,
+            title_wheel: 4,
+            move_key: 1,
+            grip: 20,
+            keep_focus: true,
+            switcher: 1,
+            switch_all: true,
+            switch_here: true,
+            switch_delay: 300,
+            bar_here: true,
+            space_names: ["Work", "", "\u{e07}\u{e32}\u{e19}"].map(str::to_string).to_vec(),
+            round: false,
+            turn: true,
+            corner_actions: reactions::read("lock,start:foot"),
+            corner_delay: 200,
+            gestures: reactions::read("overview,,,,desktop"),
+            touch_edges: reactions::read("menu"),
         };
         assert_eq!(Style::from_text(&style.text()), style);
         assert_eq!(Style::from_text(""), Style::default());
@@ -888,7 +993,8 @@ mod tests {
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";
         let file = file.replace("buttons-left", &format!("{signs}{menu}buttons-left"));
-        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
+        let last = &usual[usual.find("title-buttons=").unwrap()..];
+        assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")) + last);
         assert!(usual.contains(later) && usual.contains(signs) && usual.contains(menu));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));
@@ -899,6 +1005,17 @@ mod tests {
         assert_eq!(few, wanted);
         let odd = "clock=perhaps\nweeks=perhaps\ngap=-1\nwarmth=9999\ndim=x\nweek-start=7\nplace=\nfont=\ndate= \nground=x\n";
         assert_eq!(Style::from_text(odd), Style { warmth: 5500, ..Style::default() });
+    }
+
+    #[test]
+    fn a_name_of_a_workspace_stays_one_name() {
+        let long = "x".repeat(99);
+        assert_eq!(space_name(&long).len(), LONGEST_NAME);
+        assert_eq!(space_name("a|b\n<c>"), "ab<c>");
+        let style = Style::default().with("space-names", "Work||Mail").unwrap();
+        assert_eq!(style.space_names, ["Work", "", "Mail"]);
+        assert!(style.with("space-names", &long).is_none());
+        assert_eq!(style.with("space-names", "").unwrap().text(), Style::default().text());
     }
 
     #[test]

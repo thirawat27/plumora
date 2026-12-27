@@ -1,8 +1,37 @@
 Lets a tree of the scene have two round corners at the bottom, and be drawn less solid: a picture of a
 window is a rectangle, and only what draws it can leave out its corners.
 The picture of a window for other programs keeps what is clear in it, such as the shadow around it.
+Two more states of a window for the shell: it asks for attention (1001), and its workspace is not seen (1002).
 Part of Undora OS, under the license of wlroots (MIT).
 
+diff wlroots-0.20.2.orig/include/wlr/types/wlr_foreign_toplevel_management_v1.h wlroots-0.20.2/include/wlr/types/wlr_foreign_toplevel_management_v1.h
+--- wlroots-0.20.2.orig/include/wlr/types/wlr_foreign_toplevel_management_v1.h
++++ wlroots-0.20.2/include/wlr/types/wlr_foreign_toplevel_management_v1.h
+@@ -34,6 +34,9 @@
+ 	WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_MINIMIZED = (1 << 1),
+ 	WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_ACTIVATED = (1 << 2),
+ 	WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_FULLSCREEN = (1 << 3),
++	// Only for the bar of Plumora, see wlr_foreign_toplevel_handle_v1_set_marks()
++	WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_ATTENTION = (1 << 4),
++	WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_AWAY = (1 << 5),
+ };
+ 
+ struct wlr_foreign_toplevel_handle_v1_output {
+@@ -126,6 +129,14 @@
+ void wlr_foreign_toplevel_handle_v1_set_app_id(
+ 	struct wlr_foreign_toplevel_handle_v1 *toplevel, const char *app_id);
+ 
++/**
++ * Tell whether the window asks for attention, and whether it is on a workspace
++ * that is not shown. The protocol has no such states: they are sent as 1001
++ * and 1002, which programs that do not know them pass over.
++ */
++void wlr_foreign_toplevel_handle_v1_set_marks(
++	struct wlr_foreign_toplevel_handle_v1 *toplevel, bool attention, bool away);
++
+ void wlr_foreign_toplevel_handle_v1_output_enter(
+ 	struct wlr_foreign_toplevel_handle_v1 *toplevel, struct wlr_output *output);
+ void wlr_foreign_toplevel_handle_v1_output_leave(
 diff wlroots-0.20.2.orig/include/wlr/types/wlr_scene.h wlroots-0.20.2/include/wlr/types/wlr_scene.h
 --- wlroots-0.20.2.orig/include/wlr/types/wlr_scene.h
 +++ wlroots-0.20.2/include/wlr/types/wlr_scene.h
@@ -37,6 +66,18 @@ diff wlroots-0.20.2.orig/include/wlr/types/wlr_scene.h wlroots-0.20.2/include/wl
   * Move the node right above the specified sibling.
   * Asserts that node and sibling are distinct and share the same parent.
   */
+diff wlroots-0.20.2.orig/include/wlr/types/wlr_xdg_activation_v1.h wlroots-0.20.2/include/wlr/types/wlr_xdg_activation_v1.h
+--- wlroots-0.20.2.orig/include/wlr/types/wlr_xdg_activation_v1.h
++++ wlroots-0.20.2/include/wlr/types/wlr_xdg_activation_v1.h
+@@ -59,7 +59,7 @@
+ 
+ struct wlr_xdg_activation_v1_request_activate_event {
+ 	struct wlr_xdg_activation_v1 *activation;
+-	// The token used to request activation.
++	// The token used to request activation, or NULL if it is not known.
+ 	struct wlr_xdg_activation_token_v1 *token;
+ 	// The surface requesting for activation.
+ 	struct wlr_surface *surface;
 diff wlroots-0.20.2.orig/types/ext_image_capture_source_v1/scene.c wlroots-0.20.2/types/ext_image_capture_source_v1/scene.c
 --- wlroots-0.20.2.orig/types/ext_image_capture_source_v1/scene.c
 +++ wlroots-0.20.2/types/ext_image_capture_source_v1/scene.c
@@ -317,3 +358,58 @@ diff wlroots-0.20.2.orig/types/scene/wlr_scene.c wlroots-0.20.2/types/scene/wlr_
  	});
  	pixman_region32_fini(&background);
  
+diff wlroots-0.20.2.orig/types/wlr_foreign_toplevel_management_v1.c wlroots-0.20.2/types/wlr_foreign_toplevel_management_v1.c
+--- wlroots-0.20.2.orig/types/wlr_foreign_toplevel_management_v1.c
++++ wlroots-0.20.2/types/wlr_foreign_toplevel_management_v1.c
+@@ -355,6 +355,12 @@
+ 			&& (state & WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_FULLSCREEN)) {
+ 		data[nstates++] = ZWLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_FULLSCREEN;
+ 	}
++	if (state & WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_ATTENTION) {
++		data[nstates++] = 1001;
++	}
++	if (state & WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_AWAY) {
++		data[nstates++] = 1002;
++	}
+ 	assert(nstates <= FOREIGN_TOPLEVEL_HANDLE_V1_STATE_COUNT);
+ 
+ 	*states = (struct wl_array){
+@@ -409,6 +415,12 @@
+ 	set_state(toplevel, fullscreen, WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_FULLSCREEN);
+ }
+ 
++void wlr_foreign_toplevel_handle_v1_set_marks(
++		struct wlr_foreign_toplevel_handle_v1 *toplevel, bool attention, bool away) {
++	set_state(toplevel, attention, WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_ATTENTION);
++	set_state(toplevel, away, WLR_FOREIGN_TOPLEVEL_HANDLE_V1_STATE_AWAY);
++}
++
+ static void toplevel_resource_send_parent(
+ 		struct wl_resource *toplevel_resource,
+ 		struct wlr_foreign_toplevel_handle_v1 *parent) {
+diff wlroots-0.20.2.orig/types/wlr_xdg_activation_v1.c wlroots-0.20.2/types/wlr_xdg_activation_v1.c
+--- wlroots-0.20.2.orig/types/wlr_xdg_activation_v1.c
++++ wlroots-0.20.2/types/wlr_xdg_activation_v1.c
+@@ -305,8 +305,9 @@
+ 		}
+ 	}
+ 	if (!found) {
+-		wlr_log(WLR_DEBUG, "Rejecting activate request: unknown token");
+-		return;
++		// The window may still say that it wants attention
++		wlr_log(WLR_DEBUG, "Activate request with an unknown token");
++		token = NULL;
+ 	}
+ 
+ 	struct wlr_xdg_activation_v1_request_activate_event event = {
+@@ -316,7 +317,9 @@
+ 	};
+ 	wl_signal_emit_mutable(&activation->events.request_activate, &event);
+ 
+-	wlr_xdg_activation_token_v1_destroy(token);
++	if (token != NULL) {
++		wlr_xdg_activation_token_v1_destroy(token);
++	}
+ }
+ 
+ static const struct xdg_activation_v1_interface activation_impl = {

@@ -115,6 +115,8 @@ impl Shell {
                     self.later(Act::TraySigns);
                 }
             }
+            Row::TitleBar => self.title_bar(ui, place),
+            Row::SpaceName(index) => self.space_name_row(ui, place, index),
         }
     }
 
@@ -185,8 +187,12 @@ impl Shell {
             Act::Startup => Some("startup"),
             _ => None,
         };
-        let end = if let Some(drawing) = drawing {
-            show_drawing(ui, self.sign_of(row), drawing);
+        let has_sign = self.reaction_of(act).is_some();
+        let end = if has_sign || drawing.is_some() {
+            match drawing {
+                Some(drawing) => show_drawing(ui, self.sign_of(row), drawing),
+                None => self.sign_of_place(ui, self.sign_of(row), act),
+            }
             let rest = rect(row.min.x + 42.0, row.min.y, row.width() - 42.0, row.height());
             self.name_of(ui, self.turn(row, rest), name)
         } else {
@@ -387,6 +393,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::TitleBar => frames::TITLE_ROW,
         _ => ROW,
     }
 }

@@ -38,6 +38,9 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Desk, "wallpaper", Word::DesktopPage),
             (Page::Bar, "bar", Word::BarPage),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
+            (Page::Titles, "title-bar", Word::TitleBars),
+            (Page::Spaces, "workspaces", Word::SpacesPage),
+            (Page::Gestures, "gestures", Word::GesturesPage),
             (Page::Notifications, "message", Word::Messages),
             (Page::Accessibility, "accessibility", Word::Accessibility),
             (Page::Language, "language", Word::Language),
@@ -74,8 +77,14 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 3] =
-    [(Page::Keys, Page::Keyboard), (Page::Phones, Page::Connections), (Page::Resources, Page::Storage)];
+pub(super) const BELOW: [(Page, Page); 6] = [
+    (Page::Titles, Page::Windows),
+    (Page::Spaces, Page::Windows),
+    (Page::Gestures, Page::Windows),
+    (Page::Keys, Page::Keyboard),
+    (Page::Phones, Page::Connections),
+    (Page::Resources, Page::Storage),
+];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.
 const OF_THE_SYSTEM: [Word; 15] = [
@@ -97,7 +106,21 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 16] = [
+const BESIDE: [(Page, &[Word]); 18] = [
+    (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
+    (
+        Page::Gestures,
+        &[
+            Word::SwipeLeft,
+            Word::SwipeRight,
+            Word::SwipeUp,
+            Word::SwipeDown,
+            Word::PinchIn,
+            Word::PinchOut,
+            Word::HoldStill,
+            Word::ShowDesktop,
+        ],
+    ),
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
     (

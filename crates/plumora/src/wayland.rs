@@ -637,6 +637,13 @@ impl Desktop {
                     manager.commit();
                 }
             }
+            Wish::RemoveSpace(number) => {
+                let same = self.spaces.iter().filter(|(_, space)| space.number == number);
+                same.for_each(|(space, _)| space.remove());
+                if let Some(manager) = &self.space_manager {
+                    manager.commit();
+                }
+            }
         }
     }
 

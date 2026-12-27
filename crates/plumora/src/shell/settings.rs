@@ -3,6 +3,8 @@
 
 mod acts;
 mod facts;
+mod frames;
+mod gestures;
 mod index;
 mod lists;
 mod look_file;
@@ -21,7 +23,7 @@ pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
 use others::{about_of, abouts, message_corner, slider_of};
-use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
+use pages::{Add, BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
 
@@ -44,6 +46,9 @@ pub enum Page {
     Desk,
     Bar,
     Windows,
+    Titles,
+    Spaces,
+    Gestures,
     Notifications,
     Accessibility,
     Language,
@@ -222,6 +227,30 @@ pub enum Act {
     Tray,
     /// Where each sign of a program stands.
     TraySigns,
+    TitleButtons,
+    DoubleOnTitle,
+    MiddleOnTitle,
+    RightOnTitle,
+    WheelOnTitle,
+    MoveKey,
+    Grip,
+    KeepFocus,
+    Switcher,
+    SwitchAll,
+    SwitchHere,
+    SwitchDelay,
+    BarHere,
+    /// The place among the workspaces.
+    SpaceName(usize),
+    Round,
+    TurnSpace,
+    /// The place in `CORNERS` of `reactions`.
+    Corner(usize),
+    CornerDelay,
+    /// The place in `Style::gestures`.
+    Gesture(usize),
+    /// The place in `EDGES`.
+    TouchEdge(usize),
 }
 
 enum Row {
@@ -263,6 +292,10 @@ enum Row {
     Keep(u64),
     /// Where the sign of a program stands: its place among them, its name, and what is chosen.
     Sign(usize, String, Option<bool>),
+    /// The buttons on the title of a window.
+    TitleBar,
+    /// The name of a workspace.
+    SpaceName(usize),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -362,6 +395,8 @@ pub(super) struct Settings {
     disk: Option<(u64, u64)>,
     largest: Vec<(String, u64)>,
     facts: Vec<(Option<Word>, String)>,
+    /// The button of the title bar that is chosen: a place in `BUTTONS` of `system::frames`.
+    title_button: Option<usize>,
 }
 
 impl Settings {
@@ -484,6 +519,9 @@ impl Shell {
     fn name_of_list(&self, act: Act) -> String {
         const OPENERS: [Word; 7] =
             [Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::TextFiles, Word::Pdf];
+        if self.reaction_of(act).is_some() {
+            return self.name_of_trigger(act);
+        }
         self.name(match act {
             Act::Mode => Word::Resolution,
             Act::Output => Word::PlayOn,

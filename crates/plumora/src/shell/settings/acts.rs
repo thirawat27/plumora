@@ -30,6 +30,7 @@ impl Shell {
             |shell, language| {
                 shell.language = language;
                 shell.follow_calendar();
+                shell.tell_window_menu();
                 shell.read_apps();
                 remember_language(shell.language.locale());
                 // Chinese, Japanese and Korean need more than a keyboard.
@@ -40,6 +41,9 @@ impl Shell {
 
     /// Does what a row is for, with the place of what was chosen.
     pub(in crate::shell) fn act(&mut self, act: Act, index: usize) {
+        if act == Act::Buttons {
+            return self.change_side(index == 0);
+        }
         if self.choose(act, index) {
             return;
         }
@@ -271,6 +275,7 @@ impl Shell {
                 }
             }
             Act::Board => self.toggle_board(),
+            Act::Corner(_) | Act::Gesture(_) | Act::TouchEdge(_) => self.take_reaction(act, index),
             // These are slid.
             _ => {}
         }

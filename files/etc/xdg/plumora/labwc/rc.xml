@@ -15,7 +15,11 @@
   <windowSwitcher><osd style="thumbnail"/></windowSwitcher>
   <desktops number="4" prefix=""><popupTime>700</popupTime></desktops>
   <!-- What our labwc can do beyond that of Debian. The settings change it for a person. -->
-  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens><swipe>yes</swipe><corner>no</corner></plumora>
+  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens>
+    <gesture fingers="3" direction="left"><action name="GoToDesktop" to="right" wrap="yes"/></gesture>
+    <gesture fingers="3" direction="right"><action name="GoToDesktop" to="left" wrap="yes"/></gesture>
+    <gesture fingers="3" direction="up"><action name="Execute" command="plumora overview"/></gesture>
+  </plumora>
   <!-- Whoever asks for a password must not wait unseen behind the window that says "please wait". -->
   <windowRules>
     <windowRule identifier="polkit-mate-authentication-agent-1"><action name="ToggleAlwaysOnTop"/></windowRule>

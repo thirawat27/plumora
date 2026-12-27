@@ -8,11 +8,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::LazyLock;
 
+pub mod frames;
 mod hands;
 mod screens;
 mod sound;
 mod time;
 mod trash;
+pub mod window_menu;
 
 pub use hands::{Hands, INPUT, known_layouts};
 #[cfg(test)]

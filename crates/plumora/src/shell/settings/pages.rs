@@ -4,7 +4,7 @@ use super::*;
 use crate::setting::{Label, Place};
 
 /// Puts rows that stand together on a page, with what there is to say about them.
-type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
+pub(super) type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
 
 /// Monday, Saturday and Sunday: somewhere in the world weeks start on them.
 pub(super) const WEEK_STARTS: [usize; 3] = [0, 5, 6];
@@ -67,6 +67,7 @@ impl Shell {
         let page = self.settings.page;
         match act {
             Act::FormPart(_) => true,
+            act if Self::is_rare(act) => true,
             Act::Reset | Act::SaveLook | Act::TakeLook => page == Page::Look,
             Act::Turn => page == Page::Display,
             _ => about_of(act).is_some_and(|about| about.places.contains(&Place::More(page))),
@@ -99,6 +100,9 @@ impl Shell {
             Page::Keys => self.keys_page(&mut card),
             Page::Notifications => self.notifications_page(&mut card),
             Page::Windows => self.windows_page(&mut card),
+            Page::Titles => self.titles_page(&mut card),
+            Page::Spaces => self.spaces_page(&mut card),
+            Page::Gestures => self.gestures_page(&mut card),
             Page::Accessibility => self.accessibility_page(&mut card),
             Page::Language => {}
             Page::Display => self.display_page(&mut card),
@@ -250,7 +254,7 @@ impl Shell {
     fn bar_page(&self, card: Add) {
         card(self.rows([Act::BarPlace, Act::BarApps, Act::Solid]), None);
         card(self.rows([Act::BarHides]), Some(Word::BarHidesNote));
-        let mut rows = self.rows([Act::BarNames, Act::BarPercent, Act::Seconds, Act::BarDate]);
+        let mut rows = self.rows([Act::BarNames, Act::BarHere, Act::BarPercent, Act::Seconds, Act::BarDate]);
         if self.style.bar_date {
             let form = Now::read().date(&self.style.bar_form, &self.language);
             rows.push(Row::List(self.name(Word::BarForm), form, Act::BarForm));
@@ -283,17 +287,6 @@ impl Shell {
     fn notifications_page(&self, card: Add) {
         card(self.rows([Act::Quiet]), Some(Word::QuietNote));
         card(self.rows([Act::MessageTime, Act::MessageCorner]), None);
-    }
-
-    fn windows_page(&self, card: Add) {
-        card(self.rows([Act::Tiling, Act::Gap]), Some(Word::ArrangedNote));
-        card(self.rows([Act::NewPlace, Act::Buttons, Act::Snap, Act::Follow]), None);
-        card(self.rows([Act::Others, Act::Frame, Act::Shadows]), None);
-        card(self.rows([Act::Spaces, Act::Swipe]), Some(Word::StashNote));
-        card(self.rows([Act::EachScreen]), Some(Word::EachScreenNote));
-        card(self.rows([Act::HotCorner]), Some(Word::HotCornerNote));
-        card(self.rows([Act::Games]), Some(Word::GamesNote));
-        card(sheet::STAGE.iter().map(Row::Keys).collect(), Some(Word::StageNote));
     }
 
     fn accessibility_page(&self, card: Add) {
@@ -810,6 +803,8 @@ mod tests {
         let act_of = |row: &Row| match row {
             Row::Switch(_, _, act) | Row::Pick(_, _, act) | Row::Slide(_, _, _, act) => Some(*act),
             Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
+            Row::TitleBar => Some(Act::TitleButtons),
+            Row::SpaceName(index) => Some(Act::SpaceName(*index)),
             _ => None,
         };
         // Rows that need something: a border, a second color, colors in the letters, two screens.
@@ -817,6 +812,7 @@ mod tests {
         for (number, name) in [(1, "DP-1"), (2, "DP-2")] {
             shell.output(number).name = name.to_string();
         }
+        shell.style.hot_corner = true;
         for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
             shell.settings.page = *page;
             // Some rows are only there for a picture of one's own, others for a color.

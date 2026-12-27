@@ -25,6 +25,7 @@ mod page;
 mod pictures;
 mod places;
 mod power;
+mod reactions;
 mod recent;
 mod resources;
 mod setting;

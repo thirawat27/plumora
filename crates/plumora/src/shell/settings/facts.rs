@@ -29,6 +29,7 @@ impl Shell {
         let page = self.settings.page;
         let own = &mut self.settings;
         match page {
+            Page::Titles | Page::Spaces | Page::Gestures => {}
             Page::Look | Page::Windows => {
                 let place = self.language.keys().map(str::to_string);
                 let fonts = move || letters::families(&place[1], &place[0]);

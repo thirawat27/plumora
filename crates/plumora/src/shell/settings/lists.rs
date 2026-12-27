@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::dates::{Built, SIGNS};
+use crate::reactions::{Reaction, USUAL};
 
 /// One of many: what people read, what else there is to know, and what it looks like.
 pub struct Choice {
@@ -152,7 +153,20 @@ impl Shell {
                     })
                     .collect()
             }),
-            _ => Vec::new(),
+            act => match self.reaction_of(act) {
+                Some(now) => {
+                    let usual = USUAL.iter().enumerate().map(|(index, usual)| {
+                        let look = match usual.drawing {
+                            "" => Look::None,
+                            drawing => Look::Drawing(drawing),
+                        };
+                        Choice::new(self.name(usual.word), *now == Reaction::Usual(index)).with(look, "")
+                    });
+                    let is_now = |app: &App| matches!(now, Reaction::Start(id) if *id == app.id);
+                    usual.chain(self.apps.iter().map(|app| program(app, is_now(app)))).collect()
+                }
+                None => self.labels(act).into_iter().map(|(name, on)| Choice::new(name, on)).collect(),
+            },
         }
     }
 
