@@ -311,9 +311,13 @@ pub fn path_of(address: &str) -> Option<PathBuf> {
     Some(PathBuf::from(OsString::from_vec(plain)))
 }
 
-/// The other way. Everything that could mean something else to a program is written as a number.
 pub fn address_of(path: &Path) -> String {
-    let mut address = "file://".to_string();
+    format!("file://{}", written(path))
+}
+
+/// Everything that could mean something else to a program is written as a number.
+pub fn written(path: &Path) -> String {
+    let mut address = String::new();
     for byte in path.as_os_str().as_bytes() {
         if byte.is_ascii_alphanumeric() || b"/-._~".contains(byte) {
             address.push(*byte as char);
@@ -399,13 +403,6 @@ pub fn eject(path: &Path) {
     // Not every disk can be put out; the others are only let go.
     let words = "gio mount --eject \"$1\" || gio mount --unmount \"$1\"";
     apps::start(&["sh", "-c", words, "sh", &path.to_string_lossy()].map(str::to_string));
-}
-
-pub fn has_trash() -> bool {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let folder = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")));
-    let files = folder.and_then(|folder| folder.join("Trash/files").read_dir().ok());
-    files.is_some_and(|mut files| files.next().is_some())
 }
 
 // ---- Where it stands

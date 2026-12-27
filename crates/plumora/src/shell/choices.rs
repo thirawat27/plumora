@@ -51,7 +51,7 @@ impl Shell {
     fn choices_of(&self, choices: &Choices) -> Vec<(Icon, Word, Choice)> {
         let (app, windows) = match choices {
             Choices::App { app, windows, .. } => (app, windows),
-            Choices::Item { item, .. } => return choices_of_item(item, crate::desk::has_trash),
+            Choices::Item { item, .. } => return choices_of_item(item, crate::files::has_trash),
         };
         // A window whose program has no file can only be closed.
         let known = !app.command.is_empty();

@@ -9,6 +9,7 @@ mod bus;
 mod dates;
 mod desk;
 mod door;
+mod files;
 mod find;
 mod keys;
 mod lock;
