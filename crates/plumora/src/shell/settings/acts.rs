@@ -366,6 +366,7 @@ impl Shell {
         for act in std::mem::take(&mut self.settings.waiting) {
             match act {
                 Act::TextSize => {
+                    self.letters = self.settings.text_size;
                     let factor = format!("{:.2}", self.settings.text_size as f32 / 100.0);
                     run(&["gsettings", "set", INTERFACE, "text-scaling-factor", &factor]);
                 }

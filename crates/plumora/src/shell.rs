@@ -338,6 +338,10 @@ pub struct Shell {
     pub bright: bool,
     /// Whether everything has to stand out more.
     pub contrast: bool,
+    /// How large the person wants letters, in percent, and how much larger the views are because of it. Nothing
+    /// is zero until it is known.
+    pub letters: u32,
+    pub zoom: f32,
     /// Whether the programs share the computer by themselves.
     smart: bool,
     sharing: crate::resources::Sharing,
@@ -396,6 +400,7 @@ impl Shell {
             whole: crate::system::is_whole(),
             still: settings::is_still(),
             contrast: settings::is_strong(),
+            letters: settings::text_size(),
             style: Style::read(),
             ..Default::default()
         };

@@ -303,7 +303,9 @@ impl Shell {
 
     /// Where on the edge of the screen a sign is, for a program that opens something beside it.
     fn edge_at(&self, middle: f32) -> (i32, i32) {
-        (middle as i32, if self.style.bar_above { 0 } else { self.screen.1 as i32 })
+        let edge = if self.style.bar_above { 0.0 } else { self.screen.1 as f32 };
+        let zoom = if self.zoom > 0.0 { self.zoom } else { 1.0 };
+        ((middle * zoom) as i32, (edge * zoom) as i32)
     }
 
     fn sign_at(&self, at: Vec2) -> Option<(Place, Arc<Sign>)> {

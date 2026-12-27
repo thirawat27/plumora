@@ -285,7 +285,7 @@ impl Desktop {
 
     /// Where something is that is dragged over a surface, as long as the icons are there.
     fn place_on_icons(&self, surface: &wl_surface::WlSurface, at: Vec2) -> Option<Vec2> {
-        let (spot, at) = self.on_icons(surface.data::<Spot>().copied(), at);
+        let (spot, at) = self.on_icons(surface.data::<Spot>().copied(), at / self.shell.zoom);
         spot.filter(|spot| spot.view == View::Icons).map(|_| self.shell.in_room(at, self.icons_width()))
     }
 

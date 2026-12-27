@@ -205,6 +205,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
     ) {
         let spot = desktop.pointed;
         let view = spot.map(|spot| spot.view);
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             wl_pointer::Event::Enter { serial, surface, surface_x, surface_y } => {
                 desktop.pointer_now = (serial, None);
@@ -310,6 +312,8 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             // Every finger has a key of its own there. Elsewhere only the first one counts.
             wl_touch::Event::Down { surface, id, x, y, .. }
@@ -441,10 +445,6 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             _ => {}
         }
     }
-}
-
-fn point(x: f64, y: f64) -> Vec2 {
-    vec2(x as f32, y as f32)
 }
 
 /// Keys that mean the same on every keyboard.

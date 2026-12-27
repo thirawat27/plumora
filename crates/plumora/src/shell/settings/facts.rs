@@ -69,7 +69,9 @@ impl Shell {
             Page::Accessibility => {
                 own.hands = Hands::read();
                 own.contrast = self.contrast;
-                return asked(self, page, text_size, |shell, size| shell.settings.text_size = size);
+                return asked(self, page, text_size, |shell, size| {
+                    (shell.settings.text_size, shell.letters) = (size, size);
+                });
             }
             Page::Display | Page::Pen => {
                 own.hands = Hands::read();
@@ -161,7 +163,7 @@ pub(super) fn has_sounds() -> bool {
 }
 
 /// How large the letters of programs are, in percent.
-pub(super) fn text_size() -> u32 {
+pub(in crate::shell) fn text_size() -> u32 {
     let factor = system::setting(INTERFACE, "text-scaling-factor").parse::<f32>().unwrap_or(1.0);
     (factor * 100.0).round() as u32
 }

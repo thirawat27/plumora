@@ -28,7 +28,8 @@ pub(super) struct Pane {
     /// The screen on which it was opened, if that was known.
     pub(super) screen: Option<u32>,
     pub(super) surface: wl_surface::WlSurface,
-    pub(super) layer: layer_surface::ZwlrLayerSurfaceV1,
+    pub(super) layer: Larger,
+    /// As the compositor counts it, see `Pane::room`.
     pub(super) size: (u32, u32),
     pub(super) scale: i32,
     pub(super) canvas: Option<Canvas>,
@@ -115,6 +116,7 @@ impl Desktop {
             self.screens.iter().find(|(known, ..)| Some(*known) == screen).map(|(_, output, _)| output);
         let name = format!("undora-{view:?}").to_lowercase();
         let layer = self.layers.get_layer_surface(&surface, output, layer, name, handle, spot);
+        let layer = Larger::new(layer, self.shell.zoom);
         let size = self.shell.size(view);
         layer.set_anchor(anchor);
         layer.set_size(size.0, size.1);
@@ -302,7 +304,7 @@ impl Desktop {
             if tuck {
                 self.tucked.push(screen);
             }
-            let away = if tuck { LEFT - pane.size.1 as i32 } else { 0 };
+            let away = if tuck { LEFT - pane.room().1 as i32 } else { 0 };
             pane.layer.set_margin(away, 0, away, 0);
             pane.surface.commit();
         }

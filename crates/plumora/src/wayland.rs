@@ -48,6 +48,7 @@ mod dim;
 mod front;
 mod icons;
 mod input;
+mod larger;
 mod panes;
 mod places;
 mod popups;
@@ -63,6 +64,7 @@ use awake::Keeper;
 use dim::Dim;
 use front::Front;
 use icons::Icons;
+use larger::Larger;
 use panes::{Pane, Spot};
 use places::Places;
 use popups::PopupsFace;
@@ -334,6 +336,7 @@ impl Desktop {
     ) -> Result<Desktop, Box<dyn Error>> {
         let seat = globals.bind(handle, 1..=5, ()).ok();
         let mut shell = shell;
+        shell.zoom = 1.0;
         let transfer = match shell.login {
             Some(_) => Transfer::default(),
             None => Transfer::new(globals, seat.as_ref(), handle),
@@ -460,7 +463,7 @@ impl Desktop {
         // The compositor chooses the screen if nobody here knows which one is used.
         let smallest = || papers.clone().min_by_key(|pane| pane.size.0 * pane.size.1);
         if let Some(pane) = papers.clone().find(used).or_else(smallest) {
-            self.shell.screen = pane.size;
+            self.shell.screen = pane.room();
         }
     }
 
@@ -528,6 +531,7 @@ impl Desktop {
         if self.staged != self.shell.stage {
             self.set_stage(handle);
         }
+        self.follow_letters(handle);
         self.show_papers(handle)?;
         self.follow_papers(handle)?;
         self.follow_icons(handle);
@@ -784,6 +788,7 @@ impl Desktop {
             if pane.next().is_none_or(|due| due > Instant::now()) {
                 continue;
             }
+            let pixels = pane.pixels();
             let Some(canvas) = &mut pane.canvas else { continue };
             let gpu = self.gpu.as_ref().ok_or("no graphics card")?;
             let frame = match canvas.target.get_current_texture() {
@@ -822,10 +827,10 @@ impl Desktop {
             };
             ui.ctx.theme = theme;
             let news = (std::mem::take(&mut pane.events), self.began.elapsed().as_secs_f64());
-            let (repaint, cursor, text) = paint(ui, &texture, (size, pane.scale as f32), news, &mut program);
+            let (repaint, cursor, text) = paint(ui, &texture, (size, pixels), news, &mut program);
             copied = text.or(copied);
             if let Some((_, ui)) = &mut borrowed {
-                forget(ui, size, pane.scale as f32);
+                forget(ui, size, pixels);
                 self.spare = borrowed;
             }
             if pane.spot.view == View::Icons {

@@ -22,8 +22,9 @@ mod startup;
 mod themes;
 
 use acts::idle_place;
+use facts::has_sounds;
 pub(super) use facts::keeps_recent;
-use facts::{has_sounds, text_size};
+pub(super) use facts::text_size;
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};

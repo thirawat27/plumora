@@ -108,7 +108,7 @@ impl Desktop {
         if before.places != face.places {
             let region = self.compositor.create_region(handle, ());
             for place in &face.places {
-                let (from, size) = (place.min, place.size());
+                let (from, size) = (place.min * pane.layer.zoom, place.size() * pane.layer.zoom);
                 region.add(from.x as i32, from.y as i32, size.x.ceil() as i32, size.y.ceil() as i32);
             }
             pane.surface.set_input_region(Some(&region));
