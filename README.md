@@ -11,7 +11,7 @@
 
 ## Showcase
 
-All pictures are of the running desktop, in Thai unless they say something else.
+All pictures are of the running desktop, in English unless they say something else.
 
 <table>
 <tr>
@@ -23,7 +23,7 @@ All pictures are of the running desktop, in Thai unless they say something else.
 <td width="50%"><img src="docs/screenshots/search.png" alt="The search has the result of a sum"><br>Type to find a program, a file or a setting, or to do a sum</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/panel.png" alt="The control panel, with the Thai calendar"><br>The panel, with the calendar of your language</td>
+<td width="50%"><img src="docs/screenshots/panel.png" alt="The control panel, with the calendar"><br>The panel, with the calendar of your language</td>
 <td width="50%"><img src="docs/screenshots/notices.png" alt="Three messages"><br>Messages, each with an icon of its own</td>
 </tr>
 <tr>
