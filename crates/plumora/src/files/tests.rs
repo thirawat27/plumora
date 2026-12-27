@@ -369,6 +369,20 @@ fn a_folder_that_is_there_twice_is_not_copied_into_itself() {
 
 #[test]
 fn a_very_deep_folder_is_copied() {
+    // A limit holds for the whole program, and with it for the other tests: so this one is a program of its own.
+    if std::env::var_os("PLUMORA_FEW_FILES").is_none() {
+        let own = std::env::current_exe().unwrap();
+        let words = ["--exact", "files::tests::a_very_deep_folder_is_copied", "--nocapture"];
+        let done =
+            std::process::Command::new(own).args(words).env("PLUMORA_FEW_FILES", "1").output().unwrap();
+        let said = String::from_utf8_lossy(&done.stdout);
+        assert!(
+            done.status.success() && said.contains("1 passed"),
+            "{said}{}",
+            String::from_utf8_lossy(&done.stderr)
+        );
+        return;
+    }
     let room = Room::new("deep");
     let mut path = room.0.join("from");
     while path.as_os_str().len() < 3900 {

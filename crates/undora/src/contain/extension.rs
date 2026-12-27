@@ -47,7 +47,8 @@ const EACH: [(i32, u64); 4] = [(1, 64 * MEGABYTE), (2, 512 * MEGABYTE), (4, 0), 
 const PROCESSES: (i32, u64) = (6, 32);
 
 unsafe extern "C" {
-    fn setrlimit64(resource: i32, limit: *const [u64; 2]) -> i32;
+    // Not `setrlimit64`, which the C library of the package has not. With 64 bits both are the same.
+    fn setrlimit(resource: i32, limit: *const [u64; 2]) -> i32;
     fn nice(more: i32) -> i32;
     fn prctl(option: i32, ...) -> i32;
 }
@@ -103,7 +104,7 @@ pub fn limit(words: &[&str], is_room: bool) -> Result<String, String> {
     let [program, arguments @ ..] = words else { return Err("which program?".to_string()) };
     for (resource, most) in EACH.into_iter().chain(is_room.then_some(PROCESSES)) {
         // SAFETY: the kernel only reads two numbers.
-        if unsafe { setrlimit64(resource, &[most, most]) } != 0 {
+        if unsafe { setrlimit(resource, &[most, most]) } != 0 {
             return Err(format!("a limit cannot be set: {}", std::io::Error::last_os_error()));
         }
     }
