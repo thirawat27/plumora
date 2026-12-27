@@ -9,7 +9,10 @@ use std::process::Command;
 use std::sync::LazyLock;
 
 mod hands;
+pub mod pipes;
+pub mod plugged;
 mod screens;
+pub mod seat;
 mod sound;
 mod time;
 mod trash;
@@ -18,7 +21,7 @@ pub use hands::{Hands, INPUT, known_layouts};
 #[cfg(test)]
 pub use screens::Mode;
 pub use screens::{Screen, keep_screens, restore_screens, screens, set_screens, wake_screens};
-pub use sound::{Device, hearing, sound_devices};
+pub use sound::{hearing, playing, sound_devices};
 pub use time::{is_clock_right, offset_of, zone, zones};
 pub use trash::{delete_old_trash, is_old_trash_deleted};
 

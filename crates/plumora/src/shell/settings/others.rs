@@ -1,5 +1,6 @@
 //! The settings that are not in the files `style` and `hands`, and what the pages take from all tables.
 
+use super::sounds::{OF_EVENTS, event_of, set_event};
 use super::*;
 use crate::setting::Place::{First, More};
 use crate::setting::{About, Kind, Label, Limits, Place, Setting, Then, find};
@@ -33,6 +34,18 @@ const fn about(name: &'static str, word: Word, act: Act, places: &'static [Place
 
 fn yes(on: bool) -> String {
     if on { "yes" } else { "no" }.to_string()
+}
+
+/// The sound for one of `EVENTS`. It has a list, and for programs it is `usual`, `none` or a file.
+const fn event<const EVENT: usize>(name: &'static str) -> Other {
+    let act = Act::Event(EVENT as u8);
+    Other {
+        setting: Setting {
+            about: about(name, OF_EVENTS[EVENT].0, act, &[More(Page::Sound)]),
+            kind: Kind::Own(set_event::<EVENT>, event_of::<EVENT>),
+        },
+        now: Some(sounds::event::<EVENT>),
+    }
 }
 
 pub(in crate::shell) static OTHERS: &[Other] = &[
@@ -174,6 +187,15 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
         },
         now: None,
     },
+    event::<0>("sound-message"),
+    event::<1>("sound-login"),
+    event::<2>("sound-logout"),
+    event::<3>("sound-plugged"),
+    event::<4>("sound-unplugged"),
+    event::<5>("sound-battery"),
+    event::<6>("sound-picture"),
+    event::<7>("sound-volume"),
+    event::<8>("sound-timer"),
 ];
 
 /// What there is to know about every setting of the three tables.

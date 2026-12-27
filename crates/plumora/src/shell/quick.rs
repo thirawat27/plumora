@@ -20,6 +20,8 @@ impl Shell {
         self.tiles(ui, area);
         self.buttons(ui, area, area.min.y + 122.0);
         let top = self.sliders(ui, area, area.min.y + 258.0) + 36.0;
+        self.show_who_watches(ui, area, top);
+        let top = top + self.height_of_watchers();
         self.follow_media(ui);
         self.show_media(ui, area, top);
         let top = top + self.media_height() + 12.0;
@@ -126,10 +128,16 @@ impl Shell {
         let r = spot(ui, "sound", sign, false);
         ui.painter().icon(sign.center(), 19.0, self.volume_icon(), color);
         if r.clicked {
-            self.open = None;
-            run(&["pavucontrol"]);
+            self.mute_way(false);
         }
-        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 48.0, 32.0));
+        let end = self.turn(area, rect(area.max.x - 32.0, top + 2.0, 32.0, 32.0));
+        let r = spot(ui, "more sound", end, false);
+        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        ui.painter().icon(end.center(), 16.0, way, color);
+        if r.clicked {
+            self.show_settings(settings::Page::Sound);
+        }
+        let place = self.turn(area, rect(area.min.x + 44.0, top + 2.0, area.width() - 80.0, 32.0));
         self.slide_volume(ui, place);
         if self.brightness.is_some() {
             top += 44.0;
@@ -162,9 +170,8 @@ impl Shell {
     }
 
     fn slide_volume(&mut self, ui: &mut Ui, place: Rect) {
-        let (mut level, label) = (self.volume, self.say(Word::Volume));
-        ui.at(Id::new("slider"), place, |ui| ui.add(Slider::new(label, &mut level, 0.0..=1.0)));
-        if level != self.volume {
+        let what = (self.say(Word::Volume), self.volume);
+        if let Some(level) = self.slide_sound(ui, place, "slider", what) {
             self.set_volume(level);
         }
     }

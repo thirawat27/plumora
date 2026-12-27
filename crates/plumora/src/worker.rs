@@ -45,6 +45,24 @@ impl Default for Worker {
     }
 }
 
+/// A way to the shell for a thread that has something new again and again.
+pub struct Line {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+/// The lane of all lines. Nobody asks for anything there, so that everything in it is told.
+const LINES: &str = "lines";
+
+impl Line {
+    /// Whether the desktop is still there.
+    pub fn tell(&self, tell: impl FnOnce(&mut Shell) + Send + 'static) -> bool {
+        let is_heard = self.sender.send((LINES.to_string(), 0, Box::new(tell))).is_ok();
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+        is_heard
+    }
+}
+
 fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
     lanes.lock().unwrap_or_else(|error| error.into_inner())
 }
@@ -91,6 +109,12 @@ impl Worker {
     /// Does something of which nobody needs to hear.
     pub fn tell(&self, lane: &str, work: impl FnOnce() + Send + 'static) {
         self.ask(lane, work, |_, ()| {});
+    }
+
+    pub fn line(&self) -> Line {
+        open(&self.lanes).entry(LINES.to_string()).or_default();
+        let button = self.bell.as_ref().map(|(button, _)| button.clone());
+        Line { sender: self.sender.clone(), button }
     }
 
     /// Whether something is still done in a lane.
@@ -199,6 +223,16 @@ mod tests {
         answer(&shell, false);
         shell.worker.forget("look");
         assert!(!shell.hear() && shell.dark);
+    }
+
+    #[test]
+    fn everything_on_a_line_is_told() {
+        let mut shell = Shell::default();
+        let line = shell.worker.line();
+        assert!(line.tell(|shell| shell.here += 1) && line.tell(|shell| shell.here += 1));
+        assert!(shell.hear() && shell.here == 2);
+        drop(shell);
+        assert!(!line.tell(|_| {}));
     }
 
     #[test]

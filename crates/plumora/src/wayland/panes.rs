@@ -76,7 +76,7 @@ impl Desktop {
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
             View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
             // In the middle.
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => {
+            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page | View::Leave => {
                 (Layer::Overlay, Anchor::empty())
             }
             View::Overview => (Layer::Top, Anchor::all()),
@@ -132,6 +132,7 @@ impl Desktop {
             | View::Emoji
             | View::Sheet
             | View::Page
+            | View::Leave
             | View::Settings => {
                 match view {
                     View::Choices => {

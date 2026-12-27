@@ -49,6 +49,7 @@ impl Shell {
                 run(&["sh", "-c", "exec wl-copy --type text/plain < /usr/share/undora/mcp.json"]);
                 self.settings.copied = true;
             }
+            Act::CopyReport => self.copy_report(),
             // Fewer rights need no password.
             Act::StopAi => run(&["undora", "ai", "stop"]),
             Act::AiLevel if index == 0 => run(&["undora", "ai", "stop"]),
@@ -152,19 +153,6 @@ impl Shell {
                 }
             }
             Act::Mirror => self.mirror(),
-            Act::Output | Act::Input => {
-                let devices = &mut self.settings.sound[usize::from(act == Act::Input)];
-                let Some(number) = devices.get(index).map(|device| device.number.clone()) else { return };
-                devices.iter_mut().enumerate().for_each(|(place, device)| device.chosen = place == index);
-                let choose = move || {
-                    apps::call(&["wpctl", "set-default", &number]);
-                    system::hearing()
-                };
-                self.worker.ask("device", choose, |shell, hearing| {
-                    shell.settings.hearing = hearing;
-                    shell.listen();
-                });
-            }
             Act::Key(key) => {
                 let app = index.checked_sub(1).and_then(|index| self.apps.get(index));
                 let id = app.map(|app| app.id.clone()).unwrap_or_default();
@@ -220,8 +208,8 @@ impl Shell {
                 run(&["gsettings", "set", PRIVACY, "remember-recent-files", value]);
             }
             Act::Board => self.toggle_board(),
-            // These are slid.
-            _ => {}
+            // The others are slid.
+            _ => self.choose_sound(act, index),
         }
     }
 
@@ -241,15 +229,8 @@ impl Shell {
         let value = (least + place * (most - least)).round() as u32;
         let own = &mut self.settings;
         match act {
-            Act::Volume => self.set_volume(place),
             // A black screen would hide the way back.
             Act::Brightness => self.set_brightness(place.max(DARKEST)),
-            Act::Hearing => {
-                own.hearing = Some(place);
-                self.worker.tell("hearing", move || {
-                    apps::call(&["wpctl", "set-volume", "@DEFAULT_AUDIO_SOURCE@", &format!("{place:.2}")]);
-                });
-            }
             Act::Speed => {
                 own.hands.speed = place * 2.0 - 1.0;
                 self.later(act);

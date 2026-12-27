@@ -99,11 +99,22 @@ const OF_THE_SYSTEM: [Word; 15] = [
 /// What a page has beside the settings of the tables, for the search.
 const BESIDE: [(Page, &[Word]); 16] = [
     (Page::Windows, &[Word::Stage]),
-    (Page::About, &[Word::ComputerName]),
+    (Page::About, &[Word::ComputerName, Word::CopyReport]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),
     (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
-    (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
+    (
+        Page::Sound,
+        &[
+            Word::PlayOn,
+            Word::Microphone,
+            Word::ListenWith,
+            Word::Mixer,
+            Word::SoundBalance,
+            Word::TestSpeakers,
+            Word::SoundPort,
+        ],
+    ),
     (Page::Connections, &[Word::Network, Word::Bluetooth, Word::Printers]),
     (Page::Phones, &[Word::ConnectDevices, Word::PairAndSend]),
     (

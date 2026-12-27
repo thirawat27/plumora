@@ -1,5 +1,6 @@
 //! The start menu: the programs, and what the search finds besides them.
 
+use super::leave::End;
 use super::*;
 use crate::find;
 use crate::units;
@@ -56,6 +57,13 @@ impl Shelf {
             Self::Of(group) => group.name(),
         }
     }
+}
+
+/// What the foot of the menu does to end.
+#[derive(Clone, Copy)]
+enum Out {
+    Run(&'static [&'static str]),
+    End(End),
 }
 
 /// What the search finds besides programs.
@@ -316,15 +324,15 @@ impl Shell {
             return;
         }
         if self.ending {
-            const WAYS: [(Icon, Word, &[&str]); 5] = [
-                (icons::LOCK, Word::Lock, &["plumora-lock"]),
-                (icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
-                (icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
-                (icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
-                (icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
+            const WAYS: [(Icon, Word, Out); 5] = [
+                (icons::LOCK, Word::Lock, Out::Run(&["plumora-lock"])),
+                (icons::SIGN_OUT, Word::LogOut, Out::End(End::LogOut)),
+                (icons::MOON, Word::Sleep, Out::Run(&["systemctl", "suspend"])),
+                (icons::REFRESH, Word::Restart, Out::End(End::Restart)),
+                (icons::POWER, Word::ShutDown, Out::End(End::ShutDown)),
             ];
             let width = area.width() / WAYS.len() as f32;
-            for (index, (icon, word, command)) in WAYS.into_iter().enumerate() {
+            for (index, (icon, word, way)) in WAYS.into_iter().enumerate() {
                 let place = rect(area.min.x + width * index as f32, area.min.y, width - 6.0, area.height());
                 let place = self.turn(area, place);
                 let r = spot(ui, ("end", index), place, false);
@@ -333,9 +341,14 @@ impl Shell {
                 let text = rect(place.min.x + 36.0, place.min.y, width - 46.0, place.height());
                 let style = TextStyle::new(13.0).max_lines(2);
                 self.write(ui, self.turn(place, text), self.say(word), style, color);
-                if r.clicked {
-                    self.open = None;
-                    run(command);
+                match way {
+                    Out::Run(command) if r.clicked => {
+                        self.open = None;
+                        run(command);
+                    }
+                    // The other button of the mouse asks without hurry.
+                    Out::End(end) if r.clicked || r.secondary_clicked => self.leave(end, !r.clicked),
+                    _ => {}
                 }
             }
             return;
@@ -352,6 +365,7 @@ impl Shell {
             ui.painter().icon(place.center(), 19.0, icon, color);
             if r.clicked && index == 0 {
                 self.ending = true;
+                self.ask_ways_out();
             } else if r.clicked {
                 self.toggle(View::Settings);
             }

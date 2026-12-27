@@ -1,11 +1,12 @@
 //! What plays: the panel shows and changes it, and so do the keys for it.
 
+use super::players::Song;
 use super::*;
 use serde_json::Value;
 use std::time::Instant;
 
-/// How often the panel asks while it is open.
-const PAUSE: Duration = Duration::from_secs(2);
+/// The players say by themselves what changes. This is for one that forgets it.
+const PAUSE: Duration = Duration::from_secs(30);
 /// How long a player may take to do what a button says, before it is asked how it is now.
 const MOMENT: Duration = Duration::from_millis(400);
 /// How high the card is, and the space above it.
@@ -13,9 +14,9 @@ const CARD: f32 = 56.0;
 const SPACE: f32 = 10.0;
 
 // The names of MPRIS, which players of all kinds follow.
-const START: &str = "org.mpris.MediaPlayer2.";
-const PLACE: &str = "/org/mpris/MediaPlayer2";
-const PLAYER: &str = "org.mpris.MediaPlayer2.Player";
+pub(super) const START: &str = "org.mpris.MediaPlayer2.";
+pub(super) const PLACE: &str = "/org/mpris/MediaPlayer2";
+pub(super) const PLAYER: &str = "org.mpris.MediaPlayer2.Player";
 
 /// What the panel knows about the players.
 #[derive(Default)]
@@ -29,10 +30,10 @@ pub struct Media {
 
 /// A program that plays something, or could.
 #[derive(Clone, Debug, Default, PartialEq)]
-struct Player {
+pub(super) struct Player {
     /// Its name on the bus.
-    name: String,
-    playing: bool,
+    pub name: String,
+    pub playing: bool,
     title: String,
     artist: String,
     can_go_back: bool,
@@ -50,7 +51,7 @@ pub fn change(words: &[String]) -> Option<Result<(), Box<dyn std::error::Error>>
         "previous" => "Previous",
         _ => return None,
     };
-    let done = player().ok_or("no program plays anything".to_string()).and_then(|player| {
+    let done = players().0.ok_or("no program plays anything".to_string()).and_then(|player| {
         let answer = call(&[&player.name, PLACE, PLAYER, deed]);
         answer.map(drop).ok_or_else(|| format!("{} does not answer", player.name))
     });
@@ -58,29 +59,33 @@ pub fn change(words: &[String]) -> Option<Result<(), Box<dyn std::error::Error>>
 }
 
 /// Asks a program on the bus of the person. One that hangs is not waited for, and none is started.
-fn call(words: &[&str]) -> Option<String> {
+pub(super) fn call(words: &[&str]) -> Option<String> {
     let start = ["busctl", "--user", "--json=short", "--timeout=1", "--auto-start=no", "call"];
     crate::system::ask(&[&start, words].concat())
 }
 
-/// The player that the buttons and the keys are for.
-fn player() -> Option<Player> {
+/// The player that the buttons and the keys are for, and all of them with what they play.
+fn players() -> (Option<Player>, Vec<(Player, Song)>) {
     let bus = "org.freedesktop.DBus";
-    let names = read_names(&call(&[bus, "/org/freedesktop/DBus", bus, "ListNames"])?);
+    let names = call(&[bus, "/org/freedesktop/DBus", bus, "ListNames"]);
+    let names = names.map(|answer| read_names(&answer)).unwrap_or_default();
     let about = |name: &String| {
         let all = call(&[name, PLACE, "org.freedesktop.DBus.Properties", "GetAll", "s", PLAYER])?;
-        read_player(name, &all)
+        Some((read_player(name, &all)?, Song::read(&all)?))
     };
+    let all: Vec<(Player, Song)> = names.iter().filter_map(about).collect();
     // A key starts a program of its own, so that the last one is remembered in a file.
     let file = crate::socket().map(|socket| socket.with_file_name("undora-player"));
     let last = file.as_ref().and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default();
-    let player = choose(names.iter().filter_map(about).collect(), &last)?;
-    if let Some(file) = file.filter(|_| player.playing && player.name != last)
+    let player = choose(all.iter().map(|(player, _)| player.clone()).collect(), &last);
+    if let (Some(file), Some(player)) = (file, &player)
+        && player.playing
+        && player.name != last
         && let Err(error) = std::fs::write(&file, &player.name)
     {
         eprintln!("{}: {error}", file.display());
     }
-    Some(player)
+    (player, all)
 }
 
 /// The one that is heard, else the one that was heard last: what a key has paused goes on with the
@@ -125,14 +130,24 @@ fn read_player(name: &str, answer: &str) -> Option<Player> {
 
 /// The name of a file without its ending, which says more than nothing about a song without a title.
 fn file_name(address: &str) -> Option<String> {
-    let mut rest = address.strip_prefix("file://")?.rsplit('/').next()?.bytes();
+    let name = decoded(address.strip_prefix("file://")?.rsplit('/').next()?)?;
+    Some(name.rsplit_once('.').map_or(name.as_str(), |(name, _)| name).to_string())
+}
+
+/// The file on this computer that an address means.
+pub(super) fn file_path(address: &str) -> Option<PathBuf> {
+    let path = PathBuf::from(decoded(address.strip_prefix("file://")?)?);
+    path.is_absolute().then_some(path)
+}
+
+fn decoded(text: &str) -> Option<String> {
+    let mut rest = text.bytes();
     let mut name = Vec::new();
     while let Some(byte) = rest.next() {
         let mut digit = || char::from(rest.next()?).to_digit(16);
         name.push(if byte == b'%' { (digit()? * 16 + digit()?) as u8 } else { byte });
     }
-    let name = String::from_utf8(name).ok()?;
-    Some(name.rsplit_once('.').map_or(name.as_str(), |(name, _)| name).to_string())
+    String::from_utf8(name).ok()
 }
 
 /// One line of a text that any page of the web can have written, without signs that turn its
@@ -146,31 +161,41 @@ fn clean(text: &str) -> String {
     text.chars().take(LONGEST).collect()
 }
 
+impl Media {
+    /// The name of the player on the card, on the bus.
+    pub(super) fn player_name(&self) -> Option<&str> {
+        self.player.as_ref().map(|player| player.name.as_str())
+    }
+}
+
 impl Shell {
     /// How much higher the panel is for the card.
     pub(super) fn media_height(&self) -> f32 {
-        if self.media.player.is_some() { CARD + SPACE } else { 0.0 }
+        if self.media.player.is_some() { self.height_of_card(CARD) + SPACE } else { 0.0 }
     }
 
     /// Asks who plays, when the panel opens and as long as it is open.
     pub(super) fn follow_media(&mut self, ui: &mut Ui) {
         if self.open != Some(View::Quick) {
-            return;
+            return self.forget_players();
         }
         let now = Instant::now();
         let mut due = self.media.due.unwrap_or(now);
         if due <= now {
             due = now + PAUSE;
             // An answer that comes after the next question would never be heard.
-            if !self.worker.is_busy("media") {
-                self.worker.ask("media", player, Self::hear_player);
+            self.hear_players_change();
+            if self.worker.is_busy("media") {
+                due = now + MOMENT;
+            } else {
+                self.worker.ask("media", players, Self::hear_players);
             }
         }
         self.media.due = Some(due);
         ui.ctx.request_repaint_after(due - now);
     }
 
-    fn hear_player(&mut self, player: Option<Player>) {
+    pub(super) fn hear_player(&mut self, player: Option<Player>) {
         self.media.resized |= self.media.player.is_some() != player.is_some();
         self.media.player = player;
     }
@@ -179,13 +204,18 @@ impl Shell {
     pub(super) fn show_media(&mut self, ui: &mut Ui, area: Rect, top: f32) {
         let Some(player) = &self.media.player else { return };
         let (color, quiet, ground) = (ui.surface.text(), ui.surface.secondary(), ui.surface.fill());
-        let card = rect(area.min.x, top + SPACE, area.width(), CARD);
-        ui.painter().fill(card, 12.0, ground);
+        let all = rect(area.min.x, top + SPACE, area.width(), self.height_of_card(CARD));
+        ui.painter().fill(all, 12.0, ground);
+        let card = rect(all.min.x, all.min.y, all.width(), CARD);
+        let names = rect(card.min.x, card.min.y, card.width() - 3.0 * 36.0 - 12.0, CARD);
+        let unfolds = self.can_unfold(CARD) && spot(ui, "card", self.turn(card, names), false).clicked;
+        let start = if self.has_cover() { 58.0 } else { 14.0 };
+        self.show_cover(ui, card);
 
         const SIDE: f32 = 36.0;
         let buttons = rect(card.max.x - 8.0 - 3.0 * SIDE, card.min.y + 10.0, 3.0 * SIDE, SIDE);
         let line = |top: f32, height: f32| {
-            let left = card.min.x + 14.0;
+            let left = card.min.x + start;
             self.turn(card, rect(left, card.min.y + top, buttons.min.x - 8.0 - left, height))
         };
         let title = if player.title.is_empty() { self.say(Word::Music) } else { &player.title };
@@ -214,8 +244,14 @@ impl Shell {
             }
             ui.painter().icon(place.center(), 19.0, icon, if can { color } else { color.fade(0.35) });
         }
+        let playing = player.playing;
         if let Some(deed) = pressed {
             self.press_media(deed);
+            ui.ctx.request_repaint();
+        }
+        self.show_song(ui, all, playing, CARD);
+        if unfolds {
+            self.unfold_card();
             ui.ctx.request_repaint();
         }
     }

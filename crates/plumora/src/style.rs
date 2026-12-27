@@ -81,6 +81,12 @@ settings! {
     /// Whether the program of Xfce shows them, as it did before Plumora had its own.
     old_icons: bool = false => "old-icons", switch,
         Word::OldIcons, Act::OldIcons, [More(Page::Desk)], Then::Icons;
+    /// Whether the sound can become louder than what was recorded.
+    louder: bool = false => "louder", switch,
+        Word::Louder, Act::Louder, [First(Page::Sound)], Then::Nothing;
+    /// How many seconds there are to think again before the session ends. 0 is at once.
+    leave_time: u32 = 10 => "leave-time", number(0..=60, " s"),
+        Word::LeaveTime, Act::LeaveTime, [First(Page::Power)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -491,6 +497,8 @@ mod tests {
             outline: false,
             icons: 0,
             old_icons: true,
+            louder: true,
+            leave_time: 0,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -552,7 +560,7 @@ mod tests {
         let usual = Style::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
-        let later = "icons=medium\nold-icons=no\n";
+        let later = "icons=medium\nold-icons=no\nlouder=no\nleave-time=10\n";
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
         assert!(usual.contains(later));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));

@@ -11,7 +11,7 @@ pub struct Choice {
     on: bool,
 }
 
-enum Look {
+pub(super) enum Look {
     None,
     Program(Option<PathBuf>),
     Drawing(&'static str),
@@ -28,11 +28,11 @@ const BAR: f32 = 56.0;
 const FORM: f32 = 46.0;
 
 impl Choice {
-    fn new(name: String, on: bool) -> Self {
+    pub(super) fn new(name: String, on: bool) -> Self {
         Self { name, detail: String::new(), look: Look::None, on }
     }
 
-    fn with(self, look: Look, detail: impl Into<String>) -> Self {
+    pub(super) fn with(self, look: Look, detail: impl Into<String>) -> Self {
         Self { look, detail: detail.into(), ..self }
     }
 
@@ -67,15 +67,6 @@ impl Shell {
                 let modes = screen.modes.iter();
                 modes.map(|mode| Choice::new(mode.name(), Some(*mode) == screen.mode)).collect()
             }),
-            Act::Output | Act::Input => {
-                let look = if act == Act::Input { "microphone" } else { "sound" };
-                let devices = own.sound[usize::from(act == Act::Input)].iter();
-                devices
-                    .map(|device| {
-                        Choice::new(device.name.clone(), device.chosen).with(Look::Drawing(look), "")
-                    })
-                    .collect()
-            }
             Act::Layout => {
                 let is_on = |code: &str| {
                     own.hands.layouts.iter().any(|layout| layout.split('(').next() == Some(code))
@@ -140,7 +131,7 @@ impl Shell {
                     })
                     .collect()
             }),
-            _ => Vec::new(),
+            _ => self.sound_offers(act),
         }
     }
 

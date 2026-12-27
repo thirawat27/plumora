@@ -32,6 +32,7 @@ mod desk;
 mod emoji;
 mod frost;
 mod kept;
+pub mod leave;
 pub mod level;
 pub mod media;
 mod messages;
@@ -42,11 +43,14 @@ mod page;
 mod paper;
 mod parts;
 mod peek;
+mod players;
+mod privacy;
 mod quick;
 mod roll;
 pub mod settings;
 mod sheet;
 mod sky;
+mod sounds;
 mod stage;
 mod start;
 mod timer;
@@ -100,6 +104,8 @@ pub enum View {
     Level,
     /// A picture that a tool shows, such as a QR code.
     Card,
+    /// Whether the session shall really end.
+    Leave,
     /// What another program shows or asks.
     Page,
     /// Emoji to type.
@@ -221,6 +227,7 @@ pub struct Shell {
     shelf: Shelf,
     /// Whether the start menu asks how to end.
     ending: bool,
+    pub leaving: leave::Leaving,
     /// Whether the panel lists the messages in place of the calendar.
     reading: bool,
     messages: Vec<Message>,
@@ -232,7 +239,9 @@ pub struct Shell {
     turned: i64,
     volume: f32,
     muted: bool,
+    pub sound: sounds::Sound,
     pub media: media::Media,
+    players: players::Players,
     /// What connects the computer, if anything does.
     network: Option<Network>,
     battery: Option<(u32, bool)>,
@@ -307,6 +316,8 @@ impl Shell {
         let (dark, style) = (shell.dark, shell.style.clone());
         shell.worker.tell("look", move || look::keep_together(dark, &style));
         shell.take_old_size();
+        shell.follow_sounds();
+        shell.follow_plugs();
         shell
     }
 
@@ -361,11 +372,15 @@ impl Shell {
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
             View::Start => (620.0, 500.0),
-            View::Quick => {
-                (372.0, if self.brightness.is_some() { 670.0 } else { 626.0 } + self.media_height())
-            }
+            View::Quick => (
+                372.0,
+                if self.brightness.is_some() { 670.0 } else { 626.0 }
+                    + self.media_height()
+                    + self.height_of_watchers(),
+            ),
             View::Card => (420.0, 520.0),
             View::Page => self.page_size(),
+            View::Leave => self.leave_size(),
             View::Choices => self.choices_size(),
             View::Peek => (Self::PEEK.0 + 20.0, Self::PEEK.1 + 20.0),
             View::Settings => (920.0, 620.0),
@@ -469,6 +484,7 @@ impl Shell {
             View::Quick => ("quick", 16.0.into(), Self::quick),
             View::Card => ("card", 24.0.into(), Self::card),
             View::Page => ("page", page::EDGE.into(), Self::show_asked),
+            View::Leave => ("leave", 24.0.into(), Self::show_leave),
             View::Choices => ("choices", 8.0.into(), Self::show_choices),
             View::Peek => ("peek", 10.0.into(), Self::show_peek),
             View::Settings => ("settings", 20.0.into(), Self::settings),

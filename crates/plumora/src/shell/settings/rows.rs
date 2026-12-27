@@ -101,6 +101,7 @@ impl Shell {
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
+            Row::Sound(part) => self.show_sound_row(ui, place, number, part),
         }
     }
 
@@ -169,6 +170,7 @@ impl Shell {
         let drawing = match act {
             Act::Opener(kind) => PICTURES_OF_OPENERS.get(kind).copied(),
             Act::Startup => Some("startup"),
+            Act::Event(event) => sounds::OF_EVENTS.get(usize::from(event)).map(|(_, drawing)| *drawing),
             _ => None,
         };
         let end = if let Some(drawing) = drawing {
@@ -360,6 +362,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::Sound(part) => part.height(),
         _ => ROW,
     }
 }

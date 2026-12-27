@@ -13,7 +13,7 @@ pub struct App {
     pub id: String,
     pub name: String,
     /// The name without a language, by which many people search too.
-    english: String,
+    pub english: String,
     pub command: Vec<String>,
     pub terminal: bool,
     /// The picture of the program, as PNG.

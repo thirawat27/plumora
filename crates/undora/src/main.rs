@@ -16,7 +16,7 @@ use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, ExitCode};
 use undora_shared::dialog::or_tell;
-use undora_shared::{command, dialog, distro, layout, run, words};
+use undora_shared::{command, dialog, distro, events, layout, run, words};
 
 /// The rest of Undora OS, which the package `undora` brings.
 struct System<'a> {

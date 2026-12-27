@@ -8,8 +8,10 @@ mod lists;
 mod looks;
 mod others;
 mod pages;
+mod report;
 mod rows;
 mod screens;
+mod sounds;
 
 use acts::idle_place;
 use facts::{has_sounds, startup, text_size};
@@ -26,7 +28,7 @@ use super::*;
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, fonts, read_color, to_hex, write_color};
-use crate::system::{self, Device, Hands, Screen};
+use crate::system::{self, Hands, Screen};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
 
@@ -66,6 +68,8 @@ pub enum Act {
     Night,
     AiConnect,
     CopyConnection,
+    CopyReport,
+    LeaveTime,
     AiLevel,
     StopAi,
     Animations,
@@ -140,10 +144,17 @@ pub enum Act {
     Order,
     Mirror,
     Brightness,
-    Volume,
+    Louder,
     Output,
     Input,
-    Hearing,
+    /// The socket of the way out, or of the one in.
+    Port(bool),
+    /// How the card with this number works.
+    Profile(u32),
+    /// Where the program with this number plays.
+    PlayOn(u32),
+    /// A place in `EVENTS`.
+    Event(u8),
     Speed,
     Natural,
     Left,
@@ -215,6 +226,8 @@ enum Row {
     Level(Word, f32, String),
     /// A question that waits for an answer.
     Keep(u64),
+    /// Something about the sound.
+    Sound(sounds::Part),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -252,8 +265,6 @@ pub(super) struct Settings {
     /// How the screens were before the last change, until somebody says that it is good.
     before: Option<(Vec<Screen>, Instant)>,
     mirrors: bool,
-    sound: [Vec<Device>; 2],
-    hearing: Option<f32>,
     hands: Hands,
     idle: [u32; 3],
     openers: Vec<(Option<String>, Vec<String>)>,
@@ -265,6 +276,8 @@ pub(super) struct Settings {
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
+    /// The sounds for what happens, in the order of `EVENTS`.
+    events: [undora_shared::events::Sound; undora_shared::events::EVENTS.len()],
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
@@ -297,6 +310,8 @@ pub(super) struct Settings {
     ai_done: Vec<(String, String)>,
     /// Whether the connection for them was just copied.
     copied: bool,
+    /// Whether the report about the computer was.
+    reported: bool,
     powers: Vec<Power>,
     /// What is in use and all there is, of the memory and of the disk, in bytes.
     memory: Option<(u64, u64)>,
@@ -421,6 +436,9 @@ impl Shell {
     fn name_of_list(&self, act: Act) -> String {
         const OPENERS: [Word; 7] =
             [Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::TextFiles, Word::Pdf];
+        if let Some(name) = self.name_of_sound_list(act) {
+            return name;
+        }
         self.name(match act {
             Act::Mode => Word::Resolution,
             Act::Output => Word::PlayOn,

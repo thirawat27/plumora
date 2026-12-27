@@ -22,6 +22,7 @@ The programs that belong to the system, such as backups and trying a program out
   right-click it to keep it on the bar, open one more window or close it.
 - On the right are the network (with another sign for a cable than for Wi-Fi), the volume, the battery of a laptop and the
   time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
+- An orange sign appears while a program uses the microphone or the camera. The panel says which one.
 
 **The start menu** opens with the Super key. It lists the programs by category, and typing searches:
 
@@ -39,6 +40,13 @@ The programs that belong to the system, such as backups and trying a program out
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages that went by with "Do not
 disturb", the languages, the health of the computer, and the way to screenshots, screen recording and copying text.
+What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
+five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
+
+**Before the session ends** there are ten seconds to think again; "Power" in the settings changes that, and 0 ends it at
+once. Then the programs are asked to close. One that still has something to save, and one that must not be interrupted,
+is named: stay, or end anyway. The same question offers to restart into the firmware or another system, and to let
+somebody else log in beside you, where the computer can do that. Right-click the button to be asked without a countdown.
 
 **The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
 your nests, which are sets of programs that open together.
@@ -141,22 +149,22 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
-| Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
+| Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
 | Mouse and touchpad | Any colour and size for the pointer, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | A program for each of the keys Super+F1 to Super+F6, and the most used keys |
 | Connections | Network, Bluetooth, printers |
 | Phones and devices | Connect my devices |
-| Power | The energy mode, the battery, when the screen turns off, locks and sleeps, and what the lid and the power button do |
+| Power | The energy mode, the battery, when the screen turns off, locks and sleeps, what the lid and the power button do, and the time to think before the session ends |
 | Apps | Which program opens what, and what starts at the login |
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, the tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
-| Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
+| Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
-| About | The version, the hardware, the name of the computer and the author |
+| About | The version, the hardware, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
 
 ### The date as you like it
 

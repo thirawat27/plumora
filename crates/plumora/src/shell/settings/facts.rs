@@ -74,12 +74,8 @@ impl Shell {
                 });
             }
             Page::Sound => {
-                let ask = || (system::sound_devices(), system::hearing(), has_sounds());
-                return asked(self, page, ask, |shell, (devices, hearing, sounds)| {
-                    let own = &mut shell.settings;
-                    own.hearing = hearing.filter(|_| !devices[1].is_empty());
-                    (own.sound, own.sounds) = (devices, sounds);
-                });
+                self.read_events();
+                return asked(self, page, has_sounds, |shell, sounds| shell.settings.sounds = sounds);
             }
             Page::Mouse | Page::Keyboard | Page::Keys => own.hands = Hands::read(),
             Page::Phones => {
@@ -129,6 +125,7 @@ impl Shell {
             Page::About => {
                 let host = std::fs::read_to_string("/proc/sys/kernel/hostname").unwrap_or_default();
                 own.host = host.trim().to_string();
+                own.reported = false;
                 return asked(self, page, facts, |shell, facts| shell.settings.facts = facts);
             }
         }
