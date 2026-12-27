@@ -3,6 +3,23 @@ The new file src/undora.c has the rest: windows that arrange themselves, a stash
 and a swipe with three fingers. It needs wlroots.patch.
 Part of Undora OS, under the license of labwc (GPL-2.0-only).
 
+diff labwc-0.20.3.orig/include/action.h labwc-0.20.3/include/action.h
+--- labwc-0.20.3.orig/include/action.h
++++ labwc-0.20.3/include/action.h
+@@ -25,8 +25,13 @@
+ 
+ const char *action_get_str(struct action *action, const char *key,
+ 	const char *default_value);
++bool action_get_bool(struct action *action, const char *key, bool default_value);
+ bool action_is_valid(struct action *action);
+ bool action_is_show_menu(struct action *action);
++bool action_is_go_to_desktop(struct action *action);
++/* For the entry of a menu: what it would change now, and whether it can */
++bool action_is_done(struct action *action, struct view *view);
++bool action_can_be_done(struct action *action, struct view *view);
+ 
+ void action_arg_add_str(struct action *action, const char *key, const char *value);
+ void action_arg_add_actionlist(struct action *action, const char *key);
 diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.h
 --- labwc-0.20.3.orig/include/config/rcxml.h
 +++ labwc-0.20.3/include/config/rcxml.h
@@ -14,7 +31,7 @@ diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.
  
  #define BUTTON_MAP_MAX 16
  
-@@ -78,6 +79,15 @@
+@@ -78,6 +79,21 @@
  	bool xdg_shell_server_side_deco;
  	bool hide_maximized_window_titlebar;
  	int gap;
@@ -22,14 +39,61 @@ diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.
 +	/* <plumora>, see undora.h */
 +	enum undora_tiling undora_tiling;
 +	bool undora_animations;
-+	bool undora_swipe;
 +	bool undora_screens; /* have workspaces of their own */
 +	int undora_solid; /* windows without the focus, in percent */
-+	bool undora_corner; /* the first one of a screen opens the overview */
++
++	/* Also <plumora>, see plumora.h */
++	struct wl_list plumora_binds; /* struct plumora_bind.link */
++	int plumora_corner_delay; /* in milliseconds, as all of these */
++	int plumora_turn; /* for a window at the edge; 0 for never */
++	int plumora_switcher_delay;
++	bool plumora_wrap; /* after the last workspace comes the first */
++	bool plumora_quiet; /* no program takes the focus by itself */
 +
  	enum adaptive_sync_mode adaptive_sync;
  	enum tearing_mode allow_tearing;
  	enum render_bit_depth target_render_depth;
+diff labwc-0.20.3.orig/include/config/types.h labwc-0.20.3/include/config/types.h
+--- labwc-0.20.3.orig/include/config/types.h
++++ labwc-0.20.3/include/config/types.h
+@@ -112,6 +112,7 @@
+ enum cycle_osd_style {
+ 	CYCLE_OSD_STYLE_CLASSIC,
+ 	CYCLE_OSD_STYLE_THUMBNAIL,
++	CYCLE_OSD_STYLE_ICONS,
+ };
+ 
+ enum cycle_workspace_filter {
+diff labwc-0.20.3.orig/include/cycle.h labwc-0.20.3/include/cycle.h
+--- labwc-0.20.3.orig/include/cycle.h
++++ labwc-0.20.3/include/cycle.h
+@@ -166,5 +166,6 @@
+ 
+ extern struct cycle_osd_impl cycle_osd_classic_impl;
+ extern struct cycle_osd_impl cycle_osd_thumbnail_impl;
++extern struct cycle_osd_impl cycle_osd_icons_impl;
+ 
+ #endif // LABWC_CYCLE_H
+diff labwc-0.20.3.orig/include/foreign-toplevel/foreign.h labwc-0.20.3/include/foreign-toplevel/foreign.h
+--- labwc-0.20.3.orig/include/foreign-toplevel/foreign.h
++++ labwc-0.20.3/include/foreign-toplevel/foreign.h
+@@ -2,12 +2,16 @@
+ #ifndef LABWC_FOREIGN_TOPLEVEL_H
+ #define LABWC_FOREIGN_TOPLEVEL_H
+ 
++#include <stdbool.h>
++
+ struct view;
+ struct foreign_toplevel;
+ 
+ struct foreign_toplevel *foreign_toplevel_create(struct view *view);
+ void foreign_toplevel_set_parent(struct foreign_toplevel *toplevel,
+ 	struct foreign_toplevel *parent);
++void foreign_toplevel_set_marks(struct foreign_toplevel *toplevel,
++	bool wants_attention, bool is_away);
+ void foreign_toplevel_destroy(struct foreign_toplevel *toplevel);
+ 
+ #endif /* LABWC_FOREIGN_TOPLEVEL_H */
 diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
 --- labwc-0.20.3.orig/include/labwc.h
 +++ labwc-0.20.3/include/labwc.h
@@ -41,6 +105,26 @@ diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
  	struct wl_event_source *sigint_source;
  	struct wl_event_source *sigterm_source;
  	struct wl_event_source *sigchld_source;
+diff labwc-0.20.3.orig/include/menu/menu.h labwc-0.20.3/include/menu/menu.h
+--- labwc-0.20.3.orig/include/menu/menu.h
++++ labwc-0.20.3/include/menu/menu.h
+@@ -28,6 +28,8 @@
+ 	struct menu *submenu;
+ 	bool selectable;
+ 	bool use_markup;
++	bool is_hidden; /* it would do nothing now */
++	bool is_checked;
+ 	enum menuitem_type type;
+ 	int native_width;
+ 	struct wlr_scene_tree *tree;
+@@ -60,6 +62,7 @@
+ 	bool is_pipemenu_child;
+ 	bool align_left;
+ 	bool has_icons;
++	bool goes_left; /* its words are written from right to left */
+ 
+ 	/* Used to match a window-menu to the view that triggered it. */
+ 	struct view *triggered_by_view;  /* may be NULL */
 diff labwc-0.20.3.orig/include/output.h labwc-0.20.3/include/output.h
 --- labwc-0.20.3.orig/include/output.h
 +++ labwc-0.20.3/include/output.h
@@ -59,6 +143,96 @@ diff labwc-0.20.3.orig/include/output.h labwc-0.20.3/include/output.h
  	/* In output-relative scene coordinates */
  	struct wlr_box usable_area;
  
+diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
+--- labwc-0.20.3.orig/include/plumora.h
++++ labwc-0.20.3/include/plumora.h
+@@ -0,0 +1,86 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef LABWC_PLUMORA_H
++#define LABWC_PLUMORA_H
++
++/*
++ * What a person can tell labwc to do beside keys and buttons: the corners of a
++ * screen, gestures on a touchpad, and swipes from the edge of a touchscreen.
++ * Also windows that ask for attention instead of taking the focus.
++ */
++
++#include <libxml/tree.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <wayland-util.h>
++
++struct output;
++struct view;
++struct wlr_keyboard;
++struct wlr_keyboard_key_event;
++struct wlr_touch_down_event;
++struct wlr_touch_motion_event;
++struct wlr_touch_up_event;
++struct workspace;
++
++enum plumora_bind_type {
++	PLUMORA_CORNER, /* <corner place="top-left"> */
++	PLUMORA_GESTURE, /* <gesture fingers="3" direction="up"> */
++	PLUMORA_EDGE, /* <edge side="left">, of a touchscreen */
++};
++
++struct plumora_bind {
++	struct wl_list link; /* rc.plumora_binds */
++	enum plumora_bind_type type;
++	int fingers;
++	char where[16];
++	struct wl_list actions;
++};
++
++/* A later one takes the place of one before it. Without actions it ends that. */
++void plumora_fill_bind(xmlNode *node, enum plumora_bind_type type);
++void plumora_free_binds(void);
++void plumora_reconfigure(void);
++
++void plumora_pointer_moved(void);
++/* A window that was dragged to the edge has just come to this workspace */
++bool plumora_has_turned(void);
++
++/* These return true if the gesture is not for the program */
++bool plumora_swipe_begin(uint32_t fingers);
++bool plumora_swipe_update(double dx, double dy);
++bool plumora_swipe_end(bool cancelled);
++bool plumora_pinch_begin(uint32_t fingers);
++bool plumora_pinch_update(double scale);
++bool plumora_pinch_end(bool cancelled);
++bool plumora_hold_begin(uint32_t fingers);
++bool plumora_hold_end(void);
++
++/* The workspaces are beside each other while fingers move them */
++int plumora_shift(struct view *view);
++float plumora_strength(struct view *view);
++bool plumora_animate(void);
++/* Leaves everything where it was before the swipe */
++void plumora_stop_swipe(void);
++/* The fingers have brought the new workspace, so it needs no other movement */
++bool plumora_has_landed(void);
++
++bool plumora_touch_down(struct wlr_touch_down_event *event);
++bool plumora_touch_motion(struct wlr_touch_motion_event *event);
++bool plumora_touch_up(struct wlr_touch_up_event *event);
++
++/* A window is held without a button, as from its menu */
++void plumora_hold(struct view *view, bool resizes);
++/* Returns true if the key has moved it */
++bool plumora_handle_key(uint32_t keysym);
++
++void plumora_key_sent(struct wlr_keyboard *keyboard,
++	struct wlr_keyboard_key_event *event);
++/* Whether a new window gets the focus. One that does not asks for attention. */
++bool plumora_may_come(struct view *view);
++/* Whether a program that has not been used may take the focus */
++bool plumora_may_take_focus(struct view *view);
++void plumora_want_attention(struct view *view, bool wants);
++void plumora_view_activated(struct view *view);
++void plumora_tell_marks(void);
++
++#endif /* LABWC_PLUMORA_H */
 diff labwc-0.20.3.orig/include/ssd-internal.h labwc-0.20.3/include/ssd-internal.h
 --- labwc-0.20.3.orig/include/ssd-internal.h
 +++ labwc-0.20.3/include/ssd-internal.h
@@ -100,7 +274,7 @@ diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
 +
 +/*
 + * What Undora OS adds to labwc: windows that arrange themselves, a stash for
-+ * windows, movement, fading and gestures.
++ * windows, movement and fading.
 + */
 +
 +#include <stdbool.h>
@@ -156,6 +330,8 @@ diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
 +bool undora_switch(struct workspace *target, bool update_focus);
 +bool undora_activate(struct wlr_ext_workspace_handle_v1 *handle);
 +bool undora_is_shown(struct view *view);
++/* It is on a workspace that no screen shows */
++bool undora_is_away(struct view *view);
 +bool undora_has_osd(struct output *output);
 +/* The workspace on the screen of a window, or that with the pointer */
 +struct workspace *undora_workspace_of(struct view *view);
@@ -169,7 +345,10 @@ diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
 +void undora_output_back(struct view *view, struct output *output);
 +void undora_forget_output(struct output *output);
 +void undora_workspaces_changed(void);
-+void undora_workspace_goes(struct workspace *workspace);
++/* Another one takes its windows and its place on the screens */
++void undora_workspace_goes(struct workspace *workspace, struct workspace *heir);
++/* That of a screen, as other programs know it */
++struct workspace *undora_workspace_with(struct wlr_ext_workspace_handle_v1 *handle);
 +void undora_to_next_screen(struct view *view);
 +void undora_swap_screens(void);
 +/* The pointer and the keyboard go to the next screen */
@@ -186,16 +365,11 @@ diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
 +bool undora_is_frozen(struct output *output);
 +void undora_picture_shown(struct output *output);
 +
-+/* A swipe with three fingers. These return true if it is not for the program. */
-+bool undora_swipe_begin(uint32_t fingers);
-+bool undora_swipe_update(double dx, double dy);
-+bool undora_swipe_end(bool cancelled);
-+
 +#endif /* LABWC_UNDORA_H */
 diff labwc-0.20.3.orig/include/view.h labwc-0.20.3/include/view.h
 --- labwc-0.20.3.orig/include/view.h
 +++ labwc-0.20.3/include/view.h
-@@ -259,6 +259,20 @@
+@@ -259,6 +259,21 @@
  		struct lab_scene_rect *rect;
  	} resize_outlines;
  
@@ -211,6 +385,7 @@ diff labwc-0.20.3.orig/include/view.h labwc-0.20.3/include/view.h
 +		int from_x, from_y;
 +		int64_t moved_at, shown_at;
 +		float opacity;
++		bool wants_attention;
 +	} undora;
 +
  	struct mappable mappable;
@@ -227,18 +402,49 @@ diff labwc-0.20.3.orig/include/workspaces.h labwc-0.20.3/include/workspaces.h
  
  	struct wlr_ext_workspace_handle_v1 *ext_workspace;
  };
+@@ -26,6 +27,13 @@
+ void workspaces_osd_hide(struct seat *seat);
+ struct workspace *workspaces_find(struct workspace *anchor, const char *name,
+ 	bool wrap);
++/* What other programs may ask for */
++#define WORKSPACE_CAPABILITIES \
++	(EXT_WORKSPACE_HANDLE_V1_WORKSPACE_CAPABILITIES_ACTIVATE \
++	| EXT_WORKSPACE_HANDLE_V1_WORKSPACE_CAPABILITIES_REMOVE)
++
++/* Its windows go to the one before it, or after the first */
++void workspaces_remove(struct workspace *workspace);
+ void workspaces_reconfigure(void);
+ 
+ #endif /* LABWC_WORKSPACES_H */
+diff labwc-0.20.3.orig/include/xwayland.h labwc-0.20.3/include/xwayland.h
+--- labwc-0.20.3.orig/include/xwayland.h
++++ labwc-0.20.3/include/xwayland.h
+@@ -55,10 +55,11 @@
+ 	struct wl_listener set_window_type;
+ 	struct wl_listener set_icon;
+ 	struct wl_listener focus_in;
++	struct wl_listener set_hints;
++	struct wl_listener request_demands_attention;
+ 
+ 	/* Not (yet) implemented */
+ /*	struct wl_listener set_role; */
+-/*	struct wl_listener set_hints; */
+ 
+ 	/* Events coming in from the view itself */
+ 	struct {
 diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
 --- labwc-0.20.3.orig/src/action.c
 +++ labwc-0.20.3/src/action.c
-@@ -33,6 +33,7 @@
+@@ -33,6 +33,8 @@
  #include "ssd.h"
  #include "theme.h"
  #include "translate.h"
++#include "plumora.h"
 +#include "undora.h"
  #include "view.h"
  #include "workspaces.h"
  
-@@ -138,6 +139,15 @@
+@@ -138,6 +140,15 @@
  	X(ZOOM_IN, "ZoomIn") \
  	X(ZOOM_OUT, "ZoomOut") \
  	X(TOGGLE_SHOW_DESKTOP, "ToggleShowDesktop") \
@@ -254,7 +460,16 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  	X(WARP_CURSOR, "WarpCursor") \
  	X(HIDE_CURSOR, "HideCursor") \
  	X(DEBUG_TOGGLE_KEY_STATE_INDICATOR, "DebugToggleKeyStateIndicator")
-@@ -314,6 +324,7 @@
+@@ -261,7 +272,7 @@
+ 	return arg ? arg->value : default_value;
+ }
+ 
+-static bool
++bool
+ action_get_bool(struct action *action, const char *key, bool default_value)
+ {
+ 	struct action_arg_bool *arg = action_get_arg(action, key, LAB_ACTION_ARG_BOOL);
+@@ -314,6 +325,7 @@
  	case ACTION_TYPE_SNAP_TO_EDGE:
  	case ACTION_TYPE_GROW_TO_EDGE:
  	case ACTION_TYPE_SHRINK_TO_EDGE:
@@ -262,7 +477,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		if (!strcmp(argument, "direction")) {
  			bool tiled = (action->type == ACTION_TYPE_TOGGLE_SNAP_TO_EDGE
  					|| action->type == ACTION_TYPE_SNAP_TO_EDGE);
-@@ -639,6 +650,7 @@
+@@ -639,6 +651,7 @@
  	case ACTION_TYPE_SNAP_TO_EDGE:
  	case ACTION_TYPE_GROW_TO_EDGE:
  	case ACTION_TYPE_SHRINK_TO_EDGE:
@@ -270,7 +485,66 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		arg_name = "direction";
  		arg_type = LAB_ACTION_ARG_INT;
  		break;
-@@ -1122,6 +1134,9 @@
+@@ -676,6 +689,58 @@
+ 	return action->type == ACTION_TYPE_SHOW_MENU;
+ }
+ 
++bool
++action_is_go_to_desktop(struct action *action)
++{
++	return action->type == ACTION_TYPE_GO_TO_DESKTOP;
++}
++
++bool
++action_is_done(struct action *action, struct view *view)
++{
++	switch (action->type) {
++	case ACTION_TYPE_TOGGLE_MAXIMIZE:
++		return view->maximized == VIEW_AXIS_BOTH;
++	case ACTION_TYPE_TOGGLE_FULLSCREEN:
++		return view->fullscreen;
++	case ACTION_TYPE_TOGGLE_ALWAYS_ON_TOP:
++		return view->layer == VIEW_LAYER_ALWAYS_ON_TOP;
++	case ACTION_TYPE_TOGGLE_ALWAYS_ON_BOTTOM:
++		return view->layer == VIEW_LAYER_ALWAYS_ON_BOTTOM;
++	case ACTION_TYPE_TOGGLE_OMNIPRESENT:
++		return view->visible_on_all_workspaces;
++	case ACTION_TYPE_TOGGLE_SHADE:
++		return view->shaded;
++	default:
++		return false;
++	}
++}
++
++bool
++action_can_be_done(struct action *action, struct view *view)
++{
++	switch (action->type) {
++	case ACTION_TYPE_TOGGLE_OMNIPRESENT:
++		return wl_list_length(&server.workspaces.all) > 1;
++	case ACTION_TYPE_TO_NEXT_SCREEN: {
++		int count = 0;
++		struct output *output;
++		wl_list_for_each(output, &server.outputs, link) {
++			count += output_is_usable(output);
++		}
++		return count > 1;
++	}
++	case ACTION_TYPE_TOGGLE_SHADE:
++		return view->ssd && !view->fullscreen;
++	case ACTION_TYPE_MOVE:
++		return !view->fullscreen;
++	case ACTION_TYPE_RESIZE:
++		return !view->fullscreen && !view->shaded;
++	default:
++		return true;
++	}
++}
++
+ void
+ action_free(struct action *action)
+ {
+@@ -1122,6 +1187,9 @@
  				view_apply_natural_geometry(view);
  				break;
  			}
@@ -280,7 +554,30 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  			bool combine = action_get_bool(action, "combine", false);
  			view_snap_to_edge(view, edge, /*across_outputs*/ true,
  				combine);
-@@ -1365,8 +1380,9 @@
+@@ -1270,7 +1338,10 @@
+ 			 * set by button press handling. For keybind-triggered
+ 			 * Move, set it now from current cursor position.
+ 			 */
+-			if (view != server.seat.pressed.ctx.view) {
++			if (!ctx->view) {
++				/* From its menu */
++				plumora_hold(view, /* resizes */ false);
++			} else if (view != server.seat.pressed.ctx.view) {
+ 				interactive_set_grab_context(ctx);
+ 			}
+ 			interactive_begin(view, LAB_INPUT_STATE_MOVE,
+@@ -1291,7 +1362,9 @@
+ 			 * set by button press handling. For keybind-triggered
+ 			 * Resize, set it now from current cursor position.
+ 			 */
+-			if (view != server.seat.pressed.ctx.view) {
++			if (!ctx->view) {
++				plumora_hold(view, /* resizes */ true);
++			} else if (view != server.seat.pressed.ctx.view) {
+ 				interactive_set_grab_context(ctx);
+ 			}
+ 			interactive_begin(view, LAB_INPUT_STATE_RESIZE,
+@@ -1365,8 +1438,9 @@
  		 * removed the action during the initial parsing step as it is
  		 * a required argument for both SendToDesktop and GoToDesktop.
  		 */
@@ -291,7 +588,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		if (action->type == ACTION_TYPE_GO_TO_DESKTOP) {
  			bool toggle = action_get_bool(action, "toggle", false);
  			if (target_workspace == server.workspaces.current
-@@ -1386,7 +1402,9 @@
+@@ -1386,7 +1460,9 @@
  				desktop_focus_topmost_view();
  			}
  		}
@@ -302,7 +599,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  			workspaces_switch_to(target_workspace,
  				/*update_focus*/ true);
  		}
-@@ -1596,6 +1614,41 @@
+@@ -1596,6 +1672,41 @@
  	case ACTION_TYPE_TOGGLE_SHOW_DESKTOP:
  		show_desktop_toggle();
  		break;
@@ -347,7 +644,28 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
 diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
 --- labwc-0.20.3.orig/src/config/rcxml.c
 +++ labwc-0.20.3/src/config/rcxml.c
-@@ -1191,6 +1191,22 @@
+@@ -32,6 +32,7 @@
+ #include "config/touch.h"
+ #include "cycle.h"
+ #include "labwc.h"
++#include "plumora.h"
+ #include "regions.h"
+ #include "ssd.h"
+ #include "translate.h"
+@@ -1161,6 +1162,12 @@
+ 		fill_font(node);
+ 	} else if (!strcasecmp(nodename, "map.tablet")) {
+ 		fill_tablet_button_map(node);
++	} else if (!strcasecmp(nodename, "corner.plumora")) {
++		plumora_fill_bind(node, PLUMORA_CORNER);
++	} else if (!strcasecmp(nodename, "gesture.plumora")) {
++		plumora_fill_bind(node, PLUMORA_GESTURE);
++	} else if (!strcasecmp(nodename, "edge.plumora")) {
++		plumora_fill_bind(node, PLUMORA_EDGE);
+ 
+ 	/* handle nodes without content, e.g. <keyboard><default /> */
+ 	} else if (!strcmp(nodename, "default.keyboard")) {
+@@ -1191,6 +1198,28 @@
  		} else {
  			rc.xdg_shell_server_side_deco = true;
  		}
@@ -359,31 +677,328 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
 +			: UNDORA_TILING_NONE;
 +	} else if (!strcasecmp(nodename, "animations.plumora")) {
 +		set_bool(content, &rc.undora_animations);
-+	} else if (!strcasecmp(nodename, "swipe.plumora")) {
-+		set_bool(content, &rc.undora_swipe);
 +	} else if (!strcasecmp(nodename, "screens.plumora")) {
 +		set_bool(content, &rc.undora_screens);
-+	} else if (!strcasecmp(nodename, "corner.plumora")) {
-+		set_bool(content, &rc.undora_corner);
++	} else if (!strcasecmp(nodename, "cornerDelay.plumora")) {
++		rc.plumora_corner_delay = CLAMP(atoi(content), 0, 5000);
++	} else if (!strcasecmp(nodename, "turn.plumora")) {
++		rc.plumora_turn = CLAMP(atoi(content), 0, 5000);
++	} else if (!strcasecmp(nodename, "switcherDelay.plumora")) {
++		rc.plumora_switcher_delay = CLAMP(atoi(content), 0, 5000);
++	} else if (!strcasecmp(nodename, "wrap.plumora")) {
++		set_bool(content, &rc.plumora_wrap);
++	} else if (!strcasecmp(nodename, "quiet.plumora")) {
++		set_bool(content, &rc.plumora_quiet);
 +	} else if (!strcasecmp(nodename, "solid.plumora")) {
 +		rc.undora_solid = CLAMP(atoi(content), 20, 100);
  	} else if (!strcmp(nodename, "gap.core")) {
  		rc.gap = atoi(content);
  	} else if (!strcasecmp(nodename, "adaptiveSync.core")) {
-@@ -1646,6 +1662,13 @@
+@@ -1344,6 +1373,8 @@
+ 			rc.window_switcher.osd.style = CYCLE_OSD_STYLE_CLASSIC;
+ 		} else if (!strcasecmp(content, "thumbnail")) {
+ 			rc.window_switcher.osd.style = CYCLE_OSD_STYLE_THUMBNAIL;
++		} else if (!strcasecmp(content, "icons")) {
++			rc.window_switcher.osd.style = CYCLE_OSD_STYLE_ICONS;
+ 		} else {
+ 			wlr_log(WLR_ERROR, "Invalid windowSwitcher style '%s': "
+ 				"should be one of classic|thumbnail", content);
+@@ -1563,6 +1594,7 @@
+ 		wl_list_init(&rc.window_switcher.osd.fields);
+ 		wl_list_init(&rc.window_rules);
+ 		wl_list_init(&rc.touch_configs);
++		wl_list_init(&rc.plumora_binds);
+ 	}
+ 	has_run = true;
+ 
+@@ -1646,6 +1678,16 @@
  	rc.resize_corner_range = -1;
  	rc.resize_minimum_area = 8;
  
 +	rc.undora_tiling = UNDORA_TILING_NONE;
 +	rc.undora_animations = false;
-+	rc.undora_swipe = false;
 +	rc.undora_screens = false;
 +	rc.undora_solid = 100;
-+	rc.undora_corner = false;
++	rc.plumora_corner_delay = 0;
++	rc.plumora_turn = 0;
++	rc.plumora_switcher_delay = 0;
++	rc.plumora_wrap = false;
++	rc.plumora_quiet = false;
 +
  	rc.workspace_config.popuptime = INT_MIN;
  	rc.workspace_config.min_nr_workspaces = 1;
  
+@@ -2168,6 +2210,8 @@
+ 		zfree(w);
+ 	}
+ 
++	plumora_free_binds();
++
+ 	regions_destroy(NULL, &rc.regions);
+ 
+ 	clear_window_switcher_fields();
+diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
+--- labwc-0.20.3.orig/src/cycle/cycle.c
++++ labwc-0.20.3/src/cycle/cycle.c
+@@ -22,6 +22,23 @@
+ static bool init_cycle(struct cycle_filter filter);
+ static void update_cycle(void);
+ static void destroy_cycle(void);
++static void create_osd(void);
++
++/* Nothing is shown yet, so a short Alt+Tab only changes the window */
++static bool waits;
++static struct wl_event_source *wait_timer;
++
++static int
++handle_wait(void *data)
++{
++	if (waits && server.input_mode == LAB_INPUT_STATE_CYCLE) {
++		waits = false;
++		create_osd();
++		update_cycle();
++		cursor_update_focus();
++	}
++	return 0;
++}
+ 
+ static void
+ update_preview_outlines(struct view *view)
+@@ -162,9 +179,17 @@
+ 		return;
+ 	}
+ 
++	waits = rc.plumora_switcher_delay > 0;
+ 	if (!init_cycle(filter)) {
+ 		return;
+ 	}
++	if (waits) {
++		if (!wait_timer) {
++			wait_timer = wl_event_loop_add_timer(
++				server.wl_event_loop, handle_wait, NULL);
++		}
++		wl_event_source_timer_update(wait_timer, rc.plumora_switcher_delay);
++	}
+ 
+ 	struct view *active_view = server.active_view;
+ 	if (active_view && active_view->cycle_link.next) {
+@@ -259,6 +284,8 @@
+ 		return &cycle_osd_classic_impl;
+ 	case CYCLE_OSD_STYLE_THUMBNAIL:
+ 		return &cycle_osd_thumbnail_impl;
++	case CYCLE_OSD_STYLE_ICONS:
++		return &cycle_osd_icons_impl;
+ 	}
+ 	return NULL;
+ }
+@@ -422,8 +449,14 @@
+ 		return false;
+ 	}
+ 	server.cycle.filter = filter;
++	create_osd();
++	return true;
++}
+ 
+-	if (rc.window_switcher.osd.show) {
++static void
++create_osd(void)
++{
++	if (rc.window_switcher.osd.show && !waits) {
+ 		/* Create OSD */
+ 		uint64_t osd_outputs = get_outputs_by_filter(rc.window_switcher.osd.output_filter);
+ 		struct output *output;
+@@ -447,14 +480,15 @@
+ 				&osd_output->tree_destroy);
+ 		}
+ 	}
+-
+-	return true;
+ }
+ 
+ static void
+ update_cycle(void)
+ {
+ 	struct cycle_state *cycle = &server.cycle;
++	if (waits) {
++		return;
++	}
+ 
+ 	if (rc.window_switcher.osd.show) {
+ 		struct cycle_osd_output *osd_output;
+diff labwc-0.20.3.orig/src/cycle/meson.build labwc-0.20.3/src/cycle/meson.build
+--- labwc-0.20.3.orig/src/cycle/meson.build
++++ labwc-0.20.3/src/cycle/meson.build
+@@ -2,6 +2,7 @@
+   'cycle.c',
+   'osd-classic.c',
+   'osd-field.c',
++  'osd-icons.c',
+   'osd-scroll.c',
+   'osd-thumbnail.c',
+ )
+diff labwc-0.20.3.orig/src/cycle/osd-icons.c labwc-0.20.3/src/cycle/osd-icons.c
+--- labwc-0.20.3.orig/src/cycle/osd-icons.c
++++ labwc-0.20.3/src/cycle/osd-icons.c
+@@ -0,0 +1,159 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* The window switcher with nothing but icons, and the title of the chosen one */
++#include <assert.h>
++#include <wlr/types/wlr_output_layout.h>
++#include <wlr/types/wlr_scene.h>
++#include "common/buf.h"
++#include "common/font.h"
++#include "common/lab-scene-rect.h"
++#include "common/list.h"
++#include "common/mem.h"
++#include "common/scene-helpers.h"
++#include "config/rcxml.h"
++#include "cycle.h"
++#include "labwc.h"
++#include "node.h"
++#include "output.h"
++#include "scaled-buffer/scaled-font-buffer.h"
++#include "scaled-buffer/scaled-icon-buffer.h"
++#include "theme.h"
++#include "view.h"
++
++#define ICON 64
++#define ITEM (ICON + 24)
++/* Room for a title, even below a single icon */
++#define LEAST_WIDTH 320
++
++struct cycle_osd_icons_item {
++	struct cycle_osd_item base;
++	struct scaled_font_buffer *title;
++	struct lab_scene_rect *active_bg;
++};
++
++static struct cycle_osd_icons_item *
++create_item(struct cycle_osd_output *osd_output, struct view *view, int width, int title_y)
++{
++	struct theme *theme = rc.theme;
++	struct window_switcher_thumbnail_theme *switcher_theme =
++		&theme->osd_window_switcher_thumbnail;
++	struct cycle_osd_icons_item *item = znew(*item);
++	wl_list_append(&osd_output->items, &item->base.link);
++	struct wlr_scene_tree *tree =
++		lab_wlr_scene_tree_create(osd_output->items_tree);
++	node_descriptor_create(&tree->node, LAB_NODE_CYCLE_OSD_ITEM, NULL, item);
++	item->base.tree = tree;
++	item->base.view = view;
++
++	struct lab_scene_rect_options opts = {
++		.border_colors = (float *[1]) { switcher_theme->item_active_border_color },
++		.nr_borders = 1,
++		.border_width = switcher_theme->item_active_border_width,
++		.bg_color = switcher_theme->item_active_bg_color,
++		.width = ITEM,
++		.height = ITEM,
++	};
++	item->active_bg = lab_scene_rect_create(tree, &opts);
++
++	/* It takes the clicks */
++	lab_wlr_scene_rect_create(tree, ITEM, ITEM, (float[4]) {0});
++
++	struct scaled_icon_buffer *icon = scaled_icon_buffer_create(tree, ICON, ICON);
++	scaled_icon_buffer_set_view(icon, view);
++	wlr_scene_node_set_position(&icon->scene_buffer->node,
++		(ITEM - ICON) / 2, (ITEM - ICON) / 2);
++
++	struct buf buf = BUF_INIT;
++	cycle_osd_field_set_custom(&buf, view,
++		rc.window_switcher.osd.thumbnail_label_format);
++	item->title = scaled_font_buffer_create(osd_output->tree);
++	scaled_font_buffer_update(item->title, buf.data, width - 2 * switcher_theme->padding,
++		&rc.font_osd, theme->osd_label_text_color, theme->osd_bg_color);
++	buf_reset(&buf);
++	wlr_scene_node_set_position(&item->title->scene_buffer->node,
++		(width - item->title->width) / 2, title_y);
++	return item;
++}
++
++static void
++cycle_osd_icons_init(struct cycle_osd_output *osd_output)
++{
++	struct output *output = osd_output->output;
++	struct theme *theme = rc.theme;
++	struct window_switcher_thumbnail_theme *switcher_theme =
++		&theme->osd_window_switcher_thumbnail;
++	int padding = theme->osd_border_width + switcher_theme->padding;
++	int title_height = font_height(&rc.font_osd);
++
++	osd_output->tree = lab_wlr_scene_tree_create(output->cycle_osd_tree);
++	osd_output->items_tree = lab_wlr_scene_tree_create(osd_output->tree);
++
++	int screen_width, screen_height;
++	wlr_output_effective_resolution(output->wlr_output,
++		&screen_width, &screen_height);
++	int count = wl_list_length(&server.cycle.views);
++	assert(count > 0);
++	int cols = CLAMP((screen_width * 8 / 10 - 2 * padding) / ITEM, 1, count);
++	int rows = (count + cols - 1) / cols;
++	int visible = CLAMP((screen_height * 8 / 10 - 3 * padding - title_height) / ITEM,
++		1, rows);
++
++	int items_width = cols * ITEM, items_height = visible * ITEM;
++	int width = MAX(items_width, LEAST_WIDTH) + 2 * padding;
++	width = MIN(width, screen_width);
++	int height = items_height + title_height + 3 * padding;
++	int left = (width - items_width) / 2;
++
++	struct view *view;
++	int index = 0;
++	wl_list_for_each(view, &server.cycle.views, cycle_link) {
++		struct cycle_osd_icons_item *item = create_item(osd_output, view,
++			width, items_height + 2 * padding);
++		wlr_scene_node_set_position(&item->base.tree->node,
++			index % cols * ITEM + left, index / cols * ITEM + padding);
++		index++;
++	}
++
++	struct wlr_box bar_area = {
++		.x = left + items_width,
++		.y = padding,
++		.width = SCROLLBAR_W,
++		.height = items_height,
++	};
++	cycle_osd_scroll_init(osd_output, bar_area, ITEM, cols, rows, visible,
++		switcher_theme->item_active_border_color,
++		switcher_theme->item_active_bg_color);
++
++	struct lab_scene_rect_options bg_opts = {
++		.border_colors = (float *[1]) { theme->osd_border_color },
++		.nr_borders = 1,
++		.border_width = theme->osd_border_width,
++		.bg_color = theme->osd_bg_color,
++		.width = width,
++		.height = height,
++	};
++	struct lab_scene_rect *bg = lab_scene_rect_create(osd_output->tree, &bg_opts);
++	wlr_scene_node_lower_to_bottom(&bg->tree->node);
++
++	struct wlr_box box;
++	wlr_output_layout_get_box(server.output_layout, output->wlr_output, &box);
++	wlr_scene_node_set_position(&osd_output->tree->node,
++		box.x + (box.width - width) / 2, box.y + (box.height - height) / 2);
++}
++
++static void
++cycle_osd_icons_update(struct cycle_osd_output *osd_output)
++{
++	cycle_osd_scroll_update(osd_output);
++
++	struct cycle_osd_icons_item *item;
++	wl_list_for_each(item, &osd_output->items, base.link) {
++		bool active = item->base.view == server.cycle.selected_view;
++		wlr_scene_node_set_enabled(&item->active_bg->tree->node, active);
++		wlr_scene_node_set_enabled(&item->title->scene_buffer->node, active);
++	}
++}
++
++struct cycle_osd_impl cycle_osd_icons_impl = {
++	.init = cycle_osd_icons_init,
++	.update = cycle_osd_icons_update,
++};
 diff labwc-0.20.3.orig/src/desktop.c labwc-0.20.3/src/desktop.c
 --- labwc-0.20.3.orig/src/desktop.c
 +++ labwc-0.20.3/src/desktop.c
@@ -412,18 +1027,54 @@ diff labwc-0.20.3.orig/src/desktop.c labwc-0.20.3/src/desktop.c
  	}
  
  	/*
+diff labwc-0.20.3.orig/src/foreign-toplevel/foreign.c labwc-0.20.3/src/foreign-toplevel/foreign.c
+--- labwc-0.20.3.orig/src/foreign-toplevel/foreign.c
++++ labwc-0.20.3/src/foreign-toplevel/foreign.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #include "foreign-toplevel/foreign.h"
+ #include <assert.h>
++#include <wlr/types/wlr_foreign_toplevel_management_v1.h>
+ #include "common/mem.h"
+ #include "foreign-toplevel/ext-foreign.h"
+ #include "foreign-toplevel/wlr-foreign.h"
+@@ -35,6 +36,15 @@
+ }
+ 
+ void
++foreign_toplevel_set_marks(struct foreign_toplevel *toplevel, bool wants_attention, bool is_away)
++{
++	if (toplevel->wlr_toplevel.handle) {
++		wlr_foreign_toplevel_handle_v1_set_marks(
++			toplevel->wlr_toplevel.handle, wants_attention, is_away);
++	}
++}
++
++void
+ foreign_toplevel_destroy(struct foreign_toplevel *toplevel)
+ {
+ 	assert(toplevel);
 diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
 --- labwc-0.20.3.orig/src/input/cursor.c
 +++ labwc-0.20.3/src/input/cursor.c
-@@ -37,6 +37,7 @@
+@@ -37,6 +37,8 @@
  #include "ssd.h"
  #include "view.h"
  #include "xwayland.h"
++#include "plumora.h"
 +#include "undora.h"
  
  #if WLR_HAS_LIBINPUT_BACKEND
  	#include <wlr/backend/libinput.h>
-@@ -543,6 +544,7 @@
+@@ -305,6 +307,7 @@
+ 
+ 	view_move(view, x, y);
+ 	overlay_update(&server.seat);
++	plumora_pointer_moved();
+ }
+ 
+ static void
+@@ -543,6 +546,7 @@
  	struct seat *seat = &server.seat;
  	struct wlr_seat *wlr_seat = seat->wlr_seat;
  
@@ -438,52 +1089,187 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  #include "common/macros.h"
  #include "labwc.h"
  #include "idle.h"
-+#include "undora.h"
++#include "plumora.h"
  
  static void
  handle_pinch_begin(struct wl_listener *listener, void *data)
-@@ -55,6 +56,9 @@
+@@ -15,6 +16,9 @@
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
-+	if (undora_swipe_begin(event->fingers)) {
++	if (plumora_pinch_begin(event->fingers)) {
++		return;
++	}
+ 	wlr_pointer_gestures_v1_send_pinch_begin(seat->pointer_gestures,
+ 		seat->wlr_seat, event->time_msec, event->fingers);
+ }
+@@ -28,6 +32,9 @@
+ 	idle_manager_notify_activity(seat->wlr_seat);
+ 	cursor_set_visible(seat, /* visible */ true);
+ 
++	if (plumora_pinch_update(event->scale)) {
++		return;
++	}
+ 	wlr_pointer_gestures_v1_send_pinch_update(seat->pointer_gestures,
+ 		seat->wlr_seat, event->time_msec, event->dx, event->dy,
+ 		event->scale, event->rotation);
+@@ -42,6 +49,9 @@
+ 	idle_manager_notify_activity(seat->wlr_seat);
+ 	cursor_set_visible(seat, /* visible */ true);
+ 
++	if (plumora_pinch_end(event->cancelled)) {
++		return;
++	}
+ 	wlr_pointer_gestures_v1_send_pinch_end(seat->pointer_gestures,
+ 		seat->wlr_seat, event->time_msec, event->cancelled);
+ }
+@@ -55,6 +65,9 @@
+ 	idle_manager_notify_activity(seat->wlr_seat);
+ 	cursor_set_visible(seat, /* visible */ true);
+ 
++	if (plumora_swipe_begin(event->fingers)) {
 +		return;
 +	}
  	wlr_pointer_gestures_v1_send_swipe_begin(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->fingers);
  }
-@@ -68,6 +72,9 @@
+@@ -68,6 +81,9 @@
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
-+	if (undora_swipe_update(event->dx, event->dy)) {
++	if (plumora_swipe_update(event->dx, event->dy)) {
 +		return;
 +	}
  	wlr_pointer_gestures_v1_send_swipe_update(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->dx, event->dy);
  }
-@@ -81,6 +88,9 @@
+@@ -81,6 +97,9 @@
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
-+	if (undora_swipe_end(event->cancelled)) {
++	if (plumora_swipe_end(event->cancelled)) {
 +		return;
 +	}
  	wlr_pointer_gestures_v1_send_swipe_end(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->cancelled);
  }
+@@ -94,6 +113,9 @@
+ 	idle_manager_notify_activity(seat->wlr_seat);
+ 	cursor_set_visible(seat, /* visible */ true);
+ 
++	if (plumora_hold_begin(event->fingers)) {
++		return;
++	}
+ 	wlr_pointer_gestures_v1_send_hold_begin(seat->pointer_gestures,
+ 		seat->wlr_seat, event->time_msec, event->fingers);
+ }
+@@ -107,6 +129,9 @@
+ 	idle_manager_notify_activity(seat->wlr_seat);
+ 	cursor_set_visible(seat, /* visible */ true);
+ 
++	if (plumora_hold_end()) {
++		return;
++	}
+ 	wlr_pointer_gestures_v1_send_hold_end(seat->pointer_gestures,
+ 		seat->wlr_seat, event->time_msec, event->cancelled);
+ }
+diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
+--- labwc-0.20.3.orig/src/input/keyboard.c
++++ labwc-0.20.3/src/input/keyboard.c
+@@ -16,6 +16,7 @@
+ #include "input/ime.h"
+ #include "input/key-state.h"
+ #include "labwc.h"
++#include "plumora.h"
+ #include "menu/menu.h"
+ #include "session-lock.h"
+ #include "view.h"
+@@ -545,6 +546,12 @@
+ 		}
+ 	}
+ 
++	if (!locked && keyinfo.translated.nr_syms > 0
++			&& plumora_handle_key(keyinfo.translated.syms[0])) {
++		key_state_store_pressed_key_as_bound(event->keycode);
++		return LAB_KEY_HANDLED_TRUE;
++	}
++
+ 	/*
+ 	 * Handle compositor keybinds
+ 	 */
+@@ -664,6 +671,9 @@
+ 		wlr_seat_keyboard_notify_key(wlr_seat, event->time_msec,
+ 			event->keycode, event->state);
+ 	}
++	if (!handled) {
++		plumora_key_sent(keyboard->wlr_keyboard, event);
++	}
+ }
+ 
+ void
+diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
+--- labwc-0.20.3.orig/src/input/touch.c
++++ labwc-0.20.3/src/input/touch.c
+@@ -15,6 +15,7 @@
+ #include "config/touch.h"
+ #include "idle.h"
+ #include "labwc.h"
++#include "plumora.h"
+ #include "ssd.h"
+ #include "view.h"
+ 
+@@ -84,6 +85,9 @@
+ 	struct wlr_touch_motion_event *event = data;
+ 
+ 	idle_manager_notify_activity(seat->wlr_seat);
++	if (plumora_touch_motion(event)) {
++		return;
++	}
+ 
+ 	int touch_point_count = wl_list_length(&seat->touch_points);
+ 
+@@ -133,6 +137,9 @@
+ 	struct wlr_touch_down_event *event = data;
+ 
+ 	idle_manager_notify_activity(seat->wlr_seat);
++	if (plumora_touch_down(event)) {
++		return;
++	}
+ 
+ 	/* Compute layout => surface offset and save for this touch point */
+ 	struct touch_point *touch_point = znew(*touch_point);
+@@ -196,6 +203,9 @@
+ 	struct wlr_touch_up_event *event = data;
+ 
+ 	idle_manager_notify_activity(seat->wlr_seat);
++	if (plumora_touch_up(event)) {
++		return;
++	}
+ 
+ 	/* Remove the touch point from the seat */
+ 	struct touch_point *touch_point, *tmp;
 diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
 --- labwc-0.20.3.orig/src/interactive.c
 +++ labwc-0.20.3/src/interactive.c
-@@ -10,6 +10,7 @@
+@@ -10,6 +10,8 @@
  #include "resize-indicator.h"
  #include "view.h"
  #include "window-rules.h"
++#include "plumora.h"
 +#include "undora.h"
  
  /*
   *   pos_old  pos_cursor
-@@ -326,9 +327,11 @@
+@@ -199,7 +201,7 @@
+ 	*edge1 = LAB_EDGE_NONE;
+ 	*edge2 = LAB_EDGE_NONE;
+ 
+-	if (!view_is_floating(server.grabbed_view)) {
++	if (!view_is_floating(server.grabbed_view) || plumora_has_turned()) {
+ 		return false;
+ 	}
+ 
+@@ -326,9 +328,11 @@
  	}
  
  	if (server.input_mode == LAB_INPUT_STATE_MOVE) {
@@ -496,7 +1282,7 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
  	}
  
  	interactive_cancel(view);
-@@ -349,6 +352,7 @@
+@@ -349,6 +353,7 @@
  	}
  
  	server.grabbed_view = NULL;
@@ -504,10 +1290,239 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
  
  	/*
  	 * It's possible that grabbed_view was set but interactive_begin()
+diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
+--- labwc-0.20.3.orig/src/menu/menu.c
++++ labwc-0.20.3/src/menu/menu.c
+@@ -218,6 +218,30 @@
+ 	*dst = '\0';
+ }
+ 
++static bool
++is_from_right_to_left(const char *text)
++{
++	if (!g_utf8_validate(text, -1, NULL)) {
++		return false;
++	}
++	for (; *text; text = g_utf8_next_char(text)) {
++		gunichar letter = g_utf8_get_char(text);
++		if (!g_unichar_isalpha(letter)) {
++			continue;
++		}
++		switch (g_unichar_get_script(letter)) {
++		case G_UNICODE_SCRIPT_ARABIC:
++		case G_UNICODE_SCRIPT_HEBREW:
++		case G_UNICODE_SCRIPT_SYRIAC:
++		case G_UNICODE_SCRIPT_THAANA:
++			return true;
++		default:
++			return false;
++		}
++	}
++	return false;
++}
++
+ static struct menuitem *
+ item_create(struct menu *menu, const char *text, const char *icon_name, bool show_arrow)
+ {
+@@ -230,6 +254,9 @@
+ 	menuitem->selectable = true;
+ 	menuitem->type = LAB_MENU_ITEM;
+ 	menuitem->arrow = show_arrow ? "›" : NULL;
++	if (is_from_right_to_left(text)) {
++		menu->goes_left = true;
++	}
+ 	item_parse_accelerator(menuitem, text);
+ 	unescape_underscores(menuitem->text);
+ 
+@@ -278,6 +305,9 @@
+ 		return tree;
+ 	}
+ 
++	/* From right to left, everything has the place on the other side */
++	bool goes_left = menu->goes_left;
++
+ 	/* Create background */
+ 	lab_wlr_scene_rect_create(tree, bg_width, theme->menu_item_height, bg_color);
+ 
+@@ -296,7 +326,9 @@
+ 				item->client_list_view);
+ 		}
+ 		wlr_scene_node_set_position(&icon_buffer->scene_buffer->node,
+-			theme->menu_items_padding_x, theme->menu_items_padding_y);
++			goes_left ? bg_width - theme->menu_items_padding_x - icon_size
++				: theme->menu_items_padding_x,
++			theme->menu_items_padding_y);
+ 	}
+ 
+ 	/* Create label */
+@@ -307,7 +339,8 @@
+ 	/* Vertically center and left-align label */
+ 	int x = theme->menu_items_padding_x + icon_width;
+ 	int y = (theme->menu_item_height - label_buffer->height) / 2;
+-	wlr_scene_node_set_position(&label_buffer->scene_buffer->node, x, y);
++	wlr_scene_node_set_position(&label_buffer->scene_buffer->node,
++		goes_left ? bg_width - x - label_buffer->width : x, y);
+ 
+ 	if (!item->arrow) {
+ 		return tree;
+@@ -316,12 +349,14 @@
+ 	/* Create arrow for submenu items */
+ 	struct scaled_font_buffer *arrow_buffer = scaled_font_buffer_create(tree);
+ 	assert(arrow_buffer);
+-	scaled_font_buffer_update(arrow_buffer, item->arrow, -1,
++	scaled_font_buffer_update(arrow_buffer,
++		goes_left && item->submenu ? "‹" : item->arrow, -1,
+ 		&rc.font_menuitem, text_color, bg_color);
+ 	/* Vertically center and right-align arrow */
+ 	x += label_max_width + theme->menu_items_padding_x;
+ 	y = (theme->menu_item_height - label_buffer->height) / 2;
+-	wlr_scene_node_set_position(&arrow_buffer->scene_buffer->node, x, y);
++	wlr_scene_node_set_position(&arrow_buffer->scene_buffer->node,
++		goes_left ? theme->menu_items_padding_x : x, y);
+ 
+ 	return tree;
+ }
+@@ -511,7 +546,12 @@
+ 	/* Menu width is the maximum item width, capped by menu.width.{min,max} */
+ 	menu->size.width = 0;
+ 	wl_list_for_each(item, &menu->menuitems, link) {
+-		int width = item->native_width
++		if (item->is_hidden) {
++			continue;
++		}
++		int mark = item->is_checked ? font_width(&rc.font_menuitem, item->arrow)
++			+ theme->menu_items_padding_x : 0;
++		int width = item->native_width + mark
+ 			+ 2 * theme->menu_items_padding_x
+ 			+ 2 * theme->menu_border_width;
+ 		menu->size.width = MAX(menu->size.width, width);
+@@ -527,6 +567,9 @@
+ 	int item_y = theme->menu_border_width;
+ 	wl_list_for_each(item, &menu->menuitems, link) {
+ 		assert(!item->tree);
++		if (item->is_hidden) {
++			continue;
++		}
+ 		switch (item->type) {
+ 		case LAB_MENU_ITEM:
+ 			item_create_scene(item, &item_y);
+@@ -842,7 +885,7 @@
+ 	 * Place menu at left or right side of anchor_rect, with their
+ 	 * top edges aligned. The alignment is inherited from parent.
+ 	 */
+-	if (menu->parent && menu->parent->align_left) {
++	if (menu->parent && (menu->parent->align_left || menu->parent->goes_left)) {
+ 		rules.anchor = XDG_POSITIONER_ANCHOR_TOP_LEFT;
+ 		rules.gravity = XDG_POSITIONER_GRAVITY_BOTTOM_LEFT;
+ 	} else {
+@@ -909,8 +952,11 @@
+ 	assert(menu);
+ 
+ 	reset_menu(menu);
++	menu->goes_left = menu->parent && menu->parent->goes_left;
+ 
+ 	struct workspace *workspace;
++	struct view *view = menu->triggered_by_view;
++	int index = 0;
+ 
+ 	/*
+ 	 * <action name="SendToDesktop"><follow> is true by default so
+@@ -918,26 +964,31 @@
+ 	 */
+ 	struct buf buf = BUF_INIT;
+ 	wl_list_for_each(workspace, &server.workspaces.all, link) {
+-		if (workspace == server.workspaces.current) {
+-			buf_add_fmt(&buf, ">%s<", workspace->name);
+-		} else {
+-			buf_add(&buf, workspace->name);
++		/* The name belongs to the person: no letter of it is a key */
++		for (const char *c = workspace->name; *c; c++) {
++			buf_add_char(&buf, *c);
++			if (*c == '_') {
++				buf_add_char(&buf, *c);
++			}
+ 		}
+ 		struct menuitem *item = item_create(menu, buf.data,
+ 			NULL, /*show arrow*/ false);
++		if (view ? view->workspace == workspace
++				: workspace == server.workspaces.current) {
++			item->is_checked = true;
++			item->arrow = "✓";
++		}
++		buf_clear(&buf);
+ 
++		/* By its place, since a name can also look like one */
++		buf_add_fmt(&buf, "%d", ++index);
+ 		struct action *action = item_add_action(item, "SendToDesktop");
+-		action_arg_add_str(action, "to", workspace->name);
++		action_arg_add_str(action, "to", buf.data);
+ 
+ 		buf_clear(&buf);
+ 	}
+ 	buf_reset(&buf);
+ 
+-	separator_create(menu, "");
+-	struct menuitem *item = item_create(menu,
+-		_("Always on Visible Workspace"), NULL, false);
+-	item_add_action(item, "ToggleOmnipresent");
+-
+ 	menu_create_scene(menu);
+ }
+ 
+@@ -1251,6 +1302,32 @@
+ 	_close(menu);
+ }
+ 
++/* Marks what the window is already, and leaves out what would do nothing */
++static void
++fit_to_view(struct menu *menu, struct view *view)
++{
++	if (menu->scene_tree) {
++		wlr_scene_node_destroy(&menu->scene_tree->node);
++		menu->scene_tree = NULL;
++	}
++	struct menuitem *item;
++	wl_list_for_each(item, &menu->menuitems, link) {
++		item->tree = item->normal_tree = item->selected_tree = NULL;
++		if (item->submenu) {
++			item->is_hidden = !strcmp(item->submenu->id, "client-send-to-menu")
++				&& wl_list_length(&server.workspaces.all) < 2;
++			item->selectable = !item->is_hidden;
++		} else if (!wl_list_empty(&item->actions)) {
++			struct action *action =
++				wl_container_of(item->actions.next, action, link);
++			item->is_hidden = !action_can_be_done(action, view);
++			item->is_checked = action_is_done(action, view);
++			item->selectable = !item->is_hidden;
++			item->arrow = item->is_checked ? "✓" : NULL;
++		}
++	}
++}
++
+ static void
+ open_menu(struct menu *menu, struct wlr_box anchor_rect)
+ {
+@@ -1258,6 +1335,8 @@
+ 		update_client_list_combined_menu();
+ 	} else if (!strcmp(menu->id, "client-send-to-menu")) {
+ 		update_client_send_to_menu();
++	} else if (!strcmp(menu->id, "client-menu") && menu->triggered_by_view) {
++		fit_to_view(menu, menu->triggered_by_view);
+ 	}
+ 
+ 	if (!menu->scene_tree) {
 diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
 --- labwc-0.20.3.orig/src/meson.build
 +++ labwc-0.20.3/src/meson.build
-@@ -27,6 +27,7 @@
+@@ -16,6 +16,7 @@
+   'output-virtual.c',
+   'overlay.c',
+   'placement.c',
++  'plumora.c',
+   'regions.c',
+   'resistance.c',
+   'resize-outlines.c',
+@@ -27,6 +28,7 @@
    'snap.c',
    'tearing.c',
    'theme.c',
@@ -554,6 +1569,938 @@ diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
  	regions_evacuate_output(output);
  	regions_destroy(seat, &output->regions);
  	if (seat->overlay.active.output == output) {
+diff labwc-0.20.3.orig/src/plumora.c labwc-0.20.3/src/plumora.c
+--- labwc-0.20.3.orig/src/plumora.c
++++ labwc-0.20.3/src/plumora.c
+@@ -0,0 +1,928 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define _POSIX_C_SOURCE 200809L
++#include "plumora.h"
++#include <math.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <time.h>
++#include <wlr/types/wlr_cursor.h>
++#include <wlr/types/wlr_keyboard.h>
++#include <wlr/types/wlr_output_layout.h>
++#include <wlr/types/wlr_scene.h>
++#include <wlr/types/wlr_seat.h>
++#include <wlr/types/wlr_touch.h>
++#include <xkbcommon/xkbcommon-keysyms.h>
++#include "action.h"
++#include "common/macros.h"
++#include "common/mem.h"
++#include "common/xml.h"
++#include "config/rcxml.h"
++#include "foreign-toplevel/foreign.h"
++#include "labwc.h"
++#include "output.h"
++#include "overlay.h"
++#include "session-lock.h"
++#include "undora.h"
++#include "view.h"
++#include "workspaces.h"
++
++/* A swipe that is shorter than this was none, and this long is a whole one */
++#define SWIPE 120.0
++#define WHOLE_SWIPE 400.0
++/* Before this it is not clear where the fingers go */
++#define UNDECIDED 12.0
++/* How long workspaces take to their place, and fingers to hold */
++#define SETTLE 190.0
++#define HOLD 450
++/* How far workspaces move where they would come over another screen */
++#define SHORT_WAY 120
++/* From the edge of a touchscreen: where a swipe begins, and how long it is */
++#define EDGE 12.0
++#define EDGE_SWIPE 60.0
++#define EDGE_WAIT 250
++/* Somebody who has typed a moment ago goes on typing */
++#define TYPING 2000
++#define KEY_STEP 20
++
++static int64_t
++now_ms(void)
++{
++	struct timespec now;
++	clock_gettime(CLOCK_MONOTONIC, &now);
++	return now.tv_sec * 1000LL + now.tv_nsec / 1000000;
++}
++
++static void
++set_timer(struct wl_event_source **timer, wl_event_loop_timer_func_t handler, int ms)
++{
++	if (!*timer && ms > 0) {
++		*timer = wl_event_loop_add_timer(server.wl_event_loop, handler, NULL);
++	}
++	if (*timer) {
++		wl_event_source_timer_update(*timer, ms);
++	}
++}
++
++/* ---- What a person has chosen ---- */
++
++static void
++free_bind(struct plumora_bind *bind)
++{
++	wl_list_remove(&bind->link);
++	action_list_free(&bind->actions);
++	free(bind);
++}
++
++void
++plumora_fill_bind(xmlNode *node, enum plumora_bind_type type)
++{
++	static const char *const keys[] = { "place", "direction", "side" };
++	struct plumora_bind *bind = znew(*bind);
++	bind->type = type;
++	wl_list_init(&bind->link);
++	wl_list_init(&bind->actions);
++	if (!lab_xml_get_string(node, keys[type], bind->where, sizeof(bind->where))) {
++		free_bind(bind);
++		return;
++	}
++	char fingers[8];
++	if (type == PLUMORA_GESTURE
++			&& lab_xml_get_string(node, "fingers", fingers, sizeof(fingers))) {
++		bind->fingers = atoi(fingers);
++	}
++	append_parsed_actions(node, &bind->actions);
++	struct action *action, *next_action;
++	wl_list_for_each_safe(action, next_action, &bind->actions, link) {
++		if (!action_is_valid(action)) {
++			wl_list_remove(&action->link);
++			action_free(action);
++		}
++	}
++
++	struct plumora_bind *other, *next;
++	wl_list_for_each_safe(other, next, &rc.plumora_binds, link) {
++		if (other->type == type && other->fingers == bind->fingers
++				&& !strcasecmp(other->where, bind->where)) {
++			free_bind(other);
++		}
++	}
++	if (wl_list_empty(&bind->actions)) {
++		free_bind(bind);
++	} else {
++		wl_list_insert(&rc.plumora_binds, &bind->link);
++	}
++}
++
++void
++plumora_free_binds(void)
++{
++	struct plumora_bind *bind, *next;
++	wl_list_for_each_safe(bind, next, &rc.plumora_binds, link) {
++		free_bind(bind);
++	}
++}
++
++static struct plumora_bind *
++find_bind(enum plumora_bind_type type, int fingers, const char *where)
++{
++	struct plumora_bind *bind;
++	wl_list_for_each(bind, &rc.plumora_binds, link) {
++		if (bind->type == type && bind->fingers == fingers
++				&& !strcasecmp(bind->where, where)) {
++			return bind;
++		}
++	}
++	return NULL;
++}
++
++static void
++run(struct plumora_bind *bind)
++{
++	if (bind && server.input_mode == LAB_INPUT_STATE_PASSTHROUGH
++			&& !server.session_lock_manager->locked) {
++		actions_run(NULL, &bind->actions, NULL);
++	}
++}
++
++/* ---- Corners of the screen ---- */
++
++/* That in which the pointer is; compared and never used after new settings */
++static struct plumora_bind *corner;
++static struct wl_event_source *corner_timer;
++
++static bool
++has_fullscreen(struct output *output)
++{
++	struct view *view;
++	wl_list_for_each(view, &server.views, link) {
++		if (view->fullscreen && view->mapped && !view->minimized
++				&& view->output == output && !undora_is_away(view)) {
++			return true;
++		}
++	}
++	return false;
++}
++
++static struct plumora_bind *
++corner_at_pointer(void)
++{
++	struct output *output = output_nearest_to_cursor();
++	if (wl_list_empty(&rc.plumora_binds) || !output_is_usable(output)
++			|| server.input_mode != LAB_INPUT_STATE_PASSTHROUGH
++			|| server.seat.wlr_seat->pointer_state.button_count
++			|| server.session_lock_manager->locked) {
++		return NULL;
++	}
++	struct wlr_box box;
++	wlr_output_layout_get_box(server.output_layout, output->wlr_output, &box);
++	double x = server.seat.cursor->x - box.x, y = server.seat.cursor->y - box.y;
++	bool left = x < 1, right = x >= box.width - 1;
++	bool top = y < 1, bottom = y >= box.height - 1;
++	if (!(left || right) || !(top || bottom) || has_fullscreen(output)) {
++		return NULL;
++	}
++	return find_bind(PLUMORA_CORNER, 0, top ? (left ? "top-left" : "top-right")
++		: (left ? "bottom-left" : "bottom-right"));
++}
++
++static int
++handle_corner(void *data)
++{
++	if (corner && corner == corner_at_pointer()) {
++		run(corner);
++	}
++	return 0;
++}
++
++static void
++update_corner(void)
++{
++	struct plumora_bind *now = corner_at_pointer();
++	if (now == corner) {
++		return;
++	}
++	corner = now;
++	if (now && rc.plumora_corner_delay <= 0) {
++		run(now);
++	} else {
++		set_timer(&corner_timer, handle_corner,
++			now ? rc.plumora_corner_delay : 0);
++	}
++}
++
++/* ---- A window that is dragged to the edge of the screen ---- */
++
++static struct wl_event_source *turn_timer;
++static int turn_side; /* -1 on the left, 1 on the right */
++static bool turned;
++
++static int
++side_of_pointer(void)
++{
++	if (rc.plumora_turn <= 0 || server.input_mode != LAB_INPUT_STATE_MOVE
++			|| !server.grabbed_view) {
++		return 0;
++	}
++	struct wlr_box box;
++	wlr_output_layout_get_box(server.output_layout, NULL, &box);
++	double x = server.seat.cursor->x;
++	return x < box.x + 1 ? -1 : x >= box.x + box.width - 1 ? 1 : 0;
++}
++
++static int
++handle_turn(void *data)
++{
++	int side = side_of_pointer();
++	if (!side || side != turn_side) {
++		return 0;
++	}
++	struct workspace *next = workspaces_find(server.workspaces.current,
++		side < 0 ? "left" : "right", rc.plumora_wrap);
++	if (next && next != server.workspaces.current) {
++		overlay_finish(&server.seat);
++		turned = true;
++		workspaces_switch_to(next, /* update_focus */ false);
++		set_timer(&turn_timer, handle_turn, rc.plumora_turn);
++	}
++	return 0;
++}
++
++static void
++update_turn(void)
++{
++	int side = side_of_pointer();
++	if (side != turn_side) {
++		turn_side = side;
++		turned = false;
++		set_timer(&turn_timer, handle_turn, side ? rc.plumora_turn : 0);
++	}
++}
++
++bool
++plumora_has_turned(void)
++{
++	return turned;
++}
++
++void
++plumora_pointer_moved(void)
++{
++	update_corner();
++	update_turn();
++}
++
++/* ---- Gestures ---- */
++
++static struct {
++	int fingers; /* 0 if it belongs to the program */
++	double x, y;
++	bool decided, sideways;
++	bool stopped; /* something else has changed the workspace */
++
++	/* The workspace under the fingers, if it follows them, and that beside it */
++	struct workspace *from, *to;
++	struct output *output; /* whose workspace moves, or NULL for all */
++	int side; /* of the one beside it: 1 on the right */
++	double part; /* of the way that is behind them */
++
++	/* The fingers are gone, and the workspaces go to their place */
++	int64_t left_at;
++	double left_part, goal;
++} swipe;
++
++static bool landed;
++
++static bool
++is_in(struct view *view, struct workspace *workspace)
++{
++	return workspace && view->workspace == workspace
++		&& !view->visible_on_all_workspaces
++		&& (!swipe.output || view->output == swipe.output);
++}
++
++static int
++count_outputs(void)
++{
++	struct output *output;
++	int count = 0;
++	wl_list_for_each(output, &server.outputs, link) {
++		count += output_is_usable(output);
++	}
++	return count;
++}
++
++/* It would come over the screen beside its own */
++static bool
++goes_short_way(void)
++{
++	return swipe.output && count_outputs() > 1;
++}
++
++int
++plumora_shift(struct view *view)
++{
++	if (!swipe.from) {
++		return 0;
++	}
++	bool leaves = is_in(view, swipe.from);
++	if (!leaves && !is_in(view, swipe.to)) {
++		return 0;
++	}
++	struct wlr_box box;
++	wlr_output_layout_get_box(server.output_layout, NULL, &box);
++	int way = goes_short_way() ? SHORT_WAY : box.width;
++	return lround(swipe.side * way * ((leaves ? 0 : 1) - swipe.part));
++}
++
++float
++plumora_strength(struct view *view)
++{
++	if (!swipe.from || !goes_short_way()) {
++		return 1;
++	}
++	return is_in(view, swipe.from) ? 1 - swipe.part
++		: is_in(view, swipe.to) ? swipe.part : 1;
++}
++
++static void
++place_all(void)
++{
++	struct view *view;
++	wl_list_for_each(view, &server.views, link) {
++		if (view->scene_tree) {
++			undora_place(view);
++		}
++	}
++	undora_wake();
++}
++
++/* Shows or hides the workspace beside the one that is current */
++static void
++show_beside(struct workspace *workspace, bool shows)
++{
++	if (!workspace) {
++		return;
++	}
++	if (!rc.undora_screens) {
++		wlr_scene_node_set_enabled(&workspace->tree->node, shows);
++		return;
++	}
++	struct view *view;
++	wl_list_for_each(view, &server.views, link) {
++		if (is_in(view, workspace) && view->mapped && !view->minimized) {
++			wlr_scene_node_set_enabled(&view->scene_tree->node, shows);
++		}
++	}
++}
++
++void
++plumora_stop_swipe(void)
++{
++	if (swipe.from) {
++		show_beside(swipe.to, false);
++		swipe.from = swipe.to = NULL;
++		swipe.stopped = true;
++		place_all();
++	}
++}
++
++bool
++plumora_has_landed(void)
++{
++	return landed;
++}
++
++static void
++land(void)
++{
++	struct workspace *to = swipe.goal > 0 ? swipe.to : NULL;
++	if (!to) {
++		plumora_stop_swipe();
++		return;
++	}
++	landed = true;
++	swipe.from = swipe.to = NULL;
++	workspaces_switch_to(to, /* update_focus */ true);
++	place_all();
++	landed = false;
++}
++
++bool
++plumora_animate(void)
++{
++	if (!swipe.from || !swipe.left_at) {
++		return false;
++	}
++	double time = CLAMP((now_ms() - swipe.left_at) / SETTLE, 0.0, 1.0);
++	swipe.part = swipe.goal
++		+ (swipe.left_part - swipe.goal) * pow(1.0 - time, 3);
++	if (time >= 1) {
++		land();
++		return false;
++	}
++	place_all();
++	return true;
++}
++
++/* The workspace to which a swipe in this direction goes, if it goes to one */
++static struct workspace *
++workspace_beside(const char *direction)
++{
++	struct plumora_bind *bind =
++		find_bind(PLUMORA_GESTURE, swipe.fingers, direction);
++	if (!bind) {
++		return NULL;
++	}
++	struct action *action = wl_container_of(bind->actions.next, action, link);
++	if (!action_is_go_to_desktop(action)) {
++		return NULL;
++	}
++	struct workspace *to = workspaces_find(server.workspaces.current,
++		action_get_str(action, "to", NULL),
++		action_get_bool(action, "wrap", true));
++	return to == server.workspaces.current ? NULL : to;
++}
++
++static bool
++goes_to_workspace(const char *direction)
++{
++	struct plumora_bind *bind =
++		find_bind(PLUMORA_GESTURE, swipe.fingers, direction);
++	struct action *action;
++	return bind && action_is_go_to_desktop(
++		wl_container_of(bind->actions.next, action, link));
++}
++
++static void
++follow_fingers(void)
++{
++	int side = swipe.x < 0 ? 1 : -1;
++	const char *direction = side > 0 ? "left" : "right";
++	if (!swipe.from) {
++		if (!goes_to_workspace("left") && !goes_to_workspace("right")) {
++			return;
++		}
++		swipe.from = server.workspaces.current;
++		swipe.output = rc.undora_screens ? output_nearest_to_cursor() : NULL;
++		swipe.side = 0;
++	}
++	if (side != swipe.side) {
++		show_beside(swipe.to, false);
++		swipe.side = side;
++		swipe.to = workspace_beside(direction);
++		show_beside(swipe.to, true);
++	}
++	swipe.part = MIN(fabs(swipe.x) / WHOLE_SWIPE, 1.0);
++	if (!swipe.to) {
++		/* There is none: it gives way a little */
++		swipe.part *= 0.1;
++	}
++	place_all();
++}
++
++bool
++plumora_swipe_begin(uint32_t fingers)
++{
++	if (swipe.from) {
++		/* The next one began before the last was at its place */
++		land();
++	}
++	swipe.fingers = 0;
++	swipe.x = swipe.y = 0;
++	swipe.decided = swipe.stopped = false;
++	swipe.left_at = 0;
++	static const char *const directions[] = { "left", "right", "up", "down" };
++	for (size_t i = 0; i < ARRAY_SIZE(directions); i++) {
++		if (find_bind(PLUMORA_GESTURE, fingers, directions[i])) {
++			swipe.fingers = fingers;
++		}
++	}
++	return swipe.fingers;
++}
++
++bool
++plumora_swipe_update(double dx, double dy)
++{
++	if (!swipe.fingers) {
++		return false;
++	}
++	swipe.x += dx;
++	swipe.y += dy;
++	if (!swipe.decided && hypot(swipe.x, swipe.y) > UNDECIDED) {
++		swipe.decided = true;
++		swipe.sideways = fabs(swipe.x) > fabs(swipe.y);
++	}
++	if (swipe.decided && swipe.sideways && !swipe.stopped && rc.undora_animations
++			&& server.input_mode == LAB_INPUT_STATE_PASSTHROUGH
++			&& !server.session_lock_manager->locked) {
++		follow_fingers();
++	}
++	return true;
++}
++
++bool
++plumora_swipe_end(bool cancelled)
++{
++	int fingers = swipe.fingers;
++	if (!fingers) {
++		return false;
++	}
++	if (swipe.stopped) {
++		swipe.fingers = 0;
++		return true;
++	}
++	if (swipe.from) {
++		bool far = fabs(swipe.x) > SWIPE;
++		swipe.goal = !cancelled && swipe.to && far ? 1 : 0;
++		swipe.left_part = swipe.part;
++		swipe.left_at = now_ms();
++		undora_wake();
++		/* The other direction may do something else than change it */
++		if (cancelled || !far || goes_to_workspace(swipe.x < 0 ? "left" : "right")) {
++			swipe.fingers = 0;
++			return true;
++		}
++	}
++	swipe.fingers = 0;
++	double way = swipe.sideways ? swipe.x : swipe.y;
++	if (!cancelled && swipe.decided && fabs(way) > SWIPE) {
++		run(find_bind(PLUMORA_GESTURE, fingers, swipe.sideways
++			? (way < 0 ? "left" : "right") : (way < 0 ? "up" : "down")));
++	}
++	return true;
++}
++
++static int pinch_fingers;
++static double pinch_scale;
++
++bool
++plumora_pinch_begin(uint32_t fingers)
++{
++	pinch_scale = 1;
++	pinch_fingers = find_bind(PLUMORA_GESTURE, fingers, "in")
++		|| find_bind(PLUMORA_GESTURE, fingers, "out") ? fingers : 0;
++	return pinch_fingers;
++}
++
++bool
++plumora_pinch_update(double scale)
++{
++	pinch_scale = scale;
++	return pinch_fingers;
++}
++
++bool
++plumora_pinch_end(bool cancelled)
++{
++	int fingers = pinch_fingers;
++	pinch_fingers = 0;
++	if (fingers && !cancelled && (pinch_scale < 0.75 || pinch_scale > 1.33)) {
++		run(find_bind(PLUMORA_GESTURE, fingers, pinch_scale < 1 ? "in" : "out"));
++	}
++	return fingers;
++}
++
++static struct wl_event_source *hold_timer;
++static int hold_fingers;
++
++static int
++handle_hold(void *data)
++{
++	if (hold_fingers) {
++		run(find_bind(PLUMORA_GESTURE, hold_fingers, "hold"));
++	}
++	return 0;
++}
++
++bool
++plumora_hold_begin(uint32_t fingers)
++{
++	hold_fingers = find_bind(PLUMORA_GESTURE, fingers, "hold") ? fingers : 0;
++	set_timer(&hold_timer, handle_hold, hold_fingers ? HOLD : 0);
++	return hold_fingers;
++}
++
++/* It also ends, without the fingers going away, when they begin to move */
++bool
++plumora_hold_end(void)
++{
++	int fingers = hold_fingers;
++	hold_fingers = 0;
++	set_timer(&hold_timer, handle_hold, 0);
++	return fingers;
++}
++
++/* ---- Swipes from the edge of a touchscreen ---- */
++
++/* A finger that came down at the edge. Nobody knows of it until it is clear. */
++static struct {
++	bool waits, is_done;
++	struct wlr_touch_down_event event;
++	struct wl_listener destroy;
++	struct plumora_bind *bind;
++	double x, y;
++} finger;
++static struct wl_event_source *finger_timer;
++static bool replays;
++
++static void
++forget_finger(void)
++{
++	if (finger.waits || finger.is_done) {
++		wl_list_remove(&finger.destroy.link);
++	}
++	finger.waits = finger.is_done = false;
++	finger.bind = NULL;
++	set_timer(&finger_timer, NULL, 0);
++}
++
++static void
++handle_touch_destroy(struct wl_listener *listener, void *data)
++{
++	forget_finger();
++}
++
++/* It was no swipe, so the program gets it after all */
++static void
++let_finger_go(void)
++{
++	struct wlr_touch_down_event event = finger.event;
++	forget_finger();
++	replays = true;
++	wl_signal_emit_mutable(&server.seat.cursor->events.touch_down, &event);
++	replays = false;
++}
++
++static int
++handle_finger(void *data)
++{
++	if (finger.waits) {
++		let_finger_go();
++		wl_signal_emit_mutable(&server.seat.cursor->events.touch_frame, NULL);
++	}
++	return 0;
++}
++
++static struct plumora_bind *
++edge_at(double x, double y)
++{
++	struct output *output = output_nearest_to(x, y);
++	if (!output_is_usable(output) || has_fullscreen(output)
++			|| server.input_mode != LAB_INPUT_STATE_PASSTHROUGH
++			|| server.session_lock_manager->locked) {
++		return NULL;
++	}
++	struct wlr_box box;
++	wlr_output_layout_get_box(server.output_layout, output->wlr_output, &box);
++	x -= box.x;
++	y -= box.y;
++	const char *side = x < EDGE ? "left" : x > box.width - EDGE ? "right"
++		: y < EDGE ? "top" : y > box.height - EDGE ? "bottom" : NULL;
++	return side ? find_bind(PLUMORA_EDGE, 0, side) : NULL;
++}
++
++bool
++plumora_touch_down(struct wlr_touch_down_event *event)
++{
++	if (replays) {
++		return false;
++	}
++	if (finger.waits) {
++		/* Two fingers are something else */
++		let_finger_go();
++		return false;
++	}
++	if (finger.is_done || !wl_list_empty(&server.seat.touch_points)) {
++		return false;
++	}
++	double x, y;
++	wlr_cursor_absolute_to_layout_coords(server.seat.cursor,
++		&event->touch->base, event->x, event->y, &x, &y);
++	struct plumora_bind *bind = edge_at(x, y);
++	if (!bind) {
++		return false;
++	}
++	finger.waits = true;
++	finger.event = *event;
++	finger.bind = bind;
++	finger.x = x;
++	finger.y = y;
++	finger.destroy.notify = handle_touch_destroy;
++	wl_signal_add(&event->touch->base.events.destroy, &finger.destroy);
++	set_timer(&finger_timer, handle_finger, EDGE_WAIT);
++	return true;
++}
++
++static bool
++is_that_finger(struct wlr_touch *touch, int32_t id)
++{
++	return (finger.waits || finger.is_done) && finger.event.touch == touch
++		&& finger.event.touch_id == id;
++}
++
++bool
++plumora_touch_motion(struct wlr_touch_motion_event *event)
++{
++	if (!is_that_finger(event->touch, event->touch_id)) {
++		return false;
++	}
++	if (finger.is_done) {
++		return true;
++	}
++	double x, y;
++	wlr_cursor_absolute_to_layout_coords(server.seat.cursor,
++		&event->touch->base, event->x, event->y, &x, &y);
++	x -= finger.x;
++	y -= finger.y;
++	const char *side = finger.bind->where;
++	bool sideways = !strcasecmp(side, "left") || !strcasecmp(side, "right");
++	double inward = !strcasecmp(side, "left") ? x : !strcasecmp(side, "right") ? -x
++		: !strcasecmp(side, "top") ? y : -y;
++	double aside = fabs(sideways ? y : x);
++	if (inward > EDGE_SWIPE && inward > aside) {
++		finger.waits = false;
++		finger.is_done = true;
++		set_timer(&finger_timer, handle_finger, 0);
++		run(finger.bind);
++		return true;
++	}
++	if (aside > EDGE_SWIPE / 2 && aside > inward) {
++		let_finger_go();
++		return false;
++	}
++	/* One that is on its way has the time that it needs */
++	if (inward > EDGE) {
++		set_timer(&finger_timer, handle_finger, EDGE_WAIT);
++	}
++	return true;
++}
++
++bool
++plumora_touch_up(struct wlr_touch_up_event *event)
++{
++	if (!is_that_finger(event->touch, event->touch_id)) {
++		return false;
++	}
++	if (finger.is_done) {
++		forget_finger();
++		return true;
++	}
++	/* Only a touch at the edge */
++	let_finger_go();
++	return false;
++}
++
++/* ---- A window that is moved without a button ---- */
++
++static struct view *held; /* compared with the window that is grabbed */
++static struct wlr_box held_box;
++
++void
++plumora_hold(struct view *view, bool resizes)
++{
++	struct wlr_cursor *cursor = server.seat.cursor;
++	struct wlr_box box = view->current;
++	if (server.input_mode != LAB_INPUT_STATE_PASSTHROUGH) {
++		return;
++	}
++	if (resizes) {
++		wlr_cursor_warp(cursor, NULL, box.x + box.width, box.y + box.height);
++	} else if (!wlr_box_contains_point(&box, cursor->x, cursor->y)) {
++		wlr_cursor_warp(cursor, NULL, box.x + box.width / 2, box.y);
++	}
++	server.grabbed_view = view;
++	server.grab_x = cursor->x;
++	server.grab_y = cursor->y;
++	server.grab_box = box;
++	server.resize_edges = resizes ? LAB_EDGES_BOTTOM_RIGHT : LAB_EDGE_NONE;
++	held = view;
++	held_box = box;
++}
++
++bool
++plumora_handle_key(uint32_t keysym)
++{
++	struct view *view = server.grabbed_view;
++	if ((server.input_mode != LAB_INPUT_STATE_MOVE
++				&& server.input_mode != LAB_INPUT_STATE_RESIZE)
++			|| !view || view != held) {
++		return false;
++	}
++	int x = 0, y = 0;
++	switch (keysym) {
++	case XKB_KEY_Left: x = -KEY_STEP; break;
++	case XKB_KEY_Right: x = KEY_STEP; break;
++	case XKB_KEY_Up: y = -KEY_STEP; break;
++	case XKB_KEY_Down: y = KEY_STEP; break;
++	case XKB_KEY_Return:
++	case XKB_KEY_KP_Enter:
++		held = NULL;
++		interactive_finish(view);
++		return true;
++	case XKB_KEY_Escape:
++		held = NULL;
++		interactive_cancel(view);
++		if (view_is_floating(view)) {
++			view_move_resize(view, held_box);
++		}
++		return true;
++	default:
++		return false;
++	}
++	cursor_emulate_move(&server.seat, NULL, x, y, (uint32_t)now_ms());
++	return true;
++}
++
++/* ---- Windows that ask for attention ---- */
++
++static int64_t typed_at;
++
++/* Keeps only when it was, and nothing about the key */
++void
++plumora_key_sent(struct wlr_keyboard *keyboard, struct wlr_keyboard_key_event *event)
++{
++	if (event->state != WL_KEYBOARD_KEY_STATE_PRESSED) {
++		return;
++	}
++	xkb_keysym_t key = xkb_state_key_get_one_sym(keyboard->xkb_state,
++		event->keycode + 8);
++	/* Often a command that opens the window */
++	bool ends = key == XKB_KEY_Return || key == XKB_KEY_KP_Enter;
++	typed_at = ends ? 0 : now_ms();
++}
++
++/* The window with the focus, or one of the same program */
++static bool
++belongs_to_active(struct view *view)
++{
++	struct view *active = server.active_view;
++	if (!active || view == active || view->impl->get_root(view) == active->impl->get_root(active)) {
++		return true;
++	}
++	pid_t pid = view->impl->get_pid ? view->impl->get_pid(view) : 0;
++	return pid > 0 && active->impl->get_pid
++		&& pid == active->impl->get_pid(active);
++}
++
++bool
++plumora_may_come(struct view *view)
++{
++	if (!rc.plumora_quiet || view->been_mapped || belongs_to_active(view)
++			|| !typed_at || now_ms() - typed_at > TYPING) {
++		return true;
++	}
++	struct view *active = server.active_view;
++	view_move_to_front(view);
++	view_move_to_front(active);
++	plumora_want_attention(view, true);
++	return false;
++}
++
++bool
++plumora_may_take_focus(struct view *view)
++{
++	return !rc.plumora_quiet || belongs_to_active(view);
++}
++
++void
++plumora_want_attention(struct view *view, bool wants)
++{
++	wants = wants && view != server.active_view;
++	if (view->undora.wants_attention != wants) {
++		view->undora.wants_attention = wants;
++		undora_arrange_soon();
++	}
++}
++
++void
++plumora_view_activated(struct view *view)
++{
++	typed_at = 0;
++	view->undora.wants_attention = false;
++	undora_arrange_soon();
++}
++
++void
++plumora_tell_marks(void)
++{
++	struct view *view;
++	wl_list_for_each(view, &server.views, link) {
++		if (view->foreign_toplevel) {
++			foreign_toplevel_set_marks(view->foreign_toplevel,
++				view->undora.wants_attention, undora_is_away(view));
++		}
++	}
++}
++
++void
++plumora_reconfigure(void)
++{
++	/* The binds are new ones */
++	corner = corner_at_pointer();
++	set_timer(&corner_timer, handle_corner, 0);
++	if (finger.waits) {
++		let_finger_go();
++	}
++	plumora_stop_swipe();
++}
 diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
 --- labwc-0.20.3.orig/src/server.c
 +++ labwc-0.20.3/src/server.c
@@ -717,6 +2664,18 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  	wlr_scene_node_destroy(&ssd->border.tree->node);
  	ssd->border = (struct ssd_border_scene){0};
  }
+diff labwc-0.20.3.orig/src/ssd/ssd-titlebar.c labwc-0.20.3/src/ssd/ssd-titlebar.c
+--- labwc-0.20.3.orig/src/ssd/ssd-titlebar.c
++++ labwc-0.20.3/src/ssd/ssd-titlebar.c
+@@ -515,7 +515,7 @@
+ 	struct view *view = ssd->view;
+ 	int corner_width = ssd_get_corner_width();
+ 
+-	return (view_is_tiled_and_notify_tiled(view)
++	return ((rc.gap == 0 && view_is_tiled_and_notify_tiled(view))
+ 			|| view->current.width < corner_width * 2)
+ 		&& view->maximized != VIEW_AXIS_BOTH;
+ }
 diff labwc-0.20.3.orig/src/ssd/ssd.c labwc-0.20.3/src/ssd/ssd.c
 --- labwc-0.20.3.orig/src/ssd/ssd.c
 +++ labwc-0.20.3/src/ssd/ssd.c
@@ -730,18 +2689,6 @@ diff labwc-0.20.3.orig/src/ssd/ssd.c labwc-0.20.3/src/ssd/ssd.c
  	if (update_extents) {
  		ssd->state.geometry = current;
  	}
-diff labwc-0.20.3.orig/src/ssd/ssd-titlebar.c labwc-0.20.3/src/ssd/ssd-titlebar.c
---- labwc-0.20.3.orig/src/ssd/ssd-titlebar.c
-+++ labwc-0.20.3/src/ssd/ssd-titlebar.c
-@@ -515,7 +515,7 @@
- 	struct view *view = ssd->view;
- 	int corner_width = ssd_get_corner_width();
- 
--	return (view_is_tiled_and_notify_tiled(view)
-+	return ((rc.gap == 0 && view_is_tiled_and_notify_tiled(view))
- 			|| view->current.width < corner_width * 2)
- 		&& view->maximized != VIEW_AXIS_BOTH;
- }
 diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
 --- labwc-0.20.3.orig/src/theme.c
 +++ labwc-0.20.3/src/theme.c
@@ -808,7 +2755,7 @@ diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
 diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 --- labwc-0.20.3.orig/src/undora.c
 +++ labwc-0.20.3/src/undora.c
-@@ -0,0 +1,1546 @@
+@@ -0,0 +1,1518 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "undora.h"
@@ -832,6 +2779,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +#include "layers.h"
 +#include "node.h"
 +#include "output.h"
++#include "plumora.h"
 +#include "show-desktop.h"
 +#include "ssd.h"
 +#include "view.h"
@@ -845,8 +2793,6 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +/* How far a new window rises, and how far a workspace comes in */
 +#define RISE 14.0
 +#define SLIDE 60.0
-+/* A swipe that is shorter than this was none */
-+#define SWIPE 120.0
 +
 +/* The picture of a window that is gone */
 +struct ghost {
@@ -864,8 +2810,6 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +static int64_t slide_began, last_frame;
 +static int slide_from;
 +static uint64_t last_place;
-+static bool swiping;
-+static double swiped_x, swiped_y;
 +
 +static bool can_be_seen(struct view *view);
 +
@@ -940,7 +2884,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +			view->undora.shown_at = 0;
 +		}
 +	}
-+	wlr_scene_node_set_position(node, x, y);
++	wlr_scene_node_set_position(node, x + plumora_shift(view), y);
 +}
 +
 +static bool
@@ -967,7 +2911,8 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +			: MAX(*shown - step, wanted);
 +		more |= *shown != wanted;
 +	}
-+	wlr_scene_tree_set_opacity(view->scene_tree, *shown);
++	wlr_scene_tree_set_opacity(view->scene_tree,
++		*shown * plumora_strength(view));
 +	return more;
 +}
 +
@@ -1034,6 +2979,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	/* After a pause the first step is as long as any other */
 +	double passed = MIN(now - last_frame, 34);
 +	last_frame = now;
++	more |= plumora_animate();
 +
 +	struct view *view;
 +	wl_list_for_each(view, &server.views, link) {
@@ -1167,7 +3113,8 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	struct wlr_scene_node *node = &view->scene_tree->node;
 +	int x, y;
 +	undora_arrange_soon();
-+	if (!rc.undora_animations || !wlr_scene_node_coords(node, &x, &y)) {
++	if (!rc.undora_animations || plumora_has_landed()
++			|| !wlr_scene_node_coords(node, &x, &y)) {
 +		return;
 +	}
 +	struct wlr_scene_tree *tree = wlr_scene_tree_create(node->parent);
@@ -1197,7 +3144,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +{
 +	end_slide();
 +	undora_arrange_soon();
-+	if (!rc.undora_animations) {
++	if (!rc.undora_animations || plumora_has_landed()) {
 +		return;
 +	}
 +	slide_from = SLIDE;
@@ -1278,6 +3225,12 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +		: view->workspace == server.workspaces.current;
 +}
 +
++bool
++undora_is_away(struct view *view)
++{
++	return !view->visible_on_all_workspaces && !can_be_seen(view);
++}
++
 +struct workspace *
 +undora_workspace_of(struct view *view)
 +{
@@ -1326,7 +3279,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +			space->workspace = workspace;
 +			space->handle = wlr_ext_workspace_handle_v1_create(
 +				server.workspaces.ext_manager, /* id */ NULL,
-+				EXT_WORKSPACE_HANDLE_V1_WORKSPACE_CAPABILITIES_ACTIVATE);
++				WORKSPACE_CAPABILITIES);
 +			wlr_ext_workspace_handle_v1_set_group(space->handle,
 +				output->undora_group);
 +			wlr_ext_workspace_handle_v1_set_name(space->handle,
@@ -1336,17 +3289,6 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +			wl_list_insert(output->undora_spaces.prev, &space->link);
 +		}
 +	}
-+}
-+
-+/* In the first corner of a screen, unless something else needs the pointer */
-+static bool
-+is_in_corner(struct output *output)
-+{
-+	struct view *active = server.active_view;
-+	return rc.undora_corner && output->undora_x < 1 && output->undora_y < 1
-+		&& server.input_mode == LAB_INPUT_STATE_PASSTHROUGH
-+		&& !server.seat.wlr_seat->pointer_state.button_count
-+		&& !(active && active->fullscreen && active->output == output);
 +}
 +
 +/* Another screen has the pointer, or it shows another workspace */
@@ -1386,12 +3328,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +		/* So a program that a key starts can open on this screen */
 +		setenv("UNDORA_SCREEN", output->wlr_output->name, 1);
 +	}
-+	static bool was_in_corner;
-+	bool in_corner = output && is_in_corner(output);
-+	if (in_corner && !was_in_corner) {
-+		spawn_async_no_shell("plumora overview");
-+	}
-+	was_in_corner = in_corner;
++	plumora_pointer_moved();
 +}
 +
 +static void
@@ -1401,6 +3338,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	if (target == before) {
 +		return;
 +	}
++	plumora_stop_swipe();
 +	output->undora_last = before;
 +	output->undora_workspace = target;
 +	bool has_pointer = output == output_nearest_to_cursor();
@@ -1455,6 +3393,24 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	}
 +	switch_on(output, target, update_focus);
 +	return true;
++}
++
++struct workspace *
++undora_workspace_with(struct wlr_ext_workspace_handle_v1 *handle)
++{
++	struct output *output;
++	wl_list_for_each(output, &server.outputs, link) {
++		struct space *space;
++		if (!output->undora_group) {
++			continue;
++		}
++		wl_list_for_each(space, &output->undora_spaces, link) {
++			if (space->handle == handle) {
++				return space->workspace;
++			}
++		}
++	}
++	return NULL;
 +}
 +
 +bool
@@ -1541,6 +3497,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	if (stage && (output == stage || count < 2)) {
 +		undora_leave_stage();
 +	}
++	plumora_stop_swipe();
 +	forget_spaces(output);
 +	if (output->undora_workspace) {
 +		struct memory *memory = znew(*memory);
@@ -1551,20 +3508,20 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +}
 +
 +void
-+undora_workspace_goes(struct workspace *workspace)
++undora_workspace_goes(struct workspace *workspace, struct workspace *heir)
 +{
-+	struct workspace *first = first_workspace();
++	plumora_stop_swipe();
 +	struct output *output;
 +	wl_list_for_each(output, &server.outputs, link) {
 +		if (output->undora_workspace == workspace) {
-+			output->undora_workspace = first;
++			output->undora_workspace = heir;
 +		}
 +		if (output->undora_last == workspace) {
 +			output->undora_last = NULL;
 +		}
 +	}
 +	if (rc.undora_screens && server.workspaces.current == workspace) {
-+		server.workspaces.current = first;
++		server.workspaces.current = heir;
 +	}
 +	struct view *view;
 +	wl_list_for_each(view, &server.views, link) {
@@ -1575,7 +3532,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	struct memory *memory;
 +	wl_list_for_each(memory, &memories, link) {
 +		if (memory->workspace == workspace) {
-+			memory->workspace = first;
++			memory->workspace = heir;
 +		}
 +	}
 +}
@@ -2038,6 +3995,7 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +		tell_spaces();
 +		undora_pointer_moved();
 +	}
++	plumora_tell_marks();
 +	struct view *view;
 +	wl_list_for_each(view, &server.views, link) {
 +		if (view->undora.waits && !(is_row() && can_be_arranged(view))) {
@@ -2308,65 +4266,53 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	free(views);
 +}
 +
-+/* ---- Gestures ---- */
-+
-+bool
-+undora_swipe_begin(uint32_t fingers)
-+{
-+	swiping = rc.undora_swipe && fingers == 3;
-+	swiped_x = swiped_y = 0;
-+	return swiping;
-+}
-+
-+bool
-+undora_swipe_update(double dx, double dy)
-+{
-+	swiped_x += dx;
-+	swiped_y += dy;
-+	return swiping;
-+}
-+
-+bool
-+undora_swipe_end(bool cancelled)
-+{
-+	if (!swiping) {
-+		return false;
-+	}
-+	swiping = false;
-+	if (cancelled || server.input_mode != LAB_INPUT_STATE_PASSTHROUGH) {
-+		return true;
-+	}
-+	if (fabs(swiped_x) > fabs(swiped_y) && fabs(swiped_x) > SWIPE) {
-+		struct workspace *next = workspaces_find(server.workspaces.current,
-+			swiped_x < 0 ? "right" : "left", /* wrap */ false);
-+		if (next) {
-+			workspaces_switch_to(next, /* update_focus */ true);
-+		}
-+	} else if (swiped_y < -SWIPE) {
-+		spawn_async_no_shell("plumora overview");
-+	}
-+	return true;
-+}
-+
 +void
 +undora_reconfigure(void)
 +{
 +	end_slide();
++	plumora_reconfigure();
 +	undora_arrange_soon();
 +	undora_wake();
 +}
+diff labwc-0.20.3.orig/src/view-impl-common.c labwc-0.20.3/src/view-impl-common.c
+--- labwc-0.20.3.orig/src/view-impl-common.c
++++ labwc-0.20.3/src/view-impl-common.c
+@@ -3,16 +3,21 @@
+ #include "view-impl-common.h"
+ #include "foreign-toplevel/foreign.h"
+ #include "labwc.h"
++#include "plumora.h"
++#include "undora.h"
+ #include "view.h"
+ #include "window-rules.h"
+ 
+ void
+ view_impl_map(struct view *view)
+ {
++	if (!view->been_mapped) {
++		undora_join_output(view);
++	}
+ 	view_update_visibility(view);
+ 
+ 	/* Leave minimized, if minimized before map */
+-	if (!view->minimized) {
++	if (!view->minimized && plumora_may_come(view)) {
+ 		desktop_focus_view(view, /* raise */ true);
+ 	}
+ 
 diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
 --- labwc-0.20.3.orig/src/view.c
 +++ labwc-0.20.3/src/view.c
-@@ -30,6 +30,7 @@
+@@ -30,6 +30,8 @@
  #include "snap.h"
  #include "ssd.h"
  #include "theme.h"
++#include "plumora.h"
 +#include "undora.h"
  #include "window-rules.h"
  #include "wlr/util/log.h"
  #include "workspaces.h"
-@@ -270,7 +271,8 @@
+@@ -270,7 +272,8 @@
  		return false;
  	}
  	if (criteria & LAB_VIEW_CRITERIA_CURRENT_WORKSPACE) {
@@ -2376,7 +4322,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  			return false;
  		}
  	}
-@@ -453,6 +455,7 @@
+@@ -453,6 +456,7 @@
  
  	if (output && output != view->output) {
  		view->output = output;
@@ -2384,15 +4330,18 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  		return true;
  	}
  
-@@ -469,6 +472,7 @@
+@@ -469,6 +473,10 @@
  	}
  
  	wl_signal_emit_mutable(&view->events.activated, &activated);
 +	undora_focus_changed();
++	if (activated) {
++		plumora_view_activated(view);
++	}
  
  	if (rc.kb_layout_per_window) {
  		if (!activated) {
-@@ -491,7 +495,10 @@
+@@ -491,7 +499,10 @@
  		wlr_log(WLR_ERROR, "invalid output set for view");
  		return;
  	}
@@ -2404,7 +4353,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	/* Show fullscreen views above top-layer */
  	if (view->fullscreen) {
  		desktop_update_top_layer_visibility();
-@@ -551,8 +558,7 @@
+@@ -551,8 +562,7 @@
  view_moved(struct view *view)
  {
  	assert(view);
@@ -2414,7 +4363,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	/*
  	 * Only floating views change output when moved. Non-floating
  	 * views (maximized/tiled/fullscreen) are tied to a particular
-@@ -1592,6 +1598,10 @@
+@@ -1592,6 +1602,10 @@
  		view->workspace = workspace;
  		wlr_scene_node_reparent(&view->scene_tree->node,
  			workspace->view_trees[view->layer]);
@@ -2425,7 +4374,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	}
  }
  
-@@ -1775,7 +1785,7 @@
+@@ -1775,7 +1789,7 @@
  		new_geo = view->last_placement.relative_geo;
  		new_geo.x += output->scene_output->x;
  		new_geo.y += output->scene_output->y;
@@ -2434,7 +4383,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	} else {
  		/*
  		 * Otherwise, evacuate the view to another output. Use the last
-@@ -1815,6 +1825,7 @@
+@@ -1815,6 +1829,7 @@
  view_on_output_destroy(struct view *view)
  {
  	assert(view);
@@ -2442,7 +4391,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	view->output = NULL;
  }
  
-@@ -2374,12 +2385,18 @@
+@@ -2374,12 +2389,18 @@
  void
  view_update_visibility(struct view *view)
  {
@@ -2462,30 +4411,14 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  
  	/*
  	 * Show top layer when a fullscreen view is hidden.
-diff labwc-0.20.3.orig/src/view-impl-common.c labwc-0.20.3/src/view-impl-common.c
---- labwc-0.20.3.orig/src/view-impl-common.c
-+++ labwc-0.20.3/src/view-impl-common.c
-@@ -3,12 +3,16 @@
- #include "view-impl-common.h"
- #include "foreign-toplevel/foreign.h"
- #include "labwc.h"
-+#include "undora.h"
- #include "view.h"
- #include "window-rules.h"
- 
- void
- view_impl_map(struct view *view)
- {
-+	if (!view->been_mapped) {
-+		undora_join_output(view);
-+	}
- 	view_update_visibility(view);
- 
- 	/* Leave minimized, if minimized before map */
 diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
 --- labwc-0.20.3.orig/src/workspaces.c
 +++ labwc-0.20.3/src/workspaces.c
-@@ -24,6 +24,7 @@
+@@ -21,9 +21,11 @@
+ #include "input/keyboard.h"
+ #include "labwc.h"
+ #include "output.h"
++#include "plumora.h"
  #include "show-desktop.h"
  #include "theme.h"
  #include "view.h"
@@ -2493,17 +4426,37 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  
  #define EXT_WORKSPACES_VERSION 1
  
-@@ -217,6 +218,9 @@
+@@ -216,7 +218,19 @@
+ 
  	struct wlr_ext_workspace_v1_request *req;
  	wl_list_for_each(req, event->requests, link) {
- 		if (req->type == WLR_EXT_WORKSPACE_V1_REQUEST_ACTIVATE) {
+-		if (req->type == WLR_EXT_WORKSPACE_V1_REQUEST_ACTIVATE) {
++		if (req->type == WLR_EXT_WORKSPACE_V1_REQUEST_REMOVE && req->remove.workspace) {
++			struct workspace *workspace = req->remove.workspace->data;
++			if (!workspace) {
++				workspace = undora_workspace_with(req->remove.workspace);
++			}
++			if (workspace) {
++				workspaces_remove(workspace);
++			}
++		} else if (req->type == WLR_EXT_WORKSPACE_V1_REQUEST_ACTIVATE
++				&& req->activate.workspace) {
 +			if (undora_activate(req->activate.workspace)) {
 +				continue;
 +			}
  			struct workspace *workspace = req->activate.workspace->data;
  			workspaces_switch_to(workspace, /* update_focus */ true);
  			wlr_log(WLR_INFO, "activating workspace %s", workspace->name);
-@@ -366,7 +370,8 @@
+@@ -242,7 +256,7 @@
+ 
+ 	workspace->ext_workspace = wlr_ext_workspace_handle_v1_create(
+ 		server.workspaces.ext_manager, /*id*/ NULL,
+-		EXT_WORKSPACE_HANDLE_V1_WORKSPACE_CAPABILITIES_ACTIVATE);
++		WORKSPACE_CAPABILITIES);
+ 	workspace->ext_workspace->data = workspace;
+ 	wlr_ext_workspace_handle_v1_set_group(
+ 		workspace->ext_workspace, server.workspaces.ext_group);
+@@ -366,7 +380,8 @@
  	_osd_update();
  	struct output *output;
  	wl_list_for_each(output, &server.outputs, link) {
@@ -2513,7 +4466,7 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  			wlr_scene_node_set_enabled(&output->workspace_osd->node, true);
  		}
  	}
-@@ -435,6 +440,13 @@
+@@ -435,9 +450,17 @@
  workspaces_switch_to(struct workspace *target, bool update_focus)
  {
  	assert(target);
@@ -2527,7 +4480,11 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  	if (target == server.workspaces.current) {
  		return;
  	}
-@@ -461,6 +473,8 @@
++	plumora_stop_swipe();
+ 
+ 	/* Disable the old workspace */
+ 	wlr_scene_node_set_enabled(
+@@ -461,6 +484,8 @@
  	/* Enable the new workspace */
  	wlr_scene_node_set_enabled(&target->tree->node, true);
  
@@ -2536,11 +4493,156 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  	/* Save the last visited workspace */
  	server.workspaces.last = server.workspaces.current;
  
-@@ -604,6 +618,7 @@
+@@ -555,6 +580,35 @@
+ }
+ 
+ void
++workspaces_remove(struct workspace *workspace)
++{
++	struct wl_list *all = &server.workspaces.all;
++	struct workspace *heir = get_prev(workspace, all, /* wrap */ false);
++	if (!heir) {
++		heir = get_next(workspace, all, /* wrap */ false);
++	}
++	if (!heir) {
++		return;
++	}
++	overlay_finish(&server.seat);
++	undora_workspace_goes(workspace, heir);
++	struct view *view;
++	wl_list_for_each(view, &server.views, link) {
++		if (view->workspace == workspace) {
++			view_move_to_workspace(view, heir);
++		}
++	}
++	if (server.workspaces.current == workspace) {
++		workspaces_switch_to(heir, /* update_focus */ true);
++	}
++	if (server.workspaces.last == workspace) {
++		server.workspaces.last = heir;
++	}
++	destroy_workspace(workspace);
++	undora_workspaces_changed();
++}
++
++void
+ workspaces_reconfigure(void)
+ {
+ 	/*
+@@ -604,6 +658,7 @@
  
  		wlr_log(WLR_DEBUG, "Destroying workspace \"%s\"",
  			workspace->name);
-+		undora_workspace_goes(workspace);
++		undora_workspace_goes(workspace, first_workspace);
  
  		struct view *view;
  		wl_list_for_each(view, &server.views, link) {
+diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
+--- labwc-0.20.3.orig/src/xdg.c
++++ labwc-0.20.3/src/xdg.c
+@@ -21,6 +21,7 @@
+ #include "menu/menu.h"
+ #include "node.h"
+ #include "output.h"
++#include "plumora.h"
+ #include "snap-constraints.h"
+ #include "view.h"
+ #include "view-impl-common.h"
+@@ -961,8 +962,8 @@
+ handle_xdg_activation_request(struct wl_listener *listener, void *data)
+ {
+ 	const struct wlr_xdg_activation_v1_request_activate_event *event = data;
+-	struct token_data *token_data = event->token->data;
+-	assert(token_data);
++	/* Without a token if the program made up its own, or nobody has used it */
++	struct token_data *token_data = event->token ? event->token->data : NULL;
+ 
+ 	struct wlr_xdg_surface *xdg_surface =
+ 		wlr_xdg_surface_try_from_wlr_surface(event->surface);
+@@ -976,8 +977,10 @@
+ 		return;
+ 	}
+ 
+-	if (!token_data->had_valid_seat) {
++	if (!token_data || !token_data->had_valid_seat
++			|| (!token_data->had_valid_surface && !plumora_may_take_focus(view))) {
+ 		wlr_log(WLR_INFO, "Denying focus request, seat wasn't supplied");
++		plumora_want_attention(view, true);
+ 		return;
+ 	}
+ 
+@@ -995,6 +998,7 @@
+ 
+ 	if (window_rules_get_property(view, "ignoreFocusRequest") == LAB_PROP_TRUE) {
+ 		wlr_log(WLR_INFO, "Ignoring focus request due to window rule configuration");
++		plumora_want_attention(view, true);
+ 		return;
+ 	}
+ 
+diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
+--- labwc-0.20.3.orig/src/xwayland.c
++++ labwc-0.20.3/src/xwayland.c
+@@ -20,6 +20,7 @@
+ #include "labwc.h"
+ #include "node.h"
+ #include "output.h"
++#include "plumora.h"
+ #include "view.h"
+ #include "view-impl-common.h"
+ #include "window-rules.h"
+@@ -436,6 +437,8 @@
+ 	wl_list_remove(&xwayland_view->set_window_type.link);
+ 	wl_list_remove(&xwayland_view->set_icon.link);
+ 	wl_list_remove(&xwayland_view->focus_in.link);
++	wl_list_remove(&xwayland_view->set_hints.link);
++	wl_list_remove(&xwayland_view->request_demands_attention.link);
+ 
+ 	wl_list_remove(&xwayland_view->on_view.always_on_top.link);
+ 
+@@ -521,6 +524,11 @@
+ 
+ 	if (window_rules_get_property(view, "ignoreFocusRequest") == LAB_PROP_TRUE) {
+ 		wlr_log(WLR_INFO, "Ignoring focus request due to window rule configuration");
++		plumora_want_attention(view, true);
++		return;
++	}
++	if (!plumora_may_take_focus(view)) {
++		plumora_want_attention(view, true);
+ 		return;
+ 	}
+ 
+@@ -528,6 +536,25 @@
+ }
+ 
+ static void
++handle_set_hints(struct wl_listener *listener, void *data)
++{
++	struct xwayland_view *xwayland_view =
++		wl_container_of(listener, xwayland_view, set_hints);
++	xcb_icccm_wm_hints_t *hints = xwayland_view->xwayland_surface->hints;
++	plumora_want_attention(&xwayland_view->base,
++		hints && (hints->flags & XCB_ICCCM_WM_HINT_X_URGENCY));
++}
++
++static void
++handle_request_demands_attention(struct wl_listener *listener, void *data)
++{
++	struct xwayland_view *xwayland_view =
++		wl_container_of(listener, xwayland_view, request_demands_attention);
++	plumora_want_attention(&xwayland_view->base,
++		xwayland_view->xwayland_surface->demands_attention);
++}
++
++static void
+ handle_request_close(struct wl_listener *listener, void *data)
+ {
+ 	struct xwayland_view *xwayland_view =
+@@ -1037,6 +1064,8 @@
+ 	CONNECT_SIGNAL(xsurface, xwayland_view, set_window_type);
+ 	CONNECT_SIGNAL(xsurface, xwayland_view, set_icon);
+ 	CONNECT_SIGNAL(xsurface, xwayland_view, focus_in);
++	CONNECT_SIGNAL(xsurface, xwayland_view, set_hints);
++	CONNECT_SIGNAL(xsurface, xwayland_view, request_demands_attention);
+ 
+ 	/* Events from the view itself */
+ 	CONNECT_SIGNAL(view, &xwayland_view->on_view, always_on_top);
