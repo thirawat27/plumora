@@ -4,7 +4,6 @@ use super::*;
 use crate::agenda::{self, Agenda, Draft, Entry, day_of};
 use crate::bus::Notice;
 use crate::system::asking;
-use std::collections::VecDeque;
 
 const DAY: i64 = 86_400;
 /// So far ahead is looked for what a message reminds of. The slider for it goes up to two hours.
@@ -28,8 +27,9 @@ pub struct Plans {
     month: Option<((i64, u32), Vec<Entry>)>,
     /// What starts soon.
     coming: Vec<Entry>,
-    /// The last ones of which a message has reminded, for a desktop that starts again.
-    told: VecDeque<u64>,
+    /// Those of which a message has reminded, for a desktop or a computer that starts again, and until when
+    /// that matters.
+    told: Vec<(u64, i64)>,
     /// The minute in which that was looked at last, and that in which the files were.
     minute: Option<i64>,
     read: Option<i64>,
@@ -59,7 +59,24 @@ fn now() -> i64 {
 }
 
 fn told_file() -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?).join("plumora-reminded"))
+    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state"));
+    let own = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
+    Some(own.or_else(home)?.join("plumora/reminded"))
+}
+
+fn read_told(text: &str) -> Vec<(u64, i64)> {
+    let line = |line: &str| {
+        let (mark, end) = line.split_once(' ')?;
+        Some((mark.parse().ok()?, end.parse().ok()?))
+    };
+    text.lines().filter_map(line).take(500).collect()
+}
+
+fn keep_told(told: &[(u64, i64)]) -> std::io::Result<()> {
+    let file = told_file().ok_or(std::io::ErrorKind::NotFound)?;
+    std::fs::create_dir_all(file.parent().unwrap_or(&file))?;
+    let text: String = told.iter().map(|(mark, end)| format!("{mark} {end}\n")).collect();
+    undora_shared::files::write_whole(&file, text.as_bytes())
 }
 
 /// A number for one of them, which says nothing about it to others.
@@ -70,12 +87,13 @@ fn mark(entry: &Entry) -> u64 {
     hasher.finish()
 }
 
-fn is_due(entry: &Entry, now: i64, ahead: i64) -> bool {
+/// From when to when a message reminds of it.
+fn time_for(entry: &Entry, ahead: i64) -> std::ops::Range<i64> {
     if entry.all_day {
         // Nobody wants to hear of it at midnight.
-        return (entry.start + MORNING..entry.start + NOON).contains(&now);
+        return entry.start + MORNING..entry.start + NOON;
     }
-    entry.start - ahead <= now && now < entry.start + LATE
+    entry.start - ahead..entry.start + LATE
 }
 
 impl Shell {
@@ -90,7 +108,7 @@ impl Shell {
             if self.plans.read.is_none() {
                 let told =
                     told_file().and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default();
-                self.plans.told = told.lines().filter_map(|line| line.parse().ok()).take(500).collect();
+                self.plans.told = read_told(&told);
             }
             self.read_agenda();
         }
@@ -141,15 +159,16 @@ impl Shell {
         if !self.style.remind {
             return;
         }
-        let due: Vec<Entry> =
-            self.plans.coming.iter().filter(|entry| is_due(entry, now, ahead)).cloned().collect();
-        let due: Vec<Entry> =
-            due.into_iter().filter(|entry| !self.plans.told.contains(&mark(entry))).collect();
+        let is_told = |entry: &Entry| self.plans.told.iter().any(|(known, _)| *known == mark(entry));
+        let is_due = |entry: &&Entry| time_for(entry, ahead).contains(&now) && !is_told(entry);
+        let due: Vec<Entry> = self.plans.coming.iter().filter(is_due).cloned().collect();
         if due.is_empty() {
             return;
         }
+        // A clock that goes back a little finds it still there.
+        self.plans.told.retain(|(_, end)| *end > now - DAY);
         for entry in due.into_iter().take(10) {
-            self.plans.told.push_front(mark(&entry));
+            self.plans.told.push((mark(&entry), time_for(&entry, ahead).end));
             let day = entry.start.div_euclid(DAY);
             let mut text = self.times_of(&entry, day);
             if !entry.place.is_empty() {
@@ -174,10 +193,9 @@ impl Shell {
                 }
             });
         }
-        self.plans.told.truncate(500);
-        let marks: String = self.plans.told.iter().map(|mark| format!("{mark}\n")).collect();
+        let told = self.plans.told.clone();
         self.worker.tell("reminded", move || {
-            if let Some(Err(error)) = told_file().map(|file| std::fs::write(file, marks)) {
+            if let Err(error) = keep_told(&told) {
                 eprintln!("a message can come twice: {error}");
             }
         });
@@ -512,17 +530,23 @@ mod tests {
     #[test]
     fn a_reminder_comes_in_time_and_not_for_ever() {
         let tea = entry(10_000, 12_000, false);
-        let due = |now: i64| is_due(&tea, now, 600);
+        let due = |now: i64| time_for(&tea, 600).contains(&now);
         assert_eq!(
             [due(9399), due(9400), due(10_000), due(10_299), due(10_300)],
             [false, true, true, true, false]
         );
         let day = entry(0, 3 * DAY, true);
-        let due = |hour: i64| is_due(&day, hour * 3600, 600);
+        let due = |hour: i64| time_for(&day, 600).contains(&(hour * 3600));
         assert_eq!(
             [due(0), due(7), due(8), due(11), due(12), due(32)],
             [false, false, true, true, false, false]
         );
+    }
+
+    #[test]
+    fn what_was_said_is_still_known_after_a_start() {
+        assert_eq!(read_told("7 100\nnonsense\n8\n18446744073709551615 -5\n"), [(7, 100), (u64::MAX, -5)]);
+        assert!(read_told(&"1 1\n".repeat(10_000)).len() == 500);
     }
 
     #[test]
