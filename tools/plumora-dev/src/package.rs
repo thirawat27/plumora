@@ -3,7 +3,7 @@
 
 use crate::arch::Arch;
 use crate::linux::{self, quote};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Stdio;
 
 /// Programs the build needs, with their Debian packages.
@@ -80,6 +80,38 @@ rm -rf "$cache/root"
     execute(&script, "the package was not built")?;
     println!("built {file}");
     Ok(())
+}
+
+/// Puts everything into a folder that does not depend on the distribution, which is all but labwc.
+pub fn parts(arch: &'static Arch, folder: &str) -> Result<(), String> {
+    let folder = PathBuf::from(folder);
+    let to = |name: &str| folder.join(name);
+    std::fs::create_dir(&folder).map_err(|error| format!("{}: {error}", folder.display()))?;
+    copy(&build_command(arch)?.join("undora"), &to("programs/undora"))?;
+    let desktop = build_desktop(arch)?;
+    for name in ["undora-desktop", "libundora_icons_screen.so"] {
+        copy(&desktop.join(name), &to("desktop").join(name))?;
+    }
+    for name in ["sounds", "cursors", "wallpapers"] {
+        copy(&make(name)?, &to(name))?;
+    }
+    std::fs::write(to("version"), env!("CARGO_PKG_VERSION")).map_err(|error| error.to_string())?;
+    println!("built {}", folder.display());
+    Ok(())
+}
+
+/// Copies a file, or a folder with all that is in it.
+fn copy(from: &Path, to: &Path) -> Result<(), String> {
+    let failed = |error| format!("{}: {error}", from.display());
+    if from.is_dir() {
+        for entry in from.read_dir().map_err(failed)? {
+            let entry = entry.map_err(failed)?;
+            copy(&entry.path(), &to.join(entry.file_name()))?;
+        }
+        return Ok(());
+    }
+    std::fs::create_dir_all(to.parent().unwrap_or(to)).map_err(failed)?;
+    std::fs::copy(from, to).map(|_| ()).map_err(failed)
 }
 
 fn execute(script: &str, failure: &str) -> Result<(), String> {
@@ -214,6 +246,17 @@ mod tests {
         assert_eq!(missing_message("\n"), None);
         let message = missing_message("mkosi\ncurl").unwrap();
         assert!(message.contains("apt install --no-install-recommends mkosi curl"));
+    }
+
+    #[test]
+    fn a_folder_is_copied_with_all_that_is_in_it() {
+        let folder = std::env::temp_dir().join(format!("plumora-copy-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("a/b")).unwrap();
+        std::fs::write(folder.join("a/b/c"), "text").unwrap();
+        copy(&folder.join("a"), &folder.join("d/e")).unwrap();
+        assert_eq!(std::fs::read_to_string(folder.join("d/e/b/c")).unwrap(), "text");
+        assert!(copy(&folder.join("no"), &folder.join("d")).unwrap_err().contains("no: "));
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

@@ -12,6 +12,7 @@ const USAGE: &str = "\
 Usage: cargo plumora <command> [amd64 | arm64]
 
   package       builds the package for Debian
+  parts <new folder>  builds what is the same on all distributions; package/make finishes it on one of them
   unit          runs the tests of the command `undora`, which needs Linux
   words         brings the files with translations up to date with the texts in the code
 
@@ -33,6 +34,7 @@ fn main() -> ExitCode {
 fn command(words: &[&str], arch: &'static Arch) -> Result<(), String> {
     match words {
         ["package"] => package::build(arch),
+        ["parts", folder] => package::parts(arch, folder),
         ["unit"] => package::unit_tests(arch),
         ["words"] => words::update(),
         _ => Err(USAGE.to_string()),

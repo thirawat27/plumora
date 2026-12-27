@@ -17,7 +17,7 @@ cp -r "$project/files" "$root"
 # Not every system on which this is built keeps the rights of a file.
 find "$root" -type d -exec chmod 755 {} +
 find "$root" -type f -exec chmod 644 {} +
-chmod 755 "$root"/usr/bin/* "$root"/usr/libexec/*
+chmod 755 "$root"/usr/bin/* "$root"/usr/libexec/* "$root"/usr/lib/undora/other-labwc/*
 cp -r "$labwc" "$root/"
 install -D -m 755 "$programs/undora" "$root/usr/bin/undora"
 install -D -m 755 "$desktop/undora-desktop" "$root/usr/bin/undora-desktop"
