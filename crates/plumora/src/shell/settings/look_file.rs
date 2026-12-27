@@ -85,8 +85,8 @@ fn read(file: &Path, now: &Style, home: &Path) -> Result<(Style, Option<bool>, O
             }
         }
     }
-    _ = std::fs::remove_dir_all(&folder);
-    std::fs::rename(&new, &folder)?;
+    crate::files::change_places(&new, &folder)?;
+    _ = std::fs::remove_dir_all(&new);
     Ok((style, dark, moves))
 }
 
