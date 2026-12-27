@@ -334,7 +334,7 @@ settings! {
         Word::BarPlace, Act::BarPlace, [First(Page::Bar)], Then::Nothing;
     /// Whether the bar has the programs in the middle.
     bar_middle: bool = false => "bar-middle", either((false, Word::AtStart), (true, Word::InMiddle)),
-        Word::BarApps, Act::BarApps, [First(Page::Bar)], Then::Nothing;
+        Word::BarApps, Act::BarApps, [More(Page::Bar)], Then::Nothing;
     /// When the bar goes away: a place in `HIDINGS`.
     bar_hides: usize = 0 => "bar-hides", choice(HIDINGS),
         Word::BarHides, Act::BarHides, [First(Page::Bar)], Then::Nothing;
