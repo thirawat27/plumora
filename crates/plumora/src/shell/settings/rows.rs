@@ -24,7 +24,12 @@ impl Shell {
             let ground = rect(area.min.x, top, area.width(), height);
             if !matches!(
                 card.rows[..],
-                [] | [Row::Looks | Row::Logo | Row::DatePreview | Row::Forms(_) | Row::Networks(_)]
+                [] | [Row::Looks
+                    | Row::Logo
+                    | Row::DatePreview
+                    | Row::BarPreview
+                    | Row::Forms(_)
+                    | Row::Networks(_)]
             ) && !matches!(card.rows[..], [Row::Heading(_) | Row::FindKeys])
             {
                 let color = ui.surface.fill().fade(0.5);
@@ -61,6 +66,7 @@ impl Shell {
             Row::Colors(word, colors, now, act) => self.colors(ui, place, word, &colors, now, act),
             Row::Screens => self.show_screens(ui, place),
             Row::DatePreview => self.date_preview(ui, place),
+            Row::BarPreview => self.bar_preview(ui, place),
             Row::More => self.more(ui, place),
             Row::Below(page) => self.below(ui, place, number, page),
             Row::Forms(act) => self.forms(ui, place, act),
@@ -439,7 +445,8 @@ fn row_height(row: &Row, width: f32) -> f32 {
         }
         Row::Screens => 170.0,
         Row::Networks(height) => *height,
-        Row::DatePreview => Shell::PREVIEW,
+        Row::DatePreview => small::CORNER,
+        Row::BarPreview => small::DESKTOP,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
         Row::TitleBar => frames::TITLE_ROW,

@@ -72,6 +72,13 @@ pub(super) struct Rail {
 }
 
 impl Rail {
+    /// The one of a bar that is there, without the space around its parts.
+    pub fn of(bar: &Bar, place: Rect) -> Self {
+        let upright = bar.edge.is_upright();
+        let (x, y) = if upright { (6.0, 8.0) } else { (8.0, 6.0) };
+        Self { area: Rect::from_min_max(place.min + vec2(x, y), place.max - vec2(x, y)), upright }
+    }
+
     pub fn long(self) -> f32 {
         if self.upright { self.area.height() } else { self.area.width() }
     }
@@ -211,8 +218,8 @@ impl Shell {
         away
     }
 
-    /// Where the view of a bar begins, along it.
-    fn start_of_bar(&self, screen: u32, bar: &Bar) -> f32 {
+    /// What other bars take from a bar at both of its ends.
+    fn beside_bar(&self, screen: u32, bar: &Bar) -> Sides {
         let mut before = self.margins_of_bar(screen, bar, false);
         let all = self.bars_on(screen);
         let is_later = |other: &Bar| {
@@ -222,7 +229,38 @@ impl Shell {
         for other in all.iter().filter(|other| other.hides == NEVER && is_later(other)) {
             *before.at(other.edge) = other.zone();
         }
+        before
+    }
+
+    /// Where the view of a bar begins, along it.
+    fn start_of_bar(&self, screen: u32, bar: &Bar) -> f32 {
+        let before = self.beside_bar(screen, bar);
         if bar.edge.is_upright() { before.top } else { before.left }
+    }
+
+    /// Where the view of a bar is on its screen.
+    pub(super) fn place_of_bar(&self, screen: u32, bar: &Bar) -> Rect {
+        let (all, beside, depth) = (self.size_of(screen), self.beside_bar(screen, bar), bar.depth());
+        let (wide, high) = (all.x - beside.left - beside.right, all.y - beside.top - beside.bottom);
+        match bar.edge {
+            Edge::Bottom => rect(beside.left, all.y - depth, wide, depth),
+            Edge::Top => rect(beside.left, 0.0, wide, depth),
+            Edge::Left => rect(0.0, beside.top, depth, high),
+            Edge::Right => rect(all.x - depth, beside.top, depth, high),
+        }
+    }
+
+    /// Where the view of the large clock is, which is so large.
+    pub(super) fn place_of_clock(&self, screen: u32, size: Vec2) -> Rect {
+        const AWAY: f32 = 12.0;
+        let (all, taken, away) = (self.size_of(screen), self.taken(screen), self.away_on_desk(screen));
+        let left = if self.language.starts_right() {
+            taken.left + away.left + AWAY
+        } else {
+            all.x - taken.right - away.right - AWAY - size.x
+        };
+        let top = all.y - taken.bottom - away.bottom - AWAY - size.y;
+        rect(left, top, size.x, size.y)
     }
 
     /// The place of a part that is so far from the start of the bar, and so long. It is mirrored for languages

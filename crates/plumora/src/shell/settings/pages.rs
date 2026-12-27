@@ -285,6 +285,7 @@ impl Shell {
     }
 
     fn bar_page(&self, card: Add) {
+        card(vec![Row::BarPreview], None);
         let mut rows = self.rows([Act::BarPlace, Act::BarSize, Act::BarApps, Act::Solid]);
         rows.push(Row::Below(Page::BarParts));
         card(rows, None);

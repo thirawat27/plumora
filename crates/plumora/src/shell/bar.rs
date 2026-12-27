@@ -376,21 +376,3 @@ pub(super) fn name_of<'a>(window: &'a Window, app: &'a App) -> &'a str {
     let has_title = !window.title.is_empty() && !window.title.eq_ignore_ascii_case(&window.app);
     if has_title { &window.title } else { &app.name }
 }
-
-/// Where the programs begin on the bar when they stand in its middle, between what is always there.
-pub(super) fn middle_of(bar: f32, all: f32, free: f32) -> f32 {
-    ((bar - all) / 2.0).min(112.0 + free - all).max(112.0)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_programs_stand_in_the_middle_of_the_bar() {
-        assert_eq!(middle_of(1300.0, 300.0, 900.0), 500.0);
-        // What stands at the end is wider than what stands at the start.
-        assert_eq!(middle_of(1300.0, 880.0, 900.0), 132.0);
-        assert_eq!(middle_of(400.0, 300.0, 100.0), 112.0);
-    }
-}

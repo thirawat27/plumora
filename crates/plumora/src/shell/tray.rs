@@ -45,6 +45,8 @@ pub struct Tray {
     signs: Vec<(Place, Arc<Sign>)>,
     /// Where they are on each bar, for the middle button and the wheel.
     places: HashMap<(u32, Edge), Vec<(Rect, Place)>>,
+    /// Whether a page of the settings draws them in small, on several bars in one picture.
+    is_small: bool,
     popup: Popup,
     /// The menu that comes when its program has said what is in it.
     next: Option<Next>,
@@ -70,6 +72,9 @@ pub struct Tip {
     since: Instant,
     pub shown: bool,
 }
+
+/// Where the signs are on the real bars.
+pub(super) struct SmallTray(HashMap<(u32, Edge), Vec<(Rect, Place)>>);
 
 /// Which signs stand on the bar, by their places in the list, and what they need.
 #[derive(Debug, Default, PartialEq)]
@@ -299,8 +304,21 @@ impl Shell {
             places.push((spot_place, known));
         }
         self.tray.places.insert(self.bar_here(), places);
-        sweep(ui);
+        if !self.tray.is_small {
+            sweep(ui);
+        }
         self.point_at_sign(ui, pointed);
+    }
+
+    /// What a picture of the bars in the settings must not change.
+    pub(super) fn begin_small_tray(&mut self) -> SmallTray {
+        self.tray.is_small = true;
+        SmallTray(std::mem::take(&mut self.tray.places))
+    }
+
+    pub(super) fn end_small_tray(&mut self, ui: &mut Ui, SmallTray(places): SmallTray) {
+        (self.tray.is_small, self.tray.places) = (false, places);
+        sweep(ui);
     }
 
     /// Where on the edge of the screen a sign is, for a program that opens something beside it.
