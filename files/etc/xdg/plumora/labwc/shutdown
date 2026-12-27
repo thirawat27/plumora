@@ -5,6 +5,6 @@ systemctl --user stop plumora-session.target
 # can also forget it: so systemd comes last.
 usual=/usr/share/plumora/dconf-profile-usual
 [ ! -e /etc/dconf/profile/user ] || usual=user
-dbus-update-activation-environment XDG_CONFIG_DIRS="${XDG_CONFIG_DIRS#/etc/xdg/plumora:}" \
+dbus-update-activation-environment XDG_CONFIG_DIRS="${XDG_CONFIG_DIRS#*/etc/xdg/plumora:}" \
     ${DCONF_PROFILE:+DCONF_PROFILE="$usual"}
 systemctl --user unset-environment XDG_CONFIG_DIRS DCONF_PROFILE

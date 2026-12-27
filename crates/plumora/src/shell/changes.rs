@@ -3,6 +3,7 @@
 use super::settings::OTHERS;
 use super::*;
 use crate::system::{self, Hands};
+use crate::themes::Kind;
 
 /// Before the names of the settings of mouse and keyboard.
 const INPUT: &str = "input-";
@@ -30,16 +31,28 @@ pub fn check(name: &str, value: &str) -> Result<(), String> {
         }
         (None, None) => {
             let is_known = style::LOOK.iter().any(|setting| setting.about.name == name);
-            let is_there = name != "picture"
-                || value.is_empty()
-                || (value.starts_with('/') && Path::new(value).is_file());
-            (is_known, is_there && Style::read().with(name, value).is_some())
+            let new = Style::read().with(name, value);
+            (is_known, new.is_some_and(|new| is_there(name, value, &new)))
         }
     };
     if !is_known {
         return Err(format!("there is no setting {name}"));
     }
     if is_possible { Ok(()) } else { Err(format!("{name} cannot be {value:?}")) }
+}
+
+/// Whether the pictures and themes that a setting names are on this computer.
+fn is_there(name: &str, value: &str, new: &Style) -> bool {
+    let is_file = |path: &Path| path.is_absolute() && path.is_file();
+    let is_theme = |kind: Kind| value.is_empty() || kind.is_there(value);
+    match name {
+        "picture" | "picture-evening" => value.is_empty() || is_file(Path::new(value)),
+        "pictures" => new.pictures.paths().all(is_file),
+        "icon-theme" => is_theme(Kind::Icons),
+        "program-theme" => is_theme(Kind::Programs),
+        "pointer-theme" => is_theme(Kind::Pointers),
+        _ => true,
+    }
 }
 
 impl Shell {

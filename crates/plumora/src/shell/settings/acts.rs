@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// The files that can be a wallpaper, for the window that asks for one.
+const PICTURES: &str = "PNG, JPEG, WebP, GIF | *.png *.jpg *.jpeg *.webp *.gif *.PNG *.JPG *.JPEG";
+
 /// How long the hand rests before the others hear of a change, and before a screen changes.
 const REST: Duration = Duration::from_millis(250);
 const LONG_REST: Duration = Duration::from_millis(700);
@@ -55,10 +58,11 @@ impl Shell {
             Act::AiLevel => {
                 self.ask_right(&["pkexec", "undora", "as-admin", "ai", "level", ai::LEVELS[index]])
             }
-            Act::Accent | Act::PointerColor | Act::Ground => {
+            Act::Accent | Act::PointerColor | Act::Ground | Act::GroundEnd => {
                 let (offered, now) = match act {
                     Act::Accent => (&ACCENTS, &mut self.style.accent),
                     Act::Ground => (&GROUNDS, self.style.ground.get_or_insert(GROUNDS[0])),
+                    Act::GroundEnd => (&GROUNDS, &mut self.style.ground_end),
                     _ => (&POINTERS, &mut self.style.pointer),
                 };
                 match offered.get(index) {
@@ -74,10 +78,43 @@ impl Shell {
                     }
                 }
             }
-            Act::Picture if index != 1 => {
-                self.style.ground = (index == 2).then(|| self.style.ground.unwrap_or(GROUNDS[0]));
-                self.set_picture("");
+            // Of one screen: as on all, ours, or a picture.
+            Act::Picture if self.paper_of().is_some() && index < 2 => {
+                let screen = self.settings.paper_of.clone();
+                self.style.pictures.set(&screen, (index == 1).then_some(Path::new("")));
+                self.show_paper();
             }
+            Act::Picture if self.paper_of().is_none() && index != 1 => {
+                self.style.ground = (index == 2).then(|| self.style.ground.unwrap_or(GROUNDS[0]));
+                self.choose_picture("", "");
+            }
+            Act::OnScreen => {
+                let screen =
+                    index.checked_sub(1).and_then(|index| self.screen_names().into_iter().nth(index));
+                self.settings.paper_of = screen.unwrap_or_default();
+            }
+            Act::EveningPicture if index == 0 => {
+                self.style.picture_evening = None;
+                self.show_paper();
+            }
+            Act::EveningPicture => self.ask_for_file(
+                Word::EveningPicture,
+                "exec plumora setting picture-evening \"$file\"",
+                &[PICTURES],
+            ),
+            Act::AddTheme => self.ask_for_file(
+                Word::AddTheme,
+                "exec plumora theme \"$file\"",
+                &["*.tar *.tgz *.tbz2 *.txz *.tar.gz *.tar.xz *.tar.bz2 *.tar.zst *.zip"],
+            ),
+            Act::TakeLook => {
+                self.ask_for_file(Word::TakeLook, "exec plumora look take \"$file\"", &["*.plumora-look"]);
+            }
+            Act::SaveLook => self.ask_for_file(
+                Word::SaveLook,
+                "exec plumora look save \"$file\"",
+                &["*.plumora-look", "--save", "--filename=my.plumora-look"],
+            ),
             Act::Change => {
                 self.style.change = CHANGES_OF_PICTURE[index].0;
                 self.follow(Then::NextPicture);
@@ -90,18 +127,19 @@ impl Shell {
                 run(&["sh", "-c", words, "sh", self.say(Word::ComputerName), &self.settings.host]);
             }
             Act::Picture => {
-                // Its window would be behind this one.
-                self.open = None;
-                let title = format!("--title={}", self.say(Word::OwnPicture));
-                let filter =
-                    "--file-filter=PNG, JPEG, WebP, GIF | *.png *.jpg *.jpeg *.webp *.gif *.PNG *.JPG *.JPEG";
-                let words = "file=$(zenity --file-selection \"$@\") && exec plumora wallpaper \"$file\"";
-                run(&["sh", "-c", words, "sh", &title, filter]);
+                // The name of a screen comes from the compositor, and goes on as a word of its own.
+                let screen = self.paper_of().unwrap_or_default().to_string();
+                let words = if screen.is_empty() {
+                    "exec plumora wallpaper \"$file\""
+                } else {
+                    "exec plumora wallpaper \"$file\" \"$0\""
+                };
+                self.ask_for_file_as(&screen, Word::OwnPicture, words, &[PICTURES]);
             }
-            Act::Font => {
-                if let Some(font) = self.settings.fonts.get(index).cloned() {
-                    self.style.font = font;
-                    self.later(act);
+            Act::Font | Act::TitleFont | Act::DocumentFont | Act::CodeFont => self.choose_font(act, index),
+            Act::IconTheme | Act::ProgramTheme | Act::PointerTheme => {
+                if let Some(kind) = super::themes::kind_of(act) {
+                    self.choose_theme(act, kind, index);
                 }
             }
             Act::Language => self.choose_language(index),
@@ -317,7 +355,7 @@ impl Shell {
                     Some(Then::Windows) => windows = true,
                     Some(then) => {
                         self.follow(then);
-                        windows |= then == Then::Accent;
+                        windows |= matches!(then, Then::Accent | Then::Themes);
                     }
                     None => {}
                 },
@@ -336,6 +374,20 @@ impl Shell {
     /// Keeps what was changed about the wallpaper, and draws it again.
     pub(super) fn show_paper(&mut self) {
         self.follow(Then::Paper);
+    }
+
+    /// Lets the person choose a file, and then does something with it, in the words of a shell.
+    fn ask_for_file(&mut self, title: Word, then: &str, options: &[&str]) {
+        self.ask_for_file_as("sh", title, then, options);
+    }
+
+    fn ask_for_file_as(&mut self, name: &str, title: Word, then: &str, options: &[&str]) {
+        // Its window would be behind this one.
+        self.open = None;
+        let words = format!("file=$(zenity --file-selection \"$@\") && {then}");
+        let title = format!("--title={}", self.say(title));
+        let filter = format!("--file-filter={}", options[0]);
+        run(&[&["sh", "-c", &words, name, &title, &filter], &options[1..]].concat());
     }
 
     /// Something for which the system asks who one is. The question would be behind this window.

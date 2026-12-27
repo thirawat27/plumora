@@ -76,15 +76,31 @@ fn colors(style: &Style, dark: bool, face: Option<&Path>) -> String {
     let ground = write_color(style.ground.unwrap_or(0));
     text += &match &style.picture {
         Some(picture) => {
-            let size = if style.whole { "contain" } else { "cover" };
+            // The picture of one screen is on every one here.
+            let (size, repeat) = match crate::style::FITS[style.fit].0 {
+                "yes" => ("contain", "no-repeat"),
+                "stretched" => ("100% 100%", "no-repeat"),
+                "middle" => ("auto", "no-repeat"),
+                "tiled" => ("auto", "repeat"),
+                _ => ("cover", "no-repeat"),
+            };
             format!(
                 "window {{ background-color: {ground}; background-image: url(\"{}\"); background-size: {size}; \
-                 background-position: center; background-repeat: no-repeat; }}\n",
+                 background-position: center; background-repeat: {repeat}; }}\n",
                 address(picture)
             )
         }
         None if style.ground.is_some() => {
-            format!("window {{ background-color: {ground}; background-image: none; }}\n")
+            let end = write_color(style.ground_end);
+            let image = match crate::style::GRADIENTS[style.gradient].0 {
+                "down" => format!("linear-gradient(to bottom, {ground}, {end})"),
+                "right" => format!("linear-gradient(to right, {ground}, {end})"),
+                "corner" => format!("linear-gradient(to bottom right, {ground}, {end})"),
+                "up" => format!("linear-gradient(to top right, {ground}, {end})"),
+                "round" => format!("radial-gradient(circle farthest-corner, {ground}, {end})"),
+                _ => "none".to_string(),
+            };
+            format!("window {{ background-color: {ground}; background-image: {image}; }}\n")
         }
         None => format!("window {{ background-image: url(\"{}\"); }}\n", address(Path::new(&usual))),
     };

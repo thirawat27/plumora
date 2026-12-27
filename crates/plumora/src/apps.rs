@@ -331,6 +331,9 @@ fn find_icon(name: &str) -> Option<PathBuf> {
     if name.starts_with('/') {
         return Some(PathBuf::from(name)).filter(|path| path.is_file());
     }
+    if let Some(icon) = crate::themes::icon(name) {
+        return Some(icon);
+    }
     let home = std::env::var("HOME").unwrap_or_default();
     let system = PathBuf::from("/usr/share/icons/Plumora/scalable/apps").join(format!("{name}.svg"));
     let own = [
@@ -356,6 +359,9 @@ fn find_icon(name: &str) -> Option<PathBuf> {
 /// The picture of what is no program, such as a folder, a disk or a kind of file: the first of these
 /// names that has one.
 pub fn drawing(names: &[&str]) -> Option<PathBuf> {
+    if let Some(chosen) = names.iter().find_map(|name| crate::themes::drawing(name)) {
+        return as_png(&chosen);
+    }
     const THEMES: [&str; 2] = ["/usr/share/icons/Plumora/scalable", "/usr/share/icons/Papirus/64x64"];
     let is_name = |name: &&&str| !name.is_empty() && !name.contains('/');
     // The better name counts more than the theme.

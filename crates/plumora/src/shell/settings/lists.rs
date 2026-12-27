@@ -11,12 +11,18 @@ pub struct Choice {
     on: bool,
 }
 
-enum Look {
+pub(super) enum Look {
     None,
     Program(Option<PathBuf>),
     Drawing(&'static str),
     /// Two or three letters, for what has no picture.
     Letters(String),
+    /// A line in the font that has this name, in the language of the person if it fits.
+    Sample {
+        fits: bool,
+    },
+    /// A small window: its ground, a list in it, the letters and what is chosen.
+    Colors([u32; 4]),
 }
 
 const LINE: f32 = 48.0;
@@ -28,11 +34,11 @@ const BAR: f32 = 56.0;
 const FORM: f32 = 46.0;
 
 impl Choice {
-    fn new(name: String, on: bool) -> Self {
+    pub(super) fn new(name: String, on: bool) -> Self {
         Self { name, detail: String::new(), look: Look::None, on }
     }
 
-    fn with(self, look: Look, detail: impl Into<String>) -> Self {
+    pub(super) fn with(self, look: Look, detail: impl Into<String>) -> Self {
         Self { look, detail: detail.into(), ..self }
     }
 
@@ -88,9 +94,15 @@ impl Shell {
                     })
                     .collect()
             }
-            Act::Font => {
-                let fonts = own.fonts.iter();
-                fonts.map(|font| Choice::new(font.clone(), *font == self.style.font)).collect()
+            Act::Font | Act::TitleFont | Act::DocumentFont | Act::CodeFont => self.font_offers(act),
+            Act::IconTheme | Act::ProgramTheme | Act::PointerTheme => {
+                super::themes::kind_of(act).map_or(Vec::new(), |kind| self.theme_offers(kind))
+            }
+            Act::Fit => {
+                let fits = self.fits();
+                let fits = fits.iter().enumerate();
+                fits.map(|(index, label)| Choice::new(self.name_of_label(label), index == self.style.fit))
+                    .collect()
             }
             Act::Zone => {
                 let zones = system::zones().into_iter();
@@ -203,7 +215,7 @@ impl Shell {
         let cards = [chosen, others].map(|part| part.iter().copied().filter(fits).collect::<Vec<_>>());
         let height = |count: usize| if count == 0 { 0.0 } else { LINE * count as f32 + GAP };
         let all = cards.iter().map(|card| height(card.len())).sum::<f32>();
-        let mut clicked = None;
+        let (mut clicked, mut samples) = (None, Vec::new());
         ui.at(Id::new(("list", self.settings.page as usize)), area, |ui| {
             roll(ui, &Scroll::vertical(), area.height(), |ui| {
                 let place = ui.allocate(vec2(ui.available_width(), all.max(LINE)));
@@ -223,6 +235,10 @@ impl Shell {
                         if line.max.y < ui.clip().min.y || line.min.y > ui.clip().max.y {
                             continue;
                         }
+                        let choice = &self.choices_now[*index];
+                        if let Look::Sample { fits } = choice.look {
+                            samples.push((choice.name.clone(), fits));
+                        }
                         if self.show_choice(ui, line, *index, row > 0, takes_several(act)) {
                             clicked = Some(*index);
                         }
@@ -231,6 +247,9 @@ impl Shell {
                 }
             });
         });
+        if !samples.is_empty() {
+            self.follow_samples(ui, act, &samples);
+        }
         if let Some(index) = clicked {
             self.act(act, index);
             if !takes_several(act) {
@@ -252,7 +271,8 @@ impl Shell {
         let mut start = 16.0;
         let sign = self.turn(line, rect(line.min.x + 14.0, line.min.y + 9.0, 30.0, 30.0));
         match &choice.look {
-            Look::None => {}
+            Look::None | Look::Sample { .. } => {}
+            Look::Colors(colors) => show_window(ui, sign, *colors),
             Look::Program(icon) => {
                 if let Some(icon) = icon.as_deref().and_then(|path| picture(ui, path)) {
                     ui.painter().image(sign, 0.0, icon);
@@ -261,7 +281,7 @@ impl Shell {
             Look::Drawing(name) => show_drawing(ui, sign, name),
             Look::Letters(letters) => show_letters(ui, sign, letters, self.tint()),
         }
-        if !matches!(choice.look, Look::None) {
+        if !matches!(choice.look, Look::None | Look::Sample { .. }) {
             start = 58.0;
         }
         let mut end = 16.0;
@@ -275,10 +295,19 @@ impl Shell {
             end = 52.0;
         }
         let room = line.width() - start - end;
-        let half = if choice.detail.is_empty() { room } else { room * 0.55 };
+        let has_sample = matches!(choice.look, Look::Sample { .. });
+        let half = match has_sample {
+            true => room * 0.45,
+            false if choice.detail.is_empty() => room,
+            false => room * 0.55,
+        };
         let text = self.turn(line, rect(line.min.x + start, line.min.y, half, line.height()));
         let weight = if choice.on { Weight::Bold } else { Weight::Regular };
         self.write(ui, text, &choice.name, TextStyle::new(13.5).weight(weight).max_lines(1), color);
+        if has_sample {
+            let place = rect(line.min.x + start + half, line.min.y, room - half, line.height());
+            self.show_sample(ui, self.turn(line, place), &choice.name);
+        }
         if !choice.detail.is_empty() {
             let place = rect(line.min.x + start + half, line.min.y, room - half, line.height());
             self.state_of(ui, self.turn(line, place), &choice.detail);
@@ -453,6 +482,18 @@ fn signed(offset: i64) -> String {
         (hours, 0) => format!("{sign}{hours}"),
         (hours, minutes) => format!("{sign}{hours}:{minutes:02}"),
     }
+}
+
+/// What programs look like with these colors, very small.
+fn show_window(ui: &mut Ui, place: Rect, [ground, list, ink, mark]: [u32; 4]) {
+    let line = ui.surface.separator();
+    ui.painter().fill(place, 7.0, Color::hex(ground));
+    ui.painter().stroke(place, 7.0, 1.0, line);
+    let at = |x: f32, y: f32, width: f32, height: f32| rect(place.min.x + x, place.min.y + y, width, height);
+    ui.painter().fill(at(6.0, 5.0, 12.0, 2.5), 1.0, Color::hex(ink));
+    ui.painter().fill(at(4.0, 11.0, 22.0, 15.0), 3.0, Color::hex(list));
+    ui.painter().fill(at(6.0, 13.0, 18.0, 5.0), 2.0, Color::hex(mark));
+    ui.painter().fill(at(8.0, 21.0, 13.0, 2.0), 1.0, Color::hex(ink));
 }
 
 /// A sign in the accent for what is chosen.

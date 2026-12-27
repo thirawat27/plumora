@@ -5,11 +5,13 @@ mod acts;
 mod facts;
 mod index;
 mod lists;
+mod look_file;
 mod looks;
 mod others;
 mod pages;
 mod rows;
 mod screens;
+mod themes;
 
 use acts::idle_place;
 use facts::{has_sounds, startup, text_size};
@@ -23,10 +25,12 @@ use rows::GAP;
 use screens::{TRIAL, most_scale};
 
 use super::*;
+use crate::letters::{Family, Samples};
 use crate::resources;
 use crate::setting::Then;
-use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, fonts, read_color, to_hex, write_color};
+use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_hex, write_color};
 use crate::system::{self, Device, Hands, Screen};
+use crate::themes::{Kind, Theme};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
 
@@ -178,6 +182,25 @@ pub enum Act {
     Recent,
     Clipboard,
     Board,
+    TitleFont,
+    DocumentFont,
+    CodeFont,
+    Smoothing,
+    Hinting,
+    Subpixels,
+    Movement,
+    MovementSpeed,
+    IconTheme,
+    ProgramTheme,
+    PointerTheme,
+    AddTheme,
+    Gradient,
+    GroundEnd,
+    Shuffle,
+    EveningPicture,
+    OnScreen,
+    SaveLook,
+    TakeLook,
 }
 
 enum Row {
@@ -231,8 +254,15 @@ pub(super) struct Settings {
     page: Page,
     /// The page of which everything is known that it shows.
     read: Option<Page>,
-    /// The families of letters.
-    fonts: Vec<String>,
+    /// The families of letters, and what some of them look like.
+    fonts: Vec<Family>,
+    samples: Samples,
+    /// The themes that others have made.
+    themes: Vec<(Kind, Vec<Theme>)>,
+    /// The theme of icons that our own views show.
+    icons_now: Option<String>,
+    /// The screen whose wallpaper is chosen. Without a name it is that of all.
+    paper_of: String,
     /// What is typed above the pages.
     search: String,
     /// What the list shows that is open in the place of the page.
@@ -369,8 +399,12 @@ impl Shell {
         }
         let rest = Rect::from_min_max(vec2(body.min.x, body.min.y + 50.0), body.max);
         self.follow_list();
+        if !self.settings.samples.is_empty() && !self.settings.list.is_some_and(themes::is_font_list) {
+            self.follow_samples(ui, Act::Font, &[]);
+            self.settings.samples.clear();
+        }
         if let Some(act) = self.open_list() {
-            if matches!(act, Act::Accent | Act::PointerColor | Act::Ground) {
+            if matches!(act, Act::Accent | Act::PointerColor | Act::Ground | Act::GroundEnd) {
                 return self.choose_color(ui, rest, act);
             }
             if !matches!(act, Act::DateForm | Act::BarForm) {
@@ -439,9 +473,11 @@ impl Shell {
         self.settings.scale = None;
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
+        self.settings.paper_of.clear();
     }
 
     pub fn forget_screen(&mut self, screen: u32) {
+        self.outputs.retain(|known| known.number != screen);
         self.places.remove(&screen);
         // The bar that would take it away is gone.
         self.forget_peek(screen);
@@ -503,7 +539,8 @@ impl Shell {
         if (before.icons, before.old_icons) != (self.style.icons, self.style.old_icons) {
             self.tell_old_icons();
         }
-        look::tell_accent(&self.style, self.dark);
+        self.tell_themes();
+        letters::tell(&self.style);
         self.style.tell_windows(self.dark);
     }
 

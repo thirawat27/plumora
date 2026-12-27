@@ -11,6 +11,7 @@ mod desk;
 mod door;
 mod find;
 mod keys;
+mod letters;
 mod lock;
 mod login;
 mod look;
@@ -22,7 +23,9 @@ mod setting;
 mod shell;
 mod style;
 mod system;
+mod themes;
 mod units;
+mod unpack;
 mod wayland;
 mod words;
 mod worker;
@@ -116,7 +119,9 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
             | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
             | ["card", _, _]
-            | ["wallpaper" | "start", _]
+            | ["wallpaper" | "start" | "theme", _]
+            | ["look", "save" | "take", _]
+            | ["wallpaper", _, _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
             | ["dark", "on" | "off"]
             | ["timer", _]
@@ -132,7 +137,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         return Err(
             "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
                     brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
-                    card <picture> <text>, wallpaper <picture>, start <program> [<action>], \
+                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, setting [<name> <value>], \

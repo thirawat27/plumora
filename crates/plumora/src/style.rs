@@ -1,10 +1,12 @@
 //! What the person has made their own about the look, kept in ~/.config/plumora/style.
 
 use crate::dates;
+use crate::look;
 use crate::setting::Place::{First, More};
 use crate::setting::{self, About, Kind, Label, Limits, Setting, Then, settings};
 use crate::shell::{Act, Page, keep, kept, run};
 use crate::system::Hands;
+use crate::themes::{self, is_name};
 use crate::words::Word;
 use alovira::prelude::Color;
 use std::path::{Path, PathBuf};
@@ -44,6 +46,55 @@ pub const ICONS: [(&str, Label); 4] = [
     ("large", Label::Say(Word::Large)),
 ];
 
+/// How the edges of letters are drawn, in the words of GNOME.
+pub const SMOOTHINGS: [(&str, Label); 3] = [
+    ("none", Label::Say(Word::Off)),
+    ("grayscale", Label::Say(Word::InGray)),
+    ("rgba", Label::Say(Word::InColors)),
+];
+
+/// How much letters give way to the pixels. There is a medium way too, which looks like the full one.
+pub const HINTINGS: [(&str, Label); 3] = [
+    ("none", Label::Say(Word::Off)),
+    ("slight", Label::Say(Word::Slightly)),
+    ("full", Label::Say(Word::Fully)),
+];
+
+/// The colors in a pixel from the left, or from above.
+pub const SUBPIXELS: [(&str, Label); 4] = [
+    ("rgb", Label::Sign("RGB \u{2192}")),
+    ("bgr", Label::Sign("BGR \u{2192}")),
+    ("vrgb", Label::Sign("RGB \u{2193}")),
+    ("vbgr", Label::Sign("BGR \u{2193}")),
+];
+
+/// How the views come and go.
+pub const MOVEMENTS: [(&str, Label); 3] = [
+    ("calm", Label::Say(Word::Calm)),
+    ("usual", Label::Say(Word::Usual)),
+    ("lively", Label::Say(Word::Lively)),
+];
+
+/// How a picture gets as large as the screen. The first two had these names when there were no others.
+pub const FITS: [(&str, Label); 6] = [
+    ("no", Label::Say(Word::Fills)),
+    ("yes", Label::Say(Word::Whole)),
+    ("stretched", Label::Say(Word::Stretched)),
+    ("middle", Label::Say(Word::InMiddle)),
+    ("tiled", Label::Say(Word::Tiled)),
+    ("across", Label::Say(Word::OverScreens)),
+];
+
+/// The ways from one color to another one.
+pub const GRADIENTS: [(&str, Label); 6] = [
+    ("none", Label::Say(Word::Off)),
+    ("down", Label::Sign("\u{2193}")),
+    ("right", Label::Sign("\u{2192}")),
+    ("corner", Label::Sign("\u{2198}")),
+    ("up", Label::Sign("\u{2197}")),
+    ("round", Label::Sign("\u{25CE}")),
+];
+
 settings! {
     #[derive(Clone, Debug, Eq, PartialEq)]
     Style, LOOK;
@@ -81,6 +132,79 @@ settings! {
     /// Whether the program of Xfce shows them, as it did before Plumora had its own.
     old_icons: bool = false => "old-icons", switch,
         Word::OldIcons, Act::OldIcons, [More(Page::Desk)], Then::Icons;
+    /// For the names of the windows. Without one they have that of the interface.
+    font_title: String = String::new() => "font-title",
+        own(
+            |all, value| if value.is_empty() || is_font(value) { all.font_title = value.to_string() },
+            |all| all.font_title.clone()
+        ),
+        Word::TitleFont, Act::TitleFont, [More(Page::Look)], Then::Windows;
+    font_document: String = FONT.to_string() => "font-document",
+        own(
+            |all, value| if is_font(value) { all.font_document = value.to_string() },
+            |all| all.font_document.clone()
+        ),
+        Word::DocumentFont, Act::DocumentFont, [More(Page::Look)], Then::Letters;
+    font_code: String = look::CODE_FONT.to_string() => "font-code",
+        own(
+            |all, value| if is_font(value) { all.font_code = value.to_string() },
+            |all| all.font_code.clone()
+        ),
+        Word::CodeFont, Act::CodeFont, [More(Page::Look)], Then::Letters;
+    /// Places in `SMOOTHINGS`, `HINTINGS` and `SUBPIXELS`.
+    smoothing: usize = 1 => "smoothing", choice(SMOOTHINGS),
+        Word::Smoothing, Act::Smoothing, [More(Page::Look)], Then::Letters;
+    hinting: usize = 1 => "hinting", choice(HINTINGS),
+        Word::Hinting, Act::Hinting, [More(Page::Look)], Then::Letters;
+    subpixels: usize = 0 => "subpixels", choice(SUBPIXELS),
+        Word::Subpixels, Act::Subpixels, [More(Page::Look)], Then::Letters;
+    /// Themes that others have made, by the names of their folders. Without a name it is ours.
+    icon_theme: String = String::new() => "icon-theme",
+        own(
+            |all, value| if value.is_empty() || is_name(value) { all.icon_theme = value.to_string() },
+            |all| all.icon_theme.clone()
+        ),
+        Word::IconTheme, Act::IconTheme, [First(Page::Look)], Then::Themes;
+    program_theme: String = String::new() => "program-theme",
+        own(
+            |all, value| if value.is_empty() || is_name(value) { all.program_theme = value.to_string() },
+            |all| all.program_theme.clone()
+        ),
+        Word::ProgramTheme, Act::ProgramTheme, [First(Page::Look)], Then::Themes;
+    pointer_theme: String = String::new() => "pointer-theme",
+        own(
+            |all, value| if value.is_empty() || is_name(value) { all.pointer_theme = value.to_string() },
+            |all| all.pointer_theme.clone()
+        ),
+        Word::PointerTheme, Act::PointerTheme, [First(Page::Mouse)], Then::Windows;
+    /// How the views come and go: a place in `MOVEMENTS`, and how fast, in percent.
+    movement: usize = 1 => "movement", choice(MOVEMENTS),
+        Word::Movement, Act::Movement, [More(Page::Look)], Then::Nothing;
+    movement_speed: u32 = 100 => "movement-speed", number(50..=200, "%"),
+        Word::MovementSpeed, Act::MovementSpeed, [More(Page::Look)], Then::Nothing;
+    /// From the color in the place of a picture to a second one: a place in `GRADIENTS`.
+    gradient: usize = 0 => "gradient", choice(GRADIENTS),
+        Word::Gradient, Act::Gradient, [First(Page::Desk)], Then::Paper;
+    ground_end: u32 = GROUNDS[1] => "ground-end",
+        own(
+            |all, value| all.ground_end = read_color(value).unwrap_or(all.ground_end),
+            |all| write_color(all.ground_end)
+        ),
+        Word::SecondColor, Act::GroundEnd, [First(Page::Desk)], Then::Paper;
+    /// Whether the next picture is any one of the folder.
+    shuffle: bool = false => "shuffle", switch,
+        Word::Shuffle, Act::Shuffle, [More(Page::Desk)], Then::Nothing;
+    /// What takes the place of the wallpaper in the evening.
+    picture_evening: Option<PathBuf> = None => "picture-evening",
+        own(
+            |all, value| all.picture_evening = (!value.is_empty()).then(|| PathBuf::from(value)),
+            |all| all.picture_evening.as_ref().map(|path| path.display().to_string()).unwrap_or_default()
+        ),
+        Word::EveningPicture, Act::EveningPicture, [More(Page::Desk)], Then::Paper;
+    /// The screens with a wallpaper of their own.
+    pictures: Pictures = Pictures::default() => "pictures",
+        own(|all, value| all.pictures = Pictures::read(value), |all| all.pictures.text()),
+        Word::OnScreen, Act::OnScreen, [First(Page::Desk)], Then::Paper;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -131,8 +255,8 @@ settings! {
     /// How much darker the wallpaper is, in percent.
     dim: u32 = 0 => "dim", number(0..=80, "%"),
         Word::Darker, Act::Dim, [More(Page::Desk)], Then::Paper;
-    /// Whether a picture is seen as a whole, with a border, or fills the screen.
-    whole: bool = false => "whole", either((false, Word::Fills), (true, Word::Whole)),
+    /// How a picture gets as large as the screen: a place in `FITS`.
+    fit: usize = 0 => "whole", choice(FITS),
         Word::PictureFit, Act::Fit, [First(Page::Desk)], Then::Paper;
     /// After how many minutes the next picture of the folder comes. 0 is never.
     change: u32 = 0 => "change", number(0..=1440, " min"),
@@ -212,6 +336,52 @@ settings! {
         Word::Wallpaper, Act::Picture, [First(Page::Desk)], Then::Paper;
 }
 
+/// The pictures of single screens, by the names of these. One without a path is our wallpaper.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct Pictures(Vec<(String, PathBuf)>);
+
+/// Between two of them in the file. A path never needs it.
+const NEXT: &str = "//";
+
+impl Pictures {
+    fn read(text: &str) -> Self {
+        let mut all = Self::default();
+        for (screen, path) in text.split(NEXT).filter_map(|part| part.split_once(':')) {
+            all.set(screen, Some(Path::new(path)));
+        }
+        all
+    }
+
+    fn text(&self) -> String {
+        let parts = self.0.iter().map(|(screen, path)| format!("{screen}:{}", path.display()));
+        parts.collect::<Vec<_>>().join(NEXT)
+    }
+
+    pub fn of(&self, screen: &str) -> Option<&Path> {
+        self.0.iter().find(|(known, _)| known == screen).map(|(_, path)| path.as_path())
+    }
+
+    /// Gives a screen a picture of its own, or takes that away.
+    pub fn set(&mut self, screen: &str, picture: Option<&Path>) {
+        let is_name =
+            !screen.is_empty() && !screen.contains(['/', ':']) && !screen.contains(char::is_control);
+        // Built from its parts, the path has no two slashes side by side.
+        let path = picture.map(|path| path.components().collect::<PathBuf>());
+        let is_path = |path: &PathBuf| path.as_os_str().is_empty() || path.is_absolute();
+        self.0.retain(|(known, _)| known != screen);
+        self.0.extend(path.filter(|path| is_name && is_path(path)).map(|path| (screen.to_string(), path)));
+        self.0.sort_unstable();
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    pub fn paths(&self) -> impl Iterator<Item = &Path> {
+        self.0.iter().map(|(_, path)| path.as_path()).filter(|path| !path.as_os_str().is_empty())
+    }
+}
+
 /// `#2f6fe0`, also without the sign or in the short form `#26e`.
 pub fn read_color(text: &str) -> Option<u32> {
     let text = text.trim().trim_start_matches('#');
@@ -274,8 +444,10 @@ impl Style {
 
     /// Gives the pointer its color and the windows their look and their places.
     pub fn tell_windows(&self, dark: bool) {
-        let theme = pointer_theme(self.pointer);
-        if let Err(error) = paint_pointers(self.pointer, &theme) {
+        let theme = self.pointers();
+        if theme.starts_with(POINTER_THEME)
+            && let Err(error) = paint_pointers(self.pointer, &theme)
+        {
             eprintln!("the pointer keeps its color: {error}");
         }
         run(&["gsettings", "set", "org.gnome.desktop.interface", "cursor-theme", &theme]);
@@ -284,6 +456,19 @@ impl Style {
             eprintln!("the frames of the windows keep their look: {error}");
         }
         Hands::read().set();
+    }
+}
+
+impl Style {
+    /// The theme of the pointers: that of the person if it is there, or ours in its color.
+    pub fn pointers(&self) -> String {
+        let own = themes::Kind::Pointers.form(&self.pointer_theme, false);
+        own.unwrap_or_else(|| pointer_theme(self.pointer))
+    }
+
+    /// For the names of the windows.
+    pub fn title_font(&self) -> &str {
+        if self.font_title.is_empty() { &self.font } else { &self.font_title }
     }
 }
 
@@ -300,25 +485,14 @@ pub fn is_font(name: &str) -> bool {
 /// Signs in the places of letters: nobody could read the settings in them.
 const SIGNS: [&str; 2] = ["D050000L", "Standard Symbols PS"];
 
-/// All families of letters, without those that are only for one script beside another.
-pub fn fonts() -> Vec<String> {
-    let text = crate::system::ask(&["fc-list", ":lang=en", "--format", "%{family[0]}\n"]).unwrap_or_default();
-    read_fonts(&text)
+/// Whether a family is only for one script, beside another one that has its name and the usual letters.
+pub fn is_part(name: &str) -> bool {
+    ["Noto Sans ", "Noto Serif "].iter().any(|family| name.starts_with(family)) && !name.contains("Mono")
 }
 
-fn read_fonts(text: &str) -> Vec<String> {
-    let is_part = |name: &str| {
-        ["Noto Sans ", "Noto Serif "].iter().any(|family| name.starts_with(family)) && !name.contains("Mono")
-    };
-    let mut fonts: Vec<String> = text
-        .lines()
-        .map(str::trim)
-        .filter(|name| is_font(name) && !name.starts_with('.') && !is_part(name) && !SIGNS.contains(name))
-        .map(str::to_string)
-        .collect();
-    fonts.sort_unstable();
-    fonts.dedup();
-    fonts
+/// Whether people can choose a family.
+pub fn is_offered(name: &str) -> bool {
+    is_font(name) && !name.starts_with('.') && !is_part(name) && !SIGNS.contains(&name)
 }
 
 // ---- The pointer
@@ -421,8 +595,11 @@ pub fn frame(
     picture: &Path,
     (width, height): (u32, u32),
     style: &Style,
+    part: Part,
 ) -> Result<String, Box<dyn std::error::Error>> {
     const MOST: u64 = 100 << 20;
+    /// More than any screen has: the program that draws it would need a gigabyte.
+    const MOST_POINTS: u64 = 250_000_000;
     if std::fs::metadata(picture)?.len() > MOST {
         return Err("the picture is too large".into());
     }
@@ -434,19 +611,102 @@ pub fn frame(
         [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => "webp",
         _ => return Err("this is not a PNG, JPEG, GIF or WebP picture".into()),
     };
+    let (wide, high) = size_of(&bytes).ok_or("the picture is broken")?;
+    if u64::from(wide) * u64::from(high) > MOST_POINTS {
+        return Err("the picture has too many points".into());
+    }
     let ground = style.ground.unwrap_or(0x2B2C35);
-    let fit = if style.whole { "meet" } else { "slice" };
+    let all = [0.0, 0.0, f64::from(width), f64::from(height)];
+    let own = [f64::from(wide), f64::from(high)];
+    let middle = [(all[2] - own[0]) / 2.0, (all[3] - own[1]) / 2.0].map(f64::round);
+    let ([x, y, w, h], keeps) = match FITS[style.fit].0 {
+        "yes" => (all, "xMidYMid meet"),
+        "stretched" => (all, "none"),
+        "middle" => ([middle[0], middle[1], own[0], own[1]], "none"),
+        "tiled" => ([0.0, 0.0, own[0], own[1]], "none"),
+        "across" => (part.whole((width, height)), "xMidYMid slice"),
+        _ => (all, "xMidYMid slice"),
+    };
+    let image = format!(
+        "<image x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" preserveAspectRatio=\"{keeps}\" \
+         href=\"data:image/{kind};base64,{}\"/>",
+        base64(&bytes)
+    );
+    let drawing = if FITS[style.fit].0 == "tiled" {
+        format!(
+            "<defs><pattern id=\"a\" width=\"{w}\" height=\"{h}\" patternUnits=\"userSpaceOnUse\">{image}\
+             </pattern></defs><rect width=\"100%\" height=\"100%\" fill=\"url(#a)\"/>"
+        )
+    } else {
+        image
+    };
     Ok(format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {width} {height}\" width=\"{width}\" \
-         height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>\
-         <image width=\"{width}\" height=\"{height}\" \
-         preserveAspectRatio=\"xMidYMid {fit}\" href=\"data:image/{kind};base64,{}\"/></svg>",
-        base64(&bytes)
+         height=\"{height}\"><rect width=\"100%\" height=\"100%\" fill=\"#{ground:06x}\"/>{drawing}</svg>"
     ))
 }
 
-/// The picture that comes after this one in its folder, and the first one after the last.
-pub fn after(picture: &Path) -> Option<PathBuf> {
+/// Where a screen stands among all of them: its corner and its size, as parts of the whole.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Part {
+    pub corner: [f64; 2],
+    pub size: [f64; 2],
+}
+
+impl Default for Part {
+    fn default() -> Self {
+        Self { corner: [0.0; 2], size: [1.0; 2] }
+    }
+}
+
+impl Part {
+    /// All screens as one place, in the points of this one and from its corner.
+    fn whole(self, (width, height): (u32, u32)) -> [f64; 4] {
+        let [wide, high] = [f64::from(width) / self.size[0], f64::from(height) / self.size[1]];
+        [0.0 - self.corner[0] * wide, 0.0 - self.corner[1] * high, wide, high]
+    }
+}
+
+/// How large a picture says that it is.
+fn size_of(bytes: &[u8]) -> Option<(u32, u32)> {
+    let small = |at: usize| Some(u32::from(u16::from_le_bytes(bytes.get(at..at + 2)?.try_into().ok()?)));
+    let big = |at: usize| Some(u32::from(u16::from_be_bytes(bytes.get(at..at + 2)?.try_into().ok()?)));
+    let large = |at: usize| Some(u32::from_be_bytes(bytes.get(at..at + 4)?.try_into().ok()?));
+    let size = match bytes {
+        [0x89, ..] => (large(16)?, large(20)?),
+        [b'G', ..] => (small(6)?, small(8)?),
+        [b'R', ..] => match bytes.get(12..16)? {
+            b"VP8X" => {
+                let side = |at: usize| Some((small(at)? | u32::from(*bytes.get(at + 2)?) << 16) + 1);
+                (side(24)?, side(27)?)
+            }
+            b"VP8L" => {
+                let bits = small(21)? | small(23)? << 16;
+                ((bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1)
+            }
+            _ => (small(26)? & 0x3FFF, small(28)? & 0x3FFF),
+        },
+        _ => {
+            // Parts, each with its kind and its length, up to the one that says it.
+            let mut at = 2;
+            loop {
+                let kind = *bytes.get(at + 1)?;
+                match kind {
+                    _ if bytes[at] != 0xFF => return None,
+                    0xFF => at += 1,
+                    0x01 | 0xD0..=0xD8 => at += 2,
+                    0xC0..=0xCF if ![0xC4, 0xC8, 0xCC].contains(&kind) => break (big(at + 7)?, big(at + 5)?),
+                    _ => at += 2 + big(at + 2)? as usize,
+                }
+            }
+        }
+    };
+    (size.0 > 0 && size.1 > 0).then_some(size)
+}
+
+/// The picture that comes after this one in its folder, and the first one after the last. With a number
+/// that nobody knows before, it is any other one.
+pub fn after(picture: &Path, chance: Option<u64>) -> Option<PathBuf> {
     let is_picture = |path: &PathBuf| {
         let end = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
         // Some names cannot be kept in a file with lines.
@@ -455,6 +715,11 @@ pub fn after(picture: &Path) -> Option<PathBuf> {
     };
     let files = std::fs::read_dir(picture.parent()?).ok()?;
     let mut all: Vec<PathBuf> = files.flatten().map(|file| file.path()).filter(is_picture).collect();
+    if let Some(chance) = chance {
+        all.retain(|path| path != picture);
+        let count = all.len().max(1) as u64;
+        return all.into_iter().nth((chance % count) as usize);
+    }
     all.sort_unstable();
     let next = all.iter().find(|path| path.as_path() > picture).or(all.first())?;
     (next != picture).then(|| next.clone())
@@ -491,6 +756,22 @@ mod tests {
             outline: false,
             icons: 0,
             old_icons: true,
+            font_title: "Loma".to_string(),
+            font_document: "Loma".to_string(),
+            font_code: "Loma".to_string(),
+            smoothing: 2,
+            hinting: 0,
+            subpixels: 3,
+            icon_theme: "Papirus-Dark".to_string(),
+            program_theme: "Adwaita".to_string(),
+            pointer_theme: "Bibata (blue)".to_string(),
+            movement: 2,
+            movement_speed: 50,
+            gradient: 5,
+            ground_end: 0x000002,
+            shuffle: true,
+            picture_evening: Some(PathBuf::from("/night.png")),
+            pictures: Pictures::read("DP-1:/a = b.png//HDMI-A-1:"),
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -501,7 +782,7 @@ mod tests {
             picture: Some(PathBuf::from("/home/a/My = picture.png")),
             ground: Some(0x00FF10),
             dim: 80,
-            whole: true,
+            fit: 5,
             change: 60,
             warmth: 2500,
             warm_evening: true,
@@ -552,7 +833,10 @@ mod tests {
         let usual = Style::default().text();
         assert!(file.lines().all(|line| !usual.lines().any(|known| known == line)));
         // Only what came later is new, and says what it says without a file.
-        let later = "icons=medium\nold-icons=no\n";
+        let later = "icons=medium\nold-icons=no\nfont-title=\nfont-document=Noto Sans\nfont-code=Noto Sans Mono\n\
+             smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
+             movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
+             picture-evening=\npictures=\n";
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")));
         assert!(usual.contains(later));
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
@@ -572,15 +856,21 @@ mod tests {
         std::fs::create_dir_all(&folder).unwrap();
         let file = |name: &str| folder.join(name);
         std::fs::write(file("a.png"), "").unwrap();
-        assert_eq!(after(&file("a.png")), None);
+        assert_eq!(after(&file("a.png"), None), None);
+        assert_eq!(after(&file("a.png"), Some(7)), None);
         for name in ["b.txt", "c.JPG", "d.webp"] {
             std::fs::write(file(name), "").unwrap();
         }
-        assert_eq!(after(&file("a.png")), Some(file("c.JPG")));
-        assert_eq!(after(&file("d.webp")), Some(file("a.png")));
+        assert_eq!(after(&file("a.png"), None), Some(file("c.JPG")));
+        assert_eq!(after(&file("d.webp"), None), Some(file("a.png")));
         // One that is gone is followed by the one after its name.
-        assert_eq!(after(&file("cc.png")), Some(file("d.webp")));
-        assert_eq!(after(Path::new("/no/such/folder/a.png")), None);
+        assert_eq!(after(&file("cc.png"), None), Some(file("d.webp")));
+        assert_eq!(after(Path::new("/no/such/folder/a.png"), None), None);
+        // By chance it is each of the others, and never the same one again.
+        let mut others: Vec<_> = (0..4).filter_map(|chance| after(&file("a.png"), Some(chance))).collect();
+        others.sort_unstable();
+        others.dedup();
+        assert_eq!(others, [file("c.JPG"), file("d.webp")]);
         std::fs::remove_dir_all(&folder).unwrap();
     }
 
@@ -656,8 +946,53 @@ mod tests {
     }
 
     #[test]
-    fn fonts_are_listed_once() {
-        let text = "Noto Sans Thai\nLoma\nNoto Sans\nLoma\nNoto Sans Mono\n.hidden\n<odd>\n";
-        assert_eq!(read_fonts(text), ["Loma", "Noto Sans", "Noto Sans Mono"]);
+    fn a_picture_says_its_size() {
+        let png = [&[0x89, b'P', b'N', b'G', 13, 10, 26, 10, 0, 0, 0, 13][..], b"IHDR\0\0\x1e\0\0\0\x10\xe0"]
+            .concat();
+        assert_eq!(size_of(&png), Some((7680, 4320)));
+        assert_eq!(size_of(b"GIF89a\x02\x00\x03\x01"), Some((2, 259)));
+        assert_eq!(size_of(b"RIFF....WEBPVP8X....\0\0\0\0\x01\0\0\x02\0\0"), Some((2, 3)));
+        assert_eq!(size_of(b"RIFF....WEBPVP8L....\x2f\x01\x80\0\0"), Some((2, 3)));
+        let jpeg = b"\xff\xd8\xff\xe0\0\x04ab\xff\xc4\0\x02\xff\xc2\0\x0b\x08\x01\x02\0\x05\x03";
+        assert_eq!(size_of(jpeg), Some((5, 258)));
+        // One that is cut, or says that it has nothing.
+        for length in 0..jpeg.len() - 1 {
+            assert_eq!(size_of(&jpeg[..length]), None, "{length}");
+        }
+        assert_eq!(size_of(b"GIF89a\0\0\x03\0"), None);
+    }
+
+    #[test]
+    fn a_picture_fits_in_six_ways() {
+        let file = std::env::temp_dir().join(format!("plumora-fits-{}.gif", std::process::id()));
+        std::fs::write(&file, b"GIF89a\x0a\x00\x14\x00").unwrap();
+        let draw = |fit: usize, part: Part| {
+            frame(&file, (100, 50), &Style { fit, ..Style::default() }, part).unwrap()
+        };
+        let place = |x: i32, y: i32, w: i32, h: i32, keeps: &str| {
+            format!("<image x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\" preserveAspectRatio=\"{keeps}\"")
+        };
+        let whole = Part::default();
+        assert!(draw(0, whole).contains(&place(0, 0, 100, 50, "xMidYMid slice")));
+        assert!(draw(1, whole).contains(&place(0, 0, 100, 50, "xMidYMid meet")));
+        assert!(draw(2, whole).contains(&place(0, 0, 100, 50, "none")));
+        assert!(draw(3, whole).contains(&place(45, 15, 10, 20, "none")));
+        assert!(draw(4, whole).contains("<pattern id=\"a\" width=\"10\" height=\"20\""));
+        // The right one of two screens, of which the left one is as large.
+        let right = Part { corner: [0.5, 0.0], size: [0.5, 1.0] };
+        assert!(draw(5, right).contains(&place(-100, 0, 200, 50, "xMidYMid slice")));
+        std::fs::remove_file(&file).unwrap();
+    }
+
+    #[test]
+    fn every_screen_can_have_a_picture() {
+        let mut all = Pictures::read("DP-1:/a//HDMI-A-1:/b/c.png//odd//:/x//DP-2:relative//e/f:/y//eDP-1:");
+        assert_eq!(all.text(), "DP-1:/a//HDMI-A-1:/b/c.png//eDP-1:");
+        assert_eq!((all.of("DP-1"), all.of("DP-2")), (Some(Path::new("/a")), None));
+        assert_eq!(all.paths().count(), 2);
+        all.set("DP-1", Some(Path::new("//z///y")));
+        all.set("eDP-1", None);
+        assert_eq!(all.text(), "DP-1:/z/y//HDMI-A-1:/b/c.png");
+        assert_eq!(Pictures::read(&all.text()), all);
     }
 }

@@ -55,13 +55,22 @@ impl Shell {
                 ui.painter().image(place.shrink(4.0), 9.0, picture);
             }
             let file = (index > 0).then(|| Path::new(PAPERS_FOLDER).join(format!("{name}.png")));
-            if self.style.picture == file && (index > 0 || self.style.ground.is_none()) {
+            let is_now = match self.paper_of() {
+                Some(screen) => {
+                    self.style.pictures.of(screen) == Some(file.as_deref().unwrap_or(Path::new("")))
+                }
+                None => self.style.picture == file && (index > 0 || self.style.ground.is_none()),
+            };
+            if is_now {
                 let accent = ui.ctx.theme.accent;
                 ui.painter().stroke(place.shrink(1.0), 12.0, 2.5, accent);
             }
             if r.clicked {
-                self.style.ground = None;
-                self.set_picture(&file.unwrap_or_default().to_string_lossy());
+                let screen = self.paper_of().unwrap_or_default().to_string();
+                if screen.is_empty() {
+                    self.style.ground = None;
+                }
+                self.choose_picture(&file.unwrap_or_default().to_string_lossy(), &screen);
             }
         }
     }
@@ -159,6 +168,7 @@ impl Shell {
             match act {
                 Act::Accent => self.style.accent = color,
                 Act::Ground => self.style.ground = Some(color),
+                Act::GroundEnd => self.style.ground_end = color,
                 _ => self.style.pointer = color,
             }
             self.later(act);
@@ -191,7 +201,7 @@ mod tests {
 
     #[test]
     fn every_color_can_be_chosen_freely() {
-        for act in [Act::Accent, Act::PointerColor, Act::Ground] {
+        for act in [Act::Accent, Act::PointerColor, Act::Ground, Act::GroundEnd] {
             let mut shell = Shell { screen: (1366, 768), still: true, ..Default::default() };
             shell.settings.color = [0.0, 1.0, 1.0];
             shell.settings.list = Some(act);

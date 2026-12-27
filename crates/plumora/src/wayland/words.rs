@@ -86,7 +86,11 @@ impl Desktop {
             ["setting", name, value] => self.shell.change_setting(name, value),
             ["ai"] => self.shell.show_ai_settings(),
             ["ai", "changed"] => self.shell.ai_changed(),
-            ["wallpaper", picture] => self.shell.set_picture(picture),
+            ["wallpaper", picture] => self.shell.choose_picture(picture, ""),
+            ["wallpaper", picture, screen] => self.shell.choose_picture(picture, screen),
+            ["theme", archive] => self.shell.add_theme(archive),
+            ["look", "save", file] => self.shell.save_look(file),
+            ["look", _, file] => self.shell.take_look(file),
             // Our labwc says which screen the others look at, if there is one.
             ["stage", name, picture] => {
                 let screen =

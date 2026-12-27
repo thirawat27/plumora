@@ -45,6 +45,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 mod icons;
 mod input;
 mod panes;
+mod places;
 mod repeat;
 mod typist;
 mod wake;
@@ -53,6 +54,7 @@ mod words;
 
 use icons::Icons;
 use panes::{Pane, Spot};
+use places::Places;
 use repeat::{Held, Rhythm};
 use typist::Typist;
 use wake::Wake;
@@ -73,6 +75,7 @@ pub struct Desktop {
     pub memory: wl_shm::WlShm,
     /// The screens, with the numbers and the names that the compositor gives them.
     screens: Vec<(u32, wl_output::WlOutput, String)>,
+    places: Places,
     /// The screen on which one of the views was touched or pointed at. A window hides that.
     used: Option<u32>,
     /// How the surfaces are set up, and what they are like: their format, and whether what is behind
@@ -139,6 +142,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
     let mut desktop = Desktop::new(shell, &connection, &globals, &handle)?;
     // Without it the bar only starts programs.
     let _windows: Option<toplevels::ZwlrForeignToplevelManagerV1> = globals.bind(&handle, 1..=3, ()).ok();
+    desktop.places.manager = globals.bind(&handle, 1..=3, ()).ok();
     // Without it the overview shows only the windows.
     desktop.space_manager = globals.bind(&handle, 1..=1, ()).ok();
     let is_login = desktop.shell.login.is_some();
@@ -270,6 +274,7 @@ impl Desktop {
                 .map_err(|_| "the compositor has no layer shell; Undora uses labwc")?,
             memory: globals.bind(handle, 1..=1, ())?,
             screens: Vec::new(),
+            places: Places::default(),
             used: None,
             usual: None,
             spare: None,
@@ -341,7 +346,9 @@ impl Desktop {
 
     /// A screen was there from the start, or has just come.
     fn add_screen(&mut self, registry: &wl_registry::WlRegistry, screen: u32, handle: &QueueHandle<Self>) {
-        self.screens.push((screen, registry.bind(screen, 4, handle, ()), String::new()));
+        let output = registry.bind(screen, 4, handle, ());
+        self.places.add(screen, &output, handle);
+        self.screens.push((screen, output, String::new()));
         let views = if self.shell.login.is_some() { &ALWAYS[..1] } else { &ALWAYS };
         for view in views {
             self.open(Spot { view: *view, screen }, handle);
@@ -350,6 +357,7 @@ impl Desktop {
 
     fn remove_screen(&mut self, screen: u32) {
         self.screens.retain(|(known, ..)| *known != screen);
+        self.places.remove(screen);
         ALWAYS.iter().for_each(|view| self.close(Spot { view: *view, screen }));
         self.close(Spot { view: View::Icons, screen });
         self.shell.forget_screen(screen);
@@ -462,9 +470,9 @@ impl Desktop {
 
     /// Draws the wallpapers again that are no longer what the shell wants.
     fn follow_papers(&mut self, handle: &QueueHandle<Self>) -> Result<(), Box<dyn Error>> {
-        let wanted = self.shell.paper();
         let old = self.panes.iter().filter_map(|pane| Some((pane.spot, pane.wallpaper.as_ref()?)));
-        let old = old.filter(|(_, (_, paper))| *paper != wanted).map(|(spot, (size, _))| (spot, *size));
+        let old = old.filter(|(spot, (_, paper))| *paper != self.shell.paper(spot.screen));
+        let old = old.map(|(spot, (size, _))| (spot, *size));
         for (spot, size) in old.collect::<Vec<_>>() {
             self.paint(spot, size, handle)?;
         }
@@ -790,8 +798,9 @@ impl Dispatch<wl_output::WlOutput, ()> for Desktop {
         _: &QueueHandle<Self>,
     ) {
         if let wl_output::Event::Name { name } = event
-            && let Some((.., known)) = desktop.screens.iter_mut().find(|(_, known, _)| known == output)
+            && let Some((number, _, known)) = desktop.screens.iter_mut().find(|(_, known, _)| known == output)
         {
+            desktop.shell.output(*number).name.clone_from(&name);
             *known = name;
         }
     }

@@ -18,6 +18,9 @@ impl Shell {
             View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
             View::Board => (1.0, 40.0),
         };
+        // How much of this the person wants to see.
+        let far = [0.0, 1.0, 2.0][self.style.movement];
+        let (scale, way) = (1.0 - (1.0 - scale) * far, if view == View::Board { way } else { way * far });
         let is_still =
             self.still || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login);
         let there = presence(ui, Id::new("presence"), !leaving, is_still);

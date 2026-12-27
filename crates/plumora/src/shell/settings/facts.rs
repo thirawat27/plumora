@@ -30,11 +30,14 @@ impl Shell {
         let own = &mut self.settings;
         match page {
             Page::Look | Page::Windows => {
+                let place = self.language.keys().map(str::to_string);
+                let fonts = move || letters::families(&place[1], &place[0]);
                 self.worker.ask("fonts", fonts, |shell, fonts| {
                     if shell.settings.fonts != fonts {
                         (shell.settings.fonts, shell.settings.listed) = (fonts, None);
                     }
                 });
+                self.find_themes(&[Kind::Icons, Kind::Programs]);
             }
             Page::Language if !self.whole => {
                 self.worker.ask("languages", system::languages, |shell, built| {
@@ -81,7 +84,11 @@ impl Shell {
                     (own.sound, own.sounds) = (devices, sounds);
                 });
             }
-            Page::Mouse | Page::Keyboard | Page::Keys => own.hands = Hands::read(),
+            Page::Mouse => {
+                own.hands = Hands::read();
+                self.find_themes(&[Kind::Pointers]);
+            }
+            Page::Keyboard | Page::Keys => own.hands = Hands::read(),
             Page::Phones => {
                 let there = Path::new("/usr/bin/kdeconnectd").exists();
                 let ask = move || there.then(|| is_running("kdeconnectd"));

@@ -2,7 +2,8 @@
 # The desktop: labwc puts the windows on the screen, plumora is everything around them.
 export XDG_CURRENT_DESKTOP=Plumora:labwc:wlroots XDG_SESSION_TYPE=wayland
 # Our settings for programs come before those of the system, and only here: other desktops keep theirs.
-export XDG_CONFIG_DIRS="/etc/xdg/plumora:${XDG_CONFIG_DIRS:-/etc/xdg}"
+# What a person chose for them in the settings, such as the font of the terminal, comes before both.
+export XDG_CONFIG_DIRS="$HOME/.config/plumora/programs:/etc/xdg/plumora:${XDG_CONFIG_DIRS:-/etc/xdg}"
 if [ -e /usr/share/undora/system ]; then
     # Undora OS: Thai, unless the installer or the person has chosen another language, such as en_US.UTF-8.
     LANG=

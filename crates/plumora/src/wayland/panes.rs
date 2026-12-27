@@ -260,11 +260,14 @@ impl Desktop {
         handle: &QueueHandle<Self>,
     ) -> Result<(), Box<dyn Error>> {
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot == spot) else { return Ok(()) };
-        let paper = self.shell.paper();
+        let paper = self.shell.paper(spot.screen);
         let before = pane.wallpaper.replace((size, paper.clone()));
         if before.is_none_or(|(before, _)| before != size) {
-            // There is nothing yet that fits this screen.
-            return self.show_paper(spot, size, paper.draw(size), handle);
+            // There is nothing yet that fits this screen. A large picture would keep the bar waiting.
+            match paper.first(size) {
+                Some(first) => self.attach(spot, size, &first, handle)?,
+                None => return self.show_paper(spot, size, paper.draw(size), handle),
+            }
         }
         self.shell.draw_paper(spot.screen, size);
         Ok(())
@@ -293,21 +296,31 @@ impl Desktop {
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot == spot) else { return Ok(()) };
         let Some(pixels) = pixels else { return Ok(()) };
         let scale = pane.scale as u32;
-        // The compositor takes only a picture that fits its scale.
-        pane.surface.set_buffer_scale(pane.scale);
         self.shell.bright = shell::is_bright(&pixels, size, scale);
         self.shell.follow_wallpaper(spot.screen, &pixels, size);
         if has_icons {
-            let style = &self.shell.style;
-            let is_ours = style.picture.is_none() && style.ground.is_none() && style.dim == 0;
+            let is_ours = self.shell.paper(spot.screen).is_ours() && self.shell.style.dim == 0;
             let bright = shell::is_bright_below_icons(&pixels, size, scale);
             // The theme of the programs has the right ink for ours, except when the hour or a
             // program that has changed the setting alone makes the two differ.
             let fits = is_ours && bright != self.shell.dark;
             self.shell.know_ground(bright, (!fits).then_some(!bright));
         }
+        self.attach(spot, size, &pixels, handle)
+    }
+
+    fn attach(
+        &mut self,
+        spot: Spot,
+        size: (u32, u32),
+        pixels: &[u8],
+        handle: &QueueHandle<Self>,
+    ) -> Result<(), Box<dyn Error>> {
+        let Some(pane) = self.panes.iter().find(|pane| pane.spot == spot) else { return Ok(()) };
+        // The compositor takes only a picture that fits its scale.
+        pane.surface.set_buffer_scale(pane.scale);
         let file = std::fs::File::from(memfd_create("undora-wallpaper", MemfdFlags::CLOEXEC)?);
-        file.write_all_at(&pixels, 0)?;
+        file.write_all_at(pixels, 0)?;
         let (width, height) = (size.0 as i32, size.1 as i32);
         let pool = self.memory.create_pool(file.as_fd(), width * height * 4, handle, ());
         let buffer = pool.create_buffer(0, width, height, width * 4, wl_shm::Format::Xrgb8888, handle, ());
@@ -334,7 +347,7 @@ impl Desktop {
         pane.surface.set_buffer_scale(pane.scale);
         if spot.view == View::Wallpaper {
             // At the start the same size is told several times, and the drawing takes a moment.
-            if pane.wallpaper == Some((pixels, self.shell.paper())) {
+            if pane.wallpaper == Some((pixels, self.shell.paper(spot.screen))) {
                 pane.surface.commit();
             } else {
                 self.paint(spot, pixels, handle)?;

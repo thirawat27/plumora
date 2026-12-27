@@ -1,7 +1,7 @@
 //! What stands on each page.
 
 use super::*;
-use crate::setting::Place;
+use crate::setting::{Label, Place};
 
 /// Puts rows that stand together on a page, with what there is to say about them.
 type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
@@ -67,7 +67,7 @@ impl Shell {
         let page = self.settings.page;
         match act {
             Act::FormPart(_) => true,
-            Act::Reset => page == Page::Look,
+            Act::Reset | Act::SaveLook | Act::TakeLook => page == Page::Look,
             Act::Turn => page == Page::Display,
             _ => about_of(act).is_some_and(|about| about.places.contains(&Place::More(page))),
         }
@@ -127,13 +127,60 @@ impl Shell {
         card(vec![Row::Looks], None);
         let mut rows = vec![Row::Colors(Word::Accent, ACCENTS, self.style.accent, Act::Accent)];
         rows.extend(self.row(Act::AccentOfPicture));
-        rows.push(Row::List(self.name(Word::Font), self.style.font.clone(), Act::Font));
+        rows.extend(self.font_row(Act::Font));
         card(rows, None);
+        let mut rows: Vec<Row> =
+            [Act::IconTheme, Act::ProgramTheme].into_iter().filter_map(|act| self.theme_row(act)).collect();
+        rows.push(Row::Ask(Word::AddTheme, String::new(), Act::AddTheme));
+        card(rows, Some(Word::AddThemeNote));
         card(self.rows([Act::Corners, Act::Solid, Act::Frosted]), Some(Word::FrostedNote));
-        card(self.rows([Act::Animations]), None);
+        let fonts = [Act::TitleFont, Act::DocumentFont, Act::CodeFont];
+        card(fonts.into_iter().filter_map(|act| self.font_row(act)).collect(), Some(Word::FontNote));
+        let mut rows = self.rows([Act::Smoothing, Act::Hinting]);
+        if style::SMOOTHINGS[self.style.smoothing].0 == "rgba" {
+            rows.extend(self.row(Act::Subpixels));
+        }
+        card(rows, None);
+        let mut rows = self.rows([Act::Animations]);
+        if !self.still {
+            rows.extend(self.rows([Act::Movement, Act::MovementSpeed]));
+        }
+        card(rows, None);
         card(self.rows([Act::DarkEvening]), Some(Word::EveningNote));
-        let reset = Row::Ask(Word::Reset, String::new(), Act::Reset);
-        card(vec![reset], Some(Word::ResetNote));
+        let ask = |word: Word, act: Act| Row::Ask(word, String::new(), act);
+        card(vec![ask(Word::SaveLook, Act::SaveLook), ask(Word::TakeLook, Act::TakeLook)], None);
+        card(vec![ask(Word::Reset, Act::Reset)], Some(Word::ResetNote));
+    }
+
+    /// The screens that can have a wallpaper of their own, if there is more than one.
+    pub(super) fn screen_names(&self) -> Vec<String> {
+        let mut names: Vec<_> = self.outputs.iter().map(|output| output.name.clone()).collect();
+        names.retain(|name| !name.is_empty());
+        names.sort_unstable();
+        if names.len() > 1 { names } else { Vec::new() }
+    }
+
+    /// The one whose wallpaper is chosen now, or nothing for all.
+    pub(super) fn paper_of(&self) -> Option<&str> {
+        let wanted = &self.settings.paper_of;
+        self.screen_names().contains(wanted).then_some(wanted)
+    }
+
+    /// The ways in which a picture can fit. To go across all screens there have to be two.
+    pub(super) fn fits(&self) -> Vec<&'static Label> {
+        let is_there = |name: &str| name != "across" || self.screen_names().len() > 1;
+        style::FITS.iter().filter(|(name, _)| is_there(name)).map(|(_, label)| label).collect()
+    }
+
+    /// The wallpaper of one screen.
+    fn one_paper(&self, screen: &str) -> Vec<Row> {
+        let now = match self.style.pictures.of(screen) {
+            None => 0,
+            Some(path) if path.as_os_str().is_empty() || path.starts_with(PAPERS_FOLDER) => 1,
+            Some(_) => 2,
+        };
+        let pictures = self.words(&[Word::LikeOthers, Word::Ours, Word::OwnPicture], now);
+        vec![Row::Pick(Word::Wallpaper, pictures, Act::Picture), Row::Papers]
     }
 
     fn desk_page(&self, card: Add) {
@@ -142,14 +189,34 @@ impl Shell {
             Some(picture) => usize::from(!picture.starts_with(PAPERS_FOLDER)),
             None => style.ground.map_or(0, |_| 2),
         };
-        let pictures = self.words(&[Word::Ours, Word::OwnPicture, Word::PlainColor], now);
-        let mut rows = vec![Row::Pick(Word::Wallpaper, pictures, Act::Picture), Row::Papers];
-        if now == 1 {
-            rows.extend(self.row(Act::Fit));
+        let screens = self.screen_names();
+        let mut rows = Vec::new();
+        if !screens.is_empty() {
+            let own = self.paper_of();
+            let all = std::iter::once((self.name(Word::AllScreens), own.is_none()));
+            let each = screens.iter().map(|name| (name.clone(), own == Some(name)));
+            rows.push(Row::Pick(Word::OnScreen, all.chain(each).collect(), Act::OnScreen));
         }
-        if now == 2 || (now == 1 && style.whole) {
+        if let Some(screen) = self.paper_of() {
+            rows.extend(self.one_paper(screen));
+        } else {
+            let pictures = self.words(&[Word::Ours, Word::OwnPicture, Word::PlainColor], now);
+            rows.extend([Row::Pick(Word::Wallpaper, pictures, Act::Picture), Row::Papers]);
+        }
+        if now == 1 || !style.pictures.is_empty() {
+            let fit = self.name_of_label(&style::FITS[style.fit].1);
+            rows.push(Row::List(self.name(Word::PictureFit), fit, Act::Fit));
+        }
+        // What does not fill the screen has a border.
+        if now == 2 || (now == 1 && ["yes", "middle"].contains(&style::FITS[style.fit].0)) {
             let ground = style.ground.unwrap_or(GROUNDS[0]);
             rows.push(Row::Colors(Word::GroundColor, GROUNDS, ground, Act::Ground));
+        }
+        if now == 2 {
+            rows.extend(self.row(Act::Gradient));
+            if style.gradient > 0 {
+                rows.push(Row::Colors(Word::SecondColor, GROUNDS, style.ground_end, Act::GroundEnd));
+            }
         }
         rows.extend(self.row(Act::Dim));
         card(rows, None);
@@ -158,9 +225,14 @@ impl Shell {
                 let name = if time == 0 { self.name(Word::Never) } else { name.to_string() };
                 (name, time == style.change)
             });
-            let row = Row::Pick(Word::ChangeAfter, times.to_vec(), Act::Change);
-            card(vec![row], Some(Word::ChangeNote));
+            let mut rows = vec![Row::Pick(Word::ChangeAfter, times.to_vec(), Act::Change)];
+            rows.extend(self.row(Act::Shuffle));
+            card(rows, Some(Word::ChangeNote));
         }
+        let evening = style.picture_evening.as_ref().and_then(|path| path.file_name());
+        let name = evening.map_or(self.name(Word::OwnPicture), |name| name.to_string_lossy().into_owned());
+        let pictures = vec![(self.name(Word::Off), evening.is_none()), (name, evening.is_some())];
+        card(vec![Row::Pick(Word::EveningPicture, pictures, Act::EveningPicture)], Some(Word::EveningNote));
         card(self.rows([Act::Icons, Act::OldIcons]), None);
         let mut rows = self.rows([Act::DeskClock]);
         if style.clock {
@@ -309,7 +381,11 @@ impl Shell {
 
     fn mouse_page(&self, card: Add) {
         let speed = self.settings.hands.speed;
-        let mut rows = vec![Row::Colors(Word::PointerColor, POINTERS, self.style.pointer, Act::PointerColor)];
+        let mut rows: Vec<Row> = self.theme_row(Act::PointerTheme).into_iter().collect();
+        // Those of others have colors of their own.
+        if self.style.pointer_theme.is_empty() {
+            rows.push(Row::Colors(Word::PointerColor, POINTERS, self.style.pointer, Act::PointerColor));
+        }
         rows.extend(self.row(Act::PointerSize));
         card(rows, None);
         let text = format!("{:+.0}", speed * 100.0);
@@ -569,7 +645,7 @@ mod tests {
         shell.settings.ai = true;
         shell.can_type = true;
         shell.style.picture = Some("/a.png".into());
-        shell.style.whole = true;
+        shell.style.fit = 1;
         let pages = SECTIONS.iter().flat_map(|(_, pages)| pages.iter());
         let mut rows = Vec::new();
         for (page, ..) in pages {
@@ -697,7 +773,11 @@ mod tests {
             Row::List(_, _, act) | Row::Colors(_, _, _, act) => Some(*act),
             _ => None,
         };
-        shell.style.whole = true;
+        // Rows that need something: a border, a second color, colors in the letters, two screens.
+        (shell.style.fit, shell.style.gradient, shell.style.smoothing) = (1, 1, 2);
+        for (number, name) in [(1, "DP-1"), (2, "DP-2")] {
+            shell.output(number).name = name.to_string();
+        }
         for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
             shell.settings.page = *page;
             // Some rows are only there for a picture of one's own, others for a color.

@@ -61,7 +61,10 @@ impl Shell {
         let since = *self.changed.get_or_insert_with(SystemTime::now);
         if is_picture_due(since, SystemTime::now(), self.style.change) {
             self.changed = None;
-            if let Some(next) = self.style.picture.as_deref().and_then(style::after) {
+            // Nobody can guess it, which is enough for pictures.
+            let chance = || std::hash::BuildHasher::hash_one(&std::hash::RandomState::new(), since);
+            let chance = self.style.shuffle.then(chance);
+            if let Some(next) = self.style.picture.as_deref().and_then(|now| style::after(now, chance)) {
                 self.set_picture(&next.to_string_lossy());
             }
         }
@@ -298,7 +301,7 @@ fn is_picture_due(since: SystemTime, now: SystemTime, minutes: u32) -> bool {
     !most.is_zero() && now.duration_since(since).map_or(true, |time| time >= most)
 }
 
-fn is_evening(minutes: u32) -> bool {
+pub(super) fn is_evening(minutes: u32) -> bool {
     !(6 * 60..18 * 60).contains(&minutes)
 }
 

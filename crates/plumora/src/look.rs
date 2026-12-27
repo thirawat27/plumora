@@ -1,6 +1,7 @@
 //! The look "Float + Solid Minimal": solid surfaces that float, neutral colors, one accent.
 
 use crate::style::{Style, to_hex, write_color};
+use crate::themes::Kind;
 use alovira::prelude::*;
 use undora_shared::files::{text_of, write_whole};
 
@@ -17,6 +18,7 @@ pub fn tell_accent(style: &Style, dark: bool) {
         eprintln!("the programs keep their accent: {error}");
         base_theme(dark).to_string()
     });
+    let theme = Kind::Programs.form(&style.program_theme, dark).unwrap_or(theme);
     crate::apps::start(&["gsettings", "set", SETTINGS, "gtk-theme", &theme].map(str::to_string));
 }
 
@@ -145,8 +147,9 @@ pub fn theme(dark: bool, style: &Style) -> Theme {
     (theme.thick.shadow_offset, theme.thick.shadow_tint) = (1.5, 0.0);
     theme.accent = style.accent(dark);
     theme.font = Some(style.font.clone());
-    theme.mono_font = Some(CODE_FONT.to_string());
-    theme.motion_bounce = 0.4;
+    theme.mono_font = Some(style.font_code.clone());
+    theme.motion_bounce = [0.0, 0.4, 1.0][style.movement];
+    theme.motion_speed = style.movement_speed as f32 / 100.0;
     theme
 }
 
@@ -166,11 +169,9 @@ pub fn is_dark() -> bool {
 
 /// Makes the programs of GTK, and those that ask the portal, light or dark at once.
 pub fn tell_programs(dark: bool, style: &Style) {
-    let base = base_theme(dark);
     let scheme = if dark { "prefer-dark" } else { "prefer-light" };
-    for (key, value) in [("color-scheme", scheme), ("icon-theme", base)] {
-        crate::apps::start(&["gsettings", "set", SETTINGS, key, value].map(str::to_string));
-    }
+    crate::apps::start(&["gsettings", "set", SETTINGS, "color-scheme", scheme].map(str::to_string));
+    tell_icons(dark, style);
     tell_accent(style, dark);
     // Messages have no look that changes by itself.
     crate::apps::start(&["sh", "-c", "sleep 1; exec plumora-notify"].map(str::to_string));
@@ -178,6 +179,14 @@ pub fn tell_programs(dark: bool, style: &Style) {
         eprintln!("the frames of the windows keep their look: {error}");
     }
     crate::apps::start(&["labwc", "--reconfigure"].map(str::to_string));
+}
+
+/// Gives the programs and our own views the icons that the person has chosen.
+pub fn tell_icons(dark: bool, style: &Style) {
+    let own = Kind::Icons.form(&style.icon_theme, dark);
+    crate::themes::use_icons(own.as_deref());
+    let theme = own.as_deref().unwrap_or(base_theme(dark));
+    crate::apps::start(&["gsettings", "set", SETTINGS, "icon-theme", theme].map(str::to_string));
 }
 
 /// A program can change the light alone, without the theme. Then dark names of icons lie on a dark

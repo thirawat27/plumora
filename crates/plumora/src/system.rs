@@ -2,7 +2,7 @@
 //! programs that the system has for it; what they do not remember is kept in ~/.config/plumora.
 
 use crate::shell::{keep, kept, run};
-use crate::style::{PLACES, Style, TILINGS, pointer_theme};
+use crate::style::{PLACES, Style, TILINGS};
 use crate::words::LANGUAGES;
 use std::path::{Path, PathBuf};
 use std::process::Command;

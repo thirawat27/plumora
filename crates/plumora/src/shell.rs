@@ -4,10 +4,10 @@ use crate::apps::{self, App, Group};
 use crate::dates;
 use crate::find::Files;
 use crate::login::Login;
-use crate::look;
 use crate::style::{self, Style};
 use crate::words::{LANGUAGES, Language, Word};
 use crate::worker::Worker;
+use crate::{letters, look};
 use alovira::icons;
 use alovira::prelude::*;
 use std::cell::RefCell;
@@ -57,13 +57,14 @@ pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
 pub use desk::{IconsFace, forget_pictures};
-pub use kept::{keep, kept};
+pub use kept::{keep, keep_in, kept};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
-pub use paper::{Painted, Paper, is_bright, is_bright_below_icons};
+use paper::Output;
+pub use paper::{Painted, Paper, convert, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{picture, spot, width_of, write};
+pub use parts::{decode_png, picture, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
@@ -268,6 +269,8 @@ pub struct Shell {
     /// Whether the compositor lets it type, and whether there is a touchscreen, which needs it most.
     pub can_type: bool,
     pub has_touch: bool,
+    /// The screens, with their names and where they stand.
+    outputs: Vec<Output>,
     /// The wallpapers that were drawn and are not on their screens yet.
     pub papers: Vec<Painted>,
     /// Whether the wallpaper is bright where the large clock stands.
@@ -542,6 +545,7 @@ impl Shell {
     pub fn set_dark(&mut self, on: bool) {
         self.dark = on;
         look::tell_programs(on, &self.style);
+        self.follow_themes();
     }
 }
 

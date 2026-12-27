@@ -58,6 +58,10 @@ pub enum Then {
     Hands,
     /// Another program draws the icons on the desktop, or hears how large they are.
     Icons,
+    /// The programs hear of other letters.
+    Letters,
+    /// The programs and our own views take other icons and another look.
+    Themes,
 }
 
 pub struct Setting<T: 'static> {

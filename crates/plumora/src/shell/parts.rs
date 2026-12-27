@@ -144,7 +144,7 @@ pub fn read_png(path: &Path) -> Result<(u32, u32, Vec<u8>), Box<dyn std::error::
 /// also that of a person at the login.
 const MOST: usize = 64 << 20;
 
-pub(super) fn decode_png(
+pub fn decode_png(
     source: impl std::io::BufRead + std::io::Seek,
     most: usize,
 ) -> Result<(u32, u32, Vec<u8>), Box<dyn std::error::Error>> {

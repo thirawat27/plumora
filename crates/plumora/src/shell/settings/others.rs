@@ -226,12 +226,8 @@ impl Shell {
             }
             Kind::Choice(now, _, names) => {
                 let now = now(all);
-                let name = |label: &Label| match label {
-                    Label::Say(word) => self.name(*word),
-                    Label::Sign(sign) => sign.to_string(),
-                };
                 let choices = names.iter().enumerate();
-                let choices = choices.map(|(index, (_, label))| (name(label), index == now));
+                let choices = choices.map(|(index, (_, label))| (self.name_of_label(label), index == now));
                 Row::Pick(word, choices.collect(), act)
             }
             Kind::Number(now, _, limits) => {
@@ -241,6 +237,13 @@ impl Shell {
             // A font or a date has a row of its own.
             Kind::Own(..) => return None,
         })
+    }
+
+    pub(super) fn name_of_label(&self, label: &Label) -> String {
+        match label {
+            Label::Say(word) => self.name(*word),
+            Label::Sign(sign) => sign.to_string(),
+        }
     }
 
     /// Turns a switch or takes a choice, if the row is one of a table. Returns whether it was.
@@ -293,6 +296,8 @@ impl Shell {
             Then::Calendar => self.follow_calendar(),
             Then::Light if self.warm => self.set_warm(true),
             Then::Icons => self.tell_old_icons(),
+            Then::Letters => letters::tell(&self.style),
+            Then::Themes => self.tell_themes(),
             _ => {}
         }
     }

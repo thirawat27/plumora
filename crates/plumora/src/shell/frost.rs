@@ -117,13 +117,13 @@ impl Shell {
     /// Takes the accent from the picture of the wallpaper, if the person wants that. Ours has its own,
     /// which stays the same while its sky changes with the hours.
     pub(super) fn follow_picture(&mut self) {
-        let style = &self.style;
-        if !style.accent_of_picture {
+        if !self.style.accent_of_picture {
             return;
         }
-        let is_ours = style.picture.is_none() && style.ground.is_none();
         // Of more than one screen always the same one.
-        let first = self.frosts.iter().min_by_key(|(screen, _)| **screen).map(|(_, frost)| frost.color);
+        let first = self.frosts.iter().min_by_key(|(screen, _)| **screen);
+        let is_ours = self.paper(first.map_or(0, |(screen, _)| *screen)).is_ours();
+        let first = first.map(|(_, frost)| frost.color);
         let color = match first {
             _ if is_ours => style::ACCENTS[0],
             Some(color) => color.unwrap_or(style::ACCENTS[6]),

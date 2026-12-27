@@ -169,7 +169,7 @@ impl Hands {
              <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <swipe>{}</swipe>\n    <corner>{}</corner>\n  </plumora>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
-             <theme>\n    <titlebar><layout>{buttons}</layout></titlebar>\n    \
+             <theme>\n    <icon>{}</icon>\n    <titlebar><layout>{buttons}</layout></titlebar>\n    \
              <dropShadows>{}</dropShadows>\n    <cornerRadius>{}</cornerRadius>\n    \
              <font><name>{}</name><size>10</size></font>\n  </theme>\n  <libinput>\n{}{}  </libinput>\n</labwc_config>\n",
             style.gap,
@@ -187,9 +187,10 @@ impl Hands {
             yes(style.hot_corner),
             self.rate,
             self.delay,
+            crate::themes::Kind::Icons.form(&style.icon_theme, false).as_deref().unwrap_or("Plumora"),
             yes(style.shadows),
             style.corners,
-            style.font,
+            style.title_font(),
             device("default"),
             device("touchpad")
         )
@@ -203,7 +204,7 @@ impl Hands {
             (name.to_string(), variant.trim_end_matches(')').to_string())
         };
         let (names, variants): (Vec<_>, Vec<_>) = self.layouts.iter().map(split).unzip();
-        let theme = pointer_theme(style.pointer);
+        let theme = style.pointers();
         let mut lines = vec![format!("XCURSOR_SIZE={}", self.pointer), format!("XCURSOR_THEME={theme}")];
         // What was chosen in the settings takes the place of what does the same.
         let is_replaced = |name: &str| {

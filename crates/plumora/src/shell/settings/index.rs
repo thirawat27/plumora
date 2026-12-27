@@ -100,7 +100,10 @@ const OF_THE_SYSTEM: [Word; 15] = [
 const BESIDE: [(Page, &[Word]); 16] = [
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
-    (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),
+    (
+        Page::Look,
+        &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
+    ),
     (Page::Accessibility, &[Word::Magnifier, Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
     (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
