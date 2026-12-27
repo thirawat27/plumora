@@ -227,8 +227,13 @@ enum Next {
 }
 
 impl Tries {
-    fn next(&mut self, lived: Duration) -> Next {
-        self.failed = if lived >= LIFE { 1 } else { self.failed + 1 };
+    fn next(&mut self, lived: Duration, has_hung: bool) -> Next {
+        self.failed = match has_hung {
+            // Each time this keeps the person out for long, so the second one is enough for the simple one.
+            true => (self.failed + 1).max(2),
+            false if lived >= LIFE => 1,
+            false => self.failed + 1,
+        };
         match self.failed {
             1 => Next::Again(Duration::ZERO, false),
             2 => Next::Again(Duration::from_millis(100), false),
@@ -272,7 +277,7 @@ pub fn keep(words: &[String], input: OwnedFd, output: OwnedFd) -> Result<(), Box
     let mut is_plain = false;
     if has("--adopt") {
         (tries.was_locked, front) = (true, None);
-        let (ways, _) = follow(UnixStream::from(input), &mut front, None);
+        let (ways, ..) = follow(UnixStream::from(input), &mut front, None);
         if ways {
             return Ok(());
         }
@@ -285,9 +290,11 @@ pub fn keep(words: &[String], input: OwnedFd, output: OwnedFd) -> Result<(), Box
         let began = begin(is_saver, is_free, is_plain);
         // Nobody opens without a password what has already gone wrong once.
         is_saver = false;
+        let mut has_hung = false;
         let last = match began {
             Ok((link, pid)) => {
-                let (is_open, last) = follow(link, &mut front, Some(pid));
+                let (is_open, last, hung) = follow(link, &mut front, Some(pid));
+                has_hung = hung;
                 if is_open || last == Some(TAKEN) {
                     return Ok(());
                 }
@@ -302,7 +309,7 @@ pub fn keep(words: &[String], input: OwnedFd, output: OwnedFd) -> Result<(), Box
         if last == Some(IMPOSSIBLE) && !tries.was_locked {
             return Ok(());
         }
-        match tries.next(start.elapsed()) {
+        match tries.next(start.elapsed(), has_hung) {
             Next::Again(pause, plain) => {
                 is_plain = plain;
                 std::thread::sleep(pause);
@@ -334,8 +341,9 @@ fn begin(is_saver: bool, is_free: bool, is_plain: bool) -> std::io::Result<(Unix
 }
 
 /// Waits until a lock screen has ended, wakes it if somebody stops it, and passes on that it is locked. Says whether it
-/// was opened, and its last other word.
-fn follow(link: UnixStream, front: &mut Option<std::fs::File>, pid: Option<Pid>) -> (bool, Option<u8>) {
+/// was opened, its last other word, and whether it was its own alarm that has ended it.
+fn follow(link: UnixStream, front: &mut Option<std::fs::File>, pid: Option<Pid>) -> (bool, Option<u8>, bool) {
+    let mut has_hung = false;
     let mut waiting = front.take();
     let reader = std::thread::spawn(move || {
         let (mut is_open, mut last) = (false, None);
@@ -370,7 +378,10 @@ fn follow(link: UnixStream, front: &mut Option<std::fs::File>, pid: Option<Pid>)
                     let sign = if woken > 100 { Signal::KILL } else { Signal::CONT };
                     _ = kill_process(pid, sign);
                 }
-                Ok(Some(_)) => break,
+                Ok(Some((_, status))) => {
+                    has_hung = status.terminating_signal() == Some(Signal::ALARM.as_raw());
+                    break;
+                }
                 Err(rustix::io::Errno::INTR) | Ok(None) => {}
                 Err(_) => break,
             }
@@ -379,9 +390,9 @@ fn follow(link: UnixStream, front: &mut Option<std::fs::File>, pid: Option<Pid>)
     match reader.join() {
         Ok((is_open, last, waiting)) => {
             *front = waiting;
-            (is_open, last)
+            (is_open, last, has_hung)
         }
-        Err(_) => (false, None),
+        Err(_) => (false, None, has_hung),
     }
 }
 
@@ -403,16 +414,26 @@ mod tests {
     fn a_broken_lock_screen_becomes_simpler_and_never_ends_for_good() {
         let quick = Duration::from_secs(1);
         let mut tries = Tries { was_locked: true, ..Default::default() };
-        let all: Vec<Next> = (0..30).map(|_| tries.next(quick)).collect();
+        let all: Vec<Next> = (0..30).map(|_| tries.next(quick, false)).collect();
         assert_eq!(all[0], Next::Again(Duration::ZERO, false));
         assert!(all[2..6].iter().all(|next| matches!(next, Next::Again(_, true))));
         assert_eq!(all.iter().filter(|next| **next == Next::Old).count(), 1);
         assert!(!all.contains(&Next::GiveUp));
         // Tomorrow it is as good as new.
-        assert_eq!(tries.next(LIFE), Next::Again(Duration::ZERO, false));
+        assert_eq!(tries.next(LIFE, false), Next::Again(Duration::ZERO, false));
         // Before it has ever locked, another lock is better than to go on.
         let mut tries = Tries::default();
-        assert!((0..5).any(|_| tries.next(quick) == Next::GiveUp));
+        assert!((0..5).any(|_| tries.next(quick, false) == Next::GiveUp));
+    }
+
+    #[test]
+    fn one_that_hangs_again_and_again_becomes_simple() {
+        // Each of them lives until its alarm, which is as long as one that works.
+        let mut tries = Tries { was_locked: true, ..Default::default() };
+        let is_simple = |next| matches!(next, Next::Again(_, true));
+        assert!(!is_simple(tries.next(LIFE, true)) && is_simple(tries.next(LIFE, true)));
+        // Whatever ends the simple one later, the usual one gets its chance again.
+        assert!(!is_simple(tries.next(LIFE, false)));
     }
 
     #[test]
@@ -431,7 +452,8 @@ mod tests {
             let (own, mut its) = UnixStream::pair().unwrap();
             its.write_all(words).unwrap();
             drop(its);
-            follow(own, &mut None, None)
+            let (is_open, last, _) = follow(own, &mut None, None);
+            (is_open, last)
         };
         assert_eq!(hear(b""), (false, None));
         assert_eq!(hear(b"L"), (false, Some(LOCKED)));
@@ -448,7 +470,7 @@ mod tests {
         drop(its);
         let (mut heard, front) = std::io::pipe().unwrap();
         let mut front = Some(std::fs::File::from(OwnedFd::from(front)));
-        assert_eq!(follow(own, &mut front, None), (true, None));
+        assert_eq!(follow(own, &mut front, None), (true, None, false));
         drop(front);
         let mut words = Vec::new();
         heard.read_to_end(&mut words).unwrap();
