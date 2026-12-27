@@ -752,9 +752,8 @@ mod tests {
         shell.open = Some(View::Settings);
         let all: Vec<Page> = shell.pages_for("").iter().map(|(page, ..)| *page).collect();
         for page in all.iter().chain(BELOW.iter().map(|(page, _)| page)) {
-            shell.turn_to(*page);
-            // Not what this computer says of itself.
-            shell.worker.forget("settings");
+            // Not by `turn_to`, which asks this computer about itself.
+            (shell.settings.page, shell.settings.list) = (*page, None);
             (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
             shell.settings.sound = [vec![device("Speakers")], vec![device("Microphone")]];
             (shell.settings.text_size, shell.settings.read) = (100, Some(*page));
@@ -774,8 +773,7 @@ mod tests {
         let mut shell = Shell { whole: true, ..told::tests::desktop() };
         shell.open = Some(View::Settings);
         for act in [Act::Font, Act::Layout, Act::Language, Act::Startup, Act::DateForm, Act::Opener(0)] {
-            shell.turn_to(Page::Language);
-            shell.worker.forget("settings");
+            shell.settings.page = Page::Language;
             shell.settings.fonts = vec!["Noto Sans".to_string(), "Noto Serif".to_string()];
             (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
             shell.settings.read = Some(Page::Language);

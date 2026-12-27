@@ -106,7 +106,7 @@ all of them: what you press acts on the screen with the pointer, and the others 
 
 **Orca reads the desktop aloud**: the bar, the menus, the settings, questions, messages and the login. Super+Alt+R starts
 and ends it, also at the login, and so does "Screen reader" under "Accessibility". When it is on, it starts with every
-session. Plumora recommends the package `orca`; without it, the switch says what is missing.
+session. Plumora recommends the package `orca`; without it, the switch offers to install it.
 
 - **Everything is reached with the keyboard.** Super+B goes to the bar and back, Tab and the arrow keys go from part to
   part, Enter or Space presses, the menu key or Shift+F10 shows what a part offers, and Escape closes.

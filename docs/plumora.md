@@ -87,8 +87,8 @@ if they are there. The last one shows the icons of Xfce for those who want them 
 
 The package `undora` depends on `plumora`, so these are always there.
 
-- The tools `undora picture all`, `color`, `draw`, `input <language>`, `sound <name>`, `windows-program <file>` and
-  `prompt …`, and `plumora-lock`.
+- The tools `undora picture all`, `color`, `draw`, `input <language>`, `screen-reader`, `sound <name>`,
+  `windows-program <file>` and `prompt …`, and `plumora-lock`.
 - `plumora-session login` and `plumora login` for the login screen.
 - `plumora` with `ai changed`, `apps`, `actions`, `start`, `open`, `find`, `windows`, `window`, `arrange`,
   `workspace`, `volume`, `brightness`, `dark`, `wallpaper`, `setting` and `timer`, for [the tools of an AI](https://github.com/thirawat27/undora-os/blob/main/docs/ai.md).

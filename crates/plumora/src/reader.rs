@@ -97,6 +97,10 @@ fn stop() {
 impl Shell {
     pub fn set_reader(&mut self, on: bool) {
         if on && !is_installed() {
+            // It asks whether to install it. At the login nobody may do that.
+            if self.login.is_none() && apps::is_there("undora") {
+                return crate::shell::run(&["undora", "screen-reader"]);
+            }
             let (title, text) = (self.say(Word::ScreenReader), self.say(Word::ReaderMissing));
             let (title, text) = (title.to_string(), text.to_string());
             self.worker.tell(KEPT, move || {

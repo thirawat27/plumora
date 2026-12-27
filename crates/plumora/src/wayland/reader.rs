@@ -244,6 +244,10 @@ impl Desktop {
             let keys = if has_keys { KeyboardInteractivity::Exclusive } else { KeyboardInteractivity::None };
             pane.layer.set_keyboard_interactivity(keys);
             pane.surface.commit();
+            if let Some(reading) = pane.reading.as_mut().filter(|_| !has_keys) {
+                // Or the bar as a whole would be read out on the way out of it.
+                reading.follow(false);
+            }
             if let Some(ui) = pane.canvas.as_mut().and_then(|canvas| canvas.ui.as_mut()) {
                 ui.ctx.set_focus(None);
             }
