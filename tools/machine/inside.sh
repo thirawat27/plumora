@@ -72,8 +72,8 @@ done
 person undora-desktop emoji
 sleep 1
 
-failed=$(person systemctl --user --failed --no-legend --plain)
-if [ -n "$failed" ]; then bad "parts of the session have stopped: $failed"; else ok "all parts of the session run"; fi
+stopped=$(person systemctl --user --failed --no-legend --plain)
+if [ -n "$stopped" ]; then bad "parts of the session have stopped: $stopped"; else ok "all parts of the session run"; fi
 
 # Windows of others.
 person sh -c 'foot >/dev/null 2>&1 </dev/null & thunar >/dev/null 2>&1 </dev/null & mousepad >/dev/null 2>&1 </dev/null &'
