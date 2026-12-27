@@ -322,6 +322,8 @@ fn unzip(bytes: &[u8], files: &mut Files) -> Result<(), String> {
     let ends = (0..=bytes.len().saturating_sub(22)).rev().take(1 << 16);
     let end = ends.into_iter().find(|at| bytes[*at..].starts_with(b"PK\x05\x06")).ok_or_else(broken)?;
     let (count, mut at) = (short(end + 10).ok_or_else(broken)?, long(end + 16).ok_or_else(broken)?);
+    // Each entry is read once. Those that lie over each other would be the same bytes again and again.
+    let mut unread = bytes.len();
     for _ in 0..count {
         let read = || {
             bytes.get(at..)?.starts_with(b"PK\x01\x02").then_some(())?;
@@ -351,6 +353,7 @@ fn unzip(bytes: &[u8], files: &mut Files) -> Result<(), String> {
         if size > files.left() {
             return Err("it is too large".to_string());
         }
+        unread = unread.checked_sub(content.len()).ok_or_else(broken)?;
         let content = match way {
             0 if content.len() == size => content.to_vec(),
             8 => {
@@ -505,6 +508,25 @@ mod tests {
             assert!(manifest.is_err() && is_empty(&home), "{index}: {manifest:?}");
             done(&home);
         }
+    }
+
+    #[test]
+    fn nothing_in_a_zip_file_is_read_again_and_again() {
+        // Three names for the same bytes: the list says where each one starts.
+        let same = "x".repeat(4000);
+        let files = [("a", 0o100_644, same.as_bytes()), ("b", 0o100_644, b""), ("c", 0o100_644, b"")];
+        let mut bytes = zip(&files);
+        let mut files = Files::default();
+        unzip(&bytes, &mut files).unwrap();
+        assert_eq!((files.all.len(), files.size), (3, 4000));
+        let entries: Vec<usize> =
+            (0..bytes.len() - 4).filter(|at| bytes[*at..].starts_with(b"PK\x01\x02")).collect();
+        for at in &entries[1..] {
+            let first = bytes[entries[0] + 16..entries[0] + 28].to_vec();
+            bytes[at + 16..at + 28].copy_from_slice(&first);
+            bytes[at + 42..at + 46].fill(0);
+        }
+        assert!(unzip(&bytes, &mut Files::default()).unwrap_err().contains("damaged"));
     }
 
     #[test]
