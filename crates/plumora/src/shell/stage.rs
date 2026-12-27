@@ -13,7 +13,10 @@ impl Shell {
         let ink = ground.contrasting();
         let pill = Rect::from_center_size(place.center(), vec2(place.width() - 4.0, 30.0));
         ui.painter().fill(pill, Corners::Capsule, ground);
+        // A bar at the side has room for the sign alone.
+        let is_narrow = place.width() <= BUTTON;
         let sign = self.turn(pill, rect(pill.min.x + 6.0, pill.min.y, 24.0, pill.height()));
+        let sign = if is_narrow { pill } else { sign };
         if r.hovered {
             ui.painter().icon(sign.center(), 16.0, icons::CLOSE, ink);
         } else {
@@ -23,7 +26,9 @@ impl Shell {
         let text = self.turn(pill, rect(pill.min.x + 34.0, pill.min.y, pill.width() - 42.0, pill.height()));
         let word = self.say(if self.frozen { Word::Frozen } else { Word::Stage });
         let style = TextStyle::new(12.5).weight(Weight::Bold).max_lines(1);
-        self.write(ui, text, word, style, ink);
+        if !is_narrow {
+            self.write(ui, text, word, style, ink);
+        }
         if r.clicked {
             // Only our labwc tells of a stage, so this is not the one of Debian, which would end.
             run(&["sh", "-c", "kill -USR2 \"$LABWC_PID\""]);

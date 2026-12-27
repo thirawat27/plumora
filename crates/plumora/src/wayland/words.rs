@@ -1,6 +1,7 @@
 //! What the person wants by a key: words that another copy of this program sends.
 
 use super::*;
+use crate::bars::Part;
 
 /// Hears words such as `menu`, which another copy of this program sends.
 pub(super) fn wishes() -> std::io::Result<UnixDatagram> {
@@ -26,8 +27,15 @@ impl Desktop {
             parts.pop();
         }
         match parts[..] {
-            ["menu"] => self.shell.toggle(View::Start),
-            ["panel"] => self.shell.toggle(View::Quick),
+            ["menu"] => {
+                self.shell.use_bar_with(Part::Start);
+                self.shell.toggle(View::Start);
+            }
+            ["panel"] => {
+                self.shell.use_bar_with(Part::Clock);
+                self.shell.toggle(View::Quick);
+            }
+            ["covered", screen, edge, on] => return self.cover_bar(screen, edge, on == "yes"),
             ["messages"] => self.shell.go_to_messages(),
             ["tiling"] => self.shell.next_tiling(),
             ["overview"] => self.shell.toggle(View::Overview),

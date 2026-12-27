@@ -1,6 +1,7 @@
 //! The views as surfaces: where they stand, how large they are and with what they are drawn.
 
 use super::*;
+use crate::bars::Edge;
 
 /// How long a view waits for the compositor to show its last picture. One that is behind a window is
 /// not shown at all, such as the large clock.
@@ -14,11 +15,19 @@ const FRAME: Duration = Duration::from_millis(7);
 pub(super) struct Spot {
     pub(super) view: View,
     pub(super) screen: u32,
+    /// Where it is, if it is a bar.
+    pub(super) edge: Edge,
+}
+
+impl Spot {
+    pub(super) fn on(view: View, screen: u32) -> Self {
+        Self { view, screen, edge: Edge::default() }
+    }
 }
 
 impl From<View> for Spot {
     fn from(view: View) -> Self {
-        Self { view, screen: 0 }
+        Self::on(view, 0)
     }
 }
 
@@ -31,6 +40,8 @@ pub(super) struct Pane {
     pub(super) layer: layer_surface::ZwlrLayerSurfaceV1,
     pub(super) size: (u32, u32),
     pub(super) scale: i32,
+    /// How much larger a bar is than usual.
+    pub(super) zoom: f32,
     pub(super) canvas: Option<Canvas>,
     pub(super) events: Vec<Event>,
     /// When it is drawn next.
@@ -72,7 +83,9 @@ impl Desktop {
 
     pub(super) fn open(&mut self, spot: Spot, handle: &QueueHandle<Self>) {
         let view = spot.view;
-        let edge = if self.shell.style.bar_above { Anchor::Top } else { Anchor::Bottom };
+        if view == View::Bar {
+            (self.shell.here, self.shell.bars.now) = (spot.screen, spot.edge);
+        }
         let surface = self.compositor.create_surface(handle, spot);
         let (layer, anchor) = match view {
             View::Wallpaper if self.shell.stage == Some(spot.screen) => (Layer::Bottom, Anchor::all()),
@@ -84,7 +97,7 @@ impl Desktop {
                 (Layer::Bottom, Anchor::Bottom | Anchor::Left)
             }
             View::Clock => (Layer::Bottom, Anchor::Bottom | Anchor::Right),
-            View::Bar => (Layer::Top, edge | Anchor::Left | Anchor::Right),
+            View::Bar => (Layer::Top, bars::anchor_of_bar(spot.edge)),
             // In the middle.
             View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => {
                 (Layer::Overlay, Anchor::empty())
@@ -93,18 +106,16 @@ impl Desktop {
             View::Level => (Layer::Overlay, Anchor::Bottom),
             // In the layer of the bar, which came first and keeps its place.
             View::Board => (Layer::Top, Anchor::Bottom),
-            View::Clicks => (Layer::Overlay, self.clicks_corner().0),
-            View::Choices if self.shell.choices_top().is_some() => {
-                (Layer::Overlay, Anchor::Top | Anchor::Left)
-            }
-            View::Choices | View::Peek | View::Tray | View::Tip => (Layer::Overlay, edge | Anchor::Left),
             View::Login => (Layer::Top, Anchor::all()),
-            View::Popups => (Layer::Overlay, self.popups_anchor()),
-            // The menu stands where the language starts.
-            View::Start | View::Quick => {
-                let left = (view == View::Start) != self.shell.language.starts_right();
-                (Layer::Overlay, edge | if left { Anchor::Left } else { Anchor::Right })
-            }
+            // Beside a bar, or in a corner: `stand` puts them there.
+            View::Clicks
+            | View::Choices
+            | View::Peek
+            | View::Tray
+            | View::Tip
+            | View::Popups
+            | View::Start
+            | View::Quick => (Layer::Overlay, Anchor::empty()),
         };
         let screen = if spot.screen == 0 { self.popup_screen() } else { Some(spot.screen) };
         let output =
@@ -114,8 +125,7 @@ impl Desktop {
         let size = self.shell.size(view);
         layer.set_anchor(anchor);
         layer.set_size(size.0, size.1);
-        // A bar that goes away leaves its room to the windows, but not to what opens beside it.
-        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
+        let mut zoom = 1.0;
         match view {
             View::Wallpaper => layer.set_exclusive_zone(-1),
             // The pointer reaches what is below it.
@@ -124,22 +134,18 @@ impl Desktop {
                 surface.set_input_region(Some(&nothing));
                 nothing.destroy();
                 match view {
-                    View::Peek => layer.set_margin(beside, 0, beside, self.shell.peek_left()),
-                    View::Tip => layer.set_margin(beside, 0, beside, self.shell.tip_left()),
+                    View::Peek | View::Tip => self.stand(&layer, view, screen),
                     View::Level => layer.set_margin(12, 12, 40, 12),
                     _ => layer.set_margin(12, 12, 12, 12),
                 }
             }
-            // Windows end above the bar.
-            View::Bar if beside == 0 => layer.set_exclusive_zone(BAR_ZONE as i32),
+            View::Bar => zoom = self.begin_bar(spot, &layer),
             // The icons take the keyboard only when they are clicked, see `follow_icons`.
-            View::Bar | View::Icons => {}
-            View::Clicks => {
-                let (top, bottom) = self.clicks_corner().1;
-                layer.set_margin(top, 0, bottom, 0);
-            }
+            View::Icons => {}
+            View::Clicks => self.stand(&layer, view, screen),
             // Its cards take the pointer, see `follow_popups`, and never the keyboard by themselves.
             View::Popups => {
+                self.stand(&layer, view, screen);
                 let nothing = self.compositor.create_region(handle, ());
                 surface.set_input_region(Some(&nothing));
                 nothing.destroy();
@@ -158,14 +164,8 @@ impl Desktop {
             | View::Page
             | View::Tray
             | View::Settings => {
-                match view {
-                    View::Choices => {
-                        let top = self.shell.choices_top().unwrap_or(beside);
-                        layer.set_margin(top, 0, beside, self.shell.choices_left());
-                    }
-                    View::Tray => layer.set_margin(beside, 0, beside, self.shell.tray_left()),
-                    View::Start | View::Quick => layer.set_margin(beside, 0, beside, 0),
-                    _ => {}
+                if matches!(view, View::Choices | View::Tray | View::Start | View::Quick) {
+                    self.stand(&layer, view, screen);
                 }
                 layer.set_keyboard_interactivity(self.keys_for(view))
             }
@@ -179,6 +179,7 @@ impl Desktop {
             layer,
             size,
             scale: 1,
+            zoom,
             canvas: None,
             events: Vec::new(),
             due,
@@ -188,25 +189,16 @@ impl Desktop {
         });
     }
 
-    /// To which edges the panel for the clicks belongs, and how far it stays away from those above and below.
-    fn clicks_corner(&self) -> (Anchor, (i32, i32)) {
-        let (at_right, at_top) = self.shell.clicks_side();
-        let side = if at_right { Anchor::Right } else { Anchor::Left };
-        let beside = if self.shell.style.bar_hides { BAR_ZONE as i32 } else { 0 };
-        (side | if at_top { Anchor::Top } else { Anchor::Bottom }, (beside, beside))
-    }
-
     /// The person wants it in another corner.
     pub(super) fn move_clicks(&mut self) {
         if !std::mem::take(&mut self.shell.access.moved) {
             return;
         }
-        let (anchor, (top, bottom)) = self.clicks_corner();
-        if let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Clicks) {
-            pane.layer.set_anchor(anchor);
-            pane.layer.set_margin(top, 0, bottom, 0);
+        if let Some(index) = self.panes.iter().position(|pane| pane.spot.view == View::Clicks) {
+            let pane = &self.panes[index];
+            self.stand(&pane.layer, View::Clicks, pane.screen);
             pane.surface.commit();
-            pane.due = Some(Instant::now());
+            self.panes[index].due = Some(Instant::now());
         }
     }
 
@@ -224,7 +216,7 @@ impl Desktop {
         });
         self.pointed = self.pointed.filter(|pointed| *pointed != spot);
         if spot.view == View::Bar {
-            self.tucked.retain(|screen| *screen != spot.screen);
+            self.bars.forget(spot);
         }
         self.touched = self.touched.filter(|(touched, ..)| *touched != spot);
     }
@@ -267,42 +259,6 @@ impl Desktop {
         }
     }
 
-    /// Puts the bars where the person wants them, and those that hide away while nobody uses them.
-    /// A few points of them stay at the edge, which the pointer finds.
-    pub(super) fn place_bars(&mut self, handle: &QueueHandle<Self>) {
-        const LEFT: i32 = 4;
-        let wanted = (self.shell.style.bar_above, self.shell.style.bar_hides);
-        if self.barred.replace(wanted).is_some_and(|before| before != wanted) {
-            let bars: Vec<Spot> =
-                self.panes.iter().map(|pane| pane.spot).filter(|spot| spot.view == View::Bar).collect();
-            for spot in bars {
-                self.close(spot);
-                self.open(spot, handle);
-            }
-        }
-        if !wanted.1 {
-            return;
-        }
-        let in_use = matches!(self.shell.open, Some(View::Start | View::Quick | View::Choices | View::Tray));
-        let here = self.used;
-        for pane in self.panes.iter_mut().filter(|pane| pane.spot.view == View::Bar) {
-            let screen = pane.spot.screen;
-            let touched = self.touched.as_ref().map(|(spot, ..)| *spot);
-            let is_at = self.pointed == Some(pane.spot) || touched == Some(pane.spot);
-            let tuck = !is_at && !(in_use && here.is_none_or(|used| used == screen));
-            if tuck == self.tucked.contains(&screen) {
-                continue;
-            }
-            self.tucked.retain(|known| *known != screen);
-            if tuck {
-                self.tucked.push(screen);
-            }
-            let away = if tuck { LEFT - pane.size.1 as i32 } else { 0 };
-            pane.layer.set_margin(away, 0, away, 0);
-            pane.surface.commit();
-        }
-    }
-
     /// Puts the wallpaper on the screen, in memory that the compositor reads. It never moves, so
     /// it needs neither the graphics card nor a second copy.
     pub(super) fn paint(
@@ -328,7 +284,7 @@ impl Desktop {
     /// Puts the wallpapers on their screens that were drawn meanwhile.
     pub(super) fn show_papers(&mut self, handle: &QueueHandle<Self>) -> Result<(), Box<dyn Error>> {
         for Painted { screen, size, paper, pixels } in std::mem::take(&mut self.shell.papers) {
-            let spot = Spot { view: View::Wallpaper, screen };
+            let spot = Spot::on(View::Wallpaper, screen);
             let wanted = Some((size, paper));
             if self.panes.iter().any(|pane| pane.spot == spot && pane.wallpaper == wanted) {
                 self.show_paper(spot, size, pixels, handle)?;

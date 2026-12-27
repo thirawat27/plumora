@@ -1,6 +1,7 @@
 //! What the desktop shows and does. `wayland.rs` puts each view on the screen.
 
 use crate::apps::{self, App, Group};
+use crate::bars::Edge;
 use crate::dates;
 use crate::find::Files;
 use crate::login::Login;
@@ -21,6 +22,7 @@ mod again;
 mod ai;
 mod badges;
 mod bar;
+mod bars;
 mod board;
 mod calendar;
 mod card;
@@ -51,6 +53,7 @@ mod parts;
 mod peek;
 mod popups;
 mod quick;
+mod rail;
 mod roll;
 mod run;
 pub mod settings;
@@ -63,7 +66,8 @@ mod timer;
 mod tray;
 
 pub use bar::show_battery;
-use bar::{middle_of, name_of};
+use bar::{bar_time_style, middle_of, name_of, width_of_clock};
+pub use bars::{Bars, Sides};
 pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
@@ -149,8 +153,9 @@ pub struct Window {
     pub away: bool,
     /// The numbers of the screens on which it is.
     pub screens: Vec<u32>,
-    /// Whether it fills the screen.
+    /// Whether it fills the screen, or all of it that the bars leave.
     pub full: bool,
+    pub large: bool,
 }
 
 /// How a window looks, made small: 8 bit RGBA.
@@ -235,9 +240,9 @@ pub struct Shell {
     cheer: Option<std::time::Instant>,
     /// The minute of the day that the sky of the wallpaper shows, or that of noon.
     sky: Option<u32>,
-    /// Where the sound and the programs are on the bar, for the wheel of the mouse.
-    sound_place: Rect,
-    places: HashMap<u32, Vec<(Rect, App)>>,
+    pub bars: Bars,
+    /// Where the programs are on each bar, for the wheel of the mouse.
+    places: HashMap<(u32, Edge), Vec<(Rect, App)>>,
     /// The screen whose bar is drawn or used now.
     pub here: u32,
     /// How far the wheel has turned since the last step.
@@ -412,7 +417,7 @@ impl Shell {
     pub fn size(&self, view: View) -> (u32, u32) {
         // The keyboard on the screen covers nothing that opens.
         let below = if view == View::Board { 0.0 } else { self.board_height() };
-        self.size_in(view, self.screen.1 as f32 - BAR_ZONE - below)
+        self.size_in(view, self.room().y - below)
     }
 
     /// The same where there is so much room from above to below.
@@ -422,7 +427,11 @@ impl Shell {
             // It is there before the size of the screen is known, and fits on every one.
             View::Clock => return ((400.0 + 2.0 * MARGIN) as u32, (112.0 + 2.0 * MARGIN) as u32),
             View::Popups => return self.popups_size(),
-            View::Bar => return (0, (BAR_HEIGHT + 2.0 * MARGIN) as u32),
+            View::Bar => {
+                let bar = self.bar_now();
+                let depth = bar.depth() as u32;
+                return if bar.edge.is_upright() { (depth, 0) } else { (0, depth) };
+            }
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
             View::Start => (self.style.menu_width as f32, self.style.menu_height as f32),
@@ -444,7 +453,7 @@ impl Shell {
             View::Clicks => Self::clicks_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
-        (fit(width, self.screen.0 as f32), fit(height, high))
+        (fit(width, self.room().x), fit(height, high))
     }
 
     /// Whether every screen has workspaces of its own, and there is more than one.
@@ -534,6 +543,7 @@ impl Shell {
             View::Login => return self.log_in(ui),
             View::Overview => return self.overview(ui, there),
             View::Popups => return self.show_popups(ui),
+            View::Bar if self.bars.now.is_upright() => ("bar", (6.0, 8.0).into(), Self::bar),
             View::Bar => ("bar", (8.0, 6.0).into(), Self::bar),
             View::Start => ("start", 16.0.into(), Self::start),
             View::Quick => ("quick", 16.0.into(), Self::quick),
@@ -555,7 +565,9 @@ impl Shell {
         let place = screen.shrink(MARGIN);
         // A little rounder than the windows, which are smaller at their edge.
         let corners = self.style.corners as f32 * 4.0 / 3.0;
-        let glass = self.glass(view, screen.size());
+        // A bar can be larger than usual, with everything that is on it.
+        let zoom = if view == View::Bar { self.bar_now().zoom() } else { 1.0 };
+        let glass = self.glass(view, screen.size() * zoom);
         Panel::new(name, place).corners(corners).padding(padding).show(ui, |ui| {
             if let Some(glass) = &glass {
                 glass.paint(ui, place, corners);

@@ -340,8 +340,8 @@ impl Shell {
     /// Where a point of the wallpaper is in that view.
     pub fn of_paper(&self, at: Vec2, width: u32) -> Vec2 {
         let shift = if self.language.starts_right() { width as f32 - self.icons_room().x } else { 0.0 };
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        vec2(at.x + shift, at.y - above)
+        let taken = self.taken(self.main_screen().unwrap_or(0));
+        vec2(at.x - taken.left + shift, at.y - taken.top)
     }
 
     /// What would happen to the files that are carried here, if they were let go now.

@@ -14,9 +14,11 @@ pub enum Choices {
         app: App,
         /// Its windows, or the one that was clicked.
         windows: Vec<u32>,
-        /// Where the middle of its place is, from the left.
+        /// Where the middle of its place is, along the bar.
         middle: f32,
     },
+    /// Those of the bar itself.
+    Bar { middle: f32 },
     /// Those of something on the desktop, where the pointer is in the room that the bar leaves.
     Item { item: Item, at: Vec2 },
     /// Those of the free desktop.
@@ -57,7 +59,14 @@ pub(super) enum Choice {
     LineUp,
     Size(usize),
     DeskSettings,
+    ArrangeBar,
+    BarSettings,
 }
+
+const LINES_OF_BAR: [Line; 2] = [
+    (icons::LAYOUT, Word::ArrangeBar, Choice::ArrangeBar),
+    (icons::GEAR, Word::BarSettings, Choice::BarSettings),
+];
 
 const WIDTH: f32 = 250.0;
 const LINE: f32 = 40.0;
@@ -80,6 +89,7 @@ impl Shell {
             Choices::Item { item, .. } => return self.lines_of_item(item),
             Choices::Desk { list, .. } => return self.lines_of_desk(*list),
             Choices::Name(_) => return Vec::new(),
+            Choices::Bar { .. } => return LINES_OF_BAR.to_vec(),
         };
         // A window whose program has no file can only be closed.
         let known = !app.command.is_empty();
@@ -109,7 +119,9 @@ impl Shell {
     pub fn choices_left(&self) -> i32 {
         let width = self.choices_size().0 + 2.0 * MARGIN;
         let left = match &self.choices {
-            Some(Choices::App { middle, .. }) => middle - width / 2.0,
+            Some(Choices::App { .. } | Choices::Bar { .. }) => {
+                return self.stand(View::Choices, self.bars.used).away.left as i32;
+            }
             // From the pointer to where the language goes.
             Some(Choices::Item { at, .. } | Choices::Desk { at, .. }) => {
                 if self.language.starts_right() {
@@ -121,7 +133,20 @@ impl Shell {
             Some(Choices::Name(naming)) => naming.at.x - (FIELD.0 + 16.0) / 2.0 - MARGIN,
             None => 0.0,
         };
-        left.clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
+        left.clamp(0.0, (self.icons_room().x - width).max(0.0)) as i32
+    }
+
+    /// Where the middle of what was clicked is on the bar, along it.
+    pub(super) fn middle_of_choices(&self) -> f32 {
+        match &self.choices {
+            Some(Choices::App { middle, .. } | Choices::Bar { middle }) => *middle,
+            _ => 0.0,
+        }
+    }
+
+    /// Where the choices for something on the desktop stand in the room that the bars leave.
+    pub(super) fn choices_at(&self) -> Option<(f32, f32)> {
+        self.choices_top().map(|top| (self.choices_left() as f32, top as f32))
     }
 
     /// The same from above, for something on the desktop. The bar offers next to itself.
@@ -135,12 +160,6 @@ impl Shell {
         Some((at.y - MARGIN).clamp(0.0, (self.icons_room().y - height).max(0.0)) as i32)
     }
 
-    /// Where the choices are on the screen; those of the bar are this far from above.
-    pub(super) fn choices_corner(&self, beside: f32) -> Vec2 {
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        vec2(self.choices_left() as f32, self.choices_top().map_or(beside, |top| top as f32 + above))
-    }
-
     pub(super) fn show_choices(&mut self, ui: &mut Ui) {
         let Some(choices) = &self.choices else { return };
         let area = ui.area();
@@ -151,6 +170,7 @@ impl Shell {
             Choices::Item { item, .. } => self.name_of_items(item),
             Choices::Desk { list, .. } => self.title_of_desk(*list).to_string(),
             Choices::Name(_) => return self.show_naming(ui),
+            Choices::Bar { .. } => self.name(Word::BarPage),
         };
         let mut title = rect(area.min.x + 12.0, area.min.y, area.width() - 24.0, 32.0);
         let is_below = matches!(choices, Choices::Desk { list, .. } if *list != List::All);
@@ -205,6 +225,9 @@ impl Shell {
             },
             Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
+            Some(Choices::Bar { .. }) => {
+                self.show_settings(if choice == Choice::ArrangeBar { Page::BarParts } else { Page::Bar })
+            }
             Some(Choices::Name(_)) | None => {}
         }
     }

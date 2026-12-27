@@ -79,32 +79,44 @@ impl Shell {
         self.timer.take()
     }
 
+    /// Tells the person that the time is up. Every bar looks at it, also one that does not show the timer.
+    /// Returns how long it still takes.
+    pub(super) fn follow_timer(&mut self) -> Option<Duration> {
+        let timer = self.timer?;
+        let left = Duration::from_secs(timer.end).saturating_sub(now());
+        if !left.is_zero() {
+            return Some(left);
+        }
+        self.stop_timer();
+        self.cheer = Some(std::time::Instant::now());
+        // The messages come again first, or this one would wait too.
+        let again = if !timer.quiet {
+            ""
+        } else if crate::notices::is_old() {
+            "makoctl mode -r do-not-disturb; "
+        } else {
+            self.set_quiet(false);
+            ""
+        };
+        let script = format!(
+            "{again}undora sound complete & exec notify-send --app-name=timer \
+             --icon=undora-timer --urgency=critical --hint=boolean:suppress-sound:true \"$1\" \"$2\""
+        );
+        let title = self.say(Word::TimeIsUp);
+        run(&["sh", "-c", &script, "sh", title, &clock(timer.length)]);
+        None
+    }
+
     /// The time that is left, and a ring that becomes shorter. A click stops it.
     pub(super) fn show_timer(&mut self, ui: &mut Ui, place: Rect) {
         let Some(timer) = self.timer else { return };
         let left = Duration::from_secs(timer.end).saturating_sub(now());
-        if left.is_zero() {
-            self.stop_timer();
-            self.cheer = Some(std::time::Instant::now());
-            // The messages come again first, or this one would wait too.
-            let again = if !timer.quiet {
-                ""
-            } else if crate::notices::is_old() {
-                "makoctl mode -r do-not-disturb; "
-            } else {
-                self.set_quiet(false);
-                ""
-            };
-            let script = format!(
-                "{again}undora sound complete & exec notify-send --app-name=timer \
-                 --icon=undora-timer --urgency=critical --hint=boolean:suppress-sound:true \"$1\" \"$2\""
-            );
-            let title = self.say(Word::TimeIsUp);
-            return run(&["sh", "-c", &script, "sh", title, &clock(timer.length)]);
-        }
         let r = spot(ui, "timer", place, false);
         let (color, accent, ground) = (ui.surface.text(), ui.ctx.theme.accent, ui.surface.fill());
+        // A bar at the side has room for the sign alone.
+        let is_narrow = place.width() <= BUTTON;
         let sign = self.turn(place, rect(place.min.x + 8.0, place.min.y, 20.0, place.height())).center();
+        let sign = if is_narrow { place.center() } else { sign };
         if r.hovered {
             ui.painter().icon(sign, 18.0, icons::CLOSE, color);
         } else {
@@ -117,7 +129,9 @@ impl Shell {
         let style = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
         // It shows 25:00 for the whole first second.
         let whole = left.as_secs() + u64::from(left.subsec_nanos() > 0);
-        self.write(ui, self.turn(place, text), &clock(whole), style, color);
+        if !is_narrow {
+            self.write(ui, self.turn(place, text), &clock(whole), style, color);
+        }
         if r.clicked && self.stop_timer().is_some_and(|timer| timer.quiet) {
             self.set_quiet(false);
         }

@@ -247,7 +247,7 @@ impl Shell {
     }
 
     pub(super) fn icons_room(&self) -> Vec2 {
-        self.desk.room.unwrap_or(vec2(self.screen.0 as f32, self.screen.1 as f32 - BAR_ZONE))
+        self.desk.room.unwrap_or_else(|| self.room())
     }
 
     fn picture_size(&self) -> f32 {

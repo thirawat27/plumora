@@ -261,7 +261,7 @@ impl Shell {
 
     /// How much a page can hold on this screen, from its first line to its buttons.
     fn highest_page(&self) -> f32 {
-        let screen = self.screen.1 as f32 - BAR_ZONE - self.board_height() - 2.0 * MARGIN;
+        let screen = self.room().y - self.board_height() - 2.0 * MARGIN;
         HIGHEST.min(screen) - 2.0 * EDGE
     }
 

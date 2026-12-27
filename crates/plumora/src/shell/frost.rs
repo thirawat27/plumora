@@ -149,41 +149,11 @@ impl Shell {
     /// What is behind a view that is so large.
     pub(super) fn glass(&self, view: View, size: Vec2) -> Option<Glass> {
         let frost = self.frosts.get(&self.here).or_else(|| self.frosts.values().next())?.clone();
-        let screen = vec2(self.screen.0 as f32, self.screen.1 as f32);
+        let screen = self.size_of(self.here);
         if !self.style.frosted || screen.x <= 0.0 || screen.y <= 0.0 {
             return None;
         }
-        // The keyboard on the screen stands at the bottom, and all others make room for it.
-        let floor = if view == View::Board { screen.y } else { screen.y - self.board_height() };
-        let is_first = (view == View::Start) != self.language.starts_right();
-        let above = self.style.bar_above;
-        let floor = if above { floor } else { floor - BAR_ZONE };
-        let top = if above { BAR_ZONE } else { 0.0 };
-        let middle = vec2(screen.x - size.x, top + floor - size.y) / 2.0;
-        let beside = if above { BAR_ZONE } else { floor - size.y };
-        let corner = match view {
-            View::Bar => vec2(0.0, if above { 0.0 } else { screen.y - size.y }),
-            View::Start | View::Quick => vec2(if is_first { 0.0 } else { screen.x - size.x }, beside),
-            View::Choices => self.choices_corner(beside),
-            View::Peek => vec2(self.peek_left() as f32, beside),
-            View::Tray => vec2(self.tray_left() as f32, beside),
-            View::Tip => vec2(self.tip_left() as f32, beside),
-            View::Level | View::Board => vec2(middle.x, floor - size.y),
-            View::Overview => Vec2::ZERO,
-            View::Clicks => {
-                let (at_right, at_top) = self.clicks_side();
-                let left = if at_right { screen.x - size.x } else { 0.0 };
-                vec2(left, if at_top { top } else { floor - size.y })
-            }
-            View::Popups => {
-                let (is_above, is_right) = self.popups.corner();
-                vec2(
-                    if is_right { screen.x - size.x } else { 0.0 },
-                    if is_above { top } else { floor - size.y },
-                )
-            }
-            _ => middle,
-        };
+        let corner = self.corner_of(view, size, self.here);
         let part = rect(corner.x / screen.x, corner.y / screen.y, size.x / screen.x, size.y / screen.y);
         // The overview has cards of its own in front.
         let solid = if view == View::Overview { 45 } else { self.style.solid };

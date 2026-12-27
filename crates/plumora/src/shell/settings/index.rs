@@ -37,6 +37,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Look, "palette", Word::Personalize),
             (Page::Desk, "wallpaper", Word::DesktopPage),
             (Page::Bar, "bar", Word::BarPage),
+            (Page::BarParts, "bar", Word::ArrangeBar),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
             (Page::Titles, "title-bar", Word::TitleBars),
             (Page::Spaces, "workspaces", Word::SpacesPage),
@@ -79,7 +80,8 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 8] = [
+pub(super) const BELOW: [(Page, Page); 9] = [
+    (Page::BarParts, Page::Bar),
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
     (Page::Gestures, Page::Windows),
@@ -110,7 +112,20 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 21] = [
+const BESIDE: [(Page, &[Word]); 22] = [
+    (
+        Page::BarParts,
+        &[
+            Word::PartDoing,
+            Word::PartSigns,
+            Word::PartLine,
+            Word::PartSpace,
+            Word::ShowDesktop,
+            Word::OwnBarsHere,
+            Word::RemoveBar,
+            Word::UsualBar,
+        ],
+    ),
     (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
     (
         Page::Gestures,

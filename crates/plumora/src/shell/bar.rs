@@ -1,5 +1,7 @@
 //! The bar: the programs, what goes on, and the signs beside the clock.
 
+use super::bars::Rail;
+use super::rail::Row;
 use super::*;
 
 /// Where the battery stands at the end of the bar, behind the network and the sound.
@@ -75,31 +77,31 @@ impl Shell {
         // A quarter of an hour at a time: nobody sees the step.
         self.sky = (!self.still).then(|| Now::read().minutes / 15 * 15);
         self.follow_time(Now::read().minutes);
-        let area = ui.area();
-        let at = |left: f32, width: f32| rect(area.min.x + left, area.min.y, width, BUTTON);
+        let (bar, area, open) = (self.bar_now(), ui.area(), self.open);
+        self.show_parts(ui, &bar, Rail { area, upright: bar.edge.is_upright() });
+        // Beside the programs and the signs, which have choices of their own.
+        let clicked = ui.ctx.input.pointer.filter(|_| ui.ctx.input.secondary_clicked);
+        if let Some(at) = clicked.filter(|at| area.expand(6.0).contains(*at) && !self.has_own_choices(*at)) {
+            let middle = self.middle_on_bar(area, Rect::from_center_size(at, Vec2::ZERO));
+            self.show_these(choices::Choices::Bar { middle });
+        }
+        if self.open != open {
+            self.use_bar(bar.edge);
+        }
+        // The clock changes at the next full minute, and with it what the system tells; the battery
+        // is read more often, because its charger can come and go.
+        let rest = if self.style.seconds { Now::rest_of_second() } else { Now::read().rest() };
+        let rest = self.follow_timer().map_or(rest, |left| rest.min(left));
+        let reads = self.battery.is_some() && self.asks_battery();
+        ui.ctx.request_repaint_after(if reads { rest.min(BATTERY_TIME) } else { rest });
+    }
 
-        self.bar_views(ui, area);
-        let line = self.turn(area, at(104.0, 1.0));
-        let color = ui.surface.separator();
-        ui.painter().line(line.min + vec2(0.0, 9.0), line.min + vec2(0.0, 35.0), 1.0, color);
-
-        // The time stays visible on a narrow screen: first the names go, then the last programs.
-        let texts = self.bar_clock(area.width());
-        let status = self.width_of_status(ui, &texts);
-        let counting = if self.timer.is_some() { timer::WIDTH } else { 0.0 };
+    /// The programs that have room, with their names if all of these have it too. At least one is always there.
+    pub(super) fn programs_for(&self, ui: &mut Ui, free: f32, upright: bool) -> Row {
         let mut shown = self.shown();
-        let staging = if self.stage.is_some() { stage::WIDTH } else { 0.0 };
-        let cup = if self.is_awake() { energy::WIDTH } else { 0.0 };
-        let task = ai::task();
-        let trusting = ai::width(task.as_ref(), area.width());
-        // Whoever has a touchscreen may have no other keyboard.
-        let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
-        let free = area.width() - 114.0 - status - keys - counting - staging - cup - trusting;
-        let signs = self.divide_tray(ui, area.width(), free);
-        let free = free - signs.width;
         shown.truncate((free / 48.0).max(1.0) as usize);
         let style = bar_text();
-        let names: Vec<f32> = shown
+        let mut names: Vec<f32> = shown
             .iter()
             .map(|(app, window)| {
                 let Some(window) = window else { return 0.0 };
@@ -107,71 +109,30 @@ impl Shell {
             })
             .collect();
         let icons = 48.0 * shown.len() as f32;
-        let named = self.style.bar_names && names.iter().sum::<f32>() + icons <= free;
-        let mut left = 112.0;
-        if self.style.bar_middle {
-            let all = icons + if named { names.iter().sum::<f32>() } else { 0.0 };
-            left = middle_of(area.width(), all, free);
+        if upright || !self.style.bar_names || names.iter().sum::<f32>() + icons > free {
+            names.fill(0.0);
         }
+        let width = icons + names.iter().sum::<f32>();
+        Row { shown, names, width }
+    }
+
+    pub(super) fn show_programs(&mut self, ui: &mut Ui, rail: Rail, mut left: f32, row: &Row) {
         let mut pointed = None;
         let mut places = Vec::new();
-        for ((app, window), name) in shown.iter().zip(names) {
-            let name = if named { name } else { 0.0 };
+        for ((app, window), name) in row.shown.iter().zip(&row.names) {
             let id = ui.name(("app", &app.id, window.as_ref().map(|window| window.number)));
             // What is there makes room when a window comes or goes.
             let start = if self.still { left } else { ui.ctx.animate(id.with("left"), left, Motion::SMOOTH) };
-            let place = self.turn(area, at(start, BUTTON + name));
+            let place = self.on_rail(rail, start, BUTTON + name);
             left += 48.0 + name;
             places.push((place, app.clone()));
-            pointed = self.bar_app(ui, id, place, app, window.as_ref(), name).or(pointed);
+            pointed = self.bar_app(ui, id, place, app, window.as_ref(), *name).or(pointed);
         }
-        self.places.insert(self.here, places);
+        self.places.insert(self.bar_here(), places);
         self.point_at(ui, pointed);
-
-        let timer =
-            rect(area.max.x - status - signs.width - keys - counting, area.min.y, counting - 4.0, BUTTON);
-        self.show_timer(ui, self.turn(area, timer));
-        if self.stage.is_some() {
-            let place = rect(timer.min.x - staging, area.min.y, staging - 4.0, BUTTON);
-            self.show_stage(ui, self.turn(area, place));
-        }
-        if cup > 0.0 {
-            let place = rect(timer.min.x - staging - cup, area.min.y, BUTTON, BUTTON);
-            self.show_cup(ui, self.turn(area, place));
-        }
-        if trusting > 0.0 {
-            let place = rect(timer.min.x - staging - cup - trusting, area.min.y, trusting - 4.0, BUTTON);
-            self.show_ai(ui, self.turn(area, place), task.as_ref());
-        }
-        if keys > 0.0 {
-            let place = self.turn(area, rect(timer.max.x + 4.0, area.min.y, BUTTON, BUTTON));
-            let r = spot(ui, "board", place, self.board.is_some());
-            let color = ui.surface.text();
-            ui.painter().icon(place.center(), 19.0, icons::KEYBOARD, color);
-            if r.clicked {
-                self.toggle_board();
-            }
-        }
-        let place = rect(area.max.x - status - signs.width, area.min.y, signs.width, BUTTON);
-        self.show_tray(ui, area, place, &signs);
-        let status = self.turn(area, rect(area.max.x - status, area.min.y, status, BUTTON));
-        let r = spot(ui, "quick", status, self.open == Some(View::Quick));
-        // The last sign stays, which is the sound.
-        self.sound_place = self.show_status(ui, status, &texts).expand(4.0);
-        if r.clicked {
-            self.toggle(View::Quick);
-        }
-        // The clock changes at the next full minute, and with it what the system tells; the battery
-        // is read more often, because its charger can come and go.
-        let rest = if self.style.seconds { Now::rest_of_second() } else { Now::read().rest() };
-        let reads = self.battery.is_some() && self.asks_battery();
-        ui.ctx.request_repaint_after(if reads { rest.min(BATTERY_TIME) } else { rest });
     }
 
-    /// The buttons of the start menu and of the overview.
-    fn bar_views(&mut self, ui: &mut Ui, area: Rect) {
-        let at = |left: f32, width: f32| rect(area.min.x + left, area.min.y, width, BUTTON);
-        let start = self.turn(area, at(0.0, 48.0));
+    pub(super) fn show_start_button(&mut self, ui: &mut Ui, start: Rect) {
         let r = spot(ui, "start", start, self.open == Some(View::Start));
         if let Some(logo) = picture(ui, &self.logo_file(64)) {
             self.phoenix(ui, &r, start.center(), logo);
@@ -179,7 +140,9 @@ impl Shell {
         if r.clicked {
             self.toggle(View::Start);
         }
-        let all = self.turn(area, at(52.0, BUTTON));
+    }
+
+    pub(super) fn show_overview_button(&mut self, ui: &mut Ui, all: Rect) {
         let r = spot(ui, "overview", all, self.open == Some(View::Overview));
         let place = lively(ui, &r, Rect::from_center_size(all.center(), Vec2::splat(30.0)));
         show_drawing(ui, place, "overview");
@@ -222,7 +185,7 @@ impl Shell {
             Rect::from_center_size(inner.center() - vec2(0.0, up), inner.size() * (0.5 + 0.5 * there));
         ui.faded(there.clamp(0.0, 1.0), |ui| show_icon(ui, inner, app));
         self.show_badge(ui, inner, app, window);
-        let middle = MARGIN + 8.0 + place.center().x - ui.area().min.x;
+        let middle = self.middle_on_bar(ui.area(), place);
         if let Some(window) = window {
             if name > 0.0 {
                 let text = rect(place.min.x + BUTTON, place.min.y, name - 10.0, BUTTON - 2.0);
@@ -266,7 +229,7 @@ impl Shell {
     }
 
     /// Where the network, the sound and the battery end: the clock stands right beside them.
-    fn end_of_signs(&self, ui: &mut Ui) -> f32 {
+    pub(super) fn end_of_signs(&self, ui: &mut Ui) -> f32 {
         match self.battery {
             None => BATTERY - 8.0,
             Some((level, _)) if self.style.bar_percent => {
@@ -277,14 +240,24 @@ impl Shell {
     }
 
     /// How much of the bar its end needs for these texts, which are the time and the date.
-    pub(super) fn width_of_status(&self, ui: &mut Ui, (time, date): &(String, String)) -> f32 {
-        let widths = [(time, bar_time_style()), (date, TextStyle::new(12.0).max_lines(1))]
-            .map(|(text, style)| width_of(ui, text, &style, 400.0));
-        self.end_of_signs(ui) + BESIDE_CLOCK + widths[0].max(widths[1]) + 12.0
+    pub(super) fn width_of_status(&self, ui: &mut Ui, texts: &(String, String)) -> f32 {
+        self.end_of_signs(ui) + BESIDE_CLOCK + width_of_clock(ui, texts) + 12.0
     }
 
     /// The end of the bar: the network, the sound, the battery and the clock. Tells where the sound is.
-    pub(super) fn show_status(&self, ui: &mut Ui, status: Rect, (time, date): &(String, String)) -> Rect {
+    pub(super) fn show_status(&self, ui: &mut Ui, status: Rect, texts: &(String, String)) -> Rect {
+        let sound = self.show_signs_of_bar(ui, status);
+        let left = status.min.x + self.end_of_signs(ui) + BESIDE_CLOCK;
+        let line = rect(left - BESIDE_CLOCK / 2.0, status.min.y + 9.0, 0.0, 26.0);
+        let line = self.turn(status, line);
+        let separator = ui.surface.separator();
+        ui.painter().line(line.min, line.max, 1.0, separator);
+        self.show_bar_clock(ui, status, left, texts);
+        sound
+    }
+
+    /// The network, the sound and the battery.
+    pub(super) fn show_signs_of_bar(&self, ui: &mut Ui, status: Rect) -> Rect {
         let color = ui.surface.text();
         let mut sound = status;
         for index in 0..2 {
@@ -306,11 +279,18 @@ impl Shell {
                 write(ui, place, &format!("{level}%"), percent_style(), color, side);
             }
         }
-        let left = status.min.x + self.end_of_signs(ui) + BESIDE_CLOCK;
-        let line = rect(left - BESIDE_CLOCK / 2.0, status.min.y + 9.0, 0.0, 26.0);
-        let line = self.turn(status, line);
-        let separator = ui.surface.separator();
-        ui.painter().line(line.min, line.max, 1.0, separator);
+        sound
+    }
+
+    /// The clock, from this place to the end.
+    pub(super) fn show_bar_clock(
+        &self,
+        ui: &mut Ui,
+        status: Rect,
+        left: f32,
+        (time, date): &(String, String),
+    ) {
+        let color = ui.surface.text();
         let right = |top: f32, height: f32| {
             let place =
                 Rect::from_min_max(vec2(left, status.min.y + top), vec2(status.max.x - 12.0, status.min.y));
@@ -323,7 +303,6 @@ impl Shell {
         if self.style.bar_date {
             write(ui, self.turn(status, right(22.0, 17.0)), date, TextStyle::new(12.0), quiet, side);
         }
-        sound
     }
 
     pub(super) fn volume_icon(&self) -> Icon {
@@ -340,8 +319,15 @@ fn percent_style() -> TextStyle {
     TextStyle::new(12.5).max_lines(1)
 }
 
-fn bar_time_style() -> TextStyle {
+pub(super) fn bar_time_style() -> TextStyle {
     TextStyle::new(14.0).weight(Weight::Bold).max_lines(1)
+}
+
+/// How wide the time or the date is.
+pub(super) fn width_of_clock(ui: &mut Ui, (time, date): &(String, String)) -> f32 {
+    let widths = [(time, bar_time_style()), (date, TextStyle::new(12.0).max_lines(1))]
+        .map(|(text, style)| width_of(ui, text, &style, 400.0));
+    widths[0].max(widths[1])
 }
 
 /// A battery that is as full as the real one: green while it is charged, red when it is low.

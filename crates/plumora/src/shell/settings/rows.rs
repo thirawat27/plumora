@@ -117,6 +117,8 @@ impl Shell {
                 }
             }
             Row::TitleBar => self.title_bar(ui, place),
+            Row::Bars => self.show_bars(ui, place),
+            Row::BarParts(parts) => self.show_bar_parts(ui, place, &parts),
             Row::SpaceName(index) => self.space_name_row(ui, place, index),
             Row::Heading(word) => {
                 let quiet = ui.surface.secondary();
@@ -441,6 +443,8 @@ fn row_height(row: &Row, width: f32) -> f32 {
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
         Row::TitleBar => frames::TITLE_ROW,
+        Row::Bars => bars::SCREEN_ROW,
+        Row::BarParts(parts) => bars::height_of_parts(parts, width),
         _ => shortcuts::height(row).unwrap_or(ROW),
     }
 }

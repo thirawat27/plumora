@@ -2,6 +2,7 @@
 //! that change the rest.
 
 mod acts;
+mod bars;
 mod facts;
 mod frames;
 mod gestures;
@@ -19,6 +20,7 @@ mod startup;
 mod themes;
 
 use acts::idle_place;
+use bars::{Arranging, OfBar};
 pub(super) use facts::keeps_recent;
 use facts::{has_sounds, text_size};
 use index::{BELOW, PAGES, SECTIONS};
@@ -36,6 +38,7 @@ use startup::Thing;
 
 use super::energy::{ENDS, awake_now, critical_end, drawing_of};
 use super::*;
+use crate::bars::Parts;
 use crate::drives::{self, Then as Plugged};
 use crate::letters::{Family, Samples};
 use crate::notices::{Rule, Sender};
@@ -57,6 +60,7 @@ pub enum Page {
     Look,
     Desk,
     Bar,
+    BarParts,
     Windows,
     Titles,
     Spaces,
@@ -123,6 +127,13 @@ pub enum Act {
     BarPlace,
     BarApps,
     BarHides,
+    BarSize,
+    BarParts,
+    BarScreens,
+    MoreBars,
+    /// The screen whose bars the page shows, and what it changes there.
+    OwnBars,
+    OfBar(OfBar),
     BarNames,
     BarDate,
     BarPercent,
@@ -368,6 +379,9 @@ enum Row {
     Sign(usize, String, Option<bool>),
     /// The buttons on the title of a window.
     TitleBar,
+    /// The screen with its bars, and the parts of one of them.
+    Bars,
+    BarParts(Parts),
     /// The name of a workspace.
     SpaceName(usize),
     /// The name of what stands below, without a ground.
@@ -493,6 +507,7 @@ pub(super) struct Settings {
     facts: Vec<(Option<Word>, String)>,
     /// The button of the title bar that is chosen: a place in `BUTTONS` of `system::frames`.
     title_button: Option<usize>,
+    arranging: Arranging,
     pub(super) mine: shortcuts::Mine,
 }
 
@@ -666,7 +681,8 @@ impl Shell {
 
     pub fn forget_screen(&mut self, screen: u32) {
         self.outputs.retain(|known| known.number != screen);
-        self.places.remove(&screen);
+        self.places.retain(|(known, _), _| *known != screen);
+        self.bars.forget(screen);
         self.forget_signs(screen);
         // The bar that would take it away is gone.
         self.forget_peek(screen);
