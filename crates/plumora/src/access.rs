@@ -200,7 +200,7 @@ mod tests {
 
     fn part(name: &str, role: Role, group: Option<usize>) -> Part {
         let node = AccessNode::new(Id::new(name), role, rect(0.0, 0.0, 9.0, 9.0), name);
-        Part { node, group, is_news: name == "news", can_focus: is_control(role) }
+        Part { node, group, is_news: name == "news", can_focus: is_control(role), ends: None }
     }
 
     fn of(tree: &TreeUpdate, name: &str) -> Node {

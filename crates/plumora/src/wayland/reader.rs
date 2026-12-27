@@ -3,9 +3,10 @@
 
 use super::*;
 use crate::access::{request, tree};
-use crate::shell::told::{self, Part, focus_of, is_told};
+use crate::shell::told::{self, Ends, Part, focus_of, is_told};
 use accesskit::{ActionHandler, ActionRequest, ActivationHandler, DeactivationHandler, TreeUpdate};
 use accesskit_unix::Adapter;
+use alovira::access::AccessRequest;
 use alovira::input::{Key, Modifiers};
 use std::sync::{Arc, Mutex, MutexGuard};
 
@@ -22,7 +23,7 @@ fn open(last: &Last) -> MutexGuard<'_, TreeUpdate> {
 pub(super) struct Reading {
     adapter: Adapter,
     last: Last,
-    ids: HashMap<u64, Id>,
+    ids: HashMap<u64, (Id, Option<Ends>)>,
     has_keyboard: bool,
 }
 
@@ -80,7 +81,13 @@ pub(super) fn prepare(
     told::hand_over(ctx);
     let own = |asked: &mut ((View, u32), u64, _)| asked.0 == (spot.view, spot.screen);
     for (_, part, what) in shell.reader.asked.extract_if(.., own) {
-        if let Some(id) = reading.and_then(|reading| reading.ids.get(&part)) {
+        if let Some((id, ends)) = reading.and_then(|reading| reading.ids.get(&part)) {
+            let what = match (what, ends) {
+                (AccessRequest::SetNumber(number), Some(ends)) => {
+                    AccessRequest::SetNumber(ends.place(number))
+                }
+                (what, _) => what,
+            };
             ctx.access_request(*id, what);
         }
     }
@@ -114,7 +121,7 @@ pub(super) fn show(
         let adapter = Adapter::new(Give(last.clone()), ask, Nothing);
         Reading { adapter, last, ids: HashMap::new(), has_keyboard: false }
     });
-    known.ids = parts.iter().map(|part| (part.node.id.value(), part.node.id)).collect();
+    known.ids = parts.iter().map(|part| (part.node.id.value(), (part.node.id, part.ends))).collect();
     let is_other = std::mem::replace(&mut *open(&known.last), next.clone()) != next;
     if is_other {
         known.adapter.update_if_active(|| next);

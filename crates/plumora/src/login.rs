@@ -184,19 +184,22 @@ impl Shell {
             (icons::REFRESH, Word::Restart, "reboot"),
             (icons::POWER, Word::ShutDown, "poweroff"),
         ];
-        const WAY: f32 = 84.0;
+        // The first one has a longer name in most languages.
+        let width = |way: &str| if way == READER { 132.0 } else { 84.0 };
         let ways = if self.reader.is_offered { &WAYS[..] } else { &WAYS[1..] };
-        let wide = ways.len() as f32 * WAY;
+        let wide = ways.iter().map(|(.., way)| width(way)).sum::<f32>();
         let place = rect(screen.max.x - wide - 32.0, screen.max.y - 88.0, wide + 12.0, 68.0);
         let place = self.turn(screen, place);
         Panel::new("ways", place).corners(18.0).padding(6.0).show(ui, |ui| {
             let (area, color) = (ui.area(), ui.surface.text());
+            let mut left = area.min.x;
             for (index, (icon, name, way)) in ways.iter().copied().enumerate() {
-                let button = rect(area.min.x + WAY * index as f32, area.min.y, WAY, 56.0);
+                let button = rect(left, area.min.y, width(way), 56.0);
+                left += button.width();
                 let button = self.turn(area, button);
-                let r = shell::spot(ui, ("way", index), button, false);
+                let r = shell::spot(ui, ("way", index), button, way == READER && self.reader.is_on);
                 ui.painter().icon(button.center() - vec2(0.0, 9.0), 19.0, icon, color);
-                let text = rect(button.min.x + 3.0, button.min.y + 33.0, WAY - 6.0, 18.0);
+                let text = rect(button.min.x + 3.0, button.min.y + 33.0, button.width() - 6.0, 18.0);
                 shell::write(ui, text, self.say(name), TextStyle::new(11.5).max_lines(1), color, 0.5);
                 if way == READER {
                     let is_on = self.reader.is_on;

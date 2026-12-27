@@ -78,7 +78,7 @@ impl Shell {
                 }
             }
             Row::Slide(word, value, text, act) => {
-                if let Some(value) = self.show_slider(ui, place, number, (word, value, &text)) {
+                if let Some(value) = self.show_slider(ui, place, number, (word, value, &text, act)) {
                     self.slide(act, value);
                 }
             }
@@ -147,7 +147,7 @@ impl Shell {
         ui: &mut Ui,
         row: Rect,
         number: (usize, usize),
-        (word, value, text): (Word, f32, &str),
+        (word, value, text, act): (Word, f32, &str, Act),
     ) -> Option<f32> {
         let end = self.name_of(ui, row, self.say(word));
         let state = self.turn(end, rect(end.max.x - 64.0, end.min.y, 64.0, end.height()));
@@ -155,6 +155,9 @@ impl Shell {
         let before = value.clamp(0.0, 1.0);
         let (mut now, label) = (before, self.say(word));
         let slider = self.turn(end, rect(end.min.x, end.min.y, end.width() - 74.0, end.height()));
+        if let ends @ (_, 2.0..) = self.span(act) {
+            told::measure(ui, slider, ends);
+        }
         ui.at(Id::new(("slide", number)), slider, |ui| ui.add(Slider::new(label, &mut now, 0.0..=1.0)));
         (now != before).then_some(now)
     }

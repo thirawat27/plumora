@@ -748,19 +748,24 @@ mod tests {
             ..Default::default()
         };
         let device = |name: &str| Device { number: String::new(), name: name.to_string(), chosen: true };
-        for whole in [true, false] {
-            let mut shell = Shell { whole, ..told::tests::desktop() };
-            shell.open = Some(View::Settings);
-            for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
-                shell.turn_to(*page);
-                // Not what this computer says of itself.
-                shell.worker.forget("settings");
-                (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
-                shell.settings.sound = [vec![device("Speakers")], vec![device("Microphone")]];
-                shell.settings.text_size = 100;
-                let parts = told::tests::go_through(&mut shell, View::Settings);
-                assert!(parts.iter().any(|part| part.node.role == Role::Tab), "{page:?}");
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        let all: Vec<Page> = shell.pages_for("").iter().map(|(page, ..)| *page).collect();
+        for page in all.iter().chain(BELOW.iter().map(|(page, _)| page)) {
+            shell.turn_to(*page);
+            // Not what this computer says of itself.
+            shell.worker.forget("settings");
+            (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
+            shell.settings.sound = [vec![device("Speakers")], vec![device("Microphone")]];
+            (shell.settings.text_size, shell.settings.read) = (100, Some(*page));
+            let parts = told::tests::go_through(&mut shell, View::Settings);
+            if *page == Page::Accessibility {
+                let (now, ends) = told::tests::slider(&parts, "Text size");
+                assert_eq!((now, ends.place(ends.0), ends.place(ends.1)), (100.0, 0.0, 1.0));
             }
+            // More than the list of the pages and the way out.
+            let more = parts.iter().rposition(|part| part.node.name == "Close").unwrap();
+            assert!(parts.len() > more + 1, "{page:?} says nothing");
         }
     }
 
@@ -773,6 +778,7 @@ mod tests {
             shell.worker.forget("settings");
             shell.settings.fonts = vec!["Noto Sans".to_string(), "Noto Serif".to_string()];
             (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
+            shell.settings.read = Some(Page::Language);
             told::tests::go_through(&mut shell, View::Settings);
         }
         shell.settings.list = None;

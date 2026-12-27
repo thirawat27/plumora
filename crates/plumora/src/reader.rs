@@ -143,10 +143,9 @@ impl Shell {
         (since.elapsed() < FRESH).then_some((*number, text))
     }
 
-    /// The key for it. One that has ended by itself comes back.
+    /// The key for it. One that has ended by itself comes back: then the system still says that one is there.
     pub fn toggle_reader(&mut self) {
-        let is_there = self.reader.is_wanted && (self.reader.is_on || is_running());
-        self.set_reader(!is_there);
+        self.worker.ask("reader key", is_running, |shell, is_there| shell.set_reader(!is_there));
     }
 
     /// At the start of the desktop.

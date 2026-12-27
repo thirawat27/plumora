@@ -165,7 +165,10 @@ impl Shell {
         let high = columns.iter().map(|groups| height(groups)).fold(0.0, f32::max);
         ui.at(Id::new("shortcuts"), list, |ui| {
             let scroll = Scroll::vertical();
-            self.scroll_by_key(ui, &scroll, high - list.height());
+            // With a screen reader the arrow keys go from one to the next.
+            if !ui.ctx.accessibility() {
+                self.scroll_by_key(ui, &scroll, high - list.height());
+            }
             roll(ui, &scroll, list.height(), |ui| {
                 let all = ui.allocate(vec2(ui.available_width(), high));
                 // The bar for scrolling stands beside them.
@@ -235,6 +238,14 @@ impl Shell {
             top = title.max.y;
             for (name, caps) in lines {
                 let row = rect(column.min.x, top, column.width(), LINE);
+                if ui.ctx.accessibility() {
+                    let keys = caps.iter().map(|cap| match cap {
+                        Cap::Key(name) => name.as_str(),
+                        Cap::Sign(sign) => sign,
+                    });
+                    let words = format!("{name}: {}", keys.collect::<Vec<&str>>().join(" "));
+                    told::passage_of(ui, &words, row, &words);
+                }
                 let free = row.width() - self.show_caps(ui, row, caps) - 12.0;
                 let place = self.turn(row, rect(row.min.x, row.min.y, free, LINE));
                 let style = fitting(ui, name, free);

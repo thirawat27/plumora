@@ -17,6 +17,24 @@ struct Notes {
     clips: Vec<(Id, Rect)>,
     /// The places that the arrow keys can reach.
     spots: Vec<(Id, Rect)>,
+    /// What the sliders at these places give at their two ends.
+    ends: Vec<(Rect, Ends)>,
+}
+
+/// What a slider gives at its two ends. By itself it only knows a place between zero and one.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Ends(pub f64, pub f64);
+
+impl Ends {
+    /// Where on the slider something is that a screen reader has said.
+    pub fn place(self, number: f64) -> f64 {
+        (number - self.0) / (self.1 - self.0)
+    }
+
+    fn number(self, place: f64) -> f64 {
+        // The places are not exact, and all the digits would be read out.
+        ((self.0 + place * (self.1 - self.0)) * 100.0).round() / 100.0
+    }
 }
 
 /// Something of a view, as a screen reader gets it.
@@ -28,6 +46,8 @@ pub struct Part {
     /// Whether it is read out by itself when it comes or changes.
     pub is_news: bool,
     pub can_focus: bool,
+    /// What the number of a slider was made of.
+    pub ends: Option<Ends>,
 }
 
 /// Where the search of a view is, which has the arrow keys for itself.
@@ -99,6 +119,11 @@ pub(super) fn group(ui: &mut Ui, place: Rect, name: &str) {
 
 /// Texts that belong together and that nobody can click. The Tab key stops there only for those who hear them.
 pub(super) fn passage(ui: &mut Ui, name: impl Hash, place: Rect) {
+    passage_of(ui, name, place, "");
+}
+
+/// The same with words of its own, where those on the screen make sense only to the eye.
+pub(super) fn passage_of(ui: &mut Ui, name: impl Hash, place: Rect, words: &str) {
     if !ui.ctx.accessibility() {
         return;
     }
@@ -107,7 +132,7 @@ pub(super) fn passage(ui: &mut Ui, name: impl Hash, place: Rect) {
     ui.focusable(&r);
     ui.focus_ring(id, place, 12.0);
     note(ui, |notes| notes.spots.push((id, place)));
-    is_a(ui, &r, Role::ListItem, |node| node);
+    tell(ui, (r.id, r.rect), Role::ListItem, words, |node| node);
 }
 
 /// Lets the arrow keys go through many small things that belong together, for those who hear them. They begin
@@ -212,7 +237,8 @@ pub(super) fn end(ui: &mut Ui) {
             way = Some(by);
         }
     }
-    let (Some(way), Some(notes)) = (way, ui.ctx.take::<Notes>(id)) else { return };
+    let Some(way) = way else { return };
+    let Some(notes) = ui.ctx.take::<Notes>(id) else { return };
     let focus = ui.ctx.focus();
     let search = ui.ctx.try_get::<Search>(id).filter(|Search(field, _)| Some(*field) == focus);
     let from = notes.spots.iter().find(|(id, _)| Some(*id) == focus).map(|(_, place)| *place);
@@ -271,10 +297,29 @@ fn takes_texts(role: Role) -> bool {
     matches!(role, Button | Link | Switch | CheckBox | Radio | Tab | MenuItem | ListItem | Progress | Meter)
 }
 
+/// The next slider at this place gives numbers from one to the other.
+pub(super) fn measure(ui: &mut Ui, place: Rect, (least, most): (f32, f32)) {
+    if least != most {
+        note(ui, |notes| notes.ends.push((place, Ends(least.into(), most.into()))));
+    }
+}
+
+/// Gives a slider the numbers that people know: those of its setting, or else percents.
+fn count(node: &mut AccessNode, ends: &[(Rect, Ends)]) -> Option<Ends> {
+    let number = node.number.as_mut().filter(|number| number.min >= 0.0 && number.max <= 1.0)?;
+    let known = ends.iter().find(|(place, _)| place.contains(node.rect.center()));
+    let ends = known.map_or(Ends(0.0, 100.0), |(_, ends)| *ends);
+    number.step *= (ends.1 - ends.0).abs();
+    for place in [&mut number.now, &mut number.min, &mut number.max] {
+        *place = ends.number(*place);
+    }
+    Some(ends)
+}
+
 /// Something that is said once, for `Shell::say_aloud`.
 pub fn news(number: u64, text: &str) -> Part {
     let node = AccessNode::new(Id::new((NEWS, number)), Role::Label, Rect::ZERO, text);
-    Part { node, group: None, is_news: true, can_focus: false }
+    Part { node, group: None, is_news: true, can_focus: false, ends: None }
 }
 
 /// What the view that was just drawn has told.
@@ -282,7 +327,10 @@ pub fn gather(ui: &mut Ui) -> Vec<Part> {
     let id = Id::new(NOTES);
     let notes = ui.ctx.take::<Notes>(id).unwrap_or_default();
     let clips: HashMap<Id, Rect> = notes.clips.iter().copied().collect();
-    let parts = sort(ui.ctx.access_nodes(), |id| clips.get(&id).copied(), &notes.stops);
+    let mut parts = sort(ui.ctx.access_nodes(), |id| clips.get(&id).copied(), &notes.stops);
+    for part in parts.iter_mut().filter(|part| part.node.role == Role::Slider) {
+        part.ends = count(&mut part.node, &notes.ends);
+    }
     ui.ctx.set(id, notes);
     parts
 }
@@ -348,6 +396,7 @@ fn sort(nodes: &[AccessNode], clip: impl Fn(Id) -> Option<Rect>, stops: &[Id]) -
             can_focus: is_control(node.role) || stops.contains(&node.id),
             group,
             node,
+            ends: None,
         });
     }
     parts
@@ -498,6 +547,15 @@ pub mod tests {
         parts.iter().any(|part| part.node.role == role && part.node.name == name)
     }
 
+    pub fn slider(parts: &[Part], name: &str) -> (f64, Ends) {
+        let slider = parts.iter().find(|part| part.node.name == name && part.node.role == Role::Slider);
+        let part = slider.unwrap_or_else(|| {
+            let known = parts.iter().map(|part| (part.node.role, &part.node.name));
+            panic!("{name} is missing in {:?}", known.collect::<Vec<_>>())
+        });
+        (part.node.number.unwrap().now, part.ends.unwrap())
+    }
+
     fn app(id: &str, name: &str) -> App {
         let mut app = App::unknown(id, name, None);
         app.command = vec!["true".to_string()];
@@ -569,7 +627,8 @@ pub mod tests {
         let parts = go_through(&mut shell, View::Overview);
         assert!(has(&parts, Role::Button, "Close: Letter.txt, Mousepad"));
         go_through(&mut shell, View::Emoji);
-        go_through(&mut shell, View::Sheet);
+        let parts = go_through(&mut shell, View::Sheet);
+        assert!(has(&parts, Role::ListItem, "All windows: Super Tab"));
         let app = shell.apps[2].clone();
         shell.offer(&app, None, 100.0);
         let parts = go_through(&mut shell, View::Choices);
@@ -579,6 +638,14 @@ pub mod tests {
         assert!(parts.iter().any(|part| part.is_news && part.node.name == "Undora. Scan this"));
         shell.show_level("sound", "40", "no");
         go_through(&mut shell, View::Level);
+    }
+
+    #[test]
+    fn a_slider_says_percents() {
+        let mut shell = desktop();
+        shell.volume = 0.4;
+        let parts = go_through(&mut shell, View::Quick);
+        assert_eq!(slider(&parts, "Volume"), (40.0, Ends(0.0, 100.0)));
     }
 
     #[test]
