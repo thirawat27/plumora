@@ -139,7 +139,7 @@ impl Shell {
     /// The number of a workspace, and the name that somebody types for it.
     pub(super) fn space_name_row(&mut self, ui: &mut Ui, row: Rect, index: usize) {
         let number = (index + 1).to_string();
-        let end = self.name_of(ui, row, &format!("{} {number}", self.say(Word::SpacesPage)));
+        let end = self.name_of(ui, row, &number);
         let names = &mut self.style.space_names;
         if names.len() <= index {
             names.resize(index + 1, String::new());

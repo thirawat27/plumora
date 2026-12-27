@@ -177,7 +177,10 @@ pub fn mouse(style: &Style) -> String {
     ];
     let title: String = title.map(|(button, event, now)| bind(button, event, click(CLICKS[now].0))).concat();
     let [up, down] = wheel(WHEELS[style.title_wheel].0);
-    let bar = bind("Up", "Scroll", up) + &bind("Down", "Scroll", down);
+    let turn = |way: &str, actions: &str| {
+        format!("<mousebind direction=\"{way}\" action=\"Scroll\">{actions}</mousebind>")
+    };
+    let bar = turn("Up", up) + &turn("Down", down);
     let moves = |key: &str| {
         let take = "<action name=\"Focus\"/><action name=\"Raise\"/>";
         [("Left", "Move"), ("Right", "Resize")].map(|(button, action)| {
@@ -309,7 +312,7 @@ mod tests {
             "<mousebind button=\"Left\" action=\"DoubleClick\"><action name=\"ToggleMaximize\"/></mousebind>",
             "<mousebind button=\"Middle\" action=\"Click\"></mousebind>",
             "<action name=\"ShowMenu\" menu=\"client-menu\" atCursor=\"yes\"/>",
-            "<mousebind button=\"Up\" action=\"Scroll\"><action name=\"Unfocus\"/><action name=\"Shade\"/>",
+            "<mousebind direction=\"Up\" action=\"Scroll\"><action name=\"Unfocus\"/><action name=\"Shade\"/>",
         ] {
             assert!(usual.contains(part), "{part} is not in {usual}");
         }
