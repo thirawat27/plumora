@@ -465,10 +465,9 @@ fn zip(archive: &Path, place: &mut Place) -> Result<()> {
             Ok(())
         };
         let taken = take();
-        // It would wait for ever for somebody who reads what is left.
-        if taken.is_err() {
-            _ = program.0.kill();
-        }
+        // It would wait for ever for somebody who reads what is left, also after a file that is longer than the
+        // archive has said.
+        _ = program.0.kill();
         taken
     })
 }
@@ -616,26 +615,23 @@ mod tests {
         assert_eq!(folder.text(&name.replace('n', "m")), "two");
     }
 
-    #[test]
-    fn a_zip_is_read_too() {
-        // Made by the program `zip`: `t/a` with 300 times the letter a, and `t/b` with "two", not packed.
+    /// An archive as the program `zip` makes it. Each file has a name, the number of its packing, its sum, its
+    /// packed bytes and its size.
+    fn zipped(entries: &[(&str, u16, u32, &[u8], u32)]) -> Vec<u8> {
         let mut file = Vec::new();
         let mut list = Vec::new();
-        let packed = [0x4B, 0x4C, 0x1C, 0x05, 0xC4, 0x02, 0x00];
-        let entries: [(&str, u16, u32, &[u8], u32); 2] =
-            [("t/a", 8, 0x8997_1909, &packed, 300), ("t/b", 0, 0, b"two", 3)];
         for (name, way, sum, bytes, size) in entries {
             let at = file.len() as u32;
             let mut about = way.to_le_bytes().to_vec();
             about.extend([0; 4]);
-            for number in [sum, bytes.len() as u32, size] {
+            for number in [*sum, bytes.len() as u32, *size] {
                 about.extend(number.to_le_bytes());
             }
             about.extend([name.len() as u8, 0, 0, 0]);
             file.extend(b"PK\x03\x04\x14\0\0\0");
             file.extend(&about);
             file.extend(name.as_bytes());
-            file.extend(bytes);
+            file.extend(*bytes);
             list.extend(b"PK\x01\x02\x14\0\x14\0\0\0");
             list.extend(&about);
             list.extend([0; 10]);
@@ -648,9 +644,35 @@ mod tests {
         file.extend((list.len() as u32).to_le_bytes());
         file.extend(start.to_le_bytes());
         file.extend([0, 0]);
+        file
+    }
+
+    #[test]
+    fn a_zip_is_read_too() {
+        // Made by the program `zip`: `t/a` with 300 times the letter a, and `t/b` with "two", not packed.
+        let packed = [0x4B, 0x4C, 0x1C, 0x05, 0xC4, 0x02, 0x00];
+        let file = zipped(&[("t/a", 8, 0x8997_1909, &packed, 300), ("t/b", 0, 0, b"two", 3)]);
         let folder = Folder::new("zip");
         folder.unpack(&file).unwrap();
         assert_eq!(folder.text("t/b"), "two");
         assert_eq!(folder.text("t/a").len(), 300);
+    }
+
+    #[test]
+    fn a_zip_with_more_than_it_says_does_not_wait_for_ever() {
+        // One block after the other that is not packed, each with its length and that turned around.
+        let mut packed = Vec::new();
+        for _ in 0..40 {
+            packed.extend([0, 0xFF, 0xFF, 0, 0]);
+            packed.extend([b'a'; 0xFFFF]);
+        }
+        let file = zipped(&[("t/a", 8, 0, &packed, 10)]);
+        let (sender, end) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let folder = Folder::new("more");
+            _ = folder.unpack(&file);
+            sender.send(folder.text("t/a").len())
+        });
+        assert_eq!(end.recv_timeout(std::time::Duration::from_secs(20)), Ok(10));
     }
 }
