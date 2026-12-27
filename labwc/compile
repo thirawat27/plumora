@@ -24,9 +24,10 @@ grep -v '^#' "$here/sources" | while read -r _ file _ options; do
     mkdir -p "/tmp/$name"
     python3 -I -m tarfile --extract "$files/$file" "/tmp/$name"
     source=$(echo "/tmp/$name"/*)
-    if [ -f "$here/$name.patch" ]; then
-        patch --directory="$source" --strip=1 --fuzz=0 --quiet < "$here/$name.patch"
-    fi
+    # What belongs together has a patch of its own; they are put in one after the other.
+    for change in "$here/$name.patch" "$here/$name"-*.patch; do
+        [ ! -f "$change" ] || patch --directory="$source" --strip=1 --fuzz=0 --quiet < "$change"
+    done
     # A warning is no error: libraries that are newer than these sources bring new ones, such as a kind of switch that
     # wlroots does not know yet and passes over.
     # The options are words without spaces.
