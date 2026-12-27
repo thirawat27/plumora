@@ -1,7 +1,8 @@
 //! The login screen: who are you, and the password. greetd asks PAM and starts the session.
 
-use crate::shell::{self, Now, Shell, View};
+use crate::shell::{self, Now, Shell, View, told};
 use crate::words::Word;
+use alovira::access::Role;
 use alovira::icons;
 use alovira::input::Key;
 use alovira::prelude::*;
@@ -48,6 +49,7 @@ enum Failure {
 
 /// The account of `undora guest on`. It has no password.
 const GUEST: &str = "undora-guest";
+const READER: &str = "screen-reader";
 
 /// The face stands on the upper edge of the card, half of it outside.
 const FACE: f32 = 46.0;
@@ -175,24 +177,34 @@ impl Shell {
         }
         Panel::new("login", card).corners(26.0).padding(PADDING).show(ui, |ui| self.card_of(&mut login, ui));
 
-        const WAYS: [(Icon, Word, &str); 3] = [
+        // Orca reads nothing out before somebody has started it here.
+        const WAYS: [(Icon, Word, &str); 4] = [
+            (icons::SPEAKER, Word::ScreenReader, READER),
             (icons::MOON, Word::Sleep, "suspend"),
             (icons::REFRESH, Word::Restart, "reboot"),
             (icons::POWER, Word::ShutDown, "poweroff"),
         ];
         const WAY: f32 = 84.0;
-        let place = rect(screen.max.x - 3.0 * WAY - 32.0, screen.max.y - 88.0, 3.0 * WAY + 12.0, 68.0);
+        let ways = if self.reader.is_offered { &WAYS[..] } else { &WAYS[1..] };
+        let wide = ways.len() as f32 * WAY;
+        let place = rect(screen.max.x - wide - 32.0, screen.max.y - 88.0, wide + 12.0, 68.0);
         let place = self.turn(screen, place);
         Panel::new("ways", place).corners(18.0).padding(6.0).show(ui, |ui| {
             let (area, color) = (ui.area(), ui.surface.text());
-            for (index, (icon, name, way)) in WAYS.into_iter().enumerate() {
+            for (index, (icon, name, way)) in ways.iter().copied().enumerate() {
                 let button = rect(area.min.x + WAY * index as f32, area.min.y, WAY, 56.0);
                 let button = self.turn(area, button);
                 let r = shell::spot(ui, ("way", index), button, false);
                 ui.painter().icon(button.center() - vec2(0.0, 9.0), 19.0, icon, color);
                 let text = rect(button.min.x + 3.0, button.min.y + 33.0, WAY - 6.0, 18.0);
                 shell::write(ui, text, self.say(name), TextStyle::new(11.5).max_lines(1), color, 0.5);
-                if r.clicked {
+                if way == READER {
+                    let is_on = self.reader.is_on;
+                    told::tell(ui, (r.id, r.rect), Role::Switch, "", |node| node.toggled(is_on));
+                }
+                if r.clicked && way == READER {
+                    self.toggle_reader();
+                } else if r.clicked {
                     shell::run(&["systemctl", way]);
                 }
             }
@@ -253,6 +265,9 @@ impl Shell {
                     let top = place.min.y + PERSON * index as f32;
                     let row = rect(place.min.x, top, place.width(), PERSON - 4.0);
                     let r = shell::spot(ui, ("person", index), row, false);
+                    told::tell(ui, (r.id, r.rect), Role::Radio, "", |node| {
+                        node.selected(index == login.chosen)
+                    });
                     if index == login.chosen {
                         ui.painter().fill(row, 12.0, self.tint());
                     }
@@ -309,6 +324,9 @@ impl Shell {
         if !guest {
             let eye = self.turn(row, rect(row.max.x - 42.0, row.min.y - 2.0, 42.0, 42.0));
             let r = shell::spot(ui, "eye", eye, login.is_shown);
+            told::tell(ui, (r.id, r.rect), Role::Switch, self.say(Word::ShowPassword), |node| {
+                node.toggled(login.is_shown)
+            });
             let icon = if login.is_shown { icons::EYE_OFF } else { icons::EYE };
             let quiet = ui.surface.secondary();
             ui.painter().icon(eye.center(), 19.0, icon, quiet);
@@ -436,7 +454,7 @@ pub fn show_face(ui: &mut Ui, place: Rect, [name, full]: [&str; 2], accent: Colo
     ui.painter().fill(place, Corners::Capsule, accent);
     let first: String = full.chars().take(1).flat_map(char::to_uppercase).collect();
     let style = TextStyle::new(place.height() * 0.45).weight(Weight::Bold);
-    shell::write(ui, place, &first, style, Color::WHITE, 0.5);
+    shell::draw_text(ui, place, &first, style, Color::WHITE, 0.5);
 }
 
 /// Shows the login on the whole screen, until the session may start.
@@ -507,5 +525,21 @@ mod tests {
         let (result, asked) = try_with(vec![secret.clone(), secret]);
         assert!(result == Err(Failure::Other("Password:".into())) && !asked.contains("start_session"));
         assert!(try_with(vec![good.clone(), good]).0.is_ok());
+    }
+
+    #[test]
+    fn the_login_can_be_heard() {
+        let person = |name: &str| Person { name: name.into(), full: name.to_uppercase() };
+        for people in [vec![person("a")], vec![person("a"), person("b"), person("c")]] {
+            let count = people.len();
+            let login = Login { people, computer: "undora".to_string(), ..Default::default() };
+            let mut shell = told::tests::desktop();
+            shell.login = Some(login);
+            shell.reader.is_offered = true;
+            let parts = told::tests::go_through(&mut shell, View::Login);
+            assert!(told::tests::has(&parts, Role::Switch, "Screen reader"));
+            let people = parts.iter().filter(|part| part.node.role == Role::Radio).count();
+            assert_eq!(people, if count == 1 { 0 } else { count });
+        }
     }
 }

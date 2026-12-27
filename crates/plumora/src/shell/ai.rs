@@ -118,6 +118,7 @@ impl Shell {
         let (center, accent) = (sign.center(), ui.ctx.theme.accent);
         ui.painter().arc(center, 13.0, 2.5, 0.0, TAU, [accent.alpha(0.3); 2]);
         ui.painter().arc(center, 13.0, 2.5, -TAU / 4.0, TAU * part, [accent; 2]);
+        is_a(ui, &r, Role::Button, |node| node.expanded(is_open));
         write(ui, sign, "AI", TextStyle::new(10.5).weight(Weight::Bold), ui.surface.text(), 0.5);
         if let Some(task) = task.filter(|_| place.width() > BUTTON * 2.0) {
             let room = place.width() - BUTTON - 10.0;

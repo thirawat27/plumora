@@ -98,14 +98,19 @@ impl Shell {
         vec2(self.choices_left() as f32, self.choices_top().map_or(beside, |top| top as f32 + above))
     }
 
+    pub(super) fn name_of_choices(&self) -> String {
+        match &self.choices {
+            Some(Choices::App { app, .. }) => app.name.clone(),
+            Some(Choices::Item { item, .. }) => self.name_of_item(item),
+            None => String::new(),
+        }
+    }
+
     pub(super) fn show_choices(&mut self, ui: &mut Ui) {
         let Some(choices) = &self.choices else { return };
         let area = ui.area();
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
-        let name = match choices {
-            Choices::App { app, .. } => app.name.clone(),
-            Choices::Item { item, .. } => self.name_of_item(item),
-        };
+        let name = self.name_of_choices();
         let title = rect(area.min.x + 12.0, area.min.y, area.width() - 24.0, 32.0);
         let bold = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, &name, bold, quiet);
@@ -114,6 +119,7 @@ impl Shell {
             let top = area.min.y + 34.0 + LINE * index as f32;
             let place = rect(area.min.x, top, area.width(), LINE - 2.0);
             let r = spot(ui, ("choice", index), place, false);
+            is_a(ui, &r, Role::MenuItem, |node| node);
             self.line(ui, place, icon, self.say(word), color);
             if r.clicked {
                 chosen = Some(choice);

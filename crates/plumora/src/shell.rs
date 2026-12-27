@@ -8,6 +8,7 @@ use crate::look;
 use crate::style::{self, Style};
 use crate::words::{LANGUAGES, Language, Word};
 use crate::worker::Worker;
+use alovira::access::Role;
 use alovira::icons;
 use alovira::prelude::*;
 use std::cell::RefCell;
@@ -50,6 +51,7 @@ mod sky;
 mod stage;
 mod start;
 mod timer;
+pub mod told;
 
 pub use bar::show_battery;
 use bar::{middle_of, name_of};
@@ -63,13 +65,14 @@ use motion::{lively, presence};
 pub use overview::Space;
 pub use paper::{Painted, Paper, is_bright, is_bright_below_icons};
 use parts::*;
-pub use parts::{picture, spot, width_of, write};
+pub use parts::{draw_text, picture, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
+use told::{announce, group, is_a, named, passage};
 
 /// Space around everything that floats, in which its shadow falls.
 pub const MARGIN: f32 = 10.0;
@@ -169,6 +172,9 @@ pub struct Shell {
     strangers: RefCell<HashMap<String, Option<PathBuf>>>,
     pub wishes: Vec<Wish>,
     pub open: Option<View>,
+    /// Whether the bar has the keyboard.
+    pub is_in_bar: bool,
+    pub reader: crate::reader::Reader,
     pub dark: bool,
     /// Whether the rest of Undora OS is there, and not only its desktop on another Debian.
     whole: bool,

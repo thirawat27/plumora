@@ -30,6 +30,7 @@ impl Shell {
         if has_back {
             let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
             let r = spot(ui, "back", back, false);
+            named(ui, &r, self.say(Word::Back));
             let turned = self.language.starts_right();
             let icon = if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
             ui.painter().icon(back.center(), 17.0, icon, color);
@@ -44,6 +45,7 @@ impl Shell {
         if !self.messages.is_empty() {
             let place = self.turn(area, rect(area.max.x - 34.0, area.min.y, 32.0, 32.0));
             let r = spot(ui, "clear", place, false);
+            named(ui, &r, self.say(Word::ClearMessages));
             ui.painter().icon(place.center(), 17.0, icons::TRASH, color);
             if r.clicked {
                 self.messages.clear();
@@ -70,6 +72,7 @@ impl Shell {
                     let row = rect(place.min.x, place.min.y + ROW * index as f32, place.width(), ROW - 6.0);
                     let ground = ui.surface.fill().fade(0.6);
                     ui.painter().fill(row, 10.0, ground);
+                    passage(ui, index, row);
                     let place = self.turn(row, rect(row.min.x + 10.0, row.min.y + 8.0, 32.0, 32.0));
                     if let Some(drawing) = message.picture.as_ref().and_then(|path| picture(ui, path)) {
                         ui.painter().image(place, 0.0, drawing);
@@ -139,5 +142,15 @@ mod tests {
             ("สำรองแล้ว", "2 files & more \"it's'\" &lt;")
         );
         assert_eq!((messages[1].title.as_str(), messages[1].text.as_str()), ("Second", ""));
+    }
+
+    #[test]
+    fn every_message_can_be_heard() {
+        let message = |title: &str| Message { title: title.into(), text: "Text".into(), picture: None };
+        let messages = vec![message("One"), message("Two")];
+        let mut shell = Shell { messages, reading: true, ..told::tests::desktop() };
+        let parts = told::tests::go_through(&mut shell, View::Quick);
+        assert!(told::tests::has(&parts, Role::ListItem, "Two, Text"));
+        assert!(told::tests::has(&parts, Role::Button, "Delete all messages"));
     }
 }

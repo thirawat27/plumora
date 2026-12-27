@@ -92,6 +92,7 @@ impl Shell {
             ui.ctx.set(seen, true);
             ui.ctx.set_focus(Some(field.id));
         }
+        told::is_search(ui, &field);
         let entered = field.submitted(ui);
 
         let wanted = self.search.trim().to_lowercase();
@@ -107,6 +108,10 @@ impl Shell {
         } else if entered && let Some(other) = others.first() {
             self.open = None;
             return self.open_other(other);
+        }
+
+        if !wanted.is_empty() {
+            self.tell_results(ui, &found, &others, is_sum);
         }
 
         const SIDE: f32 = 164.0;
@@ -177,6 +182,35 @@ impl Shell {
         }
     }
 
+    /// How much was found, and what the Enter key takes.
+    fn tell_results(&self, ui: &mut Ui, found: &[App], others: &[Other], is_other: bool) {
+        if !ui.ctx.accessibility() {
+            return;
+        }
+        let first = match (found.first(), others.first()) {
+            (Some(app), _) if !is_other => app.name.clone(),
+            (_, Some(other)) => self.name_of_other(other),
+            _ => return announce(ui, self.say(Word::NothingFound)),
+        };
+        let count = found.len() + others.len();
+        announce(ui, &format!("{first}. {}: {count}", self.say(Word::Results)));
+    }
+
+    fn name_of_other(&self, other: &Other) -> String {
+        match other {
+            Other::Sum(result) => result.clone(),
+            Other::Timer(length, focus) => {
+                let word = if *focus { Word::Focus } else { Word::Timer };
+                format!("{} {}", self.say(word), timer::clock(*length))
+            }
+            Other::Page((.., word)) => format!("{}, {}", self.say(*word), self.say(Word::Settings)),
+            Other::File(path) => path.file_name().unwrap_or_default().to_string_lossy().into_owned(),
+            Other::Window(_, title, _) => format!("{title}, {}", self.say(Word::OpenWindow)),
+            Other::Deed(deed) => self.say(deed.name).to_string(),
+            Other::Try(name) => format!("{}: {name}", self.say(Word::TryOut)),
+        }
+    }
+
     /// The programs, and what else fits what is wanted. Without a wish the programs of the shelf.
     fn results(&mut self, wanted: &str) -> (Vec<App>, Vec<Other>) {
         let found: Vec<App> = if !wanted.is_empty() {
@@ -217,6 +251,7 @@ impl Shell {
             let top = column.min.y + step * index as f32;
             let place = self.turn(area, rect(column.min.x, top, column.width(), step - 2.0));
             let r = spot(ui, ("shelf", index), place, false);
+            is_a(ui, &r, Role::Tab, |node| node.selected(is_marked && self.shelf == shelf));
             if is_marked && self.shelf == shelf {
                 ui.painter().fill(place, 10.0, tint);
             }
@@ -309,6 +344,7 @@ impl Shell {
             }
             let place = self.turn(area, rect(area.max.x - 40.0, area.min.y + 1.0, 40.0, 40.0));
             let back = spot(ui, "back", place, false);
+            named(ui, &back, self.say(Word::Back));
             ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
             if r.clicked || back.clicked {
                 self.asked = None;
@@ -349,6 +385,7 @@ impl Shell {
             let place = rect(area.max.x - 40.0 - 44.0 * index as f32, area.min.y + 1.0, 40.0, 40.0);
             let place = self.turn(area, place);
             let r = spot(ui, ("foot", index), place, false);
+            named(ui, &r, self.say(if index == 0 { Word::ShutDown } else { Word::Settings }));
             ui.painter().icon(place.center(), 19.0, icon, color);
             if r.clicked && index == 0 {
                 self.ending = true;

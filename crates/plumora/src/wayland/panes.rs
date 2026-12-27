@@ -37,6 +37,8 @@ pub(super) struct Pane {
     pub(super) drawn: Option<(Instant, bool)>,
     /// Whether it is no longer wanted, and only still on its way out.
     pub(super) leaving: bool,
+    /// What a screen reader knows of it, while there is one.
+    pub(super) reading: Option<Reading>,
     /// The wallpaper that it shows, or that is being drawn for it.
     pub(super) wallpaper: Option<Wallpaper>,
 }
@@ -157,6 +159,7 @@ impl Desktop {
             due,
             drawn: None,
             leaving: false,
+            reading: None,
             wallpaper: None,
         });
     }
@@ -237,6 +240,7 @@ impl Desktop {
             let screen = pane.spot.screen;
             let touched = self.touched.as_ref().map(|(spot, ..)| *spot);
             let is_at = self.pointed == Some(pane.spot) || touched == Some(pane.spot);
+            let is_at = is_at || self.reach.bar == Some(pane.spot);
             let tuck = !is_at && !(in_use && here.is_none_or(|used| used == screen));
             if tuck == self.tucked.contains(&screen) {
                 continue;

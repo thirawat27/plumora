@@ -141,6 +141,9 @@ impl Shell {
         let mut top = area.min.y;
         let first = shown.first().map(|(_, pages)| pages[0].0);
         let mut chosen = first.filter(|_| entered && !wanted.is_empty());
+        if !wanted.is_empty() {
+            self.tell_pages(ui, &shown, count);
+        }
         if shown.is_empty() {
             self.write(ui, area, self.say(Word::NothingFound), TextStyle::new(13.0), quiet);
         }
@@ -153,7 +156,9 @@ impl Shell {
                 let place = self.turn(area, rect(area.min.x, top, area.width(), 34.0));
                 let r = spot(ui, ("side", *word as usize), place, false);
                 let above = BELOW.contains(&(self.settings.page, *page)) && wanted.is_empty();
-                if self.settings.page == *page || above {
+                let is_now = self.settings.page == *page || above;
+                is_a(ui, &r, Role::Tab, |node| node.selected(is_now));
+                if is_now {
                     ui.painter().fill(place, 10.0, self.tint());
                 }
                 let sign = rect(place.min.x + 10.0, place.min.y + 5.0, 24.0, 24.0);
@@ -170,6 +175,16 @@ impl Shell {
         }
         if let Some(page) = chosen {
             self.turn_to(page);
+        }
+    }
+
+    /// How many pages were found, and which one the Enter key opens.
+    fn tell_pages(&self, ui: &mut Ui, shown: &[(Word, Vec<&'static Entry>)], count: usize) {
+        match shown.first() {
+            Some((_, pages)) => {
+                announce(ui, &format!("{}. {}: {count}", self.say(pages[0].2), self.say(Word::Results)));
+            }
+            None => announce(ui, self.say(Word::NothingFound)),
         }
     }
 

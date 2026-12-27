@@ -1,6 +1,7 @@
 //! A month in the panel.
 
 use super::*;
+use alovira::input::Key;
 
 impl Shell {
     pub(super) fn month(&mut self, ui: &mut Ui, area: Rect) {
@@ -17,6 +18,7 @@ impl Shell {
             let place = rect(area.max.x - 34.0 - 36.0 * index as f32, area.min.y, 32.0, 32.0);
             let place = self.turn(area, place);
             let r = spot(ui, ("month", index), place, false);
+            named(ui, &r, self.say(if way > 0 { Word::NextMonth } else { Word::LastMonth }));
             let icon = if self.language.starts_right() { turned } else { icon };
             ui.painter().icon(place.center(), 17.0, icon, color);
             if r.clicked {
@@ -26,6 +28,9 @@ impl Shell {
 
         let place = self.turn(area, rect(area.max.x - 112.0, area.min.y, 32.0, 32.0));
         let r = spot(ui, "messages", place, false);
+        let count = self.messages.len();
+        let name = if count > 0 { format!(", {count}") } else { String::new() };
+        named(ui, &r, &(self.say(Word::Messages).to_string() + &name));
         let icon = if self.quiet { icons::BELL_OFF } else { icons::BELL };
         ui.painter().icon(place.center(), 17.0, icon, color);
         if !self.messages.is_empty() {
@@ -61,6 +66,14 @@ impl Shell {
             let week = dates::week(year, month, thursday).to_string();
             write(ui, self.turn(area, place), &week, TextStyle::new(10.5), quiet, 0.5);
         }
+        // The arrows go from day to day for those who hear them.
+        let days_place = Rect::from_min_max(cell(0, 1).min, cell(6, 6).max);
+        let place = self.turn(area, days_place);
+        let begin = if self.turned == 0 { now.day as usize - 1 } else { 0 };
+        let title = self.language.month(year, month);
+        let onward = if self.language.starts_right() { Key::Left } else { Key::Right };
+        let marked =
+            told::walk(ui, &title, place, (begin, days as usize, 7), onward).map(|day| day as u32 + 1);
         for day in 1..=days {
             let index = empty + day as usize - 1;
             let place = self.turn(area, cell(index % 7, 1 + index / 7));
@@ -70,6 +83,15 @@ impl Shell {
                 ui.painter().fill(mark, Corners::Capsule, accent);
             }
             let color = if today { accent.contrasting() } else { color };
+            if marked == Some(day) {
+                ui.painter().stroke(place, 8.0, 2.0, accent);
+            }
+            told::tell(ui, (ui.id().with(("day", day)), place), Role::ListItem, "", |mut node| {
+                let weekday = (first + day as usize - 1) % 7;
+                let date = dates::Date { year, month, day, weekday };
+                node.name = dates::write(dates::FULL, &self.language, date);
+                node.selected(marked == Some(day))
+            });
             write(ui, place, &day.to_string(), TextStyle::new(13.0), color, 0.5);
         }
     }

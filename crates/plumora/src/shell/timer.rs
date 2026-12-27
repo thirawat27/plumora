@@ -96,6 +96,8 @@ impl Shell {
             return run(&["sh", "-c", &script, "sh", title, &clock(timer.length)]);
         }
         let r = spot(ui, "timer", place, false);
+        // Its time would be read out every second.
+        named(ui, &r, &format!("{} {}", self.say(Word::Timer), clock(timer.length)));
         let (color, accent, ground) = (ui.surface.text(), ui.ctx.theme.accent, ui.surface.fill());
         let sign = self.turn(place, rect(place.min.x + 8.0, place.min.y, 20.0, place.height())).center();
         if r.hovered {

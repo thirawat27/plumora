@@ -166,7 +166,7 @@ impl Hands {
              <focus><followMouse>{}</followMouse></focus>\n  \
              <snapping><range>{range}</range></snapping>\n  \
              <mouse><doubleClickTime>{}</doubleClickTime></mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
-             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <swipe>{}</swipe>\n    <corner>{}</corner>\n  </plumora>\n  \
+             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <swipe>{}</swipe>\n    <corner>{}</corner>\n    <reader>{}</reader>\n  </plumora>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
              <theme>\n    <titlebar><layout>{buttons}</layout></titlebar>\n    \
@@ -185,6 +185,7 @@ impl Hands {
             yes(style.screens),
             yes(style.swipe),
             yes(style.hot_corner),
+            yes(crate::reader::is_wanted()),
             self.rate,
             self.delay,
             yes(style.shadows),

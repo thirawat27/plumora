@@ -15,7 +15,7 @@
   <windowSwitcher><osd style="thumbnail"/></windowSwitcher>
   <desktops number="4" prefix=""><popupTime>700</popupTime></desktops>
   <!-- What our labwc can do beyond that of Debian. The settings change it for a person. -->
-  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens><swipe>yes</swipe><corner>no</corner></plumora>
+  <plumora><tiling>none</tiling><animations>yes</animations><solid>100</solid><screens>yes</screens><swipe>yes</swipe><corner>no</corner><reader>no</reader></plumora>
   <!-- Whoever asks for a password must not wait unseen behind the window that says "please wait". -->
   <windowRules>
     <windowRule identifier="polkit-mate-authentication-agent-1"><action name="ToggleAlwaysOnTop"/></windowRule>
@@ -69,6 +69,9 @@
     <keybind key="W-slash"><action name="Execute" command="plumora shortcuts"/></keybind>
     <keybind key="W-period"><action name="Execute" command="plumora emoji"/></keybind>
     <keybind key="C-W-o"><action name="Execute" command="plumora keyboard"/></keybind>
+    <keybind key="W-b"><action name="Execute" command="plumora bar"/></keybind>
+    <!-- The screen reader has all keys for itself, except this one, which also ends it. -->
+    <keybind key="W-A-r" overrideInhibition="yes"><action name="Execute" command="plumora screen-reader"/></keybind>
     <keybind key="C-W-Left"><action name="GoToDesktop" to="left"/></keybind>
     <keybind key="C-W-Right"><action name="GoToDesktop" to="right"/></keybind>
     <!-- The magnifier follows the pointer. -->

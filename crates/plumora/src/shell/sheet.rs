@@ -37,16 +37,17 @@ static SPACES: [Shortcut; 5] = [
     on(Word::NextScreen, &["W-grave"]),
     on(Word::WindowToScreen, &["W-o"]),
 ];
-static DESKTOP: [Shortcut; 7] = [
+static DESKTOP: [Shortcut; 8] = [
     on(Word::StartMenu, &["Super_L"]),
     on(Word::QuickPanel, &["W-a"]),
+    on(Word::ToBar, &["W-b"]),
     on(Word::Settings, &["W-i"]),
     on(Word::Files, &["W-e"]),
     on(Word::Terminal, &["C-A-t"]),
     on(Word::Lock, &["W-l"]),
     on(Word::KeysPage, &["W-slash"]),
 ];
-static TOOLS: [Shortcut; 9] = [
+static TOOLS: [Shortcut; 10] = [
     on(Word::Emoji, &["W-period"]),
     on(Word::ScreenKeys, &["C-W-o"]),
     on(Word::ClipboardKept, &["W-v"]),
@@ -56,6 +57,7 @@ static TOOLS: [Shortcut; 9] = [
     on(Word::DrawOnPicture, &["W-S-d"]),
     on(Word::PickColor, &["W-S-c"]),
     on(Word::Record, &["W-S-r"]),
+    on(Word::ScreenReader, &["W-A-r"]),
 ];
 
 /// All of them. A group can have more than one part.
@@ -149,6 +151,7 @@ impl Shell {
         self.write(ui, self.turn(area, title), self.say(Word::KeysPage), bold, color);
         let place = self.turn(area, rect(area.max.x - 34.0, area.min.y - 6.0, 34.0, 34.0));
         let close = spot(ui, "close", place, false);
+        named(ui, &close, self.say(Word::Close));
         ui.painter().icon(place.center(), 18.0, icons::CLOSE, color);
         if close.clicked {
             self.open = None;

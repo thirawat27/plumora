@@ -184,6 +184,7 @@ impl Shell {
                 ui.surface.glass = true;
                 let field = TextField::new(hint, &mut self.settings.filter).search().width(place.width());
                 let field = ui.add(field);
+                told::is_search(ui, &field);
                 if std::mem::take(&mut self.settings.is_new) {
                     ui.ctx.set_focus(Some(field.id));
                 }
@@ -248,6 +249,9 @@ impl Shell {
             ui.painter().line(ends[0], ends[1], 1.0, color);
         }
         let r = spot(ui, ("choice", index), line.shrink(3.0), false);
+        is_a(ui, &r, if several { Role::Switch } else { Role::Radio }, |node| {
+            if several { node.toggled(choice.on) } else { node.selected(choice.on) }
+        });
         let color = ui.surface.text();
         let mut start = 16.0;
         let sign = self.turn(line, rect(line.min.x + 14.0, line.min.y + 9.0, 30.0, 30.0));
@@ -418,6 +422,7 @@ impl Shell {
             let place = rect(area.min.x + corner.x, area.min.y + corner.y, width, FORM);
             let place = self.turn(area, place);
             let r = spot(ui, ("form", index), place, true);
+            is_a(ui, &r, Role::Radio, |node| node.selected(self.form(act) == form));
             if self.form(act) == form {
                 let (accent, tint) = (ui.ctx.theme.accent, self.tint());
                 ui.painter().fill(place, 12.0, tint);

@@ -181,6 +181,7 @@ impl Shell {
         let (color, quiet, ground) = (ui.surface.text(), ui.surface.secondary(), ui.surface.fill());
         let card = rect(area.min.x, top + SPACE, area.width(), CARD);
         ui.painter().fill(card, 12.0, ground);
+        group(ui, card, self.say(Word::Media));
 
         const SIDE: f32 = 36.0;
         let buttons = rect(card.max.x - 8.0 - 3.0 * SIDE, card.min.y + 10.0, 3.0 * SIDE, SIDE);
@@ -202,15 +203,17 @@ impl Shell {
         let buttons = self.turn(card, buttons);
         let icon = if player.playing { icons::PAUSE } else { icons::PLAY };
         let ways = [
-            (icons::SKIP_PREVIOUS, player.can_go_back, "Previous"),
-            (icon, true, "PlayPause"),
-            (icons::SKIP_NEXT, player.can_go_on, "Next"),
+            (icons::SKIP_PREVIOUS, player.can_go_back, "Previous", Word::Previous),
+            (icon, true, "PlayPause", if player.playing { Word::Pause } else { Word::Play }),
+            (icons::SKIP_NEXT, player.can_go_on, "Next", Word::Next),
         ];
         let mut pressed = None;
-        for (index, (icon, can, deed)) in ways.into_iter().enumerate() {
+        for (index, (icon, can, deed, word)) in ways.into_iter().enumerate() {
             let place = rect(buttons.min.x + SIDE * index as f32, buttons.min.y, SIDE, SIDE);
-            if can && spot(ui, ("media", index), place, false).clicked {
-                pressed = Some(deed);
+            if can {
+                let r = spot(ui, ("media", index), place, false);
+                named(ui, &r, self.say(word));
+                pressed = r.clicked.then_some(deed).or(pressed);
             }
             ui.painter().icon(place.center(), 19.0, icon, if can { color } else { color.fade(0.35) });
         }
@@ -382,6 +385,20 @@ mod tests {
                 // More than the messages, which would be there without room for the calendar.
                 assert!(lines > 28 + 7, "{lines}");
             }
+        }
+    }
+
+    #[test]
+    fn the_buttons_of_the_player_have_names() {
+        let mut shell = told::tests::desktop();
+        let player =
+            Player { can_go_back: true, can_go_on: true, title: "Song".into(), ..named("vlc", true) };
+        shell.media.player = Some(player);
+        // Nobody is asked while this is there.
+        shell.media.due = Some(Instant::now() + Duration::from_secs(60));
+        let parts = told::tests::go_through(&mut shell, View::Quick);
+        for name in ["Previous", "Pause", "Next"] {
+            assert!(told::tests::has(&parts, Role::Button, name), "{name}");
         }
     }
 }

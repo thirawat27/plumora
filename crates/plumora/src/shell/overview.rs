@@ -40,11 +40,13 @@ impl Shell {
             let width = (SPACE.0 + 10.0) * spaces.len() as f32 - 10.0;
             let row = rect(screen.center().x - width / 2.0, top, width, SPACE.1);
             let accent = ui.ctx.theme.accent;
+            group(ui, row, self.say(Word::Workspaces));
             for (index, space) in spaces.iter().enumerate() {
                 let left = row.min.x + (SPACE.0 + 10.0) * index as f32;
                 let place = self.turn(row, rect(left, row.min.y, SPACE.0, SPACE.1));
                 ui.painter().fill(place, 12.0, if space.active { accent } else { ground });
                 let r = spot(ui, ("space", space.number), place, false);
+                is_a(ui, &r, Role::Tab, |node| node.selected(space.active));
                 let ink = if space.active { accent.contrasting() } else { color };
                 let bold = TextStyle::new(18.0).weight(Weight::Bold).max_lines(1);
                 write(ui, place, &space.name, bold, ink, 0.5);
@@ -100,12 +102,19 @@ impl Shell {
         let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
         ui.painter().fill(place, 16.0, ground);
         let r = spot(ui, ("window", window.number), place, false);
+        let app = self.app_of(window);
+        let mut name = name_of(window, &app).to_string();
+        if !name.contains(&app.name) {
+            name = format!("{name}, {}", app.name);
+        }
+        told::tell(ui, (r.id, r.rect), Role::Button, &name, |node| node.selected(window.active));
         if window.active {
             ui.painter().stroke(place, 16.0, 2.0, accent);
         }
         self.miniature(ui, place.shrink(10.0), window, 30.0);
         let corner = self.turn(place, rect(place.max.x - 36.0, place.min.y + 7.0, 30.0, 30.0));
         let close = spot(ui, ("close", window.number), corner, false);
+        named(ui, &close, &format!("{}: {name}", self.say(Word::Close)));
         ui.painter().icon(corner.center(), 16.0, icons::CLOSE, color);
         if close.clicked {
             self.wishes.push(Wish::Close(window.number));

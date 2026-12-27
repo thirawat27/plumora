@@ -14,6 +14,10 @@ const ESCAPE: u32 = 1;
 /// To give an icon another name, and to see what can be done with it.
 const F2: u32 = 60;
 const MENU: u32 = 127;
+/// With Shift it does the same, for keyboards without the other one.
+const F10: u32 = 68;
+/// With Windows and Alt it starts the screen reader, also before the login.
+const R: u32 = 19;
 
 impl Desktop {
     /// Gives the pointer a picture, while it is over one of the views.
@@ -63,11 +67,18 @@ impl Desktop {
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
         if code == ESCAPE && self.shell.login.is_none() {
-            self.shell.open = None;
+            (self.shell.open, self.shell.is_in_bar) = (None, false);
             self.shell.leave_icon();
             self.refresh();
+        } else if code == R && !again && self.shell.login.is_some() && self.is_reader_key() {
+            // In a session the compositor knows this key.
+            self.shell.toggle_reader();
         } else if matches!(code, F2 | MENU) && !again && self.are_icons_used() {
             if code == F2 { self.shell.rename_icon() } else { self.shell.offer_icon() }
+        } else if code == MENU || code == F10 && self.is_shifted() {
+            self.press_menu();
+        } else if known_key(code) == Some(Key::Tab) {
+            self.tell_tab();
         } else if let Some(known) = known_key(code) {
             // Space also presses a button, which nobody wants again and again.
             if !(again && known == Key::Space) {
@@ -91,11 +102,11 @@ impl Desktop {
     /// Keys are for what is open, or else for the icons if they were clicked last.
     pub(super) fn tell_open(&mut self, event: Event) {
         let icons = || self.are_icons_used().then(|| self.icons_spot()).flatten();
-        self.tell(self.shell.open.map(Spot::from).or_else(icons), event);
+        self.tell(self.keyboard_spot().or_else(icons), event);
     }
 
     fn are_icons_used(&self) -> bool {
-        self.shell.open.is_none() && self.shell.desk.has_keyboard
+        self.keyboard_spot().is_none() && self.shell.desk.has_keyboard
     }
 }
 
@@ -302,6 +313,7 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
                 desktop.hear_layout(group);
+                desktop.hold_modifiers(mods_depressed);
                 if let Some(keys) = &mut desktop.keys {
                     keys.hold(mods_depressed, mods_latched, mods_locked, group);
                     if let Some(login) = &mut desktop.shell.login {
@@ -314,11 +326,13 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             }
             wl_keyboard::Event::Enter { surface, .. } => {
                 let view = surface.data::<Spot>().map(|spot| spot.view);
+                desktop.reach(surface.data::<Spot>().copied());
                 desktop.shell.desk.has_keyboard = view == Some(View::Icons);
             }
             // Something else has the keyboard now, such as a program that was clicked.
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
+                desktop.reach(None);
                 desktop.shell.desk.has_keyboard = false;
                 let view = surface.data::<Spot>().map(|spot| spot.view);
                 if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {

@@ -4,6 +4,7 @@ use super::choices::{Choice, Choices};
 use super::*;
 use crate::desk::{self, Cell, Item, Kind};
 use crate::system;
+use alovira::access::AccessRequest;
 use alovira::input::Key;
 use std::collections::HashSet;
 
@@ -392,7 +393,16 @@ impl Shell {
             let Some(cell) = self.desk.places.get(index).copied().flatten() else { continue };
             let (item, place) = (self.desk.items[index].clone(), self.cell_place(cell).shrink(2.0));
             let id = ui.name(&item.key);
+            let is_wanted = ui.ctx.take_access(id, |asked| matches!(asked, AccessRequest::Click)).is_some();
             let r = ui.interact(id, place, Sense::Drag);
+            let is_selected = self.desk.selected.as_ref() == Some(&item.key);
+            told::tell(ui, (id, place), Role::ListItem, &self.name_of_item(&item), |node| {
+                node.selected(is_selected)
+            });
+            if is_wanted {
+                self.desk.selected = Some(item.key.clone());
+                self.open_item(&item, place.center());
+            }
             let is_moved = self.follow_hand(ui, &item, &r);
             let is_target = self.is_target(&item, cell);
             let strength = match self.desk.selected.as_ref() == Some(&item.key) {
@@ -537,7 +547,7 @@ impl Shell {
             if self.desk.bright { (clock::DARK_INK, Color::WHITE) } else { (Color::WHITE, clock::DARK_INK) };
         let mut line = |by: Vec2, color: Color| {
             let place = rect(place.min.x + by.x, place.min.y + by.y, place.width(), place.height());
-            write(ui, place, text, name_style(), color, 0.5);
+            draw_text(ui, place, text, name_style(), color, 0.5);
         };
         for step in 0..8 {
             let (down, right) = (step as f32 * std::f32::consts::TAU / 8.0).sin_cos();
@@ -783,5 +793,14 @@ mod tests {
             // Nothing is lost but the space between them.
             assert_eq!(lines.concat().replace(' ', ""), name.replace(' ', ""));
         }
+    }
+
+    #[test]
+    fn the_icons_can_be_heard() {
+        let mut shell = desktop(&["a", "b"]);
+        shell.desk.selected = Some("a".to_string());
+        let parts = told::tests::go_through(&mut shell, View::Icons);
+        let marked = told::focus_of(&parts, None, View::Icons);
+        assert_eq!(parts.iter().find(|part| Some(part.node.id) == marked).unwrap().node.name, "a");
     }
 }

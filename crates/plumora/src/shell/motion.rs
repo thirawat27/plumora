@@ -34,6 +34,7 @@ impl Shell {
         let scale = 1.0 - (1.0 - scale) * (1.0 - there);
         let shift = (fixed - ui.area().min) * (1.0 - scale) + vec2(0.0, way * (1.0 - there));
         let transform = Transform::scale(scale).around((0.0, 0.0)).shifted(shift);
+        told::begin(ui);
         ui.faded(there.clamp(0.0, 1.0), |ui| {
             if there == 1.0 || scale == 1.0 && shift == Vec2::ZERO {
                 self.view(view, ui, there);
@@ -41,6 +42,7 @@ impl Shell {
                 ui.transformed(transform, |ui| self.view(view, ui, there));
             }
         });
+        told::end(ui);
         !leaving || there > 0.03
     }
 
@@ -134,6 +136,7 @@ impl Shell {
         let ashes = self.closed();
         let style = TextStyle::new(13.0).max_lines(1);
         let title = self.say(Word::JustClosed);
+        group(ui, row, title);
         let wide = self.ashes_title(ui);
         ui.painter().fill(row, Corners::Capsule, ground);
         let color = ui.surface.secondary();
@@ -147,6 +150,7 @@ impl Shell {
             let left = row.min.x + wide + 48.0 * index as f32;
             let place = self.turn(row, rect(left, row.min.y + 4.0, 44.0, row.height() - 8.0));
             let r = spot(ui, ("ash", &app.id), place, false);
+            named(ui, &r, &app.name);
             let icon = lively(ui, &r, Rect::from_center_size(place.center(), Vec2::splat(30.0)));
             show_icon(ui, icon, app);
             if r.clicked {

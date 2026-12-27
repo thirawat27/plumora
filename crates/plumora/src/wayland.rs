@@ -45,6 +45,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 mod icons;
 mod input;
 mod panes;
+mod reader;
 mod repeat;
 mod typist;
 mod wake;
@@ -53,6 +54,7 @@ mod words;
 
 use icons::Icons;
 use panes::{Pane, Spot};
+use reader::{Reach, Reading, Told};
 use repeat::{Held, Rhythm};
 use typist::Typist;
 use wake::Wake;
@@ -104,6 +106,7 @@ pub struct Desktop {
     touch: Option<wl_touch::WlTouch>,
     keys: Option<Keys>,
     held: Option<Held>,
+    reach: Reach,
     rhythm: Rhythm,
     /// Makes keyboards such as the one on the screen, and types for that one while it is there.
     typing: Option<ZwpVirtualKeyboardManagerV1>,
@@ -159,6 +162,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.listen();
         desktop.shell.start_programs();
     }
+    desktop.shell.follow_reader();
     let wishes = if is_login { Err(std::io::Error::other("nobody has logged in")) } else { wishes() };
     if !is_login && let Err(error) = &wishes {
         eprintln!("the Windows key does not open the menu: {error}");
@@ -290,6 +294,7 @@ impl Desktop {
             touch: None,
             keys: None,
             held: None,
+            reach: Reach::default(),
             rhythm: Rhythm::default(),
             typing: None,
             typist: None,
@@ -448,6 +453,7 @@ impl Desktop {
         }
         self.follow_board(handle);
         self.follow_views(handle);
+        self.follow_reader();
         self.fit_panel();
         self.fit_page();
         self.follow_pointer();
@@ -630,8 +636,6 @@ impl Desktop {
                 screen => screen,
             };
             let theme = shell::theme(&self.shell);
-            let mut program =
-                Show { shell: &mut self.shell, view: pane.spot.view, leaving: pane.leaving, is_there: true };
             if let (View::Icons, None, Some((_, kind))) = (pane.spot.view, &canvas.ui, &self.usual) {
                 let spare = self.spare.take_if(|(ready, _)| ready == kind).map(|(_, ui)| ui);
                 canvas.ui = Some(spare.unwrap_or_else(|| interface(gpu, *kind)));
@@ -651,7 +655,20 @@ impl Desktop {
                 ui.event(event);
             }
             ui.ctx.theme = theme;
+            reader::prepare(&mut ui.ctx, &mut self.shell, pane.spot, pane.reading.as_ref(), pane.leaving);
+            let mut program = Show {
+                shell: &mut self.shell,
+                view: pane.spot.view,
+                leaving: pane.leaving,
+                is_there: true,
+                told: None,
+            };
             let painted = ui.draw(&texture, size, pane.scale as f32, &mut program);
+            let Show { is_there, told, .. } = program;
+            let news = told.and_then(|told| {
+                let size = (size, pane.scale as f32);
+                reader::show(&mut pane.reading, pane.spot, &self.shell, told, size, self.reach.at)
+            });
             if let Some((_, ui)) = &mut borrowed {
                 forget(ui, size, pane.scale as f32);
                 self.spare = borrowed;
@@ -667,7 +684,7 @@ impl Desktop {
                     _ => Pointer::Default,
                 });
             }
-            if !program.is_there {
+            if !is_there {
                 gone.push(pane.spot);
             }
             // It says when this picture is on the screen, which is the time for the next one.
@@ -681,6 +698,7 @@ impl Desktop {
                 Repaint::After(wait) => Some(now + wait),
                 Repaint::Wait => None,
             };
+            pane.due = [pane.due, news.map(|wait| now + wait)].into_iter().flatten().min();
         }
         if let Some(look) = look {
             self.look(look);
@@ -726,11 +744,14 @@ struct Show<'a> {
     view: View,
     leaving: bool,
     is_there: bool,
+    /// For a screen reader, if there is one.
+    told: Option<Told>,
 }
 
 impl Program for Show<'_> {
     fn ui(&mut self, ui: &mut Ui) {
         self.is_there = self.shell.show(self.view, ui, self.leaving);
+        self.told = ui.ctx.accessibility().then(|| (shell::told::gather(ui), ui.ctx.focus()));
     }
 }
 

@@ -49,7 +49,26 @@ fn open(lanes: &Lanes) -> MutexGuard<'_, HashMap<String, Lane>> {
     lanes.lock().unwrap_or_else(|error| error.into_inner())
 }
 
+/// For work that never ends, such as waiting for what the bus tells.
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        // Nobody has asked, so no newer question makes it old: no lane has this turn.
+        _ = self.sender.send((String::new(), 0, Box::new(news)));
+        _ = self.button.as_ref().map(|button| (&**button).write(&[1]));
+    }
+}
+
 impl Worker {
+    pub fn teller(&self) -> Teller {
+        let button = self.bell.as_ref().map(|(button, _)| button.clone());
+        Teller { sender: self.sender.clone(), button }
+    }
+
     /// Does something in its lane, and then tells the shell. An answer that is older than the last
     /// question in the lane is not told.
     pub fn ask<T: Send + 'static>(
@@ -116,7 +135,8 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
+        let is_new =
+            |lane: &str, turn: u64| turn == 0 || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
     }
 }

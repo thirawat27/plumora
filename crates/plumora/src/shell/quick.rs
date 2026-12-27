@@ -76,6 +76,10 @@ impl Shell {
             let corner = area.min + vec2((width + 8.0) * (index % 2) as f32, 60.0 * (index / 2) as f32);
             let place = self.turn(area, rect(corner.x, corner.y, width, 52.0));
             let (r, color) = tile(ui, ("tile", index), place, on);
+            // The others lead to a program, or go from one way to the next.
+            if index == 3 {
+                told::tell(ui, (r.id, r.rect), Role::Switch, self.say(name), |node| node.toggled(on));
+            }
             let sign = self.turn(place, rect(place.min.x + 12.0, place.min.y, 18.0, 52.0));
             ui.painter().icon(sign.center(), 18.0, icon, color);
             let text = |top: f32| rect(place.min.x + 42.0, place.min.y + top, width - 50.0, 19.0);
@@ -110,6 +114,9 @@ impl Shell {
             let corner = vec2((width + 8.0) * (index % 3) as f32, 66.0 * (index / 3) as f32);
             let place = self.turn(area, rect(area.min.x + corner.x, top + corner.y, width, 58.0));
             let (r, color) = tile(ui, ("button", index), place, on);
+            if matches!(button, Button::Dark | Button::Night | Button::Airplane) {
+                is_a(ui, &r, Role::Switch, |node| node.toggled(on));
+            }
             ui.painter().icon(vec2(place.center().x, place.min.y + 20.0), 19.0, icon, color);
             let text = rect(place.min.x + 4.0, place.min.y + 34.0, width - 8.0, 18.0);
             label(ui, text, self.say(name), TextStyle::new(12.0).max_lines(1), color, 0.5);
@@ -124,6 +131,7 @@ impl Shell {
         let color = ui.surface.text();
         let sign = self.turn(area, rect(area.min.x, top, 36.0, 36.0));
         let r = spot(ui, "sound", sign, false);
+        named(ui, &r, self.say(Word::Mixer));
         ui.painter().icon(sign.center(), 19.0, self.volume_icon(), color);
         if r.clicked {
             self.open = None;

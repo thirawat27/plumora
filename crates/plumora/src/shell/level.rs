@@ -71,6 +71,13 @@ impl Shell {
             Level { muted, value, .. } if *muted || *value == 0.0 => icons::SPEAKER_MUTE,
             _ => icons::SPEAKER,
         };
+        let word = if level.light { Word::Brightness } else { Word::Volume };
+        let state = if level.muted {
+            self.say(Word::Off).to_string()
+        } else {
+            format!("{:.0}%", level.value * 100.0)
+        };
+        announce(ui, &format!("{}: {state}", self.say(word)));
         let sign = self.turn(area, rect(area.min.x, area.min.y, 24.0, area.height()));
         ui.painter().icon(sign.center(), 20.0, icon, color);
         let line = rect(area.min.x + 38.0, area.center().y - 3.0, area.width() - 84.0, 6.0);

@@ -4,6 +4,7 @@
 //! screen, so this program opens the surfaces and lets Alovira paint into them.
 #![cfg(target_os = "linux")]
 
+mod access;
 mod apps;
 mod bus;
 mod dates;
@@ -17,6 +18,7 @@ mod look;
 mod notice;
 mod page;
 mod pictures;
+mod reader;
 mod resources;
 mod setting;
 mod shell;
@@ -114,7 +116,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     let known = matches!(
         words.iter().map(String::as_str).collect::<Vec<_>>()[..],
         ["menu" | "panel" | "overview" | "rebirth" | "settings" | "tiling" | "languages" | "fix-typing"]
-            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard"]
+            | ["usual" | "read-again" | "emoji" | "shortcuts" | "keyboard" | "bar" | "screen-reader"]
             | ["card", _, _]
             | ["wallpaper" | "start", _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
@@ -131,7 +133,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, overview, rebirth, settings, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, usual, read-again, lock-look <folder>, \
+                    brighter, darker, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, usual, read-again, lock-look <folder>, \
                     card <picture> <text>, wallpaper <picture>, start <program> [<action>], \
                     open <program> <file>, volume | brightness <percent>, \
                     arrange none | halves | main | row | one, dark on | off, timer <seconds>, \

@@ -209,6 +209,9 @@ impl Shell {
     }
 
     fn accessibility_page(&self, card: Add) {
+        let is_there = crate::reader::is_installed();
+        let note = if is_there { Word::ReaderNote } else { Word::ReaderMissing };
+        card(self.rows([Act::ScreenReader]), Some(note));
         card(self.rows([Act::TextSize]), Some(Word::TextNote));
         let mut rows = self.rows([Act::PointerSize, Act::Contrast, Act::Animations]);
         rows.insert(1, Row::Keys(&sheet::MAGNIFIER));
@@ -730,5 +733,51 @@ mod tests {
                 assert!(!shell.pages_for(&shell.say(word).to_lowercase()).is_empty(), "{word:?}");
             }
         }
+    }
+
+    #[test]
+    fn every_page_can_be_heard_and_reached_with_the_keyboard() {
+        let mode = system::Mode { size: (1366, 768), rate: 60_000 };
+        let screen = |name: &str| Screen {
+            name: name.to_string(),
+            title: name.to_string(),
+            on: true,
+            modes: vec![mode],
+            mode: Some(mode),
+            scale: 100,
+            ..Default::default()
+        };
+        let device = |name: &str| Device { number: String::new(), name: name.to_string(), chosen: true };
+        for whole in [true, false] {
+            let mut shell = Shell { whole, ..told::tests::desktop() };
+            shell.open = Some(View::Settings);
+            for (page, ..) in SECTIONS.iter().flat_map(|(_, pages)| pages.iter()) {
+                shell.turn_to(*page);
+                // Not what this computer says of itself.
+                shell.worker.forget("settings");
+                (shell.settings.screens, shell.settings.is_open) = (vec![screen("One"), screen("Two")], true);
+                shell.settings.sound = [vec![device("Speakers")], vec![device("Microphone")]];
+                shell.settings.text_size = 100;
+                let parts = told::tests::go_through(&mut shell, View::Settings);
+                assert!(parts.iter().any(|part| part.node.role == Role::Tab), "{page:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn every_list_can_be_heard() {
+        let mut shell = Shell { whole: true, ..told::tests::desktop() };
+        shell.open = Some(View::Settings);
+        for act in [Act::Font, Act::Layout, Act::Language, Act::Startup, Act::DateForm, Act::Opener(0)] {
+            shell.turn_to(Page::Language);
+            shell.worker.forget("settings");
+            shell.settings.fonts = vec!["Noto Sans".to_string(), "Noto Serif".to_string()];
+            (shell.settings.list, shell.settings.has_parts) = (Some(act), true);
+            told::tests::go_through(&mut shell, View::Settings);
+        }
+        shell.settings.list = None;
+        shell.settings.search = "text".to_string();
+        let parts = told::tests::go_through(&mut shell, View::Settings);
+        assert!(parts.iter().any(|part| part.is_news));
     }
 }
