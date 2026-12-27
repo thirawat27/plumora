@@ -52,12 +52,15 @@ pub fn forget(path: Option<PathBuf>) {
     }
 }
 
-/// The parts of the list, each from its `<bookmark ` to behind its end.
-fn parts(text: &str) -> impl Iterator<Item = &str> {
+/// The parts of the list, each from its `<bookmark ` to behind its end, and where it begins. No part is looked
+/// at twice, whatever is missing.
+fn parts(text: &str) -> impl Iterator<Item = (usize, &str)> {
     const END: &str = "</bookmark>";
-    text.match_indices("<bookmark ").filter_map(move |(at, _)| {
-        let part = &text[at..];
-        Some(&part[..part.find(END)? + END.len()])
+    let mut from = 0;
+    std::iter::from_fn(move || {
+        let start = from + text[from..].find("<bookmark ")?;
+        from = start + text[start..].find(END)? + END.len();
+        Some((start, &text[start..from]))
     })
 }
 
@@ -70,7 +73,9 @@ fn parse(text: &str) -> Vec<Recent> {
         let head = tag(part, "<bookmark ")?;
         let used = |app: &&str| value(app, "modified").unwrap_or_default();
         let apps = part.match_indices("<bookmark:application ");
-        let app = apps.filter_map(|(at, _)| tag(&part[at..], "<bookmark:application ")).max_by_key(used);
+        // Nobody opens a file with more programs.
+        let app =
+            apps.take(100).filter_map(|(at, _)| tag(&part[at..], "<bookmark:application ")).max_by_key(used);
         Some(Recent {
             path: path_of(&value(head, "href")?)?,
             is_folder: false,
@@ -79,7 +84,7 @@ fn parse(text: &str) -> Vec<Recent> {
             when: value(head, "modified").or_else(|| value(head, "added")).unwrap_or_default(),
         })
     };
-    parts(text).filter_map(read).collect()
+    parts(text).filter_map(|(_, part)| read(part)).collect()
 }
 
 /// What stands in a tag that begins like this.
@@ -106,7 +111,12 @@ fn without(text: &str, path: &std::path::Path) -> String {
         address
             .is_some_and(|address| address == address_of(path) || path_of(&address).as_deref() == Some(path))
     };
-    parts(text).filter(|part| is_it(part)).fold(text.to_string(), |text, part| text.replacen(part, "", 1))
+    let (mut new, mut from) = (String::new(), 0);
+    for (at, part) in parts(text).filter(|(_, part)| is_it(part)) {
+        new += &text[from..at];
+        from = at + part.len();
+    }
+    new + &text[from..]
 }
 
 #[cfg(test)]
@@ -156,6 +166,11 @@ mod tests {
         {
             assert!(parse(text).is_empty(), "{text}");
         }
+        // Neither does one without an end take long.
+        let start = std::time::Instant::now();
+        assert!(parse(&"<bookmark ".repeat(300_000)).is_empty());
+        assert_eq!(parse(&format!("{}{LIST}", "<bookmark ".repeat(300_000))).len(), 1);
+        assert!(start.elapsed().as_secs() < 5);
         for end in 0..LIST.len() {
             _ = parse(&LIST[..end]);
         }
