@@ -542,6 +542,8 @@ impl Shell {
         self.tell_themes();
         letters::tell(&self.style);
         self.style.tell_windows(self.dark);
+        // A list that is open marks what is chosen now.
+        self.settings.listed = None;
     }
 
     /// The next way in which the windows arrange themselves.

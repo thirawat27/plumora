@@ -10,17 +10,7 @@ impl Shell {
     /// Shows a view, also while it comes or goes. Says whether it is there; one that is gone can be
     /// taken away.
     pub fn show(&mut self, view: View, ui: &mut Ui, leaving: bool) -> bool {
-        let (scale, way) = match view {
-            View::Wallpaper | View::Icons | View::Clock | View::Login => (1.0, 0.0),
-            View::Bar => (1.0, 40.0),
-            View::Overview => (1.0, 0.0),
-            View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => (0.94, 0.0),
-            View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
-            View::Board => (1.0, 40.0),
-        };
-        // How much of this the person wants to see.
-        let far = [0.0, 1.0, 2.0][self.style.movement];
-        let (scale, way) = (1.0 - (1.0 - scale) * far, if view == View::Board { way } else { way * far });
+        let (scale, way) = way_of(view, self.style.movement);
         let is_still =
             self.still || matches!(view, View::Wallpaper | View::Icons | View::Clock | View::Login);
         let there = presence(ui, Id::new("presence"), !leaving, is_still);
@@ -244,6 +234,21 @@ pub(super) fn lively(ui: &mut Ui, r: &Response, place: Rect) -> Rect {
     Rect::from_center_size(place.center(), place.size() * size)
 }
 
+/// From how small and how far below a view comes, for a kind of movement of the table. A calm one only
+/// appears; the keyboard on the screen always comes from its edge.
+fn way_of(view: View, movement: usize) -> (f32, f32) {
+    let (scale, way) = match view {
+        View::Wallpaper | View::Icons | View::Clock | View::Login => (1.0, 0.0),
+        View::Bar => (1.0, 40.0),
+        View::Overview => (1.0, 0.0),
+        View::Card | View::Settings | View::Emoji | View::Sheet | View::Page => (0.94, 0.0),
+        View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
+        View::Board => (1.0, 40.0),
+    };
+    let far = [0.0, 1.0, 2.0][movement];
+    (1.0 - (1.0 - scale) * far, if view == View::Board { way } else { way * far })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -283,5 +288,13 @@ mod tests {
         shell.roll(at, -14.0);
         shell.roll(at, 14.0);
         assert_eq!(went(&mut shell), 0);
+    }
+
+    #[test]
+    fn a_calm_view_only_appears() {
+        assert_eq!(way_of(View::Start, 0), (1.0, 0.0));
+        assert_eq!(way_of(View::Start, 1), (0.95, 12.0));
+        assert!(way_of(View::Start, 2).0 < 0.95 && way_of(View::Start, 2).1 > 12.0);
+        assert_eq!(way_of(View::Board, 0), way_of(View::Board, 1));
     }
 }

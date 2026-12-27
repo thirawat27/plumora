@@ -102,7 +102,8 @@ pub fn samples(families: &[(String, String)]) -> Vec<(String, Option<Sample>)> {
     families.iter().map(alone).collect()
 }
 
-/// A drawing with a line for each family. Their names have been looked at by `is_font`.
+/// A drawing with a line for each family. Their names have been looked at by `is_font`. Without the quotes a
+/// name such as `Exo 2` would be none.
 fn sheet(families: &[(String, String)]) -> String {
     let height = HIGH * families.len() as u32;
     let lines = families.iter().enumerate().map(|(index, (name, text))| {
@@ -110,7 +111,7 @@ fn sheet(families: &[(String, String)]) -> String {
         // Each has its own window, so that the ends of high letters do not come into the next line.
         format!(
             "<svg x=\"0\" y=\"{}\" width=\"{WIDE}\" height=\"{HIGH}\"><text x=\"4\" y=\"{}\" \
-             font-family=\"{name}\" font-size=\"{}\" fill=\"#fff\" xml:space=\"preserve\">{text}</text></svg>",
+             font-family=\"'{name}'\" font-size=\"{}\" fill=\"#fff\" xml:space=\"preserve\">{text}</text></svg>",
             HIGH * index as u32,
             HIGH * 68 / 100,
             16 * SCALE,
@@ -232,6 +233,7 @@ mod tests {
         assert_eq!((sample.size, sample.pixels.len()), ((11, HIGH), (11 * HIGH * 4) as usize));
         assert_eq!(narrow(&vec![0; (WIDE * HIGH * 4) as usize]).size, (1, HIGH));
         assert!(sheet(&[("Loma".to_string(), "a < b & c".to_string())]).contains("a &lt; b &amp; c"));
+        assert!(sheet(&[("Exo 2".to_string(), String::new())]).contains("font-family=\"'Exo 2'\""));
     }
 
     #[test]

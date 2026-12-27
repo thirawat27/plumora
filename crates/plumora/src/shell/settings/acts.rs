@@ -105,15 +105,19 @@ impl Shell {
             Act::AddTheme => self.ask_for_file(
                 Word::AddTheme,
                 "exec plumora theme \"$file\"",
-                &["*.tar *.tgz *.tbz2 *.txz *.tar.gz *.tar.xz *.tar.bz2 *.tar.zst *.zip"],
+                &["tar, zip | *.tar *.tgz *.tbz2 *.txz *.tar.gz *.tar.xz *.tar.bz2 *.tar.zst *.zip"],
             ),
             Act::TakeLook => {
-                self.ask_for_file(Word::TakeLook, "exec plumora look take \"$file\"", &["*.plumora-look"]);
+                self.ask_for_file(
+                    Word::TakeLook,
+                    "exec plumora look take \"$file\"",
+                    &["plumora-look | *.plumora-look"],
+                );
             }
             Act::SaveLook => self.ask_for_file(
                 Word::SaveLook,
                 "exec plumora look save \"$file\"",
-                &["*.plumora-look", "--save", "--filename=my.plumora-look"],
+                &["plumora-look | *.plumora-look", "--save", "--filename=my.plumora-look"],
             ),
             Act::Change => {
                 self.style.change = CHANGES_OF_PICTURE[index].0;
