@@ -336,6 +336,24 @@ impl Entry {
 }
 
 impl World {
+    /// A file of the person that starts here too, whatever other desktops it is for.
+    fn let_in(&self, text: &str) -> String {
+        let now = values(text);
+        let names = |key: &str| now.get(key).map(|names| names.split(';').filter(|name| !name.is_empty()));
+        let line = |names: Vec<&str>| names.iter().map(|name| format!("{name};")).collect::<String>();
+        let is_us = |name: &&str| self.desktops.iter().any(|own| own == name);
+        let only = names("OnlyShowIn").map(|names| {
+            let mut names: Vec<_> = names.collect();
+            if !names.iter().any(is_us) {
+                names.extend(self.desktops.first().map(String::as_str));
+            }
+            line(names)
+        });
+        let not = names("NotShowIn").map(|names| line(names.filter(|name| !is_us(name)).collect()));
+        let not = not.filter(|names| !names.is_empty());
+        with(text, &[("OnlyShowIn", only), ("NotShowIn", not), ("Hidden", None), (ENABLED, None)])
+    }
+
     fn delay_of(text: &str) -> Option<u32> {
         values(text).get(DELAY)?.parse().ok()
     }
@@ -357,7 +375,12 @@ pub fn add_program(id: &str) -> std::io::Result<()> {
         }
     }
     text += &format!("Exec={command}\n");
-    write(&folder().join(format!("{id}.desktop")), &text)
+    let path = folder().join(format!("{id}.desktop"));
+    // The person can have one for another desktop, with words of its own: it starts here too from now on.
+    match read_file(&path).filter(|own| values(own).contains_key("Exec")) {
+        Some(own) => write(&path, &World::now(["", ""]).let_in(&own)),
+        None => write(&path, &text),
+    }
 }
 
 /// Whether a program of the start menu starts with every session. Nothing if the desktop does the same itself.
@@ -576,6 +599,23 @@ mod tests {
         // Some programs only write that they are off.
         let bare = world().read("a.desktop", Some(format!("{PART}\nHidden=true\n")), Some(file(""))).unwrap();
         assert!(!bare.is_on && bare.app.name == "ก" && bare.file_for(true, 0).is_none());
+    }
+
+    #[test]
+    fn one_for_another_desktop_keeps_what_it_says() {
+        for (before, after) in [
+            ("OnlyShowIn=GNOME;", "OnlyShowIn=GNOME;Plumora;"),
+            ("NotShowIn=KDE;labwc", "NotShowIn=KDE;"),
+            ("Hidden=true\nOnlyShowIn=wlroots;", "OnlyShowIn=wlroots;"),
+        ] {
+            let now = world().let_in(&file(before));
+            assert_eq!(
+                now,
+                file("").replace("\n\n", "\n").replacen("Entry]\n", &format!("Entry]\n{after}\n"), 1),
+                "{before}"
+            );
+            assert!(world().read("a.desktop", Some(now), None).is_some_and(|entry| entry.is_on), "{before}");
+        }
     }
 
     #[test]
