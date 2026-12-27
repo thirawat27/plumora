@@ -464,8 +464,12 @@ impl Shell {
         let Some(doing) = &mut self.networks.doing else { return };
         // The panel may have closed meanwhile.
         service.want();
-        let is_late = doing.since.elapsed() > LIMIT;
         let inside = service.look();
+        if inside.question.is_some() {
+            // Whoever looks for a password may take their time.
+            doing.since = Instant::now();
+        }
+        let is_late = doing.since.elapsed() > LIMIT;
         if inside.phase == Phase::Missing {
             drop(inside);
             return self.has_failed(Failure::Silent);
@@ -651,7 +655,7 @@ mod tests {
     fn with(world: world::World) -> Shell {
         let service = Service::default();
         *service.look() = service::Inside { world, phase: Phase::Ready, turn: 1, ..Default::default() };
-        let mut shell = Shell { screen: (1366, 768), ..Default::default() };
+        let mut shell = Shell { screen: (1366, 768), language: Language::new(0), ..Default::default() };
         shell.networks.service = Some(Arc::new(service));
         shell.networks.teller = Some(shell.worker.teller());
         shell.show_networks_in_panel();
@@ -723,6 +727,30 @@ mod tests {
         assert!(shell.networks.doing.is_none());
         assert_eq!(shell.networks.failure_at(&entry), Some(Failure::WrongPassword));
         assert!(shell.networks.needs_password(&net) && shell.networks.chosen == Some(entry));
+    }
+
+    #[test]
+    fn nobody_waits_for_ever() {
+        let mut shell = with(world::tests::at_home());
+        let mut wait = |seconds: u64, begun: Option<Begun>| {
+            shell.networks.failure = None;
+            shell.networks.doing = Some(Doing {
+                number: 1,
+                entry: Entry::Hidden,
+                name: "Cellar".to_string(),
+                device: "/radio".to_string(),
+                since: Instant::now().checked_sub(Duration::from_secs(seconds)).unwrap(),
+                begun,
+                stand: Stand::Begins,
+                is_seen: false,
+            });
+            shell.follow_doing();
+            shell.networks.failure_at(&Entry::Hidden)
+        };
+        let begun = || Some(Begun { active: "/later".to_string(), made: None });
+        assert_eq!([wait(1, None), wait(1, begun())], [None, None]);
+        assert_eq!(wait(100, None), Some(Failure::Silent));
+        assert_eq!(wait(100, begun()), Some(Failure::NoAddress));
     }
 
     #[test]

@@ -502,7 +502,11 @@ impl World {
             }
             Some(_) => link.by = Some(Network::Mobile),
             // Such as the bridge of a computer that has others in it.
-            None if primary.is_some_and(|active| !matches!(active.kind.as_str(), "vpn" | "wireguard")) => {
+            None if primary.is_some_and(|active| {
+                let is_hotspot = self.known.get(&active.connection).is_some_and(|known| known.is_hotspot);
+                !is_hotspot && !matches!(active.kind.as_str(), "vpn" | "wireguard")
+            }) =>
+            {
                 link.by = Some(Network::Cable);
             }
             None => {}
@@ -792,12 +796,11 @@ pub(super) mod tests {
         let tunnel = Active { kind: "wireguard".to_string(), state: 2, ..Active::default() };
         world.actives.insert("/tunnel".to_string(), tunnel);
         assert!(world.link().vpn);
+        // It begins again, and nothing connects the computer meanwhile.
         world.devices.get_mut(RADIO).unwrap().state = 50;
+        world.actives.remove("/active");
         let link = world.link();
-        assert_eq!(
-            (link.by, link.begins, link.trouble),
-            (Some(Network::Cable), false, Trouble::None).clone()
-        );
+        assert_eq!((link.by, link.begins, link.trouble), (None, true, Trouble::None));
     }
 
     #[test]
@@ -900,6 +903,6 @@ pub(super) mod tests {
         let lists = world.lists();
         let hotspot = lists.hotspot.unwrap();
         assert_eq!((hotspot.stand, hotspot.name.as_str()), (Stand::On, "Mine"));
-        assert!(lists.nets.is_empty() && world.link().by.is_some_and(|by| by != Network::Radio));
+        assert!(lists.nets.is_empty() && world.link().by.is_none());
     }
 }

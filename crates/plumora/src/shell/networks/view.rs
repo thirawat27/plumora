@@ -525,7 +525,7 @@ impl Shell {
         stand: Stand,
         state: Option<Word>,
     ) -> Vec<Piece> {
-        let is_on = self.networks.is_on(&entry, stand);
+        let (is_on, is_hotspot) = (self.networks.is_on(&entry, stand), entry == Entry::Hotspot);
         let progress = self.progress(&entry, stand);
         let is_busy = self.networks.busy.contains(&entry)
             || matches!(progress, Some(Word::Connecting | Word::GettingAddress));
@@ -533,7 +533,11 @@ impl Shell {
         let mut pieces = vec![Piece::Line(Line {
             sign: Sign::Icon(icon),
             name: if name.is_empty() { self.name_of_entry(&entry).to_string() } else { name.to_string() },
-            state: progress.or(state).map(|word| self.name(word)).unwrap_or_default(),
+            state: match progress.or(state) {
+                // Others connect with it.
+                Some(Word::Connected) if is_hotspot => self.name(Word::On),
+                state => state.map(|word| self.name(word)).unwrap_or_default(),
+            },
             end: End::Switch(is_on),
             press: Some(Press::Switch(entry, !is_on)),
             is_on: stand == Stand::On,
