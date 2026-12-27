@@ -164,8 +164,8 @@ unshare --mount --pid --fork --propagation private sh -eu -c '
 
 # What programs of Debian write again whenever files come or go.
 caches='^\./usr/share/(glib-2\.0/schemas/gschemas\.compiled|icons/[^/]*/icon-theme\.cache|applications/mimeinfo\.cache|mime/.*) '
-# What postinst makes.
-made='^\./usr/share/(undora/zenity(/.*)?|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
+# What undora-fit makes.
+made='^\./usr/share/(undora/zenity(/.*)?|undora/lock-words|locale/[^ ]*(/LC_MESSAGES(/gtklock\.mo)?)?) '
 cd "$work"
 failed=0
 complain() { # the title; the lines come from the input

@@ -1,5 +1,6 @@
-# Checks every change: first the code, then the package, which is installed on a plain Debian and removed again.
-# How Plumora behaves in a whole system is checked in thirawat27/undora-os, in virtual machines.
+# Checks every change: first the code, then the package of each distribution, which is installed on a plain system and
+# removed again. In a virtual machine somebody then logs in and uses it. How Plumora behaves in Undora OS is checked in
+# thirawat27/undora-os.
 name: CI
 
 on:
@@ -71,8 +72,57 @@ jobs:
         run: mkdir out && cp ~/.cache/${{ matrix.folder }}/undora-desktop_*.deb out/
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.architecture }}
+          name: package-debian-${{ matrix.architecture }}
           path: out
           compression-level: 0
           if-no-files-found: error
+          retention-days: 7
+      # Everything but labwc is the same on all distributions.
+      - name: Put together what the others need
+        if: matrix.architecture == 'amd64'
+        run: cargo plumora parts /tmp/parts && tar -C /tmp -cf parts.tar parts
+      - uses: actions/upload-artifact@v7
+        if: matrix.architecture == 'amd64'
+        with:
+          name: parts
+          path: parts.tar
+          retention-days: 7
+
+  distribution:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ubuntu, image: 'ubuntu:26.04' }
+          - { name: arch, image: 'archlinux:base-devel' }
+          - { name: fedora, image: 'registry.fedoraproject.org/fedora:44' }
+          - { name: opensuse, image: 'registry.opensuse.org/opensuse/tumbleweed:latest' }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: parts
+      - run: tar -xf parts.tar
+      - name: Make the package
+        run: docker run --rm --volume "$PWD:/work" "${{ matrix.image }}" sh /work/package/make /work/parts /work/out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.name }}
+          path: out
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - name: Install it and remove it
+        run: docker run --rm --volume "$PWD:/work" "${{ matrix.image }}" sh -c 'sh /work/tools/check-package.sh /work/out/*'
+      - name: Use it in a virtual machine
+        if: ${{ !cancelled() }}
+        run: sh tools/machine/start "${{ matrix.image }}" out pictures
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pictures-${{ matrix.name }}
+          path: pictures
           retention-days: 7

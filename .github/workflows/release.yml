@@ -36,6 +36,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: out
+          pattern: package-*
           merge-multiple: true
       - name: Make the draft
         env:
