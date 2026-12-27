@@ -21,6 +21,10 @@ keyboard. A program of the same person can end every process of the session, als
 session is over, and nobody sees the desktop. It can also start its own copy of a screen that looks like the lock
 before the real one comes. That is so on every desktop; the lock cannot prevent it.
 
+One more thing is open by the design of the protocol: a program of the same person that ends the screen of the lock may ask for
+a lock itself. It is then the client of the lock, and can open it. Only the compositor could refuse that, and it cannot
+tell our screen from another program of the same person. Somebody at the keyboard has no program there to do it with.
+
 ## What must never happen
 
 1. The desktop is seen while the screen is locked, not for one frame.
@@ -74,8 +78,8 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 - labwc sends "locked" up to 0.1 s before it hides the desktop. Therefore the screen says "locked" only after the
   compositor has shown our picture on every output, or, for outputs that show nothing (switched off), after 0.4 s, when the compositor's own
   black is up.
-- Our patch `labwc-lock.patch` closes gaps of labwc: the black comes at once; a frozen stage screen goes on; window switcher,
-  snap preview, dragged icons and the name of the workspace, which labwc keeps above everything, go away.
+- Our patch `labwc-lock.patch` closes gaps of labwc: the black comes at once; the lock is put above everything again before
+  each picture; a held stage screen goes on; the window switcher, open menus, a window that is moved, dragged icons and the name of the workspace end.
 
 ### 2. Nothing is typed into programs
 
@@ -83,6 +87,9 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
   `allowWhenLocked` in `rc.xml`. They start `plumora <word>`, which opens nothing.
 - The key that wakes a dark screen or ends the screensaver is not typed into the field, and everything held at that time is
   ignored until it is let go.
+- The same patch keeps the keys from input methods. In labwc a program that says it is an input method gets every key before the
+  window, also while it is locked, so any program could read the password. It also ends what a program has grabbed, such as an open
+  menu, and hot corners and swipes. On a labwc without our patch (`/usr/lib/plumora/other-labwc`) these gaps stay.
 - The keyboard on the screen is drawn by the lock itself and types only into its field. It makes no virtual keyboard.
 
 ### 3. Only PAM opens
@@ -112,13 +119,17 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 
 ### 6. The way in stays open
 
-- PAM's own service file is chosen once per check: `/etc/pam.d/plumora-lock` if an administrator has made one, else `login`, which every
-  distribution has, else `system-auth`, `common-auth`. Not `other`: that refuses.
+- PAM's own service file is chosen once per check: `/etc/pam.d/plumora-lock` if an administrator has made one, else
+  `system-auth` (Arch, Fedora) or `common-auth` (Debian, Ubuntu, openSUSE), which hold what all programs share, else `login`. That one is
+  last because it refuses everybody in the minutes before a planned end of the computer. Not `other`: that refuses always.
+- `faillock` and the like are shown in their own words. A check that ends without a question is tried once more and then waits for the
+  person, so that a module that refuses cannot start checks without an end.
 - After the password, an account that has expired is refused with a sentence that says so. A password that must be renewed opens: the person is logged in already, and the next login asks for the new
   one. Other answers of the account step (`nologin`, hours) do not keep somebody out of their own running session.
 - Modules that ask more than once, such as a one-time code, get their question shown in the field's place, with visible letters where PAM wants them.
 - A module that waits for a finger or a card has its text shown. The password can still be typed: a second check takes it, and whichever says yes first counts. There are never more than two.
-- If the screen fails three times within 20 s, the guard starts it plain: without music, messages, pictures and settings. If that fails five times too, the guard tries
+- A screen that draws nothing for 20 s because it hangs ends itself with an alarm, and the guard brings a new one.
+- If the screen fails three times within 20 s, the guard starts it plain: a field with dots on one color, drawn without fonts or a graphics driver, and so without words. If that fails five times too, the guard tries
   gtklock, which can take the lock over. After that it goes on trying every 5 s.
 - If guard and screen are killed in the same moment, the session stays shut and black. Any later `plumora-lock`
   (`loginctl lock-session` from another console, or `plumora-idle` before sleep) takes the lock over. The console with a login always works.

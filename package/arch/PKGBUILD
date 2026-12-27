@@ -9,7 +9,7 @@ url=https://github.com/thirawat27/plumora
 license=(GPL-3.0-only)
 # The labwc of Arch starts the session if our own does not run after a change of a library.
 depends=(cliphist dbus dconf fontconfig foot fuzzel gawk glib2 glibc gzip grim gsettings-desktop-schemas gtklock labwc
-    libglvnd libnotify libpulse librsvg libxkbcommon mako mate-polkit noto-fonts mesa papirus-icon-theme pipewire-audio
+    libglvnd libnotify libpulse librsvg libxkbcommon mako mate-polkit noto-fonts mesa pam papirus-icon-theme pipewire-audio
     pipewire-pulse polkit procps-ng slurp swayidle systemd thunar tzdata util-linux vulkan-icd-loader vulkan-swrast wayland
     wireplumber wl-clipboard wlopm wlr-randr wtype xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-user-dirs
     xdg-utils xfconf xkeyboard-config xorg-xwayland zenity)

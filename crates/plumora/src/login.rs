@@ -145,6 +145,11 @@ fn ask(greetd: &mut (impl Read + Write), message: &Value) -> Result<Value, Failu
     }
 }
 
+/// The color of bad news. The usual red is hard to read in small letters on a dark card.
+pub fn alarm(ui: &Ui) -> Color {
+    ui.ctx.theme.danger.lerp(Color::WHITE, 0.4 * ui.surface.darkness)
+}
+
 impl Shell {
     pub fn log_in(&mut self, ui: &mut Ui) {
         let Some(mut login) = self.login.take() else { return };
@@ -225,10 +230,10 @@ impl Shell {
         }
         top += 54.0;
         let (text, color) = match &login.failure {
-            Some(Failure::Other(error)) => (error.clone(), ui.ctx.theme.danger),
+            Some(Failure::Other(error)) => (error.clone(), alarm(ui)),
             // This is why a password is wrong, if it is.
             _ if login.capitals && !guest => (self.say(Word::CapsLockOn).to_string(), ui.surface.text()),
-            Some(Failure::Wrong) => (self.say(Word::WrongPassword).to_string(), ui.ctx.theme.danger),
+            Some(Failure::Wrong) => (self.say(Word::WrongPassword).to_string(), alarm(ui)),
             None => return,
         };
         shell::write(ui, row(top, 36.0), &text, TextStyle::new(13.0).max_lines(2), color, 0.5);

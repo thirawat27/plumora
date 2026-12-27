@@ -12,6 +12,9 @@ use wayland_client::{Dispatch, QueueHandle, WEnum};
 /// The code of the kernel for the main button of a mouse.
 const LEFT: u32 = 0x110;
 
+/// Ctrl, Alt and the key of the logo, as every keymap counts them. AltGr is another one.
+const SHORTCUTS: u32 = 1 << 2 | 1 << 3 | 1 << 6;
+
 /// What a key does here.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Does {
@@ -55,6 +58,8 @@ impl Lock {
                 self.talk.forget();
                 self.go_on(now);
             }
+            // A shortcut of the desktop, pressed out of habit, is not a letter.
+            Does::Letter if !is_board && self.held[0] & SHORTCUTS != 0 => {}
             _ => {
                 let keys = if is_board { &self.board_keys } else { &self.keys };
                 let Some(keys) = keys else { return };

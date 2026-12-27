@@ -53,16 +53,16 @@ fn write(messages: &[Value], may_show: impl Fn(&str) -> bool) -> String {
     messages.iter().filter_map(line).take(MOST).collect()
 }
 
-/// Asks the desktop. Without one, or without an answer, there is nothing.
-pub fn ask() -> Vec<Missed> {
-    let text = crate::question("missed").unwrap_or_default();
+/// Asks the desktop. Nothing at all is no answer, which is not the same as no messages.
+pub fn ask() -> Option<Vec<Missed>> {
+    let text = crate::question("missed").ok()?;
     let mut all = read(&text);
     for missed in &mut all {
         let logo = [&missed.program, &missed.name].into_iter().find_map(|name| apps::logo(name));
         let logo = logo.and_then(|logo| apps::as_png(&logo));
         missed.picture = logo.filter(|logo| logo.metadata().is_ok_and(|it| it.is_file()));
     }
-    all
+    Some(all)
 }
 
 fn read(text: &str) -> Vec<Missed> {

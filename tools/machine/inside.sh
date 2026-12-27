@@ -99,17 +99,19 @@ if pgrep -f 'plumora page' >/dev/null; then bad "Escape does not close a questio
 # The lock: a wrong password and the right one, typed at the keyboard of the machine.
 person sh -c 'plumora-lock >/dev/null 2>&1 </dev/null &'
 sleep 4
-check "the screen is locked" pgrep -x gtklock
+check "the screen is locked" pgrep -x plumora-locked
 ask shot lock
 ask type wrong-password
 pause=5 ask key ret
-check "a wrong password does not unlock" pgrep -x gtklock
+check "a wrong password does not unlock" pgrep -x plumora-locked
 ask type plumora-test
 pause=5 ask key ret
-if pgrep -x gtklock >/dev/null; then
+if pgrep -x plumora-locked >/dev/null; then
     bad "the right password does not unlock"
     ask shot lock-stays
-    pkill -x gtklock
+    # The guard first: it would bring the lock back.
+    pkill -KILL -x plumora-guard
+    pkill -KILL -x plumora-locked
 else
     ok "the right password unlocks"
 fi

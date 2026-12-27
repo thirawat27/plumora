@@ -70,6 +70,8 @@ ls /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/mate-polkit/polkit-m
     /usr/lib/polkit-mate/polkit-mate-authentication-agent-1 2>/dev/null | grep -q . ||
     fail "the window for passwords is in none of the folders of autostart"
 [ -r /etc/pam.d/gtklock ] || [ -r /usr/lib/pam.d/gtklock ] || fail "gtklock has no PAM rules: nobody could unlock"
+ls /etc/pam.d/system-auth /etc/pam.d/common-auth /etc/pam.d/login /usr/lib/pam.d/system-auth /usr/lib/pam.d/common-auth \
+    /usr/lib/pam.d/login 2>/dev/null | grep -q . || fail "PAM has no rules for our lock: nobody could unlock"
 
 for file in /usr/share/plumora/applications/*.desktop; do
     program=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' "$file" | head -n 1) name=$(basename "$file" .desktop)

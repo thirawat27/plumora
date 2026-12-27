@@ -33,6 +33,7 @@ const FOLDERS: [&str; 3] = ["/etc/pam.d", "/usr/lib/pam.d", "/usr/etc/pam.d"];
 // The numbers of PAM on Linux.
 const SUCCESS: c_int = 0;
 const BUFFER: c_int = 5;
+const DENIED: c_int = 6;
 const WRONG: c_int = 7;
 const EXPIRED: c_int = 13;
 const NO_TALK: c_int = 19;
@@ -126,6 +127,18 @@ impl Pam {
 fn service(is_there: impl Fn(&Path) -> bool) -> Option<&'static str> {
     let has = |name: &&str| FOLDERS.iter().any(|folder| is_there(&Path::new(folder).join(name)));
     SERVICES.into_iter().find(has)
+}
+
+/// Where the rules for the account stand, if not in the service itself: `common-auth` has only those for the password.
+fn accounts_of(service: &str) -> &str {
+    if service == "common-auth" { "common-account" } else { service }
+}
+
+/// Whether the account keeps out somebody who has the right password. Debian and openSUSE say of an expired one only
+/// that it is denied. A program for the login also denies because the computer is going to end, which counts for nobody
+/// who is in already.
+fn is_kept_out(result: c_int, service: &str) -> bool {
+    result == EXPIRED || (matches!(result, DENIED | WRONG) && service != "login")
 }
 
 /// Whether a password can be checked on this computer.
@@ -265,7 +278,9 @@ fn ask(screen: &OwnedFd) -> Result<(), (u8, String)> {
     let no = |text: &str| (sign::NO, text.to_string());
     let pam = Pam::open().ok_or_else(|| no("libpam.so.0 is missing"))?;
     let service = service(Path::is_file).ok_or_else(|| no("PAM has no service for this"))?;
-    let service = CString::new(service).map_err(|_| no("PAM"))?;
+    let accounts = accounts_of(service);
+    let named = |name: &str| CString::new(name).map_err(|_| no("PAM"));
+    let (service, other) = (named(service)?, named(accounts)?);
     let person = person().ok_or_else(|| no("this person is not known"))?;
     let conversation = Conversation { talk, data: std::ptr::from_ref(screen).cast_mut().cast() };
     let mut handle: Handle = std::ptr::null_mut();
@@ -277,19 +292,32 @@ fn ask(screen: &OwnedFd) -> Result<(), (u8, String)> {
         }
         let mut result = (pam.ask)(handle, 0);
         let answer = if result == SUCCESS {
-            result = (pam.account)(handle, 0);
-            if result == EXPIRED {
+            let account = if service == other {
+                result = (pam.account)(handle, 0);
+                result
+            } else {
+                let mut handle: Handle = std::ptr::null_mut();
+                let started = (pam.start)(other.as_ptr(), person.as_ptr(), &conversation, &mut handle);
+                if started == SUCCESS && !handle.is_null() {
+                    let account = (pam.account)(handle, 0);
+                    (pam.end)(handle, account);
+                    account
+                } else {
+                    started
+                }
+            };
+            if is_kept_out(account, accounts) {
                 Err((sign::EXPIRED, String::new()))
             } else {
-                // The person is logged in already. That a password is too old, or that nobody may log in at
-                // this hour, is for the next login.
+                // The person is logged in already. That a password is too old is for the next login.
                 (pam.renew)(handle, REFRESH);
                 Ok(())
             }
         } else {
             let text = (pam.explain)(handle, result);
-            // That it was wrong is said in our own words.
-            let text = if result == WRONG || text.is_null() { c"" } else { CStr::from_ptr(text) };
+            // That it was wrong is said in our own words, and "denied" says nothing more.
+            let is_said = matches!(result, WRONG | DENIED) || text.is_null();
+            let text = if is_said { c"" } else { CStr::from_ptr(text) };
             Err((sign::NO, text.to_string_lossy().into_owned()))
         };
         (pam.end)(handle, result);
@@ -365,6 +393,18 @@ mod tests {
         send(&own, &[b'a'; MOST + 100], SendFlags::empty()).unwrap();
         let (_, answers) = say(&screen, &[(SECRET, c"Password: ")]);
         assert_eq!(answers[0].as_ref().map(Vec::len), Some(MOST));
+    }
+
+    #[test]
+    fn an_account_that_was_closed_stays_out() {
+        assert_eq!(
+            (accounts_of("common-auth"), accounts_of("system-auth")),
+            ("common-account", "system-auth")
+        );
+        assert!([EXPIRED, DENIED, WRONG].iter().all(|result| is_kept_out(*result, "common-account")));
+        // A password that is too old (12), or a server that does not answer (9), is no reason.
+        assert!(![SUCCESS, 12, 9].iter().any(|result| is_kept_out(*result, "system-auth")));
+        assert!(is_kept_out(EXPIRED, "login") && !is_kept_out(WRONG, "login"));
     }
 
     #[test]

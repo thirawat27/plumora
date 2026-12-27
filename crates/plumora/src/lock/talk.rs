@@ -14,6 +14,9 @@ use std::time::{Duration, Instant};
 /// conversation.
 const PATIENCE: Duration = Duration::from_millis(600);
 
+/// What a module says in so short a time belongs together, such as why it refuses and for how long.
+const BREATH: Duration = Duration::from_millis(100);
+
 /// An empty password that was wrong is not sent again so soon: a cat on the Enter key would close the account.
 const PAUSE: Duration = Duration::from_secs(30);
 
@@ -46,11 +49,20 @@ pub struct Check {
     was_answered: bool,
     /// What it has said last, which is often why it ends.
     said: Option<String>,
+    said_at: Option<Instant>,
 }
 
 impl Check {
     fn over(socket: OwnedFd, child: Option<Child>) -> Self {
-        Self { socket, child, question: None, is_checking: false, was_answered: false, said: None }
+        Self {
+            socket,
+            child,
+            question: None,
+            is_checking: false,
+            was_answered: false,
+            said: None,
+            said_at: None,
+        }
     }
 
     /// Starts one. It gets only what it needs of the environment: the modules are programs of others.
@@ -230,7 +242,12 @@ impl Talk {
                 sign::OPEN => check.question = ask(Some(text), true),
                 sign::INFO | sign::ERROR => {
                     if !text.is_empty() {
-                        check.said = Some(text.clone());
+                        let is_same = check.said_at.is_some_and(|last| now.duration_since(last) < BREATH);
+                        let text = match check.said.take().filter(|said| is_same && said.len() < LONGEST) {
+                            Some(said) if said != text => format!("{said} {text}"),
+                            _ => text,
+                        };
+                        (check.said, check.said_at) = (Some(text.clone()), Some(now));
                         self.note = Some((text, what == sign::ERROR));
                     }
                 }
@@ -475,9 +492,20 @@ mod tests {
         }
         assert_eq!((talk.is_busy(), count()), (false, index + 2));
         assert_eq!(talk.note, Some(("The account is locked for 10 minutes".to_string(), true)));
+        // Two sentences of one breath stay together.
+        talk.wake();
+        say(index + 2, b"ILocked after 3 tries.");
+        say(index + 2, b"I(8 minutes left)");
+        talk.step(now);
+        assert_eq!(talk.note, Some(("Locked after 3 tries. (8 minutes left)".to_string(), false)));
+        say(index + 2, b"IPlace your finger");
+        talk.step(now + BREATH);
+        assert_eq!(talk.note, Some(("Place your finger".to_string(), false)));
+        say(index + 2, b"N");
+        talk.step(now + BREATH);
         // Without a reason it is at least said that nothing was checked.
         talk.enter(&mut typed("a"), now);
-        for turn in 2..4 {
+        for turn in 3..5 {
             say(index + turn, b"N");
             talk.step(now);
         }

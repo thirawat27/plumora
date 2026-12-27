@@ -4,7 +4,7 @@
 use super::clock::DARK_INK;
 use super::*;
 use crate::lock::missed::{self, Missed};
-use crate::login::{PADDING, Person, people};
+use crate::login::{self, PADDING, Person, people};
 use std::f32::consts::TAU;
 use std::io::Read;
 use std::os::unix::fs::OpenOptionsExt;
@@ -139,7 +139,7 @@ impl Shell {
     pub fn ask_missed(&self) {
         if self.style.lock_missed {
             self.worker.ask("missed", missed::ask, |shell, messages| {
-                let Some(locked) = &mut shell.locked else { return };
+                let (Some(locked), Some(messages)) = (&mut shell.locked, messages) else { return };
                 let newest = messages.iter().map(|message| message.number).max().unwrap_or(0);
                 // What was there from the start was not missed.
                 locked.last_message.get_or_insert(newest);
@@ -382,7 +382,7 @@ impl Shell {
             locked.deeds.push(Deed::Enter);
         }
         if let Some((text, is_bad)) = self.says(locked) {
-            let color = if is_bad { ui.ctx.theme.danger } else { ui.surface.text() };
+            let color = if is_bad { login::alarm(ui) } else { ui.surface.text() };
             write(ui, row(200.0, 40.0), &text, TextStyle::new(13.0).max_lines(2), color, 0.5);
         }
     }
@@ -391,7 +391,10 @@ impl Shell {
     fn says(&self, locked: &Locked) -> Option<(String, bool)> {
         let say = |word| Some((self.say(word).to_string(), true));
         match (&locked.note, locked.failure) {
-            (Some((note, true)), Some(failure)) => Some((format!("{} {note}", self.say(failure)), true)),
+            // Of an account that has expired PAM says the same.
+            (Some((note, true)), Some(failure)) if failure != Word::AccountExpired => {
+                Some((format!("{} {note}", self.say(failure)), true))
+            }
             (Some((note, true)), _) => Some((note.clone(), true)),
             // This is why a password is wrong, if it is.
             (_, Some(Word::WrongPassword) | None) if locked.capitals => {

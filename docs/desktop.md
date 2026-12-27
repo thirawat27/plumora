@@ -106,8 +106,21 @@ all of them: what you press acts on the screen with the pointer, and the others 
 
 **The keyboard on the screen** has the letters of all layouts that you have chosen, and a key that changes between them.
 Shift counts for one letter, and after a second tap until the third. The windows make room for it. It opens with
-Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. It is not
-there at the login and on the lock screen.
+Ctrl+Super+O or under "Accessibility" in the settings, and on a computer with a touchscreen also from the bar. The lock
+screen has one too, at the end of the field for the password. It is not there at the login.
+
+## The lock screen
+
+Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login:
+the clock, your picture, the field for the password, the layout of the keys, the battery, what plays, and which programs have
+sent messages meanwhile. Their text stays hidden. Volume, brightness and the keys for music work; no other shortcut does.
+
+- **A note for others**, such as "Back at three", and what else is shown, are on the page "Lock screen" of the settings.
+- **A clock or pictures of a folder** can come first when nobody uses the computer. For the first seconds, five unless you
+  choose others, any key brings the desktop back; after that it asks for the password. `Super+L` asks at once.
+- A finger or a card works where PAM is set up for it, and the password always works beside it.
+- `plumora setting old-lock yes` brings back gtklock, the lock from before. It also comes by itself if ours cannot start.
+- What it protects against, and how, is in [its design](superpowers/specs/2026-12-28-lock-screen-design.md).
 
 ## Phones and other devices
 
@@ -129,7 +142,8 @@ there at the login and on the lock screen.
 
 Super+I opens them, and the field at the top searches in all pages. Each page begins with what most people come for;
 "More options" at its end shows the rest, and a search shows everything at once. Shortcuts are reached from
-"Keyboard", phones from "Connections", and resources from "Storage", so that the list at the side stays short.
+"Keyboard", phones from "Connections", resources from "Storage", and the lock screen from
+"Privacy", so that the list at the side stays short.
 
 | Page | What it changes |
 |---|---|
@@ -154,6 +168,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
 | Account | Your picture and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
+| Lock screen | The clock, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
 | About | The version, the hardware, the name of the computer and the author |
