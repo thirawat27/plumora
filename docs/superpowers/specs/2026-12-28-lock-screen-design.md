@@ -85,6 +85,8 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 
 - The compositor gives the keyboard only to the lock surfaces. Only the keys for volume, brightness and media have
   `allowWhenLocked` in `rc.xml`. They start `plumora <word>`, which opens nothing.
+- The compositor lets one program at a time switch a screen off or on, and `plumora-idle` needs that. The lock therefore asks only
+  for a moment, when somebody comes after two seconds of rest.
 - The key that wakes a dark screen or ends the screensaver is not typed into the field, and everything held at that time is
   ignored until it is let go.
 - The same patch keeps the keys from input methods. In labwc a program that says it is an input method gets every key before the
@@ -125,7 +127,9 @@ socket and no signal for that. SIGTERM ends it, and the guard brings it back.
 - `faillock` and the like are shown in their own words. A check that ends without a question is tried once more and then waits for the
   person, so that a module that refuses cannot start checks without an end.
 - After the password, an account that has expired is refused with a sentence that says so. A password that must be renewed opens: the person is logged in already, and the next login asks for the new
-  one. Other answers of the account step (`nologin`, hours) do not keep somebody out of their own running session.
+  one. A plain "no" of the account step (a closed account, hours that are over) keeps out too. Only the answer of `login` does not
+  count there, since it also says no when the computer is about to shut down. `common-auth` has no account step, so that of
+  `common-account` is asked for separately.
 - Modules that ask more than once, such as a one-time code, get their question shown in the field's place, with visible letters where PAM wants them.
 - A module that waits for a finger or a card has its text shown. The password can still be typed: a second check takes it, and whichever says yes first counts. There are never more than two.
 - A screen that draws nothing for 20 s because it hangs ends itself with an alarm, and the guard brings a new one.
