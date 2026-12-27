@@ -176,9 +176,11 @@ impl Shell {
         let wanted = self.wanted_icons();
         let is_first = self.desk.read.replace((self.language.index, wanted.clone())).is_none();
         let language = self.language.clone();
+        let teller = self.worker.teller();
+        let again: desk::Again = std::sync::Arc::new(move || _ = teller.tell(Shell::read_icons));
         let read = move || {
             std::thread::sleep(if is_first { Duration::ZERO } else { REST });
-            desk::read(&language.keys(), &wanted)
+            desk::read(&language.keys(), &wanted, &again)
         };
         self.worker.ask("icons", read, Self::take_icons);
     }
