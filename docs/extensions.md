@@ -95,7 +95,7 @@ done
 | `version` | Any text |
 | `name`, `text`, `author` | A text, or one for each language: `{"en": "Hello", "pt_BR": "Olá"}`. English is taken where a language is missing. |
 | `link` | A page about it, `https://…` |
-| `icon` | An icon, see below |
+| `icon` | An icon, see below. A picture has to be in the folder of the extension, with at most 512 × 512 points. |
 | `run` | The program and its words, without a shell: `["python3", "hello.py"]` or `["./hello"]`. It starts in its own folder. Say in `text` if it needs a program that not every computer has. |
 | `shows` | Where it shows something: `bar`, `tile` (a switch in the panel), `desktop`, `search` |
 | `update` | How many seconds are between two `update` events, at most 86400. Leave it out if you need none. |
@@ -175,6 +175,9 @@ whose name is not in UTF-8 has to be renamed first. In both cases the person is 
 | `close` | | Closes its view |
 
 Each one replaces what was there. Say it only when something has changed.
+
+Above a `view` and what stands on the desktop there is always the icon and the name of the extension, from its file. A
+`title` stands below that. What is typed into a `field` can always be read: there is none for passwords.
 
 ### Rows
 

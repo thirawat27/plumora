@@ -659,19 +659,8 @@ impl Shell {
     fn draw_extension(&mut self, ui: &mut Ui, area: Rect, id: &str) {
         let board = self.extras.shown.get(id).and_then(|shown| shown.desktop.clone());
         if let Some(board) = board.filter(|_| self.is_extra_on(id)) {
-            let mut area = area;
-            if !board.title.is_empty() {
-                let color = ui.surface.text();
-                let bold = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
-                self.write(
-                    ui,
-                    rect(area.min.x + 4.0, area.min.y, area.width() - 34.0, 28.0),
-                    &board.title,
-                    bold,
-                    color,
-                );
-                area = Rect::from_min_max(vec2(area.min.x, area.min.y + 32.0), area.max);
-            }
+            self.extra_head(ui, rect(area.min.x, area.min.y, area.width(), 34.0), id, &board.title);
+            let area = Rect::from_min_max(vec2(area.min.x, area.min.y + 40.0), area.max);
             self.show_extra_rows(ui, area, id, "desktop", &board.rows);
             return;
         }

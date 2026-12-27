@@ -37,6 +37,8 @@ const PROCESSOR: f32 = 0.6;
 const PAUSE: Duration = Duration::from_millis(150);
 /// Pictures of one extension that are kept ready, in bytes.
 const PICTURES: usize = 48 << 20;
+/// The picture of an extension itself: 512 × 512 points.
+const FACE: usize = 512 * 512 * 4;
 
 /// 8 bit RGBA.
 type Picture = (u32, u32, Vec<u8>);
@@ -47,6 +49,8 @@ type Pixels = Option<Rc<Picture>>;
 pub struct Extras {
     pub(super) all: Vec<Installed>,
     pub(super) choices: BTreeMap<String, Choice>,
+    /// Their own pictures, where that is a file: read together with the name, and never again while they run.
+    faces: BTreeMap<String, Rc<Picture>>,
     /// Those that have shown something, whether their program runs or not.
     pub(super) shown: BTreeMap<String, Shown>,
     running: BTreeMap<String, Running>,
@@ -139,9 +143,12 @@ impl Shell {
         let language = self.language.clone();
         let read = move || {
             let choices = kept(KEPT).map(|text| extensions::read_choices(&text)).unwrap_or_default();
-            (extensions::installed(&language), choices)
+            let all = extensions::installed(&language);
+            let faces: Vec<_> = all.iter().filter_map(face_of).collect();
+            (all, faces, choices)
         };
-        self.worker.ask("extensions", read, |shell, (all, choices)| {
+        self.worker.ask("extensions", read, |shell, (all, faces, choices)| {
+            shell.extras.faces = faces.into_iter().map(|(id, picture)| (id, Rc::new(picture))).collect();
             let is_first = !std::mem::replace(&mut shell.extras.is_there, true);
             // Later on, what is known here is newer than the file.
             if is_first {
@@ -978,6 +985,12 @@ fn read_pictures(
         (name, picture)
     };
     wanted.into_iter().map(read).collect()
+}
+
+/// The picture that an extension has beside its name, if it is a file. Its data has none for that: it could change it.
+fn face_of(one: &Installed) -> Option<(String, Picture)> {
+    let picture = read_picture(&one.folder, None, &one.manifest.as_ref().ok()?.icon)?;
+    (picture.2.len() <= FACE).then(|| (one.id.clone(), picture))
 }
 
 /// A picture of an extension: only from its own folder or from its data, and not too large.

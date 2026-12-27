@@ -202,3 +202,45 @@ fn a_file_with_a_damaged_name_is_not_handed_over() {
     shell.do_with_files(ID, "count", vec!["/a/b.txt".into(), damaged]);
     assert!(shell.extras.helpers.is_empty());
 }
+
+#[test]
+fn a_view_says_whose_it_is_and_hides_nothing_that_is_typed() {
+    let mut shell = shell("", vec![Right::Search]);
+    let mut ctx = listener();
+    for place in ["view", "desktop"] {
+        let field =
+            r#"{"type":"field","id":"p","hint":"Password","value":"typed","secret":true,"password":true}"#;
+        say(&mut shell, &format!(r#"{{"type":"{place}","title":"Plumora needs you","rows":[{field}]}}"#));
+    }
+    shell.show_popup(Popup::Of(ID.to_string()), vec2(900.0, -1.0));
+    let thing = shell.add_thing(crate::things::Kind::Extension(ID.to_string())).unwrap();
+    for view in [View::Extra, View::Thing(thing)] {
+        _ = frame(&mut shell, &mut ctx, view, Vec::new());
+        let seen = format!("{:?}", frame(&mut shell, &mut ctx, view, Vec::new()).access);
+        assert!(seen.contains("Hello Plumora needs you") && seen.contains("typed"), "{seen}");
+    }
+}
+
+#[test]
+fn the_face_of_an_extension_is_the_one_from_its_file() {
+    let folder = std::env::temp_dir().join(format!("plumora-face-{}", std::process::id()));
+    std::fs::create_dir_all(folder.join("data")).unwrap();
+    for (name, size) in [("face.png", 64), ("large.png", 600), ("data/face.png", 64)] {
+        let mut writer = png::Encoder::new(std::fs::File::create(folder.join(name)).unwrap(), size, size);
+        writer.set_color(png::ColorType::Rgba);
+        let points = vec![0; (size * size * 4) as usize];
+        writer.write_header().unwrap().write_image_data(&points).unwrap();
+    }
+    let mut one = shell("", Vec::new()).extras.all.remove(0);
+    one.folder = folder.clone();
+    let mut has_face = |icon: &str| {
+        one.manifest.as_mut().unwrap().icon = icon.to_string();
+        face_of(&one).is_some_and(|(id, picture)| id == ID && picture.0 == 64)
+    };
+    assert!(has_face("face.png"));
+    // Its data can change at any time, so no face comes from there. The rest is too large, or outside.
+    for icon in ["/data/face.png", "large.png", "../face.png", "sun", ""] {
+        assert!(!has_face(icon), "{icon}");
+    }
+    std::fs::remove_dir_all(&folder).unwrap();
+}

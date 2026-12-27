@@ -120,14 +120,34 @@ impl Shell {
 
     /// The picture of an extension in a list: its icon on a ground, or ours for all of them.
     pub(in crate::shell) fn show_face(&self, ui: &mut Ui, id: &str, place: Rect) {
-        let icon = self.extra(id).map(|manifest| manifest.icon.clone()).unwrap_or_default();
         let accent = ui.ctx.theme.accent;
-        if let Some(icon) = icon_named(&icon) {
+        if let Some(icon) = self.extra(id).and_then(|manifest| icon_named(&manifest.icon)) {
             ui.painter().fill(place, place.height() * 0.28, accent);
             ui.painter().icon(place.center(), place.height() * 0.6, icon, accent.contrasting());
-        } else if !self.show_extra_sign(ui, id, place, &icon, accent) {
+        } else if let Some(pixels) = self.extras.faces.get(id).cloned() {
+            if let Some(image) = image_of(ui, &format!("face of {id}"), &pixels) {
+                ui.painter().image(within(place, (pixels.0, pixels.1)), 0.0, image);
+            }
+        } else {
             show_drawing(ui, place, "extensions");
         }
+    }
+
+    /// Above all that an extension shows by itself: its own picture and name, whatever title it says. So nobody
+    /// takes it for a question of the desktop.
+    pub(in crate::shell) fn extra_head(&self, ui: &mut Ui, area: Rect, id: &str, title: &str) {
+        let name = self.extra(id).map(|manifest| manifest.name.clone()).unwrap_or_default();
+        let title = if title == name { "" } else { title };
+        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        self.show_face(ui, id, self.turn(area, rect(area.min.x + 2.0, area.min.y + 1.0, 32.0, 32.0)));
+        let line = |top: f32, high: f32| {
+            self.turn(area, rect(area.min.x + 44.0, area.min.y + top, area.width() - 88.0, high))
+        };
+        let bold = TextStyle::new(14.5).weight(Weight::Bold).max_lines(1);
+        self.write(ui, if title.is_empty() { line(1.0, 32.0) } else { line(-2.0, 20.0) }, &name, bold, color);
+        self.write(ui, line(18.0, 17.0), title, TextStyle::new(12.5).max_lines(1), quiet);
+        let own = ui.name(("head", id));
+        told(ui, own, Role::Heading, area, format!("{name} {title}").trim());
     }
 
     // ---- On the bar
@@ -375,10 +395,9 @@ impl Shell {
     }
 
     fn show_view(&mut self, ui: &mut Ui, area: Rect, id: &str) -> f32 {
-        let name = self.extra(id).map(|manifest| manifest.name.clone()).unwrap_or_default();
         let board = self.extras.shown.get(id).and_then(|shown| shown.view.clone()).unwrap_or_default();
-        let title = if board.title.is_empty() { &name } else { &board.title };
-        if self.popup_head(ui, area, title, Some(icons::GEAR)) {
+        self.extra_head(ui, rect(area.min.x, area.min.y, area.width(), 34.0), id, &board.title);
+        if self.popup_head(ui, area, "", Some(icons::GEAR)) {
             self.show_settings(Page::Extensions);
             self.extras.page = Some(id.to_string());
             return self.extras.height - 32.0;
@@ -643,7 +662,9 @@ impl Shell {
                 let mut entered = false;
                 ui.at(Id::new(("field", id, own)), place, |ui| {
                     ui.surface.glass = true;
-                    let field = ui.add(TextField::new(hint, typed).max_length(200).width(place.width()));
+                    // Its sign, and letters that everybody can read, are never those of our question for a password.
+                    let field = TextField::new(hint, typed).icon(icons::PENCIL).max_length(200);
+                    let field = ui.add(field.width(place.width()));
                     entered = field.submitted(ui);
                 });
                 if entered {
