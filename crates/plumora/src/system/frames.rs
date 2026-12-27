@@ -197,6 +197,8 @@ pub fn mouse(style: &Style) -> String {
     };
     let context = |name: &str, binds: &str| format!("    <context name=\"{name}\">{binds}</context>\n");
     let mut text = format!("    <default/>\n{}{}", context("Title", &title), context("Titlebar", &bar));
+    // Where nothing of the desktop is, labwc would show a menu of its own.
+    text += &context("Root", &["Left", "Middle", "Right"].map(|button| bind(button, "Press", "")).concat());
     if !frame.is_empty() {
         text += &context("Frame", &frame);
     }
@@ -317,6 +319,9 @@ mod tests {
             assert!(usual.contains(part), "{part} is not in {usual}");
         }
         assert!(!usual.contains("Frame"));
+        assert!(
+            usual.contains("<context name=\"Root\"><mousebind button=\"Left\" action=\"Press\"></mousebind>")
+        );
         let place = |name: &str| MOVE_KEYS.iter().position(|(key, _)| *key == name).unwrap();
         let alt = mouse(&Style { move_key: place("alt"), ..Style::default() });
         assert!(alt.contains("<mousebind button=\"A-Right\" action=\"Drag\"><action name=\"Resize\"/>"));
