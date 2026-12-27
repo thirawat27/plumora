@@ -20,6 +20,8 @@ const CABLE: u32 = 1;
 const WIFI: u32 = 2;
 const BLUETOOTH: u32 = 5;
 const MODEM: u32 = 8;
+/// The cable of a container. On its host NetworkManager leaves it alone.
+const VETH: u32 = 20;
 const UNMANAGED: u32 = 10;
 const UNPLUGGED: u32 = 20;
 const NEEDS_IP: u32 = 70;
@@ -387,7 +389,10 @@ impl World {
                 }
                 let device = self.devices.entry(path.to_string()).or_default();
                 is_new
-                    | set(&mut device.kind, count("DeviceType"))
+                    | set(
+                        &mut device.kind,
+                        count("DeviceType").map(|kind| if kind == VETH { CABLE } else { kind }),
+                    )
                     | set(&mut device.state, count("State"))
                     | set(&mut device.name, word("Interface").map(|name| clean(&name)))
                     | set(&mut device.active, word("ActiveConnection"))
@@ -812,6 +817,10 @@ pub(super) mod tests {
         world.primary = "/cable".to_string();
         assert_eq!(world.link().by, Some(Network::Cable));
         world.primary = "/".to_string();
+        assert_eq!(world.link().by, Some(Network::Cable));
+        world.devices.remove("/cable");
+        let device = "org.freedesktop.NetworkManager.Device";
+        world.apply("/veth", device, &values([("DeviceType", VETH.into()), ("State", ACTIVE.into())]));
         assert_eq!(world.link().by, Some(Network::Cable));
     }
 

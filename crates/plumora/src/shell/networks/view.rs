@@ -302,7 +302,8 @@ impl Shell {
                 let own = &mut self.networks;
                 let is_same = own.chosen.as_ref() == Some(&entry);
                 own.wipe();
-                own.failure = None;
+                // Why it did not work the last time says what it needs now.
+                own.failure = own.failure.take().filter(|(failed, _)| *failed == entry && !is_same);
                 (own.chosen, own.is_new, own.seeks) = ((!is_same).then_some(entry), !is_same, !is_same);
             }
             Press::Switch(entry, on) => self.switch_network(entry, on),
