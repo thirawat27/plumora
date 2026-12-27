@@ -346,11 +346,12 @@ impl Shell {
     }
 
     fn connect_network(&mut self, entry: Entry) {
-        // One after the other: two that want the same radio only push each other away.
-        if self.networks.doing.is_some() || self.networks.busy.contains(&entry) {
+        if self.networks.is_doing(&entry) || self.networks.busy.contains(&entry) {
             return;
         }
         let Some((wanted, name, device, point)) = self.wanted_at(&entry) else { return };
+        // Two that want the same radio only push each other away, so that the one before ends.
+        self.cancel_network();
         let own = &mut self.networks;
         own.count += 1;
         own.failure = None;
@@ -757,6 +758,24 @@ mod tests {
         assert!(shell.networks.doing.is_none());
         assert_eq!(shell.networks.failure_at(&entry), Some(Failure::WrongPassword));
         assert!(shell.networks.needs_password(&net) && shell.networks.chosen == Some(entry));
+    }
+
+    #[test]
+    fn the_one_that_was_chosen_last_counts() {
+        let mut shell = with(world::tests::at_home());
+        let doing =
+            |shell: &Shell| shell.networks.doing.as_ref().map(|doing| (doing.number, doing.entry.clone()));
+        let first = Entry::Net(b"Grandma".to_vec(), Guard::Password);
+        shell.connect_network(first.clone());
+        assert_eq!(doing(&shell), Some((1, first.clone())));
+        shell.connect_network(first.clone());
+        assert_eq!(doing(&shell), Some((1, first)));
+        shell.networks.name.push_str("Cellar");
+        shell.connect_network(Entry::Hidden);
+        assert_eq!(doing(&shell), Some((2, Entry::Hidden)));
+        // What the first one becomes changes nothing any more.
+        shell.has_begun(1, Err(Failure::Refused));
+        assert!(shell.networks.failure.is_none() && doing(&shell).is_some());
     }
 
     #[test]
