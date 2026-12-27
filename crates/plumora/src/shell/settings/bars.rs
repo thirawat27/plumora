@@ -296,12 +296,15 @@ impl Shell {
         let line = rect(row.min.x + 16.0, top + (LINE - CHIP) / 2.0, row.width() - 32.0, CHIP);
         if let Some((from, part)) = chosen.and_then(|from| Some((from, *at(from)?))).filter(|_| new.is_none())
         {
-            let is_mirrored = self.language.starts_right();
-            let ways = [
-                (if is_mirrored { icons::ARROW_RIGHT } else { icons::ARROW_LEFT }, Word::ToLeft),
-                (if is_mirrored { icons::ARROW_LEFT } else { icons::ARROW_RIGHT }, Word::ToRight),
+            let mut ways = [
+                (icons::ARROW_LEFT, Word::ToLeft),
+                (icons::ARROW_RIGHT, Word::ToRight),
                 (icons::TRASH, Word::Remove),
             ];
+            // From right to left the way back is the one to the right.
+            if self.language.starts_right() {
+                ways.swap(0, 1);
+            }
             for (index, (icon, word)) in ways.into_iter().enumerate() {
                 let place = rect(line.min.x + (CHIP + 6.0) * index as f32, line.min.y, CHIP, CHIP);
                 let place = self.turn(row, place);

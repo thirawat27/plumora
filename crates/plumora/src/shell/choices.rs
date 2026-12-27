@@ -35,6 +35,8 @@ pub(super) enum Choice {
     Open,
     Pin,
     Unpin,
+    ToLeft,
+    ToRight,
     Close,
     OpenIt,
     OpenWith,
@@ -99,9 +101,12 @@ impl Shell {
         } else {
             (icons::PIN, Word::Pin, Choice::Pin)
         };
+        let step = |to_right| self.can_step(app, windows.first().copied(), to_right);
         let all = [
             (known, (icons::WINDOW_PLUS, Word::NewWindow, Choice::Open)),
             (known, pin),
+            (step(false), (icons::ARROW_LEFT, Word::ToLeft, Choice::ToLeft)),
+            (step(true), (icons::ARROW_RIGHT, Word::ToRight, Choice::ToRight)),
             (!windows.is_empty(), (icons::CLOSE, Word::Close, Choice::Close)),
         ];
         all.into_iter().filter(|(there, _)| *there).map(|(_, choice)| choice).collect()
@@ -221,6 +226,9 @@ impl Shell {
             Some(Choices::App { app, windows, .. }) => match choice {
                 Choice::Open => self.begin(&app),
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
+                Choice::ToLeft | Choice::ToRight => {
+                    self.step_on_bar(&app, windows.first().copied(), choice == Choice::ToRight)
+                }
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
             Some(Choices::Item { item, .. }) => self.use_item(&item, choice),
@@ -283,6 +291,10 @@ impl Shell {
         if on {
             self.pins.push(id.to_string());
         }
+        self.keep_pins();
+    }
+
+    pub(super) fn keep_pins(&self) {
         let text: String = self.pins.iter().map(|id| format!("{id}\n")).collect();
         keep("bar", &text);
     }
@@ -316,7 +328,14 @@ pub fn pins() -> Vec<String> {
 
 fn read_pins(text: Option<String>) -> Vec<String> {
     let Some(text) = text else { return PINNED.map(str::to_string).to_vec() };
-    text.lines().map(str::trim).filter(|id| !id.is_empty()).map(str::to_string).collect()
+    let mut pins: Vec<String> = Vec::new();
+    for id in text.lines().map(str::trim).filter(|id| !id.is_empty()) {
+        // One that is there twice would be two things in the same place.
+        if !pins.iter().any(|known| known == id) {
+            pins.push(id.to_string());
+        }
+    }
+    pins
 }
 
 #[cfg(test)]
@@ -327,7 +346,7 @@ mod tests {
     fn an_empty_bar_stays_empty() {
         assert_eq!(read_pins(None), PINNED);
         assert!(read_pins(Some(String::new())).is_empty());
-        assert_eq!(read_pins(Some("foot\n\n thunar \n".to_string())), ["foot", "thunar"]);
+        assert_eq!(read_pins(Some("foot\n\n thunar \nfoot\n".to_string())), ["foot", "thunar"]);
     }
 
     #[test]

@@ -14,6 +14,8 @@ pub(super) struct Bars {
     /// Those that a window covers, as our labwc tells it. Another compositor says nothing.
     covered: Vec<(u32, Edge)>,
     is_told: bool,
+    /// The one that has the keyboard.
+    with_keys: Option<(u32, Edge)>,
 }
 
 /// What the surface of a bar is like.
@@ -189,6 +191,26 @@ impl Desktop {
         }
         let is_large = |window: &Window| (window.large || window.full) && !window.hidden && !window.away;
         self.shell.windows.iter().any(|window| is_large(window) && window.screens.contains(&screen))
+    }
+
+    /// While a program is dragged its bar has the keyboard, so that Escape comes there. Where something else has it,
+    /// the key comes all the same.
+    pub(super) fn lend_keys(&mut self) {
+        let is_free = self.shell.open.is_none() && !self.shell.desk.has_keyboard;
+        let wanted = self.shell.carrying().filter(|_| is_free);
+        let before = std::mem::replace(&mut self.bars.with_keys, wanted);
+        if before == wanted {
+            return;
+        }
+        for (bar, keys) in [(before, KeyboardInteractivity::None), (wanted, KeyboardInteractivity::Exclusive)]
+        {
+            let Some((screen, edge)) = bar else { continue };
+            let spot = Spot { view: View::Bar, screen, edge };
+            if let Some(pane) = self.panes.iter().find(|pane| pane.spot == spot) {
+                pane.layer.set_keyboard_interactivity(keys);
+                pane.surface.commit();
+            }
+        }
     }
 
     /// Takes the bars away that nobody uses, if the person wants that. A few points of them stay at the edge,

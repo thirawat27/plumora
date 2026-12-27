@@ -44,6 +44,11 @@ impl Desktop {
     /// The pointer is no longer on any view.
     fn pointer_left(&mut self) {
         self.tell(self.pointed, Event::PointerLeft);
+        // If a button is still down there, nobody hears that it is let go. What is dragged goes back.
+        if self.touched.is_none() && self.pointed.is_some_and(|spot| spot.view == View::Bar) {
+            self.tell(self.pointed, Event::Focus(false));
+            self.tell(self.pointed, Event::Focus(true));
+        }
         self.use_board(|board| board.let_go(|finger| finger == POINTER));
         self.pointed = None;
         self.used = None;
@@ -430,6 +435,9 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 let view = pane.map(|pane| pane.spot.view);
                 if view == Some(View::Popups) {
                     desktop.shell.leave_popups();
+                }
+                if view == Some(View::Bar) && desktop.shell.put_back() {
+                    desktop.refresh();
                 }
                 let is_of_icons = had_icons && matches!(desktop.shell.open, Some(View::Choices | View::Page));
                 if is_of_icons && desktop.shell.is_asked() {
