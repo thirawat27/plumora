@@ -1,0 +1,624 @@
+A screen reader gets the keys, through org.freedesktop.a11y.KeyboardMonitor on the bus of the session. The new
+file src/undora-reader.c says who may have them. Few lines around each change, so that other patches fit beside it.
+It needs labwc.patch. Part of Undora OS, under the license of labwc (GPL-2.0-only).
+
+diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.h
+--- labwc-0.20.3.orig/include/config/rcxml.h
++++ labwc-0.20.3/include/config/rcxml.h
+@@ -83,2 +83,3 @@
+ 	/* <plumora>, see undora.h */
++	bool undora_reader; /* a screen reader may ask for the keys */
+ 	enum undora_tiling undora_tiling;
+diff labwc-0.20.3.orig/include/undora-reader.h labwc-0.20.3/include/undora-reader.h
+--- labwc-0.20.3.orig/include/undora-reader.h
++++ labwc-0.20.3/include/undora-reader.h
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef LABWC_UNDORA_READER_H
++#define LABWC_UNDORA_READER_H
++
++/*
++ * Gives the keys to a screen reader, which on Wayland cannot hear them by
++ * itself. It asks for them on the bus of the session through
++ * org.freedesktop.a11y.KeyboardMonitor.
++ */
++
++#include <stdbool.h>
++#include <stdint.h>
++#include <xkbcommon/xkbcommon.h>
++
++struct undora_key {
++	uint32_t keycode; /* as xkb counts them */
++	bool pressed;
++	uint32_t time_msec;
++	uint32_t modifiers; /* before the key */
++	xkb_keysym_t sym; /* with the modifiers, and without */
++	xkb_keysym_t raw;
++	/* Nobody else can have it, such as the way to another console */
++	bool ours;
++};
++
++/* Is there on the bus only while the person wants a screen reader */
++void undora_reader_follow(bool wanted);
++/* Returns true if the key is only for the screen reader */
++bool undora_reader_key(const struct undora_key *key);
++
++#endif /* LABWC_UNDORA_READER_H */
+diff labwc-0.20.3.orig/meson.build labwc-0.20.3/meson.build
+--- labwc-0.20.3.orig/meson.build
++++ labwc-0.20.3/meson.build
+@@ -71,2 +71,3 @@
+ glib = dependency('glib-2.0')
++gio = dependency('gio-2.0')
+ cairo = dependency('cairo')
+@@ -169,2 +170,3 @@
+   glib,
++  gio,
+   cairo,
+diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
+--- labwc-0.20.3.orig/src/config/rcxml.c
++++ labwc-0.20.3/src/config/rcxml.c
+@@ -1193,2 +1193,4 @@
+ 		}
++	} else if (!strcasecmp(nodename, "reader.plumora")) {
++		set_bool(content, &rc.undora_reader);
+ 	} else if (!strcasecmp(nodename, "tiling.plumora")) {
+@@ -1664,2 +1666,3 @@
+ 
++	rc.undora_reader = false;
+ 	rc.undora_tiling = UNDORA_TILING_NONE;
+diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
+--- labwc-0.20.3.orig/src/input/keyboard.c
++++ labwc-0.20.3/src/input/keyboard.c
+@@ -7,2 +7,3 @@
+ #include <wlr/interfaces/wlr_keyboard.h>
++#include <wlr/types/wlr_input_method_v2.h>
+ #include <wlr/types/wlr_keyboard_group.h>
+@@ -20,2 +21,3 @@
+ #include "session-lock.h"
++#include "undora-reader.h"
+ #include "view.h"
+@@ -567,2 +569,42 @@
+ 
++/* Keys of the screen reader do nothing else */
++static bool
++undora_takes_key(struct keyboard *keyboard, struct wlr_keyboard_key_event *event)
++{
++	/* An input method types what it was given again, and that was heard */
++	struct wlr_input_method_v2 *input_method =
++		keyboard->base.seat->input_method_relay->input_method;
++	if (keyboard->is_virtual && input_method && input_method->keyboard_grab) {
++		return false;
++	}
++	struct keyinfo keyinfo = get_keyinfo(keyboard->wlr_keyboard, event->keycode);
++	struct undora_key key = {
++		.keycode = keyinfo.xkb_keycode,
++		.pressed = event->state == WL_KEYBOARD_KEY_STATE_PRESSED,
++		.time_msec = event->time_msec,
++		.modifiers = keyinfo.modifiers,
++		.sym = keyinfo.translated.nr_syms ? keyinfo.translated.syms[0] : 0,
++		.raw = keyinfo.raw.nr_syms ? keyinfo.raw.syms[0] : 0,
++	};
++	if (key.pressed) {
++		struct keybind *keybind = match_keybinding(&keyinfo, keyboard->is_virtual);
++		key.ours = (keybind && keybind->override_inhibition)
++			|| (key.sym >= XKB_KEY_XF86Switch_VT_1
++				&& key.sym <= XKB_KEY_XF86Switch_VT_12);
++	}
++	if (!undora_reader_key(&key)) {
++		return false;
++	}
++	if (key.pressed) {
++		/* The Windows key alone opens the menu, but not after this */
++		cur_keybind = NULL;
++	}
++	if (key.sym == XKB_KEY_Caps_Lock || key.sym == XKB_KEY_Num_Lock
++			|| key.sym == XKB_KEY_Scroll_Lock) {
++		/* Neither does it lock anything */
++		event->update_state = false;
++	}
++	return true;
++}
++
+ static int
+@@ -644,2 +686,6 @@
+ 
++	if (undora_takes_key(keyboard, event)) {
++		return;
++	}
++
+ 	enum lab_key_handled handled =
+diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
+--- labwc-0.20.3.orig/src/meson.build
++++ labwc-0.20.3/src/meson.build
+@@ -28,2 +28,3 @@
+   'tearing.c',
++  'undora-reader.c',
+   'theme.c',
+diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
+--- labwc-0.20.3.orig/src/server.c
++++ labwc-0.20.3/src/server.c
+@@ -80,2 +80,3 @@
+ #include "undora.h"
++#include "undora-reader.h"
+ 
+@@ -122,2 +123,3 @@
+ 	resize_indicator_reconfigure();
++	undora_reader_follow(rc.undora_reader);
+ 	kde_server_decoration_update_default();
+@@ -863,2 +865,4 @@
+ {
++	undora_reader_follow(rc.undora_reader);
++
+ 	/* Add a Unix socket to the Wayland display. */
+diff labwc-0.20.3.orig/src/undora-reader.c labwc-0.20.3/src/undora-reader.c
+--- labwc-0.20.3.orig/src/undora-reader.c
++++ labwc-0.20.3/src/undora-reader.c
+@@ -0,0 +1,467 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * What is typed can be a password, so the keys go only to one program:
++ * - the owner of the name org.gnome.Orca.KeyboardMonitor, and to its own
++ *   address on the bus, so that nobody else can listen,
++ * - which sees the same files as labwc: a program in a closed room, such as
++ *   that of Flatpak or of undora contain, sees others,
++ * - and never while the screen is locked.
++ * The name on the bus is only there while the person wants a screen reader.
++ *
++ * The bus has a thread of its own, and labwc never waits for it: a key is
++ * decided by what the screen reader has asked for before.
++ */
++#define _POSIX_C_SOURCE 200809L
++#include "undora-reader.h"
++#include <gio/gio.h>
++#include <limits.h>
++#include <unistd.h>
++#include <wlr/util/log.h>
++#include "config/rcxml.h"
++#include "labwc.h"
++#include "session-lock.h"
++
++#define MANAGER "org.freedesktop.a11y.Manager"
++#define PLACE "/org/freedesktop/a11y/Manager"
++#define MONITOR "org.freedesktop.a11y.KeyboardMonitor"
++#define READER "org.gnome.Orca.KeyboardMonitor"
++
++/* Orca has some hundred keys. More than this is nonsense. */
++#define MOST_STROKES 8192
++#define MOST_MODIFIERS 32
++/* More fingers than anybody has */
++#define MOST_KEYS 32
++
++static const char face[] =
++	"<node><interface name='" MONITOR "'>"
++	"<method name='GrabKeyboard'/>"
++	"<method name='UngrabKeyboard'/>"
++	"<method name='WatchKeyboard'/>"
++	"<method name='UnwatchKeyboard'/>"
++	"<method name='SetKeyGrabs'>"
++	"<arg name='modifiers' type='au' direction='in'/>"
++	"<arg name='keystrokes' type='a(uu)' direction='in'/>"
++	"</method>"
++	"<signal name='KeyEvent'>"
++	"<arg name='released' type='b'/>"
++	"<arg name='state' type='u'/>"
++	"<arg name='keysym' type='u'/>"
++	"<arg name='unichar' type='u'/>"
++	"<arg name='keycode' type='q'/>"
++	"</signal>"
++	"</interface></node>";
++
++struct stroke {
++	uint32_t sym;
++	uint32_t modifiers;
++};
++
++struct keys {
++	uint32_t codes[MOST_KEYS];
++	int count;
++};
++
++struct service {
++	GMainContext *context;
++	GMainLoop *loop;
++	GDBusConnection *bus;
++	/* The program that gets the keys, by its own address */
++	char *client;
++	bool watches;
++	bool grabs_all;
++	GArray *modifiers;
++	GArray *strokes;
++};
++
++/* Guards the service, and which one it is */
++static GMutex lock;
++static struct service *current;
++
++/* These belong to the thread of labwc */
++static struct keys taken;
++static struct keys held;
++static uint32_t last_sym;
++static uint32_t last_time;
++
++static bool
++keys_have(const struct keys *keys, uint32_t code)
++{
++	for (int i = 0; i < keys->count; i++) {
++		if (keys->codes[i] == code) {
++			return true;
++		}
++	}
++	return false;
++}
++
++static void
++keys_add(struct keys *keys, uint32_t code)
++{
++	if (!keys_have(keys, code) && keys->count < MOST_KEYS) {
++		keys->codes[keys->count++] = code;
++	}
++}
++
++static bool
++keys_remove(struct keys *keys, uint32_t code)
++{
++	for (int i = 0; i < keys->count; i++) {
++		if (keys->codes[i] == code) {
++			keys->codes[i] = keys->codes[--keys->count];
++			return true;
++		}
++	}
++	return false;
++}
++
++/* With the lock */
++static void
++forget_client(struct service *service)
++{
++	g_clear_pointer(&service->client, g_free);
++	service->watches = false;
++	service->grabs_all = false;
++	g_array_set_size(service->modifiers, 0);
++	g_array_set_size(service->strokes, 0);
++}
++
++/* What the bus says about a name or an address */
++static GVariant *
++ask_bus(GDBusConnection *bus, const char *question, const char *name,
++		const char *type)
++{
++	return g_dbus_connection_call_sync(bus, "org.freedesktop.DBus",
++		"/org/freedesktop/DBus", "org.freedesktop.DBus", question,
++		g_variant_new("(s)", name), G_VARIANT_TYPE(type),
++		G_DBUS_CALL_FLAGS_NONE, 1000, NULL, NULL);
++}
++
++static bool
++sees_the_same_files(uint32_t pid)
++{
++	char path[64], own[PATH_MAX], other[PATH_MAX];
++	snprintf(path, sizeof(path), "/proc/%u/ns/mnt", pid);
++	ssize_t own_size = readlink("/proc/self/ns/mnt", own, sizeof(own));
++	ssize_t other_size = readlink(path, other, sizeof(other));
++	return own_size > 0 && own_size == other_size
++		&& !memcmp(own, other, own_size);
++}
++
++static bool
++may_listen(GDBusConnection *bus, const char *sender)
++{
++	bool may = false;
++	GVariant *owner = ask_bus(bus, "GetNameOwner", READER, "(s)");
++	if (owner) {
++		const char *address;
++		g_variant_get(owner, "(&s)", &address);
++		may = !strcmp(address, sender);
++		g_variant_unref(owner);
++	}
++	if (!may) {
++		return false;
++	}
++	GVariant *process = ask_bus(bus, "GetConnectionUnixProcessID", sender, "(u)");
++	if (!process) {
++		return false;
++	}
++	uint32_t pid;
++	g_variant_get(process, "(u)", &pid);
++	g_variant_unref(process);
++	return sees_the_same_files(pid);
++}
++
++static bool
++set_grabs(struct service *service, GVariant *parameters)
++{
++	GVariant *modifiers = g_variant_get_child_value(parameters, 0);
++	GVariant *strokes = g_variant_get_child_value(parameters, 1);
++	gsize modifier_count, stroke_count;
++	const uint32_t *syms = g_variant_get_fixed_array(modifiers,
++		&modifier_count, sizeof(uint32_t));
++	const struct stroke *all = g_variant_get_fixed_array(strokes,
++		&stroke_count, sizeof(struct stroke));
++	bool good = modifier_count <= MOST_MODIFIERS && stroke_count <= MOST_STROKES;
++	if (good) {
++		g_array_set_size(service->modifiers, 0);
++		g_array_set_size(service->strokes, 0);
++		if (modifier_count) {
++			g_array_append_vals(service->modifiers, syms, modifier_count);
++		}
++		if (stroke_count) {
++			g_array_append_vals(service->strokes, all, stroke_count);
++		}
++	}
++	g_variant_unref(modifiers);
++	g_variant_unref(strokes);
++	return good;
++}
++
++static void
++handle_call(GDBusConnection *bus, const char *sender, const char *place,
++		const char *interface, const char *method, GVariant *parameters,
++		GDBusMethodInvocation *call, gpointer data)
++{
++	struct service *service = data;
++	if (!may_listen(bus, sender)) {
++		wlr_log(WLR_INFO, "%s may not hear the keys", sender);
++		g_dbus_method_invocation_return_error_literal(call, G_DBUS_ERROR,
++			G_DBUS_ERROR_ACCESS_DENIED, "Only the screen reader may do this");
++		return;
++	}
++
++	bool good = true;
++	g_mutex_lock(&lock);
++	if (g_strcmp0(service->client, sender)) {
++		forget_client(service);
++		service->client = g_strdup(sender);
++	}
++	if (!strcmp(method, "GrabKeyboard")) {
++		service->grabs_all = true;
++	} else if (!strcmp(method, "UngrabKeyboard")) {
++		service->grabs_all = false;
++	} else if (!strcmp(method, "WatchKeyboard")) {
++		service->watches = true;
++	} else if (!strcmp(method, "UnwatchKeyboard")) {
++		service->watches = false;
++	} else {
++		good = set_grabs(service, parameters);
++	}
++	g_mutex_unlock(&lock);
++
++	if (good) {
++		g_dbus_method_invocation_return_value(call, NULL);
++	} else {
++		g_dbus_method_invocation_return_error_literal(call, G_DBUS_ERROR,
++			G_DBUS_ERROR_LIMITS_EXCEEDED, "Too many keys");
++	}
++}
++
++/* Another program has the name now, or nobody: a grab must not outlive it */
++static void
++handle_owner(GDBusConnection *bus, const char *sender, const char *place,
++		const char *interface, const char *signal, GVariant *parameters,
++		gpointer data)
++{
++	struct service *service = data;
++	const char *name, *before, *now;
++	if (!g_variant_is_of_type(parameters, G_VARIANT_TYPE("(sss)"))) {
++		return;
++	}
++	g_variant_get(parameters, "(&s&s&s)", &name, &before, &now);
++	g_mutex_lock(&lock);
++	if (service->client && strcmp(service->client, now)) {
++		forget_client(service);
++	}
++	g_mutex_unlock(&lock);
++}
++
++static void
++handle_closed(GDBusConnection *bus, gboolean vanished, GError *error, gpointer data)
++{
++	struct service *service = data;
++	g_main_loop_quit(service->loop);
++}
++
++static void
++handle_name_lost(GDBusConnection *bus, const char *name, gpointer data)
++{
++	wlr_log(WLR_INFO, "%s belongs to another program", name);
++}
++
++static void
++serve(struct service *service)
++{
++	GError *error = NULL;
++	char *address = g_dbus_address_get_for_bus_sync(G_BUS_TYPE_SESSION,
++		NULL, &error);
++	/* Not the connection that all of the program shares: it ends the program */
++	GDBusConnection *bus = !address ? NULL
++		: g_dbus_connection_new_for_address_sync(address,
++			G_DBUS_CONNECTION_FLAGS_AUTHENTICATION_CLIENT
++			| G_DBUS_CONNECTION_FLAGS_MESSAGE_BUS_CONNECTION,
++			NULL, NULL, &error);
++	g_free(address);
++	if (!bus) {
++		wlr_log(WLR_ERROR, "No keys for the screen reader: %s", error->message);
++		g_error_free(error);
++		return;
++	}
++
++	static const GDBusInterfaceVTable table = { .method_call = handle_call };
++	GDBusNodeInfo *node = g_dbus_node_info_new_for_xml(face, NULL);
++	g_signal_connect(bus, "closed", G_CALLBACK(handle_closed), service);
++	guint watch = g_dbus_connection_signal_subscribe(bus,
++		"org.freedesktop.DBus", "org.freedesktop.DBus", "NameOwnerChanged",
++		"/org/freedesktop/DBus", READER, G_DBUS_SIGNAL_FLAGS_NONE,
++		handle_owner, service, NULL);
++	guint object = g_dbus_connection_register_object(bus, PLACE,
++		node->interfaces[0], &table, service, NULL, NULL);
++
++	g_mutex_lock(&lock);
++	service->bus = bus;
++	g_mutex_unlock(&lock);
++	guint name = g_bus_own_name_on_connection(bus, MANAGER,
++		G_BUS_NAME_OWNER_FLAGS_NONE, NULL, handle_name_lost, NULL, NULL);
++
++	g_main_loop_run(service->loop);
++
++	g_mutex_lock(&lock);
++	service->bus = NULL;
++	forget_client(service);
++	g_mutex_unlock(&lock);
++	g_bus_unown_name(name);
++	g_dbus_connection_unregister_object(bus, object);
++	g_dbus_connection_signal_unsubscribe(bus, watch);
++	g_signal_handlers_disconnect_by_data(bus, service);
++	g_dbus_connection_close_sync(bus, NULL, NULL);
++	g_object_unref(bus);
++	g_dbus_node_info_unref(node);
++}
++
++static gpointer
++run_service(gpointer data)
++{
++	struct service *service = data;
++	g_main_context_push_thread_default(service->context);
++	serve(service);
++	g_main_context_pop_thread_default(service->context);
++
++	g_mutex_lock(&lock);
++	if (current == service) {
++		current = NULL;
++	}
++	g_mutex_unlock(&lock);
++	g_main_loop_unref(service->loop);
++	g_main_context_unref(service->context);
++	g_array_unref(service->modifiers);
++	g_array_unref(service->strokes);
++	g_free(service);
++	return NULL;
++}
++
++static gboolean
++handle_end(gpointer data)
++{
++	g_main_loop_quit(data);
++	return G_SOURCE_REMOVE;
++}
++
++void
++undora_reader_follow(bool wanted)
++{
++	g_mutex_lock(&lock);
++	if (wanted && !current) {
++		struct service *service = g_new0(struct service, 1);
++		service->context = g_main_context_new();
++		service->loop = g_main_loop_new(service->context, FALSE);
++		service->modifiers = g_array_new(FALSE, FALSE, sizeof(uint32_t));
++		service->strokes = g_array_new(FALSE, FALSE, sizeof(struct stroke));
++		current = service;
++		g_thread_unref(g_thread_new("reader", run_service, service));
++	} else if (!wanted && current) {
++		forget_client(current);
++		/* Its thread ends when it can; it may still wait for the bus */
++		GSource *end = g_idle_source_new();
++		g_source_set_priority(end, G_PRIORITY_HIGH);
++		g_source_set_callback(end, handle_end,
++			g_main_loop_ref(current->loop), (GDestroyNotify)g_main_loop_unref);
++		g_source_attach(end, current->context);
++		g_source_unref(end);
++		current = NULL;
++	}
++	g_mutex_unlock(&lock);
++}
++
++/* With the lock */
++static bool
++is_grabbed_modifier(uint32_t sym)
++{
++	for (guint i = 0; i < current->modifiers->len; i++) {
++		if (g_array_index(current->modifiers, uint32_t, i) == sym) {
++			return true;
++		}
++	}
++	return false;
++}
++
++/* With the lock */
++static bool
++wants(const struct undora_key *key)
++{
++	if (current->grabs_all || held.count) {
++		return true;
++	}
++	for (guint i = 0; i < current->strokes->len; i++) {
++		struct stroke *stroke = &g_array_index(current->strokes, struct stroke, i);
++		if (stroke->modifiers == key->modifiers
++				&& (stroke->sym == key->sym || stroke->sym == key->raw)) {
++			return true;
++		}
++	}
++	return false;
++}
++
++/* With the lock. Returns true if the program with the focus shall not get it. */
++static bool
++take_press(const struct undora_key *key)
++{
++	bool is_modifier = is_grabbed_modifier(key->sym);
++	/*
++	 * Pressed a second time at once it does what it always does, such as
++	 * Caps Lock
++	 */
++	bool again = is_modifier && last_sym == key->sym
++		&& key->time_msec - last_time <= (uint32_t)rc.repeat_delay;
++	last_sym = XKB_KEY_NoSymbol;
++	if (key->ours || again) {
++		return false;
++	}
++	if (is_modifier) {
++		keys_add(&held, key->keycode);
++		last_sym = key->sym;
++	}
++	return is_modifier || wants(key);
++}
++
++bool
++undora_reader_key(const struct undora_key *key)
++{
++	bool locked = server.session_lock_manager->locked;
++	bool is_taken = false;
++	GDBusConnection *bus = NULL;
++	char *client = NULL;
++
++	g_mutex_lock(&lock);
++	bool listens = !locked && current && current->bus && current->client;
++	if (!listens) {
++		held.count = 0;
++	}
++	if (!key->pressed) {
++		/* Whoever has not heard of the press hears nothing of the release */
++		is_taken = keys_remove(&taken, key->keycode);
++		if (keys_remove(&held, key->keycode)) {
++			last_time = key->time_msec;
++		}
++	} else if (listens) {
++		is_taken = take_press(key);
++		if (is_taken) {
++			keys_add(&taken, key->keycode);
++		}
++	}
++	if (listens && (is_taken || current->watches)) {
++		bus = g_object_ref(current->bus);
++		client = g_strdup(current->client);
++	}
++	g_mutex_unlock(&lock);
++
++	if (bus) {
++		/* This only puts it into the queue of the connection */
++		g_dbus_connection_emit_signal(bus, client, PLACE, MONITOR, "KeyEvent",
++			g_variant_new("(buuuq)", !key->pressed, key->modifiers, key->sym,
++				xkb_keysym_to_utf32(key->sym), (guint16)key->keycode), NULL);
++		g_object_unref(bus);
++		g_free(client);
++	}
++	return is_taken;
++}

@@ -24,6 +24,8 @@ const STATUS_FACE: &str = "org.a11y.Status";
 /// From here Orca gets the keys. It looks for this name only once, when it starts.
 const KEYS: &str = "org.freedesktop.a11y.Manager";
 const PATIENCE: Duration = Duration::from_secs(2);
+/// So long it can take to end, and until then no second one starts.
+const FAREWELL: Duration = Duration::from_secs(8);
 
 #[derive(Default)]
 pub struct Reader {
@@ -33,6 +35,7 @@ pub struct Reader {
     pub is_wanted: bool,
     /// Whether the login has a button for it.
     pub is_offered: bool,
+    left: Option<Instant>,
     /// What it wants from the parts of the views: the view with its screen, the part and the deed.
     pub asked: Vec<((View, u32), u64, AccessRequest)>,
 }
@@ -53,8 +56,8 @@ fn is_running() -> bool {
 
 /// Starts it when the compositor is ready to give it the keys. Without them it still reads, but does not hear
 /// its own shortcuts.
-fn start() {
-    if is_running() {
+fn start(is_leaving: bool) {
+    if is_running() && !is_leaving {
         return;
     }
     if let Ok(bus) = Connection::session() {
@@ -63,7 +66,9 @@ fn start() {
             std::thread::sleep(Duration::from_millis(50));
         }
     }
-    apps::start(&[PROGRAM.to_string()]);
+    let mut words = vec![PROGRAM.to_string()];
+    words.extend(is_leaving.then(|| "--replace".to_string()));
+    apps::start(&words);
 }
 
 fn stop() {
@@ -104,12 +109,14 @@ impl Shell {
         self.reader.is_wanted = on;
         keep(KEPT, if on { "on\n" } else { "off\n" });
         let is_login = self.login.is_some();
+        let left = std::mem::replace(&mut self.reader.left, (!on).then(Instant::now));
+        let is_leaving = left.is_some_and(|left| left.elapsed() < FAREWELL);
         self.worker.tell(KEPT, move || {
             if !is_login {
                 // The compositor gives the keys to nobody while this is off.
                 Hands::read().set();
             }
-            if on { start() } else { stop() }
+            if on { start(is_leaving) } else { stop() }
         });
     }
 
@@ -124,7 +131,7 @@ impl Shell {
         self.reader.is_offered = is_installed();
         self.reader.is_wanted = is_wanted() && self.reader.is_offered;
         if self.reader.is_wanted {
-            self.worker.tell(KEPT, start);
+            self.worker.tell(KEPT, || start(false));
         }
         let teller = self.worker.teller();
         std::thread::spawn(move || {

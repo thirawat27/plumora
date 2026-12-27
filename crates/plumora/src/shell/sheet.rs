@@ -72,7 +72,7 @@ const OWN: usize = 2;
 
 const HEAD: f32 = 36.0;
 const TITLE: f32 = 27.0;
-const LINE: f32 = 24.0;
+const LINE: f32 = 23.5;
 const GAP: f32 = 10.0;
 /// Between two columns, and the least width of both with which there are two.
 const BETWEEN: f32 = 32.0;
