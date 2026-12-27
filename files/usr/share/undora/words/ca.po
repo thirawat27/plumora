@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+
+msgid "In a row"
+msgstr "En filera"
+
+msgid "One at a time"
+msgstr "D’una en una"
+
+msgid "Corner of the screen opens all windows"
+msgstr "La cantonada mostra les finestres"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Moveu el punter a la cantonada superior esquerra."
+
+msgid "Faster pictures in games"
+msgstr "Imatges més ràpides als jocs"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Un joc a pantalla completa ja no espera la pantalla. La imatge es pot esquinçar."
+
+msgid "Frosted glass"
+msgstr "Vidre esmerilat"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Com menys opacs són la barra i els plafons, més es transparenta el fons de pantalla."
+
+msgid "Accent color from the wallpaper"
+msgstr "Color d’èmfasi segons el fons"
+
+msgid "Open the apps of the last time again"
+msgstr "Torna a obrir les últimes aplicacions"
+
+msgid "Start menu"
+msgstr "Menú d’inici"
+
+msgid "Panel with switches and calendar"
+msgstr "Plafó amb interruptors i calendari"
+
+msgid "All windows"
+msgstr "Totes les finestres"
+
+msgid "Next window"
+msgstr "Finestra següent"
+
+msgid "Fill a half or a quarter"
+msgstr "Omple la meitat o un quart"
+
+msgid "Let a window float"
+msgstr "Deixa surar una finestra"
+
+msgid "Put a window aside, show it again"
+msgstr "Aparta una finestra i torna-la a mostrar"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Dibuixa en una captura"
+
+msgid "Pick a color from the screen"
+msgstr "Tria un color de la pantalla"
+
+msgid "Emoji"
+msgstr "Emojis"
+
+msgid "On-screen keyboard"
+msgstr "Teclat en pantalla"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Corregeix l’idioma equivocat del teclat"
+
+msgid "Open window"
+msgstr "Finestra oberta"
+
+msgid "Used last"
+msgstr "Usat fa poc"
+
+msgid "Search apps, files and settings"
+msgstr "Cerca aplicacions, fitxers i paràmetres"
+
+msgid "Nothing found"
+msgstr "No s’ha trobat res"
+
+msgid "Favorites"
+msgstr "Preferits"
+
+msgid "All apps"
+msgstr "Totes les aplicacions"
+
+msgid "Office"
+msgstr "Oficina"
+
+msgid "Media"
+msgstr "Multimèdia"
+
+msgid "Tools"
+msgstr "Eines"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Log out"
+msgstr "Tanca la sessió"
+
+msgid "Sleep"
+msgstr "Suspèn"
+
+msgid "Restart"
+msgstr "Reinicia"
+
+msgid "Shut down"
+msgstr "Apaga"
+
+msgid "Network"
+msgstr "Xarxa"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Not connected"
+msgstr "Sense connexió"
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Personalize"
+msgstr "Personalitza"
+
+msgid "Light mode"
+msgstr "Mode clar"
+
+msgid "Devices"
+msgstr "Dispositius"
+
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Care and tools"
+msgstr "Manteniment i eines"
+
+msgid "About"
+msgstr "Quant a"
+
+msgid "Security"
+msgstr "Seguretat"
+
+msgid "Processor"
+msgstr "Processador"
+
+msgid "Memory"
+msgstr "Memòria"
+
+msgid "Free on the disk"
+msgstr "Espai lliure al disc"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Accessibility"
+msgstr "Accessibilitat"
+
+msgid "Mouse and touchpad"
+msgstr "Ratolí i ratolí tàctil"
+
+msgid "Keyboard"
+msgstr "Teclat"
+
+msgid "Phones and devices"
+msgstr "Mòbils i dispositius"
+
+msgid "Apps"
+msgstr "Aplicacions"
+
+msgid "Storage"
+msgstr "Emmagatzematge"
+
+msgid "Resources"
+msgstr "Recursos"
+
+msgid "Date and time"
+msgstr "Data i hora"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Privacy"
+msgstr "Privadesa"
+
+msgid "Accent color"
+msgstr "Color d’èmfasi"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Els missatges esperen al plafó. Els urgents es continuen mostrant."
+
+msgid "Show messages for"
+msgstr "Mostra els missatges durant"
+
+msgid "System sounds"
+msgstr "Sons del sistema"
+
+msgid "Text size"
+msgstr "Mida del text"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Per al text dels programes. Per fer-ho tot més gran, aneu a Pantalla."
+
+msgid "Pointer size"
+msgstr "Mida del punter"
+
+msgid "High contrast"
+msgstr "Contrast alt"
+
+msgid "Click a screen to change it."
+msgstr "Feu clic en una pantalla per canviar-la."
+
+msgid "Use this screen"
+msgstr "Usa aquesta pantalla"
+
+msgid "Resolution"
+msgstr "Resolució"
+
+msgid "Rotation"
+msgstr "Rotació"
+
+msgid "Position"
+msgstr "Posició"
+
+msgid "To the left"
+msgstr "Cap a l’esquerra"
+
+msgid "To the right"
+msgstr "Cap a la dreta"
+
+msgid "Mirror on every screen"
+msgstr "La mateixa imatge a totes les pantalles"
+
+msgid "Keep these screens as they are?"
+msgstr "Voleu deixar les pantalles així?"
+
+msgid "Keep"
+msgstr "Conserva"
+
+msgid "Undo"
+msgstr "Desfés"
+
+msgid "Play on"
+msgstr "Reprodueix per"
+
+msgid "Listen with"
+msgstr "Escolta amb"
+
+msgid "Microphone"
+msgstr "Micròfon"
+
+msgid "Volume of each app"
+msgstr "Volum de cada aplicació"
+
+msgid "Pointer speed"
+msgstr "Velocitat del punter"
+
+msgid "Left-handed"
+msgstr "Per a esquerrans"
+
+msgid "Natural scrolling"
+msgstr "Desplaçament natural"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Amb el desplaçament natural la pàgina segueix els dits, com en un mòbil."
+
+msgid "Tap the touchpad to click"
+msgstr "Toca per fer clic"
+
+msgid "Languages of the keyboard"
+msgstr "Idiomes del teclat"
+
+msgid "Super+Space changes between them."
+msgstr "Súper+Espai canvia entre ells."
+
+msgid "Speed of a held key"
+msgstr "Velocitat de repetició"
+
+msgid "Time until a held key repeats"
+msgstr "Retard de la repetició"
+
+msgid "Connect my devices"
+msgstr "Connecta els meus dispositius"
+
+msgid "Pair, send files, find a phone"
+msgstr "Vincular, enviar fitxers, trobar el mòbil"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instal·leu el KDE Connect al mòbil o a l’altre ordinador, a la mateixa xarxa. Llavors els missatges, els fitxers i el text copiat passen d’un a l’altre, xifrats."
+
+msgid "Turn the screen off after"
+msgstr "Apaga la pantalla després de"
+
+msgid "Lock after"
+msgstr "Bloqueja després de"
+
+msgid "Sleep after"
+msgstr "Suspèn després de"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Pàgines web"
+
+msgid "E-mail"
+msgstr "Correu electrònic"
+
+msgid "Pictures"
+msgstr "Imatges"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Text files"
+msgstr "Fitxers de text"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Obre en iniciar la sessió"
+
+msgid "Trash"
+msgstr "Paperera"
+
+msgid "Share resources by itself"
+msgstr "Reparteix els recursos automàticament"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "L’aplicació del davant té prioritat; les amagades cedeixen i tornen memòria quan en falta. Amb poca bateria s’estalvia energia."
+
+msgid "All running programs"
+msgstr "Tots els programes en execució"
+
+msgid "Set the clock from the internet"
+msgstr "Posa el rellotge en hora per internet"
+
+msgid "Time zone"
+msgstr "Fus horari"
+
+msgid "Change the password"
+msgstr "Canvia la contrasenya"
+
+msgid "Remember recent files"
+msgstr "Recorda els fitxers recents"
+
+msgid "Remember what was copied"
+msgstr "Recorda el que s’ha copiat"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Només en aquest ordinador. Si ho desactiveu, també s’esborra el que hi ha."
+
+msgid "Firewall"
+msgstr "Tallafoc"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Ningú de la xarxa no arriba a cap programa d’aquest ordinador si no n’obriu el port."
+
+msgid "Computer"
+msgstr "Ordinador"
+
+msgid "Find a setting"
+msgstr "Cerca un paràmetre"
+
+msgid "Wallpaper"
+msgstr "Fons de pantalla"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Tria una imatge"
+
+msgid "Font"
+msgstr "Tipus de lletra"
+
+msgid "Round corners"
+msgstr "Cantonades arrodonides"
+
+msgid "Solid bar and panels"
+msgstr "Opacitat de la barra i els plafons"
+
+msgid "Outline of the clock"
+msgstr "Contorn del rellotge"
+
+msgid "Clock on the desktop"
+msgstr "Rellotge a l’escriptori"
+
+msgid "12-hour clock"
+msgstr "Rellotge de 12 hores"
+
+msgid "Date on the desktop"
+msgstr "Data a l’escriptori"
+
+msgid "Date on the bar"
+msgstr "Data a la barra"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "More options"
+msgstr "Més opcions"
+
+msgid "Make your own form"
+msgstr "Creeu el vostre format"
+
+msgid "Weekday"
+msgstr "Dia de la setmana"
+
+msgid "Month"
+msgstr "Mes"
+
+msgid "Year"
+msgstr "Any"
+
+msgid "Order"
+msgstr "Ordre"
+
+msgid "Between them"
+msgstr "Separador"
+
+msgid "Two digits for days and months"
+msgstr "Dies i mesos amb dues xifres"
+
+msgid "Seconds on the bar"
+msgstr "Segons a la barra"
+
+msgid "The week starts on"
+msgstr "La setmana comença en"
+
+msgid "Numbers of the weeks"
+msgstr "Números de les setmanes"
+
+msgid "Years"
+msgstr "Anys"
+
+msgid "When the lid closes"
+msgstr "Quan es tanca la tapa"
+
+msgid "The power button"
+msgstr "El botó d’engegada"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Buida la paperera al cap de 30 dies"
+
+msgid "Variable refresh rate"
+msgstr "Freqüència de refresc variable"
+
+msgid "Log me in without a password"
+msgstr "Inicia la sessió sense contrasenya"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Només després d’engegar l’ordinador. Qui l’engegui podrà llegir els vostres fitxers."
+
+msgid "Other people"
+msgstr "Altres persones"
+
+msgid "My picture"
+msgstr "La meva imatge"
+
+msgid "Back to the usual look"
+msgstr "Torna a l’aspecte habitual"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Els colors, el fons, la barra, el rellotge i les finestres queden com el primer dia."
+
+msgid "Pointer color"
+msgstr "Color del punter"
+
+msgid "Hue"
+msgstr "Tonalitat"
+
+msgid "Saturation"
+msgstr "Saturació"
+
+msgid "Lightness"
+msgstr "Lluminositat"
+
+msgid "Color code"
+msgstr "Codi de color"
+
+msgid "Multitasking"
+msgstr "Multitasca"
+
+msgid "Arrange windows"
+msgstr "Disposició de finestres"
+
+msgid "Freely"
+msgstr "Lliure"
+
+msgid "In halves"
+msgstr "En meitats"
+
+msgid "One large"
+msgstr "Una de gran"
+
+msgid "Gap between windows"
+msgstr "Espai entre finestres"
+
+msgid "Solidity of other windows"
+msgstr "Opacitat de les altres finestres"
+
+msgid "Colored frame"
+msgstr "Marc de color"
+
+msgid "Number of workspaces"
+msgstr "Nombre d’espais de treball"
+
+msgid "Swipe with three fingers"
+msgstr "Llisca amb tres dits"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Súper+T ho canvia. Súper+fletxes mou una finestra disposada, Súper+F la deixa surar."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Súper+Alt+S aparta una finestra, Súper+S la porta a qualsevol espai de treball i la torna a amagar."
+
+msgid "Each screen has its own workspaces"
+msgstr "Cada pantalla té els seus espais de treball"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Només canvia la pantalla on hi ha el punter. Súper+` va a la pantalla següent, Súper+O hi envia una finestra."
+
+msgid "Made by"
+msgstr "Fet per"
+
+msgid "Desktop"
+msgstr "Escriptori"
+
+msgid "One color"
+msgstr "Un sol color"
+
+msgid "Background color"
+msgstr "Color de fons"
+
+msgid "How the picture fits"
+msgstr "Ajust de la imatge"
+
+msgid "Fills the screen"
+msgstr "Omple la pantalla"
+
+msgid "Seen as a whole"
+msgstr "Es veu sencera"
+
+msgid "Darker"
+msgstr "Més fosc"
+
+msgid "Next picture after"
+msgstr "Canvia d’imatge cada"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Les imatges surten de la carpeta de la vostra imatge."
+
+msgid "Icons on the desktop"
+msgstr "Icones a l’escriptori"
+
+msgid "Hidden"
+msgstr "Amagades"
+
+msgid "Home folder"
+msgstr "Carpeta personal"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Open with another app"
+msgstr "Obre amb una altra aplicació"
+
+msgid "Trust it and open"
+msgstr "Confia-hi i obre"
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid "Move to trash"
+msgstr "Mou a la paperera"
+
+msgid "Empty the trash"
+msgstr "Buida la paperera"
+
+msgid "Eject"
+msgstr "Expulsa"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Use the icons of Xfce"
+msgstr "Usa les icones de l’Xfce"
+
+msgid "Small"
+msgstr "Petit"
+
+msgid "Medium"
+msgstr "Mitjà"
+
+msgid "Large"
+msgstr "Gran"
+
+msgid "Bar"
+msgstr "Barra"
+
+msgid "Edge of the screen"
+msgstr "Vora de la pantalla"
+
+msgid "Below"
+msgstr "A baix"
+
+msgid "Above"
+msgstr "A dalt"
+
+msgid "Apps on the bar"
+msgstr "Aplicacions a la barra"
+
+msgid "At the start"
+msgstr "Al començament"
+
+msgid "In the middle"
+msgstr "Al mig"
+
+msgid "Hide it while it is not used"
+msgstr "Amaga-la quan no es faci servir"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Moveu el punter a la vora de la pantalla i tornarà."
+
+msgid "Names of the windows"
+msgstr "Noms de les finestres"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Battery in percent"
+msgstr "Bateria en percentatge"
+
+msgid "Buttons of the windows"
+msgstr "Botons de les finestres"
+
+msgid "Left"
+msgstr "Esquerra"
+
+msgid "Right"
+msgstr "Dreta"
+
+msgid "Shadows"
+msgstr "Ombres"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Omple mitja pantalla en arrossegar a la vora"
+
+msgid "The keyboard follows the pointer"
+msgstr "El teclat segueix el punter"
+
+msgid "A new window opens"
+msgstr "Les finestres noves s’obren"
+
+msgid "In steps"
+msgstr "Esglaonades"
+
+msgid "Where there is room"
+msgstr "On hi hagi lloc"
+
+msgid "At the pointer"
+msgstr "Al punter"
+
+msgid "Corner for messages"
+msgstr "Cantonada dels missatges"
+
+msgid "Speed of the wheel"
+msgstr "Velocitat de la roda"
+
+msgid "Faster when moved quickly"
+msgstr "Més ràpid en moure de pressa"
+
+msgid "Time for a double click"
+msgstr "Temps del doble clic"
+
+msgid "Touchpad rests while typing"
+msgstr "Ratolí tàctil en repòs en teclejar"
+
+msgid "Both buttons are the middle one"
+msgstr "Els dos botons fan de botó central"
+
+msgid "Number keys on after login"
+msgstr "Teclat numèric actiu en iniciar sessió"
+
+msgid "Caps Lock is"
+msgstr "Bloq Maj és"
+
+msgid "Change the language with"
+msgstr "Canvia d’idioma amb"
+
+msgid "Shortcuts"
+msgstr "Dreceres"
+
+msgid "Choose a program for each of these keys."
+msgstr "Trieu un programa per a cadascuna d’aquestes tecles."
+
+msgid "Windows"
+msgstr "Finestres"
+
+msgid "Workspaces and screens"
+msgstr "Espais de treball i pantalles"
+
+msgid "Fill the screen, or hide"
+msgstr "Omplir la pantalla o amagar"
+
+msgid "Go to the window beside"
+msgstr "Anar a la finestra del costat"
+
+msgid "Go to a workspace"
+msgstr "Anar a un espai de treball"
+
+msgid "Take the window to a workspace"
+msgstr "Endur-se la finestra a un espai de treball"
+
+msgid "Go to the next screen"
+msgstr "Anar a la pantalla següent"
+
+msgid "Send the window to the next screen"
+msgstr "Enviar la finestra a la pantalla següent"
+
+msgid "Nothing"
+msgstr "Res"
+
+msgid "Warmth"
+msgstr "Calidesa"
+
+msgid "Night light in the evening"
+msgstr "Llum nocturna al vespre"
+
+msgid "Dark mode in the evening"
+msgstr "Mode fosc al vespre"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "El vespre va de les 18:00 a les 6:00."
+
+msgid "Name of this computer"
+msgstr "Nom d’aquest ordinador"
+
+msgid "Stage"
+msgstr "Escenari"
+
+msgid "Picture held"
+msgstr "Imatge congelada"
+
+msgid "Swap two screens"
+msgstr "Intercanvia dues pantalles"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "L’escenari és la pantalla que miren els altres. La barra, les icones i els missatges no hi surten, i la imatge es pot congelar."
+
+msgid "Dark mode"
+msgstr "Mode fosc"
+
+msgid "On"
+msgstr "Activat"
+
+msgid "Off"
+msgstr "Desactivat"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Lock"
+msgstr "Bloqueja"
+
+msgid "Brightness"
+msgstr "Brillantor"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "No disponible"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Saving"
+msgstr "Estalvi"
+
+msgid "Balanced"
+msgstr "Equilibrat"
+
+msgid "Fast"
+msgstr "Ràpid"
+
+msgid "Just closed"
+msgstr "Tancat fa poc"
+
+msgid "Timer"
+msgstr "Temporitzador"
+
+msgid "Focus"
+msgstr "Concentració"
+
+msgid "It counts down on the bar"
+msgstr "Compta enrere a la barra"
+
+msgid "Time is up"
+msgstr "S’ha acabat el temps"
+
+msgid "Keep these programs as a nest"
+msgstr "Desa aquests programes com a niu"
+
+msgid "Try it out without installing it"
+msgstr "Prova-ho sense instal·lar-ho"
+
+msgid "Animations"
+msgstr "Animacions"
+
+msgid "Night light"
+msgstr "Llum nocturna"
+
+msgid "Health"
+msgstr "Estat"
+
+msgid "Record"
+msgstr "Enregistra"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "Copy text"
+msgstr "Copia el text"
+
+msgid "The battery is almost empty"
+msgstr "La bateria és gairebé buida"
+
+msgid "Plug the computer in soon."
+msgstr "Endolleu aviat l’ordinador."
+
+msgid "Guest"
+msgstr "Convidat"
+
+msgid "No password needed"
+msgstr "No cal contrasenya"
+
+msgid "Password"
+msgstr "Contrasenya"
+
+msgid "Unlock"
+msgstr "Desbloqueja"
+
+msgid "Log in"
+msgstr "Inicia la sessió"
+
+msgid "Good morning"
+msgstr "Bon dia"
+
+msgid "Good afternoon"
+msgstr "Bona tarda"
+
+msgid "Good evening"
+msgstr "Bon vespre"
+
+msgid "AI programs"
+msgstr "Programes d’IA"
+
+msgid "Let AI programs control this computer"
+msgstr "Permet que programes d’IA controlin aquest ordinador"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Es connecten amb MCP. Sense el vostre sí, no poden canviar res."
+
+msgid "Copy the connection"
+msgstr "Copia la connexió"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Enganxeu-la als paràmetres MCP del vostre programa d’IA."
+
+msgid "What it may do by itself"
+msgstr "Què pot fer pel seu compte"
+
+msgid "Stop it now"
+msgstr "Atura-ho ara"
+
+msgid "Ask first"
+msgstr "Demana primer"
+
+msgid "It asks you before everything that it does."
+msgstr "Us pregunta abans de tot el que fa."
+
+msgid "Helper"
+msgstr "Ajudant"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Fa servir l’escriptori tot sol i pregunta abans d’instal·lar res."
+
+msgid "Automatic"
+msgstr "Automàtic"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "També instal·la i actualitza tot sol. Sempre pregunta abans d’eliminar res."
+
+msgid "Until {}."
+msgstr "Fins a {}."
+
+msgid "Caps Lock is on"
+msgstr "El Bloq Maj està activat"
+
+msgid "Notifications"
+msgstr "Notificacions"
+
+msgid "Airplane mode"
+msgstr "Mode d’avió"
+
+msgid "Do not disturb"
+msgstr "No molesteu"
+
+msgid "No notifications"
+msgstr "Cap notificació"
+
+msgid "Checking…"
+msgstr "S’està comprovant…"
+
+msgid "Same as now"
+msgstr "Igual que l’actual"
+
+msgid "This file cannot be shown here"
+msgstr "Aquest fitxer no es pot mostrar aquí"
+
+msgid "The password is wrong. Try again."
+msgstr "La contrasenya és incorrecta. Torneu-ho a provar."
+
+msgid "Apps change after you log in again"
+msgstr "Les aplicacions canvien en tornar a iniciar la sessió"
+
+msgid "New window"
+msgstr "Finestra nova"
+
+msgid "Keep on the bar"
+msgstr "Fixa a la barra"
+
+msgid "Remove from the bar"
+msgstr "Treu de la barra"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "No open windows"
+msgstr "Cap finestra oberta"
+
+msgid "Settings"
+msgstr "Paràmetres"
+
+msgid "Size of everything on the screen"
+msgstr "Mida de tot el que es veu"
+
+msgid "Printers"
+msgstr "Impressores"
+
+msgid "Files"
+msgstr "Fitxers"
+
+msgid "Updates"
+msgstr "Actualitzacions"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Only in this version"
+msgstr "Només en aquesta versió"
+
+msgid "Only in the file of today"
+msgstr "Només en el fitxer d’avui"
+
+msgid "It did not work: {}"
+msgstr "No ha funcionat: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Això necessita tot l’Undora OS, el paquet «undora». Aquí només hi ha instal·lat el seu escriptori."
+
+msgid "Install"
+msgstr "Instal·la"
+
+msgid "Not now"
+msgstr "Ara no"
+
+msgid "Installing {} …"
+msgstr "S’està instal·lant {} …"
+
+msgid "{} is ready"
+msgstr "{} és a punt"
+
+msgid "There is no network"
+msgstr "No hi ha xarxa"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Seleccioneu primer el text i torneu a prémer les tecles"
+
+msgid "Text copied"
+msgstr "S’ha copiat el text"
+
+msgid "Nothing was copied yet"
+msgstr "Encara no s’ha copiat res"
+
+msgid "No text was found there"
+msgstr "No s’hi ha trobat cap text"
+
+msgid "Color copied"
+msgstr "S’ha copiat el color"
+
+msgid "Picture saved and copied"
+msgstr "Imatge desada i copiada"
+
+msgid "Recording saved"
+msgstr "S’ha desat l’enregistrament"
+
+msgid "Send to a phone"
+msgstr "Envia a un mòbil"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Escanegeu-ho amb la càmera del mòbil"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Tots dos han de ser a la mateixa xarxa. Funciona un sol cop, durant 10 minuts."
+
+msgid "“{}” was sent"
+msgstr "S’ha enviat «{}»"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» és un programa per al Windows. L’Undora en pot obrir molts amb el Wine, que necessita aproximadament 1 GB.\n\nObriu només programes de persones en qui confieu."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Per escriure en {} cal un programa més. Voleu instal·lar-lo?"
+
+msgid "Undora tools"
+msgstr "Eines d’Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Trieu una contrasenya nova. Després el sistema demana l’antiga."
+
+msgid "The password is changed"
+msgstr "S’ha canviat la contrasenya"
+
+msgid "The same again"
+msgstr "Un altre cop"
+
+msgid "The two passwords are not the same"
+msgstr "Les dues contrasenyes no coincideixen"
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "No hi ha connexió a internet. Connecteu l’ordinador i torneu-ho a provar."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "El disc és ple. Suprimiu fitxers que ja no necessiteu i torneu-ho a provar."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Encara hi ha una altra instal·lació o actualització en curs. Torneu-ho a provar d’aquí a uns minuts."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "No s’ha pogut llegir o escriure al disc. Torneu-lo a connectar i proveu-ho un altre cop."
+
+msgid "What the system says"
+msgstr "Què diu el sistema"
+
+msgid "Choose a password first"
+msgstr "Trieu primer una contrasenya"

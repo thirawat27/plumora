@@ -985,6 +985,12 @@ msgstr "အပ်ဒိတ်များ"
 msgid "Copy"
 msgstr "ကူးယူရန်"
 
+msgid "Only in this version"
+msgstr "ဤဗားရှင်းတွင်သာ"
+
+msgid "Only in the file of today"
+msgstr "ယခုဖိုင်တွင်သာ"
+
 msgid "It did not work: {}"
 msgstr "မအောင်မြင်ပါ- {}"
 
@@ -1062,3 +1068,21 @@ msgstr "စကားဝှက်နှစ်ခု မတူပါ"
 
 msgid "Continue"
 msgstr "ဆက်လုပ်ရန်"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "အင်တာနက် ချိတ်ဆက်မှု မရှိပါ။ ချိတ်ဆက်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ဒစ် ပြည့်နေပါသည်။ မလိုသောဖိုင်များကို ဖျက်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "အခြား ထည့်သွင်းမှု သို့မဟုတ် အပ်ဒိတ် လုပ်ဆောင်နေဆဲဖြစ်သည်။ မိနစ်အနည်းငယ်အကြာ ထပ်ကြိုးစားပါ။"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ဒစ်ကို ဖတ်၍ သို့မဟုတ် ရေး၍ မရပါ။ ပြန်တပ်ပြီး ထပ်ကြိုးစားပါ။"
+
+msgid "What the system says"
+msgstr "စနစ်၏ မက်ဆေ့ချ်"
+
+msgid "Choose a password first"
+msgstr "စကားဝှက်ကို အရင်ရွေးပါ"

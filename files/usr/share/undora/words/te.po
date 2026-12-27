@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: te\n"
+
+msgid "In a row"
+msgstr "ఒకే వరుసలో"
+
+msgid "One at a time"
+msgstr "ఒక్కొక్కటిగా"
+
+msgid "Corner of the screen opens all windows"
+msgstr "తెర మూల అన్ని విండోలను తెరుస్తుంది"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "పాయింటర్‌ను పై ఎడమ మూలకు తీసుకెళ్లండి."
+
+msgid "Faster pictures in games"
+msgstr "గేమ్‌లలో వేగవంతమైన చిత్రాలు"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "పూర్తి తెర గేమ్ ఇక తెర కోసం ఆగదు. చిత్రం చిరిగినట్లు కనిపించవచ్చు."
+
+msgid "Frosted glass"
+msgstr "మంచు గాజు"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "పట్టీ, ప్యానెళ్లు ఎంత పారదర్శకంగా ఉంటే, వాల్‌పేపర్ వాటి గుండా అంత ఎక్కువగా కనిపిస్తుంది."
+
+msgid "Accent color from the wallpaper"
+msgstr "వాల్‌పేపర్ నుండి ప్రధాన రంగు"
+
+msgid "Open the apps of the last time again"
+msgstr "క్రితంసారి తెరిచిన యాప్‌లను మళ్లీ తెరవండి"
+
+msgid "Start menu"
+msgstr "ప్రారంభ మెనూ"
+
+msgid "Panel with switches and calendar"
+msgstr "స్విచ్‌లు, క్యాలెండర్ ఉన్న ప్యానెల్"
+
+msgid "All windows"
+msgstr "అన్ని విండోలు"
+
+msgid "Next window"
+msgstr "తర్వాతి విండో"
+
+msgid "Fill a half or a quarter"
+msgstr "సగం లేదా పావు తెరను నింపండి"
+
+msgid "Let a window float"
+msgstr "విండోను తేలనివ్వండి"
+
+msgid "Put a window aside, show it again"
+msgstr "విండోను పక్కన పెట్టండి, మళ్లీ చూపండి"
+
+msgid "Terminal"
+msgstr "టెర్మినల్"
+
+msgid "Draw on a screenshot"
+msgstr "స్క్రీన్‌షాట్‌పై గీయండి"
+
+msgid "Pick a color from the screen"
+msgstr "తెర నుండి రంగు తీసుకోండి"
+
+msgid "Emoji"
+msgstr "ఎమోజీ"
+
+msgid "On-screen keyboard"
+msgstr "తెరపై కీబోర్డ్"
+
+msgid "Repair the wrong keyboard language"
+msgstr "తప్పు కీబోర్డ్ భాషను సరిచేయండి"
+
+msgid "Open window"
+msgstr "తెరిచిన విండో"
+
+msgid "Used last"
+msgstr "ఇటీవల వాడినవి"
+
+msgid "Search apps, files and settings"
+msgstr "యాప్‌లు, ఫైళ్లు, సెట్టింగ్‌లు వెతకండి"
+
+msgid "Nothing found"
+msgstr "ఏమీ దొరకలేదు"
+
+msgid "Favorites"
+msgstr "ఇష్టమైనవి"
+
+msgid "All apps"
+msgstr "అన్ని యాప్‌లు"
+
+msgid "Office"
+msgstr "ఆఫీసు"
+
+msgid "Media"
+msgstr "మీడియా"
+
+msgid "Tools"
+msgstr "సాధనాలు"
+
+msgid "System"
+msgstr "సిస్టమ్"
+
+msgid "Log out"
+msgstr "లాగ్ అవుట్"
+
+msgid "Sleep"
+msgstr "నిద్రావస్థ"
+
+msgid "Restart"
+msgstr "పునఃప్రారంభించు"
+
+msgid "Shut down"
+msgstr "షట్ డౌన్"
+
+msgid "Network"
+msgstr "నెట్‌వర్క్"
+
+msgid "Connected"
+msgstr "కనెక్ట్ అయింది"
+
+msgid "Not connected"
+msgstr "కనెక్ట్ కాలేదు"
+
+msgid "Personal"
+msgstr "వ్యక్తిగతం"
+
+msgid "Personalize"
+msgstr "వ్యక్తిగతీకరించు"
+
+msgid "Light mode"
+msgstr "లేత మోడ్"
+
+msgid "Devices"
+msgstr "పరికరాలు"
+
+msgid "Display"
+msgstr "డిస్‌ప్లే"
+
+msgid "Connections"
+msgstr "కనెక్షన్‌లు"
+
+msgid "Care and tools"
+msgstr "సంరక్షణ"
+
+msgid "About"
+msgstr "గురించి"
+
+msgid "Security"
+msgstr "భద్రత"
+
+msgid "Processor"
+msgstr "ప్రాసెసర్"
+
+msgid "Memory"
+msgstr "మెమరీ"
+
+msgid "Free on the disk"
+msgstr "డిస్క్‌లో ఖాళీ స్థలం"
+
+msgid "Battery"
+msgstr "బ్యాటరీ"
+
+msgid "Accessibility"
+msgstr "సౌలభ్యం"
+
+msgid "Mouse and touchpad"
+msgstr "మౌస్, టచ్‌ప్యాడ్"
+
+msgid "Keyboard"
+msgstr "కీబోర్డ్"
+
+msgid "Phones and devices"
+msgstr "ఫోన్‌లు, పరికరాలు"
+
+msgid "Apps"
+msgstr "యాప్‌లు"
+
+msgid "Storage"
+msgstr "నిల్వ"
+
+msgid "Resources"
+msgstr "వనరులు"
+
+msgid "Date and time"
+msgstr "తేదీ, సమయం"
+
+msgid "Account"
+msgstr "ఖాతా"
+
+msgid "Privacy"
+msgstr "గోప్యత"
+
+msgid "Accent color"
+msgstr "ప్రధాన రంగు"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "నోటిఫికేషన్‌లు ప్యానెల్‌లో వేచి ఉంటాయి. అత్యవసరమైనవి మాత్రం యథావిధిగా కనిపిస్తాయి."
+
+msgid "Show messages for"
+msgstr "నోటిఫికేషన్ కనిపించే సమయం"
+
+msgid "System sounds"
+msgstr "సిస్టమ్ శబ్దాలు"
+
+msgid "Text size"
+msgstr "అక్షరాల పరిమాణం"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "ప్రోగ్రామ్‌లలోని అక్షరాల కోసం. అన్నింటినీ పెద్దవి చేయడానికి డిస్‌ప్లే వాడండి."
+
+msgid "Pointer size"
+msgstr "పాయింటర్ పరిమాణం"
+
+msgid "High contrast"
+msgstr "అధిక కాంట్రాస్ట్"
+
+msgid "Click a screen to change it."
+msgstr "మార్చాల్సిన తెరను క్లిక్ చేయండి."
+
+msgid "Use this screen"
+msgstr "ఈ తెరను వాడు"
+
+msgid "Resolution"
+msgstr "రిజల్యూషన్"
+
+msgid "Rotation"
+msgstr "భ్రమణం"
+
+msgid "Position"
+msgstr "స్థానం"
+
+msgid "To the left"
+msgstr "ఎడమవైపుకు"
+
+msgid "To the right"
+msgstr "కుడివైపుకు"
+
+msgid "Mirror on every screen"
+msgstr "అన్ని తెరలపై ఒకే చిత్రం"
+
+msgid "Keep these screens as they are?"
+msgstr "తెరలను ఇలాగే ఉంచాలా?"
+
+msgid "Keep"
+msgstr "ఉంచు"
+
+msgid "Undo"
+msgstr "రద్దు చేయి"
+
+msgid "Play on"
+msgstr "వినిపించే పరికరం"
+
+msgid "Listen with"
+msgstr "రికార్డింగ్ పరికరం"
+
+msgid "Microphone"
+msgstr "మైక్రోఫోన్"
+
+msgid "Volume of each app"
+msgstr "ఒక్కో యాప్ ధ్వని స్థాయి"
+
+msgid "Pointer speed"
+msgstr "పాయింటర్ వేగం"
+
+msgid "Left-handed"
+msgstr "ఎడమచేతి వాటం"
+
+msgid "Natural scrolling"
+msgstr "సహజ స్క్రోలింగ్"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "సహజ స్క్రోలింగ్‌లో ఫోన్‌లో లాగా పేజీ మీ వేళ్లను అనుసరిస్తుంది."
+
+msgid "Tap the touchpad to click"
+msgstr "క్లిక్ కోసం టచ్‌ప్యాడ్‌పై తట్టండి"
+
+msgid "Languages of the keyboard"
+msgstr "కీబోర్డ్ భాషలు"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space వాటి మధ్య మారుస్తుంది."
+
+msgid "Speed of a held key"
+msgstr "నొక్కి పట్టిన కీ వేగం"
+
+msgid "Time until a held key repeats"
+msgstr "కీ పునరావృతమయ్యే ముందు ఆలస్యం"
+
+msgid "Connect my devices"
+msgstr "నా పరికరాలను కనెక్ట్ చేయి"
+
+msgid "Pair, send files, find a phone"
+msgstr "జత చేయండి, ఫైళ్లు పంపండి, ఫోన్ వెతకండి"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "అదే నెట్‌వర్క్‌లోని ఫోన్ లేదా ఇతర కంప్యూటర్‌లో KDE Connect ఇన్‌స్టాల్ చేయండి. అప్పుడు నోటిఫికేషన్‌లు, ఫైళ్లు, కాపీ చేసిన వచనం ఎన్‌క్రిప్ట్ అయి వాటి మధ్య చేరతాయి."
+
+msgid "Turn the screen off after"
+msgstr "తెర ఆగిపోయే సమయం"
+
+msgid "Lock after"
+msgstr "లాక్ చేసే సమయం"
+
+msgid "Sleep after"
+msgstr "నిద్రావస్థ సమయం"
+
+msgid "Never"
+msgstr "ఎప్పటికీ కాదు"
+
+msgid "min"
+msgstr "ని."
+
+msgid "Web pages"
+msgstr "వెబ్ పేజీలు"
+
+msgid "E-mail"
+msgstr "ఇమెయిల్"
+
+msgid "Pictures"
+msgstr "చిత్రాలు"
+
+msgid "Video"
+msgstr "వీడియో"
+
+msgid "Music"
+msgstr "సంగీతం"
+
+msgid "Text files"
+msgstr "టెక్స్ట్ ఫైళ్లు"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "లాగిన్ అయినప్పుడు తెరుచుకునేవి"
+
+msgid "Trash"
+msgstr "చెత్తబుట్ట"
+
+msgid "Share resources by itself"
+msgstr "వనరులను స్వయంగా పంచు"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "ముందున్న యాప్‌కే ప్రాధాన్యం; దాగి ఉన్నవి వెనక్కి తగ్గి, మెమరీ తక్కువైనప్పుడు తిరిగి ఇస్తాయి. బ్యాటరీ తక్కువైతే విద్యుత్ ఆదా అవుతుంది."
+
+msgid "All running programs"
+msgstr "నడుస్తున్న అన్ని ప్రోగ్రామ్‌లు"
+
+msgid "Set the clock from the internet"
+msgstr "ఇంటర్నెట్ నుండి గడియారం సెట్ చేయి"
+
+msgid "Time zone"
+msgstr "సమయ మండలి"
+
+msgid "Change the password"
+msgstr "పాస్‌వర్డ్ మార్చు"
+
+msgid "Remember recent files"
+msgstr "ఇటీవలి ఫైళ్లను గుర్తుంచుకో"
+
+msgid "Remember what was copied"
+msgstr "కాపీ చేసినవి గుర్తుంచుకో"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "ఈ కంప్యూటర్‌లో మాత్రమే. ఆపివేస్తే ఇప్పటికే ఉన్నవి కూడా తొలగిపోతాయి."
+
+msgid "Firewall"
+msgstr "ఫైర్‌వాల్"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "మీరు పోర్ట్ తెరవనంతవరకు, నెట్‌వర్క్‌లో ఎవరూ ఈ కంప్యూటర్‌లోని ప్రోగ్రామ్‌ను చేరలేరు."
+
+msgid "Computer"
+msgstr "కంప్యూటర్"
+
+msgid "Find a setting"
+msgstr "సెట్టింగ్ వెతకండి"
+
+msgid "Wallpaper"
+msgstr "వాల్‌పేపర్"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "చిత్రం ఎంచుకో"
+
+msgid "Font"
+msgstr "ఫాంట్"
+
+msgid "Round corners"
+msgstr "గుండ్రని మూలలు"
+
+msgid "Solid bar and panels"
+msgstr "పట్టీ, ప్యానెళ్ల గాఢత"
+
+msgid "Outline of the clock"
+msgstr "గడియారం అంచు గీత"
+
+msgid "Clock on the desktop"
+msgstr "డెస్క్‌టాప్‌పై గడియారం"
+
+msgid "12-hour clock"
+msgstr "12 గంటల గడియారం"
+
+msgid "Date on the desktop"
+msgstr "డెస్క్‌టాప్‌పై తేదీ"
+
+msgid "Date on the bar"
+msgstr "పట్టీపై తేదీ"
+
+msgid "Search"
+msgstr "వెతకండి"
+
+msgid "More options"
+msgstr "మరిన్ని ఎంపికలు"
+
+msgid "Make your own form"
+msgstr "మీ సొంత రూపం తయారు చేయండి"
+
+msgid "Weekday"
+msgstr "వారం రోజు"
+
+msgid "Month"
+msgstr "నెల"
+
+msgid "Year"
+msgstr "సంవత్సరం"
+
+msgid "Order"
+msgstr "వరుస క్రమం"
+
+msgid "Between them"
+msgstr "మధ్య గుర్తు"
+
+msgid "Two digits for days and months"
+msgstr "రోజు, నెలకు రెండు అంకెలు"
+
+msgid "Seconds on the bar"
+msgstr "పట్టీపై సెకన్లు"
+
+msgid "The week starts on"
+msgstr "వారం ప్రారంభమయ్యే రోజు"
+
+msgid "Numbers of the weeks"
+msgstr "వారాల సంఖ్యలు"
+
+msgid "Years"
+msgstr "సంవత్సర పద్ధతి"
+
+msgid "When the lid closes"
+msgstr "మూత మూసినప్పుడు"
+
+msgid "The power button"
+msgstr "పవర్ బటన్"
+
+msgid "Magnifier"
+msgstr "భూతద్దం"
+
+msgid "Delete trash after 30 days"
+msgstr "30 రోజుల తర్వాత చెత్త తొలగించు"
+
+msgid "Variable refresh rate"
+msgstr "మారే రిఫ్రెష్ రేటు"
+
+msgid "Log me in without a password"
+msgstr "పాస్‌వర్డ్ లేకుండా లాగిన్"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "కంప్యూటర్ ప్రారంభమైన తర్వాత మాత్రమే. దాన్ని ప్రారంభించిన వారు మీ ఫైళ్లు చదవగలరు."
+
+msgid "Other people"
+msgstr "ఇతర వినియోగదారులు"
+
+msgid "My picture"
+msgstr "నా చిత్రం"
+
+msgid "Back to the usual look"
+msgstr "సాధారణ రూపానికి తిరిగి వెళ్లు"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "రంగులు, వాల్‌పేపర్, పట్టీ, గడియారం, విండోలు మొదటి రోజున ఉన్నట్లుగా మారతాయి."
+
+msgid "Pointer color"
+msgstr "పాయింటర్ రంగు"
+
+msgid "Hue"
+msgstr "వర్ణఛాయ"
+
+msgid "Saturation"
+msgstr "రంగు గాఢత"
+
+msgid "Lightness"
+msgstr "తేలికదనం"
+
+msgid "Color code"
+msgstr "రంగు కోడ్"
+
+msgid "Multitasking"
+msgstr "బహువిధి పనులు"
+
+msgid "Arrange windows"
+msgstr "విండోలను అమర్చండి"
+
+msgid "Freely"
+msgstr "స్వేచ్ఛగా"
+
+msgid "In halves"
+msgstr "రెండు సగాలుగా"
+
+msgid "One large"
+msgstr "ఒకటి పెద్దది"
+
+msgid "Gap between windows"
+msgstr "విండోల మధ్య ఖాళీ"
+
+msgid "Solidity of other windows"
+msgstr "ఇతర విండోల గాఢత"
+
+msgid "Colored frame"
+msgstr "రంగు చట్రం"
+
+msgid "Number of workspaces"
+msgstr "వర్క్‌స్పేస్‌ల సంఖ్య"
+
+msgid "Swipe with three fingers"
+msgstr "మూడు వేళ్లతో స్వైప్"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T దీన్ని మారుస్తుంది. Super+బాణం కీలు అమర్చిన విండోను కదుపుతాయి, Super+F దాన్ని తేలనిస్తుంది."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S విండోను పక్కన పెడుతుంది; Super+S దాన్ని ఏ వర్క్‌స్పేస్‌కైనా తెచ్చి, మళ్లీ దాచుతుంది."
+
+msgid "Each screen has its own workspaces"
+msgstr "ప్రతి తెరకు సొంత వర్క్‌స్పేస్‌లు"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "పాయింటర్ ఉన్న తెర మాత్రమే మారుతుంది. Super+` తర్వాతి తెరకు వెళ్తుంది, Super+O విండోను అక్కడికి పంపుతుంది."
+
+msgid "Made by"
+msgstr "రూపొందించినవారు"
+
+msgid "Desktop"
+msgstr "డెస్క్‌టాప్"
+
+msgid "One color"
+msgstr "ఒకే రంగు"
+
+msgid "Background color"
+msgstr "నేపథ్య రంగు"
+
+msgid "How the picture fits"
+msgstr "చిత్రం అమరిక"
+
+msgid "Fills the screen"
+msgstr "తెరను నింపుతుంది"
+
+msgid "Seen as a whole"
+msgstr "పూర్తిగా కనిపిస్తుంది"
+
+msgid "Darker"
+msgstr "ముదురు చేయి"
+
+msgid "Next picture after"
+msgstr "తర్వాతి చిత్రం ఎప్పుడు"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "మీరు ఎంచుకున్న చిత్రం ఉన్న ఫోల్డర్ నుండే చిత్రాలు వస్తాయి."
+
+msgid "Icons on the desktop"
+msgstr "డెస్క్‌టాప్ చిహ్నాలు"
+
+msgid "Hidden"
+msgstr "దాచినవి"
+
+msgid "Home folder"
+msgstr "హోమ్ ఫోల్డర్"
+
+msgid "Open"
+msgstr "తెరువు"
+
+msgid "Open with another app"
+msgstr "మరో యాప్‌తో తెరువు"
+
+msgid "Trust it and open"
+msgstr "విశ్వసించి తెరువు"
+
+msgid "Rename"
+msgstr "పేరు మార్చు"
+
+msgid "Move to trash"
+msgstr "చెత్తబుట్టకు తరలించు"
+
+msgid "Empty the trash"
+msgstr "చెత్తబుట్ట ఖాళీ చేయి"
+
+msgid "Eject"
+msgstr "బయటకు తీయి"
+
+msgid "Properties"
+msgstr "లక్షణాలు"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce చిహ్నాలు వాడు"
+
+msgid "Small"
+msgstr "చిన్నది"
+
+msgid "Medium"
+msgstr "మధ్యస్థం"
+
+msgid "Large"
+msgstr "పెద్దది"
+
+msgid "Bar"
+msgstr "పట్టీ"
+
+msgid "Edge of the screen"
+msgstr "తెర అంచు"
+
+msgid "Below"
+msgstr "కింద"
+
+msgid "Above"
+msgstr "పైన"
+
+msgid "Apps on the bar"
+msgstr "పట్టీపై యాప్‌లు"
+
+msgid "At the start"
+msgstr "మొదట్లో"
+
+msgid "In the middle"
+msgstr "మధ్యలో"
+
+msgid "Hide it while it is not used"
+msgstr "వాడనప్పుడు దాచు"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "పాయింటర్‌ను తెర అంచుకు తీసుకెళ్తే అది తిరిగి వస్తుంది."
+
+msgid "Names of the windows"
+msgstr "విండోల పేర్లు"
+
+msgid "Date"
+msgstr "తేదీ"
+
+msgid "Battery in percent"
+msgstr "బ్యాటరీ శాతం"
+
+msgid "Buttons of the windows"
+msgstr "విండో బటన్‌లు"
+
+msgid "Left"
+msgstr "ఎడమ"
+
+msgid "Right"
+msgstr "కుడి"
+
+msgid "Shadows"
+msgstr "నీడలు"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "అంచుకు లాగితే సగం తెర నింపు"
+
+msgid "The keyboard follows the pointer"
+msgstr "కీబోర్డ్ పాయింటర్‌ను అనుసరిస్తుంది"
+
+msgid "A new window opens"
+msgstr "కొత్త విండో తెరుచుకునే చోటు"
+
+msgid "In steps"
+msgstr "మెట్లలా"
+
+msgid "Where there is room"
+msgstr "ఖాళీ ఉన్న చోట"
+
+msgid "At the pointer"
+msgstr "పాయింటర్ వద్ద"
+
+msgid "Corner for messages"
+msgstr "నోటిఫికేషన్‌ల మూల"
+
+msgid "Speed of the wheel"
+msgstr "చక్రం వేగం"
+
+msgid "Faster when moved quickly"
+msgstr "వేగంగా కదిపితే మరింత వేగం"
+
+msgid "Time for a double click"
+msgstr "డబుల్ క్లిక్ సమయం"
+
+msgid "Touchpad rests while typing"
+msgstr "టైప్ చేసేటప్పుడు టచ్‌ప్యాడ్ ఆపు"
+
+msgid "Both buttons are the middle one"
+msgstr "రెండు బటన్‌లు కలిపితే మధ్య బటన్"
+
+msgid "Number keys on after login"
+msgstr "లాగిన్ తర్వాత నంబర్ కీలు ఆన్"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock పని"
+
+msgid "Change the language with"
+msgstr "భాష మార్చే కీ"
+
+msgid "Shortcuts"
+msgstr "షార్ట్‌కట్‌లు"
+
+msgid "Choose a program for each of these keys."
+msgstr "ఈ కీలలో ప్రతిదానికి ఒక ప్రోగ్రామ్ ఎంచుకోండి."
+
+msgid "Windows"
+msgstr "విండోలు"
+
+msgid "Workspaces and screens"
+msgstr "వర్క్‌స్పేస్‌లు, తెరలు"
+
+msgid "Fill the screen, or hide"
+msgstr "తెర నింపు, లేదా దాచు"
+
+msgid "Go to the window beside"
+msgstr "పక్కనున్న విండోకు వెళ్లు"
+
+msgid "Go to a workspace"
+msgstr "వర్క్‌స్పేస్‌కు వెళ్లు"
+
+msgid "Take the window to a workspace"
+msgstr "విండోను వర్క్‌స్పేస్‌కు తీసుకెళ్లు"
+
+msgid "Go to the next screen"
+msgstr "తర్వాతి తెరకు వెళ్లు"
+
+msgid "Send the window to the next screen"
+msgstr "విండోను తర్వాతి తెరకు పంపు"
+
+msgid "Nothing"
+msgstr "ఏదీ కాదు"
+
+msgid "Warmth"
+msgstr "వెచ్చని రంగు"
+
+msgid "Night light in the evening"
+msgstr "సాయంత్రం రాత్రి కాంతి"
+
+msgid "Dark mode in the evening"
+msgstr "సాయంత్రం ముదురు మోడ్"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "సాయంత్రం అంటే 18:00 నుండి 6:00 వరకు."
+
+msgid "Name of this computer"
+msgstr "ఈ కంప్యూటర్ పేరు"
+
+msgid "Stage"
+msgstr "వేదిక తెర"
+
+msgid "Picture held"
+msgstr "చిత్రం నిలిపారు"
+
+msgid "Swap two screens"
+msgstr "రెండు తెరలు మార్చు"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "వేదిక తెర అంటే ఇతరులు చూసే తెర. పట్టీ, చిహ్నాలు, నోటిఫికేషన్‌లు దానిపై రావు; దాని చిత్రాన్ని కదలకుండా నిలపవచ్చు."
+
+msgid "Dark mode"
+msgstr "ముదురు మోడ్"
+
+msgid "On"
+msgstr "ఆన్"
+
+msgid "Off"
+msgstr "ఆఫ్"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "Screenshot"
+msgstr "స్క్రీన్‌షాట్"
+
+msgid "Volume"
+msgstr "ధ్వని స్థాయి"
+
+msgid "Lock"
+msgstr "లాక్ చేయి"
+
+msgid "Brightness"
+msgstr "ప్రకాశం"
+
+msgid "Bluetooth"
+msgstr "బ్లూటూత్"
+
+msgid "Not available"
+msgstr "అందుబాటులో లేదు"
+
+msgid "Power"
+msgstr "పవర్"
+
+msgid "Saving"
+msgstr "పొదుపు"
+
+msgid "Balanced"
+msgstr "సమతుల్యం"
+
+msgid "Fast"
+msgstr "వేగవంతం"
+
+msgid "Just closed"
+msgstr "ఇప్పుడే మూసినవి"
+
+msgid "Timer"
+msgstr "టైమర్"
+
+msgid "Focus"
+msgstr "ఏకాగ్రత"
+
+msgid "It counts down on the bar"
+msgstr "పట్టీపై కౌంట్‌డౌన్ కనిపిస్తుంది"
+
+msgid "Time is up"
+msgstr "సమయం అయిపోయింది"
+
+msgid "Keep these programs as a nest"
+msgstr "ఈ ప్రోగ్రామ్‌లను గూడుగా ఉంచు"
+
+msgid "Try it out without installing it"
+msgstr "ఇన్‌స్టాల్ చేయకుండా ప్రయత్నించు"
+
+msgid "Animations"
+msgstr "యానిమేషన్‌లు"
+
+msgid "Night light"
+msgstr "రాత్రి కాంతి"
+
+msgid "Health"
+msgstr "ఆరోగ్యం"
+
+msgid "Record"
+msgstr "రికార్డ్"
+
+msgid "Stop"
+msgstr "ఆపు"
+
+msgid "Copy text"
+msgstr "వచనం కాపీ చేయి"
+
+msgid "The battery is almost empty"
+msgstr "బ్యాటరీ దాదాపు ఖాళీ అయింది"
+
+msgid "Plug the computer in soon."
+msgstr "త్వరగా కంప్యూటర్‌ను ఛార్జింగ్‌లో పెట్టండి."
+
+msgid "Guest"
+msgstr "అతిథి"
+
+msgid "No password needed"
+msgstr "పాస్‌వర్డ్ అవసరం లేదు"
+
+msgid "Password"
+msgstr "పాస్‌వర్డ్"
+
+msgid "Unlock"
+msgstr "అన్‌లాక్"
+
+msgid "Log in"
+msgstr "లాగిన్"
+
+msgid "Good morning"
+msgstr "శుభోదయం"
+
+msgid "Good afternoon"
+msgstr "శుభ మధ్యాహ్నం"
+
+msgid "Good evening"
+msgstr "శుభ సాయంత్రం"
+
+msgid "AI programs"
+msgstr "AI ప్రోగ్రామ్‌లు"
+
+msgid "Let AI programs control this computer"
+msgstr "AI ప్రోగ్రామ్‌లు ఈ కంప్యూటర్‌ను నియంత్రించవచ్చు"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "అవి MCP ద్వారా కనెక్ట్ అవుతాయి. మీ అనుమతి లేకుండా దేన్నీ మార్చలేవు."
+
+msgid "Copy the connection"
+msgstr "కనెక్షన్ వివరాలు కాపీ చేయి"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "మీ AI ప్రోగ్రామ్ MCP సెట్టింగ్‌లలో దీన్ని అతికించండి."
+
+msgid "What it may do by itself"
+msgstr "అది స్వయంగా చేయగలిగేవి"
+
+msgid "Stop it now"
+msgstr "ఇప్పుడే ఆపు"
+
+msgid "Ask first"
+msgstr "ముందు అడుగు"
+
+msgid "It asks you before everything that it does."
+msgstr "ఏం చేసినా ముందు మిమ్మల్ని అడుగుతుంది."
+
+msgid "Helper"
+msgstr "సహాయకుడు"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "డెస్క్‌టాప్‌ను స్వయంగా వాడుతుంది; ఏదైనా ఇన్‌స్టాల్ చేసే ముందు అడుగుతుంది."
+
+msgid "Automatic"
+msgstr "ఆటోమేటిక్"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "స్వయంగా ఇన్‌స్టాల్, అప్‌డేట్ కూడా చేస్తుంది. ఏదైనా తొలగించే ముందు ఎప్పుడూ అడుగుతుంది."
+
+msgid "Until {}."
+msgstr "{} వరకు."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ఆన్‌లో ఉంది"
+
+msgid "Notifications"
+msgstr "నోటిఫికేషన్‌లు"
+
+msgid "Airplane mode"
+msgstr "విమానం మోడ్"
+
+msgid "Do not disturb"
+msgstr "అంతరాయం వద్దు"
+
+msgid "No notifications"
+msgstr "నోటిఫికేషన్‌లు లేవు"
+
+msgid "Checking…"
+msgstr "తనిఖీ చేస్తోంది…"
+
+msgid "Same as now"
+msgstr "ప్రస్తుతంతో సమానం"
+
+msgid "This file cannot be shown here"
+msgstr "ఈ ఫైల్‌ను ఇక్కడ చూపలేము"
+
+msgid "The password is wrong. Try again."
+msgstr "పాస్‌వర్డ్ తప్పు. మళ్లీ ప్రయత్నించండి."
+
+msgid "Apps change after you log in again"
+msgstr "మళ్లీ లాగిన్ అయ్యాక యాప్‌లు మారతాయి"
+
+msgid "New window"
+msgstr "కొత్త విండో"
+
+msgid "Keep on the bar"
+msgstr "పట్టీకి పిన్ చేయి"
+
+msgid "Remove from the bar"
+msgstr "పట్టీ నుండి తీసివేయి"
+
+msgid "Close"
+msgstr "మూసివేయి"
+
+msgid "No open windows"
+msgstr "తెరిచిన విండోలు లేవు"
+
+msgid "Settings"
+msgstr "సెట్టింగ్‌లు"
+
+msgid "Size of everything on the screen"
+msgstr "తెరపై అన్నింటి పరిమాణం"
+
+msgid "Printers"
+msgstr "ప్రింటర్‌లు"
+
+msgid "Files"
+msgstr "ఫైళ్లు"
+
+msgid "Updates"
+msgstr "అప్‌డేట్‌లు"
+
+msgid "Copy"
+msgstr "కాపీ చేయి"
+
+msgid "Only in this version"
+msgstr "ఈ వెర్షన్‌లో మాత్రమే"
+
+msgid "Only in the file of today"
+msgstr "నేటి ఫైల్‌లో మాత్రమే"
+
+msgid "It did not work: {}"
+msgstr "పని చేయలేదు: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "దీనికి పూర్తి Undora OS, అంటే “undora” ప్యాకేజీ కావాలి. ఇక్కడ దాని డెస్క్‌టాప్ మాత్రమే ఇన్‌స్టాల్ అయి ఉంది."
+
+msgid "Install"
+msgstr "ఇన్‌స్టాల్ చేయి"
+
+msgid "Not now"
+msgstr "ఇప్పుడు వద్దు"
+
+msgid "Installing {} …"
+msgstr "{} ఇన్‌స్టాల్ అవుతోంది …"
+
+msgid "{} is ready"
+msgstr "{} సిద్ధంగా ఉంది"
+
+msgid "There is no network"
+msgstr "నెట్‌వర్క్ లేదు"
+
+msgid "Select the text first, then press the keys again"
+msgstr "ముందు వచనాన్ని ఎంచుకుని, తర్వాత కీలు మళ్లీ నొక్కండి"
+
+msgid "Text copied"
+msgstr "వచనం కాపీ అయింది"
+
+msgid "Nothing was copied yet"
+msgstr "ఇంకా ఏదీ కాపీ చేయలేదు"
+
+msgid "No text was found there"
+msgstr "అక్కడ వచనం ఏదీ దొరకలేదు"
+
+msgid "Color copied"
+msgstr "రంగు కాపీ అయింది"
+
+msgid "Picture saved and copied"
+msgstr "చిత్రం సేవ్ అయి, కాపీ అయింది"
+
+msgid "Recording saved"
+msgstr "రికార్డింగ్ సేవ్ అయింది"
+
+msgid "Send to a phone"
+msgstr "ఫోన్‌కు పంపు"
+
+msgid "Scan this with the camera of the phone"
+msgstr "ఫోన్ కెమెరాతో దీన్ని స్కాన్ చేయండి"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "రెండూ ఒకే నెట్‌వర్క్‌లో ఉండాలి. ఒక్కసారి, 10 నిమిషాల పాటు పనిచేస్తుంది."
+
+msgid "“{}” was sent"
+msgstr "“{}” పంపబడింది"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” Windows కోసం చేసిన ప్రోగ్రామ్. ఇలాంటివి చాలావాటిని Undora, Wine తో తెరవగలదు; దానికి సుమారు 1 GB కావాలి.\n\nమీరు నమ్మే వారి ప్రోగ్రామ్‌లు మాత్రమే తెరవండి."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} భాషలో టైప్ చేయడానికి మరో ప్రోగ్రామ్ కావాలి. ఇన్‌స్టాల్ చేయాలా?"
+
+msgid "Undora tools"
+msgstr "Undora సాధనాలు"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "కొత్త పాస్‌వర్డ్ ఎంచుకోండి. ఆ తర్వాత సిస్టమ్ పాతదాన్ని అడుగుతుంది."
+
+msgid "The password is changed"
+msgstr "పాస్‌వర్డ్ మార్చబడింది"
+
+msgid "The same again"
+msgstr "మళ్లీ అదే"
+
+msgid "The two passwords are not the same"
+msgstr "రెండు పాస్‌వర్డ్‌లు ఒకేలా లేవు"
+
+msgid "Continue"
+msgstr "కొనసాగించు"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ఇంటర్నెట్ కనెక్షన్ లేదు. కంప్యూటర్‌ను కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "డిస్క్ నిండింది. అక్కర్లేని ఫైళ్లు తొలగించి మళ్లీ ప్రయత్నించండి."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "మరో ఇన్‌స్టాలేషన్ లేదా అప్‌డేట్ ఇంకా నడుస్తోంది. కొన్ని నిమిషాల తర్వాత ప్రయత్నించండి."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "డిస్క్‌ను చదవడం లేదా దానిపై రాయడం సాధ్యపడలేదు. దాన్ని మళ్లీ పెట్టి ఇంకోసారి ప్రయత్నించండి."
+
+msgid "What the system says"
+msgstr "సిస్టమ్ సందేశం"
+
+msgid "Choose a password first"
+msgstr "ముందు పాస్‌వర్డ్ ఎంచుకోండి"

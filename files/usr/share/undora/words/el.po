@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el\n"
+
+msgid "In a row"
+msgstr "Σε σειρά"
+
+msgid "One at a time"
+msgstr "Ένα κάθε φορά"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Η γωνία της οθόνης ανοίγει όλα τα παράθυρα"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Μετακινήστε τον δείκτη στην επάνω αριστερή γωνία."
+
+msgid "Faster pictures in games"
+msgstr "Πιο γρήγορη εικόνα στα παιχνίδια"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Ένα παιχνίδι σε πλήρη οθόνη δεν περιμένει πια την οθόνη. Η εικόνα μπορεί να σκιστεί."
+
+msgid "Frosted glass"
+msgstr "Θαμπό γυαλί"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Όσο πιο διαφανή είναι η γραμμή και τα πλαίσια, τόσο περισσότερο φαίνεται η ταπετσαρία πίσω τους."
+
+msgid "Accent color from the wallpaper"
+msgstr "Χρώμα έμφασης από την ταπετσαρία"
+
+msgid "Open the apps of the last time again"
+msgstr "Άνοιγμα ξανά των τελευταίων εφαρμογών"
+
+msgid "Start menu"
+msgstr "Μενού έναρξης"
+
+msgid "Panel with switches and calendar"
+msgstr "Πίνακας με διακόπτες και ημερολόγιο"
+
+msgid "All windows"
+msgstr "Όλα τα παράθυρα"
+
+msgid "Next window"
+msgstr "Επόμενο παράθυρο"
+
+msgid "Fill a half or a quarter"
+msgstr "Γέμισμα μισής οθόνης ή τετάρτου"
+
+msgid "Let a window float"
+msgstr "Αιώρηση παραθύρου"
+
+msgid "Put a window aside, show it again"
+msgstr "Παράθυρο στην άκρη και επαναφορά του"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Draw on a screenshot"
+msgstr "Σχεδίαση σε στιγμιότυπο"
+
+msgid "Pick a color from the screen"
+msgstr "Επιλογή χρώματος από την οθόνη"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Πληκτρολόγιο οθόνης"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Διόρθωση λάθος γλώσσας πληκτρολογίου"
+
+msgid "Open window"
+msgstr "Ανοιχτό παράθυρο"
+
+msgid "Used last"
+msgstr "Πρόσφατα"
+
+msgid "Search apps, files and settings"
+msgstr "Αναζήτηση εφαρμογών, αρχείων και ρυθμίσεων"
+
+msgid "Nothing found"
+msgstr "Δεν βρέθηκε τίποτα"
+
+msgid "Favorites"
+msgstr "Αγαπημένα"
+
+msgid "All apps"
+msgstr "Όλες οι εφαρμογές"
+
+msgid "Office"
+msgstr "Γραφείο"
+
+msgid "Media"
+msgstr "Πολυμέσα"
+
+msgid "Tools"
+msgstr "Εργαλεία"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "Log out"
+msgstr "Αποσύνδεση"
+
+msgid "Sleep"
+msgstr "Αναστολή"
+
+msgid "Restart"
+msgstr "Επανεκκίνηση"
+
+msgid "Shut down"
+msgstr "Τερματισμός"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+msgid "Not connected"
+msgstr "Μη συνδεδεμένο"
+
+msgid "Personal"
+msgstr "Προσωπικά"
+
+msgid "Personalize"
+msgstr "Εξατομίκευση"
+
+msgid "Light mode"
+msgstr "Φωτεινό θέμα"
+
+msgid "Devices"
+msgstr "Συσκευές"
+
+msgid "Display"
+msgstr "Οθόνη"
+
+msgid "Connections"
+msgstr "Συνδέσεις"
+
+msgid "Care and tools"
+msgstr "Φροντίδα και εργαλεία"
+
+msgid "About"
+msgstr "Πληροφορίες"
+
+msgid "Security"
+msgstr "Ασφάλεια"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Free on the disk"
+msgstr "Ελεύθερα στον δίσκο"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Accessibility"
+msgstr "Προσβασιμότητα"
+
+msgid "Mouse and touchpad"
+msgstr "Ποντίκι και επιφάνεια αφής"
+
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgid "Phones and devices"
+msgstr "Κινητά και συσκευές"
+
+msgid "Apps"
+msgstr "Εφαρμογές"
+
+msgid "Storage"
+msgstr "Αποθηκευτικός χώρος"
+
+msgid "Resources"
+msgstr "Πόροι"
+
+msgid "Date and time"
+msgstr "Ημερομηνία και ώρα"
+
+msgid "Account"
+msgstr "Λογαριασμός"
+
+msgid "Privacy"
+msgstr "Ιδιωτικότητα"
+
+msgid "Accent color"
+msgstr "Χρώμα έμφασης"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Οι ειδοποιήσεις περιμένουν στον πίνακα. Οι επείγουσες εμφανίζονται κανονικά."
+
+msgid "Show messages for"
+msgstr "Διάρκεια ειδοποιήσεων"
+
+msgid "System sounds"
+msgstr "Ήχοι συστήματος"
+
+msgid "Text size"
+msgstr "Μέγεθος κειμένου"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Για το κείμενο στα προγράμματα. Για να μεγαλώσουν όλα, δείτε την Οθόνη."
+
+msgid "Pointer size"
+msgstr "Μέγεθος δείκτη"
+
+msgid "High contrast"
+msgstr "Υψηλή αντίθεση"
+
+msgid "Click a screen to change it."
+msgstr "Κάντε κλικ σε μια οθόνη για να την αλλάξετε."
+
+msgid "Use this screen"
+msgstr "Χρήση αυτής της οθόνης"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "Rotation"
+msgstr "Περιστροφή"
+
+msgid "Position"
+msgstr "Θέση"
+
+msgid "To the left"
+msgstr "Προς τα αριστερά"
+
+msgid "To the right"
+msgstr "Προς τα δεξιά"
+
+msgid "Mirror on every screen"
+msgstr "Ίδια εικόνα σε όλες τις οθόνες"
+
+msgid "Keep these screens as they are?"
+msgstr "Να μείνουν έτσι οι οθόνες;"
+
+msgid "Keep"
+msgstr "Διατήρηση"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Play on"
+msgstr "Αναπαραγωγή σε"
+
+msgid "Listen with"
+msgstr "Εγγραφή ήχου από"
+
+msgid "Microphone"
+msgstr "Μικρόφωνο"
+
+msgid "Volume of each app"
+msgstr "Ένταση ανά εφαρμογή"
+
+msgid "Pointer speed"
+msgstr "Ταχύτητα δείκτη"
+
+msgid "Left-handed"
+msgstr "Για αριστερόχειρες"
+
+msgid "Natural scrolling"
+msgstr "Φυσική κύλιση"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Με τη φυσική κύλιση η σελίδα ακολουθεί τα δάχτυλά σας, όπως στο κινητό."
+
+msgid "Tap the touchpad to click"
+msgstr "Πάτημα στην επιφάνεια αφής για κλικ"
+
+msgid "Languages of the keyboard"
+msgstr "Γλώσσες πληκτρολογίου"
+
+msgid "Super+Space changes between them."
+msgstr "Με Super+Space αλλάζετε από τη μία στην άλλη."
+
+msgid "Speed of a held key"
+msgstr "Ταχύτητα επανάληψης πλήκτρου"
+
+msgid "Time until a held key repeats"
+msgstr "Καθυστέρηση πριν την επανάληψη"
+
+msgid "Connect my devices"
+msgstr "Σύνδεση των συσκευών μου"
+
+msgid "Pair, send files, find a phone"
+msgstr "Σύζευξη, αποστολή αρχείων, εύρεση κινητού"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Εγκαταστήστε το KDE Connect στο κινητό ή στον άλλο υπολογιστή, στο ίδιο δίκτυο. Έτσι ειδοποιήσεις, αρχεία και αντιγραμμένο κείμενο στέλνονται μεταξύ τους κρυπτογραφημένα."
+
+msgid "Turn the screen off after"
+msgstr "Σβήσιμο οθόνης μετά από"
+
+msgid "Lock after"
+msgstr "Κλείδωμα μετά από"
+
+msgid "Sleep after"
+msgstr "Αναστολή μετά από"
+
+msgid "Never"
+msgstr "Ποτέ"
+
+msgid "min"
+msgstr "λεπτά"
+
+msgid "Web pages"
+msgstr "Ιστοσελίδες"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Pictures"
+msgstr "Εικόνες"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Music"
+msgstr "Μουσική"
+
+msgid "Text files"
+msgstr "Αρχεία κειμένου"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Άνοιγμα κατά τη σύνδεση"
+
+msgid "Trash"
+msgstr "Απορρίμματα"
+
+msgid "Share resources by itself"
+msgstr "Αυτόματη κατανομή πόρων"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Η εφαρμογή στο προσκήνιο έχει προτεραιότητα, οι κρυμμένες κάνουν πίσω και αποδίδουν μνήμη όταν λείπει. Με χαμηλή μπαταρία γίνεται εξοικονόμηση ενέργειας."
+
+msgid "All running programs"
+msgstr "Όλα τα ενεργά προγράμματα"
+
+msgid "Set the clock from the internet"
+msgstr "Ρύθμιση ρολογιού από το διαδίκτυο"
+
+msgid "Time zone"
+msgstr "Ζώνη ώρας"
+
+msgid "Change the password"
+msgstr "Αλλαγή κωδικού πρόσβασης"
+
+msgid "Remember recent files"
+msgstr "Απομνημόνευση πρόσφατων αρχείων"
+
+msgid "Remember what was copied"
+msgstr "Απομνημόνευση αντιγραμμένων"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Μόνο σε αυτόν τον υπολογιστή. Αν το απενεργοποιήσετε, διαγράφονται και όσα υπάρχουν."
+
+msgid "Firewall"
+msgstr "Τείχος προστασίας"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Κανείς στο δίκτυο δεν φτάνει σε πρόγραμμα αυτού του υπολογιστή, εκτός αν ανοίξετε τη θύρα του."
+
+msgid "Computer"
+msgstr "Υπολογιστής"
+
+msgid "Find a setting"
+msgstr "Αναζήτηση ρύθμισης"
+
+msgid "Wallpaper"
+msgstr "Ταπετσαρία"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Επιλογή εικόνας"
+
+msgid "Font"
+msgstr "Γραμματοσειρά"
+
+msgid "Round corners"
+msgstr "Στρογγυλεμένες γωνίες"
+
+msgid "Solid bar and panels"
+msgstr "Αδιαφάνεια γραμμής και πλαισίων"
+
+msgid "Outline of the clock"
+msgstr "Περίγραμμα ρολογιού"
+
+msgid "Clock on the desktop"
+msgstr "Ρολόι στην επιφάνεια εργασίας"
+
+msgid "12-hour clock"
+msgstr "Ρολόι 12 ωρών"
+
+msgid "Date on the desktop"
+msgstr "Ημερομηνία στην επιφάνεια εργασίας"
+
+msgid "Date on the bar"
+msgstr "Ημερομηνία στη γραμμή"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "More options"
+msgstr "Περισσότερες επιλογές"
+
+msgid "Make your own form"
+msgstr "Φτιάξτε τη δική σας μορφή"
+
+msgid "Weekday"
+msgstr "Ημέρα εβδομάδας"
+
+msgid "Month"
+msgstr "Μήνας"
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "Order"
+msgstr "Σειρά"
+
+msgid "Between them"
+msgstr "Διαχωριστικό"
+
+msgid "Two digits for days and months"
+msgstr "Δύο ψηφία σε ημέρες και μήνες"
+
+msgid "Seconds on the bar"
+msgstr "Δευτερόλεπτα στη γραμμή"
+
+msgid "The week starts on"
+msgstr "Η εβδομάδα αρχίζει"
+
+msgid "Numbers of the weeks"
+msgstr "Αριθμοί εβδομάδων"
+
+msgid "Years"
+msgstr "Χρονολόγηση"
+
+msgid "When the lid closes"
+msgstr "Όταν κλείνει το καπάκι"
+
+msgid "The power button"
+msgstr "Το κουμπί λειτουργίας"
+
+msgid "Magnifier"
+msgstr "Μεγεθυντικός φακός"
+
+msgid "Delete trash after 30 days"
+msgstr "Διαγραφή απορριμμάτων μετά από 30 ημέρες"
+
+msgid "Variable refresh rate"
+msgstr "Μεταβλητός ρυθμός ανανέωσης"
+
+msgid "Log me in without a password"
+msgstr "Σύνδεση χωρίς κωδικό πρόσβασης"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Μόνο μετά την εκκίνηση του υπολογιστή. Όποιος τον ανοίγει μπορεί να διαβάσει τα αρχεία σας."
+
+msgid "Other people"
+msgstr "Άλλοι χρήστες"
+
+msgid "My picture"
+msgstr "Η εικόνα μου"
+
+msgid "Back to the usual look"
+msgstr "Επιστροφή στη συνηθισμένη εμφάνιση"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Τα χρώματα, η ταπετσαρία, η γραμμή, το ρολόι και τα παράθυρα γίνονται όπως την πρώτη ημέρα."
+
+msgid "Pointer color"
+msgstr "Χρώμα δείκτη"
+
+msgid "Hue"
+msgstr "Απόχρωση"
+
+msgid "Saturation"
+msgstr "Κορεσμός"
+
+msgid "Lightness"
+msgstr "Φωτεινότητα"
+
+msgid "Color code"
+msgstr "Κωδικός χρώματος"
+
+msgid "Multitasking"
+msgstr "Πολυδιεργασία"
+
+msgid "Arrange windows"
+msgstr "Διάταξη παραθύρων"
+
+msgid "Freely"
+msgstr "Ελεύθερα"
+
+msgid "In halves"
+msgstr "Σε μισά"
+
+msgid "One large"
+msgstr "Ένα μεγάλο"
+
+msgid "Gap between windows"
+msgstr "Κενό μεταξύ παραθύρων"
+
+msgid "Solidity of other windows"
+msgstr "Αδιαφάνεια άλλων παραθύρων"
+
+msgid "Colored frame"
+msgstr "Έγχρωμο πλαίσιο"
+
+msgid "Number of workspaces"
+msgstr "Αριθμός χώρων εργασίας"
+
+msgid "Swipe with three fingers"
+msgstr "Σάρωση με τρία δάχτυλα"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Το Super+T το αλλάζει. Το Super+βέλη μετακινεί ένα τακτοποιημένο παράθυρο, το Super+F το αφήνει να αιωρείται."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Το Super+Alt+S βάζει ένα παράθυρο στην άκρη, το Super+S το φέρνει σε όποιον χώρο εργασίας θέλετε και το ξανακρύβει."
+
+msgid "Each screen has its own workspaces"
+msgstr "Κάθε οθόνη έχει δικούς της χώρους εργασίας"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Αλλάζει μόνο η οθόνη με τον δείκτη. Το Super+` πάει στην επόμενη, το Super+O στέλνει εκεί ένα παράθυρο."
+
+msgid "Made by"
+msgstr "Δημιουργός"
+
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
+
+msgid "One color"
+msgstr "Ένα χρώμα"
+
+msgid "Background color"
+msgstr "Χρώμα φόντου"
+
+msgid "How the picture fits"
+msgstr "Προσαρμογή εικόνας"
+
+msgid "Fills the screen"
+msgstr "Γεμίζει την οθόνη"
+
+msgid "Seen as a whole"
+msgstr "Ολόκληρη ορατή"
+
+msgid "Darker"
+msgstr "Πιο σκούρα"
+
+msgid "Next picture after"
+msgstr "Επόμενη εικόνα μετά από"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Οι εικόνες προέρχονται από τον φάκελο της δικής σας εικόνας."
+
+msgid "Icons on the desktop"
+msgstr "Εικονίδια στην επιφάνεια εργασίας"
+
+msgid "Hidden"
+msgstr "Κρυφά"
+
+msgid "Home folder"
+msgstr "Προσωπικός φάκελος"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Open with another app"
+msgstr "Άνοιγμα με άλλη εφαρμογή"
+
+msgid "Trust it and open"
+msgstr "Εμπιστοσύνη και άνοιγμα"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Move to trash"
+msgstr "Μετακίνηση στα απορρίμματα"
+
+msgid "Empty the trash"
+msgstr "Άδειασμα απορριμμάτων"
+
+msgid "Eject"
+msgstr "Εξαγωγή"
+
+msgid "Properties"
+msgstr "Ιδιότητες"
+
+msgid "Use the icons of Xfce"
+msgstr "Χρήση των εικονιδίων του Xfce"
+
+msgid "Small"
+msgstr "Μικρό"
+
+msgid "Medium"
+msgstr "Μεσαίο"
+
+msgid "Large"
+msgstr "Μεγάλο"
+
+msgid "Bar"
+msgstr "Γραμμή"
+
+msgid "Edge of the screen"
+msgstr "Άκρη της οθόνης"
+
+msgid "Below"
+msgstr "Κάτω"
+
+msgid "Above"
+msgstr "Επάνω"
+
+msgid "Apps on the bar"
+msgstr "Εφαρμογές στη γραμμή"
+
+msgid "At the start"
+msgstr "Στην αρχή"
+
+msgid "In the middle"
+msgstr "Στη μέση"
+
+msgid "Hide it while it is not used"
+msgstr "Απόκρυψη όταν δεν χρησιμοποιείται"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Μετακινήστε τον δείκτη στην άκρη της οθόνης και θα εμφανιστεί ξανά."
+
+msgid "Names of the windows"
+msgstr "Ονόματα των παραθύρων"
+
+msgid "Date"
+msgstr "Ημερομηνία"
+
+msgid "Battery in percent"
+msgstr "Μπαταρία σε ποσοστό"
+
+msgid "Buttons of the windows"
+msgstr "Κουμπιά των παραθύρων"
+
+msgid "Left"
+msgstr "Αριστερά"
+
+msgid "Right"
+msgstr "Δεξιά"
+
+msgid "Shadows"
+msgstr "Σκιές"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Μισή οθόνη με σύρσιμο στην άκρη"
+
+msgid "The keyboard follows the pointer"
+msgstr "Το πληκτρολόγιο ακολουθεί τον δείκτη"
+
+msgid "A new window opens"
+msgstr "Ένα νέο παράθυρο ανοίγει"
+
+msgid "In steps"
+msgstr "Κλιμακωτά"
+
+msgid "Where there is room"
+msgstr "Όπου υπάρχει χώρος"
+
+msgid "At the pointer"
+msgstr "Στον δείκτη"
+
+msgid "Corner for messages"
+msgstr "Γωνία για ειδοποιήσεις"
+
+msgid "Speed of the wheel"
+msgstr "Ταχύτητα τροχού"
+
+msgid "Faster when moved quickly"
+msgstr "Πιο γρήγορα στη γρήγορη κίνηση"
+
+msgid "Time for a double click"
+msgstr "Χρόνος διπλού κλικ"
+
+msgid "Touchpad rests while typing"
+msgstr "Η επιφάνεια αφής αδρανεί στην πληκτρολόγηση"
+
+msgid "Both buttons are the middle one"
+msgstr "Και τα δύο κουμπιά μαζί ως μεσαίο"
+
+msgid "Number keys on after login"
+msgstr "Αριθμητικά πλήκτρα ενεργά μετά τη σύνδεση"
+
+msgid "Caps Lock is"
+msgstr "Το Caps Lock είναι"
+
+msgid "Change the language with"
+msgstr "Αλλαγή γλώσσας με"
+
+msgid "Shortcuts"
+msgstr "Συντομεύσεις"
+
+msgid "Choose a program for each of these keys."
+msgstr "Επιλέξτε ένα πρόγραμμα για καθένα από αυτά τα πλήκτρα."
+
+msgid "Windows"
+msgstr "Παράθυρα"
+
+msgid "Workspaces and screens"
+msgstr "Χώροι εργασίας και οθόνες"
+
+msgid "Fill the screen, or hide"
+msgstr "Γέμισμα της οθόνης ή απόκρυψη"
+
+msgid "Go to the window beside"
+msgstr "Μετάβαση στο διπλανό παράθυρο"
+
+msgid "Go to a workspace"
+msgstr "Μετάβαση σε χώρο εργασίας"
+
+msgid "Take the window to a workspace"
+msgstr "Μεταφορά παραθύρου σε χώρο εργασίας"
+
+msgid "Go to the next screen"
+msgstr "Μετάβαση στην επόμενη οθόνη"
+
+msgid "Send the window to the next screen"
+msgstr "Αποστολή παραθύρου στην επόμενη οθόνη"
+
+msgid "Nothing"
+msgstr "Τίποτα"
+
+msgid "Warmth"
+msgstr "Θερμότητα"
+
+msgid "Night light in the evening"
+msgstr "Νυχτερινό φως το βράδυ"
+
+msgid "Dark mode in the evening"
+msgstr "Σκοτεινό θέμα το βράδυ"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Το βράδυ διαρκεί από τις 18:00 ως τις 6:00."
+
+msgid "Name of this computer"
+msgstr "Όνομα αυτού του υπολογιστή"
+
+msgid "Stage"
+msgstr "Σκηνή"
+
+msgid "Picture held"
+msgstr "Παγωμένη εικόνα"
+
+msgid "Swap two screens"
+msgstr "Εναλλαγή δύο οθονών"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Σκηνή είναι η οθόνη που βλέπουν οι άλλοι. Η γραμμή, τα εικονίδια και οι ειδοποιήσεις μένουν εκτός, και η εικόνα της μπορεί να μένει ακίνητη."
+
+msgid "Dark mode"
+msgstr "Σκοτεινό θέμα"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Screenshot"
+msgstr "Στιγμιότυπο οθόνης"
+
+msgid "Volume"
+msgstr "Ένταση ήχου"
+
+msgid "Lock"
+msgstr "Κλείδωμα"
+
+msgid "Brightness"
+msgstr "Φωτεινότητα"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Μη διαθέσιμο"
+
+msgid "Power"
+msgstr "Ενέργεια"
+
+msgid "Saving"
+msgstr "Εξοικονόμηση"
+
+msgid "Balanced"
+msgstr "Ισορροπημένη"
+
+msgid "Fast"
+msgstr "Γρήγορη"
+
+msgid "Just closed"
+msgstr "Έκλεισαν μόλις"
+
+msgid "Timer"
+msgstr "Χρονόμετρο"
+
+msgid "Focus"
+msgstr "Συγκέντρωση"
+
+msgid "It counts down on the bar"
+msgstr "Μετρά αντίστροφα στη γραμμή"
+
+msgid "Time is up"
+msgstr "Ο χρόνος τελείωσε"
+
+msgid "Keep these programs as a nest"
+msgstr "Αποθήκευση αυτών των προγραμμάτων ως φωλιά"
+
+msgid "Try it out without installing it"
+msgstr "Δοκιμή χωρίς εγκατάσταση"
+
+msgid "Animations"
+msgstr "Κινήσεις γραφικών"
+
+msgid "Night light"
+msgstr "Νυχτερινό φως"
+
+msgid "Health"
+msgstr "Κατάσταση"
+
+msgid "Record"
+msgstr "Εγγραφή"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Copy text"
+msgstr "Αντιγραφή κειμένου"
+
+msgid "The battery is almost empty"
+msgstr "Η μπαταρία σχεδόν άδειασε"
+
+msgid "Plug the computer in soon."
+msgstr "Συνδέστε σύντομα τον υπολογιστή στο ρεύμα."
+
+msgid "Guest"
+msgstr "Επισκέπτης"
+
+msgid "No password needed"
+msgstr "Δεν χρειάζεται κωδικός"
+
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+msgid "Log in"
+msgstr "Σύνδεση"
+
+msgid "Good morning"
+msgstr "Καλημέρα"
+
+msgid "Good afternoon"
+msgstr "Καλό απόγευμα"
+
+msgid "Good evening"
+msgstr "Καλησπέρα"
+
+msgid "AI programs"
+msgstr "Προγράμματα AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Να ελέγχουν προγράμματα AI αυτόν τον υπολογιστή"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Συνδέονται με MCP. Χωρίς την έγκρισή σας δεν μπορούν να αλλάξουν τίποτα."
+
+msgid "Copy the connection"
+msgstr "Αντιγραφή σύνδεσης"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Επικολλήστε τη στις ρυθμίσεις MCP του προγράμματος AI."
+
+msgid "What it may do by itself"
+msgstr "Τι μπορεί να κάνει μόνο του"
+
+msgid "Stop it now"
+msgstr "Διακοπή τώρα"
+
+msgid "Ask first"
+msgstr "Να ρωτά πρώτα"
+
+msgid "It asks you before everything that it does."
+msgstr "Σας ρωτά πριν από οτιδήποτε κάνει."
+
+msgid "Helper"
+msgstr "Βοηθός"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Χρησιμοποιεί μόνο του την επιφάνεια εργασίας και ρωτά πριν εγκαταστήσει κάτι."
+
+msgid "Automatic"
+msgstr "Αυτόματο"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Επίσης εγκαθιστά και ενημερώνει μόνο του. Πριν αφαιρέσει κάτι ρωτά πάντα."
+
+msgid "Until {}."
+msgstr "Έως {}."
+
+msgid "Caps Lock is on"
+msgstr "Το Caps Lock είναι ενεργό"
+
+msgid "Notifications"
+msgstr "Ειδοποιήσεις"
+
+msgid "Airplane mode"
+msgstr "Λειτουργία πτήσης"
+
+msgid "Do not disturb"
+msgstr "Μην ενοχλείτε"
+
+msgid "No notifications"
+msgstr "Καμία ειδοποίηση"
+
+msgid "Checking…"
+msgstr "Γίνεται έλεγχος…"
+
+msgid "Same as now"
+msgstr "Ίδιο με το τωρινό"
+
+msgid "This file cannot be shown here"
+msgstr "Αυτό το αρχείο δεν μπορεί να εμφανιστεί εδώ"
+
+msgid "The password is wrong. Try again."
+msgstr "Λάθος κωδικός πρόσβασης. Δοκιμάστε ξανά."
+
+msgid "Apps change after you log in again"
+msgstr "Οι εφαρμογές αλλάζουν μετά από νέα σύνδεση"
+
+msgid "New window"
+msgstr "Νέο παράθυρο"
+
+msgid "Keep on the bar"
+msgstr "Καρφίτσωμα στη γραμμή"
+
+msgid "Remove from the bar"
+msgstr "Αφαίρεση από τη γραμμή"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "No open windows"
+msgstr "Κανένα ανοιχτό παράθυρο"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Size of everything on the screen"
+msgstr "Μέγεθος όλων στην οθόνη"
+
+msgid "Printers"
+msgstr "Εκτυπωτές"
+
+msgid "Files"
+msgstr "Αρχεία"
+
+msgid "Updates"
+msgstr "Ενημερώσεις"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Only in this version"
+msgstr "Μόνο σε αυτήν την έκδοση"
+
+msgid "Only in the file of today"
+msgstr "Μόνο στο σημερινό αρχείο"
+
+msgid "It did not work: {}"
+msgstr "Απέτυχε: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Χρειάζεται ολόκληρο το Undora OS, το πακέτο «undora». Εδώ υπάρχει μόνο η επιφάνεια εργασίας του."
+
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+msgid "Not now"
+msgstr "Όχι τώρα"
+
+msgid "Installing {} …"
+msgstr "Γίνεται εγκατάσταση: {} …"
+
+msgid "{} is ready"
+msgstr "Έτοιμο: {}"
+
+msgid "There is no network"
+msgstr "Δεν υπάρχει δίκτυο"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Επιλέξτε πρώτα το κείμενο και μετά πατήστε ξανά τα πλήκτρα"
+
+msgid "Text copied"
+msgstr "Το κείμενο αντιγράφηκε"
+
+msgid "Nothing was copied yet"
+msgstr "Δεν έχει αντιγραφεί τίποτα ακόμη"
+
+msgid "No text was found there"
+msgstr "Δεν βρέθηκε κείμενο εκεί"
+
+msgid "Color copied"
+msgstr "Το χρώμα αντιγράφηκε"
+
+msgid "Picture saved and copied"
+msgstr "Η εικόνα αποθηκεύτηκε και αντιγράφηκε"
+
+msgid "Recording saved"
+msgstr "Η εγγραφή αποθηκεύτηκε"
+
+msgid "Send to a phone"
+msgstr "Αποστολή σε κινητό"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Σαρώστε το με την κάμερα του κινητού"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Και τα δύο πρέπει να είναι στο ίδιο δίκτυο. Ισχύει μία φορά, για 10 λεπτά."
+
+msgid "“{}” was sent"
+msgstr "Το «{}» στάλθηκε"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "Το «{}» είναι πρόγραμμα για Windows. Το Undora μπορεί να ανοίξει πολλά από αυτά με το Wine, που χρειάζεται περίπου 1 GB.\n\nΝα ανοίγετε μόνο προγράμματα από άτομα που εμπιστεύεστε."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Για να γράψετε στη γλώσσα {} χρειάζεται ένα ακόμη πρόγραμμα. Να εγκατασταθεί;"
+
+msgid "Undora tools"
+msgstr "Εργαλεία Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Επιλέξτε νέο κωδικό πρόσβασης. Στη συνέχεια το σύστημα θα ζητήσει τον παλιό."
+
+msgid "The password is changed"
+msgstr "Ο κωδικός πρόσβασης άλλαξε"
+
+msgid "The same again"
+msgstr "Επανάληψη κωδικού"
+
+msgid "The two passwords are not the same"
+msgstr "Οι δύο κωδικοί δεν ταιριάζουν"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Δεν υπάρχει σύνδεση στο διαδίκτυο. Συνδέστε τον υπολογιστή και δοκιμάστε ξανά."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Ο δίσκος γέμισε. Διαγράψτε αρχεία που δεν χρειάζεστε πια και δοκιμάστε ξανά."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Εκτελείται ακόμη άλλη εγκατάσταση ή ενημέρωση. Δοκιμάστε ξανά σε λίγα λεπτά."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Δεν ήταν δυνατή η ανάγνωση ή εγγραφή στον δίσκο. Συνδέστε τον ξανά και δοκιμάστε πάλι."
+
+msgid "What the system says"
+msgstr "Τι λέει το σύστημα"
+
+msgid "Choose a password first"
+msgstr "Επιλέξτε πρώτα κωδικό πρόσβασης"

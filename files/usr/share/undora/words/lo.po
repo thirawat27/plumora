@@ -985,6 +985,12 @@ msgstr "ການອັບເດດ"
 msgid "Copy"
 msgstr "ສຳເນົາ"
 
+msgid "Only in this version"
+msgstr "ມີສະເພາະໃນຮຸ່ນນີ້"
+
+msgid "Only in the file of today"
+msgstr "ມີສະເພາະໃນໄຟລ໌ຕອນນີ້"
+
 msgid "It did not work: {}"
 msgstr "ເຮັດບໍ່ສຳເລັດ: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "ລະຫັດຜ່ານສອງອັນບໍ່ຄືກັນ"
 
 msgid "Continue"
 msgstr "ສືບຕໍ່"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ບໍ່ໄດ້ເຊື່ອມຕໍ່ອິນເຕີເນັດ ເຊື່ອມຕໍ່ກ່ອນແລ້ວລອງໃໝ່"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ດິສເຕັມ ລຶບໄຟລ໌ທີ່ບໍ່ໃຊ້ກ່ອນ ແລ້ວລອງໃໝ່"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "ມີການຕິດຕັ້ງ ຫຼື ອັບເດດອື່ນກຳລັງເຮັດວຽກ ລໍຖ້າສອງສາມນາທີແລ້ວລອງໃໝ່"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ອ່ານ ຫຼື ຂຽນດິສບໍ່ໄດ້ ຖອດແລ້ວສຽບໃໝ່ ຈາກນັ້ນລອງອີກຄັ້ງ"
+
+msgid "What the system says"
+msgstr "ຂໍ້ຄວາມຈາກລະບົບ"
+
+msgid "Choose a password first"
+msgstr "ຕັ້ງລະຫັດຜ່ານກ່ອນ"

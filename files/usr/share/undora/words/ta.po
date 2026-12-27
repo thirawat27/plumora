@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ta\n"
+
+msgid "In a row"
+msgstr "ஒரே வரிசையில்"
+
+msgid "One at a time"
+msgstr "ஒவ்வொன்றாக"
+
+msgid "Corner of the screen opens all windows"
+msgstr "திரையின் மூலை எல்லாச் சாளரங்களையும் காட்டும்"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "சுட்டியை மேல் இடது மூலைக்கு நகர்த்துங்கள்."
+
+msgid "Faster pictures in games"
+msgstr "விளையாட்டுகளில் வேகமான படங்கள்"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "முழுத்திரை விளையாட்டு இனி திரைக்காகக் காத்திருக்காது. படம் கிழிந்தது போலத் தெரியலாம்."
+
+msgid "Frosted glass"
+msgstr "உறைபனிக் கண்ணாடி"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "பட்டையும் பலகைகளும் எவ்வளவு ஒளிபுகுமோ, அவ்வளவு அதிகமாகப் பின்னணிப் படம் அவற்றின் வழியே தெரியும்."
+
+msgid "Accent color from the wallpaper"
+msgstr "பின்னணிப் படத்திலிருந்து சிறப்பு நிறம்"
+
+msgid "Open the apps of the last time again"
+msgstr "கடைசியாகத் திறந்திருந்த செயலிகளை மீண்டும் திற"
+
+msgid "Start menu"
+msgstr "தொடக்கப் பட்டி"
+
+msgid "Panel with switches and calendar"
+msgstr "நிலைமாற்றிகளும் நாட்காட்டியும் உள்ள பலகை"
+
+msgid "All windows"
+msgstr "எல்லாச் சாளரங்கள்"
+
+msgid "Next window"
+msgstr "அடுத்த சாளரம்"
+
+msgid "Fill a half or a quarter"
+msgstr "பாதி அல்லது கால் திரையை நிரப்பு"
+
+msgid "Let a window float"
+msgstr "சாளரத்தை மிதக்க விடு"
+
+msgid "Put a window aside, show it again"
+msgstr "சாளரத்தை ஒதுக்கி வை, மீண்டும் காட்டு"
+
+msgid "Terminal"
+msgstr "முனையம்"
+
+msgid "Draw on a screenshot"
+msgstr "திரைப்பிடிப்பில் வரை"
+
+msgid "Pick a color from the screen"
+msgstr "திரையிலிருந்து நிறம் எடு"
+
+msgid "Emoji"
+msgstr "எமோஜி"
+
+msgid "On-screen keyboard"
+msgstr "திரை விசைப்பலகை"
+
+msgid "Repair the wrong keyboard language"
+msgstr "தவறான விசைப்பலகை மொழியைத் திருத்து"
+
+msgid "Open window"
+msgstr "திறந்துள்ள சாளரம்"
+
+msgid "Used last"
+msgstr "சமீபத்தியவை"
+
+msgid "Search apps, files and settings"
+msgstr "செயலிகள், கோப்புகள், அமைப்புகளைத் தேடு"
+
+msgid "Nothing found"
+msgstr "எதுவும் கிடைக்கவில்லை"
+
+msgid "Favorites"
+msgstr "விருப்பமானவை"
+
+msgid "All apps"
+msgstr "எல்லாச் செயலிகள்"
+
+msgid "Office"
+msgstr "அலுவலகம்"
+
+msgid "Media"
+msgstr "ஊடகம்"
+
+msgid "Tools"
+msgstr "கருவிகள்"
+
+msgid "System"
+msgstr "கணினி அமைப்பு"
+
+msgid "Log out"
+msgstr "வெளியேறு"
+
+msgid "Sleep"
+msgstr "உறக்கம்"
+
+msgid "Restart"
+msgstr "மறுதொடக்கம்"
+
+msgid "Shut down"
+msgstr "அணை"
+
+msgid "Network"
+msgstr "பிணையம்"
+
+msgid "Connected"
+msgstr "இணைக்கப்பட்டது"
+
+msgid "Not connected"
+msgstr "இணைப்பு இல்லை"
+
+msgid "Personal"
+msgstr "தனிப்பட்டவை"
+
+msgid "Personalize"
+msgstr "தனிப்பயனாக்கு"
+
+msgid "Light mode"
+msgstr "ஒளிப் பயன்முறை"
+
+msgid "Devices"
+msgstr "சாதனங்கள்"
+
+msgid "Display"
+msgstr "திரைக்காட்சி"
+
+msgid "Connections"
+msgstr "இணைப்புகள்"
+
+msgid "Care and tools"
+msgstr "பராமரிப்பு"
+
+msgid "About"
+msgstr "அறிமுகம்"
+
+msgid "Security"
+msgstr "பாதுகாப்பு"
+
+msgid "Processor"
+msgstr "செயலி நுண்சில்லு"
+
+msgid "Memory"
+msgstr "நினைவகம்"
+
+msgid "Free on the disk"
+msgstr "வட்டில் காலி இடம்"
+
+msgid "Battery"
+msgstr "மின்கலம்"
+
+msgid "Accessibility"
+msgstr "அணுகல்தன்மை"
+
+msgid "Mouse and touchpad"
+msgstr "சுட்டியும் தொடுதளமும்"
+
+msgid "Keyboard"
+msgstr "விசைப்பலகை"
+
+msgid "Phones and devices"
+msgstr "கைப்பேசிகள், சாதனங்கள்"
+
+msgid "Apps"
+msgstr "செயலிகள்"
+
+msgid "Storage"
+msgstr "சேமிப்பகம்"
+
+msgid "Resources"
+msgstr "வளங்கள்"
+
+msgid "Date and time"
+msgstr "தேதியும் நேரமும்"
+
+msgid "Account"
+msgstr "கணக்கு"
+
+msgid "Privacy"
+msgstr "தனியுரிமை"
+
+msgid "Accent color"
+msgstr "சிறப்பு நிறம்"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "அறிவிப்புகள் பலகையில் காத்திருக்கும். அவசரமானவை மட்டும் வழக்கம்போலத் தோன்றும்."
+
+msgid "Show messages for"
+msgstr "அறிவிப்பு காட்டும் நேரம்"
+
+msgid "System sounds"
+msgstr "கணினி ஒலிகள்"
+
+msgid "Text size"
+msgstr "எழுத்தின் அளவு"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "நிரல்களில் உள்ள எழுத்துக்கு. எல்லாவற்றையும் பெரிதாக்க, திரைக்காட்சி அமைப்பைப் பயன்படுத்துங்கள்."
+
+msgid "Pointer size"
+msgstr "சுட்டியின் அளவு"
+
+msgid "High contrast"
+msgstr "அதிக மாறுபாடு"
+
+msgid "Click a screen to change it."
+msgstr "மாற்ற விரும்பும் திரையைச் சொடுக்குங்கள்."
+
+msgid "Use this screen"
+msgstr "இந்தத் திரையைப் பயன்படுத்து"
+
+msgid "Resolution"
+msgstr "தெளிவுத்திறன்"
+
+msgid "Rotation"
+msgstr "சுழற்சி"
+
+msgid "Position"
+msgstr "இடம்"
+
+msgid "To the left"
+msgstr "இடப்புறமாக"
+
+msgid "To the right"
+msgstr "வலப்புறமாக"
+
+msgid "Mirror on every screen"
+msgstr "எல்லாத் திரைகளிலும் ஒரே காட்சி"
+
+msgid "Keep these screens as they are?"
+msgstr "திரைகள் இப்படியே இருக்கட்டுமா?"
+
+msgid "Keep"
+msgstr "வைத்திரு"
+
+msgid "Undo"
+msgstr "செயல்தவிர்"
+
+msgid "Play on"
+msgstr "ஒலிக்கும் சாதனம்"
+
+msgid "Listen with"
+msgstr "பதிவு செய்யும் சாதனம்"
+
+msgid "Microphone"
+msgstr "ஒலிவாங்கி"
+
+msgid "Volume of each app"
+msgstr "செயலிவாரியான ஒலியளவு"
+
+msgid "Pointer speed"
+msgstr "சுட்டியின் வேகம்"
+
+msgid "Left-handed"
+msgstr "இடக்கைப் பழக்கம்"
+
+msgid "Natural scrolling"
+msgstr "இயல்பான உருட்டல்"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "இயல்பான உருட்டலில், கைப்பேசியில் போலவே பக்கம் உங்கள் விரல்களைத் தொடர்ந்து நகரும்."
+
+msgid "Tap the touchpad to click"
+msgstr "சொடுக்கத் தொடுதளத்தைத் தட்டு"
+
+msgid "Languages of the keyboard"
+msgstr "விசைப்பலகை மொழிகள்"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space அவற்றுக்கிடையே மாற்றும்."
+
+msgid "Speed of a held key"
+msgstr "அழுத்திப் பிடித்த விசையின் வேகம்"
+
+msgid "Time until a held key repeats"
+msgstr "விசை மீண்டும் பதியும் முன் தாமதம்"
+
+msgid "Connect my devices"
+msgstr "என் சாதனங்களை இணை"
+
+msgid "Pair, send files, find a phone"
+msgstr "இணைசேர், கோப்பு அனுப்பு, கைப்பேசி தேடு"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "அதே பிணையத்தில் உள்ள கைப்பேசியிலோ மற்ற கணினியிலோ KDE Connect-ஐ நிறுவுங்கள். பின்னர் அறிவிப்புகள், கோப்புகள், நகலெடுத்த உரை ஆகியவை மறையாக்கப்பட்டு அவற்றுக்கிடையே செல்லும்."
+
+msgid "Turn the screen off after"
+msgstr "திரை அணையும் நேரம்"
+
+msgid "Lock after"
+msgstr "பூட்டும் நேரம்"
+
+msgid "Sleep after"
+msgstr "உறங்கும் நேரம்"
+
+msgid "Never"
+msgstr "ஒருபோதும் இல்லை"
+
+msgid "min"
+msgstr "நிமி."
+
+msgid "Web pages"
+msgstr "இணையப் பக்கங்கள்"
+
+msgid "E-mail"
+msgstr "மின்னஞ்சல்"
+
+msgid "Pictures"
+msgstr "படங்கள்"
+
+msgid "Video"
+msgstr "காணொளி"
+
+msgid "Music"
+msgstr "இசை"
+
+msgid "Text files"
+msgstr "உரைக் கோப்புகள்"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "உள்நுழையும்போது திறப்பவை"
+
+msgid "Trash"
+msgstr "குப்பைத்தொட்டி"
+
+msgid "Share resources by itself"
+msgstr "வளங்களைத் தானாகப் பகிர்"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "முன்னால் உள்ள செயலிக்கே முன்னுரிமை; மறைந்திருப்பவை ஒதுங்கி, நினைவகம் குறையும்போது அதைத் திருப்பித் தரும். மின்கலம் குறைந்தால் மின்சாரம் சேமிக்கப்படும்."
+
+msgid "All running programs"
+msgstr "இயங்கும் எல்லா நிரல்களும்"
+
+msgid "Set the clock from the internet"
+msgstr "இணையத்திலிருந்து கடிகாரத்தை அமை"
+
+msgid "Time zone"
+msgstr "நேர மண்டலம்"
+
+msgid "Change the password"
+msgstr "கடவுச்சொல்லை மாற்று"
+
+msgid "Remember recent files"
+msgstr "சமீபத்திய கோப்புகளை நினைவில் வை"
+
+msgid "Remember what was copied"
+msgstr "நகலெடுத்தவற்றை நினைவில் வை"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "இந்தக் கணினியில் மட்டும். அணைத்தால் ஏற்கனவே உள்ளவையும் அழிக்கப்படும்."
+
+msgid "Firewall"
+msgstr "தீச்சுவர்"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "நீங்கள் ஒரு நிரலின் துறையைத் திறக்காத வரை, பிணையத்தில் உள்ள யாரும் அதை அணுக முடியாது."
+
+msgid "Computer"
+msgstr "கணினி"
+
+msgid "Find a setting"
+msgstr "அமைப்பைத் தேடு"
+
+msgid "Wallpaper"
+msgstr "பின்னணிப் படம்"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "படத்தைத் தேர்ந்தெடு"
+
+msgid "Font"
+msgstr "எழுத்துரு"
+
+msgid "Round corners"
+msgstr "வளைந்த மூலைகள்"
+
+msgid "Solid bar and panels"
+msgstr "பட்டை, பலகைகளின் அடர்த்தி"
+
+msgid "Outline of the clock"
+msgstr "கடிகாரத்தின் விளிம்புக்கோடு"
+
+msgid "Clock on the desktop"
+msgstr "முகப்புத்திரையில் கடிகாரம்"
+
+msgid "12-hour clock"
+msgstr "12 மணி நேரக் கடிகாரம்"
+
+msgid "Date on the desktop"
+msgstr "முகப்புத்திரையில் தேதி"
+
+msgid "Date on the bar"
+msgstr "பட்டையில் தேதி"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "More options"
+msgstr "மேலும் விருப்பங்கள்"
+
+msgid "Make your own form"
+msgstr "உங்கள் சொந்த வடிவத்தை உருவாக்குங்கள்"
+
+msgid "Weekday"
+msgstr "கிழமை"
+
+msgid "Month"
+msgstr "மாதம்"
+
+msgid "Year"
+msgstr "ஆண்டு"
+
+msgid "Order"
+msgstr "வரிசைமுறை"
+
+msgid "Between them"
+msgstr "இடைக்குறி"
+
+msgid "Two digits for days and months"
+msgstr "நாள், மாதத்துக்கு இரண்டு இலக்கங்கள்"
+
+msgid "Seconds on the bar"
+msgstr "பட்டையில் நொடிகள்"
+
+msgid "The week starts on"
+msgstr "வாரம் தொடங்கும் நாள்"
+
+msgid "Numbers of the weeks"
+msgstr "வார எண்கள்"
+
+msgid "Years"
+msgstr "ஆண்டு முறை"
+
+msgid "When the lid closes"
+msgstr "மூடியை மூடும்போது"
+
+msgid "The power button"
+msgstr "ஆற்றல் பொத்தான்"
+
+msgid "Magnifier"
+msgstr "உருப்பெருக்கி"
+
+msgid "Delete trash after 30 days"
+msgstr "30 நாள் கழித்துக் குப்பையை அழி"
+
+msgid "Variable refresh rate"
+msgstr "மாறும் புதுப்பிப்பு வீதம்"
+
+msgid "Log me in without a password"
+msgstr "கடவுச்சொல் இன்றி உள்நுழை"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "கணினி தொடங்கிய பின் மட்டும். அதைத் தொடங்குபவர் உங்கள் கோப்புகளைப் படிக்க முடியும்."
+
+msgid "Other people"
+msgstr "பிற பயனர்கள்"
+
+msgid "My picture"
+msgstr "என் படம்"
+
+msgid "Back to the usual look"
+msgstr "வழக்கமான தோற்றத்துக்குத் திரும்பு"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "நிறங்கள், பின்னணிப் படம், பட்டை, கடிகாரம், சாளரங்கள் ஆகியவை முதல் நாளில் இருந்தபடி ஆகும்."
+
+msgid "Pointer color"
+msgstr "சுட்டியின் நிறம்"
+
+msgid "Hue"
+msgstr "வண்ணச்சாயல்"
+
+msgid "Saturation"
+msgstr "நிறச்செறிவு"
+
+msgid "Lightness"
+msgstr "வெளிர்மை"
+
+msgid "Color code"
+msgstr "நிறக் குறியீடு"
+
+msgid "Multitasking"
+msgstr "பல்பணி"
+
+msgid "Arrange windows"
+msgstr "சாளரங்களை அடுக்கு"
+
+msgid "Freely"
+msgstr "விருப்பப்படி"
+
+msgid "In halves"
+msgstr "இரு பாதிகளாக"
+
+msgid "One large"
+msgstr "ஒன்று பெரிதாக"
+
+msgid "Gap between windows"
+msgstr "சாளரங்களுக்கு இடையே இடைவெளி"
+
+msgid "Solidity of other windows"
+msgstr "மற்ற சாளரங்களின் அடர்த்தி"
+
+msgid "Colored frame"
+msgstr "வண்ணச் சட்டம்"
+
+msgid "Number of workspaces"
+msgstr "பணியிடங்களின் எண்ணிக்கை"
+
+msgid "Swipe with three fingers"
+msgstr "மூன்று விரல்களால் நகர்த்து"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T இதை மாற்றும். Super+அம்புவிசைகள் அடுக்கிய சாளரத்தை நகர்த்தும், Super+F அதை மிதக்க விடும்."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S சாளரத்தை ஒதுக்கி வைக்கும்; Super+S அதை எந்தப் பணியிடத்துக்கும் கொண்டுவந்து, மீண்டும் மறைக்கும்."
+
+msgid "Each screen has its own workspaces"
+msgstr "ஒவ்வொரு திரைக்கும் தனிப் பணியிடங்கள்"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "சுட்டி உள்ள திரை மட்டுமே மாறும். Super+` அடுத்த திரைக்குச் செல்லும், Super+O சாளரத்தை அங்கே அனுப்பும்."
+
+msgid "Made by"
+msgstr "உருவாக்கியவர்"
+
+msgid "Desktop"
+msgstr "முகப்புத்திரை"
+
+msgid "One color"
+msgstr "ஒரே நிறம்"
+
+msgid "Background color"
+msgstr "பின்னணி நிறம்"
+
+msgid "How the picture fits"
+msgstr "படம் பொருந்தும் விதம்"
+
+msgid "Fills the screen"
+msgstr "திரையை நிரப்பும்"
+
+msgid "Seen as a whole"
+msgstr "முழுப் படமும் தெரியும்"
+
+msgid "Darker"
+msgstr "மங்கலாக்கு"
+
+msgid "Next picture after"
+msgstr "அடுத்த படம் மாறும் நேரம்"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "நீங்கள் தேர்ந்த படம் உள்ள கோப்புறையிலிருந்தே படங்கள் வரும்."
+
+msgid "Icons on the desktop"
+msgstr "முகப்புத்திரைச் சின்னங்கள்"
+
+msgid "Hidden"
+msgstr "மறைந்தவை"
+
+msgid "Home folder"
+msgstr "இல்லக் கோப்புறை"
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Open with another app"
+msgstr "வேறு செயலியால் திற"
+
+msgid "Trust it and open"
+msgstr "நம்பித் திற"
+
+msgid "Rename"
+msgstr "பெயர் மாற்று"
+
+msgid "Move to trash"
+msgstr "குப்பையில் போடு"
+
+msgid "Empty the trash"
+msgstr "குப்பைத்தொட்டியைக் காலிசெய்"
+
+msgid "Eject"
+msgstr "வெளியேற்று"
+
+msgid "Properties"
+msgstr "பண்புகள்"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce சின்னங்களைப் பயன்படுத்து"
+
+msgid "Small"
+msgstr "சிறியது"
+
+msgid "Medium"
+msgstr "நடுத்தரம்"
+
+msgid "Large"
+msgstr "பெரியது"
+
+msgid "Bar"
+msgstr "பட்டை"
+
+msgid "Edge of the screen"
+msgstr "திரையின் ஓரம்"
+
+msgid "Below"
+msgstr "கீழே"
+
+msgid "Above"
+msgstr "மேலே"
+
+msgid "Apps on the bar"
+msgstr "பட்டையில் செயலிகள்"
+
+msgid "At the start"
+msgstr "தொடக்கத்தில்"
+
+msgid "In the middle"
+msgstr "நடுவில்"
+
+msgid "Hide it while it is not used"
+msgstr "பயன்படுத்தாதபோது மறை"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "சுட்டியைத் திரையின் ஓரத்துக்குக் கொண்டுசென்றால் அது திரும்ப வரும்."
+
+msgid "Names of the windows"
+msgstr "சாளரங்களின் பெயர்கள்"
+
+msgid "Date"
+msgstr "தேதி"
+
+msgid "Battery in percent"
+msgstr "மின்கலம் சதவீதத்தில்"
+
+msgid "Buttons of the windows"
+msgstr "சாளரப் பொத்தான்கள்"
+
+msgid "Left"
+msgstr "இடது"
+
+msgid "Right"
+msgstr "வலது"
+
+msgid "Shadows"
+msgstr "நிழல்கள்"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "ஓரத்துக்கு இழுத்தால் பாதித் திரையை நிரப்பு"
+
+msgid "The keyboard follows the pointer"
+msgstr "விசைப்பலகை சுட்டியைப் பின்தொடரும்"
+
+msgid "A new window opens"
+msgstr "புதிய சாளரம் திறக்கும் இடம்"
+
+msgid "In steps"
+msgstr "படிப்படியாக"
+
+msgid "Where there is room"
+msgstr "காலி இடத்தில்"
+
+msgid "At the pointer"
+msgstr "சுட்டி உள்ள இடத்தில்"
+
+msgid "Corner for messages"
+msgstr "அறிவிப்புகளுக்கான மூலை"
+
+msgid "Speed of the wheel"
+msgstr "சுட்டிச் சக்கரத்தின் வேகம்"
+
+msgid "Faster when moved quickly"
+msgstr "விரைவாக நகர்த்தினால் வேகம் கூடும்"
+
+msgid "Time for a double click"
+msgstr "இரட்டைச் சொடுக்கு நேரம்"
+
+msgid "Touchpad rests while typing"
+msgstr "தட்டச்சின்போது தொடுதளம் ஓய்வு"
+
+msgid "Both buttons are the middle one"
+msgstr "இரு பொத்தான்கள் சேர்ந்து நடுப்பொத்தான்"
+
+msgid "Number keys on after login"
+msgstr "உள்நுழைந்ததும் எண்விசைகள் இயக்கம்"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock விசையின் பணி"
+
+msgid "Change the language with"
+msgstr "மொழி மாற்றும் விசை"
+
+msgid "Shortcuts"
+msgstr "குறுக்குவிசைகள்"
+
+msgid "Choose a program for each of these keys."
+msgstr "இந்த விசைகள் ஒவ்வொன்றுக்கும் ஒரு நிரலைத் தேர்ந்தெடுங்கள்."
+
+msgid "Windows"
+msgstr "சாளரங்கள்"
+
+msgid "Workspaces and screens"
+msgstr "பணியிடங்களும் திரைகளும்"
+
+msgid "Fill the screen, or hide"
+msgstr "திரையை நிரப்பு, அல்லது மறை"
+
+msgid "Go to the window beside"
+msgstr "பக்கத்துச் சாளரத்துக்குச் செல்"
+
+msgid "Go to a workspace"
+msgstr "பணியிடத்துக்குச் செல்"
+
+msgid "Take the window to a workspace"
+msgstr "சாளரத்தைப் பணியிடத்துக்கு எடுத்துச் செல்"
+
+msgid "Go to the next screen"
+msgstr "அடுத்த திரைக்குச் செல்"
+
+msgid "Send the window to the next screen"
+msgstr "சாளரத்தை அடுத்த திரைக்கு அனுப்பு"
+
+msgid "Nothing"
+msgstr "எதுவுமில்லை"
+
+msgid "Warmth"
+msgstr "இளஞ்சூட்டு நிறம்"
+
+msgid "Night light in the evening"
+msgstr "மாலையில் இரவு ஒளி"
+
+msgid "Dark mode in the evening"
+msgstr "மாலையில் இருள் பயன்முறை"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "மாலை என்பது 18:00 முதல் 6:00 வரை."
+
+msgid "Name of this computer"
+msgstr "இந்தக் கணினியின் பெயர்"
+
+msgid "Stage"
+msgstr "மேடைத் திரை"
+
+msgid "Picture held"
+msgstr "படம் நிறுத்தப்பட்டது"
+
+msgid "Swap two screens"
+msgstr "இரு திரைகளை இடமாற்று"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "மேடைத் திரை என்பது மற்றவர்கள் பார்க்கும் திரை. பட்டை, சின்னங்கள், அறிவிப்புகள் அதில் வராது; அதன் படத்தை அசையாமல் நிறுத்தலாம்."
+
+msgid "Dark mode"
+msgstr "இருள் பயன்முறை"
+
+msgid "On"
+msgstr "இயக்கம்"
+
+msgid "Off"
+msgstr "அணைப்பு"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Screenshot"
+msgstr "திரைப்பிடிப்பு"
+
+msgid "Volume"
+msgstr "ஒலியளவு"
+
+msgid "Lock"
+msgstr "பூட்டு"
+
+msgid "Brightness"
+msgstr "ஒளிர்வு"
+
+msgid "Bluetooth"
+msgstr "புளூடூத்"
+
+msgid "Not available"
+msgstr "கிடைக்கவில்லை"
+
+msgid "Power"
+msgstr "ஆற்றல்"
+
+msgid "Saving"
+msgstr "சேமிப்பு"
+
+msgid "Balanced"
+msgstr "சமநிலை"
+
+msgid "Fast"
+msgstr "வேகம்"
+
+msgid "Just closed"
+msgstr "சற்றுமுன் மூடியவை"
+
+msgid "Timer"
+msgstr "நேரங்கணிப்பி"
+
+msgid "Focus"
+msgstr "கவனக்குவிப்பு"
+
+msgid "It counts down on the bar"
+msgstr "பட்டையில் இறங்குமுகமாக எண்ணும்"
+
+msgid "Time is up"
+msgstr "நேரம் முடிந்தது"
+
+msgid "Keep these programs as a nest"
+msgstr "இந்த நிரல்களைக் கூடாக வைத்திரு"
+
+msgid "Try it out without installing it"
+msgstr "நிறுவாமலே முயன்று பார்"
+
+msgid "Animations"
+msgstr "அசைவூட்டங்கள்"
+
+msgid "Night light"
+msgstr "இரவு ஒளி"
+
+msgid "Health"
+msgstr "உடல்நலம்"
+
+msgid "Record"
+msgstr "பதிவுசெய்"
+
+msgid "Stop"
+msgstr "நிறுத்து"
+
+msgid "Copy text"
+msgstr "உரையை நகலெடு"
+
+msgid "The battery is almost empty"
+msgstr "மின்கலம் ஏறக்குறையத் தீர்ந்துவிட்டது"
+
+msgid "Plug the computer in soon."
+msgstr "விரைவில் கணினியை மின்னேற்றியில் இணையுங்கள்."
+
+msgid "Guest"
+msgstr "விருந்தினர்"
+
+msgid "No password needed"
+msgstr "கடவுச்சொல் தேவையில்லை"
+
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+msgid "Unlock"
+msgstr "பூட்டைத் திற"
+
+msgid "Log in"
+msgstr "உள்நுழை"
+
+msgid "Good morning"
+msgstr "காலை வணக்கம்"
+
+msgid "Good afternoon"
+msgstr "மதிய வணக்கம்"
+
+msgid "Good evening"
+msgstr "மாலை வணக்கம்"
+
+msgid "AI programs"
+msgstr "AI நிரல்கள்"
+
+msgid "Let AI programs control this computer"
+msgstr "AI நிரல்கள் இந்தக் கணினியைக் கட்டுப்படுத்த அனுமதி"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "அவை MCP வழியாக இணையும். உங்கள் ஒப்புதல் இன்றி எதையும் மாற்ற முடியாது."
+
+msgid "Copy the connection"
+msgstr "இணைப்பு விவரத்தை நகலெடு"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "உங்கள் AI நிரலின் MCP அமைப்புகளில் இதை ஒட்டுங்கள்."
+
+msgid "What it may do by itself"
+msgstr "தானாகச் செய்யக்கூடியவை"
+
+msgid "Stop it now"
+msgstr "உடனே நிறுத்து"
+
+msgid "Ask first"
+msgstr "முதலில் கேள்"
+
+msgid "It asks you before everything that it does."
+msgstr "அது எதைச் செய்யும் முன்பும் உங்களிடம் கேட்கும்."
+
+msgid "Helper"
+msgstr "உதவியாளர்"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "முகப்புத்திரையைத் தானே பயன்படுத்தும்; எதையும் நிறுவும் முன் கேட்கும்."
+
+msgid "Automatic"
+msgstr "தானியங்கி"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "தானாகவே நிறுவவும் புதுப்பிக்கவும் செய்யும். எதையும் அகற்றும் முன் எப்போதும் கேட்கும்."
+
+msgid "Until {}."
+msgstr "{} வரை."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock இயக்கத்தில் உள்ளது"
+
+msgid "Notifications"
+msgstr "அறிவிப்புகள்"
+
+msgid "Airplane mode"
+msgstr "விமான முறை"
+
+msgid "Do not disturb"
+msgstr "தொந்தரவு தவிர்"
+
+msgid "No notifications"
+msgstr "அறிவிப்புகள் இல்லை"
+
+msgid "Checking…"
+msgstr "சரிபார்க்கிறது…"
+
+msgid "Same as now"
+msgstr "இப்போதுள்ளது போலவே"
+
+msgid "This file cannot be shown here"
+msgstr "இந்தக் கோப்பை இங்கே காட்ட முடியாது"
+
+msgid "The password is wrong. Try again."
+msgstr "கடவுச்சொல் தவறு. மீண்டும் முயலுங்கள்."
+
+msgid "Apps change after you log in again"
+msgstr "மீண்டும் உள்நுழைந்த பின் செயலிகள் மாறும்"
+
+msgid "New window"
+msgstr "புதிய சாளரம்"
+
+msgid "Keep on the bar"
+msgstr "பட்டையில் பொருத்து"
+
+msgid "Remove from the bar"
+msgstr "பட்டையிலிருந்து நீக்கு"
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "No open windows"
+msgstr "திறந்த சாளரங்கள் இல்லை"
+
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+msgid "Size of everything on the screen"
+msgstr "திரையில் அனைத்தின் அளவு"
+
+msgid "Printers"
+msgstr "அச்சுப்பொறிகள்"
+
+msgid "Files"
+msgstr "கோப்புகள்"
+
+msgid "Updates"
+msgstr "புதுப்பிப்புகள்"
+
+msgid "Copy"
+msgstr "நகலெடு"
+
+msgid "Only in this version"
+msgstr "இந்தப் பதிப்பில் மட்டும்"
+
+msgid "Only in the file of today"
+msgstr "இன்றைய கோப்பில் மட்டும்"
+
+msgid "It did not work: {}"
+msgstr "வேலை செய்யவில்லை: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "இதற்கு முழு Undora OS, அதாவது “undora” தொகுப்பு தேவை. இங்கே அதன் முகப்புத்திரைச் சூழல் மட்டுமே நிறுவப்பட்டுள்ளது."
+
+msgid "Install"
+msgstr "நிறுவு"
+
+msgid "Not now"
+msgstr "இப்போது வேண்டாம்"
+
+msgid "Installing {} …"
+msgstr "{} நிறுவப்படுகிறது …"
+
+msgid "{} is ready"
+msgstr "{} தயார்"
+
+msgid "There is no network"
+msgstr "பிணையம் இல்லை"
+
+msgid "Select the text first, then press the keys again"
+msgstr "முதலில் உரையைத் தேர்ந்தெடுத்து, பிறகு விசைகளை மீண்டும் அழுத்துங்கள்"
+
+msgid "Text copied"
+msgstr "உரை நகலெடுக்கப்பட்டது"
+
+msgid "Nothing was copied yet"
+msgstr "இன்னும் எதுவும் நகலெடுக்கப்படவில்லை"
+
+msgid "No text was found there"
+msgstr "அங்கே எந்த உரையும் கிடைக்கவில்லை"
+
+msgid "Color copied"
+msgstr "நிறம் நகலெடுக்கப்பட்டது"
+
+msgid "Picture saved and copied"
+msgstr "படம் சேமிக்கப்பட்டு நகலெடுக்கப்பட்டது"
+
+msgid "Recording saved"
+msgstr "பதிவு சேமிக்கப்பட்டது"
+
+msgid "Send to a phone"
+msgstr "கைப்பேசிக்கு அனுப்பு"
+
+msgid "Scan this with the camera of the phone"
+msgstr "கைப்பேசியின் கேமராவால் இதை வருடுங்கள்"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "இரண்டும் ஒரே பிணையத்தில் இருக்க வேண்டும். ஒருமுறை மட்டும், 10 நிமிடங்களுக்குச் செல்லும்."
+
+msgid "“{}” was sent"
+msgstr "“{}” அனுப்பப்பட்டது"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” என்பது Windows-க்கான நிரல். இதுபோன்ற பலவற்றை Undora, Wine மூலம் திறக்கும்; அதற்குச் சுமார் 1 GB தேவை.\n\nநீங்கள் நம்புபவர்கள் தரும் நிரல்களை மட்டுமே திறவுங்கள்."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} மொழியில் தட்டச்சு செய்ய இன்னொரு நிரல் தேவை. நிறுவலாமா?"
+
+msgid "Undora tools"
+msgstr "Undora கருவிகள்"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "புதிய கடவுச்சொல்லைத் தேர்ந்தெடுங்கள். அதன் பிறகு கணினி பழையதைக் கேட்கும்."
+
+msgid "The password is changed"
+msgstr "கடவுச்சொல் மாற்றப்பட்டது"
+
+msgid "The same again"
+msgstr "மீண்டும் அதையே"
+
+msgid "The two passwords are not the same"
+msgstr "இரு கடவுச்சொற்களும் பொருந்தவில்லை"
+
+msgid "Continue"
+msgstr "தொடர்"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "இணைய இணைப்பு இல்லை. கணினியை இணைத்துவிட்டு மீண்டும் முயலுங்கள்."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "வட்டு நிறைந்துவிட்டது. இனி தேவையில்லாத கோப்புகளை அழித்துவிட்டு மீண்டும் முயலுங்கள்."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "வேறொரு நிறுவல் அல்லது புதுப்பிப்பு இன்னும் நடக்கிறது. சில நிமிடங்கள் கழித்து முயலுங்கள்."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "வட்டைப் படிக்கவோ எழுதவோ முடியவில்லை. அதை மீண்டும் செருகிவிட்டு இன்னொருமுறை முயலுங்கள்."
+
+msgid "What the system says"
+msgstr "கணினி தரும் செய்தி"
+
+msgid "Choose a password first"
+msgstr "முதலில் கடவுச்சொல்லைத் தேர்ந்தெடுங்கள்"

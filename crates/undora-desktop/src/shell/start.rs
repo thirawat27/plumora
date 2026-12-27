@@ -224,7 +224,7 @@ impl Shell {
             ui.painter().icon(sign.center(), 18.0, icon, color);
             let text = rect(place.min.x + 40.0, place.min.y, column.width() - 48.0, place.height());
             let text = self.turn(place, text);
-            self.write(ui, text, self.say(shelf.name()), TextStyle::new(13.5).max_lines(1), color);
+            self.label(ui, text, self.say(shelf.name()), TextStyle::new(13.5).max_lines(1), color);
             if r.clicked {
                 self.shelf = shelf;
                 self.search.clear();

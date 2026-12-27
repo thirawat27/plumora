@@ -23,4 +23,21 @@ mod tests {
         assert!(texts > 300, "{texts}");
         assert!(old.is_empty(), "run `cargo plumora words` for {old:?}");
     }
+
+    #[test]
+    fn every_language_has_every_text() {
+        let gaps = WORDS.gaps(&project()).unwrap();
+        assert!(gaps.is_empty(), "{} texts are not translated:\n{}", gaps.len(), gaps.join("\n"));
+    }
+
+    #[test]
+    fn programs_have_a_name_in_every_language() {
+        let files = [
+            ("files/usr/share/undora/applications", "\nName[{}]="),
+            ("files/etc/xdg/undora/Thunar/uca.xml", "<name xml:lang=\"{}\">"),
+            ("files/usr/share/polkit-1/actions", "<message xml:lang=\"{}\">"),
+        ];
+        let nameless = WORDS.nameless(&project(), &files).unwrap();
+        assert!(nameless.is_empty(), "{}", nameless.join("\n"));
+    }
 }

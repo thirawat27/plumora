@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mr\n"
+
+msgid "In a row"
+msgstr "एका रांगेत"
+
+msgid "One at a time"
+msgstr "एका वेळी एक"
+
+msgid "Corner of the screen opens all windows"
+msgstr "स्क्रीनचा कोपरा सर्व विंडो दाखवतो"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "पॉइंटर वरच्या डाव्या कोपऱ्यात न्या."
+
+msgid "Faster pictures in games"
+msgstr "गेममध्ये अधिक जलद चित्र"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "स्क्रीन व्यापणारा गेम आता स्क्रीनची वाट पाहत नाही. चित्र फाटल्यासारखे दिसू शकते."
+
+msgid "Frosted glass"
+msgstr "धूसर काच"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "पट्टी आणि पॅनेल जितके कमी गडद, तितका वॉलपेपर त्यांतून अधिक दिसतो."
+
+msgid "Accent color from the wallpaper"
+msgstr "वॉलपेपरमधील ॲक्सेंट रंग"
+
+msgid "Open the apps of the last time again"
+msgstr "मागच्या वेळची ॲप पुन्हा उघडा"
+
+msgid "Start menu"
+msgstr "स्टार्ट मेनू"
+
+msgid "Panel with switches and calendar"
+msgstr "स्विच आणि दिनदर्शिकेचे पॅनेल"
+
+msgid "All windows"
+msgstr "सर्व विंडो"
+
+msgid "Next window"
+msgstr "पुढची विंडो"
+
+msgid "Fill a half or a quarter"
+msgstr "अर्धा किंवा पाव भाग भरा"
+
+msgid "Let a window float"
+msgstr "विंडो तरंगू द्या"
+
+msgid "Put a window aside, show it again"
+msgstr "विंडो बाजूला ठेवा, पुन्हा दाखवा"
+
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+msgid "Draw on a screenshot"
+msgstr "स्क्रीनशॉटवर रेखाटा"
+
+msgid "Pick a color from the screen"
+msgstr "स्क्रीनवरून रंग निवडा"
+
+msgid "Emoji"
+msgstr "इमोजी"
+
+msgid "On-screen keyboard"
+msgstr "स्क्रीनवरील कीबोर्ड"
+
+msgid "Repair the wrong keyboard language"
+msgstr "चुकीची कीबोर्ड भाषा दुरुस्त करा"
+
+msgid "Open window"
+msgstr "उघडी विंडो"
+
+msgid "Used last"
+msgstr "अलीकडे वापरलेले"
+
+msgid "Search apps, files and settings"
+msgstr "ॲप, फाइल आणि सेटिंग्ज शोधा"
+
+msgid "Nothing found"
+msgstr "काहीही सापडले नाही"
+
+msgid "Favorites"
+msgstr "आवडते"
+
+msgid "All apps"
+msgstr "सर्व ॲप"
+
+msgid "Office"
+msgstr "ऑफिस"
+
+msgid "Media"
+msgstr "मीडिया"
+
+msgid "Tools"
+msgstr "साधने"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "Sleep"
+msgstr "स्लीप"
+
+msgid "Restart"
+msgstr "पुन्हा सुरू करा"
+
+msgid "Shut down"
+msgstr "बंद करा"
+
+msgid "Network"
+msgstr "नेटवर्क"
+
+msgid "Connected"
+msgstr "जोडलेले"
+
+msgid "Not connected"
+msgstr "जोडलेले नाही"
+
+msgid "Personal"
+msgstr "वैयक्तिक"
+
+msgid "Personalize"
+msgstr "वैयक्तिकृत करा"
+
+msgid "Light mode"
+msgstr "लाइट मोड"
+
+msgid "Devices"
+msgstr "उपकरणे"
+
+msgid "Display"
+msgstr "डिस्प्ले"
+
+msgid "Connections"
+msgstr "जोडण्या"
+
+msgid "Care and tools"
+msgstr "देखभाल आणि साधने"
+
+msgid "About"
+msgstr "माहिती"
+
+msgid "Security"
+msgstr "सुरक्षा"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Memory"
+msgstr "मेमरी"
+
+msgid "Free on the disk"
+msgstr "डिस्कवरील मोकळी जागा"
+
+msgid "Battery"
+msgstr "बॅटरी"
+
+msgid "Accessibility"
+msgstr "सुलभता"
+
+msgid "Mouse and touchpad"
+msgstr "माउस आणि टचपॅड"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+msgid "Phones and devices"
+msgstr "फोन आणि उपकरणे"
+
+msgid "Apps"
+msgstr "ॲप"
+
+msgid "Storage"
+msgstr "स्टोरेज"
+
+msgid "Resources"
+msgstr "संसाधने"
+
+msgid "Date and time"
+msgstr "तारीख आणि वेळ"
+
+msgid "Account"
+msgstr "खाते"
+
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+msgid "Accent color"
+msgstr "ॲक्सेंट रंग"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "सूचना पॅनेलमध्ये थांबतात. तातडीच्या सूचना तरीही दिसतात."
+
+msgid "Show messages for"
+msgstr "सूचना दाखवण्याचा काळ"
+
+msgid "System sounds"
+msgstr "सिस्टमचे आवाज"
+
+msgid "Text size"
+msgstr "मजकुराचा आकार"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "प्रोग्राममधील मजकुरासाठी. सर्वकाही मोठे करण्यासाठी डिस्प्ले वापरा."
+
+msgid "Pointer size"
+msgstr "पॉइंटरचा आकार"
+
+msgid "High contrast"
+msgstr "उच्च कॉन्ट्रास्ट"
+
+msgid "Click a screen to change it."
+msgstr "बदलण्यासाठी स्क्रीनवर क्लिक करा."
+
+msgid "Use this screen"
+msgstr "ही स्क्रीन वापरा"
+
+msgid "Resolution"
+msgstr "रिझोल्यूशन"
+
+msgid "Rotation"
+msgstr "फिरवणे"
+
+msgid "Position"
+msgstr "स्थान"
+
+msgid "To the left"
+msgstr "डावीकडे"
+
+msgid "To the right"
+msgstr "उजवीकडे"
+
+msgid "Mirror on every screen"
+msgstr "सर्व स्क्रीनवर तेच चित्र"
+
+msgid "Keep these screens as they are?"
+msgstr "स्क्रीन अशाच ठेवायच्या?"
+
+msgid "Keep"
+msgstr "ठेवा"
+
+msgid "Undo"
+msgstr "पूर्ववत करा"
+
+msgid "Play on"
+msgstr "आवाज यावर वाजवा"
+
+msgid "Listen with"
+msgstr "आवाज यातून घ्या"
+
+msgid "Microphone"
+msgstr "मायक्रोफोन"
+
+msgid "Volume of each app"
+msgstr "प्रत्येक ॲपचा आवाज"
+
+msgid "Pointer speed"
+msgstr "पॉइंटरचा वेग"
+
+msgid "Left-handed"
+msgstr "डावखुऱ्यांसाठी"
+
+msgid "Natural scrolling"
+msgstr "नैसर्गिक स्क्रोलिंग"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "नैसर्गिक स्क्रोलिंगमध्ये पान फोनप्रमाणे बोटांसोबत सरकते."
+
+msgid "Tap the touchpad to click"
+msgstr "क्लिकसाठी टचपॅडवर टॅप करा"
+
+msgid "Languages of the keyboard"
+msgstr "कीबोर्डच्या भाषा"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space ने त्या बदलतात."
+
+msgid "Speed of a held key"
+msgstr "कळ दाबून ठेवल्यावरचा वेग"
+
+msgid "Time until a held key repeats"
+msgstr "कळ पुन्हा उमटण्यापूर्वीचा वेळ"
+
+msgid "Connect my devices"
+msgstr "माझी उपकरणे जोडा"
+
+msgid "Pair, send files, find a phone"
+msgstr "पेअर करा, फाइल पाठवा, फोन शोधा"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "त्याच नेटवर्कमधील फोनवर किंवा दुसऱ्या संगणकावर KDE Connect इन्स्टॉल करा. मग सूचना, फाइल आणि कॉपी केलेला मजकूर एन्क्रिप्ट होऊन एकमेकांकडे जातात."
+
+msgid "Turn the screen off after"
+msgstr "स्क्रीन बंद करण्याचा वेळ"
+
+msgid "Lock after"
+msgstr "लॉक होण्याचा वेळ"
+
+msgid "Sleep after"
+msgstr "स्लीप होण्याचा वेळ"
+
+msgid "Never"
+msgstr "कधीच नाही"
+
+msgid "min"
+msgstr "मि."
+
+msgid "Web pages"
+msgstr "वेब पेज"
+
+msgid "E-mail"
+msgstr "ई-मेल"
+
+msgid "Pictures"
+msgstr "चित्रे"
+
+msgid "Video"
+msgstr "व्हिडिओ"
+
+msgid "Music"
+msgstr "संगीत"
+
+msgid "Text files"
+msgstr "मजकूर फाइल"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "लॉग इन करताना उघडा"
+
+msgid "Trash"
+msgstr "कचरापेटी"
+
+msgid "Share resources by itself"
+msgstr "संसाधने आपोआप वाटा"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "समोरच्या ॲपला प्राधान्य मिळते, लपलेली ॲप मागे सरतात आणि मेमरी कमी पडल्यास ती परत देतात. बॅटरी कमी असल्यास ऊर्जा वाचवली जाते."
+
+msgid "All running programs"
+msgstr "चालू असलेले सर्व प्रोग्राम"
+
+msgid "Set the clock from the internet"
+msgstr "घड्याळ इंटरनेटवरून लावा"
+
+msgid "Time zone"
+msgstr "वेळ क्षेत्र"
+
+msgid "Change the password"
+msgstr "पासवर्ड बदला"
+
+msgid "Remember recent files"
+msgstr "अलीकडील फाइल लक्षात ठेवा"
+
+msgid "Remember what was copied"
+msgstr "कॉपी केलेले लक्षात ठेवा"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "फक्त या संगणकावर. हे बंद केल्यास आधीचेही हटवले जाते."
+
+msgid "Firewall"
+msgstr "फायरवॉल"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "तुम्ही पोर्ट उघडल्याशिवाय नेटवर्कमधील कोणीही या संगणकावरील प्रोग्रामपर्यंत पोहोचत नाही."
+
+msgid "Computer"
+msgstr "संगणक"
+
+msgid "Find a setting"
+msgstr "सेटिंग शोधा"
+
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+msgid "Undora"
+msgstr "Undora चे"
+
+msgid "Choose a picture"
+msgstr "चित्र निवडा"
+
+msgid "Font"
+msgstr "फॉन्ट"
+
+msgid "Round corners"
+msgstr "गोलाकार कोपरे"
+
+msgid "Solid bar and panels"
+msgstr "पट्टी आणि पॅनेलचा गडदपणा"
+
+msgid "Outline of the clock"
+msgstr "घड्याळाची बाह्यरेषा"
+
+msgid "Clock on the desktop"
+msgstr "डेस्कटॉपवर घड्याळ"
+
+msgid "12-hour clock"
+msgstr "12 तासांचे घड्याळ"
+
+msgid "Date on the desktop"
+msgstr "डेस्कटॉपवरील तारीख"
+
+msgid "Date on the bar"
+msgstr "पट्टीवरील तारीख"
+
+msgid "Search"
+msgstr "शोधा"
+
+msgid "More options"
+msgstr "अधिक पर्याय"
+
+msgid "Make your own form"
+msgstr "स्वतःचे स्वरूप बनवा"
+
+msgid "Weekday"
+msgstr "वार"
+
+msgid "Month"
+msgstr "महिना"
+
+msgid "Year"
+msgstr "वर्ष"
+
+msgid "Order"
+msgstr "क्रम"
+
+msgid "Between them"
+msgstr "मधील चिन्ह"
+
+msgid "Two digits for days and months"
+msgstr "दिवस व महिना दोन अंकी"
+
+msgid "Seconds on the bar"
+msgstr "पट्टीवर सेकंद"
+
+msgid "The week starts on"
+msgstr "आठवड्याचा पहिला दिवस"
+
+msgid "Numbers of the weeks"
+msgstr "आठवड्यांचे क्रमांक"
+
+msgid "Years"
+msgstr "वर्षांची गणना"
+
+msgid "When the lid closes"
+msgstr "झाकण बंद केल्यावर"
+
+msgid "The power button"
+msgstr "पॉवर बटण"
+
+msgid "Magnifier"
+msgstr "भिंग"
+
+msgid "Delete trash after 30 days"
+msgstr "30 दिवसांनी कचरापेटी रिकामी करा"
+
+msgid "Variable refresh rate"
+msgstr "बदलता रिफ्रेश रेट"
+
+msgid "Log me in without a password"
+msgstr "पासवर्डशिवाय लॉग इन करा"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "फक्त संगणक सुरू झाल्यावर. तो सुरू करणारा कोणीही तुमच्या फाइल वाचू शकतो."
+
+msgid "Other people"
+msgstr "इतर वापरकर्ते"
+
+msgid "My picture"
+msgstr "माझे चित्र"
+
+msgid "Back to the usual look"
+msgstr "नेहमीच्या स्वरूपावर परत"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "रंग, वॉलपेपर, पट्टी, घड्याळ आणि विंडो पहिल्या दिवशी होत्या तशा होतील."
+
+msgid "Pointer color"
+msgstr "पॉइंटरचा रंग"
+
+msgid "Hue"
+msgstr "रंगछटा"
+
+msgid "Saturation"
+msgstr "रंगाची तीव्रता"
+
+msgid "Lightness"
+msgstr "उजळपणा"
+
+msgid "Color code"
+msgstr "रंग कोड"
+
+msgid "Multitasking"
+msgstr "मल्टिटास्किंग"
+
+msgid "Arrange windows"
+msgstr "विंडोची मांडणी"
+
+msgid "Freely"
+msgstr "मोकळी"
+
+msgid "In halves"
+msgstr "अर्ध्या भागांत"
+
+msgid "One large"
+msgstr "एक मोठी"
+
+msgid "Gap between windows"
+msgstr "विंडोमधील अंतर"
+
+msgid "Solidity of other windows"
+msgstr "इतर विंडोचा गडदपणा"
+
+msgid "Colored frame"
+msgstr "रंगीत चौकट"
+
+msgid "Number of workspaces"
+msgstr "कार्यक्षेत्रांची संख्या"
+
+msgid "Swipe with three fingers"
+msgstr "तीन बोटांनी स्वाइप करा"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ने हे बदलते. Super+बाण कळा मांडलेली विंडो हलवतात, Super+F तिला तरंगू देते."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S विंडो बाजूला ठेवते, Super+S तिला कोणत्याही कार्यक्षेत्रावर आणते आणि पुन्हा लपवते."
+
+msgid "Each screen has its own workspaces"
+msgstr "प्रत्येक स्क्रीनची स्वतःची कार्यक्षेत्रे"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "फक्त पॉइंटर असलेली स्क्रीन बदलते. Super+` पुढच्या स्क्रीनवर जाते, Super+O विंडो तिथे पाठवते."
+
+msgid "Made by"
+msgstr "निर्माते"
+
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+msgid "One color"
+msgstr "एकच रंग"
+
+msgid "Background color"
+msgstr "पार्श्वभूमीचा रंग"
+
+msgid "How the picture fits"
+msgstr "चित्र कसे बसवावे"
+
+msgid "Fills the screen"
+msgstr "स्क्रीन भरते"
+
+msgid "Seen as a whole"
+msgstr "पूर्ण दिसते"
+
+msgid "Darker"
+msgstr "अधिक गडद"
+
+msgid "Next picture after"
+msgstr "चित्र बदलण्याचा काळ"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "चित्रे तुमच्या स्वतःच्या चित्राच्या फोल्डरमधून येतात."
+
+msgid "Icons on the desktop"
+msgstr "डेस्कटॉपवरील आयकॉन"
+
+msgid "Hidden"
+msgstr "लपवलेले"
+
+msgid "Home folder"
+msgstr "होम फोल्डर"
+
+msgid "Open"
+msgstr "उघडा"
+
+msgid "Open with another app"
+msgstr "दुसऱ्या ॲपने उघडा"
+
+msgid "Trust it and open"
+msgstr "विश्वास ठेवून उघडा"
+
+msgid "Rename"
+msgstr "नाव बदला"
+
+msgid "Move to trash"
+msgstr "कचरापेटीत टाका"
+
+msgid "Empty the trash"
+msgstr "कचरापेटी रिकामी करा"
+
+msgid "Eject"
+msgstr "बाहेर काढा"
+
+msgid "Properties"
+msgstr "गुणधर्म"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce चे आयकॉन वापरा"
+
+msgid "Small"
+msgstr "लहान"
+
+msgid "Medium"
+msgstr "मध्यम"
+
+msgid "Large"
+msgstr "मोठा"
+
+msgid "Bar"
+msgstr "पट्टी"
+
+msgid "Edge of the screen"
+msgstr "स्क्रीनची कड"
+
+msgid "Below"
+msgstr "खाली"
+
+msgid "Above"
+msgstr "वर"
+
+msgid "Apps on the bar"
+msgstr "पट्टीवरील ॲप"
+
+msgid "At the start"
+msgstr "सुरुवातीला"
+
+msgid "In the middle"
+msgstr "मध्यभागी"
+
+msgid "Hide it while it is not used"
+msgstr "वापरात नसताना लपवा"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "पॉइंटर स्क्रीनच्या कडेला न्या, ती परत येईल."
+
+msgid "Names of the windows"
+msgstr "विंडोंची नावे"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Battery in percent"
+msgstr "बॅटरी टक्केवारीत"
+
+msgid "Buttons of the windows"
+msgstr "विंडोची बटणे"
+
+msgid "Left"
+msgstr "डावीकडे"
+
+msgid "Right"
+msgstr "उजवीकडे"
+
+msgid "Shadows"
+msgstr "सावल्या"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "कडेला ओढल्यावर अर्धा भाग भरा"
+
+msgid "The keyboard follows the pointer"
+msgstr "कीबोर्ड पॉइंटरमागे जातो"
+
+msgid "A new window opens"
+msgstr "नवी विंडो उघडण्याची जागा"
+
+msgid "In steps"
+msgstr "पायरीपायरीने"
+
+msgid "Where there is room"
+msgstr "जिथे जागा असेल"
+
+msgid "At the pointer"
+msgstr "पॉइंटरजवळ"
+
+msgid "Corner for messages"
+msgstr "सूचनांचा कोपरा"
+
+msgid "Speed of the wheel"
+msgstr "चाकाचा वेग"
+
+msgid "Faster when moved quickly"
+msgstr "वेगाने हलवल्यास अधिक जलद"
+
+msgid "Time for a double click"
+msgstr "डबल क्लिकसाठी वेळ"
+
+msgid "Touchpad rests while typing"
+msgstr "टाइप करताना टचपॅड बंद"
+
+msgid "Both buttons are the middle one"
+msgstr "दोन्ही बटणे मिळून मधले बटण"
+
+msgid "Number keys on after login"
+msgstr "लॉग इननंतर अंक कळा सुरू"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock चे काम"
+
+msgid "Change the language with"
+msgstr "भाषा बदलण्याची कळ"
+
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+msgid "Choose a program for each of these keys."
+msgstr "या प्रत्येक कळेसाठी प्रोग्राम निवडा."
+
+msgid "Windows"
+msgstr "विंडो"
+
+msgid "Workspaces and screens"
+msgstr "कार्यक्षेत्रे आणि स्क्रीन"
+
+msgid "Fill the screen, or hide"
+msgstr "स्क्रीन भरा किंवा लपवा"
+
+msgid "Go to the window beside"
+msgstr "शेजारच्या विंडोवर जा"
+
+msgid "Go to a workspace"
+msgstr "कार्यक्षेत्रावर जा"
+
+msgid "Take the window to a workspace"
+msgstr "विंडो कार्यक्षेत्रावर न्या"
+
+msgid "Go to the next screen"
+msgstr "पुढच्या स्क्रीनवर जा"
+
+msgid "Send the window to the next screen"
+msgstr "विंडो पुढच्या स्क्रीनवर पाठवा"
+
+msgid "Nothing"
+msgstr "काहीही नाही"
+
+msgid "Warmth"
+msgstr "उबदारपणा"
+
+msgid "Night light in the evening"
+msgstr "संध्याकाळी रात्रीचा प्रकाश"
+
+msgid "Dark mode in the evening"
+msgstr "संध्याकाळी डार्क मोड"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "संध्याकाळ 18:00 ते 6:00 पर्यंत असते."
+
+msgid "Name of this computer"
+msgstr "या संगणकाचे नाव"
+
+msgid "Stage"
+msgstr "स्टेज"
+
+msgid "Picture held"
+msgstr "चित्र थांबवले"
+
+msgid "Swap two screens"
+msgstr "दोन स्क्रीनची अदलाबदल करा"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "स्टेज म्हणजे इतर पाहतात ती स्क्रीन. पट्टी, आयकॉन आणि सूचना तिथे येत नाहीत आणि तिचे चित्र थांबवून ठेवता येते."
+
+msgid "Dark mode"
+msgstr "डार्क मोड"
+
+msgid "On"
+msgstr "चालू"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Volume"
+msgstr "आवाज"
+
+msgid "Lock"
+msgstr "लॉक करा"
+
+msgid "Brightness"
+msgstr "प्रखरता"
+
+msgid "Bluetooth"
+msgstr "ब्लूटूथ"
+
+msgid "Not available"
+msgstr "उपलब्ध नाही"
+
+msgid "Power"
+msgstr "पॉवर"
+
+msgid "Saving"
+msgstr "बचत"
+
+msgid "Balanced"
+msgstr "संतुलित"
+
+msgid "Fast"
+msgstr "वेगवान"
+
+msgid "Just closed"
+msgstr "नुकतेच बंद केलेले"
+
+msgid "Timer"
+msgstr "टायमर"
+
+msgid "Focus"
+msgstr "फोकस"
+
+msgid "It counts down on the bar"
+msgstr "पट्टीवर उलट मोजणी होते"
+
+msgid "Time is up"
+msgstr "वेळ संपली"
+
+msgid "Keep these programs as a nest"
+msgstr "हे प्रोग्राम गट म्हणून लक्षात ठेवा"
+
+msgid "Try it out without installing it"
+msgstr "इन्स्टॉल न करता वापरून पाहा"
+
+msgid "Animations"
+msgstr "ॲनिमेशन"
+
+msgid "Night light"
+msgstr "रात्रीचा प्रकाश"
+
+msgid "Health"
+msgstr "आरोग्य"
+
+msgid "Record"
+msgstr "रेकॉर्ड करा"
+
+msgid "Stop"
+msgstr "थांबवा"
+
+msgid "Copy text"
+msgstr "मजकूर कॉपी करा"
+
+msgid "The battery is almost empty"
+msgstr "बॅटरी जवळजवळ संपली आहे"
+
+msgid "Plug the computer in soon."
+msgstr "संगणक लवकरच चार्जिंगला लावा."
+
+msgid "Guest"
+msgstr "पाहुणा"
+
+msgid "No password needed"
+msgstr "पासवर्ड आवश्यक नाही"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Unlock"
+msgstr "अनलॉक करा"
+
+msgid "Log in"
+msgstr "लॉग इन करा"
+
+msgid "Good morning"
+msgstr "शुभ सकाळ"
+
+msgid "Good afternoon"
+msgstr "शुभ दुपार"
+
+msgid "Good evening"
+msgstr "शुभ संध्याकाळ"
+
+msgid "AI programs"
+msgstr "AI प्रोग्राम"
+
+msgid "Let AI programs control this computer"
+msgstr "AI प्रोग्रामना हा संगणक चालवू द्या"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "ते MCP द्वारे जोडले जातात. तुमच्या होकाराशिवाय ते काहीही बदलू शकत नाहीत."
+
+msgid "Copy the connection"
+msgstr "जोडणी कॉपी करा"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "ती तुमच्या AI प्रोग्रामच्या MCP सेटिंग्जमध्ये पेस्ट करा."
+
+msgid "What it may do by itself"
+msgstr "ते स्वतःहून काय करू शकते"
+
+msgid "Stop it now"
+msgstr "आत्ताच थांबवा"
+
+msgid "Ask first"
+msgstr "आधी विचारा"
+
+msgid "It asks you before everything that it does."
+msgstr "ते प्रत्येक कृतीआधी तुम्हाला विचारते."
+
+msgid "Helper"
+msgstr "सहाय्यक"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ते स्वतः डेस्कटॉप वापरते आणि काही इन्स्टॉल करण्याआधी विचारते."
+
+msgid "Automatic"
+msgstr "स्वयंचलित"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "ते स्वतः इन्स्टॉल आणि अपडेटही करते. काही काढण्याआधी नेहमी विचारते."
+
+msgid "Until {}."
+msgstr "{} पर्यंत."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock सुरू आहे"
+
+msgid "Notifications"
+msgstr "सूचना"
+
+msgid "Airplane mode"
+msgstr "विमान मोड"
+
+msgid "Do not disturb"
+msgstr "व्यत्यय आणू नका"
+
+msgid "No notifications"
+msgstr "कोणतीही सूचना नाही"
+
+msgid "Checking…"
+msgstr "तपासत आहे…"
+
+msgid "Same as now"
+msgstr "आताच्या फाइलसारखीच"
+
+msgid "This file cannot be shown here"
+msgstr "ही फाइल इथे दाखवता येत नाही"
+
+msgid "The password is wrong. Try again."
+msgstr "पासवर्ड चुकीचा आहे. पुन्हा प्रयत्न करा."
+
+msgid "Apps change after you log in again"
+msgstr "पुन्हा लॉग इन केल्यावर ॲप बदलतील"
+
+msgid "New window"
+msgstr "नवी विंडो"
+
+msgid "Keep on the bar"
+msgstr "पट्टीवर ठेवा"
+
+msgid "Remove from the bar"
+msgstr "पट्टीवरून काढा"
+
+msgid "Close"
+msgstr "बंद करा"
+
+msgid "No open windows"
+msgstr "उघडी विंडो नाही"
+
+msgid "Settings"
+msgstr "सेटिंग्ज"
+
+msgid "Size of everything on the screen"
+msgstr "स्क्रीनवरील सर्वकाहीचा आकार"
+
+msgid "Printers"
+msgstr "प्रिंटर"
+
+msgid "Files"
+msgstr "फाइल"
+
+msgid "Updates"
+msgstr "अपडेट"
+
+msgid "Copy"
+msgstr "कॉपी करा"
+
+msgid "Only in this version"
+msgstr "फक्त या आवृत्तीत"
+
+msgid "Only in the file of today"
+msgstr "फक्त आजच्या फाइलमध्ये"
+
+msgid "It did not work: {}"
+msgstr "हे जमले नाही: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "यासाठी संपूर्ण Undora OS म्हणजे „undora“ पॅकेज हवे. इथे त्याचा फक्त डेस्कटॉप इन्स्टॉल आहे."
+
+msgid "Install"
+msgstr "इन्स्टॉल करा"
+
+msgid "Not now"
+msgstr "आत्ता नको"
+
+msgid "Installing {} …"
+msgstr "{} इन्स्टॉल होत आहे …"
+
+msgid "{} is ready"
+msgstr "{} तयार आहे"
+
+msgid "There is no network"
+msgstr "नेटवर्क नाही"
+
+msgid "Select the text first, then press the keys again"
+msgstr "आधी मजकूर निवडा, मग कळा पुन्हा दाबा"
+
+msgid "Text copied"
+msgstr "मजकूर कॉपी झाला"
+
+msgid "Nothing was copied yet"
+msgstr "अजून काहीही कॉपी केलेले नाही"
+
+msgid "No text was found there"
+msgstr "तिथे मजकूर सापडला नाही"
+
+msgid "Color copied"
+msgstr "रंग कॉपी झाला"
+
+msgid "Picture saved and copied"
+msgstr "चित्र जतन करून कॉपी केले"
+
+msgid "Recording saved"
+msgstr "रेकॉर्डिंग जतन झाले"
+
+msgid "Send to a phone"
+msgstr "फोनवर पाठवा"
+
+msgid "Scan this with the camera of the phone"
+msgstr "हे फोनच्या कॅमेऱ्याने स्कॅन करा"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "दोन्ही एकाच नेटवर्कमध्ये हवेत. हे एकदाच, 10 मिनिटे चालते."
+
+msgid "“{}” was sent"
+msgstr "„{}“ पाठवले"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ हा Windows साठीचा प्रोग्राम आहे. Undora असे अनेक प्रोग्राम Wine ने उघडू शकते, ज्याला सुमारे 1 GB लागते.\n\nफक्त विश्वासू लोकांकडून आलेले प्रोग्राम उघडा."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} मध्ये टाइप करण्यासाठी आणखी एक प्रोग्राम लागतो. इन्स्टॉल करायचा?"
+
+msgid "Undora tools"
+msgstr "Undora साधने"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "नवा पासवर्ड निवडा. त्यानंतर सिस्टम जुना पासवर्ड विचारते."
+
+msgid "The password is changed"
+msgstr "पासवर्ड बदलला आहे"
+
+msgid "The same again"
+msgstr "तोच पुन्हा"
+
+msgid "The two passwords are not the same"
+msgstr "दोन्ही पासवर्ड सारखे नाहीत"
+
+msgid "Continue"
+msgstr "पुढे"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "इंटरनेटशी जोडणी नाही. संगणक जोडा आणि पुन्हा प्रयत्न करा."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "डिस्क भरली आहे. नको असलेल्या फाइल हटवा आणि पुन्हा प्रयत्न करा."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "दुसरे इन्स्टॉलेशन किंवा अपडेट अजून चालू आहे. काही मिनिटांनी पुन्हा प्रयत्न करा."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "डिस्क वाचता किंवा लिहिता आली नाही. ती पुन्हा लावा आणि परत प्रयत्न करा."
+
+msgid "What the system says"
+msgstr "सिस्टम काय सांगते"
+
+msgid "Choose a password first"
+msgstr "आधी पासवर्ड निवडा"

@@ -985,6 +985,12 @@ msgstr "更新"
 msgid "Copy"
 msgstr "複製"
 
+msgid "Only in this version"
+msgstr "僅此版本有"
+
+msgid "Only in the file of today"
+msgstr "僅目前檔案有"
+
 msgid "It did not work: {}"
 msgstr "未成功：{}"
 
@@ -1062,3 +1068,21 @@ msgstr "兩次輸入的密碼不同"
 
 msgid "Continue"
 msgstr "繼續"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "沒有連線到網際網路。請先連線，然後重試。"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "磁碟已滿。請刪除不需要的檔案，然後重試。"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "另一個安裝或更新仍在進行，請過幾分鐘再試。"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "無法讀寫磁碟。請重新插入，然後再試一次。"
+
+msgid "What the system says"
+msgstr "系統訊息"
+
+msgid "Choose a password first"
+msgstr "請先設定密碼"

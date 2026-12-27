@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi\n"
+
+msgid "In a row"
+msgstr "Rivissä"
+
+msgid "One at a time"
+msgstr "Yksi kerrallaan"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Näytön kulma avaa kaikki ikkunat"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Vie osoitin vasempaan yläkulmaan."
+
+msgid "Faster pictures in games"
+msgstr "Nopeampi kuva peleissä"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Koko näytön peli ei enää odota näyttöä. Kuva voi repeillä."
+
+msgid "Frosted glass"
+msgstr "Huurrelasi"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Mitä läpinäkyvämpiä palkki ja paneelit ovat, sitä enemmän taustakuva kuultaa läpi."
+
+msgid "Accent color from the wallpaper"
+msgstr "Korostusväri taustakuvasta"
+
+msgid "Open the apps of the last time again"
+msgstr "Avaa viime kerran sovellukset uudelleen"
+
+msgid "Start menu"
+msgstr "Käynnistysvalikko"
+
+msgid "Panel with switches and calendar"
+msgstr "Kytkimet ja kalenteri"
+
+msgid "All windows"
+msgstr "Kaikki ikkunat"
+
+msgid "Next window"
+msgstr "Seuraava ikkuna"
+
+msgid "Fill a half or a quarter"
+msgstr "Täytä puolikas tai neljännes"
+
+msgid "Let a window float"
+msgstr "Anna ikkunan kellua"
+
+msgid "Put a window aside, show it again"
+msgstr "Siirrä ikkuna syrjään, näytä taas"
+
+msgid "Terminal"
+msgstr "Pääte"
+
+msgid "Draw on a screenshot"
+msgstr "Piirrä kuvakaappaukseen"
+
+msgid "Pick a color from the screen"
+msgstr "Poimi väri näytöltä"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Näyttönäppäimistö"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Korjaa väärä näppäimistön kieli"
+
+msgid "Open window"
+msgstr "Avoin ikkuna"
+
+msgid "Used last"
+msgstr "Viimeksi käytetty"
+
+msgid "Search apps, files and settings"
+msgstr "Etsi sovelluksia, tiedostoja ja asetuksia"
+
+msgid "Nothing found"
+msgstr "Mitään ei löytynyt"
+
+msgid "Favorites"
+msgstr "Suosikit"
+
+msgid "All apps"
+msgstr "Kaikki sovellukset"
+
+msgid "Office"
+msgstr "Toimisto"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Tools"
+msgstr "Työkalut"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Log out"
+msgstr "Kirjaudu ulos"
+
+msgid "Sleep"
+msgstr "Lepotila"
+
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+msgid "Shut down"
+msgstr "Sammuta"
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid "Not connected"
+msgstr "Ei yhteyttä"
+
+msgid "Personal"
+msgstr "Henkilökohtainen"
+
+msgid "Personalize"
+msgstr "Mukauta"
+
+msgid "Light mode"
+msgstr "Vaalea tila"
+
+msgid "Devices"
+msgstr "Laitteet"
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Connections"
+msgstr "Yhteydet"
+
+msgid "Care and tools"
+msgstr "Huolto ja työkalut"
+
+msgid "About"
+msgstr "Tietoja"
+
+msgid "Security"
+msgstr "Turvallisuus"
+
+msgid "Processor"
+msgstr "Suoritin"
+
+msgid "Memory"
+msgstr "Muisti"
+
+msgid "Free on the disk"
+msgstr "Vapaata levyllä"
+
+msgid "Battery"
+msgstr "Akku"
+
+msgid "Accessibility"
+msgstr "Esteettömyys"
+
+msgid "Mouse and touchpad"
+msgstr "Hiiri ja kosketuslevy"
+
+msgid "Keyboard"
+msgstr "Näppäimistö"
+
+msgid "Phones and devices"
+msgstr "Puhelimet ja laitteet"
+
+msgid "Apps"
+msgstr "Sovellukset"
+
+msgid "Storage"
+msgstr "Tallennustila"
+
+msgid "Resources"
+msgstr "Resurssit"
+
+msgid "Date and time"
+msgstr "Päivämäärä ja aika"
+
+msgid "Account"
+msgstr "Tili"
+
+msgid "Privacy"
+msgstr "Yksityisyys"
+
+msgid "Accent color"
+msgstr "Korostusväri"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Viestit odottavat paneelissa. Kiireelliset näkyvät silti."
+
+msgid "Show messages for"
+msgstr "Viestien näyttöaika"
+
+msgid "System sounds"
+msgstr "Järjestelmän äänet"
+
+msgid "Text size"
+msgstr "Tekstin koko"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Ohjelmien tekstille. Kaiken saa suuremmaksi kohdassa Näyttö."
+
+msgid "Pointer size"
+msgstr "Osoittimen koko"
+
+msgid "High contrast"
+msgstr "Suuri kontrasti"
+
+msgid "Click a screen to change it."
+msgstr "Muuta näyttöä napsauttamalla sitä."
+
+msgid "Use this screen"
+msgstr "Käytä tätä näyttöä"
+
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+msgid "Rotation"
+msgstr "Kierto"
+
+msgid "Position"
+msgstr "Sijainti"
+
+msgid "To the left"
+msgstr "Vasemmalle"
+
+msgid "To the right"
+msgstr "Oikealle"
+
+msgid "Mirror on every screen"
+msgstr "Sama kuva kaikilla näytöillä"
+
+msgid "Keep these screens as they are?"
+msgstr "Pidetäänkö näytöt näin?"
+
+msgid "Keep"
+msgstr "Säilytä"
+
+msgid "Undo"
+msgstr "Kumoa"
+
+msgid "Play on"
+msgstr "Toistolaite"
+
+msgid "Listen with"
+msgstr "Äänityslaite"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "Volume of each app"
+msgstr "Sovellusten äänenvoimakkuus"
+
+msgid "Pointer speed"
+msgstr "Osoittimen nopeus"
+
+msgid "Left-handed"
+msgstr "Vasenkätinen"
+
+msgid "Natural scrolling"
+msgstr "Luonnollinen vieritys"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Luonnollisessa vierityksessä sivu seuraa sormiasi kuten puhelimessa."
+
+msgid "Tap the touchpad to click"
+msgstr "Napsauta napauttamalla kosketuslevyä"
+
+msgid "Languages of the keyboard"
+msgstr "Näppäimistön kielet"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Välilyönti vaihtaa niiden välillä."
+
+msgid "Speed of a held key"
+msgstr "Pohjassa pidetyn näppäimen nopeus"
+
+msgid "Time until a held key repeats"
+msgstr "Viive ennen näppäimen toistoa"
+
+msgid "Connect my devices"
+msgstr "Yhdistä laitteeni"
+
+msgid "Pair, send files, find a phone"
+msgstr "Muodosta pari, lähetä tiedostoja, etsi puhelin"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Asenna KDE Connect puhelimeen tai toiseen tietokoneeseen samassa verkossa. Viestit, tiedostot ja kopioitu teksti kulkevat sitten niiden välillä salattuina."
+
+msgid "Turn the screen off after"
+msgstr "Näytön sammutusviive"
+
+msgid "Lock after"
+msgstr "Lukitusviive"
+
+msgid "Sleep after"
+msgstr "Lepotilan viive"
+
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Verkkosivut"
+
+msgid "E-mail"
+msgstr "Sähköposti"
+
+msgid "Pictures"
+msgstr "Kuvat"
+
+msgid "Video"
+msgstr "Videot"
+
+msgid "Music"
+msgstr "Musiikki"
+
+msgid "Text files"
+msgstr "Tekstitiedostot"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Avaa kirjautuessa"
+
+msgid "Trash"
+msgstr "Roskakori"
+
+msgid "Share resources by itself"
+msgstr "Jaa resurssit automaattisesti"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Edessä oleva sovellus saa etusijan, piilotetut väistyvät ja vapauttavat muistia, kun sitä on vähän. Vähäisellä akulla säästetään virtaa."
+
+msgid "All running programs"
+msgstr "Kaikki käynnissä olevat ohjelmat"
+
+msgid "Set the clock from the internet"
+msgstr "Aseta kello internetistä"
+
+msgid "Time zone"
+msgstr "Aikavyöhyke"
+
+msgid "Change the password"
+msgstr "Vaihda salasana"
+
+msgid "Remember recent files"
+msgstr "Muista viimeaikaiset tiedostot"
+
+msgid "Remember what was copied"
+msgstr "Muista kopioidut"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Vain tällä tietokoneella. Pois kytkeminen poistaa myös tallennetut."
+
+msgid "Firewall"
+msgstr "Palomuuri"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Kukaan verkossa ei pääse tämän tietokoneen ohjelmiin, ellet avaa porttia."
+
+msgid "Computer"
+msgstr "Tietokone"
+
+msgid "Find a setting"
+msgstr "Etsi asetus"
+
+msgid "Wallpaper"
+msgstr "Taustakuva"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Valitse kuva"
+
+msgid "Font"
+msgstr "Fontti"
+
+msgid "Round corners"
+msgstr "Pyöristetyt kulmat"
+
+msgid "Solid bar and panels"
+msgstr "Palkin ja paneelien peittävyys"
+
+msgid "Outline of the clock"
+msgstr "Kellon ääriviiva"
+
+msgid "Clock on the desktop"
+msgstr "Kello työpöydällä"
+
+msgid "12-hour clock"
+msgstr "12 tunnin kello"
+
+msgid "Date on the desktop"
+msgstr "Päivämäärä työpöydällä"
+
+msgid "Date on the bar"
+msgstr "Päivämäärä palkissa"
+
+msgid "Search"
+msgstr "Etsi"
+
+msgid "More options"
+msgstr "Lisää valintoja"
+
+msgid "Make your own form"
+msgstr "Tee oma muotoilu"
+
+msgid "Weekday"
+msgstr "Viikonpäivä"
+
+msgid "Month"
+msgstr "Kuukausi"
+
+msgid "Year"
+msgstr "Vuosi"
+
+msgid "Order"
+msgstr "Järjestys"
+
+msgid "Between them"
+msgstr "Erotin"
+
+msgid "Two digits for days and months"
+msgstr "Päivä ja kuukausi kahdella numerolla"
+
+msgid "Seconds on the bar"
+msgstr "Sekunnit palkissa"
+
+msgid "The week starts on"
+msgstr "Viikon ensimmäinen päivä"
+
+msgid "Numbers of the weeks"
+msgstr "Viikkonumerot"
+
+msgid "Years"
+msgstr "Vuosiluku"
+
+msgid "When the lid closes"
+msgstr "Kun kansi suljetaan"
+
+msgid "The power button"
+msgstr "Virtapainike"
+
+msgid "Magnifier"
+msgstr "Suurennuslasi"
+
+msgid "Delete trash after 30 days"
+msgstr "Poista roskat 30 päivän jälkeen"
+
+msgid "Variable refresh rate"
+msgstr "Muuttuva virkistystaajuus"
+
+msgid "Log me in without a password"
+msgstr "Kirjaa minut sisään ilman salasanaa"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Vain tietokoneen käynnistyksen jälkeen. Koneen käynnistäjä voi lukea tiedostosi."
+
+msgid "Other people"
+msgstr "Muut käyttäjät"
+
+msgid "My picture"
+msgstr "Oma kuva"
+
+msgid "Back to the usual look"
+msgstr "Palauta tavallinen ulkoasu"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Värit, tausta, palkki, kello ja ikkunat palautuvat sellaisiksi kuin ensimmäisenä päivänä."
+
+msgid "Pointer color"
+msgstr "Osoittimen väri"
+
+msgid "Hue"
+msgstr "Sävy"
+
+msgid "Saturation"
+msgstr "Värikylläisyys"
+
+msgid "Lightness"
+msgstr "Vaaleus"
+
+msgid "Color code"
+msgstr "Värikoodi"
+
+msgid "Multitasking"
+msgstr "Ikkunat ja työtilat"
+
+msgid "Arrange windows"
+msgstr "Järjestä ikkunat"
+
+msgid "Freely"
+msgstr "Vapaasti"
+
+msgid "In halves"
+msgstr "Puolikkaisiin"
+
+msgid "One large"
+msgstr "Yksi suuri"
+
+msgid "Gap between windows"
+msgstr "Ikkunoiden väli"
+
+msgid "Solidity of other windows"
+msgstr "Muiden ikkunoiden peittävyys"
+
+msgid "Colored frame"
+msgstr "Värillinen kehys"
+
+msgid "Number of workspaces"
+msgstr "Työtilojen määrä"
+
+msgid "Swipe with three fingers"
+msgstr "Pyyhkäisy kolmella sormella"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T vaihtaa tämän. Super+nuolinäppäimet siirtävät järjestettyä ikkunaa, Super+F päästää sen kellumaan."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S siirtää ikkunan syrjään, Super+S tuo sen mihin tahansa työtilaan ja piilottaa sen taas."
+
+msgid "Each screen has its own workspaces"
+msgstr "Joka näytöllä on omat työtilat"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Vain osoittimen näyttö vaihtuu. Super+` siirtyy seuraavalle näytölle, Super+O lähettää ikkunan sinne."
+
+msgid "Made by"
+msgstr "Tekijä"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "One color"
+msgstr "Yksi väri"
+
+msgid "Background color"
+msgstr "Taustaväri"
+
+msgid "How the picture fits"
+msgstr "Kuvan sovitus"
+
+msgid "Fills the screen"
+msgstr "Täyttää näytön"
+
+msgid "Seen as a whole"
+msgstr "Näkyy kokonaan"
+
+msgid "Darker"
+msgstr "Tummempi"
+
+msgid "Next picture after"
+msgstr "Kuvan vaihtoväli"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Kuvat tulevat oman kuvasi kansiosta."
+
+msgid "Icons on the desktop"
+msgstr "Työpöydän kuvakkeet"
+
+msgid "Hidden"
+msgstr "Piilotettu"
+
+msgid "Home folder"
+msgstr "Kotikansio"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Open with another app"
+msgstr "Avaa toisella sovelluksella"
+
+msgid "Trust it and open"
+msgstr "Luota ja avaa"
+
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgid "Move to trash"
+msgstr "Siirrä roskakoriin"
+
+msgid "Empty the trash"
+msgstr "Tyhjennä roskakori"
+
+msgid "Eject"
+msgstr "Irrota"
+
+msgid "Properties"
+msgstr "Ominaisuudet"
+
+msgid "Use the icons of Xfce"
+msgstr "Käytä Xfce:n kuvakkeita"
+
+msgid "Small"
+msgstr "Pieni"
+
+msgid "Medium"
+msgstr "Keskikokoinen"
+
+msgid "Large"
+msgstr "Suuri"
+
+msgid "Bar"
+msgstr "Palkki"
+
+msgid "Edge of the screen"
+msgstr "Näytön reuna"
+
+msgid "Below"
+msgstr "Alhaalla"
+
+msgid "Above"
+msgstr "Ylhäällä"
+
+msgid "Apps on the bar"
+msgstr "Sovellukset palkissa"
+
+msgid "At the start"
+msgstr "Alussa"
+
+msgid "In the middle"
+msgstr "Keskellä"
+
+msgid "Hide it while it is not used"
+msgstr "Piilota, kun ei käytetä"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Vie osoitin näytön reunaan, niin se palaa."
+
+msgid "Names of the windows"
+msgstr "Ikkunoiden nimet"
+
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgid "Battery in percent"
+msgstr "Akku prosentteina"
+
+msgid "Buttons of the windows"
+msgstr "Ikkunoiden painikkeet"
+
+msgid "Left"
+msgstr "Vasemmalla"
+
+msgid "Right"
+msgstr "Oikealla"
+
+msgid "Shadows"
+msgstr "Varjot"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Täytä puolikas reunaan vedettäessä"
+
+msgid "The keyboard follows the pointer"
+msgstr "Näppäimistö seuraa osoitinta"
+
+msgid "A new window opens"
+msgstr "Uusi ikkuna avautuu"
+
+msgid "In steps"
+msgstr "Porrastettuna"
+
+msgid "Where there is room"
+msgstr "Sinne, missä on tilaa"
+
+msgid "At the pointer"
+msgstr "Osoittimen kohdalle"
+
+msgid "Corner for messages"
+msgstr "Viestien kulma"
+
+msgid "Speed of the wheel"
+msgstr "Rullan nopeus"
+
+msgid "Faster when moved quickly"
+msgstr "Nopeampi nopeassa liikkeessä"
+
+msgid "Time for a double click"
+msgstr "Kaksoisnapsautuksen aika"
+
+msgid "Touchpad rests while typing"
+msgstr "Kosketuslevy lepää kirjoittaessa"
+
+msgid "Both buttons are the middle one"
+msgstr "Kaksi painiketta on keskipainike"
+
+msgid "Number keys on after login"
+msgstr "Numeronäppäimet päälle kirjautuessa"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock on"
+
+msgid "Change the language with"
+msgstr "Vaihda kieli näppäimillä"
+
+msgid "Shortcuts"
+msgstr "Pikanäppäimet"
+
+msgid "Choose a program for each of these keys."
+msgstr "Valitse ohjelma kullekin näistä näppäimistä."
+
+msgid "Windows"
+msgstr "Ikkunat"
+
+msgid "Workspaces and screens"
+msgstr "Työtilat ja näytöt"
+
+msgid "Fill the screen, or hide"
+msgstr "Täytä näyttö tai piilota"
+
+msgid "Go to the window beside"
+msgstr "Siirry viereiseen ikkunaan"
+
+msgid "Go to a workspace"
+msgstr "Siirry työtilaan"
+
+msgid "Take the window to a workspace"
+msgstr "Vie ikkuna työtilaan"
+
+msgid "Go to the next screen"
+msgstr "Siirry seuraavalle näytölle"
+
+msgid "Send the window to the next screen"
+msgstr "Lähetä ikkuna seuraavalle näytölle"
+
+msgid "Nothing"
+msgstr "Ei mitään"
+
+msgid "Warmth"
+msgstr "Lämpö"
+
+msgid "Night light in the evening"
+msgstr "Yövalo illalla"
+
+msgid "Dark mode in the evening"
+msgstr "Tumma tila illalla"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Ilta kestää klo 18.00–6.00."
+
+msgid "Name of this computer"
+msgstr "Tietokoneen nimi"
+
+msgid "Stage"
+msgstr "Lava"
+
+msgid "Picture held"
+msgstr "Kuva pysäytetty"
+
+msgid "Swap two screens"
+msgstr "Vaihda kaksi näyttöä keskenään"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Lava on näyttö, jota muut katsovat. Palkki, kuvakkeet ja viestit pysyvät poissa siltä, ja sen kuvan voi pysäyttää."
+
+msgid "Dark mode"
+msgstr "Tumma tila"
+
+msgid "On"
+msgstr "Päällä"
+
+msgid "Off"
+msgstr "Pois"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Screenshot"
+msgstr "Kuvakaappaus"
+
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+msgid "Lock"
+msgstr "Lukitse"
+
+msgid "Brightness"
+msgstr "Kirkkaus"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ei saatavilla"
+
+msgid "Power"
+msgstr "Virta"
+
+msgid "Saving"
+msgstr "Säästö"
+
+msgid "Balanced"
+msgstr "Tasapainotettu"
+
+msgid "Fast"
+msgstr "Suorituskyky"
+
+msgid "Just closed"
+msgstr "Juuri suljetut"
+
+msgid "Timer"
+msgstr "Ajastin"
+
+msgid "Focus"
+msgstr "Keskittyminen"
+
+msgid "It counts down on the bar"
+msgstr "Laskee alaspäin palkissa"
+
+msgid "Time is up"
+msgstr "Aika on kulunut"
+
+msgid "Keep these programs as a nest"
+msgstr "Säilytä nämä ohjelmat pesänä"
+
+msgid "Try it out without installing it"
+msgstr "Kokeile asentamatta"
+
+msgid "Animations"
+msgstr "Animaatiot"
+
+msgid "Night light"
+msgstr "Yövalo"
+
+msgid "Health"
+msgstr "Kunto"
+
+msgid "Record"
+msgstr "Tallenna"
+
+msgid "Stop"
+msgstr "Lopeta"
+
+msgid "Copy text"
+msgstr "Kopioi teksti"
+
+msgid "The battery is almost empty"
+msgstr "Akku on lähes tyhjä"
+
+msgid "Plug the computer in soon."
+msgstr "Kytke laturi pian."
+
+msgid "Guest"
+msgstr "Vieras"
+
+msgid "No password needed"
+msgstr "Salasanaa ei tarvita"
+
+msgid "Password"
+msgstr "Salasana"
+
+msgid "Unlock"
+msgstr "Avaa lukitus"
+
+msgid "Log in"
+msgstr "Kirjaudu"
+
+msgid "Good morning"
+msgstr "Hyvää huomenta"
+
+msgid "Good afternoon"
+msgstr "Hyvää päivää"
+
+msgid "Good evening"
+msgstr "Hyvää iltaa"
+
+msgid "AI programs"
+msgstr "Tekoälyohjelmat"
+
+msgid "Let AI programs control this computer"
+msgstr "Anna tekoälyn ohjata tätä tietokonetta"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Ne yhdistävät MCP:llä. Ilman lupaasi ne eivät voi muuttaa mitään."
+
+msgid "Copy the connection"
+msgstr "Kopioi yhteys"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Liitä se tekoälyohjelmasi MCP-asetuksiin."
+
+msgid "What it may do by itself"
+msgstr "Mitä se saa tehdä itse"
+
+msgid "Stop it now"
+msgstr "Pysäytä nyt"
+
+msgid "Ask first"
+msgstr "Kysy ensin"
+
+msgid "It asks you before everything that it does."
+msgstr "Se kysyy sinulta ennen kaikkea, mitä se tekee."
+
+msgid "Helper"
+msgstr "Apulainen"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Se käyttää työpöytää itse ja kysyy ennen kuin asentaa jotain."
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Se myös asentaa ja päivittää itse. Ennen poistamista se kysyy aina."
+
+msgid "Until {}."
+msgstr "{} asti."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock on päällä"
+
+msgid "Notifications"
+msgstr "Ilmoitukset"
+
+msgid "Airplane mode"
+msgstr "Lentotila"
+
+msgid "Do not disturb"
+msgstr "Älä häiritse"
+
+msgid "No notifications"
+msgstr "Ei ilmoituksia"
+
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+msgid "Same as now"
+msgstr "Sama kuin nyt"
+
+msgid "This file cannot be shown here"
+msgstr "Tätä tiedostoa ei voi näyttää tässä"
+
+msgid "The password is wrong. Try again."
+msgstr "Väärä salasana. Yritä uudelleen."
+
+msgid "Apps change after you log in again"
+msgstr "Sovellukset vaihtuvat uudelleenkirjautuessa"
+
+msgid "New window"
+msgstr "Uusi ikkuna"
+
+msgid "Keep on the bar"
+msgstr "Kiinnitä palkkiin"
+
+msgid "Remove from the bar"
+msgstr "Irrota palkista"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "No open windows"
+msgstr "Ei avoimia ikkunoita"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Size of everything on the screen"
+msgstr "Kaiken koko näytöllä"
+
+msgid "Printers"
+msgstr "Tulostimet"
+
+msgid "Files"
+msgstr "Tiedostot"
+
+msgid "Updates"
+msgstr "Päivitykset"
+
+msgid "Copy"
+msgstr "Kopioi"
+
+msgid "Only in this version"
+msgstr "Vain tässä versiossa"
+
+msgid "Only in the file of today"
+msgstr "Vain nykyisessä tiedostossa"
+
+msgid "It did not work: {}"
+msgstr "Ei onnistunut: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Tähän tarvitaan koko Undora OS, paketti ”undora”. Tänne on asennettu vain sen työpöytä."
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "Not now"
+msgstr "Ei nyt"
+
+msgid "Installing {} …"
+msgstr "Asennetaan: {} …"
+
+msgid "{} is ready"
+msgstr "{} on valmis"
+
+msgid "There is no network"
+msgstr "Verkkoa ei ole"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Valitse ensin teksti ja paina sitten näppäimiä uudelleen"
+
+msgid "Text copied"
+msgstr "Teksti kopioitu"
+
+msgid "Nothing was copied yet"
+msgstr "Mitään ei ole vielä kopioitu"
+
+msgid "No text was found there"
+msgstr "Sieltä ei löytynyt tekstiä"
+
+msgid "Color copied"
+msgstr "Väri kopioitu"
+
+msgid "Picture saved and copied"
+msgstr "Kuva tallennettu ja kopioitu"
+
+msgid "Recording saved"
+msgstr "Tallenne tallennettu"
+
+msgid "Send to a phone"
+msgstr "Lähetä puhelimeen"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skannaa tämä puhelimen kameralla"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Molempien on oltava samassa verkossa. Toimii kerran, 10 minuutin ajan."
+
+msgid "“{}” was sent"
+msgstr "”{}” lähetettiin"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "”{}” on Windows-ohjelma. Undora voi avata monia niistä Winellä, joka vie noin 1 GB.\n\nAvaa vain ohjelmia, jotka tulevat luotettavilta ihmisiltä."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Kirjoittamiseen kielellä {} tarvitaan vielä yksi ohjelma. Asennetaanko se?"
+
+msgid "Undora tools"
+msgstr "Undoran työkalut"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Valitse uusi salasana. Sen jälkeen järjestelmä kysyy vanhaa."
+
+msgid "The password is changed"
+msgstr "Salasana on vaihdettu"
+
+msgid "The same again"
+msgstr "Sama uudelleen"
+
+msgid "The two passwords are not the same"
+msgstr "Salasanat eivät ole samat"
+
+msgid "Continue"
+msgstr "Jatka"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Internetyhteyttä ei ole. Yhdistä tietokone ja yritä uudelleen."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Levy on täynnä. Poista tiedostoja, joita et enää tarvitse, ja yritä uudelleen."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Toinen asennus tai päivitys on vielä käynnissä. Yritä uudelleen muutaman minuutin kuluttua."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Levyä ei voitu lukea tai kirjoittaa. Kytke se uudelleen ja yritä vielä kerran."
+
+msgid "What the system says"
+msgstr "Järjestelmän ilmoitus"
+
+msgid "Choose a password first"
+msgstr "Valitse ensin salasana"

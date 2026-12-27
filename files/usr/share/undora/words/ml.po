@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ml\n"
+
+msgid "In a row"
+msgstr "ഒരു നിരയിൽ"
+
+msgid "One at a time"
+msgstr "ഓരോന്നായി"
+
+msgid "Corner of the screen opens all windows"
+msgstr "സ്ക്രീനിന്റെ മൂല എല്ലാ ജാലകങ്ങളും തുറക്കും"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "പോയിന്റർ മുകളിൽ ഇടത്തേ മൂലയിലേക്ക് നീക്കുക."
+
+msgid "Faster pictures in games"
+msgstr "ഗെയിമുകളിൽ വേഗമേറിയ ചിത്രങ്ങൾ"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "സ്ക്രീൻ നിറഞ്ഞ ഗെയിം ഇനി സ്ക്രീനിനായി കാത്തുനിൽക്കില്ല. ചിത്രം കീറിയതുപോലെ തോന്നാം."
+
+msgid "Frosted glass"
+msgstr "മങ്ങിയ ചില്ല്"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "ബാറും പാനലുകളും എത്രത്തോളം സുതാര്യമാണോ, അത്രയും കൂടുതൽ വാൾപേപ്പർ അവയിലൂടെ കാണാം."
+
+msgid "Accent color from the wallpaper"
+msgstr "വാൾപേപ്പറിൽനിന്നുള്ള പ്രധാന നിറം"
+
+msgid "Open the apps of the last time again"
+msgstr "കഴിഞ്ഞ തവണത്തെ ആപ്പുകൾ വീണ്ടും തുറക്കുക"
+
+msgid "Start menu"
+msgstr "ആരംഭ മെനു"
+
+msgid "Panel with switches and calendar"
+msgstr "സ്വിച്ചുകളും കലണ്ടറുമുള്ള പാനൽ"
+
+msgid "All windows"
+msgstr "എല്ലാ ജാലകങ്ങളും"
+
+msgid "Next window"
+msgstr "അടുത്ത ജാലകം"
+
+msgid "Fill a half or a quarter"
+msgstr "സ്ക്രീനിന്റെ പകുതിയോ കാൽഭാഗമോ നിറയ്ക്കുക"
+
+msgid "Let a window float"
+msgstr "ജാലകം ഒഴുകിനിൽക്കാൻ വിടുക"
+
+msgid "Put a window aside, show it again"
+msgstr "ജാലകം മാറ്റിവയ്ക്കുക, വീണ്ടും കാണിക്കുക"
+
+msgid "Terminal"
+msgstr "ടെർമിനൽ"
+
+msgid "Draw on a screenshot"
+msgstr "സ്ക്രീൻഷോട്ടിൽ വരയ്ക്കുക"
+
+msgid "Pick a color from the screen"
+msgstr "സ്ക്രീനിൽനിന്ന് നിറം എടുക്കുക"
+
+msgid "Emoji"
+msgstr "ഇമോജി"
+
+msgid "On-screen keyboard"
+msgstr "സ്ക്രീൻ കീബോർഡ്"
+
+msgid "Repair the wrong keyboard language"
+msgstr "തെറ്റായ കീബോർഡ് ഭാഷ തിരുത്തുക"
+
+msgid "Open window"
+msgstr "തുറന്ന ജാലകം"
+
+msgid "Used last"
+msgstr "അടുത്തിടെ ഉപയോഗിച്ചവ"
+
+msgid "Search apps, files and settings"
+msgstr "ആപ്പ്, ഫയൽ, ക്രമീകരണം തിരയുക"
+
+msgid "Nothing found"
+msgstr "ഒന്നും കണ്ടെത്തിയില്ല"
+
+msgid "Favorites"
+msgstr "പ്രിയപ്പെട്ടവ"
+
+msgid "All apps"
+msgstr "എല്ലാ ആപ്പുകളും"
+
+msgid "Office"
+msgstr "ഓഫീസ്"
+
+msgid "Media"
+msgstr "മീഡിയ"
+
+msgid "Tools"
+msgstr "ഉപകരണങ്ങൾ"
+
+msgid "System"
+msgstr "സിസ്റ്റം"
+
+msgid "Log out"
+msgstr "ലോഗൗട്ട്"
+
+msgid "Sleep"
+msgstr "മയക്കം"
+
+msgid "Restart"
+msgstr "പുനരാരംഭിക്കുക"
+
+msgid "Shut down"
+msgstr "ഷട്ട് ഡൗൺ"
+
+msgid "Network"
+msgstr "നെറ്റ്‌വർക്ക്"
+
+msgid "Connected"
+msgstr "ബന്ധിപ്പിച്ചു"
+
+msgid "Not connected"
+msgstr "ബന്ധിപ്പിച്ചിട്ടില്ല"
+
+msgid "Personal"
+msgstr "വ്യക്തിപരം"
+
+msgid "Personalize"
+msgstr "ഇഷ്ടാനുസൃതമാക്കുക"
+
+msgid "Light mode"
+msgstr "ലൈറ്റ് മോഡ്"
+
+msgid "Devices"
+msgstr "ഡിവൈസുകൾ"
+
+msgid "Display"
+msgstr "ഡിസ്പ്ലേ"
+
+msgid "Connections"
+msgstr "കണക്ഷനുകൾ"
+
+msgid "Care and tools"
+msgstr "പരിചരണം"
+
+msgid "About"
+msgstr "വിവരങ്ങൾ"
+
+msgid "Security"
+msgstr "സുരക്ഷ"
+
+msgid "Processor"
+msgstr "പ്രോസസർ"
+
+msgid "Memory"
+msgstr "മെമ്മറി"
+
+msgid "Free on the disk"
+msgstr "ഡിസ്കിൽ ഒഴിവുള്ള ഇടം"
+
+msgid "Battery"
+msgstr "ബാറ്ററി"
+
+msgid "Accessibility"
+msgstr "പ്രാപ്യത"
+
+msgid "Mouse and touchpad"
+msgstr "മൗസും ടച്ച്പാഡും"
+
+msgid "Keyboard"
+msgstr "കീബോർഡ്"
+
+msgid "Phones and devices"
+msgstr "ഫോണുകളും ഡിവൈസുകളും"
+
+msgid "Apps"
+msgstr "ആപ്പുകൾ"
+
+msgid "Storage"
+msgstr "സംഭരണം"
+
+msgid "Resources"
+msgstr "വിഭവങ്ങൾ"
+
+msgid "Date and time"
+msgstr "തീയതിയും സമയവും"
+
+msgid "Account"
+msgstr "അക്കൗണ്ട്"
+
+msgid "Privacy"
+msgstr "സ്വകാര്യത"
+
+msgid "Accent color"
+msgstr "പ്രധാന നിറം"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "അറിയിപ്പുകൾ പാനലിൽ കാത്തിരിക്കും. അടിയന്തരമായവ അപ്പോഴും കാണിക്കും."
+
+msgid "Show messages for"
+msgstr "അറിയിപ്പ് കാണിക്കുന്ന സമയം"
+
+msgid "System sounds"
+msgstr "സിസ്റ്റം ശബ്ദങ്ങൾ"
+
+msgid "Text size"
+msgstr "അക്ഷര വലുപ്പം"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "പ്രോഗ്രാമുകളിലെ അക്ഷരങ്ങൾക്ക്. എല്ലാം വലുതാക്കാൻ ഡിസ്പ്ലേ ഉപയോഗിക്കുക."
+
+msgid "Pointer size"
+msgstr "പോയിന്റർ വലുപ്പം"
+
+msgid "High contrast"
+msgstr "ഉയർന്ന കോൺട്രാസ്റ്റ്"
+
+msgid "Click a screen to change it."
+msgstr "മാറ്റേണ്ട സ്ക്രീനിൽ ക്ലിക്ക് ചെയ്യുക."
+
+msgid "Use this screen"
+msgstr "ഈ സ്ക്രീൻ ഉപയോഗിക്കുക"
+
+msgid "Resolution"
+msgstr "റെസല്യൂഷൻ"
+
+msgid "Rotation"
+msgstr "തിരിക്കൽ"
+
+msgid "Position"
+msgstr "സ്ഥാനം"
+
+msgid "To the left"
+msgstr "ഇടത്തേക്ക്"
+
+msgid "To the right"
+msgstr "വലത്തേക്ക്"
+
+msgid "Mirror on every screen"
+msgstr "എല്ലാ സ്ക്രീനിലും ഒരേ ചിത്രം"
+
+msgid "Keep these screens as they are?"
+msgstr "സ്ക്രീനുകൾ ഇങ്ങനെ തന്നെ വയ്ക്കണോ?"
+
+msgid "Keep"
+msgstr "നിലനിർത്തുക"
+
+msgid "Undo"
+msgstr "പഴയപടിയാക്കുക"
+
+msgid "Play on"
+msgstr "ശബ്ദം കേൾപ്പിക്കുന്നത്"
+
+msgid "Listen with"
+msgstr "റെക്കോർഡ് ചെയ്യുന്നത്"
+
+msgid "Microphone"
+msgstr "മൈക്രോഫോൺ"
+
+msgid "Volume of each app"
+msgstr "ഓരോ ആപ്പിന്റെയും ശബ്ദം"
+
+msgid "Pointer speed"
+msgstr "പോയിന്റർ വേഗത"
+
+msgid "Left-handed"
+msgstr "ഇടംകൈയ്യർക്ക്"
+
+msgid "Natural scrolling"
+msgstr "സ്വാഭാവിക സ്ക്രോളിങ്"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "സ്വാഭാവിക സ്ക്രോളിങ്ങിൽ, ഫോണിലെപ്പോലെ പേജ് നിങ്ങളുടെ വിരലുകളെ പിന്തുടരും."
+
+msgid "Tap the touchpad to click"
+msgstr "ക്ലിക്ക് ചെയ്യാൻ ടച്ച്പാഡിൽ തട്ടുക"
+
+msgid "Languages of the keyboard"
+msgstr "കീബോർഡ് ഭാഷകൾ"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space അവ തമ്മിൽ മാറ്റും."
+
+msgid "Speed of a held key"
+msgstr "അമർത്തിപ്പിടിച്ച കീയുടെ വേഗത"
+
+msgid "Time until a held key repeats"
+msgstr "കീ ആവർത്തിക്കും മുമ്പുള്ള താമസം"
+
+msgid "Connect my devices"
+msgstr "എന്റെ ഡിവൈസുകൾ ബന്ധിപ്പിക്കുക"
+
+msgid "Pair, send files, find a phone"
+msgstr "ജോടിയാക്കുക, ഫയൽ അയയ്ക്കുക, ഫോൺ കണ്ടെത്തുക"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "അതേ നെറ്റ്‌വർക്കിലുള്ള ഫോണിലോ മറ്റേ കമ്പ്യൂട്ടറിലോ KDE Connect ഇൻസ്റ്റാൾ ചെയ്യുക. അപ്പോൾ അറിയിപ്പുകളും ഫയലുകളും പകർത്തിയ എഴുത്തും എൻക്രിപ്റ്റ് ചെയ്ത് അവയ്ക്കിടയിൽ കൈമാറും."
+
+msgid "Turn the screen off after"
+msgstr "സ്ക്രീൻ ഓഫാകാനുള്ള സമയം"
+
+msgid "Lock after"
+msgstr "ലോക്ക് ആകാനുള്ള സമയം"
+
+msgid "Sleep after"
+msgstr "മയങ്ങാനുള്ള സമയം"
+
+msgid "Never"
+msgstr "ഒരിക്കലുമില്ല"
+
+msgid "min"
+msgstr "മിനി."
+
+msgid "Web pages"
+msgstr "വെബ് പേജുകൾ"
+
+msgid "E-mail"
+msgstr "ഇമെയിൽ"
+
+msgid "Pictures"
+msgstr "ചിത്രങ്ങൾ"
+
+msgid "Video"
+msgstr "വീഡിയോ"
+
+msgid "Music"
+msgstr "സംഗീതം"
+
+msgid "Text files"
+msgstr "ടെക്സ്റ്റ് ഫയലുകൾ"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "ലോഗിൻ ചെയ്യുമ്പോൾ തുറക്കുന്നവ"
+
+msgid "Trash"
+msgstr "ട്രാഷ്"
+
+msgid "Share resources by itself"
+msgstr "വിഭവങ്ങൾ സ്വയം പങ്കിടുക"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "മുന്നിലുള്ള ആപ്പിന് മുൻഗണന; മറഞ്ഞവ പിന്നോട്ടു മാറി, മെമ്മറി കുറയുമ്പോൾ അത് തിരികെ നൽകും. ബാറ്ററി കുറഞ്ഞാൽ ഊർജ്ജം ലാഭിക്കും."
+
+msgid "All running programs"
+msgstr "പ്രവർത്തിക്കുന്ന എല്ലാ പ്രോഗ്രാമുകളും"
+
+msgid "Set the clock from the internet"
+msgstr "ഇന്റർനെറ്റിൽനിന്ന് ക്ലോക്ക് സജ്ജമാക്കുക"
+
+msgid "Time zone"
+msgstr "സമയ മേഖല"
+
+msgid "Change the password"
+msgstr "പാസ്‌വേഡ് മാറ്റുക"
+
+msgid "Remember recent files"
+msgstr "അടുത്തിടെയുള്ള ഫയലുകൾ ഓർക്കുക"
+
+msgid "Remember what was copied"
+msgstr "പകർത്തിയവ ഓർക്കുക"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "ഈ കമ്പ്യൂട്ടറിൽ മാത്രം. ഓഫാക്കിയാൽ അവിടെയുള്ളതും മായ്ക്കും."
+
+msgid "Firewall"
+msgstr "ഫയർവാൾ"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "നിങ്ങൾ പോർട്ട് തുറക്കാത്തിടത്തോളം, നെറ്റ്‌വർക്കിലെ ആർക്കും ഈ കമ്പ്യൂട്ടറിലെ പ്രോഗ്രാമിൽ എത്താനാവില്ല."
+
+msgid "Computer"
+msgstr "കമ്പ്യൂട്ടർ"
+
+msgid "Find a setting"
+msgstr "ക്രമീകരണം തിരയുക"
+
+msgid "Wallpaper"
+msgstr "വാൾപേപ്പർ"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
+
+msgid "Font"
+msgstr "ഫോണ്ട്"
+
+msgid "Round corners"
+msgstr "ഉരുണ്ട മൂലകൾ"
+
+msgid "Solid bar and panels"
+msgstr "ബാറിന്റെയും പാനലുകളുടെയും കടുപ്പം"
+
+msgid "Outline of the clock"
+msgstr "ക്ലോക്കിന്റെ വക്കുവര"
+
+msgid "Clock on the desktop"
+msgstr "ഡെസ്ക്ടോപ്പിലെ ക്ലോക്ക്"
+
+msgid "12-hour clock"
+msgstr "12 മണിക്കൂർ ക്ലോക്ക്"
+
+msgid "Date on the desktop"
+msgstr "ഡെസ്ക്ടോപ്പിലെ തീയതി"
+
+msgid "Date on the bar"
+msgstr "ബാറിലെ തീയതി"
+
+msgid "Search"
+msgstr "തിരയുക"
+
+msgid "More options"
+msgstr "കൂടുതൽ ഓപ്ഷനുകൾ"
+
+msgid "Make your own form"
+msgstr "സ്വന്തം രൂപം ഉണ്ടാക്കുക"
+
+msgid "Weekday"
+msgstr "ആഴ്ചദിവസം"
+
+msgid "Month"
+msgstr "മാസം"
+
+msgid "Year"
+msgstr "വർഷം"
+
+msgid "Order"
+msgstr "ക്രമം"
+
+msgid "Between them"
+msgstr "ഇടയിലെ ചിഹ്നം"
+
+msgid "Two digits for days and months"
+msgstr "ദിവസത്തിനും മാസത്തിനും രണ്ടക്കം"
+
+msgid "Seconds on the bar"
+msgstr "ബാറിൽ സെക്കൻഡുകൾ"
+
+msgid "The week starts on"
+msgstr "ആഴ്ച തുടങ്ങുന്ന ദിവസം"
+
+msgid "Numbers of the weeks"
+msgstr "ആഴ്ചകളുടെ നമ്പറുകൾ"
+
+msgid "Years"
+msgstr "വർഷ രീതി"
+
+msgid "When the lid closes"
+msgstr "മൂടി അടയ്ക്കുമ്പോൾ"
+
+msgid "The power button"
+msgstr "പവർ ബട്ടൺ"
+
+msgid "Magnifier"
+msgstr "ഭൂതക്കണ്ണാടി"
+
+msgid "Delete trash after 30 days"
+msgstr "30 ദിവസം കഴിഞ്ഞ് ട്രാഷ് മായ്ക്കുക"
+
+msgid "Variable refresh rate"
+msgstr "മാറുന്ന റിഫ്രഷ് നിരക്ക്"
+
+msgid "Log me in without a password"
+msgstr "പാസ്‌വേഡ് ഇല്ലാതെ ലോഗിൻ"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "കമ്പ്യൂട്ടർ തുടങ്ങിയ ശേഷം മാത്രം. അത് തുടങ്ങുന്നവർക്ക് നിങ്ങളുടെ ഫയലുകൾ വായിക്കാം."
+
+msgid "Other people"
+msgstr "മറ്റ് ഉപയോക്താക്കൾ"
+
+msgid "My picture"
+msgstr "എന്റെ ചിത്രം"
+
+msgid "Back to the usual look"
+msgstr "സാധാരണ രൂപത്തിലേക്ക് മടങ്ങുക"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "നിറങ്ങളും വാൾപേപ്പറും ബാറും ക്ലോക്കും ജാലകങ്ങളും ആദ്യ ദിവസത്തേതുപോലെ ആകും."
+
+msgid "Pointer color"
+msgstr "പോയിന്ററിന്റെ നിറം"
+
+msgid "Hue"
+msgstr "വർണ്ണം"
+
+msgid "Saturation"
+msgstr "നിറക്കടുപ്പം"
+
+msgid "Lightness"
+msgstr "വെളിച്ചം"
+
+msgid "Color code"
+msgstr "നിറത്തിന്റെ കോഡ്"
+
+msgid "Multitasking"
+msgstr "മൾട്ടിടാസ്കിങ്"
+
+msgid "Arrange windows"
+msgstr "ജാലകങ്ങൾ അടുക്കുക"
+
+msgid "Freely"
+msgstr "സ്വതന്ത്രമായി"
+
+msgid "In halves"
+msgstr "രണ്ടു പകുതികളായി"
+
+msgid "One large"
+msgstr "ഒന്ന് വലുത്"
+
+msgid "Gap between windows"
+msgstr "ജാലകങ്ങൾ തമ്മിലുള്ള വിടവ്"
+
+msgid "Solidity of other windows"
+msgstr "മറ്റു ജാലകങ്ങളുടെ കടുപ്പം"
+
+msgid "Colored frame"
+msgstr "നിറമുള്ള ചട്ടം"
+
+msgid "Number of workspaces"
+msgstr "വർക്ക്‌സ്പേസുകളുടെ എണ്ണം"
+
+msgid "Swipe with three fingers"
+msgstr "മൂന്ന് വിരൽ സ്വൈപ്പ്"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ഇത് മാറ്റും. Super+അമ്പടയാളക്കീകൾ അടുക്കിയ ജാലകം നീക്കും, Super+F അതിനെ ഒഴുകാൻ വിടും."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S ജാലകം മാറ്റിവയ്ക്കും; Super+S അതിനെ ഏത് വർക്ക്‌സ്പേസിലേക്കും കൊണ്ടുവരും, വീണ്ടും ഒളിപ്പിക്കും."
+
+msgid "Each screen has its own workspaces"
+msgstr "ഓരോ സ്ക്രീനിനും സ്വന്തം വർക്ക്‌സ്പേസുകൾ"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "പോയിന്റർ ഉള്ള സ്ക്രീൻ മാത്രം മാറും. Super+` അടുത്ത സ്ക്രീനിലേക്ക് പോകും, Super+O ജാലകത്തെ അങ്ങോട്ട് അയയ്ക്കും."
+
+msgid "Made by"
+msgstr "നിർമ്മിച്ചത്"
+
+msgid "Desktop"
+msgstr "ഡെസ്ക്ടോപ്പ്"
+
+msgid "One color"
+msgstr "ഒറ്റ നിറം"
+
+msgid "Background color"
+msgstr "പശ്ചാത്തല നിറം"
+
+msgid "How the picture fits"
+msgstr "ചിത്രം ചേരുന്ന രീതി"
+
+msgid "Fills the screen"
+msgstr "സ്ക്രീൻ നിറയും"
+
+msgid "Seen as a whole"
+msgstr "മുഴുവനായി കാണാം"
+
+msgid "Darker"
+msgstr "ഇരുണ്ടതാക്കുക"
+
+msgid "Next picture after"
+msgstr "അടുത്ത ചിത്രം മാറുന്നത്"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "നിങ്ങൾ തിരഞ്ഞെടുത്ത ചിത്രമുള്ള ഫോൾഡറിൽനിന്നാണ് ചിത്രങ്ങൾ വരുന്നത്."
+
+msgid "Icons on the desktop"
+msgstr "ഡെസ്ക്ടോപ്പ് ഐക്കണുകൾ"
+
+msgid "Hidden"
+msgstr "മറച്ചവ"
+
+msgid "Home folder"
+msgstr "ഹോം ഫോൾഡർ"
+
+msgid "Open"
+msgstr "തുറക്കുക"
+
+msgid "Open with another app"
+msgstr "മറ്റൊരു ആപ്പിൽ തുറക്കുക"
+
+msgid "Trust it and open"
+msgstr "വിശ്വസിച്ച് തുറക്കുക"
+
+msgid "Rename"
+msgstr "പേര് മാറ്റുക"
+
+msgid "Move to trash"
+msgstr "ട്രാഷിലേക്ക് നീക്കുക"
+
+msgid "Empty the trash"
+msgstr "ട്രാഷ് കാലിയാക്കുക"
+
+msgid "Eject"
+msgstr "പുറത്തെടുക്കുക"
+
+msgid "Properties"
+msgstr "സവിശേഷതകൾ"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce ഐക്കണുകൾ ഉപയോഗിക്കുക"
+
+msgid "Small"
+msgstr "ചെറുത്"
+
+msgid "Medium"
+msgstr "ഇടത്തരം"
+
+msgid "Large"
+msgstr "വലുത്"
+
+msgid "Bar"
+msgstr "ബാർ"
+
+msgid "Edge of the screen"
+msgstr "സ്ക്രീനിന്റെ വക്ക്"
+
+msgid "Below"
+msgstr "താഴെ"
+
+msgid "Above"
+msgstr "മുകളിൽ"
+
+msgid "Apps on the bar"
+msgstr "ബാറിലെ ആപ്പുകൾ"
+
+msgid "At the start"
+msgstr "തുടക്കത്തിൽ"
+
+msgid "In the middle"
+msgstr "നടുവിൽ"
+
+msgid "Hide it while it is not used"
+msgstr "ഉപയോഗിക്കാത്തപ്പോൾ മറയ്ക്കുക"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "പോയിന്റർ സ്ക്രീനിന്റെ വക്കിലേക്ക് നീക്കിയാൽ അത് തിരികെ വരും."
+
+msgid "Names of the windows"
+msgstr "ജാലകങ്ങളുടെ പേരുകൾ"
+
+msgid "Date"
+msgstr "തീയതി"
+
+msgid "Battery in percent"
+msgstr "ബാറ്ററി ശതമാനം"
+
+msgid "Buttons of the windows"
+msgstr "ജാലക ബട്ടണുകൾ"
+
+msgid "Left"
+msgstr "ഇടത്"
+
+msgid "Right"
+msgstr "വലത്"
+
+msgid "Shadows"
+msgstr "നിഴലുകൾ"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "വക്കിലേക്ക് വലിച്ചാൽ പകുതി നിറയ്ക്കുക"
+
+msgid "The keyboard follows the pointer"
+msgstr "കീബോർഡ് പോയിന്ററിനെ പിന്തുടരും"
+
+msgid "A new window opens"
+msgstr "പുതിയ ജാലകം തുറക്കുന്ന ഇടം"
+
+msgid "In steps"
+msgstr "പടിപടിയായി"
+
+msgid "Where there is room"
+msgstr "ഒഴിവുള്ളിടത്ത്"
+
+msgid "At the pointer"
+msgstr "പോയിന്റർ ഉള്ളിടത്ത്"
+
+msgid "Corner for messages"
+msgstr "അറിയിപ്പുകളുടെ മൂല"
+
+msgid "Speed of the wheel"
+msgstr "ചക്രത്തിന്റെ വേഗത"
+
+msgid "Faster when moved quickly"
+msgstr "വേഗത്തിൽ നീക്കിയാൽ കൂടുതൽ വേഗം"
+
+msgid "Time for a double click"
+msgstr "ഡബിൾ ക്ലിക്ക് സമയം"
+
+msgid "Touchpad rests while typing"
+msgstr "ടൈപ്പ് ചെയ്യുമ്പോൾ ടച്ച്പാഡ് വിശ്രമിക്കും"
+
+msgid "Both buttons are the middle one"
+msgstr "രണ്ടു ബട്ടണും ചേർന്നാൽ നടുവിലെ ബട്ടൺ"
+
+msgid "Number keys on after login"
+msgstr "ലോഗിന് ശേഷം നമ്പർ കീകൾ ഓൺ"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock കീയുടെ ജോലി"
+
+msgid "Change the language with"
+msgstr "ഭാഷ മാറ്റുന്ന കീ"
+
+msgid "Shortcuts"
+msgstr "കുറുക്കുവഴികൾ"
+
+msgid "Choose a program for each of these keys."
+msgstr "ഈ ഓരോ കീയ്ക്കും ഒരു പ്രോഗ്രാം തിരഞ്ഞെടുക്കുക."
+
+msgid "Windows"
+msgstr "ജാലകങ്ങൾ"
+
+msgid "Workspaces and screens"
+msgstr "വർക്ക്‌സ്പേസുകളും സ്ക്രീനുകളും"
+
+msgid "Fill the screen, or hide"
+msgstr "സ്ക്രീൻ നിറയ്ക്കുക, അല്ലെങ്കിൽ ഒളിപ്പിക്കുക"
+
+msgid "Go to the window beside"
+msgstr "അരികിലെ ജാലകത്തിലേക്ക് പോകുക"
+
+msgid "Go to a workspace"
+msgstr "വർക്ക്‌സ്പേസിലേക്ക് പോകുക"
+
+msgid "Take the window to a workspace"
+msgstr "ജാലകം വർക്ക്‌സ്പേസിലേക്ക് കൊണ്ടുപോകുക"
+
+msgid "Go to the next screen"
+msgstr "അടുത്ത സ്ക്രീനിലേക്ക് പോകുക"
+
+msgid "Send the window to the next screen"
+msgstr "ജാലകം അടുത്ത സ്ക്രീനിലേക്ക് അയയ്ക്കുക"
+
+msgid "Nothing"
+msgstr "ഒന്നുമില്ല"
+
+msgid "Warmth"
+msgstr "നിറത്തിന്റെ ഊഷ്മളത"
+
+msgid "Night light in the evening"
+msgstr "വൈകുന്നേരം നൈറ്റ് ലൈറ്റ്"
+
+msgid "Dark mode in the evening"
+msgstr "വൈകുന്നേരം ഡാർക്ക് മോഡ്"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "വൈകുന്നേരം എന്നാൽ 18:00 മുതൽ 6:00 വരെ."
+
+msgid "Name of this computer"
+msgstr "ഈ കമ്പ്യൂട്ടറിന്റെ പേര്"
+
+msgid "Stage"
+msgstr "വേദി സ്ക്രീൻ"
+
+msgid "Picture held"
+msgstr "ചിത്രം നിശ്ചലമാക്കി"
+
+msgid "Swap two screens"
+msgstr "രണ്ടു സ്ക്രീനുകൾ പരസ്പരം മാറ്റുക"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "മറ്റുള്ളവർ കാണുന്ന സ്ക്രീനാണ് വേദി. ബാറും ഐക്കണുകളും അറിയിപ്പുകളും അവിടെ വരില്ല; അതിലെ ചിത്രം നിശ്ചലമാക്കി നിർത്താം."
+
+msgid "Dark mode"
+msgstr "ഡാർക്ക് മോഡ്"
+
+msgid "On"
+msgstr "ഓൺ"
+
+msgid "Off"
+msgstr "ഓഫ്"
+
+msgid "Language"
+msgstr "ഭാഷ"
+
+msgid "Screenshot"
+msgstr "സ്ക്രീൻഷോട്ട്"
+
+msgid "Volume"
+msgstr "ശബ്ദനില"
+
+msgid "Lock"
+msgstr "ലോക്ക് ചെയ്യുക"
+
+msgid "Brightness"
+msgstr "തെളിച്ചം"
+
+msgid "Bluetooth"
+msgstr "ബ്ലൂടൂത്ത്"
+
+msgid "Not available"
+msgstr "ലഭ്യമല്ല"
+
+msgid "Power"
+msgstr "ഊർജ്ജം"
+
+msgid "Saving"
+msgstr "ലാഭം"
+
+msgid "Balanced"
+msgstr "സന്തുലിതം"
+
+msgid "Fast"
+msgstr "വേഗം"
+
+msgid "Just closed"
+msgstr "ഇപ്പോൾ അടച്ചവ"
+
+msgid "Timer"
+msgstr "ടൈമർ"
+
+msgid "Focus"
+msgstr "ഏകാഗ്രത"
+
+msgid "It counts down on the bar"
+msgstr "ബാറിൽ കൗണ്ട്ഡൗൺ കാണിക്കും"
+
+msgid "Time is up"
+msgstr "സമയം കഴിഞ്ഞു"
+
+msgid "Keep these programs as a nest"
+msgstr "ഈ പ്രോഗ്രാമുകൾ ഒരു കൂടായി സൂക്ഷിക്കുക"
+
+msgid "Try it out without installing it"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്യാതെ പരീക്ഷിക്കുക"
+
+msgid "Animations"
+msgstr "ആനിമേഷനുകൾ"
+
+msgid "Night light"
+msgstr "നൈറ്റ് ലൈറ്റ്"
+
+msgid "Health"
+msgstr "ആരോഗ്യം"
+
+msgid "Record"
+msgstr "റെക്കോർഡ്"
+
+msgid "Stop"
+msgstr "നിർത്തുക"
+
+msgid "Copy text"
+msgstr "എഴുത്ത് പകർത്തുക"
+
+msgid "The battery is almost empty"
+msgstr "ബാറ്ററി ഏതാണ്ട് തീർന്നു"
+
+msgid "Plug the computer in soon."
+msgstr "ഉടൻ കമ്പ്യൂട്ടറിൽ ചാർജർ കുത്തുക."
+
+msgid "Guest"
+msgstr "അതിഥി"
+
+msgid "No password needed"
+msgstr "പാസ്‌വേഡ് വേണ്ട"
+
+msgid "Password"
+msgstr "പാസ്‌വേഡ്"
+
+msgid "Unlock"
+msgstr "അൺലോക്ക്"
+
+msgid "Log in"
+msgstr "ലോഗിൻ"
+
+msgid "Good morning"
+msgstr "സുപ്രഭാതം"
+
+msgid "Good afternoon"
+msgstr "ശുഭ മദ്ധ്യാഹ്നം"
+
+msgid "Good evening"
+msgstr "ശുഭ സന്ധ്യ"
+
+msgid "AI programs"
+msgstr "AI പ്രോഗ്രാമുകൾ"
+
+msgid "Let AI programs control this computer"
+msgstr "AI പ്രോഗ്രാമുകളെ ഈ കമ്പ്യൂട്ടർ നിയന്ത്രിക്കാൻ അനുവദിക്കുക"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "അവ MCP വഴി ബന്ധപ്പെടുന്നു. നിങ്ങളുടെ സമ്മതമില്ലാതെ അവയ്ക്ക് ഒന്നും മാറ്റാനാവില്ല."
+
+msgid "Copy the connection"
+msgstr "കണക്ഷൻ വിവരം പകർത്തുക"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "നിങ്ങളുടെ AI പ്രോഗ്രാമിന്റെ MCP ക്രമീകരണങ്ങളിൽ ഇത് ഒട്ടിക്കുക."
+
+msgid "What it may do by itself"
+msgstr "അതിന് സ്വയം ചെയ്യാവുന്നത്"
+
+msgid "Stop it now"
+msgstr "ഇപ്പോൾത്തന്നെ നിർത്തുക"
+
+msgid "Ask first"
+msgstr "ആദ്യം ചോദിക്കുക"
+
+msgid "It asks you before everything that it does."
+msgstr "എന്തു ചെയ്യുന്നതിനും മുമ്പ് അത് നിങ്ങളോട് ചോദിക്കും."
+
+msgid "Helper"
+msgstr "സഹായി"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ഡെസ്ക്ടോപ്പ് സ്വയം ഉപയോഗിക്കും; എന്തെങ്കിലും ഇൻസ്റ്റാൾ ചെയ്യും മുമ്പ് ചോദിക്കും."
+
+msgid "Automatic"
+msgstr "ഓട്ടോമാറ്റിക്"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "സ്വയം ഇൻസ്റ്റാൾ ചെയ്യുകയും പുതുക്കുകയും ചെയ്യും. എന്തെങ്കിലും നീക്കും മുമ്പ് എപ്പോഴും ചോദിക്കും."
+
+msgid "Until {}."
+msgstr "{} വരെ."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ഓണാണ്"
+
+msgid "Notifications"
+msgstr "അറിയിപ്പുകൾ"
+
+msgid "Airplane mode"
+msgstr "വിമാന മോഡ്"
+
+msgid "Do not disturb"
+msgstr "ശല്യപ്പെടുത്തരുത്"
+
+msgid "No notifications"
+msgstr "അറിയിപ്പുകളില്ല"
+
+msgid "Checking…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "Same as now"
+msgstr "ഇപ്പോഴത്തേതുതന്നെ"
+
+msgid "This file cannot be shown here"
+msgstr "ഈ ഫയൽ ഇവിടെ കാണിക്കാനാവില്ല"
+
+msgid "The password is wrong. Try again."
+msgstr "പാസ്‌വേഡ് തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Apps change after you log in again"
+msgstr "വീണ്ടും ലോഗിൻ ചെയ്താൽ ആപ്പുകൾ മാറും"
+
+msgid "New window"
+msgstr "പുതിയ ജാലകം"
+
+msgid "Keep on the bar"
+msgstr "ബാറിൽ പിൻ ചെയ്യുക"
+
+msgid "Remove from the bar"
+msgstr "ബാറിൽനിന്ന് നീക്കുക"
+
+msgid "Close"
+msgstr "അടയ്ക്കുക"
+
+msgid "No open windows"
+msgstr "തുറന്ന ജാലകങ്ങളില്ല"
+
+msgid "Settings"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+msgid "Size of everything on the screen"
+msgstr "സ്ക്രീനിലെ എല്ലാത്തിന്റെയും വലുപ്പം"
+
+msgid "Printers"
+msgstr "പ്രിന്ററുകൾ"
+
+msgid "Files"
+msgstr "ഫയലുകൾ"
+
+msgid "Updates"
+msgstr "അപ്ഡേറ്റുകൾ"
+
+msgid "Copy"
+msgstr "പകർത്തുക"
+
+msgid "Only in this version"
+msgstr "ഈ പതിപ്പിൽ മാത്രം"
+
+msgid "Only in the file of today"
+msgstr "ഇന്നത്തെ ഫയലിൽ മാത്രം"
+
+msgid "It did not work: {}"
+msgstr "നടന്നില്ല: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "ഇതിന് മുഴുവൻ Undora OS, അതായത് “undora” പാക്കേജ് വേണം. ഇവിടെ അതിന്റെ ഡെസ്ക്ടോപ്പ് മാത്രമേ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുള്ളൂ."
+
+msgid "Install"
+msgstr "ഇൻസ്റ്റാൾ ചെയ്യുക"
+
+msgid "Not now"
+msgstr "ഇപ്പോൾ വേണ്ട"
+
+msgid "Installing {} …"
+msgstr "{} ഇൻസ്റ്റാൾ ചെയ്യുന്നു …"
+
+msgid "{} is ready"
+msgstr "{} തയ്യാറായി"
+
+msgid "There is no network"
+msgstr "നെറ്റ്‌വർക്ക് ഇല്ല"
+
+msgid "Select the text first, then press the keys again"
+msgstr "ആദ്യം എഴുത്ത് തിരഞ്ഞെടുത്ത്, പിന്നെ കീകൾ വീണ്ടും അമർത്തുക"
+
+msgid "Text copied"
+msgstr "എഴുത്ത് പകർത്തി"
+
+msgid "Nothing was copied yet"
+msgstr "ഇതുവരെ ഒന്നും പകർത്തിയിട്ടില്ല"
+
+msgid "No text was found there"
+msgstr "അവിടെ എഴുത്തൊന്നും കണ്ടില്ല"
+
+msgid "Color copied"
+msgstr "നിറം പകർത്തി"
+
+msgid "Picture saved and copied"
+msgstr "ചിത്രം സേവ് ചെയ്ത് പകർത്തി"
+
+msgid "Recording saved"
+msgstr "റെക്കോർഡിങ് സേവ് ചെയ്തു"
+
+msgid "Send to a phone"
+msgstr "ഫോണിലേക്ക് അയയ്ക്കുക"
+
+msgid "Scan this with the camera of the phone"
+msgstr "ഫോണിന്റെ ക്യാമറകൊണ്ട് ഇത് സ്കാൻ ചെയ്യുക"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "രണ്ടും ഒരേ നെറ്റ്‌വർക്കിലായിരിക്കണം. ഒരു തവണ, 10 മിനിറ്റ് നേരത്തേക്ക് പ്രവർത്തിക്കും."
+
+msgid "“{}” was sent"
+msgstr "“{}” അയച്ചു"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” Windows-നുള്ള ഒരു പ്രോഗ്രാമാണ്. ഇത്തരം പലതും Undora-യ്ക്ക് Wine ഉപയോഗിച്ച് തുറക്കാം; അതിന് ഏകദേശം 1 GB വേണം.\n\nനിങ്ങൾ വിശ്വസിക്കുന്നവരുടെ പ്രോഗ്രാമുകൾ മാത്രം തുറക്കുക."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} ഭാഷയിൽ ടൈപ്പ് ചെയ്യാൻ ഒരു പ്രോഗ്രാം കൂടി വേണം. ഇൻസ്റ്റാൾ ചെയ്യണോ?"
+
+msgid "Undora tools"
+msgstr "Undora ഉപകരണങ്ങൾ"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക. അതിനു ശേഷം സിസ്റ്റം പഴയത് ചോദിക്കും."
+
+msgid "The password is changed"
+msgstr "പാസ്‌വേഡ് മാറ്റി"
+
+msgid "The same again"
+msgstr "അതുതന്നെ വീണ്ടും"
+
+msgid "The two passwords are not the same"
+msgstr "രണ്ടു പാസ്‌വേഡുകളും ഒരുപോലെയല്ല"
+
+msgid "Continue"
+msgstr "തുടരുക"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല. കമ്പ്യൂട്ടർ ബന്ധിപ്പിച്ച് വീണ്ടും ശ്രമിക്കുക."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ഡിസ്ക് നിറഞ്ഞു. ആവശ്യമില്ലാത്ത ഫയലുകൾ മായ്ച്ച് വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "മറ്റൊരു ഇൻസ്റ്റലേഷനോ അപ്ഡേറ്റോ ഇപ്പോഴും നടക്കുന്നു. കുറച്ച് മിനിറ്റ് കഴിഞ്ഞ് ശ്രമിക്കുക."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ഡിസ്ക് വായിക്കാനോ എഴുതാനോ കഴിഞ്ഞില്ല. അത് വീണ്ടും കുത്തി ഒന്നുകൂടി ശ്രമിക്കുക."
+
+msgid "What the system says"
+msgstr "സിസ്റ്റം പറയുന്നത്"
+
+msgid "Choose a password first"
+msgstr "ആദ്യം ഒരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക"

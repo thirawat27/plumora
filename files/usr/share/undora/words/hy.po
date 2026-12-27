@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hy\n"
+
+msgid "In a row"
+msgstr "Շարքով"
+
+msgid "One at a time"
+msgstr "Մեկ առ մեկ"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Էկրանի անկյունը բացում է բոլոր պատուհանները"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Տարեք ցուցիչը վերևի ձախ անկյուն։"
+
+msgid "Faster pictures in games"
+msgstr "Ավելի արագ պատկեր խաղերում"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Ամբողջ էկրանով խաղն այլևս չի սպասում էկրանին։ Պատկերը կարող է կտրտվել։"
+
+msgid "Frosted glass"
+msgstr "Փայլատ ապակի"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Որքան ավելի թափանցիկ են վահանակները, այնքան ավելի շատ է երևում պաստառը։"
+
+msgid "Accent color from the wallpaper"
+msgstr "Շեշտագույնը՝ պաստառից"
+
+msgid "Open the apps of the last time again"
+msgstr "Վերջին անգամվա հավելվածները նորից բացել"
+
+msgid "Start menu"
+msgstr "Մեկնարկի ընտրացանկ"
+
+msgid "Panel with switches and calendar"
+msgstr "Անջատիչների և օրացույցի վահանակ"
+
+msgid "All windows"
+msgstr "Բոլոր պատուհանները"
+
+msgid "Next window"
+msgstr "Հաջորդ պատուհանը"
+
+msgid "Fill a half or a quarter"
+msgstr "Լցնել կեսը կամ քառորդը"
+
+msgid "Let a window float"
+msgstr "Թողնել պատուհանը լողացող"
+
+msgid "Put a window aside, show it again"
+msgstr "Պատուհանը մի կողմ դնել, նորից ցույց տալ"
+
+msgid "Terminal"
+msgstr "Տերմինալ"
+
+msgid "Draw on a screenshot"
+msgstr "Նկարել էկրանի պատկերի վրա"
+
+msgid "Pick a color from the screen"
+msgstr "Գույն վերցնել էկրանից"
+
+msgid "Emoji"
+msgstr "Էմոջի"
+
+msgid "On-screen keyboard"
+msgstr "Էկրանի ստեղնաշար"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Ուղղել սխալ լեզվով հավաքածը"
+
+msgid "Open window"
+msgstr "Բաց պատուհան"
+
+msgid "Used last"
+msgstr "Վերջերս օգտագործված"
+
+msgid "Search apps, files and settings"
+msgstr "Որոնեք հավելվածներ, ֆայլեր և կարգավորումներ"
+
+msgid "Nothing found"
+msgstr "Ոչինչ չի գտնվել"
+
+msgid "Favorites"
+msgstr "Ընտրանի"
+
+msgid "All apps"
+msgstr "Բոլոր հավելվածները"
+
+msgid "Office"
+msgstr "Գրասենյակ"
+
+msgid "Media"
+msgstr "Մեդիա"
+
+msgid "Tools"
+msgstr "Գործիքներ"
+
+msgid "System"
+msgstr "Համակարգ"
+
+msgid "Log out"
+msgstr "Դուրս գալ"
+
+msgid "Sleep"
+msgstr "Քուն"
+
+msgid "Restart"
+msgstr "Վերագործարկել"
+
+msgid "Shut down"
+msgstr "Անջատել"
+
+msgid "Network"
+msgstr "Ցանց"
+
+msgid "Connected"
+msgstr "Միացված է"
+
+msgid "Not connected"
+msgstr "Միացված չէ"
+
+msgid "Personal"
+msgstr "Անձնական"
+
+msgid "Personalize"
+msgstr "Անհատականացնել"
+
+msgid "Light mode"
+msgstr "Լուսավոր ռեժիմ"
+
+msgid "Devices"
+msgstr "Սարքեր"
+
+msgid "Display"
+msgstr "Էկրան"
+
+msgid "Connections"
+msgstr "Միացումներ"
+
+msgid "Care and tools"
+msgstr "Խնամք"
+
+msgid "About"
+msgstr "Մասին"
+
+msgid "Security"
+msgstr "Անվտանգություն"
+
+msgid "Processor"
+msgstr "Պրոցեսոր"
+
+msgid "Memory"
+msgstr "Հիշողություն"
+
+msgid "Free on the disk"
+msgstr "Ազատ տեղ սկավառակում"
+
+msgid "Battery"
+msgstr "Մարտկոց"
+
+msgid "Accessibility"
+msgstr "Մատչելիություն"
+
+msgid "Mouse and touchpad"
+msgstr "Մկնիկ և հպահարթակ"
+
+msgid "Keyboard"
+msgstr "Ստեղնաշար"
+
+msgid "Phones and devices"
+msgstr "Հեռախոսներ և սարքեր"
+
+msgid "Apps"
+msgstr "Հավելվածներ"
+
+msgid "Storage"
+msgstr "Պահոց"
+
+msgid "Resources"
+msgstr "Ռեսուրսներ"
+
+msgid "Date and time"
+msgstr "Ամսաթիվ և ժամ"
+
+msgid "Account"
+msgstr "Հաշիվ"
+
+msgid "Privacy"
+msgstr "Գաղտնիություն"
+
+msgid "Accent color"
+msgstr "Շեշտագույն"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Ծանուցումները սպասում են վահանակում։ Շտապները, միևնույնն է, երևում են։"
+
+msgid "Show messages for"
+msgstr "Ծանուցման տևողությունը"
+
+msgid "System sounds"
+msgstr "Համակարգի ձայներ"
+
+msgid "Text size"
+msgstr "Տեքստի չափ"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Վերաբերում է ծրագրերի տեքստին։ Ամեն ինչ խոշորացնելու համար՝ «Էկրան»։"
+
+msgid "Pointer size"
+msgstr "Ցուցիչի չափ"
+
+msgid "High contrast"
+msgstr "Բարձր կոնտրաստ"
+
+msgid "Click a screen to change it."
+msgstr "Սեղմեք էկրանի վրա՝ այն փոխելու համար։"
+
+msgid "Use this screen"
+msgstr "Օգտագործել այս էկրանը"
+
+msgid "Resolution"
+msgstr "Լուծաչափ"
+
+msgid "Rotation"
+msgstr "Պտտում"
+
+msgid "Position"
+msgstr "Դիրք"
+
+msgid "To the left"
+msgstr "Ձախ"
+
+msgid "To the right"
+msgstr "Աջ"
+
+msgid "Mirror on every screen"
+msgstr "Նույն պատկերը բոլոր էկրաններին"
+
+msgid "Keep these screens as they are?"
+msgstr "Թողնե՞լ էկրաններն այսպես։"
+
+msgid "Keep"
+msgstr "Թողնել"
+
+msgid "Undo"
+msgstr "Հետարկել"
+
+msgid "Play on"
+msgstr "Ձայնի ելք"
+
+msgid "Listen with"
+msgstr "Ձայնի մուտք"
+
+msgid "Microphone"
+msgstr "Խոսափող"
+
+msgid "Volume of each app"
+msgstr "Յուրաքանչյուր հավելվածի ձայնը"
+
+msgid "Pointer speed"
+msgstr "Ցուցիչի արագություն"
+
+msgid "Left-handed"
+msgstr "Ձախլիկի համար"
+
+msgid "Natural scrolling"
+msgstr "Բնական ոլորում"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Բնական ոլորման ժամանակ էջը հետևում է մատներին, ինչպես հեռախոսում։"
+
+msgid "Tap the touchpad to click"
+msgstr "Հպումով սեղմել"
+
+msgid "Languages of the keyboard"
+msgstr "Ստեղնաշարի լեզուներ"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space-ը փոխում է լեզուն։"
+
+msgid "Speed of a held key"
+msgstr "Սեղմած ստեղնի արագություն"
+
+msgid "Time until a held key repeats"
+msgstr "Դադար մինչև կրկնությունը"
+
+msgid "Connect my devices"
+msgstr "Միացնել իմ սարքերը"
+
+msgid "Pair, send files, find a phone"
+msgstr "Զուգակցել, ֆայլ ուղարկել, գտնել հեռախոսը"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Տեղադրեք KDE Connect-ը հեռախոսում կամ մյուս համակարգչում՝ նույն ցանցում։ Ծանուցումները, ֆայլերը և պատճենած տեքստը կփոխանցվեն գաղտնագրված։"
+
+msgid "Turn the screen off after"
+msgstr "Անջատել էկրանը"
+
+msgid "Lock after"
+msgstr "Կողպել"
+
+msgid "Sleep after"
+msgstr "Քնեցնել"
+
+msgid "Never"
+msgstr "Երբեք"
+
+msgid "min"
+msgstr "ր"
+
+msgid "Web pages"
+msgstr "Վեբ էջեր"
+
+msgid "E-mail"
+msgstr "Էլ. փոստ"
+
+msgid "Pictures"
+msgstr "Նկարներ"
+
+msgid "Video"
+msgstr "Տեսանյութեր"
+
+msgid "Music"
+msgstr "Երաժշտություն"
+
+msgid "Text files"
+msgstr "Տեքստային ֆայլեր"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Բացվում է մուտքի ժամանակ"
+
+msgid "Trash"
+msgstr "Աղբարկղ"
+
+msgid "Share resources by itself"
+msgstr "Ռեսուրսների ինքնաշխատ բաշխում"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Առջևի հավելվածն առաջինն է, թաքցվածները զիջում են և պետք եղած ժամանակ հիշողություն ազատում։ Թույլ մարտկոցի դեպքում էներգիա է խնայվում։"
+
+msgid "All running programs"
+msgstr "Բոլոր աշխատող ծրագրերը"
+
+msgid "Set the clock from the internet"
+msgstr "Ժամը կարգել համացանցից"
+
+msgid "Time zone"
+msgstr "Ժամային գոտի"
+
+msgid "Change the password"
+msgstr "Փոխել գաղտնաբառը"
+
+msgid "Remember recent files"
+msgstr "Հիշել վերջին ֆայլերը"
+
+msgid "Remember what was copied"
+msgstr "Հիշել պատճենածը"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Միայն այս համակարգչում։ Անջատելիս եղածն էլ կջնջվի։"
+
+msgid "Firewall"
+msgstr "Հրապատ"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Ցանցից ոչ ոք չի հասնի այս համակարգչի ծրագրերին, քանի դեռ չեք բացել դրա պորտը։"
+
+msgid "Computer"
+msgstr "Համակարգիչ"
+
+msgid "Find a setting"
+msgstr "Գտնել կարգավորում"
+
+msgid "Wallpaper"
+msgstr "Պաստառ"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Ընտրել նկար"
+
+msgid "Font"
+msgstr "Տառատեսակ"
+
+msgid "Round corners"
+msgstr "Կլորացված անկյուններ"
+
+msgid "Solid bar and panels"
+msgstr "Վահանակների անթափանցիկություն"
+
+msgid "Outline of the clock"
+msgstr "Ժամացույցի եզրագիծ"
+
+msgid "Clock on the desktop"
+msgstr "Ժամացույց աշխատասեղանին"
+
+msgid "12-hour clock"
+msgstr "12-ժամյա ձևաչափ"
+
+msgid "Date on the desktop"
+msgstr "Ամսաթիվը աշխատասեղանին"
+
+msgid "Date on the bar"
+msgstr "Ամսաթիվը վահանակում"
+
+msgid "Search"
+msgstr "Որոնել"
+
+msgid "More options"
+msgstr "Լրացուցիչ ընտրանքներ"
+
+msgid "Make your own form"
+msgstr "Կազմել սեփական ձևաչափ"
+
+msgid "Weekday"
+msgstr "Շաբաթվա օր"
+
+msgid "Month"
+msgstr "Ամիս"
+
+msgid "Year"
+msgstr "Տարի"
+
+msgid "Order"
+msgstr "Հերթականություն"
+
+msgid "Between them"
+msgstr "Բաժանիչ"
+
+msgid "Two digits for days and months"
+msgstr "Օրն ու ամիսը երկու թվանշանով"
+
+msgid "Seconds on the bar"
+msgstr "Վայրկյանները վահանակում"
+
+msgid "The week starts on"
+msgstr "Շաբաթն սկսվում է"
+
+msgid "Numbers of the weeks"
+msgstr "Շաբաթների համարները"
+
+msgid "Years"
+msgstr "Տարեթվեր"
+
+msgid "When the lid closes"
+msgstr "Կափարիչը փակելիս"
+
+msgid "The power button"
+msgstr "Սնուցման կոճակը"
+
+msgid "Magnifier"
+msgstr "Խոշորացույց"
+
+msgid "Delete trash after 30 days"
+msgstr "Ջնջել աղբը 30 օր հետո"
+
+msgid "Variable refresh rate"
+msgstr "Փոփոխական թարմացման հաճախականություն"
+
+msgid "Log me in without a password"
+msgstr "Մուտք առանց գաղտնաբառի"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Միայն համակարգիչը միացնելուց հետո։ Ով միացնի, կկարդա ձեր ֆայլերը։"
+
+msgid "Other people"
+msgstr "Այլ մարդիկ"
+
+msgid "My picture"
+msgstr "Իմ նկարը"
+
+msgid "Back to the usual look"
+msgstr "Վերադարձնել սովորական տեսքը"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Գույները, պաստառը, վահանակը, ժամացույցը և պատուհանները կդառնան ինչպես առաջին օրը։"
+
+msgid "Pointer color"
+msgstr "Ցուցիչի գույն"
+
+msgid "Hue"
+msgstr "Երանգ"
+
+msgid "Saturation"
+msgstr "Հագեցվածություն"
+
+msgid "Lightness"
+msgstr "Պայծառություն"
+
+msgid "Color code"
+msgstr "Գույնի կոդ"
+
+msgid "Multitasking"
+msgstr "Բազմախնդրություն"
+
+msgid "Arrange windows"
+msgstr "Պատուհանների դասավորում"
+
+msgid "Freely"
+msgstr "Ազատ"
+
+msgid "In halves"
+msgstr "Կիսով չափ"
+
+msgid "One large"
+msgstr "Մեկը՝ մեծ"
+
+msgid "Gap between windows"
+msgstr "Պատուհանների արանքը"
+
+msgid "Solidity of other windows"
+msgstr "Մյուս պատուհանների անթափանցիկություն"
+
+msgid "Colored frame"
+msgstr "Գունավոր շրջանակ"
+
+msgid "Number of workspaces"
+msgstr "Աշխատատարածքների թիվը"
+
+msgid "Swipe with three fingers"
+msgstr "Սահեցնել երեք մատով"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T-ն փոխում է սա։ Super+սլաքները տեղափոխում են դասավորված պատուհանը, Super+F-ն թողնում է այն լողացող։"
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S-ը պատուհանը մի կողմ է դնում, Super+S-ը բերում է ցանկացած աշխատատարածք և նորից թաքցնում։"
+
+msgid "Each screen has its own workspaces"
+msgstr "Ամեն էկրան իր աշխատատարածքներն ունի"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Փոխվում է միայն ցուցիչով էկրանը։ Super+`-ն անցնում է հաջորդ էկրան, Super+O-ն պատուհան է ուղարկում այնտեղ։"
+
+msgid "Made by"
+msgstr "Ստեղծող"
+
+msgid "Desktop"
+msgstr "Աշխատասեղան"
+
+msgid "One color"
+msgstr "Մեկ գույն"
+
+msgid "Background color"
+msgstr "Ֆոնի գույն"
+
+msgid "How the picture fits"
+msgstr "Նկարի տեղադրումը"
+
+msgid "Fills the screen"
+msgstr "Լցնում է էկրանը"
+
+msgid "Seen as a whole"
+msgstr "Երևում է ամբողջը"
+
+msgid "Darker"
+msgstr "Ավելի մուգ"
+
+msgid "Next picture after"
+msgstr "Հաջորդ նկարը՝"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Նկարները վերցվում են ձեր ընտրած նկարի թղթապանակից։"
+
+msgid "Icons on the desktop"
+msgstr "Պատկերակներ աշխատասեղանին"
+
+msgid "Hidden"
+msgstr "Թաքցված"
+
+msgid "Home folder"
+msgstr "Տնային թղթապանակ"
+
+msgid "Open"
+msgstr "Բացել"
+
+msgid "Open with another app"
+msgstr "Բացել այլ հավելվածով"
+
+msgid "Trust it and open"
+msgstr "Վստահել և բացել"
+
+msgid "Rename"
+msgstr "Վերանվանել"
+
+msgid "Move to trash"
+msgstr "Նետել աղբարկղ"
+
+msgid "Empty the trash"
+msgstr "Դատարկել աղբարկղը"
+
+msgid "Eject"
+msgstr "Հանել"
+
+msgid "Properties"
+msgstr "Հատկություններ"
+
+msgid "Use the icons of Xfce"
+msgstr "Օգտագործել Xfce-ի պատկերակները"
+
+msgid "Small"
+msgstr "Փոքր"
+
+msgid "Medium"
+msgstr "Միջին"
+
+msgid "Large"
+msgstr "Մեծ"
+
+msgid "Bar"
+msgstr "Վահանակ"
+
+msgid "Edge of the screen"
+msgstr "Էկրանի եզր"
+
+msgid "Below"
+msgstr "Ներքևում"
+
+msgid "Above"
+msgstr "Վերևում"
+
+msgid "Apps on the bar"
+msgstr "Հավելվածները վահանակում"
+
+msgid "At the start"
+msgstr "Սկզբում"
+
+msgid "In the middle"
+msgstr "Մեջտեղում"
+
+msgid "Hide it while it is not used"
+msgstr "Թաքցնել, երբ չի օգտագործվում"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Տարեք ցուցիչը էկրանի եզրին, և այն կվերադառնա։"
+
+msgid "Names of the windows"
+msgstr "Պատուհանների անունները"
+
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+msgid "Battery in percent"
+msgstr "Մարտկոցը տոկոսներով"
+
+msgid "Buttons of the windows"
+msgstr "Պատուհանների կոճակները"
+
+msgid "Left"
+msgstr "Ձախ"
+
+msgid "Right"
+msgstr "Աջ"
+
+msgid "Shadows"
+msgstr "Ստվերներ"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Եզրին քաշելիս լցնել կեսը"
+
+msgid "The keyboard follows the pointer"
+msgstr "Ստեղնաշարը հետևում է ցուցիչին"
+
+msgid "A new window opens"
+msgstr "Նոր պատուհանը բացվում է"
+
+msgid "In steps"
+msgstr "Աստիճանաձև"
+
+msgid "Where there is room"
+msgstr "Ազատ տեղում"
+
+msgid "At the pointer"
+msgstr "Ցուցիչի մոտ"
+
+msgid "Corner for messages"
+msgstr "Ծանուցումների անկյունը"
+
+msgid "Speed of the wheel"
+msgstr "Անիվի արագություն"
+
+msgid "Faster when moved quickly"
+msgstr "Արագ շարժելիս արագացնել"
+
+msgid "Time for a double click"
+msgstr "Կրկնասեղմման ժամանակ"
+
+msgid "Touchpad rests while typing"
+msgstr "Հպահարթակը հանգստանում է մուտքագրելիս"
+
+msgid "Both buttons are the middle one"
+msgstr "Երկու կոճակը միասին՝ միջինը"
+
+msgid "Number keys on after login"
+msgstr "Թվային ստեղները միացնել մուտքից հետո"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock-ը"
+
+msgid "Change the language with"
+msgstr "Լեզուն փոխելու ստեղները"
+
+msgid "Shortcuts"
+msgstr "Դյուրանցումներ"
+
+msgid "Choose a program for each of these keys."
+msgstr "Այս ստեղներից յուրաքանչյուրի համար ընտրեք ծրագիր։"
+
+msgid "Windows"
+msgstr "Պատուհաններ"
+
+msgid "Workspaces and screens"
+msgstr "Աշխատատարածքներ և էկրաններ"
+
+msgid "Fill the screen, or hide"
+msgstr "Լցնել էկրանը կամ ծալել"
+
+msgid "Go to the window beside"
+msgstr "Անցնել կողքի պատուհանին"
+
+msgid "Go to a workspace"
+msgstr "Անցնել աշխատատարածք"
+
+msgid "Take the window to a workspace"
+msgstr "Պատուհանը տանել աշխատատարածք"
+
+msgid "Go to the next screen"
+msgstr "Անցնել հաջորդ էկրան"
+
+msgid "Send the window to the next screen"
+msgstr "Պատուհանն ուղարկել հաջորդ էկրան"
+
+msgid "Nothing"
+msgstr "Ոչինչ"
+
+msgid "Warmth"
+msgstr "Ջերմություն"
+
+msgid "Night light in the evening"
+msgstr "Գիշերային լույս երեկոյան"
+
+msgid "Dark mode in the evening"
+msgstr "Մուգ ռեժիմ երեկոյան"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Երեկոն 18:00-ից մինչև 6:00 է։"
+
+msgid "Name of this computer"
+msgstr "Այս համակարգչի անունը"
+
+msgid "Stage"
+msgstr "Բեմ"
+
+msgid "Picture held"
+msgstr "Կանգնեցված կադր"
+
+msgid "Swap two screens"
+msgstr "Փոխանակել երկու էկրան"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Բեմը այն էկրանն է, որին ուրիշներն են նայում։ Վահանակը, պատկերակները և ծանուցումները այնտեղ չեն երևում, իսկ պատկերը կարելի է կանգնեցնել։"
+
+msgid "Dark mode"
+msgstr "Մուգ ռեժիմ"
+
+msgid "On"
+msgstr "Միաց."
+
+msgid "Off"
+msgstr "Անջ."
+
+msgid "Language"
+msgstr "Լեզու"
+
+msgid "Screenshot"
+msgstr "Էկրանի նկար"
+
+msgid "Volume"
+msgstr "Ձայն"
+
+msgid "Lock"
+msgstr "Կողպել"
+
+msgid "Brightness"
+msgstr "Պայծառություն"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Հասանելի չէ"
+
+msgid "Power"
+msgstr "Էներգիա"
+
+msgid "Saving"
+msgstr "Խնայող"
+
+msgid "Balanced"
+msgstr "Հավասարակշռված"
+
+msgid "Fast"
+msgstr "Արագ"
+
+msgid "Just closed"
+msgstr "Նոր փակված"
+
+msgid "Timer"
+msgstr "Ժամաչափ"
+
+msgid "Focus"
+msgstr "Կենտրոնացում"
+
+msgid "It counts down on the bar"
+msgstr "Հետհաշվարկը վահանակում է"
+
+msgid "Time is up"
+msgstr "Ժամանակը սպառվեց"
+
+msgid "Keep these programs as a nest"
+msgstr "Պահել այս ծրագրերը որպես բույն"
+
+msgid "Try it out without installing it"
+msgstr "Փորձել առանց տեղադրելու"
+
+msgid "Animations"
+msgstr "Շարժապատկերում"
+
+msgid "Night light"
+msgstr "Գիշերային լույս"
+
+msgid "Health"
+msgstr "Վիճակ"
+
+msgid "Record"
+msgstr "Ձայնագրել"
+
+msgid "Stop"
+msgstr "Կանգնեցնել"
+
+msgid "Copy text"
+msgstr "Պատճենել տեքստը"
+
+msgid "The battery is almost empty"
+msgstr "Մարտկոցը գրեթե դատարկ է"
+
+msgid "Plug the computer in soon."
+msgstr "Շուտով միացրեք լիցքավորիչը։"
+
+msgid "Guest"
+msgstr "Հյուր"
+
+msgid "No password needed"
+msgstr "Գաղտնաբառ պետք չէ"
+
+msgid "Password"
+msgstr "Գաղտնաբառ"
+
+msgid "Unlock"
+msgstr "Ապակողպել"
+
+msgid "Log in"
+msgstr "Մուտք գործել"
+
+msgid "Good morning"
+msgstr "Բարի լույս"
+
+msgid "Good afternoon"
+msgstr "Բարի օր"
+
+msgid "Good evening"
+msgstr "Բարի երեկո"
+
+msgid "AI programs"
+msgstr "AI ծրագրեր"
+
+msgid "Let AI programs control this computer"
+msgstr "Թույլ տալ AI ծրագրերին կառավարել համակարգիչը"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Միանում են MCP-ով։ Առանց ձեր «այո»-ի ոչինչ փոխել չեն կարող։"
+
+msgid "Copy the connection"
+msgstr "Պատճենել միացումը"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Տեղադրեք ձեր AI ծրագրի MCP կարգավորումներում։"
+
+msgid "What it may do by itself"
+msgstr "Ինչ կարող է անել ինքնուրույն"
+
+msgid "Stop it now"
+msgstr "Կանգնեցնել հիմա"
+
+msgid "Ask first"
+msgstr "Նախ հարցնել"
+
+msgid "It asks you before everything that it does."
+msgstr "Ամեն գործողությունից առաջ հարցնում է ձեզ։"
+
+msgid "Helper"
+msgstr "Օգնական"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Ինքն է օգտագործում աշխատասեղանը, բայց տեղադրելուց առաջ հարցնում է։"
+
+msgid "Automatic"
+msgstr "Ինքնաշխատ"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Նաև ինքնուրույն տեղադրում և թարմացնում է։ Հեռացնելուց առաջ միշտ հարցնում է։"
+
+msgid "Until {}."
+msgstr "Մինչև {}։"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock-ը միացված է"
+
+msgid "Notifications"
+msgstr "Ծանուցումներ"
+
+msgid "Airplane mode"
+msgstr "Ինքնաթիռի ռեժիմ"
+
+msgid "Do not disturb"
+msgstr "Չանհանգստացնել"
+
+msgid "No notifications"
+msgstr "Ծանուցումներ չկան"
+
+msgid "Checking…"
+msgstr "Ստուգվում է…"
+
+msgid "Same as now"
+msgstr "Նույնն է, ինչ հիմա"
+
+msgid "This file cannot be shown here"
+msgstr "Այս ֆայլն այստեղ չի կարող ցուցադրվել"
+
+msgid "The password is wrong. Try again."
+msgstr "Գաղտնաբառը սխալ է։ Փորձեք նորից։"
+
+msgid "Apps change after you log in again"
+msgstr "Հավելվածները կփոխվեն նորից մուտք գործելուց հետո"
+
+msgid "New window"
+msgstr "Նոր պատուհան"
+
+msgid "Keep on the bar"
+msgstr "Ամրացնել վահանակին"
+
+msgid "Remove from the bar"
+msgstr "Հեռացնել վահանակից"
+
+msgid "Close"
+msgstr "Փակել"
+
+msgid "No open windows"
+msgstr "Բաց պատուհաններ չկան"
+
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+msgid "Size of everything on the screen"
+msgstr "Էկրանի ամեն ինչի չափը"
+
+msgid "Printers"
+msgstr "Տպիչներ"
+
+msgid "Files"
+msgstr "Ֆայլեր"
+
+msgid "Updates"
+msgstr "Թարմացումներ"
+
+msgid "Copy"
+msgstr "Պատճենել"
+
+msgid "Only in this version"
+msgstr "Միայն այս տարբերակում"
+
+msgid "Only in the file of today"
+msgstr "Միայն այսօրվա ֆայլում"
+
+msgid "It did not work: {}"
+msgstr "Չստացվեց՝ {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Սրա համար պետք է ամբողջ Undora OS-ը՝ «undora» փաթեթը։ Այստեղ տեղադրված է միայն դրա աշխատասեղանը։"
+
+msgid "Install"
+msgstr "Տեղադրել"
+
+msgid "Not now"
+msgstr "Ոչ հիմա"
+
+msgid "Installing {} …"
+msgstr "Տեղադրվում է {} …"
+
+msgid "{} is ready"
+msgstr "{} — պատրաստ է"
+
+msgid "There is no network"
+msgstr "Ցանց չկա"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Նախ նշեք տեքստը, հետո նորից սեղմեք ստեղները"
+
+msgid "Text copied"
+msgstr "Տեքստը պատճենվեց"
+
+msgid "Nothing was copied yet"
+msgstr "Դեռ ոչինչ չի պատճենվել"
+
+msgid "No text was found there"
+msgstr "Այնտեղ տեքստ չգտնվեց"
+
+msgid "Color copied"
+msgstr "Գույնը պատճենվեց"
+
+msgid "Picture saved and copied"
+msgstr "Նկարը պահվեց և պատճենվեց"
+
+msgid "Recording saved"
+msgstr "Ձայնագրությունը պահվեց"
+
+msgid "Send to a phone"
+msgstr "Ուղարկել հեռախոս"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Սկանավորեք հեռախոսի տեսախցիկով"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Երկուսն էլ պետք է նույն ցանցում լինեն։ Գործում է մեկ անգամ՝ 10 րոպե։"
+
+msgid "“{}” was sent"
+msgstr "«{}»-ն ուղարկվեց"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}»-ը Windows-ի ծրագիր է։ Undora-ն դրանցից շատերը բացում է Wine-ով, որին պետք է մոտ 1 GB։\n\nԲացեք միայն վստահելի մարդկանց ծրագրերը։"
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{}՝ այս լեզվով գրելու համար պետք է ևս մեկ ծրագիր։ Տեղադրե՞լ։"
+
+msgid "Undora tools"
+msgstr "Undora գործիքներ"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Ընտրեք նոր գաղտնաբառ։ Դրանից հետո համակարգը կհարցնի հինը։"
+
+msgid "The password is changed"
+msgstr "Գաղտնաբառը փոխվեց"
+
+msgid "The same again"
+msgstr "Կրկին նույնը"
+
+msgid "The two passwords are not the same"
+msgstr "Երկու գաղտնաբառերը չեն համընկնում"
+
+msgid "Continue"
+msgstr "Շարունակել"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Համացանցի կապ չկա։ Միացրեք համակարգիչը և նորից փորձեք։"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Սկավառակը լիքն է։ Ջնջեք ավելորդ ֆայլերը և նորից փորձեք։"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Մեկ այլ տեղադրում կամ թարմացում դեռ ընթանում է։ Փորձեք մի քանի րոպեից։"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Սկավառակը չհաջողվեց կարդալ կամ գրել։ Նորից միացրեք այն և կրկին փորձեք։"
+
+msgid "What the system says"
+msgstr "Ինչ է ասում համակարգը"
+
+msgid "Choose a password first"
+msgstr "Նախ ընտրեք գաղտնաբառ"

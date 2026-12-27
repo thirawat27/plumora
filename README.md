@@ -54,7 +54,7 @@ All pictures are of the running desktop, in English unless they say something el
 - Every screen is a desktop of its own, with its own workspaces, bar and overview.
 - Windows stay where you put them, or arrange themselves in halves, in a row or one at a time.
 - Text typed in the wrong keyboard layout is repaired with one shortcut.
-- It speaks 26 languages. 12 of them were translated by a machine and wait for native speakers.
+- It speaks 62 languages. 48 of them were translated by a machine and wait for native speakers.
 - It stands beside the desktops that are there already, and changes nothing for them.
 
 [The desktop](docs/desktop.md) has every page of the settings and all keys.

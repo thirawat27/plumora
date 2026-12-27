@@ -985,6 +985,12 @@ msgstr "अपडेट"
 msgid "Copy"
 msgstr "कॉपी करें"
 
+msgid "Only in this version"
+msgstr "केवल इस संस्करण में"
+
+msgid "Only in the file of today"
+msgstr "केवल आज की फ़ाइल में"
+
 msgid "It did not work: {}"
 msgstr "यह नहीं हो पाया: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "दोनों पासवर्ड एक जैसे नहीं �
 
 msgid "Continue"
 msgstr "जारी रखें"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "इंटरनेट कनेक्शन नहीं है। कंप्यूटर को कनेक्ट करें, फिर दोबारा कोशिश करें।"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "डिस्क भर गई है। जिन फ़ाइलों की ज़रूरत नहीं, उन्हें हटाएँ, फिर दोबारा कोशिश करें।"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "कोई दूसरा इंस्टॉलेशन या अपडेट अभी चल रहा है। कुछ मिनट बाद फिर कोशिश करें।"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "डिस्क पढ़ी या लिखी नहीं जा सकी। इसे फिर से लगाएँ, फिर एक बार और कोशिश करें।"
+
+msgid "What the system says"
+msgstr "सिस्टम का संदेश"
+
+msgid "Choose a password first"
+msgstr "पहले एक पासवर्ड चुनें"

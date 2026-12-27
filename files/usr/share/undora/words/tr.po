@@ -985,6 +985,12 @@ msgstr "Güncellemeler"
 msgid "Copy"
 msgstr "Kopyala"
 
+msgid "Only in this version"
+msgstr "Yalnız bu sürümde"
+
+msgid "Only in the file of today"
+msgstr "Yalnız bugünkü dosyada"
+
 msgid "It did not work: {}"
 msgstr "İşlem başarısız oldu: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "İki parola aynı değil"
 
 msgid "Continue"
 msgstr "Devam et"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "İnternet bağlantısı yok. Bilgisayarı bağlayıp yeniden deneyin."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disk dolu. Gerekmeyen dosyaları silip yeniden deneyin."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Başka bir kurulum veya güncelleme hâlâ sürüyor. Birkaç dakika sonra yeniden deneyin."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Disk okunamadı veya yazılamadı. Yeniden takıp bir kez daha deneyin."
+
+msgid "What the system says"
+msgstr "Sistemin bildirdiği"
+
+msgid "Choose a password first"
+msgstr "Önce bir parola seçin"

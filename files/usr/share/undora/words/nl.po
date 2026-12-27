@@ -985,6 +985,12 @@ msgstr "Updates"
 msgid "Copy"
 msgstr "Kopiëren"
 
+msgid "Only in this version"
+msgstr "Alleen in deze versie"
+
+msgid "Only in the file of today"
+msgstr "Alleen in het huidige bestand"
+
 msgid "It did not work: {}"
 msgstr "Het is niet gelukt: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "De twee wachtwoorden zijn niet gelijk"
 
 msgid "Continue"
 msgstr "Doorgaan"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Er is geen verbinding met internet. Verbind de computer en probeer het opnieuw."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "De schijf is vol. Verwijder bestanden die u niet meer nodig hebt en probeer het opnieuw."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Er loopt nog een andere installatie of update. Probeer het over enkele minuten opnieuw."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "De schijf kon niet worden gelezen of beschreven. Sluit hem opnieuw aan en probeer het nog eens."
+
+msgid "What the system says"
+msgstr "Wat het systeem meldt"
+
+msgid "Choose a password first"
+msgstr "Kies eerst een wachtwoord"

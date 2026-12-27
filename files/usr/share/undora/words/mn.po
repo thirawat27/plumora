@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mn\n"
+
+msgid "In a row"
+msgstr "Эгнээгээр"
+
+msgid "One at a time"
+msgstr "Нэг нэгээр нь"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Дэлгэцийн булан бүх цонхыг нээнэ"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Заагчийг зүүн дээд буланд аваачна уу."
+
+msgid "Faster pictures in games"
+msgstr "Тоглоомд илүү хурдан дүрс"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Бүтэн дэлгэцийн тоглоом дэлгэцийг хүлээхээ болино. Дүрс тасархайтаж болзошгүй."
+
+msgid "Frosted glass"
+msgstr "Царцмал шил"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Мөр, самбар тунгалаг байх тусам ард нь ханын зураг илүү их харагдана."
+
+msgid "Accent color from the wallpaper"
+msgstr "Ханын зургаас авсан өнгө"
+
+msgid "Open the apps of the last time again"
+msgstr "Сүүлд нээсэн аппуудыг дахин нээх"
+
+msgid "Start menu"
+msgstr "Эхлэх цэс"
+
+msgid "Panel with switches and calendar"
+msgstr "Унтраалга, хуанлитай самбар"
+
+msgid "All windows"
+msgstr "Бүх цонх"
+
+msgid "Next window"
+msgstr "Дараагийн цонх"
+
+msgid "Fill a half or a quarter"
+msgstr "Хагас эсвэл дөрөвний нэгийг дүүргэх"
+
+msgid "Let a window float"
+msgstr "Цонхыг хөвүүлэх"
+
+msgid "Put a window aside, show it again"
+msgstr "Цонхыг түр хураах, дахин гаргах"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Draw on a screenshot"
+msgstr "Дэлгэцийн зураг дээр зурах"
+
+msgid "Pick a color from the screen"
+msgstr "Дэлгэцээс өнгө авах"
+
+msgid "Emoji"
+msgstr "Эможи"
+
+msgid "On-screen keyboard"
+msgstr "Дэлгэцийн гар"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Буруу хэлээр бичсэнийг засах"
+
+msgid "Open window"
+msgstr "Нээлттэй цонх"
+
+msgid "Used last"
+msgstr "Сүүлд ашигласан"
+
+msgid "Search apps, files and settings"
+msgstr "Апп, файл, тохиргоо хайх"
+
+msgid "Nothing found"
+msgstr "Юу ч олдсонгүй"
+
+msgid "Favorites"
+msgstr "Дуртай"
+
+msgid "All apps"
+msgstr "Бүх апп"
+
+msgid "Office"
+msgstr "Оффис"
+
+msgid "Media"
+msgstr "Медиа"
+
+msgid "Tools"
+msgstr "Хэрэгсэл"
+
+msgid "System"
+msgstr "Систем"
+
+msgid "Log out"
+msgstr "Гарах"
+
+msgid "Sleep"
+msgstr "Унтуулах"
+
+msgid "Restart"
+msgstr "Дахин асаах"
+
+msgid "Shut down"
+msgstr "Унтраах"
+
+msgid "Network"
+msgstr "Сүлжээ"
+
+msgid "Connected"
+msgstr "Холбогдсон"
+
+msgid "Not connected"
+msgstr "Холбогдоогүй"
+
+msgid "Personal"
+msgstr "Хувийн"
+
+msgid "Personalize"
+msgstr "Өөртөө тохируулах"
+
+msgid "Light mode"
+msgstr "Цайвар горим"
+
+msgid "Devices"
+msgstr "Төхөөрөмжүүд"
+
+msgid "Display"
+msgstr "Дэлгэц"
+
+msgid "Connections"
+msgstr "Холболтууд"
+
+msgid "Care and tools"
+msgstr "Арчилгаа"
+
+msgid "About"
+msgstr "Тухай"
+
+msgid "Security"
+msgstr "Аюулгүй байдал"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Memory"
+msgstr "Санах ой"
+
+msgid "Free on the disk"
+msgstr "Дискний сул зай"
+
+msgid "Battery"
+msgstr "Батарей"
+
+msgid "Accessibility"
+msgstr "Хүртээмж"
+
+msgid "Mouse and touchpad"
+msgstr "Хулгана ба мэдрэгч самбар"
+
+msgid "Keyboard"
+msgstr "Гар"
+
+msgid "Phones and devices"
+msgstr "Утас ба төхөөрөмжүүд"
+
+msgid "Apps"
+msgstr "Аппууд"
+
+msgid "Storage"
+msgstr "Хадгалах сан"
+
+msgid "Resources"
+msgstr "Нөөц"
+
+msgid "Date and time"
+msgstr "Огноо ба цаг"
+
+msgid "Account"
+msgstr "Бүртгэл"
+
+msgid "Privacy"
+msgstr "Нууцлал"
+
+msgid "Accent color"
+msgstr "Онцлох өнгө"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Мэдэгдлүүд самбарт хүлээнэ. Яаралтай нь мөн л гарч ирнэ."
+
+msgid "Show messages for"
+msgstr "Мэдэгдэл харагдах хугацаа"
+
+msgid "System sounds"
+msgstr "Системийн дуу"
+
+msgid "Text size"
+msgstr "Үсгийн хэмжээ"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Программ доторх бичвэрт үйлчилнэ. Бүгдийг томруулах бол «Дэлгэц» хэсгийг ашиглана уу."
+
+msgid "Pointer size"
+msgstr "Заагчийн хэмжээ"
+
+msgid "High contrast"
+msgstr "Өндөр тодрол"
+
+msgid "Click a screen to change it."
+msgstr "Өөрчлөх дэлгэцээ дарна уу."
+
+msgid "Use this screen"
+msgstr "Энэ дэлгэцийг ашиглах"
+
+msgid "Resolution"
+msgstr "Нягтрал"
+
+msgid "Rotation"
+msgstr "Эргүүлэлт"
+
+msgid "Position"
+msgstr "Байрлал"
+
+msgid "To the left"
+msgstr "Зүүн тийш"
+
+msgid "To the right"
+msgstr "Баруун тийш"
+
+msgid "Mirror on every screen"
+msgstr "Бүх дэлгэцэд ижил дүрс"
+
+msgid "Keep these screens as they are?"
+msgstr "Дэлгэцийн энэ тохиргоог үлдээх үү?"
+
+msgid "Keep"
+msgstr "Үлдээх"
+
+msgid "Undo"
+msgstr "Буцаах"
+
+msgid "Play on"
+msgstr "Дуу гаргах"
+
+msgid "Listen with"
+msgstr "Дуу оруулах"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Volume of each app"
+msgstr "Апп тус бүрийн дуу"
+
+msgid "Pointer speed"
+msgstr "Заагчийн хурд"
+
+msgid "Left-handed"
+msgstr "Солгой гарт"
+
+msgid "Natural scrolling"
+msgstr "Байгалийн гүйлгэлт"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Байгалийн гүйлгэлтэд хуудас утсан дээрх шиг хурууг дагана."
+
+msgid "Tap the touchpad to click"
+msgstr "Товшиж дарах"
+
+msgid "Languages of the keyboard"
+msgstr "Гарын хэлүүд"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space дарж хэл солино."
+
+msgid "Speed of a held key"
+msgstr "Дарсан товчны хурд"
+
+msgid "Time until a held key repeats"
+msgstr "Давтахын өмнөх хүлээлт"
+
+msgid "Connect my devices"
+msgstr "Миний төхөөрөмжүүдийг холбох"
+
+msgid "Pair, send files, find a phone"
+msgstr "Хослуулах, файл илгээх, утас олох"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Нэг сүлжээнд байгаа утас эсвэл нөгөө компьютерт KDE Connect суулгана уу. Мэдэгдэл, файл, хуулсан бичвэр шифрлэгдэн дамжина."
+
+msgid "Turn the screen off after"
+msgstr "Дэлгэц унтрах хугацаа"
+
+msgid "Lock after"
+msgstr "Түгжих хугацаа"
+
+msgid "Sleep after"
+msgstr "Унтуулах хугацаа"
+
+msgid "Never"
+msgstr "Хэзээ ч үгүй"
+
+msgid "min"
+msgstr "мин"
+
+msgid "Web pages"
+msgstr "Вэб хуудас"
+
+msgid "E-mail"
+msgstr "И-мэйл"
+
+msgid "Pictures"
+msgstr "Зураг"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Music"
+msgstr "Хөгжим"
+
+msgid "Text files"
+msgstr "Текст файл"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Нэвтрэхэд нээгдэнэ"
+
+msgid "Trash"
+msgstr "Хогийн сав"
+
+msgid "Share resources by itself"
+msgstr "Нөөцийг өөрөө хуваарилах"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Урд байгаа апп түрүүнд, нуугдсан нь зай тавьж, санах ой дутвал буцааж өгнө. Батарей бага үед эрчим хэмнэнэ."
+
+msgid "All running programs"
+msgstr "Ажиллаж буй бүх программ"
+
+msgid "Set the clock from the internet"
+msgstr "Цагийг интернэтээс тохируулах"
+
+msgid "Time zone"
+msgstr "Цагийн бүс"
+
+msgid "Change the password"
+msgstr "Нууц үг солих"
+
+msgid "Remember recent files"
+msgstr "Сүүлийн файлуудыг санах"
+
+msgid "Remember what was copied"
+msgstr "Хуулсан зүйлийг санах"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Зөвхөн энэ компьютерт. Унтраавал байгаа нь ч устана."
+
+msgid "Firewall"
+msgstr "Галт хана"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Порт нь нээгдээгүй бол сүлжээнээс энэ компьютерын программд хэн ч хүрэхгүй."
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Find a setting"
+msgstr "Тохиргоо хайх"
+
+msgid "Wallpaper"
+msgstr "Ханын зураг"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Зураг сонгох"
+
+msgid "Font"
+msgstr "Фонт"
+
+msgid "Round corners"
+msgstr "Дугуй булан"
+
+msgid "Solid bar and panels"
+msgstr "Мөр, самбарын нягтрал"
+
+msgid "Outline of the clock"
+msgstr "Цагийн тойм шугам"
+
+msgid "Clock on the desktop"
+msgstr "Ажлын тавцан дээрх цаг"
+
+msgid "12-hour clock"
+msgstr "12 цагийн хэлбэр"
+
+msgid "Date on the desktop"
+msgstr "Ажлын тавцан дээрх огноо"
+
+msgid "Date on the bar"
+msgstr "Мөр дээрх огноо"
+
+msgid "Search"
+msgstr "Хайх"
+
+msgid "More options"
+msgstr "Бусад сонголт"
+
+msgid "Make your own form"
+msgstr "Өөрийн хэлбэрийг бүрдүүлэх"
+
+msgid "Weekday"
+msgstr "Гараг"
+
+msgid "Month"
+msgstr "Сар"
+
+msgid "Year"
+msgstr "Он"
+
+msgid "Order"
+msgstr "Дараалал"
+
+msgid "Between them"
+msgstr "Хооронд нь"
+
+msgid "Two digits for days and months"
+msgstr "Сар, өдрийг хоёр оронгоор"
+
+msgid "Seconds on the bar"
+msgstr "Мөрөн дээр секунд харуулах"
+
+msgid "The week starts on"
+msgstr "Долоо хоног эхлэх өдөр"
+
+msgid "Numbers of the weeks"
+msgstr "Долоо хоногийн дугаар"
+
+msgid "Years"
+msgstr "Он тоолол"
+
+msgid "When the lid closes"
+msgstr "Таг хаах үед"
+
+msgid "The power button"
+msgstr "Асаах товч"
+
+msgid "Magnifier"
+msgstr "Томруулагч"
+
+msgid "Delete trash after 30 days"
+msgstr "30 хоногийн дараа хогийг устгах"
+
+msgid "Variable refresh rate"
+msgstr "Хувьсах шинэчлэх давтамж"
+
+msgid "Log me in without a password"
+msgstr "Нууц үггүй нэвтрэх"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Зөвхөн компьютер асаасны дараа. Асаасан хүн таны файлыг уншиж чадна."
+
+msgid "Other people"
+msgstr "Бусад хүмүүс"
+
+msgid "My picture"
+msgstr "Миний зураг"
+
+msgid "Back to the usual look"
+msgstr "Ердийн төрхөд буцаах"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Өнгө, ханын зураг, мөр, цаг, цонхнууд анхны өдрийнх шиг болно."
+
+msgid "Pointer color"
+msgstr "Заагчийн өнгө"
+
+msgid "Hue"
+msgstr "Өнгөний аяс"
+
+msgid "Saturation"
+msgstr "Ханалт"
+
+msgid "Lightness"
+msgstr "Цайвар байдал"
+
+msgid "Color code"
+msgstr "Өнгөний код"
+
+msgid "Multitasking"
+msgstr "Олон ажил зэрэг"
+
+msgid "Arrange windows"
+msgstr "Цонх байрлуулах"
+
+msgid "Freely"
+msgstr "Чөлөөтэй"
+
+msgid "In halves"
+msgstr "Тэнцүү хуваах"
+
+msgid "One large"
+msgstr "Нэг нь том"
+
+msgid "Gap between windows"
+msgstr "Цонх хоорондын зай"
+
+msgid "Solidity of other windows"
+msgstr "Бусад цонхны тунгалаг бус байдал"
+
+msgid "Colored frame"
+msgstr "Өнгөт хүрээ"
+
+msgid "Number of workspaces"
+msgstr "Ажлын талбарын тоо"
+
+msgid "Swipe with three fingers"
+msgstr "Гурван хуруугаар шударч шилжих"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T үүнийг солино. Super+сум нь байрлуулсан цонхыг зөөж, Super+F хөвүүлнэ."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S цонхыг түр хураана, Super+S аль ч ажлын талбарт гаргаж, дахин нууна."
+
+msgid "Each screen has its own workspaces"
+msgstr "Дэлгэц бүр өөрийн ажлын талбартай"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Зөвхөн заагч байгаа дэлгэц солигдоно. Super+` дараагийн дэлгэц рүү очиж, Super+O цонхыг тийш илгээнэ."
+
+msgid "Made by"
+msgstr "Бүтээсэн"
+
+msgid "Desktop"
+msgstr "Ажлын тавцан"
+
+msgid "One color"
+msgstr "Нэг өнгө"
+
+msgid "Background color"
+msgstr "Дэвсгэр өнгө"
+
+msgid "How the picture fits"
+msgstr "Зургийг тохируулах"
+
+msgid "Fills the screen"
+msgstr "Дэлгэц дүүргэнэ"
+
+msgid "Seen as a whole"
+msgstr "Бүтнээр харагдана"
+
+msgid "Darker"
+msgstr "Илүү бараан"
+
+msgid "Next picture after"
+msgstr "Дараагийн зураг солих хугацаа"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Зургуудыг таны сонгосон зургийн хавтаснаас авна."
+
+msgid "Icons on the desktop"
+msgstr "Ажлын тавцан дээрх дүрс тэмдэг"
+
+msgid "Hidden"
+msgstr "Нуусан"
+
+msgid "Home folder"
+msgstr "Гэрийн хавтас"
+
+msgid "Open"
+msgstr "Нээх"
+
+msgid "Open with another app"
+msgstr "Өөр аппаар нээх"
+
+msgid "Trust it and open"
+msgstr "Итгээд нээх"
+
+msgid "Rename"
+msgstr "Нэр солих"
+
+msgid "Move to trash"
+msgstr "Хогийн сав руу зөөх"
+
+msgid "Empty the trash"
+msgstr "Хогийн сав хоослох"
+
+msgid "Eject"
+msgstr "Гаргах"
+
+msgid "Properties"
+msgstr "Шинж чанар"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce-ийн дүрс тэмдгийг ашиглах"
+
+msgid "Small"
+msgstr "Жижиг"
+
+msgid "Medium"
+msgstr "Дунд"
+
+msgid "Large"
+msgstr "Том"
+
+msgid "Bar"
+msgstr "Мөр"
+
+msgid "Edge of the screen"
+msgstr "Дэлгэцийн ирмэг"
+
+msgid "Below"
+msgstr "Доор"
+
+msgid "Above"
+msgstr "Дээр"
+
+msgid "Apps on the bar"
+msgstr "Мөрөн дээрх аппууд"
+
+msgid "At the start"
+msgstr "Эхэнд"
+
+msgid "In the middle"
+msgstr "Дунд нь"
+
+msgid "Hide it while it is not used"
+msgstr "Ашиглаагүй үед нуух"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Заагчийг дэлгэцийн ирмэгт аваачихад буцаж гарна."
+
+msgid "Names of the windows"
+msgstr "Цонхны нэрс"
+
+msgid "Date"
+msgstr "Огноо"
+
+msgid "Battery in percent"
+msgstr "Батарей хувиар"
+
+msgid "Buttons of the windows"
+msgstr "Цонхны товчнууд"
+
+msgid "Left"
+msgstr "Зүүн"
+
+msgid "Right"
+msgstr "Баруун"
+
+msgid "Shadows"
+msgstr "Сүүдэр"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Ирмэгт чирэхэд хагасыг дүүргэх"
+
+msgid "The keyboard follows the pointer"
+msgstr "Гар заагчийг дагана"
+
+msgid "A new window opens"
+msgstr "Шинэ цонх нээгдэх газар"
+
+msgid "In steps"
+msgstr "Шатлан байрлуулах"
+
+msgid "Where there is room"
+msgstr "Сул зайд"
+
+msgid "At the pointer"
+msgstr "Заагч дээр"
+
+msgid "Corner for messages"
+msgstr "Мэдэгдэл гарах булан"
+
+msgid "Speed of the wheel"
+msgstr "Дугуйны хурд"
+
+msgid "Faster when moved quickly"
+msgstr "Хурдан хөдөлгөхөд хурдасгах"
+
+msgid "Time for a double click"
+msgstr "Давхар товшилтын хугацаа"
+
+msgid "Touchpad rests while typing"
+msgstr "Бичих үед самбар амарна"
+
+msgid "Both buttons are the middle one"
+msgstr "Хоёр товч зэрэг нь дунд товч"
+
+msgid "Number keys on after login"
+msgstr "Нэвтэрсний дараа тооны товчлуур асаалттай"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock товч"
+
+msgid "Change the language with"
+msgstr "Хэл солих товч"
+
+msgid "Shortcuts"
+msgstr "Товчлол"
+
+msgid "Choose a program for each of these keys."
+msgstr "Эдгээр товч бүрд программ сонгоно уу."
+
+msgid "Windows"
+msgstr "Цонх"
+
+msgid "Workspaces and screens"
+msgstr "Ажлын талбар ба дэлгэц"
+
+msgid "Fill the screen, or hide"
+msgstr "Дэлгэц дүүргэх эсвэл хураах"
+
+msgid "Go to the window beside"
+msgstr "Хажуугийн цонх руу очих"
+
+msgid "Go to a workspace"
+msgstr "Ажлын талбар руу очих"
+
+msgid "Take the window to a workspace"
+msgstr "Цонхыг ажлын талбарт аваачих"
+
+msgid "Go to the next screen"
+msgstr "Дараагийн дэлгэц рүү очих"
+
+msgid "Send the window to the next screen"
+msgstr "Цонхыг дараагийн дэлгэц рүү илгээх"
+
+msgid "Nothing"
+msgstr "Юу ч биш"
+
+msgid "Warmth"
+msgstr "Дулаан өнгө"
+
+msgid "Night light in the evening"
+msgstr "Орой шөнийн гэрэл асаах"
+
+msgid "Dark mode in the evening"
+msgstr "Орой бараан горим асаах"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Орой нь 18:00-аас 6:00 хүртэл."
+
+msgid "Name of this computer"
+msgstr "Энэ компьютерын нэр"
+
+msgid "Stage"
+msgstr "Тайз"
+
+msgid "Picture held"
+msgstr "Зогсоосон дүрс"
+
+msgid "Swap two screens"
+msgstr "Хоёр дэлгэцийг солих"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Тайз бол бусад хүмүүсийн харах дэлгэц. Тэнд мөр, дүрс тэмдэг, мэдэгдэл гарахгүй бөгөөд дүрсийг зогсоож болно."
+
+msgid "Dark mode"
+msgstr "Бараан горим"
+
+msgid "On"
+msgstr "Асаалттай"
+
+msgid "Off"
+msgstr "Унтраалттай"
+
+msgid "Language"
+msgstr "Хэл"
+
+msgid "Screenshot"
+msgstr "Дэлгэцийн зураг"
+
+msgid "Volume"
+msgstr "Дууны хэмжээ"
+
+msgid "Lock"
+msgstr "Түгжих"
+
+msgid "Brightness"
+msgstr "Тодрол"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Боломжгүй"
+
+msgid "Power"
+msgstr "Эрчим хүч"
+
+msgid "Saving"
+msgstr "Хэмнэлттэй"
+
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+msgid "Fast"
+msgstr "Хурдан"
+
+msgid "Just closed"
+msgstr "Саяхан хаасан"
+
+msgid "Timer"
+msgstr "Таймер"
+
+msgid "Focus"
+msgstr "Анхаарал төвлөрүүлэх"
+
+msgid "It counts down on the bar"
+msgstr "Мөрөн дээр тоолно"
+
+msgid "Time is up"
+msgstr "Хугацаа дууслаа"
+
+msgid "Keep these programs as a nest"
+msgstr "Эдгээр программыг үүр болгон хадгалах"
+
+msgid "Try it out without installing it"
+msgstr "Суулгалгүйгээр туршиж үзэх"
+
+msgid "Animations"
+msgstr "Хөдөлгөөнт эффект"
+
+msgid "Night light"
+msgstr "Шөнийн гэрэл"
+
+msgid "Health"
+msgstr "Байдал"
+
+msgid "Record"
+msgstr "Бичлэг хийх"
+
+msgid "Stop"
+msgstr "Зогсоох"
+
+msgid "Copy text"
+msgstr "Бичвэр хуулах"
+
+msgid "The battery is almost empty"
+msgstr "Батарей бараг дууслаа"
+
+msgid "Plug the computer in soon."
+msgstr "Удахгүй цэнэглэгчээ залгана уу."
+
+msgid "Guest"
+msgstr "Зочин"
+
+msgid "No password needed"
+msgstr "Нууц үг шаардахгүй"
+
+msgid "Password"
+msgstr "Нууц үг"
+
+msgid "Unlock"
+msgstr "Түгжээ тайлах"
+
+msgid "Log in"
+msgstr "Нэвтрэх"
+
+msgid "Good morning"
+msgstr "Өглөөний мэнд"
+
+msgid "Good afternoon"
+msgstr "Өдрийн мэнд"
+
+msgid "Good evening"
+msgstr "Оройн мэнд"
+
+msgid "AI programs"
+msgstr "AI программууд"
+
+msgid "Let AI programs control this computer"
+msgstr "AI программд энэ компьютерыг удирдуулах"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Тэд MCP-ээр холбогдоно. Таны зөвшөөрөлгүйгээр юу ч өөрчлөхгүй."
+
+msgid "Copy the connection"
+msgstr "Холболтыг хуулах"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "AI программынхаа MCP тохиргоонд буулгана уу."
+
+msgid "What it may do by itself"
+msgstr "Өөрөө юу хийж болох"
+
+msgid "Stop it now"
+msgstr "Одоо зогсоох"
+
+msgid "Ask first"
+msgstr "Эхлээд асуух"
+
+msgid "It asks you before everything that it does."
+msgstr "Хийх бүрийнхээ өмнө танаас асууна."
+
+msgid "Helper"
+msgstr "Туслах"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Ажлын тавцанг өөрөө ашиглах ч суулгахын өмнө асууна."
+
+msgid "Automatic"
+msgstr "Автомат"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Өөрөө суулгаж, шинэчилнэ. Ямар нэг зүйл устгахын өмнө үргэлж асууна."
+
+msgid "Until {}."
+msgstr "{} хүртэл."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock асаалттай"
+
+msgid "Notifications"
+msgstr "Мэдэгдэл"
+
+msgid "Airplane mode"
+msgstr "Нислэгийн горим"
+
+msgid "Do not disturb"
+msgstr "Бүү саад бол"
+
+msgid "No notifications"
+msgstr "Мэдэгдэл алга"
+
+msgid "Checking…"
+msgstr "Шалгаж байна…"
+
+msgid "Same as now"
+msgstr "Одоогийнхтой адил"
+
+msgid "This file cannot be shown here"
+msgstr "Энэ файлыг энд харуулах боломжгүй"
+
+msgid "The password is wrong. Try again."
+msgstr "Нууц үг буруу байна. Дахин оролдоно уу."
+
+msgid "Apps change after you log in again"
+msgstr "Дахин нэвтэрсний дараа аппууд солигдоно"
+
+msgid "New window"
+msgstr "Шинэ цонх"
+
+msgid "Keep on the bar"
+msgstr "Мөрөн дээр бэхлэх"
+
+msgid "Remove from the bar"
+msgstr "Мөрөөс авах"
+
+msgid "Close"
+msgstr "Хаах"
+
+msgid "No open windows"
+msgstr "Нээлттэй цонх алга"
+
+msgid "Settings"
+msgstr "Тохиргоо"
+
+msgid "Size of everything on the screen"
+msgstr "Дэлгэц дээрх бүхний хэмжээ"
+
+msgid "Printers"
+msgstr "Хэвлэгч"
+
+msgid "Files"
+msgstr "Файлууд"
+
+msgid "Updates"
+msgstr "Шинэчлэлт"
+
+msgid "Copy"
+msgstr "Хуулах"
+
+msgid "Only in this version"
+msgstr "Зөвхөн энэ хувилбарт"
+
+msgid "Only in the file of today"
+msgstr "Зөвхөн өнөөдрийн файлд"
+
+msgid "It did not work: {}"
+msgstr "Амжилтгүй боллоо: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Үүнд бүтэн Undora OS, «undora» багц шаардлагатай. Энд зөвхөн түүний ажлын тавцан суулгасан байна."
+
+msgid "Install"
+msgstr "Суулгах"
+
+msgid "Not now"
+msgstr "Одоо биш"
+
+msgid "Installing {} …"
+msgstr "{} суулгаж байна …"
+
+msgid "{} is ready"
+msgstr "{} бэлэн боллоо"
+
+msgid "There is no network"
+msgstr "Сүлжээ алга"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Эхлээд бичвэрээ сонгоод, товчнуудаа дахин дарна уу"
+
+msgid "Text copied"
+msgstr "Бичвэр хуулагдлаа"
+
+msgid "Nothing was copied yet"
+msgstr "Одоогоор юу ч хуулаагүй байна"
+
+msgid "No text was found there"
+msgstr "Тэнд бичвэр олдсонгүй"
+
+msgid "Color copied"
+msgstr "Өнгө хуулагдлаа"
+
+msgid "Picture saved and copied"
+msgstr "Зургийг хадгалж, хууллаа"
+
+msgid "Recording saved"
+msgstr "Бичлэг хадгалагдлаа"
+
+msgid "Send to a phone"
+msgstr "Утас руу илгээх"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Утасны камераар уншуулна уу"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Хоёулаа нэг сүлжээнд байх ёстой. Нэг удаа, 10 минутын турш хүчинтэй."
+
+msgid "“{}” was sent"
+msgstr "«{}» илгээгдлээ"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» бол Windows-ийн программ. Undora үүний олныг Wine-аар нээдэг бөгөөд тэр нь ойролцоогоор 1 GB эзэлнэ.\n\nЗөвхөн итгэдэг хүмүүсийн программыг нээгээрэй."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} хэлээр бичихэд дахин нэг программ хэрэгтэй. Суулгах уу?"
+
+msgid "Undora tools"
+msgstr "Undora хэрэгсэл"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Шинэ нууц үг сонгоно уу. Дараа нь систем хуучныг асууна."
+
+msgid "The password is changed"
+msgstr "Нууц үг солигдлоо"
+
+msgid "The same again"
+msgstr "Дахин ижил"
+
+msgid "The two passwords are not the same"
+msgstr "Хоёр нууц үг таарахгүй байна"
+
+msgid "Continue"
+msgstr "Үргэлжлүүлэх"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Интернэт холболт алга. Компьютерыг холбоод дахин оролдоно уу."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Диск дүүрсэн. Хэрэггүй болсон файлаа устгаад дахин оролдоно уу."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Өөр суулгалт эсвэл шинэчлэлт явагдаж байна. Хэдэн минутын дараа дахин оролдоно уу."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Дискийг уншиж, бичиж чадсангүй. Дахин залгаад оролдоно уу."
+
+msgid "What the system says"
+msgstr "Системийн мэдээлэл"
+
+msgid "Choose a password first"
+msgstr "Эхлээд нууц үг сонгоно уу"

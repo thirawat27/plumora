@@ -278,15 +278,19 @@ impl Shell {
         name: impl std::hash::Hash + Copy,
         choices: &[(String, bool)],
     ) -> Option<usize> {
-        let width = (place.width() + 6.0) / choices.len().max(1) as f32 - 6.0;
+        let part = (place.width() + 6.0) / choices.len().max(1) as f32 - 6.0;
+        // A sign alone is drawn larger than a word.
+        let style =
+            |text: &str| TextStyle::new(if text.chars().count() == 1 { 20.0 } else { 12.5 }).max_lines(1);
+        let needs: Vec<f32> =
+            choices.iter().map(|(text, _)| width_of(ui, text, &style(text), 400.0) + 12.0).collect();
+        let mut x = place.min.x;
         let mut clicked = None;
-        for (index, (text, on)) in choices.iter().enumerate() {
-            let x = place.min.x + (width + 6.0) * index as f32;
+        for (index, ((text, on), width)) in choices.iter().zip(share_width(&needs, part)).enumerate() {
             let place = self.turn(place, rect(x, place.min.y, width, place.height()));
             let (r, ink) = tile(ui, ("one of", name, index), place, *on);
-            // A sign alone is drawn larger than a word.
-            let size = if text.chars().count() == 1 { 20.0 } else { 12.5 };
-            write(ui, place.shrink(3.0), text, TextStyle::new(size).max_lines(1), ink, 0.5);
+            label(ui, place.shrink(3.0), text, style(text), ink, 0.5);
+            x += width + 6.0;
             if r.clicked {
                 clicked = Some(index);
             }
@@ -319,7 +323,7 @@ impl Shell {
         let r = spot(ui, ("door", door), row, false);
         show_drawing(ui, self.sign_of(row), drawing);
         let text = self.turn(row, rect(row.min.x + 58.0, row.min.y, row.width() * 0.5, row.height()));
-        self.write(ui, text, self.say(word), TextStyle::new(13.5).max_lines(1), color);
+        self.label(ui, text, self.say(word), TextStyle::new(13.5).max_lines(1), color);
         let state = match word {
             Word::Network => Some(if self.network.is_some() { Word::Connected } else { Word::NotConnected }),
             Word::Bluetooth => Some(match self.bluetooth {

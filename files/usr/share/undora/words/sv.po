@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
+
+msgid "In a row"
+msgstr "På rad"
+
+msgid "One at a time"
+msgstr "En i taget"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Skärmhörnet öppnar alla fönster"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "För pekaren till det övre vänstra hörnet."
+
+msgid "Faster pictures in games"
+msgstr "Snabbare bild i spel"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Ett spel i helskärm väntar inte längre på skärmen. Det kan uppstå revor i bilden."
+
+msgid "Frosted glass"
+msgstr "Frostat glas"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Ju mindre täckande panelen och rutorna är, desto mer syns bakgrundsbilden igenom."
+
+msgid "Accent color from the wallpaper"
+msgstr "Accentfärg från bakgrundsbilden"
+
+msgid "Open the apps of the last time again"
+msgstr "Öppna förra gångens appar igen"
+
+msgid "Start menu"
+msgstr "Startmeny"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel med reglage och kalender"
+
+msgid "All windows"
+msgstr "Alla fönster"
+
+msgid "Next window"
+msgstr "Nästa fönster"
+
+msgid "Fill a half or a quarter"
+msgstr "Fyll en halva eller en fjärdedel"
+
+msgid "Let a window float"
+msgstr "Låt ett fönster flyta"
+
+msgid "Put a window aside, show it again"
+msgstr "Lägg undan ett fönster, visa det igen"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Rita på en skärmbild"
+
+msgid "Pick a color from the screen"
+msgstr "Hämta en färg från skärmen"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Skärmtangentbord"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Rätta fel tangentbordsspråk"
+
+msgid "Open window"
+msgstr "Öppet fönster"
+
+msgid "Used last"
+msgstr "Senast använda"
+
+msgid "Search apps, files and settings"
+msgstr "Sök appar, filer och inställningar"
+
+msgid "Nothing found"
+msgstr "Inget hittades"
+
+msgid "Favorites"
+msgstr "Favoriter"
+
+msgid "All apps"
+msgstr "Alla appar"
+
+msgid "Office"
+msgstr "Kontor"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Tools"
+msgstr "Verktyg"
+
+msgid "System"
+msgstr "System"
+
+msgid "Log out"
+msgstr "Logga ut"
+
+msgid "Sleep"
+msgstr "Strömsparläge"
+
+msgid "Restart"
+msgstr "Starta om"
+
+msgid "Shut down"
+msgstr "Stäng av"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Personal"
+msgstr "Personligt"
+
+msgid "Personalize"
+msgstr "Anpassa"
+
+msgid "Light mode"
+msgstr "Ljust läge"
+
+msgid "Devices"
+msgstr "Enheter"
+
+msgid "Display"
+msgstr "Skärm"
+
+msgid "Connections"
+msgstr "Anslutningar"
+
+msgid "Care and tools"
+msgstr "Skötsel och verktyg"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Security"
+msgstr "Säkerhet"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Free on the disk"
+msgstr "Ledigt på disken"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Accessibility"
+msgstr "Hjälpmedel"
+
+msgid "Mouse and touchpad"
+msgstr "Mus och styrplatta"
+
+msgid "Keyboard"
+msgstr "Tangentbord"
+
+msgid "Phones and devices"
+msgstr "Telefoner och enheter"
+
+msgid "Apps"
+msgstr "Appar"
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "Resources"
+msgstr "Resurser"
+
+msgid "Date and time"
+msgstr "Datum och tid"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Privacy"
+msgstr "Integritet"
+
+msgid "Accent color"
+msgstr "Accentfärg"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Meddelanden väntar i panelen. Brådskande visas ändå."
+
+msgid "Show messages for"
+msgstr "Visa meddelanden i"
+
+msgid "System sounds"
+msgstr "Systemljud"
+
+msgid "Text size"
+msgstr "Textstorlek"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Gäller texten i program. Gör allt större under Skärm."
+
+msgid "Pointer size"
+msgstr "Pekarstorlek"
+
+msgid "High contrast"
+msgstr "Hög kontrast"
+
+msgid "Click a screen to change it."
+msgstr "Klicka på en skärm för att ändra den."
+
+msgid "Use this screen"
+msgstr "Använd den här skärmen"
+
+msgid "Resolution"
+msgstr "Upplösning"
+
+msgid "Rotation"
+msgstr "Vridning"
+
+msgid "Position"
+msgstr "Placering"
+
+msgid "To the left"
+msgstr "Till vänster"
+
+msgid "To the right"
+msgstr "Till höger"
+
+msgid "Mirror on every screen"
+msgstr "Samma bild på alla skärmar"
+
+msgid "Keep these screens as they are?"
+msgstr "Behålla skärmarna så här?"
+
+msgid "Keep"
+msgstr "Behåll"
+
+msgid "Undo"
+msgstr "Ångra"
+
+msgid "Play on"
+msgstr "Spela upp på"
+
+msgid "Listen with"
+msgstr "Lyssna med"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Volume of each app"
+msgstr "Volym för varje app"
+
+msgid "Pointer speed"
+msgstr "Pekarhastighet"
+
+msgid "Left-handed"
+msgstr "Vänsterhänt"
+
+msgid "Natural scrolling"
+msgstr "Naturlig rullning"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Med naturlig rullning följer sidan fingrarna, som på en telefon."
+
+msgid "Tap the touchpad to click"
+msgstr "Tryck på styrplattan för att klicka"
+
+msgid "Languages of the keyboard"
+msgstr "Tangentbordsspråk"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Blanksteg växlar mellan dem."
+
+msgid "Speed of a held key"
+msgstr "Hastighet för nedhållen tangent"
+
+msgid "Time until a held key repeats"
+msgstr "Fördröjning innan tangent upprepas"
+
+msgid "Connect my devices"
+msgstr "Anslut mina enheter"
+
+msgid "Pair, send files, find a phone"
+msgstr "Parkoppla, skicka filer, hitta en telefon"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Installera KDE Connect på telefonen eller den andra datorn i samma nätverk. Meddelanden, filer och kopierad text går sedan krypterat mellan dem."
+
+msgid "Turn the screen off after"
+msgstr "Släck skärmen efter"
+
+msgid "Lock after"
+msgstr "Lås efter"
+
+msgid "Sleep after"
+msgstr "Strömspar efter"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Webbsidor"
+
+msgid "E-mail"
+msgstr "E-post"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Text files"
+msgstr "Textfiler"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Öppna vid inloggning"
+
+msgid "Trash"
+msgstr "Papperskorg"
+
+msgid "Share resources by itself"
+msgstr "Fördela resurser automatiskt"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Appen längst fram går först, dolda appar får vänta och lämnar tillbaka minne när det tryter. Vid lågt batteri sparas ström."
+
+msgid "All running programs"
+msgstr "Alla program som körs"
+
+msgid "Set the clock from the internet"
+msgstr "Ställ klockan från internet"
+
+msgid "Time zone"
+msgstr "Tidszon"
+
+msgid "Change the password"
+msgstr "Byt lösenord"
+
+msgid "Remember recent files"
+msgstr "Kom ihåg senaste filer"
+
+msgid "Remember what was copied"
+msgstr "Kom ihåg det som kopierats"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Bara på den här datorn. Stänger du av detta raderas även det som finns sparat."
+
+msgid "Firewall"
+msgstr "Brandvägg"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Ingen i nätverket når ett program på den här datorn om du inte öppnar dess port."
+
+msgid "Computer"
+msgstr "Dator"
+
+msgid "Find a setting"
+msgstr "Sök en inställning"
+
+msgid "Wallpaper"
+msgstr "Bakgrundsbild"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Välj en bild"
+
+msgid "Font"
+msgstr "Typsnitt"
+
+msgid "Round corners"
+msgstr "Rundade hörn"
+
+msgid "Solid bar and panels"
+msgstr "Täckning för panel och rutor"
+
+msgid "Outline of the clock"
+msgstr "Kontur på klockan"
+
+msgid "Clock on the desktop"
+msgstr "Klocka på skrivbordet"
+
+msgid "12-hour clock"
+msgstr "12-timmarsklocka"
+
+msgid "Date on the desktop"
+msgstr "Datum på skrivbordet"
+
+msgid "Date on the bar"
+msgstr "Datum i panelen"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "More options"
+msgstr "Fler alternativ"
+
+msgid "Make your own form"
+msgstr "Skapa ett eget format"
+
+msgid "Weekday"
+msgstr "Veckodag"
+
+msgid "Month"
+msgstr "Månad"
+
+msgid "Year"
+msgstr "År"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Between them"
+msgstr "Avgränsare"
+
+msgid "Two digits for days and months"
+msgstr "Två siffror för dag och månad"
+
+msgid "Seconds on the bar"
+msgstr "Sekunder i panelen"
+
+msgid "The week starts on"
+msgstr "Veckan börjar på"
+
+msgid "Numbers of the weeks"
+msgstr "Veckonummer"
+
+msgid "Years"
+msgstr "Årtal"
+
+msgid "When the lid closes"
+msgstr "När locket stängs"
+
+msgid "The power button"
+msgstr "Strömknappen"
+
+msgid "Magnifier"
+msgstr "Förstoringsglas"
+
+msgid "Delete trash after 30 days"
+msgstr "Töm papperskorgen efter 30 dagar"
+
+msgid "Variable refresh rate"
+msgstr "Variabel uppdateringsfrekvens"
+
+msgid "Log me in without a password"
+msgstr "Logga in mig utan lösenord"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Bara efter att datorn startats. Den som startar den kan läsa dina filer."
+
+msgid "Other people"
+msgstr "Andra användare"
+
+msgid "My picture"
+msgstr "Min bild"
+
+msgid "Back to the usual look"
+msgstr "Återställ utseendet"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Färgerna, bakgrunden, panelen, klockan och fönstren blir som de var första dagen."
+
+msgid "Pointer color"
+msgstr "Pekarfärg"
+
+msgid "Hue"
+msgstr "Nyans"
+
+msgid "Saturation"
+msgstr "Mättnad"
+
+msgid "Lightness"
+msgstr "Ljushet"
+
+msgid "Color code"
+msgstr "Färgkod"
+
+msgid "Multitasking"
+msgstr "Fönster och arbetsytor"
+
+msgid "Arrange windows"
+msgstr "Ordna fönster"
+
+msgid "Freely"
+msgstr "Fritt"
+
+msgid "In halves"
+msgstr "I halvor"
+
+msgid "One large"
+msgstr "Ett stort"
+
+msgid "Gap between windows"
+msgstr "Mellanrum mellan fönster"
+
+msgid "Solidity of other windows"
+msgstr "Täckning för andra fönster"
+
+msgid "Colored frame"
+msgstr "Färgad ram"
+
+msgid "Number of workspaces"
+msgstr "Antal arbetsytor"
+
+msgid "Swipe with three fingers"
+msgstr "Svep med tre fingrar"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ändrar detta. Super+piltangenter flyttar ett ordnat fönster, Super+F låter det flyta."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S lägger undan ett fönster, Super+S hämtar det till valfri arbetsyta och döljer det igen."
+
+msgid "Each screen has its own workspaces"
+msgstr "Egna arbetsytor på varje skärm"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Bara skärmen med pekaren ändras. Super+` går till nästa skärm, Super+O skickar ett fönster dit."
+
+msgid "Made by"
+msgstr "Skapat av"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "One color"
+msgstr "En färg"
+
+msgid "Background color"
+msgstr "Bakgrundsfärg"
+
+msgid "How the picture fits"
+msgstr "Bildens anpassning"
+
+msgid "Fills the screen"
+msgstr "Fyller skärmen"
+
+msgid "Seen as a whole"
+msgstr "Hela bilden syns"
+
+msgid "Darker"
+msgstr "Mörkare"
+
+msgid "Next picture after"
+msgstr "Nästa bild efter"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Bilderna hämtas från mappen där din egen bild ligger."
+
+msgid "Icons on the desktop"
+msgstr "Ikoner på skrivbordet"
+
+msgid "Hidden"
+msgstr "Dolda"
+
+msgid "Home folder"
+msgstr "Hemmapp"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open with another app"
+msgstr "Öppna med en annan app"
+
+msgid "Trust it and open"
+msgstr "Lita på filen och öppna"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Move to trash"
+msgstr "Lägg i papperskorgen"
+
+msgid "Empty the trash"
+msgstr "Töm papperskorgen"
+
+msgid "Eject"
+msgstr "Mata ut"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Use the icons of Xfce"
+msgstr "Använd ikonerna från Xfce"
+
+msgid "Small"
+msgstr "Liten"
+
+msgid "Medium"
+msgstr "Medel"
+
+msgid "Large"
+msgstr "Stor"
+
+msgid "Bar"
+msgstr "Panel"
+
+msgid "Edge of the screen"
+msgstr "Skärmens kant"
+
+msgid "Below"
+msgstr "Nederst"
+
+msgid "Above"
+msgstr "Överst"
+
+msgid "Apps on the bar"
+msgstr "Appar i panelen"
+
+msgid "At the start"
+msgstr "I början"
+
+msgid "In the middle"
+msgstr "I mitten"
+
+msgid "Hide it while it is not used"
+msgstr "Dölj den när den inte används"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "För pekaren till skärmens kant så kommer den tillbaka."
+
+msgid "Names of the windows"
+msgstr "Fönstrens namn"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Battery in percent"
+msgstr "Batteri i procent"
+
+msgid "Buttons of the windows"
+msgstr "Fönstrens knappar"
+
+msgid "Left"
+msgstr "Vänster"
+
+msgid "Right"
+msgstr "Höger"
+
+msgid "Shadows"
+msgstr "Skuggor"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Fyll en halva vid dragning till kanten"
+
+msgid "The keyboard follows the pointer"
+msgstr "Tangentbordet följer pekaren"
+
+msgid "A new window opens"
+msgstr "Ett nytt fönster öppnas"
+
+msgid "In steps"
+msgstr "Förskjutet"
+
+msgid "Where there is room"
+msgstr "Där det finns plats"
+
+msgid "At the pointer"
+msgstr "Vid pekaren"
+
+msgid "Corner for messages"
+msgstr "Hörn för meddelanden"
+
+msgid "Speed of the wheel"
+msgstr "Hjulets hastighet"
+
+msgid "Faster when moved quickly"
+msgstr "Snabbare vid snabb rörelse"
+
+msgid "Time for a double click"
+msgstr "Tid för dubbelklick"
+
+msgid "Touchpad rests while typing"
+msgstr "Styrplattan vilar när du skriver"
+
+msgid "Both buttons are the middle one"
+msgstr "Båda knapparna är mittknappen"
+
+msgid "Number keys on after login"
+msgstr "Sifferknappar på efter inloggning"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock är"
+
+msgid "Change the language with"
+msgstr "Byt språk med"
+
+msgid "Shortcuts"
+msgstr "Kortkommandon"
+
+msgid "Choose a program for each of these keys."
+msgstr "Välj ett program för varje tangent."
+
+msgid "Windows"
+msgstr "Fönster"
+
+msgid "Workspaces and screens"
+msgstr "Arbetsytor och skärmar"
+
+msgid "Fill the screen, or hide"
+msgstr "Fyll skärmen eller göm"
+
+msgid "Go to the window beside"
+msgstr "Gå till fönstret bredvid"
+
+msgid "Go to a workspace"
+msgstr "Gå till en arbetsyta"
+
+msgid "Take the window to a workspace"
+msgstr "Ta med fönstret till en arbetsyta"
+
+msgid "Go to the next screen"
+msgstr "Gå till nästa skärm"
+
+msgid "Send the window to the next screen"
+msgstr "Skicka fönstret till nästa skärm"
+
+msgid "Nothing"
+msgstr "Ingenting"
+
+msgid "Warmth"
+msgstr "Värme"
+
+msgid "Night light in the evening"
+msgstr "Nattljus på kvällen"
+
+msgid "Dark mode in the evening"
+msgstr "Mörkt läge på kvällen"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Kvällen varar från 18:00 till 6:00."
+
+msgid "Name of this computer"
+msgstr "Datorns namn"
+
+msgid "Stage"
+msgstr "Scen"
+
+msgid "Picture held"
+msgstr "Bilden är fryst"
+
+msgid "Swap two screens"
+msgstr "Byt plats på två skärmar"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Scenen är skärmen som andra tittar på. Panelen, ikonerna och meddelandena visas inte där, och bilden kan frysas."
+
+msgid "Dark mode"
+msgstr "Mörkt läge"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Screenshot"
+msgstr "Skärmbild"
+
+msgid "Volume"
+msgstr "Volym"
+
+msgid "Lock"
+msgstr "Lås"
+
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Inte tillgängligt"
+
+msgid "Power"
+msgstr "Ström"
+
+msgid "Saving"
+msgstr "Sparläge"
+
+msgid "Balanced"
+msgstr "Balanserat"
+
+msgid "Fast"
+msgstr "Prestanda"
+
+msgid "Just closed"
+msgstr "Nyss stängt"
+
+msgid "Timer"
+msgstr "Timer"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "It counts down on the bar"
+msgstr "Räknar ned i panelen"
+
+msgid "Time is up"
+msgstr "Tiden är ute"
+
+msgid "Keep these programs as a nest"
+msgstr "Spara programmen som ett näste"
+
+msgid "Try it out without installing it"
+msgstr "Prova utan att installera"
+
+msgid "Animations"
+msgstr "Animeringar"
+
+msgid "Night light"
+msgstr "Nattljus"
+
+msgid "Health"
+msgstr "Skick"
+
+msgid "Record"
+msgstr "Spela in"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "Copy text"
+msgstr "Kopiera text"
+
+msgid "The battery is almost empty"
+msgstr "Batteriet är nästan slut"
+
+msgid "Plug the computer in soon."
+msgstr "Anslut laddaren snart."
+
+msgid "Guest"
+msgstr "Gäst"
+
+msgid "No password needed"
+msgstr "Inget lösenord behövs"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Log in"
+msgstr "Logga in"
+
+msgid "Good morning"
+msgstr "God morgon"
+
+msgid "Good afternoon"
+msgstr "God eftermiddag"
+
+msgid "Good evening"
+msgstr "God kväll"
+
+msgid "AI programs"
+msgstr "AI-program"
+
+msgid "Let AI programs control this computer"
+msgstr "Låt AI-program styra den här datorn"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "De ansluter med MCP. Utan ditt ja kan de inte ändra något."
+
+msgid "Copy the connection"
+msgstr "Kopiera anslutningen"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Klistra in den i MCP-inställningarna i ditt AI-program."
+
+msgid "What it may do by itself"
+msgstr "Vad det får göra självt"
+
+msgid "Stop it now"
+msgstr "Stoppa nu"
+
+msgid "Ask first"
+msgstr "Fråga först"
+
+msgid "It asks you before everything that it does."
+msgstr "Det frågar dig före allt det gör."
+
+msgid "Helper"
+msgstr "Medhjälpare"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Det använder skrivbordet självt och frågar innan det installerar något."
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Det installerar och uppdaterar också självt. Det frågar alltid innan det tar bort något."
+
+msgid "Until {}."
+msgstr "Till {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock är på"
+
+msgid "Notifications"
+msgstr "Aviseringar"
+
+msgid "Airplane mode"
+msgstr "Flygplansläge"
+
+msgid "Do not disturb"
+msgstr "Stör ej"
+
+msgid "No notifications"
+msgstr "Inga aviseringar"
+
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+msgid "Same as now"
+msgstr "Samma som nu"
+
+msgid "This file cannot be shown here"
+msgstr "Den här filen kan inte visas här"
+
+msgid "The password is wrong. Try again."
+msgstr "Fel lösenord. Försök igen."
+
+msgid "Apps change after you log in again"
+msgstr "Appar byts när du loggar in igen"
+
+msgid "New window"
+msgstr "Nytt fönster"
+
+msgid "Keep on the bar"
+msgstr "Fäst i panelen"
+
+msgid "Remove from the bar"
+msgstr "Ta bort från panelen"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "No open windows"
+msgstr "Inga öppna fönster"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Size of everything on the screen"
+msgstr "Storlek på allt på skärmen"
+
+msgid "Printers"
+msgstr "Skrivare"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Updates"
+msgstr "Uppdateringar"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Only in this version"
+msgstr "Bara i den här versionen"
+
+msgid "Only in the file of today"
+msgstr "Bara i dagens fil"
+
+msgid "It did not work: {}"
+msgstr "Det gick inte: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Detta kräver hela Undora OS, paketet ”undora”. Här är bara dess skrivbord installerat."
+
+msgid "Install"
+msgstr "Installera"
+
+msgid "Not now"
+msgstr "Inte nu"
+
+msgid "Installing {} …"
+msgstr "Installerar {} …"
+
+msgid "{} is ready"
+msgstr "{} är klart"
+
+msgid "There is no network"
+msgstr "Det finns inget nätverk"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Markera texten först och tryck sedan på tangenterna igen"
+
+msgid "Text copied"
+msgstr "Texten kopierad"
+
+msgid "Nothing was copied yet"
+msgstr "Inget har kopierats än"
+
+msgid "No text was found there"
+msgstr "Ingen text hittades där"
+
+msgid "Color copied"
+msgstr "Färgen kopierad"
+
+msgid "Picture saved and copied"
+msgstr "Bilden sparad och kopierad"
+
+msgid "Recording saved"
+msgstr "Inspelningen sparad"
+
+msgid "Send to a phone"
+msgstr "Skicka till en telefon"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skanna detta med telefonens kamera"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Båda måste vara i samma nätverk. Fungerar en gång, i 10 minuter."
+
+msgid "“{}” was sent"
+msgstr "”{}” har skickats"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "”{}” är ett program för Windows. Undora kan öppna många sådana med Wine, som kräver cirka 1 GB.\n\nÖppna bara program från personer du litar på."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "För att skriva på {} behövs ett program till. Installera det?"
+
+msgid "Undora tools"
+msgstr "Undoras verktyg"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Välj ett nytt lösenord. Sedan frågar systemet efter det gamla."
+
+msgid "The password is changed"
+msgstr "Lösenordet är ändrat"
+
+msgid "The same again"
+msgstr "Samma igen"
+
+msgid "The two passwords are not the same"
+msgstr "Lösenorden är inte lika"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Det finns ingen internetanslutning. Anslut datorn och försök igen."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disken är full. Ta bort filer du inte längre behöver och försök igen."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "En annan installation eller uppdatering pågår fortfarande. Försök igen om några minuter."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Disken kunde inte läsas eller skrivas. Koppla in den igen och försök en gång till."
+
+msgid "What the system says"
+msgstr "Vad systemet säger"
+
+msgid "Choose a password first"
+msgstr "Välj ett lösenord först"

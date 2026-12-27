@@ -985,6 +985,12 @@ msgstr "Aktualizacje"
 msgid "Copy"
 msgstr "Kopiuj"
 
+msgid "Only in this version"
+msgstr "Tylko w tej wersji"
+
+msgid "Only in the file of today"
+msgstr "Tylko w obecnym pliku"
+
 msgid "It did not work: {}"
 msgstr "Nie udało się: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "Hasła nie są takie same"
 
 msgid "Continue"
 msgstr "Dalej"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Brak połączenia z internetem. Połącz komputer i spróbuj ponownie."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Dysk jest pełny. Usuń niepotrzebne pliki i spróbuj ponownie."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Trwa jeszcze inna instalacja lub aktualizacja. Spróbuj ponownie za kilka minut."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Nie można odczytać dysku ani na nim zapisać. Podłącz go ponownie i spróbuj jeszcze raz."
+
+msgid "What the system says"
+msgstr "Komunikat systemu"
+
+msgid "Choose a password first"
+msgstr "Najpierw wybierz hasło"

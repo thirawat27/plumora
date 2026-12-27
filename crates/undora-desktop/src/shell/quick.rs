@@ -80,9 +80,9 @@ impl Shell {
             ui.painter().icon(sign.center(), 18.0, icon, color);
             let text = |top: f32| rect(place.min.x + 42.0, place.min.y + top, width - 50.0, 19.0);
             let bold = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
-            self.write(ui, self.turn(place, text(7.0)), self.say(name), bold, color);
+            self.label(ui, self.turn(place, text(7.0)), self.say(name), bold, color);
             let small = TextStyle::new(12.0).max_lines(1);
-            self.write(ui, self.turn(place, text(26.0)), state, small, color);
+            self.label(ui, self.turn(place, text(26.0)), state, small, color);
             if r.clicked {
                 self.press(index);
             }
@@ -112,7 +112,7 @@ impl Shell {
             let (r, color) = tile(ui, ("button", index), place, on);
             ui.painter().icon(vec2(place.center().x, place.min.y + 20.0), 19.0, icon, color);
             let text = rect(place.min.x + 4.0, place.min.y + 34.0, width - 8.0, 18.0);
-            write(ui, text, self.say(name), TextStyle::new(12.0).max_lines(1), color, 0.5);
+            label(ui, text, self.say(name), TextStyle::new(12.0).max_lines(1), color, 0.5);
             if r.clicked {
                 self.press_button(button);
             }

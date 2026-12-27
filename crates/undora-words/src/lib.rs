@@ -61,6 +61,10 @@ fn names(locale: &str) -> Vec<String> {
         return Vec::new();
     }
     let language = place.split('_').next().unwrap_or_default();
+    // Serbian in Latin letters is not in the file that has it in Cyrillic ones.
+    if let Some((_, script @ ("latin" | "cyrillic" | "devanagari" | "arabic"))) = locale.split_once('@') {
+        return vec![format!("{language}@{script}")];
+    }
     let mut names = vec![place.to_string(), language.to_string()];
     names.dedup();
     names
@@ -188,7 +192,8 @@ msgstr "pliki"
     #[test]
     fn a_country_comes_before_its_language() {
         assert_eq!(names("zh_TW.UTF-8"), ["zh_TW", "zh"]);
-        assert_eq!(names("sr_RS@latin"), ["sr_RS", "sr"]);
+        assert_eq!(names("sr_RS@latin"), ["sr@latin"]);
+        assert_eq!(names("ca_ES.UTF-8@valencia"), ["ca_ES", "ca"]);
         assert_eq!(names("he"), ["he"]);
         assert!(names("").is_empty() && names("a/b").is_empty());
     }

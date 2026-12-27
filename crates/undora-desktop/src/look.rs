@@ -2,6 +2,7 @@
 
 use crate::style::{Style, to_hex, write_color};
 use alovira::prelude::*;
+use undora_shared::files::{text_of, write_whole};
 
 pub const CODE_FONT: &str = "Noto Sans Mono";
 
@@ -37,11 +38,15 @@ fn write_accent(style: &Style, dark: bool) -> std::io::Result<String> {
     let accent = style.accent(dark);
 
     let file = home.join(".config/gtk-4.0/gtk.css");
-    let there = std::fs::read_to_string(&file).unwrap_or_default();
-    let new = with_ours(&there, &lines_of_gtk4(style, dark, crate::system::is_whole()));
-    if new != there {
-        std::fs::create_dir_all(home.join(".config/gtk-4.0"))?;
-        std::fs::write(&file, new)?;
+    match text_of(&file) {
+        Ok(there) => {
+            let new = with_ours(&there, &lines_of_gtk4(style, dark, crate::system::is_whole()));
+            if new != there {
+                std::fs::create_dir_all(home.join(".config/gtk-4.0"))?;
+                write_whole(&file, new.as_bytes())?;
+            }
+        }
+        Err(error) => eprintln!("{} stays as it is: {error}", file.display()),
     }
 
     let themes = home.join(".local/share/themes");
@@ -91,7 +96,10 @@ pub fn tell_old_icons(ink: Option<bool>) {
     let Some(home) = std::env::var_os("HOME") else { return };
     let folder = std::path::Path::new(&home).join(".config/gtk-3.0");
     let file = folder.join("gtk.css");
-    let there = std::fs::read_to_string(&file).unwrap_or_default();
+    let there = match text_of(&file) {
+        Ok(there) => there,
+        Err(error) => return eprintln!("{} stays as it is: {error}", file.display()),
+    };
     let ours = ink.map(|white| {
         let (ink, edge) = if white { ("#ffffff", "#000000") } else { ("#26272c", "#ffffff") };
         format!(
@@ -103,7 +111,7 @@ pub fn tell_old_icons(ink: Option<bool>) {
     if new == there {
         return;
     }
-    if let Err(error) = std::fs::create_dir_all(folder).and_then(|()| std::fs::write(file, new)) {
+    if let Err(error) = std::fs::create_dir_all(folder).and_then(|()| write_whole(&file, new.as_bytes())) {
         return eprintln!("the names of the icons keep their color: {error}");
     }
     crate::shell::run(&["pkill", "-x", "xfdesktop"]);

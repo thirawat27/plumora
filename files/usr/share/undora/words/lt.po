@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+
+msgid "In a row"
+msgstr "Į eilę"
+
+msgid "One at a time"
+msgstr "Po vieną"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Ekrano kampas parodo visus langus"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Nuveskite žymeklį į viršutinį kairįjį kampą."
+
+msgid "Faster pictures in games"
+msgstr "Greitesnis vaizdas žaidimuose"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Visą ekraną užimantis žaidimas jo nebelaukia. Vaizdas gali plyšti."
+
+msgid "Frosted glass"
+msgstr "Matinis stiklas"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Kuo mažiau nepermatomi juosta ir skydeliai, tuo labiau persišviečia fonas."
+
+msgid "Accent color from the wallpaper"
+msgstr "Paryškinimo spalva pagal foną"
+
+msgid "Open the apps of the last time again"
+msgstr "Vėl atverti paskiausiai naudotas programas"
+
+msgid "Start menu"
+msgstr "Meniu Pradžia"
+
+msgid "Panel with switches and calendar"
+msgstr "Skydelis su jungikliais ir kalendoriumi"
+
+msgid "All windows"
+msgstr "Visi langai"
+
+msgid "Next window"
+msgstr "Kitas langas"
+
+msgid "Fill a half or a quarter"
+msgstr "Užpildyti pusę ar ketvirtį"
+
+msgid "Let a window float"
+msgstr "Leisti langui laisvai plaukioti"
+
+msgid "Put a window aside, show it again"
+msgstr "Padėti langą į šalį, vėl parodyti"
+
+msgid "Terminal"
+msgstr "Terminalas"
+
+msgid "Draw on a screenshot"
+msgstr "Piešti ant ekrano nuotraukos"
+
+msgid "Pick a color from the screen"
+msgstr "Paimti spalvą iš ekrano"
+
+msgid "Emoji"
+msgstr "Jaustukai"
+
+msgid "On-screen keyboard"
+msgstr "Ekrano klaviatūra"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Pataisyti tekstą ne ta kalba"
+
+msgid "Open window"
+msgstr "Atvertas langas"
+
+msgid "Used last"
+msgstr "Paskiausiai naudota"
+
+msgid "Search apps, files and settings"
+msgstr "Ieškoti programų, failų ir nuostatų"
+
+msgid "Nothing found"
+msgstr "Nieko nerasta"
+
+msgid "Favorites"
+msgstr "Mėgstami"
+
+msgid "All apps"
+msgstr "Visos programos"
+
+msgid "Office"
+msgstr "Raštinė"
+
+msgid "Media"
+msgstr "Medija"
+
+msgid "Tools"
+msgstr "Įrankiai"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Log out"
+msgstr "Atsijungti"
+
+msgid "Sleep"
+msgstr "Užmigdyti"
+
+msgid "Restart"
+msgstr "Paleisti iš naujo"
+
+msgid "Shut down"
+msgstr "Išjungti"
+
+msgid "Network"
+msgstr "Tinklas"
+
+msgid "Connected"
+msgstr "Prisijungta"
+
+msgid "Not connected"
+msgstr "Neprisijungta"
+
+msgid "Personal"
+msgstr "Asmeniniai"
+
+msgid "Personalize"
+msgstr "Tinkinti"
+
+msgid "Light mode"
+msgstr "Šviesioji veiksena"
+
+msgid "Devices"
+msgstr "Įrenginiai"
+
+msgid "Display"
+msgstr "Ekranas"
+
+msgid "Connections"
+msgstr "Ryšiai"
+
+msgid "Care and tools"
+msgstr "Priežiūra ir įrankiai"
+
+msgid "About"
+msgstr "Apie"
+
+msgid "Security"
+msgstr "Saugumas"
+
+msgid "Processor"
+msgstr "Procesorius"
+
+msgid "Memory"
+msgstr "Atmintis"
+
+msgid "Free on the disk"
+msgstr "Laisva diske"
+
+msgid "Battery"
+msgstr "Akumuliatorius"
+
+msgid "Accessibility"
+msgstr "Prieinamumas"
+
+msgid "Mouse and touchpad"
+msgstr "Pelė ir jutiklinė planšetė"
+
+msgid "Keyboard"
+msgstr "Klaviatūra"
+
+msgid "Phones and devices"
+msgstr "Telefonai ir įrenginiai"
+
+msgid "Apps"
+msgstr "Programos"
+
+msgid "Storage"
+msgstr "Saugykla"
+
+msgid "Resources"
+msgstr "Ištekliai"
+
+msgid "Date and time"
+msgstr "Data ir laikas"
+
+msgid "Account"
+msgstr "Paskyra"
+
+msgid "Privacy"
+msgstr "Privatumas"
+
+msgid "Accent color"
+msgstr "Paryškinimo spalva"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Pranešimai laukia skydelyje. Skubūs vis tiek pasirodo."
+
+msgid "Show messages for"
+msgstr "Pranešimus rodyti"
+
+msgid "System sounds"
+msgstr "Sistemos garsai"
+
+msgid "Text size"
+msgstr "Teksto dydis"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Tekstui programose. Norėdami viską padidinti, naudokite skyrių Ekranas."
+
+msgid "Pointer size"
+msgstr "Žymeklio dydis"
+
+msgid "High contrast"
+msgstr "Didelis kontrastas"
+
+msgid "Click a screen to change it."
+msgstr "Spustelėkite ekraną, kad jį pakeistumėte."
+
+msgid "Use this screen"
+msgstr "Naudoti šį ekraną"
+
+msgid "Resolution"
+msgstr "Raiška"
+
+msgid "Rotation"
+msgstr "Pasukimas"
+
+msgid "Position"
+msgstr "Padėtis"
+
+msgid "To the left"
+msgstr "Į kairę"
+
+msgid "To the right"
+msgstr "Į dešinę"
+
+msgid "Mirror on every screen"
+msgstr "Tas pats vaizdas visuose ekranuose"
+
+msgid "Keep these screens as they are?"
+msgstr "Palikti ekranus tokius?"
+
+msgid "Keep"
+msgstr "Palikti"
+
+msgid "Undo"
+msgstr "Atšaukti"
+
+msgid "Play on"
+msgstr "Atkurti per"
+
+msgid "Listen with"
+msgstr "Įrašyti garsą per"
+
+msgid "Microphone"
+msgstr "Mikrofonas"
+
+msgid "Volume of each app"
+msgstr "Kiekvienos programos garsumas"
+
+msgid "Pointer speed"
+msgstr "Žymeklio greitis"
+
+msgid "Left-handed"
+msgstr "Kairiarankiams"
+
+msgid "Natural scrolling"
+msgstr "Natūralus slinkimas"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Natūraliai slenkant puslapis seka pirštus, kaip telefone."
+
+msgid "Tap the touchpad to click"
+msgstr "Spustelėti bakstelint"
+
+msgid "Languages of the keyboard"
+msgstr "Klaviatūros kalbos"
+
+msgid "Super+Space changes between them."
+msgstr "Tarp jų perjungia Super+tarpas."
+
+msgid "Speed of a held key"
+msgstr "Laikomo klavišo kartojimo greitis"
+
+msgid "Time until a held key repeats"
+msgstr "Delsa, kol laikomas klavišas kartojamas"
+
+msgid "Connect my devices"
+msgstr "Susieti mano įrenginius"
+
+msgid "Pair, send files, find a phone"
+msgstr "Susieti, siųsti failus, rasti telefoną"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Įdiekite KDE Connect telefone ar kitame kompiuteryje tame pačiame tinkle. Tada pranešimai, failai ir nukopijuotas tekstas bus perduodami šifruoti."
+
+msgid "Turn the screen off after"
+msgstr "Išjungti ekraną po"
+
+msgid "Lock after"
+msgstr "Užrakinti po"
+
+msgid "Sleep after"
+msgstr "Užmigdyti po"
+
+msgid "Never"
+msgstr "Niekada"
+
+msgid "min"
+msgstr "min."
+
+msgid "Web pages"
+msgstr "Tinklalapiai"
+
+msgid "E-mail"
+msgstr "El. paštas"
+
+msgid "Pictures"
+msgstr "Paveikslai"
+
+msgid "Video"
+msgstr "Vaizdo įrašai"
+
+msgid "Music"
+msgstr "Muzika"
+
+msgid "Text files"
+msgstr "Tekstiniai failai"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Atverti prisijungus"
+
+msgid "Trash"
+msgstr "Šiukšlinė"
+
+msgid "Share resources by itself"
+msgstr "Pačiam skirstyti išteklius"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Priekyje esanti programa gauna pirmenybę, paslėptos pasitraukia ir, trūkstant atminties, ją grąžina. Senkant akumuliatoriui taupoma energija."
+
+msgid "All running programs"
+msgstr "Visos veikiančios programos"
+
+msgid "Set the clock from the internet"
+msgstr "Nustatyti laikrodį iš interneto"
+
+msgid "Time zone"
+msgstr "Laiko juosta"
+
+msgid "Change the password"
+msgstr "Keisti slaptažodį"
+
+msgid "Remember recent files"
+msgstr "Atsiminti paskutinius failus"
+
+msgid "Remember what was copied"
+msgstr "Atsiminti, kas nukopijuota"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Tik šiame kompiuteryje. Išjungus ištrinama ir tai, kas jau įsiminta."
+
+msgid "Firewall"
+msgstr "Užkarda"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Niekas tinkle nepasiekia šio kompiuterio programų, nebent atveriate jų prievadą."
+
+msgid "Computer"
+msgstr "Kompiuteris"
+
+msgid "Find a setting"
+msgstr "Rasti nuostatą"
+
+msgid "Wallpaper"
+msgstr "Darbalaukio fonas"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Pasirinkti paveikslą"
+
+msgid "Font"
+msgstr "Šriftas"
+
+msgid "Round corners"
+msgstr "Užapvalinti kampai"
+
+msgid "Solid bar and panels"
+msgstr "Juostos ir skydelių nepermatomumas"
+
+msgid "Outline of the clock"
+msgstr "Laikrodžio kontūras"
+
+msgid "Clock on the desktop"
+msgstr "Laikrodis darbalaukyje"
+
+msgid "12-hour clock"
+msgstr "12 valandų laikrodis"
+
+msgid "Date on the desktop"
+msgstr "Data darbalaukyje"
+
+msgid "Date on the bar"
+msgstr "Data juostoje"
+
+msgid "Search"
+msgstr "Ieškoti"
+
+msgid "More options"
+msgstr "Daugiau parinkčių"
+
+msgid "Make your own form"
+msgstr "Susidarykite savo formą"
+
+msgid "Weekday"
+msgstr "Savaitės diena"
+
+msgid "Month"
+msgstr "Mėnuo"
+
+msgid "Year"
+msgstr "Metai"
+
+msgid "Order"
+msgstr "Eiliškumas"
+
+msgid "Between them"
+msgstr "Skirtukas"
+
+msgid "Two digits for days and months"
+msgstr "Diena ir mėnuo dviem skaitmenimis"
+
+msgid "Seconds on the bar"
+msgstr "Sekundės juostoje"
+
+msgid "The week starts on"
+msgstr "Savaitė prasideda"
+
+msgid "Numbers of the weeks"
+msgstr "Savaičių numeriai"
+
+msgid "Years"
+msgstr "Metų skaičiavimas"
+
+msgid "When the lid closes"
+msgstr "Uždarius dangtį"
+
+msgid "The power button"
+msgstr "Įjungimo mygtukas"
+
+msgid "Magnifier"
+msgstr "Didinamasis stiklas"
+
+msgid "Delete trash after 30 days"
+msgstr "Šiukšlinę valyti po 30 dienų"
+
+msgid "Variable refresh rate"
+msgstr "Kintamas kadrų dažnis"
+
+msgid "Log me in without a password"
+msgstr "Prisijungti be slaptažodžio"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Tik paleidus kompiuterį. Kas jį įjungia, galės skaityti jūsų failus."
+
+msgid "Other people"
+msgstr "Kiti naudotojai"
+
+msgid "My picture"
+msgstr "Mano paveikslas"
+
+msgid "Back to the usual look"
+msgstr "Grįžti prie įprastos išvaizdos"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Spalvos, fonas, juosta, laikrodis ir langai taps tokie, kaip pirmą dieną."
+
+msgid "Pointer color"
+msgstr "Žymeklio spalva"
+
+msgid "Hue"
+msgstr "Atspalvis"
+
+msgid "Saturation"
+msgstr "Sodrumas"
+
+msgid "Lightness"
+msgstr "Šviesumas"
+
+msgid "Color code"
+msgstr "Spalvos kodas"
+
+msgid "Multitasking"
+msgstr "Kelių užduočių vykdymas"
+
+msgid "Arrange windows"
+msgstr "Langų išdėstymas"
+
+msgid "Freely"
+msgstr "Laisvai"
+
+msgid "In halves"
+msgstr "Pusėmis"
+
+msgid "One large"
+msgstr "Vienas didelis"
+
+msgid "Gap between windows"
+msgstr "Tarpas tarp langų"
+
+msgid "Solidity of other windows"
+msgstr "Kitų langų nepermatomumas"
+
+msgid "Colored frame"
+msgstr "Spalvotas rėmelis"
+
+msgid "Number of workspaces"
+msgstr "Darbo sričių skaičius"
+
+msgid "Swipe with three fingers"
+msgstr "Braukimas trimis pirštais"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Tai keičia Super+T. Super+rodyklės perkelia išdėstytą langą, Super+F jį atlaisvina."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S padeda langą į šalį, Super+S atneša jį į bet kurią darbo sritį ir vėl paslepia."
+
+msgid "Each screen has its own workspaces"
+msgstr "Kiekvienas ekranas turi savo darbo sritis"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Keičiasi tik ekranas su žymekliu. Super+` eina į kitą ekraną, Super+O nusiunčia ten langą."
+
+msgid "Made by"
+msgstr "Sukūrė"
+
+msgid "Desktop"
+msgstr "Darbalaukis"
+
+msgid "One color"
+msgstr "Viena spalva"
+
+msgid "Background color"
+msgstr "Fono spalva"
+
+msgid "How the picture fits"
+msgstr "Paveikslo pritaikymas"
+
+msgid "Fills the screen"
+msgstr "Užpildo ekraną"
+
+msgid "Seen as a whole"
+msgstr "Matomas visas"
+
+msgid "Darker"
+msgstr "Tamsiau"
+
+msgid "Next picture after"
+msgstr "Kitas paveikslas po"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Paveikslai imami iš jūsų pasirinkto paveikslo aplanko."
+
+msgid "Icons on the desktop"
+msgstr "Piktogramos darbalaukyje"
+
+msgid "Hidden"
+msgstr "Paslėptos"
+
+msgid "Home folder"
+msgstr "Namų aplankas"
+
+msgid "Open"
+msgstr "Atverti"
+
+msgid "Open with another app"
+msgstr "Atverti kita programa"
+
+msgid "Trust it and open"
+msgstr "Pasitikėti ir atverti"
+
+msgid "Rename"
+msgstr "Pervadinti"
+
+msgid "Move to trash"
+msgstr "Perkelti į šiukšlinę"
+
+msgid "Empty the trash"
+msgstr "Išvalyti šiukšlinę"
+
+msgid "Eject"
+msgstr "Išstumti"
+
+msgid "Properties"
+msgstr "Savybės"
+
+msgid "Use the icons of Xfce"
+msgstr "Naudoti Xfce piktogramas"
+
+msgid "Small"
+msgstr "Mažas"
+
+msgid "Medium"
+msgstr "Vidutinis"
+
+msgid "Large"
+msgstr "Didelis"
+
+msgid "Bar"
+msgstr "Juosta"
+
+msgid "Edge of the screen"
+msgstr "Ekrano kraštas"
+
+msgid "Below"
+msgstr "Apačioje"
+
+msgid "Above"
+msgstr "Viršuje"
+
+msgid "Apps on the bar"
+msgstr "Programos juostoje"
+
+msgid "At the start"
+msgstr "Pradžioje"
+
+msgid "In the middle"
+msgstr "Viduryje"
+
+msgid "Hide it while it is not used"
+msgstr "Slėpti, kai nenaudojama"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Nuveskite žymeklį prie ekrano krašto, ir juosta sugrįš."
+
+msgid "Names of the windows"
+msgstr "Langų pavadinimai"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Battery in percent"
+msgstr "Akumuliatorius procentais"
+
+msgid "Buttons of the windows"
+msgstr "Langų mygtukai"
+
+msgid "Left"
+msgstr "Kairėje"
+
+msgid "Right"
+msgstr "Dešinėje"
+
+msgid "Shadows"
+msgstr "Šešėliai"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Nutempus prie krašto užpildyti pusę"
+
+msgid "The keyboard follows the pointer"
+msgstr "Klaviatūra seka žymeklį"
+
+msgid "A new window opens"
+msgstr "Naujas langas atsiveria"
+
+msgid "In steps"
+msgstr "Pakopomis"
+
+msgid "Where there is room"
+msgstr "Kur yra vietos"
+
+msgid "At the pointer"
+msgstr "Ties žymekliu"
+
+msgid "Corner for messages"
+msgstr "Pranešimų kampas"
+
+msgid "Speed of the wheel"
+msgstr "Ratuko greitis"
+
+msgid "Faster when moved quickly"
+msgstr "Greičiau judinant sparčiai"
+
+msgid "Time for a double click"
+msgstr "Dvigubo spustelėjimo laikas"
+
+msgid "Touchpad rests while typing"
+msgstr "Planšetė ilsisi rašant"
+
+msgid "Both buttons are the middle one"
+msgstr "Abu mygtukai kartu yra vidurinis"
+
+msgid "Number keys on after login"
+msgstr "Skaičių klavišai įjungti prisijungus"
+
+msgid "Caps Lock is"
+msgstr "Klavišas Caps Lock yra"
+
+msgid "Change the language with"
+msgstr "Kalbos perjungimo klavišai"
+
+msgid "Shortcuts"
+msgstr "Spartieji klavišai"
+
+msgid "Choose a program for each of these keys."
+msgstr "Kiekvienam šių klavišų pasirinkite programą."
+
+msgid "Windows"
+msgstr "Langai"
+
+msgid "Workspaces and screens"
+msgstr "Darbo sritys ir ekranai"
+
+msgid "Fill the screen, or hide"
+msgstr "Per visą ekraną arba slėpti"
+
+msgid "Go to the window beside"
+msgstr "Pereiti į gretimą langą"
+
+msgid "Go to a workspace"
+msgstr "Pereiti į darbo sritį"
+
+msgid "Take the window to a workspace"
+msgstr "Nešti langą į darbo sritį"
+
+msgid "Go to the next screen"
+msgstr "Pereiti į kitą ekraną"
+
+msgid "Send the window to the next screen"
+msgstr "Siųsti langą į kitą ekraną"
+
+msgid "Nothing"
+msgstr "Nieko"
+
+msgid "Warmth"
+msgstr "Spalvų šiluma"
+
+msgid "Night light in the evening"
+msgstr "Naktinė šviesa vakare"
+
+msgid "Dark mode in the evening"
+msgstr "Tamsioji veiksena vakare"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Vakaras trunka nuo 18:00 iki 6:00."
+
+msgid "Name of this computer"
+msgstr "Šio kompiuterio vardas"
+
+msgid "Stage"
+msgstr "Scena"
+
+msgid "Picture held"
+msgstr "Vaizdas sustabdytas"
+
+msgid "Swap two screens"
+msgstr "Sukeisti du ekranus"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Scena yra ekranas, į kurį žiūri kiti. Juostos, piktogramų ir pranešimų jame nėra, o vaizdą galima sustabdyti."
+
+msgid "Dark mode"
+msgstr "Tamsioji veiksena"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Off"
+msgstr "Išjungta"
+
+msgid "Language"
+msgstr "Kalba"
+
+msgid "Screenshot"
+msgstr "Ekrano nuotrauka"
+
+msgid "Volume"
+msgstr "Garsumas"
+
+msgid "Lock"
+msgstr "Užrakinti"
+
+msgid "Brightness"
+msgstr "Ryškumas"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Nėra"
+
+msgid "Power"
+msgstr "Energija"
+
+msgid "Saving"
+msgstr "Taupymas"
+
+msgid "Balanced"
+msgstr "Subalansuotas"
+
+msgid "Fast"
+msgstr "Spartus"
+
+msgid "Just closed"
+msgstr "Ką tik užverta"
+
+msgid "Timer"
+msgstr "Laikmatis"
+
+msgid "Focus"
+msgstr "Susikaupimas"
+
+msgid "It counts down on the bar"
+msgstr "Laikas skaičiuojamas juostoje"
+
+msgid "Time is up"
+msgstr "Laikas baigėsi"
+
+msgid "Keep these programs as a nest"
+msgstr "Įsiminti šias programas kaip lizdą"
+
+msgid "Try it out without installing it"
+msgstr "Išbandyti neįdiegus"
+
+msgid "Animations"
+msgstr "Animacijos"
+
+msgid "Night light"
+msgstr "Naktinė šviesa"
+
+msgid "Health"
+msgstr "Būklė"
+
+msgid "Record"
+msgstr "Įrašyti"
+
+msgid "Stop"
+msgstr "Stabdyti"
+
+msgid "Copy text"
+msgstr "Kopijuoti tekstą"
+
+msgid "The battery is almost empty"
+msgstr "Akumuliatorius beveik išsekęs"
+
+msgid "Plug the computer in soon."
+msgstr "Netrukus prijunkite kompiuterį prie maitinimo."
+
+msgid "Guest"
+msgstr "Svečias"
+
+msgid "No password needed"
+msgstr "Slaptažodžio nereikia"
+
+msgid "Password"
+msgstr "Slaptažodis"
+
+msgid "Unlock"
+msgstr "Atrakinti"
+
+msgid "Log in"
+msgstr "Prisijungti"
+
+msgid "Good morning"
+msgstr "Labas rytas"
+
+msgid "Good afternoon"
+msgstr "Laba diena"
+
+msgid "Good evening"
+msgstr "Labas vakaras"
+
+msgid "AI programs"
+msgstr "DI programos"
+
+msgid "Let AI programs control this computer"
+msgstr "Leisti DI programoms valdyti šį kompiuterį"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Jos jungiasi per MCP. Be jūsų sutikimo jos nieko negali pakeisti."
+
+msgid "Copy the connection"
+msgstr "Kopijuoti ryšio nuostatas"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Įklijuokite tai į savo DI programos MCP nuostatas."
+
+msgid "What it may do by itself"
+msgstr "Ką jis gali daryti pats"
+
+msgid "Stop it now"
+msgstr "Sustabdyti dabar"
+
+msgid "Ask first"
+msgstr "Pirma klausti"
+
+msgid "It asks you before everything that it does."
+msgstr "Jis klausia jūsų prieš viską, ką daro."
+
+msgid "Helper"
+msgstr "Padėjėjas"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Darbalaukiu jis naudojasi pats, o prieš ką nors įdiegdamas paklausia."
+
+msgid "Automatic"
+msgstr "Automatiškai"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Jis taip pat pats įdiegia ir atnaujina. Prieš ką nors pašalindamas visada klausia."
+
+msgid "Until {}."
+msgstr "Iki {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock įjungtas"
+
+msgid "Notifications"
+msgstr "Pranešimai"
+
+msgid "Airplane mode"
+msgstr "Lėktuvo veiksena"
+
+msgid "Do not disturb"
+msgstr "Netrukdyti"
+
+msgid "No notifications"
+msgstr "Pranešimų nėra"
+
+msgid "Checking…"
+msgstr "Tikrinama…"
+
+msgid "Same as now"
+msgstr "Kaip dabar"
+
+msgid "This file cannot be shown here"
+msgstr "Šio failo čia parodyti negalima"
+
+msgid "The password is wrong. Try again."
+msgstr "Neteisingas slaptažodis. Bandykite dar kartą."
+
+msgid "Apps change after you log in again"
+msgstr "Programos pasikeis prisijungus iš naujo"
+
+msgid "New window"
+msgstr "Naujas langas"
+
+msgid "Keep on the bar"
+msgstr "Prisegti prie juostos"
+
+msgid "Remove from the bar"
+msgstr "Atsegti nuo juostos"
+
+msgid "Close"
+msgstr "Užverti"
+
+msgid "No open windows"
+msgstr "Atvertų langų nėra"
+
+msgid "Settings"
+msgstr "Nuostatos"
+
+msgid "Size of everything on the screen"
+msgstr "Visko ekrane dydis"
+
+msgid "Printers"
+msgstr "Spausdintuvai"
+
+msgid "Files"
+msgstr "Failai"
+
+msgid "Updates"
+msgstr "Naujinimai"
+
+msgid "Copy"
+msgstr "Kopijuoti"
+
+msgid "Only in this version"
+msgstr "Tik šioje versijoje"
+
+msgid "Only in the file of today"
+msgstr "Tik šiandienos faile"
+
+msgid "It did not work: {}"
+msgstr "Nepavyko: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Tam reikia visos Undora OS, paketo „undora“. Čia įdiegtas tik jos darbalaukis."
+
+msgid "Install"
+msgstr "Įdiegti"
+
+msgid "Not now"
+msgstr "Ne dabar"
+
+msgid "Installing {} …"
+msgstr "Įdiegiama: {} …"
+
+msgid "{} is ready"
+msgstr "{}: paruošta"
+
+msgid "There is no network"
+msgstr "Nėra tinklo"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Pirma pažymėkite tekstą, tada dar kartą paspauskite klavišus"
+
+msgid "Text copied"
+msgstr "Tekstas nukopijuotas"
+
+msgid "Nothing was copied yet"
+msgstr "Dar nieko nenukopijuota"
+
+msgid "No text was found there"
+msgstr "Ten teksto nerasta"
+
+msgid "Color copied"
+msgstr "Spalva nukopijuota"
+
+msgid "Picture saved and copied"
+msgstr "Paveikslas įrašytas ir nukopijuotas"
+
+msgid "Recording saved"
+msgstr "Ekrano įrašas išsaugotas"
+
+msgid "Send to a phone"
+msgstr "Siųsti į telefoną"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Nuskaitykite tai telefono kamera"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Abu turi būti tame pačiame tinkle. Galioja vieną kartą, 10 minučių."
+
+msgid "“{}” was sent"
+msgstr "„{}“ išsiųsta"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ yra „Windows“ programa. Undora daugelį jų atveria su Wine, kuriam reikia apie 1 GB.\n\nAtverkite tik žmonių, kuriais pasitikite, programas."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Norint rašyti kalba {}, reikia dar vienos programos. Įdiegti?"
+
+msgid "Undora tools"
+msgstr "Undora įrankiai"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Pasirinkite naują slaptažodį. Po to sistema paprašys senojo."
+
+msgid "The password is changed"
+msgstr "Slaptažodis pakeistas"
+
+msgid "The same again"
+msgstr "Dar kartą"
+
+msgid "The two passwords are not the same"
+msgstr "Slaptažodžiai nesutampa"
+
+msgid "Continue"
+msgstr "Tęsti"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Nėra interneto ryšio. Prijunkite kompiuterį ir bandykite dar kartą."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Diskas pilnas. Ištrinkite nebereikalingus failus ir bandykite dar kartą."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Dar vykdomas kitas diegimas ar atnaujinimas. Bandykite po kelių minučių."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Nepavyko skaityti ar rašyti diske. Prijunkite jį iš naujo ir bandykite dar kartą."
+
+msgid "What the system says"
+msgstr "Ką praneša sistema"
+
+msgid "Choose a password first"
+msgstr "Pirma pasirinkite slaptažodį"

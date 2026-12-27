@@ -1,9 +1,9 @@
 //! Windows and messages of the tools. The desktop draws them, see `page`. Where it does not run, or is still
 //! the one from before an update, Zenity does.
 
-use crate::page::{self, Answer, Field, Page, Row, Shown, Way};
+use crate::page::{self, Answer, Field, Mark, Page, Row, Shown, Way};
 use crate::run;
-use crate::words::{Texts, Word, say};
+use crate::words::{Texts, Word, say, without_place};
 use std::process::{Child, Command, Stdio};
 use std::sync::OnceLock;
 
@@ -115,21 +115,23 @@ pub fn ask(title: &str, text: &str, yes: &str, no: &str) -> bool {
     question(&picture(title, text), 0, title, text, yes, no)
 }
 
-/// The question of an AI. After some seconds it counts as no.
-pub fn ask_for_ai(seconds: u32, title: &str, text: &str, yes: &str, no: &str) -> bool {
-    // Somebody who types meanwhile must not say yes with the Enter key.
-    let page = Page {
-        icon: "ai".to_string(),
-        yes: yes.to_string(),
-        no: no.to_string(),
-        seconds,
-        enter: false,
-        ..page(title, text)
-    };
+/// Asks whether what a page shows may be done. `plain` is the same where no page can be shown.
+pub fn decide(page: Page, plain: &str) -> bool {
     if let Some(answer) = show(&page) {
         return answer.is_some();
     }
-    question("--icon=undora-ai", seconds, title, text, yes, no)
+    question(&picture(&page.title, plain), 0, &page.title, plain, &page.yes, &page.no)
+}
+
+/// The question of an AI, with the words for yes and no. After some seconds it counts as no, and 0 wait for
+/// ever. `plain` is the same where no page can be shown.
+pub fn ask_for_ai(seconds: u32, page: Page, plain: &str, [yes, no]: [String; 2]) -> bool {
+    // Somebody who types meanwhile must not say yes with the Enter key.
+    let page = Page { icon: "ai".to_string(), yes, no, seconds, enter: false, ..page };
+    if let Some(answer) = show(&page) {
+        return answer.is_some();
+    }
+    question("--icon=undora-ai", seconds, &page.title, plain, &page.yes, &page.no)
 }
 
 /// Asks whether what the rows show may be done: what it is, how it is now, and how it is after that.
@@ -169,11 +171,52 @@ pub fn tell(title: &str, text: &str) {
     zenity(title, &["--info", &picture, "--no-markup", &format!("--text={text}"), &room(text), &label]);
 }
 
+/// What helps, for the errors that people meet most often.
+fn help(error: &str) -> Option<Word> {
+    const CAUSES: [(Word, &[&str]); 4] = [
+        (
+            Word::NoInternet,
+            &[
+                "Temporary failure resolving",
+                "Temporary failure in name resolution",
+                "Could not resolve",
+                "Network is unreachable",
+                "Could not connect",
+                "Unable to connect",
+            ],
+        ),
+        (Word::DiskIsFull, &["No space left on device", "enough free space", "Disk quota exceeded"]),
+        (
+            Word::IsBusy,
+            &["Could not get lock", "Unable to acquire the dpkg", "Unable to lock", "is locked by"],
+        ),
+        (Word::DiskIsGone, &["Input/output error", "No such device", "Transport endpoint is not connected"]),
+    ];
+    CAUSES.iter().find(|(_, signs)| signs.iter().any(|sign| error.contains(sign))).map(|(word, _)| *word)
+}
+
+/// Whether an error is already a sentence for people, and not the words of a command.
+fn is_sentence(error: &str) -> bool {
+    let first = error.chars().next().unwrap_or_default();
+    let start: String = error.chars().take(14).collect();
+    !first.is_ascii() || first.is_uppercase() && !start.contains(':')
+}
+
+/// Says that something did not work, what helps if that is known, and what the system says about it.
 pub fn fail(title: &str, error: &str) {
-    let (text, label) = (Word::Failed.with(error), format!("--ok-label={}", Word::Close.say()));
-    if show(&Page { icon: "error".to_string(), ..page(title, &text) }).is_some() {
+    let (help, head) = (help(error).map(Word::say), without_place(&Word::Failed.with("")));
+    let text = help.unwrap_or(if is_sentence(error) { error } else { "" });
+    let mut shown = Page { icon: "error".to_string(), head, ..page(title, text) };
+    if text != error {
+        shown.mark = Mark::Bad;
+        let name = Word::SystemSays.say();
+        shown.rows = vec![Row { text: error.trim().to_string(), ..Row::new("", "logs", name) }];
+    }
+    if show(&shown).is_some() {
         return;
     }
+    let text = help.map_or(String::new(), |help| format!("{help}\n\n")) + error;
+    let (text, label) = (Word::Failed.with(&text), format!("--ok-label={}", Word::Close.say()));
     let picture = "--icon=undora-error";
     zenity(title, &["--info", picture, "--no-markup", &format!("--text={text}"), &room(&text), &label]);
 }
@@ -256,14 +299,16 @@ fn after_all_options(cells: impl Iterator<Item = String>) -> impl Iterator<Item 
     std::iter::once("--".to_string()).chain(cells)
 }
 
-/// Asks for a line of text.
-pub fn entry(title: &str, text: &str) -> Option<String> {
-    let page =
-        Page { fields: vec![Field::default()], yes: Word::Continue.say().to_string(), ..page(title, text) };
-    if let Some(answer) = show(&page) {
+/// Asks for a line of text with a name. `before` is what was typed the last time, and `wrong` says why that
+/// was not taken.
+pub fn entry(title: &str, text: &str, name: &str, before: &str, wrong: &str) -> Option<String> {
+    let field = Field { name: name.to_string(), value: before.to_string(), ..Field::default() };
+    let page = Page { fields: vec![field], yes: Word::Continue.say().to_string(), ..page(title, text) };
+    if let Some(answer) = show(&with_reason(page, wrong)) {
         return answer.and_then(|answer| answer.fields.into_iter().next());
     }
-    zenity(title, &["--entry", &format!("--text={}", fold(text)), "--width=440"])
+    let text = format!("--text={}", fold(&reason_above(&format!("{text}\n\n{name}"), wrong)));
+    zenity(title, &["--entry", &text, &format!("--entry-text={before}"), "--width=440"])
 }
 
 pub fn folder(title: &str) -> Option<String> {
@@ -331,17 +376,55 @@ pub fn check(title: &str, text: &str, yes: &str, rows: Vec<Row>) -> Option<Vec<S
     Some(answer.lines().map(str::to_string).collect())
 }
 
-/// Asks for a password; `Some(None)` means that the second one was another than the first.
-pub fn password(title: &str, text: &str, twice: bool) -> Option<Option<String>> {
+/// Asks for a password. `wrong` says why the last one was not taken.
+pub fn password(title: &str, text: &str, wrong: &str) -> Option<String> {
+    passwords(title, text, false, wrong).map(|[password, _]| password)
+}
+
+/// Asks for a new password twice, until both are the same.
+pub fn new_password(title: &str, text: &str, may_be_empty: bool) -> Option<String> {
+    let mut wrong = "";
+    loop {
+        let [first, again] = passwords(title, text, true, wrong)?;
+        match why_not(&first, &again).filter(|_| !may_be_empty || first != again) {
+            Some(why) => wrong = why.say(),
+            None => return Some(first),
+        }
+    }
+}
+
+/// Why a new password cannot be taken.
+pub fn why_not(first: &str, again: &str) -> Option<Word> {
+    match (first, again) {
+        ("", "") => Some(Word::ChoosePassword),
+        _ => (first != again).then_some(Word::NotTheSame),
+    }
+}
+
+/// A form that comes back says why, above what was typed.
+fn with_reason(page: Page, wrong: &str) -> Page {
+    let mark = if wrong.is_empty() { Mark::None } else { Mark::Care };
+    Page { mark, head: wrong.to_string(), ..page }
+}
+
+/// The same for Zenity, which has only the text.
+fn reason_above(text: &str, wrong: &str) -> String {
+    [wrong, text].into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("\n\n")
+}
+
+fn passwords(title: &str, text: &str, twice: bool, wrong: &str) -> Option<[String; 2]> {
     let names = [Word::Password, Word::PasswordAgain];
     let fields = names.iter().take(1 + usize::from(twice)).map(|word| secret(*word)).collect();
     let icon = "password".to_string();
     let page = Page { icon, fields, yes: Word::Continue.say().to_string(), ..page(title, text) };
-    if let Some(answer) = show(&page) {
-        let fields = answer?.fields;
-        let first = fields.first()?.clone();
-        return Some(fields.iter().all(|field| *field == first).then_some(first));
-    }
+    let mut answers = match show(&with_reason(page, wrong)) {
+        Some(answer) => answer?.fields.into_iter(),
+        None => ask_zenity(title, &reason_above(text, wrong), twice)?.into_iter(),
+    };
+    Some(std::array::from_fn(|_| answers.next().unwrap_or_default()))
+}
+
+fn ask_zenity(title: &str, text: &str, twice: bool) -> Option<Vec<String>> {
     let mut words = vec!["--forms".to_string(), "--width=440".to_string(), "--separator=\n".to_string()];
     words.extend([
         format!("--text={}", no_markup(&fold(text))),
@@ -351,33 +434,35 @@ pub fn password(title: &str, text: &str, twice: bool) -> Option<Option<String>> 
         words.push(format!("--add-password={}", Word::PasswordAgain.say()));
     }
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
-    let answer = zenity(title, &words)?;
-    let mut answers = answer.split('\n');
-    let first = answers.next().unwrap_or_default().to_string();
-    let same = !twice || answers.next().unwrap_or_default() == first;
-    Some(same.then_some(first))
+    Some(zenity(title, &words)?.split('\n').map(str::to_string).collect())
 }
 
 /// Asks for a new person: two names, the password twice, and what they may do, with a word before it.
-pub fn person(title: &str, entries: &[&str; 2], may: &str, rights: &[&str; 2]) -> Option<[String; 5]> {
+/// `before` is what was typed the last time, and `wrong` says why that was not taken.
+pub fn person(
+    title: &str,
+    entries: &[&str; 2],
+    may: &str,
+    rights: &[&str; 2],
+    before: &[String; 5],
+    wrong: &str,
+) -> Option<[String; 5]> {
     let mut fields: Vec<Field> =
         entries.iter().map(|name| Field { name: name.to_string(), ..Field::default() }).collect();
     fields.extend([secret(Word::Password), secret(Word::PasswordAgain)]);
-    let choices = rights.map(str::to_string);
-    fields.push(Field {
-        name: may.to_string(),
-        value: choices[0].clone(),
-        choices: choices.to_vec(),
-        secret: false,
-    });
+    let choices = rights.map(str::to_string).to_vec();
+    fields.push(Field { name: may.to_string(), value: choices[0].clone(), choices, secret: false });
+    for (field, typed) in fields.iter_mut().zip(before).filter(|(_, typed)| !typed.is_empty()) {
+        field.value = typed.clone();
+    }
     let yes = Word::Continue.say().to_string();
     let page = Page { icon: "users".to_string(), fields, yes, ..page(title, "") };
-    if let Some(answer) = show(&page) {
+    if let Some(answer) = show(&with_reason(page, wrong)) {
         let mut answers = answer?.fields.into_iter();
         return Some(std::array::from_fn(|_| answers.next().unwrap_or_default()));
     }
     let mut words = vec!["--forms".to_string(), "--width=440".to_string(), "--separator=\n".to_string()];
-    words.push("--text=".to_string());
+    words.push(format!("--text={}", no_markup(&fold(wrong))));
     words.extend(entries.iter().map(|entry| format!("--add-entry={entry}")));
     words.extend([Word::Password, Word::PasswordAgain].map(|word| format!("--add-password={}", word.say())));
     words.push(format!("--add-combo={may}"));
@@ -490,7 +575,9 @@ pub fn or_tell(result: Result<String, String>) -> Result<String, String> {
     if let Err(error) = &result
         && is_clicked()
     {
-        notify_as("error", Word::Center.say(), &Word::Failed.with(error));
+        let known = help(error).map(Word::say);
+        let text = known.unwrap_or(error);
+        notify_as("error", Word::Center.say(), &Word::Failed.with(text));
     }
     result
 }
@@ -520,6 +607,28 @@ mod tests {
             let file = format!("../../assets/icons/{}.svg", drawing(notice));
             assert!(std::fs::exists(&file).unwrap(), "{file}");
         }
+    }
+
+    #[test]
+    fn an_error_says_what_helps() {
+        let lock = "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 812 (apt)";
+        assert_eq!(help(lock), Some(Word::IsBusy));
+        let net =
+            "Err:1 http://deb.debian.org trixie InRelease  Temporary failure resolving 'deb.debian.org'";
+        assert_eq!(help(net), Some(Word::NoInternet));
+        assert_eq!(help("cp: error writing '/a': No space left on device"), Some(Word::DiskIsFull));
+        assert_eq!(help("undora: something else"), None);
+        assert!(is_sentence("Plug the disk in") && is_sentence("เสียบดิสก์ก่อน") && !is_sentence(""));
+        assert!(!is_sentence("E: Unable to locate package") && !is_sentence("/a: Permission denied"));
+        assert!(!is_sentence("Error: no such file"));
+    }
+
+    #[test]
+    fn a_new_password_is_typed_twice() {
+        assert_eq!(why_not("", ""), Some(Word::ChoosePassword));
+        assert_eq!([why_not("a", "b"), why_not("", "b")], [Some(Word::NotTheSame); 2]);
+        assert_eq!(why_not("a", "a"), None);
+        assert_eq!([reason_above("text", ""), reason_above("text", "no")], ["text", "no\n\ntext"]);
     }
 
     #[test]

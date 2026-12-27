@@ -985,6 +985,12 @@ msgstr "עדכונים"
 msgid "Copy"
 msgstr "העתקה"
 
+msgid "Only in this version"
+msgstr "רק בגרסה הזאת"
+
+msgid "Only in the file of today"
+msgstr "רק בקובץ של היום"
+
 msgid "It did not work: {}"
 msgstr "זה לא הצליח: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "שתי הסיסמאות לא זהות"
 
 msgid "Continue"
 msgstr "המשך"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "אין חיבור לאינטרנט. יש לחבר את המחשב ולנסות שוב."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "הדיסק מלא. יש למחוק קבצים שאינם נחוצים ולנסות שוב."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "התקנה או עדכון אחרים עדיין פועלים. יש לנסות שוב בעוד כמה דקות."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "לא ניתן לקרוא מהדיסק או לכתוב אליו. יש לחבר אותו מחדש ולנסות שוב."
+
+msgid "What the system says"
+msgstr "מה המערכת אומרת"
+
+msgid "Choose a password first"
+msgstr "יש לבחור קודם סיסמה"

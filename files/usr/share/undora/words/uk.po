@@ -985,6 +985,12 @@ msgstr "Оновлення"
 msgid "Copy"
 msgstr "Копіювати"
 
+msgid "Only in this version"
+msgstr "Лише в цій версії"
+
+msgid "Only in the file of today"
+msgstr "Лише в теперішньому файлі"
+
 msgid "It did not work: {}"
 msgstr "Не вдалося: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "Паролі не збігаються"
 
 msgid "Continue"
 msgstr "Продовжити"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Немає з’єднання з інтернетом. Під’єднайте комп’ютер і спробуйте знову."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Диск заповнено. Видаліть непотрібні файли й спробуйте знову."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Ще триває інше встановлення або оновлення. Спробуйте знову за кілька хвилин."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Не вдалося прочитати диск або записати на нього. Під’єднайте його знову й спробуйте ще раз."
+
+msgid "What the system says"
+msgstr "Повідомлення системи"
+
+msgid "Choose a password first"
+msgstr "Спершу оберіть пароль"

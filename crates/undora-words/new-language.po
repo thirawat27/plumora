@@ -986,6 +986,12 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+msgid "Only in this version"
+msgstr ""
+
+msgid "Only in the file of today"
+msgstr ""
+
 msgid "It did not work: {}"
 msgstr ""
 
@@ -1062,4 +1068,22 @@ msgid "The two passwords are not the same"
 msgstr ""
 
 msgid "Continue"
+msgstr ""
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr ""
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr ""
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr ""
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr ""
+
+msgid "What the system says"
+msgstr ""
+
+msgid "Choose a password first"
 msgstr ""

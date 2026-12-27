@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+
+msgid "In a row"
+msgstr "V řadě"
+
+msgid "One at a time"
+msgstr "Po jednom"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Roh obrazovky otevře všechna okna"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Najeďte ukazatelem do levého horního rohu."
+
+msgid "Faster pictures in games"
+msgstr "Rychlejší obraz ve hrách"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Hra na celou obrazovku na ni už nečeká. Obraz se může trhat."
+
+msgid "Frosted glass"
+msgstr "Mléčné sklo"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Čím méně jsou lišta a panely krycí, tím víc jimi prosvítá tapeta."
+
+msgid "Accent color from the wallpaper"
+msgstr "Barva zvýraznění z tapety"
+
+msgid "Open the apps of the last time again"
+msgstr "Znovu otevřít aplikace z minula"
+
+msgid "Start menu"
+msgstr "Nabídka Start"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel s přepínači a kalendářem"
+
+msgid "All windows"
+msgstr "Všechna okna"
+
+msgid "Next window"
+msgstr "Další okno"
+
+msgid "Fill a half or a quarter"
+msgstr "Vyplnit polovinu nebo čtvrtinu"
+
+msgid "Let a window float"
+msgstr "Nechat okno plavat"
+
+msgid "Put a window aside, show it again"
+msgstr "Odložit okno, znovu ho ukázat"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Draw on a screenshot"
+msgstr "Kreslit na snímek obrazovky"
+
+msgid "Pick a color from the screen"
+msgstr "Nabrat barvu z obrazovky"
+
+msgid "Emoji"
+msgstr "Emodži"
+
+msgid "On-screen keyboard"
+msgstr "Klávesnice na obrazovce"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Opravit text psaný v jiném jazyce"
+
+msgid "Open window"
+msgstr "Otevřené okno"
+
+msgid "Used last"
+msgstr "Naposledy použité"
+
+msgid "Search apps, files and settings"
+msgstr "Hledat aplikace, soubory a nastavení"
+
+msgid "Nothing found"
+msgstr "Nic nenalezeno"
+
+msgid "Favorites"
+msgstr "Oblíbené"
+
+msgid "All apps"
+msgstr "Všechny aplikace"
+
+msgid "Office"
+msgstr "Kancelář"
+
+msgid "Media"
+msgstr "Média"
+
+msgid "Tools"
+msgstr "Nástroje"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Log out"
+msgstr "Odhlásit se"
+
+msgid "Sleep"
+msgstr "Uspat"
+
+msgid "Restart"
+msgstr "Restartovat"
+
+msgid "Shut down"
+msgstr "Vypnout"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Not connected"
+msgstr "Nepřipojeno"
+
+msgid "Personal"
+msgstr "Osobní"
+
+msgid "Personalize"
+msgstr "Přizpůsobit"
+
+msgid "Light mode"
+msgstr "Světlý režim"
+
+msgid "Devices"
+msgstr "Zařízení"
+
+msgid "Display"
+msgstr "Obrazovka"
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "Care and tools"
+msgstr "Péče a nástroje"
+
+msgid "About"
+msgstr "O počítači"
+
+msgid "Security"
+msgstr "Zabezpečení"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Memory"
+msgstr "Paměť"
+
+msgid "Free on the disk"
+msgstr "Volné místo na disku"
+
+msgid "Battery"
+msgstr "Baterie"
+
+msgid "Accessibility"
+msgstr "Přístupnost"
+
+msgid "Mouse and touchpad"
+msgstr "Myš a touchpad"
+
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+msgid "Phones and devices"
+msgstr "Telefony a zařízení"
+
+msgid "Apps"
+msgstr "Aplikace"
+
+msgid "Storage"
+msgstr "Úložiště"
+
+msgid "Resources"
+msgstr "Prostředky"
+
+msgid "Date and time"
+msgstr "Datum a čas"
+
+msgid "Account"
+msgstr "Účet"
+
+msgid "Privacy"
+msgstr "Soukromí"
+
+msgid "Accent color"
+msgstr "Barva zvýraznění"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Zprávy čekají v panelu. Naléhavé se zobrazí i tak."
+
+msgid "Show messages for"
+msgstr "Zobrazit zprávy po dobu"
+
+msgid "System sounds"
+msgstr "Systémové zvuky"
+
+msgid "Text size"
+msgstr "Velikost textu"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Pro text v programech. Chcete-li zvětšit vše, použijte Obrazovku."
+
+msgid "Pointer size"
+msgstr "Velikost ukazatele"
+
+msgid "High contrast"
+msgstr "Vysoký kontrast"
+
+msgid "Click a screen to change it."
+msgstr "Kliknutím na obrazovku ji můžete upravit."
+
+msgid "Use this screen"
+msgstr "Používat tuto obrazovku"
+
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgid "Rotation"
+msgstr "Otočení"
+
+msgid "Position"
+msgstr "Umístění"
+
+msgid "To the left"
+msgstr "Doleva"
+
+msgid "To the right"
+msgstr "Doprava"
+
+msgid "Mirror on every screen"
+msgstr "Zrcadlit na všechny obrazovky"
+
+msgid "Keep these screens as they are?"
+msgstr "Ponechat obrazovky takto?"
+
+msgid "Keep"
+msgstr "Ponechat"
+
+msgid "Undo"
+msgstr "Vrátit zpět"
+
+msgid "Play on"
+msgstr "Přehrávat na"
+
+msgid "Listen with"
+msgstr "Nahrávat z"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Volume of each app"
+msgstr "Hlasitost jednotlivých aplikací"
+
+msgid "Pointer speed"
+msgstr "Rychlost ukazatele"
+
+msgid "Left-handed"
+msgstr "Pro leváky"
+
+msgid "Natural scrolling"
+msgstr "Přirozené posouvání"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Při přirozeném posouvání sleduje stránka vaše prsty jako na telefonu."
+
+msgid "Tap the touchpad to click"
+msgstr "Klikat ťuknutím na touchpad"
+
+msgid "Languages of the keyboard"
+msgstr "Jazyky klávesnice"
+
+msgid "Super+Space changes between them."
+msgstr "Mezi nimi přepíná Super+mezerník."
+
+msgid "Speed of a held key"
+msgstr "Rychlost opakování kláves"
+
+msgid "Time until a held key repeats"
+msgstr "Prodleva před opakováním klávesy"
+
+msgid "Connect my devices"
+msgstr "Připojit moje zařízení"
+
+msgid "Pair, send files, find a phone"
+msgstr "Spárovat, poslat soubory, najít telefon"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Nainstalujte KDE Connect do telefonu nebo druhého počítače ve stejné síti. Zprávy, soubory a zkopírovaný text si pak budou šifrovaně předávat."
+
+msgid "Turn the screen off after"
+msgstr "Vypnout obrazovku po"
+
+msgid "Lock after"
+msgstr "Zamknout po"
+
+msgid "Sleep after"
+msgstr "Uspat po"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Webové stránky"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Pictures"
+msgstr "Obrázky"
+
+msgid "Video"
+msgstr "Videa"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "Text files"
+msgstr "Textové soubory"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Otevřít po přihlášení"
+
+msgid "Trash"
+msgstr "Koš"
+
+msgid "Share resources by itself"
+msgstr "Rozdělovat prostředky samočinně"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Aplikace v popředí má přednost, skryté ustoupí a při nedostatku vrátí paměť. Při slabé baterii se šetří energie."
+
+msgid "All running programs"
+msgstr "Všechny spuštěné programy"
+
+msgid "Set the clock from the internet"
+msgstr "Nastavovat hodiny z internetu"
+
+msgid "Time zone"
+msgstr "Časové pásmo"
+
+msgid "Change the password"
+msgstr "Změnit heslo"
+
+msgid "Remember recent files"
+msgstr "Pamatovat si nedávné soubory"
+
+msgid "Remember what was copied"
+msgstr "Pamatovat si zkopírované"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Jen v tomto počítači. Vypnutím se smaže i to, co tam je."
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Nikdo v síti se nedostane k programu v tomto počítači, dokud neotevřete jeho port."
+
+msgid "Computer"
+msgstr "Počítač"
+
+msgid "Find a setting"
+msgstr "Najít nastavení"
+
+msgid "Wallpaper"
+msgstr "Tapeta"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Vybrat obrázek"
+
+msgid "Font"
+msgstr "Písmo"
+
+msgid "Round corners"
+msgstr "Zaoblené rohy"
+
+msgid "Solid bar and panels"
+msgstr "Krytí lišty a panelů"
+
+msgid "Outline of the clock"
+msgstr "Obrys hodin"
+
+msgid "Clock on the desktop"
+msgstr "Hodiny na ploše"
+
+msgid "12-hour clock"
+msgstr "12hodinový formát"
+
+msgid "Date on the desktop"
+msgstr "Datum na ploše"
+
+msgid "Date on the bar"
+msgstr "Datum na liště"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "More options"
+msgstr "Další možnosti"
+
+msgid "Make your own form"
+msgstr "Sestavit vlastní tvar"
+
+msgid "Weekday"
+msgstr "Den v týdnu"
+
+msgid "Month"
+msgstr "Měsíc"
+
+msgid "Year"
+msgstr "Rok"
+
+msgid "Order"
+msgstr "Pořadí"
+
+msgid "Between them"
+msgstr "Oddělovač"
+
+msgid "Two digits for days and months"
+msgstr "Den a měsíc dvěma číslicemi"
+
+msgid "Seconds on the bar"
+msgstr "Sekundy na liště"
+
+msgid "The week starts on"
+msgstr "Týden začíná"
+
+msgid "Numbers of the weeks"
+msgstr "Čísla týdnů"
+
+msgid "Years"
+msgstr "Letopočet"
+
+msgid "When the lid closes"
+msgstr "Při zavření víka"
+
+msgid "The power button"
+msgstr "Tlačítko napájení"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Mazat koš po 30 dnech"
+
+msgid "Variable refresh rate"
+msgstr "Proměnlivá obnovovací frekvence"
+
+msgid "Log me in without a password"
+msgstr "Přihlašovat bez hesla"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Jen po spuštění počítače. Kdo ho spustí, může číst vaše soubory."
+
+msgid "Other people"
+msgstr "Další uživatelé"
+
+msgid "My picture"
+msgstr "Můj obrázek"
+
+msgid "Back to the usual look"
+msgstr "Vrátit obvyklý vzhled"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Barvy, tapeta, lišta, hodiny a okna budou jako první den."
+
+msgid "Pointer color"
+msgstr "Barva ukazatele"
+
+msgid "Hue"
+msgstr "Odstín"
+
+msgid "Saturation"
+msgstr "Sytost"
+
+msgid "Lightness"
+msgstr "Světlost"
+
+msgid "Color code"
+msgstr "Kód barvy"
+
+msgid "Multitasking"
+msgstr "Multitasking"
+
+msgid "Arrange windows"
+msgstr "Uspořádání oken"
+
+msgid "Freely"
+msgstr "Volně"
+
+msgid "In halves"
+msgstr "Na poloviny"
+
+msgid "One large"
+msgstr "Jedno velké"
+
+msgid "Gap between windows"
+msgstr "Mezera mezi okny"
+
+msgid "Solidity of other windows"
+msgstr "Krytí ostatních oken"
+
+msgid "Colored frame"
+msgstr "Barevný rámeček"
+
+msgid "Number of workspaces"
+msgstr "Počet pracovních ploch"
+
+msgid "Swipe with three fingers"
+msgstr "Přejetí třemi prsty"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T to mění. Super+šipky posouvají uspořádané okno, Super+F ho nechá plavat."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S okno odloží, Super+S ho přenese na kteroukoli plochu a zase skryje."
+
+msgid "Each screen has its own workspaces"
+msgstr "Vlastní pracovní plochy pro každou obrazovku"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Mění se jen obrazovka s ukazatelem. Super+` přejde na další, Super+O tam pošle okno."
+
+msgid "Made by"
+msgstr "Vytvořil"
+
+msgid "Desktop"
+msgstr "Plocha"
+
+msgid "One color"
+msgstr "Jedna barva"
+
+msgid "Background color"
+msgstr "Barva pozadí"
+
+msgid "How the picture fits"
+msgstr "Přizpůsobení obrázku"
+
+msgid "Fills the screen"
+msgstr "Vyplní obrazovku"
+
+msgid "Seen as a whole"
+msgstr "Viditelný celý"
+
+msgid "Darker"
+msgstr "Tmavší"
+
+msgid "Next picture after"
+msgstr "Další obrázek po"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Obrázky se berou ze složky vašeho obrázku."
+
+msgid "Icons on the desktop"
+msgstr "Ikony na ploše"
+
+msgid "Hidden"
+msgstr "Skryté"
+
+msgid "Home folder"
+msgstr "Domovská složka"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open with another app"
+msgstr "Otevřít v jiné aplikaci"
+
+msgid "Trust it and open"
+msgstr "Důvěřovat a otevřít"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Move to trash"
+msgstr "Přesunout do koše"
+
+msgid "Empty the trash"
+msgstr "Vysypat koš"
+
+msgid "Eject"
+msgstr "Vysunout"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Use the icons of Xfce"
+msgstr "Používat ikony Xfce"
+
+msgid "Small"
+msgstr "Malé"
+
+msgid "Medium"
+msgstr "Střední"
+
+msgid "Large"
+msgstr "Velké"
+
+msgid "Bar"
+msgstr "Lišta"
+
+msgid "Edge of the screen"
+msgstr "Okraj obrazovky"
+
+msgid "Below"
+msgstr "Dole"
+
+msgid "Above"
+msgstr "Nahoře"
+
+msgid "Apps on the bar"
+msgstr "Aplikace na liště"
+
+msgid "At the start"
+msgstr "Na začátku"
+
+msgid "In the middle"
+msgstr "Uprostřed"
+
+msgid "Hide it while it is not used"
+msgstr "Skrývat, když se nepoužívá"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Najeďte ukazatelem k okraji obrazovky a lišta se vrátí."
+
+msgid "Names of the windows"
+msgstr "Názvy oken"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Battery in percent"
+msgstr "Baterie v procentech"
+
+msgid "Buttons of the windows"
+msgstr "Tlačítka oken"
+
+msgid "Left"
+msgstr "Vlevo"
+
+msgid "Right"
+msgstr "Vpravo"
+
+msgid "Shadows"
+msgstr "Stíny"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Vyplnit polovinu přetažením k okraji"
+
+msgid "The keyboard follows the pointer"
+msgstr "Klávesnice sleduje ukazatel"
+
+msgid "A new window opens"
+msgstr "Nové okno se otevře"
+
+msgid "In steps"
+msgstr "Stupňovitě"
+
+msgid "Where there is room"
+msgstr "Kde je místo"
+
+msgid "At the pointer"
+msgstr "U ukazatele"
+
+msgid "Corner for messages"
+msgstr "Roh pro zprávy"
+
+msgid "Speed of the wheel"
+msgstr "Rychlost kolečka"
+
+msgid "Faster when moved quickly"
+msgstr "Rychleji při rychlém pohybu"
+
+msgid "Time for a double click"
+msgstr "Čas pro dvojklik"
+
+msgid "Touchpad rests while typing"
+msgstr "Touchpad nereaguje při psaní"
+
+msgid "Both buttons are the middle one"
+msgstr "Obě tlačítka jako prostřední"
+
+msgid "Number keys on after login"
+msgstr "Numerická klávesnice po přihlášení"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock slouží jako"
+
+msgid "Change the language with"
+msgstr "Jazyk přepínat pomocí"
+
+msgid "Shortcuts"
+msgstr "Zkratky"
+
+msgid "Choose a program for each of these keys."
+msgstr "Ke každé z těchto kláves vyberte program."
+
+msgid "Windows"
+msgstr "Okna"
+
+msgid "Workspaces and screens"
+msgstr "Pracovní plochy a obrazovky"
+
+msgid "Fill the screen, or hide"
+msgstr "Na celou obrazovku nebo skrýt"
+
+msgid "Go to the window beside"
+msgstr "Přejít na vedlejší okno"
+
+msgid "Go to a workspace"
+msgstr "Přejít na pracovní plochu"
+
+msgid "Take the window to a workspace"
+msgstr "Vzít okno na jinou plochu"
+
+msgid "Go to the next screen"
+msgstr "Přejít na další obrazovku"
+
+msgid "Send the window to the next screen"
+msgstr "Poslat okno na další obrazovku"
+
+msgid "Nothing"
+msgstr "Nic"
+
+msgid "Warmth"
+msgstr "Teplota barev"
+
+msgid "Night light in the evening"
+msgstr "Noční světlo večer"
+
+msgid "Dark mode in the evening"
+msgstr "Tmavý režim večer"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Večer trvá od 18:00 do 6:00."
+
+msgid "Name of this computer"
+msgstr "Název tohoto počítače"
+
+msgid "Stage"
+msgstr "Pódium"
+
+msgid "Picture held"
+msgstr "Zastavený obraz"
+
+msgid "Swap two screens"
+msgstr "Prohodit dvě obrazovky"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Pódium je obrazovka, na kterou se dívají ostatní. Lišta, ikony a zprávy se na ní neukazují a obraz na ní může stát."
+
+msgid "Dark mode"
+msgstr "Tmavý režim"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Screenshot"
+msgstr "Snímek obrazovky"
+
+msgid "Volume"
+msgstr "Hlasitost"
+
+msgid "Lock"
+msgstr "Zamknout"
+
+msgid "Brightness"
+msgstr "Jas"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Není k dispozici"
+
+msgid "Power"
+msgstr "Napájení"
+
+msgid "Saving"
+msgstr "Úsporný"
+
+msgid "Balanced"
+msgstr "Vyvážený"
+
+msgid "Fast"
+msgstr "Rychlý"
+
+msgid "Just closed"
+msgstr "Právě zavřené"
+
+msgid "Timer"
+msgstr "Časovač"
+
+msgid "Focus"
+msgstr "Soustředění"
+
+msgid "It counts down on the bar"
+msgstr "Odpočítává na liště"
+
+msgid "Time is up"
+msgstr "Čas vypršel"
+
+msgid "Keep these programs as a nest"
+msgstr "Uložit tyto programy jako hnízdo"
+
+msgid "Try it out without installing it"
+msgstr "Vyzkoušet bez instalace"
+
+msgid "Animations"
+msgstr "Animace"
+
+msgid "Night light"
+msgstr "Noční světlo"
+
+msgid "Health"
+msgstr "Stav počítače"
+
+msgid "Record"
+msgstr "Nahrávat"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Copy text"
+msgstr "Kopírovat text"
+
+msgid "The battery is almost empty"
+msgstr "Baterie je téměř vybitá"
+
+msgid "Plug the computer in soon."
+msgstr "Brzy připojte nabíječku."
+
+msgid "Guest"
+msgstr "Host"
+
+msgid "No password needed"
+msgstr "Heslo není potřeba"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Unlock"
+msgstr "Odemknout"
+
+msgid "Log in"
+msgstr "Přihlásit se"
+
+msgid "Good morning"
+msgstr "Dobré ráno"
+
+msgid "Good afternoon"
+msgstr "Dobré odpoledne"
+
+msgid "Good evening"
+msgstr "Dobrý večer"
+
+msgid "AI programs"
+msgstr "Programy s AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Povolit programům s AI ovládat počítač"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Připojují se přes MCP. Bez vašeho souhlasu nemohou nic změnit."
+
+msgid "Copy the connection"
+msgstr "Kopírovat připojení"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Vložte do nastavení MCP ve svém programu s AI."
+
+msgid "What it may do by itself"
+msgstr "Co smí dělat samostatně"
+
+msgid "Stop it now"
+msgstr "Zastavit hned"
+
+msgid "Ask first"
+msgstr "Nejdřív se zeptat"
+
+msgid "It asks you before everything that it does."
+msgstr "Před vším, co udělá, se vás zeptá."
+
+msgid "Helper"
+msgstr "Pomocník"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Sám ovládá plochu a před instalací se zeptá."
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Také sám instaluje a aktualizuje. Před odebráním se vždy zeptá."
+
+msgid "Until {}."
+msgstr "Do {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock je zapnutý"
+
+msgid "Notifications"
+msgstr "Oznámení"
+
+msgid "Airplane mode"
+msgstr "Režim Letadlo"
+
+msgid "Do not disturb"
+msgstr "Nerušit"
+
+msgid "No notifications"
+msgstr "Žádná oznámení"
+
+msgid "Checking…"
+msgstr "Kontroluje se…"
+
+msgid "Same as now"
+msgstr "Stejné jako nyní"
+
+msgid "This file cannot be shown here"
+msgstr "Tento soubor tu nelze zobrazit"
+
+msgid "The password is wrong. Try again."
+msgstr "Heslo je nesprávné. Zkuste to znovu."
+
+msgid "Apps change after you log in again"
+msgstr "Aplikace se změní po novém přihlášení"
+
+msgid "New window"
+msgstr "Nové okno"
+
+msgid "Keep on the bar"
+msgstr "Připnout na lištu"
+
+msgid "Remove from the bar"
+msgstr "Odepnout z lišty"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "No open windows"
+msgstr "Žádná otevřená okna"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Size of everything on the screen"
+msgstr "Velikost všeho na obrazovce"
+
+msgid "Printers"
+msgstr "Tiskárny"
+
+msgid "Files"
+msgstr "Soubory"
+
+msgid "Updates"
+msgstr "Aktualizace"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Only in this version"
+msgstr "Jen v této verzi"
+
+msgid "Only in the file of today"
+msgstr "Jen v dnešním souboru"
+
+msgid "It did not work: {}"
+msgstr "Nepovedlo se: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "K tomu je potřeba celý systém Undora OS, balíček „undora“. Zde je nainstalováno jen jeho pracovní prostředí."
+
+msgid "Install"
+msgstr "Nainstalovat"
+
+msgid "Not now"
+msgstr "Teď ne"
+
+msgid "Installing {} …"
+msgstr "Instaluje se: {} …"
+
+msgid "{} is ready"
+msgstr "Připraveno: {}"
+
+msgid "There is no network"
+msgstr "Není k dispozici síť"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Nejdřív označte text a pak klávesy stiskněte znovu"
+
+msgid "Text copied"
+msgstr "Text zkopírován"
+
+msgid "Nothing was copied yet"
+msgstr "Zatím nebylo nic zkopírováno"
+
+msgid "No text was found there"
+msgstr "Žádný text tam nebyl nalezen"
+
+msgid "Color copied"
+msgstr "Barva zkopírována"
+
+msgid "Picture saved and copied"
+msgstr "Obrázek uložen a zkopírován"
+
+msgid "Recording saved"
+msgstr "Nahrávka uložena"
+
+msgid "Send to a phone"
+msgstr "Poslat do telefonu"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Naskenujte fotoaparátem telefonu"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Obě zařízení musí být ve stejné síti. Platí jen jednou, po dobu 10 minut."
+
+msgid "“{}” was sent"
+msgstr "Odesláno: „{}“"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ je program pro Windows. Undora jich mnoho otevře pomocí Wine, který potřebuje asi 1 GB.\n\nOtevírejte jen programy od lidí, kterým důvěřujete."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "K psaní v jazyce {} je potřeba ještě jeden program. Nainstalovat?"
+
+msgid "Undora tools"
+msgstr "Nástroje Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Zvolte nové heslo. Systém se pak zeptá na staré."
+
+msgid "The password is changed"
+msgstr "Heslo je změněno"
+
+msgid "The same again"
+msgstr "Totéž znovu"
+
+msgid "The two passwords are not the same"
+msgstr "Zadaná hesla se neshodují"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Chybí připojení k internetu. Připojte počítač a zkuste to znovu."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disk je plný. Smažte soubory, které už nepotřebujete, a zkuste to znovu."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Ještě běží jiná instalace nebo aktualizace. Zkuste to za několik minut."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Z disku nešlo číst nebo na něj zapisovat. Znovu ho připojte a zkuste to ještě jednou."
+
+msgid "What the system says"
+msgstr "Co hlásí systém"
+
+msgid "Choose a password first"
+msgstr "Nejdřív zvolte heslo"

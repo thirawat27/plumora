@@ -985,6 +985,12 @@ msgstr "Kemas kini"
 msgid "Copy"
 msgstr "Salin"
 
+msgid "Only in this version"
+msgstr "Hanya dalam versi ini"
+
+msgid "Only in the file of today"
+msgstr "Hanya dalam fail semasa"
+
 msgid "It did not work: {}"
 msgstr "Tidak berjaya: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "Kedua-dua kata laluan tidak sama"
 
 msgid "Continue"
 msgstr "Teruskan"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Tiada sambungan internet. Sambungkan komputer, kemudian cuba lagi."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Cakera penuh. Padam fail yang tidak diperlukan, kemudian cuba lagi."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Pemasangan atau kemas kini lain masih berjalan. Cuba lagi dalam beberapa minit."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Cakera tidak dapat dibaca atau ditulis. Pasang semula, kemudian cuba sekali lagi."
+
+msgid "What the system says"
+msgstr "Mesej daripada sistem"
+
+msgid "Choose a password first"
+msgstr "Pilih kata laluan dahulu"

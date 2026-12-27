@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ka\n"
+
+msgid "In a row"
+msgstr "ერთ რიგში"
+
+msgid "One at a time"
+msgstr "თითო-თითოდ"
+
+msgid "Corner of the screen opens all windows"
+msgstr "ეკრანის კუთხე ყველა ფანჯარას აჩვენებს"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "მიიტანეთ მაჩვენებელი ზედა მარცხენა კუთხეში."
+
+msgid "Faster pictures in games"
+msgstr "უფრო სწრაფი გამოსახულება თამაშებში"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "მთელ ეკრანზე გაშლილი თამაში ეკრანს აღარ ელოდება. გამოსახულება შეიძლება გაიხლიჩოს."
+
+msgid "Frosted glass"
+msgstr "მქრქალი მინა"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "რაც უფრო გამჭვირვალეა პანელები, მით მეტად გამოჩნდება ფონის სურათი."
+
+msgid "Accent color from the wallpaper"
+msgstr "აქცენტის ფერი ფონის სურათიდან"
+
+msgid "Open the apps of the last time again"
+msgstr "ბოლოს გახსნილი აპების ხელახლა გახსნა"
+
+msgid "Start menu"
+msgstr "დაწყების მენიუ"
+
+msgid "Panel with switches and calendar"
+msgstr "გადამრთველებისა და კალენდრის პანელი"
+
+msgid "All windows"
+msgstr "ყველა ფანჯარა"
+
+msgid "Next window"
+msgstr "შემდეგი ფანჯარა"
+
+msgid "Fill a half or a quarter"
+msgstr "ნახევრის ან მეოთხედის შევსება"
+
+msgid "Let a window float"
+msgstr "ფანჯრის თავისუფლად გაშვება"
+
+msgid "Put a window aside, show it again"
+msgstr "ფანჯრის გადადება და ისევ ჩვენება"
+
+msgid "Terminal"
+msgstr "ტერმინალი"
+
+msgid "Draw on a screenshot"
+msgstr "ეკრანის სურათზე ხატვა"
+
+msgid "Pick a color from the screen"
+msgstr "ფერის აღება ეკრანიდან"
+
+msgid "Emoji"
+msgstr "ემოჯი"
+
+msgid "On-screen keyboard"
+msgstr "ეკრანის კლავიატურა"
+
+msgid "Repair the wrong keyboard language"
+msgstr "არასწორი ენით აკრეფილის გასწორება"
+
+msgid "Open window"
+msgstr "ღია ფანჯარა"
+
+msgid "Used last"
+msgstr "ბოლოს გამოყენებული"
+
+msgid "Search apps, files and settings"
+msgstr "მოძებნეთ აპები, ფაილები და პარამეტრები"
+
+msgid "Nothing found"
+msgstr "ვერაფერი მოიძებნა"
+
+msgid "Favorites"
+msgstr "რჩეულები"
+
+msgid "All apps"
+msgstr "ყველა აპი"
+
+msgid "Office"
+msgstr "საოფისე"
+
+msgid "Media"
+msgstr "მედია"
+
+msgid "Tools"
+msgstr "ხელსაწყოები"
+
+msgid "System"
+msgstr "სისტემა"
+
+msgid "Log out"
+msgstr "გამოსვლა"
+
+msgid "Sleep"
+msgstr "ძილი"
+
+msgid "Restart"
+msgstr "გადატვირთვა"
+
+msgid "Shut down"
+msgstr "გამორთვა"
+
+msgid "Network"
+msgstr "ქსელი"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Not connected"
+msgstr "დაუკავშირებელი"
+
+msgid "Personal"
+msgstr "პირადი"
+
+msgid "Personalize"
+msgstr "მორგება"
+
+msgid "Light mode"
+msgstr "ნათელი რეჟიმი"
+
+msgid "Devices"
+msgstr "მოწყობილობები"
+
+msgid "Display"
+msgstr "ეკრანი"
+
+msgid "Connections"
+msgstr "კავშირები"
+
+msgid "Care and tools"
+msgstr "მოვლა"
+
+msgid "About"
+msgstr "შესახებ"
+
+msgid "Security"
+msgstr "უსაფრთხოება"
+
+msgid "Processor"
+msgstr "პროცესორი"
+
+msgid "Memory"
+msgstr "მეხსიერება"
+
+msgid "Free on the disk"
+msgstr "თავისუფალია დისკზე"
+
+msgid "Battery"
+msgstr "ბატარეა"
+
+msgid "Accessibility"
+msgstr "ხელმისაწვდომობა"
+
+msgid "Mouse and touchpad"
+msgstr "თაგუნა და თაჩპედი"
+
+msgid "Keyboard"
+msgstr "კლავიატურა"
+
+msgid "Phones and devices"
+msgstr "ტელეფონები და მოწყობილობები"
+
+msgid "Apps"
+msgstr "აპები"
+
+msgid "Storage"
+msgstr "საცავი"
+
+msgid "Resources"
+msgstr "რესურსები"
+
+msgid "Date and time"
+msgstr "თარიღი და დრო"
+
+msgid "Account"
+msgstr "ანგარიში"
+
+msgid "Privacy"
+msgstr "კონფიდენციალურობა"
+
+msgid "Accent color"
+msgstr "აქცენტის ფერი"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "შეტყობინებები პანელში გელოდებათ. სასწრაფოები მაინც გამოჩნდება."
+
+msgid "Show messages for"
+msgstr "შეტყობინების ჩვენების დრო"
+
+msgid "System sounds"
+msgstr "სისტემის ხმები"
+
+msgid "Text size"
+msgstr "ტექსტის ზომა"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "ეხება ტექსტს პროგრამებში. ყველაფრის გასადიდებლად გამოიყენეთ „ეკრანი“."
+
+msgid "Pointer size"
+msgstr "მაჩვენებლის ზომა"
+
+msgid "High contrast"
+msgstr "მაღალი კონტრასტი"
+
+msgid "Click a screen to change it."
+msgstr "დააწკაპეთ ეკრანს მის შესაცვლელად."
+
+msgid "Use this screen"
+msgstr "ამ ეკრანის გამოყენება"
+
+msgid "Resolution"
+msgstr "გარჩევადობა"
+
+msgid "Rotation"
+msgstr "შებრუნება"
+
+msgid "Position"
+msgstr "მდებარეობა"
+
+msgid "To the left"
+msgstr "მარცხნივ"
+
+msgid "To the right"
+msgstr "მარჯვნივ"
+
+msgid "Mirror on every screen"
+msgstr "ერთი და იგივე ყველა ეკრანზე"
+
+msgid "Keep these screens as they are?"
+msgstr "დარჩეს ეკრანები ასე?"
+
+msgid "Keep"
+msgstr "დატოვება"
+
+msgid "Undo"
+msgstr "დაბრუნება"
+
+msgid "Play on"
+msgstr "ხმის გამოტანა"
+
+msgid "Listen with"
+msgstr "ხმის ჩაწერა"
+
+msgid "Microphone"
+msgstr "მიკროფონი"
+
+msgid "Volume of each app"
+msgstr "თითო აპის ხმა"
+
+msgid "Pointer speed"
+msgstr "მაჩვენებლის სიჩქარე"
+
+msgid "Left-handed"
+msgstr "ცაციასთვის"
+
+msgid "Natural scrolling"
+msgstr "ბუნებრივი გადახვევა"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "ბუნებრივი გადახვევისას გვერდი თითებს მიჰყვება, როგორც ტელეფონზე."
+
+msgid "Tap the touchpad to click"
+msgstr "შეხებით დაწკაპება"
+
+msgid "Languages of the keyboard"
+msgstr "კლავიატურის ენები"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space ენებს შორის გადართავს."
+
+msgid "Speed of a held key"
+msgstr "დაჭერილი კლავიშის სიჩქარე"
+
+msgid "Time until a held key repeats"
+msgstr "დაყოვნება გამეორებამდე"
+
+msgid "Connect my devices"
+msgstr "ჩემი მოწყობილობების დაკავშირება"
+
+msgid "Pair, send files, find a phone"
+msgstr "დაწყვილება, ფაილების გაგზავნა, ტელეფონის პოვნა"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "დააყენეთ KDE Connect ტელეფონზე ან მეორე კომპიუტერზე, იმავე ქსელში. შეტყობინებები, ფაილები და კოპირებული ტექსტი მათ შორის დაშიფრული გადაიცემა."
+
+msgid "Turn the screen off after"
+msgstr "ეკრანი გამოირთოს"
+
+msgid "Lock after"
+msgstr "ჩაიკეტოს"
+
+msgid "Sleep after"
+msgstr "დაძინება"
+
+msgid "Never"
+msgstr "არასდროს"
+
+msgid "min"
+msgstr "წთ"
+
+msgid "Web pages"
+msgstr "ვებგვერდები"
+
+msgid "E-mail"
+msgstr "ელფოსტა"
+
+msgid "Pictures"
+msgstr "სურათები"
+
+msgid "Video"
+msgstr "ვიდეო"
+
+msgid "Music"
+msgstr "მუსიკა"
+
+msgid "Text files"
+msgstr "ტექსტური ფაილები"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "იხსნება შესვლისას"
+
+msgid "Trash"
+msgstr "ნაგვის ყუთი"
+
+msgid "Share resources by itself"
+msgstr "რესურსების ავტომატური განაწილება"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "წინ მდგომი აპი პირველია, დამალულები უთმობენ და საჭიროებისას მეხსიერებას აბრუნებენ. სუსტი ბატარეისას ენერგია იზოგება."
+
+msgid "All running programs"
+msgstr "ყველა გაშვებული პროგრამა"
+
+msgid "Set the clock from the internet"
+msgstr "საათის გასწორება ინტერნეტით"
+
+msgid "Time zone"
+msgstr "დროის სარტყელი"
+
+msgid "Change the password"
+msgstr "პაროლის შეცვლა"
+
+msgid "Remember recent files"
+msgstr "ბოლო ფაილების დამახსოვრება"
+
+msgid "Remember what was copied"
+msgstr "კოპირებულის დამახსოვრება"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "მხოლოდ ამ კომპიუტერზე. გამორთვისას არსებულიც წაიშლება."
+
+msgid "Firewall"
+msgstr "ფაიერვოლი"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "ქსელიდან ვერავინ მიწვდება ამ კომპიუტერის პროგრამებს, სანამ მის პორტს არ გახსნით."
+
+msgid "Computer"
+msgstr "კომპიუტერი"
+
+msgid "Find a setting"
+msgstr "პარამეტრის ძებნა"
+
+msgid "Wallpaper"
+msgstr "ფონის სურათი"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "სურათის არჩევა"
+
+msgid "Font"
+msgstr "შრიფტი"
+
+msgid "Round corners"
+msgstr "მომრგვალებული კუთხეები"
+
+msgid "Solid bar and panels"
+msgstr "პანელების სიმკვრივე"
+
+msgid "Outline of the clock"
+msgstr "საათის კონტური"
+
+msgid "Clock on the desktop"
+msgstr "საათი სამუშაო მაგიდაზე"
+
+msgid "12-hour clock"
+msgstr "12-საათიანი ფორმატი"
+
+msgid "Date on the desktop"
+msgstr "თარიღი სამუშაო მაგიდაზე"
+
+msgid "Date on the bar"
+msgstr "თარიღი პანელზე"
+
+msgid "Search"
+msgstr "ძებნა"
+
+msgid "More options"
+msgstr "მეტი ვარიანტი"
+
+msgid "Make your own form"
+msgstr "საკუთარი ფორმის შედგენა"
+
+msgid "Weekday"
+msgstr "კვირის დღე"
+
+msgid "Month"
+msgstr "თვე"
+
+msgid "Year"
+msgstr "წელი"
+
+msgid "Order"
+msgstr "თანმიმდევრობა"
+
+msgid "Between them"
+msgstr "გამყოფი"
+
+msgid "Two digits for days and months"
+msgstr "დღე და თვე ორი ციფრით"
+
+msgid "Seconds on the bar"
+msgstr "წამები პანელზე"
+
+msgid "The week starts on"
+msgstr "კვირა იწყება"
+
+msgid "Numbers of the weeks"
+msgstr "კვირების ნომრები"
+
+msgid "Years"
+msgstr "წელთაღრიცხვა"
+
+msgid "When the lid closes"
+msgstr "სახურავის დახურვისას"
+
+msgid "The power button"
+msgstr "ჩართვის ღილაკი"
+
+msgid "Magnifier"
+msgstr "ლუპა"
+
+msgid "Delete trash after 30 days"
+msgstr "ნაგვის წაშლა 30 დღის შემდეგ"
+
+msgid "Variable refresh rate"
+msgstr "ცვლადი განახლების სიხშირე"
+
+msgid "Log me in without a password"
+msgstr "შესვლა პაროლის გარეშე"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "მხოლოდ კომპიუტერის ჩართვის შემდეგ. ვინც ჩართავს, თქვენს ფაილებს წაიკითხავს."
+
+msgid "Other people"
+msgstr "სხვა ადამიანები"
+
+msgid "My picture"
+msgstr "ჩემი სურათი"
+
+msgid "Back to the usual look"
+msgstr "ჩვეულ იერზე დაბრუნება"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "ფერები, ფონი, პანელი, საათი და ფანჯრები ისეთი გახდება, როგორიც პირველ დღეს იყო."
+
+msgid "Pointer color"
+msgstr "მაჩვენებლის ფერი"
+
+msgid "Hue"
+msgstr "ელფერი"
+
+msgid "Saturation"
+msgstr "გაჯერება"
+
+msgid "Lightness"
+msgstr "სინათლე"
+
+msgid "Color code"
+msgstr "ფერის კოდი"
+
+msgid "Multitasking"
+msgstr "მრავალამოცანიანობა"
+
+msgid "Arrange windows"
+msgstr "ფანჯრების დალაგება"
+
+msgid "Freely"
+msgstr "თავისუფლად"
+
+msgid "In halves"
+msgstr "ორ ნახევრად"
+
+msgid "One large"
+msgstr "ერთი დიდი"
+
+msgid "Gap between windows"
+msgstr "შუალედი ფანჯრებს შორის"
+
+msgid "Solidity of other windows"
+msgstr "სხვა ფანჯრების სიმკვრივე"
+
+msgid "Colored frame"
+msgstr "ფერადი ჩარჩო"
+
+msgid "Number of workspaces"
+msgstr "სამუშაო სივრცეების რაოდენობა"
+
+msgid "Swipe with three fingers"
+msgstr "სამი თითით გასმა"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ამას ცვლის. Super+ისრები დალაგებულ ფანჯარას გადაადგილებს, Super+F კი ათავისუფლებს."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S ფანჯარას გადადებს, Super+S ნებისმიერ სამუშაო სივრცეში მოიტანს და ისევ დამალავს."
+
+msgid "Each screen has its own workspaces"
+msgstr "თითო ეკრანს თავისი სამუშაო სივრცეები"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "იცვლება მხოლოდ ის ეკრანი, სადაც მაჩვენებელია. Super+` შემდეგ ეკრანზე გადადის, Super+O იქ ფანჯარას აგზავნის."
+
+msgid "Made by"
+msgstr "შემქმნელი"
+
+msgid "Desktop"
+msgstr "სამუშაო მაგიდა"
+
+msgid "One color"
+msgstr "ერთი ფერი"
+
+msgid "Background color"
+msgstr "ფონის ფერი"
+
+msgid "How the picture fits"
+msgstr "სურათის მორგება"
+
+msgid "Fills the screen"
+msgstr "ავსებს ეკრანს"
+
+msgid "Seen as a whole"
+msgstr "ჩანს მთლიანად"
+
+msgid "Darker"
+msgstr "უფრო მუქი"
+
+msgid "Next picture after"
+msgstr "შემდეგი სურათი ყოველ"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "სურათები თქვენი არჩეული სურათის საქაღალდიდან აიღება."
+
+msgid "Icons on the desktop"
+msgstr "ხატულები სამუშაო მაგიდაზე"
+
+msgid "Hidden"
+msgstr "დამალული"
+
+msgid "Home folder"
+msgstr "საწყისი საქაღალდე"
+
+msgid "Open"
+msgstr "გახსნა"
+
+msgid "Open with another app"
+msgstr "გახსნა სხვა აპით"
+
+msgid "Trust it and open"
+msgstr "ნდობა და გახსნა"
+
+msgid "Rename"
+msgstr "გადარქმევა"
+
+msgid "Move to trash"
+msgstr "ნაგვის ყუთში გადატანა"
+
+msgid "Empty the trash"
+msgstr "ნაგვის ყუთის დაცლა"
+
+msgid "Eject"
+msgstr "გამოღება"
+
+msgid "Properties"
+msgstr "თვისებები"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce-ის ხატულების გამოყენება"
+
+msgid "Small"
+msgstr "პატარა"
+
+msgid "Medium"
+msgstr "საშუალო"
+
+msgid "Large"
+msgstr "დიდი"
+
+msgid "Bar"
+msgstr "პანელი"
+
+msgid "Edge of the screen"
+msgstr "ეკრანის კიდე"
+
+msgid "Below"
+msgstr "ქვემოთ"
+
+msgid "Above"
+msgstr "ზემოთ"
+
+msgid "Apps on the bar"
+msgstr "აპები პანელზე"
+
+msgid "At the start"
+msgstr "დასაწყისში"
+
+msgid "In the middle"
+msgstr "შუაში"
+
+msgid "Hide it while it is not used"
+msgstr "დამალვა, როცა არ გამოიყენება"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "მიიტანეთ მაჩვენებელი ეკრანის კიდესთან და დაბრუნდება."
+
+msgid "Names of the windows"
+msgstr "ფანჯრების სახელები"
+
+msgid "Date"
+msgstr "თარიღი"
+
+msgid "Battery in percent"
+msgstr "ბატარეა პროცენტებში"
+
+msgid "Buttons of the windows"
+msgstr "ფანჯრის ღილაკები"
+
+msgid "Left"
+msgstr "მარცხნივ"
+
+msgid "Right"
+msgstr "მარჯვნივ"
+
+msgid "Shadows"
+msgstr "ჩრდილები"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "კიდესთან მიტანისას ნახევრის შევსება"
+
+msgid "The keyboard follows the pointer"
+msgstr "კლავიატურა მაჩვენებელს მიჰყვება"
+
+msgid "A new window opens"
+msgstr "ახალი ფანჯარა იხსნება"
+
+msgid "In steps"
+msgstr "საფეხურებად"
+
+msgid "Where there is room"
+msgstr "თავისუფალ ადგილას"
+
+msgid "At the pointer"
+msgstr "მაჩვენებელთან"
+
+msgid "Corner for messages"
+msgstr "შეტყობინებების კუთხე"
+
+msgid "Speed of the wheel"
+msgstr "ბორბლის სიჩქარე"
+
+msgid "Faster when moved quickly"
+msgstr "სწრაფი მოძრაობისას აჩქარება"
+
+msgid "Time for a double click"
+msgstr "ორმაგი დაწკაპების დრო"
+
+msgid "Touchpad rests while typing"
+msgstr "აკრეფისას თაჩპედი ისვენებს"
+
+msgid "Both buttons are the middle one"
+msgstr "ორივე ღილაკი ერთად = შუა ღილაკი"
+
+msgid "Number keys on after login"
+msgstr "ციფრების კლავიშები ჩართულია შესვლის შემდეგ"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock არის"
+
+msgid "Change the language with"
+msgstr "ენის შეცვლა კლავიშებით"
+
+msgid "Shortcuts"
+msgstr "მალსახმობები"
+
+msgid "Choose a program for each of these keys."
+msgstr "აირჩიეთ პროგრამა თითოეული კლავიშისთვის."
+
+msgid "Windows"
+msgstr "ფანჯრები"
+
+msgid "Workspaces and screens"
+msgstr "სამუშაო სივრცეები და ეკრანები"
+
+msgid "Fill the screen, or hide"
+msgstr "ეკრანის შევსება ან ჩაკეცვა"
+
+msgid "Go to the window beside"
+msgstr "გვერდით ფანჯარაზე გადასვლა"
+
+msgid "Go to a workspace"
+msgstr "სამუშაო სივრცეში გადასვლა"
+
+msgid "Take the window to a workspace"
+msgstr "ფანჯრის წაღება სამუშაო სივრცეში"
+
+msgid "Go to the next screen"
+msgstr "შემდეგ ეკრანზე გადასვლა"
+
+msgid "Send the window to the next screen"
+msgstr "ფანჯრის გაგზავნა შემდეგ ეკრანზე"
+
+msgid "Nothing"
+msgstr "არაფერი"
+
+msgid "Warmth"
+msgstr "სითბო"
+
+msgid "Night light in the evening"
+msgstr "ღამის განათება საღამოს"
+
+msgid "Dark mode in the evening"
+msgstr "მუქი რეჟიმი საღამოს"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "საღამო გრძელდება 18:00-დან 6:00-მდე."
+
+msgid "Name of this computer"
+msgstr "ამ კომპიუტერის სახელი"
+
+msgid "Stage"
+msgstr "სცენა"
+
+msgid "Picture held"
+msgstr "გაყინული კადრი"
+
+msgid "Swap two screens"
+msgstr "ორი ეკრანის გაცვლა"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "სცენა არის ეკრანი, რომელსაც სხვები უყურებენ. პანელი, ხატულები და შეტყობინებები მასზე არ ჩანს, გამოსახულების გაყინვაც შეიძლება."
+
+msgid "Dark mode"
+msgstr "მუქი რეჟიმი"
+
+msgid "On"
+msgstr "ჩართ."
+
+msgid "Off"
+msgstr "გამორთ."
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Screenshot"
+msgstr "ეკრანის სურათი"
+
+msgid "Volume"
+msgstr "ხმა"
+
+msgid "Lock"
+msgstr "ჩაკეტვა"
+
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "მიუწვდომელია"
+
+msgid "Power"
+msgstr "კვება"
+
+msgid "Saving"
+msgstr "ეკონომია"
+
+msgid "Balanced"
+msgstr "დაბალანსებული"
+
+msgid "Fast"
+msgstr "სწრაფი"
+
+msgid "Just closed"
+msgstr "ახლახან დახურული"
+
+msgid "Timer"
+msgstr "ტაიმერი"
+
+msgid "Focus"
+msgstr "ფოკუსი"
+
+msgid "It counts down on the bar"
+msgstr "პანელზე უკუთვლა მიდის"
+
+msgid "Time is up"
+msgstr "დრო ამოიწურა"
+
+msgid "Keep these programs as a nest"
+msgstr "ამ პროგრამების ბუდედ დამახსოვრება"
+
+msgid "Try it out without installing it"
+msgstr "მოსინჯვა დაყენების გარეშე"
+
+msgid "Animations"
+msgstr "ანიმაციები"
+
+msgid "Night light"
+msgstr "ღამის განათება"
+
+msgid "Health"
+msgstr "მდგომარეობა"
+
+msgid "Record"
+msgstr "ჩაწერა"
+
+msgid "Stop"
+msgstr "შეჩერება"
+
+msgid "Copy text"
+msgstr "ტექსტის კოპირება"
+
+msgid "The battery is almost empty"
+msgstr "ბატარეა თითქმის დაცლილია"
+
+msgid "Plug the computer in soon."
+msgstr "მალე შეაერთეთ დამტენი."
+
+msgid "Guest"
+msgstr "სტუმარი"
+
+msgid "No password needed"
+msgstr "პაროლი არ სჭირდება"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Unlock"
+msgstr "განბლოკვა"
+
+msgid "Log in"
+msgstr "შესვლა"
+
+msgid "Good morning"
+msgstr "დილა მშვიდობისა"
+
+msgid "Good afternoon"
+msgstr "შუადღე მშვიდობისა"
+
+msgid "Good evening"
+msgstr "საღამო მშვიდობისა"
+
+msgid "AI programs"
+msgstr "AI პროგრამები"
+
+msgid "Let AI programs control this computer"
+msgstr "AI პროგრამებმა მართონ ეს კომპიუტერი"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "ისინი MCP-ით უკავშირდებიან. თქვენი თანხმობის გარეშე ვერაფერს შეცვლიან."
+
+msgid "Copy the connection"
+msgstr "კავშირის კოპირება"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "ჩასვით თქვენი AI პროგრამის MCP პარამეტრებში."
+
+msgid "What it may do by itself"
+msgstr "რისი გაკეთება შეუძლია თავისით"
+
+msgid "Stop it now"
+msgstr "ახლავე შეჩერება"
+
+msgid "Ask first"
+msgstr "ჯერ მკითხოს"
+
+msgid "It asks you before everything that it does."
+msgstr "ყოველი მოქმედების წინ გეკითხებათ."
+
+msgid "Helper"
+msgstr "დამხმარე"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "სამუშაო მაგიდას თავად იყენებს, დაყენებამდე კი გეკითხებათ."
+
+msgid "Automatic"
+msgstr "ავტომატური"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "თავად აყენებს და აახლებს კიდეც. წაშლამდე ყოველთვის გეკითხებათ."
+
+msgid "Until {}."
+msgstr "{}-მდე."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ჩართულია"
+
+msgid "Notifications"
+msgstr "შეტყობინებები"
+
+msgid "Airplane mode"
+msgstr "ფრენის რეჟიმი"
+
+msgid "Do not disturb"
+msgstr "არ შემაწუხოთ"
+
+msgid "No notifications"
+msgstr "შეტყობინებები არ არის"
+
+msgid "Checking…"
+msgstr "მოწმდება…"
+
+msgid "Same as now"
+msgstr "ისეთივე, როგორიც ახლა"
+
+msgid "This file cannot be shown here"
+msgstr "ეს ფაილი აქ ვერ გამოჩნდება"
+
+msgid "The password is wrong. Try again."
+msgstr "პაროლი არასწორია. სცადეთ ხელახლა."
+
+msgid "Apps change after you log in again"
+msgstr "აპები შეიცვლება ხელახლა შესვლის შემდეგ"
+
+msgid "New window"
+msgstr "ახალი ფანჯარა"
+
+msgid "Keep on the bar"
+msgstr "პანელზე დამაგრება"
+
+msgid "Remove from the bar"
+msgstr "პანელიდან მოხსნა"
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "No open windows"
+msgstr "ღია ფანჯრები არ არის"
+
+msgid "Settings"
+msgstr "პარამეტრები"
+
+msgid "Size of everything on the screen"
+msgstr "ეკრანზე ყველაფრის ზომა"
+
+msgid "Printers"
+msgstr "პრინტერები"
+
+msgid "Files"
+msgstr "ფაილები"
+
+msgid "Updates"
+msgstr "განახლებები"
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Only in this version"
+msgstr "მხოლოდ ამ ვერსიაშია"
+
+msgid "Only in the file of today"
+msgstr "მხოლოდ დღევანდელ ფაილშია"
+
+msgid "It did not work: {}"
+msgstr "ვერ შესრულდა: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "ამას სჭირდება მთლიანი Undora OS, პაკეტი „undora“. აქ მხოლოდ მისი სამუშაო მაგიდაა დაყენებული."
+
+msgid "Install"
+msgstr "დაყენება"
+
+msgid "Not now"
+msgstr "ახლა არა"
+
+msgid "Installing {} …"
+msgstr "ყენდება {} …"
+
+msgid "{} is ready"
+msgstr "{} მზად არის"
+
+msgid "There is no network"
+msgstr "ქსელი არ არის"
+
+msgid "Select the text first, then press the keys again"
+msgstr "ჯერ მონიშნეთ ტექსტი, შემდეგ ისევ დააჭირეთ კლავიშებს"
+
+msgid "Text copied"
+msgstr "ტექსტი კოპირებულია"
+
+msgid "Nothing was copied yet"
+msgstr "ჯერ არაფერია კოპირებული"
+
+msgid "No text was found there"
+msgstr "იქ ტექსტი ვერ მოიძებნა"
+
+msgid "Color copied"
+msgstr "ფერი კოპირებულია"
+
+msgid "Picture saved and copied"
+msgstr "სურათი შენახულია და კოპირებული"
+
+msgid "Recording saved"
+msgstr "ჩანაწერი შენახულია"
+
+msgid "Send to a phone"
+msgstr "ტელეფონზე გაგზავნა"
+
+msgid "Scan this with the camera of the phone"
+msgstr "დაასკანერეთ ტელეფონის კამერით"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "ორივე ერთ ქსელში უნდა იყოს. მოქმედებს ერთხელ, 10 წუთის განმავლობაში."
+
+msgid "“{}” was sent"
+msgstr "„{}“ გაიგზავნა"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ Windows-ის პროგრამაა. Undora ბევრ ასეთს ხსნის Wine-ით, რომელსაც დაახლოებით 1 GB სჭირდება.\n\nგახსენით მხოლოდ სანდო ადამიანების პროგრამები."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "ენაზე {} საკრეფად კიდევ ერთი პროგრამაა საჭირო. დავაყენოთ?"
+
+msgid "Undora tools"
+msgstr "Undora-ს ხელსაწყოები"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "აირჩიეთ ახალი პაროლი. ამის შემდეგ სისტემა ძველს მოითხოვს."
+
+msgid "The password is changed"
+msgstr "პაროლი შეიცვალა"
+
+msgid "The same again"
+msgstr "კიდევ ერთხელ"
+
+msgid "The two passwords are not the same"
+msgstr "ორი პაროლი ერთმანეთს არ ემთხვევა"
+
+msgid "Continue"
+msgstr "გაგრძელება"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ინტერნეტთან კავშირი არ არის. დააკავშირეთ კომპიუტერი და სცადეთ ხელახლა."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "დისკი სავსეა. წაშალეთ ფაილები, რომლებიც აღარ გჭირდებათ, და სცადეთ ხელახლა."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "სხვა დაყენება ან განახლება ჯერ კიდევ მიმდინარეობს. სცადეთ რამდენიმე წუთში."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "დისკი ვერ იკითხება ან ვერ იწერება. ხელახლა შეაერთეთ და კიდევ სცადეთ."
+
+msgid "What the system says"
+msgstr "რას ამბობს სისტემა"
+
+msgid "Choose a password first"
+msgstr "ჯერ აირჩიეთ პაროლი"

@@ -72,8 +72,16 @@ fn door_value() -> TextStyle {
 }
 
 /// A row that takes the whole width: it needs somebody, or says much.
-fn is_wide(row: &Row) -> bool {
-    !row.action.is_empty() || matches!(row.mark, Mark::Care | Mark::Bad) || row.text.chars().count() > 120
+fn is_wide(page: &Page, row: &Row) -> bool {
+    is_alone(page)
+        || !row.action.is_empty()
+        || matches!(row.mark, Mark::Care | Mark::Bad)
+        || row.text.chars().count() > 120
+}
+
+/// The bar that says how full something is, with the space above it.
+fn share_height(row: &Row) -> f32 {
+    if row.share.is_some() { 12.0 } else { 0.0 }
 }
 
 impl Shell {
@@ -117,7 +125,9 @@ impl Shell {
         let window = rect(room.min.x, room.min.y, room.width() + 14.0, room.height());
         ui.at(Id::new("rows"), window, |ui| {
             let scroll = Scroll::vertical().height(room.height());
-            if asked.page.way == Way::One {
+            if asked.page.way == Way::Doors {
+                // The arrows go from door to door.
+            } else if asked.page.way == Way::One {
                 keep_in_sight(ui, asked, &scroll, &spots, room.height());
             } else {
                 self.scroll_by_key(ui, &scroll, whole - room.height());
@@ -156,14 +166,13 @@ impl Shell {
                     top += LABEL;
                 }
             }
-            // A few doors stand below each other.
-            let is_alone = page.way == Way::Doors && page.rows.len() < 4;
+            let is_alone = is_alone(page);
             let high = match page.way {
                 Way::Doors => {
                     self.door_parts(ui, row, if is_alone { width } else { (width - BETWEEN) / 2.0 }).high
                 }
                 Way::Facts if page.is_table() => self.cell_height(ui, row, width),
-                way => self.row_height(ui, way, row, width),
+                _ => self.row_height(ui, page, row, width),
             };
             if !is_cards {
                 let is_first = index == 0 || page.rows[index - 1].group != *group;
@@ -172,7 +181,7 @@ impl Shell {
                 top += high;
                 continue;
             }
-            if page.way == Way::Facts && is_wide(row) {
+            if page.way == Way::Facts && is_wide(page, row) {
                 close(&mut spots, &mut half, &mut top);
                 let place = rect(0.0, top, width, high);
                 spots.push(Spot { index, is_label: false, place, is_first: true });
@@ -209,19 +218,19 @@ impl Shell {
         (spots, if is_cards { top - BETWEEN } else { top })
     }
 
-    fn row_height(&self, ui: &mut Ui, way: Way, row: &Row, width: f32) -> f32 {
+    fn row_height(&self, ui: &mut Ui, page: &Page, row: &Row, width: f32) -> f32 {
         let quiet = TextStyle::new(12.5);
-        match way {
+        match page.way {
             Way::Doors => self.door_parts(ui, row, width).high,
-            Way::Facts if is_wide(row) => {
+            Way::Facts if is_wide(page, row) => {
                 let side = if row.action.is_empty() { 0.0 } else { self.action_width(ui, row) + 12.0 };
                 let text = self.lines(ui, Rect::ZERO, 0.0, width - 74.0 - side, &row.text, quiet, None, None);
-                (24.0 + 20.0 + text).max(62.0)
+                (24.0 + if row.name.is_empty() { 2.0 } else { 20.0 } + text).max(62.0) + share_height(row)
             }
             Way::Facts => {
                 let wide = (width - BETWEEN) / 2.0 - FACT - 16.0;
                 let text = self.lines(ui, Rect::ZERO, 0.0, wide, &row.text, quiet, None, None);
-                (42.0 + text.max(20.0)).min(100.0) + if row.share.is_some() { 12.0 } else { 0.0 }
+                (42.0 + text.max(20.0)).min(100.0) + share_height(row)
             }
             Way::One | Way::Several if row.text.is_empty() => 46.0,
             Way::One | Way::Several => 60.0,
@@ -276,6 +285,7 @@ impl Shell {
                 }
             }
         }
+        let mut doors = Vec::new();
         for spot in spots {
             let place = rect(
                 corner.x + spot.place.min.x,
@@ -298,10 +308,11 @@ impl Shell {
             match asked.page.way {
                 Way::Facts if asked.page.is_table() => self.show_change(ui, asked, place, spot),
                 Way::Facts => self.show_fact(ui, asked, place, spot.index, done),
-                Way::Doors => self.show_door(ui, asked, place, spot.index, done),
+                Way::Doors => doors.push((self.show_door(ui, asked, place, spot.index, done), place)),
                 Way::One | Way::Several => self.show_option(ui, asked, place, spot, done),
             }
         }
+        follow_arrows(ui, &doors);
     }
 
     /// What something is now and what it will be, in the three columns of a table.
@@ -340,21 +351,36 @@ impl Shell {
         let bold = TextStyle::new(13.5).weight(Weight::Semibold).max_lines(1);
         let small = TextStyle::new(12.5);
         let start = if row.icon.is_empty() { 16.0 } else { FACT };
-        if is_wide(row) {
+        if is_wide(&asked.page, row) {
             let high = if row.icon.is_empty() { 0.0 } else { 32.0 };
             let sign = self.turn(place, rect(place.min.x + 14.0, place.min.y + 14.0, high, high));
             self.show_sign(ui, sign, row);
             let side = if row.action.is_empty() { 0.0 } else { self.action_width(ui, row) + 12.0 };
             let wide = place.width() - 74.0 - side;
-            let inner = self.turn(place, rect(place.min.x + start, place.min.y + 11.0, wide, 20.0));
-            self.write(ui, inner, &row.name, bold, color);
-            let text = rect(inner.min.x, inner.min.y, wide, 0.0);
-            self.lines(ui, text, inner.max.y + 2.0, wide, &row.text, small, Some(quiet), None);
+            // A name alone stands in the middle.
+            let above = if row.text.is_empty() && row.share.is_none() { 21.0 } else { 11.0 };
+            let line = rect(place.min.x + start, place.min.y + above, wide, 20.0);
+            let value = if side > 0.0 { 0.0 } else { self.show_value(ui, place, line, row) };
+            let name = rect(line.min.x, line.min.y, wide - value, 20.0);
+            self.write(ui, self.turn(place, name), &row.name, bold, color);
+            let text = self.turn(place, rect(line.min.x, line.min.y, wide, 0.0));
+            if row.name.is_empty() {
+                // The text stands for itself, in the middle beside the picture.
+                let high = self.lines(ui, Rect::ZERO, 0.0, wide, &row.text, small, None, None);
+                let top = place.center().y - high / 2.0;
+                self.lines(ui, text, top, wide, &row.text, small, Some(color), None);
+            } else {
+                self.lines(ui, text, line.max.y + 2.0, wide, &row.text, small, Some(quiet), None);
+            }
+            if let Some(share) = row.share {
+                let bar = rect(line.min.x, place.max.y - 18.0, wide, 6.0);
+                self.show_share(ui, self.turn(place, bar), share, row.mark);
+            }
             if side > 0.0 {
                 let button = rect(place.max.x - side - 2.0, place.center().y - 17.0, side - 12.0, 34.0);
                 let (r, ink) = tile(ui, ("action", index), self.turn(place, button), true);
                 let style = TextStyle::new(13.0).weight(Weight::Semibold).max_lines(1);
-                write(ui, r.rect.shrink(3.0), &row.action, style, ink, 0.5);
+                label(ui, r.rect.shrink(3.0), &row.action, style, ink, 0.5);
                 if r.clicked {
                     *done = Some(Done::Answer(asked.row(index)));
                 }
@@ -386,6 +412,30 @@ impl Shell {
         }
     }
 
+    /// What stands at the end of a row, after what it is now if that changes. Returns how wide it is.
+    fn show_value(&self, ui: &mut Ui, place: Rect, line: Rect, row: &Row) -> f32 {
+        if row.value.is_empty() {
+            return 0.0;
+        }
+        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        let small = TextStyle::new(13.0).max_lines(1);
+        let bold = small.weight(Weight::Semibold);
+        let most = line.width() * if row.now.is_empty() { 0.6 } else { 0.32 };
+        let value = width_of(ui, &row.value, &bold, most);
+        let after = rect(line.max.x - value, line.min.y, value, line.height());
+        self.write(ui, self.turn(place, after), &row.value, bold, color);
+        if row.now.is_empty() {
+            return value + 12.0;
+        }
+        let arrow = rect(after.min.x - 28.0, line.min.y, 28.0, line.height());
+        let icon = if self.language.starts_right() { icons::ARROW_LEFT } else { icons::ARROW_RIGHT };
+        ui.painter().icon(self.turn(place, arrow).center(), 15.0, icon, quiet);
+        let now = width_of(ui, &row.now, &small, most);
+        let before = rect(arrow.min.x - now, line.min.y, now, line.height());
+        self.write(ui, self.turn(place, before), &row.now, small, quiet);
+        line.max.x - before.min.x + 12.0
+    }
+
     fn show_share(&self, ui: &mut Ui, bar: Rect, share: u8, mark: Mark) {
         let ground = ui.surface.strong_fill();
         ui.painter().fill(bar, 3.0, ground);
@@ -408,7 +458,14 @@ impl Shell {
     }
 
     /// The way to something else.
-    fn show_door(&self, ui: &mut Ui, asked: &Asked, place: Rect, index: usize, done: &mut Option<Done>) {
+    fn show_door(
+        &self,
+        ui: &mut Ui,
+        asked: &Asked,
+        place: Rect,
+        index: usize,
+        done: &mut Option<Done>,
+    ) -> Id {
         let row = &asked.page.rows[index];
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
         let ground = ui.surface.fill().fade(0.55);
@@ -424,7 +481,7 @@ impl Shell {
             let ground =
                 if row.mark == Mark::None { ui.surface.strong_fill() } else { tone(ui, row.mark).fade(0.2) };
             ui.painter().fill(chip, 12.0, ground);
-            write(ui, chip, &row.value, door_value(), color, 0.5);
+            label(ui, chip, &row.value, door_value(), color, 0.5);
         }
         let top = place.center().y - whole / 2.0;
         let room = self.turn(place, rect(place.min.x + 62.0, top, wide, whole));
@@ -433,6 +490,7 @@ impl Shell {
         if r.clicked {
             *done = Some(Done::Answer(asked.row(index)));
         }
+        r.id
     }
 
     /// One of several that can be chosen or ticked.
@@ -535,7 +593,11 @@ impl Shell {
         }
         let name = self.turn(head, rect(head.min.x, head.min.y, wide - 6.0, 22.0));
         self.write(ui, name, &row.name, bold, color);
-        let body = rect(inner.min.x, head.max.y + 12.0, inner.width(), inner.max.y - head.max.y - 12.0);
+        let mut end = head.max.y + 12.0;
+        if note.len() == 2 {
+            end = self.show_legend(ui, rect(inner.min.x, head.max.y + 6.0, inner.width(), 18.0), quiet);
+        }
+        let body = rect(inner.min.x, end, inner.width(), inner.max.y - end);
         match look {
             Look::Nothing => self.show_nothing(ui, body, row, quiet),
             Look::Picture(width, height, pixels) => {
@@ -556,12 +618,68 @@ impl Shell {
         }
     }
 
+    /// What the two colors in a file mean. Returns where the file begins.
+    fn show_legend(&self, ui: &mut Ui, line: Rect, quiet: Color) -> f32 {
+        let (more, less) = (ui.ctx.theme.success, ui.ctx.theme.danger);
+        let style = TextStyle::new(12.0).max_lines(1);
+        let mut left = line.min.x;
+        for (sign, word, tone) in [("+", Word::OnlyThen, more), ("\u{2212}", Word::OnlyNow, less)] {
+            let mark = self.turn(line, rect(left, line.min.y + 1.0, 16.0, 16.0));
+            ui.painter().fill(mark, 4.0, tone.fade(0.24));
+            write(ui, mark, sign, style, quiet, 0.5);
+            let most = line.width() / 2.0 - 30.0;
+            let wide = width_of(ui, self.say(word), &style, most);
+            let text = self.turn(line, rect(left + 22.0, line.min.y, wide, line.height()));
+            self.write(ui, text, self.say(word), style, quiet);
+            left += 22.0 + wide + 18.0;
+        }
+        line.max.y + 10.0
+    }
+
     fn show_nothing(&self, ui: &mut Ui, body: Rect, row: &Row, quiet: Color) {
         let place = rect(body.center().x - 32.0, body.center().y - 60.0, 64.0, 64.0);
         show_drawing(ui, place, &row.icon);
         let line = rect(body.min.x, place.max.y + 10.0, body.width(), 40.0);
         write(ui, line, self.say(Word::NoPreview), TextStyle::new(13.0).max_lines(2), quiet, 0.5);
     }
+}
+
+/// The arrow keys go to the door that stands there, and Enter opens it. The doors are the last that were
+/// drawn, so the focus moves among them by their number.
+fn follow_arrows(ui: &mut Ui, doors: &[(Id, Rect)]) {
+    for (key, way) in [
+        (Key::Up, vec2(0.0, -1.0)),
+        (Key::Down, vec2(0.0, 1.0)),
+        (Key::Left, vec2(-1.0, 0.0)),
+        (Key::Right, vec2(1.0, 0.0)),
+    ] {
+        if doors.is_empty() {
+            return;
+        }
+        while ui.ctx.input.take_key(key) {
+            match doors.iter().position(|(id, _)| ui.ctx.focus() == Some(*id)) {
+                Some(now) => {
+                    let next = next_door(doors[now].1, way, doors).unwrap_or(now);
+                    ui.ctx.move_focus(next as i32 - now as i32);
+                }
+                None => {
+                    ui.ctx.set_focus(None);
+                    ui.ctx.move_focus(-(doors.len() as i32));
+                }
+            }
+        }
+    }
+}
+
+fn next_door(from: Rect, way: Vec2, doors: &[(Id, Rect)]) -> Option<usize> {
+    let far = |place: &Rect| {
+        let by = place.center() - from.center();
+        let (along, beside) = (by.x * way.x + by.y * way.y, (by.x * way.y).abs() + (by.y * way.x).abs());
+        // Those beside each other are not below each other.
+        (along > 4.0 && (way.x == 0.0 || beside < 4.0)).then_some(along * 2.0 + beside)
+    };
+    let all = doors.iter().enumerate().filter_map(|(index, (_, place))| Some((far(place)?, index)));
+    all.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, index)| index)
 }
 
 /// The arrow keys can go to a row that is not seen.

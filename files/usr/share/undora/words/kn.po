@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: kn\n"
+
+msgid "In a row"
+msgstr "ಒಂದೇ ಸಾಲಿನಲ್ಲಿ"
+
+msgid "One at a time"
+msgstr "ಒಂದೊಂದಾಗಿ"
+
+msgid "Corner of the screen opens all windows"
+msgstr "ಪರದೆಯ ಮೂಲೆ ಎಲ್ಲ ಕಿಟಕಿಗಳನ್ನು ತೆರೆಯುತ್ತದೆ"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "ಪಾಯಿಂಟರ್ ಅನ್ನು ಮೇಲಿನ ಎಡ ಮೂಲೆಗೆ ಸರಿಸಿ."
+
+msgid "Faster pictures in games"
+msgstr "ಆಟಗಳಲ್ಲಿ ವೇಗದ ಚಿತ್ರಗಳು"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "ಪೂರ್ಣ ಪರದೆಯ ಆಟ ಇನ್ನು ಪರದೆಗಾಗಿ ಕಾಯುವುದಿಲ್ಲ. ಚಿತ್ರ ಹರಿದಂತೆ ಕಾಣಬಹುದು."
+
+msgid "Frosted glass"
+msgstr "ಮಂಜುಗಾಜು"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "ಪಟ್ಟಿ ಮತ್ತು ಫಲಕಗಳು ಎಷ್ಟು ಹೆಚ್ಚು ಪಾರದರ್ಶಕವಾಗಿರುತ್ತವೋ, ಅಷ್ಟು ಹೆಚ್ಚು ವಾಲ್‌ಪೇಪರ್ ಅವುಗಳ ಮೂಲಕ ಕಾಣುತ್ತದೆ."
+
+msgid "Accent color from the wallpaper"
+msgstr "ವಾಲ್‌ಪೇಪರ್‌ನಿಂದ ಮುಖ್ಯ ಬಣ್ಣ"
+
+msgid "Open the apps of the last time again"
+msgstr "ಕಳೆದ ಬಾರಿಯ ಆ್ಯಪ್‌ಗಳನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ"
+
+msgid "Start menu"
+msgstr "ಪ್ರಾರಂಭ ಮೆನು"
+
+msgid "Panel with switches and calendar"
+msgstr "ಸ್ವಿಚ್‌ಗಳು ಮತ್ತು ಕ್ಯಾಲೆಂಡರ್ ಇರುವ ಫಲಕ"
+
+msgid "All windows"
+msgstr "ಎಲ್ಲ ಕಿಟಕಿಗಳು"
+
+msgid "Next window"
+msgstr "ಮುಂದಿನ ಕಿಟಕಿ"
+
+msgid "Fill a half or a quarter"
+msgstr "ಅರ್ಧ ಅಥವಾ ಕಾಲು ಪರದೆ ತುಂಬಿ"
+
+msgid "Let a window float"
+msgstr "ಕಿಟಕಿಯನ್ನು ತೇಲಲು ಬಿಡಿ"
+
+msgid "Put a window aside, show it again"
+msgstr "ಕಿಟಕಿಯನ್ನು ಬದಿಗಿಡಿ, ಮತ್ತೆ ತೋರಿಸಿ"
+
+msgid "Terminal"
+msgstr "ಟರ್ಮಿನಲ್"
+
+msgid "Draw on a screenshot"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಮೇಲೆ ಬಿಡಿಸಿ"
+
+msgid "Pick a color from the screen"
+msgstr "ಪರದೆಯಿಂದ ಬಣ್ಣ ಆರಿಸಿ"
+
+msgid "Emoji"
+msgstr "ಎಮೋಜಿ"
+
+msgid "On-screen keyboard"
+msgstr "ಪರದೆಯ ಕೀಲಿಮಣೆ"
+
+msgid "Repair the wrong keyboard language"
+msgstr "ತಪ್ಪಾದ ಕೀಲಿಮಣೆ ಭಾಷೆಯನ್ನು ಸರಿಪಡಿಸಿ"
+
+msgid "Open window"
+msgstr "ತೆರೆದ ಕಿಟಕಿ"
+
+msgid "Used last"
+msgstr "ಇತ್ತೀಚೆಗೆ ಬಳಸಿದವು"
+
+msgid "Search apps, files and settings"
+msgstr "ಆ್ಯಪ್, ಫೈಲ್, ಸೆಟ್ಟಿಂಗ್ ಹುಡುಕಿ"
+
+msgid "Nothing found"
+msgstr "ಏನೂ ಸಿಗಲಿಲ್ಲ"
+
+msgid "Favorites"
+msgstr "ಮೆಚ್ಚಿನವು"
+
+msgid "All apps"
+msgstr "ಎಲ್ಲ ಆ್ಯಪ್‌ಗಳು"
+
+msgid "Office"
+msgstr "ಕಚೇರಿ"
+
+msgid "Media"
+msgstr "ಮಾಧ್ಯಮ"
+
+msgid "Tools"
+msgstr "ಉಪಕರಣಗಳು"
+
+msgid "System"
+msgstr "ವ್ಯವಸ್ಥೆ"
+
+msgid "Log out"
+msgstr "ಲಾಗ್ ಔಟ್"
+
+msgid "Sleep"
+msgstr "ನಿದ್ರೆ"
+
+msgid "Restart"
+msgstr "ಮರುಪ್ರಾರಂಭಿಸಿ"
+
+msgid "Shut down"
+msgstr "ಸ್ಥಗಿತಗೊಳಿಸಿ"
+
+msgid "Network"
+msgstr "ನೆಟ್‌ವರ್ಕ್"
+
+msgid "Connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "Not connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ"
+
+msgid "Personal"
+msgstr "ವೈಯಕ್ತಿಕ"
+
+msgid "Personalize"
+msgstr "ವೈಯಕ್ತೀಕರಿಸಿ"
+
+msgid "Light mode"
+msgstr "ತಿಳಿ ಮೋಡ್"
+
+msgid "Devices"
+msgstr "ಸಾಧನಗಳು"
+
+msgid "Display"
+msgstr "ಡಿಸ್‌ಪ್ಲೇ"
+
+msgid "Connections"
+msgstr "ಸಂಪರ್ಕಗಳು"
+
+msgid "Care and tools"
+msgstr "ಆರೈಕೆ"
+
+msgid "About"
+msgstr "ಕುರಿತು"
+
+msgid "Security"
+msgstr "ಭದ್ರತೆ"
+
+msgid "Processor"
+msgstr "ಪ್ರೊಸೆಸರ್"
+
+msgid "Memory"
+msgstr "ಮೆಮೊರಿ"
+
+msgid "Free on the disk"
+msgstr "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಖಾಲಿ ಜಾಗ"
+
+msgid "Battery"
+msgstr "ಬ್ಯಾಟರಿ"
+
+msgid "Accessibility"
+msgstr "ಪ್ರವೇಶಸೌಲಭ್ಯ"
+
+msgid "Mouse and touchpad"
+msgstr "ಮೌಸ್ ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್"
+
+msgid "Keyboard"
+msgstr "ಕೀಲಿಮಣೆ"
+
+msgid "Phones and devices"
+msgstr "ಫೋನ್‌ಗಳು ಮತ್ತು ಸಾಧನಗಳು"
+
+msgid "Apps"
+msgstr "ಆ್ಯಪ್‌ಗಳು"
+
+msgid "Storage"
+msgstr "ಸಂಗ್ರಹಣೆ"
+
+msgid "Resources"
+msgstr "ಸಂಪನ್ಮೂಲಗಳು"
+
+msgid "Date and time"
+msgstr "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ"
+
+msgid "Account"
+msgstr "ಖಾತೆ"
+
+msgid "Privacy"
+msgstr "ಗೌಪ್ಯತೆ"
+
+msgid "Accent color"
+msgstr "ಮುಖ್ಯ ಬಣ್ಣ"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "ಅಧಿಸೂಚನೆಗಳು ಫಲಕದಲ್ಲಿ ಕಾಯುತ್ತವೆ. ತುರ್ತು ಅಧಿಸೂಚನೆಗಳು ಮಾತ್ರ ಎಂದಿನಂತೆ ಕಾಣಿಸುತ್ತವೆ."
+
+msgid "Show messages for"
+msgstr "ಅಧಿಸೂಚನೆ ತೋರಿಸುವ ಅವಧಿ"
+
+msgid "System sounds"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಧ್ವನಿಗಳು"
+
+msgid "Text size"
+msgstr "ಅಕ್ಷರ ಗಾತ್ರ"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "ಪ್ರೋಗ್ರಾಂಗಳಲ್ಲಿನ ಅಕ್ಷರಗಳಿಗೆ. ಎಲ್ಲವನ್ನೂ ದೊಡ್ಡದಾಗಿಸಲು ಡಿಸ್‌ಪ್ಲೇ ಬಳಸಿ."
+
+msgid "Pointer size"
+msgstr "ಪಾಯಿಂಟರ್ ಗಾತ್ರ"
+
+msgid "High contrast"
+msgstr "ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್"
+
+msgid "Click a screen to change it."
+msgstr "ಬದಲಿಸಬೇಕಾದ ಪರದೆಯನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ."
+
+msgid "Use this screen"
+msgstr "ಈ ಪರದೆ ಬಳಸಿ"
+
+msgid "Resolution"
+msgstr "ರೆಸಲ್ಯೂಶನ್"
+
+msgid "Rotation"
+msgstr "ತಿರುಗಿಸುವಿಕೆ"
+
+msgid "Position"
+msgstr "ಸ್ಥಾನ"
+
+msgid "To the left"
+msgstr "ಎಡಕ್ಕೆ"
+
+msgid "To the right"
+msgstr "ಬಲಕ್ಕೆ"
+
+msgid "Mirror on every screen"
+msgstr "ಎಲ್ಲ ಪರದೆಗಳಲ್ಲಿ ಒಂದೇ ಚಿತ್ರ"
+
+msgid "Keep these screens as they are?"
+msgstr "ಪರದೆಗಳನ್ನು ಹೀಗೆಯೇ ಇಡಬೇಕೆ?"
+
+msgid "Keep"
+msgstr "ಇರಿಸಿ"
+
+msgid "Undo"
+msgstr "ರದ್ದುಮಾಡಿ"
+
+msgid "Play on"
+msgstr "ಧ್ವನಿ ಕೇಳಿಸುವ ಸಾಧನ"
+
+msgid "Listen with"
+msgstr "ರೆಕಾರ್ಡ್ ಮಾಡುವ ಸಾಧನ"
+
+msgid "Microphone"
+msgstr "ಮೈಕ್ರೊಫೋನ್"
+
+msgid "Volume of each app"
+msgstr "ಪ್ರತಿ ಆ್ಯಪ್‌ನ ಧ್ವನಿ ಪ್ರಮಾಣ"
+
+msgid "Pointer speed"
+msgstr "ಪಾಯಿಂಟರ್ ವೇಗ"
+
+msgid "Left-handed"
+msgstr "ಎಡಗೈ ಬಳಕೆ"
+
+msgid "Natural scrolling"
+msgstr "ಸಹಜ ಸ್ಕ್ರೋಲಿಂಗ್"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "ಸಹಜ ಸ್ಕ್ರೋಲಿಂಗ್‌ನಲ್ಲಿ, ಫೋನ್‌ನಂತೆ ಪುಟ ನಿಮ್ಮ ಬೆರಳುಗಳನ್ನು ಹಿಂಬಾಲಿಸುತ್ತದೆ."
+
+msgid "Tap the touchpad to click"
+msgstr "ಕ್ಲಿಕ್ ಮಾಡಲು ಟಚ್‌ಪ್ಯಾಡ್ ತಟ್ಟಿ"
+
+msgid "Languages of the keyboard"
+msgstr "ಕೀಲಿಮಣೆಯ ಭಾಷೆಗಳು"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space ಅವುಗಳ ನಡುವೆ ಬದಲಿಸುತ್ತದೆ."
+
+msgid "Speed of a held key"
+msgstr "ಒತ್ತಿ ಹಿಡಿದ ಕೀಲಿಯ ವೇಗ"
+
+msgid "Time until a held key repeats"
+msgstr "ಕೀಲಿ ಪುನರಾವರ್ತಿಸುವ ಮೊದಲಿನ ವಿಳಂಬ"
+
+msgid "Connect my devices"
+msgstr "ನನ್ನ ಸಾಧನಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Pair, send files, find a phone"
+msgstr "ಜೋಡಿಸಿ, ಫೈಲ್ ಕಳುಹಿಸಿ, ಫೋನ್ ಹುಡುಕಿ"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "ಅದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರುವ ಫೋನ್ ಅಥವಾ ಇನ್ನೊಂದು ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ KDE Connect ಸ್ಥಾಪಿಸಿ. ನಂತರ ಅಧಿಸೂಚನೆಗಳು, ಫೈಲ್‌ಗಳು ಮತ್ತು ನಕಲಿಸಿದ ಪಠ್ಯ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಅವುಗಳ ನಡುವೆ ಹೋಗುತ್ತವೆ."
+
+msgid "Turn the screen off after"
+msgstr "ಪರದೆ ಆರುವ ಸಮಯ"
+
+msgid "Lock after"
+msgstr "ಲಾಕ್ ಆಗುವ ಸಮಯ"
+
+msgid "Sleep after"
+msgstr "ನಿದ್ರೆಗೆ ಹೋಗುವ ಸಮಯ"
+
+msgid "Never"
+msgstr "ಎಂದಿಗೂ ಇಲ್ಲ"
+
+msgid "min"
+msgstr "ನಿಮಿ."
+
+msgid "Web pages"
+msgstr "ವೆಬ್ ಪುಟಗಳು"
+
+msgid "E-mail"
+msgstr "ಇಮೇಲ್"
+
+msgid "Pictures"
+msgstr "ಚಿತ್ರಗಳು"
+
+msgid "Video"
+msgstr "ವೀಡಿಯೊ"
+
+msgid "Music"
+msgstr "ಸಂಗೀತ"
+
+msgid "Text files"
+msgstr "ಪಠ್ಯ ಫೈಲ್‌ಗಳು"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "ಲಾಗಿನ್ ಆದಾಗ ತೆರೆಯುವವು"
+
+msgid "Trash"
+msgstr "ಕಸದ ಬುಟ್ಟಿ"
+
+msgid "Share resources by itself"
+msgstr "ಸಂಪನ್ಮೂಲಗಳನ್ನು ತಾನಾಗಿ ಹಂಚಿ"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "ಮುಂದಿರುವ ಆ್ಯಪ್‌ಗೆ ಆದ್ಯತೆ; ಮರೆಯಾದವು ಹಿಂದೆ ಸರಿದು, ಮೆಮೊರಿ ಕಡಿಮೆಯಾದಾಗ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತವೆ. ಬ್ಯಾಟರಿ ಕಡಿಮೆಯಾದರೆ ವಿದ್ಯುತ್ ಉಳಿತಾಯವಾಗುತ್ತದೆ."
+
+msgid "All running programs"
+msgstr "ಚಾಲನೆಯಲ್ಲಿರುವ ಎಲ್ಲ ಪ್ರೋಗ್ರಾಂಗಳು"
+
+msgid "Set the clock from the internet"
+msgstr "ಇಂಟರ್ನೆಟ್‌ನಿಂದ ಗಡಿಯಾರ ಹೊಂದಿಸಿ"
+
+msgid "Time zone"
+msgstr "ಸಮಯ ವಲಯ"
+
+msgid "Change the password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ"
+
+msgid "Remember recent files"
+msgstr "ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳನ್ನು ನೆನಪಿಡಿ"
+
+msgid "Remember what was copied"
+msgstr "ನಕಲಿಸಿದ್ದನ್ನು ನೆನಪಿಡಿ"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಮಾತ್ರ. ಆಫ್ ಮಾಡಿದರೆ ಈಗಾಗಲೇ ಇರುವುದೂ ಅಳಿಸಿಹೋಗುತ್ತದೆ."
+
+msgid "Firewall"
+msgstr "ಫೈರ್‌ವಾಲ್"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "ನೀವು ಪೋರ್ಟ್ ತೆರೆಯದ ಹೊರತು, ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಯಾರೂ ಈ ಕಂಪ್ಯೂಟರ್‌ನ ಪ್ರೋಗ್ರಾಂ ತಲುಪಲಾರರು."
+
+msgid "Computer"
+msgstr "ಕಂಪ್ಯೂಟರ್"
+
+msgid "Find a setting"
+msgstr "ಸೆಟ್ಟಿಂಗ್ ಹುಡುಕಿ"
+
+msgid "Wallpaper"
+msgstr "ವಾಲ್‌ಪೇಪರ್"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "ಚಿತ್ರ ಆರಿಸಿ"
+
+msgid "Font"
+msgstr "ಫಾಂಟ್"
+
+msgid "Round corners"
+msgstr "ದುಂಡಗಿನ ಮೂಲೆಗಳು"
+
+msgid "Solid bar and panels"
+msgstr "ಪಟ್ಟಿ ಮತ್ತು ಫಲಕಗಳ ಗಾಢತೆ"
+
+msgid "Outline of the clock"
+msgstr "ಗಡಿಯಾರದ ಅಂಚಿನ ಗೆರೆ"
+
+msgid "Clock on the desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಗಡಿಯಾರ"
+
+msgid "12-hour clock"
+msgstr "12 ಗಂಟೆಯ ಗಡಿಯಾರ"
+
+msgid "Date on the desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ದಿನಾಂಕ"
+
+msgid "Date on the bar"
+msgstr "ಪಟ್ಟಿಯಲ್ಲಿ ದಿನಾಂಕ"
+
+msgid "Search"
+msgstr "ಹುಡುಕಿ"
+
+msgid "More options"
+msgstr "ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು"
+
+msgid "Make your own form"
+msgstr "ನಿಮ್ಮದೇ ರೂಪ ರಚಿಸಿ"
+
+msgid "Weekday"
+msgstr "ವಾರದ ದಿನ"
+
+msgid "Month"
+msgstr "ತಿಂಗಳು"
+
+msgid "Year"
+msgstr "ವರ್ಷ"
+
+msgid "Order"
+msgstr "ಕ್ರಮ"
+
+msgid "Between them"
+msgstr "ನಡುವಿನ ಚಿಹ್ನೆ"
+
+msgid "Two digits for days and months"
+msgstr "ದಿನ, ತಿಂಗಳಿಗೆ ಎರಡು ಅಂಕಿಗಳು"
+
+msgid "Seconds on the bar"
+msgstr "ಪಟ್ಟಿಯಲ್ಲಿ ಸೆಕೆಂಡುಗಳು"
+
+msgid "The week starts on"
+msgstr "ವಾರ ಆರಂಭವಾಗುವ ದಿನ"
+
+msgid "Numbers of the weeks"
+msgstr "ವಾರಗಳ ಸಂಖ್ಯೆಗಳು"
+
+msgid "Years"
+msgstr "ವರ್ಷದ ಪದ್ಧತಿ"
+
+msgid "When the lid closes"
+msgstr "ಮುಚ್ಚಳ ಮುಚ್ಚಿದಾಗ"
+
+msgid "The power button"
+msgstr "ಪವರ್ ಬಟನ್"
+
+msgid "Magnifier"
+msgstr "ಭೂತಗನ್ನಡಿ"
+
+msgid "Delete trash after 30 days"
+msgstr "30 ದಿನಗಳ ನಂತರ ಕಸ ಅಳಿಸಿ"
+
+msgid "Variable refresh rate"
+msgstr "ಬದಲಾಗುವ ರಿಫ್ರೆಶ್ ದರ"
+
+msgid "Log me in without a password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಲಾಗಿನ್"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "ಕಂಪ್ಯೂಟರ್ ಪ್ರಾರಂಭವಾದ ನಂತರ ಮಾತ್ರ. ಅದನ್ನು ಪ್ರಾರಂಭಿಸುವವರು ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಓದಬಹುದು."
+
+msgid "Other people"
+msgstr "ಇತರ ಬಳಕೆದಾರರು"
+
+msgid "My picture"
+msgstr "ನನ್ನ ಚಿತ್ರ"
+
+msgid "Back to the usual look"
+msgstr "ಸಾಮಾನ್ಯ ನೋಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "ಬಣ್ಣಗಳು, ವಾಲ್‌ಪೇಪರ್, ಪಟ್ಟಿ, ಗಡಿಯಾರ ಮತ್ತು ಕಿಟಕಿಗಳು ಮೊದಲ ದಿನದಂತೆ ಆಗುತ್ತವೆ."
+
+msgid "Pointer color"
+msgstr "ಪಾಯಿಂಟರ್ ಬಣ್ಣ"
+
+msgid "Hue"
+msgstr "ವರ್ಣ"
+
+msgid "Saturation"
+msgstr "ಬಣ್ಣದ ಗಾಢತೆ"
+
+msgid "Lightness"
+msgstr "ತಿಳಿತನ"
+
+msgid "Color code"
+msgstr "ಬಣ್ಣದ ಕೋಡ್"
+
+msgid "Multitasking"
+msgstr "ಬಹುಕಾರ್ಯ"
+
+msgid "Arrange windows"
+msgstr "ಕಿಟಕಿಗಳನ್ನು ಜೋಡಿಸಿ"
+
+msgid "Freely"
+msgstr "ಮುಕ್ತವಾಗಿ"
+
+msgid "In halves"
+msgstr "ಎರಡು ಅರ್ಧಗಳಾಗಿ"
+
+msgid "One large"
+msgstr "ಒಂದು ದೊಡ್ಡದು"
+
+msgid "Gap between windows"
+msgstr "ಕಿಟಕಿಗಳ ನಡುವಿನ ಅಂತರ"
+
+msgid "Solidity of other windows"
+msgstr "ಇತರ ಕಿಟಕಿಗಳ ಗಾಢತೆ"
+
+msgid "Colored frame"
+msgstr "ಬಣ್ಣದ ಚೌಕಟ್ಟು"
+
+msgid "Number of workspaces"
+msgstr "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳ ಸಂಖ್ಯೆ"
+
+msgid "Swipe with three fingers"
+msgstr "ಮೂರು ಬೆರಳುಗಳಿಂದ ಸ್ವೈಪ್"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ಇದನ್ನು ಬದಲಿಸುತ್ತದೆ. Super+ಬಾಣದ ಕೀಲಿಗಳು ಜೋಡಿಸಿದ ಕಿಟಕಿಯನ್ನು ಸರಿಸುತ್ತವೆ, Super+F ಅದನ್ನು ತೇಲಲು ಬಿಡುತ್ತದೆ."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S ಕಿಟಕಿಯನ್ನು ಬದಿಗಿಡುತ್ತದೆ; Super+S ಅದನ್ನು ಯಾವುದೇ ಕಾರ್ಯಕ್ಷೇತ್ರಕ್ಕೆ ತಂದು, ಮತ್ತೆ ಮರೆಮಾಡುತ್ತದೆ."
+
+msgid "Each screen has its own workspaces"
+msgstr "ಪ್ರತಿ ಪರದೆಗೆ ತನ್ನದೇ ಕಾರ್ಯಕ್ಷೇತ್ರಗಳು"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "ಪಾಯಿಂಟರ್ ಇರುವ ಪರದೆ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ. Super+` ಮುಂದಿನ ಪರದೆಗೆ ಹೋಗುತ್ತದೆ, Super+O ಕಿಟಕಿಯನ್ನು ಅಲ್ಲಿಗೆ ಕಳುಹಿಸುತ್ತದೆ."
+
+msgid "Made by"
+msgstr "ರಚಿಸಿದವರು"
+
+msgid "Desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್"
+
+msgid "One color"
+msgstr "ಒಂದೇ ಬಣ್ಣ"
+
+msgid "Background color"
+msgstr "ಹಿನ್ನೆಲೆ ಬಣ್ಣ"
+
+msgid "How the picture fits"
+msgstr "ಚಿತ್ರ ಹೊಂದುವ ರೀತಿ"
+
+msgid "Fills the screen"
+msgstr "ಪರದೆ ತುಂಬುತ್ತದೆ"
+
+msgid "Seen as a whole"
+msgstr "ಪೂರ್ತಿ ಕಾಣುತ್ತದೆ"
+
+msgid "Darker"
+msgstr "ಕಪ್ಪಾಗಿಸಿ"
+
+msgid "Next picture after"
+msgstr "ಮುಂದಿನ ಚಿತ್ರ ಯಾವಾಗ"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "ನೀವು ಆರಿಸಿದ ಚಿತ್ರವಿರುವ ಫೋಲ್ಡರ್‌ನಿಂದಲೇ ಚಿತ್ರಗಳು ಬರುತ್ತವೆ."
+
+msgid "Icons on the desktop"
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್ ಐಕಾನ್‌ಗಳು"
+
+msgid "Hidden"
+msgstr "ಮರೆಯಾಗಿವೆ"
+
+msgid "Home folder"
+msgstr "ಹೋಮ್ ಫೋಲ್ಡರ್"
+
+msgid "Open"
+msgstr "ತೆರೆಯಿರಿ"
+
+msgid "Open with another app"
+msgstr "ಬೇರೆ ಆ್ಯಪ್‌ನಿಂದ ತೆರೆಯಿರಿ"
+
+msgid "Trust it and open"
+msgstr "ನಂಬಿ ತೆರೆಯಿರಿ"
+
+msgid "Rename"
+msgstr "ಹೆಸರು ಬದಲಿಸಿ"
+
+msgid "Move to trash"
+msgstr "ಕಸದ ಬುಟ್ಟಿಗೆ ಸರಿಸಿ"
+
+msgid "Empty the trash"
+msgstr "ಕಸದ ಬುಟ್ಟಿ ಖಾಲಿ ಮಾಡಿ"
+
+msgid "Eject"
+msgstr "ಹೊರತೆಗೆಯಿರಿ"
+
+msgid "Properties"
+msgstr "ಗುಣಲಕ್ಷಣಗಳು"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce ಐಕಾನ್‌ಗಳನ್ನು ಬಳಸಿ"
+
+msgid "Small"
+msgstr "ಚಿಕ್ಕದು"
+
+msgid "Medium"
+msgstr "ಮಧ್ಯಮ"
+
+msgid "Large"
+msgstr "ದೊಡ್ಡದು"
+
+msgid "Bar"
+msgstr "ಪಟ್ಟಿ"
+
+msgid "Edge of the screen"
+msgstr "ಪರದೆಯ ಅಂಚು"
+
+msgid "Below"
+msgstr "ಕೆಳಗೆ"
+
+msgid "Above"
+msgstr "ಮೇಲೆ"
+
+msgid "Apps on the bar"
+msgstr "ಪಟ್ಟಿಯಲ್ಲಿ ಆ್ಯಪ್‌ಗಳು"
+
+msgid "At the start"
+msgstr "ಆರಂಭದಲ್ಲಿ"
+
+msgid "In the middle"
+msgstr "ಮಧ್ಯದಲ್ಲಿ"
+
+msgid "Hide it while it is not used"
+msgstr "ಬಳಸದಿದ್ದಾಗ ಮರೆಮಾಡಿ"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "ಪಾಯಿಂಟರ್ ಅನ್ನು ಪರದೆಯ ಅಂಚಿಗೆ ಸರಿಸಿದರೆ ಅದು ಮರಳಿ ಬರುತ್ತದೆ."
+
+msgid "Names of the windows"
+msgstr "ಕಿಟಕಿಗಳ ಹೆಸರುಗಳು"
+
+msgid "Date"
+msgstr "ದಿನಾಂಕ"
+
+msgid "Battery in percent"
+msgstr "ಬ್ಯಾಟರಿ ಶೇಕಡಾವಾರು"
+
+msgid "Buttons of the windows"
+msgstr "ಕಿಟಕಿಯ ಬಟನ್‌ಗಳು"
+
+msgid "Left"
+msgstr "ಎಡ"
+
+msgid "Right"
+msgstr "ಬಲ"
+
+msgid "Shadows"
+msgstr "ನೆರಳುಗಳು"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "ಅಂಚಿಗೆ ಎಳೆದರೆ ಅರ್ಧ ಪರದೆ ತುಂಬಿ"
+
+msgid "The keyboard follows the pointer"
+msgstr "ಕೀಲಿಮಣೆ ಪಾಯಿಂಟರ್ ಹಿಂಬಾಲಿಸುತ್ತದೆ"
+
+msgid "A new window opens"
+msgstr "ಹೊಸ ಕಿಟಕಿ ತೆರೆಯುವ ಜಾಗ"
+
+msgid "In steps"
+msgstr "ಮೆಟ್ಟಿಲುಗಳಂತೆ"
+
+msgid "Where there is room"
+msgstr "ಜಾಗ ಇರುವಲ್ಲಿ"
+
+msgid "At the pointer"
+msgstr "ಪಾಯಿಂಟರ್ ಇರುವಲ್ಲಿ"
+
+msgid "Corner for messages"
+msgstr "ಅಧಿಸೂಚನೆಗಳ ಮೂಲೆ"
+
+msgid "Speed of the wheel"
+msgstr "ಚಕ್ರದ ವೇಗ"
+
+msgid "Faster when moved quickly"
+msgstr "ವೇಗವಾಗಿ ಸರಿಸಿದರೆ ಹೆಚ್ಚು ವೇಗ"
+
+msgid "Time for a double click"
+msgstr "ಡಬಲ್ ಕ್ಲಿಕ್ ಸಮಯ"
+
+msgid "Touchpad rests while typing"
+msgstr "ಟೈಪ್ ಮಾಡುವಾಗ ಟಚ್‌ಪ್ಯಾಡ್ ವಿರಾಮ"
+
+msgid "Both buttons are the middle one"
+msgstr "ಎರಡೂ ಬಟನ್ ಒಟ್ಟಿಗೆ ಮಧ್ಯ ಬಟನ್"
+
+msgid "Number keys on after login"
+msgstr "ಲಾಗಿನ್ ನಂತರ ಸಂಖ್ಯಾ ಕೀಲಿಗಳು ಆನ್"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock ಕೆಲಸ"
+
+msgid "Change the language with"
+msgstr "ಭಾಷೆ ಬದಲಿಸುವ ಕೀಲಿ"
+
+msgid "Shortcuts"
+msgstr "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು"
+
+msgid "Choose a program for each of these keys."
+msgstr "ಈ ಪ್ರತಿಯೊಂದು ಕೀಲಿಗೆ ಒಂದು ಪ್ರೋಗ್ರಾಂ ಆರಿಸಿ."
+
+msgid "Windows"
+msgstr "ಕಿಟಕಿಗಳು"
+
+msgid "Workspaces and screens"
+msgstr "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳು ಮತ್ತು ಪರದೆಗಳು"
+
+msgid "Fill the screen, or hide"
+msgstr "ಪರದೆ ತುಂಬಿ, ಅಥವಾ ಮರೆಮಾಡಿ"
+
+msgid "Go to the window beside"
+msgstr "ಪಕ್ಕದ ಕಿಟಕಿಗೆ ಹೋಗಿ"
+
+msgid "Go to a workspace"
+msgstr "ಕಾರ್ಯಕ್ಷೇತ್ರಕ್ಕೆ ಹೋಗಿ"
+
+msgid "Take the window to a workspace"
+msgstr "ಕಿಟಕಿಯನ್ನು ಕಾರ್ಯಕ್ಷೇತ್ರಕ್ಕೆ ಒಯ್ಯಿರಿ"
+
+msgid "Go to the next screen"
+msgstr "ಮುಂದಿನ ಪರದೆಗೆ ಹೋಗಿ"
+
+msgid "Send the window to the next screen"
+msgstr "ಕಿಟಕಿಯನ್ನು ಮುಂದಿನ ಪರದೆಗೆ ಕಳುಹಿಸಿ"
+
+msgid "Nothing"
+msgstr "ಏನೂ ಇಲ್ಲ"
+
+msgid "Warmth"
+msgstr "ಬೆಚ್ಚನೆಯ ಬಣ್ಣ"
+
+msgid "Night light in the evening"
+msgstr "ಸಂಜೆ ರಾತ್ರಿ ಬೆಳಕು"
+
+msgid "Dark mode in the evening"
+msgstr "ಸಂಜೆ ಗಾಢ ಮೋಡ್"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "ಸಂಜೆ ಎಂದರೆ 18:00 ರಿಂದ 6:00 ರವರೆಗೆ."
+
+msgid "Name of this computer"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್‌ನ ಹೆಸರು"
+
+msgid "Stage"
+msgstr "ವೇದಿಕೆ ಪರದೆ"
+
+msgid "Picture held"
+msgstr "ಚಿತ್ರ ನಿಲ್ಲಿಸಲಾಗಿದೆ"
+
+msgid "Swap two screens"
+msgstr "ಎರಡು ಪರದೆಗಳನ್ನು ಅದಲುಬದಲಿಸಿ"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "ವೇದಿಕೆ ಪರದೆ ಎಂದರೆ ಇತರರು ನೋಡುವ ಪರದೆ. ಪಟ್ಟಿ, ಐಕಾನ್, ಅಧಿಸೂಚನೆಗಳು ಅಲ್ಲಿ ಬರುವುದಿಲ್ಲ; ಅದರ ಚಿತ್ರವನ್ನು ಸ್ಥಿರವಾಗಿ ನಿಲ್ಲಿಸಬಹುದು."
+
+msgid "Dark mode"
+msgstr "ಗಾಢ ಮೋಡ್"
+
+msgid "On"
+msgstr "ಆನ್"
+
+msgid "Off"
+msgstr "ಆಫ್"
+
+msgid "Language"
+msgstr "ಭಾಷೆ"
+
+msgid "Screenshot"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್"
+
+msgid "Volume"
+msgstr "ಧ್ವನಿ ಪ್ರಮಾಣ"
+
+msgid "Lock"
+msgstr "ಲಾಕ್ ಮಾಡಿ"
+
+msgid "Brightness"
+msgstr "ಪ್ರಕಾಶ"
+
+msgid "Bluetooth"
+msgstr "ಬ್ಲೂಟೂತ್"
+
+msgid "Not available"
+msgstr "ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Power"
+msgstr "ವಿದ್ಯುತ್"
+
+msgid "Saving"
+msgstr "ಉಳಿತಾಯ"
+
+msgid "Balanced"
+msgstr "ಸಮತೋಲಿತ"
+
+msgid "Fast"
+msgstr "ವೇಗ"
+
+msgid "Just closed"
+msgstr "ಈಗಷ್ಟೇ ಮುಚ್ಚಿದವು"
+
+msgid "Timer"
+msgstr "ಟೈಮರ್"
+
+msgid "Focus"
+msgstr "ಏಕಾಗ್ರತೆ"
+
+msgid "It counts down on the bar"
+msgstr "ಪಟ್ಟಿಯಲ್ಲಿ ಕ್ಷಣಗಣನೆ ಕಾಣುತ್ತದೆ"
+
+msgid "Time is up"
+msgstr "ಸಮಯ ಮುಗಿಯಿತು"
+
+msgid "Keep these programs as a nest"
+msgstr "ಈ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಗೂಡಾಗಿ ಇರಿಸಿ"
+
+msgid "Try it out without installing it"
+msgstr "ಸ್ಥಾಪಿಸದೆ ಪ್ರಯತ್ನಿಸಿ"
+
+msgid "Animations"
+msgstr "ಅನಿಮೇಶನ್‌ಗಳು"
+
+msgid "Night light"
+msgstr "ರಾತ್ರಿ ಬೆಳಕು"
+
+msgid "Health"
+msgstr "ಆರೋಗ್ಯ"
+
+msgid "Record"
+msgstr "ರೆಕಾರ್ಡ್"
+
+msgid "Stop"
+msgstr "ನಿಲ್ಲಿಸಿ"
+
+msgid "Copy text"
+msgstr "ಪಠ್ಯ ನಕಲಿಸಿ"
+
+msgid "The battery is almost empty"
+msgstr "ಬ್ಯಾಟರಿ ಬಹುತೇಕ ಖಾಲಿಯಾಗಿದೆ"
+
+msgid "Plug the computer in soon."
+msgstr "ಬೇಗ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಚಾರ್ಜರ್ ಹಾಕಿ."
+
+msgid "Guest"
+msgstr "ಅತಿಥಿ"
+
+msgid "No password needed"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬೇಕಿಲ್ಲ"
+
+msgid "Password"
+msgstr "ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Unlock"
+msgstr "ಅನ್‌ಲಾಕ್ ಮಾಡಿ"
+
+msgid "Log in"
+msgstr "ಲಾಗಿನ್"
+
+msgid "Good morning"
+msgstr "ಶುಭೋದಯ"
+
+msgid "Good afternoon"
+msgstr "ಶುಭ ಮಧ್ಯಾಹ್ನ"
+
+msgid "Good evening"
+msgstr "ಶುಭ ಸಂಜೆ"
+
+msgid "AI programs"
+msgstr "AI ಪ್ರೋಗ್ರಾಂಗಳು"
+
+msgid "Let AI programs control this computer"
+msgstr "AI ಪ್ರೋಗ್ರಾಂಗಳು ಈ ಕಂಪ್ಯೂಟರ್ ನಿಯಂತ್ರಿಸಲಿ"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "ಅವು MCP ಮೂಲಕ ಸಂಪರ್ಕಿಸುತ್ತವೆ. ನಿಮ್ಮ ಒಪ್ಪಿಗೆಯಿಲ್ಲದೆ ಏನನ್ನೂ ಬದಲಿಸಲಾರವು."
+
+msgid "Copy the connection"
+msgstr "ಸಂಪರ್ಕ ವಿವರ ನಕಲಿಸಿ"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "ನಿಮ್ಮ AI ಪ್ರೋಗ್ರಾಂನ MCP ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇದನ್ನು ಅಂಟಿಸಿ."
+
+msgid "What it may do by itself"
+msgstr "ಅದು ತಾನಾಗಿ ಮಾಡಬಹುದಾದವು"
+
+msgid "Stop it now"
+msgstr "ಈಗಲೇ ನಿಲ್ಲಿಸಿ"
+
+msgid "Ask first"
+msgstr "ಮೊದಲು ಕೇಳಿ"
+
+msgid "It asks you before everything that it does."
+msgstr "ಏನು ಮಾಡುವ ಮೊದಲೂ ಅದು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ."
+
+msgid "Helper"
+msgstr "ಸಹಾಯಕ"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ತಾನೇ ಬಳಸುತ್ತದೆ; ಏನಾದರೂ ಸ್ಥಾಪಿಸುವ ಮೊದಲು ಕೇಳುತ್ತದೆ."
+
+msgid "Automatic"
+msgstr "ಸ್ವಯಂಚಾಲಿತ"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "ತಾನಾಗಿ ಸ್ಥಾಪಿಸುತ್ತದೆ, ನವೀಕರಿಸುತ್ತದೆ ಕೂಡ. ಏನನ್ನಾದರೂ ತೆಗೆದುಹಾಕುವ ಮೊದಲು ಯಾವಾಗಲೂ ಕೇಳುತ್ತದೆ."
+
+msgid "Until {}."
+msgstr "{} ರವರೆಗೆ."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ಆನ್ ಆಗಿದೆ"
+
+msgid "Notifications"
+msgstr "ಅಧಿಸೂಚನೆಗಳು"
+
+msgid "Airplane mode"
+msgstr "ವಿಮಾನ ಮೋಡ್"
+
+msgid "Do not disturb"
+msgstr "ತೊಂದರೆ ಕೊಡಬೇಡಿ"
+
+msgid "No notifications"
+msgstr "ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ"
+
+msgid "Checking…"
+msgstr "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Same as now"
+msgstr "ಈಗಿನಂತೆಯೇ"
+
+msgid "This file cannot be shown here"
+msgstr "ಈ ಫೈಲ್ ಅನ್ನು ಇಲ್ಲಿ ತೋರಿಸಲಾಗದು"
+
+msgid "The password is wrong. Try again."
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Apps change after you log in again"
+msgstr "ಮತ್ತೆ ಲಾಗಿನ್ ಆದ ನಂತರ ಆ್ಯಪ್‌ಗಳು ಬದಲಾಗುತ್ತವೆ"
+
+msgid "New window"
+msgstr "ಹೊಸ ಕಿಟಕಿ"
+
+msgid "Keep on the bar"
+msgstr "ಪಟ್ಟಿಗೆ ಪಿನ್ ಮಾಡಿ"
+
+msgid "Remove from the bar"
+msgstr "ಪಟ್ಟಿಯಿಂದ ತೆಗೆಯಿರಿ"
+
+msgid "Close"
+msgstr "ಮುಚ್ಚಿ"
+
+msgid "No open windows"
+msgstr "ತೆರೆದ ಕಿಟಕಿಗಳಿಲ್ಲ"
+
+msgid "Settings"
+msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+
+msgid "Size of everything on the screen"
+msgstr "ಪರದೆಯ ಮೇಲಿನ ಎಲ್ಲದರ ಗಾತ್ರ"
+
+msgid "Printers"
+msgstr "ಮುದ್ರಕಗಳು"
+
+msgid "Files"
+msgstr "ಫೈಲ್‌ಗಳು"
+
+msgid "Updates"
+msgstr "ನವೀಕರಣಗಳು"
+
+msgid "Copy"
+msgstr "ನಕಲಿಸಿ"
+
+msgid "Only in this version"
+msgstr "ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಮಾತ್ರ"
+
+msgid "Only in the file of today"
+msgstr "ಇಂದಿನ ಫೈಲ್‌ನಲ್ಲಿ ಮಾತ್ರ"
+
+msgid "It did not work: {}"
+msgstr "ಕೆಲಸ ಮಾಡಲಿಲ್ಲ: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "ಇದಕ್ಕೆ ಪೂರ್ಣ Undora OS, ಅಂದರೆ “undora” ಪ್ಯಾಕೇಜ್ ಬೇಕು. ಇಲ್ಲಿ ಅದರ ಡೆಸ್ಕ್‌ಟಾಪ್ ಮಾತ್ರ ಸ್ಥಾಪನೆಯಾಗಿದೆ."
+
+msgid "Install"
+msgstr "ಸ್ಥಾಪಿಸಿ"
+
+msgid "Not now"
+msgstr "ಈಗ ಬೇಡ"
+
+msgid "Installing {} …"
+msgstr "{} ಸ್ಥಾಪನೆಯಾಗುತ್ತಿದೆ …"
+
+msgid "{} is ready"
+msgstr "{} ಸಿದ್ಧವಾಗಿದೆ"
+
+msgid "There is no network"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲ"
+
+msgid "Select the text first, then press the keys again"
+msgstr "ಮೊದಲು ಪಠ್ಯ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಕೀಲಿಗಳನ್ನು ಮತ್ತೆ ಒತ್ತಿ"
+
+msgid "Text copied"
+msgstr "ಪಠ್ಯ ನಕಲಿಸಲಾಗಿದೆ"
+
+msgid "Nothing was copied yet"
+msgstr "ಇನ್ನೂ ಏನನ್ನೂ ನಕಲಿಸಿಲ್ಲ"
+
+msgid "No text was found there"
+msgstr "ಅಲ್ಲಿ ಯಾವ ಪಠ್ಯವೂ ಸಿಗಲಿಲ್ಲ"
+
+msgid "Color copied"
+msgstr "ಬಣ್ಣ ನಕಲಿಸಲಾಗಿದೆ"
+
+msgid "Picture saved and copied"
+msgstr "ಚಿತ್ರ ಉಳಿಸಿ ನಕಲಿಸಲಾಗಿದೆ"
+
+msgid "Recording saved"
+msgstr "ರೆಕಾರ್ಡಿಂಗ್ ಉಳಿಸಲಾಗಿದೆ"
+
+msgid "Send to a phone"
+msgstr "ಫೋನ್‌ಗೆ ಕಳುಹಿಸಿ"
+
+msgid "Scan this with the camera of the phone"
+msgstr "ಫೋನ್‌ನ ಕ್ಯಾಮೆರಾದಿಂದ ಇದನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "ಎರಡೂ ಒಂದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರಬೇಕು. ಒಮ್ಮೆ ಮಾತ್ರ, 10 ನಿಮಿಷಗಳವರೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
+
+msgid "“{}” was sent"
+msgstr "“{}” ಕಳುಹಿಸಲಾಗಿದೆ"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” Windows ಗಾಗಿ ಮಾಡಿದ ಪ್ರೋಗ್ರಾಂ. ಇಂತಹ ಹಲವನ್ನು Undora, Wine ಮೂಲಕ ತೆರೆಯಬಲ್ಲದು; ಅದಕ್ಕೆ ಸುಮಾರು 1 GB ಬೇಕು.\n\nನೀವು ನಂಬುವವರ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಮಾತ್ರ ತೆರೆಯಿರಿ."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} ಭಾಷೆಯಲ್ಲಿ ಟೈಪ್ ಮಾಡಲು ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂ ಬೇಕು. ಸ್ಥಾಪಿಸಬೇಕೆ?"
+
+msgid "Undora tools"
+msgstr "Undora ಉಪಕರಣಗಳು"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆರಿಸಿ. ನಂತರ ವ್ಯವಸ್ಥೆ ಹಳೆಯದನ್ನು ಕೇಳುತ್ತದೆ."
+
+msgid "The password is changed"
+msgstr "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ"
+
+msgid "The same again"
+msgstr "ಮತ್ತೆ ಅದನ್ನೇ"
+
+msgid "The two passwords are not the same"
+msgstr "ಎರಡೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದುತ್ತಿಲ್ಲ"
+
+msgid "Continue"
+msgstr "ಮುಂದುವರಿಸಿ"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ಡಿಸ್ಕ್ ತುಂಬಿದೆ. ಬೇಡವಾದ ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "ಇನ್ನೊಂದು ಸ್ಥಾಪನೆ ಅಥವಾ ನವೀಕರಣ ಇನ್ನೂ ನಡೆಯುತ್ತಿದೆ. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ಡಿಸ್ಕ್ ಓದಲು ಅಥವಾ ಬರೆಯಲು ಆಗಲಿಲ್ಲ. ಅದನ್ನು ಮತ್ತೆ ಜೋಡಿಸಿ ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "What the system says"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಸಂದೇಶ"
+
+msgid "Choose a password first"
+msgstr "ಮೊದಲು ಪಾಸ್‌ವರ್ಡ್ ಆರಿಸಿ"

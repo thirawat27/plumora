@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: az\n"
+
+msgid "In a row"
+msgstr "Yan-yana"
+
+msgid "One at a time"
+msgstr "Bir-bir"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Ekran küncü bütün pəncərələri açır"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Kursoru yuxarı sol küncə aparın."
+
+msgid "Faster pictures in games"
+msgstr "Oyunlarda daha sürətli görüntü"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Tam ekran oyun artıq ekranı gözləmir. Görüntü cırıla bilər."
+
+msgid "Frosted glass"
+msgstr "Buzlu şüşə"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Panel və lövhələr nə qədər şəffaf olsa, divar kağızı bir o qədər çox görünür."
+
+msgid "Accent color from the wallpaper"
+msgstr "Divar kağızından vurğu rəngi"
+
+msgid "Open the apps of the last time again"
+msgstr "Son tətbiqləri yenidən aç"
+
+msgid "Start menu"
+msgstr "Başlanğıc menyusu"
+
+msgid "Panel with switches and calendar"
+msgstr "Açarlar və təqvim paneli"
+
+msgid "All windows"
+msgstr "Bütün pəncərələr"
+
+msgid "Next window"
+msgstr "Növbəti pəncərə"
+
+msgid "Fill a half or a quarter"
+msgstr "Yarısını və ya rübünü doldur"
+
+msgid "Let a window float"
+msgstr "Pəncərəni sərbəst burax"
+
+msgid "Put a window aside, show it again"
+msgstr "Pəncərəni kənara qoy, yenə göstər"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Ekran şəklinin üstündə çək"
+
+msgid "Pick a color from the screen"
+msgstr "Ekrandan rəng götür"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Ekran klaviaturası"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Səhv klaviatura dilini düzəlt"
+
+msgid "Open window"
+msgstr "Açıq pəncərə"
+
+msgid "Used last"
+msgstr "Son istifadə"
+
+msgid "Search apps, files and settings"
+msgstr "Tətbiq, fayl və ayar axtarın"
+
+msgid "Nothing found"
+msgstr "Heç nə tapılmadı"
+
+msgid "Favorites"
+msgstr "Sevimlilər"
+
+msgid "All apps"
+msgstr "Bütün tətbiqlər"
+
+msgid "Office"
+msgstr "Ofis"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Tools"
+msgstr "Alətlər"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Log out"
+msgstr "Sistemdən çıx"
+
+msgid "Sleep"
+msgstr "Yuxu rejimi"
+
+msgid "Restart"
+msgstr "Yenidən başlat"
+
+msgid "Shut down"
+msgstr "Söndür"
+
+msgid "Network"
+msgstr "Şəbəkə"
+
+msgid "Connected"
+msgstr "Qoşulub"
+
+msgid "Not connected"
+msgstr "Qoşulmayıb"
+
+msgid "Personal"
+msgstr "Şəxsi"
+
+msgid "Personalize"
+msgstr "Fərdiləşdir"
+
+msgid "Light mode"
+msgstr "İşıqlı rejim"
+
+msgid "Devices"
+msgstr "Cihazlar"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Care and tools"
+msgstr "Qulluq və alətlər"
+
+msgid "About"
+msgstr "Haqqında"
+
+msgid "Security"
+msgstr "Təhlükəsizlik"
+
+msgid "Processor"
+msgstr "Prosessor"
+
+msgid "Memory"
+msgstr "Yaddaş"
+
+msgid "Free on the disk"
+msgstr "Diskdə boş yer"
+
+msgid "Battery"
+msgstr "Batareya"
+
+msgid "Accessibility"
+msgstr "Əlçatanlıq"
+
+msgid "Mouse and touchpad"
+msgstr "Siçan və taçped"
+
+msgid "Keyboard"
+msgstr "Klaviatura"
+
+msgid "Phones and devices"
+msgstr "Telefon və cihazlar"
+
+msgid "Apps"
+msgstr "Tətbiqlər"
+
+msgid "Storage"
+msgstr "Saxlama yeri"
+
+msgid "Resources"
+msgstr "Resurslar"
+
+msgid "Date and time"
+msgstr "Tarix və vaxt"
+
+msgid "Account"
+msgstr "Hesab"
+
+msgid "Privacy"
+msgstr "Məxfilik"
+
+msgid "Accent color"
+msgstr "Vurğu rəngi"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Bildirişlər paneldə gözləyir. Təcili olanlar yenə görünür."
+
+msgid "Show messages for"
+msgstr "Bildirişin görünmə müddəti"
+
+msgid "System sounds"
+msgstr "Sistem səsləri"
+
+msgid "Text size"
+msgstr "Mətn ölçüsü"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Proqramlardakı mətn üçün. Hər şeyi böyütmək üçün Ekran bölməsinə keçin."
+
+msgid "Pointer size"
+msgstr "Kursor ölçüsü"
+
+msgid "High contrast"
+msgstr "Yüksək kontrast"
+
+msgid "Click a screen to change it."
+msgstr "Dəyişmək üçün ekrana klikləyin."
+
+msgid "Use this screen"
+msgstr "Bu ekranı işlət"
+
+msgid "Resolution"
+msgstr "Ayırdetmə"
+
+msgid "Rotation"
+msgstr "Döndərmə"
+
+msgid "Position"
+msgstr "Mövqe"
+
+msgid "To the left"
+msgstr "Sola"
+
+msgid "To the right"
+msgstr "Sağa"
+
+msgid "Mirror on every screen"
+msgstr "Bütün ekranlarda eyni görüntü"
+
+msgid "Keep these screens as they are?"
+msgstr "Ekranlar belə qalsın?"
+
+msgid "Keep"
+msgstr "Saxla"
+
+msgid "Undo"
+msgstr "Geri al"
+
+msgid "Play on"
+msgstr "Səs çıxışı"
+
+msgid "Listen with"
+msgstr "Səs girişi"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Volume of each app"
+msgstr "Hər tətbiqin səsi"
+
+msgid "Pointer speed"
+msgstr "Kursor sürəti"
+
+msgid "Left-handed"
+msgstr "Solaxaylar üçün"
+
+msgid "Natural scrolling"
+msgstr "Təbii sürüşdürmə"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Təbii sürüşdürmədə səhifə telefondakı kimi barmaqlarınızı izləyir."
+
+msgid "Tap the touchpad to click"
+msgstr "Klik üçün taçpedə toxun"
+
+msgid "Languages of the keyboard"
+msgstr "Klaviatura dilləri"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Boşluq dilləri dəyişir."
+
+msgid "Speed of a held key"
+msgstr "Basılı düymənin sürəti"
+
+msgid "Time until a held key repeats"
+msgstr "Təkrarlanmadan əvvəlki vaxt"
+
+msgid "Connect my devices"
+msgstr "Cihazlarımı qoş"
+
+msgid "Pair, send files, find a phone"
+msgstr "Cütləşdir, fayl göndər, telefonu tap"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Eyni şəbəkədəki telefona və ya digər kompüterə KDE Connect quraşdırın. Onda bildirişlər, fayllar və köçürülən mətn onların arasında şifrəli şəkildə ötürülür."
+
+msgid "Turn the screen off after"
+msgstr "Ekranın sönmə vaxtı"
+
+msgid "Lock after"
+msgstr "Kilidləmə vaxtı"
+
+msgid "Sleep after"
+msgstr "Yuxuya keçmə vaxtı"
+
+msgid "Never"
+msgstr "Heç vaxt"
+
+msgid "min"
+msgstr "dəq"
+
+msgid "Web pages"
+msgstr "Veb səhifələr"
+
+msgid "E-mail"
+msgstr "E-poçt"
+
+msgid "Pictures"
+msgstr "Şəkillər"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Musiqi"
+
+msgid "Text files"
+msgstr "Mətn faylları"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Girişdə açılsın"
+
+msgid "Trash"
+msgstr "Zibil qutusu"
+
+msgid "Share resources by itself"
+msgstr "Resursları özü bölüşdürsün"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Öndəki tətbiqə üstünlük verilir, gizlənənlər yaddaş azalanda yer boşaldır. Batareya az olanda enerjiyə qənaət edilir."
+
+msgid "All running programs"
+msgstr "İşləyən bütün proqramlar"
+
+msgid "Set the clock from the internet"
+msgstr "Saatı internetdən tənzimlə"
+
+msgid "Time zone"
+msgstr "Saat qurşağı"
+
+msgid "Change the password"
+msgstr "Parolu dəyiş"
+
+msgid "Remember recent files"
+msgstr "Son faylları yadda saxla"
+
+msgid "Remember what was copied"
+msgstr "Köçürüləni yadda saxla"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Yalnız bu kompüterdə. Söndürsəniz, oradakılar da silinir."
+
+msgid "Firewall"
+msgstr "Şəbəkə divarı"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Portunu açmasanız, şəbəkədə heç kim bu kompüterdəki proqrama çata bilməz."
+
+msgid "Computer"
+msgstr "Kompüter"
+
+msgid "Find a setting"
+msgstr "Ayar axtarın"
+
+msgid "Wallpaper"
+msgstr "Divar kağızı"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Şəkil seç"
+
+msgid "Font"
+msgstr "Şrift"
+
+msgid "Round corners"
+msgstr "Yumru künclər"
+
+msgid "Solid bar and panels"
+msgstr "Panel və lövhələrin tündlüyü"
+
+msgid "Outline of the clock"
+msgstr "Saatın haşiyəsi"
+
+msgid "Clock on the desktop"
+msgstr "İş masasında saat"
+
+msgid "12-hour clock"
+msgstr "12 saatlıq format"
+
+msgid "Date on the desktop"
+msgstr "İş masasında tarix"
+
+msgid "Date on the bar"
+msgstr "Paneldə tarix"
+
+msgid "Search"
+msgstr "Axtar"
+
+msgid "More options"
+msgstr "Daha çox seçim"
+
+msgid "Make your own form"
+msgstr "Öz formanızı qurun"
+
+msgid "Weekday"
+msgstr "Həftənin günü"
+
+msgid "Month"
+msgstr "Ay"
+
+msgid "Year"
+msgstr "İl"
+
+msgid "Order"
+msgstr "Sıra"
+
+msgid "Between them"
+msgstr "Ayırıcı"
+
+msgid "Two digits for days and months"
+msgstr "Gün və ay iki rəqəmli"
+
+msgid "Seconds on the bar"
+msgstr "Paneldə saniyələr"
+
+msgid "The week starts on"
+msgstr "Həftənin ilk günü"
+
+msgid "Numbers of the weeks"
+msgstr "Həftə nömrələri"
+
+msgid "Years"
+msgstr "İllər"
+
+msgid "When the lid closes"
+msgstr "Qapaq bağlananda"
+
+msgid "The power button"
+msgstr "Qidalanma düyməsi"
+
+msgid "Magnifier"
+msgstr "Böyüdücü"
+
+msgid "Delete trash after 30 days"
+msgstr "Zibili 30 gündən sonra sil"
+
+msgid "Variable refresh rate"
+msgstr "Dəyişən yeniləmə tezliyi"
+
+msgid "Log me in without a password"
+msgstr "Parolsuz daxil ol"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Yalnız kompüter açılanda. Onu açan hər kəs fayllarınızı oxuya bilər."
+
+msgid "Other people"
+msgstr "Digər adamlar"
+
+msgid "My picture"
+msgstr "Mənim şəklim"
+
+msgid "Back to the usual look"
+msgstr "Adi görünüşə qayıt"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Rənglər, divar kağızı, panel, saat və pəncərələr ilk gündəki kimi olur."
+
+msgid "Pointer color"
+msgstr "Kursor rəngi"
+
+msgid "Hue"
+msgstr "Çalar"
+
+msgid "Saturation"
+msgstr "Doyğunluq"
+
+msgid "Lightness"
+msgstr "Açıqlıq"
+
+msgid "Color code"
+msgstr "Rəng kodu"
+
+msgid "Multitasking"
+msgstr "Çoxtapşırıqlılıq"
+
+msgid "Arrange windows"
+msgstr "Pəncərələrin düzülüşü"
+
+msgid "Freely"
+msgstr "Sərbəst"
+
+msgid "In halves"
+msgstr "Yarıbayarı"
+
+msgid "One large"
+msgstr "Biri böyük"
+
+msgid "Gap between windows"
+msgstr "Pəncərələr arası"
+
+msgid "Solidity of other windows"
+msgstr "Digər pəncərələrin tündlüyü"
+
+msgid "Colored frame"
+msgstr "Rəngli çərçivə"
+
+msgid "Number of workspaces"
+msgstr "İş sahələrinin sayı"
+
+msgid "Swipe with three fingers"
+msgstr "Üç barmaqla sürüşdürmə"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Bunu Super+T dəyişir. Super+ox düymələri düzülmüş pəncərəni yerindən tərpədir, Super+F onu sərbəst buraxır."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S pəncərəni kənara qoyur, Super+S onu istənilən iş sahəsinə gətirir və yenə gizlədir."
+
+msgid "Each screen has its own workspaces"
+msgstr "Hər ekranın öz iş sahələri"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Yalnız kursor olan ekran dəyişir. Super+` növbəti ekrana keçir, Super+O pəncərəni oraya göndərir."
+
+msgid "Made by"
+msgstr "Hazırlayan"
+
+msgid "Desktop"
+msgstr "İş masası"
+
+msgid "One color"
+msgstr "Tək rəng"
+
+msgid "Background color"
+msgstr "Fon rəngi"
+
+msgid "How the picture fits"
+msgstr "Şəklin yerləşməsi"
+
+msgid "Fills the screen"
+msgstr "Ekranı doldurur"
+
+msgid "Seen as a whole"
+msgstr "Bütöv görünür"
+
+msgid "Darker"
+msgstr "Daha tünd"
+
+msgid "Next picture after"
+msgstr "Şəklin dəyişmə vaxtı"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Şəkillər öz şəklinizin olduğu qovluqdan götürülür."
+
+msgid "Icons on the desktop"
+msgstr "İş masasında nişanlar"
+
+msgid "Hidden"
+msgstr "Gizli"
+
+msgid "Home folder"
+msgstr "Ev qovluğu"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Open with another app"
+msgstr "Başqa tətbiqlə aç"
+
+msgid "Trust it and open"
+msgstr "Etibar et və aç"
+
+msgid "Rename"
+msgstr "Adını dəyiş"
+
+msgid "Move to trash"
+msgstr "Zibilə at"
+
+msgid "Empty the trash"
+msgstr "Zibil qutusunu boşalt"
+
+msgid "Eject"
+msgstr "Çıxart"
+
+msgid "Properties"
+msgstr "Xüsusiyyətlər"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce nişanlarını işlət"
+
+msgid "Small"
+msgstr "Kiçik"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Large"
+msgstr "Böyük"
+
+msgid "Bar"
+msgstr "Panel"
+
+msgid "Edge of the screen"
+msgstr "Ekranın kənarı"
+
+msgid "Below"
+msgstr "Aşağıda"
+
+msgid "Above"
+msgstr "Yuxarıda"
+
+msgid "Apps on the bar"
+msgstr "Paneldəki tətbiqlər"
+
+msgid "At the start"
+msgstr "Başda"
+
+msgid "In the middle"
+msgstr "Ortada"
+
+msgid "Hide it while it is not used"
+msgstr "İşlənməyəndə gizlət"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Kursoru ekranın kənarına aparın, panel qayıdacaq."
+
+msgid "Names of the windows"
+msgstr "Pəncərələrin adları"
+
+msgid "Date"
+msgstr "Tarix"
+
+msgid "Battery in percent"
+msgstr "Batareya faizlə"
+
+msgid "Buttons of the windows"
+msgstr "Pəncərə düymələri"
+
+msgid "Left"
+msgstr "Solda"
+
+msgid "Right"
+msgstr "Sağda"
+
+msgid "Shadows"
+msgstr "Kölgələr"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Kənara çəkəndə yarını doldur"
+
+msgid "The keyboard follows the pointer"
+msgstr "Klaviatura kursoru izləyir"
+
+msgid "A new window opens"
+msgstr "Yeni pəncərənin açıldığı yer"
+
+msgid "In steps"
+msgstr "Pilləli"
+
+msgid "Where there is room"
+msgstr "Boş yerdə"
+
+msgid "At the pointer"
+msgstr "Kursorun yanında"
+
+msgid "Corner for messages"
+msgstr "Bildiriş küncü"
+
+msgid "Speed of the wheel"
+msgstr "Çarxın sürəti"
+
+msgid "Faster when moved quickly"
+msgstr "Tez hərəkətdə sürətlən"
+
+msgid "Time for a double click"
+msgstr "İkiqat klik vaxtı"
+
+msgid "Touchpad rests while typing"
+msgstr "Yazarkən taçped dincəlir"
+
+msgid "Both buttons are the middle one"
+msgstr "İki düymə birlikdə orta düymə"
+
+msgid "Number keys on after login"
+msgstr "Girişdən sonra rəqəm klavişləri açıq"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock düyməsi"
+
+msgid "Change the language with"
+msgstr "Dili dəyişmə düymələri"
+
+msgid "Shortcuts"
+msgstr "Qısayollar"
+
+msgid "Choose a program for each of these keys."
+msgstr "Bu düymələrin hər biri üçün proqram seçin."
+
+msgid "Windows"
+msgstr "Pəncərələr"
+
+msgid "Workspaces and screens"
+msgstr "İş sahələri və ekranlar"
+
+msgid "Fill the screen, or hide"
+msgstr "Ekranı doldur və ya gizlət"
+
+msgid "Go to the window beside"
+msgstr "Yandakı pəncərəyə keç"
+
+msgid "Go to a workspace"
+msgstr "İş sahəsinə keç"
+
+msgid "Take the window to a workspace"
+msgstr "Pəncərəni iş sahəsinə apar"
+
+msgid "Go to the next screen"
+msgstr "Növbəti ekrana keç"
+
+msgid "Send the window to the next screen"
+msgstr "Pəncərəni növbəti ekrana göndər"
+
+msgid "Nothing"
+msgstr "Heç nə"
+
+msgid "Warmth"
+msgstr "İstilik"
+
+msgid "Night light in the evening"
+msgstr "Axşam gecə işığı"
+
+msgid "Dark mode in the evening"
+msgstr "Axşam tünd rejim"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Axşam saat 18:00-dan 6:00-a qədərdir."
+
+msgid "Name of this computer"
+msgstr "Bu kompüterin adı"
+
+msgid "Stage"
+msgstr "Səhnə"
+
+msgid "Picture held"
+msgstr "Görüntü dondurulub"
+
+msgid "Swap two screens"
+msgstr "İki ekranın yerini dəyiş"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Səhnə başqalarının baxdığı ekrandır. Panel, nişanlar və bildirişlər orada görünmür, görüntüsü isə dondurula bilər."
+
+msgid "Dark mode"
+msgstr "Tünd rejim"
+
+msgid "On"
+msgstr "Açıq"
+
+msgid "Off"
+msgstr "Bağlı"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Screenshot"
+msgstr "Ekran şəkli"
+
+msgid "Volume"
+msgstr "Səs"
+
+msgid "Lock"
+msgstr "Kilidlə"
+
+msgid "Brightness"
+msgstr "Parlaqlıq"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Mövcud deyil"
+
+msgid "Power"
+msgstr "Enerji"
+
+msgid "Saving"
+msgstr "Qənaətli"
+
+msgid "Balanced"
+msgstr "Balanslı"
+
+msgid "Fast"
+msgstr "Sürətli"
+
+msgid "Just closed"
+msgstr "İndicə bağlanan"
+
+msgid "Timer"
+msgstr "Taymer"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "It counts down on the bar"
+msgstr "Paneldə geriyə sayır"
+
+msgid "Time is up"
+msgstr "Vaxt bitdi"
+
+msgid "Keep these programs as a nest"
+msgstr "Bu proqramları yuva kimi saxla"
+
+msgid "Try it out without installing it"
+msgstr "Quraşdırmadan sınayın"
+
+msgid "Animations"
+msgstr "Animasiyalar"
+
+msgid "Night light"
+msgstr "Gecə işığı"
+
+msgid "Health"
+msgstr "Vəziyyət"
+
+msgid "Record"
+msgstr "Yazıya al"
+
+msgid "Stop"
+msgstr "Dayandır"
+
+msgid "Copy text"
+msgstr "Mətni köçür"
+
+msgid "The battery is almost empty"
+msgstr "Batareya demək olar ki, boşdur"
+
+msgid "Plug the computer in soon."
+msgstr "Kompüteri tezliklə cərəyana qoşun."
+
+msgid "Guest"
+msgstr "Qonaq"
+
+msgid "No password needed"
+msgstr "Parol lazım deyil"
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Unlock"
+msgstr "Kiliddən çıxar"
+
+msgid "Log in"
+msgstr "Daxil ol"
+
+msgid "Good morning"
+msgstr "Sabahınız xeyir"
+
+msgid "Good afternoon"
+msgstr "Günortanız xeyir"
+
+msgid "Good evening"
+msgstr "Axşamınız xeyir"
+
+msgid "AI programs"
+msgstr "Sİ proqramları"
+
+msgid "Let AI programs control this computer"
+msgstr "Sİ proqramlarının bu kompüteri idarə etməsinə icazə ver"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Onlar MCP ilə qoşulur. Razılığınız olmadan heç nəyi dəyişə bilməzlər."
+
+msgid "Copy the connection"
+msgstr "Bağlantını köçür"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Onu Sİ proqramınızın MCP ayarlarına yapışdırın."
+
+msgid "What it may do by itself"
+msgstr "Özbaşına nə edə bilər"
+
+msgid "Stop it now"
+msgstr "İndi dayandır"
+
+msgid "Ask first"
+msgstr "Əvvəlcə soruş"
+
+msgid "It asks you before everything that it does."
+msgstr "Etdiyi hər şeydən əvvəl sizdən soruşur."
+
+msgid "Helper"
+msgstr "Köməkçi"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "İş masasını özü işlədir, nəsə quraşdırmazdan əvvəl isə soruşur."
+
+msgid "Automatic"
+msgstr "Avtomatik"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Quraşdırma və yeniləməni də özü edir. Nəsə silməzdən əvvəl həmişə soruşur."
+
+msgid "Until {}."
+msgstr "Son vaxt: {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock açıqdır"
+
+msgid "Notifications"
+msgstr "Bildirişlər"
+
+msgid "Airplane mode"
+msgstr "Uçuş rejimi"
+
+msgid "Do not disturb"
+msgstr "Narahat etməyin"
+
+msgid "No notifications"
+msgstr "Bildiriş yoxdur"
+
+msgid "Checking…"
+msgstr "Yoxlanılır…"
+
+msgid "Same as now"
+msgstr "İndiki ilə eyni"
+
+msgid "This file cannot be shown here"
+msgstr "Bu faylı burada göstərmək mümkün deyil"
+
+msgid "The password is wrong. Try again."
+msgstr "Parol səhvdir. Yenidən cəhd edin."
+
+msgid "Apps change after you log in again"
+msgstr "Tətbiqlər yenidən daxil olandan sonra dəyişir"
+
+msgid "New window"
+msgstr "Yeni pəncərə"
+
+msgid "Keep on the bar"
+msgstr "Panelə bərkit"
+
+msgid "Remove from the bar"
+msgstr "Paneldən çıxar"
+
+msgid "Close"
+msgstr "Bağla"
+
+msgid "No open windows"
+msgstr "Açıq pəncərə yoxdur"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Size of everything on the screen"
+msgstr "Ekrandakı hər şeyin ölçüsü"
+
+msgid "Printers"
+msgstr "Printerlər"
+
+msgid "Files"
+msgstr "Fayllar"
+
+msgid "Updates"
+msgstr "Yeniləmələr"
+
+msgid "Copy"
+msgstr "Köçür"
+
+msgid "Only in this version"
+msgstr "Yalnız bu versiyada"
+
+msgid "Only in the file of today"
+msgstr "Yalnız bugünkü faylda"
+
+msgid "It did not work: {}"
+msgstr "Alınmadı: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Bunun üçün bütöv Undora OS, yəni «undora» paketi lazımdır. Burada yalnız onun iş masası quraşdırılıb."
+
+msgid "Install"
+msgstr "Quraşdır"
+
+msgid "Not now"
+msgstr "İndi yox"
+
+msgid "Installing {} …"
+msgstr "{} quraşdırılır …"
+
+msgid "{} is ready"
+msgstr "{} hazırdır"
+
+msgid "There is no network"
+msgstr "Şəbəkə yoxdur"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Əvvəlcə mətni seçin, sonra düymələri yenidən basın"
+
+msgid "Text copied"
+msgstr "Mətn köçürüldü"
+
+msgid "Nothing was copied yet"
+msgstr "Hələ heç nə köçürülməyib"
+
+msgid "No text was found there"
+msgstr "Orada mətn tapılmadı"
+
+msgid "Color copied"
+msgstr "Rəng köçürüldü"
+
+msgid "Picture saved and copied"
+msgstr "Şəkil saxlanıldı və köçürüldü"
+
+msgid "Recording saved"
+msgstr "Yazı saxlanıldı"
+
+msgid "Send to a phone"
+msgstr "Telefona göndər"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Bunu telefonun kamerası ilə skan edin"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Hər ikisi eyni şəbəkədə olmalıdır. Bir dəfə, 10 dəqiqə ərzində işləyir."
+
+msgid "“{}” was sent"
+msgstr "«{}» göndərildi"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» Windows proqramıdır. Undora belə proqramların çoxunu Wine ilə aça bilir, bunun üçün təxminən 1 GB lazımdır.\n\nYalnız etibar etdiyiniz adamlardan gələn proqramları açın."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} dilində yazmaq üçün daha bir proqram lazımdır. Quraşdırılsın?"
+
+msgid "Undora tools"
+msgstr "Undora alətləri"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Yeni parol seçin. Sonra sistem köhnəsini soruşacaq."
+
+msgid "The password is changed"
+msgstr "Parol dəyişdirildi"
+
+msgid "The same again"
+msgstr "Təkrarlayın"
+
+msgid "The two passwords are not the same"
+msgstr "İki parol eyni deyil"
+
+msgid "Continue"
+msgstr "Davam et"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "İnternet bağlantısı yoxdur. Kompüteri qoşub yenidən cəhd edin."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disk doludur. Artıq lazım olmayan faylları silib yenidən cəhd edin."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Başqa quraşdırma və ya yeniləmə hələ davam edir. Bir neçə dəqiqədən sonra yenidən cəhd edin."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Diski oxumaq və ya ona yazmaq mümkün olmadı. Onu yenidən taxıb bir daha cəhd edin."
+
+msgid "What the system says"
+msgstr "Sistemin dediyi"
+
+msgid "Choose a password first"
+msgstr "Əvvəlcə parol seçin"

@@ -232,7 +232,7 @@ impl Shell {
         if std::mem::take(&mut self.desk.is_new) {
             let text = desk::write_cells(&self.desk.cells);
             if kept(PLACES).as_deref() != Some(&text) {
-                kept::keep_whole(PLACES, &text);
+                kept::keep(PLACES, &text);
             }
         }
     }

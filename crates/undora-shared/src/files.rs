@@ -1,0 +1,71 @@
+//! Files that a full disk, or a computer that goes off, must not leave empty.
+
+use std::fs::{self, File};
+use std::io::{ErrorKind, Result, Write};
+use std::path::Path;
+
+/// Writes a file in one step: whoever reads it finds what was there or what is new, and never a half. A link
+/// stays, and so do the rights of the file.
+pub fn write_whole(path: &Path, contents: &[u8]) -> Result<()> {
+    let place = fs::canonicalize(path).unwrap_or(path.to_path_buf());
+    let mut name = std::ffi::OsString::from(".");
+    name.push(place.file_name().unwrap_or_default());
+    name.push(".new");
+    let new = place.with_file_name(name);
+    let written = File::create(&new).and_then(|mut file| {
+        // Before there is anything in it that not everybody may read.
+        if let Ok(data) = fs::metadata(&place) {
+            file.set_permissions(data.permissions())?;
+        }
+        file.write_all(contents)?;
+        fs::rename(&new, &place)
+    });
+    if written.is_err() {
+        _ = fs::remove_file(&new);
+    }
+    written
+}
+
+/// The text of a file, and an empty one if there is none. Anything else that cannot be read is an error: it
+/// is not empty, and must not be written over.
+pub fn text_of(path: &Path) -> Result<String> {
+    match fs::read_to_string(path) {
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(String::new()),
+        text => text,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::{PermissionsExt, symlink};
+
+    #[test]
+    fn a_file_changes_in_one_step() {
+        let folder = std::env::temp_dir().join(format!("undora-whole-{}", std::process::id()));
+        fs::create_dir_all(&folder).unwrap();
+        let (file, link) = (folder.join("own"), folder.join("link"));
+        write_whole(&file, b"one").unwrap();
+        fs::set_permissions(&file, fs::Permissions::from_mode(0o600)).unwrap();
+        symlink("own", &link).unwrap();
+        write_whole(&link, b"two").unwrap();
+        assert_eq!(text_of(&file).unwrap(), "two");
+        assert!(fs::symlink_metadata(&link).unwrap().is_symlink());
+        assert_eq!(fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o600);
+
+        // Where nothing can be written, the old one stays and nothing is left over.
+        fs::create_dir(folder.join(".own.new")).unwrap();
+        assert!(write_whole(&file, b"three").is_err());
+        assert_eq!(text_of(&file).unwrap(), "two");
+        fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn what_cannot_be_read_is_not_empty() {
+        let file = std::env::temp_dir().join(format!("undora-text-{}", std::process::id()));
+        assert_eq!(text_of(&file).unwrap(), "");
+        fs::write(&file, b"/* \xe9 */").unwrap();
+        assert!(text_of(&file).is_err());
+        fs::remove_file(file).unwrap();
+    }
+}

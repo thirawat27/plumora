@@ -191,7 +191,14 @@ pub fn draw() -> Result<String, String> {
 fn new_file(folder: &str, end: &str) -> Result<PathBuf, String> {
     let folder = PathBuf::from(output("xdg-user-dir", &[folder])?);
     std::fs::create_dir_all(&folder).map_err(|error| format!("{}: {error}", folder.display()))?;
-    Ok(folder.join(format!("{}.{end}", output("date", &["+%Y-%m-%d %H.%M.%S"])?)))
+    Ok(free_name(&folder, &output("date", &["+%Y-%m-%d %H.%M.%S"])?, end))
+}
+
+/// Two pictures of one second have two names.
+fn free_name(folder: &Path, name: &str, end: &str) -> PathBuf {
+    let others = (2..).map(|number| format!("{name} {number}.{end}"));
+    let mut names = std::iter::once(format!("{name}.{end}")).chain(others).map(|name| folder.join(name));
+    names.find(|file| !file.exists()).unwrap_or_default()
 }
 
 /// Starts to record a part of the screen, or ends the recording that runs. The file in the
@@ -413,23 +420,14 @@ pub fn input(language: &str) -> Result<String, String> {
 /// Changes the password of the person. The system itself asks whether they may do that.
 pub fn change_password() -> Result<String, String> {
     let title = Word::ChangePassword.say();
-    loop {
-        let Some(password) = dialog::password(title, Word::NewPassword.say(), true) else {
-            return Ok(String::new());
-        };
-        let Some(password) = password else {
-            dialog::tell(title, Word::NotTheSame.say());
-            continue;
-        };
-        if password.is_empty() {
-            continue;
-        }
-        // The password goes through a pipe: everybody can read the words of a command.
-        if with_rights(&["set-own", "password"], format!("{password}\n").as_bytes())?.is_some() {
-            dialog::notify_as("password", title, Word::PasswordChanged.say());
-        }
+    let Some(password) = dialog::new_password(title, Word::NewPassword.say(), false) else {
         return Ok(String::new());
+    };
+    // The password goes through a pipe: everybody can read the words of a command.
+    if with_rights(&["set-own", "password"], format!("{password}\n").as_bytes())?.is_some() {
+        dialog::notify_as("password", title, Word::PasswordChanged.say());
     }
+    Ok(String::new())
 }
 
 /// Plays a sound of the system, unless the person has turned them off.
@@ -451,6 +449,18 @@ pub fn without_system(verb: &str) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_picture_does_not_replace_another() {
+        let folder = std::env::temp_dir().join(format!("undora-names-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        for expected in ["10.00.05.png", "10.00.05 2.png", "10.00.05 3.png"] {
+            let file = free_name(&folder, "10.00.05", "png");
+            assert_eq!(file, folder.join(expected));
+            std::fs::write(file, "").unwrap();
+        }
+        std::fs::remove_dir_all(folder).unwrap();
+    }
 
     #[test]
     fn spaces_between_thai_letters_go() {

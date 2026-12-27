@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lv\n"
+
+msgid "In a row"
+msgstr "Rindā"
+
+msgid "One at a time"
+msgstr "Pa vienam"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Ekrāna stūris parāda visus logus"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Pārvietojiet rādītāju augšējā kreisajā stūrī."
+
+msgid "Faster pictures in games"
+msgstr "Ātrāks attēls spēlēs"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Pilnekrāna spēle vairs negaida ekrānu. Attēls var plīst."
+
+msgid "Frosted glass"
+msgstr "Matēts stikls"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Jo mazāk necaurspīdīga josla un paneļi, jo vairāk caur tiem spīd fona attēls."
+
+msgid "Accent color from the wallpaper"
+msgstr "Akcenta krāsa no fona attēla"
+
+msgid "Open the apps of the last time again"
+msgstr "Atkal atvērt pēdējās reizes programmas"
+
+msgid "Start menu"
+msgstr "Izvēlne Sākt"
+
+msgid "Panel with switches and calendar"
+msgstr "Panelis ar slēdžiem un kalendāru"
+
+msgid "All windows"
+msgstr "Visi logi"
+
+msgid "Next window"
+msgstr "Nākamais logs"
+
+msgid "Fill a half or a quarter"
+msgstr "Aizpildīt pusi vai ceturtdaļu"
+
+msgid "Let a window float"
+msgstr "Ļaut logam peldēt"
+
+msgid "Put a window aside, show it again"
+msgstr "Nolikt logu malā, parādīt atkal"
+
+msgid "Terminal"
+msgstr "Terminālis"
+
+msgid "Draw on a screenshot"
+msgstr "Zīmēt uz ekrānuzņēmuma"
+
+msgid "Pick a color from the screen"
+msgstr "Paņemt krāsu no ekrāna"
+
+msgid "Emoji"
+msgstr "Emocijzīmes"
+
+msgid "On-screen keyboard"
+msgstr "Ekrāna tastatūra"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Labot tekstu nepareizā valodā"
+
+msgid "Open window"
+msgstr "Atvērts logs"
+
+msgid "Used last"
+msgstr "Nesen lietotie"
+
+msgid "Search apps, files and settings"
+msgstr "Meklēt programmas, failus un iestatījumus"
+
+msgid "Nothing found"
+msgstr "Nekas netika atrasts"
+
+msgid "Favorites"
+msgstr "Izlase"
+
+msgid "All apps"
+msgstr "Visas programmas"
+
+msgid "Office"
+msgstr "Birojs"
+
+msgid "Media"
+msgstr "Multivide"
+
+msgid "Tools"
+msgstr "Rīki"
+
+msgid "System"
+msgstr "Sistēma"
+
+msgid "Log out"
+msgstr "Izrakstīties"
+
+msgid "Sleep"
+msgstr "Iemidzināt"
+
+msgid "Restart"
+msgstr "Restartēt"
+
+msgid "Shut down"
+msgstr "Izslēgt"
+
+msgid "Network"
+msgstr "Tīkls"
+
+msgid "Connected"
+msgstr "Savienots"
+
+msgid "Not connected"
+msgstr "Nav savienojuma"
+
+msgid "Personal"
+msgstr "Personīgi"
+
+msgid "Personalize"
+msgstr "Personalizēt"
+
+msgid "Light mode"
+msgstr "Gaišais režīms"
+
+msgid "Devices"
+msgstr "Ierīces"
+
+msgid "Display"
+msgstr "Ekrāns"
+
+msgid "Connections"
+msgstr "Savienojumi"
+
+msgid "Care and tools"
+msgstr "Apkope un rīki"
+
+msgid "About"
+msgstr "Par datoru"
+
+msgid "Security"
+msgstr "Drošība"
+
+msgid "Processor"
+msgstr "Procesors"
+
+msgid "Memory"
+msgstr "Atmiņa"
+
+msgid "Free on the disk"
+msgstr "Brīvs diskā"
+
+msgid "Battery"
+msgstr "Akumulators"
+
+msgid "Accessibility"
+msgstr "Pieejamība"
+
+msgid "Mouse and touchpad"
+msgstr "Pele un skārienpaliktnis"
+
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+msgid "Phones and devices"
+msgstr "Tālruņi un ierīces"
+
+msgid "Apps"
+msgstr "Programmas"
+
+msgid "Storage"
+msgstr "Krātuve"
+
+msgid "Resources"
+msgstr "Resursi"
+
+msgid "Date and time"
+msgstr "Datums un laiks"
+
+msgid "Account"
+msgstr "Konts"
+
+msgid "Privacy"
+msgstr "Privātums"
+
+msgid "Accent color"
+msgstr "Akcenta krāsa"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Paziņojumi gaida panelī. Steidzamie tik un tā parādās."
+
+msgid "Show messages for"
+msgstr "Rādīt paziņojumus"
+
+msgid "System sounds"
+msgstr "Sistēmas skaņas"
+
+msgid "Text size"
+msgstr "Teksta izmērs"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Tekstam programmās. Lai palielinātu visu, izmantojiet sadaļu Ekrāns."
+
+msgid "Pointer size"
+msgstr "Rādītāja izmērs"
+
+msgid "High contrast"
+msgstr "Augsts kontrasts"
+
+msgid "Click a screen to change it."
+msgstr "Noklikšķiniet uz ekrāna, lai to mainītu."
+
+msgid "Use this screen"
+msgstr "Lietot šo ekrānu"
+
+msgid "Resolution"
+msgstr "Izšķirtspēja"
+
+msgid "Rotation"
+msgstr "Pagriešana"
+
+msgid "Position"
+msgstr "Novietojums"
+
+msgid "To the left"
+msgstr "Pa kreisi"
+
+msgid "To the right"
+msgstr "Pa labi"
+
+msgid "Mirror on every screen"
+msgstr "Viens attēls visos ekrānos"
+
+msgid "Keep these screens as they are?"
+msgstr "Atstāt ekrānus šādus?"
+
+msgid "Keep"
+msgstr "Paturēt"
+
+msgid "Undo"
+msgstr "Atsaukt"
+
+msgid "Play on"
+msgstr "Atskaņot ar"
+
+msgid "Listen with"
+msgstr "Ierakstīt ar"
+
+msgid "Microphone"
+msgstr "Mikrofons"
+
+msgid "Volume of each app"
+msgstr "Katras programmas skaļums"
+
+msgid "Pointer speed"
+msgstr "Rādītāja ātrums"
+
+msgid "Left-handed"
+msgstr "Kreiļiem"
+
+msgid "Natural scrolling"
+msgstr "Dabiska ritināšana"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Ar dabisku ritināšanu lapa seko pirkstiem, tāpat kā tālrunī."
+
+msgid "Tap the touchpad to click"
+msgstr "Klikšķināt ar pieskārienu"
+
+msgid "Languages of the keyboard"
+msgstr "Tastatūras valodas"
+
+msgid "Super+Space changes between them."
+msgstr "Starp tām pārslēdz Super+atstarpe."
+
+msgid "Speed of a held key"
+msgstr "Turēta taustiņa atkārtošanas ātrums"
+
+msgid "Time until a held key repeats"
+msgstr "Aizture pirms taustiņa atkārtošanas"
+
+msgid "Connect my devices"
+msgstr "Savienot manas ierīces"
+
+msgid "Pair, send files, find a phone"
+msgstr "Pārot, sūtīt failus, atrast tālruni"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instalējiet KDE Connect tālrunī vai otrā datorā tajā pašā tīklā. Tad ziņas, faili un nokopētais teksts starp tiem ceļo šifrēti."
+
+msgid "Turn the screen off after"
+msgstr "Izslēgt ekrānu pēc"
+
+msgid "Lock after"
+msgstr "Bloķēt pēc"
+
+msgid "Sleep after"
+msgstr "Iemidzināt pēc"
+
+msgid "Never"
+msgstr "Nekad"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Tīmekļa lapas"
+
+msgid "E-mail"
+msgstr "E-pasts"
+
+msgid "Pictures"
+msgstr "Attēli"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Mūzika"
+
+msgid "Text files"
+msgstr "Teksta faili"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Atvērt pēc pieteikšanās"
+
+msgid "Trash"
+msgstr "Atkritne"
+
+msgid "Share resources by itself"
+msgstr "Pašam sadalīt resursus"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Priekšplāna programma ir pirmā, paslēptās atkāpjas un, ja atmiņas trūkst, to atdod. Zems akumulators taupa enerģiju."
+
+msgid "All running programs"
+msgstr "Visas darbojošās programmas"
+
+msgid "Set the clock from the internet"
+msgstr "Iestatīt pulksteni no interneta"
+
+msgid "Time zone"
+msgstr "Laika josla"
+
+msgid "Change the password"
+msgstr "Mainīt paroli"
+
+msgid "Remember recent files"
+msgstr "Atcerēties nesenos failus"
+
+msgid "Remember what was copied"
+msgstr "Atcerēties nokopēto"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Tikai šajā datorā. Izslēdzot tiek dzēsts arī jau saglabātais."
+
+msgid "Firewall"
+msgstr "Ugunsmūris"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Neviens tīklā netiek pie programmām šajā datorā, ja vien neatverat to portu."
+
+msgid "Computer"
+msgstr "Dators"
+
+msgid "Find a setting"
+msgstr "Atrast iestatījumu"
+
+msgid "Wallpaper"
+msgstr "Fona attēls"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Izvēlēties attēlu"
+
+msgid "Font"
+msgstr "Fonts"
+
+msgid "Round corners"
+msgstr "Noapaļoti stūri"
+
+msgid "Solid bar and panels"
+msgstr "Joslas un paneļu necaurspīdīgums"
+
+msgid "Outline of the clock"
+msgstr "Pulksteņa kontūra"
+
+msgid "Clock on the desktop"
+msgstr "Pulkstenis uz darbvirsmas"
+
+msgid "12-hour clock"
+msgstr "12 stundu pulkstenis"
+
+msgid "Date on the desktop"
+msgstr "Datums uz darbvirsmas"
+
+msgid "Date on the bar"
+msgstr "Datums joslā"
+
+msgid "Search"
+msgstr "Meklēt"
+
+msgid "More options"
+msgstr "Vairāk iespēju"
+
+msgid "Make your own form"
+msgstr "Izveidojiet savu formu"
+
+msgid "Weekday"
+msgstr "Nedēļas diena"
+
+msgid "Month"
+msgstr "Mēnesis"
+
+msgid "Year"
+msgstr "Gads"
+
+msgid "Order"
+msgstr "Secība"
+
+msgid "Between them"
+msgstr "Atdalītājs"
+
+msgid "Two digits for days and months"
+msgstr "Diena un mēnesis ar diviem cipariem"
+
+msgid "Seconds on the bar"
+msgstr "Sekundes joslā"
+
+msgid "The week starts on"
+msgstr "Nedēļa sākas"
+
+msgid "Numbers of the weeks"
+msgstr "Nedēļu numuri"
+
+msgid "Years"
+msgstr "Gadu skaitīšana"
+
+msgid "When the lid closes"
+msgstr "Aizverot vāku"
+
+msgid "The power button"
+msgstr "Barošanas poga"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Iztukšot atkritni pēc 30 dienām"
+
+msgid "Variable refresh rate"
+msgstr "Mainīgs atsvaidzes ātrums"
+
+msgid "Log me in without a password"
+msgstr "Pieteikties bez paroles"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Tikai pēc datora ieslēgšanas. Kas to ieslēdz, var lasīt jūsu failus."
+
+msgid "Other people"
+msgstr "Citi lietotāji"
+
+msgid "My picture"
+msgstr "Mans attēls"
+
+msgid "Back to the usual look"
+msgstr "Atgriezt ierasto izskatu"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Krāsas, fona attēls, josla, pulkstenis un logi kļūs tādi kā pirmajā dienā."
+
+msgid "Pointer color"
+msgstr "Rādītāja krāsa"
+
+msgid "Hue"
+msgstr "Tonis"
+
+msgid "Saturation"
+msgstr "Piesātinājums"
+
+msgid "Lightness"
+msgstr "Gaišums"
+
+msgid "Color code"
+msgstr "Krāsas kods"
+
+msgid "Multitasking"
+msgstr "Daudzuzdevumu režīms"
+
+msgid "Arrange windows"
+msgstr "Logu izkārtojums"
+
+msgid "Freely"
+msgstr "Brīvi"
+
+msgid "In halves"
+msgstr "Uz pusēm"
+
+msgid "One large"
+msgstr "Viens liels"
+
+msgid "Gap between windows"
+msgstr "Atstarpe starp logiem"
+
+msgid "Solidity of other windows"
+msgstr "Citu logu necaurspīdīgums"
+
+msgid "Colored frame"
+msgstr "Krāsains rāmis"
+
+msgid "Number of workspaces"
+msgstr "Darbvietu skaits"
+
+msgid "Swipe with three fingers"
+msgstr "Vilkšana ar trim pirkstiem"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "To maina Super+T. Super+bultiņas pārvieto izkārtotu logu, Super+F to atbrīvo."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S noliek logu malā, Super+S atnes to jebkurā darbvietā un atkal paslēpj."
+
+msgid "Each screen has its own workspaces"
+msgstr "Katram ekrānam savas darbvietas"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Mainās tikai ekrāns ar rādītāju. Super+` pāriet uz nākamo, Super+O aizsūta turp logu."
+
+msgid "Made by"
+msgstr "Izstrādāja"
+
+msgid "Desktop"
+msgstr "Darbvirsma"
+
+msgid "One color"
+msgstr "Viena krāsa"
+
+msgid "Background color"
+msgstr "Fona krāsa"
+
+msgid "How the picture fits"
+msgstr "Attēla ietilpināšana"
+
+msgid "Fills the screen"
+msgstr "Aizpilda ekrānu"
+
+msgid "Seen as a whole"
+msgstr "Redzams viss"
+
+msgid "Darker"
+msgstr "Tumšāks"
+
+msgid "Next picture after"
+msgstr "Nākamais attēls pēc"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Attēli tiek ņemti no jūsu izvēlētā attēla mapes."
+
+msgid "Icons on the desktop"
+msgstr "Ikonas uz darbvirsmas"
+
+msgid "Hidden"
+msgstr "Paslēptas"
+
+msgid "Home folder"
+msgstr "Mājas mape"
+
+msgid "Open"
+msgstr "Atvērt"
+
+msgid "Open with another app"
+msgstr "Atvērt ar citu programmu"
+
+msgid "Trust it and open"
+msgstr "Uzticēties un atvērt"
+
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+msgid "Move to trash"
+msgstr "Pārvietot uz atkritni"
+
+msgid "Empty the trash"
+msgstr "Iztukšot atkritni"
+
+msgid "Eject"
+msgstr "Izstumt"
+
+msgid "Properties"
+msgstr "Īpašības"
+
+msgid "Use the icons of Xfce"
+msgstr "Lietot Xfce ikonas"
+
+msgid "Small"
+msgstr "Mazs"
+
+msgid "Medium"
+msgstr "Vidējs"
+
+msgid "Large"
+msgstr "Liels"
+
+msgid "Bar"
+msgstr "Josla"
+
+msgid "Edge of the screen"
+msgstr "Ekrāna mala"
+
+msgid "Below"
+msgstr "Apakšā"
+
+msgid "Above"
+msgstr "Augšā"
+
+msgid "Apps on the bar"
+msgstr "Programmas joslā"
+
+msgid "At the start"
+msgstr "Sākumā"
+
+msgid "In the middle"
+msgstr "Vidū"
+
+msgid "Hide it while it is not used"
+msgstr "Slēpt, kad neizmanto"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Pievirziet rādītāju ekrāna malai, un josla atgriezīsies."
+
+msgid "Names of the windows"
+msgstr "Logu nosaukumi"
+
+msgid "Date"
+msgstr "Datums"
+
+msgid "Battery in percent"
+msgstr "Akumulators procentos"
+
+msgid "Buttons of the windows"
+msgstr "Logu pogas"
+
+msgid "Left"
+msgstr "Pa kreisi"
+
+msgid "Right"
+msgstr "Pa labi"
+
+msgid "Shadows"
+msgstr "Ēnas"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Velkot līdz malai, aizpildīt pusi"
+
+msgid "The keyboard follows the pointer"
+msgstr "Tastatūra seko rādītājam"
+
+msgid "A new window opens"
+msgstr "Jauns logs atveras"
+
+msgid "In steps"
+msgstr "Pakāpieniski"
+
+msgid "Where there is room"
+msgstr "Kur ir vieta"
+
+msgid "At the pointer"
+msgstr "Pie rādītāja"
+
+msgid "Corner for messages"
+msgstr "Paziņojumu stūris"
+
+msgid "Speed of the wheel"
+msgstr "Ritenīša ātrums"
+
+msgid "Faster when moved quickly"
+msgstr "Ātrāk, ja kustina strauji"
+
+msgid "Time for a double click"
+msgstr "Dubultklikšķa laiks"
+
+msgid "Touchpad rests while typing"
+msgstr "Paliktnis atpūšas rakstot"
+
+msgid "Both buttons are the middle one"
+msgstr "Abas pogas kopā ir vidējā"
+
+msgid "Number keys on after login"
+msgstr "Ciparu taustiņi ieslēgti pēc pieteikšanās"
+
+msgid "Caps Lock is"
+msgstr "Taustiņš Caps Lock ir"
+
+msgid "Change the language with"
+msgstr "Valodu pārslēgt ar"
+
+msgid "Shortcuts"
+msgstr "Īsinājumtaustiņi"
+
+msgid "Choose a program for each of these keys."
+msgstr "Katram no šiem taustiņiem izvēlieties programmu."
+
+msgid "Windows"
+msgstr "Logi"
+
+msgid "Workspaces and screens"
+msgstr "Darbvietas un ekrāni"
+
+msgid "Fill the screen, or hide"
+msgstr "Pa visu ekrānu vai paslēpt"
+
+msgid "Go to the window beside"
+msgstr "Iet uz blakus logu"
+
+msgid "Go to a workspace"
+msgstr "Iet uz darbvietu"
+
+msgid "Take the window to a workspace"
+msgstr "Nest logu uz darbvietu"
+
+msgid "Go to the next screen"
+msgstr "Iet uz nākamo ekrānu"
+
+msgid "Send the window to the next screen"
+msgstr "Sūtīt logu uz nākamo ekrānu"
+
+msgid "Nothing"
+msgstr "Nekas"
+
+msgid "Warmth"
+msgstr "Krāsu siltums"
+
+msgid "Night light in the evening"
+msgstr "Nakts gaisma vakarā"
+
+msgid "Dark mode in the evening"
+msgstr "Tumšais režīms vakarā"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Vakars ir no 18:00 līdz 6:00."
+
+msgid "Name of this computer"
+msgstr "Šī datora nosaukums"
+
+msgid "Stage"
+msgstr "Skatuve"
+
+msgid "Picture held"
+msgstr "Attēls apturēts"
+
+msgid "Swap two screens"
+msgstr "Samainīt divus ekrānus"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Skatuve ir ekrāns, uz kuru skatās citi. Tajā nav joslas, ikonu un paziņojumu, un attēlu var apturēt."
+
+msgid "Dark mode"
+msgstr "Tumšais režīms"
+
+msgid "On"
+msgstr "Ieslēgts"
+
+msgid "Off"
+msgstr "Izslēgts"
+
+msgid "Language"
+msgstr "Valoda"
+
+msgid "Screenshot"
+msgstr "Ekrānuzņēmums"
+
+msgid "Volume"
+msgstr "Skaļums"
+
+msgid "Lock"
+msgstr "Bloķēt"
+
+msgid "Brightness"
+msgstr "Spilgtums"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Nav pieejams"
+
+msgid "Power"
+msgstr "Enerģija"
+
+msgid "Saving"
+msgstr "Taupošs"
+
+msgid "Balanced"
+msgstr "Līdzsvarots"
+
+msgid "Fast"
+msgstr "Ātrs"
+
+msgid "Just closed"
+msgstr "Tikko aizvērts"
+
+msgid "Timer"
+msgstr "Taimeris"
+
+msgid "Focus"
+msgstr "Koncentrēšanās"
+
+msgid "It counts down on the bar"
+msgstr "Laiks tiek skaitīts joslā"
+
+msgid "Time is up"
+msgstr "Laiks ir beidzies"
+
+msgid "Keep these programs as a nest"
+msgstr "Saglabāt šīs programmas kā ligzdu"
+
+msgid "Try it out without installing it"
+msgstr "Izmēģināt bez instalēšanas"
+
+msgid "Animations"
+msgstr "Animācijas"
+
+msgid "Night light"
+msgstr "Nakts gaisma"
+
+msgid "Health"
+msgstr "Stāvoklis"
+
+msgid "Record"
+msgstr "Ierakstīt"
+
+msgid "Stop"
+msgstr "Apturēt"
+
+msgid "Copy text"
+msgstr "Kopēt tekstu"
+
+msgid "The battery is almost empty"
+msgstr "Akumulators ir gandrīz tukšs"
+
+msgid "Plug the computer in soon."
+msgstr "Drīz pievienojiet datoru strāvai."
+
+msgid "Guest"
+msgstr "Viesis"
+
+msgid "No password needed"
+msgstr "Parole nav vajadzīga"
+
+msgid "Password"
+msgstr "Parole"
+
+msgid "Unlock"
+msgstr "Atbloķēt"
+
+msgid "Log in"
+msgstr "Pieteikties"
+
+msgid "Good morning"
+msgstr "Labrīt"
+
+msgid "Good afternoon"
+msgstr "Labdien"
+
+msgid "Good evening"
+msgstr "Labvakar"
+
+msgid "AI programs"
+msgstr "MI programmas"
+
+msgid "Let AI programs control this computer"
+msgstr "Ļaut MI programmām vadīt šo datoru"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Tās savienojas ar MCP. Bez jūsu piekrišanas tās neko nevar mainīt."
+
+msgid "Copy the connection"
+msgstr "Kopēt savienojumu"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Ielīmējiet to savas MI programmas MCP iestatījumos."
+
+msgid "What it may do by itself"
+msgstr "Ko tas drīkst darīt pats"
+
+msgid "Stop it now"
+msgstr "Apturēt tagad"
+
+msgid "Ask first"
+msgstr "Vispirms jautāt"
+
+msgid "It asks you before everything that it does."
+msgstr "Tas jautā jums pirms visa, ko dara."
+
+msgid "Helper"
+msgstr "Palīgs"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Darbvirsmu tas lieto pats un pirms kaut kā instalēšanas pajautā."
+
+msgid "Automatic"
+msgstr "Automātiski"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Tas arī pats instalē un atjaunina. Pirms kaut ko noņemt, tas vienmēr pajautā."
+
+msgid "Until {}."
+msgstr "Līdz {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ir ieslēgts"
+
+msgid "Notifications"
+msgstr "Paziņojumi"
+
+msgid "Airplane mode"
+msgstr "Lidmašīnas režīms"
+
+msgid "Do not disturb"
+msgstr "Netraucēt"
+
+msgid "No notifications"
+msgstr "Nav paziņojumu"
+
+msgid "Checking…"
+msgstr "Pārbauda…"
+
+msgid "Same as now"
+msgstr "Tāds pats kā tagad"
+
+msgid "This file cannot be shown here"
+msgstr "Šo failu šeit nevar parādīt"
+
+msgid "The password is wrong. Try again."
+msgstr "Parole nav pareiza. Mēģiniet vēlreiz."
+
+msgid "Apps change after you log in again"
+msgstr "Programmas mainīsies pēc atkārtotas pieteikšanās"
+
+msgid "New window"
+msgstr "Jauns logs"
+
+msgid "Keep on the bar"
+msgstr "Piespraust joslai"
+
+msgid "Remove from the bar"
+msgstr "Atspraust no joslas"
+
+msgid "Close"
+msgstr "Aizvērt"
+
+msgid "No open windows"
+msgstr "Nav atvērtu logu"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "Size of everything on the screen"
+msgstr "Visa izmērs ekrānā"
+
+msgid "Printers"
+msgstr "Printeri"
+
+msgid "Files"
+msgstr "Faili"
+
+msgid "Updates"
+msgstr "Atjauninājumi"
+
+msgid "Copy"
+msgstr "Kopēt"
+
+msgid "Only in this version"
+msgstr "Tikai šajā versijā"
+
+msgid "Only in the file of today"
+msgstr "Tikai šodienas failā"
+
+msgid "It did not work: {}"
+msgstr "Neizdevās: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Tam vajadzīga visa Undora OS, pakotne „undora“. Šeit instalēta tikai tās darbvirsma."
+
+msgid "Install"
+msgstr "Instalēt"
+
+msgid "Not now"
+msgstr "Ne tagad"
+
+msgid "Installing {} …"
+msgstr "Instalē: {} …"
+
+msgid "{} is ready"
+msgstr "{}: gatavs"
+
+msgid "There is no network"
+msgstr "Nav tīkla"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Vispirms iezīmējiet tekstu, tad vēlreiz nospiediet taustiņus"
+
+msgid "Text copied"
+msgstr "Teksts nokopēts"
+
+msgid "Nothing was copied yet"
+msgstr "Vēl nekas nav nokopēts"
+
+msgid "No text was found there"
+msgstr "Tur teksts netika atrasts"
+
+msgid "Color copied"
+msgstr "Krāsa nokopēta"
+
+msgid "Picture saved and copied"
+msgstr "Attēls saglabāts un nokopēts"
+
+msgid "Recording saved"
+msgstr "Ieraksts saglabāts"
+
+msgid "Send to a phone"
+msgstr "Sūtīt uz tālruni"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Noskenējiet to ar tālruņa kameru"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Abiem jābūt vienā tīklā. Der vienu reizi, 10 minūtes."
+
+msgid "“{}” was sent"
+msgstr "„{}“ nosūtīts"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ ir programma operētājsistēmai Windows. Undora daudzas no tām atver ar Wine, kam vajag apmēram 1 GB.\n\nAtveriet tikai programmas no cilvēkiem, kuriem uzticaties."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Lai rakstītu valodā {}, vajadzīga vēl viena programma. Instalēt?"
+
+msgid "Undora tools"
+msgstr "Undora rīki"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Izvēlieties jaunu paroli. Pēc tam sistēma prasīs veco."
+
+msgid "The password is changed"
+msgstr "Parole ir nomainīta"
+
+msgid "The same again"
+msgstr "Vēlreiz"
+
+msgid "The two passwords are not the same"
+msgstr "Paroles nesakrīt"
+
+msgid "Continue"
+msgstr "Turpināt"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Nav interneta savienojuma. Pieslēdziet datoru tīklam un mēģiniet vēlreiz."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disks ir pilns. Dzēsiet nevajadzīgos failus un mēģiniet vēlreiz."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Vēl notiek cita instalēšana vai atjaunināšana. Mēģiniet pēc dažām minūtēm."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Disku neizdevās nolasīt vai tajā ierakstīt. Pievienojiet to no jauna un mēģiniet vēlreiz."
+
+msgid "What the system says"
+msgstr "Ko ziņo sistēma"
+
+msgid "Choose a password first"
+msgstr "Vispirms izvēlieties paroli"

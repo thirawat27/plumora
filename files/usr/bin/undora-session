@@ -18,7 +18,9 @@ else
     # What we write into the settings of GNOME, such as the theme, stays out of GNOME itself.
     export DCONF_PROFILE=/usr/share/undora/dconf-profile
 fi
-[ ! -r "$HOME/.config/undora/language" ] || read -r LANG < "$HOME/.config/undora/language"
+own=
+[ ! -r "$HOME/.config/undora/language" ] || read -r own < "$HOME/.config/undora/language"
+LANG=${own:-$LANG}
 export LANG
 # The keyboard that the installer or the person has chosen, or the usual one of the language.
 XKBLAYOUT= XKBVARIANT= XKBMODEL= XKBOPTIONS=

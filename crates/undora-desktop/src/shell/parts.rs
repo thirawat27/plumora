@@ -3,6 +3,9 @@
 use super::*;
 use std::borrow::Cow;
 
+/// So much smaller a line may become before it is cut.
+const SMALLEST: f32 = 0.8;
+
 /// A place that can be clicked, and shows when the pointer is over it.
 pub fn spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
     let id = ui.name(name);
@@ -86,10 +89,39 @@ pub fn write(ui: &mut Ui, place: Rect, text: &str, style: TextStyle, color: Colo
     ui.painter().text(place.min + vec2(free.x * side, free.y * 0.5), &layout, color);
 }
 
+/// The name of a button or a page, in the middle of a place or at one side of it. The words of some
+/// languages are long: a little smaller, most of them are there to the end.
+pub fn label(ui: &mut Ui, place: Rect, text: &str, mut style: TextStyle, color: Color, side: f32) {
+    let width = ui.ctx.text.layout(text, &style, None).size.x;
+    if width > place.width() {
+        style.size = smaller(style.size, width, place.width()).unwrap_or(style.size);
+    }
+    write(ui, place, text, style, color, side);
+}
+
+/// The size at which a line that is this wide fits, unless it would be too small to read.
+fn smaller(size: f32, width: f32, room: f32) -> Option<f32> {
+    let fits = size * room / width * 0.99;
+    (fits >= size * SMALLEST).then_some(fits)
+}
+
 /// How wide a line is, up to the most it may have. With a width, a line that is read from the right
 /// would always be as wide as that.
 pub fn width_of(ui: &mut Ui, text: &str, style: &TextStyle, most: f32) -> f32 {
     ui.ctx.text.layout(&with_its_number(text), style, None).size.x.min(most).ceil()
+}
+
+/// How wide each of some neighbours is that have so much room on average. All are alike where that is enough
+/// for the longest; else a long one takes from the room that a short one does not need.
+pub fn share_width(needs: &[f32], part: f32) -> Vec<f32> {
+    if needs.iter().all(|need| *need <= part) {
+        return vec![part; needs.len()];
+    }
+    let all: f32 = needs.iter().sum();
+    let rest = part * needs.len() as f32 - all;
+    let share =
+        |need: &f32| if rest > 0.0 { need + rest / needs.len() as f32 } else { need + rest * need / all };
+    needs.iter().map(share).collect()
 }
 
 /// Alovira leaves out a number at the start of a line that is read from the right, unless a mark for
@@ -148,6 +180,20 @@ mod tests {
         };
         assert_eq!(picture(100_000), "the picture is too large");
         assert_ne!(picture(100), "the picture is too large");
+    }
+
+    #[test]
+    fn a_line_becomes_smaller_before_it_is_cut() {
+        assert!(smaller(12.0, 110.0, 100.0).is_some_and(|size| size < 12.0 * 100.0 / 110.0 && size > 10.0));
+        assert_eq!(smaller(12.0, 200.0, 100.0), None);
+        assert_eq!(smaller(12.0, 100.0, 0.0), None);
+    }
+
+    #[test]
+    fn a_long_neighbour_takes_from_a_short_one() {
+        assert_eq!(share_width(&[20.0, 50.0], 50.0), [50.0, 50.0]);
+        assert_eq!(share_width(&[20.0, 70.0], 50.0), [25.0, 75.0]);
+        assert_eq!(share_width(&[50.0, 150.0], 50.0), [25.0, 75.0]);
     }
 
     #[test]

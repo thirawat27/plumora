@@ -1,7 +1,7 @@
 //! The emoji, of which one is typed into the window below.
 
 use super::*;
-use crate::shell::kept::keep_whole;
+use crate::shell::kept::keep;
 use alovira::input::Key;
 use std::process::Command;
 
@@ -205,7 +205,7 @@ impl Shell {
                 Ok(status) => eprintln!("{emoji} was not typed: {status}"),
                 Err(error) => eprintln!("wtype: {error}"),
             }
-            keep_whole("emoji", &recent);
+            keep("emoji", &recent);
         });
     }
 }

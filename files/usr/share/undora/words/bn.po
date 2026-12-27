@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bn\n"
+
+msgid "In a row"
+msgstr "পাশাপাশি"
+
+msgid "One at a time"
+msgstr "একবারে একটি"
+
+msgid "Corner of the screen opens all windows"
+msgstr "স্ক্রিনের কোণ সব উইন্ডো দেখায়"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "পয়েন্টারটি উপরের বাঁ কোণে নিয়ে যান।"
+
+msgid "Faster pictures in games"
+msgstr "গেমে আরও দ্রুত ছবি"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "পুরো স্ক্রিনের গেম আর স্ক্রিনের জন্য অপেক্ষা করে না। ছবি মাঝে মাঝে কাটা দেখাতে পারে।"
+
+msgid "Frosted glass"
+msgstr "ঘষা কাচ"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "বার ও প্যানেল যত স্বচ্ছ হবে, ওয়ালপেপার তত বেশি দেখা যাবে।"
+
+msgid "Accent color from the wallpaper"
+msgstr "ওয়ালপেপার থেকে অ্যাকসেন্ট রং"
+
+msgid "Open the apps of the last time again"
+msgstr "গতবারের অ্যাপগুলো আবার খুলুন"
+
+msgid "Start menu"
+msgstr "স্টার্ট মেনু"
+
+msgid "Panel with switches and calendar"
+msgstr "সুইচ ও ক্যালেন্ডারের প্যানেল"
+
+msgid "All windows"
+msgstr "সব উইন্ডো"
+
+msgid "Next window"
+msgstr "পরের উইন্ডো"
+
+msgid "Fill a half or a quarter"
+msgstr "অর্ধেক বা চার ভাগের এক ভাগ জুড়ে রাখুন"
+
+msgid "Let a window float"
+msgstr "উইন্ডো ভাসমান করুন"
+
+msgid "Put a window aside, show it again"
+msgstr "উইন্ডো সরিয়ে রাখুন, আবার দেখান"
+
+msgid "Terminal"
+msgstr "টার্মিনাল"
+
+msgid "Draw on a screenshot"
+msgstr "স্ক্রিনশটে আঁকুন"
+
+msgid "Pick a color from the screen"
+msgstr "স্ক্রিন থেকে রং নিন"
+
+msgid "Emoji"
+msgstr "ইমোজি"
+
+msgid "On-screen keyboard"
+msgstr "অন-স্ক্রিন কিবোর্ড"
+
+msgid "Repair the wrong keyboard language"
+msgstr "ভুল কিবোর্ড ভাষায় লেখা ঠিক করুন"
+
+msgid "Open window"
+msgstr "খোলা উইন্ডো"
+
+msgid "Used last"
+msgstr "সর্বশেষ ব্যবহৃত"
+
+msgid "Search apps, files and settings"
+msgstr "অ্যাপ, ফাইল ও সেটিংস খুঁজুন"
+
+msgid "Nothing found"
+msgstr "কিছু পাওয়া যায়নি"
+
+msgid "Favorites"
+msgstr "পছন্দের"
+
+msgid "All apps"
+msgstr "সব অ্যাপ"
+
+msgid "Office"
+msgstr "অফিস"
+
+msgid "Media"
+msgstr "মিডিয়া"
+
+msgid "Tools"
+msgstr "টুল"
+
+msgid "System"
+msgstr "সিস্টেম"
+
+msgid "Log out"
+msgstr "লগ আউট"
+
+msgid "Sleep"
+msgstr "স্লিপ"
+
+msgid "Restart"
+msgstr "রিস্টার্ট"
+
+msgid "Shut down"
+msgstr "শাট ডাউন"
+
+msgid "Network"
+msgstr "নেটওয়ার্ক"
+
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+msgid "Not connected"
+msgstr "সংযুক্ত নয়"
+
+msgid "Personal"
+msgstr "ব্যক্তিগত"
+
+msgid "Personalize"
+msgstr "নিজের মতো সাজান"
+
+msgid "Light mode"
+msgstr "লাইট মোড"
+
+msgid "Devices"
+msgstr "ডিভাইস"
+
+msgid "Display"
+msgstr "ডিসপ্লে"
+
+msgid "Connections"
+msgstr "সংযোগ"
+
+msgid "Care and tools"
+msgstr "যত্ন ও টুল"
+
+msgid "About"
+msgstr "সম্পর্কে"
+
+msgid "Security"
+msgstr "নিরাপত্তা"
+
+msgid "Processor"
+msgstr "প্রসেসর"
+
+msgid "Memory"
+msgstr "মেমরি"
+
+msgid "Free on the disk"
+msgstr "ডিস্কে খালি জায়গা"
+
+msgid "Battery"
+msgstr "ব্যাটারি"
+
+msgid "Accessibility"
+msgstr "অ্যাক্সেসিবিলিটি"
+
+msgid "Mouse and touchpad"
+msgstr "মাউস ও টাচপ্যাড"
+
+msgid "Keyboard"
+msgstr "কিবোর্ড"
+
+msgid "Phones and devices"
+msgstr "ফোন ও ডিভাইস"
+
+msgid "Apps"
+msgstr "অ্যাপ"
+
+msgid "Storage"
+msgstr "স্টোরেজ"
+
+msgid "Resources"
+msgstr "রিসোর্স"
+
+msgid "Date and time"
+msgstr "তারিখ ও সময়"
+
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+msgid "Privacy"
+msgstr "গোপনীয়তা"
+
+msgid "Accent color"
+msgstr "অ্যাকসেন্ট রং"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "বিজ্ঞপ্তিগুলো প্যানেলে জমা থাকে। জরুরি হলে তবুও দেখানো হয়।"
+
+msgid "Show messages for"
+msgstr "বিজ্ঞপ্তি যতক্ষণ দেখাবে"
+
+msgid "System sounds"
+msgstr "সিস্টেমের শব্দ"
+
+msgid "Text size"
+msgstr "লেখার আকার"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "প্রোগ্রামের লেখার জন্য। সবকিছু বড় করতে ডিসপ্লে ব্যবহার করুন।"
+
+msgid "Pointer size"
+msgstr "পয়েন্টারের আকার"
+
+msgid "High contrast"
+msgstr "উচ্চ কনট্রাস্ট"
+
+msgid "Click a screen to change it."
+msgstr "কোনো স্ক্রিন পরিবর্তন করতে তাতে ক্লিক করুন।"
+
+msgid "Use this screen"
+msgstr "এই স্ক্রিন ব্যবহার করুন"
+
+msgid "Resolution"
+msgstr "রেজোলিউশন"
+
+msgid "Rotation"
+msgstr "ঘূর্ণন"
+
+msgid "Position"
+msgstr "অবস্থান"
+
+msgid "To the left"
+msgstr "বাঁ দিকে"
+
+msgid "To the right"
+msgstr "ডান দিকে"
+
+msgid "Mirror on every screen"
+msgstr "সব স্ক্রিনে একই ছবি"
+
+msgid "Keep these screens as they are?"
+msgstr "স্ক্রিনগুলো এভাবেই রাখবেন?"
+
+msgid "Keep"
+msgstr "রাখুন"
+
+msgid "Undo"
+msgstr "পূর্বাবস্থায় ফেরান"
+
+msgid "Play on"
+msgstr "যেখানে শব্দ বাজবে"
+
+msgid "Listen with"
+msgstr "ব্যবহৃত মাইক্রোফোন"
+
+msgid "Microphone"
+msgstr "মাইক্রোফোন"
+
+msgid "Volume of each app"
+msgstr "প্রতিটি অ্যাপের ভলিউম"
+
+msgid "Pointer speed"
+msgstr "পয়েন্টারের গতি"
+
+msgid "Left-handed"
+msgstr "বাঁহাতি"
+
+msgid "Natural scrolling"
+msgstr "স্বাভাবিক স্ক্রলিং"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "স্বাভাবিক স্ক্রলিংয়ে পৃষ্ঠা ফোনের মতো আপনার আঙুলের সঙ্গে চলে।"
+
+msgid "Tap the touchpad to click"
+msgstr "টাচপ্যাডে টোকা দিয়ে ক্লিক করুন"
+
+msgid "Languages of the keyboard"
+msgstr "কিবোর্ডের ভাষা"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space চেপে ভাষা বদলানো যায়।"
+
+msgid "Speed of a held key"
+msgstr "চেপে রাখা কি-র গতি"
+
+msgid "Time until a held key repeats"
+msgstr "চেপে রাখা কি আবার লেখার আগের সময়"
+
+msgid "Connect my devices"
+msgstr "আমার ডিভাইস সংযুক্ত করুন"
+
+msgid "Pair, send files, find a phone"
+msgstr "পেয়ার করুন, ফাইল পাঠান, ফোন খুঁজুন"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "একই নেটওয়ার্কের ফোন বা অন্য কম্পিউটারে KDE Connect ইনস্টল করুন। তারপর বিজ্ঞপ্তি, ফাইল ও কপি করা টেক্সট এনক্রিপ্ট হয়ে এদের মধ্যে আদান-প্রদান হবে।"
+
+msgid "Turn the screen off after"
+msgstr "যতক্ষণ পরে স্ক্রিন বন্ধ হবে"
+
+msgid "Lock after"
+msgstr "যতক্ষণ পরে লক হবে"
+
+msgid "Sleep after"
+msgstr "যতক্ষণ পরে স্লিপ হবে"
+
+msgid "Never"
+msgstr "কখনো নয়"
+
+msgid "min"
+msgstr "মিনিট"
+
+msgid "Web pages"
+msgstr "ওয়েব পৃষ্ঠা"
+
+msgid "E-mail"
+msgstr "ইমেইল"
+
+msgid "Pictures"
+msgstr "ছবি"
+
+msgid "Video"
+msgstr "ভিডিও"
+
+msgid "Music"
+msgstr "গান"
+
+msgid "Text files"
+msgstr "টেক্সট ফাইল"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "লগ ইনের সময় খুলুন"
+
+msgid "Trash"
+msgstr "ট্র্যাশ"
+
+msgid "Share resources by itself"
+msgstr "নিজে থেকে রিসোর্স ভাগ করা"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "সামনের অ্যাপ অগ্রাধিকার পায়, লুকানো অ্যাপগুলো পিছিয়ে থাকে এবং মেমরি কমে গেলে তা ছেড়ে দেয়। ব্যাটারি কম থাকলে শক্তি সাশ্রয় হয়।"
+
+msgid "All running programs"
+msgstr "চলমান সব প্রোগ্রাম"
+
+msgid "Set the clock from the internet"
+msgstr "ইন্টারনেট থেকে ঘড়ি মেলান"
+
+msgid "Time zone"
+msgstr "সময় অঞ্চল"
+
+msgid "Change the password"
+msgstr "পাসওয়ার্ড পরিবর্তন করুন"
+
+msgid "Remember recent files"
+msgstr "সাম্প্রতিক ফাইল মনে রাখুন"
+
+msgid "Remember what was copied"
+msgstr "কপি করা জিনিস মনে রাখুন"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "শুধু এই কম্পিউটারে থাকে। বন্ধ করলে জমা থাকা সবকিছুও মুছে যায়।"
+
+msgid "Firewall"
+msgstr "ফায়ারওয়াল"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "আপনি পোর্ট না খুললে নেটওয়ার্কের কেউ এই কম্পিউটারের কোনো প্রোগ্রামে পৌঁছাতে পারে না।"
+
+msgid "Computer"
+msgstr "কম্পিউটার"
+
+msgid "Find a setting"
+msgstr "সেটিং খুঁজুন"
+
+msgid "Wallpaper"
+msgstr "ওয়ালপেপার"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "ছবি বেছে নিন"
+
+msgid "Font"
+msgstr "ফন্ট"
+
+msgid "Round corners"
+msgstr "গোলাকার কোণ"
+
+msgid "Solid bar and panels"
+msgstr "বার ও প্যানেলের অস্বচ্ছতা"
+
+msgid "Outline of the clock"
+msgstr "ঘড়ির রূপরেখা"
+
+msgid "Clock on the desktop"
+msgstr "ডেস্কটপে ঘড়ি"
+
+msgid "12-hour clock"
+msgstr "12 ঘণ্টার ঘড়ি"
+
+msgid "Date on the desktop"
+msgstr "ডেস্কটপে তারিখ"
+
+msgid "Date on the bar"
+msgstr "বারে তারিখ"
+
+msgid "Search"
+msgstr "খুঁজুন"
+
+msgid "More options"
+msgstr "আরও বিকল্প"
+
+msgid "Make your own form"
+msgstr "নিজের মতো বিন্যাস তৈরি করুন"
+
+msgid "Weekday"
+msgstr "সপ্তাহের দিন"
+
+msgid "Month"
+msgstr "মাস"
+
+msgid "Year"
+msgstr "বছর"
+
+msgid "Order"
+msgstr "ক্রম"
+
+msgid "Between them"
+msgstr "মাঝের চিহ্ন"
+
+msgid "Two digits for days and months"
+msgstr "দিন ও মাস দুই অঙ্কে"
+
+msgid "Seconds on the bar"
+msgstr "বারে সেকেন্ড"
+
+msgid "The week starts on"
+msgstr "সপ্তাহ শুরুর দিন"
+
+msgid "Numbers of the weeks"
+msgstr "সপ্তাহের নম্বর"
+
+msgid "Years"
+msgstr "বছর গণনা"
+
+msgid "When the lid closes"
+msgstr "ঢাকনা বন্ধ করলে"
+
+msgid "The power button"
+msgstr "পাওয়ার বোতাম"
+
+msgid "Magnifier"
+msgstr "ম্যাগনিফায়ার"
+
+msgid "Delete trash after 30 days"
+msgstr "30 দিন পর ট্র্যাশ মুছে ফেলুন"
+
+msgid "Variable refresh rate"
+msgstr "পরিবর্তনশীল রিফ্রেশ রেট"
+
+msgid "Log me in without a password"
+msgstr "পাসওয়ার্ড ছাড়াই আমাকে লগ ইন করান"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "শুধু কম্পিউটার চালু হওয়ার পর। যে কেউ কম্পিউটার চালু করলে আপনার ফাইল পড়তে পারবে।"
+
+msgid "Other people"
+msgstr "অন্য ব্যবহারকারী"
+
+msgid "My picture"
+msgstr "আমার ছবি"
+
+msgid "Back to the usual look"
+msgstr "আগের সাধারণ চেহারায় ফিরুন"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "রং, ওয়ালপেপার, বার, ঘড়ি ও উইন্ডো প্রথম দিনের মতো হয়ে যাবে।"
+
+msgid "Pointer color"
+msgstr "পয়েন্টারের রং"
+
+msgid "Hue"
+msgstr "রঙের আভা"
+
+msgid "Saturation"
+msgstr "রঙের তীব্রতা"
+
+msgid "Lightness"
+msgstr "রঙের উজ্জ্বলতা"
+
+msgid "Color code"
+msgstr "রঙের কোড"
+
+msgid "Multitasking"
+msgstr "মাল্টিটাস্কিং"
+
+msgid "Arrange windows"
+msgstr "উইন্ডো সাজান"
+
+msgid "Freely"
+msgstr "ইচ্ছেমতো"
+
+msgid "In halves"
+msgstr "অর্ধেক করে"
+
+msgid "One large"
+msgstr "একটি বড়"
+
+msgid "Gap between windows"
+msgstr "উইন্ডোর মাঝের ফাঁক"
+
+msgid "Solidity of other windows"
+msgstr "অন্য উইন্ডোর অস্বচ্ছতা"
+
+msgid "Colored frame"
+msgstr "রঙিন ফ্রেম"
+
+msgid "Number of workspaces"
+msgstr "ওয়ার্কস্পেসের সংখ্যা"
+
+msgid "Swipe with three fingers"
+msgstr "তিন আঙুলে সোয়াইপ করুন"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T চেপে এটি বদলানো যায়। Super+তীর কি সাজানো উইন্ডো সরায়, Super+F উইন্ডোকে ভাসমান করে।"
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S উইন্ডো সরিয়ে রাখে, Super+S সেটি যেকোনো ওয়ার্কস্পেসে নিয়ে আসে এবং আবার লুকায়।"
+
+msgid "Each screen has its own workspaces"
+msgstr "প্রতিটি স্ক্রিনের নিজস্ব ওয়ার্কস্পেস"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "শুধু যে স্ক্রিনে পয়েন্টার আছে সেটি বদলায়। Super+` পরের স্ক্রিনে যায়, Super+O উইন্ডো সেখানে পাঠায়।"
+
+msgid "Made by"
+msgstr "নির্মাতা"
+
+msgid "Desktop"
+msgstr "ডেস্কটপ"
+
+msgid "One color"
+msgstr "এক রং"
+
+msgid "Background color"
+msgstr "পটভূমির রং"
+
+msgid "How the picture fits"
+msgstr "ছবি যেভাবে বসবে"
+
+msgid "Fills the screen"
+msgstr "স্ক্রিন জুড়ে"
+
+msgid "Seen as a whole"
+msgstr "পুরো ছবি"
+
+msgid "Darker"
+msgstr "আরও গাঢ়"
+
+msgid "Next picture after"
+msgstr "যতক্ষণ পরে ছবি বদলাবে"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "আপনার নিজের ছবিটি যে ফোল্ডারে আছে, ছবিগুলো সেখান থেকে আসে।"
+
+msgid "Icons on the desktop"
+msgstr "ডেস্কটপে আইকন"
+
+msgid "Hidden"
+msgstr "লুকানো"
+
+msgid "Home folder"
+msgstr "হোম ফোল্ডার"
+
+msgid "Open"
+msgstr "খুলুন"
+
+msgid "Open with another app"
+msgstr "অন্য অ্যাপ দিয়ে খুলুন"
+
+msgid "Trust it and open"
+msgstr "বিশ্বাস করে খুলুন"
+
+msgid "Rename"
+msgstr "নাম পরিবর্তন করুন"
+
+msgid "Move to trash"
+msgstr "ট্র্যাশে সরান"
+
+msgid "Empty the trash"
+msgstr "ট্র্যাশ খালি করুন"
+
+msgid "Eject"
+msgstr "বের করুন"
+
+msgid "Properties"
+msgstr "বৈশিষ্ট্য"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce-এর আইকন ব্যবহার করুন"
+
+msgid "Small"
+msgstr "ছোট"
+
+msgid "Medium"
+msgstr "মাঝারি"
+
+msgid "Large"
+msgstr "বড়"
+
+msgid "Bar"
+msgstr "বার"
+
+msgid "Edge of the screen"
+msgstr "স্ক্রিনের প্রান্ত"
+
+msgid "Below"
+msgstr "নিচে"
+
+msgid "Above"
+msgstr "উপরে"
+
+msgid "Apps on the bar"
+msgstr "বারে অ্যাপ"
+
+msgid "At the start"
+msgstr "শুরুতে"
+
+msgid "In the middle"
+msgstr "মাঝখানে"
+
+msgid "Hide it while it is not used"
+msgstr "ব্যবহার না হলে লুকান"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "পয়েন্টার স্ক্রিনের প্রান্তে নিলে বারটি ফিরে আসে।"
+
+msgid "Names of the windows"
+msgstr "উইন্ডোর নাম"
+
+msgid "Date"
+msgstr "তারিখ"
+
+msgid "Battery in percent"
+msgstr "শতাংশে ব্যাটারি"
+
+msgid "Buttons of the windows"
+msgstr "উইন্ডোর বোতাম"
+
+msgid "Left"
+msgstr "বাঁয়ে"
+
+msgid "Right"
+msgstr "ডানে"
+
+msgid "Shadows"
+msgstr "ছায়া"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "প্রান্তে টেনে নিলে অর্ধেক স্ক্রিন জুড়বে"
+
+msgid "The keyboard follows the pointer"
+msgstr "কিবোর্ড পয়েন্টারকে অনুসরণ করে"
+
+msgid "A new window opens"
+msgstr "নতুন উইন্ডো খোলার জায়গা"
+
+msgid "In steps"
+msgstr "ধাপে ধাপে"
+
+msgid "Where there is room"
+msgstr "যেখানে জায়গা আছে"
+
+msgid "At the pointer"
+msgstr "পয়েন্টারের কাছে"
+
+msgid "Corner for messages"
+msgstr "বিজ্ঞপ্তির কোণ"
+
+msgid "Speed of the wheel"
+msgstr "মাউসের চাকার গতি"
+
+msgid "Faster when moved quickly"
+msgstr "দ্রুত নাড়ালে আরও দ্রুত"
+
+msgid "Time for a double click"
+msgstr "ডাবল ক্লিকের সময়"
+
+msgid "Touchpad rests while typing"
+msgstr "লেখার সময় টাচপ্যাড বন্ধ থাকে"
+
+msgid "Both buttons are the middle one"
+msgstr "দুই বোতাম একসঙ্গে চাপলে মাঝের বোতাম"
+
+msgid "Number keys on after login"
+msgstr "লগ ইনের পর নম্বর কি চালু"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock-এর কাজ"
+
+msgid "Change the language with"
+msgstr "ভাষা বদলানোর কি"
+
+msgid "Shortcuts"
+msgstr "শর্টকাট"
+
+msgid "Choose a program for each of these keys."
+msgstr "এই কি-গুলোর প্রতিটির জন্য একটি প্রোগ্রাম বেছে নিন।"
+
+msgid "Windows"
+msgstr "উইন্ডো"
+
+msgid "Workspaces and screens"
+msgstr "ওয়ার্কস্পেস ও স্ক্রিন"
+
+msgid "Fill the screen, or hide"
+msgstr "স্ক্রিন জুড়ে রাখুন বা লুকান"
+
+msgid "Go to the window beside"
+msgstr "পাশের উইন্ডোতে যান"
+
+msgid "Go to a workspace"
+msgstr "কোনো ওয়ার্কস্পেসে যান"
+
+msgid "Take the window to a workspace"
+msgstr "উইন্ডোটি কোনো ওয়ার্কস্পেসে নিয়ে যান"
+
+msgid "Go to the next screen"
+msgstr "পরের স্ক্রিনে যান"
+
+msgid "Send the window to the next screen"
+msgstr "উইন্ডোটি পরের স্ক্রিনে পাঠান"
+
+msgid "Nothing"
+msgstr "কিছুই না"
+
+msgid "Warmth"
+msgstr "উষ্ণতা"
+
+msgid "Night light in the evening"
+msgstr "সন্ধ্যায় নাইট লাইট"
+
+msgid "Dark mode in the evening"
+msgstr "সন্ধ্যায় ডার্ক মোড"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "সন্ধ্যা বলতে 18:00 থেকে 6:00 পর্যন্ত।"
+
+msgid "Name of this computer"
+msgstr "এই কম্পিউটারের নাম"
+
+msgid "Stage"
+msgstr "মঞ্চ"
+
+msgid "Picture held"
+msgstr "ছবি স্থির"
+
+msgid "Swap two screens"
+msgstr "দুটি স্ক্রিন অদলবদল করুন"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "মঞ্চ হলো সেই স্ক্রিন, যা অন্যরা দেখে। বার, আইকন ও বিজ্ঞপ্তি সেখানে আসে না, আর এর ছবি স্থির রাখা যায়।"
+
+msgid "Dark mode"
+msgstr "ডার্ক মোড"
+
+msgid "On"
+msgstr "চালু"
+
+msgid "Off"
+msgstr "বন্ধ"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "Screenshot"
+msgstr "স্ক্রিনশট"
+
+msgid "Volume"
+msgstr "ভলিউম"
+
+msgid "Lock"
+msgstr "লক"
+
+msgid "Brightness"
+msgstr "উজ্জ্বলতা"
+
+msgid "Bluetooth"
+msgstr "ব্লুটুথ"
+
+msgid "Not available"
+msgstr "এখানে নেই"
+
+msgid "Power"
+msgstr "পাওয়ার"
+
+msgid "Saving"
+msgstr "সাশ্রয়ী"
+
+msgid "Balanced"
+msgstr "সুষম"
+
+msgid "Fast"
+msgstr "দ্রুত"
+
+msgid "Just closed"
+msgstr "সদ্য বন্ধ করা"
+
+msgid "Timer"
+msgstr "টাইমার"
+
+msgid "Focus"
+msgstr "মনোযোগ"
+
+msgid "It counts down on the bar"
+msgstr "বারে সময় উল্টো গোনা হয়"
+
+msgid "Time is up"
+msgstr "সময় শেষ"
+
+msgid "Keep these programs as a nest"
+msgstr "এই প্রোগ্রামগুলো একটি নীড় হিসেবে রাখুন"
+
+msgid "Try it out without installing it"
+msgstr "ইনস্টল না করেই ব্যবহার করে দেখুন"
+
+msgid "Animations"
+msgstr "অ্যানিমেশন"
+
+msgid "Night light"
+msgstr "নাইট লাইট"
+
+msgid "Health"
+msgstr "স্বাস্থ্য"
+
+msgid "Record"
+msgstr "রেকর্ড করুন"
+
+msgid "Stop"
+msgstr "থামান"
+
+msgid "Copy text"
+msgstr "টেক্সট কপি করুন"
+
+msgid "The battery is almost empty"
+msgstr "ব্যাটারি প্রায় শেষ"
+
+msgid "Plug the computer in soon."
+msgstr "শিগগিরই কম্পিউটারে চার্জার লাগান।"
+
+msgid "Guest"
+msgstr "অতিথি"
+
+msgid "No password needed"
+msgstr "পাসওয়ার্ড লাগবে না"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Unlock"
+msgstr "আনলক করুন"
+
+msgid "Log in"
+msgstr "লগ ইন"
+
+msgid "Good morning"
+msgstr "সুপ্রভাত"
+
+msgid "Good afternoon"
+msgstr "শুভ অপরাহ্ন"
+
+msgid "Good evening"
+msgstr "শুভ সন্ধ্যা"
+
+msgid "AI programs"
+msgstr "AI প্রোগ্রাম"
+
+msgid "Let AI programs control this computer"
+msgstr "AI প্রোগ্রামকে এই কম্পিউটার নিয়ন্ত্রণ করতে দিন"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "এগুলো MCP দিয়ে সংযুক্ত হয়। আপনার সম্মতি ছাড়া কিছুই পরিবর্তন করতে পারে না।"
+
+msgid "Copy the connection"
+msgstr "সংযোগের তথ্য কপি করুন"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "এটি আপনার AI প্রোগ্রামের MCP সেটিংসে পেস্ট করুন।"
+
+msgid "What it may do by itself"
+msgstr "যা নিজে থেকে করতে পারে"
+
+msgid "Stop it now"
+msgstr "এখনই থামান"
+
+msgid "Ask first"
+msgstr "আগে জিজ্ঞাসা করবে"
+
+msgid "It asks you before everything that it does."
+msgstr "যা কিছু করে, তার আগে আপনাকে জিজ্ঞাসা করে।"
+
+msgid "Helper"
+msgstr "সহকারী"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "নিজে থেকে ডেস্কটপ ব্যবহার করে, তবে কিছু ইনস্টল করার আগে জিজ্ঞাসা করে।"
+
+msgid "Automatic"
+msgstr "স্বয়ংক্রিয়"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "নিজে থেকে ইনস্টল ও আপডেটও করে। কিছু সরানোর আগে সবসময় জিজ্ঞাসা করে।"
+
+msgid "Until {}."
+msgstr "{} পর্যন্ত।"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock চালু আছে"
+
+msgid "Notifications"
+msgstr "বিজ্ঞপ্তি"
+
+msgid "Airplane mode"
+msgstr "বিমান মোড"
+
+msgid "Do not disturb"
+msgstr "বিরক্ত করবেন না"
+
+msgid "No notifications"
+msgstr "কোনো বিজ্ঞপ্তি নেই"
+
+msgid "Checking…"
+msgstr "পরীক্ষা করা হচ্ছে…"
+
+msgid "Same as now"
+msgstr "এখনকার মতোই"
+
+msgid "This file cannot be shown here"
+msgstr "এই ফাইলটি এখানে দেখানো যাচ্ছে না"
+
+msgid "The password is wrong. Try again."
+msgstr "পাসওয়ার্ডটি ভুল। আবার চেষ্টা করুন।"
+
+msgid "Apps change after you log in again"
+msgstr "আবার লগ ইন করার পর অ্যাপগুলো বদলাবে"
+
+msgid "New window"
+msgstr "নতুন উইন্ডো"
+
+msgid "Keep on the bar"
+msgstr "বারে রাখুন"
+
+msgid "Remove from the bar"
+msgstr "বার থেকে সরান"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+msgid "No open windows"
+msgstr "কোনো খোলা উইন্ডো নেই"
+
+msgid "Settings"
+msgstr "সেটিংস"
+
+msgid "Size of everything on the screen"
+msgstr "স্ক্রিনে সবকিছুর আকার"
+
+msgid "Printers"
+msgstr "প্রিন্টার"
+
+msgid "Files"
+msgstr "ফাইল"
+
+msgid "Updates"
+msgstr "আপডেট"
+
+msgid "Copy"
+msgstr "কপি করুন"
+
+msgid "Only in this version"
+msgstr "শুধু এই সংস্করণে আছে"
+
+msgid "Only in the file of today"
+msgstr "শুধু আজকের ফাইলে আছে"
+
+msgid "It did not work: {}"
+msgstr "কাজটি হয়নি: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "এর জন্য সম্পূর্ণ Undora OS, অর্থাৎ “undora” প্যাকেজ দরকার। এখানে শুধু এর ডেস্কটপ ইনস্টল করা আছে।"
+
+msgid "Install"
+msgstr "ইনস্টল করুন"
+
+msgid "Not now"
+msgstr "এখন নয়"
+
+msgid "Installing {} …"
+msgstr "{} ইনস্টল হচ্ছে …"
+
+msgid "{} is ready"
+msgstr "{} প্রস্তুত"
+
+msgid "There is no network"
+msgstr "কোনো নেটওয়ার্ক নেই"
+
+msgid "Select the text first, then press the keys again"
+msgstr "আগে টেক্সট নির্বাচন করুন, তারপর আবার কি-গুলো চাপুন"
+
+msgid "Text copied"
+msgstr "টেক্সট কপি হয়েছে"
+
+msgid "Nothing was copied yet"
+msgstr "এখনো কিছু কপি করা হয়নি"
+
+msgid "No text was found there"
+msgstr "সেখানে কোনো টেক্সট পাওয়া যায়নি"
+
+msgid "Color copied"
+msgstr "রং কপি হয়েছে"
+
+msgid "Picture saved and copied"
+msgstr "ছবি সংরক্ষণ ও কপি হয়েছে"
+
+msgid "Recording saved"
+msgstr "রেকর্ডিং সংরক্ষিত হয়েছে"
+
+msgid "Send to a phone"
+msgstr "ফোনে পাঠান"
+
+msgid "Scan this with the camera of the phone"
+msgstr "ফোনের ক্যামেরা দিয়ে এটি স্ক্যান করুন"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "দুটি ডিভাইসকেই একই নেটওয়ার্কে থাকতে হবে। এটি একবারই কাজ করে, 10 মিনিটের জন্য।"
+
+msgid "“{}” was sent"
+msgstr "“{}” পাঠানো হয়েছে"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” একটি Windows প্রোগ্রাম। Undora এমন অনেক প্রোগ্রাম Wine দিয়ে খুলতে পারে, যার জন্য প্রায় 1 GB জায়গা লাগে।\n\nশুধু বিশ্বস্ত উৎসের প্রোগ্রাম খুলুন।"
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} ভাষায় লিখতে আরও একটি প্রোগ্রাম দরকার। ইনস্টল করবেন?"
+
+msgid "Undora tools"
+msgstr "Undora-র টুল"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "একটি নতুন পাসওয়ার্ড দিন। এরপর সিস্টেম পুরোনোটি জানতে চাইবে।"
+
+msgid "The password is changed"
+msgstr "পাসওয়ার্ড পরিবর্তন হয়েছে"
+
+msgid "The same again"
+msgstr "আবার একই পাসওয়ার্ড"
+
+msgid "The two passwords are not the same"
+msgstr "পাসওয়ার্ড দুটি মিলছে না"
+
+msgid "Continue"
+msgstr "চালিয়ে যান"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ইন্টারনেট সংযোগ নেই। কম্পিউটারটি সংযুক্ত করে আবার চেষ্টা করুন।"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ডিস্ক ভরে গেছে। যেসব ফাইল আর দরকার নেই সেগুলো মুছে আবার চেষ্টা করুন।"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "আরেকটি ইনস্টলেশন বা আপডেট এখনো চলছে। কয়েক মিনিট পর আবার চেষ্টা করুন।"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ডিস্কটি পড়া বা তাতে লেখা যায়নি। ডিস্কটি খুলে আবার লাগিয়ে আরেকবার চেষ্টা করুন।"
+
+msgid "What the system says"
+msgstr "সিস্টেম যা জানিয়েছে"
+
+msgid "Choose a password first"
+msgstr "আগে একটি পাসওয়ার্ড দিন"

@@ -985,6 +985,12 @@ msgstr "បច្ចុប្បន្នភាព"
 msgid "Copy"
 msgstr "ចម្លង"
 
+msgid "Only in this version"
+msgstr "មានតែក្នុងកំណែនេះ"
+
+msgid "Only in the file of today"
+msgstr "មានតែក្នុងឯកសារបច្ចុប្បន្ន"
+
 msgid "It did not work: {}"
 msgstr "មិនបានសម្រេច៖ {}"
 
@@ -1062,3 +1068,21 @@ msgstr "ពាក្យសម្ងាត់​ទាំងពីរ​មិន
 
 msgid "Continue"
 msgstr "បន្ត"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "គ្មានការតភ្ជាប់អ៊ីនធឺណិត។ សូមភ្ជាប់កុំព្យូទ័រ រួចព្យាយាមម្ដងទៀត។"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ថាសពេញ។ លុបឯកសារដែលមិនត្រូវការ រួចព្យាយាមម្ដងទៀត។"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "ការដំឡើង ឬបច្ចុប្បន្នភាពផ្សេងកំពុងដំណើរការ។ ព្យាយាមម្ដងទៀតក្នុងពីរបីនាទី។"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "មិនអាចអាន ឬសរសេរថាសបានទេ។ ដោតវាឡើងវិញ រួចព្យាយាមម្ដងទៀត។"
+
+msgid "What the system says"
+msgstr "សារពីប្រព័ន្ធ"
+
+msgid "Choose a password first"
+msgstr "សូមជ្រើសពាក្យសម្ងាត់សិន"

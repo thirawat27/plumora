@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+
+msgid "In a row"
+msgstr "În rând"
+
+msgid "One at a time"
+msgstr "Pe rând"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Colțul ecranului deschide toate ferestrele"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Duceți indicatorul în colțul din stânga sus."
+
+msgid "Faster pictures in games"
+msgstr "Imagine mai rapidă în jocuri"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Un joc pe tot ecranul nu îl mai așteaptă. Imaginea se poate rupe."
+
+msgid "Frosted glass"
+msgstr "Sticlă mată"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Cu cât bara și panourile sunt mai puțin opace, cu atât se vede mai mult fundalul prin ele."
+
+msgid "Accent color from the wallpaper"
+msgstr "Culoare de accent din fundal"
+
+msgid "Open the apps of the last time again"
+msgstr "Redeschide aplicațiile de data trecută"
+
+msgid "Start menu"
+msgstr "Meniul Start"
+
+msgid "Panel with switches and calendar"
+msgstr "Panou cu comutatoare și calendar"
+
+msgid "All windows"
+msgstr "Toate ferestrele"
+
+msgid "Next window"
+msgstr "Fereastra următoare"
+
+msgid "Fill a half or a quarter"
+msgstr "Umple o jumătate sau un sfert"
+
+msgid "Let a window float"
+msgstr "Lasă fereastra să plutească"
+
+msgid "Put a window aside, show it again"
+msgstr "Pune fereastra deoparte, arat-o din nou"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Desenează pe o captură de ecran"
+
+msgid "Pick a color from the screen"
+msgstr "Preia o culoare de pe ecran"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Tastatură pe ecran"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Repară textul scris în altă limbă"
+
+msgid "Open window"
+msgstr "Fereastră deschisă"
+
+msgid "Used last"
+msgstr "Folosite recent"
+
+msgid "Search apps, files and settings"
+msgstr "Căutați aplicații, fișiere și setări"
+
+msgid "Nothing found"
+msgstr "Nu s-a găsit nimic"
+
+msgid "Favorites"
+msgstr "Favorite"
+
+msgid "All apps"
+msgstr "Toate aplicațiile"
+
+msgid "Office"
+msgstr "Birou"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Tools"
+msgstr "Instrumente"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Log out"
+msgstr "Deconectare"
+
+msgid "Sleep"
+msgstr "Repaus"
+
+msgid "Restart"
+msgstr "Repornire"
+
+msgid "Shut down"
+msgstr "Oprire"
+
+msgid "Network"
+msgstr "Rețea"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Personalize"
+msgstr "Personalizare"
+
+msgid "Light mode"
+msgstr "Mod luminos"
+
+msgid "Devices"
+msgstr "Dispozitive"
+
+msgid "Display"
+msgstr "Ecran"
+
+msgid "Connections"
+msgstr "Conexiuni"
+
+msgid "Care and tools"
+msgstr "Întreținere și instrumente"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Security"
+msgstr "Securitate"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Memory"
+msgstr "Memorie"
+
+msgid "Free on the disk"
+msgstr "Spațiu liber pe disc"
+
+msgid "Battery"
+msgstr "Baterie"
+
+msgid "Accessibility"
+msgstr "Accesibilitate"
+
+msgid "Mouse and touchpad"
+msgstr "Mouse și touchpad"
+
+msgid "Keyboard"
+msgstr "Tastatură"
+
+msgid "Phones and devices"
+msgstr "Telefoane și dispozitive"
+
+msgid "Apps"
+msgstr "Aplicații"
+
+msgid "Storage"
+msgstr "Stocare"
+
+msgid "Resources"
+msgstr "Resurse"
+
+msgid "Date and time"
+msgstr "Data și ora"
+
+msgid "Account"
+msgstr "Cont"
+
+msgid "Privacy"
+msgstr "Confidențialitate"
+
+msgid "Accent color"
+msgstr "Culoare de accent"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Mesajele așteaptă în panou. Cele urgente apar totuși."
+
+msgid "Show messages for"
+msgstr "Afișează mesajele timp de"
+
+msgid "System sounds"
+msgstr "Sunete de sistem"
+
+msgid "Text size"
+msgstr "Mărimea textului"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "Pentru textul din programe. Ca să măriți totul, folosiți Ecran."
+
+msgid "Pointer size"
+msgstr "Mărimea indicatorului"
+
+msgid "High contrast"
+msgstr "Contrast ridicat"
+
+msgid "Click a screen to change it."
+msgstr "Faceți clic pe un ecran ca să îl modificați."
+
+msgid "Use this screen"
+msgstr "Folosește acest ecran"
+
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgid "Rotation"
+msgstr "Rotire"
+
+msgid "Position"
+msgstr "Poziție"
+
+msgid "To the left"
+msgstr "La stânga"
+
+msgid "To the right"
+msgstr "La dreapta"
+
+msgid "Mirror on every screen"
+msgstr "Aceeași imagine pe toate ecranele"
+
+msgid "Keep these screens as they are?"
+msgstr "Păstrați ecranele așa?"
+
+msgid "Keep"
+msgstr "Păstrează"
+
+msgid "Undo"
+msgstr "Anulează"
+
+msgid "Play on"
+msgstr "Redare pe"
+
+msgid "Listen with"
+msgstr "Ascultare cu"
+
+msgid "Microphone"
+msgstr "Microfon"
+
+msgid "Volume of each app"
+msgstr "Volumul fiecărei aplicații"
+
+msgid "Pointer speed"
+msgstr "Viteza indicatorului"
+
+msgid "Left-handed"
+msgstr "Pentru stângaci"
+
+msgid "Natural scrolling"
+msgstr "Derulare naturală"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "La derularea naturală pagina urmează degetele, ca pe telefon."
+
+msgid "Tap the touchpad to click"
+msgstr "Atingere pe touchpad pentru clic"
+
+msgid "Languages of the keyboard"
+msgstr "Limbile tastaturii"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Spațiu comută între ele."
+
+msgid "Speed of a held key"
+msgstr "Viteza de repetare a tastei"
+
+msgid "Time until a held key repeats"
+msgstr "Întârziere până la repetarea tastei"
+
+msgid "Connect my devices"
+msgstr "Conectează dispozitivele mele"
+
+msgid "Pair, send files, find a phone"
+msgstr "Asociere, trimitere de fișiere, găsire telefon"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instalați KDE Connect pe telefon sau pe celălalt calculator, în aceeași rețea. Mesajele, fișierele și textul copiat circulă apoi între ele, criptate."
+
+msgid "Turn the screen off after"
+msgstr "Oprește ecranul după"
+
+msgid "Lock after"
+msgstr "Blochează după"
+
+msgid "Sleep after"
+msgstr "Repaus după"
+
+msgid "Never"
+msgstr "Niciodată"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Pagini web"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Pictures"
+msgstr "Imagini"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Muzică"
+
+msgid "Text files"
+msgstr "Fișiere text"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Pornire la conectare"
+
+msgid "Trash"
+msgstr "Coș de gunoi"
+
+msgid "Share resources by itself"
+msgstr "Distribuie resursele automat"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Aplicația din față are prioritate, cele ascunse se retrag și eliberează memorie când e puțină. Când bateria e slabă, se economisește energie."
+
+msgid "All running programs"
+msgstr "Toate programele care rulează"
+
+msgid "Set the clock from the internet"
+msgstr "Potrivește ceasul de pe internet"
+
+msgid "Time zone"
+msgstr "Fus orar"
+
+msgid "Change the password"
+msgstr "Schimbă parola"
+
+msgid "Remember recent files"
+msgstr "Ține minte fișierele recente"
+
+msgid "Remember what was copied"
+msgstr "Ține minte ce s-a copiat"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Doar pe acest calculator. Dezactivarea șterge și ce este deja acolo."
+
+msgid "Firewall"
+msgstr "Paravan de protecție"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Nimeni din rețea nu ajunge la un program de pe acest calculator decât dacă îi deschideți portul."
+
+msgid "Computer"
+msgstr "Calculator"
+
+msgid "Find a setting"
+msgstr "Caută o setare"
+
+msgid "Wallpaper"
+msgstr "Fundal"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Alege o imagine"
+
+msgid "Font"
+msgstr "Font"
+
+msgid "Round corners"
+msgstr "Colțuri rotunjite"
+
+msgid "Solid bar and panels"
+msgstr "Opacitatea barei și panourilor"
+
+msgid "Outline of the clock"
+msgstr "Conturul ceasului"
+
+msgid "Clock on the desktop"
+msgstr "Ceas pe desktop"
+
+msgid "12-hour clock"
+msgstr "Ceas în format de 12 ore"
+
+msgid "Date on the desktop"
+msgstr "Data pe desktop"
+
+msgid "Date on the bar"
+msgstr "Data pe bară"
+
+msgid "Search"
+msgstr "Căutare"
+
+msgid "More options"
+msgstr "Mai multe opțiuni"
+
+msgid "Make your own form"
+msgstr "Compuneți propria formă"
+
+msgid "Weekday"
+msgstr "Ziua săptămânii"
+
+msgid "Month"
+msgstr "Luna"
+
+msgid "Year"
+msgstr "Anul"
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Between them"
+msgstr "Separator"
+
+msgid "Two digits for days and months"
+msgstr "Zi și lună cu două cifre"
+
+msgid "Seconds on the bar"
+msgstr "Secunde pe bară"
+
+msgid "The week starts on"
+msgstr "Săptămâna începe"
+
+msgid "Numbers of the weeks"
+msgstr "Numerele săptămânilor"
+
+msgid "Years"
+msgstr "Numărarea anilor"
+
+msgid "When the lid closes"
+msgstr "La închiderea capacului"
+
+msgid "The power button"
+msgstr "Butonul de pornire"
+
+msgid "Magnifier"
+msgstr "Lupă"
+
+msgid "Delete trash after 30 days"
+msgstr "Golește coșul după 30 de zile"
+
+msgid "Variable refresh rate"
+msgstr "Rată de reîmprospătare variabilă"
+
+msgid "Log me in without a password"
+msgstr "Conectare fără parolă"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Doar după pornirea calculatorului. Cine îl pornește vă poate citi fișierele."
+
+msgid "Other people"
+msgstr "Alte persoane"
+
+msgid "My picture"
+msgstr "Imaginea mea"
+
+msgid "Back to the usual look"
+msgstr "Revenire la aspectul obișnuit"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Culorile, fundalul, bara, ceasul și ferestrele devin ca în prima zi."
+
+msgid "Pointer color"
+msgstr "Culoarea indicatorului"
+
+msgid "Hue"
+msgstr "Nuanță"
+
+msgid "Saturation"
+msgstr "Saturație"
+
+msgid "Lightness"
+msgstr "Luminozitate"
+
+msgid "Color code"
+msgstr "Codul culorii"
+
+msgid "Multitasking"
+msgstr "Multitasking"
+
+msgid "Arrange windows"
+msgstr "Aranjarea ferestrelor"
+
+msgid "Freely"
+msgstr "Liber"
+
+msgid "In halves"
+msgstr "În jumătăți"
+
+msgid "One large"
+msgstr "Una mare"
+
+msgid "Gap between windows"
+msgstr "Spațiu între ferestre"
+
+msgid "Solidity of other windows"
+msgstr "Opacitatea celorlalte ferestre"
+
+msgid "Colored frame"
+msgstr "Chenar colorat"
+
+msgid "Number of workspaces"
+msgstr "Numărul spațiilor de lucru"
+
+msgid "Swipe with three fingers"
+msgstr "Glisare cu trei degete"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T schimbă asta. Super+săgeți mută o fereastră aranjată, Super+F o lasă să plutească."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S pune o fereastră deoparte, Super+S o aduce în orice spațiu de lucru și o ascunde din nou."
+
+msgid "Each screen has its own workspaces"
+msgstr "Spații de lucru separate pe fiecare ecran"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Se schimbă doar ecranul cu indicatorul. Super+` trece la ecranul următor, Super+O trimite acolo o fereastră."
+
+msgid "Made by"
+msgstr "Creat de"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "One color"
+msgstr "O singură culoare"
+
+msgid "Background color"
+msgstr "Culoarea de fundal"
+
+msgid "How the picture fits"
+msgstr "Încadrarea imaginii"
+
+msgid "Fills the screen"
+msgstr "Umple ecranul"
+
+msgid "Seen as a whole"
+msgstr "Vizibilă în întregime"
+
+msgid "Darker"
+msgstr "Mai întunecat"
+
+msgid "Next picture after"
+msgstr "Imaginea următoare după"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Imaginile provin din dosarul imaginii dvs."
+
+msgid "Icons on the desktop"
+msgstr "Pictograme pe desktop"
+
+msgid "Hidden"
+msgstr "Ascunse"
+
+msgid "Home folder"
+msgstr "Dosar personal"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Open with another app"
+msgstr "Deschide cu altă aplicație"
+
+msgid "Trust it and open"
+msgstr "Am încredere, deschide"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Move to trash"
+msgstr "Mută la coș"
+
+msgid "Empty the trash"
+msgstr "Golește coșul"
+
+msgid "Eject"
+msgstr "Scoate"
+
+msgid "Properties"
+msgstr "Proprietăți"
+
+msgid "Use the icons of Xfce"
+msgstr "Folosește pictogramele Xfce"
+
+msgid "Small"
+msgstr "Mic"
+
+msgid "Medium"
+msgstr "Mediu"
+
+msgid "Large"
+msgstr "Mare"
+
+msgid "Bar"
+msgstr "Bară"
+
+msgid "Edge of the screen"
+msgstr "Marginea ecranului"
+
+msgid "Below"
+msgstr "Jos"
+
+msgid "Above"
+msgstr "Sus"
+
+msgid "Apps on the bar"
+msgstr "Aplicațiile pe bară"
+
+msgid "At the start"
+msgstr "La început"
+
+msgid "In the middle"
+msgstr "La mijloc"
+
+msgid "Hide it while it is not used"
+msgstr "Ascunde când nu este folosită"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Duceți indicatorul la marginea ecranului și bara revine."
+
+msgid "Names of the windows"
+msgstr "Numele ferestrelor"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Battery in percent"
+msgstr "Bateria în procente"
+
+msgid "Buttons of the windows"
+msgstr "Butoanele ferestrelor"
+
+msgid "Left"
+msgstr "Stânga"
+
+msgid "Right"
+msgstr "Dreapta"
+
+msgid "Shadows"
+msgstr "Umbre"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Umple jumătate la tragerea spre margine"
+
+msgid "The keyboard follows the pointer"
+msgstr "Tastatura urmează indicatorul"
+
+msgid "A new window opens"
+msgstr "O fereastră nouă apare"
+
+msgid "In steps"
+msgstr "În trepte"
+
+msgid "Where there is room"
+msgstr "Unde e loc"
+
+msgid "At the pointer"
+msgstr "La indicator"
+
+msgid "Corner for messages"
+msgstr "Colțul pentru mesaje"
+
+msgid "Speed of the wheel"
+msgstr "Viteza rotiței"
+
+msgid "Faster when moved quickly"
+msgstr "Mai rapid la mișcare rapidă"
+
+msgid "Time for a double click"
+msgstr "Timpul pentru dublu clic"
+
+msgid "Touchpad rests while typing"
+msgstr "Touchpad inactiv în timpul tastării"
+
+msgid "Both buttons are the middle one"
+msgstr "Ambele butoane țin loc de cel din mijloc"
+
+msgid "Number keys on after login"
+msgstr "Taste numerice active după conectare"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock este"
+
+msgid "Change the language with"
+msgstr "Schimbă limba cu"
+
+msgid "Shortcuts"
+msgstr "Scurtături"
+
+msgid "Choose a program for each of these keys."
+msgstr "Alegeți un program pentru fiecare dintre aceste taste."
+
+msgid "Windows"
+msgstr "Ferestre"
+
+msgid "Workspaces and screens"
+msgstr "Spații de lucru și ecrane"
+
+msgid "Fill the screen, or hide"
+msgstr "Pe tot ecranul sau ascunde"
+
+msgid "Go to the window beside"
+msgstr "Treci la fereastra de alături"
+
+msgid "Go to a workspace"
+msgstr "Mergi la un spațiu de lucru"
+
+msgid "Take the window to a workspace"
+msgstr "Du fereastra în alt spațiu de lucru"
+
+msgid "Go to the next screen"
+msgstr "Treci la ecranul următor"
+
+msgid "Send the window to the next screen"
+msgstr "Trimite fereastra la ecranul următor"
+
+msgid "Nothing"
+msgstr "Nimic"
+
+msgid "Warmth"
+msgstr "Căldura culorilor"
+
+msgid "Night light in the evening"
+msgstr "Lumină de noapte seara"
+
+msgid "Dark mode in the evening"
+msgstr "Mod întunecat seara"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Seara ține de la 18:00 la 6:00."
+
+msgid "Name of this computer"
+msgstr "Numele acestui calculator"
+
+msgid "Stage"
+msgstr "Scenă"
+
+msgid "Picture held"
+msgstr "Imagine înghețată"
+
+msgid "Swap two screens"
+msgstr "Schimbă două ecrane între ele"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Scena este ecranul la care privesc ceilalți. Bara, pictogramele și mesajele nu apar pe el, iar imaginea lui poate sta pe loc."
+
+msgid "Dark mode"
+msgstr "Mod întunecat"
+
+msgid "On"
+msgstr "Pornit"
+
+msgid "Off"
+msgstr "Oprit"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Screenshot"
+msgstr "Captură de ecran"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Lock"
+msgstr "Blochează"
+
+msgid "Brightness"
+msgstr "Luminozitate"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Indisponibil"
+
+msgid "Power"
+msgstr "Energie"
+
+msgid "Saving"
+msgstr "Economic"
+
+msgid "Balanced"
+msgstr "Echilibrat"
+
+msgid "Fast"
+msgstr "Rapid"
+
+msgid "Just closed"
+msgstr "Închise recent"
+
+msgid "Timer"
+msgstr "Cronometru"
+
+msgid "Focus"
+msgstr "Concentrare"
+
+msgid "It counts down on the bar"
+msgstr "Numără invers pe bară"
+
+msgid "Time is up"
+msgstr "Timpul a expirat"
+
+msgid "Keep these programs as a nest"
+msgstr "Păstrează programele ca un cuib"
+
+msgid "Try it out without installing it"
+msgstr "Încercați fără instalare"
+
+msgid "Animations"
+msgstr "Animații"
+
+msgid "Night light"
+msgstr "Lumină de noapte"
+
+msgid "Health"
+msgstr "Starea sistemului"
+
+msgid "Record"
+msgstr "Înregistrează"
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "Copy text"
+msgstr "Copiază textul"
+
+msgid "The battery is almost empty"
+msgstr "Bateria este aproape goală"
+
+msgid "Plug the computer in soon."
+msgstr "Conectați în curând încărcătorul."
+
+msgid "Guest"
+msgstr "Oaspete"
+
+msgid "No password needed"
+msgstr "Nu e nevoie de parolă"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "Unlock"
+msgstr "Deblochează"
+
+msgid "Log in"
+msgstr "Conectare"
+
+msgid "Good morning"
+msgstr "Bună dimineața"
+
+msgid "Good afternoon"
+msgstr "Bună ziua"
+
+msgid "Good evening"
+msgstr "Bună seara"
+
+msgid "AI programs"
+msgstr "Programe cu IA"
+
+msgid "Let AI programs control this computer"
+msgstr "Permite programelor cu IA să controleze calculatorul"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Se conectează prin MCP. Fără acordul dvs. nu pot schimba nimic."
+
+msgid "Copy the connection"
+msgstr "Copiază conexiunea"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Lipiți-o în setările MCP ale programului cu IA."
+
+msgid "What it may do by itself"
+msgstr "Ce are voie să facă singur"
+
+msgid "Stop it now"
+msgstr "Oprește acum"
+
+msgid "Ask first"
+msgstr "Întreabă întâi"
+
+msgid "It asks you before everything that it does."
+msgstr "Vă întreabă înainte de tot ce face."
+
+msgid "Helper"
+msgstr "Ajutor"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Folosește singur desktopul și întreabă înainte de a instala ceva."
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "De asemenea, instalează și actualizează singur. Întreabă mereu înainte de a elimina ceva."
+
+msgid "Until {}."
+msgstr "Până la {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock este activat"
+
+msgid "Notifications"
+msgstr "Notificări"
+
+msgid "Airplane mode"
+msgstr "Mod avion"
+
+msgid "Do not disturb"
+msgstr "Nu deranjați"
+
+msgid "No notifications"
+msgstr "Nicio notificare"
+
+msgid "Checking…"
+msgstr "Se verifică…"
+
+msgid "Same as now"
+msgstr "La fel ca acum"
+
+msgid "This file cannot be shown here"
+msgstr "Acest fișier nu poate fi afișat aici"
+
+msgid "The password is wrong. Try again."
+msgstr "Parola este greșită. Încercați din nou."
+
+msgid "Apps change after you log in again"
+msgstr "Aplicațiile se schimbă după o nouă conectare"
+
+msgid "New window"
+msgstr "Fereastră nouă"
+
+msgid "Keep on the bar"
+msgstr "Fixează pe bară"
+
+msgid "Remove from the bar"
+msgstr "Scoate de pe bară"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "No open windows"
+msgstr "Nicio fereastră deschisă"
+
+msgid "Settings"
+msgstr "Setări"
+
+msgid "Size of everything on the screen"
+msgstr "Mărimea a tot ce e pe ecran"
+
+msgid "Printers"
+msgstr "Imprimante"
+
+msgid "Files"
+msgstr "Fișiere"
+
+msgid "Updates"
+msgstr "Actualizări"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Only in this version"
+msgstr "Doar în această versiune"
+
+msgid "Only in the file of today"
+msgstr "Doar în fișierul de azi"
+
+msgid "It did not work: {}"
+msgstr "Nu a mers: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Pentru asta e nevoie de întregul Undora OS, pachetul „undora”. Aici este instalat doar desktopul lui."
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "Not now"
+msgstr "Nu acum"
+
+msgid "Installing {} …"
+msgstr "Se instalează {} …"
+
+msgid "{} is ready"
+msgstr "Gata: {}"
+
+msgid "There is no network"
+msgstr "Nu există rețea"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Selectați întâi textul, apoi apăsați din nou tastele"
+
+msgid "Text copied"
+msgstr "Text copiat"
+
+msgid "Nothing was copied yet"
+msgstr "Încă nu s-a copiat nimic"
+
+msgid "No text was found there"
+msgstr "Acolo nu s-a găsit niciun text"
+
+msgid "Color copied"
+msgstr "Culoare copiată"
+
+msgid "Picture saved and copied"
+msgstr "Imagine salvată și copiată"
+
+msgid "Recording saved"
+msgstr "Înregistrare salvată"
+
+msgid "Send to a phone"
+msgstr "Trimite la un telefon"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Scanați cu camera telefonului"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Ambele trebuie să fie în aceeași rețea. Merge o singură dată, timp de 10 minute."
+
+msgid "“{}” was sent"
+msgstr "S-a trimis „{}”"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}” este un program pentru Windows. Undora poate deschide multe dintre ele cu Wine, care are nevoie de circa 1 GB.\n\nDeschideți doar programe de la persoane de încredere."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Ca să scrieți în {}, mai e nevoie de un program. Îl instalați?"
+
+msgid "Undora tools"
+msgstr "Instrumente Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Alegeți o parolă nouă. Apoi sistemul o cere pe cea veche."
+
+msgid "The password is changed"
+msgstr "Parola a fost schimbată"
+
+msgid "The same again"
+msgstr "Încă o dată"
+
+msgid "The two passwords are not the same"
+msgstr "Cele două parole nu sunt la fel"
+
+msgid "Continue"
+msgstr "Continuă"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Nu există conexiune la internet. Conectați calculatorul, apoi încercați din nou."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Discul este plin. Ștergeți fișierele de care nu mai aveți nevoie, apoi încercați din nou."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "O altă instalare sau actualizare încă rulează. Încercați din nou peste câteva minute."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Discul nu a putut fi citit sau scris. Conectați-l din nou, apoi mai încercați o dată."
+
+msgid "What the system says"
+msgstr "Ce spune sistemul"
+
+msgid "Choose a password first"
+msgstr "Alegeți întâi o parolă"

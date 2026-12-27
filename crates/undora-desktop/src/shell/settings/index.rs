@@ -158,7 +158,7 @@ impl Shell {
                 show_drawing(ui, self.turn(place, sign), drawing);
                 let text = rect(place.min.x + 44.0, place.min.y, place.width() - 50.0, 34.0);
                 let style = TextStyle::new(13.5).max_lines(1);
-                self.write(ui, self.turn(place, text), self.say(*word), style, color);
+                self.label(ui, self.turn(place, text), self.say(*word), style, color);
                 if r.clicked {
                     chosen = Some(*page);
                 }

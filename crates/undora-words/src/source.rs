@@ -65,6 +65,47 @@ impl Set {
     }
 }
 
+impl Set {
+    /// Files with names in all languages of their own, such as those of programs, that lack one of ours. `form`
+    /// is how it stands there, with `{}` for the language.
+    pub fn nameless(&self, root: &Path, files: &[(&str, &str)]) -> Result<Vec<String>, String> {
+        let mut all = Vec::new();
+        for file in self.files(root)?.iter().filter(|file| !file.ends_with(self.template)) {
+            let code = file.file_stem().unwrap_or_default().to_string_lossy();
+            for (path, form) in files {
+                let path = root.join(path);
+                let is_folder = path.is_dir();
+                let inside = std::fs::read_dir(&path).into_iter().flatten().flatten().map(|file| file.path());
+                let names = if is_folder { inside.collect() } else { vec![path] };
+                for name in names {
+                    let text = read(&name)?;
+                    let whole = text.matches(&form.replace("{}", "de")).count();
+                    if whole > 0 && text.matches(&form.replace("{}", &code)).count() != whole {
+                        all.push(format!("{}: {code}", name.display()));
+                    }
+                }
+            }
+        }
+        Ok(all)
+    }
+
+    /// What is not translated yet: the file and the text.
+    pub fn gaps(&self, root: &Path) -> Result<Vec<String>, String> {
+        let mut gaps = Vec::new();
+        for file in self.files(root)? {
+            if file.ends_with(self.template) {
+                continue;
+            }
+            let name = file.file_name().unwrap_or_default().display();
+            let all: HashMap<String, String> = entries(&read(&file)?).into_iter().collect();
+            let texts = self.texts(root)?;
+            let open = texts.iter().filter(|text| !all.get(*text).is_some_and(|own| fits(text, own)));
+            gaps.extend(open.map(|text| format!("{name}: {text}")));
+        }
+        Ok(gaps)
+    }
+}
+
 /// With the ends of lines of Unix, whatever Git has made of them.
 fn read(file: &Path) -> Result<String, String> {
     let text = std::fs::read_to_string(file).map_err(|error| format!("{}: {error}", file.display()))?;

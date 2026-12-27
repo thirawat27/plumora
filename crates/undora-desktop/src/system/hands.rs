@@ -5,6 +5,7 @@ use crate::setting::Place::{First, More};
 use crate::setting::{self, About, Kind, Label, Limits, Setting, Then, settings};
 use crate::shell::{Act, Page};
 use crate::words::Word;
+use undora_shared::files::{text_of, write_whole};
 
 /// What Caps Lock can be, in the words of the keyboard rules and for people.
 pub const CAPS: [(&str, Label); 4] = [
@@ -227,16 +228,15 @@ impl Hands {
         let Some(folder) = home(".config/labwc") else { return };
         let written = std::fs::create_dir_all(&folder).and_then(|()| {
             let own = folder.join("rc.xml");
-            let there = std::fs::read_to_string(&own).unwrap_or_default();
-            // Somebody who writes this file does not want it to be replaced.
-            if there.is_empty() || there.contains(OURS) {
-                std::fs::write(&own, self.window_settings(&style))?;
+            // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
+            if text_of(&own).is_ok_and(|there| there.is_empty() || there.contains(OURS)) {
+                write_whole(&own, self.window_settings(&style).as_bytes())?;
             }
             let file = folder.join("environment");
-            let there = std::fs::read_to_string(&file).unwrap_or_default();
+            let there = text_of(&file)?;
             let options = KEYBOARD.iter().find_map(|file| std::fs::read_to_string(file).ok());
             let options = own_options(&options.unwrap_or_default());
-            std::fs::write(&file, with_block(&there, &self.environment(&style, &options)))
+            write_whole(&file, with_block(&there, &self.environment(&style, &options)).as_bytes())
         });
         if let Err(error) = written {
             eprintln!("the settings of the mouse and the keyboard were not kept: {error}");

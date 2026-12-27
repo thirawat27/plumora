@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+
+msgid "In a row"
+msgstr "В редица"
+
+msgid "One at a time"
+msgstr "По един"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Ъгълът на екрана отваря всички прозорци"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Преместете показалеца в горния ляв ъгъл."
+
+msgid "Faster pictures in games"
+msgstr "По-бързо изображение в игрите"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Игра на цял екран вече не го изчаква. Изображението може да се накъса."
+
+msgid "Frosted glass"
+msgstr "Матирано стъкло"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Колкото по-прозрачни са лентата и панелите, толкова повече тапетът прозира през тях."
+
+msgid "Accent color from the wallpaper"
+msgstr "Цвят за акценти според тапета"
+
+msgid "Open the apps of the last time again"
+msgstr "Отваряне на приложенията от последния път"
+
+msgid "Start menu"
+msgstr "Меню „Старт“"
+
+msgid "Panel with switches and calendar"
+msgstr "Панел с превключватели и календар"
+
+msgid "All windows"
+msgstr "Всички прозорци"
+
+msgid "Next window"
+msgstr "Следващ прозорец"
+
+msgid "Fill a half or a quarter"
+msgstr "Запълване на половина или четвърт"
+
+msgid "Let a window float"
+msgstr "Плаващ прозорец"
+
+msgid "Put a window aside, show it again"
+msgstr "Прибиране и връщане на прозорец"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Draw on a screenshot"
+msgstr "Рисуване върху снимка на екрана"
+
+msgid "Pick a color from the screen"
+msgstr "Избор на цвят от екрана"
+
+msgid "Emoji"
+msgstr "Емоджи"
+
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Поправяне на сгрешен клавиатурен език"
+
+msgid "Open window"
+msgstr "Отворен прозорец"
+
+msgid "Used last"
+msgstr "Скорошни"
+
+msgid "Search apps, files and settings"
+msgstr "Търсене на приложения, файлове и настройки"
+
+msgid "Nothing found"
+msgstr "Няма намерено"
+
+msgid "Favorites"
+msgstr "Любими"
+
+msgid "All apps"
+msgstr "Всички приложения"
+
+msgid "Office"
+msgstr "Офис"
+
+msgid "Media"
+msgstr "Мултимедия"
+
+msgid "Tools"
+msgstr "Инструменти"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Log out"
+msgstr "Изход"
+
+msgid "Sleep"
+msgstr "Приспиване"
+
+msgid "Restart"
+msgstr "Рестартиране"
+
+msgid "Shut down"
+msgstr "Изключване"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Connected"
+msgstr "Свързано"
+
+msgid "Not connected"
+msgstr "Не е свързано"
+
+msgid "Personal"
+msgstr "Лични"
+
+msgid "Personalize"
+msgstr "Персонализиране"
+
+msgid "Light mode"
+msgstr "Светъл режим"
+
+msgid "Devices"
+msgstr "Устройства"
+
+msgid "Display"
+msgstr "Екран"
+
+msgid "Connections"
+msgstr "Връзки"
+
+msgid "Care and tools"
+msgstr "Грижа и инструменти"
+
+msgid "About"
+msgstr "Относно"
+
+msgid "Security"
+msgstr "Сигурност"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "Memory"
+msgstr "Памет"
+
+msgid "Free on the disk"
+msgstr "Свободно на диска"
+
+msgid "Battery"
+msgstr "Батерия"
+
+msgid "Accessibility"
+msgstr "Достъпност"
+
+msgid "Mouse and touchpad"
+msgstr "Мишка и тъчпад"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Phones and devices"
+msgstr "Телефони и устройства"
+
+msgid "Apps"
+msgstr "Приложения"
+
+msgid "Storage"
+msgstr "Съхранение"
+
+msgid "Resources"
+msgstr "Ресурси"
+
+msgid "Date and time"
+msgstr "Дата и час"
+
+msgid "Account"
+msgstr "Профил"
+
+msgid "Privacy"
+msgstr "Поверителност"
+
+msgid "Accent color"
+msgstr "Цвят за акценти"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Известията чакат в панела. Спешните пак се показват."
+
+msgid "Show messages for"
+msgstr "Показване на известия за"
+
+msgid "System sounds"
+msgstr "Системни звуци"
+
+msgid "Text size"
+msgstr "Размер на текста"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "За текста в програмите. За да уголемите всичко, отидете в „Екран“."
+
+msgid "Pointer size"
+msgstr "Размер на показалеца"
+
+msgid "High contrast"
+msgstr "Висок контраст"
+
+msgid "Click a screen to change it."
+msgstr "Щракнете върху екран, за да го промените."
+
+msgid "Use this screen"
+msgstr "Използване на екрана"
+
+msgid "Resolution"
+msgstr "Разделителна способност"
+
+msgid "Rotation"
+msgstr "Завъртане"
+
+msgid "Position"
+msgstr "Позиция"
+
+msgid "To the left"
+msgstr "Наляво"
+
+msgid "To the right"
+msgstr "Надясно"
+
+msgid "Mirror on every screen"
+msgstr "Еднакъв образ на всички екрани"
+
+msgid "Keep these screens as they are?"
+msgstr "Да останат ли екраните така?"
+
+msgid "Keep"
+msgstr "Запазване"
+
+msgid "Undo"
+msgstr "Отмяна"
+
+msgid "Play on"
+msgstr "Звук през"
+
+msgid "Listen with"
+msgstr "Запис от"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Volume of each app"
+msgstr "Сила на звука по приложения"
+
+msgid "Pointer speed"
+msgstr "Скорост на показалеца"
+
+msgid "Left-handed"
+msgstr "За лява ръка"
+
+msgid "Natural scrolling"
+msgstr "Естествено превъртане"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "При естествено превъртане страницата следва пръстите ви, както на телефон."
+
+msgid "Tap the touchpad to click"
+msgstr "Докосване на тъчпада за щракване"
+
+msgid "Languages of the keyboard"
+msgstr "Езици на клавиатурата"
+
+msgid "Super+Space changes between them."
+msgstr "Със Super+Space се превключва между тях."
+
+msgid "Speed of a held key"
+msgstr "Скорост при задържан клавиш"
+
+msgid "Time until a held key repeats"
+msgstr "Забавяне преди повторение"
+
+msgid "Connect my devices"
+msgstr "Свързване на моите устройства"
+
+msgid "Pair, send files, find a phone"
+msgstr "Сдвояване, пращане на файлове, намиране"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Инсталирайте KDE Connect на телефона или другия компютър в същата мрежа. Тогава известия, файлове и копиран текст се разменят между тях шифровани."
+
+msgid "Turn the screen off after"
+msgstr "Изгасване на екрана след"
+
+msgid "Lock after"
+msgstr "Заключване след"
+
+msgid "Sleep after"
+msgstr "Приспиване след"
+
+msgid "Never"
+msgstr "Никога"
+
+msgid "min"
+msgstr "мин"
+
+msgid "Web pages"
+msgstr "Уеб страници"
+
+msgid "E-mail"
+msgstr "Е-поща"
+
+msgid "Pictures"
+msgstr "Снимки"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Text files"
+msgstr "Текстови файлове"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Отваряне при вход"
+
+msgid "Trash"
+msgstr "Кошче"
+
+msgid "Share resources by itself"
+msgstr "Автоматично разпределяне на ресурсите"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Приложението отпред е с предимство, скритите отстъпват и връщат памет, когато не достига. При слаба батерия се пести енергия."
+
+msgid "All running programs"
+msgstr "Всички работещи програми"
+
+msgid "Set the clock from the internet"
+msgstr "Сверяване на часовника през интернет"
+
+msgid "Time zone"
+msgstr "Часова зона"
+
+msgid "Change the password"
+msgstr "Смяна на паролата"
+
+msgid "Remember recent files"
+msgstr "Помнене на скорошните файлове"
+
+msgid "Remember what was copied"
+msgstr "Помнене на копираното"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Само на този компютър. Изключването изтрива и вече запазеното."
+
+msgid "Firewall"
+msgstr "Защитна стена"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Никой в мрежата не достига до програма на този компютър, освен ако не отворите порта ѝ."
+
+msgid "Computer"
+msgstr "Компютър"
+
+msgid "Find a setting"
+msgstr "Търсене на настройка"
+
+msgid "Wallpaper"
+msgstr "Тапет"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Избор на снимка"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Round corners"
+msgstr "Заоблени ъгли"
+
+msgid "Solid bar and panels"
+msgstr "Плътност на лентата и панелите"
+
+msgid "Outline of the clock"
+msgstr "Контур на часовника"
+
+msgid "Clock on the desktop"
+msgstr "Часовник на работния плот"
+
+msgid "12-hour clock"
+msgstr "12-часов формат"
+
+msgid "Date on the desktop"
+msgstr "Дата на работния плот"
+
+msgid "Date on the bar"
+msgstr "Дата в лентата"
+
+msgid "Search"
+msgstr "Търсене"
+
+msgid "More options"
+msgstr "Още опции"
+
+msgid "Make your own form"
+msgstr "Съставете собствен вид"
+
+msgid "Weekday"
+msgstr "Ден от седмицата"
+
+msgid "Month"
+msgstr "Месец"
+
+msgid "Year"
+msgstr "Година"
+
+msgid "Order"
+msgstr "Ред"
+
+msgid "Between them"
+msgstr "Разделител"
+
+msgid "Two digits for days and months"
+msgstr "Две цифри за ден и месец"
+
+msgid "Seconds on the bar"
+msgstr "Секунди в лентата"
+
+msgid "The week starts on"
+msgstr "Седмицата започва в"
+
+msgid "Numbers of the weeks"
+msgstr "Номера на седмиците"
+
+msgid "Years"
+msgstr "Летоброене"
+
+msgid "When the lid closes"
+msgstr "При затваряне на капака"
+
+msgid "The power button"
+msgstr "Бутонът за захранване"
+
+msgid "Magnifier"
+msgstr "Лупа"
+
+msgid "Delete trash after 30 days"
+msgstr "Изчистване на кошчето след 30 дни"
+
+msgid "Variable refresh rate"
+msgstr "Променлива честота на опресняване"
+
+msgid "Log me in without a password"
+msgstr "Вход без парола"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Само след стартиране на компютъра. Който го включи, може да чете файловете ви."
+
+msgid "Other people"
+msgstr "Други потребители"
+
+msgid "My picture"
+msgstr "Моята снимка"
+
+msgid "Back to the usual look"
+msgstr "Връщане към обичайния вид"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Цветовете, тапетът, лентата, часовникът и прозорците стават както в първия ден."
+
+msgid "Pointer color"
+msgstr "Цвят на показалеца"
+
+msgid "Hue"
+msgstr "Оттенък"
+
+msgid "Saturation"
+msgstr "Наситеност"
+
+msgid "Lightness"
+msgstr "Светлота"
+
+msgid "Color code"
+msgstr "Код на цвета"
+
+msgid "Multitasking"
+msgstr "Многозадачност"
+
+msgid "Arrange windows"
+msgstr "Подреждане на прозорците"
+
+msgid "Freely"
+msgstr "Свободно"
+
+msgid "In halves"
+msgstr "На половини"
+
+msgid "One large"
+msgstr "Един голям"
+
+msgid "Gap between windows"
+msgstr "Разстояние между прозорците"
+
+msgid "Solidity of other windows"
+msgstr "Плътност на другите прозорци"
+
+msgid "Colored frame"
+msgstr "Цветна рамка"
+
+msgid "Number of workspaces"
+msgstr "Брой работни пространства"
+
+msgid "Swipe with three fingers"
+msgstr "Плъзгане с три пръста"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T променя това. Super+стрелките местят подреден прозорец, Super+F го пуска да плава."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S прибира прозорец настрани, Super+S го извиква на всяко работно пространство и пак го скрива."
+
+msgid "Each screen has its own workspaces"
+msgstr "Всеки екран има свои работни пространства"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Сменя се само екранът с показалеца. Super+` отива на следващия екран, Super+O праща там прозорец."
+
+msgid "Made by"
+msgstr "Създадено от"
+
+msgid "Desktop"
+msgstr "Работен плот"
+
+msgid "One color"
+msgstr "Един цвят"
+
+msgid "Background color"
+msgstr "Цвят на фона"
+
+msgid "How the picture fits"
+msgstr "Напасване на снимката"
+
+msgid "Fills the screen"
+msgstr "Запълва екрана"
+
+msgid "Seen as a whole"
+msgstr "Вижда се цялата"
+
+msgid "Darker"
+msgstr "По-тъмна"
+
+msgid "Next picture after"
+msgstr "Следваща снимка след"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Снимките идват от папката на вашата собствена снимка."
+
+msgid "Icons on the desktop"
+msgstr "Икони на работния плот"
+
+msgid "Hidden"
+msgstr "Скрити"
+
+msgid "Home folder"
+msgstr "Домашна папка"
+
+msgid "Open"
+msgstr "Отваряне"
+
+msgid "Open with another app"
+msgstr "Отваряне с друго приложение"
+
+msgid "Trust it and open"
+msgstr "Доверяване и отваряне"
+
+msgid "Rename"
+msgstr "Преименуване"
+
+msgid "Move to trash"
+msgstr "Преместване в кошчето"
+
+msgid "Empty the trash"
+msgstr "Изпразване на кошчето"
+
+msgid "Eject"
+msgstr "Изваждане"
+
+msgid "Properties"
+msgstr "Свойства"
+
+msgid "Use the icons of Xfce"
+msgstr "Използване на иконите на Xfce"
+
+msgid "Small"
+msgstr "Малки"
+
+msgid "Medium"
+msgstr "Средни"
+
+msgid "Large"
+msgstr "Големи"
+
+msgid "Bar"
+msgstr "Лента"
+
+msgid "Edge of the screen"
+msgstr "Ръб на екрана"
+
+msgid "Below"
+msgstr "Долу"
+
+msgid "Above"
+msgstr "Горе"
+
+msgid "Apps on the bar"
+msgstr "Приложения в лентата"
+
+msgid "At the start"
+msgstr "В началото"
+
+msgid "In the middle"
+msgstr "По средата"
+
+msgid "Hide it while it is not used"
+msgstr "Скриване, докато не се ползва"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Преместете показалеца до ръба на екрана и тя се връща."
+
+msgid "Names of the windows"
+msgstr "Имена на прозорците"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Battery in percent"
+msgstr "Батерия в проценти"
+
+msgid "Buttons of the windows"
+msgstr "Бутони на прозорците"
+
+msgid "Left"
+msgstr "Отляво"
+
+msgid "Right"
+msgstr "Отдясно"
+
+msgid "Shadows"
+msgstr "Сенки"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Половин екран при влачене до ръба"
+
+msgid "The keyboard follows the pointer"
+msgstr "Клавиатурата следва показалеца"
+
+msgid "A new window opens"
+msgstr "Нов прозорец се отваря"
+
+msgid "In steps"
+msgstr "Стъпаловидно"
+
+msgid "Where there is room"
+msgstr "Където има място"
+
+msgid "At the pointer"
+msgstr "При показалеца"
+
+msgid "Corner for messages"
+msgstr "Ъгъл за известия"
+
+msgid "Speed of the wheel"
+msgstr "Скорост на колелцето"
+
+msgid "Faster when moved quickly"
+msgstr "По-бързо при бързо движение"
+
+msgid "Time for a double click"
+msgstr "Време за двойно щракване"
+
+msgid "Touchpad rests while typing"
+msgstr "Тъчпадът почива при писане"
+
+msgid "Both buttons are the middle one"
+msgstr "Двата бутона заедно са средният"
+
+msgid "Number keys on after login"
+msgstr "Цифровият блок е включен след вход"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock е"
+
+msgid "Change the language with"
+msgstr "Смяна на езика с"
+
+msgid "Shortcuts"
+msgstr "Клавишни комбинации"
+
+msgid "Choose a program for each of these keys."
+msgstr "Изберете програма за всеки от тези клавиши."
+
+msgid "Windows"
+msgstr "Прозорци"
+
+msgid "Workspaces and screens"
+msgstr "Работни пространства и екрани"
+
+msgid "Fill the screen, or hide"
+msgstr "Запълване на екрана или скриване"
+
+msgid "Go to the window beside"
+msgstr "Към съседния прозорец"
+
+msgid "Go to a workspace"
+msgstr "Към работно пространство"
+
+msgid "Take the window to a workspace"
+msgstr "Отнасяне на прозореца в пространство"
+
+msgid "Go to the next screen"
+msgstr "Към следващия екран"
+
+msgid "Send the window to the next screen"
+msgstr "Пращане на прозореца на следващия екран"
+
+msgid "Nothing"
+msgstr "Нищо"
+
+msgid "Warmth"
+msgstr "Топлина"
+
+msgid "Night light in the evening"
+msgstr "Нощна светлина вечер"
+
+msgid "Dark mode in the evening"
+msgstr "Тъмен режим вечер"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Вечерта е от 18:00 до 6:00 часа."
+
+msgid "Name of this computer"
+msgstr "Име на този компютър"
+
+msgid "Stage"
+msgstr "Сцена"
+
+msgid "Picture held"
+msgstr "Замразен образ"
+
+msgid "Swap two screens"
+msgstr "Размяна на два екрана"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Сцената е екранът, който другите гледат. Лентата, иконите и известията не са на него, а образът му може да стои неподвижен."
+
+msgid "Dark mode"
+msgstr "Тъмен режим"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Изкл."
+
+msgid "Language"
+msgstr "Език"
+
+msgid "Screenshot"
+msgstr "Снимка на екрана"
+
+msgid "Volume"
+msgstr "Сила на звука"
+
+msgid "Lock"
+msgstr "Заключване"
+
+msgid "Brightness"
+msgstr "Яркост"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Не е налично"
+
+msgid "Power"
+msgstr "Захранване"
+
+msgid "Saving"
+msgstr "Икономичен"
+
+msgid "Balanced"
+msgstr "Балансиран"
+
+msgid "Fast"
+msgstr "Бърз"
+
+msgid "Just closed"
+msgstr "Току-що затворени"
+
+msgid "Timer"
+msgstr "Таймер"
+
+msgid "Focus"
+msgstr "Фокус"
+
+msgid "It counts down on the bar"
+msgstr "Отброява в лентата"
+
+msgid "Time is up"
+msgstr "Времето изтече"
+
+msgid "Keep these programs as a nest"
+msgstr "Запазване на тези програми като гнездо"
+
+msgid "Try it out without installing it"
+msgstr "Изпробване без инсталиране"
+
+msgid "Animations"
+msgstr "Анимации"
+
+msgid "Night light"
+msgstr "Нощна светлина"
+
+msgid "Health"
+msgstr "Състояние"
+
+msgid "Record"
+msgstr "Запис"
+
+msgid "Stop"
+msgstr "Спиране"
+
+msgid "Copy text"
+msgstr "Копиране на текст"
+
+msgid "The battery is almost empty"
+msgstr "Батерията е почти празна"
+
+msgid "Plug the computer in soon."
+msgstr "Скоро включете компютъра в захранването."
+
+msgid "Guest"
+msgstr "Гост"
+
+msgid "No password needed"
+msgstr "Не е нужна парола"
+
+msgid "Password"
+msgstr "Парола"
+
+msgid "Unlock"
+msgstr "Отключване"
+
+msgid "Log in"
+msgstr "Вход"
+
+msgid "Good morning"
+msgstr "Добро утро"
+
+msgid "Good afternoon"
+msgstr "Добър ден"
+
+msgid "Good evening"
+msgstr "Добър вечер"
+
+msgid "AI programs"
+msgstr "Програми с ИИ"
+
+msgid "Let AI programs control this computer"
+msgstr "Програмите с ИИ да управляват този компютър"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Свързват се чрез MCP. Без вашето „да“ не могат да променят нищо."
+
+msgid "Copy the connection"
+msgstr "Копиране на връзката"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Поставете я в настройките за MCP на вашата програма с ИИ."
+
+msgid "What it may do by itself"
+msgstr "Какво може да прави сама"
+
+msgid "Stop it now"
+msgstr "Спиране сега"
+
+msgid "Ask first"
+msgstr "Първо пита"
+
+msgid "It asks you before everything that it does."
+msgstr "Пита ви преди всичко, което прави."
+
+msgid "Helper"
+msgstr "Помощник"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Сама използва работния плот и пита, преди да инсталира нещо."
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Освен това сама инсталира и обновява. Преди да премахне нещо, винаги пита."
+
+msgid "Until {}."
+msgstr "До {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock е включен"
+
+msgid "Notifications"
+msgstr "Известия"
+
+msgid "Airplane mode"
+msgstr "Самолетен режим"
+
+msgid "Do not disturb"
+msgstr "Не безпокойте"
+
+msgid "No notifications"
+msgstr "Няма известия"
+
+msgid "Checking…"
+msgstr "Проверяване…"
+
+msgid "Same as now"
+msgstr "Същото като сега"
+
+msgid "This file cannot be shown here"
+msgstr "Този файл не може да се покаже тук"
+
+msgid "The password is wrong. Try again."
+msgstr "Грешна парола. Опитайте пак."
+
+msgid "Apps change after you log in again"
+msgstr "Приложенията се сменят след нов вход"
+
+msgid "New window"
+msgstr "Нов прозорец"
+
+msgid "Keep on the bar"
+msgstr "Закачане в лентата"
+
+msgid "Remove from the bar"
+msgstr "Махане от лентата"
+
+msgid "Close"
+msgstr "Затваряне"
+
+msgid "No open windows"
+msgstr "Няма отворени прозорци"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Size of everything on the screen"
+msgstr "Размер на всичко на екрана"
+
+msgid "Printers"
+msgstr "Принтери"
+
+msgid "Files"
+msgstr "Файлове"
+
+msgid "Updates"
+msgstr "Обновления"
+
+msgid "Copy"
+msgstr "Копиране"
+
+msgid "Only in this version"
+msgstr "Само в тази версия"
+
+msgid "Only in the file of today"
+msgstr "Само в днешния файл"
+
+msgid "It did not work: {}"
+msgstr "Не се получи: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Нужна е цялата Undora OS, пакетът „undora“. Тук е инсталиран само нейният работен плот."
+
+msgid "Install"
+msgstr "Инсталиране"
+
+msgid "Not now"
+msgstr "Не сега"
+
+msgid "Installing {} …"
+msgstr "Инсталиране на {} …"
+
+msgid "{} is ready"
+msgstr "Готово: {}"
+
+msgid "There is no network"
+msgstr "Няма мрежа"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Първо изберете текста, после натиснете клавишите отново"
+
+msgid "Text copied"
+msgstr "Текстът е копиран"
+
+msgid "Nothing was copied yet"
+msgstr "Още нищо не е копирано"
+
+msgid "No text was found there"
+msgstr "Там не беше открит текст"
+
+msgid "Color copied"
+msgstr "Цветът е копиран"
+
+msgid "Picture saved and copied"
+msgstr "Изображението е запазено и копирано"
+
+msgid "Recording saved"
+msgstr "Записът е запазен"
+
+msgid "Send to a phone"
+msgstr "Изпращане към телефон"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Сканирайте това с камерата на телефона"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Двете трябва да са в една мрежа. Важи еднократно, за 10 минути."
+
+msgid "“{}” was sent"
+msgstr "„{}“ е изпратено"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ е програма за Windows. Undora може да отвори много от тях с Wine, за който трябва около 1 GB.\n\nОтваряйте само програми от хора, на които вярвате."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "За да пишете на {}, е нужна още една програма. Да се инсталира ли?"
+
+msgid "Undora tools"
+msgstr "Инструменти на Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Изберете нова парола. След това системата ще иска старата."
+
+msgid "The password is changed"
+msgstr "Паролата е сменена"
+
+msgid "The same again"
+msgstr "Повторете паролата"
+
+msgid "The two passwords are not the same"
+msgstr "Двете пароли не съвпадат"
+
+msgid "Continue"
+msgstr "Напред"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Няма връзка с интернет. Свържете компютъра и опитайте пак."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Дискът е пълен. Изтрийте файлове, които вече не ви трябват, и опитайте пак."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Друго инсталиране или обновяване още тече. Опитайте пак след няколко минути."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Дискът не можа да бъде прочетен или записан. Включете го отново и опитайте пак."
+
+msgid "What the system says"
+msgstr "Какво казва системата"
+
+msgid "Choose a password first"
+msgstr "Първо изберете парола"

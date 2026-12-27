@@ -43,6 +43,12 @@ pub enum Word {
     PasswordAgain,
     NotTheSame,
     Continue,
+    NoInternet,
+    DiskIsFull,
+    IsBusy,
+    DiskIsGone,
+    SystemSays,
+    ChoosePassword,
 }
 
 impl Word {
@@ -72,13 +78,19 @@ impl Word {
             Self::NeedInput => ["To type in {}, one more program is needed. Install it?", "ต้องลงโปรแกรมเพิ่มอีกหนึ่งตัวจึงจะพิมพ์ภาษา {} ได้ ติดตั้งเลยไหม", "للكتابة بلغة {} يلزم برنامج إضافي. هل تريد تثبيته؟", "Um {} zu schreiben, fehlt noch ein Programm. Installieren?", "Para escribir en {} hace falta otro programa. ¿Instalarlo?", "Pour écrire en {}, il faut un programme de plus. L’installer ?", "Untuk mengetik {} perlu satu program lagi. Pasang?", "Per scrivere in {} serve un altro programma. Installarlo?", "{}を入力するには、追加のプログラムが必要です。インストールしますか？", "{}를 입력하려면 프로그램이 하나 더 필요합니다. 설치할까요?", "Para escrever em {} falta um programa. Instalar?", "Для ввода на языке {} нужна ещё одна программа. Установить?", "Để gõ {} cần thêm một chương trình. Cài đặt?", "输入{}需要再安装一个程序。要安装吗？"],
             Self::Center => ["Undora tools", "เครื่องมือ Undora", "أدوات Undora", "Undora-Werkzeuge", "Herramientas de Undora", "Outils Undora", "Alat Undora", "Strumenti di Undora", "Undora ツール", "Undora 도구", "Ferramentas do Undora", "Инструменты Undora", "Công cụ Undora", "Undora 工具"],
             Self::ChangePassword => ["Change the password", "เปลี่ยนรหัสผ่าน", "تغيير كلمة المرور", "Passwort ändern", "Cambiar la contraseña", "Changer le mot de passe", "Ubah kata sandi", "Cambia la password", "パスワードを変更", "암호 바꾸기", "Mudar a senha", "Сменить пароль", "Đổi mật khẩu", "更改密码"],
-            Self::NewPassword => ["Choose a new password. After that the system asks for the old one.", "ตั้งรหัสผ่านใหม่ แล้วระบบจะถามรหัสผ่านเดิม", "اختر كلمة مرور جديدة. بعدها يطلب النظام القديمة.", "Wählen Sie ein neues Passwort. Danach fragt das System nach dem alten.", "Elija una contraseña nueva. Después el sistema pedirá la anterior.", "Choisissez un nouveau mot de passe. Le système demandera ensuite l’ancien.", "Pilih kata sandi baru. Setelah itu sistem meminta yang lama.", "Scelga una nuova password. Poi il sistema chiederà quella vecchia.", "新しいパスワードを決めてください。次に今のパスワードを尋ねます。", "새 암호를 정하세요. 그다음 시스템이 이전 암호를 묻습니다.", "Escolha uma senha nova. Depois o sistema pede a antiga.", "Выберите новый пароль. Затем система спросит старый.", "Chọn mật khẩu mới. Sau đó hệ thống sẽ hỏi mật khẩu cũ.", "请设置新密码，随后系统会要求输入旧密码。"],
+            Self::NewPassword => ["Choose a new password. After that the system asks for the old one.", "ตั้งรหัสผ่านใหม่ แล้วระบบจะถามรหัสผ่านเดิม", "اختر كلمة مرور جديدة. بعدها يطلب النظام القديمة.", "Wählen Sie ein neues Passwort. Danach fragt das System nach dem alten.", "Elija una contraseña nueva. Después el sistema pedirá la anterior.", "Choisissez un nouveau mot de passe. Le système demandera ensuite l’ancien.", "Pilih kata sandi baru. Setelah itu sistem meminta yang lama.", "Scegli una nuova password. Poi il sistema chiederà quella vecchia.", "新しいパスワードを決めてください。次に今のパスワードを尋ねます。", "새 암호를 정하세요. 그다음 시스템이 이전 암호를 묻습니다.", "Escolha uma senha nova. Depois o sistema pede a antiga.", "Выберите новый пароль. Затем система спросит старый.", "Chọn mật khẩu mới. Sau đó hệ thống sẽ hỏi mật khẩu cũ.", "请设置新密码，随后系统会要求输入旧密码。"],
             Self::PasswordChanged => ["The password is changed", "เปลี่ยนรหัสผ่านแล้ว", "تم تغيير كلمة المرور", "Das Passwort ist geändert", "La contraseña ha cambiado", "Le mot de passe est changé", "Kata sandi sudah diubah", "La password è cambiata", "パスワードを変更しました", "암호를 바꿨습니다", "A senha foi mudada", "Пароль изменён", "Đã đổi mật khẩu", "密码已更改"],
             Self::MyPicture => ["My picture", "รูปของฉัน", "صورتي", "Mein Bild", "Mi imagen", "Mon image", "Gambar saya", "La mia immagine", "自分の写真", "내 사진", "Minha imagem", "Моя картинка", "Ảnh của tôi", "我的头像"],
             Self::Password => ["Password", "รหัสผ่าน", "كلمة المرور", "Passwort", "Contraseña", "Mot de passe", "Kata sandi", "Password", "パスワード", "암호", "Senha", "Пароль", "Mật khẩu", "密码"],
             Self::PasswordAgain => ["The same again", "พิมพ์ซ้ำอีกครั้ง", "مرة أخرى", "Noch einmal", "Otra vez", "Encore une fois", "Sekali lagi", "Ancora una volta", "もう一度", "한 번 더", "Mais uma vez", "Ещё раз", "Nhập lại", "再输入一次"],
             Self::NotTheSame => ["The two passwords are not the same", "รหัสผ่านสองช่องไม่ตรงกัน", "كلمتا المرور غير متطابقتين", "Die beiden Passwörter sind verschieden", "Las dos contraseñas no coinciden", "Les deux mots de passe sont différents", "Kedua kata sandi tidak sama", "Le due password non coincidono", "2 つのパスワードが一致しません", "두 암호가 다릅니다", "As duas senhas são diferentes", "Пароли не совпадают", "Hai mật khẩu không giống nhau", "两次输入的密码不一致"],
             Self::Continue => ["Continue", "ดำเนินการต่อ", "متابعة", "Weiter", "Continuar", "Continuer", "Lanjutkan", "Continua", "続ける", "계속", "Continuar", "Продолжить", "Tiếp tục", "继续"],
+            Self::NoInternet => ["There is no connection to the internet. Connect the computer, then try again.", "เชื่อมต่ออินเทอร์เน็ตไม่ได้ ต่อเครือข่ายก่อนแล้วลองใหม่", "لا يوجد اتصال بالإنترنت. صِل الحاسوب بالشبكة ثم أعد المحاولة.", "Keine Verbindung zum Internet. Verbinden Sie den Computer und versuchen Sie es noch einmal.", "No hay conexión a internet. Conecte el equipo e inténtelo de nuevo.", "Pas de connexion à internet. Connectez l’ordinateur, puis réessayez.", "Tidak ada sambungan internet. Sambungkan komputer, lalu coba lagi.", "Non c’è connessione a internet. Collega il computer e riprova.", "インターネットに接続していません。接続してからもう一度試してください。", "인터넷에 연결되어 있지 않습니다. 연결한 뒤 다시 시도하세요.", "Não há conexão com a internet. Conecte o computador e tente de novo.", "Нет подключения к интернету. Подключите компьютер и попробуйте снова.", "Không có kết nối internet. Hãy kết nối máy rồi thử lại.", "没有连接到互联网。请先联网，然后重试。"],
+            Self::DiskIsFull => ["The disk is full. Delete files that you no longer need, then try again.", "ดิสก์เต็ม ลบไฟล์ที่ไม่ใช้แล้วก่อน แล้วลองใหม่", "القرص ممتلئ. احذف الملفات التي لا تحتاج إليها ثم أعد المحاولة.", "Der Datenträger ist voll. Löschen Sie Dateien, die Sie nicht mehr brauchen, und versuchen Sie es noch einmal.", "El disco está lleno. Borre los archivos que no necesite e inténtelo de nuevo.", "Le disque est plein. Supprimez les fichiers inutiles, puis réessayez.", "Disk penuh. Hapus file yang tidak diperlukan, lalu coba lagi.", "Il disco è pieno. Elimina i file che non servono e riprova.", "ディスクがいっぱいです。いらないファイルを消してからもう一度試してください。", "디스크가 가득 찼습니다. 필요 없는 파일을 지운 뒤 다시 시도하세요.", "O disco está cheio. Apague arquivos de que não precisa e tente de novo.", "Диск заполнен. Удалите ненужные файлы и попробуйте снова.", "Đĩa đã đầy. Hãy xóa những tệp không cần nữa rồi thử lại.", "磁盘已满。请删除不需要的文件，然后重试。"],
+            Self::IsBusy => ["Another installation or update is still running. Try again in some minutes.", "มีการติดตั้งหรืออัปเดตอื่นทำงานอยู่ รอสักครู่แล้วลองใหม่", "لا يزال تثبيت أو تحديث آخر جاريًا. أعد المحاولة بعد بضع دقائق.", "Eine andere Installation oder Aktualisierung läuft noch. Versuchen Sie es in einigen Minuten noch einmal.", "Otra instalación o actualización sigue en marcha. Inténtelo de nuevo en unos minutos.", "Une autre installation ou mise à jour est en cours. Réessayez dans quelques minutes.", "Pemasangan atau pembaruan lain masih berjalan. Coba lagi beberapa menit lagi.", "Un’altra installazione o un aggiornamento è ancora in corso. Riprova tra qualche minuto.", "別のインストールか更新がまだ動いています。数分後にもう一度試してください。", "다른 설치나 업데이트가 아직 진행 중입니다. 몇 분 뒤에 다시 시도하세요.", "Outra instalação ou atualização ainda está em andamento. Tente de novo em alguns minutos.", "Ещё идёт другая установка или обновление. Попробуйте снова через несколько минут.", "Một lượt cài đặt hoặc cập nhật khác vẫn đang chạy. Hãy thử lại sau vài phút.", "另一个安装或更新仍在进行，请过几分钟再试。"],
+            Self::DiskIsGone => ["The disk could not be read or written. Plug it in again, then try once more.", "อ่านหรือเขียนดิสก์ไม่ได้ ถอดแล้วเสียบใหม่ จากนั้นลองอีกครั้ง", "تعذّرت القراءة من القرص أو الكتابة عليه. أعد توصيله ثم حاول مجددًا.", "Der Datenträger ließ sich nicht lesen oder beschreiben. Stecken Sie ihn neu an und versuchen Sie es noch einmal.", "No se pudo leer o escribir en el disco. Vuelva a conectarlo e inténtelo otra vez.", "Impossible de lire ou d’écrire sur le disque. Rebranchez-le, puis réessayez.", "Disk tidak dapat dibaca atau ditulis. Colokkan lagi, lalu coba sekali lagi.", "Il disco non può essere letto o scritto. Ricollegalo e riprova.", "ディスクを読み書きできませんでした。接続し直してからもう一度試してください。", "디스크를 읽거나 쓸 수 없습니다. 다시 연결한 뒤 한 번 더 시도하세요.", "Não foi possível ler ou gravar no disco. Conecte-o de novo e tente outra vez.", "Не удалось прочитать диск или записать на него. Подключите его заново и попробуйте ещё раз.", "Không đọc hoặc ghi được đĩa. Hãy cắm lại rồi thử lần nữa.", "无法读写磁盘。请重新插入，然后再试一次。"],
+            Self::SystemSays => ["What the system says", "ข้อความจากระบบ", "ما يقوله النظام", "Was das System meldet", "Lo que dice el sistema", "Ce que dit le système", "Pesan dari sistem", "Che cosa dice il sistema", "システムのメッセージ", "시스템 메시지", "O que o sistema diz", "Сообщение системы", "Thông báo của hệ thống", "系统信息"],
+            Self::ChoosePassword => ["Choose a password first", "ตั้งรหัสผ่านก่อน", "اختر كلمة مرور أولًا", "Wählen Sie zuerst ein Passwort", "Elija primero una contraseña", "Choisissez d’abord un mot de passe", "Pilih kata sandi dahulu", "Scegli prima una password", "先にパスワードを決めてください", "먼저 암호를 정하세요", "Escolha primeiro uma senha", "Сначала придумайте пароль", "Hãy đặt mật khẩu trước", "请先设置密码"],
         }
     }
 
@@ -121,6 +133,11 @@ fn index(locale: &str) -> usize {
     LANGUAGES.iter().position(|known| *known == language).unwrap_or(0)
 }
 
+/// A text whose place for something is empty, as a name: `Its reason: ` becomes `Its reason`.
+pub fn without_place(text: &str) -> String {
+    text.trim().trim_end_matches([':', '：', ' ', '\u{a0}']).to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -129,6 +146,14 @@ mod tests {
     fn a_locale_finds_its_words() {
         assert_eq!([index("th_TH.UTF-8"), index("zh_CN.UTF-8"), index("C"), index("")], [1, 13, 0, 0]);
         assert_eq!(Word::Sent.all()[1].replacen("{}", "ก.txt", 1), "ส่ง “ก.txt” แล้ว");
+    }
+
+    #[test]
+    fn a_word_without_its_place_is_a_name() {
+        for text in Word::Failed.all() {
+            let name = without_place(&text.replacen("{}", "", 1));
+            assert!(!name.is_empty() && !name.ends_with([':', '：', ' ', '\u{a0}']), "{name}");
+        }
     }
 
     #[test]
@@ -148,6 +173,12 @@ mod tests {
             Password,
             PasswordAgain,
             NotTheSame,
+            NoInternet,
+            DiskIsFull,
+            IsBusy,
+            DiskIsGone,
+            SystemSays,
+            ChoosePassword,
         ] {
             assert!(word.all().iter().all(|text| !text.contains("{}") && !text.is_empty()), "{word:?}");
         }

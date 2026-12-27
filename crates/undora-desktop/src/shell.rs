@@ -445,6 +445,11 @@ impl Shell {
         write(ui, place, text, style, color, if self.language.starts_right() { 1.0 } else { 0.0 });
     }
 
+    /// Such a line with the name of something of ours.
+    pub fn label(&self, ui: &mut Ui, place: Rect, text: &str, style: TextStyle, color: Color) {
+        label(ui, place, text, style, color, if self.language.starts_right() { 1.0 } else { 0.0 });
+    }
+
     /// `there` is 1 when the view has fully come.
     fn view(&mut self, view: View, ui: &mut Ui, there: f32) {
         type Draw = fn(&mut Shell, &mut Ui);

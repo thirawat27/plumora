@@ -104,10 +104,15 @@ fn width(page: &Page) -> f32 {
         _ if page.rows.is_empty() => 440.0,
         _ if page.rows.iter().any(|row| !row.file.is_empty()) => 940.0,
         _ if page.is_table() => 680.0,
-        Way::Doors if page.rows.len() < 4 => 560.0,
+        Way::Facts | Way::Doors if is_alone(page) => 560.0,
         Way::Facts | Way::Doors => 780.0,
         Way::One | Way::Several => 640.0,
     }
+}
+
+/// Whether the few cards of a page stand below each other.
+fn is_alone(page: &Page) -> bool {
+    matches!(page.way, Way::Facts | Way::Doors) && !page.is_table() && page.rows.len() < 4
 }
 
 /// About how high it is, until it is drawn for the first time and that is known.
@@ -236,6 +241,12 @@ impl Shell {
         first.map_or((480.0, 200.0), |asked| (width(&asked.page), asked.height))
     }
 
+    /// How much a page can hold on this screen, from its first line to its buttons.
+    fn highest_page(&self) -> f32 {
+        let screen = self.screen.1 as f32 - BAR_ZONE - self.board_height() - 2.0 * MARGIN;
+        HIGHEST.min(screen) - 2.0 * EDGE
+    }
+
     pub(super) fn show_asked(&mut self, ui: &mut Ui) {
         // While it goes away it looks as it was.
         if self.open != Some(View::Page)
@@ -308,7 +319,7 @@ impl Shell {
                 }
             }
         }
-        let is_free = ui.ctx.focus().is_none();
+        let is_free = ui.ctx.focus().is_none() && page.way != Way::Doors;
         if is_free && done.is_none() && ui.ctx.input.take_key(Key::Enter) && page.enter {
             *done = Some(if page.yes.is_empty() { Done::Close } else { Done::Answer(asked.answer("yes")) });
         }
@@ -388,7 +399,9 @@ impl Shell {
             }
         }
         let bold = TextStyle::new(18.0).weight(Weight::Bold);
-        let head = if page.head.is_empty() { &page.title } else { &page.head };
+        // In a form the head says why it has come back.
+        let is_back = !page.fields.is_empty() && page.mark != Mark::None && !page.head.is_empty();
+        let head = if page.head.is_empty() || is_back { &page.title } else { &page.head };
         let wide = area.width();
         let mut top = self.lines(ui, area, area.min.y + 72.0, wide, head, bold, Some(color), Some(0.5));
         if !page.text.is_empty() {
@@ -399,10 +412,10 @@ impl Shell {
             // A few lines look well in the middle; more of them are easier to read from one side.
             let side = (high < style.size * 1.42 * 4.6).then_some(0.5);
             let below = self.fields_height(asked) + if has_buttons(page) { BUTTON + GAP } else { 0.0 };
-            // What is longer than the window can be rolled.
-            let most = HIGHEST.min(self.size_in(View::Page, f32::MAX).1 as f32) - 2.0 * EDGE;
-            let room = (area.max.y - below - top).max(40.0);
-            if high > most - below - (top - area.min.y) || (asked.since.is_some() && high > room + 1.0) {
+            // What is longer than the highest window can be rolled.
+            let most = self.highest_page() - below - (top - area.min.y);
+            if high > most {
+                let room = (area.max.y - below - top).max(40.0);
                 let window = rect(area.min.x, top, wide, room);
                 ui.at(Id::new("text"), window, |ui| {
                     Scroll::vertical().height(room).show(ui, |ui| {
@@ -416,6 +429,19 @@ impl Shell {
                 self.lines(ui, area, top, wide, &page.text, style, Some(color), side);
             }
             top += high;
+        }
+        if is_back {
+            let small = TextStyle::new(13.5).weight(Weight::Medium);
+            let wide = area.width() - 62.0;
+            let high = self.lines(ui, Rect::ZERO, 0.0, wide, &page.head, small, None, None);
+            let ground = rect(area.min.x, top + 10.0, area.width(), high + 20.0);
+            let tone = tone(ui, page.mark);
+            ui.painter().fill(ground, 12.0, tone.fade(0.16));
+            let sign = rect(ground.min.x + 14.0, ground.center().y - 11.0, 22.0, 22.0);
+            show_mark(ui, self.turn(ground, sign), page.mark);
+            let text = self.turn(ground, rect(ground.min.x + 48.0, ground.min.y, wide, high));
+            self.lines(ui, text, ground.min.y + 11.0, wide, &page.head, small, Some(color), None);
+            top = ground.max.y;
         }
         if page.busy {
             let bar = rect(area.min.x, top + GAP, area.width(), 6.0);
@@ -521,25 +547,23 @@ impl Shell {
         all.retain(|(_, label, _)| !label.is_empty());
         let count = all.len() + page.more.len();
         let part = (room.width() + 10.0) / count.max(1) as f32 - 10.0;
-        // On a small page the buttons fill the row, and all of them are equally wide on every page.
-        let wide = if room.width() > 640.0 {
-            let labels = all
-                .iter()
-                .map(|(_, label, _)| *label)
-                .chain(page.more.iter().map(|(_, label)| label.as_str()));
-            labels.map(|label| width_of(ui, label, &style, 400.0) + 40.0).fold(140.0, f32::max).min(part)
-        } else {
-            part
-        };
-        let mut places: Vec<(&str, &str, bool, f32)> = Vec::new();
-        for (index, (word, label)) in page.more.iter().enumerate() {
-            places.push((word, label, false, room.min.x + (wide + 10.0) * index as f32));
+        let labels =
+            page.more.iter().map(|(_, label)| label.as_str()).chain(all.iter().map(|(_, label, _)| *label));
+        let needs: Vec<f32> = labels.map(|label| width_of(ui, label, &style, 400.0) + 24.0).collect();
+        let widths = widths_of_buttons(&needs, room.width(), part);
+        let mut places: Vec<(&str, &str, bool, f32, f32)> = Vec::new();
+        let mut left = room.min.x;
+        for ((word, label), wide) in page.more.iter().zip(&widths) {
+            places.push((word, label, false, left, *wide));
+            left += wide + 10.0;
         }
-        for (index, (word, label, is_main)) in all.iter().rev().enumerate() {
-            places.push((word, label, *is_main, room.max.x - wide - (wide + 10.0) * index as f32));
+        let mut right = room.max.x;
+        for ((word, label, is_main), wide) in all.iter().zip(&widths[page.more.len()..]).rev() {
+            places.push((word, label, *is_main, right - wide, *wide));
+            right -= wide + 10.0;
         }
         let mut clicked = None;
-        for (word, label, is_main, left) in places {
+        for (word, label, is_main, left, wide) in places {
             let place = self.turn(room, rect(left, room.min.y, wide, room.height()));
             let (r, ink) = tile(ui, ("button", word), place, is_main);
             write(ui, place.shrink(4.0), label, style, ink, 0.5);
@@ -551,6 +575,17 @@ impl Shell {
             *done = Some(if word == "no" { Done::Close } else { Done::Answer(asked.answer(&word)) });
         }
     }
+}
+
+/// How wide the buttons are for what is written on them. On a small page they fill the row, and all of them
+/// are equally wide where that is enough for the longest.
+fn widths_of_buttons(needs: &[f32], room: f32, part: f32) -> Vec<f32> {
+    let longest = needs.iter().copied().fold(0.0, f32::max);
+    if longest <= part {
+        let wide = if room > 640.0 { (longest + 16.0).max(140.0).min(part) } else { part };
+        return vec![wide; needs.len()];
+    }
+    share_width(needs, part)
 }
 
 enum Done {
@@ -844,6 +879,47 @@ mod tests {
     }
 
     #[test]
+    fn a_text_is_seen_to_its_end() {
+        let shell = Shell { screen: (1366, 768), still: true, ..Shell::default() };
+        assert!(shell.highest_page() > 500.0, "the room is that of the screen");
+        // It broke into another line only where the bar for scrolling took its room.
+        let text = "The programs of the folder are installed. A restore point is made before it happens.";
+        let program = Program::new("end");
+        for letters in 1..=text.len() {
+            let page = Page { text: text[..letters].to_string(), ..question(Way::Facts, Vec::new()) };
+            let mut shell = Shell { screen: (1366, 768), still: true, ..Shell::default() };
+            shell.add_page(page, program.place.clone());
+            shell.follow_pages();
+            let mut ctx = Context::new(alovira::text::TextEngine::new());
+            for _ in 0..3 {
+                frame(&mut shell, &mut ctx, View::Page, Vec::new());
+            }
+            assert!(shell.size(View::Page).1 < 400);
+        }
+    }
+
+    #[test]
+    fn the_arrows_go_from_door_to_door() {
+        let program = Program::new("doors");
+        // Two beside each other in one group, and the next group below.
+        let (mut shell, mut ctx) = open(question(Way::Doors, rows(4)), &program);
+        press(&mut shell, &mut ctx, &[Key::Down, Key::Right, Key::Down, Key::Left, Key::Enter]);
+        let answer = Answer::from_text(&program.hears().unwrap()).unwrap();
+        assert_eq!((answer.button.as_str(), answer.rows), ("row", vec!["id2".to_string()]));
+    }
+
+    #[test]
+    fn a_long_word_on_a_button_gets_room() {
+        assert_eq!(widths_of_buttons(&[80.0, 100.0], 392.0, 191.0), [191.0, 191.0]);
+        assert_eq!(widths_of_buttons(&[80.0, 100.0], 700.0, 345.0), [140.0, 140.0]);
+        let widths = widths_of_buttons(&[80.0, 260.0], 392.0, 191.0);
+        assert!(widths[1] >= 260.0 && widths[0] >= 80.0 && (widths[0] + widths[1] - 382.0).abs() < 0.1);
+        // Where there is no room for all, each gives a part.
+        let widths = widths_of_buttons(&[300.0, 300.0], 392.0, 191.0);
+        assert!((widths[0] + widths[1] - 382.0).abs() < 0.1);
+    }
+
+    #[test]
     fn every_page_fits_on_every_screen_in_every_language() {
         let program = Program::new("fits");
         let long = "A long text that needs more than one line on every screen that there is. ".repeat(4);
@@ -868,7 +944,9 @@ mod tests {
             question(Way::Doors, rows(13)),
             table(3),
             table(60),
-            Page { fields, ..question(Way::Facts, Vec::new()) },
+            Page { fields: fields.clone(), ..question(Way::Facts, Vec::new()) },
+            Page { mark: Mark::Care, head: long.clone(), fields, ..question(Way::Facts, Vec::new()) },
+            Page { mark: Mark::Bad, head: long.clone(), ..question(Way::Facts, rows(1)) },
             Page { busy: true, ..question(Way::Facts, Vec::new()) },
         ];
         for language in 0..LANGUAGES.len() {

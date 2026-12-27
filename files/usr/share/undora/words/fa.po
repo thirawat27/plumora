@@ -985,6 +985,12 @@ msgstr "به‌روزرسانی‌ها"
 msgid "Copy"
 msgstr "کپی"
 
+msgid "Only in this version"
+msgstr "فقط در این نسخه"
+
+msgid "Only in the file of today"
+msgstr "فقط در پروندهٔ کنونی"
+
 msgid "It did not work: {}"
 msgstr "انجام نشد: {}"
 
@@ -1062,3 +1068,21 @@ msgstr "دو گذرواژه یکسان نیستند"
 
 msgid "Continue"
 msgstr "ادامه"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "اتصال اینترنت نیست. رایانه را وصل کنید و دوباره امتحان کنید."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "دیسک پر است. پرونده‌های غیرضروری را پاک کنید و دوباره امتحان کنید."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "نصب یا به‌روزرسانی دیگری هنوز در جریان است. چند دقیقهٔ دیگر دوباره امتحان کنید."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "خواندن یا نوشتن روی دیسک ممکن نشد. دوباره وصلش کنید و باز امتحان کنید."
+
+msgid "What the system says"
+msgstr "پیام سامانه"
+
+msgid "Choose a password first"
+msgstr "نخست گذرواژه‌ای برگزینید"

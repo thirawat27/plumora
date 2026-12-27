@@ -1,0 +1,1088 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
+
+msgid "In a row"
+msgstr "På rad"
+
+msgid "One at a time"
+msgstr "Én om gangen"
+
+msgid "Corner of the screen opens all windows"
+msgstr "Skjermhjørnet åpner alle vinduer"
+
+msgid "Move the pointer into the upper left corner."
+msgstr "Flytt pekeren til øvre venstre hjørne."
+
+msgid "Faster pictures in games"
+msgstr "Raskere bilde i spill"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Et spill i fullskjerm venter ikke lenger på skjermen. Det kan oppstå brudd i bildet."
+
+msgid "Frosted glass"
+msgstr "Frostet glass"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Jo mindre dekkende linjen og panelene er, desto mer skinner bakgrunnsbildet gjennom."
+
+msgid "Accent color from the wallpaper"
+msgstr "Aksentfarge fra bakgrunnsbildet"
+
+msgid "Open the apps of the last time again"
+msgstr "Åpne appene fra sist igjen"
+
+msgid "Start menu"
+msgstr "Startmeny"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel med brytere og kalender"
+
+msgid "All windows"
+msgstr "Alle vinduer"
+
+msgid "Next window"
+msgstr "Neste vindu"
+
+msgid "Fill a half or a quarter"
+msgstr "Fyll en halvdel eller en fjerdedel"
+
+msgid "Let a window float"
+msgstr "La et vindu sveve"
+
+msgid "Put a window aside, show it again"
+msgstr "Legg et vindu til side, vis det igjen"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Tegn på et skjermbilde"
+
+msgid "Pick a color from the screen"
+msgstr "Hent en farge fra skjermen"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Skjermtastatur"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Rett opp feil tastaturspråk"
+
+msgid "Open window"
+msgstr "Åpent vindu"
+
+msgid "Used last"
+msgstr "Sist brukt"
+
+msgid "Search apps, files and settings"
+msgstr "Søk i apper, filer og innstillinger"
+
+msgid "Nothing found"
+msgstr "Ingenting funnet"
+
+msgid "Favorites"
+msgstr "Favoritter"
+
+msgid "All apps"
+msgstr "Alle apper"
+
+msgid "Office"
+msgstr "Kontor"
+
+msgid "Media"
+msgstr "Medier"
+
+msgid "Tools"
+msgstr "Verktøy"
+
+msgid "System"
+msgstr "System"
+
+msgid "Log out"
+msgstr "Logg ut"
+
+msgid "Sleep"
+msgstr "Hvilemodus"
+
+msgid "Restart"
+msgstr "Start på nytt"
+
+msgid "Shut down"
+msgstr "Slå av"
+
+msgid "Network"
+msgstr "Nettverk"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Not connected"
+msgstr "Ikke tilkoblet"
+
+msgid "Personal"
+msgstr "Personlig"
+
+msgid "Personalize"
+msgstr "Tilpass"
+
+msgid "Light mode"
+msgstr "Lys modus"
+
+msgid "Devices"
+msgstr "Enheter"
+
+msgid "Display"
+msgstr "Skjerm"
+
+msgid "Connections"
+msgstr "Tilkoblinger"
+
+msgid "Care and tools"
+msgstr "Stell og verktøy"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Security"
+msgstr "Sikkerhet"
+
+msgid "Processor"
+msgstr "Prosessor"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Free on the disk"
+msgstr "Ledig på disken"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Accessibility"
+msgstr "Tilgjengelighet"
+
+msgid "Mouse and touchpad"
+msgstr "Mus og styreflate"
+
+msgid "Keyboard"
+msgstr "Tastatur"
+
+msgid "Phones and devices"
+msgstr "Telefoner og enheter"
+
+msgid "Apps"
+msgstr "Apper"
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "Resources"
+msgstr "Ressurser"
+
+msgid "Date and time"
+msgstr "Dato og klokkeslett"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Privacy"
+msgstr "Personvern"
+
+msgid "Accent color"
+msgstr "Aksentfarge"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Meldinger venter i panelet. Viktige vises likevel."
+
+msgid "Show messages for"
+msgstr "Vis meldinger i"
+
+msgid "System sounds"
+msgstr "Systemlyder"
+
+msgid "Text size"
+msgstr "Tekststørrelse"
+
+msgid "For the text in programs. To make everything larger, use Display."
+msgstr "For teksten i programmer. Gjør alt større under Skjerm."
+
+msgid "Pointer size"
+msgstr "Pekerstørrelse"
+
+msgid "High contrast"
+msgstr "Høy kontrast"
+
+msgid "Click a screen to change it."
+msgstr "Klikk på en skjerm for å endre den."
+
+msgid "Use this screen"
+msgstr "Bruk denne skjermen"
+
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgid "Rotation"
+msgstr "Rotasjon"
+
+msgid "Position"
+msgstr "Plassering"
+
+msgid "To the left"
+msgstr "Til venstre"
+
+msgid "To the right"
+msgstr "Til høyre"
+
+msgid "Mirror on every screen"
+msgstr "Samme bilde på alle skjermer"
+
+msgid "Keep these screens as they are?"
+msgstr "Beholde skjermene slik?"
+
+msgid "Keep"
+msgstr "Behold"
+
+msgid "Undo"
+msgstr "Angre"
+
+msgid "Play on"
+msgstr "Spill av på"
+
+msgid "Listen with"
+msgstr "Lytt med"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Volume of each app"
+msgstr "Volum for hver app"
+
+msgid "Pointer speed"
+msgstr "Pekerhastighet"
+
+msgid "Left-handed"
+msgstr "Venstrehendt"
+
+msgid "Natural scrolling"
+msgstr "Naturlig rulling"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Med naturlig rulling følger siden fingrene, som på en telefon."
+
+msgid "Tap the touchpad to click"
+msgstr "Trykk på styreflaten for å klikke"
+
+msgid "Languages of the keyboard"
+msgstr "Språk på tastaturet"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Mellomrom bytter mellom dem."
+
+msgid "Speed of a held key"
+msgstr "Hastighet for nedholdt tast"
+
+msgid "Time until a held key repeats"
+msgstr "Tid før en nedholdt tast gjentas"
+
+msgid "Connect my devices"
+msgstr "Koble til enhetene mine"
+
+msgid "Pair, send files, find a phone"
+msgstr "Koble sammen, send filer, finn en telefon"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Installer KDE Connect på telefonen eller den andre datamaskinen i samme nettverk. Meldinger, filer og kopiert tekst sendes da kryptert mellom dem."
+
+msgid "Turn the screen off after"
+msgstr "Slå av skjermen etter"
+
+msgid "Lock after"
+msgstr "Lås etter"
+
+msgid "Sleep after"
+msgstr "Hvilemodus etter"
+
+msgid "Never"
+msgstr "Aldri"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Nettsider"
+
+msgid "E-mail"
+msgstr "E-post"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Musikk"
+
+msgid "Text files"
+msgstr "Tekstfiler"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Åpne ved innlogging"
+
+msgid "Trash"
+msgstr "Papirkurv"
+
+msgid "Share resources by itself"
+msgstr "Fordel ressurser automatisk"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Appen i forgrunnen går først, skjulte apper viker og frigjør minne når det er lite. Ved lavt batteri spares strøm."
+
+msgid "All running programs"
+msgstr "Alle programmer som kjører"
+
+msgid "Set the clock from the internet"
+msgstr "Still klokken fra internett"
+
+msgid "Time zone"
+msgstr "Tidssone"
+
+msgid "Change the password"
+msgstr "Bytt passord"
+
+msgid "Remember recent files"
+msgstr "Husk nylige filer"
+
+msgid "Remember what was copied"
+msgstr "Husk det som er kopiert"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Bare på denne datamaskinen. Slår du det av, slettes også det som er lagret."
+
+msgid "Firewall"
+msgstr "Brannmur"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Ingen i nettverket når et program på denne datamaskinen med mindre du åpner porten."
+
+msgid "Computer"
+msgstr "Datamaskin"
+
+msgid "Find a setting"
+msgstr "Finn en innstilling"
+
+msgid "Wallpaper"
+msgstr "Bakgrunnsbilde"
+
+msgid "Undora"
+msgstr "Undora"
+
+msgid "Choose a picture"
+msgstr "Velg et bilde"
+
+msgid "Font"
+msgstr "Skrift"
+
+msgid "Round corners"
+msgstr "Runde hjørner"
+
+msgid "Solid bar and panels"
+msgstr "Dekkevne for linje og paneler"
+
+msgid "Outline of the clock"
+msgstr "Omriss av klokken"
+
+msgid "Clock on the desktop"
+msgstr "Klokke på skrivebordet"
+
+msgid "12-hour clock"
+msgstr "12-timersklokke"
+
+msgid "Date on the desktop"
+msgstr "Dato på skrivebordet"
+
+msgid "Date on the bar"
+msgstr "Dato på linjen"
+
+msgid "Search"
+msgstr "Søk"
+
+msgid "More options"
+msgstr "Flere valg"
+
+msgid "Make your own form"
+msgstr "Lag ditt eget format"
+
+msgid "Weekday"
+msgstr "Ukedag"
+
+msgid "Month"
+msgstr "Måned"
+
+msgid "Year"
+msgstr "År"
+
+msgid "Order"
+msgstr "Rekkefølge"
+
+msgid "Between them"
+msgstr "Skilletegn"
+
+msgid "Two digits for days and months"
+msgstr "To sifre for dag og måned"
+
+msgid "Seconds on the bar"
+msgstr "Sekunder på linjen"
+
+msgid "The week starts on"
+msgstr "Uken begynner på"
+
+msgid "Numbers of the weeks"
+msgstr "Ukenumre"
+
+msgid "Years"
+msgstr "Årstall"
+
+msgid "When the lid closes"
+msgstr "Når lokket lukkes"
+
+msgid "The power button"
+msgstr "Av/på-knappen"
+
+msgid "Magnifier"
+msgstr "Forstørrelsesglass"
+
+msgid "Delete trash after 30 days"
+msgstr "Tøm papirkurven etter 30 dager"
+
+msgid "Variable refresh rate"
+msgstr "Variabel oppdateringsfrekvens"
+
+msgid "Log me in without a password"
+msgstr "Logg meg inn uten passord"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Bare etter at datamaskinen er startet. Den som starter den, kan lese filene dine."
+
+msgid "Other people"
+msgstr "Andre brukere"
+
+msgid "My picture"
+msgstr "Mitt bilde"
+
+msgid "Back to the usual look"
+msgstr "Tilbake til vanlig utseende"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Fargene, bakgrunnen, linjen, klokken og vinduene blir slik de var den første dagen."
+
+msgid "Pointer color"
+msgstr "Pekerfarge"
+
+msgid "Hue"
+msgstr "Fargetone"
+
+msgid "Saturation"
+msgstr "Metning"
+
+msgid "Lightness"
+msgstr "Lyshet"
+
+msgid "Color code"
+msgstr "Fargekode"
+
+msgid "Multitasking"
+msgstr "Vinduer og arbeidsområder"
+
+msgid "Arrange windows"
+msgstr "Ordne vinduer"
+
+msgid "Freely"
+msgstr "Fritt"
+
+msgid "In halves"
+msgstr "I halvdeler"
+
+msgid "One large"
+msgstr "Ett stort"
+
+msgid "Gap between windows"
+msgstr "Mellomrom mellom vinduer"
+
+msgid "Solidity of other windows"
+msgstr "Dekkevne for andre vinduer"
+
+msgid "Colored frame"
+msgstr "Farget ramme"
+
+msgid "Number of workspaces"
+msgstr "Antall arbeidsområder"
+
+msgid "Swipe with three fingers"
+msgstr "Sveip med tre fingre"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T endrer dette. Super+piltaster flytter et ordnet vindu, Super+F lar det sveve."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S legger et vindu til side, Super+S henter det til et arbeidsområde og skjuler det igjen."
+
+msgid "Each screen has its own workspaces"
+msgstr "Hver skjerm har egne arbeidsområder"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Bare skjermen med pekeren endres. Super+` går til neste skjerm, Super+O sender et vindu dit."
+
+msgid "Made by"
+msgstr "Laget av"
+
+msgid "Desktop"
+msgstr "Skrivebord"
+
+msgid "One color"
+msgstr "Én farge"
+
+msgid "Background color"
+msgstr "Bakgrunnsfarge"
+
+msgid "How the picture fits"
+msgstr "Bildetilpasning"
+
+msgid "Fills the screen"
+msgstr "Fyller skjermen"
+
+msgid "Seen as a whole"
+msgstr "Hele bildet vises"
+
+msgid "Darker"
+msgstr "Mørkere"
+
+msgid "Next picture after"
+msgstr "Neste bilde etter"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Bildene hentes fra mappen med ditt eget bilde."
+
+msgid "Icons on the desktop"
+msgstr "Ikoner på skrivebordet"
+
+msgid "Hidden"
+msgstr "Skjult"
+
+msgid "Home folder"
+msgstr "Hjemmemappe"
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Open with another app"
+msgstr "Åpne med en annen app"
+
+msgid "Trust it and open"
+msgstr "Stol på filen og åpne"
+
+msgid "Rename"
+msgstr "Gi nytt navn"
+
+msgid "Move to trash"
+msgstr "Flytt til papirkurven"
+
+msgid "Empty the trash"
+msgstr "Tøm papirkurven"
+
+msgid "Eject"
+msgstr "Løs ut"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Use the icons of Xfce"
+msgstr "Bruk ikonene fra Xfce"
+
+msgid "Small"
+msgstr "Liten"
+
+msgid "Medium"
+msgstr "Middels"
+
+msgid "Large"
+msgstr "Stor"
+
+msgid "Bar"
+msgstr "Linje"
+
+msgid "Edge of the screen"
+msgstr "Skjermkant"
+
+msgid "Below"
+msgstr "Nederst"
+
+msgid "Above"
+msgstr "Øverst"
+
+msgid "Apps on the bar"
+msgstr "Apper på linjen"
+
+msgid "At the start"
+msgstr "I starten"
+
+msgid "In the middle"
+msgstr "I midten"
+
+msgid "Hide it while it is not used"
+msgstr "Skjul den når den ikke brukes"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Flytt pekeren til skjermkanten, så kommer den tilbake."
+
+msgid "Names of the windows"
+msgstr "Navn på vinduene"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Battery in percent"
+msgstr "Batteri i prosent"
+
+msgid "Buttons of the windows"
+msgstr "Knappene på vinduene"
+
+msgid "Left"
+msgstr "Venstre"
+
+msgid "Right"
+msgstr "Høyre"
+
+msgid "Shadows"
+msgstr "Skygger"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Fyll en halvdel ved dra til kanten"
+
+msgid "The keyboard follows the pointer"
+msgstr "Tastaturet følger pekeren"
+
+msgid "A new window opens"
+msgstr "Et nytt vindu åpnes"
+
+msgid "In steps"
+msgstr "Forskjøvet"
+
+msgid "Where there is room"
+msgstr "Der det er plass"
+
+msgid "At the pointer"
+msgstr "Ved pekeren"
+
+msgid "Corner for messages"
+msgstr "Hjørne for meldinger"
+
+msgid "Speed of the wheel"
+msgstr "Hastighet på hjulet"
+
+msgid "Faster when moved quickly"
+msgstr "Raskere ved rask bevegelse"
+
+msgid "Time for a double click"
+msgstr "Tid for dobbeltklikk"
+
+msgid "Touchpad rests while typing"
+msgstr "Styreflaten hviler mens du skriver"
+
+msgid "Both buttons are the middle one"
+msgstr "Begge knappene er den midterste"
+
+msgid "Number keys on after login"
+msgstr "Talltaster på etter innlogging"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock er"
+
+msgid "Change the language with"
+msgstr "Bytt språk med"
+
+msgid "Shortcuts"
+msgstr "Snarveier"
+
+msgid "Choose a program for each of these keys."
+msgstr "Velg et program for hver av disse tastene."
+
+msgid "Windows"
+msgstr "Vinduer"
+
+msgid "Workspaces and screens"
+msgstr "Arbeidsområder og skjermer"
+
+msgid "Fill the screen, or hide"
+msgstr "Fyll skjermen eller skjul"
+
+msgid "Go to the window beside"
+msgstr "Gå til vinduet ved siden av"
+
+msgid "Go to a workspace"
+msgstr "Gå til et arbeidsområde"
+
+msgid "Take the window to a workspace"
+msgstr "Ta vinduet med til et arbeidsområde"
+
+msgid "Go to the next screen"
+msgstr "Gå til neste skjerm"
+
+msgid "Send the window to the next screen"
+msgstr "Send vinduet til neste skjerm"
+
+msgid "Nothing"
+msgstr "Ingenting"
+
+msgid "Warmth"
+msgstr "Varme"
+
+msgid "Night light in the evening"
+msgstr "Nattlys om kvelden"
+
+msgid "Dark mode in the evening"
+msgstr "Mørk modus om kvelden"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Kvelden varer fra 18:00 til 6:00."
+
+msgid "Name of this computer"
+msgstr "Navnet på datamaskinen"
+
+msgid "Stage"
+msgstr "Scene"
+
+msgid "Picture held"
+msgstr "Bildet er fryst"
+
+msgid "Swap two screens"
+msgstr "Bytt om to skjermer"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Scenen er skjermen andre ser på. Linjen, ikonene og meldingene holdes unna, og bildet kan stå stille."
+
+msgid "Dark mode"
+msgstr "Mørk modus"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Screenshot"
+msgstr "Skjermbilde"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Lock"
+msgstr "Lås"
+
+msgid "Brightness"
+msgstr "Lysstyrke"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ikke tilgjengelig"
+
+msgid "Power"
+msgstr "Strøm"
+
+msgid "Saving"
+msgstr "Strømsparing"
+
+msgid "Balanced"
+msgstr "Balansert"
+
+msgid "Fast"
+msgstr "Ytelse"
+
+msgid "Just closed"
+msgstr "Nettopp lukket"
+
+msgid "Timer"
+msgstr "Tidtaker"
+
+msgid "Focus"
+msgstr "Fokus"
+
+msgid "It counts down on the bar"
+msgstr "Teller ned på linjen"
+
+msgid "Time is up"
+msgstr "Tiden er ute"
+
+msgid "Keep these programs as a nest"
+msgstr "Behold disse programmene som et reir"
+
+msgid "Try it out without installing it"
+msgstr "Prøv uten å installere"
+
+msgid "Animations"
+msgstr "Animasjoner"
+
+msgid "Night light"
+msgstr "Nattlys"
+
+msgid "Health"
+msgstr "Tilstand"
+
+msgid "Record"
+msgstr "Ta opp"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Copy text"
+msgstr "Kopier tekst"
+
+msgid "The battery is almost empty"
+msgstr "Batteriet er nesten tomt"
+
+msgid "Plug the computer in soon."
+msgstr "Koble til laderen snart."
+
+msgid "Guest"
+msgstr "Gjest"
+
+msgid "No password needed"
+msgstr "Trenger ikke passord"
+
+msgid "Password"
+msgstr "Passord"
+
+msgid "Unlock"
+msgstr "Lås opp"
+
+msgid "Log in"
+msgstr "Logg inn"
+
+msgid "Good morning"
+msgstr "God morgen"
+
+msgid "Good afternoon"
+msgstr "God ettermiddag"
+
+msgid "Good evening"
+msgstr "God kveld"
+
+msgid "AI programs"
+msgstr "KI-programmer"
+
+msgid "Let AI programs control this computer"
+msgstr "La KI-programmer styre denne maskinen"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "De kobler til med MCP. Uten ditt ja kan de ikke endre noe."
+
+msgid "Copy the connection"
+msgstr "Kopier tilkoblingen"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Lim den inn i MCP-innstillingene i KI-programmet ditt."
+
+msgid "What it may do by itself"
+msgstr "Hva det får gjøre selv"
+
+msgid "Stop it now"
+msgstr "Stopp det nå"
+
+msgid "Ask first"
+msgstr "Spør først"
+
+msgid "It asks you before everything that it does."
+msgstr "Det spør deg før alt det gjør."
+
+msgid "Helper"
+msgstr "Hjelper"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Det bruker skrivebordet selv og spør før det installerer noe."
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Det installerer og oppdaterer også selv. Det spør alltid før det fjerner noe."
+
+msgid "Until {}."
+msgstr "Til {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock er på"
+
+msgid "Notifications"
+msgstr "Varsler"
+
+msgid "Airplane mode"
+msgstr "Flymodus"
+
+msgid "Do not disturb"
+msgstr "Ikke forstyrr"
+
+msgid "No notifications"
+msgstr "Ingen varsler"
+
+msgid "Checking…"
+msgstr "Sjekker…"
+
+msgid "Same as now"
+msgstr "Samme som nå"
+
+msgid "This file cannot be shown here"
+msgstr "Denne filen kan ikke vises her"
+
+msgid "The password is wrong. Try again."
+msgstr "Feil passord. Prøv igjen."
+
+msgid "Apps change after you log in again"
+msgstr "Apper byttes når du logger inn igjen"
+
+msgid "New window"
+msgstr "Nytt vindu"
+
+msgid "Keep on the bar"
+msgstr "Fest til linjen"
+
+msgid "Remove from the bar"
+msgstr "Fjern fra linjen"
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "No open windows"
+msgstr "Ingen åpne vinduer"
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "Size of everything on the screen"
+msgstr "Størrelsen på alt på skjermen"
+
+msgid "Printers"
+msgstr "Skrivere"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Updates"
+msgstr "Oppdateringer"
+
+msgid "Copy"
+msgstr "Kopier"
+
+msgid "Only in this version"
+msgstr "Bare i denne versjonen"
+
+msgid "Only in the file of today"
+msgstr "Bare i dagens fil"
+
+msgid "It did not work: {}"
+msgstr "Det gikk ikke: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Dette krever hele Undora OS, pakken «undora». Her er bare skrivebordet installert."
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Not now"
+msgstr "Ikke nå"
+
+msgid "Installing {} …"
+msgstr "Installerer {} …"
+
+msgid "{} is ready"
+msgstr "{} er klar"
+
+msgid "There is no network"
+msgstr "Det er ikke noe nettverk"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Merk teksten først, og trykk så på tastene igjen"
+
+msgid "Text copied"
+msgstr "Teksten er kopiert"
+
+msgid "Nothing was copied yet"
+msgstr "Ingenting er kopiert ennå"
+
+msgid "No text was found there"
+msgstr "Fant ingen tekst der"
+
+msgid "Color copied"
+msgstr "Fargen er kopiert"
+
+msgid "Picture saved and copied"
+msgstr "Bildet er lagret og kopiert"
+
+msgid "Recording saved"
+msgstr "Opptaket er lagret"
+
+msgid "Send to a phone"
+msgstr "Send til en telefon"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skann dette med kameraet på telefonen"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Begge må være i samme nettverk. Virker én gang, i 10 minutter."
+
+msgid "“{}” was sent"
+msgstr "«{}» ble sendt"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» er et program for Windows. Undora kan åpne mange slike med Wine, som krever omtrent 1 GB.\n\nÅpne bare programmer fra folk du stoler på."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "For å skrive på {} trengs ett program til. Vil du installere det?"
+
+msgid "Undora tools"
+msgstr "Undora-verktøy"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Velg et nytt passord. Deretter spør systemet etter det gamle."
+
+msgid "The password is changed"
+msgstr "Passordet er endret"
+
+msgid "The same again"
+msgstr "Det samme igjen"
+
+msgid "The two passwords are not the same"
+msgstr "De to passordene er ikke like"
+
+msgid "Continue"
+msgstr "Fortsett"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Det er ingen forbindelse til internett. Koble til maskinen, og prøv igjen."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disken er full. Slett filer du ikke lenger trenger, og prøv igjen."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "En annen installasjon eller oppdatering kjører fortsatt. Prøv igjen om noen minutter."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Disken kunne ikke leses eller skrives. Koble den til på nytt, og prøv en gang til."
+
+msgid "What the system says"
+msgstr "Det systemet melder"
+
+msgid "Choose a password first"
+msgstr "Velg et passord først"

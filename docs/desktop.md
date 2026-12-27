@@ -255,15 +255,18 @@ Thai and Vietnamese.
 - Chinese, Japanese and Korean get their input method when you choose them.
 - Text in pictures is read in all 14 languages.
 - **More languages** at the end of the list leads to all others of Debian, more than 300 with their countries, such as
-  Hebrew, Hindi, Polish, Ukrainian or Swahili. Undora builds the language, installs the words of Firefox and a dictionary
-  where Debian has them, and sets the usual keyboard. Undora itself speaks these too: Burmese, Chinese (Taiwan), Dutch,
-  Hebrew, Hindi, Khmer, Lao, Malay, Persian, Polish, Turkish and Ukrainian. In the others it is English.
+  Icelandic, Welsh or Zulu. Undora builds the language, installs the words of Firefox and a dictionary where Debian has
+  them, and sets the usual keyboard. Undora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
+  Burmese, Catalan, Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, Georgian, Greek,
+  Gujarati, Hebrew, Hindi, Hungarian, Kannada, Kazakh, Khmer, Lao, Latvian, Lithuanian, Malay, Malayalam, Marathi,
+  Mongolian, Nepali, Norwegian, Persian, Polish, Punjabi, Romanian, Serbian, Sinhala, Slovak, Slovenian, Swahili,
+  Swedish, Tamil, Telugu, Turkish, Ukrainian, Urdu and Uzbek. In the others it is English.
 - **These translations were made by a machine** and no native speaker has read them yet. If a word is wrong or strange,
   please tell the project, or better it yourself as described below.
 - In a terminal, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
 - **Add a language to Undora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
   programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
-  `/usr/local/share/undora/words/` under the code of the language, such as `sw.po`, translate as much as you like, and log
+  `/usr/local/share/undora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
   in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
   as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
   Send it to the project, and everybody gets it.

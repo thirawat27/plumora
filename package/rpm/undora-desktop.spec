@@ -27,16 +27,24 @@ Requires: xdg-desktop-portal-wlr xkeyboard-config
 Requires: libEGL.so.1()(64bit) libvulkan.so.1()(64bit) libwayland-client.so.0()(64bit) libxkbcommon.so.0()(64bit)
 %if 0%{?suse_version}
 # The letters of the languages that Plumora speaks.
-Requires: google-noto-sans-arabic-fonts google-noto-sans-devanagari-fonts google-noto-sans-hebrew-fonts
-Requires: google-noto-sans-khmer-fonts google-noto-sans-lao-fonts google-noto-sans-myanmar-fonts google-noto-sans-thai-fonts
+Requires: google-noto-sans-arabic-fonts google-noto-sans-armenian-fonts google-noto-sans-bengali-fonts
+Requires: google-noto-sans-devanagari-fonts google-noto-sans-georgian-fonts google-noto-sans-gujarati-fonts
+Requires: google-noto-sans-gurmukhi-fonts google-noto-sans-hebrew-fonts google-noto-sans-kannada-fonts
+Requires: google-noto-sans-khmer-fonts google-noto-sans-lao-fonts google-noto-sans-malayalam-fonts
+Requires: google-noto-sans-myanmar-fonts google-noto-sans-sinhala-fonts google-noto-sans-tamil-fonts
+Requires: google-noto-sans-telugu-fonts google-noto-sans-thai-fonts
 # The desktop draws with Vulkan, and lvp does it without a graphics card.
 Requires: Mesa-dri Mesa-libEGL1 gdk-pixbuf-loader-rsvg google-noto-sans-fonts libvulkan_lvp
 Recommends: libvulkan_intel libvulkan_nouveau libvulkan_radeon
 Recommends: MozillaFirefox NetworkManager-connection-editor google-noto-sans-cjk-fonts
 %else
-Requires: google-noto-sans-arabic-vf-fonts google-noto-sans-devanagari-vf-fonts google-noto-sans-hebrew-vf-fonts
-Requires: google-noto-sans-khmer-vf-fonts google-noto-sans-lao-vf-fonts google-noto-sans-myanmar-vf-fonts
-Requires: google-noto-sans-thai-vf-fonts google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
+Requires: google-noto-sans-arabic-vf-fonts google-noto-sans-armenian-vf-fonts google-noto-sans-bengali-vf-fonts
+Requires: google-noto-sans-devanagari-vf-fonts google-noto-sans-georgian-vf-fonts google-noto-sans-gujarati-vf-fonts
+Requires: google-noto-sans-gurmukhi-vf-fonts google-noto-sans-hebrew-vf-fonts google-noto-sans-kannada-vf-fonts
+Requires: google-noto-sans-khmer-vf-fonts google-noto-sans-lao-vf-fonts google-noto-sans-malayalam-vf-fonts
+Requires: google-noto-sans-myanmar-vf-fonts google-noto-sans-sinhala-vf-fonts google-noto-sans-tamil-vf-fonts
+Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts
+Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
 Recommends: firefox galculator google-noto-sans-cjk-vf-fonts nm-connection-editor xarchiver
 %endif
 Recommends: 7zip atril brightnessctl bubblewrap celluloid gammastep gvfs mousepad pavucontrol power-profiles-daemon
