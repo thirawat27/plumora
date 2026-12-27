@@ -29,6 +29,7 @@ impl Shell {
         let page = self.settings.page;
         let own = &mut self.settings;
         match page {
+            Page::Titles | Page::Spaces | Page::Gestures => {}
             Page::Look | Page::Windows => {
                 self.worker.ask("fonts", fonts, |shell, fonts| {
                     if shell.settings.fonts != fonts {

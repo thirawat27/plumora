@@ -31,6 +31,9 @@ const fn about(name: &'static str, word: Word, act: Act, places: &'static [Place
     About { name, word, act, places, then: Then::Nothing }
 }
 
+/// How many choices of a table stand side by side.
+const MOST: usize = 5;
+
 fn yes(on: bool) -> String {
     if on { "yes" } else { "no" }.to_string()
 }
@@ -183,8 +186,15 @@ pub(super) fn abouts() -> impl Iterator<Item = &'static About> {
 }
 
 pub(super) fn about_of(act: Act) -> Option<&'static About> {
-    // Each of these keys has a row, and together they are one setting.
-    let act = if matches!(act, Act::Key(_)) { Act::Key(0) } else { act };
+    // Each of these has a row, and together they are one setting.
+    let act = match act {
+        Act::Key(_) => Act::Key(0),
+        Act::SpaceName(_) => Act::SpaceName(0),
+        Act::Corner(_) => Act::Corner(0),
+        Act::Gesture(_) => Act::Gesture(0),
+        Act::TouchEdge(_) => Act::TouchEdge(0),
+        act => act,
+    };
     abouts().find(|about| about.act == act)
 }
 
@@ -226,10 +236,11 @@ impl Shell {
             }
             Kind::Choice(now, _, names) => {
                 let now = now(all);
-                let name = |label: &Label| match label {
-                    Label::Say(word) => self.name(*word),
-                    Label::Sign(sign) => sign.to_string(),
-                };
+                let name = |label: &Label| self.label_of(label);
+                // More words than fit side by side.
+                if names.len() > MOST {
+                    return Some(Row::List(self.name(word), name(&names[now].1), act));
+                }
                 let choices = names.iter().enumerate();
                 let choices = choices.map(|(index, (_, label))| (name(label), index == now));
                 Row::Pick(word, choices.collect(), act)
@@ -241,6 +252,22 @@ impl Shell {
             // A font or a date has a row of its own.
             Kind::Own(..) => return None,
         })
+    }
+
+    fn label_of(&self, label: &Label) -> String {
+        match label {
+            Label::Say(word) => self.name(*word),
+            Label::Sign(sign) => sign.to_string(),
+        }
+    }
+
+    /// The choices of a table for a list, and which one is now.
+    pub(super) fn labels(&self, act: Act) -> Vec<(String, bool)> {
+        let Some(Kind::Choice(now, _, names)) = find(LOOK, act).map(|setting| &setting.kind) else {
+            return Vec::new();
+        };
+        let now = now(&self.style);
+        names.iter().enumerate().map(|(index, (_, label))| (self.label_of(label), index == now)).collect()
     }
 
     /// Turns a switch or takes a choice, if the row is one of a table. Returns whether it was.

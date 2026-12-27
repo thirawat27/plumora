@@ -1,6 +1,7 @@
 //! How the mouse, the touchpad and the keyboard behave, in the files of labwc.
 
 use super::*;
+use crate::reactions::is_program;
 use crate::setting::Place::{First, More};
 use crate::setting::{self, About, Kind, Label, Limits, Setting, Then, settings};
 use crate::shell::{Act, Page};
@@ -93,11 +94,6 @@ fn read_own_layouts(hands: &mut Hands, value: &str) {
     hands.layouts = value.split(',').filter(is_safe).map(str::to_string).collect();
 }
 
-/// Whether the name of a program can stand in the files of others.
-fn is_program(name: &str) -> bool {
-    name.chars().all(|c| c.is_ascii_alphanumeric() || "_-.+".contains(c))
-}
-
 const OURS: &str = "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
 const OUR_BLOCK: [&str; 2] = ["# Plumora settings", "# End of the Plumora settings"];
 
@@ -146,7 +142,7 @@ impl Hands {
                 yes(self.middle)
             )
         };
-        let mut keys = String::new();
+        let mut keys = frames::keys(style);
         for (index, name) in
             self.keys.iter().enumerate().filter(|(_, name)| !name.is_empty() && is_program(name))
         {
@@ -157,36 +153,38 @@ impl Hands {
             );
         }
         let numbers = if self.numbers { "    <numlock>on</numlock>\n" } else { "" };
-        let buttons = if style.buttons_left { "close,iconify,max:icon" } else { "icon:iconify,max,close" };
         let range = if style.snap { 10 } else { 0 };
         format!(
             "<?xml version=\"1.0\"?>\n{OURS}\n<labwc_config>\n  <core><gap>{}</gap><adaptiveSync>{}</adaptiveSync><allowTearing>{}</allowTearing></core>\n  \
-             <desktops number=\"{}\"/>\n  \
+             {}\n  {}\n  <resize><minimumArea>{}</minimumArea></resize>\n  \
              <placement><policy>{}</policy></placement>\n  \
              <focus><followMouse>{}</followMouse></focus>\n  \
              <snapping><range>{range}</range></snapping>\n  \
-             <mouse><doubleClickTime>{}</doubleClickTime></mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
-             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n    <swipe>{}</swipe>\n    <corner>{}</corner>\n  </plumora>\n  \
+             <mouse>\n    <doubleClickTime>{}</doubleClickTime>\n{}  </mouse>\n  <plumora>\n    <tiling>{}</tiling>\n    \
+             <animations>{}</animations>\n    <solid>{}</solid>\n    <screens>{}</screens>\n{}  </plumora>\n  \
              <keyboard>\n    \
              <repeatRate>{}</repeatRate>\n    <repeatDelay>{}</repeatDelay>\n{numbers}{keys}  </keyboard>\n  \
-             <theme>\n    <titlebar><layout>{buttons}</layout></titlebar>\n    \
+             <theme>\n    <titlebar><layout>{}</layout></titlebar>\n    \
              <dropShadows>{}</dropShadows>\n    <cornerRadius>{}</cornerRadius>\n    \
              <font><name>{}</name><size>10</size></font>\n  </theme>\n  <libinput>\n{}{}  </libinput>\n</labwc_config>\n",
             style.gap,
             yes(style.variable_rate),
             if style.games { "fullscreen" } else { "no" },
-            style.spaces,
+            frames::desktops(style),
+            frames::switcher(style),
+            style.grip,
             PLACES[style.place].0,
             yes(style.follow),
             self.double,
+            frames::mouse(style),
             TILINGS[style.tiling].0,
             yes(!crate::shell::is_still()),
             style.others,
             yes(style.screens),
-            yes(style.swipe),
-            yes(style.hot_corner),
+            frames::ours(style),
             self.rate,
             self.delay,
+            frames::buttons(style),
             yes(style.shadows),
             style.corners,
             style.font,

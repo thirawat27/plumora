@@ -532,6 +532,10 @@ impl Desktop {
     /// Asks the compositor for something that the shell wants from it.
     fn fulfil(&self, wish: Wish) {
         let window = |number: u32| self.windows.get(&number).map(|(window, _)| window);
+        let space = |screen: u32, number: u32| {
+            let wanted = |space: &Space| space.number == number && space.screen == screen;
+            self.spaces.iter().find(|(_, space)| wanted(space)).map(|(space, _)| space)
+        };
         match wish {
             Wish::Activate(number) => {
                 if let (Some(window), Some(seat)) = (window(number), &self.seat) {
@@ -564,10 +568,14 @@ impl Desktop {
                 }
             }
             Wish::Go(screen, number) => {
-                let wanted = |space: &Space| space.number == number && space.screen == screen;
-                let space = self.spaces.iter().find(|(_, space)| wanted(space));
-                if let (Some((space, _)), Some(manager)) = (space, &self.space_manager) {
+                if let (Some(space), Some(manager)) = (space(screen, number), &self.space_manager) {
                     space.activate();
+                    manager.commit();
+                }
+            }
+            Wish::RemoveSpace(screen, number) => {
+                if let (Some(space), Some(manager)) = (space(screen, number), &self.space_manager) {
+                    space.remove();
                     manager.commit();
                 }
             }

@@ -32,28 +32,7 @@ impl Shell {
         let wishes = self.wishes.len();
 
         let mut done = false;
-        let mut top = screen.min.y + 24.0;
-        // One workspace is no choice.
-        let spaces: Vec<Space> = self.spaces_here().cloned().collect();
-        if spaces.len() > 1 {
-            const SPACE: (f32, f32) = (92.0, 56.0);
-            let width = (SPACE.0 + 10.0) * spaces.len() as f32 - 10.0;
-            let row = rect(screen.center().x - width / 2.0, top, width, SPACE.1);
-            let accent = ui.ctx.theme.accent;
-            for (index, space) in spaces.iter().enumerate() {
-                let left = row.min.x + (SPACE.0 + 10.0) * index as f32;
-                let place = self.turn(row, rect(left, row.min.y, SPACE.0, SPACE.1));
-                ui.painter().fill(place, 12.0, if space.active { accent } else { ground });
-                let r = spot(ui, ("space", space.number), place, false);
-                let ink = if space.active { accent.contrasting() } else { color };
-                let bold = TextStyle::new(18.0).weight(Weight::Bold).max_lines(1);
-                write(ui, place, &space.name, bold, ink, 0.5);
-                if r.clicked {
-                    self.wishes.push(Wish::Go(space.screen, space.number));
-                }
-            }
-            top += SPACE.1 + 24.0;
-        }
+        let top = self.space_tiles(ui, screen.min.y + 24.0, ground);
 
         let ashes = rect(screen.min.x, screen.max.y - 60.0, screen.width(), 48.0);
         done |= self.show_foot(ui, ashes, ground);

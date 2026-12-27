@@ -17,6 +17,7 @@ mod look;
 mod notice;
 mod page;
 mod pictures;
+mod reactions;
 mod resources;
 mod setting;
 mod shell;

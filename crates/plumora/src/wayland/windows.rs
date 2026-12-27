@@ -9,6 +9,10 @@ pub(super) struct SpaceGroup {
     pub(super) spaces: Vec<space::ExtWorkspaceHandleV1>,
 }
 
+/// What only our labwc says about a window: it asks for attention, and its workspace is not seen.
+const WANTS: u32 = 1001;
+const AWAY: u32 = 1002;
+
 /// What has changed in the list of windows.
 #[derive(Debug, Eq, PartialEq)]
 enum News {
@@ -127,6 +131,7 @@ impl Dispatch<toplevel::ZwlrForeignToplevelHandleV1, ()> for Desktop {
                     |wanted: u32| state.as_chunks().0.iter().any(|part| u32::from_ne_bytes(*part) == wanted);
                 window.active = is(active);
                 window.hidden = is(toplevel::State::Minimized as u32);
+                (window.wants, window.away) = (is(WANTS), is(AWAY));
             }
             toplevel::Event::Done => desktop.list_windows(),
             toplevel::Event::Closed => {

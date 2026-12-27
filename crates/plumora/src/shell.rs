@@ -47,6 +47,7 @@ mod roll;
 pub mod settings;
 mod sheet;
 mod sky;
+mod spaces;
 mod stage;
 mod start;
 mod timer;
@@ -120,6 +121,9 @@ pub struct Window {
     pub active: bool,
     /// Whether it is put away on the bar.
     pub hidden: bool,
+    /// Whether it asks for attention, and whether it is on a workspace that is not seen.
+    pub wants: bool,
+    pub away: bool,
     /// The numbers of the screens on which it is.
     pub screens: Vec<u32>,
 }
@@ -148,6 +152,8 @@ pub enum Wish {
     Size(u32, Size),
     /// Goes to a workspace: the number of its screen, or 0 for all, and its own.
     Go(u32, u32),
+    /// Takes a workspace away, with the same two numbers. Its windows come to the one before it.
+    RemoveSpace(u32, u32),
 }
 
 /// See `Shell::state`.
@@ -176,6 +182,8 @@ pub struct Shell {
     /// The size of the screen, in points.
     pub screen: (u32, u32),
     pub spaces: Vec<Space>,
+    /// The workspace that gets a name in the overview, what is typed for it, and whether that has just begun.
+    naming: Option<(u32, String, bool)>,
     /// The screen that others look at, which the desktop leaves to the windows.
     pub stage: Option<u32>,
     /// Whether its picture stands still.
@@ -306,8 +314,15 @@ impl Shell {
         };
         let (dark, style) = (shell.dark, shell.style.clone());
         shell.worker.tell("look", move || look::keep_together(dark, &style));
+        shell.tell_window_menu();
         shell.take_old_size();
         shell
+    }
+
+    /// The menu of the windows has the words of this language.
+    fn tell_window_menu(&self) {
+        let language = self.language.clone();
+        self.worker.tell("window menu", move || crate::system::window_menu::write(&language));
     }
 
     /// Without the programs and what else only a session needs.
@@ -508,6 +523,7 @@ impl Shell {
 
     pub fn toggle(&mut self, view: View) {
         self.open = if self.open == Some(view) { None } else { Some(view) };
+        self.naming = None;
         if self.open == Some(View::Start) {
             self.search.clear();
             (self.shelf, self.ending, self.asked) = (Shelf::Favorites, false, None);
