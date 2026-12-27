@@ -9,6 +9,7 @@ mod popup;
 mod wire;
 
 use super::*;
+use alovira::access::{AccessNode, Role};
 use bus::Service;
 use icon::Image;
 use item::{Place, Sign, Status};
@@ -53,6 +54,8 @@ pub struct Tray {
     has_asked: bool,
     /// Whether what is open has another size or place now.
     pub moved: bool,
+    /// Whether that was open already, perhaps on another screen.
+    pub elsewhere: bool,
 }
 
 /// What a sign says about itself, beside the bar.
@@ -241,6 +244,8 @@ impl Shell {
             let is_open = self.open == Some(View::Tray)
                 && matches!(self.tray.popup.levels.first(), Some(Level::Signs { .. }));
             let r = spot(ui, "tray", arrow, is_open);
+            let name = self.say(Word::Tray);
+            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, name).expanded(is_open));
             let sign = if self.style.bar_above { icons::CHEVRON_DOWN } else { icons::CHEVRON_UP };
             let color = ui.surface.text();
             ui.painter().icon(arrow.center(), 16.0, sign, color);
@@ -263,6 +268,7 @@ impl Shell {
             left += SIGN + label;
             let middle = middle_of(spot_place);
             let r = spot(ui, ("sign", &known.owner, &known.path), spot_place, self.shows_menu_of(&known));
+            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, said(&sign)));
             let drawn = self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, SIGN, place.height()));
             let drawn = lively(ui, &r, Rect::from_center_size(drawn.center(), Vec2::splat(DRAWN)));
             show_sign(ui, drawn, &sign);
@@ -402,6 +408,7 @@ impl Shell {
             };
             let size = vec2(size.x.min(TIP).ceil() + 24.0, size.y.ceil() + 14.0);
             let since = Instant::now();
+            self.tray.elsewhere |= known.is_none() && self.tray.tip.is_some();
             self.tray.tip = Some(Tip { text, screen: self.here, middle, size, since, shown });
             self.tray.moved = true;
         }
@@ -444,6 +451,18 @@ impl Shell {
             show_sign(ui, place, sign);
         }
     }
+}
+
+/// What a screen reader says of a sign: its name, what it shows beside its picture, and its tip.
+fn said(sign: &Sign) -> String {
+    let mut all = vec![sign.name.as_str()];
+    let more = [sign.label.as_str()].into_iter().chain(sign.tip.lines());
+    for part in more.filter(|part| !part.is_empty()) {
+        if !all.contains(&part) {
+            all.push(part);
+        }
+    }
+    all.join(", ")
 }
 
 /// A sign in this place: its picture, or letters of its name, with the small one in its corner.
@@ -572,6 +591,12 @@ mod tests {
             let key = key(odd);
             assert_eq!(read_wishes(&format!("{key}:bar")), [(key, true)]);
         }
+    }
+
+    #[test]
+    fn a_sign_says_everything_once() {
+        let sign = Sign { label: "42%".into(), tip: "Chat\n3 new messages".into(), ..sign("Chat") };
+        assert_eq!(said(&sign), "Chat, 42%, 3 new messages");
     }
 
     #[test]

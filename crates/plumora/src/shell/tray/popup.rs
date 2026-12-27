@@ -134,6 +134,7 @@ impl Shell {
         if !is_open && (self.open.is_some() || next.keep > 0) {
             return;
         }
+        self.tray.elsewhere |= is_open && next.keep == 0;
         self.keep_levels(next.keep);
         self.tray.popup.is_over = false;
         self.tell_menu(&next.menu, "opened");
@@ -222,6 +223,7 @@ impl Shell {
             self.open = None;
             return;
         }
+        self.tray.elsewhere |= self.open == Some(View::Tray);
         self.keep_levels(0);
         let chosen = all.then_some(0);
         self.tray.popup = Popup { levels: vec![Level::Signs { all }], middle, chosen, is_over: false };
@@ -309,6 +311,7 @@ impl Shell {
         let mut text = rect(head.min.x + 12.0, head.min.y, head.width() - 24.0, head.height());
         if can_go_back {
             let r = spot(ui, "back", head, false);
+            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, title.as_str()).expanded(true));
             let way = if is_ltr { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
             let sign = self.turn(head, rect(head.min.x + 8.0, head.min.y, 18.0, head.height()));
             ui.painter().icon(sign.center(), 16.0, way, color);
@@ -426,6 +429,7 @@ impl Shell {
                 let main = if row.has_more() { at(0.0, end - 6.0) } else { place };
                 let r = spot(ui, ("sign", &known.owner, &known.path), main, is_chosen);
                 self.focus_chosen(ui, &r, is_chosen);
+                ui.describe(|| AccessNode::new(r.id, Role::MenuItem, r.rect, said(sign)));
                 let drawn = Rect::from_center_size(at(10.0, 22.0).center(), Vec2::splat(DRAWN));
                 show_sign(ui, drawn, sign);
                 self.write(ui, at(42.0, end - 52.0), &sign.name, line_style(), color);
@@ -433,6 +437,8 @@ impl Shell {
                 if row.has_more() {
                     let more = at(end - 4.0, 34.0);
                     let r = spot(ui, ("more", &known.owner, &known.path), more, false);
+                    let name = format!("{}, {}", sign.name, self.say(Word::More));
+                    ui.describe(|| AccessNode::new(r.id, Role::MenuItem, r.rect, name).expanded(false));
                     ui.painter().icon(more.center(), 16.0, way, color);
                     deed = r.clicked.then_some((index, Deed::More)).or(deed);
                 }
@@ -450,6 +456,14 @@ impl Shell {
                 if !line.is_off {
                     let r = spot(ui, ("line", index), place, is_chosen);
                     self.focus_chosen(ui, &r, is_chosen);
+                    ui.describe(|| {
+                        let node = AccessNode::new(r.id, Role::MenuItem, r.rect, line.label.as_str());
+                        let node = if line.has_more { node.expanded(false) } else { node };
+                        match line.mark {
+                            Mark::Check(on) | Mark::Radio(on) => node.toggled(on),
+                            Mark::None => node,
+                        }
+                    });
                     clicked = r.clicked;
                 }
                 let strength = if line.is_off { 0.45 } else { 1.0 };

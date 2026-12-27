@@ -25,6 +25,8 @@ impl From<View> for Spot {
 /// A view on a screen.
 pub(super) struct Pane {
     pub(super) spot: Spot,
+    /// The screen on which it was opened, if that was known.
+    pub(super) screen: Option<u32>,
     pub(super) surface: wl_surface::WlSurface,
     pub(super) layer: layer_surface::ZwlrLayerSurfaceV1,
     pub(super) size: (u32, u32),
@@ -151,6 +153,7 @@ impl Desktop {
         let due = Some(Instant::now());
         self.panes.push(Pane {
             spot,
+            screen,
             surface,
             layer,
             size,

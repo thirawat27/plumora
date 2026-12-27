@@ -497,7 +497,8 @@ impl Desktop {
             View::Tray,
             View::Tip,
         ] {
-            let leaving = self.panes.iter().find(|pane| pane.spot.view == view).map(|pane| pane.leaving);
+            let pane = self.panes.iter().find(|pane| pane.spot.view == view);
+            let mut leaving = pane.map(|pane| pane.leaving);
             let wanted = match view {
                 View::Level => self.shell.level.is_some(),
                 View::Board => self.shell.board.is_some(),
@@ -505,6 +506,15 @@ impl Desktop {
                 View::Tip => self.shell.has_tip(),
                 _ => self.shell.open == Some(view),
             };
+            // A sign was used on another screen than the one before.
+            if matches!(view, View::Tray | View::Tip)
+                && wanted
+                && pane.is_some_and(|pane| pane.screen != self.popup_screen())
+                && (leaving == Some(true) || self.shell.tray.elsewhere)
+            {
+                self.close(view.into());
+                leaving = None;
+            }
             match (wanted, leaving) {
                 (true, None) => self.open(view.into(), handle),
                 (true, Some(true)) => self.leave(view, false, handle),
@@ -512,6 +522,7 @@ impl Desktop {
                 _ => {}
             }
         }
+        self.shell.tray.elsewhere = false;
     }
 
     /// The open panel becomes higher when something plays, and lower when that has ended.

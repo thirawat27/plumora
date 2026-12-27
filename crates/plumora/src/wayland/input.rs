@@ -328,8 +328,14 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             wl_keyboard::Event::Leave { surface, .. } => {
                 desktop.held = None;
                 desktop.shell.desk.has_keyboard = false;
-                let view = surface.data::<Spot>().map(|spot| spot.view);
-                if view == desktop.shell.open && desktop.shell.login.is_none() && !desktop.shell.is_asked() {
+                // One that was closed does not count: the same view may be open elsewhere now.
+                let pane = desktop.panes.iter().find(|pane| pane.surface == surface);
+                let view = pane.map(|pane| pane.spot.view);
+                if view.is_some()
+                    && view == desktop.shell.open
+                    && desktop.shell.login.is_none()
+                    && !desktop.shell.is_asked()
+                {
                     desktop.shell.open = None;
                     desktop.refresh();
                 }
