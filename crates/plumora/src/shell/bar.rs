@@ -51,7 +51,7 @@ impl Shell {
     }
 
     /// What is on the bar: programs that are always there, each with its windows, then others.
-    fn shown(&self) -> Vec<(App, Option<Window>)> {
+    pub(super) fn shown(&self) -> Vec<(App, Option<Window>)> {
         let is_of = |window: &Window, app: &App| app.owns(&window.app);
         let mut shown = Vec::new();
         // One that asks for attention is shown wherever it is.
@@ -66,7 +66,10 @@ impl Shell {
             }
         }
         let others = self.windows_here().filter(is_listed);
-        for window in others.filter(|window| !pinned.iter().any(|app| is_of(window, app))) {
+        let mut others: Vec<&Window> =
+            others.filter(|window| !pinned.iter().any(|app| is_of(window, app))).collect();
+        others.sort_by_key(|window| self.rank_of(window.number));
+        for window in others {
             shown.push((self.app_of(window), Some(window.clone())));
         }
         shown
@@ -126,15 +129,23 @@ impl Shell {
     pub(super) fn show_programs(&mut self, ui: &mut Ui, rail: Rail, mut left: f32, row: &Row) {
         let mut pointed = None;
         let mut places = Vec::new();
-        for ((app, window), name) in row.shown.iter().zip(&row.names) {
+        let order = self.order_of(ui, rail, left, row);
+        for (app, window, name) in order.row.iter().map(|index| {
+            let (app, window) = &row.shown[*index];
+            (app, window, row.names[*index])
+        }) {
             let id = ui.name(("app", &app.id, window.as_ref().map(|window| window.number)));
             // What is there makes room when a window comes or goes.
             let start = if self.still { left } else { ui.ctx.animate(id.with("left"), left, Motion::SMOOTH) };
             let place = self.on_rail(rail, start, BUTTON + name);
             left += 48.0 + name;
             places.push((place, app.clone()));
-            pointed = self.bar_app(ui, id, place, app, window.as_ref(), *name).or(pointed);
+            // The place of what is dragged, which itself is below the pointer.
+            let light = if self.is_away(&order, app, window.as_ref()) { 0.35 } else { 1.0 };
+            let one = ui.faded(light, |ui| self.bar_app(ui, id, place, app, window.as_ref(), name));
+            pointed = one.or(pointed);
         }
+        self.finish_order(ui, rail, row, order);
         self.places.insert(self.bar_here(), places);
         self.point_at(ui, pointed);
     }
@@ -213,7 +224,13 @@ impl Shell {
             };
             ui.painter().fill(mark, Corners::Capsule, color);
         }
-        if r.clicked {
+        if r.focused && ui.ctx.input.modifiers.ctrl {
+            self.step_by_key(ui, app, window.map(|window| window.number));
+        }
+        if let Some(at) = r.pointer.filter(|_| r.pressed) {
+            self.take_up(app, window, at);
+        }
+        if r.clicked && !self.was_carried() {
             self.open = None;
             match window {
                 Some(window) if active => self.wishes.push(Wish::Minimize(window.number)),
@@ -221,10 +238,12 @@ impl Shell {
                 None => self.begin(app),
             }
         }
-        if r.secondary_clicked {
+        if r.secondary_clicked && !self.was_carried() {
+            // A finger that has rested drags nothing any more.
+            self.bars.carried = None;
             self.offer(app, window, middle);
         }
-        window.filter(|_| r.hovered && !r.held).map(|window| (window.number, middle))
+        window.filter(|_| r.hovered && !r.held && !self.was_carried()).map(|window| (window.number, middle))
     }
 
     /// A button that opens a view, and whether that is open.

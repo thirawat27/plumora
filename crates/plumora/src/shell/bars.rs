@@ -47,7 +47,7 @@ pub struct Bars {
     /// The edge of the one that is drawn or used now, on the screen `here`.
     pub now: Edge,
     /// The edge of the one beside which something has opened.
-    from: Edge,
+    pub(super) from: Edge,
     /// The screen on which something opens, and the sizes of all of them.
     pub used: u32,
     pub sizes: Vec<(u32, (u32, u32))>,
@@ -55,6 +55,9 @@ pub struct Bars {
     pub(super) sounds: HashMap<(u32, Edge), Rect>,
     /// The windows that "Show the desktop" has put away.
     pub(super) cleared: Vec<u32>,
+    /// The program that is dragged on one of them, and the windows in the order that they were given that way.
+    pub(super) carried: Option<carry::Carried>,
+    pub(super) order: Vec<u32>,
 }
 
 impl Bars {

@@ -2,8 +2,18 @@
 
 use super::*;
 
+#[cfg(test)]
+thread_local! {
+    /// The folder of a test that keeps something.
+    pub static OF_TEST: RefCell<Option<PathBuf>> = const { RefCell::new(None) };
+}
+
 /// Where the choices of the person are.
 fn choices_folder() -> Option<PathBuf> {
+    #[cfg(test)]
+    if let Some(folder) = OF_TEST.with_borrow(Option::clone) {
+        return Some(folder);
+    }
     Some(PathBuf::from(std::env::var_os("HOME")?).join(".config/plumora"))
 }
 

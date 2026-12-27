@@ -27,6 +27,7 @@ mod bars;
 mod board;
 mod calendar;
 mod card;
+mod carry;
 pub mod changes;
 mod choices;
 mod clock;
@@ -219,6 +220,7 @@ pub struct State {
     network: networks::Link,
     switches: [bool; 7],
     pins: Vec<String>,
+    order: Vec<u32>,
 }
 
 #[derive(Default)]
@@ -455,6 +457,7 @@ impl Shell {
                 self.is_awake(),
             ],
             pins: self.pins.clone(),
+            order: self.bars.order.clone(),
         }
     }
 

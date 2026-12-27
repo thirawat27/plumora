@@ -1,5 +1,6 @@
 //! The start menu: the programs, and what the search finds besides them.
 
+use super::carry::{Held, sorted};
 use super::leave::End;
 use super::*;
 use crate::habits::Habits;
@@ -108,7 +109,8 @@ pub(super) struct Menu {
     found: Option<(Source, Rc<Found>)>,
     offer: Option<offers::Offer>,
     form: Option<form::Form>,
-    held: Option<Held>,
+    /// A favorite in the hand.
+    held: Option<Held<String>>,
     /// Whether the key for menus was pressed since the last picture.
     wants_offer: bool,
 }
@@ -117,14 +119,6 @@ pub(super) struct Menu {
 /// the columns, how many programs, windows and files there are, and what extensions have found.
 #[derive(Clone, Debug, PartialEq)]
 struct Source(String, Shelf, usize, [usize; 4]);
-
-/// A favorite in the hand.
-struct Held {
-    id: String,
-    from: Vec2,
-    at: Vec2,
-    moves: bool,
-}
 
 /// What the person has put first, or what is usual.
 fn read_favorites(text: Option<String>) -> Vec<String> {
@@ -200,10 +194,12 @@ impl Shell {
         card.map(|card| card.environment.clone()).unwrap_or_default()
     }
 
-    /// Escape closes what is open in the menu before the menu itself. Whether there was something.
+    /// Escape first puts back what is dragged on a bar, and closes what is open in the menu before the menu
+    /// itself. Whether there was something.
     pub fn step_back(&mut self) -> bool {
-        self.open == Some(View::Start)
-            && (self.menu.offer.take().is_some() || self.menu.form.take().is_some())
+        self.put_back()
+            || self.open == Some(View::Start)
+                && (self.menu.offer.take().is_some() || self.menu.form.take().is_some())
     }
 
     /// The key for menus: what there is for what is marked. Whether the menu is there at all.
@@ -399,14 +395,8 @@ impl Shell {
 
     /// The favorites with one at the place of another. Those that are not installed keep their neighbours.
     fn sorted_favorites(&self, from: usize, to: usize) -> Option<Vec<String>> {
-        let shown = self.favorites();
-        let (one, other) = (shown.get(from)?, shown.get(to).filter(|_| from != to)?);
-        let place = |all: &[String], id: &str| all.iter().position(|known| known == id);
-        let mut all = self.menu.favorites.clone();
-        let id = all.remove(place(&all, &one.id)?);
-        let next = place(&all, &other.id)?;
-        all.insert(if to > from { next + 1 } else { next }, id);
-        Some(all)
+        let shown: Vec<String> = self.favorites().into_iter().map(|app| app.id).collect();
+        sorted(&self.menu.favorites, &shown, from, to)
     }
 
     fn show_found(&mut self, ui: &mut Ui, list: Rect, found: &Found, has_moved: bool) {
@@ -553,7 +543,6 @@ impl Shell {
         place: Rect,
         can_drag: bool,
     ) -> Response {
-        const REACH: f32 = 8.0;
         let r = match entry {
             Entry::App(app) if can_drag => drag_spot(ui, ("start", &app.id), place),
             Entry::App(app) => spot(ui, ("start", &app.id), place, false),
@@ -562,10 +551,9 @@ impl Shell {
         named(ui, &r, &self.name_of_entry(entry));
         if let (true, Entry::App(app), Some(at)) = (can_drag, entry, r.pointer) {
             if r.pressed {
-                self.menu.held = Some(Held { id: app.id.clone(), from: at, at, moves: false });
+                self.menu.held = Some(Held::new(app.id.clone(), at));
             } else if let Some(held) = self.menu.held.as_mut().filter(|held| held.id == app.id) {
-                held.at = at;
-                held.moves |= held.from.distance(at) > REACH;
+                held.follow(at);
             }
         }
         r

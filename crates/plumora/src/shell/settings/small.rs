@@ -134,7 +134,9 @@ impl Shell {
         let place = view.shrink(MARGIN);
         let corners = self.style.corners as f32 * 4.0 / 3.0;
         ui.painter().shadow(place, corners, 10.0, Color::BLACK.fade(0.18));
-        let ground = crate::look::ground(self.dark).fade(self.style.solid as f32 / 100.0);
+        // Frosted glass is drawn on a solid ground.
+        let solid = if self.style.frosted { 1.0 } else { self.style.solid as f32 / 100.0 };
+        let ground = crate::look::ground(self.dark).fade(solid);
         ui.painter().fill(place, corners, ground);
         if let Some(glass) = self.glass(View::Bar, view.size() * bar.zoom()) {
             glass.paint(ui, place, corners);
@@ -154,5 +156,44 @@ impl Shell {
         {
             ui.painter().image_part(area, 14.0, paper, part, Color::WHITE);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use alovira::context::{Context, Viewport};
+    use alovira::input::Event;
+
+    #[test]
+    fn the_small_bars_stand_as_the_real_ones_and_do_nothing() {
+        let mut shell = Shell { screen: (1366, 768), language: Language::new(0), ..Default::default() };
+        shell.style.bar_above = Edge::Left as usize;
+        shell.style.more_bars = crate::bars::read_bars("top size=88");
+        shell.places.insert((0, Edge::Left), Vec::new());
+        shell.bars.sounds.insert((0, Edge::Left), Rect::ZERO);
+        let mut ctx = Context::default();
+        let mut seen = (Rect::ZERO, Vec::new());
+        for events in [
+            vec![],
+            // Where the start menu is on the bar at the left.
+            vec![Event::PointerMoved(vec2(155.0, 25.0))],
+            vec![Event::PointerDown],
+            vec![Event::PointerUp],
+        ] {
+            ctx.theme = theme(&shell);
+            _ = ctx.run(Viewport::new(vec2(600.0, 200.0), 1.0), 0.0, events, |ctx| {
+                Ui::root(ctx, |ui| seen = shell.show_small(ui, rect(0.0, 0.0, 600.0, DESKTOP), 0));
+            });
+        }
+        let (desktop, bars) = seen;
+        let scale = desktop.height() / 768.0;
+        assert_eq!(bars.iter().map(|(edge, _)| *edge).collect::<Vec<_>>(), [Edge::Left, Edge::Top]);
+        let [(_, left), (_, top)] = bars[..] else { panic!("two bars") };
+        assert!((left.width() - 56.0 * scale).abs() < 0.5 && (top.height() - 88.0 * scale).abs() < 0.5);
+        // The second one begins beside the first one.
+        assert!(top.min.x > left.max.x && top.max.x < desktop.max.x);
+        assert!(shell.open.is_none() && shell.wishes.is_empty());
+        assert_eq!((shell.places.len(), shell.bars.sounds.len()), (1, 1));
     }
 }

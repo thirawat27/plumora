@@ -587,6 +587,7 @@ impl Desktop {
         self.follow_pointer();
         self.follow_clock();
         self.tuck_bars();
+        self.lend_keys();
         self.take_pictures(handle);
         for wish in std::mem::take(&mut self.shell.wishes) {
             self.fulfil(wish);

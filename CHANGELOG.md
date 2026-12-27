@@ -11,7 +11,7 @@ openSUSE Tumbleweed. It was tried in virtual machines only, never on a real comp
 
 **The desktop**
 - The bar stands at any edge of the screen, in the size that you like, with the parts that you choose, and hides always or
-  only below windows. There can be several, also other ones on each screen
+  only below windows. There can be several, also other ones on each screen. Programs on it are dragged into the order that you want
 - The start menu has favorites that you sort, your folders and bookmarks, the last files, and a menu for every program.
   Alt+F2 runs a command
 - Icons on the desktop: choose several, drag them to programs and back, rename them in place. Ctrl+Z takes back what was done last
