@@ -114,7 +114,7 @@ fn set_back_in(folders: &Folders, id: &str, files: &[(PathBuf, String)]) -> Resu
 pub fn hidden(language: &Language) -> Vec<App> {
     let Some(folders) = folders() else { return Vec::new() };
     let read = |(id, path): (String, PathBuf)| {
-        let text = std::fs::read_to_string(&path).ok().filter(|text| text_has_mark(text))?;
+        let text = apps::text_in(&path).filter(|text| text_has_mark(text))?;
         let is_hidden = !parse(&text, &[])?.shown;
         is_hidden.then(|| apps::from_text(&id, &text, &language.keys()))?
     };

@@ -120,7 +120,7 @@ pub fn files_below(folder: &Path) -> Vec<(String, PathBuf)> {
 }
 
 /// The text of such a file. Something else with its name could be endless, or never answer.
-fn text_in(path: &Path) -> Option<String> {
+pub fn text_in(path: &Path) -> Option<String> {
     const LARGEST: u64 = 1 << 20;
     let is_right = path.metadata().is_ok_and(|file| file.is_file() && file.len() <= LARGEST);
     is_right.then(|| std::fs::read_to_string(path).ok())?
