@@ -73,7 +73,8 @@ pub(super) struct Networks {
     /// The password of the hotspot, for a moment.
     hotspot: Option<Secret>,
     failure: Option<(Entry, Failure)>,
-    doing: Option<Doing>,
+    /// What begins now, one for each device: a VPN can begin while the radio does.
+    doing: Vec<Doing>,
     /// Counts what has begun.
     count: u64,
     /// What waits for an answer. Another click there does nothing.
@@ -135,8 +136,13 @@ impl Networks {
         net.guard == Guard::Password && net.stand == Stand::Off && (net.known.is_empty() || is_wrong())
     }
 
+    /// Takes out one that is over.
+    fn done(&mut self, is_it: impl Fn(&Doing) -> bool) -> Option<Doing> {
+        self.doing.iter().position(is_it).map(|place| self.doing.remove(place))
+    }
+
     fn is_doing(&self, entry: &Entry) -> bool {
-        self.doing.as_ref().is_some_and(|doing| doing.entry == *entry)
+        self.doing.iter().any(|doing| doing.entry == *entry)
     }
 
     /// Whether something that has a switch is on, or will be in a moment.
@@ -200,7 +206,7 @@ impl Shell {
             let before = own.place_in_list();
             own.lists = inside.world.lists();
             // One that is new counts as a saved one while it is tried, and goes back when that failed.
-            if own.failure.is_some() || own.doing.is_some() {
+            if own.failure.is_some() || !own.doing.is_empty() {
                 own.seeks |= own.place_in_list() != before;
             }
         }
@@ -236,7 +242,7 @@ impl Shell {
         let own = &mut self.networks;
         own.wipe();
         (own.chosen, own.shows_all) = (None, false);
-        own.failure = own.failure.take().filter(|_| own.doing.is_none());
+        own.failure = own.failure.take().filter(|_| own.doing.is_empty());
         self.read_networks();
         self.search_networks();
     }
@@ -325,7 +331,7 @@ impl Shell {
             return self.connect_network(entry);
         }
         if self.networks.is_doing(&entry) {
-            return self.cancel_network();
+            return self.cancel_network(|doing| doing.entry == entry);
         }
         let lists = &self.networks.lists;
         let active = match &entry {
@@ -351,11 +357,11 @@ impl Shell {
         }
         let Some((wanted, name, device, point)) = self.wanted_at(&entry) else { return };
         // Two that want the same radio only push each other away, so that the one before ends.
-        self.cancel_network();
+        self.cancel_network(|doing| doing.device == device);
         let own = &mut self.networks;
         own.count += 1;
         own.failure = None;
-        own.doing = Some(Doing {
+        own.doing.push(Doing {
             number: own.count,
             entry,
             name,
@@ -457,13 +463,13 @@ impl Shell {
 
     /// NetworkManager has taken what was wanted, or not.
     fn has_begun(&mut self, number: u64, begun: Result<Begun, Failure>) {
-        let doing = self.networks.doing.as_mut().filter(|doing| doing.number == number);
+        let doing = self.networks.doing.iter_mut().find(|doing| doing.number == number);
         match (doing, begun) {
             (Some(doing), Ok(begun)) => {
                 doing.begun = Some(begun);
                 self.follow_networks();
             }
-            (Some(_), Err(failure)) => self.has_failed(failure),
+            (Some(_), Err(failure)) => self.has_failed(number, failure),
             // Nobody wants it any more.
             (None, Ok(begun)) => self.with_service(move |service| service.undo(&begun), |_, ()| {}),
             (None, Err(_)) => {}
@@ -472,8 +478,13 @@ impl Shell {
 
     /// How far it is with what has begun.
     fn follow_doing(&mut self) {
+        let numbers: Vec<u64> = self.networks.doing.iter().map(|doing| doing.number).collect();
+        numbers.into_iter().for_each(|number| self.follow_one(number));
+    }
+
+    fn follow_one(&mut self, number: u64) {
         let Some(service) = self.networks.service.clone() else { return };
-        let Some(doing) = &mut self.networks.doing else { return };
+        let Some(doing) = self.networks.doing.iter_mut().find(|doing| doing.number == number) else { return };
         // The panel may have closed meanwhile.
         service.want();
         let inside = service.look();
@@ -484,12 +495,12 @@ impl Shell {
         let is_late = doing.since.elapsed() > LIMIT;
         if inside.phase == Phase::Missing {
             drop(inside);
-            return self.has_failed(Failure::Silent);
+            return self.has_failed(number, Failure::Silent);
         }
         let Some(begun) = &doing.begun else {
             drop(inside);
             if is_late {
-                self.has_failed(Failure::Silent);
+                self.has_failed(number, Failure::Silent);
             }
             return;
         };
@@ -497,28 +508,29 @@ impl Shell {
         let failure = inside.world.failure_of(&begun.active, &doing.device);
         drop(inside);
         match stand {
-            Some(Stand::On) => self.has_worked(),
+            Some(Stand::On) => self.has_worked(number),
             Some(stand @ (Stand::Begins | Stand::Nearly)) if !is_late => {
                 (doing.stand, doing.is_seen) = (stand, true);
             }
             None if !doing.is_seen && failure.is_none() && !is_late => {}
             _ => {
-                self.has_failed(failure.unwrap_or(if is_late { Failure::NoAddress } else { Failure::Other }))
+                let other = if is_late { Failure::NoAddress } else { Failure::Other };
+                self.has_failed(number, failure.unwrap_or(other));
             }
         }
     }
 
-    fn has_worked(&mut self) {
+    fn has_worked(&mut self, number: u64) {
         let own = &mut self.networks;
-        let Some(doing) = own.doing.take() else { return };
+        let Some(doing) = own.done(|doing| doing.number == number) else { return };
         // What belongs to the hotspot is needed only now.
         if own.chosen.as_ref() == Some(&doing.entry) && doing.entry != Entry::Hotspot {
             own.chosen = None;
         }
     }
 
-    fn has_failed(&mut self, mut failure: Failure) {
-        let Some(doing) = self.networks.doing.take() else { return };
+    fn has_failed(&mut self, number: u64, mut failure: Failure) {
+        let Some(doing) = self.networks.done(|doing| doing.number == number) else { return };
         if let (Some(service), Entry::Tunnel(path)) = (&self.networks.service, &doing.entry)
             && service.look().refused.take().as_ref() == Some(path)
         {
@@ -554,8 +566,8 @@ impl Shell {
         self.networks.failure = Some((doing.entry, failure));
     }
 
-    fn cancel_network(&mut self) {
-        let Some(doing) = self.networks.doing.take() else { return };
+    fn cancel_network(&mut self, is_it: impl Fn(&Doing) -> bool) {
+        let Some(doing) = self.networks.done(is_it) else { return };
         // If NetworkManager has not taken it yet, `has_begun` ends it later.
         if let Some(begun) = doing.begun {
             self.with_service(move |service| service.undo(&begun), |_, ()| {});
@@ -586,8 +598,9 @@ impl Shell {
         if let Some(service) = &own.service {
             service.look().question = None;
         }
-        if !with_secrets && own.is_doing(&Entry::Tunnel(question.connection.clone())) {
-            own.doing = None;
+        if !with_secrets {
+            let tunnel = Entry::Tunnel(question.connection.clone());
+            own.doing.retain(|doing| doing.entry != tunnel);
         }
         self.with_service(
             move |service| service.answer(&question, with_secrets.then_some(secrets)),
@@ -743,7 +756,7 @@ mod tests {
         let entry = Entry::Net(b"Grandma".to_vec(), Guard::Password);
         let net = shell.networks.net(&entry).unwrap().clone();
         assert!(!shell.networks.needs_password(&net));
-        shell.networks.doing = Some(Doing {
+        shell.networks.doing.push(Doing {
             number: 1,
             entry: entry.clone(),
             name: net.name.clone(),
@@ -755,7 +768,7 @@ mod tests {
         });
         shell.networks.service.as_ref().unwrap().look().world.fail(&net.device, 7);
         shell.follow_doing();
-        assert!(shell.networks.doing.is_none());
+        assert!(shell.networks.doing.is_empty());
         assert_eq!(shell.networks.failure_at(&entry), Some(Failure::WrongPassword));
         assert!(shell.networks.needs_password(&net) && shell.networks.chosen == Some(entry));
     }
@@ -764,7 +777,7 @@ mod tests {
     fn the_one_that_was_chosen_last_counts() {
         let mut shell = with(world::tests::at_home());
         let doing =
-            |shell: &Shell| shell.networks.doing.as_ref().map(|doing| (doing.number, doing.entry.clone()));
+            |shell: &Shell| shell.networks.doing.first().map(|doing| (doing.number, doing.entry.clone()));
         let first = Entry::Net(b"Grandma".to_vec(), Guard::Password);
         shell.connect_network(first.clone());
         assert_eq!(doing(&shell), Some((1, first.clone())));
@@ -779,11 +792,31 @@ mod tests {
     }
 
     #[test]
+    fn a_vpn_begins_beside_the_radio() {
+        let mut shell = with(world::tests::at_home());
+        let net = Entry::Net(b"Grandma".to_vec(), Guard::Password);
+        let work =
+            world::Tunnel { connection: "/work".to_string(), name: "Work".to_string(), ..Default::default() };
+        shell.networks.lists.tunnels.push(work);
+        let tunnel = Entry::Tunnel("/work".to_string());
+        shell.connect_network(net.clone());
+        shell.connect_network(tunnel.clone());
+        assert!(shell.networks.is_doing(&net) && shell.networks.is_doing(&tunnel));
+        // What becomes of one says nothing about the other.
+        shell.has_begun(2, Err(Failure::Refused));
+        assert_eq!(shell.networks.failure_at(&tunnel), Some(Failure::Refused));
+        assert!(shell.networks.is_doing(&net) && !shell.networks.is_doing(&tunnel));
+        shell.connect_network(tunnel.clone());
+        shell.switch_network(net.clone(), false);
+        assert!(!shell.networks.is_doing(&net) && shell.networks.is_doing(&tunnel));
+    }
+
+    #[test]
     fn nobody_waits_for_ever() {
         let mut shell = with(world::tests::at_home());
         let mut wait = |seconds: u64, begun: Option<Begun>| {
             shell.networks.failure = None;
-            shell.networks.doing = Some(Doing {
+            shell.networks.doing = vec![Doing {
                 number: 1,
                 entry: Entry::Hidden,
                 name: "Cellar".to_string(),
@@ -792,7 +825,7 @@ mod tests {
                 begun,
                 stand: Stand::Begins,
                 is_seen: false,
-            });
+            }];
             shell.follow_doing();
             shell.networks.failure_at(&Entry::Hidden)
         };
