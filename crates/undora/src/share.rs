@@ -374,8 +374,9 @@ mod tests {
         assert!(is_fine("10.9.8.7") && is_fine("2001:db8::7") && is_fine("fd00::7"));
         assert!(["127.0.0.1", "::1", "::", "fe80::7"].iter().all(|address| !is_fine(address)));
         assert_eq!(SocketAddr::new("fd00::7".parse().unwrap(), 80).to_string(), "[fd00::7]:80");
-        let port = listen(0).unwrap().local_addr().unwrap().port();
-        let listener = listen(port).unwrap();
+        // A port that was closed just now can still belong to a program that another test starts.
+        let listener = listen(0).unwrap();
+        let port = listener.local_addr().unwrap().port();
         assert!(TcpStream::connect(("127.0.0.1", port)).is_ok(), "{listener:?}");
         if TcpListener::bind("[::1]:0").is_ok() {
             assert!(TcpStream::connect(("::1", port)).is_ok(), "{listener:?}");

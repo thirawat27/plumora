@@ -4,8 +4,9 @@
 //! that the window has the look of the settings. Both sides read and write the lines below.
 
 use std::io::Write;
-use std::process::{Child, Command, Stdio};
+use std::process::{Child, Command, Output, Stdio};
 use std::sync::OnceLock;
+use std::time::Duration;
 
 /// How something stands.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -263,7 +264,24 @@ impl Page {
 
     /// Shows the page and waits for the answer.
     pub fn show(&self) -> Shown {
-        let output = self.begin().and_then(|child| child.wait_with_output());
+        Self::shown(self.begin().and_then(|child| child.wait_with_output()))
+    }
+
+    /// The same, but the page goes away as soon as there is nothing to ask any more.
+    pub fn show_while(&self, is_open: impl Fn() -> bool) -> Shown {
+        let wait = |mut child: Child| {
+            while child.try_wait()?.is_none() {
+                if !is_open() {
+                    child.kill()?;
+                }
+                std::thread::sleep(Duration::from_millis(300));
+            }
+            child.wait_with_output()
+        };
+        Self::shown(self.begin().and_then(wait))
+    }
+
+    fn shown(output: std::io::Result<Output>) -> Shown {
         match output {
             Ok(output) if output.status.success() => {
                 Answer::from_text(&String::from_utf8_lossy(&output.stdout))

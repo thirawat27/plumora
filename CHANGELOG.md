@@ -20,6 +20,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - A question that is open when the desktop starts again comes back. Before, the program behind it could wait for ever
 - A full disk no longer empties the settings, and files of your own that are not in UTF-8 are left alone
 - Two pictures of the screen in one second are two files
+- What is open fits on the screen again when the screen gets another size
+- The question of an AI goes away when somebody has answered it elsewhere
 - Every message has an icon, also in the list of those that went by: the one that its program chose, else the logo of the
   program
 - Packages for Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed, beside Debian 13

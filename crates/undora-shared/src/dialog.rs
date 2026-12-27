@@ -124,12 +124,21 @@ pub fn decide(page: Page, plain: &str) -> bool {
 }
 
 /// The question of an AI, with the words for yes and no. After some seconds it counts as no, and 0 wait for
-/// ever. `plain` is the same where no page can be shown.
-pub fn ask_for_ai(seconds: u32, page: Page, plain: &str, [yes, no]: [String; 2]) -> bool {
+/// ever. It also ends when the question `is_open` no more, because somebody has answered it elsewhere. `plain`
+/// is the same where no page can be shown.
+pub fn ask_for_ai(
+    seconds: u32,
+    page: Page,
+    plain: &str,
+    [yes, no]: [String; 2],
+    is_open: impl Fn() -> bool,
+) -> bool {
     // Somebody who types meanwhile must not say yes with the Enter key.
     let page = Page { icon: "ai".to_string(), yes, no, seconds, enter: false, ..page };
-    if let Some(answer) = show(&page) {
-        return answer.is_some();
+    match page.show_while(is_open) {
+        Shown::Nowhere => {}
+        Shown::Closed => return false,
+        Shown::Answered(_) => return true,
     }
     question("--icon=undora-ai", seconds, &page.title, plain, &page.yes, &page.no)
 }

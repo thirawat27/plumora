@@ -120,8 +120,9 @@ impl Desktop {
         Ok(())
     }
 
-    /// What is open makes room for the keyboard on the screen, or has it back.
-    fn fit_popups(&self) {
+    /// What is open makes room for the keyboard on the screen, or has it back. It also fits on a screen
+    /// that has another size now.
+    pub(super) fn fit_popups(&self) {
         for pane in self.panes.iter().filter(|pane| self.shell.open == Some(pane.spot.view)) {
             let size = self.shell.size(pane.spot.view);
             // Some are as large as the compositor lets them be.
