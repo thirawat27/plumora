@@ -25,17 +25,15 @@ struct Place {
 }
 
 /// Asks with what the system has. The address has only what is meant to be sent.
-fn fetch(address: &str) -> Result<Value, String> {
+fn fetch(about: &About, address: &str) -> Result<Value, String> {
     let curl =
         ["--silent", "--fail", "--proto", "=https", "--max-time", "20", "--max-filesize", "1000000", address];
     let wget = ["--quiet", "--https-only", "--timeout=20", "--tries=1", "--output-document=-", address];
     let ask = |program: &str, words: &[&str]| std::process::Command::new(program).args(words).output();
     let answer = ask("curl", &curl).or_else(|_| ask("wget", &wget));
-    let answer = answer.map_err(|_| "neither curl nor wget is installed".to_string())?;
-    if !answer.status.success() {
-        return Err("open-meteo.com does not answer".to_string());
-    }
-    serde_json::from_slice(&answer.stdout).map_err(|error| format!("open-meteo.com: {error}"))
+    let answer = answer.map_err(|_| format!("curl: {}", about.say(Word::Missing)))?;
+    let read = answer.status.success().then(|| serde_json::from_slice(&answer.stdout).ok()).flatten();
+    read.ok_or_else(|| format!("open-meteo.com: {}", about.say(Word::NotConnected)))
 }
 
 /// A text as a part of an address.
@@ -70,7 +68,7 @@ fn kept(about: &About, name: &str, address: &str, fresh: Duration) -> Result<Val
     {
         return Ok(answer.clone());
     }
-    match fetch(address) {
+    match fetch(about, address) {
         Ok(answer) => {
             let text = json!({ "address": address, "answer": answer }).to_string();
             if let Err(error) = std::fs::write(&file, text) {

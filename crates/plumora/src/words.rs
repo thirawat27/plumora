@@ -861,7 +861,7 @@ impl Language {
         // Only what can be a name goes to a program.
         let is_name = locale.len() < 40
             && locale.chars().all(|sign| sign.is_ascii_alphanumeric() || "_-.@".contains(sign));
-        if is_name && parts(locale).0.len() >= 2 { Self::of(find(locale), locale) } else { Self::new(0) }
+        if is_name && parts(locale).0.len() >= 2 { Self::of(find(locale), &in_utf8(locale)) } else { Self::new(0) }
     }
 
     pub fn new(index: usize) -> Self {
@@ -996,6 +996,13 @@ impl Language {
     }
 }
 
+/// The whole name: `sr_RS@latin` alone is an old one with other letters, or none at all.
+fn in_utf8(locale: &str) -> String {
+    let (name, kind) = locale.split_once('@').map_or((locale, ""), |(name, kind)| (name, kind));
+    let name = name.split('.').next().unwrap_or(name);
+    if kind.is_empty() { format!("{name}.UTF-8") } else { format!("{name}.UTF-8@{kind}") }
+}
+
 /// The language of a name such as `sr_RS@latin`, which is `sr`, and with its country `sr_RS`.
 fn parts(locale: &str) -> (&str, &str) {
     let place = locale.split(['.', '@']).next().unwrap_or_default();
@@ -1081,5 +1088,12 @@ mod tests {
     fn right_to_left_is_known() {
         assert!(Language::from_calendar(find("ar_SA"), "").starts_right());
         assert!(!Language::from_calendar(find("de"), "").starts_right());
+    }
+
+    #[test]
+    fn a_locale_is_asked_in_utf8() {
+        let all = ["th_TH", "th_TH.TIS-620", "sr_RS@latin", "de_DE.UTF-8"].map(in_utf8);
+        assert_eq!(all, ["th_TH.UTF-8", "th_TH.UTF-8", "sr_RS.UTF-8@latin", "de_DE.UTF-8"]);
+        assert_eq!(Language::from_locale("th_TH").keys(), ["th_TH", "th"]);
     }
 }

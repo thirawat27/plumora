@@ -553,7 +553,11 @@ impl Shell {
             None => Now::read(),
         };
         let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
-        let date = now.date(&self.style.date, &self.language);
+        let bold = |size: f32| TextStyle::new(size).weight(Weight::Bold).max_lines(1);
+        let mut date = now.date(&self.style.date, &self.language);
+        if width_of(ui, &date, &bold(13.5), 600.0) > area.width() {
+            date = now.date(crate::dates::SHORT, &self.language);
+        }
         // The day only matters where it is another one, or where the clock has no name.
         let of_zone = things::name_of_zone(zone);
         let name = if name.is_empty() { &of_zone } else { name };
@@ -566,7 +570,6 @@ impl Shell {
         let first = if second.is_empty() { first.to_string() } else { format!("{first} · {second}") };
         let time = now.time(self.style.half_days);
         told(ui, Id::new("time"), Role::Label, area, &format!("{first} {time}"));
-        let bold = |size: f32| TextStyle::new(size).weight(Weight::Bold).max_lines(1);
         if !hands {
             let time = rect(area.min.x, area.min.y, area.width(), 46.0);
             label(ui, time, &now.time(self.style.half_days), bold(38.0), color, 0.5);
