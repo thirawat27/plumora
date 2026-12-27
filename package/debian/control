@@ -12,12 +12,12 @@ Depends: cliphist, dbus-user-session, dconf-gsettings-backend, fontconfig, fonts
  mako-notifier, mate-polkit, mesa-vulkan-drivers, papirus-icon-theme, pipewire-bin, pipewire-pulse, pkexec, procps,
  slurp, swayidle, thunar, tzdata, wireplumber, wl-clipboard, wlopm, wlr-randr, wtype, xdg-desktop-portal-gtk, xdg-desktop-portal-wlr,
  xdg-user-dirs, xdg-utils, xfconf, xkb-data, xwayland, zenity, @LIBRARIES@
-Recommends: 7zip, atril, brightnessctl, bubblewrap, celluloid, firefox-esr | firefox, fonts-font-awesome, fonts-noto-cjk,
+Recommends: 7zip, atril, brightnessctl, bubblewrap, bzip2, celluloid, firefox-esr | firefox, fonts-font-awesome, fonts-noto-cjk,
  fonts-noto-color-emoji, fonts-noto-mono, fonts-powerline, fonts-tlwg-mono-otf, galculator, gammastep,
  gnome-themes-extra, gvfs, gvfs-backends, mousepad, network-manager,
  nm-connection-editor, pavucontrol, power-profiles-daemon, qrencode, qt6-gtk-platformtheme, qt6-wayland,
  ristretto, rtkit, swappy, tesseract-ocr, thunar-volman, tumbler, wf-recorder, wl-mirror, xarchiver,
- xfce4-taskmanager
+ xfce4-taskmanager, xz-utils, zstd
 Suggests: blueman, gnome-software, kdeconnect, simple-scan, system-config-printer
 Description: Plumora, the desktop of Undora OS
  A floating bar, a start menu that also finds files and does sums, windows that arrange themselves,

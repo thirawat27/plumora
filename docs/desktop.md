@@ -133,8 +133,8 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 
 | Page | What it changes |
 |---|---|
-| Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the font, how round the corners are, how solid the panels are and whether they look like frosted glass, animations, and the way back to the usual look |
-| Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture or one colour; how the picture fits, how dark it is, and the next one of its folder after some time; the icons and their size, or those of Xfce instead; the clock and its outline |
+| Personalize | Light or dark, dark by itself in the evening, any accent colour or the one that stands out in the wallpaper, the fonts of the interface, the titles, documents and code, how letters are smoothed, icons and looks for programs from others, how round the corners are, how solid the panels are and whether they look like frosted glass, the kind and the speed of movements, the look as a file, and the way back to the usual look |
+| Desktop | The sky that follows the time of day, one of six other wallpapers, an own picture, one colour or two that flow into each other; another picture on each screen, or one across all; how the picture fits, how dark it is, the next or any other one of its folder after some time, and one for the evening; the icons and their size, or those of Xfce instead; the clock and its outline |
 | Bar | Below or above, the apps at the start or in the middle, hidden while it is not used, how solid it is, and whether it shows the names of windows, seconds, the date and in which form, and the battery in percent |
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
@@ -142,7 +142,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
-| Mouse and touchpad | Any colour and size for the pointer, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
+| Mouse and touchpad | Any colour and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | A program for each of the keys Super+F1 to Super+F6, and the most used keys |
 | Connections | Network, Bluetooth, printers |
@@ -157,6 +157,11 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
 | About | The version, the hardware, the name of the computer and the author |
+
+`plumora theme <archive>` adds icons, pointers or looks for programs from a tar or zip file, for you alone, in
+`~/.local/share`. `plumora look save <file>` keeps the look with its pictures in one file, and `plumora look take <file>`
+takes it over on another computer; themes and fonts are only named in it. `plumora wallpaper <picture> <screen>` is for one
+screen. A terminal that is already open keeps its font.
 
 ### The date as you like it
 

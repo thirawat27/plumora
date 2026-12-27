@@ -40,4 +40,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 - The start menu and the bar no longer show programs that are not installed
 - Programs also start where systemd does not run, such as in a container
 - `undora` lists only the commands that the computer has
+- Choose the fonts of titles, documents and code beside that of the interface, each shown in your own script, and how letters
+  are smoothed. Icons, pointers and looks for programs from others can be added from a file and put back. Another wallpaper on
+  each screen, one across all, two colours that flow into each other, and one for the evening. Movements are calm, usual or
+  lively, and as fast as you like. A look is one file for another computer
 - Messages start once at the login. Before, their service failed in the background
