@@ -4,6 +4,10 @@ use super::*;
 use crate::setting::Place;
 
 /// Puts rows that stand together on a page, with what there is to say about them.
+/// For each sort of `drives::Sort`.
+pub(super) const PLUGGED_IN: [Word; 5] =
+    [Word::UsbSticks, Word::MemoryCards, Word::Discs, Word::CamerasCome, Word::PlayersCome];
+
 pub(super) type Add<'a> = &'a mut dyn FnMut(Vec<Row>, Option<Word>);
 
 /// Monday, Saturday and Sunday: somewhere in the world weeks start on them.
@@ -106,6 +110,8 @@ impl Shell {
             Page::Phones => self.phones_page(&mut card),
             Page::Power => self.power_page(&mut card),
             Page::Apps => self.apps_page(&mut card),
+            Page::Startup => self.startup_page(&mut card),
+            Page::OpensWith => card(self.rows_of_doers(OF_THE_DESKTOP..KINDS.len()), None),
             Page::Storage => self.storage_page(&mut card),
             Page::Resources => self.resources_page(&mut card),
             Page::Time => self.time_page(&mut card),
@@ -371,19 +377,22 @@ impl Shell {
     }
 
     fn apps_page(&self, card: Add) {
-        let own = &self.settings;
-        let words =
-            [Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::TextFiles, Word::Pdf];
-        let rows = words.iter().zip(&own.openers).enumerate().map(|(index, (word, (now, _)))| {
-            let name = now.as_ref().map_or(self.name(Word::Missing), |id| self.app_name(id));
-            Row::List(self.name(*word), name, Act::Opener(index))
-        });
-        card(rows.collect(), None);
-        let count = own.startup.len().to_string();
-        let mut rows = vec![Row::List(self.name(Word::AtLogin), count, Act::Startup)];
+        card(self.rows_of_doers(0..OF_THE_DESKTOP), None);
+        card(vec![Row::Below(Page::OpensWith)], None);
+        let mut rows = vec![Row::Below(Page::Startup)];
         rows.extend(self.row(Act::Reopen));
-        rows.push(Row::Door(5));
         card(rows, None);
+    }
+
+    /// Who does what. What nobody can do on this computer says so.
+    fn rows_of_doers(&self, kinds: std::ops::Range<usize>) -> Vec<Row> {
+        let doers = self.settings.openers.iter().enumerate();
+        let doers = doers.filter(|(index, _)| kinds.contains(index));
+        let row = |(index, doers): (usize, &Doers)| {
+            let name = doers.now.as_ref().map_or(self.name(Word::Missing), |id| self.app_name(id));
+            Row::List(self.name(KINDS[index].word), name, Act::Opener(index))
+        };
+        doers.map(row).collect()
     }
 
     fn storage_page(&self, card: Add) {
@@ -392,7 +401,21 @@ impl Shell {
             let text = format!("{} / {}", gigabytes(all.saturating_sub(used)), gigabytes(all));
             card(vec![Row::Level(Word::Disk, part((used, all)), text)], None);
         }
-        card([Row::Door(12)].into_iter().chain(self.row(Act::OldTrash)).collect(), None);
+        if !self.drives_here().is_empty() {
+            card(vec![Row::Heading(Word::PluggedIn)], None);
+            card((0..self.drives_here().len()).map(Row::Drive).collect(), None);
+        }
+        let way = |(sort, way): (usize, &Plugged)| {
+            let now = match way {
+                Plugged::Ask => self.name(Word::AskFirst),
+                Plugged::Open => self.name(Word::OpenFolder),
+                Plugged::Nothing => self.name(Word::DoNothing),
+                Plugged::Program(id) => self.app_name(id),
+            };
+            Row::List(self.name(PLUGGED_IN[sort]), now, Act::PluggedIn(sort))
+        };
+        card(own.plugged_in.iter().enumerate().map(way).collect(), None);
+        card([Row::Door(5), Row::Door(12)].into_iter().chain(self.row(Act::OldTrash)).collect(), None);
         card(vec![Row::Below(Page::Resources), Row::Door(7)], None);
     }
 
@@ -541,7 +564,7 @@ fn percent(value: u32) -> String {
     format!("{value}%")
 }
 
-pub(super) fn gigabytes(bytes: u64) -> String {
+pub(in crate::shell) fn gigabytes(bytes: u64) -> String {
     format!("{:.1} GB", bytes as f64 / 1_073_741_824.0)
 }
 

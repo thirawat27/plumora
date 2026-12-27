@@ -60,6 +60,8 @@ pub(super) const SECTIONS: [Section; 3] = [
         Word::System,
         &[
             (Page::Apps, "program", Word::Apps),
+            (Page::OpensWith, "file-document", Word::OpensWith),
+            (Page::Startup, "startup", Word::AtLogin),
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
@@ -74,8 +76,13 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 3] =
-    [(Page::Keys, Page::Keyboard), (Page::Phones, Page::Connections), (Page::Resources, Page::Storage)];
+pub(super) const BELOW: [(Page, Page); 5] = [
+    (Page::Keys, Page::Keyboard),
+    (Page::Phones, Page::Connections),
+    (Page::OpensWith, Page::Apps),
+    (Page::Startup, Page::Apps),
+    (Page::Resources, Page::Storage),
+];
 
 /// What only the whole system can do, by the names of the pages and rows. The desktop alone hides it.
 const OF_THE_SYSTEM: [Word; 15] = [
@@ -97,7 +104,7 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 16] = [
+const BESIDE: [(Page, &[Word]); 18] = [
     (Page::Windows, &[Word::Stage]),
     (Page::About, &[Word::ComputerName]),
     (Page::Look, &[Word::LightMode, Word::DarkMode, Word::Reset]),
@@ -117,8 +124,35 @@ const BESIDE: [(Page, &[Word]); 16] = [
             Word::PowerButton,
         ],
     ),
-    (Page::Apps, &[Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::AtLogin]),
-    (Page::Storage, &[Word::Disk, Word::Trash]),
+    (Page::Apps, &[Word::Browser, Word::Mail, Word::Files, Word::Terminal, Word::Calculator]),
+    (Page::Startup, &[Word::OpenApp, Word::RunCommand]),
+    (
+        Page::OpensWith,
+        &[
+            Word::TextFiles,
+            Word::Documents,
+            Word::Tables,
+            Word::Slides,
+            Word::Pdf,
+            Word::Pictures,
+            Word::Music,
+            Word::Video,
+            Word::SourceCode,
+        ],
+    ),
+    (
+        Page::Storage,
+        &[
+            Word::Disk,
+            Word::Trash,
+            Word::PluggedIn,
+            Word::UsbSticks,
+            Word::MemoryCards,
+            Word::Discs,
+            Word::CamerasCome,
+            Word::PlayersCome,
+        ],
+    ),
     (Page::Resources, &[Word::Memory, Word::TaskManager]),
     (Page::Time, &[Word::AutoTime, Word::TimeZone]),
     (Page::Account, &[Word::ChangePassword, Word::Guest, Word::People, Word::MyPicture, Word::AutoLogin]),

@@ -32,6 +32,20 @@ pub struct Worker {
     bell: Option<(Arc<UnixStream>, UnixStream)>,
 }
 
+/// For a service that goes on all the time, and tells the shell something whenever there is something new.
+#[derive(Clone)]
+pub struct Teller {
+    sender: Sender<(String, u64, News)>,
+    button: Option<Arc<UnixStream>>,
+}
+
+impl Teller {
+    pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) {
+        _ = self.sender.send((String::new(), 0, Box::new(news)));
+        _ = self.button.as_deref().map(|mut button| button.write(&[1]));
+    }
+}
+
 impl Default for Worker {
     fn default() -> Self {
         let bell = UnixStream::pair().and_then(|(button, bell)| {
@@ -105,6 +119,11 @@ impl Worker {
         }
     }
 
+    /// Everything that is told with it arrives, in the same order.
+    pub fn teller(&self) -> Teller {
+        Teller { sender: self.sender.clone(), button: self.bell.as_ref().map(|(button, _)| button.clone()) }
+    }
+
     /// The file that can be read when there is something new.
     pub fn bell(&self) -> Option<&UnixStream> {
         self.bell.as_ref().map(|(_, bell)| bell)
@@ -116,7 +135,9 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        let is_new = |lane: &str, turn: u64| lanes.get(lane).is_some_and(|lane| lane.turn == turn);
+        // A service has no lane.
+        let is_new =
+            |lane: &str, turn: u64| lane.is_empty() || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
     }
 }

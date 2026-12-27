@@ -3,10 +3,6 @@
 use super::*;
 use std::sync::LazyLock;
 
-/// For what opens a kind of file, in the order of `system::KINDS`.
-const PICTURES_OF_OPENERS: [&str; 7] =
-    ["browser", "mail", "file-picture", "file-video", "file-sound", "file-text", "file-pdf"];
-
 const ROW: f32 = 52.0;
 
 const NOTE: f32 = 40.0;
@@ -135,6 +131,12 @@ impl Shell {
             Row::KeysBack => self.ask_keys_back(ui, place),
             Row::Recorder => self.show_recorder(ui, place),
             Row::CommandField => self.command_field(ui, place),
+            Row::Drive(index) => {
+                if let Some(device) = self.drives_here().get(index).cloned() {
+                    self.show_drive(ui, place, &device);
+                }
+            }
+            Row::Thing(thing) => self.show_thing(ui, place, number, &thing),
         }
     }
 
@@ -201,8 +203,8 @@ impl Shell {
         let r = spot(ui, ("list", number), row, false);
         // What has a picture of its own shows it before its name.
         let drawing = match act {
-            Act::Opener(kind) => PICTURES_OF_OPENERS.get(kind).copied(),
-            Act::Startup => Some("startup"),
+            Act::Opener(kind) => KINDS.get(kind).map(|kind| kind.picture),
+            Act::PluggedIn(sort) => drives::Sort::ALL.get(sort).map(|(sort, _)| sort.picture()),
             _ => None,
         };
         let end = if let Some(drawing) = drawing {

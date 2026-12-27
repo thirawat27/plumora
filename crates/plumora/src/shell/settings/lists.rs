@@ -51,7 +51,7 @@ impl Choice {
 
 /// Of these there can be several, so each has a switch and the list stays open.
 fn takes_several(act: Act) -> bool {
-    matches!(act, Act::Layout | Act::Startup)
+    matches!(act, Act::Layout)
 }
 
 /// The places of all choices, with those that are on before the others when there are many.
@@ -130,7 +130,6 @@ impl Shell {
                 });
                 ours.chain(others).collect()
             }
-            Act::Startup => self.apps.iter().map(|app| program(app, own.startup.contains(&app.id))).collect(),
             Act::Key(index) => {
                 let now = &own.hands.keys[index];
                 let none = Choice::new(self.name(Word::Nothing), now.is_empty());
@@ -138,9 +137,8 @@ impl Shell {
                     .chain(self.apps.iter().map(|app| program(app, app.id == *now)))
                     .collect()
             }
-            Act::Opener(kind) => own.openers.get(kind).map_or(Vec::new(), |(now, all)| {
-                let known =
-                    |id: &String| self.apps.iter().find(|app| app.id == id.trim_end_matches(".desktop"));
+            Act::Opener(kind) => own.openers.get(kind).map_or(Vec::new(), |Doers { now, all }| {
+                let known = |id: &String| self.apps.iter().find(|app| app.id == *id);
                 all.iter()
                     .map(|id| {
                         let on = Some(id) == now.as_ref();
@@ -148,7 +146,15 @@ impl Shell {
                     })
                     .collect()
             }),
-            Act::NewProgram | Act::NewPage => self.offers_for_keys(act),
+            Act::PluggedIn(sort) => {
+                let now = &own.plugged_in[sort];
+                let ways = [(Plugged::Ask, Word::AskFirst), (Plugged::Open, Word::OpenFolder)];
+                let ways = ways.into_iter().chain([(Plugged::Nothing, Word::DoNothing)]);
+                let ways = ways.map(|(way, word)| Choice::new(self.name(word), way == *now));
+                let is_it = |app: &App| *now == Plugged::Program(app.id.clone());
+                ways.chain(self.apps.iter().map(|app| program(app, is_it(app)))).collect()
+            }
+            Act::NewProgram | Act::NewPage | Act::StartProgram => self.offers_for_keys(act),
             _ => Vec::new(),
         }
     }

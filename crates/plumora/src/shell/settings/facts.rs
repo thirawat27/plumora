@@ -96,12 +96,13 @@ impl Shell {
                 (own.buttons, own.has_lid) = (system::buttons(), system::has_lid());
                 return asked(self, page, powers, |shell, powers| shell.settings.powers = powers);
             }
-            Page::Apps => {
-                own.startup = startup();
-                let ask = || system::KINDS.iter().map(|kinds| system::openers(kinds[0])).collect();
+            Page::Apps | Page::OpensWith => {
+                let ask = system::programs::doers;
                 return asked(self, page, ask, |shell, openers| shell.settings.openers = openers);
             }
+            Page::Startup => self.read_startup(),
             Page::Storage => {
+                own.plugged_in = drives::choices();
                 own.old_trash = system::is_old_trash_deleted();
                 return asked(self, page, room, |shell, disk| shell.settings.disk = disk);
             }
@@ -148,11 +149,6 @@ pub(super) fn has_sounds() -> bool {
 pub(super) fn text_size() -> u32 {
     let factor = system::setting(INTERFACE, "text-scaling-factor").parse::<f32>().unwrap_or(1.0);
     (factor * 100.0).round() as u32
-}
-
-pub(super) fn startup() -> Vec<String> {
-    let text = kept("startup").unwrap_or_default();
-    text.lines().filter(|line| !line.is_empty()).map(str::to_string).collect()
 }
 
 /// What is in use on the disk, and its size, in bytes.

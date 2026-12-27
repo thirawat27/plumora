@@ -37,6 +37,7 @@ impl Desktop {
             },
             ["switch", name] => self.shell.turn_switch(name),
             ["emoji"] => self.shell.toggle(View::Emoji),
+            ["drives"] => self.shell.toggle_drives(),
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
             ["rebirth"] => self.shell.rebirth(),

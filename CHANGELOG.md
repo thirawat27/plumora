@@ -9,6 +9,9 @@ The release on GitHub takes its text from the section with the same version. Unt
   settings are called `plumora`
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
 - A logo of its own, a feather
+- Every key of the desktop can be changed in the settings, own ones start a program, a command or a page. What starts at the
+  login, the usual programs, and what happens when a USB drive, a card, a disc, a camera or a phone is plugged in have
+  their places there too, and the panel lists what is plugged in and ejects it
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its
   languages. Zenity shows only what chooses a file or a folder, and helps where the desktop does not run
 - `plumora page` shows such a window for a script or another program, also with a table of what is now and what will be

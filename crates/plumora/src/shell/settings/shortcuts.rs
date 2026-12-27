@@ -64,7 +64,7 @@ const KINDS: [(&str, Word, Act); 3] = [
 
 /// Lists of the settings that are made of cards, not of choices.
 pub(super) fn is_form(act: Act) -> bool {
-    matches!(act, Act::Shortcut(_) | Act::NewShortcut | Act::NewCommand)
+    matches!(act, Act::Shortcut(_) | Act::NewShortcut | Act::NewCommand | Act::Startup(_) | Act::StartCommand)
 }
 
 impl Shell {
@@ -193,7 +193,8 @@ impl Shell {
         }
         let user = match act {
             Act::Shortcut(user) => user,
-            Act::NewCommand => {
+            Act::Startup(index) => return self.cards_of_startup(index),
+            Act::NewCommand | Act::StartCommand => {
                 let note = Some(if own.is_unknown { Word::NoCommand } else { Word::CommandHint });
                 return vec![Card { rows: vec![Row::CommandField], note }];
             }
@@ -231,7 +232,7 @@ impl Shell {
     }
 
     pub(super) fn offers_for_keys(&self, act: Act) -> Vec<Choice> {
-        if act == Act::NewProgram {
+        if matches!(act, Act::NewProgram | Act::StartProgram) {
             return self.apps.iter().map(Choice::program).collect();
         }
         let turned = format!("{} / {}", self.say(Word::On), self.say(Word::Off));
@@ -263,15 +264,8 @@ impl Shell {
                 }
             }
             Act::NewCommand => {
-                let command = self.settings.mine.command.trim().to_string();
-                let is_there = |words: Vec<String>| {
-                    let program = words[0].replacen('~', &std::env::var("HOME").unwrap_or_default(), 1);
-                    apps::is_there(&program)
-                };
-                if words(&command).is_some_and(is_there) {
+                if let Some(command) = self.typed_command() {
                     self.record_new(What::Command(command));
-                } else {
-                    self.settings.mine.is_unknown = true;
                 }
             }
             Act::AddKeys(user) => self.settings.mine.recorder = Some(Recorder::new(For::One(user, None))),
@@ -284,6 +278,22 @@ impl Shell {
             _ => return false,
         }
         true
+    }
+
+    /// The command that somebody has typed, if its program is there.
+    pub(super) fn typed_command(&mut self) -> Option<String> {
+        let own = &mut self.settings.mine;
+        let command = own.command.trim().to_string();
+        let home = std::env::var("HOME").unwrap_or_default();
+        let is_there = |words: Vec<String>| {
+            words.first().is_some_and(|program| apps::is_there(&program.replacen('~', &home, 1)))
+        };
+        own.is_unknown = !words(&command).is_some_and(is_there);
+        if own.is_unknown {
+            return None;
+        }
+        own.command.clear();
+        Some(command)
     }
 
     fn record_new(&mut self, what: What) {
@@ -441,10 +451,12 @@ impl Shell {
             }
         });
         let button = self.turn(inner, rect(inner.max.x - 140.0, inner.min.y, 140.0, 36.0));
-        let word = [(self.name(Word::PressKeys), true)];
+        let act = self.settings.list.unwrap_or(Act::NewCommand);
+        let word = if act == Act::StartCommand { Word::AtLogin } else { Word::PressKeys };
+        let word = [(self.name(word), true)];
         if self.one_of(ui, button, "next", &word).is_some() || is_done {
             ui.ctx.request_repaint();
-            self.act_on_keys(Act::NewCommand, 0);
+            self.act(act, 0);
         }
     }
 

@@ -1,7 +1,7 @@
 //! Which program does what: opens the web, the folders and every kind of file, by the lists that all desktops
 //! share; and the terminal, by the list of `xdg-terminal-exec`.
 
-use super::{ask, keep, kept};
+use super::{ask, keep, kept, read_openers};
 use crate::apps::{self, App};
 use crate::words::Word;
 use std::path::{Path, PathBuf};
@@ -29,7 +29,13 @@ const fn kind(
 }
 
 pub const KINDS: [Kind; 14] = [
-    kind("web", Word::Browser, "browser", &["x-scheme-handler/https", "x-scheme-handler/http", "text/html"], None),
+    kind(
+        "web",
+        Word::Browser,
+        "browser",
+        &["x-scheme-handler/https", "x-scheme-handler/http", "text/html"],
+        None,
+    ),
     kind("mail", Word::Mail, "mail", &["x-scheme-handler/mailto"], None),
     kind("files", Word::Files, "files", &["inode/directory"], Some("FileManager")),
     kind("terminal", Word::Terminal, "terminal", &[], Some("TerminalEmulator")),
@@ -142,7 +148,9 @@ fn doers_of(kind: &Kind) -> Doers {
         let usual = || all.iter().find(|id| USUAL.contains(&id.as_str())).or(all.first()).cloned();
         return Doers { now: now.or_else(usual), all };
     };
-    let (now, mut all) = ask(&["gio", "mime", first]).map(|text| read_doers(&text)).unwrap_or_default();
+    let (now, all) = ask(&["gio", "mime", first]).map(|text| read_openers(&text)).unwrap_or_default();
+    let id = |name: String| name.trim_end_matches(".desktop").to_string();
+    let (now, mut all) = (now.map(id), all.into_iter().map(id).collect::<Vec<_>>());
     if let Some(category) = kind.category {
         all.retain(|id| Some(id) == now.as_ref() || is_of(id, category));
     }
@@ -153,20 +161,6 @@ fn doers_of(kind: &Kind) -> Doers {
 
 /// What the desktop brings along itself, before any others.
 const USUAL: [&str; 2] = ["foot", "galculator"];
-
-fn read_doers(text: &str) -> (Option<String>, Vec<String>) {
-    let id = |name: &str| name.trim().strip_suffix(".desktop").map(str::to_string);
-    let mut lines = text.lines();
-    // Its words are in the language of the person; without a program the line has no name of a file.
-    let now = lines.next().and_then(|line| id(line.rsplit(": ").next()?)).filter(|id| !id.contains(' '));
-    let mut all: Vec<String> = Vec::new();
-    for name in lines.filter(|line| line.starts_with(char::is_whitespace)).filter_map(id) {
-        if !all.contains(&name) {
-            all.push(name);
-        }
-    }
-    (now, all)
-}
 
 /// Makes a program the one for this. It gets only the files that it says it can open; for the others
 /// everything stays as it is. Says who does it then: a list of somebody else can come before ours.
@@ -285,7 +279,7 @@ pub fn start(name: &str, folder: Option<&Path>, tell: impl Fn(&[&str]) -> bool) 
     }
     let Some(id) = doer(kind) else {
         // There one sees what is missing, and what could do it.
-        tell(&["settings", if kind < OF_THE_DESKTOP { "apps" } else { "opens-with" }]);
+        tell(&["settings", if kind < OF_THE_DESKTOP { "apps" } else { "openswith" }]);
         return Err(format!("no program for {name}"));
     };
     if tell(&["start", &id]) {
@@ -298,17 +292,6 @@ pub fn start(name: &str, folder: Option<&Path>, tell: impl Fn(&[&str]) -> bool) 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn answers_of_gio_are_read_in_every_language() {
-        let text = "Default application for “image/png”: org.a.desktop\nRegistered applications:\n\torg.a.desktop\n\tb.desktop\nRecommended applications:\n\tb.desktop\n\tc.desktop\n";
-        let (now, all) = read_doers(text);
-        assert_eq!((now.as_deref(), all), (Some("org.a"), ["org.a", "b", "c"].map(String::from).to_vec()));
-        assert_eq!(read_doers("No default applications for “a/b”\n"), (None, Vec::new()));
-        assert_eq!(read_doers(""), (None, Vec::new()));
-        let german = "Vorgegebene Anwendung für »a/b«: b.desktop\nRegistrierte Anwendungen:\n\tb.desktop\n";
-        assert_eq!(read_doers(german).0.as_deref(), Some("b"));
-    }
 
     #[test]
     fn a_list_of_terminals_is_read() {

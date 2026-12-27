@@ -8,7 +8,7 @@ impl Shell {
         let (year, month) = now.month_after(self.turned);
         let (first, days) = month_shape(year, month);
         let color = ui.surface.text();
-        let title = self.turn(area, rect(area.min.x + 6.0, area.min.y, area.width() - 126.0, 32.0));
+        let title = self.turn(area, rect(area.min.x + 6.0, area.min.y, area.width() - 162.0, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold);
         self.write(ui, title, &self.language.month(year, month), bold, color);
         let ways =
@@ -36,6 +36,8 @@ impl Shell {
         if r.clicked {
             self.reading = true;
         }
+        let place = rect(area.max.x - 148.0, area.min.y, 32.0, 32.0);
+        self.drives_button(ui, self.turn(area, place));
 
         // Lower on a low screen: the names of the days and up to six weeks have to fit.
         let high = ((area.height() - 36.0) / 7.0).min(30.0);

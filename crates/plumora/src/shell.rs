@@ -29,6 +29,7 @@ mod compare;
 mod computer;
 mod deeds;
 mod desk;
+mod drives;
 mod emoji;
 mod frost;
 mod kept;
@@ -223,6 +224,7 @@ pub struct Shell {
     ending: bool,
     /// Whether the panel lists the messages in place of the calendar.
     reading: bool,
+    pub drives: drives::Drives,
     messages: Vec<Message>,
     /// Whether all radios are off. `None` is a computer without one.
     flying: Option<bool>,
@@ -518,6 +520,7 @@ impl Shell {
             self.read_apps();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
+            self.drives.is_shown = false;
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();

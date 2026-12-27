@@ -350,7 +350,9 @@ impl Shortcuts {
     /// Gives a key to one of them, in the place of one that it has or as another one. Whoever has had it goes
     /// without.
     pub fn give(&mut self, user: User, key: Combo, place: Option<usize>) {
-        while let Some(before) = self.user_of(&key).filter(|before| *before != user) {
+        let others: Vec<User> = self.users().filter(|other| *other != user).collect();
+        for before in others.into_iter().filter(|other| self.keys(*other).contains(&key)).collect::<Vec<_>>()
+        {
             let rest = self.keys(before).iter().filter(|known| **known != key).cloned().collect();
             self.set(before, rest);
         }

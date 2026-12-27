@@ -11,24 +11,30 @@ mod pages;
 mod rows;
 mod screens;
 mod shortcuts;
+mod startup;
 
 use acts::idle_place;
-use facts::{has_sounds, startup, text_size};
+use facts::{has_sounds, text_size};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
 use others::{about_of, abouts, message_corner, slider_of};
-use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS, gigabytes};
+pub(super) use pages::gigabytes;
+use pages::{BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS};
 use rows::GAP;
 use screens::{TRIAL, most_scale};
 use shortcuts::is_form;
+use startup::Thing;
 
 use super::*;
+use crate::drives::{self, Then as Plugged};
 use crate::resources;
 use crate::setting::Then;
 use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, fonts, read_color, to_hex, write_color};
+use crate::system::programs::{Doers, KINDS, OF_THE_DESKTOP, set_doer};
 use crate::system::shortcuts::User;
+use crate::system::startup::{Entry, start_all};
 use crate::system::{self, Device, Hands, Screen};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
@@ -53,6 +59,8 @@ pub enum Page {
     Phones,
     Power,
     Apps,
+    OpensWith,
+    Startup,
     Storage,
     Resources,
     Time,
@@ -169,9 +177,18 @@ pub enum Act {
     Power,
     /// The place in `system::idle`.
     Idle(usize),
-    /// The place in `system::KINDS`.
+    /// The place in `system::programs::KINDS`.
     Opener(usize),
-    Startup,
+    /// One of what starts with the session, its switch, its wait, and what else there is to do with it.
+    Startup(usize),
+    StartsIt(usize),
+    StartsLater(usize),
+    StartNow(usize),
+    ForgetStart(usize),
+    StartProgram,
+    StartCommand,
+    /// What happens when something of a sort is plugged in.
+    PluggedIn(usize),
     Smart,
     Phones,
     AutoTime,
@@ -242,6 +259,9 @@ enum Row {
     KeysBack,
     Recorder,
     CommandField,
+    Thing(Thing),
+    /// Something that is plugged in, by its place.
+    Drive(usize),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -283,12 +303,13 @@ pub(super) struct Settings {
     hearing: Option<f32>,
     hands: Hands,
     idle: [u32; 3],
-    openers: Vec<(Option<String>, Vec<String>)>,
+    openers: Vec<Doers>,
     /// The places in `LANGUAGES` that are built, for a computer with the desktop alone.
     built: Vec<usize>,
     /// Those of Debian in which the desktop itself has no words: the locale, the name, and that in English.
     languages: Vec<(String, String, String)>,
-    startup: Vec<String>,
+    startup: Vec<Entry>,
+    plugged_in: [Plugged; 5],
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
@@ -460,15 +481,18 @@ impl Shell {
     }
 
     fn name_of_list(&self, act: Act) -> String {
-        const OPENERS: [Word; 7] =
-            [Word::Browser, Word::Mail, Word::Pictures, Word::Video, Word::Music, Word::TextFiles, Word::Pdf];
         self.name(match act {
             Act::Mode => Word::Resolution,
             Act::Output => Word::PlayOn,
             Act::Input => Word::ListenWith,
             Act::Zone => Word::TimeZone,
-            Act::Startup => Word::AtLogin,
-            Act::Opener(kind) => OPENERS[kind],
+            Act::Startup(index) => {
+                return self.settings.startup.get(index).map_or_else(String::new, |one| one.app.name.clone());
+            }
+            Act::PluggedIn(sort) => pages::PLUGGED_IN[sort],
+            Act::StartProgram => Word::OpenApp,
+            Act::StartCommand => Word::RunCommand,
+            Act::Opener(kind) => KINDS[kind].word,
             Act::Shortcut(user) => return self.name_of_user(user),
             Act::NewShortcut => Word::NewKeys,
             Act::NewProgram => Word::OpenApp,
@@ -495,20 +519,17 @@ impl Shell {
 
     /// Starts what the person wants after every login, but not again when only the desktop does.
     pub fn start_programs(&self) {
-        let Some(folder) = std::env::var_os("XDG_RUNTIME_DIR") else { return };
-        let session = std::env::var("LABWC_PID").unwrap_or_default();
-        let mark = Path::new(&folder).join("undora-started");
-        if std::fs::read_to_string(&mark).is_ok_and(|text| text == session) {
-            return;
-        }
-        _ = std::fs::write(mark, session);
-        let ids = startup();
         let before = self.last_programs();
-        let is_wanted = |app: &&App| ids.contains(&app.id) || before.contains(&app.id);
-        self.apps.iter().filter(is_wanted).for_each(App::start);
-        if kept("phones").is_some_and(|text| text.trim() == "on") {
-            run(&["kdeconnectd"]);
-        }
+        let before: Vec<App> = self.apps.iter().filter(|app| before.contains(&app.id)).cloned().collect();
+        let language = self.language.clone();
+        // Some come later than others.
+        std::thread::spawn(move || {
+            start_all(language.keys(), before, || {
+                if kept("phones").is_some_and(|text| text.trim() == "on") {
+                    run(&["kdeconnectd"]);
+                }
+            });
+        });
     }
 
     /// The programs of GTK follow, as they do with the look.

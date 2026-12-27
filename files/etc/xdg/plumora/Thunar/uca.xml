@@ -65,7 +65,7 @@
 	<name xml:lang="ur">یہاں ٹرمینل کھولیں</name>
 	<name xml:lang="uz">Terminalni shu yerda ochish</name>
 	<unique-id>undora-terminal</unique-id>
-	<command>foot --working-directory=%f</command>
+	<command>plumora program terminal %f</command>
 	<description></description>
 	<range></range>
 	<patterns>*</patterns>
