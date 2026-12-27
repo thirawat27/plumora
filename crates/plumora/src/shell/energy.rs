@@ -325,13 +325,13 @@ impl Shell {
         self.energy.danger = danger;
         let plug = self.say(Word::PlugIn);
         match step {
-            Some(Step::Warn) if command.is_empty() => self.warn(Word::BatteryCritical, plug.to_string()),
+            Some(Step::Warn) if command.is_empty() => self.warn(Word::BatteryLow, plug.to_string()),
             Some(Step::Warn) => {
-                self.warn(Word::BatteryCritical, format!("{plug} {LAST}% → {}", self.say(word)));
+                self.warn(Word::BatteryLow, format!("{plug} {LAST}% → {}", self.say(word)));
             }
             Some(Step::Count) => {
                 let text = format!("{plug} {} s → {}", GRACE.as_secs(), self.say(word));
-                self.warn(Word::BatteryCritical, text);
+                self.warn(Word::BatteryLow, text);
             }
             Some(Step::End) => run(&["sh", "-c", command]),
             None => {}
