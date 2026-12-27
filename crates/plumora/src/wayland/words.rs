@@ -103,6 +103,7 @@ impl Desktop {
                 }
             }
             ["extension", "install", path] => self.shell.install_extra(path.into()),
+            ["extension", "damaged", id, name] => self.shell.tell_damaged(id, name),
             ["extension", "remove", id] => self.shell.remove_extra(id),
             ["extension", what @ ("on" | "off"), id] => self.shell.wish_extra(id, what == "on"),
             ["extension", "files", id, action, ref files @ ..] => {

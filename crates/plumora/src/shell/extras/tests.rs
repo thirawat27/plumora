@@ -193,3 +193,12 @@ fn nobody_waits_for_the_place_of_a_folder() {
     let (_, text) = shell.right_in_words(&Right::Read("pictures".to_string()));
     assert!(text.ends_with(": pictures") && shell.worker.is_busy("folder pictures"), "{text}");
 }
+
+#[test]
+fn a_file_with_a_damaged_name_is_not_handed_over() {
+    use std::os::unix::ffi::OsStringExt;
+    let mut shell = shell(r#""files":[{"id":"count","name":"Count"}],"#, vec![Right::Search, Right::Files]);
+    let damaged = PathBuf::from(std::ffi::OsString::from_vec(b"/a/lat\xe9n.txt".to_vec()));
+    shell.do_with_files(ID, "count", vec!["/a/b.txt".into(), damaged]);
+    assert!(shell.extras.helpers.is_empty());
+}

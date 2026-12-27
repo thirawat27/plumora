@@ -139,7 +139,9 @@ Plumora shows them on the page of the extension and keeps them. The values are i
 ```
 
 It stands in the menu of files. For each use the program is started a second time, with a `files` event after
-`hello`; then its input ends. It can read those files, and nothing else. It has two minutes.
+`hello`; then its input ends. It can read those files, and nothing else. It has two minutes. A link is handed over
+only if it leads to a place that people see: below their home folder or on a drive, and not in a hidden folder. A file
+whose name is not in UTF-8 has to be renamed first. In both cases the person is told, and nothing is started.
 
 ## What an extension hears
 

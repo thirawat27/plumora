@@ -455,6 +455,7 @@ impl Shell {
             Some(End::Nonsense) => self.say(Word::SaysNonsense).to_string(),
             Some(End::Hangs) => self.say(Word::DoesNotAnswer).to_string(),
             Some(End::Costly) => self.say(Word::TakesTooMuch).to_string(),
+            Some(End::LeadsAway(place)) => with(Word::LeadsAway, place),
         }
     }
 
@@ -800,6 +801,10 @@ impl Shell {
         if !known || !is_allowed || files.is_empty() || self.extras.helpers.len() >= 4 {
             return;
         }
+        // The two talk in texts, and another file could have the name that is left of a damaged one.
+        if let Some(file) = files.iter().find(|file| file.to_str().is_none()) {
+            return self.tell_damaged(id, &file.to_string_lossy());
+        }
         let name = |(index, file): (usize, &PathBuf)| {
             format!("/files/{index}/{}", file.file_name().unwrap_or_default().to_string_lossy())
         };
@@ -813,6 +818,13 @@ impl Shell {
         self.extras.shown.entry(id.to_string()).or_default().use_now();
         self.extras.helpers.insert(number, (id.to_string(), helper));
         self.extras.look.get_or_insert(Instant::now() + LOOK_NOW);
+    }
+
+    /// A file was chosen for an extension, but its name is no text.
+    pub fn tell_damaged(&self, id: &str, file: &str) {
+        let Some(name) = self.extra(id).map(|manifest| manifest.name.clone()) else { return };
+        let file = crate::extensions::talk::clean(file, 300);
+        self.show_message(&name, &name, &format!("{}: {file}", self.say(Word::DamagedName)));
     }
 
     /// Puts what they can do with files into the menu "Send To" of Thunar.

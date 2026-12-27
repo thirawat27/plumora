@@ -46,6 +46,8 @@ pub enum End {
     Hangs,
     /// It took more of the computer than is good.
     Costly,
+    /// It was to have a file that is not where it seems to be, but here.
+    LeadsAway(String),
 }
 
 /// What it is started with.
@@ -63,7 +65,7 @@ pub struct Order {
 
 impl Order {
     /// The words for `undora`.
-    fn words(&self) -> Result<Vec<std::ffi::OsString>, String> {
+    fn words(&self) -> Result<Vec<std::ffi::OsString>, End> {
         let mut words: Vec<std::ffi::OsString> = vec!["contain".into(), "--extension".into()];
         words.extend([self.id.clone().into(), self.folder.clone().into(), self.data.clone().into()]);
         for right in &self.rights {
@@ -78,8 +80,10 @@ impl Order {
                 _ => {}
             }
         }
+        let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
         for (index, file) in self.files.iter().enumerate() {
-            let name = file.file_name().ok_or("this file has no name")?;
+            let name = file.file_name().ok_or_else(|| End::NoRoom("this file has no name".to_string()))?;
+            let file = behind_links(file, &home)?;
             let mut place = std::ffi::OsString::from(format!("{index}/"));
             place.push(name);
             words.extend(["--file".into(), place, file.into()]);
@@ -88,6 +92,26 @@ impl Order {
         words.extend(self.run.iter().map(Into::into));
         Ok(words)
     }
+}
+
+/// Where drives are shown, beside the folders of the person.
+const DRIVES: [&str; 3] = ["/media", "/run/media", "/mnt"];
+
+/// The file that was chosen. Behind a link it has to lie where the person can see it: somebody else may have made the
+/// link, and `photo.jpg` may be a key in a hidden folder.
+fn behind_links(file: &Path, home: &Path) -> Result<PathBuf, End> {
+    // What is not there is told by `undora`.
+    let Ok(real) = file.canonicalize() else { return Ok(file.to_path_buf()) };
+    let below = file.strip_prefix(home).ok();
+    let home = home.canonicalize().ok();
+    // On some systems the way to every home folder is a link.
+    let is_same = home.iter().zip(below).any(|(home, rest)| home.join(rest) == real);
+    let mut places = home.iter().map(PathBuf::as_path).chain(DRIVES.map(Path::new));
+    let is_plain = |rest: &Path| rest.iter().all(|part| !part.as_encoded_bytes().starts_with(b"."));
+    if real == file || is_same || places.any(|place| real.strip_prefix(place).is_ok_and(is_plain)) {
+        return Ok(real);
+    }
+    Err(End::LeadsAway(super::talk::clean(&real.to_string_lossy(), 300)))
 }
 
 /// Where a folder of the person is.
@@ -240,12 +264,12 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
     let words = order.words().and_then(|words| {
         // Nobody else comes in here: it could leave a program that runs with the rights of the person.
         let made = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&order.data);
-        made.map_err(|error| format!("{}: {error}", order.data.display()))?;
+        made.map_err(|error| End::NoRoom(format!("{}: {error}", order.data.display())))?;
         Ok(words)
     });
     let words = match words {
         Ok(words) => words,
-        Err(error) => return End::NoRoom(error),
+        Err(end) => return end,
     };
     // One that seldom runs for long would never be seen by who looks now and then.
     if size_of(&order.data, DISK) > DISK {
@@ -289,7 +313,7 @@ fn listen(order: Order, told: Receiver<String>, own: &Room, tell: &dyn Fn(Heard)
         });
     }
     let mut output = output.map(BufReader::new);
-    let is_open = output.as_mut().is_some_and(|output| is_room_open(output));
+    let is_open = output.as_mut().is_some_and(is_room_open);
     let end = output.filter(|_| is_open).and_then(|output| hear(output, tell));
     let status = last_words(own, end.is_some());
     if let Some(end) = end {
@@ -539,6 +563,41 @@ mod tests {
         // What follows is still there.
         let mut output = room.as_bytes();
         assert!(is_room_open(&mut output) && output == b"{\"plumora\":1}\n");
+    }
+
+    #[test]
+    fn a_link_hands_over_only_what_the_person_can_see() {
+        use std::os::unix::fs::symlink;
+        let top = std::env::temp_dir().join(format!("plumora-links-{}", std::process::id()));
+        let home = top.join("home");
+        for folder in ["home/.ssh", "home/Pictures", "home/Downloads"] {
+            std::fs::create_dir_all(top.join(folder)).unwrap();
+        }
+        for file in ["home/.ssh/key", "home/Pictures/a.jpg", "outside"] {
+            std::fs::write(top.join(file), "x").unwrap();
+        }
+        let link = |to: &str, name: &str| {
+            let place = home.join("Downloads").join(name);
+            symlink(top.join(to), &place).unwrap();
+            behind_links(&place, &home)
+        };
+        let top = top.canonicalize().unwrap();
+        assert_eq!(link("home/Pictures/a.jpg", "photo.jpg"), Ok(top.join("home/Pictures/a.jpg")));
+        for (to, name) in
+            [("home/.ssh/key", "key.jpg"), ("outside", "out.jpg"), ("home/Downloads/key.jpg", "again.jpg")]
+        {
+            assert!(matches!(link(to, name), Err(End::LeadsAway(_))), "{name}");
+        }
+        // Also where the folder is the link.
+        link("home/.ssh", "Holiday").unwrap_err();
+        assert!(behind_links(&home.join("Downloads/Holiday/key"), &home).is_err());
+        // Without a link the person has seen where it is.
+        let own = top.join("home/.ssh/key");
+        assert_eq!(behind_links(&own, &home), Ok(own.clone()));
+        symlink(&home, top.join("way")).unwrap();
+        assert_eq!(behind_links(&top.join("way/.ssh/key"), &top.join("way")), Ok(own));
+        assert_eq!(behind_links(&top.join("gone"), &home), Ok(top.join("gone")));
+        std::fs::remove_dir_all(&top).unwrap();
     }
 
     #[test]

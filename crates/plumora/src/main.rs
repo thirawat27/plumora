@@ -30,6 +30,7 @@ mod words;
 mod worker;
 
 use crate::words::Language;
+use std::ffi::OsString;
 use std::os::unix::net::UnixDatagram;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -37,7 +38,13 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     // `plumora menu` opens or closes the start menu of the desktop that runs already;
     // labwc starts it for the Windows key.
-    let words: Vec<String> = std::env::args().skip(1).collect();
+    let words = match texts(std::env::args_os().skip(1).collect()) {
+        Ok(words) => words,
+        Err(error) => {
+            eprintln!("plumora: {error}");
+            return ExitCode::FAILURE;
+        }
+    };
     let result = match words.first().map(String::as_str) {
         None => {
             system::restore_screens();
@@ -104,6 +111,22 @@ fn main() -> ExitCode {
     }
 }
 
+/// The words of a command. A name can be other bytes, such as one from an old disk. Files are chosen for extensions in
+/// a file manager, which does not show what a command says, so that the desktop tells it there.
+fn texts(words: Vec<OsString>) -> Result<Vec<String>, String> {
+    let Some(damaged) = words.iter().find(|word| word.to_str().is_none()) else {
+        return Ok(words.iter().map(|word| word.to_string_lossy().into_owned()).collect());
+    };
+    let name = damaged.to_string_lossy().into_owned();
+    if let [extension, files, id, _, _, ..] = &words[..]
+        && extension == "extension"
+        && files == "files"
+    {
+        return Ok(["extension", "damaged", &id.to_string_lossy(), &name].map(str::to_string).to_vec());
+    }
+    Err(format!("{name}: this name is not valid Unicode; rename it first"))
+}
+
 /// The longest word for the desktop, in bytes: a hundred files with long names.
 const LONGEST: usize = 1 << 16;
 
@@ -140,6 +163,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["extensions" | "things"]
             | ["extension", "install" | "remove" | "on" | "off", _]
             | ["extension", "files", _, _, _, ..]
+            | ["extension", "damaged", _, _]
             | ["things", "add", "clock" | "note" | "month" | "media" | "resources"]
             | ["things", "add", "clock" | "photo" | "launcher" | "extension", _]
             | ["things", "remove", _]
@@ -225,4 +249,20 @@ fn send(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         .send_to(word.as_bytes(), socket)
         .map_err(|error| format!("no desktop answers: {error}"))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::ffi::OsStringExt;
+
+    #[test]
+    fn a_name_that_is_no_text_is_told_and_ends_nothing() {
+        let words = |all: &[&[u8]]| texts(all.iter().map(|word| OsString::from_vec(word.to_vec())).collect());
+        assert_eq!(words(&[b"menu", "ก".as_bytes()]).unwrap(), ["menu", "ก"]);
+        let chosen =
+            words(&[b"extension", b"files", b"org.a", b"count", b"/good", b"/lat\xe9n.txt"]).unwrap();
+        assert_eq!(chosen, ["extension", "damaged", "org.a", "/lat\u{fffd}n.txt"]);
+        assert!(words(&[b"wallpaper", b"/lat\xe9n.png"]).unwrap_err().contains("rename it"));
+    }
 }
