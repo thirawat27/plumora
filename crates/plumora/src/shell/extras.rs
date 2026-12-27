@@ -23,6 +23,8 @@ const FAILURES: usize = 3;
 const WITHIN: Duration = Duration::from_secs(600);
 /// How long after a click an extension may start something or copy a text.
 const AFTER_CLICK: Duration = Duration::from_secs(10);
+/// And how often it may do that for one click.
+const DEEDS: usize = 5;
 /// So many messages may come in a minute.
 const MESSAGES: usize = 3;
 /// How often it is looked at what they cost, and more often while the person sees that.
@@ -47,8 +49,8 @@ pub struct Extras {
     /// Those that have shown something, whether their program runs or not.
     pub(super) shown: BTreeMap<String, Shown>,
     running: BTreeMap<String, Running>,
-    /// Programs that do something with files, once.
-    helpers: BTreeMap<u64, Running>,
+    /// Programs that do something with files, once, and the extensions that they belong to.
+    helpers: BTreeMap<u64, (String, Running)>,
     /// Why one has ended, and when it has failed.
     pub(super) ends: BTreeMap<String, End>,
     failures: BTreeMap<String, Vec<Instant>>,
@@ -103,6 +105,8 @@ pub(super) struct Shown {
     pub fields: BTreeMap<String, (String, String)>,
     pub pictures: BTreeMap<String, Pixels>,
     clicked: Option<Instant>,
+    /// What it has done since then.
+    deeds: usize,
     messages: Vec<Instant>,
     /// When it hears next that its time has gone by.
     update: Option<Instant>,
@@ -203,7 +207,19 @@ impl Shell {
         }
         self.keep_extras();
         self.stop_extra(id);
+        self.end_helpers(id);
         self.offer_file_actions();
+    }
+
+    /// Whatever it still does with files ends at once.
+    fn end_helpers(&mut self, id: &str) {
+        self.extras.helpers.retain(|_, (own, helper)| {
+            let stays = own != id;
+            if !stays {
+                helper.end();
+            }
+            stays
+        });
     }
 
     /// What a command wants. One that asks for something shows its page: only there the person can say yes.
@@ -225,19 +241,21 @@ impl Shell {
             return;
         }
         self.stop_extra(id);
+        self.end_helpers(id);
         self.extras.choices.remove(id);
         self.extras.ends.remove(id);
         self.keep_extras();
         self.forget_things_of(id);
         self.extras.all.retain(|one| one.id != id);
         self.offer_file_actions();
-        let id = id.to_string();
+        let (id, lane) = (id.to_string(), format!("remove extension {id}"));
         let remove = move || {
             // Its room may still have the folder for a moment.
             std::thread::sleep(Duration::from_millis(1800));
             extensions::install::remove(&id)
         };
-        self.worker.ask("remove extension", remove, |shell, result| {
+        // Each in a lane of its own: what waits in a lane gives way to what comes later.
+        self.worker.ask(&lane, remove, |shell, result| {
             shell.extras.trouble = result.err();
             shell.read_extras();
         });
@@ -249,6 +267,9 @@ impl Shell {
         let install = move || extensions::install::install(&source, &language.keys());
         self.worker.ask("install extension", install, |shell, result| match result {
             Ok(manifest) => {
+                if extensions::is_name_of_ours(&manifest.id) {
+                    shell.distrust(&manifest.id);
+                }
                 shell.extras.trouble = None;
                 shell.show_extensions();
                 shell.extras.page = Some(manifest.id);
@@ -259,6 +280,16 @@ impl Shell {
                 shell.extras.trouble = Some(format!("{}: {error}", shell.say(Word::WasNotInstalled)));
             }
         });
+    }
+
+    /// It takes the place of one of ours, but not what the person has allowed that one.
+    fn distrust(&mut self, id: &str) {
+        if let Some(choice) = self.extras.choices.get_mut(id) {
+            (choice.on, choice.allowed) = (false, Vec::new());
+            self.keep_extras();
+            self.stop_extra(id);
+            self.end_helpers(id);
+        }
     }
 
     /// Changes one of its settings, and tells it.
@@ -370,7 +401,7 @@ impl Shell {
     /// The person has used it, and it may do something for that.
     pub(super) fn use_extra(&mut self, id: &str, event: &Value) {
         if let Some(shown) = self.extras.shown.get_mut(id) {
-            shown.clicked = Some(Instant::now());
+            shown.use_now();
         }
         self.tell_extra(id, event);
     }
@@ -472,6 +503,12 @@ impl Shell {
         let (may_copy, may_start, may_tell) = (may(Right::Copy), may(Right::Programs), may(Right::Messages));
         let Some(shown) = self.extras.shown.get_mut(id) else { return };
         let is_asked = is_helper || shown.clicked.is_some_and(|then| then.elapsed() < AFTER_CLICK);
+        if matches!(said, Said::Copy(_) | Said::Open(_) | Said::Start(_)) {
+            if shown.deeds >= DEEDS {
+                return;
+            }
+            shown.deeds += 1;
+        }
         match said {
             Said::Bar(sign) if shows.bar => shown.bar = sign,
             Said::Tile(sign) if shows.tile => {
@@ -767,8 +804,9 @@ impl Shell {
         let mut helper = run::start(order, number, self.worker.voice(), Self::hear_extra);
         helper.tell(&json!({ "type": "files", "action": action, "files": names }));
         helper.close();
-        self.extras.shown.entry(id.to_string()).or_default();
-        self.extras.helpers.insert(number, helper);
+        self.extras.shown.entry(id.to_string()).or_default().use_now();
+        self.extras.helpers.insert(number, (id.to_string(), helper));
+        self.extras.look.get_or_insert(Instant::now() + LOOK_NOW);
     }
 
     /// Puts what they can do with files into the menu "Send To" of Thunar.
@@ -922,6 +960,11 @@ fn read_picture(folder: &Path, data: Option<&Path>, name: &str) -> Option<(u32, 
 }
 
 impl Shown {
+    /// The person has done something with it.
+    fn use_now(&mut self) {
+        (self.clicked, self.deeds) = (Some(Instant::now()), 0);
+    }
+
     /// Keeps what the person has typed, unless the extension says something new for that field.
     fn take_fields(&mut self, board: &Rows) {
         let mut fields = Vec::new();

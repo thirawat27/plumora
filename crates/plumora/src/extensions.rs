@@ -42,6 +42,11 @@ pub fn own_folder() -> Option<PathBuf> {
     data_home().map(|folder| folder.join("plumora/extensions"))
 }
 
+/// Whether one that comes with the desktop is called like this.
+pub fn is_name_of_ours(id: &str) -> bool {
+    manifest::is_id(id) && Path::new(OURS).join(id).is_dir()
+}
+
 /// What an extension keeps for itself.
 pub fn data_folder(id: &str) -> Option<PathBuf> {
     data_home().map(|folder| folder.join("plumora/extension-data").join(id))

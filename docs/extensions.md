@@ -167,7 +167,7 @@ It stands in the menu of files. For each use the program is started a second tim
 | `desktop` | `title`, `rows`, `hidden` | On the desktop, once the person has put it there |
 | `results` | `number`, `results`: `[{"id", "icon", "title", "text"}]`, at most 5 | For the search. They are shown only while nothing else was typed, so be quick. |
 | `message` | `title`, `text` | At most three in a minute |
-| `copy` | `text` | Puts it into the clipboard, only shortly after a click |
+| `copy` | `text` | Puts it into the clipboard, only shortly after a click. This, `open` and `start` together work five times for each click. |
 | `open` | `address` (`https://…`) | Opens a page, only shortly after a click |
 | `start` | `program`: the name of its `.desktop` file without the end | Starts a program, only shortly after a click |
 | `close` | | Closes its view |
@@ -233,7 +233,8 @@ network, a kernel before 6.12 and X11 programs, there is no safe room for those 
 
 Pack the folder as `.zip`, `.tar` or `.tar.gz`. People open it on the page **Extensions**. Links, devices and
 files that would land outside of the folder are refused, and so is more than 64 MB or 2000 files. A newer one
-replaces the older one and keeps its data and its settings.
+replaces the older one and keeps its data and its settings. One that is called like one of those that come with
+Plumora takes its place, and has to ask for everything anew.
 
 Try it as people will: `plumora extension list` shows which are on, and what is wrong with a file. The
 page of an extension says why it was ended. Do not forget dark and light,

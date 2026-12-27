@@ -459,7 +459,8 @@ impl Shell {
                 .waiting
                 .take()
                 .map_or_else(|| Instant::now() + Duration::from_millis(100), |(due, _)| due);
-            (shown.waiting, shown.clicked) = (Some((due, event)), Some(Instant::now()));
+            shown.waiting = Some((due, event));
+            shown.use_now();
         } else {
             self.use_extra(id, &event);
         }

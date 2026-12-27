@@ -134,3 +134,32 @@ fn a_newer_one_that_wants_more_neither_hears_nor_does_anything() {
         shell.may_run(ID) && shell.searching() == [ID] && shell.actions_for(Path::new("/a/b.txt")).len() == 1
     );
 }
+
+#[test]
+fn one_click_is_not_good_for_everything() {
+    let mut shell = shell(r#""needs":{"programs":true},"#, vec![Right::Search, Right::Programs]);
+    shell.extras.shown.get_mut(ID).unwrap().use_now();
+    let start = r#"{"type":"start","program":"there is none"}"#;
+    (0..100).for_each(|_| say(&mut shell, start));
+    assert_eq!(shell.extras.shown[ID].deeds, DEEDS);
+    shell.extras.shown.get_mut(ID).unwrap().use_now();
+    say(&mut shell, start);
+    assert_eq!(shell.extras.shown[ID].deeds, 1);
+}
+
+#[test]
+fn whoever_is_turned_off_does_nothing_with_files_either() {
+    let mut shell = shell(r#""files":[{"id":"count","name":"Count"}],"#, vec![Right::Search, Right::Files]);
+    shell.do_with_files(ID, "count", vec!["/a/b.txt".into()]);
+    assert_eq!(shell.extras.helpers.len(), 1);
+    shell.turn_extra_off(ID);
+    assert!(shell.extras.helpers.is_empty());
+}
+
+#[test]
+fn a_stranger_with_the_name_of_ours_has_to_ask() {
+    let mut shell = shell(r#""needs":{"network":true},"#, vec![Right::Search, Right::Network]);
+    assert!(shell.may_run(ID));
+    shell.distrust(ID);
+    assert!(!shell.is_extra_on(ID) && shell.extras.all[0].asks_for(&shell.extras.choices[ID]).len() == 2);
+}
