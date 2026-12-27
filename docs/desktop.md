@@ -139,7 +139,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Multitasking | How windows arrange themselves, the corner that opens all windows, faster pictures in games, the gap, where a new window opens, the buttons at the left or the right, a half at the edge of the screen, the keyboard that follows the pointer, shadows, windows without the focus, the frame, the number of workspaces, the swipe, and whether each screen has its own |
 | Notifications | "Do not disturb", how long a message stays and in which corner |
 | Accessibility | The size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations |
-| Language | The desktop in 14 languages, and every other language of Debian for the programs, the dates and the keyboard |
+| Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate |
 | Volume | The volume, where sound plays, the microphone, the sounds of the system, the volume of each program |
 | Mouse and touchpad | Any colour and size for the pointer, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, tapping, the direction of scrolling, a touchpad that rests while typing |
@@ -250,10 +250,11 @@ and the package manager bring everything else; Flathub, non-free programs and Wi
 Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
 Thai and Vietnamese.
 
-- The desktop changes at once, and programs after the next login. Arabic is mirrored, from right to left.
+- The desktop changes at once, and programs after the next login. Arabic, Hebrew, Persian and Urdu are mirrored, from right
+  to left.
 - Thai uses the Buddhist calendar with weeks that begin on Monday.
 - Chinese, Japanese and Korean get their input method when you choose them.
-- Text in pictures is read in all 14 languages.
+- On Undora OS, text in pictures is read in these 14 languages.
 - **More languages** at the end of the list leads to all others of Debian, more than 300 with their countries, such as
   Icelandic, Welsh or Zulu. Undora builds the language, installs the words of Firefox and a dictionary where Debian has
   them, and sets the usual keyboard. Undora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
