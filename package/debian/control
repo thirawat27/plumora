@@ -21,5 +21,6 @@ Recommends: 7zip, atril, brightnessctl, bubblewrap, celluloid, firefox-esr, font
 Breaks: undora (<< 0.2.0~)
 Suggests: blueman, gnome-software, kdeconnect, simple-scan, system-config-printer
 Description: Plumora, the desktop of Undora OS
- A bar, a start menu, settings and tools around labwc, with a look of their own. The login screen
- offers it as "Plumora", beside the desktops that are there already. These stay as they are.
+ A floating bar, a start menu that also finds files and does sums, windows that arrange themselves,
+ and settings in one place. The login screen offers it as "Plumora", beside the desktops that are
+ there already. These stay as they are.

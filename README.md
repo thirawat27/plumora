@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo/plumora.svg" width="128" alt="The logo of Plumora"></p>
 <h1 align="center">Plumora</h1>
-<p align="center">A calm desktop for Debian 13, written in Rust: a floating bar, a start menu that also finds and counts, a panel, an overview, and settings in one place.</p>
+<p align="center">A calm desktop for Linux: a floating bar, a start menu that also finds files and does sums, windows that arrange themselves, separate workspaces on every screen, and settings in one place.</p>
 <p align="center">Made by <a href="https://github.com/thirawat27">Thirawat27</a> · The desktop of <a href="https://github.com/thirawat27/undora-os">Undora OS</a></p>
 
 ![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode and the accent color](docs/screenshots/tour.webp)
@@ -47,13 +47,14 @@ All pictures are of the running desktop, in Thai unless they say something else.
 </tr>
 </table>
 
-## What it is made of
+## What sets it apart
 
-- The bar, the menu, the panel, the overview and the settings are one program in Rust. [Alovira](https://github.com/thirawat27/Alovira)
-  draws them.
-- [labwc](https://labwc.github.io/) arranges the windows, on Wayland.
+- The bar, the menu, the panel, the overview and the settings are one program in Rust, so they look and behave alike.
+- Every screen is a desktop of its own, with its own workspaces, bar and overview.
+- Windows stay where you put them, or arrange themselves in halves, in a row or one at a time.
+- Text typed in the wrong keyboard layout is repaired with one shortcut.
 - It speaks 26 languages. 12 of them were translated by a machine and wait for native speakers.
-- It works alone on a Debian 13, beside the desktops that are there already, and changes nothing for them.
+- It stands beside the desktops that are there already, and changes nothing for them.
 
 [The desktop](docs/desktop.md) has every page of the settings and all keys.
 
