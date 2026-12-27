@@ -10,12 +10,6 @@ msgstr "En filera"
 msgid "One at a time"
 msgstr "D’una en una"
 
-msgid "Corner of the screen opens all windows"
-msgstr "La cantonada mostra les finestres"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Moveu el punter a la cantonada superior esquerra."
-
 msgid "Faster pictures in games"
 msgstr "Imatges més ràpides als jocs"
 
@@ -526,9 +520,6 @@ msgstr "Marc de color"
 msgid "Number of workspaces"
 msgstr "Nombre d’espais de treball"
 
-msgid "Swipe with three fingers"
-msgstr "Llisca amb tres dits"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Súper+T ho canvia. Súper+fletxes mou una finestra disposada, Súper+F la deixa surar."
 
@@ -991,6 +982,1413 @@ msgstr "Només en aquesta versió"
 msgid "Only in the file of today"
 msgstr "Només en el fitxer d’avui"
 
+msgid "Font of titles"
+msgstr "Lletra dels títols"
+
+msgid "Font of documents"
+msgstr "Lletra dels documents"
+
+msgid "Font of code and the terminal"
+msgstr "Lletra del codi i el terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Un terminal obert conserva la lletra fins que n’obriu un de nou."
+
+msgid "As in the interface"
+msgstr "Com a la interfície"
+
+msgid "Smooth letters"
+msgstr "Suavitza les lletres"
+
+msgid "In gray"
+msgstr "En gris"
+
+msgid "In color"
+msgstr "En color"
+
+msgid "Fit letters to the pixels"
+msgstr "Ajusta les lletres als píxels"
+
+msgid "Slightly"
+msgstr "Lleugerament"
+
+msgid "Fully"
+msgstr "Del tot"
+
+msgid "Order of the colors in a pixel"
+msgstr "Ordre dels colors en un píxel"
+
+msgid "Kind of movement"
+msgstr "Tipus de moviment"
+
+msgid "Calm"
+msgstr "Calmat"
+
+msgid "Usual"
+msgstr "Habitual"
+
+msgid "Lively"
+msgstr "Viu"
+
+msgid "Speed of movement"
+msgstr "Velocitat del moviment"
+
+msgid "Icons"
+msgstr "Icones"
+
+msgid "Shape of the pointer"
+msgstr "Forma del punter"
+
+msgid "Look of programs"
+msgstr "Aspecte dels programes"
+
+msgid "Add from a file"
+msgstr "Afegeix des d’un fitxer"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Icones, punters i aspectes per a programes, empaquetats en tar o zip."
+
+msgid "Nothing in this file can be added"
+msgstr "No es pot afegir res d’aquest fitxer"
+
+msgid "Stretched"
+msgstr "Estirada"
+
+msgid "Side by side"
+msgstr "En mosaic"
+
+msgid "Across all screens"
+msgstr "A totes les pantalles"
+
+msgid "Into a second color"
+msgstr "Cap a un segon color"
+
+msgid "Second color"
+msgstr "Segon color"
+
+msgid "In random order"
+msgstr "En ordre aleatori"
+
+msgid "Another picture in the evening"
+msgstr "Una altra imatge al vespre"
+
+msgid "On this screen"
+msgstr "En aquesta pantalla"
+
+msgid "All"
+msgstr "Totes"
+
+msgid "As on all"
+msgstr "Com a totes"
+
+msgid "Save this look as a file"
+msgstr "Desa aquest aspecte en un fitxer"
+
+msgid "Take a look from a file"
+msgstr "Pren un aspecte d’un fitxer"
+
+msgid "Stay awake"
+msgstr "Mantén despert"
+
+msgid "Dim the screen after"
+msgstr "Atenua la pantalla després de"
+
+msgid "When nobody is there"
+msgstr "Quan no hi ha ningú"
+
+msgid "Plugged in"
+msgstr "Endollat"
+
+msgid "On battery"
+msgstr "Amb bateria"
+
+msgid "When the battery is almost empty"
+msgstr "Quan la bateria és gairebé buida"
+
+msgid "Hibernate"
+msgstr "Hiberna"
+
+msgid "Sleep, then hibernate"
+msgstr "Suspèn i després hiberna"
+
+msgid "Keyboard light"
+msgstr "Llum del teclat"
+
+msgid "Programs in the background"
+msgstr "Programes en segon pla"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programes com els xats mostren aquí que s’executen. El que no hi cap és darrere la fletxa."
+
+msgid "Where each sign stands"
+msgstr "On va cada icona"
+
+msgid "On the bar"
+msgstr "A la barra"
+
+msgid "Behind the arrow"
+msgstr "Darrere la fletxa"
+
+msgid "No program shows a sign now"
+msgstr "Ara cap programa no mostra cap icona"
+
+msgid "This program does not answer"
+msgstr "Aquest programa no respon"
+
+msgid "There is nothing in this menu"
+msgstr "No hi ha res en aquest menú"
+
+msgid "Places"
+msgstr "Llocs"
+
+msgid "Recent files"
+msgstr "Fitxers recents"
+
+msgid "Clear this list"
+msgstr "Buida aquesta llista"
+
+msgid "Nothing here yet"
+msgstr "Encara no hi ha res"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "Add to favorites"
+msgstr "Afegeix als preferits"
+
+msgid "Remove from favorites"
+msgstr "Treu dels preferits"
+
+msgid "Put on the desktop"
+msgstr "Posa a l’escriptori"
+
+msgid "No longer open at login"
+msgstr "No l’obris més en iniciar la sessió"
+
+msgid "Hide from the menu"
+msgstr "Amaga del menú"
+
+msgid "Show in the menu"
+msgstr "Mostra al menú"
+
+msgid "Hidden apps"
+msgstr "Aplicacions amagades"
+
+msgid "Remove this app"
+msgstr "Desinstal·la aquesta aplicació"
+
+msgid "Open with the other graphics card"
+msgstr "Obre amb l’altra targeta gràfica"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Icon"
+msgstr "Icona"
+
+msgid "Command"
+msgstr "Ordre"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Undo all changes"
+msgstr "Desfés tots els canvis"
+
+msgid "Run a command"
+msgstr "Executa una ordre"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab la completa, Ctrl+Retorn l’executa en un terminal."
+
+msgid "There is no program “{}”."
+msgstr "No hi ha cap programa «{}»."
+
+msgid "Show in its folder"
+msgstr "Mostra a la carpeta"
+
+msgid "Open with {}"
+msgstr "Obre amb {}"
+
+msgid "Remove from this list"
+msgstr "Treu d’aquesta llista"
+
+msgid "Width of the start menu"
+msgstr "Amplada del menú d’inici"
+
+msgid "Height of the start menu"
+msgstr "Alçada del menú d’inici"
+
+msgid "Columns in the start menu"
+msgstr "Columnes del menú d’inici"
+
+msgid "Icons in the start menu"
+msgstr "Icones del menú d’inici"
+
+msgid "Most used apps first"
+msgstr "Primer les aplicacions més usades"
+
+msgid "Favorites in the start menu"
+msgstr "Preferits al menú d’inici"
+
+msgid "Categories in the start menu"
+msgstr "Categories al menú d’inici"
+
+msgid "Places in the start menu"
+msgstr "Llocs al menú d’inici"
+
+msgid "Recent files in the start menu"
+msgstr "Fitxers recents al menú d’inici"
+
+msgid "Title bars"
+msgstr "Barres de títol"
+
+msgid "Workspaces"
+msgstr "Espais de treball"
+
+msgid "Corners and gestures"
+msgstr "Cantonades i gestos"
+
+msgid "Order of the buttons"
+msgstr "Ordre dels botons"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Trieu un botó i moveu-lo amb les fletxes o traieu-lo."
+
+msgid "Double click on the title"
+msgstr "Doble clic al títol"
+
+msgid "Middle click on the title"
+msgstr "Clic central al títol"
+
+msgid "Right click on the title"
+msgstr "Clic dret al títol"
+
+msgid "Wheel on the title"
+msgstr "Roda sobre el títol"
+
+msgid "Fill the screen"
+msgstr "Omple la pantalla"
+
+msgid "Roll up"
+msgstr "Enrotlla"
+
+msgid "Put away"
+msgstr "Amaga"
+
+msgid "Behind the others"
+msgstr "Darrere les altres"
+
+msgid "Always on top"
+msgstr "Sempre al davant"
+
+msgid "On all workspaces"
+msgstr "A tots els espais"
+
+msgid "Menu of the window"
+msgstr "Menú de la finestra"
+
+msgid "Move"
+msgstr "Mou"
+
+msgid "Change the size"
+msgstr "Canvia la mida"
+
+msgid "To another workspace"
+msgstr "A un altre espai de treball"
+
+msgid "To the next screen"
+msgstr "A la pantalla següent"
+
+msgid "Icon of the program"
+msgstr "Icona del programa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Tecla per moure una finestra des d’on sigui"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Manteniu-la i arrossegueu: el botó esquerre mou la finestra, el dret en canvia la mida."
+
+msgid "Width of the edge for resizing"
+msgstr "Amplada de la vora per canviar la mida"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Els programes no poden passar al davant sols"
+
+msgid "The bar shows which window wants you instead."
+msgstr "En canvi, la barra mostra quina finestra us reclama."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab mostra"
+
+msgid "List"
+msgstr "Llista"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab recorre tots els espais de treball"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab es queda en aquesta pantalla"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab apareix després de"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "A la barra, només les finestres d’aquest espai"
+
+msgid "Names of the workspaces"
+msgstr "Noms dels espais de treball"
+
+msgid "The first one comes after the last"
+msgstr "Després de l’últim ve el primer"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Arrossega una finestra al costat per canviar d’espai"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Mantingueu un moment la finestra a la vora esquerra o dreta de la pantalla."
+
+msgid "The corners of the screen do something"
+msgstr "Les cantonades de la pantalla fan alguna cosa"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Porteu el punter a una cantonada. No passa res mentre un programa omple la pantalla."
+
+msgid "Corner"
+msgstr "Cantonada"
+
+msgid "The pointer waits in the corner for"
+msgstr "El punter espera a la cantonada"
+
+msgid "Gestures on the touchpad"
+msgstr "Gestos al ratolí tàctil"
+
+msgid "Fingers"
+msgstr "Dits"
+
+msgid "Swipe left"
+msgstr "Llisca a l’esquerra"
+
+msgid "Swipe right"
+msgstr "Llisca a la dreta"
+
+msgid "Swipe up"
+msgstr "Llisca amunt"
+
+msgid "Swipe down"
+msgstr "Llisca avall"
+
+msgid "Pinch together"
+msgstr "Pessic cap endins"
+
+msgid "Spread apart"
+msgstr "Separa els dits"
+
+msgid "Rest and hold"
+msgstr "Posa i mantén"
+
+msgid "Edge of the touchscreen"
+msgstr "Vora de la pantalla tàctil"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Llisqueu amb un dit des de la vora cap a dins."
+
+msgid "Show the desktop"
+msgstr "Mostra l’escriptori"
+
+msgid "Next workspace"
+msgstr "Espai següent"
+
+msgid "Previous workspace"
+msgstr "Espai anterior"
+
+msgid "Add a workspace"
+msgstr "Afegeix un espai de treball"
+
+msgid "Remove this workspace"
+msgstr "Elimina aquest espai de treball"
+
+msgid "Sticky keys"
+msgstr "Tecles enganxoses"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Maj, Ctrl, Alt i la tecla Windows compten per a la tecla següent després d’una pulsació. Dues pulsacions les fixen, una tercera les deixa anar."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Pregunta després de prémer Maj cinc cops"
+
+msgid "Turn on sticky keys?"
+msgstr "Voleu activar les tecles enganxoses?"
+
+msgid "Turn on"
+msgstr "Activa"
+
+msgid "Not now"
+msgstr "Ara no"
+
+msgid "Do not ask again"
+msgstr "No ho tornis a preguntar"
+
+msgid "Slow keys"
+msgstr "Tecles lentes"
+
+msgid "Hold each key for"
+msgstr "Mantén cada tecla durant"
+
+msgid "Ignore repeated presses"
+msgstr "Ignora les pulsacions repetides"
+
+msgid "Ignore the same key for"
+msgstr "Ignora la mateixa tecla durant"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Avisa quan canviï Bloq Maj o Bloq Núm"
+
+msgid "Sounds for these keys"
+msgstr "Sons per a aquestes tecles"
+
+msgid "Move the pointer with the number pad"
+msgstr "Mou el punter amb el teclat numèric"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Amb el Bloq Núm desactivat: 5 fa clic, + fa doble clic, 0 manté premut i . deixa anar. / * - trien el botó esquerre, central o dret."
+
+msgid "Speed with the number pad"
+msgstr "Velocitat amb el teclat numèric"
+
+msgid "Time until full speed"
+msgstr "Temps fins a la velocitat màxima"
+
+msgid "Click by resting the pointer"
+msgstr "Fes clic aturant el punter"
+
+msgid "Rest before the click"
+msgstr "Repòs abans del clic"
+
+msgid "Right click by holding the left button"
+msgstr "Clic dret mantenint el botó esquerre"
+
+msgid "Hold the button for"
+msgstr "Mantén el botó durant"
+
+msgid "Flash instead of a sound"
+msgstr "Un centelleig en lloc d’un so"
+
+msgid "Window title"
+msgstr "Títol de la finestra"
+
+msgid "Whole screen"
+msgstr "Tota la pantalla"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl mostra on és el punter"
+
+msgid "Stronger and weaker"
+msgstr "Augmenta i redueix"
+
+msgid "Magnification"
+msgstr "Ampliació"
+
+msgid "It magnifies"
+msgstr "S’amplia"
+
+msgid "Around the pointer"
+msgstr "Al voltant del punter"
+
+msgid "Follow what is typed"
+msgstr "Segueix el que s’escriu"
+
+msgid "Click"
+msgstr "Clic"
+
+msgid "Double click"
+msgstr "Doble clic"
+
+msgid "Right click"
+msgstr "Clic dret"
+
+msgid "Drag"
+msgstr "Arrossega"
+
+msgid "Move away"
+msgstr "Aparta"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Xarxa amb cable"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dades mòbils"
+
+msgid "Hotspot"
+msgstr "Punt d’accés"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Altres dispositius es connecten a internet a través d’aquest ordinador. Mentrestant, deixa la seva xarxa Wi-Fi."
+
+msgid "Connect"
+msgstr "Connecta"
+
+msgid "Disconnect"
+msgstr "Desconnecta"
+
+msgid "Forget"
+msgstr "Oblida"
+
+msgid "Connecting…"
+msgstr "S’està connectant…"
+
+msgid "Almost there…"
+msgstr "Ja gairebé hi som…"
+
+msgid "Hidden network"
+msgstr "Xarxa oculta"
+
+msgid "Name of the network"
+msgstr "Nom de la xarxa"
+
+msgid "Search again"
+msgstr "Torna a cercar"
+
+msgid "Searching…"
+msgstr "S’està cercant…"
+
+msgid "No internet"
+msgstr "Sense internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "L’ordinador està connectat, però la xarxa no arriba a internet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Aquesta xarxa demana primer iniciar la sessió en una pàgina web."
+
+msgid "Open the login page"
+msgstr "Obre la pàgina d’inici de sessió"
+
+msgid "Saved"
+msgstr "Desada"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Aquesta xarxa no té contrasenya. Altres persones a prop podrien llegir el que s’envia."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Aquesta xarxa demana un compte d’empresa o d’escola. Introduïu-lo als detalls de la xarxa."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "La protecció d’aquesta xarxa és antiquada i fàcil de trencar. Només es pot configurar als detalls de la xarxa."
+
+msgid "Network details"
+msgstr "Detalls de la xarxa"
+
+msgid "The connection did not work. Try again."
+msgstr "La connexió ha fallat. Torneu-ho a provar."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "La xarxa ha rebutjat l’ordinador. Potser la contrasenya és incorrecta o la xarxa és massa lluny."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "La xarxa no respon. Reiniciar l’encaminador pot ajudar."
+
+msgid "This network is not nearby any more."
+msgstr "Aquesta xarxa ja no és a prop."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "No teniu permís per canviar això. Demaneu-ho a qui gestiona aquest ordinador."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "El servei de xarxa no respon. Torneu-ho a provar d’aquí a un moment."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Aquí no es poden triar xarxes, perquè NetworkManager no s’executa en aquest ordinador."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Aquest ordinador no té Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Una tecla o un interruptor de l’ordinador ha apagat el Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "La contrasenya té com a mínim 8 caràcters."
+
+msgid "No cable"
+msgstr "Sense cable"
+
+msgid "All networks"
+msgstr "Totes les xarxes"
+
+msgid "No networks nearby"
+msgstr "No hi ha xarxes a prop"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Aquesta VPN demana la contrasenya d’una manera que aquí no es pot mostrar. Deseu-la als detalls de la xarxa i torneu a activar la VPN."
+
+msgid "Private key"
+msgstr "Clau privada"
+
+msgid "Password of the certificate"
+msgstr "Contrasenya del certificat"
+
+msgid "Show the password"
+msgstr "Mostra la contrasenya"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Back"
+msgstr "Enrere"
+
+msgid "My shortcuts"
+msgstr "Les meves dreceres"
+
+msgid "New shortcut"
+msgstr "Drecera nova"
+
+msgid "Press the new keys"
+msgstr "Premeu les tecles noves"
+
+msgid "Esc cancels."
+msgstr "Esc cancel·la."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Trieu aquí les tecles que es mantenen i premeu l’última."
+
+msgid "Used by: {}"
+msgstr "L’usa: {}"
+
+msgid "Take over"
+msgstr "Pren-la"
+
+msgid "Other keys"
+msgstr "Altres tecles"
+
+msgid "Use anyway"
+msgstr "Usa igualment"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Moltes aplicacions fan servir aquestes tecles. Ja no les rebran."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Aquesta tecla serveix per escriure. Manteniu-hi Ctrl, Alt o Súper."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 a F12 són del sistema mateix. Són la sortida quan la pantalla es penja."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Aquestes tecles canvien l’idioma del teclat. La pàgina Teclat en té d’altres per a això."
+
+msgid "Change"
+msgstr "Canvia"
+
+msgid "Remove"
+msgstr "Elimina"
+
+msgid "Add other keys"
+msgstr "Afegeix altres tecles"
+
+msgid "Set back to"
+msgstr "Torna a"
+
+msgid "Set all shortcuts back"
+msgstr "Restableix totes les dreceres"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Les tecles de l’escriptori queden com el primer dia. Les meves dreceres es mantenen on les tecles són lliures."
+
+msgid "Open an app"
+msgstr "Obrir una aplicació"
+
+msgid "Open a page or turn a switch"
+msgstr "Obrir una pàgina o canviar un interruptor"
+
+msgid "Such as: firefox --private-window"
+msgstr "Per exemple: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Aquest programa no existeix en aquest ordinador."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "El fitxer ~/.config/labwc/rc.xml és vostre, per això els canvis d’aquí no compten."
+
+msgid "Louder"
+msgstr "Puja el volum"
+
+msgid "Quieter"
+msgstr "Abaixa el volum"
+
+msgid "Sound off or on"
+msgstr "Silencia o activa el so"
+
+msgid "Play or pause"
+msgstr "Reprodueix o posa en pausa"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Next track"
+msgstr "Pista següent"
+
+msgid "Previous track"
+msgstr "Pista anterior"
+
+msgid "Brighter screen"
+msgstr "Més brillantor"
+
+msgid "Darker screen"
+msgstr "Menys brillantor"
+
+msgid "Previous window"
+msgstr "Finestra anterior"
+
+msgid "Screenshot of the whole screen"
+msgstr "Captura de tota la pantalla"
+
+msgid "Show the window put aside"
+msgstr "Mostra la finestra apartada"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Spreadsheets"
+msgstr "Fulls de càlcul"
+
+msgid "Presentations"
+msgstr "Presentacions"
+
+msgid "Source code"
+msgstr "Codi font"
+
+msgid "Files open with"
+msgstr "Els fitxers s’obren amb"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Aquests s’inicien en entrar. Desactiveu els que no necessiteu: l’ordinador estarà a punt abans."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "L’escriptori ja ho fa, per això està desactivat"
+
+msgid "From the system"
+msgstr "Del sistema"
+
+msgid "Wait before it starts"
+msgstr "Espera abans d’iniciar"
+
+msgid "Start now"
+msgstr "Inicia ara"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "El que hi ha endollat"
+
+msgid "When a USB drive comes"
+msgstr "Quan es connecta una memòria USB"
+
+msgid "When a memory card comes"
+msgstr "Quan s’insereix una targeta de memòria"
+
+msgid "When a disc comes"
+msgstr "Quan s’insereix un disc"
+
+msgid "When a camera comes"
+msgstr "Quan es connecta una càmera"
+
+msgid "When a phone or player comes"
+msgstr "Quan es connecta un mòbil o reproductor"
+
+msgid "Open the folder"
+msgstr "Obre la carpeta"
+
+msgid "Do nothing"
+msgstr "No facis res"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "S’ha connectat. Voleu obrir-lo?"
+
+msgid "You can take it out now."
+msgstr "Ja el podeu treure."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} encara l’usa. Tanqueu-lo i torneu-ho a provar."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Un programa encara l’usa. Tanqueu-ne els fitxers i torneu-ho a provar."
+
+msgid "Please wait, leave it in"
+msgstr "Espereu, no el traieu"
+
+msgid "Locked with a password"
+msgstr "Bloquejat amb contrasenya"
+
+msgid "Password for {}"
+msgstr "Contrasenya per a {}"
+
+msgid "It could not be opened."
+msgstr "No s’ha pogut obrir."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "No s’ha pogut expulsar. Deixeu-lo connectat i torneu-ho a provar."
+
+msgid "USB drive"
+msgstr "Memòria USB"
+
+msgid "Memory card"
+msgstr "Targeta de memòria"
+
+msgid "Disc"
+msgstr "Disc"
+
+msgid "Camera"
+msgstr "Càmera"
+
+msgid "Phone or player"
+msgstr "Mòbil o reproductor"
+
+msgid "Cut"
+msgstr "Retalla"
+
+msgid "Paste"
+msgstr "Enganxa"
+
+msgid "Select all"
+msgstr "Selecciona-ho tot"
+
+msgid "New folder"
+msgstr "Carpeta nova"
+
+msgid "New document"
+msgstr "Document nou"
+
+msgid "Empty document"
+msgstr "Document buit"
+
+msgid "Sort by"
+msgstr "Ordena per"
+
+msgid "Kind"
+msgstr "Tipus"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Keep the icons sorted"
+msgstr "Mantén les icones ordenades"
+
+msgid "Close the gaps"
+msgstr "Tanca els buits"
+
+msgid "Delete forever"
+msgstr "Suprimeix definitivament"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» se suprimirà. Això no es pot desfer."
+
+msgid "There is no trash for this place."
+msgstr "Aquest lloc no té paperera."
+
+msgid "{} and more: {}"
+msgstr "{} i més: {}"
+
+msgid "This name is already there"
+msgstr "Aquest nom ja existeix"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nSi el substituïu, l’antic anirà a la paperera."
+
+msgid "Keep both"
+msgstr "Conserva tots dos"
+
+msgid "Replace"
+msgstr "Substitueix"
+
+msgid "Skip"
+msgstr "Omet"
+
+msgid "Copying …"
+msgstr "S’està copiant …"
+
+msgid "Moving …"
+msgstr "S’està movent …"
+
+msgid "This did not work"
+msgstr "No ha funcionat"
+
+msgid "You do not have the right to do this."
+msgstr "No teniu permís per fer això."
+
+msgid "The disk is full."
+msgstr "El disc és ple."
+
+msgid "It is no longer there."
+msgstr "Ja no hi és."
+
+msgid "A folder cannot go into itself."
+msgstr "Una carpeta no pot anar dins d’ella mateixa."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Això no pot ser un nom. No pot ser buit ni contenir «/»."
+
+msgid "{} more"
+msgstr "{} més"
+
+msgid "Drives and USB sticks"
+msgstr "Unitats i memòries USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Són a l’escriptori, al costat dels fitxers."
+
+msgid "Screen with the icons"
+msgstr "Pantalla de les icones"
+
+msgid "Show messages with mako"
+msgstr "Mostra els missatges amb mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Nombres a les icones dels programes"
+
+msgid "Do not disturb at set times"
+msgstr "No molesteu a hores fixes"
+
+msgid "Starts at"
+msgstr "Comença a les"
+
+msgid "Ends at"
+msgstr "Acaba a les"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "No molesteu mentre es comparteix la pantalla"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "No molesteu mentre un programa omple la pantalla"
+
+msgid "Every program that sends something appears here."
+msgstr "Aquí apareix cada programa que envia alguna cosa."
+
+msgid "Allow messages"
+msgstr "Permet missatges"
+
+msgid "Show on the screen"
+msgstr "Mostra a la pantalla"
+
+msgid "Play a sound"
+msgstr "Reprodueix un so"
+
+msgid "Show the text on the lock screen"
+msgstr "Mostra el text a la pantalla de bloqueig"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Apareix també amb «No molesteu»"
+
+msgid "Only in the list"
+msgstr "Només a la llista"
+
+msgid "Now"
+msgstr "Ara"
+
+msgid "{} min ago"
+msgstr "fa {} min"
+
+msgid "{} h ago"
+msgstr "fa {} h"
+
+msgid "Remove all"
+msgstr "Elimina-ho tot"
+
+msgid "Reply"
+msgstr "Respon"
+
+msgid "Send"
+msgstr "Envia"
+
+msgid "Louder than 100 %"
+msgstr "Més fort que 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Útil per a enregistraments fluixos. Altres poden sonar distorsionats."
+
+msgid "Balance left and right"
+msgstr "Balanç esquerra i dreta"
+
+msgid "Connector"
+msgstr "Connector"
+
+msgid "Test the speakers"
+msgstr "Prova els altaveus"
+
+msgid "Front left"
+msgstr "Davant esquerra"
+
+msgid "Front right"
+msgstr "Davant dreta"
+
+msgid "Center"
+msgstr "Centre"
+
+msgid "Bass"
+msgstr "Baixos"
+
+msgid "Side left"
+msgstr "Lateral esquerre"
+
+msgid "Side right"
+msgstr "Lateral dret"
+
+msgid "Back left"
+msgstr "Darrere esquerra"
+
+msgid "Back right"
+msgstr "Darrere dreta"
+
+msgid "What it hears now"
+msgstr "El que sent ara"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Com funciona un dispositiu: amb el micròfon o sense, o per HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Les aplicacions que ara reprodueixen o enregistren. Un clic en tria un altre dispositiu."
+
+msgid "Like all others"
+msgstr "Com totes les altres"
+
+msgid "The sound does not answer"
+msgstr "El so no respon"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire no s’executa. Normalment s’inicia en entrar, i aquesta pàgina s’actualitza quan hi és."
+
+msgid "Sound of a notification"
+msgstr "So d’una notificació"
+
+msgid "Sound at login"
+msgstr "So en iniciar la sessió"
+
+msgid "Sound at logout"
+msgstr "So en tancar la sessió"
+
+msgid "Sound when plugged in"
+msgstr "So en endollar un dispositiu"
+
+msgid "Sound when pulled out"
+msgstr "So en desendollar un dispositiu"
+
+msgid "Sound of an empty battery"
+msgstr "So de bateria buida"
+
+msgid "Sound of a screenshot"
+msgstr "So d’una captura de pantalla"
+
+msgid "Sound of louder and quieter"
+msgstr "So en pujar i abaixar el volum"
+
+msgid "Sound of the timer"
+msgstr "So del temporitzador"
+
+msgid "Usual sound"
+msgstr "So habitual"
+
+msgid "No sound"
+msgstr "Sense so"
+
+msgid "Choose a file"
+msgstr "Tria un fitxer"
+
+msgid "{} uses the microphone"
+msgstr "{} usa el micròfon"
+
+msgid "{} uses the camera"
+msgstr "{} usa la càmera"
+
+msgid "Position in the song"
+msgstr "Posició a la cançó"
+
+msgid "Time to think again before the end"
+msgstr "Temps per repensar-s’ho abans d’acabar"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Abans d’apagar, reiniciar o tancar la sessió. Amb 0 passa de seguida."
+
+msgid "Shut the computer down?"
+msgstr "Voleu apagar l’ordinador?"
+
+msgid "Restart the computer?"
+msgstr "Voleu reiniciar l’ordinador?"
+
+msgid "Log out?"
+msgstr "Voleu tancar la sessió?"
+
+msgid "By itself in {} s"
+msgstr "Automàticament d’aquí a {} s"
+
+msgid "The programs are closing…"
+msgstr "S’estan tancant els programes…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Encara són oberts. Potser tenen alguna cosa sense desar."
+
+msgid "Something still works and asks to wait."
+msgstr "Encara hi ha alguna cosa en marxa que demana esperar."
+
+msgid "Do it anyway"
+msgstr "Fes-ho igualment"
+
+msgid "Stay"
+msgstr "Queda’t"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Reinicia a la configuració del microprogramari"
+
+msgid "Restart into {}"
+msgstr "Reinicia a {}"
+
+msgid "Switch to another person"
+msgstr "Canvia a una altra persona"
+
+msgid "Copy a report about this computer"
+msgstr "Copia un informe d’aquest ordinador"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Maquinari i versions, per a qui us ajuda. No conté noms, números de sèrie ni adreces."
+
+msgid "Copied"
+msgstr "S’ha copiat"
+
+msgid "Weak"
+msgstr "Feble"
+
+msgid "Fair"
+msgstr "Acceptable"
+
+msgid "Good"
+msgstr "Bona"
+
+msgid "Strong"
+msgstr "Fort"
+
+msgid "Touchpad"
+msgstr "Ratolí tàctil"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Ratolí tàctil desactivat si hi ha un ratolí"
+
+msgid "Speed of the touchpad"
+msgstr "Velocitat del ratolí tàctil"
+
+msgid "Faster with a quick finger"
+msgstr "Més ràpid amb el dit de pressa"
+
+msgid "Page follows the fingers"
+msgstr "La pàgina segueix els dits"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Velocitat de desplaçament del ratolí tàctil"
+
+msgid "Scroll with"
+msgstr "Desplaça amb"
+
+msgid "Two fingers"
+msgstr "Dos dits"
+
+msgid "The edge"
+msgstr "La vora"
+
+msgid "Right click on the touchpad"
+msgstr "Clic dret al ratolí tàctil"
+
+msgid "In the corner"
+msgstr "A la cantonada"
+
+msgid "Tap, then hold to drag"
+msgstr "Toca i mantén per arrossegar"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "L’arrossegament continua en aixecar el dit"
+
+msgid "Distance before dragging starts"
+msgstr "Distància abans d’arrossegar"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Desplaça movent amb el botó central premut"
+
+msgid "The touchscreen is"
+msgstr "La pantalla tàctil és"
+
+msgid "Pen and tablet"
+msgstr "Llapis i tauleta"
+
+msgid "The pen writes on"
+msgstr "El llapis escriu a"
+
+msgid "Tablet for the left hand"
+msgstr "Tauleta per a la mà esquerra"
+
+msgid "Pressure for a thick line"
+msgstr "Pressió per a una línia gruixuda"
+
+msgid "Light"
+msgstr "Suau"
+
+msgid "Lower button of the pen"
+msgstr "Botó inferior del llapis"
+
+msgid "Upper button of the pen"
+msgstr "Botó superior del llapis"
+
+msgid "Middle click"
+msgstr "Clic central"
+
+msgid "The pen moves like a mouse"
+msgstr "El llapis es mou com un ratolí"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Velocitat del llapis com a ratolí"
+
+msgid "Unused at the left"
+msgstr "Sense ús a l’esquerra"
+
+msgid "Unused at the top"
+msgstr "Sense ús a dalt"
+
+msgid "Width in use"
+msgstr "Amplada en ús"
+
+msgid "Height in use"
+msgstr "Alçada en ús"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm d’amplada o alçada arriba fins al final de la tauleta."
+
+msgid "Try the pen here"
+msgstr "Proveu el llapis aquí"
+
+msgid "Turn the picture with the computer"
+msgstr "Gira la imatge amb l’ordinador"
+
+msgid "Brightness follows the room"
+msgstr "La brillantor segueix l’habitació"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "En una habitació fosca la pantalla s’enfosqueix, però mai brilla més del que heu triat."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Voleu permetre aquest dispositiu Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Un dispositiu així pot llegir tota la memòria. Permeteu només allò en què confieu."
+
+msgid "Once"
+msgstr "Un cop"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Allowed"
+msgstr "Permès"
+
+msgid "Nothing was plugged in yet"
+msgstr "Encara no s’ha endollat res"
+
+msgid "Printing"
+msgstr "S’està imprimint"
+
+msgid "Waiting to print"
+msgstr "Esperant per imprimir"
+
+msgid "The printer has no paper"
+msgstr "La impressora no té paper"
+
+msgid "Paper is stuck in the printer"
+msgstr "Hi ha paper encallat a la impressora"
+
+msgid "The printer has no ink"
+msgstr "La impressora no té tinta"
+
+msgid "The printer is low on ink"
+msgstr "A la impressora li queda poca tinta"
+
+msgid "The printer is open"
+msgstr "La impressora està oberta"
+
+msgid "The printer does not answer"
+msgstr "La impressora no respon"
+
+msgid "The printer needs you"
+msgstr "La impressora us necessita"
+
+msgid "The printer is paused"
+msgstr "La impressora està en pausa"
+
+msgid "Graphics cards"
+msgstr "Targetes gràfiques"
+
+msgid "Draws the desktop"
+msgstr "Dibuixa l’escriptori"
+
+msgid "For games and large programs"
+msgstr "Per a jocs i programes grans"
+
+msgid "Appointments"
+msgstr "Cites"
+
+msgid "New appointment"
+msgstr "Cita nova"
+
+msgid "What is it?"
+msgstr "Què és?"
+
+msgid "All day"
+msgstr "Tot el dia"
+
+msgid "Begins"
+msgstr "Comença"
+
+msgid "Ends"
+msgstr "Acaba"
+
+msgid "Nothing planned"
+msgstr "Res previst"
+
+msgid "Add"
+msgstr "Afegeix"
+
+msgid "Remind me of appointments"
+msgstr "Recorda’m les cites"
+
+msgid "So long before"
+msgstr "Amb quanta antelació"
+
+msgid "Calendars from the web"
+msgstr "Calendaris del web"
+
+msgid "Address of a calendar"
+msgstr "Adreça d’un calendari"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Es llegeix un cop per hora, però no en estalvi d’energia ni si la xarxa és de pagament."
+
+msgid "There is no calendar at this address"
+msgstr "No hi ha cap calendari en aquesta adreça"
+
+msgid "Folder with calendars"
+msgstr "Carpeta de calendaris"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Els fitxers acabats en .ics que hi poseu es mostren al calendari."
+
 msgid "It did not work: {}"
 msgstr "No ha funcionat: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Això necessita tot l’Undora OS, el paquet «undora». Aquí només hi
 
 msgid "Install"
 msgstr "Instal·la"
-
-msgid "Not now"
-msgstr "Ara no"
 
 msgid "Installing {} …"
 msgstr "S’està instal·lant {} …"
@@ -1086,3 +2481,15 @@ msgstr "Què diu el sistema"
 
 msgid "Choose a password first"
 msgstr "Trieu primer una contrasenya"
+
+msgid "A picture that is there already"
+msgstr "Una imatge que ja hi és"
+
+msgid "Take one with the camera"
+msgstr "Fes-ne una amb la càmera"
+
+msgid "Look into the camera…"
+msgstr "Mireu la càmera…"
+
+msgid "Once more"
+msgstr "Una altra vegada"

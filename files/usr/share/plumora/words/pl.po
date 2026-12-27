@@ -10,12 +10,6 @@ msgstr "W rzędzie"
 msgid "One at a time"
 msgstr "Pojedynczo"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Róg ekranu otwiera wszystkie okna"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Przesuń wskaźnik do lewego górnego rogu."
-
 msgid "Faster pictures in games"
 msgstr "Szybszy obraz w grach"
 
@@ -526,9 +520,6 @@ msgstr "Kolorowa ramka"
 msgid "Number of workspaces"
 msgstr "Liczba obszarów roboczych"
 
-msgid "Swipe with three fingers"
-msgstr "Przesuwanie trzema palcami"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T to zmienia. Super+strzałki przesuwają ułożone okno, Super+F robi z niego okno swobodne."
 
@@ -991,6 +982,1413 @@ msgstr "Tylko w tej wersji"
 msgid "Only in the file of today"
 msgstr "Tylko w obecnym pliku"
 
+msgid "Font of titles"
+msgstr "Czcionka tytułów"
+
+msgid "Font of documents"
+msgstr "Czcionka dokumentów"
+
+msgid "Font of code and the terminal"
+msgstr "Czcionka kodu i terminala"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Otwarty terminal zachowuje czcionkę, dopóki nie otworzysz nowego."
+
+msgid "As in the interface"
+msgstr "Jak w interfejsie"
+
+msgid "Smooth letters"
+msgstr "Wygładzaj litery"
+
+msgid "In gray"
+msgstr "W szarości"
+
+msgid "In color"
+msgstr "W kolorze"
+
+msgid "Fit letters to the pixels"
+msgstr "Dopasowuj litery do pikseli"
+
+msgid "Slightly"
+msgstr "Lekko"
+
+msgid "Fully"
+msgstr "Całkowicie"
+
+msgid "Order of the colors in a pixel"
+msgstr "Kolejność kolorów w pikselu"
+
+msgid "Kind of movement"
+msgstr "Rodzaj ruchu"
+
+msgid "Calm"
+msgstr "Spokojny"
+
+msgid "Usual"
+msgstr "Zwykły"
+
+msgid "Lively"
+msgstr "Żywy"
+
+msgid "Speed of movement"
+msgstr "Szybkość ruchu"
+
+msgid "Icons"
+msgstr "Ikony"
+
+msgid "Shape of the pointer"
+msgstr "Kształt wskaźnika"
+
+msgid "Look of programs"
+msgstr "Wygląd programów"
+
+msgid "Add from a file"
+msgstr "Dodaj z pliku"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikony, wskaźniki i style programów spakowane jako tar lub zip."
+
+msgid "Nothing in this file can be added"
+msgstr "W tym pliku nie ma nic do dodania"
+
+msgid "Stretched"
+msgstr "Rozciągnięty"
+
+msgid "Side by side"
+msgstr "Obok siebie"
+
+msgid "Across all screens"
+msgstr "Na wszystkich ekranach"
+
+msgid "Into a second color"
+msgstr "Przejście w drugi kolor"
+
+msgid "Second color"
+msgstr "Drugi kolor"
+
+msgid "In random order"
+msgstr "W losowej kolejności"
+
+msgid "Another picture in the evening"
+msgstr "Inny obraz wieczorem"
+
+msgid "On this screen"
+msgstr "Na tym ekranie"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "As on all"
+msgstr "Jak na wszystkich"
+
+msgid "Save this look as a file"
+msgstr "Zapisz ten wygląd jako plik"
+
+msgid "Take a look from a file"
+msgstr "Przejmij wygląd z pliku"
+
+msgid "Stay awake"
+msgstr "Nie usypiaj"
+
+msgid "Dim the screen after"
+msgstr "Przyciemnij ekran po"
+
+msgid "When nobody is there"
+msgstr "Gdy nikogo nie ma"
+
+msgid "Plugged in"
+msgstr "Przy zasilaczu"
+
+msgid "On battery"
+msgstr "Na baterii"
+
+msgid "When the battery is almost empty"
+msgstr "Gdy bateria jest prawie pusta"
+
+msgid "Hibernate"
+msgstr "Hibernacja"
+
+msgid "Sleep, then hibernate"
+msgstr "Uśpienie, potem hibernacja"
+
+msgid "Keyboard light"
+msgstr "Podświetlenie klawiatury"
+
+msgid "Programs in the background"
+msgstr "Programy w tle"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programy takie jak czaty pokazują tu, że działają. To, co się nie mieści, jest za strzałką."
+
+msgid "Where each sign stands"
+msgstr "Miejsce każdej ikony"
+
+msgid "On the bar"
+msgstr "Na pasku zadań"
+
+msgid "Behind the arrow"
+msgstr "Za strzałką"
+
+msgid "No program shows a sign now"
+msgstr "Żaden program nie pokazuje teraz ikony"
+
+msgid "This program does not answer"
+msgstr "Ten program nie odpowiada"
+
+msgid "There is nothing in this menu"
+msgstr "To menu jest puste"
+
+msgid "Places"
+msgstr "Miejsca"
+
+msgid "Recent files"
+msgstr "Ostatnie pliki"
+
+msgid "Clear this list"
+msgstr "Wyczyść tę listę"
+
+msgid "Nothing here yet"
+msgstr "Na razie nic tu nie ma"
+
+msgid "New"
+msgstr "Nowe"
+
+msgid "Add to favorites"
+msgstr "Dodaj do ulubionych"
+
+msgid "Remove from favorites"
+msgstr "Usuń z ulubionych"
+
+msgid "Put on the desktop"
+msgstr "Umieść na pulpicie"
+
+msgid "No longer open at login"
+msgstr "Nie otwieraj już po zalogowaniu"
+
+msgid "Hide from the menu"
+msgstr "Ukryj w menu"
+
+msgid "Show in the menu"
+msgstr "Pokaż w menu"
+
+msgid "Hidden apps"
+msgstr "Ukryte aplikacje"
+
+msgid "Remove this app"
+msgstr "Usuń tę aplikację"
+
+msgid "Open with the other graphics card"
+msgstr "Otwórz na drugiej karcie graficznej"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Icon"
+msgstr "Ikona"
+
+msgid "Command"
+msgstr "Polecenie"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Undo all changes"
+msgstr "Cofnij wszystkie zmiany"
+
+msgid "Run a command"
+msgstr "Wykonaj polecenie"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab uzupełnia, Ctrl+Enter uruchamia w terminalu."
+
+msgid "There is no program “{}”."
+msgstr "Nie ma programu „{}”."
+
+msgid "Show in its folder"
+msgstr "Pokaż w folderze"
+
+msgid "Open with {}"
+msgstr "Otwórz w {}"
+
+msgid "Remove from this list"
+msgstr "Usuń z tej listy"
+
+msgid "Width of the start menu"
+msgstr "Szerokość menu Start"
+
+msgid "Height of the start menu"
+msgstr "Wysokość menu Start"
+
+msgid "Columns in the start menu"
+msgstr "Kolumny w menu Start"
+
+msgid "Icons in the start menu"
+msgstr "Ikony w menu Start"
+
+msgid "Most used apps first"
+msgstr "Najczęściej używane aplikacje na początku"
+
+msgid "Favorites in the start menu"
+msgstr "Ulubione w menu Start"
+
+msgid "Categories in the start menu"
+msgstr "Kategorie w menu Start"
+
+msgid "Places in the start menu"
+msgstr "Miejsca w menu Start"
+
+msgid "Recent files in the start menu"
+msgstr "Ostatnie pliki w menu Start"
+
+msgid "Title bars"
+msgstr "Paski tytułu"
+
+msgid "Workspaces"
+msgstr "Obszary robocze"
+
+msgid "Corners and gestures"
+msgstr "Rogi i gesty"
+
+msgid "Order of the buttons"
+msgstr "Kolejność przycisków"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Wybierz przycisk, potem przesuń go strzałkami lub usuń."
+
+msgid "Double click on the title"
+msgstr "Dwukrotne kliknięcie tytułu"
+
+msgid "Middle click on the title"
+msgstr "Kliknięcie tytułu środkowym przyciskiem"
+
+msgid "Right click on the title"
+msgstr "Kliknięcie tytułu prawym przyciskiem"
+
+msgid "Wheel on the title"
+msgstr "Kółko na tytule"
+
+msgid "Fill the screen"
+msgstr "Wypełnij ekran"
+
+msgid "Roll up"
+msgstr "Zwiń"
+
+msgid "Put away"
+msgstr "Zminimalizuj"
+
+msgid "Behind the others"
+msgstr "Za innymi"
+
+msgid "Always on top"
+msgstr "Zawsze na wierzchu"
+
+msgid "On all workspaces"
+msgstr "Na wszystkich obszarach roboczych"
+
+msgid "Menu of the window"
+msgstr "Menu okna"
+
+msgid "Move"
+msgstr "Przesuń"
+
+msgid "Change the size"
+msgstr "Zmień rozmiar"
+
+msgid "To another workspace"
+msgstr "Na inny obszar roboczy"
+
+msgid "To the next screen"
+msgstr "Na następny ekran"
+
+msgid "Icon of the program"
+msgstr "Ikona programu"
+
+msgid "Key for moving a window anywhere"
+msgstr "Klawisz do przesuwania okna z dowolnego miejsca"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Przytrzymaj go i przeciągnij: lewy przycisk przesuwa okno, prawy zmienia rozmiar."
+
+msgid "Width of the edge for resizing"
+msgstr "Szerokość krawędzi do zmiany rozmiaru"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programy nie mogą same wychodzić na wierzch"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Zamiast tego pasek zadań pokazuje, które okno czeka na Twoją uwagę."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab pokazuje"
+
+msgid "List"
+msgstr "Listę"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab obejmuje wszystkie obszary robocze"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab zostaje na tym ekranie"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab pojawia się po"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Na pasku zadań tylko okna tego obszaru roboczego"
+
+msgid "Names of the workspaces"
+msgstr "Nazwy obszarów roboczych"
+
+msgid "The first one comes after the last"
+msgstr "Po ostatnim następuje pierwszy"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Przeciągnij okno na bok, aby zmienić obszar roboczy"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Przytrzymaj okno chwilę przy lewej lub prawej krawędzi ekranu."
+
+msgid "The corners of the screen do something"
+msgstr "Rogi ekranu coś robią"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Przesuń wskaźnik do rogu. Nic się nie dzieje, gdy program wypełnia ekran."
+
+msgid "Corner"
+msgstr "Róg"
+
+msgid "The pointer waits in the corner for"
+msgstr "Wskaźnik czeka w rogu przez"
+
+msgid "Gestures on the touchpad"
+msgstr "Gesty na touchpadzie"
+
+msgid "Fingers"
+msgstr "Palce"
+
+msgid "Swipe left"
+msgstr "Przesunięcie w lewo"
+
+msgid "Swipe right"
+msgstr "Przesunięcie w prawo"
+
+msgid "Swipe up"
+msgstr "Przesunięcie w górę"
+
+msgid "Swipe down"
+msgstr "Przesunięcie w dół"
+
+msgid "Pinch together"
+msgstr "Zsunięcie palców"
+
+msgid "Spread apart"
+msgstr "Rozsunięcie palców"
+
+msgid "Rest and hold"
+msgstr "Połóż i przytrzymaj"
+
+msgid "Edge of the touchscreen"
+msgstr "Krawędź ekranu dotykowego"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Przesuń jednym palcem od krawędzi w głąb ekranu."
+
+msgid "Show the desktop"
+msgstr "Pokaż pulpit"
+
+msgid "Next workspace"
+msgstr "Następny obszar roboczy"
+
+msgid "Previous workspace"
+msgstr "Poprzedni obszar roboczy"
+
+msgid "Add a workspace"
+msgstr "Dodaj obszar roboczy"
+
+msgid "Remove this workspace"
+msgstr "Usuń ten obszar roboczy"
+
+msgid "Sticky keys"
+msgstr "Klawisze trwałe"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt i klawisz Windows po jednym naciśnięciu działają na następny klawisz. Dwa naciśnięcia je blokują, trzecie zwalnia."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Pytaj po pięciokrotnym naciśnięciu Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Włączyć klawisze trwałe?"
+
+msgid "Turn on"
+msgstr "Włącz"
+
+msgid "Not now"
+msgstr "Nie teraz"
+
+msgid "Do not ask again"
+msgstr "Nie pytaj więcej"
+
+msgid "Slow keys"
+msgstr "Powolne klawisze"
+
+msgid "Hold each key for"
+msgstr "Przytrzymaj każdy klawisz przez"
+
+msgid "Ignore repeated presses"
+msgstr "Ignoruj powtórne naciśnięcia"
+
+msgid "Ignore the same key for"
+msgstr "Ignoruj ten sam klawisz przez"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Pokazuj zmiany Caps Lock i Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "Dźwięki tych klawiszy"
+
+msgid "Move the pointer with the number pad"
+msgstr "Ruch wskaźnika klawiaturą numeryczną"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Gdy Num Lock jest wyłączony: 5 klika, + klika dwukrotnie, 0 przytrzymuje, a , puszcza. / * - wybierają lewy, środkowy lub prawy przycisk."
+
+msgid "Speed with the number pad"
+msgstr "Szybkość z klawiaturą numeryczną"
+
+msgid "Time until full speed"
+msgstr "Czas do pełnej szybkości"
+
+msgid "Click by resting the pointer"
+msgstr "Kliknięcie przez zatrzymanie wskaźnika"
+
+msgid "Rest before the click"
+msgstr "Bezruch przed kliknięciem"
+
+msgid "Right click by holding the left button"
+msgstr "Prawy klik przez przytrzymanie lewego przycisku"
+
+msgid "Hold the button for"
+msgstr "Przytrzymaj przycisk przez"
+
+msgid "Flash instead of a sound"
+msgstr "Błysk zamiast dźwięku"
+
+msgid "Window title"
+msgstr "Tytuł okna"
+
+msgid "Whole screen"
+msgstr "Cały ekran"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl pokazuje, gdzie jest wskaźnik"
+
+msgid "Stronger and weaker"
+msgstr "Mocniej i słabiej"
+
+msgid "Magnification"
+msgstr "Powiększenie"
+
+msgid "It magnifies"
+msgstr "Co jest powiększane"
+
+msgid "Around the pointer"
+msgstr "Wokół wskaźnika"
+
+msgid "Follow what is typed"
+msgstr "Podążaj za pisaniem"
+
+msgid "Click"
+msgstr "Kliknięcie"
+
+msgid "Double click"
+msgstr "Dwukrotne kliknięcie"
+
+msgid "Right click"
+msgstr "Kliknięcie prawym"
+
+msgid "Drag"
+msgstr "Przeciąganie"
+
+msgid "Move away"
+msgstr "Odsuń wskaźnik"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Sieć przewodowa"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dane komórkowe"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Inne urządzenia łączą się z internetem przez ten komputer. W tym czasie opuszcza on własną sieć Wi-Fi."
+
+msgid "Connect"
+msgstr "Połącz"
+
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+msgid "Forget"
+msgstr "Zapomnij"
+
+msgid "Connecting…"
+msgstr "Łączenie…"
+
+msgid "Almost there…"
+msgstr "Prawie gotowe…"
+
+msgid "Hidden network"
+msgstr "Ukryta sieć"
+
+msgid "Name of the network"
+msgstr "Nazwa sieci"
+
+msgid "Search again"
+msgstr "Szukaj ponownie"
+
+msgid "Searching…"
+msgstr "Wyszukiwanie…"
+
+msgid "No internet"
+msgstr "Brak internetu"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Komputer jest połączony, ale ta sieć nie sięga do internetu."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Ta sieć wymaga najpierw logowania na stronie internetowej."
+
+msgid "Open the login page"
+msgstr "Otwórz stronę logowania"
+
+msgid "Saved"
+msgstr "Zapisana"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Ta sieć nie ma hasła. Inni w pobliżu mogą odczytać to, co jest wysyłane."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Ta sieć wymaga konta firmy lub szkoły. Wpisz je w szczegółach sieci."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Zabezpieczenie tej sieci jest przestarzałe i łatwe do złamania. Można ją skonfigurować tylko w szczegółach sieci."
+
+msgid "Network details"
+msgstr "Szczegóły sieci"
+
+msgid "The connection did not work. Try again."
+msgstr "Połączenie się nie udało. Spróbuj ponownie."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Sieć odrzuciła ten komputer. Hasło może być błędne albo sieć jest zbyt daleko."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Sieć nie odpowiada. Może pomóc ponowne uruchomienie routera."
+
+msgid "This network is not nearby any more."
+msgstr "Tej sieci nie ma już w pobliżu."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Nie możesz tego zmienić. Poproś osobę, która opiekuje się tym komputerem."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Usługa sieciowa nie odpowiada. Spróbuj za chwilę."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Nie można tu wybierać sieci, bo na tym komputerze nie działa NetworkManager."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Ten komputer nie ma Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Klawisz lub przełącznik na komputerze wyłączył Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Hasło ma co najmniej 8 znaków."
+
+msgid "No cable"
+msgstr "Brak kabla"
+
+msgid "All networks"
+msgstr "Wszystkie sieci"
+
+msgid "No networks nearby"
+msgstr "Brak sieci w pobliżu"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Ta sieć VPN pyta o hasło w sposób, którego nie da się tu pokazać. Zapisz hasło w szczegółach sieci, a potem włącz VPN ponownie."
+
+msgid "Private key"
+msgstr "Klucz prywatny"
+
+msgid "Password of the certificate"
+msgstr "Hasło certyfikatu"
+
+msgid "Show the password"
+msgstr "Pokaż hasło"
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Back"
+msgstr "Wstecz"
+
+msgid "My shortcuts"
+msgstr "Moje skróty"
+
+msgid "New shortcut"
+msgstr "Nowy skrót"
+
+msgid "Press the new keys"
+msgstr "Naciśnij nowe klawisze"
+
+msgid "Esc cancels."
+msgstr "Esc anuluje."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Wybierz tu przytrzymywane klawisze, a potem naciśnij ostatni."
+
+msgid "Used by: {}"
+msgstr "Używane przez: {}"
+
+msgid "Take over"
+msgstr "Przejmij"
+
+msgid "Other keys"
+msgstr "Inne klawisze"
+
+msgid "Use anyway"
+msgstr "Użyj mimo to"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Wiele aplikacji samo używa tych klawiszy. Nie będą ich już dostawać."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Ten klawisz służy do pisania. Przytrzymaj z nim Ctrl, Alt lub Super."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 do F12 należą do samego systemu. To wyjście awaryjne, gdy ekran się zawiesi."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Te klawisze zmieniają język klawiatury. Inne do tego są na stronie Klawiatura."
+
+msgid "Change"
+msgstr "Zmień"
+
+msgid "Remove"
+msgstr "Usuń"
+
+msgid "Add other keys"
+msgstr "Dodaj inne klawisze"
+
+msgid "Set back to"
+msgstr "Przywróć"
+
+msgid "Set all shortcuts back"
+msgstr "Przywróć wszystkie skróty"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Klawisze pulpitu będą wtedy takie jak pierwszego dnia. Moje skróty zostaną tam, gdzie ich klawisze są wolne."
+
+msgid "Open an app"
+msgstr "Otwórz aplikację"
+
+msgid "Open a page or turn a switch"
+msgstr "Otwórz stronę lub przełącz opcję"
+
+msgid "Such as: firefox --private-window"
+msgstr "Na przykład: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Na tym komputerze nie ma takiego programu."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Plik ~/.config/labwc/rc.xml jest Twój własny, więc zmiany dokonane tutaj nie mają znaczenia."
+
+msgid "Louder"
+msgstr "Głośniej"
+
+msgid "Quieter"
+msgstr "Ciszej"
+
+msgid "Sound off or on"
+msgstr "Wycisz lub włącz dźwięk"
+
+msgid "Play or pause"
+msgstr "Odtwórz lub wstrzymaj"
+
+msgid "Pause"
+msgstr "Wstrzymaj"
+
+msgid "Next track"
+msgstr "Następny utwór"
+
+msgid "Previous track"
+msgstr "Poprzedni utwór"
+
+msgid "Brighter screen"
+msgstr "Jaśniejszy ekran"
+
+msgid "Darker screen"
+msgstr "Ciemniejszy ekran"
+
+msgid "Previous window"
+msgstr "Poprzednie okno"
+
+msgid "Screenshot of the whole screen"
+msgstr "Zrzut całego ekranu"
+
+msgid "Show the window put aside"
+msgstr "Pokaż odłożone okno"
+
+msgid "Calculator"
+msgstr "Kalkulator"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Spreadsheets"
+msgstr "Arkusze kalkulacyjne"
+
+msgid "Presentations"
+msgstr "Prezentacje"
+
+msgid "Source code"
+msgstr "Kod źródłowy"
+
+msgid "Files open with"
+msgstr "Pliki otwierane w"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Te uruchamiają się po zalogowaniu. Wyłącz niepotrzebne: komputer będzie szybciej gotowy."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Pulpit robi to sam, więc pozostaje wyłączone"
+
+msgid "From the system"
+msgstr "Z systemu"
+
+msgid "Wait before it starts"
+msgstr "Poczekaj przed uruchomieniem"
+
+msgid "Start now"
+msgstr "Uruchom teraz"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Podłączone urządzenia"
+
+msgid "When a USB drive comes"
+msgstr "Po podłączeniu dysku USB"
+
+msgid "When a memory card comes"
+msgstr "Po włożeniu karty pamięci"
+
+msgid "When a disc comes"
+msgstr "Po włożeniu płyty"
+
+msgid "When a camera comes"
+msgstr "Po podłączeniu aparatu"
+
+msgid "When a phone or player comes"
+msgstr "Po podłączeniu telefonu lub odtwarzacza"
+
+msgid "Open the folder"
+msgstr "Otwórz folder"
+
+msgid "Do nothing"
+msgstr "Nic nie rób"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Urządzenie podłączone. Otworzyć je?"
+
+msgid "You can take it out now."
+msgstr "Można je teraz wyjąć."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Nadal używane przez {}. Zamknij go i spróbuj ponownie."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Jakiś program nadal tego używa. Zamknij jego pliki i spróbuj ponownie."
+
+msgid "Please wait, leave it in"
+msgstr "Poczekaj, nie wyjmuj"
+
+msgid "Locked with a password"
+msgstr "Zablokowane hasłem"
+
+msgid "Password for {}"
+msgstr "Hasło do {}"
+
+msgid "It could not be opened."
+msgstr "Nie udało się otworzyć."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Nie udało się wysunąć. Nie wyjmuj i spróbuj ponownie."
+
+msgid "USB drive"
+msgstr "Dysk USB"
+
+msgid "Memory card"
+msgstr "Karta pamięci"
+
+msgid "Disc"
+msgstr "Płyta"
+
+msgid "Camera"
+msgstr "Aparat"
+
+msgid "Phone or player"
+msgstr "Telefon lub odtwarzacz"
+
+msgid "Cut"
+msgstr "Wytnij"
+
+msgid "Paste"
+msgstr "Wklej"
+
+msgid "Select all"
+msgstr "Zaznacz wszystko"
+
+msgid "New folder"
+msgstr "Nowy folder"
+
+msgid "New document"
+msgstr "Nowy dokument"
+
+msgid "Empty document"
+msgstr "Pusty dokument"
+
+msgid "Sort by"
+msgstr "Sortuj według"
+
+msgid "Kind"
+msgstr "Rodzaj"
+
+msgid "Size"
+msgstr "Rozmiar"
+
+msgid "Keep the icons sorted"
+msgstr "Utrzymuj ikony posortowane"
+
+msgid "Close the gaps"
+msgstr "Zamknij luki"
+
+msgid "Delete forever"
+msgstr "Usuń na zawsze"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}” zostanie usunięte. Tego nie można cofnąć."
+
+msgid "There is no trash for this place."
+msgstr "Dla tego miejsca nie ma kosza."
+
+msgid "{} and more: {}"
+msgstr "{} i więcej: {}"
+
+msgid "This name is already there"
+msgstr "Ta nazwa już istnieje"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nJeśli zastąpisz, stary element trafi do kosza."
+
+msgid "Keep both"
+msgstr "Zachowaj oba"
+
+msgid "Replace"
+msgstr "Zastąp"
+
+msgid "Skip"
+msgstr "Pomiń"
+
+msgid "Copying …"
+msgstr "Kopiowanie …"
+
+msgid "Moving …"
+msgstr "Przenoszenie …"
+
+msgid "This did not work"
+msgstr "To się nie udało"
+
+msgid "You do not have the right to do this."
+msgstr "Nie masz do tego uprawnień."
+
+msgid "The disk is full."
+msgstr "Dysk jest pełny."
+
+msgid "It is no longer there."
+msgstr "Tego już tam nie ma."
+
+msgid "A folder cannot go into itself."
+msgstr "Folderu nie można przenieść do niego samego."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "To nie może być nazwą. Nie może być pusta ani zawierać „/”."
+
+msgid "{} more"
+msgstr "jeszcze {}"
+
+msgid "Drives and USB sticks"
+msgstr "Dyski i pendrive’y"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Są na pulpicie obok plików."
+
+msgid "Screen with the icons"
+msgstr "Ekran z ikonami"
+
+msgid "Show messages with mako"
+msgstr "Pokazuj powiadomienia przez mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Liczby na ikonach programów"
+
+msgid "Do not disturb at set times"
+msgstr "Nie przeszkadzać o ustalonych porach"
+
+msgid "Starts at"
+msgstr "Od godziny"
+
+msgid "Ends at"
+msgstr "Do godziny"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Nie przeszkadzać podczas udostępniania ekranu"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Nie przeszkadzać, gdy program wypełnia ekran"
+
+msgid "Every program that sends something appears here."
+msgstr "Pojawia się tu każdy program, który coś wysyła."
+
+msgid "Allow messages"
+msgstr "Zezwalaj na powiadomienia"
+
+msgid "Show on the screen"
+msgstr "Pokazuj na ekranie"
+
+msgid "Play a sound"
+msgstr "Odtwarzaj dźwięk"
+
+msgid "Show the text on the lock screen"
+msgstr "Pokazuj treść na ekranie blokady"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Pokazuj także przy „Nie przeszkadzać”"
+
+msgid "Only in the list"
+msgstr "Tylko na liście"
+
+msgid "Now"
+msgstr "Teraz"
+
+msgid "{} min ago"
+msgstr "{} min temu"
+
+msgid "{} h ago"
+msgstr "{} godz. temu"
+
+msgid "Remove all"
+msgstr "Usuń wszystko"
+
+msgid "Reply"
+msgstr "Odpowiedz"
+
+msgid "Send"
+msgstr "Wyślij"
+
+msgid "Louder than 100 %"
+msgstr "Głośniej niż 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Dobre dla cichych nagrań. Inne mogą brzmieć ostro."
+
+msgid "Balance left and right"
+msgstr "Balans lewo–prawo"
+
+msgid "Connector"
+msgstr "Złącze"
+
+msgid "Test the speakers"
+msgstr "Przetestuj głośniki"
+
+msgid "Front left"
+msgstr "Przód lewy"
+
+msgid "Front right"
+msgstr "Przód prawy"
+
+msgid "Center"
+msgstr "Środek"
+
+msgid "Bass"
+msgstr "Bas"
+
+msgid "Side left"
+msgstr "Bok lewy"
+
+msgid "Side right"
+msgstr "Bok prawy"
+
+msgid "Back left"
+msgstr "Tył lewy"
+
+msgid "Back right"
+msgstr "Tył prawy"
+
+msgid "What it hears now"
+msgstr "Co teraz słyszy"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Jak działa urządzenie: z mikrofonem lub bez, albo przez HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Aplikacje, które teraz odtwarzają lub nagrywają. Kliknięcie wybiera dla jednej inne urządzenie."
+
+msgid "Like all others"
+msgstr "Jak wszystkie inne"
+
+msgid "The sound does not answer"
+msgstr "Dźwięk nie odpowiada"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire nie działa. Zwykle uruchamia się po zalogowaniu, a ta strona odświeży się, gdy tylko ruszy."
+
+msgid "Sound of a notification"
+msgstr "Dźwięk powiadomienia"
+
+msgid "Sound at login"
+msgstr "Dźwięk logowania"
+
+msgid "Sound at logout"
+msgstr "Dźwięk wylogowania"
+
+msgid "Sound when plugged in"
+msgstr "Dźwięk podłączenia"
+
+msgid "Sound when pulled out"
+msgstr "Dźwięk odłączenia"
+
+msgid "Sound of an empty battery"
+msgstr "Dźwięk pustej baterii"
+
+msgid "Sound of a screenshot"
+msgstr "Dźwięk zrzutu ekranu"
+
+msgid "Sound of louder and quieter"
+msgstr "Dźwięk zmiany głośności"
+
+msgid "Sound of the timer"
+msgstr "Dźwięk minutnika"
+
+msgid "Usual sound"
+msgstr "Zwykły dźwięk"
+
+msgid "No sound"
+msgstr "Bez dźwięku"
+
+msgid "Choose a file"
+msgstr "Wybierz plik"
+
+msgid "{} uses the microphone"
+msgstr "{} używa mikrofonu"
+
+msgid "{} uses the camera"
+msgstr "{} używa kamery"
+
+msgid "Position in the song"
+msgstr "Pozycja w utworze"
+
+msgid "Time to think again before the end"
+msgstr "Czas do namysłu przed zakończeniem"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Przed wyłączeniem i ponownym uruchomieniem komputera oraz przed wylogowaniem. Przy 0 dzieje się to od razu."
+
+msgid "Shut the computer down?"
+msgstr "Wyłączyć komputer?"
+
+msgid "Restart the computer?"
+msgstr "Uruchomić komputer ponownie?"
+
+msgid "Log out?"
+msgstr "Wylogować?"
+
+msgid "By itself in {} s"
+msgstr "Samoczynnie za {} s"
+
+msgid "The programs are closing…"
+msgstr "Programy są zamykane…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Te są jeszcze otwarte. Mogą mieć niezapisane dane."
+
+msgid "Something still works and asks to wait."
+msgstr "Coś jeszcze pracuje i prosi, by poczekać."
+
+msgid "Do it anyway"
+msgstr "Zrób to mimo to"
+
+msgid "Stay"
+msgstr "Zostań"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Uruchom ponownie do ustawień oprogramowania układowego"
+
+msgid "Restart into {}"
+msgstr "Uruchom ponownie do {}"
+
+msgid "Switch to another person"
+msgstr "Przełącz na innego użytkownika"
+
+msgid "Copy a report about this computer"
+msgstr "Kopiuj raport o tym komputerze"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Sprzęt i wersje, dla osób, które Ci pomagają. Bez nazwisk, numerów seryjnych i adresów."
+
+msgid "Copied"
+msgstr "Skopiowano"
+
+msgid "Weak"
+msgstr "Słaby"
+
+msgid "Fair"
+msgstr "Średni"
+
+msgid "Good"
+msgstr "Dobry"
+
+msgid "Strong"
+msgstr "Mocny"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Wyłączaj touchpad, gdy jest mysz"
+
+msgid "Speed of the touchpad"
+msgstr "Szybkość touchpada"
+
+msgid "Faster with a quick finger"
+msgstr "Szybciej przy szybkim ruchu palca"
+
+msgid "Page follows the fingers"
+msgstr "Strona podąża za palcami"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Szybkość przewijania touchpadem"
+
+msgid "Scroll with"
+msgstr "Przewijanie za pomocą"
+
+msgid "Two fingers"
+msgstr "Dwoma palcami"
+
+msgid "The edge"
+msgstr "Przy krawędzi"
+
+msgid "Right click on the touchpad"
+msgstr "Prawy klik na touchpadzie"
+
+msgid "In the corner"
+msgstr "W rogu"
+
+msgid "Tap, then hold to drag"
+msgstr "Dotknij i przytrzymaj, aby przeciągać"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Przeciąganie trwa po uniesieniu palca"
+
+msgid "Distance before dragging starts"
+msgstr "Odległość przed rozpoczęciem przeciągania"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Przewijaj ruchem z wciśniętym środkowym przyciskiem"
+
+msgid "The touchscreen is"
+msgstr "Ekran dotykowy to"
+
+msgid "Pen and tablet"
+msgstr "Pióro i tablet"
+
+msgid "The pen writes on"
+msgstr "Pióro pisze po"
+
+msgid "Tablet for the left hand"
+msgstr "Tablet dla lewej ręki"
+
+msgid "Pressure for a thick line"
+msgstr "Nacisk dla grubej linii"
+
+msgid "Light"
+msgstr "Lekki"
+
+msgid "Lower button of the pen"
+msgstr "Dolny przycisk pióra"
+
+msgid "Upper button of the pen"
+msgstr "Górny przycisk pióra"
+
+msgid "Middle click"
+msgstr "Kliknięcie środkowym"
+
+msgid "The pen moves like a mouse"
+msgstr "Pióro porusza się jak mysz"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Szybkość pióra jako myszy"
+
+msgid "Unused at the left"
+msgstr "Nieużywane z lewej"
+
+msgid "Unused at the top"
+msgstr "Nieużywane u góry"
+
+msgid "Width in use"
+msgstr "Używana szerokość"
+
+msgid "Height in use"
+msgstr "Używana wysokość"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm szerokości lub wysokości oznacza: do końca tabletu."
+
+msgid "Try the pen here"
+msgstr "Wypróbuj tu pióro"
+
+msgid "Turn the picture with the computer"
+msgstr "Obracaj obraz razem z komputerem"
+
+msgid "Brightness follows the room"
+msgstr "Jasność według otoczenia"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "W ciemnym pomieszczeniu ekran przygasa, ale nigdy nie świeci jaśniej, niż ustawiono."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Zezwolić na to urządzenie Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Takie urządzenie może odczytać całą pamięć. Zezwalaj tylko na zaufane."
+
+msgid "Once"
+msgstr "Jednorazowo"
+
+msgid "Always"
+msgstr "Zawsze"
+
+msgid "Allowed"
+msgstr "Dozwolone"
+
+msgid "Nothing was plugged in yet"
+msgstr "Nic jeszcze nie podłączono"
+
+msgid "Printing"
+msgstr "Drukowanie"
+
+msgid "Waiting to print"
+msgstr "Czeka na wydruk"
+
+msgid "The printer has no paper"
+msgstr "W drukarce nie ma papieru"
+
+msgid "Paper is stuck in the printer"
+msgstr "Papier zaciął się w drukarce"
+
+msgid "The printer has no ink"
+msgstr "W drukarce skończył się tusz"
+
+msgid "The printer is low on ink"
+msgstr "W drukarce kończy się tusz"
+
+msgid "The printer is open"
+msgstr "Drukarka jest otwarta"
+
+msgid "The printer does not answer"
+msgstr "Drukarka nie odpowiada"
+
+msgid "The printer needs you"
+msgstr "Drukarka wymaga Twojej uwagi"
+
+msgid "The printer is paused"
+msgstr "Drukarka jest wstrzymana"
+
+msgid "Graphics cards"
+msgstr "Karty graficzne"
+
+msgid "Draws the desktop"
+msgstr "Wyświetla pulpit"
+
+msgid "For games and large programs"
+msgstr "Do gier i dużych programów"
+
+msgid "Appointments"
+msgstr "Terminy"
+
+msgid "New appointment"
+msgstr "Nowy termin"
+
+msgid "What is it?"
+msgstr "Czego dotyczy?"
+
+msgid "All day"
+msgstr "Cały dzień"
+
+msgid "Begins"
+msgstr "Początek"
+
+msgid "Ends"
+msgstr "Koniec"
+
+msgid "Nothing planned"
+msgstr "Brak planów"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Remind me of appointments"
+msgstr "Przypominaj o terminach"
+
+msgid "So long before"
+msgstr "Z jakim wyprzedzeniem"
+
+msgid "Calendars from the web"
+msgstr "Kalendarze z sieci"
+
+msgid "Address of a calendar"
+msgstr "Adres kalendarza"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Odczyt co godzinę, ale nie podczas oszczędzania energii ani w płatnej sieci."
+
+msgid "There is no calendar at this address"
+msgstr "Pod tym adresem nie ma kalendarza"
+
+msgid "Folder with calendars"
+msgstr "Folder z kalendarzami"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Pliki z końcówką .ics umieszczone w nim są widoczne w kalendarzu."
+
 msgid "It did not work: {}"
 msgstr "Nie udało się: {}"
 
@@ -999,9 +2397,6 @@ msgstr "To wymaga całego Undora OS, czyli pakietu „undora”. Tutaj zainstalo
 
 msgid "Install"
 msgstr "Zainstaluj"
-
-msgid "Not now"
-msgstr "Nie teraz"
 
 msgid "Installing {} …"
 msgstr "Instalowanie {} …"
@@ -1086,3 +2481,15 @@ msgstr "Komunikat systemu"
 
 msgid "Choose a password first"
 msgstr "Najpierw wybierz hasło"
+
+msgid "A picture that is there already"
+msgstr "Obraz, który już jest"
+
+msgid "Take one with the camera"
+msgstr "Zrób zdjęcie kamerą"
+
+msgid "Look into the camera…"
+msgstr "Spójrz w kamerę…"
+
+msgid "Once more"
+msgstr "Jeszcze raz"

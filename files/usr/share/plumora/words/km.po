@@ -10,12 +10,6 @@ msgstr "តម្រៀបជាជួរ"
 msgid "One at a time"
 msgstr "ម្ដងមួយបង្អួច"
 
-msgid "Corner of the screen opens all windows"
-msgstr "ជ្រុងអេក្រង់​បើក​បង្អួច​ទាំងអស់"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "រំកិល​ទ្រនិច​ទៅ​ជ្រុង​ខាងលើ​ឆ្វេង។"
-
 msgid "Faster pictures in games"
 msgstr "រូបភាព​ក្នុង​ហ្គេម​លឿន​ជាងមុន"
 
@@ -526,9 +520,6 @@ msgstr "ស៊ុមពណ៌"
 msgid "Number of workspaces"
 msgstr "ចំនួនតំបន់ការងារ"
 
-msgid "Swipe with three fingers"
-msgstr "អូសដោយម្រាមដៃបី"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T ប្ដូរ​របៀប​នេះ។ Super+គ្រាប់ចុច​ព្រួញ ផ្លាស់ទី​បង្អួច​ដែល​បាន​រៀបចំ ហើយ Super+F ឱ្យ​វា​អណ្ដែត។"
 
@@ -991,6 +982,1413 @@ msgstr "មានតែក្នុងកំណែនេះ"
 msgid "Only in the file of today"
 msgstr "មានតែក្នុងឯកសារបច្ចុប្បន្ន"
 
+msgid "Font of titles"
+msgstr "ពុម្ពអក្សរចំណងជើង"
+
+msgid "Font of documents"
+msgstr "ពុម្ពអក្សរឯកសារ"
+
+msgid "Font of code and the terminal"
+msgstr "ពុម្ពអក្សរកូដ និងស្ថានីយ"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "ស្ថានីយ​ដែល​បើក​រួច​រក្សា​ពុម្ព​អក្សរ​ដដែល រហូត​ដល់​អ្នក​បើក​មួយ​ថ្មី។"
+
+msgid "As in the interface"
+msgstr "ដូចចំណុចប្រទាក់"
+
+msgid "Smooth letters"
+msgstr "ធ្វើឱ្យអក្សររលោង"
+
+msgid "In gray"
+msgstr "ជាពណ៌ប្រផេះ"
+
+msgid "In color"
+msgstr "ជាពណ៌"
+
+msgid "Fit letters to the pixels"
+msgstr "តម្រឹមអក្សរឱ្យត្រូវភីកសែល"
+
+msgid "Slightly"
+msgstr "បន្តិច"
+
+msgid "Fully"
+msgstr "ពេញលេញ"
+
+msgid "Order of the colors in a pixel"
+msgstr "លំដាប់ពណ៌ក្នុងភីកសែល"
+
+msgid "Kind of movement"
+msgstr "ប្រភេទចលនា"
+
+msgid "Calm"
+msgstr "ស្ងប់"
+
+msgid "Usual"
+msgstr "ធម្មតា"
+
+msgid "Lively"
+msgstr "រស់រវើក"
+
+msgid "Speed of movement"
+msgstr "ល្បឿនចលនា"
+
+msgid "Icons"
+msgstr "រូបតំណាង"
+
+msgid "Shape of the pointer"
+msgstr "រាងទ្រនិច"
+
+msgid "Look of programs"
+msgstr "រូបរាងកម្មវិធី"
+
+msgid "Add from a file"
+msgstr "បន្ថែមពីឯកសារ"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "រូបតំណាង ទ្រនិច និង​រូបរាង​សម្រាប់​កម្មវិធី ខ្ចប់​ជា tar ឬ zip។"
+
+msgid "Nothing in this file can be added"
+msgstr "គ្មានអ្វីក្នុងឯកសារនេះអាចបន្ថែមបានទេ"
+
+msgid "Stretched"
+msgstr "ទាញឱ្យពេញ"
+
+msgid "Side by side"
+msgstr "តម្រៀបក្បែរគ្នា"
+
+msgid "Across all screens"
+msgstr "លាតលើអេក្រង់ទាំងអស់"
+
+msgid "Into a second color"
+msgstr "ប្ដូរទៅពណ៌ទីពីរ"
+
+msgid "Second color"
+msgstr "ពណ៌ទីពីរ"
+
+msgid "In random order"
+msgstr "តាមលំដាប់ចៃដន្យ"
+
+msgid "Another picture in the evening"
+msgstr "រូបភាពផ្សេងនៅពេលល្ងាច"
+
+msgid "On this screen"
+msgstr "លើអេក្រង់នេះ"
+
+msgid "All"
+msgstr "ទាំងអស់"
+
+msgid "As on all"
+msgstr "ដូចលើទាំងអស់"
+
+msgid "Save this look as a file"
+msgstr "រក្សាទុករូបរាងនេះជាឯកសារ"
+
+msgid "Take a look from a file"
+msgstr "យករូបរាងពីឯកសារ"
+
+msgid "Stay awake"
+msgstr "កុំឱ្យដេក"
+
+msgid "Dim the screen after"
+msgstr "បន្ថយពន្លឺអេក្រង់ក្រោយ"
+
+msgid "When nobody is there"
+msgstr "ពេលគ្មាននរណានៅ"
+
+msgid "Plugged in"
+msgstr "កំពុងដោតសាក"
+
+msgid "On battery"
+msgstr "ប្រើថ្ម"
+
+msgid "When the battery is almost empty"
+msgstr "ពេលថ្មជិតអស់"
+
+msgid "Hibernate"
+msgstr "ដេកជ្រៅ"
+
+msgid "Sleep, then hibernate"
+msgstr "ដេក រួចដេកជ្រៅ"
+
+msgid "Keyboard light"
+msgstr "ភ្លើងក្ដារចុច"
+
+msgid "Programs in the background"
+msgstr "កម្មវិធីនៅផ្ទៃខាងក្រោយ"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "កម្មវិធី​ដូចជា​កម្មវិធី​ជជែក បង្ហាញ​នៅ​ទីនេះ​ថា​វា​កំពុង​ដំណើរការ។ អ្វី​ដែល​គ្មាន​កន្លែង គឺ​នៅ​ក្រោយ​ព្រួញ។"
+
+msgid "Where each sign stands"
+msgstr "ទីកន្លែងរបស់រូបតំណាងនីមួយៗ"
+
+msgid "On the bar"
+msgstr "លើរបារភារកិច្ច"
+
+msgid "Behind the arrow"
+msgstr "នៅក្រោយព្រួញ"
+
+msgid "No program shows a sign now"
+msgstr "ឥឡូវគ្មានកម្មវិធីណាបង្ហាញរូបតំណាងទេ"
+
+msgid "This program does not answer"
+msgstr "កម្មវិធីនេះមិនឆ្លើយតប"
+
+msgid "There is nothing in this menu"
+msgstr "គ្មានអ្វីក្នុងម៉ឺនុយនេះទេ"
+
+msgid "Places"
+msgstr "ទីកន្លែង"
+
+msgid "Recent files"
+msgstr "ឯកសារថ្មីៗ"
+
+msgid "Clear this list"
+msgstr "សម្អាតបញ្ជីនេះ"
+
+msgid "Nothing here yet"
+msgstr "មិនទាន់មានអ្វីនៅទីនេះទេ"
+
+msgid "New"
+msgstr "ថ្មី"
+
+msgid "Add to favorites"
+msgstr "បន្ថែមទៅសំណព្វ"
+
+msgid "Remove from favorites"
+msgstr "ដកចេញពីសំណព្វ"
+
+msgid "Put on the desktop"
+msgstr "ដាក់លើផ្ទៃតុ"
+
+msgid "No longer open at login"
+msgstr "លែងបើកពេលចូល"
+
+msgid "Hide from the menu"
+msgstr "លាក់ពីម៉ឺនុយ"
+
+msgid "Show in the menu"
+msgstr "បង្ហាញក្នុងម៉ឺនុយ"
+
+msgid "Hidden apps"
+msgstr "កម្មវិធីដែលបានលាក់"
+
+msgid "Remove this app"
+msgstr "លុបកម្មវិធីនេះចេញ"
+
+msgid "Open with the other graphics card"
+msgstr "បើកដោយកាតក្រាហ្វិកមួយទៀត"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Icon"
+msgstr "រូបតំណាង"
+
+msgid "Command"
+msgstr "ពាក្យបញ្ជា"
+
+msgid "Category"
+msgstr "ប្រភេទ"
+
+msgid "Save"
+msgstr "រក្សាទុក"
+
+msgid "Undo all changes"
+msgstr "មិនធ្វើការផ្លាស់ប្ដូរទាំងអស់វិញ"
+
+msgid "Run a command"
+msgstr "ដំណើរការពាក្យបញ្ជា"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab បំពេញឱ្យ, Ctrl+Enter ដំណើរការក្នុងស្ថានីយ។"
+
+msgid "There is no program “{}”."
+msgstr "គ្មានកម្មវិធី «{}» ទេ។"
+
+msgid "Show in its folder"
+msgstr "បង្ហាញក្នុងថតរបស់វា"
+
+msgid "Open with {}"
+msgstr "បើកដោយ {}"
+
+msgid "Remove from this list"
+msgstr "ដកចេញពីបញ្ជីនេះ"
+
+msgid "Width of the start menu"
+msgstr "ទទឹងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Height of the start menu"
+msgstr "កម្ពស់ម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Columns in the start menu"
+msgstr "ជួរឈរក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Icons in the start menu"
+msgstr "រូបតំណាងក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Most used apps first"
+msgstr "កម្មវិធីប្រើច្រើនបំផុតមុន"
+
+msgid "Favorites in the start menu"
+msgstr "សំណព្វក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Categories in the start menu"
+msgstr "ប្រភេទក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Places in the start menu"
+msgstr "ទីកន្លែងក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Recent files in the start menu"
+msgstr "ឯកសារថ្មីៗក្នុងម៉ឺនុយចាប់ផ្ដើម"
+
+msgid "Title bars"
+msgstr "របារចំណងជើង"
+
+msgid "Workspaces"
+msgstr "តំបន់ការងារ"
+
+msgid "Corners and gestures"
+msgstr "ជ្រុង និងកាយវិការ"
+
+msgid "Order of the buttons"
+msgstr "លំដាប់ប៊ូតុង"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "ជ្រើស​ប៊ូតុង​មួយ រួច​ផ្លាស់ទី​វា​ដោយ​ព្រួញ ឬ​ដក​វា​ចេញ។"
+
+msgid "Double click on the title"
+msgstr "ចុចពីរដងលើចំណងជើង"
+
+msgid "Middle click on the title"
+msgstr "ចុចកណ្ដាលលើចំណងជើង"
+
+msgid "Right click on the title"
+msgstr "ចុចស្ដាំលើចំណងជើង"
+
+msgid "Wheel on the title"
+msgstr "កង់កណ្ដុរលើចំណងជើង"
+
+msgid "Fill the screen"
+msgstr "ពេញអេក្រង់"
+
+msgid "Roll up"
+msgstr "រមូរឡើង"
+
+msgid "Put away"
+msgstr "បង្រួម"
+
+msgid "Behind the others"
+msgstr "ទៅក្រោយបង្អួចផ្សេង"
+
+msgid "Always on top"
+msgstr "នៅខាងលើជានិច្ច"
+
+msgid "On all workspaces"
+msgstr "នៅលើតំបន់ការងារទាំងអស់"
+
+msgid "Menu of the window"
+msgstr "ម៉ឺនុយបង្អួច"
+
+msgid "Move"
+msgstr "ផ្លាស់ទី"
+
+msgid "Change the size"
+msgstr "ប្ដូរទំហំ"
+
+msgid "To another workspace"
+msgstr "ទៅតំបន់ការងារផ្សេង"
+
+msgid "To the next screen"
+msgstr "ទៅអេក្រង់បន្ទាប់"
+
+msgid "Icon of the program"
+msgstr "រូបតំណាងកម្មវិធី"
+
+msgid "Key for moving a window anywhere"
+msgstr "គ្រាប់ចុចសម្រាប់ផ្លាស់ទីបង្អួចពីគ្រប់កន្លែង"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "សង្កត់​វា ហើយ​អូស៖ ប៊ូតុង​ឆ្វេង​ផ្លាស់ទី​បង្អួច ប៊ូតុង​ស្ដាំ​ប្ដូរ​ទំហំ​វា។"
+
+msgid "Width of the edge for resizing"
+msgstr "ទទឹងគែមសម្រាប់ប្ដូរទំហំ"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "កម្មវិធីមិនអាចលោតមកខាងមុខដោយខ្លួនឯងបានទេ"
+
+msgid "The bar shows which window wants you instead."
+msgstr "ជំនួស​វិញ របារ​ភារកិច្ច​បង្ហាញ​ថា​បង្អួច​ណា​ត្រូវការ​អ្នក។"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab បង្ហាញ"
+
+msgid "List"
+msgstr "បញ្ជី"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab ឆ្លងកាត់តំបន់ការងារទាំងអស់"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab នៅលើអេក្រង់នេះ"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab លេចឡើងក្រោយ"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "តែបង្អួចនៃតំបន់ការងារនេះលើរបារភារកិច្ច"
+
+msgid "Names of the workspaces"
+msgstr "ឈ្មោះតំបន់ការងារ"
+
+msgid "The first one comes after the last"
+msgstr "ក្រោយចុងក្រោយគឺដំបូងគេ"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "អូសបង្អួចទៅចំហៀងដើម្បីប្ដូរតំបន់ការងារ"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "សង្កត់​បង្អួច​នៅ​គែម​ឆ្វេង ឬ​ស្ដាំ​នៃ​អេក្រង់​មួយ​ភ្លែត។"
+
+msgid "The corners of the screen do something"
+msgstr "ជ្រុងអេក្រង់ធ្វើអ្វីមួយ"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "រំកិល​ទ្រនិច​ទៅ​ជ្រុង​ណា​មួយ។ គ្មាន​អ្វី​កើតឡើង​ទេ ពេល​កម្មវិធី​ពេញ​អេក្រង់។"
+
+msgid "Corner"
+msgstr "ជ្រុង"
+
+msgid "The pointer waits in the corner for"
+msgstr "ទ្រនិចរង់ចាំនៅជ្រុងរយៈពេល"
+
+msgid "Gestures on the touchpad"
+msgstr "កាយវិការលើបន្ទះប៉ះ"
+
+msgid "Fingers"
+msgstr "ម្រាមដៃ"
+
+msgid "Swipe left"
+msgstr "អូសទៅឆ្វេង"
+
+msgid "Swipe right"
+msgstr "អូសទៅស្ដាំ"
+
+msgid "Swipe up"
+msgstr "អូសឡើងលើ"
+
+msgid "Swipe down"
+msgstr "អូសចុះក្រោម"
+
+msgid "Pinch together"
+msgstr "ច្បិចចូល"
+
+msgid "Spread apart"
+msgstr "ពង្រីកម្រាមចេញ"
+
+msgid "Rest and hold"
+msgstr "ដាក់ ហើយសង្កត់"
+
+msgid "Edge of the touchscreen"
+msgstr "គែមអេក្រង់ប៉ះ"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "អូស​ដោយ​ម្រាមដៃ​មួយ​ពី​គែម​ចូល​ក្នុង​អេក្រង់។"
+
+msgid "Show the desktop"
+msgstr "បង្ហាញផ្ទៃតុ"
+
+msgid "Next workspace"
+msgstr "តំបន់ការងារបន្ទាប់"
+
+msgid "Previous workspace"
+msgstr "តំបន់ការងារមុន"
+
+msgid "Add a workspace"
+msgstr "បន្ថែមតំបន់ការងារ"
+
+msgid "Remove this workspace"
+msgstr "ដកតំបន់ការងារនេះចេញ"
+
+msgid "Sticky keys"
+msgstr "គ្រាប់ចុចស្អិត"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt និង​គ្រាប់ចុច Windows មាន​ប្រសិទ្ធភាព​លើ​គ្រាប់ចុច​បន្ទាប់​ក្រោយ​ចុច​ម្ដង។ ចុច​ពីរ​ដង​ដើម្បី​ចាក់សោ​វា ចុច​ដង​ទី​បី​ដើម្បី​លែង។"
+
+msgid "Ask after pressing Shift five times"
+msgstr "សួរ​ក្រោយ​ចុច Shift ប្រាំដង"
+
+msgid "Turn on sticky keys?"
+msgstr "បើកគ្រាប់ចុចស្អិតឬ?"
+
+msgid "Turn on"
+msgstr "បើក"
+
+msgid "Not now"
+msgstr "មិនមែនឥឡូវទេ"
+
+msgid "Do not ask again"
+msgstr "កុំសួរទៀត"
+
+msgid "Slow keys"
+msgstr "គ្រាប់ចុចយឺត"
+
+msgid "Hold each key for"
+msgstr "សង្កត់គ្រាប់ចុចនីមួយៗរយៈពេល"
+
+msgid "Ignore repeated presses"
+msgstr "មិនអើពើការចុចដដែលៗ"
+
+msgid "Ignore the same key for"
+msgstr "មិនអើពើគ្រាប់ចុចដដែលរយៈពេល"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "បង្ហាញពេល Caps Lock ឬ Num Lock ប្ដូរ"
+
+msgid "Sounds for these keys"
+msgstr "សំឡេងសម្រាប់គ្រាប់ចុចទាំងនេះ"
+
+msgid "Move the pointer with the number pad"
+msgstr "ផ្លាស់ទីទ្រនិចដោយបន្ទះលេខ"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "ពេល Num Lock បិទ៖ 5 ចុច, + ចុច​ពីរ​ដង, 0 សង្កត់​ជាប់ ហើយ . លែង។ / * - ជ្រើស​ប៊ូតុង​ឆ្វេង កណ្ដាល ឬ​ស្ដាំ។"
+
+msgid "Speed with the number pad"
+msgstr "ល្បឿនជាមួយបន្ទះលេខ"
+
+msgid "Time until full speed"
+msgstr "រយៈពេលដល់ល្បឿនពេញ"
+
+msgid "Click by resting the pointer"
+msgstr "ចុចដោយទុកទ្រនិចឱ្យនៅស្ងៀម"
+
+msgid "Rest before the click"
+msgstr "រង់ចាំមុនចុច"
+
+msgid "Right click by holding the left button"
+msgstr "ចុចស្ដាំដោយសង្កត់ប៊ូតុងឆ្វេង"
+
+msgid "Hold the button for"
+msgstr "សង្កត់ប៊ូតុងរយៈពេល"
+
+msgid "Flash instead of a sound"
+msgstr "ភ្លឹបភ្លែតជំនួសសំឡេង"
+
+msgid "Window title"
+msgstr "ចំណងជើងបង្អួច"
+
+msgid "Whole screen"
+msgstr "អេក្រង់ទាំងមូល"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl បង្ហាញទីតាំងទ្រនិច"
+
+msgid "Stronger and weaker"
+msgstr "ខ្លាំងជាង និងខ្សោយជាង"
+
+msgid "Magnification"
+msgstr "ការពង្រីក"
+
+msgid "It magnifies"
+msgstr "ផ្នែកដែលពង្រីក"
+
+msgid "Around the pointer"
+msgstr "ជុំវិញទ្រនិច"
+
+msgid "Follow what is typed"
+msgstr "តាមអ្វីដែលកំពុងវាយ"
+
+msgid "Click"
+msgstr "ចុច"
+
+msgid "Double click"
+msgstr "ចុចពីរដង"
+
+msgid "Right click"
+msgstr "ចុចស្ដាំ"
+
+msgid "Drag"
+msgstr "អូស"
+
+msgid "Move away"
+msgstr "រំកិលចេញ"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "បណ្ដាញខ្សែ"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "ទិន្នន័យចល័ត"
+
+msgid "Hotspot"
+msgstr "ហតស្ពត"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "ឧបករណ៍​ផ្សេង​ចូល​អ៊ីនធឺណិត​តាម​កុំព្យូទ័រ​នេះ។ ក្នុង​ពេល​នោះ វា​ចាក​ចេញ​ពី​បណ្ដាញ Wi-Fi របស់​វា។"
+
+msgid "Connect"
+msgstr "ភ្ជាប់"
+
+msgid "Disconnect"
+msgstr "ផ្ដាច់"
+
+msgid "Forget"
+msgstr "បំភ្លេច"
+
+msgid "Connecting…"
+msgstr "កំពុងភ្ជាប់…"
+
+msgid "Almost there…"
+msgstr "ជិតរួចហើយ…"
+
+msgid "Hidden network"
+msgstr "បណ្ដាញលាក់"
+
+msgid "Name of the network"
+msgstr "ឈ្មោះបណ្ដាញ"
+
+msgid "Search again"
+msgstr "ស្វែងរកម្ដងទៀត"
+
+msgid "Searching…"
+msgstr "កំពុងស្វែងរក…"
+
+msgid "No internet"
+msgstr "គ្មានអ៊ីនធឺណិត"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "កុំព្យូទ័រ​នេះ​បាន​ភ្ជាប់​ហើយ ប៉ុន្តែ​បណ្ដាញ​មិន​ទៅ​ដល់​អ៊ីនធឺណិត​ទេ។"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "បណ្ដាញ​នេះ​ចង់​ឱ្យ​អ្នក​ចូល​តាម​គេហទំព័រ​ជាមុន។"
+
+msgid "Open the login page"
+msgstr "បើកទំព័រចូល"
+
+msgid "Saved"
+msgstr "បានរក្សាទុក"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "បណ្ដាញ​នេះ​គ្មាន​ពាក្យសម្ងាត់។ អ្នក​ដទៃ​នៅ​ក្បែរ​អាច​អាន​អ្វី​ដែល​ផ្ញើ​បាន។"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "បណ្ដាញ​នេះ​ត្រូវការ​គណនី​ក្រុមហ៊ុន ឬ​សាលា។ សូម​បញ្ចូល​វា​ក្នុង​ព័ត៌មាន​លម្អិត​បណ្ដាញ។"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "ការការពារ​នៃ​បណ្ដាញ​នេះ​ហួស​សម័យ ហើយ​ងាយ​បំបែក។ អាច​រៀបចំ​វា​បាន​តែ​ក្នុង​ព័ត៌មាន​លម្អិត​បណ្ដាញ​ប៉ុណ្ណោះ។"
+
+msgid "Network details"
+msgstr "ព័ត៌មានលម្អិតបណ្ដាញ"
+
+msgid "The connection did not work. Try again."
+msgstr "ការតភ្ជាប់មិនបានសម្រេច។ សូមព្យាយាមម្ដងទៀត។"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "បណ្ដាញ​បាន​បដិសេធ​កុំព្យូទ័រ​នេះ។ ពាក្យសម្ងាត់​ប្រហែល​ខុស ឬ​បណ្ដាញ​នៅ​ឆ្ងាយ​ពេក។"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "បណ្ដាញ​មិន​ឆ្លើយតប។ ការ​ចាប់ផ្ដើម​រ៉ោតទ័រ​ឡើងវិញ​អាច​ជួយ​បាន។"
+
+msgid "This network is not nearby any more."
+msgstr "បណ្ដាញនេះលែងនៅក្បែរទៀតហើយ។"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "អ្នក​គ្មាន​សិទ្ធិ​ផ្លាស់ប្ដូរ​វា​ទេ។ សូម​សួរ​អ្នក​ដែល​មើលថែ​កុំព្យូទ័រ​នេះ។"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "សេវា​បណ្ដាញ​មិន​ឆ្លើយតប។ សូម​ព្យាយាម​ម្ដងទៀត​ក្នុង​ពេល​បន្តិច​ទៀត។"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "មិន​អាច​ជ្រើស​បណ្ដាញ​នៅ​ទីនេះ​បាន​ទេ ព្រោះ NetworkManager មិន​ដំណើរការ​លើ​កុំព្យូទ័រ​នេះ។"
+
+msgid "This computer has no Wi-Fi."
+msgstr "កុំព្យូទ័រនេះគ្មាន Wi-Fi ទេ។"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "គ្រាប់ចុច ឬ​កុងតាក់​លើ​កុំព្យូទ័រ​បាន​បិទ Wi-Fi។"
+
+msgid "The password has at least 8 characters."
+msgstr "ពាក្យសម្ងាត់មានយ៉ាងតិច 8 តួអក្សរ។"
+
+msgid "No cable"
+msgstr "គ្មានខ្សែ"
+
+msgid "All networks"
+msgstr "បណ្ដាញទាំងអស់"
+
+msgid "No networks nearby"
+msgstr "គ្មានបណ្ដាញនៅក្បែរ"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN នេះ​សុំ​ពាក្យសម្ងាត់​តាម​របៀប​ដែល​មិន​អាច​បង្ហាញ​នៅ​ទីនេះ។ សូម​រក្សាទុក​ពាក្យសម្ងាត់​ក្នុង​ព័ត៌មាន​លម្អិត​បណ្ដាញ រួច​បើក VPN ម្ដងទៀត។"
+
+msgid "Private key"
+msgstr "សោឯកជន"
+
+msgid "Password of the certificate"
+msgstr "ពាក្យសម្ងាត់របស់វិញ្ញាបនបត្រ"
+
+msgid "Show the password"
+msgstr "បង្ហាញពាក្យសម្ងាត់"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Back"
+msgstr "ថយក្រោយ"
+
+msgid "My shortcuts"
+msgstr "ផ្លូវកាត់របស់ខ្ញុំ"
+
+msgid "New shortcut"
+msgstr "ផ្លូវកាត់ថ្មី"
+
+msgid "Press the new keys"
+msgstr "ចុចគ្រាប់ចុចថ្មី"
+
+msgid "Esc cancels."
+msgstr "Esc បោះបង់។"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "ជ្រើស​គ្រាប់ចុច​ដែល​ត្រូវ​សង្កត់​នៅ​ទីនេះ រួច​ចុច​គ្រាប់​ចុងក្រោយ។"
+
+msgid "Used by: {}"
+msgstr "ប្រើដោយ៖ {}"
+
+msgid "Take over"
+msgstr "យកមកប្រើ"
+
+msgid "Other keys"
+msgstr "គ្រាប់ចុចផ្សេងទៀត"
+
+msgid "Use anyway"
+msgstr "ប្រើយ៉ាងណាក៏ដោយ"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "កម្មវិធី​ជាច្រើន​ប្រើ​គ្រាប់ចុច​ទាំងនេះ​ខ្លួនឯង។ វា​នឹង​លែង​ទទួល​បាន​ទៀត​ហើយ។"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "គ្រាប់ចុច​នេះ​សម្រាប់​វាយអក្សរ។ សូម​សង្កត់ Ctrl, Alt ឬ Super ជាមួយ​វា។"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 ដល់ F12 ជា​របស់​ប្រព័ន្ធ​ផ្ទាល់។ វា​ជា​ផ្លូវ​ចេញ​ពេល​អេក្រង់​គាំង។"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "គ្រាប់ចុច​ទាំងនេះ​ប្ដូរ​ភាសា​ក្ដារចុច។ ទំព័រ​ក្ដារចុច​មាន​គ្រាប់ចុច​ផ្សេង​សម្រាប់​ការ​នោះ។"
+
+msgid "Change"
+msgstr "ផ្លាស់ប្ដូរ"
+
+msgid "Remove"
+msgstr "ដកចេញ"
+
+msgid "Add other keys"
+msgstr "បន្ថែមគ្រាប់ចុចផ្សេង"
+
+msgid "Set back to"
+msgstr "កំណត់ត្រឡប់ទៅ"
+
+msgid "Set all shortcuts back"
+msgstr "កំណត់ផ្លូវកាត់ទាំងអស់ឡើងវិញ"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "គ្រាប់ចុច​របស់​ផ្ទៃតុ​នឹង​ដូច​ថ្ងៃ​ដំបូង​វិញ។ ផ្លូវកាត់​របស់​ខ្ញុំ​នៅ​ដដែល បើ​គ្រាប់ចុច​របស់​វា​ទំនេរ។"
+
+msgid "Open an app"
+msgstr "បើកកម្មវិធី"
+
+msgid "Open a page or turn a switch"
+msgstr "បើកទំព័រ ឬបើកបិទកុងតាក់"
+
+msgid "Such as: firefox --private-window"
+msgstr "ឧទាហរណ៍៖ firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "គ្មានកម្មវិធីបែបនេះលើកុំព្យូទ័រនេះទេ។"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "ឯកសារ ~/.config/labwc/rc.xml ជា​របស់​អ្នក​ផ្ទាល់ ដូច្នេះ​អ្វី​ដែល​ប្ដូរ​នៅ​ទីនេះ​មិន​មាន​ប្រសិទ្ធភាព​ទេ។"
+
+msgid "Louder"
+msgstr "ខ្លាំងជាងមុន"
+
+msgid "Quieter"
+msgstr "ស្រាលជាងមុន"
+
+msgid "Sound off or on"
+msgstr "បិទ ឬបើកសំឡេង"
+
+msgid "Play or pause"
+msgstr "ចាក់ ឬផ្អាក"
+
+msgid "Pause"
+msgstr "ផ្អាក"
+
+msgid "Next track"
+msgstr "បទបន្ទាប់"
+
+msgid "Previous track"
+msgstr "បទមុន"
+
+msgid "Brighter screen"
+msgstr "អេក្រង់ភ្លឺជាងមុន"
+
+msgid "Darker screen"
+msgstr "អេក្រង់ងងឹតជាងមុន"
+
+msgid "Previous window"
+msgstr "បង្អួចមុន"
+
+msgid "Screenshot of the whole screen"
+msgstr "រូបថតអេក្រង់ទាំងមូល"
+
+msgid "Show the window put aside"
+msgstr "បង្ហាញបង្អួចដែលទុកមួយឡែក"
+
+msgid "Calculator"
+msgstr "ម៉ាស៊ីនគិតលេខ"
+
+msgid "Documents"
+msgstr "ឯកសារ"
+
+msgid "Spreadsheets"
+msgstr "សៀវភៅបញ្ជី"
+
+msgid "Presentations"
+msgstr "បទបង្ហាញ"
+
+msgid "Source code"
+msgstr "កូដប្រភព"
+
+msgid "Files open with"
+msgstr "បើកឯកសារដោយ"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "ទាំងនេះ​ចាប់ផ្ដើម​ពេល​អ្នក​ចូល។ បិទ​អ្វី​ដែល​អ្នក​មិន​ត្រូវការ៖ កុំព្យូទ័រ​នឹង​រួចរាល់​លឿន​ជាងមុន។"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "ផ្ទៃតុធ្វើការនេះដោយខ្លួនឯង ដូច្នេះវានៅបិទ"
+
+msgid "From the system"
+msgstr "ពីប្រព័ន្ធ"
+
+msgid "Wait before it starts"
+msgstr "រង់ចាំមុនចាប់ផ្ដើម"
+
+msgid "Start now"
+msgstr "ចាប់ផ្ដើមឥឡូវនេះ"
+
+msgid "{} s"
+msgstr "{} វិនាទី"
+
+msgid "What is plugged in"
+msgstr "អ្វីដែលបានដោត"
+
+msgid "When a USB drive comes"
+msgstr "ពេលដោតដ្រាយ USB"
+
+msgid "When a memory card comes"
+msgstr "ពេលដាក់កាតអង្គចងចាំ"
+
+msgid "When a disc comes"
+msgstr "ពេលដាក់ថាស"
+
+msgid "When a camera comes"
+msgstr "ពេលដោតកាមេរ៉ា"
+
+msgid "When a phone or player comes"
+msgstr "ពេលដោតទូរសព្ទ ឬម៉ាស៊ីនចាក់"
+
+msgid "Open the folder"
+msgstr "បើកថត"
+
+msgid "Do nothing"
+msgstr "មិនធ្វើអ្វីទេ"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "វាត្រូវបានដោតហើយ។ ចង់បើកវាទេ?"
+
+msgid "You can take it out now."
+msgstr "ឥឡូវអ្នកអាចដកវាចេញបានហើយ។"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} កំពុង​ប្រើ​វា​នៅឡើយ។ សូម​បិទ​វា រួច​ព្យាយាម​ម្ដងទៀត។"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "កម្មវិធី​មួយ​នៅតែ​ប្រើ​វា។ សូម​បិទ​ឯកសារ​របស់​វា រួច​ព្យាយាម​ម្ដងទៀត។"
+
+msgid "Please wait, leave it in"
+msgstr "សូមរង់ចាំ កុំទាន់ដកចេញ"
+
+msgid "Locked with a password"
+msgstr "ចាក់សោដោយពាក្យសម្ងាត់"
+
+msgid "Password for {}"
+msgstr "ពាក្យសម្ងាត់សម្រាប់ {}"
+
+msgid "It could not be opened."
+msgstr "មិនអាចបើកវាបានទេ។"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "មិន​អាច​ដក​វា​ចេញ​បាន​ទេ។ ទុក​វា​នៅ​ដដែល រួច​ព្យាយាម​ម្ដងទៀត។"
+
+msgid "USB drive"
+msgstr "ដ្រាយ USB"
+
+msgid "Memory card"
+msgstr "កាតអង្គចងចាំ"
+
+msgid "Disc"
+msgstr "ថាស"
+
+msgid "Camera"
+msgstr "កាមេរ៉ា"
+
+msgid "Phone or player"
+msgstr "ទូរសព្ទ ឬម៉ាស៊ីនចាក់"
+
+msgid "Cut"
+msgstr "កាត់"
+
+msgid "Paste"
+msgstr "បិទភ្ជាប់"
+
+msgid "Select all"
+msgstr "ជ្រើសទាំងអស់"
+
+msgid "New folder"
+msgstr "ថតថ្មី"
+
+msgid "New document"
+msgstr "ឯកសារថ្មី"
+
+msgid "Empty document"
+msgstr "ឯកសារទទេ"
+
+msgid "Sort by"
+msgstr "តម្រៀបតាម"
+
+msgid "Kind"
+msgstr "ប្រភេទ"
+
+msgid "Size"
+msgstr "ទំហំ"
+
+msgid "Keep the icons sorted"
+msgstr "រក្សារូបតំណាងឱ្យតម្រៀបជានិច្ច"
+
+msgid "Close the gaps"
+msgstr "បិទចន្លោះទំនេរ"
+
+msgid "Delete forever"
+msgstr "លុបជារៀងរហូត"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» នឹង​ត្រូវ​លុប។ មិន​អាច​មិនធ្វើវិញ​បាន​ទេ។"
+
+msgid "There is no trash for this place."
+msgstr "កន្លែងនេះគ្មានធុងសំរាមទេ។"
+
+msgid "{} and more: {}"
+msgstr "{} និងទៀត៖ {}"
+
+msgid "This name is already there"
+msgstr "មានឈ្មោះនេះរួចហើយ"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nបើ​អ្នក​ជំនួស​វា ឯកសារ​ចាស់​នឹង​ទៅ​ធុងសំរាម។"
+
+msgid "Keep both"
+msgstr "រក្សាទាំងពីរ"
+
+msgid "Replace"
+msgstr "ជំនួស"
+
+msgid "Skip"
+msgstr "រំលង"
+
+msgid "Copying …"
+msgstr "កំពុងចម្លង …"
+
+msgid "Moving …"
+msgstr "កំពុងផ្លាស់ទី …"
+
+msgid "This did not work"
+msgstr "មិនបានសម្រេចទេ"
+
+msgid "You do not have the right to do this."
+msgstr "អ្នកគ្មានសិទ្ធិធ្វើការនេះទេ។"
+
+msgid "The disk is full."
+msgstr "ថាសពេញ។"
+
+msgid "It is no longer there."
+msgstr "វាលែងនៅទីនោះហើយ។"
+
+msgid "A folder cannot go into itself."
+msgstr "ថតមិនអាចដាក់ចូលក្នុងខ្លួនវាបានទេ។"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "នេះ​មិន​អាច​ជា​ឈ្មោះ​បាន​ទេ។ ឈ្មោះ​មិន​ត្រូវ​ទទេ ឬ​មាន «/» ឡើយ។"
+
+msgid "{} more"
+msgstr "{} ទៀត"
+
+msgid "Drives and USB sticks"
+msgstr "ថាស និងដ្រាយ USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "ទាំងនេះនៅលើផ្ទៃតុក្បែរឯកសារ។"
+
+msgid "Screen with the icons"
+msgstr "អេក្រង់ដែលមានរូបតំណាង"
+
+msgid "Show messages with mako"
+msgstr "បង្ហាញការជូនដំណឹងដោយ mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "លេខលើរូបតំណាងកម្មវិធី"
+
+msgid "Do not disturb at set times"
+msgstr "កុំរំខាននៅម៉ោងកំណត់"
+
+msgid "Starts at"
+msgstr "ចាប់ផ្ដើមម៉ោង"
+
+msgid "Ends at"
+msgstr "បញ្ចប់ម៉ោង"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "កុំរំខានពេលកំពុងចែករំលែកអេក្រង់"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "កុំរំខាន​ពេល​កម្មវិធី​ពេញ​អេក្រង់"
+
+msgid "Every program that sends something appears here."
+msgstr "កម្មវិធី​ទាំងអស់​ដែល​ផ្ញើ​អ្វីមួយ​នឹង​បង្ហាញ​នៅ​ទីនេះ។"
+
+msgid "Allow messages"
+msgstr "អនុញ្ញាតការជូនដំណឹង"
+
+msgid "Show on the screen"
+msgstr "បង្ហាញលើអេក្រង់"
+
+msgid "Play a sound"
+msgstr "ចាក់សំឡេង"
+
+msgid "Show the text on the lock screen"
+msgstr "បង្ហាញអត្ថបទលើអេក្រង់ចាក់សោ"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "បង្ហាញ​ផង​ដែរ​ក្នុង​ពេល «កុំរំខាន»"
+
+msgid "Only in the list"
+msgstr "តែក្នុងបញ្ជីប៉ុណ្ណោះ"
+
+msgid "Now"
+msgstr "អម្បាញ់មិញ"
+
+msgid "{} min ago"
+msgstr "{} នាទីមុន"
+
+msgid "{} h ago"
+msgstr "{} ម៉ោងមុន"
+
+msgid "Remove all"
+msgstr "ដកចេញទាំងអស់"
+
+msgid "Reply"
+msgstr "ឆ្លើយតប"
+
+msgid "Send"
+msgstr "ផ្ញើ"
+
+msgid "Louder than 100 %"
+msgstr "ខ្លាំងជាង 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "ល្អ​សម្រាប់​ការថត​សំឡេង​ខ្សោយ។ សំឡេង​ផ្សេង​អាច​បែក​ឬ​រអាក់រអួល។"
+
+msgid "Balance left and right"
+msgstr "តុល្យភាពឆ្វេង និងស្ដាំ"
+
+msgid "Connector"
+msgstr "រន្ធភ្ជាប់"
+
+msgid "Test the speakers"
+msgstr "សាកល្បងឧបករណ៍បំពងសំឡេង"
+
+msgid "Front left"
+msgstr "ខាងមុខឆ្វេង"
+
+msgid "Front right"
+msgstr "ខាងមុខស្ដាំ"
+
+msgid "Center"
+msgstr "កណ្ដាល"
+
+msgid "Bass"
+msgstr "សំឡេងបាស"
+
+msgid "Side left"
+msgstr "ចំហៀងឆ្វេង"
+
+msgid "Side right"
+msgstr "ចំហៀងស្ដាំ"
+
+msgid "Back left"
+msgstr "ខាងក្រោយឆ្វេង"
+
+msgid "Back right"
+msgstr "ខាងក្រោយស្ដាំ"
+
+msgid "What it hears now"
+msgstr "អ្វីដែលវាកំពុងឮ"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "របៀប​ឧបករណ៍​ដំណើរការ៖ មាន ឬ​គ្មាន​មីក្រូហ្វូន ឬ​តាម HDMI។"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "កម្មវិធី​ដែល​កំពុង​ចាក់ ឬ​ថត​ឥឡូវ​នេះ។ ការចុច​ជ្រើស​ឧបករណ៍​ផ្សេង​សម្រាប់​មួយ។"
+
+msgid "Like all others"
+msgstr "ដូចផ្សេងៗទៀត"
+
+msgid "The sound does not answer"
+msgstr "ប្រព័ន្ធសំឡេងមិនឆ្លើយតប"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire មិន​ដំណើរការ​ទេ។ ជាធម្មតា​វា​ចាប់ផ្ដើម​ពេល​ចូល ហើយ​ទំព័រ​នេះ​នឹង​ធ្វើបច្ចុប្បន្នភាព​ភ្លាម​ពេល​វា​មាន។"
+
+msgid "Sound of a notification"
+msgstr "សំឡេងការជូនដំណឹង"
+
+msgid "Sound at login"
+msgstr "សំឡេងពេលចូល"
+
+msgid "Sound at logout"
+msgstr "សំឡេងពេលចេញ"
+
+msgid "Sound when plugged in"
+msgstr "សំឡេងពេលដោតឧបករណ៍"
+
+msgid "Sound when pulled out"
+msgstr "សំឡេងពេលដកឧបករណ៍"
+
+msgid "Sound of an empty battery"
+msgstr "សំឡេងថ្មអស់"
+
+msgid "Sound of a screenshot"
+msgstr "សំឡេងរូបថតអេក្រង់"
+
+msgid "Sound of louder and quieter"
+msgstr "សំឡេងបង្កើន និងបន្ថយកម្រិតសំឡេង"
+
+msgid "Sound of the timer"
+msgstr "សំឡេងកំណត់ម៉ោង"
+
+msgid "Usual sound"
+msgstr "សំឡេងធម្មតា"
+
+msgid "No sound"
+msgstr "គ្មានសំឡេង"
+
+msgid "Choose a file"
+msgstr "ជ្រើសរើសឯកសារ"
+
+msgid "{} uses the microphone"
+msgstr "{} កំពុងប្រើមីក្រូហ្វូន"
+
+msgid "{} uses the camera"
+msgstr "{} កំពុងប្រើកាមេរ៉ា"
+
+msgid "Position in the song"
+msgstr "ទីតាំងក្នុងចម្រៀង"
+
+msgid "Time to think again before the end"
+msgstr "ពេលគិតឡើងវិញមុនបញ្ចប់"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "មុន​ពេល​កុំព្យូទ័រ​បិទ​ឬ​ចាប់ផ្ដើម​ឡើងវិញ និង​មុន​ពេល​អ្នក​ចេញ។ បើ 0 វា​កើតឡើង​ភ្លាម។"
+
+msgid "Shut the computer down?"
+msgstr "បិទកុំព្យូទ័រឬ?"
+
+msgid "Restart the computer?"
+msgstr "ចាប់ផ្ដើមកុំព្យូទ័រឡើងវិញឬ?"
+
+msgid "Log out?"
+msgstr "ចេញឬ?"
+
+msgid "By itself in {} s"
+msgstr "ដោយខ្លួនឯងក្នុង {} វិនាទី"
+
+msgid "The programs are closing…"
+msgstr "កំពុងបិទកម្មវិធី…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "ទាំងនេះ​នៅ​បើក​នៅឡើយ។ វា​អាច​មាន​អ្វី​ដែល​មិនទាន់​រក្សាទុក។"
+
+msgid "Something still works and asks to wait."
+msgstr "មាន​អ្វីមួយ​នៅតែ​ដំណើរការ ហើយ​សុំ​ឱ្យ​រង់ចាំ។"
+
+msgid "Do it anyway"
+msgstr "ធ្វើយ៉ាងណាក៏ដោយ"
+
+msgid "Stay"
+msgstr "នៅបន្ត"
+
+msgid "Restart into the settings of the firmware"
+msgstr "ចាប់ផ្ដើមឡើងវិញចូលការកំណត់ហ្វឺមវែរ"
+
+msgid "Restart into {}"
+msgstr "ចាប់ផ្ដើមឡើងវិញចូល {}"
+
+msgid "Switch to another person"
+msgstr "ប្ដូរទៅអ្នកប្រើផ្សេង"
+
+msgid "Copy a report about this computer"
+msgstr "ចម្លងរបាយការណ៍អំពីកុំព្យូទ័រនេះ"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "ផ្នែករឹង និង​កំណែ សម្រាប់​អ្នក​ដែល​ជួយ​អ្នក។ គ្មាន​ឈ្មោះ លេខស៊េរី ឬ​អាសយដ្ឋាន​ក្នុង​នោះ​ទេ។"
+
+msgid "Copied"
+msgstr "បានចម្លង"
+
+msgid "Weak"
+msgstr "ខ្សោយ"
+
+msgid "Fair"
+msgstr "មធ្យម"
+
+msgid "Good"
+msgstr "ល្អ"
+
+msgid "Strong"
+msgstr "ខ្លាំង"
+
+msgid "Touchpad"
+msgstr "បន្ទះប៉ះ"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "បិទ​បន្ទះប៉ះ​ពេល​មាន​កណ្ដុរ"
+
+msgid "Speed of the touchpad"
+msgstr "ល្បឿន​បន្ទះប៉ះ"
+
+msgid "Faster with a quick finger"
+msgstr "លឿន​ជាងមុន​ពេល​ម្រាមដៃ​ផ្លាស់​លឿន"
+
+msgid "Page follows the fingers"
+msgstr "ទំព័រ​រំកិល​តាម​ម្រាមដៃ"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "ល្បឿន​រំកិល​លើ​បន្ទះប៉ះ"
+
+msgid "Scroll with"
+msgstr "រំកិល​ដោយ"
+
+msgid "Two fingers"
+msgstr "ម្រាមដៃពីរ"
+
+msgid "The edge"
+msgstr "តាមគែម"
+
+msgid "Right click on the touchpad"
+msgstr "ចុចស្ដាំលើបន្ទះប៉ះ"
+
+msgid "In the corner"
+msgstr "នៅជ្រុង"
+
+msgid "Tap, then hold to drag"
+msgstr "ប៉ះ រួច​សង្កត់​ដើម្បី​អូស"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "ការអូស​បន្ត​ពេល​លើក​ម្រាមដៃ"
+
+msgid "Distance before dragging starts"
+msgstr "ចម្ងាយ​មុន​ចាប់ផ្ដើម​អូស"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "រំកិល​ដោយ​ផ្លាស់ទី​ពេល​សង្កត់​ប៊ូតុង​កណ្ដាល"
+
+msgid "The touchscreen is"
+msgstr "អេក្រង់ប៉ះគឺ"
+
+msgid "Pen and tablet"
+msgstr "ប៊ិច និងថេប្លេត"
+
+msgid "The pen writes on"
+msgstr "ប៊ិចសរសេរលើ"
+
+msgid "Tablet for the left hand"
+msgstr "ថេប្លេតសម្រាប់ដៃឆ្វេង"
+
+msgid "Pressure for a thick line"
+msgstr "កម្លាំងសង្កត់សម្រាប់បន្ទាត់ក្រាស់"
+
+msgid "Light"
+msgstr "ស្រាល"
+
+msgid "Lower button of the pen"
+msgstr "ប៊ូតុងខាងក្រោមរបស់ប៊ិច"
+
+msgid "Upper button of the pen"
+msgstr "ប៊ូតុងខាងលើរបស់ប៊ិច"
+
+msgid "Middle click"
+msgstr "ចុចកណ្ដាល"
+
+msgid "The pen moves like a mouse"
+msgstr "ប៊ិចផ្លាស់ទីដូចកណ្ដុរ"
+
+msgid "Speed of the pen as a mouse"
+msgstr "ល្បឿនប៊ិចពេលប្រើជាកណ្ដុរ"
+
+msgid "Unused at the left"
+msgstr "មិនប្រើនៅខាងឆ្វេង"
+
+msgid "Unused at the top"
+msgstr "មិនប្រើនៅខាងលើ"
+
+msgid "Width in use"
+msgstr "ទទឹងដែលប្រើ"
+
+msgid "Height in use"
+msgstr "កម្ពស់ដែលប្រើ"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm សម្រាប់​ទទឹង ឬ​កម្ពស់ មានន័យថា​ដល់​ចុង​ថេប្លេត។"
+
+msgid "Try the pen here"
+msgstr "សាកល្បងប៊ិចនៅទីនេះ"
+
+msgid "Turn the picture with the computer"
+msgstr "បង្វិលរូបភាពតាមកុំព្យូទ័រ"
+
+msgid "Brightness follows the room"
+msgstr "ពន្លឺប្រែតាមបន្ទប់"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "ក្នុង​បន្ទប់​ងងឹត អេក្រង់​នឹង​ងងឹត​ជាងមុន ប៉ុន្តែ​មិន​ភ្លឺ​ជាង​អ្វី​ដែល​អ្នក​បាន​កំណត់​ឡើយ។"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "អនុញ្ញាតឧបករណ៍ Thunderbolt នេះឬ?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "ឧបករណ៍​បែប​នេះ​អាច​អាន​អ្វីៗ​ទាំងអស់​ក្នុង​អង្គចងចាំ។ អនុញ្ញាត​តែ​អ្វី​ដែល​អ្នក​ទុកចិត្ត។"
+
+msgid "Once"
+msgstr "ម្ដង"
+
+msgid "Always"
+msgstr "ជានិច្ច"
+
+msgid "Allowed"
+msgstr "បានអនុញ្ញាត"
+
+msgid "Nothing was plugged in yet"
+msgstr "មិនទាន់មានអ្វីដោតទេ"
+
+msgid "Printing"
+msgstr "កំពុងបោះពុម្ព"
+
+msgid "Waiting to print"
+msgstr "កំពុងរង់ចាំបោះពុម្ព"
+
+msgid "The printer has no paper"
+msgstr "ម៉ាស៊ីនបោះពុម្ពអស់ក្រដាស"
+
+msgid "Paper is stuck in the printer"
+msgstr "ក្រដាសជាប់ក្នុងម៉ាស៊ីនបោះពុម្ព"
+
+msgid "The printer has no ink"
+msgstr "ម៉ាស៊ីនបោះពុម្ពអស់ទឹកថ្នាំ"
+
+msgid "The printer is low on ink"
+msgstr "ម៉ាស៊ីនបោះពុម្ពជិតអស់ទឹកថ្នាំ"
+
+msgid "The printer is open"
+msgstr "ម៉ាស៊ីនបោះពុម្ពកំពុងបើកគម្រប"
+
+msgid "The printer does not answer"
+msgstr "ម៉ាស៊ីនបោះពុម្ពមិនឆ្លើយតប"
+
+msgid "The printer needs you"
+msgstr "ម៉ាស៊ីនបោះពុម្ពត្រូវការអ្នក"
+
+msgid "The printer is paused"
+msgstr "ម៉ាស៊ីនបោះពុម្ពបានផ្អាក"
+
+msgid "Graphics cards"
+msgstr "កាតក្រាហ្វិក"
+
+msgid "Draws the desktop"
+msgstr "គូរផ្ទៃតុ"
+
+msgid "For games and large programs"
+msgstr "សម្រាប់ហ្គេម និងកម្មវិធីធំ"
+
+msgid "Appointments"
+msgstr "ការណាត់ជួប"
+
+msgid "New appointment"
+msgstr "ការណាត់ជួបថ្មី"
+
+msgid "What is it?"
+msgstr "អំពីអ្វី?"
+
+msgid "All day"
+msgstr "ពេញមួយថ្ងៃ"
+
+msgid "Begins"
+msgstr "ចាប់ផ្ដើម"
+
+msgid "Ends"
+msgstr "បញ្ចប់"
+
+msgid "Nothing planned"
+msgstr "គ្មានគម្រោង"
+
+msgid "Add"
+msgstr "បន្ថែម"
+
+msgid "Remind me of appointments"
+msgstr "រំលឹកខ្ញុំអំពីការណាត់ជួប"
+
+msgid "So long before"
+msgstr "មុនប៉ុន្មាន"
+
+msgid "Calendars from the web"
+msgstr "ប្រតិទិនពីអ៊ីនធឺណិត"
+
+msgid "Address of a calendar"
+msgstr "អាសយដ្ឋានប្រតិទិន"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "អាន​ម្ដង​ក្នុង​មួយ​ម៉ោង ប៉ុន្តែ​មិន​អាន​ពេល​សន្សំ​ថាមពល ឬ​ពេល​បណ្ដាញ​គិត​ថ្លៃ។"
+
+msgid "There is no calendar at this address"
+msgstr "គ្មានប្រតិទិននៅអាសយដ្ឋាននេះទេ"
+
+msgid "Folder with calendars"
+msgstr "ថតដែលមានប្រតិទិន"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "ឯកសារ​ដែល​បញ្ចប់​ដោយ .ics ហើយ​ដាក់​នៅ​ទីនោះ នឹង​បង្ហាញ​ក្នុង​ប្រតិទិន។"
+
 msgid "It did not work: {}"
 msgstr "មិនបានសម្រេច៖ {}"
 
@@ -999,9 +2397,6 @@ msgstr "មុខងារ​នេះ​ត្រូវការ Undora OS ទ�
 
 msgid "Install"
 msgstr "ដំឡើង"
-
-msgid "Not now"
-msgstr "មិនមែនឥឡូវទេ"
 
 msgid "Installing {} …"
 msgstr "កំពុងដំឡើង {} …"
@@ -1086,3 +2481,15 @@ msgstr "សារពីប្រព័ន្ធ"
 
 msgid "Choose a password first"
 msgstr "សូមជ្រើសពាក្យសម្ងាត់សិន"
+
+msgid "A picture that is there already"
+msgstr "រូបភាពដែលមានរួចហើយ"
+
+msgid "Take one with the camera"
+msgstr "ថតមួយដោយកាមេរ៉ា"
+
+msgid "Look into the camera…"
+msgstr "សូមមើលចូលកាមេរ៉ា…"
+
+msgid "Once more"
+msgstr "ម្ដងទៀត"

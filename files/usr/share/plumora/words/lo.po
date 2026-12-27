@@ -10,12 +10,6 @@ msgstr "ລຽງເປັນແຖວ"
 msgid "One at a time"
 msgstr "ເທື່ອລະໜ້າຕ່າງ"
 
-msgid "Corner of the screen opens all windows"
-msgstr "ມຸມຈໍເປີດໜ້າຕ່າງທັງໝົດ"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "ເລື່ອນຕົວຊີ້ໄປທີ່ມຸມຊ້າຍເທິງຂອງຈໍ"
-
 msgid "Faster pictures in games"
 msgstr "ພາບໃນເກມໄວຂຶ້ນ"
 
@@ -526,9 +520,6 @@ msgstr "ກອບສີ"
 msgid "Number of workspaces"
 msgstr "ຈຳນວນພື້ນທີ່ເຮັດວຽກ"
 
-msgid "Swipe with three fingers"
-msgstr "ປັດດ້ວຍສາມນິ້ວ"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "ກົດ Super+T ເພື່ອປ່ຽນ, Super+ປຸ່ມລູກສອນ ຍ້າຍໜ້າຕ່າງທີ່ຈັດລຽງໄວ້, Super+F ປ່ອຍໃຫ້ໜ້າຕ່າງລອຍ"
 
@@ -991,6 +982,1413 @@ msgstr "ມີສະເພາະໃນຮຸ່ນນີ້"
 msgid "Only in the file of today"
 msgstr "ມີສະເພາະໃນໄຟລ໌ຕອນນີ້"
 
+msgid "Font of titles"
+msgstr "ຟອນຂອງຫົວຂໍ້"
+
+msgid "Font of documents"
+msgstr "ຟອນຂອງເອກະສານ"
+
+msgid "Font of code and the terminal"
+msgstr "ຟອນຂອງໂຄດ ແລະ ເທີມິນອລ"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "ເທີມິນອລທີ່ເປີດຢູ່ຈະໃຊ້ຟອນເດີມ ຈົນກວ່າທ່ານເປີດອັນໃໝ່"
+
+msgid "As in the interface"
+msgstr "ຄືກັບໜ້າຕາຂອງລະບົບ"
+
+msgid "Smooth letters"
+msgstr "ເຮັດຕົວໜັງສືໃຫ້ລຽບ"
+
+msgid "In gray"
+msgstr "ເປັນສີເທົາ"
+
+msgid "In color"
+msgstr "ເປັນສີ"
+
+msgid "Fit letters to the pixels"
+msgstr "ປັບຕົວໜັງສືໃຫ້ພໍດີກັບພິກເຊວ"
+
+msgid "Slightly"
+msgstr "ເລັກນ້ອຍ"
+
+msgid "Fully"
+msgstr "ເຕັມທີ່"
+
+msgid "Order of the colors in a pixel"
+msgstr "ລຳດັບສີໃນພິກເຊວ"
+
+msgid "Kind of movement"
+msgstr "ຮູບແບບການເຄື່ອນໄຫວ"
+
+msgid "Calm"
+msgstr "ສະຫງົບ"
+
+msgid "Usual"
+msgstr "ປົກກະຕິ"
+
+msgid "Lively"
+msgstr "ມີຊີວິດຊີວາ"
+
+msgid "Speed of movement"
+msgstr "ຄວາມໄວການເຄື່ອນໄຫວ"
+
+msgid "Icons"
+msgstr "ໄອຄອນ"
+
+msgid "Shape of the pointer"
+msgstr "ຮູບຮ່າງຕົວຊີ້"
+
+msgid "Look of programs"
+msgstr "ໜ້າຕາຂອງໂປຣແກຣມ"
+
+msgid "Add from a file"
+msgstr "ເພີ່ມຈາກໄຟລ໌"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "ໄອຄອນ, ຕົວຊີ້ ແລະ ໜ້າຕາຂອງໂປຣແກຣມ ທີ່ບີບອັດເປັນ tar ຫຼື zip"
+
+msgid "Nothing in this file can be added"
+msgstr "ບໍ່ມີຫຍັງໃນໄຟລ໌ນີ້ທີ່ເພີ່ມໄດ້"
+
+msgid "Stretched"
+msgstr "ຢືດອອກ"
+
+msgid "Side by side"
+msgstr "ລຽງຂ້າງກັນ"
+
+msgid "Across all screens"
+msgstr "ແຜ່ຂ້າມທຸກຈໍ"
+
+msgid "Into a second color"
+msgstr "ໄລ່ໄປຫາສີທີສອງ"
+
+msgid "Second color"
+msgstr "ສີທີສອງ"
+
+msgid "In random order"
+msgstr "ລຳດັບແບບສຸ່ມ"
+
+msgid "Another picture in the evening"
+msgstr "ຮູບອື່ນໃນຕອນແລງ"
+
+msgid "On this screen"
+msgstr "ຢູ່ຈໍນີ້"
+
+msgid "All"
+msgstr "ທັງໝົດ"
+
+msgid "As on all"
+msgstr "ຄືກັບທຸກຈໍ"
+
+msgid "Save this look as a file"
+msgstr "ບັນທຶກໜ້າຕານີ້ເປັນໄຟລ໌"
+
+msgid "Take a look from a file"
+msgstr "ນຳໜ້າຕາຈາກໄຟລ໌ມາໃຊ້"
+
+msgid "Stay awake"
+msgstr "ບໍ່ໃຫ້ພັກເຄື່ອງ"
+
+msgid "Dim the screen after"
+msgstr "ຫຼຸດແສງຈໍຫຼັງຈາກ"
+
+msgid "When nobody is there"
+msgstr "ເມື່ອບໍ່ມີຄົນຢູ່"
+
+msgid "Plugged in"
+msgstr "ສຽບສາຍຢູ່"
+
+msgid "On battery"
+msgstr "ໃຊ້ແບັດເຕີຣີ"
+
+msgid "When the battery is almost empty"
+msgstr "ເມື່ອແບັດເຕີຣີເກືອບໝົດ"
+
+msgid "Hibernate"
+msgstr "ຈຳສິນ"
+
+msgid "Sleep, then hibernate"
+msgstr "ພັກເຄື່ອງ ແລ້ວຈຳສິນ"
+
+msgid "Keyboard light"
+msgstr "ໄຟແປ້ນພິມ"
+
+msgid "Programs in the background"
+msgstr "ໂປຣແກຣມທີ່ເຮັດວຽກເບື້ອງຫຼັງ"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "ໂປຣແກຣມເຊັ່ນແຊັດ ສະແດງຢູ່ນີ້ວ່າກຳລັງເຮັດວຽກ ອັນທີ່ບໍ່ມີບ່ອນຈະຢູ່ຫຼັງລູກສອນ"
+
+msgid "Where each sign stands"
+msgstr "ບ່ອນຢູ່ຂອງແຕ່ລະສັນຍະລັກ"
+
+msgid "On the bar"
+msgstr "ເທິງແຖບໜ້າວຽກ"
+
+msgid "Behind the arrow"
+msgstr "ຫຼັງລູກສອນ"
+
+msgid "No program shows a sign now"
+msgstr "ຕອນນີ້ບໍ່ມີໂປຣແກຣມໃດສະແດງສັນຍະລັກ"
+
+msgid "This program does not answer"
+msgstr "ໂປຣແກຣມນີ້ບໍ່ຕອບສະໜອງ"
+
+msgid "There is nothing in this menu"
+msgstr "ເມນູນີ້ບໍ່ມີຫຍັງ"
+
+msgid "Places"
+msgstr "ສະຖານທີ່"
+
+msgid "Recent files"
+msgstr "ໄຟລ໌ຫຼ້າສຸດ"
+
+msgid "Clear this list"
+msgstr "ລ້າງລາຍການນີ້"
+
+msgid "Nothing here yet"
+msgstr "ຍັງບໍ່ມີຫຍັງຢູ່ນີ້"
+
+msgid "New"
+msgstr "ໃໝ່"
+
+msgid "Add to favorites"
+msgstr "ເພີ່ມໃສ່ລາຍການທີ່ມັກ"
+
+msgid "Remove from favorites"
+msgstr "ລຶບອອກຈາກລາຍການທີ່ມັກ"
+
+msgid "Put on the desktop"
+msgstr "ວາງໄວ້ເທິງເດັສທັອບ"
+
+msgid "No longer open at login"
+msgstr "ບໍ່ຕ້ອງເປີດເມື່ອເຂົ້າສູ່ລະບົບອີກ"
+
+msgid "Hide from the menu"
+msgstr "ເຊື່ອງຈາກເມນູ"
+
+msgid "Show in the menu"
+msgstr "ສະແດງໃນເມນູ"
+
+msgid "Hidden apps"
+msgstr "ແອັບທີ່ເຊື່ອງໄວ້"
+
+msgid "Remove this app"
+msgstr "ຖອນແອັບນີ້ອອກ"
+
+msgid "Open with the other graphics card"
+msgstr "ເປີດດ້ວຍກາດຈໍອີກອັນ"
+
+msgid "Name"
+msgstr "ຊື່"
+
+msgid "Icon"
+msgstr "ໄອຄອນ"
+
+msgid "Command"
+msgstr "ຄຳສັ່ງ"
+
+msgid "Category"
+msgstr "ໝວດໝູ່"
+
+msgid "Save"
+msgstr "ບັນທຶກ"
+
+msgid "Undo all changes"
+msgstr "ຍົກເລີກການປ່ຽນແປງທັງໝົດ"
+
+msgid "Run a command"
+msgstr "ສັ່ງຄຳສັ່ງ"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab ຕື່ມໃຫ້ຄົບ, Ctrl+Enter ສັ່ງໃນເທີມິນອລ"
+
+msgid "There is no program “{}”."
+msgstr "ບໍ່ມີໂປຣແກຣມ “{}”"
+
+msgid "Show in its folder"
+msgstr "ສະແດງໃນໂຟນເດີຂອງມັນ"
+
+msgid "Open with {}"
+msgstr "ເປີດດ້ວຍ {}"
+
+msgid "Remove from this list"
+msgstr "ລຶບອອກຈາກລາຍການນີ້"
+
+msgid "Width of the start menu"
+msgstr "ຄວາມກວ້າງເມນູເລີ່ມຕົ້ນ"
+
+msgid "Height of the start menu"
+msgstr "ຄວາມສູງເມນູເລີ່ມຕົ້ນ"
+
+msgid "Columns in the start menu"
+msgstr "ຖັນໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Icons in the start menu"
+msgstr "ໄອຄອນໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Most used apps first"
+msgstr "ແອັບທີ່ໃຊ້ຫຼາຍສຸດຂຶ້ນກ່ອນ"
+
+msgid "Favorites in the start menu"
+msgstr "ລາຍການທີ່ມັກໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Categories in the start menu"
+msgstr "ໝວດໝູ່ໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Places in the start menu"
+msgstr "ສະຖານທີ່ໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Recent files in the start menu"
+msgstr "ໄຟລ໌ຫຼ້າສຸດໃນເມນູເລີ່ມຕົ້ນ"
+
+msgid "Title bars"
+msgstr "ແຖບຫົວຂໍ້"
+
+msgid "Workspaces"
+msgstr "ພື້ນທີ່ເຮັດວຽກ"
+
+msgid "Corners and gestures"
+msgstr "ມຸມ ແລະ ທ່າທາງ"
+
+msgid "Order of the buttons"
+msgstr "ລຳດັບປຸ່ມ"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "ເລືອກປຸ່ມ ແລ້ວຍ້າຍດ້ວຍລູກສອນ ຫຼື ເອົາອອກ"
+
+msgid "Double click on the title"
+msgstr "ດັບເບິນຄລິກຫົວຂໍ້"
+
+msgid "Middle click on the title"
+msgstr "ຄລິກກາງທີ່ຫົວຂໍ້"
+
+msgid "Right click on the title"
+msgstr "ຄລິກຂວາທີ່ຫົວຂໍ້"
+
+msgid "Wheel on the title"
+msgstr "ລໍ້ເມົ້າທີ່ຫົວຂໍ້"
+
+msgid "Fill the screen"
+msgstr "ເຕັມຈໍ"
+
+msgid "Roll up"
+msgstr "ມ້ວນຂຶ້ນ"
+
+msgid "Put away"
+msgstr "ຫຍໍ້ລົງ"
+
+msgid "Behind the others"
+msgstr "ໄປຫຼັງໜ້າຕ່າງອື່ນ"
+
+msgid "Always on top"
+msgstr "ຢູ່ເທິງສຸດສະເໝີ"
+
+msgid "On all workspaces"
+msgstr "ຢູ່ທຸກພື້ນທີ່ເຮັດວຽກ"
+
+msgid "Menu of the window"
+msgstr "ເມນູຂອງໜ້າຕ່າງ"
+
+msgid "Move"
+msgstr "ຍ້າຍ"
+
+msgid "Change the size"
+msgstr "ປ່ຽນຂະໜາດ"
+
+msgid "To another workspace"
+msgstr "ໄປພື້ນທີ່ເຮັດວຽກອື່ນ"
+
+msgid "To the next screen"
+msgstr "ໄປຈໍຕໍ່ໄປ"
+
+msgid "Icon of the program"
+msgstr "ໄອຄອນຂອງໂປຣແກຣມ"
+
+msgid "Key for moving a window anywhere"
+msgstr "ປຸ່ມສຳລັບຍ້າຍໜ້າຕ່າງຈາກບ່ອນໃດກໍໄດ້"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "ກົດຄ້າງແລ້ວລາກ: ປຸ່ມຊ້າຍຍ້າຍໜ້າຕ່າງ ປຸ່ມຂວາປ່ຽນຂະໜາດ"
+
+msgid "Width of the edge for resizing"
+msgstr "ຄວາມກວ້າງຂອບສຳລັບປ່ຽນຂະໜາດ"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "ໂປຣແກຣມຂຶ້ນມາດ້ານໜ້າເອງບໍ່ໄດ້"
+
+msgid "The bar shows which window wants you instead."
+msgstr "ແຖບໜ້າວຽກຈະສະແດງວ່າໜ້າຕ່າງໃດຕ້ອງການທ່ານແທນ"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab ສະແດງ"
+
+msgid "List"
+msgstr "ລາຍຊື່"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab ວົນຜ່ານທຸກພື້ນທີ່ເຮັດວຽກ"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab ຢູ່ແຕ່ຈໍນີ້"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ປະກົດຫຼັງຈາກ"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "ແຖບໜ້າວຽກສະແດງແຕ່ໜ້າຕ່າງຂອງພື້ນທີ່ເຮັດວຽກນີ້"
+
+msgid "Names of the workspaces"
+msgstr "ຊື່ພື້ນທີ່ເຮັດວຽກ"
+
+msgid "The first one comes after the last"
+msgstr "ຫຼັງອັນສຸດທ້າຍແມ່ນອັນທຳອິດ"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "ລາກໜ້າຕ່າງໄປຂ້າງເພື່ອປ່ຽນພື້ນທີ່ເຮັດວຽກ"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "ຈັບໜ້າຕ່າງໄວ້ທີ່ຂອບຊ້າຍ ຫຼື ຂວາຂອງຈໍຈັກໜ້ອຍ"
+
+msgid "The corners of the screen do something"
+msgstr "ມຸມຂອງຈໍເຮັດບາງຢ່າງ"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "ເລື່ອນຕົວຊີ້ໄປທີ່ມຸມ ຈະບໍ່ມີຫຍັງເກີດຂຶ້ນເມື່ອມີໂປຣແກຣມເຕັມຈໍ"
+
+msgid "Corner"
+msgstr "ມຸມ"
+
+msgid "The pointer waits in the corner for"
+msgstr "ຕົວຊີ້ລໍຖ້າໃນມຸມດົນ"
+
+msgid "Gestures on the touchpad"
+msgstr "ທ່າທາງເທິງທັດແພດ"
+
+msgid "Fingers"
+msgstr "ນິ້ວ"
+
+msgid "Swipe left"
+msgstr "ປັດໄປຊ້າຍ"
+
+msgid "Swipe right"
+msgstr "ປັດໄປຂວາ"
+
+msgid "Swipe up"
+msgstr "ປັດຂຶ້ນ"
+
+msgid "Swipe down"
+msgstr "ປັດລົງ"
+
+msgid "Pinch together"
+msgstr "ຫຸບນິ້ວເຂົ້າ"
+
+msgid "Spread apart"
+msgstr "ກາງນິ້ວອອກ"
+
+msgid "Rest and hold"
+msgstr "ວາງແລ້ວຄ້າງໄວ້"
+
+msgid "Edge of the touchscreen"
+msgstr "ຂອບຂອງຈໍສຳຜັດ"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "ປັດດ້ວຍນິ້ວດຽວຈາກຂອບເຂົ້າໄປໃນຈໍ"
+
+msgid "Show the desktop"
+msgstr "ສະແດງເດັສທັອບ"
+
+msgid "Next workspace"
+msgstr "ພື້ນທີ່ເຮັດວຽກຕໍ່ໄປ"
+
+msgid "Previous workspace"
+msgstr "ພື້ນທີ່ເຮັດວຽກກ່ອນໜ້າ"
+
+msgid "Add a workspace"
+msgstr "ເພີ່ມພື້ນທີ່ເຮັດວຽກ"
+
+msgid "Remove this workspace"
+msgstr "ລຶບພື້ນທີ່ເຮັດວຽກນີ້"
+
+msgid "Sticky keys"
+msgstr "ປຸ່ມຄ້າງ"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt ແລະ ປຸ່ມ Windows ມີຜົນກັບປຸ່ມຕໍ່ໄປຫຼັງກົດຄັ້ງດຽວ ກົດສອງຄັ້ງຈະລັອກ ຄັ້ງທີສາມຈະປ່ອຍ"
+
+msgid "Ask after pressing Shift five times"
+msgstr "ຖາມຫຼັງກົດ Shift ຫ້າຄັ້ງ"
+
+msgid "Turn on sticky keys?"
+msgstr "ເປີດປຸ່ມຄ້າງບໍ?"
+
+msgid "Turn on"
+msgstr "ເປີດ"
+
+msgid "Not now"
+msgstr "ບໍ່ແມ່ນຕອນນີ້"
+
+msgid "Do not ask again"
+msgstr "ບໍ່ຕ້ອງຖາມອີກ"
+
+msgid "Slow keys"
+msgstr "ປຸ່ມຊ້າ"
+
+msgid "Hold each key for"
+msgstr "ກົດແຕ່ລະປຸ່ມຄ້າງ"
+
+msgid "Ignore repeated presses"
+msgstr "ບໍ່ສົນໃຈການກົດຊ້ຳ"
+
+msgid "Ignore the same key for"
+msgstr "ບໍ່ສົນໃຈປຸ່ມດຽວກັນເປັນເວລາ"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "ສະແດງເມື່ອ Caps Lock ຫຼື Num Lock ປ່ຽນ"
+
+msgid "Sounds for these keys"
+msgstr "ສຽງສຳລັບປຸ່ມເຫຼົ່ານີ້"
+
+msgid "Move the pointer with the number pad"
+msgstr "ຍ້າຍຕົວຊີ້ດ້ວຍແປ້ນຕົວເລກ"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "ເມື່ອ Num Lock ປິດ: 5 ຄລິກ, + ດັບເບິນຄລິກ, 0 ກົດຄ້າງ ແລະ . ປ່ອຍ / * - ເລືອກປຸ່ມຊ້າຍ, ກາງ ຫຼື ຂວາ"
+
+msgid "Speed with the number pad"
+msgstr "ຄວາມໄວຂອງແປ້ນຕົວເລກ"
+
+msgid "Time until full speed"
+msgstr "ເວລາຈົນຮອດຄວາມໄວເຕັມ"
+
+msgid "Click by resting the pointer"
+msgstr "ຄລິກໂດຍຢຸດຕົວຊີ້ໄວ້"
+
+msgid "Rest before the click"
+msgstr "ຢຸດກ່ອນຄລິກ"
+
+msgid "Right click by holding the left button"
+msgstr "ຄລິກຂວາໂດຍກົດປຸ່ມຊ້າຍຄ້າງ"
+
+msgid "Hold the button for"
+msgstr "ກົດປຸ່ມຄ້າງເປັນເວລາ"
+
+msgid "Flash instead of a sound"
+msgstr "ກະພິບແທນສຽງ"
+
+msgid "Window title"
+msgstr "ຫົວຂໍ້ໜ້າຕ່າງ"
+
+msgid "Whole screen"
+msgstr "ເຕັມໜ້າຈໍ"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "ກົດ Ctrl ເພື່ອສະແດງວ່າຕົວຊີ້ຢູ່ໃສ"
+
+msgid "Stronger and weaker"
+msgstr "ແຮງຂຶ້ນ ແລະ ອ່ອນລົງ"
+
+msgid "Magnification"
+msgstr "ການຂະຫຍາຍ"
+
+msgid "It magnifies"
+msgstr "ສ່ວນທີ່ຂະຫຍາຍ"
+
+msgid "Around the pointer"
+msgstr "ອ້ອມຮອບຕົວຊີ້"
+
+msgid "Follow what is typed"
+msgstr "ຕາມສິ່ງທີ່ພິມ"
+
+msgid "Click"
+msgstr "ຄລິກ"
+
+msgid "Double click"
+msgstr "ດັບເບິນຄລິກ"
+
+msgid "Right click"
+msgstr "ຄລິກຂວາ"
+
+msgid "Drag"
+msgstr "ລາກ"
+
+msgid "Move away"
+msgstr "ເລື່ອນອອກ"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "ເຄືອຂ່າຍມີສາຍ"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "ອິນເຕີເນັດມືຖື"
+
+msgid "Hotspot"
+msgstr "ຮັອດສະປອດ"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "ອຸປະກອນອື່ນເຂົ້າອິນເຕີເນັດຜ່ານຄອມພິວເຕີເຄື່ອງນີ້ ໃນລະຫວ່າງນັ້ນມັນຈະອອກຈາກເຄືອຂ່າຍ Wi-Fi ຂອງຕົນ"
+
+msgid "Connect"
+msgstr "ເຊື່ອມຕໍ່"
+
+msgid "Disconnect"
+msgstr "ຕັດການເຊື່ອມຕໍ່"
+
+msgid "Forget"
+msgstr "ລືມ"
+
+msgid "Connecting…"
+msgstr "ກຳລັງເຊື່ອມຕໍ່…"
+
+msgid "Almost there…"
+msgstr "ໃກ້ແລ້ວ…"
+
+msgid "Hidden network"
+msgstr "ເຄືອຂ່າຍທີ່ເຊື່ອງໄວ້"
+
+msgid "Name of the network"
+msgstr "ຊື່ເຄືອຂ່າຍ"
+
+msgid "Search again"
+msgstr "ຊອກຫາອີກຄັ້ງ"
+
+msgid "Searching…"
+msgstr "ກຳລັງຊອກຫາ…"
+
+msgid "No internet"
+msgstr "ບໍ່ມີອິນເຕີເນັດ"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "ຄອມພິວເຕີເຄື່ອງນີ້ເຊື່ອມຕໍ່ແລ້ວ ແຕ່ເຄືອຂ່າຍອອກອິນເຕີເນັດບໍ່ໄດ້"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "ເຄືອຂ່າຍນີ້ໃຫ້ເຂົ້າສູ່ລະບົບຜ່ານໜ້າເວັບກ່ອນ"
+
+msgid "Open the login page"
+msgstr "ເປີດໜ້າເຂົ້າສູ່ລະບົບ"
+
+msgid "Saved"
+msgstr "ບັນທຶກແລ້ວ"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "ເຄືອຂ່າຍນີ້ບໍ່ມີລະຫັດຜ່ານ ຄົນທີ່ຢູ່ໃກ້ອາດອ່ານສິ່ງທີ່ສົ່ງໄດ້"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "ເຄືອຂ່າຍນີ້ຕ້ອງໃຊ້ບັນຊີຂອງບໍລິສັດ ຫຼື ໂຮງຮຽນ ໃສ່ໃນລາຍລະອຽດເຄືອຂ່າຍ"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "ການປ້ອງກັນຂອງເຄືອຂ່າຍນີ້ລ້າສະໄໝ ແລະ ທຳລາຍໄດ້ງ່າຍ ຕັ້ງຄ່າໄດ້ສະເພາະໃນລາຍລະອຽດເຄືອຂ່າຍ"
+
+msgid "Network details"
+msgstr "ລາຍລະອຽດເຄືອຂ່າຍ"
+
+msgid "The connection did not work. Try again."
+msgstr "ເຊື່ອມຕໍ່ບໍ່ສຳເລັດ ລອງອີກຄັ້ງ"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "ເຄືອຂ່າຍປະຕິເສດຄອມພິວເຕີເຄື່ອງນີ້ ລະຫັດຜ່ານອາດຜິດ ຫຼື ເຄືອຂ່າຍຢູ່ໄກເກີນໄປ"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "ເຄືອຂ່າຍບໍ່ຕອບສະໜອງ ການເປີດເຣົາເຕີໃໝ່ອາດຊ່ວຍໄດ້"
+
+msgid "This network is not nearby any more."
+msgstr "ເຄືອຂ່າຍນີ້ບໍ່ຢູ່ໃກ້ອີກແລ້ວ"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "ທ່ານບໍ່ມີສິດປ່ຽນສິ່ງນີ້ ຖາມຜູ້ດູແລຄອມພິວເຕີເຄື່ອງນີ້"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "ບໍລິການເຄືອຂ່າຍບໍ່ຕອບສະໜອງ ລອງໃໝ່ໃນອີກຈັກໜ້ອຍ"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "ເລືອກເຄືອຂ່າຍຢູ່ນີ້ບໍ່ໄດ້ ເພາະ NetworkManager ບໍ່ໄດ້ເຮັດວຽກໃນຄອມພິວເຕີເຄື່ອງນີ້"
+
+msgid "This computer has no Wi-Fi."
+msgstr "ຄອມພິວເຕີເຄື່ອງນີ້ບໍ່ມີ Wi-Fi"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "ປຸ່ມ ຫຼື ສະວິດຢູ່ຄອມພິວເຕີໄດ້ປິດ Wi-Fi"
+
+msgid "The password has at least 8 characters."
+msgstr "ລະຫັດຜ່ານມີຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ"
+
+msgid "No cable"
+msgstr "ບໍ່ມີສາຍ"
+
+msgid "All networks"
+msgstr "ເຄືອຂ່າຍທັງໝົດ"
+
+msgid "No networks nearby"
+msgstr "ບໍ່ມີເຄືອຂ່າຍຢູ່ໃກ້"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN ນີ້ຖາມລະຫັດຜ່ານດ້ວຍວິທີທີ່ສະແດງຢູ່ນີ້ບໍ່ໄດ້ ບັນທຶກລະຫັດຜ່ານໃນລາຍລະອຽດເຄືອຂ່າຍ ແລ້ວເປີດ VPN ອີກຄັ້ງ"
+
+msgid "Private key"
+msgstr "ກະແຈສ່ວນຕົວ"
+
+msgid "Password of the certificate"
+msgstr "ລະຫັດຜ່ານຂອງໃບຮັບຮອງ"
+
+msgid "Show the password"
+msgstr "ສະແດງລະຫັດຜ່ານ"
+
+msgid "Cancel"
+msgstr "ຍົກເລີກ"
+
+msgid "Back"
+msgstr "ກັບຄືນ"
+
+msgid "My shortcuts"
+msgstr "ປຸ່ມລັດຂອງຂ້ອຍ"
+
+msgid "New shortcut"
+msgstr "ປຸ່ມລັດໃໝ່"
+
+msgid "Press the new keys"
+msgstr "ກົດປຸ່ມໃໝ່"
+
+msgid "Esc cancels."
+msgstr "Esc ເພື່ອຍົກເລີກ"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "ເລືອກປຸ່ມທີ່ກົດຄ້າງຢູ່ນີ້ ແລ້ວກົດປຸ່ມສຸດທ້າຍ"
+
+msgid "Used by: {}"
+msgstr "ໃຊ້ໂດຍ: {}"
+
+msgid "Take over"
+msgstr "ເອົາມາໃຊ້"
+
+msgid "Other keys"
+msgstr "ປຸ່ມອື່ນ"
+
+msgid "Use anyway"
+msgstr "ໃຊ້ເລີຍ"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "ຫຼາຍແອັບໃຊ້ປຸ່ມເຫຼົ່ານີ້ເອງ ແອັບເຫຼົ່ານັ້ນຈະບໍ່ໄດ້ຮັບປຸ່ມອີກ"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "ປຸ່ມນີ້ໃຊ້ສຳລັບພິມ ກົດ Ctrl, Alt ຫຼື Super ຄ້າງໄວ້ນຳ"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 ຫາ F12 ເປັນຂອງລະບົບ ເປັນທາງອອກເມື່ອຈໍຄ້າງ"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "ປຸ່ມເຫຼົ່ານີ້ປ່ຽນພາສາແປ້ນພິມ ໜ້າແປ້ນພິມມີປຸ່ມອື່ນສຳລັບສິ່ງນັ້ນ"
+
+msgid "Change"
+msgstr "ປ່ຽນ"
+
+msgid "Remove"
+msgstr "ລຶບອອກ"
+
+msgid "Add other keys"
+msgstr "ເພີ່ມປຸ່ມອື່ນ"
+
+msgid "Set back to"
+msgstr "ຕັ້ງກັບເປັນ"
+
+msgid "Set all shortcuts back"
+msgstr "ຕັ້ງປຸ່ມລັດທັງໝົດຄືນ"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "ປຸ່ມຂອງເດັສທັອບຈະກັບໄປຄືມື້ທຳອິດ ປຸ່ມລັດຂອງຂ້ອຍຍັງຢູ່ຖ້າປຸ່ມຂອງມັນຫວ່າງ"
+
+msgid "Open an app"
+msgstr "ເປີດແອັບ"
+
+msgid "Open a page or turn a switch"
+msgstr "ເປີດໜ້າ ຫຼື ເປີດປິດປຸ່ມ"
+
+msgid "Such as: firefox --private-window"
+msgstr "ເຊັ່ນ: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "ບໍ່ມີໂປຣແກຣມແບບນີ້ໃນຄອມພິວເຕີເຄື່ອງນີ້"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "ໄຟລ໌ ~/.config/labwc/rc.xml ເປັນຂອງທ່ານເອງ ສິ່ງທີ່ປ່ຽນຢູ່ນີ້ຈຶ່ງບໍ່ມີຜົນ"
+
+msgid "Louder"
+msgstr "ດັງຂຶ້ນ"
+
+msgid "Quieter"
+msgstr "ຄ່ອຍລົງ"
+
+msgid "Sound off or on"
+msgstr "ປິດ ຫຼື ເປີດສຽງ"
+
+msgid "Play or pause"
+msgstr "ຫຼິ້ນ ຫຼື ຢຸດຊົ່ວຄາວ"
+
+msgid "Pause"
+msgstr "ຢຸດຊົ່ວຄາວ"
+
+msgid "Next track"
+msgstr "ເພງຕໍ່ໄປ"
+
+msgid "Previous track"
+msgstr "ເພງກ່ອນໜ້າ"
+
+msgid "Brighter screen"
+msgstr "ຈໍສະຫວ່າງຂຶ້ນ"
+
+msgid "Darker screen"
+msgstr "ຈໍມືດລົງ"
+
+msgid "Previous window"
+msgstr "ໜ້າຕ່າງກ່ອນໜ້າ"
+
+msgid "Screenshot of the whole screen"
+msgstr "ພາບໜ້າຈໍທັງໝົດ"
+
+msgid "Show the window put aside"
+msgstr "ສະແດງໜ້າຕ່າງທີ່ເກັບໄວ້"
+
+msgid "Calculator"
+msgstr "ເຄື່ອງຄິດເລກ"
+
+msgid "Documents"
+msgstr "ເອກະສານ"
+
+msgid "Spreadsheets"
+msgstr "ຕາຕະລາງຄຳນວນ"
+
+msgid "Presentations"
+msgstr "ງານນຳສະເໜີ"
+
+msgid "Source code"
+msgstr "ໂຄດຕົ້ນສະບັບ"
+
+msgid "Files open with"
+msgstr "ແອັບທີ່ເປີດໄຟລ໌"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "ອັນເຫຼົ່ານີ້ເລີ່ມເມື່ອທ່ານເຂົ້າສູ່ລະບົບ ປິດອັນທີ່ບໍ່ຕ້ອງການ: ຄອມພິວເຕີຈະພ້ອມໄວຂຶ້ນ"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "ເດັສທັອບເຮັດສິ່ງນີ້ເອງ ຈຶ່ງປິດໄວ້"
+
+msgid "From the system"
+msgstr "ຈາກລະບົບ"
+
+msgid "Wait before it starts"
+msgstr "ລໍຖ້າກ່ອນເລີ່ມ"
+
+msgid "Start now"
+msgstr "ເລີ່ມດຽວນີ້"
+
+msgid "{} s"
+msgstr "{} ວິ"
+
+msgid "What is plugged in"
+msgstr "ສິ່ງທີ່ສຽບຢູ່"
+
+msgid "When a USB drive comes"
+msgstr "ເມື່ອສຽບໄດຣຟ໌ USB"
+
+msgid "When a memory card comes"
+msgstr "ເມື່ອໃສ່ກາດຄວາມຈຳ"
+
+msgid "When a disc comes"
+msgstr "ເມື່ອໃສ່ແຜ່ນດິສ"
+
+msgid "When a camera comes"
+msgstr "ເມື່ອສຽບກ້ອງ"
+
+msgid "When a phone or player comes"
+msgstr "ເມື່ອສຽບໂທລະສັບ ຫຼື ເຄື່ອງຫຼິ້ນ"
+
+msgid "Open the folder"
+msgstr "ເປີດໂຟນເດີ"
+
+msgid "Do nothing"
+msgstr "ບໍ່ເຮັດຫຍັງ"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "ສຽບແລ້ວ ຕ້ອງການເປີດບໍ?"
+
+msgid "You can take it out now."
+msgstr "ດຽວນີ້ທ່ານຖອດອອກໄດ້ແລ້ວ"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} ຍັງໃຊ້ຢູ່ ປິດກ່ອນແລ້ວລອງອີກຄັ້ງ"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "ມີໂປຣແກຣມຍັງໃຊ້ຢູ່ ປິດໄຟລ໌ຂອງມັນແລ້ວລອງອີກຄັ້ງ"
+
+msgid "Please wait, leave it in"
+msgstr "ກະລຸນາລໍຖ້າ ຢ່າຟ້າວຖອດ"
+
+msgid "Locked with a password"
+msgstr "ລັອກດ້ວຍລະຫັດຜ່ານ"
+
+msgid "Password for {}"
+msgstr "ລະຫັດຜ່ານຂອງ {}"
+
+msgid "It could not be opened."
+msgstr "ເປີດບໍ່ໄດ້"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "ເອົາອອກບໍ່ໄດ້ ສຽບໄວ້ຄືເກົ່າ ແລ້ວລອງອີກຄັ້ງ"
+
+msgid "USB drive"
+msgstr "ໄດຣຟ໌ USB"
+
+msgid "Memory card"
+msgstr "ກາດຄວາມຈຳ"
+
+msgid "Disc"
+msgstr "ແຜ່ນດິສ"
+
+msgid "Camera"
+msgstr "ກ້ອງ"
+
+msgid "Phone or player"
+msgstr "ໂທລະສັບ ຫຼື ເຄື່ອງຫຼິ້ນ"
+
+msgid "Cut"
+msgstr "ຕັດ"
+
+msgid "Paste"
+msgstr "ວາງ"
+
+msgid "Select all"
+msgstr "ເລືອກທັງໝົດ"
+
+msgid "New folder"
+msgstr "ໂຟນເດີໃໝ່"
+
+msgid "New document"
+msgstr "ເອກະສານໃໝ່"
+
+msgid "Empty document"
+msgstr "ເອກະສານເປົ່າ"
+
+msgid "Sort by"
+msgstr "ຈັດລຽງຕາມ"
+
+msgid "Kind"
+msgstr "ປະເພດ"
+
+msgid "Size"
+msgstr "ຂະໜາດ"
+
+msgid "Keep the icons sorted"
+msgstr "ຈັດລຽງໄອຄອນໄວ້ສະເໝີ"
+
+msgid "Close the gaps"
+msgstr "ປິດຊ່ອງຫວ່າງ"
+
+msgid "Delete forever"
+msgstr "ລຶບຖາວອນ"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” ຈະຖືກລຶບ ແລະ ກູ້ຄືນບໍ່ໄດ້"
+
+msgid "There is no trash for this place."
+msgstr "ບ່ອນນີ້ບໍ່ມີຖັງຂີ້ເຫຍື້ອ"
+
+msgid "{} and more: {}"
+msgstr "{} ແລະ ອີກ: {}"
+
+msgid "This name is already there"
+msgstr "ມີຊື່ນີ້ຢູ່ແລ້ວ"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nຖ້າແທນທີ່ ອັນເກົ່າຈະໄປຖັງຂີ້ເຫຍື້ອ"
+
+msgid "Keep both"
+msgstr "ເກັບໄວ້ທັງສອງ"
+
+msgid "Replace"
+msgstr "ແທນທີ່"
+
+msgid "Skip"
+msgstr "ຂ້າມ"
+
+msgid "Copying …"
+msgstr "ກຳລັງສຳເນົາ …"
+
+msgid "Moving …"
+msgstr "ກຳລັງຍ້າຍ …"
+
+msgid "This did not work"
+msgstr "ເຮັດບໍ່ສຳເລັດ"
+
+msgid "You do not have the right to do this."
+msgstr "ທ່ານບໍ່ມີສິດເຮັດສິ່ງນີ້"
+
+msgid "The disk is full."
+msgstr "ດິສເຕັມ"
+
+msgid "It is no longer there."
+msgstr "ມັນບໍ່ຢູ່ບ່ອນນັ້ນອີກແລ້ວ"
+
+msgid "A folder cannot go into itself."
+msgstr "ໂຟນເດີເຂົ້າໄປໃນຕົວມັນເອງບໍ່ໄດ້"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "ໃຊ້ເປັນຊື່ບໍ່ໄດ້ ຊື່ຕ້ອງບໍ່ຫວ່າງ ແລະ ບໍ່ມີ “/”"
+
+msgid "{} more"
+msgstr "ອີກ {}"
+
+msgid "Drives and USB sticks"
+msgstr "ໄດຣຟ໌ ແລະ ແຟລດໄດຣຟ໌ USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "ອັນເຫຼົ່ານີ້ຢູ່ເທິງເດັສທັອບ ຂ້າງໄຟລ໌"
+
+msgid "Screen with the icons"
+msgstr "ຈໍທີ່ມີໄອຄອນ"
+
+msgid "Show messages with mako"
+msgstr "ສະແດງການແຈ້ງເຕືອນດ້ວຍ mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "ຕົວເລກເທິງໄອຄອນໂປຣແກຣມ"
+
+msgid "Do not disturb at set times"
+msgstr "ຫ້າມລົບກວນຕາມເວລາທີ່ກຳນົດ"
+
+msgid "Starts at"
+msgstr "ເລີ່ມເວລາ"
+
+msgid "Ends at"
+msgstr "ສິ້ນສຸດເວລາ"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "ຫ້າມລົບກວນຂະນະແບ່ງປັນໜ້າຈໍ"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "ຫ້າມລົບກວນເມື່ອມີໂປຣແກຣມເຕັມຈໍ"
+
+msgid "Every program that sends something appears here."
+msgstr "ທຸກໂປຣແກຣມທີ່ສົ່ງບາງຢ່າງຈະປະກົດຢູ່ນີ້"
+
+msgid "Allow messages"
+msgstr "ອະນຸຍາດການແຈ້ງເຕືອນ"
+
+msgid "Show on the screen"
+msgstr "ສະແດງເທິງໜ້າຈໍ"
+
+msgid "Play a sound"
+msgstr "ຫຼິ້ນສຽງ"
+
+msgid "Show the text on the lock screen"
+msgstr "ສະແດງຂໍ້ຄວາມໃນໜ້າຈໍລັອກ"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "ສະແດງນຳໃນຂະນະ “ຫ້າມລົບກວນ”"
+
+msgid "Only in the list"
+msgstr "ສະເພາະໃນລາຍຊື່"
+
+msgid "Now"
+msgstr "ຫາກໍນີ້"
+
+msgid "{} min ago"
+msgstr "{} ນາທີກ່ອນ"
+
+msgid "{} h ago"
+msgstr "{} ຊົ່ວໂມງກ່ອນ"
+
+msgid "Remove all"
+msgstr "ລຶບອອກທັງໝົດ"
+
+msgid "Reply"
+msgstr "ຕອບກັບ"
+
+msgid "Send"
+msgstr "ສົ່ງ"
+
+msgid "Louder than 100 %"
+msgstr "ດັງກວ່າ 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "ດີສຳລັບການບັນທຶກສຽງທີ່ຄ່ອຍ ສຽງອື່ນອາດແຕກ"
+
+msgid "Balance left and right"
+msgstr "ສົມດຸນຊ້າຍຂວາ"
+
+msgid "Connector"
+msgstr "ຊ່ອງສຽບ"
+
+msgid "Test the speakers"
+msgstr "ທົດສອບລຳໂພງ"
+
+msgid "Front left"
+msgstr "ໜ້າຊ້າຍ"
+
+msgid "Front right"
+msgstr "ໜ້າຂວາ"
+
+msgid "Center"
+msgstr "ກາງ"
+
+msgid "Bass"
+msgstr "ເບສ"
+
+msgid "Side left"
+msgstr "ຂ້າງຊ້າຍ"
+
+msgid "Side right"
+msgstr "ຂ້າງຂວາ"
+
+msgid "Back left"
+msgstr "ຫຼັງຊ້າຍ"
+
+msgid "Back right"
+msgstr "ຫຼັງຂວາ"
+
+msgid "What it hears now"
+msgstr "ສິ່ງທີ່ມັນໄດ້ຍິນຕອນນີ້"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "ວິທີເຮັດວຽກຂອງອຸປະກອນ: ມີ ຫຼື ບໍ່ມີໄມໂຄຣໂຟນ ຫຼື ຜ່ານ HDMI"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "ແອັບທີ່ກຳລັງຫຼິ້ນ ຫຼື ບັນທຶກສຽງ ຄລິກເພື່ອເລືອກອຸປະກອນອື່ນໃຫ້ແອັບໃດໜຶ່ງ"
+
+msgid "Like all others"
+msgstr "ຄືກັບອັນອື່ນທັງໝົດ"
+
+msgid "The sound does not answer"
+msgstr "ລະບົບສຽງບໍ່ຕອບສະໜອງ"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ບໍ່ໄດ້ເຮັດວຽກ ປົກກະຕິມັນເລີ່ມເມື່ອເຂົ້າສູ່ລະບົບ ແລະ ໜ້ານີ້ຈະຕາມທັນທີເມື່ອມັນມາ"
+
+msgid "Sound of a notification"
+msgstr "ສຽງການແຈ້ງເຕືອນ"
+
+msgid "Sound at login"
+msgstr "ສຽງເມື່ອເຂົ້າສູ່ລະບົບ"
+
+msgid "Sound at logout"
+msgstr "ສຽງເມື່ອອອກຈາກລະບົບ"
+
+msgid "Sound when plugged in"
+msgstr "ສຽງເມື່ອສຽບອຸປະກອນ"
+
+msgid "Sound when pulled out"
+msgstr "ສຽງເມື່ອຖອດອຸປະກອນ"
+
+msgid "Sound of an empty battery"
+msgstr "ສຽງແບັດເຕີຣີໝົດ"
+
+msgid "Sound of a screenshot"
+msgstr "ສຽງຖ່າຍພາບໜ້າຈໍ"
+
+msgid "Sound of louder and quieter"
+msgstr "ສຽງເມື່ອປັບດັງຄ່ອຍ"
+
+msgid "Sound of the timer"
+msgstr "ສຽງໂມງນັບຖອຍຫຼັງ"
+
+msgid "Usual sound"
+msgstr "ສຽງປົກກະຕິ"
+
+msgid "No sound"
+msgstr "ບໍ່ມີສຽງ"
+
+msgid "Choose a file"
+msgstr "ເລືອກໄຟລ໌"
+
+msgid "{} uses the microphone"
+msgstr "{} ກຳລັງໃຊ້ໄມໂຄຣໂຟນ"
+
+msgid "{} uses the camera"
+msgstr "{} ກຳລັງໃຊ້ກ້ອງ"
+
+msgid "Position in the song"
+msgstr "ຕຳແໜ່ງໃນເພງ"
+
+msgid "Time to think again before the end"
+msgstr "ເວລາຄິດຄືນກ່ອນຈົບ"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "ກ່ອນຄອມພິວເຕີປິດ ຫຼື ເລີ່ມໃໝ່ ແລະ ກ່ອນທ່ານອອກຈາກລະບົບ ຖ້າເປັນ 0 ຈະເຮັດທັນທີ"
+
+msgid "Shut the computer down?"
+msgstr "ປິດຄອມພິວເຕີບໍ?"
+
+msgid "Restart the computer?"
+msgstr "ເລີ່ມຄອມພິວເຕີໃໝ່ບໍ?"
+
+msgid "Log out?"
+msgstr "ອອກຈາກລະບົບບໍ?"
+
+msgid "By itself in {} s"
+msgstr "ຈະເຮັດເອງໃນ {} ວິ"
+
+msgid "The programs are closing…"
+msgstr "ກຳລັງປິດໂປຣແກຣມ…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "ອັນເຫຼົ່ານີ້ຍັງເປີດຢູ່ ອາດມີບາງຢ່າງທີ່ຍັງບໍ່ໄດ້ບັນທຶກ"
+
+msgid "Something still works and asks to wait."
+msgstr "ມີບາງຢ່າງຍັງເຮັດວຽກຢູ່ ແລະ ຂໍໃຫ້ລໍຖ້າ"
+
+msgid "Do it anyway"
+msgstr "ເຮັດເລີຍ"
+
+msgid "Stay"
+msgstr "ຢູ່ຕໍ່"
+
+msgid "Restart into the settings of the firmware"
+msgstr "ເລີ່ມໃໝ່ເຂົ້າການຕັ້ງຄ່າເຟີມແວ"
+
+msgid "Restart into {}"
+msgstr "ເລີ່ມໃໝ່ເຂົ້າ {}"
+
+msgid "Switch to another person"
+msgstr "ປ່ຽນໄປຜູ້ໃຊ້ອື່ນ"
+
+msgid "Copy a report about this computer"
+msgstr "ສຳເນົາລາຍງານກ່ຽວກັບຄອມພິວເຕີເຄື່ອງນີ້"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "ຮາດແວ ແລະ ຮຸ່ນ ສຳລັບຄົນທີ່ຊ່ວຍທ່ານ ບໍ່ມີຊື່, ເລກລຳດັບ ຫຼື ທີ່ຢູ່"
+
+msgid "Copied"
+msgstr "ສຳເນົາແລ້ວ"
+
+msgid "Weak"
+msgstr "ອ່ອນ"
+
+msgid "Fair"
+msgstr "ພໍໃຊ້"
+
+msgid "Good"
+msgstr "ດີ"
+
+msgid "Strong"
+msgstr "ແຮງ"
+
+msgid "Touchpad"
+msgstr "ທັດແພດ"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "ປິດທັດແພດເມື່ອມີເມົ້າ"
+
+msgid "Speed of the touchpad"
+msgstr "ຄວາມໄວທັດແພດ"
+
+msgid "Faster with a quick finger"
+msgstr "ໄວຂຶ້ນເມື່ອນິ້ວເລື່ອນໄວ"
+
+msgid "Page follows the fingers"
+msgstr "ໜ້າເລື່ອນຕາມນິ້ວມື"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "ຄວາມໄວເລື່ອນຂອງທັດແພດ"
+
+msgid "Scroll with"
+msgstr "ເລື່ອນດ້ວຍ"
+
+msgid "Two fingers"
+msgstr "ສອງນິ້ວ"
+
+msgid "The edge"
+msgstr "ຂອບ"
+
+msgid "Right click on the touchpad"
+msgstr "ຄລິກຂວາເທິງທັດແພດ"
+
+msgid "In the corner"
+msgstr "ຢູ່ມຸມ"
+
+msgid "Tap, then hold to drag"
+msgstr "ແຕະ ແລ້ວກົດຄ້າງເພື່ອລາກ"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "ລາກຕໍ່ໄປ ເຖິງແມ່ນວ່າຍົກນິ້ວ"
+
+msgid "Distance before dragging starts"
+msgstr "ໄລຍະກ່ອນເລີ່ມລາກ"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "ເລື່ອນໂດຍກົດປຸ່ມກາງຄ້າງແລ້ວຍ້າຍ"
+
+msgid "The touchscreen is"
+msgstr "ຈໍສຳຜັດແມ່ນ"
+
+msgid "Pen and tablet"
+msgstr "ປາກກາ ແລະ ແທັບເລັດ"
+
+msgid "The pen writes on"
+msgstr "ປາກກາຂຽນໃສ່"
+
+msgid "Tablet for the left hand"
+msgstr "ແທັບເລັດສຳລັບມືຊ້າຍ"
+
+msgid "Pressure for a thick line"
+msgstr "ແຮງກົດສຳລັບເສັ້ນໜາ"
+
+msgid "Light"
+msgstr "ເບົາ"
+
+msgid "Lower button of the pen"
+msgstr "ປຸ່ມລຸ່ມຂອງປາກກາ"
+
+msgid "Upper button of the pen"
+msgstr "ປຸ່ມເທິງຂອງປາກກາ"
+
+msgid "Middle click"
+msgstr "ຄລິກກາງ"
+
+msgid "The pen moves like a mouse"
+msgstr "ປາກກາເລື່ອນຄືເມົ້າ"
+
+msgid "Speed of the pen as a mouse"
+msgstr "ຄວາມໄວຂອງປາກກາເມື່ອໃຊ້ເປັນເມົ້າ"
+
+msgid "Unused at the left"
+msgstr "ບໍ່ໃຊ້ທາງຊ້າຍ"
+
+msgid "Unused at the top"
+msgstr "ບໍ່ໃຊ້ທາງເທິງ"
+
+msgid "Width in use"
+msgstr "ຄວາມກວ້າງທີ່ໃຊ້"
+
+msgid "Height in use"
+msgstr "ຄວາມສູງທີ່ໃຊ້"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm ສຳລັບຄວາມກວ້າງ ຫຼື ຄວາມສູງ ໝາຍເຖິງຮອດສຸດຂອບແທັບເລັດ"
+
+msgid "Try the pen here"
+msgstr "ລອງປາກກາຢູ່ນີ້"
+
+msgid "Turn the picture with the computer"
+msgstr "ໝຸນຮູບຕາມຄອມພິວເຕີ"
+
+msgid "Brightness follows the room"
+msgstr "ຄວາມສະຫວ່າງຕາມແສງໃນຫ້ອງ"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "ໃນຫ້ອງມືດ ໜ້າຈໍຈະມືດລົງ ແຕ່ຈະບໍ່ສະຫວ່າງກວ່າທີ່ທ່ານຕັ້ງໄວ້"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "ອະນຸຍາດອຸປະກອນ Thunderbolt ນີ້ບໍ?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "ອຸປະກອນແບບນີ້ອ່ານທຸກຢ່າງໃນໜ່ວຍຄວາມຈຳໄດ້ ອະນຸຍາດສະເພາະອັນທີ່ທ່ານເຊື່ອໃຈ"
+
+msgid "Once"
+msgstr "ຄັ້ງດຽວ"
+
+msgid "Always"
+msgstr "ສະເໝີ"
+
+msgid "Allowed"
+msgstr "ອະນຸຍາດແລ້ວ"
+
+msgid "Nothing was plugged in yet"
+msgstr "ຍັງບໍ່ໄດ້ສຽບຫຍັງ"
+
+msgid "Printing"
+msgstr "ກຳລັງພິມ"
+
+msgid "Waiting to print"
+msgstr "ລໍຖ້າພິມ"
+
+msgid "The printer has no paper"
+msgstr "ເຄື່ອງພິມບໍ່ມີເຈ້ຍ"
+
+msgid "Paper is stuck in the printer"
+msgstr "ເຈ້ຍຄ້າງໃນເຄື່ອງພິມ"
+
+msgid "The printer has no ink"
+msgstr "ເຄື່ອງພິມໝຶກໝົດ"
+
+msgid "The printer is low on ink"
+msgstr "ເຄື່ອງພິມໝຶກໃກ້ໝົດ"
+
+msgid "The printer is open"
+msgstr "ເຄື່ອງພິມເປີດຝາຢູ່"
+
+msgid "The printer does not answer"
+msgstr "ເຄື່ອງພິມບໍ່ຕອບສະໜອງ"
+
+msgid "The printer needs you"
+msgstr "ເຄື່ອງພິມຕ້ອງການທ່ານ"
+
+msgid "The printer is paused"
+msgstr "ເຄື່ອງພິມຢຸດຊົ່ວຄາວ"
+
+msgid "Graphics cards"
+msgstr "ກາດຈໍ"
+
+msgid "Draws the desktop"
+msgstr "ແຕ້ມເດັສທັອບ"
+
+msgid "For games and large programs"
+msgstr "ສຳລັບເກມ ແລະ ໂປຣແກຣມໃຫຍ່"
+
+msgid "Appointments"
+msgstr "ນັດໝາຍ"
+
+msgid "New appointment"
+msgstr "ນັດໝາຍໃໝ່"
+
+msgid "What is it?"
+msgstr "ແມ່ນເລື່ອງຫຍັງ?"
+
+msgid "All day"
+msgstr "ໝົດມື້"
+
+msgid "Begins"
+msgstr "ເລີ່ມ"
+
+msgid "Ends"
+msgstr "ສິ້ນສຸດ"
+
+msgid "Nothing planned"
+msgstr "ບໍ່ມີແຜນ"
+
+msgid "Add"
+msgstr "ເພີ່ມ"
+
+msgid "Remind me of appointments"
+msgstr "ເຕືອນຂ້ອຍເລື່ອງນັດໝາຍ"
+
+msgid "So long before"
+msgstr "ລ່ວງໜ້າດົນເທົ່າໃດ"
+
+msgid "Calendars from the web"
+msgstr "ປະຕິທິນຈາກເວັບ"
+
+msgid "Address of a calendar"
+msgstr "ທີ່ຢູ່ຂອງປະຕິທິນ"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "ອ່ານຊົ່ວໂມງລະເທື່ອ ແຕ່ບໍ່ອ່ານຕອນປະຢັດພະລັງງານ ຫຼື ເມື່ອເຄືອຂ່າຍຄິດຄ່າ"
+
+msgid "There is no calendar at this address"
+msgstr "ບໍ່ມີປະຕິທິນຢູ່ທີ່ຢູ່ນີ້"
+
+msgid "Folder with calendars"
+msgstr "ໂຟນເດີປະຕິທິນ"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "ໄຟລ໌ທີ່ລົງທ້າຍດ້ວຍ .ics ແລະ ວາງໄວ້ບ່ອນນັ້ນ ຈະສະແດງໃນປະຕິທິນ"
+
 msgid "It did not work: {}"
 msgstr "ເຮັດບໍ່ສຳເລັດ: {}"
 
@@ -999,9 +2397,6 @@ msgstr "ສ່ວນນີ້ຕ້ອງໃຊ້ Undora OS ທັງລະບ�
 
 msgid "Install"
 msgstr "ຕິດຕັ້ງ"
-
-msgid "Not now"
-msgstr "ບໍ່ແມ່ນຕອນນີ້"
 
 msgid "Installing {} …"
 msgstr "ກຳລັງຕິດຕັ້ງ {} …"
@@ -1086,3 +2481,15 @@ msgstr "ຂໍ້ຄວາມຈາກລະບົບ"
 
 msgid "Choose a password first"
 msgstr "ຕັ້ງລະຫັດຜ່ານກ່ອນ"
+
+msgid "A picture that is there already"
+msgstr "ຮູບທີ່ມີຢູ່ແລ້ວ"
+
+msgid "Take one with the camera"
+msgstr "ຖ່າຍດ້ວຍກ້ອງ"
+
+msgid "Look into the camera…"
+msgstr "ເບິ່ງເຂົ້າໄປໃນກ້ອງ…"
+
+msgid "Once more"
+msgstr "ອີກເທື່ອໜຶ່ງ"

@@ -10,12 +10,6 @@ msgstr "در یک ردیف"
 msgid "One at a time"
 msgstr "یکی‌یکی"
 
-msgid "Corner of the screen opens all windows"
-msgstr "گوشهٔ صفحه همهٔ پنجره‌ها را باز می‌کند"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "نشانگر را به گوشهٔ بالا سمت چپ ببرید."
-
 msgid "Faster pictures in games"
 msgstr "تصویر سریع‌تر در بازی‌ها"
 
@@ -526,9 +520,6 @@ msgstr "قاب رنگی"
 msgid "Number of workspaces"
 msgstr "تعداد فضاهای کاری"
 
-msgid "Swipe with three fingers"
-msgstr "کشیدن با سه انگشت"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T این را تغییر می‌دهد. Super+کلیدهای جهت‌دار پنجرهٔ چیده‌شده را جابه‌جا می‌کند و Super+F آن را شناور می‌کند."
 
@@ -991,6 +982,1413 @@ msgstr "فقط در این نسخه"
 msgid "Only in the file of today"
 msgstr "فقط در پروندهٔ کنونی"
 
+msgid "Font of titles"
+msgstr "قلم عنوان‌ها"
+
+msgid "Font of documents"
+msgstr "قلم سندها"
+
+msgid "Font of code and the terminal"
+msgstr "قلم کد و پایانه"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "پایانهٔ باز قلم خود را نگه می‌دارد تا پایانهٔ تازه‌ای باز کنید."
+
+msgid "As in the interface"
+msgstr "مانند رابط کاربری"
+
+msgid "Smooth letters"
+msgstr "هموارسازی حروف"
+
+msgid "In gray"
+msgstr "خاکستری"
+
+msgid "In color"
+msgstr "رنگی"
+
+msgid "Fit letters to the pixels"
+msgstr "تطبیق حروف با پیکسل‌ها"
+
+msgid "Slightly"
+msgstr "اندکی"
+
+msgid "Fully"
+msgstr "کامل"
+
+msgid "Order of the colors in a pixel"
+msgstr "ترتیب رنگ‌ها در پیکسل"
+
+msgid "Kind of movement"
+msgstr "نوع حرکت"
+
+msgid "Calm"
+msgstr "آرام"
+
+msgid "Usual"
+msgstr "معمولی"
+
+msgid "Lively"
+msgstr "پرجنب‌وجوش"
+
+msgid "Speed of movement"
+msgstr "سرعت حرکت"
+
+msgid "Icons"
+msgstr "نمادها"
+
+msgid "Shape of the pointer"
+msgstr "شکل نشانگر"
+
+msgid "Look of programs"
+msgstr "ظاهر برنامه‌ها"
+
+msgid "Add from a file"
+msgstr "افزودن از فایل"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "نمادها، نشانگرها و ظاهر برنامه‌ها، فشرده‌شده به‌صورت tar یا zip."
+
+msgid "Nothing in this file can be added"
+msgstr "چیزی از این فایل قابل افزودن نیست"
+
+msgid "Stretched"
+msgstr "کشیده‌شده"
+
+msgid "Side by side"
+msgstr "کنار هم"
+
+msgid "Across all screens"
+msgstr "روی همهٔ صفحه‌ها"
+
+msgid "Into a second color"
+msgstr "گرادیان به رنگ دوم"
+
+msgid "Second color"
+msgstr "رنگ دوم"
+
+msgid "In random order"
+msgstr "به ترتیب تصادفی"
+
+msgid "Another picture in the evening"
+msgstr "تصویری دیگر در شب"
+
+msgid "On this screen"
+msgstr "در این صفحه"
+
+msgid "All"
+msgstr "همه"
+
+msgid "As on all"
+msgstr "مانند همه"
+
+msgid "Save this look as a file"
+msgstr "ذخیرهٔ این ظاهر به‌صورت فایل"
+
+msgid "Take a look from a file"
+msgstr "گرفتن ظاهر از فایل"
+
+msgid "Stay awake"
+msgstr "بیدار ماندن"
+
+msgid "Dim the screen after"
+msgstr "کم‌نور شدن صفحه پس از"
+
+msgid "When nobody is there"
+msgstr "وقتی کسی نیست"
+
+msgid "Plugged in"
+msgstr "متصل به برق"
+
+msgid "On battery"
+msgstr "با باتری"
+
+msgid "When the battery is almost empty"
+msgstr "وقتی باتری تقریباً خالی است"
+
+msgid "Hibernate"
+msgstr "خواب زمستانی"
+
+msgid "Sleep, then hibernate"
+msgstr "خواب، سپس خواب زمستانی"
+
+msgid "Keyboard light"
+msgstr "نور صفحه‌کلید"
+
+msgid "Programs in the background"
+msgstr "برنامه‌های پس‌زمینه"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "برنامه‌هایی مانند پیام‌رسان‌ها اینجا نشان می‌دهند که در حال اجرا هستند. آنچه جا نشود پشت پیکان است."
+
+msgid "Where each sign stands"
+msgstr "جای هر نشانه"
+
+msgid "On the bar"
+msgstr "روی نوار وظیفه"
+
+msgid "Behind the arrow"
+msgstr "پشت پیکان"
+
+msgid "No program shows a sign now"
+msgstr "اکنون هیچ برنامه‌ای نشانه‌ای ندارد"
+
+msgid "This program does not answer"
+msgstr "این برنامه پاسخ نمی‌دهد"
+
+msgid "There is nothing in this menu"
+msgstr "این منو خالی است"
+
+msgid "Places"
+msgstr "مکان‌ها"
+
+msgid "Recent files"
+msgstr "فایل‌های اخیر"
+
+msgid "Clear this list"
+msgstr "پاک کردن این فهرست"
+
+msgid "Nothing here yet"
+msgstr "هنوز چیزی اینجا نیست"
+
+msgid "New"
+msgstr "جدید"
+
+msgid "Add to favorites"
+msgstr "افزودن به موارد دلخواه"
+
+msgid "Remove from favorites"
+msgstr "حذف از موارد دلخواه"
+
+msgid "Put on the desktop"
+msgstr "گذاشتن روی میزکار"
+
+msgid "No longer open at login"
+msgstr "دیگر هنگام ورود باز نشود"
+
+msgid "Hide from the menu"
+msgstr "پنهان کردن از منو"
+
+msgid "Show in the menu"
+msgstr "نمایش در منو"
+
+msgid "Hidden apps"
+msgstr "برنامه‌های پنهان"
+
+msgid "Remove this app"
+msgstr "حذف این برنامه"
+
+msgid "Open with the other graphics card"
+msgstr "باز کردن با کارت گرافیک دیگر"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Icon"
+msgstr "نماد"
+
+msgid "Command"
+msgstr "فرمان"
+
+msgid "Category"
+msgstr "دسته"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Undo all changes"
+msgstr "واگرد همهٔ تغییرات"
+
+msgid "Run a command"
+msgstr "اجرای فرمان"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab آن را کامل می‌کند و Ctrl+Enter در پایانه اجرا می‌کند."
+
+msgid "There is no program “{}”."
+msgstr "برنامه‌ای به نام «{}» نیست."
+
+msgid "Show in its folder"
+msgstr "نمایش در پوشه‌اش"
+
+msgid "Open with {}"
+msgstr "باز کردن با {}"
+
+msgid "Remove from this list"
+msgstr "حذف از این فهرست"
+
+msgid "Width of the start menu"
+msgstr "عرض منوی شروع"
+
+msgid "Height of the start menu"
+msgstr "ارتفاع منوی شروع"
+
+msgid "Columns in the start menu"
+msgstr "ستون‌های منوی شروع"
+
+msgid "Icons in the start menu"
+msgstr "نمادهای منوی شروع"
+
+msgid "Most used apps first"
+msgstr "پرکاربردترین برنامه‌ها اول"
+
+msgid "Favorites in the start menu"
+msgstr "موارد دلخواه در منوی شروع"
+
+msgid "Categories in the start menu"
+msgstr "دسته‌ها در منوی شروع"
+
+msgid "Places in the start menu"
+msgstr "مکان‌ها در منوی شروع"
+
+msgid "Recent files in the start menu"
+msgstr "فایل‌های اخیر در منوی شروع"
+
+msgid "Title bars"
+msgstr "نوارهای عنوان"
+
+msgid "Workspaces"
+msgstr "فضاهای کاری"
+
+msgid "Corners and gestures"
+msgstr "گوشه‌ها و حرکت‌ها"
+
+msgid "Order of the buttons"
+msgstr "ترتیب دکمه‌ها"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "دکمه‌ای را انتخاب کنید، سپس با پیکان‌ها جابه‌جا یا حذفش کنید."
+
+msgid "Double click on the title"
+msgstr "دوبار کلیک روی عنوان"
+
+msgid "Middle click on the title"
+msgstr "کلیک وسط روی عنوان"
+
+msgid "Right click on the title"
+msgstr "کلیک راست روی عنوان"
+
+msgid "Wheel on the title"
+msgstr "چرخ ماوس روی عنوان"
+
+msgid "Fill the screen"
+msgstr "پر کردن صفحه"
+
+msgid "Roll up"
+msgstr "جمع کردن"
+
+msgid "Put away"
+msgstr "کوچک کردن"
+
+msgid "Behind the others"
+msgstr "پشت بقیه"
+
+msgid "Always on top"
+msgstr "همیشه رو"
+
+msgid "On all workspaces"
+msgstr "در همهٔ فضاهای کاری"
+
+msgid "Menu of the window"
+msgstr "منوی پنجره"
+
+msgid "Move"
+msgstr "جابه‌جایی"
+
+msgid "Change the size"
+msgstr "تغییر اندازه"
+
+msgid "To another workspace"
+msgstr "به فضای کاری دیگر"
+
+msgid "To the next screen"
+msgstr "به صفحهٔ بعدی"
+
+msgid "Icon of the program"
+msgstr "نماد برنامه"
+
+msgid "Key for moving a window anywhere"
+msgstr "کلید جابه‌جا کردن پنجره از هرجا"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "آن را نگه دارید و بکشید: دکمهٔ چپ پنجره را جابه‌جا می‌کند و دکمهٔ راست اندازه‌اش را تغییر می‌دهد."
+
+msgid "Width of the edge for resizing"
+msgstr "پهنای لبهٔ تغییر اندازه"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "برنامه‌ها نمی‌توانند خودشان جلو بیایند"
+
+msgid "The bar shows which window wants you instead."
+msgstr "به‌جای آن، نوار وظیفه نشان می‌دهد کدام پنجره با شما کار دارد."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab نشان می‌دهد"
+
+msgid "List"
+msgstr "فهرست"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab همهٔ فضاهای کاری را می‌گردد"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab روی همین صفحه می‌ماند"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ظاهر می‌شود پس از"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "فقط پنجره‌های این فضای کاری روی نوار وظیفه"
+
+msgid "Names of the workspaces"
+msgstr "نام فضاهای کاری"
+
+msgid "The first one comes after the last"
+msgstr "پس از آخرین، اولی می‌آید"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "کشیدن پنجره به کنار برای تعویض فضای کاری"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "پنجره را لحظه‌ای در لبهٔ چپ یا راست صفحه نگه دارید."
+
+msgid "The corners of the screen do something"
+msgstr "گوشه‌های صفحه کاری انجام می‌دهند"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "نشانگر را به یک گوشه ببرید. وقتی برنامه‌ای تمام‌صفحه است اتفاقی نمی‌افتد."
+
+msgid "Corner"
+msgstr "گوشه"
+
+msgid "The pointer waits in the corner for"
+msgstr "نشانگر در گوشه منتظر می‌ماند"
+
+msgid "Gestures on the touchpad"
+msgstr "حرکت‌های تاچ‌پد"
+
+msgid "Fingers"
+msgstr "انگشت‌ها"
+
+msgid "Swipe left"
+msgstr "کشیدن به چپ"
+
+msgid "Swipe right"
+msgstr "کشیدن به راست"
+
+msgid "Swipe up"
+msgstr "کشیدن به بالا"
+
+msgid "Swipe down"
+msgstr "کشیدن به پایین"
+
+msgid "Pinch together"
+msgstr "نزدیک کردن انگشت‌ها"
+
+msgid "Spread apart"
+msgstr "دور کردن انگشت‌ها"
+
+msgid "Rest and hold"
+msgstr "گذاشتن و نگه داشتن"
+
+msgid "Edge of the touchscreen"
+msgstr "لبهٔ صفحهٔ لمسی"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "با یک انگشت از لبه به داخل صفحه بکشید."
+
+msgid "Show the desktop"
+msgstr "نمایش میزکار"
+
+msgid "Next workspace"
+msgstr "فضای کاری بعدی"
+
+msgid "Previous workspace"
+msgstr "فضای کاری قبلی"
+
+msgid "Add a workspace"
+msgstr "افزودن فضای کاری"
+
+msgid "Remove this workspace"
+msgstr "حذف این فضای کاری"
+
+msgid "Sticky keys"
+msgstr "کلیدهای چسبان"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift و Ctrl و Alt و کلید Windows پس از یک بار فشردن برای کلید بعدی عمل می‌کنند. دو بار فشردن قفلشان می‌کند و بار سوم رهایشان می‌کند."
+
+msgid "Ask after pressing Shift five times"
+msgstr "پرسیدن پس از پنج بار فشردن Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "کلیدهای چسبان روشن شوند؟"
+
+msgid "Turn on"
+msgstr "روشن کردن"
+
+msgid "Not now"
+msgstr "حالا نه"
+
+msgid "Do not ask again"
+msgstr "دیگر پرسیده نشود"
+
+msgid "Slow keys"
+msgstr "کلیدهای آهسته"
+
+msgid "Hold each key for"
+msgstr "نگه داشتن هر کلید به مدت"
+
+msgid "Ignore repeated presses"
+msgstr "نادیده گرفتن فشردن‌های تکراری"
+
+msgid "Ignore the same key for"
+msgstr "نادیده گرفتن همان کلید به مدت"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "نمایش تغییر Caps Lock یا Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "صدا برای این کلیدها"
+
+msgid "Move the pointer with the number pad"
+msgstr "حرکت دادن نشانگر با صفحهٔ اعداد"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "وقتی Num Lock خاموش است: 5 کلیک می‌کند، + دوبار کلیک، 0 نگه می‌دارد و . رها می‌کند. / * - دکمهٔ چپ، وسط یا راست را برمی‌گزینند."
+
+msgid "Speed with the number pad"
+msgstr "سرعت با صفحهٔ اعداد"
+
+msgid "Time until full speed"
+msgstr "زمان تا سرعت کامل"
+
+msgid "Click by resting the pointer"
+msgstr "کلیک با ثابت نگه داشتن نشانگر"
+
+msgid "Rest before the click"
+msgstr "مکث پیش از کلیک"
+
+msgid "Right click by holding the left button"
+msgstr "کلیک راست با نگه داشتن دکمهٔ چپ"
+
+msgid "Hold the button for"
+msgstr "نگه داشتن دکمه به مدت"
+
+msgid "Flash instead of a sound"
+msgstr "چشمک زدن به‌جای صدا"
+
+msgid "Window title"
+msgstr "عنوان پنجره"
+
+msgid "Whole screen"
+msgstr "کل صفحه"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl جای نشانگر را نشان می‌دهد"
+
+msgid "Stronger and weaker"
+msgstr "بیشتر و کمتر"
+
+msgid "Magnification"
+msgstr "بزرگ‌نمایی"
+
+msgid "It magnifies"
+msgstr "آنچه بزرگ می‌شود"
+
+msgid "Around the pointer"
+msgstr "اطراف نشانگر"
+
+msgid "Follow what is typed"
+msgstr "دنبال کردن محل تایپ"
+
+msgid "Click"
+msgstr "کلیک"
+
+msgid "Double click"
+msgstr "دوبار کلیک"
+
+msgid "Right click"
+msgstr "کلیک راست"
+
+msgid "Drag"
+msgstr "کشیدن"
+
+msgid "Move away"
+msgstr "کنار بردن"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "شبکهٔ سیمی"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "دادهٔ همراه"
+
+msgid "Hotspot"
+msgstr "نقطهٔ اتصال"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "دستگاه‌های دیگر از طریق این رایانه آنلاین می‌شوند. در این مدت از شبکهٔ Wi-Fi خودش خارج می‌شود."
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+msgid "Forget"
+msgstr "فراموش کردن"
+
+msgid "Connecting…"
+msgstr "در حال اتصال…"
+
+msgid "Almost there…"
+msgstr "تقریباً تمام…"
+
+msgid "Hidden network"
+msgstr "شبکهٔ پنهان"
+
+msgid "Name of the network"
+msgstr "نام شبکه"
+
+msgid "Search again"
+msgstr "جستجوی دوباره"
+
+msgid "Searching…"
+msgstr "در حال جستجو…"
+
+msgid "No internet"
+msgstr "بدون اینترنت"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "این رایانه متصل است، اما شبکه به اینترنت راه ندارد."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "این شبکه می‌خواهد ابتدا در یک صفحهٔ وب وارد شوید."
+
+msgid "Open the login page"
+msgstr "باز کردن صفحهٔ ورود"
+
+msgid "Saved"
+msgstr "ذخیره‌شده"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "این شبکه گذرواژه ندارد. دیگرانِ نزدیک ممکن است آنچه فرستاده می‌شود را بخوانند."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "این شبکه به حساب یک شرکت یا مدرسه نیاز دارد. آن را در جزئیات شبکه وارد کنید."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "حفاظت این شبکه قدیمی و به‌آسانی شکستنی است. فقط در جزئیات شبکه می‌توان آن را تنظیم کرد."
+
+msgid "Network details"
+msgstr "جزئیات شبکه"
+
+msgid "The connection did not work. Try again."
+msgstr "اتصال برقرار نشد. دوباره امتحان کنید."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "شبکه این رایانه را نپذیرفت. شاید گذرواژه اشتباه باشد یا شبکه خیلی دور."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "شبکه پاسخ نمی‌دهد. راه‌اندازی مجدد مودم شاید کمک کند."
+
+msgid "This network is not nearby any more."
+msgstr "این شبکه دیگر در نزدیکی نیست."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "اجازهٔ تغییر این را ندارید. از مسئول این رایانه بپرسید."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "سرویس شبکه پاسخ نمی‌دهد. کمی بعد دوباره امتحان کنید."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "اینجا نمی‌توان شبکه انتخاب کرد، چون NetworkManager روی این رایانه اجرا نمی‌شود."
+
+msgid "This computer has no Wi-Fi."
+msgstr "این رایانه Wi-Fi ندارد."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "کلید یا سوییچی روی رایانه Wi-Fi را خاموش کرده است."
+
+msgid "The password has at least 8 characters."
+msgstr "گذرواژه دست‌کم 8 نویسه دارد."
+
+msgid "No cable"
+msgstr "کابل وصل نیست"
+
+msgid "All networks"
+msgstr "همهٔ شبکه‌ها"
+
+msgid "No networks nearby"
+msgstr "شبکه‌ای در نزدیکی نیست"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "این VPN گذرواژه‌اش را به شیوه‌ای می‌پرسد که اینجا قابل نمایش نیست. گذرواژه را در جزئیات شبکه ذخیره کنید و سپس VPN را دوباره روشن کنید."
+
+msgid "Private key"
+msgstr "کلید خصوصی"
+
+msgid "Password of the certificate"
+msgstr "گذرواژهٔ گواهی"
+
+msgid "Show the password"
+msgstr "نمایش گذرواژه"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "My shortcuts"
+msgstr "میان‌برهای من"
+
+msgid "New shortcut"
+msgstr "میان‌بر جدید"
+
+msgid "Press the new keys"
+msgstr "کلیدهای جدید را فشار دهید"
+
+msgid "Esc cancels."
+msgstr "Esc لغو می‌کند."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "کلیدهای نگه‌داشتنی را اینجا انتخاب کنید، سپس آخرین کلید را بزنید."
+
+msgid "Used by: {}"
+msgstr "استفاده‌شده توسط: {}"
+
+msgid "Take over"
+msgstr "اختصاص به اینجا"
+
+msgid "Other keys"
+msgstr "کلیدهای دیگر"
+
+msgid "Use anyway"
+msgstr "با این حال استفاده شود"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "بسیاری از برنامه‌ها خودشان از این کلیدها استفاده می‌کنند. دیگر آن‌ها را دریافت نمی‌کنند."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "این کلید برای تایپ است. همراه آن Ctrl یا Alt یا Super را نگه دارید."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "کلیدهای Ctrl+Alt+F1 تا F12 متعلق به خود سیستم‌اند. وقتی صفحه گیر کند راه خروج همین‌هاست."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "این کلیدها زبان صفحه‌کلید را عوض می‌کنند. صفحهٔ «صفحه‌کلید» کلیدهای دیگری برای این کار دارد."
+
+msgid "Change"
+msgstr "تغییر"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Add other keys"
+msgstr "افزودن کلیدهای دیگر"
+
+msgid "Set back to"
+msgstr "بازگرداندن به"
+
+msgid "Set all shortcuts back"
+msgstr "بازگرداندن همهٔ میان‌برها"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "کلیدهای میزکار مثل روز اول می‌شوند. میان‌برهای من هرجا کلیدشان آزاد باشد می‌مانند."
+
+msgid "Open an app"
+msgstr "باز کردن برنامه"
+
+msgid "Open a page or turn a switch"
+msgstr "باز کردن صفحه یا زدن کلید"
+
+msgid "Such as: firefox --private-window"
+msgstr "مانند: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "چنین برنامه‌ای روی این رایانه نیست."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "فایل ~/.config/labwc/rc.xml متعلق به خود شماست، برای همین تغییرهای اینجا اعمال نمی‌شوند."
+
+msgid "Louder"
+msgstr "بلندتر"
+
+msgid "Quieter"
+msgstr "آهسته‌تر"
+
+msgid "Sound off or on"
+msgstr "قطع یا وصل صدا"
+
+msgid "Play or pause"
+msgstr "پخش یا مکث"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Next track"
+msgstr "قطعهٔ بعدی"
+
+msgid "Previous track"
+msgstr "قطعهٔ قبلی"
+
+msgid "Brighter screen"
+msgstr "صفحهٔ روشن‌تر"
+
+msgid "Darker screen"
+msgstr "صفحهٔ تاریک‌تر"
+
+msgid "Previous window"
+msgstr "پنجرهٔ قبلی"
+
+msgid "Screenshot of the whole screen"
+msgstr "نماگرفت از کل صفحه"
+
+msgid "Show the window put aside"
+msgstr "نمایش پنجرهٔ کنارگذاشته‌شده"
+
+msgid "Calculator"
+msgstr "ماشین‌حساب"
+
+msgid "Documents"
+msgstr "سندها"
+
+msgid "Spreadsheets"
+msgstr "صفحه‌گسترده‌ها"
+
+msgid "Presentations"
+msgstr "ارائه‌ها"
+
+msgid "Source code"
+msgstr "کد منبع"
+
+msgid "Files open with"
+msgstr "فایل‌ها با این‌ها باز می‌شوند"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "این‌ها هنگام ورود شما اجرا می‌شوند. آنچه نیاز ندارید خاموش کنید تا رایانه زودتر آماده شود."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "میزکار خودش این کار را می‌کند، پس خاموش می‌ماند"
+
+msgid "From the system"
+msgstr "از سیستم"
+
+msgid "Wait before it starts"
+msgstr "انتظار پیش از شروع"
+
+msgid "Start now"
+msgstr "اجرا همین حالا"
+
+msgid "{} s"
+msgstr "{} ثانیه"
+
+msgid "What is plugged in"
+msgstr "آنچه وصل شده"
+
+msgid "When a USB drive comes"
+msgstr "وقتی درایو USB وصل می‌شود"
+
+msgid "When a memory card comes"
+msgstr "وقتی کارت حافظه وارد می‌شود"
+
+msgid "When a disc comes"
+msgstr "وقتی دیسک وارد می‌شود"
+
+msgid "When a camera comes"
+msgstr "وقتی دوربین وصل می‌شود"
+
+msgid "When a phone or player comes"
+msgstr "وقتی گوشی یا پخش‌کننده وصل می‌شود"
+
+msgid "Open the folder"
+msgstr "باز کردن پوشه"
+
+msgid "Do nothing"
+msgstr "هیچ کاری نکن"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "وصل شد. می‌خواهید آن را باز کنید؟"
+
+msgid "You can take it out now."
+msgstr "اکنون می‌توانید آن را درآورید."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "هنوز {} از آن استفاده می‌کند. آن را ببندید و دوباره امتحان کنید."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "یک برنامه هنوز از آن استفاده می‌کند. فایل‌هایش را ببندید و دوباره امتحان کنید."
+
+msgid "Please wait, leave it in"
+msgstr "صبر کنید، آن را درنیاورید"
+
+msgid "Locked with a password"
+msgstr "قفل‌شده با گذرواژه"
+
+msgid "Password for {}"
+msgstr "گذرواژهٔ {}"
+
+msgid "It could not be opened."
+msgstr "باز نشد."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "بیرون دادن ممکن نشد. آن را درنیاورید و دوباره امتحان کنید."
+
+msgid "USB drive"
+msgstr "درایو USB"
+
+msgid "Memory card"
+msgstr "کارت حافظه"
+
+msgid "Disc"
+msgstr "دیسک"
+
+msgid "Camera"
+msgstr "دوربین"
+
+msgid "Phone or player"
+msgstr "گوشی یا پخش‌کننده"
+
+msgid "Cut"
+msgstr "برش"
+
+msgid "Paste"
+msgstr "چسباندن"
+
+msgid "Select all"
+msgstr "انتخاب همه"
+
+msgid "New folder"
+msgstr "پوشهٔ جدید"
+
+msgid "New document"
+msgstr "سند جدید"
+
+msgid "Empty document"
+msgstr "سند خالی"
+
+msgid "Sort by"
+msgstr "مرتب‌سازی بر پایهٔ"
+
+msgid "Kind"
+msgstr "نوع"
+
+msgid "Size"
+msgstr "اندازه"
+
+msgid "Keep the icons sorted"
+msgstr "مرتب نگه داشتن نمادها"
+
+msgid "Close the gaps"
+msgstr "بستن جاهای خالی"
+
+msgid "Delete forever"
+msgstr "حذف برای همیشه"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» حذف خواهد شد. این کار بازگشت‌پذیر نیست."
+
+msgid "There is no trash for this place."
+msgstr "این مکان سطل زباله ندارد."
+
+msgid "{} and more: {}"
+msgstr "{} و موارد دیگر: {}"
+
+msgid "This name is already there"
+msgstr "این نام از قبل هست"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nاگر جایگزین کنید، قبلی به سطل زباله می‌رود."
+
+msgid "Keep both"
+msgstr "نگه داشتن هر دو"
+
+msgid "Replace"
+msgstr "جایگزینی"
+
+msgid "Skip"
+msgstr "رد کردن"
+
+msgid "Copying …"
+msgstr "در حال کپی …"
+
+msgid "Moving …"
+msgstr "در حال جابه‌جایی …"
+
+msgid "This did not work"
+msgstr "انجام نشد"
+
+msgid "You do not have the right to do this."
+msgstr "اجازهٔ انجام این کار را ندارید."
+
+msgid "The disk is full."
+msgstr "دیسک پر است."
+
+msgid "It is no longer there."
+msgstr "دیگر آنجا نیست."
+
+msgid "A folder cannot go into itself."
+msgstr "پوشه نمی‌تواند داخل خودش برود."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "این نمی‌تواند نام باشد. نام نباید خالی باشد یا «/» در آن باشد."
+
+msgid "{} more"
+msgstr "{} مورد دیگر"
+
+msgid "Drives and USB sticks"
+msgstr "درایوها و فلش‌های USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "این‌ها روی میزکار کنار فایل‌ها قرار می‌گیرند."
+
+msgid "Screen with the icons"
+msgstr "صفحهٔ دارای نمادها"
+
+msgid "Show messages with mako"
+msgstr "نمایش پیام‌ها با mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "عددها روی نماد برنامه‌ها"
+
+msgid "Do not disturb at set times"
+msgstr "مزاحم نشوید در ساعت‌های معین"
+
+msgid "Starts at"
+msgstr "شروع در"
+
+msgid "Ends at"
+msgstr "پایان در"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "مزاحم نشوید هنگام اشتراک صفحه"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "مزاحم نشوید وقتی برنامه‌ای تمام‌صفحه است"
+
+msgid "Every program that sends something appears here."
+msgstr "هر برنامه‌ای که چیزی بفرستد اینجا نمایان می‌شود."
+
+msgid "Allow messages"
+msgstr "اجازهٔ پیام"
+
+msgid "Show on the screen"
+msgstr "نمایش روی صفحه"
+
+msgid "Play a sound"
+msgstr "پخش صدا"
+
+msgid "Show the text on the lock screen"
+msgstr "نمایش متن روی صفحهٔ قفل"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "حتی در «مزاحم نشوید» هم نمایان شود"
+
+msgid "Only in the list"
+msgstr "فقط در فهرست"
+
+msgid "Now"
+msgstr "همین حالا"
+
+msgid "{} min ago"
+msgstr "{} دقیقه پیش"
+
+msgid "{} h ago"
+msgstr "{} ساعت پیش"
+
+msgid "Remove all"
+msgstr "حذف همه"
+
+msgid "Reply"
+msgstr "پاسخ"
+
+msgid "Send"
+msgstr "ارسال"
+
+msgid "Louder than 100 %"
+msgstr "بلندتر از 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "برای ضبط‌های کم‌صدا خوب است. صداهای دیگر ممکن است خشن شوند."
+
+msgid "Balance left and right"
+msgstr "توازن چپ و راست"
+
+msgid "Connector"
+msgstr "درگاه"
+
+msgid "Test the speakers"
+msgstr "آزمایش بلندگوها"
+
+msgid "Front left"
+msgstr "جلو چپ"
+
+msgid "Front right"
+msgstr "جلو راست"
+
+msgid "Center"
+msgstr "وسط"
+
+msgid "Bass"
+msgstr "بم"
+
+msgid "Side left"
+msgstr "کنار چپ"
+
+msgid "Side right"
+msgstr "کنار راست"
+
+msgid "Back left"
+msgstr "پشت چپ"
+
+msgid "Back right"
+msgstr "پشت راست"
+
+msgid "What it hears now"
+msgstr "آنچه اکنون می‌شنود"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "شیوهٔ کار دستگاه: با میکروفون یا بدون آن، یا از راه HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "برنامه‌هایی که اکنون پخش یا ضبط می‌کنند. با کلیک، دستگاه دیگری برای هرکدام انتخاب کنید."
+
+msgid "Like all others"
+msgstr "مانند بقیه"
+
+msgid "The sound does not answer"
+msgstr "سیستم صدا پاسخ نمی‌دهد"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire اجرا نمی‌شود. معمولاً هنگام ورود اجرا می‌شود و این صفحه به‌محض آماده شدنش به‌روز می‌شود."
+
+msgid "Sound of a notification"
+msgstr "صدای اعلان"
+
+msgid "Sound at login"
+msgstr "صدای ورود"
+
+msgid "Sound at logout"
+msgstr "صدای خروج"
+
+msgid "Sound when plugged in"
+msgstr "صدای وصل شدن دستگاه"
+
+msgid "Sound when pulled out"
+msgstr "صدای جدا شدن دستگاه"
+
+msgid "Sound of an empty battery"
+msgstr "صدای خالی شدن باتری"
+
+msgid "Sound of a screenshot"
+msgstr "صدای نماگرفت"
+
+msgid "Sound of louder and quieter"
+msgstr "صدای تغییر بلندی صدا"
+
+msgid "Sound of the timer"
+msgstr "صدای زمان‌سنج"
+
+msgid "Usual sound"
+msgstr "صدای معمول"
+
+msgid "No sound"
+msgstr "بی‌صدا"
+
+msgid "Choose a file"
+msgstr "انتخاب فایل"
+
+msgid "{} uses the microphone"
+msgstr "{} از میکروفون استفاده می‌کند"
+
+msgid "{} uses the camera"
+msgstr "{} از دوربین استفاده می‌کند"
+
+msgid "Position in the song"
+msgstr "موقعیت در آهنگ"
+
+msgid "Time to think again before the end"
+msgstr "مهلت تجدیدنظر پیش از پایان"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "پیش از خاموش کردن یا راه‌اندازی مجدد رایانه و پیش از خروج. با 0 بی‌درنگ انجام می‌شود."
+
+msgid "Shut the computer down?"
+msgstr "رایانه خاموش شود؟"
+
+msgid "Restart the computer?"
+msgstr "رایانه دوباره راه‌اندازی شود؟"
+
+msgid "Log out?"
+msgstr "خارج می‌شوید؟"
+
+msgid "By itself in {} s"
+msgstr "خودبه‌خود {} ثانیهٔ دیگر"
+
+msgid "The programs are closing…"
+msgstr "برنامه‌ها در حال بسته شدن‌اند…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "این‌ها هنوز بازند. شاید چیزی ذخیره‌نشده داشته باشند."
+
+msgid "Something still works and asks to wait."
+msgstr "چیزی هنوز در حال کار است و می‌خواهد صبر کنید."
+
+msgid "Do it anyway"
+msgstr "با این حال انجام شود"
+
+msgid "Stay"
+msgstr "ماندن"
+
+msgid "Restart into the settings of the firmware"
+msgstr "راه‌اندازی مجدد در تنظیمات میان‌افزار"
+
+msgid "Restart into {}"
+msgstr "راه‌اندازی مجدد در {}"
+
+msgid "Switch to another person"
+msgstr "رفتن به کاربر دیگر"
+
+msgid "Copy a report about this computer"
+msgstr "کپی گزارشی دربارهٔ این رایانه"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "سخت‌افزار و نسخه‌ها، برای کسانی که کمکتان می‌کنند. نام، شمارهٔ سریال و نشانی در آن نیست."
+
+msgid "Copied"
+msgstr "کپی شد"
+
+msgid "Weak"
+msgstr "ضعیف"
+
+msgid "Fair"
+msgstr "متوسط"
+
+msgid "Good"
+msgstr "خوب"
+
+msgid "Strong"
+msgstr "زیاد"
+
+msgid "Touchpad"
+msgstr "تاچ‌پد"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "خاموش بودن تاچ‌پد وقتی ماوس وصل است"
+
+msgid "Speed of the touchpad"
+msgstr "سرعت تاچ‌پد"
+
+msgid "Faster with a quick finger"
+msgstr "تندتر با حرکت سریع انگشت"
+
+msgid "Page follows the fingers"
+msgstr "صفحه دنبال انگشت‌ها می‌رود"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "سرعت پیمایش تاچ‌پد"
+
+msgid "Scroll with"
+msgstr "پیمایش با"
+
+msgid "Two fingers"
+msgstr "دو انگشت"
+
+msgid "The edge"
+msgstr "لبه"
+
+msgid "Right click on the touchpad"
+msgstr "کلیک راست روی تاچ‌پد"
+
+msgid "In the corner"
+msgstr "در گوشه"
+
+msgid "Tap, then hold to drag"
+msgstr "ضربه و نگه داشتن برای کشیدن"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "کشیدن پس از برداشتن انگشت ادامه می‌یابد"
+
+msgid "Distance before dragging starts"
+msgstr "فاصله پیش از شروع کشیدن"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "پیمایش با حرکت دادن و نگه داشتن دکمهٔ وسط"
+
+msgid "The touchscreen is"
+msgstr "صفحهٔ لمسی این است"
+
+msgid "Pen and tablet"
+msgstr "قلم و تبلت"
+
+msgid "The pen writes on"
+msgstr "قلم روی این می‌نویسد"
+
+msgid "Tablet for the left hand"
+msgstr "تبلت برای دست چپ"
+
+msgid "Pressure for a thick line"
+msgstr "فشار برای خط ضخیم"
+
+msgid "Light"
+msgstr "کم"
+
+msgid "Lower button of the pen"
+msgstr "دکمهٔ پایینی قلم"
+
+msgid "Upper button of the pen"
+msgstr "دکمهٔ بالایی قلم"
+
+msgid "Middle click"
+msgstr "کلیک وسط"
+
+msgid "The pen moves like a mouse"
+msgstr "قلم مانند ماوس حرکت می‌کند"
+
+msgid "Speed of the pen as a mouse"
+msgstr "سرعت قلم در حالت ماوس"
+
+msgid "Unused at the left"
+msgstr "استفاده‌نشده در چپ"
+
+msgid "Unused at the top"
+msgstr "استفاده‌نشده در بالا"
+
+msgid "Width in use"
+msgstr "عرض مورد استفاده"
+
+msgid "Height in use"
+msgstr "ارتفاع مورد استفاده"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm برای عرض یا ارتفاع یعنی تا انتهای تبلت."
+
+msgid "Try the pen here"
+msgstr "قلم را اینجا امتحان کنید"
+
+msgid "Turn the picture with the computer"
+msgstr "چرخاندن تصویر همراه با رایانه"
+
+msgid "Brightness follows the room"
+msgstr "روشنایی تابع نور اتاق"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "در اتاق تاریک صفحه کم‌نورتر می‌شود، اما هرگز روشن‌تر از مقداری که تنظیم کرده‌اید نمی‌شود."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "این دستگاه Thunderbolt مجاز شود؟"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "چنین دستگاهی می‌تواند همهٔ محتوای حافظه را بخواند. فقط چیزی را مجاز کنید که به آن اعتماد دارید."
+
+msgid "Once"
+msgstr "یک بار"
+
+msgid "Always"
+msgstr "همیشه"
+
+msgid "Allowed"
+msgstr "مجاز"
+
+msgid "Nothing was plugged in yet"
+msgstr "هنوز چیزی وصل نشده است"
+
+msgid "Printing"
+msgstr "در حال چاپ"
+
+msgid "Waiting to print"
+msgstr "در انتظار چاپ"
+
+msgid "The printer has no paper"
+msgstr "چاپگر کاغذ ندارد"
+
+msgid "Paper is stuck in the printer"
+msgstr "کاغذ در چاپگر گیر کرده است"
+
+msgid "The printer has no ink"
+msgstr "چاپگر جوهر ندارد"
+
+msgid "The printer is low on ink"
+msgstr "جوهر چاپگر رو به پایان است"
+
+msgid "The printer is open"
+msgstr "درِ چاپگر باز است"
+
+msgid "The printer does not answer"
+msgstr "چاپگر پاسخ نمی‌دهد"
+
+msgid "The printer needs you"
+msgstr "چاپگر به رسیدگی شما نیاز دارد"
+
+msgid "The printer is paused"
+msgstr "چاپگر متوقف شده است"
+
+msgid "Graphics cards"
+msgstr "کارت‌های گرافیک"
+
+msgid "Draws the desktop"
+msgstr "میزکار را ترسیم می‌کند"
+
+msgid "For games and large programs"
+msgstr "برای بازی‌ها و برنامه‌های سنگین"
+
+msgid "Appointments"
+msgstr "قرارها"
+
+msgid "New appointment"
+msgstr "قرار جدید"
+
+msgid "What is it?"
+msgstr "موضوع چیست؟"
+
+msgid "All day"
+msgstr "تمام روز"
+
+msgid "Begins"
+msgstr "شروع"
+
+msgid "Ends"
+msgstr "پایان"
+
+msgid "Nothing planned"
+msgstr "برنامه‌ای در کار نیست"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Remind me of appointments"
+msgstr "یادآوری قرارها"
+
+msgid "So long before"
+msgstr "چه مدت پیش از آن"
+
+msgid "Calendars from the web"
+msgstr "تقویم‌های وب"
+
+msgid "Address of a calendar"
+msgstr "نشانی تقویم"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "ساعتی یک بار خوانده می‌شود، اما نه در حالت صرفه‌جویی انرژی یا شبکهٔ پولی."
+
+msgid "There is no calendar at this address"
+msgstr "در این نشانی تقویمی نیست"
+
+msgid "Folder with calendars"
+msgstr "پوشهٔ تقویم‌ها"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "فایل‌های با پسوند .ics که در آن گذاشته شوند در تقویم نشان داده می‌شوند."
+
 msgid "It did not work: {}"
 msgstr "انجام نشد: {}"
 
@@ -999,9 +2397,6 @@ msgstr "این کار به Undora OS کامل، یعنی بستهٔ «undora»،
 
 msgid "Install"
 msgstr "نصب"
-
-msgid "Not now"
-msgstr "حالا نه"
 
 msgid "Installing {} …"
 msgstr "در حال نصب {} …"
@@ -1086,3 +2481,15 @@ msgstr "پیام سامانه"
 
 msgid "Choose a password first"
 msgstr "نخست گذرواژه‌ای برگزینید"
+
+msgid "A picture that is there already"
+msgstr "تصویری که از قبل هست"
+
+msgid "Take one with the camera"
+msgstr "گرفتن عکس با دوربین"
+
+msgid "Look into the camera…"
+msgstr "به دوربین نگاه کنید…"
+
+msgid "Once more"
+msgstr "یک بار دیگر"

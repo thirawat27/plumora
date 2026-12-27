@@ -10,12 +10,6 @@ msgstr "Reas"
 msgid "One at a time"
 msgstr "Ükshaaval"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Ekraani nurk näitab kõiki aknaid"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Liigutage kursor ülemisse vasakusse nurka."
-
 msgid "Faster pictures in games"
 msgstr "Kiirem pilt mängudes"
 
@@ -526,9 +520,6 @@ msgstr "Värviline raam"
 msgid "Number of workspaces"
 msgstr "Tööalade arv"
 
-msgid "Swipe with three fingers"
-msgstr "Libistus kolme sõrmega"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Seda muudab Super+T. Super+nooleklahvid liigutavad paigutatud akent, Super+F laseb selle hõljuma."
 
@@ -991,6 +982,1413 @@ msgstr "Ainult selles versioonis"
 msgid "Only in the file of today"
 msgstr "Ainult tänases failis"
 
+msgid "Font of titles"
+msgstr "Pealkirjade font"
+
+msgid "Font of documents"
+msgstr "Dokumentide font"
+
+msgid "Font of code and the terminal"
+msgstr "Koodi ja terminali font"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Avatud terminal säilitab oma fondi, kuni avate uue."
+
+msgid "As in the interface"
+msgstr "Nagu liideses"
+
+msgid "Smooth letters"
+msgstr "Silu tähed"
+
+msgid "In gray"
+msgstr "Halltoonides"
+
+msgid "In color"
+msgstr "Värviliselt"
+
+msgid "Fit letters to the pixels"
+msgstr "Sobita tähed pikslitega"
+
+msgid "Slightly"
+msgstr "Veidi"
+
+msgid "Fully"
+msgstr "Täielikult"
+
+msgid "Order of the colors in a pixel"
+msgstr "Värvide järjekord pikslis"
+
+msgid "Kind of movement"
+msgstr "Liikumise laad"
+
+msgid "Calm"
+msgstr "Rahulik"
+
+msgid "Usual"
+msgstr "Tavaline"
+
+msgid "Lively"
+msgstr "Elav"
+
+msgid "Speed of movement"
+msgstr "Liikumise kiirus"
+
+msgid "Icons"
+msgstr "Ikoonid"
+
+msgid "Shape of the pointer"
+msgstr "Kursori kuju"
+
+msgid "Look of programs"
+msgstr "Programmide välimus"
+
+msgid "Add from a file"
+msgstr "Lisa failist"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikoonid, kursorid ja programmide välimused, pakitud tar- või zip-failina."
+
+msgid "Nothing in this file can be added"
+msgstr "Sellest failist ei saa midagi lisada"
+
+msgid "Stretched"
+msgstr "Venitatud"
+
+msgid "Side by side"
+msgstr "Kõrvuti"
+
+msgid "Across all screens"
+msgstr "Üle kõigi ekraanide"
+
+msgid "Into a second color"
+msgstr "Üleminek teiseks värviks"
+
+msgid "Second color"
+msgstr "Teine värv"
+
+msgid "In random order"
+msgstr "Juhuslikus järjekorras"
+
+msgid "Another picture in the evening"
+msgstr "Õhtul teine pilt"
+
+msgid "On this screen"
+msgstr "Sellel ekraanil"
+
+msgid "All"
+msgstr "Kõik"
+
+msgid "As on all"
+msgstr "Nagu kõigil"
+
+msgid "Save this look as a file"
+msgstr "Salvesta see välimus failina"
+
+msgid "Take a look from a file"
+msgstr "Võta välimus failist"
+
+msgid "Stay awake"
+msgstr "Püsi ärkvel"
+
+msgid "Dim the screen after"
+msgstr "Hämarda ekraan pärast"
+
+msgid "When nobody is there"
+msgstr "Kui kedagi pole"
+
+msgid "Plugged in"
+msgstr "Vooluvõrgus"
+
+msgid "On battery"
+msgstr "Akutoitel"
+
+msgid "When the battery is almost empty"
+msgstr "Kui aku on peaaegu tühi"
+
+msgid "Hibernate"
+msgstr "Talveuni"
+
+msgid "Sleep, then hibernate"
+msgstr "Unerežiim, siis talveuni"
+
+msgid "Keyboard light"
+msgstr "Klaviatuuri valgustus"
+
+msgid "Programs in the background"
+msgstr "Taustal töötavad programmid"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Sellised programmid nagu vestlusrakendused näitavad siin, et töötavad. Mis ei mahu, on noole taga."
+
+msgid "Where each sign stands"
+msgstr "Iga märgi asukoht"
+
+msgid "On the bar"
+msgstr "Ribal"
+
+msgid "Behind the arrow"
+msgstr "Noole taga"
+
+msgid "No program shows a sign now"
+msgstr "Ükski programm ei näita praegu märki"
+
+msgid "This program does not answer"
+msgstr "See programm ei vasta"
+
+msgid "There is nothing in this menu"
+msgstr "Selles menüüs pole midagi"
+
+msgid "Places"
+msgstr "Asukohad"
+
+msgid "Recent files"
+msgstr "Hiljutised failid"
+
+msgid "Clear this list"
+msgstr "Tühjenda loend"
+
+msgid "Nothing here yet"
+msgstr "Siin pole veel midagi"
+
+msgid "New"
+msgstr "Uus"
+
+msgid "Add to favorites"
+msgstr "Lisa lemmikutesse"
+
+msgid "Remove from favorites"
+msgstr "Eemalda lemmikutest"
+
+msgid "Put on the desktop"
+msgstr "Pane töölauale"
+
+msgid "No longer open at login"
+msgstr "Ära ava enam sisselogimisel"
+
+msgid "Hide from the menu"
+msgstr "Peida menüüst"
+
+msgid "Show in the menu"
+msgstr "Näita menüüs"
+
+msgid "Hidden apps"
+msgstr "Peidetud rakendused"
+
+msgid "Remove this app"
+msgstr "Eemalda rakendus"
+
+msgid "Open with the other graphics card"
+msgstr "Ava teise graafikakaardiga"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Icon"
+msgstr "Ikoon"
+
+msgid "Command"
+msgstr "Käsk"
+
+msgid "Category"
+msgstr "Kategooria"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Undo all changes"
+msgstr "Võta kõik muudatused tagasi"
+
+msgid "Run a command"
+msgstr "Käivita käsk"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab täiendab, Ctrl+Enter käivitab terminalis."
+
+msgid "There is no program “{}”."
+msgstr "Programmi „{}“ pole."
+
+msgid "Show in its folder"
+msgstr "Näita kaustas"
+
+msgid "Open with {}"
+msgstr "Ava rakendusega {}"
+
+msgid "Remove from this list"
+msgstr "Eemalda sellest loendist"
+
+msgid "Width of the start menu"
+msgstr "Menüü Start laius"
+
+msgid "Height of the start menu"
+msgstr "Menüü Start kõrgus"
+
+msgid "Columns in the start menu"
+msgstr "Veerud menüüs Start"
+
+msgid "Icons in the start menu"
+msgstr "Ikoonid menüüs Start"
+
+msgid "Most used apps first"
+msgstr "Enim kasutatud rakendused ees"
+
+msgid "Favorites in the start menu"
+msgstr "Lemmikud menüüs Start"
+
+msgid "Categories in the start menu"
+msgstr "Kategooriad menüüs Start"
+
+msgid "Places in the start menu"
+msgstr "Asukohad menüüs Start"
+
+msgid "Recent files in the start menu"
+msgstr "Hiljutised failid menüüs Start"
+
+msgid "Title bars"
+msgstr "Tiitliribad"
+
+msgid "Workspaces"
+msgstr "Tööalad"
+
+msgid "Corners and gestures"
+msgstr "Nurgad ja žestid"
+
+msgid "Order of the buttons"
+msgstr "Nuppude järjekord"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Valige nupp ja liigutage seda nooltega või eemaldage."
+
+msgid "Double click on the title"
+msgstr "Topeltklõps tiitlil"
+
+msgid "Middle click on the title"
+msgstr "Keskklõps tiitlil"
+
+msgid "Right click on the title"
+msgstr "Paremklõps tiitlil"
+
+msgid "Wheel on the title"
+msgstr "Hiireratas tiitlil"
+
+msgid "Fill the screen"
+msgstr "Täida ekraan"
+
+msgid "Roll up"
+msgstr "Keri kokku"
+
+msgid "Put away"
+msgstr "Minimeeri"
+
+msgid "Behind the others"
+msgstr "Teiste taha"
+
+msgid "Always on top"
+msgstr "Alati peal"
+
+msgid "On all workspaces"
+msgstr "Kõigil tööaladel"
+
+msgid "Menu of the window"
+msgstr "Akna menüü"
+
+msgid "Move"
+msgstr "Teisalda"
+
+msgid "Change the size"
+msgstr "Muuda suurust"
+
+msgid "To another workspace"
+msgstr "Teisele tööalale"
+
+msgid "To the next screen"
+msgstr "Järgmisele ekraanile"
+
+msgid "Icon of the program"
+msgstr "Programmi ikoon"
+
+msgid "Key for moving a window anywhere"
+msgstr "Klahv akna liigutamiseks ükskõik kust"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Hoidke ja lohistage: vasak nupp liigutab akent, parem muudab suurust."
+
+msgid "Width of the edge for resizing"
+msgstr "Suuruse muutmise serva laius"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programmid ei saa ise ette tulla"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Selle asemel näitab riba, milline aken teid vajab."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab näitab"
+
+msgid "List"
+msgstr "Loend"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab käib läbi kõik tööalad"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab jääb sellele ekraanile"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ilmub pärast"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Ribal ainult selle tööala aknad"
+
+msgid "Names of the workspaces"
+msgstr "Tööalade nimed"
+
+msgid "The first one comes after the last"
+msgstr "Viimasele järgneb esimene"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Lohista aken küljele tööala vahetamiseks"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Hoidke akent hetke ekraani vasakus või paremas servas."
+
+msgid "The corners of the screen do something"
+msgstr "Ekraani nurgad teevad midagi"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Viige kursor nurka. Midagi ei juhtu, kui programm täidab ekraani."
+
+msgid "Corner"
+msgstr "Nurk"
+
+msgid "The pointer waits in the corner for"
+msgstr "Kursor ootab nurgas"
+
+msgid "Gestures on the touchpad"
+msgstr "Puuteplaadi žestid"
+
+msgid "Fingers"
+msgstr "Sõrmed"
+
+msgid "Swipe left"
+msgstr "Libistus vasakule"
+
+msgid "Swipe right"
+msgstr "Libistus paremale"
+
+msgid "Swipe up"
+msgstr "Libistus üles"
+
+msgid "Swipe down"
+msgstr "Libistus alla"
+
+msgid "Pinch together"
+msgstr "Sõrmed kokku"
+
+msgid "Spread apart"
+msgstr "Sõrmed laiali"
+
+msgid "Rest and hold"
+msgstr "Toeta ja hoia"
+
+msgid "Edge of the touchscreen"
+msgstr "Puuteekraani serv"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Libistage ühe sõrmega servast ekraanile."
+
+msgid "Show the desktop"
+msgstr "Näita töölauda"
+
+msgid "Next workspace"
+msgstr "Järgmine tööala"
+
+msgid "Previous workspace"
+msgstr "Eelmine tööala"
+
+msgid "Add a workspace"
+msgstr "Lisa tööala"
+
+msgid "Remove this workspace"
+msgstr "Eemalda see tööala"
+
+msgid "Sticky keys"
+msgstr "Kleepuvad klahvid"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt ja Windowsi klahv kehtivad pärast ühte vajutust järgmise klahvi jaoks. Kaks vajutust lukustavad, kolmas vabastab."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Küsi pärast viit Shifti vajutust"
+
+msgid "Turn on sticky keys?"
+msgstr "Kas lülitada sisse kleepuvad klahvid?"
+
+msgid "Turn on"
+msgstr "Lülita sisse"
+
+msgid "Not now"
+msgstr "Mitte praegu"
+
+msgid "Do not ask again"
+msgstr "Ära enam küsi"
+
+msgid "Slow keys"
+msgstr "Aeglased klahvid"
+
+msgid "Hold each key for"
+msgstr "Hoia iga klahvi"
+
+msgid "Ignore repeated presses"
+msgstr "Eira korduvaid vajutusi"
+
+msgid "Ignore the same key for"
+msgstr "Eira sama klahvi"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Näita Caps Locki ja Num Locki muutusi"
+
+msgid "Sounds for these keys"
+msgstr "Nende klahvide helid"
+
+msgid "Move the pointer with the number pad"
+msgstr "Liiguta kursorit numbriklahvistikuga"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Kui Num Lock on väljas: 5 klõpsab, + teeb topeltklõpsu, 0 hoiab all ja . laseb lahti. / * - valivad vasaku, keskmise või parema nupu."
+
+msgid "Speed with the number pad"
+msgstr "Kiirus numbriklahvistikuga"
+
+msgid "Time until full speed"
+msgstr "Aeg täiskiiruseni"
+
+msgid "Click by resting the pointer"
+msgstr "Klõps kursori paigalseismisel"
+
+msgid "Rest before the click"
+msgstr "Paigalseis enne klõpsu"
+
+msgid "Right click by holding the left button"
+msgstr "Paremklõps vasakut nuppu all hoides"
+
+msgid "Hold the button for"
+msgstr "Hoia nuppu all"
+
+msgid "Flash instead of a sound"
+msgstr "Heli asemel välgatus"
+
+msgid "Window title"
+msgstr "Akna pealkiri"
+
+msgid "Whole screen"
+msgstr "Terve ekraan"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl näitab, kus kursor on"
+
+msgid "Stronger and weaker"
+msgstr "Tugevam ja nõrgem"
+
+msgid "Magnification"
+msgstr "Suurendus"
+
+msgid "It magnifies"
+msgstr "Mida suurendatakse"
+
+msgid "Around the pointer"
+msgstr "Kursori ümbrus"
+
+msgid "Follow what is typed"
+msgstr "Järgi tipitavat"
+
+msgid "Click"
+msgstr "Klõps"
+
+msgid "Double click"
+msgstr "Topeltklõps"
+
+msgid "Right click"
+msgstr "Paremklõps"
+
+msgid "Drag"
+msgstr "Lohista"
+
+msgid "Move away"
+msgstr "Liiguta eemale"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Kaabelvõrk"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobiilne andmeside"
+
+msgid "Hotspot"
+msgstr "Kuumkoht"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Teised seadmed pääsevad internetti selle arvuti kaudu. Sel ajal lahkub see oma Wi-Fi-võrgust."
+
+msgid "Connect"
+msgstr "Ühenda"
+
+msgid "Disconnect"
+msgstr "Katkesta ühendus"
+
+msgid "Forget"
+msgstr "Unusta"
+
+msgid "Connecting…"
+msgstr "Ühendamine…"
+
+msgid "Almost there…"
+msgstr "Peaaegu valmis…"
+
+msgid "Hidden network"
+msgstr "Peidetud võrk"
+
+msgid "Name of the network"
+msgstr "Võrgu nimi"
+
+msgid "Search again"
+msgstr "Otsi uuesti"
+
+msgid "Searching…"
+msgstr "Otsimine…"
+
+msgid "No internet"
+msgstr "Internet puudub"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Arvuti on ühendatud, kuid võrk ei pääse internetti."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "See võrk nõuab enne veebilehel sisselogimist."
+
+msgid "Open the login page"
+msgstr "Ava sisselogimisleht"
+
+msgid "Saved"
+msgstr "Salvestatud"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Sellel võrgul pole parooli. Läheduses olijad võivad saadetavat lugeda."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "See võrk vajab ettevõtte või kooli kontot. Sisestage see võrgu üksikasjades."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Selle võrgu kaitse on aegunud ja kergesti murtav. Selle saab seadistada ainult võrgu üksikasjades."
+
+msgid "Network details"
+msgstr "Võrgu üksikasjad"
+
+msgid "The connection did not work. Try again."
+msgstr "Ühendus ei õnnestunud. Proovige uuesti."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Võrk lükkas selle arvuti tagasi. Parool võib olla vale või võrk liiga kaugel."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Võrk ei vasta. Ruuteri taaskäivitamine võib aidata."
+
+msgid "This network is not nearby any more."
+msgstr "See võrk pole enam läheduses."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Teil pole õigust seda muuta. Küsige selle arvuti haldajalt."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Võrguteenus ei vasta. Proovige hetke pärast uuesti."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Siin ei saa võrke valida, sest NetworkManager selles arvutis ei tööta."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Selles arvutis pole Wi-Fi-d."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Arvuti klahv või lüliti on Wi-Fi välja lülitanud."
+
+msgid "The password has at least 8 characters."
+msgstr "Paroolis on vähemalt 8 märki."
+
+msgid "No cable"
+msgstr "Kaabel puudub"
+
+msgid "All networks"
+msgstr "Kõik võrgud"
+
+msgid "No networks nearby"
+msgstr "Läheduses pole võrke"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "See VPN küsib parooli viisil, mida siin ei saa näidata. Salvestage parool võrgu üksikasjades ja lülitage VPN uuesti sisse."
+
+msgid "Private key"
+msgstr "Privaatvõti"
+
+msgid "Password of the certificate"
+msgstr "Sertifikaadi parool"
+
+msgid "Show the password"
+msgstr "Näita parooli"
+
+msgid "Cancel"
+msgstr "Loobu"
+
+msgid "Back"
+msgstr "Tagasi"
+
+msgid "My shortcuts"
+msgstr "Minu kiirklahvid"
+
+msgid "New shortcut"
+msgstr "Uus kiirklahv"
+
+msgid "Press the new keys"
+msgstr "Vajutage uusi klahve"
+
+msgid "Esc cancels."
+msgstr "Esc tühistab."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Valige siin allhoitavad klahvid, seejärel vajutage viimast."
+
+msgid "Used by: {}"
+msgstr "Kasutab: {}"
+
+msgid "Take over"
+msgstr "Võta üle"
+
+msgid "Other keys"
+msgstr "Teised klahvid"
+
+msgid "Use anyway"
+msgstr "Kasuta ikkagi"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Paljud rakendused kasutavad neid klahve ise. Need ei saa neid enam."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "See klahv on tippimiseks. Hoidke koos sellega Ctrl, Alt või Super all."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 kuni F12 kuuluvad süsteemile. Need on väljapääs, kui ekraan hangub."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Need klahvid vahetavad klaviatuuri keelt. Selleks on teised klahvid lehel Klaviatuur."
+
+msgid "Change"
+msgstr "Muuda"
+
+msgid "Remove"
+msgstr "Eemalda"
+
+msgid "Add other keys"
+msgstr "Lisa teised klahvid"
+
+msgid "Set back to"
+msgstr "Taasta väärtus:"
+
+msgid "Set all shortcuts back"
+msgstr "Taasta kõik kiirklahvid"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Töölaua klahvid on siis nagu esimesel päeval. Minu kiirklahvid jäävad alles, kui nende klahvid on vabad."
+
+msgid "Open an app"
+msgstr "Ava rakendus"
+
+msgid "Open a page or turn a switch"
+msgstr "Ava leht või lülita lüliti"
+
+msgid "Such as: firefox --private-window"
+msgstr "Näiteks: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Sellist programmi selles arvutis pole."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Fail ~/.config/labwc/rc.xml on teie oma, seega siin tehtud muudatused ei kehti."
+
+msgid "Louder"
+msgstr "Valjemaks"
+
+msgid "Quieter"
+msgstr "Vaiksemaks"
+
+msgid "Sound off or on"
+msgstr "Heli välja või sisse"
+
+msgid "Play or pause"
+msgstr "Esita või peata"
+
+msgid "Pause"
+msgstr "Paus"
+
+msgid "Next track"
+msgstr "Järgmine pala"
+
+msgid "Previous track"
+msgstr "Eelmine pala"
+
+msgid "Brighter screen"
+msgstr "Heledam ekraan"
+
+msgid "Darker screen"
+msgstr "Tumedam ekraan"
+
+msgid "Previous window"
+msgstr "Eelmine aken"
+
+msgid "Screenshot of the whole screen"
+msgstr "Kuvatõmmis kogu ekraanist"
+
+msgid "Show the window put aside"
+msgstr "Näita kõrvale pandud akent"
+
+msgid "Calculator"
+msgstr "Kalkulaator"
+
+msgid "Documents"
+msgstr "Dokumendid"
+
+msgid "Spreadsheets"
+msgstr "Arvutustabelid"
+
+msgid "Presentations"
+msgstr "Esitlused"
+
+msgid "Source code"
+msgstr "Lähtekood"
+
+msgid "Files open with"
+msgstr "Failide avamine"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Need käivituvad sisselogimisel. Lülitage välja, mida te ei vaja: arvuti on kiiremini valmis."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Töölaud teeb seda ise, seega jääb see välja"
+
+msgid "From the system"
+msgstr "Süsteemist"
+
+msgid "Wait before it starts"
+msgstr "Oota enne käivitumist"
+
+msgid "Start now"
+msgstr "Käivita kohe"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Mis on ühendatud"
+
+msgid "When a USB drive comes"
+msgstr "USB-mäluseadme ühendamisel"
+
+msgid "When a memory card comes"
+msgstr "Mälukaardi sisestamisel"
+
+msgid "When a disc comes"
+msgstr "Plaadi sisestamisel"
+
+msgid "When a camera comes"
+msgstr "Kaamera ühendamisel"
+
+msgid "When a phone or player comes"
+msgstr "Telefoni või pleieri ühendamisel"
+
+msgid "Open the folder"
+msgstr "Ava kaust"
+
+msgid "Do nothing"
+msgstr "Ära tee midagi"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "See on ühendatud. Kas soovite selle avada?"
+
+msgid "You can take it out now."
+msgstr "Võite selle nüüd välja võtta."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Seda kasutab veel {}. Sulgege see ja proovige uuesti."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Mõni programm kasutab seda veel. Sulgege selle failid ja proovige uuesti."
+
+msgid "Please wait, leave it in"
+msgstr "Palun oodake, ärge eemaldage"
+
+msgid "Locked with a password"
+msgstr "Parooliga lukustatud"
+
+msgid "Password for {}"
+msgstr "Parool: {}"
+
+msgid "It could not be opened."
+msgstr "Seda ei saanud avada."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Seda ei saanud väljutada. Jätke see sisse ja proovige uuesti."
+
+msgid "USB drive"
+msgstr "USB-mäluseade"
+
+msgid "Memory card"
+msgstr "Mälukaart"
+
+msgid "Disc"
+msgstr "Plaat"
+
+msgid "Camera"
+msgstr "Kaamera"
+
+msgid "Phone or player"
+msgstr "Telefon või pleier"
+
+msgid "Cut"
+msgstr "Lõika"
+
+msgid "Paste"
+msgstr "Kleebi"
+
+msgid "Select all"
+msgstr "Vali kõik"
+
+msgid "New folder"
+msgstr "Uus kaust"
+
+msgid "New document"
+msgstr "Uus dokument"
+
+msgid "Empty document"
+msgstr "Tühi dokument"
+
+msgid "Sort by"
+msgstr "Sortimise alus"
+
+msgid "Kind"
+msgstr "Liik"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Keep the icons sorted"
+msgstr "Hoia ikoonid sorditud"
+
+msgid "Close the gaps"
+msgstr "Sulge tühikud"
+
+msgid "Delete forever"
+msgstr "Kustuta jäädavalt"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}“ kustutatakse. Seda ei saa tagasi võtta."
+
+msgid "There is no trash for this place."
+msgstr "Selle koha jaoks pole prügikasti."
+
+msgid "{} and more: {}"
+msgstr "{} ja veel: {}"
+
+msgid "This name is already there"
+msgstr "See nimi on juba olemas"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nAsendamisel läheb vana prügikasti."
+
+msgid "Keep both"
+msgstr "Säilita mõlemad"
+
+msgid "Replace"
+msgstr "Asenda"
+
+msgid "Skip"
+msgstr "Jäta vahele"
+
+msgid "Copying …"
+msgstr "Kopeerimine …"
+
+msgid "Moving …"
+msgstr "Teisaldamine …"
+
+msgid "This did not work"
+msgstr "See ei õnnestunud"
+
+msgid "You do not have the right to do this."
+msgstr "Teil pole selleks õigust."
+
+msgid "The disk is full."
+msgstr "Ketas on täis."
+
+msgid "It is no longer there."
+msgstr "Seda pole enam seal."
+
+msgid "A folder cannot go into itself."
+msgstr "Kaust ei saa minna iseendasse."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "See ei sobi nimeks. Nimi ei tohi olla tühi ega sisaldada märki „/“."
+
+msgid "{} more"
+msgstr "Veel {}"
+
+msgid "Drives and USB sticks"
+msgstr "Kettad ja USB-pulgad"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Need on töölaual failide kõrval."
+
+msgid "Screen with the icons"
+msgstr "Ikoonidega ekraan"
+
+msgid "Show messages with mako"
+msgstr "Näita teateid makoga"
+
+msgid "Numbers on the icons of programs"
+msgstr "Numbrid programmide ikoonidel"
+
+msgid "Do not disturb at set times"
+msgstr "Ära sega määratud aegadel"
+
+msgid "Starts at"
+msgstr "Algab kell"
+
+msgid "Ends at"
+msgstr "Lõpeb kell"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ära sega ekraani jagamise ajal"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ära sega, kui programm täidab ekraani"
+
+msgid "Every program that sends something appears here."
+msgstr "Siin kuvatakse iga programm, mis midagi saadab."
+
+msgid "Allow messages"
+msgstr "Luba teated"
+
+msgid "Show on the screen"
+msgstr "Näita ekraanil"
+
+msgid "Play a sound"
+msgstr "Esita heli"
+
+msgid "Show the text on the lock screen"
+msgstr "Näita teksti lukustuskuval"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Näita ka režiimis „Ära sega“"
+
+msgid "Only in the list"
+msgstr "Ainult loendis"
+
+msgid "Now"
+msgstr "Praegu"
+
+msgid "{} min ago"
+msgstr "{} min tagasi"
+
+msgid "{} h ago"
+msgstr "{} t tagasi"
+
+msgid "Remove all"
+msgstr "Eemalda kõik"
+
+msgid "Reply"
+msgstr "Vasta"
+
+msgid "Send"
+msgstr "Saada"
+
+msgid "Louder than 100 %"
+msgstr "Valjem kui 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Sobib vaiksetele salvestistele. Teised võivad kõlada teravalt."
+
+msgid "Balance left and right"
+msgstr "Vasaku ja parema tasakaal"
+
+msgid "Connector"
+msgstr "Pistik"
+
+msgid "Test the speakers"
+msgstr "Testi kõlareid"
+
+msgid "Front left"
+msgstr "Eesmine vasak"
+
+msgid "Front right"
+msgstr "Eesmine parem"
+
+msgid "Center"
+msgstr "Keskmine"
+
+msgid "Bass"
+msgstr "Bass"
+
+msgid "Side left"
+msgstr "Külgmine vasak"
+
+msgid "Side right"
+msgstr "Külgmine parem"
+
+msgid "Back left"
+msgstr "Tagumine vasak"
+
+msgid "Back right"
+msgstr "Tagumine parem"
+
+msgid "What it hears now"
+msgstr "Mida see praegu kuuleb"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Kuidas seade töötab: mikrofoniga või ilma või HDMI kaudu."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Praegu esitavad või salvestavad rakendused. Klõps valib neist ühele teise seadme."
+
+msgid "Like all others"
+msgstr "Nagu kõik teised"
+
+msgid "The sound does not answer"
+msgstr "Heli ei vasta"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ei tööta. Tavaliselt käivitub see sisselogimisel ja see leht uueneb kohe, kui see on olemas."
+
+msgid "Sound of a notification"
+msgstr "Teate heli"
+
+msgid "Sound at login"
+msgstr "Sisselogimise heli"
+
+msgid "Sound at logout"
+msgstr "Väljalogimise heli"
+
+msgid "Sound when plugged in"
+msgstr "Seadme ühendamise heli"
+
+msgid "Sound when pulled out"
+msgstr "Seadme eemaldamise heli"
+
+msgid "Sound of an empty battery"
+msgstr "Tühja aku heli"
+
+msgid "Sound of a screenshot"
+msgstr "Kuvatõmmise heli"
+
+msgid "Sound of louder and quieter"
+msgstr "Helitugevuse muutmise heli"
+
+msgid "Sound of the timer"
+msgstr "Taimeri heli"
+
+msgid "Usual sound"
+msgstr "Tavaline heli"
+
+msgid "No sound"
+msgstr "Heli puudub"
+
+msgid "Choose a file"
+msgstr "Vali fail"
+
+msgid "{} uses the microphone"
+msgstr "{} kasutab mikrofoni"
+
+msgid "{} uses the camera"
+msgstr "{} kasutab kaamerat"
+
+msgid "Position in the song"
+msgstr "Koht loos"
+
+msgid "Time to think again before the end"
+msgstr "Aeg enne lõpetamist järele mõelda"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Enne arvuti väljalülitamist, taaskäivitamist ja väljalogimist. Väärtusega 0 toimub see kohe."
+
+msgid "Shut the computer down?"
+msgstr "Kas lülitada arvuti välja?"
+
+msgid "Restart the computer?"
+msgstr "Kas taaskäivitada arvuti?"
+
+msgid "Log out?"
+msgstr "Kas logida välja?"
+
+msgid "By itself in {} s"
+msgstr "Iseenesest {} s pärast"
+
+msgid "The programs are closing…"
+msgstr "Programmid suletakse…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Need on veel avatud. Neis võib olla salvestamata asju."
+
+msgid "Something still works and asks to wait."
+msgstr "Midagi veel töötab ja palub oodata."
+
+msgid "Do it anyway"
+msgstr "Tee ikkagi"
+
+msgid "Stay"
+msgstr "Jää siia"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Taaskäivita püsivara seadetesse"
+
+msgid "Restart into {}"
+msgstr "Taaskäivita: {}"
+
+msgid "Switch to another person"
+msgstr "Lülitu teisele kasutajale"
+
+msgid "Copy a report about this computer"
+msgstr "Kopeeri aruanne selle arvuti kohta"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Riistvara ja versioonid neile, kes teid aitavad. Selles pole nimesid, seerianumbreid ega aadresse."
+
+msgid "Copied"
+msgstr "Kopeeritud"
+
+msgid "Weak"
+msgstr "Nõrk"
+
+msgid "Fair"
+msgstr "Rahuldav"
+
+msgid "Good"
+msgstr "Hea"
+
+msgid "Strong"
+msgstr "Tugev"
+
+msgid "Touchpad"
+msgstr "Puuteplaat"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Puuteplaat väljas, kui hiir on ühendatud"
+
+msgid "Speed of the touchpad"
+msgstr "Puuteplaadi kiirus"
+
+msgid "Faster with a quick finger"
+msgstr "Kiirem kiire sõrmega"
+
+msgid "Page follows the fingers"
+msgstr "Lehekülg järgib sõrmi"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Puuteplaadi kerimiskiirus"
+
+msgid "Scroll with"
+msgstr "Kerimine"
+
+msgid "Two fingers"
+msgstr "Kahe sõrmega"
+
+msgid "The edge"
+msgstr "Servast"
+
+msgid "Right click on the touchpad"
+msgstr "Paremklõps puuteplaadil"
+
+msgid "In the corner"
+msgstr "Nurgas"
+
+msgid "Tap, then hold to drag"
+msgstr "Puuduta ja hoia lohistamiseks"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Lohistamine jätkub, kui sõrm tõstetakse"
+
+msgid "Distance before dragging starts"
+msgstr "Vahemaa enne lohistamise algust"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Keri liigutades, keskmine nupp all"
+
+msgid "The touchscreen is"
+msgstr "Puuteekraan on"
+
+msgid "Pen and tablet"
+msgstr "Pliiats ja joonistuslaud"
+
+msgid "The pen writes on"
+msgstr "Pliiats kirjutab"
+
+msgid "Tablet for the left hand"
+msgstr "Joonistuslaud vasakule käele"
+
+msgid "Pressure for a thick line"
+msgstr "Surve jämeda joone jaoks"
+
+msgid "Light"
+msgstr "Kerge"
+
+msgid "Lower button of the pen"
+msgstr "Pliiatsi alumine nupp"
+
+msgid "Upper button of the pen"
+msgstr "Pliiatsi ülemine nupp"
+
+msgid "Middle click"
+msgstr "Keskklõps"
+
+msgid "The pen moves like a mouse"
+msgstr "Pliiats liigub nagu hiir"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Pliiatsi kiirus hiirena"
+
+msgid "Unused at the left"
+msgstr "Vasakult kasutamata"
+
+msgid "Unused at the top"
+msgstr "Ülalt kasutamata"
+
+msgid "Width in use"
+msgstr "Kasutatav laius"
+
+msgid "Height in use"
+msgstr "Kasutatav kõrgus"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm laiuse või kõrguse puhul tähendab joonistuslaua servani."
+
+msgid "Try the pen here"
+msgstr "Proovige pliiatsit siin"
+
+msgid "Turn the picture with the computer"
+msgstr "Pööra pilti koos arvutiga"
+
+msgid "Brightness follows the room"
+msgstr "Heledus järgib ruumi valgust"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Pimedas ruumis muutub ekraan tumedamaks, kuid mitte kunagi heledamaks, kui olete seadnud."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Kas lubada see Thunderbolt-seade?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Selline seade saab lugeda kõike mälus olevat. Lubage ainult see, mida usaldate."
+
+msgid "Once"
+msgstr "Üks kord"
+
+msgid "Always"
+msgstr "Alati"
+
+msgid "Allowed"
+msgstr "Lubatud"
+
+msgid "Nothing was plugged in yet"
+msgstr "Midagi pole veel ühendatud"
+
+msgid "Printing"
+msgstr "Printimine"
+
+msgid "Waiting to print"
+msgstr "Ootab printimist"
+
+msgid "The printer has no paper"
+msgstr "Printeris pole paberit"
+
+msgid "Paper is stuck in the printer"
+msgstr "Paber on printerisse kinni jäänud"
+
+msgid "The printer has no ink"
+msgstr "Printeris pole tinti"
+
+msgid "The printer is low on ink"
+msgstr "Printeris on tint lõppemas"
+
+msgid "The printer is open"
+msgstr "Printer on avatud"
+
+msgid "The printer does not answer"
+msgstr "Printer ei vasta"
+
+msgid "The printer needs you"
+msgstr "Printer vajab teid"
+
+msgid "The printer is paused"
+msgstr "Printer on peatatud"
+
+msgid "Graphics cards"
+msgstr "Graafikakaardid"
+
+msgid "Draws the desktop"
+msgstr "Joonistab töölaua"
+
+msgid "For games and large programs"
+msgstr "Mängudele ja suurtele programmidele"
+
+msgid "Appointments"
+msgstr "Kohtumised"
+
+msgid "New appointment"
+msgstr "Uus kohtumine"
+
+msgid "What is it?"
+msgstr "Millega on tegu?"
+
+msgid "All day"
+msgstr "Terve päev"
+
+msgid "Begins"
+msgstr "Algus"
+
+msgid "Ends"
+msgstr "Lõpp"
+
+msgid "Nothing planned"
+msgstr "Midagi pole plaanis"
+
+msgid "Add"
+msgstr "Lisa"
+
+msgid "Remind me of appointments"
+msgstr "Tuleta kohtumisi meelde"
+
+msgid "So long before"
+msgstr "Kui palju varem"
+
+msgid "Calendars from the web"
+msgstr "Veebikalendrid"
+
+msgid "Address of a calendar"
+msgstr "Kalendri aadress"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Loetakse kord tunnis, kuid mitte energiasäästu ajal ega tasulises võrgus."
+
+msgid "There is no calendar at this address"
+msgstr "Sellel aadressil pole kalendrit"
+
+msgid "Folder with calendars"
+msgstr "Kalendrite kaust"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Sinna pandud .ics-laiendiga failid kuvatakse kalendris."
+
 msgid "It did not work: {}"
 msgstr "See ei õnnestunud: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Selleks on vaja tervet Undora OS-i, paketti „undora“. Siia on paigal
 
 msgid "Install"
 msgstr "Paigalda"
-
-msgid "Not now"
-msgstr "Mitte praegu"
 
 msgid "Installing {} …"
 msgstr "Paigaldamine: {} …"
@@ -1086,3 +2481,15 @@ msgstr "Mida süsteem teatab"
 
 msgid "Choose a password first"
 msgstr "Esmalt valige parool"
+
+msgid "A picture that is there already"
+msgstr "Juba olemasolev pilt"
+
+msgid "Take one with the camera"
+msgstr "Tee kaameraga pilt"
+
+msgid "Look into the camera…"
+msgstr "Vaadake kaamerasse…"
+
+msgid "Once more"
+msgstr "Veel kord"

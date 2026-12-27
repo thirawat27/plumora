@@ -10,12 +10,6 @@ msgstr "Yan yana"
 msgid "One at a time"
 msgstr "Tek tek"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Ekranın köşesi tüm pencereleri açsın"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "İşaretçiyi sol üst köşeye götürün."
-
 msgid "Faster pictures in games"
 msgstr "Oyunlarda daha hızlı görüntü"
 
@@ -526,9 +520,6 @@ msgstr "Renkli çerçeve"
 msgid "Number of workspaces"
 msgstr "Çalışma alanı sayısı"
 
-msgid "Swipe with three fingers"
-msgstr "Üç parmakla kaydır"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T bunu değiştirir. Super+ok tuşları düzenlenmiş pencereyi taşır, Super+F pencereyi yüzdürür."
 
@@ -991,6 +982,1413 @@ msgstr "Yalnız bu sürümde"
 msgid "Only in the file of today"
 msgstr "Yalnız bugünkü dosyada"
 
+msgid "Font of titles"
+msgstr "Başlık yazı tipi"
+
+msgid "Font of documents"
+msgstr "Belge yazı tipi"
+
+msgid "Font of code and the terminal"
+msgstr "Kod ve uçbirim yazı tipi"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Açık olan uçbirim, yenisini açana kadar yazı tipini korur."
+
+msgid "As in the interface"
+msgstr "Arayüzdeki gibi"
+
+msgid "Smooth letters"
+msgstr "Yazıları yumuşat"
+
+msgid "In gray"
+msgstr "Gri tonlarda"
+
+msgid "In color"
+msgstr "Renkli"
+
+msgid "Fit letters to the pixels"
+msgstr "Harfleri piksellere oturt"
+
+msgid "Slightly"
+msgstr "Hafif"
+
+msgid "Fully"
+msgstr "Tam"
+
+msgid "Order of the colors in a pixel"
+msgstr "Pikseldeki renk sırası"
+
+msgid "Kind of movement"
+msgstr "Hareket türü"
+
+msgid "Calm"
+msgstr "Sakin"
+
+msgid "Usual"
+msgstr "Olağan"
+
+msgid "Lively"
+msgstr "Canlı"
+
+msgid "Speed of movement"
+msgstr "Hareket hızı"
+
+msgid "Icons"
+msgstr "Simgeler"
+
+msgid "Shape of the pointer"
+msgstr "İşaretçi şekli"
+
+msgid "Look of programs"
+msgstr "Programların görünümü"
+
+msgid "Add from a file"
+msgstr "Dosyadan ekle"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Programlar için simgeler, işaretçiler ve görünümler; tar veya zip paketi."
+
+msgid "Nothing in this file can be added"
+msgstr "Bu dosyada eklenebilecek bir şey yok"
+
+msgid "Stretched"
+msgstr "Esnetilmiş"
+
+msgid "Side by side"
+msgstr "Yan yana"
+
+msgid "Across all screens"
+msgstr "Tüm ekranlara yayılmış"
+
+msgid "Into a second color"
+msgstr "İkinci renge geçiş"
+
+msgid "Second color"
+msgstr "İkinci renk"
+
+msgid "In random order"
+msgstr "Rastgele sırada"
+
+msgid "Another picture in the evening"
+msgstr "Akşam başka resim"
+
+msgid "On this screen"
+msgstr "Bu ekranda"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "As on all"
+msgstr "Tümündeki gibi"
+
+msgid "Save this look as a file"
+msgstr "Bu görünümü dosyaya kaydet"
+
+msgid "Take a look from a file"
+msgstr "Dosyadan görünüm al"
+
+msgid "Stay awake"
+msgstr "Uyanık kal"
+
+msgid "Dim the screen after"
+msgstr "Ekranı kısma süresi"
+
+msgid "When nobody is there"
+msgstr "Kimse yokken"
+
+msgid "Plugged in"
+msgstr "Prize takılıyken"
+
+msgid "On battery"
+msgstr "Pille"
+
+msgid "When the battery is almost empty"
+msgstr "Pil bitmek üzereyken"
+
+msgid "Hibernate"
+msgstr "Hazırda beklet"
+
+msgid "Sleep, then hibernate"
+msgstr "Uyku, sonra hazırda bekletme"
+
+msgid "Keyboard light"
+msgstr "Klavye ışığı"
+
+msgid "Programs in the background"
+msgstr "Arka plandaki programlar"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Sohbet gibi programlar çalıştıklarını burada gösterir. Sığmayanlar okun arkasındadır."
+
+msgid "Where each sign stands"
+msgstr "Her simgenin yeri"
+
+msgid "On the bar"
+msgstr "Çubukta"
+
+msgid "Behind the arrow"
+msgstr "Okun arkasında"
+
+msgid "No program shows a sign now"
+msgstr "Şu anda simge gösteren program yok"
+
+msgid "This program does not answer"
+msgstr "Bu program yanıt vermiyor"
+
+msgid "There is nothing in this menu"
+msgstr "Bu menüde bir şey yok"
+
+msgid "Places"
+msgstr "Yerler"
+
+msgid "Recent files"
+msgstr "Son dosyalar"
+
+msgid "Clear this list"
+msgstr "Bu listeyi temizle"
+
+msgid "Nothing here yet"
+msgstr "Henüz burada bir şey yok"
+
+msgid "New"
+msgstr "Yeni"
+
+msgid "Add to favorites"
+msgstr "Favorilere ekle"
+
+msgid "Remove from favorites"
+msgstr "Favorilerden çıkar"
+
+msgid "Put on the desktop"
+msgstr "Masaüstüne koy"
+
+msgid "No longer open at login"
+msgstr "Oturum açılınca başlatma"
+
+msgid "Hide from the menu"
+msgstr "Menüden gizle"
+
+msgid "Show in the menu"
+msgstr "Menüde göster"
+
+msgid "Hidden apps"
+msgstr "Gizli uygulamalar"
+
+msgid "Remove this app"
+msgstr "Bu uygulamayı kaldır"
+
+msgid "Open with the other graphics card"
+msgstr "Diğer ekran kartıyla aç"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Icon"
+msgstr "Simge"
+
+msgid "Command"
+msgstr "Komut"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Undo all changes"
+msgstr "Tüm değişiklikleri geri al"
+
+msgid "Run a command"
+msgstr "Komut çalıştır"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab tamamlar, Ctrl+Enter uçbirimde çalıştırır."
+
+msgid "There is no program “{}”."
+msgstr "“{}” adlı bir program yok."
+
+msgid "Show in its folder"
+msgstr "Klasöründe göster"
+
+msgid "Open with {}"
+msgstr "{} ile aç"
+
+msgid "Remove from this list"
+msgstr "Bu listeden kaldır"
+
+msgid "Width of the start menu"
+msgstr "Başlat menüsünün genişliği"
+
+msgid "Height of the start menu"
+msgstr "Başlat menüsünün yüksekliği"
+
+msgid "Columns in the start menu"
+msgstr "Başlat menüsündeki sütunlar"
+
+msgid "Icons in the start menu"
+msgstr "Başlat menüsündeki simgeler"
+
+msgid "Most used apps first"
+msgstr "Çok kullanılan uygulamalar önde"
+
+msgid "Favorites in the start menu"
+msgstr "Başlat menüsünde favoriler"
+
+msgid "Categories in the start menu"
+msgstr "Başlat menüsünde kategoriler"
+
+msgid "Places in the start menu"
+msgstr "Başlat menüsünde yerler"
+
+msgid "Recent files in the start menu"
+msgstr "Başlat menüsünde son dosyalar"
+
+msgid "Title bars"
+msgstr "Başlık çubukları"
+
+msgid "Workspaces"
+msgstr "Çalışma alanları"
+
+msgid "Corners and gestures"
+msgstr "Köşeler ve hareketler"
+
+msgid "Order of the buttons"
+msgstr "Düğmelerin sırası"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Bir düğme seçin, sonra oklarla taşıyın veya kaldırın."
+
+msgid "Double click on the title"
+msgstr "Başlığa çift tıklama"
+
+msgid "Middle click on the title"
+msgstr "Başlığa orta tıklama"
+
+msgid "Right click on the title"
+msgstr "Başlığa sağ tıklama"
+
+msgid "Wheel on the title"
+msgstr "Başlıkta tekerlek"
+
+msgid "Fill the screen"
+msgstr "Ekranı kapla"
+
+msgid "Roll up"
+msgstr "Başlığa sar"
+
+msgid "Put away"
+msgstr "Simge durumuna al"
+
+msgid "Behind the others"
+msgstr "Diğerlerinin arkasına"
+
+msgid "Always on top"
+msgstr "Her zaman üstte"
+
+msgid "On all workspaces"
+msgstr "Tüm çalışma alanlarında"
+
+msgid "Menu of the window"
+msgstr "Pencere menüsü"
+
+msgid "Move"
+msgstr "Taşı"
+
+msgid "Change the size"
+msgstr "Boyutu değiştir"
+
+msgid "To another workspace"
+msgstr "Başka çalışma alanına"
+
+msgid "To the next screen"
+msgstr "Sonraki ekrana"
+
+msgid "Icon of the program"
+msgstr "Program simgesi"
+
+msgid "Key for moving a window anywhere"
+msgstr "Pencereyi her yerden taşıma tuşu"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Basılı tutup sürükleyin: sol düğme pencereyi taşır, sağ düğme boyutunu değiştirir."
+
+msgid "Width of the edge for resizing"
+msgstr "Boyutlandırma kenarının genişliği"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programlar kendiliğinden öne gelemesin"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Bunun yerine çubuk, hangi pencerenin sizi istediğini gösterir."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab görünümü"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab tüm çalışma alanlarını dolaşsın"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab bu ekranda kalsın"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab görünme gecikmesi"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Çubukta yalnız bu alanın pencereleri"
+
+msgid "Names of the workspaces"
+msgstr "Çalışma alanlarının adları"
+
+msgid "The first one comes after the last"
+msgstr "Sonuncudan sonra ilki gelsin"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Pencereyi yana sürükleyince alan değişsin"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Pencereyi ekranın sol veya sağ kenarında bir an tutun."
+
+msgid "The corners of the screen do something"
+msgstr "Ekran köşeleri bir iş yapsın"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "İşaretçiyi bir köşeye götürün. Bir program ekranı kaplarken hiçbir şey olmaz."
+
+msgid "Corner"
+msgstr "Köşe"
+
+msgid "The pointer waits in the corner for"
+msgstr "İşaretçinin köşede bekleme süresi"
+
+msgid "Gestures on the touchpad"
+msgstr "Dokunmatik yüzey hareketleri"
+
+msgid "Fingers"
+msgstr "Parmaklar"
+
+msgid "Swipe left"
+msgstr "Sola kaydırma"
+
+msgid "Swipe right"
+msgstr "Sağa kaydırma"
+
+msgid "Swipe up"
+msgstr "Yukarı kaydırma"
+
+msgid "Swipe down"
+msgstr "Aşağı kaydırma"
+
+msgid "Pinch together"
+msgstr "Parmakları yaklaştırma"
+
+msgid "Spread apart"
+msgstr "Parmakları açma"
+
+msgid "Rest and hold"
+msgstr "Koyup basılı tutma"
+
+msgid "Edge of the touchscreen"
+msgstr "Dokunmatik ekranın kenarı"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Bir parmağınızı kenardan ekranın içine kaydırın."
+
+msgid "Show the desktop"
+msgstr "Masaüstünü göster"
+
+msgid "Next workspace"
+msgstr "Sonraki çalışma alanı"
+
+msgid "Previous workspace"
+msgstr "Önceki çalışma alanı"
+
+msgid "Add a workspace"
+msgstr "Çalışma alanı ekle"
+
+msgid "Remove this workspace"
+msgstr "Bu çalışma alanını kaldır"
+
+msgid "Sticky keys"
+msgstr "Yapışkan tuşlar"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt ve Windows tuşu bir kez basınca sonraki tuş için geçerli olur. İki basış kilitler, üçüncüsü bırakır."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift’e beş kez basınca sor"
+
+msgid "Turn on sticky keys?"
+msgstr "Yapışkan tuşlar açılsın mı?"
+
+msgid "Turn on"
+msgstr "Aç"
+
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgid "Do not ask again"
+msgstr "Bir daha sorma"
+
+msgid "Slow keys"
+msgstr "Yavaş tuşlar"
+
+msgid "Hold each key for"
+msgstr "Her tuşu basılı tutma süresi"
+
+msgid "Ignore repeated presses"
+msgstr "Yinelenen basışları yok say"
+
+msgid "Ignore the same key for"
+msgstr "Aynı tuşu yok sayma süresi"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock veya Num Lock değişince göster"
+
+msgid "Sounds for these keys"
+msgstr "Bu tuşlar için sesler"
+
+msgid "Move the pointer with the number pad"
+msgstr "İşaretçiyi sayı tuşlarıyla hareket ettir"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock kapalıyken: 5 tıklar, + çift tıklar, 0 basılı tutar, . bırakır. / * - sol, orta veya sağ düğmeyi seçer."
+
+msgid "Speed with the number pad"
+msgstr "Sayı tuşlarıyla hız"
+
+msgid "Time until full speed"
+msgstr "Tam hıza ulaşma süresi"
+
+msgid "Click by resting the pointer"
+msgstr "İşaretçi durunca tıkla"
+
+msgid "Rest before the click"
+msgstr "Tıklamadan önce bekleme"
+
+msgid "Right click by holding the left button"
+msgstr "Sol düğmeyi basılı tutarak sağ tıkla"
+
+msgid "Hold the button for"
+msgstr "Düğmeyi basılı tutma süresi"
+
+msgid "Flash instead of a sound"
+msgstr "Ses yerine ekran yanıp sönsün"
+
+msgid "Window title"
+msgstr "Pencere başlığı"
+
+msgid "Whole screen"
+msgstr "Tüm ekran"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl işaretçinin yerini gösterir"
+
+msgid "Stronger and weaker"
+msgstr "Artır ve azalt"
+
+msgid "Magnification"
+msgstr "Büyütme oranı"
+
+msgid "It magnifies"
+msgstr "Büyütülen alan"
+
+msgid "Around the pointer"
+msgstr "İşaretçinin çevresi"
+
+msgid "Follow what is typed"
+msgstr "Yazılanı izle"
+
+msgid "Click"
+msgstr "Tıklama"
+
+msgid "Double click"
+msgstr "Çift tıklama"
+
+msgid "Right click"
+msgstr "Sağ tıklama"
+
+msgid "Drag"
+msgstr "Sürükle"
+
+msgid "Move away"
+msgstr "Uzaklaştır"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Kablolu ağ"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobil veri"
+
+msgid "Hotspot"
+msgstr "Erişim noktası"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Diğer cihazlar bu bilgisayar üzerinden internete çıkar. Bu sırada bilgisayar kendi Wi-Fi ağından ayrılır."
+
+msgid "Connect"
+msgstr "Bağlan"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
+
+msgid "Forget"
+msgstr "Unut"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "Almost there…"
+msgstr "Neredeyse tamam…"
+
+msgid "Hidden network"
+msgstr "Gizli ağ"
+
+msgid "Name of the network"
+msgstr "Ağın adı"
+
+msgid "Search again"
+msgstr "Yeniden ara"
+
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+msgid "No internet"
+msgstr "İnternet yok"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Bu bilgisayar bağlı, ama ağ internete erişemiyor."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Bu ağ önce bir web sayfasında oturum açmanızı istiyor."
+
+msgid "Open the login page"
+msgstr "Giriş sayfasını aç"
+
+msgid "Saved"
+msgstr "Kayıtlı"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Bu ağın parolası yok. Yakındaki başkaları gönderilenleri okuyabilir."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Bu ağ bir şirket veya okul hesabı ister. Hesabı ağ ayrıntılarında girin."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Bu ağın koruması eski ve kolayca kırılabilir. Yalnızca ağ ayrıntılarında kurulabilir."
+
+msgid "Network details"
+msgstr "Ağ ayrıntıları"
+
+msgid "The connection did not work. Try again."
+msgstr "Bağlantı kurulamadı. Yeniden deneyin."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Ağ bu bilgisayarı reddetti. Parola yanlış veya ağ çok uzakta olabilir."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Ağ yanıt vermiyor. Yönlendiriciyi yeniden başlatmak işe yarayabilir."
+
+msgid "This network is not nearby any more."
+msgstr "Bu ağ artık yakında değil."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Bunu değiştirme izniniz yok. Bu bilgisayardan sorumlu kişiye sorun."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Ağ hizmeti yanıt vermiyor. Biraz sonra yeniden deneyin."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Bu bilgisayarda NetworkManager çalışmadığı için burada ağ seçilemiyor."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Bu bilgisayarda Wi-Fi yok."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Bilgisayardaki bir tuş veya anahtar Wi-Fi’yi kapatmış."
+
+msgid "The password has at least 8 characters."
+msgstr "Parola en az 8 karakterdir."
+
+msgid "No cable"
+msgstr "Kablo yok"
+
+msgid "All networks"
+msgstr "Tüm ağlar"
+
+msgid "No networks nearby"
+msgstr "Yakında ağ yok"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Bu VPN parolasını burada gösterilemeyecek bir biçimde soruyor. Parolayı ağ ayrıntılarında kaydedip VPN’i yeniden açın."
+
+msgid "Private key"
+msgstr "Özel anahtar"
+
+msgid "Password of the certificate"
+msgstr "Sertifikanın parolası"
+
+msgid "Show the password"
+msgstr "Parolayı göster"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "My shortcuts"
+msgstr "Kısayollarım"
+
+msgid "New shortcut"
+msgstr "Yeni kısayol"
+
+msgid "Press the new keys"
+msgstr "Yeni tuşlara basın"
+
+msgid "Esc cancels."
+msgstr "Esc vazgeçer."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Basılı tutulacak tuşları burada seçip son tuşa basın."
+
+msgid "Used by: {}"
+msgstr "Kullanan: {}"
+
+msgid "Take over"
+msgstr "Devral"
+
+msgid "Other keys"
+msgstr "Başka tuşlar"
+
+msgid "Use anyway"
+msgstr "Yine de kullan"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Birçok uygulama bu tuşları kendi kullanır. Artık onlara ulaşmaz."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Bu tuş yazı yazmak içindir. Yanında Ctrl, Alt veya Super tuşunu basılı tutun."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 ile F12 arası sisteme aittir. Ekran takıldığında çıkış yolu bunlardır."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Bu tuşlar klavye dilini değiştirir. Klavye sayfasında bunun için başka tuşlar var."
+
+msgid "Change"
+msgstr "Değiştir"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Add other keys"
+msgstr "Başka tuş ekle"
+
+msgid "Set back to"
+msgstr "Şuna döndür:"
+
+msgid "Set all shortcuts back"
+msgstr "Tüm kısayolları sıfırla"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Masaüstü tuşları ilk günkü gibi olur. Kısayollarım, tuşları boştaysa kalır."
+
+msgid "Open an app"
+msgstr "Uygulama aç"
+
+msgid "Open a page or turn a switch"
+msgstr "Sayfa aç veya ayar değiştir"
+
+msgid "Such as: firefox --private-window"
+msgstr "Örneğin: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Bu bilgisayarda böyle bir program yok."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "~/.config/labwc/rc.xml dosyası size ait, bu yüzden burada yapılan değişiklikler geçerli olmaz."
+
+msgid "Louder"
+msgstr "Sesi aç"
+
+msgid "Quieter"
+msgstr "Sesi kıs"
+
+msgid "Sound off or on"
+msgstr "Sesi kapat veya aç"
+
+msgid "Play or pause"
+msgstr "Oynat veya duraklat"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Next track"
+msgstr "Sonraki parça"
+
+msgid "Previous track"
+msgstr "Önceki parça"
+
+msgid "Brighter screen"
+msgstr "Ekranı parlat"
+
+msgid "Darker screen"
+msgstr "Ekranı karart"
+
+msgid "Previous window"
+msgstr "Önceki pencere"
+
+msgid "Screenshot of the whole screen"
+msgstr "Tüm ekranın ekran görüntüsü"
+
+msgid "Show the window put aside"
+msgstr "Kenara alınan pencereyi göster"
+
+msgid "Calculator"
+msgstr "Hesap makinesi"
+
+msgid "Documents"
+msgstr "Belgeler"
+
+msgid "Spreadsheets"
+msgstr "Hesap tabloları"
+
+msgid "Presentations"
+msgstr "Sunumlar"
+
+msgid "Source code"
+msgstr "Kaynak kod"
+
+msgid "Files open with"
+msgstr "Dosyaların açılacağı uygulama"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Bunlar oturum açınca başlar. Gerekmeyenleri kapatın: bilgisayar daha çabuk hazır olur."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Masaüstü bunu kendisi yapar, bu yüzden kapalı kalır"
+
+msgid "From the system"
+msgstr "Sistemden"
+
+msgid "Wait before it starts"
+msgstr "Başlamadan önce bekle"
+
+msgid "Start now"
+msgstr "Şimdi başlat"
+
+msgid "{} s"
+msgstr "{} sn"
+
+msgid "What is plugged in"
+msgstr "Takılı olanlar"
+
+msgid "When a USB drive comes"
+msgstr "USB sürücü takılınca"
+
+msgid "When a memory card comes"
+msgstr "Bellek kartı takılınca"
+
+msgid "When a disc comes"
+msgstr "Disk takılınca"
+
+msgid "When a camera comes"
+msgstr "Kamera takılınca"
+
+msgid "When a phone or player comes"
+msgstr "Telefon veya oynatıcı takılınca"
+
+msgid "Open the folder"
+msgstr "Klasörü aç"
+
+msgid "Do nothing"
+msgstr "Hiçbir şey yapma"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Takıldı. Açmak ister misiniz?"
+
+msgid "You can take it out now."
+msgstr "Artık çıkarabilirsiniz."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} hâlâ kullanıyor. Kapatıp yeniden deneyin."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Bir program hâlâ kullanıyor. Dosyalarını kapatıp yeniden deneyin."
+
+msgid "Please wait, leave it in"
+msgstr "Lütfen bekleyin, çıkarmayın"
+
+msgid "Locked with a password"
+msgstr "Parolayla kilitli"
+
+msgid "Password for {}"
+msgstr "{} için parola"
+
+msgid "It could not be opened."
+msgstr "Açılamadı."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Çıkarılamadı. Takılı bırakıp yeniden deneyin."
+
+msgid "USB drive"
+msgstr "USB sürücü"
+
+msgid "Memory card"
+msgstr "Bellek kartı"
+
+msgid "Disc"
+msgstr "Disk"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Phone or player"
+msgstr "Telefon veya oynatıcı"
+
+msgid "Cut"
+msgstr "Kes"
+
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgid "Select all"
+msgstr "Tümünü seç"
+
+msgid "New folder"
+msgstr "Yeni klasör"
+
+msgid "New document"
+msgstr "Yeni belge"
+
+msgid "Empty document"
+msgstr "Boş belge"
+
+msgid "Sort by"
+msgstr "Sıralama ölçütü"
+
+msgid "Kind"
+msgstr "Tür"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Keep the icons sorted"
+msgstr "Simgeleri sıralı tut"
+
+msgid "Close the gaps"
+msgstr "Boşlukları kapat"
+
+msgid "Delete forever"
+msgstr "Kalıcı olarak sil"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” silinecek. Bu geri alınamaz."
+
+msgid "There is no trash for this place."
+msgstr "Bu yer için çöp kutusu yok."
+
+msgid "{} and more: {}"
+msgstr "{} ve diğerleri: {}"
+
+msgid "This name is already there"
+msgstr "Bu ad zaten var"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nDeğiştirirseniz eskisi çöpe gider."
+
+msgid "Keep both"
+msgstr "İkisini de tut"
+
+msgid "Replace"
+msgstr "Üzerine yaz"
+
+msgid "Skip"
+msgstr "Atla"
+
+msgid "Copying …"
+msgstr "Kopyalanıyor …"
+
+msgid "Moving …"
+msgstr "Taşınıyor …"
+
+msgid "This did not work"
+msgstr "İşlem başarısız oldu"
+
+msgid "You do not have the right to do this."
+msgstr "Bunu yapma yetkiniz yok."
+
+msgid "The disk is full."
+msgstr "Disk dolu."
+
+msgid "It is no longer there."
+msgstr "Artık orada değil."
+
+msgid "A folder cannot go into itself."
+msgstr "Bir klasör kendi içine konamaz."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Bu bir ad olamaz. Boş olmamalı ve “/” içermemeli."
+
+msgid "{} more"
+msgstr "{} tane daha"
+
+msgid "Drives and USB sticks"
+msgstr "Sürücüler ve USB bellekler"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Bunlar masaüstünde dosyaların yanında durur."
+
+msgid "Screen with the icons"
+msgstr "Simgelerin bulunduğu ekran"
+
+msgid "Show messages with mako"
+msgstr "Bildirimleri mako ile göster"
+
+msgid "Numbers on the icons of programs"
+msgstr "Program simgelerinde sayılar"
+
+msgid "Do not disturb at set times"
+msgstr "Belirli saatlerde rahatsız etme"
+
+msgid "Starts at"
+msgstr "Başlangıç saati"
+
+msgid "Ends at"
+msgstr "Bitiş saati"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ekran paylaşılırken rahatsız etme"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Bir program ekranı kaplarken rahatsız etme"
+
+msgid "Every program that sends something appears here."
+msgstr "Bir şey gönderen her program burada görünür."
+
+msgid "Allow messages"
+msgstr "Bildirimlere izin ver"
+
+msgid "Show on the screen"
+msgstr "Ekranda göster"
+
+msgid "Play a sound"
+msgstr "Ses çal"
+
+msgid "Show the text on the lock screen"
+msgstr "Metni kilit ekranında göster"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "“Rahatsız etme” sırasında da görünsün"
+
+msgid "Only in the list"
+msgstr "Yalnızca listede"
+
+msgid "Now"
+msgstr "Şimdi"
+
+msgid "{} min ago"
+msgstr "{} dk önce"
+
+msgid "{} h ago"
+msgstr "{} sa önce"
+
+msgid "Remove all"
+msgstr "Tümünü kaldır"
+
+msgid "Reply"
+msgstr "Yanıtla"
+
+msgid "Send"
+msgstr "Gönder"
+
+msgid "Louder than 100 %"
+msgstr "%100 üzeri ses"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Kısık kayıtlar için iyidir. Diğerleri bozuk duyulabilir."
+
+msgid "Balance left and right"
+msgstr "Sol ve sağ dengesi"
+
+msgid "Connector"
+msgstr "Bağlantı noktası"
+
+msgid "Test the speakers"
+msgstr "Hoparlörleri sına"
+
+msgid "Front left"
+msgstr "Ön sol"
+
+msgid "Front right"
+msgstr "Ön sağ"
+
+msgid "Center"
+msgstr "Orta"
+
+msgid "Bass"
+msgstr "Bas"
+
+msgid "Side left"
+msgstr "Yan sol"
+
+msgid "Side right"
+msgstr "Yan sağ"
+
+msgid "Back left"
+msgstr "Arka sol"
+
+msgid "Back right"
+msgstr "Arka sağ"
+
+msgid "What it hears now"
+msgstr "Şu anda duyduğu"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Cihazın çalışma biçimi: mikrofonlu veya mikrofonsuz, ya da HDMI üzerinden."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Şu anda ses çalan veya kaydeden uygulamalar. Tıklayarak biri için başka cihaz seçin."
+
+msgid "Like all others"
+msgstr "Diğerleri gibi"
+
+msgid "The sound does not answer"
+msgstr "Ses sistemi yanıt vermiyor"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire çalışmıyor. Genellikle oturum açılınca başlar; hazır olur olmaz bu sayfa güncellenir."
+
+msgid "Sound of a notification"
+msgstr "Bildirim sesi"
+
+msgid "Sound at login"
+msgstr "Oturum açma sesi"
+
+msgid "Sound at logout"
+msgstr "Oturum kapatma sesi"
+
+msgid "Sound when plugged in"
+msgstr "Cihaz takılma sesi"
+
+msgid "Sound when pulled out"
+msgstr "Cihaz çıkarılma sesi"
+
+msgid "Sound of an empty battery"
+msgstr "Pil bitti sesi"
+
+msgid "Sound of a screenshot"
+msgstr "Ekran görüntüsü sesi"
+
+msgid "Sound of louder and quieter"
+msgstr "Ses açma ve kısma sesi"
+
+msgid "Sound of the timer"
+msgstr "Zamanlayıcı sesi"
+
+msgid "Usual sound"
+msgstr "Varsayılan ses"
+
+msgid "No sound"
+msgstr "Sessiz"
+
+msgid "Choose a file"
+msgstr "Dosya seç"
+
+msgid "{} uses the microphone"
+msgstr "{} mikrofonu kullanıyor"
+
+msgid "{} uses the camera"
+msgstr "{} kamerayı kullanıyor"
+
+msgid "Position in the song"
+msgstr "Şarkıdaki konum"
+
+msgid "Time to think again before the end"
+msgstr "Bitirmeden önce düşünme süresi"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Bilgisayar kapanmadan veya yeniden başlamadan ve siz oturumu kapatmadan önce. 0 ise hemen olur."
+
+msgid "Shut the computer down?"
+msgstr "Bilgisayar kapatılsın mı?"
+
+msgid "Restart the computer?"
+msgstr "Bilgisayar yeniden başlatılsın mı?"
+
+msgid "Log out?"
+msgstr "Oturum kapatılsın mı?"
+
+msgid "By itself in {} s"
+msgstr "{} sn içinde kendiliğinden"
+
+msgid "The programs are closing…"
+msgstr "Programlar kapanıyor…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Bunlar hâlâ açık. Kaydedilmemiş bir şeyleri olabilir."
+
+msgid "Something still works and asks to wait."
+msgstr "Bir şey hâlâ çalışıyor ve beklemenizi istiyor."
+
+msgid "Do it anyway"
+msgstr "Yine de yap"
+
+msgid "Stay"
+msgstr "Kal"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Donanım yazılımı ayarlarıyla yeniden başlat"
+
+msgid "Restart into {}"
+msgstr "{} ile yeniden başlat"
+
+msgid "Switch to another person"
+msgstr "Başka kişiye geç"
+
+msgid "Copy a report about this computer"
+msgstr "Bu bilgisayarın raporunu kopyala"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Size yardım edenler için donanım ve sürümler. İçinde ad, seri numarası veya adres yoktur."
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Weak"
+msgstr "Zayıf"
+
+msgid "Fair"
+msgstr "Orta"
+
+msgid "Good"
+msgstr "İyi"
+
+msgid "Strong"
+msgstr "Güçlü"
+
+msgid "Touchpad"
+msgstr "Dokunmatik yüzey"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Fare varken dokunmatik yüzey kapalı"
+
+msgid "Speed of the touchpad"
+msgstr "Dokunmatik yüzey hızı"
+
+msgid "Faster with a quick finger"
+msgstr "Parmak hızlıyken daha hızlı"
+
+msgid "Page follows the fingers"
+msgstr "Sayfa parmakları izler"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Yüzeyde kaydırma hızı"
+
+msgid "Scroll with"
+msgstr "Kaydırma yöntemi"
+
+msgid "Two fingers"
+msgstr "İki parmak"
+
+msgid "The edge"
+msgstr "Kenar"
+
+msgid "Right click on the touchpad"
+msgstr "Yüzeyde sağ tıklama"
+
+msgid "In the corner"
+msgstr "Köşede"
+
+msgid "Tap, then hold to drag"
+msgstr "Dokun, basılı tutup sürükle"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Parmak kalkınca sürükleme sürsün"
+
+msgid "Distance before dragging starts"
+msgstr "Sürükleme başlamadan önceki mesafe"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Orta düğme basılıyken hareketle kaydır"
+
+msgid "The touchscreen is"
+msgstr "Dokunmatik ekran"
+
+msgid "Pen and tablet"
+msgstr "Kalem ve tablet"
+
+msgid "The pen writes on"
+msgstr "Kalemin yazdığı yer"
+
+msgid "Tablet for the left hand"
+msgstr "Sol el için tablet"
+
+msgid "Pressure for a thick line"
+msgstr "Kalın çizgi için basınç"
+
+msgid "Light"
+msgstr "Hafif"
+
+msgid "Lower button of the pen"
+msgstr "Kalemin alt düğmesi"
+
+msgid "Upper button of the pen"
+msgstr "Kalemin üst düğmesi"
+
+msgid "Middle click"
+msgstr "Orta tıklama"
+
+msgid "The pen moves like a mouse"
+msgstr "Kalem fare gibi hareket etsin"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Fare olarak kalem hızı"
+
+msgid "Unused at the left"
+msgstr "Solda kullanılmayan"
+
+msgid "Unused at the top"
+msgstr "Üstte kullanılmayan"
+
+msgid "Width in use"
+msgstr "Kullanılan genişlik"
+
+msgid "Height in use"
+msgstr "Kullanılan yükseklik"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Genişlik veya yükseklik için 0 mm, tabletin sonuna kadar demektir."
+
+msgid "Try the pen here"
+msgstr "Kalemi burada deneyin"
+
+msgid "Turn the picture with the computer"
+msgstr "Görüntü bilgisayarla dönsün"
+
+msgid "Brightness follows the room"
+msgstr "Parlaklık ortama uysun"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Karanlık odada ekran kısılır, ama hiçbir zaman ayarladığınızdan parlak olmaz."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Bu Thunderbolt cihazına izin verilsin mi?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Böyle bir cihaz bellekteki her şeyi okuyabilir. Yalnızca güvendiklerinize izin verin."
+
+msgid "Once"
+msgstr "Bir kez"
+
+msgid "Always"
+msgstr "Her zaman"
+
+msgid "Allowed"
+msgstr "İzinli"
+
+msgid "Nothing was plugged in yet"
+msgstr "Henüz bir şey takılmadı"
+
+msgid "Printing"
+msgstr "Yazdırılıyor"
+
+msgid "Waiting to print"
+msgstr "Yazdırılmayı bekliyor"
+
+msgid "The printer has no paper"
+msgstr "Yazıcıda kağıt yok"
+
+msgid "Paper is stuck in the printer"
+msgstr "Yazıcıda kağıt sıkışmış"
+
+msgid "The printer has no ink"
+msgstr "Yazıcıda mürekkep yok"
+
+msgid "The printer is low on ink"
+msgstr "Yazıcının mürekkebi azalmış"
+
+msgid "The printer is open"
+msgstr "Yazıcının kapağı açık"
+
+msgid "The printer does not answer"
+msgstr "Yazıcı yanıt vermiyor"
+
+msgid "The printer needs you"
+msgstr "Yazıcı ilginizi bekliyor"
+
+msgid "The printer is paused"
+msgstr "Yazıcı duraklatıldı"
+
+msgid "Graphics cards"
+msgstr "Ekran kartları"
+
+msgid "Draws the desktop"
+msgstr "Masaüstünü çizer"
+
+msgid "For games and large programs"
+msgstr "Oyunlar ve büyük programlar için"
+
+msgid "Appointments"
+msgstr "Randevular"
+
+msgid "New appointment"
+msgstr "Yeni randevu"
+
+msgid "What is it?"
+msgstr "Ne hakkında?"
+
+msgid "All day"
+msgstr "Tüm gün"
+
+msgid "Begins"
+msgstr "Başlangıç"
+
+msgid "Ends"
+msgstr "Bitiş"
+
+msgid "Nothing planned"
+msgstr "Planlanan bir şey yok"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Remind me of appointments"
+msgstr "Randevuları hatırlat"
+
+msgid "So long before"
+msgstr "Ne kadar önce"
+
+msgid "Calendars from the web"
+msgstr "Web takvimleri"
+
+msgid "Address of a calendar"
+msgstr "Takvim adresi"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Saatte bir okunur; enerji tasarrufunda veya ağ ücretliyken okunmaz."
+
+msgid "There is no calendar at this address"
+msgstr "Bu adreste takvim yok"
+
+msgid "Folder with calendars"
+msgstr "Takvim klasörü"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Buraya konan .ics uzantılı dosyalar takvimde görünür."
+
 msgid "It did not work: {}"
 msgstr "İşlem başarısız oldu: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Bunun için Undora OS’un tamamı, yani “undora” paketi gerekir. Bu
 
 msgid "Install"
 msgstr "Yükle"
-
-msgid "Not now"
-msgstr "Şimdi değil"
 
 msgid "Installing {} …"
 msgstr "{} yükleniyor …"
@@ -1086,3 +2481,15 @@ msgstr "Sistemin bildirdiği"
 
 msgid "Choose a password first"
 msgstr "Önce bir parola seçin"
+
+msgid "A picture that is there already"
+msgstr "Zaten var olan bir resim"
+
+msgid "Take one with the camera"
+msgstr "Kamerayla çek"
+
+msgid "Look into the camera…"
+msgstr "Kameraya bakın…"
+
+msgid "Once more"
+msgstr "Bir daha"

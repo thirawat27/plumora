@@ -10,12 +10,6 @@ msgstr "Sebaris"
 msgid "One at a time"
 msgstr "Satu demi satu"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Sudut skrin membuka semua tetingkap"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Gerakkan penuding ke sudut kiri atas."
-
 msgid "Faster pictures in games"
 msgstr "Gambar lebih pantas dalam permainan"
 
@@ -526,9 +520,6 @@ msgstr "Bingkai berwarna"
 msgid "Number of workspaces"
 msgstr "Bilangan ruang kerja"
 
-msgid "Swipe with three fingers"
-msgstr "Leret dengan tiga jari"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T mengubahnya. Super+kekunci anak panah mengalihkan tetingkap yang disusun, Super+F membiarkannya terapung."
 
@@ -991,6 +982,1413 @@ msgstr "Hanya dalam versi ini"
 msgid "Only in the file of today"
 msgstr "Hanya dalam fail semasa"
 
+msgid "Font of titles"
+msgstr "Fon tajuk"
+
+msgid "Font of documents"
+msgstr "Fon dokumen"
+
+msgid "Font of code and the terminal"
+msgstr "Fon kod dan terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Terminal yang terbuka mengekalkan fonnya sehingga anda membuka yang baharu."
+
+msgid "As in the interface"
+msgstr "Seperti antara muka"
+
+msgid "Smooth letters"
+msgstr "Haluskan huruf"
+
+msgid "In gray"
+msgstr "Dalam kelabu"
+
+msgid "In color"
+msgstr "Dalam warna"
+
+msgid "Fit letters to the pixels"
+msgstr "Padankan huruf dengan piksel"
+
+msgid "Slightly"
+msgstr "Sedikit"
+
+msgid "Fully"
+msgstr "Sepenuhnya"
+
+msgid "Order of the colors in a pixel"
+msgstr "Susunan warna dalam piksel"
+
+msgid "Kind of movement"
+msgstr "Jenis pergerakan"
+
+msgid "Calm"
+msgstr "Tenang"
+
+msgid "Usual"
+msgstr "Biasa"
+
+msgid "Lively"
+msgstr "Rancak"
+
+msgid "Speed of movement"
+msgstr "Kelajuan pergerakan"
+
+msgid "Icons"
+msgstr "Ikon"
+
+msgid "Shape of the pointer"
+msgstr "Bentuk penuding"
+
+msgid "Look of programs"
+msgstr "Rupa program"
+
+msgid "Add from a file"
+msgstr "Tambah daripada fail"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikon, penuding dan rupa program, dibungkus sebagai tar atau zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Tiada apa dalam fail ini boleh ditambah"
+
+msgid "Stretched"
+msgstr "Diregangkan"
+
+msgid "Side by side"
+msgstr "Bersebelahan"
+
+msgid "Across all screens"
+msgstr "Merentasi semua skrin"
+
+msgid "Into a second color"
+msgstr "Bergradasi ke warna kedua"
+
+msgid "Second color"
+msgstr "Warna kedua"
+
+msgid "In random order"
+msgstr "Susunan rawak"
+
+msgid "Another picture in the evening"
+msgstr "Gambar lain pada waktu malam"
+
+msgid "On this screen"
+msgstr "Pada skrin ini"
+
+msgid "All"
+msgstr "Semua"
+
+msgid "As on all"
+msgstr "Seperti pada semua"
+
+msgid "Save this look as a file"
+msgstr "Simpan rupa ini sebagai fail"
+
+msgid "Take a look from a file"
+msgstr "Ambil rupa daripada fail"
+
+msgid "Stay awake"
+msgstr "Kekal berjaga"
+
+msgid "Dim the screen after"
+msgstr "Malapkan skrin selepas"
+
+msgid "When nobody is there"
+msgstr "Apabila tiada sesiapa"
+
+msgid "Plugged in"
+msgstr "Disambungkan ke kuasa"
+
+msgid "On battery"
+msgstr "Menggunakan bateri"
+
+msgid "When the battery is almost empty"
+msgstr "Apabila bateri hampir habis"
+
+msgid "Hibernate"
+msgstr "Hibernasi"
+
+msgid "Sleep, then hibernate"
+msgstr "Tidur, kemudian hibernasi"
+
+msgid "Keyboard light"
+msgstr "Lampu papan kekunci"
+
+msgid "Programs in the background"
+msgstr "Program di latar belakang"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Program seperti sembang menunjukkan di sini bahawa ia berjalan. Yang tidak muat berada di belakang anak panah."
+
+msgid "Where each sign stands"
+msgstr "Tempat setiap ikon"
+
+msgid "On the bar"
+msgstr "Pada bar"
+
+msgid "Behind the arrow"
+msgstr "Di belakang anak panah"
+
+msgid "No program shows a sign now"
+msgstr "Tiada program menunjukkan ikon sekarang"
+
+msgid "This program does not answer"
+msgstr "Program ini tidak menjawab"
+
+msgid "There is nothing in this menu"
+msgstr "Tiada apa-apa dalam menu ini"
+
+msgid "Places"
+msgstr "Tempat"
+
+msgid "Recent files"
+msgstr "Fail terkini"
+
+msgid "Clear this list"
+msgstr "Kosongkan senarai ini"
+
+msgid "Nothing here yet"
+msgstr "Belum ada apa-apa di sini"
+
+msgid "New"
+msgstr "Baharu"
+
+msgid "Add to favorites"
+msgstr "Tambah ke kegemaran"
+
+msgid "Remove from favorites"
+msgstr "Alih keluar dari kegemaran"
+
+msgid "Put on the desktop"
+msgstr "Letakkan pada desktop"
+
+msgid "No longer open at login"
+msgstr "Jangan buka lagi semasa log masuk"
+
+msgid "Hide from the menu"
+msgstr "Sembunyikan daripada menu"
+
+msgid "Show in the menu"
+msgstr "Tunjukkan dalam menu"
+
+msgid "Hidden apps"
+msgstr "Aplikasi tersembunyi"
+
+msgid "Remove this app"
+msgstr "Alih keluar aplikasi ini"
+
+msgid "Open with the other graphics card"
+msgstr "Buka dengan kad grafik yang lain"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Command"
+msgstr "Perintah"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Undo all changes"
+msgstr "Buat asal semua perubahan"
+
+msgid "Run a command"
+msgstr "Jalankan perintah"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab melengkapkannya, Ctrl+Enter menjalankannya dalam terminal."
+
+msgid "There is no program “{}”."
+msgstr "Tiada program “{}”."
+
+msgid "Show in its folder"
+msgstr "Tunjukkan dalam foldernya"
+
+msgid "Open with {}"
+msgstr "Buka dengan {}"
+
+msgid "Remove from this list"
+msgstr "Alih keluar dari senarai ini"
+
+msgid "Width of the start menu"
+msgstr "Lebar menu Mula"
+
+msgid "Height of the start menu"
+msgstr "Tinggi menu Mula"
+
+msgid "Columns in the start menu"
+msgstr "Lajur dalam menu Mula"
+
+msgid "Icons in the start menu"
+msgstr "Ikon dalam menu Mula"
+
+msgid "Most used apps first"
+msgstr "Aplikasi paling kerap digunakan dahulu"
+
+msgid "Favorites in the start menu"
+msgstr "Kegemaran dalam menu Mula"
+
+msgid "Categories in the start menu"
+msgstr "Kategori dalam menu Mula"
+
+msgid "Places in the start menu"
+msgstr "Tempat dalam menu Mula"
+
+msgid "Recent files in the start menu"
+msgstr "Fail terkini dalam menu Mula"
+
+msgid "Title bars"
+msgstr "Bar tajuk"
+
+msgid "Workspaces"
+msgstr "Ruang kerja"
+
+msgid "Corners and gestures"
+msgstr "Sudut dan gerak isyarat"
+
+msgid "Order of the buttons"
+msgstr "Susunan butang"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Pilih butang, kemudian alihkannya dengan anak panah atau buangkannya."
+
+msgid "Double click on the title"
+msgstr "Dwiklik pada tajuk"
+
+msgid "Middle click on the title"
+msgstr "Klik tengah pada tajuk"
+
+msgid "Right click on the title"
+msgstr "Klik kanan pada tajuk"
+
+msgid "Wheel on the title"
+msgstr "Roda pada tajuk"
+
+msgid "Fill the screen"
+msgstr "Penuhi skrin"
+
+msgid "Roll up"
+msgstr "Gulung"
+
+msgid "Put away"
+msgstr "Minimumkan"
+
+msgid "Behind the others"
+msgstr "Di belakang yang lain"
+
+msgid "Always on top"
+msgstr "Sentiasa di atas"
+
+msgid "On all workspaces"
+msgstr "Pada semua ruang kerja"
+
+msgid "Menu of the window"
+msgstr "Menu tetingkap"
+
+msgid "Move"
+msgstr "Alih"
+
+msgid "Change the size"
+msgstr "Ubah saiz"
+
+msgid "To another workspace"
+msgstr "Ke ruang kerja lain"
+
+msgid "To the next screen"
+msgstr "Ke skrin seterusnya"
+
+msgid "Icon of the program"
+msgstr "Ikon program"
+
+msgid "Key for moving a window anywhere"
+msgstr "Kekunci untuk mengalih tetingkap dari mana-mana"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Tahan dan seret: butang kiri mengalih tetingkap, butang kanan mengubah saiznya."
+
+msgid "Width of the edge for resizing"
+msgstr "Lebar tepi untuk mengubah saiz"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Program tidak boleh ke hadapan dengan sendiri"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Sebaliknya, bar menunjukkan tetingkap mana yang memerlukan anda."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab menunjukkan"
+
+msgid "List"
+msgstr "Senarai"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab melalui semua ruang kerja"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab kekal pada skrin ini"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab muncul selepas"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Hanya tetingkap ruang kerja ini pada bar"
+
+msgid "Names of the workspaces"
+msgstr "Nama ruang kerja"
+
+msgid "The first one comes after the last"
+msgstr "Yang pertama datang selepas yang terakhir"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Seret tetingkap ke sisi untuk menukar ruang kerja"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Tahan tetingkap seketika di tepi kiri atau kanan skrin."
+
+msgid "The corners of the screen do something"
+msgstr "Sudut skrin melakukan sesuatu"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Gerakkan penuding ke sudut. Tiada apa berlaku semasa program memenuhi skrin."
+
+msgid "Corner"
+msgstr "Sudut"
+
+msgid "The pointer waits in the corner for"
+msgstr "Penuding menunggu di sudut selama"
+
+msgid "Gestures on the touchpad"
+msgstr "Gerak isyarat pada pad sentuh"
+
+msgid "Fingers"
+msgstr "Jari"
+
+msgid "Swipe left"
+msgstr "Leret ke kiri"
+
+msgid "Swipe right"
+msgstr "Leret ke kanan"
+
+msgid "Swipe up"
+msgstr "Leret ke atas"
+
+msgid "Swipe down"
+msgstr "Leret ke bawah"
+
+msgid "Pinch together"
+msgstr "Cubit rapat"
+
+msgid "Spread apart"
+msgstr "Renggangkan"
+
+msgid "Rest and hold"
+msgstr "Letak dan tahan"
+
+msgid "Edge of the touchscreen"
+msgstr "Tepi skrin sentuh"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Leret dengan satu jari dari tepi ke dalam skrin."
+
+msgid "Show the desktop"
+msgstr "Tunjukkan desktop"
+
+msgid "Next workspace"
+msgstr "Ruang kerja seterusnya"
+
+msgid "Previous workspace"
+msgstr "Ruang kerja sebelumnya"
+
+msgid "Add a workspace"
+msgstr "Tambah ruang kerja"
+
+msgid "Remove this workspace"
+msgstr "Alih keluar ruang kerja ini"
+
+msgid "Sticky keys"
+msgstr "Kekunci lekit"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt dan kekunci Windows berkesan untuk kekunci seterusnya selepas sekali tekan. Dua kali tekan menguncinya, kali ketiga melepaskannya."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Tanya selepas menekan Shift lima kali"
+
+msgid "Turn on sticky keys?"
+msgstr "Hidupkan kekunci lekit?"
+
+msgid "Turn on"
+msgstr "Hidupkan"
+
+msgid "Not now"
+msgstr "Bukan sekarang"
+
+msgid "Do not ask again"
+msgstr "Jangan tanya lagi"
+
+msgid "Slow keys"
+msgstr "Kekunci perlahan"
+
+msgid "Hold each key for"
+msgstr "Tahan setiap kekunci selama"
+
+msgid "Ignore repeated presses"
+msgstr "Abaikan tekanan berulang"
+
+msgid "Ignore the same key for"
+msgstr "Abaikan kekunci sama selama"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Tunjukkan apabila Caps Lock atau Num Lock berubah"
+
+msgid "Sounds for these keys"
+msgstr "Bunyi untuk kekunci ini"
+
+msgid "Move the pointer with the number pad"
+msgstr "Gerakkan penuding dengan pad nombor"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Semasa Num Lock mati: 5 klik, + klik dua kali, 0 menahan dan . melepaskan. / * - memilih butang kiri, tengah atau kanan."
+
+msgid "Speed with the number pad"
+msgstr "Kelajuan dengan pad nombor"
+
+msgid "Time until full speed"
+msgstr "Masa hingga kelajuan penuh"
+
+msgid "Click by resting the pointer"
+msgstr "Klik dengan merehatkan penuding"
+
+msgid "Rest before the click"
+msgstr "Rehat sebelum klik"
+
+msgid "Right click by holding the left button"
+msgstr "Klik kanan dengan menahan butang kiri"
+
+msgid "Hold the button for"
+msgstr "Tahan butang selama"
+
+msgid "Flash instead of a sound"
+msgstr "Kelipan sebagai ganti bunyi"
+
+msgid "Window title"
+msgstr "Tajuk tetingkap"
+
+msgid "Whole screen"
+msgstr "Seluruh skrin"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl menunjukkan kedudukan penuding"
+
+msgid "Stronger and weaker"
+msgstr "Besarkan dan kecilkan"
+
+msgid "Magnification"
+msgstr "Pembesaran"
+
+msgid "It magnifies"
+msgstr "Yang dibesarkan"
+
+msgid "Around the pointer"
+msgstr "Di sekeliling penuding"
+
+msgid "Follow what is typed"
+msgstr "Ikut apa yang ditaip"
+
+msgid "Click"
+msgstr "Klik"
+
+msgid "Double click"
+msgstr "Dwiklik"
+
+msgid "Right click"
+msgstr "Klik kanan"
+
+msgid "Drag"
+msgstr "Seret"
+
+msgid "Move away"
+msgstr "Alihkan"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Rangkaian berwayar"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Data mudah alih"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Peranti lain melayari internet melalui komputer ini. Sementara itu, ia meninggalkan rangkaian Wi-Finya sendiri."
+
+msgid "Connect"
+msgstr "Sambung"
+
+msgid "Disconnect"
+msgstr "Putuskan"
+
+msgid "Forget"
+msgstr "Lupakan"
+
+msgid "Connecting…"
+msgstr "Menyambung…"
+
+msgid "Almost there…"
+msgstr "Hampir siap…"
+
+msgid "Hidden network"
+msgstr "Rangkaian tersembunyi"
+
+msgid "Name of the network"
+msgstr "Nama rangkaian"
+
+msgid "Search again"
+msgstr "Cari lagi"
+
+msgid "Searching…"
+msgstr "Mencari…"
+
+msgid "No internet"
+msgstr "Tiada internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Komputer ini bersambung, tetapi rangkaian tidak mencapai internet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Rangkaian ini memerlukan anda log masuk pada halaman web dahulu."
+
+msgid "Open the login page"
+msgstr "Buka halaman log masuk"
+
+msgid "Saved"
+msgstr "Disimpan"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Rangkaian ini tiada kata laluan. Orang berdekatan mungkin boleh membaca apa yang dihantar."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Rangkaian ini memerlukan akaun syarikat atau sekolah. Masukkannya dalam butiran rangkaian."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Perlindungan rangkaian ini sudah lapuk dan mudah dipecahkan. Ia hanya boleh disediakan dalam butiran rangkaian."
+
+msgid "Network details"
+msgstr "Butiran rangkaian"
+
+msgid "The connection did not work. Try again."
+msgstr "Sambungan tidak berjaya. Cuba lagi."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Rangkaian menolak komputer ini. Kata laluan mungkin salah, atau rangkaian terlalu jauh."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Rangkaian tidak menjawab. Memulakan semula penghalanya mungkin membantu."
+
+msgid "This network is not nearby any more."
+msgstr "Rangkaian ini tidak lagi berdekatan."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Anda tidak dibenarkan mengubah ini. Tanya orang yang menjaga komputer ini."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Perkhidmatan rangkaian tidak menjawab. Cuba lagi sebentar lagi."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Rangkaian tidak boleh dipilih di sini kerana NetworkManager tidak berjalan pada komputer ini."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Komputer ini tiada Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Kekunci atau suis pada komputer telah mematikan Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Kata laluan mempunyai sekurang-kurangnya 8 aksara."
+
+msgid "No cable"
+msgstr "Tiada kabel"
+
+msgid "All networks"
+msgstr "Semua rangkaian"
+
+msgid "No networks nearby"
+msgstr "Tiada rangkaian berdekatan"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN ini meminta kata laluannya dengan cara yang tidak dapat ditunjukkan di sini. Simpan kata laluan dalam butiran rangkaian, kemudian hidupkan VPN semula."
+
+msgid "Private key"
+msgstr "Kunci peribadi"
+
+msgid "Password of the certificate"
+msgstr "Kata laluan sijil"
+
+msgid "Show the password"
+msgstr "Tunjukkan kata laluan"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "My shortcuts"
+msgstr "Pintasan saya"
+
+msgid "New shortcut"
+msgstr "Pintasan baharu"
+
+msgid "Press the new keys"
+msgstr "Tekan kekunci baharu"
+
+msgid "Esc cancels."
+msgstr "Esc membatalkan."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Pilih kekunci yang ditahan di sini, kemudian tekan yang terakhir."
+
+msgid "Used by: {}"
+msgstr "Digunakan oleh: {}"
+
+msgid "Take over"
+msgstr "Ambil alih"
+
+msgid "Other keys"
+msgstr "Kekunci lain"
+
+msgid "Use anyway"
+msgstr "Guna juga"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Banyak aplikasi menggunakan kekunci ini sendiri. Ia tidak lagi menerimanya."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Kekunci ini untuk menaip. Tahan Ctrl, Alt atau Super bersamanya."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 hingga F12 milik sistem. Ia jalan keluar apabila skrin tergantung."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Kekunci ini menukar bahasa papan kekunci. Halaman Papan kekunci mempunyai pilihan lain untuk itu."
+
+msgid "Change"
+msgstr "Ubah"
+
+msgid "Remove"
+msgstr "Alih keluar"
+
+msgid "Add other keys"
+msgstr "Tambah kekunci lain"
+
+msgid "Set back to"
+msgstr "Tetapkan semula kepada"
+
+msgid "Set all shortcuts back"
+msgstr "Tetapkan semula semua pintasan"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Kekunci desktop akan menjadi seperti pada hari pertama. Pintasan saya kekal jika kekuncinya masih bebas."
+
+msgid "Open an app"
+msgstr "Buka aplikasi"
+
+msgid "Open a page or turn a switch"
+msgstr "Buka halaman atau tukar suis"
+
+msgid "Such as: firefox --private-window"
+msgstr "Contohnya: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Program seperti itu tiada pada komputer ini."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so that what is changed here does not count."
+msgstr "Fail ~/.config/labwc/rc.xml ialah milik anda sendiri, jadi perubahan di sini tidak berkesan."
+
+msgid "Louder"
+msgstr "Kuatkan bunyi"
+
+msgid "Quieter"
+msgstr "Perlahankan bunyi"
+
+msgid "Sound off or on"
+msgstr "Matikan atau hidupkan bunyi"
+
+msgid "Play or pause"
+msgstr "Main atau jeda"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Next track"
+msgstr "Trek seterusnya"
+
+msgid "Previous track"
+msgstr "Trek sebelumnya"
+
+msgid "Brighter screen"
+msgstr "Skrin lebih cerah"
+
+msgid "Darker screen"
+msgstr "Skrin lebih gelap"
+
+msgid "Previous window"
+msgstr "Tetingkap sebelumnya"
+
+msgid "Screenshot of the whole screen"
+msgstr "Tangkapan seluruh skrin"
+
+msgid "Show the window put aside"
+msgstr "Tunjukkan tetingkap yang diketepikan"
+
+msgid "Calculator"
+msgstr "Kalkulator"
+
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "Spreadsheets"
+msgstr "Hamparan"
+
+msgid "Presentations"
+msgstr "Persembahan"
+
+msgid "Source code"
+msgstr "Kod sumber"
+
+msgid "Files open with"
+msgstr "Fail dibuka dengan"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Ini bermula apabila anda log masuk. Matikan yang tidak perlu: komputer akan sedia lebih cepat."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Desktop melakukannya sendiri, jadi ia kekal mati"
+
+msgid "From the system"
+msgstr "Daripada sistem"
+
+msgid "Wait before it starts"
+msgstr "Tunggu sebelum bermula"
+
+msgid "Start now"
+msgstr "Mula sekarang"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Apa yang dipasang"
+
+msgid "When a USB drive comes"
+msgstr "Apabila pemacu USB dipasang"
+
+msgid "When a memory card comes"
+msgstr "Apabila kad memori dipasang"
+
+msgid "When a disc comes"
+msgstr "Apabila cakera dimasukkan"
+
+msgid "When a camera comes"
+msgstr "Apabila kamera disambungkan"
+
+msgid "When a phone or player comes"
+msgstr "Apabila telefon atau pemain disambungkan"
+
+msgid "Open the folder"
+msgstr "Buka folder"
+
+msgid "Do nothing"
+msgstr "Jangan buat apa-apa"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Ia sudah dipasang. Anda mahu membukanya?"
+
+msgid "You can take it out now."
+msgstr "Anda boleh mencabutnya sekarang."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Masih digunakan oleh {}. Tutup dan cuba lagi."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Sebuah program masih menggunakannya. Tutup failnya dan cuba lagi."
+
+msgid "Please wait, leave it in"
+msgstr "Sila tunggu, biarkan ia dipasang"
+
+msgid "Locked with a password"
+msgstr "Dikunci dengan kata laluan"
+
+msgid "Password for {}"
+msgstr "Kata laluan untuk {}"
+
+msgid "It could not be opened."
+msgstr "Ia tidak dapat dibuka."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ia tidak dapat dikeluarkan. Biarkan ia dipasang dan cuba lagi."
+
+msgid "USB drive"
+msgstr "Pemacu USB"
+
+msgid "Memory card"
+msgstr "Kad memori"
+
+msgid "Disc"
+msgstr "Cakera"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Phone or player"
+msgstr "Telefon atau pemain"
+
+msgid "Cut"
+msgstr "Potong"
+
+msgid "Paste"
+msgstr "Tampal"
+
+msgid "Select all"
+msgstr "Pilih semua"
+
+msgid "New folder"
+msgstr "Folder baharu"
+
+msgid "New document"
+msgstr "Dokumen baharu"
+
+msgid "Empty document"
+msgstr "Dokumen kosong"
+
+msgid "Sort by"
+msgstr "Isih mengikut"
+
+msgid "Kind"
+msgstr "Jenis"
+
+msgid "Size"
+msgstr "Saiz"
+
+msgid "Keep the icons sorted"
+msgstr "Pastikan ikon sentiasa diisih"
+
+msgid "Close the gaps"
+msgstr "Rapatkan ruang kosong"
+
+msgid "Delete forever"
+msgstr "Padam selamanya"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” akan dipadamkan. Tindakan ini tidak boleh dibuat asal."
+
+msgid "There is no trash for this place."
+msgstr "Tiada tong sampah untuk tempat ini."
+
+msgid "{} and more: {}"
+msgstr "{} dan lagi: {}"
+
+msgid "This name is already there"
+msgstr "Nama ini sudah ada"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nJika anda menggantikannya, yang lama akan ke tong sampah."
+
+msgid "Keep both"
+msgstr "Simpan kedua-duanya"
+
+msgid "Replace"
+msgstr "Ganti"
+
+msgid "Skip"
+msgstr "Langkau"
+
+msgid "Copying …"
+msgstr "Menyalin …"
+
+msgid "Moving …"
+msgstr "Mengalih …"
+
+msgid "This did not work"
+msgstr "Ini tidak berjaya"
+
+msgid "You do not have the right to do this."
+msgstr "Anda tiada hak untuk melakukan ini."
+
+msgid "The disk is full."
+msgstr "Cakera penuh."
+
+msgid "It is no longer there."
+msgstr "Ia sudah tiada di situ."
+
+msgid "A folder cannot go into itself."
+msgstr "Folder tidak boleh dimasukkan ke dalam dirinya sendiri."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Ini tidak boleh dijadikan nama. Nama tidak boleh kosong atau mengandungi “/”."
+
+msgid "{} more"
+msgstr "{} lagi"
+
+msgid "Drives and USB sticks"
+msgstr "Pemacu dan pemacu kilat USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Ini dipaparkan pada desktop di sebelah fail."
+
+msgid "Screen with the icons"
+msgstr "Skrin dengan ikon"
+
+msgid "Show messages with mako"
+msgstr "Tunjukkan pemberitahuan dengan mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Nombor pada ikon program"
+
+msgid "Do not disturb at set times"
+msgstr "Jangan ganggu pada waktu ditetapkan"
+
+msgid "Starts at"
+msgstr "Mula pada"
+
+msgid "Ends at"
+msgstr "Tamat pada"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Jangan ganggu semasa skrin dikongsi"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Jangan ganggu semasa program memenuhi skrin"
+
+msgid "Every program that sends something appears here."
+msgstr "Setiap program yang menghantar sesuatu muncul di sini."
+
+msgid "Allow messages"
+msgstr "Benarkan pemberitahuan"
+
+msgid "Show on the screen"
+msgstr "Tunjukkan pada skrin"
+
+msgid "Play a sound"
+msgstr "Mainkan bunyi"
+
+msgid "Show the text on the lock screen"
+msgstr "Tunjukkan teks pada skrin kunci"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Muncul juga semasa “Jangan ganggu”"
+
+msgid "Only in the list"
+msgstr "Dalam senarai sahaja"
+
+msgid "Now"
+msgstr "Sekarang"
+
+msgid "{} min ago"
+msgstr "{} min lalu"
+
+msgid "{} h ago"
+msgstr "{} j lalu"
+
+msgid "Remove all"
+msgstr "Alih keluar semua"
+
+msgid "Reply"
+msgstr "Balas"
+
+msgid "Send"
+msgstr "Hantar"
+
+msgid "Louder than 100 %"
+msgstr "Lebih kuat daripada 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Baik untuk rakaman yang perlahan. Yang lain mungkin kedengaran kasar."
+
+msgid "Balance left and right"
+msgstr "Imbangan kiri dan kanan"
+
+msgid "Connector"
+msgstr "Penyambung"
+
+msgid "Test the speakers"
+msgstr "Uji pembesar suara"
+
+msgid "Front left"
+msgstr "Depan kiri"
+
+msgid "Front right"
+msgstr "Depan kanan"
+
+msgid "Center"
+msgstr "Tengah"
+
+msgid "Bass"
+msgstr "Bes"
+
+msgid "Side left"
+msgstr "Sisi kiri"
+
+msgid "Side right"
+msgstr "Sisi kanan"
+
+msgid "Back left"
+msgstr "Belakang kiri"
+
+msgid "Back right"
+msgstr "Belakang kanan"
+
+msgid "What it hears now"
+msgstr "Apa yang didengar sekarang"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Cara peranti berfungsi: dengan atau tanpa mikrofon, atau melalui HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Aplikasi yang sedang memain atau merakam. Klik untuk memilih peranti lain."
+
+msgid "Like all others"
+msgstr "Seperti yang lain"
+
+msgid "The sound does not answer"
+msgstr "Sistem bunyi tidak menjawab"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire tidak berjalan. Biasanya ia bermula semasa log masuk, dan halaman ini dikemas kini sebaik sahaja ia ada."
+
+msgid "Sound of a notification"
+msgstr "Bunyi pemberitahuan"
+
+msgid "Sound at login"
+msgstr "Bunyi log masuk"
+
+msgid "Sound at logout"
+msgstr "Bunyi log keluar"
+
+msgid "Sound when plugged in"
+msgstr "Bunyi apabila dipasang"
+
+msgid "Sound when pulled out"
+msgstr "Bunyi apabila dicabut"
+
+msgid "Sound of an empty battery"
+msgstr "Bunyi bateri habis"
+
+msgid "Sound of a screenshot"
+msgstr "Bunyi tangkapan skrin"
+
+msgid "Sound of louder and quieter"
+msgstr "Bunyi menguatkan dan memperlahankan"
+
+msgid "Sound of the timer"
+msgstr "Bunyi pemasa"
+
+msgid "Usual sound"
+msgstr "Bunyi biasa"
+
+msgid "No sound"
+msgstr "Tiada bunyi"
+
+msgid "Choose a file"
+msgstr "Pilih fail"
+
+msgid "{} uses the microphone"
+msgstr "{} menggunakan mikrofon"
+
+msgid "{} uses the camera"
+msgstr "{} menggunakan kamera"
+
+msgid "Position in the song"
+msgstr "Kedudukan dalam lagu"
+
+msgid "Time to think again before the end"
+msgstr "Masa untuk berfikir semula sebelum tamat"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Sebelum komputer dimatikan atau dimulakan semula, dan sebelum anda log keluar. Dengan 0 ia berlaku serta-merta."
+
+msgid "Shut the computer down?"
+msgstr "Matikan komputer?"
+
+msgid "Restart the computer?"
+msgstr "Mulakan semula komputer?"
+
+msgid "Log out?"
+msgstr "Log keluar?"
+
+msgid "By itself in {} s"
+msgstr "Secara automatik dalam {} s"
+
+msgid "The programs are closing…"
+msgstr "Program sedang ditutup…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Ini masih terbuka. Mungkin ada yang belum disimpan."
+
+msgid "Something still works and asks to wait."
+msgstr "Sesuatu masih bekerja dan meminta menunggu."
+
+msgid "Do it anyway"
+msgstr "Teruskan juga"
+
+msgid "Stay"
+msgstr "Kekal"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Mulakan semula ke tetapan perisian tegar"
+
+msgid "Restart into {}"
+msgstr "Mulakan semula ke {}"
+
+msgid "Switch to another person"
+msgstr "Tukar kepada orang lain"
+
+msgid "Copy a report about this computer"
+msgstr "Salin laporan tentang komputer ini"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Perkakasan dan versi, untuk mereka yang membantu anda. Tiada nama, nombor siri atau alamat di dalamnya."
+
+msgid "Copied"
+msgstr "Disalin"
+
+msgid "Weak"
+msgstr "Lemah"
+
+msgid "Fair"
+msgstr "Sederhana"
+
+msgid "Good"
+msgstr "Baik"
+
+msgid "Strong"
+msgstr "Kuat"
+
+msgid "Touchpad"
+msgstr "Pad sentuh"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Pad sentuh mati apabila ada tetikus"
+
+msgid "Speed of the touchpad"
+msgstr "Kelajuan pad sentuh"
+
+msgid "Faster with a quick finger"
+msgstr "Lebih laju apabila jari pantas"
+
+msgid "Page follows the fingers"
+msgstr "Halaman mengikut jari"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Kelajuan tatal pad sentuh"
+
+msgid "Scroll with"
+msgstr "Tatal dengan"
+
+msgid "Two fingers"
+msgstr "Dua jari"
+
+msgid "The edge"
+msgstr "Tepi"
+
+msgid "Right click on the touchpad"
+msgstr "Klik kanan pada pad sentuh"
+
+msgid "In the corner"
+msgstr "Di sudut"
+
+msgid "Tap, then hold to drag"
+msgstr "Ketik, kemudian tahan untuk seret"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Seretan diteruskan apabila jari diangkat"
+
+msgid "Distance before dragging starts"
+msgstr "Jarak sebelum seretan bermula"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Tatal dengan menggerakkan butang tengah yang ditahan"
+
+msgid "The touchscreen is"
+msgstr "Skrin sentuh ialah"
+
+msgid "Pen and tablet"
+msgstr "Pen dan tablet"
+
+msgid "The pen writes on"
+msgstr "Pen menulis pada"
+
+msgid "Tablet for the left hand"
+msgstr "Tablet untuk tangan kiri"
+
+msgid "Pressure for a thick line"
+msgstr "Tekanan untuk garisan tebal"
+
+msgid "Light"
+msgstr "Ringan"
+
+msgid "Lower button of the pen"
+msgstr "Butang bawah pen"
+
+msgid "Upper button of the pen"
+msgstr "Butang atas pen"
+
+msgid "Middle click"
+msgstr "Klik tengah"
+
+msgid "The pen moves like a mouse"
+msgstr "Pen bergerak seperti tetikus"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Kelajuan pen sebagai tetikus"
+
+msgid "Unused at the left"
+msgstr "Tidak digunakan di kiri"
+
+msgid "Unused at the top"
+msgstr "Tidak digunakan di atas"
+
+msgid "Width in use"
+msgstr "Lebar yang digunakan"
+
+msgid "Height in use"
+msgstr "Tinggi yang digunakan"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm untuk lebar atau tinggi bermakna hingga hujung tablet."
+
+msgid "Try the pen here"
+msgstr "Cuba pen di sini"
+
+msgid "Turn the picture with the computer"
+msgstr "Putar gambar mengikut komputer"
+
+msgid "Brightness follows the room"
+msgstr "Kecerahan mengikut bilik"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Dalam bilik gelap, skrin menjadi lebih gelap, tetapi tidak sekali-kali lebih terang daripada tetapan anda."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Benarkan peranti Thunderbolt ini?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Peranti sebegini boleh membaca semua yang ada dalam memori. Benarkan hanya yang anda percayai."
+
+msgid "Once"
+msgstr "Sekali"
+
+msgid "Always"
+msgstr "Sentiasa"
+
+msgid "Allowed"
+msgstr "Dibenarkan"
+
+msgid "Nothing was plugged in yet"
+msgstr "Belum ada apa-apa dipasang"
+
+msgid "Printing"
+msgstr "Sedang mencetak"
+
+msgid "Waiting to print"
+msgstr "Menunggu untuk dicetak"
+
+msgid "The printer has no paper"
+msgstr "Pencetak kehabisan kertas"
+
+msgid "Paper is stuck in the printer"
+msgstr "Kertas tersangkut dalam pencetak"
+
+msgid "The printer has no ink"
+msgstr "Pencetak kehabisan dakwat"
+
+msgid "The printer is low on ink"
+msgstr "Dakwat pencetak hampir habis"
+
+msgid "The printer is open"
+msgstr "Pencetak terbuka"
+
+msgid "The printer does not answer"
+msgstr "Pencetak tidak menjawab"
+
+msgid "The printer needs you"
+msgstr "Pencetak memerlukan anda"
+
+msgid "The printer is paused"
+msgstr "Pencetak dijeda"
+
+msgid "Graphics cards"
+msgstr "Kad grafik"
+
+msgid "Draws the desktop"
+msgstr "Melukis desktop"
+
+msgid "For games and large programs"
+msgstr "Untuk permainan dan program besar"
+
+msgid "Appointments"
+msgstr "Temu janji"
+
+msgid "New appointment"
+msgstr "Temu janji baharu"
+
+msgid "What is it?"
+msgstr "Tentang apa?"
+
+msgid "All day"
+msgstr "Sepanjang hari"
+
+msgid "Begins"
+msgstr "Mula"
+
+msgid "Ends"
+msgstr "Tamat"
+
+msgid "Nothing planned"
+msgstr "Tiada rancangan"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Remind me of appointments"
+msgstr "Ingatkan saya tentang temu janji"
+
+msgid "So long before"
+msgstr "Berapa lama sebelumnya"
+
+msgid "Calendars from the web"
+msgstr "Kalendar dari web"
+
+msgid "Address of a calendar"
+msgstr "Alamat kalendar"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Dibaca sejam sekali, tetapi tidak semasa menjimatkan tenaga atau apabila rangkaian dikenakan bayaran."
+
+msgid "There is no calendar at this address"
+msgstr "Tiada kalendar pada alamat ini"
+
+msgid "Folder with calendars"
+msgstr "Folder kalendar"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Fail berakhiran .ics yang diletakkan di situ dipaparkan dalam kalendar."
+
 msgid "It did not work: {}"
 msgstr "Tidak berjaya: {}"
 
@@ -999,9 +2397,6 @@ msgstr "Ini memerlukan Undora OS yang lengkap, iaitu pakej “undora”. Hanya d
 
 msgid "Install"
 msgstr "Pasang"
-
-msgid "Not now"
-msgstr "Bukan sekarang"
 
 msgid "Installing {} …"
 msgstr "Memasang {} …"
@@ -1086,3 +2481,15 @@ msgstr "Mesej daripada sistem"
 
 msgid "Choose a password first"
 msgstr "Pilih kata laluan dahulu"
+
+msgid "A picture that is there already"
+msgstr "Gambar yang sudah ada"
+
+msgid "Take one with the camera"
+msgstr "Ambil satu dengan kamera"
+
+msgid "Look into the camera…"
+msgstr "Lihat ke dalam kamera…"
+
+msgid "Once more"
+msgstr "Sekali lagi"
