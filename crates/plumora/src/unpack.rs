@@ -163,7 +163,13 @@ impl Place {
         let mut made = Vec::new();
         for (way, target) in &self.links {
             let place = self.root.join(way);
-            if Path::new(target).is_absolute() || target.is_empty() || place.symlink_metadata().is_ok() {
+            // A link in the way to this one could lead out, and this one would be made there.
+            let is_through_link = way.ancestors().skip(1).any(|above| self.root.join(above).is_symlink());
+            if Path::new(target).is_absolute()
+                || target.is_empty()
+                || is_through_link
+                || place.symlink_metadata().is_ok()
+            {
                 continue;
             }
             if let Some(folder) = place.parent() {
@@ -396,10 +402,10 @@ fn entries(file: &mut File) -> Result<Vec<Entry>> {
             size: long(rest, 24),
             at: long(rest, 42),
         });
+        if all.len() > MOST_FILES {
+            return Err(wrong("there are too many files in the archive"));
+        }
         rest = rest.get(HEAD + name + more..).unwrap_or_default();
-    }
-    if all.len() > MOST_FILES {
-        return Err(wrong("there are too many files in the archive"));
     }
     Ok(all)
 }
@@ -561,6 +567,23 @@ mod tests {
         }
         assert_eq!(folder.text("a/door/file"), "z");
         assert!(!folder.0.join("file").exists());
+    }
+
+    #[test]
+    fn no_link_is_made_through_another_one() {
+        let folder = Folder::new("through");
+        let link = |name: &str, target: &str| open(turned(pack(&[(name, b"")]), b'2', target));
+        let mut all = open(pack(&[("a/program", b"x")]));
+        // The first one leads out, and the second one, made there, leads back in to what the archive brings.
+        all.extend(link("a/door", "../.."));
+        all.extend(link("a/door/start", "into/a/program"));
+        all.extend(link("a/door/new/start", "../into/a/program"));
+        all.extend(pack(&[("a/last", b"y")]));
+        folder.unpack(&all).unwrap();
+        for name in ["start", "new", "into/a/door"] {
+            assert!(folder.0.join(name).symlink_metadata().is_err(), "{name}");
+        }
+        assert_eq!(folder.text("a/last"), "y");
     }
 
     #[test]
