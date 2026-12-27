@@ -516,6 +516,7 @@ impl Desktop {
             View::Settings,
             View::Emoji,
             View::Sheet,
+            View::Run,
             View::Board,
             View::Level,
             View::Peek,

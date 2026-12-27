@@ -1,5 +1,6 @@
 //! What the keys type, in every layout that the session has.
 
+use alovira::input::Modifiers;
 use std::ffi::{CStr, c_char};
 use std::os::fd::OwnedFd;
 use std::os::unix::fs::FileExt;
@@ -114,6 +115,17 @@ impl Keys {
     pub fn hold(&mut self, held: u32, latched: u32, locked: u32, layout: u32) {
         // SAFETY: `new` returns only with a state.
         unsafe { (self.library.xkb_state_update_mask)(self.state, held, latched, locked, 0, 0, layout) };
+    }
+
+    /// Which of them are held.
+    pub fn modifiers(&self) -> Modifiers {
+        let is_held = |name: &CStr| {
+            let held = xkb_state_component::XKB_STATE_MODS_EFFECTIVE;
+            // SAFETY: `new` returns only with a state, and the name ends with a zero.
+            unsafe { (self.library.xkb_state_mod_name_is_active)(self.state, name.as_ptr(), held) > 0 }
+        };
+        let ctrl = is_held(c"Control");
+        Modifiers { shift: is_held(c"Shift"), ctrl, alt: is_held(c"Mod1"), command: ctrl }
     }
 
     /// The text of a key, from its code in the kernel.

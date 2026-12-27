@@ -45,6 +45,7 @@ mod parts;
 mod peek;
 mod quick;
 mod roll;
+mod run;
 pub mod settings;
 mod sheet;
 mod sky;
@@ -59,7 +60,7 @@ pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
 pub use desk::{IconsFace, forget_pictures};
-pub use kept::{keep, keep_in, kept};
+pub use kept::{keep, keep_in, keep_secret, kept};
 use messages::*;
 use motion::{lively, presence};
 pub use overview::Space;
@@ -70,6 +71,7 @@ pub use parts::{decode_png, picture, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
 use roll::{FADE, show_rest};
+pub use run::COMPLETE;
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;
 use start::{PINNED, Shelf};
@@ -110,6 +112,8 @@ pub enum View {
     Emoji,
     /// All shortcuts.
     Sheet,
+    /// A line for a command.
+    Run,
     /// The keyboard on the screen. It stays while others open.
     Board,
     Login,
@@ -224,9 +228,9 @@ pub struct Shell {
     /// What is typed in the start menu.
     search: String,
     files: Files,
-    /// The program of the start menu that shows what else it offers.
-    asked: Option<App>,
     shelf: Shelf,
+    menu: start::Menu,
+    runner: run::Runner,
     /// Whether the start menu asks how to end.
     ending: bool,
     /// Whether the panel lists the messages in place of the calendar.
@@ -315,6 +319,7 @@ impl Shell {
             smart: settings::is_smart(),
             timer: timer::kept_timer(),
             nests: nest::kept_nests(),
+            menu: start::Menu::kept(),
             network: network(),
             battery: battery(),
             ..Self::before_login()
@@ -376,7 +381,7 @@ impl Shell {
             View::Bar => return (0, (BAR_HEIGHT + 2.0 * MARGIN) as u32),
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
-            View::Start => (620.0, 500.0),
+            View::Start => (self.style.menu_width as f32, self.style.menu_height as f32),
             View::Quick => {
                 (372.0, if self.brightness.is_some() { 670.0 } else { 626.0 } + self.media_height())
             }
@@ -387,7 +392,8 @@ impl Shell {
             View::Settings => (920.0, 620.0),
             View::Level => (300.0, 52.0),
             View::Emoji => (430.0, 440.0),
-            View::Sheet => (900.0, 600.0),
+            View::Sheet => (900.0, 640.0),
+            View::Run => run::SIZE,
             View::Board => self.board_size(),
             View::Tray => self.tray_size(),
             View::Tip => self.tip_size(),
@@ -493,6 +499,7 @@ impl Shell {
             View::Level => ("level", (18.0, 8.0).into(), Self::level),
             View::Emoji => ("emoji", 16.0.into(), Self::show_emoji),
             View::Sheet => ("sheet", 24.0.into(), Self::show_sheet),
+            View::Run => ("run", 16.0.into(), Self::show_run),
             View::Board => ("board", 10.0.into(), Self::show_board),
             View::Tray => ("tray", 8.0.into(), Self::show_tray_popup),
             View::Tip => ("tip", (12.0, 6.0).into(), Self::show_tip),
@@ -529,12 +536,9 @@ impl Shell {
     pub fn toggle(&mut self, view: View) {
         self.open = if self.open == Some(view) { None } else { Some(view) };
         if self.open == Some(View::Start) {
-            self.search.clear();
-            (self.shelf, self.ending, self.asked) = (Shelf::Favorites, false, None);
-            self.files.read();
-            // Programs may have come or gone since the last time.
-            self.read_apps();
-            self.ask_ways();
+            self.begin_menu();
+        } else if self.open == Some(View::Run) {
+            self.begin_run();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
             self.energy.is_open = false;
@@ -552,9 +556,10 @@ impl Shell {
         let language = self.language.clone();
         self.worker.ask(
             "apps",
-            move || apps::installed(&language),
-            |shell, apps| {
+            move || (apps::installed(&language), crate::launchers::hidden(&language)),
+            |shell, (apps, hidden)| {
                 shell.apps = apps;
+                shell.meet_apps(hidden);
                 // An icon can have come with them.
                 shell.strangers.borrow_mut().clear();
             },

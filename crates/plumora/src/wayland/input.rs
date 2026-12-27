@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::keys::Keys;
-use crate::shell::POINTER;
+use crate::shell::{COMPLETE, POINTER};
 use alovira::input::{Key, Touch};
 use wayland_client::protocol::wl_keyboard::KeymapFormat;
 
@@ -14,6 +14,8 @@ const ESCAPE: u32 = 1;
 /// To give an icon another name, and to see what can be done with it.
 const F2: u32 = 60;
 const MENU: u32 = 127;
+/// With Shift the same, for keyboards that do not have that one.
+const F10: u32 = 68;
 
 impl Desktop {
     /// Gives the pointer a picture, while it is over one of the views.
@@ -62,12 +64,18 @@ impl Desktop {
 
     /// A key goes down, or comes again while it is held.
     pub(super) fn press(&mut self, code: u32, again: bool) {
-        if code == ESCAPE && self.shell.login.is_none() {
+        let is_shifted = || self.keys.as_ref().is_some_and(|keys| keys.modifiers().shift);
+        let is_menu = code == MENU || code == F10 && is_shifted();
+        if code == ESCAPE && self.shell.step_back() || is_menu && !again && self.shell.offer_by_key() {
+            self.refresh();
+        } else if code == ESCAPE && self.shell.login.is_none() {
             self.shell.open = None;
             self.shell.leave_icon();
             self.refresh();
         } else if matches!(code, F2 | MENU) && !again && self.are_icons_used() {
             if code == F2 { self.shell.rename_icon() } else { self.shell.offer_icon() }
+        } else if known_key(code) == Some(Key::Tab) && !is_shifted() && self.completes_line() {
+            self.tell_open(Event::Key(COMPLETE));
         } else if let Some(known) = known_key(code) {
             // Space also presses a button, which nobody wants again and again.
             if !(again && known == Key::Space) {
@@ -79,6 +87,13 @@ impl Desktop {
         } else if let Some(text) = self.keys.as_ref().and_then(|keys| keys.text(code)) {
             self.tell_open(Event::Text(text));
         }
+    }
+
+    /// Whether there is a line for the Tab key, also one that is not in its field yet.
+    fn completes_line(&self) -> bool {
+        let mut panes = self.panes.iter();
+        let is_typed = panes.any(|pane| pane.spot.view == View::Run && !pane.events.is_empty());
+        self.shell.completes_line() || self.shell.open == Some(View::Run) && is_typed
     }
 
     /// Whether a key comes again while it is held. Enter answers a question only once.
@@ -312,11 +327,16 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 desktop.hear_layout(group);
                 if let Some(keys) = &mut desktop.keys {
                     keys.hold(mods_depressed, mods_latched, mods_locked, group);
+                    let held = keys.modifiers();
                     if let Some(login) = &mut desktop.shell.login {
                         login.layout = keys.layout();
                         // The second modifier is Caps Lock in every layout.
                         login.capitals = mods_locked & 2 != 0;
                         desktop.refresh();
+                    }
+                    // Only what is open wants to know: Shift alone draws nothing on the desktop.
+                    if desktop.shell.open.is_some() {
+                        desktop.tell_open(Event::Modifiers(held));
                     }
                 }
             }

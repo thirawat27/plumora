@@ -28,7 +28,7 @@ const fn deed(icon: Icon, name: Word, what: What) -> Deed {
     Deed { icon, name, what }
 }
 
-const DEEDS: [Deed; 17] = [
+const DEEDS: [Deed; 18] = [
     deed(icons::MOON, Word::DarkMode, What::Dark),
     deed(icons::SUNSET, Word::NightLight, What::Night),
     deed(icons::BELL_OFF, Word::DoNotDisturb, What::Quiet),
@@ -41,6 +41,7 @@ const DEEDS: [Deed; 17] = [
     deed(icons::KEYBOARD, Word::ScreenKeys, What::Board),
     deed(icons::KEYBOARD, Word::KeysPage, What::Open(View::Sheet)),
     deed(icons::WINDOW, Word::AllWindows, What::Open(View::Overview)),
+    deed(icons::TERMINAL, Word::RunCommand, What::Open(View::Run)),
     deed(icons::LOCK, Word::Lock, What::Run(&["plumora-lock"])),
     deed(icons::MOON, Word::Sleep, What::End),
     deed(icons::SIGN_OUT, Word::LogOut, What::End),
@@ -79,7 +80,7 @@ impl Shell {
             What::Run(words) => run(words),
             What::End => {
                 self.search.clear();
-                (self.open, self.ending, self.asked) = (Some(View::Start), true, None);
+                (self.open, self.ending) = (Some(View::Start), true);
             }
         }
     }

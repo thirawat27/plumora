@@ -11,6 +11,26 @@ const DEPTH: usize = 6;
 /// Somebody who opens the menu again and again finds the same files.
 const FRESH: Duration = Duration::from_secs(60);
 
+/// How well a text has what is wanted, which is in small letters: 100 is the same, and 0 is not at all.
+pub fn fits(text: &str, wanted: &str) -> u32 {
+    let text = text.to_lowercase();
+    let is_start = |(at, _): (usize, &str)| {
+        text[..at].chars().next_back().is_some_and(|before| !before.is_alphanumeric())
+    };
+    if text == wanted {
+        100
+    } else if text.starts_with(wanted) {
+        80
+    } else if text.match_indices(wanted).any(is_start) {
+        60
+    } else if text.contains(wanted) {
+        // One letter somewhere in a word says nothing.
+        if wanted.chars().count() > 1 { 25 } else { 20 }
+    } else {
+        0
+    }
+}
+
 /// The files of the person: their names in small letters, and where they are.
 #[derive(Clone, Default)]
 pub struct Files {
@@ -39,6 +59,11 @@ impl Files {
             self.since = Some(now);
         }
         is_due
+    }
+
+    /// How many there are, which changes when they were read again.
+    pub fn count(&self) -> usize {
+        self.list.lock().unwrap_or_else(|error| error.into_inner()).len()
     }
 
     /// The files whose name has these letters; first those that begin with them.

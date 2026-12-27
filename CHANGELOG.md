@@ -7,6 +7,8 @@ The release on GitHub takes its text from the section with the same version. Unt
 
 - Plumora has a repository and versions of its own. The package, the program, the session and the folders with the
   settings are called `plumora`
+- The start menu has favorites that you sort, your folders and bookmarks, the last files, and for every program a menu with
+  its properties. Alt+F2 runs a command
 - Icons on the desktop, also without the rest of Undora OS: open, move, rename and throw away with the pointer and the keys
 - A logo of its own, a feather
 - Questions, passwords, progress and lists are windows of the desktop itself, in the look of the settings and in all its

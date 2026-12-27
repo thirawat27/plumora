@@ -131,8 +131,7 @@ impl Shell {
             Page::Privacy => {
                 own.clipboard = is_on("clipboard");
                 own.firewall = Path::new("/run/undora-firewall").exists();
-                let ask = || system::setting(PRIVACY, "remember-recent-files") != "false";
-                return asked(self, page, ask, |shell, recent| shell.settings.recent = recent);
+                return asked(self, page, keeps_recent, |shell, recent| shell.settings.recent = recent);
             }
             Page::Ai => {
                 (own.ai, own.ai_level) = (ai::is_on(), ai::level());
@@ -159,7 +158,12 @@ pub(super) fn text_size() -> u32 {
     (factor * 100.0).round() as u32
 }
 
-pub(super) fn startup() -> Vec<String> {
+/// Whether programs may note which files were used. Asks a program, and waits for it.
+pub(in crate::shell) fn keeps_recent() -> bool {
+    system::setting(PRIVACY, "remember-recent-files") != "false"
+}
+
+pub(in crate::shell) fn startup() -> Vec<String> {
     let text = kept("startup").unwrap_or_default();
     text.lines().filter(|line| !line.is_empty()).map(str::to_string).collect()
 }

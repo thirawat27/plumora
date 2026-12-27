@@ -14,7 +14,8 @@ mod screens;
 mod themes;
 
 use acts::idle_place;
-use facts::{has_sounds, startup, text_size};
+use facts::{has_sounds, text_size};
+pub(super) use facts::{keeps_recent, startup};
 use index::{BELOW, PAGES, SECTIONS};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
@@ -98,6 +99,15 @@ pub enum Act {
     BarNames,
     BarDate,
     BarPercent,
+    MenuWidth,
+    MenuHeight,
+    MenuColumns,
+    MenuIcons,
+    MenuOften,
+    MenuFavorites,
+    MenuGroups,
+    MenuPlaces,
+    MenuRecent,
     Buttons,
     Shadows,
     Snap,
