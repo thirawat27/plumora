@@ -85,7 +85,7 @@ impl Shell {
         self.write(ui, line(7.0), &device.name, TextStyle::new(13.5).max_lines(1), color);
         self.write(ui, line(26.0), self.say(state), TextStyle::new(12.0).max_lines(1), quiet);
         let offered: &[(Word, Answer)] = match (device.is_known, device.is_here && !device.is_allowed) {
-            (true, _) => &[(Word::ForgetIt, Answer::Forget)],
+            (true, _) => &[(Word::Forget, Answer::Forget)],
             (false, true) => &[(Word::AllowOnce, Answer::Once), (Word::AllowAlways, Answer::Always)],
             (false, false) if device.is_here => &[(Word::AllowAlways, Answer::Always)],
             _ => &[],
