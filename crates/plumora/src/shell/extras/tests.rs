@@ -115,3 +115,22 @@ fn actions_fit_to_the_kind_of_a_file() {
     assert!(fits(&[], "image/png") && fits(&kinds(&["text/*", "image/*"]), kind_of(Path::new("/a/B.PNG"))));
     assert!(!fits(&kinds(&["text/plain"]), kind_of(Path::new("/a/b.md"))));
 }
+
+#[test]
+fn a_newer_one_that_wants_more_neither_hears_nor_does_anything() {
+    // It was allowed to do nothing but the work with files, and now it also wants to hear the search.
+    let more = r#""files":[{"id":"count","name":"Count"}],"needs":{"programs":true,"messages":true},"#;
+    let mut shell = shell(more, vec![Right::Files]);
+    assert!(shell.is_extra_on(ID) && !shell.may_run(ID));
+    assert!(shell.searching().is_empty() && shell.actions_for(Path::new("/a/b.txt")).is_empty());
+    shell.tell_extra(ID, &json!({ "type": "search", "number": 1, "text": "secret" }));
+    shell.do_with_files(ID, "count", vec!["/a/b.txt".into()]);
+    assert!(shell.extras.running.is_empty() && shell.extras.helpers.is_empty());
+    // Also what still runs of the older one has only the rights of that one.
+    shell.take_said(ID, Said::Message("a".to_string(), String::new()), true);
+    assert!(shell.extras.shown[ID].messages.is_empty());
+    shell.extras.choices.get_mut(ID).unwrap().allowed = shell.extra(ID).unwrap().rights();
+    assert!(
+        shell.may_run(ID) && shell.searching() == [ID] && shell.actions_for(Path::new("/a/b.txt")).len() == 1
+    );
+}

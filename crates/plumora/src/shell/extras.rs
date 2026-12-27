@@ -119,6 +119,14 @@ impl Shell {
         self.extras.choices.get(id).is_some_and(|choice| choice.on)
     }
 
+    /// Whether its program may run: it is on, and asks for nothing that the person has not allowed. A newer one
+    /// that wants more hears nothing until then.
+    fn may_run(&self, id: &str) -> bool {
+        let one = self.extras.all.iter().find(|one| one.id == id);
+        let choice = self.extras.choices.get(id).filter(|choice| choice.on);
+        one.zip(choice).is_some_and(|(one, choice)| one.asks_for(choice).is_empty())
+    }
+
     /// Reads which there are, and starts those that are on. Also after one has come or gone.
     pub fn read_extras(&mut self) {
         let language = self.language.clone();
@@ -300,7 +308,7 @@ impl Shell {
     fn order(&self, id: &str, files: Vec<PathBuf>) -> Option<Order> {
         let one = self.extras.all.iter().find(|one| one.id == id)?;
         let manifest = one.manifest.as_ref().ok()?;
-        let choice = self.extras.choices.get(id).filter(|choice| choice.on)?;
+        let choice = self.extras.choices.get(id).filter(|_| self.may_run(id))?;
         Some(Order {
             id: id.to_string(),
             folder: one.folder.clone(),
@@ -343,7 +351,7 @@ impl Shell {
 
     /// Tells one that is on what has happened. One whose program has done its work begins again for that.
     pub(super) fn tell_extra(&mut self, id: &str, event: &Value) {
-        if !self.is_extra_on(id) || self.extras.again.contains_key(id) {
+        if !self.may_run(id) || self.extras.again.contains_key(id) {
             return;
         }
         if !self.extras.running.contains_key(id) {
@@ -459,7 +467,8 @@ impl Shell {
     fn take_said(&mut self, id: &str, said: Said, is_helper: bool) {
         let Some(manifest) = self.extra(id) else { return };
         let (shows, name) = (manifest.shows, manifest.name.clone());
-        let may = |right: Right| manifest.needs(&right);
+        let allowed = self.extras.choices.get(id).map(|choice| &choice.allowed[..]).unwrap_or_default();
+        let may = |right: Right| manifest.needs(&right) && right.is_allowed(allowed);
         let (may_copy, may_start, may_tell) = (may(Right::Copy), may(Right::Programs), may(Right::Messages));
         let Some(shown) = self.extras.shown.get_mut(id) else { return };
         let is_asked = is_helper || shown.clicked.is_some_and(|then| then.elapsed() < AFTER_CLICK);
@@ -692,7 +701,7 @@ impl Shell {
     fn searching(&self) -> Vec<String> {
         let is_for = |one: &&Installed| one.manifest.as_ref().is_ok_and(|manifest| manifest.shows.search);
         let all = self.extras.all.iter().filter(is_for).map(|one| one.id.clone());
-        all.filter(|id| self.is_extra_on(id)).collect()
+        all.filter(|id| self.may_run(id)).collect()
     }
 
     /// What they have found for this, and asks them if that is new.
@@ -729,7 +738,7 @@ impl Shell {
     pub(super) fn actions_for(&self, path: &Path) -> Vec<(String, Action)> {
         let kind = kind_of(path);
         let mut all = Vec::new();
-        for one in self.extras.all.iter().filter(|one| self.is_extra_on(&one.id)) {
+        for one in self.extras.all.iter().filter(|one| self.may_run(&one.id)) {
             let actions = one.manifest.as_ref().map(|manifest| &manifest.actions[..]).unwrap_or_default();
             let fitting = actions.iter().filter(|action| fits(&action.kinds, kind));
             all.extend(fitting.map(|action| (one.id.clone(), action.clone())));
@@ -765,7 +774,7 @@ impl Shell {
     /// Puts what they can do with files into the menu "Send To" of Thunar.
     fn offer_file_actions(&self) {
         let mut files = BTreeMap::new();
-        for one in self.extras.all.iter().filter(|one| self.is_extra_on(&one.id)) {
+        for one in self.extras.all.iter().filter(|one| self.may_run(&one.id)) {
             for action in one.manifest.iter().flat_map(|manifest| &manifest.actions) {
                 files.insert(format!("{SEND_TO}{}-{}.desktop", one.id, action.id), send_to(&one.id, action));
             }
