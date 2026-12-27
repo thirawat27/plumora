@@ -469,6 +469,7 @@ impl Desktop {
         if self.shell.open != Some(View::Settings) {
             self.shell.end_settings();
         }
+        self.shell.rest_networks();
         self.shell.forget_card();
         self.shell.follow_pages();
         self.shell.forget_level();

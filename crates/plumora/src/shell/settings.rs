@@ -296,6 +296,8 @@ enum Row {
     List(String, String, Act),
     /// What is so, and a question that changes it.
     Ask(Word, String, Act),
+    /// The networks, as in the panel.
+    Networks(f32),
     /// A place in `PAGES`.
     Door(usize),
     /// A page below this one.
@@ -500,7 +502,9 @@ impl Shell {
             return;
         }
         ui.at(Id::new(("page", self.settings.page as usize, self.settings.list.is_some())), rest, |ui| {
-            roll(ui, &Scroll::vertical(), rest.height(), |ui| self.show_page(ui));
+            let scroll = Scroll::vertical();
+            self.reveal_network(ui, &scroll, rest);
+            roll(ui, &scroll, rest.height(), |ui| self.show_page(ui));
         });
     }
 
@@ -527,7 +531,7 @@ impl Shell {
         self.read_settings();
     }
 
-    fn name(&self, word: Word) -> String {
+    pub(super) fn name(&self, word: Word) -> String {
         self.say(word).to_string()
     }
 

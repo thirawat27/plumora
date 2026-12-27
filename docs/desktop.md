@@ -20,8 +20,8 @@ The programs that belong to the system, such as backups and trying a program out
 - It holds the start menu, the overview, the programs that are kept there and the open ones with their names.
 - Rest the pointer on a program to see its windows as they look now. Press the wheel on it for another window, and
   right-click it to keep it on the bar, open one more window or close it.
-- On the right are the network (with another sign for a cable than for Wi-Fi), the volume, the battery of a laptop and the
-  time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
+- On the right are the network (how strong it is, a cable, a VPN, or that there is no internet), the volume, the battery
+  of a laptop and the time. The wheel changes the volume on the speaker, and the workspace on the rest of the bar.
 - Beside them are the signs of programs that run in the background, such as a chat. A click opens the program, a
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
   are behind the small arrow; one that calls for attention comes out. Super+B lists all of them for the keyboard.
@@ -58,6 +58,11 @@ it in a terminal. A folder, a file or an address opens. No shell reads the line,
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages that went by with "Do not
 disturb", the languages, the health of the computer, and the way to screenshots, screen recording and copying text.
+
+**Networks** open with a click on the network in the panel, and stand on the page Connections of the settings too. Choose
+one, type its password and connect; saved ones come first. There are also hidden networks, cables, VPN, mobile data and
+a hotspot. If a network wants a login on a web page, a button opens that page. Networks of a company or a school, and all
+other details, are set up in `nm-connection-editor`. This needs NetworkManager.
 
 **The overview** opens with Super+Tab. It shows every window as it looks now, the workspaces, the program closed last and
 your nests, which are sets of programs that open together.

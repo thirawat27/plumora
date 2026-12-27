@@ -35,12 +35,12 @@ impl Shell {
         self.battery
     }
 
-    /// Reads the network and the battery, which can say that it is empty.
+    /// Reads the battery, and the network if nobody tells it. The battery can say that it is empty.
     fn look_at_computer(&mut self) {
         if !self.is_look_due() {
             return;
         }
-        self.network = network();
+        self.look_at_network();
         // UPower tells by itself when something changes.
         if self.asks_battery() {
             let before = std::mem::replace(&mut self.battery, battery());
@@ -286,12 +286,14 @@ impl Shell {
     pub(super) fn show_status(&self, ui: &mut Ui, status: Rect, (time, date): &(String, String)) -> Rect {
         let color = ui.surface.text();
         let mut sound = status;
-        let signs = [self.network_icon(), self.volume_icon()];
-        for (index, icon) in signs.iter().enumerate() {
+        for index in 0..2 {
             let sign = rect(status.min.x + 12.0 + 28.0 * index as f32, status.min.y, 20.0, BUTTON);
-            let sign = self.turn(status, sign);
-            ui.painter().icon(sign.center(), 18.0, *icon, color);
-            sound = sign;
+            sound = self.turn(status, sign);
+            if index == 0 {
+                self.show_network_sign(ui, sound.center(), 18.0, color);
+            } else {
+                ui.painter().icon(sound.center(), 18.0, self.volume_icon(), color);
+            }
         }
         if let Some((level, charging)) = self.battery {
             let place =
@@ -321,14 +323,6 @@ impl Shell {
             write(ui, self.turn(status, right(22.0, 17.0)), date, TextStyle::new(12.0), quiet, side);
         }
         sound
-    }
-
-    pub(super) fn network_icon(&self) -> Icon {
-        match self.network {
-            Some(Network::Cable) => icons::ETHERNET,
-            Some(Network::Radio) => icons::WIFI,
-            None => icons::WIFI_OFF,
-        }
     }
 
     pub(super) fn volume_icon(&self) -> Icon {

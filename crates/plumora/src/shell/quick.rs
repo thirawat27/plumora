@@ -16,6 +16,9 @@ enum Button {
 
 impl Shell {
     pub(super) fn quick(&mut self, ui: &mut Ui) {
+        if self.networks.is_open {
+            return self.networks_in_panel(ui);
+        }
         let area = ui.area();
         self.tiles(ui, area);
         self.buttons(ui, area, area.min.y + 122.0);
@@ -40,24 +43,24 @@ impl Shell {
     /// The four large switches.
     fn tiles(&mut self, ui: &mut Ui, area: Rect) {
         let on = |on: bool| if on { Word::On } else { Word::Off };
-        let connected = if self.network.is_some() { Word::Connected } else { Word::NotConnected };
-        let energy = self.energy_line();
+        let (network, energy) = (self.network_state().to_string(), self.energy_line());
         let tiles = [
-            (self.network_icon(), Word::Network, self.say(connected), self.network.is_some()),
+            // Its sign is drawn below: it has more to say than one icon.
+            (None, Word::Network, network.as_str(), self.is_connected()),
             (
-                if self.bluetooth == Some(true) { icons::BLUETOOTH } else { icons::BLUETOOTH_OFF },
+                Some(if self.bluetooth == Some(true) { icons::BLUETOOTH } else { icons::BLUETOOTH_OFF }),
                 Word::Bluetooth,
                 self.say(self.bluetooth.map_or(Word::Missing, on)),
                 self.bluetooth == Some(true),
             ),
             (
-                if self.is_awake() { icons::COFFEE } else { icons::BOLT },
+                Some(if self.is_awake() { icons::COFFEE } else { icons::BOLT }),
                 Word::Power,
                 &energy,
                 self.is_awake() || self.power.is_some_and(|power| power != Power::Balanced),
             ),
             (
-                if self.quiet { icons::BELL_OFF } else { icons::BELL },
+                Some(if self.quiet { icons::BELL_OFF } else { icons::BELL }),
                 Word::DoNotDisturb,
                 self.say(on(self.quiet)),
                 self.quiet,
@@ -69,7 +72,10 @@ impl Shell {
             let place = self.turn(area, rect(corner.x, corner.y, width, 52.0));
             let (r, color) = tile(ui, ("tile", index), place, on);
             let sign = self.turn(place, rect(place.min.x + 12.0, place.min.y, 18.0, 52.0));
-            ui.painter().icon(sign.center(), 18.0, icon, color);
+            match icon {
+                Some(icon) => ui.painter().icon(sign.center(), 18.0, icon, color),
+                None => self.show_network_sign(ui, sign.center(), 18.0, color),
+            }
             let text = |top: f32| rect(place.min.x + 42.0, place.min.y + top, width - 50.0, 19.0);
             let bold = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
             self.label(ui, self.turn(place, text(7.0)), self.say(name), bold, color);
@@ -135,9 +141,10 @@ impl Shell {
 
     fn press(&mut self, tile: usize) {
         match tile {
-            0 | 1 => {
+            0 => self.show_networks_in_panel(),
+            1 => {
                 self.open = None;
-                run(if tile == 0 { &["nm-connection-editor"] } else { &["blueman-manager"] });
+                run(&["blueman-manager"]);
             }
             2 => self.toggle_energy(),
             _ => self.set_quiet(!self.quiet),

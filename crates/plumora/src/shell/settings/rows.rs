@@ -26,7 +26,10 @@ impl Shell {
         for (number, card) in cards.into_iter().enumerate() {
             let height = heights(&card);
             let ground = rect(area.min.x, top, area.width(), height);
-            if !matches!(card.rows[..], [] | [Row::Looks | Row::Logo | Row::DatePreview | Row::Forms(_)]) {
+            if !matches!(
+                card.rows[..],
+                [] | [Row::Looks | Row::Logo | Row::DatePreview | Row::Forms(_) | Row::Networks(_)]
+            ) {
                 let color = ui.surface.fill().fade(0.5);
                 ui.painter().fill(ground, 14.0, color);
             }
@@ -90,6 +93,7 @@ impl Shell {
                     self.act(act, 0);
                 }
             }
+            Row::Networks(_) => self.networks_on_page(ui, place),
             Row::Door(door) => self.door(ui, place, door),
             Row::Fact(name, fact) => {
                 let end = self.name_of(ui, place, &name);
@@ -358,7 +362,6 @@ impl Shell {
         let text = self.turn(row, rect(row.min.x + 58.0, row.min.y, row.width() * 0.5, row.height()));
         self.label(ui, text, self.say(word), TextStyle::new(13.5).max_lines(1), color);
         let state = match word {
-            Word::Network => Some(if self.network.is_some() { Word::Connected } else { Word::NotConnected }),
             Word::Bluetooth => Some(match self.bluetooth {
                 Some(true) => Word::On,
                 Some(false) => Word::Off,
@@ -390,6 +393,7 @@ fn row_height(row: &Row, width: f32) -> f32 {
             24.0 + lines * (paper_size(width).y + BETWEEN) - BETWEEN
         }
         Row::Screens => 170.0,
+        Row::Networks(height) => *height,
         Row::DatePreview => Shell::PREVIEW,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
