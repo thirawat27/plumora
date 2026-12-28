@@ -63,17 +63,23 @@ impl Shell {
             write(ui, place, &date, style, color, side);
         };
         if self.style.outline {
-            let (ink, edge) = if bright { (DARK_INK, Color::WHITE) } else { (Color::WHITE, DARK_INK) };
-            for step in 0..16 {
-                let (down, right) = (step as f32 * std::f32::consts::TAU / 16.0).sin_cos();
-                line(vec2(right, down) * 2.2, edge);
-            }
-            line(Vec2::ZERO, ink);
+            edged(bright, line);
         } else {
             line(vec2(0.0, 1.5), Color::BLACK.fade(0.35));
             line(Vec2::ZERO, Color::WHITE);
         }
     }
+}
+
+/// Writes something with an edge, with which it can be read on every wallpaper. `line` writes it once, moved a
+/// little and in this color.
+pub fn edged(bright: bool, mut line: impl FnMut(Vec2, Color)) {
+    let (ink, edge) = if bright { (DARK_INK, Color::WHITE) } else { (Color::WHITE, DARK_INK) };
+    for step in 0..16 {
+        let (down, right) = (step as f32 * std::f32::consts::TAU / 16.0).sin_cos();
+        line(vec2(right, down) * 2.2, edge);
+    }
+    line(Vec2::ZERO, ink);
 }
 
 pub struct Now {

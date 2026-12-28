@@ -1,7 +1,6 @@
 //! What the lock screen shows: the login of one person, and around it what they want to be seen. It never
 //! has the password, only the number of its letters.
 
-use super::clock::DARK_INK;
 use super::*;
 use crate::lock::missed::{self, Missed};
 use crate::login::{self, PADDING, Person, people};
@@ -190,10 +189,6 @@ impl Shell {
         });
     }
 
-    fn ink(&self, bright: bool) -> Color {
-        if bright { DARK_INK } else { Color::WHITE }
-    }
-
     /// The screensaver. It is only light: nothing there can be pressed.
     pub fn show_saver(&mut self, ui: &mut Ui, look: SaverLook) {
         let screen = ui.ctx.screen();
@@ -213,7 +208,7 @@ impl Shell {
         let free = vec2(screen.width() - size.x, screen.height() - size.y).max(Vec2::ZERO);
         let place = vec2(free.x * part(look.turn * 2 + 1), free.y * part(look.turn * 2 + 2));
         let place = rect(screen.min.x + place.x, screen.min.y + place.y, size.x, size.y);
-        self.write_lock_clock(ui, place, Color::WHITE.fade(0.85 * look.there), None);
+        self.write_lock_clock(ui, place, Err(Color::WHITE.fade(0.85 * look.there)));
     }
 
     /// How much room the clock takes with its date.
@@ -235,12 +230,17 @@ impl Shell {
         [48.0, 66.0, 92.0][self.style.lock_size.min(2)]
     }
 
-    /// The clock and the date in the middle of a place, with a shadow where something else lies behind them.
-    fn write_lock_clock(&self, ui: &mut Ui, place: Rect, ink: Color, shadow: Option<Color>) {
+    /// The clock and the date in the middle of a place, of this color, or with an edge where a wallpaper
+    /// lies behind them that is bright or not.
+    fn write_lock_clock(&self, ui: &mut Ui, place: Rect, ink: Result<bool, Color>) {
         let now = Now::read();
         let high = place.height() - if self.style.lock_date { 34.0 } else { 0.0 };
         let upper = rect(place.min.x, place.min.y, place.width(), high);
-        let layers = shadow.map(|color| (vec2(0.0, 1.5), color)).into_iter().chain([(Vec2::ZERO, ink)]);
+        let mut layers = Vec::new();
+        match ink {
+            Ok(bright) => edged(bright, |by, color| layers.push((by, color))),
+            Err(color) => layers.push((Vec2::ZERO, color)),
+        }
         for (by, color) in layers {
             match self.style.lock_clock {
                 0 => {}
@@ -259,7 +259,7 @@ impl Shell {
                 let line = rect(place.min.x + by.x, upper.max.y + by.y, place.width(), 30.0);
                 let date = now.date(&self.style.date, &self.language);
                 let style = TextStyle::new(18.0).weight(Weight::Bold).max_lines(1);
-                label(ui, line, &date, style, color.fade(0.9), 0.5);
+                label(ui, line, &date, style, color, 0.5);
             }
         }
         let rest = if self.style.lock_seconds && self.style.lock_clock > 0 {
@@ -317,13 +317,10 @@ impl Shell {
             });
             screen.max.y = place.min.y - MARGIN;
         }
-        // On a bright wallpaper dark letters, and on each the edge of the other kind.
-        let ink = self.ink(locked.is_bright);
-        let shadow = self.ink(!locked.is_bright).fade(0.35);
         let clock = self.clock_size(whole);
         if !has_card {
             let place = Rect::from_center_size(screen.center(), clock);
-            self.write_lock_clock(ui, place, ink, Some(shadow));
+            self.write_lock_clock(ui, place, Ok(locked.is_bright));
             self.locked = Some(locked);
             return;
         }
@@ -363,7 +360,7 @@ impl Shell {
             let date = now.date(&self.style.date, &self.language);
             // Without the seconds, which nobody wants to hear one after the other.
             told::passage_of(ui, "clock", place, &format!("{}, {date}", now.time(self.style.half_days)));
-            self.write_lock_clock(ui, place, ink, Some(shadow));
+            self.write_lock_clock(ui, place, Ok(locked.is_bright));
             top += clock_room;
         }
         top += FACE;
@@ -825,7 +822,7 @@ pub fn is_bright_above(pixels: &[u8], (width, height): (u32, u32)) -> bool {
 }
 
 /// Makes a picture soft: it is made small, blurred and made large again, which no eye can tell from more work.
-fn soften(pixels: &[u8], (width, height): (u32, u32)) -> Vec<u8> {
+pub(super) fn soften(pixels: &[u8], (width, height): (u32, u32)) -> Vec<u8> {
     const SMALLER: usize = 8;
     const REACH: isize = 3;
     let (width, height) = (width as usize, height as usize);

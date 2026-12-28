@@ -82,7 +82,7 @@ pub use bar::show_battery;
 use bar::{bar_time_style, name_of, width_of_clock};
 pub use bars::{Bars, Sides};
 pub use board::{Board, Layout, POINTER, Typed};
-pub use clock::{Face, Now};
+pub use clock::{Face, Now, edged};
 use computer::*;
 pub use desk::{Clip, Errand, IconsFace, Over, forget_pictures};
 use extras::Popup;

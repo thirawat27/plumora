@@ -42,6 +42,8 @@ pub struct Paper {
     fit: usize,
     /// Where the screen is among all of them, for a picture that goes across them.
     part: style::Part,
+    /// Behind the login, as behind the lock: what is written there stands on it.
+    soft: bool,
     /// How often the picture has changed: another one can be in the same file.
     turn: u32,
 }
@@ -70,7 +72,7 @@ impl Paper {
         if self.dim > 0 {
             pixels.iter_mut().for_each(|part| *part = (u32::from(*part) * (100 - self.dim) / 100) as u8);
         }
-        Some(pixels)
+        Some(if self.soft { locked::soften(&pixels, size) } else { pixels })
     }
 
     /// What stands there until a picture is ready. Everything else is drawn in a moment.
@@ -115,6 +117,7 @@ impl Shell {
             ground,
             dim: style.dim,
             fit: style.fit,
+            soft: self.login.is_some(),
             turn: self.turn_of_paper,
         }
     }
@@ -440,6 +443,10 @@ mod tests {
         assert!((20..40).contains(&paintings(Style::default())));
         assert_eq!(paintings(Style { picture: Some("/a.png".into()), ..Style::default() }), 1);
         assert_eq!(paintings(Style { ground: Some(0), ..Style::default() }), 1);
+        // Text stands on that of the login.
+        shell.login = Some(Default::default());
+        assert!(shell.paper(0).soft);
+        shell.login = None;
         // Another picture can have the name of the last one.
         let before = shell.paper(0);
         shell.turn_of_paper += 1;

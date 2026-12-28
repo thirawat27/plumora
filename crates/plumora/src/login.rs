@@ -397,19 +397,16 @@ impl Shell {
     /// The time and the date, large and without a card.
     fn show_time(&self, ui: &mut Ui, place: Rect) {
         let now = Now::read();
-        let color = if self.dark { Color::WHITE } else { Color::hex(0x2B2154) };
-        let line = |top: f32, height: f32| rect(place.min.x, place.min.y + top, place.width(), height);
-        let bold = TextStyle::new(84.0).weight(Weight::Bold).max_lines(1);
-        shell::write(ui, line(0.0, 98.0), &now.time(self.style.half_days), bold, color, 0.5);
-        let style = TextStyle::new(18.0).weight(Weight::Bold).max_lines(1);
-        shell::write(
-            ui,
-            line(98.0, 28.0),
-            &now.date(&self.style.date, &self.language),
-            style,
-            color.fade(0.8),
-            0.5,
-        );
+        let (time, date) = (now.time(self.style.half_days), now.date(&self.style.date, &self.language));
+        shell::edged(!self.dark, |by, color| {
+            let line = |top: f32, height: f32| {
+                rect(place.min.x + by.x, place.min.y + top + by.y, place.width(), height)
+            };
+            let bold = TextStyle::new(84.0).weight(Weight::Bold).max_lines(1);
+            shell::write(ui, line(0.0, 98.0), &time, bold, color, 0.5);
+            let style = TextStyle::new(18.0).weight(Weight::Bold).max_lines(1);
+            shell::write(ui, line(98.0, 28.0), &date, style, color, 0.5);
+        });
     }
 
     /// Which letters the keys type, because a password in the wrong layout is the usual mistake, how
