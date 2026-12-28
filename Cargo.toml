@@ -16,7 +16,7 @@ members = [
 default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undora-wallpapers", "crates/undora-words", "tools/plumora-dev"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "GPL-3.0-only"
 rust-version = "1.92"
