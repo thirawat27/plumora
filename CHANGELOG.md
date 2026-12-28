@@ -1,9 +1,9 @@
 # Changelog
 
-The release on GitHub takes its text from the section with the same version. Until 0.1 Plumora was a part of
+The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
-## 0.2.0
+## 0.1.0
 
 The first release of Plumora with a repository and packages of its own, for Debian 13, Ubuntu 26.04, Arch, Fedora 44 and
 openSUSE Tumbleweed. It was tried in virtual machines only, never on a real computer.
@@ -57,6 +57,7 @@ openSUSE Tumbleweed. It was tried in virtual machines only, never on a real comp
 - What happens when a USB drive, a card, a disc, a camera or a phone is plugged in
 
 **The look**
+- A wallpaper of its own, the wings of a phoenix, in a light and a dark look. Its sky goes with the hour
 - Fonts for each use, icons, pointers and looks from others out of a file, a wallpaper for each screen and for the evening, the speed of
   the movements. A look is one file for another computer
 - Questions, passwords, progress and lists are windows of the desktop itself, in all its languages. Zenity shows only what
@@ -70,4 +71,4 @@ openSUSE Tumbleweed. It was tried in virtual machines only, never on a real comp
 
 **Try it**
 - How windows arrange themselves, on [a web page](https://thirawat27.github.io/plumora/)
-- In a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main`
+- In a browser: `docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora`

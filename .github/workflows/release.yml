@@ -1,4 +1,4 @@
-# A tag such as v0.2.0 builds that version, checks it and leaves a draft on GitHub. Nobody gets it before a person
+# A tag such as v0.1.0 builds that version, checks it and leaves a draft on GitHub. Nobody gets it before a person
 # has looked at the draft and published it. Started by hand, it rehearses and makes no draft.
 name: Release
 

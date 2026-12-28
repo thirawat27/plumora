@@ -7,7 +7,7 @@
 ![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode and the accent color](docs/screenshots/tour.webp)
 
 > [!NOTE]
-> Plumora has been tested in virtual machines only, never on a real computer. There is no release yet.
+> Plumora has been tested in virtual machines only, never on a real computer.
 
 ## Showcase
 
@@ -95,7 +95,7 @@ What it does not have yet, and what is left out on purpose, is in [the plan](doc
 ## Try it with Docker
 
 ```sh
-docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main
+docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora
 ```
 
 Then open http://localhost:6080: that is the real desktop, in a page. Nothing on your computer changes, and nothing stays when
@@ -104,8 +104,8 @@ you stop it. [More about the container](docs/installing.md#try-it-in-a-container
 ## Install it
 
 To use Plumora every day, install its package, `plumora`, on Debian, Ubuntu, Arch, Fedora or openSUSE Tumbleweed, and choose
-"Plumora" at the login. Until version 0.2 is released, you can
-[take the packages out of the container](docs/installing.md#packages-out-of-the-container).
+"Plumora" at the login. The files are on
+[the page of the releases](https://github.com/thirawat27/plumora/releases/latest).
 
 [Installing Plumora](docs/installing.md) says which versions these are for, has the steps for each one, and tells how to
 remove it again.

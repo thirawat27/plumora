@@ -2,20 +2,20 @@
 
 Last updated: 2026-12-28.
 
-- [What 0.2 has](#what-02-has)
+- [What 0.1 has](#what-01-has)
 - [Not tried yet](#not-tried-yet)
-- [Still open in 0.2](#still-open-in-02)
+- [Still open in 0.1](#still-open-in-01)
 - [Left out on purpose](#left-out-on-purpose)
 - [What comes next](#what-comes-next)
 - [Other distributions](#other-distributions)
 - [Programs of others](#programs-of-others)
 
-## What 0.2 has
+## What 0.1 has
 
-0.2 is the first version of Plumora with a repository and packages of its own. It brings what people know from Cinnamon and
+0.1 is the first version of Plumora with a repository and packages of its own. It brings what people know from Cinnamon and
 missed here:
 
-| Part | What came in 0.2 |
+| Part | What came in 0.1 |
 |---|---|
 | Bar | Any edge, several bars, other ones on each screen, a size, three ways to hide, and parts that people arrange. Signs of programs in the background |
 | Start menu | Favorites, folders and bookmarks, the last files, a menu for each program, and a line for commands |
@@ -35,7 +35,7 @@ missed here:
 | Languages | 62, of which 48 were translated by a machine |
 
 [The desktop](desktop.md) describes all of it, and [the changes](../CHANGELOG.md) list it one by one. [The
-design](superpowers/specs/2026-12-27-plumora-next-design.md) of 0.2 has goals that can be measured. Those that are not
+design](superpowers/specs/2026-12-27-plumora-next-design.md) of 0.1 has goals that can be measured. Those that are not
 reached are below.
 
 **The security updates of our labwc are a duty of this project.** It brings newer copies of wlroots, libdrm, wayland and
@@ -51,7 +51,7 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 - 64-bit ARM on any distribution but Debian, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
   Manjaro, CachyOS and Nobara.
 
-## Still open in 0.2
+## Still open in 0.1
 
 - Dragging an icon with a finger to another program: labwc and wlroots start that only for a mouse.
 - Disks that ask for a password are opened in the file manager.

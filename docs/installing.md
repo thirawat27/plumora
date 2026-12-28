@@ -1,8 +1,8 @@
 # Installing Plumora
 
 The package is called `plumora`. Your login screen then offers "Plumora", beside the desktops that are there already,
-and nothing changes for them. There is no release with these packages yet; until then
-[take them out of the container](#packages-out-of-the-container) or [build them](#build-the-package-yourself).
+and nothing changes for them. The files are on
+[the page of the releases](https://github.com/thirawat27/plumora/releases/latest).
 
 - [Choose the file](#choose-the-file)
 - [The first login](#the-first-login)
@@ -18,15 +18,15 @@ and nothing changes for them. There is no release with these packages yet; until
 ## Choose the file
 
 Each release has these files on [its page](https://github.com/thirawat27/plumora/releases). The names are those of version
-0.2.0:
+0.1.0:
 
 | Distribution | File | Install it |
 |---|---|---|
-| Debian 13 | `plumora_0.2.0_amd64.deb`, for 64-bit ARM `plumora_0.2.0_arm64.deb` | `sudo apt install ./plumora_0.2.0_amd64.deb` |
-| Ubuntu 26.04 | `plumora_0.2.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.2.0-ubuntu26.04_amd64.deb` |
-| Arch | `plumora-0.2.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.2.0-1-x86_64.pkg.tar.zst` |
-| Fedora 44 | `plumora-0.2.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.2.0-1.fc44.x86_64.rpm` |
-| openSUSE Tumbleweed | `plumora-0.2.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.2.0-1.tw.x86_64.rpm` |
+| Debian 13 | `plumora_0.1.0_amd64.deb`, for 64-bit ARM `plumora_0.1.0_arm64.deb` | `sudo apt install ./plumora_0.1.0_amd64.deb` |
+| Ubuntu 26.04 | `plumora_0.1.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.1.0-ubuntu26.04_amd64.deb` |
+| Arch | `plumora-0.1.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.1.0-1-x86_64.pkg.tar.zst` |
+| Fedora 44 | `plumora-0.1.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.1.0-1.fc44.x86_64.rpm` |
+| openSUSE Tumbleweed | `plumora-0.1.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.1.0-1.tw.x86_64.rpm` |
 
 A package is for the version of the distribution in this table, because our labwc uses the libraries of that version. The one of
 Debian does not fit Ubuntu, and the other way round. Only Debian has a package for ARM.
@@ -138,7 +138,7 @@ That takes every file of the package away. What you have set yourself stays in y
 graphics card and no Wayland.
 
 ```sh
-docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main
+docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora
 ```
 
 Open http://localhost:6080. The desktop takes the size of the page. Add `-e LANG=th_TH.UTF-8` before the name of the image for
@@ -148,14 +148,14 @@ Thai, or the same for another language.
 - The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with
   the pointer.
 - There is no sound, and nothing in the panel about networks: these need a real computer.
-- `main` is the newest code that has passed all checks. When there is a release, `latest` and its number are that release.
+- Without a tag you get the newest release. `:0.1.0` is that version, and `:main` the newest code that has passed all checks.
 
 ## Packages out of the container
 
 The image also has the packages of all distributions, from the same build:
 
 ```sh
-docker run --rm ghcr.io/thirawat27/plumora:main package ubuntu > plumora.deb
+docker run --rm ghcr.io/thirawat27/plumora package ubuntu > plumora.deb
 ```
 
 The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`.
