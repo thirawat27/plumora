@@ -82,9 +82,7 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 3. **Native speakers** for the 48 languages, and people who use a screen reader every day.
 4. **Measuring**: memory and lost pictures beside KDE Plasma, GNOME and Cinnamon.
 5. **Windows that come back to their place**, tabs for windows, and blur of what is behind a panel. The last two would make
-   our patches much larger, so they may wait for [a compositor of our own](../experiments/compositor/README.md), which is
-   tried beside labwc. It replaces labwc only when it passes all checks, needs no more memory, and has run on three real
-   computers.
+   our patches much larger, so each has to be worth that. labwc stays the compositor.
 6. The old parts leave once ours were tried on real computers: `gtklock`, `mako` and, on Undora OS, `xfdesktop`. Until then
    `old-lock`, `old-messages` and `old-icons` in the settings bring them back.
 

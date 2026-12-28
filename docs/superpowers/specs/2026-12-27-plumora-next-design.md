@@ -1,6 +1,6 @@
 # The next Plumora: design of the system
 
-Date: 2026-12-27. State: the owner has chosen the compositor (way A, with C as an experiment beside it) and
+Date: 2026-12-27. State: the owner has chosen the compositor (way A; C was tried beside it until 2026-12-28) and
 that everything planned for 0.2 to 0.5 comes in one version, 0.2.
 The repository of its own comes first: [its design](https://github.com/thirawat27/undora-os/blob/main/docs/superpowers/specs/2026-12-27-plumora-own-repository-design.md).
 
@@ -74,10 +74,8 @@ windows, blur and movement that follows the finger would make that much more.
 | B | labwc with [SceneFX](https://github.com/wlrfx/scenefx) as the renderer | Blur, shadows and round corners without our own shaders | Its page says that it is not ready for others than SwayFX, and it is one more part whose security updates are our duty |
 | C | A compositor of our own in Rust with [Smithay](https://github.com/Smithay/smithay), as COSMIC and niri have | Everything is ours, in one language; blur, tabs and movement without patches | By far the largest work of the project. Months in which nothing new is seen, and all errors with hardware are found again |
 
-**Chosen: A now, and C as an experiment beside it, with an end.** Version 0.2 stays with labwc, and what the shell asks of it goes
-through one small part of the code, so that the compositor can be changed. Beside that a compositor on Smithay is tried. It replaces
-labwc only when it passes all checks, needs no more memory, and has run on three real computers. If it does not get there,
-nothing is lost but the experiment.
+**Chosen: A.** What the shell asks of labwc goes through one small part of the code, so that the compositor can be changed.
+C was tried beside it, and the owner ended that on 2026-12-28: see [below](#the-experiment-with-smithay).
 
 ## Version 0.2, in stages
 
@@ -88,100 +86,21 @@ no release of its own.
 |---|---|---|
 | 1 | Icons on the desktop of our own, also on a plain Debian; a color for every emoji | Repository of its own; one list of settings; KDE, GNOME and Hyprland measured; first real computers |
 | 2 | Lock screen, password question and dialogs of our own; screen reader, sticky keys | Parts that fail alone; accessibility through `Embedded` |
-| 3 | Tabs for windows; windows come back to their place; messages with answers | `xdg-session-management`; the experiment with Smithay is judged |
-| 4 | Extensions; own task manager; blur, only if the compositor of the experiment is ready | The door for extensions |
+| 3 | Tabs for windows; windows come back to their place; messages with answers | `xdg-session-management` |
+| 4 | Extensions; own task manager | The door for extensions |
 
 - **What this costs:** there is a long time between 0.1 and 0.2, and errors of all stages meet in one version. So pre-releases
   (`0.2.0-alpha.1` and so on) can be downloaded after each stage; they do not reach installed systems through `apt`.
 - **Repairs do not wait:** security updates and repairs come as 0.1.1, 0.1.2 and so on, from a branch `0.1`.
-- **The experiment does not hold 0.2 up.** If it is not ready, 0.2 comes with labwc and without blur.
 
 Version 1.0 brings nothing new: every goal of the table above is met on real computers.
 
 ## The experiment with Smithay
 
-State: 2026-12-27. It is in [`experiments/compositor`](../../../experiments/compositor/README.md), a workspace of its own that no
-build, image or package contains. It opens a window in another session and shows one program there.
-
-**What worked**
-
-- A terminal in it was on the screen, a key and a click reached it, and the session ended with it. `tests/nested.sh` proves that by
-  the colors in pictures of the outer screen; it fails when the keys are held back.
-- Menus, two windows, another size of the outer window, and Xwayland as the outer session also worked, each tried once by hand.
-- Smithay can be tested without a screen: a test is a program that talks to the compositor in the same process. The first run of
-  these tests found a real error of ours: a window below was not told that it had lost the keyboard.
-- It uses no measurable processor time while nothing changes.
-
-**What did not work, or was not tried**
-
-- WSL has no graphics card, so OpenGL was computed by the processor. Nothing is known yet about a real screen, a real
-  card, lost pictures, or hardware at all.
-- Programs that draw with OpenGL get no memory of the card (`linux-dmabuf`) yet.
-- The released Smithay is old: 0.7.1 is of December 2026, but it is the state of June 2025 with two changes. The main branch is 576
-  changes ahead. niri and COSMIC both build from fixed commits of git, and so would we from the third step below on.
-
-**What it cost**
-
-| | Measured |
-|---|---|
-| Our code | 572 lines, and 328 lines of tests |
-| Crates | 204 in the lock file, 105 of them built for Linux. 26 are not in the lock file of Undora, which has 382 |
-| Program | 5.3 MB, stripped |
-| Build | 48 to 50 seconds from nothing, 6 after a change (release, Ryzen 7 8845HS, 16 threads) |
-| To build | Only `libxkbcommon` is linked. The next steps would add `libinput`, `libseat`, `libudev` and `libgbm` |
-
-| Memory with one terminal | PSS | RSS | Draws with |
-|---|---|---|---|
-| The experiment, before its window opens | 3 MB | 5 MB | nothing |
-| The experiment, in a window of 960 by 600 | 109 MB | 116 MB | OpenGL, computed by the processor |
-| labwc 0.20.3 with our patches, without a screen | 20 MB | 25 MB | pixman, 1280 by 720 |
-| labwc 0.8.3 of Debian, without a screen | 19 MB | 24 MB | pixman, 1280 by 720 |
-
-The two are **not comparable yet**: 65 of the 109 MB are the libraries of Mesa and LLVM, and more is what these take while they
-run. labwc does not load them here, because without a graphics card it draws with pixman, and the window of Smithay
-only draws with OpenGL. A fair number needs both on the same screen with the same renderer; that is step 2.
-
-**What the desktop needs from a compositor, and who has it**
-
-| Needed by | What | Smithay 0.7.1 |
-|---|---|---|
-| All views | layer-shell, cursor-shape, `wl_shm`, outputs, seat | Yes |
-| Bar, overview | List of windows, and to activate, close, minimize and maximize them (`wlr-foreign-toplevel-management`) | No. niri has it in its own code |
-| Overview, bar | `ext-workspace` | No. niri and COSMIC have it in their own code |
-| Pictures of windows | `ext-foreign-toplevel-list` | Yes |
-| | `ext-image-copy-capture`, `ext-image-capture-source` | Only on the main branch |
-| Keyboard on the screen, emoji (`wtype`) | `virtual-keyboard` | Yes |
-| `undora contain` | `security-context` | Yes; which protocols are kept from whom is our filter |
-| Lock (`gtklock`), idle (`swayidle`) | `ext-session-lock`, `ext-idle-notify` | Yes |
-| Clipboard (`wl-copy`, `wl-paste`) | data-control | Yes |
-| Screens (`wlr-randr`, `wlopm`), night light (`gammastep`) | Output management, power, gamma | No. niri has the first and the last, COSMIC the first two |
-| Screenshots (`grim`) | `wlr-screencopy` or `ext-image-copy-capture` | No; the second only on the main branch |
-| X11 programs | Xwayland | Yes, but the handling of these windows is ours |
-| Blur (stage 4) | `ext-background-effect` | Only the protocol, on the main branch. The shader is ours |
-
-| What labwc or our patches give | Smithay 0.7.1 |
-|---|---|
-| Real screens, cards, input devices, session | Building blocks. Its example `anvil` needs 1,668 lines to put them together |
-| Title bars, moving, snapping, keys, rules, menu, magnifier | The protocol for title bars, swipes as events, and enlarging of pictures. All behavior is ours |
-| Round corners, windows that are less solid | The hooks: own shaders, and an opacity for each picture |
-| Windows that arrange themselves, stash, movement, workspaces of every screen, stage | Nothing. It is ours today as well: about 1,900 lines of C to write again in Rust |
-
-labwc itself has about 45,700 lines of C on top of wlroots. We need only a part of it, but that part is the real size of this
-work, not the protocols. niri has the GPL-3.0-or-later and COSMIC the GPL-3.0-only, so their code for a protocol can be used here
-with their notice.
-
-**What comes next, in an order that pays**
-
-1. **Our own bar in the window**: layer-shell, cursor-shape, virtual-keyboard, and `linux-dmabuf`, because the shell draws with the
-   graphics card. All of it is in Smithay, and the real shell can then be tried against the experiment.
-2. **A real screen, and the number that decides**: DRM, libinput and a session in the virtual machine, then memory and
-   lost pictures against labwc with the same renderer. If it needs more memory there and we cannot say why, **the experiment
-   ends here**, before the expensive part.
-3. **Windows and workspaces for the bar and the overview**: the protocols that Smithay lacks, and a fixed commit of git for the
-   pictures of windows.
-4. **Behavior**: title bars, moving, keys, arranging, movement, the stage and the stash. By far the largest step.
-5. **The rest of a day**: lock, idle, screens, night light, screenshots, X11 programs.
-6. **What labwc cannot do**: blur and tabs. Then all 23 checks, and three real computers.
+Ended on 2026-12-28, and its code is deleted. A small compositor showed programs in a window of another session. Title bars, moving and
+arranging windows, X11 programs, real screens and the other protocols that the desktop needs were still to be written, and all
+upkeep would have been ours. labwc has them today, so Plumora stays with it. The code and all that was measured are in the
+history of this repository, up to the commit `923c7a0`.
 
 ## Way back
 
@@ -191,5 +110,5 @@ with their notice.
 
 ## Decided on 2026-12-27
 
-1. The compositor: labwc stays, and one of our own is tried beside it.
+1. The compositor: labwc stays. One of our own was tried beside it until 2026-12-28.
 2. One version 0.2 holds what was planned for 0.2 to 0.5.

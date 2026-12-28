@@ -118,4 +118,3 @@ The package `undora` depends on `plumora`, so these are always there.
 | `files` | Settings and scripts, as they lie on the computer |
 | `package` | `collect` puts all files together, `make` builds the package of the distribution on which it runs, and each family has a folder |
 | `web` | [The web page](https://thirawat27.github.io/plumora/) |
-| `experiments` | A compositor of our own, which is not a part of Plumora yet |
