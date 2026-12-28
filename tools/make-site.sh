@@ -12,7 +12,7 @@ cp assets/logo/plumora.svg "$folder/logo.svg"
 # The wallpaper without its sky, which the page draws itself.
 for look in light dark; do sed 's|<path fill="url(#s)"[^>]*>||' "assets/wallpaper/plumora-$look.svg" > "$folder/wings-$look.svg"; done
 # Only what the page names.
-grep -o 'pictures/[a-z-]*\.[a-z]*' web/index.html | sort -u | while read -r file; do
+grep -o 'pictures/[a-z-]*\.[a-z0-9]*' web/index.html | sort -u | while read -r file; do
     cp "docs/screenshots/${file#pictures/}" "$folder/$file"
 done
 grep -o 'icons/[a-z-]*\.svg' web/index.html | sort -u | while read -r file; do cp "assets/$file" "$folder/$file"; done
