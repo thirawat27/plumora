@@ -44,6 +44,9 @@ The programs that belong to the system, such as backups and trying a program out
 - It can hide while it is not used, or only below a window. It comes back when the pointer touches its edge, and with the
   Super key.
 - Every edge can have a bar of its own. In a script: `plumora setting more-bars "top size=44 parts=start//clock; left"`.
+- A small bar above or below has one line. Without programs on it, it also says what the workspaces are, which window is
+  in front, the next appointment of the day, the name of the network and how loud it is, as there is room.
+- Each workspace is a small screen with its number, and with its name if you have given it one.
 
 ### The start menu
 

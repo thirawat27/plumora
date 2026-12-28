@@ -64,7 +64,7 @@ impl Desktop {
         self.shell.windows = windows;
         if news == News::Titles {
             // A page or a film can change its title many times in a second.
-            let is_named = self.shell.style.bar_names;
+            let is_named = self.shell.style.bar_names || self.shell.names_front();
             return self.redraw(|view| match view {
                 View::Bar => is_named,
                 view => matches!(view, View::Overview | View::Peek),

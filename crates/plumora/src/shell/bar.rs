@@ -9,6 +9,12 @@ const BATTERY: f32 = 68.0;
 
 /// Between the last of these signs and the clock, with a line in the middle.
 const BESIDE_CLOCK: f32 = 25.0;
+/// The time and the date in one line, and what is between them.
+const TIME_IN_LINE: TextStyle = TextStyle::new(17.0).weight(Weight::Bold).max_lines(1);
+const DATE_IN_LINE: TextStyle = TextStyle::new(16.0).max_lines(1);
+const BESIDE_DATE: f32 = 12.0;
+/// The date below the time.
+const DATE_BELOW: TextStyle = TextStyle::new(12.0).max_lines(1);
 
 /// How often the battery is read, where there is one and no UPower.
 const BATTERY_TIME: Duration = Duration::from_secs(5);
@@ -291,13 +297,10 @@ impl Shell {
         let (now, style) = (Now::read(), &self.style);
         let time =
             if style.seconds { now.time_with_seconds(style.half_days) } else { now.time(style.half_days) };
-        let is_small = width < 1200.0 && style.bar_form == dates::FULL;
+        let is_small = (width < 1200.0 || self.is_one_line()) && style.bar_form == dates::FULL;
         let form = if is_small { dates::SHORT } else { &style.bar_form };
-        let date = if style.bar_date && !self.is_bar_small() {
-            now.date(form, &self.language)
-        } else {
-            String::new()
-        };
+        let has_room = if self.is_one_line() { width >= 1000.0 } else { !self.is_bar_small() };
+        let date = if style.bar_date && has_room { now.date(form, &self.language) } else { String::new() };
         (time, date)
     }
 
@@ -306,16 +309,50 @@ impl Shell {
         self.bar_now().zoom() < 0.9
     }
 
+    /// A small bar above or below has one line, with letters and signs that are larger beside its height, so
+    /// that they can be read all the same.
+    pub(super) fn is_one_line(&self) -> bool {
+        self.is_bar_small() && !self.bar_now().edge.is_upright()
+    }
+
     pub(super) fn shows_percent(&self) -> bool {
-        self.style.bar_percent && !self.is_bar_small()
+        self.style.bar_percent && (self.is_one_line() || !self.is_bar_small())
+    }
+
+    /// Where the percentage begins behind the start of the battery.
+    fn before_percent(&self) -> f32 {
+        if self.is_one_line() { 35.0 } else { 30.0 }
+    }
+
+    fn percent_style(&self) -> TextStyle {
+        TextStyle::new(if self.is_one_line() { 15.0 } else { 12.5 }).max_lines(1)
+    }
+
+    /// How wide the time and the date are, below each other or in one line.
+    pub(super) fn width_of_clock(&self, ui: &mut Ui, (time, date): &(String, String)) -> f32 {
+        if !self.is_one_line() {
+            return width_of(ui, time, &bar_time_style(), 400.0).max(width_of(ui, date, &DATE_BELOW, 400.0));
+        }
+        let gap = if date.is_empty() { 0.0 } else { BESIDE_DATE };
+        width_of(ui, time, &TIME_IN_LINE, 400.0) + gap + width_of(ui, date, &DATE_IN_LINE, 400.0)
+    }
+
+    /// How much more room the network and the sound take with what stands beside them.
+    fn after_signs(&self, ui: &mut Ui) -> [f32; 2] {
+        self.beside_signs().map(|text| {
+            if text.is_empty() { 0.0 } else { width_of(ui, &text, &self.percent_style(), 170.0) + 12.0 }
+        })
     }
 
     /// Where the network, the sound and the battery end: the clock stands right beside them.
     pub(super) fn end_of_signs(&self, ui: &mut Ui) -> f32 {
-        match self.battery {
+        let more: f32 = self.after_signs(ui).iter().sum();
+        more + match self.battery {
             None => BATTERY - 8.0,
             Some((level, _)) if self.shows_percent() => {
-                BATTERY + 30.0 + width_of(ui, &format!("{level}%"), &percent_style(), 60.0)
+                BATTERY
+                    + self.before_percent()
+                    + width_of(ui, &format!("{level}%"), &self.percent_style(), 60.0)
             }
             Some(_) => BATTERY + 26.0,
         }
@@ -323,7 +360,7 @@ impl Shell {
 
     /// How much of the bar its end needs for these texts, which are the time and the date.
     pub(super) fn width_of_status(&self, ui: &mut Ui, texts: &(String, String)) -> f32 {
-        self.end_of_signs(ui) + BESIDE_CLOCK + width_of_clock(ui, texts) + 12.0
+        self.end_of_signs(ui) + BESIDE_CLOCK + self.width_of_clock(ui, texts) + 12.0
     }
 
     /// The end of the bar: the network, the sound, the battery and the clock. Tells where the sound is.
@@ -341,24 +378,31 @@ impl Shell {
     /// The network, the sound and the battery.
     pub(super) fn show_signs_of_bar(&self, ui: &mut Ui, status: Rect) -> Rect {
         let color = ui.surface.text();
+        let size = if self.is_one_line() { 21.0 } else { 18.0 };
+        let (texts, after) = (self.beside_signs(), self.after_signs(ui));
+        let side = if self.language.starts_right() { 1.0 } else { 0.0 };
         let mut sound = status;
         for index in 0..2 {
-            let sign = rect(status.min.x + 12.0 + 28.0 * index as f32, status.min.y, 20.0, BUTTON);
-            sound = self.turn(status, sign);
+            let left = status.min.x + 12.0 + 28.0 * index as f32 + if index == 0 { 0.0 } else { after[0] };
+            sound = self.turn(status, rect(left, status.min.y, 20.0, BUTTON));
+            if after[index] > 0.0 {
+                let place = rect(left + 25.0, status.min.y, after[index] - 11.0, BUTTON);
+                write(ui, self.turn(status, place), &texts[index], self.percent_style(), color, side);
+            }
             if index == 0 {
-                self.show_network_sign(ui, sound.center(), 18.0, color);
+                self.show_network_sign(ui, sound.center(), size, color);
             } else {
-                ui.painter().icon(sound.center(), 18.0, self.volume_icon(), color);
+                ui.painter().icon(sound.center(), size, self.volume_icon(), color);
             }
         }
         if let Some((level, charging)) = self.battery {
-            let place =
-                |left: f32, width: f32| rect(status.min.x + BATTERY + left, status.min.y, width, BUTTON);
+            let place = |left: f32, width: f32| {
+                rect(status.min.x + BATTERY + after[0] + after[1] + left, status.min.y, width, BUTTON)
+            };
             show_battery(ui, self.turn(status, place(0.0, 26.0)), level, charging);
             if self.shows_percent() {
-                let side = if self.language.starts_right() { 1.0 } else { 0.0 };
-                let place = self.turn(status, place(30.0, 60.0));
-                write(ui, place, &format!("{level}%"), percent_style(), color, side);
+                let place = self.turn(status, place(self.before_percent(), 60.0));
+                write(ui, place, &format!("{level}%"), self.percent_style(), color, side);
             }
         }
         sound
@@ -379,6 +423,14 @@ impl Shell {
             rect(place.min.x, place.min.y, place.width(), height)
         };
         let side = if self.language.starts_right() { 0.0 } else { 1.0 };
+        if self.is_one_line() {
+            let quiet = ui.surface.secondary();
+            let whole = right(0.0, BUTTON);
+            write(ui, self.turn(status, whole), time, TIME_IN_LINE, color, side);
+            let wide = width_of(ui, date, &DATE_IN_LINE, 400.0);
+            let before = rect(whole.min.x, whole.min.y, wide, whole.height());
+            return write(ui, self.turn(status, before), date, DATE_IN_LINE, quiet, 1.0 - side);
+        }
         let place = if !date.is_empty() { right(4.0, 19.0) } else { right(0.0, BUTTON) };
         write(ui, self.turn(status, place), time, bar_time_style(), color, side);
         let quiet = ui.surface.secondary();
@@ -401,19 +453,8 @@ fn bar_text() -> TextStyle {
     TextStyle::new(13.5).max_lines(1)
 }
 
-fn percent_style() -> TextStyle {
-    TextStyle::new(12.5).max_lines(1)
-}
-
 pub(super) fn bar_time_style() -> TextStyle {
     TextStyle::new(14.0).weight(Weight::Bold).max_lines(1)
-}
-
-/// How wide the time or the date is.
-pub(super) fn width_of_clock(ui: &mut Ui, (time, date): &(String, String)) -> f32 {
-    let widths = [(time, bar_time_style()), (date, TextStyle::new(12.0).max_lines(1))]
-        .map(|(text, style)| width_of(ui, text, &style, 400.0));
-    widths[0].max(widths[1])
 }
 
 /// A battery that is as full as the real one: green while it is charged, red when it is low.

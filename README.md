@@ -103,12 +103,17 @@ you stop it. [More about the container](docs/installing.md#try-it-in-a-container
 
 ## Install it
 
-To use Plumora every day, install its package, `plumora`, on Debian, Ubuntu, Arch, Fedora or openSUSE Tumbleweed, and choose
-"Plumora" at the login. The files are on
-[the page of the releases](https://github.com/thirawat27/plumora/releases/latest).
+One command, the same on Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed:
 
-[Installing Plumora](docs/installing.md) says which versions these are for, has the steps for each one, and tells how to
-remove it again.
+```sh
+curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh
+```
+
+Then log out and choose "Plumora" at the login screen. Your other desktops stay as they are. The same command brings
+Plumora up to date later.
+
+[What the command does](web/install.sh) is short to read. [Installing Plumora](docs/installing.md) has the files to
+[download yourself](https://github.com/thirawat27/plumora/releases/latest), and tells how to remove it again.
 
 ## Take part
 

@@ -7,11 +7,14 @@ The release on GitHub takes its text from the section with the same version. Bef
 
 The first release of Plumora with a repository and packages of its own, for Debian 13, Ubuntu 26.04, Arch, Fedora 44 and
 openSUSE Tumbleweed. It was tried in virtual machines only, never on a real computer.
-[How to install it](https://github.com/thirawat27/plumora/blob/main/docs/installing.md)
+One command installs it: `curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh`.
+[More about that](https://github.com/thirawat27/plumora/blob/main/docs/installing.md)
 
 **The desktop**
 - The bar stands at any edge of the screen, in the size that you like, with the parts that you choose, and hides always or
   only below windows. There can be several, also other ones on each screen. Programs on it are dragged into the order that you want
+- A small bar without programs, such as one above, says more in one line: the window in front, the next appointment, the
+  network, the sound and the battery. The workspaces are small screens with their numbers and names
 - The start menu has favorites that you sort, your folders and bookmarks, the last files, and a menu for every program.
   Alt+F2 runs a command
 - Icons on the desktop: choose several, drag them to programs and back, rename them in place. Ctrl+Z takes back what was done last

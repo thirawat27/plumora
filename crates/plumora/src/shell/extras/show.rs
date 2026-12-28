@@ -120,10 +120,10 @@ impl Shell {
 
     /// The picture of an extension in a list: its icon on a ground, or ours for all of them.
     pub(in crate::shell) fn show_face(&self, ui: &mut Ui, id: &str, place: Rect) {
-        let accent = ui.ctx.theme.accent;
         if let Some(icon) = self.extra(id).and_then(|manifest| icon_named(&manifest.icon)) {
-            ui.painter().fill(place, place.height() * 0.28, accent);
-            ui.painter().icon(place.center(), place.height() * 0.6, icon, accent.contrasting());
+            // As calm as the other icons, whatever the accent is.
+            ui.painter().fill(place, place.height() * 0.28, Color::hex(0x66718C));
+            ui.painter().icon(place.center(), place.height() * 0.6, icon, Color::WHITE);
         } else if let Some(pixels) = self.extras.faces.get(id).cloned() {
             if let Some(image) = image_of(ui, &format!("face of {id}"), &pixels) {
                 ui.painter().image(within(place, (pixels.0, pixels.1)), 0.0, image);

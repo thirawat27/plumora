@@ -6,13 +6,16 @@ use crate::bars::{Bar, Part, Parts};
 use alovira::access::Role;
 
 /// Between two parts.
-pub(super) const BETWEEN: f32 = 4.0;
+const BETWEEN: f32 = 4.0;
 /// The button of the start menu, a line between parts, and a free place.
 const START: f32 = 48.0;
 const LINE: f32 = 8.0;
 const SPACE: f32 = 20.0;
 /// A workspace.
-const PLACE: f32 = 28.0;
+const PLACE: f32 = 32.0;
+/// The same on a bar with one line, and the edge of the rail that holds them.
+const WIDE_PLACE: f32 = 46.0;
+const INSIDE: f32 = 3.0;
 /// A sign on a bar at the side, and the level of the battery below it.
 const SIGN: f32 = 26.0;
 const LEVEL: f32 = 13.0;
@@ -41,6 +44,32 @@ const DOINGS: [Doing; 7] = [
     (|shell, _| shell.width_of_watchers(), Shell::show_watchers),
 ];
 
+fn name_style() -> TextStyle {
+    TextStyle::new(15.0).weight(Weight::Bold).max_lines(1)
+}
+
+/// A workspace as a small screen on its stand, with its number. The one that is shown has the accent.
+fn show_screen(ui: &mut Ui, center: Vec2, wide: f32, number: u32, on: f32) {
+    let (text, accent) = (ui.surface.text(), ui.ctx.theme.accent);
+    let quiet = ui.surface.secondary();
+    let color = if on > 0.5 { accent } else { quiet };
+    let part = wide / 32.0;
+    let screen = Rect::from_center_size(center - vec2(0.0, 2.0 * part), vec2(wide, 21.0 * part));
+    let foot = screen.max.y + 3.6 * part;
+    ui.painter().line(vec2(center.x, screen.max.y), vec2(center.x, foot), 3.0 * part, color);
+    let half = 5.5 * part;
+    ui.painter().line(vec2(center.x - half, foot), vec2(center.x + half, foot), 1.8 * part, color);
+    ui.painter().fill(screen, 5.0 * part, accent.fade(on));
+    ui.painter().stroke(screen.shrink(0.8 * part), 4.4 * part, 1.6 * part, color);
+    let ink = if on > 0.5 { accent.contrasting() } else { text };
+    let style = TextStyle::new(14.5 * part).weight(Weight::Bold).max_lines(1);
+    write(ui, screen, &number.to_string(), style, ink, 0.5);
+}
+
+fn word_style() -> TextStyle {
+    TextStyle::new(14.5).max_lines(1)
+}
+
 /// What is drawn in one piece.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) enum Piece {
@@ -50,6 +79,9 @@ pub(super) enum Piece {
     Doing(usize),
     /// What an extension shows, by its place among them.
     Extra(usize),
+    /// Beside the workspaces the window in front, and beside the clock the next appointment of the day.
+    Front,
+    Plan,
 }
 
 /// The pieces of the three groups of a bar, with what each needs along it.
@@ -60,6 +92,11 @@ fn thin_out(pieces: &mut Pieces, room: f32) {
     use Part::*;
     const LEAST: [Part; 6] = [Space, Line, Desktop, Spaces, Overview, Signs];
     let needs = |pieces: &Pieces| pieces.iter().flatten().map(|(_, long)| long + BETWEEN).sum::<f32>();
+    for piece in [Piece::Front, Piece::Plan] {
+        if needs(pieces) > room {
+            pieces.iter_mut().for_each(|group| group.retain(|(known, _)| *known != piece));
+        }
+    }
     for part in LEAST {
         while needs(pieces) > room {
             let is_it = |(piece, _): &(Piece, f32)| *piece == Piece::Part(part);
@@ -88,17 +125,23 @@ impl Shell {
                     Part::Overview | Part::Desktop => BUTTON,
                     Part::Line => LINE,
                     Part::Space => SPACE,
+                    Part::Spaces if self.is_one_line() => {
+                        let cells = self.names_of_spaces(ui);
+                        let cells: f32 = cells.iter().map(|(_, wide)| wide).sum();
+                        self.before_spaces(ui) + cells + 2.0 * INSIDE
+                    }
                     Part::Spaces => PLACE * self.spaces_here().count() as f32,
                     Part::Signs if parts.next_if(|next| **next == Part::Clock).is_some() => {
                         let long =
                             if rail.upright { self.high_status() } else { self.width_of_status(ui, texts) };
                         pieces.push((Piece::Status, long));
+                        pieces.extend(self.width_of_plan(ui).map(|long| (Piece::Plan, long)));
                         continue;
                     }
                     Part::Signs if rail.upright => self.high_signs(),
                     Part::Signs => self.end_of_signs(ui) + 12.0,
                     Part::Clock if rail.upright => self.high_clock(),
-                    Part::Clock => width_of_clock(ui, texts) + 24.0,
+                    Part::Clock => self.width_of_clock(ui, texts) + 24.0,
                     Part::Doing => {
                         for (index, (needs, _)) in DOINGS.iter().enumerate() {
                             let long = needs(self, if rail.upright { 0.0 } else { rail.long() });
@@ -113,6 +156,11 @@ impl Shell {
                     Part::Programs | Part::Tray => 0.0,
                 };
                 pieces.push((Piece::Part(*part), long));
+                pieces.extend(match part {
+                    Part::Spaces => self.width_of_front(ui).map(|long| (Piece::Front, long)),
+                    Part::Clock => self.width_of_plan(ui).map(|long| (Piece::Plan, long)),
+                    _ => None,
+                });
             }
             pieces
         };
@@ -186,6 +234,8 @@ impl Shell {
         match piece {
             Piece::Doing(index) => (DOINGS[index].1)(self, ui, place),
             Piece::Extra(index) => self.show_extra_on_bar(ui, rail, place, index),
+            Piece::Front => self.show_front(ui, place),
+            Piece::Plan => self.show_plan_on_bar(ui, place),
             Piece::Status | Piece::Part(Part::Signs | Part::Clock) => {
                 self.show_panel_button(ui, piece, rail, place, texts);
             }
@@ -312,10 +362,46 @@ impl Shell {
         sound
     }
 
+    /// The names that the person has given to the workspaces, for a bar with one line, and how wide each is.
+    fn names_of_spaces(&self, ui: &mut Ui) -> Vec<(String, f32)> {
+        let known = self.style.space_names.clone();
+        let name = |space: &Space| known.get((space.number as usize).wrapping_sub(1)).cloned();
+        let names: Vec<String> = self.spaces_here().map(|space| name(space).unwrap_or_default()).collect();
+        let wide = |ui: &mut Ui, name: &str| match name {
+            "" => WIDE_PLACE,
+            name => WIDE_PLACE + width_of(ui, name, &name_style(), 120.0) + 8.0,
+        };
+        names.into_iter().map(|name| (name.clone(), wide(ui, &name))).collect()
+    }
+
+    /// The room for the word that tells what the numbers are, where there is some.
+    fn before_spaces(&self, ui: &mut Ui) -> f32 {
+        if !self.tells_more() || self.spaces_here().next().is_none() {
+            return 0.0;
+        }
+        width_of(ui, self.say(Word::SpacesPage), &word_style(), 160.0) + 20.0
+    }
+
     /// The workspaces of this screen, each with its number.
     fn show_spaces(&mut self, ui: &mut Ui, rail: Rail, place: Rect) {
         let spaces: Vec<Space> = self.spaces_here().cloned().collect();
         let mut chosen = None;
+        let in_line = self.is_one_line();
+        // One rail holds them together, as in the overview.
+        if in_line && !spaces.is_empty() {
+            let ground = ui.surface.fill();
+            let around = rect(place.min.x, place.center().y - 18.0, place.width(), 36.0);
+            ui.painter().fill(around, 11.0, ground);
+        }
+        let names = if in_line { self.names_of_spaces(ui) } else { Vec::new() };
+        let before = if in_line { self.before_spaces(ui) } else { 0.0 };
+        if before > 0.0 {
+            // Numbers alone do not tell what they count.
+            let quiet = ui.surface.secondary();
+            let text = rect(place.min.x + 13.0, place.min.y, before - 20.0, place.height());
+            self.write(ui, self.turn(place, text), self.say(Word::SpacesPage), word_style(), quiet);
+        }
+        let mut left = place.min.x + INSIDE + before;
         for (index, space) in spaces.iter().enumerate() {
             let start = PLACE * index as f32;
             let whole = if rail.upright {
@@ -323,14 +409,27 @@ impl Shell {
             } else {
                 self.turn(place, rect(place.min.x + start, place.min.y, PLACE, BUTTON))
             };
-            let cell = Rect::from_center_size(whole.center(), Vec2::splat(PLACE - 3.0));
+            let mut cell = Rect::from_center_size(whole.center(), Vec2::splat(PLACE - 3.0));
+            if in_line {
+                let (wide, high) = (names[index].1, 36.0 - 2.0 * INSIDE);
+                cell = self.turn(place, rect(left, place.center().y - high / 2.0, wide, high));
+                left += wide;
+            }
             let r = spot(ui, ("bar space", space.number), cell, false);
             let accent = ui.ctx.theme.accent;
             let on = ui.ctx.animate(r.id.with("on"), if space.active { 1.0 } else { 0.0 }, Motion::SMOOTH);
-            ui.painter().fill(cell, 8.0, accent.fade(on.clamp(0.0, 1.0)));
-            let ink = if space.active { accent.contrasting() } else { ui.surface.text() };
-            let style = TextStyle::new(12.5).weight(Weight::Bold).max_lines(1);
-            write(ui, cell, &space.number.to_string(), style, ink, 0.5);
+            let on = on.clamp(0.0, 1.0);
+            ui.painter().fill(cell, 8.0, accent.fade(0.16 * on));
+            let name = names.get(index).map_or("", |(name, _)| name.as_str());
+            let mut sign = cell;
+            if !name.is_empty() {
+                sign = self.turn(cell, rect(cell.min.x, cell.min.y, WIDE_PLACE, cell.height()));
+                let text = rect(cell.min.x + WIDE_PLACE - 2.0, cell.min.y, cell.width(), cell.height());
+                let text = Rect::from_min_max(text.min, vec2(cell.max.x - 8.0, cell.max.y));
+                let color = ui.surface.text();
+                self.write(ui, self.turn(cell, text), name, name_style(), color);
+            }
+            show_screen(ui, sign.center(), if in_line { 32.0 } else { 25.0 }, space.number, on);
             let names = &self.style.space_names;
             let name = names.get((space.number as usize).wrapping_sub(1)).filter(|name| !name.is_empty());
             let name =
@@ -470,6 +569,25 @@ mod tests {
         assert!(matches!(shell.wishes[..], [Wish::Go(0, 2)]));
         click(&mut shell, vec2(1240.0, 38.0));
         assert_eq!(shell.open, Some(View::Quick));
+    }
+
+    #[test]
+    fn the_small_screens_of_a_bar_with_one_line_can_be_used() {
+        for language in [Language::new(0), Language::new(2)] {
+            let mirrored = language.starts_right();
+            let mut shell = on(Edge::Top, "workspaces//clock");
+            (shell.style.bar_size, shell.language) = (44, language);
+            // Without room for more than its parts, the screens are at the start.
+            shell.screen = (800, 600);
+            assert!(shell.is_one_line() && !shell.tells_more());
+            let second = 18.0 + INSIDE + 1.5 * WIDE_PLACE;
+            click(&mut shell, vec2(if mirrored { 1280.0 - second } else { second }, 38.0));
+            assert!(matches!(shell.wishes[..], [Wish::Go(0, 2)]), "{mirrored}");
+            shell.screen = (1920, 1080);
+            assert!(shell.tells_more());
+            shell.style.bar_parts = Parts::read("workspaces,programs//clock");
+            assert!(shell.is_one_line() && !shell.tells_more());
+        }
     }
 
     #[test]

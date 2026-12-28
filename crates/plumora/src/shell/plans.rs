@@ -237,6 +237,16 @@ impl Shell {
     }
 
     /// When it is, as far as that is on this day.
+    /// When the next one of today begins, and what it is.
+    pub(super) fn next_plan(&self) -> Option<(String, String)> {
+        let now = now();
+        let is_next = |entry: &&Entry| {
+            !entry.all_day && entry.start >= now - LATE && entry.start.div_euclid(DAY) == now.div_euclid(DAY)
+        };
+        let next = self.plans.coming.iter().filter(is_next).min_by_key(|entry| entry.start)?;
+        Some((Now::at(next.start).time(self.style.half_days), next.title.clone()))
+    }
+
     fn times_of(&self, entry: &Entry, day: i64) -> String {
         let time = |time: i64| Now::at(time).time(self.style.half_days);
         let (first, last) = (day * DAY, (day + 1) * DAY);

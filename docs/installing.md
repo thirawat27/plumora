@@ -4,7 +4,8 @@ The package is called `plumora`. Your login screen then offers "Plumora", beside
 and nothing changes for them. The files are on
 [the page of the releases](https://github.com/thirawat27/plumora/releases/latest).
 
-- [Choose the file](#choose-the-file)
+- [With one command](#with-one-command)
+- [Choose the file yourself](#choose-the-file-yourself)
 - [The first login](#the-first-login)
 - [What the recommended packages are for](#what-the-recommended-packages-are-for)
 - [What is different on each distribution](#what-is-different-on-each-distribution)
@@ -15,7 +16,26 @@ and nothing changes for them. The files are on
 - [Packages out of the container](#packages-out-of-the-container)
 - [Build it](#build-it)
 
-## Choose the file
+## With one command
+
+```sh
+curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh
+```
+
+It finds the package for your distribution in the newest release, looks whether it has arrived whole, and gives it to `apt`,
+`pacman`, `dnf` or `zypper`, which asks before it changes anything. On Arch it also installs [the packages that most people
+want](#what-the-recommended-packages-are-for), and brings the whole system up to date, as Arch asks for. On a system without a
+package it says so and changes nothing.
+
+To read it first:
+
+```sh
+curl -fsSLO https://thirawat27.github.io/plumora/install.sh
+less install.sh
+sh install.sh
+```
+
+## Choose the file yourself
 
 Each release has these files on [its page](https://github.com/thirawat27/plumora/releases). The names are those of version
 0.1.0:
@@ -110,7 +130,8 @@ gtklock locks the screen.
 
 There is no package source yet that brings new versions by itself, except for Debian: that of [Undora
 OS](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13) has Plumora
-too. On the others, install the file of the new version in the same way as the first one. Your settings stay.
+too. On the others, [the command of the installation](#with-one-command) installs the new version over the old one. Your
+settings stay.
 
 ## Go back
 
@@ -161,7 +182,7 @@ docker run --rm ghcr.io/thirawat27/plumora package ubuntu > plumora.deb
 
 The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`.
 `package` alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > plumora.deb"`. [The
-table above](#choose-the-file) has the command that installs the file.
+table above](#choose-the-file-yourself) has the command that installs the file.
 
 ## Build it
 
