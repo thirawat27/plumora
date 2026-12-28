@@ -2752,6 +2752,9 @@ msgstr "यादृच्छिक क्रम"
 msgid "Repeat"
 msgstr "पुन्हा वाजवा"
 
+msgid "The screen is unlocked"
+msgstr "स्क्रीन अनलॉक झाली आहे"
+
 msgid "It did not work: {}"
 msgstr "हे जमले नाही: {}"
 

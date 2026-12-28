@@ -2752,6 +2752,9 @@ msgstr "隨機播放"
 msgid "Repeat"
 msgstr "重複播放"
 
+msgid "The screen is unlocked"
+msgstr "螢幕已解鎖"
+
 msgid "It did not work: {}"
 msgstr "未成功：{}"
 

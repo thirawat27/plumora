@@ -2752,6 +2752,9 @@ msgstr "Tilfeldig rekkefølge"
 msgid "Repeat"
 msgstr "Gjenta"
 
+msgid "The screen is unlocked"
+msgstr "Skjermen er låst opp"
+
 msgid "It did not work: {}"
 msgstr "Det gikk ikke: {}"
 

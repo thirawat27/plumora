@@ -2752,6 +2752,9 @@ msgstr "Jauktā secībā"
 msgid "Repeat"
 msgstr "Atkārtot"
 
+msgid "The screen is unlocked"
+msgstr "Ekrāns ir atbloķēts"
+
 msgid "It did not work: {}"
 msgstr "Neizdevās: {}"
 

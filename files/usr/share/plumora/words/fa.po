@@ -2752,6 +2752,9 @@ msgstr "پخش تصادفی"
 msgid "Repeat"
 msgstr "تکرار"
 
+msgid "The screen is unlocked"
+msgstr "قفل صفحه باز شد"
+
 msgid "It did not work: {}"
 msgstr "انجام نشد: {}"
 

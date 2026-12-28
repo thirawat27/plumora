@@ -2753,6 +2753,9 @@ msgstr ""
 msgid "Repeat"
 msgstr ""
 
+msgid "The screen is unlocked"
+msgstr ""
+
 msgid "It did not work: {}"
 msgstr ""
 

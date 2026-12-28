@@ -2752,6 +2752,9 @@ msgstr "Blanda"
 msgid "Repeat"
 msgstr "Upprepa"
 
+msgid "The screen is unlocked"
+msgstr "Skärmen är upplåst"
+
 msgid "It did not work: {}"
 msgstr "Det gick inte: {}"
 

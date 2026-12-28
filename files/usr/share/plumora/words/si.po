@@ -2752,6 +2752,9 @@ msgstr "අහඹු පිළිවෙළ"
 msgid "Repeat"
 msgstr "නැවත වාදනය"
 
+msgid "The screen is unlocked"
+msgstr "තිරයේ අගුළු ඇර ඇත"
+
 msgid "It did not work: {}"
 msgstr "එය සාර්ථක වූයේ නැත: {}"
 

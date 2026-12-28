@@ -2752,6 +2752,9 @@ msgstr "Санамсаргүй дараалал"
 msgid "Repeat"
 msgstr "Давтах"
 
+msgid "The screen is unlocked"
+msgstr "Дэлгэцийн түгжээ тайлагдсан"
+
 msgid "It did not work: {}"
 msgstr "Амжилтгүй боллоо: {}"
 

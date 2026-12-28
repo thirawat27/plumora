@@ -2752,6 +2752,9 @@ msgstr "ക്രമരഹിതം"
 msgid "Repeat"
 msgstr "ആവർത്തിക്കുക"
 
+msgid "The screen is unlocked"
+msgstr "സ്ക്രീൻ അൺലോക്ക് ആയി"
+
 msgid "It did not work: {}"
 msgstr "നടന്നില്ല: {}"
 

@@ -2752,6 +2752,9 @@ msgstr "סדר אקראי"
 msgid "Repeat"
 msgstr "ניגון חוזר"
 
+msgid "The screen is unlocked"
+msgstr "נעילת המסך בוטלה"
+
 msgid "It did not work: {}"
 msgstr "זה לא הצליח: {}"
 

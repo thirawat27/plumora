@@ -2752,6 +2752,9 @@ msgstr "এলোমেলো ক্রম"
 msgid "Repeat"
 msgstr "পুনরাবৃত্তি"
 
+msgid "The screen is unlocked"
+msgstr "স্ক্রিন আনলক হয়েছে"
+
 msgid "It did not work: {}"
 msgstr "কাজটি হয়নি: {}"
 

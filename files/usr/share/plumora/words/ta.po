@@ -2752,6 +2752,9 @@ msgstr "கலைத்து இயக்கு"
 msgid "Repeat"
 msgstr "மீண்டும் இயக்கு"
 
+msgid "The screen is unlocked"
+msgstr "திரையின் பூட்டு திறக்கப்பட்டது"
+
 msgid "It did not work: {}"
 msgstr "வேலை செய்யவில்லை: {}"
 

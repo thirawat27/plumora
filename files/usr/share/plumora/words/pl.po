@@ -2752,6 +2752,9 @@ msgstr "Losowa kolejność"
 msgid "Repeat"
 msgstr "Powtarzaj"
 
+msgid "The screen is unlocked"
+msgstr "Ekran jest odblokowany"
+
 msgid "It did not work: {}"
 msgstr "Nie udało się: {}"
 

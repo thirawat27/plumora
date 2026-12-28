@@ -2752,6 +2752,9 @@ msgstr "యాదృచ్ఛిక క్రమం"
 msgid "Repeat"
 msgstr "పునరావృతం"
 
+msgid "The screen is unlocked"
+msgstr "తెర అన్‌లాక్ అయింది"
+
 msgid "It did not work: {}"
 msgstr "పని చేయలేదు: {}"
 

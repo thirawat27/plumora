@@ -2752,6 +2752,9 @@ msgstr "ຫຼິ້ນແບບສຸ່ມ"
 msgid "Repeat"
 msgstr "ຫຼິ້ນຊ້ຳ"
 
+msgid "The screen is unlocked"
+msgstr "ປົດລັອກໜ້າຈໍແລ້ວ"
+
 msgid "It did not work: {}"
 msgstr "ເຮັດບໍ່ສຳເລັດ: {}"
 

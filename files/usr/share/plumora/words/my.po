@@ -2752,6 +2752,9 @@ msgstr "ကျပန်းဖွင့်ရန်"
 msgid "Repeat"
 msgstr "ထပ်ဖွင့်ရန်"
 
+msgid "The screen is unlocked"
+msgstr "ဖန်သားပြင်လော့ခ် ဖွင့်ပြီးပါပြီ"
+
 msgid "It did not work: {}"
 msgstr "မအောင်မြင်ပါ- {}"
 

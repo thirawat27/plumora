@@ -2752,6 +2752,9 @@ msgstr "Satunnaistoisto"
 msgid "Repeat"
 msgstr "Jatkuva toisto"
 
+msgid "The screen is unlocked"
+msgstr "Näytön lukitus on avattu"
+
 msgid "It did not work: {}"
 msgstr "Ei onnistunut: {}"
 

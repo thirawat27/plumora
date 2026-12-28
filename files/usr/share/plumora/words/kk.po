@@ -2752,6 +2752,9 @@ msgstr "Кездейсоқ ретпен"
 msgid "Repeat"
 msgstr "Қайталау"
 
+msgid "The screen is unlocked"
+msgstr "Экран құлпы ашылды"
+
 msgid "It did not work: {}"
 msgstr "Іске аспады: {}"
 

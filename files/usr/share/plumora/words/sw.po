@@ -2752,6 +2752,9 @@ msgstr "Changanya"
 msgid "Repeat"
 msgstr "Rudia"
 
+msgid "The screen is unlocked"
+msgstr "Skrini imefunguliwa"
+
 msgid "It did not work: {}"
 msgstr "Haikufanikiwa: {}"
 

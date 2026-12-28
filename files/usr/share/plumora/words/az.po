@@ -2752,6 +2752,9 @@ msgstr "Qarışıq sıra"
 msgid "Repeat"
 msgstr "Təkrarla"
 
+msgid "The screen is unlocked"
+msgstr "Ekranın kilidi açılıb"
+
 msgid "It did not work: {}"
 msgstr "Alınmadı: {}"
 

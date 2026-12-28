@@ -2752,6 +2752,9 @@ msgstr "Barreja"
 msgid "Repeat"
 msgstr "Repeteix"
 
+msgid "The screen is unlocked"
+msgstr "La pantalla està desbloquejada"
+
 msgid "It did not work: {}"
 msgstr "No ha funcionat: {}"
 

@@ -2752,6 +2752,9 @@ msgstr "Rombak susunan"
 msgid "Repeat"
 msgstr "Ulang"
 
+msgid "The screen is unlocked"
+msgstr "Kunci skrin telah dibuka"
+
 msgid "It did not work: {}"
 msgstr "Tidak berjaya: {}"
 

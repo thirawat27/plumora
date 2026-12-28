@@ -2752,6 +2752,9 @@ msgstr "આડાઅવળા ક્રમે"
 msgid "Repeat"
 msgstr "પુનરાવર્તન"
 
+msgid "The screen is unlocked"
+msgstr "સ્ક્રીન અનલૉક થઈ છે"
+
 msgid "It did not work: {}"
 msgstr "તે થઈ શક્યું નહીં: {}"
 

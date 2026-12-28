@@ -2752,6 +2752,9 @@ msgstr "Izmiješaj"
 msgid "Repeat"
 msgstr "Ponavljaj"
 
+msgid "The screen is unlocked"
+msgstr "Zaslon je otključan"
+
 msgid "It did not work: {}"
 msgstr "Nije uspjelo: {}"
 

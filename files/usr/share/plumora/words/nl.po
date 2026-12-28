@@ -2752,6 +2752,9 @@ msgstr "Willekeurige volgorde"
 msgid "Repeat"
 msgstr "Herhalen"
 
+msgid "The screen is unlocked"
+msgstr "Het scherm is ontgrendeld"
+
 msgid "It did not work: {}"
 msgstr "Het is niet gelukt: {}"
 

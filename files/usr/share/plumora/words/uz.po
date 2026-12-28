@@ -2752,6 +2752,9 @@ msgstr "Tasodifiy tartibda"
 msgid "Repeat"
 msgstr "Takrorlash"
 
+msgid "The screen is unlocked"
+msgstr "Ekran qulfi ochildi"
+
 msgid "It did not work: {}"
 msgstr "Amalga oshmadi: {}"
 

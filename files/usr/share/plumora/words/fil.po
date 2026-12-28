@@ -2752,6 +2752,9 @@ msgstr "I-shuffle"
 msgid "Repeat"
 msgstr "Ulitin"
 
+msgid "The screen is unlocked"
+msgstr "Naka-unlock na ang screen"
+
 msgid "It did not work: {}"
 msgstr "Hindi ito gumana: {}"
 

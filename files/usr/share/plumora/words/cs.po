@@ -2752,6 +2752,9 @@ msgstr "Náhodné pořadí"
 msgid "Repeat"
 msgstr "Opakovat"
 
+msgid "The screen is unlocked"
+msgstr "Obrazovka je odemčená"
+
 msgid "It did not work: {}"
 msgstr "Nepovedlo se: {}"
 

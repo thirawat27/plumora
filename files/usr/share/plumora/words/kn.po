@@ -2752,6 +2752,9 @@ msgstr "ಯಾದೃಚ್ಛಿಕ ಕ್ರಮ"
 msgid "Repeat"
 msgstr "ಪುನರಾವರ್ತಿಸಿ"
 
+msgid "The screen is unlocked"
+msgstr "ಪರದೆ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ"
+
 msgid "It did not work: {}"
 msgstr "ಕೆಲಸ ಮಾಡಲಿಲ್ಲ: {}"
 

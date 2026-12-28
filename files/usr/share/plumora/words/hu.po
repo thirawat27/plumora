@@ -2752,6 +2752,9 @@ msgstr "Keverés"
 msgid "Repeat"
 msgstr "Ismétlés"
 
+msgid "The screen is unlocked"
+msgstr "A képernyő zárolása feloldva"
+
 msgid "It did not work: {}"
 msgstr "Nem sikerült: {}"
 

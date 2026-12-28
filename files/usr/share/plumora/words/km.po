@@ -2752,6 +2752,9 @@ msgstr "ចាក់ច្របល់"
 msgid "Repeat"
 msgstr "ចាក់ឡើងវិញ"
 
+msgid "The screen is unlocked"
+msgstr "អេក្រង់ត្រូវបានដោះសោ"
+
 msgid "It did not work: {}"
 msgstr "មិនបានសម្រេច៖ {}"
 

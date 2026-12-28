@@ -2752,6 +2752,9 @@ msgstr "Τυχαία σειρά"
 msgid "Repeat"
 msgstr "Επανάληψη"
 
+msgid "The screen is unlocked"
+msgstr "Η οθόνη ξεκλειδώθηκε"
+
 msgid "It did not work: {}"
 msgstr "Απέτυχε: {}"
 

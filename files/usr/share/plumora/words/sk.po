@@ -2752,6 +2752,9 @@ msgstr "Náhodné poradie"
 msgid "Repeat"
 msgstr "Opakovať"
 
+msgid "The screen is unlocked"
+msgstr "Obrazovka je odomknutá"
+
 msgid "It did not work: {}"
 msgstr "Nepodarilo sa: {}"
 

@@ -2752,6 +2752,9 @@ msgstr "بے ترتیب"
 msgid "Repeat"
 msgstr "دہرائیں"
 
+msgid "The screen is unlocked"
+msgstr "اسکرین اَن لاک ہو گئی ہے"
+
 msgid "It did not work: {}"
 msgstr "یہ نہیں ہو سکا: {}"
 

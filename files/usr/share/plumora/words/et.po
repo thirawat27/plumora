@@ -2752,6 +2752,9 @@ msgstr "Juhuesitus"
 msgid "Repeat"
 msgstr "Korda"
 
+msgid "The screen is unlocked"
+msgstr "Ekraan on lukust lahti"
+
 msgid "It did not work: {}"
 msgstr "See ei õnnestunud: {}"
 

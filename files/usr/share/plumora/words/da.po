@@ -2752,6 +2752,9 @@ msgstr "Bland"
 msgid "Repeat"
 msgstr "Gentag"
 
+msgid "The screen is unlocked"
+msgstr "Skærmen er låst op"
+
 msgid "It did not work: {}"
 msgstr "Det lykkedes ikke: {}"
 

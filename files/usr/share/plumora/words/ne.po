@@ -2752,6 +2752,9 @@ msgstr "अनियमित क्रम"
 msgid "Repeat"
 msgstr "दोहोर्‍याउनुहोस्"
 
+msgid "The screen is unlocked"
+msgstr "स्क्रिन अनलक भयो"
+
 msgid "It did not work: {}"
 msgstr "काम भएन: {}"
 

@@ -2752,6 +2752,9 @@ msgstr "Випадковий порядок"
 msgid "Repeat"
 msgstr "Повторювати"
 
+msgid "The screen is unlocked"
+msgstr "Екран розблоковано"
+
 msgid "It did not work: {}"
 msgstr "Не вдалося: {}"
 

@@ -2752,6 +2752,9 @@ msgstr "Karışık çal"
 msgid "Repeat"
 msgstr "Yinele"
 
+msgid "The screen is unlocked"
+msgstr "Ekran kilidi açıldı"
+
 msgid "It did not work: {}"
 msgstr "İşlem başarısız oldu: {}"
 

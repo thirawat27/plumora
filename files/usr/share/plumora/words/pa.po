@@ -2752,6 +2752,9 @@ msgstr "ਰਲਵਾਂ ਕ੍ਰਮ"
 msgid "Repeat"
 msgstr "ਦੁਹਰਾਓ"
 
+msgid "The screen is unlocked"
+msgstr "ਸਕਰੀਨ ਅਨਲਾਕ ਹੋ ਗਈ ਹੈ"
+
 msgid "It did not work: {}"
 msgstr "ਇਹ ਨਹੀਂ ਹੋ ਸਕਿਆ: {}"
 

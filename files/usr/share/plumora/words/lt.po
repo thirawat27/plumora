@@ -2752,6 +2752,9 @@ msgstr "Maišyti"
 msgid "Repeat"
 msgstr "Kartoti"
 
+msgid "The screen is unlocked"
+msgstr "Ekranas atrakintas"
+
 msgid "It did not work: {}"
 msgstr "Nepavyko: {}"
 

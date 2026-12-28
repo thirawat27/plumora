@@ -2752,6 +2752,9 @@ msgstr "बेतरतीब क्रम"
 msgid "Repeat"
 msgstr "दोहराएँ"
 
+msgid "The screen is unlocked"
+msgstr "स्क्रीन अनलॉक हो गई है"
+
 msgid "It did not work: {}"
 msgstr "यह नहीं हो पाया: {}"
 

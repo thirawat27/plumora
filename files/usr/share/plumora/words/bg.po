@@ -2752,6 +2752,9 @@ msgstr "Разбъркване"
 msgid "Repeat"
 msgstr "Повтаряне"
 
+msgid "The screen is unlocked"
+msgstr "Екранът е отключен"
+
 msgid "It did not work: {}"
 msgstr "Не се получи: {}"
 

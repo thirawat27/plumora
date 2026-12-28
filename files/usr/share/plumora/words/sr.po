@@ -2752,6 +2752,9 @@ msgstr "Насумични редослед"
 msgid "Repeat"
 msgstr "Понављај"
 
+msgid "The screen is unlocked"
+msgstr "Екран је откључан"
+
 msgid "It did not work: {}"
 msgstr "Није успело: {}"
 

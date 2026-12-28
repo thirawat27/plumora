@@ -2752,6 +2752,9 @@ msgstr "Ordine aleatorie"
 msgid "Repeat"
 msgstr "Repetă"
 
+msgid "The screen is unlocked"
+msgstr "Ecranul este deblocat"
+
 msgid "It did not work: {}"
 msgstr "Nu a mers: {}"
 
