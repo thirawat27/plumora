@@ -58,6 +58,7 @@ openSUSE Tumbleweed. It was tried in virtual machines only, never on a real comp
 
 **The look**
 - A wallpaper of its own, the wings of a phoenix, in a light and a dark look. Its sky goes with the hour
+- The names of the icons on the desktop are white with a dark shadow, so that they can be read on every wallpaper
 - Fonts for each use, icons, pointers and looks from others out of a file, a wallpaper for each screen and for the evening, the speed of
   the movements. A look is one file for another computer
 - Questions, passwords, progress and lists are windows of the desktop itself, in all its languages. Zenity shows only what

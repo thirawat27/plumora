@@ -30,7 +30,7 @@ const MORE: &str = "/more";
 const REST: Duration = Duration::from_millis(150);
 
 /// What the icons look like now, see `Shell::icons_face`.
-pub type IconsFace = (u32, Option<String>, [bool; 3], usize, u32, String);
+pub type IconsFace = (u32, Option<String>, [bool; 2], usize, u32, String);
 
 #[derive(Default)]
 pub struct Desk {
@@ -86,8 +86,6 @@ pub struct Desk {
     templates: Vec<PathBuf>,
     /// The names of the screens on which the icons could be.
     pub screens: Vec<String>,
-    /// Whether the wallpaper is bright below the icons.
-    bright: bool,
     /// Whether the icons of Xfce need white letters there or dark ones. Without it they know it themselves.
     old_ink: Option<bool>,
     /// Whether the keyboard is here.
@@ -136,9 +134,9 @@ impl Shell {
         }
     }
 
-    /// What the wallpaper is like below the icons.
-    pub fn know_ground(&mut self, bright: bool, old_ink: Option<bool>) {
-        (self.desk.bright, self.desk.old_ink) = (bright, old_ink);
+    /// Which ink the icons of Xfce need on the wallpaper below them. Ours can be read on each.
+    pub fn know_ground(&mut self, old_ink: Option<bool>) {
+        self.desk.old_ink = old_ink;
         if self.has_old_icons() {
             look::tell_old_icons(old_ink);
         }
@@ -389,7 +387,7 @@ impl Shell {
     /// All that they look like now, beside what the pointer does.
     pub fn icons_face(&self) -> IconsFace {
         let style = &self.style;
-        let look = [self.desk.bright, self.dark, self.still];
+        let look = [self.dark, self.still];
         let (turn, selected) = (self.desk.turn, self.desk.selected.clone());
         (turn, selected, look, style.icons, style.accent, style.font.clone())
     }
@@ -466,7 +464,7 @@ fn size_of_room(room: Vec2) -> Cell {
 
 #[cfg(test)]
 mod tests {
-    use super::draw::two_lines;
+    use super::draw::{SHADOW, SHADOWS, two_lines};
     use super::*;
     use crate::files::Way;
     use alovira::context::Viewport;
@@ -643,6 +641,16 @@ mod tests {
         let shell = Shell::default();
         assert_eq!(shell.screen, (0, 0));
         assert!(shell.size(View::Icons).0 >= 96, "{:?}", shell.size(View::Icons));
+    }
+
+    #[test]
+    fn a_name_can_be_read_on_every_color_of_a_wallpaper() {
+        // Beside a letter at least three copies of the near shadow lie on each other.
+        let solid = 1.0 - (1.0 - SHADOWS[1].1).powi(3);
+        for ground in [0x000000, 0x2A1E66, 0x6A57D5, 0xC23FB5, 0xFF8A5C, 0xFFC77A, 0xFFFFFF].map(Color::hex) {
+            let contrast = Color::WHITE.contrast(ground.lerp(SHADOW, solid));
+            assert!(contrast >= 7.0, "{contrast} on {ground:?}");
+        }
     }
 
     #[test]

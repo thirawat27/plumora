@@ -57,8 +57,8 @@ impl Shell {
             let size = if self.style.half_days { 56.0 } else { 64.0 };
             let bold = TextStyle::new(size).weight(Weight::Bold).max_lines(1);
             write(ui, place, &time, bold, color, side);
-            // The edge of small letters is thinner.
-            let place = rect(area.min.x + by.x * 0.6, area.min.y + 78.0 + by.y * 0.6, area.width(), 26.0);
+            // The edge of small letters is a little thinner.
+            let place = rect(area.min.x + by.x * 0.9, area.min.y + 78.0 + by.y * 0.9, area.width(), 26.0);
             let style = TextStyle::new(16.0).weight(Weight::Bold).max_lines(1);
             write(ui, place, &date, style, color, side);
         };

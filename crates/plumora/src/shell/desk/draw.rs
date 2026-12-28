@@ -9,6 +9,10 @@ const PICTURES: &str = "icons";
 /// How large the sign of a link is, or of what cannot be read.
 const SIGN: f32 = 18.0;
 
+/// How dark the shadow of a name is close to its letters, and further away.
+pub(super) const SHADOWS: [(f32, f32); 2] = [(2.2, 0.16), (1.1, 0.55)];
+pub(super) const SHADOW: Color = Color::hex(0x120F22);
+
 /// The picture of a file, with the time of that file, and with its size if it could be read.
 #[derive(Clone)]
 struct Picture {
@@ -138,23 +142,8 @@ impl Shell {
         let text = rect(place.min.x + 2.0, frame.max.y + 4.0, place.width() - 4.0, 16.0);
         for (index, line) in two_lines(ui, &name, text.width()).iter().enumerate() {
             let place = rect(text.min.x, text.min.y + 16.0 * index as f32, text.width(), text.height());
-            self.write_name(ui, place, line);
+            write_name(ui, place, line);
         }
-    }
-
-    /// Letters that can be read on every wallpaper: with an edge in the other color.
-    fn write_name(&self, ui: &mut Ui, place: Rect, text: &str) {
-        let (ink, edge) =
-            if self.desk.bright { (clock::DARK_INK, Color::WHITE) } else { (Color::WHITE, clock::DARK_INK) };
-        let mut line = |by: Vec2, color: Color| {
-            let place = rect(place.min.x + by.x, place.min.y + by.y, place.width(), place.height());
-            draw_text(ui, place, text, name_style(), color, 0.5);
-        };
-        for step in 0..8 {
-            let (down, right) = (step as f32 * std::f32::consts::TAU / 8.0).sin_cos();
-            line(vec2(right, down), edge.fade(0.45));
-        }
-        line(Vec2::ZERO, ink);
     }
 
     /// The picture of an item, which is read again when its file has become another one.
@@ -225,6 +214,23 @@ impl Shell {
 
 fn moved_by(place: Rect, by: f32) -> Rect {
     rect(place.min.x + by, place.min.y, place.width(), place.height())
+}
+
+/// White letters with a dark shadow around them: they can be read at a glance on every wallpaper, also on one
+/// with many colors.
+fn write_name(ui: &mut Ui, place: Rect, text: &str) {
+    let mut line = |by: Vec2, color: Color| {
+        let place = rect(place.min.x + by.x, place.min.y + by.y, place.width(), place.height());
+        draw_text(ui, place, text, name_style(), color, 0.5);
+    };
+    for (far, strength) in SHADOWS {
+        for step in 0..8 {
+            let (down, right) = (step as f32 * std::f32::consts::TAU / 8.0).sin_cos();
+            // The light comes from above.
+            line(vec2(right * far, down * far + 0.4), SHADOW.fade(strength));
+        }
+    }
+    line(Vec2::ZERO, Color::WHITE);
 }
 
 fn name_style() -> TextStyle {

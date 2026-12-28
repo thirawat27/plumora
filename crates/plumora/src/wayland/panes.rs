@@ -336,7 +336,7 @@ impl Desktop {
             // The theme of the programs has the right ink for ours, except when the hour or a
             // program that has changed the setting alone makes the two differ.
             let fits = is_ours && bright != self.shell.dark;
-            self.shell.know_ground(bright, (!fits).then_some(!bright));
+            self.shell.know_ground((!fits).then_some(!bright));
         }
         self.attach(spot, size, &pixels, handle)
     }
