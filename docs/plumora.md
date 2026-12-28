@@ -51,14 +51,14 @@ The desktop does not wait for them unless it says so here. A window tells the pe
 | `undora try <package or words>` | Start menu, when nothing was found | The window that tries a program out |
 | `undora doctor --window` | Panel, settings | The health of the computer |
 | `undora security --window` | Settings | What protects the computer |
-| `undora people --window` | Settings, *Your account* | Adds and removes people |
+| `undora people --window` | Settings, *Account* | Adds and removes people |
 | `undora tools` | Settings | All tools in one window. It calls `undora color` and `undora draw` of the desktop |
 | `undora files versions <file>` | File manager, *Earlier versions* | Brings an earlier version back |
 | `undora ai stop` | Settings, *AI programs* | Ends what an AI does, and sets the level to `ask`. No password |
 | `pkexec undora as-admin ai on`, `off` | Settings, *AI programs* | Lets AI programs ask, or not |
 | `pkexec undora as-admin ai level helper`, `automatic` | Settings, *AI programs* | How much an AI may do by itself |
-| `pkexec undora as-admin auto-login on <name>`, `off` | Settings, *Your account* | The login without a password |
-| `pkexec undora as-admin guest on`, `off` | Settings, *Your account* | The guest |
+| `pkexec undora as-admin auto-login on <name>`, `off` | Settings, *Account* | The login without a password |
+| `pkexec undora as-admin guest on`, `off` | Settings, *Account* | The guest |
 | `pkexec undora as-admin firewall on`, `off` | Settings, *Privacy* | The firewall |
 | `pkexec undora as-admin button lid`, `power <action>` | Settings | `suspend`, `lock`, `poweroff` or `ignore` |
 

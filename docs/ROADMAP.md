@@ -97,11 +97,11 @@ sources: Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Every
 [GitHub](../.github/workflows/ci.yml):
 
 - **Installed and removed** in a container of the distribution: every library is there, no file of another package changes,
-  every language has letters, and nothing is left behind. `undora add` brings Wine and the ways to type Chinese, Japanese and
-  Korean.
-- **Used** in a virtual machine: the login, every view, windows, a question, the lock screen with a wrong and the right
-  password, another keyboard, Thai, the portal through which programs open files, and the labwc of the distribution where
-  ours cannot start.
+  Thai, Arabic, Khmer and others have their letters, and nothing is left behind. `undora add` brings Wine and the ways to
+  type Chinese, Japanese and Korean.
+- **Used** in a virtual machine, but Debian only in that of [Undora OS](https://github.com/thirawat27/undora-os): the login,
+  every view, windows, a question, the lock screen with a wrong and the right password, another keyboard, Thai, the portal
+  through which programs open files, and the labwc of the distribution where ours cannot start.
 
 **What it costs.** Our labwc uses the libraries of the distribution. Ubuntu and Fedora keep them for the life of a version.
 Arch and Tumbleweed change them at any time; the session then takes their own labwc until there is a new package.

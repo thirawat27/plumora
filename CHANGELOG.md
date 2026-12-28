@@ -59,12 +59,17 @@ openSUSE Tumbleweed. It was tried in virtual machines only, never on a real comp
 **The look**
 - A wallpaper of its own, the wings of a phoenix, in a light and a dark look. Its sky goes with the hour
 - The names of the icons on the desktop are white with a dark shadow, so that they can be read on every wallpaper
+- The wallpaper is soft behind the login and the lock, and the clock there has an edge
 - Fonts for each use, icons, pointers and looks from others out of a file, a wallpaper for each screen and for the evening, the speed of
   the movements. A look is one file for another computer
 - Questions, passwords, progress and lists are windows of the desktop itself, in all its languages. Zenity shows only what
   chooses a file or a folder
 - An error says what can be done about it, and what was typed into a form stays when something in it was wrong
 - A report about the computer to copy, how strong a new password is, and a picture of you from the camera
+
+**Packed files**
+- File Roller opens and makes them, such as .zip and .7z. A .rar can be opened but not made, and one with a password needs
+  `unrar`, which is not free software
 
 **For scripts**
 - `plumora page` shows a question, a list or a table in the look of the desktop, and `plumora read-again` takes over settings that

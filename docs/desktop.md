@@ -70,7 +70,7 @@ Typing searches. The best comes first:
 | `12*3`, `5 km in mi`, `2 ไร่` | The result. Enter copies it |
 | `25m`, `1h 30m` | A timer, and "Focus", which also holds messages back |
 | `htop -t` | That command. Ctrl+Enter runs it in a terminal |
-| `gimp`, if it is not installed | A way to try it before you install it |
+| `gimp`, if it is not installed | On Undora OS, a way to try it before you install it |
 
 **Alt+F2** runs a command. Tab completes programs and paths, the arrow keys bring back earlier commands, and Ctrl+Enter runs
 it in a terminal. A folder, a file or an address opens. No shell reads the line, so that `|` and `$` mean nothing.
@@ -79,7 +79,7 @@ it in a terminal. A folder, a file or an address opens. No shell reads the line,
 
 **The panel** opens with Super+A or a click on the time. It has the network, Bluetooth, dark mode, night light,
 the energy mode, volume and brightness, what a program plays, the calendar, the messages, the languages, the health of
-the computer, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
+the computer on Undora OS, and the way to screenshots, screen recording and copying text. What plays has its cover, a line to drag, shuffle and repeat, and a sign for each other player. The wheel moves the song by
 five seconds. On a low screen a click on the title shows and hides this. A cover from the internet is not fetched.
 While something prints, the panel also lists the jobs with what the printer needs, and a button that cancels each of them.
 
@@ -108,7 +108,8 @@ other details, are set up in `nm-connection-editor`. This needs NetworkManager.
 
 ### Icons, the wallpaper and the clock
 
-**The desktop itself** has icons, a wallpaper whose sky follows the time of day, and a large clock. The icons move with
+**The desktop itself** has icons, a large clock, and a wallpaper: the wings of a phoenix, light or dark, below a sky that
+follows the time of day. The names of the icons are white with a dark shadow, for every wallpaper. The icons move with
 the pointer, and the arrows, Enter, F2 and Delete work on the chosen ones. A frame around them, Ctrl or Shift chooses several,
 Ctrl+C, Ctrl+X and Ctrl+V share them with the file manager, and Ctrl+Z takes back what was done last. Files can be dragged to
 programs and from them; Ctrl copies, Shift moves, and Escape leaves everything as it was. The clock has letters and an edge that fit what
@@ -199,8 +200,8 @@ all of them: what you press acts on the screen with the pointer, and the others 
 ## The lock screen
 
 Super+L locks the screen, and so do the start menu, a pause that you choose under "Power", and sleep. It looks like the login of Undora OS:
-the clock, your picture, the field for the password, the layout of the keys, the battery, what plays, and which programs have
-sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume,
+the wallpaper, blurred, the clock, your picture, the field for the password, the layout of the keys, the battery, what
+plays, and which programs have sent messages meanwhile. Their text stays hidden unless you allow it for a program under "Notifications". Volume,
 brightness and the keys for music work; no other shortcut does. What would open a panel waits or is refused until the
 screen is open again.
 
@@ -303,7 +304,8 @@ end ejects it. Wait for "You can take it out now". If a program still uses it, t
 Super+I opens them, and the field at the top searches in all pages. Each page begins with what most people come for;
 "More options" at its end shows the rest, and a search shows everything at once. Shortcuts are reached from
 "Keyboard", phones from "Connections", resources from "Storage", things from "Desktop", and the lock screen from
-"Privacy", so that the list at the side stays short.
+"Privacy", so that the list at the side stays short. What works on the whole computer, such as AI programs, guests and the
+firewall, is there [only on Undora OS](plumora.md#how-the-desktop-knows-that-the-system-is-there).
 
 | Page | What it changes |
 |---|---|
@@ -317,12 +319,12 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
 | Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
 | Accessibility | The screen reader, the size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
-| Language | The desktop in 62 languages, and every other language of Debian for the programs, the dates and the keyboard |
+| Language | The desktop in 62 languages, and on Undora OS every other language of Debian for the programs, the dates and the keyboard |
 | Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
 | Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
 | Mouse and touchpad | Any color and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
 | Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
-| Pen | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
+| Pen and tablet | Which screen and which part of the tablet, left hand, how firm the tip is, both buttons, a pen that moves like a mouse, and a place to try it. How hard the pen is pressed is for the programs; the place to try does not show it |
 | Keyboard | The layouts and the keys that change between them, what Caps Lock does, the number keys, and how fast a held key repeats |
 | Shortcuts | Every key of the desktop, with a search: press another one, add a second one, take one away, or set them back. Your own open a program, run a command or show a page. A key that is taken says by what, and can be taken over |
 | Connections | Network, Bluetooth, printers |
@@ -338,7 +340,7 @@ Super+I opens them, and the field at the top searches in all pages. Each page be
 | Appointments | Reminders, calendars from the web, the folder with calendars |
 | Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
-| Lock screen | The clock, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
+| Lock screen | The clock, whether the wallpaper is blurred, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
 | AI programs | Whether AI programs can control the computer, the connection to copy into them, how much they may do by themselves, the steps of a task, what was done last, and the button that stops it |
 | Care and tools | The tools, updates and the health of the computer |
 | About | The version, the hardware, which graphics card draws the desktop, the name of the computer, the author, and a report to copy for somebody who helps, without names, addresses and serial numbers |
@@ -370,14 +372,16 @@ Super is the key with the Windows logo on most keyboards.
 | Alt+F2 | Run a command |
 | Super+I | Settings |
 | Super+E | Files |
-| Ctrl+Alt+T | Terminal |
+| Ctrl+Alt+T, Super+Enter | Terminal |
 | Super+L | Lock the screen |
+| Super+D | Show the desktop |
 | Super+B | To the bar and back |
 | Super+Shift+B | Programs in the background |
 | Super+V | Clipboard history |
 | Super+. | Emoji: the arrow keys and Enter type one into the window below |
 | Ctrl+Super+O | Keyboard on the screen |
 | Super+/ | All of these keys, on the screen |
+| Super+Space | The next keyboard layout |
 | Super+Backspace | Repair selected text that was typed in the wrong layout |
 | Super+Shift+T | Copy text out of a part of the screen |
 | Super+Shift+S | Picture of a part of the screen |
@@ -386,7 +390,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+Shift+C | Copy the color of a point |
 | Super+Shift+R | Record a part of the screen; again to stop |
 | Super+Z | Bring back the program closed last |
-| Alt+Tab, Alt+F4 | Next window, close the window |
+| Alt+Tab, Alt+F4, Alt+Space | Next window, close the window, its menu |
 | Super+Left, Right | Left or right half; swaps arranged windows |
 | Super+Up, Down | Fill the screen, put the window away; a quarter if the window has a half; swaps arranged windows |
 | Super+T, Super+F | How windows are arranged, let one float |
@@ -410,22 +414,28 @@ Ctrl+Alt+F1 to F12 belong to the computer itself and cannot be used. `plumora se
 
 ## The programs that come with it
 
-Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, scanning, printing, Bluetooth, a
-task manager, the store and a terminal. All of them come from the distribution and can be removed or replaced. The store
-and the package manager bring everything else; Flathub, non-free programs and Windows programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
+Files, archives, Firefox, a text editor, PDF, pictures, music and video, a calculator, a task manager and a terminal, and on
+Undora OS also scanning, printing, Bluetooth and the store. All of them come from the distribution and can be removed or
+replaced. The store and the package manager bring everything else. On Undora OS, Flathub, non-free programs and Windows
+programs can be [turned on](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
+
+File Roller opens and makes packed files, such as `.zip` and `.7z`. A `.rar` can be opened but not made, and one with a
+password needs `unrar`, which is not free software.
 
 ## Languages
 
 Plumora speaks 62 languages. These 14 are its own: Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
 Thai and Vietnamese.
 
+- On other systems than Undora OS the settings list only the languages that are set up there, which `locale -a` shows. The
+  documents of the distribution tell how to add one.
 - The desktop changes at once, and programs after the next login. Arabic, Hebrew, Persian and Urdu are mirrored, from right
   to left.
 - Thai uses the Buddhist calendar with weeks that begin on Monday.
 - Chinese, Japanese and Korean get their input method when you choose them.
 - On Undora OS, text in pictures is read in these 14 languages.
-- **More languages** at the end of the list leads to all others of Debian, more than 300 with their countries, such as
-  Icelandic, Welsh or Zulu. Undora OS builds the language, installs the words of Firefox and a dictionary where Debian has
+- **More languages** at the end of the list, on Undora OS, leads to all others of Debian, more than 300 with their
+  countries, such as Icelandic, Welsh or Zulu. Undora OS builds the language, installs the words of Firefox and a dictionary where Debian has
   them, and sets the usual keyboard. Plumora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
   Burmese, Catalan, Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, Georgian, Greek,
   Gujarati, Hebrew, Hindi, Hungarian, Kannada, Kazakh, Khmer, Lao, Latvian, Lithuanian, Malay, Malayalam, Marathi,
@@ -433,14 +443,14 @@ Thai and Vietnamese.
   Swedish, Tamil, Telugu, Turkish, Ukrainian, Urdu and Uzbek. In the others it is English.
 - **These translations were made by a machine** and no native speaker has read them yet. If a word is wrong or strange,
   please tell the project, or better it yourself as described below.
-- In a terminal, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
+- In a terminal of Undora OS, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
 - **Add a language to Plumora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
   programs such as Poedit open. Copy [the empty file](../crates/undora-words/new-language.po) to
   `/usr/local/share/plumora/words/` under the code of the language, such as `is.po`, translate as much as you like, and log
   in again. Nothing has to be built, and a text without a translation stays English. The texts of the rest of Undora OS, such
   as those about backups, are in [a file of their own](https://github.com/thirawat27/undora-os/blob/main/crates/undora-system/new-language.po); add them at the end of yours.
   Send it to the project, and everybody gets it.
-- In a terminal the commands speak English on a Thai system, because Thai does not fit its cells well.
+- In a terminal the commands speak English on a Thai Undora OS, because Thai does not fit its cells well.
   `touch ~/.config/undora-thai-terminal` changes that.
 
 ## Questions from a script

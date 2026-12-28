@@ -61,6 +61,7 @@ sudo pacman -S --needed networkmanager udisks2 gvfs upower power-profiles-daemon
 |---|---|
 | `network-manager` (`networkmanager`, `NetworkManager`) | Choosing networks in the panel. `nm-connection-editor` has their details, and `dnsmasq` is needed for a hotspot on Arch, Fedora and openSUSE |
 | `udisks2`, `gvfs` | USB drives, cards and discs, the trash, folders in the network. Phones and cameras need `gvfs-backends` on Debian and Ubuntu, `gvfs-mtp` and `gvfs-gphoto2` on Arch and Fedora, `gvfs-backends` and `gvfs-backend-gphoto` on openSUSE |
+| `file-roller` | Opening and making packed files, such as `.zip` and `.7z`. A `.rar` can be opened but not made, and one with a password needs `unrar`, which is not free software |
 | `tumbler` | Small pictures of files |
 | `upower` | The batteries of mouse, headset, phone and UPS |
 | `power-profiles-daemon` | The energy mode: saving, balanced or fast |
@@ -87,7 +88,7 @@ Bluetooth, printers and KDE Connect need programs of their own: `blueman`, `syst
   into it.
 - **Arch:** the older lock screen, gtklock, speaks English in the languages that it does not know itself. Pacman would refuse
   a later gtklock that brings a file which is there already.
-- **openSUSE** has neither Galculator nor Xarchiver. The start menu does sums itself, and archives open with another program.
+- **openSUSE** has no Galculator. The start menu does sums itself.
 - **Fedora:** Plumora was not tried with SELinux turned on.
 
 ## The lock screen and your password
