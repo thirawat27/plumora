@@ -31,11 +31,12 @@ pub(super) const PINNED: [&str; 8] = [
 const LINE: f32 = 46.0;
 
 /// What the start menu shows first, after those.
-const FAVORITES: [&str; 9] = [
+const FAVORITES: [&str; 10] = [
     "atril",
     "org.xfce.ristretto",
     "io.github.celluloid_player.Celluloid",
     "galculator",
+    "org.gnome.FileRoller",
     "xarchiver",
     "xfce4-taskmanager",
     "undora-tools",

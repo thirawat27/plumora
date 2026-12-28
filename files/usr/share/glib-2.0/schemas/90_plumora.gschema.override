@@ -21,3 +21,6 @@ theme-name='plumora'
 startup-mode='cwd'
 window-size=(900, 580)
 sort-directories-first=true
+
+[org.gnome.FileRoller.Dialogs.New:Plumora]
+default-extension='.zip'

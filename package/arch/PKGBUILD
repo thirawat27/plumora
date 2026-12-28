@@ -27,7 +27,7 @@ optdepends=('7zip: archives' 'atril: documents' 'bolt: Thunderbolt' 'brightnessc
     'udisks2: sticks, cards and discs' 'wf-recorder: record the screen'
     'upower: batteries of all devices'
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'
-    'wl-mirror: the same picture on two screens' 'xarchiver: archives in a window' 'xfce4-taskmanager: tasks'
+    'wl-mirror: the same picture on two screens' 'file-roller: archives in a window, also .rar' 'thunar-archive-plugin: archives in the menu of files' 'xfce4-taskmanager: tasks'
     'xz: themes packed with it' 'zstd: themes packed with it')
 options=(!strip !debug)
 install=plumora.install

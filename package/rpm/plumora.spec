@@ -47,9 +47,9 @@ Requires: google-noto-sans-khmer-vf-fonts google-noto-sans-lao-vf-fonts google-n
 Requires: google-noto-sans-myanmar-vf-fonts google-noto-sans-sinhala-vf-fonts google-noto-sans-tamil-vf-fonts
 Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts
 Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
-Recommends: firefox galculator google-noto-sans-cjk-vf-fonts gvfs-gphoto2 gvfs-mtp nm-connection-editor xarchiver
+Recommends: firefox galculator google-noto-sans-cjk-vf-fonts gvfs-gphoto2 gvfs-mtp nm-connection-editor
 %endif
-Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq gammastep gvfs iio-sensor-proxy mousepad orca
+Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq file-roller gammastep gvfs iio-sensor-proxy mousepad orca
 Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy switcheroo-control tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
 
 %description
