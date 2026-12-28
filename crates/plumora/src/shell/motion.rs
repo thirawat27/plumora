@@ -149,6 +149,7 @@ impl Shell {
         group(ui, row, title);
         let wide = self.ashes_title(ui);
         ui.painter().fill(row, Corners::Capsule, ground);
+        rim(ui, row, Corners::Capsule, self.dark);
         let color = ui.surface.secondary();
         let sign = self.turn(row, rect(row.min.x + 14.0, row.min.y, 18.0, row.height()));
         let accent = ui.ctx.theme.accent;

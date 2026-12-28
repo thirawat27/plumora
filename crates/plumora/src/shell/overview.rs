@@ -87,6 +87,8 @@ impl Shell {
         told::tell(ui, (r.id, r.rect), Role::Button, &name, |node| node.selected(window.active));
         if window.active {
             ui.painter().stroke(place, 16.0, 2.0, accent);
+        } else {
+            rim(ui, place, 16.0, self.dark);
         }
         self.miniature(ui, place.shrink(10.0), window, 30.0);
         let corner = self.turn(place, rect(place.max.x - 36.0, place.min.y + 7.0, 30.0, 30.0));

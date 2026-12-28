@@ -441,6 +441,7 @@ impl Shell {
                 if let Some(glass) = &glass {
                     glass.paint(ui, place, CORNERS);
                 }
+                rim(ui, place, CORNERS, self.dark);
                 let area = ui.area();
                 if id & GHOST == 0 {
                     self.hold_thing(ui, id, place, thing.locked);

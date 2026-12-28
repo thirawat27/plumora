@@ -631,6 +631,7 @@ impl Shell {
             if let Some(glass) = &glass {
                 glass.paint(ui, place, corners);
             }
+            rim(ui, place, corners, self.dark);
             let area = ui.area();
             // Its switches do not move together, so that it is rolled where the keyboard on the screen
             // leaves too little room for them.

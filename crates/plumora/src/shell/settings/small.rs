@@ -141,6 +141,7 @@ impl Shell {
         if let Some(glass) = self.glass(View::Bar, view.size() * bar.zoom()) {
             glass.paint(ui, place, corners);
         }
+        rim(ui, place, corners, self.dark);
         self.show_parts(ui, bar, Rail::of(bar, place));
     }
 

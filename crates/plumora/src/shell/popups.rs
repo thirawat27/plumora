@@ -363,6 +363,7 @@ impl Shell {
                     if let Some(glass) = &behind {
                         glass.part_of(screen, below).paint(ui, below, corners);
                     }
+                    rim(ui, below, corners, shell.dark);
                 });
             }
             Panel::new(("popup", card.message.id), place).corners(corners).padding(PADDING).show(ui, |ui| {
@@ -371,6 +372,8 @@ impl Shell {
                 }
                 if card.message.urgency == 2 {
                     ui.painter().stroke(place.shrink(0.75), corners, 1.5, URGENT);
+                } else {
+                    rim(ui, place, corners, shell.dark);
                 }
                 shell.show_card_of(ui, place, corners, card, look);
             });

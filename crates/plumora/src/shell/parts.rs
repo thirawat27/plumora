@@ -35,6 +35,14 @@ pub(super) fn pointer_spot(ui: &mut Ui, name: impl std::hash::Hash, place: Rect,
     r
 }
 
+/// A thin light line around what floats in the dark look, where the ground behind it can be as dark as itself.
+/// In the light look the shadow is enough.
+pub(super) fn rim(ui: &mut Ui, place: Rect, corners: impl Into<Corners>, dark: bool) {
+    if dark {
+        ui.painter().stroke(place.shrink(0.5), corners, 1.0, Color::WHITE.fade(0.2));
+    }
+}
+
 /// A button of the panel, and the color of what stands on it. It has the accent when it is on.
 pub(super) fn tile(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> (Response, Color) {
     let r = spot(ui, name, place, true);

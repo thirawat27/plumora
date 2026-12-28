@@ -79,6 +79,7 @@ impl Shell {
             let Some(place) = places.next().filter(|place| place.width() > 0.0) else { continue };
             let place = self.turn(row, place);
             ui.painter().fill(place, Corners::Capsule, ground);
+            rim(ui, place, Corners::Capsule, self.dark);
             let close = self.turn(place, rect(place.max.x - 36.0, place.min.y + 10.0, 28.0, 28.0));
             let whole =
                 self.turn(place, rect(place.min.x, place.min.y, place.width() - 38.0, place.height()));
@@ -110,6 +111,7 @@ impl Shell {
         if let Some(place) = places.next().filter(|place| place.width() > 0.0) {
             let place = self.turn(row, place);
             ui.painter().fill(place, Corners::Capsule, ground);
+            rim(ui, place, Corners::Capsule, self.dark);
             let r = spot(ui, "keep-nest", place, false);
             let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
             let sign = self.turn(place, rect(place.min.x + 16.0, place.min.y, 18.0, place.height()));
