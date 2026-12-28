@@ -7,8 +7,11 @@
 @define-color theme_base_color #ffffff;
 @define-color theme_fg_color #26272c;
 @define-color theme_text_color #26272c;
-@define-color theme_selected_bg_color #6a57d5;
-@define-color theme_selected_fg_color #ffffff;
+/* Thunar paints a chosen file with these, and its name in the color of the rule below. */
+@define-color theme_selected_bg_color @tint;
+@define-color theme_unfocused_selected_bg_color @tint;
+@define-color theme_selected_fg_color #26272c;
+@define-color theme_unfocused_selected_fg_color #26272c;
 @define-color on_accent #ffffff;
 @define-color borders #dcdce3;
 
@@ -57,7 +60,15 @@ XfdesktopIconView.view .label { background: transparent; color: #26272c; text-sh
 XfdesktopIconView.view .label:selected, XfdesktopIconView.view .label:active { background: @accent; color: @on_accent; text-shadow: none; }
 XfdesktopIconView.view.rubberband { background-color: alpha(#6a57d5, 0.2); border: 1px solid #6a57d5; }
 /* Windows with a title bar of their own are as round as the others, also at the bottom. */
-decoration, .background.csd, .background.csd > box { border-radius: 12px; }
-.csd headerbar, .csd .titlebar { border-radius: 12px 12px 0 0; }
+decoration { border-radius: 12px; }
+.background.csd, .background.csd > box { border-radius: 0 0 12px 12px; }
+.csd headerbar, .csd .titlebar, .background.csd > box.titlebar { border-radius: 12px 12px 0 0; }
 .csd actionbar > revealer > box, .csd > box > box:last-child { border-radius: 0 0 12px 12px; }
 .maximized decoration, .fullscreen decoration, .tiled decoration, .maximized headerbar, .maximized, .maximized > box, .maximized actionbar > revealer > box { border-radius: 0; }
+
+/* Questions and messages: one sheet with its title, and buttons that stand in it. */
+messagedialog .titlebar { background-color: #fafafb; border: none; }
+messagedialog.csd .dialog-action-area { margin: 0; padding: 4px 18px 18px; }
+messagedialog.csd .dialog-action-area button { margin: 0 4px; padding: 7px 16px; border: 1px solid #dcdce3; border-radius: 9px; background-color: #ffffff; }
+messagedialog.csd .dialog-action-area button.default, messagedialog.csd .dialog-action-area button.suggested-action, messagedialog.csd .dialog-action-area button:only-child { background-color: @accent; border-color: @accent; color: @on_accent; }
+messagedialog.csd .dialog-action-area button.default:hover, messagedialog.csd .dialog-action-area button.suggested-action:hover, messagedialog.csd .dialog-action-area button:only-child:hover { background-color: shade(@accent, 1.1); }

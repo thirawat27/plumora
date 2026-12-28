@@ -61,8 +61,7 @@ fn write_accent(style: &Style, dark: bool) -> std::io::Result<String> {
     if !is_usual {
         let old = format!(
             "@import url(\"/usr/share/themes/{base}/gtk-3.0/gtk.css\");\n@define-color accent {color};\n\
-             @define-color tint {};\n@define-color theme_selected_bg_color {color};\n\
-             @define-color on_accent {};\n",
+             @define-color tint {};\n@define-color on_accent {};\n",
             hex(style.tint(dark)),
             hex(accent.contrasting()),
             color = hex(accent),
