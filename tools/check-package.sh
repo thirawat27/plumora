@@ -28,7 +28,10 @@ case " $ID ${ID_LIKE:-} " in
     drop() { rpm --erase plumora; }
     owned() { rpm --query --list plumora; } ;;
 *" suse "*)
-    ready() { zypper --non-interactive --gpg-auto-import-keys refresh && zypper --non-interactive install diffutils findutils; }
+    ready() {
+        for pause in 15 45 90; do zypper --non-interactive --gpg-auto-import-keys refresh && break; sleep $pause; done
+        zypper --non-interactive install diffutils findutils
+    }
     add() { zypper --non-interactive install --allow-unsigned-rpm --no-recommends "$1"; }
     drop() { rpm --erase plumora; }
     owned() { rpm --query --list plumora; } ;;

@@ -26,7 +26,10 @@ case $kind in
 ubuntu) apt-get --quiet=2 update && DEBIAN_FRONTEND=noninteractive apt-get --quiet=2 --yes --no-install-recommends install $needs ;;
 arch) pacman -Syu --noconfirm --needed --noprogressbar $needs ;;
 fedora) dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs ;;
-suse) zypper --quiet --non-interactive --gpg-auto-import-keys install --no-recommends $needs ;;
+suse)
+    # An install goes on without the lists of the packages when their server is away for a moment.
+    for pause in 15 45 90; do zypper --quiet --non-interactive --gpg-auto-import-keys refresh && break; sleep $pause; done
+    zypper --quiet --non-interactive install --no-recommends $needs ;;
 esac > /tmp/needs.log 2>&1 || { tail -n 40 /tmp/needs.log >&2; exit 1; }
 
 work=$(mktemp -d)

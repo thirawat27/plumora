@@ -28,7 +28,7 @@ ext4" >> /etc/initramfs-tools/modules
     dnf --quiet --assumeyes --setopt=install_weak_deps=False install kernel-core kernel-modules dracut systemd-udev \
         systemd-pam xfce4-taskmanager mousepad glibc-langpack-en glibc-langpack-th procps-ng "$package" ;;
 *" suse "*)
-    zypper --quiet --non-interactive --gpg-auto-import-keys refresh
+    for pause in 15 45 90; do zypper --quiet --non-interactive --gpg-auto-import-keys refresh && break; sleep $pause; done
     zypper --quiet --non-interactive install --allow-unsigned-rpm --no-recommends kernel-default dracut systemd udev \
         xfce4-taskmanager mousepad glibc-locale procps "$package" ;;
 esac
