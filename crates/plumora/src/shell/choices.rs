@@ -7,6 +7,7 @@ use super::*;
 use crate::desk::{Item, Kind};
 use alovira::input::Key;
 
+#[derive(Clone)]
 pub enum Choices {
     /// Those of a program, above its place on the bar.
     App {
@@ -82,7 +83,8 @@ impl Shell {
     }
 
     pub(super) fn show_these(&mut self, choices: Choices) {
-        self.choices = Some(choices);
+        (self.choices, self.desk.named) = (Some(choices), None);
+        self.choice_lines.clear();
         self.open = Some(View::Choices);
         self.moved = true;
     }
@@ -180,6 +182,17 @@ impl Shell {
     }
 
     pub(super) fn show_choices(&mut self, ui: &mut Ui) {
+        // While the field for a name goes away it looks as it was.
+        if self.choices.is_none()
+            && let Some(named) = self.desk.named.take()
+        {
+            self.choices = Some(Choices::Name(named));
+            self.show_naming(ui);
+            if let Some(Choices::Name(named)) = self.choices.take() {
+                self.desk.named = Some(named);
+            }
+            return;
+        }
         let Some(choices) = &self.choices else { return };
         let area = ui.area();
         let quiet = ui.surface.secondary();
@@ -204,7 +217,11 @@ impl Shell {
         }
         let bold = TextStyle::new(13.0).weight(Weight::Bold).max_lines(1);
         self.write(ui, title, &name, bold, quiet);
-        let lines = self.choices_of(choices);
+        // What was chosen can change what they would offer.
+        if self.open == Some(View::Choices) || self.choice_lines.is_empty() {
+            self.choice_lines = self.choices_of(choices);
+        }
+        let lines = self.choice_lines.clone();
         let room = rect(area.min.x, area.min.y + 34.0, area.width(), area.height() - 34.0);
         let high = LINE * lines.len() as f32;
         if high > room.height() + 1.0 {
@@ -231,9 +248,11 @@ impl Shell {
                 ui.ctx.move_focus(by);
             }
         }
-        let Some(choice) = chosen else { return };
+        // A second click can still be on its way when they go.
+        let Some(choice) = chosen.filter(|_| self.open == Some(View::Choices)) else { return };
         self.open = None;
-        match self.choices.take() {
+        // They stay as they are while they go.
+        match self.choices.clone() {
             Some(Choices::App { app, windows, .. }) => match choice {
                 Choice::Open => self.begin(&app),
                 Choice::OtherCard => self.begin_on(&app, true),
@@ -245,9 +264,7 @@ impl Shell {
             },
             Some(Choices::Item { item, at }) => self.use_item(&item, choice, at),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
-            Some(Choices::Bar { middle }) => {
-                // The settings take a moment, and it would be empty until they are there.
-                self.choices = Some(Choices::Bar { middle });
+            Some(Choices::Bar { .. }) => {
                 self.show_settings(if choice == Choice::ArrangeBar { Page::BarParts } else { Page::Bar })
             }
             Some(Choices::Name(_)) | None => {}

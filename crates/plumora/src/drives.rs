@@ -3,6 +3,7 @@
 
 use crate::apps;
 use crate::bus::Notice;
+use crate::dbus::{Builder, Connection, MessageIterator, Proxy, refusal};
 use crate::lock;
 use crate::shell::{keep, kept, run};
 use crate::system::{ask, asking, programs};
@@ -10,16 +11,16 @@ use crate::worker::Teller;
 use rustix::net::netlink::{self, SocketAddrNetlink};
 use rustix::net::{AddressFamily, RecvFlags, SocketFlags, SocketType, bind, recv, socket_with};
 use std::collections::{HashMap, HashSet};
+use std::num::NonZeroUsize;
 use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant};
 use undora_shared::page::{Mark, Page, Shown};
-use zbus::blocking::{Connection, MessageIterator, Proxy, connection};
 use zbus::proxy::MethodFlags;
-use zbus::zvariant::{OwnedObjectPath, OwnedValue, Value};
 use zbus::{MatchRule, message::Type};
+use zbus::{OwnedObjectPath, OwnedVariant, Variant};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Sort {
@@ -212,7 +213,7 @@ pub enum Event {
 
 // ---- What there is
 
-type Properties = HashMap<String, OwnedValue>;
+type Properties = HashMap<String, OwnedVariant>;
 type Objects = HashMap<OwnedObjectPath, HashMap<String, Properties>>;
 
 const DISKS: &str = "org.freedesktop.UDisks2";
@@ -222,7 +223,7 @@ const LONGEST: usize = 80;
 /// Something that never stops to change is looked at all the same.
 const LONGEST_WAIT: Duration = Duration::from_secs(2);
 
-fn get<T: TryFrom<OwnedValue>>(properties: &Properties, name: &str) -> Option<T> {
+fn get<T: TryFrom<OwnedVariant>>(properties: &Properties, name: &str) -> Option<T> {
     properties.get(name)?.try_clone().ok()?.try_into().ok()
 }
 
@@ -479,6 +480,8 @@ fn follow_cables(events: &Sender<Event>) -> rustix::io::Result<()> {
 
 /// So long the service may take to say how things are, and so long it is left alone when it did not.
 const PATIENCE: Duration = Duration::from_secs(5);
+/// So many signals wait to be read.
+const QUEUE: NonZeroUsize = NonZeroUsize::new(256).unwrap();
 const REST: Duration = Duration::from_secs(10);
 
 /// The ways to the service of the disks.
@@ -493,7 +496,7 @@ pub struct Disks {
 
 impl Disks {
     fn connect() -> zbus::Result<Self> {
-        let questions = connection::Builder::system()?.method_timeout(PATIENCE).build()?;
+        let questions = Builder::system().method_timeout(PATIENCE).build()?;
         Ok(Self { orders: Connection::system()?, questions })
     }
 
@@ -734,16 +737,16 @@ impl Service {
 
 /// Hears when something is different with the disks.
 fn listen(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> {
-    let all = MatchRule::builder().msg_type(Type::Signal).sender(DISKS)?.build();
+    let all = MatchRule::builder().msg_type(Type::Signal).sender(DISKS).build()?;
     // Whether the service comes or goes.
     let service = MatchRule::builder()
         .msg_type(Type::Signal)
-        .sender("org.freedesktop.DBus")?
-        .member("NameOwnerChanged")?
-        .add_arg(DISKS)?
-        .build();
+        .sender("org.freedesktop.DBus")
+        .member("NameOwnerChanged")
+        .add_arg(DISKS)
+        .build()?;
     for rule in [all, service] {
-        let signals = MessageIterator::for_match_rule(rule, bus, Some(256))?;
+        let signals = MessageIterator::for_match_rule(rule, bus, QUEUE)?;
         let events = events.clone();
         std::thread::spawn(move || {
             for _ in signals {
@@ -764,19 +767,19 @@ fn order<R>(
     path: &str,
     part: &str,
     name: &str,
-    body: &(impl zbus::export::serde::Serialize + zbus::zvariant::DynamicType),
+    body: &(impl zbus::export::serde::Serialize + zbus::DynamicType),
 ) -> zbus::Result<R>
 where
-    R: for<'d> zbus::zvariant::DynamicDeserialize<'d>,
+    R: for<'d> zbus::wire::DynamicDeserialize<'d>,
 {
-    let proxy = Proxy::new(bus, DISKS, path, format!("{DISKS}.{part}"))?;
-    let answer = proxy.call_with_flags(name, MethodFlags::AllowInteractiveAuth.into(), body)?;
+    let proxy = Proxy::new(bus, DISKS, path, &format!("{DISKS}.{part}"))?;
+    let answer = proxy.call_with_flags(name, MethodFlags::ALLOW_INTERACTIVE_AUTH, body)?;
     answer.ok_or_else(|| zbus::Error::Failure("no answer".to_string()))
 }
 
-const NO_OPTIONS: [(&str, Value); 0] = [];
+const NO_OPTIONS: [(&str, Variant); 0] = [];
 
-fn options() -> HashMap<&'static str, Value<'static>> {
+fn options() -> HashMap<&'static str, Variant<'static>> {
     NO_OPTIONS.into()
 }
 
@@ -848,7 +851,9 @@ fn unlock(disks: &Disks, id: &str, question: Box<Question>) -> Result<String, Tr
         let clear = clear.ok_or(Trouble::Given)?;
         match clear {
             Ok(path) => return Ok(path.to_string()),
-            Err(zbus::Error::MethodError(name, ..)) if name.as_str() == format!("{DISKS}.Error.Failed") => {
+            Err(error)
+                if refusal(&error).is_some_and(|(name, _)| name == format!("{DISKS}.Error.Failed")) =>
+            {
                 (page.mark, page.head) = (Mark::Care, wrong.clone());
             }
             Err(error) => return Err(trouble(error)),
@@ -905,9 +910,9 @@ fn tries(words: &[&str]) -> bool {
 }
 
 fn trouble(error: zbus::Error) -> Trouble {
-    if let zbus::Error::MethodError(name, text, _) = &error {
-        let name = name.as_str().rsplit('.').next().unwrap_or_default();
-        if name == "DeviceBusy" || text.as_ref().is_some_and(|text| text.contains("busy")) {
+    if let Some((name, text)) = refusal(&error) {
+        let name = name.rsplit('.').next().unwrap_or_default();
+        if name == "DeviceBusy" || text.is_some_and(|text| text.contains("busy")) {
             return Trouble::Used(Vec::new());
         }
         if name == "NotAuthorizedDismissed" {
@@ -956,7 +961,7 @@ pub mod tests {
         Device { id, key, name, size, sort, place, is_locked: false, is_inner: false, way }
     }
 
-    fn value<'a>(value: impl Into<Value<'a>>) -> OwnedValue {
+    fn value<'a>(value: impl Into<Variant<'a>>) -> OwnedVariant {
         value.into().try_into().unwrap()
     }
 
@@ -964,13 +969,13 @@ pub mod tests {
         format!("/a/{name}").try_into().unwrap()
     }
 
-    fn add(objects: &mut Objects, name: &str, part: &str, values: Vec<(&str, OwnedValue)>) {
+    fn add(objects: &mut Objects, name: &str, part: &str, values: Vec<(&str, OwnedVariant)>) {
         let values = values.into_iter().map(|(name, value)| (name.to_string(), value)).collect();
         objects.entry(path(name)).or_default().insert(format!("{DISKS}.{part}"), values);
     }
 
-    fn on(drive: &str) -> (&'static str, OwnedValue) {
-        ("Drive", value(Value::from(path(drive).into_inner())))
+    fn on(drive: &str) -> (&'static str, OwnedVariant) {
+        ("Drive", value(Variant::from(path(drive).into_inner())))
     }
 
     fn stick(objects: &mut Objects) {
@@ -1044,7 +1049,7 @@ pub mod tests {
                 && locked[1].name == "A B"
                 && locked[0].is_with(&locked[1])
         );
-        let behind = ("CryptoBackingDevice", value(Value::from(path("sdb2").into_inner())));
+        let behind = ("CryptoBackingDevice", value(Variant::from(path("sdb2").into_inner())));
         add(&mut all, "dm0", "Block", vec![on("none"), behind, ("IdLabel", value("secret"))]);
         add(&mut all, "dm0", "Filesystem", vec![("MountPoints", value(vec![b"/media/me/s\0".to_vec()]))]);
         let open = devices(&all);

@@ -95,9 +95,8 @@ fn players() -> (Option<Player>, Vec<(Player, Song)>) {
 
 /// Tells whenever a player comes, goes, or plays something else. It only comes back with an error.
 pub fn hear_changes(tell: &dyn Fn()) -> Result<(), Box<dyn std::error::Error>> {
-    use zbus::blocking::{Connection, MessageIterator, fdo::DBusProxy};
-    let connection = Connection::session()?;
-    let bus = DBusProxy::new(&connection)?;
+    use crate::dbus::{Connection, MessageIterator};
+    let bus = Connection::session()?;
     let rules = [
         "type='signal',interface='org.freedesktop.DBus.Properties',member='PropertiesChanged',\
          path='/org/mpris/MediaPlayer2'",
@@ -107,7 +106,7 @@ pub fn hear_changes(tell: &dyn Fn()) -> Result<(), Box<dyn std::error::Error>> {
     for rule in rules {
         bus.add_match_rule(rule.try_into()?)?;
     }
-    for message in MessageIterator::from(connection) {
+    for message in MessageIterator::from(&bus) {
         let message = message?;
         let header = message.header();
         let member = header.member().map(|member| member.as_str().to_string()).unwrap_or_default();

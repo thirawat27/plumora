@@ -6,6 +6,7 @@
 
 use super::item::{self, Place, Sign, Status};
 use super::wire::{Reader, read};
+use crate::dbus::{self, Connection, MessageIterator, refusal};
 use crate::shell::Shell;
 use crate::worker::Teller;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -13,7 +14,6 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, Weak};
 use std::time::{Duration, Instant};
 use zbus::Message;
-use zbus::blocking::{Connection, MessageIterator, connection};
 use zbus::message::{Builder, Flags, Header, Type};
 use zbus::object_server::SignalEmitter;
 
@@ -84,8 +84,8 @@ fn said(item: &Item) -> String {
 
 /// Begins a call whose answer nobody needs.
 pub fn quiet<'a>(owner: &'a str, path: &'a str, interface: &'a str, member: &'a str) -> Option<Builder<'a>> {
-    let call = Message::method_call(path, member).ok()?.destination(owner).ok()?.interface(interface).ok()?;
-    call.with_flags(Flags::NoReplyExpected).ok()
+    let call = Message::method_call(path, member).destination(owner).interface(interface);
+    Some(call.with_flags(Flags::NO_REPLY_EXPECTED))
 }
 
 /// Asks the bus itself, and waits for the answer.
@@ -173,10 +173,8 @@ pub fn start(teller: Teller) {
 /// Returns whether nobody wants to see signs any more.
 fn run(teller: Teller) -> zbus::Result<bool> {
     let known = Arc::new(OnceLock::new());
-    let bus = connection::Builder::session()?
-        .method_timeout(PATIENCE)
-        .serve_at(PLACE, Watcher(known.clone()))?
-        .build()?;
+    let bus =
+        dbus::Builder::session().method_timeout(PATIENCE).serve_at(PLACE, Watcher(known.clone())).build()?;
     let heard = MessageIterator::from(&bus);
     let (out, waiting) = channel::<Message>();
     let voice = bus.clone();
@@ -343,7 +341,7 @@ impl Service {
 
     fn emit(&self, member: &str, text: Option<&str>) {
         let signal = || {
-            let signal = Message::signal(PLACE, WATCHER, member).ok()?;
+            let signal = Message::signal(PLACE, WATCHER, member);
             match text {
                 Some(text) => signal.build(&(text,)).ok(),
                 None => signal.build(&()).ok(),
@@ -564,7 +562,7 @@ impl Service {
         _ = word.map(|word| self.bus.send(&word));
         let owner = Some(place.owner.as_str());
         let answer = self.bus.call_method(owner, place.path.as_str(), Some(sign.interface), "Activate", &at);
-        !matches!(answer, Err(zbus::Error::MethodError(..)))
+        !answer.is_err_and(|error| refusal(&error).is_some())
     }
 
     /// Gives the program of a sign the word with which it can take the front.

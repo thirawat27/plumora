@@ -12,6 +12,7 @@ mod bars;
 mod bus;
 mod commands;
 mod dates;
+mod dbus;
 mod desk;
 mod door;
 mod drives;

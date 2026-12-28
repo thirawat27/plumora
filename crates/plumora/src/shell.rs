@@ -91,7 +91,7 @@ pub use kept::{keep, keep_in, keep_secret, kept};
 pub use locked::{Deed, Locked, SaverLook, is_bright_above, looks};
 pub use media::{clean, hear_changes};
 use messages::*;
-use motion::{lively, presence};
+use motion::{faded, lively, panel, presence, room};
 pub use overview::Space;
 pub use paper::Output;
 pub use paper::{Painted, Paper, convert, is_bright, is_bright_behind, is_bright_below_icons};
@@ -253,6 +253,8 @@ pub struct Shell {
     /// The programs that are always on the bar.
     pins: Vec<String>,
     choices: Option<choices::Choices>,
+    /// Their lines as they were shown last, for while they go.
+    choice_lines: Vec<choices::Line>,
     pub desk: desk::Desk,
     pub devices: devices::Devices,
     plans: plans::Plans,
@@ -621,14 +623,14 @@ impl Shell {
             View::Extra => ("extra", 16.0.into(), Self::show_extra),
             View::Thing(id) => return self.show_thing(ui, id),
         };
-        let screen = ui.ctx.screen();
+        let screen = room(ui);
         let place = screen.shrink(MARGIN);
         // A little rounder than the windows, which are smaller at their edge.
         let corners = self.style.corners as f32 * 4.0 / 3.0;
         // A bar can be larger than usual, with everything that is on it.
         let zoom = if view == View::Bar { self.bar_now().zoom() } else { 1.0 };
         let glass = self.glass(view, screen.size() * zoom);
-        Panel::new(name, place).corners(corners).padding(padding).show(ui, |ui| {
+        panel(ui, name, place, (corners, padding), |ui| {
             if let Some(glass) = &glass {
                 glass.paint(ui, place, corners);
             }
@@ -673,6 +675,8 @@ impl Shell {
             self.ask_quiet();
             self.listen();
         } else if self.open == Some(View::Settings) {
+            // The last ones can still be on their way out.
+            self.end_settings();
             self.listen();
             self.look_at_devices();
             self.read_settings();
@@ -724,7 +728,7 @@ mod tests {
     use alovira::context::{FrameOutput, Viewport};
     use alovira::input::Event;
 
-    /// Draws a view as the desktop does, without a screen.
+    /// Draws a view that has come as the desktop does, without a screen.
     pub(super) fn frame(shell: &mut Shell, ctx: &mut Context, view: View, events: Vec<Event>) -> FrameOutput {
         let (width, height) = match shell.size(view) {
             (0, height) => (1280, height.max(76)),
@@ -732,7 +736,11 @@ mod tests {
         };
         ctx.theme = theme(shell);
         let size = Viewport::new(vec2(width as f32, height as f32), 1.0);
-        ctx.run(size, 0.0, events, |ctx| Ui::root(ctx, |ui| _ = shell.show(view, ui, false)))
+        // No time goes by here, so that one that moves would never arrive.
+        let still = std::mem::replace(&mut shell.still, true);
+        let output = ctx.run(size, 0.0, events, |ctx| Ui::root(ctx, |ui| _ = shell.show(view, ui, false)));
+        shell.still = still;
+        output
     }
 
     /// One that tells what a screen reader would read.

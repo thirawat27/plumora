@@ -280,7 +280,7 @@ pub mod tests {
     }
 
     fn best_of(list: &[(i32, i32, Vec<u8>)]) -> Option<Image> {
-        let message = zbus::Message::method_call("/", "A").unwrap().build(&(list,)).unwrap();
+        let message = zbus::Message::method_call("/", "A").build(&(list,)).unwrap();
         read(&message, "a(iiay)", best)
     }
 

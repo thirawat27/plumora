@@ -1,14 +1,13 @@
 //! The services on the bus of the session by which programs keep the screen on or the computer awake, such as
 //! while a film plays or a file is copied. The desktop shows who does, and the person can refuse it.
 
+use crate::dbus::{Builder, Connection};
 use crate::lock;
 use crate::power::line;
 use crate::worker::Teller;
 use std::path::Path;
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
-use zbus::blocking::fdo::DBusProxy;
-use zbus::blocking::{Connection, connection};
 use zbus::fdo::{self, RequestNameFlags};
 use zbus::message::Header;
 
@@ -178,6 +177,12 @@ impl Table {
         self.open().allow(process, on);
     }
 
+    /// A film begins, and nobody has told the shell.
+    #[cfg(test)]
+    pub fn play(&self) {
+        self.open().add(":1.7", 7, Wish::Screen, "Film", "It plays");
+    }
+
     /// The screen has locked, or somebody has come back. Many programs want to know.
     pub fn tell_locked(&self, on: bool) {
         let Some(bus) = self.bus.get() else { return };
@@ -240,7 +245,7 @@ fn client(head: &Header<'_>) -> fdo::Result<String> {
 }
 
 async fn process_of(bus: &zbus::Connection, client: &str) -> fdo::Result<u32> {
-    let name = zbus::names::BusName::try_from(client).map_err(zbus::Error::from)?;
+    let name = zbus::names::BusName::try_from(client)?;
     fdo::DBusProxy::new(bus).await?.get_connection_unix_process_id(name).await
 }
 
@@ -335,19 +340,19 @@ pub fn serve(table: Table, teller: Teller) {
 
 fn listen(table: Table, teller: Teller) -> zbus::Result<()> {
     let service = Service { table: table.clone(), teller };
-    let mut bus = connection::Builder::session()?;
+    let mut bus = Builder::session();
     for path in PATHS {
-        bus = bus.serve_at(path, Saver(service.clone()))?;
+        bus = bus.serve_at(path, Saver(service.clone()));
     }
     for path in WORK_PATHS {
-        bus = bus.serve_at(path, Work(service.clone()))?;
+        bus = bus.serve_at(path, Work(service.clone()));
     }
     let bus = bus.build()?;
     // On a connection of its own: signals that wait to be read would keep the calls of programs away.
-    let gone = DBusProxy::new(&Connection::session()?)?.receive_name_owner_changed()?;
+    let gone = Connection::session()?.owner_changes()?;
     for name in [SAVER, WORK, "org.freedesktop.PowerManagement.Inhibit"] {
         // Where another program does it already, this one waits until that has ended.
-        bus.request_name_with_flags(name, RequestNameFlags::ReplaceExisting.into())?;
+        bus.request_name_with_flags(name, RequestNameFlags::REPLACE_EXISTING)?;
     }
     _ = table.bus.set(bus);
     for change in gone {

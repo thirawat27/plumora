@@ -436,8 +436,8 @@ impl Shell {
             _ => 14.0,
         };
         let is_moved = self.things.held.as_ref().is_some_and(|held| held.moves && held.id == id);
-        ui.faded(if is_moved { 0.35 } else { 1.0 }, |ui| {
-            Panel::new("thing", place).corners(CORNERS).padding(padding).show(ui, |ui| {
+        faded(ui, if is_moved { 0.35 } else { 1.0 }, |ui| {
+            panel(ui, "thing", place, (CORNERS, padding.into()), |ui| {
                 if let Some(glass) = &glass {
                     glass.paint(ui, place, CORNERS);
                 }

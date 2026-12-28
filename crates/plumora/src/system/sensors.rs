@@ -4,8 +4,8 @@ use super::pointers::is_inner;
 use super::screens::{screens, set_screens};
 use super::wires::{self, Facts, Service};
 use super::*;
+use crate::dbus::Connection;
 use std::sync::atomic::{AtomicBool, Ordering};
-use zbus::blocking::Connection;
 
 pub const SENSORS: Service = ["net.hadess.SensorProxy", "/net/hadess/SensorProxy", "net.hadess.SensorProxy"];
 
@@ -110,10 +110,10 @@ pub fn is_other_light(before: f32, now: f32) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use zbus::zvariant::{OwnedValue, Value};
+    use zbus::{OwnedVariant, Variant};
 
-    fn facts(facts: &[(&str, Value)]) -> Facts {
-        facts.iter().map(|(name, value)| (name.to_string(), OwnedValue::try_from(value).unwrap())).collect()
+    fn facts(facts: &[(&str, Variant)]) -> Facts {
+        facts.iter().map(|(name, value)| (name.to_string(), OwnedVariant::try_from(value).unwrap())).collect()
     }
 
     #[test]

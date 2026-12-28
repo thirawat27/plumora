@@ -1,10 +1,10 @@
 //! Thunderbolt devices and who lets them in: bolt.
 
 use super::wires::{self, Facts, Service};
+use crate::dbus::Connection;
 use std::path::Path;
-use zbus::blocking::Connection;
+use zbus::OwnedObjectPath;
 use zbus::proxy::MethodFlags;
-use zbus::zvariant::OwnedObjectPath;
 
 pub const BOLT: Service = ["org.freedesktop.bolt", "/org/freedesktop/bolt", "org.freedesktop.bolt1.Manager"];
 const DEVICE: &str = "org.freedesktop.bolt1.Device";
@@ -58,7 +58,7 @@ pub fn is_there() -> bool {
 pub fn devices(bus: &Connection) -> Option<Vec<Thunder>> {
     // The service ends when nobody needs it, and comes again for this question.
     let paths: Vec<OwnedObjectPath> = if is_there() {
-        wires::call_with(bus, BOLT, "ListDevices", MethodFlags::AllowInteractiveAuth, &()).ok()?
+        wires::call_with(bus, BOLT, "ListDevices", MethodFlags::ALLOW_INTERACTIVE_AUTH, &()).ok()?
     } else {
         wires::call(bus, BOLT, "ListDevices", &()).ok()?
     };
@@ -72,7 +72,7 @@ pub fn devices(bus: &Connection) -> Option<Vec<Thunder>> {
 
 /// Lets it in, this time or from now on. The system can ask for the password first.
 pub fn allow(device: &Thunder, always: bool) -> zbus::Result<()> {
-    let (bus, flag) = (wires::patient_bus()?, MethodFlags::AllowInteractiveAuth);
+    let (bus, flag) = (wires::patient_bus()?, MethodFlags::ALLOW_INTERACTIVE_AUTH);
     if always {
         let words = (&device.uid, "auto", "");
         return wires::call_with::<_, OwnedObjectPath>(&bus, BOLT, "EnrollDevice", flag, &words).map(|_| ());
@@ -83,13 +83,13 @@ pub fn allow(device: &Thunder, always: bool) -> zbus::Result<()> {
 /// It has to ask again the next time.
 pub fn forget(device: &Thunder) -> zbus::Result<()> {
     let bus = wires::patient_bus()?;
-    wires::call_with(&bus, BOLT, "ForgetDevice", MethodFlags::AllowInteractiveAuth, &(&device.uid,))
+    wires::call_with(&bus, BOLT, "ForgetDevice", MethodFlags::ALLOW_INTERACTIVE_AUTH, &(&device.uid,))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use zbus::zvariant::{OwnedValue, Value};
+    use zbus::{OwnedVariant, Variant};
 
     #[test]
     fn only_a_stranger_has_to_be_let_in() {
@@ -97,9 +97,9 @@ mod tests {
             let words =
                 [("Type", kind), ("Status", status), ("Vendor", "CalDigit"), ("Name", "TS4\n"), ("Uid", "u")];
             let mut facts: Facts = words
-                .map(|(name, word)| (name.to_string(), OwnedValue::try_from(Value::from(word)).unwrap()))
+                .map(|(name, word)| (name.to_string(), OwnedVariant::try_from(Variant::from(word)).unwrap()))
                 .into();
-            facts.insert("Stored".to_string(), OwnedValue::from(stored));
+            facts.insert("Stored".to_string(), OwnedVariant::from(stored));
             Thunder::of("/d", &facts)
         };
         let new = device("peripheral", "connected", false).unwrap();

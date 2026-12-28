@@ -16,6 +16,7 @@ pub(in crate::shell) enum List {
 }
 
 /// An icon that gets another name.
+#[derive(Clone)]
 pub(in crate::shell) struct Naming {
     item: Item,
     /// What it was, and what it is in the field.
@@ -362,10 +363,7 @@ impl Shell {
     /// Takes over the name in the field, as after a click beside it.
     fn end_naming(&mut self) {
         let new = self.new_name();
-        if !matches!(
-            self.choices.take_if(|choices| matches!(choices, Choices::Name(_))),
-            Some(Choices::Name(_))
-        ) {
+        if !self.put_naming_away() {
             return;
         }
         if let Ok(Some((item, name))) = new {
@@ -375,7 +373,15 @@ impl Shell {
 
     /// The old name stays.
     pub fn leave_naming(&mut self) {
-        self.choices.take_if(|choices| matches!(choices, Choices::Name(_)));
+        self.put_naming_away();
+    }
+
+    /// Whether there was one.
+    fn put_naming_away(&mut self) -> bool {
+        let naming = self.choices.take_if(|choices| matches!(choices, Choices::Name(_)));
+        let Some(Choices::Name(naming)) = naming else { return false };
+        self.desk.named = Some(naming);
+        true
     }
 
     /// Something else is open now, or nothing.

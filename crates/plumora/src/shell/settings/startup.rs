@@ -211,6 +211,10 @@ mod tests {
         frame(&mut shell, &mut ctx, View::Settings, Vec::new());
         frame(&mut shell, &mut ctx, View::Settings, vec![alovira::input::Event::Text("a".to_string())]);
         assert_eq!(shell.settings.search, "a");
+        // Also while the last ones are still on their way out.
+        shell.open = None;
+        shell.toggle(View::Settings);
+        assert!(shell.settings.search.is_empty());
     }
 
     #[test]

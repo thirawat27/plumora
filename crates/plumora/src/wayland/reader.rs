@@ -6,9 +6,9 @@ use crate::access::{request, tree};
 use crate::bars::Edge;
 use crate::shell::told::{self, Ends, Part, focus_of, is_told};
 use accesskit::{ActionHandler, ActionRequest, ActivationHandler, DeactivationHandler, TreeUpdate};
-use accesskit_unix::Adapter;
 use alovira::access::AccessRequest;
 use alovira::input::Key;
+use nexaccess_unix::Adapter;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 /// The news of a view come so long after it, because nobody hears what is there from the start.

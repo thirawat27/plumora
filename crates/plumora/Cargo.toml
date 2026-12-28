@@ -8,8 +8,8 @@ rust-version.workspace = true
 
 [dependencies]
 accesskit = "0.25.2"
-accesskit_unix = "0.24.2"
 alovira = { version = "0.10.0", features = ["unstable", "icons"] }
+nexaccess-unix = "0.3.12"
 png = "0.18.1"
 pollster = "1.0.3"
 raw-window-handle = "0.6.2"
@@ -23,5 +23,4 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging", "uns
 wayland-protocols-misc = { version = "0.3.12", features = ["client"] }
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 xkbcommon-dl = "0.4.2"
-# Alovira brings it already, for screen readers.
-zbus = { version = "5.19.0", default-features = false, features = ["async-io", "blocking-api"] }
+zbus = { version = "6.9.0", default-features = false, features = ["default-rt", "proxy", "service"] }

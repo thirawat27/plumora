@@ -2,11 +2,11 @@
 
 use super::icon::{self, Image};
 use super::wire::{Reader, read};
+use crate::dbus::{Connection, refusal};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use zbus::Message;
-use zbus::blocking::Connection;
 
 const NAME: &str = "com.canonical.dbusmenu";
 
@@ -53,7 +53,7 @@ struct Raw {
 pub fn ask(bus: &Connection, owner: &str, path: &str, parent: i32) -> Option<Vec<Line>> {
     // Some fill a menu only now. Not all know the question.
     if let Err(error) = bus.call_method(Some(owner), path, Some(NAME), "AboutToShow", &(parent,))
-        && !matches!(error, zbus::Error::MethodError(..))
+        && refusal(&error).is_none()
     {
         return None;
     }
@@ -187,26 +187,27 @@ fn tidy(lines: Vec<Line>) -> Vec<Line> {
 
 /// Says that something was done with a line: `opened`, `closed` or `clicked`.
 pub fn event(owner: &str, path: &str, id: i32, what: &str) -> Option<Message> {
-    super::bus::quiet(owner, path, NAME, "Event")?
-        .build(&(id, what, zbus::zvariant::Value::from(0_i32), 0_u32))
-        .ok()
+    super::bus::quiet(owner, path, NAME, "Event")?.build(&(id, what, zbus::Variant::from(0_i32), 0_u32)).ok()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use zbus::zvariant::{StructureBuilder, Value};
+    use zbus::Variant;
+    use zbus::wire::StructureBuilder;
 
-    fn line(id: i32, about: Vec<(&str, Value<'static>)>, below: Vec<Value<'static>>) -> Value<'static> {
-        let about: HashMap<String, Value> =
+    fn line(id: i32, about: Vec<(&str, Variant<'static>)>, below: Vec<Variant<'static>>) -> Variant<'static> {
+        let about: HashMap<String, Variant> =
             about.into_iter().map(|(name, value)| (name.to_string(), value)).collect();
-        Value::from(StructureBuilder::new().add_field(id).add_field(about).add_field(below).build().unwrap())
+        Variant::from(
+            StructureBuilder::new().add_field(id).add_field(about).add_field(below).build().unwrap(),
+        )
     }
 
-    fn read_lines(below: Vec<Value<'static>>) -> Option<Vec<Raw>> {
-        let about: HashMap<String, Value> =
-            HashMap::from([("children-display".into(), Value::from("submenu"))]);
-        let message = Message::method_call("/", "A").unwrap().build(&(7_u32, (0_i32, about, below))).unwrap();
+    fn read_lines(below: Vec<Variant<'static>>) -> Option<Vec<Raw>> {
+        let about: HashMap<String, Variant> =
+            HashMap::from([("children-display".into(), Variant::from("submenu"))]);
+        let message = Message::method_call("/", "A").build(&(7_u32, (0_i32, about, below))).unwrap();
         read(&message, "u(ia{sv}av)", lines)
     }
 
@@ -235,9 +236,10 @@ mod tests {
 
     #[test]
     fn a_menu_with_nonsense_is_what_can_be_read_of_it() {
-        let wrong = vec![("label", Value::from(5_i32)), ("enabled", "no".into()), ("icon-data", "x".into())];
+        let wrong =
+            vec![("label", Variant::from(5_i32)), ("enabled", "no".into()), ("icon-data", "x".into())];
         let lines =
-            read_lines(vec![Value::from("x"), Value::from(3_u8), line(1, wrong, Vec::new())]).unwrap();
+            read_lines(vec![Variant::from("x"), Variant::from(3_u8), line(1, wrong, Vec::new())]).unwrap();
         assert_eq!(lines.len(), 1);
         assert_eq!(lines[0].line, Line { id: 1, ..Default::default() });
         let many = (0..5000).map(|id| line(id, Vec::new(), Vec::new())).collect();

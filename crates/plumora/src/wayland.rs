@@ -564,7 +564,8 @@ impl Desktop {
         self.shell.follow_extras();
         self.follow_things(handle);
         if self.shell.open != Some(View::Settings) {
-            self.shell.end_settings();
+            let is_seen = self.panes.iter().any(|pane| pane.spot.view == View::Settings);
+            if is_seen { self.shell.rest_settings() } else { self.shell.end_settings() }
         }
         self.shell.rest_networks();
         self.shell.rest_meter();

@@ -4,7 +4,7 @@
 <p align="center"><b><a href="https://thirawat27.github.io/plumora/">Try it in the browser</a></b></p>
 <p align="center">Made by <a href="https://github.com/thirawat27">Thirawat27</a> · The desktop of <a href="https://github.com/thirawat27/undora-os">Undora OS</a></p>
 
-![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode and the accent color](docs/screenshots/tour.webp)
+![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode, the accent color and the bar at another edge](docs/screenshots/tour.webp)
 
 > [!NOTE]
 > Plumora has been tested in virtual machines only, never on a real computer.

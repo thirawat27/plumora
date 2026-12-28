@@ -359,14 +359,14 @@ impl Shell {
                 let (by, down) = (edge as f32 * 10.0, if is_above { 1.0 } else { -1.0 } * edge as f32 * EDGE);
                 let below =
                     rect(place.min.x + by, place.min.y + down, place.width() - 2.0 * by, place.height());
-                Panel::new(("below", card.message.id, edge), below).corners(corners).show(ui, |ui| {
+                panel(ui, ("below", card.message.id, edge), below, (corners, 14.0.into()), |ui| {
                     if let Some(glass) = &behind {
                         glass.part_of(screen, below).paint(ui, below, corners);
                     }
                     rim(ui, below, corners, shell.dark);
                 });
             }
-            Panel::new(("popup", card.message.id), place).corners(corners).padding(PADDING).show(ui, |ui| {
+            panel(ui, ("popup", card.message.id), place, (corners, PADDING.into()), |ui| {
                 if let Some(glass) = &glass {
                     glass.paint(ui, place, corners);
                 }
@@ -378,7 +378,7 @@ impl Shell {
                 shell.show_card_of(ui, place, corners, card, look);
             });
         };
-        ui.faded(there.clamp(0.0, 1.0), |ui| {
+        faded(ui, there, |ui| {
             if away.abs() < 0.5 {
                 draw(self, ui);
             } else {
@@ -539,7 +539,7 @@ mod tests {
 
     #[test]
     fn the_stack_leaves_most_of_the_screen_free() {
-        let mut shell = Shell { screen: (1024, 768), ..Default::default() };
+        let mut shell = Shell { language: Language::new(0), screen: (1024, 768), ..Default::default() };
         shell.popups.seconds = 6;
         shell.notices.list = (1..=12).map(|id| message(id, &id.to_string())).collect();
         shell.follow_notices();

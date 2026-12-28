@@ -3,13 +3,13 @@
 
 use super::media::{PLACE, PLAYER, Player, START, file_path};
 use super::*;
+use crate::dbus::{Connection, MessageIterator};
 use serde_json::Value;
 use std::io::Write;
 use std::process::{Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use zbus::MatchRule;
-use zbus::blocking::{Connection, MessageIterator, fdo::DBusProxy};
 use zbus::message::Type;
 
 /// The line below the card, with the position and what is beside it, and the one with the players.
@@ -130,12 +130,11 @@ struct Ears {
 /// Tells of every change of a player. It ends with the first one after which nobody wants to hear more.
 fn listen(ears: &Mutex<Ears>, tell: impl Fn() -> bool) -> zbus::Result<()> {
     let bus = Connection::session()?;
-    let names = DBusProxy::new(&bus)?;
     let signals = || MatchRule::builder().msg_type(Type::Signal);
-    names.add_match_rule(signals().path(PLACE)?.build())?;
+    bus.add_match_rule(signals().path(PLACE).build()?)?;
     let space = START.trim_end_matches('.');
-    let owners = signals().sender("org.freedesktop.DBus")?.member("NameOwnerChanged")?;
-    names.add_match_rule(owners.arg0ns(space)?.build())?;
+    let owners = signals().sender("org.freedesktop.DBus").member("NameOwnerChanged");
+    bus.add_match_rule(owners.arg0ns(space).build()?)?;
     for message in MessageIterator::from(&bus) {
         let message = message?;
         let header = message.header();

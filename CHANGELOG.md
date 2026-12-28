@@ -3,6 +3,22 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## 0.2.1
+
+- The start menu and every other panel moved inside of themselves for a moment while they opened: the frame stood still and what is
+  in it was laid out anew with every picture. Now a panel comes and goes as one piece
+- Panels, messages and things on the desktop fade as they come and go. They stayed solid until their last picture
+- The settings, the question before logging out or shutting down, the menus of the right mouse button and the field for the name of
+  an icon went empty as soon as they closed, and only then faded away. Now they fade with everything that they show
+- `plumora extension on` and `plumora extension remove` right after the files of an extension had come did nothing and said nothing.
+  Now they wait until the desktop knows the extension
+- The computer could go to sleep although a film played or a file was copied, if that had begun just before while the desktop was busy.
+  After the film it then stayed awake. The desktop looks now who needs the computer at the moment when it would sleep
+- All libraries are the newest ones. `zbus`, the one for D-Bus, went from version 5 to 6, which has no known fault (RUSTSEC-2026-0724
+  was in the one before)
+- `nexaccess` speaks to screen readers instead of `accesskit_unix`, which still needs the older `zbus` and three libraries that nobody
+  maintains any more. So there is only one `zbus` in the desktop
+
 ## 0.2.0
 
 - What opens at the bar, messages, the names of signs and the small pictures of windows no longer jump or flicker when they

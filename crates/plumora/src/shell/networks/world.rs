@@ -5,9 +5,9 @@ use super::service::Failure;
 use super::*;
 use std::cmp::Reverse;
 use std::collections::BTreeMap;
-use zbus::zvariant::{OwnedValue, Value};
+use zbus::{OwnedVariant, Variant};
 
-pub(super) type Values = HashMap<String, OwnedValue>;
+pub(super) type Values = HashMap<String, OwnedVariant>;
 /// Everything that an object has, by the names of its interfaces.
 pub(super) type Interfaces = HashMap<String, Values>;
 
@@ -232,50 +232,50 @@ pub(super) struct Lists {
     pub page: String,
 }
 
-fn inner<'a>(value: &'a Value<'a>) -> &'a Value<'a> {
-    if let Value::Value(value) = value { value } else { value }
+fn inner<'a>(value: &'a Variant<'a>) -> &'a Variant<'a> {
+    if let Variant::Variant(value) = value { value } else { value }
 }
 
-fn number(value: &Value) -> Option<u32> {
+fn number(value: &Variant) -> Option<u32> {
     match inner(value) {
-        Value::U8(number) => Some(u32::from(*number)),
-        Value::U16(number) => Some(u32::from(*number)),
-        Value::U32(number) => Some(*number),
-        Value::I32(number) => u32::try_from(*number).ok(),
+        Variant::U8(number) => Some(u32::from(*number)),
+        Variant::U16(number) => Some(u32::from(*number)),
+        Variant::U32(number) => Some(*number),
+        Variant::I32(number) => u32::try_from(*number).ok(),
         _ => None,
     }
 }
 
-fn time(value: &Value) -> Option<i64> {
+fn time(value: &Variant) -> Option<i64> {
     match inner(value) {
-        Value::I64(number) => Some(*number),
+        Variant::I64(number) => Some(*number),
         other => number(other).map(i64::from),
     }
 }
 
-fn flag(value: &Value) -> Option<bool> {
-    if let Value::Bool(is_on) = inner(value) { Some(*is_on) } else { None }
+fn flag(value: &Variant) -> Option<bool> {
+    if let Variant::Bool(is_on) = inner(value) { Some(*is_on) } else { None }
 }
 
-pub(super) fn text(value: &Value) -> Option<String> {
+pub(super) fn text(value: &Variant) -> Option<String> {
     const LONGEST: usize = 1024;
     let text = match inner(value) {
-        Value::Str(text) => text.as_str(),
-        Value::ObjectPath(path) => path.as_str(),
+        Variant::Str(text) => text.as_str(),
+        Variant::ObjectPath(path) => path.as_str(),
         _ => return None,
     };
     Some(text.chars().take(LONGEST).collect())
 }
 
 /// The name of a network, which are bytes. It has 32 of them at most.
-fn bytes(value: &Value) -> Option<Vec<u8>> {
-    let Value::Array(bytes) = inner(value) else { return None };
-    let byte = |value: &Value| if let Value::U8(byte) = value { Some(*byte) } else { None };
+fn bytes(value: &Variant) -> Option<Vec<u8>> {
+    let Variant::Array(bytes) = inner(value) else { return None };
+    let byte = |value: &Variant| if let Variant::U8(byte) = value { Some(*byte) } else { None };
     bytes.inner().iter().take(32).map(byte).collect()
 }
 
-fn paths(value: &Value) -> Option<Vec<String>> {
-    let Value::Array(paths) = inner(value) else { return None };
+fn paths(value: &Variant) -> Option<Vec<String>> {
+    let Variant::Array(paths) = inner(value) else { return None };
     Some(paths.inner().iter().take(MOST).filter_map(text).collect())
 }
 
@@ -707,12 +707,12 @@ pub(super) mod tests {
 
     const RADIO: &str = "/radio";
 
-    pub fn values<const N: usize>(values: [(&str, Value<'static>); N]) -> Values {
+    pub fn values<const N: usize>(values: [(&str, Variant<'static>); N]) -> Values {
         values.into_iter().map(|(key, value)| (key.to_string(), value.try_into().unwrap())).collect()
     }
 
-    fn path(path: &'static str) -> Value<'static> {
-        zbus::zvariant::ObjectPath::try_from(path).unwrap().into()
+    fn path(path: &'static str) -> Variant<'static> {
+        zbus::ObjectPath::try_from(path).unwrap().into()
     }
 
     /// A point of the radio: its name, its flags for WPA2 and WPA3, and how strong it is.
@@ -720,10 +720,10 @@ pub(super) mod tests {
         let place = format!("/point/{number}");
         let point = values([
             ("Ssid", name.to_vec().into()),
-            ("Flags", Value::from(u32::from(flags != 0))),
-            ("RsnFlags", Value::from(flags)),
-            ("Mode", Value::from(2_u32)),
-            ("Strength", Value::from(strength)),
+            ("Flags", Variant::from(u32::from(flags != 0))),
+            ("RsnFlags", Variant::from(flags)),
+            ("Mode", Variant::from(2_u32)),
+            ("Strength", Variant::from(strength)),
         ]);
         world.apply(&place, "org.freedesktop.NetworkManager.AccessPoint", &point);
         world.devices.get_mut(RADIO).unwrap().points.push(place);

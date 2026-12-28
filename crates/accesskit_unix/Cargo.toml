@@ -1,0 +1,17 @@
+# In the place of `accesskit_unix`, which Alovira brings with its windows and which needs zbus 5. The desktop
+# speaks to screen readers with `nexaccess-unix`, and so there is only one of them, and one zbus.
+# From https://github.com/thirawat27/nexaccess, `shim/accesskit_unix`.
+[package]
+name = "accesskit_unix"
+description = "Gives nexaccess-unix the name of accesskit_unix"
+version = "0.24.2"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[features]
+default = ["async-io"]
+async-io = ["nexaccess-unix/async-io"]
+
+[target.'cfg(all(unix, not(any(target_vendor = "apple", target_os = "android"))))'.dependencies]
+nexaccess-unix = { version = "0.3.12", default-features = false }

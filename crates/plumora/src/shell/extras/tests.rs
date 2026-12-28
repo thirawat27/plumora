@@ -322,3 +322,37 @@ fn all_that_extensions_show_can_be_heard_and_reached() {
         );
     }
 }
+
+#[test]
+fn a_word_for_one_that_has_just_come_waits_until_it_is_known() {
+    let mut shell = shell("", vec![Right::Search]);
+    shell.extras.choices.get_mut(ID).unwrap().on = false;
+    let there = std::mem::take(&mut shell.extras.all);
+    shell.wish_extra(ID, true);
+    assert!(!shell.is_extra_on(ID));
+    shell.take_installed(there.clone());
+    assert!(shell.is_extra_on(ID));
+    // It was meant once, and not for one that comes later.
+    shell.wish_extra("org.example.other", true);
+    shell.take_installed(there.clone());
+    let mut other = there.clone();
+    other[0].id = "org.example.other".to_string();
+    shell.take_installed(other);
+    assert!(!shell.is_extra_on("org.example.other"));
+    // The last word counts.
+    shell.extras.all.clear();
+    shell.wish_extra(ID, true);
+    shell.wish_extra(ID, false);
+    shell.take_installed(there);
+    assert!(!shell.is_extra_on(ID));
+}
+
+#[test]
+fn one_that_has_just_come_can_be_removed() {
+    let mut shell = shell("", vec![Right::Search]);
+    let there = std::mem::take(&mut shell.extras.all);
+    shell.remove_extra(ID);
+    shell.take_installed(there);
+    assert!(shell.extras.all.is_empty());
+    assert!(!shell.extras.choices.contains_key(ID));
+}

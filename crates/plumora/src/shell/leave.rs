@@ -53,6 +53,8 @@ pub(super) struct Leave {
 #[derive(Default)]
 pub struct Leaving {
     now: Option<Leave>,
+    /// The last one, whose dialog looks as it was while it goes.
+    gone: Option<Leave>,
     /// Counts the steps, so that what was meant for an earlier one does nothing.
     turn: u64,
     ways: Ways,
@@ -103,6 +105,11 @@ impl End {
 impl Shell {
     pub(super) fn is_leaving(&self) -> bool {
         self.leaving.now.is_some()
+    }
+
+    /// What the dialog shows.
+    fn shown_leave(&self) -> Option<&Leave> {
+        self.leaving.now.as_ref().or(self.leaving.gone.as_ref())
     }
 
     /// Asks what else is possible, before somebody can want it.
@@ -220,7 +227,9 @@ impl Shell {
     }
 
     fn stay(&mut self) {
-        self.leaving.now = None;
+        if let Some(leave) = self.leaving.now.take() {
+            self.leaving.gone = Some(leave);
+        }
         self.leaving.turn += 1;
         if self.open == Some(View::Leave) {
             self.open = None;
@@ -239,7 +248,7 @@ impl Shell {
 
     fn links(&self) -> Vec<Link> {
         let ways = &self.leaving.ways;
-        let Some(Leave { end, step: Step::Asking(_), .. }) = &self.leaving.now else { return Vec::new() };
+        let Some(Leave { end, step: Step::Asking(_), .. }) = self.shown_leave() else { return Vec::new() };
         match end {
             End::LogOut => ways.others.then_some(Link::Switch).into_iter().collect(),
             End::Restart => {
@@ -251,7 +260,7 @@ impl Shell {
     }
 
     pub(super) fn leave_size(&self) -> (f32, f32) {
-        let rows = match self.leaving.now.as_ref().map(|leave| &leave.step) {
+        let rows = match self.shown_leave().map(|leave| &leave.step) {
             Some(Step::Held(holders)) => holders.len(),
             Some(Step::Open) => self.windows.len(),
             _ => 0,
@@ -259,17 +268,17 @@ impl Shell {
         let list = if rows == 0 { 0.0 } else { rows.min(MOST) as f32 * ROW + rest_height(rows) };
         let links = self.links().len();
         let links = if links == 0 { 0.0 } else { links as f32 * LINK + 18.0 };
-        let is_going = self.leaving.now.as_ref().is_some_and(|leave| leave.step == Step::Going);
+        let is_going = self.shown_leave().is_some_and(|leave| leave.step == Step::Going);
         let buttons = if is_going { 0.0 } else { 14.0 + BUTTONS };
         (WIDTH, 2.0 * 24.0 + HEAD + list + buttons + links)
     }
 
     pub(super) fn name_of_leave(&self) -> String {
-        self.leaving.now.as_ref().map_or(String::new(), |leave| self.say(leave.end.face().2).to_string())
+        self.shown_leave().map_or(String::new(), |leave| self.say(leave.end.face().2).to_string())
     }
 
     pub(super) fn show_leave(&mut self, ui: &mut Ui) {
-        let Some(leave) = &self.leaving.now else { return };
+        let Some(leave) = self.shown_leave() else { return };
         let (end, step) = (leave.end, leave.step.clone());
         let area = ui.area();
         let (icon, name, question) = end.face();

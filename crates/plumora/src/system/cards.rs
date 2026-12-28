@@ -1,8 +1,8 @@
 //! The graphics cards of a computer with two of them: switcheroo-control.
 
 use super::wires::{self, Service};
-use zbus::blocking::Connection;
-use zbus::zvariant::{Array, Dict, Value};
+use crate::dbus::Connection;
+use zbus::{Array, Dict, Variant};
 
 pub const SWITCH: Service =
     ["net.hadess.SwitcherooControl", "/net/hadess/SwitcherooControl", "net.hadess.SwitcherooControl"];
@@ -25,11 +25,11 @@ pub fn cards(bus: &Connection) -> Vec<Card> {
     if all.len() > 1 { all } else { Vec::new() }
 }
 
-fn read(value: &Value) -> Vec<Card> {
-    let Value::Array(all) = value else { return Vec::new() };
+fn read(value: &Variant) -> Vec<Card> {
+    let Variant::Array(all) = value else { return Vec::new() };
     all.iter()
         .take(8)
-        .filter_map(|card| if let Value::Dict(card) = card { read_card(card) } else { None })
+        .filter_map(|card| if let Variant::Dict(card) = card { read_card(card) } else { None })
         .collect()
 }
 
@@ -69,9 +69,13 @@ mod tests {
     use super::*;
     use std::collections::HashMap;
 
-    fn card(name: &str, [usual, strong]: [bool; 2], environment: &[&str]) -> HashMap<String, Value<'static>> {
+    fn card(
+        name: &str,
+        [usual, strong]: [bool; 2],
+        environment: &[&str],
+    ) -> HashMap<String, Variant<'static>> {
         HashMap::from([
-            ("Name".to_string(), Value::from(name.to_string())),
+            ("Name".to_string(), Variant::from(name.to_string())),
             ("Default".to_string(), usual.into()),
             ("Discrete".to_string(), strong.into()),
             (
@@ -81,15 +85,15 @@ mod tests {
         ])
     }
 
-    fn found(cards: Vec<HashMap<String, Value<'static>>>) -> Option<Vec<(String, String)>> {
-        fast_card(&read(&Value::from(cards))).map(|card| card.environment.clone())
+    fn found(cards: Vec<HashMap<String, Variant<'static>>>) -> Option<Vec<(String, String)>> {
+        fast_card(&read(&Variant::from(cards))).map(|card| card.environment.clone())
     }
 
     #[test]
     fn the_fast_card_is_the_other_one() {
         let usual = card("Intel UHD Graphics", [true, false], &["DRI_PRIME", "pci-0000_00_02_0"]);
         let words = ["__NV_PRIME_RENDER_OFFLOAD", "1", "__GLX_VENDOR_LIBRARY_NAME", "nvidia", "x"];
-        let all = read(&Value::from(vec![usual, card("NVIDIA RTX", [false, false], &words)]));
+        let all = read(&Variant::from(vec![usual, card("NVIDIA RTX", [false, false], &words)]));
         assert_eq!(
             all.iter().map(|card| (&card.name[..], card.is_usual)).collect::<Vec<_>>(),
             [("Intel UHD Graphics", true), ("NVIDIA RTX", false),]
@@ -98,7 +102,7 @@ mod tests {
         let pairs = pairs.map(|(name, value)| (name.to_string(), value.to_string()));
         assert_eq!(fast_card(&all).unwrap().environment, pairs);
         assert_eq!(fast_card(&all[..1]), None);
-        assert!(read(&Value::from(3)).is_empty() && read(&Value::from(vec![1, 2])).is_empty());
+        assert!(read(&Variant::from(3)).is_empty() && read(&Variant::from(vec![1, 2])).is_empty());
     }
 
     #[test]
@@ -118,7 +122,7 @@ mod tests {
         for words in [&["A"][..], &[], &["", "x"], &["A=B", "x"], &["A", "x\0"]] {
             assert_eq!(found(vec![card("a", [false, true], words)]), None, "{words:?}");
         }
-        let odd = HashMap::from([("Environment".to_string(), Value::from(3))]);
+        let odd = HashMap::from([("Environment".to_string(), Variant::from(3))]);
         assert_eq!(found(vec![odd]), None);
     }
 }

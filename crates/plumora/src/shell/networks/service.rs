@@ -9,15 +9,15 @@
 use super::super::media::clean;
 use super::world::{Interfaces, Known, Link, MANAGER, Values, World, text};
 use super::*;
+use crate::dbus::{Builder, Connection, MessageIterator, refusal};
 use crate::worker::Teller;
-use std::num::NonZeroU32;
+use std::num::{NonZeroU32, NonZeroUsize};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
-use zbus::blocking::{Connection, MessageIterator, connection::Builder};
 use zbus::export::serde::Serialize;
 use zbus::message::{Flags, Message, Type};
-use zbus::zvariant::{DynamicType, OwnedObjectPath, Value};
+use zbus::{DynamicType, OwnedObjectPath, Variant};
 
 const BUS: &str = "org.freedesktop.DBus";
 const ROOT: &str = "/org/freedesktop";
@@ -34,7 +34,7 @@ const CANCELED: &str = "org.freedesktop.NetworkManager.SecretAgent.UserCanceled"
 /// meanwhile.
 const PATIENCE: Duration = Duration::from_secs(40);
 /// So many messages can wait to be heard.
-const QUEUE: usize = 1024;
+const QUEUE: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
 
 /// Text that nobody needs any more after its use, so that it does not stay in the memory.
 #[derive(Clone, Default)]
@@ -81,12 +81,12 @@ pub(super) enum Failure {
 
 impl Failure {
     fn of(error: &zbus::Error) -> Self {
-        let name = match error {
-            zbus::Error::MethodError(name, ..) => name.as_str(),
-            zbus::Error::InputOutput(_) => return Self::Silent,
+        let name = match (refusal(error), error) {
+            (Some((name, _)), _) => name,
+            (_, zbus::Error::InputOutput(_)) => return Self::Silent,
             _ => return Self::Other,
         };
-        match name.rsplit('.').next().unwrap_or(name) {
+        match name.rsplit('.').next().unwrap_or_default() {
             "PermissionDenied" | "AccessDenied" | "NotAuthorized" | "AuthFailed" => Self::NotAllowed,
             "ServiceUnknown" | "NameHasNoOwner" | "NoReply" | "Timeout" | "TimedOut" | "Disconnected" => {
                 Self::Silent
@@ -192,7 +192,7 @@ struct Listener<'a> {
 
 /// Until the bus has ended.
 fn listen(service: &Service, teller: &Teller) -> zbus::Result<()> {
-    let bus = Builder::system()?.max_queued(QUEUE).method_timeout(PATIENCE).build()?;
+    let bus = Builder::system().max_queued(QUEUE).method_timeout(PATIENCE).build()?;
     let messages = MessageIterator::from(&bus);
     let properties = |part: &str| {
         format!("type='signal',sender='{MANAGER}',interface='{BUS}.Properties',arg0='{MANAGER}{part}'")
@@ -229,9 +229,9 @@ impl Listener<'_> {
     fn ask(&mut self, place: [&str; 4], body: &(impl Serialize + DynamicType), what: Asked) {
         let [service, path, interface, method] = place;
         let send = || {
-            let call = Message::method_call(path, method)?.destination(service)?.interface(interface)?;
+            let call = Message::method_call(path, method).destination(service).interface(interface);
             // Whoever has no NetworkManager running wants it so.
-            let call = call.with_flags(Flags::NoAutoStart)?.build(body)?;
+            let call = call.with_flags(Flags::NO_AUTO_START).build(body)?;
             self.bus.send(&call)?;
             Ok::<_, zbus::Error>(call.primary_header().serial_num())
         };
@@ -490,7 +490,7 @@ fn fields(settings: &Interfaces, service: &str, part: &str, hints: &[String]) ->
         _ => "password",
     };
     let data = settings.get("vpn").and_then(|vpn| vpn.get("data"));
-    let Some(Value::Dict(data)) = data.map(|value| &**value) else { return vec![usual.to_string()] };
+    let Some(Variant::Dict(data)) = data.map(|value| &**value) else { return vec![usual.to_string()] };
     // The one who made the connection has said of each password that it is asked for: 1 or 2.
     let asked = data.iter().filter_map(|(key, value)| {
         let (key, value) = (text(key)?, text(value)?);
@@ -532,7 +532,7 @@ pub(super) struct Begun {
     pub made: Option<String>,
 }
 
-type Part<'a> = HashMap<&'a str, Value<'a>>;
+type Part<'a> = HashMap<&'a str, Variant<'a>>;
 
 impl Service {
     pub fn look(&self) -> MutexGuard<'_, Inside> {
@@ -554,7 +554,7 @@ impl Service {
         let bus = open(&self.bus).clone().ok_or(Failure::Silent)?;
         bus.call_method(Some(MANAGER), path, Some(interface), method, body).map_err(|error| {
             // Its words can have the name of a network in them, but never a password.
-            if let zbus::Error::MethodError(name, ..) = &error {
+            if let Some((name, _)) = refusal(&error) {
                 eprintln!("{method}: {name}");
             } else {
                 eprintln!("{method}: no answer");
@@ -564,7 +564,7 @@ impl Service {
     }
 
     fn set(&self, path: &str, interface: &str, name: &str, value: bool) -> Result<(), Failure> {
-        let body = (interface, name, Value::from(value));
+        let body = (interface, name, Variant::from(value));
         self.call(path, "org.freedesktop.DBus.Properties", "Set", &body).map(drop)
     }
 
@@ -576,7 +576,7 @@ impl Service {
     pub fn search(&self, device: &str) {
         let Some(bus) = open(&self.bus).clone() else { return };
         let (radio, body) =
-            ("org.freedesktop.NetworkManager.Device.Wireless", (HashMap::<&str, Value>::new(),));
+            ("org.freedesktop.NetworkManager.Device.Wireless", (HashMap::<&str, Variant>::new(),));
         _ = bus.call_method(Some(MANAGER), device, Some(radio), "RequestScan", &body);
     }
 
@@ -600,7 +600,7 @@ impl Service {
             && !self.is_for_all()
             && let Some(connection) = parts.get_mut("connection")
         {
-            connection.insert("permissions", Value::from(vec![format!("user:{name}:")]));
+            connection.insert("permissions", Variant::from(vec![format!("user:{name}:")]));
         }
         let body = (parts, path(device)?, path(point)?);
         let answer = self.call(PLACE, MANAGER, "AddAndActivateConnection", &body)?;
@@ -641,8 +641,8 @@ impl Service {
         const PART: &str = "802-11-wireless-security";
         let answer = self.call(connection, SAVED, "GetSettings", &())?;
         let settings = answer.body().deserialize::<Interfaces>().map_err(|_| Failure::Silent)?;
-        let (new, kept) = (Value::from(secret.0.as_str()), Value::from(0_u32));
-        let mut parts: HashMap<&str, HashMap<&str, &Value>> = settings
+        let (new, kept) = (Variant::from(secret.0.as_str()), Variant::from(0_u32));
+        let mut parts: HashMap<&str, HashMap<&str, &Variant>> = settings
             .iter()
             .map(|(name, values)| {
                 (name.as_str(), values.iter().map(|(key, value)| (key.as_str(), &**value)).collect())
@@ -690,9 +690,9 @@ impl Service {
                 let words = question.fields.iter().map(String::as_str);
                 let words = words.zip(secrets.iter().map(|secret| secret.0.as_str()));
                 let part: Part = if question.part == "vpn" {
-                    HashMap::from([("secrets", Value::from(words.collect::<HashMap<_, _>>()))])
+                    HashMap::from([("secrets", Variant::from(words.collect::<HashMap<_, _>>()))])
                 } else {
-                    words.map(|(name, secret)| (name, Value::from(secret))).collect()
+                    words.map(|(name, secret)| (name, Variant::from(secret))).collect()
                 };
                 bus.reply(&header, &(HashMap::from([(question.part.as_str(), part)]),))
             }
@@ -709,21 +709,21 @@ fn path(text: &str) -> Result<OwnedObjectPath, Failure> {
 
 /// What NetworkManager has to know about a new network. It finds out the rest.
 fn new_network<'a>(ssid: &'a [u8], way: &'a Way, is_hidden: bool) -> HashMap<&'a str, Part<'a>> {
-    let mut wifi = HashMap::from([("ssid", Value::from(ssid)), ("mode", "infrastructure".into())]);
+    let mut wifi = HashMap::from([("ssid", Variant::from(ssid)), ("mode", "infrastructure".into())]);
     if is_hidden {
         wifi.insert("hidden", true.into());
     }
     let connection = HashMap::from([
-        ("id", Value::from(super::world::readable(ssid))),
+        ("id", Variant::from(super::world::readable(ssid))),
         ("type", "802-11-wireless".into()),
     ]);
     let mut parts = HashMap::from([("connection", connection), ("802-11-wireless", wifi)]);
     let guard = match way {
         Way::Nothing => return parts,
-        Way::Veiled => HashMap::from([("key-mgmt", Value::from("owe"))]),
+        Way::Veiled => HashMap::from([("key-mgmt", Variant::from("owe"))]),
         // The first one takes WPA3 too, where the network has both.
         Way::Password { secret, is_newest } => HashMap::from([
-            ("key-mgmt", Value::from(if *is_newest { "sae" } else { "wpa-psk" })),
+            ("key-mgmt", Variant::from(if *is_newest { "sae" } else { "wpa-psk" })),
             ("psk", secret.0.as_str().into()),
         ]),
     };
@@ -736,19 +736,19 @@ fn new_hotspot<'a>(name: &'a str, secret: &'a Secret) -> HashMap<&'a str, Part<'
         (
             "connection",
             HashMap::from([
-                ("id", Value::from("Hotspot")),
+                ("id", Variant::from("Hotspot")),
                 ("type", "802-11-wireless".into()),
                 // It is there when somebody wants it, and not after every start.
                 ("autoconnect", false.into()),
             ]),
         ),
-        ("802-11-wireless", HashMap::from([("ssid", Value::from(name.as_bytes())), ("mode", "ap".into())])),
+        ("802-11-wireless", HashMap::from([("ssid", Variant::from(name.as_bytes())), ("mode", "ap".into())])),
         (
             "802-11-wireless-security",
-            HashMap::from([("key-mgmt", Value::from("wpa-psk")), ("psk", secret.0.as_str().into())]),
+            HashMap::from([("key-mgmt", Variant::from("wpa-psk")), ("psk", secret.0.as_str().into())]),
         ),
-        ("ipv4", HashMap::from([("method", Value::from("shared"))])),
-        ("ipv6", HashMap::from([("method", Value::from("ignore"))])),
+        ("ipv4", HashMap::from([("method", Variant::from("shared"))])),
+        ("ipv6", HashMap::from([("method", Variant::from("ignore"))])),
     ])
 }
 
@@ -766,7 +766,7 @@ pub(super) mod tests {
     use super::super::world::tests::values;
     use super::*;
 
-    fn text(text: &str) -> Value<'static> {
+    fn text(text: &str) -> Variant<'static> {
         text.to_string().into()
     }
 
@@ -800,7 +800,7 @@ pub(super) mod tests {
         let all = settings("org.freedesktop.NetworkManager.openvpn", &[]);
         let hints = vec!["x-vpn-message:Hello\u{202e} there\n".to_string()];
         let body = (all, path("/known/1").unwrap(), part, hints, flags);
-        Message::method_call("/", "GetSecrets").unwrap().build(&body).unwrap()
+        Message::method_call("/", "GetSecrets").build(&body).unwrap()
     }
 
     /// The question of a VPN for its password.
@@ -814,7 +814,7 @@ pub(super) mod tests {
         assert_eq!((asked.text.as_str(), asked.connection.as_str()), ("Hello there", "/known/1"));
         assert!(matches!(question(&call("vpn", 0)), Err(None)));
         assert!(matches!(question(&call("802-11-wireless-security", 5)), Err(None)));
-        let wrong = Message::method_call("/", "GetSecrets").unwrap().build(&"x").unwrap();
+        let wrong = Message::method_call("/", "GetSecrets").build(&"x").unwrap();
         assert!(matches!(question(&wrong), Err(None)));
     }
 
@@ -825,9 +825,9 @@ pub(super) mod tests {
         assert_eq!(Failure::read(17, true), Failure::NoAddress);
         assert_eq!(Failure::read(53, true), Failure::TooFar);
         assert_eq!(Failure::read(u32::MAX, true), Failure::Other);
-        let call = Message::method_call("/", "X").unwrap().build(&()).unwrap();
+        let call = Message::method_call("/", "X").build(&()).unwrap();
         let of = |name: &'static str| {
-            Failure::of(&zbus::Error::MethodError(name.try_into().unwrap(), None, call.clone()))
+            Failure::of(&Message::error(&call.header(), name).build(&()).unwrap().into())
         };
         assert_eq!(of("org.freedesktop.NetworkManager.PermissionDenied"), Failure::NotAllowed);
         assert_eq!(of("org.freedesktop.DBus.Error.ServiceUnknown"), Failure::Silent);

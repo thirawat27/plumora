@@ -1,14 +1,15 @@
 //! What UPower and logind say about the energy: the batteries, also those of a mouse or a headset, the light
 //! below the keys, and in which ways the computer can sleep. UPower tells by itself when something changes.
 
+use crate::dbus::{Builder, Connection, MessageIterator};
 use crate::worker::Teller;
 use std::collections::HashMap;
 use std::path::Path;
 use std::sync::mpsc::sync_channel;
 use std::time::Duration;
-use zbus::blocking::{Connection, MessageIterator, connection, fdo::DBusProxy};
-use zbus::zvariant::{DynamicDeserialize, OwnedObjectPath, OwnedValue};
+use zbus::wire::DynamicDeserialize;
 use zbus::{MatchRule, Message, message::Type};
+use zbus::{OwnedObjectPath, OwnedVariant};
 
 const UPOWER: &str = "org.freedesktop.UPower";
 const DEVICE: &str = "org.freedesktop.UPower.Device";
@@ -105,7 +106,7 @@ struct Entry {
     full: f64,
 }
 
-type Facts = HashMap<String, OwnedValue>;
+type Facts = HashMap<String, OwnedVariant>;
 
 fn number(facts: &Facts, name: &str) -> Option<u32> {
     facts.get(name).and_then(|value| u32::try_from(value).ok())
@@ -180,7 +181,7 @@ fn together(entries: Vec<Entry>) -> Supply {
 
 /// The bus of the system for a few questions.
 fn system() -> zbus::Result<Connection> {
-    connection::Builder::system()?.method_timeout(PATIENCE).build()
+    Builder::system().method_timeout(PATIENCE).build()
 }
 
 /// An answer, if it has the right form.
@@ -342,11 +343,10 @@ pub fn watch(teller: Teller) {
         // A connection of its own: signals that wait to be read would keep answers away.
         let bus = Connection::system()?;
         let signals = MessageIterator::from(&bus);
-        let service = DBusProxy::new(&bus)?;
         let all = || MatchRule::builder().msg_type(Type::Signal);
-        service.add_match_rule(all().sender(UPOWER)?.build())?;
-        let owner = all().sender("org.freedesktop.DBus")?.member("NameOwnerChanged")?;
-        service.add_match_rule(owner.add_arg(UPOWER)?.build())?;
+        bus.add_match_rule(all().sender(UPOWER).build()?)?;
+        let owner = all().sender("org.freedesktop.DBus").member("NameOwnerChanged");
+        bus.add_match_rule(owner.add_arg(UPOWER).build()?)?;
         // Now nothing is missed any more.
         _ = bell.try_send(true);
         for signal in signals {
@@ -405,20 +405,20 @@ fn is_draining_in(folder: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use zbus::zvariant::Value;
+    use zbus::Variant;
 
-    fn facts(all: &[(&str, Value)]) -> Facts {
-        let owned = |value: &Value| value.try_to_owned().unwrap();
+    fn facts(all: &[(&str, Variant)]) -> Facts {
+        let owned = |value: &Variant| value.try_to_owned().unwrap();
         all.iter().map(|(name, value)| (name.to_string(), owned(value))).collect()
     }
 
     fn battery(kind: u32, level: f64, state: u32, supplies: bool, full: f64) -> Entry {
         let all = [
-            ("Type", Value::U32(kind)),
-            ("Percentage", Value::F64(level)),
-            ("State", Value::U32(state)),
-            ("PowerSupply", Value::Bool(supplies)),
-            ("EnergyFull", Value::F64(full)),
+            ("Type", Variant::U32(kind)),
+            ("Percentage", Variant::F64(level)),
+            ("State", Variant::U32(state)),
+            ("PowerSupply", Variant::Bool(supplies)),
+            ("EnergyFull", Variant::F64(full)),
         ];
         read("/a", &facts(&all)).unwrap()
     }
@@ -426,7 +426,7 @@ mod tests {
     #[test]
     fn only_a_change_is_a_reason_to_ask() {
         let is_one = |interface: &str, member: &str| {
-            says_something(&Message::signal("/a", interface, member).unwrap().build(&()).unwrap())
+            says_something(&Message::signal("/a", interface, member).build(&()).unwrap())
         };
         assert!(is_one("org.freedesktop.DBus.Properties", "PropertiesChanged"));
         assert!(is_one(UPOWER, "DeviceAdded") && is_one(LIGHT, "BrightnessChanged"));
@@ -457,33 +457,33 @@ mod tests {
 
     #[test]
     fn nonsense_of_a_device_does_no_harm() {
-        let with = |name: &'static str, value: Value<'static>| {
+        let with = |name: &'static str, value: Variant<'static>| {
             let mut all = facts(&[
-                ("Type", Value::U32(5)),
-                ("Percentage", Value::F64(40.0)),
-                ("State", Value::U32(2)),
-                ("Model", Value::from("Mouse")),
+                ("Type", Variant::U32(5)),
+                ("Percentage", Variant::F64(40.0)),
+                ("State", Variant::U32(2)),
+                ("Model", Variant::from("Mouse")),
             ]);
             all.insert(name.to_string(), value.try_to_owned().unwrap());
             read("/a", &all).map(|entry| entry.device)
         };
-        let level = |value: f64| with("Percentage", Value::F64(value)).map(|device| device.level);
+        let level = |value: f64| with("Percentage", Variant::F64(value)).map(|device| device.level);
         assert_eq!([level(-5.0), level(1e300), level(40.4)], [Some(0), Some(100), Some(40)]);
         assert_eq!([level(f64::NAN), level(f64::INFINITY)], [None, None]);
-        assert_eq!(with("Percentage", Value::from("full")), None);
-        assert_eq!(with("Type", Value::from("mouse")), None);
-        assert_eq!(with("Type", Value::U32(1)), None);
-        assert_eq!(with("Type", Value::U32(u32::MAX)).unwrap().kind, Kind::Other);
-        assert_eq!(with("IsPresent", Value::Bool(false)), None);
-        assert_eq!(with("Model", Value::U32(7)).unwrap().name, "");
-        let name = with("Model", Value::from("a\nb\u{202E}c ".repeat(9999))).unwrap().name;
+        assert_eq!(with("Percentage", Variant::from("full")), None);
+        assert_eq!(with("Type", Variant::from("mouse")), None);
+        assert_eq!(with("Type", Variant::U32(1)), None);
+        assert_eq!(with("Type", Variant::U32(u32::MAX)).unwrap().kind, Kind::Other);
+        assert_eq!(with("IsPresent", Variant::Bool(false)), None);
+        assert_eq!(with("Model", Variant::U32(7)).unwrap().name, "");
+        let name = with("Model", Variant::from("a\nb\u{202E}c ".repeat(9999))).unwrap().name;
         assert!(name.starts_with("a b c a b") && name.chars().count() == LONGEST && name.ends_with('…'));
         assert!(read("/a", &Facts::new()).is_none());
     }
 
     #[test]
     fn a_mouse_that_sleeps_is_not_empty() {
-        let all = [("Type", Value::U32(5)), ("Percentage", Value::F64(0.0)), ("State", Value::U32(0))];
+        let all = [("Type", Variant::U32(5)), ("Percentage", Variant::F64(0.0)), ("State", Variant::U32(0))];
         assert!(read("/a", &facts(&all)).is_none());
     }
 

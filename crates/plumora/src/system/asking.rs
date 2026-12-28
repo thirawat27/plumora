@@ -3,12 +3,12 @@
 
 use super::wires;
 use crate::bus::Notice;
+use crate::dbus::{Connection, MessageIterator};
 use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::Duration;
-use zbus::blocking::{Connection, MessageIterator};
+use zbus::Variant;
 use zbus::message::{Message, Type};
-use zbus::zvariant::Value;
 
 const PLACE: &str = "/org/freedesktop/Notifications";
 const NAME: &str = "org.freedesktop.Notifications";
@@ -67,12 +67,12 @@ fn wait(which: u64, notice: &Notice) -> Option<String> {
     );
     let actions: Vec<&str> = notice.actions.iter().flat_map(|(name, text)| [*name, *text]).collect();
     let mut hints = HashMap::from([
-        ("urgency", Value::U8(notice.urgency)),
+        ("urgency", Variant::U8(notice.urgency)),
         ("suppress-sound", notice.is_silent.into()),
         ("category", notice.category.into()),
         ("desktop-entry", notice.entry.into()),
     ]);
-    hints.retain(|_, value| !matches!(value, Value::Str(text) if text.is_empty()));
+    hints.retain(|_, value| !matches!(value, Variant::Str(text) if text.is_empty()));
     let time = notice.time();
     let text = as_text(notice.text);
     let words = (notice.program, notice.replaces, notice.icon, notice.title, &text, actions, hints, time);
@@ -168,7 +168,7 @@ mod tests {
     #[test]
     fn only_who_shows_a_message_says_what_was_clicked() {
         let click = |from: &str, number: u32| {
-            let signal = Message::signal(PLACE, NAME, "ActionInvoked").unwrap().sender(from).unwrap();
+            let signal = Message::signal(PLACE, NAME, "ActionInvoked").sender(from);
             end_of(&signal.build(&(number, "eject")).unwrap(), 7, ":1.5")
         };
         assert!(click(":1.9", 7).is_none() && click(":1.5", 8).is_none());

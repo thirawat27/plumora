@@ -54,7 +54,6 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 ## Still open in 0.1
 
 - Dragging an icon with a finger to another program: labwc and wlroots start that only for a mouse.
-- Disks that ask for a password are opened in the file manager.
 - An input method, such as for Chinese, does not work in the field for the name of an icon.
 - Windows that open again after the login come back empty and not in their old place. What was not saved is not kept.
 - The bar and the panels are like frosted glass for the wallpaper, not for the windows behind them.

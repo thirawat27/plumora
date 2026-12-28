@@ -1,33 +1,32 @@
 //! What the services of the system say on its bus.
 
+use crate::dbus::{Builder, Connection, Proxy};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 use std::time::Duration;
-use zbus::blocking::{Connection, Proxy, connection, proxy};
-use zbus::proxy::{CacheProperties, MethodFlags};
-use zbus::zvariant::export::serde::Serialize;
-use zbus::zvariant::{DynamicDeserialize, DynamicType, OwnedValue, Value};
+use zbus::export::serde::Serialize;
+use zbus::proxy::MethodFlags;
+use zbus::wire::DynamicDeserialize;
+use zbus::{DynamicType, OwnedVariant, Variant};
 
 /// A service: its name, its place and its interface.
 pub type Service<'a> = [&'a str; 3];
 
 /// The properties of something on the bus.
-pub type Facts = HashMap<String, OwnedValue>;
+pub type Facts = HashMap<String, OwnedVariant>;
 
 const BUS: Service = ["org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus"];
 
 /// One for everybody: a service gives a sensor to a connection, and takes it back when that ends.
 pub fn system_bus() -> Option<&'static Connection> {
-    static CONNECTION: LazyLock<Option<Connection>> = LazyLock::new(|| {
-        let bus = connection::Builder::system().map(|bus| bus.method_timeout(Duration::from_secs(10)));
-        bus.and_then(|bus| bus.build()).ok()
-    });
+    static CONNECTION: LazyLock<Option<Connection>> =
+        LazyLock::new(|| Builder::system().method_timeout(Duration::from_secs(10)).build().ok());
     CONNECTION.as_ref()
 }
 
 /// The same for questions that wait for a password.
 pub fn patient_bus() -> zbus::Result<Connection> {
-    connection::Builder::system()?.method_timeout(Duration::from_secs(150)).build()
+    Builder::system().method_timeout(Duration::from_secs(150)).build()
 }
 
 /// Calls a service that is there, and starts none.
@@ -36,7 +35,7 @@ where
     B: Serialize + DynamicType,
     R: for<'d> DynamicDeserialize<'d>,
 {
-    call_with(bus, service, method, MethodFlags::NoAutoStart, body)
+    call_with(bus, service, method, MethodFlags::NO_AUTO_START, body)
 }
 
 pub fn call_with<B, R>(
@@ -50,13 +49,7 @@ where
     B: Serialize + DynamicType,
     R: for<'d> DynamicDeserialize<'d>,
 {
-    let proxy: Proxy = proxy::Builder::new(bus)
-        .destination(name)?
-        .path(path)?
-        .interface(interface)?
-        .cache_properties(CacheProperties::No)
-        .build()?;
-    let answer = proxy.call_with_flags(method, flag.into(), body)?;
+    let answer = Proxy::new(bus, name, path, interface)?.call_with_flags(method, flag, body)?;
     answer.ok_or(zbus::Error::InvalidReply)
 }
 
@@ -88,10 +81,10 @@ pub fn is_so(facts: &Facts, name: &str) -> bool {
 
 pub fn number(facts: &Facts, name: &str) -> Option<f64> {
     match &**facts.get(name)? {
-        Value::F64(number) => Some(*number).filter(|number| number.is_finite()),
-        Value::U64(number) => Some(*number as f64),
-        Value::U32(number) => Some(f64::from(*number)),
-        Value::I32(number) => Some(f64::from(*number)),
+        Variant::F64(number) => Some(*number).filter(|number| number.is_finite()),
+        Variant::U64(number) => Some(*number as f64),
+        Variant::U32(number) => Some(f64::from(*number)),
+        Variant::I32(number) => Some(f64::from(*number)),
         _ => None,
     }
 }

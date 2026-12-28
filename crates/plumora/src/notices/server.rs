@@ -4,17 +4,18 @@
 use super::picture::Small;
 use super::store::Say;
 use super::{IS_OLD, Job, Shared, now, wire};
+use crate::dbus::{Builder, Connection, MessageIterator};
 use crate::notice;
 use serde_json::Value;
+use std::num::NonZeroUsize;
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use std::sync::mpsc::Receiver;
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
-use zbus::blocking::{Connection, MessageIterator, connection};
+use zbus::DynamicType;
 use zbus::export::serde::Serialize;
 use zbus::message::{Flags, Header, Message, Type};
-use zbus::zvariant::DynamicType;
 
 const NAME: &str = "org.freedesktop.Notifications";
 const PATH: &str = "/org/freedesktop/Notifications";
@@ -27,7 +28,7 @@ const PEER: &str = "org.freedesktop.DBus.Peer";
 const INTROSPECTABLE: &str = "org.freedesktop.DBus.Introspectable";
 
 /// How many messages the library keeps for us. A picture can have 60 MB; the others wait in the bus.
-const QUEUE: usize = 2;
+const QUEUE: NonZeroUsize = NonZeroUsize::new(2).unwrap();
 
 /// How long the bus may take for an answer.
 const PATIENCE: Duration = Duration::from_secs(5);
@@ -73,7 +74,7 @@ pub(super) fn bus() -> &'static str {
 
 pub(super) fn run(shared: &Arc<Shared>, jobs: &Receiver<Job>, old_bus: String) {
     let connect = || {
-        let bus = connection::Builder::session()?.max_queued(QUEUE).method_timeout(PATIENCE);
+        let bus = Builder::session().max_queued(QUEUE).method_timeout(PATIENCE);
         bus.build()
     };
     let connection = match connect() {
@@ -123,7 +124,7 @@ fn answer(
 ) -> zbus::Result<()> {
     let member = header.member().map(|member| member.as_str()).unwrap_or_default();
     let interface = header.interface().map(|interface| interface.as_str());
-    let is_quiet = header.primary().flags().contains(Flags::NoReplyExpected);
+    let is_quiet = header.primary().flags().contains(Flags::NO_REPLY_EXPECTED);
     let refuse = |name: &str, why: &str| {
         if is_quiet { Ok(()) } else { connection.reply_error(header, name, &why) }
     };

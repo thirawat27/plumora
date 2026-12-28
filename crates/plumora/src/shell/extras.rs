@@ -65,6 +65,8 @@ pub struct Extras {
     counter: u64,
     /// Whether they were read already.
     is_there: bool,
+    /// A word for one that is not known yet: whether it goes on, or away. It can have come a moment ago.
+    wished: Option<(String, Option<bool>)>,
     pub(super) popup: Option<Popup>,
     /// Where it was opened, and whether the last look has seen it.
     pub(super) at: Vec2,
@@ -159,9 +161,19 @@ impl Shell {
             if is_first {
                 shell.extras.choices = choices;
             }
-            let before = std::mem::replace(&mut shell.extras.all, all);
-            shell.follow_installed(&before);
+            shell.take_installed(all);
         });
+    }
+
+    fn take_installed(&mut self, all: Vec<Installed>) {
+        let before = std::mem::replace(&mut self.extras.all, all);
+        self.follow_installed(&before);
+        let Some((id, wish)) = self.extras.wished.take() else { return };
+        match wish {
+            Some(on) if self.extra(&id).is_some() => self.wish_extra(&id, on),
+            None if self.has_extra(&id) => self.remove_extra(&id),
+            _ => {}
+        }
     }
 
     fn follow_installed(&mut self, before: &[Installed]) {
@@ -240,7 +252,9 @@ impl Shell {
     /// What a command wants. One that asks for something shows its page: only there the person can say yes.
     pub fn wish_extra(&mut self, id: &str, on: bool) {
         if self.extra(id).is_none() {
-            return;
+            // Whoever sends this has looked at the files, which are there before they are known here.
+            self.extras.wished = Some((id.to_string(), Some(on)));
+            return self.read_extras();
         }
         if self.is_extra_on(id) != on {
             self.switch_extra(id, on);
@@ -251,7 +265,16 @@ impl Shell {
         }
     }
 
+    /// Whether there is one of this name, even if its files are damaged.
+    fn has_extra(&self, id: &str) -> bool {
+        self.extras.all.iter().any(|one| one.id == id)
+    }
+
     pub fn remove_extra(&mut self, id: &str) {
+        if !self.has_extra(id) {
+            self.extras.wished = Some((id.to_string(), None));
+            return self.read_extras();
+        }
         if self.extras.all.iter().all(|one| one.id != id || one.is_ours) {
             return;
         }

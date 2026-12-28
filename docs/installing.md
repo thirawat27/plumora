@@ -38,15 +38,15 @@ sh install.sh
 ## Choose the file yourself
 
 Each release has these files on [its page](https://github.com/thirawat27/plumora/releases). The names are those of version
-0.2.0:
+0.2.1:
 
 | Distribution | File | Install it |
 |---|---|---|
-| Debian 13 | `plumora_0.2.0_amd64.deb`, for 64-bit ARM `plumora_0.2.0_arm64.deb` | `sudo apt install ./plumora_0.2.0_amd64.deb` |
-| Ubuntu 26.04 | `plumora_0.2.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.2.0-ubuntu26.04_amd64.deb` |
-| Arch | `plumora-0.2.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.2.0-1-x86_64.pkg.tar.zst` |
-| Fedora 44 | `plumora-0.2.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.2.0-1.fc44.x86_64.rpm` |
-| openSUSE Tumbleweed | `plumora-0.2.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.2.0-1.tw.x86_64.rpm` |
+| Debian 13 | `plumora_0.2.1_amd64.deb`, for 64-bit ARM `plumora_0.2.1_arm64.deb` | `sudo apt install ./plumora_0.2.1_amd64.deb` |
+| Ubuntu 26.04 | `plumora_0.2.1-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.2.1-ubuntu26.04_amd64.deb` |
+| Arch | `plumora-0.2.1-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.2.1-1-x86_64.pkg.tar.zst` |
+| Fedora 44 | `plumora-0.2.1-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.2.1-1.fc44.x86_64.rpm` |
+| openSUSE Tumbleweed | `plumora-0.2.1-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.2.1-1.tw.x86_64.rpm` |
 
 A package is for the version of the distribution in this table, because our labwc uses the libraries of that version. The one of
 Debian does not fit Ubuntu, and the other way round. Only Debian has a package for ARM.
@@ -170,7 +170,7 @@ Thai, or the same for another language.
 - The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with
   the pointer.
 - There is no sound, and nothing in the panel about networks: these need a real computer.
-- Without a tag you get the newest release. `:0.2.0` is that version, and `:main` the newest code that has passed all checks.
+- Without a tag you get the newest release. `:0.2.1` is that version, and `:main` the newest code that has passed all checks.
 
 ## Packages out of the container
 

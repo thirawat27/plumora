@@ -3,8 +3,8 @@
 use super::icon::{self, Image};
 use super::wire::{Reader, read};
 use crate::apps;
+use crate::dbus::{Connection, refusal};
 use std::sync::Arc;
-use zbus::blocking::Connection;
 
 /// The names of the interface: that of KDE, which all use, and the one of the standard.
 const NAMES: [&str; 2] = ["org.kde.StatusNotifierItem", "org.freedesktop.StatusNotifierItem"];
@@ -92,7 +92,7 @@ pub fn ask(bus: &Connection, place: &Place) -> Result<Sign, bool> {
                 is_gone = false;
             }
             Ok(_) => return Err(false),
-            Err(zbus::Error::MethodError(..)) => {}
+            Err(error) if refusal(&error).is_some() => {}
             // It does not answer, and would not answer the other question.
             Err(_) => return Err(false),
         }
@@ -240,7 +240,7 @@ pub fn place(text: &str, sender: &str) -> Option<Place> {
     };
     let is_possible = text.len() <= 500
         && zbus::names::BusName::try_from(owner).is_ok()
-        && zbus::zvariant::ObjectPath::try_from(path).is_ok();
+        && zbus::ObjectPath::try_from(path).is_ok();
     is_possible.then(|| Place { owner: owner.to_string(), path: path.to_string() })
 }
 
@@ -248,7 +248,7 @@ pub fn place(text: &str, sender: &str) -> Option<Place> {
 mod tests {
     use super::*;
     use std::collections::HashMap;
-    use zbus::zvariant::Value;
+    use zbus::Variant;
 
     #[test]
     fn signs_are_found_by_everything_that_programs_give() {
@@ -277,8 +277,8 @@ mod tests {
         assert!(plain(&"<".repeat(100_000)).len() <= 120);
     }
 
-    fn read_raw(names: HashMap<&str, Value>) -> Option<Raw> {
-        let message = zbus::Message::method_call("/", "A").unwrap().build(&(names,)).unwrap();
+    fn read_raw(names: HashMap<&str, Variant>) -> Option<Raw> {
+        let message = zbus::Message::method_call("/", "A").build(&(names,)).unwrap();
         read(&message, "a{sv}", raw).flatten()
     }
 
@@ -286,12 +286,12 @@ mod tests {
     fn what_a_sign_says_is_read() {
         let pixels = vec![(1, 1, vec![255_u8, 9, 8, 7])];
         let names = HashMap::from([
-            ("Id", Value::from("a")),
-            ("Status", Value::from("NeedsAttention")),
-            ("ItemIsMenu", Value::from(true)),
-            ("Menu", Value::from(zbus::zvariant::ObjectPath::try_from("/MenuBar").unwrap())),
-            ("IconPixmap", Value::from(pixels.clone())),
-            ("ToolTip", Value::from(("", pixels, "Title", "<i>text</i>"))),
+            ("Id", Variant::from("a")),
+            ("Status", Variant::from("NeedsAttention")),
+            ("ItemIsMenu", Variant::from(true)),
+            ("Menu", Variant::from(zbus::ObjectPath::try_from("/MenuBar").unwrap())),
+            ("IconPixmap", Variant::from(pixels.clone())),
+            ("ToolTip", Variant::from(("", pixels, "Title", "<i>text</i>"))),
         ]);
         let raw = read_raw(names).unwrap();
         assert_eq!((raw.id.as_str(), raw.status, raw.is_menu), ("a", Status::NeedsAttention, true));
@@ -302,9 +302,12 @@ mod tests {
     #[test]
     fn wrong_types_do_no_harm() {
         let all = ["Id", "Status", "ItemIsMenu", "Menu", "IconPixmap", "ToolTip", "IconName", "Title"];
-        for value in
-            [Value::from(7_i32), Value::from(vec![1_u8, 2]), Value::from(("a", 1_u8)), Value::from("x")]
-        {
+        for value in [
+            Variant::from(7_i32),
+            Variant::from(vec![1_u8, 2]),
+            Variant::from(("a", 1_u8)),
+            Variant::from("x"),
+        ] {
             let raw = read_raw(all.iter().map(|name| (*name, value.try_clone().unwrap())).collect()).unwrap();
             assert!(raw.menu.is_none() && raw.icon.picture.is_none() && !raw.is_menu);
         }

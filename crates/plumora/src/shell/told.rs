@@ -512,12 +512,30 @@ fn first_line(text: &str) -> String {
 #[cfg(test)]
 pub mod tests {
     use super::*;
+    use crate::shell::choices::Choices;
+    use crate::shell::leave::End;
     use alovira::context::Viewport;
     use alovira::input::Event;
     use std::collections::HashSet;
 
     /// Draws a view while a screen reader is there, and gives what it has told and what has the keyboard.
     fn hear(shell: &mut Shell, ctx: &mut Context, view: View, events: Vec<Event>) -> (Vec<Part>, Option<Id>) {
+        hear_while(shell, ctx, view, events, false)
+    }
+
+    /// The names of all that a view shows, also while it goes.
+    pub fn names_in(shell: &mut Shell, ctx: &mut Context, view: View, leaving: bool) -> Vec<String> {
+        let (parts, _) = hear_while(shell, ctx, view, Vec::new(), leaving);
+        parts.into_iter().map(|part| part.node.name).collect()
+    }
+
+    fn hear_while(
+        shell: &mut Shell,
+        ctx: &mut Context,
+        view: View,
+        events: Vec<Event>,
+        leaving: bool,
+    ) -> (Vec<Part>, Option<Id>) {
         let (width, height) = match shell.size(view) {
             (0, height) => (1280, height.max(76)),
             // A bar at the side is as high as the screen.
@@ -531,7 +549,7 @@ pub mod tests {
         let mut parts = Vec::new();
         let output = ctx.run(size, 0.0, events, |ctx| {
             Ui::root(ctx, |ui| {
-                _ = shell.show(view, ui, false);
+                _ = shell.show(view, ui, leaving);
                 parts = gather(ui);
             })
         });
@@ -640,6 +658,51 @@ pub mod tests {
             spaces,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn the_settings_look_as_they_were_while_they_go() {
+        let (mut shell, mut ctx) = (desktop(), Context::default());
+        shell.open = Some(View::Settings);
+        shell.turn_to(Page::Bar);
+        names_in(&mut shell, &mut ctx, View::Settings, false);
+        let before = names_in(&mut shell, &mut ctx, View::Settings, false);
+        shell.open = None;
+        shell.rest_settings();
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Settings, true), before);
+    }
+
+    #[test]
+    fn the_question_before_the_end_looks_as_it_was_while_it_goes() {
+        let (mut shell, mut ctx) = (desktop(), Context::default());
+        // Without the seconds that are left, which go on.
+        shell.leave(End::Restart, true);
+        let before = names_in(&mut shell, &mut ctx, View::Leave, false);
+        assert!(before.len() > 1);
+        shell.open = None;
+        shell.follow_leave();
+        assert!(!shell.is_leaving());
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Leave, true), before);
+        // An answer that comes too late changes nothing.
+        hear(&mut shell, &mut ctx, View::Leave, vec![Event::Key(Key::Tab)]);
+        hear(&mut shell, &mut ctx, View::Leave, vec![Event::Key(Key::Enter)]);
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Leave, true), before);
+    }
+
+    #[test]
+    fn a_menu_looks_as_it_was_while_it_goes() {
+        let (mut shell, mut ctx) = (desktop(), Context::default());
+        shell.show_these(Choices::App { app: app("foot", "Terminal"), windows: vec![1], middle: 0.0 });
+        let before = names_in(&mut shell, &mut ctx, View::Choices, false);
+        hear(&mut shell, &mut ctx, View::Choices, vec![Event::Key(Key::End)]);
+        hear(&mut shell, &mut ctx, View::Choices, vec![Event::Key(Key::Enter)]);
+        assert!(matches!(shell.wishes[..], [Wish::Close(1)]) && shell.open.is_none());
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Choices, true), before);
+        // What was chosen can change what a menu would offer, and it is not chosen twice.
+        shell.pins.push("foot".to_string());
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Choices, true), before);
+        hear(&mut shell, &mut ctx, View::Choices, vec![Event::Key(Key::Enter)]);
+        assert_eq!(shell.wishes.len(), 1);
     }
 
     #[test]

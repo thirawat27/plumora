@@ -78,6 +78,8 @@ pub struct Desk {
     pub answer: Option<(u32, Vec<u8>)>,
     /// What can be undone, the last one at the end.
     done: Vec<Vec<Step>>,
+    /// The field for a name that was given or left, while it goes.
+    pub(super) named: Option<Naming>,
     /// A new file whose name can be changed as soon as it is there.
     is_named_next: Option<PathBuf>,
     /// Where the menu of the free desktop was opened.
@@ -467,6 +469,7 @@ mod tests {
     use super::draw::{SHADOW, SHADOWS, two_lines};
     use super::*;
     use crate::files::Way;
+    use crate::shell::told::tests::names_in;
     use alovira::context::Viewport;
     use alovira::input::{Event, Key, Modifiers};
 
@@ -788,9 +791,14 @@ mod tests {
         assert_eq!(answer("c.txt"), Ok(Some(("a.txt".to_string(), "c.txt".to_string()))));
         assert_eq!([answer(" "), answer("a/b"), answer("..")], [const { Err(Word::BadName) }; 3]);
         assert_eq!(answer("b.txt"), Err(Word::IsThere));
+        let mut ctx = Context::default();
+        let before = names_in(&mut shell, &mut ctx, View::Choices, false);
         // Escape leaves the old one.
         shell.leave_naming();
         assert!(shell.choices.is_none());
+        // The field is there as long as its window.
+        shell.open = None;
+        assert_eq!(names_in(&mut shell, &mut ctx, View::Choices, true), before);
     }
 
     #[test]

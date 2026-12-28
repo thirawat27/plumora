@@ -788,10 +788,15 @@ impl Shell {
         })
     }
 
-    /// What has to be done when the window closes, in whatever way.
-    pub fn end_settings(&mut self) {
+    /// What has to be done when the window closes, in whatever way. It looks as it was until it is gone.
+    pub fn rest_settings(&mut self) {
         self.settle(true);
         self.undo_screens();
+    }
+
+    /// The window is gone, and another time it begins anew.
+    pub fn end_settings(&mut self) {
+        self.rest_settings();
         self.settings.scale = None;
         self.settings.strokes.clear();
         self.settings.address.clear();

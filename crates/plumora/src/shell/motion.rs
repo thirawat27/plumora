@@ -1,6 +1,9 @@
 //! How the views come and go.
 
 use super::*;
+use alovira::context::Order;
+use alovira::geometry::Corners;
+use alovira::paint::{Glass, Outline};
 use std::time::Instant;
 
 /// How long the sign of a program that starts moves, if no window comes.
@@ -11,6 +14,52 @@ const HOP: f32 = std::f32::consts::PI / HOPS;
 
 /// How fast it hops.
 const HOPS: f32 = 5.5;
+
+const ROOM: &str = "room of a view";
+
+/// The room that a view has. While it comes, what is drawn is smaller than that, and the window seen from
+/// there larger: a view that was laid out for it would move inside of itself with every picture.
+pub(super) fn room(ui: &mut Ui) -> Rect {
+    let whole = ui.ctx.screen();
+    ui.ctx.try_get(Id::new(ROOM)).unwrap_or(whole)
+}
+
+const SOLID: &str = "how solid panels are";
+
+/// Draws things less solid, with the [`panel`]s among them.
+pub(super) fn faded<R>(ui: &mut Ui, solid: f32, draw: impl FnOnce(&mut Ui) -> R) -> R {
+    // Alovira ends when the first picture of a new size is empty, so that something is always there.
+    let solid = solid.clamp(0.002, 1.0);
+    let before = ui.ctx.try_get(Id::new(SOLID)).unwrap_or(1.0_f32);
+    ui.ctx.set(Id::new(SOLID), before * solid);
+    let result = ui.faded(solid, draw);
+    ui.ctx.set(Id::new(SOLID), before);
+    result
+}
+
+/// A panel of Alovira that fades with what is around it. Its own lies on another layer, which stays solid.
+pub(super) fn panel<R>(
+    ui: &mut Ui,
+    name: impl std::hash::Hash,
+    place: Rect,
+    (corners, padding): (f32, Insets),
+    content: impl FnOnce(&mut Ui) -> R,
+) -> R {
+    let solid = ui.ctx.try_get(Id::new(SOLID)).unwrap_or(1.0_f32);
+    let id = Id::new("panel").with(name);
+    let place = place.snap(ui.ctx.pixels_per_point());
+    let material = ui.ctx.theme.thick;
+    let surface = ui.ctx.theme.surface_of(&material.finish);
+    ui.layer(Order::Bar, id, place.inset(padding), surface, |ui| {
+        ui.interact(id, place, Sense::Hover);
+        ui.faded(solid, |ui| {
+            let glass = Glass::new(Outline::new(place, Corners::Smooth(corners)), material);
+            ui.surface = ui.glass(id, glass, false);
+            content(ui)
+        })
+    })
+    .inner
+}
 
 impl Shell {
     /// Shows a view, also while it comes or goes. Says whether it is there; one that is gone can be
@@ -36,8 +85,9 @@ impl Shell {
         let scale = 1.0 - (1.0 - scale) * (1.0 - there);
         let shift = (fixed - ui.area().min) * (1.0 - scale) + vec2(0.0, way * (1.0 - there));
         let transform = Transform::scale(scale).around((0.0, 0.0)).shifted(shift);
+        ui.ctx.set(Id::new(ROOM), screen);
         told::begin(ui);
-        ui.faded(there.clamp(0.0, 1.0), |ui| {
+        faded(ui, there, |ui| {
             if there == 1.0 || scale == 1.0 && shift == Vec2::ZERO {
                 self.view(view, ui, there);
             } else {
@@ -380,5 +430,81 @@ mod tests {
         assert_eq!(way_of(View::Start, 1), (0.95, 12.0));
         assert!(way_of(View::Start, 2).0 < 0.95 && way_of(View::Start, 2).1 > 12.0);
         assert_eq!(way_of(View::Board, 0), way_of(View::Board, 1));
+    }
+
+    /// Where all that has a name is, some time after a view has begun to come.
+    fn places(shell: &mut Shell, ctx: &mut Context, view: View, time: f64) -> Vec<(Id, Rect)> {
+        let (width, height) = match shell.size(view) {
+            (0, height) => (1280, height.max(76)),
+            size => size,
+        };
+        ctx.theme = theme(shell);
+        let size = alovira::context::Viewport::new(vec2(width as f32, height as f32), 1.0);
+        let output =
+            ctx.run(size, time, Vec::new(), |ctx| Ui::root(ctx, |ui| _ = shell.show(view, ui, false)));
+        output.access.unwrap_or_default().into_iter().map(|node| (node.id, node.rect)).collect()
+    }
+
+    #[test]
+    fn a_view_comes_in_one_piece() {
+        for (view, movement) in
+            [(View::Start, 1), (View::Start, 2), (View::Quick, 1), (View::Settings, 1), (View::Emoji, 1)]
+        {
+            let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Default::default() };
+            shell.open = Some(view);
+            shell.style.movement = movement;
+            let mut ctx = Context::default();
+            ctx.set_accessibility(true);
+            let steps: Vec<_> =
+                (0..240).map(|step| places(&mut shell, &mut ctx, view, step as f64 / 60.0)).collect();
+            let there = steps.last().unwrap();
+            assert!(there.len() > 5, "{view:?} has {}", there.len());
+            let find = |all: &[(Id, Rect)], id| all.iter().find(|(known, _)| *known == id).map(|(_, r)| *r);
+            let wide = there.iter().max_by(|a, b| a.1.width().total_cmp(&b.1.width())).unwrap();
+            // The first picture is not seen yet.
+            for (step, now) in steps.iter().enumerate().skip(1) {
+                let first = find(now, wide.0).unwrap_or_else(|| panic!("{view:?} {movement} at {step}"));
+                let scale = first.width() / wide.1.width();
+                for (id, place) in now {
+                    // Something that is new at the end has lost what it knew, such as its own movement.
+                    let end = find(there, *id).unwrap_or_else(|| panic!("{view:?} {movement} at {step}"));
+                    let wanted = first.min + (end.min - wide.1.min) * scale;
+                    let away = (place.min - wanted).length().max((place.width() - end.width() * scale).abs());
+                    assert!(
+                        away < 0.2,
+                        "{view:?} {movement} at {step}: {id:?} {place:?} is {away} beside its place"
+                    );
+                }
+            }
+        }
+    }
+
+    /// How solid the most solid thing of a view is, some time after it was asked for.
+    fn solid(shell: &mut Shell, ctx: &mut Context, view: View, step: u32, leaving: bool) -> f32 {
+        let (width, height) = shell.size(view);
+        ctx.theme = theme(shell);
+        let size = alovira::context::Viewport::new(vec2(width as f32, height as f32), 1.0);
+        let output = ctx.run(size, f64::from(step) / 60.0, Vec::new(), |ctx| {
+            Ui::root(ctx, |ui| _ = shell.show(view, ui, leaving))
+        });
+        output.draws.draws.iter().map(|draw| draw.opacity).fold(0.0, f32::max)
+    }
+
+    #[test]
+    fn a_view_fades_with_its_ground() {
+        for view in [View::Start, View::Quick, View::Settings, View::Emoji] {
+            let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Default::default() };
+            shell.open = Some(view);
+            let mut ctx = Context::default();
+            let coming: Vec<f32> =
+                (0..90).map(|step| solid(&mut shell, &mut ctx, view, step, false)).collect();
+            assert!(coming[1] < 0.2 && coming[89] == 1.0, "{view:?}: {coming:?}");
+            assert!(coming.iter().any(|solid| (0.3..0.7).contains(solid)), "{view:?}: {coming:?}");
+            // A picture without anything in it is more than Alovira can bear in a new size.
+            assert!(coming[0] > 0.0, "{view:?}");
+            let going: Vec<f32> =
+                (90..110).map(|step| solid(&mut shell, &mut ctx, view, step, true)).collect();
+            assert!(going[19] < 0.1, "{view:?}: {going:?}");
+        }
     }
 }

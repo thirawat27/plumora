@@ -245,9 +245,11 @@ impl Shell {
     pub fn idle(&mut self, what: &str) {
         match what {
             "dim" => self.dimmed = true,
-            // A copy that takes an hour ends first.
-            "sleep" if self.energy.asked.work => self.energy.is_late = true,
-            "sleep" => run(&["systemctl", "suspend"]),
+            // A copy that takes an hour ends first. What was asked while the desktop was busy counts too.
+            "sleep" => {
+                self.energy.is_late = true;
+                self.take_asked();
+            }
             _ => (self.dimmed, self.energy.is_late) = (false, false),
         }
     }
@@ -775,9 +777,11 @@ mod tests {
     #[test]
     fn sleep_waits_for_a_program_that_works() {
         let mut shell = Shell::default();
-        shell.energy.asked.work = true;
+        // The desktop was busy, and has not heard of it yet.
+        shell.energy.table.play();
+        assert!(!shell.energy.asked.work);
         shell.idle("sleep");
-        assert!(shell.energy.is_late);
+        assert!(shell.energy.is_late && shell.energy.asked.work);
         // Somebody has come back.
         shell.idle("back");
         assert!(!shell.energy.is_late && !shell.dimmed);

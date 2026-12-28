@@ -227,14 +227,14 @@ mod tests {
     #[test]
     fn values_of_every_type_are_passed_over() {
         use std::collections::HashMap;
-        use zbus::zvariant::Value;
-        let mut names: HashMap<&str, Value> = HashMap::new();
-        names.insert("a", Value::from(7_u8));
-        names.insert("b", Value::from((1_i64, "x", vec![(1_u16, true)])));
-        names.insert("c", Value::from(vec![1.5_f64, 2.5]));
-        names.insert("d", Value::Value(Box::new(Value::Value(Box::new(Value::from("deep"))))));
-        names.insert("e", Value::from("last"));
-        let message = zbus::Message::method_call("/", "A").unwrap().build(&(names, 42_i32)).unwrap();
+        use zbus::Variant;
+        let mut names: HashMap<&str, Variant> = HashMap::new();
+        names.insert("a", Variant::from(7_u8));
+        names.insert("b", Variant::from((1_i64, "x", vec![(1_u16, true)])));
+        names.insert("c", Variant::from(vec![1.5_f64, 2.5]));
+        names.insert("d", Variant::Variant(Box::new(Variant::Variant(Box::new(Variant::from("deep"))))));
+        names.insert("e", Variant::from("last"));
+        let message = zbus::Message::method_call("/", "A").build(&(names, 42_i32)).unwrap();
         let mut found = Vec::new();
         let last = read(&message, "a{sv}i", |reader| {
             reader.names(|name, kind, value| {

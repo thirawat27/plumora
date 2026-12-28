@@ -142,7 +142,7 @@ impl Shell {
         // They are for the choices, and not for what is below them.
         ui.ctx.input.take_keys();
         ui.ctx.input.text.clear();
-        let (screen, mut chosen) = (ui.ctx.screen(), entered.then_some(offer.marked).flatten());
+        let (screen, mut chosen) = (room(ui), entered.then_some(offer.marked).flatten());
         let high = LINE * count as f32 + GAP * (offer.groups.len() - 1) as f32;
         let room = screen.shrink(MARGIN + 6.0);
         // As wide as the longest line, with its icon and the edges.
@@ -162,7 +162,7 @@ impl Shell {
             let id = ui.name("beside");
             let r = ui.interact(id, screen, Sense::Press);
             is_over = r.pressed || r.secondary_clicked;
-            Panel::new("choices of the menu", place).corners(14.0).padding(EDGE).show(ui, |ui| {
+            panel(ui, "choices of the menu", place, (14.0, EDGE.into()), |ui| {
                 let (area, color, tint) = (ui.area(), ui.surface.text(), self.tint());
                 roll(ui, &Scroll::vertical(), area.height(), |ui| {
                     let all = ui.allocate(vec2(area.width(), high));
@@ -313,9 +313,7 @@ fn show_in_folder(path: &Path) {
     let folder = path.parent().unwrap_or(path).to_string_lossy().into_owned();
     std::thread::spawn(move || {
         let show = || {
-            let bus = zbus::blocking::connection::Builder::session()?
-                .method_timeout(Duration::from_secs(5))
-                .build()?;
+            let bus = crate::dbus::Builder::session().method_timeout(Duration::from_secs(5)).build()?;
             let name = "org.freedesktop.FileManager1";
             let place = "/org/freedesktop/FileManager1";
             bus.call_method(Some(name), place, Some(name), "ShowItems", &(vec![&address], ""))?;

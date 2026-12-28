@@ -1,6 +1,7 @@
 //! The screen reader Orca: whether one is there, and the start and the end of it. What it reads is in `access`.
 
 use crate::bars::Edge;
+use crate::dbus::{Connection, MessageIterator};
 use crate::shell::{Shell, View, keep, kept};
 use crate::system::Hands;
 use crate::words::Word;
@@ -9,9 +10,7 @@ use crate::{apps, bus};
 use alovira::access::AccessRequest;
 use std::process::Command;
 use std::time::{Duration, Instant};
-use zbus::blocking::{Connection, MessageIterator, fdo::DBusProxy};
-use zbus::names::BusName;
-use zbus::zvariant::Value;
+use zbus::Variant;
 use zbus::{MatchRule, Message, message};
 
 const PROGRAM: &str = "orca";
@@ -74,7 +73,7 @@ fn start(is_leaving: bool) {
     }
     if let Ok(bus) = Connection::session() {
         let since = Instant::now();
-        while !has_owner(&bus, KEYS) && since.elapsed() < PATIENCE {
+        while !bus.name_has_owner(KEYS) && since.elapsed() < PATIENCE {
             std::thread::sleep(Duration::from_millis(50));
         }
     }
@@ -98,9 +97,9 @@ fn stop() {
     }
     // Orca leaves it on, and then every program goes on describing itself to nobody.
     if let Ok(bus) = Connection::session()
-        && has_owner(&bus, STATUS)
+        && bus.name_has_owner(STATUS)
     {
-        let value = (STATUS_FACE, "IsEnabled", Value::from(false));
+        let value = (STATUS_FACE, "IsEnabled", Variant::from(false));
         let place = (STATUS_PLACE, "org.freedesktop.DBus.Properties");
         if let Err(error) = bus.call_method(Some(STATUS), place.0, Some(place.1), "Set", &value) {
             eprintln!("programs still think that there is a screen reader: {error}");
@@ -188,13 +187,12 @@ impl Shell {
 fn watch(teller: &Teller) -> zbus::Result<()> {
     let bus = Connection::session()?;
     let news = MessageIterator::from(&bus);
-    let proxy = DBusProxy::new(&bus)?;
     let signal = || MatchRule::builder().msg_type(message::Type::Signal);
-    let owners = signal().sender("org.freedesktop.DBus")?.member("NameOwnerChanged")?.arg(0, STATUS)?;
-    proxy.add_match_rule(owners.build())?;
-    let changes = signal().sender(STATUS)?.path(STATUS_PLACE)?.member("PropertiesChanged")?;
-    proxy.add_match_rule(changes.build())?;
-    let mut is_on = has_owner(&bus, STATUS) && is_enabled(&bus);
+    let owners = signal().sender("org.freedesktop.DBus").member("NameOwnerChanged").arg(0, STATUS);
+    bus.add_match_rule(owners.build()?)?;
+    let changes = signal().sender(STATUS).path(STATUS_PLACE).member("PropertiesChanged");
+    bus.add_match_rule(changes.build()?)?;
+    let mut is_on = bus.name_has_owner(STATUS) && is_enabled(&bus);
     if is_on {
         teller.tell(|shell| shell.reader.is_on = true);
     }
@@ -202,7 +200,7 @@ fn watch(teller: &Teller) -> zbus::Result<()> {
         if !says_something(&message?) {
             continue;
         }
-        let now = has_owner(&bus, STATUS) && is_enabled(&bus);
+        let now = bus.name_has_owner(STATUS) && is_enabled(&bus);
         if std::mem::replace(&mut is_on, now) != now {
             teller.tell(move |shell| shell.reader.is_on = now);
         }
@@ -217,17 +215,12 @@ fn says_something(message: &Message) -> bool {
         && matches!(member, Some("NameOwnerChanged" | "PropertiesChanged"))
 }
 
-fn has_owner(bus: &Connection, name: &str) -> bool {
-    let name = BusName::try_from(name);
-    DBusProxy::new(bus).is_ok_and(|proxy| name.is_ok_and(|name| proxy.name_has_owner(name).unwrap_or(false)))
-}
-
 fn is_enabled(bus: &Connection) -> bool {
     let face = Some("org.freedesktop.DBus.Properties");
     let answer = bus.call_method(Some(STATUS), STATUS_PLACE, face, "Get", &(STATUS_FACE, "IsEnabled"));
     let is_on = |answer: Message| {
         let body = answer.body();
-        let value: Value = body.deserialize().ok()?;
+        let value: Variant = body.deserialize().ok()?;
         bool::try_from(value).ok()
     };
     answer.ok().and_then(is_on).unwrap_or(false)
