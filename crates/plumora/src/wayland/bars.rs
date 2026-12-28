@@ -62,6 +62,13 @@ fn set_away(layer: &Larger, away: Sides) {
     layer.set_margin(top, right, bottom, left);
 }
 
+/// Whether new bars can come while the old ones are still there. One at the same edge would lie on the old one, and
+/// two that meet in a corner know only without the old ones how long they are.
+fn can_follow(old: &[Edge], new: &[Edge]) -> bool {
+    let meet = new.iter().any(|edge| edge.is_upright()) && new.iter().any(|edge| !edge.is_upright());
+    !new.is_empty() && !meet && new.iter().all(|edge| !old.contains(edge))
+}
+
 impl Desktop {
     /// Puts a view where the bars leave room for it.
     pub(super) fn stand(&self, layer: &Larger, view: View, screen: Option<u32>) {
@@ -100,15 +107,23 @@ impl Desktop {
             }
             for pane in self.panes.iter().filter(|pane| pane.spot == Spot::on(View::Icons, screen)) {
                 self.stand_on_desk(&pane.layer, screen);
-                pane.surface.commit();
+                pane.say();
             }
             let edges = |faces: &[Face]| faces.iter().map(|face| face.edge).collect::<Vec<_>>();
             if there.as_ref().is_some_and(|there| edges(there) == edges(&wanted)) {
                 bars.iter().for_each(|bar| self.dress_bar(screen, bar));
                 continue;
             }
-            // They take their room in the order in which they came.
-            self.close_bars(screen);
+            // They take their room in the order in which they came. The old ones stay until the new ones are there,
+            // where that shows nothing wrong meanwhile.
+            if there.is_some_and(|there| can_follow(&edges(&there), &edges(&wanted))) {
+                let until =
+                    wanted.iter().map(|bar| Spot { view: View::Bar, screen, edge: bar.edge }).collect();
+                self.retire(&self.spots_of_bars(screen), until, handle);
+                self.shell.forget_peek(screen);
+            } else {
+                self.close_bars(screen);
+            }
             for bar in &bars {
                 self.open(Spot { view: View::Bar, screen, edge: bar.edge }, handle);
             }
@@ -119,10 +134,13 @@ impl Desktop {
         }
     }
 
-    pub(super) fn close_bars(&mut self, screen: u32) {
+    fn spots_of_bars(&self, screen: u32) -> Vec<Spot> {
         let is_it = |spot: &Spot| spot.view == View::Bar && spot.screen == screen;
-        let there: Vec<Spot> = self.panes.iter().map(|pane| pane.spot).filter(is_it).collect();
-        there.into_iter().for_each(|spot| self.close(spot));
+        self.panes.iter().map(|pane| pane.spot).filter(is_it).collect()
+    }
+
+    pub(super) fn close_bars(&mut self, screen: u32) {
+        self.spots_of_bars(screen).into_iter().for_each(|spot| self.close(spot));
         // Nobody tells that the pointer has left what is gone.
         self.shell.forget_peek(screen);
     }
@@ -136,26 +154,39 @@ impl Desktop {
         let away = self.shell.margins_of_bar(screen, bar, is_tucked);
         let spot = Spot { view: View::Bar, screen, edge: bar.edge };
         let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot == spot) else { return };
-        let depth = bar.depth() as u32;
-        let (width, height) = if bar.edge.is_upright() { (depth, 0) } else { (0, depth) };
-        pane.layer.set_size(width, height);
-        pane.layer.set_exclusive_zone(if bar.hides == NEVER { bar.zone() as i32 } else { 0 });
-        set_away(&pane.layer, away);
         pane.zoom = bar.zoom();
-        pane.surface.commit();
-        pane.due = Some(Instant::now());
+        // `size` asks for the bar that is drawn now.
+        (self.shell.here, self.shell.bars.now) = (screen, bar.edge);
+        self.fit(spot, |_, pane| {
+            pane.layer.set_exclusive_zone(if bar.hides == NEVER { bar.zone() as i32 } else { 0 });
+            set_away(&pane.layer, away);
+        });
     }
 
     /// Sets up the surface of a bar that has just been made.
     pub(super) fn begin_bar(&self, spot: Spot, layer: &Larger) -> f32 {
         let bars = self.shell.bars_on(spot.screen);
         let Some(bar) = bars.iter().find(|bar| bar.edge == spot.edge) else { return 1.0 };
-        // Windows end beside the bar, unless it goes away.
-        if bar.hides == NEVER {
+        // Windows end beside the bar, unless it goes away. While the old ones are still there it does not care for
+        // their room, and gets its own from `give_room`.
+        if self.is_awaited(spot) {
+            layer.set_exclusive_zone(-1);
+        } else if bar.hides == NEVER {
             layer.set_exclusive_zone(bar.zone() as i32);
         }
         set_away(layer, self.shell.margins_of_bar(spot.screen, bar, false));
         bar.zoom()
+    }
+
+    /// The windows make room for a bar now.
+    pub(super) fn give_room(&self, spot: Spot) {
+        let bars = self.shell.bars_on(spot.screen);
+        let bar = bars.iter().find(|bar| bar.edge == spot.edge);
+        let pane = self.panes.iter().find(|pane| pane.spot == spot);
+        if let (Some(bar), Some(pane)) = (bar, pane) {
+            pane.layer.set_exclusive_zone(if bar.hides == NEVER { bar.zone() as i32 } else { 0 });
+            pane.say();
+        }
     }
 
     /// Our labwc says that a window covers a bar, or no longer does.
@@ -205,7 +236,7 @@ impl Desktop {
             }
             if let Some(pane) = self.panes.iter().find(|pane| pane.spot == spot) {
                 pane.layer.set_keyboard_interactivity(keys);
-                pane.surface.commit();
+                pane.say();
             }
         }
     }
@@ -238,7 +269,7 @@ impl Desktop {
                 let away = self.shell.margins_of_bar(screen, bar, tuck);
                 if let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot == spot) {
                     set_away(&pane.layer, away);
-                    pane.surface.commit();
+                    pane.say();
                 }
             }
         }
@@ -248,5 +279,20 @@ impl Desktop {
     pub(super) fn in_view(&self, spot: Option<Spot>, at: Vec2) -> Vec2 {
         let pane = self.panes.iter().find(|pane| Some(pane.spot) == spot);
         at / pane.map_or(1.0, |pane| pane.zoom)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn new_bars_come_beside_the_old_ones_where_nothing_overlaps() {
+        use Edge::*;
+        assert!(can_follow(&[Bottom], &[Top]) && can_follow(&[Bottom], &[Left]));
+        assert!(can_follow(&[Bottom, Top], &[Left, Right]));
+        assert!(!can_follow(&[Bottom], &[Bottom, Top]));
+        assert!(!can_follow(&[Bottom], &[Left, Top]));
+        assert!(!can_follow(&[Bottom], &[]));
     }
 }

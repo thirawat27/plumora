@@ -49,6 +49,7 @@ pub(super) struct Pane {
     pub(super) due: Option<Instant>,
     /// When it was drawn last, and whether the compositor has shown that.
     pub(super) drawn: Option<(Instant, bool)>,
+    pub(super) fit: Fit,
     /// Whether it is no longer wanted, and only still on its way out.
     pub(super) leaving: bool,
     /// What a screen reader knows of it, while there is one.
@@ -69,6 +70,14 @@ impl Pane {
         let due = if self.events.is_empty() { self.due? } else { Instant::now() };
         let rest = |shown: bool| if shown { FRAME } else { PATIENCE };
         Some(self.drawn.map_or(due, |(drawn, shown)| due.max(drawn + rest(shown))))
+    }
+
+    /// Takes it off the screen.
+    pub(super) fn end(self) {
+        // The picture goes before the surface that shows it.
+        drop(self.canvas);
+        self.layer.destroy();
+        self.surface.destroy();
     }
 }
 
@@ -201,6 +210,7 @@ impl Desktop {
             events: Vec::new(),
             due,
             drawn: None,
+            fit: Fit::default(),
             leaving: false,
             reading: None,
             wallpaper: None,
@@ -212,26 +222,14 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.access.moved) {
             return;
         }
-        if let Some(index) = self.panes.iter().position(|pane| pane.spot.view == View::Clicks) {
-            let pane = &self.panes[index];
-            self.stand(&pane.layer, View::Clicks, pane.screen);
-            pane.surface.commit();
-            self.panes[index].due = Some(Instant::now());
-        }
+        self.fit(View::Clicks.into(), |desktop, pane| desktop.stand(&pane.layer, View::Clicks, pane.screen));
     }
 
     pub(super) fn close(&mut self, spot: Spot) {
-        self.panes.retain_mut(|pane| {
-            if pane.spot != spot {
-                return true;
-            }
+        for pane in self.panes.extract_if(.., |pane| pane.spot == spot) {
             self.tidy = Some(Instant::now() + TIDY);
-            // The picture goes before the surface that shows it.
-            pane.canvas = None;
-            pane.layer.destroy();
-            pane.surface.destroy();
-            false
-        });
+            pane.end();
+        }
         self.pointed = self.pointed.filter(|pointed| *pointed != spot);
         if spot.view == View::Bar {
             self.bars.forget(spot);
@@ -263,7 +261,7 @@ impl Desktop {
             pane.surface.set_input_region(None);
             pane.layer.set_keyboard_interactivity(keys);
         }
-        pane.surface.commit();
+        pane.say();
     }
 
     /// A page that only says that something is done leaves the keyboard to the windows. What opens while
@@ -417,9 +415,10 @@ impl Desktop {
         let (mut config, kind) = self.usual.clone().ok_or("no graphics card")?;
         (config.width, config.height) = pixels;
         target.configure(&gpu.device, &config);
+        let inherited = retire::inherited(&mut self.retired, spot);
         let mut ready = || self.spare.take_if(|(ready, _)| *ready == kind).map(|(_, ui)| ui);
         let ui = (!things::is_thing(spot.view) && spot.view != View::Icons)
-            .then(|| ready().unwrap_or_else(|| interface(gpu, kind)));
+            .then(|| inherited.or_else(&mut ready).unwrap_or_else(|| interface(gpu, kind)));
         pane.canvas = Some(Canvas { target, config, ui });
         Ok(())
     }
@@ -465,11 +464,19 @@ impl Dispatch<layer_surface::ZwlrLayerSurfaceV1, Spot> for Desktop {
         match event {
             layer_surface::Event::Configure { serial, width, height } => {
                 layer.ack_configure(serial);
+                // One that is out of use can have the same spot.
+                let pane = desktop.panes.iter_mut().find(|pane| *pane.layer == *layer);
+                if pane.is_none_or(|pane| pane.knows((width, height))) {
+                    return;
+                }
                 if let Err(error) = desktop.configure(*spot, width, height, handle) {
                     desktop.failure = Some(error.to_string());
                 }
             }
             layer_surface::Event::Closed => {
+                if desktop.lose_retired(layer) {
+                    return;
+                }
                 desktop.close(*spot);
                 if spot.view == View::Board {
                     desktop.shell.board = None;
@@ -488,17 +495,18 @@ impl Dispatch<layer_surface::ZwlrLayerSurfaceV1, Spot> for Desktop {
 impl Dispatch<wl_surface::WlSurface, Spot> for Desktop {
     fn event(
         desktop: &mut Self,
-        _: &wl_surface::WlSurface,
+        surface: &wl_surface::WlSurface,
         event: wl_surface::Event,
         spot: &Spot,
         _: &Connection,
         handle: &QueueHandle<Self>,
     ) {
         if let wl_surface::Event::PreferredBufferScale { factor } = event
-            && let Some(pane) = desktop.panes.iter_mut().find(|pane| pane.spot == *spot)
+            && let Some(pane) = desktop.panes.iter_mut().find(|pane| pane.surface == *surface)
             && pane.scale != factor
         {
             pane.scale = factor.max(1);
+            pane.scaled();
             let size = pane.size;
             if (pane.canvas.is_some() || pane.wallpaper.is_some())
                 && let Err(error) = desktop.configure(*spot, size.0, size.1, handle)

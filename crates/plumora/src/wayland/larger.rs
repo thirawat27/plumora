@@ -36,8 +36,14 @@ impl Larger {
         (points as f32 * self.zoom).round() as i32
     }
 
+    /// As the compositor counts it.
+    pub(super) fn grown(&self, size: (u32, u32)) -> (u32, u32) {
+        (self.grow(size.0 as i32) as u32, self.grow(size.1 as i32) as u32)
+    }
+
     pub(super) fn set_size(&self, width: u32, height: u32) {
-        self.layer.set_size(self.grow(width as i32) as u32, self.grow(height as i32) as u32);
+        let (width, height) = self.grown((width, height));
+        self.layer.set_size(width, height);
     }
 
     pub(super) fn set_margin(&self, top: i32, right: i32, bottom: i32, left: i32) {

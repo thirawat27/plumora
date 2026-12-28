@@ -235,7 +235,7 @@ impl Desktop {
             let has_keys = Some(pane.spot) == wanted;
             let keys = if has_keys { KeyboardInteractivity::Exclusive } else { KeyboardInteractivity::None };
             pane.layer.set_keyboard_interactivity(keys);
-            pane.surface.commit();
+            pane.say();
             if let Some(reading) = pane.reading.as_mut().filter(|_| !has_keys) {
                 // Or the bar as a whole would be read out on the way out of it.
                 reading.follow(false);

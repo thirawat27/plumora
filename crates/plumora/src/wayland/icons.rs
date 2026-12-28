@@ -95,14 +95,15 @@ impl Desktop {
         let (width, _) = self.shell.size(View::Icons);
         if self.icons.width != width {
             self.icons.width = width;
-            pane.layer.set_size(width, 0);
-            pane.surface.commit();
+            let spot = pane.spot;
+            self.fit(spot, |_, _| ());
         }
+        let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Icons) else { return };
         // Asked for from the start, some compositors would take the keyboard from a program for it.
         if pane.drawn.is_some() && !self.icons.takes_keys && pane.layer.version() >= 4 {
             self.icons.takes_keys = true;
             pane.layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
-            pane.surface.commit();
+            pane.say();
             // A click beside them is for them too.
             let is_paper =
                 |pane: &&Pane| pane.spot.view == View::Wallpaper && Some(pane.spot.screen) == screen;

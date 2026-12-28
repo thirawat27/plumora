@@ -46,6 +46,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::{
 mod awake;
 mod bars;
 mod dim;
+mod fit;
 mod front;
 mod icons;
 mod input;
@@ -57,6 +58,7 @@ mod popups;
 mod reader;
 mod recorder;
 mod repeat;
+mod retire;
 mod things;
 mod transfer;
 mod typist;
@@ -67,6 +69,7 @@ mod words;
 use awake::Keeper;
 use bars::Bars;
 use dim::Dim;
+use fit::Fit;
 use front::Front;
 use icons::Icons;
 use larger::Larger;
@@ -76,6 +79,7 @@ use popups::PopupsFace;
 use reader::{Reach, Reading, Told};
 use recorder::Recorder;
 use repeat::{Held, Rhythm};
+use retire::Retired;
 use transfer::{Own, Transfer};
 use typist::Typist;
 use wake::Wake;
@@ -139,6 +143,7 @@ pub struct Desktop {
     instance: wgpu::Instance,
     gpu: Option<Gpu>,
     panes: Vec<Pane>,
+    retired: Vec<Retired>,
     /// The view below the pointer, and below the finger.
     pointed: Option<Spot>,
     pointer_at: Vec2,
@@ -388,6 +393,7 @@ impl Desktop {
             instance: Gpu::quick_instance(),
             gpu: None,
             panes: Vec::new(),
+            retired: Vec::new(),
             pointed: None,
             pointer_at: Vec2::ZERO,
             is_grabbed: false,
@@ -435,7 +441,11 @@ impl Desktop {
         let others = [pictures, self.tidy, self.icons.rest, self.shell.programs_due(), energy, self.dim.due]
             .into_iter()
             .chain([popups, self.things.rest, self.shell.extras_due(), self.shell.notes_due()]);
-        let wait = panes.chain(others.flatten()).chain(self.held.map(|held| held.due)).min();
+        let wait = panes
+            .chain(others.flatten())
+            .chain(self.retired.iter().map(Retired::due))
+            .chain(self.held.map(|held| held.due))
+            .min();
         let wait = wait.map(|due| due.saturating_duration_since(Instant::now()));
         wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ })
     }
@@ -574,6 +584,7 @@ impl Desktop {
         self.follow_views(handle);
         self.follow_recorder(handle);
         self.follow_popups(handle);
+        self.follow_retired();
         self.follow_reader();
         self.fit_panel();
         self.fit_page();
@@ -667,12 +678,7 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.media.resized) {
             return;
         }
-        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Quick) {
-            let size = self.shell.size(View::Quick);
-            // The compositor answers with it, and then the panel is drawn again.
-            pane.layer.set_size(size.0, size.1);
-            pane.surface.commit();
-        }
+        self.fit(View::Quick.into(), |_, _| ());
     }
 
     /// Each page is as high as what it shows, and one can follow another in the same place.
@@ -680,11 +686,10 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.page_moved) {
             return;
         }
-        let (size, keys) = (self.shell.size(View::Page), self.keys_for(View::Page));
-        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Page && !pane.leaving) {
-            pane.layer.set_size(size.0, size.1);
-            pane.layer.set_keyboard_interactivity(keys);
-            pane.surface.commit();
+        if self.is_open(View::Page) {
+            self.fit(View::Page.into(), |desktop, pane| {
+                pane.layer.set_keyboard_interactivity(desktop.keys_for(View::Page));
+            });
         }
     }
 
@@ -694,14 +699,8 @@ impl Desktop {
             return;
         }
         for view in [View::Tray, View::Tip] {
-            let size = self.shell.size(view);
-            let is_it = |pane: &Pane| pane.spot.view == view && !pane.leaving;
-            if let Some(index) = self.panes.iter().position(is_it) {
-                let pane = &self.panes[index];
-                pane.layer.set_size(size.0, size.1);
-                self.stand(&pane.layer, view, pane.screen);
-                pane.surface.commit();
-                self.panes[index].due = Some(Instant::now());
+            if self.is_open(view) {
+                self.fit(view.into(), |desktop, pane| desktop.stand(&pane.layer, view, pane.screen));
             }
         }
     }
@@ -711,10 +710,8 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.leaving.resized) {
             return;
         }
-        let size = self.shell.size(View::Leave);
-        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Leave && !pane.leaving) {
-            pane.layer.set_size(size.0, size.1);
-            pane.surface.commit();
+        if self.is_open(View::Leave) {
+            self.fit(View::Leave.into(), |_, _| ());
         }
     }
 
@@ -777,12 +774,7 @@ impl Desktop {
         };
         if self.peeked != Some(window) {
             self.peeked = Some(window);
-            if let Some(index) = self.panes.iter().position(|pane| pane.spot.view == View::Peek) {
-                let pane = &self.panes[index];
-                self.stand(&pane.layer, View::Peek, pane.screen);
-                pane.surface.commit();
-                self.panes[index].due = Some(Instant::now());
-            }
+            self.fit(View::Peek.into(), |desktop, pane| desktop.stand(&pane.layer, View::Peek, pane.screen));
         }
     }
 
@@ -891,6 +883,7 @@ impl Desktop {
             // It says when this picture is on the screen, which is the time for the next one.
             pane.surface.frame(handle, pane.spot);
             gpu.queue.present(frame);
+            pane.fit.sent();
             pane.drawn = Some((now, false));
             let own = match repaint {
                 // What still moves in a borrowed interface belongs to another view.

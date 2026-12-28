@@ -1,8 +1,9 @@
 #!/bin/sh
 # Makes the container in which this runs a system that starts in a virtual machine, with the package of Plumora:
-# prepare.sh <package>. A person called plum is logged in at once, as after a login screen. See run.py beside this.
+# prepare.sh <package> [the script that runs in it, inside.sh or steady.sh]. A person called plum is logged in at once,
+# as after a login screen. See run.py beside this.
 set -eu
-package=$(readlink -f "$1") here=$(cd "$(dirname "$0")" && pwd)
+package=$(readlink -f "$1") script=${2:-inside.sh} here=$(cd "$(dirname "$0")" && pwd)
 export DEBIAN_FRONTEND=noninteractive
 exec 3>&1 > /tmp/prepare.log 2>&1
 trap '[ $? = 0 ] || tail -n 40 /tmp/prepare.log >&3' EXIT
@@ -12,6 +13,8 @@ case " $ID ${ID_LIKE:-} " in
     apt-get --quiet=2 update
     apt-get --quiet=2 --yes --no-install-recommends install linux-image-generic initramfs-tools systemd-sysv udev \
         libpam-systemd dbus-user-session locales xfce4-taskmanager mousepad "$package"
+    # steady.sh shows signs of programs with them. It runs only here, the desktop is the same everywhere.
+    [ "$script" != steady.sh ] || apt-get --quiet=2 --yes --no-install-recommends install python3-dbus python3-gi
     echo "virtio_blk
 ext4" >> /etc/initramfs-tools/modules
     update-initramfs -c -k all ;;
@@ -60,7 +63,7 @@ END
 # shellcheck disable=SC2016
 echo '[ "$(tty)" != /dev/tty1 ] || exec plumora-session >> /home/plum/session.log 2>&1' > /home/plum/.bash_profile
 chown plum /home/plum/.bash_profile
-install -m 755 "$here/inside.sh" /usr/local/sbin/plumora-test
+install -m 755 "$here/$script" /usr/local/sbin/plumora-test
 cat > /etc/systemd/system/plumora-test.service <<'END'
 [Unit]
 After=getty@tty1.service

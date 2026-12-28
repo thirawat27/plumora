@@ -130,12 +130,16 @@ echo LANG=fr_FR.UTF-8 > /etc/default/locale
 printf 'XKBLAYOUT=fr\nXKBOPTIONS=ctrl:nocaps\n' > /etc/default/keyboard
 says "fr_FR.UTF-8 fr grp:win_space_toggle,ctrl:nocaps" LANG=
 says "de_DE.UTF-8 fr grp:win_space_toggle,ctrl:nocaps" LANG=de_DE.UTF-8
-# On Undora OS nothing chosen means Thai, whatever the login says.
+# On Undora OS nothing chosen means English, whatever the login says.
 mkdir /usr/share/undora
 : > /usr/share/undora/system
 rm /etc/default/*
 mv /etc/locale.conf /tmp/locale.conf 2>/dev/null || true
+says "en_US.UTF-8 us grp:win_space_toggle" LANG=de_DE.UTF-8
+# What the installer has written stays.
+echo LANG=th_TH.UTF-8 > /etc/locale.conf
 says "th_TH.UTF-8 us,th grp:win_space_toggle" LANG=de_DE.UTF-8
+rm /etc/locale.conf
 [ ! -e /tmp/locale.conf ] || mv /tmp/locale.conf /etc/
 rm -r /usr/share/undora
 rmdir /etc/default

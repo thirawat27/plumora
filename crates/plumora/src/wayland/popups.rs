@@ -68,9 +68,15 @@ impl Desktop {
         let is_there = self.panes.iter().any(|pane| pane.spot.view == View::Popups);
         let face = self.popups_face();
         let is_covered = face.middle.is_some() && self.popups.middle != face.middle;
-        let is_elsewhere = (self.popups.corner, self.popups.stage) != (face.corner, face.stage);
-        if is_there && (!is_wanted || is_elsewhere || is_covered) {
+        let is_elsewhere = self.popups.stage != face.stage;
+        // The next surface goes on with the focus of the one before.
+        let mut had_keys = false;
+        if is_there && (!is_wanted || is_elsewhere) {
             self.close(View::Popups.into());
+        } else if is_there && is_covered {
+            had_keys = self.popups.has_keys;
+            // It comes again above what covers it.
+            self.retire(&[View::Popups.into()], vec![View::Popups.into()], handle);
         }
         if !is_wanted {
             return;
@@ -90,38 +96,40 @@ impl Desktop {
             }
         }
         let is_changed = std::mem::take(&mut self.shell.popups.is_changed);
-        let Some(pane) = self.panes.iter_mut().find(|pane| pane.spot.view == View::Popups) else { return };
         if is_changed {
-            pane.due = Some(Instant::now());
+            self.redraw(|view| view == View::Popups);
         }
         if self.popups == face {
             return;
         }
         let before = std::mem::replace(&mut self.popups, face);
-        let face = &self.popups;
-        let [top, right, bottom, left] = face.margin;
-        pane.layer.set_margin(top, right, bottom, left);
-        pane.layer.set_size(face.size.0, face.size.1);
-        if before.places != face.places {
-            let region = self.compositor.create_region(handle, ());
-            for place in &face.places {
-                let (from, size) = (place.min * pane.layer.zoom, place.size() * pane.layer.zoom);
-                region.add(from.x as i32, from.y as i32, size.x.ceil() as i32, size.y.ceil() as i32);
+        self.fit(View::Popups.into(), |desktop, pane| {
+            let face = &desktop.popups;
+            if before.corner != face.corner {
+                desktop.stand(&pane.layer, View::Popups, pane.screen);
             }
-            pane.surface.set_input_region(Some(&region));
-            region.destroy();
-        }
-        if before.has_keys != face.has_keys {
-            pane.layer.set_keyboard_interactivity(if face.has_keys {
-                KeyboardInteractivity::Exclusive
-            } else {
-                KeyboardInteractivity::None
-            });
-            if face.has_keys && !self.shell.is_answering() {
-                // The first card gets the focus, and shows it.
-                pane.events.push(Event::Key(alovira::input::Key::Tab));
+            let [top, right, bottom, left] = face.margin;
+            pane.layer.set_margin(top, right, bottom, left);
+            if before.places != face.places {
+                let region = desktop.compositor.create_region(handle, ());
+                for place in &face.places {
+                    let (from, size) = (place.min * pane.layer.zoom, place.size() * pane.layer.zoom);
+                    region.add(from.x as i32, from.y as i32, size.x.ceil() as i32, size.y.ceil() as i32);
+                }
+                pane.surface.set_input_region(Some(&region));
+                region.destroy();
             }
+            if before.has_keys != face.has_keys {
+                pane.layer.set_keyboard_interactivity(if face.has_keys {
+                    KeyboardInteractivity::Exclusive
+                } else {
+                    KeyboardInteractivity::None
+                });
+            }
+        });
+        if !before.has_keys && !had_keys && self.popups.has_keys && !self.shell.is_answering() {
+            // The first card gets the focus, and shows it.
+            self.tell(Some(View::Popups.into()), Event::Key(alovira::input::Key::Tab));
         }
-        pane.surface.commit();
     }
 }

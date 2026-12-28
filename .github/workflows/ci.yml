@@ -42,6 +42,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --exclude undora --exclude undora-shared --locked
       - run: cargo plumora unit
+      - run: python3 tools/machine/steady.py --test
 
   package:
     needs: code
@@ -126,6 +127,10 @@ jobs:
       - name: Use it in a virtual machine
         if: ${{ !cancelled() }}
         run: sh tools/machine/start "${{ matrix.image }}" out pictures
+      # The desktop is the same everywhere, so once is enough.
+      - name: Look for views that jump or flicker
+        if: ${{ !cancelled() && matrix.name == 'ubuntu' }}
+        run: mkdir steady && cd steady && sh ../tools/machine/start "${{ matrix.image }}" ../out ../pictures/steady steady.sh
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

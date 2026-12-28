@@ -6,6 +6,12 @@ use std::time::Instant;
 /// How long the sign of a program that starts moves, if no window comes.
 const PATIENCE: Duration = Duration::from_secs(4);
 
+/// How many seconds the hop of a program that starts takes.
+const HOP: f32 = std::f32::consts::PI / HOPS;
+
+/// How fast it hops.
+const HOPS: f32 = 5.5;
+
 impl Shell {
     /// Shows a view, also while it comes or goes. Says whether it is there; one that is gone can be
     /// taken away.
@@ -224,15 +230,29 @@ impl Shell {
         }
     }
 
-    /// How far a program on the bar jumps up, while it has no window yet.
-    pub(super) fn jump(&mut self, ui: &mut Ui, id: Id, app: &App, has_window: bool) -> f32 {
+    /// How far a program on the bar jumps up, and how solid it is, while it has no window yet.
+    pub(super) fn jump(&mut self, ui: &mut Ui, id: Id, app: &App, has_window: bool) -> (f32, f32) {
         self.starting.retain(|(_, since)| since.elapsed() < PATIENCE);
         let since = self.starting.iter().find(|(id, _)| *id == app.id).map(|(_, since)| *since);
         let is_coming = since.is_some() && !has_window && !self.still;
         let strength = ui.ctx.animate(id.with("jump"), if is_coming { 1.0 } else { 0.0 }, Motion::SMOOTH);
-        let Some(since) = since.filter(|_| strength > 0.01) else { return 0.0 };
+        let Some(since) = since.filter(|_| strength > 0.01) else { return (0.0, 1.0) };
         ui.ctx.request_repaint();
-        (since.elapsed().as_secs_f32() * 5.5).sin().abs() * 7.0 * strength
+        let (up, solid) = coming(self.style.movement, since.elapsed().as_secs_f32());
+        (up * strength, 1.0 - (1.0 - solid) * strength)
+    }
+}
+
+/// How far up a program is that started so many seconds ago, and how solid, for a kind of movement of the table. A
+/// lively one hops until its window comes. Usually it hops once and then breathes, and a calm one only breathes.
+fn coming(movement: usize, since: f32) -> (f32, f32) {
+    let hop = (since * HOPS).sin().abs() * 7.0;
+    let breath = |since: f32| 0.8 + 0.2 * (since * std::f32::consts::TAU / 1.4).cos();
+    match movement {
+        0 => (0.0, breath(since)),
+        1 if since < HOP => (hop, 1.0),
+        1 => (0.0, breath(since - HOP)),
+        _ => (hop, 1.0),
     }
 }
 
@@ -308,6 +328,23 @@ mod tests {
             shell.ended(&window(3, ended));
         }
         assert_eq!(shell.ashes.iter().map(|app| app.id.as_str()).collect::<Vec<_>>(), ["foot", "thunar"]);
+    }
+
+    #[test]
+    fn a_program_that_starts_hops_once_and_then_breathes() {
+        assert!((coming(1, HOP / 2.0).0 - 7.0).abs() < 0.01);
+        for step in 0..400 {
+            let since = step as f32 / 100.0;
+            let (up, solid) = coming(1, since);
+            assert!(since < HOP || up == 0.0, "{since}");
+            assert!((0.6..=1.0).contains(&solid));
+            // Without a hop where movements are calm, and as before where they are lively.
+            assert_eq!(coming(0, since).0, 0.0);
+            assert_eq!(coming(2, since), ((since * 5.5).sin().abs() * 7.0, 1.0));
+        }
+        // It is solid while it hops, and does not fade at once.
+        assert_eq!(coming(1, HOP / 2.0).1, 1.0);
+        assert_eq!(coming(1, HOP).1, 1.0);
     }
 
     #[test]

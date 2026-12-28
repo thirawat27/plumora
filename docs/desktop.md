@@ -37,6 +37,8 @@ The programs that belong to the system, such as backups and trying a program out
   right click its menu, and the wheel and its button do what the program has for them. When there are many, the others
   are behind the small arrow; one that calls for attention comes out. Super+Shift+B lists all of them for the keyboard.
   Old programs for X11 that only know the way before this one have no sign.
+- A program that starts hops once on the bar and then breathes until its window comes. With calm movements it only
+  breathes, and with lively ones it hops all the time.
 - An orange sign appears while a program uses the microphone or the camera. The panel says which one.
 - Right-click a free place of the bar and choose "Arrange the bar" to put it at another edge, also at the left or the
   right, to make it smaller or larger, and to move, add or remove its parts. "As on the first day" brings the usual one

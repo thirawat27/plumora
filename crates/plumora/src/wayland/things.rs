@@ -73,7 +73,11 @@ impl Desktop {
         for spot in wanted.iter().filter(|spot| !there.contains(spot)) {
             self.open(*spot, handle);
         }
-        for pane in self.panes.iter_mut().filter(|pane| is_thing(pane.spot.view)) {
+        for index in 0..self.panes.len() {
+            let pane = &self.panes[index];
+            if !is_thing(pane.spot.view) {
+                continue;
+            }
             let id = if let View::Thing(id) = pane.spot.view { id } else { CLOCK };
             if !self.shell.things.rooms.contains_key(&pane.spot.screen) {
                 continue;
@@ -94,21 +98,19 @@ impl Desktop {
             if before == Some(setup) {
                 continue;
             }
-            pane.layer.set_anchor(anchor);
-            let [top, right, bottom, left] = margin;
-            pane.layer.set_margin(top, right, bottom, left);
-            if before.is_none_or(|before| before.2 != size) {
-                pane.layer.set_size(size.0, size.1);
-            }
-            if before.is_none_or(|before| before.3 != through) {
-                let nothing = self.compositor.create_region(handle, ());
-                pane.surface.set_input_region(through.then_some(&nothing));
-                nothing.destroy();
-            }
-            if takes_keys {
-                pane.layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
-            }
-            pane.surface.commit();
+            self.fit(pane.spot, |desktop, pane| {
+                pane.layer.set_anchor(anchor);
+                let [top, right, bottom, left] = margin;
+                pane.layer.set_margin(top, right, bottom, left);
+                if before.is_none_or(|before| before.3 != through) {
+                    let nothing = desktop.compositor.create_region(handle, ());
+                    pane.surface.set_input_region(through.then_some(&nothing));
+                    nothing.destroy();
+                }
+                if takes_keys {
+                    pane.layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
+                }
+            });
         }
         // Each is drawn again only when it would look different.
         let mut faces = HashMap::new();
@@ -159,11 +161,10 @@ impl Desktop {
         if !std::mem::take(&mut self.shell.extras.resized) {
             return;
         }
-        if let Some(pane) = self.panes.iter().find(|pane| pane.spot.view == View::Extra && !pane.leaving) {
-            let size = self.shell.size(View::Extra);
-            pane.layer.set_size(size.0, size.1);
-            self.stand(&pane.layer, View::Extra, pane.screen);
-            pane.surface.commit();
+        if self.is_open(View::Extra) {
+            self.fit(View::Extra.into(), |desktop, pane| {
+                desktop.stand(&pane.layer, View::Extra, pane.screen);
+            });
         }
     }
 }

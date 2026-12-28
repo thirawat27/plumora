@@ -206,11 +206,11 @@ impl Shell {
         self.tell_app(ui, &r, app, window);
         let inner = rect(place.min.x + 7.0, place.min.y + 7.0, 30.0, 30.0);
         let inner = lively(ui, &r, self.turn(place, inner));
-        let up = self.jump(ui, id, app, window.is_some());
+        let (up, solid) = self.jump(ui, id, app, window.is_some());
         let there = presence(ui, id.with("there"), true, self.still);
         let inner =
             Rect::from_center_size(inner.center() - vec2(0.0, up), inner.size() * (0.5 + 0.5 * there));
-        ui.faded(there.clamp(0.0, 1.0), |ui| show_icon(ui, inner, app));
+        ui.faded(there.clamp(0.0, 1.0) * solid, |ui| show_icon(ui, inner, app));
         self.show_badge(ui, inner, app, window);
         let middle = self.middle_on_bar(ui.area(), place);
         if let Some(window) = window {

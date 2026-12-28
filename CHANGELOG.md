@@ -3,6 +3,16 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## 0.2.0
+
+- What opens at the bar, messages, the names of signs and the small pictures of windows no longer jump or flicker when they
+  change their size or their place: both come together with the new picture
+- The bar no longer goes away for a moment when it moves to another edge
+- A program that starts hops once on the bar and then breathes until its window comes. With calm movements it only
+  breathes, and with lively ones it hops all the time as before
+- On Undora OS the desktop starts in English instead of Thai if no language was chosen. A language chosen by the installer
+  or in the settings stays. The Thai keyboard comes with the Thai language, or is chosen under Keyboard
+
 ## 0.1.1
 
 - In VMware without 3D the desktop did not start at all, and the screen stayed black. With 3D, programs such as the app store and the
