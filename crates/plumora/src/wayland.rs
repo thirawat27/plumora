@@ -185,8 +185,6 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.keeper = Keeper::new(&globals, &handle);
         desktop.dim = Dim::new(&globals, &handle);
         desktop.front.manager = globals.bind(&handle, 1..=1, ()).ok();
-        desktop.typing = globals.bind(&handle, 1..=1, ()).ok();
-        desktop.shell.can_type = desktop.typing.is_some();
         desktop.recorder = Recorder::new(&globals, &handle);
         desktop.shell.can_have_all_keys = desktop.recorder.is_possible();
     }

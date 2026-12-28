@@ -181,6 +181,7 @@ impl Shell {
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 17.0, icons::USB, color);
         if r.clicked {
+            self.leave_pages();
             self.drives.is_shown = true;
         }
     }
@@ -188,6 +189,7 @@ impl Shell {
     /// The panel with the list of them.
     pub fn toggle_drives(&mut self) {
         self.toggle(View::Quick);
+        self.leave_pages();
         self.drives.is_shown = self.open == Some(View::Quick) && !self.drives.all.is_empty();
     }
 

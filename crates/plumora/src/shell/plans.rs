@@ -207,9 +207,14 @@ impl Shell {
             self.toggle(View::Quick);
         }
         // Whatever else the panel shows there gives way.
-        (self.energy.is_open, self.networks.is_open, self.drives.is_shown) = (false, false, false);
+        self.leave_pages();
         self.reading = false;
         self.open_day(day);
+    }
+
+    /// Closes what the panel shows in the place of its first page.
+    pub(super) fn leave_pages(&mut self) {
+        (self.energy.is_open, self.networks.is_open, self.drives.is_shown) = (false, false, false);
     }
 
     fn open_day(&mut self, day: i64) {

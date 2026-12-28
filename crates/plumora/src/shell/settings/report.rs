@@ -7,8 +7,24 @@ use super::*;
 use std::io::Write;
 use std::process::{Command, Stdio};
 
-/// Settings with a text of the person, which can say anything.
-const OWN: [&str; 3] = ["picture", "date", "bar-form"];
+/// Settings that are more than a choice can hold anything: a note, a command, the path of a picture. Only of these
+/// it is known that they name nobody.
+const KNOWN: [&str; 14] = [
+    "accent",
+    "solid",
+    "font",
+    "font-title",
+    "font-document",
+    "font-code",
+    "subpixels",
+    "icon-theme",
+    "program-theme",
+    "pointer-theme",
+    "shuffle",
+    "title-buttons",
+    "week-start",
+    "since-christ",
+];
 
 impl Shell {
     pub(super) fn copy_report(&mut self) {
@@ -88,11 +104,18 @@ fn system_name(text: &str) -> String {
 /// What is not as it is without the person.
 fn changed(style: &Style) -> String {
     let (own, usual) = (style.text(), Style::default().text());
-    let is_told = |line: &&str| {
-        let name = line.split('=').next().unwrap_or_default();
-        !OWN.contains(&name) && !usual.lines().any(|known| known == *line)
+    let is_harmless = |name: &str| {
+        let setting = style::LOOK.iter().find(|setting| setting.about.name == name);
+        KNOWN.contains(&name)
+            || setting.is_some_and(|setting| !matches!(setting.kind, crate::setting::Kind::Own(..)))
     };
-    own.lines().filter(is_told).collect::<Vec<_>>().join(", ")
+    let changed = own.lines().filter(|line| !usual.lines().any(|known| known == *line));
+    // That there is one can matter, but not what it says.
+    let told = changed.map(|line| match line.split_once('=') {
+        Some((name, _)) if !is_harmless(name) => name,
+        _ => line,
+    });
+    told.collect::<Vec<_>>().join(", ")
 }
 
 /// The cards with their drivers.
@@ -138,7 +161,17 @@ mod tests {
         let picture = Some(PathBuf::from("/home/mali/me.png"));
         let date = "'mali' dd".to_string();
         let style = Style { corners: 3, picture, date, ..Style::default() };
-        assert_eq!(changed(&style), "corners=3");
+        let told = changed(&style);
+        assert!(told.contains("corners=3") && told.contains("picture") && !told.contains("mali"), "{told}");
+        // Whatever somebody writes into any of them.
+        for setting in style::LOOK.iter().filter(|setting| !KNOWN.contains(&setting.about.name)) {
+            let mut style = Style::default();
+            if let crate::setting::Kind::Own(read, _) = setting.kind {
+                read(&mut style, "/home/mali/a");
+            }
+            let told = changed(&style);
+            assert!(!told.contains("mali"), "{told}");
+        }
         assert_eq!(changed(&Style::default()), "");
         let text = report(&style, "th_TH.UTF-8");
         assert!(text.starts_with("Plumora: ") && text.contains("Language: th_TH.UTF-8\n"));

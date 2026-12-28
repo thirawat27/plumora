@@ -296,6 +296,12 @@ impl Shell {
     /// Opens at a place of the desktop, or beside the bar: then the height is below 0, and the other number says
     /// where along it.
     pub(in crate::shell) fn open_popup(&mut self, popup: Popup, at: Vec2) {
+        // One takes the place of another.
+        if let Some(Popup::Of(old)) = self.extras.popup.clone().filter(|_| self.open == Some(View::Extra))
+            && self.extras.running.contains_key(&old)
+        {
+            self.tell_extra(&old, &json!({ "type": "closed" }));
+        }
         if let Popup::Of(id) = &popup {
             let id = id.clone();
             self.tell_extra(&id, &json!({ "type": "opened" }));

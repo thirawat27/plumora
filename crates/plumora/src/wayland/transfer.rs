@@ -169,7 +169,10 @@ impl Desktop {
 
     /// The view that gets what is typed.
     fn typed_view(&self) -> Option<View> {
-        if self.shell.popups.has_keys { Some(View::Popups) } else { self.shell.open }
+        if self.shell.popups.has_keys {
+            return Some(View::Popups);
+        }
+        self.shell.open.or_else(|| self.typed_thing().map(|spot| spot.view))
     }
 
     pub(super) fn hear_pasted(&mut self) {

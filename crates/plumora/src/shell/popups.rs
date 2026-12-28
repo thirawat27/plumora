@@ -264,6 +264,7 @@ impl Shell {
         if self.open != Some(View::Quick) {
             self.toggle(View::Quick);
         }
+        self.leave_pages();
         self.reading = true;
     }
 

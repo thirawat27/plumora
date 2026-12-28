@@ -20,7 +20,7 @@ fn is_look(about: &crate::setting::About) -> bool {
     let is_page = |page: Page| {
         matches!(page, Page::Look | Page::Desk | Page::Bar | Page::BarParts | Page::Windows | Page::Mouse)
     };
-    let is_of_screens = matches!(about.act, Act::OnScreen | Act::BarScreens | Act::OwnBars);
+    let is_of_screens = matches!(about.act, Act::OnScreen | Act::BarScreens | Act::OwnBars | Act::IconScreen);
     about.places.iter().all(|place| is_page(place.page())) && !is_of_screens
 }
 
