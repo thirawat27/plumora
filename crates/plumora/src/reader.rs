@@ -27,6 +27,8 @@ const KEYS: &str = "org.freedesktop.a11y.Manager";
 const PATIENCE: Duration = Duration::from_secs(2);
 /// So long it can take to end, and until then no second one starts.
 const FAREWELL: Duration = Duration::from_secs(8);
+/// So long it may say goodbye before it is ended.
+const GOODBYE: Duration = Duration::from_secs(3);
 
 /// So long the last news can be found in the tree, and so much of it.
 const FRESH: Duration = Duration::from_secs(10);
@@ -83,7 +85,17 @@ fn start(is_leaving: bool) {
 
 fn stop() {
     let user = rustix::process::getuid().as_raw().to_string();
-    _ = Command::new("pkill").args(["-u", &user, "-x", PROGRAM]).status();
+    let ask = |sign: &str| _ = Command::new("pkill").args([sign, "-u", &user, "-x", PROGRAM]).status();
+    ask("-TERM");
+    // While Orca still starts, it ends what has not begun yet, begins, and hears nothing any more.
+    let since = Instant::now();
+    while is_running() {
+        if since.elapsed() >= GOODBYE {
+            ask("-KILL");
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
     // Orca leaves it on, and then every program goes on describing itself to nobody.
     if let Ok(bus) = Connection::session()
         && has_owner(&bus, STATUS)
