@@ -4,9 +4,11 @@
 use super::rough::{Rough, plain};
 use super::*;
 use crate::shell::Output;
+use crate::shell::told;
 use crate::shell::{Painted, is_bright_above};
 use crate::wayland::interface;
 use crate::wayland::panes::usual_config;
+use crate::words::Language;
 use alovira::Embedded;
 use alovira::Power;
 use alovira::context::Repaint;
@@ -204,6 +206,7 @@ impl Lock {
     /// Asks for the pictures below that are missing, and shows those that have come.
     fn follow_papers(&mut self, handle: &QueueHandle<Self>, now: Instant) -> Result<(), Box<dyn Error>> {
         if self.is_rough {
+            self.tell_simple(now);
             let look = Rough {
                 letters: self.told.letters,
                 is_busy: self.told.is_busy,
@@ -252,6 +255,17 @@ impl Lock {
             }
         }
         Ok(())
+    }
+
+    /// The rough picture has only the field.
+    fn tell_simple(&mut self, now: Instant) {
+        if let Some(voice) = self.voice.as_mut().filter(|_| self.is_told) {
+            let note = self.told.note.as_ref().map(|(note, _)| note.clone());
+            let failure = self.told.failure.map(|word| Language::of_session().say(word).to_string());
+            let said: Vec<String> = failure.into_iter().chain(note).collect();
+            let (parts, focus) = voice::simple(&said.join(" "));
+            voice.tell(&parts, focus, now);
+        }
     }
 
     pub(super) fn draw(&mut self, handle: &QueueHandle<Self>, now: Instant) -> Result<(), Box<dyn Error>> {
@@ -358,9 +372,14 @@ impl Lock {
         }
         upper.ui.ctx.theme = shell::theme(shell);
         let look = self.saver.as_ref().map(|saver| saver.look(screen.picture, shell.is_still(), now));
+        let mut heard = None;
+        upper.ui.ctx.set_accessibility(is_used && look.is_none() && self.voice.is_some());
         let mut program = |ui: &mut Ui| match look {
             Some((look, _)) => shell.show_saver(ui, look),
-            None => shell.show_lock(ui, is_used),
+            None => {
+                shell.show_lock(ui, is_used);
+                heard = ui.ctx.accessibility().then(|| (told::gather(ui), ui.ctx.focus()));
+            }
         };
         let scale = screen.scale as f32 * factor;
         let painted = upper.ui.draw(&texture, (upper.config.width, upper.config.height), scale, &mut program);
@@ -368,6 +387,9 @@ impl Lock {
         upper.surface.frame(handle, On { screen: number, is_upper: true });
         gpu.queue.present(frame);
         screen.is_waiting = true;
+        if let (Some((parts, focus)), Some(voice)) = (heard, &mut self.voice) {
+            voice.tell(&parts, focus, now);
+        }
         let again = match painted.repaint {
             Repaint::Now => Some(now),
             Repaint::After(wait) => Some(now + wait),

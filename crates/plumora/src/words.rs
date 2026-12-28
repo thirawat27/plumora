@@ -802,6 +802,7 @@ pub enum Word {
     CannotCheck,
     SwitchPerson,
     PressAgain,
+    ScreenOpen,
 }
 
 impl Word {
@@ -1586,6 +1587,7 @@ impl Word {
             Self::CannotCheck => ["The password cannot be checked now. Try again.", "ตรวจรหัสผ่านไม่ได้ในขณะนี้ โปรดลองอีกครั้ง", "تعذّر التحقق من كلمة المرور الآن. حاول مرة أخرى.", "Das Passwort kann gerade nicht geprüft werden. Bitte erneut versuchen.", "Ahora no se puede comprobar la contraseña. Inténtelo de nuevo.", "Le mot de passe ne peut pas être vérifié. Réessayez.", "Kata sandi belum bisa diperiksa. Coba lagi.", "Ora non è possibile verificare la password. Riprova.", "今はパスワードを確認できません。もう一度お試しください。", "지금은 암호를 확인할 수 없습니다. 다시 시도하세요.", "Não é possível verificar a senha agora. Tente de novo.", "Сейчас не удаётся проверить пароль. Попробуйте ещё раз.", "Hiện không kiểm tra được mật khẩu. Hãy thử lại.", "暂时无法验证密码，请重试。"],
             Self::SwitchPerson => ["Switch person", "สลับผู้ใช้", "تبديل المستخدم", "Person wechseln", "Cambiar de persona", "Changer de personne", "Ganti pengguna", "Cambia persona", "ユーザーを切り替える", "사용자 전환", "Trocar de pessoa", "Сменить пользователя", "Đổi người dùng", "切换用户"],
             Self::PressAgain => ["Press again", "กดอีกครั้ง", "اضغط مرة أخرى", "Noch einmal", "Pulse otra vez", "Encore une fois", "Tekan lagi", "Premi di nuovo", "もう一度押す", "한 번 더 누르기", "Pressione de novo", "Нажмите ещё раз", "Nhấn lần nữa", "再按一次"],
+            Self::ScreenOpen => ["The screen is unlocked", "ปลดล็อกหน้าจอแล้ว", "تم فتح قفل الشاشة", "Der Bildschirm ist entsperrt", "La pantalla está desbloqueada", "L'écran est déverrouillé", "Kunci layar sudah dibuka", "Lo schermo è sbloccato", "画面のロックを解除しました", "화면 잠금이 해제되었습니다", "A tela está desbloqueada", "Экран разблокирован", "Màn hình đã được mở khóa", "屏幕已解锁"],
         }
     }
 }

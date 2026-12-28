@@ -86,6 +86,8 @@ impl Lock {
         if let Some(locked) = self.shell.as_mut().and_then(|shell| shell.locked.as_mut()) {
             locked.back_to_field |= !locked.is_at_field;
         }
+        // Escape in an empty field changes nothing else that can be seen.
+        self.redraw(now);
     }
 
     fn is_at_field(&self) -> bool {

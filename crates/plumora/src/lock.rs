@@ -21,6 +21,7 @@ pub mod missed;
 pub mod pam;
 pub mod secret;
 pub mod talk;
+pub mod voice;
 
 /// One of the processes that make up the lock. Its input and output lead to the one that has started it, and
 /// nothing that it starts gets them.
@@ -28,6 +29,7 @@ pub fn part(name: &str, words: &[String]) -> Result<(), Box<dyn Error>> {
     guard::hide(match name {
         "lock-guard" => c"plumora-guard",
         "lock-screen" => c"plumora-locked",
+        "lock-voice" => c"plumora-voice",
         _ => c"plumora-check",
     });
     let nothing = File::options().read(true).write(true).open("/dev/null")?;
@@ -44,6 +46,10 @@ pub fn part(name: &str, words: &[String]) -> Result<(), Box<dyn Error>> {
     match name {
         "lock-guard" => guard::keep(words, input, output),
         "lock-screen" => crate::wayland::lock::run(words, input),
+        "lock-voice" => {
+            voice::speak(input);
+            Ok(())
+        }
         _ => {
             pam::check(input);
             Ok(())

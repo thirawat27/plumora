@@ -424,6 +424,32 @@ mod tests {
     }
 
     #[test]
+    fn on_the_lock_nobody_hears_its_keys() {
+        use alovira::context::Viewport;
+        let mut shell = shell((1024, 768), layouts());
+        shell.locked = Some(Locked::new(0));
+        let mut ctx = Context::default();
+        ctx.set_accessibility(true);
+        let mut hear = |shell: &mut Shell| {
+            let mut parts = Vec::new();
+            _ = ctx.run(Viewport::new(vec2(1024.0, 768.0), 1.0), 0.0, Vec::new(), |ctx| {
+                Ui::root(ctx, |ui| {
+                    shell.show_lock(ui, true);
+                    parts = told::gather(ui);
+                })
+            });
+            parts
+        };
+        hear(&mut shell);
+        let before = hear(&mut shell);
+        assert!(told::tests::has(&before, alovira::access::Role::PasswordInput, "Password"));
+        assert!(!before.iter().any(|part| ["q", "h", "English (US)"].contains(&part.node.name.as_str())));
+        let board = shell.board.as_mut().unwrap();
+        assert!(board.down(0, board.place_of(Cap::Key(Q))));
+        assert_eq!(hear(&mut shell), before);
+    }
+
+    #[test]
     fn every_key_shows_what_it_types_now() {
         let mut shell = shell((1024, 768), layouts());
         let board = shell.board.as_mut().unwrap();

@@ -73,7 +73,9 @@ fn main() -> ExitCode {
         }
         Some("lock") => lock::guard::lock(&words[1..]),
         // The other parts of the lock, which only it starts.
-        Some(part @ ("lock-guard" | "lock-screen" | "lock-check")) => lock::part(part, &words[1..]),
+        Some(part @ ("lock-guard" | "lock-screen" | "lock-check" | "lock-voice")) => {
+            lock::part(part, &words[1..])
+        }
         Some("lock-look") if words.len() == 2 => {
             lock::write_look(std::path::Path::new(&words[1])).map(|settings| println!("{settings}"))
         }
