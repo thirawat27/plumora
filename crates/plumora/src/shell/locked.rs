@@ -960,8 +960,7 @@ mod tests {
         let mut shell = shell();
         shell.style.lock_note = "Back at three".to_string();
         (shell.style.lock_ways, shell.style.lock_music) = (true, true);
-        let mut player = media::Player::default();
-        player.title = "A song".to_string();
+        let player = media::Player { title: "A song".to_string(), ..Default::default() };
         shell.media.player = Some(player);
         let text = format!("{}SECRET", "W".repeat(100));
         let missed = Missed { number: 2, name: "Mail".to_string(), text, ..Default::default() };
