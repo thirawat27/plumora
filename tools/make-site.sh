@@ -9,6 +9,8 @@ cd "$(dirname "$0")/.."
 cp -R web/. "$folder/"
 rm "$folder/fonts/make.py"
 cp assets/logo/plumora.svg "$folder/logo.svg"
+# The wallpaper without its sky, which the page draws itself.
+for look in light dark; do sed 's|<path fill="url(#s)"[^>]*>||' "assets/wallpaper/plumora-$look.svg" > "$folder/wings-$look.svg"; done
 # Only what the page names.
 grep -o 'pictures/[a-z-]*\.[a-z]*' web/index.html | sort -u | while read -r file; do
     cp "docs/screenshots/${file#pictures/}" "$folder/$file"

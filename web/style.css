@@ -1,4 +1,4 @@
-/* The page begins as the desktop that it is about: its sky, its hills, its windows and its bar. */
+/* The page begins as the desktop that it is about: its sky, its wings, its windows and its bar. */
 @font-face { font-family: Words; font-weight: 400; font-display: swap; src: url(fonts/latin-regular.woff2) format("woff2"); }
 @font-face { font-family: Words; font-weight: 700; font-display: swap; src: url(fonts/latin-bold.woff2) format("woff2"); }
 @font-face { font-family: Words; font-weight: 400; font-display: swap; src: url(fonts/thai-regular.woff2) format("woff2"); unicode-range: U+0E00-0E7F, U+25CC; }
@@ -10,7 +10,7 @@
   --ground: #f4f3fb; --window: #fbfbfc; --raised: #e9e6f6; --line: #d9d4ec;
   --ink: #231f2e; --soft: #5b5569;
   --sky-1: #cfdcfb; --sky-2: #e9e2fa; --sky-3: #f7e4ec;
-  --hill-1: #d3cdf6; --hill-2: #b9b0ee; --hill-3: #9d91e3; --hill-4: #8172d3;
+  --wings: url(wings-light.svg);
   --shadow: 0 14px 40px rgb(50 38 110 / .24);
   color-scheme: light;
 }
@@ -18,8 +18,8 @@
   --mark: color-mix(in srgb, var(--accent) 52%, white); --on-mark: #17131f; --link: var(--mark); --focus: #feb747;
   --ground: #18151f; --window: #24212c; --raised: #342f40; --line: #3d384a;
   --ink: #f2f0f7; --soft: #b8b2c6;
-  --sky-1: #6f86c4; --sky-2: #8f86c9; --sky-3: #b18fc0;
-  --hill-1: #8279c4; --hill-2: #7369b6; --hill-3: #655ba6; --hill-4: #574d94;
+  --sky-1: #1b1a3a; --sky-2: #2b2352; --sky-3: #4a2f63;
+  --wings: url(wings-dark.svg);
   --shadow: 0 14px 40px rgb(0 0 0 / .42);
   color-scheme: dark;
 }
@@ -29,8 +29,8 @@
     --mark: color-mix(in srgb, var(--accent) 52%, white); --on-mark: #17131f; --link: var(--mark); --focus: #feb747;
     --ground: #18151f; --window: #24212c; --raised: #342f40; --line: #3d384a;
     --ink: #f2f0f7; --soft: #b8b2c6;
-    --sky-1: #6f86c4; --sky-2: #8f86c9; --sky-3: #b18fc0;
-    --hill-1: #8279c4; --hill-2: #7369b6; --hill-3: #655ba6; --hill-4: #574d94;
+    --sky-1: #1b1a3a; --sky-2: #2b2352; --sky-3: #4a2f63;
+    --wings: url(wings-dark.svg);
     --shadow: 0 14px 40px rgb(0 0 0 / .42);
     color-scheme: dark;
   }
@@ -66,9 +66,7 @@ kbd { font: 700 .82em/1 Words, sans-serif; display: inline-block; padding: .3em 
 
 /* The desktop */
 .desk, .glass { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--sky-1), var(--sky-2) 55%, var(--sky-3)); }
-.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
-.h1 { fill: var(--hill-1); opacity: .7; } .h2 { fill: var(--hill-2); opacity: .75; }
-.h3 { fill: var(--hill-3); opacity: .8; } .h4 { fill: var(--hill-4); opacity: .85; }
+.wings { position: absolute; inset: 0; background: var(--wings) center / 100% 100%; }
 .desk { display: flex; flex-direction: column; min-height: max(660px, 100svh - 3.5rem); }
 .room { position: relative; flex: 1; margin: 14px; display: grid; gap: 14px; }
 .window { display: flex; flex-direction: column; min-width: 0; border-radius: 12px; overflow: hidden; background: var(--window); box-shadow: var(--shadow); container-type: size; }

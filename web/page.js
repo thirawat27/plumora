@@ -105,11 +105,11 @@ else {
 }
 
 // The sky of the hour, with the colors of the desktop (see crates/plumora/src/shell/sky.rs).
-const NIGHT = [["b9c3ee", "cfc8f3", "dccdee"], ["4a5a96", "655fa3", "82709f"]];
-const DAY = [["cfdcfb", "e9e2fa", "f7e4ec"], ["6f86c4", "8f86c9", "b18fc0"]];
+const NIGHT = [["b9c3ee", "cfc8f3", "dccdee"], ["111129", "1d183c", "33224c"]];
+const DAY = [["cfdcfb", "e9e2fa", "f7e4ec"], ["1b1a3a", "2b2352", "4a2f63"]];
 const SKIES = [
-  [0, NIGHT], [300, NIGHT], [390, [["c9d6fa", "f3dcec", "ffd9c7"], ["6f86c4", "a58ac2", "d39a9e"]]], [540, DAY], [960, DAY],
-  [1095, [["c4c6f5", "f4cfe0", "ffc9a8"], ["5f6fb5", "a07cb8", "d68c86"]]], [1230, NIGHT], [1440, NIGHT],
+  [0, NIGHT], [300, NIGHT], [390, [["c9d6fa", "f3dcec", "ffd9c7"], ["25285a", "57376f", "96586c"]]], [540, DAY], [960, DAY],
+  [1095, [["c4c6f5", "f4cfe0", "ffc9a8"], ["232452", "5a326a", "a35460"]]], [1230, NIGHT], [1440, NIGHT],
 ];
 let minute = null;
 const now = () => { const time = new Date(); return time.getHours() * 60 + time.getMinutes(); };

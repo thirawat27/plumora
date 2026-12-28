@@ -5,16 +5,16 @@
 const SKIES: [(u32, [u32; 3], [u32; 3]); 8] = [
     (0, NIGHT.0, NIGHT.1),
     (5 * 60, NIGHT.0, NIGHT.1),
-    (6 * 60 + 30, [0xC9D6FA, 0xF3DCEC, 0xFFD9C7], [0x6F86C4, 0xA58AC2, 0xD39A9E]),
+    (6 * 60 + 30, [0xC9D6FA, 0xF3DCEC, 0xFFD9C7], [0x25285A, 0x57376F, 0x96586C]),
     (9 * 60, DAY.0, DAY.1),
     (16 * 60, DAY.0, DAY.1),
-    (18 * 60 + 15, [0xC4C6F5, 0xF4CFE0, 0xFFC9A8], [0x5F6FB5, 0xA07CB8, 0xD68C86]),
+    (18 * 60 + 15, [0xC4C6F5, 0xF4CFE0, 0xFFC9A8], [0x232452, 0x5A326A, 0xA35460]),
     (20 * 60 + 30, NIGHT.0, NIGHT.1),
     (24 * 60, NIGHT.0, NIGHT.1),
 ];
-const NIGHT: ([u32; 3], [u32; 3]) = ([0xB9C3EE, 0xCFC8F3, 0xDCCDEE], [0x4A5A96, 0x655FA3, 0x82709F]);
+const NIGHT: ([u32; 3], [u32; 3]) = ([0xB9C3EE, 0xCFC8F3, 0xDCCDEE], [0x111129, 0x1D183C, 0x33224C]);
 /// As in the files.
-const DAY: ([u32; 3], [u32; 3]) = ([0xCFDCFB, 0xE9E2FA, 0xF7E4EC], [0x6F86C4, 0x8F86C9, 0xB18FC0]);
+const DAY: ([u32; 3], [u32; 3]) = ([0xCFDCFB, 0xE9E2FA, 0xF7E4EC], [0x1B1A3A, 0x2B2352, 0x4A2F63]);
 
 /// The three colors of the sky, from above to below.
 pub type Sky = [u32; 3];

@@ -23,15 +23,8 @@
 <script src="page.js" defer></script>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <symbol id="hills" viewBox="0 0 1366 768" preserveAspectRatio="none">
-    <path class="h1" d="M0 640C420 640 900 520 1366 130V768H0z"/><path class="h2" d="M0 740C500 730 980 600 1366 280V768H0z"/>
-    <path class="h3" d="M260 768C700 750 1080 640 1366 430V768z"/><path class="h4" d="M640 768C930 750 1180 680 1366 570V768z"/>
-  </symbol>
-</svg>
-
 <header class="desk" id="top">
-  <svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+  <i class="wings" aria-hidden="true"></i>
   <div class="room">
 
     <section class="window" id="w-plumora" data-free="4 6 56 66">
@@ -98,7 +91,7 @@
   <p class="lede" lang="th">เปลี่ยนพื้นที่ทำงานบนจอหนึ่ง อีกจอยังอยู่ที่เดิม ลองกดตัวเลขดู</p>
   <div class="screens">
     <figure class="screen" data-space="1">
-      <div class="glass"><svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+      <div class="glass"><i class="wings" aria-hidden="true"></i>
         <div class="space" data-of="1"><i style="--b:2 2 49 76"><img src="icons/mail.svg" alt=""></i><i style="--b:51 2 98 76"><img src="icons/calendar.svg" alt=""></i></div>
         <div class="space" data-of="2"><i style="--b:2 2 98 76"><img src="icons/browser.svg" alt=""></i></div>
         <div class="space" data-of="3"><i style="--b:2 2 49 76"><img src="icons/editor.svg" alt=""></i><i style="--b:51 2 98 38"><img src="icons/terminal.svg" alt=""></i><i style="--b:51 41 98 76"><img src="icons/files.svg" alt=""></i></div>
@@ -106,7 +99,7 @@
       <figcaption><span lang="en">Your screen</span><span lang="th">จอของคุณ</span><span class="numbers" role="group" aria-label="Workspace / พื้นที่ทำงาน"></span></figcaption>
     </figure>
     <figure class="screen" id="other" data-space="2">
-      <div class="glass"><svg class="hills" aria-hidden="true"><use href="#hills"/></svg>
+      <div class="glass"><i class="wings" aria-hidden="true"></i>
         <div class="space" data-of="1"><i style="--b:2 2 98 76"><img src="icons/media.svg" alt=""></i></div>
         <div class="space" data-of="2"><i style="--b:2 2 98 76"><img src="icons/pictures.svg" alt=""></i></div>
         <div class="space" data-of="3"><i style="--b:2 2 49 76"><img src="icons/book.svg" alt=""></i><i style="--b:51 2 98 76"><img src="icons/note.svg" alt=""></i></div>
@@ -152,7 +145,7 @@
     <p class="aside" lang="en">You choose what stands on the bar and in which order, and each screen can have bars of its own. The desktop takes clocks, photos, notes, the month and what plays.</p>
     <p class="aside" lang="th">เลือกได้ว่าบนแถบมีอะไรและเรียงอย่างไร แต่ละจอมีแถบของตัวเองได้ ส่วนบน<span class="word">เดสก์ท็อป</span>วางนาฬิกา รูปถ่าย โน้ต ปฏิทิน และเพลงที่กำลังเล่นได้</p>
   </div>
-  <div><div class="glass own" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg>
+  <div><div class="glass own" aria-hidden="true"><i class="wings" aria-hidden="true"></i>
     <div class="things"><b>10:24</b><p><span lang="en">Water the plants</span><span lang="th">อย่าลืมรดน้ำต้นไม้</span></p><img src="icons/pictures.svg" alt=""></div>
     <div class="strip"><i></i><img src="icons/files.svg" alt=""><img src="icons/browser.svg" alt=""><img src="icons/mail.svg" alt=""><b>10:24</b></div>
     <div class="strip second"><img src="icons/workspaces.svg" alt=""><img src="icons/media.svg" alt=""><img src="icons/calculator.svg" alt=""></div>
@@ -193,7 +186,7 @@
 </section>
 
 <section class="part wide two turned" id="lock">
-  <div class="glass locked" aria-hidden="true"><svg class="hills"><use href="#hills"/></svg>
+  <div class="glass locked" aria-hidden="true"><i class="wings" aria-hidden="true"></i>
     <div><b>10:38</b><p><span lang="en">Back at three</span><span lang="th">กลับมาบ่ายสาม</span></p><i>• • • • •</i></div>
   </div>
   <div>
@@ -255,9 +248,9 @@
   <p class="lede" lang="th">ติดตั้งแพ็กเกจเดียว ออกจากระบบ แล้วเลือก "Plumora" ที่หน้าเข้าสู่ระบบ เดสก์ท็อปเดิมไม่เปลี่ยน ถอนแพ็กเกจเมื่อไรก็หายไปทั้งหมด เหลือแค่การตั้งค่าของคุณในโฟลเดอร์ส่วนตัว</p>
   <ul class="systems">
     <li class="now"><h3><span lang="en">First a look, with Docker</span><span lang="th">ลองก่อนด้วย Docker</span></h3><p><span lang="en">The real desktop in a page of your browser. Nothing on your computer changes.</span><span lang="th">เดสก์ท็อปตัวจริงในหน้าเบราว์เซอร์ ไม่เปลี่ยนอะไรในเครื่องคุณ</span></p>
-      <code class="command">docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora:main</code>
+      <code class="command">docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora</code>
       <p><span lang="en">Then open</span><span lang="th">แล้วเปิด</span> <a href="http://localhost:6080">localhost:6080</a></p></li>
-    <li><h3>Debian, Ubuntu, Arch, Fedora, openSUSE</h3><p><span lang="en">A package for each, from version 0.2 on. Until it is released, the container has them.</span><span lang="th">มี<span class="word">แพ็กเกจ</span>ให้แต่ละตัว เริ่มที่รุ่น 0.2 ระหว่างที่ยังไม่ปล่อยรุ่น ดึงจากคอนเทนเนอร์ได้</span></p>
+    <li><h3>Debian, Ubuntu, Arch, Fedora, openSUSE</h3><p><span lang="en">A package for each. Download the file for yours, and one command installs it.</span><span lang="th">มี<span class="word">แพ็กเกจ</span>ให้แต่ละตัว ดาวน์โหลดไฟล์ของระบบที่ใช้ แล้วติดตั้งด้วยคำสั่งเดียว</span></p>
       <a class="button main" href="https://github.com/thirawat27/plumora/blob/main/docs/installing.md"><span lang="en">Read the steps</span><span lang="th">อ่านขั้นตอน</span></a></li>
     <li><h3>Undora OS</h3><p><span lang="en">The whole system, with Plumora as its desktop and a way back from every change.</span><span lang="th">ทั้งระบบที่ใช้ Plumora เป็นเดสก์ท็อป และย้อนกลับได้ทุกการเปลี่ยนแปลง</span></p>
       <a class="button" href="https://thirawat27.github.io/undora-os/"><span lang="en">Meet Undora OS</span><span lang="th">รู้จัก Undora OS</span></a></li>

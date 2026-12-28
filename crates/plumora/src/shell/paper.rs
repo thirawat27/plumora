@@ -75,6 +75,10 @@ impl Paper {
 
     /// What stands there until a picture is ready. Everything else is drawn in a moment.
     pub fn first(&self, size: (u32, u32)) -> Option<Vec<u8>> {
+        if self.is_ours() {
+            let [from, _, to] = self.sky.unwrap_or_else(|| sky::at(self.dark, 12 * 60));
+            return Some(gradient(from, to, "corner", size));
+        }
         self.picture.as_ref().map(|_| plain(self.ground.unwrap_or(0x2B2C35), size))
     }
 
