@@ -952,6 +952,7 @@ pub enum Word {
     Mute,
     MixPieces,
     RepeatIt,
+    ScreenOpen,
 }
 
 impl Word {
@@ -1886,6 +1887,7 @@ impl Word {
             Self::Mute => ["Mute", "ปิดเสียง", "كتم الصوت", "Stumm schalten", "Silenciar", "Couper le son", "Bisukan", "Disattiva audio", "ミュート", "음소거", "Silenciar", "Без звука", "Tắt tiếng", "静音"],
             Self::MixPieces => ["Shuffle", "สุ่มเพลง", "ترتيب عشوائي", "Zufällige Reihenfolge", "Orden aleatorio", "Lecture aléatoire", "Acak", "Riproduzione casuale", "シャッフル", "임의 재생", "Ordem aleatória", "Вперемешку", "Phát ngẫu nhiên", "随机播放"],
             Self::RepeatIt => ["Repeat", "เล่นซ้ำ", "تكرار", "Wiederholen", "Repetir", "Répéter", "Ulangi", "Ripeti", "リピート", "반복 재생", "Repetir", "Повтор", "Lặp lại", "循环播放"],
+            Self::ScreenOpen => ["The screen is unlocked", "ปลดล็อกหน้าจอแล้ว", "تم فتح قفل الشاشة", "Der Bildschirm ist entsperrt", "La pantalla está desbloqueada", "L'écran est déverrouillé", "Kunci layar sudah dibuka", "Lo schermo è sbloccato", "画面のロックを解除しました", "화면 잠금이 해제되었습니다", "A tela está desbloqueada", "Экран разблокирован", "Màn hình đã được mở khóa", "屏幕已解锁"],
         }
     }
 }

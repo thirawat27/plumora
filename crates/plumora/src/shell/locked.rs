@@ -113,6 +113,11 @@ impl Shell {
         shell
     }
 
+    /// What somebody who cannot see it hears first.
+    pub fn title_of_lock(&self) -> String {
+        format!("{}, {}", self.say(Word::LockPage), Now::read().time(self.style.half_days))
+    }
+
     pub fn is_still(&self) -> bool {
         self.still
     }
@@ -295,6 +300,7 @@ impl Shell {
     /// The lock on one screen. Only one of them has the card, the others show the time.
     pub fn show_lock(&mut self, ui: &mut Ui, has_card: bool) {
         let Some(mut locked) = self.locked.take() else { return };
+        told::begin(ui);
         let mut screen = ui.ctx.screen();
         let whole = screen;
         if has_card && self.board.is_some() {
@@ -302,7 +308,13 @@ impl Shell {
             let width = self.board_size().0.min(screen.width() - 2.0 * MARGIN);
             let left = screen.center().x - width / 2.0;
             let place = rect(left, screen.max.y - height - MARGIN, width, height);
-            Panel::new("board", place).corners(20.0).padding(10.0).show(ui, |ui| self.show_board(ui));
+            Panel::new("board", place).corners(20.0).padding(10.0).show(ui, |ui| {
+                // Whoever hears its keys knows the password.
+                let is_heard = ui.ctx.accessibility();
+                ui.ctx.set_accessibility(false);
+                self.show_board(ui);
+                ui.ctx.set_accessibility(is_heard);
+            });
             screen.max.y = place.min.y - MARGIN;
         }
         // On a bright wallpaper dark letters, and on each the edge of the other kind.
@@ -347,6 +359,10 @@ impl Shell {
         let mut top = screen.min.y + 8.0 + rest * 0.45;
         if has_clock {
             let place = rect(screen.center().x - clock.x / 2.0, top, clock.x, clock.y);
+            let now = Now::read();
+            let date = now.date(&self.style.date, &self.language);
+            // Without the seconds, which nobody wants to hear one after the other.
+            told::passage_of(ui, "clock", place, &format!("{}, {date}", now.time(self.style.half_days)));
             self.write_lock_clock(ui, place, ink, Some(shadow));
             top += clock_room;
         }
@@ -384,6 +400,11 @@ impl Shell {
             locked.deeds.push(Deed::Enter);
         }
         if let Some((text, is_bad)) = self.says(locked) {
+            // The reason alone does not say that the password was wrong.
+            let is_reason = locked.failure == Some(Word::WrongPassword) && text == self.say(Word::CapsLockOn);
+            let whole =
+                if is_reason { format!("{} {text}", self.say(Word::WrongPassword)) } else { text.clone() };
+            told::announce(ui, &whole);
             let color = if is_bad { login::alarm(ui) } else { ui.surface.text() };
             write(ui, row(200.0, 40.0), &text, TextStyle::new(13.0).max_lines(2), color, 0.5);
         }
@@ -413,6 +434,9 @@ impl Shell {
         let id = ui.name("secret");
         let r = ui.interact(id, place, Sense::Click);
         ui.focusable(&r);
+        let hint = locked.question.as_deref().unwrap_or(self.say(Word::Password)).to_string();
+        // Neither what was typed nor whether anything was.
+        told::tell(ui, (id, place), Role::PasswordInput, &hint, |node| node);
         if r.clicked || std::mem::take(&mut locked.back_to_field) || ui.ctx.focus().is_none() {
             ui.ctx.set_focus(Some(id));
         }
@@ -429,10 +453,10 @@ impl Shell {
         let inner = rect(place.min.x + 44.0, place.min.y, place.width() - 44.0 - end, place.height());
         let inner = self.turn(place, inner);
         if let Some(text) = &locked.open_text {
-            self.write(ui, inner, text, TextStyle::new(15.0).max_lines(1), color);
+            let side = if self.language.starts_right() { 1.0 } else { 0.0 };
+            draw_text(ui, inner, text, TextStyle::new(15.0).max_lines(1), color, side);
         } else if locked.letters == 0 {
-            let hint = locked.question.as_deref().unwrap_or(self.say(Word::Password));
-            self.label(ui, inner, hint, TextStyle::new(15.0).max_lines(1), quiet);
+            self.label(ui, inner, &hint, TextStyle::new(15.0).max_lines(1), quiet);
         } else {
             const STEP: f32 = 13.0;
             // The last ones, as far as there is room.
@@ -445,6 +469,7 @@ impl Shell {
         if locked.can_type {
             let keys = self.turn(place, rect(place.max.x - 42.0, place.min.y + 4.0, 38.0, 40.0));
             let r = spot(ui, "keys", keys, self.board.is_some());
+            named(ui, &r, self.say(Word::Keyboard));
             ui.painter().icon(keys.center(), 19.0, icons::KEYBOARD, quiet);
             if r.clicked {
                 locked.deeds.push(Deed::Board);
@@ -461,6 +486,8 @@ impl Shell {
     /// What the person wants to tell those who come by.
     fn show_lock_note(&self, ui: &mut Ui, place: Rect) {
         Panel::new("note", place).corners(18.0).padding(0.0).show(ui, |ui| {
+            let words = format!("{}: {}", self.say(Word::LockNote), self.style.lock_note);
+            told::passage_of(ui, "note", place, &words);
             let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
             let sign = self.turn(place, rect(place.min.x + 16.0, place.min.y, 22.0, place.height()));
             ui.painter().icon(sign.center(), 19.0, icons::NOTE, accent);
@@ -474,6 +501,7 @@ impl Shell {
         let Some(player) = self.media.player.clone() else { return };
         let mut pressed = None;
         Panel::new("music", place).corners(18.0).padding(0.0).show(ui, |ui| {
+            told::passage(ui, "song", place);
             let (color, quiet, ground) = (ui.surface.text(), ui.surface.secondary(), ui.surface.fill());
             let cover = self.turn(place, rect(place.min.x + 12.0, place.min.y + 12.0, 52.0, 52.0));
             match locked.cover.as_ref().and_then(|cover| cover.image(ui)) {
@@ -500,14 +528,22 @@ impl Shell {
             // As on the panel: a tape runs to the right everywhere.
             let buttons = self.turn(place, buttons);
             let ways = [
-                (icons::SKIP_PREVIOUS, player.can_go_back, "Previous"),
-                (if player.playing { icons::PAUSE } else { icons::PLAY }, true, "PlayPause"),
-                (icons::SKIP_NEXT, player.can_go_on, "Next"),
+                (icons::SKIP_PREVIOUS, player.can_go_back, "Previous", Word::PreviousPiece),
+                if player.playing {
+                    (icons::PAUSE, true, "PlayPause", Word::OnlyPause)
+                } else {
+                    (icons::PLAY, true, "PlayPause", Word::Play)
+                },
+                (icons::SKIP_NEXT, player.can_go_on, "Next", Word::NextPiece),
             ];
-            for (index, (icon, can, deed)) in ways.into_iter().enumerate() {
+            for (index, (icon, can, deed, name)) in ways.into_iter().enumerate() {
                 let button = rect(buttons.min.x + SIDE * index as f32, buttons.min.y, SIDE, SIDE);
-                if can && spot(ui, ("music", index), button, false).clicked {
-                    pressed = Some(deed);
+                if can {
+                    let r = spot(ui, ("music", index), button, false);
+                    named(ui, &r, self.say(name));
+                    if r.clicked {
+                        pressed = Some(deed);
+                    }
                 }
                 ui.painter().icon(button.center(), 19.0, icon, if can { color } else { color.fade(0.35) });
             }
@@ -524,6 +560,16 @@ impl Shell {
             let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
             for (index, (count, missed)) in programs.iter().take(MOST_PROGRAMS).enumerate() {
                 let row = rect(place.min.x, place.min.y + 6.0 + LINE * index as f32, place.width(), LINE);
+                let more = [&missed.title, &missed.text].map(String::as_str);
+                let more = more.into_iter().filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" · ");
+                let small = TextStyle::new(12.0).max_lines(1);
+                if ui.ctx.accessibility() {
+                    let seen = seen_of(ui, &more, &small, row.width() - 106.0);
+                    let count = count.to_string();
+                    let words = [self.say(Word::Messages), &missed.name, &count, &seen];
+                    let words: Vec<&str> = words.into_iter().filter(|word| !word.is_empty()).collect();
+                    told::passage_of(ui, ("missed", index), row, &words.join(", "));
+                }
                 let logo = self.turn(row, rect(row.min.x + 14.0, row.min.y + 7.0, 26.0, 26.0));
                 match missed.picture.as_deref().and_then(|path| picture(ui, path)) {
                     Some(drawing) => ui.painter().image(logo, 0.0, drawing),
@@ -539,13 +585,11 @@ impl Shell {
                     self.turn(row, rect(row.min.x + 52.0, row.min.y + top, row.width() - 106.0, height))
                 };
                 let bold = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
-                let more = [&missed.title, &missed.text].map(String::as_str);
-                let more = more.into_iter().filter(|text| !text.is_empty()).collect::<Vec<_>>().join(" · ");
                 if more.is_empty() {
                     self.write(ui, line(0.0, LINE), &missed.name, bold, color);
                 } else {
                     self.write(ui, line(2.0, 19.0), &missed.name, bold, color);
-                    self.write(ui, line(20.0, 18.0), &more, TextStyle::new(12.0).max_lines(1), quiet);
+                    self.write(ui, line(20.0, 18.0), &more, small, quiet);
                 }
             }
         });
@@ -581,6 +625,8 @@ impl Shell {
                 let color = if is_armed { accent.contrasting() } else { plain };
                 if is_armed {
                     ui.painter().fill(button, 12.0, accent);
+                    // Its name changes, but nobody would hear that.
+                    told::announce(ui, self.say(Word::PressAgain));
                 }
                 ui.painter().icon(button.center() - vec2(0.0, 9.0), 19.0, icon, color);
                 let text = rect(button.min.x + 4.0, button.min.y + 33.0, WAY - 8.0, 18.0);
@@ -645,6 +691,8 @@ impl Shell {
                 ui.painter().icon(sign.center(), 17.0, icons::KEYBOARD, color);
             }
             if let (Some((_, text)), Some((level, charging))) = (&level, battery) {
+                let part = self.turn(area, rect(area.max.x - widths.1, area.min.y, widths.1, area.height()));
+                told::passage_of(ui, "battery", part, &format!("{}: {text}", self.say(Word::Battery)));
                 let sign = show(ui, widths.1, text);
                 show_battery(ui, sign, level, charging);
             }
@@ -652,11 +700,12 @@ impl Shell {
     }
 }
 
-/// How it looks: whether it is dark, whether it stands out more, and how large its texts are in percent.
-/// Another program answers, which can hang.
-pub fn looks() -> [u8; 4] {
+/// How it looks: whether it is dark, whether it stands out more, and how large its texts are in percent. The last one
+/// is whether a screen reader is there. Another program answers, which can hang.
+pub fn looks() -> [u8; 5] {
     let [low, high, ..] = settings::text_size().to_le_bytes();
-    [look::is_dark().into(), settings::is_strong().into(), low, high]
+    let is_read = crate::reader::is_wanted() || crate::reader::is_running();
+    [look::is_dark().into(), settings::is_strong().into(), low, high, is_read.into()]
 }
 
 /// What stands below the card, if there is room.
@@ -675,6 +724,12 @@ const LINE: f32 = 40.0;
 
 fn note_style() -> TextStyle {
     TextStyle::new(14.5).max_lines(3)
+}
+
+/// About as much of a line as can be seen in this room. Nobody hears more of a message than others can read.
+fn seen_of(ui: &mut Ui, text: &str, style: &TextStyle, room: f32) -> String {
+    let part = room / ui.ctx.text.layout(text, style, None).size.x.max(1.0);
+    text.chars().take((text.chars().count() as f32 * part) as usize).collect()
 }
 
 fn missed_height(programs: &[(usize, Missed)]) -> f32 {
@@ -883,6 +938,92 @@ mod tests {
         shell.locked.as_mut().unwrap().back_to_field = true;
         frame(&mut shell, &mut ctx, (1024.0, 768.0), Vec::new());
         assert!(is_at_field(&shell));
+    }
+
+    /// What a screen reader gets of the lock, and where the keyboard is.
+    fn hear(shell: &mut Shell, ctx: &mut Context, events: Vec<Event>) -> (Vec<told::Part>, Option<Id>) {
+        shell.screen = (1024, 768);
+        (ctx.theme, shell.style.lock_missed) = (theme(shell), true);
+        ctx.set_accessibility(true);
+        let mut parts = Vec::new();
+        let output = ctx.run(Viewport::new(vec2(1024.0, 768.0), 1.0), 0.0, events, |ctx| {
+            Ui::root(ctx, |ui| {
+                shell.show_lock(ui, true);
+                parts = told::gather(ui);
+            })
+        });
+        (parts, output.focus)
+    }
+
+    #[test]
+    fn everything_on_it_has_a_name_and_can_be_reached() {
+        let mut shell = shell();
+        shell.style.lock_note = "Back at three".to_string();
+        (shell.style.lock_ways, shell.style.lock_music) = (true, true);
+        let player = media::Player { title: "A song".to_string(), ..Default::default() };
+        shell.media.player = Some(player);
+        let text = format!("{}SECRET", "W".repeat(100));
+        let missed = Missed { number: 2, name: "Mail".to_string(), text, ..Default::default() };
+        shell.locked.as_mut().unwrap().messages = vec![missed];
+        let mut ctx = Context::default();
+        let (mut names, mut reached) = (Vec::new(), Vec::new());
+        for _ in 0..40 {
+            let (parts, focus) = hear(&mut shell, &mut ctx, vec![Event::Key(Key::Tab)]);
+            reached.extend(focus);
+            names = parts;
+        }
+        for part in names.iter().filter(|part| told::is_control(part.node.role)) {
+            assert!(!part.node.name.trim().is_empty(), "{part:?}");
+            assert!(reached.contains(&part.node.id), "{part:?}");
+        }
+        let names: Vec<&str> = names.iter().map(|part| part.node.name.as_str()).collect();
+        for name in
+            ["Password", "Keyboard", "Unlock", "Note for others: Back at three", "A song", "Play", "Sleep"]
+        {
+            assert_eq!(names.iter().filter(|known| **known == name).count(), 1, "{name} in {names:?}");
+        }
+        // What is cut away on the screen is not heard either.
+        assert!(names.iter().any(|name| name.starts_with("Notifications, Mail")), "{names:?}");
+        assert!(!names.iter().any(|name| name.contains("SECRET")), "{names:?}");
+        // A button that ends everything is pressed twice.
+        shell.locked.as_mut().unwrap().armed = Some((Way::Restart, Instant::now() + ARMED));
+        let (parts, _) = hear(&mut shell, &mut ctx, Vec::new());
+        assert!(parts.iter().any(|part| part.is_news && part.node.name == Word::PressAgain.english()));
+    }
+
+    #[test]
+    fn nobody_hears_what_is_typed() {
+        let (mut shell, mut ctx) = (shell(), Context::default());
+        let told = |shell: &mut Shell, ctx: &mut Context| {
+            hear(shell, ctx, Vec::new());
+            let (parts, focus) = hear(shell, ctx, Vec::new());
+            let of = |part: &told::Part| (part.node.role, part.node.name.clone(), part.node.value.clone());
+            (parts.iter().map(of).collect::<Vec<_>>(), focus)
+        };
+        let nothing = told(&mut shell, &mut ctx);
+        for letters in [1, 2, 9, 200] {
+            shell.locked.as_mut().unwrap().letters = letters;
+            assert_eq!(told(&mut shell, &mut ctx), nothing, "{letters}");
+        }
+        // PAM may let it be seen. That does not mean that it may be heard.
+        shell.locked.as_mut().unwrap().open_text = Some("letmein".to_string());
+        assert_eq!(told(&mut shell, &mut ctx), nothing);
+    }
+
+    #[test]
+    fn a_wrong_password_is_heard_also_when_the_reason_is_shown() {
+        let (mut shell, mut ctx) = (shell(), Context::default());
+        let mut news = |failure, capitals| {
+            let locked = shell.locked.as_mut().unwrap();
+            (locked.failure, locked.capitals) = (failure, capitals);
+            let (parts, _) = hear(&mut shell, &mut ctx, Vec::new());
+            parts.into_iter().find(|part| part.is_news).map(|part| part.node.name)
+        };
+        let (wrong, caps) = (Word::WrongPassword.english(), Word::CapsLockOn.english());
+        assert_eq!(news(None, false), None);
+        assert_eq!(news(None, true).as_deref(), Some(caps));
+        assert_eq!(news(Some(Word::WrongPassword), false).as_deref(), Some(wrong));
+        assert_eq!(news(Some(Word::WrongPassword), true), Some(format!("{wrong} {caps}")));
     }
 
     #[test]

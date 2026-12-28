@@ -57,7 +57,8 @@ pub fn is_installed() -> bool {
     apps::is_there(PROGRAM)
 }
 
-fn is_running() -> bool {
+/// Whether Orca runs, also one that somebody has started in another way.
+pub fn is_running() -> bool {
     let user = rustix::process::getuid().as_raw().to_string();
     let output = Command::new("pgrep").args(["-u", &user, "-x", PROGRAM]).output();
     output.is_ok_and(|output| output.status.success())

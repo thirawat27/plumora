@@ -208,6 +208,8 @@ screen is open again.
 - **A clock or pictures of a folder** can come first when nobody uses the computer. For the first seconds, five unless you
   choose others, any key brings the desktop back; after that it asks for the password. `Super+L` asks at once.
 - A finger or a card works where PAM is set up for it, and the password always works beside it.
+- **A screen reader reads the lock, too**, if it was on before: every button, a wrong password and Caps Lock, but nothing of
+  what you type. Its own shortcuts rest until the screen is open, and no program can press anything there through it.
 - `plumora setting old-lock yes` brings back gtklock, the lock from before. It also comes by itself if ours cannot start.
   Any program of the same person can end gtklock, and then the screen is open. Ours stays locked when that happens.
 - What it protects against, and how, is in [its design](superpowers/specs/2026-12-28-lock-screen-design.md).

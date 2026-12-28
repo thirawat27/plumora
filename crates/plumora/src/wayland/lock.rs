@@ -8,8 +8,9 @@ use crate::keys::{Accents, Keys};
 use crate::lock::guard;
 use crate::lock::secret::Secret;
 use crate::lock::talk::{Failure, Talk};
+use crate::lock::voice::{self, Voice};
 use crate::shell::{self, Deed, Locked, Shell};
-use crate::words::Word;
+use crate::words::{Language, Word};
 use alovira::prelude::*;
 use alovira::wgpu::{Gpu, wgpu};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
@@ -90,6 +91,8 @@ struct Lock {
     gpu: Option<Gpu>,
     usual: Option<(wgpu::SurfaceConfiguration, Kind)>,
 
+    /// Only for those who use a screen reader.
+    voice: Option<Voice>,
     talk: Talk,
     secret: Secret,
     typed: Option<Instant>,
@@ -167,6 +170,9 @@ pub fn run(words: &[String], link: OwnedFd) -> Result<(), Box<dyn Error>> {
         instance: None,
         gpu: None,
         usual: None,
+        // The simple one asks nobody.
+        voice: (has("--plain") && crate::reader::is_wanted())
+            .then(|| Voice::new(Language::of_session().say(Word::LockPage).to_string())),
         talk: Talk::new()?,
         secret: Secret::new()?,
         typed: None,
@@ -412,12 +418,14 @@ impl Lock {
 
     /// Takes the usual look in place of the rough one.
     fn dress(&mut self, looks: Option<UnixStream>, now: Instant) {
-        let mut answer = [0; 4];
+        let mut answer = [0; 5];
         let is_known = looks.is_some_and(|mut looks| looks.read_exact(&mut answer).is_ok());
-        let [dark, strong, low, high] = if is_known { answer } else { [1, 0, 100, 0] };
+        let unknown = || [1, 0, 100, 0, crate::reader::is_wanted().into()];
+        let [dark, strong, low, high, is_read] = if is_known { answer } else { unknown() };
         let mut shell = Shell::for_lock([dark == 1, strong == 1]);
         shell.locked = Some(Locked::new(self.began));
         self.factor = f32::from(u16::from_le_bytes([low, high])) / 100.0;
+        self.voice = (is_read == 1).then(|| Voice::new(shell.title_of_lock()));
         shell.ask_missed();
         shell.ask_player();
         shell.ask_switch();

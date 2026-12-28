@@ -253,7 +253,10 @@ impl Shell {
     }
 
     pub fn tell_locked(&mut self, on: bool) {
-        self.is_locked = on;
+        let was_locked = std::mem::replace(&mut self.is_locked, on);
+        if was_locked && !on {
+            self.say_aloud(self.say(Word::ScreenOpen));
+        }
         if !on {
             // It has waited, or its time is over.
             self.be_asked_for_network();

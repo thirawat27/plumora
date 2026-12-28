@@ -44,7 +44,7 @@ plumora-lock ──starts──▶ guard ──starts──▶ screen ──star
  waits for "locked"      keeps it alive     draws, hears keys               asks PAM
 ```
 
-All four are the program `plumora` under other names. Each one first makes itself unreadable for others
+All of them are the program `plumora` under other names. Each one first makes itself unreadable for others
 (`PR_SET_DUMPABLE 0`) and forbids a core dump (`RLIMIT_CORE 0`).
 
 - **Front** (`plumora lock`, called by `plumora-lock`). Starts the guard in a session of its own, waits for
@@ -55,6 +55,9 @@ All four are the program `plumora` under other names. Each one first makes itsel
   a graphics card, a font or a setting.
 - **Check** (`plumora-check`). Loads `libpam.so.0` when it runs and has one conversation with it, over a pair of sockets. PAM and its modules
   can hang, crash or wait for seconds; nothing of that reaches the picture. It runs as the person; `unix_chkpwd` reads the shadow file.
+- **Voice** (`plumora-voice`). Only there while a screen reader is on. It alone speaks with the bus for screen readers, where
+  every program can ask for anything. The screen writes to it the names of what can be seen, through a pipe that leads one
+  way, and nothing about the password, not even whether there is one. Nothing comes back, and nobody waits for it.
 
 ### Who opens
 
