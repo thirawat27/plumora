@@ -5,8 +5,10 @@
 #![cfg(target_os = "linux")]
 
 mod access;
+mod agenda;
 mod apps;
 mod awake;
+mod bars;
 mod bus;
 mod commands;
 mod dates;
@@ -16,7 +18,6 @@ mod drives;
 mod extensions;
 mod files;
 mod find;
-mod graphics;
 mod habits;
 mod keys;
 mod launchers;
@@ -184,9 +185,11 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
                 | "bar"
                 | "screen-reader"
                 | "tray"
+                | "turning"
                 | "run"
                 | "drives"
                 | "messages"]
+            | ["fast", _]
             | ["card", _, _]
             | ["wallpaper" | "start" | "theme" | "switch", _]
             | ["settings", _]
@@ -194,6 +197,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["wallpaper", _, _]
             | ["arrange", "none" | "halves" | "main" | "row" | "one"]
             | ["dark", "on" | "off"]
+            | ["leave", "log-out" | "restart" | "shut-down"]
             | ["timer", _]
             | ["start" | "open", _, _]
             | ["window", "show" | "hide" | "close" | "maximize" | "fullscreen" | "restore", _]
@@ -216,10 +220,10 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     if !known {
         return Err(
             "it can be: menu, panel, messages, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock [--saver], lock-look <folder>, \
-                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], \
+                    brighter, darker, keys-brighter, keys-darker, keys-light, touchpad [on | off], turning, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock [--saver], lock-look <folder>, \
+                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], fast <program>, \
                     open <program> <file>, volume | brightness <percent>, \
-                    arrange none | halves | main | row | one, dark on | off, timer <seconds>, \
+                    arrange none | halves | main | row | one, dark on | off, timer <seconds>, leave log-out | restart | shut-down, \
                     window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \
                     extensions, extension [list | install <path> | remove | on | off <name>], \
                     things [add <kind> [<what>] | remove <number>], \
@@ -280,7 +284,8 @@ fn shows_something(words: &[&str]) -> bool {
             | ["settings", _]
             | ["card", _, _]
             | ["look", "take", _]
-            | ["extension", "install" | "damaged" | "files", ..]
+            | ["leave" | "theme", _]
+            | ["extension", "install" | "damaged" | "files" | "on", ..]
     )
 }
 

@@ -22,6 +22,17 @@ pub struct Notice<'a> {
     pub entry: &'a str,
     /// Whether it stays until somebody closes it.
     pub stays: bool,
+    /// How long it stays else. 0 is as usual.
+    pub seconds: i32,
+    /// Whether something else makes the sound.
+    pub is_silent: bool,
+}
+
+impl Notice<'_> {
+    /// In thousandths of a second, as the bus counts.
+    pub fn time(&self) -> i32 {
+        if !self.stays && self.seconds == 0 { -1 } else { self.seconds * 1000 }
+    }
 }
 
 pub fn show(notice: &Notice) -> Result<()> {
@@ -156,6 +167,12 @@ fn body(notice: &Notice) -> Vec<u8> {
         text(bytes, "urgency");
         kind(bytes, "y");
         bytes.push(notice.urgency);
+        if notice.is_silent {
+            align(bytes, 8);
+            text(bytes, "suppress-sound");
+            kind(bytes, "b");
+            number(bytes, 1);
+        }
         for (key, value) in [("category", notice.category), ("desktop-entry", notice.entry)] {
             if !value.is_empty() {
                 align(bytes, 8);
@@ -165,7 +182,7 @@ fn body(notice: &Notice) -> Vec<u8> {
             }
         }
     });
-    number(&mut bytes, if notice.stays { 0 } else { u32::MAX });
+    number(&mut bytes, notice.time().cast_unsigned());
     bytes
 }
 

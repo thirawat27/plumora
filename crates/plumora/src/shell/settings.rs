@@ -2,8 +2,10 @@
 //! that change the rest.
 
 mod acts;
+mod bars;
 mod facts;
 mod frames;
+mod gear;
 mod gestures;
 mod index;
 mod lists;
@@ -11,14 +13,18 @@ mod look_file;
 mod looks;
 mod others;
 mod pages;
+mod report;
 mod rows;
 mod screens;
 mod senders;
 mod shortcuts;
+mod small;
+mod sounds;
 mod startup;
 mod themes;
 
 use acts::idle_place;
+use bars::{Arranging, OfBar};
 use facts::has_sounds;
 pub(super) use facts::{keeps_recent, text_size};
 use index::{BELOW, PAGES, SECTIONS};
@@ -36,6 +42,7 @@ use startup::Thing;
 
 use super::energy::{ENDS, awake_now, critical_end, drawing_of};
 use super::*;
+use crate::bars::Parts;
 use crate::drives::{self, Then as Plugged};
 use crate::letters::{Family, Samples};
 use crate::notices::{Rule, Sender};
@@ -45,7 +52,7 @@ use crate::style::{ACCENTS, GROUNDS, POINTERS, Style, TILINGS, read_color, to_he
 use crate::system::programs::{Doers, KINDS, OF_THE_DESKTOP, set_doer};
 use crate::system::shortcuts::User;
 use crate::system::startup::{Entry, start_all};
-use crate::system::{self, Device, Hands, Screen};
+use crate::system::{self, Hands, Screen};
 use crate::themes::{Kind, Theme};
 use crate::words::IN_ENGLISH;
 use std::time::Instant;
@@ -57,6 +64,7 @@ pub enum Page {
     Look,
     Desk,
     Bar,
+    BarParts,
     Windows,
     Titles,
     Spaces,
@@ -67,9 +75,12 @@ pub enum Page {
     Display,
     Sound,
     Mouse,
+    Touchpad,
+    Pen,
     Keyboard,
     Keys,
     Connections,
+    Thunderbolt,
     Phones,
     Power,
     Apps,
@@ -78,6 +89,7 @@ pub enum Page {
     Storage,
     Resources,
     Time,
+    Calendar,
     Account,
     Privacy,
     Ai,
@@ -94,6 +106,8 @@ pub enum Act {
     Night,
     AiConnect,
     CopyConnection,
+    CopyReport,
+    LeaveTime,
     AiLevel,
     StopAi,
     Animations,
@@ -126,6 +140,13 @@ pub enum Act {
     BarPlace,
     BarApps,
     BarHides,
+    BarSize,
+    BarParts,
+    BarScreens,
+    MoreBars,
+    /// The screen whose bars the page shows, and what it changes there.
+    OwnBars,
+    OfBar(OfBar),
     BarNames,
     BarDate,
     BarPercent,
@@ -186,10 +207,17 @@ pub enum Act {
     Order,
     Mirror,
     Brightness,
-    Volume,
+    Louder,
     Output,
     Input,
-    Hearing,
+    /// The socket of the way out, or of the one in.
+    Port(bool),
+    /// How the card with this number works.
+    Profile(u32),
+    /// Where the program with this number plays.
+    PlayOn(u32),
+    /// A place in `EVENTS`.
+    Event(u8),
     Speed,
     Natural,
     Left,
@@ -327,6 +355,34 @@ pub enum Act {
     /// What the program may do that was chosen, and a part of it: a place in `notices::PARTS`.
     Sender,
     SenderPart(usize),
+    Pad,
+    PadAlone,
+    PadSpeed,
+    PadFaster,
+    PadNatural,
+    PadWheel,
+    PadScroll,
+    PadClick,
+    TapDrag,
+    DragLock,
+    DragFrom,
+    HeldScroll,
+    TouchScreen,
+    PenScreen,
+    PenLeft,
+    PenTip,
+    PenFirst,
+    PenSecond,
+    PenAsMouse,
+    PenSpeed,
+    PenFromLeft,
+    PenFromTop,
+    PenWidth,
+    PenHeight,
+    TurnsItself,
+    LightOfRoom,
+    Reminders,
+    RemindBefore,
     /// The lock screen.
     Saver,
     SaverFolder,
@@ -354,6 +410,8 @@ enum Row {
     Screens,
     /// The desktop with its dates, and forms for one of them.
     DatePreview,
+    /// The whole desktop with its bars.
+    BarPreview,
     Forms(Act),
     Logo,
     Switch(Word, bool, Act),
@@ -380,12 +438,24 @@ enum Row {
     Level(Word, f32, String),
     /// The battery of a mouse or a headset.
     Device(crate::power::Device),
+    /// A place for a pen.
+    PenTest,
+    /// A Thunderbolt device, by its place in the list.
+    Thunder(usize),
+    /// A calendar from the net, and a field for the next one.
+    WebCalendar(usize),
+    NewCalendar,
+    /// The way to the folder with calendars.
+    CalendarFolder,
     /// A question that waits for an answer.
     Keep(u64),
     /// Where the sign of a program stands: its place among them, its name, and what is chosen.
     Sign(usize, String, Option<bool>),
     /// The buttons on the title of a window.
     TitleBar,
+    /// The screen with its bars, and the parts of one of them.
+    Bars,
+    BarParts(Parts),
     /// The name of a workspace.
     SpaceName(usize),
     /// The name of what stands below, without a ground.
@@ -407,6 +477,8 @@ enum Row {
     Drive(usize),
     /// The way to what a program may do with its messages.
     Sender(Sender, Rule),
+    /// Something about the sound.
+    Sound(sounds::Part),
 }
 
 /// Rows that stand together, and what there is to say about them.
@@ -434,6 +506,8 @@ pub(super) struct Settings {
     paper_of: String,
     /// What is typed above the pages.
     search: String,
+    /// Whether the search has the focus already, once the window is open.
+    has_begun: bool,
     /// What the list shows that is open in the place of the page.
     list: Option<Act>,
     /// The list, the language and the screen for which the choices were put together.
@@ -451,9 +525,12 @@ pub(super) struct Settings {
     /// How the screens were before the last change, until somebody says that it is good.
     before: Option<(Vec<Screen>, Instant)>,
     mirrors: bool,
-    sound: [Vec<Device>; 2],
-    hearing: Option<f32>,
     pub(super) hands: Hands,
+    /// The address of a calendar that somebody types, and whether the last one was none.
+    address: String,
+    has_failed: bool,
+    /// What somebody has drawn to try a pen.
+    strokes: Vec<Vec<Vec2>>,
     idle: [system::Idle; 2],
     /// Whether the page shows those for the battery.
     idle_battery: bool,
@@ -469,6 +546,8 @@ pub(super) struct Settings {
     pub(super) text_size: u32,
     pub(super) contrast: bool,
     pub(super) sounds: bool,
+    /// The sounds for what happens, in the order of `EVENTS`.
+    events: [undora_shared::events::Sound; undora_shared::events::EVENTS.len()],
     message_time: u32,
     /// A place in `CORNERS`.
     message_corner: usize,
@@ -503,6 +582,8 @@ pub(super) struct Settings {
     ai_done: Vec<(String, String)>,
     /// Whether the connection for them was just copied.
     copied: bool,
+    /// Whether the report about the computer was.
+    reported: bool,
     powers: Vec<Power>,
     /// What is in use and all there is, of the memory and of the disk, in bytes.
     memory: Option<(u64, u64)>,
@@ -511,6 +592,7 @@ pub(super) struct Settings {
     facts: Vec<(Option<Word>, String)>,
     /// The button of the title bar that is chosen: a place in `BUTTONS` of `system::frames`.
     title_button: Option<usize>,
+    arranging: Arranging,
     pub(super) mine: shortcuts::Mine,
 }
 
@@ -543,6 +625,9 @@ impl Shell {
             // A field has a ground of its own only on glass; here nobody would see where it is.
             ui.surface.glass = true;
             let field = ui.add(TextField::new(hint, &mut self.settings.search).search().width(SIDE));
+            if !std::mem::replace(&mut self.settings.has_begun, true) {
+                ui.ctx.set_focus(Some(field.id));
+            }
             told::is_search(ui, &field);
             entered = field.submitted(ui);
         });
@@ -678,6 +763,9 @@ impl Shell {
         if self.reaction_of(act).is_some() {
             return self.name_of_trigger(act);
         }
+        if let Some(name) = self.name_of_sound_list(act) {
+            return name;
+        }
         self.name(match act {
             Act::Mode => Word::Resolution,
             Act::Output => Word::PlayOn,
@@ -705,14 +793,18 @@ impl Shell {
         self.settle(true);
         self.undo_screens();
         self.settings.scale = None;
+        self.settings.strokes.clear();
+        self.settings.address.clear();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
+        self.settings.has_begun = false;
         self.settings.paper_of.clear();
     }
 
     pub fn forget_screen(&mut self, screen: u32) {
         self.outputs.retain(|known| known.number != screen);
-        self.places.remove(&screen);
+        self.places.retain(|(known, _), _| *known != screen);
+        self.bars.forget(screen);
         self.forget_signs(screen);
         // The bar that would take it away is gone.
         self.forget_peek(screen);
@@ -775,6 +867,9 @@ impl Shell {
         self.tell_themes();
         letters::tell(&self.style);
         self.style.tell_windows(self.dark);
+        if (before.turns, before.dims) != (self.style.turns, self.style.dims) {
+            self.follow_senses();
+        }
         // A list that is open marks what is chosen now.
         self.settings.listed = None;
     }

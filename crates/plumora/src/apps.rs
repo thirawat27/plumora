@@ -14,7 +14,7 @@ pub struct App {
     pub id: String,
     pub name: String,
     /// The name without a language, by which many people search too.
-    english: String,
+    pub english: String,
     pub command: Vec<String>,
     pub terminal: bool,
     /// The picture of the program, as PNG.
@@ -77,9 +77,11 @@ impl Group {
 const OURS: &str = "/usr/share/plumora/applications";
 
 /// The later folder wins: Undora names and hides programs of Debian, a person has the last word.
-pub fn folders() -> [String; 6] {
+pub fn folders() -> [String; 7] {
     let home = std::env::var("HOME").unwrap_or_default();
     [
+        // Ubuntu has Firefox there.
+        "/var/lib/snapd/desktop/applications".to_string(),
         "/var/lib/flatpak/exports/share/applications".to_string(),
         format!("{home}/.local/share/flatpak/exports/share/applications"),
         "/usr/share/applications".to_string(),

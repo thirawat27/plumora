@@ -353,7 +353,7 @@ impl Shell {
         }
         if has_screens {
             let row = column.row(ui, ROW);
-            let here = self.things.name_of(self.screen_of(id));
+            let here = self.things.name_of(self.screen_of_thing(id));
             if self.way_row(ui, row, "screen", &Sign::None, (self.say(Word::NextScreen), "", &here)) {
                 self.put_on_next_screen(id);
             }

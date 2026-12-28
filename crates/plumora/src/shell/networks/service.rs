@@ -762,7 +762,7 @@ fn new_password() -> Option<Secret> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::super::world::tests::values;
     use super::*;
 
@@ -796,15 +796,21 @@ mod tests {
         assert_eq!(fields(&HashMap::new(), "", "gsm", &[]), ["pin"]);
     }
 
+    fn call(part: &str, flags: u32) -> Message {
+        let all = settings("org.freedesktop.NetworkManager.openvpn", &[]);
+        let hints = vec!["x-vpn-message:Hello\u{202e} there\n".to_string()];
+        let body = (all, path("/known/1").unwrap(), part, hints, flags);
+        Message::method_call("/", "GetSecrets").unwrap().build(&body).unwrap()
+    }
+
+    /// The question of a VPN for its password.
+    pub fn asked() -> Question {
+        question(&call("vpn", 1)).ok().unwrap()
+    }
+
     #[test]
     fn a_question_has_to_make_sense() {
-        let call = |part: &str, flags: u32| {
-            let all = settings("org.freedesktop.NetworkManager.openvpn", &[]);
-            let hints = vec!["x-vpn-message:Hello\u{202e} there\n".to_string()];
-            let body = (all, path("/known/1").unwrap(), part, hints, flags);
-            Message::method_call("/", "GetSecrets").unwrap().build(&body).unwrap()
-        };
-        let asked = question(&call("vpn", 1)).ok().unwrap();
+        let asked = asked();
         assert_eq!((asked.text.as_str(), asked.connection.as_str()), ("Hello there", "/known/1"));
         assert!(matches!(question(&call("vpn", 0)), Err(None)));
         assert!(matches!(question(&call("802-11-wireless-security", 5)), Err(None)));

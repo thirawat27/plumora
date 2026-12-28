@@ -3,7 +3,7 @@
 use crate::distro::{self, Family};
 use crate::run::{self, copy, filter, home, output, start, start_alone, with_rights};
 use crate::words::Word;
-use crate::{dialog, layout, reader};
+use crate::{dialog, events, layout, reader};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -148,6 +148,7 @@ pub fn picture(everything: bool) -> Result<String, String> {
     let file = new_file("PICTURES", "png")?;
     std::fs::write(&file, &contents).map_err(|error| format!("{}: {error}", file.display()))?;
     copy("image/png", &contents)?;
+    std::thread::spawn(|| sound("screen-capture"));
     dialog::notify_of_file(Word::PictureSaved.say(), &file.to_string_lossy());
     Ok(String::new())
 }
@@ -292,6 +293,8 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         ("wine" | "wine32", _) => return vec!["wine"],
         // Orca alone has no voice: that is only recommended, and those are not installed here.
         ("orca", Family::Debian) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", Family::Fedora) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", Family::Suse) => return vec!["orca", "speech-dispatcher-module-espeak"],
         ("orca", _) => return vec!["orca", "espeak-ng"],
         _ => {}
     }
@@ -455,7 +458,13 @@ pub fn change_password() -> Result<String, String> {
 pub fn sound(name: &str) {
     let on = output("gsettings", &["get", "org.gnome.desktop.sound", "event-sounds"]);
     if on.is_ok_and(|on| on == "true") && name.bytes().all(|c| c.is_ascii_lowercase() || c == b'-') {
-        let _ = output("pw-play", &[&format!("/usr/share/sounds/plumora/stereo/{name}.wav")]);
+        let kept = home().map(|home| home.join(".config/plumora").join(events::FILE)).unwrap_or_default();
+        let Some(file) = events::file(name, &std::fs::read_to_string(kept).unwrap_or_default()) else {
+            return;
+        };
+        // A whole song is no sound for a message. What only tells something is not listed as a program.
+        let play = ["10", "pw-play", "--media-role", "Notification", &file.to_string_lossy()];
+        let _ = output("timeout", &play);
     }
 }
 

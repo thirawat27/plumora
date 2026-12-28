@@ -86,6 +86,11 @@ fn note(ui: &mut Ui, work: impl FnOnce(&mut Notes)) {
     ui.ctx.set(id, notes);
 }
 
+/// Whether somebody hears what is here. What nobody can use, such as a bar in small in the settings, is a picture.
+fn hears(ui: &Ui) -> bool {
+    ui.ctx.accessibility() && ui.is_enabled()
+}
+
 /// Says what something is. What is said of the same thing later counts more, and a name that is empty is
 /// that of the texts on it.
 pub fn tell(
@@ -95,7 +100,7 @@ pub fn tell(
     name: &str,
     more: impl FnOnce(AccessNode) -> AccessNode,
 ) {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return;
     }
     let clip = ui.clip();
@@ -115,14 +120,14 @@ pub(super) fn is_a(ui: &mut Ui, r: &Response, role: Role, more: impl FnOnce(Acce
 
 /// The keys of the view have marked this, which does not have the keyboard itself.
 pub(super) fn is_at(ui: &mut Ui, id: Id) {
-    if ui.ctx.accessibility() {
+    if hears(ui) {
         note(ui, |notes| notes.at = Some(id));
     }
 }
 
 /// Parts that belong together have one name, such as the ways of a setting.
 pub(super) fn group(ui: &mut Ui, place: Rect, name: &str) {
-    if ui.ctx.accessibility() {
+    if hears(ui) {
         let id = ui.id().with(("group", name, place.min.y as i32));
         tell(ui, (id, place), Role::Group, name, |node| node);
     }
@@ -135,7 +140,7 @@ pub(super) fn passage(ui: &mut Ui, name: impl Hash, place: Rect) {
 
 /// The same with words of its own, where those on the screen make sense only to the eye.
 pub(super) fn passage_of(ui: &mut Ui, name: impl Hash, place: Rect, words: &str) {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return;
     }
     let id = ui.id().with(("passage", name));
@@ -155,7 +160,7 @@ pub(super) fn walk(
     (first, count, line): (usize, usize, usize),
     onward: Key,
 ) -> Option<usize> {
-    if !ui.ctx.accessibility() {
+    if !hears(ui) {
         return None;
     }
     let id = ui.id().with(("walk", name));
@@ -198,7 +203,7 @@ pub fn announce(ui: &mut Ui, text: &str) {
 
 /// A line that stands somewhere. Large ones are headings.
 pub(super) fn tell_text(ui: &mut Ui, place: Rect, text: &str, style: &TextStyle) {
-    if ui.ctx.accessibility() && !text.trim().is_empty() {
+    if hears(ui) && !text.trim().is_empty() {
         let role =
             if style.size >= 16.0 && style.weight == Weight::Bold { Role::Heading } else { Role::Label };
         let id = ui.id().with(("text", text, place.min.x as i32, place.min.y as i32));
@@ -208,6 +213,9 @@ pub(super) fn tell_text(ui: &mut Ui, place: Rect, text: &str, style: &TextStyle)
 
 /// Every place that can be clicked is told, and the arrow keys can go there.
 pub(super) fn tell_spot(ui: &mut Ui, r: &mut Response) {
+    if !ui.is_enabled() {
+        return;
+    }
     if ui.ctx.shows_focus(r.id) && ui.ctx.take::<Menu>(Id::new(NOTES)).is_some() {
         r.secondary_clicked = true;
     }
@@ -483,6 +491,7 @@ impl Shell {
                 return self.name_of_thing(id);
             }
             View::Page => return self.name_of_page(),
+            View::Leave => return self.name_of_leave(),
             View::Card => return self.card.as_ref().map_or(String::new(), |(_, text)| first_line(text)),
             View::Wallpaper | View::Clock | View::Peek | View::Board | View::Tip => return String::new(),
         };
@@ -511,6 +520,8 @@ pub mod tests {
     fn hear(shell: &mut Shell, ctx: &mut Context, view: View, events: Vec<Event>) -> (Vec<Part>, Option<Id>) {
         let (width, height) = match shell.size(view) {
             (0, height) => (1280, height.max(76)),
+            // A bar at the side is as high as the screen.
+            (width, 0) => (width, 720),
             size => size,
         };
         ctx.theme = theme(shell);
@@ -594,6 +605,11 @@ pub mod tests {
         app
     }
 
+    /// The window that is put away, as the bar says it.
+    fn letter() -> String {
+        format!("Letter.txt, Mousepad, {}", Language::new(0).say(Word::IsPutAway))
+    }
+
     pub fn desktop() -> Shell {
         let window = |number, app: &str, title: &str| Window {
             number,
@@ -630,7 +646,7 @@ pub mod tests {
     fn everything_on_the_bar_has_a_name_and_a_state() {
         let parts = go_through(&mut desktop(), View::Bar);
         assert!(has(&parts, Role::Button, "Start menu"));
-        assert!(has(&parts, Role::Button, "Letter.txt, Mousepad, Put away"));
+        assert!(has(&parts, Role::Button, &letter()));
         let window = parts.iter().find(|part| part.node.name == "Terminal").unwrap();
         assert_eq!(window.node.selected, Some(true));
     }
@@ -670,6 +686,51 @@ pub mod tests {
         assert!(parts.iter().any(|part| part.is_news && part.node.name == "Undora. Scan this"));
         shell.show_level("sound", "40", "no");
         go_through(&mut shell, View::Level);
+    }
+
+    #[test]
+    fn every_part_of_every_bar_can_be_heard() {
+        use crate::bars::{Edge, Parts};
+        use crate::system::pipes::{Ear, Sounds};
+        let ear = |camera| Ear { name: "Call".into(), file: "call".into(), camera };
+        let sounds = || Sounds { there: true, ears: vec![ear(false), ear(true)], ..Default::default() };
+        for edge in Edge::ALL {
+            for parts in ["start,overview,programs/workspaces,desktop/doing,signs,clock", "/programs/clock"] {
+                let mut shell = desktop();
+                (shell.style.bar_above, shell.style.bar_parts) = (edge as usize, Parts::read(parts));
+                (shell.bars.now, shell.sound.now) = (edge, sounds());
+                let parts = go_through(&mut shell, View::Bar);
+                if !shell.style.bar_parts.0[0].is_empty() {
+                    let both = "Call uses the microphone, Call uses the camera";
+                    for name in ["All windows", "Show the desktop", "Workspaces 2", both] {
+                        assert!(has(&parts, Role::Button, name), "{edge:?} without {name}: {parts:?}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_end_and_what_the_panel_opens_can_be_heard() {
+        let mut shell = desktop();
+        for word in ["log-out", "restart", "shut-down"] {
+            shell.leave_by_word(word);
+            go_through(&mut shell, View::Leave);
+        }
+        shell.plans.day = Some(crate::agenda::day_of(2026, 12, 24));
+        go_through(&mut shell, View::Quick);
+        shell.plans.day = None;
+        shell.networks.is_open = true;
+        go_through(&mut shell, View::Quick);
+    }
+
+    #[test]
+    fn the_bars_in_small_say_nothing() {
+        let mut shell = desktop();
+        shell.show_settings(super::super::settings::Page::BarParts);
+        let parts = go_through(&mut shell, View::Settings);
+        assert!(!has(&parts, Role::Button, &letter()), "{parts:?}");
+        assert!(!has(&parts, Role::Button, "Terminal"), "{parts:?}");
     }
 
     #[test]

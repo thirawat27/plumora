@@ -18,6 +18,7 @@ URL: https://github.com/thirawat27/plumora
 Requires: /usr/bin/awk /usr/bin/cliphist /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
 Requires: /usr/bin/foot /usr/bin/fuzzel /usr/bin/grim /usr/bin/gsettings /usr/bin/gtklock /usr/bin/labwc
 Requires: /usr/bin/mako /usr/bin/notify-send /usr/bin/pgrep /usr/bin/pkexec /usr/bin/pw-play /usr/bin/rsvg-convert
+Requires: /usr/bin/pw-cat /usr/bin/pw-cli /usr/bin/pw-dump /usr/bin/pw-metadata /usr/bin/pw-record
 Requires: /usr/bin/setpriv /usr/bin/slurp /usr/bin/swayidle /usr/bin/thunar /usr/bin/wl-copy /usr/bin/wlopm
 Requires: /usr/bin/wlr-randr /usr/bin/wpctl /usr/bin/wtype /usr/bin/xdg-open /usr/bin/xdg-user-dirs-update
 Requires: /usr/bin/gzip /usr/bin/xfconf-query /usr/bin/zenity /usr/bin/Xwayland
@@ -37,7 +38,7 @@ Requires: google-noto-sans-telugu-fonts google-noto-sans-thai-fonts
 # The desktop draws with Vulkan, and lvp does it without a graphics card.
 Requires: Mesa-dri Mesa-libEGL1 gdk-pixbuf-loader-rsvg google-noto-sans-fonts libvulkan_lvp
 Recommends: libvulkan_intel libvulkan_nouveau libvulkan_radeon
-Recommends: MozillaFirefox NetworkManager-connection-editor google-noto-sans-cjk-fonts
+Recommends: MozillaFirefox NetworkManager-connection-editor google-noto-sans-cjk-fonts gvfs-backend-gphoto gvfs-backends
 %else
 Requires: google-noto-sans-arabic-vf-fonts google-noto-sans-armenian-vf-fonts google-noto-sans-bengali-vf-fonts
 Requires: google-noto-sans-devanagari-vf-fonts google-noto-sans-georgian-vf-fonts google-noto-sans-gujarati-vf-fonts
@@ -46,11 +47,10 @@ Requires: google-noto-sans-khmer-vf-fonts google-noto-sans-lao-vf-fonts google-n
 Requires: google-noto-sans-myanmar-vf-fonts google-noto-sans-sinhala-vf-fonts google-noto-sans-tamil-vf-fonts
 Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts
 Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
-Recommends: firefox galculator google-noto-sans-cjk-vf-fonts nm-connection-editor xarchiver
+Recommends: firefox galculator google-noto-sans-cjk-vf-fonts gvfs-gphoto2 gvfs-mtp nm-connection-editor xarchiver
 %endif
-Recommends: 7zip atril brightnessctl bubblewrap bzip2 celluloid curl dnsmasq gammastep gvfs mousepad orca
-Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
-Suggests: switcheroo-control
+Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq gammastep gvfs iio-sensor-proxy mousepad orca
+Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy switcheroo-control tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
 
 %description
 A floating bar, a start menu that also finds files and does sums, windows that arrange themselves, and settings

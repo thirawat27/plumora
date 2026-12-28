@@ -62,6 +62,8 @@ pub fn pieces() -> Vec<Piece> {
         ),
         piece("device-added", 0.3, vec![mallet(0.0, 69.0, 0.4, 0.8), mallet(0.10, 76.0, 0.6, 0.8)]),
         piece("device-removed", 0.3, vec![mallet(0.0, 76.0, 0.4, 0.8), mallet(0.10, 69.0, 0.6, 0.8)]),
+        // Quick and dry, like the shutter of a camera.
+        piece("screen-capture", 0.3, vec![mallet(0.0, 86.0, 0.12, 0.8), mallet(0.07, 78.0, 0.2, 0.7)]),
         piece("audio-volume-change", 0.25, vec![mallet(0.0, 81.0, 0.18, 0.8)]),
         piece(
             "battery-low",

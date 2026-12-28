@@ -1,5 +1,7 @@
 //! The start menu: the programs, and what the search finds besides them.
 
+use super::carry::{Held, sorted};
+use super::leave::End;
 use super::*;
 use crate::habits::Habits;
 use crate::places::Place;
@@ -75,6 +77,13 @@ impl Shelf {
     }
 }
 
+/// What the foot of the menu does to end.
+#[derive(Clone, Copy)]
+enum Out {
+    Run(&'static [&'static str]),
+    End(End),
+}
+
 /// What the menu knows, and what is done with it now.
 #[derive(Default)]
 pub(super) struct Menu {
@@ -88,8 +97,6 @@ pub(super) struct Menu {
     /// The programs that the person has taken out, and whether they are shown all the same.
     hidden: Vec<App>,
     shows_hidden: bool,
-    /// What makes a program use the second graphics card, if there is one.
-    card: Option<Vec<(String, String)>>,
     /// The place in the list that Enter opens.
     marked: usize,
     /// Whether the arrows have chosen it. While somebody types, they move in the text.
@@ -102,7 +109,8 @@ pub(super) struct Menu {
     found: Option<(Source, Rc<Found>)>,
     offer: Option<offers::Offer>,
     form: Option<form::Form>,
-    held: Option<Held>,
+    /// A favorite in the hand.
+    held: Option<Held<String>>,
     /// Whether the key for menus was pressed since the last picture.
     wants_offer: bool,
 }
@@ -111,14 +119,6 @@ pub(super) struct Menu {
 /// the columns, how many programs, windows and files there are, and what extensions have found.
 #[derive(Clone, Debug, PartialEq)]
 struct Source(String, Shelf, usize, [usize; 4]);
-
-/// A favorite in the hand.
-struct Held {
-    id: String,
-    from: Vec2,
-    at: Vec2,
-    moves: bool,
-}
 
 /// What the person has put first, or what is usual.
 fn read_favorites(text: Option<String>) -> Vec<String> {
@@ -164,7 +164,7 @@ impl Shell {
             );
         }
         self.read_commands();
-        self.worker.ask("card", crate::graphics::other_card, |shell, card| shell.menu.card = card);
+        self.look_at_devices();
     }
 
     pub(super) fn read_commands(&mut self) {
@@ -190,13 +190,16 @@ impl Shell {
 
     /// What makes this program use the second graphics card, if it wants that or the person does.
     pub(super) fn card_for(&self, app: &App, is_wanted: bool) -> Vec<(String, String)> {
-        self.menu.card.clone().filter(|_| is_wanted || app.is_heavy).unwrap_or_default()
+        let card = self.fast_card().filter(|_| is_wanted || app.is_heavy);
+        card.map(|card| card.environment.clone()).unwrap_or_default()
     }
 
-    /// Escape closes what is open in the menu before the menu itself. Whether there was something.
+    /// Escape first puts back what is dragged on a bar, and closes what is open in the menu before the menu
+    /// itself. Whether there was something.
     pub fn step_back(&mut self) -> bool {
-        self.open == Some(View::Start)
-            && (self.menu.offer.take().is_some() || self.menu.form.take().is_some())
+        self.put_back()
+            || self.open == Some(View::Start)
+                && (self.menu.offer.take().is_some() || self.menu.form.take().is_some())
     }
 
     /// The key for menus: what there is for what is marked. Whether the menu is there at all.
@@ -392,14 +395,8 @@ impl Shell {
 
     /// The favorites with one at the place of another. Those that are not installed keep their neighbours.
     fn sorted_favorites(&self, from: usize, to: usize) -> Option<Vec<String>> {
-        let shown = self.favorites();
-        let (one, other) = (shown.get(from)?, shown.get(to).filter(|_| from != to)?);
-        let place = |all: &[String], id: &str| all.iter().position(|known| known == id);
-        let mut all = self.menu.favorites.clone();
-        let id = all.remove(place(&all, &one.id)?);
-        let next = place(&all, &other.id)?;
-        all.insert(if to > from { next + 1 } else { next }, id);
-        Some(all)
+        let shown: Vec<String> = self.favorites().into_iter().map(|app| app.id).collect();
+        sorted(&self.menu.favorites, &shown, from, to)
     }
 
     fn show_found(&mut self, ui: &mut Ui, list: Rect, found: &Found, has_moved: bool) {
@@ -546,7 +543,6 @@ impl Shell {
         place: Rect,
         can_drag: bool,
     ) -> Response {
-        const REACH: f32 = 8.0;
         let r = match entry {
             Entry::App(app) if can_drag => drag_spot(ui, ("start", &app.id), place),
             Entry::App(app) => spot(ui, ("start", &app.id), place, false),
@@ -555,10 +551,9 @@ impl Shell {
         named(ui, &r, &self.name_of_entry(entry));
         if let (true, Entry::App(app), Some(at)) = (can_drag, entry, r.pointer) {
             if r.pressed {
-                self.menu.held = Some(Held { id: app.id.clone(), from: at, at, moves: false });
+                self.menu.held = Some(Held::new(app.id.clone(), at));
             } else if let Some(held) = self.menu.held.as_mut().filter(|held| held.id == app.id) {
-                held.at = at;
-                held.moves |= held.from.distance(at) > REACH;
+                held.follow(at);
             }
         }
         r
@@ -601,18 +596,23 @@ impl Shell {
     }
 
     /// The ways to end the session, with those that only some computers have.
-    fn ends(&self) -> Vec<(Icon, Word, &'static [&'static str])> {
+    fn ends(&self) -> Vec<(Icon, Word, Out)> {
         let ways = self.energy.ways;
-        let all: [(bool, Icon, Word, &[&str]); 7] = [
-            (true, icons::LOCK, Word::Lock, &["plumora-lock"]),
-            (true, icons::SIGN_OUT, Word::LogOut, &["plumora-leave", "labwc", "--exit"]),
-            (true, icons::MOON, Word::Sleep, &["systemctl", "suspend"]),
-            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, &["systemctl", "hibernate"]),
-            (ways.later, icons::BED, Word::SleepThenHibernate, &["systemctl", "suspend-then-hibernate"]),
-            (true, icons::REFRESH, Word::Restart, &["plumora-leave", "systemctl", "reboot"]),
-            (true, icons::POWER, Word::ShutDown, &["plumora-leave", "systemctl", "poweroff"]),
+        let all = [
+            (true, icons::LOCK, Word::Lock, Out::Run(&["plumora-lock"])),
+            (true, icons::SIGN_OUT, Word::LogOut, Out::End(End::LogOut)),
+            (true, icons::MOON, Word::Sleep, Out::Run(&["systemctl", "suspend"])),
+            (ways.hibernate, icons::SNOWFLAKE, Word::Hibernate, Out::Run(&["systemctl", "hibernate"])),
+            (
+                ways.later,
+                icons::BED,
+                Word::SleepThenHibernate,
+                Out::Run(&["systemctl", "suspend-then-hibernate"]),
+            ),
+            (true, icons::REFRESH, Word::Restart, Out::End(End::Restart)),
+            (true, icons::POWER, Word::ShutDown, Out::End(End::ShutDown)),
         ];
-        all.into_iter().filter(|way| way.0).map(|(_, icon, word, command)| (icon, word, command)).collect()
+        all.into_iter().filter(|way| way.0).map(|(_, icon, word, way)| (icon, word, way)).collect()
     }
 
     fn foot_lines(&self) -> f32 {
@@ -626,7 +626,7 @@ impl Shell {
             let ways = self.ends();
             let in_line = ways.len().div_ceil(self.foot_lines() as usize);
             let width = area.width() / in_line as f32;
-            for (index, (icon, word, command)) in ways.into_iter().enumerate() {
+            for (index, (icon, word, way)) in ways.into_iter().enumerate() {
                 let corner = vec2(width * (index % in_line) as f32, LINE * (index / in_line) as f32);
                 let place = rect(area.min.x + corner.x, area.min.y + corner.y, width - 6.0, LINE - 4.0);
                 let place = self.turn(area, place);
@@ -637,9 +637,14 @@ impl Shell {
                 let style = TextStyle::new(13.0).max_lines(2);
                 self.write(ui, self.turn(place, text), self.say(word), style, color);
                 named(ui, &r, self.say(word));
-                if r.clicked {
-                    self.open = None;
-                    run(command);
+                match way {
+                    Out::Run(command) if r.clicked => {
+                        self.open = None;
+                        run(command);
+                    }
+                    // The other button of the mouse asks without hurry.
+                    Out::End(end) if r.clicked || r.secondary_clicked => self.leave(end, !r.clicked),
+                    _ => {}
                 }
             }
             return;
@@ -657,6 +662,7 @@ impl Shell {
             ui.painter().icon(place.center(), 19.0, icon, color);
             if r.clicked && index == 0 {
                 self.ending = true;
+                self.ask_ways_out();
             } else if r.clicked {
                 self.toggle(View::Settings);
             }

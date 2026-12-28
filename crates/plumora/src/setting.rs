@@ -62,6 +62,8 @@ pub enum Then {
     Letters,
     /// The programs and our own views take other icons and another look.
     Themes,
+    /// The sensors wake up or go to sleep.
+    Devices,
 }
 
 pub struct Setting<T: 'static> {

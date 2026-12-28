@@ -45,6 +45,13 @@ pub struct Over {
     pub keys: Vec<String>,
 }
 
+/// Whether a file is on the disk of a folder, as far as that is known.
+pub(super) struct Near {
+    file: PathBuf,
+    folder: PathBuf,
+    is_near: bool,
+}
+
 impl Shell {
     fn item_in(&self, cell: Cell) -> Option<&Item> {
         let index = self.desk.places.iter().position(|place| *place == Some(cell))?;
@@ -320,6 +327,7 @@ impl Shell {
             self.desk.turn += 1;
         }
         self.desk.over = over;
+        self.desk.near = None;
     }
 
     /// They are somewhere else over the icons, or no longer there. Whether that changes something.
@@ -343,12 +351,14 @@ impl Shell {
     /// Where a point of the wallpaper is in that view.
     pub fn of_paper(&self, at: Vec2, width: u32) -> Vec2 {
         let shift = if self.language.starts_right() { width as f32 - self.icons_room().x } else { 0.0 };
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        vec2(at.x + shift, at.y - above)
+        let screen = self.main_screen().unwrap_or(0);
+        let (taken, away) = (self.taken(screen), self.away_on_desk(screen));
+        vec2(at.x - taken.left - away.left + shift, at.y - taken.top - away.top)
     }
 
-    /// What would happen to the files that are carried here, if they were let go now.
-    pub fn way_of_drop(&self) -> Way {
+    /// What would happen to the files that are carried here, if they were let go now. A copy, until it is known
+    /// whether they are on the same disk.
+    pub fn way_of_drop(&mut self) -> Way {
         let Some(over) = &self.desk.over else { return Way::Copy };
         let folder = match self.item_at(over.at).filter(|item| takes(item) && !over.keys.contains(&item.key))
         {
@@ -358,9 +368,32 @@ impl Shell {
             None if !over.keys.is_empty() => return Way::Move,
             None => desk::folder(),
         };
-        let is_near = |(file, folder): (&PathBuf, &PathBuf)| files::is_same_disk(file, folder);
-        let is_near = over.files.first().zip(folder.as_ref()).is_some_and(is_near);
-        if is_near { Way::Move } else { Way::Copy }
+        let Some((file, folder)) = over.files.first().cloned().zip(folder) else { return Way::Copy };
+        if self.is_near(file, folder) { Way::Move } else { Way::Copy }
+    }
+
+    /// Asks in a thread. A disk in the network can take for ever to answer.
+    fn is_near(&mut self, file: PathBuf, folder: PathBuf) -> bool {
+        if let Some(near) = self.desk.near.as_ref().filter(|near| near.file == file && near.folder == folder)
+        {
+            return near.is_near;
+        }
+        self.desk.near = Some(Near { file: file.clone(), folder: folder.clone(), is_near: false });
+        // One that never answers holds up only the questions about the same places.
+        let lane = format!("disk of {} and {}", file.parent().unwrap_or(&file).display(), folder.display());
+        let (own_file, own_folder) = (file.clone(), folder.clone());
+        self.worker.ask(
+            &lane,
+            move || files::is_same_disk(&file, &folder),
+            move |shell, is_near| {
+                let near = shell.desk.near.as_mut();
+                if let Some(near) = near.filter(|near| near.file == own_file && near.folder == own_folder) {
+                    near.is_near = is_near;
+                    shell.desk.has_new_way = true;
+                }
+            },
+        );
+        false
     }
 
     /// The files that were carried here are let go.

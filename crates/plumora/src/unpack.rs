@@ -546,10 +546,9 @@ fn zip(archive: &Path, place: &mut Place) -> Result<()> {
             0 if entries.iter().all(|entry| !entry.is_packed) || program.0.wait()?.success() => Ok(()),
             _ => Err(wrong("the archive is damaged")),
         });
-        // It would wait for ever for somebody who reads what is left.
-        if taken.is_err() {
-            _ = program.0.kill();
-        }
+        // It would wait for ever for somebody who reads what is left, also after a file that is longer than the
+        // archive has said.
+        _ = program.0.kill();
         taken
     })
 }
@@ -713,23 +712,23 @@ mod tests {
     const A: Packed = ("t/a", 8, 0x8997_1909, &[0x4B, 0x4C, 0x1C, 0x05, 0xC4, 0x02, 0x00], 300);
 
     /// A name, the way of packing, the sum, the bytes and how many come out of them.
-    type Packed = (&'static str, u16, u32, &'static [u8], u32);
+    type Packed<'a> = (&'a str, u16, u32, &'a [u8], u32);
 
     fn zip_of(entries: &[Packed]) -> Vec<u8> {
         let mut file = Vec::new();
         let mut list = Vec::new();
-        for (name, way, sum, bytes, size) in entries.iter().copied() {
+        for (name, way, sum, bytes, size) in entries {
             let at = file.len() as u32;
             let mut about = way.to_le_bytes().to_vec();
             about.extend([0; 4]);
-            for number in [sum, bytes.len() as u32, size] {
+            for number in [*sum, bytes.len() as u32, *size] {
                 about.extend(number.to_le_bytes());
             }
             about.extend([name.len() as u8, 0, 0, 0]);
             file.extend(b"PK\x03\x04\x14\0\0\0");
             file.extend(&about);
             file.extend(name.as_bytes());
-            file.extend(bytes);
+            file.extend(*bytes);
             list.extend(b"PK\x01\x02\x14\0\x14\0\0\0");
             list.extend(&about);
             list.extend([0; 10]);
@@ -857,5 +856,23 @@ mod tests {
             assert!(bytes.len() < 1 << 20);
             assert_eq!(folder.by(PROGRAM, &bytes).is_ok(), is_good, "{count} {kind}");
         }
+    }
+
+    #[test]
+    fn a_zip_with_more_than_it_says_does_not_wait_for_ever() {
+        // One block after the other that is not packed, each with its length and that turned around.
+        let mut packed = Vec::new();
+        for _ in 0..40 {
+            packed.extend([0, 0xFF, 0xFF, 0, 0]);
+            packed.extend([b'a'; 0xFFFF]);
+        }
+        let file = zip_of(&[("t/a", 8, 0, &packed, 10)]);
+        let (sender, end) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let folder = Folder::new("more");
+            _ = folder.unpack(&file);
+            sender.send(folder.text("t/a").len())
+        });
+        assert_eq!(end.recv_timeout(std::time::Duration::from_secs(20)), Ok(10));
     }
 }

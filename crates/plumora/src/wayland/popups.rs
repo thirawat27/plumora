@@ -1,6 +1,8 @@
 //! The surface for messages that pop up, beside whatever else is open.
 
 use super::*;
+use crate::bars::Edge;
+use crate::shell::BAR_ZONE;
 
 /// How the surface was set up last.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -10,7 +12,7 @@ pub(super) struct PopupsFace {
     stage: Option<u32>,
     /// What is open in the middle. Whatever opens last lies above the others.
     middle: Option<View>,
-    margin: (i32, i32),
+    margin: [i32; 4],
     size: (u32, u32),
     has_keys: bool,
     places: Vec<Rect>,
@@ -21,35 +23,30 @@ impl Desktop {
         let shell = &self.shell;
         let corner = shell.popups.corner();
         let (is_above, is_right) = corner;
-        let style = &shell.style;
+        let screen = self.popup_screen().unwrap_or(shell.bars.used);
         // Beside a bar that goes away there is no room of its own.
-        let down = if style.bar_hides && style.bar_above == is_above { BAR_ZONE as i32 } else { 0 };
+        let mut away = shell.stand(View::Popups, screen).away;
         // What opens at the bar can need the same place, and nothing shall cover it.
-        let is_first = !shell.language.starts_right();
-        let beside = match shell.open {
-            Some(view @ (View::Start | View::Quick)) if ((view == View::Quick) == is_first) == is_right => {
-                let (width, height) = shell.size(view);
-                let used: f32 = shell.popups.places.iter().map(|place| place.height() + 8.0).sum();
-                let has_room = height as f32 + BAR_ZONE + used < shell.screen.1 as f32;
-                if style.bar_above != is_above && has_room { 0 } else { width as i32 }
+        if let Some(view @ (View::Start | View::Quick)) = shell.open {
+            let stand = shell.stand(view, screen);
+            let side = if is_right { Edge::Right } else { Edge::Left };
+            let (width, height) = shell.size(view);
+            let used: f32 = shell.popups.places.iter().map(|place| place.height() + 8.0).sum();
+            let has_room = height as f32 + BAR_ZONE + used < shell.screen.1 as f32;
+            let is_there = stand.edges.contains(&if is_above { Edge::Top } else { Edge::Bottom });
+            if stand.edges.contains(&side) && (is_there || !has_room) {
+                *away.at(side) += width as f32;
             }
-            _ => 0,
-        };
+        }
         PopupsFace {
             corner,
             stage: shell.stage,
             middle: shell.open.filter(|view| !matches!(view, View::Start | View::Quick | View::Overview)),
-            margin: (beside, down),
+            margin: away.whole(),
             size: shell.size(View::Popups),
             has_keys: shell.popups.has_keys,
             places: shell.popups.places.clone(),
         }
-    }
-
-    pub(super) fn popups_anchor(&self) -> Anchor {
-        let (is_above, is_right) = self.shell.popups.corner();
-        let side = if is_right { Anchor::Right } else { Anchor::Left };
-        side | if is_above { Anchor::Top } else { Anchor::Bottom }
     }
 
     pub(super) fn follow_popups(&mut self, handle: &QueueHandle<Self>) {
@@ -102,13 +99,13 @@ impl Desktop {
         }
         let before = std::mem::replace(&mut self.popups, face);
         let face = &self.popups;
-        let (beside, down) = face.margin;
-        pane.layer.set_margin(down, beside, down, beside);
+        let [top, right, bottom, left] = face.margin;
+        pane.layer.set_margin(top, right, bottom, left);
         pane.layer.set_size(face.size.0, face.size.1);
         if before.places != face.places {
             let region = self.compositor.create_region(handle, ());
             for place in &face.places {
-                let (from, size) = (place.min, place.size());
+                let (from, size) = (place.min * pane.layer.zoom, place.size() * pane.layer.zoom);
                 region.add(from.x as i32, from.y as i32, size.x.ceil() as i32, size.y.ceil() as i32);
             }
             pane.surface.set_input_region(Some(&region));

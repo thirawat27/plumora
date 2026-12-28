@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::access::{request, tree};
+use crate::bars::Edge;
 use crate::shell::told::{self, Ends, Part, focus_of, is_told};
 use accesskit::{ActionHandler, ActionRequest, ActivationHandler, DeactivationHandler, TreeUpdate};
 use accesskit_unix::Adapter;
@@ -59,7 +60,9 @@ impl ActionHandler for Ask {
     fn do_action(&mut self, asked: ActionRequest) {
         let spot = self.spot;
         if let Some((part, what)) = request(asked) {
-            self.teller.tell(move |shell| shell.reader.asked.push(((spot.view, spot.screen), part, what)));
+            self.teller.tell(move |shell| {
+                shell.reader.asked.push(((spot.view, spot.screen, spot.edge), part, what))
+            });
         }
     }
 }
@@ -78,7 +81,7 @@ pub(super) fn prepare(
 ) {
     ctx.set_accessibility(shell.reader.is_on && is_told(spot.view) && !leaving);
     told::hand_over(ctx);
-    let own = |asked: &mut ((View, u32), u64, _)| asked.0 == (spot.view, spot.screen);
+    let own = |asked: &mut ((View, u32, Edge), u64, _)| asked.0 == (spot.view, spot.screen, spot.edge);
     for (_, part, what) in shell.reader.asked.extract_if(.., own) {
         if let Some((id, ends)) = reading.and_then(|reading| reading.ids.get(&part)) {
             let what = match (what, ends) {
@@ -104,7 +107,7 @@ pub(super) fn show(
     (size, scale): ((u32, u32), f32),
     at: Option<Spot>,
 ) -> Option<Duration> {
-    if shell.reader.speaker == Some(spot.screen)
+    if shell.reader.speaker == Some((spot.screen, spot.edge))
         && spot.view == View::Bar
         && let Some((number, text)) = shell.news()
     {
@@ -193,8 +196,11 @@ impl Desktop {
             self.shell.reader.asked.clear();
         }
         // Only one of the bars says the news, or they would come twice.
-        self.shell.reader.speaker =
-            self.panes.iter().find(|pane| pane.spot.view == View::Bar).map(|pane| pane.spot.screen);
+        self.shell.reader.speaker = self
+            .panes
+            .iter()
+            .find(|pane| pane.spot.view == View::Bar)
+            .map(|pane| (pane.spot.screen, pane.spot.edge));
         let number = self.shell.reader.news.as_ref().map(|(number, ..)| *number);
         if std::mem::replace(&mut self.reach.said, number) != number {
             self.redraw(|view| view == View::Bar);
@@ -204,8 +210,9 @@ impl Desktop {
         }
         // One for a view that is gone would wait for ever.
         let panes = &mut self.panes;
-        self.shell.reader.asked.retain(|((view, screen), ..)| {
-            let pane = panes.iter_mut().find(|pane| (pane.spot.view, pane.spot.screen) == (*view, *screen));
+        self.shell.reader.asked.retain(|((view, screen, edge), ..)| {
+            let spot = Spot { view: *view, screen: *screen, edge: *edge };
+            let pane = panes.iter_mut().find(|pane| pane.spot == spot);
             pane.is_some_and(|pane| {
                 pane.due = Some(Instant::now());
                 !pane.leaving

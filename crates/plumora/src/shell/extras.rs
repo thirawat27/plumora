@@ -78,7 +78,7 @@ pub struct Extras {
     /// Another number whenever that changes.
     pub(super) finds: usize,
     /// Where they stand on the bar of each screen.
-    pub(super) places: HashMap<u32, Vec<(Rect, String)>>,
+    pub(super) places: HashMap<(u32, Edge), Vec<(Rect, String)>>,
     /// Memory in bytes and the part of a processor, and what the processor had done before.
     pub(super) costs: BTreeMap<String, (u64, f32)>,
     spent: BTreeMap<String, (Duration, Instant)>,

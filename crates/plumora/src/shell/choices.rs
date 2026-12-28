@@ -13,9 +13,11 @@ pub enum Choices {
         app: App,
         /// Its windows, or the one that was clicked.
         windows: Vec<u32>,
-        /// Where the middle of its place is, from the left.
+        /// Where the middle of its place is, along the bar.
         middle: f32,
     },
+    /// Those of the bar itself.
+    Bar { middle: f32 },
     /// Those of something on the desktop, where the pointer is in the room that the bar leaves.
     Item { item: Item, at: Vec2 },
     /// Those of the free desktop.
@@ -30,8 +32,11 @@ pub(super) type Line = (Icon, Word, Choice);
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Choice {
     Open,
+    OtherCard,
     Pin,
     Unpin,
+    ToLeft,
+    ToRight,
     Close,
     OpenIt,
     OpenWith,
@@ -56,9 +61,16 @@ pub(super) enum Choice {
     LineUp,
     Size(usize),
     DeskSettings,
+    ArrangeBar,
+    BarSettings,
     /// What extensions can do with it.
     Extensions,
 }
+
+const LINES_OF_BAR: [Line; 2] = [
+    (icons::LAYOUT, Word::ArrangeBar, Choice::ArrangeBar),
+    (icons::GEAR, Word::BarSettings, Choice::BarSettings),
+];
 
 const WIDTH: f32 = 250.0;
 const LINE: f32 = 40.0;
@@ -81,6 +93,7 @@ impl Shell {
             Choices::Item { item, .. } => return self.lines_of_item(item),
             Choices::Desk { list, .. } => return self.lines_of_desk(*list),
             Choices::Name(_) => return Vec::new(),
+            Choices::Bar { .. } => return LINES_OF_BAR.to_vec(),
         };
         // A window whose program has no file can only be closed.
         let known = !app.command.is_empty();
@@ -90,9 +103,13 @@ impl Shell {
         } else {
             (icons::PIN, Word::Pin, Choice::Pin)
         };
+        let step = |to_right| self.can_step(app, windows.first().copied(), to_right);
         let all = [
             (known, (icons::WINDOW_PLUS, Word::NewWindow, Choice::Open)),
+            (known && self.fast_card().is_some(), (icons::PROCESSOR, Word::OtherCard, Choice::OtherCard)),
             (known, pin),
+            (step(false), (icons::ARROW_LEFT, Word::ToLeft, Choice::ToLeft)),
+            (step(true), (icons::ARROW_RIGHT, Word::ToRight, Choice::ToRight)),
             (!windows.is_empty(), (icons::CLOSE, Word::Close, Choice::Close)),
         ];
         all.into_iter().filter(|(there, _)| *there).map(|(_, choice)| choice).collect()
@@ -110,7 +127,9 @@ impl Shell {
     pub fn choices_left(&self) -> i32 {
         let width = self.choices_size().0 + 2.0 * MARGIN;
         let left = match &self.choices {
-            Some(Choices::App { middle, .. }) => middle - width / 2.0,
+            Some(Choices::App { .. } | Choices::Bar { .. }) => {
+                return self.stand(View::Choices, self.bars.used).away.left as i32;
+            }
             // From the pointer to where the language goes.
             Some(Choices::Item { at, .. } | Choices::Desk { at, .. }) => {
                 if self.language.starts_right() {
@@ -122,7 +141,20 @@ impl Shell {
             Some(Choices::Name(naming)) => naming.at.x - (FIELD.0 + 16.0) / 2.0 - MARGIN,
             None => 0.0,
         };
-        left.clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
+        left.clamp(0.0, (self.icons_room().x - width).max(0.0)) as i32
+    }
+
+    /// Where the middle of what was clicked is on the bar, along it.
+    pub(super) fn middle_of_choices(&self) -> f32 {
+        match &self.choices {
+            Some(Choices::App { middle, .. } | Choices::Bar { middle }) => *middle,
+            _ => 0.0,
+        }
+    }
+
+    /// Where the choices for something on the desktop stand in the room that the bars leave.
+    pub(super) fn choices_at(&self) -> Option<(f32, f32)> {
+        self.choices_top().map(|top| (self.choices_left() as f32, top as f32))
     }
 
     /// The same from above, for something on the desktop. The bar offers next to itself.
@@ -136,15 +168,10 @@ impl Shell {
         Some((at.y - MARGIN).clamp(0.0, (self.icons_room().y - height).max(0.0)) as i32)
     }
 
-    /// Where the choices are on the screen; those of the bar are this far from above.
-    pub(super) fn choices_corner(&self, beside: f32) -> Vec2 {
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        vec2(self.choices_left() as f32, self.choices_top().map_or(beside, |top| top as f32 + above))
-    }
-
     pub(super) fn name_of_choices(&self) -> String {
         match &self.choices {
             Some(Choices::App { app, .. }) => app.name.clone(),
+            Some(Choices::Bar { .. }) => self.name(Word::BarPage),
             Some(Choices::Item { item, .. }) => self.name_of_items(item),
             Some(Choices::Desk { list, .. }) => self.title_of_desk(*list).to_string(),
             Some(Choices::Name(_)) => self.say(Word::Rename).to_string(),
@@ -209,11 +236,20 @@ impl Shell {
         match self.choices.take() {
             Some(Choices::App { app, windows, .. }) => match choice {
                 Choice::Open => self.begin(&app),
+                Choice::OtherCard => self.begin_on(&app, true),
                 Choice::Pin | Choice::Unpin => self.pin(&app.id, choice == Choice::Pin),
+                Choice::ToLeft | Choice::ToRight => {
+                    self.step_on_bar(&app, windows.first().copied(), choice == Choice::ToRight)
+                }
                 _ => self.wishes.extend(windows.into_iter().map(Wish::Close)),
             },
             Some(Choices::Item { item, at }) => self.use_item(&item, choice, at),
             Some(Choices::Desk { at, .. }) => self.use_desk(choice, at),
+            Some(Choices::Bar { middle }) => {
+                // The settings take a moment, and it would be empty until they are there.
+                self.choices = Some(Choices::Bar { middle });
+                self.show_settings(if choice == Choice::ArrangeBar { Page::BarParts } else { Page::Bar })
+            }
             Some(Choices::Name(_)) | None => {}
         }
     }
@@ -267,6 +303,10 @@ impl Shell {
         if on {
             self.pins.push(id.to_string());
         }
+        self.keep_pins();
+    }
+
+    pub(super) fn keep_pins(&self) {
         let text: String = self.pins.iter().map(|id| format!("{id}\n")).collect();
         keep("bar", &text);
     }
@@ -300,7 +340,14 @@ pub fn pins() -> Vec<String> {
 
 fn read_pins(text: Option<String>) -> Vec<String> {
     let Some(text) = text else { return PINNED.map(str::to_string).to_vec() };
-    text.lines().map(str::trim).filter(|id| !id.is_empty()).map(str::to_string).collect()
+    let mut pins: Vec<String> = Vec::new();
+    for id in text.lines().map(str::trim).filter(|id| !id.is_empty()) {
+        // One that is there twice would be two things in the same place.
+        if !pins.iter().any(|known| known == id) {
+            pins.push(id.to_string());
+        }
+    }
+    pins
 }
 
 #[cfg(test)]
@@ -311,7 +358,7 @@ mod tests {
     fn an_empty_bar_stays_empty() {
         assert_eq!(read_pins(None), PINNED);
         assert!(read_pins(Some(String::new())).is_empty());
-        assert_eq!(read_pins(Some("foot\n\n thunar \n".to_string())), ["foot", "thunar"]);
+        assert_eq!(read_pins(Some("foot\n\n thunar \nfoot\n".to_string())), ["foot", "thunar"]);
     }
 
     #[test]

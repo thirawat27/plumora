@@ -103,12 +103,12 @@ impl Shell {
         ((width + 2.0 * MARGIN) as u32, (height + 2.0 * MARGIN) as u32)
     }
 
-    fn room_of(&self, screen: u32) -> Vec2 {
-        let usual = || vec2(self.screen.0 as f32, self.screen.1 as f32 - BAR_ZONE);
+    pub(super) fn room_of(&self, screen: u32) -> Vec2 {
+        let usual = || self.room_on_desk(screen, self.size_of(screen));
         self.things.rooms.get(&screen).copied().unwrap_or_else(usual)
     }
 
-    fn screen_of(&self, id: u32) -> u32 {
+    fn screen_of_thing(&self, id: u32) -> u32 {
         // The large clock is on every screen.
         if id & !GHOST == CLOCK {
             self.here
@@ -135,12 +135,6 @@ impl Shell {
         )
     }
 
-    /// The same from the edge of the screen, where the wallpaper begins.
-    pub(super) fn thing_on_screen(&self, id: u32) -> Vec2 {
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        self.thing_corner(id, self.screen_of(id)) + vec2(0.0, above)
-    }
-
     /// The one that is moved now, and its ghost's screen.
     pub fn moved_thing(&self) -> Option<(u32, u32)> {
         let held = self.things.held.as_ref().filter(|held| held.moves)?;
@@ -162,23 +156,20 @@ impl Shell {
         ((place.right, place.bottom), (across.max(0.0) as i32, down.max(0.0) as i32))
     }
 
-    /// Where the large clock is on a wallpaper of this size, in points, if the person has moved or changed it.
-    pub fn moved_clock(&self, screen: u32, size: (u32, u32), scale: u32) -> Option<Rect> {
+    /// Where the large clock is on a wallpaper of this size in points, if the person has moved or changed it.
+    pub fn moved_clock(&self, screen: u32, size: Vec2) -> Option<Rect> {
         let (clock, usual) = (self.large_clock(), things::usual_clock());
         if (clock.place, clock.size) == (usual.place, usual.size) {
             return None;
         }
-        let (wide, high) = ((size.0 / scale) as f32, (size.1 / scale) as f32);
         let (own, place) = (self.thing_size(CLOCK), clock.place);
         let own = (own.0 as f32, own.1 as f32);
-        // At the start the room is not known yet.
-        let above = if self.style.bar_above { BAR_ZONE } else { 0.0 };
-        let room = self.things.rooms.get(&screen).copied().unwrap_or(vec2(wide, high - BAR_ZONE));
+        let (room, start) = (self.room_on_desk(screen, size), self.corner_of_desk(screen));
         let (left, top) = place.corner(own, (room.x, room.y));
         // The letters are only at one side of it.
         let part = own.0 * 0.7;
         let left = if place.right { left + own.0 - part } else { left };
-        Some(rect(left, top + above, part, own.1))
+        Some(rect(start.x + left, start.y + top, part, own.1))
     }
 
     /// The screens that there are with their names, and the first of them.
@@ -367,7 +358,7 @@ impl Shell {
     pub(super) fn put_on_next_screen(&mut self, id: u32) {
         let mut all: Vec<u32> = self.things.rooms.keys().copied().collect();
         all.sort_unstable();
-        let now = all.iter().position(|screen| *screen == self.screen_of(id)).unwrap_or(0);
+        let now = all.iter().position(|screen| *screen == self.screen_of_thing(id)).unwrap_or(0);
         let Some(next) = all.get((now + 1) % all.len().max(1)).copied() else { return };
         let name = self.things.name_of(next);
         self.change_thing(id, |thing| thing.screen = name);
@@ -437,11 +428,7 @@ impl Shell {
         }
         let screen = ui.ctx.screen();
         let place = screen.shrink(MARGIN);
-        // It is behind this one that the wallpaper shines through, and that can have another size.
-        let room = self.room_of(self.screen_of(id));
-        let before = std::mem::replace(&mut self.screen, (room.x as u32, (room.y + BAR_ZONE) as u32));
         let glass = self.glass(View::Thing(id), screen.size());
-        self.screen = before;
         let padding = match thing.kind {
             Kind::Photo(_) => 0.0,
             Kind::Launcher(_) => 6.0,
@@ -518,7 +505,7 @@ impl Shell {
     }
 
     fn drop_thing(&mut self, id: u32) {
-        let screen = self.screen_of(id);
+        let screen = self.screen_of_thing(id);
         let (corner, size) = (self.thing_corner(id | GHOST, screen), self.thing_size(id));
         let room = self.room_of(screen);
         let place = Place::of((corner.x, corner.y), (size.0 as f32, size.1 as f32), (room.x, room.y));
@@ -566,7 +553,7 @@ impl Shell {
                 let month = self.language.month(now.year, now.month);
                 self.write(ui, title, &month, bold, color);
                 told::passage_of(ui, "month", area, &format!("{} {month}", now.day));
-                self.days(ui, area, 0);
+                self.days(ui, area, 0, false);
             }
             Kind::Media => self.draw_media(ui, area),
             Kind::Resources => self.draw_resources(ui, area),
@@ -651,11 +638,11 @@ impl Shell {
     }
 
     fn draw_media(&mut self, ui: &mut Ui, area: Rect) {
-        self.hear_players();
+        self.follow_players();
         let top = area.center().y - (media::CARD / 2.0 + media::SPACE);
         if self.has_player() {
             let wide = rect(area.min.x - 6.0, area.min.y, area.width() + 12.0, area.height());
-            return self.show_media(ui, wide, top);
+            return self.show_media(ui, wide, top, false);
         }
         let sign = self.turn(area, rect(area.min.x + 4.0, area.center().y - 18.0, 36.0, 36.0));
         show_drawing(ui, sign, "media");
@@ -666,14 +653,14 @@ impl Shell {
     }
 
     /// The players tell it themselves, so nobody has to ask again and again.
-    fn hear_players(&mut self) {
+    fn follow_players(&mut self) {
         if std::mem::replace(&mut self.things.hears_players, true) {
             return;
         }
         self.ask_players();
         let teller = self.worker.teller();
         std::thread::spawn(move || {
-            if let Err(error) = media::hear_changes(&|| teller.tell(Shell::ask_players)) {
+            if let Err(error) = media::hear_changes(&|| _ = teller.tell(Shell::ask_players)) {
                 eprintln!("the players: {error}");
             }
         });

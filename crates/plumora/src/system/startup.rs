@@ -293,6 +293,10 @@ impl Entry {
     /// What its file says when it is on or off, and starts so late. Nothing if that of the system says it.
     fn file_for(&self, on: bool, delay: u32) -> Option<String> {
         let as_system = self.system.as_ref().and_then(|text| World::delay_of(text)).unwrap_or(0) == delay;
+        // What the person has written into a file of their own stays.
+        let plain = |text: &str| with(text, &["Hidden", ENABLED, DELAY].map(|key| (key, None)));
+        let as_system =
+            as_system && self.system.as_ref().is_some_and(|text| plain(text) == plain(&self.text));
         if on && as_system && !self.is_own {
             let system = self.system.as_deref().unwrap_or_default();
             let is_on = values(system).get("Hidden") != Some(&"true")
@@ -336,6 +340,24 @@ impl Entry {
 }
 
 impl World {
+    /// A file of the person that starts here too, whatever other desktops it is for.
+    fn let_in(&self, text: &str) -> String {
+        let now = values(text);
+        let names = |key: &str| now.get(key).map(|names| names.split(';').filter(|name| !name.is_empty()));
+        let line = |names: Vec<&str>| names.iter().map(|name| format!("{name};")).collect::<String>();
+        let is_us = |name: &&str| self.desktops.iter().any(|own| own == name);
+        let only = names("OnlyShowIn").map(|names| {
+            let mut names: Vec<_> = names.collect();
+            if !names.iter().any(is_us) {
+                names.extend(self.desktops.first().map(String::as_str));
+            }
+            line(names)
+        });
+        let not = names("NotShowIn").map(|names| line(names.filter(|name| !is_us(name)).collect()));
+        let not = not.filter(|names| !names.is_empty());
+        with(text, &[("OnlyShowIn", only), ("NotShowIn", not), ("Hidden", None), (ENABLED, None)])
+    }
+
     fn delay_of(text: &str) -> Option<u32> {
         values(text).get(DELAY)?.parse().ok()
     }
@@ -357,7 +379,12 @@ pub fn add_program(id: &str) -> std::io::Result<()> {
         }
     }
     text += &format!("Exec={command}\n");
-    write(&folder().join(format!("{id}.desktop")), &text)
+    let path = folder().join(format!("{id}.desktop"));
+    // The person can have one for another desktop, with words of its own: it starts here too from now on.
+    match read_file(&path).filter(|own| values(own).contains_key("Exec")) {
+        Some(own) => write(&path, &World::now(["", ""]).let_in(&own)),
+        None => write(&path, &text),
+    }
 }
 
 /// Whether a program of the start menu starts with every session. Nothing if the desktop does the same itself.
@@ -579,6 +606,23 @@ mod tests {
     }
 
     #[test]
+    fn one_for_another_desktop_keeps_what_it_says() {
+        for (before, after) in [
+            ("OnlyShowIn=GNOME;", "OnlyShowIn=GNOME;Plumora;"),
+            ("NotShowIn=KDE;labwc", "NotShowIn=KDE;"),
+            ("Hidden=true\nOnlyShowIn=wlroots;", "OnlyShowIn=wlroots;"),
+        ] {
+            let now = world().let_in(&file(before));
+            assert_eq!(
+                now,
+                file("").replace("\n\n", "\n").replacen("Entry]\n", &format!("Entry]\n{after}\n"), 1),
+                "{before}"
+            );
+            assert!(world().read("a.desktop", Some(now), None).is_some_and(|entry| entry.is_on), "{before}");
+        }
+    }
+
+    #[test]
     fn what_the_desktop_does_itself_stays_off() {
         let panel = file("").replace("sh -c a", "/usr/bin/orca");
         let read = |own: Option<String>| world().read("a.desktop", own, Some(panel.clone()));
@@ -604,6 +648,16 @@ mod tests {
         again = world().read("a.desktop", Some(late), None).unwrap();
         assert!(again.is_on && again.is_own && again.delay == 20);
         assert_eq!(again.file_for(true, 0), Some(file("")));
+    }
+
+    #[test]
+    fn what_the_person_has_written_stays() {
+        let own = file("").replace("Exec=sh -c a", "Exec=sh -c mine");
+        let off = world().read("a.desktop", Some(own.clone()), Some(file(""))).unwrap();
+        let off = off.file_for(false, 0).unwrap();
+        let again = world().read("a.desktop", Some(off), Some(file(""))).unwrap();
+        // On again it is as it was, and not that of the system.
+        assert_eq!(again.file_for(true, 0), Some(own));
     }
 
     #[test]

@@ -8,7 +8,9 @@ mod menu;
 mod popup;
 mod wire;
 
+use super::bars::Rail;
 use super::*;
+use crate::bars::Edge;
 use bus::Service;
 use icon::Image;
 use item::{Place, Sign, Status};
@@ -26,11 +28,13 @@ const DRAWN: f32 = 20.0;
 /// Between the last one and the network.
 const BESIDE: f32 = 4.0;
 /// What stays for the programs on a narrow bar: the places of four.
-const FOR_PROGRAMS: f32 = 192.0;
+pub(super) const FOR_PROGRAMS: f32 = 192.0;
 
 /// How long the pointer rests before a sign says what it is.
 const REST: Duration = Duration::from_millis(500);
 const TIP: f32 = 320.0;
+/// So long the compositor may need for the word for a program, before another click asks again.
+const PATIENCE: Duration = Duration::from_secs(1);
 
 /// Gets what brings the word to the program, which it has to hear first.
 type Call = Box<dyn FnOnce(&mut Shell, Option<Message>)>;
@@ -40,8 +44,10 @@ pub struct Tray {
     service: Option<Arc<Service>>,
     has_started: bool,
     signs: Vec<(Place, Arc<Sign>)>,
-    /// Where they are on the bar of each screen, for the middle button and the wheel.
-    places: HashMap<u32, Vec<(Rect, Place)>>,
+    /// Where they are on each bar, for the middle button and the wheel.
+    places: HashMap<(u32, Edge), Vec<(Rect, Place)>>,
+    /// Whether a page of the settings draws them in small, on several bars in one picture.
+    is_small: bool,
     popup: Popup,
     /// The menu that comes when its program has said what is in it.
     next: Option<Next>,
@@ -50,7 +56,8 @@ pub struct Tray {
     pub(super) tip: Option<Tip>,
     /// What waits for the word with which a program can take the front, and for whom it is.
     calls: Vec<(Place, Arc<Sign>, Call)>,
-    has_asked: bool,
+    /// Since when the compositor is asked for that word.
+    asked: Option<Instant>,
     /// Whether what is open has another size or place now.
     pub moved: bool,
     /// Whether that was open already, perhaps on another screen.
@@ -60,12 +67,16 @@ pub struct Tray {
 /// What a sign says about itself, beside the bar.
 pub struct Tip {
     text: String,
-    screen: u32,
+    /// The screen and the edge of its bar, and where its sign is along that.
+    pub(super) bar: (u32, Edge),
     middle: f32,
     size: Vec2,
     since: Instant,
     pub shown: bool,
 }
+
+/// Where the signs are on the real bars.
+pub(super) struct SmallTray(HashMap<(u32, Edge), Vec<(Rect, Place)>>);
 
 /// Which signs stand on the bar, by their places in the list, and what they need.
 #[derive(Debug, Default, PartialEq)]
@@ -139,6 +150,14 @@ pub fn write_wishes(wishes: &[(String, bool)]) -> String {
     wishes.iter().map(one).collect::<Vec<_>>().join(",")
 }
 
+/// How much room the words beside a sign need. A bar at the side has none.
+fn label_of(ui: &mut Ui, sign: &Sign, rail: Rail) -> f32 {
+    if sign.label.is_empty() || rail.upright {
+        return 0.0;
+    }
+    width_of(ui, &sign.label, &label_style(), 90.0) + 6.0
+}
+
 fn label_style() -> TextStyle {
     TextStyle::new(12.5).max_lines(1)
 }
@@ -175,6 +194,11 @@ impl Shell {
         } else {
             service.stop();
         }
+    }
+
+    /// The bus of the session has ended, and with it this service.
+    fn lose_tray(&mut self, service: &Arc<Service>) {
+        self.tray.service.take_if(|own| Arc::ptr_eq(own, service));
     }
 
     fn take_signs(&mut self, signs: Vec<(Place, Arc<Sign>)>) {
@@ -219,60 +243,59 @@ impl Shell {
     }
 
     /// What of the signs stands on a bar of this width, of which so much is free.
-    pub(super) fn divide_tray(&self, ui: &mut Ui, width: f32, free: f32) -> Shown {
+    pub(super) fn divide_tray(&self, ui: &mut Ui, rail: Rail, free: f32) -> Shown {
         let needs = self.tray.signs.iter().map(|(_, sign)| {
-            let label = if sign.label.is_empty() {
-                0.0
-            } else {
-                width_of(ui, &sign.label, &label_style(), 90.0) + 6.0
-            };
+            let label = label_of(ui, sign, rail);
             (SIGN + label, self.wanted(sign), sign.status == Status::NeedsAttention)
         });
         let needs: Vec<_> = needs.collect();
-        divide(&needs, if width < 1200.0 { 3 } else { 5 }, (free - FOR_PROGRAMS).max(ARROW) - BESIDE)
+        divide(&needs, if rail.long() < 1200.0 { 3 } else { 5 }, (free - FOR_PROGRAMS).max(ARROW) - BESIDE)
     }
 
-    /// The signs, from the arrow on.
-    pub(super) fn show_tray(&mut self, ui: &mut Ui, area: Rect, place: Rect, shown: &Shown) {
-        let mut left = place.min.x;
+    /// The signs, from the arrow on, which stands so far along the bar.
+    pub(super) fn show_tray(&mut self, ui: &mut Ui, rail: Rail, mut left: f32, shown: &Shown) {
+        let area = rail.area;
         let mut pointed = None;
         let mut places = Vec::new();
-        let middle_of = |place: Rect| MARGIN + 8.0 + place.center().x - area.min.x;
         if shown.has_arrow {
-            let arrow = self.turn(area, rect(left, place.min.y, ARROW, place.height()));
+            let arrow = self.on_rail(rail, left, ARROW);
+            let middle = self.middle_on_bar(area, arrow);
             let is_open = self.open == Some(View::Tray)
                 && matches!(self.tray.popup.levels.first(), Some(Level::Signs { .. }));
             let r = spot(ui, "tray", arrow, is_open);
             let name = self.say(Word::Tray);
             told::tell(ui, (r.id, r.rect), Role::Button, name, |node| node.expanded(is_open));
-            let sign = if self.style.bar_above { icons::CHEVRON_DOWN } else { icons::CHEVRON_UP };
+            let sign = match self.bars.now {
+                Edge::Bottom => icons::CHEVRON_UP,
+                Edge::Top => icons::CHEVRON_DOWN,
+                Edge::Left => icons::CHEVRON_RIGHT,
+                Edge::Right => icons::CHEVRON_LEFT,
+            };
             let color = ui.surface.text();
             ui.painter().icon(arrow.center(), 16.0, sign, color);
             if r.clicked {
-                self.show_signs(false, middle_of(arrow));
+                self.show_signs(false, middle);
             }
             if r.hovered && !r.held {
-                pointed = Some((self.say(Word::Tray).to_string(), middle_of(arrow)));
+                pointed = Some((self.say(Word::Tray).to_string(), middle));
             }
             left += ARROW;
         }
         for index in &shown.on_bar {
             let Some((known, sign)) = self.tray.signs.get(*index).cloned() else { continue };
-            let label = if sign.label.is_empty() {
-                0.0
-            } else {
-                width_of(ui, &sign.label, &label_style(), 90.0) + 6.0
-            };
-            let spot_place = self.turn(area, rect(left, place.min.y, SIGN + label, place.height()));
+            let label = label_of(ui, &sign, rail);
+            let spot_place = self.on_rail(rail, left, SIGN + label);
             left += SIGN + label;
-            let middle = middle_of(spot_place);
+            let middle = self.middle_on_bar(area, spot_place);
             let r = spot(ui, ("sign", &known.owner, &known.path), spot_place, self.shows_menu_of(&known));
             named(ui, &r, &said(&sign));
-            let drawn = self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, SIGN, place.height()));
+            let wide = spot_place.width() - label;
+            let drawn =
+                self.turn(spot_place, rect(spot_place.min.x, spot_place.min.y, wide, spot_place.height()));
             let drawn = lively(ui, &r, Rect::from_center_size(drawn.center(), Vec2::splat(DRAWN)));
             show_sign(ui, drawn, &sign);
             if label > 0.0 {
-                let text = rect(spot_place.min.x + SIGN - 2.0, place.min.y, label, place.height());
+                let text = rect(spot_place.min.x + SIGN - 2.0, spot_place.min.y, label, spot_place.height());
                 let color = ui.surface.text();
                 self.write(ui, self.turn(spot_place, text), &sign.label, label_style(), color);
             }
@@ -287,18 +310,43 @@ impl Shell {
             }
             places.push((spot_place, known));
         }
-        self.tray.places.insert(self.here, places);
-        sweep(ui);
+        self.tray.places.insert(self.bar_here(), places);
+        if !self.tray.is_small {
+            sweep(ui);
+        }
         self.point_at_sign(ui, pointed);
+    }
+
+    /// What a picture of the bars in the settings must not change.
+    pub(super) fn begin_small_tray(&mut self) -> SmallTray {
+        self.tray.is_small = true;
+        SmallTray(std::mem::take(&mut self.tray.places))
+    }
+
+    pub(super) fn end_small_tray(&mut self, ui: &mut Ui, SmallTray(places): SmallTray) {
+        (self.tray.is_small, self.tray.places) = (false, places);
+        sweep(ui);
     }
 
     /// Where on the edge of the screen a sign is, for a program that opens something beside it.
     fn edge_at(&self, middle: f32) -> (i32, i32) {
-        (middle as i32, if self.style.bar_above { 0 } else { self.screen.1 as i32 })
+        let zoom = if self.zoom > 0.0 { self.zoom } else { 1.0 };
+        let [width, height, middle] =
+            [self.screen.0 as f32, self.screen.1 as f32, middle].map(|way| (way * zoom) as i32);
+        match self.bars.now {
+            Edge::Bottom => (middle, height),
+            Edge::Top => (middle, 0),
+            Edge::Left => (0, middle),
+            Edge::Right => (width, middle),
+        }
+    }
+
+    pub(super) fn has_sign_at(&self, at: Vec2) -> bool {
+        self.sign_at(at).is_some()
     }
 
     fn sign_at(&self, at: Vec2) -> Option<(Place, Arc<Sign>)> {
-        let here = self.tray.places.get(&self.here)?;
+        let here = self.tray.places.get(&self.bar_here())?;
         let (_, place) = here.iter().find(|(spot, _)| spot.contains(at))?;
         self.tray.signs.iter().find(|(known, _)| known == place).cloned()
     }
@@ -331,7 +379,7 @@ impl Shell {
             if place.path.starts_with("/org/ayatana/") {
                 service.say(&place, &sign, "XAyatanaSecondaryActivate", |call| call.build(&(0_u32,)));
             } else {
-                let at = self.edge_at(at.x);
+                let at = self.edge_at(self.along_bar(at));
                 service.say(&place, &sign, "SecondaryActivate", |call| call.build(&at));
             }
         }
@@ -359,12 +407,20 @@ impl Shell {
 
     /// Whether somebody has to ask the compositor for the word.
     pub fn wants_front(&mut self) -> bool {
-        !self.tray.calls.is_empty() && !std::mem::replace(&mut self.tray.has_asked, true)
+        let is_new = self.tray.asked.is_none_or(|asked| asked.elapsed() > PATIENCE);
+        if self.tray.calls.is_empty() || !is_new {
+            return false;
+        }
+        // What was clicked before an answer that never came is not what the person wants now.
+        let old = self.tray.calls.len() - 1;
+        self.tray.calls.drain(..old);
+        self.tray.asked = Some(Instant::now());
+        true
     }
 
     /// The word is there, or empty if the compositor has none.
     pub fn take_front(&mut self, word: &str) {
-        self.tray.has_asked = false;
+        self.tray.asked = None;
         for (place, sign, call) in std::mem::take(&mut self.tray.calls) {
             let token = Service::front(&place, &sign, word);
             call(self, token);
@@ -390,12 +446,13 @@ impl Shell {
     /// The bar tells on which sign the pointer is, and what that says.
     fn point_at_sign(&mut self, ui: &mut Ui, pointed: Option<(String, f32)>) {
         let Some((text, middle)) = pointed.filter(|(text, _)| self.open.is_none() && !text.is_empty()) else {
-            if self.open.is_some() || self.tray.tip.as_ref().is_some_and(|tip| tip.screen == self.here) {
+            if self.open.is_some() || self.tray.tip.as_ref().is_some_and(|tip| tip.bar == self.bar_here()) {
                 self.tray.tip = None;
             }
             return;
         };
-        let known = self.tray.tip.as_ref().filter(|tip| tip.screen == self.here);
+        let bar = self.bar_here();
+        let known = self.tray.tip.as_ref().filter(|tip| tip.bar == bar);
         // Beside one that is shown there is no wait.
         let shown = known.is_some_and(|tip| tip.shown);
         if known.is_none_or(|tip| tip.text != text || tip.middle != middle) {
@@ -408,7 +465,7 @@ impl Shell {
             let size = vec2(size.x.min(TIP).ceil() + 24.0, size.y.ceil() + 14.0);
             let since = Instant::now();
             self.tray.elsewhere |= known.is_none() && self.tray.tip.is_some();
-            self.tray.tip = Some(Tip { text, screen: self.here, middle, size, since, shown });
+            self.tray.tip = Some(Tip { text, bar, middle, size, since, shown });
             self.tray.moved = true;
         }
         let Some(tip) = &mut self.tray.tip else { return };
@@ -420,6 +477,11 @@ impl Shell {
 
     pub fn has_tip(&self) -> bool {
         self.tray.tip.as_ref().is_some_and(|tip| tip.shown)
+    }
+
+    /// The edge of its bar, and where its sign is along that.
+    pub(super) fn tip_at(&self) -> Option<(Edge, f32)> {
+        self.tray.tip.as_ref().map(|tip| (tip.bar.1, tip.middle))
     }
 
     pub(super) fn tip_size(&self) -> (f32, f32) {
@@ -440,8 +502,8 @@ impl Shell {
 
     /// A screen is gone, and with it what stood on its bar.
     pub(super) fn forget_signs(&mut self, screen: u32) {
-        self.tray.places.remove(&screen);
-        self.tray.tip.take_if(|tip| tip.screen == screen);
+        self.tray.places.retain(|(known, _), _| *known != screen);
+        self.tray.tip.take_if(|tip| tip.bar.0 == screen);
     }
 
     /// The picture of a sign, for a page of the settings.

@@ -2,9 +2,10 @@
 //! over GIO. A thread of its own waits for them. It tells the shell what is there; the shell says what to do.
 
 use crate::apps;
+use crate::bus::Notice;
 use crate::lock;
 use crate::shell::{keep, kept, run};
-use crate::system::{ask, programs};
+use crate::system::{ask, asking, programs};
 use crate::worker::Teller;
 use rustix::net::netlink::{self, SocketAddrNetlink};
 use rustix::net::{AddressFamily, RecvFlags, SocketFlags, SocketType, bind, recv, socket_with};
@@ -15,7 +16,7 @@ use std::process::{Command, Stdio};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant};
 use undora_shared::page::{Mark, Page, Shown};
-use zbus::blocking::{Connection, MessageIterator, Proxy};
+use zbus::blocking::{Connection, MessageIterator, Proxy, connection};
 use zbus::proxy::MethodFlags;
 use zbus::zvariant::{OwnedObjectPath, OwnedValue, Value};
 use zbus::{MatchRule, message::Type};
@@ -38,6 +39,11 @@ impl Sort {
         (Self::Camera, "camera"),
         (Self::Player, "player"),
     ];
+
+    /// Whether it comes over the USB, which has a sound of its own for that.
+    pub fn is_heard(self) -> bool {
+        matches!(self, Self::Stick | Self::Camera | Self::Player)
+    }
 
     pub fn picture(self) -> &'static str {
         match self {
@@ -170,6 +176,8 @@ pub struct Say {
     pub device: String,
     pub buttons: Vec<(Button, String)>,
     pub is_bad: bool,
+    /// Whether something else makes the sound.
+    pub is_silent: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -192,12 +200,14 @@ pub enum Event {
     Mounted,
     /// These cameras and players are there now, and whether they were before us.
     Cables(Vec<Device>, bool),
-    /// Somebody has clicked in the message with this number.
-    Clicked(u32, String),
+    /// Somebody has clicked in the message about this device.
+    Clicked(String, String),
+    /// The bus of the system is there. Nothing if it is not.
+    Connected(Option<Disks>),
+    /// The service has not answered in time, and is asked again.
+    Again,
     /// An order has ended.
     Done(Box<Device>, bool, Result<(), Trouble>),
-    /// The question about a device has this number.
-    Said(u32, String),
 }
 
 // ---- What there is
@@ -467,6 +477,45 @@ fn follow_cables(events: &Sender<Event>) -> rustix::io::Result<()> {
 
 // ---- The thread
 
+/// So long the service may take to say how things are, and so long it is left alone when it did not.
+const PATIENCE: Duration = Duration::from_secs(5);
+const REST: Duration = Duration::from_secs(10);
+
+/// The ways to the service of the disks.
+#[derive(Clone)]
+pub struct Disks {
+    /// For what is to be done. Nobody knows how long that takes: a password is asked for, or gigabytes are
+    /// still to be written.
+    orders: Connection,
+    /// For how things are, which is known at once. A service that hangs holds nobody up here.
+    questions: Connection,
+}
+
+impl Disks {
+    fn connect() -> zbus::Result<Self> {
+        let questions = connection::Builder::system()?.method_timeout(PATIENCE).build()?;
+        Ok(Self { orders: Connection::system()?, questions })
+    }
+
+    fn all(&self) -> zbus::Result<Objects> {
+        let place = "/org/freedesktop/UDisks2";
+        let manager = Some("org.freedesktop.DBus.ObjectManager");
+        let answer = self.questions.call_method(Some(DISKS), place, manager, "GetManagedObjects", &())?;
+        answer.body().deserialize()
+    }
+
+    /// Whether a part of a device is there. Without an answer it is not gone.
+    fn has(&self, id: &str, part: &str) -> bool {
+        let properties = Some("org.freedesktop.DBus.Properties");
+        let answer = self.questions.call_method(Some(DISKS), id, properties, "GetAll", &(part,));
+        answer.map_or_else(|error| is_late(&error), |_| true)
+    }
+}
+
+fn is_late(error: &zbus::Error) -> bool {
+    matches!(error, zbus::Error::InputOutput(error) if error.kind() == std::io::ErrorKind::TimedOut)
+}
+
 /// Follows the drives from now on. What it is told goes through the sender.
 pub fn follow(teller: Teller) -> Sender<Event> {
     let (sender, events) = channel();
@@ -478,45 +527,37 @@ pub fn follow(teller: Teller) -> Sender<Event> {
 struct Service {
     teller: Teller,
     events: Sender<Event>,
-    disks: Option<Connection>,
+    disks: Option<Disks>,
     /// Whether their service has answered the last time.
     has_disks: bool,
-    session: Option<Connection>,
+    /// Whether it did not, and is asked again soon.
+    is_late: bool,
     /// Those of the disks, and those of the cables.
     known: [Vec<Device>; 2],
     /// Those with which something is done now.
     busy: HashSet<String>,
-    /// The numbers of the messages that wait for an answer, with their devices.
-    said: HashMap<u32, String>,
 }
 
 impl Service {
     fn new(teller: Teller, events: Sender<Event>) -> Self {
         let known = [Vec::new(), Vec::new()];
-        Self {
-            teller,
-            events,
-            disks: None,
-            has_disks: false,
-            session: None,
-            known,
-            busy: HashSet::new(),
-            said: HashMap::new(),
-        }
+        Self { teller, events, disks: None, has_disks: false, is_late: false, known, busy: HashSet::new() }
     }
 
     fn run(mut self, events: &Receiver<Event>) {
-        match Connection::system().and_then(|bus| self.listen(&bus).map(|()| bus)) {
-            Ok(bus) => self.disks = Some(bus),
-            Err(error) => eprintln!("drives: {error}"),
-        }
+        // A bus that hangs keeps nobody from the rest.
+        let own = self.events.clone();
+        std::thread::spawn(move || {
+            let disks = Disks::connect().and_then(|disks| listen(&disks.orders, &own).map(|()| disks));
+            let disks = disks.inspect_err(|error| eprintln!("drives: {error}"));
+            _ = own.send(Event::Connected(disks.ok()));
+        });
         let cables = self.events.clone();
         std::thread::spawn(move || {
             if let Err(error) = follow_cables(&cables) {
                 eprintln!("drives: cameras are not seen: {error}");
             }
         });
-        self.look_at_disks();
         while let Ok(event) = events.recv() {
             match event {
                 Event::Changed => {
@@ -538,41 +579,24 @@ impl Service {
         }
     }
 
-    fn listen(&self, bus: &Connection) -> zbus::Result<()> {
-        let all = MatchRule::builder().msg_type(Type::Signal).sender(DISKS)?.build();
-        // Whether the service comes or goes.
-        let service = MatchRule::builder()
-            .msg_type(Type::Signal)
-            .sender("org.freedesktop.DBus")?
-            .member("NameOwnerChanged")?
-            .add_arg(DISKS)?
-            .build();
-        for rule in [all, service] {
-            let signals = MessageIterator::for_match_rule(rule, bus, Some(256))?;
-            let events = self.events.clone();
-            std::thread::spawn(move || {
-                for _ in signals {
-                    if events.send(Event::Changed).is_err() {
-                        return;
-                    }
-                }
-            });
-        }
-        Ok(())
-    }
-
     fn take(&mut self, event: Event) {
         match event {
             Event::Changed => self.look_at_disks(),
+            Event::Connected(disks) => {
+                self.disks = disks;
+                self.look_at_disks();
+            }
+            Event::Again => {
+                self.is_late = false;
+                self.look_at_disks();
+            }
             // With the service it is known already.
             Event::Mounted if self.has_disks => {}
             Event::Mounted => self.look_at_disks(),
             Event::Cables(now, first) => self.compare(1, now, first),
             Event::Order(Order::Say(say)) => self.say(*say),
             Event::Order(order) => self.obey(order),
-            Event::Said(number, device) => _ = self.said.insert(number, device),
-            Event::Clicked(number, key) => {
-                let Some(device) = self.said.remove(&number) else { return };
+            Event::Clicked(device, key) => {
                 let button = Button::ALL.iter().find(|(_, name)| *name == key).map(|(button, _)| *button);
                 if let Some(button) = button {
                     self.teller.tell(move |shell| shell.answer_about_drive(&device, button));
@@ -587,13 +611,28 @@ impl Service {
     }
 
     fn look_at_disks(&mut self) {
-        let ask = |bus: &Connection| -> zbus::Result<Objects> {
-            let place = "/org/freedesktop/UDisks2";
-            let manager = Some("org.freedesktop.DBus.ObjectManager");
-            bus.call_method(Some(DISKS), place, manager, "GetManagedObjects", &())?.body().deserialize()
-        };
+        // While it is late, all others would only wait too.
+        self.hear_disks(if self.is_late { None } else { self.disks.as_ref().map(Disks::all) });
+    }
+
+    /// Takes what the service has said, or nothing if it was not asked.
+    fn hear_disks(&mut self, answer: Option<zbus::Result<Objects>>) {
+        if let Some(Err(error)) = &answer
+            && is_late(error)
+        {
+            self.is_late = true;
+            let events = self.events.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(REST);
+                _ = events.send(Event::Again);
+            });
+        }
+        // Until it says something else, all is as it was.
+        if self.is_late && self.has_disks {
+            return self.tell(Vec::new(), true);
+        }
         // Without the service there is nothing. What it knows when it comes back is not new.
-        let objects = self.disks.as_ref().and_then(|bus| ask(bus).ok());
+        let objects = answer.and_then(Result::ok);
         let first = !std::mem::replace(&mut self.has_disks, objects.is_some());
         self.compare(0, objects.map_or_else(mounted, |objects| devices(&objects)), first);
     }
@@ -615,16 +654,11 @@ impl Service {
         self.tell(new, is_same);
     }
 
-    /// Closes the messages about these.
-    fn take_back(&mut self, devices: &[Device]) {
-        let is_about = |id: &String| devices.iter().any(|device| device.id == *id);
-        for (number, _) in self.said.extract_if(|_, id| is_about(id)) {
-            let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
-            if let Some(bus) = &self.session
-                && let Ok(messages) = Proxy::new(bus, place[0], place[1], place[0])
-            {
-                _ = messages.call_noreply("CloseNotification", &(number,));
-            }
+    /// Closes the messages about these, without waiting for whoever shows them.
+    fn take_back(&self, devices: &[Device]) {
+        let gone: Vec<String> = devices.iter().map(|device| device.id.clone()).collect();
+        if !gone.is_empty() {
+            std::thread::spawn(move || gone.iter().for_each(|id| asking::take_back(id)));
         }
     }
 
@@ -655,14 +689,14 @@ impl Service {
         self.take_back(&with);
         self.busy.insert(device.id.clone());
         self.tell(Vec::new(), true);
-        let (bus, events) = (self.disks.clone(), self.events.clone());
+        let (disks, events) = (self.disks.clone(), self.events.clone());
         std::thread::spawn(move || {
             let is_out = matches!(order, Order::Eject(_));
             let result = match order {
                 Order::Open(_, program, question) => {
-                    open(bus.as_ref(), &device, program.as_deref(), question)
+                    open(disks.as_ref(), &device, program.as_deref(), question)
                 }
-                _ => take_out(bus.as_ref(), &with),
+                _ => take_out(disks.as_ref(), &with),
             };
             if matches!(device.way, Way::Address(_)) {
                 _ = events.send(Event::Cables(volumes(), false));
@@ -671,62 +705,55 @@ impl Service {
         });
     }
 
-    fn say(&mut self, say: Say) {
-        if self.session.is_none() {
-            self.session = Connection::session().inspect_err(|error| eprintln!("drives: {error}")).ok();
-            if let Some(bus) = &self.session
-                && let Err(error) = follow_answers(bus, &self.events)
-            {
-                eprintln!("drives: {error}");
-            }
-        }
-        let Some(bus) = self.session.clone() else { return };
+    fn say(&self, say: Say) {
         let events = self.events.clone();
-        // Whoever shows it may not answer.
-        std::thread::spawn(move || match show(&bus, &say) {
-            Ok(number) if !say.buttons.is_empty() => _ = events.send(Event::Said(number, say.device)),
-            Ok(_) => {}
-            Err(error) => eprintln!("drives: {error}"),
+        std::thread::spawn(move || {
+            let key = |button: Button| {
+                Button::ALL.iter().find(|(known, _)| *known == button).map_or("", |(_, key)| *key)
+            };
+            let actions = say.buttons.iter().map(|(button, name)| (key(*button), name.as_str())).collect();
+            let notice = Notice {
+                program: "Plumora",
+                icon: &format!("/usr/share/plumora/icons/{}.svg", say.picture),
+                title: &say.title,
+                text: &say.text,
+                actions,
+                urgency: if say.is_bad { 2 } else { 1 },
+                category: "device",
+                // One that is bad stays long enough to be read, and not for ever.
+                seconds: if say.is_bad { 20 } else { 0 },
+                is_silent: say.is_silent,
+                ..Default::default()
+            };
+            if let Some(key) = asking::ask(&say.device, &notice) {
+                _ = events.send(Event::Clicked(say.device, key));
+            }
         });
     }
 }
 
-fn follow_answers(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> {
-    let rule = MatchRule::builder()
+/// Hears when something is different with the disks.
+fn listen(bus: &Connection, events: &Sender<Event>) -> zbus::Result<()> {
+    let all = MatchRule::builder().msg_type(Type::Signal).sender(DISKS)?.build();
+    // Whether the service comes or goes.
+    let service = MatchRule::builder()
         .msg_type(Type::Signal)
-        .interface("org.freedesktop.Notifications")?
-        .member("ActionInvoked")?
+        .sender("org.freedesktop.DBus")?
+        .member("NameOwnerChanged")?
+        .add_arg(DISKS)?
         .build();
-    let signals = MessageIterator::for_match_rule(rule, bus, Some(16))?;
-    let events = events.clone();
-    std::thread::spawn(move || {
-        for signal in signals.flatten() {
-            if let Ok((number, key)) = signal.body().deserialize::<(u32, String)>()
-                && events.send(Event::Clicked(number, key)).is_err()
-            {
-                return;
+    for rule in [all, service] {
+        let signals = MessageIterator::for_match_rule(rule, bus, Some(256))?;
+        let events = events.clone();
+        std::thread::spawn(move || {
+            for _ in signals {
+                if events.send(Event::Changed).is_err() {
+                    return;
+                }
             }
-        }
-    });
+        });
+    }
     Ok(())
-}
-
-fn show(bus: &Connection, say: &Say) -> zbus::Result<u32> {
-    let key =
-        |button: Button| Button::ALL.iter().find(|(known, _)| *known == button).map_or("", |(_, key)| key);
-    let buttons: Vec<&str> =
-        say.buttons.iter().flat_map(|(button, name)| [key(*button), name.as_str()]).collect();
-    let picture = format!("/usr/share/plumora/icons/{}.svg", say.picture);
-    let urgency = if say.is_bad { 2_u8 } else { 1 };
-    let hints: HashMap<&str, Value> =
-        [("urgency", Value::from(urgency)), ("category", Value::from("device"))].into();
-    // The text can have signs that make it bold; what stands on a stick has none.
-    let text = say.text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
-    let place = ["org.freedesktop.Notifications", "/org/freedesktop/Notifications"];
-    // One that is bad stays long enough to be read, and not for ever.
-    let time = if say.is_bad { 20_000 } else { -1 };
-    let body = ("Plumora", 0_u32, picture, &say.title, text, buttons, hints, time);
-    bus.call_method(Some(place[0]), place[1], Some(place[0]), "Notify", &body)?.body().deserialize()
 }
 
 // ---- What is done
@@ -754,7 +781,7 @@ fn options() -> HashMap<&'static str, Value<'static>> {
 }
 
 fn open(
-    bus: Option<&Connection>,
+    disks: Option<&Disks>,
     device: &Device,
     program: Option<&str>,
     question: Box<Question>,
@@ -774,17 +801,17 @@ fn open(
             address.clone()
         }
         Way::Drive { clear, .. } => {
-            let bus = bus.ok_or(Trouble::Other)?;
+            let disks = disks.ok_or(Trouble::Other)?;
             let place = match &device.place {
                 Some(place) => place.clone(),
                 None => {
                     let clear = match clear {
                         Some(clear) => clear.clone(),
-                        None if device.is_locked => unlock(bus, &device.id, question)?,
+                        None if device.is_locked => unlock(disks, &device.id, question)?,
                         None => device.id.clone(),
                     };
-                    let place: String =
-                        order(bus, &clear, "Filesystem", "Mount", &(options(),)).map_err(trouble)?;
+                    let place: String = order(&disks.orders, &clear, "Filesystem", "Mount", &(options(),))
+                        .map_err(trouble)?;
                     PathBuf::from(place)
                 }
             };
@@ -803,21 +830,22 @@ fn open(
 }
 
 /// Asks for the password until it fits. It only goes through a pipe and over the bus.
-fn unlock(bus: &Connection, id: &str, question: Box<Question>) -> Result<String, Trouble> {
+fn unlock(disks: &Disks, id: &str, question: Box<Question>) -> Result<String, Trouble> {
     let Question { mut page, wrong } = *question;
     let part = format!("{DISKS}.Encrypted");
-    let properties = Some("org.freedesktop.DBus.Properties");
     // The question goes away with the stick.
-    let is_there = || bus.call_method(Some(DISKS), id, properties, "GetAll", &(&part,)).is_ok();
+    let is_there = || disks.has(id, &part);
     loop {
-        let password = match page.show_while(is_there) {
-            Shown::Answered(answer) if answer.button == "yes" => answer.fields.into_iter().next(),
+        let mut answer = match page.show_while(is_there) {
+            Shown::Answered(answer) => answer,
             Shown::Nowhere => return Err(Trouble::Other),
-            _ => None,
+            Shown::Closed => return Err(Trouble::Given),
         };
-        let password = password.ok_or(Trouble::Given)?;
-        let clear: zbus::Result<OwnedObjectPath> =
-            order(bus, id, "Encrypted", "Unlock", &(password, options()));
+        let password = answer.fields.first().filter(|_| answer.button == "yes");
+        let clear: Option<zbus::Result<OwnedObjectPath>> =
+            password.map(|password| order(&disks.orders, id, "Encrypted", "Unlock", &(password, options())));
+        answer.wipe();
+        let clear = clear.ok_or(Trouble::Given)?;
         match clear {
             Ok(path) => return Ok(path.to_string()),
             Err(zbus::Error::MethodError(name, ..)) if name.as_str() == format!("{DISKS}.Error.Failed") => {
@@ -829,7 +857,8 @@ fn unlock(bus: &Connection, id: &str, question: Box<Question>) -> Result<String,
 }
 
 /// Closes all parts of a drive, writes what is still to be written, and lets it go.
-fn take_out(bus: Option<&Connection>, parts: &[Device]) -> Result<(), Trouble> {
+fn take_out(disks: Option<&Disks>, parts: &[Device]) -> Result<(), Trouble> {
+    let bus = disks.map(|disks| &disks.orders);
     for part in parts {
         match (&part.way, &part.place) {
             (Way::Address(address), Some(_)) => {
@@ -1051,6 +1080,30 @@ pub mod tests {
             read_volumes("").is_empty() && read_volumes("Mount(0): a -> b\nactivation_root=\n").is_empty()
         );
         assert!(is_for_gio(b"libudev\0ACTION=add\0ID_MTP_DEVICE=1\0") && !is_for_gio(b"ID_MTP_DEVICE=0"));
+    }
+
+    #[test]
+    fn a_service_that_does_not_answer_in_time_changes_nothing() {
+        let late = || Some(Err(std::io::Error::from(std::io::ErrorKind::TimedOut).into()));
+        let worker = crate::worker::Worker::default();
+        let mut service = Service::new(worker.teller(), channel().0);
+        // It was not there yet, so that nothing is known of it.
+        service.hear_disks(late());
+        assert!(service.is_late && !service.has_disks);
+        let mut all = Objects::new();
+        stick(&mut all);
+        service.hear_disks(Some(Ok(all)));
+        service.is_late = false;
+        assert!(service.has_disks && service.known[0].len() == 1);
+        service.hear_disks(late());
+        assert!(service.is_late && service.known[0].len() == 1);
+        // Others change something meanwhile, and it is not asked again so soon.
+        service.take(Event::Changed);
+        assert!(service.has_disks && service.known[0].len() == 1);
+        // One that has gone takes all with it.
+        service.is_late = false;
+        service.hear_disks(Some(Err(zbus::Error::Failure("gone".to_string()))));
+        assert!(!service.has_disks && service.known[0].iter().all(|device| device.id != "/a/sdb1"));
     }
 
     #[test]

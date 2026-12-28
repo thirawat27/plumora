@@ -3,8 +3,8 @@
 //! The program `plumora page` takes the page to the desktop that runs and waits for the answer, so
 //! that the window has the look of the settings. Both sides read and write the lines below.
 
-use std::io::Write;
-use std::process::{Child, Command, Output, Stdio};
+use std::io::{Read, Write};
+use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::OnceLock;
 use std::time::Duration;
 
@@ -123,15 +123,53 @@ fn name_of<T: PartialEq>(all: &[(T, &'static str)], wanted: &T) -> &'static str 
     all.iter().find(|(known, _)| known == wanted).map_or("", |(_, name)| name)
 }
 
+/// So much room has the text of an answer from the start: one that grows would leave copies behind.
+const ROOM: usize = 1 << 16;
+
+/// Overwrites a text that nobody needs any more, such as a password, so that it does not stay in the memory.
+pub fn wipe(text: &mut String) {
+    wipe_bytes(&mut std::mem::take(text).into_bytes());
+}
+
+fn wipe_bytes(bytes: &mut Vec<u8>) {
+    bytes.clear();
+    bytes.resize(bytes.capacity(), 0);
+    // Without this the compiler may leave out what nobody reads.
+    std::hint::black_box(&*bytes);
+}
+
 /// One line of words, with a tab between them. Neither sign can be in a word then.
 fn line(words: &[&str]) -> String {
-    let word = |word: &&str| word.replace('\\', "\\\\").replace('\t', "\\t").replace('\n', "\\n");
-    words.iter().map(word).collect::<Vec<_>>().join("\t") + "\n"
+    let mut line = String::with_capacity(room_of(words));
+    add_line(&mut line, words);
+    line
+}
+
+/// The most that a line can take.
+fn room_of(words: &[&str]) -> usize {
+    words.iter().map(|word| word.len() * 2 + 1).sum()
+}
+
+fn add_line(text: &mut String, words: &[&str]) {
+    for (index, word) in words.iter().enumerate() {
+        if index > 0 {
+            text.push('\t');
+        }
+        for sign in word.chars() {
+            match sign {
+                '\\' => text.push_str("\\\\"),
+                '\t' => text.push_str("\\t"),
+                '\n' => text.push_str("\\n"),
+                sign => text.push(sign),
+            }
+        }
+    }
+    text.push('\n');
 }
 
 fn words(line: &str) -> Vec<String> {
     let word = |word: &str| {
-        let (mut plain, mut signs) = (String::new(), word.chars());
+        let (mut plain, mut signs) = (String::with_capacity(word.len()), word.chars());
         while let Some(sign) = signs.next() {
             plain.push(match sign {
                 '\\' => match signs.next() {
@@ -264,7 +302,7 @@ impl Page {
 
     /// Shows the page and waits for the answer.
     pub fn show(&self) -> Shown {
-        Self::shown(self.begin().and_then(|child| child.wait_with_output()))
+        Self::shown(self.begin().and_then(output))
     }
 
     /// The same, but the page goes away as soon as there is nothing to ask any more.
@@ -276,19 +314,20 @@ impl Page {
                 }
                 std::thread::sleep(Duration::from_millis(300));
             }
-            child.wait_with_output()
+            output(child)
         };
         Self::shown(self.begin().and_then(wait))
     }
 
-    fn shown(output: std::io::Result<Output>) -> Shown {
+    fn shown(output: std::io::Result<(ExitStatus, Vec<u8>)>) -> Shown {
         match output {
-            Ok(output) if output.status.success() => {
-                Answer::from_text(&String::from_utf8_lossy(&output.stdout))
-                    .map_or(Shown::Closed, Shown::Answered)
+            Ok((status, mut text)) if status.success() => {
+                let answer = Answer::from_text(&String::from_utf8_lossy(&text));
+                wipe_bytes(&mut text);
+                answer.map_or(Shown::Closed, Shown::Answered)
             }
             // Somebody has ended the program, so the page is gone. A desktop that knows no pages says a number.
-            Ok(output) if output.status.code().is_none() => Shown::Closed,
+            Ok((status, _)) if status.code().is_none() => Shown::Closed,
             Ok(_) => Shown::Nowhere,
             Err(error) => {
                 eprintln!("undora: cannot run plumora: {error}");
@@ -312,18 +351,36 @@ impl Page {
     }
 }
 
+/// Waits for the program, and gives what it has printed.
+fn output(mut child: Child) -> std::io::Result<(ExitStatus, Vec<u8>)> {
+    let mut text = Vec::with_capacity(ROOM);
+    if let Some(mut output) = child.stdout.take() {
+        output.read_to_end(&mut text)?;
+    }
+    Ok((child.wait()?, text))
+}
+
 impl Answer {
     pub fn to_text(&self) -> String {
-        let rows = self.rows.iter().map(|row| line(&["row", row]));
-        let fields = self.fields.iter().map(|field| line(&["field", field]));
-        std::iter::once(line(&["button", &self.button])).chain(rows).chain(fields).collect()
+        let rows = self.rows.iter().map(|row| ["row", row]);
+        let fields = self.fields.iter().map(|field| ["field", field]);
+        let lines = std::iter::once(["button", &self.button]).chain(rows).chain(fields);
+        let mut text = String::with_capacity(lines.clone().map(|line| room_of(&line)).sum());
+        lines.for_each(|line| add_line(&mut text, &line));
+        text
+    }
+
+    /// Forgets what was typed, which can be a password.
+    pub fn wipe(&mut self) {
+        self.fields.iter_mut().for_each(wipe);
     }
 
     /// `None` if the window was closed.
     pub fn from_text(text: &str) -> Option<Self> {
         let mut answer = Self::default();
-        for words in text.lines().map(words) {
-            let [word] = rest(&words);
+        for mut words in text.lines().map(words) {
+            // Taken out, not copied: it can be a password.
+            let word = words.get_mut(1).map(std::mem::take).unwrap_or_default();
             match words[0].as_str() {
                 "button" => answer.button = word,
                 "row" => answer.rows.push(word),
@@ -375,6 +432,35 @@ pub fn has_desktop() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_text_that_is_wiped_is_zeros() {
+        let mut bytes = Vec::with_capacity(64);
+        bytes.extend(b"a longer password");
+        bytes.truncate(3);
+        let place = bytes.as_ptr();
+        wipe_bytes(&mut bytes);
+        assert!(bytes.as_ptr() == place && bytes.len() >= 64 && bytes.iter().all(|byte| *byte == 0));
+        let mut text = "password".to_string();
+        wipe(&mut text);
+        assert!(text.is_empty());
+    }
+
+    #[test]
+    fn an_answer_arrives_as_it_was_and_leaves_no_copies() {
+        let fields = ["a\tb\\n\n", "รหัส ผ่าน", ""].map(str::to_string).to_vec();
+        let answer = Answer { button: "yes".to_string(), rows: vec!["1\t2".to_string()], fields };
+        let text = answer.to_text();
+        assert_eq!(text, "button\tyes\nrow\t1\\t2\nfield\ta\\tb\\\\n\\n\nfield\tรหัส ผ่าน\nfield\t\n");
+        assert_eq!(Answer::from_text(&text), Some(answer.clone()));
+        // It has all its room from the start, so that it has never moved.
+        let lines = [["button", "yes"], ["row", "1\t2"], ["field", &answer.fields[0]]];
+        let lines = lines.into_iter().chain([["field", &answer.fields[1]], ["field", ""]]);
+        assert_eq!(text.capacity(), lines.map(|line| room_of(&line)).sum::<usize>());
+        let mut answer = answer;
+        answer.wipe();
+        assert!(answer.fields.iter().all(String::is_empty) && answer.rows.len() == 1);
+    }
 
     #[test]
     fn a_page_arrives_as_it_was() {

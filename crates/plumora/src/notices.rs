@@ -6,6 +6,7 @@ mod dress;
 mod keep;
 mod marks;
 mod picture;
+mod readers;
 mod rules;
 mod server;
 mod signs;
@@ -37,6 +38,8 @@ struct State {
     rest: Rest,
     /// Whether a program fills the screen.
     is_full: bool,
+    /// Whether others see the screen, or it is recorded.
+    is_shared: bool,
     /// Whether something waits to be written down, and since when nothing was.
     is_changed: bool,
     has_new_rules: bool,
@@ -121,6 +124,7 @@ pub struct Notices {
     pub wanted: Vec<(u32, String)>,
     settings: Option<(bool, bool, Rest)>,
     is_full: bool,
+    is_shared: bool,
 }
 
 impl Notices {
@@ -177,6 +181,16 @@ impl Notices {
             self.is_full = is_full;
             if let Some(shared) = &self.shared {
                 shared.open().is_full = is_full;
+            }
+        }
+    }
+
+    /// Whether others see the screen now.
+    pub fn set_shared(&mut self, is_shared: bool) {
+        if self.is_shared != is_shared {
+            self.is_shared = is_shared;
+            if let Some(shared) = &self.shared {
+                shared.open().is_shared = is_shared;
             }
         }
     }

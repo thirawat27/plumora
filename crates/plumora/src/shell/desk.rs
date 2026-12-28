@@ -17,7 +17,7 @@ pub(super) use deeds::filled;
 pub use deeds::{Clip, Errand};
 pub use draw::forget_pictures;
 pub use hand::Over;
-use hand::{Band, Held};
+use hand::{Band, Held, Near};
 pub(super) use menu::{FIELD, List, Naming};
 
 /// The file with the places of the icons.
@@ -63,6 +63,9 @@ pub struct Desk {
     band: Option<Band>,
     /// What is dragged over the icons, by us or by another program.
     pub over: Option<Over>,
+    near: Option<Near>,
+    /// Whether it is known only now what would happen to them.
+    pub has_new_way: bool,
     /// Whether the compositor can carry files from here to other programs.
     pub can_drag: bool,
     /// Whether there are files in the clipboard.
@@ -176,9 +179,11 @@ impl Shell {
         let wanted = self.wanted_icons();
         let is_first = self.desk.read.replace((self.language.index, wanted.clone())).is_none();
         let language = self.language.clone();
+        let teller = self.worker.teller();
+        let again: desk::Again = std::sync::Arc::new(move || _ = teller.tell(Shell::read_icons));
         let read = move || {
             std::thread::sleep(if is_first { Duration::ZERO } else { REST });
-            desk::read(&language.keys(), &wanted)
+            desk::read(&language.keys(), &wanted, &again)
         };
         self.worker.ask("icons", read, Self::take_icons);
     }
@@ -250,7 +255,7 @@ impl Shell {
     }
 
     pub(super) fn icons_room(&self) -> Vec2 {
-        self.desk.room.unwrap_or(vec2(self.screen.0 as f32, self.screen.1 as f32 - BAR_ZONE))
+        self.desk.room.unwrap_or_else(|| self.room())
     }
 
     fn picture_size(&self) -> f32 {
@@ -463,6 +468,7 @@ fn size_of_room(room: Vec2) -> Cell {
 mod tests {
     use super::draw::two_lines;
     use super::*;
+    use crate::files::Way;
     use alovira::context::Viewport;
     use alovira::input::{Event, Key, Modifiers};
 
@@ -573,6 +579,27 @@ mod tests {
         use_them(&mut shell, &mut ctx, &[Event::PointerMoved(to), Event::SecondaryClick]);
         assert_eq!(shell.open, Some(View::Choices));
         assert!(matches!(&shell.choices, Some(Choices::Item { item, .. }) if item.key == "a"));
+    }
+
+    #[test]
+    fn the_hand_does_not_wait_for_a_disk() {
+        let mut shell = desktop(&[]);
+        let mut folder = item("a", Kind::Folder);
+        folder.path = std::env::temp_dir();
+        shell.desk.items.push(folder.clone());
+        shell.place_icons();
+        let at = shell.cell_place(cell_of(&shell, "a").unwrap()).center();
+        shell.carry(Some(Over { at, files: vec![folder.path], keys: Vec::new() }));
+        // Nobody has looked yet, and a disk in the network can take long to answer.
+        assert_eq!(shell.way_of_drop(), Way::Copy);
+        while !shell.hear() {
+            std::thread::yield_now();
+        }
+        assert!(std::mem::take(&mut shell.desk.has_new_way));
+        assert_eq!(shell.way_of_drop(), Way::Move);
+        // At another time another disk can be there.
+        shell.carry(None);
+        assert_eq!(shell.way_of_drop(), Way::Copy);
     }
 
     #[test]

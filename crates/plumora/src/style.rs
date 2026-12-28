@@ -1,5 +1,6 @@
 //! What the person has made their own about the look, kept in ~/.config/plumora/style.
 
+use crate::bars::{self, Bar, EDGES, HIDINGS, OwnBars, Parts, SCREENS};
 use crate::dates;
 use crate::look;
 use crate::reactions::{self, GESTURES, Reaction};
@@ -283,6 +284,12 @@ settings! {
         Word::QuietShared, Act::QuietShared, [First(Page::Notifications)], Then::Nothing;
     quiet_full: bool = true => "quiet-full", switch,
         Word::QuietFull, Act::QuietFull, [First(Page::Notifications)], Then::Nothing;
+    /// Whether the sound can become louder than what was recorded.
+    louder: bool = false => "louder", switch,
+        Word::BeyondFull, Act::Louder, [First(Page::Sound)], Then::Nothing;
+    /// How many seconds there are to think again before the session ends. 0 is at once.
+    leave_time: u32 = 10 => "leave-time", number(0..=60, " s"),
+        Word::LeaveTime, Act::LeaveTime, [First(Page::Power)], Then::Nothing;
     /// Whether a day has twice twelve hours.
     half_days: bool = false => "half-days", switch,
         Word::HalfDays, Act::HalfDays, [First(Page::Time)], Then::Nothing;
@@ -348,13 +355,14 @@ settings! {
     /// Whether the dark look comes in the evening.
     dark_evening: bool = false => "dark-evening", switch,
         Word::DarkEvening, Act::DarkEvening, [First(Page::Look)], Then::Evening;
-    bar_above: bool = false => "bar-above", either((false, Word::Below), (true, Word::Above)),
+    /// The edge of the bar: a place in `EDGES`.
+    bar_above: usize = 0 => "bar-above", choice(EDGES),
         Word::BarPlace, Act::BarPlace, [First(Page::Bar)], Then::Nothing;
     /// Whether the bar has the programs in the middle.
     bar_middle: bool = false => "bar-middle", either((false, Word::AtStart), (true, Word::InMiddle)),
-        Word::BarApps, Act::BarApps, [First(Page::Bar)], Then::Nothing;
-    /// Whether the bar goes away while nobody uses it.
-    bar_hides: bool = false => "bar-hides", switch,
+        Word::BarApps, Act::BarApps, [More(Page::Bar)], Then::Nothing;
+    /// When the bar goes away: a place in `HIDINGS`.
+    bar_hides: usize = 0 => "bar-hides", choice(HIDINGS),
         Word::BarHides, Act::BarHides, [First(Page::Bar)], Then::Nothing;
     /// What the bar shows: the names of the windows, the date, and how full the battery is.
     bar_names: bool = true => "bar-names", switch,
@@ -382,7 +390,7 @@ settings! {
         Word::MenuIcons, Act::MenuIcons, [First(Page::Bar)], Then::Nothing;
     /// Whether what is used most stands before what comes first in a dictionary.
     menu_often: bool = false => "menu-often", switch,
-        Word::MenuOften, Act::MenuOften, [First(Page::Bar)], Then::Nothing;
+        Word::MenuOften, Act::MenuOften, [More(Page::Bar)], Then::Nothing;
     /// What the start menu has beside all programs.
     menu_favorites: bool = true => "menu-favorites", switch,
         Word::MenuFavorites, Act::MenuFavorites, [More(Page::Bar)], Then::Nothing;
@@ -434,6 +442,17 @@ settings! {
             |all| if all.since_christ { "yes" } else { "no" }.to_string()
         ),
         Word::YearCount, Act::YearCount, [More(Page::Time)], Then::Calendar;
+    /// Whether the picture turns with a computer that is held in another way.
+    turns: bool = true => "turns", switch,
+        Word::TurnsItself, Act::TurnsItself, [First(Page::Display)], Then::Devices;
+    /// Whether the screen becomes darker in a dark room.
+    dims: bool = false => "light-of-room", switch,
+        Word::LightOfRoom, Act::LightOfRoom, [First(Page::Display)], Then::Devices;
+    /// Whether a message comes before an appointment, and so many minutes before it.
+    remind: bool = true => "reminders", switch,
+        Word::Reminders, Act::Reminders, [First(Page::Calendar)], Then::Nothing;
+    remind_before: u32 = 10 => "remind-before", number(0..=120, " min"),
+        Word::RemindBefore, Act::RemindBefore, [First(Page::Calendar)], Then::Nothing;
     /// A picture in the place of our wallpaper.
     picture: Option<PathBuf> = None => "picture",
         own(
@@ -507,6 +526,25 @@ settings! {
     touch_edges: [Reaction; 4] = Default::default() => "touch-edges",
         own(|all, value| all.touch_edges = reactions::read(value), |all| reactions::write(&all.touch_edges)),
         Word::TouchEdges, Act::TouchEdge(0), [More(Page::Gestures)], Then::Windows;
+    /// How high the bar is, or how wide at the side, and what stands on it.
+    bar_size: u32 = bars::USUAL_SIZE => "bar-size", number(bars::SMALLEST..=bars::LARGEST, " px"),
+        Word::BarSize, Act::BarSize, [First(Page::Bar)], Then::Nothing;
+    bar_parts: Parts = Parts::default() => "bar-parts",
+        own(|all, value| all.bar_parts = Parts::read(value), |all| all.bar_parts.text()),
+        Word::ArrangeBar, Act::BarParts, [First(Page::BarParts)], Then::Nothing;
+    /// Which screens have the bars: a place in `SCREENS`.
+    bar_screens: usize = 0 => "bar-screens", choice(SCREENS),
+        Word::BarScreens, Act::BarScreens, [First(Page::BarParts)], Then::Nothing;
+    /// Those beside the first one, and those of single screens in the place of all these.
+    more_bars: Vec<Bar> = Vec::new() => "more-bars",
+        own(|all, value| all.more_bars = bars::read_bars(value), |all| bars::write_bars(&all.more_bars)),
+        Word::MoreBars, Act::MoreBars, [First(Page::BarParts)], Then::Nothing;
+    own_bars: OwnBars = Vec::new() => "own-bars",
+        own(
+            |all, value| all.own_bars = bars::read_own_bars(value),
+            |all| bars::write_own_bars(&all.own_bars)
+        ),
+        Word::OwnBars, Act::OwnBars, [First(Page::BarParts)], Then::Nothing;
     /// What the lock shows until somebody comes: a place in `SAVERS`.
     lock_saver: usize = 0 => "lock-saver", choice(SAVERS),
         Word::Saver, Act::Saver, [First(Page::Lock)], Then::Nothing;
@@ -1049,6 +1087,8 @@ mod tests {
             quiet_to: 1425,
             quiet_shared: false,
             quiet_full: false,
+            louder: true,
+            leave_time: 0,
             half_days: true,
             date: "dd/MM/yyyy = 'x'".to_string(),
             bar_form: dates::SHORT.to_string(),
@@ -1064,9 +1104,9 @@ mod tests {
             warmth: 2500,
             warm_evening: true,
             dark_evening: true,
-            bar_above: true,
+            bar_above: 3,
             bar_middle: true,
-            bar_hides: true,
+            bar_hides: 2,
             bar_names: false,
             bar_date: false,
             bar_percent: false,
@@ -1117,6 +1157,15 @@ mod tests {
             corner_delay: 200,
             gestures: reactions::read("overview,,,,desktop"),
             touch_edges: reactions::read("menu"),
+            turns: false,
+            dims: true,
+            remind: false,
+            remind_before: 45,
+            bar_size: 72,
+            bar_parts: Parts::read("clock/start/tray"),
+            bar_screens: 1,
+            more_bars: bars::read_bars("top size=44 hides=covered; left parts=start//"),
+            own_bars: bars::read_own_bars("DP-1: none | HDMI-A-1: right"),
             lock_saver: 2,
             lock_folder: Some(PathBuf::from("/home/a/My = pictures")),
             lock_grace: 600,
@@ -1160,18 +1209,24 @@ mod tests {
              smoothing=grayscale\nhinting=slight\nsubpixels=rgb\nicon-theme=\nprogram-theme=\npointer-theme=\n\
              movement=usual\nmovement-speed=100\ngradient=none\nground-end=#3a2e6e\nshuffle=no\n\
              picture-evening=\npictures=\nold-messages=no\nmessage-counts=yes\nquiet-timed=no\n\
-             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\n";
+             quiet-from=1320\nquiet-to=420\nquiet-shared=yes\nquiet-full=yes\nlouder=no\nleave-time=10\n";
         let locks = "lock-saver=none\nlock-folder=\nlock-grace=5\nlock-clock=digits\nlock-clock-size=medium\n\
              lock-seconds=no\nlock-date=yes\nlock-note=\nlock-blurred=yes\nlock-music=yes\nlock-messages=yes\n\
              lock-buttons=yes\nold-lock=no\n";
         let signs = "tray=yes\ntray-signs=\n";
         let menu = "menu-width=620\nmenu-height=500\nmenu-columns=2\nmenu-icons=medium\nmenu-often=no\n\
              menu-favorites=yes\nmenu-categories=yes\nmenu-places=yes\nmenu-recent=yes\n";
+        let devices = "turns=yes\nlight-of-room=no\nreminders=yes\nremind-before=10\n";
+        let file = file.replace("picture=/", &format!("{devices}picture=/"));
         let file = file.replace("buttons-left", &format!("{signs}{menu}buttons-left"));
         let last = &usual[usual.find("title-buttons=").unwrap()..];
         assert_eq!(style.text(), file.replace("half-days", &format!("{later}half-days")) + last);
         assert!(
-            last.ends_with(locks) && usual.contains(later) && usual.contains(signs) && usual.contains(menu)
+            last.ends_with(locks)
+                && usual.contains(later)
+                && usual.contains(signs)
+                && usual.contains(menu)
+                && usual.contains(devices)
         );
         assert_eq!((style.tiling, style.place, style.week_start), (2, 3, Some(5)));
         assert_eq!((style.ground, style.picture), (Some(0x00FF10), Some("/home/a/My = b.png".into())));

@@ -36,7 +36,7 @@ enum Press {
     Wifi(bool),
     Forget(Entry),
     Details(Option<Entry>),
-    Cancel,
+    Cancel(Entry),
     Answer(bool),
     Password,
     Portal,
@@ -309,7 +309,7 @@ impl Shell {
             Press::Wifi(on) => self.set_wifi(on),
             Press::Forget(entry) => self.forget_network(entry),
             Press::Details(entry) => self.show_details(entry.as_ref()),
-            Press::Cancel => self.cancel_network(),
+            Press::Cancel(entry) => self.cancel_network(|doing| doing.entry == entry),
             Press::Answer(with_secrets) => self.answer_network(with_secrets),
             Press::Password => self.show_hotspot(),
             Press::Portal => self.open_portal(),
@@ -369,7 +369,7 @@ impl Shell {
 
     /// What a connection does just now, in words. Nothing if it does nothing.
     fn progress(&self, entry: &Entry, stand: Stand) -> Option<Word> {
-        let doing = self.networks.doing.as_ref().filter(|doing| doing.entry == *entry);
+        let doing = self.networks.doing.iter().find(|doing| doing.entry == *entry);
         match doing.map_or(stand, |doing| doing.stand) {
             Stand::Begins => Some(Word::Connecting),
             Stand::Nearly => Some(Word::GettingAddress),
@@ -457,7 +457,7 @@ impl Shell {
         }
         let forget = (Word::Forget, Press::Forget(entry.clone()), false);
         if own.is_doing(&entry) {
-            pieces.push(Piece::Buttons(vec![(Word::Cancel, Press::Cancel, false)]));
+            pieces.push(Piece::Buttons(vec![(Word::Cancel, Press::Cancel(entry), false)]));
         } else if net.stand != Stand::Off {
             let mut buttons = vec![(Word::Disconnect, Press::Switch(entry.clone(), false), true)];
             if !net.known.is_empty() && net.guard != Guard::Company {
@@ -508,7 +508,7 @@ impl Shell {
             pieces.push(Piece::warn(self.say(word_of(failure))));
         }
         if own.is_doing(&Entry::Hidden) {
-            pieces.push(Piece::Buttons(vec![(Word::Cancel, Press::Cancel, false)]));
+            pieces.push(Piece::Buttons(vec![(Word::Cancel, Press::Cancel(Entry::Hidden), false)]));
             return;
         }
         pieces.push(Piece::Field(Asks::NameOfNetwork, self.name(Word::NetworkName)));

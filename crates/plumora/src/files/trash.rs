@@ -45,20 +45,23 @@ pub(super) fn put_into(path: &Path, date: &str, home: &Path) -> Result<Step> {
     put_there(path, date, &trash, real.strip_prefix(top).unwrap_or(&real))
 }
 
-/// The one for this person at the top of another disk.
-fn trash_of_disk(top: &Path) -> Result<PathBuf> {
+/// The one for this person at the top of another disk. Where everybody can write, such as in `/tmp`, somebody
+/// else could have made it to see what comes.
+pub(super) fn trash_of_disk(top: &Path) -> Result<PathBuf> {
     let person = rustix::process::getuid().as_raw();
+    let owners = [person, 0, top.metadata()?.uid()];
+    let is_safe = |folder: &Path| folder.metadata().is_ok_and(|data| owners.contains(&data.uid()));
     let shared = top.join(".Trash");
     // It must be a folder in which nobody can touch the files of others.
     if shared.symlink_metadata().is_ok_and(|data| data.is_dir() && data.permissions().mode() & 0o1000 != 0) {
         let own = shared.join(person.to_string());
-        if make_private(&own).is_ok() {
+        if make_private(&own).is_ok() && is_safe(&own) {
             return Ok(own);
         }
     }
     let own = top.join(format!(".Trash-{person}"));
     make_private(&own)?;
-    Ok(own)
+    if is_safe(&own) { Ok(own) } else { Err(ErrorKind::PermissionDenied.into()) }
 }
 
 fn make_private(folder: &Path) -> Result<()> {

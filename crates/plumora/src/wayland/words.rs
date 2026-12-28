@@ -1,6 +1,7 @@
 //! What the person wants by a key: words that another copy of this program sends.
 
 use super::*;
+use crate::bars::Part;
 
 /// Hears words such as `menu`, which another copy of this program sends.
 pub(super) fn wishes() -> std::io::Result<UnixDatagram> {
@@ -29,8 +30,15 @@ impl Desktop {
             return;
         }
         match parts[..] {
-            ["menu"] => self.shell.toggle(View::Start),
-            ["panel"] => self.shell.toggle(View::Quick),
+            ["menu"] => {
+                self.shell.use_bar_with(Part::Start);
+                self.shell.toggle(View::Start);
+            }
+            ["panel"] => {
+                self.shell.use_bar_with(Part::Clock);
+                self.shell.toggle(View::Quick);
+            }
+            ["covered", screen, edge, on] => return self.cover_bar(screen, edge, on == "yes"),
             ["messages"] => self.shell.go_to_messages(),
             ["tiling"] => self.shell.next_tiling(),
             ["overview"] => self.shell.toggle(View::Overview),
@@ -46,6 +54,7 @@ impl Desktop {
             ["shortcuts"] => self.shell.toggle(View::Sheet),
             ["keyboard"] => self.shell.toggle_board(),
             ["tray"] => self.shell.toggle_tray(),
+            ["turning"] => self.shell.toggle_turning(),
             ["bar"] => {
                 self.shell.leave_popups();
                 (self.shell.open, self.shell.is_in_bar) = (None, !self.shell.is_in_bar);
@@ -75,7 +84,7 @@ impl Desktop {
                     crate::apps::start(&command);
                 }
             }
-            ["start", id] => self.shell.start_by_name(id),
+            ["start", id] => self.shell.start_by_name(id, false),
             ["arrange", way] => self.shell.arrange(way),
             ["dark", on] => self.shell.set_dark(on == "on"),
             ["timer", seconds] => match seconds.parse() {
@@ -95,6 +104,7 @@ impl Desktop {
                     });
                 }
             }
+            ["fast", program] => self.shell.start_by_name(program, true),
             ["windows", place] => return self.tell_windows(place),
             // For the lock screen. It is told by the worker, because the messages may be in use.
             ["missed", place, since] => {
@@ -138,6 +148,7 @@ impl Desktop {
                     return;
                 }
             }
+            ["leave", way] => self.shell.leave_by_word(way),
             ["extension", "install", path] => self.shell.install_extra(path.into()),
             ["extension", "damaged", id, name] => self.shell.tell_damaged(id, name),
             ["extension", "remove", id] => self.shell.remove_extra(id),
@@ -171,8 +182,7 @@ impl Desktop {
             format!("{}\t{}\t{title}\n", window.number, clean(&window.app))
         });
         let text: String = lines.take(100).collect();
-        if let Err(error) = UnixDatagram::unbound().and_then(|socket| socket.send_to(text.as_bytes(), place))
-        {
+        if let Err(error) = crate::page::tell(place, &text) {
             eprintln!("{}: {error}", place.display());
         }
     }

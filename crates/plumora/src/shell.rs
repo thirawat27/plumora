@@ -1,6 +1,7 @@
 //! What the desktop shows and does. `wayland.rs` puts each view on the screen.
 
 use crate::apps::{self, App, Group};
+use crate::bars::Edge;
 use crate::dates;
 use crate::find::Files;
 use crate::login::Login;
@@ -22,9 +23,11 @@ mod again;
 mod ai;
 mod badges;
 mod bar;
+mod bars;
 mod board;
 mod calendar;
 mod card;
+mod carry;
 pub mod changes;
 mod choices;
 mod clock;
@@ -33,6 +36,7 @@ mod compare;
 mod computer;
 mod deeds;
 mod desk;
+mod devices;
 mod drives;
 mod emoji;
 mod energy;
@@ -40,6 +44,7 @@ mod extras;
 mod frost;
 mod inbox;
 mod kept;
+pub mod leave;
 mod letter;
 pub mod level;
 mod locked;
@@ -53,13 +58,18 @@ mod page;
 mod paper;
 mod parts;
 mod peek;
+mod plans;
+mod players;
 mod popups;
+mod privacy;
 mod quick;
+mod rail;
 mod roll;
 mod run;
 pub mod settings;
 mod sheet;
 mod sky;
+mod sounds;
 mod spaces;
 mod stage;
 mod start;
@@ -69,7 +79,8 @@ pub mod told;
 mod tray;
 
 pub use bar::show_battery;
-use bar::{middle_of, name_of};
+use bar::{bar_time_style, name_of, width_of_clock};
+pub use bars::{Bars, Sides};
 pub use board::{Board, Layout, POINTER, Typed};
 pub use clock::{Face, Now};
 use computer::*;
@@ -125,6 +136,8 @@ pub enum View {
     Level,
     /// A picture that a tool shows, such as a QR code.
     Card,
+    /// Whether the session shall really end.
+    Leave,
     /// What another program shows or asks.
     Page,
     /// Emoji to type.
@@ -164,8 +177,9 @@ pub struct Window {
     pub away: bool,
     /// The numbers of the screens on which it is.
     pub screens: Vec<u32>,
-    /// Whether it fills the screen.
+    /// Whether it fills the screen, or all of it that the bars leave.
     pub full: bool,
+    pub large: bool,
 }
 
 /// How a window looks, made small: 8 bit RGBA.
@@ -206,6 +220,7 @@ pub struct State {
     network: networks::Link,
     switches: [bool; 7],
     pins: Vec<String>,
+    order: Vec<u32>,
 }
 
 #[derive(Default)]
@@ -238,6 +253,8 @@ pub struct Shell {
     pins: Vec<String>,
     choices: Option<choices::Choices>,
     pub desk: desk::Desk,
+    pub devices: devices::Devices,
+    plans: plans::Plans,
     /// Whether the compositor gives pictures of the windows, and those that there are.
     pub has_pictures: bool,
     pub pictures: HashMap<u32, Picture>,
@@ -255,9 +272,9 @@ pub struct Shell {
     cheer: Option<std::time::Instant>,
     /// The minute of the day that the sky of the wallpaper shows, or that of noon.
     sky: Option<u32>,
-    /// Where the sound and the programs are on the bar, for the wheel of the mouse.
-    sound_place: Rect,
-    places: HashMap<u32, Vec<(Rect, App)>>,
+    pub bars: Bars,
+    /// Where the programs are on each bar, for the wheel of the mouse.
+    places: HashMap<(u32, Edge), Vec<(Rect, App)>>,
     /// The screen whose bar is drawn or used now.
     pub here: u32,
     /// How far the wheel has turned since the last step.
@@ -276,6 +293,7 @@ pub struct Shell {
     runner: run::Runner,
     /// Whether the start menu asks how to end.
     ending: bool,
+    pub leaving: leave::Leaving,
     /// Whether the panel lists the messages in place of the calendar.
     reading: bool,
     /// Text from the clipboard, and the view that has asked for it.
@@ -295,7 +313,9 @@ pub struct Shell {
     turned: i64,
     volume: f32,
     muted: bool,
+    pub sound: sounds::Sound,
     pub media: media::Media,
+    players: players::Players,
     /// What connects the computer, if anything does.
     network: networks::Link,
     networks: networks::Networks,
@@ -345,6 +365,10 @@ pub struct Shell {
     pub bright: bool,
     /// Whether everything has to stand out more.
     pub contrast: bool,
+    /// How large the person wants letters, in percent, and how much larger the views are because of it. Nothing
+    /// is zero until it is known.
+    pub letters: u32,
+    pub zoom: f32,
     /// Whether the programs share the computer by themselves.
     smart: bool,
     sharing: crate::resources::Sharing,
@@ -389,6 +413,8 @@ impl Shell {
         shell.tell_window_menu();
         shell.take_old_size();
         shell.follow_service();
+        shell.follow_sounds();
+        shell.follow_plugs();
         shell
     }
 
@@ -406,6 +432,7 @@ impl Shell {
             whole: crate::system::is_whole(),
             still: settings::is_still(),
             contrast: settings::is_strong(),
+            letters: settings::text_size(),
             style: Style::read(),
             ..Default::default()
         };
@@ -430,6 +457,7 @@ impl Shell {
                 self.is_awake(),
             ],
             pins: self.pins.clone(),
+            order: self.bars.order.clone(),
         }
     }
 
@@ -437,7 +465,7 @@ impl Shell {
     pub fn size(&self, view: View) -> (u32, u32) {
         // The keyboard on the screen covers nothing that opens.
         let below = if view == View::Board { 0.0 } else { self.board_height() };
-        self.size_in(view, self.screen.1 as f32 - BAR_ZONE - below)
+        self.size_in(view, self.room().y - below)
     }
 
     /// The same where there is so much room from above to below.
@@ -448,7 +476,11 @@ impl Shell {
             View::Clock => return self.thing_size(crate::things::CLOCK),
             View::Thing(id) => return self.thing_size(id),
             View::Popups => return self.popups_size(),
-            View::Bar => return (0, (BAR_HEIGHT + 2.0 * MARGIN) as u32),
+            View::Bar => {
+                let bar = self.bar_now();
+                let depth = bar.depth() as u32;
+                return if bar.edge.is_upright() { (depth, 0) } else { (0, depth) };
+            }
             // As high as the room that the bar leaves.
             View::Icons => return (self.icons_width(), 0),
             View::Start => (self.style.menu_width as f32, self.style.menu_height as f32),
@@ -456,10 +488,13 @@ impl Shell {
                 372.0,
                 if self.brightness.is_some() { 670.0 } else { 626.0 }
                     + self.media_height()
+                    + self.prints_height()
+                    + self.height_of_watchers()
                     + self.extra_tiles_height(),
             ),
             View::Card => (420.0, 520.0),
             View::Page => self.page_size(),
+            View::Leave => self.leave_size(),
             View::Choices => self.choices_size(),
             View::Peek => (Self::PEEK.0 + 20.0, Self::PEEK.1 + 20.0),
             View::Settings => (920.0, 620.0),
@@ -474,7 +509,7 @@ impl Shell {
             View::Extra => self.popup_size(),
         };
         let fit = |wanted: f32, most: f32| (wanted + 2.0 * MARGIN).min(most.max(200.0)) as u32;
-        (fit(width, self.screen.0 as f32), fit(height, high))
+        (fit(width, self.room().x), fit(height, high))
     }
 
     /// Whether every screen has workspaces of its own, and there is more than one.
@@ -564,11 +599,13 @@ impl Shell {
             View::Login => return self.log_in(ui),
             View::Overview => return self.overview(ui, there),
             View::Popups => return self.show_popups(ui),
+            View::Bar if self.bars.now.is_upright() => ("bar", (6.0, 8.0).into(), Self::bar),
             View::Bar => ("bar", (8.0, 6.0).into(), Self::bar),
             View::Start => ("start", 16.0.into(), Self::start),
             View::Quick => ("quick", 16.0.into(), Self::quick),
             View::Card => ("card", 24.0.into(), Self::card),
             View::Page => ("page", page::EDGE.into(), Self::show_asked),
+            View::Leave => ("leave", 24.0.into(), Self::show_leave),
             View::Choices => ("choices", 8.0.into(), Self::show_choices),
             View::Peek => ("peek", 10.0.into(), Self::show_peek),
             View::Settings => ("settings", 20.0.into(), Self::settings),
@@ -587,7 +624,9 @@ impl Shell {
         let place = screen.shrink(MARGIN);
         // A little rounder than the windows, which are smaller at their edge.
         let corners = self.style.corners as f32 * 4.0 / 3.0;
-        let glass = self.glass(view, screen.size());
+        // A bar can be larger than usual, with everything that is on it.
+        let zoom = if view == View::Bar { self.bar_now().zoom() } else { 1.0 };
+        let glass = self.glass(view, screen.size() * zoom);
         Panel::new(name, place).corners(corners).padding(padding).show(ui, |ui| {
             if let Some(glass) = &glass {
                 glass.paint(ui, place, corners);
@@ -625,17 +664,25 @@ impl Shell {
             self.energy.is_open = false;
             self.networks.is_open = false;
             self.drives.is_shown = false;
+            self.leave_day();
+            self.read_agenda();
+            self.look_at_prints();
             self.worker.ask("messages", messages, |shell, messages| shell.messages = messages);
             self.ask_quiet();
             self.listen();
         } else if self.open == Some(View::Settings) {
             self.listen();
+            self.look_at_devices();
             self.read_settings();
         }
     }
 
     /// Some need a picture that has to be drawn first, which takes a moment.
     fn read_apps(&mut self) {
+        self.read_apps_and(|_| {});
+    }
+
+    fn read_apps_and(&mut self, then: impl FnOnce(&mut Self) + Send + 'static) {
         let language = self.language.clone();
         self.worker.ask(
             "apps",
@@ -645,6 +692,7 @@ impl Shell {
                 shell.meet_apps(hidden);
                 // An icon can have come with them.
                 shell.strangers.borrow_mut().clear();
+                then(shell);
             },
         );
     }

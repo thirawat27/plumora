@@ -56,11 +56,18 @@ impl Shell {
         self.starting.push((app.id.clone(), Instant::now()));
     }
 
-    /// What a key of the person starts.
-    pub fn start_by_name(&mut self, id: &str) {
+    /// What a key of the person starts, also on the fast graphics card.
+    pub fn start_by_name(&mut self, id: &str, other_card: bool) {
         if let Some(app) = self.apps.iter().find(|app| app.id == id).cloned() {
-            self.begin(&app);
+            return self.begin_on(&app, other_card);
         }
+        // It can have been installed since the programs were read.
+        let id = id.to_string();
+        self.read_apps_and(move |shell| {
+            if let Some(app) = shell.apps.iter().find(|app| app.id == id).cloned() {
+                shell.begin_on(&app, other_card);
+            }
+        });
     }
 
     /// The logo as a picture of 64 or 128 points: the bird of Undora OS, or one of its feathers where Plumora
@@ -185,7 +192,7 @@ impl Shell {
         if self.turn_over_extra(at, Some(if is_up { 1 } else { -1 })) {
             return;
         }
-        if self.sound_place.contains(at) {
+        if self.bars.sounds.get(&self.bar_here()).is_some_and(|place| place.contains(at)) {
             return run(&["plumora", if is_up { "louder" } else { "quieter" }]);
         }
         let spaces: Vec<&Space> = self.spaces_here().collect();
@@ -206,7 +213,7 @@ impl Shell {
         }
         let app = self
             .places
-            .get(&self.here)
+            .get(&self.bar_here())
             .into_iter()
             .flatten()
             .find(|(place, _)| place.contains(at))
@@ -268,7 +275,8 @@ fn way_of(view: View, movement: usize) -> (f32, f32) {
         View::Thing(_) => (1.0, 0.0),
         View::Bar => (1.0, 40.0),
         View::Overview => (1.0, 0.0),
-        View::Card | View::Settings | View::Emoji | View::Sheet | View::Run | View::Page => (0.94, 0.0),
+        View::Card | View::Settings | View::Emoji | View::Sheet => (0.94, 0.0),
+        View::Run | View::Page | View::Leave => (0.94, 0.0),
         View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
         View::Tray | View::Tip | View::Clicks | View::Extra => (0.95, 12.0),
         View::Board => (1.0, 40.0),

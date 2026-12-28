@@ -164,8 +164,8 @@ impl Shell {
 }
 
 /// The same behind the large clock, where the person has put it.
-pub fn is_bright_behind(pixels: &[u8], (width, height): (u32, u32), scale: u32, place: Rect) -> bool {
-    let at = |at: f32, most: u32| ((at.max(0.0) as u32) * scale).min(most);
+pub fn is_bright_behind(pixels: &[u8], (width, height): (u32, u32), scale: f32, place: Rect) -> bool {
+    let at = |at: f32, most: u32| ((at.max(0.0) * scale) as u32).min(most);
     let first = (at(place.min.x, width), at(place.min.y, height));
     is_bright_at(pixels, width, first, (at(place.max.x, width), at(place.max.y, height)))
 }

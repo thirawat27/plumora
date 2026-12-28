@@ -68,7 +68,7 @@ impl Shell {
                     }
                 });
             }
-            Entry::File(_) | Entry::Recent(_) => {
+            Entry::File(..) | Entry::Recent(_) => {
                 let groups = self.lines_of_file(entry);
                 self.menu.offer = Some(Offer { entry: entry.clone(), groups, at, marked: None });
             }
@@ -82,7 +82,7 @@ impl Shell {
         first.extend(
             facts.actions.into_iter().map(|(_, name, command)| (icons::PLAY, name, Choice::Action(command))),
         );
-        if self.menu.card.is_some() {
+        if self.fast_card().is_some() {
             first.push(line(icons::PROCESSOR, Word::OtherCard, Choice::OtherCard));
         }
         if self.menu.hidden.iter().any(|hidden| hidden.id == app.id) {
@@ -205,7 +205,7 @@ impl Shell {
 
     fn choose_offer(&mut self, entry: &Entry, choice: Choice) {
         let path = match entry {
-            Entry::File(path) => path.clone(),
+            Entry::File(path, _) => path.clone(),
             Entry::Recent(recent) => recent.path.clone(),
             _ => PathBuf::new(),
         };
@@ -350,7 +350,7 @@ mod tests {
         assert!(has(shell.lines_of_app(&app, facts(true, false)), Choice::AtLogin(false)));
         assert!(!has(shell.lines_of_app(&app, facts(true, false)), Choice::Remove));
         assert!(!has(shell.lines_of_app(&app, facts(true, true)), Choice::OtherCard));
-        shell.menu.card = Some(Vec::new());
+        shell.devices.cards = Some(crate::system::cards::two());
         shell.menu.favorites = vec!["a".to_string()];
         shell.pins = vec!["a".to_string()];
         let all = choices(shell.lines_of_app(&app, facts(false, true)));
@@ -381,7 +381,7 @@ mod tests {
             ("Open with Mousepad", &Choice::OpenIn(command))
         );
         assert_eq!(shell.lines_of_file(&recent(""))[0].len(), 1);
-        assert_eq!(shell.lines_of_file(&Entry::File("/a".into())).concat().len(), 2);
+        assert_eq!(shell.lines_of_file(&Entry::File("/a".into(), false)).concat().len(), 2);
     }
 
     #[test]
@@ -389,7 +389,7 @@ mod tests {
         let mut ctx = Context::new(alovira::text::TextEngine::new());
         let mut shell = Shell { open: Some(View::Start), screen: (1366, 768), ..Default::default() };
         // With two of them, a step back is as long as one on.
-        for entry in [Entry::File("/no/a.txt".into()), Entry::Recent(Recent::default())] {
+        for entry in [Entry::File("/no/a.txt".into(), false), Entry::Recent(Recent::default())] {
             shell.offer_entry(&entry, Vec2::ZERO);
             let last = shell.menu.offer.as_ref().map_or(0, |offer| offer.groups.iter().flatten().count()) - 1;
             for (key, wanted) in

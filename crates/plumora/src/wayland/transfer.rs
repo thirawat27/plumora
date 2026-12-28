@@ -28,6 +28,10 @@ const MOST_LETTERS: usize = 10_000;
 const PATIENCE: Duration = Duration::from_secs(5);
 const MOST: usize = 16 << 20;
 
+/// So many kinds of an offer are looked at, and none with a longer name.
+const MOST_KINDS: usize = 200;
+const LONGEST_KIND: usize = 200;
+
 /// What an offer of a program can be read as.
 #[derive(Default)]
 pub(super) struct Kinds(Mutex<Vec<String>>);
@@ -36,6 +40,13 @@ impl Kinds {
     /// The best way in which it gives files.
     fn of_files(&self) -> Option<&'static str> {
         self.first_of(&[COPIED, LIST])
+    }
+
+    fn add(&self, kind: String) {
+        let mut known = self.0.lock().unwrap_or_else(|error| error.into_inner());
+        if known.len() < MOST_KINDS && kind.len() <= LONGEST_KIND {
+            known.push(kind);
+        }
     }
 
     fn first_of(&self, kinds: &[&'static str]) -> Option<&'static str> {
@@ -274,7 +285,7 @@ impl Desktop {
 
     /// Where something is that is dragged over a surface, as long as the icons are there.
     fn place_on_icons(&self, surface: &wl_surface::WlSurface, at: Vec2) -> Option<Vec2> {
-        let (spot, at) = self.on_icons(surface.data::<Spot>().copied(), at);
+        let (spot, at) = self.on_icons(surface.data::<Spot>().copied(), at / self.shell.zoom);
         spot.filter(|spot| spot.view == View::Icons).map(|_| self.shell.in_room(at, self.icons_width()))
     }
 
@@ -309,6 +320,9 @@ impl Desktop {
 
     /// The program that is dragged from has said what it is.
     pub(super) fn hear_guest(&mut self) {
+        if std::mem::take(&mut self.shell.desk.has_new_way) {
+            self.tell_way();
+        }
         let Some((turn, text)) = self.shell.desk.answer.take() else { return };
         let Some(guest) = self.transfer.guest.as_mut().filter(|_| self.transfer.turn == turn) else { return };
         let list = List::read(&text);
@@ -359,8 +373,9 @@ impl Desktop {
         }
         let Some(guest) = self.transfer.guest.take() else { return };
         let way = guest.way;
-        // It ends well only if it was taken.
-        if way.is_some() {
+        let files = self.shell.desk.over.as_ref().is_some_and(|over| !over.files.is_empty());
+        // It ends well only if it was taken. After an answer that never came nothing was.
+        if way.is_some() && (files || !guest.addresses.is_empty()) {
             guest.offer.finish();
         }
         guest.offer.destroy();
@@ -391,7 +406,8 @@ impl List {
         let mut list = Self::default();
         for line in text.split(['\n', '\r', '\0']).map(str::trim).filter(|line| !line.is_empty()) {
             match path_of(line) {
-                Some(path) if path.is_absolute() => list.files.push(path),
+                // Without a `/` at its end: with it a link would be the folder to which it leads.
+                Some(path) if path.is_absolute() => list.files.push(path.components().collect()),
                 _ if line == "cut" => list.is_cut = true,
                 _ if line.starts_with("https://") || line.starts_with("http://") => {
                     list.addresses.push(line.to_string());
@@ -520,9 +536,7 @@ impl Dispatch<WlDataOffer, Kinds> for Desktop {
         _: &QueueHandle<Self>,
     ) {
         match event {
-            wl_data_offer::Event::Offer { mime_type } => {
-                kinds.0.lock().unwrap_or_else(|error| error.into_inner()).push(mime_type);
-            }
+            wl_data_offer::Event::Offer { mime_type } => kinds.add(mime_type),
             wl_data_offer::Event::Action { dnd_action: WEnum::Value(action) } => {
                 let guest = desktop.transfer.guest.as_mut().filter(|guest| guest.offer == *offer);
                 if let Some(guest) = guest {
@@ -602,6 +616,15 @@ mod tests {
         assert_eq!(list.addresses, ["https://undora.org/x"]);
         assert!(!list.is_cut);
         assert_eq!(List::read(b""), List::default());
+    }
+
+    #[test]
+    fn a_link_with_a_line_behind_it_is_still_a_link() {
+        // With a `/` at its end the system would take the folder to which it leads.
+        for text in ["file:///home/a/link/", "file:///home/a/link//", "file:///home/a/link/."] {
+            assert_eq!(List::read(text.as_bytes()).files[0].as_os_str(), "/home/a/link", "{text}");
+        }
+        assert_eq!(List::read(b"file:///").files[0].as_os_str(), "/");
     }
 
     #[test]

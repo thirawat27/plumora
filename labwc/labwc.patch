@@ -101,7 +101,15 @@ diff labwc-0.20.3.orig/include/foreign-toplevel/foreign.h labwc-0.20.3/include/f
 diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
 --- labwc-0.20.3.orig/include/labwc.h
 +++ labwc-0.20.3/include/labwc.h
-@@ -168,6 +168,7 @@
+@@ -126,6 +126,7 @@
+ 
+ 	struct wl_listener touch_down;
+ 	struct wl_listener touch_up;
++	struct wl_listener touch_cancel;
+ 	struct wl_listener touch_motion;
+ 	struct wl_listener touch_frame;
+ 
+@@ -168,6 +169,7 @@
  	struct wlr_compositor *compositor;
  
  	struct wl_event_source *sighup_source;
@@ -150,7 +158,7 @@ diff labwc-0.20.3.orig/include/output.h labwc-0.20.3/include/output.h
 diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
 --- labwc-0.20.3.orig/include/plumora.h
 +++ labwc-0.20.3/include/plumora.h
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,88 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_PLUMORA_H
 +#define LABWC_PLUMORA_H
@@ -173,6 +181,7 @@ diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
 +struct wlr_touch_down_event;
 +struct wlr_touch_motion_event;
 +struct wlr_touch_up_event;
++struct wlr_touch_cancel_event;
 +struct workspace;
 +
 +enum plumora_bind_type {
@@ -220,6 +229,7 @@ diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
 +bool plumora_touch_down(struct wlr_touch_down_event *event);
 +bool plumora_touch_motion(struct wlr_touch_motion_event *event);
 +bool plumora_touch_up(struct wlr_touch_up_event *event);
++bool plumora_touch_cancel(struct wlr_touch_cancel_event *event);
 +
 +/* A window is held without a button, as from its menu */
 +void plumora_hold(struct view *view, bool resizes);
@@ -1255,6 +1265,58 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  
  	/* Remove the touch point from the seat */
  	struct touch_point *touch_point, *tmp;
+@@ -216,9 +226,43 @@
+ 	}
+ }
+ 
++/* The hand lay on the screen, or the screen has lost the finger. No other event comes for it. */
++static void
++handle_touch_cancel(struct wl_listener *listener, void *data)
++{
++	struct seat *seat = wl_container_of(listener, seat, touch_cancel);
++	struct wlr_touch_cancel_event *event = data;
++
++	if (plumora_touch_cancel(event)) {
++		return;
++	}
++
++	struct touch_point *touch_point, *tmp;
++	wl_list_for_each_safe(touch_point, tmp, &seat->touch_points, link) {
++		if (touch_point->touch_id != event->touch_id) {
++			continue;
++		}
++		if (touch_point->surface) {
++			struct wlr_touch_point *point =
++				wlr_seat_touch_get_point(seat->wlr_seat, event->touch_id);
++			if (point) {
++				wlr_seat_touch_notify_cancel(seat->wlr_seat, point->client);
++			}
++		} else {
++			cursor_emulate_button(seat, BTN_LEFT,
++				WL_POINTER_BUTTON_STATE_RELEASED, event->time_msec);
++			ssd_update_hovered_button(NULL);
++		}
++		wl_list_remove(&touch_point->link);
++		zfree(touch_point);
++		break;
++	}
++}
++
+ void
+ touch_init(struct seat *seat)
+ {
++	CONNECT_SIGNAL(seat->cursor, seat, touch_cancel);
+ 	CONNECT_SIGNAL(seat->cursor, seat, touch_down);
+ 	CONNECT_SIGNAL(seat->cursor, seat, touch_up);
+ 	CONNECT_SIGNAL(seat->cursor, seat, touch_motion);
+@@ -230,6 +274,7 @@
+ {
+ 	wl_list_remove(&seat->touch_down.link);
+ 	wl_list_remove(&seat->touch_up.link);
++	wl_list_remove(&seat->touch_cancel.link);
+ 	wl_list_remove(&seat->touch_motion.link);
+ 	wl_list_remove(&seat->touch_frame.link);
+ }
 diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
 --- labwc-0.20.3.orig/src/interactive.c
 +++ labwc-0.20.3/src/interactive.c
@@ -1578,7 +1640,7 @@ diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
 diff labwc-0.20.3.orig/src/plumora.c labwc-0.20.3/src/plumora.c
 --- labwc-0.20.3.orig/src/plumora.c
 +++ labwc-0.20.3/src/plumora.c
-@@ -0,0 +1,928 @@
+@@ -0,0 +1,939 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "plumora.h"
@@ -2352,6 +2414,17 @@ diff labwc-0.20.3.orig/src/plumora.c labwc-0.20.3/src/plumora.c
 +	/* Only a touch at the edge */
 +	let_finger_go();
 +	return false;
++}
++
++bool
++plumora_touch_cancel(struct wlr_touch_cancel_event *event)
++{
++	if (!is_that_finger(event->touch, event->touch_id)) {
++		return false;
++	}
++	/* No program has heard of it */
++	forget_finger();
++	return true;
 +}
 +
 +/* ---- A window that is moved without a button ---- */

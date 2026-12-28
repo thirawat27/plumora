@@ -3,6 +3,7 @@
 
 use super::menu::Mark;
 use super::*;
+use crate::bars::Part;
 use alovira::input::Key;
 
 /// A line of a menu, one that is only a border, and the title above them.
@@ -233,14 +234,19 @@ impl Shell {
     /// The same by a key.
     pub fn toggle_tray(&mut self) {
         if self.style.tray {
-            let end = if self.language.starts_right() { 0.0 } else { self.screen.0 as f32 };
+            self.use_bar_with(Part::Tray);
+            let end = match self.bars.now {
+                Edge::Bottom | Edge::Top if self.language.starts_right() => 0.0,
+                Edge::Bottom | Edge::Top => self.screen.0 as f32,
+                Edge::Left | Edge::Right => self.screen.1 as f32,
+            };
             self.show_signs(true, end);
         }
     }
 
     /// The signs of the open list.
     fn listed(&self, all: bool) -> Vec<(Place, Arc<Sign>)> {
-        let on_bar = self.tray.places.get(&self.here);
+        let on_bar = self.tray.places.get(&self.bar_here());
         let is_on_bar =
             |place: &Place| on_bar.is_some_and(|places| places.iter().any(|(_, known)| known == place));
         self.tray.signs.iter().filter(|(place, _)| all || !is_on_bar(place)).cloned().collect()
@@ -266,17 +272,14 @@ impl Shell {
         ((longest + 100.0).clamp(250.0, 400.0), TITLE + height + 16.0)
     }
 
-    /// How far from the left edge it stands, so that it is above what was clicked.
-    pub fn tray_left(&self) -> i32 {
-        self.left_of(self.tray.popup.middle, self.size(View::Tray).0 as f32)
+    #[cfg(test)]
+    fn tray_left(&self) -> i32 {
+        self.stand(View::Tray, 0).away.left as i32
     }
 
-    pub fn tip_left(&self) -> i32 {
-        self.tray.tip.as_ref().map_or(0, |tip| self.left_of(tip.middle, tip.size.x + 2.0 * MARGIN))
-    }
-
-    pub(super) fn left_of(&self, middle: f32, width: f32) -> i32 {
-        (middle - width / 2.0).clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
+    /// Where the middle of what was clicked is, along the bar.
+    pub(in crate::shell) fn middle_of_tray(&self) -> f32 {
+        self.tray.popup.middle
     }
 
     pub(in crate::shell) fn show_tray_popup(&mut self, ui: &mut Ui) {

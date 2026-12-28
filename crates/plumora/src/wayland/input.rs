@@ -31,6 +31,11 @@ impl Desktop {
     }
 
     pub(super) fn tell(&mut self, spot: Option<Spot>, event: Event) {
+        let event = match event {
+            Event::PointerMoved(at) => Event::PointerMoved(self.in_view(spot, at)),
+            Event::Touch(what, at) => Event::Touch(what, self.in_view(spot, at)),
+            event => event,
+        };
         // The wallpaper is never drawn by an interface, which would take its events away again.
         let spot = spot.filter(|spot| spot.view != View::Wallpaper);
         if let Some(pane) = self.panes.iter_mut().find(|pane| Some(pane.spot) == spot) {
@@ -41,6 +46,11 @@ impl Desktop {
     /// The pointer is no longer on any view.
     fn pointer_left(&mut self) {
         self.tell(self.pointed, Event::PointerLeft);
+        // If a button is still down there, nobody hears that it is let go. What is dragged goes back.
+        if self.touched.is_none() && self.pointed.is_some_and(|spot| spot.view == View::Bar) {
+            self.tell(self.pointed, Event::Focus(false));
+            self.tell(self.pointed, Event::Focus(true));
+        }
         self.use_board(|board| board.let_go(|finger| finger == POINTER));
         self.pointed = None;
         self.used = None;
@@ -213,6 +223,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
     ) {
         let spot = desktop.pointed;
         let view = spot.map(|spot| spot.view);
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             wl_pointer::Event::Enter { serial, surface, surface_x, surface_y } => {
                 desktop.pointer_now = (serial, None);
@@ -283,7 +295,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                     (LEFT, false) => desktop.tell(spot, Event::PointerUp),
                     (RIGHT, true) => desktop.tell(spot, Event::SecondaryClick),
                     (MIDDLE, true) if view == Some(View::Bar) => {
-                        desktop.shell.press_wheel(desktop.pointer_at)
+                        let at = desktop.in_view(spot, desktop.pointer_at);
+                        desktop.shell.press_wheel(at)
                     }
                     _ => {}
                 }
@@ -300,7 +313,8 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Desktop {
                 };
                 if view == Some(View::Bar) {
                     desktop.come(spot);
-                    desktop.shell.roll(desktop.pointer_at, distance);
+                    let at = desktop.in_view(spot, desktop.pointer_at);
+                    desktop.shell.roll(at, distance);
                 } else {
                     desktop.tell(spot, Event::Scroll(way));
                 }
@@ -319,6 +333,8 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        let zoom = desktop.shell.zoom;
+        let point = |x: f64, y: f64| vec2(x as f32, y as f32) / zoom;
         match event {
             // Every finger has a key of its own there. Elsewhere only the first one counts.
             wl_touch::Event::Down { surface, id, x, y, .. }
@@ -445,6 +461,9 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
                 if view == Some(View::Popups) {
                     desktop.shell.leave_popups();
                 }
+                if view == Some(View::Bar) && desktop.shell.put_back() {
+                    desktop.refresh();
+                }
                 let is_of_icons = had_icons && matches!(desktop.shell.open, Some(View::Choices | View::Page));
                 if is_of_icons && desktop.shell.is_asked() {
                     // The question stays, and takes the keyboard itself from now on.
@@ -462,10 +481,6 @@ impl Dispatch<wl_keyboard::WlKeyboard, ()> for Desktop {
             _ => {}
         }
     }
-}
-
-fn point(x: f64, y: f64) -> Vec2 {
-    vec2(x as f32, y as f32)
 }
 
 /// Keys that mean the same on every keyboard.

@@ -38,6 +38,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Desk, "wallpaper", Word::DesktopPage),
             (Page::Things, "things", Word::ThingsPage),
             (Page::Bar, "bar", Word::BarPage),
+            (Page::BarParts, "bar", Word::ArrangeBar),
             (Page::Windows, "windows-arranged", Word::WindowsPage),
             (Page::Titles, "title-bar", Word::TitleBars),
             (Page::Spaces, "workspaces", Word::SpacesPage),
@@ -53,10 +54,13 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Display, "display", Word::Display),
             (Page::Sound, "sound", Word::Volume),
             (Page::Mouse, "mouse", Word::Mouse),
+            (Page::Touchpad, "touchpad", Word::Touchpad),
+            (Page::Pen, "pen", Word::Pen),
             (Page::Keyboard, "keyboard", Word::Keyboard),
             (Page::Keys, "shortcuts", Word::KeysPage),
             (Page::Connections, "network", Word::Connections),
             (Page::Phones, "phone", Word::Phones),
+            (Page::Thunderbolt, "thunderbolt", Word::Thunderbolt),
             (Page::Power, "energy", Word::Power),
         ],
     ),
@@ -70,6 +74,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Storage, "disk", Word::Storage),
             (Page::Resources, "monitor", Word::Resources),
             (Page::Time, "clock", Word::DateTime),
+            (Page::Calendar, "calendar", Word::Appointments),
             (Page::Account, "users", Word::Account),
             (Page::Privacy, "security", Word::Privacy),
             (Page::Lock, "lock", Word::LockPage),
@@ -82,12 +87,17 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 10] = [
+pub(super) const BELOW: [(Page, Page); 15] = [
+    (Page::BarParts, Page::Bar),
     (Page::Things, Page::Desk),
     (Page::Titles, Page::Windows),
     (Page::Spaces, Page::Windows),
     (Page::Gestures, Page::Windows),
     (Page::Keys, Page::Keyboard),
+    (Page::Touchpad, Page::Mouse),
+    (Page::Pen, Page::Mouse),
+    (Page::Thunderbolt, Page::Connections),
+    (Page::Calendar, Page::Time),
     (Page::Phones, Page::Connections),
     (Page::OpensWith, Page::Apps),
     (Page::Startup, Page::Apps),
@@ -115,7 +125,20 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 23] = [
+const BESIDE: [(Page, &[Word]); 25] = [
+    (
+        Page::BarParts,
+        &[
+            Word::PartDoing,
+            Word::PartSigns,
+            Word::PartLine,
+            Word::PartSpace,
+            Word::ShowDesktop,
+            Word::OwnBarsHere,
+            Word::RemoveBar,
+            Word::UsualBar,
+        ],
+    ),
     (Page::Extensions, &[Word::FromFile, Word::Weather, Word::Breaks, Word::WorldTime]),
     (Page::Things, &[Word::Clock, Word::PhotoFrame, Word::Note, Word::Calendar, Word::Launcher]),
     (Page::Titles, &[Word::RollUp, Word::WindowMenu, Word::OnTop]),
@@ -137,14 +160,26 @@ const BESIDE: [(Page, &[Word]); 23] = [
         &[Word::SenderAllowed, Word::SenderSound, Word::SenderPublic, Word::SenderBreaksIn],
     ),
     (Page::Windows, &[Word::Stage]),
-    (Page::About, &[Word::ComputerName]),
+    (Page::About, &[Word::ComputerName, Word::CopyReport, Word::GraphicsCards]),
     (
         Page::Look,
         &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
     ),
+    (Page::Calendar, &[Word::WebCalendars, Word::CalendarFiles, Word::NewAppointment]),
     (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (Page::Display, &[Word::Scale, Word::Resolution, Word::Turned, Word::Brightness, Word::Mirror]),
-    (Page::Sound, &[Word::PlayOn, Word::Microphone, Word::ListenWith, Word::Mixer]),
+    (
+        Page::Sound,
+        &[
+            Word::PlayOn,
+            Word::Microphone,
+            Word::ListenWith,
+            Word::Mixer,
+            Word::SoundBalance,
+            Word::TestSpeakers,
+            Word::SoundPort,
+        ],
+    ),
     (
         Page::Connections,
         &[Word::Network, Word::WiFi, Word::Vpn, Word::Hotspot, Word::Bluetooth, Word::Printers],
@@ -300,7 +335,7 @@ impl Shell {
 
     /// Whether this computer has what a page or a row with this name is for.
     pub(super) fn is_there(&self, word: Word) -> bool {
-        self.whole || !OF_THE_SYSTEM.contains(&word)
+        (self.whole || !OF_THE_SYSTEM.contains(&word)) && self.has_gear(word)
     }
 
     pub(super) fn has_page(&self, page: Page) -> bool {

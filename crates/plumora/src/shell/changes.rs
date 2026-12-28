@@ -9,6 +9,17 @@ use crate::themes;
 /// Before the names of the settings of mouse and keyboard.
 const INPUT: &str = "input-";
 
+/// Before the names of what happens, each with its sound.
+const SOUND: &str = "sound-";
+
+fn is_sound(value: &str) -> bool {
+    use undora_shared::events::Sound;
+    match Sound::from_text(value) {
+        Some(Sound::File(file)) => file.is_file(),
+        known => known.is_some(),
+    }
+}
+
 /// Each as `name=value`.
 pub fn all() -> String {
     let hands = Hands::read().text();
@@ -27,7 +38,9 @@ pub fn check(name: &str, value: &str) -> Result<(), String> {
     let (is_known, is_possible) = match (other, name.strip_prefix(INPUT)) {
         // A list of minutes is the only one here that has no kind of its own.
         (Some(_), _) if name.starts_with("idle-") => (true, system::read_minutes(value).is_some()),
-        (Some(other), _) => (true, other.setting.can_be(value)),
+        (Some(other), _) => {
+            (true, other.setting.can_be(value) && (!name.starts_with(SOUND) || is_sound(value)))
+        }
         (None, Some(name)) => {
             let is_known = system::INPUT.iter().any(|setting| setting.about.name == name);
             (is_known, Hands::read().with(name, value).is_some())

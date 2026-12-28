@@ -1,5 +1,6 @@
 //! How extensions look: on the bar, in the panel, in the search, and the rows of a view of their own.
 
+use super::super::bars::Rail;
 use super::*;
 use crate::extensions::talk::{Button, Ink};
 use alovira::access::Role;
@@ -151,15 +152,16 @@ impl Shell {
 
     // ---- On the bar
 
-    /// Which stand on the bar, with their widths. A small bar shows only their icons, and not all of them.
-    pub(in crate::shell) fn extras_on_bar(&self, ui: &mut Ui, bar: f32) -> Vec<(String, f32)> {
+    /// Which stand on a bar that is so long, by their places in the list, with their widths. A small bar shows only
+    /// their icons, and not all of them. One at the side gives each no more than a button.
+    pub(in crate::shell) fn extras_on_bar(&self, ui: &mut Ui, bar: f32, upright: bool) -> Vec<(usize, f32)> {
         let mut free = bar * 0.3;
         let mut all = Vec::new();
-        for one in &self.extras.all {
+        for (index, one) in self.extras.all.iter().enumerate() {
             let Some(sign) = self.extras.shown.get(&one.id).and_then(|shown| shown.bar.as_ref()) else {
                 continue;
             };
-            let has_text = !sign.text.is_empty() && (bar >= 1000.0 || sign.icon.is_empty());
+            let has_text = !upright && !sign.text.is_empty() && (bar >= 1000.0 || sign.icon.is_empty());
             let text = if has_text { width_of(ui, &sign.text, &text_style(), TEXT) } else { 0.0 };
             let width = match (sign.icon.is_empty(), has_text) {
                 (_, false) => BUTTON,
@@ -170,67 +172,59 @@ impl Shell {
             if free < 0.0 {
                 break;
             }
-            all.push((one.id.clone(), width));
+            all.push((index, width));
         }
         all
     }
 
-    /// Draws them from here on, one beside the other.
-    pub(in crate::shell) fn show_extras(
-        &mut self,
-        ui: &mut Ui,
-        area: Rect,
-        mut left: f32,
-        all: &[(String, f32)],
-    ) {
-        let mut places = Vec::new();
-        for (id, width) in all {
-            let place = self.turn(area, rect(left, area.min.y, *width, BUTTON));
-            left += width + 4.0;
-            places.push((place, id.clone()));
-            let Some(sign) = self.extras.shown.get(id).and_then(|shown| shown.bar.clone()) else { continue };
-            let is_open = self.open == Some(View::Extra) && self.extras.popup == Some(Popup::Of(id.clone()));
-            let r = spot(ui, ("extra", id), place, is_open);
-            let name = self.extra(id).map(|manifest| &manifest.name[..]).unwrap_or_default();
-            let hint = if sign.hint.is_empty() { name } else { &sign.hint };
-            named(ui, &r, format!("{hint} {}", sign.text).trim());
-            let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
-            let mut text = place.shrink(10.0);
-            if !sign.icon.is_empty() || sign.text.is_empty() {
-                let whole = self.turn(place, rect(place.min.x, place.min.y, BUTTON, BUTTON));
-                let icon = Rect::from_center_size(whole.center(), Vec2::splat(19.0));
-                if !self.show_extra_sign(ui, id, icon, &sign.icon, color) {
-                    show_drawing(ui, icon.expand(3.0), "extensions");
-                }
-                if let Some(part) = sign.progress {
-                    ui.painter().arc(whole.center(), 16.0, 2.5, 0.0, TAU, [accent.alpha(0.3); 2]);
-                    ui.painter().arc(whole.center(), 16.0, 2.5, 0.0, TAU * part, [accent; 2]);
-                }
-                if let Some(number) = sign.number.filter(|number| *number > 0) {
-                    let number = if number > 99 { "99+".to_string() } else { number.to_string() };
-                    let wide = 9.0 + 6.5 * number.len() as f32;
-                    let mark = Rect::from_center_size(
-                        whole.center() + vec2(11.0, -10.0),
-                        vec2(wide.max(16.0), 16.0),
-                    );
-                    ui.painter().fill(mark, Corners::Capsule, accent);
-                    let bold = TextStyle::new(10.5).weight(Weight::Bold).max_lines(1);
-                    write(ui, mark, &number, bold, accent.contrasting(), 0.5);
-                }
-                text = rect(place.min.x + 40.0, place.min.y, place.width() - 48.0, BUTTON);
-                text = self.turn(place, text);
+    /// Draws one of them there.
+    pub(in crate::shell) fn show_extra_on_bar(&mut self, ui: &mut Ui, rail: Rail, place: Rect, index: usize) {
+        let Some(id) = self.extras.all.get(index).map(|one| one.id.clone()) else { return };
+        self.extras.places.entry(self.bar_here()).or_default().push((place, id.clone()));
+        let Some(sign) = self.extras.shown.get(&id).and_then(|shown| shown.bar.clone()) else { return };
+        let is_open = self.is_open_here(View::Extra) && self.extras.popup == Some(Popup::Of(id.clone()));
+        let r = spot(ui, ("extra", &id), place, is_open);
+        let name = self.extra(&id).map(|manifest| &manifest.name[..]).unwrap_or_default();
+        let hint = if sign.hint.is_empty() { name } else { &sign.hint };
+        named(ui, &r, format!("{hint} {}", sign.text).trim());
+        let (color, accent) = (ui.surface.text(), ui.ctx.theme.accent);
+        let has_icon = !sign.icon.is_empty() || sign.text.is_empty();
+        if has_icon {
+            let whole = if rail.upright {
+                place
+            } else {
+                self.turn(place, rect(place.min.x, place.min.y, BUTTON, BUTTON))
+            };
+            let icon = Rect::from_center_size(whole.center(), Vec2::splat(19.0));
+            if !self.show_extra_sign(ui, &id, icon, &sign.icon, color) {
+                show_drawing(ui, icon.expand(3.0), "extensions");
             }
-            if place.width() > BUTTON + 4.0 || sign.icon.is_empty() {
-                self.write(ui, text, &sign.text, text_style(), color);
+            if let Some(part) = sign.progress {
+                ui.painter().arc(whole.center(), 16.0, 2.5, 0.0, TAU, [accent.alpha(0.3); 2]);
+                ui.painter().arc(whole.center(), 16.0, 2.5, 0.0, TAU * part, [accent; 2]);
             }
-            if r.clicked {
-                self.press_extra(id, "left", place.center().x);
-            } else if r.secondary_clicked {
-                self.press_extra(id, "right", place.center().x);
+            if let Some(number) = sign.number.filter(|number| *number > 0) {
+                let number = if number > 99 { "99+".to_string() } else { number.to_string() };
+                let wide = 9.0 + 6.5 * number.len() as f32;
+                let mark =
+                    Rect::from_center_size(whole.center() + vec2(11.0, -10.0), vec2(wide.max(16.0), 16.0));
+                ui.painter().fill(mark, Corners::Capsule, accent);
+                let bold = TextStyle::new(10.5).weight(Weight::Bold).max_lines(1);
+                write(ui, mark, &number, bold, accent.contrasting(), 0.5);
             }
         }
-        self.extras.places.insert(self.here, places);
-        tidy_images(ui);
+        if rail.upright && !has_icon {
+            write(ui, place.shrink(1.0), &sign.text, TextStyle::new(12.0).max_lines(1), color, 0.5);
+        } else if !has_icon {
+            self.write(ui, place.shrink(10.0), &sign.text, text_style(), color);
+        } else if !rail.upright && place.width() > BUTTON + 4.0 {
+            let text = rect(place.min.x + 40.0, place.min.y, place.width() - 48.0, BUTTON);
+            self.write(ui, self.turn(place, text), &sign.text, text_style(), color);
+        }
+        if r.clicked || r.secondary_clicked {
+            let middle = self.middle_on_bar(rail.area, place);
+            self.press_extra(&id, if r.clicked { "left" } else { "right" }, middle);
+        }
     }
 
     /// A click on the bar. The view opens at once with what it has shown last.
@@ -248,7 +242,7 @@ impl Shell {
 
     /// The wheel or its button over the bar. Whether an extension stands there.
     pub(in crate::shell) fn turn_over_extra(&mut self, at: Vec2, steps: Option<i32>) -> bool {
-        let places = self.extras.places.get(&self.here);
+        let places = self.extras.places.get(&self.bar_here());
         let place = places.and_then(|places| places.iter().find(|(place, _)| place.contains(at)));
         let Some((_, id)) = place.cloned() else { return false };
         let event = match steps {
@@ -299,7 +293,8 @@ impl Shell {
 
     // ---- The view that opens
 
-    /// Opens at a place: below 0 from above is over the bar.
+    /// Opens at a place of the desktop, or beside the bar: then the height is below 0, and the other number says
+    /// where along it.
     pub(in crate::shell) fn open_popup(&mut self, popup: Popup, at: Vec2) {
         if let Popup::Of(id) = &popup {
             let id = id.clone();
@@ -332,24 +327,15 @@ impl Shell {
         (width, height.min(HIGHEST))
     }
 
-    /// How far from the left edge it stands.
-    pub fn popup_left(&self) -> i32 {
-        let width = self.popup_size().0 + 2.0 * MARGIN;
-        let left =
-            if self.extras.at.y < 0.0 { self.extras.at.x - width / 2.0 } else { self.extras.at.x - MARGIN };
-        left.clamp(0.0, (self.screen.0 as f32 - width).max(0.0)) as i32
-    }
-
-    /// The same from above, for what was opened on the desktop.
-    pub fn popup_top(&self) -> Option<i32> {
-        let height = self.size(View::Extra).1 as f32;
-        let most = (self.icons_room().y - height).max(0.0);
-        (self.extras.at.y >= 0.0).then(|| (self.extras.at.y - MARGIN).clamp(0.0, most) as i32)
-    }
-
-    pub(in crate::shell) fn popup_corner(&self, beside: f32) -> Vec2 {
-        let above = if self.style.bar_above && !self.style.bar_hides { BAR_ZONE } else { 0.0 };
-        vec2(self.popup_left() as f32, self.popup_top().map_or(beside, |top| top as f32 + above))
+    /// Where it stands in the room that the bars leave, for what was opened on the desktop.
+    pub(in crate::shell) fn popup_at(&self) -> Option<(f32, f32)> {
+        if self.extras.at.y < 0.0 {
+            return None;
+        }
+        let (width, height) = self.size(View::Extra);
+        let most = self.room_of(self.bars.used) - vec2(width as f32, height as f32);
+        let at = self.extras.at - Vec2::splat(MARGIN);
+        Some((at.x.clamp(0.0, most.x.max(0.0)), at.y.clamp(0.0, most.y.max(0.0))))
     }
 
     pub(in crate::shell) fn name_of_popup(&self) -> String {

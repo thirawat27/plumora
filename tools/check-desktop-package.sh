@@ -122,7 +122,7 @@ says() { # what it shall say, and the variables of the login
     wanted=$1
     shift
     said=$(env -i HOME=/tmp/home PATH="/tmp/fake:$PATH" "$@" plumora-session)
-    [ "$said" = "$wanted /etc/xdg/plumora:/etc/xdg" ] || { echo "$*: the session says: $said"; exit 1; }
+    [ "$said" = "$wanted /tmp/home/.config/plumora/programs:/etc/xdg/plumora:/etc/xdg" ] || { echo "$*: the session says: $said"; exit 1; }
 }
 says "de_DE.UTF-8 de grp:win_space_toggle" LANG=de_DE.UTF-8
 says "C.UTF-8 us grp:win_space_toggle" LANG=

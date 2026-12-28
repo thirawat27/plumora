@@ -29,9 +29,6 @@ pub(super) enum Look {
 const LINE: f32 = 48.0;
 /// With more than this a list can be searched, and what is chosen comes first.
 const MANY: usize = 9;
-const PREVIEW: f32 = 196.0;
-/// How high the bar is on the desktop.
-const BAR: f32 = 56.0;
 const FORM: f32 = 46.0;
 
 impl Choice {
@@ -82,13 +79,10 @@ impl Shell {
                 let modes = screen.modes.iter();
                 modes.map(|mode| Choice::new(mode.name(), Some(*mode) == screen.mode)).collect()
             }),
-            Act::Output | Act::Input => {
-                let look = if act == Act::Input { "microphone" } else { "sound" };
-                let devices = own.sound[usize::from(act == Act::Input)].iter();
-                devices
-                    .map(|device| {
-                        Choice::new(device.name.clone(), device.chosen).with(Look::Drawing(look), "")
-                    })
+            Act::TouchScreen | Act::PenScreen => {
+                let screens = self.screens_for(act).into_iter();
+                screens
+                    .map(|(title, name, on)| Choice::new(title, on).with(Look::Drawing("display"), name))
                     .collect()
             }
             Act::Layout => {
@@ -159,6 +153,9 @@ impl Shell {
                     })
                     .collect()
             }),
+            Act::Output | Act::Input | Act::Port(_) | Act::Profile(_) | Act::PlayOn(_) | Act::Event(_) => {
+                self.sound_offers(act)
+            }
             Act::PluggedIn(sort) => {
                 let now = &own.plugged_in[sort];
                 let ways = [(Plugged::Ask, Word::AskFirst), (Plugged::Open, Word::OpenFolder)];
@@ -414,64 +411,6 @@ impl Shell {
         self.set_form(act, built.form(&self.language));
     }
 
-    /// The corner of the desktop, small, with the clock and the end of the bar.
-    pub(super) fn date_preview(&self, ui: &mut Ui, area: Rect) {
-        let dark = self.dark;
-        let usual = if dark { "plumora-dark" } else { "plumora-light" };
-        let chosen = self.style.picture.as_ref().and_then(|path| path.file_stem()?.to_str());
-        let name = PAPERS.into_iter().find(|name| Some(*name) == chosen).unwrap_or(usual);
-        if let Some(color) = self.style.ground {
-            ui.painter().fill(area, 14.0, Color::hex(color));
-        } else if let Some(paper) =
-            picture(ui, &Path::new("/usr/share/plumora/papers").join(format!("{name}.png")))
-        {
-            // The lower right part, as wide as it is here.
-            let high = 0.62 * area.height() / area.width() * 16.0 / 9.0;
-            let part = rect(0.38, 1.0 - high, 0.62, high);
-            ui.painter().image_part(area, 14.0, paper, part, Color::WHITE);
-        }
-        // Everything is as large as on the desktop, and drawn in the same way.
-        let zone = rect(area.min.x + MARGIN, 0.0, area.width() - 2.0 * MARGIN, BAR);
-        let top = if self.style.bar_above { area.min.y + MARGIN } else { area.max.y - MARGIN - BAR };
-        let bar = rect(zone.min.x, top, zone.width(), BAR);
-        let corners = self.style.corners as f32 * 4.0 / 3.0;
-        ui.painter().shadow(bar, corners, 10.0, Color::BLACK.fade(0.18));
-        ui.painter().fill(bar, corners, crate::look::ground(dark).fade(self.style.solid as f32 / 100.0));
-        self.small_bar(ui, Rect::from_min_max(bar.min + vec2(8.0, 6.0), bar.max - vec2(8.0, 6.0)));
-        if self.style.clock {
-            let top = if self.style.bar_above { bar.max.y } else { area.min.y };
-            self.write_clock(ui, rect(area.min.x, top + 6.0, area.width(), 112.0), self.bright);
-        }
-        let now = Now::read();
-        ui.ctx.request_repaint_after(if self.style.seconds { Now::rest_of_second() } else { now.rest() });
-    }
-
-    /// The bar as it is, but nothing on it can be clicked.
-    fn small_bar(&self, ui: &mut Ui, area: Rect) {
-        let texts = self.bar_clock(ui.ctx.screen().width().max(1200.0));
-        let status = self.width_of_status(ui, &texts);
-        let at = |left: f32, size: f32| {
-            let center = vec2(area.min.x + left, area.center().y);
-            self.turn(area, Rect::from_center_size(center, Vec2::splat(size)))
-        };
-        if let Some(logo) = picture(ui, &self.logo_file(64)) {
-            ui.painter().image(at(24.0, 32.0), 0.0, logo);
-        }
-        show_drawing(ui, at(74.0, 30.0), "overview");
-        let (line, color) = (at(104.0, 26.0), ui.surface.separator());
-        let middle = line.center().x;
-        ui.painter().line(vec2(middle, line.min.y), vec2(middle, line.max.y), 1.0, color);
-        let free = area.width() - 114.0 - status;
-        let count = self.known(&self.pins).count().min((free / 48.0).max(1.0) as usize);
-        let wide = 48.0 * count as f32;
-        let left = if self.style.bar_middle { middle_of(area.width(), wide, free) } else { 112.0 };
-        for (index, app) in self.known(&self.pins).take(count).enumerate() {
-            show_icon(ui, at(left + 22.0 + 48.0 * index as f32, 30.0), app);
-        }
-        let place = rect(area.max.x - status, area.min.y, status, area.height());
-        self.show_status(ui, self.turn(area, place), &texts);
-    }
-
     /// Forms that are ready, two beside each other.
     pub(super) fn forms(&mut self, ui: &mut Ui, area: Rect, act: Act) {
         let (now, color) = (Now::read(), ui.surface.text());
@@ -505,8 +444,6 @@ impl Shell {
         let lines = dates::FORMS.len().div_ceil(2) as f32;
         lines * (FORM + BETWEEN) - BETWEEN
     }
-
-    pub(super) const PREVIEW: f32 = PREVIEW;
 }
 
 /// `+7`, `-3:30` or nothing at the time of Greenwich.

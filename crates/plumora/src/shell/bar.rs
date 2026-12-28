@@ -1,5 +1,7 @@
 //! The bar: the programs, what goes on, and the signs beside the clock.
 
+use super::bars::Rail;
+use super::rail::Row;
 use super::*;
 
 /// Where the battery stands at the end of the bar, behind the network and the sound.
@@ -49,7 +51,7 @@ impl Shell {
     }
 
     /// What is on the bar: programs that are always there, each with its windows, then others.
-    fn shown(&self) -> Vec<(App, Option<Window>)> {
+    pub(super) fn shown(&self) -> Vec<(App, Option<Window>)> {
         let is_of = |window: &Window, app: &App| app.owns(&window.app);
         let mut shown = Vec::new();
         // One that asks for attention is shown wherever it is.
@@ -64,7 +66,10 @@ impl Shell {
             }
         }
         let others = self.windows_here().filter(is_listed);
-        for window in others.filter(|window| !pinned.iter().any(|app| is_of(window, app))) {
+        let mut others: Vec<&Window> =
+            others.filter(|window| !pinned.iter().any(|app| is_of(window, app))).collect();
+        others.sort_by_key(|window| self.rank_of(window.number));
+        for window in others {
             shown.push((self.app_of(window), Some(window.clone())));
         }
         shown
@@ -75,33 +80,38 @@ impl Shell {
         // A quarter of an hour at a time: nobody sees the step.
         self.sky = (!self.still).then(|| Now::read().minutes / 15 * 15);
         self.follow_time(Now::read().minutes);
-        let area = ui.area();
-        let at = |left: f32, width: f32| rect(area.min.x + left, area.min.y, width, BUTTON);
+        let (bar, area, open) = (self.bar_now(), ui.area(), self.open);
+        self.show_parts(ui, &bar, Rail { area, upright: bar.edge.is_upright() });
+        // Beside the programs and the signs, which have choices of their own.
+        let clicked = ui.ctx.input.pointer.filter(|_| ui.ctx.input.secondary_clicked);
+        if let Some(at) = clicked.filter(|at| area.expand(6.0).contains(*at) && !self.has_own_choices(*at)) {
+            let middle = self.middle_on_bar(area, Rect::from_center_size(at, Vec2::ZERO));
+            self.show_these(choices::Choices::Bar { middle });
+        }
+        if self.open != open {
+            self.use_bar(bar.edge);
+        }
+        // The clock changes at the next full minute, and with it what the system tells; the battery
+        // is read more often, because its charger can come and go.
+        let rest = if self.style.seconds { Now::rest_of_second() } else { Now::read().rest() };
+        let rest = self.follow_timer().map_or(rest, |left| rest.min(left));
+        let reads = self.battery.is_some() && self.asks_battery();
+        ui.ctx.request_repaint_after(if reads { rest.min(BATTERY_TIME) } else { rest });
+    }
 
-        self.bar_views(ui, area);
-        let line = self.turn(area, at(104.0, 1.0));
-        let color = ui.surface.separator();
-        ui.painter().line(line.min + vec2(0.0, 9.0), line.min + vec2(0.0, 35.0), 1.0, color);
-
-        // The time stays visible on a narrow screen: first the names go, then the last programs.
-        let texts = self.bar_clock(area.width());
-        let status = self.width_of_status(ui, &texts);
-        let counting = if self.timer.is_some() { timer::WIDTH } else { 0.0 };
+    /// The programs that have room, with their names if all of these have it too. At least one is always there.
+    pub(super) fn programs_for(&self, ui: &mut Ui, free: f32, upright: bool) -> Row {
+        let is_used =
+            |(_, window): &(App, Option<Window>)| window.as_ref().is_some_and(|window| window.active);
         let mut shown = self.shown();
-        let staging = if self.stage.is_some() { stage::WIDTH } else { 0.0 };
-        let cup = if self.is_awake() { energy::WIDTH } else { 0.0 };
-        let task = ai::task();
-        let trusting = ai::width(task.as_ref(), area.width());
-        // Whoever has a touchscreen may have no other keyboard.
-        let keys = if self.has_touch && self.can_type { BUTTON + 4.0 } else { 0.0 };
-        let extras = self.extras_on_bar(ui, area.width());
-        let adding: f32 = extras.iter().map(|(_, width)| width + 4.0).sum();
-        let free = area.width() - 114.0 - status - keys - counting - staging - cup - trusting - adding;
-        let signs = self.divide_tray(ui, area.width(), free);
-        let free = free - signs.width;
-        shown.truncate((free / 48.0).max(1.0) as usize);
+        let most = (free / 48.0).max(1.0) as usize;
+        // A bar at the side holds few: the window that is used stays among them.
+        if upright && let Some(used) = shown.iter().skip(most).position(is_used) {
+            shown.swap(most - 1, most + used);
+        }
+        shown.truncate(most);
         let style = bar_text();
-        let names: Vec<f32> = shown
+        let mut names: Vec<f32> = shown
             .iter()
             .map(|(app, window)| {
                 let Some(window) = window else { return 0.0 };
@@ -109,77 +119,39 @@ impl Shell {
             })
             .collect();
         let icons = 48.0 * shown.len() as f32;
-        let named = self.style.bar_names && names.iter().sum::<f32>() + icons <= free;
-        let mut left = 112.0;
-        if self.style.bar_middle {
-            let all = icons + if named { names.iter().sum::<f32>() } else { 0.0 };
-            left = middle_of(area.width(), all, free);
+        if upright || !self.style.bar_names || names.iter().sum::<f32>() + icons > free {
+            names.fill(0.0);
         }
+        let width = icons + names.iter().sum::<f32>();
+        Row { shown, names, width }
+    }
+
+    pub(super) fn show_programs(&mut self, ui: &mut Ui, rail: Rail, mut left: f32, row: &Row) {
         let mut pointed = None;
         let mut places = Vec::new();
-        for ((app, window), name) in shown.iter().zip(names) {
-            let name = if named { name } else { 0.0 };
+        let order = self.order_of(ui, rail, left, row);
+        for (app, window, name) in order.row.iter().map(|index| {
+            let (app, window) = &row.shown[*index];
+            (app, window, row.names[*index])
+        }) {
             let id = ui.name(("app", &app.id, window.as_ref().map(|window| window.number)));
             // What is there makes room when a window comes or goes.
             let start = if self.still { left } else { ui.ctx.animate(id.with("left"), left, Motion::SMOOTH) };
-            let place = self.turn(area, at(start, BUTTON + name));
+            let place = self.on_rail(rail, start, BUTTON + name);
             left += 48.0 + name;
             places.push((place, app.clone()));
-            pointed = self.bar_app(ui, id, place, app, window.as_ref(), name).or(pointed);
+            // The place of what is dragged, which itself is below the pointer.
+            let light = if self.is_away(&order, app, window.as_ref()) { 0.35 } else { 1.0 };
+            let one = ui.faded(light, |ui| self.bar_app(ui, id, place, app, window.as_ref(), name));
+            pointed = one.or(pointed);
         }
-        self.places.insert(self.here, places);
+        self.finish_order(ui, rail, row, order);
+        self.places.insert(self.bar_here(), places);
         self.point_at(ui, pointed);
-
-        let timer =
-            rect(area.max.x - status - signs.width - keys - counting, area.min.y, counting - 4.0, BUTTON);
-        self.show_timer(ui, self.turn(area, timer));
-        if self.stage.is_some() {
-            let place = rect(timer.min.x - staging, area.min.y, staging - 4.0, BUTTON);
-            self.show_stage(ui, self.turn(area, place));
-        }
-        if cup > 0.0 {
-            let place = rect(timer.min.x - staging - cup, area.min.y, BUTTON, BUTTON);
-            self.show_cup(ui, self.turn(area, place));
-        }
-        if trusting > 0.0 {
-            let place = rect(timer.min.x - staging - cup - trusting, area.min.y, trusting - 4.0, BUTTON);
-            self.show_ai(ui, self.turn(area, place), task.as_ref());
-        }
-        self.show_extras(ui, area, timer.min.x - staging - trusting - adding, &extras);
-        if keys > 0.0 {
-            let place = self.turn(area, rect(timer.max.x + 4.0, area.min.y, BUTTON, BUTTON));
-            let r = spot(ui, "board", place, self.board.is_some());
-            told::tell(ui, (r.id, r.rect), Role::Button, self.say(Word::ScreenKeys), |node| {
-                node.toggled(self.board.is_some())
-            });
-            let color = ui.surface.text();
-            ui.painter().icon(place.center(), 19.0, icons::KEYBOARD, color);
-            if r.clicked {
-                self.toggle_board();
-            }
-        }
-        let place = rect(area.max.x - status - signs.width, area.min.y, signs.width, BUTTON);
-        self.show_tray(ui, area, place, &signs);
-        let status = self.turn(area, rect(area.max.x - status, area.min.y, status, BUTTON));
-        let r = spot(ui, "quick", status, self.open == Some(View::Quick));
-        self.tell_status(ui, &r, &texts);
-        // The last sign stays, which is the sound.
-        self.sound_place = self.show_status(ui, status, &texts).expand(4.0);
-        if r.clicked {
-            self.toggle(View::Quick);
-        }
-        // The clock changes at the next full minute, and with it what the system tells; the battery
-        // is read more often, because its charger can come and go.
-        let rest = if self.style.seconds { Now::rest_of_second() } else { Now::read().rest() };
-        let reads = self.battery.is_some() && self.asks_battery();
-        ui.ctx.request_repaint_after(if reads { rest.min(BATTERY_TIME) } else { rest });
     }
 
-    /// The buttons of the start menu and of the overview.
-    fn bar_views(&mut self, ui: &mut Ui, area: Rect) {
-        let at = |left: f32, width: f32| rect(area.min.x + left, area.min.y, width, BUTTON);
-        let start = self.turn(area, at(0.0, 48.0));
-        let r = spot(ui, "start", start, self.open == Some(View::Start));
+    pub(super) fn show_start_button(&mut self, ui: &mut Ui, start: Rect) {
+        let r = spot(ui, "start", start, self.is_open_here(View::Start));
         self.tell_view(ui, &r, View::Start);
         if let Some(logo) = picture(ui, &self.logo_file(64)) {
             self.phoenix(ui, &r, start.center(), logo);
@@ -187,8 +159,10 @@ impl Shell {
         if r.clicked {
             self.toggle(View::Start);
         }
-        let all = self.turn(area, at(52.0, BUTTON));
-        let r = spot(ui, "overview", all, self.open == Some(View::Overview));
+    }
+
+    pub(super) fn show_overview_button(&mut self, ui: &mut Ui, all: Rect) {
+        let r = spot(ui, "overview", all, self.is_open_here(View::Overview));
         self.tell_view(ui, &r, View::Overview);
         let place = lively(ui, &r, Rect::from_center_size(all.center(), Vec2::splat(30.0)));
         show_drawing(ui, place, "overview");
@@ -232,7 +206,7 @@ impl Shell {
             Rect::from_center_size(inner.center() - vec2(0.0, up), inner.size() * (0.5 + 0.5 * there));
         ui.faded(there.clamp(0.0, 1.0), |ui| show_icon(ui, inner, app));
         self.show_badge(ui, inner, app, window);
-        let middle = MARGIN + 8.0 + place.center().x - ui.area().min.x;
+        let middle = self.middle_on_bar(ui.area(), place);
         if let Some(window) = window {
             if name > 0.0 {
                 let text = rect(place.min.x + BUTTON, place.min.y, name - 10.0, BUTTON - 2.0);
@@ -250,7 +224,13 @@ impl Shell {
             };
             ui.painter().fill(mark, Corners::Capsule, color);
         }
-        if r.clicked {
+        if r.focused && ui.ctx.input.modifiers.ctrl {
+            self.step_by_key(ui, app, window.map(|window| window.number));
+        }
+        if let Some(at) = r.pointer.filter(|_| r.pressed) {
+            self.take_up(app, window, at);
+        }
+        if r.clicked && !self.was_carried() {
             self.open = None;
             match window {
                 Some(window) if active => self.wishes.push(Wish::Minimize(window.number)),
@@ -258,16 +238,18 @@ impl Shell {
                 None => self.begin(app),
             }
         }
-        if r.secondary_clicked {
+        if r.secondary_clicked && !self.was_carried() {
+            // A finger that has rested drags nothing any more.
+            self.bars.carried = None;
             self.offer(app, window, middle);
         }
-        window.filter(|_| r.hovered && !r.held).map(|window| (window.number, middle))
+        window.filter(|_| r.hovered && !r.held && !self.was_carried()).map(|window| (window.number, middle))
     }
 
     /// A button that opens a view, and whether that is open.
     fn tell_view(&self, ui: &mut Ui, r: &Response, view: View) {
         told::tell(ui, (r.id, r.rect), Role::Button, &self.name_of_view(view), |node| {
-            node.expanded(self.open == Some(view))
+            node.expanded(self.is_open_here(view))
         });
     }
 
@@ -287,7 +269,7 @@ impl Shell {
     }
 
     /// What the signs at the end of the bar mean, and the time.
-    fn tell_status(&self, ui: &mut Ui, r: &Response, (time, date): &(String, String)) {
+    pub(super) fn tell_status(&self, ui: &mut Ui, r: &Response, (time, date): &(String, String)) {
         if !ui.ctx.accessibility() {
             return;
         }
@@ -300,7 +282,7 @@ impl Shell {
         }
         all.retain(|text| !text.is_empty());
         told::tell(ui, (r.id, r.rect), Role::Button, &all.join(", "), |node| {
-            node.expanded(self.open == Some(View::Quick))
+            node.expanded(self.is_open_here(View::Quick))
         });
     }
 
@@ -311,15 +293,28 @@ impl Shell {
             if style.seconds { now.time_with_seconds(style.half_days) } else { now.time(style.half_days) };
         let is_small = width < 1200.0 && style.bar_form == dates::FULL;
         let form = if is_small { dates::SHORT } else { &style.bar_form };
-        let date = if style.bar_date { now.date(form, &self.language) } else { String::new() };
+        let date = if style.bar_date && !self.is_bar_small() {
+            now.date(form, &self.language)
+        } else {
+            String::new()
+        };
         (time, date)
     }
 
+    /// Whether the bar is so small that nobody could read its second line.
+    pub(super) fn is_bar_small(&self) -> bool {
+        self.bar_now().zoom() < 0.9
+    }
+
+    pub(super) fn shows_percent(&self) -> bool {
+        self.style.bar_percent && !self.is_bar_small()
+    }
+
     /// Where the network, the sound and the battery end: the clock stands right beside them.
-    fn end_of_signs(&self, ui: &mut Ui) -> f32 {
+    pub(super) fn end_of_signs(&self, ui: &mut Ui) -> f32 {
         match self.battery {
             None => BATTERY - 8.0,
-            Some((level, _)) if self.style.bar_percent => {
+            Some((level, _)) if self.shows_percent() => {
                 BATTERY + 30.0 + width_of(ui, &format!("{level}%"), &percent_style(), 60.0)
             }
             Some(_) => BATTERY + 26.0,
@@ -327,14 +322,24 @@ impl Shell {
     }
 
     /// How much of the bar its end needs for these texts, which are the time and the date.
-    pub(super) fn width_of_status(&self, ui: &mut Ui, (time, date): &(String, String)) -> f32 {
-        let widths = [(time, bar_time_style()), (date, TextStyle::new(12.0).max_lines(1))]
-            .map(|(text, style)| width_of(ui, text, &style, 400.0));
-        self.end_of_signs(ui) + BESIDE_CLOCK + widths[0].max(widths[1]) + 12.0
+    pub(super) fn width_of_status(&self, ui: &mut Ui, texts: &(String, String)) -> f32 {
+        self.end_of_signs(ui) + BESIDE_CLOCK + width_of_clock(ui, texts) + 12.0
     }
 
     /// The end of the bar: the network, the sound, the battery and the clock. Tells where the sound is.
-    pub(super) fn show_status(&self, ui: &mut Ui, status: Rect, (time, date): &(String, String)) -> Rect {
+    pub(super) fn show_status(&self, ui: &mut Ui, status: Rect, texts: &(String, String)) -> Rect {
+        let sound = self.show_signs_of_bar(ui, status);
+        let left = status.min.x + self.end_of_signs(ui) + BESIDE_CLOCK;
+        let line = rect(left - BESIDE_CLOCK / 2.0, status.min.y + 9.0, 0.0, 26.0);
+        let line = self.turn(status, line);
+        let separator = ui.surface.separator();
+        ui.painter().line(line.min, line.max, 1.0, separator);
+        self.show_bar_clock(ui, status, left, texts);
+        sound
+    }
+
+    /// The network, the sound and the battery.
+    pub(super) fn show_signs_of_bar(&self, ui: &mut Ui, status: Rect) -> Rect {
         let color = ui.surface.text();
         let mut sound = status;
         for index in 0..2 {
@@ -350,34 +355,40 @@ impl Shell {
             let place =
                 |left: f32, width: f32| rect(status.min.x + BATTERY + left, status.min.y, width, BUTTON);
             show_battery(ui, self.turn(status, place(0.0, 26.0)), level, charging);
-            if self.style.bar_percent {
+            if self.shows_percent() {
                 let side = if self.language.starts_right() { 1.0 } else { 0.0 };
                 let place = self.turn(status, place(30.0, 60.0));
                 write(ui, place, &format!("{level}%"), percent_style(), color, side);
             }
         }
-        let left = status.min.x + self.end_of_signs(ui) + BESIDE_CLOCK;
-        let line = rect(left - BESIDE_CLOCK / 2.0, status.min.y + 9.0, 0.0, 26.0);
-        let line = self.turn(status, line);
-        let separator = ui.surface.separator();
-        ui.painter().line(line.min, line.max, 1.0, separator);
+        sound
+    }
+
+    /// The clock, from this place to the end.
+    pub(super) fn show_bar_clock(
+        &self,
+        ui: &mut Ui,
+        status: Rect,
+        left: f32,
+        (time, date): &(String, String),
+    ) {
+        let color = ui.surface.text();
         let right = |top: f32, height: f32| {
             let place =
                 Rect::from_min_max(vec2(left, status.min.y + top), vec2(status.max.x - 12.0, status.min.y));
             rect(place.min.x, place.min.y, place.width(), height)
         };
         let side = if self.language.starts_right() { 0.0 } else { 1.0 };
-        let place = if self.style.bar_date { right(4.0, 19.0) } else { right(0.0, BUTTON) };
+        let place = if !date.is_empty() { right(4.0, 19.0) } else { right(0.0, BUTTON) };
         write(ui, self.turn(status, place), time, bar_time_style(), color, side);
         let quiet = ui.surface.secondary();
-        if self.style.bar_date {
+        if !date.is_empty() {
             write(ui, self.turn(status, right(22.0, 17.0)), date, TextStyle::new(12.0), quiet, side);
         }
-        sound
     }
 
     pub(super) fn volume_icon(&self) -> Icon {
-        if self.volume > 0.0 && !self.muted { icons::SPEAKER } else { icons::SPEAKER_MUTE }
+        Self::sound_sign(self.volume, self.muted, false)
     }
 }
 
@@ -394,8 +405,15 @@ fn percent_style() -> TextStyle {
     TextStyle::new(12.5).max_lines(1)
 }
 
-fn bar_time_style() -> TextStyle {
+pub(super) fn bar_time_style() -> TextStyle {
     TextStyle::new(14.0).weight(Weight::Bold).max_lines(1)
+}
+
+/// How wide the time or the date is.
+pub(super) fn width_of_clock(ui: &mut Ui, (time, date): &(String, String)) -> f32 {
+    let widths = [(time, bar_time_style()), (date, TextStyle::new(12.0).max_lines(1))]
+        .map(|(text, style)| width_of(ui, text, &style, 400.0));
+    widths[0].max(widths[1])
 }
 
 /// A battery that is as full as the real one: green while it is charged, red when it is low.
@@ -423,22 +441,4 @@ pub fn show_battery(ui: &mut Ui, place: Rect, level: u32, charging: bool) {
 pub(super) fn name_of<'a>(window: &'a Window, app: &'a App) -> &'a str {
     let has_title = !window.title.is_empty() && !window.title.eq_ignore_ascii_case(&window.app);
     if has_title { &window.title } else { &app.name }
-}
-
-/// Where the programs begin on the bar when they stand in its middle, between what is always there.
-pub(super) fn middle_of(bar: f32, all: f32, free: f32) -> f32 {
-    ((bar - all) / 2.0).min(112.0 + free - all).max(112.0)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_programs_stand_in_the_middle_of_the_bar() {
-        assert_eq!(middle_of(1300.0, 300.0, 900.0), 500.0);
-        // What stands at the end is wider than what stands at the start.
-        assert_eq!(middle_of(1300.0, 880.0, 900.0), 132.0);
-        assert_eq!(middle_of(400.0, 300.0, 100.0), 112.0);
-    }
 }

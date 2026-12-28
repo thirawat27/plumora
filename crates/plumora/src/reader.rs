@@ -1,5 +1,6 @@
 //! The screen reader Orca: whether one is there, and the start and the end of it. What it reads is in `access`.
 
+use crate::bars::Edge;
 use crate::shell::{Shell, View, keep, kept};
 use crate::system::Hands;
 use crate::words::Word;
@@ -43,9 +44,9 @@ pub struct Reader {
     /// What it shall say by itself, with a number, for a moment.
     pub news: Option<(u64, String, Instant)>,
     /// The screen whose bar says it.
-    pub speaker: Option<u32>,
+    pub speaker: Option<(u32, Edge)>,
     /// What it wants from the parts of the views: the view with its screen, the part and the deed.
-    pub asked: Vec<((View, u32), u64, AccessRequest)>,
+    pub asked: Vec<((View, u32, Edge), u64, AccessRequest)>,
 }
 
 pub fn is_wanted() -> bool {

@@ -157,7 +157,7 @@ fn named_files(arguments: &[&str]) -> Vec<i32> {
 fn hand_over_only(files: &[i32]) -> std::io::Result<()> {
     // SAFETY: nothing is closed here. The files only get or lose the mark that they stay behind.
     let is_done = unsafe {
-        close_range(3, u32::MAX, CLOSE_RANGE_CLOEXEC) == 0
+        syscall(CLOSE_RANGE, 3_u32, u32::MAX, CLOSE_RANGE_CLOEXEC) == 0
             && files.iter().all(|file| fcntl(*file, F_SETFD, 0) == 0)
     };
     if is_done { Ok(()) } else { Err(std::io::Error::last_os_error()) }
@@ -175,13 +175,14 @@ unsafe extern "C" {
     fn syscall(number: std::ffi::c_long, ...) -> std::ffi::c_long;
     fn prctl(option: std::ffi::c_int, ...) -> std::ffi::c_int;
     fn fcntl(file: std::ffi::c_int, order: std::ffi::c_int, ...) -> std::ffi::c_int;
-    fn close_range(first: u32, last: u32, flags: std::ffi::c_int) -> std::ffi::c_int;
 }
 const F_GETFD: std::ffi::c_int = 1;
 const F_SETFD: std::ffi::c_int = 2;
 /// Closes them only when another program starts.
 const CLOSE_RANGE_CLOEXEC: std::ffi::c_int = 4;
 /// These numbers are the same on every processor.
+/// The C library of the package has no function for this one.
+const CLOSE_RANGE: std::ffi::c_long = 436;
 const LANDLOCK_CREATE_RULESET: std::ffi::c_long = 444;
 const LANDLOCK_RESTRICT_SELF: std::ffi::c_long = 446;
 const LANDLOCK_SCOPE_ABSTRACT_UNIX_SOCKET: u64 = 1;
@@ -369,6 +370,8 @@ fn build(room: &Room) -> Vec<OsString> {
     {
         add(&[&"--ro-bind-try", &folder, &folder]);
     }
+    // On openSUSE the certificates in /etc lead there.
+    add(&[&"--ro-bind-try", &"/var/lib/ca-certificates", &"/var/lib/ca-certificates"]);
     if room.net && room.names.starts_with("/run") {
         add(&[&"--ro-bind", &room.names, &room.names]);
     }

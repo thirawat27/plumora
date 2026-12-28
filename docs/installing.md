@@ -1,29 +1,136 @@
 # Installing Plumora
 
-The package is called `plumora`. The login screen then offers "Plumora", beside the desktops that are there already,
+The package is called `plumora`. Your login screen then offers "Plumora", beside the desktops that are there already,
 and nothing changes for them. There is no release with these packages yet; until then
 [take them out of the container](#packages-out-of-the-container) or [build them](#build-the-package-yourself).
 
-| Distribution | Package | Install it | Remove it |
-|---|---|---|---|
-| Debian 13 | `plumora_…_amd64.deb` or `…_arm64.deb` | `sudo apt install ./plumora_….deb` | `sudo apt purge plumora` |
-| Ubuntu 26.04 | `plumora_…-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_….deb` | `sudo apt purge plumora` |
-| Arch | `plumora-…-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-….pkg.tar.zst` | `sudo pacman -R plumora` |
-| Fedora 44 | `plumora-….fc44.x86_64.rpm` | `sudo dnf install ./plumora-….rpm` | `sudo dnf remove plumora` |
-| openSUSE Tumbleweed | `plumora-….tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-….rpm` | `sudo zypper remove plumora` |
+- [Choose the file](#choose-the-file)
+- [The first login](#the-first-login)
+- [What the recommended packages are for](#what-the-recommended-packages-are-for)
+- [What is different on each distribution](#what-is-different-on-each-distribution)
+- [The lock screen and your password](#the-lock-screen-and-your-password)
+- [Updates](#updates)
+- [Go back](#go-back)
+- [Try it in a container](#try-it-in-a-container)
+- [Packages out of the container](#packages-out-of-the-container)
+- [Build it](#build-it)
 
-A package is for the version of the distribution in its name, because our labwc uses the libraries of that version. Arch and
-Tumbleweed get new libraries all the time. When our labwc does not start after such an update, the session takes the labwc
-of the distribution, without our changes to it, until there is a new package.
+## Choose the file
 
-What only [Undora OS](https://github.com/thirawat27/undora-os) has, such as restore points and guests, is not shown.
-[What Plumora asks of the system](plumora.md) has the list.
+Each release has these files on [its page](https://github.com/thirawat27/plumora/releases). The names are those of version
+0.2.0:
 
-**What is different:**
+| Distribution | File | Install it |
+|---|---|---|
+| Debian 13 | `plumora_0.2.0_amd64.deb`, for 64-bit ARM `plumora_0.2.0_arm64.deb` | `sudo apt install ./plumora_0.2.0_amd64.deb` |
+| Ubuntu 26.04 | `plumora_0.2.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.2.0-ubuntu26.04_amd64.deb` |
+| Arch | `plumora-0.2.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.2.0-1-x86_64.pkg.tar.zst` |
+| Fedora 44 | `plumora-0.2.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.2.0-1.fc44.x86_64.rpm` |
+| openSUSE Tumbleweed | `plumora-0.2.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.2.0-1.tw.x86_64.rpm` |
 
-- **Arch:** the lock screen speaks English in the languages that gtklock itself does not know. Pacman would refuse a later
-  gtklock that brings a file which is there already.
+A package is for the version of the distribution in this table, because our labwc uses the libraries of that version. The one of
+Debian does not fit Ubuntu, and the other way round. Only Debian has a package for ARM.
+
+The packages are not signed. `SHA256SUMS`, on the same page, tells whether a file has arrived whole:
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+## The first login
+
+Log out, and choose "Plumora" at your login screen, where other desktops are chosen too: in GDM behind the wheel at the
+bottom, in SDDM in a corner. The login screen itself stays the one that you have. A computer with only a terminal needs one
+first, such as GDM or SDDM.
+
+A graphics card with Vulkan is better. Without one the processor draws the desktop, and everything moves less smoothly.
+
+What only [Undora OS](https://github.com/thirawat27/undora-os) has, such as restore points, guests, the firewall in the
+settings and our own login screen, is not there. [What Plumora asks of the system](plumora.md) has the list.
+
+## What the recommended packages are for
+
+Plumora starts without all of these. What needs one of them is hidden where it is missing, or says what is missing. `apt`,
+`dnf` and `zypper` install them together with Plumora. `pacman` only lists them; most people want at least these:
+
+```sh
+sudo pacman -S --needed networkmanager udisks2 gvfs upower power-profiles-daemon brightnessctl gammastep bubblewrap
+```
+
+| Package | What it is for |
+|---|---|
+| `network-manager` (`networkmanager`, `NetworkManager`) | Choosing networks in the panel. `nm-connection-editor` has their details, and `dnsmasq` is needed for a hotspot on Arch, Fedora and openSUSE |
+| `udisks2`, `gvfs` | USB drives, cards and discs, the trash, folders in the network. Phones and cameras need `gvfs-backends` on Debian and Ubuntu, `gvfs-mtp` and `gvfs-gphoto2` on Arch and Fedora, `gvfs-backends` and `gvfs-backend-gphoto` on openSUSE |
+| `tumbler` | Small pictures of files |
+| `upower` | The batteries of mouse, headset, phone and UPS |
+| `power-profiles-daemon` | The energy mode: saving, balanced or fast |
+| `brightnessctl`, `gammastep` | The brightness of the screen, and night light |
+| `bubblewrap` | The closed room for extensions and for programs. Without it only the three extensions that come with Plumora run |
+| `curl` | The weather, and calendars from the web |
+| `orca` | The screen reader. `undora add orca` installs a voice with it |
+| `iio-sensor-proxy` | The screen that turns with the computer and follows the light of the room |
+| `switcheroo-control` | Starting a program on the other graphics card |
+| `bolt` | Thunderbolt devices |
+| `wl-mirror` | The same picture on two screens |
+| `wf-recorder`, `swappy`, `tesseract` | Recording the screen, drawing on a picture, copying text out of a picture |
+| `qrencode` | Sending a file to a phone |
+| `pavucontrol`, `xfce4-taskmanager` | Sound in detail, and the running programs |
+| Letters for Chinese, Japanese and Korean (`fonts-noto-cjk`, `noto-fonts-cjk`), and emoji | Texts in these languages |
+
+Bluetooth, printers and KDE Connect need programs of their own: `blueman`, `system-config-printer` and `kdeconnect`.
+
+## What is different on each distribution
+
+- **Arch and openSUSE Tumbleweed** get new libraries all the time. When our labwc does not start after such an update, the
+  session takes the labwc of the distribution, without our changes to it, until there is a new package. Windows then do not
+  arrange themselves, and the lock screen has fewer walls: a program that says it is an input method could read what you type
+  into it.
+- **Arch:** the older lock screen, gtklock, speaks English in the languages that it does not know itself. Pacman would refuse
+  a later gtklock that brings a file which is there already.
 - **openSUSE** has neither Galculator nor Xarchiver. The start menu does sums itself, and archives open with another program.
+- **Fedora:** Plumora was not tried with SELinux turned on.
+
+## The lock screen and your password
+
+The lock asks PAM, as the login does, and the package brings no PAM file of its own. It takes the first of these that is
+there and that you may read:
+
+| File | Where it is |
+|---|---|
+| `plumora-lock` | Nowhere at first. Whoever looks after the computer can write one, for example for a finger or a card at the lock only |
+| `system-auth` | Arch and Fedora |
+| `common-auth`, with `common-account` | Debian, Ubuntu and openSUSE |
+| `login` | Elsewhere |
+
+It looks in `/etc/pam.d`, `/usr/lib/pam.d` and `/usr/etc/pam.d`. Without any of them, and where our lock cannot start,
+gtklock locks the screen.
+
+## Updates
+
+There is no package source yet that brings new versions by itself, except for Debian: that of [Undora
+OS](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13) has Plumora
+too. On the others, install the file of the new version in the same way as the first one. Your settings stay.
+
+## Go back
+
+**To another desktop:** log out and choose it at the login screen. Plumora does not change it.
+
+**To the usual look:** `plumora usual` brings back the look and the bar of the first day.
+
+**To an older part of Plumora:** `plumora setting old-lock yes` brings back the lock screen gtklock, and
+`plumora setting old-messages yes` lets mako show the messages. `no` in place of `yes` ends that.
+
+**Without Plumora:**
+
+| Distribution | Remove it |
+|---|---|
+| Debian, Ubuntu | `sudo apt purge plumora`, and then `sudo apt autoremove` for what came with it |
+| Arch | `sudo pacman -Rs plumora` |
+| Fedora | `sudo dnf remove plumora` |
+| openSUSE | `sudo zypper remove --clean-deps plumora` |
+
+That takes every file of the package away. What you have set yourself stays in your home folder, in case you come back:
+`~/.config/plumora`, `~/.config/labwc`, and `~/.local/share/plumora` with your notes and extensions.
 
 ## Try it in a container
 
@@ -38,8 +145,8 @@ Open http://localhost:6080. The desktop takes the size of the page. Add `-e LANG
 Thai, or the same for another language.
 
 - **There is no password.** `127.0.0.1` in the command lets only your own computer in; do not leave it out.
-- The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with the
-  pointer.
+- The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with
+  the pointer.
 - There is no sound, and nothing in the panel about networks: these need a real computer.
 - `main` is the newest code that has passed all checks. When there is a release, `latest` and its number are that release.
 
@@ -51,15 +158,41 @@ The image also has the packages of all distributions, from the same build:
 docker run --rm ghcr.io/thirawat27/plumora:main package ubuntu > plumora.deb
 ```
 
-The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`. `package`
-alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > plumora.deb"`.
-The table above has the command that installs the file.
+The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`.
+`package` alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > plumora.deb"`. [The
+table above](#choose-the-file) has the command that installs the file.
+
+## Build it
+
+On Debian 13, or on Windows through WSL2 with Debian. It needs:
+
+- [Rust](https://rustup.rs/) 1.92 or newer, and [Zig](https://ziglang.org/download/) (0.17.1 is used here), which only links
+  the desktop for Linux
+- In Debian:
+
+```sh
+sudo apt install --no-install-recommends ca-certificates curl gcc libc6-dev librsvg2-bin mkosi
+rustup target add x86_64-unknown-linux-musl x86_64-unknown-linux-gnu
+```
+
+| Command | What it does |
+|---|---|
+| `cargo plumora package` | Builds the package in `~/.cache/plumora`. The first time it also builds labwc, which takes some minutes and has to run as root |
+| `cargo plumora unit` | Runs the tests of the command `undora` |
+| `cargo plumora parts <new folder>` | Builds what is the same on all distributions, for [the package of another one](#build-the-package-yourself) |
+| `cargo plumora words` | Brings the files with translations up to date with the texts in the code |
+| `sudo sh tools/check-desktop-package.sh <plumora.deb> <new folder>` | Installs the package on a plain Debian 13 in a folder, removes it, and compares |
+| `tools/check-package.sh`, `tools/machine/start` | The same in a container of another distribution, and its use in a virtual machine. Their first lines say how |
+| `sh tools/make-site.sh <new folder>` | Puts the web page together |
+
+The last word can be the architecture, `amd64` or `arm64`. If WSL has more than one system, set `UNDORA_WSL_DISTRO` to the
+one to use. [Where everything lies](plumora.md#what-is-where) in the source is in its own list.
 
 ## Build the package yourself
 
 `cargo plumora package` makes the one for Debian 13. For the others, there are two steps:
 
-1. `cargo plumora parts <new folder>` builds what is the same on all of them. It needs [the tools](../README.md#build-it), on any
+1. `cargo plumora parts <new folder>` builds what is the same on all of them. It needs [the tools](#build-it), on any
    system.
 2. `package/make <that folder> <new folder>` builds labwc and makes the package, on the distribution itself. It has to run
    as root and installs what it needs to build, so take a container that can be thrown away:

@@ -1,16 +1,16 @@
 //! What another program shows or asks, in the look of the settings. See `undora_shared::page`.
 
 use super::*;
-use crate::page::{HERE, PAGE, is_there};
+use crate::page::{HERE, PAGE, is_there, tell};
 use alovira::input::Key;
 use compare::{Look, Side};
 use std::collections::VecDeque;
-use std::os::unix::net::UnixDatagram;
 use std::time::Instant;
-use undora_shared::page::{Answer, Field, Mark, Page, Row, Way};
+use undora_shared::page::{Answer, Field, Mark, Page, Row, Way, wipe};
 
 mod body;
 mod lines;
+mod strength;
 
 pub(super) const EDGE: f32 = 24.0;
 /// How often it is looked whether the program is still there that waits for the answer.
@@ -64,7 +64,7 @@ impl Asked {
             height: guess(&page),
             chosen: first,
             ticks: vec![true; page.rows.len()],
-            values: page.fields.iter().map(|field| field.value.clone()).collect(),
+            values: page.fields.iter().map(value_of).collect(),
             is_bare: vec![false; page.fields.len()],
             look: None,
             page,
@@ -96,6 +96,13 @@ impl Asked {
     fn has_files(&self) -> bool {
         self.page.rows.iter().any(|row| !row.file.is_empty())
     }
+}
+
+/// What stands in a field at first. A password has room from the start: a text that grows would leave copies.
+fn value_of(field: &Field) -> String {
+    let mut value = String::with_capacity(if field.secret { 512 } else { 0 });
+    value.push_str(&field.value);
+    value
 }
 
 /// How wide a page is. A question is as wide as a line that is easy to read.
@@ -152,13 +159,12 @@ impl Shell {
             if !is_ours(file, PAGE) {
                 return Err("this is no page".into());
             }
-            let page = std::fs::read_to_string(file)?;
+            let page = crate::page::read(file)?;
             // The program may be ended at any time, and then nobody else would take it away.
             _ = std::fs::remove_file(file);
             self.add_page(Page::from_text(&page), place.clone());
         }
-        UnixDatagram::unbound()?.send_to(HERE.as_bytes(), &place)?;
-        Ok(())
+        Ok(tell(&place, HERE)?)
     }
 
     /// A question comes before what is only being done.
@@ -241,16 +247,14 @@ impl Shell {
     fn end_page(&mut self, answer: Option<Answer>) {
         let Some(mut first) = self.pages.all.pop_front() else { return };
         // An empty one says that the page was closed.
-        let text = answer.map_or(String::new(), |answer| answer.to_text());
-        let sent = UnixDatagram::unbound().and_then(|socket| {
-            // The program can be slow, but the desktop never waits.
-            socket.set_nonblocking(true)?;
-            socket.send_to(text.as_bytes(), &first.place)
-        });
-        if let Err(error) = sent {
+        let mut text = answer.as_ref().map_or(String::new(), Answer::to_text);
+        if let Err(error) = tell(&first.place, &text) {
             eprintln!("{}: {error}", first.place.display());
         }
-        first.values.iter_mut().for_each(String::clear);
+        // One of them can be a password.
+        wipe(&mut text);
+        answer.into_iter().for_each(|mut answer| answer.wipe());
+        first.values.iter_mut().for_each(wipe);
         self.pages.gone = Some(first);
     }
 
@@ -261,7 +265,7 @@ impl Shell {
 
     /// How much a page can hold on this screen, from its first line to its buttons.
     fn highest_page(&self) -> f32 {
-        let screen = self.screen.1 as f32 - BAR_ZONE - self.board_height() - 2.0 * MARGIN;
+        let screen = self.room().y - self.board_height() - 2.0 * MARGIN;
         HIGHEST.min(screen) - 2.0 * EDGE
     }
 
@@ -519,6 +523,11 @@ impl Shell {
             let label = rect(room.min.x + 2.0, top, room.width() - 4.0, 20.0);
             self.write(ui, label, &field.name, TextStyle::new(12.5).max_lines(1), quiet);
             top += field_height(field);
+            if asked.is_new_password(index) {
+                // The name of the field needs the start of the line.
+                let end = rect(label.min.x + label.width() * 0.4, label.min.y, label.width() * 0.6, 20.0);
+                self.show_strength(ui, self.turn(label, end), &asked.values[index]);
+            }
             let value = &mut asked.values[index];
             if !field.choices.is_empty() {
                 group(ui, Rect::from_min_max(label.min, row.max), &field.name);
@@ -679,6 +688,7 @@ mod tests {
     use super::body::LABEL;
     use super::*;
     use alovira::input::Event;
+    use std::os::unix::net::UnixDatagram;
 
     /// A program that waits for the answer.
     struct Program {

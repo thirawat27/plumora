@@ -10,12 +10,6 @@ msgstr "בשורה"
 msgid "One at a time"
 msgstr "אחד בכל פעם"
 
-msgid "Corner of the screen opens all windows"
-msgstr "פינת המסך פותחת את כל החלונות"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "יש להזיז את הסמן לפינה השמאלית העליונה."
-
 msgid "Faster pictures in games"
 msgstr "תמונה מהירה יותר במשחקים"
 
@@ -208,8 +202,8 @@ msgstr "צלילי מערכת"
 msgid "Text size"
 msgstr "גודל טקסט"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "לטקסט בתוכנות. כדי להגדיל הכול, יש להשתמש ב„תצוגה”."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "עבור שולחן העבודה והטקסט בתוכנות. כדי להגדיל את הכול, יש להשתמש ב„תצוגה”."
 
 msgid "Pointer size"
 msgstr "גודל הסמן"
@@ -382,8 +376,8 @@ msgstr "חיפוש הגדרה"
 msgid "Wallpaper"
 msgstr "תמונת רקע"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "בחירת תמונה"
@@ -526,9 +520,6 @@ msgstr "מסגרת צבעונית"
 msgid "Number of workspaces"
 msgstr "מספר מרחבי העבודה"
 
-msgid "Swipe with three fingers"
-msgstr "החלקה בשלוש אצבעות"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T משנה זאת. Super+מקשי החיצים מזיזים חלון מסודר, Super+F הופך אותו לצף."
 
@@ -637,8 +628,8 @@ msgstr "בהתחלה"
 msgid "In the middle"
 msgstr "באמצע"
 
-msgid "Hide it while it is not used"
-msgstr "הסתרה כשלא בשימוש"
+msgid "Hide the bar"
+msgstr "הסתרת שורת המשימות"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "הזזת הסמן לקצה המסך תחזיר אותה."
@@ -991,6 +982,1776 @@ msgstr "רק בגרסה הזאת"
 msgid "Only in the file of today"
 msgstr "רק בקובץ של היום"
 
+msgid "Font of titles"
+msgstr "גופן הכותרות"
+
+msgid "Font of documents"
+msgstr "גופן המסמכים"
+
+msgid "Font of code and the terminal"
+msgstr "גופן הקוד והמסוף"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "מסוף פתוח שומר על הגופן שלו עד שפותחים מסוף חדש."
+
+msgid "As in the interface"
+msgstr "כמו בממשק"
+
+msgid "Smooth letters"
+msgstr "החלקת אותיות"
+
+msgid "In gray"
+msgstr "באפור"
+
+msgid "In color"
+msgstr "בצבע"
+
+msgid "Fit letters to the pixels"
+msgstr "התאמת אותיות לפיקסלים"
+
+msgid "Slightly"
+msgstr "מעט"
+
+msgid "Fully"
+msgstr "מלא"
+
+msgid "Order of the colors in a pixel"
+msgstr "סדר הצבעים בפיקסל"
+
+msgid "Kind of movement"
+msgstr "סוג התנועה"
+
+msgid "Calm"
+msgstr "רגועה"
+
+msgid "Usual"
+msgstr "רגילה"
+
+msgid "Lively"
+msgstr "תוססת"
+
+msgid "Speed of movement"
+msgstr "מהירות התנועה"
+
+msgid "Icons"
+msgstr "סמלים"
+
+msgid "Shape of the pointer"
+msgstr "צורת הסמן"
+
+msgid "Look of programs"
+msgstr "מראה התוכנות"
+
+msgid "Add from a file"
+msgstr "הוספה מקובץ"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "סמלים, סמנים ומראות לתוכנות, ארוזים כ־tar או zip."
+
+msgid "Nothing in this file can be added"
+msgstr "אין בקובץ הזה שום דבר שאפשר להוסיף"
+
+msgid "Stretched"
+msgstr "מתוחה"
+
+msgid "Side by side"
+msgstr "זו לצד זו"
+
+msgid "Across all screens"
+msgstr "על פני כל המסכים"
+
+msgid "Into a second color"
+msgstr "מעבר לצבע שני"
+
+msgid "Second color"
+msgstr "צבע שני"
+
+msgid "In random order"
+msgstr "בסדר אקראי"
+
+msgid "Another picture in the evening"
+msgstr "תמונה אחרת בערב"
+
+msgid "For the screen"
+msgstr "עבור המסך"
+
+msgid "All"
+msgstr "הכול"
+
+msgid "As on all"
+msgstr "כמו בכולם"
+
+msgid "Save this look as a file"
+msgstr "שמירת המראה הזה כקובץ"
+
+msgid "Take a look from a file"
+msgstr "לקיחת מראה מקובץ"
+
+msgid "Stay awake"
+msgstr "להישאר ער"
+
+msgid "Dim the screen after"
+msgstr "עמעום המסך אחרי"
+
+msgid "When nobody is there"
+msgstr "כשאף אחד לא נמצא"
+
+msgid "Plugged in"
+msgstr "מחובר לחשמל"
+
+msgid "On battery"
+msgstr "על סוללה"
+
+msgid "When the battery is almost empty"
+msgstr "כשהסוללה כמעט ריקה"
+
+msgid "Hibernate"
+msgstr "תרדמה"
+
+msgid "Sleep, then hibernate"
+msgstr "שינה ואז תרדמה"
+
+msgid "Keyboard light"
+msgstr "תאורת מקלדת"
+
+msgid "Programs in the background"
+msgstr "תוכנות ברקע"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "תוכנות כמו צ׳אטים מראות כאן שהן פועלות. מה שאין לו מקום נמצא מאחורי החץ."
+
+msgid "Where each sign stands"
+msgstr "המקום של כל סמל"
+
+msgid "On the bar"
+msgstr "בשורת המשימות"
+
+msgid "Behind the arrow"
+msgstr "מאחורי החץ"
+
+msgid "No program shows a sign now"
+msgstr "אף תוכנה לא מציגה סמל כרגע"
+
+msgid "This program does not answer"
+msgstr "התוכנה הזאת לא מגיבה"
+
+msgid "There is nothing in this menu"
+msgstr "אין שום דבר בתפריט הזה"
+
+msgid "Places"
+msgstr "מקומות"
+
+msgid "Recent files"
+msgstr "קבצים אחרונים"
+
+msgid "Clear this list"
+msgstr "ניקוי הרשימה"
+
+msgid "Nothing here yet"
+msgstr "אין כאן עדיין כלום"
+
+msgid "New"
+msgstr "חדש"
+
+msgid "Add to favorites"
+msgstr "הוספה למועדפים"
+
+msgid "Remove from favorites"
+msgstr "הסרה מהמועדפים"
+
+msgid "Put on the desktop"
+msgstr "הנחה בשולחן העבודה"
+
+msgid "No longer open at login"
+msgstr "לא לפתוח יותר בכניסה"
+
+msgid "Hide from the menu"
+msgstr "הסתרה מהתפריט"
+
+msgid "Show in the menu"
+msgstr "הצגה בתפריט"
+
+msgid "Hidden apps"
+msgstr "אפליקציות מוסתרות"
+
+msgid "Remove this app"
+msgstr "הסרת האפליקציה הזאת"
+
+msgid "Open with the other graphics card"
+msgstr "פתיחה עם כרטיס המסך השני"
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Icon"
+msgstr "סמל"
+
+msgid "Command"
+msgstr "פקודה"
+
+msgid "Category"
+msgstr "קטגוריה"
+
+msgid "Save"
+msgstr "שמירה"
+
+msgid "Undo all changes"
+msgstr "ביטול כל השינויים"
+
+msgid "Run a command"
+msgstr "הרצת פקודה"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab משלים, Ctrl+Enter מריץ במסוף."
+
+msgid "There is no program “{}”."
+msgstr "אין תוכנה בשם „{}”."
+
+msgid "Show in its folder"
+msgstr "הצגה בתיקייה"
+
+msgid "Open with {}"
+msgstr "פתיחה עם {}"
+
+msgid "Remove from this list"
+msgstr "הסרה מהרשימה הזאת"
+
+msgid "Width of the start menu"
+msgstr "רוחב תפריט ההתחלה"
+
+msgid "Height of the start menu"
+msgstr "גובה תפריט ההתחלה"
+
+msgid "Columns in the start menu"
+msgstr "עמודות בתפריט ההתחלה"
+
+msgid "Icons in the start menu"
+msgstr "סמלים בתפריט ההתחלה"
+
+msgid "Most used apps first"
+msgstr "האפליקציות הנפוצות ביותר קודם"
+
+msgid "Favorites in the start menu"
+msgstr "מועדפים בתפריט ההתחלה"
+
+msgid "Categories in the start menu"
+msgstr "קטגוריות בתפריט ההתחלה"
+
+msgid "Places in the start menu"
+msgstr "מקומות בתפריט ההתחלה"
+
+msgid "Recent files in the start menu"
+msgstr "קבצים אחרונים בתפריט ההתחלה"
+
+msgid "Title bars"
+msgstr "שורות כותרת"
+
+msgid "Workspaces"
+msgstr "מרחבי עבודה"
+
+msgid "Corners and gestures"
+msgstr "פינות ומחוות"
+
+msgid "Order of the buttons"
+msgstr "סדר הלחצנים"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "יש לבחור לחצן, ואז להזיז אותו עם החצים או להסיר אותו."
+
+msgid "Double click on the title"
+msgstr "לחיצה כפולה על הכותרת"
+
+msgid "Middle click on the title"
+msgstr "לחיצה אמצעית על הכותרת"
+
+msgid "Right click on the title"
+msgstr "לחיצה ימנית על הכותרת"
+
+msgid "Wheel on the title"
+msgstr "גלגלת על הכותרת"
+
+msgid "Fill the screen"
+msgstr "מילוי המסך"
+
+msgid "Roll up"
+msgstr "כיווץ לשורת הכותרת"
+
+msgid "Minimize"
+msgstr "מזעור"
+
+msgid "Behind the others"
+msgstr "מאחורי האחרים"
+
+msgid "Always on top"
+msgstr "תמיד למעלה"
+
+msgid "On all workspaces"
+msgstr "בכל מרחבי העבודה"
+
+msgid "Menu of the window"
+msgstr "תפריט החלון"
+
+msgid "Move"
+msgstr "הזזה"
+
+msgid "Change the size"
+msgstr "שינוי גודל"
+
+msgid "To another workspace"
+msgstr "למרחב עבודה אחר"
+
+msgid "To the next screen"
+msgstr "למסך הבא"
+
+msgid "Icon of the program"
+msgstr "סמל התוכנה"
+
+msgid "Key for moving a window anywhere"
+msgstr "מקש להזזת חלון מכל מקום"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "יש להחזיק אותו ולגרור: הלחצן השמאלי מזיז את החלון, הימני משנה את גודלו."
+
+msgid "Width of the edge for resizing"
+msgstr "רוחב השוליים לשינוי גודל"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "תוכנות לא יכולות לעלות לחזית בעצמן"
+
+msgid "The bar shows which window wants you instead."
+msgstr "במקום זאת שורת המשימות מראה איזה חלון מחכה לך."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab מציג"
+
+msgid "As a list"
+msgstr "רשימה"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab עובר על כל מרחבי העבודה"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab נשאר במסך הזה"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab מופיע אחרי"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "רק חלונות של מרחב העבודה הזה בשורת המשימות"
+
+msgid "Names of the workspaces"
+msgstr "שמות מרחבי העבודה"
+
+msgid "The first one comes after the last"
+msgstr "אחרי האחרון בא הראשון"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "גרירת חלון לצד מחליפה מרחב עבודה"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "יש להחזיק את החלון רגע בקצה השמאלי או הימני של המסך."
+
+msgid "The corners of the screen do something"
+msgstr "פינות המסך עושות משהו"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "יש להזיז את הסמן לפינה. לא קורה דבר כשתוכנה ממלאת את המסך."
+
+msgid "Corner"
+msgstr "פינה"
+
+msgid "The pointer waits in the corner for"
+msgstr "הסמן ממתין בפינה במשך"
+
+msgid "Gestures on the touchpad"
+msgstr "מחוות במשטח המגע"
+
+msgid "What the fingers do"
+msgstr "אצבעות"
+
+msgid "Swipe left"
+msgstr "החלקה שמאלה"
+
+msgid "Swipe right"
+msgstr "החלקה ימינה"
+
+msgid "Swipe up"
+msgstr "החלקה למעלה"
+
+msgid "Swipe down"
+msgstr "החלקה למטה"
+
+msgid "Pinch together"
+msgstr "צביטה פנימה"
+
+msgid "Spread apart"
+msgstr "פתיחת האצבעות"
+
+msgid "Rest and hold"
+msgstr "הנחה והחזקה"
+
+msgid "Edge of the touchscreen"
+msgstr "קצה מסך המגע"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "החלקה באצבע אחת מהקצה אל תוך המסך."
+
+msgid "Show the desktop"
+msgstr "הצגת שולחן העבודה"
+
+msgid "Next workspace"
+msgstr "מרחב העבודה הבא"
+
+msgid "Previous workspace"
+msgstr "מרחב העבודה הקודם"
+
+msgid "Add a workspace"
+msgstr "הוספת מרחב עבודה"
+
+msgid "Remove this workspace"
+msgstr "הסרת מרחב העבודה הזה"
+
+msgid "Sticky keys"
+msgstr "מקשים דביקים"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt ומקש Windows תקפים למקש הבא אחרי לחיצה אחת. שתי לחיצות נועלות אותם, והשלישית משחררת."
+
+msgid "Ask after pressing Shift five times"
+msgstr "לשאול אחרי חמש לחיצות על Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "להפעיל מקשים דביקים?"
+
+msgid "Turn on"
+msgstr "הפעלה"
+
+msgid "Not now"
+msgstr "לא עכשיו"
+
+msgid "Do not ask again"
+msgstr "לא לשאול שוב"
+
+msgid "Slow keys"
+msgstr "מקשים איטיים"
+
+msgid "Hold each key for"
+msgstr "יש להחזיק כל מקש למשך"
+
+msgid "Ignore repeated presses"
+msgstr "התעלמות מלחיצות חוזרות"
+
+msgid "Ignore the same key for"
+msgstr "התעלמות מאותו מקש למשך"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "הצגת שינויים ב־Caps Lock וב־Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "צלילים למקשים האלה"
+
+msgid "Move the pointer with the number pad"
+msgstr "הזזת הסמן עם מקלדת הספרות"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "כש־Num Lock כבוי: 5 לוחץ, + לוחץ פעמיים, 0 מחזיק ו־. משחרר. / * - בוחרים את הלחצן השמאלי, האמצעי או הימני."
+
+msgid "Speed with the number pad"
+msgstr "מהירות עם מקלדת הספרות"
+
+msgid "Time until full speed"
+msgstr "זמן עד למהירות המרבית"
+
+msgid "Click by resting the pointer"
+msgstr "לחיצה בהשהיית הסמן"
+
+msgid "Rest before the click"
+msgstr "השהיה לפני הלחיצה"
+
+msgid "Right click by holding the left button"
+msgstr "לחיצה ימנית בהחזקת הלחצן השמאלי"
+
+msgid "Hold the button for"
+msgstr "יש להחזיק את הלחצן למשך"
+
+msgid "Flash instead of a sound"
+msgstr "הבזק במקום צליל"
+
+msgid "Window title"
+msgstr "כותרת החלון"
+
+msgid "Whole screen"
+msgstr "כל המסך"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl מראה היכן הסמן"
+
+msgid "Magnify more or less"
+msgstr "חזק יותר וחלש יותר"
+
+msgid "Magnification"
+msgstr "הגדלה"
+
+msgid "It magnifies"
+msgstr "מה מוגדל"
+
+msgid "Around the pointer"
+msgstr "סביב הסמן"
+
+msgid "Follow what is typed"
+msgstr "מעקב אחרי ההקלדה"
+
+msgid "Click"
+msgstr "לחיצה"
+
+msgid "Double click"
+msgstr "לחיצה כפולה"
+
+msgid "Right click"
+msgstr "לחיצה ימנית"
+
+msgid "Drag"
+msgstr "גרירה"
+
+msgid "To another corner"
+msgstr "העברה לפינה אחרת"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "רשת קווית"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "נתונים סלולריים"
+
+msgid "Hotspot"
+msgstr "נקודה חמה"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "מכשירים אחרים מתחברים לאינטרנט דרך המחשב הזה. בינתיים הוא מתנתק מרשת ה־Wi-Fi שלו."
+
+msgid "Connect"
+msgstr "התחברות"
+
+msgid "Disconnect"
+msgstr "ניתוק"
+
+msgid "Forget"
+msgstr "לשכוח"
+
+msgid "Connecting…"
+msgstr "מתחבר…"
+
+msgid "Almost there…"
+msgstr "כמעט מוכן…"
+
+msgid "Hidden network"
+msgstr "רשת מוסתרת"
+
+msgid "Name of the network"
+msgstr "שם הרשת"
+
+msgid "Search again"
+msgstr "חיפוש מחדש"
+
+msgid "Searching…"
+msgstr "מחפש…"
+
+msgid "No internet"
+msgstr "אין אינטרנט"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "המחשב מחובר, אבל הרשת לא מגיעה לאינטרנט."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "הרשת הזאת דורשת קודם להתחבר בדף אינטרנט."
+
+msgid "Open the login page"
+msgstr "פתיחת דף ההתחברות"
+
+msgid "Saved"
+msgstr "שמורה"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "לרשת הזאת אין סיסמה. ייתכן שאחרים בקרבת מקום יוכלו לקרוא את מה שנשלח."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "הרשת הזאת דורשת חשבון של חברה או בית ספר. יש להזין אותו בפרטי הרשת."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "ההגנה של הרשת הזאת מיושנת וקלה לפריצה. אפשר להגדיר אותה רק בפרטי הרשת."
+
+msgid "Network details"
+msgstr "פרטי הרשת"
+
+msgid "The connection did not work. Try again."
+msgstr "החיבור לא הצליח. נא לנסות שוב."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "הרשת דחתה את המחשב הזה. ייתכן שהסיסמה שגויה או שהרשת רחוקה מדי."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "הרשת לא מגיבה. הפעלה מחדש של הנתב יכולה לעזור."
+
+msgid "This network is not nearby any more."
+msgstr "הרשת הזאת כבר לא בקרבת מקום."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "אין לך הרשאה לשנות את זה. יש לפנות למי שאחראי על המחשב הזה."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "שירות הרשת לא מגיב. נא לנסות שוב בעוד רגע."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "אי אפשר לבחור כאן רשתות, כי NetworkManager לא פועל במחשב הזה."
+
+msgid "This computer has no Wi-Fi."
+msgstr "אין Wi-Fi במחשב הזה."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "מקש או מתג במחשב כיבו את ה־Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "בסיסמה יש לפחות 8 תווים."
+
+msgid "No cable"
+msgstr "אין כבל"
+
+msgid "All networks"
+msgstr "כל הרשתות"
+
+msgid "No networks nearby"
+msgstr "אין רשתות בקרבת מקום"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "ה־VPN הזה מבקש את הסיסמה בדרך שאי אפשר להציג כאן. יש לשמור את הסיסמה בפרטי הרשת ואז להפעיל שוב את ה־VPN."
+
+msgid "Private key"
+msgstr "מפתח פרטי"
+
+msgid "Password of the certificate"
+msgstr "סיסמת האישור"
+
+msgid "Show the password"
+msgstr "הצגת הסיסמה"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Back"
+msgstr "חזרה"
+
+msgid "My shortcuts"
+msgstr "קיצורי המקשים שלי"
+
+msgid "New shortcut"
+msgstr "קיצור מקשים חדש"
+
+msgid "Press the new keys"
+msgstr "יש ללחוץ על המקשים החדשים"
+
+msgid "Esc cancels."
+msgstr "Esc מבטל."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "יש לבחור כאן את המקשים המוחזקים, ואז ללחוץ על האחרון."
+
+msgid "Used by: {}"
+msgstr "בשימוש על ידי: {}"
+
+msgid "Take over"
+msgstr "להעביר לכאן"
+
+msgid "Other keys"
+msgstr "מקשים אחרים"
+
+msgid "Use anyway"
+msgstr "להשתמש בכל זאת"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "אפליקציות רבות משתמשות במקשים האלה בעצמן. הן כבר לא יקבלו אותם."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "המקש הזה משמש להקלדה. יש להחזיק איתו את Ctrl, את Alt או את Super."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 עד F12 שייכים למערכת עצמה. הם דרך היציאה כשהמסך נתקע."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "המקשים האלה מחליפים את שפת המקלדת. בדף „מקלדת” יש מקשים אחרים לכך."
+
+msgid "Change"
+msgstr "שינוי"
+
+msgid "Remove"
+msgstr "הסרה"
+
+msgid "Add other keys"
+msgstr "הוספת מקשים אחרים"
+
+msgid "Set back to"
+msgstr "להחזיר אל"
+
+msgid "Set all shortcuts back"
+msgstr "איפוס כל קיצורי המקשים"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "מקשי שולחן העבודה יהיו כמו ביום הראשון. קיצורי המקשים שלך נשארים כשהמקשים שלהם פנויים."
+
+msgid "Open an app"
+msgstr "פתיחת אפליקציה"
+
+msgid "Open a page or turn a switch"
+msgstr "פתיחת דף או הפעלת מתג"
+
+msgid "Such as: firefox --private-window"
+msgstr "למשל: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "אין תוכנה כזאת במחשב הזה."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "הקובץ ~/.config/labwc/rc.xml הוא קובץ משלך, ולכן מה שמשתנה כאן לא תקף."
+
+msgid "Louder"
+msgstr "הגברה"
+
+msgid "Quieter"
+msgstr "הנמכה"
+
+msgid "Sound off or on"
+msgstr "השתקה או ביטולה"
+
+msgid "Play or pause"
+msgstr "ניגון או השהיה"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Next track"
+msgstr "הרצועה הבאה"
+
+msgid "Previous track"
+msgstr "הרצועה הקודמת"
+
+msgid "Brighter screen"
+msgstr "מסך בהיר יותר"
+
+msgid "Darker screen"
+msgstr "מסך כהה יותר"
+
+msgid "Previous window"
+msgstr "החלון הקודם"
+
+msgid "Screenshot of the whole screen"
+msgstr "צילום של כל המסך"
+
+msgid "Show the window put aside"
+msgstr "הצגת החלון שהונח בצד"
+
+msgid "Calculator"
+msgstr "מחשבון"
+
+msgid "Documents"
+msgstr "מסמכים"
+
+msgid "Spreadsheets"
+msgstr "גיליונות אלקטרוניים"
+
+msgid "Presentations"
+msgstr "מצגות"
+
+msgid "Source code"
+msgstr "קוד מקור"
+
+msgid "Files open with"
+msgstr "קבצים נפתחים עם"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "אלה מופעלים בכניסה. כדאי לכבות את מה שלא נחוץ: המחשב יהיה מוכן מהר יותר."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "שולחן העבודה עושה זאת בעצמו, לכן זה נשאר כבוי"
+
+msgid "From the system"
+msgstr "מהמערכת"
+
+msgid "Wait before it starts"
+msgstr "המתנה לפני ההפעלה"
+
+msgid "Start now"
+msgstr "הפעלה עכשיו"
+
+msgid "{} s"
+msgstr "{} שנ׳"
+
+msgid "What is plugged in"
+msgstr "מה מחובר"
+
+msgid "When a USB drive comes"
+msgstr "כשמחברים כונן USB"
+
+msgid "When a memory card comes"
+msgstr "כשמכניסים כרטיס זיכרון"
+
+msgid "When a disc comes"
+msgstr "כשמכניסים תקליטור"
+
+msgid "When a camera comes"
+msgstr "כשמחברים מצלמה"
+
+msgid "When a phone or player comes"
+msgstr "כשמחברים טלפון או נגן"
+
+msgid "Open the folder"
+msgstr "פתיחת התיקייה"
+
+msgid "Do nothing"
+msgstr "לא לעשות דבר"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "זה מחובר. לפתוח אותו?"
+
+msgid "You can take it out now."
+msgstr "עכשיו אפשר להוציא אותו."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "עדיין בשימוש של {}. יש לסגור אותו ולנסות שוב."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "תוכנה עדיין משתמשת בו. יש לסגור את הקבצים שלה ולנסות שוב."
+
+msgid "Please wait, leave it in"
+msgstr "נא להמתין ולא להוציא"
+
+msgid "Locked with a password"
+msgstr "נעול בסיסמה"
+
+msgid "Password for {}"
+msgstr "סיסמה עבור {}"
+
+msgid "It could not be opened."
+msgstr "לא ניתן היה לפתוח אותו."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "לא ניתן היה להוציא אותו. יש להשאיר אותו בפנים ולנסות שוב."
+
+msgid "USB drive"
+msgstr "כונן USB"
+
+msgid "Memory card"
+msgstr "כרטיס זיכרון"
+
+msgid "Disc"
+msgstr "תקליטור"
+
+msgid "Camera"
+msgstr "מצלמה"
+
+msgid "Phone or player"
+msgstr "טלפון או נגן"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Select all"
+msgstr "בחירת הכול"
+
+msgid "New folder"
+msgstr "תיקייה חדשה"
+
+msgid "New document"
+msgstr "מסמך חדש"
+
+msgid "Empty document"
+msgstr "מסמך ריק"
+
+msgid "Sort by"
+msgstr "מיון לפי"
+
+msgid "Kind"
+msgstr "סוג"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Keep the icons sorted"
+msgstr "שמירת הסמלים ממוינים"
+
+msgid "Close the gaps"
+msgstr "סגירת הרווחים"
+
+msgid "Delete forever"
+msgstr "מחיקה לצמיתות"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}” יימחק. אי אפשר לבטל את זה."
+
+msgid "There is no trash for this place."
+msgstr "אין אשפה למקום הזה."
+
+msgid "{} and more: {}"
+msgstr "{} ועוד: {}"
+
+msgid "This name is already there"
+msgstr "השם הזה כבר קיים"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nאם מחליפים, הישן עובר לאשפה."
+
+msgid "Keep both"
+msgstr "לשמור את שניהם"
+
+msgid "Replace"
+msgstr "החלפה"
+
+msgid "Skip"
+msgstr "דילוג"
+
+msgid "Copying…"
+msgstr "מעתיק …"
+
+msgid "Moving…"
+msgstr "מעביר …"
+
+msgid "This did not work"
+msgstr "זה לא הצליח"
+
+msgid "You do not have the right to do this."
+msgstr "אין לך הרשאה לעשות זאת."
+
+msgid "The disk is full."
+msgstr "הדיסק מלא."
+
+msgid "This file or folder is no longer there."
+msgstr "זה כבר לא שם."
+
+msgid "A folder cannot go into itself."
+msgstr "תיקייה לא יכולה להיכנס לתוך עצמה."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "זה לא יכול להיות שם. השם לא יכול להיות ריק או להכיל „/”."
+
+msgid "{} more"
+msgstr "עוד {}"
+
+msgid "Drives and USB sticks"
+msgstr "כוננים והתקני USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "הם מופיעים בשולחן העבודה לצד הקבצים."
+
+msgid "Screen with the icons"
+msgstr "המסך עם הסמלים"
+
+msgid "Show messages with mako"
+msgstr "הצגת הודעות עם mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "מספרים על סמלי התוכנות"
+
+msgid "Do not disturb at set times"
+msgstr "„נא לא להפריע” בשעות קבועות"
+
+msgid "Starts at"
+msgstr "מתחיל ב־"
+
+msgid "Ends at"
+msgstr "מסתיים ב־"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "לא להפריע בזמן שיתוף המסך"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "לא להפריע כשתוכנה ממלאת את המסך"
+
+msgid "Every program that sends something appears here."
+msgstr "כאן מופיעה כל תוכנה ששולחת משהו."
+
+msgid "Allow messages"
+msgstr "לאפשר הודעות"
+
+msgid "Show on the screen"
+msgstr "להציג על המסך"
+
+msgid "Play a sound"
+msgstr "להשמיע צליל"
+
+msgid "Show the text on the lock screen"
+msgstr "להציג את הטקסט במסך הנעילה"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "להופיע גם בזמן „נא לא להפריע”"
+
+msgid "Only in the list"
+msgstr "רק ברשימה"
+
+msgid "Now"
+msgstr "עכשיו"
+
+msgid "{} min ago"
+msgstr "לפני {} דק׳"
+
+msgid "{} h ago"
+msgstr "לפני {} שע׳"
+
+msgid "Remove all"
+msgstr "הסרת הכול"
+
+msgid "Reply"
+msgstr "תשובה"
+
+msgid "Send"
+msgstr "שליחה"
+
+msgid "Louder than 100%"
+msgstr "חזק יותר מ־100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "טוב להקלטות שקטות. אחרות עלולות להישמע צורמות."
+
+msgid "Balance left and right"
+msgstr "איזון שמאל וימין"
+
+msgid "Connector"
+msgstr "מחבר"
+
+msgid "Test the speakers"
+msgstr "בדיקת הרמקולים"
+
+msgid "Front left"
+msgstr "קדמי שמאלי"
+
+msgid "Front right"
+msgstr "קדמי ימני"
+
+msgid "Center"
+msgstr "מרכז"
+
+msgid "Bass speaker"
+msgstr "בס"
+
+msgid "Side left"
+msgstr "צד שמאל"
+
+msgid "Side right"
+msgstr "צד ימין"
+
+msgid "Back left"
+msgstr "אחורי שמאלי"
+
+msgid "Back right"
+msgstr "אחורי ימני"
+
+msgid "What it hears now"
+msgstr "מה נקלט עכשיו"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "איך ההתקן פועל: עם המיקרופון שלו או בלעדיו, או דרך HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "האפליקציות שמנגנות או מקליטות כעת. לחיצה בוחרת התקן אחר לאחת מהן."
+
+msgid "Like all others"
+msgstr "כמו כל השאר"
+
+msgid "The sound system does not answer"
+msgstr "מערכת הקול לא מגיבה"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire לא פועל. בדרך כלל הוא עולה בכניסה, והדף הזה יתעדכן ברגע שיהיה זמין."
+
+msgid "Sound of a notification"
+msgstr "צליל התראה"
+
+msgid "Sound at login"
+msgstr "צליל בכניסה"
+
+msgid "Sound at logout"
+msgstr "צליל ביציאה"
+
+msgid "Sound when plugged in"
+msgstr "צליל בחיבור התקן"
+
+msgid "Sound when pulled out"
+msgstr "צליל בניתוק התקן"
+
+msgid "Sound of an almost empty battery"
+msgstr "צליל סוללה ריקה"
+
+msgid "Sound of a screenshot"
+msgstr "צליל צילום מסך"
+
+msgid "Sound of louder and quieter"
+msgstr "צליל שינוי עוצמת הקול"
+
+msgid "Sound of the timer"
+msgstr "צליל הטיימר"
+
+msgid "Usual sound"
+msgstr "הצליל הרגיל"
+
+msgid "No sound"
+msgstr "ללא צליל"
+
+msgid "Choose a file"
+msgstr "בחירת קובץ"
+
+msgid "{} uses the microphone"
+msgstr "{} משתמש במיקרופון"
+
+msgid "{} uses the camera"
+msgstr "{} משתמש במצלמה"
+
+msgid "Position in the song"
+msgstr "מיקום בשיר"
+
+msgid "Time to think again before the end"
+msgstr "זמן לחשוב שוב לפני הסיום"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "לפני כיבוי, הפעלה מחדש ויציאה. עם 0 זה קורה מיד."
+
+msgid "Shut the computer down?"
+msgstr "לכבות את המחשב?"
+
+msgid "Restart the computer?"
+msgstr "להפעיל את המחשב מחדש?"
+
+msgid "Log out?"
+msgstr "לצאת מהחשבון?"
+
+msgid "By itself in {} s"
+msgstr "מעצמו בעוד {} שנ׳"
+
+msgid "The programs are closing…"
+msgstr "התוכנות נסגרות…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "אלה עדיין פתוחות. ייתכן שיש בהן משהו שלא נשמר."
+
+msgid "Something is still working and asks you to wait."
+msgstr "משהו עדיין עובד ומבקש להמתין."
+
+msgid "Do it anyway"
+msgstr "לבצע בכל זאת"
+
+msgid "Stay"
+msgstr "להישאר"
+
+msgid "Restart into the settings of the firmware"
+msgstr "הפעלה מחדש אל הגדרות הקושחה"
+
+msgid "Restart into {}"
+msgstr "הפעלה מחדש אל {}"
+
+msgid "Copy a report about this computer"
+msgstr "העתקת דוח על המחשב הזה"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "חומרה וגרסאות, בשביל מי שעוזר לך. אין בו שמות, מספרים סידוריים או כתובות."
+
+msgid "Copied"
+msgstr "הועתק"
+
+msgid "Weak"
+msgstr "חלש"
+
+msgid "Fair"
+msgstr "בינוני"
+
+msgid "Good"
+msgstr "טוב"
+
+msgid "Strong"
+msgstr "חזק"
+
+msgid "Touchpad"
+msgstr "משטח מגע"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "כיבוי משטח המגע כשיש עכבר"
+
+msgid "Speed of the touchpad"
+msgstr "מהירות משטח המגע"
+
+msgid "Faster with a quick finger"
+msgstr "מהיר יותר כשהאצבע מהירה"
+
+msgid "Page follows the fingers"
+msgstr "הדף נע עם האצבעות"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "מהירות הגלילה במשטח המגע"
+
+msgid "Scroll with"
+msgstr "גלילה באמצעות"
+
+msgid "Two fingers"
+msgstr "שתי אצבעות"
+
+msgid "Edge of the touchpad"
+msgstr "הקצה"
+
+msgid "Right click on the touchpad"
+msgstr "לחיצה ימנית במשטח המגע"
+
+msgid "In the corner"
+msgstr "בפינה"
+
+msgid "Tap, then hold to drag"
+msgstr "הקשה והחזקה לגרירה"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "הגרירה נמשכת כשהאצבע מתרוממת"
+
+msgid "Distance before dragging starts"
+msgstr "מרחק עד תחילת הגרירה"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "גלילה בתנועה כשהלחצן האמצעי לחוץ"
+
+msgid "The touchscreen is"
+msgstr "מסך המגע הוא"
+
+msgid "Pen and tablet"
+msgstr "עט וטאבלט"
+
+msgid "The pen writes on"
+msgstr "העט כותב על"
+
+msgid "Tablet for the left hand"
+msgstr "טאבלט ליד שמאל"
+
+msgid "Pressure for a thick line"
+msgstr "לחץ לקו עבה"
+
+msgid "Light"
+msgstr "קל"
+
+msgid "Firm"
+msgstr "חזקה"
+
+msgid "Lower button of the pen"
+msgstr "הלחצן התחתון של העט"
+
+msgid "Upper button of the pen"
+msgstr "הלחצן העליון של העט"
+
+msgid "Middle click"
+msgstr "לחיצה אמצעית"
+
+msgid "The pen moves like a mouse"
+msgstr "העט זז כמו עכבר"
+
+msgid "Speed of the pen as a mouse"
+msgstr "מהירות העט כעכבר"
+
+msgid "Unused at the left"
+msgstr "לא בשימוש משמאל"
+
+msgid "Unused at the top"
+msgstr "לא בשימוש למעלה"
+
+msgid "Width in use"
+msgstr "רוחב בשימוש"
+
+msgid "Height in use"
+msgstr "גובה בשימוש"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 מ״מ ברוחב או בגובה מגיע עד קצה הטאבלט."
+
+msgid "Try the pen here"
+msgstr "כאן אפשר לנסות את העט"
+
+msgid "Turn the picture with the computer"
+msgstr "סיבוב התמונה עם המחשב"
+
+msgid "Brightness follows the room"
+msgstr "בהירות לפי האור בחדר"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "בחדר חשוך המסך נעשה כהה יותר, אבל אף פעם לא בהיר יותר ממה שהגדרת."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "לאפשר את התקן ה־Thunderbolt הזה?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "התקן כזה יכול לקרוא את כל מה שבזיכרון. יש לאשר רק התקנים מהימנים."
+
+msgid "Once"
+msgstr "פעם אחת"
+
+msgid "Always"
+msgstr "תמיד"
+
+msgid "Allowed"
+msgstr "מאושר"
+
+msgid "Nothing was plugged in yet"
+msgstr "עדיין לא חובר שום דבר"
+
+msgid "Printing"
+msgstr "מדפיס"
+
+msgid "Waiting to print"
+msgstr "ממתין להדפסה"
+
+msgid "The printer has no paper"
+msgstr "אין נייר במדפסת"
+
+msgid "Paper is stuck in the printer"
+msgstr "נייר תקוע במדפסת"
+
+msgid "The printer has no ink"
+msgstr "אין דיו במדפסת"
+
+msgid "The printer is low on ink"
+msgstr "הדיו במדפסת עומד להיגמר"
+
+msgid "The printer is open"
+msgstr "המדפסת פתוחה"
+
+msgid "The printer does not answer"
+msgstr "המדפסת לא מגיבה"
+
+msgid "The printer needs you"
+msgstr "המדפסת זקוקה לך"
+
+msgid "The printer is paused"
+msgstr "המדפסת מושהית"
+
+msgid "Graphics cards"
+msgstr "כרטיסי מסך"
+
+msgid "Draws the desktop"
+msgstr "מצייר את שולחן העבודה"
+
+msgid "For games and large programs"
+msgstr "למשחקים ולתוכנות גדולות"
+
+msgid "Appointments"
+msgstr "פגישות"
+
+msgid "New appointment"
+msgstr "פגישה חדשה"
+
+msgid "What is it?"
+msgstr "במה מדובר?"
+
+msgid "All day"
+msgstr "כל היום"
+
+msgid "Begins"
+msgstr "התחלה"
+
+msgid "Ends"
+msgstr "סיום"
+
+msgid "Nothing planned"
+msgstr "לא תוכנן דבר"
+
+msgid "Add"
+msgstr "הוספה"
+
+msgid "Remind me of appointments"
+msgstr "תזכורת לפגישות"
+
+msgid "How long before"
+msgstr "כמה זמן לפני"
+
+msgid "Calendars from the web"
+msgstr "לוחות שנה מהאינטרנט"
+
+msgid "Address of a calendar"
+msgstr "כתובת של לוח שנה"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "נקרא פעם בשעה, אבל לא בזמן חיסכון באנרגיה או כשהרשת עולה כסף."
+
+msgid "There is no calendar at this address"
+msgstr "אין לוח שנה בכתובת הזאת"
+
+msgid "Folder with calendars"
+msgstr "תיקייה עם לוחות שנה"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "קבצים שמסתיימים ב־.ics ומונחים בה מוצגים בלוח השנה."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "זה דיסק אחר, ולכן שום דבר בו לא נמחק."
+
+msgid "When not in use"
+msgstr "כשלא בשימוש"
+
+msgid "Under a window"
+msgstr "מתחת לחלון"
+
+msgid "Main screen"
+msgstr "המסך הראשי"
+
+msgid "At the end"
+msgstr "בסוף"
+
+msgid "Size of the bar"
+msgstr "גודל שורת המשימות"
+
+msgid "Arrange the bar"
+msgstr "סידור שורת המשימות"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "יש לבחור חלק, ואז להזיז אותו עם החצים או להסיר אותו."
+
+msgid "Screens with the bar"
+msgstr "מסכים עם שורת המשימות"
+
+msgid "More bars"
+msgstr "שורות נוספות"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "יש לבחור קצה כדי לשנות את השורה שבו, או להוסיף שם שורה."
+
+msgid "Show the bars of"
+msgstr "הצגת השורות של"
+
+msgid "This screen has its own bars"
+msgstr "למסך הזה יש שורות משלו"
+
+msgid "Remove this bar"
+msgstr "הסרת השורה הזאת"
+
+msgid "As on the first day"
+msgstr "כמו ביום הראשון"
+
+msgid "Settings of the bar"
+msgstr "הגדרות שורת המשימות"
+
+msgid "What goes on now"
+msgstr "מה קורה עכשיו"
+
+msgid "Network, sound and battery"
+msgstr "רשת, שמע וסוללה"
+
+msgid "Line"
+msgstr "קו"
+
+msgid "Free space"
+msgstr "מקום ריק"
+
+msgid "Next month"
+msgstr "החודש הבא"
+
+msgid "Previous month"
+msgstr "החודש הקודם"
+
+msgid "Play"
+msgstr "ניגון"
+
+msgid "Forget this group"
+msgstr "לשכוח את הקבוצה הזאת"
+
+msgid "Results"
+msgstr "תוצאות"
+
+msgid "Your own color"
+msgstr "צבע משלך"
+
+msgid "Go to the bar"
+msgstr "מעבר לשורת המשימות"
+
+msgid "Screen reader"
+msgstr "קורא מסך"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "קורא המסך Orca מקריא את מה שמופיע על המסך."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "קורא המסך עדיין לא מותקן. נא להתקין את החבילה „orca”."
+
+msgid "Minimized"
+msgstr "ממוזער"
+
+msgid "Extensions"
+msgstr "הרחבות"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "כל אחת פועלת בחדר סגור ומקבלת רק את מה שאישרת. אם היא נכשלת, שולחן העבודה ממשיך לפעול."
+
+msgid "It was turned off"
+msgstr "היא כובתה"
+
+msgid "It ended with an error"
+msgstr "היא הסתיימה בשגיאה"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "היא זקוקה לחדר סגור, וזה לא אפשרי כאן"
+
+msgid "It sent too much at once"
+msgstr "היא אמרה יותר מדי בבת אחת"
+
+msgid "What it said could not be understood"
+msgstr "לא ניתן להבין את מה שהיא אמרה"
+
+msgid "It no longer answered"
+msgstr "היא הפסיקה להגיב"
+
+msgid "It used too much of the computer"
+msgstr "היא השתמשה ביותר מדי ממשאבי המחשב"
+
+msgid "Install from a file"
+msgstr "התקנה מקובץ"
+
+msgid "Install from a folder"
+msgstr "התקנה מתיקייה"
+
+msgid "It asks for"
+msgstr "היא מבקשת"
+
+msgid "It asks for nothing but to be shown"
+msgstr "היא לא מבקשת דבר מלבד להיות מוצגת"
+
+msgid "Use the internet and the home network"
+msgstr "להשתמש באינטרנט וברשת הביתית"
+
+msgid "Read the folder"
+msgstr "לקרוא את התיקייה"
+
+msgid "Put texts into the clipboard"
+msgstr "להעתיק טקסטים ללוח"
+
+msgid "Start apps and open web pages"
+msgstr "להפעיל אפליקציות ולפתוח דפי אינטרנט"
+
+msgid "Show messages"
+msgstr "להציג הודעות"
+
+msgid "See what you type into the search"
+msgstr "לראות מה מקלידים בחיפוש"
+
+msgid "Read files that you choose for it"
+msgstr "לקרוא קבצים שבוחרים בשבילה"
+
+msgid "Wake up often, which uses the battery"
+msgstr "להתעורר לעתים קרובות, מה שצורך סוללה"
+
+msgid "Things on the desktop"
+msgstr "פריטים בשולחן העבודה"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "אפשר לגרור אותם לאן שרוצים. הנקודות בפינה מראות מה כל אחד יודע לעשות."
+
+msgid "Clock"
+msgstr "שעון"
+
+msgid "Photo frame"
+msgstr "מסגרת תמונה"
+
+msgid "Note"
+msgstr "פתק"
+
+msgid "Calendar"
+msgstr "לוח שנה"
+
+msgid "App on the desktop"
+msgstr "אפליקציה בשולחן העבודה"
+
+msgid "Lock in place"
+msgstr "נעילה במקום"
+
+msgid "With hands"
+msgstr "עם מחוגים"
+
+msgid "Choose a folder"
+msgstr "בחירת תיקייה"
+
+msgid "Write something"
+msgstr "יש לכתוב משהו"
+
+msgid "Weather"
+msgstr "מזג אוויר"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "מזג האוויר בעיר, מתוך Open-Meteo.com. השירות הזה רואה את העיר ואת כתובת האינטרנט שלך. הוא חינמי לשימוש פרטי."
+
+msgid "Town"
+msgstr "עיר"
+
+msgid "Degrees Fahrenheit"
+msgstr "מעלות פרנהייט"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "יש לבחור עיר בהגדרות ההרחבה הזאת"
+
+msgid "Clear sky"
+msgstr "בהיר"
+
+msgid "Partly cloudy"
+msgstr "מעונן חלקית"
+
+msgid "Cloudy"
+msgstr "מעונן"
+
+msgid "Fog"
+msgstr "ערפל"
+
+msgid "Rain"
+msgstr "גשם"
+
+msgid "Snow"
+msgstr "שלג"
+
+msgid "Thunderstorm"
+msgstr "סופת רעמים"
+
+msgid "Wind"
+msgstr "רוח"
+
+msgid "Humidity"
+msgstr "לחות"
+
+msgid "Breaks"
+msgstr "הפסקות"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "מזכיר לקום ולהרחיק את המבט מהמסך"
+
+msgid "Time between breaks"
+msgstr "זמן בין הפסקות"
+
+msgid "Time for a break"
+msgstr "הגיע זמן להפסקה"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "כדאי לקום, להתמתח ולהביט למרחק."
+
+msgid "I had a break"
+msgstr "לקחתי הפסקה"
+
+msgid "World time"
+msgstr "שעון עולמי"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "השעה בערים אחרות. גם החיפוש מכיר את זה: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ערים, מופרדות בפסיקים"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "הגרסה החדשה מבקשת יותר. היא תישאר כבויה עד לאישור."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "המחשב הזה לא יכול ליצור חדרים סגורים, לכן פועלות רק ההרחבות של Plumora. התוכנה bubblewrap חסרה או שאסור לה לפעול."
+
+msgid "It was not installed"
+msgstr "היא לא הותקנה"
+
+msgid "Allow and turn on"
+msgstr "אישור והפעלה"
+
+msgid "Turn off"
+msgstr "כיבוי"
+
+msgid "This link leads out of your visible folders"
+msgstr "הקישור הזה מוביל אל מחוץ לתיקיות הגלויות שלך"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "קודם יש לשנות את שם הקובץ. השם שלו פגום"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "כבר יש כאן הרחבה אחרת בשם הזה. היוצר שלה:"
+
+msgid "Replace it"
+msgstr "להחליף אותה"
+
+msgid "Lock screen"
+msgstr "מסך הנעילה"
+
+msgid "Screensaver"
+msgstr "שומר מסך"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "הוא מופיע כשאף אחד לא משתמש במחשב זמן מה. מקש או הסמן מסיימים אותו."
+
+msgid "Folder with the pictures"
+msgstr "תיקיית התמונות"
+
+msgid "Unlocks without a password within"
+msgstr "נפתח בלי סיסמה למשך"
+
+msgid "Digits"
+msgstr "ספרות"
+
+msgid "Hands"
+msgstr "מחוגים"
+
+msgid "Size of the clock"
+msgstr "גודל השעון"
+
+msgid "Clock with seconds"
+msgstr "שעון עם שניות"
+
+msgid "Date below the clock"
+msgstr "תאריך מתחת לשעון"
+
+msgid "Note for others"
+msgstr "פתק לאחרים"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "כולם יכולים לקרוא אותו כשהמסך נעול, למשל „אחזור בשלוש”."
+
+msgid "Blurred wallpaper"
+msgstr "תמונת רקע מטושטשת"
+
+msgid "What plays, with its buttons"
+msgstr "מה שמתנגן, עם הלחצנים שלו"
+
+msgid "How many messages have come"
+msgstr "כמה הודעות הגיעו"
+
+msgid "Buttons to sleep and shut down"
+msgstr "לחצנים לשינה ולכיבוי"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "שימוש במסך הנעילה הישן (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "המסך לא נעול"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "אף מסך נעילה לא הצליח להיפתח. יש לצאת מהחשבון לפני שעוזבים את המחשב."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "תוקף החשבון הזה פג. יש לפנות למי שאחראי על המחשב."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "אי אפשר לבדוק את הסיסמה כרגע. נא לנסות שוב."
+
+msgid "Switch person"
+msgstr "החלפת משתמש"
+
+msgid "Press again"
+msgstr "יש ללחוץ שוב"
+
+msgid "Mute"
+msgstr "השתקה"
+
+msgid "Shuffle"
+msgstr "סדר אקראי"
+
+msgid "Repeat"
+msgstr "ניגון חוזר"
+
 msgid "It did not work: {}"
 msgstr "זה לא הצליח: {}"
 
@@ -999,9 +2760,6 @@ msgstr "לזה דרושה Undora OS המלאה, החבילה „undora”. כא�
 
 msgid "Install"
 msgstr "התקנה"
-
-msgid "Not now"
-msgstr "לא עכשיו"
 
 msgid "Installing {} …"
 msgstr "מתבצעת התקנה של {} …"
@@ -1086,3 +2844,18 @@ msgstr "מה המערכת אומרת"
 
 msgid "Choose a password first"
 msgstr "יש לבחור קודם סיסמה"
+
+msgid "A picture that is there already"
+msgstr "תמונה שכבר קיימת"
+
+msgid "Take one with the camera"
+msgstr "צילום תמונה במצלמה"
+
+msgid "Look into the camera…"
+msgstr "נא להביט אל המצלמה…"
+
+msgid "Once more"
+msgstr "עוד פעם"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "קורא המסך „Orca” מקריא את מה שמופיע על המסך. הוא עדיין לא מותקן. להתקין אותו?"

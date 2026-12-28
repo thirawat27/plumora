@@ -96,6 +96,7 @@ impl Shell {
                 button(Button::Settings, Word::Settings),
             ],
             is_bad: false,
+            is_silent: device.sort.is_heard(),
         }
     }
 
@@ -164,6 +165,7 @@ impl Shell {
             device: device.id.clone(),
             buttons: again.map(|(button, word)| (button, self.say(word).to_string())).into_iter().collect(),
             is_bad: result.is_err(),
+            is_silent: false,
         })));
     }
 

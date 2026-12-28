@@ -20,9 +20,11 @@ use std::sync::{LazyLock, Mutex};
 use std::time::SystemTime;
 
 mod cells;
+mod silent;
 mod small;
 
 pub use cells::{Cell, Places, arrange_all, follow_name, key_of};
+pub use silent::Again;
 pub use small::make as make_small;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -175,8 +177,9 @@ fn named_folder(text: &str, name: &str, usual: &str, home: &Path) -> Option<Path
     (folder.is_absolute() && folder.components().ne(home.components())).then_some(folder)
 }
 
-/// Everything that stands on the desktop, in the order in which it takes its places.
-pub fn read(languages: &[&str], wanted: &Wanted) -> Vec<Item> {
+/// Everything that stands on the desktop, in the order in which it takes its places. `again` is called when
+/// something answers that had not answered in time.
+pub fn read(languages: &[&str], wanted: &Wanted, again: &silent::Again) -> Vec<Item> {
     let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
     let trash = if files::has_trash() { "user-trash-full" } else { "user-trash" };
     let places: [(bool, &str, PathBuf, Kind, &[&str]); 4] = [
@@ -214,7 +217,7 @@ pub fn read(languages: &[&str], wanted: &Wanted) -> Vec<Item> {
         item.drawn(apps::drawing(&names))
     }));
     if let Some(folder) = folder() {
-        items.extend(files(&folder, languages, wanted.order));
+        items.extend(files(&folder, languages, wanted.order, again));
         items.push(Item::new("/more".into(), None, folder, Kind::More(0)).drawn(apps::drawing(&["folder"])));
     }
     items
@@ -259,21 +262,20 @@ fn unescaped(text: &[u8]) -> Vec<u8> {
     plain
 }
 
-fn files(folder: &Path, languages: &[&str], order: Order) -> Vec<Item> {
+fn files(folder: &Path, languages: &[&str], order: Order, again: &silent::Again) -> Vec<Item> {
     let is_shown = |path: &PathBuf| {
         let name = path.file_name().unwrap_or_default().as_bytes();
         !name.starts_with(b".") && !name.ends_with(b"~")
     };
     let entries = folder.read_dir().into_iter().flatten().flatten();
     let paths: Vec<PathBuf> = entries.map(|entry| entry.path()).filter(is_shown).collect();
+    let (paths, silent) = silent::part(paths, again);
     let facts = known_facts(&paths);
-    let mut items: Vec<Item> = paths
-        .into_iter()
-        .map(|path| {
-            let facts = facts.get(&path).cloned().unwrap_or_default();
-            item(path, &facts, languages)
-        })
-        .collect();
+    let items = paths.into_iter().map(|path| {
+        let facts = facts.get(&path).cloned().unwrap_or_default();
+        item(path, &facts, languages)
+    });
+    let mut items: Vec<Item> = items.chain(silent.into_iter().map(silent_item)).collect();
     sort(&mut items, order);
     items
 }
@@ -305,6 +307,14 @@ fn in_order(name: &str) -> String {
         rest = &rest[end..];
     }
     all + rest
+}
+
+/// Something that leads to a server that does not answer. Whoever asks more about it waits as well.
+fn silent_item(path: PathBuf) -> Item {
+    let mut item =
+        Item::new(key_of(path.file_name().unwrap_or_default()), Some(shown_name(&path)), path, Kind::File);
+    (item.is_link, item.is_lost) = (true, true);
+    item.drawn(apps::drawing(&["text-x-generic"]))
 }
 
 fn item(path: PathBuf, facts: &Facts, languages: &[&str]) -> Item {
@@ -478,9 +488,10 @@ fn read_facts(text: &str) -> HashMap<PathBuf, Facts> {
     all
 }
 
-/// `file:///a%20b` is `/a b`.
+/// `file:///a%20b` is `/a b`, and so is `file://localhost/a%20b`.
 pub fn path_of(address: &str) -> Option<PathBuf> {
-    let text = address.strip_prefix("file://")?.as_bytes();
+    let text = address.strip_prefix("file://")?;
+    let text = text.strip_prefix("localhost").filter(|path| path.starts_with('/')).unwrap_or(text).as_bytes();
     let mut plain = Vec::with_capacity(text.len());
     let mut at = 0;
     while at < text.len() {
@@ -680,6 +691,9 @@ mod tests {
         assert_eq!(address_of(Path::new("/a b")), "file:///a%20b");
         assert_eq!(path_of("file:///100%"), Some("/100%".into()));
         assert_eq!(path_of("trash:///"), None);
+        // Some programs name the computer.
+        assert_eq!(path_of("file://localhost/a%20b"), Some("/a b".into()));
+        assert_eq!(path_of("file://localhosts/a"), Some("localhosts/a".into()));
     }
 
     /// As GIO 2.84 writes it.

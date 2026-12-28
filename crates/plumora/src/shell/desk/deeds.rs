@@ -253,14 +253,16 @@ impl Shell {
         self.help(move |helper| {
             _ = std::fs::create_dir_all(&folder);
             match make(&folder) {
-                Ok(path) => helper.teller.tell(move |shell| {
-                    shell.remember(vec![Step::Made(path.clone())]);
-                    if let Some(cell) = cell {
-                        shell.stand_at(std::slice::from_ref(&path), cell);
-                    }
-                    shell.desk.is_named_next = Some(path);
-                    shell.read_icons();
-                }),
+                Ok(path) => {
+                    helper.teller.tell(move |shell| {
+                        shell.remember(vec![Step::Made(path.clone())]);
+                        if let Some(cell) = cell {
+                            shell.stand_at(std::slice::from_ref(&path), cell);
+                        }
+                        shell.desk.is_named_next = Some(path);
+                        shell.read_icons();
+                    });
+                }
                 Err(error) => helper.tell_failures(&[Failure { path: folder, error }]),
             }
         });
@@ -283,10 +285,12 @@ impl Shell {
                 files::rename(&path, OsStr::new(&name)).map(|step| vec![step])
             };
             match result {
-                Ok(steps) => helper.teller.tell(move |shell| {
-                    shell.remember(steps);
-                    shell.read_icons();
-                }),
+                Ok(steps) => {
+                    helper.teller.tell(move |shell| {
+                        shell.remember(steps);
+                        shell.read_icons();
+                    });
+                }
                 Err(error) => helper.tell_failures(&[Failure { path, error }]),
             }
         });
@@ -449,15 +453,11 @@ impl Helper {
         let text = format!("{name}\n{why}");
         let notice = bus::Notice {
             program: "Plumora",
-            replaces: 0,
             icon: "/usr/share/plumora/notices/warning.svg",
             title: self.say(Word::NotDone),
             text: &text,
-            actions: Vec::new(),
             urgency: 1,
-            category: "",
-            entry: "",
-            stays: false,
+            ..Default::default()
         };
         if let Err(error) = bus::show(&notice) {
             eprintln!("{text}: {error}");
@@ -543,9 +543,14 @@ fn reason(error: &std::io::Error) -> Option<Word> {
         ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem => Word::NoRights,
         ErrorKind::StorageFull | ErrorKind::QuotaExceeded => Word::DiskFull,
         ErrorKind::NotFound => Word::IsGone,
+        // The system says so of a name, such as `a:b` on a stick.
+        ErrorKind::InvalidInput if error.raw_os_error().is_some() => Word::BadName,
         ErrorKind::InvalidInput => Word::IntoItself,
         ErrorKind::InvalidFilename => Word::BadName,
         ErrorKind::AlreadyExists => Word::IsThere,
+        // It has changed while it was copied.
+        ErrorKind::ResourceBusy => Word::StillUsed,
+        ErrorKind::CrossesDevices => Word::OtherDisk,
         _ => return None,
     })
 }
@@ -608,6 +613,16 @@ mod tests {
             let say = |word| Language::new(index).say(word).matches("{}").count();
             assert_eq!([Word::AndMore, Word::DeleteForEverNote, Word::IsThereNote].map(say), [2, 1, 1]);
         }
+    }
+
+    #[test]
+    fn a_name_that_a_disk_cannot_have_is_no_folder_in_itself() {
+        // What the system says when a file called `a:b` goes to a stick.
+        let error = std::io::Error::from_raw_os_error(rustix::io::Errno::INVAL.raw_os_error());
+        assert_eq!(reason(&error), Some(Word::BadName));
+        assert_eq!(reason(&ErrorKind::InvalidInput.into()), Some(Word::IntoItself));
+        assert_eq!(reason(&ErrorKind::ResourceBusy.into()), Some(Word::StillUsed));
+        assert_eq!(reason(&ErrorKind::CrossesDevices.into()), Some(Word::OtherDisk));
     }
 
     #[test]

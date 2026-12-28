@@ -24,7 +24,12 @@ impl Shell {
             let ground = rect(area.min.x, top, area.width(), height);
             if !matches!(
                 card.rows[..],
-                [] | [Row::Looks | Row::Logo | Row::DatePreview | Row::Forms(_) | Row::Networks(_)]
+                [] | [Row::Looks
+                    | Row::Logo
+                    | Row::DatePreview
+                    | Row::BarPreview
+                    | Row::Forms(_)
+                    | Row::Networks(_)]
             ) && !matches!(card.rows[..], [Row::Heading(_) | Row::FindKeys])
             {
                 let color = ui.surface.fill().fade(0.5);
@@ -61,6 +66,7 @@ impl Shell {
             Row::Colors(word, colors, now, act) => self.colors(ui, place, word, &colors, now, act),
             Row::Screens => self.show_screens(ui, place),
             Row::DatePreview => self.date_preview(ui, place),
+            Row::BarPreview => self.bar_preview(ui, place),
             Row::More => self.more(ui, place),
             Row::Below(page) => self.below(ui, place, number, page),
             Row::Forms(act) => self.forms(ui, place, act),
@@ -105,6 +111,11 @@ impl Shell {
             }
             Row::Level(word, part, text) => self.how_full(ui, place, word, part, &text),
             Row::Device(device) => self.show_battery_of(ui, place, &device),
+            Row::PenTest => self.pen_test(ui, place),
+            Row::Thunder(index) => self.show_thunder(ui, place, index),
+            Row::WebCalendar(index) => self.show_web_calendar(ui, place, index),
+            Row::NewCalendar => self.add_calendar(ui, place),
+            Row::CalendarFolder => self.show_calendar_folder(ui, place),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
             Row::Sign(index, name, wanted) => {
                 let sign = self.sign_of(place).shrink(3.0);
@@ -120,6 +131,8 @@ impl Shell {
                 }
             }
             Row::TitleBar => self.title_bar(ui, place),
+            Row::Bars => self.show_bars(ui, place),
+            Row::BarParts(parts) => self.show_bar_parts(ui, place, &parts),
             Row::SpaceName(index) => self.space_name_row(ui, place, index),
             Row::Heading(word) => {
                 let quiet = ui.surface.secondary();
@@ -160,6 +173,7 @@ impl Shell {
             }
             Row::Thing(thing) => self.show_starter(ui, place, number, &thing),
             Row::Sender(sender, rule) => self.show_sender(ui, place, number, &sender, rule),
+            Row::Sound(part) => self.show_sound_row(ui, place, number, part),
         }
     }
 
@@ -231,6 +245,7 @@ impl Shell {
         let drawing = match act {
             Act::Opener(kind) => KINDS.get(kind).map(|kind| kind.picture),
             Act::PluggedIn(sort) => drives::Sort::ALL.get(sort).map(|(sort, _)| sort.picture()),
+            Act::Event(event) => sounds::OF_EVENTS.get(usize::from(event)).map(|(_, drawing)| *drawing),
             _ => None,
         };
         let has_sign = self.reaction_of(act).is_some();
@@ -462,10 +477,15 @@ fn row_height(row: &Row, width: f32) -> f32 {
         }
         Row::Screens => 170.0,
         Row::Networks(height) => *height,
-        Row::DatePreview => Shell::PREVIEW,
+        Row::DatePreview => small::CORNER,
+        Row::BarPreview => small::DESKTOP,
         Row::Forms(_) => Shell::height_of_forms(),
         Row::Logo => 68.0,
+        Row::PenTest => gear::TEST,
+        Row::Sound(part) => part.height(),
         Row::TitleBar => frames::TITLE_ROW,
+        Row::Bars => bars::SCREEN_ROW,
+        Row::BarParts(parts) => bars::height_of_parts(parts, width),
         _ => shortcuts::height(row).unwrap_or(ROW),
     }
 }

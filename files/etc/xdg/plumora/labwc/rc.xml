@@ -25,6 +25,15 @@
     <windowRule identifier="polkit-mate-authentication-agent-1"><action name="ToggleAlwaysOnTop"/></windowRule>
   </windowRules>
   <magnifier><width>640</width><height>360</height><initScale>1.5</initScale><increment>0.5</increment></magnifier>
+  <!-- Where there is nothing of the desktop yet, or not any more, a click opens no menu with a terminal. -->
+  <mouse>
+    <default/>
+    <context name="Root">
+      <mousebind button="Left" action="Press"/>
+      <mousebind button="Right" action="Press"/>
+      <mousebind button="Middle" action="Press"/>
+    </context>
+  </mouse>
   <!-- The keys that people know from Windows. The settings show each of them, and change them for a person. -->
   <keyboard>
     <default/>
@@ -155,5 +164,10 @@
     <keybind key="XF86_KbdBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="plumora keys-brighter"/></keybind>
     <keybind key="XF86_KbdBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="plumora keys-darker"/></keybind>
     <keybind key="XF86_KbdLightOnOff" allowWhenLocked="yes"><action name="Execute" command="plumora keys-light"/></keybind>
+    <!-- Some computers have one key for both, others one for each. -->
+    <keybind key="XF86_TouchpadToggle"><action name="Execute" command="plumora touchpad"/></keybind>
+    <keybind key="XF86_TouchpadOn"><action name="Execute" command="plumora touchpad on"/></keybind>
+    <keybind key="XF86_TouchpadOff"><action name="Execute" command="plumora touchpad off"/></keybind>
+    <keybind key="XF86_RotationLockToggle"><action name="Execute" command="plumora turning"/></keybind>
   </keyboard>
 </labwc_config>

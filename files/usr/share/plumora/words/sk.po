@@ -10,12 +10,6 @@ msgstr "V rade"
 msgid "One at a time"
 msgstr "Po jednom"
 
-msgid "Corner of the screen opens all windows"
-msgstr "Roh obrazovky otvorí všetky okná"
-
-msgid "Move the pointer into the upper left corner."
-msgstr "Prejdite ukazovateľom do ľavého horného rohu."
-
 msgid "Faster pictures in games"
 msgstr "Rýchlejší obraz v hrách"
 
@@ -208,8 +202,8 @@ msgstr "Systémové zvuky"
 msgid "Text size"
 msgstr "Veľkosť textu"
 
-msgid "For the text in programs. To make everything larger, use Display."
-msgstr "Pre text v programoch. Ak chcete zväčšiť všetko, použite Obrazovku."
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Pre pracovnú plochu a text v programoch. Ak chcete zväčšiť všetko, použite položku Obrazovka."
 
 msgid "Pointer size"
 msgstr "Veľkosť ukazovateľa"
@@ -382,8 +376,8 @@ msgstr "Nájsť nastavenie"
 msgid "Wallpaper"
 msgstr "Tapeta"
 
-msgid "Undora"
-msgstr "Undora"
+msgid "Plumora"
+msgstr "Plumora"
 
 msgid "Choose a picture"
 msgstr "Vybrať obrázok"
@@ -526,9 +520,6 @@ msgstr "Farebný rámik"
 msgid "Number of workspaces"
 msgstr "Počet pracovných plôch"
 
-msgid "Swipe with three fingers"
-msgstr "Potiahnutie tromi prstami"
-
 msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
 msgstr "Super+T to mení. Super+šípky posúvajú usporiadané okno, Super+F ho nechá plávať."
 
@@ -637,8 +628,8 @@ msgstr "Na začiatku"
 msgid "In the middle"
 msgstr "V strede"
 
-msgid "Hide it while it is not used"
-msgstr "Skrývať, keď sa nepoužíva"
+msgid "Hide the bar"
+msgstr "Skrývať lištu"
 
 msgid "Move the pointer to the edge of the screen, and it comes back."
 msgstr "Prejdite ukazovateľom k okraju obrazovky a lišta sa vráti."
@@ -991,6 +982,1776 @@ msgstr "Iba v tejto verzii"
 msgid "Only in the file of today"
 msgstr "Iba v dnešnom súbore"
 
+msgid "Font of titles"
+msgstr "Písmo názvov okien"
+
+msgid "Font of documents"
+msgstr "Písmo dokumentov"
+
+msgid "Font of code and the terminal"
+msgstr "Písmo pre kód a terminál"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Otvorený terminál si ponechá písmo, kým neotvoríte nový."
+
+msgid "As in the interface"
+msgstr "Ako v rozhraní"
+
+msgid "Smooth letters"
+msgstr "Vyhladzovať písmo"
+
+msgid "In gray"
+msgstr "V odtieňoch sivej"
+
+msgid "In color"
+msgstr "Farebne"
+
+msgid "Fit letters to the pixels"
+msgstr "Prispôsobiť písmo pixelom"
+
+msgid "Slightly"
+msgstr "Mierne"
+
+msgid "Fully"
+msgstr "Úplne"
+
+msgid "Order of the colors in a pixel"
+msgstr "Poradie farieb v pixeli"
+
+msgid "Kind of movement"
+msgstr "Druh pohybu"
+
+msgid "Calm"
+msgstr "Pokojný"
+
+msgid "Usual"
+msgstr "Bežný"
+
+msgid "Lively"
+msgstr "Živý"
+
+msgid "Speed of movement"
+msgstr "Rýchlosť pohybu"
+
+msgid "Icons"
+msgstr "Ikony"
+
+msgid "Shape of the pointer"
+msgstr "Tvar ukazovateľa"
+
+msgid "Look of programs"
+msgstr "Vzhľad programov"
+
+msgid "Add from a file"
+msgstr "Pridať zo súboru"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikony, ukazovatele a vzhľady programov zabalené ako tar alebo zip."
+
+msgid "Nothing in this file can be added"
+msgstr "V tomto súbore nie je nič, čo by sa dalo pridať"
+
+msgid "Stretched"
+msgstr "Roztiahnutý"
+
+msgid "Side by side"
+msgstr "Vedľa seba"
+
+msgid "Across all screens"
+msgstr "Cez všetky obrazovky"
+
+msgid "Into a second color"
+msgstr "Prechod do druhej farby"
+
+msgid "Second color"
+msgstr "Druhá farba"
+
+msgid "In random order"
+msgstr "V náhodnom poradí"
+
+msgid "Another picture in the evening"
+msgstr "Večer iný obrázok"
+
+msgid "For the screen"
+msgstr "Pre obrazovku"
+
+msgid "All"
+msgstr "Všetky"
+
+msgid "As on all"
+msgstr "Ako na všetkých"
+
+msgid "Save this look as a file"
+msgstr "Uložiť tento vzhľad do súboru"
+
+msgid "Take a look from a file"
+msgstr "Prevziať vzhľad zo súboru"
+
+msgid "Stay awake"
+msgstr "Nezaspávať"
+
+msgid "Dim the screen after"
+msgstr "Stlmiť obrazovku po"
+
+msgid "When nobody is there"
+msgstr "Keď pri počítači nikto nie je"
+
+msgid "Plugged in"
+msgstr "V zásuvke"
+
+msgid "On battery"
+msgstr "Na batérii"
+
+msgid "When the battery is almost empty"
+msgstr "Keď je batéria takmer vybitá"
+
+msgid "Hibernate"
+msgstr "Hibernovať"
+
+msgid "Sleep, then hibernate"
+msgstr "Uspať a potom hibernovať"
+
+msgid "Keyboard light"
+msgstr "Podsvietenie klávesnice"
+
+msgid "Programs in the background"
+msgstr "Programy na pozadí"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programy, napríklad na četovanie, tu ukazujú, že bežia. Čo sa nezmestí, je za šípkou."
+
+msgid "Where each sign stands"
+msgstr "Kde je ktorá ikona"
+
+msgid "On the bar"
+msgstr "Na lište"
+
+msgid "Behind the arrow"
+msgstr "Za šípkou"
+
+msgid "No program shows a sign now"
+msgstr "Žiadny program teraz neukazuje ikonu"
+
+msgid "This program does not answer"
+msgstr "Tento program neodpovedá"
+
+msgid "There is nothing in this menu"
+msgstr "V tejto ponuke nič nie je"
+
+msgid "Places"
+msgstr "Miesta"
+
+msgid "Recent files"
+msgstr "Nedávne súbory"
+
+msgid "Clear this list"
+msgstr "Vymazať tento zoznam"
+
+msgid "Nothing here yet"
+msgstr "Zatiaľ tu nič nie je"
+
+msgid "New"
+msgstr "Nové"
+
+msgid "Add to favorites"
+msgstr "Pridať k obľúbeným"
+
+msgid "Remove from favorites"
+msgstr "Odstrániť z obľúbených"
+
+msgid "Put on the desktop"
+msgstr "Umiestniť na plochu"
+
+msgid "No longer open at login"
+msgstr "Už neotvárať po prihlásení"
+
+msgid "Hide from the menu"
+msgstr "Skryť z ponuky"
+
+msgid "Show in the menu"
+msgstr "Zobraziť v ponuke"
+
+msgid "Hidden apps"
+msgstr "Skryté aplikácie"
+
+msgid "Remove this app"
+msgstr "Odinštalovať túto aplikáciu"
+
+msgid "Open with the other graphics card"
+msgstr "Otvoriť s druhou grafickou kartou"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Icon"
+msgstr "Ikona"
+
+msgid "Command"
+msgstr "Príkaz"
+
+msgid "Category"
+msgstr "Kategória"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Undo all changes"
+msgstr "Vrátiť všetky zmeny"
+
+msgid "Run a command"
+msgstr "Spustiť príkaz"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab ho doplní, Ctrl+Enter ho spustí v termináli."
+
+msgid "There is no program “{}”."
+msgstr "Program „{}“ neexistuje."
+
+msgid "Show in its folder"
+msgstr "Zobraziť v priečinku"
+
+msgid "Open with {}"
+msgstr "Otvoriť v {}"
+
+msgid "Remove from this list"
+msgstr "Odstrániť z tohto zoznamu"
+
+msgid "Width of the start menu"
+msgstr "Šírka ponuky Štart"
+
+msgid "Height of the start menu"
+msgstr "Výška ponuky Štart"
+
+msgid "Columns in the start menu"
+msgstr "Stĺpce v ponuke Štart"
+
+msgid "Icons in the start menu"
+msgstr "Ikony v ponuke Štart"
+
+msgid "Most used apps first"
+msgstr "Najpoužívanejšie aplikácie ako prvé"
+
+msgid "Favorites in the start menu"
+msgstr "Obľúbené v ponuke Štart"
+
+msgid "Categories in the start menu"
+msgstr "Kategórie v ponuke Štart"
+
+msgid "Places in the start menu"
+msgstr "Miesta v ponuke Štart"
+
+msgid "Recent files in the start menu"
+msgstr "Nedávne súbory v ponuke Štart"
+
+msgid "Title bars"
+msgstr "Záhlavia okien"
+
+msgid "Workspaces"
+msgstr "Pracovné plochy"
+
+msgid "Corners and gestures"
+msgstr "Rohy a gestá"
+
+msgid "Order of the buttons"
+msgstr "Poradie tlačidiel"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Vyberte tlačidlo a potom ho posuňte šípkami alebo odstráňte."
+
+msgid "Double click on the title"
+msgstr "Dvojklik na záhlavie"
+
+msgid "Middle click on the title"
+msgstr "Stredné kliknutie na záhlavie"
+
+msgid "Right click on the title"
+msgstr "Pravé kliknutie na záhlavie"
+
+msgid "Wheel on the title"
+msgstr "Koliesko na záhlaví"
+
+msgid "Fill the screen"
+msgstr "Vyplniť obrazovku"
+
+msgid "Roll up"
+msgstr "Zrolovať"
+
+msgid "Minimize"
+msgstr "Minimalizovať"
+
+msgid "Behind the others"
+msgstr "Za ostatné okná"
+
+msgid "Always on top"
+msgstr "Vždy navrchu"
+
+msgid "On all workspaces"
+msgstr "Na všetkých pracovných plochách"
+
+msgid "Menu of the window"
+msgstr "Ponuka okna"
+
+msgid "Move"
+msgstr "Presunúť"
+
+msgid "Change the size"
+msgstr "Zmeniť veľkosť"
+
+msgid "To another workspace"
+msgstr "Na inú pracovnú plochu"
+
+msgid "To the next screen"
+msgstr "Na ďalšiu obrazovku"
+
+msgid "Icon of the program"
+msgstr "Ikona programu"
+
+msgid "Key for moving a window anywhere"
+msgstr "Kláves na presúvanie okna za ktorékoľvek miesto"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Podržte ho a ťahajte: ľavé tlačidlo okno presúva, pravé mení jeho veľkosť."
+
+msgid "Width of the edge for resizing"
+msgstr "Šírka okraja na zmenu veľkosti"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programy sa nemôžu samy dostať do popredia"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Namiesto toho lišta ukáže, ktoré okno vás potrebuje."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab zobrazuje"
+
+msgid "As a list"
+msgstr "Zoznam"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab prechádza všetky pracovné plochy"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab ostáva na tejto obrazovke"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab sa objaví po"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Na lište iba okná tejto pracovnej plochy"
+
+msgid "Names of the workspaces"
+msgstr "Názvy pracovných plôch"
+
+msgid "The first one comes after the last"
+msgstr "Po poslednej nasleduje prvá"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Potiahnutím okna k boku zmeniť pracovnú plochu"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Chvíľu podržte okno pri ľavom alebo pravom okraji obrazovky."
+
+msgid "The corners of the screen do something"
+msgstr "Rohy obrazovky niečo spúšťajú"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Prejdite ukazovateľom do rohu. Kým program vypĺňa obrazovku, nič sa nedeje."
+
+msgid "Corner"
+msgstr "Roh"
+
+msgid "The pointer waits in the corner for"
+msgstr "Ukazovateľ čaká v rohu"
+
+msgid "Gestures on the touchpad"
+msgstr "Gestá na touchpade"
+
+msgid "What the fingers do"
+msgstr "Prsty"
+
+msgid "Swipe left"
+msgstr "Potiahnutie doľava"
+
+msgid "Swipe right"
+msgstr "Potiahnutie doprava"
+
+msgid "Swipe up"
+msgstr "Potiahnutie nahor"
+
+msgid "Swipe down"
+msgstr "Potiahnutie nadol"
+
+msgid "Pinch together"
+msgstr "Stiahnutie prstov"
+
+msgid "Spread apart"
+msgstr "Roztiahnutie prstov"
+
+msgid "Rest and hold"
+msgstr "Priloženie a podržanie"
+
+msgid "Edge of the touchscreen"
+msgstr "Okraj dotykovej obrazovky"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Potiahnite jedným prstom od okraja do obrazovky."
+
+msgid "Show the desktop"
+msgstr "Zobraziť plochu"
+
+msgid "Next workspace"
+msgstr "Ďalšia pracovná plocha"
+
+msgid "Previous workspace"
+msgstr "Predchádzajúca pracovná plocha"
+
+msgid "Add a workspace"
+msgstr "Pridať pracovnú plochu"
+
+msgid "Remove this workspace"
+msgstr "Odstrániť túto pracovnú plochu"
+
+msgid "Sticky keys"
+msgstr "Lepivé klávesy"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt a kláves Windows po jednom stlačení platia pre ďalší kláves. Dve stlačenia ich zamknú, tretie ich uvoľní."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Opýtať sa po piatich stlačeniach klávesu Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Zapnúť lepivé klávesy?"
+
+msgid "Turn on"
+msgstr "Zapnúť"
+
+msgid "Not now"
+msgstr "Teraz nie"
+
+msgid "Do not ask again"
+msgstr "Už sa nepýtať"
+
+msgid "Slow keys"
+msgstr "Pomalé klávesy"
+
+msgid "Hold each key for"
+msgstr "Každý kláves treba držať"
+
+msgid "Ignore repeated presses"
+msgstr "Ignorovať opakované stlačenia"
+
+msgid "Ignore the same key for"
+msgstr "Ignorovať ten istý kláves počas"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Upozorniť na zmenu Caps Lock a Num Lock"
+
+msgid "Sounds for these keys"
+msgstr "Zvuky pre tieto klávesy"
+
+msgid "Move the pointer with the number pad"
+msgstr "Pohybovať ukazovateľom numerickou klávesnicou"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Keď je Num Lock vypnutý: 5 klikne, + klikne dvakrát, 0 podrží a , pustí. / * - vyberajú ľavé, stredné alebo pravé tlačidlo."
+
+msgid "Speed with the number pad"
+msgstr "Rýchlosť pri numerickej klávesnici"
+
+msgid "Time until full speed"
+msgstr "Čas do plnej rýchlosti"
+
+msgid "Click by resting the pointer"
+msgstr "Kliknúť zastavením ukazovateľa"
+
+msgid "Rest before the click"
+msgstr "Doba zastavenia pred kliknutím"
+
+msgid "Right click by holding the left button"
+msgstr "Pravé kliknutie podržaním ľavého tlačidla"
+
+msgid "Hold the button for"
+msgstr "Tlačidlo treba držať"
+
+msgid "Flash instead of a sound"
+msgstr "Bliknutie namiesto zvuku"
+
+msgid "Window title"
+msgstr "Názov okna"
+
+msgid "Whole screen"
+msgstr "Celá obrazovka"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl ukáže, kde je ukazovateľ"
+
+msgid "Magnify more or less"
+msgstr "Silnejšie a slabšie"
+
+msgid "Magnification"
+msgstr "Zväčšenie"
+
+msgid "It magnifies"
+msgstr "Zväčšuje sa"
+
+msgid "Around the pointer"
+msgstr "Okolie ukazovateľa"
+
+msgid "Follow what is typed"
+msgstr "Sledovať písaný text"
+
+msgid "Click"
+msgstr "Kliknutie"
+
+msgid "Double click"
+msgstr "Dvojklik"
+
+msgid "Right click"
+msgstr "Pravé kliknutie"
+
+msgid "Drag"
+msgstr "Ťahanie"
+
+msgid "To another corner"
+msgstr "Do iného rohu"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Káblová sieť"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Mobilné dáta"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Iné zariadenia sa pripájajú na internet cez tento počítač. Ten sa medzitým odpojí od vlastnej siete Wi-Fi."
+
+msgid "Connect"
+msgstr "Pripojiť"
+
+msgid "Disconnect"
+msgstr "Odpojiť"
+
+msgid "Forget"
+msgstr "Zabudnúť"
+
+msgid "Connecting…"
+msgstr "Pripája sa…"
+
+msgid "Almost there…"
+msgstr "Už to bude…"
+
+msgid "Hidden network"
+msgstr "Skrytá sieť"
+
+msgid "Name of the network"
+msgstr "Názov siete"
+
+msgid "Search again"
+msgstr "Hľadať znova"
+
+msgid "Searching…"
+msgstr "Vyhľadáva sa…"
+
+msgid "No internet"
+msgstr "Bez internetu"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Tento počítač je pripojený, ale sieť nemá prístup na internet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Táto sieť chce, aby ste sa najprv prihlásili na webovej stránke."
+
+msgid "Open the login page"
+msgstr "Otvoriť prihlasovaciu stránku"
+
+msgid "Saved"
+msgstr "Uložené"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Táto sieť nemá heslo. Ľudia v okolí môžu vidieť, čo sa posiela."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Táto sieť vyžaduje firemný alebo školský účet. Zadajte ho v podrobnostiach siete."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Ochrana tejto siete je zastaraná a dá sa ľahko prelomiť. Možno ju nastaviť iba v podrobnostiach siete."
+
+msgid "Network details"
+msgstr "Podrobnosti siete"
+
+msgid "The connection did not work. Try again."
+msgstr "Pripojenie sa nepodarilo. Skúste to znova."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Sieť tento počítač odmietla. Heslo môže byť nesprávne alebo je sieť priďaleko."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Sieť neodpovedá. Pomôcť môže reštart smerovača."
+
+msgid "This network is not nearby any more."
+msgstr "Táto sieť už nie je v dosahu."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Toto nemáte povolené meniť. Obráťte sa na správcu tohto počítača."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Sieťová služba neodpovedá. Skúste to o chvíľu znova."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Siete tu nemožno vyberať, pretože v tomto počítači nebeží NetworkManager."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Tento počítač nemá Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Kláves alebo prepínač na počítači vypol Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Heslo má aspoň 8 znakov."
+
+msgid "No cable"
+msgstr "Bez kábla"
+
+msgid "All networks"
+msgstr "Všetky siete"
+
+msgid "No networks nearby"
+msgstr "V okolí nie sú žiadne siete"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Táto VPN si pýta heslo spôsobom, ktorý sa tu nedá zobraziť. Uložte heslo v podrobnostiach siete a potom VPN znova zapnite."
+
+msgid "Private key"
+msgstr "Súkromný kľúč"
+
+msgid "Password of the certificate"
+msgstr "Heslo certifikátu"
+
+msgid "Show the password"
+msgstr "Zobraziť heslo"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Back"
+msgstr "Späť"
+
+msgid "My shortcuts"
+msgstr "Moje skratky"
+
+msgid "New shortcut"
+msgstr "Nová skratka"
+
+msgid "Press the new keys"
+msgstr "Stlačte nové klávesy"
+
+msgid "Esc cancels."
+msgstr "Esc zruší."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Tu vyberte držané klávesy a potom stlačte posledný."
+
+msgid "Used by: {}"
+msgstr "Používa: {}"
+
+msgid "Take over"
+msgstr "Prevziať"
+
+msgid "Other keys"
+msgstr "Iné klávesy"
+
+msgid "Use anyway"
+msgstr "Aj tak použiť"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Mnohé aplikácie používajú tieto klávesy samy. Už ich nedostanú."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Tento kláves slúži na písanie. Držte s ním Ctrl, Alt alebo Super."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 až F12 patria samotnému systému. Sú únikovou cestou, keď obrazovka zamrzne."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Tieto klávesy menia jazyk klávesnice. Iné na to nájdete na stránke Klávesnica."
+
+msgid "Change"
+msgstr "Zmeniť"
+
+msgid "Remove"
+msgstr "Odstrániť"
+
+msgid "Add other keys"
+msgstr "Pridať ďalšie klávesy"
+
+msgid "Set back to"
+msgstr "Obnoviť na"
+
+msgid "Set all shortcuts back"
+msgstr "Obnoviť všetky skratky"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Klávesy plochy budú ako v prvý deň. Moje skratky ostanú tam, kde sú ich klávesy voľné."
+
+msgid "Open an app"
+msgstr "Otvoriť aplikáciu"
+
+msgid "Open a page or turn a switch"
+msgstr "Otvoriť stránku alebo prepnúť prepínač"
+
+msgid "Such as: firefox --private-window"
+msgstr "Napríklad: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Taký program v tomto počítači nie je."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Súbor ~/.config/labwc/rc.xml je váš vlastný, preto zmeny urobené tu neplatia."
+
+msgid "Louder"
+msgstr "Hlasnejšie"
+
+msgid "Quieter"
+msgstr "Tichšie"
+
+msgid "Sound off or on"
+msgstr "Vypnúť alebo zapnúť zvuk"
+
+msgid "Play or pause"
+msgstr "Prehrať alebo pozastaviť"
+
+msgid "Pause"
+msgstr "Pozastaviť"
+
+msgid "Next track"
+msgstr "Ďalšia skladba"
+
+msgid "Previous track"
+msgstr "Predchádzajúca skladba"
+
+msgid "Brighter screen"
+msgstr "Jasnejšia obrazovka"
+
+msgid "Darker screen"
+msgstr "Tmavšia obrazovka"
+
+msgid "Previous window"
+msgstr "Predchádzajúce okno"
+
+msgid "Screenshot of the whole screen"
+msgstr "Snímka celej obrazovky"
+
+msgid "Show the window put aside"
+msgstr "Ukázať odložené okno"
+
+msgid "Calculator"
+msgstr "Kalkulačka"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Spreadsheets"
+msgstr "Tabuľky"
+
+msgid "Presentations"
+msgstr "Prezentácie"
+
+msgid "Source code"
+msgstr "Zdrojový kód"
+
+msgid "Files open with"
+msgstr "Súbory sa otvárajú v"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Tieto sa spúšťajú po prihlásení. Vypnite, čo nepotrebujete: počítač bude skôr pripravený."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Toto robí plocha sama, preto ostáva vypnuté"
+
+msgid "From the system"
+msgstr "Zo systému"
+
+msgid "Wait before it starts"
+msgstr "Počkať pred spustením"
+
+msgid "Start now"
+msgstr "Spustiť teraz"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Pripojené zariadenia"
+
+msgid "When a USB drive comes"
+msgstr "Po pripojení USB disku"
+
+msgid "When a memory card comes"
+msgstr "Po vložení pamäťovej karty"
+
+msgid "When a disc comes"
+msgstr "Po vložení disku"
+
+msgid "When a camera comes"
+msgstr "Po pripojení fotoaparátu"
+
+msgid "When a phone or player comes"
+msgstr "Po pripojení telefónu alebo prehrávača"
+
+msgid "Open the folder"
+msgstr "Otvoriť priečinok"
+
+msgid "Do nothing"
+msgstr "Nič nerobiť"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Zariadenie je pripojené. Chcete ho otvoriť?"
+
+msgid "You can take it out now."
+msgstr "Teraz ho môžete vybrať."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Stále ho používa {}. Zavrite ho a skúste to znova."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Nejaký program ho stále používa. Zavrite jeho súbory a skúste to znova."
+
+msgid "Please wait, leave it in"
+msgstr "Počkajte, zatiaľ nevyberajte"
+
+msgid "Locked with a password"
+msgstr "Zamknuté heslom"
+
+msgid "Password for {}"
+msgstr "Heslo pre {}"
+
+msgid "It could not be opened."
+msgstr "Nepodarilo sa to otvoriť."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Nepodarilo sa to vysunúť. Nechajte to pripojené a skúste to znova."
+
+msgid "USB drive"
+msgstr "USB disk"
+
+msgid "Memory card"
+msgstr "Pamäťová karta"
+
+msgid "Disc"
+msgstr "Optický disk"
+
+msgid "Camera"
+msgstr "Fotoaparát"
+
+msgid "Phone or player"
+msgstr "Telefón alebo prehrávač"
+
+msgid "Cut"
+msgstr "Vystrihnúť"
+
+msgid "Paste"
+msgstr "Prilepiť"
+
+msgid "Select all"
+msgstr "Vybrať všetko"
+
+msgid "New folder"
+msgstr "Nový priečinok"
+
+msgid "New document"
+msgstr "Nový dokument"
+
+msgid "Empty document"
+msgstr "Prázdny dokument"
+
+msgid "Sort by"
+msgstr "Zoradiť podľa"
+
+msgid "Kind"
+msgstr "Typ"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Keep the icons sorted"
+msgstr "Udržiavať ikony zoradené"
+
+msgid "Close the gaps"
+msgstr "Zaplniť medzery"
+
+msgid "Delete forever"
+msgstr "Vymazať natrvalo"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}“ sa vymaže. Toto sa nedá vrátiť späť."
+
+msgid "There is no trash for this place."
+msgstr "Pre toto miesto nie je kôš."
+
+msgid "{} and more: {}"
+msgstr "{} a ďalšie: {}"
+
+msgid "This name is already there"
+msgstr "Tento názov už existuje"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nAk ho nahradíte, starý sa presunie do koša."
+
+msgid "Keep both"
+msgstr "Ponechať oba"
+
+msgid "Replace"
+msgstr "Nahradiť"
+
+msgid "Skip"
+msgstr "Preskočiť"
+
+msgid "Copying…"
+msgstr "Kopíruje sa …"
+
+msgid "Moving…"
+msgstr "Presúva sa …"
+
+msgid "This did not work"
+msgstr "Toto sa nepodarilo"
+
+msgid "You do not have the right to do this."
+msgstr "Na toto nemáte oprávnenie."
+
+msgid "The disk is full."
+msgstr "Disk je plný."
+
+msgid "This file or folder is no longer there."
+msgstr "Už tam nie je."
+
+msgid "A folder cannot go into itself."
+msgstr "Priečinok nemožno vložiť do neho samého."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Toto nemôže byť názov. Nesmie byť prázdny ani obsahovať „/“."
+
+msgid "{} more"
+msgstr "Ďalšie: {}"
+
+msgid "Drives and USB sticks"
+msgstr "Disky a USB kľúče"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Sú na ploche vedľa súborov."
+
+msgid "Screen with the icons"
+msgstr "Obrazovka s ikonami"
+
+msgid "Show messages with mako"
+msgstr "Zobrazovať správy cez mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Čísla na ikonách programov"
+
+msgid "Do not disturb at set times"
+msgstr "Nerušiť v nastavených časoch"
+
+msgid "Starts at"
+msgstr "Začína sa o"
+
+msgid "Ends at"
+msgstr "Končí sa o"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Nerušiť počas zdieľania obrazovky"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Nerušiť, kým program vypĺňa obrazovku"
+
+msgid "Every program that sends something appears here."
+msgstr "Tu sa zobrazí každý program, ktorý niečo pošle."
+
+msgid "Allow messages"
+msgstr "Povoliť správy"
+
+msgid "Show on the screen"
+msgstr "Zobraziť na obrazovke"
+
+msgid "Play a sound"
+msgstr "Prehrať zvuk"
+
+msgid "Show the text on the lock screen"
+msgstr "Zobraziť text na uzamknutej obrazovke"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Zobraziť aj pri režime „Nerušiť“"
+
+msgid "Only in the list"
+msgstr "Iba v zozname"
+
+msgid "Now"
+msgstr "Práve teraz"
+
+msgid "{} min ago"
+msgstr "pred {} min"
+
+msgid "{} h ago"
+msgstr "pred {} h"
+
+msgid "Remove all"
+msgstr "Odstrániť všetko"
+
+msgid "Reply"
+msgstr "Odpovedať"
+
+msgid "Send"
+msgstr "Odoslať"
+
+msgid "Louder than 100%"
+msgstr "Hlasnejšie ako 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Vhodné pre tiché nahrávky. Iné môžu znieť skreslene."
+
+msgid "Balance left and right"
+msgstr "Vyváženie vľavo a vpravo"
+
+msgid "Connector"
+msgstr "Konektor"
+
+msgid "Test the speakers"
+msgstr "Otestovať reproduktory"
+
+msgid "Front left"
+msgstr "Predný ľavý"
+
+msgid "Front right"
+msgstr "Predný pravý"
+
+msgid "Center"
+msgstr "Stredový"
+
+msgid "Bass speaker"
+msgstr "Basový"
+
+msgid "Side left"
+msgstr "Bočný ľavý"
+
+msgid "Side right"
+msgstr "Bočný pravý"
+
+msgid "Back left"
+msgstr "Zadný ľavý"
+
+msgid "Back right"
+msgstr "Zadný pravý"
+
+msgid "What it hears now"
+msgstr "Čo práve počuje"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Ako zariadenie pracuje: s mikrofónom alebo bez neho, či cez HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Aplikácie, ktoré práve prehrávajú alebo nahrávajú. Kliknutím vyberiete pre niektorú iné zariadenie."
+
+msgid "Like all others"
+msgstr "Ako všetky ostatné"
+
+msgid "The sound system does not answer"
+msgstr "Zvuk neodpovedá"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire nebeží. Zvyčajne sa spúšťa po prihlásení a táto stránka sa obnoví, len čo bude k dispozícii."
+
+msgid "Sound of a notification"
+msgstr "Zvuk upozornenia"
+
+msgid "Sound at login"
+msgstr "Zvuk pri prihlásení"
+
+msgid "Sound at logout"
+msgstr "Zvuk pri odhlásení"
+
+msgid "Sound when plugged in"
+msgstr "Zvuk pri pripojení zariadenia"
+
+msgid "Sound when pulled out"
+msgstr "Zvuk pri odpojení zariadenia"
+
+msgid "Sound of an almost empty battery"
+msgstr "Zvuk vybitej batérie"
+
+msgid "Sound of a screenshot"
+msgstr "Zvuk snímky obrazovky"
+
+msgid "Sound of louder and quieter"
+msgstr "Zvuk pri zmene hlasitosti"
+
+msgid "Sound of the timer"
+msgstr "Zvuk časovača"
+
+msgid "Usual sound"
+msgstr "Bežný zvuk"
+
+msgid "No sound"
+msgstr "Bez zvuku"
+
+msgid "Choose a file"
+msgstr "Vybrať súbor"
+
+msgid "{} uses the microphone"
+msgstr "{} používa mikrofón"
+
+msgid "{} uses the camera"
+msgstr "{} používa kameru"
+
+msgid "Position in the song"
+msgstr "Pozícia v skladbe"
+
+msgid "Time to think again before the end"
+msgstr "Čas na rozmyslenie pred ukončením"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Pred vypnutím alebo reštartom počítača a pred odhlásením. Pri hodnote 0 sa to stane hneď."
+
+msgid "Shut the computer down?"
+msgstr "Vypnúť počítač?"
+
+msgid "Restart the computer?"
+msgstr "Reštartovať počítač?"
+
+msgid "Log out?"
+msgstr "Odhlásiť sa?"
+
+msgid "By itself in {} s"
+msgstr "Samo o {} s"
+
+msgid "The programs are closing…"
+msgstr "Programy sa zatvárajú…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Tieto sú ešte otvorené. Môže v nich byť niečo neuložené."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Niečo ešte pracuje a žiada počkať."
+
+msgid "Do it anyway"
+msgstr "Napriek tomu vykonať"
+
+msgid "Stay"
+msgstr "Ostať"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Reštartovať do nastavení firmvéru"
+
+msgid "Restart into {}"
+msgstr "Reštartovať do {}"
+
+msgid "Copy a report about this computer"
+msgstr "Skopírovať správu o tomto počítači"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardvér a verzie pre tých, ktorí vám pomáhajú. Neobsahuje mená, sériové čísla ani adresy."
+
+msgid "Copied"
+msgstr "Skopírované"
+
+msgid "Weak"
+msgstr "Slabé"
+
+msgid "Fair"
+msgstr "Priemerné"
+
+msgid "Good"
+msgstr "Dobré"
+
+msgid "Strong"
+msgstr "Silný"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Vypnúť touchpad, kým je pripojená myš"
+
+msgid "Speed of the touchpad"
+msgstr "Rýchlosť touchpadu"
+
+msgid "Faster with a quick finger"
+msgstr "Rýchlejšie pri rýchlom pohybe prsta"
+
+msgid "Page follows the fingers"
+msgstr "Stránka sleduje prsty"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Rýchlosť posúvania touchpadom"
+
+msgid "Scroll with"
+msgstr "Posúvať pomocou"
+
+msgid "Two fingers"
+msgstr "Dvoch prstov"
+
+msgid "Edge of the touchpad"
+msgstr "Okraja"
+
+msgid "Right click on the touchpad"
+msgstr "Pravé kliknutie na touchpade"
+
+msgid "In the corner"
+msgstr "V rohu"
+
+msgid "Tap, then hold to drag"
+msgstr "Ťuknúť a podržať na ťahanie"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Ťahanie pokračuje aj po zdvihnutí prsta"
+
+msgid "Distance before dragging starts"
+msgstr "Vzdialenosť pred začatím ťahania"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Posúvať pohybom so stlačeným stredným tlačidlom"
+
+msgid "The touchscreen is"
+msgstr "Dotyková obrazovka je"
+
+msgid "Pen and tablet"
+msgstr "Pero a tablet"
+
+msgid "The pen writes on"
+msgstr "Pero píše na"
+
+msgid "Tablet for the left hand"
+msgstr "Tablet pre ľavú ruku"
+
+msgid "Pressure for a thick line"
+msgstr "Tlak pre hrubú čiaru"
+
+msgid "Light"
+msgstr "Slabý"
+
+msgid "Firm"
+msgstr "Silný"
+
+msgid "Lower button of the pen"
+msgstr "Dolné tlačidlo pera"
+
+msgid "Upper button of the pen"
+msgstr "Horné tlačidlo pera"
+
+msgid "Middle click"
+msgstr "Stredné kliknutie"
+
+msgid "The pen moves like a mouse"
+msgstr "Pero sa správa ako myš"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Rýchlosť pera ako myši"
+
+msgid "Unused at the left"
+msgstr "Nevyužité vľavo"
+
+msgid "Unused at the top"
+msgstr "Nevyužité hore"
+
+msgid "Width in use"
+msgstr "Využitá šírka"
+
+msgid "Height in use"
+msgstr "Využitá výška"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm pri šírke alebo výške siaha až po okraj tabletu."
+
+msgid "Try the pen here"
+msgstr "Vyskúšajte si tu pero"
+
+msgid "Turn the picture with the computer"
+msgstr "Otáčať obraz spolu s počítačom"
+
+msgid "Brightness follows the room"
+msgstr "Jas podľa okolitého svetla"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "V tmavej miestnosti sa obrazovka stmaví, ale nikdy nebude jasnejšia, než ste nastavili."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Povoliť toto zariadenie Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Takéto zariadenie môže čítať všetko v pamäti. Povoľte iba to, čomu dôverujete."
+
+msgid "Once"
+msgstr "Raz"
+
+msgid "Always"
+msgstr "Vždy"
+
+msgid "Allowed"
+msgstr "Povolené"
+
+msgid "Nothing was plugged in yet"
+msgstr "Zatiaľ nebolo nič pripojené"
+
+msgid "Printing"
+msgstr "Tlačí sa"
+
+msgid "Waiting to print"
+msgstr "Čaká na tlač"
+
+msgid "The printer has no paper"
+msgstr "V tlačiarni nie je papier"
+
+msgid "Paper is stuck in the printer"
+msgstr "V tlačiarni sa zasekol papier"
+
+msgid "The printer has no ink"
+msgstr "V tlačiarni nie je atrament"
+
+msgid "The printer is low on ink"
+msgstr "V tlačiarni dochádza atrament"
+
+msgid "The printer is open"
+msgstr "Tlačiareň je otvorená"
+
+msgid "The printer does not answer"
+msgstr "Tlačiareň neodpovedá"
+
+msgid "The printer needs you"
+msgstr "Tlačiareň potrebuje vašu pomoc"
+
+msgid "The printer is paused"
+msgstr "Tlačiareň je pozastavená"
+
+msgid "Graphics cards"
+msgstr "Grafické karty"
+
+msgid "Draws the desktop"
+msgstr "Vykresľuje plochu"
+
+msgid "For games and large programs"
+msgstr "Pre hry a veľké programy"
+
+msgid "Appointments"
+msgstr "Udalosti"
+
+msgid "New appointment"
+msgstr "Nová udalosť"
+
+msgid "What is it?"
+msgstr "O čo ide?"
+
+msgid "All day"
+msgstr "Celý deň"
+
+msgid "Begins"
+msgstr "Začiatok"
+
+msgid "Ends"
+msgstr "Koniec"
+
+msgid "Nothing planned"
+msgstr "Nič nie je naplánované"
+
+msgid "Add"
+msgstr "Pridať"
+
+msgid "Remind me of appointments"
+msgstr "Pripomínať mi udalosti"
+
+msgid "How long before"
+msgstr "Ako dlho vopred"
+
+msgid "Calendars from the web"
+msgstr "Kalendáre z webu"
+
+msgid "Address of a calendar"
+msgstr "Adresa kalendára"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Načítava sa raz za hodinu, nie však pri šetrení energie ani tam, kde sa za sieť platí."
+
+msgid "There is no calendar at this address"
+msgstr "Na tejto adrese nie je žiadny kalendár"
+
+msgid "Folder with calendars"
+msgstr "Priečinok s kalendármi"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Súbory s koncovkou .ics, ktoré tam vložíte, sa zobrazia v kalendári."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Toto je iný disk, preto sa z neho nič neodstránilo."
+
+msgid "When not in use"
+msgstr "Keď sa nepoužíva"
+
+msgid "Under a window"
+msgstr "Pod oknom"
+
+msgid "Main screen"
+msgstr "Hlavná obrazovka"
+
+msgid "At the end"
+msgstr "Na konci"
+
+msgid "Size of the bar"
+msgstr "Veľkosť lišty"
+
+msgid "Arrange the bar"
+msgstr "Usporiadať lištu"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Vyberte prvok, potom ho presuňte šípkami alebo odstráňte."
+
+msgid "Screens with the bar"
+msgstr "Obrazovky s lištou"
+
+msgid "More bars"
+msgstr "Ďalšie lišty"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Vyberte okraj, ak chcete zmeniť jeho lištu alebo tam nejakú pridať."
+
+msgid "Show the bars of"
+msgstr "Zobraziť lišty obrazovky"
+
+msgid "This screen has its own bars"
+msgstr "Táto obrazovka má vlastné lišty"
+
+msgid "Remove this bar"
+msgstr "Odstrániť túto lištu"
+
+msgid "As on the first day"
+msgstr "Ako v prvý deň"
+
+msgid "Settings of the bar"
+msgstr "Nastavenia lišty"
+
+msgid "What goes on now"
+msgstr "Čo práve prebieha"
+
+msgid "Network, sound and battery"
+msgstr "Sieť, zvuk a batéria"
+
+msgid "Line"
+msgstr "Oddeľovač"
+
+msgid "Free space"
+msgstr "Voľné miesto"
+
+msgid "Next month"
+msgstr "Ďalší mesiac"
+
+msgid "Previous month"
+msgstr "Predchádzajúci mesiac"
+
+msgid "Play"
+msgstr "Prehrať"
+
+msgid "Forget this group"
+msgstr "Zabudnúť túto skupinu"
+
+msgid "Results"
+msgstr "Výsledky"
+
+msgid "Your own color"
+msgstr "Vlastná farba"
+
+msgid "Go to the bar"
+msgstr "Prejsť na lištu"
+
+msgid "Screen reader"
+msgstr "Čítačka obrazovky"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Čítačka obrazovky Orca číta nahlas, čo je na obrazovke."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Čítačka obrazovky ešte nie je nainštalovaná. Nainštalujte balík „orca“."
+
+msgid "Minimized"
+msgstr "Minimalizované"
+
+msgid "Extensions"
+msgstr "Rozšírenia"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Každé beží v uzavretom priestore a dostane iba to, čo povolíte. Ak zlyhá, plocha funguje ďalej."
+
+msgid "It was turned off"
+msgstr "Bolo vypnuté"
+
+msgid "It ended with an error"
+msgstr "Skončilo sa chybou"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Potrebuje uzavretý priestor, čo tu nie je možné"
+
+msgid "It sent too much at once"
+msgstr "Poslalo toho naraz priveľa"
+
+msgid "What it said could not be understood"
+msgstr "Tomu, čo poslalo, sa nedalo rozumieť"
+
+msgid "It no longer answered"
+msgstr "Prestalo odpovedať"
+
+msgid "It used too much of the computer"
+msgstr "Využívalo príliš veľa prostriedkov počítača"
+
+msgid "Install from a file"
+msgstr "Nainštalovať zo súboru"
+
+msgid "Install from a folder"
+msgstr "Nainštalovať z priečinka"
+
+msgid "It asks for"
+msgstr "Žiada o"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Žiada iba o to, aby sa mohlo zobraziť"
+
+msgid "Use the internet and the home network"
+msgstr "Používať internet a domácu sieť"
+
+msgid "Read the folder"
+msgstr "Čítať priečinok"
+
+msgid "Put texts into the clipboard"
+msgstr "Vkladať texty do schránky"
+
+msgid "Start apps and open web pages"
+msgstr "Spúšťať aplikácie a otvárať webové stránky"
+
+msgid "Show messages"
+msgstr "Zobrazovať správy"
+
+msgid "See what you type into the search"
+msgstr "Vidieť, čo píšete do vyhľadávania"
+
+msgid "Read files that you choose for it"
+msgstr "Čítať súbory, ktoré preň vyberiete"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Často sa prebúdzať, čo míňa batériu"
+
+msgid "Things on the desktop"
+msgstr "Veci na ploche"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Potiahnite ich, kam chcete. Bodky v rohu ukazujú, čo ktorá vec dokáže."
+
+msgid "Clock"
+msgstr "Hodiny"
+
+msgid "Photo frame"
+msgstr "Fotorámik"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "Calendar"
+msgstr "Kalendár"
+
+msgid "App on the desktop"
+msgstr "Aplikácia na ploche"
+
+msgid "Lock in place"
+msgstr "Ukotviť na mieste"
+
+msgid "With hands"
+msgstr "S ručičkami"
+
+msgid "Choose a folder"
+msgstr "Vybrať priečinok"
+
+msgid "Write something"
+msgstr "Napíšte niečo"
+
+msgid "Weather"
+msgstr "Počasie"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Počasie v meste zo služby Open-Meteo.com. Služba vidí mesto a vašu internetovú adresu. Na súkromné použitie je bezplatná."
+
+msgid "Town"
+msgstr "Mesto"
+
+msgid "Degrees Fahrenheit"
+msgstr "Stupne Fahrenheita"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Vyberte mesto v nastaveniach tohto rozšírenia"
+
+msgid "Clear sky"
+msgstr "Jasno"
+
+msgid "Partly cloudy"
+msgstr "Polooblačno"
+
+msgid "Cloudy"
+msgstr "Oblačno"
+
+msgid "Fog"
+msgstr "Hmla"
+
+msgid "Rain"
+msgstr "Dážď"
+
+msgid "Snow"
+msgstr "Sneh"
+
+msgid "Thunderstorm"
+msgstr "Búrka"
+
+msgid "Wind"
+msgstr "Vietor"
+
+msgid "Humidity"
+msgstr "Vlhkosť"
+
+msgid "Breaks"
+msgstr "Prestávky"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Pripomína vám, aby ste vstali a odvrátili zrak od obrazovky"
+
+msgid "Time between breaks"
+msgstr "Čas medzi prestávkami"
+
+msgid "Time for a break"
+msgstr "Čas na prestávku"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Postavte sa, ponaťahujte sa a pozrite sa do diaľky."
+
+msgid "I had a break"
+msgstr "Prestávka už bola"
+
+msgid "World time"
+msgstr "Svetový čas"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Čas v iných mestách. Pozná ho aj vyhľadávanie: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Mestá oddelené čiarkami"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Nová verzia žiada viac. Ostane vypnutá, kým to nepovolíte."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Tento počítač nedokáže vytvoriť uzavreté priestory, preto bežia iba rozšírenia od Plumory. Program bubblewrap chýba alebo nesmie fungovať."
+
+msgid "It was not installed"
+msgstr "Nenainštalovalo sa"
+
+msgid "Allow and turn on"
+msgstr "Povoliť a zapnúť"
+
+msgid "Turn off"
+msgstr "Vypnúť"
+
+msgid "This link leads out of your visible folders"
+msgstr "Tento odkaz vedie mimo vašich viditeľných priečinkov"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Najprv premenujte tento súbor. Jeho názov je poškodený"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Iné rozšírenie s týmto názvom tu už je. Pochádza z"
+
+msgid "Replace it"
+msgstr "Nahradiť ho"
+
+msgid "Lock screen"
+msgstr "Uzamknutá obrazovka"
+
+msgid "Screensaver"
+msgstr "Šetrič obrazovky"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Spustí sa, keď počítač chvíľu nikto nepoužíva. Ukončí ho kláves alebo pohyb ukazovateľa."
+
+msgid "Folder with the pictures"
+msgstr "Priečinok s obrázkami"
+
+msgid "Unlocks without a password within"
+msgstr "Otvorí sa bez hesla počas"
+
+msgid "Digits"
+msgstr "Číslice"
+
+msgid "Hands"
+msgstr "Ručičky"
+
+msgid "Size of the clock"
+msgstr "Veľkosť hodín"
+
+msgid "Clock with seconds"
+msgstr "Hodiny so sekundami"
+
+msgid "Date below the clock"
+msgstr "Dátum pod hodinami"
+
+msgid "Note for others"
+msgstr "Odkaz pre ostatných"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Pri uzamknutej obrazovke si ho môže prečítať každý, napríklad „Vrátim sa o tretej“."
+
+msgid "Blurred wallpaper"
+msgstr "Rozmazaná tapeta"
+
+msgid "What plays, with its buttons"
+msgstr "Čo práve hrá, s tlačidlami"
+
+msgid "How many messages have come"
+msgstr "Koľko správ prišlo"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Tlačidlá na uspanie a vypnutie"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Používať staršiu uzamknutú obrazovku (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Obrazovka nie je zamknutá"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Nepodarilo sa spustiť uzamknutie obrazovky. Skôr než odídete od počítača, odhláste sa."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Platnosť tohto účtu vypršala. Obráťte sa na správcu počítača."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Heslo teraz nemožno overiť. Skúste to znova."
+
+msgid "Switch person"
+msgstr "Prepnúť používateľa"
+
+msgid "Press again"
+msgstr "Stlačte znova"
+
+msgid "Mute"
+msgstr "Vypnúť zvuk"
+
+msgid "Shuffle"
+msgstr "Náhodné poradie"
+
+msgid "Repeat"
+msgstr "Opakovať"
+
 msgid "It did not work: {}"
 msgstr "Nepodarilo sa: {}"
 
@@ -999,9 +2760,6 @@ msgstr "Na to je potrebný celý systém Undora OS, balík „undora“. Tu je n
 
 msgid "Install"
 msgstr "Nainštalovať"
-
-msgid "Not now"
-msgstr "Teraz nie"
 
 msgid "Installing {} …"
 msgstr "Inštaluje sa: {} …"
@@ -1086,3 +2844,18 @@ msgstr "Čo hlási systém"
 
 msgid "Choose a password first"
 msgstr "Najprv zvoľte heslo"
+
+msgid "A picture that is there already"
+msgstr "Obrázok, ktorý tu už je"
+
+msgid "Take one with the camera"
+msgstr "Odfotiť sa kamerou"
+
+msgid "Look into the camera…"
+msgstr "Pozrite sa do kamery…"
+
+msgid "Once more"
+msgstr "Ešte raz"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Čítačka obrazovky „Orca“ číta nahlas, čo je na obrazovke. Ešte nie je nainštalovaná. Nainštalovať ju?"
