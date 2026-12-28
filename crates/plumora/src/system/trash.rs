@@ -12,7 +12,7 @@ pub fn is_old_trash_deleted() -> bool {
 
 /// Deletes what has been in the trash for long, if the person wants that.
 pub fn delete_old_trash() {
-    let Some(trash) = home(".local/share/Trash").filter(|_| is_old_trash_deleted()) else { return };
+    let Some(trash) = crate::files::trash_folder().filter(|_| is_old_trash_deleted()) else { return };
     let today = crate::shell::Now::read().number();
     std::thread::spawn(move || clean_trash(&trash, today));
 }

@@ -293,6 +293,8 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         ("wine" | "wine32", _) => return vec!["wine"],
         // Orca alone has no voice: that is only recommended, and those are not installed here.
         ("orca", Family::Debian) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", Family::Fedora) => return vec!["orca", "speech-dispatcher-espeak-ng"],
+        ("orca", Family::Suse) => return vec!["orca", "speech-dispatcher-module-espeak"],
         ("orca", _) => return vec!["orca", "espeak-ng"],
         _ => {}
     }

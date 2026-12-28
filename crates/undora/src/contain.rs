@@ -370,6 +370,8 @@ fn build(room: &Room) -> Vec<OsString> {
     {
         add(&[&"--ro-bind-try", &folder, &folder]);
     }
+    // On openSUSE the certificates in /etc lead there.
+    add(&[&"--ro-bind-try", &"/var/lib/ca-certificates", &"/var/lib/ca-certificates"]);
     if room.net && room.names.starts_with("/run") {
         add(&[&"--ro-bind", &room.names, &room.names]);
     }

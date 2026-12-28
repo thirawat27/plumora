@@ -60,7 +60,7 @@ sudo pacman -S --needed networkmanager udisks2 gvfs upower power-profiles-daemon
 | Package | What it is for |
 |---|---|
 | `network-manager` (`networkmanager`, `NetworkManager`) | Choosing networks in the panel. `nm-connection-editor` has their details, and `dnsmasq` is needed for a hotspot on Arch, Fedora and openSUSE |
-| `udisks2`, `gvfs` | USB drives, cards and discs, the trash, folders in the network. Phones and cameras need `gvfs-backends` on Debian and Ubuntu, `gvfs-mtp` and `gvfs-gphoto2` on Arch |
+| `udisks2`, `gvfs` | USB drives, cards and discs, the trash, folders in the network. Phones and cameras need `gvfs-backends` on Debian and Ubuntu, `gvfs-mtp` and `gvfs-gphoto2` on Arch and Fedora, `gvfs-backends` and `gvfs-backend-gphoto` on openSUSE |
 | `tumbler` | Small pictures of files |
 | `upower` | The batteries of mouse, headset, phone and UPS |
 | `power-profiles-daemon` | The energy mode: saving, balanced or fast |
