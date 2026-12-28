@@ -23,8 +23,8 @@ All pictures are of the running desktop, in English unless they say something el
 <td width="50%"><img src="docs/screenshots/search.png" alt="The search has the result of a sum"><br>Type to find a program, a file or a setting, or to do a sum</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/panel.png" alt="The control panel, with the calendar"><br>The panel, with the calendar of your language</td>
-<td width="50%"><img src="docs/screenshots/notices.png" alt="Three messages"><br>Messages, each with an icon of its own</td>
+<td width="50%"><img src="docs/screenshots/panel.png" alt="The control panel with what plays and the calendar, with points below days that have appointments"><br>The panel, with the calendar of your language</td>
+<td width="50%"><img src="docs/screenshots/notices.png" alt="Three messages: a chat with buttons for an answer, a new picture, and files that are being copied"><br>Messages, each with an icon of its own, and answers in place</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/screenshots/overview.png" alt="The overview with three windows and four workspaces"><br>All windows at once as they look now, and the workspaces</td>
@@ -35,7 +35,7 @@ All pictures are of the running desktop, in English unless they say something el
 <td width="50%"><img src="docs/screenshots/settings-dark.png" alt="The settings in dark mode with a teal accent"><br>Any color for the accent, here in dark mode</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/settings-bar.png" alt="The settings of the bar"><br>The settings of the bar</td>
+<td width="50%"><img src="docs/screenshots/settings-bar.png" alt="The settings of the bar, with a small view of the screen"><br>The settings of the bar</td>
 <td width="50%"><img src="docs/screenshots/languages.png" alt="The list of languages"><br>The languages, with a search</td>
 </tr>
 <tr>
@@ -43,8 +43,19 @@ All pictures are of the running desktop, in English unless they say something el
 <td width="50%"><img src="docs/screenshots/send.png" alt="A QR code for a file"><br>Send a file to a phone with a QR code</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/lock.png" alt="The lock screen"><br>The lock screen, in your color</td>
+<td width="50%"><img src="docs/screenshots/lock.png" alt="The lock screen with a note, the music and the number of messages"><br>The lock screen, in your color</td>
 <td width="50%"><img src="docs/screenshots/arabic.png" alt="The desktop in Arabic"><br>Languages written from right to left, here Arabic</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/bars.png" alt="A large bar at the left edge and a small one above"><br>Several bars, each with its own size and parts</td>
+<td width="50%"><img src="docs/screenshots/arrange-bar.png" alt="The page on which a bar is arranged"><br>Arrange a bar: its edge, its size and its parts</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/things.png" alt="A photo, a note, two clocks, what plays and a month on the desktop"><br>Clocks, photos, notes and what plays on the desktop</td>
+<td width="50%"><img src="docs/screenshots/extension-ask.png" alt="The weather asks for the internet and to start programs"><br>An extension asks before it is turned on</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/accessibility.png" alt="The settings for accessibility, with a sign above that Shift waits for the next key"><br>Help for seeing, hearing and moving, with a sign for the keys that wait</td>
 </tr>
 </table>
 
