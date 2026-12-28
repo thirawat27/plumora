@@ -3,6 +3,11 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## Unreleased
+
+- In VMware with 3D, programs such as the app store and the installer of Undora OS ended as soon as they opened: labwc could not take
+  what they had drawn with that card. There the processor draws now, as in other virtual machines without 3D
+
 ## 0.1.0
 
 The first release of Plumora with a repository and packages of its own, for Debian 13, Ubuntu 26.04, Arch, Fedora 44 and

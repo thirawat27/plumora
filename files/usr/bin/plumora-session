@@ -70,6 +70,8 @@ export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/
 # processor needs less than half the memory of OpenGL by the processor, and leaves no holes.
 draws_3d() {
     [ -n "$(find /dev/dri -name 'renderD*' 2>/dev/null)" ] || return 1
+    # The card of VMware draws in 3D, but labwc cannot take what programs have drawn with it, and ends them.
+    for card in /sys/bus/pci/drivers/vmwgfx/0*; do [ ! -e "$card" ] || return 1; done
     for features in /sys/bus/virtio/drivers/virtio_gpu/virtio*/features; do
         [ -r "$features" ] || return 0
         # The first bit says whether the host draws in 3D.
