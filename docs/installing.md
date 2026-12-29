@@ -51,7 +51,7 @@ Each release has these files on [its page](https://github.com/thirawat27/plumora
 A package is for the version of the distribution in this table, because our labwc uses the libraries of that version. The one of
 Debian does not fit Ubuntu, and the other way round. Only Debian has a package for ARM.
 
-The packages are not signed. `SHA256SUMS`, on the same page, tells whether a file has arrived whole:
+The files on this page are not signed, but those in [the package sources](#updates) are. `SHA256SUMS`, on the same page, tells whether a file has arrived whole:
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -128,10 +128,69 @@ gtklock locks the screen.
 
 ## Updates
 
-There is no package source yet that brings new versions by itself, except for Debian: that of [Undora
-OS](https://github.com/thirawat27/undora-os/blob/main/docs/installing.md#install-only-the-desktop-on-debian-13) has Plumora
-too. On the others, [the command of the installation](#with-one-command) installs the new version over the old one. Your
-settings stay.
+[The command of the installation](#with-one-command) installs the new version over the old one. Your settings stay.
+
+**By themselves**, with everything else on the computer, come new versions from the package sources. The lists in them are
+signed, and `apt`, `pacman`, `dnf` and `zypper` refuse what does not fit the key. They begin with the first release after 0.2.2;
+until then the addresses below do not exist.
+
+Debian 13; on Ubuntu 26.04 write `resolute` in place of `trixie`:
+
+```sh
+site=https://thirawat27.github.io/plumora/packages
+curl -fsSL $site/plumora.gpg | sudo tee /usr/share/keyrings/plumora.gpg > /dev/null
+curl -fsSL $site/trixie.sources | sudo tee /etc/apt/sources.list.d/plumora.sources
+sudo apt update && sudo apt install plumora
+```
+
+Fedora 44:
+
+```sh
+curl -fsSL https://thirawat27.github.io/plumora/packages/fedora44.repo | sudo tee /etc/yum.repos.d/plumora.repo
+sudo dnf install plumora
+```
+
+openSUSE Tumbleweed:
+
+```sh
+sudo zypper addrepo https://thirawat27.github.io/plumora/packages/tumbleweed.repo
+sudo zypper install plumora
+```
+
+Arch:
+
+```sh
+curl -fsSLO https://thirawat27.github.io/plumora/packages/plumora.asc
+gpg --show-keys plumora.asc
+sudo pacman-key --add plumora.asc
+sudo pacman-key --lsign-key FINGERPRINT
+printf '[plumora]\nServer = https://thirawat27.github.io/plumora/packages/arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu plumora
+```
+
+`FINGERPRINT` is the long number that `gpg --show-keys` shows. `dnf` and `zypper` show it too, and ask whether you trust it.
+
+### The key of the sources
+
+This part is for the owner of the project. Whoever has the secret key can put any program on every computer that uses the
+sources, so it is made on a computer of the owner and never written into the repository.
+
+```sh
+export GNUPGHOME=$(mktemp -d)
+gpg --batch --passphrase '' --quick-generate-key "Plumora packages" ed25519 sign 3y
+gpg --armor --export-secret-keys > plumora-secret.asc
+```
+
+1. Keep two copies of `plumora-secret.asc` where no network is, such as on two USB drives, together with the file for taking the
+   key back that gpg has made in `$GNUPGHOME/openpgp-revocs.d`.
+2. On GitHub, open Settings, Environments, `github-pages`, and add the secret `PACKAGE_KEY` with the text of the file. There, and
+   not among the secrets of the repository, only the main branch can read it.
+3. Delete the file and the folder `$GNUPGHOME` from the computer.
+4. Start the workflow "Web page" by hand, or publish a release.
+
+Before the three years are over, `gpg --quick-set-expire` gives the key more time, and everybody has to fetch the public part again.
+If the secret key was lost to somebody else, take it back, make another one and say so in the release: every computer then needs
+the new key by hand.
 
 ## Go back
 
