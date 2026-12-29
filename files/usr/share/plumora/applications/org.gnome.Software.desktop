@@ -94,6 +94,7 @@ Name[af]=Winkel
 Name[fy]=Winkel
 Name[mt]=Ħanut
 Name[eo]=Programejo
+Name[an]=Botiga
 Icon=org.gnome.Software
 Exec=gnome-software
 Categories=PackageManager;

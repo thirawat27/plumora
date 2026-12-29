@@ -94,6 +94,7 @@ Name[af]=Skandeerder
 Name[fy]=Scanner
 Name[mt]=Skener
 Name[eo]=Skanilo
+Name[an]=Escáner
 Icon=org.gnome.SimpleScan
 Exec=simple-scan
 Categories=Graphics;Scanning;

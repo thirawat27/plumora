@@ -96,6 +96,7 @@
 	<name xml:lang="fy">Hjir in terminal iepenje</name>
 	<name xml:lang="mt">Iftaħ terminal hawn</name>
 	<name xml:lang="eo">Malfermi terminalon ĉi tie</name>
+	<name xml:lang="an">Ubrir un terminal aquí</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
 	<description></description>
@@ -200,6 +201,7 @@
 	<name xml:lang="fy">Eardere ferzjes</name>
 	<name xml:lang="mt">Verżjonijiet preċedenti</name>
 	<name xml:lang="eo">Pli fruaj versioj</name>
+	<name xml:lang="an">Versions anteriors</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
 	<description></description>
@@ -308,6 +310,7 @@
 	<name xml:lang="fy">Nei in tillefoan stjoere</name>
 	<name xml:lang="mt">Ibgħat lil telefown</name>
 	<name xml:lang="eo">Sendi al telefono</name>
+	<name xml:lang="an">Ninviar ta un telefono</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>
 	<description></description>

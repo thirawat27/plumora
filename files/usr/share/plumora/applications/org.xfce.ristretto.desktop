@@ -94,6 +94,7 @@ Name[af]=Prente
 Name[fy]=Ofbyldingen
 Name[mt]=Stampi
 Name[eo]=Bildoj
+Name[an]=Imáchens
 Icon=org.xfce.ristretto
 Exec=ristretto
 Categories=Graphics;

@@ -94,6 +94,7 @@ Name[af]=Terminaal
 Name[fy]=Terminal
 Name[mt]=Terminal
 Name[eo]=Terminalo
+Name[an]=Terminal
 Icon=foot
 Exec=foot
 Categories=System;TerminalEmulator;

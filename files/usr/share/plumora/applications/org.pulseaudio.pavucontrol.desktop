@@ -94,6 +94,7 @@ Name[af]=Klank
 Name[fy]=Lûd
 Name[mt]=Ħoss
 Name[eo]=Sono
+Name[an]=Soniu
 Icon=multimedia-volume-control
 Exec=pavucontrol
 Categories=Settings;Audio;System;

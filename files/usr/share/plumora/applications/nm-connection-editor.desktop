@@ -94,6 +94,7 @@ Name[af]=Netwerk
 Name[fy]=Netwurk
 Name[mt]=Netwerk
 Name[eo]=Reto
+Name[an]=Ret
 Icon=preferences-system-network
 Exec=nm-connection-editor
 Categories=Settings;Network;

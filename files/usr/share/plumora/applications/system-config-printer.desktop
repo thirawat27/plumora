@@ -94,6 +94,7 @@ Name[af]=Drukkers
 Name[fy]=Printers
 Name[mt]=Printers
 Name[eo]=Printiloj
+Name[an]=Impresoras
 Icon=printer
 Exec=system-config-printer
 Categories=Settings;

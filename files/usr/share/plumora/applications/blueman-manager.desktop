@@ -94,6 +94,7 @@ Name[af]=Bluetooth-toestelle
 Name[fy]=Bluetooth-apparaten
 Name[mt]=Apparati Bluetooth
 Name[eo]=Bluetooth-aparatoj
+Name[an]=Dispositivos Bluetooth
 Icon=blueman
 Exec=blueman-manager
 Categories=Settings;
