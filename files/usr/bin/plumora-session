@@ -80,12 +80,17 @@ draws_3d() {
     return 1
 }
 draws_3d || export WLR_RENDERER="${WLR_RENDERER:-pixman}"
-# HDR is drawn with Vulkan, which not every card can do for labwc. autostart removes this mark, so it is only
-# still there if the last session did not come up with Vulkan: then HDR goes off again, and nobody is locked out.
-style=$HOME/.config/plumora/style tried=${XDG_STATE_HOME:-$HOME/.local/state}/plumora/hdr-tried
-if [ "${1:-}" != login ] && [ -z "${WLR_RENDERER:-}" ] && grep -qx hdr=yes "$style" 2>/dev/null; then
+# HDR and the color profiles are drawn with Vulkan, which not every card can do for labwc. autostart removes this mark,
+# so it is only still there if the last session did not come up with Vulkan: then both go off again, and nobody is
+# locked out. A profile is a copy, and the file from which it came stays.
+own=${XDG_CONFIG_HOME:-$HOME/.config}/plumora tried=${XDG_STATE_HOME:-$HOME/.local/state}/plumora/vulkan-tried
+needs_vulkan() {
+    grep -qx hdr=yes "$own/style" 2>/dev/null || ls "$own"/profiles/*.icc >/dev/null 2>&1
+}
+if [ "${1:-}" != login ] && [ -z "${WLR_RENDERER:-}" ] && needs_vulkan; then
     if [ -e "$tried" ]; then
-        sed -i 's/^hdr=yes$/hdr=no/' "$style" && rm -f "$tried"
+        [ ! -e "$own/style" ] || sed -i 's/^hdr=yes$/hdr=no/' "$own/style"
+        rm -f "$own"/profiles/*.icc "$tried"
     elif mkdir -p "${tried%/*}" && : > "$tried"; then
         export WLR_RENDERER=vulkan
     fi
