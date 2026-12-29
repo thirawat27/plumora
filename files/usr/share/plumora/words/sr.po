@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sr\n"
 
+msgid "Use this computer from another one"
+msgstr "Користи овај рачунар са другог"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Повежите се VNC програмом који уме да шифрује, на пример TigerVNC. Укључите ово само у мрежама којима верујете."
+
+msgid "Address"
+msgstr "Адреса"
+
+msgid "User name"
+msgstr "Корисничко име"
+
+msgid "New password"
+msgstr "Нова лозинка"
+
+msgid "Used from another computer"
+msgstr "Користи се са другог рачунара"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "За ово је потребан пакет „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Сервер календара"
+
+msgid "Address of the server"
+msgstr "Адреса сервера"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "За Nextcloud и друге сервере са CalDAV-ом. Тамо се могу чувати и нове обавезе, а лозинка се чува у вашем привеску за кључеве."
+
+msgid "New appointments go to"
+msgstr "Нове обавезе се чувају на"
+
+msgid "This computer"
+msgstr "Овај рачунар"
+
+msgid "Change appointment"
+msgstr "Промени обавезу"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Ова обавеза је у међувремену промењена на другом месту."
+
+msgid "Keep mine"
+msgstr "Задржи моју"
+
+msgid "Keep the other one"
+msgstr "Задржи ону другу"
+
+msgid "It could not be sent to the server."
+msgstr "Слање на сервер није успело."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Сервер, име или лозинка нису исправни."
+
+msgid "Color profile"
+msgstr "Профил боја"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC профил приказује боје на овом екрану онако како треба да изгледају. Важи од следеће пријаве, и не заједно са HDR-ом."
+
 msgid "In a row"
 msgstr "У низу"
 
@@ -459,6 +519,9 @@ msgstr "Бриши смеће после 30 дана"
 
 msgid "Variable refresh rate"
 msgstr "Променљиво освежавање"
+
+msgid "HDR from the next login"
+msgstr "HDR од следеће пријаве"
 
 msgid "Log me in without a password"
 msgstr "Пријава без лозинке"
