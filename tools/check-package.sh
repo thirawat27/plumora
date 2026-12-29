@@ -117,6 +117,9 @@ for file in default/locale default/keyboard locale.conf vconsole.conf X11/xorg.c
 done
 mv /tmp/ours "$labwc"
 
+# A terminal that does not know one of its settings opens with a red line.
+said=$(foot --config=/etc/xdg/plumora/foot/foot.ini --check-config 2>&1) || fail "foot does not take its settings: $said"
+
 quiet drop
 shot /tmp/after
 
