@@ -17,6 +17,7 @@ pub mod pipes;
 pub mod plugged;
 mod pointers;
 pub mod prints;
+mod profiles;
 pub mod programs;
 mod screens;
 pub mod seat;
@@ -33,6 +34,7 @@ pub mod zone;
 
 pub use hands::{Hands, INPUT, known_layouts};
 pub use pointers::Pointers;
+pub use profiles::{choose_profile, chosen_profiles, name_of as name_of_profile, profiles};
 #[cfg(test)]
 pub use screens::Mode;
 pub use screens::{Screen, keep_screens, restore_screens, screens, set_screens, wake_screens};
