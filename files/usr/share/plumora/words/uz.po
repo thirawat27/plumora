@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: uz\n"
 
+msgid "Use this computer from another one"
+msgstr "Bu kompyuterdan boshqasi orqali foydalanish"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC kabi shifrlay oladigan VNC dasturi bilan ulaning. Buni faqat o‘zingiz ishonadigan tarmoqlarda yoqing."
+
+msgid "Address"
+msgstr "Manzil"
+
+msgid "User name"
+msgstr "Foydalanuvchi nomi"
+
+msgid "New password"
+msgstr "Yangi parol"
+
+msgid "Used from another computer"
+msgstr "Boshqa kompyuterdan foydalanilmoqda"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Buning uchun «wayvnc» paketi kerak."
+
+msgid "Calendar server"
+msgstr "Taqvim serveri"
+
+msgid "Address of the server"
+msgstr "Server manzili"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud va CalDAV bilan ishlaydigan boshqa serverlar uchun. Yangi uchrashuvlarni ham o‘sha yerda saqlash mumkin, parol esa kalitlar to‘plamingizda saqlanadi."
+
+msgid "New appointments go to"
+msgstr "Yangi uchrashuvlar saqlanadigan joy"
+
+msgid "This computer"
+msgstr "Shu kompyuter"
+
+msgid "Change appointment"
+msgstr "Uchrashuvni o‘zgartirish"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Bu uchrashuv shu orada boshqa joyda o‘zgartirilgan."
+
+msgid "Keep mine"
+msgstr "Menikini qoldirish"
+
+msgid "Keep the other one"
+msgstr "Boshqasini qoldirish"
+
+msgid "It could not be sent to the server."
+msgstr "Serverga yuborib bo‘lmadi."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Server, nom yoki parol noto‘g‘ri."
+
+msgid "Color profile"
+msgstr "Rang profili"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC profili bu ekranda ranglarni asl holidagidek ko‘rsatadi. U keyingi kirishdan boshlab amal qiladi va HDR bilan birga ishlamaydi."
+
 msgid "In a row"
 msgstr "Qatorda"
 
@@ -459,6 +519,9 @@ msgstr "Chiqindilarni 30 kundan so‘ng o‘chirish"
 
 msgid "Variable refresh rate"
 msgstr "O‘zgaruvchan yangilanish chastotasi"
+
+msgid "HDR from the next login"
+msgstr "Keyingi kirishdan boshlab HDR"
 
 msgid "Log me in without a password"
 msgstr "Parolsiz kirish"
