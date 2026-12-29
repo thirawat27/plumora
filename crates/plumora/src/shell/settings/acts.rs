@@ -68,24 +68,7 @@ impl Shell {
                 self.ask_right(&["pkexec", "undora", "as-admin", "ai", "level", ai::LEVELS[index]])
             }
             Act::Accent | Act::PointerColor | Act::Ground | Act::GroundEnd => {
-                let (offered, now) = match act {
-                    Act::Accent => (&ACCENTS, &mut self.style.accent),
-                    Act::Ground => (&GROUNDS, self.style.ground.get_or_insert(GROUNDS[0])),
-                    Act::GroundEnd => (&GROUNDS, &mut self.style.ground_end),
-                    _ => (&POINTERS, &mut self.style.pointer),
-                };
-                match offered.get(index) {
-                    Some(color) => {
-                        *now = *color;
-                        self.style.accent_of_picture &= act != Act::Accent;
-                        self.later(act);
-                    }
-                    None => {
-                        self.settings.color = Color::hex(*now).to_hsv();
-                        self.settings.color_name = write_color(*now);
-                        self.settings.list = Some(act);
-                    }
-                }
+                self.choose_offered_color(act, index)
             }
             // Of one screen: as on all, ours, or a picture.
             Act::Picture if self.paper_of().is_some() && index < 2 => {
@@ -192,17 +175,7 @@ impl Shell {
             Act::UseScreen => self.change_screen(|screen| screen.on = !screen.on),
             Act::Mode => self.change_screen(|screen| screen.mode = screen.modes.get(index).copied()),
             Act::Turn => self.change_screen(|screen| screen.turn = index),
-            Act::Order => {
-                let last = self.settings.screens.iter().filter(|screen| screen.on).count().saturating_sub(1);
-                let now = self.settings.screen;
-                let next = if index == 0 { now.saturating_sub(1) } else { (now + 1).min(last) };
-                if next != now && now <= last {
-                    let before = self.settings.screens.clone();
-                    self.settings.screens.swap(now, next);
-                    self.settings.screen = next;
-                    self.show_new_screens(before);
-                }
-            }
+            Act::Order => self.move_screen(index),
             Act::Mirror => self.mirror(),
             Act::TouchScreen | Act::PenScreen => self.choose_screen(act, index),
             Act::Key(key) => {
@@ -226,35 +199,8 @@ impl Shell {
                     self.set_critical(place);
                 }
             }
-            Act::Opener(kind) => {
-                let Some(doers) = self.settings.openers.get_mut(kind) else { return };
-                let Some(id) = doers.all.get(index).cloned() else { return };
-                doers.now = Some(id.clone());
-                // It writes a list for every type of file. Another choice in the meantime counts more.
-                let lane = format!("opener {}", KINDS[kind].name);
-                self.worker.ask(
-                    &lane,
-                    move || set_doer(kind, &id),
-                    move |shell, doers| {
-                        if let Some(known) = shell.settings.openers.get_mut(kind) {
-                            *known = doers;
-                        }
-                    },
-                );
-            }
-            Act::PluggedIn(sort) => {
-                let way = match index {
-                    0 => Plugged::Ask,
-                    1 => Plugged::Open,
-                    2 => Plugged::Nothing,
-                    _ => match self.apps.get(index - 3) {
-                        Some(app) => Plugged::Program(app.id.clone()),
-                        None => return,
-                    },
-                };
-                self.settings.plugged_in[sort] = way;
-                drives::keep_choices(&self.settings.plugged_in);
-            }
+            Act::Opener(kind) => self.choose_opener(kind, index),
+            Act::PluggedIn(sort) => self.choose_plugged(sort, index),
             Act::Phones => self.connect_phones(self.settings.phones != Some(true)),
             Act::AutoTime => {
                 let on = !self.settings.auto_time;
@@ -273,14 +219,7 @@ impl Shell {
                 let way = if self.settings.firewall { "off" } else { "on" };
                 self.ask_right(&["pkexec", "undora", "as-admin", "firewall", way]);
             }
-            Act::Recent => {
-                self.settings.recent = !self.settings.recent;
-                let value = if self.settings.recent { "true" } else { "false" };
-                run(&["gsettings", "set", PRIVACY, "remember-recent-files", value]);
-                if !self.settings.recent {
-                    self.forget_files(None);
-                }
-            }
+            Act::Recent => self.toggle_recent(),
             Act::Board => self.toggle_board(),
             Act::Corner(_) | Act::Gesture(_) | Act::TouchEdge(_) => self.take_reaction(act, index),
             Act::SenderPart(part) => self.change_sender(part),
@@ -300,6 +239,84 @@ impl Shell {
             }
             // The others are slid.
             _ => self.choose_sound(act, index),
+        }
+    }
+
+    /// One of the offered colors, or the way to a color of their own.
+    fn choose_offered_color(&mut self, act: Act, index: usize) {
+        let (offered, now) = match act {
+            Act::Accent => (&ACCENTS, &mut self.style.accent),
+            Act::Ground => (&GROUNDS, self.style.ground.get_or_insert(GROUNDS[0])),
+            Act::GroundEnd => (&GROUNDS, &mut self.style.ground_end),
+            _ => (&POINTERS, &mut self.style.pointer),
+        };
+        match offered.get(index) {
+            Some(color) => {
+                *now = *color;
+                self.style.accent_of_picture &= act != Act::Accent;
+                self.later(act);
+            }
+            None => {
+                self.settings.color = Color::hex(*now).to_hsv();
+                self.settings.color_name = write_color(*now);
+                self.settings.list = Some(act);
+            }
+        }
+    }
+
+    /// Puts the screen one place further to the front or to the back.
+    fn move_screen(&mut self, index: usize) {
+        let last = self.settings.screens.iter().filter(|screen| screen.on).count().saturating_sub(1);
+        let now = self.settings.screen;
+        let next = if index == 0 { now.saturating_sub(1) } else { (now + 1).min(last) };
+        if next != now && now <= last {
+            let before = self.settings.screens.clone();
+            self.settings.screens.swap(now, next);
+            self.settings.screen = next;
+            self.show_new_screens(before);
+        }
+    }
+
+    /// The program that opens a kind of files.
+    fn choose_opener(&mut self, kind: usize, index: usize) {
+        let Some(doers) = self.settings.openers.get_mut(kind) else { return };
+        let Some(id) = doers.all.get(index).cloned() else { return };
+        doers.now = Some(id.clone());
+        // It writes a list for every type of file. Another choice in the meantime counts more.
+        let lane = format!("opener {}", KINDS[kind].name);
+        self.worker.ask(
+            &lane,
+            move || set_doer(kind, &id),
+            move |shell, doers| {
+                if let Some(known) = shell.settings.openers.get_mut(kind) {
+                    *known = doers;
+                }
+            },
+        );
+    }
+
+    /// What happens when something of this sort is plugged in.
+    fn choose_plugged(&mut self, sort: usize, index: usize) {
+        let way = match index {
+            0 => Plugged::Ask,
+            1 => Plugged::Open,
+            2 => Plugged::Nothing,
+            _ => match self.apps.get(index - 3) {
+                Some(app) => Plugged::Program(app.id.clone()),
+                None => return,
+            },
+        };
+        self.settings.plugged_in[sort] = way;
+        drives::keep_choices(&self.settings.plugged_in);
+    }
+
+    /// Whether programs remember the files that were open. Without that, those of before are forgotten too.
+    fn toggle_recent(&mut self) {
+        self.settings.recent = !self.settings.recent;
+        let value = if self.settings.recent { "true" } else { "false" };
+        run(&["gsettings", "set", PRIVACY, "remember-recent-files", value]);
+        if !self.settings.recent {
+            self.forget_files(None);
         }
     }
 
