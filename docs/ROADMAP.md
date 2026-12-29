@@ -32,7 +32,7 @@ missed here:
 | Devices | Touchpad, pen, touchscreen, sensors, Thunderbolt, the queue of the printer, the second graphics card |
 | Help | A screen reader, sticky and slow keys, clicks by resting, a pointer moved by the number pad, a flash for sounds, a magnifier of the whole screen |
 | Extensions | Programs in a closed room that add to the bar, the panel, the search, the menu of files and the desktop. [How to write one](extensions.md) |
-| Languages | 62, of which 48 were translated by a machine |
+| Languages | 128, of which 114 were translated by a machine |
 
 [The desktop](desktop.md) describes all of it, and [the changes](../CHANGELOG.md) list it one by one. [The
 design](superpowers/specs/2026-12-27-plumora-next-design.md) of 0.1 has goals that can be measured. Those that are not
@@ -46,7 +46,7 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 - **A real computer.** Everything was tried in virtual machines and in sessions without a screen. Nothing is known about
   graphics cards, about sleeping and waking up, or about lost pictures. Touchpads, pens, Bluetooth, Wi-Fi, Thunderbolt,
   sensors and batteries were imitated or not there.
-- **People.** Nobody who depends on a screen reader has used Plumora, and no native speaker has read 48 of the languages.
+- **People.** Nobody who depends on a screen reader has used Plumora, and no native speaker has read 114 of the languages.
 - **Weeks of use**, and the same computer with KDE Plasma, GNOME and Cinnamon beside it, to compare the memory.
 - 64-bit ARM on any distribution but Debian, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
   Manjaro, CachyOS and Nobara.
@@ -55,10 +55,11 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 
 - Dragging an icon with a finger to another program: labwc and wlroots start that only for a mouse.
 - An input method, such as for Chinese, does not work in the field for the name of an icon.
-- Windows that open again after the login come back empty and not in their old place. What was not saved is not kept.
+- Windows that open again after the login come back empty. What was not saved is not kept.
 - The bar and the panels are like frosted glass for the wallpaper, not for the windows behind them.
-- Appointments are read from the web and not written there, and there is no login to an account of Google or Nextcloud.
-- There are no color profiles for screens, and no HDR.
+- Appointments on a calendar server are added and changed, but not deleted there, and those that repeat or have guests are only
+  shown. There is no login to an account of Google.
+- HDR, color profiles and the use from afar were only tried without a real screen.
 
 ## Left out on purpose
 
@@ -76,12 +77,12 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 
 1. **Three real computers**: one with Intel or AMD, one with NVIDIA, one laptop with a touchpad and a battery. What breaks there
    comes before everything else.
-2. **Updates that come by themselves**: a package source for Ubuntu, Arch, Fedora and openSUSE, with signed packages. Only
-   Debian has one.
-3. **Native speakers** for the 48 languages, and people who use a screen reader every day.
+2. **Updates that come by themselves**: [the signed package sources](installing.md#updates) are built, and wait for the key of the
+   owner.
+3. **Native speakers** for the 114 languages, and people who use a screen reader every day.
 4. **Measuring**: memory and lost pictures beside KDE Plasma, GNOME and Cinnamon.
-5. **Windows that come back to their place**, tabs for windows, and blur of what is behind a panel. The last two would make
-   our patches much larger, so each has to be worth that. labwc stays the compositor.
+5. **Tabs for windows**, and blur of what is behind a panel. Both would make our patches much larger, so each has to be worth
+   that. labwc stays the compositor.
 6. The old parts leave once ours were tried on real computers: `gtklock`, `mako` and, on Undora OS, `xfdesktop`. Until then
    `old-lock`, `old-messages` and `old-icons` in the settings bring them back.
 
