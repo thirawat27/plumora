@@ -142,19 +142,13 @@ pub struct Wanted {
 
 /// The folder of the desktop, unless that is the home folder itself, as for people who want none.
 pub fn folder() -> Option<PathBuf> {
-    folder_in(&folder_names(), &folders::home()?)
-}
-
-/// The file that says where the folders of the person are.
-fn folder_names() -> String {
-    let file = folders::config().map(|settings| settings.join("user-dirs.dirs"));
-    file.and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default()
+    folder_in(&folders::names(), &folders::home()?)
 }
 
 /// The documents of which the person wants copies, by their names.
 pub fn templates() -> Vec<PathBuf> {
     let Some(home) = folders::home() else { return Vec::new() };
-    let folder = named_folder(&folder_names(), "TEMPLATES", "Templates", &home);
+    let folder = named_folder(&folders::names(), "TEMPLATES", "Templates", &home);
     let entries = folder.and_then(|folder| folder.read_dir().ok()).into_iter().flatten().flatten();
     let is_shown = |path: &PathBuf| !path.file_name().unwrap_or_default().as_bytes().starts_with(b".");
     let mut files: Vec<PathBuf> =

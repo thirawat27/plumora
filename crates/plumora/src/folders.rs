@@ -38,7 +38,13 @@ fn own(name: &str, usual: &str) -> Option<PathBuf> {
     own.or_else(|| in_home(usual))
 }
 
-/// What the file `user-dirs.dirs` says in lines such as `XDG_MUSIC_DIR="$HOME/Music"` about the folder `MUSIC`. If it
+/// The file `user-dirs.dirs`, which says where the folders for pictures, music and so on are.
+pub fn names() -> String {
+    let file = config().map(|settings| settings.join("user-dirs.dirs"));
+    file.and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default()
+}
+
+/// What that file says in lines such as `XDG_MUSIC_DIR="$HOME/Music"` about the folder `MUSIC`. If it
 /// says nothing there is no answer, and if it says the home folder itself the person wants none.
 pub fn named(text: &str, name: &str, home: &Path) -> Option<Option<PathBuf>> {
     let start = format!("XDG_{name}_DIR=");
