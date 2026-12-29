@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: mr\n"
 
+msgid "Use this computer from another one"
+msgstr "हा संगणक दुसऱ्या संगणकावरून वापरा"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC सारख्या एन्क्रिप्ट करू शकणाऱ्या VNC प्रोग्रामने कनेक्ट करा. तुमचा विश्वास असलेल्या नेटवर्कमध्येच हे सुरू करा."
+
+msgid "Address"
+msgstr "पत्ता"
+
+msgid "User name"
+msgstr "वापरकर्ता नाव"
+
+msgid "New password"
+msgstr "नवा पासवर्ड"
+
+msgid "Used from another computer"
+msgstr "दुसऱ्या संगणकावरून वापरात"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "यासाठी “wayvnc” पॅकेज आवश्यक आहे."
+
+msgid "Calendar server"
+msgstr "दिनदर्शिका सर्व्हर"
+
+msgid "Address of the server"
+msgstr "सर्व्हरचा पत्ता"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud आणि CalDAV असलेल्या इतर सर्व्हरसाठी. नव्या भेटीही तिथे ठेवता येतात आणि पासवर्ड तुमच्या कीरिंगमध्ये ठेवला जातो."
+
+msgid "New appointments go to"
+msgstr "नव्या भेटी इथे ठेवा"
+
+msgid "This computer"
+msgstr "हा संगणक"
+
+msgid "Change appointment"
+msgstr "भेट बदला"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "दरम्यान ही भेट दुसरीकडे बदलली गेली."
+
+msgid "Keep mine"
+msgstr "माझी ठेवा"
+
+msgid "Keep the other one"
+msgstr "दुसरी ठेवा"
+
+msgid "It could not be sent to the server."
+msgstr "हे सर्व्हरला पाठवता आले नाही."
+
+msgid "The server, the name or the password is wrong."
+msgstr "सर्व्हर, नाव किंवा पासवर्ड चुकीचा आहे."
+
+msgid "Color profile"
+msgstr "रंग प्रोफाइल"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC प्रोफाइलमुळे या स्क्रीनवर रंग जसे असायला हवेत तसे दिसतात. हे पुढील लॉगिनपासून लागू होते आणि HDR सोबत चालत नाही."
+
 msgid "In a row"
 msgstr "एका रांगेत"
 
@@ -459,6 +519,9 @@ msgstr "30 दिवसांनी कचरापेटी रिकामी 
 
 msgid "Variable refresh rate"
 msgstr "बदलता रिफ्रेश रेट"
+
+msgid "HDR from the next login"
+msgstr "पुढील लॉगिनपासून HDR"
 
 msgid "Log me in without a password"
 msgstr "पासवर्डशिवाय लॉग इन करा"
