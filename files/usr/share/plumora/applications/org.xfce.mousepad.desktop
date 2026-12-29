@@ -63,6 +63,7 @@ Name[te]=టెక్స్ట్ ఎడిటర్
 Name[ur]=ٹیکسٹ ایڈیٹر
 Name[uz]=Matn muharriri
 Name[am]=የጽሑፍ አርታዒ
+Name[ast]=Editor de testu
 Name[af]=Teksredigeerder
 Icon=org.xfce.mousepad
 Exec=mousepad

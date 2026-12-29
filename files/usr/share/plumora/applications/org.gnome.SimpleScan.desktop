@@ -63,6 +63,7 @@ Name[te]=స్కానర్
 Name[ur]=اسکینر
 Name[uz]=Skaner
 Name[am]=ቃኚ
+Name[ast]=Escáner
 Name[af]=Skandeerder
 Icon=org.gnome.SimpleScan
 Exec=simple-scan

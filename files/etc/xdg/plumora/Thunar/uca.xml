@@ -65,6 +65,7 @@
 	<name xml:lang="ur">یہاں ٹرمینل کھولیں</name>
 	<name xml:lang="uz">Terminalni shu yerda ochish</name>
 	<name xml:lang="am">ተርሚናል እዚህ ክፈት</name>
+	<name xml:lang="ast">Abrir un terminal equí</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -139,6 +140,7 @@
 	<name xml:lang="ur">پرانے ورژن</name>
 	<name xml:lang="uz">Avvalgi versiyalar</name>
 	<name xml:lang="am">የቀድሞ ስሪቶች</name>
+	<name xml:lang="ast">Versiones anteriores</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -217,6 +219,7 @@
 	<name xml:lang="ur">فون پر بھیجیں</name>
 	<name xml:lang="uz">Telefonga yuborish</name>
 	<name xml:lang="am">ወደ ስልክ ላክ</name>
+	<name xml:lang="ast">Unviar a un teléfonu</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

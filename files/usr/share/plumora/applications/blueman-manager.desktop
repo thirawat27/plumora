@@ -63,6 +63,7 @@ Name[te]=బ్లూటూత్ పరికరాలు
 Name[ur]=بلوٹوتھ آلات
 Name[uz]=Bluetooth qurilmalari
 Name[am]=የብሉቱዝ መሣሪያዎች
+Name[ast]=Preseos Bluetooth
 Name[af]=Bluetooth-toestelle
 Icon=blueman
 Exec=blueman-manager

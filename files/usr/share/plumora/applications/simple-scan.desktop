@@ -64,6 +64,7 @@ Name[te]=స్కానర్
 Name[ur]=اسکینر
 Name[uz]=Skaner
 Name[am]=ቃኚ
+Name[ast]=Escáner
 Name[af]=Skandeerder
 # Debian calls the program of our entry org.gnome.SimpleScan like this: one of them is enough.
 Icon=org.gnome.SimpleScan

@@ -63,6 +63,7 @@ Name[te]=ధ్వని
 Name[ur]=آواز
 Name[uz]=Tovush
 Name[am]=ድምፅ
+Name[ast]=Soníu
 Name[af]=Klank
 Icon=multimedia-volume-control
 Exec=pavucontrol

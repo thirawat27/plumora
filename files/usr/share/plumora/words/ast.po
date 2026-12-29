@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ast\n"
+
+msgid "Use this computer from another one"
+msgstr "Usar esti ordenador dende otru"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Conéutese con un programa de VNC que pueda cifrar, como TigerVNC. Active esto namás nes redes nes que confíe."
+
+msgid "Address"
+msgstr "Direición"
+
+msgid "User name"
+msgstr "Nome d'usuariu"
+
+msgid "New password"
+msgstr "Contraseña nueva"
+
+msgid "Used from another computer"
+msgstr "N'usu dende otru ordenador"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Pa esto fai falta'l paquete «wayvnc»."
+
+msgid "Calendar server"
+msgstr "Sirvidor de calendariu"
+
+msgid "Address of the server"
+msgstr "Direición del sirvidor"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Pa Nextcloud y otros sirvidores con CalDAV. Les cites nueves tamién puen dir ellí, y la contraseña guárdase nel so llaveru."
+
+msgid "New appointments go to"
+msgstr "Les cites nueves van a"
+
+msgid "This computer"
+msgstr "Esti ordenador"
+
+msgid "Change appointment"
+msgstr "Camudar la cita"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Mentanto, esta cita camudóse n'otru sitiu."
+
+msgid "Keep mine"
+msgstr "Caltener la mía"
+
+msgid "Keep the other one"
+msgstr "Caltener la otra"
+
+msgid "It could not be sent to the server."
+msgstr "Nun se pudo unviar al sirvidor."
+
+msgid "The server, the name or the password is wrong."
+msgstr "El sirvidor, el nome o la contraseña ye incorreutu."
+
+msgid "Color profile"
+msgstr "Perfil de color"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Un perfil ICC amuesa los colores nesta pantalla como tienen de ser. Val dende'l próximu aniciu de sesión, y non xunto con HDR."
+
+msgid "In a row"
+msgstr "En filera"
+
+msgid "One at a time"
+msgstr "Una a una"
+
+msgid "Faster pictures in games"
+msgstr "Imáxenes más rápides nos xuegos"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Un xuegu qu'enllena la pantalla yá nun espera por ella. La imaxe pue apaecer cortada."
+
+msgid "Frosted glass"
+msgstr "Vidru esmeriláu"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Cuanto menos opacos seyan la barra y los paneles, más se ve'l fondu de pantalla al traviés d'ellos."
+
+msgid "Accent color from the wallpaper"
+msgstr "Color d'acentu a partir del fondu de pantalla"
+
+msgid "Open the apps of the last time again"
+msgstr "Volver abrir les aplicaciones de la última vez"
+
+msgid "Start menu"
+msgstr "Menú d'aniciu"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel con interruptores y calendariu"
+
+msgid "All windows"
+msgstr "Toles ventanes"
+
+msgid "Next window"
+msgstr "Ventana siguiente"
+
+msgid "Fill a half or a quarter"
+msgstr "Enllenar la metada o un cuartu"
+
+msgid "Let a window float"
+msgstr "Dexar flotar una ventana"
+
+msgid "Put a window aside, show it again"
+msgstr "Apartar una ventana y volver amosala"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Dibuxar nuna captura de pantalla"
+
+msgid "Pick a color from the screen"
+msgstr "Coyer un color de la pantalla"
+
+msgid "Emoji"
+msgstr "Emojis"
+
+msgid "On-screen keyboard"
+msgstr "Tecláu en pantalla"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Correxir la llingua equivocada del tecláu"
+
+msgid "Open window"
+msgstr "Abrir una ventana"
+
+msgid "Used last"
+msgstr "Usao apocayá"
+
+msgid "Search apps, files and settings"
+msgstr "Buscar aplicaciones, ficheros y axustes"
+
+msgid "Nothing found"
+msgstr "Nun s'atopó nada"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "All apps"
+msgstr "Toles aplicaciones"
+
+msgid "Office"
+msgstr "Oficina"
+
+msgid "Media"
+msgstr "Multimedia"
+
+msgid "Tools"
+msgstr "Ferramientes"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Log out"
+msgstr "Zarrar la sesión"
+
+msgid "Sleep"
+msgstr "Suspender"
+
+msgid "Restart"
+msgstr "Reaniciar"
+
+msgid "Shut down"
+msgstr "Apagar"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "Connected"
+msgstr "Conectáu"
+
+msgid "Not connected"
+msgstr "Ensin conexón"
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Personalize"
+msgstr "Personalizar"
+
+msgid "Light mode"
+msgstr "Mou claru"
+
+msgid "Devices"
+msgstr "Preseos"
+
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Connections"
+msgstr "Conexones"
+
+msgid "Care and tools"
+msgstr "Caltenimientu y ferramientes"
+
+msgid "About"
+msgstr "Tocante a"
+
+msgid "Security"
+msgstr "Seguranza"
+
+msgid "Processor"
+msgstr "Procesador"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Free on the disk"
+msgstr "Llibre nel discu"
+
+msgid "Battery"
+msgstr "Batería"
+
+msgid "Accessibility"
+msgstr "Accesibilidá"
+
+msgid "Mouse and touchpad"
+msgstr "Mur y panel táctil"
+
+msgid "Keyboard"
+msgstr "Tecláu"
+
+msgid "Phones and devices"
+msgstr "Teléfonos y preseos"
+
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgid "Storage"
+msgstr "Almacenamientu"
+
+msgid "Resources"
+msgstr "Recursos"
+
+msgid "Date and time"
+msgstr "Data y hora"
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "Privacy"
+msgstr "Privacidá"
+
+msgid "Accent color"
+msgstr "Color d'acentu"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Los mensaxes esperen nel panel. Los urxentes apaecen igual."
+
+msgid "Show messages for"
+msgstr "Amosar los mensaxes demientres"
+
+msgid "System sounds"
+msgstr "Soníos del sistema"
+
+msgid "Text size"
+msgstr "Tamañu del testu"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Pal escritoriu y pal testu de los programes. P'agrandalo too, use Pantalla."
+
+msgid "Pointer size"
+msgstr "Tamañu del punteru"
+
+msgid "High contrast"
+msgstr "Contraste altu"
+
+msgid "Click a screen to change it."
+msgstr "Calque nuna pantalla pa camudala."
+
+msgid "Use this screen"
+msgstr "Usar esta pantalla"
+
+msgid "Resolution"
+msgstr "Resolución"
+
+msgid "Rotation"
+msgstr "Rotación"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "To the left"
+msgstr "A la izquierda"
+
+msgid "To the right"
+msgstr "A la derecha"
+
+msgid "Mirror on every screen"
+msgstr "Duplicar en toles pantalles"
+
+msgid "Keep these screens as they are?"
+msgstr "¿Quier caltener estes pantalles asina?"
+
+msgid "Keep"
+msgstr "Caltener"
+
+msgid "Undo"
+msgstr "Desfacer"
+
+msgid "Play on"
+msgstr "Reproducir en"
+
+msgid "Listen with"
+msgstr "Sentir con"
+
+msgid "Microphone"
+msgstr "Micrófonu"
+
+msgid "Volume of each app"
+msgstr "Volume de cada aplicación"
+
+msgid "Pointer speed"
+msgstr "Velocidá del punteru"
+
+msgid "Left-handed"
+msgstr "Pa zurdos"
+
+msgid "Natural scrolling"
+msgstr "Desplazamientu natural"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Col desplazamientu natural, la páxina sigue los sos deos, como nun teléfonu."
+
+msgid "Tap the touchpad to click"
+msgstr "Tocar el panel táctil pa calcar"
+
+msgid "Languages of the keyboard"
+msgstr "Llingües del tecláu"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Espaciu camuda d'una a otra."
+
+msgid "Speed of a held key"
+msgstr "Velocidá d'una tecla calcada"
+
+msgid "Time until a held key repeats"
+msgstr "Tiempu hasta que se repite una tecla calcada"
+
+msgid "Connect my devices"
+msgstr "Conectar los mios preseos"
+
+msgid "Pair, send files, find a phone"
+msgstr "Empareyar, unviar ficheros, atopar un teléfonu"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instale KDE Connect nel teléfonu o nel otru ordenador, na mesma rede. Los mensaxes, los ficheros y el testu copiáu pasen entós d'ún a otru, cifraos."
+
+msgid "Turn the screen off after"
+msgstr "Apagar la pantalla dempués de"
+
+msgid "Lock after"
+msgstr "Bloquiar dempués de"
+
+msgid "Sleep after"
+msgstr "Suspender dempués de"
+
+msgid "Never"
+msgstr "Enxamás"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Páxines web"
+
+msgid "E-mail"
+msgstr "Corréu electrónicu"
+
+msgid "Pictures"
+msgstr "Imáxenes"
+
+msgid "Video"
+msgstr "Videu"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Text files"
+msgstr "Ficheros de testu"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Abrir al aniciar la sesión"
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Share resources by itself"
+msgstr "Repartir los recursos automáticamente"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "L'aplicación que ta delantre tien prioridá; les anubríes ceden el pasu y devuelven memoria cuando falta. Con poca batería, aforra enerxía."
+
+msgid "All running programs"
+msgstr "Tolos programes n'execución"
+
+msgid "Set the clock from the internet"
+msgstr "Axustar el reló per internet"
+
+msgid "Time zone"
+msgstr "Estaya horaria"
+
+msgid "Change the password"
+msgstr "Camudar la contraseña"
+
+msgid "Remember recent files"
+msgstr "Recordar los ficheros recientes"
+
+msgid "Remember what was copied"
+msgstr "Recordar lo que se copió"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Namás nesti ordenador. Al desactivalo, tamién se desanicia lo qu'hai."
+
+msgid "Firewall"
+msgstr "Torgafueos"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Naide de la rede pue algamar un programa d'esti ordenador, sacante qu'usté abra'l so puertu."
+
+msgid "Computer"
+msgstr "Ordenador"
+
+msgid "Find a setting"
+msgstr "Buscar un axuste"
+
+msgid "Wallpaper"
+msgstr "Fondu de pantalla"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Escoyer una imaxe"
+
+msgid "Font"
+msgstr "Tipu de lletra"
+
+msgid "Round corners"
+msgstr "Esquines redondiaes"
+
+msgid "Solid bar and panels"
+msgstr "Barra y paneles opacos"
+
+msgid "Outline of the clock"
+msgstr "Contornu del reló"
+
+msgid "Clock on the desktop"
+msgstr "Reló nel escritoriu"
+
+msgid "12-hour clock"
+msgstr "Reló de 12 hores"
+
+msgid "Date on the desktop"
+msgstr "Data nel escritoriu"
+
+msgid "Date on the bar"
+msgstr "Data na barra"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "More options"
+msgstr "Más opciones"
+
+msgid "Make your own form"
+msgstr "Crear un formatu propiu"
+
+msgid "Weekday"
+msgstr "Día de la selmana"
+
+msgid "Month"
+msgstr "Mes"
+
+msgid "Year"
+msgstr "Añu"
+
+msgid "Order"
+msgstr "Orde"
+
+msgid "Between them"
+msgstr "Separtador"
+
+msgid "Two digits for days and months"
+msgstr "Dos díxitos pa los díes y los meses"
+
+msgid "Seconds on the bar"
+msgstr "Segundos na barra"
+
+msgid "The week starts on"
+msgstr "La selmana entama'l"
+
+msgid "Numbers of the weeks"
+msgstr "Númberos de les selmanes"
+
+msgid "Years"
+msgstr "Años"
+
+msgid "When the lid closes"
+msgstr "Al zarrar la tapa"
+
+msgid "The power button"
+msgstr "El botón d'encendíu"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Desaniciar lo de la papelera dempués de 30 díes"
+
+msgid "Variable refresh rate"
+msgstr "Tasa d'anovamientu variable"
+
+msgid "HDR from the next login"
+msgstr "HDR dende'l próximu aniciu de sesión"
+
+msgid "Log me in without a password"
+msgstr "Aniciar la mio sesión ensin contraseña"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Namás dempués d'encender l'ordenador. Quien lu encienda pue lleer los sos ficheros."
+
+msgid "Other people"
+msgstr "Otres persones"
+
+msgid "My picture"
+msgstr "La mio imaxe"
+
+msgid "Back to the usual look"
+msgstr "Volver al aspeutu avezáu"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Los colores, el fondu de pantalla, la barra, el reló y les ventanes queden como'l primer día."
+
+msgid "Pointer color"
+msgstr "Color del punteru"
+
+msgid "Hue"
+msgstr "Tonu"
+
+msgid "Saturation"
+msgstr "Saturación"
+
+msgid "Lightness"
+msgstr "Lluminosidá"
+
+msgid "Color code"
+msgstr "Códigu del color"
+
+msgid "Multitasking"
+msgstr "Multixera"
+
+msgid "Arrange windows"
+msgstr "Organizar les ventanes"
+
+msgid "Freely"
+msgstr "Llibremente"
+
+msgid "In halves"
+msgstr "En metaes"
+
+msgid "One large"
+msgstr "Una grande"
+
+msgid "Gap between windows"
+msgstr "Espaciu ente les ventanes"
+
+msgid "Solidity of other windows"
+msgstr "Opacidá de les otres ventanes"
+
+msgid "Colored frame"
+msgstr "Marcu de color"
+
+msgid "Number of workspaces"
+msgstr "Númberu d'espacios de trabayu"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T camuda esto. Super+fleches mueve una ventana organizada y Super+F déxala flotar."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S aparta una ventana; Super+S tráila a cualquier espaciu de trabayu y vuelve anubrila."
+
+msgid "Each screen has its own workspaces"
+msgstr "Cada pantalla tien los sos propios espacios de trabayu"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Namás camuda la pantalla onde ta'l punteru. Super+` va a la pantalla siguiente y Super+O unvia ellí una ventana."
+
+msgid "Made by"
+msgstr "Fechu por"
+
+msgid "Desktop"
+msgstr "Escritoriu"
+
+msgid "One color"
+msgstr "Un color"
+
+msgid "Background color"
+msgstr "Color del fondu"
+
+msgid "How the picture fits"
+msgstr "Axuste de la imaxe"
+
+msgid "Fills the screen"
+msgstr "Enllena la pantalla"
+
+msgid "Seen as a whole"
+msgstr "Vese entera"
+
+msgid "Darker"
+msgstr "Más escuro"
+
+msgid "Next picture after"
+msgstr "Imaxe siguiente dempués de"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Les imáxenes vienen de la carpeta de la imaxe qu'escoyó."
+
+msgid "Icons on the desktop"
+msgstr "Iconos nel escritoriu"
+
+msgid "Hidden"
+msgstr "Anubríu"
+
+msgid "Home folder"
+msgstr "Carpeta personal"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open with another app"
+msgstr "Abrir con otra aplicación"
+
+msgid "Trust it and open"
+msgstr "Confiar y abrir"
+
+msgid "Rename"
+msgstr "Renomar"
+
+msgid "Move to trash"
+msgstr "Mover a la papelera"
+
+msgid "Empty the trash"
+msgstr "Balerar la papelera"
+
+msgid "Eject"
+msgstr "Espulsar"
+
+msgid "Properties"
+msgstr "Propiedaes"
+
+msgid "Use the icons of Xfce"
+msgstr "Usar los iconos de Xfce"
+
+msgid "Small"
+msgstr "Pequeñu"
+
+msgid "Medium"
+msgstr "Medianu"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Bar"
+msgstr "Barra"
+
+msgid "Edge of the screen"
+msgstr "Berbesu de la pantalla"
+
+msgid "Below"
+msgstr "Abaxo"
+
+msgid "Above"
+msgstr "Arriba"
+
+msgid "Apps on the bar"
+msgstr "Aplicaciones na barra"
+
+msgid "At the start"
+msgstr "Al principiu"
+
+msgid "In the middle"
+msgstr "Nel mediu"
+
+msgid "Hide the bar"
+msgstr "Anubrir la barra"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Lleve'l punteru al berbesu de la pantalla y la barra vuelve apaecer."
+
+msgid "Names of the windows"
+msgstr "Nomes de les ventanes"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Battery in percent"
+msgstr "Batería en porcentaxe"
+
+msgid "Buttons of the windows"
+msgstr "Botones de les ventanes"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Right"
+msgstr "Derecha"
+
+msgid "Shadows"
+msgstr "Solombres"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Enllenar la metada al arrastrar a un berbesu"
+
+msgid "The keyboard follows the pointer"
+msgstr "El tecláu sigue'l punteru"
+
+msgid "A new window opens"
+msgstr "Les ventanes nueves ábrense"
+
+msgid "In steps"
+msgstr "En cascada"
+
+msgid "Where there is room"
+msgstr "Onde hai sitiu"
+
+msgid "At the pointer"
+msgstr "Onde ta'l punteru"
+
+msgid "Corner for messages"
+msgstr "Esquina de los mensaxes"
+
+msgid "Speed of the wheel"
+msgstr "Velocidá de la rueda"
+
+msgid "Faster when moved quickly"
+msgstr "Más rápido al mover con priesa"
+
+msgid "Time for a double click"
+msgstr "Tiempu pa un clic doble"
+
+msgid "Touchpad rests while typing"
+msgstr "El panel táctil descansa al escribir"
+
+msgid "Both buttons are the middle one"
+msgstr "Los dos botones faen de botón central"
+
+msgid "Number keys on after login"
+msgstr "Tecles numbériques activaes al aniciar la sesión"
+
+msgid "Caps Lock is"
+msgstr "Bloq Mayús funciona como"
+
+msgid "Change the language with"
+msgstr "Camudar la llingua con"
+
+msgid "Shortcuts"
+msgstr "Atayos"
+
+msgid "Choose a program for each of these keys."
+msgstr "Escueya un programa pa caúna d'estes tecles."
+
+msgid "Windows"
+msgstr "Ventanes"
+
+msgid "Workspaces and screens"
+msgstr "Espacios de trabayu y pantalles"
+
+msgid "Fill the screen, or hide"
+msgstr "Enllenar la pantalla o anubrir"
+
+msgid "Go to the window beside"
+msgstr "Dir a la ventana del llau"
+
+msgid "Go to a workspace"
+msgstr "Dir a un espaciu de trabayu"
+
+msgid "Take the window to a workspace"
+msgstr "Llevar la ventana a un espaciu de trabayu"
+
+msgid "Go to the next screen"
+msgstr "Dir a la pantalla siguiente"
+
+msgid "Send the window to the next screen"
+msgstr "Unviar la ventana a la pantalla siguiente"
+
+msgid "Nothing"
+msgstr "Nada"
+
+msgid "Warmth"
+msgstr "Calidez"
+
+msgid "Night light in the evening"
+msgstr "Lluz nocherniega pela nueche"
+
+msgid "Dark mode in the evening"
+msgstr "Mou escuru pela nueche"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "La nueche va de les 18:00 a les 6:00."
+
+msgid "Name of this computer"
+msgstr "Nome d'esti ordenador"
+
+msgid "Stage"
+msgstr "Escenariu"
+
+msgid "Picture held"
+msgstr "Imaxe conxelada"
+
+msgid "Swap two screens"
+msgstr "Intercambiar dos pantalles"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "L'escenariu ye la pantalla que miren los demás. La barra, los iconos y los mensaxes nun apaecen nelli, y la so imaxe pue quedar quieta."
+
+msgid "Dark mode"
+msgstr "Mou escuru"
+
+msgid "On"
+msgstr "Activáu"
+
+msgid "Off"
+msgstr "Desactiváu"
+
+msgid "Language"
+msgstr "Llingua"
+
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Lock"
+msgstr "Bloquiar"
+
+msgid "Brightness"
+msgstr "Brillu"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Nun ta disponible"
+
+msgid "Power"
+msgstr "Enerxía"
+
+msgid "Saving"
+msgstr "Aforru"
+
+msgid "Balanced"
+msgstr "Equilibráu"
+
+msgid "Fast"
+msgstr "Rápidu"
+
+msgid "Just closed"
+msgstr "Zarraes apocayá"
+
+msgid "Timer"
+msgstr "Temporizador"
+
+msgid "Focus"
+msgstr "Concentración"
+
+msgid "It counts down on the bar"
+msgstr "La cuenta atrás vese na barra"
+
+msgid "Time is up"
+msgstr "Acabó'l tiempu"
+
+msgid "Keep these programs as a nest"
+msgstr "Guardar estos programes como un nial"
+
+msgid "Try it out without installing it"
+msgstr "Probar ensin instalar"
+
+msgid "Animations"
+msgstr "Animaciones"
+
+msgid "Night light"
+msgstr "Lluz nocherniega"
+
+msgid "Health"
+msgstr "Estáu"
+
+msgid "Record"
+msgstr "Grabar"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "Copy text"
+msgstr "Copiar el testu"
+
+msgid "The battery is almost empty"
+msgstr "La batería ta cuasi balera"
+
+msgid "Plug the computer in soon."
+msgstr "Enchufe llueu l'ordenador."
+
+msgid "Guest"
+msgstr "Convidáu"
+
+msgid "No password needed"
+msgstr "Nun fai falta contraseña"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Unlock"
+msgstr "Desbloquiar"
+
+msgid "Log in"
+msgstr "Aniciar la sesión"
+
+msgid "Good morning"
+msgstr "Bonos díes"
+
+msgid "Good afternoon"
+msgstr "Bones tardes"
+
+msgid "Good evening"
+msgstr "Bones nueches"
+
+msgid "AI programs"
+msgstr "Programes d'IA"
+
+msgid "Let AI programs control this computer"
+msgstr "Dexar que los programes d'IA controlen esti ordenador"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Conéctense per MCP. Ensin el so permisu nun puen camudar nada."
+
+msgid "Copy the connection"
+msgstr "Copiar la conexón"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Apéguela na configuración de MCP del so programa d'IA."
+
+msgid "What it may do by itself"
+msgstr "Lo que pue facer pela so cuenta"
+
+msgid "Stop it now"
+msgstr "Parar agora"
+
+msgid "Ask first"
+msgstr "Entrugar primero"
+
+msgid "It asks you before everything that it does."
+msgstr "Entrúga-y enantes de cada cosa que fai."
+
+msgid "Helper"
+msgstr "Ayudante"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Usa l'escritoriu pela so cuenta y entruga enantes d'instalar daqué."
+
+msgid "Automatic"
+msgstr "Automáticu"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Tamién instala y anueva pela so cuenta. Siempre entruga enantes de quitar daqué."
+
+msgid "Until {}."
+msgstr "Hasta: {}."
+
+msgid "Caps Lock is on"
+msgstr "Bloq Mayús ta activáu"
+
+msgid "Notifications"
+msgstr "Avisos"
+
+msgid "Airplane mode"
+msgstr "Mou avión"
+
+msgid "Do not disturb"
+msgstr "Nun molestar"
+
+msgid "No notifications"
+msgstr "Nun hai avisos"
+
+msgid "Checking…"
+msgstr "Comprobando…"
+
+msgid "Same as now"
+msgstr "Lo mesmo qu'agora"
+
+msgid "This file cannot be shown here"
+msgstr "Esti ficheru nun se pue amosar equí"
+
+msgid "The password is wrong. Try again."
+msgstr "La contraseña ye incorreuta. Vuelva tentalo."
+
+msgid "Apps change after you log in again"
+msgstr "Les aplicaciones camuden cuando vuelva aniciar la sesión"
+
+msgid "New window"
+msgstr "Ventana nueva"
+
+msgid "Keep on the bar"
+msgstr "Caltener na barra"
+
+msgid "Remove from the bar"
+msgstr "Quitar de la barra"
+
+msgid "Close"
+msgstr "Zarrar"
+
+msgid "No open windows"
+msgstr "Nun hai ventanes abiertes"
+
+msgid "Settings"
+msgstr "Axustes"
+
+msgid "Size of everything on the screen"
+msgstr "Tamañu de tolo qu'hai na pantalla"
+
+msgid "Printers"
+msgstr "Impresores"
+
+msgid "Files"
+msgstr "Ficheros"
+
+msgid "Updates"
+msgstr "Anovamientos"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Only in this version"
+msgstr "Namás nesta versión"
+
+msgid "Only in the file of today"
+msgstr "Namás nel ficheru de güei"
+
+msgid "Font of titles"
+msgstr "Tipu de lletra de los títulos"
+
+msgid "Font of documents"
+msgstr "Tipu de lletra de los documentos"
+
+msgid "Font of code and the terminal"
+msgstr "Tipu de lletra del códigu y del terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Un terminal abiertu caltién el so tipu de lletra hasta qu'abra ún nuevu."
+
+msgid "As in the interface"
+msgstr "Como na interfaz"
+
+msgid "Smooth letters"
+msgstr "Suavizar les lletres"
+
+msgid "In gray"
+msgstr "En gris"
+
+msgid "In color"
+msgstr "En color"
+
+msgid "Fit letters to the pixels"
+msgstr "Axustar les lletres a los píxeles"
+
+msgid "Slightly"
+msgstr "Un poco"
+
+msgid "Fully"
+msgstr "Dafechu"
+
+msgid "Order of the colors in a pixel"
+msgstr "Orde de los colores nun píxel"
+
+msgid "Kind of movement"
+msgstr "Tipu de movimientu"
+
+msgid "Calm"
+msgstr "Tranquilu"
+
+msgid "Usual"
+msgstr "Avezáu"
+
+msgid "Lively"
+msgstr "Animáu"
+
+msgid "Speed of movement"
+msgstr "Velocidá del movimientu"
+
+msgid "Icons"
+msgstr "Iconos"
+
+msgid "Shape of the pointer"
+msgstr "Forma del punteru"
+
+msgid "Look of programs"
+msgstr "Aspeutu de los programes"
+
+msgid "Add from a file"
+msgstr "Amestar dende un ficheru"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Iconos, punteros y aspeutos pa los programes, empaquetaos como tar o zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Nesti ficheru nun hai nada que se pueda amestar"
+
+msgid "Stretched"
+msgstr "Estirada"
+
+msgid "Side by side"
+msgstr "En mosaicu"
+
+msgid "Across all screens"
+msgstr "Al traviés de toles pantalles"
+
+msgid "Into a second color"
+msgstr "Hacia un segundu color"
+
+msgid "Second color"
+msgstr "Segundu color"
+
+msgid "In random order"
+msgstr "N'orde al debalu"
+
+msgid "Another picture in the evening"
+msgstr "Otra imaxe pela nueche"
+
+msgid "For the screen"
+msgstr "Pa la pantalla"
+
+msgid "All"
+msgstr "Toes"
+
+msgid "As on all"
+msgstr "Como en toes"
+
+msgid "Save this look as a file"
+msgstr "Guardar esti aspeutu como ficheru"
+
+msgid "Take a look from a file"
+msgstr "Coyer un aspeutu d'un ficheru"
+
+msgid "Stay awake"
+msgstr "Caltener espiertu"
+
+msgid "Dim the screen after"
+msgstr "Atenuar la pantalla dempués de"
+
+msgid "When nobody is there"
+msgstr "Cuando nun hai naide"
+
+msgid "Plugged in"
+msgstr "Enchufáu"
+
+msgid "On battery"
+msgstr "Con batería"
+
+msgid "When the battery is almost empty"
+msgstr "Cuando la batería ta cuasi balera"
+
+msgid "Hibernate"
+msgstr "Ivernar"
+
+msgid "Sleep, then hibernate"
+msgstr "Suspender y dempués ivernar"
+
+msgid "Keyboard light"
+msgstr "Lluz del tecláu"
+
+msgid "Programs in the background"
+msgstr "Programes en segundu planu"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Los programes como los de charra amuesen equí que tán en marcha. Los que nun caben tán detrás de la flecha."
+
+msgid "Where each sign stands"
+msgstr "Ónde ta cada indicador"
+
+msgid "On the bar"
+msgstr "Na barra"
+
+msgid "Behind the arrow"
+msgstr "Detrás de la flecha"
+
+msgid "No program shows a sign now"
+msgstr "Agora nengún programa amuesa un indicador"
+
+msgid "This program does not answer"
+msgstr "Esti programa nun respuende"
+
+msgid "There is nothing in this menu"
+msgstr "Nun hai nada nesti menú"
+
+msgid "Places"
+msgstr "Llugares"
+
+msgid "Recent files"
+msgstr "Ficheros recientes"
+
+msgid "Clear this list"
+msgstr "Llimpiar esta llista"
+
+msgid "Nothing here yet"
+msgstr "Entá nun hai nada equí"
+
+msgid "New"
+msgstr "Nuevu"
+
+msgid "Add to favorites"
+msgstr "Amestar a favoritos"
+
+msgid "Remove from favorites"
+msgstr "Quitar de favoritos"
+
+msgid "Put on the desktop"
+msgstr "Poner nel escritoriu"
+
+msgid "No longer open at login"
+msgstr "Nun abrir más al aniciar la sesión"
+
+msgid "Hide from the menu"
+msgstr "Anubrir del menú"
+
+msgid "Show in the menu"
+msgstr "Amosar nel menú"
+
+msgid "Hidden apps"
+msgstr "Aplicaciones anubríes"
+
+msgid "Remove this app"
+msgstr "Quitar esta aplicación"
+
+msgid "Open with the other graphics card"
+msgstr "Abrir cola otra tarxeta gráfica"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Icon"
+msgstr "Iconu"
+
+msgid "Command"
+msgstr "Comandu"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Undo all changes"
+msgstr "Desfacer tolos cambeos"
+
+msgid "Run a command"
+msgstr "Executar un comandu"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab complétalu, Ctrl+Intro execútalu nun terminal."
+
+msgid "There is no program “{}”."
+msgstr "Nun hai nengún programa «{}»."
+
+msgid "Show in its folder"
+msgstr "Amosar na so carpeta"
+
+msgid "Open with {}"
+msgstr "Abrir con {}"
+
+msgid "Remove from this list"
+msgstr "Quitar d'esta llista"
+
+msgid "Width of the start menu"
+msgstr "Anchor del menú d'aniciu"
+
+msgid "Height of the start menu"
+msgstr "Altor del menú d'aniciu"
+
+msgid "Columns in the start menu"
+msgstr "Columnes nel menú d'aniciu"
+
+msgid "Icons in the start menu"
+msgstr "Iconos nel menú d'aniciu"
+
+msgid "Most used apps first"
+msgstr "Primero les aplicaciones más usaes"
+
+msgid "Favorites in the start menu"
+msgstr "Favoritos nel menú d'aniciu"
+
+msgid "Categories in the start menu"
+msgstr "Categoríes nel menú d'aniciu"
+
+msgid "Places in the start menu"
+msgstr "Llugares nel menú d'aniciu"
+
+msgid "Recent files in the start menu"
+msgstr "Ficheros recientes nel menú d'aniciu"
+
+msgid "Title bars"
+msgstr "Barres de títulu"
+
+msgid "Workspaces"
+msgstr "Espacios de trabayu"
+
+msgid "Corners and gestures"
+msgstr "Esquines y xestos"
+
+msgid "Order of the buttons"
+msgstr "Orde de los botones"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Escueya un botón y dempués muévalu coles fleches o quítelu."
+
+msgid "Double click on the title"
+msgstr "Clic doble nel títulu"
+
+msgid "Middle click on the title"
+msgstr "Clic central nel títulu"
+
+msgid "Right click on the title"
+msgstr "Clic derechu nel títulu"
+
+msgid "Wheel on the title"
+msgstr "Rueda nel títulu"
+
+msgid "Fill the screen"
+msgstr "Enllenar la pantalla"
+
+msgid "Roll up"
+msgstr "Enrollar"
+
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgid "Behind the others"
+msgstr "Detrás de les otres"
+
+msgid "Always on top"
+msgstr "Siempre enriba"
+
+msgid "On all workspaces"
+msgstr "En tolos espacios de trabayu"
+
+msgid "Menu of the window"
+msgstr "Menú de la ventana"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Change the size"
+msgstr "Camudar el tamañu"
+
+msgid "To another workspace"
+msgstr "A otru espaciu de trabayu"
+
+msgid "To the next screen"
+msgstr "A la pantalla siguiente"
+
+msgid "Icon of the program"
+msgstr "Iconu del programa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Tecla pa mover una ventana a cualquier sitiu"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Caltenga la tecla y arrastre: el botón izquierdu mueve la ventana, el derechu camuda'l so tamañu."
+
+msgid "Width of the edge for resizing"
+msgstr "Anchor del berbesu pa camudar el tamañu"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Los programes nun puen pasar alantre pela so cuenta"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Nel so llugar, la barra amuesa qué ventana lu reclama."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab amuesa"
+
+msgid "As a list"
+msgstr "Como llista"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab percuerre tolos espacios de trabayu"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab queda nesta pantalla"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab apaez dempués de"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Namás les ventanes d'esti espaciu de trabayu na barra"
+
+msgid "Names of the workspaces"
+msgstr "Nomes de los espacios de trabayu"
+
+msgid "The first one comes after the last"
+msgstr "Dempués del últimu vien el primeru"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Arrastrar una ventana al llau pa camudar d'espaciu de trabayu"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Caltenga la ventana un momentu nel berbesu izquierdu o derechu de la pantalla."
+
+msgid "The corners of the screen do something"
+msgstr "Les esquines de la pantalla faen daqué"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Lleve'l punteru a una esquina. Nun pasa nada mentanto un programa enllena la pantalla."
+
+msgid "Corner"
+msgstr "Esquina"
+
+msgid "The pointer waits in the corner for"
+msgstr "El punteru espera na esquina demientres"
+
+msgid "Gestures on the touchpad"
+msgstr "Xestos nel panel táctil"
+
+msgid "What the fingers do"
+msgstr "Lo que faen los deos"
+
+msgid "Swipe left"
+msgstr "Eslizar a la izquierda"
+
+msgid "Swipe right"
+msgstr "Eslizar a la derecha"
+
+msgid "Swipe up"
+msgstr "Eslizar p'arriba"
+
+msgid "Swipe down"
+msgstr "Eslizar p'abaxo"
+
+msgid "Pinch together"
+msgstr "Xuntar los deos"
+
+msgid "Spread apart"
+msgstr "Separtar los deos"
+
+msgid "Rest and hold"
+msgstr "Posar y caltener"
+
+msgid "Edge of the touchscreen"
+msgstr "Berbesu de la pantalla táctil"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Eslice con un deu dende'l berbesu hacia dientro de la pantalla."
+
+msgid "Show the desktop"
+msgstr "Amosar l'escritoriu"
+
+msgid "Next workspace"
+msgstr "Espaciu de trabayu siguiente"
+
+msgid "Previous workspace"
+msgstr "Espaciu de trabayu anterior"
+
+msgid "Add a workspace"
+msgstr "Amestar un espaciu de trabayu"
+
+msgid "Remove this workspace"
+msgstr "Quitar esti espaciu de trabayu"
+
+msgid "Sticky keys"
+msgstr "Tecles apegoses"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Mayús, Ctrl, Alt y la tecla Windows cuenten pa la tecla siguiente dempués de calcales una vez. Con dos pulsaciones queden bloquiaes y con una tercera suéltense."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Entrugar dempués de calcar Mayús cinco vegaes"
+
+msgid "Turn on sticky keys?"
+msgstr "¿Quier activar les tecles apegoses?"
+
+msgid "Turn on"
+msgstr "Activar"
+
+msgid "Not now"
+msgstr "Agora non"
+
+msgid "Do not ask again"
+msgstr "Nun volver entrugar"
+
+msgid "Slow keys"
+msgstr "Tecles lentes"
+
+msgid "Hold each key for"
+msgstr "Caltener cada tecla demientres"
+
+msgid "Ignore repeated presses"
+msgstr "Inorar les pulsaciones repitíes"
+
+msgid "Ignore the same key for"
+msgstr "Inorar la mesma tecla demientres"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Amosar cuando camuden Bloq Mayús o Bloq Núm"
+
+msgid "Sounds for these keys"
+msgstr "Soníos pa estes tecles"
+
+msgid "Move the pointer with the number pad"
+msgstr "Mover el punteru col tecláu numbéricu"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Con Bloq Núm desactiváu: 5 calca, + fai clic doble, 0 caltién y . suelta. / * - escueyen el botón izquierdu, central o derechu."
+
+msgid "Speed with the number pad"
+msgstr "Velocidá col tecláu numbéricu"
+
+msgid "Time until full speed"
+msgstr "Tiempu hasta la velocidá máxima"
+
+msgid "Click by resting the pointer"
+msgstr "Calcar dexando quietu'l punteru"
+
+msgid "Rest before the click"
+msgstr "Espera enantes del clic"
+
+msgid "Right click by holding the left button"
+msgstr "Clic derechu calteniendo'l botón izquierdu"
+
+msgid "Hold the button for"
+msgstr "Caltener el botón demientres"
+
+msgid "Flash instead of a sound"
+msgstr "Rellampu en cuenta d'un soníu"
+
+msgid "Window title"
+msgstr "Títulu de la ventana"
+
+msgid "Whole screen"
+msgstr "Tola pantalla"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl amuesa ónde ta'l punteru"
+
+msgid "Magnify more or less"
+msgstr "Ampliar más o menos"
+
+msgid "Magnification"
+msgstr "Ampliación"
+
+msgid "It magnifies"
+msgstr "Amplíase"
+
+msgid "Around the pointer"
+msgstr "Alredor del punteru"
+
+msgid "Follow what is typed"
+msgstr "Siguir lo que s'escribe"
+
+msgid "Click"
+msgstr "Clic"
+
+msgid "Double click"
+msgstr "Clic doble"
+
+msgid "Right click"
+msgstr "Clic derechu"
+
+msgid "Drag"
+msgstr "Arrastrar"
+
+msgid "To another corner"
+msgstr "A otra esquina"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Rede con cable"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Datos móviles"
+
+msgid "Hotspot"
+msgstr "Puntu d'accesu"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Otros preseos conéctense a internet per esti ordenador. Mentanto, l'ordenador dexa la so propia rede Wi-Fi."
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Forget"
+msgstr "Escaecer"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Almost there…"
+msgstr "Yá cuasi ta…"
+
+msgid "Hidden network"
+msgstr "Rede anubrida"
+
+msgid "Name of the network"
+msgstr "Nome de la rede"
+
+msgid "Search again"
+msgstr "Volver buscar"
+
+msgid "Searching…"
+msgstr "Buscando…"
+
+msgid "No internet"
+msgstr "Ensin internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Esti ordenador ta conectáu, pero la rede nun llega a internet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Esta rede quier que primero anicie sesión nuna páxina web."
+
+msgid "Open the login page"
+msgstr "Abrir la páxina d'aniciu de sesión"
+
+msgid "Saved"
+msgstr "Guardada"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Esta rede nun tien contraseña. Otres persones que tean cerca podríen lleer lo que s'unvia."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Esta rede necesita una cuenta d'una empresa o d'una escuela. Introdúzala nos detalles de la rede."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "La proteición d'esta rede ta anticuada y ye fácil de romper. Namás se pue configurar nos detalles de la rede."
+
+msgid "Network details"
+msgstr "Detalles de la rede"
+
+msgid "The connection did not work. Try again."
+msgstr "La conexón nun funcionó. Vuelva tentalo."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "La rede refugó esti ordenador. La contraseña pue ser incorreuta o la rede pue tar demasiao lloñe."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "La rede nun respuende. Reaniciar el so router pue ayudar."
+
+msgid "This network is not nearby any more."
+msgstr "Esta rede yá nun ta cerca."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Nun tien permisu pa camudar esto. Entrugue a la persona que s'encarga d'esti ordenador."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "El serviciu de rede nun respuende. Vuelva tentalo nun momentu."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Equí nun se puen escoyer redes, porque NetworkManager nun ta n'execución nesti ordenador."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Esti ordenador nun tien Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Una tecla o un interruptor del ordenador desactivó la Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "La contraseña tien polo menos 8 caráuteres."
+
+msgid "No cable"
+msgstr "Ensin cable"
+
+msgid "All networks"
+msgstr "Toles redes"
+
+msgid "No networks nearby"
+msgstr "Nun hai redes cerca"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Esta VPN pide la contraseña d'un mou que nun se pue amosar equí. Guarde la contraseña nos detalles de la rede y dempués vuelva activar la VPN."
+
+msgid "Private key"
+msgstr "Clave privada"
+
+msgid "Password of the certificate"
+msgstr "Contraseña del certificáu"
+
+msgid "Show the password"
+msgstr "Amosar la contraseña"
+
+msgid "Cancel"
+msgstr "Encaboxar"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "My shortcuts"
+msgstr "Los mios atayos"
+
+msgid "New shortcut"
+msgstr "Atayu nuevu"
+
+msgid "Press the new keys"
+msgstr "Calque les tecles nueves"
+
+msgid "Esc cancels."
+msgstr "Esc encaboxa."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Escueya equí les tecles que se caltienen y dempués calque la última."
+
+msgid "Used by: {}"
+msgstr "Úsalu: {}"
+
+msgid "Take over"
+msgstr "Quedar con elli"
+
+msgid "Other keys"
+msgstr "Otres tecles"
+
+msgid "Use anyway"
+msgstr "Usar igual"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Munches aplicaciones usen estes tecles. Yá nun van recibiles."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Esta tecla ye pa escribir. Caltenga Ctrl, Alt o Super con ella."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "De Ctrl+Alt+F1 a F12 son del propiu sistema. Son la salida cuando una pantalla queda bloquiada."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Estes tecles camuden la llingua del tecláu. La páxina Tecláu tien otres pa eso."
+
+msgid "Change"
+msgstr "Camudar"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Add other keys"
+msgstr "Amestar otres tecles"
+
+msgid "Set back to"
+msgstr "Reafitar a"
+
+msgid "Set all shortcuts back"
+msgstr "Reafitar tolos atayos"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Les tecles del escritoriu queden entós como'l primer día. Los mios atayos queden onde les sos tecles tean llibres."
+
+msgid "Open an app"
+msgstr "Abrir una aplicación"
+
+msgid "Open a page or turn a switch"
+msgstr "Abrir una páxina o accionar un interruptor"
+
+msgid "Such as: firefox --private-window"
+msgstr "Por exemplu: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Nun hai esi programa nesti ordenador."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "El ficheru ~/.config/labwc/rc.xml ye de so, asina que los cambeos fechos equí nun tienen efeutu."
+
+msgid "Louder"
+msgstr "Más alto"
+
+msgid "Quieter"
+msgstr "Más baxo"
+
+msgid "Sound off or on"
+msgstr "Desactivar o activar el soníu"
+
+msgid "Play or pause"
+msgstr "Reproducir o posar"
+
+msgid "Pause"
+msgstr "Posar"
+
+msgid "Next track"
+msgstr "Pista siguiente"
+
+msgid "Previous track"
+msgstr "Pista anterior"
+
+msgid "Brighter screen"
+msgstr "Pantalla más clara"
+
+msgid "Darker screen"
+msgstr "Pantalla más escura"
+
+msgid "Previous window"
+msgstr "Ventana anterior"
+
+msgid "Screenshot of the whole screen"
+msgstr "Captura de la pantalla entera"
+
+msgid "Show the window put aside"
+msgstr "Amosar la ventana apartada"
+
+msgid "Calculator"
+msgstr "Calculadora"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Spreadsheets"
+msgstr "Fueyes de cálculu"
+
+msgid "Presentations"
+msgstr "Presentaciones"
+
+msgid "Source code"
+msgstr "Códigu fonte"
+
+msgid "Files open with"
+msgstr "Los ficheros ábrense con"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Estos anícianse al aniciar la sesión. Desactive lo que nun necesite: l'ordenador va tar llistu enantes."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "L'escritoriu failo por sigo mesmu, asina que queda desactiváu"
+
+msgid "From the system"
+msgstr "Del sistema"
+
+msgid "Wait before it starts"
+msgstr "Espera enantes d'aniciar"
+
+msgid "Start now"
+msgstr "Aniciar agora"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Lo que ta conectao"
+
+msgid "When a USB drive comes"
+msgstr "Cuando se conecta una unidá USB"
+
+msgid "When a memory card comes"
+msgstr "Cuando se mete una tarxeta de memoria"
+
+msgid "When a disc comes"
+msgstr "Cuando se mete un discu"
+
+msgid "When a camera comes"
+msgstr "Cuando se conecta una cámara"
+
+msgid "When a phone or player comes"
+msgstr "Cuando se conecta un teléfonu o reproductor"
+
+msgid "Open the folder"
+msgstr "Abrir la carpeta"
+
+msgid "Do nothing"
+msgstr "Nun facer nada"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Ta conectao. ¿Quier abrilo?"
+
+msgid "You can take it out now."
+msgstr "Yá pue quitalo."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Entá lo usa {}. Zárrelo y vuelva tentalo."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Un programa entá lo usa. Zarre los sos ficheros y vuelva tentalo."
+
+msgid "Please wait, leave it in"
+msgstr "Espere, nun lo quite"
+
+msgid "Locked with a password"
+msgstr "Bloquiao con una contraseña"
+
+msgid "Password for {}"
+msgstr "Contraseña pa {}"
+
+msgid "It could not be opened."
+msgstr "Nun se pudo abrir."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Nun se pudo espulsar. Nun lo quite y vuelva tentalo."
+
+msgid "USB drive"
+msgstr "Unidá USB"
+
+msgid "Memory card"
+msgstr "Tarxeta de memoria"
+
+msgid "Disc"
+msgstr "Discu"
+
+msgid "Camera"
+msgstr "Cámara"
+
+msgid "Phone or player"
+msgstr "Teléfonu o reproductor"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Paste"
+msgstr "Apegar"
+
+msgid "Select all"
+msgstr "Seleicionar too"
+
+msgid "New folder"
+msgstr "Carpeta nueva"
+
+msgid "New document"
+msgstr "Documentu nuevu"
+
+msgid "Empty document"
+msgstr "Documentu baleru"
+
+msgid "Sort by"
+msgstr "Ordenar por"
+
+msgid "Kind"
+msgstr "Tipu"
+
+msgid "Size"
+msgstr "Tamañu"
+
+msgid "Keep the icons sorted"
+msgstr "Caltener los iconos ordenaos"
+
+msgid "Close the gaps"
+msgstr "Zarrar los güecos"
+
+msgid "Delete forever"
+msgstr "Desaniciar pa siempre"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» va desaniciase. Esto nun se pue desfacer."
+
+msgid "There is no trash for this place."
+msgstr "Esti llugar nun tien papelera."
+
+msgid "{} and more: {}"
+msgstr "{} y más: {}"
+
+msgid "This name is already there"
+msgstr "Esti nome yá ta equí"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nSi lu troca, el vieyu va a la papelera."
+
+msgid "Keep both"
+msgstr "Caltener los dos"
+
+msgid "Replace"
+msgstr "Trocar"
+
+msgid "Skip"
+msgstr "Saltar"
+
+msgid "Copying…"
+msgstr "Copiando…"
+
+msgid "Moving…"
+msgstr "Moviendo…"
+
+msgid "This did not work"
+msgstr "Esto nun funcionó"
+
+msgid "You do not have the right to do this."
+msgstr "Nun tien permisu pa facer esto."
+
+msgid "The disk is full."
+msgstr "El discu ta enllenu."
+
+msgid "This file or folder is no longer there."
+msgstr "Esti ficheru o carpeta yá nun ta ehí."
+
+msgid "A folder cannot go into itself."
+msgstr "Una carpeta nun pue dir dientro de sigo mesma."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Esto nun pue ser un nome. Nun pue tar baleru nin tener «/»."
+
+msgid "{} more"
+msgstr "{} más"
+
+msgid "Drives and USB sticks"
+msgstr "Unidaes y memories USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Apaecen nel escritoriu xunto a los ficheros."
+
+msgid "Screen with the icons"
+msgstr "Pantalla colos iconos"
+
+msgid "Show messages with mako"
+msgstr "Amosar los mensaxes con mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Númberos nos iconos de los programes"
+
+msgid "Do not disturb at set times"
+msgstr "Nun molestar a ciertes hores"
+
+msgid "Starts at"
+msgstr "Entama a les"
+
+msgid "Ends at"
+msgstr "Acaba a les"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Nun molestar mentanto se comparte la pantalla"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Nun molestar mentanto un programa enllena la pantalla"
+
+msgid "Every program that sends something appears here."
+msgstr "Equí apaecen tolos programes qu'unvien daqué."
+
+msgid "Allow messages"
+msgstr "Permitir los mensaxes"
+
+msgid "Show on the screen"
+msgstr "Amosar na pantalla"
+
+msgid "Play a sound"
+msgstr "Reproducir un soníu"
+
+msgid "Show the text on the lock screen"
+msgstr "Amosar el testu na pantalla de bloquéu"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Apaecer tamién con «Nun molestar»"
+
+msgid "Only in the list"
+msgstr "Namás na llista"
+
+msgid "Now"
+msgstr "Agora"
+
+msgid "{} min ago"
+msgstr "Hai {} min"
+
+msgid "{} h ago"
+msgstr "Hai {} h"
+
+msgid "Remove all"
+msgstr "Quitar too"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "Send"
+msgstr "Unviar"
+
+msgid "Louder than 100%"
+msgstr "Más alto del 100 %"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Bono pa grabaciones baxes. Otres puen sonar estridentes."
+
+msgid "Balance left and right"
+msgstr "Balance ente izquierda y derecha"
+
+msgid "Connector"
+msgstr "Coneutor"
+
+msgid "Test the speakers"
+msgstr "Probar los altavoces"
+
+msgid "Front left"
+msgstr "Delanteru izquierdu"
+
+msgid "Front right"
+msgstr "Delanteru derechu"
+
+msgid "Center"
+msgstr "Centru"
+
+msgid "Bass speaker"
+msgstr "Altavoz de graves"
+
+msgid "Side left"
+msgstr "Llateral izquierdu"
+
+msgid "Side right"
+msgstr "Llateral derechu"
+
+msgid "Back left"
+msgstr "Traseru izquierdu"
+
+msgid "Back right"
+msgstr "Traseru derechu"
+
+msgid "What it hears now"
+msgstr "Lo que siente agora"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Cómo funciona un preséu: con o ensin el so micrófonu, o per HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Les aplicaciones que reproducen o graben agora. Con un clic escuéyese otru preséu pa caúna."
+
+msgid "Like all others"
+msgstr "Como toles demás"
+
+msgid "The sound system does not answer"
+msgstr "El sistema de soníu nun respuende"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire nun ta n'execución. Normalmente aníciase cola sesión, y esta páxina anuévase en cuantes tea disponible."
+
+msgid "Sound of a notification"
+msgstr "Soníu d'un avisu"
+
+msgid "Sound at login"
+msgstr "Soníu al aniciar la sesión"
+
+msgid "Sound at logout"
+msgstr "Soníu al zarrar la sesión"
+
+msgid "Sound when plugged in"
+msgstr "Soníu al conectar daqué"
+
+msgid "Sound when pulled out"
+msgstr "Soníu al desconectar daqué"
+
+msgid "Sound of an almost empty battery"
+msgstr "Soníu de la batería cuasi balera"
+
+msgid "Sound of a screenshot"
+msgstr "Soníu d'una captura de pantalla"
+
+msgid "Sound of louder and quieter"
+msgstr "Soníu al xubir y baxar el volume"
+
+msgid "Sound of the timer"
+msgstr "Soníu del temporizador"
+
+msgid "Usual sound"
+msgstr "Soníu avezáu"
+
+msgid "No sound"
+msgstr "Ensin soníu"
+
+msgid "Choose a file"
+msgstr "Escoyer un ficheru"
+
+msgid "{} uses the microphone"
+msgstr "{} usa'l micrófonu"
+
+msgid "{} uses the camera"
+msgstr "{} usa la cámara"
+
+msgid "Position in the song"
+msgstr "Posición na canción"
+
+msgid "Time to think again before the end"
+msgstr "Tiempu pa pensalo meyor enantes d'acabar"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Enantes de que l'ordenador s'apague o se reanicie, y enantes de zarrar la sesión. Con 0 ye nel intre."
+
+msgid "Shut the computer down?"
+msgstr "¿Quier apagar l'ordenador?"
+
+msgid "Restart the computer?"
+msgstr "¿Quier reaniciar l'ordenador?"
+
+msgid "Log out?"
+msgstr "¿Quier zarrar la sesión?"
+
+msgid "By itself in {} s"
+msgstr "Automáticamente en {} s"
+
+msgid "The programs are closing…"
+msgstr "Los programes tán zarrándose…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Estos entá tán abiertos. Puen tener daqué ensin guardar."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Daqué entá ta trabayando y píde-y qu'espere."
+
+msgid "Do it anyway"
+msgstr "Facer igual"
+
+msgid "Stay"
+msgstr "Quedar"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Reaniciar na configuración del firmware"
+
+msgid "Restart into {}"
+msgstr "Reaniciar en {}"
+
+msgid "Copy a report about this computer"
+msgstr "Copiar un informe tocante a esti ordenador"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardware y versiones, pa quien lu ayude. Nun lleva nomes, númberos de serie nin direiciones."
+
+msgid "Copied"
+msgstr "Copiao"
+
+msgid "Weak"
+msgstr "Feble"
+
+msgid "Fair"
+msgstr "Aceptable"
+
+msgid "Good"
+msgstr "Bona"
+
+msgid "Strong"
+msgstr "Fuerte"
+
+msgid "Touchpad"
+msgstr "Panel táctil"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Desactivar el panel táctil cuando hai un mur"
+
+msgid "Speed of the touchpad"
+msgstr "Velocidá del panel táctil"
+
+msgid "Faster with a quick finger"
+msgstr "Más rápido con un deu rápidu"
+
+msgid "Page follows the fingers"
+msgstr "La páxina sigue los deos"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Velocidá de desplazamientu del panel táctil"
+
+msgid "Scroll with"
+msgstr "Desplazar con"
+
+msgid "Two fingers"
+msgstr "Dos deos"
+
+msgid "Edge of the touchpad"
+msgstr "Berbesu del panel táctil"
+
+msgid "Right click on the touchpad"
+msgstr "Clic derechu nel panel táctil"
+
+msgid "In the corner"
+msgstr "Na esquina"
+
+msgid "Tap, then hold to drag"
+msgstr "Tocar y caltener p'arrastrar"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "L'arrastre sigue al llevantar el deu"
+
+msgid "Distance before dragging starts"
+msgstr "Distancia enantes d'entamar a arrastrar"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Desplazar moviendo col botón central calcáu"
+
+msgid "The touchscreen is"
+msgstr "La pantalla táctil ye"
+
+msgid "Pen and tablet"
+msgstr "Llápiz y tableta"
+
+msgid "The pen writes on"
+msgstr "El llápiz escribe en"
+
+msgid "Tablet for the left hand"
+msgstr "Tableta pa la mano izquierda"
+
+msgid "Pressure for a thick line"
+msgstr "Presión pa una llinia gruesa"
+
+msgid "Light"
+msgstr "Suave"
+
+msgid "Firm"
+msgstr "Fuerte"
+
+msgid "Lower button of the pen"
+msgstr "Botón inferior del llápiz"
+
+msgid "Upper button of the pen"
+msgstr "Botón superior del llápiz"
+
+msgid "Middle click"
+msgstr "Clic central"
+
+msgid "The pen moves like a mouse"
+msgstr "El llápiz muévese como un mur"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Velocidá del llápiz como mur"
+
+msgid "Unused at the left"
+msgstr "Ensin usar a la izquierda"
+
+msgid "Unused at the top"
+msgstr "Ensin usar arriba"
+
+msgid "Width in use"
+msgstr "Anchor n'usu"
+
+msgid "Height in use"
+msgstr "Altor n'usu"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Con 0 mm d'anchor o altor llégase hasta'l final de la tableta."
+
+msgid "Try the pen here"
+msgstr "Prebe equí'l llápiz"
+
+msgid "Turn the picture with the computer"
+msgstr "Xirar la imaxe col ordenador"
+
+msgid "Brightness follows the room"
+msgstr "El brillu adáptase al cuartu"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Nun cuartu escuru la pantalla escurez, pero enxamás brilla más de lo qu'usté axustó."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "¿Quier permitir esti preséu Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Un preséu d'esta mena pue lleer tolo qu'hai na memoria. Permita namás aquello no que confíe."
+
+msgid "Once"
+msgstr "Una vez"
+
+msgid "Always"
+msgstr "Siempre"
+
+msgid "Allowed"
+msgstr "Permitíu"
+
+msgid "Nothing was plugged in yet"
+msgstr "Entá nun se conectó nada"
+
+msgid "Printing"
+msgstr "Imprentando"
+
+msgid "Waiting to print"
+msgstr "Esperando pa imprentar"
+
+msgid "The printer has no paper"
+msgstr "La impresora nun tien papel"
+
+msgid "Paper is stuck in the printer"
+msgstr "Hai papel atascao na impresora"
+
+msgid "The printer has no ink"
+msgstr "La impresora nun tien tinta"
+
+msgid "The printer is low on ink"
+msgstr "A la impresora quéda-y poca tinta"
+
+msgid "The printer is open"
+msgstr "La impresora ta abierta"
+
+msgid "The printer does not answer"
+msgstr "La impresora nun respuende"
+
+msgid "The printer needs you"
+msgstr "La impresora necesita la so atención"
+
+msgid "The printer is paused"
+msgstr "La impresora ta en posa"
+
+msgid "Graphics cards"
+msgstr "Tarxetes gráfiques"
+
+msgid "Draws the desktop"
+msgstr "Dibuxa l'escritoriu"
+
+msgid "For games and large programs"
+msgstr "Pa xuegos y programes grandes"
+
+msgid "Appointments"
+msgstr "Cites"
+
+msgid "New appointment"
+msgstr "Cita nueva"
+
+msgid "What is it?"
+msgstr "¿Qué ye?"
+
+msgid "All day"
+msgstr "Tol día"
+
+msgid "Begins"
+msgstr "Entama"
+
+msgid "Ends"
+msgstr "Acaba"
+
+msgid "Nothing planned"
+msgstr "Nada previsto"
+
+msgid "Add"
+msgstr "Amestar"
+
+msgid "Remind me of appointments"
+msgstr "Recordame les cites"
+
+msgid "How long before"
+msgstr "Con cuánta antelación"
+
+msgid "Calendars from the web"
+msgstr "Calendarios de la web"
+
+msgid "Address of a calendar"
+msgstr "Direición d'un calendariu"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Lléese una vez per hora, pero non mentanto s'aforra enerxía nin onde la rede cuesta perres."
+
+msgid "There is no calendar at this address"
+msgstr "Nun hai nengún calendariu nesta direición"
+
+msgid "Folder with calendars"
+msgstr "Carpeta con calendarios"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Los ficheros acabaos en .ics que se pongan ehí amuésense nel calendariu."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Esti ye otru discu, asina que nun se desanició nada d'elli."
+
+msgid "When not in use"
+msgstr "Cuando nun s'usa"
+
+msgid "Under a window"
+msgstr "Debaxo d'una ventana"
+
+msgid "Main screen"
+msgstr "Pantalla principal"
+
+msgid "At the end"
+msgstr "Al final"
+
+msgid "Size of the bar"
+msgstr "Tamañu de la barra"
+
+msgid "Arrange the bar"
+msgstr "Organizar la barra"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Escueya una parte y dempués muévala coles fleches o quítela."
+
+msgid "Screens with the bar"
+msgstr "Pantalles cola barra"
+
+msgid "More bars"
+msgstr "Más barres"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Escueya un berbesu pa camudar la so barra o p'amestar una ellí."
+
+msgid "Show the bars of"
+msgstr "Amosar les barres de"
+
+msgid "This screen has its own bars"
+msgstr "Esta pantalla tien les sos propies barres"
+
+msgid "Remove this bar"
+msgstr "Quitar esta barra"
+
+msgid "As on the first day"
+msgstr "Como'l primer día"
+
+msgid "Settings of the bar"
+msgstr "Axustes de la barra"
+
+msgid "What goes on now"
+msgstr "Lo que pasa agora"
+
+msgid "Network, sound and battery"
+msgstr "Rede, soníu y batería"
+
+msgid "Line"
+msgstr "Llinia"
+
+msgid "Free space"
+msgstr "Espaciu llibre"
+
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Forget this group"
+msgstr "Escaecer esti grupu"
+
+msgid "Results"
+msgstr "Resultaos"
+
+msgid "Your own color"
+msgstr "El so propiu color"
+
+msgid "Go to the bar"
+msgstr "Dir a la barra"
+
+msgid "Screen reader"
+msgstr "Llector de pantalla"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "El llector de pantalla Orca llee en voz alta lo qu'hai na pantalla."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "El llector de pantalla entá nun ta instaláu. Instale'l paquete «orca»."
+
+msgid "Minimized"
+msgstr "Minimizada"
+
+msgid "Extensions"
+msgstr "Estensiones"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Caúna execútase nun espaciu zarráu y namás recibe lo qu'usté permite. Si falla, l'escritoriu sigue."
+
+msgid "It was turned off"
+msgstr "Desactivóse"
+
+msgid "It ended with an error"
+msgstr "Acabó con un fallu"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Necesita un espaciu zarráu, qu'equí nun ye posible"
+
+msgid "It sent too much at once"
+msgstr "Unvió demasiao d'una vez"
+
+msgid "What it said could not be understood"
+msgstr "Nun se pudo entender lo que dixo"
+
+msgid "It no longer answered"
+msgstr "Dexó de responder"
+
+msgid "It used too much of the computer"
+msgstr "Usó demasiaos recursos del ordenador"
+
+msgid "Install from a file"
+msgstr "Instalar dende un ficheru"
+
+msgid "Install from a folder"
+msgstr "Instalar dende una carpeta"
+
+msgid "It asks for"
+msgstr "Pide"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Namás pide que s'amuese"
+
+msgid "Use the internet and the home network"
+msgstr "Usar internet y la rede de casa"
+
+msgid "Read the folder"
+msgstr "Lleer la carpeta"
+
+msgid "Put texts into the clipboard"
+msgstr "Poner testos nel cartafueyu"
+
+msgid "Start apps and open web pages"
+msgstr "Aniciar aplicaciones y abrir páxines web"
+
+msgid "Show messages"
+msgstr "Amosar mensaxes"
+
+msgid "See what you type into the search"
+msgstr "Ver lo qu'escribe na busca"
+
+msgid "Read files that you choose for it"
+msgstr "Lleer los ficheros qu'usté escueya pa ella"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Espertar davezu, lo que gasta batería"
+
+msgid "Things on the desktop"
+msgstr "Coses nel escritoriu"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Arrástreles onde quiera. Los puntos de la so esquina amuesen lo que pue facer caúna."
+
+msgid "Clock"
+msgstr "Reló"
+
+msgid "Photo frame"
+msgstr "Marcu de semeyes"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Calendar"
+msgstr "Calendariu"
+
+msgid "App on the desktop"
+msgstr "Aplicación nel escritoriu"
+
+msgid "Lock in place"
+msgstr "Afitar nel sitiu"
+
+msgid "With hands"
+msgstr "Con aguyes"
+
+msgid "Choose a folder"
+msgstr "Escoyer una carpeta"
+
+msgid "Write something"
+msgstr "Escriba daqué"
+
+msgid "Weather"
+msgstr "El tiempu"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "El tiempu nuna llocalidá, d'Open-Meteo.com. Esi serviciu ve la llocalidá y la so direición d'internet. Ye de baldre pal usu priváu."
+
+msgid "Town"
+msgstr "Llocalidá"
+
+msgid "Degrees Fahrenheit"
+msgstr "Graos Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Escueya una llocalidá nos axustes d'esta estensión"
+
+msgid "Clear sky"
+msgstr "Cielu despexáu"
+
+msgid "Partly cloudy"
+msgstr "Parcialmente ñubláu"
+
+msgid "Cloudy"
+msgstr "Ñubláu"
+
+msgid "Fog"
+msgstr "Borrina"
+
+msgid "Rain"
+msgstr "Lluvia"
+
+msgid "Snow"
+msgstr "Nieve"
+
+msgid "Thunderstorm"
+msgstr "Truena"
+
+msgid "Wind"
+msgstr "Vientu"
+
+msgid "Humidity"
+msgstr "Humedá"
+
+msgid "Breaks"
+msgstr "Descansos"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Recuérda-y que se llevante y qu'aparte la vista de la pantalla"
+
+msgid "Time between breaks"
+msgstr "Tiempu ente descansos"
+
+msgid "Time for a break"
+msgstr "Ye hora d'un descansu"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Llevántese, estírese y mire lloñe."
+
+msgid "I had a break"
+msgstr "Yá descansé"
+
+msgid "World time"
+msgstr "Hora mundial"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "La hora n'otres llocalidaes. La busca tamién la conoz: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Llocalidaes, separtaes por comes"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "La versión nueva pide más. Queda desactivada hasta qu'usté lo permita."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Esti ordenador nun pue crear espacios zarraos, asina que namás funcionen les estensiones de Plumora. El programa bubblewrap falta o nun pue funcionar."
+
+msgid "It was not installed"
+msgstr "Nun s'instaló"
+
+msgid "Allow and turn on"
+msgstr "Permitir y activar"
+
+msgid "Turn off"
+msgstr "Desactivar"
+
+msgid "This link leads out of your visible folders"
+msgstr "Esti enllaz lleva fuera de les sos carpetes visibles"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Renome primero esti ficheru. El so nome ta estropiáu"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Equí yá hai otra estensión con esti nome. Ye de"
+
+msgid "Replace it"
+msgstr "Trocala"
+
+msgid "Lock screen"
+msgstr "Pantalla de bloquéu"
+
+msgid "Screensaver"
+msgstr "Curiapantalles"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Apaez cuando naide usa l'ordenador demientres un tiempu. Una tecla o'l punteru acaba con elli."
+
+msgid "Folder with the pictures"
+msgstr "Carpeta coles imáxenes"
+
+msgid "Unlocks without a password within"
+msgstr "Desbloquéu ensin contraseña demientres"
+
+msgid "Digits"
+msgstr "Díxitos"
+
+msgid "Hands"
+msgstr "Aguyes"
+
+msgid "Size of the clock"
+msgstr "Tamañu del reló"
+
+msgid "Clock with seconds"
+msgstr "Reló con segundos"
+
+msgid "Date below the clock"
+msgstr "Data debaxo del reló"
+
+msgid "Note for others"
+msgstr "Nota pa los demás"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Cualquiera pue lleela mentanto la pantalla ta bloquiada, como «Vuelvo a les tres»."
+
+msgid "Blurred wallpaper"
+msgstr "Fondu de pantalla borrosu"
+
+msgid "What plays, with its buttons"
+msgstr "Lo que suena, colos sos botones"
+
+msgid "How many messages have come"
+msgstr "Cuántos mensaxes llegaron"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Botones pa suspender y apagar"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Usar la pantalla de bloquéu antigua (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "La pantalla nun ta bloquiada"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Nun se pudo aniciar nenguna pantalla de bloquéu. Zarre la sesión enantes de dexar l'ordenador."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Esta cuenta caducó. Entrugue a quien s'encarga del ordenador."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Agora nun se pue comprobar la contraseña. Vuelva tentalo."
+
+msgid "Switch person"
+msgstr "Camudar de persona"
+
+msgid "Press again"
+msgstr "Calque otra vez"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Shuffle"
+msgstr "Al debalu"
+
+msgid "Repeat"
+msgstr "Repitir"
+
+msgid "The screen is unlocked"
+msgstr "La pantalla ta desbloquiada"
+
+msgid "It did not work: {}"
+msgstr "Nun funcionó: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Esto necesita l'Undora OS completu, el paquete «undora». Equí namás ta instaláu'l so escritoriu."
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Installing {} …"
+msgstr "Instalando {} …"
+
+msgid "{} is ready"
+msgstr "{} ta llisto"
+
+msgid "There is no network"
+msgstr "Nun hai rede"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Seleicione primero'l testu y dempués vuelva calcar les tecles"
+
+msgid "Text copied"
+msgstr "Testu copiáu"
+
+msgid "Nothing was copied yet"
+msgstr "Entá nun se copió nada"
+
+msgid "No text was found there"
+msgstr "Nun s'atopó testu ehí"
+
+msgid "Color copied"
+msgstr "Color copiáu"
+
+msgid "Picture saved and copied"
+msgstr "Imaxe guardada y copiada"
+
+msgid "Recording saved"
+msgstr "Grabación guardada"
+
+msgid "Send to a phone"
+msgstr "Unviar a un teléfonu"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Escanee esto cola cámara del teléfonu"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Los dos tienen de tar na mesma rede. Funciona una vez, demientres 10 minutos."
+
+msgid "“{}” was sent"
+msgstr "Unvióse «{}»"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» ye un programa pa Windows. Undora pue abrir munchos d'ellos con Wine, que necesita alredor de 1 GB.\n\nAbra namás programes de persones nes que confíe."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Pa escribir en {} fai falta un programa más. ¿Quier instalalu?"
+
+msgid "Undora tools"
+msgstr "Ferramientes d'Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Escueya una contraseña nueva. Dempués, el sistema va pidi-y l'antigua."
+
+msgid "The password is changed"
+msgstr "Camudóse la contraseña"
+
+msgid "The same again"
+msgstr "Otra vez la mesma"
+
+msgid "The two passwords are not the same"
+msgstr "Les dos contraseñes nun son iguales"
+
+msgid "Continue"
+msgstr "Siguir"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Nun hai conexón a internet. Conecte l'ordenador y vuelva tentalo."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "El discu ta enllenu. Desanicie los ficheros que yá nun necesite y vuelva tentalo."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Entá hai otra instalación o anovamientu en marcha. Vuelva tentalo dientro d'unos minutos."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Nun se pudo lleer o escribir nel discu. Vuelva conectalu y téntelo otra vez."
+
+msgid "What the system says"
+msgstr "Lo que diz el sistema"
+
+msgid "Choose a password first"
+msgstr "Escueya primero una contraseña"
+
+msgid "A picture that is there already"
+msgstr "Una imaxe que yá ta ehí"
+
+msgid "Take one with the camera"
+msgstr "Sacar una cola cámara"
+
+msgid "Look into the camera…"
+msgstr "Mire a la cámara…"
+
+msgid "Once more"
+msgstr "Otra vez"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "El llector de pantalla «Orca» llee en voz alta lo qu'hai na pantalla. Entá nun ta instaláu. ¿Quier instalalu?"
