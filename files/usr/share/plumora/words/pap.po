@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pap\n"
+
+msgid "Use this computer from another one"
+msgstr "Usa e kòmpiuter aki for di un otro"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Konektá ku un programa VNC ku por enkriptá, manera TigerVNC. Sende esaki solamente den ret ku bo ta konfia."
+
+msgid "Address"
+msgstr "Adrès"
+
+msgid "User name"
+msgstr "Nòmber di usuario"
+
+msgid "New password"
+msgstr "Kontraseña nobo"
+
+msgid "Used from another computer"
+msgstr "Ta ser usá for di un otro kòmpiuter"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Esaki mester di e pakete “wayvnc”."
+
+msgid "Calendar server"
+msgstr "Server di kalènder"
+
+msgid "Address of the server"
+msgstr "Adrès di e server"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Pa Nextcloud i otro servernan ku CalDAV. Sita nobo tambe por bai einan, i e kontraseña ta keda wardá den bo yabero."
+
+msgid "New appointments go to"
+msgstr "Sita nobo ta bai na"
+
+msgid "This computer"
+msgstr "E kòmpiuter aki"
+
+msgid "Change appointment"
+msgstr "Kambia sita"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Entretantu e sita aki a ser kambiá na un otro lugá."
+
+msgid "Keep mine"
+msgstr "Laga esun di mi"
+
+msgid "Keep the other one"
+msgstr "Laga e otro"
+
+msgid "It could not be sent to the server."
+msgstr "No por a mand’é na e server."
+
+msgid "The server, the name or the password is wrong."
+msgstr "E server, e nòmber òf e kontraseña ta robes."
+
+msgid "Color profile"
+msgstr "Perfil di koló"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Un perfil ICC ta mustra e kolónan riba e pantaya aki manera nan mester ta. E ta konta for di e siguiente seshon, i no huntu ku HDR."
+
+msgid "In a row"
+msgstr "Den un fila"
+
+msgid "One at a time"
+msgstr "Unu pa biaha"
+
+msgid "Faster pictures in games"
+msgstr "Imágen mas lihé den wega"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Un wega ku ta yena e pantaya no ta spera riba dje mas. E imágen por parse kòrtá."
+
+msgid "Frosted glass"
+msgstr "Glas mat"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Mas transparente e bara i e panelnan ta, mas e fondo ta mustra dor di nan."
+
+msgid "Accent color from the wallpaper"
+msgstr "Koló di aksènto for di e fondo"
+
+msgid "Open the apps of the last time again"
+msgstr "Habri e aplikashonnan di e último biaha di nobo"
+
+msgid "Start menu"
+msgstr "Menú di inisio"
+
+msgid "Panel with switches and calendar"
+msgstr "Panel ku switch i kalènder"
+
+msgid "All windows"
+msgstr "Tur bentana"
+
+msgid "Next window"
+msgstr "Siguiente bentana"
+
+msgid "Fill a half or a quarter"
+msgstr "Yena un mitar òf un kuart"
+
+msgid "Let a window float"
+msgstr "Laga un bentana drif"
+
+msgid "Put a window aside, show it again"
+msgstr "Pone un bentana un banda, mustra e di nobo"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Pinta riba un foto di pantaya"
+
+msgid "Pick a color from the screen"
+msgstr "Skohe un koló for di e pantaya"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Teklado riba pantaya"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Drecha e idioma robes di e teklado"
+
+msgid "Open window"
+msgstr "Habri bentana"
+
+msgid "Used last"
+msgstr "Último uso"
+
+msgid "Search apps, files and settings"
+msgstr "Buska aplikashon, fail i konfigurashon"
+
+msgid "Nothing found"
+msgstr "No a haña nada"
+
+msgid "Favorites"
+msgstr "Faboritonan"
+
+msgid "All apps"
+msgstr "Tur aplikashon"
+
+msgid "Office"
+msgstr "Ofisina"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Tools"
+msgstr "Hèrmènt"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Log out"
+msgstr "Sali for di seshon"
+
+msgid "Sleep"
+msgstr "Pone na soño"
+
+msgid "Restart"
+msgstr "Start di nobo"
+
+msgid "Shut down"
+msgstr "Paga"
+
+msgid "Network"
+msgstr "Ret"
+
+msgid "Connected"
+msgstr "Konektá"
+
+msgid "Not connected"
+msgstr "No konektá"
+
+msgid "Personal"
+msgstr "Personal"
+
+msgid "Personalize"
+msgstr "Personalisá"
+
+msgid "Light mode"
+msgstr "Modo kla"
+
+msgid "Devices"
+msgstr "Aparatonan"
+
+msgid "Display"
+msgstr "Pantaya"
+
+msgid "Connections"
+msgstr "Konekshonnan"
+
+msgid "Care and tools"
+msgstr "Mantenshon i hèrmènt"
+
+msgid "About"
+msgstr "Informashon"
+
+msgid "Security"
+msgstr "Seguridat"
+
+msgid "Processor"
+msgstr "Prosesadó"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Free on the disk"
+msgstr "Liber riba e disko"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Accessibility"
+msgstr "Aksesibilidat"
+
+msgid "Mouse and touchpad"
+msgstr "Mouse i touchpad"
+
+msgid "Keyboard"
+msgstr "Teklado"
+
+msgid "Phones and devices"
+msgstr "Telefòn i aparato"
+
+msgid "Apps"
+msgstr "Aplikashonnan"
+
+msgid "Storage"
+msgstr "Almasenamentu"
+
+msgid "Resources"
+msgstr "Rekurso"
+
+msgid "Date and time"
+msgstr "Fecha i ora"
+
+msgid "Account"
+msgstr "Kuenta"
+
+msgid "Privacy"
+msgstr "Privasidat"
+
+msgid "Accent color"
+msgstr "Koló di aksènto"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Mensahe ta spera den e panel. Esnan urgente ta aparesé tòg."
+
+msgid "Show messages for"
+msgstr "Mustra mensahe durante"
+
+msgid "System sounds"
+msgstr "Zonido di sistema"
+
+msgid "Text size"
+msgstr "Tamaño di teksto"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Pa e desktòp, i pa e teksto den programa. Pa hasi tur kos mas grandi, usa Pantaya."
+
+msgid "Pointer size"
+msgstr "Tamaño di e puntero"
+
+msgid "High contrast"
+msgstr "Kontraste haltu"
+
+msgid "Click a screen to change it."
+msgstr "Klek riba un pantaya pa kambia e."
+
+msgid "Use this screen"
+msgstr "Usa e pantaya aki"
+
+msgid "Resolution"
+msgstr "Resolushon"
+
+msgid "Rotation"
+msgstr "Rotashon"
+
+msgid "Position"
+msgstr "Posishon"
+
+msgid "To the left"
+msgstr "Na man robes"
+
+msgid "To the right"
+msgstr "Na man drechi"
+
+msgid "Mirror on every screen"
+msgstr "Mustra meskos riba tur pantaya"
+
+msgid "Keep these screens as they are?"
+msgstr "Laga e pantayanan asina?"
+
+msgid "Keep"
+msgstr "Laga asina"
+
+msgid "Undo"
+msgstr "Deshasí"
+
+msgid "Play on"
+msgstr "Toka riba"
+
+msgid "Listen with"
+msgstr "Skucha ku"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Volume of each app"
+msgstr "Volúmen di kada aplikashon"
+
+msgid "Pointer speed"
+msgstr "Velosidat di e puntero"
+
+msgid "Left-handed"
+msgstr "Pa hende robes"
+
+msgid "Natural scrolling"
+msgstr "Skrol natural"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Ku skrol natural e página ta sigui bo dedenan, manera riba un telefòn."
+
+msgid "Tap the touchpad to click"
+msgstr "Tòch e touchpad pa klek"
+
+msgid "Languages of the keyboard"
+msgstr "Idioma di e teklado"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Spasi ta kambia entre nan."
+
+msgid "Speed of a held key"
+msgstr "Velosidat di un tekla primí"
+
+msgid "Time until a held key repeats"
+msgstr "Tempu te ora un tekla primí ta ripití"
+
+msgid "Connect my devices"
+msgstr "Konektá mi aparatonan"
+
+msgid "Pair, send files, find a phone"
+msgstr "Kopla, manda fail, haña un telefòn"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instalá KDE Connect riba e telefòn òf e otro kòmpiuter, den e mesun ret. Despues mensahe, fail i teksto kopiá ta pasa entre nan, enkriptá."
+
+msgid "Turn the screen off after"
+msgstr "Paga e pantaya despues di"
+
+msgid "Lock after"
+msgstr "Blòkia despues di"
+
+msgid "Sleep after"
+msgstr "Pone na soño despues di"
+
+msgid "Never"
+msgstr "Nunka"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Página web"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Pictures"
+msgstr "Imágen"
+
+msgid "Video"
+msgstr "Vidio"
+
+msgid "Music"
+msgstr "Músika"
+
+msgid "Text files"
+msgstr "Fail di teksto"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Habri ora di drenta seshon"
+
+msgid "Trash"
+msgstr "Baki di sushi"
+
+msgid "Share resources by itself"
+msgstr "Parti e rekursonan outomátikamente"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "E aplikashon ku ta dilanti ta bai promé, esnan skondí ta hala atras i ta duna memoria bèk ora tin poko. Un bateria abou ta spar energia."
+
+msgid "All running programs"
+msgstr "Tur programa ku ta kana"
+
+msgid "Set the clock from the internet"
+msgstr "Pone e oloshi via internet"
+
+msgid "Time zone"
+msgstr "Zona di tempu"
+
+msgid "Change the password"
+msgstr "Kambia e kontraseña"
+
+msgid "Remember recent files"
+msgstr "Kòrda fail resien"
+
+msgid "Remember what was copied"
+msgstr "Kòrda loke a ser kopiá"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Solamente riba e kòmpiuter aki. Ora bo paga esaki, loke tin aden ta ser kitá tambe."
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Niun hende den e ret no por yega na un programa riba e kòmpiuter aki, si bo no habri su porta."
+
+msgid "Computer"
+msgstr "Kòmpiuter"
+
+msgid "Find a setting"
+msgstr "Buska un konfigurashon"
+
+msgid "Wallpaper"
+msgstr "Fondo di pantaya"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Skohe un imágen"
+
+msgid "Font"
+msgstr "Tipo di lèter"
+
+msgid "Round corners"
+msgstr "Huki rondó"
+
+msgid "Solid bar and panels"
+msgstr "Bara i panel sólido"
+
+msgid "Outline of the clock"
+msgstr "Kontorno di e oloshi"
+
+msgid "Clock on the desktop"
+msgstr "Oloshi riba e desktòp"
+
+msgid "12-hour clock"
+msgstr "Oloshi di 12 ora"
+
+msgid "Date on the desktop"
+msgstr "Fecha riba e desktòp"
+
+msgid "Date on the bar"
+msgstr "Fecha riba e bara"
+
+msgid "Search"
+msgstr "Buska"
+
+msgid "More options"
+msgstr "Mas opshon"
+
+msgid "Make your own form"
+msgstr "Traha bo mes formato"
+
+msgid "Weekday"
+msgstr "Dia di siman"
+
+msgid "Month"
+msgstr "Luna"
+
+msgid "Year"
+msgstr "Aña"
+
+msgid "Order"
+msgstr "Órden"
+
+msgid "Between them"
+msgstr "Entre nan"
+
+msgid "Two digits for days and months"
+msgstr "Dos sifra pa dia i luna"
+
+msgid "Seconds on the bar"
+msgstr "Sekonde riba e bara"
+
+msgid "The week starts on"
+msgstr "Siman ta kuminsá riba"
+
+msgid "Numbers of the weeks"
+msgstr "Number di e simannan"
+
+msgid "Years"
+msgstr "Aña"
+
+msgid "When the lid closes"
+msgstr "Ora e tapa sera"
+
+msgid "The power button"
+msgstr "E boton di paga i sende"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Basha e baki di sushi despues di 30 dia"
+
+msgid "Variable refresh rate"
+msgstr "Frekuensia di refresko variabel"
+
+msgid "HDR from the next login"
+msgstr "HDR for di e siguiente seshon"
+
+msgid "Log me in without a password"
+msgstr "Laga mi drenta sin kontraseña"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Solamente despues ku e kòmpiuter start. Esun ku start e por lesa bo failnan."
+
+msgid "Other people"
+msgstr "Otro hende"
+
+msgid "My picture"
+msgstr "Mi potrèt"
+
+msgid "Back to the usual look"
+msgstr "Bèk na e aparensia normal"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "E kolónan, e fondo, e bara, e oloshi i e bentananan ta bira manera nan tabata e promé dia."
+
+msgid "Pointer color"
+msgstr "Koló di e puntero"
+
+msgid "Hue"
+msgstr "Tono"
+
+msgid "Saturation"
+msgstr "Saturashon"
+
+msgid "Lightness"
+msgstr "Klaridat"
+
+msgid "Color code"
+msgstr "Kódigo di koló"
+
+msgid "Multitasking"
+msgstr "Multitarea"
+
+msgid "Arrange windows"
+msgstr "Ordená bentana"
+
+msgid "Freely"
+msgstr "Liber"
+
+msgid "In halves"
+msgstr "Den mitar"
+
+msgid "One large"
+msgstr "Unu grandi"
+
+msgid "Gap between windows"
+msgstr "Espasio entre bentana"
+
+msgid "Solidity of other windows"
+msgstr "Solides di otro bentana"
+
+msgid "Colored frame"
+msgstr "Kuadro na koló"
+
+msgid "Number of workspaces"
+msgstr "Kantidat di espasio di trabou"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ta kambia esaki. Super+flecha ta move un bentana ordená, Super+F ta lag'é drif."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S ta pone un bentana un banda, Super+S ta trese e na kualke espasio di trabou i ta skonde e di nobo."
+
+msgid "Each screen has its own workspaces"
+msgstr "Kada pantaya tin su mes espasionan di trabou"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Solamente e pantaya ku e puntero ta kambia. Super+` ta bai na e siguiente pantaya, Super+O ta manda un bentana einan."
+
+msgid "Made by"
+msgstr "Trahá pa"
+
+msgid "Desktop"
+msgstr "Desktòp"
+
+msgid "One color"
+msgstr "Un koló"
+
+msgid "Background color"
+msgstr "Koló di fondo"
+
+msgid "How the picture fits"
+msgstr "Kon e imágen ta pas"
+
+msgid "Fills the screen"
+msgstr "Ta yena e pantaya"
+
+msgid "Seen as a whole"
+msgstr "Ta mustra kompletu"
+
+msgid "Darker"
+msgstr "Mas skur"
+
+msgid "Next picture after"
+msgstr "Siguiente imágen despues di"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "E imágennan ta bini for di e folder di bo mes imágen."
+
+msgid "Icons on the desktop"
+msgstr "Ikon riba e desktòp"
+
+msgid "Hidden"
+msgstr "Skondí"
+
+msgid "Home folder"
+msgstr "Folder personal"
+
+msgid "Open"
+msgstr "Habri"
+
+msgid "Open with another app"
+msgstr "Habri ku un otro aplikashon"
+
+msgid "Trust it and open"
+msgstr "Konfia e i habri"
+
+msgid "Rename"
+msgstr "Kambia nòmber"
+
+msgid "Move to trash"
+msgstr "Pone den baki di sushi"
+
+msgid "Empty the trash"
+msgstr "Basha e baki di sushi"
+
+msgid "Eject"
+msgstr "Saka"
+
+msgid "Properties"
+msgstr "Propiedat"
+
+msgid "Use the icons of Xfce"
+msgstr "Usa e ikonnan di Xfce"
+
+msgid "Small"
+msgstr "Chikitu"
+
+msgid "Medium"
+msgstr "Mediano"
+
+msgid "Large"
+msgstr "Grandi"
+
+msgid "Bar"
+msgstr "Bara"
+
+msgid "Edge of the screen"
+msgstr "Rant di e pantaya"
+
+msgid "Below"
+msgstr "Abou"
+
+msgid "Above"
+msgstr "Ariba"
+
+msgid "Apps on the bar"
+msgstr "Aplikashon riba e bara"
+
+msgid "At the start"
+msgstr "Na kuminsamentu"
+
+msgid "In the middle"
+msgstr "Meimei"
+
+msgid "Hide the bar"
+msgstr "Skonde e bara"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Hiba e puntero na e rant di e pantaya, i e ta bini bèk."
+
+msgid "Names of the windows"
+msgstr "Nòmber di e bentananan"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Battery in percent"
+msgstr "Bateria na porsentahe"
+
+msgid "Buttons of the windows"
+msgstr "Boton di e bentananan"
+
+msgid "Left"
+msgstr "Robes"
+
+msgid "Right"
+msgstr "Drechi"
+
+msgid "Shadows"
+msgstr "Sombra"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Yena un mitar ora di lastra na un rant"
+
+msgid "The keyboard follows the pointer"
+msgstr "E teklado ta sigui e puntero"
+
+msgid "A new window opens"
+msgstr "Un bentana nobo ta habri"
+
+msgid "In steps"
+msgstr "Den trapi"
+
+msgid "Where there is room"
+msgstr "Kaminda tin espasio"
+
+msgid "At the pointer"
+msgstr "Na e puntero"
+
+msgid "Corner for messages"
+msgstr "Huki pa mensahe"
+
+msgid "Speed of the wheel"
+msgstr "Velosidat di e wil"
+
+msgid "Faster when moved quickly"
+msgstr "Mas lihé ora move e lihé"
+
+msgid "Time for a double click"
+msgstr "Tempu pa un dòbel klek"
+
+msgid "Touchpad rests while typing"
+msgstr "Touchpad ta sosegá ora bo ta tek"
+
+msgid "Both buttons are the middle one"
+msgstr "Tur dos boton huntu ta esun di meimei"
+
+msgid "Number keys on after login"
+msgstr "Teklanan di number sendé despues di drenta seshon"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock ta"
+
+msgid "Change the language with"
+msgstr "Kambia e idioma ku"
+
+msgid "Shortcuts"
+msgstr "Kombinashon di tekla"
+
+msgid "Choose a program for each of these keys."
+msgstr "Skohe un programa pa kada un di e teklanan aki."
+
+msgid "Windows"
+msgstr "Bentana"
+
+msgid "Workspaces and screens"
+msgstr "Espasio di trabou i pantaya"
+
+msgid "Fill the screen, or hide"
+msgstr "Yena e pantaya, òf skonde"
+
+msgid "Go to the window beside"
+msgstr "Bai na e bentana banda"
+
+msgid "Go to a workspace"
+msgstr "Bai na un espasio di trabou"
+
+msgid "Take the window to a workspace"
+msgstr "Hiba e bentana na un espasio di trabou"
+
+msgid "Go to the next screen"
+msgstr "Bai na e siguiente pantaya"
+
+msgid "Send the window to the next screen"
+msgstr "Manda e bentana na e siguiente pantaya"
+
+msgid "Nothing"
+msgstr "Nada"
+
+msgid "Warmth"
+msgstr "Kalor"
+
+msgid "Night light in the evening"
+msgstr "Lus di anochi ora ta bira skur"
+
+msgid "Dark mode in the evening"
+msgstr "Modo skur anochi"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Anochi ta di 18:00 pa 6:00."
+
+msgid "Name of this computer"
+msgstr "Nòmber di e kòmpiuter aki"
+
+msgid "Stage"
+msgstr "Esenario"
+
+msgid "Picture held"
+msgstr "Imágen pará"
+
+msgid "Swap two screens"
+msgstr "Kambia dos pantaya di lugá"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "E esenario ta e pantaya ku otro hende ta wak. E bara, ikonnan i mensahenan no ta aparesé einan, i su imágen por keda pará."
+
+msgid "Dark mode"
+msgstr "Modo skur"
+
+msgid "On"
+msgstr "Sendé"
+
+msgid "Off"
+msgstr "Pagá"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Screenshot"
+msgstr "Foto di pantaya"
+
+msgid "Volume"
+msgstr "Volúmen"
+
+msgid "Lock"
+msgstr "Blòkia"
+
+msgid "Brightness"
+msgstr "Briyo"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "No disponibel"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Saving"
+msgstr "Spar"
+
+msgid "Balanced"
+msgstr "Balansá"
+
+msgid "Fast"
+msgstr "Lihé"
+
+msgid "Just closed"
+msgstr "Ku a kaba di sera"
+
+msgid "Timer"
+msgstr "Timer"
+
+msgid "Focus"
+msgstr "Konsentrashon"
+
+msgid "It counts down on the bar"
+msgstr "E ta konta bèk riba e bara"
+
+msgid "Time is up"
+msgstr "Tempu a kaba"
+
+msgid "Keep these programs as a nest"
+msgstr "Warda e programanan aki komo un nèshi"
+
+msgid "Try it out without installing it"
+msgstr "Purba sin instalá"
+
+msgid "Animations"
+msgstr "Animashon"
+
+msgid "Night light"
+msgstr "Lus di anochi"
+
+msgid "Health"
+msgstr "Salú"
+
+msgid "Record"
+msgstr "Graba"
+
+msgid "Stop"
+msgstr "Stòp"
+
+msgid "Copy text"
+msgstr "Kopia teksto"
+
+msgid "The battery is almost empty"
+msgstr "E bateria ta kasi bashí"
+
+msgid "Plug the computer in soon."
+msgstr "Pone e kòmpiuter na koriente pronto."
+
+msgid "Guest"
+msgstr "Bishitante"
+
+msgid "No password needed"
+msgstr "No mester di kontraseña"
+
+msgid "Password"
+msgstr "Kontraseña"
+
+msgid "Unlock"
+msgstr "Desblòkia"
+
+msgid "Log in"
+msgstr "Drenta"
+
+msgid "Good morning"
+msgstr "Bon dia"
+
+msgid "Good afternoon"
+msgstr "Bon tardi"
+
+msgid "Good evening"
+msgstr "Bon nochi"
+
+msgid "AI programs"
+msgstr "Programa di AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Laga programa di AI manehá e kòmpiuter aki"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Nan ta konektá ku MCP. Sin bo permiso nan no por kambia nada."
+
+msgid "Copy the connection"
+msgstr "Kopia e konekshon"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Plak e den e konfigurashon di MCP di bo programa di AI."
+
+msgid "What it may do by itself"
+msgstr "Loke e por hasi di su mes"
+
+msgid "Stop it now"
+msgstr "Stòp e awor"
+
+msgid "Ask first"
+msgstr "Puntra promé"
+
+msgid "It asks you before everything that it does."
+msgstr "E ta puntra bo promé ku tur loke e ta hasi."
+
+msgid "Helper"
+msgstr "Yudadó"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "E ta usa e desktòp di su mes, i ta puntra promé ku e instalá algu."
+
+msgid "Automatic"
+msgstr "Outomátiko"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "E ta instalá i aktualisá tambe di su mes. E ta puntra semper promé ku e kita algu."
+
+msgid "Until {}."
+msgstr "Te {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock ta sendé"
+
+msgid "Notifications"
+msgstr "Notifikashon"
+
+msgid "Airplane mode"
+msgstr "Modo avion"
+
+msgid "Do not disturb"
+msgstr "No molestiá"
+
+msgid "No notifications"
+msgstr "No tin notifikashon"
+
+msgid "Checking…"
+msgstr "Ta kontrolá…"
+
+msgid "Same as now"
+msgstr "Meskos ku awor"
+
+msgid "This file cannot be shown here"
+msgstr "No por mustra e fail aki"
+
+msgid "The password is wrong. Try again."
+msgstr "E kontraseña ta robes. Purba di nobo."
+
+msgid "Apps change after you log in again"
+msgstr "Aplikashon ta kambia despues ku bo drenta seshon di nobo"
+
+msgid "New window"
+msgstr "Bentana nobo"
+
+msgid "Keep on the bar"
+msgstr "Tene riba e bara"
+
+msgid "Remove from the bar"
+msgstr "Kita for di e bara"
+
+msgid "Close"
+msgstr "Sera"
+
+msgid "No open windows"
+msgstr "No tin bentana habrí"
+
+msgid "Settings"
+msgstr "Konfigurashon"
+
+msgid "Size of everything on the screen"
+msgstr "Tamaño di tur kos riba e pantaya"
+
+msgid "Printers"
+msgstr "Printer"
+
+msgid "Files"
+msgstr "Fail"
+
+msgid "Updates"
+msgstr "Aktualisashon"
+
+msgid "Copy"
+msgstr "Kopia"
+
+msgid "Only in this version"
+msgstr "Solamente den e vershon aki"
+
+msgid "Only in the file of today"
+msgstr "Solamente den e fail di awe"
+
+msgid "Font of titles"
+msgstr "Tipo di lèter di título"
+
+msgid "Font of documents"
+msgstr "Tipo di lèter di dokumento"
+
+msgid "Font of code and the terminal"
+msgstr "Tipo di lèter di kódigo i di e terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Un terminal ku ta habrí ta tene su tipo di lèter te ora bo habri un nobo."
+
+msgid "As in the interface"
+msgstr "Manera den e interfas"
+
+msgid "Smooth letters"
+msgstr "Lèter lizu"
+
+msgid "In gray"
+msgstr "Na shinishi"
+
+msgid "In color"
+msgstr "Na koló"
+
+msgid "Fit letters to the pixels"
+msgstr "Pas lèter na e pixelnan"
+
+msgid "Slightly"
+msgstr "Un tiki"
+
+msgid "Fully"
+msgstr "Kompletu"
+
+msgid "Order of the colors in a pixel"
+msgstr "Órden di e kolónan den un pixel"
+
+msgid "Kind of movement"
+msgstr "Tipo di moveshon"
+
+msgid "Calm"
+msgstr "Trankil"
+
+msgid "Usual"
+msgstr "Normal"
+
+msgid "Lively"
+msgstr "Bibu"
+
+msgid "Speed of movement"
+msgstr "Velosidat di moveshon"
+
+msgid "Icons"
+msgstr "Ikon"
+
+msgid "Shape of the pointer"
+msgstr "Forma di e puntero"
+
+msgid "Look of programs"
+msgstr "Aparensia di programa"
+
+msgid "Add from a file"
+msgstr "Agregá for di un fail"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikon, puntero i aparensia pa programa, paketá komo tar òf zip."
+
+msgid "Nothing in this file can be added"
+msgstr "No tin nada den e fail aki ku por ser agregá"
+
+msgid "Stretched"
+msgstr "Reká"
+
+msgid "Side by side"
+msgstr "Banda di otro"
+
+msgid "Across all screens"
+msgstr "Riba tur pantaya huntu"
+
+msgid "Into a second color"
+msgstr "Te den un di dos koló"
+
+msgid "Second color"
+msgstr "Di dos koló"
+
+msgid "In random order"
+msgstr "Den kualke órden"
+
+msgid "Another picture in the evening"
+msgstr "Un otro imágen anochi"
+
+msgid "For the screen"
+msgstr "Pa e pantaya"
+
+msgid "All"
+msgstr "Tur"
+
+msgid "As on all"
+msgstr "Manera riba tur"
+
+msgid "Save this look as a file"
+msgstr "Warda e aparensia aki komo fail"
+
+msgid "Take a look from a file"
+msgstr "Tuma un aparensia for di un fail"
+
+msgid "Stay awake"
+msgstr "Keda lantá"
+
+msgid "Dim the screen after"
+msgstr "Baha e lus di pantaya despues di"
+
+msgid "When nobody is there"
+msgstr "Ora no tin hende"
+
+msgid "Plugged in"
+msgstr "Na koriente"
+
+msgid "On battery"
+msgstr "Riba bateria"
+
+msgid "When the battery is almost empty"
+msgstr "Ora e bateria ta kasi bashí"
+
+msgid "Hibernate"
+msgstr "Hiberná"
+
+msgid "Sleep, then hibernate"
+msgstr "Pone na soño, despues hiberná"
+
+msgid "Keyboard light"
+msgstr "Lus di teklado"
+
+msgid "Programs in the background"
+msgstr "Programa riba fondo"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programa manera chat ta mustra akinan ku nan ta kana. Loke no tin espasio ta tras di e flecha."
+
+msgid "Where each sign stands"
+msgstr "Unda kada señal ta"
+
+msgid "On the bar"
+msgstr "Riba e bara"
+
+msgid "Behind the arrow"
+msgstr "Tras di e flecha"
+
+msgid "No program shows a sign now"
+msgstr "Niun programa no ta mustra un señal awor"
+
+msgid "This program does not answer"
+msgstr "E programa aki no ta kontestá"
+
+msgid "There is nothing in this menu"
+msgstr "No tin nada den e menú aki"
+
+msgid "Places"
+msgstr "Lugánan"
+
+msgid "Recent files"
+msgstr "Fail resien"
+
+msgid "Clear this list"
+msgstr "Basha e lista aki"
+
+msgid "Nothing here yet"
+msgstr "No tin nada akinan ainda"
+
+msgid "New"
+msgstr "Nobo"
+
+msgid "Add to favorites"
+msgstr "Agregá na faborito"
+
+msgid "Remove from favorites"
+msgstr "Kita for di faborito"
+
+msgid "Put on the desktop"
+msgstr "Pone riba e desktòp"
+
+msgid "No longer open at login"
+msgstr "No habri mas ora di drenta seshon"
+
+msgid "Hide from the menu"
+msgstr "Skonde for di e menú"
+
+msgid "Show in the menu"
+msgstr "Mustra den e menú"
+
+msgid "Hidden apps"
+msgstr "Aplikashon skondí"
+
+msgid "Remove this app"
+msgstr "Kita e aplikashon aki"
+
+msgid "Open with the other graphics card"
+msgstr "Habri ku e otro karchi gráfiko"
+
+msgid "Name"
+msgstr "Nòmber"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "Command"
+msgstr "Komando"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Save"
+msgstr "Warda"
+
+msgid "Undo all changes"
+msgstr "Deshasí tur kambio"
+
+msgid "Run a command"
+msgstr "Ehekutá un komando"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab ta kompletá e, Ctrl+Enter ta ehekutá e den un terminal."
+
+msgid "There is no program “{}”."
+msgstr "No tin programa “{}”."
+
+msgid "Show in its folder"
+msgstr "Mustra den su folder"
+
+msgid "Open with {}"
+msgstr "Habri ku {}"
+
+msgid "Remove from this list"
+msgstr "Kita for di e lista aki"
+
+msgid "Width of the start menu"
+msgstr "Hanchura di e menú di inisio"
+
+msgid "Height of the start menu"
+msgstr "Haltura di e menú di inisio"
+
+msgid "Columns in the start menu"
+msgstr "Kolumna den e menú di inisio"
+
+msgid "Icons in the start menu"
+msgstr "Ikon den e menú di inisio"
+
+msgid "Most used apps first"
+msgstr "Aplikashon mas usá promé"
+
+msgid "Favorites in the start menu"
+msgstr "Faborito den e menú di inisio"
+
+msgid "Categories in the start menu"
+msgstr "Kategoria den e menú di inisio"
+
+msgid "Places in the start menu"
+msgstr "Lugá den e menú di inisio"
+
+msgid "Recent files in the start menu"
+msgstr "Fail resien den e menú di inisio"
+
+msgid "Title bars"
+msgstr "Bara di título"
+
+msgid "Workspaces"
+msgstr "Espasio di trabou"
+
+msgid "Corners and gestures"
+msgstr "Huki i gesto"
+
+msgid "Order of the buttons"
+msgstr "Órden di e botonnan"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Skohe un boton, despues move e ku e flechanan òf kita e."
+
+msgid "Double click on the title"
+msgstr "Dòbel klek riba e título"
+
+msgid "Middle click on the title"
+msgstr "Klek meimei riba e título"
+
+msgid "Right click on the title"
+msgstr "Klek drechi riba e título"
+
+msgid "Wheel on the title"
+msgstr "Wil riba e título"
+
+msgid "Fill the screen"
+msgstr "Yena e pantaya"
+
+msgid "Roll up"
+msgstr "Lora bai ariba"
+
+msgid "Minimize"
+msgstr "Minimalisá"
+
+msgid "Behind the others"
+msgstr "Tras di e otronan"
+
+msgid "Always on top"
+msgstr "Semper riba tur"
+
+msgid "On all workspaces"
+msgstr "Riba tur espasio di trabou"
+
+msgid "Menu of the window"
+msgstr "Menú di e bentana"
+
+msgid "Move"
+msgstr "Move"
+
+msgid "Change the size"
+msgstr "Kambia e tamaño"
+
+msgid "To another workspace"
+msgstr "Na un otro espasio di trabou"
+
+msgid "To the next screen"
+msgstr "Na e siguiente pantaya"
+
+msgid "Icon of the program"
+msgstr "Ikon di e programa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Tekla pa move un bentana na unda ku ta"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Tene e primí i lastra: e boton robes ta move e bentana, e boton drechi ta kambia su tamaño."
+
+msgid "Width of the edge for resizing"
+msgstr "Hanchura di e rant pa kambia tamaño"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programa no por bini dilanti di nan mes"
+
+msgid "The bar shows which window wants you instead."
+msgstr "En bes di esei, e bara ta mustra kua bentana ta yama bo."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab ta mustra"
+
+msgid "As a list"
+msgstr "Komo un lista"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab ta pasa dor di tur espasio di trabou"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab ta keda riba e pantaya aki"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ta aparesé despues di"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Solamente e bentananan di e espasio di trabou aki riba e bara"
+
+msgid "Names of the workspaces"
+msgstr "Nòmber di e espasionan di trabou"
+
+msgid "The first one comes after the last"
+msgstr "E promé ta bini despues di e último"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Lastra un bentana na e banda pa kambia di espasio di trabou"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Tene e bentana un ratu na e rant robes òf drechi di e pantaya."
+
+msgid "The corners of the screen do something"
+msgstr "E hukinan di e pantaya ta hasi algu"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Hiba e puntero den un huki. Nada no ta pasa ora un programa ta yena e pantaya."
+
+msgid "Corner"
+msgstr "Huki"
+
+msgid "The pointer waits in the corner for"
+msgstr "E puntero ta spera den e huki durante"
+
+msgid "Gestures on the touchpad"
+msgstr "Gesto riba e touchpad"
+
+msgid "What the fingers do"
+msgstr "Loke e dedenan ta hasi"
+
+msgid "Swipe left"
+msgstr "Slip pa robes"
+
+msgid "Swipe right"
+msgstr "Slip pa drechi"
+
+msgid "Swipe up"
+msgstr "Slip pa ariba"
+
+msgid "Swipe down"
+msgstr "Slip pa abou"
+
+msgid "Pinch together"
+msgstr "Hala dedenan serka di otro"
+
+msgid "Spread apart"
+msgstr "Habri dede for di otro"
+
+msgid "Rest and hold"
+msgstr "Pone i tene"
+
+msgid "Edge of the touchscreen"
+msgstr "Rant di e pantaya táktil"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Slip ku un dede for di e rant pa den e pantaya."
+
+msgid "Show the desktop"
+msgstr "Mustra e desktòp"
+
+msgid "Next workspace"
+msgstr "Siguiente espasio di trabou"
+
+msgid "Previous workspace"
+msgstr "Espasio di trabou anterior"
+
+msgid "Add a workspace"
+msgstr "Agregá un espasio di trabou"
+
+msgid "Remove this workspace"
+msgstr "Kita e espasio di trabou aki"
+
+msgid "Sticky keys"
+msgstr "Tekla ku ta pega"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt i e tekla Windows ta konta pa e siguiente tekla despues di primi nan un biaha. Dos biaha ta blòkia nan, un di tres biaha ta laga nan lòs."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Puntra despues di primi Shift sinku biaha"
+
+msgid "Turn on sticky keys?"
+msgstr "Sende e teklanan ku ta pega?"
+
+msgid "Turn on"
+msgstr "Sende"
+
+msgid "Not now"
+msgstr "Awor no"
+
+msgid "Do not ask again"
+msgstr "No puntra mas"
+
+msgid "Slow keys"
+msgstr "Tekla pokopoko"
+
+msgid "Hold each key for"
+msgstr "Tene kada tekla durante"
+
+msgid "Ignore repeated presses"
+msgstr "Ignorá primimentu ripití"
+
+msgid "Ignore the same key for"
+msgstr "Ignorá e mesun tekla durante"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Mustra ora Caps Lock òf Num Lock kambia"
+
+msgid "Sounds for these keys"
+msgstr "Zonido pa e teklanan aki"
+
+msgid "Move the pointer with the number pad"
+msgstr "Move e puntero ku e teklado numériko"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Ora Num Lock ta pagá: 5 ta klek, + ta klek dos biaha, 0 ta tene i . ta laga lòs. / * - ta skohe e boton robes, meimei òf drechi."
+
+msgid "Speed with the number pad"
+msgstr "Velosidat ku e teklado numériko"
+
+msgid "Time until full speed"
+msgstr "Tempu te na velosidat kompletu"
+
+msgid "Click by resting the pointer"
+msgstr "Klek ora e puntero ta para ketu"
+
+msgid "Rest before the click"
+msgstr "Tempu ketu promé ku e klek"
+
+msgid "Right click by holding the left button"
+msgstr "Klek drechi dor di tene e boton robes"
+
+msgid "Hold the button for"
+msgstr "Tene e boton durante"
+
+msgid "Flash instead of a sound"
+msgstr "Flèsh en bes di un zonido"
+
+msgid "Window title"
+msgstr "Título di e bentana"
+
+msgid "Whole screen"
+msgstr "Henter e pantaya"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl ta mustra unda e puntero ta"
+
+msgid "Magnify more or less"
+msgstr "Hasi mas grandi òf mas chikitu"
+
+msgid "Magnification"
+msgstr "Engrandesementu"
+
+msgid "It magnifies"
+msgstr "E ta engrandesé"
+
+msgid "Around the pointer"
+msgstr "Rònt di e puntero"
+
+msgid "Follow what is typed"
+msgstr "Sigui loke ta ser teká"
+
+msgid "Click"
+msgstr "Klek"
+
+msgid "Double click"
+msgstr "Dòbel klek"
+
+msgid "Right click"
+msgstr "Klek drechi"
+
+msgid "Drag"
+msgstr "Lastra"
+
+msgid "To another corner"
+msgstr "Na un otro huki"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Ret ku kabel"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dato mobil"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Otro aparato ta bai online via e kòmpiuter aki. Mientrastantu e ta laga su mes ret di Wi-Fi."
+
+msgid "Connect"
+msgstr "Konektá"
+
+msgid "Disconnect"
+msgstr "Deskonektá"
+
+msgid "Forget"
+msgstr "Lubidá"
+
+msgid "Connecting…"
+msgstr "Ta konektá…"
+
+msgid "Almost there…"
+msgstr "Kasi kla…"
+
+msgid "Hidden network"
+msgstr "Ret skondí"
+
+msgid "Name of the network"
+msgstr "Nòmber di e ret"
+
+msgid "Search again"
+msgstr "Buska di nobo"
+
+msgid "Searching…"
+msgstr "Ta buska…"
+
+msgid "No internet"
+msgstr "No tin internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "E kòmpiuter aki ta konektá, pero e ret no ta yega na internet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "E ret aki ke pa bo drenta promé riba un página web."
+
+msgid "Open the login page"
+msgstr "Habri e página pa drenta"
+
+msgid "Saved"
+msgstr "Wardá"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "E ret aki no tin kontraseña. Otro hende den besindario por ta por lesa loke ta ser mandá."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "E ret aki mester di un kuenta di un kompania òf un skol. Yena esaki den e detayenan di e ret."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "E protekshon di e ret aki ta bieu i fásil pa kibra. Por konfigurá e solamente den e detayenan di e ret."
+
+msgid "Network details"
+msgstr "Detaye di e ret"
+
+msgid "The connection did not work. Try again."
+msgstr "E konekshon no a logra. Purba di nobo."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "E ret a nenga e kòmpiuter aki. Podisé e kontraseña ta robes, òf e ret ta muchu leu."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "E ret no ta kontestá. Start su router di nobo por yuda."
+
+msgid "This network is not nearby any more."
+msgstr "E ret aki no ta den besindario mas."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Bo no tin permiso pa kambia esaki. Puntra e persona ku ta kuida e kòmpiuter aki."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "E servisio di ret no ta kontestá. Purba di nobo aki un ratu."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "No por skohe ret akinan, pasobra NetworkManager no ta kana riba e kòmpiuter aki."
+
+msgid "This computer has no Wi-Fi."
+msgstr "E kòmpiuter aki no tin Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Un tekla òf un switch riba e kòmpiuter a paga Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "E kontraseña tin por lo ménos 8 karakter."
+
+msgid "No cable"
+msgstr "No tin kabel"
+
+msgid "All networks"
+msgstr "Tur ret"
+
+msgid "No networks nearby"
+msgstr "No tin ret den besindario"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "E VPN aki ta pidi su kontraseña na un manera ku no por ser mustrá akinan. Warda e kontraseña den e detayenan di e ret, i despues sende e VPN di nobo."
+
+msgid "Private key"
+msgstr "Yabi privá"
+
+msgid "Password of the certificate"
+msgstr "Kontraseña di e sertifikado"
+
+msgid "Show the password"
+msgstr "Mustra e kontraseña"
+
+msgid "Cancel"
+msgstr "Kanselá"
+
+msgid "Back"
+msgstr "Bèk"
+
+msgid "My shortcuts"
+msgstr "Mi kombinashonnan"
+
+msgid "New shortcut"
+msgstr "Kombinashon nobo"
+
+msgid "Press the new keys"
+msgstr "Primi e teklanan nobo"
+
+msgid "Esc cancels."
+msgstr "Esc ta kanselá."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Skohe akinan e teklanan pa tene primí, despues primi e último."
+
+msgid "Used by: {}"
+msgstr "Usá pa: {}"
+
+msgid "Take over"
+msgstr "Tuma over"
+
+msgid "Other keys"
+msgstr "Otro tekla"
+
+msgid "Use anyway"
+msgstr "Usa tòg"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Hopi aplikashon ta usa e teklanan aki nan mes. Nan lo no haña nan mas."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "E tekla aki ta pa tek. Tene Ctrl, Alt òf Super huntu kuné."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 te F12 ta di e sistema mes. Nan ta e salida ora un pantaya pega."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "E teklanan aki ta kambia e idioma di e teklado. E página Teklado tin otro pa esei."
+
+msgid "Change"
+msgstr "Kambia"
+
+msgid "Remove"
+msgstr "Kita"
+
+msgid "Add other keys"
+msgstr "Agregá otro tekla"
+
+msgid "Set back to"
+msgstr "Pone bèk na"
+
+msgid "Set all shortcuts back"
+msgstr "Pone tur kombinashon bèk"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "E ora ei e teklanan di e desktòp ta manera e promé dia. Mi kombinashonnan ta keda kaminda nan teklanan ta liber."
+
+msgid "Open an app"
+msgstr "Habri un aplikashon"
+
+msgid "Open a page or turn a switch"
+msgstr "Habri un página òf sende un switch"
+
+msgid "Such as: firefox --private-window"
+msgstr "Por ehèmpel: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "No tin un programa asina riba e kòmpiuter aki."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "E fail ~/.config/labwc/rc.xml ta di bo mes, pues kambio hasí akinan no tin efekto."
+
+msgid "Louder"
+msgstr "Mas duru"
+
+msgid "Quieter"
+msgstr "Mas poko poko"
+
+msgid "Sound off or on"
+msgstr "Zonido sendé òf pagá"
+
+msgid "Play or pause"
+msgstr "Toka òf pousa"
+
+msgid "Pause"
+msgstr "Pousa"
+
+msgid "Next track"
+msgstr "Siguiente pista"
+
+msgid "Previous track"
+msgstr "Pista anterior"
+
+msgid "Brighter screen"
+msgstr "Pantaya mas kla"
+
+msgid "Darker screen"
+msgstr "Pantaya mas skur"
+
+msgid "Previous window"
+msgstr "Bentana anterior"
+
+msgid "Screenshot of the whole screen"
+msgstr "Foto di henter e pantaya"
+
+msgid "Show the window put aside"
+msgstr "Mustra e bentana ku ta un banda"
+
+msgid "Calculator"
+msgstr "Kalkuladó"
+
+msgid "Documents"
+msgstr "Dokumento"
+
+msgid "Spreadsheets"
+msgstr "Spreadsheet"
+
+msgid "Presentations"
+msgstr "Presentashon"
+
+msgid "Source code"
+msgstr "Kódigo fuente"
+
+msgid "Files open with"
+msgstr "Fail ta habri ku"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Esakinan ta start ora bo drenta seshon. Paga loke bo no mester: e kòmpiuter ta kla mas lihé."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "E desktòp mes ta hasi esaki, pues e ta keda pagá"
+
+msgid "From the system"
+msgstr "For di e sistema"
+
+msgid "Wait before it starts"
+msgstr "Spera promé ku e start"
+
+msgid "Start now"
+msgstr "Start awor"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Loke ta konektá"
+
+msgid "When a USB drive comes"
+msgstr "Ora un USB drenta"
+
+msgid "When a memory card comes"
+msgstr "Ora un karchi di memoria drenta"
+
+msgid "When a disc comes"
+msgstr "Ora un disko drenta"
+
+msgid "When a camera comes"
+msgstr "Ora un kámara drenta"
+
+msgid "When a phone or player comes"
+msgstr "Ora un telefòn òf player drenta"
+
+msgid "Open the folder"
+msgstr "Habri e folder"
+
+msgid "Do nothing"
+msgstr "No hasi nada"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "E ta konektá. Bo ke habri e?"
+
+msgid "You can take it out now."
+msgstr "Bo por saka e awor."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} ta us'é ainda. Sera e i purba di nobo."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Un programa ta us'é ainda. Sera su failnan i purba di nobo."
+
+msgid "Please wait, leave it in"
+msgstr "Por fabor spera, lag'é aden"
+
+msgid "Locked with a password"
+msgstr "Blòkiá ku un kontraseña"
+
+msgid "Password for {}"
+msgstr "Kontraseña pa {}"
+
+msgid "It could not be opened."
+msgstr "No por a habri e."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "No por a saka e. Lag'é aden i purba di nobo."
+
+msgid "USB drive"
+msgstr "USB"
+
+msgid "Memory card"
+msgstr "Karchi di memoria"
+
+msgid "Disc"
+msgstr "Disko"
+
+msgid "Camera"
+msgstr "Kámara"
+
+msgid "Phone or player"
+msgstr "Telefòn òf player"
+
+msgid "Cut"
+msgstr "Kòrta"
+
+msgid "Paste"
+msgstr "Plak"
+
+msgid "Select all"
+msgstr "Selektá tur"
+
+msgid "New folder"
+msgstr "Folder nobo"
+
+msgid "New document"
+msgstr "Dokumento nobo"
+
+msgid "Empty document"
+msgstr "Dokumento bashí"
+
+msgid "Sort by"
+msgstr "Ordená segun"
+
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Keep the icons sorted"
+msgstr "Tene e ikonnan ordená"
+
+msgid "Close the gaps"
+msgstr "Sera e espasionan bashí"
+
+msgid "Delete forever"
+msgstr "Eliminá pa semper"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” lo ser eliminá. No por deshasí esaki."
+
+msgid "There is no trash for this place."
+msgstr "No tin baki di sushi pa e lugá aki."
+
+msgid "{} and more: {}"
+msgstr "{} i mas: {}"
+
+msgid "This name is already there"
+msgstr "E nòmber aki ta eksistí kaba"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nSi bo remplasá e, esun bieu ta bai den e baki di sushi."
+
+msgid "Keep both"
+msgstr "Tene tur dos"
+
+msgid "Replace"
+msgstr "Remplasá"
+
+msgid "Skip"
+msgstr "Salta"
+
+msgid "Copying…"
+msgstr "Ta kopia…"
+
+msgid "Moving…"
+msgstr "Ta move…"
+
+msgid "This did not work"
+msgstr "Esaki no a logra"
+
+msgid "You do not have the right to do this."
+msgstr "Bo no tin derecho di hasi esaki."
+
+msgid "The disk is full."
+msgstr "E disko ta yen."
+
+msgid "This file or folder is no longer there."
+msgstr "E fail òf folder aki no t'ei mas."
+
+msgid "A folder cannot go into itself."
+msgstr "Un folder no por drenta den su mes."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Esaki no por ta un nòmber. E no mag ta bashí ni tin “/” aden."
+
+msgid "{} more"
+msgstr "{} mas"
+
+msgid "Drives and USB sticks"
+msgstr "Disko i USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Esakinan ta para riba e desktòp banda di e failnan."
+
+msgid "Screen with the icons"
+msgstr "Pantaya ku e ikonnan"
+
+msgid "Show messages with mako"
+msgstr "Mustra mensahe ku mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Number riba e ikonnan di programa"
+
+msgid "Do not disturb at set times"
+msgstr "No molestiá na ora fiho"
+
+msgid "Starts at"
+msgstr "Ta kuminsá"
+
+msgid "Ends at"
+msgstr "Ta kaba"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "No molestiá ora e pantaya ta ser kompartí"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "No molestiá ora un programa ta yena e pantaya"
+
+msgid "Every program that sends something appears here."
+msgstr "Kada programa ku ta manda algu ta aparesé akinan."
+
+msgid "Allow messages"
+msgstr "Permití mensahe"
+
+msgid "Show on the screen"
+msgstr "Mustra riba e pantaya"
+
+msgid "Play a sound"
+msgstr "Toka un zonido"
+
+msgid "Show the text on the lock screen"
+msgstr "Mustra e teksto riba e pantaya di blòkio"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Aparesé tambe durante “No molestiá”"
+
+msgid "Only in the list"
+msgstr "Solamente den e lista"
+
+msgid "Now"
+msgstr "Awor"
+
+msgid "{} min ago"
+msgstr "{} min pasá"
+
+msgid "{} h ago"
+msgstr "{} ora pasá"
+
+msgid "Remove all"
+msgstr "Kita tur"
+
+msgid "Reply"
+msgstr "Kontestá"
+
+msgid "Send"
+msgstr "Manda"
+
+msgid "Louder than 100%"
+msgstr "Mas duru ku 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Bon pa grabashon ku ta zona poko poko. Otronan por zona skèrpi."
+
+msgid "Balance left and right"
+msgstr "Balansa robes i drechi"
+
+msgid "Connector"
+msgstr "Konektor"
+
+msgid "Test the speakers"
+msgstr "Tèst e speakernan"
+
+msgid "Front left"
+msgstr "Dilanti robes"
+
+msgid "Front right"
+msgstr "Dilanti drechi"
+
+msgid "Center"
+msgstr "Sentro"
+
+msgid "Bass speaker"
+msgstr "Speaker di bas"
+
+msgid "Side left"
+msgstr "Banda robes"
+
+msgid "Side right"
+msgstr "Banda drechi"
+
+msgid "Back left"
+msgstr "Patras robes"
+
+msgid "Back right"
+msgstr "Patras drechi"
+
+msgid "What it hears now"
+msgstr "Loke e ta tende awor"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Kon un aparato ta traha: ku òf sin su mikrofon, òf via HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "E aplikashonnan ku ta toka òf graba awor. Un klek ta skohe un otro aparato pa unu."
+
+msgid "Like all others"
+msgstr "Manera tur otro"
+
+msgid "The sound system does not answer"
+msgstr "E sistema di zonido no ta kontestá"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire no ta kana. Normalmente e ta start ora bo drenta seshon, i e página aki ta sigui asina ku e t'ei."
+
+msgid "Sound of a notification"
+msgstr "Zonido di un notifikashon"
+
+msgid "Sound at login"
+msgstr "Zonido ora di drenta seshon"
+
+msgid "Sound at logout"
+msgstr "Zonido ora di sali for di seshon"
+
+msgid "Sound when plugged in"
+msgstr "Zonido ora di konektá"
+
+msgid "Sound when pulled out"
+msgstr "Zonido ora di deskonektá"
+
+msgid "Sound of an almost empty battery"
+msgstr "Zonido di un bateria kasi bashí"
+
+msgid "Sound of a screenshot"
+msgstr "Zonido di un foto di pantaya"
+
+msgid "Sound of louder and quieter"
+msgstr "Zonido di mas duru i mas poko poko"
+
+msgid "Sound of the timer"
+msgstr "Zonido di e timer"
+
+msgid "Usual sound"
+msgstr "Zonido normal"
+
+msgid "No sound"
+msgstr "Sin zonido"
+
+msgid "Choose a file"
+msgstr "Skohe un fail"
+
+msgid "{} uses the microphone"
+msgstr "{} ta usa e mikrofon"
+
+msgid "{} uses the camera"
+msgstr "{} ta usa e kámara"
+
+msgid "Position in the song"
+msgstr "Posishon den e kantika"
+
+msgid "Time to think again before the end"
+msgstr "Tempu pa pensa un biaha mas promé ku final"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Promé ku e kòmpiuter paga òf start di nobo, i promé ku bo sali for di seshon. Ku 0 e ta sosodé mesora."
+
+msgid "Shut the computer down?"
+msgstr "Paga e kòmpiuter?"
+
+msgid "Restart the computer?"
+msgstr "Start e kòmpiuter di nobo?"
+
+msgid "Log out?"
+msgstr "Sali for di seshon?"
+
+msgid "By itself in {} s"
+msgstr "Di su mes den {} s"
+
+msgid "The programs are closing…"
+msgstr "E programanan ta serando…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Esakinan ta habrí ainda. Por ta nan tin algu ku no a ser wardá."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Algu ta trahando ainda i ta pidi bo spera."
+
+msgid "Do it anyway"
+msgstr "Hasi e tòg"
+
+msgid "Stay"
+msgstr "Keda"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Start di nobo den e konfigurashon di e firmware"
+
+msgid "Restart into {}"
+msgstr "Start di nobo den {}"
+
+msgid "Copy a report about this computer"
+msgstr "Kopia un rapòrt tokante e kòmpiuter aki"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardware i vershon, pa esnan ku ta yuda bo. No tin nòmber, number di serie ni adrès aden."
+
+msgid "Copied"
+msgstr "Kopiá"
+
+msgid "Weak"
+msgstr "Suak"
+
+msgid "Fair"
+msgstr "Regular"
+
+msgid "Good"
+msgstr "Bon"
+
+msgid "Strong"
+msgstr "Fuerte"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Touchpad pagá ora tin un mouse"
+
+msgid "Speed of the touchpad"
+msgstr "Velosidat di e touchpad"
+
+msgid "Faster with a quick finger"
+msgstr "Mas lihé ku un dede lihé"
+
+msgid "Page follows the fingers"
+msgstr "Página ta sigui e dedenan"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Velosidat di skrol di e touchpad"
+
+msgid "Scroll with"
+msgstr "Skrol ku"
+
+msgid "Two fingers"
+msgstr "Dos dede"
+
+msgid "Edge of the touchpad"
+msgstr "Rant di e touchpad"
+
+msgid "Right click on the touchpad"
+msgstr "Klek drechi riba e touchpad"
+
+msgid "In the corner"
+msgstr "Den e huki"
+
+msgid "Tap, then hold to drag"
+msgstr "Tòch, despues tene pa lastra"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Lastramentu ta sigui ora e dede lanta"
+
+msgid "Distance before dragging starts"
+msgstr "Distansia promé ku lastramentu kuminsá"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Skrol dor di move ku e boton di meimei primí"
+
+msgid "The touchscreen is"
+msgstr "E pantaya táktil ta"
+
+msgid "Pen and tablet"
+msgstr "Pèn i tablèt"
+
+msgid "The pen writes on"
+msgstr "E pèn ta skirbi riba"
+
+msgid "Tablet for the left hand"
+msgstr "Tablèt pa man robes"
+
+msgid "Pressure for a thick line"
+msgstr "Preshon pa un liña diki"
+
+msgid "Light"
+msgstr "Leve"
+
+msgid "Firm"
+msgstr "Firme"
+
+msgid "Lower button of the pen"
+msgstr "Boton abou di e pèn"
+
+msgid "Upper button of the pen"
+msgstr "Boton ariba di e pèn"
+
+msgid "Middle click"
+msgstr "Klek meimei"
+
+msgid "The pen moves like a mouse"
+msgstr "E pèn ta move manera un mouse"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Velosidat di e pèn komo mouse"
+
+msgid "Unused at the left"
+msgstr "No usá na man robes"
+
+msgid "Unused at the top"
+msgstr "No usá ariba"
+
+msgid "Width in use"
+msgstr "Hanchura den uso"
+
+msgid "Height in use"
+msgstr "Haltura den uso"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm pa hanchura òf haltura ta bai te na final di e tablèt."
+
+msgid "Try the pen here"
+msgstr "Purba e pèn akinan"
+
+msgid "Turn the picture with the computer"
+msgstr "Drei e imágen huntu ku e kòmpiuter"
+
+msgid "Brightness follows the room"
+msgstr "Briyo ta sigui e lus di e kamber"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Den un kamber skur e pantaya ta bira mas skur, pero nunka mas kla ku bo a pone e."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Permití e aparato di Thunderbolt aki?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Un aparato asina por lesa tur loke tin den e memoria. Permití solamente loke bo ta konfia."
+
+msgid "Once"
+msgstr "Un biaha"
+
+msgid "Always"
+msgstr "Semper"
+
+msgid "Allowed"
+msgstr "Permití"
+
+msgid "Nothing was plugged in yet"
+msgstr "Nada no a ser konektá ainda"
+
+msgid "Printing"
+msgstr "Print"
+
+msgid "Waiting to print"
+msgstr "Ta spera pa print"
+
+msgid "The printer has no paper"
+msgstr "E printer no tin papel"
+
+msgid "Paper is stuck in the printer"
+msgstr "Papel a pega den e printer"
+
+msgid "The printer has no ink"
+msgstr "E printer no tin ink"
+
+msgid "The printer is low on ink"
+msgstr "E printer tin poko ink"
+
+msgid "The printer is open"
+msgstr "E printer ta habrí"
+
+msgid "The printer does not answer"
+msgstr "E printer no ta kontestá"
+
+msgid "The printer needs you"
+msgstr "E printer mester di bo"
+
+msgid "The printer is paused"
+msgstr "E printer ta riba pousa"
+
+msgid "Graphics cards"
+msgstr "Karchi gráfiko"
+
+msgid "Draws the desktop"
+msgstr "Ta pinta e desktòp"
+
+msgid "For games and large programs"
+msgstr "Pa wega i programa grandi"
+
+msgid "Appointments"
+msgstr "Sita"
+
+msgid "New appointment"
+msgstr "Sita nobo"
+
+msgid "What is it?"
+msgstr "Kiko e ta?"
+
+msgid "All day"
+msgstr "Henter dia"
+
+msgid "Begins"
+msgstr "Ta kuminsá"
+
+msgid "Ends"
+msgstr "Ta kaba"
+
+msgid "Nothing planned"
+msgstr "Nada planiá"
+
+msgid "Add"
+msgstr "Agregá"
+
+msgid "Remind me of appointments"
+msgstr "Kòrda mi riba sita"
+
+msgid "How long before"
+msgstr "Kuantu tempu promé"
+
+msgid "Calendars from the web"
+msgstr "Kalènder for di internet"
+
+msgid "Address of a calendar"
+msgstr "Adrès di un kalènder"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "E ta ser lesá un biaha pa ora, pero no ora ta spar energia òf kaminda e ret ta kosta plaka."
+
+msgid "There is no calendar at this address"
+msgstr "No tin kalènder na e adrès aki"
+
+msgid "Folder with calendars"
+msgstr "Folder ku kalènder"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Fail ku ta kaba ku .ics i ku ta ser poné einan ta ser mustrá den e kalènder."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Esaki ta un otro disko, pues nada no a ser eliminá for di dje."
+
+msgid "When not in use"
+msgstr "Ora no ta den uso"
+
+msgid "Under a window"
+msgstr "Bou di un bentana"
+
+msgid "Main screen"
+msgstr "Pantaya prinsipal"
+
+msgid "At the end"
+msgstr "Na final"
+
+msgid "Size of the bar"
+msgstr "Tamaño di e bara"
+
+msgid "Arrange the bar"
+msgstr "Ordená e bara"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Skohe un parti, despues move e ku e flechanan òf kita e."
+
+msgid "Screens with the bar"
+msgstr "Pantaya ku e bara"
+
+msgid "More bars"
+msgstr "Mas bara"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Skohe un rant pa kambia su bara, òf pa agregá unu einan."
+
+msgid "Show the bars of"
+msgstr "Mustra e baranan di"
+
+msgid "This screen has its own bars"
+msgstr "E pantaya aki tin su mes baranan"
+
+msgid "Remove this bar"
+msgstr "Kita e bara aki"
+
+msgid "As on the first day"
+msgstr "Manera e promé dia"
+
+msgid "Settings of the bar"
+msgstr "Konfigurashon di e bara"
+
+msgid "What goes on now"
+msgstr "Loke ta pasando awor"
+
+msgid "Network, sound and battery"
+msgstr "Ret, zonido i bateria"
+
+msgid "Line"
+msgstr "Liña"
+
+msgid "Free space"
+msgstr "Espasio liber"
+
+msgid "Next month"
+msgstr "Siguiente luna"
+
+msgid "Previous month"
+msgstr "Luna anterior"
+
+msgid "Play"
+msgstr "Toka"
+
+msgid "Forget this group"
+msgstr "Lubidá e grupo aki"
+
+msgid "Results"
+msgstr "Resultado"
+
+msgid "Your own color"
+msgstr "Bo mes koló"
+
+msgid "Go to the bar"
+msgstr "Bai na e bara"
+
+msgid "Screen reader"
+msgstr "Lesadó di pantaya"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "E lesadó di pantaya Orca ta lesa na bos haltu loke tin riba e pantaya."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "E lesadó di pantaya no ta instalá ainda. Por fabor instalá e pakete “orca”."
+
+msgid "Minimized"
+msgstr "Minimalisá"
+
+msgid "Extensions"
+msgstr "Ekstenshon"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Kada unu ta kana den un espasio será i ta haña solamente loke bo permití. Si e faya, e desktòp ta sigui."
+
+msgid "It was turned off"
+msgstr "E a ser pagá"
+
+msgid "It ended with an error"
+msgstr "E a kaba ku un eror"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "E mester di un espasio será, i esei no ta posibel akinan"
+
+msgid "It sent too much at once"
+msgstr "E a manda muchu kos pareu"
+
+msgid "What it said could not be understood"
+msgstr "No por a komprondé loke e a bisa"
+
+msgid "It no longer answered"
+msgstr "E no a kontestá mas"
+
+msgid "It used too much of the computer"
+msgstr "E a usa muchu di e kòmpiuter"
+
+msgid "Install from a file"
+msgstr "Instalá for di un fail"
+
+msgid "Install from a folder"
+msgstr "Instalá for di un folder"
+
+msgid "It asks for"
+msgstr "E ta pidi"
+
+msgid "It asks for nothing but to be shown"
+msgstr "E no ta pidi nada, solamente pa ser mustrá"
+
+msgid "Use the internet and the home network"
+msgstr "Usa internet i e ret di kas"
+
+msgid "Read the folder"
+msgstr "Lesa e folder"
+
+msgid "Put texts into the clipboard"
+msgstr "Pone teksto den klèpbòrt"
+
+msgid "Start apps and open web pages"
+msgstr "Start aplikashon i habri página web"
+
+msgid "Show messages"
+msgstr "Mustra mensahe"
+
+msgid "See what you type into the search"
+msgstr "Mira loke bo ta tek den e buskadó"
+
+msgid "Read files that you choose for it"
+msgstr "Lesa fail ku bo skohe p'e"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Lanta hopi biaha, loke ta gasta bateria"
+
+msgid "Things on the desktop"
+msgstr "Kos riba e desktòp"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Lastra nan kaminda bo ke. E puntonan na nan huki ta mustra loke kada unu por hasi."
+
+msgid "Clock"
+msgstr "Oloshi"
+
+msgid "Photo frame"
+msgstr "Kuadro di potrèt"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Calendar"
+msgstr "Kalènder"
+
+msgid "App on the desktop"
+msgstr "Aplikashon riba e desktòp"
+
+msgid "Lock in place"
+msgstr "Fiha na su lugá"
+
+msgid "With hands"
+msgstr "Ku wizer"
+
+msgid "Choose a folder"
+msgstr "Skohe un folder"
+
+msgid "Write something"
+msgstr "Skirbi algu"
+
+msgid "Weather"
+msgstr "Wer"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "E wer den un stat, di Open-Meteo.com. E servisio ei ta mira e stat i bo adrès di internet. E ta grátis pa uso privá."
+
+msgid "Town"
+msgstr "Stat"
+
+msgid "Degrees Fahrenheit"
+msgstr "Grado Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Skohe un stat den e konfigurashon di e ekstenshon aki"
+
+msgid "Clear sky"
+msgstr "Shelu kla"
+
+msgid "Partly cloudy"
+msgstr "Parsialmente nublá"
+
+msgid "Cloudy"
+msgstr "Nublá"
+
+msgid "Fog"
+msgstr "Neblina"
+
+msgid "Rain"
+msgstr "Yobida"
+
+msgid "Snow"
+msgstr "Sneu"
+
+msgid "Thunderstorm"
+msgstr "Mal tempu ku lamper"
+
+msgid "Wind"
+msgstr "Bientu"
+
+msgid "Humidity"
+msgstr "Humedat"
+
+msgid "Breaks"
+msgstr "Pousa"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Ta kòrda bo pa lanta para i kita bista for di e pantaya"
+
+msgid "Time between breaks"
+msgstr "Tempu entre pousa"
+
+msgid "Time for a break"
+msgstr "Ora pa un pousa"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Lanta para, rèk bo kurpa, i wak den distansia."
+
+msgid "I had a break"
+msgstr "Mi a tuma un pousa"
+
+msgid "World time"
+msgstr "Ora mundial"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "E ora den otro stat. E buskadó tambe konosé e: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Stat, ku koma entre nan"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "E vershon nobo ta pidi mas. E ta keda pagá te ora bo permití esei."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "E kòmpiuter aki no por traha espasio será, pues solamente e ekstenshonnan di Plumora ta kana. E programa bubblewrap ta falta òf no tin permiso di traha."
+
+msgid "It was not installed"
+msgstr "E no a ser instalá"
+
+msgid "Allow and turn on"
+msgstr "Permití i sende"
+
+msgid "Turn off"
+msgstr "Paga"
+
+msgid "This link leads out of your visible folders"
+msgstr "E link aki ta sali for di bo foldernan visibel"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Kambia nòmber di e fail aki promé. Su nòmber ta dañá"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Un otro ekstenshon ku e nòmber aki t'ei kaba. E ta di"
+
+msgid "Replace it"
+msgstr "Remplasá e"
+
+msgid "Lock screen"
+msgstr "Pantaya di blòkio"
+
+msgid "Screensaver"
+msgstr "Screensaver"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "E ta bini ora niun hende no usa e kòmpiuter pa un ratu. Un tekla òf e puntero ta kaba kuné."
+
+msgid "Folder with the pictures"
+msgstr "Folder ku e imágennan"
+
+msgid "Unlocks without a password within"
+msgstr "Ta desblòkia sin kontraseña denter di"
+
+msgid "Digits"
+msgstr "Sifra"
+
+msgid "Hands"
+msgstr "Wizer"
+
+msgid "Size of the clock"
+msgstr "Tamaño di e oloshi"
+
+msgid "Clock with seconds"
+msgstr "Oloshi ku sekonde"
+
+msgid "Date below the clock"
+msgstr "Fecha bou di e oloshi"
+
+msgid "Note for others"
+msgstr "Nota pa otro hende"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Tur hende por lesa e ora e pantaya ta blòkiá, por ehèmpel “Mi ta bèk tres or”."
+
+msgid "Blurred wallpaper"
+msgstr "Fondo di pantaya floú"
+
+msgid "What plays, with its buttons"
+msgstr "Loke ta tokando, ku su botonnan"
+
+msgid "How many messages have come"
+msgstr "Kuantu mensahe a drenta"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Boton pa pone na soño i paga"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Usa e pantaya di blòkio bieu (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "E pantaya no ta blòkiá"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Niun pantaya di blòkio no por a start. Sali for di seshon promé ku bo laga e kòmpiuter."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "E kuenta aki a kaduká. Puntra esun ku ta kuida e kòmpiuter."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "No por kontrolá e kontraseña awor. Purba di nobo."
+
+msgid "Switch person"
+msgstr "Kambia di persona"
+
+msgid "Press again"
+msgstr "Primi di nobo"
+
+msgid "Mute"
+msgstr "Sin zonido"
+
+msgid "Shuffle"
+msgstr "Meskla"
+
+msgid "Repeat"
+msgstr "Ripití"
+
+msgid "The screen is unlocked"
+msgstr "E pantaya ta desblòkiá"
+
+msgid "It did not work: {}"
+msgstr "E no a logra: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Esaki mester di henter Undora OS, e pakete “undora”. Akinan solamente su desktòp ta instalá."
+
+msgid "Install"
+msgstr "Instalá"
+
+msgid "Installing {} …"
+msgstr "Ta instalá {} …"
+
+msgid "{} is ready"
+msgstr "{} ta kla"
+
+msgid "There is no network"
+msgstr "No tin ret"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Selektá e teksto promé, despues primi e teklanan di nobo"
+
+msgid "Text copied"
+msgstr "Teksto kopiá"
+
+msgid "Nothing was copied yet"
+msgstr "Nada no a ser kopiá ainda"
+
+msgid "No text was found there"
+msgstr "No a haña teksto einan"
+
+msgid "Color copied"
+msgstr "Koló kopiá"
+
+msgid "Picture saved and copied"
+msgstr "Imágen wardá i kopiá"
+
+msgid "Recording saved"
+msgstr "Grabashon wardá"
+
+msgid "Send to a phone"
+msgstr "Manda na un telefòn"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skèn esaki ku e kámara di e telefòn"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Tur dos mester ta den e mesun ret. E ta funshoná un biaha, durante 10 minüt."
+
+msgid "“{}” was sent"
+msgstr "“{}” a ser mandá"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” ta un programa pa Windows. Undora por habri hopi di nan ku Wine, ku mester di mas o ménos 1 GB.\n\nHabri solamente programa di hende ku bo ta konfia."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Pa tek na {}, mester di un programa mas. Instalá e?"
+
+msgid "Undora tools"
+msgstr "Hèrmènt di Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Skohe un kontraseña nobo. Despues e sistema ta pidi esun bieu."
+
+msgid "The password is changed"
+msgstr "E kontraseña a kambia"
+
+msgid "The same again"
+msgstr "E mesun un biaha mas"
+
+msgid "The two passwords are not the same"
+msgstr "E dos kontraseñanan no ta meskos"
+
+msgid "Continue"
+msgstr "Sigui"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "No tin konekshon ku internet. Konektá e kòmpiuter, despues purba di nobo."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "E disko ta yen. Eliminá fail ku bo no mester mas, despues purba di nobo."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Un otro instalashon òf aktualisashon ta kana ainda. Purba di nobo aki algun minüt."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "No por a lesa òf skirbi riba e disko. Konektá e di nobo, despues purba un biaha mas."
+
+msgid "What the system says"
+msgstr "Loke e sistema ta bisa"
+
+msgid "Choose a password first"
+msgstr "Skohe un kontraseña promé"
+
+msgid "A picture that is there already"
+msgstr "Un imágen ku t'ei kaba"
+
+msgid "Take one with the camera"
+msgstr "Saka unu ku e kámara"
+
+msgid "Look into the camera…"
+msgstr "Wak den e kámara…"
+
+msgid "Once more"
+msgstr "Un biaha mas"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "E lesadó di pantaya “Orca” ta lesa na bos haltu loke tin riba e pantaya. E no ta instalá ainda. Instalá e?"
