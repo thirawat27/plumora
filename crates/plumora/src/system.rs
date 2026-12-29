@@ -92,10 +92,55 @@ pub fn languages() -> Vec<usize> {
     read_languages(&ask(&["locale", "-a"]).unwrap_or_default())
 }
 
+/// More than Debian has with all countries.
+const MOST_LANGUAGES: usize = 600;
+
 /// `locale` writes `th_TH.utf8` for `th_TH.UTF-8`.
 fn read_languages(text: &str) -> Vec<usize> {
     let is_built = |name: &str| text.lines().any(|line| line.trim() == name.replace(".UTF-8", ".utf8"));
     (0..LANGUAGES.len()).filter(|index| is_built(LANGUAGES[*index].0)).collect()
+}
+
+/// The other languages that are set up on this computer: the locale, the name, and that in English.
+pub fn other_languages() -> Vec<(String, String, String)> {
+    let all = read_others(&ask(&["locale", "-a"]).unwrap_or_default());
+    let named = all.into_iter().map(|locale| {
+        let mut ask = Command::new("locale");
+        let output = ask.args(["-k", "LC_ADDRESS", "LC_IDENTIFICATION"]).env("LC_ALL", &locale).output();
+        let text = output.map(|output| String::from_utf8_lossy(&output.stdout).into_owned());
+        let (name, english) = names_of(&text.unwrap_or_default(), &locale);
+        (locale, name, english)
+    });
+    named.collect()
+}
+
+fn read_others(text: &str) -> Vec<String> {
+    let mut all: Vec<String> = Vec::new();
+    for line in text.lines().map(str::trim) {
+        let Some((place, rest)) = line.split_once(".utf8") else { continue };
+        let locale = format!("{place}.UTF-8{rest}");
+        // `C` is no language. A name goes to a program, so that it has nothing odd in it.
+        let is_name = place.len() >= 2
+            && locale.chars().all(|sign| sign.is_ascii_alphanumeric() || "_-.@".contains(sign));
+        if is_name && !all.contains(&locale) && LANGUAGES.iter().all(|(ours, _)| *ours != locale) {
+            all.push(locale);
+        }
+    }
+    all.truncate(MOST_LANGUAGES);
+    all
+}
+
+/// How it calls itself, with its country, and how it is called in English.
+fn names_of(text: &str, locale: &str) -> (String, String) {
+    let value = |key: &str| {
+        let line = text.lines().find_map(|line| line.strip_prefix(key)?.strip_prefix('='));
+        line.map(|value| value.trim_matches('"').trim().to_string()).filter(|value| !value.is_empty())
+    };
+    let code = locale.split(['_', '.', '@']).next().unwrap_or_default();
+    let english = value("language").unwrap_or_else(|| code.to_string());
+    let name = value("lang_name").unwrap_or_else(|| english.clone());
+    let place = value("country_name").or_else(|| value("territory"));
+    (place.map_or(name.clone(), |place| format!("{name} ({place})")), english)
 }
 
 // ---- Programs
@@ -220,6 +265,17 @@ pub fn setting(schema: &str, key: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_language_of_the_computer_can_be_chosen() {
+        let all = read_others(
+            "C\nC.utf8\nPOSIX\nis_IS\nis_IS.iso88591\nis_IS.utf8\nth_TH.utf8\nks_IN.utf8@devanagari\n",
+        );
+        assert_eq!(all, ["is_IS.UTF-8", "ks_IN.UTF-8@devanagari"]);
+        let text = "lang_name=\"íslenska\"\ncountry_name=\"Ísland\"\nlanguage=\"Icelandic\"\nterritory=\"Iceland\"\n";
+        assert_eq!(names_of(text, "is_IS.UTF-8"), ("íslenska (Ísland)".to_string(), "Icelandic".to_string()));
+        assert_eq!(names_of("lang_name=\"\"\n", "xx_YY.UTF-8"), ("xx".to_string(), "xx".to_string()));
+    }
 
     #[test]
     fn only_languages_of_the_system_are_known() {
