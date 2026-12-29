@@ -51,7 +51,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  
 --- /dev/null
 +++ b/src/colors.c
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,143 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "colors.h"
@@ -64,6 +64,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
 +#include <unistd.h>
 +#include <wlr/render/color.h>
 +#include <wlr/render/wlr_renderer.h>
++#include <wlr/types/wlr_scene.h>
 +#include <wlr/util/log.h>
 +#include "common/mem.h"
 +#include "labwc.h"
@@ -159,8 +160,12 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
 +	output->profile_file = facts.st_ino;
 +	output->profile_time = facts.st_mtim;
 +	if (output->scene_output) {
-+		/* The whole picture gets other colors */
-+		wlr_damage_ring_add_whole(&output->scene_output->damage_ring);
++		/* The whole picture gets other colors, and the screen has to hear of it */
++		struct wlr_scene_output *scene = output->scene_output;
++		pixman_region32_t *pending = &scene->WLR_PRIVATE.pending_commit_damage;
++		wlr_damage_ring_add_whole(&scene->damage_ring);
++		pixman_region32_union_rect(pending, pending, 0, 0,
++			output->wlr_output->width, output->wlr_output->height);
 +		wlr_output_schedule_frame(output->wlr_output);
 +	}
 +}
