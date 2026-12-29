@@ -117,6 +117,20 @@ one, type its password and connect; saved ones come first. There are also hidden
 a hotspot. If a network wants a login on a web page, a button opens that page. Networks of a company or a school, and all
 other details, are set up in `nm-connection-editor`. This needs NetworkManager.
 
+### This computer from afar
+
+**Remote use** is a page under "Connections". When it is on, another computer in the same network sees and uses this desktop with a
+program for VNC that knows encryption with RSA-AES or TLS, such as TigerVNC. The page shows the address, the name and a password
+that Plumora has made; "New password" makes another one, and the old one no longer works.
+
+- It is off at first, and never on without encryption and a password.
+- A sign on the bar shows that somebody is connected, and a click on it leads to the page. If Plumora can no longer see who is
+  connected, it ends the remote use.
+- The lock screen stays locked for them too, until somebody types the password of the account.
+- Do not open the port 5900 to the internet. For use from outside, a VPN is the way.
+
+This needs `wayvnc` and `openssl`.
+
 ## On the desktop
 
 ### Icons, the wallpaper and the clock
