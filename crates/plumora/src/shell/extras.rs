@@ -320,7 +320,7 @@ impl Shell {
             let result = extensions::install::install(&source, &language.keys(), agreed.as_ref());
             (source, result)
         };
-        self.worker.ask("install extension", install, |shell, (source, result)| match result {
+        self.worker.change("install extension", install, |shell, (source, result)| match result {
             Ok(Outcome::IsAnother(clash)) => {
                 shell.extras.trouble = None;
                 shell.show_extensions();

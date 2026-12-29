@@ -241,16 +241,18 @@ impl Shell {
             }
             Choice::Pin(on) => self.pin(&id, on),
             Choice::Desktop => {
-                self.worker.tell("launcher", move || {
-                    if let Err(error) = launchers::to_desktop(&id) {
+                let copy = move || launchers::to_desktop(&id).map_err(|error| (id, error));
+                self.worker.change("launcher", copy, |_, done| {
+                    if let Err((id, error)) = done {
                         eprintln!("{id} does not come to the desktop: {error}");
                     }
                 });
             }
             Choice::AtLogin(on) => {
                 let language = self.language.clone();
-                self.worker.tell("launcher", move || {
-                    if let Err(error) = startup::set_program(&id, on, language.keys()) {
+                let set = move || startup::set_program(&id, on, language.keys()).map_err(|error| (id, error));
+                self.worker.change("launcher", set, |_, done| {
+                    if let Err((id, error)) = done {
                         eprintln!("{id} at the login: {error}");
                     }
                 });
@@ -265,7 +267,7 @@ impl Shell {
             }
             Choice::Remove => {
                 self.open = None;
-                self.worker.tell("launcher", move || remove(&id));
+                self.worker.change("launcher", move || remove(&id), |_, ()| {});
             }
             _ => {}
         }
@@ -273,7 +275,7 @@ impl Shell {
 
     /// Does something with the file of a program, and reads all of them again. An error is shown in the form.
     pub(super) fn change_launcher(&mut self, work: impl FnOnce() -> std::io::Result<()> + Send + 'static) {
-        self.worker.ask("launcher", work, |shell, done| {
+        self.worker.change("launcher", work, |shell, done| {
             if let Err(error) = done {
                 eprintln!("the program stays as it is: {error}");
                 shell.fail_form(&error.to_string());

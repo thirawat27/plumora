@@ -225,7 +225,7 @@ impl Shell {
     pub fn add_theme(&mut self, archive: &str) {
         let archive = PathBuf::from(archive);
         let add = move || themes::add(&archive).map_err(|error| (archive, error));
-        self.worker.ask("add theme", add, |shell, added| match added {
+        self.worker.change("add theme", add, |shell, added| match added {
             Ok(added) => {
                 let Some((kind, _)) = added.first() else { return };
                 let (page, act) = match kind {

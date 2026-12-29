@@ -150,7 +150,7 @@ impl Shell {
         program.volumes = as_loud(&program.volumes, level);
         let volumes = program.volumes.clone();
         self.sound.touch();
-        self.worker.tell("sound of a program", move || {
+        self.worker.tell(&format!("sound of {number}"), move || {
             _ = pipes::set_volumes_of_program(number, &volumes);
         });
     }
@@ -161,7 +161,7 @@ impl Shell {
         program.muted = !program.muted;
         let muted = program.muted;
         self.sound.touch();
-        self.worker.tell("mute a program", move || _ = pipes::set_muted(number, muted));
+        self.worker.tell(&format!("mute {number}"), move || _ = pipes::set_muted(number, muted));
     }
 
     /// The program on the computer that calls itself so, with its icon.

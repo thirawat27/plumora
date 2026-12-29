@@ -19,19 +19,19 @@ pub(super) struct Thing {
 
 impl Shell {
     pub(super) fn read_startup(&mut self) {
-        self.after_startup(|| Ok(()));
+        let language = self.language.clone();
+        let ask = move || entries(language.keys());
+        self.worker.ask("startup", ask, |shell, entries| shell.settings.startup = entries);
     }
 
     /// Changes something about them away from the thread that draws, and then reads them all again.
     fn after_startup(&mut self, work: impl FnOnce() -> std::io::Result<()> + Send + 'static) {
-        let language = self.language.clone();
-        let ask = move || {
-            if let Err(error) = work() {
+        self.worker.change("startup", work, |_, done| {
+            if let Err(error) = done {
                 eprintln!("autostart: {error}");
             }
-            entries(language.keys())
-        };
-        self.worker.ask("startup", ask, |shell, entries| shell.settings.startup = entries);
+        });
+        self.read_startup();
     }
 
     pub(super) fn startup_page(&self, card: pages::Add) {

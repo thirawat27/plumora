@@ -97,7 +97,7 @@ impl Shell {
         let (style, dark, still) = (self.style.clone(), self.dark, self.still);
         let file = PathBuf::from(file);
         let save = move || write(&style, dark, still, &file).map_err(|error| (file, error));
-        self.worker.ask("look file", save, |shell, saved| {
+        self.worker.change("look file", save, |shell, saved| {
             if let Err((file, error)) = saved {
                 shell.tell_not_added(&file, &error);
             }

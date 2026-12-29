@@ -130,7 +130,7 @@ impl Shell {
         let end = self.turn(row, rect(row.max.x - 114.0, row.min.y + 10.0, 100.0, row.height() - 20.0));
         if self.one_of(ui, end, ("calendar", index), &[(self.name(Word::Remove), false)]).is_some() {
             let remove = move || crate::agenda::remove_address(&address);
-            self.worker.ask("calendar", remove, |shell, done| {
+            self.worker.change("calendar", remove, |shell, done| {
                 if let Err(error) = done {
                     eprintln!("the calendar stays: {error}");
                 }

@@ -382,7 +382,7 @@ impl Shell {
 
     fn change_agenda(&mut self, change: impl FnOnce() -> std::io::Result<()> + Send + 'static) {
         self.plans.leaving = None;
-        self.worker.ask("change agenda", change, |shell, done| {
+        self.worker.change("change agenda", change, |shell, done| {
             if let Err(error) = done {
                 eprintln!("the appointments stay as they are: {error}");
             }

@@ -411,7 +411,7 @@ impl Shell {
             }
         }
         if let Some(number) = ended {
-            self.worker.ask(
+            self.worker.change(
                 "end print",
                 move || prints::cancel(number),
                 |shell, done| {
