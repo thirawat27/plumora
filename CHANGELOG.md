@@ -3,7 +3,7 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
-## Unreleased
+## 0.2.2
 
 - Lock screen: an accent was typed twice into the password when Shift came after it. A password that nobody finished is forgotten
   in the simple look too, and a screensaver that waits for its next picture lets the processor rest
