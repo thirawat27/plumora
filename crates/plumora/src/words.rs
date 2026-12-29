@@ -24,6 +24,13 @@ pub const LANGUAGES: [(&str, &str); 14] = [
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Word {
+    Remote,
+    RemoteNote,
+    Address,
+    UserName,
+    NewPassword,
+    UsedFromAfar,
+    NeedsWayvnc,
     InRow,
     OneAtATime,
     Games,
@@ -965,6 +972,13 @@ impl Word {
     #[rustfmt::skip]
     pub const fn all(self) -> [&'static str; LANGUAGES.len()] {
         match self {
+            Self::Remote => ["Use this computer from another one", "ใช้เครื่องนี้จากเครื่องอื่น", "استخدام هذا الحاسوب من حاسوب آخر", "Diesen Computer von einem anderen aus nutzen", "Usar este equipo desde otro", "Utiliser cet ordinateur depuis un autre", "Gunakan komputer ini dari komputer lain", "Usa questo computer da un altro", "別のパソコンからこのパソコンを使う", "다른 컴퓨터에서 이 컴퓨터 사용", "Usar este computador a partir de outro", "Управлять этим компьютером с другого", "Dùng máy này từ máy khác", "从另一台电脑使用此电脑"],
+            Self::RemoteNote => ["Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust.", "เชื่อมต่อด้วยโปรแกรม VNC ที่เข้ารหัสได้ เช่น TigerVNC เปิดเฉพาะในเครือข่ายที่ไว้ใจเท่านั้น", "اتصل ببرنامج VNC يدعم التشفير مثل TigerVNC. شغّل هذا فقط في الشبكات التي تثق بها.", "Verbinden Sie sich mit einem VNC-Programm, das verschlüsseln kann, etwa TigerVNC. Schalten Sie das nur in Netzen ein, denen Sie vertrauen.", "Conéctese con un programa VNC que pueda cifrar, como TigerVNC. Actívelo solo en redes de confianza.", "Connectez-vous avec un programme VNC capable de chiffrer, comme TigerVNC. Ne l'activez que sur des réseaux de confiance.", "Sambungkan dengan program VNC yang bisa mengenkripsi, seperti TigerVNC. Nyalakan hanya di jaringan yang Anda percayai.", "Collegati con un programma VNC che sappia cifrare, come TigerVNC. Attivalo solo nelle reti di cui ti fidi.", "TigerVNC など、暗号化できる VNC ソフトで接続します。信頼できるネットワークでだけオンにしてください。", "TigerVNC처럼 암호화할 수 있는 VNC 프로그램으로 연결하세요. 믿을 수 있는 네트워크에서만 켜세요.", "Conecte-se com um programa VNC que possa criptografar, como o TigerVNC. Ative somente em redes de confiança.", "Подключайтесь программой VNC с шифрованием, например TigerVNC. Включайте только в сетях, которым доверяете.", "Kết nối bằng chương trình VNC có mã hóa, chẳng hạn TigerVNC. Chỉ bật trong mạng mà bạn tin cậy.", "请用支持加密的 VNC 程序连接，例如 TigerVNC。仅在您信任的网络中开启。"],
+            Self::Address => ["Address", "ที่อยู่", "العنوان", "Adresse", "Dirección", "Adresse", "Alamat", "Indirizzo", "アドレス", "주소", "Endereço", "Адрес", "Địa chỉ", "地址"],
+            Self::UserName => ["User name", "ชื่อผู้ใช้", "اسم المستخدم", "Benutzername", "Nombre de usuario", "Nom d'utilisateur", "Nama pengguna", "Nome utente", "ユーザー名", "사용자 이름", "Nome de usuário", "Имя пользователя", "Tên người dùng", "用户名"],
+            Self::NewPassword => ["New password", "สร้างรหัสผ่านใหม่", "كلمة مرور جديدة", "Neues Passwort", "Contraseña nueva", "Nouveau mot de passe", "Kata sandi baru", "Nuova password", "新しいパスワード", "새 비밀번호", "Nova senha", "Новый пароль", "Mật khẩu mới", "新密码"],
+            Self::UsedFromAfar => ["Used from another computer", "มีคนใช้จากเครื่องอื่นอยู่", "يُستخدم من حاسوب آخر", "Wird von einem anderen Computer aus genutzt", "En uso desde otro equipo", "Utilisé depuis un autre ordinateur", "Sedang dipakai dari komputer lain", "In uso da un altro computer", "別のパソコンから使用中", "다른 컴퓨터에서 사용 중", "Em uso a partir de outro computador", "Используется с другого компьютера", "Đang được dùng từ máy khác", "正在从另一台电脑使用"],
+            Self::NeedsWayvnc => ["The package “wayvnc” is needed for this.", "ต้องติดตั้งแพ็กเกจ “wayvnc” ก่อน", "تلزم لهذا الحزمة «wayvnc».", "Dafür wird das Paket „wayvnc“ gebraucht.", "Para esto hace falta el paquete «wayvnc».", "Le paquet « wayvnc » est nécessaire pour cela.", "Paket “wayvnc” diperlukan untuk ini.", "Per questo serve il pacchetto “wayvnc”.", "パッケージ「wayvnc」が必要です。", "“wayvnc” 패키지가 필요합니다.", "O pacote “wayvnc” é necessário para isso.", "Для этого нужен пакет «wayvnc».", "Cần gói “wayvnc” cho việc này.", "此功能需要软件包“wayvnc”。"],
             Self::InRow => ["In a row", "เรียงแถว", "في صف", "In einer Reihe", "En fila", "En rangée", "Berderet", "In fila", "横に並べる", "한 줄로", "Em fila", "В ряд", "Thành hàng", "排成一行"],
             Self::OneAtATime => ["One at a time", "ทีละบาน", "واحدة كل مرة", "Einzeln", "De una en una", "Une à la fois", "Satu per satu", "Una alla volta", "1つずつ", "하나씩", "Uma por vez", "По одному", "Từng cái một", "一次一个"],
             Self::Games => ["Faster pictures in games", "เกมตอบสนองเร็วขึ้น", "صور أسرع في الألعاب", "Schnellere Bilder in Spielen", "Imágenes más rápidas en juegos", "Images plus rapides en jeu", "Gambar lebih cepat di gim", "Immagini più rapide nei giochi", "ゲームの表示を速くする", "게임 화면을 더 빠르게", "Imagens mais rápidas em jogos", "Быстрее картинка в играх", "Hình ảnh nhanh hơn trong trò chơi", "游戏画面更快"],
