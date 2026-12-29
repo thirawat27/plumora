@@ -12,6 +12,8 @@ const CLOCK: Duration = Duration::from_secs(30);
 const PICTURE: Duration = Duration::from_secs(20);
 /// How long one takes to come and to go.
 const FADE: Duration = Duration::from_millis(1200);
+/// How often a screen whose time is over looks whether there is something new.
+const PATIENCE: Duration = Duration::from_secs(1);
 /// A pointer that moves less was only touched by a truck in the street.
 const NUDGE: f32 = 10.0;
 
@@ -86,6 +88,8 @@ impl Saver {
             Some(_) if !still => end - FADE,
             _ => end,
         };
+        // The next one can take long to be found. It draws everything again when it comes.
+        let next = if rest.is_zero() { now + PATIENCE } else { next };
         (SaverLook { has_pictures, turn: self.turn, there }, next.max(now))
     }
 
@@ -207,5 +211,14 @@ mod tests {
         assert!(!own.is_moved(1, vec2(100.0, 100.0)) && !own.is_moved(1, vec2(104.0, 103.0)));
         assert!(own.is_moved(1, vec2(111.0, 100.0)));
         assert!(own.is_moved(2, vec2(100.0, 100.0)));
+    }
+
+    #[test]
+    fn it_rests_while_the_next_picture_is_looked_for() {
+        let own = saver(2, 0).unwrap();
+        // The folder is on another computer, which does not answer.
+        let late = own.since + PICTURE + Duration::from_secs(60);
+        assert!(own.look(Some(own.since), false, late).1 > late);
+        assert!(own.look(None, true, late).1 > late);
     }
 }
