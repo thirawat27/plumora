@@ -175,8 +175,8 @@ impl Shell {
 
     /// Starts the program that was closed last.
     pub fn rebirth(&mut self) {
-        if !self.ashes.is_empty() {
-            let app = self.ashes.remove(0);
+        if let Some(app) = self.closed().into_iter().next() {
+            self.ashes.retain(|other| other.id != app.id);
             self.begin(&app);
         }
     }
@@ -506,5 +506,14 @@ mod tests {
                 (90..110).map(|step| solid(&mut shell, &mut ctx, view, step, true)).collect();
             assert!(going[19] < 0.1, "{view:?}: {going:?}");
         }
+    }
+
+    #[test]
+    fn a_program_that_is_open_again_does_not_rise() {
+        let mut shell = Shell { apps: vec![app("foot"), app("thunar")], ..Default::default() };
+        shell.ashes = vec![app("foot"), app("thunar")];
+        shell.windows = vec![Window { number: 1, app: "foot".to_string(), ..Default::default() }];
+        shell.rebirth();
+        assert_eq!(shell.ashes.iter().map(|app| app.id.as_str()).collect::<Vec<_>>(), ["foot"]);
     }
 }
