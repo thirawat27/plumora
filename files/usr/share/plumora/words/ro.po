@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ro\n"
 
+msgid "Use this computer from another one"
+msgstr "Folosește acest calculator de pe altul"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Conectați-vă cu un program VNC care poate cripta, cum ar fi TigerVNC. Activați doar în rețelele în care aveți încredere."
+
+msgid "Address"
+msgstr "Adresă"
+
+msgid "User name"
+msgstr "Nume de utilizator"
+
+msgid "New password"
+msgstr "Parolă nouă"
+
+msgid "Used from another computer"
+msgstr "Folosit de pe alt calculator"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Pentru aceasta este nevoie de pachetul „wayvnc”."
+
+msgid "Calendar server"
+msgstr "Server de calendar"
+
+msgid "Address of the server"
+msgstr "Adresa serverului"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Pentru Nextcloud și alte servere cu CalDAV. Și programările noi pot fi salvate acolo, iar parola este păstrată în inelul de chei."
+
+msgid "New appointments go to"
+msgstr "Programările noi se salvează în"
+
+msgid "This computer"
+msgstr "Acest calculator"
+
+msgid "Change appointment"
+msgstr "Schimbă programarea"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Între timp, această programare a fost schimbată în altă parte."
+
+msgid "Keep mine"
+msgstr "Păstrează versiunea mea"
+
+msgid "Keep the other one"
+msgstr "Păstrează cealaltă versiune"
+
+msgid "It could not be sent to the server."
+msgstr "Nu a putut fi trimisă la server."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Serverul, numele sau parola este greșită."
+
+msgid "Color profile"
+msgstr "Profil de culoare"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Un profil ICC arată culorile pe acest ecran așa cum trebuie să fie. Se aplică de la următoarea autentificare și nu împreună cu HDR."
+
 msgid "In a row"
 msgstr "În rând"
 
@@ -459,6 +519,9 @@ msgstr "Golește coșul după 30 de zile"
 
 msgid "Variable refresh rate"
 msgstr "Rată de reîmprospătare variabilă"
+
+msgid "HDR from the next login"
+msgstr "HDR de la următoarea autentificare"
 
 msgid "Log me in without a password"
 msgstr "Conectare fără parolă"
