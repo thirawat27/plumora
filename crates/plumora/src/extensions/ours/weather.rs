@@ -253,11 +253,8 @@ mod tests {
 
     #[test]
     fn without_a_town_nobody_is_asked() {
-        let said = super::super::tests::answer(
-            &mut Weather,
-            json!({ "town": " " }),
-            json!({ "type": "hello" }),
-        );
+        let said =
+            super::super::tests::answer(&mut Weather, json!({ "town": " " }), json!({ "type": "hello" }));
         assert!(matches!(&said[1], Said::View(board) if board.rows.len() == 1));
     }
 }
