@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sl\n"
 
+msgid "Use this computer from another one"
+msgstr "Uporabljaj ta računalnik z drugega"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Povežite se s programom VNC, ki zna šifrirati, na primer TigerVNC. To vklopite samo v omrežjih, ki jim zaupate."
+
+msgid "Address"
+msgstr "Naslov"
+
+msgid "User name"
+msgstr "Uporabniško ime"
+
+msgid "New password"
+msgstr "Novo geslo"
+
+msgid "Used from another computer"
+msgstr "V uporabi z drugega računalnika"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Za to je potreben paket »wayvnc«."
+
+msgid "Calendar server"
+msgstr "Koledarski strežnik"
+
+msgid "Address of the server"
+msgstr "Naslov strežnika"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Za Nextcloud in druge strežnike s CalDAV. Tja lahko shranjujete tudi nove dogodke, geslo pa se hrani v vaši zbirki ključev."
+
+msgid "New appointments go to"
+msgstr "Novi dogodki se shranijo v"
+
+msgid "This computer"
+msgstr "Ta računalnik"
+
+msgid "Change appointment"
+msgstr "Spremeni dogodek"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Ta dogodek je bil medtem spremenjen drugje."
+
+msgid "Keep mine"
+msgstr "Obdrži mojega"
+
+msgid "Keep the other one"
+msgstr "Obdrži drugega"
+
+msgid "It could not be sent to the server."
+msgstr "Pošiljanje na strežnik ni uspelo."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Strežnik, ime ali geslo ni pravilno."
+
+msgid "Color profile"
+msgstr "Barvni profil"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Profil ICC prikaže barve na tem zaslonu take, kot morajo biti. Velja od naslednje prijave in ne skupaj s HDR."
+
 msgid "In a row"
 msgstr "V vrsti"
 
@@ -459,6 +519,9 @@ msgstr "Po 30 dneh izbriši iz koša"
 
 msgid "Variable refresh rate"
 msgstr "Spremenljivo osveževanje"
+
+msgid "HDR from the next login"
+msgstr "HDR od naslednje prijave"
 
 msgid "Log me in without a password"
 msgstr "Prijavi me brez gesla"
