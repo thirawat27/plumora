@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: bn\n"
 
+msgid "Use this computer from another one"
+msgstr "অন্য কম্পিউটার থেকে এটি ব্যবহার করুন"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "এনক্রিপ্ট করতে পারে এমন VNC প্রোগ্রাম দিয়ে সংযোগ করুন, যেমন TigerVNC। শুধু বিশ্বস্ত নেটওয়ার্কে এটি চালু করুন।"
+
+msgid "Address"
+msgstr "ঠিকানা"
+
+msgid "User name"
+msgstr "ব্যবহারকারীর নাম"
+
+msgid "New password"
+msgstr "নতুন পাসওয়ার্ড"
+
+msgid "Used from another computer"
+msgstr "অন্য কম্পিউটার থেকে ব্যবহৃত হচ্ছে"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "এর জন্য “wayvnc” প্যাকেজটি দরকার।"
+
+msgid "Calendar server"
+msgstr "ক্যালেন্ডার সার্ভার"
+
+msgid "Address of the server"
+msgstr "সার্ভারের ঠিকানা"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud ও CalDAV-সমর্থিত অন্যান্য সার্ভারের জন্য। নতুন অ্যাপয়েন্টমেন্টও সেখানে রাখা যায়, আর পাসওয়ার্ড আপনার কিরিংয়ে থাকে।"
+
+msgid "New appointments go to"
+msgstr "নতুন অ্যাপয়েন্টমেন্ট রাখার জায়গা"
+
+msgid "This computer"
+msgstr "এই কম্পিউটার"
+
+msgid "Change appointment"
+msgstr "অ্যাপয়েন্টমেন্ট পরিবর্তন করুন"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "এর মধ্যে এই অ্যাপয়েন্টমেন্টটি অন্য কোথাও বদলানো হয়েছে।"
+
+msgid "Keep mine"
+msgstr "আমারটি রাখুন"
+
+msgid "Keep the other one"
+msgstr "অন্যটি রাখুন"
+
+msgid "It could not be sent to the server."
+msgstr "এটি সার্ভারে পাঠানো যায়নি।"
+
+msgid "The server, the name or the password is wrong."
+msgstr "সার্ভার, নাম বা পাসওয়ার্ড ভুল।"
+
+msgid "Color profile"
+msgstr "রঙের প্রোফাইল"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC প্রোফাইল এই স্ক্রিনে রঙগুলো যেমন হওয়ার কথা তেমনই দেখায়। এটি পরবর্তী লগইন থেকে কার্যকর হয়, তবে HDR-এর সঙ্গে নয়।"
+
 msgid "In a row"
 msgstr "পাশাপাশি"
 
@@ -459,6 +519,9 @@ msgstr "30 দিন পর ট্র্যাশ মুছে ফেলুন"
 
 msgid "Variable refresh rate"
 msgstr "পরিবর্তনশীল রিফ্রেশ রেট"
+
+msgid "HDR from the next login"
+msgstr "পরবর্তী লগইন থেকে HDR"
 
 msgid "Log me in without a password"
 msgstr "পাসওয়ার্ড ছাড়াই আমাকে লগ ইন করান"
