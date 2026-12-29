@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zu\n"
+
+msgid "Use this computer from another one"
+msgstr "Sebenzisa le khompyutha usuka kwenye"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Xhuma ngohlelo lwe-VNC olukwazi ukubethela, njenge-TigerVNC. Vula lokhu kuphela kumanethiwekhi owathembayo."
+
+msgid "Address"
+msgstr "Ikheli"
+
+msgid "User name"
+msgstr "Igama lomsebenzisi"
+
+msgid "New password"
+msgstr "Iphasiwedi entsha"
+
+msgid "Used from another computer"
+msgstr "Isetshenziswa ivela kwenye ikhompyutha"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Lokhu kudinga iphakheji “wayvnc”."
+
+msgid "Calendar server"
+msgstr "Iseva yekhalenda"
+
+msgid "Address of the server"
+msgstr "Ikheli leseva"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Okwe-Nextcloud namanye amaseva ane-CalDAV. Izikhathi ezibekiwe ezintsha nazo zingaya khona, futhi iphasiwedi igcinwa kusigcini sakho sokhiye."
+
+msgid "New appointments go to"
+msgstr "Indawo yezikhathi ezibekiwe ezintsha"
+
+msgid "This computer"
+msgstr "Le khompyutha"
+
+msgid "Change appointment"
+msgstr "Shintsha isikhathi esibekiwe"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Lesi sikhathi esibekiwe sishintshwe kwenye indawo phakathi naleso sikhathi."
+
+msgid "Keep mine"
+msgstr "Gcina esami"
+
+msgid "Keep the other one"
+msgstr "Gcina esinye"
+
+msgid "It could not be sent to the server."
+msgstr "Akukwazanga ukuthunyelwa kuseva."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Iseva, igama noma iphasiwedi ayilungile."
+
+msgid "Color profile"
+msgstr "Iphrofayela yombala"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Iphrofayela ye-ICC ibonisa imibala kulesi sikrini njengoba ihlosiwe. Iqala ukusebenza ekungeneni okulandelayo, futhi ayisebenzi kanye ne-HDR."
+
+msgid "In a row"
+msgstr "Ngomugqa"
+
+msgid "One at a time"
+msgstr "Ngalinye ngesikhathi"
+
+msgid "Faster pictures in games"
+msgstr "Izithombe ezisheshayo emidlalweni"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Umdlalo ogcwalisa isikrini awusasilindi. Isithombe singase siqhekeke."
+
+msgid "Frosted glass"
+msgstr "Ingilazi elufifi"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Uma ibha namaphaneli kukhanyisela kakhulu, isithombe sangemuva sibonakala kakhudlwana ngakukho."
+
+msgid "Accent color from the wallpaper"
+msgstr "Umbala wokugqamisa ovela esithombeni sangemuva"
+
+msgid "Open the apps of the last time again"
+msgstr "Phinda uvule izinhlelo zokusebenza zangesikhathi esidlule"
+
+msgid "Start menu"
+msgstr "Imenyu yokuqala"
+
+msgid "Panel with switches and calendar"
+msgstr "Iphaneli enezinkinobho nekhalenda"
+
+msgid "All windows"
+msgstr "Onke amawindi"
+
+msgid "Next window"
+msgstr "Iwindi elilandelayo"
+
+msgid "Fill a half or a quarter"
+msgstr "Gcwalisa uhhafu noma ikota"
+
+msgid "Let a window float"
+msgstr "Vumela iwindi lintante"
+
+msgid "Put a window aside, show it again"
+msgstr "Beka iwindi eceleni, liphinde liboniswe"
+
+msgid "Terminal"
+msgstr "Itheminali"
+
+msgid "Draw on a screenshot"
+msgstr "Dweba esithombeni-skrini"
+
+msgid "Pick a color from the screen"
+msgstr "Khetha umbala esikrinini"
+
+msgid "Emoji"
+msgstr "I-emoji"
+
+msgid "On-screen keyboard"
+msgstr "Ikhibhodi yasesikrinini"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Lungisa ulimi lwekhibhodi olungalungile"
+
+msgid "Open window"
+msgstr "Vula iwindi"
+
+msgid "Used last"
+msgstr "Okusetshenziswe kamuva"
+
+msgid "Search apps, files and settings"
+msgstr "Sesha izinhlelo zokusebenza, amafayela nezilungiselelo"
+
+msgid "Nothing found"
+msgstr "Akutholakalanga lutho"
+
+msgid "Favorites"
+msgstr "Izintandokazi"
+
+msgid "All apps"
+msgstr "Zonke izinhlelo zokusebenza"
+
+msgid "Office"
+msgstr "Ihhovisi"
+
+msgid "Media"
+msgstr "Imidiya"
+
+msgid "Tools"
+msgstr "Amathuluzi"
+
+msgid "System"
+msgstr "Isistimu"
+
+msgid "Log out"
+msgstr "Phuma"
+
+msgid "Sleep"
+msgstr "Lala"
+
+msgid "Restart"
+msgstr "Qala kabusha"
+
+msgid "Shut down"
+msgstr "Cisha"
+
+msgid "Network"
+msgstr "Inethiwekhi"
+
+msgid "Connected"
+msgstr "Kuxhunyiwe"
+
+msgid "Not connected"
+msgstr "Akuxhunyiwe"
+
+msgid "Personal"
+msgstr "Okomuntu siqu"
+
+msgid "Personalize"
+msgstr "Yenza ngendlela oyithandayo"
+
+msgid "Light mode"
+msgstr "Imodi ekhanyayo"
+
+msgid "Devices"
+msgstr "Amadivayisi"
+
+msgid "Display"
+msgstr "Isikrini"
+
+msgid "Connections"
+msgstr "Ukuxhumana"
+
+msgid "Care and tools"
+msgstr "Ukunakekela namathuluzi"
+
+msgid "About"
+msgstr "Mayelana"
+
+msgid "Security"
+msgstr "Ukuvikeleka"
+
+msgid "Processor"
+msgstr "Iphrosesa"
+
+msgid "Memory"
+msgstr "Imemori"
+
+msgid "Free on the disk"
+msgstr "Isikhala esikhululekile kudiski"
+
+msgid "Battery"
+msgstr "Ibhethri"
+
+msgid "Accessibility"
+msgstr "Ukufinyeleleka"
+
+msgid "Mouse and touchpad"
+msgstr "Igundane nephedi yokuthinta"
+
+msgid "Keyboard"
+msgstr "Ikhibhodi"
+
+msgid "Phones and devices"
+msgstr "Amafoni namadivayisi"
+
+msgid "Apps"
+msgstr "Izinhlelo zokusebenza"
+
+msgid "Storage"
+msgstr "Isitoreji"
+
+msgid "Resources"
+msgstr "Izinsiza"
+
+msgid "Date and time"
+msgstr "Usuku nesikhathi"
+
+msgid "Account"
+msgstr "I-akhawunti"
+
+msgid "Privacy"
+msgstr "Ubumfihlo"
+
+msgid "Accent color"
+msgstr "Umbala wokugqamisa"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Izaziso zilinda kuphaneli. Eziphuthumayo zisazovela."
+
+msgid "Show messages for"
+msgstr "Bonisa izaziso isikhathi esingu-"
+
+msgid "System sounds"
+msgstr "Imisindo yesistimu"
+
+msgid "Text size"
+msgstr "Usayizi wombhalo"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Okwedeskithophu, nombhalo osezinhlelweni. Ukuze wenze konke kube kukhulu, sebenzisa ingxenye ethi Isikrini."
+
+msgid "Pointer size"
+msgstr "Usayizi wesikhombi"
+
+msgid "High contrast"
+msgstr "Ukugqama okuphezulu"
+
+msgid "Click a screen to change it."
+msgstr "Chofoza isikrini ukuze usishintshe."
+
+msgid "Use this screen"
+msgstr "Sebenzisa lesi sikrini"
+
+msgid "Resolution"
+msgstr "Ukucaca"
+
+msgid "Rotation"
+msgstr "Ukuzungezisa"
+
+msgid "Position"
+msgstr "Indawo"
+
+msgid "To the left"
+msgstr "Ngakwesokunxele"
+
+msgid "To the right"
+msgstr "Ngakwesokudla"
+
+msgid "Mirror on every screen"
+msgstr "Bonisa okufanayo kuzo zonke izikrini"
+
+msgid "Keep these screens as they are?"
+msgstr "Zigcinwe zinjengoba zinjalo lezi zikrini?"
+
+msgid "Keep"
+msgstr "Gcina"
+
+msgid "Undo"
+msgstr "Hlehlisa"
+
+msgid "Play on"
+msgstr "Dlala ku-"
+
+msgid "Listen with"
+msgstr "Lalela nge-"
+
+msgid "Microphone"
+msgstr "Imakrofoni"
+
+msgid "Volume of each app"
+msgstr "Ivolumu yohlelo ngalunye"
+
+msgid "Pointer speed"
+msgstr "Isivinini sesikhombi"
+
+msgid "Left-handed"
+msgstr "Osebenzisa isandla sokunxele"
+
+msgid "Natural scrolling"
+msgstr "Ukuskrola kwemvelo"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Ngokuskrola kwemvelo ikhasi lilandela iminwe yakho, njengasefonini."
+
+msgid "Tap the touchpad to click"
+msgstr "Thepha iphedi yokuthinta ukuze uchofoze"
+
+msgid "Languages of the keyboard"
+msgstr "Izilimi zekhibhodi"
+
+msgid "Super+Space changes between them."
+msgstr "I-Super+Space ishintsha phakathi kwazo."
+
+msgid "Speed of a held key"
+msgstr "Isivinini sokhiye obanjiwe"
+
+msgid "Time until a held key repeats"
+msgstr "Isikhathi ngaphambi kokuthi ukhiye obanjiwe uphindaphinde"
+
+msgid "Connect my devices"
+msgstr "Xhuma amadivayisi ami"
+
+msgid "Pair, send files, find a phone"
+msgstr "Bhangqa, thumela amafayela, thola ifoni"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Faka i-KDE Connect efonini noma kwenye ikhompyutha, kunethiwekhi efanayo. Izaziso, amafayela nombhalo okopishiwe kuyobe sekuhamba phakathi kwakho, kubethelwe."
+
+msgid "Turn the screen off after"
+msgstr "Cisha isikrini ngemva kwe-"
+
+msgid "Lock after"
+msgstr "Khiya ngemva kwe-"
+
+msgid "Sleep after"
+msgstr "Lala ngemva kwe-"
+
+msgid "Never"
+msgstr "Ungalokothi"
+
+msgid "min"
+msgstr "imiz"
+
+msgid "Web pages"
+msgstr "Amakhasi ewebhu"
+
+msgid "E-mail"
+msgstr "I-imeyili"
+
+msgid "Pictures"
+msgstr "Izithombe"
+
+msgid "Video"
+msgstr "Ividiyo"
+
+msgid "Music"
+msgstr "Umculo"
+
+msgid "Text files"
+msgstr "Amafayela ombhalo"
+
+msgid "PDF"
+msgstr "I-PDF"
+
+msgid "Open at login"
+msgstr "Vula lapho ngingena"
+
+msgid "Trash"
+msgstr "Udoti"
+
+msgid "Share resources by itself"
+msgstr "Yabelana ngezinsiza ngokuzenzakalela"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Uhlelo olungaphambili luza kuqala, ezifihliwe ziyahlehla zibuyisele imemori lapho iyingcosana. Ibhethri ephansi yonga amandla."
+
+msgid "All running programs"
+msgstr "Zonke izinhlelo ezisebenzayo"
+
+msgid "Set the clock from the internet"
+msgstr "Setha iwashi nge-inthanethi"
+
+msgid "Time zone"
+msgstr "Izoni yesikhathi"
+
+msgid "Change the password"
+msgstr "Shintsha iphasiwedi"
+
+msgid "Remember recent files"
+msgstr "Khumbula amafayela akamuva"
+
+msgid "Remember what was copied"
+msgstr "Khumbula okukopishiwe"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Kule khompyutha kuphela. Ukukuvala kususa nalokho okukhona."
+
+msgid "Firewall"
+msgstr "Uthango lokuvikela"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Akekho kunethiwekhi ofinyelela uhlelo olukule khompyutha, ngaphandle uma uvula imbobo yalo."
+
+msgid "Computer"
+msgstr "Ikhompyutha"
+
+msgid "Find a setting"
+msgstr "Thola isilungiselelo"
+
+msgid "Wallpaper"
+msgstr "Isithombe sangemuva"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Khetha isithombe"
+
+msgid "Font"
+msgstr "Ifonti"
+
+msgid "Round corners"
+msgstr "Amakhona ayindilinga"
+
+msgid "Solid bar and panels"
+msgstr "Ibha namaphaneli kungakhanyiseli"
+
+msgid "Outline of the clock"
+msgstr "Umugqa ozungeze iwashi"
+
+msgid "Clock on the desktop"
+msgstr "Iwashi kudeskithophu"
+
+msgid "12-hour clock"
+msgstr "Iwashi lamahora angu-12"
+
+msgid "Date on the desktop"
+msgstr "Usuku kudeskithophu"
+
+msgid "Date on the bar"
+msgstr "Usuku kubha"
+
+msgid "Search"
+msgstr "Sesha"
+
+msgid "More options"
+msgstr "Izinketho ezengeziwe"
+
+msgid "Make your own form"
+msgstr "Zenzele ifomethi yakho"
+
+msgid "Weekday"
+msgstr "Usuku lweviki"
+
+msgid "Month"
+msgstr "Inyanga"
+
+msgid "Year"
+msgstr "Unyaka"
+
+msgid "Order"
+msgstr "Ukulandelana"
+
+msgid "Between them"
+msgstr "Phakathi kwakho"
+
+msgid "Two digits for days and months"
+msgstr "Amadijithi amabili ezinsukwini nezinyangeni"
+
+msgid "Seconds on the bar"
+msgstr "Amasekhondi kubha"
+
+msgid "The week starts on"
+msgstr "Iviki liqala ngo-"
+
+msgid "Numbers of the weeks"
+msgstr "Izinombolo zamaviki"
+
+msgid "Years"
+msgstr "Iminyaka"
+
+msgid "When the lid closes"
+msgstr "Uma kuvalwa isivalo"
+
+msgid "The power button"
+msgstr "Inkinobho yamandla"
+
+msgid "Magnifier"
+msgstr "Isikhulisi"
+
+msgid "Delete trash after 30 days"
+msgstr "Susa udoti ngemva kwezinsuku ezingu-30"
+
+msgid "Variable refresh rate"
+msgstr "Izinga lokuvuselela eliguqukayo"
+
+msgid "HDR from the next login"
+msgstr "I-HDR kusukela ekungeneni okulandelayo"
+
+msgid "Log me in without a password"
+msgstr "Ngingenise ngaphandle kwephasiwedi"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Kungemva kokuqala kwekhompyutha kuphela. Noma ubani oyiqalayo angafunda amafayela akho."
+
+msgid "Other people"
+msgstr "Abanye abantu"
+
+msgid "My picture"
+msgstr "Isithombe sami"
+
+msgid "Back to the usual look"
+msgstr "Buyela ekubukekeni okuvamile"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Imibala, isithombe sangemuva, ibha, iwashi namawindi kuba njengoba kwakunjalo ngosuku lokuqala."
+
+msgid "Pointer color"
+msgstr "Umbala wesikhombi"
+
+msgid "Hue"
+msgstr "Umbala oyisisekelo"
+
+msgid "Saturation"
+msgstr "Ukugcwala kombala"
+
+msgid "Lightness"
+msgstr "Ukukhanya kombala"
+
+msgid "Color code"
+msgstr "Ikhodi yombala"
+
+msgid "Multitasking"
+msgstr "Ukwenza imisebenzi eminingi"
+
+msgid "Arrange windows"
+msgstr "Hlela amawindi"
+
+msgid "Freely"
+msgstr "Ngokukhululeka"
+
+msgid "In halves"
+msgstr "Ngohhafu"
+
+msgid "One large"
+msgstr "Elilodwa elikhulu"
+
+msgid "Gap between windows"
+msgstr "Isikhala phakathi kwamawindi"
+
+msgid "Solidity of other windows"
+msgstr "Ukungakhanyiseli kwamanye amawindi"
+
+msgid "Colored frame"
+msgstr "Uhlaka olunombala"
+
+msgid "Number of workspaces"
+msgstr "Inani lezindawo zokusebenza"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "I-Super+T iyakushintsha lokhu. I-Super+okhiye bemicibisholo ihambisa iwindi elihleliwe, i-Super+F iyalintantisa."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "I-Super+Alt+S ibeka iwindi eceleni, i-Super+S iliyisa kunoma iyiphi indawo yokusebenza iphinde ilifihle."
+
+msgid "Each screen has its own workspaces"
+msgstr "Isikrini ngasinye sinezindawo zaso zokusebenza"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Kushintsha isikrini esinesikhombi kuphela. I-Super+` iya esikrinini esilandelayo, i-Super+O ithumela iwindi khona."
+
+msgid "Made by"
+msgstr "Kwenziwe ngu-"
+
+msgid "Desktop"
+msgstr "Ideskithophu"
+
+msgid "One color"
+msgstr "Umbala owodwa"
+
+msgid "Background color"
+msgstr "Umbala wangemuva"
+
+msgid "How the picture fits"
+msgstr "Indlela isithombe esingena ngayo"
+
+msgid "Fills the screen"
+msgstr "Sigcwalisa isikrini"
+
+msgid "Seen as a whole"
+msgstr "Sibonakala siphelele"
+
+msgid "Darker"
+msgstr "Mnyama kakhudlwana"
+
+msgid "Next picture after"
+msgstr "Isithombe esilandelayo ngemva kwe-"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Izithombe zivela kufolda yesithombe sakho."
+
+msgid "Icons on the desktop"
+msgstr "Izithonjana kudeskithophu"
+
+msgid "Hidden"
+msgstr "Kufihliwe"
+
+msgid "Home folder"
+msgstr "Ifolda yasekhaya"
+
+msgid "Open"
+msgstr "Vula"
+
+msgid "Open with another app"
+msgstr "Vula ngolunye uhlelo lokusebenza"
+
+msgid "Trust it and open"
+msgstr "Lethembe ulivule"
+
+msgid "Rename"
+msgstr "Qamba kabusha"
+
+msgid "Move to trash"
+msgstr "Hambisa kudoti"
+
+msgid "Empty the trash"
+msgstr "Thulula udoti"
+
+msgid "Eject"
+msgstr "Khipha"
+
+msgid "Properties"
+msgstr "Izakhiwo"
+
+msgid "Use the icons of Xfce"
+msgstr "Sebenzisa izithonjana ze-Xfce"
+
+msgid "Small"
+msgstr "Okuncane"
+
+msgid "Medium"
+msgstr "Okuphakathi"
+
+msgid "Large"
+msgstr "Okukhulu"
+
+msgid "Bar"
+msgstr "Ibha"
+
+msgid "Edge of the screen"
+msgstr "Unqenqema lwesikrini"
+
+msgid "Below"
+msgstr "Phansi"
+
+msgid "Above"
+msgstr "Phezulu"
+
+msgid "Apps on the bar"
+msgstr "Izinhlelo zokusebenza kubha"
+
+msgid "At the start"
+msgstr "Ekuqaleni"
+
+msgid "In the middle"
+msgstr "Phakathi"
+
+msgid "Hide the bar"
+msgstr "Fihla ibha"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Hambisa isikhombi onqenqemeni lwesikrini, bese iyabuya."
+
+msgid "Names of the windows"
+msgstr "Amagama amawindi"
+
+msgid "Date"
+msgstr "Usuku"
+
+msgid "Battery in percent"
+msgstr "Ibhethri ngamaphesenti"
+
+msgid "Buttons of the windows"
+msgstr "Izinkinobho zamawindi"
+
+msgid "Left"
+msgstr "Kwesokunxele"
+
+msgid "Right"
+msgstr "Kwesokudla"
+
+msgid "Shadows"
+msgstr "Izithunzi"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Gcwalisa uhhafu uma lihudulelwa onqenqemeni"
+
+msgid "The keyboard follows the pointer"
+msgstr "Ikhibhodi ilandela isikhombi"
+
+msgid "A new window opens"
+msgstr "Iwindi elisha livuleka"
+
+msgid "In steps"
+msgstr "Ngezinyathelo"
+
+msgid "Where there is room"
+msgstr "Lapho kunesikhala khona"
+
+msgid "At the pointer"
+msgstr "Esikhombini"
+
+msgid "Corner for messages"
+msgstr "Ikhona lezaziso"
+
+msgid "Speed of the wheel"
+msgstr "Isivinini sesondo"
+
+msgid "Faster when moved quickly"
+msgstr "Shesha kakhudlwana uma lihanjiswa ngokushesha"
+
+msgid "Time for a double click"
+msgstr "Isikhathi sokuchofoza kabili"
+
+msgid "Touchpad rests while typing"
+msgstr "Iphedi yokuthinta iyaphumula ngenkathi uthayipha"
+
+msgid "Both buttons are the middle one"
+msgstr "Zombili izinkinobho ziyinkinobho ephakathi"
+
+msgid "Number keys on after login"
+msgstr "Okhiye bezinombolo bavulwe ngemva kokungena"
+
+msgid "Caps Lock is"
+msgstr "I-Caps Lock iyi-"
+
+msgid "Change the language with"
+msgstr "Shintsha ulimi nge-"
+
+msgid "Shortcuts"
+msgstr "Izinqamuleli"
+
+msgid "Choose a program for each of these keys."
+msgstr "Khetha uhlelo lwakho ngamunye walaba khiye."
+
+msgid "Windows"
+msgstr "Amawindi"
+
+msgid "Workspaces and screens"
+msgstr "Izindawo zokusebenza nezikrini"
+
+msgid "Fill the screen, or hide"
+msgstr "Gcwalisa isikrini, noma fihla"
+
+msgid "Go to the window beside"
+msgstr "Iya ewindini eliseceleni"
+
+msgid "Go to a workspace"
+msgstr "Iya endaweni yokusebenza"
+
+msgid "Take the window to a workspace"
+msgstr "Yisa iwindi endaweni yokusebenza"
+
+msgid "Go to the next screen"
+msgstr "Iya esikrinini esilandelayo"
+
+msgid "Send the window to the next screen"
+msgstr "Thumela iwindi esikrinini esilandelayo"
+
+msgid "Nothing"
+msgstr "Lutho"
+
+msgid "Warmth"
+msgstr "Ukufudumala"
+
+msgid "Night light in the evening"
+msgstr "Ukukhanya kwasebusuku kusihlwa"
+
+msgid "Dark mode in the evening"
+msgstr "Imodi emnyama kusihlwa"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Ukuhlwa kusuka ngo-18:00 kuya ku-6:00."
+
+msgid "Name of this computer"
+msgstr "Igama lale khompyutha"
+
+msgid "Stage"
+msgstr "Isiteji"
+
+msgid "Picture held"
+msgstr "Isithombe simisiwe"
+
+msgid "Swap two screens"
+msgstr "Shintshanisa izikrini ezimbili"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Isiteji yisikrini abanye abasibukayo. Ibha, izithonjana nezaziso akuveli kuso, futhi isithombe saso singama singanyakazi."
+
+msgid "Dark mode"
+msgstr "Imodi emnyama"
+
+msgid "On"
+msgstr "Kuvuliwe"
+
+msgid "Off"
+msgstr "Kuvaliwe"
+
+msgid "Language"
+msgstr "Ulimi"
+
+msgid "Screenshot"
+msgstr "Isithombe-skrini"
+
+msgid "Volume"
+msgstr "Ivolumu"
+
+msgid "Lock"
+msgstr "Khiya"
+
+msgid "Brightness"
+msgstr "Ukukhanya"
+
+msgid "Bluetooth"
+msgstr "I-Bluetooth"
+
+msgid "Not available"
+msgstr "Akutholakali"
+
+msgid "Power"
+msgstr "Amandla"
+
+msgid "Saving"
+msgstr "Ukonga"
+
+msgid "Balanced"
+msgstr "Okulinganiselayo"
+
+msgid "Fast"
+msgstr "Okusheshayo"
+
+msgid "Just closed"
+msgstr "Okusanda kuvalwa"
+
+msgid "Timer"
+msgstr "Isibali-sikhathi"
+
+msgid "Focus"
+msgstr "Ukugxila"
+
+msgid "It counts down on the bar"
+msgstr "Sibala sehla kubha"
+
+msgid "Time is up"
+msgstr "Isikhathi siphelile"
+
+msgid "Keep these programs as a nest"
+msgstr "Gcina lezi zinhlelo njengesidleke"
+
+msgid "Try it out without installing it"
+msgstr "Kuzame ngaphandle kokukufaka"
+
+msgid "Animations"
+msgstr "Ukunyakaza"
+
+msgid "Night light"
+msgstr "Ukukhanya kwasebusuku"
+
+msgid "Health"
+msgstr "Impilo"
+
+msgid "Record"
+msgstr "Rekhoda"
+
+msgid "Stop"
+msgstr "Misa"
+
+msgid "Copy text"
+msgstr "Kopisha umbhalo"
+
+msgid "The battery is almost empty"
+msgstr "Ibhethri icishe yaphela"
+
+msgid "Plug the computer in soon."
+msgstr "Xhuma ikhompyutha kagesi maduze."
+
+msgid "Guest"
+msgstr "Isivakashi"
+
+msgid "No password needed"
+msgstr "Ayikho iphasiwedi edingekayo"
+
+msgid "Password"
+msgstr "Iphasiwedi"
+
+msgid "Unlock"
+msgstr "Vula"
+
+msgid "Log in"
+msgstr "Ngena"
+
+msgid "Good morning"
+msgstr "Ube nokusa okuhle"
+
+msgid "Good afternoon"
+msgstr "Ube nentambama enhle"
+
+msgid "Good evening"
+msgstr "Ube nokuhlwa okuhle"
+
+msgid "AI programs"
+msgstr "Izinhlelo ze-AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Vumela izinhlelo ze-AI zilawule le khompyutha"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Zixhuma nge-MCP. Ngaphandle kwemvume yakho, azikwazi ukushintsha lutho."
+
+msgid "Copy the connection"
+msgstr "Kopisha uxhumano"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Kunamathisele ezilungiselelweni ze-MCP zohlelo lwakho lwe-AI."
+
+msgid "What it may do by itself"
+msgstr "Lokho olungakwenza ngokwalo"
+
+msgid "Stop it now"
+msgstr "Limise manje"
+
+msgid "Ask first"
+msgstr "Buza kuqala"
+
+msgid "It asks you before everything that it does."
+msgstr "Luyakubuza ngaphambi kwakho konke olukwenzayo."
+
+msgid "Helper"
+msgstr "Umsizi"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Lusebenzisa ideskithophu ngokwalo, futhi luyabuza ngaphambi kokufaka okuthile."
+
+msgid "Automatic"
+msgstr "Okuzenzakalelayo"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Luphinde lufake futhi lubuyekeze ngokwalo. Luhlala lubuza ngaphambi kokususa okuthile."
+
+msgid "Until {}."
+msgstr "Kuze kube ngo-{}."
+
+msgid "Caps Lock is on"
+msgstr "I-Caps Lock ivuliwe"
+
+msgid "Notifications"
+msgstr "Izaziso"
+
+msgid "Airplane mode"
+msgstr "Imodi yendiza"
+
+msgid "Do not disturb"
+msgstr "Ungaphazamisi"
+
+msgid "No notifications"
+msgstr "Azikho izaziso"
+
+msgid "Checking…"
+msgstr "Iyahlola…"
+
+msgid "Same as now"
+msgstr "Kufana namanje"
+
+msgid "This file cannot be shown here"
+msgstr "Leli fayela alikwazi ukuboniswa lapha"
+
+msgid "The password is wrong. Try again."
+msgstr "Iphasiwedi ayilungile. Zama futhi."
+
+msgid "Apps change after you log in again"
+msgstr "Izinhlelo zokusebenza zishintsha ngemva kokuphinda ungene"
+
+msgid "New window"
+msgstr "Iwindi elisha"
+
+msgid "Keep on the bar"
+msgstr "Gcina kubha"
+
+msgid "Remove from the bar"
+msgstr "Susa kubha"
+
+msgid "Close"
+msgstr "Vala"
+
+msgid "No open windows"
+msgstr "Awekho amawindi avuliwe"
+
+msgid "Settings"
+msgstr "Izilungiselelo"
+
+msgid "Size of everything on the screen"
+msgstr "Usayizi wakho konke okusesikrinini"
+
+msgid "Printers"
+msgstr "Amaphrinta"
+
+msgid "Files"
+msgstr "Amafayela"
+
+msgid "Updates"
+msgstr "Izibuyekezo"
+
+msgid "Copy"
+msgstr "Kopisha"
+
+msgid "Only in this version"
+msgstr "Kule nguqulo kuphela"
+
+msgid "Only in the file of today"
+msgstr "Efayeleni lanamuhla kuphela"
+
+msgid "Font of titles"
+msgstr "Ifonti yezihloko"
+
+msgid "Font of documents"
+msgstr "Ifonti yamadokhumenti"
+
+msgid "Font of code and the terminal"
+msgstr "Ifonti yekhodi neyetheminali"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Itheminali evuliwe igcina ifonti yayo uze uvule entsha."
+
+msgid "As in the interface"
+msgstr "Njengasesixhumini esibonakalayo"
+
+msgid "Smooth letters"
+msgstr "Izinhlamvu ezibushelelezi"
+
+msgid "In gray"
+msgstr "Ngokumpunga"
+
+msgid "In color"
+msgstr "Ngombala"
+
+msgid "Fit letters to the pixels"
+msgstr "Lingisa izinhlamvu zingene kumaphikseli"
+
+msgid "Slightly"
+msgstr "Kancane"
+
+msgid "Fully"
+msgstr "Ngokuphelele"
+
+msgid "Order of the colors in a pixel"
+msgstr "Ukulandelana kwemibala kuphikseli"
+
+msgid "Kind of movement"
+msgstr "Uhlobo lokunyakaza"
+
+msgid "Calm"
+msgstr "Okuzolile"
+
+msgid "Usual"
+msgstr "Okuvamile"
+
+msgid "Lively"
+msgstr "Okunomdlandla"
+
+msgid "Speed of movement"
+msgstr "Isivinini sokunyakaza"
+
+msgid "Icons"
+msgstr "Izithonjana"
+
+msgid "Shape of the pointer"
+msgstr "Isimo sesikhombi"
+
+msgid "Look of programs"
+msgstr "Ukubukeka kwezinhlelo"
+
+msgid "Add from a file"
+msgstr "Engeza ngefayela"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Izithonjana, izikhombi nokubukeka kwezinhlelo, kupakishwe nge-tar noma i-zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Akukho okukuleli fayela okungengezwa"
+
+msgid "Stretched"
+msgstr "Seluliwe"
+
+msgid "Side by side"
+msgstr "Eceleni kwesinye"
+
+msgid "Across all screens"
+msgstr "Kuzo zonke izikrini"
+
+msgid "Into a second color"
+msgstr "Kuya embaleni wesibili"
+
+msgid "Second color"
+msgstr "Umbala wesibili"
+
+msgid "In random order"
+msgstr "Ngokulandelana okungahleliwe"
+
+msgid "Another picture in the evening"
+msgstr "Esinye isithombe kusihlwa"
+
+msgid "For the screen"
+msgstr "Okwesikrini"
+
+msgid "All"
+msgstr "Konke"
+
+msgid "As on all"
+msgstr "Njengakuzo zonke"
+
+msgid "Save this look as a file"
+msgstr "Londoloza lokhu kubukeka njengefayela"
+
+msgid "Take a look from a file"
+msgstr "Thatha ukubukeka efayeleni"
+
+msgid "Stay awake"
+msgstr "Hlala uphapheme"
+
+msgid "Dim the screen after"
+msgstr "Fiphaza isikrini ngemva kwe-"
+
+msgid "When nobody is there"
+msgstr "Uma kungekho muntu"
+
+msgid "Plugged in"
+msgstr "Kuxhunywe kugesi"
+
+msgid "On battery"
+msgstr "Kusetshenziswa ibhethri"
+
+msgid "When the battery is almost empty"
+msgstr "Uma ibhethri icishe yaphela"
+
+msgid "Hibernate"
+msgstr "Lala ngokujulile"
+
+msgid "Sleep, then hibernate"
+msgstr "Lala, bese ulala ngokujulile"
+
+msgid "Keyboard light"
+msgstr "Ukukhanya kwekhibhodi"
+
+msgid "Programs in the background"
+msgstr "Izinhlelo ezingemuva"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Izinhlelo ezifana nezengxoxo zibonisa lapha ukuthi ziyasebenza. Okungenasikhala kungemuva komcibisholo."
+
+msgid "Where each sign stands"
+msgstr "Lapho uphawu ngalunye lukhona"
+
+msgid "On the bar"
+msgstr "Kubha"
+
+msgid "Behind the arrow"
+msgstr "Ngemuva komcibisholo"
+
+msgid "No program shows a sign now"
+msgstr "Alukho uhlelo olubonisa uphawu manje"
+
+msgid "This program does not answer"
+msgstr "Lolu hlelo aluphenduli"
+
+msgid "There is nothing in this menu"
+msgstr "Akukho lutho kule menyu"
+
+msgid "Places"
+msgstr "Izindawo"
+
+msgid "Recent files"
+msgstr "Amafayela akamuva"
+
+msgid "Clear this list"
+msgstr "Sula lolu hlu"
+
+msgid "Nothing here yet"
+msgstr "Akukho lutho lapha okwamanje"
+
+msgid "New"
+msgstr "Okusha"
+
+msgid "Add to favorites"
+msgstr "Engeza ezintandokazini"
+
+msgid "Remove from favorites"
+msgstr "Susa ezintandokazini"
+
+msgid "Put on the desktop"
+msgstr "Beka kudeskithophu"
+
+msgid "No longer open at login"
+msgstr "Ungasavuli lapho ngingena"
+
+msgid "Hide from the menu"
+msgstr "Fihla kumenyu"
+
+msgid "Show in the menu"
+msgstr "Bonisa kumenyu"
+
+msgid "Hidden apps"
+msgstr "Izinhlelo zokusebenza ezifihliwe"
+
+msgid "Remove this app"
+msgstr "Susa lolu hlelo lokusebenza"
+
+msgid "Open with the other graphics card"
+msgstr "Vula ngelinye ikhadi lehluzo"
+
+msgid "Name"
+msgstr "Igama"
+
+msgid "Icon"
+msgstr "Isithonjana"
+
+msgid "Command"
+msgstr "Umyalo"
+
+msgid "Category"
+msgstr "Isigaba"
+
+msgid "Save"
+msgstr "Londoloza"
+
+msgid "Undo all changes"
+msgstr "Hlehlisa zonke izinguquko"
+
+msgid "Run a command"
+msgstr "Qalisa umyalo"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "I-Tab iyawuqedela, i-Ctrl+Enter iwuqalisa kutheminali."
+
+msgid "There is no program “{}”."
+msgstr "Alukho uhlelo olubizwa ngokuthi “{}”."
+
+msgid "Show in its folder"
+msgstr "Bonisa kufolda yalo"
+
+msgid "Open with {}"
+msgstr "Vula nge-{}"
+
+msgid "Remove from this list"
+msgstr "Susa kulolu hlu"
+
+msgid "Width of the start menu"
+msgstr "Ububanzi bemenyu yokuqala"
+
+msgid "Height of the start menu"
+msgstr "Ubude bemenyu yokuqala"
+
+msgid "Columns in the start menu"
+msgstr "Amakholomu kumenyu yokuqala"
+
+msgid "Icons in the start menu"
+msgstr "Izithonjana kumenyu yokuqala"
+
+msgid "Most used apps first"
+msgstr "Izinhlelo ezisetshenziswa kakhulu kuqala"
+
+msgid "Favorites in the start menu"
+msgstr "Izintandokazi kumenyu yokuqala"
+
+msgid "Categories in the start menu"
+msgstr "Izigaba kumenyu yokuqala"
+
+msgid "Places in the start menu"
+msgstr "Izindawo kumenyu yokuqala"
+
+msgid "Recent files in the start menu"
+msgstr "Amafayela akamuva kumenyu yokuqala"
+
+msgid "Title bars"
+msgstr "Amabha ezihloko"
+
+msgid "Workspaces"
+msgstr "Izindawo zokusebenza"
+
+msgid "Corners and gestures"
+msgstr "Amakhona nezenzo zeminwe"
+
+msgid "Order of the buttons"
+msgstr "Ukulandelana kwezinkinobho"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Khetha inkinobho, bese uyihambisa ngemicibisholo noma uyisuse."
+
+msgid "Double click on the title"
+msgstr "Ukuchofoza kabili esihlokweni"
+
+msgid "Middle click on the title"
+msgstr "Ukuchofoza okuphakathi esihlokweni"
+
+msgid "Right click on the title"
+msgstr "Ukuchofoza kwesokudla esihlokweni"
+
+msgid "Wheel on the title"
+msgstr "Isondo esihlokweni"
+
+msgid "Fill the screen"
+msgstr "Gcwalisa isikrini"
+
+msgid "Roll up"
+msgstr "Songela phezulu"
+
+msgid "Minimize"
+msgstr "Nciphisa"
+
+msgid "Behind the others"
+msgstr "Ngemuva kwamanye"
+
+msgid "Always on top"
+msgstr "Phezulu njalo"
+
+msgid "On all workspaces"
+msgstr "Kuzo zonke izindawo zokusebenza"
+
+msgid "Menu of the window"
+msgstr "Imenyu yewindi"
+
+msgid "Move"
+msgstr "Hambisa"
+
+msgid "Change the size"
+msgstr "Shintsha usayizi"
+
+msgid "To another workspace"
+msgstr "Kwenye indawo yokusebenza"
+
+msgid "To the next screen"
+msgstr "Esikrinini esilandelayo"
+
+msgid "Icon of the program"
+msgstr "Isithonjana sohlelo"
+
+msgid "Key for moving a window anywhere"
+msgstr "Ukhiye wokuhambisa iwindi noma kuphi"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Wubambe bese uyahudula: inkinobho yesokunxele ihambisa iwindi, eyesokudla ishintsha usayizi walo."
+
+msgid "Width of the edge for resizing"
+msgstr "Ububanzi bonqenqema lokushintsha usayizi"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Izinhlelo azikwazi ukuza ngaphambili ngokwazo"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Kunalokho, ibha ibonisa ukuthi iliphi iwindi elikudingayo."
+
+msgid "Alt+Tab shows"
+msgstr "I-Alt+Tab ibonisa"
+
+msgid "As a list"
+msgstr "Njengohlu"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "I-Alt+Tab idlula kuzo zonke izindawo zokusebenza"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "I-Alt+Tab ihlala kulesi sikrini"
+
+msgid "Alt+Tab appears after"
+msgstr "I-Alt+Tab ivela ngemva kwe-"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Amawindi ale ndawo yokusebenza kuphela kubha"
+
+msgid "Names of the workspaces"
+msgstr "Amagama ezindawo zokusebenza"
+
+msgid "The first one comes after the last"
+msgstr "Eyokuqala iza ngemva kweyokugcina"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Hudulela iwindi eceleni ukuze ushintshe indawo yokusebenza"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Bamba iwindi onqenqemeni lwesokunxele noma lwesokudla lwesikrini isikhashana."
+
+msgid "The corners of the screen do something"
+msgstr "Amakhona esikrini enza okuthile"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Yisa isikhombi ekhoneni. Akwenzeki lutho ngenkathi uhlelo lugcwalisa isikrini."
+
+msgid "Corner"
+msgstr "Ikhona"
+
+msgid "The pointer waits in the corner for"
+msgstr "Isikhombi silinda ekhoneni isikhathi esingu-"
+
+msgid "Gestures on the touchpad"
+msgstr "Izenzo zeminwe kuphedi yokuthinta"
+
+msgid "What the fingers do"
+msgstr "Okwenziwa iminwe"
+
+msgid "Swipe left"
+msgstr "Swayiphela kwesokunxele"
+
+msgid "Swipe right"
+msgstr "Swayiphela kwesokudla"
+
+msgid "Swipe up"
+msgstr "Swayiphela phezulu"
+
+msgid "Swipe down"
+msgstr "Swayiphela phansi"
+
+msgid "Pinch together"
+msgstr "Ncinza uhlanganise"
+
+msgid "Spread apart"
+msgstr "Vula iminwe"
+
+msgid "Rest and hold"
+msgstr "Beka ubambe"
+
+msgid "Edge of the touchscreen"
+msgstr "Unqenqema lwesikrini sokuthinta"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Swayipha ngomunwe owodwa usuka onqenqemeni ungene esikrinini."
+
+msgid "Show the desktop"
+msgstr "Bonisa ideskithophu"
+
+msgid "Next workspace"
+msgstr "Indawo yokusebenza elandelayo"
+
+msgid "Previous workspace"
+msgstr "Indawo yokusebenza edlule"
+
+msgid "Add a workspace"
+msgstr "Engeza indawo yokusebenza"
+
+msgid "Remove this workspace"
+msgstr "Susa le ndawo yokusebenza"
+
+msgid "Sticky keys"
+msgstr "Okhiye abanamathelayo"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "U-Shift, u-Ctrl, u-Alt nokhiye we-Windows kusebenza kukhiye olandelayo ngemva kokucindezela kanye. Ukucindezela kabili kuyabakhiya, okwesithathu kuyabadedela."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Buza ngemva kokucindezela u-Shift kahlanu"
+
+msgid "Turn on sticky keys?"
+msgstr "Vula okhiye abanamathelayo?"
+
+msgid "Turn on"
+msgstr "Vula"
+
+msgid "Not now"
+msgstr "Hhayi manje"
+
+msgid "Do not ask again"
+msgstr "Ungaphindi ubuze"
+
+msgid "Slow keys"
+msgstr "Okhiye abahamba kancane"
+
+msgid "Hold each key for"
+msgstr "Bamba ukhiye ngamunye isikhathi esingu-"
+
+msgid "Ignore repeated presses"
+msgstr "Ziba ukucindezela okuphindiwe"
+
+msgid "Ignore the same key for"
+msgstr "Ziba ukhiye ofanayo isikhathi esingu-"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Bonisa lapho i-Caps Lock noma i-Num Lock ishintsha"
+
+msgid "Sounds for these keys"
+msgstr "Imisindo yalaba khiye"
+
+msgid "Move the pointer with the number pad"
+msgstr "Hambisa isikhombi ngephedi yezinombolo"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Ngenkathi i-Num Lock ivaliwe: u-5 uyachofoza, u-+ uchofoza kabili, u-0 uyabamba bese u-. uyadedela. U-/ * - bakhetha inkinobho yesokunxele, ephakathi noma yesokudla."
+
+msgid "Speed with the number pad"
+msgstr "Isivinini ngephedi yezinombolo"
+
+msgid "Time until full speed"
+msgstr "Isikhathi kuze kufike isivinini esigcwele"
+
+msgid "Click by resting the pointer"
+msgstr "Chofoza ngokuphumuza isikhombi"
+
+msgid "Rest before the click"
+msgstr "Ukuphumula ngaphambi kokuchofoza"
+
+msgid "Right click by holding the left button"
+msgstr "Chofoza kwesokudla ngokubamba inkinobho yesokunxele"
+
+msgid "Hold the button for"
+msgstr "Bamba inkinobho isikhathi esingu-"
+
+msgid "Flash instead of a sound"
+msgstr "Khanyisa esikhundleni somsindo"
+
+msgid "Window title"
+msgstr "Isihloko sewindi"
+
+msgid "Whole screen"
+msgstr "Isikrini sonke"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "U-Ctrl ubonisa ukuthi sikuphi isikhombi"
+
+msgid "Magnify more or less"
+msgstr "Khulisa kakhulu noma kancane"
+
+msgid "Magnification"
+msgstr "Ukukhulisa"
+
+msgid "It magnifies"
+msgstr "Sikhulisa"
+
+msgid "Around the pointer"
+msgstr "Okuzungeze isikhombi"
+
+msgid "Follow what is typed"
+msgstr "Landela okuthayiphwayo"
+
+msgid "Click"
+msgstr "Chofoza"
+
+msgid "Double click"
+msgstr "Chofoza kabili"
+
+msgid "Right click"
+msgstr "Chofoza kwesokudla"
+
+msgid "Drag"
+msgstr "Hudula"
+
+msgid "To another corner"
+msgstr "Kwelinye ikhona"
+
+msgid "Wi-Fi"
+msgstr "I-Wi-Fi"
+
+msgid "Wired network"
+msgstr "Inethiwekhi enentambo"
+
+msgid "VPN"
+msgstr "I-VPN"
+
+msgid "Mobile data"
+msgstr "Idatha yeselula"
+
+msgid "Hotspot"
+msgstr "I-hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Amanye amadivayisi angena ku-inthanethi ngale khompyutha. Ngaleso sikhathi iyaphuma kunethiwekhi yayo ye-Wi-Fi."
+
+msgid "Connect"
+msgstr "Xhuma"
+
+msgid "Disconnect"
+msgstr "Nqamula"
+
+msgid "Forget"
+msgstr "Khohlwa"
+
+msgid "Connecting…"
+msgstr "Iyaxhuma…"
+
+msgid "Almost there…"
+msgstr "Sekuseduze…"
+
+msgid "Hidden network"
+msgstr "Inethiwekhi efihliwe"
+
+msgid "Name of the network"
+msgstr "Igama lenethiwekhi"
+
+msgid "Search again"
+msgstr "Sesha futhi"
+
+msgid "Searching…"
+msgstr "Iyasesha…"
+
+msgid "No internet"
+msgstr "Ayikho i-inthanethi"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Le khompyutha ixhunyiwe, kodwa inethiwekhi ayifinyeleli ku-inthanethi."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Le nethiwekhi ifuna ungene ekhasini lewebhu kuqala."
+
+msgid "Open the login page"
+msgstr "Vula ikhasi lokungena"
+
+msgid "Saved"
+msgstr "Kulondoloziwe"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Le nethiwekhi ayinayo iphasiwedi. Abanye abaseduze bangase bakwazi ukufunda okuthunyelwayo."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Le nethiwekhi idinga i-akhawunti yenkampani noma yesikole. Yifake emininingwaneni yenethiwekhi."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Ukuvikeleka kwale nethiwekhi kuphelelwe yisikhathi futhi kulula ukukugqekeza. Ingasethwa kuphela emininingwaneni yenethiwekhi."
+
+msgid "Network details"
+msgstr "Imininingwane yenethiwekhi"
+
+msgid "The connection did not work. Try again."
+msgstr "Ukuxhuma akuphumelelanga. Zama futhi."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Inethiwekhi iyenqabile le khompyutha. Kungenzeka iphasiwedi ayilungile, noma inethiwekhi ikude kakhulu."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Inethiwekhi ayiphenduli. Ukuqala kabusha irutha yayo kungasiza."
+
+msgid "This network is not nearby any more."
+msgstr "Le nethiwekhi ayisekho eduze."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Awuvunyelwe ukushintsha lokhu. Buza umuntu onakekela le khompyutha."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Isevisi yenethiwekhi ayiphenduli. Zama futhi ngemva kwesikhashana."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Amanethiwekhi awakwazi ukukhethwa lapha, ngoba i-NetworkManager ayisebenzi kule khompyutha."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Le khompyutha ayinayo i-Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Ukhiye noma iswishi ekhompyutheni uvale i-Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Iphasiwedi inezinhlamvu okungenani ezingu-8."
+
+msgid "No cable"
+msgstr "Ayikho ikhebuli"
+
+msgid "All networks"
+msgstr "Wonke amanethiwekhi"
+
+msgid "No networks nearby"
+msgstr "Awekho amanethiwekhi aseduze"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Le VPN icela iphasiwedi yayo ngendlela engakwazi ukuboniswa lapha. Londoloza iphasiwedi emininingwaneni yenethiwekhi, bese uvula i-VPN futhi."
+
+msgid "Private key"
+msgstr "Ukhiye oyimfihlo"
+
+msgid "Password of the certificate"
+msgstr "Iphasiwedi yesitifiketi"
+
+msgid "Show the password"
+msgstr "Bonisa iphasiwedi"
+
+msgid "Cancel"
+msgstr "Khansela"
+
+msgid "Back"
+msgstr "Emuva"
+
+msgid "My shortcuts"
+msgstr "Izinqamuleli zami"
+
+msgid "New shortcut"
+msgstr "Isinqamuleli esisha"
+
+msgid "Press the new keys"
+msgstr "Cindezela okhiye abasha"
+
+msgid "Esc cancels."
+msgstr "U-Esc uyakhansela."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Khetha okhiye ababanjwayo lapha, bese ucindezela owokugcina."
+
+msgid "Used by: {}"
+msgstr "Kusetshenziswa ngu-: {}"
+
+msgid "Take over"
+msgstr "Thatha"
+
+msgid "Other keys"
+msgstr "Abanye okhiye"
+
+msgid "Use anyway"
+msgstr "Sebenzisa noma kunjalo"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Izinhlelo zokusebenza eziningi zisebenzisa laba khiye ngokwazo. Ngeke zisabathola."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Lo khiye owokuthayipha. Bamba u-Ctrl, u-Alt noma u-Super kanye nawo."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "U-Ctrl+Alt+F1 kuya ku-F12 bangabesistimu uqobo. Bayindlela yokuphuma lapho isikrini sibambeka."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Laba khiye bashintsha ulimi lwekhibhodi. Ikhasi elithi Ikhibhodi linabanye balokho."
+
+msgid "Change"
+msgstr "Shintsha"
+
+msgid "Remove"
+msgstr "Susa"
+
+msgid "Add other keys"
+msgstr "Engeza abanye okhiye"
+
+msgid "Set back to"
+msgstr "Buyisela ku-"
+
+msgid "Set all shortcuts back"
+msgstr "Buyisela zonke izinqamuleli"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Okhiye bedeskithophu bazobe sebenjengosuku lokuqala. Izinqamuleli zami zihlala lapho okhiye bazo bekhululekile."
+
+msgid "Open an app"
+msgstr "Vula uhlelo lokusebenza"
+
+msgid "Open a page or turn a switch"
+msgstr "Vula ikhasi noma ushintshe iswishi"
+
+msgid "Such as: firefox --private-window"
+msgstr "Njengokuthi: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Alukho uhlelo olunjalo kule khompyutha."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Ifayela elithi ~/.config/labwc/rc.xml ngelakho, ngakho izinguquko ezenziwa lapha azisebenzi."
+
+msgid "Louder"
+msgstr "Khulisa umsindo"
+
+msgid "Quieter"
+msgstr "Nciphisa umsindo"
+
+msgid "Sound off or on"
+msgstr "Vala noma vula umsindo"
+
+msgid "Play or pause"
+msgstr "Dlala noma misa isikhashana"
+
+msgid "Pause"
+msgstr "Misa isikhashana"
+
+msgid "Next track"
+msgstr "Ithrekhi elandelayo"
+
+msgid "Previous track"
+msgstr "Ithrekhi edlule"
+
+msgid "Brighter screen"
+msgstr "Khanyisa isikrini kakhudlwana"
+
+msgid "Darker screen"
+msgstr "Fiphaza isikrini kakhudlwana"
+
+msgid "Previous window"
+msgstr "Iwindi elidlule"
+
+msgid "Screenshot of the whole screen"
+msgstr "Isithombe-skrini sesikrini sonke"
+
+msgid "Show the window put aside"
+msgstr "Bonisa iwindi elibekwe eceleni"
+
+msgid "Calculator"
+msgstr "Umshini wokubala"
+
+msgid "Documents"
+msgstr "Amadokhumenti"
+
+msgid "Spreadsheets"
+msgstr "Amaspredishithi"
+
+msgid "Presentations"
+msgstr "Amaphrezentheshini"
+
+msgid "Source code"
+msgstr "Ikhodi yomthombo"
+
+msgid "Files open with"
+msgstr "Amafayela avulwa nge-"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Lezi ziqala lapho ungena. Vala ongakudingi: ikhompyutha izolunga ngokushesha."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Ideskithophu ikwenza ngokwayo lokhu, ngakho kuhlala kuvaliwe"
+
+msgid "From the system"
+msgstr "Okuvela kusistimu"
+
+msgid "Wait before it starts"
+msgstr "Linda ngaphambi kokuthi luqale"
+
+msgid "Start now"
+msgstr "Qala manje"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Okuxhunyiwe"
+
+msgid "When a USB drive comes"
+msgstr "Uma kufika idrayivu ye-USB"
+
+msgid "When a memory card comes"
+msgstr "Uma kufika ikhadi lememori"
+
+msgid "When a disc comes"
+msgstr "Uma kufika idiski"
+
+msgid "When a camera comes"
+msgstr "Uma kufika ikhamera"
+
+msgid "When a phone or player comes"
+msgstr "Uma kufika ifoni noma isidlali"
+
+msgid "Open the folder"
+msgstr "Vula ifolda"
+
+msgid "Do nothing"
+msgstr "Ungenzi lutho"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Kuxhunyiwe. Uyafuna ukukuvula?"
+
+msgid "You can take it out now."
+msgstr "Usungakukhipha manje."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Kusasetshenziswa ngu-{}. Kuvale bese uzama futhi."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Uhlelo oluthile lusakusebenzisa. Vala amafayela alo bese uzama futhi."
+
+msgid "Please wait, leave it in"
+msgstr "Sicela ulinde, ungakukhiphi"
+
+msgid "Locked with a password"
+msgstr "Kukhiywe ngephasiwedi"
+
+msgid "Password for {}"
+msgstr "Iphasiwedi ka-{}"
+
+msgid "It could not be opened."
+msgstr "Akukwazanga ukuvulwa."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Akukwazanga ukukhishwa. Kushiye kuxhunyiwe bese uzama futhi."
+
+msgid "USB drive"
+msgstr "Idrayivu ye-USB"
+
+msgid "Memory card"
+msgstr "Ikhadi lememori"
+
+msgid "Disc"
+msgstr "Idiski"
+
+msgid "Camera"
+msgstr "Ikhamera"
+
+msgid "Phone or player"
+msgstr "Ifoni noma isidlali"
+
+msgid "Cut"
+msgstr "Sika"
+
+msgid "Paste"
+msgstr "Namathisela"
+
+msgid "Select all"
+msgstr "Khetha konke"
+
+msgid "New folder"
+msgstr "Ifolda entsha"
+
+msgid "New document"
+msgstr "Idokhumenti entsha"
+
+msgid "Empty document"
+msgstr "Idokhumenti engenalutho"
+
+msgid "Sort by"
+msgstr "Hlela nge-"
+
+msgid "Kind"
+msgstr "Uhlobo"
+
+msgid "Size"
+msgstr "Usayizi"
+
+msgid "Keep the icons sorted"
+msgstr "Gcina izithonjana zihleliwe"
+
+msgid "Close the gaps"
+msgstr "Vala izikhala"
+
+msgid "Delete forever"
+msgstr "Susa unomphela"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” kuzosuswa. Lokhu akukwazi ukuhlehliswa."
+
+msgid "There is no trash for this place."
+msgstr "Awukho udoti wale ndawo."
+
+msgid "{} and more: {}"
+msgstr "{} nokunye: {}"
+
+msgid "This name is already there"
+msgstr "Leli gama selikhona kakade"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nUma ukushintsha ngokusha, okudala kuya kudoti."
+
+msgid "Keep both"
+msgstr "Gcina kokubili"
+
+msgid "Replace"
+msgstr "Shintsha ngokusha"
+
+msgid "Skip"
+msgstr "Yeqa"
+
+msgid "Copying…"
+msgstr "Iyakopisha…"
+
+msgid "Moving…"
+msgstr "Iyahambisa…"
+
+msgid "This did not work"
+msgstr "Lokhu akuphumelelanga"
+
+msgid "You do not have the right to do this."
+msgstr "Awunalo ilungelo lokwenza lokhu."
+
+msgid "The disk is full."
+msgstr "Idiski igcwele."
+
+msgid "This file or folder is no longer there."
+msgstr "Leli fayela noma le folda ayisekho."
+
+msgid "A folder cannot go into itself."
+msgstr "Ifolda ayikwazi ukungena kuyo uqobo."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Lokhu akukwazi ukuba yigama. Akumelwe kube ngokungenalutho noma kube no-“/” kukho."
+
+msgid "{} more"
+msgstr "okunye okungu-{}"
+
+msgid "Drives and USB sticks"
+msgstr "Amadrayivu nezinti ze-USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Lezi zima kudeskithophu eceleni kwamafayela."
+
+msgid "Screen with the icons"
+msgstr "Isikrini esinezithonjana"
+
+msgid "Show messages with mako"
+msgstr "Bonisa izaziso nge-mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Izinombolo ezithonjaneni zezinhlelo"
+
+msgid "Do not disturb at set times"
+msgstr "Ungaphazamisi ngezikhathi ezimisiwe"
+
+msgid "Starts at"
+msgstr "Kuqala ngo-"
+
+msgid "Ends at"
+msgstr "Kuphela ngo-"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ungaphazamisi ngenkathi isikrini kwabelwana ngaso"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ungaphazamisi ngenkathi uhlelo lugcwalisa isikrini"
+
+msgid "Every program that sends something appears here."
+msgstr "Lonke uhlelo oluthumela okuthile luvela lapha."
+
+msgid "Allow messages"
+msgstr "Vumela izaziso"
+
+msgid "Show on the screen"
+msgstr "Bonisa esikrinini"
+
+msgid "Play a sound"
+msgstr "Dlala umsindo"
+
+msgid "Show the text on the lock screen"
+msgstr "Bonisa umbhalo esikrinini sokukhiya"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Vela nangesikhathi sokuthi “Ungaphazamisi”"
+
+msgid "Only in the list"
+msgstr "Ohlwini kuphela"
+
+msgid "Now"
+msgstr "Manje"
+
+msgid "{} min ago"
+msgstr "imiz engu-{} edlule"
+
+msgid "{} h ago"
+msgstr "amahora angu-{} edlule"
+
+msgid "Remove all"
+msgstr "Susa konke"
+
+msgid "Reply"
+msgstr "Phendula"
+
+msgid "Send"
+msgstr "Thumela"
+
+msgid "Louder than 100%"
+msgstr "Umsindo ongaphezu kuka-100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Kuhle ezintweni ezirekhodwe ngomsindo ophansi. Okunye kungase kuzwakale kabi."
+
+msgid "Balance left and right"
+msgstr "Linganisa kwesokunxele nesokudla"
+
+msgid "Connector"
+msgstr "Isixhumi"
+
+msgid "Test the speakers"
+msgstr "Hlola izipikha"
+
+msgid "Front left"
+msgstr "Ngaphambili kwesokunxele"
+
+msgid "Front right"
+msgstr "Ngaphambili kwesokudla"
+
+msgid "Center"
+msgstr "Phakathi nendawo"
+
+msgid "Bass speaker"
+msgstr "Isipikha sebhesi"
+
+msgid "Side left"
+msgstr "Eceleni kwesokunxele"
+
+msgid "Side right"
+msgstr "Eceleni kwesokudla"
+
+msgid "Back left"
+msgstr "Ngemuva kwesokunxele"
+
+msgid "Back right"
+msgstr "Ngemuva kwesokudla"
+
+msgid "What it hears now"
+msgstr "Lokho ekuzwayo manje"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Indlela idivayisi esebenza ngayo: inayo noma ingenayo imakrofoni yayo, noma nge-HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Izinhlelo zokusebenza ezidlalayo noma ezirekhodayo manje. Ukuchofoza kukhetha enye idivayisi yolunye lwazo."
+
+msgid "Like all others"
+msgstr "Njengazo zonke ezinye"
+
+msgid "The sound system does not answer"
+msgstr "Isistimu yomsindo ayiphenduli"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "I-PipeWire ayisebenzi. Ngokuvamile iqala lapho ungena, futhi leli khasi liyalandela ngokushesha uma isikhona."
+
+msgid "Sound of a notification"
+msgstr "Umsindo wesaziso"
+
+msgid "Sound at login"
+msgstr "Umsindo wokungena"
+
+msgid "Sound at logout"
+msgstr "Umsindo wokuphuma"
+
+msgid "Sound when plugged in"
+msgstr "Umsindo lapho kuxhunywa ugesi"
+
+msgid "Sound when pulled out"
+msgstr "Umsindo lapho kukhishwa ugesi"
+
+msgid "Sound of an almost empty battery"
+msgstr "Umsindo webhethri ecishe yaphela"
+
+msgid "Sound of a screenshot"
+msgstr "Umsindo wesithombe-skrini"
+
+msgid "Sound of louder and quieter"
+msgstr "Umsindo wokukhulisa nokunciphisa ivolumu"
+
+msgid "Sound of the timer"
+msgstr "Umsindo wesibali-sikhathi"
+
+msgid "Usual sound"
+msgstr "Umsindo ovamile"
+
+msgid "No sound"
+msgstr "Awukho umsindo"
+
+msgid "Choose a file"
+msgstr "Khetha ifayela"
+
+msgid "{} uses the microphone"
+msgstr "{} isebenzisa imakrofoni"
+
+msgid "{} uses the camera"
+msgstr "{} isebenzisa ikhamera"
+
+msgid "Position in the song"
+msgstr "Indawo engomeni"
+
+msgid "Time to think again before the end"
+msgstr "Isikhathi sokucabanga futhi ngaphambi kokuphela"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Ngaphambi kokuthi ikhompyutha icishe noma iqale kabusha, nangaphambi kokuthi uphume. Ngo-0 kwenzeka khona manjalo."
+
+msgid "Shut the computer down?"
+msgstr "Cisha ikhompyutha?"
+
+msgid "Restart the computer?"
+msgstr "Qala kabusha ikhompyutha?"
+
+msgid "Log out?"
+msgstr "Phuma?"
+
+msgid "By itself in {} s"
+msgstr "Kuzenzakalela ngemva kwamasekhondi angu-{}"
+
+msgid "The programs are closing…"
+msgstr "Izinhlelo ziyavala…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Lezi zisavuliwe. Kungenzeka zinokuthile okungalondoloziwe."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Kukhona okusasebenza okucela ukuthi ulinde."
+
+msgid "Do it anyway"
+msgstr "Kwenze noma kunjalo"
+
+msgid "Stay"
+msgstr "Hlala"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Qala kabusha uye ezilungiselelweni ze-firmware"
+
+msgid "Restart into {}"
+msgstr "Qala kabusha uye ku-{}"
+
+msgid "Copy a report about this computer"
+msgstr "Kopisha umbiko ngale khompyutha"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Ihadiwe nezinguqulo, okwalabo abakusizayo. Awukho amagama, izinombolo zomkhiqizo noma amakheli kuwo."
+
+msgid "Copied"
+msgstr "Kukopishiwe"
+
+msgid "Weak"
+msgstr "Ayinamandla"
+
+msgid "Fair"
+msgstr "Iphakathi nendawo"
+
+msgid "Good"
+msgstr "Kuhle"
+
+msgid "Strong"
+msgstr "Inamandla"
+
+msgid "Touchpad"
+msgstr "Iphedi yokuthinta"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Vala iphedi yokuthinta uma kunegundane"
+
+msgid "Speed of the touchpad"
+msgstr "Isivinini sephedi yokuthinta"
+
+msgid "Faster with a quick finger"
+msgstr "Shesha kakhudlwana ngomunwe osheshayo"
+
+msgid "Page follows the fingers"
+msgstr "Ikhasi lilandela iminwe"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Isivinini sokuskrola sephedi yokuthinta"
+
+msgid "Scroll with"
+msgstr "Skrola nge-"
+
+msgid "Two fingers"
+msgstr "Iminwe emibili"
+
+msgid "Edge of the touchpad"
+msgstr "Unqenqema lwephedi yokuthinta"
+
+msgid "Right click on the touchpad"
+msgstr "Ukuchofoza kwesokudla kuphedi yokuthinta"
+
+msgid "In the corner"
+msgstr "Ekhoneni"
+
+msgid "Tap, then hold to drag"
+msgstr "Thepha, bese uyabamba ukuze uhudule"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Ukuhudula kuyaqhubeka lapho umunwe uphakama"
+
+msgid "Distance before dragging starts"
+msgstr "Ibanga ngaphambi kokuthi ukuhudula kuqale"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Skrola ngokuhambisa ubambe inkinobho ephakathi"
+
+msgid "The touchscreen is"
+msgstr "Isikrini sokuthinta siyi-"
+
+msgid "Pen and tablet"
+msgstr "Ipeni nethebulethi"
+
+msgid "The pen writes on"
+msgstr "Ipeni libhala ku-"
+
+msgid "Tablet for the left hand"
+msgstr "Ithebulethi yesandla sokunxele"
+
+msgid "Pressure for a thick line"
+msgstr "Ukucindezela komugqa owugqinsi"
+
+msgid "Light"
+msgstr "Kancane"
+
+msgid "Firm"
+msgstr "Ngamandla"
+
+msgid "Lower button of the pen"
+msgstr "Inkinobho engezansi yepeni"
+
+msgid "Upper button of the pen"
+msgstr "Inkinobho engenhla yepeni"
+
+msgid "Middle click"
+msgstr "Ukuchofoza okuphakathi"
+
+msgid "The pen moves like a mouse"
+msgstr "Ipeni lihamba njengegundane"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Isivinini sepeni njengegundane"
+
+msgid "Unused at the left"
+msgstr "Okungasetshenziswa kwesokunxele"
+
+msgid "Unused at the top"
+msgstr "Okungasetshenziswa phezulu"
+
+msgid "Width in use"
+msgstr "Ububanzi obusetshenziswayo"
+
+msgid "Height in use"
+msgstr "Ubude obusetshenziswayo"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "U-0 mm wobubanzi noma wobude ufika ekugcineni kwethebulethi."
+
+msgid "Try the pen here"
+msgstr "Zama ipeni lapha"
+
+msgid "Turn the picture with the computer"
+msgstr "Phendula isithombe kanye nekhompyutha"
+
+msgid "Brightness follows the room"
+msgstr "Ukukhanya kulandela igumbi"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Egunjini elimnyama isikrini siba mnyama kakhudlwana, kodwa asilokothi sikhanye ngaphezu kwalokho okusethile."
+
+msgid "Thunderbolt"
+msgstr "I-Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Vumela le divayisi ye-Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Idivayisi enjalo ingafunda konke okusememori. Vumela kuphela okuthembayo."
+
+msgid "Once"
+msgstr "Kanye"
+
+msgid "Always"
+msgstr "Njalo"
+
+msgid "Allowed"
+msgstr "Kuvunyelwe"
+
+msgid "Nothing was plugged in yet"
+msgstr "Akukaxhunywa lutho okwamanje"
+
+msgid "Printing"
+msgstr "Ukuphrinta"
+
+msgid "Waiting to print"
+msgstr "Okulinde ukuphrintwa"
+
+msgid "The printer has no paper"
+msgstr "Iphrinta ayinalo iphepha"
+
+msgid "Paper is stuck in the printer"
+msgstr "Iphepha libambekile kuphrinta"
+
+msgid "The printer has no ink"
+msgstr "Iphrinta ayinayo i-inki"
+
+msgid "The printer is low on ink"
+msgstr "I-inki yephrinta isincane"
+
+msgid "The printer is open"
+msgstr "Iphrinta ivuliwe"
+
+msgid "The printer does not answer"
+msgstr "Iphrinta ayiphenduli"
+
+msgid "The printer needs you"
+msgstr "Iphrinta iyakudinga"
+
+msgid "The printer is paused"
+msgstr "Iphrinta imisiwe isikhashana"
+
+msgid "Graphics cards"
+msgstr "Amakhadi ehluzo"
+
+msgid "Draws the desktop"
+msgstr "Lidweba ideskithophu"
+
+msgid "For games and large programs"
+msgstr "Okwemidlalo nezinhlelo ezinkulu"
+
+msgid "Appointments"
+msgstr "Izikhathi ezibekiwe"
+
+msgid "New appointment"
+msgstr "Isikhathi esibekiwe esisha"
+
+msgid "What is it?"
+msgstr "Kuyini?"
+
+msgid "All day"
+msgstr "Usuku lonke"
+
+msgid "Begins"
+msgstr "Kuqala"
+
+msgid "Ends"
+msgstr "Kuphela"
+
+msgid "Nothing planned"
+msgstr "Akukho okuhleliwe"
+
+msgid "Add"
+msgstr "Engeza"
+
+msgid "Remind me of appointments"
+msgstr "Ngikhumbuze ngezikhathi ezibekiwe"
+
+msgid "How long before"
+msgstr "Kusasele isikhathi esingakanani"
+
+msgid "Calendars from the web"
+msgstr "Amakhalenda avela kuwebhu"
+
+msgid "Address of a calendar"
+msgstr "Ikheli lekhalenda"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Lifundwa kanye ngehora, kodwa hhayi ngenkathi konga amandla noma lapho inethiwekhi ibiza imali."
+
+msgid "There is no calendar at this address"
+msgstr "Alikho ikhalenda kuleli kheli"
+
+msgid "Folder with calendars"
+msgstr "Ifolda enamakhalenda"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Amafayela aphela ngo-.ics abekwa lapho aboniswa kukhalenda."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Le ngenye idiski, ngakho akukho okususiwe kuyo."
+
+msgid "When not in use"
+msgstr "Uma ingasetshenziswa"
+
+msgid "Under a window"
+msgstr "Ngaphansi kwewindi"
+
+msgid "Main screen"
+msgstr "Isikrini esiyinhloko"
+
+msgid "At the end"
+msgstr "Ekugcineni"
+
+msgid "Size of the bar"
+msgstr "Usayizi webha"
+
+msgid "Arrange the bar"
+msgstr "Hlela ibha"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Khetha ingxenye, bese uyihambisa ngemicibisholo noma uyisuse."
+
+msgid "Screens with the bar"
+msgstr "Izikrini ezinebha"
+
+msgid "More bars"
+msgstr "Amanye amabha"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Khetha unqenqema ukuze ushintshe ibha yalo, noma ukuze wengeze eyodwa khona."
+
+msgid "Show the bars of"
+msgstr "Bonisa amabha e-"
+
+msgid "This screen has its own bars"
+msgstr "Lesi sikrini sinamabha aso"
+
+msgid "Remove this bar"
+msgstr "Susa le bha"
+
+msgid "As on the first day"
+msgstr "Njengosuku lokuqala"
+
+msgid "Settings of the bar"
+msgstr "Izilungiselelo zebha"
+
+msgid "What goes on now"
+msgstr "Okwenzekayo manje"
+
+msgid "Network, sound and battery"
+msgstr "Inethiwekhi, umsindo nebhethri"
+
+msgid "Line"
+msgstr "Umugqa"
+
+msgid "Free space"
+msgstr "Isikhala esikhululekile"
+
+msgid "Next month"
+msgstr "Inyanga ezayo"
+
+msgid "Previous month"
+msgstr "Inyanga edlule"
+
+msgid "Play"
+msgstr "Dlala"
+
+msgid "Forget this group"
+msgstr "Khohlwa leli qembu"
+
+msgid "Results"
+msgstr "Imiphumela"
+
+msgid "Your own color"
+msgstr "Umbala wakho siqu"
+
+msgid "Go to the bar"
+msgstr "Iya kubha"
+
+msgid "Screen reader"
+msgstr "Isifundi sesikrini"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Isifundi sesikrini i-Orca sifunda ngokuzwakalayo okusesikrinini."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Isifundi sesikrini asikafakwa. Sicela ufake iphakheji “orca”."
+
+msgid "Minimized"
+msgstr "Kuncishisiwe"
+
+msgid "Extensions"
+msgstr "Izandiso"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Ngasinye sisebenza egunjini elivaliwe futhi sithola kuphela lokho okuvumelayo. Uma sihluleka, ideskithophu iyaqhubeka."
+
+msgid "It was turned off"
+msgstr "Sivaliwe"
+
+msgid "It ended with an error"
+msgstr "Siphele ngephutha"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Sidinga igumbi elivaliwe, okungenakwenzeka lapha"
+
+msgid "It sent too much at once"
+msgstr "Sithumele okuningi kakhulu ngesikhathi esisodwa"
+
+msgid "What it said could not be understood"
+msgstr "Esikushilo akuqondakalanga"
+
+msgid "It no longer answered"
+msgstr "Asisaphendulanga"
+
+msgid "It used too much of the computer"
+msgstr "Sisebenzise ikhompyutha kakhulu"
+
+msgid "Install from a file"
+msgstr "Faka usebenzisa ifayela"
+
+msgid "Install from a folder"
+msgstr "Faka usebenzisa ifolda"
+
+msgid "It asks for"
+msgstr "Sicela"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Asiceli lutho ngaphandle kokuboniswa"
+
+msgid "Use the internet and the home network"
+msgstr "Sebenzisa i-inthanethi nenethiwekhi yasekhaya"
+
+msgid "Read the folder"
+msgstr "Funda ifolda"
+
+msgid "Put texts into the clipboard"
+msgstr "Faka imibhalo ebhodini lokunamathisela"
+
+msgid "Start apps and open web pages"
+msgstr "Qala izinhlelo zokusebenza futhi uvule amakhasi ewebhu"
+
+msgid "Show messages"
+msgstr "Bonisa izaziso"
+
+msgid "See what you type into the search"
+msgstr "Bona okuthayipha ekusesheni"
+
+msgid "Read files that you choose for it"
+msgstr "Funda amafayela osikhethela wona"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Vuka kaningi, okusebenzisa ibhethri"
+
+msgid "Things on the desktop"
+msgstr "Izinto kudeskithophu"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Zihudulele lapho uzifuna khona. Amachashazi asekhoneni lazo abonisa lokho ngayinye engakwenza."
+
+msgid "Clock"
+msgstr "Iwashi"
+
+msgid "Photo frame"
+msgstr "Uhlaka lwesithombe"
+
+msgid "Note"
+msgstr "Inothi"
+
+msgid "Calendar"
+msgstr "Ikhalenda"
+
+msgid "App on the desktop"
+msgstr "Uhlelo lokusebenza kudeskithophu"
+
+msgid "Lock in place"
+msgstr "Khiya endaweni"
+
+msgid "With hands"
+msgstr "Elinezinti"
+
+msgid "Choose a folder"
+msgstr "Khetha ifolda"
+
+msgid "Write something"
+msgstr "Bhala okuthile"
+
+msgid "Weather"
+msgstr "Isimo sezulu"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Isimo sezulu sasedolobheni, esivela ku-Open-Meteo.com. Leyo sevisi ibona idolobha nekheli lakho le-inthanethi. Imahhala ekusetshenzisweni komuntu siqu."
+
+msgid "Town"
+msgstr "Idolobha"
+
+msgid "Degrees Fahrenheit"
+msgstr "Amadigri e-Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Khetha idolobha ezilungiselelweni zalesi sandiso"
+
+msgid "Clear sky"
+msgstr "Isibhakabhaka esicwathile"
+
+msgid "Partly cloudy"
+msgstr "Kunamafu kancane"
+
+msgid "Cloudy"
+msgstr "Kunamafu"
+
+msgid "Fog"
+msgstr "Inkungu"
+
+msgid "Rain"
+msgstr "Imvula"
+
+msgid "Snow"
+msgstr "Iqhwa"
+
+msgid "Thunderstorm"
+msgstr "Ukuduma kwezulu"
+
+msgid "Wind"
+msgstr "Umoya"
+
+msgid "Humidity"
+msgstr "Umswakama"
+
+msgid "Breaks"
+msgstr "Amakhefu"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Sikukhumbuza ukuthi usukume futhi ubheke kude nesikrini"
+
+msgid "Time between breaks"
+msgstr "Isikhathi phakathi kwamakhefu"
+
+msgid "Time for a break"
+msgstr "Isikhathi sekhefu"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Sukuma, zelule, bese ubheka kude."
+
+msgid "I had a break"
+msgstr "Ngilithathile ikhefu"
+
+msgid "World time"
+msgstr "Isikhathi somhlaba"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Isikhathi kwamanye amadolobha. Ukusesha nakho kuyasazi: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Amadolobha, ahlukaniswe ngokhefana"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Inguqulo entsha icela okwengeziwe. Ihlala ivaliwe uze ukuvumele lokho."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Le khompyutha ayikwazi ukwenza amagumbi avaliwe, ngakho kusebenza izandiso ze-Plumora kuphela. Uhlelo i-bubblewrap alukho noma kungenzeka alusebenzi."
+
+msgid "It was not installed"
+msgstr "Asifakwanga"
+
+msgid "Allow and turn on"
+msgstr "Vumela uphinde uvule"
+
+msgid "Turn off"
+msgstr "Vala"
+
+msgid "This link leads out of your visible folders"
+msgstr "Lesi sixhumanisi siphumela ngaphandle kwamafolda akho abonakalayo"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Qamba kabusha leli fayela kuqala. Igama lalo lonakele"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Esinye isandiso esinaleli gama sesikhona lapha. Sivela ku-"
+
+msgid "Replace it"
+msgstr "Sishintshe ngokusha"
+
+msgid "Lock screen"
+msgstr "Isikrini sokukhiya"
+
+msgid "Screensaver"
+msgstr "Isilondolozi sesikrini"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Sivela lapho kungekho muntu osebenzisa ikhompyutha isikhashana. Ukhiye noma isikhombi siyasiqeda."
+
+msgid "Folder with the pictures"
+msgstr "Ifolda enezithombe"
+
+msgid "Unlocks without a password within"
+msgstr "Vuleka ngaphandle kwephasiwedi phakathi kwe-"
+
+msgid "Digits"
+msgstr "Amadijithi"
+
+msgid "Hands"
+msgstr "Izinti"
+
+msgid "Size of the clock"
+msgstr "Usayizi wewashi"
+
+msgid "Clock with seconds"
+msgstr "Iwashi elinamasekhondi"
+
+msgid "Date below the clock"
+msgstr "Usuku ngaphansi kwewashi"
+
+msgid "Note for others"
+msgstr "Inothi labanye"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Wonke umuntu angalifunda ngenkathi isikrini sikhiyiwe, njengokuthi “Ngizobuya ngo-3”."
+
+msgid "Blurred wallpaper"
+msgstr "Isithombe sangemuva esifiphele"
+
+msgid "What plays, with its buttons"
+msgstr "Okudlalayo, nezinkinobho zakho"
+
+msgid "How many messages have come"
+msgstr "Ukuthi zingaki izaziso ezifikile"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Izinkinobho zokulala nezokucisha"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Sebenzisa isikrini sokukhiya esidala (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Isikrini asikhiyiwe"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Asikho isikrini sokukhiya esikwazile ukuqala. Phuma ngaphambi kokushiya ikhompyutha."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Le akhawunti iphelelwe yisikhathi. Buza onakekela ikhompyutha."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Iphasiwedi ayikwazi ukuhlolwa manje. Zama futhi."
+
+msgid "Switch person"
+msgstr "Shintsha umuntu"
+
+msgid "Press again"
+msgstr "Cindezela futhi"
+
+msgid "Mute"
+msgstr "Thulisa"
+
+msgid "Shuffle"
+msgstr "Shova"
+
+msgid "Repeat"
+msgstr "Phinda"
+
+msgid "The screen is unlocked"
+msgstr "Isikrini sivuliwe"
+
+msgid "It did not work: {}"
+msgstr "Akuphumelelanga: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Lokhu kudinga i-Undora OS ephelele, iphakheji “undora”. Kufakwe ideskithophu yayo kuphela lapha."
+
+msgid "Install"
+msgstr "Faka"
+
+msgid "Installing {} …"
+msgstr "Ifaka i-{} …"
+
+msgid "{} is ready"
+msgstr "I-{} isilungile"
+
+msgid "There is no network"
+msgstr "Ayikho inethiwekhi"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Khetha umbhalo kuqala, bese ucindezela okhiye futhi"
+
+msgid "Text copied"
+msgstr "Umbhalo ukopishiwe"
+
+msgid "Nothing was copied yet"
+msgstr "Akukakopishwa lutho okwamanje"
+
+msgid "No text was found there"
+msgstr "Awukho umbhalo otholakele lapho"
+
+msgid "Color copied"
+msgstr "Umbala ukopishiwe"
+
+msgid "Picture saved and copied"
+msgstr "Isithombe silondoloziwe futhi sakopishwa"
+
+msgid "Recording saved"
+msgstr "Okurekhodiwe kulondoloziwe"
+
+msgid "Send to a phone"
+msgstr "Thumela efonini"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skena lokhu ngekhamera yefoni"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Kokubili kumelwe kube kunethiwekhi efanayo. Kusebenza kanye, imizuzu engu-10."
+
+msgid "“{}” was sent"
+msgstr "“{}” kuthunyelwe"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” uhlelo lwe-Windows. I-Undora ingavula eziningi zazo nge-Wine, edinga cishe u-1 GB.\n\nVula kuphela izinhlelo ezivela kubantu obathembayo."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Ukuze uthayiphe ngesi-{}, kudingeka olunye uhlelo. Lufakwe?"
+
+msgid "Undora tools"
+msgstr "Amathuluzi e-Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Khetha iphasiwedi entsha. Ngemva kwalokho isistimu icela endala."
+
+msgid "The password is changed"
+msgstr "Iphasiwedi ishintshiwe"
+
+msgid "The same again"
+msgstr "Phinda okufanayo"
+
+msgid "The two passwords are not the same"
+msgstr "Amaphasiwedi womabili awafani"
+
+msgid "Continue"
+msgstr "Qhubeka"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Akukho ukuxhumana ne-inthanethi. Xhuma ikhompyutha, bese uzama futhi."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Idiski igcwele. Susa amafayela ongasawadingi, bese uzama futhi."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Okunye ukufakwa noma isibuyekezo sisaqhubeka. Zama futhi ngemva kwemizuzu embalwa."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Idiski ayikwazanga ukufundwa noma ukubhalwa. Yixhume futhi, bese uzama kanye futhi."
+
+msgid "What the system says"
+msgstr "Okushiwo yisistimu"
+
+msgid "Choose a password first"
+msgstr "Khetha iphasiwedi kuqala"
+
+msgid "A picture that is there already"
+msgstr "Isithombe esivele sikhona"
+
+msgid "Take one with the camera"
+msgstr "Thatha esisodwa ngekhamera"
+
+msgid "Look into the camera…"
+msgstr "Bheka kukhamera…"
+
+msgid "Once more"
+msgstr "Kanye futhi"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Isifundi sesikrini “Orca” sifunda ngokuzwakalayo okusesikrinini. Asikafakwa. Sifakwe?"
