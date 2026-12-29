@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lzh\n"
+
+msgid "Use this computer from another one"
+msgstr "自他機用此機"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "請以能加密之 VNC 程式連之，如 TigerVNC。唯於君所信之網絡啟此。"
+
+msgid "Address"
+msgstr "址"
+
+msgid "User name"
+msgstr "用戶名"
+
+msgid "New password"
+msgstr "新密碼"
+
+msgid "Used from another computer"
+msgstr "他機方用此機"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "此須套件「wayvnc」。"
+
+msgid "Calendar server"
+msgstr "曆之伺服器"
+
+msgid "Address of the server"
+msgstr "伺服器之址"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "為 Nextcloud 及他伺服器之有 CalDAV 者。新約亦可存於彼，密碼則藏於君之鑰匙圈。"
+
+msgid "New appointments go to"
+msgstr "新約存於"
+
+msgid "This computer"
+msgstr "此機"
+
+msgid "Change appointment"
+msgstr "改約"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "其間此約已改於他處。"
+
+msgid "Keep mine"
+msgstr "留我者"
+
+msgid "Keep the other one"
+msgstr "留彼者"
+
+msgid "It could not be sent to the server."
+msgstr "不能傳至伺服器。"
+
+msgid "The server, the name or the password is wrong."
+msgstr "伺服器、名或密碼有誤。"
+
+msgid "Color profile"
+msgstr "色彩描述檔"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC 描述檔使此屏如實顯色。下次登入始效，不可與 HDR 並用。"
+
+msgid "In a row"
+msgstr "列為一行"
+
+msgid "One at a time"
+msgstr "一次一窗"
+
+msgid "Faster pictures in games"
+msgstr "戲之畫益速"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "戲滿屏者，不復待屏。畫或有裂。"
+
+msgid "Frosted glass"
+msgstr "磨砂琉璃"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "欄與面板愈不實，則壁紙愈透。"
+
+msgid "Accent color from the wallpaper"
+msgstr "取壁紙之色為飾"
+
+msgid "Open the apps of the last time again"
+msgstr "復啟前次之應用"
+
+msgid "Start menu"
+msgstr "始單"
+
+msgid "Panel with switches and calendar"
+msgstr "開關與曆之面板"
+
+msgid "All windows"
+msgstr "諸窗"
+
+msgid "Next window"
+msgstr "次窗"
+
+msgid "Fill a half or a quarter"
+msgstr "據半屏或四之一"
+
+msgid "Let a window float"
+msgstr "使窗浮"
+
+msgid "Put a window aside, show it again"
+msgstr "置窗於側，復示之"
+
+msgid "Terminal"
+msgstr "終端"
+
+msgid "Draw on a screenshot"
+msgstr "繪於截圖之上"
+
+msgid "Pick a color from the screen"
+msgstr "取色於屏"
+
+msgid "Emoji"
+msgstr "繪文字"
+
+msgid "On-screen keyboard"
+msgstr "屏上鍵盤"
+
+msgid "Repair the wrong keyboard language"
+msgstr "正鍵盤語言之誤"
+
+msgid "Open window"
+msgstr "已啟之窗"
+
+msgid "Used last"
+msgstr "近用"
+
+msgid "Search apps, files and settings"
+msgstr "尋應用、檔與設定"
+
+msgid "Nothing found"
+msgstr "無所得"
+
+msgid "Favorites"
+msgstr "所好"
+
+msgid "All apps"
+msgstr "諸應用"
+
+msgid "Office"
+msgstr "文牘"
+
+msgid "Media"
+msgstr "影音"
+
+msgid "Tools"
+msgstr "器具"
+
+msgid "System"
+msgstr "系統"
+
+msgid "Log out"
+msgstr "登出"
+
+msgid "Sleep"
+msgstr "眠"
+
+msgid "Restart"
+msgstr "重啟"
+
+msgid "Shut down"
+msgstr "關機"
+
+msgid "Network"
+msgstr "網絡"
+
+msgid "Connected"
+msgstr "已連"
+
+msgid "Not connected"
+msgstr "未連"
+
+msgid "Personal"
+msgstr "私"
+
+msgid "Personalize"
+msgstr "隨己所好"
+
+msgid "Light mode"
+msgstr "明色"
+
+msgid "Devices"
+msgstr "裝置"
+
+msgid "Display"
+msgstr "顯示"
+
+msgid "Connections"
+msgstr "連線"
+
+msgid "Care and tools"
+msgstr "養護與器具"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Security"
+msgstr "安防"
+
+msgid "Processor"
+msgstr "處理器"
+
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Free on the disk"
+msgstr "碟之餘"
+
+msgid "Battery"
+msgstr "電池"
+
+msgid "Accessibility"
+msgstr "輔助"
+
+msgid "Mouse and touchpad"
+msgstr "鼠與觸控板"
+
+msgid "Keyboard"
+msgstr "鍵盤"
+
+msgid "Phones and devices"
+msgstr "手機與裝置"
+
+msgid "Apps"
+msgstr "應用"
+
+msgid "Storage"
+msgstr "儲存"
+
+msgid "Resources"
+msgstr "資源"
+
+msgid "Date and time"
+msgstr "日與時"
+
+msgid "Account"
+msgstr "帳戶"
+
+msgid "Privacy"
+msgstr "隱私"
+
+msgid "Accent color"
+msgstr "飾色"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "訊息待於面板。急者仍現。"
+
+msgid "Show messages for"
+msgstr "訊息示時"
+
+msgid "System sounds"
+msgstr "系統之聲"
+
+msgid "Text size"
+msgstr "字之大小"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "施於桌面及程式之字。欲盡大之，用「顯示」。"
+
+msgid "Pointer size"
+msgstr "指標大小"
+
+msgid "High contrast"
+msgstr "高對比"
+
+msgid "Click a screen to change it."
+msgstr "點一屏以改之。"
+
+msgid "Use this screen"
+msgstr "用此屏"
+
+msgid "Resolution"
+msgstr "解析度"
+
+msgid "Rotation"
+msgstr "旋轉"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "To the left"
+msgstr "於左"
+
+msgid "To the right"
+msgstr "於右"
+
+msgid "Mirror on every screen"
+msgstr "諸屏同像"
+
+msgid "Keep these screens as they are?"
+msgstr "留諸屏如是乎？"
+
+msgid "Keep"
+msgstr "留"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "Play on"
+msgstr "播於"
+
+msgid "Listen with"
+msgstr "聽以"
+
+msgid "Microphone"
+msgstr "傳聲器"
+
+msgid "Volume of each app"
+msgstr "各應用之音量"
+
+msgid "Pointer speed"
+msgstr "指標之速"
+
+msgid "Left-handed"
+msgstr "左手用"
+
+msgid "Natural scrolling"
+msgstr "自然捲動"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "自然捲動者，頁隨指而行，如於手機。"
+
+msgid "Tap the touchpad to click"
+msgstr "輕觸觸控板以點"
+
+msgid "Languages of the keyboard"
+msgstr "鍵盤語言"
+
+msgid "Super+Space changes between them."
+msgstr "按 Super+空白鍵以易之。"
+
+msgid "Speed of a held key"
+msgstr "久按之鍵重複之速"
+
+msgid "Time until a held key repeats"
+msgstr "久按幾時而重複"
+
+msgid "Connect my devices"
+msgstr "連吾之裝置"
+
+msgid "Pair, send files, find a phone"
+msgstr "配對、傳檔、尋手機"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "於同網之手機或他機裝 KDE Connect。訊息、檔與所抄之文遂可互傳，皆加密。"
+
+msgid "Turn the screen off after"
+msgstr "熄屏於"
+
+msgid "Lock after"
+msgstr "鎖於"
+
+msgid "Sleep after"
+msgstr "眠於"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "min"
+msgstr "分"
+
+msgid "Web pages"
+msgstr "網頁"
+
+msgid "E-mail"
+msgstr "電郵"
+
+msgid "Pictures"
+msgstr "圖"
+
+msgid "Video"
+msgstr "影片"
+
+msgid "Music"
+msgstr "樂"
+
+msgid "Text files"
+msgstr "文字檔"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "登入即啟"
+
+msgid "Trash"
+msgstr "棄物簍"
+
+msgid "Share resources by itself"
+msgstr "自分資源"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "在前之應用為先，隱者退讓，記憶體不足則還之。電少則節能。"
+
+msgid "All running programs"
+msgstr "諸行中程式"
+
+msgid "Set the clock from the internet"
+msgstr "以互聯網正時"
+
+msgid "Time zone"
+msgstr "時區"
+
+msgid "Change the password"
+msgstr "易密碼"
+
+msgid "Remember recent files"
+msgstr "記近用之檔"
+
+msgid "Remember what was copied"
+msgstr "記所抄之物"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "唯存於此機。關之則其中所存亦刪。"
+
+msgid "Firewall"
+msgstr "防火牆"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "非君開其埠，網中無人可及此機之程式。"
+
+msgid "Computer"
+msgstr "計算機"
+
+msgid "Find a setting"
+msgstr "尋設定"
+
+msgid "Wallpaper"
+msgstr "壁紙"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "擇圖"
+
+msgid "Font"
+msgstr "字型"
+
+msgid "Round corners"
+msgstr "圓角"
+
+msgid "Solid bar and panels"
+msgstr "實色之欄與面板"
+
+msgid "Outline of the clock"
+msgstr "時鐘之廓"
+
+msgid "Clock on the desktop"
+msgstr "桌面時鐘"
+
+msgid "12-hour clock"
+msgstr "十二時制"
+
+msgid "Date on the desktop"
+msgstr "桌面示日期"
+
+msgid "Date on the bar"
+msgstr "欄示日期"
+
+msgid "Search"
+msgstr "尋"
+
+msgid "More options"
+msgstr "更多選項"
+
+msgid "Make your own form"
+msgstr "自定其式"
+
+msgid "Weekday"
+msgstr "週日"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Order"
+msgstr "次序"
+
+msgid "Between them"
+msgstr "其間"
+
+msgid "Two digits for days and months"
+msgstr "日月皆用二位"
+
+msgid "Seconds on the bar"
+msgstr "欄示秒"
+
+msgid "The week starts on"
+msgstr "一週始於"
+
+msgid "Numbers of the weeks"
+msgstr "週之序數"
+
+msgid "Years"
+msgstr "年"
+
+msgid "When the lid closes"
+msgstr "闔蓋之時"
+
+msgid "The power button"
+msgstr "電源鈕"
+
+msgid "Magnifier"
+msgstr "放大鏡"
+
+msgid "Delete trash after 30 days"
+msgstr "三十日後刪棄物"
+
+msgid "Variable refresh rate"
+msgstr "可變更新率"
+
+msgid "HDR from the next login"
+msgstr "下次登入始用 HDR"
+
+msgid "Log me in without a password"
+msgstr "無密碼而登入"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "唯開機之後為然。凡開機者，皆可讀君之檔。"
+
+msgid "Other people"
+msgstr "他人"
+
+msgid "My picture"
+msgstr "吾像"
+
+msgid "Back to the usual look"
+msgstr "復常貌"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "色、壁紙、欄、時鐘與窗，皆復初日之貌。"
+
+msgid "Pointer color"
+msgstr "指標之色"
+
+msgid "Hue"
+msgstr "色相"
+
+msgid "Saturation"
+msgstr "飽和"
+
+msgid "Lightness"
+msgstr "明度"
+
+msgid "Color code"
+msgstr "色碼"
+
+msgid "Multitasking"
+msgstr "多工"
+
+msgid "Arrange windows"
+msgstr "列窗"
+
+msgid "Freely"
+msgstr "任意"
+
+msgid "In halves"
+msgstr "各半"
+
+msgid "One large"
+msgstr "一窗獨大"
+
+msgid "Gap between windows"
+msgstr "窗間之隙"
+
+msgid "Solidity of other windows"
+msgstr "他窗之實度"
+
+msgid "Colored frame"
+msgstr "彩框"
+
+msgid "Number of workspaces"
+msgstr "工作區之數"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T 易之。Super+方向鍵移已列之窗，Super+F 使之浮。"
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S 置窗於側，Super+S 召之於任一工作區，復按則隱。"
+
+msgid "Each screen has its own workspaces"
+msgstr "每屏各有工作區"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "唯指標所在之屏易。Super+` 至次屏，Super+O 送窗於彼。"
+
+msgid "Made by"
+msgstr "作者"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "One color"
+msgstr "單色"
+
+msgid "Background color"
+msgstr "背景色"
+
+msgid "How the picture fits"
+msgstr "圖之置法"
+
+msgid "Fills the screen"
+msgstr "滿屏"
+
+msgid "Seen as a whole"
+msgstr "全圖可見"
+
+msgid "Darker"
+msgstr "益暗"
+
+msgid "Next picture after"
+msgstr "易圖於"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "圖取自君所擇圖之匣。"
+
+msgid "Icons on the desktop"
+msgstr "桌面圖示"
+
+msgid "Hidden"
+msgstr "隱"
+
+msgid "Home folder"
+msgstr "家匣"
+
+msgid "Open"
+msgstr "啟"
+
+msgid "Open with another app"
+msgstr "以他應用啟之"
+
+msgid "Trust it and open"
+msgstr "信而啟之"
+
+msgid "Rename"
+msgstr "更名"
+
+msgid "Move to trash"
+msgstr "棄之"
+
+msgid "Empty the trash"
+msgstr "清棄物簍"
+
+msgid "Eject"
+msgstr "退出"
+
+msgid "Properties"
+msgstr "屬性"
+
+msgid "Use the icons of Xfce"
+msgstr "用 Xfce 之圖示"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Bar"
+msgstr "欄"
+
+msgid "Edge of the screen"
+msgstr "屏之緣"
+
+msgid "Below"
+msgstr "下"
+
+msgid "Above"
+msgstr "上"
+
+msgid "Apps on the bar"
+msgstr "欄上之應用"
+
+msgid "At the start"
+msgstr "於首"
+
+msgid "In the middle"
+msgstr "於中"
+
+msgid "Hide the bar"
+msgstr "隱欄"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "移指標至屏緣，則欄復現。"
+
+msgid "Names of the windows"
+msgstr "窗之名"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Battery in percent"
+msgstr "電池示百分"
+
+msgid "Buttons of the windows"
+msgstr "窗之鈕"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Shadows"
+msgstr "影"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "曳至緣則據半"
+
+msgid "The keyboard follows the pointer"
+msgstr "鍵盤隨指標"
+
+msgid "A new window opens"
+msgstr "新窗啟於"
+
+msgid "In steps"
+msgstr "階次"
+
+msgid "Where there is room"
+msgstr "有餘地處"
+
+msgid "At the pointer"
+msgstr "指標處"
+
+msgid "Corner for messages"
+msgstr "訊息所在之角"
+
+msgid "Speed of the wheel"
+msgstr "輪之速"
+
+msgid "Faster when moved quickly"
+msgstr "疾移則益速"
+
+msgid "Time for a double click"
+msgstr "雙擊之時限"
+
+msgid "Touchpad rests while typing"
+msgstr "打字時觸控板暫息"
+
+msgid "Both buttons are the middle one"
+msgstr "二鈕齊按為中鈕"
+
+msgid "Number keys on after login"
+msgstr "登入後開數字鍵"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock 為"
+
+msgid "Change the language with"
+msgstr "易語言以"
+
+msgid "Shortcuts"
+msgstr "捷鍵"
+
+msgid "Choose a program for each of these keys."
+msgstr "為諸鍵各擇程式。"
+
+msgid "Windows"
+msgstr "窗"
+
+msgid "Workspaces and screens"
+msgstr "工作區與屏"
+
+msgid "Fill the screen, or hide"
+msgstr "滿屏，或隱"
+
+msgid "Go to the window beside"
+msgstr "至鄰窗"
+
+msgid "Go to a workspace"
+msgstr "至某工作區"
+
+msgid "Take the window to a workspace"
+msgstr "攜窗至某工作區"
+
+msgid "Go to the next screen"
+msgstr "至次屏"
+
+msgid "Send the window to the next screen"
+msgstr "送窗至次屏"
+
+msgid "Nothing"
+msgstr "無"
+
+msgid "Warmth"
+msgstr "色之暖度"
+
+msgid "Night light in the evening"
+msgstr "夕用夜光"
+
+msgid "Dark mode in the evening"
+msgstr "夕用暗色"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "夕者，自 18:00 至 6:00。"
+
+msgid "Name of this computer"
+msgstr "此機之名"
+
+msgid "Stage"
+msgstr "臺"
+
+msgid "Picture held"
+msgstr "定畫"
+
+msgid "Swap two screens"
+msgstr "互易二屏"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "臺者，他人所觀之屏也。欄、圖示與訊息不現於其上，其畫亦可定。"
+
+msgid "Dark mode"
+msgstr "暗色"
+
+msgid "On"
+msgstr "開"
+
+msgid "Off"
+msgstr "關"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Screenshot"
+msgstr "截圖"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Lock"
+msgstr "鎖"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Bluetooth"
+msgstr "藍牙"
+
+msgid "Not available"
+msgstr "不可用"
+
+msgid "Power"
+msgstr "電源"
+
+msgid "Saving"
+msgstr "節能"
+
+msgid "Balanced"
+msgstr "均衡"
+
+msgid "Fast"
+msgstr "疾速"
+
+msgid "Just closed"
+msgstr "方閉"
+
+msgid "Timer"
+msgstr "計時"
+
+msgid "Focus"
+msgstr "專注"
+
+msgid "It counts down on the bar"
+msgstr "倒數於欄"
+
+msgid "Time is up"
+msgstr "時至矣"
+
+msgid "Keep these programs as a nest"
+msgstr "存此諸程式為一組"
+
+msgid "Try it out without installing it"
+msgstr "不裝而試之"
+
+msgid "Animations"
+msgstr "動畫"
+
+msgid "Night light"
+msgstr "夜光"
+
+msgid "Health"
+msgstr "康健"
+
+msgid "Record"
+msgstr "錄"
+
+msgid "Stop"
+msgstr "止"
+
+msgid "Copy text"
+msgstr "抄文"
+
+msgid "The battery is almost empty"
+msgstr "電將盡"
+
+msgid "Plug the computer in soon."
+msgstr "請速接電源。"
+
+msgid "Guest"
+msgstr "客"
+
+msgid "No password needed"
+msgstr "無須密碼"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Unlock"
+msgstr "解鎖"
+
+msgid "Log in"
+msgstr "登入"
+
+msgid "Good morning"
+msgstr "晨安"
+
+msgid "Good afternoon"
+msgstr "午安"
+
+msgid "Good evening"
+msgstr "夕安"
+
+msgid "AI programs"
+msgstr "人工智能程式"
+
+msgid "Let AI programs control this computer"
+msgstr "許人工智能程式御此機"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "彼以 MCP 相連。非君許之，不能有所改。"
+
+msgid "Copy the connection"
+msgstr "抄連線之文"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "貼之於君之人工智能程式之 MCP 設定。"
+
+msgid "What it may do by itself"
+msgstr "其可自為者"
+
+msgid "Stop it now"
+msgstr "即止之"
+
+msgid "Ask first"
+msgstr "先問"
+
+msgid "It asks you before everything that it does."
+msgstr "每事必先問君。"
+
+msgid "Helper"
+msgstr "佐助"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "自用桌面，將裝物則先問。"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "亦自裝自新。將移除則必先問。"
+
+msgid "Until {}."
+msgstr "至 {}。"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock 已開"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Airplane mode"
+msgstr "飛航模式"
+
+msgid "Do not disturb"
+msgstr "勿擾"
+
+msgid "No notifications"
+msgstr "無通知"
+
+msgid "Checking…"
+msgstr "方察之…"
+
+msgid "Same as now"
+msgstr "如今"
+
+msgid "This file cannot be shown here"
+msgstr "此檔不能示於此"
+
+msgid "The password is wrong. Try again."
+msgstr "密碼誤。請復試。"
+
+msgid "Apps change after you log in again"
+msgstr "復登入後，應用乃易"
+
+msgid "New window"
+msgstr "新窗"
+
+msgid "Keep on the bar"
+msgstr "留於欄"
+
+msgid "Remove from the bar"
+msgstr "自欄移除"
+
+msgid "Close"
+msgstr "閉"
+
+msgid "No open windows"
+msgstr "無已啟之窗"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Size of everything on the screen"
+msgstr "屏上諸物之大小"
+
+msgid "Printers"
+msgstr "印機"
+
+msgid "Files"
+msgstr "檔"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Copy"
+msgstr "抄"
+
+msgid "Only in this version"
+msgstr "唯此版有之"
+
+msgid "Only in the file of today"
+msgstr "唯今日之檔有之"
+
+msgid "Font of titles"
+msgstr "題之字型"
+
+msgid "Font of documents"
+msgstr "文書之字型"
+
+msgid "Font of code and the terminal"
+msgstr "程式碼與終端之字型"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "已啟之終端仍用舊字型，啟新者乃易。"
+
+msgid "As in the interface"
+msgstr "如介面"
+
+msgid "Smooth letters"
+msgstr "字緣平滑"
+
+msgid "In gray"
+msgstr "以灰"
+
+msgid "In color"
+msgstr "以彩"
+
+msgid "Fit letters to the pixels"
+msgstr "使字合於像素"
+
+msgid "Slightly"
+msgstr "略"
+
+msgid "Fully"
+msgstr "全"
+
+msgid "Order of the colors in a pixel"
+msgstr "像素中諸色之序"
+
+msgid "Kind of movement"
+msgstr "動之風"
+
+msgid "Calm"
+msgstr "靜"
+
+msgid "Usual"
+msgstr "常"
+
+msgid "Lively"
+msgstr "活"
+
+msgid "Speed of movement"
+msgstr "動之速"
+
+msgid "Icons"
+msgstr "圖示"
+
+msgid "Shape of the pointer"
+msgstr "指標之形"
+
+msgid "Look of programs"
+msgstr "程式之貌"
+
+msgid "Add from a file"
+msgstr "自檔增之"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "圖示、指標與程式之貌，以 tar 或 zip 封者。"
+
+msgid "Nothing in this file can be added"
+msgstr "此檔中無可增者"
+
+msgid "Stretched"
+msgstr "伸展"
+
+msgid "Side by side"
+msgstr "並列"
+
+msgid "Across all screens"
+msgstr "跨諸屏"
+
+msgid "Into a second color"
+msgstr "漸至次色"
+
+msgid "Second color"
+msgstr "次色"
+
+msgid "In random order"
+msgstr "隨機為序"
+
+msgid "Another picture in the evening"
+msgstr "夕用他圖"
+
+msgid "For the screen"
+msgstr "施於屏"
+
+msgid "All"
+msgstr "皆"
+
+msgid "As on all"
+msgstr "如諸屏"
+
+msgid "Save this look as a file"
+msgstr "存此貌為檔"
+
+msgid "Take a look from a file"
+msgstr "取貌於檔"
+
+msgid "Stay awake"
+msgstr "不眠"
+
+msgid "Dim the screen after"
+msgstr "暗屏於"
+
+msgid "When nobody is there"
+msgstr "無人之時"
+
+msgid "Plugged in"
+msgstr "接電源時"
+
+msgid "On battery"
+msgstr "用電池時"
+
+msgid "When the battery is almost empty"
+msgstr "電將盡時"
+
+msgid "Hibernate"
+msgstr "蟄伏"
+
+msgid "Sleep, then hibernate"
+msgstr "先眠後蟄"
+
+msgid "Keyboard light"
+msgstr "鍵盤之光"
+
+msgid "Programs in the background"
+msgstr "幕後程式"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "如聊談之屬，其行也示於此。無餘地者在箭後。"
+
+msgid "Where each sign stands"
+msgstr "諸圖示之所在"
+
+msgid "On the bar"
+msgstr "於欄"
+
+msgid "Behind the arrow"
+msgstr "於箭後"
+
+msgid "No program shows a sign now"
+msgstr "今無程式示圖示"
+
+msgid "This program does not answer"
+msgstr "此程式不應"
+
+msgid "There is nothing in this menu"
+msgstr "此單中無物"
+
+msgid "Places"
+msgstr "處所"
+
+msgid "Recent files"
+msgstr "近用之檔"
+
+msgid "Clear this list"
+msgstr "清此列"
+
+msgid "Nothing here yet"
+msgstr "尚無物"
+
+msgid "New"
+msgstr "新"
+
+msgid "Add to favorites"
+msgstr "增於所好"
+
+msgid "Remove from favorites"
+msgstr "自所好移除"
+
+msgid "Put on the desktop"
+msgstr "置於桌面"
+
+msgid "No longer open at login"
+msgstr "登入不復啟"
+
+msgid "Hide from the menu"
+msgstr "自單中隱之"
+
+msgid "Show in the menu"
+msgstr "示於單中"
+
+msgid "Hidden apps"
+msgstr "已隱之應用"
+
+msgid "Remove this app"
+msgstr "移除此應用"
+
+msgid "Open with the other graphics card"
+msgstr "以他顯示卡啟之"
+
+msgid "Name"
+msgstr "名"
+
+msgid "Icon"
+msgstr "圖示"
+
+msgid "Command"
+msgstr "令"
+
+msgid "Category"
+msgstr "類"
+
+msgid "Save"
+msgstr "存"
+
+msgid "Undo all changes"
+msgstr "諸改皆復"
+
+msgid "Run a command"
+msgstr "行令"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab 補全之，Ctrl+Enter 行之於終端。"
+
+msgid "There is no program “{}”."
+msgstr "無程式名「{}」者。"
+
+msgid "Show in its folder"
+msgstr "示於其匣"
+
+msgid "Open with {}"
+msgstr "以 {} 啟之"
+
+msgid "Remove from this list"
+msgstr "自此列移除"
+
+msgid "Width of the start menu"
+msgstr "始單之寬"
+
+msgid "Height of the start menu"
+msgstr "始單之高"
+
+msgid "Columns in the start menu"
+msgstr "始單之行數"
+
+msgid "Icons in the start menu"
+msgstr "始單之圖示"
+
+msgid "Most used apps first"
+msgstr "常用之應用居先"
+
+msgid "Favorites in the start menu"
+msgstr "始單中之所好"
+
+msgid "Categories in the start menu"
+msgstr "始單中之類"
+
+msgid "Places in the start menu"
+msgstr "始單中之處所"
+
+msgid "Recent files in the start menu"
+msgstr "始單中近用之檔"
+
+msgid "Title bars"
+msgstr "題欄"
+
+msgid "Workspaces"
+msgstr "工作區"
+
+msgid "Corners and gestures"
+msgstr "角與手勢"
+
+msgid "Order of the buttons"
+msgstr "鈕之序"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "擇一鈕，以箭移之或去之。"
+
+msgid "Double click on the title"
+msgstr "雙擊其題"
+
+msgid "Middle click on the title"
+msgstr "中鈕點其題"
+
+msgid "Right click on the title"
+msgstr "右鈕點其題"
+
+msgid "Wheel on the title"
+msgstr "輪轉於題上"
+
+msgid "Fill the screen"
+msgstr "滿屏"
+
+msgid "Roll up"
+msgstr "捲起"
+
+msgid "Minimize"
+msgstr "縮至最小"
+
+msgid "Behind the others"
+msgstr "置他窗之後"
+
+msgid "Always on top"
+msgstr "恆居上"
+
+msgid "On all workspaces"
+msgstr "現於諸工作區"
+
+msgid "Menu of the window"
+msgstr "窗之單"
+
+msgid "Move"
+msgstr "移"
+
+msgid "Change the size"
+msgstr "易大小"
+
+msgid "To another workspace"
+msgstr "至他工作區"
+
+msgid "To the next screen"
+msgstr "至次屏"
+
+msgid "Icon of the program"
+msgstr "程式之圖示"
+
+msgid "Key for moving a window anywhere"
+msgstr "隨處移窗之鍵"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "按而曳之：左鈕移窗，右鈕易其大小。"
+
+msgid "Width of the edge for resizing"
+msgstr "易大小之緣寬"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "程式不得自至於前"
+
+msgid "The bar shows which window wants you instead."
+msgstr "欄示何窗待君。"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab 示"
+
+msgid "As a list"
+msgstr "為列"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab 遍歷諸工作區"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab 限於此屏"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab 現於"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "欄唯示此工作區之窗"
+
+msgid "Names of the workspaces"
+msgstr "諸工作區之名"
+
+msgid "The first one comes after the last"
+msgstr "末者之後復至首"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "曳窗至側以易工作區"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "持窗於屏之左緣或右緣片刻。"
+
+msgid "The corners of the screen do something"
+msgstr "屏角可行事"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "移指標入角。程式滿屏時則無所為。"
+
+msgid "Corner"
+msgstr "角"
+
+msgid "The pointer waits in the corner for"
+msgstr "指標待於角"
+
+msgid "Gestures on the touchpad"
+msgstr "觸控板之手勢"
+
+msgid "What the fingers do"
+msgstr "諸指所為"
+
+msgid "Swipe left"
+msgstr "左拂"
+
+msgid "Swipe right"
+msgstr "右拂"
+
+msgid "Swipe up"
+msgstr "上拂"
+
+msgid "Swipe down"
+msgstr "下拂"
+
+msgid "Pinch together"
+msgstr "合指"
+
+msgid "Spread apart"
+msgstr "張指"
+
+msgid "Rest and hold"
+msgstr "置而按之"
+
+msgid "Edge of the touchscreen"
+msgstr "觸控屏之緣"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "以一指自緣拂入屏中。"
+
+msgid "Show the desktop"
+msgstr "示桌面"
+
+msgid "Next workspace"
+msgstr "次工作區"
+
+msgid "Previous workspace"
+msgstr "前工作區"
+
+msgid "Add a workspace"
+msgstr "增工作區"
+
+msgid "Remove this workspace"
+msgstr "移除此工作區"
+
+msgid "Sticky keys"
+msgstr "黏鍵"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift、Ctrl、Alt 與 Windows 鍵，一按則及於次鍵，再按則鎖，三按則釋。"
+
+msgid "Ask after pressing Shift five times"
+msgstr "連按 Shift 五次則問"
+
+msgid "Turn on sticky keys?"
+msgstr "開黏鍵乎？"
+
+msgid "Turn on"
+msgstr "開之"
+
+msgid "Not now"
+msgstr "今不欲"
+
+msgid "Do not ask again"
+msgstr "勿復問"
+
+msgid "Slow keys"
+msgstr "緩鍵"
+
+msgid "Hold each key for"
+msgstr "每鍵須按"
+
+msgid "Ignore repeated presses"
+msgstr "略重複之按"
+
+msgid "Ignore the same key for"
+msgstr "略同鍵於"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock 或 Num Lock 易則示之"
+
+msgid "Sounds for these keys"
+msgstr "諸鍵之聲"
+
+msgid "Move the pointer with the number pad"
+msgstr "以數字鍵移指標"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock 關時：5 為點，+ 為雙擊，0 為按住，. 為釋。/ * - 擇左、中、右鈕。"
+
+msgid "Speed with the number pad"
+msgstr "數字鍵之速"
+
+msgid "Time until full speed"
+msgstr "幾時至極速"
+
+msgid "Click by resting the pointer"
+msgstr "止指標以為點"
+
+msgid "Rest before the click"
+msgstr "點前之止"
+
+msgid "Right click by holding the left button"
+msgstr "久按左鈕為右鈕"
+
+msgid "Hold the button for"
+msgstr "按鈕之時"
+
+msgid "Flash instead of a sound"
+msgstr "以閃代聲"
+
+msgid "Window title"
+msgstr "窗題"
+
+msgid "Whole screen"
+msgstr "全屏"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl 示指標所在"
+
+msgid "Magnify more or less"
+msgstr "益大或益小"
+
+msgid "Magnification"
+msgstr "放大之倍"
+
+msgid "It magnifies"
+msgstr "所放大者"
+
+msgid "Around the pointer"
+msgstr "指標之周"
+
+msgid "Follow what is typed"
+msgstr "隨所打之字"
+
+msgid "Click"
+msgstr "點"
+
+msgid "Double click"
+msgstr "雙擊"
+
+msgid "Right click"
+msgstr "右擊"
+
+msgid "Drag"
+msgstr "曳"
+
+msgid "To another corner"
+msgstr "至他角"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "有線網絡"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "行動數據"
+
+msgid "Hotspot"
+msgstr "熱點"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "他裝置由此機上網。其時此機離其 Wi-Fi 網絡。"
+
+msgid "Connect"
+msgstr "連"
+
+msgid "Disconnect"
+msgstr "斷"
+
+msgid "Forget"
+msgstr "忘"
+
+msgid "Connecting…"
+msgstr "方連…"
+
+msgid "Almost there…"
+msgstr "將成…"
+
+msgid "Hidden network"
+msgstr "隱網絡"
+
+msgid "Name of the network"
+msgstr "網絡之名"
+
+msgid "Search again"
+msgstr "復尋"
+
+msgid "Searching…"
+msgstr "方尋…"
+
+msgid "No internet"
+msgstr "無互聯網"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "此機已連，然網絡不達互聯網。"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "此網絡欲君先登入於網頁。"
+
+msgid "Open the login page"
+msgstr "啟登入之頁"
+
+msgid "Saved"
+msgstr "已存"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "此網絡無密碼。近旁之人或可讀所傳者。"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "此網絡須公司或學校之帳戶。請輸之於網絡詳情。"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "此網絡之護已舊而易破。唯可設之於網絡詳情。"
+
+msgid "Network details"
+msgstr "網絡詳情"
+
+msgid "The connection did not work. Try again."
+msgstr "連線未成。請復試。"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "網絡拒此機。或密碼有誤，或網絡過遠。"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "網絡不應。重啟其路由器或有助。"
+
+msgid "This network is not nearby any more."
+msgstr "此網絡已不在近旁。"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "君無權改此。請問掌此機者。"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "網絡之服務不應。請少頃復試。"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "不能於此擇網絡，蓋 NetworkManager 未行於此機。"
+
+msgid "This computer has no Wi-Fi."
+msgstr "此機無 Wi-Fi。"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "機上之鍵或開關已關 Wi-Fi。"
+
+msgid "The password has at least 8 characters."
+msgstr "密碼至少八字。"
+
+msgid "No cable"
+msgstr "無纜"
+
+msgid "All networks"
+msgstr "諸網絡"
+
+msgid "No networks nearby"
+msgstr "近旁無網絡"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "此 VPN 問密碼之法，不能示於此。請存密碼於網絡詳情，而後復開 VPN。"
+
+msgid "Private key"
+msgstr "私鑰"
+
+msgid "Password of the certificate"
+msgstr "憑證之密碼"
+
+msgid "Show the password"
+msgstr "示密碼"
+
+msgid "Cancel"
+msgstr "罷"
+
+msgid "Back"
+msgstr "返"
+
+msgid "My shortcuts"
+msgstr "吾之捷鍵"
+
+msgid "New shortcut"
+msgstr "新捷鍵"
+
+msgid "Press the new keys"
+msgstr "請按新鍵"
+
+msgid "Esc cancels."
+msgstr "Esc 罷之。"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "擇須按住之鍵於此，而後按末鍵。"
+
+msgid "Used by: {}"
+msgstr "已用於：{}"
+
+msgid "Take over"
+msgstr "取而用之"
+
+msgid "Other keys"
+msgstr "他鍵"
+
+msgid "Use anyway"
+msgstr "仍用之"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "應用多自用此諸鍵。此後彼不復得之。"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "此鍵用以打字。請與 Ctrl、Alt 或 Super 同按。"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 至 F12 屬系統。屏滯之時，賴之以出。"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "此諸鍵易鍵盤之語言。「鍵盤」頁有他鍵可用。"
+
+msgid "Change"
+msgstr "改"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Add other keys"
+msgstr "增他鍵"
+
+msgid "Set back to"
+msgstr "復為"
+
+msgid "Set all shortcuts back"
+msgstr "諸捷鍵皆復"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "桌面諸鍵遂如初日。吾之捷鍵，其鍵無所衝者留之。"
+
+msgid "Open an app"
+msgstr "啟應用"
+
+msgid "Open a page or turn a switch"
+msgstr "啟頁或轉開關"
+
+msgid "Such as: firefox --private-window"
+msgstr "如：firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "此機無此程式。"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "檔 ~/.config/labwc/rc.xml 為君所自有，故改於此者無效。"
+
+msgid "Louder"
+msgstr "益響"
+
+msgid "Quieter"
+msgstr "益輕"
+
+msgid "Sound off or on"
+msgstr "聲之開關"
+
+msgid "Play or pause"
+msgstr "播或暫止"
+
+msgid "Pause"
+msgstr "暫止"
+
+msgid "Next track"
+msgstr "次曲"
+
+msgid "Previous track"
+msgstr "前曲"
+
+msgid "Brighter screen"
+msgstr "屏益亮"
+
+msgid "Darker screen"
+msgstr "屏益暗"
+
+msgid "Previous window"
+msgstr "前窗"
+
+msgid "Screenshot of the whole screen"
+msgstr "全屏截圖"
+
+msgid "Show the window put aside"
+msgstr "示置側之窗"
+
+msgid "Calculator"
+msgstr "算器"
+
+msgid "Documents"
+msgstr "文書"
+
+msgid "Spreadsheets"
+msgstr "試算表"
+
+msgid "Presentations"
+msgstr "簡報"
+
+msgid "Source code"
+msgstr "原始碼"
+
+msgid "Files open with"
+msgstr "啟檔以"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "此皆隨君登入而啟。無所須者關之，則機早備。"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "桌面自為之，故常關"
+
+msgid "From the system"
+msgstr "出自系統"
+
+msgid "Wait before it starts"
+msgstr "啟前之待"
+
+msgid "Start now"
+msgstr "即啟"
+
+msgid "{} s"
+msgstr "{} 秒"
+
+msgid "What is plugged in"
+msgstr "所接之物"
+
+msgid "When a USB drive comes"
+msgstr "接 USB 碟時"
+
+msgid "When a memory card comes"
+msgstr "入記憶卡時"
+
+msgid "When a disc comes"
+msgstr "入光碟時"
+
+msgid "When a camera comes"
+msgstr "接相機時"
+
+msgid "When a phone or player comes"
+msgstr "接手機或播放器時"
+
+msgid "Open the folder"
+msgstr "啟其匣"
+
+msgid "Do nothing"
+msgstr "無所為"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "已接。欲啟之乎？"
+
+msgid "You can take it out now."
+msgstr "今可取出。"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} 尚用之。請閉之而復試。"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "有程式尚用之。請閉其檔而復試。"
+
+msgid "Please wait, leave it in"
+msgstr "請稍待，勿取出"
+
+msgid "Locked with a password"
+msgstr "以密碼鎖之"
+
+msgid "Password for {}"
+msgstr "{} 之密碼"
+
+msgid "It could not be opened."
+msgstr "不能啟。"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "不能退出。勿取出，請復試。"
+
+msgid "USB drive"
+msgstr "USB 碟"
+
+msgid "Memory card"
+msgstr "記憶卡"
+
+msgid "Disc"
+msgstr "光碟"
+
+msgid "Camera"
+msgstr "相機"
+
+msgid "Phone or player"
+msgstr "手機或播放器"
+
+msgid "Cut"
+msgstr "剪"
+
+msgid "Paste"
+msgstr "貼"
+
+msgid "Select all"
+msgstr "盡選"
+
+msgid "New folder"
+msgstr "新匣"
+
+msgid "New document"
+msgstr "新文書"
+
+msgid "Empty document"
+msgstr "空文書"
+
+msgid "Sort by"
+msgstr "排序依"
+
+msgid "Kind"
+msgstr "類"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Keep the icons sorted"
+msgstr "圖示恆有序"
+
+msgid "Close the gaps"
+msgstr "去其間隙"
+
+msgid "Delete forever"
+msgstr "永刪"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "「{}」將刪。刪則不可復。"
+
+msgid "There is no trash for this place."
+msgstr "此處無棄物簍。"
+
+msgid "{} and more: {}"
+msgstr "{} 及其他：{}"
+
+msgid "This name is already there"
+msgstr "此名已有"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\n若代之，舊者入棄物簍。"
+
+msgid "Keep both"
+msgstr "二者皆留"
+
+msgid "Replace"
+msgstr "代之"
+
+msgid "Skip"
+msgstr "略過"
+
+msgid "Copying…"
+msgstr "方抄…"
+
+msgid "Moving…"
+msgstr "方移…"
+
+msgid "This did not work"
+msgstr "未成"
+
+msgid "You do not have the right to do this."
+msgstr "君無權為此。"
+
+msgid "The disk is full."
+msgstr "碟已滿。"
+
+msgid "This file or folder is no longer there."
+msgstr "此檔或匣已不在。"
+
+msgid "A folder cannot go into itself."
+msgstr "匣不能入其自身。"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "此不可為名。名不可空，亦不可有「/」。"
+
+msgid "{} more"
+msgstr "尚有 {}"
+
+msgid "Drives and USB sticks"
+msgstr "碟與 USB 碟"
+
+msgid "These stand on the desktop beside the files."
+msgstr "此皆列於桌面諸檔之側。"
+
+msgid "Screen with the icons"
+msgstr "示圖示之屏"
+
+msgid "Show messages with mako"
+msgstr "以 mako 示訊息"
+
+msgid "Numbers on the icons of programs"
+msgstr "程式圖示上之數"
+
+msgid "Do not disturb at set times"
+msgstr "定時勿擾"
+
+msgid "Starts at"
+msgstr "始於"
+
+msgid "Ends at"
+msgstr "終於"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "共享屏時勿擾"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "程式滿屏時勿擾"
+
+msgid "Every program that sends something appears here."
+msgstr "凡傳訊之程式，皆現於此。"
+
+msgid "Allow messages"
+msgstr "許訊息"
+
+msgid "Show on the screen"
+msgstr "示於屏"
+
+msgid "Play a sound"
+msgstr "發聲"
+
+msgid "Show the text on the lock screen"
+msgstr "鎖屏示其文"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "「勿擾」時亦現"
+
+msgid "Only in the list"
+msgstr "唯列中"
+
+msgid "Now"
+msgstr "今"
+
+msgid "{} min ago"
+msgstr "{} 分前"
+
+msgid "{} h ago"
+msgstr "{} 時前"
+
+msgid "Remove all"
+msgstr "盡移除"
+
+msgid "Reply"
+msgstr "覆"
+
+msgid "Send"
+msgstr "傳"
+
+msgid "Louder than 100%"
+msgstr "響逾 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "宜於聲輕之錄音。他者或刺耳。"
+
+msgid "Balance left and right"
+msgstr "左右均衡"
+
+msgid "Connector"
+msgstr "接口"
+
+msgid "Test the speakers"
+msgstr "試揚聲器"
+
+msgid "Front left"
+msgstr "前左"
+
+msgid "Front right"
+msgstr "前右"
+
+msgid "Center"
+msgstr "中"
+
+msgid "Bass speaker"
+msgstr "低音揚聲器"
+
+msgid "Side left"
+msgstr "側左"
+
+msgid "Side right"
+msgstr "側右"
+
+msgid "Back left"
+msgstr "後左"
+
+msgid "Back right"
+msgstr "後右"
+
+msgid "What it hears now"
+msgstr "今所聞"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "裝置之用法：用傳聲器與否，或由 HDMI。"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "今播或錄之應用。點之可為擇他裝置。"
+
+msgid "Like all others"
+msgstr "如其他"
+
+msgid "The sound system does not answer"
+msgstr "聲之系統不應"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire 未行。其常啟於登入之時，既行則此頁隨之。"
+
+msgid "Sound of a notification"
+msgstr "通知之聲"
+
+msgid "Sound at login"
+msgstr "登入之聲"
+
+msgid "Sound at logout"
+msgstr "登出之聲"
+
+msgid "Sound when plugged in"
+msgstr "接物之聲"
+
+msgid "Sound when pulled out"
+msgstr "拔物之聲"
+
+msgid "Sound of an almost empty battery"
+msgstr "電將盡之聲"
+
+msgid "Sound of a screenshot"
+msgstr "截圖之聲"
+
+msgid "Sound of louder and quieter"
+msgstr "增減音量之聲"
+
+msgid "Sound of the timer"
+msgstr "計時之聲"
+
+msgid "Usual sound"
+msgstr "常聲"
+
+msgid "No sound"
+msgstr "無聲"
+
+msgid "Choose a file"
+msgstr "擇檔"
+
+msgid "{} uses the microphone"
+msgstr "{} 方用傳聲器"
+
+msgid "{} uses the camera"
+msgstr "{} 方用相機"
+
+msgid "Position in the song"
+msgstr "曲中之位"
+
+msgid "Time to think again before the end"
+msgstr "終前再思之時"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "在關機、重啟與登出之前。設 0 則即行。"
+
+msgid "Shut the computer down?"
+msgstr "關機乎？"
+
+msgid "Restart the computer?"
+msgstr "重啟乎？"
+
+msgid "Log out?"
+msgstr "登出乎？"
+
+msgid "By itself in {} s"
+msgstr "{} 秒後自行"
+
+msgid "The programs are closing…"
+msgstr "諸程式方閉…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "此皆未閉，或有未存者。"
+
+msgid "Something is still working and asks you to wait."
+msgstr "有事未竟，請君稍待。"
+
+msgid "Do it anyway"
+msgstr "仍行之"
+
+msgid "Stay"
+msgstr "留"
+
+msgid "Restart into the settings of the firmware"
+msgstr "重啟入韌體設定"
+
+msgid "Restart into {}"
+msgstr "重啟入 {}"
+
+msgid "Copy a report about this computer"
+msgstr "抄此機之報告"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "硬體與版本，以示助君者。無姓名、序號與地址。"
+
+msgid "Copied"
+msgstr "已抄"
+
+msgid "Weak"
+msgstr "弱"
+
+msgid "Fair"
+msgstr "平"
+
+msgid "Good"
+msgstr "善"
+
+msgid "Strong"
+msgstr "強"
+
+msgid "Touchpad"
+msgstr "觸控板"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "有鼠時關觸控板"
+
+msgid "Speed of the touchpad"
+msgstr "觸控板之速"
+
+msgid "Faster with a quick finger"
+msgstr "指疾則益速"
+
+msgid "Page follows the fingers"
+msgstr "頁隨指行"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "觸控板捲動之速"
+
+msgid "Scroll with"
+msgstr "捲動以"
+
+msgid "Two fingers"
+msgstr "二指"
+
+msgid "Edge of the touchpad"
+msgstr "觸控板之緣"
+
+msgid "Right click on the touchpad"
+msgstr "觸控板之右擊"
+
+msgid "In the corner"
+msgstr "於角"
+
+msgid "Tap, then hold to drag"
+msgstr "輕觸而後按以曳"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "指離而曳不止"
+
+msgid "Distance before dragging starts"
+msgstr "始曳之距"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "按中鈕而移以捲動"
+
+msgid "The touchscreen is"
+msgstr "觸控屏為"
+
+msgid "Pen and tablet"
+msgstr "筆與繪板"
+
+msgid "The pen writes on"
+msgstr "筆書於"
+
+msgid "Tablet for the left hand"
+msgstr "繪板用於左手"
+
+msgid "Pressure for a thick line"
+msgstr "粗線之力"
+
+msgid "Light"
+msgstr "輕"
+
+msgid "Firm"
+msgstr "重"
+
+msgid "Lower button of the pen"
+msgstr "筆之下鈕"
+
+msgid "Upper button of the pen"
+msgstr "筆之上鈕"
+
+msgid "Middle click"
+msgstr "中擊"
+
+msgid "The pen moves like a mouse"
+msgstr "筆行如鼠"
+
+msgid "Speed of the pen as a mouse"
+msgstr "筆為鼠時之速"
+
+msgid "Unused at the left"
+msgstr "左方不用"
+
+msgid "Unused at the top"
+msgstr "上方不用"
+
+msgid "Width in use"
+msgstr "所用之寬"
+
+msgid "Height in use"
+msgstr "所用之高"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "寬或高為 0 mm，則至繪板之末。"
+
+msgid "Try the pen here"
+msgstr "試筆於此"
+
+msgid "Turn the picture with the computer"
+msgstr "畫隨機而轉"
+
+msgid "Brightness follows the room"
+msgstr "亮度隨室"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "室暗則屏亦暗，然不逾君所設之亮。"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "許此 Thunderbolt 裝置乎？"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "此類裝置可盡讀記憶體。唯許君所信者。"
+
+msgid "Once"
+msgstr "一次"
+
+msgid "Always"
+msgstr "恆"
+
+msgid "Allowed"
+msgstr "已許"
+
+msgid "Nothing was plugged in yet"
+msgstr "尚未接物"
+
+msgid "Printing"
+msgstr "印"
+
+msgid "Waiting to print"
+msgstr "待印"
+
+msgid "The printer has no paper"
+msgstr "印機無紙"
+
+msgid "Paper is stuck in the printer"
+msgstr "紙滯於印機"
+
+msgid "The printer has no ink"
+msgstr "印機無墨"
+
+msgid "The printer is low on ink"
+msgstr "印機墨將盡"
+
+msgid "The printer is open"
+msgstr "印機未闔"
+
+msgid "The printer does not answer"
+msgstr "印機不應"
+
+msgid "The printer needs you"
+msgstr "印機待君"
+
+msgid "The printer is paused"
+msgstr "印機暫止"
+
+msgid "Graphics cards"
+msgstr "顯示卡"
+
+msgid "Draws the desktop"
+msgstr "繪桌面者"
+
+msgid "For games and large programs"
+msgstr "供戲與大程式"
+
+msgid "Appointments"
+msgstr "約"
+
+msgid "New appointment"
+msgstr "新約"
+
+msgid "What is it?"
+msgstr "何事？"
+
+msgid "All day"
+msgstr "竟日"
+
+msgid "Begins"
+msgstr "始"
+
+msgid "Ends"
+msgstr "終"
+
+msgid "Nothing planned"
+msgstr "無所約"
+
+msgid "Add"
+msgstr "增"
+
+msgid "Remind me of appointments"
+msgstr "有約則告"
+
+msgid "How long before"
+msgstr "先時幾何"
+
+msgid "Calendars from the web"
+msgstr "網上之曆"
+
+msgid "Address of a calendar"
+msgstr "曆之網址"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "每時一讀，然節能時或網絡計費時則否。"
+
+msgid "There is no calendar at this address"
+msgstr "此址無曆"
+
+msgid "Folder with calendars"
+msgstr "藏曆之匣"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "檔名終於 .ics 而置於彼者，示於曆中。"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "此為他碟，故其上無所刪。"
+
+msgid "When not in use"
+msgstr "不用之時"
+
+msgid "Under a window"
+msgstr "在窗下時"
+
+msgid "Main screen"
+msgstr "主屏"
+
+msgid "At the end"
+msgstr "於末"
+
+msgid "Size of the bar"
+msgstr "欄之大小"
+
+msgid "Arrange the bar"
+msgstr "列欄"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "擇一部，以箭移之或去之。"
+
+msgid "Screens with the bar"
+msgstr "有欄之屏"
+
+msgid "More bars"
+msgstr "更多欄"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "擇一緣，以改其欄或增之。"
+
+msgid "Show the bars of"
+msgstr "示何屏之欄"
+
+msgid "This screen has its own bars"
+msgstr "此屏自有其欄"
+
+msgid "Remove this bar"
+msgstr "移除此欄"
+
+msgid "As on the first day"
+msgstr "如初日"
+
+msgid "Settings of the bar"
+msgstr "欄之設定"
+
+msgid "What goes on now"
+msgstr "今所行"
+
+msgid "Network, sound and battery"
+msgstr "網絡、聲與電池"
+
+msgid "Line"
+msgstr "線"
+
+msgid "Free space"
+msgstr "空處"
+
+msgid "Next month"
+msgstr "次月"
+
+msgid "Previous month"
+msgstr "前月"
+
+msgid "Play"
+msgstr "播"
+
+msgid "Forget this group"
+msgstr "忘此組"
+
+msgid "Results"
+msgstr "所得"
+
+msgid "Your own color"
+msgstr "君之自選色"
+
+msgid "Go to the bar"
+msgstr "至欄"
+
+msgid "Screen reader"
+msgstr "讀屏器"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "讀屏器 Orca 誦屏上之物。"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "讀屏器未裝。請裝套件「orca」。"
+
+msgid "Minimized"
+msgstr "已縮至最小"
+
+msgid "Extensions"
+msgstr "擴充"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "每擴充行於閉室，唯得君所許者。若其敗，桌面仍行。"
+
+msgid "It was turned off"
+msgstr "已為人所關"
+
+msgid "It ended with an error"
+msgstr "因誤而終"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "其須閉室，而此處不能為"
+
+msgid "It sent too much at once"
+msgstr "一時所傳過多"
+
+msgid "What it said could not be understood"
+msgstr "所言不可解"
+
+msgid "It no longer answered"
+msgstr "不復應"
+
+msgid "It used too much of the computer"
+msgstr "耗機過甚"
+
+msgid "Install from a file"
+msgstr "自檔裝之"
+
+msgid "Install from a folder"
+msgstr "自匣裝之"
+
+msgid "It asks for"
+msgstr "其所求"
+
+msgid "It asks for nothing but to be shown"
+msgstr "唯求見示，無他求"
+
+msgid "Use the internet and the home network"
+msgstr "用互聯網與家中網絡"
+
+msgid "Read the folder"
+msgstr "讀匣"
+
+msgid "Put texts into the clipboard"
+msgstr "置文於剪貼簿"
+
+msgid "Start apps and open web pages"
+msgstr "啟應用與網頁"
+
+msgid "Show messages"
+msgstr "示訊息"
+
+msgid "See what you type into the search"
+msgstr "見君所打於尋者"
+
+msgid "Read files that you choose for it"
+msgstr "讀君為擇之檔"
+
+msgid "Wake up often, which uses the battery"
+msgstr "屢醒，耗電池"
+
+msgid "Things on the desktop"
+msgstr "桌面諸物"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "曳至所欲之處。其角之點，示各物所能。"
+
+msgid "Clock"
+msgstr "時鐘"
+
+msgid "Photo frame"
+msgstr "像框"
+
+msgid "Note"
+msgstr "箋"
+
+msgid "Calendar"
+msgstr "曆"
+
+msgid "App on the desktop"
+msgstr "桌面之應用"
+
+msgid "Lock in place"
+msgstr "鎖其位"
+
+msgid "With hands"
+msgstr "有針"
+
+msgid "Choose a folder"
+msgstr "擇匣"
+
+msgid "Write something"
+msgstr "書數語"
+
+msgid "Weather"
+msgstr "天氣"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "一城之天氣，出自 Open-Meteo.com。彼見城名與君之網址。私用無費。"
+
+msgid "Town"
+msgstr "城"
+
+msgid "Degrees Fahrenheit"
+msgstr "華氏度"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "請擇城於此擴充之設定"
+
+msgid "Clear sky"
+msgstr "晴"
+
+msgid "Partly cloudy"
+msgstr "晴間有雲"
+
+msgid "Cloudy"
+msgstr "雲"
+
+msgid "Fog"
+msgstr "霧"
+
+msgid "Rain"
+msgstr "雨"
+
+msgid "Snow"
+msgstr "雪"
+
+msgid "Thunderstorm"
+msgstr "雷雨"
+
+msgid "Wind"
+msgstr "風"
+
+msgid "Humidity"
+msgstr "濕度"
+
+msgid "Breaks"
+msgstr "小憩"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "告君起立，目離於屏"
+
+msgid "Time between breaks"
+msgstr "小憩之間隔"
+
+msgid "Time for a break"
+msgstr "當小憩矣"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "起立、舒體、遠望。"
+
+msgid "I had a break"
+msgstr "已憩"
+
+msgid "World time"
+msgstr "萬國時"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "他城之時。尋亦知之：time tokyo。"
+
+msgid "Towns, with commas between them"
+msgstr "諸城，以逗號分之"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "新版所求益多。君許之前，恆關。"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "此機不能為閉室，故唯 Plumora 之擴充可行。程式 bubblewrap 或闕，或不得行。"
+
+msgid "It was not installed"
+msgstr "未裝"
+
+msgid "Allow and turn on"
+msgstr "許而開之"
+
+msgid "Turn off"
+msgstr "關之"
+
+msgid "This link leads out of your visible folders"
+msgstr "此鏈結出於君可見之匣外"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "請先更此檔之名。其名已損"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "已有同名之擴充。其出自"
+
+msgid "Replace it"
+msgstr "代之"
+
+msgid "Lock screen"
+msgstr "鎖屏"
+
+msgid "Screensaver"
+msgstr "屏保"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "久無人用此機則現。按鍵或動指標則止。"
+
+msgid "Folder with the pictures"
+msgstr "藏圖之匣"
+
+msgid "Unlocks without a password within"
+msgstr "不須密碼而解鎖之時限"
+
+msgid "Digits"
+msgstr "數字"
+
+msgid "Hands"
+msgstr "指針"
+
+msgid "Size of the clock"
+msgstr "時鐘之大小"
+
+msgid "Clock with seconds"
+msgstr "時鐘有秒"
+
+msgid "Date below the clock"
+msgstr "日期在時鐘下"
+
+msgid "Note for others"
+msgstr "留言示人"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "屏鎖之時，人皆可讀，如「三時歸」。"
+
+msgid "Blurred wallpaper"
+msgstr "壁紙朦朧"
+
+msgid "What plays, with its buttons"
+msgstr "所播者及其鈕"
+
+msgid "How many messages have come"
+msgstr "所至訊息之數"
+
+msgid "Buttons to sleep and shut down"
+msgstr "眠與關機之鈕"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "用舊鎖屏（gtklock）"
+
+msgid "The screen is not locked"
+msgstr "屏未鎖"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "諸鎖屏皆不能啟。離機之前，請登出。"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "此帳戶已逾期。請問掌機者。"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "今不能驗密碼。請復試。"
+
+msgid "Switch person"
+msgstr "易人"
+
+msgid "Press again"
+msgstr "請復按"
+
+msgid "Mute"
+msgstr "靜音"
+
+msgid "Shuffle"
+msgstr "隨機"
+
+msgid "Repeat"
+msgstr "反覆"
+
+msgid "The screen is unlocked"
+msgstr "屏已解鎖"
+
+msgid "It did not work: {}"
+msgstr "未成：{}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "此須全備之 Undora OS，即套件「undora」。此處唯裝其桌面。"
+
+msgid "Install"
+msgstr "裝"
+
+msgid "Installing {} …"
+msgstr "方裝 {} …"
+
+msgid "{} is ready"
+msgstr "{} 已備"
+
+msgid "There is no network"
+msgstr "無網絡"
+
+msgid "Select the text first, then press the keys again"
+msgstr "請先選文，而後復按諸鍵"
+
+msgid "Text copied"
+msgstr "文已抄"
+
+msgid "Nothing was copied yet"
+msgstr "尚無所抄"
+
+msgid "No text was found there"
+msgstr "彼處無文"
+
+msgid "Color copied"
+msgstr "色已抄"
+
+msgid "Picture saved and copied"
+msgstr "圖已存且抄"
+
+msgid "Recording saved"
+msgstr "錄已存"
+
+msgid "Send to a phone"
+msgstr "傳至手機"
+
+msgid "Scan this with the camera of the phone"
+msgstr "以手機之相機掃之"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "二者須在同網。唯可用一次，限十分。"
+
+msgid "“{}” was sent"
+msgstr "「{}」已傳"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "「{}」為 Windows 之程式。Undora 可以 Wine 啟其多者，約須 1 GB。\n\n唯啟所信之人所予者。"
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "欲以{}打字，尚須一程式。裝之乎？"
+
+msgid "Undora tools"
+msgstr "Undora 器具"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "請擇新密碼。其後系統將問舊者。"
+
+msgid "The password is changed"
+msgstr "密碼已易"
+
+msgid "The same again"
+msgstr "復輸之"
+
+msgid "The two passwords are not the same"
+msgstr "二密碼不同"
+
+msgid "Continue"
+msgstr "續"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "未連互聯網。請連此機，而後復試。"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "碟已滿。請刪無用之檔，而後復試。"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "他裝設或更新之事未竟。請數分後復試。"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "碟不能讀寫。請重接之，而後再試。"
+
+msgid "What the system says"
+msgstr "系統所言"
+
+msgid "Choose a password first"
+msgstr "請先擇密碼"
+
+msgid "A picture that is there already"
+msgstr "已有之圖"
+
+msgid "Take one with the camera"
+msgstr "以相機攝之"
+
+msgid "Look into the camera…"
+msgstr "請視相機…"
+
+msgid "Once more"
+msgstr "再為之"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "讀屏器「Orca」誦屏上之物。尚未裝。裝之乎？"
