@@ -298,7 +298,7 @@ impl Hands {
         let range = if style.snap { 10 } else { 0 };
         let (lens, high) = if self.magnifier_whole { (-1, -1) } else { (640, 360) };
         format!(
-            "<?xml version=\"1.0\"?>\n{OURS}\n<labwc_config>\n  <core><gap>{}</gap><adaptiveSync>{}</adaptiveSync><allowTearing>{}</allowTearing></core>\n  \
+            "<?xml version=\"1.0\"?>\n{OURS}\n<labwc_config>\n  <core><gap>{}</gap><adaptiveSync>{}</adaptiveSync><allowTearing>{}</allowTearing><hdr>{}</hdr></core>\n  \
              {}\n  {}\n  <resize><minimumArea>{}</minimumArea></resize>\n  \
              <placement><policy>{}</policy></placement>\n  \
              <focus><followMouse>{}</followMouse></focus>\n  \
@@ -314,6 +314,7 @@ impl Hands {
             style.gap,
             yes(style.variable_rate),
             if style.games { "fullscreen" } else { "no" },
+            yes(style.hdr),
             frames::desktops(style),
             frames::switcher(style),
             style.grip,
