@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tn\n"
+
+msgid "Use this computer from another one"
+msgstr "Dirisa khomphiutha eno o le mo go e nngwe"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Gokaganya ka porogerama ya VNC e e kgonang go sireletsa ka khouto, jaaka TigerVNC. Tshuba se fela mo dinetewekeng tse o di tshepang."
+
+msgid "Address"
+msgstr "Aterese"
+
+msgid "User name"
+msgstr "Leina la modirisi"
+
+msgid "New password"
+msgstr "Phasewete e ntšhwa"
+
+msgid "Used from another computer"
+msgstr "E dirisiwa go tswa mo khomphiuteng e nngwe"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Se se tlhoka sephuthelwana sa “wayvnc”."
+
+msgid "Calendar server"
+msgstr "Seva ya khalentara"
+
+msgid "Address of the server"
+msgstr "Aterese ya seva"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Ya Nextcloud le diseva tse dingwe tse di nang le CalDAV. Dipeelano tse dintšhwa le tsona di ka ya koo, mme phasewete e bolokwa mo polokelong ya gago ya dilotlele."
+
+msgid "New appointments go to"
+msgstr "Lefelo la dipeelano tse dintšhwa"
+
+msgid "This computer"
+msgstr "Khomphiutha eno"
+
+msgid "Change appointment"
+msgstr "Fetola peelano"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Peelano e e fetotswe mo lefelong le lengwe mo nakong eno."
+
+msgid "Keep mine"
+msgstr "Boloka ya me"
+
+msgid "Keep the other one"
+msgstr "Boloka e nngwe"
+
+msgid "It could not be sent to the server."
+msgstr "Ga e a kgona go romelwa kwa seveng."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Seva, leina kgotsa phasewete e fosagetse."
+
+msgid "Color profile"
+msgstr "Porofaele ya mmala"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Porofaele ya ICC e bontsha mebala mo sekirining se ka fa e tshwanetseng go nna ka teng. E simolola go dira fa o tsena gape, mme ga e dire mmogo le HDR."
+
+msgid "In a row"
+msgstr "Ka tatelano"
+
+msgid "One at a time"
+msgstr "E le nngwe ka nako"
+
+msgid "Faster pictures in games"
+msgstr "Ditshwantsho tse di bofefo mo metshamekong"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Motshameko o o tlatsang sekirini ga o tlhole o se letela. Setshwantsho se ka nna sa gagoga."
+
+msgid "Frosted glass"
+msgstr "Galase e e mouwane"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Fa bara le diphanele di bonatsa go feta, setshwantsho sa lemorago se bonala thata go feta mo go tsona."
+
+msgid "Accent color from the wallpaper"
+msgstr "Mmala wa kgatelelo go tswa mo setshwantshong sa lemorago"
+
+msgid "Open the apps of the last time again"
+msgstr "Bula gape di-app tsa nako e e fetileng"
+
+msgid "Start menu"
+msgstr "Mmenyu wa go simolola"
+
+msgid "Panel with switches and calendar"
+msgstr "Phanele ya diswitšhi le khalentara"
+
+msgid "All windows"
+msgstr "Difensetere tsotlhe"
+
+msgid "Next window"
+msgstr "Fensetere e e latelang"
+
+msgid "Fill a half or a quarter"
+msgstr "Tlatsa halofo kgotsa kotara"
+
+msgid "Let a window float"
+msgstr "Dira gore fensetere e kokobale"
+
+msgid "Put a window aside, show it again"
+msgstr "Beela fensetere kwa thoko, e bontshe gape"
+
+msgid "Terminal"
+msgstr "Theminale"
+
+msgid "Draw on a screenshot"
+msgstr "Thala mo setshwantshong sa sekirini"
+
+msgid "Pick a color from the screen"
+msgstr "Tlhopha mmala mo sekirining"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Khiiboto ya mo sekirining"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Baakanya puo e e fosagetseng ya khiiboto"
+
+msgid "Open window"
+msgstr "Bula fensetere"
+
+msgid "Used last"
+msgstr "E dirisitswe la bofelo"
+
+msgid "Search apps, files and settings"
+msgstr "Batla di-app, difaele le dithulaganyo"
+
+msgid "Nothing found"
+msgstr "Ga go a bonwa sepe"
+
+msgid "Favorites"
+msgstr "Tse di ratwang"
+
+msgid "All apps"
+msgstr "Di-app tsotlhe"
+
+msgid "Office"
+msgstr "Ofisi"
+
+msgid "Media"
+msgstr "Mmino le dibidio"
+
+msgid "Tools"
+msgstr "Didirisiwa"
+
+msgid "System"
+msgstr "Tsamaiso"
+
+msgid "Log out"
+msgstr "Tswa"
+
+msgid "Sleep"
+msgstr "Robala"
+
+msgid "Restart"
+msgstr "Simolola gape"
+
+msgid "Shut down"
+msgstr "Tima"
+
+msgid "Network"
+msgstr "Neteweke"
+
+msgid "Connected"
+msgstr "E gokagane"
+
+msgid "Not connected"
+msgstr "Ga e a gokagana"
+
+msgid "Personal"
+msgstr "Tsa botho"
+
+msgid "Personalize"
+msgstr "Itirele ka fa o ratang"
+
+msgid "Light mode"
+msgstr "Mokgwa o o lesedi"
+
+msgid "Devices"
+msgstr "Didirisiwa tse di gokagantsweng"
+
+msgid "Display"
+msgstr "Sekirini"
+
+msgid "Connections"
+msgstr "Dikgokagano"
+
+msgid "Care and tools"
+msgstr "Tlhokomelo le didirisiwa"
+
+msgid "About"
+msgstr "Ka ga"
+
+msgid "Security"
+msgstr "Tshireletso"
+
+msgid "Processor"
+msgstr "Porosesa"
+
+msgid "Memory"
+msgstr "Memori"
+
+msgid "Free on the disk"
+msgstr "Sebaka se se seng mo disiking"
+
+msgid "Battery"
+msgstr "Betiri"
+
+msgid "Accessibility"
+msgstr "Phitlhelelo"
+
+msgid "Mouse and touchpad"
+msgstr "Mause le thachepete"
+
+msgid "Keyboard"
+msgstr "Khiiboto"
+
+msgid "Phones and devices"
+msgstr "Mefala le didirisiwa"
+
+msgid "Apps"
+msgstr "Di-app"
+
+msgid "Storage"
+msgstr "Polokelo"
+
+msgid "Resources"
+msgstr "Ditlamelo"
+
+msgid "Date and time"
+msgstr "Letlha le nako"
+
+msgid "Account"
+msgstr "Akhaonto"
+
+msgid "Privacy"
+msgstr "Bosephiri"
+
+msgid "Accent color"
+msgstr "Mmala wa kgatelelo"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Melaetsa e leta mo phaneleng. E e potlakileng e sa ntse e tlhaga."
+
+msgid "Show messages for"
+msgstr "Bontsha melaetsa sebaka sa"
+
+msgid "System sounds"
+msgstr "Medumo ya tsamaiso"
+
+msgid "Text size"
+msgstr "Bogolo jwa mokwalo"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Ya desekethopo, le ya mokwalo mo diporogerameng. Go godisa sengwe le sengwe, dirisa Sekirini."
+
+msgid "Pointer size"
+msgstr "Bogolo jwa sesupi"
+
+msgid "High contrast"
+msgstr "Pharologano e e kwa godimo"
+
+msgid "Click a screen to change it."
+msgstr "Tobetsa sekirini go se fetola."
+
+msgid "Use this screen"
+msgstr "Dirisa sekirini se"
+
+msgid "Resolution"
+msgstr "Resolušene"
+
+msgid "Rotation"
+msgstr "Go dikologa"
+
+msgid "Position"
+msgstr "Maemo"
+
+msgid "To the left"
+msgstr "Kwa molemeng"
+
+msgid "To the right"
+msgstr "Kwa mojeng"
+
+msgid "Mirror on every screen"
+msgstr "Bontsha se se tshwanang mo sekirining sengwe le sengwe"
+
+msgid "Keep these screens as they are?"
+msgstr "A o batla go tlogela disekirini di ntse jaana?"
+
+msgid "Keep"
+msgstr "Tlogela"
+
+msgid "Undo"
+msgstr "Dirolola"
+
+msgid "Play on"
+msgstr "Tshameka mo go"
+
+msgid "Listen with"
+msgstr "Reetsa ka"
+
+msgid "Microphone"
+msgstr "Maekorofounu"
+
+msgid "Volume of each app"
+msgstr "Modumo wa app nngwe le nngwe"
+
+msgid "Pointer speed"
+msgstr "Lebelo la sesupi"
+
+msgid "Left-handed"
+msgstr "Yo o dirisang molema"
+
+msgid "Natural scrolling"
+msgstr "Go sekerola ga tlholego"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Ka go sekerola ga tlholego, tsebe e latela menwana ya gago, jaaka mo mogaleng."
+
+msgid "Tap the touchpad to click"
+msgstr "Ama thachepete go tobetsa"
+
+msgid "Languages of the keyboard"
+msgstr "Dipuo tsa khiiboto"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space e fetola magareng ga tsona."
+
+msgid "Speed of a held key"
+msgstr "Lebelo la khii e e tshwerweng"
+
+msgid "Time until a held key repeats"
+msgstr "Nako pele ga khii e e tshwerweng e ipoeletsa"
+
+msgid "Connect my devices"
+msgstr "Golaganya didirisiwa tsa me"
+
+msgid "Pair, send files, find a phone"
+msgstr "Golaganya, romela difaele, batla mogala"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Tsenya KDE Connect mo mogaleng kgotsa mo khomphiuteng e nngwe, mo netewekeng e le nngwe. Melaetsa, difaele le mokwalo o o kopilweng di tla tsamaya magareng ga tsona, di sireleditswe ka khouto."
+
+msgid "Turn the screen off after"
+msgstr "Tima sekirini morago ga"
+
+msgid "Lock after"
+msgstr "Lotlela morago ga"
+
+msgid "Sleep after"
+msgstr "Robala morago ga"
+
+msgid "Never"
+msgstr "Le ka motlha"
+
+msgid "min"
+msgstr "mets"
+
+msgid "Web pages"
+msgstr "Ditsebe tsa webo"
+
+msgid "E-mail"
+msgstr "Imeile"
+
+msgid "Pictures"
+msgstr "Ditshwantsho"
+
+msgid "Video"
+msgstr "Bidio"
+
+msgid "Music"
+msgstr "Mmino"
+
+msgid "Text files"
+msgstr "Difaele tsa mokwalo"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Bula fa o tsena"
+
+msgid "Trash"
+msgstr "Motomo wa matlakala"
+
+msgid "Share resources by itself"
+msgstr "Abelana ditlamelo ka boyona"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "App e e kwa pele e tla pele, tse di fitlhegileng di a kata di bo di busetsa memori fa e tlhaela. Betiri e e kwa tlase e somarela maatla."
+
+msgid "All running programs"
+msgstr "Diporogerama tsotlhe tse di dirang"
+
+msgid "Set the clock from the internet"
+msgstr "Baakanya tshupanako ka inthanete"
+
+msgid "Time zone"
+msgstr "Karolo ya nako"
+
+msgid "Change the password"
+msgstr "Fetola phasewete"
+
+msgid "Remember recent files"
+msgstr "Gakologelwa difaele tsa bosheng"
+
+msgid "Remember what was copied"
+msgstr "Gakologelwa se se kopilweng"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Mo khomphiuteng eno fela. Go e tima go phimola le se se leng teng."
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Ga go ope mo netewekeng yo o fitlhelelang porogerama mo khomphiuteng eno, ntle le fa o bula phoroto ya yona."
+
+msgid "Computer"
+msgstr "Khomphiutha"
+
+msgid "Find a setting"
+msgstr "Batla thulaganyo"
+
+msgid "Wallpaper"
+msgstr "Setshwantsho sa lemorago"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Tlhopha setshwantsho"
+
+msgid "Font"
+msgstr "Fonto"
+
+msgid "Round corners"
+msgstr "Dikhutlo tse di kgolokwe"
+
+msgid "Solid bar and panels"
+msgstr "Bara le diphanele tse di sa bonatseng"
+
+msgid "Outline of the clock"
+msgstr "Mothalo o o dikologang tshupanako"
+
+msgid "Clock on the desktop"
+msgstr "Tshupanako mo desekethopong"
+
+msgid "12-hour clock"
+msgstr "Tshupanako ya diura di le 12"
+
+msgid "Date on the desktop"
+msgstr "Letlha mo desekethopong"
+
+msgid "Date on the bar"
+msgstr "Letlha mo bareng"
+
+msgid "Search"
+msgstr "Batla"
+
+msgid "More options"
+msgstr "Ditlhopho tse dingwe"
+
+msgid "Make your own form"
+msgstr "Itirele sebopego sa gago"
+
+msgid "Weekday"
+msgstr "Letsatsi la beke"
+
+msgid "Month"
+msgstr "Kgwedi"
+
+msgid "Year"
+msgstr "Ngwaga"
+
+msgid "Order"
+msgstr "Tatelano"
+
+msgid "Between them"
+msgstr "Magareng ga tsona"
+
+msgid "Two digits for days and months"
+msgstr "Dinomoro di le pedi tsa malatsi le dikgwedi"
+
+msgid "Seconds on the bar"
+msgstr "Metsotswana mo bareng"
+
+msgid "The week starts on"
+msgstr "Beke e simolola ka"
+
+msgid "Numbers of the weeks"
+msgstr "Dinomoro tsa dibeke"
+
+msgid "Years"
+msgstr "Dingwaga"
+
+msgid "When the lid closes"
+msgstr "Fa sekhurumelo se tswalwa"
+
+msgid "The power button"
+msgstr "Konopo ya motlakase"
+
+msgid "Magnifier"
+msgstr "Segodisi"
+
+msgid "Delete trash after 30 days"
+msgstr "Phimola matlakala morago ga malatsi a le 30"
+
+msgid "Variable refresh rate"
+msgstr "Kelo e e fetogang ya go ntšhwafatsa sekirini"
+
+msgid "HDR from the next login"
+msgstr "HDR go simolola ka go tsena mo go latelang"
+
+msgid "Log me in without a password"
+msgstr "Ntsenye kwa ntle ga phasewete"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Fela morago ga go tshubiwa ga khomphiutha. Mongwe le mongwe yo o e tshubang a ka bala difaele tsa gago."
+
+msgid "Other people"
+msgstr "Batho ba bangwe"
+
+msgid "My picture"
+msgstr "Setshwantsho sa me"
+
+msgid "Back to the usual look"
+msgstr "Boela kwa tebegong e e tlwaelegileng"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Mebala, setshwantsho sa lemorago, bara, tshupanako le difensetere di boela kwa di neng di ntse ka teng ka letsatsi la ntlha."
+
+msgid "Pointer color"
+msgstr "Mmala wa sesupi"
+
+msgid "Hue"
+msgstr "Mofuta wa mmala"
+
+msgid "Saturation"
+msgstr "Bogale jwa mmala"
+
+msgid "Lightness"
+msgstr "Lesedi la mmala"
+
+msgid "Color code"
+msgstr "Khouto ya mmala"
+
+msgid "Multitasking"
+msgstr "Go dira ditiro di le dintsi"
+
+msgid "Arrange windows"
+msgstr "Rulaganya difensetere"
+
+msgid "Freely"
+msgstr "Ka kgololesego"
+
+msgid "In halves"
+msgstr "Ka dihalofo"
+
+msgid "One large"
+msgstr "E le nngwe e kgolo"
+
+msgid "Gap between windows"
+msgstr "Sebaka magareng ga difensetere"
+
+msgid "Solidity of other windows"
+msgstr "Go sa bonatse ga difensetere tse dingwe"
+
+msgid "Colored frame"
+msgstr "Foreimi e e mmala"
+
+msgid "Number of workspaces"
+msgstr "Palo ya mafelo a tiro"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T e fetola se. Super+dikhii tsa metsu di sutisa fensetere e e rulagantsweng, Super+F e e kokobatsa."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S e beela fensetere kwa thoko, Super+S e e tlisa kwa lefelong lengwe le lengwe la tiro e bo e e fitlha gape."
+
+msgid "Each screen has its own workspaces"
+msgstr "Sekirini sengwe le sengwe se na le mafelo a sona a tiro"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Go fetoga fela sekirini se se nang le sesupi. Super+` e ya kwa sekirining se se latelang, Super+O e romela fensetere koo."
+
+msgid "Made by"
+msgstr "E dirilwe ke"
+
+msgid "Desktop"
+msgstr "Desekethopo"
+
+msgid "One color"
+msgstr "Mmala o le mongwe"
+
+msgid "Background color"
+msgstr "Mmala wa lemorago"
+
+msgid "How the picture fits"
+msgstr "Ka fa setshwantsho se lekanang ka teng"
+
+msgid "Fills the screen"
+msgstr "Se tlatsa sekirini"
+
+msgid "Seen as a whole"
+msgstr "Se bonala sotlhe"
+
+msgid "Darker"
+msgstr "Lefifi go feta"
+
+msgid "Next picture after"
+msgstr "Setshwantsho se se latelang morago ga"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Ditshwantsho di tswa mo foldareng ya setshwantsho sa gago."
+
+msgid "Icons on the desktop"
+msgstr "Matshwao mo desekethopong"
+
+msgid "Hidden"
+msgstr "E fitlhilwe"
+
+msgid "Home folder"
+msgstr "Foldara ya gae"
+
+msgid "Open"
+msgstr "Bula"
+
+msgid "Open with another app"
+msgstr "Bula ka app e nngwe"
+
+msgid "Trust it and open"
+msgstr "E tshepe o bo o e bule"
+
+msgid "Rename"
+msgstr "Fetola leina"
+
+msgid "Move to trash"
+msgstr "Isa kwa motomong"
+
+msgid "Empty the trash"
+msgstr "Tlhatlhamolola motomo"
+
+msgid "Eject"
+msgstr "Ntsha"
+
+msgid "Properties"
+msgstr "Dintlha"
+
+msgid "Use the icons of Xfce"
+msgstr "Dirisa matshwao a Xfce"
+
+msgid "Small"
+msgstr "E nnye"
+
+msgid "Medium"
+msgstr "E e magareng"
+
+msgid "Large"
+msgstr "E kgolo"
+
+msgid "Bar"
+msgstr "Bara"
+
+msgid "Edge of the screen"
+msgstr "Ntlha ya sekirini"
+
+msgid "Below"
+msgstr "Kwa tlase"
+
+msgid "Above"
+msgstr "Kwa godimo"
+
+msgid "Apps on the bar"
+msgstr "Di-app mo bareng"
+
+msgid "At the start"
+msgstr "Kwa tshimologong"
+
+msgid "In the middle"
+msgstr "Mo gare"
+
+msgid "Hide the bar"
+msgstr "Fitlha bara"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Isa sesupi kwa ntlheng ya sekirini, mme e tla boa."
+
+msgid "Names of the windows"
+msgstr "Maina a difensetere"
+
+msgid "Date"
+msgstr "Letlha"
+
+msgid "Battery in percent"
+msgstr "Betiri ka diperesente"
+
+msgid "Buttons of the windows"
+msgstr "Dikonopo tsa difensetere"
+
+msgid "Left"
+msgstr "Molema"
+
+msgid "Right"
+msgstr "Moja"
+
+msgid "Shadows"
+msgstr "Meriti"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Tlatsa halofo fa e gogelwa kwa ntlheng"
+
+msgid "The keyboard follows the pointer"
+msgstr "Khiiboto e latela sesupi"
+
+msgid "A new window opens"
+msgstr "Fensetere e ntšhwa e bulega"
+
+msgid "In steps"
+msgstr "Ka dikgato"
+
+msgid "Where there is room"
+msgstr "Fa go nang le sebaka teng"
+
+msgid "At the pointer"
+msgstr "Fa sesuping"
+
+msgid "Corner for messages"
+msgstr "Khutlo ya melaetsa"
+
+msgid "Speed of the wheel"
+msgstr "Lebelo la leotwana"
+
+msgid "Faster when moved quickly"
+msgstr "Bofefo go feta fa le dikolosiwa ka bonako"
+
+msgid "Time for a double click"
+msgstr "Nako ya go tobetsa gabedi"
+
+msgid "Touchpad rests while typing"
+msgstr "Thachepete e a ikhutsa fa o ntse o kwala"
+
+msgid "Both buttons are the middle one"
+msgstr "Dikonopo tsoopedi mmogo ke ya mo gare"
+
+msgid "Number keys on after login"
+msgstr "Dikhii tsa dinomoro di bereka fa o sena go tsena"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock ke"
+
+msgid "Change the language with"
+msgstr "Fetola puo ka"
+
+msgid "Shortcuts"
+msgstr "Dikgaoletso"
+
+msgid "Choose a program for each of these keys."
+msgstr "Tlhopha porogerama ya nngwe le nngwe ya dikhii tse."
+
+msgid "Windows"
+msgstr "Difensetere"
+
+msgid "Workspaces and screens"
+msgstr "Mafelo a tiro le disekirini"
+
+msgid "Fill the screen, or hide"
+msgstr "Tlatsa sekirini, kgotsa fitlha"
+
+msgid "Go to the window beside"
+msgstr "Ya kwa fensetereng e e fa thoko"
+
+msgid "Go to a workspace"
+msgstr "Ya kwa lefelong la tiro"
+
+msgid "Take the window to a workspace"
+msgstr "Isa fensetere kwa lefelong la tiro"
+
+msgid "Go to the next screen"
+msgstr "Ya kwa sekirining se se latelang"
+
+msgid "Send the window to the next screen"
+msgstr "Romela fensetere kwa sekirining se se latelang"
+
+msgid "Nothing"
+msgstr "Sepe"
+
+msgid "Warmth"
+msgstr "Bothitho jwa mmala"
+
+msgid "Night light in the evening"
+msgstr "Lesedi la bosigo mo maitseboeng"
+
+msgid "Dark mode in the evening"
+msgstr "Mokgwa o o lefifi mo maitseboeng"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Maitseboa a simolola ka 18:00 go fitlha ka 6:00."
+
+msgid "Name of this computer"
+msgstr "Leina la khomphiutha eno"
+
+msgid "Stage"
+msgstr "Serala"
+
+msgid "Picture held"
+msgstr "Setshwantsho se emisitswe"
+
+msgid "Swap two screens"
+msgstr "Ananya disekirini di le pedi"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Serala ke sekirini se batho ba bangwe ba se lebang. Bara, matshwao le melaetsa ga di tlhage mo go sona, mme setshwantsho sa sona se ka ema."
+
+msgid "Dark mode"
+msgstr "Mokgwa o o lefifi"
+
+msgid "On"
+msgstr "E tshubilwe"
+
+msgid "Off"
+msgstr "E timilwe"
+
+msgid "Language"
+msgstr "Puo"
+
+msgid "Screenshot"
+msgstr "Setshwantsho sa sekirini"
+
+msgid "Volume"
+msgstr "Modumo"
+
+msgid "Lock"
+msgstr "Lotlela"
+
+msgid "Brightness"
+msgstr "Phatsimo"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ga e yo"
+
+msgid "Power"
+msgstr "Maatla"
+
+msgid "Saving"
+msgstr "Go somarela"
+
+msgid "Balanced"
+msgstr "E e lekalekanang"
+
+msgid "Fast"
+msgstr "Bofefo"
+
+msgid "Just closed"
+msgstr "E sa tswa go tswalwa"
+
+msgid "Timer"
+msgstr "Sebala-nako"
+
+msgid "Focus"
+msgstr "Tsepamo ya mogopolo"
+
+msgid "It counts down on the bar"
+msgstr "E balela kwa tlase mo bareng"
+
+msgid "Time is up"
+msgstr "Nako e fedile"
+
+msgid "Keep these programs as a nest"
+msgstr "Boloka diporogerama tse jaaka setlhopha"
+
+msgid "Try it out without installing it"
+msgstr "E leke kwa ntle ga go e tsenya"
+
+msgid "Animations"
+msgstr "Ditshwantsho tse di tshelang"
+
+msgid "Night light"
+msgstr "Lesedi la bosigo"
+
+msgid "Health"
+msgstr "Boitekanelo"
+
+msgid "Record"
+msgstr "Gatisa"
+
+msgid "Stop"
+msgstr "Emisa"
+
+msgid "Copy text"
+msgstr "Kopa mokwalo"
+
+msgid "The battery is almost empty"
+msgstr "Betiri e gaufi le go fela"
+
+msgid "Plug the computer in soon."
+msgstr "Tsenya khomphiutha mo motlakaseng ka bonako."
+
+msgid "Guest"
+msgstr "Moeng"
+
+msgid "No password needed"
+msgstr "Ga go tlhokege phasewete"
+
+msgid "Password"
+msgstr "Phasewete"
+
+msgid "Unlock"
+msgstr "Lotlolola"
+
+msgid "Log in"
+msgstr "Tsena"
+
+msgid "Good morning"
+msgstr "Dumela, o tsogile jang"
+
+msgid "Good afternoon"
+msgstr "Dumela, o tlhotse jang"
+
+msgid "Good evening"
+msgstr "Dumela, maitseboa a mantle"
+
+msgid "AI programs"
+msgstr "Diporogerama tsa AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Letla diporogerama tsa AI go laola khomphiutha eno"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Di gokagana ka MCP. Fa o sa dumele, ga di kake tsa fetola sepe."
+
+msgid "Copy the connection"
+msgstr "Kopa kgokagano"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "E mametlelele mo dithulaganyong tsa MCP tsa porogerama ya gago ya AI."
+
+msgid "What it may do by itself"
+msgstr "Se e ka se dirang ka boyona"
+
+msgid "Stop it now"
+msgstr "E emise jaanong"
+
+msgid "Ask first"
+msgstr "Botsa pele"
+
+msgid "It asks you before everything that it does."
+msgstr "E go botsa pele ga sengwe le sengwe se e se dirang."
+
+msgid "Helper"
+msgstr "Mothusi"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "E dirisa desekethopo ka boyona, mme e botsa pele e tsenya sengwe."
+
+msgid "Automatic"
+msgstr "Ka boyona"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Gape e tsenya le go ntšhwafatsa ka boyona. E botsa ka metlha pele e tlosa sengwe."
+
+msgid "Until {}."
+msgstr "Go fitlha ka {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock e tshubilwe"
+
+msgid "Notifications"
+msgstr "Dikitsiso"
+
+msgid "Airplane mode"
+msgstr "Mokgwa wa sefofane"
+
+msgid "Do not disturb"
+msgstr "O se ka wa tshwenya"
+
+msgid "No notifications"
+msgstr "Ga go dikitsiso"
+
+msgid "Checking…"
+msgstr "E a tlhola…"
+
+msgid "Same as now"
+msgstr "Go tshwana le jaanong"
+
+msgid "This file cannot be shown here"
+msgstr "Faele e ga e kake ya bontshiwa fano"
+
+msgid "The password is wrong. Try again."
+msgstr "Phasewete e fosagetse. Leka gape."
+
+msgid "Apps change after you log in again"
+msgstr "Di-app di fetoga fa o sena go tsena gape"
+
+msgid "New window"
+msgstr "Fensetere e ntšhwa"
+
+msgid "Keep on the bar"
+msgstr "E tlogele mo bareng"
+
+msgid "Remove from the bar"
+msgstr "E tlose mo bareng"
+
+msgid "Close"
+msgstr "Tswala"
+
+msgid "No open windows"
+msgstr "Ga go difensetere tse di butsweng"
+
+msgid "Settings"
+msgstr "Dithulaganyo"
+
+msgid "Size of everything on the screen"
+msgstr "Bogolo jwa sengwe le sengwe mo sekirining"
+
+msgid "Printers"
+msgstr "Digatisi"
+
+msgid "Files"
+msgstr "Difaele"
+
+msgid "Updates"
+msgstr "Dintšhwafatso"
+
+msgid "Copy"
+msgstr "Kopa"
+
+msgid "Only in this version"
+msgstr "Mo mofuteng ono fela"
+
+msgid "Only in the file of today"
+msgstr "Mo faeleng ya gompieno fela"
+
+msgid "Font of titles"
+msgstr "Fonto ya ditlhogo"
+
+msgid "Font of documents"
+msgstr "Fonto ya ditokomane"
+
+msgid "Font of code and the terminal"
+msgstr "Fonto ya khouto le theminale"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Theminale e e butsweng e boloka fonto ya yona go fitlha o bula e ntšhwa."
+
+msgid "As in the interface"
+msgstr "Jaaka mo sebopegong sa desekethopo"
+
+msgid "Smooth letters"
+msgstr "Ditlhaka tse di boreledi"
+
+msgid "In gray"
+msgstr "Ka bosetlha"
+
+msgid "In color"
+msgstr "Ka mebala"
+
+msgid "Fit letters to the pixels"
+msgstr "Lekanya ditlhaka le diphikisele"
+
+msgid "Slightly"
+msgstr "Go le gonnye"
+
+msgid "Fully"
+msgstr "Ka botlalo"
+
+msgid "Order of the colors in a pixel"
+msgstr "Tatelano ya mebala mo phikiseleng"
+
+msgid "Kind of movement"
+msgstr "Mofuta wa motsamao"
+
+msgid "Calm"
+msgstr "O o iketlileng"
+
+msgid "Usual"
+msgstr "O o tlwaelegileng"
+
+msgid "Lively"
+msgstr "O o matlhagatlhaga"
+
+msgid "Speed of movement"
+msgstr "Lebelo la motsamao"
+
+msgid "Icons"
+msgstr "Matshwao"
+
+msgid "Shape of the pointer"
+msgstr "Sebopego sa sesupi"
+
+msgid "Look of programs"
+msgstr "Tebego ya diporogerama"
+
+msgid "Add from a file"
+msgstr "Tsenya go tswa mo faeleng"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Matshwao, disupi le ditebego tsa diporogerama, di phuthetswe jaaka tar kgotsa zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Ga go sepe mo faeleng e se se ka tsenngwang"
+
+msgid "Stretched"
+msgstr "Se gogilwe"
+
+msgid "Side by side"
+msgstr "Se bapile le se sengwe"
+
+msgid "Across all screens"
+msgstr "Go kgabaganya disekirini tsotlhe"
+
+msgid "Into a second color"
+msgstr "Go ya kwa mmaleng wa bobedi"
+
+msgid "Second color"
+msgstr "Mmala wa bobedi"
+
+msgid "In random order"
+msgstr "Ka tatelano e e sa rulaganngwang"
+
+msgid "Another picture in the evening"
+msgstr "Setshwantsho se sengwe mo maitseboeng"
+
+msgid "For the screen"
+msgstr "Sa sekirini"
+
+msgid "All"
+msgstr "Tsotlhe"
+
+msgid "As on all"
+msgstr "Jaaka mo go tsotlhe"
+
+msgid "Save this look as a file"
+msgstr "Boloka tebego e jaaka faele"
+
+msgid "Take a look from a file"
+msgstr "Tsaya tebego mo faeleng"
+
+msgid "Stay awake"
+msgstr "Nna o ntse o tshubilwe"
+
+msgid "Dim the screen after"
+msgstr "Fokotsa lesedi la sekirini morago ga"
+
+msgid "When nobody is there"
+msgstr "Fa go se ope"
+
+msgid "Plugged in"
+msgstr "Mo motlakaseng"
+
+msgid "On battery"
+msgstr "Ka betiri"
+
+msgid "When the battery is almost empty"
+msgstr "Fa betiri e le gaufi le go fela"
+
+msgid "Hibernate"
+msgstr "Robala go ya go ile"
+
+msgid "Sleep, then hibernate"
+msgstr "Robala, morago o robale go ya go ile"
+
+msgid "Keyboard light"
+msgstr "Lesedi la khiiboto"
+
+msgid "Programs in the background"
+msgstr "Diporogerama tse di dirang kwa morago"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Diporogerama jaaka tsa dipuisano di bontsha fano gore di a dira. Tse di se nang sebaka di kwa morago ga motsu."
+
+msgid "Where each sign stands"
+msgstr "Kwa letshwao lengwe le lengwe le nnang teng"
+
+msgid "On the bar"
+msgstr "Mo bareng"
+
+msgid "Behind the arrow"
+msgstr "Kwa morago ga motsu"
+
+msgid "No program shows a sign now"
+msgstr "Ga go porogerama e e bontshang letshwao jaanong"
+
+msgid "This program does not answer"
+msgstr "Porogerama e ga e arabe"
+
+msgid "There is nothing in this menu"
+msgstr "Ga go sepe mo mmenyung o"
+
+msgid "Places"
+msgstr "Mafelo"
+
+msgid "Recent files"
+msgstr "Difaele tsa bosheng"
+
+msgid "Clear this list"
+msgstr "Phimola lenaane le"
+
+msgid "Nothing here yet"
+msgstr "Ga go ise go nne sepe fano"
+
+msgid "New"
+msgstr "E ntšhwa"
+
+msgid "Add to favorites"
+msgstr "Tsenya mo go tse di ratwang"
+
+msgid "Remove from favorites"
+msgstr "Tlosa mo go tse di ratwang"
+
+msgid "Put on the desktop"
+msgstr "Baya mo desekethopong"
+
+msgid "No longer open at login"
+msgstr "O se ka wa tlhola o bula fa ke tsena"
+
+msgid "Hide from the menu"
+msgstr "Fitlha mo mmenyung"
+
+msgid "Show in the menu"
+msgstr "Bontsha mo mmenyung"
+
+msgid "Hidden apps"
+msgstr "Di-app tse di fitlhilweng"
+
+msgid "Remove this app"
+msgstr "Tlosa app e"
+
+msgid "Open with the other graphics card"
+msgstr "Bula ka karata e nngwe ya ditshwantsho"
+
+msgid "Name"
+msgstr "Leina"
+
+msgid "Icon"
+msgstr "Letshwao"
+
+msgid "Command"
+msgstr "Taelo"
+
+msgid "Category"
+msgstr "Setlhopha"
+
+msgid "Save"
+msgstr "Boloka"
+
+msgid "Undo all changes"
+msgstr "Dirolola diphetogo tsotlhe"
+
+msgid "Run a command"
+msgstr "Diragatsa taelo"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab e a e feleletsa, Ctrl+Enter e e diragatsa mo theminaleng."
+
+msgid "There is no program “{}”."
+msgstr "Ga go na porogerama ya “{}”."
+
+msgid "Show in its folder"
+msgstr "Bontsha mo foldareng ya yona"
+
+msgid "Open with {}"
+msgstr "Bula ka {}"
+
+msgid "Remove from this list"
+msgstr "Tlosa mo lenaaneng le"
+
+msgid "Width of the start menu"
+msgstr "Bophara jwa mmenyu wa go simolola"
+
+msgid "Height of the start menu"
+msgstr "Bogodimo jwa mmenyu wa go simolola"
+
+msgid "Columns in the start menu"
+msgstr "Dikholomo mo mmenyung wa go simolola"
+
+msgid "Icons in the start menu"
+msgstr "Matshwao mo mmenyung wa go simolola"
+
+msgid "Most used apps first"
+msgstr "Di-app tse di dirisiwang thata pele"
+
+msgid "Favorites in the start menu"
+msgstr "Tse di ratwang mo mmenyung wa go simolola"
+
+msgid "Categories in the start menu"
+msgstr "Ditlhopha mo mmenyung wa go simolola"
+
+msgid "Places in the start menu"
+msgstr "Mafelo mo mmenyung wa go simolola"
+
+msgid "Recent files in the start menu"
+msgstr "Difaele tsa bosheng mo mmenyung wa go simolola"
+
+msgid "Title bars"
+msgstr "Dibara tsa ditlhogo"
+
+msgid "Workspaces"
+msgstr "Mafelo a tiro"
+
+msgid "Corners and gestures"
+msgstr "Dikhutlo le metsamao ya menwana"
+
+msgid "Order of the buttons"
+msgstr "Tatelano ya dikonopo"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Tlhopha konopo, o bo o e sutisa ka metsu kgotsa o e tlose."
+
+msgid "Double click on the title"
+msgstr "Go tobetsa gabedi mo setlhogong"
+
+msgid "Middle click on the title"
+msgstr "Go tobetsa ka konopo ya mo gare mo setlhogong"
+
+msgid "Right click on the title"
+msgstr "Go tobetsa ka moja mo setlhogong"
+
+msgid "Wheel on the title"
+msgstr "Leotwana mo setlhogong"
+
+msgid "Fill the screen"
+msgstr "Tlatsa sekirini"
+
+msgid "Roll up"
+msgstr "Mena go ya kwa godimo"
+
+msgid "Minimize"
+msgstr "Fokotsa"
+
+msgid "Behind the others"
+msgstr "Kwa morago ga tse dingwe"
+
+msgid "Always on top"
+msgstr "Kwa godimo ka metlha"
+
+msgid "On all workspaces"
+msgstr "Mo mafelong otlhe a tiro"
+
+msgid "Menu of the window"
+msgstr "Mmenyu wa fensetere"
+
+msgid "Move"
+msgstr "Sutisa"
+
+msgid "Change the size"
+msgstr "Fetola bogolo"
+
+msgid "To another workspace"
+msgstr "Kwa lefelong le lengwe la tiro"
+
+msgid "To the next screen"
+msgstr "Kwa sekirining se se latelang"
+
+msgid "Icon of the program"
+msgstr "Letshwao la porogerama"
+
+msgid "Key for moving a window anywhere"
+msgstr "Khii ya go sutisa fensetere gongwe le gongwe"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "E tshware o bo o goga: konopo ya molema e sutisa fensetere, ya moja e fetola bogolo jwa yona."
+
+msgid "Width of the edge for resizing"
+msgstr "Bophara jwa ntlha ya go fetola bogolo"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Diporogerama ga di kake tsa tla kwa pele ka botsona"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Bara e bontsha gore ke fensetere efe e e go batlang."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab e bontsha"
+
+msgid "As a list"
+msgstr "Jaaka lenaane"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab e tsamaya mo mafelong otlhe a tiro"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab e nna mo sekirining se"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab e tlhaga morago ga"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Difensetere tsa lefelo leno la tiro fela mo bareng"
+
+msgid "Names of the workspaces"
+msgstr "Maina a mafelo a tiro"
+
+msgid "The first one comes after the last"
+msgstr "La ntlha le tla morago ga la bofelo"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Gogela fensetere kwa thoko go fetola lefelo la tiro"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Tshwara fensetere kwa ntlheng ya molema kgotsa ya moja ya sekirini go le gonnye."
+
+msgid "The corners of the screen do something"
+msgstr "Dikhutlo tsa sekirini di dira sengwe"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Isa sesupi mo khutlong. Ga go diragale sepe fa porogerama e tladitse sekirini."
+
+msgid "Corner"
+msgstr "Khutlo"
+
+msgid "The pointer waits in the corner for"
+msgstr "Sesupi se leta mo khutlong"
+
+msgid "Gestures on the touchpad"
+msgstr "Metsamao ya menwana mo thachepeteng"
+
+msgid "What the fingers do"
+msgstr "Se menwana e se dirang"
+
+msgid "Swipe left"
+msgstr "Gogela kwa molemeng"
+
+msgid "Swipe right"
+msgstr "Gogela kwa mojeng"
+
+msgid "Swipe up"
+msgstr "Gogela kwa godimo"
+
+msgid "Swipe down"
+msgstr "Gogela kwa tlase"
+
+msgid "Pinch together"
+msgstr "Kopanya menwana"
+
+msgid "Spread apart"
+msgstr "Katoganya menwana"
+
+msgid "Rest and hold"
+msgstr "Baya o bo o tshware"
+
+msgid "Edge of the touchscreen"
+msgstr "Ntlha ya sekirini se se amiwang"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Goga ka monwana o le mongwe go tswa kwa ntlheng go ya mo teng ga sekirini."
+
+msgid "Show the desktop"
+msgstr "Bontsha desekethopo"
+
+msgid "Next workspace"
+msgstr "Lefelo la tiro le le latelang"
+
+msgid "Previous workspace"
+msgstr "Lefelo la tiro le le fetileng"
+
+msgid "Add a workspace"
+msgstr "Tsenya lefelo la tiro"
+
+msgid "Remove this workspace"
+msgstr "Tlosa lefelo leno la tiro"
+
+msgid "Sticky keys"
+msgstr "Dikhii tse di ngaparelang"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt le khii ya Windows di dira le khii e e latelang fa o sena go di tobetsa gangwe. Go tobetsa gabedi go a di lotlela, ga boraro go a di golola."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Botsa fa Shift e sena go tobediwa gatlhano"
+
+msgid "Turn on sticky keys?"
+msgstr "A o batla go tshuba dikhii tse di ngaparelang?"
+
+msgid "Turn on"
+msgstr "Tshuba"
+
+msgid "Not now"
+msgstr "E seng jaanong"
+
+msgid "Do not ask again"
+msgstr "O se ka wa tlhola o botsa"
+
+msgid "Slow keys"
+msgstr "Dikhii tse di bonya"
+
+msgid "Hold each key for"
+msgstr "Tshwara khii nngwe le nngwe"
+
+msgid "Ignore repeated presses"
+msgstr "Itlhokomolose ditobetso tse di boelediwang"
+
+msgid "Ignore the same key for"
+msgstr "Itlhokomolose khii e le nngwe"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Bontsha fa Caps Lock kgotsa Num Lock e fetoga"
+
+msgid "Sounds for these keys"
+msgstr "Medumo ya dikhii tse"
+
+msgid "Move the pointer with the number pad"
+msgstr "Sutisa sesupi ka dikhii tsa dinomoro"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Fa Num Lock e timilwe: 5 e a tobetsa, + e tobetsa gabedi, 0 e a tshwara mme . e a golola. / * - di tlhopha konopo ya molema, ya mo gare kgotsa ya moja."
+
+msgid "Speed with the number pad"
+msgstr "Lebelo ka dikhii tsa dinomoro"
+
+msgid "Time until full speed"
+msgstr "Nako go fitlha lebelo le felela"
+
+msgid "Click by resting the pointer"
+msgstr "Tobetsa ka go emisa sesupi"
+
+msgid "Rest before the click"
+msgstr "Go ema pele ga go tobetsa"
+
+msgid "Right click by holding the left button"
+msgstr "Go tobetsa ka moja ka go tshwara konopo ya molema"
+
+msgid "Hold the button for"
+msgstr "Tshwara konopo"
+
+msgid "Flash instead of a sound"
+msgstr "Go benya boemong jwa modumo"
+
+msgid "Window title"
+msgstr "Setlhogo sa fensetere"
+
+msgid "Whole screen"
+msgstr "Sekirini sotlhe"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl e bontsha fa sesupi se leng teng"
+
+msgid "Magnify more or less"
+msgstr "Godisa go feta kgotsa fokotsa"
+
+msgid "Magnification"
+msgstr "Kgodiso"
+
+msgid "It magnifies"
+msgstr "E godisa"
+
+msgid "Around the pointer"
+msgstr "Go dikologa sesupi"
+
+msgid "Follow what is typed"
+msgstr "Latela se se kwalwang"
+
+msgid "Click"
+msgstr "Tobetsa"
+
+msgid "Double click"
+msgstr "Tobetsa gabedi"
+
+msgid "Right click"
+msgstr "Tobetsa ka moja"
+
+msgid "Drag"
+msgstr "Goga"
+
+msgid "To another corner"
+msgstr "Kwa khutlong e nngwe"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Neteweke ya mogala"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Data ya mogala"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Didirisiwa tse dingwe di tsena mo inthaneteng ka khomphiutha eno. Ka nako eo e tswa mo netewekeng ya yona ya Wi-Fi."
+
+msgid "Connect"
+msgstr "Gokaganya"
+
+msgid "Disconnect"
+msgstr "Kgaola kgokagano"
+
+msgid "Forget"
+msgstr "Lebala"
+
+msgid "Connecting…"
+msgstr "E a gokagana…"
+
+msgid "Almost there…"
+msgstr "E gaufi le go fetsa…"
+
+msgid "Hidden network"
+msgstr "Neteweke e e fitlhegileng"
+
+msgid "Name of the network"
+msgstr "Leina la neteweke"
+
+msgid "Search again"
+msgstr "Batla gape"
+
+msgid "Searching…"
+msgstr "E a batla…"
+
+msgid "No internet"
+msgstr "Ga go inthanete"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Khomphiutha eno e gokagane, mme neteweke ga e fitlhelele inthanete."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Neteweke e e batla gore o tsene mo tsebeng ya webo pele."
+
+msgid "Open the login page"
+msgstr "Bula tsebe ya go tsena"
+
+msgid "Saved"
+msgstr "E bolokilwe"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Neteweke e ga e na phasewete. Ba bangwe ba ba gaufi ba ka kgona go bala se se romelwang."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Neteweke e e tlhoka akhaonto ya khampani kgotsa ya sekolo. E tsenye mo dintlheng tsa neteweke."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Tshireletso ya neteweke e e tsofetse e bile go bonolo go e roba. E ka baakanngwa fela mo dintlheng tsa neteweke."
+
+msgid "Network details"
+msgstr "Dintlha tsa neteweke"
+
+msgid "The connection did not work. Try again."
+msgstr "Kgokagano ga e a atlega. Leka gape."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Neteweke e ganne khomphiutha eno. Phasewete e ka tswa e fosagetse, kgotsa neteweke e kgakala thata."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Neteweke ga e arabe. Go simolola raotara ya yona gape go ka thusa."
+
+msgid "This network is not nearby any more."
+msgstr "Neteweke e ga e tlhole e le gaufi."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Ga o a letlelelwa go fetola se. Botsa motho yo o tlhokomelang khomphiutha eno."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Tirelo ya neteweke ga e arabe. Leka gape morago ga nakwana."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Dineteweke ga di kake tsa tlhophiwa fano, ka gonne NetworkManager ga e dire mo khomphiuteng eno."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Khomphiutha eno ga e na Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Khii kgotsa switšhi mo khomphiuteng e timile Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Phasewete e na le bonnye ditlhaka di le 8."
+
+msgid "No cable"
+msgstr "Ga go mogala"
+
+msgid "All networks"
+msgstr "Dineteweke tsotlhe"
+
+msgid "No networks nearby"
+msgstr "Ga go dineteweke tse di gaufi"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN e e kopa phasewete ya yona ka tsela e e sa kakeng ya bontshiwa fano. Boloka phasewete mo dintlheng tsa neteweke, morago o tshube VPN gape."
+
+msgid "Private key"
+msgstr "Khii ya sephiri"
+
+msgid "Password of the certificate"
+msgstr "Phasewete ya setifikeiti"
+
+msgid "Show the password"
+msgstr "Bontsha phasewete"
+
+msgid "Cancel"
+msgstr "Khansela"
+
+msgid "Back"
+msgstr "Morago"
+
+msgid "My shortcuts"
+msgstr "Dikgaoletso tsa me"
+
+msgid "New shortcut"
+msgstr "Kgaoletso e ntšhwa"
+
+msgid "Press the new keys"
+msgstr "Tobetsa dikhii tse dintšhwa"
+
+msgid "Esc cancels."
+msgstr "Esc e a khansela."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Tlhopha dikhii tse di tshwarwang fano, morago o tobetse ya bofelo."
+
+msgid "Used by: {}"
+msgstr "E dirisiwa ke: {}"
+
+msgid "Take over"
+msgstr "E tseye"
+
+msgid "Other keys"
+msgstr "Dikhii tse dingwe"
+
+msgid "Use anyway"
+msgstr "Dirisa le fa go ntse jalo"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Di-app di le dintsi di dirisa dikhii tse ka botsona. Ga di tlhole di di bona."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Khii e ke ya go kwala. Tshwara Ctrl, Alt kgotsa Super mmogo le yona."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 go ya kwa F12 ke tsa tsamaiso ka boyona. Ke tsela ya go tswa fa sekirini se kgaratlhegile."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Dikhii tse di fetola puo ya khiiboto. Tsebe ya Khiiboto e na le tse dingwe tsa seo."
+
+msgid "Change"
+msgstr "Fetola"
+
+msgid "Remove"
+msgstr "Tlosa"
+
+msgid "Add other keys"
+msgstr "Tsenya dikhii tse dingwe"
+
+msgid "Set back to"
+msgstr "Busetsa kwa go"
+
+msgid "Set all shortcuts back"
+msgstr "Busetsa dikgaoletso tsotlhe"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Dikhii tsa desekethopo di tla nna jaaka ka letsatsi la ntlha. Dikgaoletso tsa me di nna teng fa dikhii tsa tsona di gololesegile."
+
+msgid "Open an app"
+msgstr "Bula app"
+
+msgid "Open a page or turn a switch"
+msgstr "Bula tsebe kgotsa fetola switšhi"
+
+msgid "Such as: firefox --private-window"
+msgstr "Jaaka: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Ga go na porogerama e e ntseng jalo mo khomphiuteng eno."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Faele ~/.config/labwc/rc.xml ke ya gago, ka jalo diphetogo tse di dirwang fano ga di na maduo."
+
+msgid "Louder"
+msgstr "Godisa modumo"
+
+msgid "Quieter"
+msgstr "Fokotsa modumo"
+
+msgid "Sound off or on"
+msgstr "Tima kgotsa tshuba modumo"
+
+msgid "Play or pause"
+msgstr "Tshameka kgotsa emisa"
+
+msgid "Pause"
+msgstr "Emisa go le gonnye"
+
+msgid "Next track"
+msgstr "Pina e e latelang"
+
+msgid "Previous track"
+msgstr "Pina e e fetileng"
+
+msgid "Brighter screen"
+msgstr "Oketsa phatsimo ya sekirini"
+
+msgid "Darker screen"
+msgstr "Fokotsa phatsimo ya sekirini"
+
+msgid "Previous window"
+msgstr "Fensetere e e fetileng"
+
+msgid "Screenshot of the whole screen"
+msgstr "Setshwantsho sa sekirini sotlhe"
+
+msgid "Show the window put aside"
+msgstr "Bontsha fensetere e e beetsweng kwa thoko"
+
+msgid "Calculator"
+msgstr "Khalekhuleita"
+
+msgid "Documents"
+msgstr "Ditokomane"
+
+msgid "Spreadsheets"
+msgstr "Dispretšhiti"
+
+msgid "Presentations"
+msgstr "Ditlhagiso"
+
+msgid "Source code"
+msgstr "Khouto ya motswedi"
+
+msgid "Files open with"
+msgstr "Difaele di bulwa ka"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Tse di simolola fa o tsena. Tima tse o sa di tlhokeng: khomphiutha e tla ipaakanya ka bonako."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Desekethopo e dira se ka boyona, ka jalo e nna e timilwe"
+
+msgid "From the system"
+msgstr "Go tswa mo tsamaisong"
+
+msgid "Wait before it starts"
+msgstr "Leta pele e simolola"
+
+msgid "Start now"
+msgstr "Simolola jaanong"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Se se tsentsweng"
+
+msgid "When a USB drive comes"
+msgstr "Fa USB e tsenngwa"
+
+msgid "When a memory card comes"
+msgstr "Fa karata ya memori e tsenngwa"
+
+msgid "When a disc comes"
+msgstr "Fa disiki e tsenngwa"
+
+msgid "When a camera comes"
+msgstr "Fa khamera e tsenngwa"
+
+msgid "When a phone or player comes"
+msgstr "Fa mogala kgotsa setshameki se tsenngwa"
+
+msgid "Open the folder"
+msgstr "Bula foldara"
+
+msgid "Do nothing"
+msgstr "O se ka wa dira sepe"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "E tsentswe. A o batla go e bula?"
+
+msgid "You can take it out now."
+msgstr "O ka e ntsha jaanong."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "E sa ntse e dirisiwa ke {}. E tswale o bo o leka gape."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Porogerama e sa ntse e e dirisa. Tswala difaele tsa yona o bo o leka gape."
+
+msgid "Please wait, leave it in"
+msgstr "Leta tsweetswee, o se ka wa e ntsha"
+
+msgid "Locked with a password"
+msgstr "E lotletswe ka phasewete"
+
+msgid "Password for {}"
+msgstr "Phasewete ya {}"
+
+msgid "It could not be opened."
+msgstr "Ga e a kgona go bulwa."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ga e a kgona go ntshiwa. E tlogele mo teng o bo o leka gape."
+
+msgid "USB drive"
+msgstr "USB"
+
+msgid "Memory card"
+msgstr "Karata ya memori"
+
+msgid "Disc"
+msgstr "Disiki"
+
+msgid "Camera"
+msgstr "Khamera"
+
+msgid "Phone or player"
+msgstr "Mogala kgotsa setshameki"
+
+msgid "Cut"
+msgstr "Sega"
+
+msgid "Paste"
+msgstr "Mametlelela"
+
+msgid "Select all"
+msgstr "Tlhopha tsotlhe"
+
+msgid "New folder"
+msgstr "Foldara e ntšhwa"
+
+msgid "New document"
+msgstr "Tokomane e ntšhwa"
+
+msgid "Empty document"
+msgstr "Tokomane e e senang sepe"
+
+msgid "Sort by"
+msgstr "Rulaganya ka"
+
+msgid "Kind"
+msgstr "Mofuta"
+
+msgid "Size"
+msgstr "Bogolo"
+
+msgid "Keep the icons sorted"
+msgstr "Nna o ntse o rulagantse matshwao"
+
+msgid "Close the gaps"
+msgstr "Tswala diphatlha"
+
+msgid "Delete forever"
+msgstr "Phimola ruri"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” e tla phimolwa. Se ga se kake sa dirololwa."
+
+msgid "There is no trash for this place."
+msgstr "Ga go na motomo wa lefelo le."
+
+msgid "{} and more: {}"
+msgstr "{} le tse dingwe: {}"
+
+msgid "This name is already there"
+msgstr "Leina le le setse le le teng"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nFa o e emisetsa, ya kgale e ya kwa motomong."
+
+msgid "Keep both"
+msgstr "Tlogela tsoopedi"
+
+msgid "Replace"
+msgstr "Emisetsa"
+
+msgid "Skip"
+msgstr "Tlola"
+
+msgid "Copying…"
+msgstr "E a kopa…"
+
+msgid "Moving…"
+msgstr "E a sutisa…"
+
+msgid "This did not work"
+msgstr "Se ga se a atlega"
+
+msgid "You do not have the right to do this."
+msgstr "Ga o na tshwanelo ya go dira se."
+
+msgid "The disk is full."
+msgstr "Disiki e tletse."
+
+msgid "This file or folder is no longer there."
+msgstr "Faele kgotsa foldara e ga e tlhole e le teng."
+
+msgid "A folder cannot go into itself."
+msgstr "Foldara ga e kake ya tsena mo go yona ka boyona."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Se ga se kake sa nna leina. Ga le a tshwanela go nna le se na sepe kgotsa go nna le “/”."
+
+msgid "{} more"
+msgstr "{} tse dingwe"
+
+msgid "Drives and USB sticks"
+msgstr "Didiraefe le di-USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Tse di nna mo desekethopong fa thoko ga difaele."
+
+msgid "Screen with the icons"
+msgstr "Sekirini se se nang le matshwao"
+
+msgid "Show messages with mako"
+msgstr "Bontsha melaetsa ka mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Dinomoro mo matshwaong a diporogerama"
+
+msgid "Do not disturb at set times"
+msgstr "O se ka wa tshwenya ka dinako tse di beilweng"
+
+msgid "Starts at"
+msgstr "E simolola ka"
+
+msgid "Ends at"
+msgstr "E fela ka"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "O se ka wa tshwenya fa sekirini se abelanwa"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "O se ka wa tshwenya fa porogerama e tladitse sekirini"
+
+msgid "Every program that sends something appears here."
+msgstr "Porogerama nngwe le nngwe e e romelang sengwe e tlhaga fano."
+
+msgid "Allow messages"
+msgstr "Letla melaetsa"
+
+msgid "Show on the screen"
+msgstr "Bontsha mo sekirining"
+
+msgid "Play a sound"
+msgstr "Tshameka modumo"
+
+msgid "Show the text on the lock screen"
+msgstr "Bontsha mokwalo mo sekirining se se lotletsweng"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Tlhaga le ka nako ya “O se ka wa tshwenya”"
+
+msgid "Only in the list"
+msgstr "Mo lenaaneng fela"
+
+msgid "Now"
+msgstr "Jaanong"
+
+msgid "{} min ago"
+msgstr "mets. {} e e fetileng"
+
+msgid "{} h ago"
+msgstr "diura {} tse di fetileng"
+
+msgid "Remove all"
+msgstr "Tlosa tsotlhe"
+
+msgid "Reply"
+msgstr "Araba"
+
+msgid "Send"
+msgstr "Romela"
+
+msgid "Louder than 100%"
+msgstr "Modumo o o fetang 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "E siametse dikgatiso tse di kwa tlase. Tse dingwe di ka utlwala makgwakgwa."
+
+msgid "Balance left and right"
+msgstr "Tekatekanyo ya molema le moja"
+
+msgid "Connector"
+msgstr "Kgokaganyi"
+
+msgid "Test the speakers"
+msgstr "Leka dibuisagodimo"
+
+msgid "Front left"
+msgstr "Kwa pele molema"
+
+msgid "Front right"
+msgstr "Kwa pele moja"
+
+msgid "Center"
+msgstr "Mo gare"
+
+msgid "Bass speaker"
+msgstr "Sebuisagodimo sa base"
+
+msgid "Side left"
+msgstr "Fa thoko molema"
+
+msgid "Side right"
+msgstr "Fa thoko moja"
+
+msgid "Back left"
+msgstr "Kwa morago molema"
+
+msgid "Back right"
+msgstr "Kwa morago moja"
+
+msgid "What it hears now"
+msgstr "Se e se utlwang jaanong"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Ka fa sedirisiwa se dirang ka teng: ka maekorofounu ya sona kgotsa kwa ntle ga yona, kgotsa ka HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Di-app tse di tshamekang kgotsa di gatisang jaanong. Go tobetsa go tlhophela nngwe ya tsona sedirisiwa se sengwe."
+
+msgid "Like all others"
+msgstr "Jaaka tse dingwe tsotlhe"
+
+msgid "The sound system does not answer"
+msgstr "Tsamaiso ya modumo ga e arabe"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ga e dire. Gantsi e simolola fa o tsena, mme tsebe e e tla latela fela fa e le teng."
+
+msgid "Sound of a notification"
+msgstr "Modumo wa kitsiso"
+
+msgid "Sound at login"
+msgstr "Modumo fa o tsena"
+
+msgid "Sound at logout"
+msgstr "Modumo fa o tswa"
+
+msgid "Sound when plugged in"
+msgstr "Modumo fa sengwe se tsenngwa"
+
+msgid "Sound when pulled out"
+msgstr "Modumo fa sengwe se ntshiwa"
+
+msgid "Sound of an almost empty battery"
+msgstr "Modumo wa betiri e e gaufi le go fela"
+
+msgid "Sound of a screenshot"
+msgstr "Modumo wa setshwantsho sa sekirini"
+
+msgid "Sound of louder and quieter"
+msgstr "Modumo wa go godisa le go fokotsa"
+
+msgid "Sound of the timer"
+msgstr "Modumo wa sebala-nako"
+
+msgid "Usual sound"
+msgstr "Modumo o o tlwaelegileng"
+
+msgid "No sound"
+msgstr "Ga go modumo"
+
+msgid "Choose a file"
+msgstr "Tlhopha faele"
+
+msgid "{} uses the microphone"
+msgstr "{} e dirisa maekorofounu"
+
+msgid "{} uses the camera"
+msgstr "{} e dirisa khamera"
+
+msgid "Position in the song"
+msgstr "Maemo mo pineng"
+
+msgid "Time to think again before the end"
+msgstr "Nako ya go akanya gape pele ga bokhutlo"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Pele khomphiutha e tima kgotsa e simolola gape, le pele o tswa. Ka 0 go diragala ka yona nako eo."
+
+msgid "Shut the computer down?"
+msgstr "A o batla go tima khomphiutha?"
+
+msgid "Restart the computer?"
+msgstr "A o batla go simolola khomphiutha gape?"
+
+msgid "Log out?"
+msgstr "A o batla go tswa?"
+
+msgid "By itself in {} s"
+msgstr "Ka boyona morago ga {} s"
+
+msgid "The programs are closing…"
+msgstr "Diporogerama di a tswalwa…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Tse di sa ntse di butswe. Di ka tswa di na le sengwe se se sa bolokwang."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Sengwe se sa ntse se dira mme se kopa gore o lete."
+
+msgid "Do it anyway"
+msgstr "E dire le fa go ntse jalo"
+
+msgid "Stay"
+msgstr "Nna fano"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Simolola gape o tsene mo dithulaganyong tsa firmware"
+
+msgid "Restart into {}"
+msgstr "Simolola gape o tsene mo go {}"
+
+msgid "Copy a report about this computer"
+msgstr "Kopa pego ka ga khomphiutha eno"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Didirisiwa le mefuta, ya ba ba go thusang. Ga go na maina, dinomoro tsa serial kgotsa diaterese mo go yona."
+
+msgid "Copied"
+msgstr "E kopilwe"
+
+msgid "Weak"
+msgstr "E e bokoa"
+
+msgid "Fair"
+msgstr "E e magareng"
+
+msgid "Good"
+msgstr "E e siameng"
+
+msgid "Strong"
+msgstr "E e maatla"
+
+msgid "Touchpad"
+msgstr "Thachepete"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Tima thachepete fa mause e le teng"
+
+msgid "Speed of the touchpad"
+msgstr "Lebelo la thachepete"
+
+msgid "Faster with a quick finger"
+msgstr "Bofefo go feta ka monwana o o bonako"
+
+msgid "Page follows the fingers"
+msgstr "Tsebe e latela menwana"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Lebelo la go sekerola la thachepete"
+
+msgid "Scroll with"
+msgstr "Sekerola ka"
+
+msgid "Two fingers"
+msgstr "Menwana e mebedi"
+
+msgid "Edge of the touchpad"
+msgstr "Ntlha ya thachepete"
+
+msgid "Right click on the touchpad"
+msgstr "Go tobetsa ka moja mo thachepeteng"
+
+msgid "In the corner"
+msgstr "Mo khutlong"
+
+msgid "Tap, then hold to drag"
+msgstr "Ama, morago o tshware go goga"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Go goga go tswelela fa monwana o emelela"
+
+msgid "Distance before dragging starts"
+msgstr "Sekgala pele ga go goga go simolola"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Sekerola ka go sutisa o tshwere konopo ya mo gare"
+
+msgid "The touchscreen is"
+msgstr "Sekirini se se amiwang ke"
+
+msgid "Pen and tablet"
+msgstr "Pene le thabolete"
+
+msgid "The pen writes on"
+msgstr "Pene e kwala mo go"
+
+msgid "Tablet for the left hand"
+msgstr "Thabolete ya seatla sa molema"
+
+msgid "Pressure for a thick line"
+msgstr "Kgatelelo ya mothalo o mokima"
+
+msgid "Light"
+msgstr "Bobebe"
+
+msgid "Firm"
+msgstr "Thata"
+
+msgid "Lower button of the pen"
+msgstr "Konopo e e kwa tlase ya pene"
+
+msgid "Upper button of the pen"
+msgstr "Konopo e e kwa godimo ya pene"
+
+msgid "Middle click"
+msgstr "Go tobetsa ka konopo ya mo gare"
+
+msgid "The pen moves like a mouse"
+msgstr "Pene e tsamaya jaaka mause"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Lebelo la pene jaaka mause"
+
+msgid "Unused at the left"
+msgstr "Se se sa dirisiweng kwa molemeng"
+
+msgid "Unused at the top"
+msgstr "Se se sa dirisiweng kwa godimo"
+
+msgid "Width in use"
+msgstr "Bophara jo bo dirisiwang"
+
+msgid "Height in use"
+msgstr "Bogodimo jo bo dirisiwang"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm ya bophara kgotsa bogodimo e ya kwa bofelong jwa thabolete."
+
+msgid "Try the pen here"
+msgstr "Leka pene fano"
+
+msgid "Turn the picture with the computer"
+msgstr "Dikolosa setshwantsho le khomphiutha"
+
+msgid "Brightness follows the room"
+msgstr "Phatsimo e latela lesedi la phaposi"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Mo phaposing e e lefifi sekirini se nna lefifi go feta, mme ga se nke se phatsima go feta ka fa o se beileng ka teng."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "A o batla go letla sedirisiwa se sa Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Sedirisiwa se se ntseng jalo se ka bala sengwe le sengwe mo memoring. Letla fela se o se tshepang."
+
+msgid "Once"
+msgstr "Gangwe"
+
+msgid "Always"
+msgstr "Ka metlha"
+
+msgid "Allowed"
+msgstr "E letletswe"
+
+msgid "Nothing was plugged in yet"
+msgstr "Ga go ise go tsenngwe sepe"
+
+msgid "Printing"
+msgstr "Go gatisa"
+
+msgid "Waiting to print"
+msgstr "Tse di letetseng go gatisiwa"
+
+msgid "The printer has no paper"
+msgstr "Segatisi ga se na pampiri"
+
+msgid "Paper is stuck in the printer"
+msgstr "Pampiri e tshwaregile mo segatising"
+
+msgid "The printer has no ink"
+msgstr "Segatisi ga se na enke"
+
+msgid "The printer is low on ink"
+msgstr "Enke ya segatisi e gaufi le go fela"
+
+msgid "The printer is open"
+msgstr "Segatisi se butswe"
+
+msgid "The printer does not answer"
+msgstr "Segatisi ga se arabe"
+
+msgid "The printer needs you"
+msgstr "Segatisi se a go tlhoka"
+
+msgid "The printer is paused"
+msgstr "Segatisi se emisitswe go le gonnye"
+
+msgid "Graphics cards"
+msgstr "Dikarata tsa ditshwantsho"
+
+msgid "Draws the desktop"
+msgstr "E thala desekethopo"
+
+msgid "For games and large programs"
+msgstr "Ya metshameko le diporogerama tse dikgolo"
+
+msgid "Appointments"
+msgstr "Dipeelano"
+
+msgid "New appointment"
+msgstr "Peelano e ntšhwa"
+
+msgid "What is it?"
+msgstr "Ke eng?"
+
+msgid "All day"
+msgstr "Letsatsi lotlhe"
+
+msgid "Begins"
+msgstr "E simolola"
+
+msgid "Ends"
+msgstr "E fela"
+
+msgid "Nothing planned"
+msgstr "Ga go sepe se se rulagantsweng"
+
+msgid "Add"
+msgstr "Tsenya"
+
+msgid "Remind me of appointments"
+msgstr "Nkgakolole ka dipeelano"
+
+msgid "How long before"
+msgstr "Bokae pele ga nako"
+
+msgid "Calendars from the web"
+msgstr "Dikhalentara go tswa mo webong"
+
+msgid "Address of a calendar"
+msgstr "Aterese ya khalentara"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "E balwa gangwe ka ura, fela e seng fa go somarelwa maatla kgotsa fa neteweke e ja madi."
+
+msgid "There is no calendar at this address"
+msgstr "Ga go na khalentara mo atereseng e"
+
+msgid "Folder with calendars"
+msgstr "Foldara e e nang le dikhalentara"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Difaele tse di felang ka .ics tse di beiwang foo di bontshiwa mo khalentareng."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Se ke disiki e nngwe, ka jalo ga go a phimolwa sepe mo go yona."
+
+msgid "When not in use"
+msgstr "Fa e sa dirisiwe"
+
+msgid "Under a window"
+msgstr "Ka fa tlase ga fensetere"
+
+msgid "Main screen"
+msgstr "Sekirini se segolo"
+
+msgid "At the end"
+msgstr "Kwa bofelong"
+
+msgid "Size of the bar"
+msgstr "Bogolo jwa bara"
+
+msgid "Arrange the bar"
+msgstr "Rulaganya bara"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Tlhopha karolo, o bo o e sutisa ka metsu kgotsa o e tlose."
+
+msgid "Screens with the bar"
+msgstr "Disekirini tse di nang le bara"
+
+msgid "More bars"
+msgstr "Dibara tse dingwe"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Tlhopha ntlha go fetola bara ya yona, kgotsa go tsenya nngwe foo."
+
+msgid "Show the bars of"
+msgstr "Bontsha dibara tsa"
+
+msgid "This screen has its own bars"
+msgstr "Sekirini se se na le dibara tsa sona"
+
+msgid "Remove this bar"
+msgstr "Tlosa bara e"
+
+msgid "As on the first day"
+msgstr "Jaaka ka letsatsi la ntlha"
+
+msgid "Settings of the bar"
+msgstr "Dithulaganyo tsa bara"
+
+msgid "What goes on now"
+msgstr "Se se diragalang jaanong"
+
+msgid "Network, sound and battery"
+msgstr "Neteweke, modumo le betiri"
+
+msgid "Line"
+msgstr "Mothalo"
+
+msgid "Free space"
+msgstr "Sebaka se se senang sepe"
+
+msgid "Next month"
+msgstr "Kgwedi e e latelang"
+
+msgid "Previous month"
+msgstr "Kgwedi e e fetileng"
+
+msgid "Play"
+msgstr "Tshameka"
+
+msgid "Forget this group"
+msgstr "Lebala setlhopha se"
+
+msgid "Results"
+msgstr "Dipholo"
+
+msgid "Your own color"
+msgstr "Mmala wa gago"
+
+msgid "Go to the bar"
+msgstr "Ya kwa bareng"
+
+msgid "Screen reader"
+msgstr "Sebadi sa sekirini"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Sebadi sa sekirini sa Orca se balela kwa godimo se se mo sekirining."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Sebadi sa sekirini ga se ise se tsenngwe. Tsweetswee tsenya sephuthelwana sa “orca”."
+
+msgid "Minimized"
+msgstr "E fokoditswe"
+
+msgid "Extensions"
+msgstr "Dikatoloso"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Nngwe le nngwe e dira mo phaposing e e tswetsweng mme e bona fela se o se letlang. Fa e palelwa, desekethopo e a tswelela."
+
+msgid "It was turned off"
+msgstr "E timilwe"
+
+msgid "It ended with an error"
+msgstr "E khutlile ka phoso"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "E tlhoka phaposi e e tswetsweng, mme seo ga se kgonege fano"
+
+msgid "It sent too much at once"
+msgstr "E rometse go le gontsi thata ka nako e le nngwe"
+
+msgid "What it said could not be understood"
+msgstr "Se e se buileng ga se a tlhaloganngwa"
+
+msgid "It no longer answered"
+msgstr "Ga e a tlhola e araba"
+
+msgid "It used too much of the computer"
+msgstr "E dirisitse khomphiutha go feta selekanyo"
+
+msgid "Install from a file"
+msgstr "Tsenya go tswa mo faeleng"
+
+msgid "Install from a folder"
+msgstr "Tsenya go tswa mo foldareng"
+
+msgid "It asks for"
+msgstr "E kopa"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Ga e kope sepe fa e se go bontshiwa"
+
+msgid "Use the internet and the home network"
+msgstr "Go dirisa inthanete le neteweke ya mo gae"
+
+msgid "Read the folder"
+msgstr "Go bala foldara"
+
+msgid "Put texts into the clipboard"
+msgstr "Go tsenya mokwalo mo khiliphobotong"
+
+msgid "Start apps and open web pages"
+msgstr "Go simolola di-app le go bula ditsebe tsa webo"
+
+msgid "Show messages"
+msgstr "Go bontsha melaetsa"
+
+msgid "See what you type into the search"
+msgstr "Go bona se o se kwalang mo patlong"
+
+msgid "Read files that you choose for it"
+msgstr "Go bala difaele tse o e tlhophelang tsona"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Go tsoga gantsi, mo go dirisang betiri"
+
+msgid "Things on the desktop"
+msgstr "Dilo mo desekethopong"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Di gogele kwa o di batlang teng. Marontho mo khutlong ya tsona a bontsha se nngwe le nngwe e ka se dirang."
+
+msgid "Clock"
+msgstr "Tshupanako"
+
+msgid "Photo frame"
+msgstr "Foreimi ya senepe"
+
+msgid "Note"
+msgstr "Molaetsa"
+
+msgid "Calendar"
+msgstr "Khalentara"
+
+msgid "App on the desktop"
+msgstr "App mo desekethopong"
+
+msgid "Lock in place"
+msgstr "Lotlela mo lefelong la yona"
+
+msgid "With hands"
+msgstr "Ka manaka"
+
+msgid "Choose a folder"
+msgstr "Tlhopha foldara"
+
+msgid "Write something"
+msgstr "Kwala sengwe"
+
+msgid "Weather"
+msgstr "Bosa"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Bosa jwa toropo, go tswa mo Open-Meteo.com. Tirelo eo e bona toropo le aterese ya gago ya inthanete. Ga e duelelwe fa o e dirisa ka bowena."
+
+msgid "Town"
+msgstr "Toropo"
+
+msgid "Degrees Fahrenheit"
+msgstr "Dikgato tsa Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Tlhopha toropo mo dithulaganyong tsa katoloso e"
+
+msgid "Clear sky"
+msgstr "Loapi lo lo apogileng"
+
+msgid "Partly cloudy"
+msgstr "Maru a le mokawana"
+
+msgid "Cloudy"
+msgstr "Go maru"
+
+msgid "Fog"
+msgstr "Mouwane"
+
+msgid "Rain"
+msgstr "Pula"
+
+msgid "Snow"
+msgstr "Kapoko"
+
+msgid "Thunderstorm"
+msgstr "Pula ya matsubutsubu"
+
+msgid "Wind"
+msgstr "Phefo"
+
+msgid "Humidity"
+msgstr "Bongola"
+
+msgid "Breaks"
+msgstr "Dikhutso"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "E go gakolola go ema le go leba kwa ntle ga sekirini"
+
+msgid "Time between breaks"
+msgstr "Nako magareng ga dikhutso"
+
+msgid "Time for a break"
+msgstr "Ke nako ya go ikhutsa"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ema, iphutholole, o bo o lebe kgakala."
+
+msgid "I had a break"
+msgstr "Ke ikhuditse"
+
+msgid "World time"
+msgstr "Nako ya lefatshe"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Nako mo ditoropong tse dingwe. Patlo le yona e a e itse: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Ditoropo, di kgaoganngwe ka diphegelwana"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Mofuta o mošwa o kopa go le gontsi. E nna e timilwe go fitlha o letla seo."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Khomphiutha eno ga e kake ya dira diphaposi tse di tswetsweng, ka jalo go dira fela dikatoloso tsa Plumora. Porogerama ya bubblewrap ga e yo kgotsa ga e a letlelelwa go dira."
+
+msgid "It was not installed"
+msgstr "Ga e a tsenngwa"
+
+msgid "Allow and turn on"
+msgstr "Letla o bo o tshube"
+
+msgid "Turn off"
+msgstr "Tima"
+
+msgid "This link leads out of your visible folders"
+msgstr "Kgokagano e e ya kwa ntle ga difoldara tsa gago tse di bonalang"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Fetola leina la faele e pele. Leina la yona le senyegile"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Katoloso e nngwe e e nang le leina le e setse e le teng fano. E tswa kwa go"
+
+msgid "Replace it"
+msgstr "E emisetse"
+
+msgid "Lock screen"
+msgstr "Sekirini se se lotletsweng"
+
+msgid "Screensaver"
+msgstr "Sebolokasekirini"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "E tlhaga fa go se ope yo o dirisang khomphiutha ka nakwana. Khii kgotsa sesupi se a e khutlisa."
+
+msgid "Folder with the pictures"
+msgstr "Foldara e e nang le ditshwantsho"
+
+msgid "Unlocks without a password within"
+msgstr "E lotlolola kwa ntle ga phasewete mo teng ga"
+
+msgid "Digits"
+msgstr "Dinomoro"
+
+msgid "Hands"
+msgstr "Manaka"
+
+msgid "Size of the clock"
+msgstr "Bogolo jwa tshupanako"
+
+msgid "Clock with seconds"
+msgstr "Tshupanako e e nang le metsotswana"
+
+msgid "Date below the clock"
+msgstr "Letlha ka fa tlase ga tshupanako"
+
+msgid "Note for others"
+msgstr "Molaetsa wa ba bangwe"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Mongwe le mongwe a ka o bala fa sekirini se lotletswe, jaaka “Ke tla boa ka boraro”."
+
+msgid "Blurred wallpaper"
+msgstr "Setshwantsho sa lemorago se se letobo"
+
+msgid "What plays, with its buttons"
+msgstr "Se se tshamekang, le dikonopo tsa sona"
+
+msgid "How many messages have come"
+msgstr "Gore go gorogile melaetsa e le mekae"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Dikonopo tsa go robatsa le go tima"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Dirisa sekirini sa kgale sa go lotlela (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Sekirini ga se a lotlelwa"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Ga go sekirini sa go lotlela se se kgonneng go simolola. Tswa pele o tlogela khomphiutha."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Akhaonto e e fetetswe ke nako. Botsa yo o tlhokomelang khomphiutha."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Phasewete ga e kake ya tlhatlhobiwa jaanong. Leka gape."
+
+msgid "Switch person"
+msgstr "Fetola motho"
+
+msgid "Press again"
+msgstr "Tobetsa gape"
+
+msgid "Mute"
+msgstr "Didimatsa"
+
+msgid "Shuffle"
+msgstr "Tlhakatlhakanya"
+
+msgid "Repeat"
+msgstr "Boeletsa"
+
+msgid "The screen is unlocked"
+msgstr "Sekirini se lotlolotswe"
+
+msgid "It did not work: {}"
+msgstr "Ga go a atlega: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Se se tlhoka Undora OS yotlhe, sephuthelwana sa “undora”. Fano go tsentswe desekethopo ya yona fela."
+
+msgid "Install"
+msgstr "Tsenya"
+
+msgid "Installing {} …"
+msgstr "Go tsenngwa {} …"
+
+msgid "{} is ready"
+msgstr "{} e siame"
+
+msgid "There is no network"
+msgstr "Ga go na neteweke"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Tlhopha mokwalo pele, o bo o tobetsa dikhii gape"
+
+msgid "Text copied"
+msgstr "Mokwalo o kopilwe"
+
+msgid "Nothing was copied yet"
+msgstr "Ga go ise go kopiwe sepe"
+
+msgid "No text was found there"
+msgstr "Ga go a bonwa mokwalo foo"
+
+msgid "Color copied"
+msgstr "Mmala o kopilwe"
+
+msgid "Picture saved and copied"
+msgstr "Setshwantsho se bolokilwe e bile se kopilwe"
+
+msgid "Recording saved"
+msgstr "Kgatiso e bolokilwe"
+
+msgid "Send to a phone"
+msgstr "Romela kwa mogaleng"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Sekena se ka khamera ya mogala"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Tsoopedi di tshwanetse go nna mo netewekeng e le nngwe. Go dira gangwe, ka metsotso e le 10."
+
+msgid "“{}” was sent"
+msgstr "“{}” e rometswe"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” ke porogerama ya Windows. Undora e ka bula di le dintsi tsa tsona ka Wine, e e tlhokang mo e ka nnang 1 GB.\n\nBula fela diporogerama tse di tswang kwa bathong ba o ba tshepang."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Go kwala ka {}, go tlhokega porogerama e nngwe gape. A o batla go e tsenya?"
+
+msgid "Undora tools"
+msgstr "Didirisiwa tsa Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Tlhopha phasewete e ntšhwa. Morago ga moo tsamaiso e tla kopa ya kgale."
+
+msgid "The password is changed"
+msgstr "Phasewete e fetotswe"
+
+msgid "The same again"
+msgstr "E e tshwanang gape"
+
+msgid "The two passwords are not the same"
+msgstr "Diphasewete tse pedi ga di tshwane"
+
+msgid "Continue"
+msgstr "Tswelela"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Ga go kgokagano le inthanete. Gokaganya khomphiutha, o bo o leka gape."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Disiki e tletse. Phimola difaele tse o sa tlholeng o di tlhoka, o bo o leka gape."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Go sa ntse go dira tsenyo kgotsa ntšhwafatso e nngwe. Leka gape morago ga metsotso e se kae."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Disiki ga e a kgona go balwa kgotsa go kwalwa. E tsenye gape, o bo o leka gangwe gape."
+
+msgid "What the system says"
+msgstr "Se tsamaiso e se buang"
+
+msgid "Choose a password first"
+msgstr "Tlhopha phasewete pele"
+
+msgid "A picture that is there already"
+msgstr "Setshwantsho se se setseng se le teng"
+
+msgid "Take one with the camera"
+msgstr "Tsaya se sengwe ka khamera"
+
+msgid "Look into the camera…"
+msgstr "Leba mo khamereng…"
+
+msgid "Once more"
+msgstr "Gangwe gape"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Sebadi sa sekirini sa “Orca” se balela kwa godimo se se mo sekirining. Ga se ise se tsenngwe. A o batla go se tsenya?"
