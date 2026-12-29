@@ -94,6 +94,8 @@ impl Danger {
             Self::Counts(_) if !ends => (Self::Told, None),
             Self::Counts(since) if now >= since + GRACE => (Self::Over(now), Some(Step::End)),
             Self::Over(since) if ends && now >= since + AGAIN => (Self::Counts(now), Some(Step::Count)),
+            // Now it is not to end any more. Whoever stayed here would be asked again without a rest.
+            Self::Over(since) if now >= since + AGAIN => (Self::Told, None),
             same => (same, None),
         }
     }
@@ -807,5 +809,15 @@ mod tests {
         (shell.energy.is_open, shell.energy.asked.askers) = (true, vec![asker]);
         let parts = told::tests::go_through(&mut shell, View::Quick);
         assert!(told::tests::has(&parts, Role::Switch, "Videos, A film"));
+    }
+
+    #[test]
+    fn an_end_that_nobody_wants_any_more_is_not_waited_for() {
+        let start = Instant::now();
+        // The battery is a little fuller now, or the person has chosen that nothing happens.
+        for (level, acts) in [(4, true), (2, false)] {
+            let (danger, step) = Danger::Over(start).next(Some(level), acts, start + AGAIN);
+            assert_eq!((danger, step, danger.due()), (Danger::Told, None, None), "{level} {acts}");
+        }
     }
 }
