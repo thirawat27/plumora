@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ca\n"
 
+msgid "Use this computer from another one"
+msgstr "Usa aquest ordinador des d’un altre"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Connecteu-vos amb un programa de VNC que pugui xifrar, com ara el TigerVNC. Activeu-ho només en xarxes en què confieu."
+
+msgid "Address"
+msgstr "Adreça"
+
+msgid "User name"
+msgstr "Nom d’usuari"
+
+msgid "New password"
+msgstr "Contrasenya nova"
+
+msgid "Used from another computer"
+msgstr "S’usa des d’un altre ordinador"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Per a això cal el paquet «wayvnc»."
+
+msgid "Calendar server"
+msgstr "Servidor de calendari"
+
+msgid "Address of the server"
+msgstr "Adreça del servidor"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Per al Nextcloud i altres servidors amb CalDAV. Les cites noves també hi poden anar, i la contrasenya es desa al vostre anell de claus."
+
+msgid "New appointments go to"
+msgstr "Les cites noves van a"
+
+msgid "This computer"
+msgstr "Aquest ordinador"
+
+msgid "Change appointment"
+msgstr "Canvia la cita"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Mentrestant, aquesta cita s’ha canviat en un altre lloc."
+
+msgid "Keep mine"
+msgstr "Conserva la meva"
+
+msgid "Keep the other one"
+msgstr "Conserva l’altra"
+
+msgid "It could not be sent to the server."
+msgstr "No s’ha pogut enviar al servidor."
+
+msgid "The server, the name or the password is wrong."
+msgstr "El servidor, el nom o la contrasenya són incorrectes."
+
+msgid "Color profile"
+msgstr "Perfil de color"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Un perfil ICC mostra els colors d’aquesta pantalla tal com han de ser. S’aplica a partir del pròxim inici de sessió, i no juntament amb l’HDR."
+
 msgid "In a row"
 msgstr "En filera"
 
@@ -459,6 +519,9 @@ msgstr "Buida la paperera al cap de 30 dies"
 
 msgid "Variable refresh rate"
 msgstr "Freqüència de refresc variable"
+
+msgid "HDR from the next login"
+msgstr "HDR a partir del pròxim inici de sessió"
 
 msgid "Log me in without a password"
 msgstr "Inicia la sessió sense contrasenya"
