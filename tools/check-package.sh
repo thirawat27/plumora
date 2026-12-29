@@ -82,7 +82,7 @@ for file in /usr/share/plumora/applications/*.desktop; do
         fail "the menu shows $name, which is not installed"
 done
 
-for language in ar el he hi km lo my ru th vi; do
+for language in am ar bn el gu he hi hy ka km kn lo ml my or pa ru si ta te th ug vi; do
     fc-list ":lang=$language" file | grep -q . || fail "no font has the letters of the language $language"
 done
 
