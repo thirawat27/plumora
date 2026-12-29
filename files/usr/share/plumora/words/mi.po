@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: mi\n"
+
+msgid "Use this computer from another one"
+msgstr "Whakamahia tēnei rorohiko mai i tētahi atu"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Honoa mā tētahi hōtaka VNC ka taea te whakamuna, pēnei i a TigerVNC. Whakakāngia tēnei i ngā whatunga anake e whakapono ana koe."
+
+msgid "Address"
+msgstr "Wāhitau"
+
+msgid "User name"
+msgstr "Ingoa kaiwhakamahi"
+
+msgid "New password"
+msgstr "Kupuhipa hou"
+
+msgid "Used from another computer"
+msgstr "E whakamahia ana mai i tētahi atu rorohiko"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Me whai i te mōkī “wayvnc” mō tēnei."
+
+msgid "Calendar server"
+msgstr "Tūmau maramataka"
+
+msgid "Address of the server"
+msgstr "Wāhitau o te tūmau"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Mō Nextcloud me ētahi atu tūmau whai CalDAV. Ka taea hoki te tuku whakaritenga hou ki reira, ā, ka puritia te kupuhipa i tō mekameka kī."
+
+msgid "New appointments go to"
+msgstr "Ka haere ngā whakaritenga hou ki"
+
+msgid "This computer"
+msgstr "Tēnei rorohiko"
+
+msgid "Change appointment"
+msgstr "Huri whakaritenga"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Kua hurihia kētia tēnei whakaritenga i wāhi kē."
+
+msgid "Keep mine"
+msgstr "Waiho taku mea"
+
+msgid "Keep the other one"
+msgstr "Waiho tērā atu"
+
+msgid "It could not be sent to the server."
+msgstr "Kāore i taea te tuku ki te tūmau."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Kei te hē te tūmau, te ingoa, te kupuhipa rānei."
+
+msgid "Color profile"
+msgstr "Kōtaha tae"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Mā te kōtaha ICC ka tika te whakaatu i ngā tae i tēnei mata. Ka mana i te takiurunga whai ake, engari kāore i te taha o HDR."
+
+msgid "In a row"
+msgstr "I te rārangi"
+
+msgid "One at a time"
+msgstr "Kotahi i te wā"
+
+msgid "Faster pictures in games"
+msgstr "Kia tere ake ngā whakaahua kēmu"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Kāore te kēmu e kapi ana i te mata e tatari ki te mata. Tērā pea ka tīhaea te whakaahua."
+
+msgid "Frosted glass"
+msgstr "Karaihe pūkohu"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Ki te iti ake te mārō o te pae me ngā paewhiri, ka nui ake te kitea o te papamuri."
+
+msgid "Accent color from the wallpaper"
+msgstr "Tae miramira nō te papamuri"
+
+msgid "Open the apps of the last time again"
+msgstr "Huaki anō i ngā taupānga o te wā whakamutunga"
+
+msgid "Start menu"
+msgstr "Tahua tīmata"
+
+msgid "Panel with switches and calendar"
+msgstr "Paewhiri whai pana me te maramataka"
+
+msgid "All windows"
+msgstr "Ngā matapihi katoa"
+
+msgid "Next window"
+msgstr "Matapihi whai ake"
+
+msgid "Fill a half or a quarter"
+msgstr "Whakakī i te haurua, i te hauwhā rānei"
+
+msgid "Let a window float"
+msgstr "Tukua he matapihi kia mānu"
+
+msgid "Put a window aside, show it again"
+msgstr "Waiho he matapihi ki te taha, whakaaturia anō"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Tuhi ki runga i te hopumata"
+
+msgid "Pick a color from the screen"
+msgstr "Tīpako tae mai i te mata"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Papapātuhi mata"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Whakatika i te reo hē o te papapātuhi"
+
+msgid "Open window"
+msgstr "Huaki matapihi"
+
+msgid "Used last"
+msgstr "Whakamahinga o mua"
+
+msgid "Search apps, files and settings"
+msgstr "Rapu taupānga, kōnae, tautuhinga hoki"
+
+msgid "Nothing found"
+msgstr "Kāore i kitea tētahi mea"
+
+msgid "Favorites"
+msgstr "Makau"
+
+msgid "All apps"
+msgstr "Ngā taupānga katoa"
+
+msgid "Office"
+msgstr "Tari"
+
+msgid "Media"
+msgstr "Pāpāho"
+
+msgid "Tools"
+msgstr "Taputapu"
+
+msgid "System"
+msgstr "Pūnaha"
+
+msgid "Log out"
+msgstr "Takiputa"
+
+msgid "Sleep"
+msgstr "Moe"
+
+msgid "Restart"
+msgstr "Tīmata anō"
+
+msgid "Shut down"
+msgstr "Whakaweto"
+
+msgid "Network"
+msgstr "Whatunga"
+
+msgid "Connected"
+msgstr "Kua hono"
+
+msgid "Not connected"
+msgstr "Kāore i hono"
+
+msgid "Personal"
+msgstr "Whaiaro"
+
+msgid "Personalize"
+msgstr "Whakawhaiaro"
+
+msgid "Light mode"
+msgstr "Aratau mārama"
+
+msgid "Devices"
+msgstr "Pūrere"
+
+msgid "Display"
+msgstr "Mata"
+
+msgid "Connections"
+msgstr "Hononga"
+
+msgid "Care and tools"
+msgstr "Tiaki me ngā taputapu"
+
+msgid "About"
+msgstr "Mō tēnei"
+
+msgid "Security"
+msgstr "Haumarutanga"
+
+msgid "Processor"
+msgstr "Tukatuka"
+
+msgid "Memory"
+msgstr "Pūmahara"
+
+msgid "Free on the disk"
+msgstr "E wātea ana i te kōpae"
+
+msgid "Battery"
+msgstr "Pākahiko"
+
+msgid "Accessibility"
+msgstr "Āheinga"
+
+msgid "Mouse and touchpad"
+msgstr "Kiore me te papapā"
+
+msgid "Keyboard"
+msgstr "Papapātuhi"
+
+msgid "Phones and devices"
+msgstr "Waea me ngā pūrere"
+
+msgid "Apps"
+msgstr "Taupānga"
+
+msgid "Storage"
+msgstr "Rokiroki"
+
+msgid "Resources"
+msgstr "Rauemi"
+
+msgid "Date and time"
+msgstr "Rā me te wā"
+
+msgid "Account"
+msgstr "Pūkete"
+
+msgid "Privacy"
+msgstr "Tūmataiti"
+
+msgid "Accent color"
+msgstr "Tae miramira"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Ka tatari ngā karere i te paewhiri. Ka puta tonu ngā mea whāwhai."
+
+msgid "Show messages for"
+msgstr "Te roa e kitea ai ngā karere"
+
+msgid "System sounds"
+msgstr "Ngā oro pūnaha"
+
+msgid "Text size"
+msgstr "Rahi kupu"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Mō te papamahi, mō ngā kupu hoki i ngā hōtaka. Hei whakarahi i ngā mea katoa, whakamahia te Mata."
+
+msgid "Pointer size"
+msgstr "Rahi atatohu"
+
+msgid "High contrast"
+msgstr "Taurangi teitei"
+
+msgid "Click a screen to change it."
+msgstr "Pāwhiria he mata hei huri i ōna tautuhinga."
+
+msgid "Use this screen"
+msgstr "Whakamahi i tēnei mata"
+
+msgid "Resolution"
+msgstr "Taumira"
+
+msgid "Rotation"
+msgstr "Hurihanga"
+
+msgid "Position"
+msgstr "Tūnga"
+
+msgid "To the left"
+msgstr "Ki te mauī"
+
+msgid "To the right"
+msgstr "Ki te matau"
+
+msgid "Mirror on every screen"
+msgstr "Whakaata ki ngā mata katoa"
+
+msgid "Keep these screens as they are?"
+msgstr "Kia noho pēnei ēnei mata?"
+
+msgid "Keep"
+msgstr "Waiho"
+
+msgid "Undo"
+msgstr "Wetewete"
+
+msgid "Play on"
+msgstr "Whakatangi mā"
+
+msgid "Listen with"
+msgstr "Whakarongo mā"
+
+msgid "Microphone"
+msgstr "Hopuoro"
+
+msgid "Volume of each app"
+msgstr "Rōrahi o ia taupānga"
+
+msgid "Pointer speed"
+msgstr "Tere atatohu"
+
+msgid "Left-handed"
+msgstr "Mō te ringa mauī"
+
+msgid "Natural scrolling"
+msgstr "Panuku māori"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Mā te panuku māori, ka whai te whārangi i ō matimati, pērā i te waea."
+
+msgid "Tap the touchpad to click"
+msgstr "Pātōtō i te papapā hei pāwhiri"
+
+msgid "Languages of the keyboard"
+msgstr "Ngā reo o te papapātuhi"
+
+msgid "Super+Space changes between them."
+msgstr "Mā Super+Mokowā e huri i waenga i ērā."
+
+msgid "Speed of a held key"
+msgstr "Tere o te pātuhi e pēhia tonutia ana"
+
+msgid "Time until a held key repeats"
+msgstr "Te roa i mua i te tāruarua o te pātuhi"
+
+msgid "Connect my devices"
+msgstr "Hono i aku pūrere"
+
+msgid "Pair, send files, find a phone"
+msgstr "Takirua, tuku kōnae, kimi waea"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Tāutahia a KDE Connect ki te waea, ki tērā atu rorohiko rānei, i te whatunga kotahi. Kātahi ka whakawhiti ngā karere, ngā kōnae me ngā kupu tārua i waenga i a rāua, he mea whakamuna."
+
+msgid "Turn the screen off after"
+msgstr "Whakaweto i te mata i muri i"
+
+msgid "Lock after"
+msgstr "Raka i muri i"
+
+msgid "Sleep after"
+msgstr "Moe i muri i"
+
+msgid "Never"
+msgstr "Kaua rawa"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Whārangi tukutuku"
+
+msgid "E-mail"
+msgstr "Īmēra"
+
+msgid "Pictures"
+msgstr "Whakaahua"
+
+msgid "Video"
+msgstr "Ataata"
+
+msgid "Music"
+msgstr "Puoro"
+
+msgid "Text files"
+msgstr "Kōnae kupu"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Huaki i te takiurunga"
+
+msgid "Trash"
+msgstr "Ipupara"
+
+msgid "Share resources by itself"
+msgstr "Tohatoha aunoa i ngā rauemi"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Ka mātua te taupānga o mua, ka hoki whakamuri ngā mea huna, ā, ka whakahoki pūmahara ina iti haere. Ka penapena hiko ina heke te pākahiko."
+
+msgid "All running programs"
+msgstr "Ngā hōtaka katoa e rere ana"
+
+msgid "Set the clock from the internet"
+msgstr "Tautuhi i te karaka mā te ipurangi"
+
+msgid "Time zone"
+msgstr "Rohe wā"
+
+msgid "Change the password"
+msgstr "Huri i te kupuhipa"
+
+msgid "Remember recent files"
+msgstr "Maumahara ki ngā kōnae o nā tata nei"
+
+msgid "Remember what was copied"
+msgstr "Maumahara ki ngā mea i tāruatia"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Kei tēnei rorohiko anake. Ki te whakawetohia, ka mukua hoki ngā mea kei roto."
+
+msgid "Firewall"
+msgstr "Pātūahi"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Kāore he tangata o te whatunga e tae ki tētahi hōtaka i tēnei rorohiko, ki te kore koe e huaki i tōna tauranga."
+
+msgid "Computer"
+msgstr "Rorohiko"
+
+msgid "Find a setting"
+msgstr "Kimi tautuhinga"
+
+msgid "Wallpaper"
+msgstr "Papamuri"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Kōwhiri whakaahua"
+
+msgid "Font"
+msgstr "Momotuhi"
+
+msgid "Round corners"
+msgstr "Kokonga porohita"
+
+msgid "Solid bar and panels"
+msgstr "Pae me ngā paewhiri mārō"
+
+msgid "Outline of the clock"
+msgstr "Tapahanga o te karaka"
+
+msgid "Clock on the desktop"
+msgstr "Karaka i te papamahi"
+
+msgid "12-hour clock"
+msgstr "Karaka 12 hāora"
+
+msgid "Date on the desktop"
+msgstr "Rā i te papamahi"
+
+msgid "Date on the bar"
+msgstr "Rā i te pae"
+
+msgid "Search"
+msgstr "Rapu"
+
+msgid "More options"
+msgstr "Ētahi atu kōwhiringa"
+
+msgid "Make your own form"
+msgstr "Hangaia tō ake hōputu"
+
+msgid "Weekday"
+msgstr "Rā o te wiki"
+
+msgid "Month"
+msgstr "Marama"
+
+msgid "Year"
+msgstr "Tau"
+
+msgid "Order"
+msgstr "Raupapa"
+
+msgid "Between them"
+msgstr "Kei waenganui"
+
+msgid "Two digits for days and months"
+msgstr "Kia rua ngā mati mō te rā me te marama"
+
+msgid "Seconds on the bar"
+msgstr "Hēkona i te pae"
+
+msgid "The week starts on"
+msgstr "Ka tīmata te wiki i te"
+
+msgid "Numbers of the weeks"
+msgstr "Ngā tau o ngā wiki"
+
+msgid "Years"
+msgstr "Ngā tau"
+
+msgid "When the lid closes"
+msgstr "Ina kati te taupoki"
+
+msgid "The power button"
+msgstr "Te pātene hiko"
+
+msgid "Magnifier"
+msgstr "Karu whakarahi"
+
+msgid "Delete trash after 30 days"
+msgstr "Muku i te para i muri i ngā rā 30"
+
+msgid "Variable refresh rate"
+msgstr "Auau whakahou taurangi"
+
+msgid "HDR from the next login"
+msgstr "HDR mai i te takiurunga whai ake"
+
+msgid "Log me in without a password"
+msgstr "Takiuru i ahau me te kore kupuhipa"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "I muri anake i te tīmatanga o te rorohiko. Ka āhei te tangata nāna i whakakā ki te pānui i ō kōnae."
+
+msgid "Other people"
+msgstr "Ētahi atu tāngata"
+
+msgid "My picture"
+msgstr "Taku whakaahua"
+
+msgid "Back to the usual look"
+msgstr "Hoki ki te āhua o mua"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Ka hoki ngā tae, te papamuri, te pae, te karaka me ngā matapihi ki te āhua o te rā tuatahi."
+
+msgid "Pointer color"
+msgstr "Tae atatohu"
+
+msgid "Hue"
+msgstr "Kano"
+
+msgid "Saturation"
+msgstr "Kukū"
+
+msgid "Lightness"
+msgstr "Mārama"
+
+msgid "Color code"
+msgstr "Waehere tae"
+
+msgid "Multitasking"
+msgstr "Mahi maha"
+
+msgid "Arrange windows"
+msgstr "Whakaraupapa matapihi"
+
+msgid "Freely"
+msgstr "Noho noa"
+
+msgid "In halves"
+msgstr "Hei haurua"
+
+msgid "One large"
+msgstr "Kotahi te mea nui"
+
+msgid "Gap between windows"
+msgstr "Āputa i waenga i ngā matapihi"
+
+msgid "Solidity of other windows"
+msgstr "Mārō o ētahi atu matapihi"
+
+msgid "Colored frame"
+msgstr "Tāpare whai tae"
+
+msgid "Number of workspaces"
+msgstr "Tokomaha o ngā wāhi mahi"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Mā Super+T e huri i tēnei. Mā Super+ngā pere e neke he matapihi raupapa, mā Super+F e tuku kia mānu."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Mā Super+Alt+S e waiho he matapihi ki te taha, mā Super+S e kawe ki tētahi wāhi mahi, ā, e huna anō."
+
+msgid "Each screen has its own workspaces"
+msgstr "Kei ia mata ōna ake wāhi mahi"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Ko te mata anake kei reira te atatohu ka huri. Mā Super+` e haere ki te mata whai ake, mā Super+O e tuku he matapihi ki reira."
+
+msgid "Made by"
+msgstr "Nā wai i hanga"
+
+msgid "Desktop"
+msgstr "Papamahi"
+
+msgid "One color"
+msgstr "Kotahi te tae"
+
+msgid "Background color"
+msgstr "Tae papamuri"
+
+msgid "How the picture fits"
+msgstr "Te takoto o te whakaahua"
+
+msgid "Fills the screen"
+msgstr "Ka kapi te mata"
+
+msgid "Seen as a whole"
+msgstr "Ka kitea te katoa"
+
+msgid "Darker"
+msgstr "Pōuri ake"
+
+msgid "Next picture after"
+msgstr "Whakaahua whai ake i muri i"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Ka ahu mai ngā whakaahua i te kōpaki o tō ake whakaahua."
+
+msgid "Icons on the desktop"
+msgstr "Tohu i te papamahi"
+
+msgid "Hidden"
+msgstr "Huna"
+
+msgid "Home folder"
+msgstr "Kōpaki kāinga"
+
+msgid "Open"
+msgstr "Huaki"
+
+msgid "Open with another app"
+msgstr "Huaki ki tētahi atu taupānga"
+
+msgid "Trust it and open"
+msgstr "Whakapono, ka huaki"
+
+msgid "Rename"
+msgstr "Tapa anō"
+
+msgid "Move to trash"
+msgstr "Neke ki te ipupara"
+
+msgid "Empty the trash"
+msgstr "Whakawātea i te ipupara"
+
+msgid "Eject"
+msgstr "Pana"
+
+msgid "Properties"
+msgstr "Āhuatanga"
+
+msgid "Use the icons of Xfce"
+msgstr "Whakamahi i ngā tohu a Xfce"
+
+msgid "Small"
+msgstr "Iti"
+
+msgid "Medium"
+msgstr "Waenga"
+
+msgid "Large"
+msgstr "Nui"
+
+msgid "Bar"
+msgstr "Pae"
+
+msgid "Edge of the screen"
+msgstr "Tapa o te mata"
+
+msgid "Below"
+msgstr "Raro"
+
+msgid "Above"
+msgstr "Runga"
+
+msgid "Apps on the bar"
+msgstr "Taupānga i te pae"
+
+msgid "At the start"
+msgstr "Kei te tīmatanga"
+
+msgid "In the middle"
+msgstr "Kei waenganui"
+
+msgid "Hide the bar"
+msgstr "Huna i te pae"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Nekehia te atatohu ki te tapa o te mata, ka hoki mai anō."
+
+msgid "Names of the windows"
+msgstr "Ingoa o ngā matapihi"
+
+msgid "Date"
+msgstr "Rā"
+
+msgid "Battery in percent"
+msgstr "Ōrau o te pākahiko"
+
+msgid "Buttons of the windows"
+msgstr "Pātene o ngā matapihi"
+
+msgid "Left"
+msgstr "Mauī"
+
+msgid "Right"
+msgstr "Matau"
+
+msgid "Shadows"
+msgstr "Ātārangi"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Whakakī i te haurua ina tōia ki te tapa"
+
+msgid "The keyboard follows the pointer"
+msgstr "Ka whai te papapātuhi i te atatohu"
+
+msgid "A new window opens"
+msgstr "Ka huaki he matapihi hou"
+
+msgid "In steps"
+msgstr "Hei arapiki"
+
+msgid "Where there is room"
+msgstr "Ki te wāhi wātea"
+
+msgid "At the pointer"
+msgstr "Ki te atatohu"
+
+msgid "Corner for messages"
+msgstr "Kokonga mō ngā karere"
+
+msgid "Speed of the wheel"
+msgstr "Tere o te wīra"
+
+msgid "Faster when moved quickly"
+msgstr "Tere ake ina tere te neke"
+
+msgid "Time for a double click"
+msgstr "Te roa o te pāwhiri-rua"
+
+msgid "Touchpad rests while typing"
+msgstr "Ka okioki te papapā i a koe e pato ana"
+
+msgid "Both buttons are the middle one"
+msgstr "Ko ngā pātene e rua te pātene waenga"
+
+msgid "Number keys on after login"
+msgstr "Kā ngā pātuhi tau i muri i te takiuru"
+
+msgid "Caps Lock is"
+msgstr "Ko Caps Lock he"
+
+msgid "Change the language with"
+msgstr "Huri i te reo mā"
+
+msgid "Shortcuts"
+msgstr "Pokatata"
+
+msgid "Choose a program for each of these keys."
+msgstr "Kōwhiria he hōtaka mō ia pātuhi nei."
+
+msgid "Windows"
+msgstr "Matapihi"
+
+msgid "Workspaces and screens"
+msgstr "Wāhi mahi me ngā mata"
+
+msgid "Fill the screen, or hide"
+msgstr "Whakakī i te mata, huna rānei"
+
+msgid "Go to the window beside"
+msgstr "Haere ki te matapihi kei te taha"
+
+msgid "Go to a workspace"
+msgstr "Haere ki tētahi wāhi mahi"
+
+msgid "Take the window to a workspace"
+msgstr "Kawe i te matapihi ki tētahi wāhi mahi"
+
+msgid "Go to the next screen"
+msgstr "Haere ki te mata whai ake"
+
+msgid "Send the window to the next screen"
+msgstr "Tuku i te matapihi ki te mata whai ake"
+
+msgid "Nothing"
+msgstr "Kore"
+
+msgid "Warmth"
+msgstr "Mahana"
+
+msgid "Night light in the evening"
+msgstr "Rama pō i te ahiahi"
+
+msgid "Dark mode in the evening"
+msgstr "Aratau pōuri i te ahiahi"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Ko te ahiahi mai i te 18:00 ki te 6:00."
+
+msgid "Name of this computer"
+msgstr "Ingoa o tēnei rorohiko"
+
+msgid "Stage"
+msgstr "Atamira"
+
+msgid "Picture held"
+msgstr "Kua pupuri te whakaahua"
+
+msgid "Swap two screens"
+msgstr "Whakawhiti i ngā mata e rua"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Ko te atamira te mata e mātakina ana e ētahi atu. Kāore te pae, ngā tohu me ngā karere e puta ki reira, ā, ka taea tōna whakaahua te whakatū."
+
+msgid "Dark mode"
+msgstr "Aratau pōuri"
+
+msgid "On"
+msgstr "Kā"
+
+msgid "Off"
+msgstr "Weto"
+
+msgid "Language"
+msgstr "Reo"
+
+msgid "Screenshot"
+msgstr "Hopumata"
+
+msgid "Volume"
+msgstr "Rōrahi"
+
+msgid "Lock"
+msgstr "Raka"
+
+msgid "Brightness"
+msgstr "Kanapa"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Kāore i te wātea"
+
+msgid "Power"
+msgstr "Hiko"
+
+msgid "Saving"
+msgstr "Penapena"
+
+msgid "Balanced"
+msgstr "Taurite"
+
+msgid "Fast"
+msgstr "Tere"
+
+msgid "Just closed"
+msgstr "Nō nākuanei i kati ai"
+
+msgid "Timer"
+msgstr "Matawā"
+
+msgid "Focus"
+msgstr "Arotahi"
+
+msgid "It counts down on the bar"
+msgstr "Ka tatau iho i te pae"
+
+msgid "Time is up"
+msgstr "Kua pau te wā"
+
+msgid "Keep these programs as a nest"
+msgstr "Puritia ēnei hōtaka hei kōhanga"
+
+msgid "Try it out without installing it"
+msgstr "Whakamātau me te kore e tāuta"
+
+msgid "Animations"
+msgstr "Hākoritanga"
+
+msgid "Night light"
+msgstr "Rama pō"
+
+msgid "Health"
+msgstr "Hauora"
+
+msgid "Record"
+msgstr "Hopu"
+
+msgid "Stop"
+msgstr "Whakamutu"
+
+msgid "Copy text"
+msgstr "Tārua kupu"
+
+msgid "The battery is almost empty"
+msgstr "Kua tata pau te pākahiko"
+
+msgid "Plug the computer in soon."
+msgstr "Purua te rorohiko ki te hiko ākuanei."
+
+msgid "Guest"
+msgstr "Manuhiri"
+
+msgid "No password needed"
+msgstr "Kāore e hiahiatia he kupuhipa"
+
+msgid "Password"
+msgstr "Kupuhipa"
+
+msgid "Unlock"
+msgstr "Wetekina"
+
+msgid "Log in"
+msgstr "Takiuru"
+
+msgid "Good morning"
+msgstr "Mōrena"
+
+msgid "Good afternoon"
+msgstr "Kia ora"
+
+msgid "Good evening"
+msgstr "Ahiahi mārie"
+
+msgid "AI programs"
+msgstr "Hōtaka AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Tukua ngā hōtaka AI kia whakahaere i tēnei rorohiko"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Ka hono mā MCP. Ki te kore koe e whakaae, kāore e taea e rātou te huri tētahi mea."
+
+msgid "Copy the connection"
+msgstr "Tārua i te hononga"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Whakapiria ki ngā tautuhinga MCP o tō hōtaka AI."
+
+msgid "What it may do by itself"
+msgstr "Ngā mahi e taea ana e ia anake"
+
+msgid "Stop it now"
+msgstr "Whakamutua ināianei"
+
+msgid "Ask first"
+msgstr "Pātai i te tuatahi"
+
+msgid "It asks you before everything that it does."
+msgstr "Ka pātai ki a koe i mua i ngā mahi katoa."
+
+msgid "Helper"
+msgstr "Kaiāwhina"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Ka whakamahi i te papamahi e ia anake, ā, ka pātai i mua i te tāuta mea."
+
+msgid "Automatic"
+msgstr "Aunoa"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Ka tāuta, ka whakahou hoki e ia anake. Ka pātai i ngā wā katoa i mua i te tango mea."
+
+msgid "Until {}."
+msgstr "Tae noa ki te {}."
+
+msgid "Caps Lock is on"
+msgstr "Kei te kā a Caps Lock"
+
+msgid "Notifications"
+msgstr "Whakamōhiotanga"
+
+msgid "Airplane mode"
+msgstr "Aratau rererangi"
+
+msgid "Do not disturb"
+msgstr "Kaua e whakararuraru"
+
+msgid "No notifications"
+msgstr "Kāore he whakamōhiotanga"
+
+msgid "Checking…"
+msgstr "E taki ana…"
+
+msgid "Same as now"
+msgstr "Pērā i nāianei"
+
+msgid "This file cannot be shown here"
+msgstr "Kāore e taea tēnei kōnae te whakaatu ki konei"
+
+msgid "The password is wrong. Try again."
+msgstr "Kei te hē te kupuhipa. Whakamātauria anō."
+
+msgid "Apps change after you log in again"
+msgstr "Ka huri ngā taupānga ina takiuru anō koe"
+
+msgid "New window"
+msgstr "Matapihi hou"
+
+msgid "Keep on the bar"
+msgstr "Pupuri ki te pae"
+
+msgid "Remove from the bar"
+msgstr "Tango i te pae"
+
+msgid "Close"
+msgstr "Kati"
+
+msgid "No open windows"
+msgstr "Kāore he matapihi tuwhera"
+
+msgid "Settings"
+msgstr "Tautuhinga"
+
+msgid "Size of everything on the screen"
+msgstr "Rahi o ngā mea katoa i te mata"
+
+msgid "Printers"
+msgstr "Pūreta"
+
+msgid "Files"
+msgstr "Kōnae"
+
+msgid "Updates"
+msgstr "Whakahoutanga"
+
+msgid "Copy"
+msgstr "Tārua"
+
+msgid "Only in this version"
+msgstr "Kei tēnei putanga anake"
+
+msgid "Only in the file of today"
+msgstr "Kei te kōnae anake o tēnei rā"
+
+msgid "Font of titles"
+msgstr "Momotuhi taitara"
+
+msgid "Font of documents"
+msgstr "Momotuhi tuhinga"
+
+msgid "Font of code and the terminal"
+msgstr "Momotuhi waehere me te terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Ka mau tonu te momotuhi o te terminal tuwhera, kia huaki rā anō koe i tētahi mea hou."
+
+msgid "As in the interface"
+msgstr "Pērā i te atanga"
+
+msgid "Smooth letters"
+msgstr "Kupu maeneene"
+
+msgid "In gray"
+msgstr "Ki te kiwikiwi"
+
+msgid "In color"
+msgstr "Ki te tae"
+
+msgid "Fit letters to the pixels"
+msgstr "Whakahāngai i ngā pū ki ngā pika"
+
+msgid "Slightly"
+msgstr "Paku noa"
+
+msgid "Fully"
+msgstr "Katoa"
+
+msgid "Order of the colors in a pixel"
+msgstr "Raupapa o ngā tae i te pika"
+
+msgid "Kind of movement"
+msgstr "Momo nekehanga"
+
+msgid "Calm"
+msgstr "Mārire"
+
+msgid "Usual"
+msgstr "Noa"
+
+msgid "Lively"
+msgstr "Hihiko"
+
+msgid "Speed of movement"
+msgstr "Tere o te nekehanga"
+
+msgid "Icons"
+msgstr "Tohu"
+
+msgid "Shape of the pointer"
+msgstr "Āhua o te atatohu"
+
+msgid "Look of programs"
+msgstr "Āhua o ngā hōtaka"
+
+msgid "Add from a file"
+msgstr "Tāpiri mai i te kōnae"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "He tohu, he atatohu, he āhua hōtaka hoki, kua pōkaitia hei tar, hei zip rānei."
+
+msgid "Nothing in this file can be added"
+msgstr "Kāore he mea i tēnei kōnae ka taea te tāpiri"
+
+msgid "Stretched"
+msgstr "Kua whakaroahia"
+
+msgid "Side by side"
+msgstr "Taha ki te taha"
+
+msgid "Across all screens"
+msgstr "Puta noa i ngā mata katoa"
+
+msgid "Into a second color"
+msgstr "Ki tētahi tae tuarua"
+
+msgid "Second color"
+msgstr "Tae tuarua"
+
+msgid "In random order"
+msgstr "Raupapa matapōkere"
+
+msgid "Another picture in the evening"
+msgstr "He whakaahua kē i te ahiahi"
+
+msgid "For the screen"
+msgstr "Mō te mata"
+
+msgid "All"
+msgstr "Katoa"
+
+msgid "As on all"
+msgstr "Pērā i te katoa"
+
+msgid "Save this look as a file"
+msgstr "Tiaki i tēnei āhua hei kōnae"
+
+msgid "Take a look from a file"
+msgstr "Tango āhua mai i te kōnae"
+
+msgid "Stay awake"
+msgstr "Noho oho tonu"
+
+msgid "Dim the screen after"
+msgstr "Whakapōuri i te mata i muri i"
+
+msgid "When nobody is there"
+msgstr "Ina kore he tangata"
+
+msgid "Plugged in"
+msgstr "Kua puru ki te hiko"
+
+msgid "On battery"
+msgstr "Mā te pākahiko"
+
+msgid "When the battery is almost empty"
+msgstr "Ina tata pau te pākahiko"
+
+msgid "Hibernate"
+msgstr "Moe hōtoke"
+
+msgid "Sleep, then hibernate"
+msgstr "Moe, kātahi ka moe hōtoke"
+
+msgid "Keyboard light"
+msgstr "Rama papapātuhi"
+
+msgid "Programs in the background"
+msgstr "Hōtaka i te papamuri"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Ko ngā hōtaka pērā i te kōrerorero ka whakaatu i konei kei te rere rātou. Ko ngā mea kāore he wāhi mō rātou kei muri i te pere."
+
+msgid "Where each sign stands"
+msgstr "Te tūnga o ia tohu"
+
+msgid "On the bar"
+msgstr "Kei te pae"
+
+msgid "Behind the arrow"
+msgstr "Kei muri i te pere"
+
+msgid "No program shows a sign now"
+msgstr "Kāore he hōtaka e whakaatu tohu ana ināianei"
+
+msgid "This program does not answer"
+msgstr "Kāore tēnei hōtaka e whakautu"
+
+msgid "There is nothing in this menu"
+msgstr "Kāore he mea i tēnei tahua"
+
+msgid "Places"
+msgstr "Wāhi"
+
+msgid "Recent files"
+msgstr "Kōnae o nā tata nei"
+
+msgid "Clear this list"
+msgstr "Whakawātea i tēnei rārangi"
+
+msgid "Nothing here yet"
+msgstr "Kāore anō he mea i konei"
+
+msgid "New"
+msgstr "Hou"
+
+msgid "Add to favorites"
+msgstr "Tāpiri ki ngā makau"
+
+msgid "Remove from favorites"
+msgstr "Tango i ngā makau"
+
+msgid "Put on the desktop"
+msgstr "Waiho ki te papamahi"
+
+msgid "No longer open at login"
+msgstr "Kāti te huaki i te takiurunga"
+
+msgid "Hide from the menu"
+msgstr "Huna i te tahua"
+
+msgid "Show in the menu"
+msgstr "Whakaatu i te tahua"
+
+msgid "Hidden apps"
+msgstr "Taupānga huna"
+
+msgid "Remove this app"
+msgstr "Tango i tēnei taupānga"
+
+msgid "Open with the other graphics card"
+msgstr "Huaki mā tērā atu kāri whakairoiro"
+
+msgid "Name"
+msgstr "Ingoa"
+
+msgid "Icon"
+msgstr "Tohu"
+
+msgid "Command"
+msgstr "Tohutohu"
+
+msgid "Category"
+msgstr "Kāwai"
+
+msgid "Save"
+msgstr "Tiaki"
+
+msgid "Undo all changes"
+msgstr "Wetewete i ngā huringa katoa"
+
+msgid "Run a command"
+msgstr "Whakahaere tohutohu"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Mā Tab e whakaoti, mā Ctrl+Enter e whakahaere i te terminal."
+
+msgid "There is no program “{}”."
+msgstr "Kāore he hōtaka ko “{}”."
+
+msgid "Show in its folder"
+msgstr "Whakaatu i tōna kōpaki"
+
+msgid "Open with {}"
+msgstr "Huaki ki a {}"
+
+msgid "Remove from this list"
+msgstr "Tango i tēnei rārangi"
+
+msgid "Width of the start menu"
+msgstr "Whānui o te tahua tīmata"
+
+msgid "Height of the start menu"
+msgstr "Teitei o te tahua tīmata"
+
+msgid "Columns in the start menu"
+msgstr "Tīwae i te tahua tīmata"
+
+msgid "Icons in the start menu"
+msgstr "Tohu i te tahua tīmata"
+
+msgid "Most used apps first"
+msgstr "Ko ngā taupānga e kaha whakamahia ana i mua"
+
+msgid "Favorites in the start menu"
+msgstr "Makau i te tahua tīmata"
+
+msgid "Categories in the start menu"
+msgstr "Kāwai i te tahua tīmata"
+
+msgid "Places in the start menu"
+msgstr "Wāhi i te tahua tīmata"
+
+msgid "Recent files in the start menu"
+msgstr "Kōnae o nā tata nei i te tahua tīmata"
+
+msgid "Title bars"
+msgstr "Pae taitara"
+
+msgid "Workspaces"
+msgstr "Wāhi mahi"
+
+msgid "Corners and gestures"
+msgstr "Kokonga me ngā tohu ringa"
+
+msgid "Order of the buttons"
+msgstr "Raupapa o ngā pātene"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Kōwhiria he pātene, kātahi ka neke mā ngā pere, ka tango rānei."
+
+msgid "Double click on the title"
+msgstr "Pāwhiri-rua i te taitara"
+
+msgid "Middle click on the title"
+msgstr "Pāwhiri waenga i te taitara"
+
+msgid "Right click on the title"
+msgstr "Pāwhiri matau i te taitara"
+
+msgid "Wheel on the title"
+msgstr "Wīra i te taitara"
+
+msgid "Fill the screen"
+msgstr "Whakakī i te mata"
+
+msgid "Roll up"
+msgstr "Pōkai ake"
+
+msgid "Minimize"
+msgstr "Whakaiti"
+
+msgid "Behind the others"
+msgstr "Ki muri i ērā atu"
+
+msgid "Always on top"
+msgstr "Ki runga i ngā wā katoa"
+
+msgid "On all workspaces"
+msgstr "I ngā wāhi mahi katoa"
+
+msgid "Menu of the window"
+msgstr "Tahua o te matapihi"
+
+msgid "Move"
+msgstr "Neke"
+
+msgid "Change the size"
+msgstr "Huri i te rahi"
+
+msgid "To another workspace"
+msgstr "Ki tētahi atu wāhi mahi"
+
+msgid "To the next screen"
+msgstr "Ki te mata whai ake"
+
+msgid "Icon of the program"
+msgstr "Tohu o te hōtaka"
+
+msgid "Key for moving a window anywhere"
+msgstr "Pātuhi mō te neke matapihi ki hea noa"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Puritia, ka tō: mā te pātene mauī e neke te matapihi, mā te pātene matau e huri tōna rahi."
+
+msgid "Width of the edge for resizing"
+msgstr "Whānui o te tapa mō te huri rahi"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Kāore e taea e ngā hōtaka te haere ki mua e rātou anake"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Engari ka whakaatu te pae ko tēhea matapihi e hiahia ana ki a koe."
+
+msgid "Alt+Tab shows"
+msgstr "Ka whakaatu a Alt+Tab"
+
+msgid "As a list"
+msgstr "Hei rārangi"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Ka haere a Alt+Tab puta noa i ngā wāhi mahi katoa"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Ka noho a Alt+Tab ki tēnei mata"
+
+msgid "Alt+Tab appears after"
+msgstr "Ka puta a Alt+Tab i muri i"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Ko ngā matapihi anake o tēnei wāhi mahi i te pae"
+
+msgid "Names of the workspaces"
+msgstr "Ingoa o ngā wāhi mahi"
+
+msgid "The first one comes after the last"
+msgstr "Ka whai te mea tuatahi i te mea whakamutunga"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Tōia he matapihi ki te taha hei huri i te wāhi mahi"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Puritia te matapihi ki te tapa mauī, matau rānei o te mata mō te wā poto."
+
+msgid "The corners of the screen do something"
+msgstr "He mahi tā ngā kokonga o te mata"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Nekehia te atatohu ki tētahi kokonga. Kāore he mea e puta i te wā e kapi ana te mata i tētahi hōtaka."
+
+msgid "Corner"
+msgstr "Kokonga"
+
+msgid "The pointer waits in the corner for"
+msgstr "Te roa o te tatari a te atatohu i te kokonga"
+
+msgid "Gestures on the touchpad"
+msgstr "Tohu ringa i te papapā"
+
+msgid "What the fingers do"
+msgstr "Ngā mahi a ngā matimati"
+
+msgid "Swipe left"
+msgstr "Koni mauī"
+
+msgid "Swipe right"
+msgstr "Koni matau"
+
+msgid "Swipe up"
+msgstr "Koni ake"
+
+msgid "Swipe down"
+msgstr "Koni iho"
+
+msgid "Pinch together"
+msgstr "Kini mai"
+
+msgid "Spread apart"
+msgstr "Whakatuwhera i ngā matimati"
+
+msgid "Rest and hold"
+msgstr "Whakatakoto, ka pupuri"
+
+msgid "Edge of the touchscreen"
+msgstr "Tapa o te matapā"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Konihia te matimati kotahi mai i te tapa ki roto i te mata."
+
+msgid "Show the desktop"
+msgstr "Whakaatu i te papamahi"
+
+msgid "Next workspace"
+msgstr "Wāhi mahi whai ake"
+
+msgid "Previous workspace"
+msgstr "Wāhi mahi o mua"
+
+msgid "Add a workspace"
+msgstr "Tāpiri wāhi mahi"
+
+msgid "Remove this workspace"
+msgstr "Tango i tēnei wāhi mahi"
+
+msgid "Sticky keys"
+msgstr "Pātuhi piri"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Kotahi te pēhanga o Shift, Ctrl, Alt, te pātuhi Windows rānei, ka pā ki te pātuhi whai ake. Kia rua ngā pēhanga ka raka, kia toru ka tuku."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Pātai ina pēhia a Shift kia rima ngā wā"
+
+msgid "Turn on sticky keys?"
+msgstr "Whakakā i ngā pātuhi piri?"
+
+msgid "Turn on"
+msgstr "Whakakā"
+
+msgid "Not now"
+msgstr "Kaua ināianei"
+
+msgid "Do not ask again"
+msgstr "Kaua e pātai anō"
+
+msgid "Slow keys"
+msgstr "Pātuhi pōturi"
+
+msgid "Hold each key for"
+msgstr "Te roa e pupuri ai i ia pātuhi"
+
+msgid "Ignore repeated presses"
+msgstr "Waiho ngā pēhanga tāruarua"
+
+msgid "Ignore the same key for"
+msgstr "Te roa e waiho ai te pātuhi ōrite"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Whakaatu ina huri a Caps Lock, a Num Lock rānei"
+
+msgid "Sounds for these keys"
+msgstr "Oro mō ēnei pātuhi"
+
+msgid "Move the pointer with the number pad"
+msgstr "Neke i te atatohu mā te papatau"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Ina weto a Num Lock: ka pāwhiri a 5, ka pāwhiri-rua a +, ka pupuri a 0, ka tuku a “.”. Mā / * - e kōwhiri te pātene mauī, waenga, matau rānei."
+
+msgid "Speed with the number pad"
+msgstr "Tere mā te papatau"
+
+msgid "Time until full speed"
+msgstr "Te roa kia tino tere"
+
+msgid "Click by resting the pointer"
+msgstr "Pāwhiri mā te whakatā i te atatohu"
+
+msgid "Rest before the click"
+msgstr "Te roa o te whakatā i mua i te pāwhiri"
+
+msgid "Right click by holding the left button"
+msgstr "Pāwhiri matau mā te pupuri i te pātene mauī"
+
+msgid "Hold the button for"
+msgstr "Te roa e pupuri ai i te pātene"
+
+msgid "Flash instead of a sound"
+msgstr "Kia muramura, kaua e tangi"
+
+msgid "Window title"
+msgstr "Taitara matapihi"
+
+msgid "Whole screen"
+msgstr "Mata katoa"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Mā Ctrl e whakaatu kei hea te atatohu"
+
+msgid "Magnify more or less"
+msgstr "Whakarahi ake, whakaiti iho rānei"
+
+msgid "Magnification"
+msgstr "Whakarahinga"
+
+msgid "It magnifies"
+msgstr "Ka whakarahi i"
+
+msgid "Around the pointer"
+msgstr "Huri noa i te atatohu"
+
+msgid "Follow what is typed"
+msgstr "Whai i ngā mea e patoa ana"
+
+msgid "Click"
+msgstr "Pāwhiri"
+
+msgid "Double click"
+msgstr "Pāwhiri-rua"
+
+msgid "Right click"
+msgstr "Pāwhiri matau"
+
+msgid "Drag"
+msgstr "Tō"
+
+msgid "To another corner"
+msgstr "Ki tētahi atu kokonga"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Whatunga taura"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Raraunga pūkoro"
+
+msgid "Hotspot"
+msgstr "Wāhi ahokore"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Ka hono ētahi atu pūrere ki te ipurangi mā tēnei rorohiko. I taua wā ka wehe ia i tōna ake whatunga Wi-Fi."
+
+msgid "Connect"
+msgstr "Hono"
+
+msgid "Disconnect"
+msgstr "Momotu"
+
+msgid "Forget"
+msgstr "Wareware"
+
+msgid "Connecting…"
+msgstr "E hono ana…"
+
+msgid "Almost there…"
+msgstr "Kua tata…"
+
+msgid "Hidden network"
+msgstr "Whatunga huna"
+
+msgid "Name of the network"
+msgstr "Ingoa o te whatunga"
+
+msgid "Search again"
+msgstr "Rapu anō"
+
+msgid "Searching…"
+msgstr "E rapu ana…"
+
+msgid "No internet"
+msgstr "Kāore he ipurangi"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Kua hono tēnei rorohiko, engari kāore te whatunga e tae ki te ipurangi."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "E hiahia ana tēnei whatunga kia takiuru koe i tētahi whārangi tukutuku i te tuatahi."
+
+msgid "Open the login page"
+msgstr "Huaki i te whārangi takiuru"
+
+msgid "Saved"
+msgstr "Kua tiakina"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Kāore he kupuhipa o tēnei whatunga. Tērā pea ka taea e ngā tāngata e tata ana te pānui ngā mea ka tukuna."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Me whai pūkete nō tētahi kamupene, kura rānei mō tēnei whatunga. Tāurua ki ngā taipitopito whatunga."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Kua tawhito te whakamarutanga o tēnei whatunga, ā, he māmā te wāhi. Ka taea te whakarite i ngā taipitopito whatunga anake."
+
+msgid "Network details"
+msgstr "Taipitopito whatunga"
+
+msgid "The connection did not work. Try again."
+msgstr "Kāore i tutuki te hononga. Whakamātauria anō."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "I whakakāhore te whatunga i tēnei rorohiko. Tērā pea kei te hē te kupuhipa, kei te tawhiti rawa rānei te whatunga."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Kāore te whatunga e whakautu. Tērā pea ka āwhina te tīmata anō i tōna router."
+
+msgid "This network is not nearby any more."
+msgstr "Kāore tēnei whatunga e tata ana ināianei."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Kāore koe e whakaaetia ana ki te huri i tēnei. Pātai ki te tangata e tiaki ana i tēnei rorohiko."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Kāore te ratonga whatunga e whakautu. Whakamātauria anō ākuanei."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Kāore e taea te kōwhiri whatunga i konei, nā te mea kāore a NetworkManager e rere ana i tēnei rorohiko."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Kāore he Wi-Fi o tēnei rorohiko."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Kua whakawetohia te Wi-Fi e tētahi pātuhi, pana rānei i te rorohiko."
+
+msgid "The password has at least 8 characters."
+msgstr "Kia 8 neke atu ngā pūāhua o te kupuhipa."
+
+msgid "No cable"
+msgstr "Kāore he taura"
+
+msgid "All networks"
+msgstr "Ngā whatunga katoa"
+
+msgid "No networks nearby"
+msgstr "Kāore he whatunga e tata ana"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Ka tonoa e tēnei VPN tana kupuhipa mā te huarahi kāore e taea te whakaatu i konei. Tiakina te kupuhipa ki ngā taipitopito whatunga, kātahi ka whakakā anō i te VPN."
+
+msgid "Private key"
+msgstr "Kī tūmataiti"
+
+msgid "Password of the certificate"
+msgstr "Kupuhipa o te tiwhikete"
+
+msgid "Show the password"
+msgstr "Whakaatu i te kupuhipa"
+
+msgid "Cancel"
+msgstr "Whakakore"
+
+msgid "Back"
+msgstr "Hoki"
+
+msgid "My shortcuts"
+msgstr "Aku pokatata"
+
+msgid "New shortcut"
+msgstr "Pokatata hou"
+
+msgid "Press the new keys"
+msgstr "Pēhia ngā pātuhi hou"
+
+msgid "Esc cancels."
+msgstr "Mā Esc e whakakore."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Kōwhiria ngā pātuhi pupuri i konei, kātahi ka pēhi i te mea whakamutunga."
+
+msgid "Used by: {}"
+msgstr "E whakamahia ana e: {}"
+
+msgid "Take over"
+msgstr "Tangohia mai"
+
+msgid "Other keys"
+msgstr "Pātuhi kē"
+
+msgid "Use anyway"
+msgstr "Whakamahia tonu"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "He maha ngā taupānga e whakamahi ana i ēnei pātuhi. Kāore e tae atu ki a rātou ā muri nei."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Mō te pato tēnei pātuhi. Puritia tahitia a Ctrl, a Alt, a Super rānei."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Nō te pūnaha tonu a Ctrl+Alt+F1 ki a F12. Koinei te huarahi ki waho ina mau te mata."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Ka huri ēnei pātuhi i te reo o te papapātuhi. Kei te whārangi Papapātuhi ētahi atu mō tērā."
+
+msgid "Change"
+msgstr "Huri"
+
+msgid "Remove"
+msgstr "Tango"
+
+msgid "Add other keys"
+msgstr "Tāpiri pātuhi kē"
+
+msgid "Set back to"
+msgstr "Whakahoki ki"
+
+msgid "Set all shortcuts back"
+msgstr "Whakahoki i ngā pokatata katoa"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Ka hoki ngā pātuhi o te papamahi ki te āhua o te rā tuatahi. Ka noho tonu aku pokatata mehemea e wātea ana ō rātou pātuhi."
+
+msgid "Open an app"
+msgstr "Huaki taupānga"
+
+msgid "Open a page or turn a switch"
+msgstr "Huaki whārangi, huri pana rānei"
+
+msgid "Such as: firefox --private-window"
+msgstr "Hei tauira: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Kāore he hōtaka pērā i tēnei rorohiko."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Nāu ake te kōnae ~/.config/labwc/rc.xml, nō reira kāore he pānga o ngā huringa i konei."
+
+msgid "Louder"
+msgstr "Kaha ake te oro"
+
+msgid "Quieter"
+msgstr "Iti iho te oro"
+
+msgid "Sound off or on"
+msgstr "Oro kā, weto rānei"
+
+msgid "Play or pause"
+msgstr "Whakatangi, okioki rānei"
+
+msgid "Pause"
+msgstr "Okioki"
+
+msgid "Next track"
+msgstr "Waiata whai ake"
+
+msgid "Previous track"
+msgstr "Waiata o mua"
+
+msgid "Brighter screen"
+msgstr "Mata mārama ake"
+
+msgid "Darker screen"
+msgstr "Mata pōuri ake"
+
+msgid "Previous window"
+msgstr "Matapihi o mua"
+
+msgid "Screenshot of the whole screen"
+msgstr "Hopumata o te mata katoa"
+
+msgid "Show the window put aside"
+msgstr "Whakaatu i te matapihi i waiho ki te taha"
+
+msgid "Calculator"
+msgstr "Tātaitai"
+
+msgid "Documents"
+msgstr "Tuhinga"
+
+msgid "Spreadsheets"
+msgstr "Ripanga"
+
+msgid "Presentations"
+msgstr "Whakaaturanga"
+
+msgid "Source code"
+msgstr "Waehere pūtake"
+
+msgid "Files open with"
+msgstr "Ka huaki ngā kōnae ki"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Ka tīmata ēnei ina takiuru koe. Whakawetohia ngā mea kāore e hiahiatia: ka tere ake te rite o te rorohiko."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Mā te papamahi tonu tēnei e mahi, nō reira ka noho weto"
+
+msgid "From the system"
+msgstr "Nō te pūnaha"
+
+msgid "Wait before it starts"
+msgstr "Tatari i mua i te tīmata"
+
+msgid "Start now"
+msgstr "Tīmata ināianei"
+
+msgid "{} s"
+msgstr "{} hēk"
+
+msgid "What is plugged in"
+msgstr "Ngā mea kua puru mai"
+
+msgid "When a USB drive comes"
+msgstr "Ina tae mai he pūrere USB"
+
+msgid "When a memory card comes"
+msgstr "Ina tae mai he kāri pūmahara"
+
+msgid "When a disc comes"
+msgstr "Ina tae mai he kōpae"
+
+msgid "When a camera comes"
+msgstr "Ina tae mai he kāmera"
+
+msgid "When a phone or player comes"
+msgstr "Ina tae mai he waea, he pūrere puoro rānei"
+
+msgid "Open the folder"
+msgstr "Huaki i te kōpaki"
+
+msgid "Do nothing"
+msgstr "Kaua e aha"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Kua purua mai. Kei te hiahia koe ki te huaki?"
+
+msgid "You can take it out now."
+msgstr "Ka taea te tango ināianei."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Kei te whakamahia tonutia e {}. Katia, ka whakamātau anō."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Kei te whakamahia tonutia e tētahi hōtaka. Katia ōna kōnae, ka whakamātau anō."
+
+msgid "Please wait, leave it in"
+msgstr "Taihoa koa, waiho kia puru ana"
+
+msgid "Locked with a password"
+msgstr "Kua rakaina ki te kupuhipa"
+
+msgid "Password for {}"
+msgstr "Kupuhipa mō {}"
+
+msgid "It could not be opened."
+msgstr "Kāore i taea te huaki."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Kāore i taea te pana. Waiho kia puru ana, ka whakamātau anō."
+
+msgid "USB drive"
+msgstr "Pūrere USB"
+
+msgid "Memory card"
+msgstr "Kāri pūmahara"
+
+msgid "Disc"
+msgstr "Kōpae"
+
+msgid "Camera"
+msgstr "Kāmera"
+
+msgid "Phone or player"
+msgstr "Waea, pūrere puoro rānei"
+
+msgid "Cut"
+msgstr "Tapahi"
+
+msgid "Paste"
+msgstr "Whakapiri"
+
+msgid "Select all"
+msgstr "Tīpako katoa"
+
+msgid "New folder"
+msgstr "Kōpaki hou"
+
+msgid "New document"
+msgstr "Tuhinga hou"
+
+msgid "Empty document"
+msgstr "Tuhinga piako"
+
+msgid "Sort by"
+msgstr "Kōmaka mā"
+
+msgid "Kind"
+msgstr "Momo"
+
+msgid "Size"
+msgstr "Rahi"
+
+msgid "Keep the icons sorted"
+msgstr "Kia raupapa tonu ngā tohu"
+
+msgid "Close the gaps"
+msgstr "Whakakapi i ngā āputa"
+
+msgid "Delete forever"
+msgstr "Muku mō ake tonu"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "Ka mukua a “{}”. Kāore e taea tēnei te wetewete."
+
+msgid "There is no trash for this place."
+msgstr "Kāore he ipupara mō tēnei wāhi."
+
+msgid "{} and more: {}"
+msgstr "{} me ētahi atu: {}"
+
+msgid "This name is already there"
+msgstr "Kei konā kē tēnei ingoa"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nKi te whakakapia e koe, ka haere te mea tawhito ki te ipupara."
+
+msgid "Keep both"
+msgstr "Pupuri i ngā mea e rua"
+
+msgid "Replace"
+msgstr "Whakakapi"
+
+msgid "Skip"
+msgstr "Pekehia"
+
+msgid "Copying…"
+msgstr "E tārua ana…"
+
+msgid "Moving…"
+msgstr "E neke ana…"
+
+msgid "This did not work"
+msgstr "Kāore tēnei i tutuki"
+
+msgid "You do not have the right to do this."
+msgstr "Kāore ō mōtika ki te mahi i tēnei."
+
+msgid "The disk is full."
+msgstr "Kua kī te kōpae."
+
+msgid "This file or folder is no longer there."
+msgstr "Kua kore tēnei kōnae, kōpaki rānei i konā."
+
+msgid "A folder cannot go into itself."
+msgstr "Kāore e taea te kuhu i te kōpaki ki roto i a ia anō."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Kāore e taea tēnei hei ingoa. Kaua e piako, kaua hoki he “/” ki roto."
+
+msgid "{} more"
+msgstr "{} atu anō"
+
+msgid "Drives and USB sticks"
+msgstr "Kōpae me ngā pūrere USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Ka tū ēnei ki te papamahi i te taha o ngā kōnae."
+
+msgid "Screen with the icons"
+msgstr "Te mata kei reira ngā tohu"
+
+msgid "Show messages with mako"
+msgstr "Whakaatu karere mā mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Tau i ngā tohu hōtaka"
+
+msgid "Do not disturb at set times"
+msgstr "Kaua e whakararuraru i ngā wā kua whakaritea"
+
+msgid "Starts at"
+msgstr "Ka tīmata i te"
+
+msgid "Ends at"
+msgstr "Ka mutu i te"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Kaua e whakararuraru i te wā e tiria ana te mata"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Kaua e whakararuraru i te wā e kapi ana te mata i te hōtaka"
+
+msgid "Every program that sends something appears here."
+msgstr "Ka puta i konei ngā hōtaka katoa e tuku mea ana."
+
+msgid "Allow messages"
+msgstr "Whakaae ki ngā karere"
+
+msgid "Show on the screen"
+msgstr "Whakaatu ki te mata"
+
+msgid "Play a sound"
+msgstr "Whakatangi oro"
+
+msgid "Show the text on the lock screen"
+msgstr "Whakaatu i te kupu ki te mata raka"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Kia puta hoki i te wā o “Kaua e whakararuraru”"
+
+msgid "Only in the list"
+msgstr "Ki te rārangi anake"
+
+msgid "Now"
+msgstr "Ināianei"
+
+msgid "{} min ago"
+msgstr "{} meneti i mua"
+
+msgid "{} h ago"
+msgstr "{} hāora i mua"
+
+msgid "Remove all"
+msgstr "Tango katoa"
+
+msgid "Reply"
+msgstr "Whakautu"
+
+msgid "Send"
+msgstr "Tuku"
+
+msgid "Louder than 100%"
+msgstr "Kaha ake i te 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "He pai mō ngā hopunga ngāwari. Tērā pea ka taratara te oro o ētahi atu."
+
+msgid "Balance left and right"
+msgstr "Taurite mauī me te matau"
+
+msgid "Connector"
+msgstr "Pūhono"
+
+msgid "Test the speakers"
+msgstr "Whakamātau i ngā tukuoro"
+
+msgid "Front left"
+msgstr "Mua mauī"
+
+msgid "Front right"
+msgstr "Mua matau"
+
+msgid "Center"
+msgstr "Waenganui"
+
+msgid "Bass speaker"
+msgstr "Tukuoro hōhonu"
+
+msgid "Side left"
+msgstr "Taha mauī"
+
+msgid "Side right"
+msgstr "Taha matau"
+
+msgid "Back left"
+msgstr "Muri mauī"
+
+msgid "Back right"
+msgstr "Muri matau"
+
+msgid "What it hears now"
+msgstr "Ngā mea e rongo ana ia ināianei"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Te mahi a te pūrere: me tōna hopuoro, me te kore rānei, mā te HDMI rānei."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Ngā taupānga e whakatangi ana, e hopu ana rānei ināianei. Mā te pāwhiri e kōwhiri pūrere kē mō tētahi."
+
+msgid "Like all others"
+msgstr "Pērā i ērā atu katoa"
+
+msgid "The sound system does not answer"
+msgstr "Kāore te pūnaha oro e whakautu"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "Kāore a PipeWire e rere ana. I te nuinga o te wā ka tīmata i te takiurunga, ā, ka whai tēnei whārangi ina tae mai."
+
+msgid "Sound of a notification"
+msgstr "Oro whakamōhiotanga"
+
+msgid "Sound at login"
+msgstr "Oro takiuru"
+
+msgid "Sound at logout"
+msgstr "Oro takiputa"
+
+msgid "Sound when plugged in"
+msgstr "Oro ina purua mai"
+
+msgid "Sound when pulled out"
+msgstr "Oro ina tangohia"
+
+msgid "Sound of an almost empty battery"
+msgstr "Oro ina tata pau te pākahiko"
+
+msgid "Sound of a screenshot"
+msgstr "Oro hopumata"
+
+msgid "Sound of louder and quieter"
+msgstr "Oro mō te kaha ake me te iti iho"
+
+msgid "Sound of the timer"
+msgstr "Oro matawā"
+
+msgid "Usual sound"
+msgstr "Oro noa"
+
+msgid "No sound"
+msgstr "Kāore he oro"
+
+msgid "Choose a file"
+msgstr "Kōwhiri kōnae"
+
+msgid "{} uses the microphone"
+msgstr "Kei te whakamahi a {} i te hopuoro"
+
+msgid "{} uses the camera"
+msgstr "Kei te whakamahi a {} i te kāmera"
+
+msgid "Position in the song"
+msgstr "Tūnga i te waiata"
+
+msgid "Time to think again before the end"
+msgstr "He wā hei whakaaro anō i mua i te mutunga"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "I mua i te wetonga, i te tīmata anōtanga rānei o te rorohiko, i mua hoki i tō takiputa. Mā te 0 ka mahi tonu atu."
+
+msgid "Shut the computer down?"
+msgstr "Whakaweto i te rorohiko?"
+
+msgid "Restart the computer?"
+msgstr "Tīmata anō i te rorohiko?"
+
+msgid "Log out?"
+msgstr "Takiputa?"
+
+msgid "By itself in {} s"
+msgstr "Aunoa i roto i te {} hēk"
+
+msgid "The programs are closing…"
+msgstr "E kati ana ngā hōtaka…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Kei te tuwhera tonu ēnei. Tērā pea kei reira ētahi mea kāore anō kia tiakina."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Kei te mahi tonu tētahi mea, ā, e tono ana kia tatari koe."
+
+msgid "Do it anyway"
+msgstr "Mahia tonutia"
+
+msgid "Stay"
+msgstr "Noho"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Tīmata anō ki ngā tautuhinga o te firmware"
+
+msgid "Restart into {}"
+msgstr "Tīmata anō ki {}"
+
+msgid "Copy a report about this computer"
+msgstr "Tārua pūrongo mō tēnei rorohiko"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Ko ngā taputapu me ngā putanga, mā te hunga e āwhina ana i a koe. Kāore he ingoa, he tau rangatū, he wāhi noho rānei kei roto."
+
+msgid "Copied"
+msgstr "Kua tāruatia"
+
+msgid "Weak"
+msgstr "Ngoikore"
+
+msgid "Fair"
+msgstr "Āhua pai"
+
+msgid "Good"
+msgstr "Pai"
+
+msgid "Strong"
+msgstr "Kaha"
+
+msgid "Touchpad"
+msgstr "Papapā"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Weto te papapā ina honoa he kiore"
+
+msgid "Speed of the touchpad"
+msgstr "Tere o te papapā"
+
+msgid "Faster with a quick finger"
+msgstr "Tere ake ina tere te matimati"
+
+msgid "Page follows the fingers"
+msgstr "Ka whai te whārangi i ngā matimati"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Tere panuku o te papapā"
+
+msgid "Scroll with"
+msgstr "Panuku mā"
+
+msgid "Two fingers"
+msgstr "Matimati e rua"
+
+msgid "Edge of the touchpad"
+msgstr "Tapa o te papapā"
+
+msgid "Right click on the touchpad"
+msgstr "Pāwhiri matau i te papapā"
+
+msgid "In the corner"
+msgstr "I te kokonga"
+
+msgid "Tap, then hold to drag"
+msgstr "Pātōtō, kātahi ka pupuri hei tō"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Ka haere tonu te tō ina hiki te matimati"
+
+msgid "Distance before dragging starts"
+msgstr "Tawhiti i mua i te tīmata o te tō"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Panuku mā te neke me te pupuri i te pātene waenga"
+
+msgid "The touchscreen is"
+msgstr "Ko te matapā he"
+
+msgid "Pen and tablet"
+msgstr "Pene me te papatuhi"
+
+msgid "The pen writes on"
+msgstr "Ka tuhi te pene ki"
+
+msgid "Tablet for the left hand"
+msgstr "Papatuhi mō te ringa mauī"
+
+msgid "Pressure for a thick line"
+msgstr "Pēhanga mō te rārangi mātotoru"
+
+msgid "Light"
+msgstr "Māmā"
+
+msgid "Firm"
+msgstr "Mārō"
+
+msgid "Lower button of the pen"
+msgstr "Pātene raro o te pene"
+
+msgid "Upper button of the pen"
+msgstr "Pātene runga o te pene"
+
+msgid "Middle click"
+msgstr "Pāwhiri waenga"
+
+msgid "The pen moves like a mouse"
+msgstr "Ka neke te pene pērā i te kiore"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Tere o te pene hei kiore"
+
+msgid "Unused at the left"
+msgstr "Kāore e whakamahia i te mauī"
+
+msgid "Unused at the top"
+msgstr "Kāore e whakamahia i runga"
+
+msgid "Width in use"
+msgstr "Whānui e whakamahia ana"
+
+msgid "Height in use"
+msgstr "Teitei e whakamahia ana"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Mā te 0 mm mō te whānui, mō te teitei rānei ka tae ki te pito o te papatuhi."
+
+msgid "Try the pen here"
+msgstr "Whakamātauria te pene i konei"
+
+msgid "Turn the picture with the computer"
+msgstr "Hurihia te whakaahua i te taha o te rorohiko"
+
+msgid "Brightness follows the room"
+msgstr "Ka whai te kanapa i te mārama o te rūma"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "I te rūma pōuri ka pōuri ake te mata, engari kāore e kanapa ake i tāu i whakarite ai."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Whakaae ki tēnei pūrere Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Ka taea e te pūrere pēnei te pānui ngā mea katoa i te pūmahara. Whakaaetia anake ngā mea e whakapono ana koe."
+
+msgid "Once"
+msgstr "Kia kotahi"
+
+msgid "Always"
+msgstr "I ngā wā katoa"
+
+msgid "Allowed"
+msgstr "Kua whakaaetia"
+
+msgid "Nothing was plugged in yet"
+msgstr "Kāore anō he mea kia purua mai"
+
+msgid "Printing"
+msgstr "Tā"
+
+msgid "Waiting to print"
+msgstr "E tatari ana kia tāia"
+
+msgid "The printer has no paper"
+msgstr "Kāore he pepa i te pūreta"
+
+msgid "Paper is stuck in the printer"
+msgstr "Kua mau te pepa i te pūreta"
+
+msgid "The printer has no ink"
+msgstr "Kāore he waituhi i te pūreta"
+
+msgid "The printer is low on ink"
+msgstr "Kua iti te waituhi o te pūreta"
+
+msgid "The printer is open"
+msgstr "Kei te tuwhera te pūreta"
+
+msgid "The printer does not answer"
+msgstr "Kāore te pūreta e whakautu"
+
+msgid "The printer needs you"
+msgstr "Kei te hiahia te pūreta ki a koe"
+
+msgid "The printer is paused"
+msgstr "Kei te okioki te pūreta"
+
+msgid "Graphics cards"
+msgstr "Kāri whakairoiro"
+
+msgid "Draws the desktop"
+msgstr "Ka tuhi i te papamahi"
+
+msgid "For games and large programs"
+msgstr "Mō ngā kēmu me ngā hōtaka nui"
+
+msgid "Appointments"
+msgstr "Whakaritenga"
+
+msgid "New appointment"
+msgstr "Whakaritenga hou"
+
+msgid "What is it?"
+msgstr "He aha?"
+
+msgid "All day"
+msgstr "Te rā katoa"
+
+msgid "Begins"
+msgstr "Ka tīmata"
+
+msgid "Ends"
+msgstr "Ka mutu"
+
+msgid "Nothing planned"
+msgstr "Kāore he mea kua whakaritea"
+
+msgid "Add"
+msgstr "Tāpiri"
+
+msgid "Remind me of appointments"
+msgstr "Whakamaharatia ahau ki ngā whakaritenga"
+
+msgid "How long before"
+msgstr "Te roa i mua atu"
+
+msgid "Calendars from the web"
+msgstr "Maramataka nō te tukutuku"
+
+msgid "Address of a calendar"
+msgstr "Wāhitau o te maramataka"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Ka pānuitia kia kotahi i te hāora, engari kaua i te wā penapena hiko, i te wāhi rānei he utu tō te whatunga."
+
+msgid "There is no calendar at this address"
+msgstr "Kāore he maramataka i tēnei wāhitau"
+
+msgid "Folder with calendars"
+msgstr "Kōpaki whai maramataka"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Ka whakaaturia i te maramataka ngā kōnae ka mutu ki te .ics, ka waiho ki reira."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "He kōpae kē tēnei, nō reira kāore he mea i mukua i reira."
+
+msgid "When not in use"
+msgstr "Ina kore e whakamahia ana"
+
+msgid "Under a window"
+msgstr "Ki raro i te matapihi"
+
+msgid "Main screen"
+msgstr "Mata matua"
+
+msgid "At the end"
+msgstr "Kei te mutunga"
+
+msgid "Size of the bar"
+msgstr "Rahi o te pae"
+
+msgid "Arrange the bar"
+msgstr "Whakarite i te pae"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Kōwhiria he wāhanga, kātahi ka neke mā ngā pere, ka tango rānei."
+
+msgid "Screens with the bar"
+msgstr "Mata whai pae"
+
+msgid "More bars"
+msgstr "Ētahi atu pae"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Kōwhiria he tapa hei huri i tōna pae, hei tāpiri rānei i tētahi ki reira."
+
+msgid "Show the bars of"
+msgstr "Whakaatu i ngā pae o"
+
+msgid "This screen has its own bars"
+msgstr "Kei tēnei mata ōna ake pae"
+
+msgid "Remove this bar"
+msgstr "Tango i tēnei pae"
+
+msgid "As on the first day"
+msgstr "Pērā i te rā tuatahi"
+
+msgid "Settings of the bar"
+msgstr "Tautuhinga o te pae"
+
+msgid "What goes on now"
+msgstr "Ngā mahi o nāianei"
+
+msgid "Network, sound and battery"
+msgstr "Whatunga, oro me te pākahiko"
+
+msgid "Line"
+msgstr "Rārangi"
+
+msgid "Free space"
+msgstr "Mokowā wātea"
+
+msgid "Next month"
+msgstr "Marama whai ake"
+
+msgid "Previous month"
+msgstr "Marama o mua"
+
+msgid "Play"
+msgstr "Whakatangi"
+
+msgid "Forget this group"
+msgstr "Wareware ki tēnei rōpū"
+
+msgid "Results"
+msgstr "Hua"
+
+msgid "Your own color"
+msgstr "Tō ake tae"
+
+msgid "Go to the bar"
+msgstr "Haere ki te pae"
+
+msgid "Screen reader"
+msgstr "Pānui mata"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Ka pānui ā-waha te pānui mata Orca i ngā mea kei te mata."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Kāore anō te pānui mata kia tāutahia. Tāutahia koa te mōkī “orca”."
+
+msgid "Minimized"
+msgstr "Kua whakaitihia"
+
+msgid "Extensions"
+msgstr "Toronga"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Ka rere ia toronga i tētahi rūma kati, ā, ka whiwhi anake ki ngā mea e whakaae ana koe. Ki te rahua, ka haere tonu te papamahi."
+
+msgid "It was turned off"
+msgstr "I whakawetohia"
+
+msgid "It ended with an error"
+msgstr "I mutu i runga i te hapa"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Me whai rūma kati, engari kāore e taea i konei"
+
+msgid "It sent too much at once"
+msgstr "He nui rawa ngā mea i tukuna i te wā kotahi"
+
+msgid "What it said could not be understood"
+msgstr "Kāore i mārama tāna i kī ai"
+
+msgid "It no longer answered"
+msgstr "Kua kore e whakautu"
+
+msgid "It used too much of the computer"
+msgstr "He nui rawa tana whakamahi i te rorohiko"
+
+msgid "Install from a file"
+msgstr "Tāuta mai i te kōnae"
+
+msgid "Install from a folder"
+msgstr "Tāuta mai i te kōpaki"
+
+msgid "It asks for"
+msgstr "E tono ana kia"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Kāore he tono, hāunga te whakaaturia"
+
+msgid "Use the internet and the home network"
+msgstr "Whakamahi i te ipurangi me te whatunga kāinga"
+
+msgid "Read the folder"
+msgstr "Pānui i te kōpaki"
+
+msgid "Put texts into the clipboard"
+msgstr "Waiho kupu ki te papatopenga"
+
+msgid "Start apps and open web pages"
+msgstr "Tīmata taupānga, huaki whārangi tukutuku hoki"
+
+msgid "Show messages"
+msgstr "Whakaatu karere"
+
+msgid "See what you type into the search"
+msgstr "Kite i āu e pato ai ki te rapu"
+
+msgid "Read files that you choose for it"
+msgstr "Pānui i ngā kōnae ka kōwhiria e koe māna"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Oho auau, e pau ai te pākahiko"
+
+msgid "Things on the desktop"
+msgstr "Ngā mea i te papamahi"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Tōia ki ngā wāhi e hiahia ana koe. Ka whakaatu ngā ira i ō rātou kokonga i ngā mahi ka taea e ia mea."
+
+msgid "Clock"
+msgstr "Karaka"
+
+msgid "Photo frame"
+msgstr "Tāpare whakaahua"
+
+msgid "Note"
+msgstr "Tuhipoka"
+
+msgid "Calendar"
+msgstr "Maramataka"
+
+msgid "App on the desktop"
+msgstr "Taupānga i te papamahi"
+
+msgid "Lock in place"
+msgstr "Raka ki tōna wāhi"
+
+msgid "With hands"
+msgstr "Whai ringa"
+
+msgid "Choose a folder"
+msgstr "Kōwhiri kōpaki"
+
+msgid "Write something"
+msgstr "Tuhia tētahi mea"
+
+msgid "Weather"
+msgstr "Huarere"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Te huarere i tētahi tāone, nō Open-Meteo.com. Ka kite taua ratonga i te tāone me tō wāhitau ipurangi. He kore utu mō te whakamahi whaiaro."
+
+msgid "Town"
+msgstr "Tāone"
+
+msgid "Degrees Fahrenheit"
+msgstr "Pāmahana Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Kōwhiria he tāone i ngā tautuhinga o tēnei toronga"
+
+msgid "Clear sky"
+msgstr "Rangi paki"
+
+msgid "Partly cloudy"
+msgstr "Āhua tāmaru"
+
+msgid "Cloudy"
+msgstr "Tāmaru"
+
+msgid "Fog"
+msgstr "Kohu"
+
+msgid "Rain"
+msgstr "Ua"
+
+msgid "Snow"
+msgstr "Hukarere"
+
+msgid "Thunderstorm"
+msgstr "Āwhā whaitiri"
+
+msgid "Wind"
+msgstr "Hau"
+
+msgid "Humidity"
+msgstr "Haumākū"
+
+msgid "Breaks"
+msgstr "Whakatā"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Ka whakamahara i a koe kia tū, kia titiro atu i te mata"
+
+msgid "Time between breaks"
+msgstr "Te roa i waenga i ngā whakatā"
+
+msgid "Time for a break"
+msgstr "Kua tae te wā whakatā"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "E tū, whakamārōtia tō tinana, ka titiro ki tawhiti."
+
+msgid "I had a break"
+msgstr "Kua whakatā ahau"
+
+msgid "World time"
+msgstr "Wā o te ao"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Te wā i ētahi atu tāone. Kei te mōhio hoki te rapu: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Tāone, he piko kei waenganui"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "He nui ake te tono a te putanga hou. Ka noho weto kia whakaae rā anō koe."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Kāore e taea e tēnei rorohiko te hanga rūma kati, nō reira ko ngā toronga anake a Plumora ka rere. Kei te ngaro te hōtaka bubblewrap, kāore rānei i te whakaaetia kia mahi."
+
+msgid "It was not installed"
+msgstr "Kāore i tāutahia"
+
+msgid "Allow and turn on"
+msgstr "Whakaae, ka whakakā"
+
+msgid "Turn off"
+msgstr "Whakaweto"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ka ahu tēnei hono ki waho i ō kōpaki e kitea ana"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Tapaina anō tēnei kōnae i te tuatahi. Kua pakaru tōna ingoa"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Kei konei kē tētahi atu toronga me tēnei ingoa. Nō"
+
+msgid "Replace it"
+msgstr "Whakakapia"
+
+msgid "Lock screen"
+msgstr "Mata raka"
+
+msgid "Screensaver"
+msgstr "Tiaki mata"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ka puta ina kore he tangata e whakamahi i te rorohiko mō tētahi wā. Mā te pātuhi, mā te atatohu rānei e whakamutu."
+
+msgid "Folder with the pictures"
+msgstr "Kōpaki o ngā whakaahua"
+
+msgid "Unlocks without a password within"
+msgstr "Ka wetekina me te kore kupuhipa i roto i te"
+
+msgid "Digits"
+msgstr "Mati"
+
+msgid "Hands"
+msgstr "Ringa"
+
+msgid "Size of the clock"
+msgstr "Rahi o te karaka"
+
+msgid "Clock with seconds"
+msgstr "Karaka whai hēkona"
+
+msgid "Date below the clock"
+msgstr "Rā ki raro i te karaka"
+
+msgid "Note for others"
+msgstr "Tuhipoka mā ētahi atu"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Ka taea e te katoa te pānui i te wā e raka ana te mata, pērā i te “Ka hoki mai au ā te toru karaka”."
+
+msgid "Blurred wallpaper"
+msgstr "Papamuri rehurehu"
+
+msgid "What plays, with its buttons"
+msgstr "Te mea e tangi ana, me ōna pātene"
+
+msgid "How many messages have come"
+msgstr "Te maha o ngā karere kua tae mai"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Pātene mō te moe me te whakaweto"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Whakamahi i te mata raka tawhito (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Kāore te mata i te raka"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Kāore i taea te tīmata tētahi mata raka. Takiputa i mua i tō wehe i te rorohiko."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Kua pau te wā o tēnei pūkete. Pātai ki te tangata e tiaki ana i te rorohiko."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Kāore e taea te taki te kupuhipa ināianei. Whakamātauria anō."
+
+msgid "Switch person"
+msgstr "Huri tangata"
+
+msgid "Press again"
+msgstr "Pēhia anō"
+
+msgid "Mute"
+msgstr "Whakangū"
+
+msgid "Shuffle"
+msgstr "Kōrure"
+
+msgid "Repeat"
+msgstr "Tāruarua"
+
+msgid "The screen is unlocked"
+msgstr "Kua wetekina te mata"
+
+msgid "It did not work: {}"
+msgstr "Kāore i tutuki: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Me whai i te Undora OS katoa, te mōkī “undora”. Ko tōna papamahi anake kua tāutahia i konei."
+
+msgid "Install"
+msgstr "Tāuta"
+
+msgid "Installing {} …"
+msgstr "E tāuta ana i a {} …"
+
+msgid "{} is ready"
+msgstr "Kua rite a {}"
+
+msgid "There is no network"
+msgstr "Kāore he whatunga"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Tīpakohia te kupu i te tuatahi, kātahi ka pēhi anō i ngā pātuhi"
+
+msgid "Text copied"
+msgstr "Kua tāruatia te kupu"
+
+msgid "Nothing was copied yet"
+msgstr "Kāore anō he mea kia tāruatia"
+
+msgid "No text was found there"
+msgstr "Kāore he kupu i kitea i reira"
+
+msgid "Color copied"
+msgstr "Kua tāruatia te tae"
+
+msgid "Picture saved and copied"
+msgstr "Kua tiakina, kua tāruatia te whakaahua"
+
+msgid "Recording saved"
+msgstr "Kua tiakina te hopunga"
+
+msgid "Send to a phone"
+msgstr "Tuku ki te waea"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Matawaihia tēnei ki te kāmera o te waea"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Me noho rāua i te whatunga kotahi. Kotahi anake te wā e mahi ai, mō te 10 meneti."
+
+msgid "“{}” was sent"
+msgstr "Kua tukuna a “{}”"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "He hōtaka a “{}” mō Windows. He maha ngā mea pērā ka taea e Undora te huaki mā Wine, tōna 1 GB te rahi.\n\nHuakina anake ngā hōtaka nō ngā tāngata e whakapono ana koe."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Hei pato i te reo {}, me whai anō i tētahi hōtaka. Tāuta?"
+
+msgid "Undora tools"
+msgstr "Taputapu Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Kōwhiria he kupuhipa hou. Ā muri i tērā ka tono te pūnaha i te mea tawhito."
+
+msgid "The password is changed"
+msgstr "Kua hurihia te kupuhipa"
+
+msgid "The same again"
+msgstr "Te mea anō"
+
+msgid "The two passwords are not the same"
+msgstr "Kāore ngā kupuhipa e rua i te ōrite"
+
+msgid "Continue"
+msgstr "Haere tonu"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Kāore he hononga ki te ipurangi. Honoa te rorohiko, kātahi ka whakamātau anō."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Kua kī te kōpae. Mukua ngā kōnae kāore e hiahiatia ana, kātahi ka whakamātau anō."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Kei te rere tonu tētahi atu tāutanga, whakahoutanga rānei. Whakamātauria anō ā ētahi meneti."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Kāore i taea te pānui, te tuhi rānei ki te kōpae. Purua mai anō, kātahi ka whakamātau anō."
+
+msgid "What the system says"
+msgstr "Te kōrero a te pūnaha"
+
+msgid "Choose a password first"
+msgstr "Kōwhiria he kupuhipa i te tuatahi"
+
+msgid "A picture that is there already"
+msgstr "He whakaahua kei konā kē"
+
+msgid "Take one with the camera"
+msgstr "Whakaahuatia ki te kāmera"
+
+msgid "Look into the camera…"
+msgstr "Titiro ki te kāmera…"
+
+msgid "Once more"
+msgstr "Kotahi anō"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Ka pānui ā-waha te pānui mata “Orca” i ngā mea kei te mata. Kāore anō kia tāutahia. Tāuta?"
