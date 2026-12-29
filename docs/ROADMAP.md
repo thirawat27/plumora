@@ -47,7 +47,8 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
   graphics cards, about sleeping and waking up, or about lost pictures. Touchpads, pens, Bluetooth, Wi-Fi, Thunderbolt,
   sensors and batteries were imitated or not there.
 - **People.** Nobody who depends on a screen reader has used Plumora, and no native speaker has read 114 of the languages.
-- **Weeks of use**, and the same computer with KDE Plasma, GNOME and Cinnamon beside it, to compare the memory.
+- **Weeks of use.** The [memory beside KDE Plasma and GNOME](#memory) was measured in a virtual machine only, and not beside
+  Cinnamon.
 - 64-bit ARM on any distribution but Debian, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
   Manjaro, CachyOS and Nobara.
 
@@ -80,7 +81,7 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 2. **Updates that come by themselves**: [the signed package sources](installing.md#updates) are built, and wait for the key of the
    owner.
 3. **Native speakers** for the 114 languages, and people who use a screen reader every day.
-4. **Measuring**: memory and lost pictures beside KDE Plasma, GNOME and Cinnamon.
+4. **Measuring** on real computers: memory and lost pictures beside KDE Plasma, GNOME and Cinnamon.
 5. **Tabs for windows**, and blur of what is behind a panel. Both would make our patches much larger, so each has to be worth
    that. labwc stays the compositor.
 6. The old parts leave once ours were tried on real computers: `gtklock`, `mako` and, on Undora OS, `xfdesktop`. Until then
@@ -107,6 +108,25 @@ Arch and Tumbleweed change them at any time; the session then takes their own la
 **Others need more:** Ubuntu 24.04 and Debian 12 have libraries that are too old for our labwc or for the desktop, and Fedora
 43 has no gtklock. NixOS, Void, Gentoo and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no
 systemd, on which the session relies.
+
+## Memory
+
+Measured on 2026-12-30 in the same virtual machine without a graphics card (Arch, 3 GB, 1366 × 768), 45 seconds after the login
+and with nothing open. Each number is the middle one of three starts.
+
+| | The whole system | More than without a desktop | The programs of the person |
+|---|---|---|---|
+| Without a desktop | 355 MB | | 8 MB |
+| **Plumora** as it draws there by itself | **528 MB** | 173 MB | 329 MB |
+| **Plumora** with OpenGL, as the two others draw | **579 MB** | 224 MB | 384 MB |
+| GNOME 51.2 | 620 MB | 265 MB | 365 MB |
+| KDE Plasma 6.8.4 | 854 MB | 499 MB | 680 MB |
+
+- GNOME needs less than Plumora with OpenGL for the programs of the person, and more for services of the system. GNOME had no
+  picture as a wallpaper, and was started without its login screen.
+- About 65 MB of Plumora there is the drawing in 3D that the processor does in place of a card. How much it is with a card is
+  not known.
+- 0.2.2 needed as much as the version after it.
 
 ## Programs of others
 
