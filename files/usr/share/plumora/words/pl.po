@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: pl\n"
 
+msgid "Use this computer from another one"
+msgstr "Używaj tego komputera z innego"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Połącz się programem VNC, który obsługuje szyfrowanie, na przykład TigerVNC. Włączaj to tylko w sieciach, którym ufasz."
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "User name"
+msgstr "Nazwa użytkownika"
+
+msgid "New password"
+msgstr "Nowe hasło"
+
+msgid "Used from another computer"
+msgstr "Używany z innego komputera"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Potrzebny jest do tego pakiet „wayvnc”."
+
+msgid "Calendar server"
+msgstr "Serwer kalendarza"
+
+msgid "Address of the server"
+msgstr "Adres serwera"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Dla Nextcloud i innych serwerów z CalDAV. Można tam też zapisywać nowe terminy, a hasło jest przechowywane w bazie kluczy."
+
+msgid "New appointments go to"
+msgstr "Nowe terminy zapisuj w"
+
+msgid "This computer"
+msgstr "Ten komputer"
+
+msgid "Change appointment"
+msgstr "Zmień termin"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Ten termin został w międzyczasie zmieniony gdzie indziej."
+
+msgid "Keep mine"
+msgstr "Zachowaj mój"
+
+msgid "Keep the other one"
+msgstr "Zachowaj ten drugi"
+
+msgid "It could not be sent to the server."
+msgstr "Nie udało się wysłać na serwer."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Serwer, nazwa lub hasło są nieprawidłowe."
+
+msgid "Color profile"
+msgstr "Profil kolorów"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Profil ICC sprawia, że kolory na tym ekranie wyglądają tak, jak powinny. Działa od następnego logowania i nie razem z HDR."
+
 msgid "In a row"
 msgstr "W rzędzie"
 
@@ -459,6 +519,9 @@ msgstr "Usuwaj z kosza po 30 dniach"
 
 msgid "Variable refresh rate"
 msgstr "Zmienna częstotliwość odświeżania"
+
+msgid "HDR from the next login"
+msgstr "HDR od następnego logowania"
 
 msgid "Log me in without a password"
 msgstr "Loguj mnie bez hasła"
