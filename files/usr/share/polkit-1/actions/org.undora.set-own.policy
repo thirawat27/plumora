@@ -106,6 +106,7 @@
     <message xml:lang="crh">Esabıñıznı deñiştirmek içün şimdiki paroliñizni yazıñız</message>
     <message xml:lang="hsb">Zapodajće swoje nětčiše hesło, zo byšće swoje konto změnił</message>
     <message xml:lang="ht">Antre modpas ou genyen kounye a pou chanje kont ou</message>
+    <message xml:lang="ia">Specifica vostre contrasigno actual pro cambiar vostre conto</message>
     <message xml:lang="dsb">Zapódajśo swójo aktualne gronidło, aby swójo konto změnił</message>
     <defaults>
       <allow_any>no</allow_any>

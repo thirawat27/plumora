@@ -101,6 +101,7 @@ Name[fur]=Buteghe
 Name[crh]=Tükân
 Name[hsb]=Wobchod
 Name[ht]=Magazen
+Name[ia]=Magazin
 Name[dsb]=Wobchod
 Icon=org.gnome.Software
 Exec=gnome-software

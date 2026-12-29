@@ -101,6 +101,7 @@ Name[fur]=Editôr di test
 Name[crh]=Metin muarriri
 Name[hsb]=Tekstowy editor
 Name[ht]=Editè tèks
+Name[ia]=Editor de texto
 Name[dsb]=Tekstowy editor
 Icon=org.xfce.mousepad
 Exec=mousepad

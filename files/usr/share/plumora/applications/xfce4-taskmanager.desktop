@@ -101,6 +101,7 @@ Name[fur]=Gjestôr ativitâts
 Name[crh]=Vazife idarecisi
 Name[hsb]=Zrjadowak nadawkow
 Name[ht]=Jesyonè tach
+Name[ia]=Gestor de processos
 Name[dsb]=Zastojnik nadawkow
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

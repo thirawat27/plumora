@@ -101,6 +101,7 @@ Name[fur]=Scanner
 Name[crh]=Skaner
 Name[hsb]=Skener
 Name[ht]=Eskanè
+Name[ia]=Scanner
 Name[dsb]=Scanner
 Icon=org.gnome.SimpleScan
 Exec=simple-scan
