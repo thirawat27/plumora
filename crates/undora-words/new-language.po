@@ -5,6 +5,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: \n"
 
+msgid "Use this computer from another one"
+msgstr ""
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "User name"
+msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "Used from another computer"
+msgstr ""
+
+msgid "The package “wayvnc” is needed for this."
+msgstr ""
+
+msgid "Calendar server"
+msgstr ""
+
+msgid "Address of the server"
+msgstr ""
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr ""
+
+msgid "New appointments go to"
+msgstr ""
+
+msgid "This computer"
+msgstr ""
+
+msgid "Change appointment"
+msgstr ""
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr ""
+
+msgid "Keep mine"
+msgstr ""
+
+msgid "Keep the other one"
+msgstr ""
+
+msgid "It could not be sent to the server."
+msgstr ""
+
+msgid "The server, the name or the password is wrong."
+msgstr ""
+
+msgid "Color profile"
+msgstr ""
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr ""
+
 msgid "In a row"
 msgstr ""
 
@@ -459,6 +519,9 @@ msgid "Delete trash after 30 days"
 msgstr ""
 
 msgid "Variable refresh rate"
+msgstr ""
+
+msgid "HDR from the next login"
 msgstr ""
 
 msgid "Log me in without a password"
