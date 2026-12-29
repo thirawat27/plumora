@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hy\n"
 
+msgid "Use this computer from another one"
+msgstr "Օգտագործել այս համակարգիչը մյուսից"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Միացեք գաղտնագրում ապահովող VNC ծրագրով, օրինակ՝ TigerVNC-ով։ Միացրեք սա միայն այն ցանցերում, որոնց վստահում եք։"
+
+msgid "Address"
+msgstr "Հասցե"
+
+msgid "User name"
+msgstr "Օգտանուն"
+
+msgid "New password"
+msgstr "Նոր գաղտնաբառ"
+
+msgid "Used from another computer"
+msgstr "Օգտագործվում է այլ համակարգչից"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Սրա համար անհրաժեշտ է «wayvnc» փաթեթը։"
+
+msgid "Calendar server"
+msgstr "Օրացույցի սերվեր"
+
+msgid "Address of the server"
+msgstr "Սերվերի հասցե"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud-ի և CalDAV-ով այլ սերվերների համար։ Նոր հանդիպումները նույնպես կարող են պահվել այնտեղ, իսկ գաղտնաբառը պահվում է ձեր բանալիների պահոցում։"
+
+msgid "New appointments go to"
+msgstr "Նոր հանդիպումների տեղը"
+
+msgid "This computer"
+msgstr "Այս համակարգիչը"
+
+msgid "Change appointment"
+msgstr "Փոխել հանդիպումը"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Այս հանդիպումն այդ ընթացքում փոխվել է այլ տեղում։"
+
+msgid "Keep mine"
+msgstr "Թողնել իմը"
+
+msgid "Keep the other one"
+msgstr "Թողնել մյուսը"
+
+msgid "It could not be sent to the server."
+msgstr "Չհաջողվեց ուղարկել սերվերին։"
+
+msgid "The server, the name or the password is wrong."
+msgstr "Սերվերը, անունը կամ գաղտնաբառը սխալ է։"
+
+msgid "Color profile"
+msgstr "Գույների պրոֆիլ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC պրոֆիլն այս էկրանին գույները ցույց է տալիս այնպես, ինչպես պետք է լինեն։ Գործում է հաջորդ մուտքից սկսած և ոչ HDR-ի հետ միասին։"
+
 msgid "In a row"
 msgstr "Շարքով"
 
@@ -459,6 +519,9 @@ msgstr "Ջնջել աղբը 30 օր հետո"
 
 msgid "Variable refresh rate"
 msgstr "Փոփոխական թարմացման հաճախականություն"
+
+msgid "HDR from the next login"
+msgstr "HDR հաջորդ մուտքից սկսած"
 
 msgid "Log me in without a password"
 msgstr "Մուտք առանց գաղտնաբառի"
