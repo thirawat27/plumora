@@ -361,7 +361,7 @@ impl Shell {
     /// How many of the jobs are shown: on a low screen the first one leaves the calendar its room.
     fn shown_jobs(&self) -> usize {
         let count = self.devices.prints.jobs.len().min(MOST_JOBS);
-        let usual = if self.brightness.is_some() { 670.0 } else { 626.0 };
+        let usual = self.usual_height();
         // The card of what plays is there too, and can be larger.
         let card = if self.has_card() { 100.0 } else { 0.0 };
         let all = usual + self.height_of_watchers() + card + JOB * count as f32 + 10.0 + 2.0 * MARGIN;
