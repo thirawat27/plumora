@@ -100,6 +100,7 @@ Name[an]=Archivos comprimius
 Name[fur]=Archivis
 Name[crh]=Arhivler
 Name[hsb]=Archiwy
+Name[ht]=Achiv
 Name[dsb]=Archiwy
 Icon=org.gnome.FileRoller
 Exec=file-roller

@@ -100,6 +100,7 @@ Name[an]=Impresoras
 Name[fur]=Stampants
 Name[crh]=Printerler
 Name[hsb]=Ćišćaki
+Name[ht]=Enprimant
 Name[dsb]=Śišćaki
 Icon=printer
 Exec=system-config-printer

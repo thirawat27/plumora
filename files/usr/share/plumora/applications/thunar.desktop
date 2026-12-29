@@ -100,6 +100,7 @@ Name[an]=Fichers
 Name[fur]=File
 Name[crh]=Fayllar
 Name[hsb]=Dataje
+Name[ht]=Fichye
 Name[dsb]=Dataje
 Icon=org.xfce.thunar
 Exec=thunar
