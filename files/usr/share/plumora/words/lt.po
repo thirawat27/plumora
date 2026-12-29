@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lt\n"
 
+msgid "Use this computer from another one"
+msgstr "Naudoti šį kompiuterį iš kito"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Prisijunkite VNC programa, kuri gali šifruoti, pavyzdžiui, TigerVNC. Įjunkite tai tik tinkluose, kuriais pasitikite."
+
+msgid "Address"
+msgstr "Adresas"
+
+msgid "User name"
+msgstr "Naudotojo vardas"
+
+msgid "New password"
+msgstr "Naujas slaptažodis"
+
+msgid "Used from another computer"
+msgstr "Naudojamas iš kito kompiuterio"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Tam reikia paketo „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Kalendoriaus serveris"
+
+msgid "Address of the server"
+msgstr "Serverio adresas"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Skirta Nextcloud ir kitiems serveriams su CalDAV. Ten galima saugoti ir naujus susitikimus, o slaptažodis laikomas jūsų raktinėje."
+
+msgid "New appointments go to"
+msgstr "Naujų susitikimų vieta"
+
+msgid "This computer"
+msgstr "Šis kompiuteris"
+
+msgid "Change appointment"
+msgstr "Keisti susitikimą"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Tuo tarpu šis susitikimas buvo pakeistas kitur."
+
+msgid "Keep mine"
+msgstr "Palikti manąjį"
+
+msgid "Keep the other one"
+msgstr "Palikti kitą"
+
+msgid "It could not be sent to the server."
+msgstr "Nepavyko išsiųsti į serverį."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Neteisingas serveris, vardas arba slaptažodis."
+
+msgid "Color profile"
+msgstr "Spalvų profilis"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC profilis rodo spalvas šiame ekrane tokias, kokios jos turi būti. Jis galioja nuo kito prisijungimo ir neveikia kartu su HDR."
+
 msgid "In a row"
 msgstr "Į eilę"
 
@@ -459,6 +519,9 @@ msgstr "Šiukšlinę valyti po 30 dienų"
 
 msgid "Variable refresh rate"
 msgstr "Kintamas kadrų dažnis"
+
+msgid "HDR from the next login"
+msgstr "HDR nuo kito prisijungimo"
 
 msgid "Log me in without a password"
 msgstr "Prisijungti be slaptažodžio"
