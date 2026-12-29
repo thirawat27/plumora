@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ka\n"
 
+msgid "Use this computer from another one"
+msgstr "ამ კომპიუტერის გამოყენება სხვა კომპიუტერიდან"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "დაუკავშირდით VNC პროგრამით, რომელსაც დაშიფვრა შეუძლია, მაგალითად, TigerVNC-ით. ჩართეთ მხოლოდ სანდო ქსელებში."
+
+msgid "Address"
+msgstr "მისამართი"
+
+msgid "User name"
+msgstr "მომხმარებლის სახელი"
+
+msgid "New password"
+msgstr "ახალი პაროლი"
+
+msgid "Used from another computer"
+msgstr "გამოიყენება სხვა კომპიუტერიდან"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ამისთვის საჭიროა პაკეტი „wayvnc“."
+
+msgid "Calendar server"
+msgstr "კალენდრის სერვერი"
+
+msgid "Address of the server"
+msgstr "სერვერის მისამართი"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud-ისა და CalDAV-ის მქონე სხვა სერვერებისთვის. ახალი შეხვედრებიც შეიძლება იქ შეინახოს, პაროლი კი თქვენს გასაღებების საცავში ინახება."
+
+msgid "New appointments go to"
+msgstr "ახალი შეხვედრების ადგილი"
+
+msgid "This computer"
+msgstr "ეს კომპიუტერი"
+
+msgid "Change appointment"
+msgstr "შეხვედრის შეცვლა"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ეს შეხვედრა ამასობაში სხვაგან შეიცვალა."
+
+msgid "Keep mine"
+msgstr "ჩემის დატოვება"
+
+msgid "Keep the other one"
+msgstr "მეორის დატოვება"
+
+msgid "It could not be sent to the server."
+msgstr "სერვერზე გაგზავნა ვერ მოხერხდა."
+
+msgid "The server, the name or the password is wrong."
+msgstr "სერვერი, სახელი ან პაროლი არასწორია."
+
+msgid "Color profile"
+msgstr "ფერის პროფილი"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC პროფილი ამ ეკრანზე ფერებს ისე აჩვენებს, როგორიც უნდა იყოს. მოქმედებს შემდეგი შესვლიდან და არა HDR-თან ერთად."
+
 msgid "In a row"
 msgstr "ერთ რიგში"
 
@@ -459,6 +519,9 @@ msgstr "ნაგვის წაშლა 30 დღის შემდეგ"
 
 msgid "Variable refresh rate"
 msgstr "ცვლადი განახლების სიხშირე"
+
+msgid "HDR from the next login"
+msgstr "HDR შემდეგი შესვლიდან"
 
 msgid "Log me in without a password"
 msgstr "შესვლა პაროლის გარეშე"
