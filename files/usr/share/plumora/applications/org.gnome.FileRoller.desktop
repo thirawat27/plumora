@@ -95,6 +95,7 @@ Name[fy]=Argiven
 Name[mt]=Arkivji
 Name[eo]=Arkivoj
 Name[as]=আৰ্কাইভ
+Name[bho]=आर्काइव
 Name[an]=Archivos comprimius
 Icon=org.gnome.FileRoller
 Exec=file-roller

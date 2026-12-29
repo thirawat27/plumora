@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bho\n"
+
+msgid "Use this computer from another one"
+msgstr "ई कंप्यूटर दोसर कंप्यूटर से चलाईं"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "अइसन VNC प्रोग्राम से जुड़ीं जे एन्क्रिप्ट कर सके, जइसे TigerVNC। एकरा के खाली ओही नेटवर्क में चालू करीं जेकरा पर भरोसा होखे।"
+
+msgid "Address"
+msgstr "पता"
+
+msgid "User name"
+msgstr "यूजर नाम"
+
+msgid "New password"
+msgstr "नया पासवर्ड"
+
+msgid "Used from another computer"
+msgstr "दोसर कंप्यूटर से इस्तेमाल हो रहल बा"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "एकरा खातिर पैकेज “wayvnc” चाहीं।"
+
+msgid "Calendar server"
+msgstr "कैलेंडर सर्वर"
+
+msgid "Address of the server"
+msgstr "सर्वर के पता"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud आ CalDAV वाला दोसर सर्वर खातिर। नया कार्यक्रम भी उहाँ रखल जा सकेला, आ पासवर्ड राउर कीरिंग में रहेला।"
+
+msgid "New appointments go to"
+msgstr "नया कार्यक्रम इहाँ रखीं"
+
+msgid "This computer"
+msgstr "ई कंप्यूटर"
+
+msgid "Change appointment"
+msgstr "कार्यक्रम बदलीं"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "एह बीच ई कार्यक्रम कहीं आउर बदल दिहल गइल बा।"
+
+msgid "Keep mine"
+msgstr "हमार वाला रखीं"
+
+msgid "Keep the other one"
+msgstr "दोसरका रखीं"
+
+msgid "It could not be sent to the server."
+msgstr "एकरा के सर्वर पर ना भेजल जा सकल।"
+
+msgid "The server, the name or the password is wrong."
+msgstr "सर्वर, नाम चाहे पासवर्ड गलत बा।"
+
+msgid "Color profile"
+msgstr "रंग प्रोफाइल"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC प्रोफाइल एह स्क्रीन पर रंग ओइसने देखावेला जइसन होखे के चाहीं। ई अगिला लॉग इन से लागू होला, आ HDR के साथे ना।"
+
+msgid "In a row"
+msgstr "एक लाइन में"
+
+msgid "One at a time"
+msgstr "एक बेर में एगो"
+
+msgid "Faster pictures in games"
+msgstr "गेम में तेज तस्वीर"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "पूरा स्क्रीन वाला गेम अब स्क्रीन के इंतजार ना करी। तस्वीर कट सकेला।"
+
+msgid "Frosted glass"
+msgstr "धुँधला सीसा"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "पट्टी आ पैनल जेतना कम ठोस होई, वॉलपेपर ओतने जादे झलकी।"
+
+msgid "Accent color from the wallpaper"
+msgstr "वॉलपेपर से मुख्य रंग"
+
+msgid "Open the apps of the last time again"
+msgstr "पिछला बेर वाला ऐप फेर से खोलीं"
+
+msgid "Start menu"
+msgstr "स्टार्ट मेनू"
+
+msgid "Panel with switches and calendar"
+msgstr "स्विच आ कैलेंडर वाला पैनल"
+
+msgid "All windows"
+msgstr "सब विंडो"
+
+msgid "Next window"
+msgstr "अगिला विंडो"
+
+msgid "Fill a half or a quarter"
+msgstr "आधा चाहे चउथाई भरीं"
+
+msgid "Let a window float"
+msgstr "विंडो के तैरे दीं"
+
+msgid "Put a window aside, show it again"
+msgstr "विंडो के किनारे रखीं, फेर से देखाईं"
+
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+msgid "Draw on a screenshot"
+msgstr "स्क्रीनशॉट पर चित्र बनाईं"
+
+msgid "Pick a color from the screen"
+msgstr "स्क्रीन से रंग चुनीं"
+
+msgid "Emoji"
+msgstr "इमोजी"
+
+msgid "On-screen keyboard"
+msgstr "स्क्रीन वाला कीबोर्ड"
+
+msgid "Repair the wrong keyboard language"
+msgstr "कीबोर्ड के गलत भाषा सुधारीं"
+
+msgid "Open window"
+msgstr "खुलल विंडो"
+
+msgid "Used last"
+msgstr "हाल में इस्तेमाल भइल"
+
+msgid "Search apps, files and settings"
+msgstr "ऐप, फाइल आ सेटिंग खोजीं"
+
+msgid "Nothing found"
+msgstr "कुछ ना मिलल"
+
+msgid "Favorites"
+msgstr "पसंदीदा"
+
+msgid "All apps"
+msgstr "सब ऐप"
+
+msgid "Office"
+msgstr "ऑफिस"
+
+msgid "Media"
+msgstr "मीडिया"
+
+msgid "Tools"
+msgstr "औजार"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "Sleep"
+msgstr "स्लीप"
+
+msgid "Restart"
+msgstr "फेर से चालू करीं"
+
+msgid "Shut down"
+msgstr "बंद करीं"
+
+msgid "Network"
+msgstr "नेटवर्क"
+
+msgid "Connected"
+msgstr "जुड़ल बा"
+
+msgid "Not connected"
+msgstr "जुड़ल नइखे"
+
+msgid "Personal"
+msgstr "निजी"
+
+msgid "Personalize"
+msgstr "अपना हिसाब से सजाईं"
+
+msgid "Light mode"
+msgstr "उजर मोड"
+
+msgid "Devices"
+msgstr "डिवाइस"
+
+msgid "Display"
+msgstr "डिस्प्ले"
+
+msgid "Connections"
+msgstr "कनेक्शन"
+
+msgid "Care and tools"
+msgstr "देखभाल आ औजार"
+
+msgid "About"
+msgstr "जानकारी"
+
+msgid "Security"
+msgstr "सुरक्षा"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Memory"
+msgstr "मेमोरी"
+
+msgid "Free on the disk"
+msgstr "डिस्क पर खाली जगह"
+
+msgid "Battery"
+msgstr "बैटरी"
+
+msgid "Accessibility"
+msgstr "सुलभता"
+
+msgid "Mouse and touchpad"
+msgstr "माउस आ टचपैड"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+msgid "Phones and devices"
+msgstr "फोन आ डिवाइस"
+
+msgid "Apps"
+msgstr "ऐप"
+
+msgid "Storage"
+msgstr "स्टोरेज"
+
+msgid "Resources"
+msgstr "संसाधन"
+
+msgid "Date and time"
+msgstr "तारीख आ समय"
+
+msgid "Account"
+msgstr "खाता"
+
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+msgid "Accent color"
+msgstr "मुख्य रंग"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "संदेश पैनल में इंतजार करेला। जरूरी संदेश तबो देखाई दी।"
+
+msgid "Show messages for"
+msgstr "संदेश एतना देर देखाईं"
+
+msgid "System sounds"
+msgstr "सिस्टम के आवाज"
+
+msgid "Text size"
+msgstr "अक्षर के साइज"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "डेस्कटॉप आ प्रोग्राम के अक्षर खातिर। सब कुछ बड़ करे खातिर डिस्प्ले के इस्तेमाल करीं।"
+
+msgid "Pointer size"
+msgstr "पॉइंटर के साइज"
+
+msgid "High contrast"
+msgstr "जादे कंट्रास्ट"
+
+msgid "Click a screen to change it."
+msgstr "स्क्रीन बदले खातिर ओकरा पर क्लिक करीं।"
+
+msgid "Use this screen"
+msgstr "ई स्क्रीन इस्तेमाल करीं"
+
+msgid "Resolution"
+msgstr "रिजॉल्यूशन"
+
+msgid "Rotation"
+msgstr "घुमाव"
+
+msgid "Position"
+msgstr "जगह"
+
+msgid "To the left"
+msgstr "बाईं ओर"
+
+msgid "To the right"
+msgstr "दाईं ओर"
+
+msgid "Mirror on every screen"
+msgstr "हर स्क्रीन पर एके तस्वीर"
+
+msgid "Keep these screens as they are?"
+msgstr "स्क्रीन सब अइसहीं रहे दीं?"
+
+msgid "Keep"
+msgstr "रहे दीं"
+
+msgid "Undo"
+msgstr "वापस करीं"
+
+msgid "Play on"
+msgstr "आवाज एह पर बजाईं"
+
+msgid "Listen with"
+msgstr "आवाज एह से सुनीं"
+
+msgid "Microphone"
+msgstr "माइक्रोफोन"
+
+msgid "Volume of each app"
+msgstr "हर ऐप के आवाज"
+
+msgid "Pointer speed"
+msgstr "पॉइंटर के रफ्तार"
+
+msgid "Left-handed"
+msgstr "बाएँ हाथ वाला"
+
+msgid "Natural scrolling"
+msgstr "प्राकृतिक स्क्रॉल"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "प्राकृतिक स्क्रॉल में पन्ना राउर अँगुरी के साथे चलेला, जइसे फोन पर।"
+
+msgid "Tap the touchpad to click"
+msgstr "क्लिक खातिर टचपैड पर टैप करीं"
+
+msgid "Languages of the keyboard"
+msgstr "कीबोर्ड के भाषा"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space से भाषा बदलेला।"
+
+msgid "Speed of a held key"
+msgstr "दबावल बटन के रफ्तार"
+
+msgid "Time until a held key repeats"
+msgstr "दबावल बटन दोहराए से पहिले के समय"
+
+msgid "Connect my devices"
+msgstr "हमार डिवाइस जोड़ीं"
+
+msgid "Pair, send files, find a phone"
+msgstr "जोड़ीं, फाइल भेजीं, फोन खोजीं"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "फोन चाहे दोसर कंप्यूटर पर KDE Connect इंस्टॉल करीं, ओही नेटवर्क में। तब संदेश, फाइल आ कॉपी कइल टेक्स्ट दुनो के बीच एन्क्रिप्ट होके आई-जाई।"
+
+msgid "Turn the screen off after"
+msgstr "स्क्रीन बंद करीं, एतना देर बाद"
+
+msgid "Lock after"
+msgstr "लॉक करीं, एतना देर बाद"
+
+msgid "Sleep after"
+msgstr "स्लीप करीं, एतना देर बाद"
+
+msgid "Never"
+msgstr "कबो ना"
+
+msgid "min"
+msgstr "मिनट"
+
+msgid "Web pages"
+msgstr "वेब पन्ना"
+
+msgid "E-mail"
+msgstr "ईमेल"
+
+msgid "Pictures"
+msgstr "तस्वीर"
+
+msgid "Video"
+msgstr "वीडियो"
+
+msgid "Music"
+msgstr "संगीत"
+
+msgid "Text files"
+msgstr "टेक्स्ट फाइल"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "लॉग इन पर खोलीं"
+
+msgid "Trash"
+msgstr "कूड़ादान"
+
+msgid "Share resources by itself"
+msgstr "संसाधन अपने-आप बाँटीं"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "सामने वाला ऐप पहिले चलेला, छिपल ऐप पाछे हो जाला आ मेमोरी कम पड़ला पर ओकरा के लवटा देला। बैटरी कम होखे त ऊर्जा बचावल जाला।"
+
+msgid "All running programs"
+msgstr "सब चलत प्रोग्राम"
+
+msgid "Set the clock from the internet"
+msgstr "घड़ी इंटरनेट से मिलाईं"
+
+msgid "Time zone"
+msgstr "समय क्षेत्र"
+
+msgid "Change the password"
+msgstr "पासवर्ड बदलीं"
+
+msgid "Remember recent files"
+msgstr "हाल के फाइल याद रखीं"
+
+msgid "Remember what was copied"
+msgstr "कॉपी कइल चीज याद रखीं"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "खाली एही कंप्यूटर पर। बंद कइला से पहिले से रखल चीज भी मिट जाई।"
+
+msgid "Firewall"
+msgstr "फायरवॉल"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "नेटवर्क में केहू एह कंप्यूटर के प्रोग्राम तक ना पहुँच सके, जब ले रउआ ओकर पोर्ट ना खोलीं।"
+
+msgid "Computer"
+msgstr "कंप्यूटर"
+
+msgid "Find a setting"
+msgstr "सेटिंग खोजीं"
+
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "तस्वीर चुनीं"
+
+msgid "Font"
+msgstr "फॉन्ट"
+
+msgid "Round corners"
+msgstr "गोल कोना"
+
+msgid "Solid bar and panels"
+msgstr "ठोस पट्टी आ पैनल"
+
+msgid "Outline of the clock"
+msgstr "घड़ी के किनारी"
+
+msgid "Clock on the desktop"
+msgstr "डेस्कटॉप पर घड़ी"
+
+msgid "12-hour clock"
+msgstr "12 घंटा वाली घड़ी"
+
+msgid "Date on the desktop"
+msgstr "डेस्कटॉप पर तारीख"
+
+msgid "Date on the bar"
+msgstr "पट्टी पर तारीख"
+
+msgid "Search"
+msgstr "खोजीं"
+
+msgid "More options"
+msgstr "अउरी विकल्प"
+
+msgid "Make your own form"
+msgstr "आपन रूप बनाईं"
+
+msgid "Weekday"
+msgstr "हफ्ता के दिन"
+
+msgid "Month"
+msgstr "महीना"
+
+msgid "Year"
+msgstr "साल"
+
+msgid "Order"
+msgstr "क्रम"
+
+msgid "Between them"
+msgstr "बीच में"
+
+msgid "Two digits for days and months"
+msgstr "दिन आ महीना खातिर दू अंक"
+
+msgid "Seconds on the bar"
+msgstr "पट्टी पर सेकंड"
+
+msgid "The week starts on"
+msgstr "हफ्ता शुरू होला"
+
+msgid "Numbers of the weeks"
+msgstr "हफ्ता के नंबर"
+
+msgid "Years"
+msgstr "साल"
+
+msgid "When the lid closes"
+msgstr "जब ढक्कन बंद होखे"
+
+msgid "The power button"
+msgstr "पावर बटन"
+
+msgid "Magnifier"
+msgstr "मैग्निफायर"
+
+msgid "Delete trash after 30 days"
+msgstr "30 दिन बाद कूड़ादान के चीज मिटाईं"
+
+msgid "Variable refresh rate"
+msgstr "बदलत रिफ्रेश दर"
+
+msgid "HDR from the next login"
+msgstr "अगिला लॉग इन से HDR"
+
+msgid "Log me in without a password"
+msgstr "बिना पासवर्ड के लॉग इन करीं"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "खाली कंप्यूटर चालू भइला के बाद। जे भी एकरा के चालू करी, ऊ राउर फाइल पढ़ सकेला।"
+
+msgid "Other people"
+msgstr "दोसर लोग"
+
+msgid "My picture"
+msgstr "हमार तस्वीर"
+
+msgid "Back to the usual look"
+msgstr "आम रूप पर वापस"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "रंग, वॉलपेपर, पट्टी, घड़ी आ विंडो पहिला दिन जइसन हो जाई।"
+
+msgid "Pointer color"
+msgstr "पॉइंटर के रंग"
+
+msgid "Hue"
+msgstr "रंगत"
+
+msgid "Saturation"
+msgstr "रंग के गहराई"
+
+msgid "Lightness"
+msgstr "उजास"
+
+msgid "Color code"
+msgstr "रंग के कोड"
+
+msgid "Multitasking"
+msgstr "एक साथ कई काम"
+
+msgid "Arrange windows"
+msgstr "विंडो सजाईं"
+
+msgid "Freely"
+msgstr "आजाद"
+
+msgid "In halves"
+msgstr "आधा-आधा में"
+
+msgid "One large"
+msgstr "एगो बड़"
+
+msgid "Gap between windows"
+msgstr "विंडो के बीच के जगह"
+
+msgid "Solidity of other windows"
+msgstr "दोसर विंडो के ठोसपन"
+
+msgid "Colored frame"
+msgstr "रंगीन फ्रेम"
+
+msgid "Number of workspaces"
+msgstr "कार्यक्षेत्र के गिनती"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T से ई बदलेला। Super+तीर बटन सजावल विंडो के खिसकावेला, Super+F ओकरा के तैरे देला।"
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S विंडो के किनारे रखेला, Super+S ओकरा के कवनो कार्यक्षेत्र में ले आवेला आ फेर से छिपावेला।"
+
+msgid "Each screen has its own workspaces"
+msgstr "हर स्क्रीन के आपन कार्यक्षेत्र"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "खाली पॉइंटर वाला स्क्रीन बदलेला। Super+` से अगिला स्क्रीन पर जाईं, Super+O से विंडो ओहिजा भेजीं।"
+
+msgid "Made by"
+msgstr "बनावे वाला"
+
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+msgid "One color"
+msgstr "एगो रंग"
+
+msgid "Background color"
+msgstr "पृष्ठभूमि के रंग"
+
+msgid "How the picture fits"
+msgstr "तस्वीर कइसे बइठे"
+
+msgid "Fills the screen"
+msgstr "पूरा स्क्रीन भरे"
+
+msgid "Seen as a whole"
+msgstr "पूरा तस्वीर लउके"
+
+msgid "Darker"
+msgstr "जादे गहिरा"
+
+msgid "Next picture after"
+msgstr "अगिला तस्वीर, एतना देर बाद"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "तस्वीर राउर आपन तस्वीर वाला फोल्डर से आवेला।"
+
+msgid "Icons on the desktop"
+msgstr "डेस्कटॉप पर आइकन"
+
+msgid "Hidden"
+msgstr "छिपल"
+
+msgid "Home folder"
+msgstr "होम फोल्डर"
+
+msgid "Open"
+msgstr "खोलीं"
+
+msgid "Open with another app"
+msgstr "दोसर ऐप से खोलीं"
+
+msgid "Trust it and open"
+msgstr "भरोसा करके खोलीं"
+
+msgid "Rename"
+msgstr "नाम बदलीं"
+
+msgid "Move to trash"
+msgstr "कूड़ादान में डालीं"
+
+msgid "Empty the trash"
+msgstr "कूड़ादान खाली करीं"
+
+msgid "Eject"
+msgstr "बाहर निकालीं"
+
+msgid "Properties"
+msgstr "गुण"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce के आइकन इस्तेमाल करीं"
+
+msgid "Small"
+msgstr "छोट"
+
+msgid "Medium"
+msgstr "मझिला"
+
+msgid "Large"
+msgstr "बड़"
+
+msgid "Bar"
+msgstr "पट्टी"
+
+msgid "Edge of the screen"
+msgstr "स्क्रीन के किनारा"
+
+msgid "Below"
+msgstr "नीचे"
+
+msgid "Above"
+msgstr "ऊपर"
+
+msgid "Apps on the bar"
+msgstr "पट्टी पर ऐप"
+
+msgid "At the start"
+msgstr "शुरू में"
+
+msgid "In the middle"
+msgstr "बीच में"
+
+msgid "Hide the bar"
+msgstr "पट्टी छिपाईं"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "पॉइंटर के स्क्रीन के किनारा पर ले जाईं, त पट्टी वापस आ जाई।"
+
+msgid "Names of the windows"
+msgstr "विंडो के नाम"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Battery in percent"
+msgstr "बैटरी प्रतिशत में"
+
+msgid "Buttons of the windows"
+msgstr "विंडो के बटन"
+
+msgid "Left"
+msgstr "बायाँ"
+
+msgid "Right"
+msgstr "दायाँ"
+
+msgid "Shadows"
+msgstr "परछाईं"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "किनारा तक खींचला पर आधा भरीं"
+
+msgid "The keyboard follows the pointer"
+msgstr "कीबोर्ड पॉइंटर के पाछे चले"
+
+msgid "A new window opens"
+msgstr "नया विंडो खुलेला"
+
+msgid "In steps"
+msgstr "सीढ़ी जइसन"
+
+msgid "Where there is room"
+msgstr "जहाँ जगह होखे"
+
+msgid "At the pointer"
+msgstr "पॉइंटर के लगे"
+
+msgid "Corner for messages"
+msgstr "संदेश के कोना"
+
+msgid "Speed of the wheel"
+msgstr "पहिया के रफ्तार"
+
+msgid "Faster when moved quickly"
+msgstr "जल्दी चलवला पर जादे तेज"
+
+msgid "Time for a double click"
+msgstr "डबल क्लिक के समय"
+
+msgid "Touchpad rests while typing"
+msgstr "टाइप करत घरी टचपैड बंद रहे"
+
+msgid "Both buttons are the middle one"
+msgstr "दुनो बटन एक साथ बीच वाला बटन बा"
+
+msgid "Number keys on after login"
+msgstr "लॉग इन के बाद नंबर पैड चालू"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock के काम"
+
+msgid "Change the language with"
+msgstr "भाषा एह से बदलीं"
+
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+msgid "Choose a program for each of these keys."
+msgstr "एह में से हर बटन खातिर एगो प्रोग्राम चुनीं।"
+
+msgid "Windows"
+msgstr "विंडो"
+
+msgid "Workspaces and screens"
+msgstr "कार्यक्षेत्र आ स्क्रीन"
+
+msgid "Fill the screen, or hide"
+msgstr "पूरा स्क्रीन भरीं, चाहे छिपाईं"
+
+msgid "Go to the window beside"
+msgstr "बगल वाला विंडो पर जाईं"
+
+msgid "Go to a workspace"
+msgstr "कार्यक्षेत्र पर जाईं"
+
+msgid "Take the window to a workspace"
+msgstr "विंडो के कार्यक्षेत्र में ले जाईं"
+
+msgid "Go to the next screen"
+msgstr "अगिला स्क्रीन पर जाईं"
+
+msgid "Send the window to the next screen"
+msgstr "विंडो के अगिला स्क्रीन पर भेजीं"
+
+msgid "Nothing"
+msgstr "कुछ ना"
+
+msgid "Warmth"
+msgstr "गरमाहट"
+
+msgid "Night light in the evening"
+msgstr "साँझ के रात वाला रोशनी"
+
+msgid "Dark mode in the evening"
+msgstr "साँझ के अन्हार मोड"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "साँझ 18:00 से 6:00 तक होला।"
+
+msgid "Name of this computer"
+msgstr "एह कंप्यूटर के नाम"
+
+msgid "Stage"
+msgstr "मंच"
+
+msgid "Picture held"
+msgstr "तस्वीर रोकल बा"
+
+msgid "Swap two screens"
+msgstr "दू स्क्रीन के अदला-बदली करीं"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "मंच ऊ स्क्रीन ह जेकरा के दोसर लोग देखेला। पट्टी, आइकन आ संदेश ओकरा पर ना आवे, आ ओकर तस्वीर रोकल जा सकेला।"
+
+msgid "Dark mode"
+msgstr "अन्हार मोड"
+
+msgid "On"
+msgstr "चालू"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Volume"
+msgstr "आवाज"
+
+msgid "Lock"
+msgstr "लॉक"
+
+msgid "Brightness"
+msgstr "चमक"
+
+msgid "Bluetooth"
+msgstr "ब्लूटूथ"
+
+msgid "Not available"
+msgstr "उपलब्ध नइखे"
+
+msgid "Power"
+msgstr "पावर"
+
+msgid "Saving"
+msgstr "बचत"
+
+msgid "Balanced"
+msgstr "संतुलित"
+
+msgid "Fast"
+msgstr "तेज"
+
+msgid "Just closed"
+msgstr "अबहीं बंद भइल"
+
+msgid "Timer"
+msgstr "टाइमर"
+
+msgid "Focus"
+msgstr "ध्यान"
+
+msgid "It counts down on the bar"
+msgstr "पट्टी पर समय उल्टा गिनाला"
+
+msgid "Time is up"
+msgstr "समय पूरा हो गइल"
+
+msgid "Keep these programs as a nest"
+msgstr "एह प्रोग्राम सब के एगो समूह में रखीं"
+
+msgid "Try it out without installing it"
+msgstr "बिना इंस्टॉल कइले आजमाईं"
+
+msgid "Animations"
+msgstr "एनिमेशन"
+
+msgid "Night light"
+msgstr "रात वाला रोशनी"
+
+msgid "Health"
+msgstr "सेहत"
+
+msgid "Record"
+msgstr "रिकॉर्ड करीं"
+
+msgid "Stop"
+msgstr "रोकीं"
+
+msgid "Copy text"
+msgstr "टेक्स्ट कॉपी करीं"
+
+msgid "The battery is almost empty"
+msgstr "बैटरी लगभग खतम बा"
+
+msgid "Plug the computer in soon."
+msgstr "कंप्यूटर के जल्दी चार्ज पर लगाईं।"
+
+msgid "Guest"
+msgstr "मेहमान"
+
+msgid "No password needed"
+msgstr "पासवर्ड के जरूरत नइखे"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Unlock"
+msgstr "खोलीं"
+
+msgid "Log in"
+msgstr "लॉग इन करीं"
+
+msgid "Good morning"
+msgstr "सुप्रभात"
+
+msgid "Good afternoon"
+msgstr "नमस्कार"
+
+msgid "Good evening"
+msgstr "शुभ साँझ"
+
+msgid "AI programs"
+msgstr "AI प्रोग्राम"
+
+msgid "Let AI programs control this computer"
+msgstr "AI प्रोग्राम के ई कंप्यूटर चलावे दीं"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "ऊ MCP से जुड़ेला। राउर हाँ के बिना ऊ कुछ ना बदल सके।"
+
+msgid "Copy the connection"
+msgstr "कनेक्शन कॉपी करीं"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "एकरा के अपना AI प्रोग्राम के MCP सेटिंग में पेस्ट करीं।"
+
+msgid "What it may do by itself"
+msgstr "ई अपने-आप का कर सकेला"
+
+msgid "Stop it now"
+msgstr "अबहीं रोकीं"
+
+msgid "Ask first"
+msgstr "पहिले पूछीं"
+
+msgid "It asks you before everything that it does."
+msgstr "ई हर काम से पहिले रउआ से पूछेला।"
+
+msgid "Helper"
+msgstr "सहायक"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ई डेस्कटॉप अपने चलावेला, आ कुछ इंस्टॉल करे से पहिले पूछेला।"
+
+msgid "Automatic"
+msgstr "अपने-आप"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "ई अपने-आप इंस्टॉल आ अपडेट भी करेला। कुछ हटावे से पहिले हमेशा पूछेला।"
+
+msgid "Until {}."
+msgstr "{} तक।"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock चालू बा"
+
+msgid "Notifications"
+msgstr "सूचना"
+
+msgid "Airplane mode"
+msgstr "हवाई जहाज मोड"
+
+msgid "Do not disturb"
+msgstr "परेशान मत करीं"
+
+msgid "No notifications"
+msgstr "कवनो सूचना नइखे"
+
+msgid "Checking…"
+msgstr "जाँच हो रहल बा…"
+
+msgid "Same as now"
+msgstr "अबहीं जइसन"
+
+msgid "This file cannot be shown here"
+msgstr "ई फाइल इहाँ ना देखावल जा सके"
+
+msgid "The password is wrong. Try again."
+msgstr "पासवर्ड गलत बा। फेर से कोशिश करीं।"
+
+msgid "Apps change after you log in again"
+msgstr "ऐप रउआ फेर से लॉग इन कइला के बाद बदली"
+
+msgid "New window"
+msgstr "नया विंडो"
+
+msgid "Keep on the bar"
+msgstr "पट्टी पर रखीं"
+
+msgid "Remove from the bar"
+msgstr "पट्टी से हटाईं"
+
+msgid "Close"
+msgstr "बंद करीं"
+
+msgid "No open windows"
+msgstr "कवनो खुलल विंडो नइखे"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgid "Size of everything on the screen"
+msgstr "स्क्रीन पर सब चीज के साइज"
+
+msgid "Printers"
+msgstr "प्रिंटर"
+
+msgid "Files"
+msgstr "फाइल"
+
+msgid "Updates"
+msgstr "अपडेट"
+
+msgid "Copy"
+msgstr "कॉपी करीं"
+
+msgid "Only in this version"
+msgstr "खाली एही संस्करण में"
+
+msgid "Only in the file of today"
+msgstr "खाली आज के फाइल में"
+
+msgid "Font of titles"
+msgstr "शीर्षक के फॉन्ट"
+
+msgid "Font of documents"
+msgstr "दस्तावेज के फॉन्ट"
+
+msgid "Font of code and the terminal"
+msgstr "कोड आ टर्मिनल के फॉन्ट"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "खुलल टर्मिनल के फॉन्ट ओइसहीं रही, जब ले रउआ नया ना खोलीं।"
+
+msgid "As in the interface"
+msgstr "जइसन इंटरफेस में"
+
+msgid "Smooth letters"
+msgstr "चिक्कन अक्षर"
+
+msgid "In gray"
+msgstr "धूसर में"
+
+msgid "In color"
+msgstr "रंग में"
+
+msgid "Fit letters to the pixels"
+msgstr "अक्षर के पिक्सेल से मिलाईं"
+
+msgid "Slightly"
+msgstr "तनी"
+
+msgid "Fully"
+msgstr "पूरा"
+
+msgid "Order of the colors in a pixel"
+msgstr "पिक्सेल में रंग के क्रम"
+
+msgid "Kind of movement"
+msgstr "हरकत के तरीका"
+
+msgid "Calm"
+msgstr "शांत"
+
+msgid "Usual"
+msgstr "आम"
+
+msgid "Lively"
+msgstr "चंचल"
+
+msgid "Speed of movement"
+msgstr "हरकत के रफ्तार"
+
+msgid "Icons"
+msgstr "आइकन"
+
+msgid "Shape of the pointer"
+msgstr "पॉइंटर के आकार"
+
+msgid "Look of programs"
+msgstr "प्रोग्राम के रूप"
+
+msgid "Add from a file"
+msgstr "फाइल से जोड़ीं"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "प्रोग्राम खातिर आइकन, पॉइंटर आ रूप, tar चाहे zip में पैक कइल।"
+
+msgid "Nothing in this file can be added"
+msgstr "एह फाइल में जोड़े लायक कुछ नइखे"
+
+msgid "Stretched"
+msgstr "तानल"
+
+msgid "Side by side"
+msgstr "अगल-बगल"
+
+msgid "Across all screens"
+msgstr "सब स्क्रीन पर फइलल"
+
+msgid "Into a second color"
+msgstr "दोसर रंग में बदलत"
+
+msgid "Second color"
+msgstr "दोसर रंग"
+
+msgid "In random order"
+msgstr "बिना क्रम के"
+
+msgid "Another picture in the evening"
+msgstr "साँझ के दोसर तस्वीर"
+
+msgid "For the screen"
+msgstr "एह स्क्रीन खातिर"
+
+msgid "All"
+msgstr "सब"
+
+msgid "As on all"
+msgstr "जइसन सब पर"
+
+msgid "Save this look as a file"
+msgstr "ई रूप फाइल में सहेजीं"
+
+msgid "Take a look from a file"
+msgstr "फाइल से रूप लीं"
+
+msgid "Stay awake"
+msgstr "जागल रहे"
+
+msgid "Dim the screen after"
+msgstr "स्क्रीन मद्धिम करीं, एतना देर बाद"
+
+msgid "When nobody is there"
+msgstr "जब केहू ना होखे"
+
+msgid "Plugged in"
+msgstr "चार्ज पर लागल"
+
+msgid "On battery"
+msgstr "बैटरी पर"
+
+msgid "When the battery is almost empty"
+msgstr "जब बैटरी लगभग खतम होखे"
+
+msgid "Hibernate"
+msgstr "हाइबरनेट"
+
+msgid "Sleep, then hibernate"
+msgstr "स्लीप, फेर हाइबरनेट"
+
+msgid "Keyboard light"
+msgstr "कीबोर्ड के रोशनी"
+
+msgid "Programs in the background"
+msgstr "पृष्ठभूमि में चलत प्रोग्राम"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "चैट जइसन प्रोग्राम इहाँ देखावेला कि ऊ चल रहल बा। जेकरा खातिर जगह नइखे, ऊ तीर के पाछे बा।"
+
+msgid "Where each sign stands"
+msgstr "हर निशान के जगह"
+
+msgid "On the bar"
+msgstr "पट्टी पर"
+
+msgid "Behind the arrow"
+msgstr "तीर के पाछे"
+
+msgid "No program shows a sign now"
+msgstr "अबहीं कवनो प्रोग्राम निशान नइखे देखावत"
+
+msgid "This program does not answer"
+msgstr "ई प्रोग्राम जवाब नइखे देत"
+
+msgid "There is nothing in this menu"
+msgstr "एह मेनू में कुछ नइखे"
+
+msgid "Places"
+msgstr "जगह"
+
+msgid "Recent files"
+msgstr "हाल के फाइल"
+
+msgid "Clear this list"
+msgstr "ई सूची साफ करीं"
+
+msgid "Nothing here yet"
+msgstr "इहाँ अबहीं कुछ नइखे"
+
+msgid "New"
+msgstr "नया"
+
+msgid "Add to favorites"
+msgstr "पसंदीदा में जोड़ीं"
+
+msgid "Remove from favorites"
+msgstr "पसंदीदा से हटाईं"
+
+msgid "Put on the desktop"
+msgstr "डेस्कटॉप पर रखीं"
+
+msgid "No longer open at login"
+msgstr "अब लॉग इन पर मत खोलीं"
+
+msgid "Hide from the menu"
+msgstr "मेनू से छिपाईं"
+
+msgid "Show in the menu"
+msgstr "मेनू में देखाईं"
+
+msgid "Hidden apps"
+msgstr "छिपल ऐप"
+
+msgid "Remove this app"
+msgstr "ई ऐप हटाईं"
+
+msgid "Open with the other graphics card"
+msgstr "दोसर ग्राफिक्स कार्ड से खोलीं"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Icon"
+msgstr "आइकन"
+
+msgid "Command"
+msgstr "कमांड"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Save"
+msgstr "सहेजीं"
+
+msgid "Undo all changes"
+msgstr "सब बदलाव वापस करीं"
+
+msgid "Run a command"
+msgstr "कमांड चलाईं"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab एकरा के पूरा करेला, Ctrl+Enter टर्मिनल में चलावेला।"
+
+msgid "There is no program “{}”."
+msgstr "“{}” नाम के कवनो प्रोग्राम नइखे।"
+
+msgid "Show in its folder"
+msgstr "एकरा फोल्डर में देखाईं"
+
+msgid "Open with {}"
+msgstr "{} से खोलीं"
+
+msgid "Remove from this list"
+msgstr "एह सूची से हटाईं"
+
+msgid "Width of the start menu"
+msgstr "स्टार्ट मेनू के चौड़ाई"
+
+msgid "Height of the start menu"
+msgstr "स्टार्ट मेनू के ऊँचाई"
+
+msgid "Columns in the start menu"
+msgstr "स्टार्ट मेनू के कॉलम"
+
+msgid "Icons in the start menu"
+msgstr "स्टार्ट मेनू के आइकन"
+
+msgid "Most used apps first"
+msgstr "सबसे जादे इस्तेमाल वाला ऐप पहिले"
+
+msgid "Favorites in the start menu"
+msgstr "स्टार्ट मेनू में पसंदीदा"
+
+msgid "Categories in the start menu"
+msgstr "स्टार्ट मेनू में श्रेणी"
+
+msgid "Places in the start menu"
+msgstr "स्टार्ट मेनू में जगह"
+
+msgid "Recent files in the start menu"
+msgstr "स्टार्ट मेनू में हाल के फाइल"
+
+msgid "Title bars"
+msgstr "शीर्षक पट्टी"
+
+msgid "Workspaces"
+msgstr "कार्यक्षेत्र"
+
+msgid "Corners and gestures"
+msgstr "कोना आ इशारा"
+
+msgid "Order of the buttons"
+msgstr "बटन के क्रम"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "कवनो बटन चुनीं, फेर तीर से खिसकाईं चाहे हटाईं।"
+
+msgid "Double click on the title"
+msgstr "शीर्षक पर डबल क्लिक"
+
+msgid "Middle click on the title"
+msgstr "शीर्षक पर बीच वाला क्लिक"
+
+msgid "Right click on the title"
+msgstr "शीर्षक पर दायाँ क्लिक"
+
+msgid "Wheel on the title"
+msgstr "शीर्षक पर पहिया"
+
+msgid "Fill the screen"
+msgstr "पूरा स्क्रीन भरीं"
+
+msgid "Roll up"
+msgstr "लपेटीं"
+
+msgid "Minimize"
+msgstr "छोट करीं"
+
+msgid "Behind the others"
+msgstr "बाकी सब के पाछे"
+
+msgid "Always on top"
+msgstr "हमेशा ऊपर"
+
+msgid "On all workspaces"
+msgstr "सब कार्यक्षेत्र पर"
+
+msgid "Menu of the window"
+msgstr "विंडो के मेनू"
+
+msgid "Move"
+msgstr "खिसकाईं"
+
+msgid "Change the size"
+msgstr "साइज बदलीं"
+
+msgid "To another workspace"
+msgstr "दोसर कार्यक्षेत्र में"
+
+msgid "To the next screen"
+msgstr "अगिला स्क्रीन पर"
+
+msgid "Icon of the program"
+msgstr "प्रोग्राम के आइकन"
+
+msgid "Key for moving a window anywhere"
+msgstr "विंडो के कहीं से भी खिसकावे वाला बटन"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "एकरा के दबा के खींचीं: बायाँ बटन विंडो के खिसकावेला, दायाँ बटन साइज बदलेला।"
+
+msgid "Width of the edge for resizing"
+msgstr "साइज बदले वाला किनारा के चौड़ाई"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "प्रोग्राम अपने-आप सामने ना आ सके"
+
+msgid "The bar shows which window wants you instead."
+msgstr "एकरा बदले पट्टी देखावेला कि कवना विंडो के रउआ से काम बा।"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab देखावे"
+
+msgid "As a list"
+msgstr "सूची के रूप में"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab सब कार्यक्षेत्र में चले"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab एही स्क्रीन पर रहे"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab देखाई दे, एतना देर बाद"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "पट्टी पर खाली एह कार्यक्षेत्र के विंडो"
+
+msgid "Names of the workspaces"
+msgstr "कार्यक्षेत्र के नाम"
+
+msgid "The first one comes after the last"
+msgstr "आखिरी के बाद पहिला आवे"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "कार्यक्षेत्र बदले खातिर विंडो के किनारे खींचीं"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "विंडो के स्क्रीन के बाएँ चाहे दाएँ किनारा पर तनी देर रोकीं।"
+
+msgid "The corners of the screen do something"
+msgstr "स्क्रीन के कोना कुछ काम करे"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "पॉइंटर के कोना में ले जाईं। जब कवनो प्रोग्राम पूरा स्क्रीन पर होखे त कुछ ना होला।"
+
+msgid "Corner"
+msgstr "कोना"
+
+msgid "The pointer waits in the corner for"
+msgstr "पॉइंटर कोना में रुके"
+
+msgid "Gestures on the touchpad"
+msgstr "टचपैड पर इशारा"
+
+msgid "What the fingers do"
+msgstr "अँगुरी का करेला"
+
+msgid "Swipe left"
+msgstr "बाईं ओर स्वाइप करीं"
+
+msgid "Swipe right"
+msgstr "दाईं ओर स्वाइप करीं"
+
+msgid "Swipe up"
+msgstr "ऊपर स्वाइप करीं"
+
+msgid "Swipe down"
+msgstr "नीचे स्वाइप करीं"
+
+msgid "Pinch together"
+msgstr "अँगुरी सटाईं"
+
+msgid "Spread apart"
+msgstr "अँगुरी फइलाईं"
+
+msgid "Rest and hold"
+msgstr "रख के रोकले रहीं"
+
+msgid "Edge of the touchscreen"
+msgstr "टचस्क्रीन के किनारा"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "एगो अँगुरी से किनारा से स्क्रीन के भीतर स्वाइप करीं।"
+
+msgid "Show the desktop"
+msgstr "डेस्कटॉप देखाईं"
+
+msgid "Next workspace"
+msgstr "अगिला कार्यक्षेत्र"
+
+msgid "Previous workspace"
+msgstr "पिछला कार्यक्षेत्र"
+
+msgid "Add a workspace"
+msgstr "कार्यक्षेत्र जोड़ीं"
+
+msgid "Remove this workspace"
+msgstr "ई कार्यक्षेत्र हटाईं"
+
+msgid "Sticky keys"
+msgstr "चिपकू बटन"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt आ Windows बटन एक बेर दबवला पर अगिला बटन खातिर काम करेला। दू बेर दबवला पर लॉक हो जाला, तिसरका बेर छूट जाला।"
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift पाँच बेर दबवला पर पूछीं"
+
+msgid "Turn on sticky keys?"
+msgstr "चिपकू बटन चालू करीं?"
+
+msgid "Turn on"
+msgstr "चालू करीं"
+
+msgid "Not now"
+msgstr "अबहीं ना"
+
+msgid "Do not ask again"
+msgstr "फेर मत पूछीं"
+
+msgid "Slow keys"
+msgstr "धीमा बटन"
+
+msgid "Hold each key for"
+msgstr "हर बटन एतना देर दबाईं"
+
+msgid "Ignore repeated presses"
+msgstr "बेर-बेर दबावल अनदेखा करीं"
+
+msgid "Ignore the same key for"
+msgstr "ओही बटन के एतना देर अनदेखा करीं"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock चाहे Num Lock बदले त देखाईं"
+
+msgid "Sounds for these keys"
+msgstr "एह बटन सब के आवाज"
+
+msgid "Move the pointer with the number pad"
+msgstr "नंबर पैड से पॉइंटर चलाईं"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "जब Num Lock बंद होखे: 5 क्लिक करेला, + डबल क्लिक, 0 पकड़ेला आ . छोड़ेला। / * - बायाँ, बीच वाला चाहे दायाँ बटन चुनेला।"
+
+msgid "Speed with the number pad"
+msgstr "नंबर पैड से रफ्तार"
+
+msgid "Time until full speed"
+msgstr "पूरा रफ्तार तक के समय"
+
+msgid "Click by resting the pointer"
+msgstr "पॉइंटर रोक के क्लिक करीं"
+
+msgid "Rest before the click"
+msgstr "क्लिक से पहिले रुकाव"
+
+msgid "Right click by holding the left button"
+msgstr "बायाँ बटन दबवले रहला से दायाँ क्लिक"
+
+msgid "Hold the button for"
+msgstr "बटन एतना देर दबाईं"
+
+msgid "Flash instead of a sound"
+msgstr "आवाज के बदले चमक"
+
+msgid "Window title"
+msgstr "विंडो के शीर्षक"
+
+msgid "Whole screen"
+msgstr "पूरा स्क्रीन"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl देखावे कि पॉइंटर कहाँ बा"
+
+msgid "Magnify more or less"
+msgstr "कम चाहे जादे बड़ करीं"
+
+msgid "Magnification"
+msgstr "केतना बड़"
+
+msgid "It magnifies"
+msgstr "ई बड़ करेला"
+
+msgid "Around the pointer"
+msgstr "पॉइंटर के आसपास"
+
+msgid "Follow what is typed"
+msgstr "टाइप हो रहल टेक्स्ट के साथे चले"
+
+msgid "Click"
+msgstr "क्लिक"
+
+msgid "Double click"
+msgstr "डबल क्लिक"
+
+msgid "Right click"
+msgstr "दायाँ क्लिक"
+
+msgid "Drag"
+msgstr "खींचीं"
+
+msgid "To another corner"
+msgstr "दोसर कोना में"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "तार वाला नेटवर्क"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "मोबाइल डेटा"
+
+msgid "Hotspot"
+msgstr "हॉटस्पॉट"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "दोसर डिवाइस एह कंप्यूटर से होके ऑनलाइन होला। ओह घरी ई आपन Wi-Fi नेटवर्क छोड़ देला।"
+
+msgid "Connect"
+msgstr "जोड़ीं"
+
+msgid "Disconnect"
+msgstr "कनेक्शन काटीं"
+
+msgid "Forget"
+msgstr "भुला दीं"
+
+msgid "Connecting…"
+msgstr "जुड़ रहल बा…"
+
+msgid "Almost there…"
+msgstr "बस हो गइल…"
+
+msgid "Hidden network"
+msgstr "छिपल नेटवर्क"
+
+msgid "Name of the network"
+msgstr "नेटवर्क के नाम"
+
+msgid "Search again"
+msgstr "फेर से खोजीं"
+
+msgid "Searching…"
+msgstr "खोज रहल बा…"
+
+msgid "No internet"
+msgstr "इंटरनेट नइखे"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "ई कंप्यूटर जुड़ल बा, बाकिर नेटवर्क इंटरनेट तक नइखे पहुँचत।"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "ई नेटवर्क चाहत बा कि रउआ पहिले एगो वेब पन्ना पर लॉग इन करीं।"
+
+msgid "Open the login page"
+msgstr "लॉग इन वाला पन्ना खोलीं"
+
+msgid "Saved"
+msgstr "सहेजल"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "एह नेटवर्क पर पासवर्ड नइखे। लगे के दोसर लोग भेजल चीज पढ़ सकेला।"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "एह नेटवर्क खातिर कंपनी चाहे स्कूल के खाता चाहीं। ओकरा के नेटवर्क के विवरण में डालीं।"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "एह नेटवर्क के सुरक्षा पुरान बा आ आसानी से टूट सकेला। एकरा के खाली नेटवर्क के विवरण में सेट कइल जा सकेला।"
+
+msgid "Network details"
+msgstr "नेटवर्क के विवरण"
+
+msgid "The connection did not work. Try again."
+msgstr "कनेक्शन ना हो पावल। फेर से कोशिश करीं।"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "नेटवर्क एह कंप्यूटर के मना कर दिहलस। हो सकेला पासवर्ड गलत होखे, चाहे नेटवर्क बहुते दूर होखे।"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "नेटवर्क जवाब नइखे देत। ओकर राउटर फेर से चालू कइला से मदद मिल सकेला।"
+
+msgid "This network is not nearby any more."
+msgstr "ई नेटवर्क अब लगे नइखे।"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "रउआ के ई बदले के अनुमति नइखे। एह कंप्यूटर के देखभाल करे वाला से पूछीं।"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "नेटवर्क सेवा जवाब नइखे देत। तनी देर बाद फेर से कोशिश करीं।"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "इहाँ नेटवर्क ना चुनल जा सके, काहे कि एह कंप्यूटर पर NetworkManager नइखे चलत।"
+
+msgid "This computer has no Wi-Fi."
+msgstr "एह कंप्यूटर में Wi-Fi नइखे।"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "कंप्यूटर के कवनो बटन चाहे स्विच Wi-Fi बंद कर दिहले बा।"
+
+msgid "The password has at least 8 characters."
+msgstr "पासवर्ड में कम से कम 8 अक्षर होला।"
+
+msgid "No cable"
+msgstr "तार नइखे लागल"
+
+msgid "All networks"
+msgstr "सब नेटवर्क"
+
+msgid "No networks nearby"
+msgstr "लगे कवनो नेटवर्क नइखे"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "ई VPN पासवर्ड अइसन तरीका से माँगेला जे इहाँ ना देखावल जा सके। पासवर्ड नेटवर्क के विवरण में सहेजीं, फेर VPN दोबारा चालू करीं।"
+
+msgid "Private key"
+msgstr "निजी कुंजी"
+
+msgid "Password of the certificate"
+msgstr "प्रमाणपत्र के पासवर्ड"
+
+msgid "Show the password"
+msgstr "पासवर्ड देखाईं"
+
+msgid "Cancel"
+msgstr "रद्द करीं"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "My shortcuts"
+msgstr "हमार शॉर्टकट"
+
+msgid "New shortcut"
+msgstr "नया शॉर्टकट"
+
+msgid "Press the new keys"
+msgstr "नया बटन दबाईं"
+
+msgid "Esc cancels."
+msgstr "Esc से रद्द होला।"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "दबा के रखे वाला बटन इहाँ चुनीं, फेर आखिरी बटन दबाईं।"
+
+msgid "Used by: {}"
+msgstr "इस्तेमाल में: {}"
+
+msgid "Take over"
+msgstr "इहाँ ले लीं"
+
+msgid "Other keys"
+msgstr "दोसर बटन"
+
+msgid "Use anyway"
+msgstr "तबो इस्तेमाल करीं"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "बहुते ऐप ई बटन खुद इस्तेमाल करेला। अब ओकरा के ना मिली।"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "ई बटन टाइप करे खातिर बा। एकरा साथे Ctrl, Alt चाहे Super दबाईं।"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 से F12 तक सिस्टम के आपन बटन बा। स्क्रीन अटक जाए त बाहर निकले के रास्ता ईहे बा।"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "ई बटन कीबोर्ड के भाषा बदलेला। ओकरा खातिर कीबोर्ड वाला पन्ना पर दोसर बटन बा।"
+
+msgid "Change"
+msgstr "बदलीं"
+
+msgid "Remove"
+msgstr "हटाईं"
+
+msgid "Add other keys"
+msgstr "दोसर बटन जोड़ीं"
+
+msgid "Set back to"
+msgstr "एह पर वापस करीं:"
+
+msgid "Set all shortcuts back"
+msgstr "सब शॉर्टकट वापस करीं"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "तब डेस्कटॉप के बटन पहिला दिन जइसन हो जाई। हमार शॉर्टकट ओहिजा रही जहाँ ओकर बटन खाली बा।"
+
+msgid "Open an app"
+msgstr "ऐप खोलीं"
+
+msgid "Open a page or turn a switch"
+msgstr "पन्ना खोलीं चाहे स्विच बदलीं"
+
+msgid "Such as: firefox --private-window"
+msgstr "जइसे: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "एह कंप्यूटर पर अइसन कवनो प्रोग्राम नइखे।"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "फाइल ~/.config/labwc/rc.xml राउर आपन ह, एही से इहाँ कइल बदलाव के कवनो असर नइखे।"
+
+msgid "Louder"
+msgstr "आवाज बढ़ाईं"
+
+msgid "Quieter"
+msgstr "आवाज घटाईं"
+
+msgid "Sound off or on"
+msgstr "आवाज चालू चाहे बंद"
+
+msgid "Play or pause"
+msgstr "बजाईं चाहे रोकीं"
+
+msgid "Pause"
+msgstr "रोकीं"
+
+msgid "Next track"
+msgstr "अगिला गाना"
+
+msgid "Previous track"
+msgstr "पिछला गाना"
+
+msgid "Brighter screen"
+msgstr "स्क्रीन के चमक बढ़ाईं"
+
+msgid "Darker screen"
+msgstr "स्क्रीन के चमक घटाईं"
+
+msgid "Previous window"
+msgstr "पिछला विंडो"
+
+msgid "Screenshot of the whole screen"
+msgstr "पूरा स्क्रीन के स्क्रीनशॉट"
+
+msgid "Show the window put aside"
+msgstr "किनारे रखल विंडो देखाईं"
+
+msgid "Calculator"
+msgstr "कैलकुलेटर"
+
+msgid "Documents"
+msgstr "दस्तावेज"
+
+msgid "Spreadsheets"
+msgstr "स्प्रेडशीट"
+
+msgid "Presentations"
+msgstr "प्रेजेंटेशन"
+
+msgid "Source code"
+msgstr "सोर्स कोड"
+
+msgid "Files open with"
+msgstr "फाइल एह से खुलेला"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "रउआ लॉग इन कइला पर ई सब शुरू होला। जेकर जरूरत नइखे ओकरा के बंद करीं: कंप्यूटर जल्दी तइयार होई।"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "डेस्कटॉप ई काम खुद करेला, एही से ई बंद रहेला"
+
+msgid "From the system"
+msgstr "सिस्टम से"
+
+msgid "Wait before it starts"
+msgstr "शुरू होखे से पहिले रुकीं"
+
+msgid "Start now"
+msgstr "अबहीं शुरू करीं"
+
+msgid "{} s"
+msgstr "{} सेकंड"
+
+msgid "What is plugged in"
+msgstr "जे लगावल जाला"
+
+msgid "When a USB drive comes"
+msgstr "जब USB ड्राइव लागे"
+
+msgid "When a memory card comes"
+msgstr "जब मेमोरी कार्ड लागे"
+
+msgid "When a disc comes"
+msgstr "जब डिस्क डालल जाए"
+
+msgid "When a camera comes"
+msgstr "जब कैमरा लागे"
+
+msgid "When a phone or player comes"
+msgstr "जब फोन चाहे प्लेयर लागे"
+
+msgid "Open the folder"
+msgstr "फोल्डर खोलीं"
+
+msgid "Do nothing"
+msgstr "कुछ मत करीं"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "ई लागल बा। का रउआ एकरा के खोलल चाहत बानी?"
+
+msgid "You can take it out now."
+msgstr "अब रउआ एकरा के निकाल सकीले।"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "अबहीं {} एकरा के इस्तेमाल करत बा। ओकरा के बंद करके फेर से कोशिश करीं।"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "कवनो प्रोग्राम अबहीं एकरा के इस्तेमाल करत बा। ओकर फाइल बंद करके फेर से कोशिश करीं।"
+
+msgid "Please wait, leave it in"
+msgstr "तनी रुकीं, एकरा के मत निकालीं"
+
+msgid "Locked with a password"
+msgstr "पासवर्ड से लॉक"
+
+msgid "Password for {}"
+msgstr "{} के पासवर्ड"
+
+msgid "It could not be opened."
+msgstr "ई ना खुल सकल।"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "ई बाहर ना निकल सकल। एकरा के लागल रहे दीं आ फेर से कोशिश करीं।"
+
+msgid "USB drive"
+msgstr "USB ड्राइव"
+
+msgid "Memory card"
+msgstr "मेमोरी कार्ड"
+
+msgid "Disc"
+msgstr "डिस्क"
+
+msgid "Camera"
+msgstr "कैमरा"
+
+msgid "Phone or player"
+msgstr "फोन चाहे प्लेयर"
+
+msgid "Cut"
+msgstr "काटीं"
+
+msgid "Paste"
+msgstr "पेस्ट करीं"
+
+msgid "Select all"
+msgstr "सब चुनीं"
+
+msgid "New folder"
+msgstr "नया फोल्डर"
+
+msgid "New document"
+msgstr "नया दस्तावेज"
+
+msgid "Empty document"
+msgstr "खाली दस्तावेज"
+
+msgid "Sort by"
+msgstr "एह हिसाब से सजाईं"
+
+msgid "Kind"
+msgstr "प्रकार"
+
+msgid "Size"
+msgstr "साइज"
+
+msgid "Keep the icons sorted"
+msgstr "आइकन के क्रम में रखीं"
+
+msgid "Close the gaps"
+msgstr "खाली जगह हटाईं"
+
+msgid "Delete forever"
+msgstr "हमेशा खातिर मिटाईं"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” मिट जाई। एकरा के वापस ना ले आवल जा सके।"
+
+msgid "There is no trash for this place."
+msgstr "एह जगह खातिर कूड़ादान नइखे।"
+
+msgid "{} and more: {}"
+msgstr "{} आ अउरी: {}"
+
+msgid "This name is already there"
+msgstr "ई नाम पहिले से बा"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nअगर रउआ एकरा के बदलब, त पुरनका कूड़ादान में चल जाई।"
+
+msgid "Keep both"
+msgstr "दुनो रखीं"
+
+msgid "Replace"
+msgstr "बदलीं"
+
+msgid "Skip"
+msgstr "छोड़ दीं"
+
+msgid "Copying…"
+msgstr "कॉपी हो रहल बा…"
+
+msgid "Moving…"
+msgstr "खिसक रहल बा…"
+
+msgid "This did not work"
+msgstr "ई ना हो पावल"
+
+msgid "You do not have the right to do this."
+msgstr "रउआ लगे ई करे के अधिकार नइखे।"
+
+msgid "The disk is full."
+msgstr "डिस्क भर गइल बा।"
+
+msgid "This file or folder is no longer there."
+msgstr "ई फाइल चाहे फोल्डर अब ओहिजा नइखे।"
+
+msgid "A folder cannot go into itself."
+msgstr "फोल्डर अपने भीतर ना जा सके।"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "ई नाम ना हो सके। नाम खाली ना होखे के चाहीं आ ओकरा में “/” ना होखे के चाहीं।"
+
+msgid "{} more"
+msgstr "{} अउरी"
+
+msgid "Drives and USB sticks"
+msgstr "ड्राइव आ USB स्टिक"
+
+msgid "These stand on the desktop beside the files."
+msgstr "ई डेस्कटॉप पर फाइल के बगल में रहेला।"
+
+msgid "Screen with the icons"
+msgstr "आइकन वाला स्क्रीन"
+
+msgid "Show messages with mako"
+msgstr "संदेश mako से देखाईं"
+
+msgid "Numbers on the icons of programs"
+msgstr "प्रोग्राम के आइकन पर गिनती"
+
+msgid "Do not disturb at set times"
+msgstr "तय समय पर परेशान मत करीं"
+
+msgid "Starts at"
+msgstr "शुरू"
+
+msgid "Ends at"
+msgstr "खतम"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "स्क्रीन साझा होत घरी परेशान मत करीं"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "जब प्रोग्राम पूरा स्क्रीन पर होखे त परेशान मत करीं"
+
+msgid "Every program that sends something appears here."
+msgstr "जवन प्रोग्राम कुछ भेजेला, ऊ इहाँ देखाई देला।"
+
+msgid "Allow messages"
+msgstr "संदेश के अनुमति दीं"
+
+msgid "Show on the screen"
+msgstr "स्क्रीन पर देखाईं"
+
+msgid "Play a sound"
+msgstr "आवाज बजाईं"
+
+msgid "Show the text on the lock screen"
+msgstr "टेक्स्ट लॉक स्क्रीन पर देखाईं"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "“परेशान मत करीं” के बीच भी देखाई दे"
+
+msgid "Only in the list"
+msgstr "खाली सूची में"
+
+msgid "Now"
+msgstr "अबहीं"
+
+msgid "{} min ago"
+msgstr "{} मिनट पहिले"
+
+msgid "{} h ago"
+msgstr "{} घंटा पहिले"
+
+msgid "Remove all"
+msgstr "सब हटाईं"
+
+msgid "Reply"
+msgstr "जवाब दीं"
+
+msgid "Send"
+msgstr "भेजीं"
+
+msgid "Louder than 100%"
+msgstr "100% से जादे आवाज"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "धीमा रिकॉर्डिंग खातिर बढ़िया। बाकी के आवाज कान में चुभ सकेला।"
+
+msgid "Balance left and right"
+msgstr "बाएँ आ दाएँ के संतुलन"
+
+msgid "Connector"
+msgstr "कनेक्टर"
+
+msgid "Test the speakers"
+msgstr "स्पीकर जाँचीं"
+
+msgid "Front left"
+msgstr "आगे बायाँ"
+
+msgid "Front right"
+msgstr "आगे दायाँ"
+
+msgid "Center"
+msgstr "बीच"
+
+msgid "Bass speaker"
+msgstr "बास स्पीकर"
+
+msgid "Side left"
+msgstr "बगल बायाँ"
+
+msgid "Side right"
+msgstr "बगल दायाँ"
+
+msgid "Back left"
+msgstr "पाछे बायाँ"
+
+msgid "Back right"
+msgstr "पाछे दायाँ"
+
+msgid "What it hears now"
+msgstr "अबहीं ई का सुनत बा"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "डिवाइस कइसे काम करे: अपना माइक्रोफोन के साथे चाहे बिना ओकरा, चाहे HDMI से।"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "ऊ ऐप जे अबहीं बजावत चाहे रिकॉर्ड करत बा। क्लिक से ओकरा खातिर दोसर डिवाइस चुनल जाला।"
+
+msgid "Like all others"
+msgstr "बाकी सब जइसन"
+
+msgid "The sound system does not answer"
+msgstr "आवाज के सिस्टम जवाब नइखे देत"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire नइखे चलत। ई आमतौर पर लॉग इन पर शुरू होला, आ ओकरा अवते ई पन्ना काम करे लागी।"
+
+msgid "Sound of a notification"
+msgstr "सूचना के आवाज"
+
+msgid "Sound at login"
+msgstr "लॉग इन के आवाज"
+
+msgid "Sound at logout"
+msgstr "लॉग आउट के आवाज"
+
+msgid "Sound when plugged in"
+msgstr "लगावे के आवाज"
+
+msgid "Sound when pulled out"
+msgstr "निकाले के आवाज"
+
+msgid "Sound of an almost empty battery"
+msgstr "बैटरी लगभग खतम होखे के आवाज"
+
+msgid "Sound of a screenshot"
+msgstr "स्क्रीनशॉट के आवाज"
+
+msgid "Sound of louder and quieter"
+msgstr "आवाज घटावे-बढ़ावे के आवाज"
+
+msgid "Sound of the timer"
+msgstr "टाइमर के आवाज"
+
+msgid "Usual sound"
+msgstr "आम आवाज"
+
+msgid "No sound"
+msgstr "कवनो आवाज ना"
+
+msgid "Choose a file"
+msgstr "फाइल चुनीं"
+
+msgid "{} uses the microphone"
+msgstr "{} माइक्रोफोन इस्तेमाल करत बा"
+
+msgid "{} uses the camera"
+msgstr "{} कैमरा इस्तेमाल करत बा"
+
+msgid "Position in the song"
+msgstr "गाना में जगह"
+
+msgid "Time to think again before the end"
+msgstr "बंद होखे से पहिले सोचे के समय"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "कंप्यूटर बंद चाहे फेर से चालू होखे से पहिले, आ रउआ लॉग आउट करे से पहिले। 0 रखला पर ई तुरंते होला।"
+
+msgid "Shut the computer down?"
+msgstr "कंप्यूटर बंद करीं?"
+
+msgid "Restart the computer?"
+msgstr "कंप्यूटर फेर से चालू करीं?"
+
+msgid "Log out?"
+msgstr "लॉग आउट करीं?"
+
+msgid "By itself in {} s"
+msgstr "{} सेकंड में अपने-आप"
+
+msgid "The programs are closing…"
+msgstr "प्रोग्राम बंद हो रहल बा…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "ई सब अबहीं खुलल बा। हो सकेला एह में कुछ बिना सहेजल होखे।"
+
+msgid "Something is still working and asks you to wait."
+msgstr "कुछ काम अबहीं चल रहल बा आ रउआ के रुके के कहत बा।"
+
+msgid "Do it anyway"
+msgstr "तबो करीं"
+
+msgid "Stay"
+msgstr "रुकीं"
+
+msgid "Restart into the settings of the firmware"
+msgstr "फर्मवेयर के सेटिंग में फेर से चालू करीं"
+
+msgid "Restart into {}"
+msgstr "{} में फेर से चालू करीं"
+
+msgid "Copy a report about this computer"
+msgstr "एह कंप्यूटर के रिपोर्ट कॉपी करीं"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "हार्डवेयर आ संस्करण, ओह लोग खातिर जे रउआ के मदद करेला। एह में नाम, सीरियल नंबर चाहे पता नइखे।"
+
+msgid "Copied"
+msgstr "कॉपी हो गइल"
+
+msgid "Weak"
+msgstr "कमजोर"
+
+msgid "Fair"
+msgstr "ठीक-ठाक"
+
+msgid "Good"
+msgstr "बढ़िया"
+
+msgid "Strong"
+msgstr "मजबूत"
+
+msgid "Touchpad"
+msgstr "टचपैड"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "माउस लागल होखे त टचपैड बंद"
+
+msgid "Speed of the touchpad"
+msgstr "टचपैड के रफ्तार"
+
+msgid "Faster with a quick finger"
+msgstr "तेज अँगुरी से जादे तेज"
+
+msgid "Page follows the fingers"
+msgstr "पन्ना अँगुरी के पाछे चले"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "टचपैड के स्क्रॉल रफ्तार"
+
+msgid "Scroll with"
+msgstr "एह से स्क्रॉल करीं"
+
+msgid "Two fingers"
+msgstr "दू अँगुरी"
+
+msgid "Edge of the touchpad"
+msgstr "टचपैड के किनारा"
+
+msgid "Right click on the touchpad"
+msgstr "टचपैड पर दायाँ क्लिक"
+
+msgid "In the corner"
+msgstr "कोना में"
+
+msgid "Tap, then hold to drag"
+msgstr "टैप करीं, फेर दबा के खींचीं"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "अँगुरी उठवला पर भी खींचल जारी रहे"
+
+msgid "Distance before dragging starts"
+msgstr "खींचल शुरू होखे से पहिले के दूरी"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "बीच वाला बटन दबा के चलवला से स्क्रॉल करीं"
+
+msgid "The touchscreen is"
+msgstr "टचस्क्रीन एकर ह"
+
+msgid "Pen and tablet"
+msgstr "पेन आ टैबलेट"
+
+msgid "The pen writes on"
+msgstr "पेन एह पर लिखेला"
+
+msgid "Tablet for the left hand"
+msgstr "बाएँ हाथ खातिर टैबलेट"
+
+msgid "Pressure for a thick line"
+msgstr "मोट रेखा खातिर दबाव"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "Firm"
+msgstr "जोर से"
+
+msgid "Lower button of the pen"
+msgstr "पेन के निचला बटन"
+
+msgid "Upper button of the pen"
+msgstr "पेन के ऊपर वाला बटन"
+
+msgid "Middle click"
+msgstr "बीच वाला क्लिक"
+
+msgid "The pen moves like a mouse"
+msgstr "पेन माउस जइसन चले"
+
+msgid "Speed of the pen as a mouse"
+msgstr "माउस के रूप में पेन के रफ्तार"
+
+msgid "Unused at the left"
+msgstr "बाईं ओर बिना इस्तेमाल"
+
+msgid "Unused at the top"
+msgstr "ऊपर बिना इस्तेमाल"
+
+msgid "Width in use"
+msgstr "इस्तेमाल में चौड़ाई"
+
+msgid "Height in use"
+msgstr "इस्तेमाल में ऊँचाई"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "चौड़ाई चाहे ऊँचाई 0 mm रखला पर टैबलेट के अंत तक जाला।"
+
+msgid "Try the pen here"
+msgstr "पेन इहाँ आजमाईं"
+
+msgid "Turn the picture with the computer"
+msgstr "कंप्यूटर के साथे तस्वीर घुमाईं"
+
+msgid "Brightness follows the room"
+msgstr "चमक कमरा के हिसाब से"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "अन्हार कमरा में स्क्रीन मद्धिम हो जाला, बाकिर राउर तय कइल चमक से जादे कबो ना होला।"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "एह Thunderbolt डिवाइस के अनुमति दीं?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "अइसन डिवाइस मेमोरी के सब कुछ पढ़ सकेला। खाली ओकरे अनुमति दीं जेकरा पर भरोसा होखे।"
+
+msgid "Once"
+msgstr "एक बेर"
+
+msgid "Always"
+msgstr "हमेशा"
+
+msgid "Allowed"
+msgstr "अनुमति बा"
+
+msgid "Nothing was plugged in yet"
+msgstr "अबहीं ले कुछ नइखे लगावल गइल"
+
+msgid "Printing"
+msgstr "छपाई"
+
+msgid "Waiting to print"
+msgstr "छपे के इंतजार में"
+
+msgid "The printer has no paper"
+msgstr "प्रिंटर में कागज नइखे"
+
+msgid "Paper is stuck in the printer"
+msgstr "प्रिंटर में कागज फँसल बा"
+
+msgid "The printer has no ink"
+msgstr "प्रिंटर में स्याही नइखे"
+
+msgid "The printer is low on ink"
+msgstr "प्रिंटर में स्याही कम बा"
+
+msgid "The printer is open"
+msgstr "प्रिंटर खुलल बा"
+
+msgid "The printer does not answer"
+msgstr "प्रिंटर जवाब नइखे देत"
+
+msgid "The printer needs you"
+msgstr "प्रिंटर के राउर जरूरत बा"
+
+msgid "The printer is paused"
+msgstr "प्रिंटर रोकल बा"
+
+msgid "Graphics cards"
+msgstr "ग्राफिक्स कार्ड"
+
+msgid "Draws the desktop"
+msgstr "डेस्कटॉप देखावेला"
+
+msgid "For games and large programs"
+msgstr "गेम आ बड़ प्रोग्राम खातिर"
+
+msgid "Appointments"
+msgstr "कार्यक्रम"
+
+msgid "New appointment"
+msgstr "नया कार्यक्रम"
+
+msgid "What is it?"
+msgstr "ई का ह?"
+
+msgid "All day"
+msgstr "पूरा दिन"
+
+msgid "Begins"
+msgstr "शुरू"
+
+msgid "Ends"
+msgstr "खतम"
+
+msgid "Nothing planned"
+msgstr "कुछ तय नइखे"
+
+msgid "Add"
+msgstr "जोड़ीं"
+
+msgid "Remind me of appointments"
+msgstr "कार्यक्रम के याद दिलाईं"
+
+msgid "How long before"
+msgstr "केतना पहिले"
+
+msgid "Calendars from the web"
+msgstr "वेब से कैलेंडर"
+
+msgid "Address of a calendar"
+msgstr "कैलेंडर के पता"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "घंटा में एक बेर पढ़ल जाला, बाकिर ऊर्जा बचावत घरी चाहे जहाँ नेटवर्क के पइसा लागे, ओहिजा ना।"
+
+msgid "There is no calendar at this address"
+msgstr "एह पता पर कवनो कैलेंडर नइखे"
+
+msgid "Folder with calendars"
+msgstr "कैलेंडर वाला फोल्डर"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr ".ics से खतम होखे वाला जवन फाइल ओहिजा रखल जाला, ऊ कैलेंडर में देखाई देला।"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "ई दोसर डिस्क ह, एही से एकरा पर से कुछ ना मिटावल गइल।"
+
+msgid "When not in use"
+msgstr "जब इस्तेमाल में ना होखे"
+
+msgid "Under a window"
+msgstr "विंडो के नीचे"
+
+msgid "Main screen"
+msgstr "मुख्य स्क्रीन"
+
+msgid "At the end"
+msgstr "अंत में"
+
+msgid "Size of the bar"
+msgstr "पट्टी के साइज"
+
+msgid "Arrange the bar"
+msgstr "पट्टी सजाईं"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "कवनो हिस्सा चुनीं, फेर तीर से खिसकाईं चाहे हटाईं।"
+
+msgid "Screens with the bar"
+msgstr "पट्टी वाला स्क्रीन"
+
+msgid "More bars"
+msgstr "अउरी पट्टी"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "किनारा चुनीं, ओकर पट्टी बदले खातिर चाहे ओहिजा नया जोड़े खातिर।"
+
+msgid "Show the bars of"
+msgstr "एकर पट्टी देखाईं"
+
+msgid "This screen has its own bars"
+msgstr "एह स्क्रीन के आपन पट्टी बा"
+
+msgid "Remove this bar"
+msgstr "ई पट्टी हटाईं"
+
+msgid "As on the first day"
+msgstr "पहिला दिन जइसन"
+
+msgid "Settings of the bar"
+msgstr "पट्टी के सेटिंग"
+
+msgid "What goes on now"
+msgstr "अबहीं का चल रहल बा"
+
+msgid "Network, sound and battery"
+msgstr "नेटवर्क, आवाज आ बैटरी"
+
+msgid "Line"
+msgstr "रेखा"
+
+msgid "Free space"
+msgstr "खाली जगह"
+
+msgid "Next month"
+msgstr "अगिला महीना"
+
+msgid "Previous month"
+msgstr "पिछला महीना"
+
+msgid "Play"
+msgstr "बजाईं"
+
+msgid "Forget this group"
+msgstr "ई समूह भुला दीं"
+
+msgid "Results"
+msgstr "नतीजा"
+
+msgid "Your own color"
+msgstr "राउर आपन रंग"
+
+msgid "Go to the bar"
+msgstr "पट्टी पर जाईं"
+
+msgid "Screen reader"
+msgstr "स्क्रीन रीडर"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "स्क्रीन रीडर Orca स्क्रीन पर के चीज पढ़ के सुनावेला।"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "स्क्रीन रीडर अबहीं इंस्टॉल नइखे। पैकेज “orca” इंस्टॉल करीं।"
+
+msgid "Minimized"
+msgstr "छोट कइल"
+
+msgid "Extensions"
+msgstr "एक्सटेंशन"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "हर एक्सटेंशन बंद कमरा में चलेला आ ओकरा के खाली ऊहे मिलेला जेकर रउआ अनुमति दीं। ई फेल हो जाए तबो डेस्कटॉप चलत रहेला।"
+
+msgid "It was turned off"
+msgstr "एकरा के बंद कइल गइल"
+
+msgid "It ended with an error"
+msgstr "ई गड़बड़ी से बंद हो गइल"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "एकरा के बंद कमरा चाहीं, जे इहाँ संभव नइखे"
+
+msgid "It sent too much at once"
+msgstr "ई एके बेर में बहुते जादे भेजलस"
+
+msgid "What it said could not be understood"
+msgstr "ई जे कहलस, ऊ समझ में ना आइल"
+
+msgid "It no longer answered"
+msgstr "ई जवाब दिहल बंद कर दिहलस"
+
+msgid "It used too much of the computer"
+msgstr "ई कंप्यूटर के बहुते जादे इस्तेमाल कइलस"
+
+msgid "Install from a file"
+msgstr "फाइल से इंस्टॉल करीं"
+
+msgid "Install from a folder"
+msgstr "फोल्डर से इंस्टॉल करीं"
+
+msgid "It asks for"
+msgstr "ई माँगत बा"
+
+msgid "It asks for nothing but to be shown"
+msgstr "देखाई देला के अलावे ई कुछ नइखे माँगत"
+
+msgid "Use the internet and the home network"
+msgstr "इंटरनेट आ घर के नेटवर्क इस्तेमाल कइल"
+
+msgid "Read the folder"
+msgstr "ई फोल्डर पढ़ल"
+
+msgid "Put texts into the clipboard"
+msgstr "क्लिपबोर्ड में टेक्स्ट रखल"
+
+msgid "Start apps and open web pages"
+msgstr "ऐप चलावल आ वेब पन्ना खोलल"
+
+msgid "Show messages"
+msgstr "संदेश देखावल"
+
+msgid "See what you type into the search"
+msgstr "खोज में रउआ जे टाइप करीं, ऊ देखल"
+
+msgid "Read files that you choose for it"
+msgstr "ऊ फाइल पढ़ल जे रउआ एकरा खातिर चुनीं"
+
+msgid "Wake up often, which uses the battery"
+msgstr "बेर-बेर जागल, जेकरा से बैटरी खर्च होला"
+
+msgid "Things on the desktop"
+msgstr "डेस्कटॉप पर चीज"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "एकरा के जहाँ चाहीं ओहिजा खींचीं। कोना के बिंदी देखावेला कि हर एगो का कर सकेला।"
+
+msgid "Clock"
+msgstr "घड़ी"
+
+msgid "Photo frame"
+msgstr "फोटो फ्रेम"
+
+msgid "Note"
+msgstr "नोट"
+
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+msgid "App on the desktop"
+msgstr "डेस्कटॉप पर ऐप"
+
+msgid "Lock in place"
+msgstr "अपना जगह पर लॉक करीं"
+
+msgid "With hands"
+msgstr "सूई वाली"
+
+msgid "Choose a folder"
+msgstr "फोल्डर चुनीं"
+
+msgid "Write something"
+msgstr "कुछ लिखीं"
+
+msgid "Weather"
+msgstr "मौसम"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "शहर के मौसम, Open-Meteo.com से। ऊ सेवा शहर आ राउर इंटरनेट पता देखेला। निजी इस्तेमाल खातिर मुफ्त बा।"
+
+msgid "Town"
+msgstr "शहर"
+
+msgid "Degrees Fahrenheit"
+msgstr "फारेनहाइट डिग्री"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "एह एक्सटेंशन के सेटिंग में शहर चुनीं"
+
+msgid "Clear sky"
+msgstr "साफ आसमान"
+
+msgid "Partly cloudy"
+msgstr "कहीं-कहीं बादर"
+
+msgid "Cloudy"
+msgstr "बादर"
+
+msgid "Fog"
+msgstr "कुहासा"
+
+msgid "Rain"
+msgstr "बरखा"
+
+msgid "Snow"
+msgstr "बर्फ"
+
+msgid "Thunderstorm"
+msgstr "आँधी-पानी"
+
+msgid "Wind"
+msgstr "हवा"
+
+msgid "Humidity"
+msgstr "नमी"
+
+msgid "Breaks"
+msgstr "आराम"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "रउआ के उठे आ स्क्रीन से नजर हटावे के याद दिलावेला"
+
+msgid "Time between breaks"
+msgstr "आराम के बीच के समय"
+
+msgid "Time for a break"
+msgstr "आराम के समय हो गइल"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "उठीं, देह तानीं आ दूर देखीं।"
+
+msgid "I had a break"
+msgstr "हम आराम कर लिहनी"
+
+msgid "World time"
+msgstr "दुनिया के समय"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "दोसर शहर के समय। खोज भी ई जानेला: time tokyo।"
+
+msgid "Towns, with commas between them"
+msgstr "शहर, बीच में कॉमा लगा के"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "नयका संस्करण जादे अनुमति माँगत बा। जब ले रउआ अनुमति ना देब, ई बंद रही।"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "ई कंप्यूटर बंद कमरा ना बना सके, एही से खाली Plumora के एक्सटेंशन चलेला। प्रोग्राम bubblewrap नइखे, चाहे ओकरा के चले के अनुमति नइखे।"
+
+msgid "It was not installed"
+msgstr "ई इंस्टॉल ना भइल"
+
+msgid "Allow and turn on"
+msgstr "अनुमति दीं आ चालू करीं"
+
+msgid "Turn off"
+msgstr "बंद करीं"
+
+msgid "This link leads out of your visible folders"
+msgstr "ई लिंक रउआ के लउके वाला फोल्डर से बाहर ले जाला"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "पहिले एह फाइल के नाम बदलीं। एकर नाम खराब हो गइल बा"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "एह नाम के दोसर एक्सटेंशन इहाँ पहिले से बा। ई एहिजा से बा:"
+
+msgid "Replace it"
+msgstr "ओकरा के बदलीं"
+
+msgid "Lock screen"
+msgstr "लॉक स्क्रीन"
+
+msgid "Screensaver"
+msgstr "स्क्रीनसेवर"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "जब कुछ देर केहू कंप्यूटर इस्तेमाल ना करे, तब ई आवेला। कवनो बटन चाहे पॉइंटर से ई बंद हो जाला।"
+
+msgid "Folder with the pictures"
+msgstr "तस्वीर वाला फोल्डर"
+
+msgid "Unlocks without a password within"
+msgstr "बिना पासवर्ड के खुले, एतना देर ले"
+
+msgid "Digits"
+msgstr "अंक"
+
+msgid "Hands"
+msgstr "सूई"
+
+msgid "Size of the clock"
+msgstr "घड़ी के साइज"
+
+msgid "Clock with seconds"
+msgstr "सेकंड वाली घड़ी"
+
+msgid "Date below the clock"
+msgstr "घड़ी के नीचे तारीख"
+
+msgid "Note for others"
+msgstr "दोसर लोग खातिर नोट"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "स्क्रीन लॉक रहला पर हर केहू एकरा के पढ़ सकेला, जइसे “तीन बजे लवटब”।"
+
+msgid "Blurred wallpaper"
+msgstr "धुँधला वॉलपेपर"
+
+msgid "What plays, with its buttons"
+msgstr "का बाजत बा, बटन के साथे"
+
+msgid "How many messages have come"
+msgstr "केतना संदेश आइल बा"
+
+msgid "Buttons to sleep and shut down"
+msgstr "स्लीप आ बंद करे के बटन"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "पुरनका लॉक स्क्रीन इस्तेमाल करीं (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "स्क्रीन लॉक नइखे"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "कवनो लॉक स्क्रीन शुरू ना हो सकल। कंप्यूटर छोड़े से पहिले लॉग आउट करीं।"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "एह खाता के मियाद खतम हो गइल बा। कंप्यूटर के देखभाल करे वाला से पूछीं।"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "पासवर्ड अबहीं ना जाँचल जा सके। फेर से कोशिश करीं।"
+
+msgid "Switch person"
+msgstr "आदमी बदलीं"
+
+msgid "Press again"
+msgstr "फेर से दबाईं"
+
+msgid "Mute"
+msgstr "आवाज बंद"
+
+msgid "Shuffle"
+msgstr "बेतरतीब"
+
+msgid "Repeat"
+msgstr "दोहराईं"
+
+msgid "The screen is unlocked"
+msgstr "स्क्रीन खुलल बा"
+
+msgid "It did not work: {}"
+msgstr "ई ना हो पावल: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "एकरा खातिर पूरा Undora OS चाहीं, पैकेज “undora”। इहाँ खाली ओकर डेस्कटॉप इंस्टॉल बा।"
+
+msgid "Install"
+msgstr "इंस्टॉल करीं"
+
+msgid "Installing {} …"
+msgstr "{} इंस्टॉल हो रहल बा …"
+
+msgid "{} is ready"
+msgstr "{} तइयार बा"
+
+msgid "There is no network"
+msgstr "नेटवर्क नइखे"
+
+msgid "Select the text first, then press the keys again"
+msgstr "पहिले टेक्स्ट चुनीं, फेर बटन दोबारा दबाईं"
+
+msgid "Text copied"
+msgstr "टेक्स्ट कॉपी हो गइल"
+
+msgid "Nothing was copied yet"
+msgstr "अबहीं ले कुछ कॉपी नइखे भइल"
+
+msgid "No text was found there"
+msgstr "ओहिजा कवनो टेक्स्ट ना मिलल"
+
+msgid "Color copied"
+msgstr "रंग कॉपी हो गइल"
+
+msgid "Picture saved and copied"
+msgstr "तस्वीर सहेजाइल आ कॉपी भइल"
+
+msgid "Recording saved"
+msgstr "रिकॉर्डिंग सहेजा गइल"
+
+msgid "Send to a phone"
+msgstr "फोन पर भेजीं"
+
+msgid "Scan this with the camera of the phone"
+msgstr "एकरा के फोन के कैमरा से स्कैन करीं"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "दुनो के एके नेटवर्क में होखे के चाहीं। ई एक बेर काम करेला, 10 मिनट ले।"
+
+msgid "“{}” was sent"
+msgstr "“{}” भेज दिहल गइल"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” Windows के प्रोग्राम ह। Undora अइसन बहुते प्रोग्राम Wine से खोल सकेला, जेकरा खातिर करीब 1 GB चाहीं।\n\nखाली ओही लोग के प्रोग्राम खोलीं जेकरा पर भरोसा होखे।"
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} में टाइप करे खातिर एगो अउरी प्रोग्राम चाहीं। इंस्टॉल करीं?"
+
+msgid "Undora tools"
+msgstr "Undora के औजार"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "नया पासवर्ड चुनीं। ओकरा बाद सिस्टम पुरनका पासवर्ड पूछी।"
+
+msgid "The password is changed"
+msgstr "पासवर्ड बदल गइल"
+
+msgid "The same again"
+msgstr "ऊहे फेर से"
+
+msgid "The two passwords are not the same"
+msgstr "दुनो पासवर्ड एक जइसन नइखे"
+
+msgid "Continue"
+msgstr "आगे बढ़ीं"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "इंटरनेट से कनेक्शन नइखे। कंप्यूटर के जोड़ीं, फेर से कोशिश करीं।"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "डिस्क भर गइल बा। जवन फाइल के अब जरूरत नइखे ओकरा के मिटाईं, फेर कोशिश करीं।"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "दोसर इंस्टॉल चाहे अपडेट अबहीं चल रहल बा। कुछ मिनट बाद फेर से कोशिश करीं।"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "डिस्क पढ़ल चाहे लिखल ना जा सकल। ओकरा के फेर से लगाईं, आ एक बेर अउरी कोशिश करीं।"
+
+msgid "What the system says"
+msgstr "सिस्टम का कहत बा"
+
+msgid "Choose a password first"
+msgstr "पहिले पासवर्ड चुनीं"
+
+msgid "A picture that is there already"
+msgstr "पहिले से मौजूद तस्वीर"
+
+msgid "Take one with the camera"
+msgstr "कैमरा से तस्वीर खींचीं"
+
+msgid "Look into the camera…"
+msgstr "कैमरा में देखीं…"
+
+msgid "Once more"
+msgstr "एक बेर अउरी"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "स्क्रीन रीडर “Orca” स्क्रीन पर के चीज जोर से पढ़ के सुनावेला। ई अबहीं इंस्टॉल नइखे। इंस्टॉल करीं?"

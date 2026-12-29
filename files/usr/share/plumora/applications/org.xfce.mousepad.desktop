@@ -95,6 +95,7 @@ Name[fy]=Tekstbewurker
 Name[mt]=Editur tat-Test
 Name[eo]=Tekstredaktilo
 Name[as]=পাঠ সম্পাদক
+Name[bho]=टेक्स्ट एडिटर
 Name[an]=Editor de texto
 Icon=org.xfce.mousepad
 Exec=mousepad

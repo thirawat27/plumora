@@ -95,6 +95,7 @@ Name[fy]=Bluetooth-apparaten
 Name[mt]=Apparati Bluetooth
 Name[eo]=Bluetooth-aparatoj
 Name[as]=ব্লুটুথ ডিভাইচ
+Name[bho]=ब्लूटूथ डिवाइस
 Name[an]=Dispositivos Bluetooth
 Icon=blueman
 Exec=blueman-manager

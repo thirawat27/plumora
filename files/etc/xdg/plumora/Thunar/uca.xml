@@ -97,6 +97,7 @@
 	<name xml:lang="mt">Iftaħ terminal hawn</name>
 	<name xml:lang="eo">Malfermi terminalon ĉi tie</name>
 	<name xml:lang="as">ইয়াত টাৰ্মিনেল খোলক</name>
+	<name xml:lang="bho">इहाँ टर्मिनल खोलीं</name>
 	<name xml:lang="an">Ubrir un terminal aquí</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -203,6 +204,7 @@
 	<name xml:lang="mt">Verżjonijiet preċedenti</name>
 	<name xml:lang="eo">Pli fruaj versioj</name>
 	<name xml:lang="as">পূৰ্বৰ সংস্কৰণ</name>
+	<name xml:lang="bho">पहिले के संस्करण</name>
 	<name xml:lang="an">Versions anteriors</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -313,6 +315,7 @@
 	<name xml:lang="mt">Ibgħat lil telefown</name>
 	<name xml:lang="eo">Sendi al telefono</name>
 	<name xml:lang="as">ফোনলৈ পঠিয়াওক</name>
+	<name xml:lang="bho">फोन पर भेजीं</name>
 	<name xml:lang="an">Ninviar ta un telefono</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>
