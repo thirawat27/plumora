@@ -15,7 +15,9 @@ use std::path::{Path, PathBuf};
 trait Own {
     fn hear(&mut self, about: &About, event: &Value) -> Vec<Value>;
     /// Whether it can end until something happens again.
-    fn is_done(&self) -> bool;
+    fn is_done(&self) -> bool {
+        false
+    }
 }
 
 /// What all of them know from the first line.

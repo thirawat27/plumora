@@ -72,10 +72,6 @@ impl Own for World {
             _ => Vec::new(),
         }
     }
-
-    fn is_done(&self) -> bool {
-        false
-    }
 }
 
 #[cfg(test)]

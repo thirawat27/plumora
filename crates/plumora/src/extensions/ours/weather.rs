@@ -12,9 +12,7 @@ const DAYS: usize = 5;
 const SOURCE: &str = "https://open-meteo.com/";
 
 #[derive(Default)]
-pub(super) struct Weather {
-    is_done: bool,
-}
+pub(super) struct Weather;
 
 /// Where a town is, as the service knows it.
 #[derive(Clone, Debug, PartialEq)]
@@ -196,10 +194,6 @@ impl Own for Weather {
             _ => Vec::new(),
         }
     }
-
-    fn is_done(&self) -> bool {
-        self.is_done
-    }
 }
 
 #[cfg(test)]
@@ -260,7 +254,7 @@ mod tests {
     #[test]
     fn without_a_town_nobody_is_asked() {
         let said = super::super::tests::answer(
-            &mut Weather::default(),
+            &mut Weather,
             json!({ "town": " " }),
             json!({ "type": "hello" }),
         );
