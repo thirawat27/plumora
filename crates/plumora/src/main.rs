@@ -5,6 +5,7 @@
 #![cfg(target_os = "linux")]
 
 mod access;
+mod afar;
 mod agenda;
 mod apps;
 mod awake;
