@@ -545,6 +545,9 @@ settings! {
             |all| bars::write_own_bars(&all.own_bars)
         ),
         Word::OwnBars, Act::OwnBars, [First(Page::BarParts)], Then::Nothing;
+    /// Whether screens that can do it get HDR. `plumora-session` reads this too: only Vulkan draws it.
+    hdr: bool = false => "hdr", switch,
+        Word::Hdr, Act::Hdr, [More(Page::Display)], Then::Windows;
     /// What the lock shows until somebody comes: a place in `SAVERS`.
     lock_saver: usize = 0 => "lock-saver", choice(SAVERS),
         Word::Saver, Act::Saver, [First(Page::Lock)], Then::Nothing;
@@ -1166,6 +1169,7 @@ mod tests {
             bar_screens: 1,
             more_bars: bars::read_bars("top size=44 hides=covered; left parts=start//"),
             own_bars: bars::read_own_bars("DP-1: none | HDMI-A-1: right"),
+            hdr: true,
             lock_saver: 2,
             lock_folder: Some(PathBuf::from("/home/a/My = pictures")),
             lock_grace: 600,

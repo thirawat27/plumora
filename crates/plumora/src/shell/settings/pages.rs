@@ -403,6 +403,7 @@ impl Shell {
             rows.push(Row::Switch(Word::Mirror, own.mirrors, Act::Mirror));
         }
         rows.extend(self.row(Act::VariableRate));
+        rows.extend(self.row(Act::Hdr));
         rows.extend(self.touch_row());
         rows.extend(self.row(Act::TurnsItself));
         if let Some(brightness) = self.brightness {

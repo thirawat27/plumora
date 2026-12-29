@@ -183,6 +183,7 @@ pub enum Act {
     PowerButton,
     OldTrash,
     VariableRate,
+    Hdr,
     AutoLogin,
     Reset,
     Tiling,
