@@ -94,6 +94,7 @@ Name[af]=Lêers
 Name[fy]=Bestannen
 Name[mt]=Fajls
 Name[eo]=Dosieroj
+Name[as]=ফাইল
 Name[an]=Fichers
 Icon=org.xfce.thunar
 Exec=thunar

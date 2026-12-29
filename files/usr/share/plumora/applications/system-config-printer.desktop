@@ -94,6 +94,7 @@ Name[af]=Drukkers
 Name[fy]=Printers
 Name[mt]=Printers
 Name[eo]=Printiloj
+Name[as]=প্ৰিণ্টাৰ
 Name[an]=Impresoras
 Icon=printer
 Exec=system-config-printer

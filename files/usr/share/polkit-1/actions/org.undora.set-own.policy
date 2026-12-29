@@ -99,6 +99,7 @@
     <message xml:lang="fy">Fier jo hjoeddeistige wachtwurd yn om jo account te wizigjen</message>
     <message xml:lang="mt">Daħħal il-password attwali tiegħek biex tibdel il-kont tiegħek</message>
     <message xml:lang="eo">Enigu vian nunan pasvorton por ŝanĝi vian konton</message>
+    <message xml:lang="as">আপোনাৰ একাউণ্ট সলনি কৰিবলৈ বৰ্তমানৰ পাছৱৰ্ড দিয়ক</message>
     <message xml:lang="an">Escriba a suya contrasenya actual ta cambiar a suya cuenta</message>
     <defaults>
       <allow_any>no</allow_any>

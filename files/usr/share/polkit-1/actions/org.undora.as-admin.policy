@@ -99,6 +99,7 @@
     <message xml:lang="fy">Undora hat it wachtwurd fan in behearder nedich om dizze kompjûter te wizigjen</message>
     <message xml:lang="mt">Undora jeħtieġ il-password ta’ amministratur biex jibdel dan il-kompjuter</message>
     <message xml:lang="eo">Undora bezonas la pasvorton de administranto por ŝanĝi ĉi tiun komputilon</message>
+    <message xml:lang="as">এই কম্পিউটাৰ সলনি কৰিবলৈ Undora ক প্ৰশাসকৰ পাছৱৰ্ড লাগে</message>
     <message xml:lang="an">Undora necesita a contrasenya d'un administrador ta cambiar iste ordinador</message>
     <defaults>
       <allow_any>auth_admin</allow_any>

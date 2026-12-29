@@ -94,6 +94,7 @@ Name[af]=Netwerk
 Name[fy]=Netwurk
 Name[mt]=Netwerk
 Name[eo]=Reto
+Name[as]=নেটৱৰ্ক
 Name[an]=Ret
 Icon=preferences-system-network
 Exec=nm-connection-editor

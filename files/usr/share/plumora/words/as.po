@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: as\n"
+
+msgid "Use this computer from another one"
+msgstr "এই কম্পিউটাৰ আন এটাৰ পৰা ব্যৱহাৰ কৰক"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "এনক্ৰিপ্ট কৰিব পৰা VNC প্ৰগ্ৰামেৰে সংযোগ কৰক, যেনে TigerVNC। কেৱল আপুনি বিশ্বাস কৰা নেটৱৰ্কত ইয়াক অন কৰক।"
+
+msgid "Address"
+msgstr "ঠিকনা"
+
+msgid "User name"
+msgstr "ব্যৱহাৰকাৰীৰ নাম"
+
+msgid "New password"
+msgstr "নতুন পাছৱৰ্ড"
+
+msgid "Used from another computer"
+msgstr "আন কম্পিউটাৰৰ পৰা ব্যৱহৃত হৈ আছে"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ইয়াৰ বাবে “wayvnc” পেকেজ লাগে।"
+
+msgid "Calendar server"
+msgstr "কেলেণ্ডাৰ ছাৰ্ভাৰ"
+
+msgid "Address of the server"
+msgstr "ছাৰ্ভাৰৰ ঠিকনা"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud আৰু CalDAV থকা আন ছাৰ্ভাৰৰ বাবে। নতুন কাৰ্যসূচীও তাত ৰাখিব পাৰি, আৰু পাছৱৰ্ডটো আপোনাৰ কীৰিঙত থাকে।"
+
+msgid "New appointments go to"
+msgstr "নতুন কাৰ্যসূচী ইয়াত ৰাখক"
+
+msgid "This computer"
+msgstr "এই কম্পিউটাৰ"
+
+msgid "Change appointment"
+msgstr "কাৰ্যসূচী সলনি কৰক"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ইতিমধ্যে এই কাৰ্যসূচী আন ঠাইত সলনি কৰা হৈছে।"
+
+msgid "Keep mine"
+msgstr "মোৰটো ৰাখক"
+
+msgid "Keep the other one"
+msgstr "আনটো ৰাখক"
+
+msgid "It could not be sent to the server."
+msgstr "ইয়াক ছাৰ্ভাৰলৈ পঠিয়াব পৰা নগ’ল।"
+
+msgid "The server, the name or the password is wrong."
+msgstr "ছাৰ্ভাৰ, নাম বা পাছৱৰ্ড ভুল।"
+
+msgid "Color profile"
+msgstr "ৰঙৰ প্ৰ’ফাইল"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC প্ৰ’ফাইলে এই স্ক্ৰীনত ৰংবোৰ যেনে হ’ব লাগে তেনেকৈ দেখুৱায়। ই পৰৱৰ্তী লগ ইনৰ পৰা কাম কৰে, আৰু HDR ৰ সৈতে একেলগে নকৰে।"
+
+msgid "In a row"
+msgstr "এটা শাৰীত"
+
+msgid "One at a time"
+msgstr "এবাৰত এটা"
+
+msgid "Faster pictures in games"
+msgstr "গেমত অধিক ক্ষিপ্ৰ ছবি"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "গোটেই স্ক্ৰীন জোৰা গেমে এতিয়া স্ক্ৰীনৰ বাবে অপেক্ষা নকৰে। ছবিখন ফটা যেন দেখা যাব পাৰে।"
+
+msgid "Frosted glass"
+msgstr "ঘঁহা কাঁচ"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "বাৰ আৰু পেনেল যিমান কম গাঢ় হ’ব, সিমান বেছিকৈ ৱালপেপাৰ তাৰ মাজেৰে দেখা যাব।"
+
+msgid "Accent color from the wallpaper"
+msgstr "ৱালপেপাৰৰ পৰা মুখ্য ৰং"
+
+msgid "Open the apps of the last time again"
+msgstr "যোৱাবাৰৰ এপসমূহ আকৌ খোলক"
+
+msgid "Start menu"
+msgstr "ষ্টাৰ্ট মেনু"
+
+msgid "Panel with switches and calendar"
+msgstr "চুইচ আৰু কেলেণ্ডাৰ থকা পেনেল"
+
+msgid "All windows"
+msgstr "সকলো উইণ্ডো"
+
+msgid "Next window"
+msgstr "পৰৱৰ্তী উইণ্ডো"
+
+msgid "Fill a half or a quarter"
+msgstr "আধা বা এক-চতুৰ্থাংশ ভৰাওক"
+
+msgid "Let a window float"
+msgstr "উইণ্ডো এখন ওপঙি থাকিবলৈ দিয়ক"
+
+msgid "Put a window aside, show it again"
+msgstr "উইণ্ডো এখন আঁতৰাই থওক, আকৌ দেখুৱাওক"
+
+msgid "Terminal"
+msgstr "টাৰ্মিনেল"
+
+msgid "Draw on a screenshot"
+msgstr "স্ক্ৰীনশ্বটৰ ওপৰত আঁকক"
+
+msgid "Pick a color from the screen"
+msgstr "স্ক্ৰীনৰ পৰা ৰং বাছক"
+
+msgid "Emoji"
+msgstr "ইম’জি"
+
+msgid "On-screen keyboard"
+msgstr "স্ক্ৰীনৰ কীব’ৰ্ড"
+
+msgid "Repair the wrong keyboard language"
+msgstr "ভুল কীব’ৰ্ড ভাষাত লিখা পাঠ শুধৰাওক"
+
+msgid "Open window"
+msgstr "খোলা উইণ্ডো"
+
+msgid "Used last"
+msgstr "শেহতীয়াকৈ ব্যৱহৃত"
+
+msgid "Search apps, files and settings"
+msgstr "এপ, ফাইল আৰু ছেটিং সন্ধান কৰক"
+
+msgid "Nothing found"
+msgstr "একো পোৱা নগ’ল"
+
+msgid "Favorites"
+msgstr "প্ৰিয়"
+
+msgid "All apps"
+msgstr "সকলো এপ"
+
+msgid "Office"
+msgstr "অফিচ"
+
+msgid "Media"
+msgstr "মিডিয়া"
+
+msgid "Tools"
+msgstr "সঁজুলি"
+
+msgid "System"
+msgstr "ছিষ্টেম"
+
+msgid "Log out"
+msgstr "লগ আউট"
+
+msgid "Sleep"
+msgstr "নিদ্ৰা"
+
+msgid "Restart"
+msgstr "পুনৰাৰম্ভ"
+
+msgid "Shut down"
+msgstr "বন্ধ কৰক"
+
+msgid "Network"
+msgstr "নেটৱৰ্ক"
+
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+msgid "Not connected"
+msgstr "সংযুক্ত নহয়"
+
+msgid "Personal"
+msgstr "ব্যক্তিগত"
+
+msgid "Personalize"
+msgstr "নিজৰ মতে সজাওক"
+
+msgid "Light mode"
+msgstr "উজ্জ্বল ম’ড"
+
+msgid "Devices"
+msgstr "ডিভাইচ"
+
+msgid "Display"
+msgstr "ডিচপ্লে’"
+
+msgid "Connections"
+msgstr "সংযোগ"
+
+msgid "Care and tools"
+msgstr "যত্ন আৰু সঁজুলি"
+
+msgid "About"
+msgstr "বিষয়ে"
+
+msgid "Security"
+msgstr "সুৰক্ষা"
+
+msgid "Processor"
+msgstr "প্ৰচেছৰ"
+
+msgid "Memory"
+msgstr "মেম’ৰী"
+
+msgid "Free on the disk"
+msgstr "ডিস্কত খালী"
+
+msgid "Battery"
+msgstr "বেটাৰী"
+
+msgid "Accessibility"
+msgstr "সুগমতা"
+
+msgid "Mouse and touchpad"
+msgstr "মাউছ আৰু টাচ্চপেড"
+
+msgid "Keyboard"
+msgstr "কীব’ৰ্ড"
+
+msgid "Phones and devices"
+msgstr "ফোন আৰু ডিভাইচ"
+
+msgid "Apps"
+msgstr "এপসমূহ"
+
+msgid "Storage"
+msgstr "সঞ্চয়স্থান"
+
+msgid "Resources"
+msgstr "সম্পদ"
+
+msgid "Date and time"
+msgstr "তাৰিখ আৰু সময়"
+
+msgid "Account"
+msgstr "একাউণ্ট"
+
+msgid "Privacy"
+msgstr "গোপনীয়তা"
+
+msgid "Accent color"
+msgstr "মুখ্য ৰং"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "বাৰ্তাসমূহ পেনেলত ৰৈ থাকে। জৰুৰী বাৰ্তা তথাপি দেখা যায়।"
+
+msgid "Show messages for"
+msgstr "বাৰ্তা দেখুওৱাৰ সময়"
+
+msgid "System sounds"
+msgstr "ছিষ্টেমৰ শব্দ"
+
+msgid "Text size"
+msgstr "পাঠৰ আকাৰ"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "ডেস্কটপ আৰু প্ৰগ্ৰামৰ পাঠৰ বাবে। সকলো ডাঙৰ কৰিবলৈ ডিচপ্লে’ ব্যৱহাৰ কৰক।"
+
+msgid "Pointer size"
+msgstr "পইণ্টাৰৰ আকাৰ"
+
+msgid "High contrast"
+msgstr "উচ্চ কনট্ৰাষ্ট"
+
+msgid "Click a screen to change it."
+msgstr "স্ক্ৰীন এখন সলনি কৰিবলৈ তাত ক্লিক কৰক।"
+
+msgid "Use this screen"
+msgstr "এই স্ক্ৰীন ব্যৱহাৰ কৰক"
+
+msgid "Resolution"
+msgstr "ৰিজ’লিউচন"
+
+msgid "Rotation"
+msgstr "ঘূৰ্ণন"
+
+msgid "Position"
+msgstr "স্থান"
+
+msgid "To the left"
+msgstr "বাওঁফালে"
+
+msgid "To the right"
+msgstr "সোঁফালে"
+
+msgid "Mirror on every screen"
+msgstr "সকলো স্ক্ৰীনত একেখন ছবি"
+
+msgid "Keep these screens as they are?"
+msgstr "স্ক্ৰীনসমূহ এনেকৈয়ে ৰাখিবনে?"
+
+msgid "Keep"
+msgstr "ৰাখক"
+
+msgid "Undo"
+msgstr "আগৰ দৰে কৰক"
+
+msgid "Play on"
+msgstr "ইয়াত বজাওক"
+
+msgid "Listen with"
+msgstr "ইয়াৰে শুনক"
+
+msgid "Microphone"
+msgstr "মাইক্ৰ’ফোন"
+
+msgid "Volume of each app"
+msgstr "প্ৰতিটো এপৰ ভলিউম"
+
+msgid "Pointer speed"
+msgstr "পইণ্টাৰৰ গতি"
+
+msgid "Left-handed"
+msgstr "বাওঁহতীয়া"
+
+msgid "Natural scrolling"
+msgstr "স্বাভাৱিক স্ক্ৰলিং"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "স্বাভাৱিক স্ক্ৰলিঙত পৃষ্ঠাখনে ফোনৰ দৰেই আপোনাৰ আঙুলি অনুসৰণ কৰে।"
+
+msgid "Tap the touchpad to click"
+msgstr "ক্লিক কৰিবলৈ টাচ্চপেডত টিপক"
+
+msgid "Languages of the keyboard"
+msgstr "কীব’ৰ্ডৰ ভাষা"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space এ সেইবোৰৰ মাজত সলনি কৰে।"
+
+msgid "Speed of a held key"
+msgstr "ধৰি ৰখা কীৰ গতি"
+
+msgid "Time until a held key repeats"
+msgstr "ধৰি ৰখা কী পুনৰাবৃত্তি হোৱালৈকে সময়"
+
+msgid "Connect my devices"
+msgstr "মোৰ ডিভাইচ সংযোগ কৰক"
+
+msgid "Pair, send files, find a phone"
+msgstr "যোৰা লগাওক, ফাইল পঠিয়াওক, ফোন বিচাৰক"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "একেটা নেটৱৰ্কতে থকা ফোন বা আনটো কম্পিউটাৰত KDE Connect ইনষ্টল কৰক। তেতিয়া বাৰ্তা, ফাইল আৰু কপি কৰা পাঠ সেইবোৰৰ মাজত এনক্ৰিপ্ট হৈ অহা-যোৱা কৰিব।"
+
+msgid "Turn the screen off after"
+msgstr "স্ক্ৰীন বন্ধ হোৱাৰ সময়"
+
+msgid "Lock after"
+msgstr "লক হোৱাৰ সময়"
+
+msgid "Sleep after"
+msgstr "নিদ্ৰা যোৱাৰ সময়"
+
+msgid "Never"
+msgstr "কেতিয়াও নহয়"
+
+msgid "min"
+msgstr "মিনিট"
+
+msgid "Web pages"
+msgstr "ৱেব পৃষ্ঠা"
+
+msgid "E-mail"
+msgstr "ই-মেইল"
+
+msgid "Pictures"
+msgstr "ছবি"
+
+msgid "Video"
+msgstr "ভিডিঅ’"
+
+msgid "Music"
+msgstr "সংগীত"
+
+msgid "Text files"
+msgstr "পাঠ ফাইল"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "লগ ইনৰ সময়ত খোলক"
+
+msgid "Trash"
+msgstr "আৱৰ্জনা"
+
+msgid "Share resources by itself"
+msgstr "নিজেই সম্পদ ভগাই দিয়ক"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "সন্মুখৰ এপে প্ৰথমে সুবিধা পায়, লুকাই থকাবোৰ পিছুৱাই যায় আৰু মেম’ৰী কম হ’লে ঘূৰাই দিয়ে। বেটাৰী কম হ’লে শক্তি ৰাহি কৰে।"
+
+msgid "All running programs"
+msgstr "চলি থকা সকলো প্ৰগ্ৰাম"
+
+msgid "Set the clock from the internet"
+msgstr "ইণ্টাৰনেটৰ পৰা ঘড়ী মিলাওক"
+
+msgid "Time zone"
+msgstr "সময় মণ্ডল"
+
+msgid "Change the password"
+msgstr "পাছৱৰ্ড সলনি কৰক"
+
+msgid "Remember recent files"
+msgstr "শেহতীয়া ফাইল মনত ৰাখক"
+
+msgid "Remember what was copied"
+msgstr "কপি কৰাখিনি মনত ৰাখক"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "কেৱল এই কম্পিউটাৰত। বন্ধ কৰিলে তাত থকাখিনিও মচা যায়।"
+
+msgid "Firewall"
+msgstr "ফায়াৰৱাল"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "আপুনি প’ৰ্ট নোখোলালৈকে নেটৱৰ্কৰ কোনেও এই কম্পিউটাৰৰ কোনো প্ৰগ্ৰাম ঢুকি নাপায়।"
+
+msgid "Computer"
+msgstr "কম্পিউটাৰ"
+
+msgid "Find a setting"
+msgstr "ছেটিং বিচাৰক"
+
+msgid "Wallpaper"
+msgstr "ৱালপেপাৰ"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "ছবি এখন বাছক"
+
+msgid "Font"
+msgstr "ফণ্ট"
+
+msgid "Round corners"
+msgstr "ঘূৰণীয়া চুক"
+
+msgid "Solid bar and panels"
+msgstr "গাঢ় বাৰ আৰু পেনেল"
+
+msgid "Outline of the clock"
+msgstr "ঘড়ীৰ বাহিৰৰেখা"
+
+msgid "Clock on the desktop"
+msgstr "ডেস্কটপত ঘড়ী"
+
+msgid "12-hour clock"
+msgstr "12-ঘণ্টীয়া ঘড়ী"
+
+msgid "Date on the desktop"
+msgstr "ডেস্কটপত তাৰিখ"
+
+msgid "Date on the bar"
+msgstr "বাৰত তাৰিখ"
+
+msgid "Search"
+msgstr "সন্ধান"
+
+msgid "More options"
+msgstr "অধিক বিকল্প"
+
+msgid "Make your own form"
+msgstr "নিজৰ ৰূপ বনাওক"
+
+msgid "Weekday"
+msgstr "সপ্তাহৰ দিন"
+
+msgid "Month"
+msgstr "মাহ"
+
+msgid "Year"
+msgstr "বছৰ"
+
+msgid "Order"
+msgstr "ক্ৰম"
+
+msgid "Between them"
+msgstr "সেইবোৰৰ মাজত"
+
+msgid "Two digits for days and months"
+msgstr "দিন আৰু মাহৰ বাবে দুটা অংক"
+
+msgid "Seconds on the bar"
+msgstr "বাৰত ছেকেণ্ড"
+
+msgid "The week starts on"
+msgstr "সপ্তাহ আৰম্ভ হয়"
+
+msgid "Numbers of the weeks"
+msgstr "সপ্তাহৰ সংখ্যা"
+
+msgid "Years"
+msgstr "বছৰ গণনা"
+
+msgid "When the lid closes"
+msgstr "ঢাকনি বন্ধ কৰিলে"
+
+msgid "The power button"
+msgstr "পাৱাৰ বুটাম"
+
+msgid "Magnifier"
+msgstr "আতচী কাঁচ"
+
+msgid "Delete trash after 30 days"
+msgstr "30 দিনৰ পিছত আৱৰ্জনা মচক"
+
+msgid "Variable refresh rate"
+msgstr "পৰিৱৰ্তনশীল ৰিফ্ৰেছ হাৰ"
+
+msgid "HDR from the next login"
+msgstr "পৰৱৰ্তী লগ ইনৰ পৰা HDR"
+
+msgid "Log me in without a password"
+msgstr "পাছৱৰ্ড নোহোৱাকৈ মোক লগ ইন কৰক"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "কেৱল কম্পিউটাৰ আৰম্ভ হোৱাৰ পিছত। যিয়ে ইয়াক আৰম্ভ কৰে, তেওঁ আপোনাৰ ফাইল পঢ়িব পাৰে।"
+
+msgid "Other people"
+msgstr "আন লোক"
+
+msgid "My picture"
+msgstr "মোৰ ছবি"
+
+msgid "Back to the usual look"
+msgstr "সাধাৰণ ৰূপলৈ ঘূৰি যাওক"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "ৰং, ৱালপেপাৰ, বাৰ, ঘড়ী আৰু উইণ্ডোবোৰ প্ৰথম দিনৰ দৰে হ’ব।"
+
+msgid "Pointer color"
+msgstr "পইণ্টাৰৰ ৰং"
+
+msgid "Hue"
+msgstr "বৰণ"
+
+msgid "Saturation"
+msgstr "গাঢ়তা"
+
+msgid "Lightness"
+msgstr "উজ্জ্বলতা"
+
+msgid "Color code"
+msgstr "ৰঙৰ ক’ড"
+
+msgid "Multitasking"
+msgstr "মাল্টিটাস্কিং"
+
+msgid "Arrange windows"
+msgstr "উইণ্ডো সজাওক"
+
+msgid "Freely"
+msgstr "মুক্তভাৱে"
+
+msgid "In halves"
+msgstr "আধা আধাকৈ"
+
+msgid "One large"
+msgstr "এখন ডাঙৰ"
+
+msgid "Gap between windows"
+msgstr "উইণ্ডোৰ মাজৰ ফাঁক"
+
+msgid "Solidity of other windows"
+msgstr "আন উইণ্ডোৰ গাঢ়তা"
+
+msgid "Colored frame"
+msgstr "ৰঙীন ফ্ৰেম"
+
+msgid "Number of workspaces"
+msgstr "ৱৰ্কস্পেচৰ সংখ্যা"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T এ ইয়াক সলনি কৰে। Super+কাঁড় কীয়ে সজোৱা উইণ্ডো স্থানান্তৰ কৰে, Super+F এ তাক ওপঙি থাকিবলৈ দিয়ে।"
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S এ উইণ্ডো এখন আঁতৰাই থয়, Super+S এ তাক যিকোনো ৱৰ্কস্পেচলৈ আনে আৰু আকৌ লুকুৱায়।"
+
+msgid "Each screen has its own workspaces"
+msgstr "প্ৰতিখন স্ক্ৰীনৰ নিজা ৱৰ্কস্পেচ আছে"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "কেৱল পইণ্টাৰ থকা স্ক্ৰীনখন সলনি হয়। Super+` এ পৰৱৰ্তী স্ক্ৰীনলৈ যায়, Super+O এ উইণ্ডো এখন তালৈ পঠিয়ায়।"
+
+msgid "Made by"
+msgstr "নিৰ্মাতা"
+
+msgid "Desktop"
+msgstr "ডেস্কটপ"
+
+msgid "One color"
+msgstr "এটা ৰং"
+
+msgid "Background color"
+msgstr "পটভূমিৰ ৰং"
+
+msgid "How the picture fits"
+msgstr "ছবিখন কেনেকৈ খাপ খায়"
+
+msgid "Fills the screen"
+msgstr "স্ক্ৰীন ভৰায়"
+
+msgid "Seen as a whole"
+msgstr "সম্পূৰ্ণকৈ দেখা যায়"
+
+msgid "Darker"
+msgstr "অধিক আন্ধাৰ"
+
+msgid "Next picture after"
+msgstr "পৰৱৰ্তী ছবিৰ সময়"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "ছবিবোৰ আপোনাৰ নিজৰ ছবিৰ ফোল্ডাৰৰ পৰা আহে।"
+
+msgid "Icons on the desktop"
+msgstr "ডেস্কটপত আইকন"
+
+msgid "Hidden"
+msgstr "লুকুওৱা"
+
+msgid "Home folder"
+msgstr "গৃহ ফোল্ডাৰ"
+
+msgid "Open"
+msgstr "খোলক"
+
+msgid "Open with another app"
+msgstr "আন এপেৰে খোলক"
+
+msgid "Trust it and open"
+msgstr "বিশ্বাস কৰি খোলক"
+
+msgid "Rename"
+msgstr "নাম সলনি কৰক"
+
+msgid "Move to trash"
+msgstr "আৱৰ্জনালৈ নিয়ক"
+
+msgid "Empty the trash"
+msgstr "আৱৰ্জনা খালী কৰক"
+
+msgid "Eject"
+msgstr "উলিয়াওক"
+
+msgid "Properties"
+msgstr "বৈশিষ্ট্য"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce ৰ আইকন ব্যৱহাৰ কৰক"
+
+msgid "Small"
+msgstr "সৰু"
+
+msgid "Medium"
+msgstr "মধ্যম"
+
+msgid "Large"
+msgstr "ডাঙৰ"
+
+msgid "Bar"
+msgstr "বাৰ"
+
+msgid "Edge of the screen"
+msgstr "স্ক্ৰীনৰ কাষ"
+
+msgid "Below"
+msgstr "তলত"
+
+msgid "Above"
+msgstr "ওপৰত"
+
+msgid "Apps on the bar"
+msgstr "বাৰত থকা এপ"
+
+msgid "At the start"
+msgstr "আৰম্ভণিতে"
+
+msgid "In the middle"
+msgstr "মাজত"
+
+msgid "Hide the bar"
+msgstr "বাৰ লুকুৱাওক"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "পইণ্টাৰ স্ক্ৰীনৰ কাষলৈ নিলে ই ঘূৰি আহে।"
+
+msgid "Names of the windows"
+msgstr "উইণ্ডোৰ নাম"
+
+msgid "Date"
+msgstr "তাৰিখ"
+
+msgid "Battery in percent"
+msgstr "শতাংশত বেটাৰী"
+
+msgid "Buttons of the windows"
+msgstr "উইণ্ডোৰ বুটাম"
+
+msgid "Left"
+msgstr "বাওঁ"
+
+msgid "Right"
+msgstr "সোঁ"
+
+msgid "Shadows"
+msgstr "ছাঁ"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "কাষলৈ টানিলে আধা ভৰাওক"
+
+msgid "The keyboard follows the pointer"
+msgstr "কীব’ৰ্ডে পইণ্টাৰ অনুসৰণ কৰে"
+
+msgid "A new window opens"
+msgstr "নতুন উইণ্ডো খোল খায়"
+
+msgid "In steps"
+msgstr "খাপে খাপে"
+
+msgid "Where there is room"
+msgstr "য’ত ঠাই আছে"
+
+msgid "At the pointer"
+msgstr "পইণ্টাৰৰ ওচৰত"
+
+msgid "Corner for messages"
+msgstr "বাৰ্তাৰ চুক"
+
+msgid "Speed of the wheel"
+msgstr "চকাৰ গতি"
+
+msgid "Faster when moved quickly"
+msgstr "বেগেৰে লৰালে অধিক ক্ষিপ্ৰ"
+
+msgid "Time for a double click"
+msgstr "ডাবল ক্লিকৰ সময়"
+
+msgid "Touchpad rests while typing"
+msgstr "টাইপ কৰাৰ সময়ত টাচ্চপেড জিৰায়"
+
+msgid "Both buttons are the middle one"
+msgstr "দুয়োটা বুটাম একেলগে মাজৰ বুটাম"
+
+msgid "Number keys on after login"
+msgstr "লগ ইনৰ পিছত সংখ্যাৰ কী অন"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock ৰ কাম"
+
+msgid "Change the language with"
+msgstr "ভাষা সলনি কৰাৰ কী"
+
+msgid "Shortcuts"
+msgstr "শ্বৰ্টকাট"
+
+msgid "Choose a program for each of these keys."
+msgstr "এই প্ৰতিটো কীৰ বাবে এটা প্ৰগ্ৰাম বাছক।"
+
+msgid "Windows"
+msgstr "উইণ্ডোসমূহ"
+
+msgid "Workspaces and screens"
+msgstr "ৱৰ্কস্পেচ আৰু স্ক্ৰীন"
+
+msgid "Fill the screen, or hide"
+msgstr "স্ক্ৰীন ভৰাওক, বা লুকুৱাওক"
+
+msgid "Go to the window beside"
+msgstr "কাষৰ উইণ্ডোলৈ যাওক"
+
+msgid "Go to a workspace"
+msgstr "এটা ৱৰ্কস্পেচলৈ যাওক"
+
+msgid "Take the window to a workspace"
+msgstr "উইণ্ডোখন এটা ৱৰ্কস্পেচলৈ নিয়ক"
+
+msgid "Go to the next screen"
+msgstr "পৰৱৰ্তী স্ক্ৰীনলৈ যাওক"
+
+msgid "Send the window to the next screen"
+msgstr "উইণ্ডোখন পৰৱৰ্তী স্ক্ৰীনলৈ পঠিয়াওক"
+
+msgid "Nothing"
+msgstr "একো নহয়"
+
+msgid "Warmth"
+msgstr "উষ্ণতা"
+
+msgid "Night light in the evening"
+msgstr "সন্ধিয়া নৈশ পোহৰ"
+
+msgid "Dark mode in the evening"
+msgstr "সন্ধিয়া আন্ধাৰ ম’ড"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "সন্ধিয়া মানে 18:00 ৰ পৰা 6:00 লৈ।"
+
+msgid "Name of this computer"
+msgstr "এই কম্পিউটাৰৰ নাম"
+
+msgid "Stage"
+msgstr "মঞ্চ"
+
+msgid "Picture held"
+msgstr "ছবি স্থিৰ ৰখা হৈছে"
+
+msgid "Swap two screens"
+msgstr "দুখন স্ক্ৰীন সলনা-সলনি কৰক"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "মঞ্চ হ’ল আনে চাই থকা স্ক্ৰীনখন। বাৰ, আইকন আৰু বাৰ্তা তাত দেখা নাযায়, আৰু তাৰ ছবি স্থিৰ হৈ থাকিব পাৰে।"
+
+msgid "Dark mode"
+msgstr "আন্ধাৰ ম’ড"
+
+msgid "On"
+msgstr "অন"
+
+msgid "Off"
+msgstr "অফ"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "Screenshot"
+msgstr "স্ক্ৰীনশ্বট"
+
+msgid "Volume"
+msgstr "ভলিউম"
+
+msgid "Lock"
+msgstr "লক"
+
+msgid "Brightness"
+msgstr "উজ্জ্বলতা"
+
+msgid "Bluetooth"
+msgstr "ব্লুটুথ"
+
+msgid "Not available"
+msgstr "উপলব্ধ নহয়"
+
+msgid "Power"
+msgstr "শক্তি"
+
+msgid "Saving"
+msgstr "ৰাহি"
+
+msgid "Balanced"
+msgstr "সুষম"
+
+msgid "Fast"
+msgstr "ক্ষিপ্ৰ"
+
+msgid "Just closed"
+msgstr "এইমাত্ৰ বন্ধ কৰা"
+
+msgid "Timer"
+msgstr "টাইমাৰ"
+
+msgid "Focus"
+msgstr "মনোযোগ"
+
+msgid "It counts down on the bar"
+msgstr "ই বাৰত সময় ওলোটাকৈ গণে"
+
+msgid "Time is up"
+msgstr "সময় শেষ"
+
+msgid "Keep these programs as a nest"
+msgstr "এই প্ৰগ্ৰামবোৰ এটা গোট হিচাপে ৰাখক"
+
+msgid "Try it out without installing it"
+msgstr "ইনষ্টল নকৰাকৈ চেষ্টা কৰি চাওক"
+
+msgid "Animations"
+msgstr "এনিমেচন"
+
+msgid "Night light"
+msgstr "নৈশ পোহৰ"
+
+msgid "Health"
+msgstr "অৱস্থা"
+
+msgid "Record"
+msgstr "ৰেকৰ্ড কৰক"
+
+msgid "Stop"
+msgstr "ৰখাওক"
+
+msgid "Copy text"
+msgstr "পাঠ কপি কৰক"
+
+msgid "The battery is almost empty"
+msgstr "বেটাৰী প্ৰায় শেষ"
+
+msgid "Plug the computer in soon."
+msgstr "সোনকালে কম্পিউটাৰত চাৰ্জাৰ লগাওক।"
+
+msgid "Guest"
+msgstr "অতিথি"
+
+msgid "No password needed"
+msgstr "পাছৱৰ্ডৰ প্ৰয়োজন নাই"
+
+msgid "Password"
+msgstr "পাছৱৰ্ড"
+
+msgid "Unlock"
+msgstr "আনলক কৰক"
+
+msgid "Log in"
+msgstr "লগ ইন"
+
+msgid "Good morning"
+msgstr "সুপ্ৰভাত"
+
+msgid "Good afternoon"
+msgstr "শুভ অপৰাহ্ন"
+
+msgid "Good evening"
+msgstr "শুভ সন্ধিয়া"
+
+msgid "AI programs"
+msgstr "AI প্ৰগ্ৰাম"
+
+msgid "Let AI programs control this computer"
+msgstr "AI প্ৰগ্ৰামক এই কম্পিউটাৰ নিয়ন্ত্ৰণ কৰিবলৈ দিয়ক"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "সেইবোৰে MCP ৰ জৰিয়তে সংযোগ কৰে। আপুনি হয় নোকোৱালৈকে একো সলনি কৰিব নোৱাৰে।"
+
+msgid "Copy the connection"
+msgstr "সংযোগ কপি কৰক"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "ইয়াক আপোনাৰ AI প্ৰগ্ৰামৰ MCP ছেটিঙত পে’ষ্ট কৰক।"
+
+msgid "What it may do by itself"
+msgstr "ই নিজে কি কৰিব পাৰে"
+
+msgid "Stop it now"
+msgstr "এতিয়াই ৰখাওক"
+
+msgid "Ask first"
+msgstr "প্ৰথমে সোধক"
+
+msgid "It asks you before everything that it does."
+msgstr "ই যিকোনো কাম কৰাৰ আগতে আপোনাক সোধে।"
+
+msgid "Helper"
+msgstr "সহায়ক"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ই ডেস্কটপ নিজে ব্যৱহাৰ কৰে, আৰু কিবা ইনষ্টল কৰাৰ আগতে সোধে।"
+
+msgid "Automatic"
+msgstr "স্বয়ংক্ৰিয়"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "ই নিজেই ইনষ্টল আৰু আপডে’টো কৰে। কিবা আঁতৰোৱাৰ আগতে সদায় সোধে।"
+
+msgid "Until {}."
+msgstr "{} লৈকে।"
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock অন আছে"
+
+msgid "Notifications"
+msgstr "জাননী"
+
+msgid "Airplane mode"
+msgstr "বিমান ম’ড"
+
+msgid "Do not disturb"
+msgstr "অশান্তি নিদিব"
+
+msgid "No notifications"
+msgstr "কোনো জাননী নাই"
+
+msgid "Checking…"
+msgstr "পৰীক্ষা কৰি আছে…"
+
+msgid "Same as now"
+msgstr "এতিয়াৰ দৰেই"
+
+msgid "This file cannot be shown here"
+msgstr "এই ফাইলটো ইয়াত দেখুৱাব নোৱাৰি"
+
+msgid "The password is wrong. Try again."
+msgstr "পাছৱৰ্ড ভুল। আকৌ চেষ্টা কৰক।"
+
+msgid "Apps change after you log in again"
+msgstr "আপুনি আকৌ লগ ইন কৰিলে এপবোৰ সলনি হ’ব"
+
+msgid "New window"
+msgstr "নতুন উইণ্ডো"
+
+msgid "Keep on the bar"
+msgstr "বাৰত ৰাখক"
+
+msgid "Remove from the bar"
+msgstr "বাৰৰ পৰা আঁতৰাওক"
+
+msgid "Close"
+msgstr "বন্ধ কৰক"
+
+msgid "No open windows"
+msgstr "কোনো উইণ্ডো খোলা নাই"
+
+msgid "Settings"
+msgstr "ছেটিং"
+
+msgid "Size of everything on the screen"
+msgstr "স্ক্ৰীনৰ সকলো বস্তুৰ আকাৰ"
+
+msgid "Printers"
+msgstr "প্ৰিণ্টাৰ"
+
+msgid "Files"
+msgstr "ফাইল"
+
+msgid "Updates"
+msgstr "আপডে’ট"
+
+msgid "Copy"
+msgstr "কপি কৰক"
+
+msgid "Only in this version"
+msgstr "কেৱল এই সংস্কৰণত"
+
+msgid "Only in the file of today"
+msgstr "কেৱল আজিৰ ফাইলত"
+
+msgid "Font of titles"
+msgstr "শিৰোনামৰ ফণ্ট"
+
+msgid "Font of documents"
+msgstr "নথিৰ ফণ্ট"
+
+msgid "Font of code and the terminal"
+msgstr "ক’ড আৰু টাৰ্মিনেলৰ ফণ্ট"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "আপুনি নতুন এখন নোখোলালৈকে খোলা টাৰ্মিনেলে নিজৰ ফণ্ট ৰাখে।"
+
+msgid "As in the interface"
+msgstr "ইণ্টাৰফে’চৰ দৰে"
+
+msgid "Smooth letters"
+msgstr "মসৃণ আখৰ"
+
+msgid "In gray"
+msgstr "ধূসৰত"
+
+msgid "In color"
+msgstr "ৰঙত"
+
+msgid "Fit letters to the pixels"
+msgstr "আখৰবোৰ পিক্সেলত মিলাওক"
+
+msgid "Slightly"
+msgstr "সামান্য"
+
+msgid "Fully"
+msgstr "সম্পূৰ্ণ"
+
+msgid "Order of the colors in a pixel"
+msgstr "পিক্সেলত ৰঙৰ ক্ৰম"
+
+msgid "Kind of movement"
+msgstr "গতিৰ ধৰণ"
+
+msgid "Calm"
+msgstr "শান্ত"
+
+msgid "Usual"
+msgstr "সাধাৰণ"
+
+msgid "Lively"
+msgstr "সজীৱ"
+
+msgid "Speed of movement"
+msgstr "এনিমেচনৰ বেগ"
+
+msgid "Icons"
+msgstr "আইকন"
+
+msgid "Shape of the pointer"
+msgstr "পইণ্টাৰৰ আকৃতি"
+
+msgid "Look of programs"
+msgstr "প্ৰগ্ৰামৰ ৰূপ"
+
+msgid "Add from a file"
+msgstr "ফাইলৰ পৰা যোগ কৰক"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "tar বা zip হিচাপে পেক কৰা আইকন, পইণ্টাৰ আৰু প্ৰগ্ৰামৰ ৰূপ।"
+
+msgid "Nothing in this file can be added"
+msgstr "এই ফাইলৰ একোৱেই যোগ কৰিব নোৱাৰি"
+
+msgid "Stretched"
+msgstr "টানি বহলোৱা"
+
+msgid "Side by side"
+msgstr "কাষে কাষে"
+
+msgid "Across all screens"
+msgstr "সকলো স্ক্ৰীন জুৰি"
+
+msgid "Into a second color"
+msgstr "দ্বিতীয় ৰঙলৈ মিহলি"
+
+msgid "Second color"
+msgstr "দ্বিতীয় ৰং"
+
+msgid "In random order"
+msgstr "যাদৃচ্ছিক ক্ৰমত"
+
+msgid "Another picture in the evening"
+msgstr "সন্ধিয়া আন ছবি"
+
+msgid "For the screen"
+msgstr "স্ক্ৰীনৰ বাবে"
+
+msgid "All"
+msgstr "সকলো"
+
+msgid "As on all"
+msgstr "সকলোতে থকাৰ দৰে"
+
+msgid "Save this look as a file"
+msgstr "এই ৰূপ ফাইল হিচাপে সাঁচক"
+
+msgid "Take a look from a file"
+msgstr "ফাইলৰ পৰা ৰূপ লওক"
+
+msgid "Stay awake"
+msgstr "সাৰে থাকক"
+
+msgid "Dim the screen after"
+msgstr "স্ক্ৰীন ম্লান হোৱাৰ সময়"
+
+msgid "When nobody is there"
+msgstr "যেতিয়া কোনো নাথাকে"
+
+msgid "Plugged in"
+msgstr "চাৰ্জাৰত"
+
+msgid "On battery"
+msgstr "বেটাৰীত"
+
+msgid "When the battery is almost empty"
+msgstr "যেতিয়া বেটাৰী প্ৰায় শেষ হয়"
+
+msgid "Hibernate"
+msgstr "হাইবাৰনেট"
+
+msgid "Sleep, then hibernate"
+msgstr "নিদ্ৰা, তাৰ পিছত হাইবাৰনেট"
+
+msgid "Keyboard light"
+msgstr "কীব’ৰ্ডৰ পোহৰ"
+
+msgid "Programs in the background"
+msgstr "পটভূমিত চলা প্ৰগ্ৰাম"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "চেটৰ দৰে প্ৰগ্ৰামে ইয়াত দেখুৱায় যে সেইবোৰ চলি আছে। যাৰ বাবে ঠাই নাই, সেয়া কাঁড়ৰ পিছফালে থাকে।"
+
+msgid "Where each sign stands"
+msgstr "প্ৰতিটো চিহ্ন ক’ত থাকে"
+
+msgid "On the bar"
+msgstr "বাৰত"
+
+msgid "Behind the arrow"
+msgstr "কাঁড়ৰ পিছফালে"
+
+msgid "No program shows a sign now"
+msgstr "এতিয়া কোনো প্ৰগ্ৰামে চিহ্ন দেখুওৱা নাই"
+
+msgid "This program does not answer"
+msgstr "এই প্ৰগ্ৰামে সঁহাৰি দিয়া নাই"
+
+msgid "There is nothing in this menu"
+msgstr "এই মেনুত একো নাই"
+
+msgid "Places"
+msgstr "স্থানসমূহ"
+
+msgid "Recent files"
+msgstr "শেহতীয়া ফাইল"
+
+msgid "Clear this list"
+msgstr "এই তালিকা খালী কৰক"
+
+msgid "Nothing here yet"
+msgstr "ইয়াত এতিয়ালৈকে একো নাই"
+
+msgid "New"
+msgstr "নতুন"
+
+msgid "Add to favorites"
+msgstr "প্ৰিয়ত যোগ কৰক"
+
+msgid "Remove from favorites"
+msgstr "প্ৰিয়ৰ পৰা আঁতৰাওক"
+
+msgid "Put on the desktop"
+msgstr "ডেস্কটপত থওক"
+
+msgid "No longer open at login"
+msgstr "লগ ইনৰ সময়ত আৰু নুখুলিব"
+
+msgid "Hide from the menu"
+msgstr "মেনুৰ পৰা লুকুৱাওক"
+
+msgid "Show in the menu"
+msgstr "মেনুত দেখুৱাওক"
+
+msgid "Hidden apps"
+msgstr "লুকুওৱা এপ"
+
+msgid "Remove this app"
+msgstr "এই এপ আঁতৰাওক"
+
+msgid "Open with the other graphics card"
+msgstr "আনখন গ্ৰাফিক্স কাৰ্ডেৰে খোলক"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "Icon"
+msgstr "আইকন"
+
+msgid "Command"
+msgstr "কমাণ্ড"
+
+msgid "Category"
+msgstr "শ্ৰেণী"
+
+msgid "Save"
+msgstr "সাঁচক"
+
+msgid "Undo all changes"
+msgstr "সকলো সলনি বাতিল কৰক"
+
+msgid "Run a command"
+msgstr "কমাণ্ড চলাওক"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab এ ইয়াক সম্পূৰ্ণ কৰে, Ctrl+Enter এ টাৰ্মিনেলত চলায়।"
+
+msgid "There is no program “{}”."
+msgstr "“{}” নামৰ কোনো প্ৰগ্ৰাম নাই।"
+
+msgid "Show in its folder"
+msgstr "ইয়াৰ ফোল্ডাৰত দেখুৱাওক"
+
+msgid "Open with {}"
+msgstr "{} ৰে খোলক"
+
+msgid "Remove from this list"
+msgstr "এই তালিকাৰ পৰা আঁতৰাওক"
+
+msgid "Width of the start menu"
+msgstr "ষ্টাৰ্ট মেনুৰ প্ৰস্থ"
+
+msgid "Height of the start menu"
+msgstr "ষ্টাৰ্ট মেনুৰ উচ্চতা"
+
+msgid "Columns in the start menu"
+msgstr "ষ্টাৰ্ট মেনুৰ স্তম্ভ"
+
+msgid "Icons in the start menu"
+msgstr "ষ্টাৰ্ট মেনুত আইকন"
+
+msgid "Most used apps first"
+msgstr "সৰ্বাধিক ব্যৱহৃত এপ প্ৰথমে"
+
+msgid "Favorites in the start menu"
+msgstr "ষ্টাৰ্ট মেনুত প্ৰিয়"
+
+msgid "Categories in the start menu"
+msgstr "ষ্টাৰ্ট মেনুত শ্ৰেণী"
+
+msgid "Places in the start menu"
+msgstr "ষ্টাৰ্ট মেনুত স্থান"
+
+msgid "Recent files in the start menu"
+msgstr "ষ্টাৰ্ট মেনুত শেহতীয়া ফাইল"
+
+msgid "Title bars"
+msgstr "শিৰোনাম বাৰ"
+
+msgid "Workspaces"
+msgstr "ৱৰ্কস্পেচ"
+
+msgid "Corners and gestures"
+msgstr "চুক আৰু অংগভংগী"
+
+msgid "Order of the buttons"
+msgstr "বুটামৰ ক্ৰম"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "এটা বুটাম বাছক, তাৰ পিছত কাঁড়েৰে তাক লৰাওক বা আঁতৰাওক।"
+
+msgid "Double click on the title"
+msgstr "শিৰোনামত ডাবল ক্লিক"
+
+msgid "Middle click on the title"
+msgstr "শিৰোনামত মাজৰ ক্লিক"
+
+msgid "Right click on the title"
+msgstr "শিৰোনামত সোঁ ক্লিক"
+
+msgid "Wheel on the title"
+msgstr "শিৰোনামত চকা"
+
+msgid "Fill the screen"
+msgstr "স্ক্ৰীন ভৰাওক"
+
+msgid "Roll up"
+msgstr "ওপৰলৈ মেৰিয়াওক"
+
+msgid "Minimize"
+msgstr "সৰু কৰক"
+
+msgid "Behind the others"
+msgstr "আনবোৰৰ পিছফালে"
+
+msgid "Always on top"
+msgstr "সদায় ওপৰত"
+
+msgid "On all workspaces"
+msgstr "সকলো ৱৰ্কস্পেচত"
+
+msgid "Menu of the window"
+msgstr "উইণ্ডোৰ মেনু"
+
+msgid "Move"
+msgstr "স্থানান্তৰ কৰক"
+
+msgid "Change the size"
+msgstr "আকাৰ সলনি কৰক"
+
+msgid "To another workspace"
+msgstr "আন ৱৰ্কস্পেচলৈ"
+
+msgid "To the next screen"
+msgstr "পৰৱৰ্তী স্ক্ৰীনলৈ"
+
+msgid "Icon of the program"
+msgstr "প্ৰগ্ৰামৰ আইকন"
+
+msgid "Key for moving a window anywhere"
+msgstr "উইণ্ডো যিকোনো ঠাইত ধৰি নিয়াৰ কী"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "ধৰি ৰাখি টানক: বাওঁ বুটামে উইণ্ডো স্থানান্তৰ কৰে, সোঁ বুটামে আকাৰ সলনি কৰে।"
+
+msgid "Width of the edge for resizing"
+msgstr "আকাৰ সলনি কৰা কাষৰ প্ৰস্থ"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "প্ৰগ্ৰামে নিজে নিজে সন্মুখলৈ আহিব নোৱাৰে"
+
+msgid "The bar shows which window wants you instead."
+msgstr "তাৰ সলনি কোনখন উইণ্ডোৱে আপোনাক বিচাৰিছে বাৰে দেখুৱায়।"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab এ দেখুৱায়"
+
+msgid "As a list"
+msgstr "তালিকা হিচাপে"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab সকলো ৱৰ্কস্পেচৰ মাজেৰে যায়"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab এই স্ক্ৰীনতে থাকে"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab দেখা দিয়াৰ সময়"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "বাৰত কেৱল এই ৱৰ্কস্পেচৰ উইণ্ডো"
+
+msgid "Names of the workspaces"
+msgstr "ৱৰ্কস্পেচৰ নাম"
+
+msgid "The first one comes after the last"
+msgstr "শেষৰটোৰ পিছত প্ৰথমটো আহে"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "ৱৰ্কস্পেচ সলাবলৈ উইণ্ডো কাষলৈ টানক"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "উইণ্ডোখন স্ক্ৰীনৰ বাওঁ বা সোঁ কাষত অলপ সময় ধৰি ৰাখক।"
+
+msgid "The corners of the screen do something"
+msgstr "স্ক্ৰীনৰ চুকবোৰে কিবা কৰে"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "পইণ্টাৰ এটা চুকলৈ নিয়ক। কোনো প্ৰগ্ৰামে স্ক্ৰীন ভৰাই থাকিলে একো নহয়।"
+
+msgid "Corner"
+msgstr "চুক"
+
+msgid "The pointer waits in the corner for"
+msgstr "পইণ্টাৰ চুকত অপেক্ষা কৰাৰ সময়"
+
+msgid "Gestures on the touchpad"
+msgstr "টাচ্চপেডত অংগভংগী"
+
+msgid "What the fingers do"
+msgstr "আঙুলিয়ে কি কৰে"
+
+msgid "Swipe left"
+msgstr "বাওঁফালে ছোৱাইপ"
+
+msgid "Swipe right"
+msgstr "সোঁফালে ছোৱাইপ"
+
+msgid "Swipe up"
+msgstr "ওপৰলৈ ছোৱাইপ"
+
+msgid "Swipe down"
+msgstr "তললৈ ছোৱাইপ"
+
+msgid "Pinch together"
+msgstr "আঙুলি একেলগ কৰক"
+
+msgid "Spread apart"
+msgstr "আঙুলি মেলি দিয়ক"
+
+msgid "Rest and hold"
+msgstr "থৈ ধৰি ৰাখক"
+
+msgid "Edge of the touchscreen"
+msgstr "টাচ্চস্ক্ৰীনৰ কাষ"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "এটা আঙুলিৰে কাষৰ পৰা স্ক্ৰীনৰ ভিতৰলৈ ছোৱাইপ কৰক।"
+
+msgid "Show the desktop"
+msgstr "ডেস্কটপ দেখুৱাওক"
+
+msgid "Next workspace"
+msgstr "পৰৱৰ্তী ৱৰ্কস্পেচ"
+
+msgid "Previous workspace"
+msgstr "পূৰ্বৱৰ্তী ৱৰ্কস্পেচ"
+
+msgid "Add a workspace"
+msgstr "ৱৰ্কস্পেচ যোগ কৰক"
+
+msgid "Remove this workspace"
+msgstr "এই ৱৰ্কস্পেচ আঁতৰাওক"
+
+msgid "Sticky keys"
+msgstr "ষ্টিকি কী"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "এবাৰ টিপিলে Shift, Ctrl, Alt আৰু Windows কী পৰৱৰ্তী কীৰ বাবে গণ্য হয়। দুবাৰ টিপিলে লক হয়, তৃতীয়বাৰ টিপিলে এৰি দিয়ে।"
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift পাঁচবাৰ টিপিলে সোধক"
+
+msgid "Turn on sticky keys?"
+msgstr "ষ্টিকি কী অন কৰিবনে?"
+
+msgid "Turn on"
+msgstr "অন কৰক"
+
+msgid "Not now"
+msgstr "এতিয়া নহয়"
+
+msgid "Do not ask again"
+msgstr "আকৌ নুসুধিব"
+
+msgid "Slow keys"
+msgstr "লেহেমীয়া কী"
+
+msgid "Hold each key for"
+msgstr "প্ৰতিটো কী ধৰি ৰখাৰ সময়"
+
+msgid "Ignore repeated presses"
+msgstr "বাৰে বাৰে টিপা উপেক্ষা কৰক"
+
+msgid "Ignore the same key for"
+msgstr "একেটা কী উপেক্ষা কৰাৰ সময়"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock বা Num Lock সলনি হ’লে দেখুৱাওক"
+
+msgid "Sounds for these keys"
+msgstr "এই কীবোৰৰ শব্দ"
+
+msgid "Move the pointer with the number pad"
+msgstr "সংখ্যা পেডেৰে পইণ্টাৰ লৰাওক"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock অফ থাকিলে: 5 এ ক্লিক কৰে, + এ দুবাৰ ক্লিক কৰে, 0 এ ধৰি ৰাখে আৰু . এ এৰি দিয়ে। / * - এ বাওঁ, মাজৰ বা সোঁ বুটাম বাছে।"
+
+msgid "Speed with the number pad"
+msgstr "সংখ্যা পেডেৰে গতি"
+
+msgid "Time until full speed"
+msgstr "পূৰ্ণ গতি পোৱালৈকে সময়"
+
+msgid "Click by resting the pointer"
+msgstr "পইণ্টাৰ ৰখাই ক্লিক কৰক"
+
+msgid "Rest before the click"
+msgstr "ক্লিকৰ আগতে ৰখাৰ সময়"
+
+msgid "Right click by holding the left button"
+msgstr "বাওঁ বুটাম ধৰি ৰাখি সোঁ ক্লিক"
+
+msgid "Hold the button for"
+msgstr "বুটাম ধৰি ৰখাৰ সময়"
+
+msgid "Flash instead of a sound"
+msgstr "শব্দৰ সলনি পোহৰৰ জিলিকনি"
+
+msgid "Window title"
+msgstr "উইণ্ডোৰ শিৰোনাম"
+
+msgid "Whole screen"
+msgstr "গোটেই স্ক্ৰীন"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl এ পইণ্টাৰ ক’ত আছে দেখুৱায়"
+
+msgid "Magnify more or less"
+msgstr "ডাঙৰ বা সৰুকৈ দেখুৱাওক"
+
+msgid "Magnification"
+msgstr "বিবৰ্ধন"
+
+msgid "It magnifies"
+msgstr "ই ডাঙৰকৈ দেখুৱায়"
+
+msgid "Around the pointer"
+msgstr "পইণ্টাৰৰ চাৰিওফালে"
+
+msgid "Follow what is typed"
+msgstr "টাইপ কৰাখিনি অনুসৰণ কৰক"
+
+msgid "Click"
+msgstr "ক্লিক"
+
+msgid "Double click"
+msgstr "ডাবল ক্লিক"
+
+msgid "Right click"
+msgstr "সোঁ ক্লিক"
+
+msgid "Drag"
+msgstr "টানক"
+
+msgid "To another corner"
+msgstr "আন এটা চুকলৈ"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "তাঁৰযুক্ত নেটৱৰ্ক"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "ম’বাইল ডাটা"
+
+msgid "Hotspot"
+msgstr "হটস্পট"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "আন ডিভাইচে এই কম্পিউটাৰৰ জৰিয়তে ইণ্টাৰনেট পায়। সেই সময়ত ই নিজৰ Wi-Fi নেটৱৰ্ক এৰি দিয়ে।"
+
+msgid "Connect"
+msgstr "সংযোগ কৰক"
+
+msgid "Disconnect"
+msgstr "সংযোগ বিচ্ছিন্ন কৰক"
+
+msgid "Forget"
+msgstr "পাহৰি যাওক"
+
+msgid "Connecting…"
+msgstr "সংযোগ কৰি আছে…"
+
+msgid "Almost there…"
+msgstr "প্ৰায় হ’লেই…"
+
+msgid "Hidden network"
+msgstr "লুকুওৱা নেটৱৰ্ক"
+
+msgid "Name of the network"
+msgstr "নেটৱৰ্কৰ নাম"
+
+msgid "Search again"
+msgstr "আকৌ সন্ধান কৰক"
+
+msgid "Searching…"
+msgstr "সন্ধান কৰি আছে…"
+
+msgid "No internet"
+msgstr "ইণ্টাৰনেট নাই"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "এই কম্পিউটাৰ সংযুক্ত, কিন্তু নেটৱৰ্কে ইণ্টাৰনেট ঢুকি নাপায়।"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "এই নেটৱৰ্কৰ বাবে আপুনি প্ৰথমে এখন ৱেব পৃষ্ঠাত লগ ইন কৰিব লাগিব।"
+
+msgid "Open the login page"
+msgstr "লগ ইন পৃষ্ঠা খোলক"
+
+msgid "Saved"
+msgstr "সাঁচি থোৱা"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "এই নেটৱৰ্কৰ পাছৱৰ্ড নাই। ওচৰৰ আন লোকে পঠিওৱাখিনি পঢ়িব পাৰে।"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "এই নেটৱৰ্কৰ বাবে কোম্পানী বা বিদ্যালয়ৰ একাউণ্ট লাগে। নেটৱৰ্কৰ বিৱৰণত তাক দিয়ক।"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "এই নেটৱৰ্কৰ সুৰক্ষা পুৰণি আৰু সহজে ভাঙিব পৰা। ইয়াক কেৱল নেটৱৰ্কৰ বিৱৰণত সংস্থাপন কৰিব পাৰি।"
+
+msgid "Network details"
+msgstr "নেটৱৰ্কৰ বিৱৰণ"
+
+msgid "The connection did not work. Try again."
+msgstr "সংযোগ নহ’ল। আকৌ চেষ্টা কৰক।"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "নেটৱৰ্কে এই কম্পিউটাৰক গ্ৰহণ নকৰিলে। পাছৱৰ্ড ভুল হ’ব পাৰে, বা নেটৱৰ্ক বহুত দূৰত।"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "নেটৱৰ্কে সঁহাৰি দিয়া নাই। ইয়াৰ ৰাউটাৰ পুনৰাৰম্ভ কৰিলে সহায় হ’ব পাৰে।"
+
+msgid "This network is not nearby any more."
+msgstr "এই নেটৱৰ্ক এতিয়া ওচৰত নাই।"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "আপোনাৰ ইয়াক সলনি কৰাৰ অনুমতি নাই। এই কম্পিউটাৰৰ দায়িত্বত থকা লোকজনক সোধক।"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "নেটৱৰ্ক সেৱাই সঁহাৰি দিয়া নাই। অলপ পিছত আকৌ চেষ্টা কৰক।"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "ইয়াত নেটৱৰ্ক বাছিব নোৱাৰি, কাৰণ এই কম্পিউটাৰত NetworkManager চলি থকা নাই।"
+
+msgid "This computer has no Wi-Fi."
+msgstr "এই কম্পিউটাৰত Wi-Fi নাই।"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "কম্পিউটাৰৰ কোনো কী বা চুইচে Wi-Fi অফ কৰিছে।"
+
+msgid "The password has at least 8 characters."
+msgstr "পাছৱৰ্ডত অন্ততঃ 8 টা আখৰ থাকে।"
+
+msgid "No cable"
+msgstr "কেবুল নাই"
+
+msgid "All networks"
+msgstr "সকলো নেটৱৰ্ক"
+
+msgid "No networks nearby"
+msgstr "ওচৰত কোনো নেটৱৰ্ক নাই"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "এই VPN এ এনেদৰে পাছৱৰ্ড বিচাৰে যিটো ইয়াত দেখুৱাব নোৱাৰি। পাছৱৰ্ডটো নেটৱৰ্কৰ বিৱৰণত সাঁচক, তাৰ পিছত VPN আকৌ অন কৰক।"
+
+msgid "Private key"
+msgstr "ব্যক্তিগত কী"
+
+msgid "Password of the certificate"
+msgstr "প্ৰমাণপত্ৰৰ পাছৱৰ্ড"
+
+msgid "Show the password"
+msgstr "পাছৱৰ্ড দেখুৱাওক"
+
+msgid "Cancel"
+msgstr "বাতিল কৰক"
+
+msgid "Back"
+msgstr "পিছলৈ"
+
+msgid "My shortcuts"
+msgstr "মোৰ শ্বৰ্টকাট"
+
+msgid "New shortcut"
+msgstr "নতুন শ্বৰ্টকাট"
+
+msgid "Press the new keys"
+msgstr "নতুন কীবোৰ টিপক"
+
+msgid "Esc cancels."
+msgstr "Esc এ বাতিল কৰে।"
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "ধৰি ৰাখিবলগীয়া কীবোৰ ইয়াত বাছক, তাৰ পিছত শেষৰটো টিপক।"
+
+msgid "Used by: {}"
+msgstr "ইয়াত ব্যৱহৃত: {}"
+
+msgid "Take over"
+msgstr "ইয়াৰ বাবে লওক"
+
+msgid "Other keys"
+msgstr "আন কী"
+
+msgid "Use anyway"
+msgstr "তথাপি ব্যৱহাৰ কৰক"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "বহুতো এপে এই কীবোৰ নিজে ব্যৱহাৰ কৰে। সেইবোৰে আৰু এই কী নাপাব।"
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "এই কী টাইপ কৰাৰ বাবে। ইয়াৰ লগত Ctrl, Alt বা Super ধৰি ৰাখক।"
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 ৰ পৰা F12 লৈ ছিষ্টেমৰ নিজা। স্ক্ৰীন ওলমি ৰ’লে এইবোৰেই ওলাই যোৱাৰ বাট।"
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "এই কীবোৰে কীব’ৰ্ডৰ ভাষা সলনি কৰে। তাৰ বাবে “কীব’ৰ্ড” পৃষ্ঠাত আন কী আছে।"
+
+msgid "Change"
+msgstr "সলনি কৰক"
+
+msgid "Remove"
+msgstr "আঁতৰাওক"
+
+msgid "Add other keys"
+msgstr "আন কী যোগ কৰক"
+
+msgid "Set back to"
+msgstr "ইয়ালৈ ঘূৰাই নিয়ক"
+
+msgid "Set all shortcuts back"
+msgstr "সকলো শ্বৰ্টকাট ঘূৰাই নিয়ক"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "তেতিয়া ডেস্কটপৰ কীবোৰ প্ৰথম দিনৰ দৰে হ’ব। য’ত কী খালী আছে, তাত মোৰ শ্বৰ্টকাট থাকি যাব।"
+
+msgid "Open an app"
+msgstr "এপ এটা খোলক"
+
+msgid "Open a page or turn a switch"
+msgstr "পৃষ্ঠা এখন খোলক বা চুইচ এটা সলাওক"
+
+msgid "Such as: firefox --private-window"
+msgstr "যেনে: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "এই কম্পিউটাৰত এনে কোনো প্ৰগ্ৰাম নাই।"
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "~/.config/labwc/rc.xml ফাইলটো আপোনাৰ নিজৰ, সেয়ে ইয়াত কৰা সলনিৰ কোনো প্ৰভাৱ নপৰে।"
+
+msgid "Louder"
+msgstr "ডাঙৰকৈ"
+
+msgid "Quieter"
+msgstr "সৰুকৈ"
+
+msgid "Sound off or on"
+msgstr "শব্দ অন বা অফ"
+
+msgid "Play or pause"
+msgstr "বজাওক বা ৰখাওক"
+
+msgid "Pause"
+msgstr "ৰখাওক"
+
+msgid "Next track"
+msgstr "পৰৱৰ্তী গীত"
+
+msgid "Previous track"
+msgstr "পূৰ্বৱৰ্তী গীত"
+
+msgid "Brighter screen"
+msgstr "স্ক্ৰীন অধিক উজ্জ্বল"
+
+msgid "Darker screen"
+msgstr "স্ক্ৰীন অধিক আন্ধাৰ"
+
+msgid "Previous window"
+msgstr "পূৰ্বৱৰ্তী উইণ্ডো"
+
+msgid "Screenshot of the whole screen"
+msgstr "গোটেই স্ক্ৰীনৰ স্ক্ৰীনশ্বট"
+
+msgid "Show the window put aside"
+msgstr "আঁতৰাই থোৱা উইণ্ডো দেখুৱাওক"
+
+msgid "Calculator"
+msgstr "কেলকুলেটৰ"
+
+msgid "Documents"
+msgstr "নথি"
+
+msgid "Spreadsheets"
+msgstr "স্প্ৰেডশ্বীট"
+
+msgid "Presentations"
+msgstr "উপস্থাপন"
+
+msgid "Source code"
+msgstr "উৎস ক’ড"
+
+msgid "Files open with"
+msgstr "ফাইল যিহেৰে খোলে"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "আপুনি লগ ইন কৰিলে এইবোৰ আৰম্ভ হয়। যিবোৰ নালাগে অফ কৰক: কম্পিউটাৰ সোনকালে সাজু হ’ব।"
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "ডেস্কটপে এই কাম নিজে কৰে, সেয়ে ই অফ থাকে"
+
+msgid "From the system"
+msgstr "ছিষ্টেমৰ পৰা"
+
+msgid "Wait before it starts"
+msgstr "আৰম্ভ হোৱাৰ আগতে অপেক্ষা"
+
+msgid "Start now"
+msgstr "এতিয়াই আৰম্ভ কৰক"
+
+msgid "{} s"
+msgstr "{} ছেকেণ্ড"
+
+msgid "What is plugged in"
+msgstr "যি সংলগ্ন কৰা হয়"
+
+msgid "When a USB drive comes"
+msgstr "USB ড্ৰাইভ লগালে"
+
+msgid "When a memory card comes"
+msgstr "মেম’ৰী কাৰ্ড লগালে"
+
+msgid "When a disc comes"
+msgstr "ডিস্ক ভৰালে"
+
+msgid "When a camera comes"
+msgstr "কেমেৰা লগালে"
+
+msgid "When a phone or player comes"
+msgstr "ফোন বা প্লেয়াৰ লগালে"
+
+msgid "Open the folder"
+msgstr "ফোল্ডাৰ খোলক"
+
+msgid "Do nothing"
+msgstr "একো নকৰিব"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "ই সংলগ্ন হৈছে। আপুনি ইয়াক খুলিব বিচাৰেনে?"
+
+msgid "You can take it out now."
+msgstr "এতিয়া আপুনি ইয়াক উলিয়াব পাৰে।"
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} এ এতিয়াও ব্যৱহাৰ কৰি আছে। তাক বন্ধ কৰি আকৌ চেষ্টা কৰক।"
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "কোনো প্ৰগ্ৰামে ইয়াক এতিয়াও ব্যৱহাৰ কৰি আছে। তাৰ ফাইল বন্ধ কৰি আকৌ চেষ্টা কৰক।"
+
+msgid "Please wait, leave it in"
+msgstr "অনুগ্ৰহ কৰি ৰওক, ইয়াক নুলিয়াব"
+
+msgid "Locked with a password"
+msgstr "পাছৱৰ্ডেৰে লক কৰা"
+
+msgid "Password for {}"
+msgstr "{} ৰ পাছৱৰ্ড"
+
+msgid "It could not be opened."
+msgstr "ইয়াক খুলিব পৰা নগ’ল।"
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "ইয়াক উলিয়াব পৰা নগ’ল। তাতে ৰাখি আকৌ চেষ্টা কৰক।"
+
+msgid "USB drive"
+msgstr "USB ড্ৰাইভ"
+
+msgid "Memory card"
+msgstr "মেম’ৰী কাৰ্ড"
+
+msgid "Disc"
+msgstr "ডিস্ক"
+
+msgid "Camera"
+msgstr "কেমেৰা"
+
+msgid "Phone or player"
+msgstr "ফোন বা প্লেয়াৰ"
+
+msgid "Cut"
+msgstr "কাটক"
+
+msgid "Paste"
+msgstr "পে’ষ্ট কৰক"
+
+msgid "Select all"
+msgstr "সকলো বাছক"
+
+msgid "New folder"
+msgstr "নতুন ফোল্ডাৰ"
+
+msgid "New document"
+msgstr "নতুন নথি"
+
+msgid "Empty document"
+msgstr "খালী নথি"
+
+msgid "Sort by"
+msgstr "ক্ৰম অনুসৰি সজাওক"
+
+msgid "Kind"
+msgstr "প্ৰকাৰ"
+
+msgid "Size"
+msgstr "আকাৰ"
+
+msgid "Keep the icons sorted"
+msgstr "আইকনবোৰ ক্ৰমত ৰাখক"
+
+msgid "Close the gaps"
+msgstr "ফাঁকবোৰ বন্ধ কৰক"
+
+msgid "Delete forever"
+msgstr "চিৰদিনৰ বাবে মচক"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” মচা হ’ব। ইয়াক আকৌ ঘূৰাই আনিব নোৱাৰি।"
+
+msgid "There is no trash for this place."
+msgstr "এই স্থানৰ বাবে আৱৰ্জনা নাই।"
+
+msgid "{} and more: {}"
+msgstr "{} আৰু অধিক: {}"
+
+msgid "This name is already there"
+msgstr "এই নাম ইতিমধ্যে আছে"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nআপুনি ইয়াক প্ৰতিস্থাপন কৰিলে, পুৰণিটো আৱৰ্জনালৈ যাব।"
+
+msgid "Keep both"
+msgstr "দুয়োটা ৰাখক"
+
+msgid "Replace"
+msgstr "প্ৰতিস্থাপন কৰক"
+
+msgid "Skip"
+msgstr "এৰি যাওক"
+
+msgid "Copying…"
+msgstr "কপি কৰি আছে…"
+
+msgid "Moving…"
+msgstr "স্থানান্তৰ কৰি আছে…"
+
+msgid "This did not work"
+msgstr "এই কাম নহ’ল"
+
+msgid "You do not have the right to do this."
+msgstr "এই কাম কৰাৰ অধিকাৰ আপোনাৰ নাই।"
+
+msgid "The disk is full."
+msgstr "ডিস্ক ভৰি গৈছে।"
+
+msgid "This file or folder is no longer there."
+msgstr "এই ফাইল বা ফোল্ডাৰ আৰু তাত নাই।"
+
+msgid "A folder cannot go into itself."
+msgstr "ফোল্ডাৰ এটা নিজৰ ভিতৰলৈ যাব নোৱাৰে।"
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "এইটো নাম হ’ব নোৱাৰে। ই খালী হ’ব নালাগে বা ইয়াত “/” থাকিব নালাগে।"
+
+msgid "{} more"
+msgstr "আৰু {}"
+
+msgid "Drives and USB sticks"
+msgstr "ড্ৰাইভ আৰু USB ষ্টিক"
+
+msgid "These stand on the desktop beside the files."
+msgstr "এইবোৰ ডেস্কটপত ফাইলৰ কাষত থাকে।"
+
+msgid "Screen with the icons"
+msgstr "আইকন থকা স্ক্ৰীন"
+
+msgid "Show messages with mako"
+msgstr "mako ৰে বাৰ্তা দেখুৱাওক"
+
+msgid "Numbers on the icons of programs"
+msgstr "প্ৰগ্ৰামৰ আইকনত সংখ্যা"
+
+msgid "Do not disturb at set times"
+msgstr "নিৰ্ধাৰিত সময়ত অশান্তি নিদিব"
+
+msgid "Starts at"
+msgstr "আৰম্ভ হয়"
+
+msgid "Ends at"
+msgstr "শেষ হয়"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "স্ক্ৰীন ভাগ-বতৰা কৰাৰ সময়ত অশান্তি নিদিব"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "প্ৰগ্ৰামে স্ক্ৰীন ভৰাই থাকিলে অশান্তি নিদিব"
+
+msgid "Every program that sends something appears here."
+msgstr "যিবোৰ প্ৰগ্ৰামে কিবা পঠিয়ায় সেইবোৰ ইয়াত দেখা যায়।"
+
+msgid "Allow messages"
+msgstr "বাৰ্তাৰ অনুমতি দিয়ক"
+
+msgid "Show on the screen"
+msgstr "স্ক্ৰীনত দেখুৱাওক"
+
+msgid "Play a sound"
+msgstr "শব্দ বজাওক"
+
+msgid "Show the text on the lock screen"
+msgstr "লক স্ক্ৰীনত পাঠ দেখুৱাওক"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "“অশান্তি নিদিব” ৰ সময়তো দেখুৱাওক"
+
+msgid "Only in the list"
+msgstr "কেৱল তালিকাত"
+
+msgid "Now"
+msgstr "এতিয়া"
+
+msgid "{} min ago"
+msgstr "{} মিনিট আগতে"
+
+msgid "{} h ago"
+msgstr "{} ঘণ্টা আগতে"
+
+msgid "Remove all"
+msgstr "সকলো আঁতৰাওক"
+
+msgid "Reply"
+msgstr "উত্তৰ দিয়ক"
+
+msgid "Send"
+msgstr "পঠিয়াওক"
+
+msgid "Louder than 100%"
+msgstr "100% তকৈ ডাঙৰকৈ"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "মৃদু ৰেকৰ্ডিঙৰ বাবে ভাল। আনবোৰ কৰ্কশ শুনিব পাৰি।"
+
+msgid "Balance left and right"
+msgstr "বাওঁ আৰু সোঁৰ ভাৰসাম্য"
+
+msgid "Connector"
+msgstr "সংযোজক"
+
+msgid "Test the speakers"
+msgstr "স্পীকাৰ পৰীক্ষা কৰক"
+
+msgid "Front left"
+msgstr "সন্মুখ বাওঁ"
+
+msgid "Front right"
+msgstr "সন্মুখ সোঁ"
+
+msgid "Center"
+msgstr "মাজ"
+
+msgid "Bass speaker"
+msgstr "বেছ স্পীকাৰ"
+
+msgid "Side left"
+msgstr "কাষ বাওঁ"
+
+msgid "Side right"
+msgstr "কাষ সোঁ"
+
+msgid "Back left"
+msgstr "পিছ বাওঁ"
+
+msgid "Back right"
+msgstr "পিছ সোঁ"
+
+msgid "What it hears now"
+msgstr "ই এতিয়া কি শুনিছে"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "ডিভাইচে কেনেকৈ কাম কৰে: মাইক্ৰ’ফোনৰ সৈতে বা নোহোৱাকৈ, বা HDMI ৰে।"
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "এতিয়া বজাই বা ৰেকৰ্ড কৰি থকা এপ। ক্লিক কৰিলে এটাৰ বাবে আন ডিভাইচ বাছিব পাৰি।"
+
+msgid "Like all others"
+msgstr "আন সকলোৰে দৰে"
+
+msgid "The sound system does not answer"
+msgstr "শব্দ ব্যৱস্থাই সঁহাৰি দিয়া নাই"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire চলি থকা নাই। ই সাধাৰণতে লগ ইনৰ সময়ত আৰম্ভ হয়, আৰু ই চলিলেই এই পৃষ্ঠা সাজু হ’ব।"
+
+msgid "Sound of a notification"
+msgstr "জাননীৰ শব্দ"
+
+msgid "Sound at login"
+msgstr "লগ ইনৰ শব্দ"
+
+msgid "Sound at logout"
+msgstr "লগ আউটৰ শব্দ"
+
+msgid "Sound when plugged in"
+msgstr "সংলগ্ন কৰিলে শব্দ"
+
+msgid "Sound when pulled out"
+msgstr "আঁতৰালে শব্দ"
+
+msgid "Sound of an almost empty battery"
+msgstr "বেটাৰী প্ৰায় শেষ হোৱাৰ শব্দ"
+
+msgid "Sound of a screenshot"
+msgstr "স্ক্ৰীনশ্বটৰ শব্দ"
+
+msgid "Sound of louder and quieter"
+msgstr "ভলিউম বঢ়োৱা-কমোৱাৰ শব্দ"
+
+msgid "Sound of the timer"
+msgstr "টাইমাৰৰ শব্দ"
+
+msgid "Usual sound"
+msgstr "সাধাৰণ শব্দ"
+
+msgid "No sound"
+msgstr "শব্দ নাই"
+
+msgid "Choose a file"
+msgstr "ফাইল এটা বাছক"
+
+msgid "{} uses the microphone"
+msgstr "{} এ মাইক্ৰ’ফোন ব্যৱহাৰ কৰি আছে"
+
+msgid "{} uses the camera"
+msgstr "{} এ কেমেৰা ব্যৱহাৰ কৰি আছে"
+
+msgid "Position in the song"
+msgstr "গীতৰ স্থান"
+
+msgid "Time to think again before the end"
+msgstr "শেষ কৰাৰ আগতে আকৌ ভবাৰ সময়"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "কম্পিউটাৰ বন্ধ বা পুনৰাৰম্ভ হোৱাৰ আগতে, আৰু আপুনি লগ আউট কৰাৰ আগতে। 0 দিলে তৎক্ষণাৎ হয়।"
+
+msgid "Shut the computer down?"
+msgstr "কম্পিউটাৰ বন্ধ কৰিবনে?"
+
+msgid "Restart the computer?"
+msgstr "কম্পিউটাৰ পুনৰাৰম্ভ কৰিবনে?"
+
+msgid "Log out?"
+msgstr "লগ আউট কৰিবনে?"
+
+msgid "By itself in {} s"
+msgstr "{} ছেকেণ্ডত নিজেই হ’ব"
+
+msgid "The programs are closing…"
+msgstr "প্ৰগ্ৰামবোৰ বন্ধ হৈ আছে…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "এইবোৰ এতিয়াও খোলা। সেইবোৰত সাঁচি নোথোৱা কিবা থাকিব পাৰে।"
+
+msgid "Something is still working and asks you to wait."
+msgstr "কিবা এটাই এতিয়াও কাম কৰি আছে আৰু আপোনাক ৰ’বলৈ কৈছে।"
+
+msgid "Do it anyway"
+msgstr "তথাপি কৰক"
+
+msgid "Stay"
+msgstr "থাকক"
+
+msgid "Restart into the settings of the firmware"
+msgstr "ফাৰ্মৱেৰৰ ছেটিঙত পুনৰাৰম্ভ কৰক"
+
+msgid "Restart into {}"
+msgstr "{} ত পুনৰাৰম্ভ কৰক"
+
+msgid "Copy a report about this computer"
+msgstr "এই কম্পিউটাৰৰ বিষয়ে প্ৰতিবেদন কপি কৰক"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "আপোনাক সহায় কৰাসকলৰ বাবে হাৰ্ডৱেৰ আৰু সংস্কৰণ। ইয়াত কোনো নাম, ক্ৰমিক নম্বৰ বা ঠিকনা নাই।"
+
+msgid "Copied"
+msgstr "কপি কৰা হ’ল"
+
+msgid "Weak"
+msgstr "দুৰ্বল"
+
+msgid "Fair"
+msgstr "চলনসই"
+
+msgid "Good"
+msgstr "ভাল"
+
+msgid "Strong"
+msgstr "শক্তিশালী"
+
+msgid "Touchpad"
+msgstr "টাচ্চপেড"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "মাউছ থাকিলে টাচ্চপেড অফ"
+
+msgid "Speed of the touchpad"
+msgstr "টাচ্চপেডৰ গতি"
+
+msgid "Faster with a quick finger"
+msgstr "আঙুলি বেগেৰে লৰালে অধিক ক্ষিপ্ৰ"
+
+msgid "Page follows the fingers"
+msgstr "পৃষ্ঠাই আঙুলি অনুসৰণ কৰে"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "টাচ্চপেডৰ স্ক্ৰলিং গতি"
+
+msgid "Scroll with"
+msgstr "স্ক্ৰল কৰাৰ উপায়"
+
+msgid "Two fingers"
+msgstr "দুটা আঙুলি"
+
+msgid "Edge of the touchpad"
+msgstr "টাচ্চপেডৰ কাষ"
+
+msgid "Right click on the touchpad"
+msgstr "টাচ্চপেডত সোঁ ক্লিক"
+
+msgid "In the corner"
+msgstr "চুকত"
+
+msgid "Tap, then hold to drag"
+msgstr "টিপি তাৰ পিছত ধৰি ৰাখি টানক"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "আঙুলি তুলিলেও টনা চলি থাকে"
+
+msgid "Distance before dragging starts"
+msgstr "টনা আৰম্ভ হোৱাৰ আগৰ দূৰত্ব"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "মাজৰ বুটাম ধৰি ৰাখি লৰাই স্ক্ৰল কৰক"
+
+msgid "The touchscreen is"
+msgstr "টাচ্চস্ক্ৰীনখন হ’ল"
+
+msgid "Pen and tablet"
+msgstr "কলম আৰু টেবলেট"
+
+msgid "The pen writes on"
+msgstr "কলমে ইয়াত লিখে"
+
+msgid "Tablet for the left hand"
+msgstr "বাওঁ হাতৰ বাবে টেবলেট"
+
+msgid "Pressure for a thick line"
+msgstr "ডাঠ ৰেখাৰ বাবে চাপ"
+
+msgid "Light"
+msgstr "পাতল"
+
+msgid "Firm"
+msgstr "জোৰ"
+
+msgid "Lower button of the pen"
+msgstr "কলমৰ তলৰ বুটাম"
+
+msgid "Upper button of the pen"
+msgstr "কলমৰ ওপৰৰ বুটাম"
+
+msgid "Middle click"
+msgstr "মাজৰ ক্লিক"
+
+msgid "The pen moves like a mouse"
+msgstr "কলম মাউছৰ দৰে চলে"
+
+msgid "Speed of the pen as a mouse"
+msgstr "মাউছ হিচাপে কলমৰ গতি"
+
+msgid "Unused at the left"
+msgstr "বাওঁফালে অব্যৱহৃত"
+
+msgid "Unused at the top"
+msgstr "ওপৰত অব্যৱহৃত"
+
+msgid "Width in use"
+msgstr "ব্যৱহৃত প্ৰস্থ"
+
+msgid "Height in use"
+msgstr "ব্যৱহৃত উচ্চতা"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "প্ৰস্থ বা উচ্চতাত 0 mm দিলে টেবলেটৰ শেষলৈকে যায়।"
+
+msgid "Try the pen here"
+msgstr "কলম ইয়াত পৰীক্ষা কৰক"
+
+msgid "Turn the picture with the computer"
+msgstr "কম্পিউটাৰৰ লগত ছবি ঘূৰাওক"
+
+msgid "Brightness follows the room"
+msgstr "উজ্জ্বলতাই কোঠাৰ পোহৰ অনুসৰণ কৰে"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "আন্ধাৰ কোঠাত স্ক্ৰীন কম উজ্জ্বল হয়, কিন্তু আপুনি ঠিক কৰাতকৈ কেতিয়াও বেছি উজ্জ্বল নহয়।"
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "এই Thunderbolt ডিভাইচৰ অনুমতি দিবনে?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "এনে ডিভাইচে মেম’ৰীৰ সকলো পঢ়িব পাৰে। কেৱল আপুনি বিশ্বাস কৰাখিনিৰ অনুমতি দিয়ক।"
+
+msgid "Once"
+msgstr "এবাৰ"
+
+msgid "Always"
+msgstr "সদায়"
+
+msgid "Allowed"
+msgstr "অনুমতি দিয়া হৈছে"
+
+msgid "Nothing was plugged in yet"
+msgstr "এতিয়ালৈকে একো সংলগ্ন কৰা হোৱা নাই"
+
+msgid "Printing"
+msgstr "প্ৰিণ্ট হৈ আছে"
+
+msgid "Waiting to print"
+msgstr "প্ৰিণ্টৰ অপেক্ষাত"
+
+msgid "The printer has no paper"
+msgstr "প্ৰিণ্টাৰত কাগজ নাই"
+
+msgid "Paper is stuck in the printer"
+msgstr "প্ৰিণ্টাৰত কাগজ লাগি ধৰিছে"
+
+msgid "The printer has no ink"
+msgstr "প্ৰিণ্টাৰত চিয়াঁহী নাই"
+
+msgid "The printer is low on ink"
+msgstr "প্ৰিণ্টাৰত চিয়াঁহী কম"
+
+msgid "The printer is open"
+msgstr "প্ৰিণ্টাৰ খোলা আছে"
+
+msgid "The printer does not answer"
+msgstr "প্ৰিণ্টাৰে সঁহাৰি দিয়া নাই"
+
+msgid "The printer needs you"
+msgstr "প্ৰিণ্টাৰে আপোনাক বিচাৰিছে"
+
+msgid "The printer is paused"
+msgstr "প্ৰিণ্টাৰ ৰখোৱা আছে"
+
+msgid "Graphics cards"
+msgstr "গ্ৰাফিক্স কাৰ্ড"
+
+msgid "Draws the desktop"
+msgstr "ডেস্কটপ আঁকে"
+
+msgid "For games and large programs"
+msgstr "গেম আৰু ডাঙৰ প্ৰগ্ৰামৰ বাবে"
+
+msgid "Appointments"
+msgstr "কাৰ্যসূচী"
+
+msgid "New appointment"
+msgstr "নতুন কাৰ্যসূচী"
+
+msgid "What is it?"
+msgstr "এইটো কি?"
+
+msgid "All day"
+msgstr "গোটেই দিন"
+
+msgid "Begins"
+msgstr "আৰম্ভ"
+
+msgid "Ends"
+msgstr "শেষ"
+
+msgid "Nothing planned"
+msgstr "একো পৰিকল্পনা নাই"
+
+msgid "Add"
+msgstr "যোগ কৰক"
+
+msgid "Remind me of appointments"
+msgstr "কাৰ্যসূচী মনত পেলাই দিয়ক"
+
+msgid "How long before"
+msgstr "কিমান আগতে"
+
+msgid "Calendars from the web"
+msgstr "ৱেবৰ কেলেণ্ডাৰ"
+
+msgid "Address of a calendar"
+msgstr "কেলেণ্ডাৰৰ ঠিকনা"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "ঘণ্টাত এবাৰ পঢ়া হয়, কিন্তু শক্তি ৰাহি কৰাৰ সময়ত বা নেটৱৰ্কত টকা লাগিলে নহয়।"
+
+msgid "There is no calendar at this address"
+msgstr "এই ঠিকনাত কোনো কেলেণ্ডাৰ নাই"
+
+msgid "Folder with calendars"
+msgstr "কেলেণ্ডাৰ থকা ফোল্ডাৰ"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "তাত থোৱা .ics ৰে শেষ হোৱা ফাইলবোৰ কেলেণ্ডাৰত দেখুওৱা হয়।"
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "এইখন আন ডিস্ক, সেয়ে তাৰ একো মচা হোৱা নাই।"
+
+msgid "When not in use"
+msgstr "ব্যৱহাৰ নোহোৱাৰ সময়ত"
+
+msgid "Under a window"
+msgstr "উইণ্ডোৰ তলত পৰিলে"
+
+msgid "Main screen"
+msgstr "মুখ্য স্ক্ৰীন"
+
+msgid "At the end"
+msgstr "শেষত"
+
+msgid "Size of the bar"
+msgstr "বাৰৰ আকাৰ"
+
+msgid "Arrange the bar"
+msgstr "বাৰ সজাওক"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "এটা অংশ বাছক, তাৰ পিছত কাঁড়েৰে তাক লৰাওক বা আঁতৰাওক।"
+
+msgid "Screens with the bar"
+msgstr "বাৰ থকা স্ক্ৰীন"
+
+msgid "More bars"
+msgstr "অধিক বাৰ"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "বাৰ সলনি কৰিবলৈ বা তাত এডাল যোগ কৰিবলৈ এটা কাষ বাছক।"
+
+msgid "Show the bars of"
+msgstr "ইয়াৰ বাৰ দেখুৱাওক"
+
+msgid "This screen has its own bars"
+msgstr "এই স্ক্ৰীনৰ নিজা বাৰ আছে"
+
+msgid "Remove this bar"
+msgstr "এই বাৰ আঁতৰাওক"
+
+msgid "As on the first day"
+msgstr "প্ৰথম দিনৰ দৰে"
+
+msgid "Settings of the bar"
+msgstr "বাৰৰ ছেটিং"
+
+msgid "What goes on now"
+msgstr "এতিয়া কি চলি আছে"
+
+msgid "Network, sound and battery"
+msgstr "নেটৱৰ্ক, শব্দ আৰু বেটাৰী"
+
+msgid "Line"
+msgstr "ৰেখা"
+
+msgid "Free space"
+msgstr "খালী ঠাই"
+
+msgid "Next month"
+msgstr "পৰৱৰ্তী মাহ"
+
+msgid "Previous month"
+msgstr "পূৰ্বৱৰ্তী মাহ"
+
+msgid "Play"
+msgstr "বজাওক"
+
+msgid "Forget this group"
+msgstr "এই গোট পাহৰি যাওক"
+
+msgid "Results"
+msgstr "ফলাফল"
+
+msgid "Your own color"
+msgstr "আপোনাৰ নিজৰ ৰং"
+
+msgid "Go to the bar"
+msgstr "বাৰলৈ যাওক"
+
+msgid "Screen reader"
+msgstr "স্ক্ৰীন পাঠক"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "স্ক্ৰীন পাঠক Orca ই স্ক্ৰীনত থকাখিনি পঢ়ি শুনায়।"
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "স্ক্ৰীন পাঠক এতিয়াও ইনষ্টল হোৱা নাই। অনুগ্ৰহ কৰি “orca” পেকেজ ইনষ্টল কৰক।"
+
+msgid "Minimized"
+msgstr "সৰু কৰা"
+
+msgid "Extensions"
+msgstr "এক্সটেনচন"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "প্ৰতিটো এক্সটেনচন এটা বন্ধ কোঠাত চলে আৰু আপুনি অনুমতি দিয়াখিনিহে পায়। ই বিফল হ’লেও ডেস্কটপ চলি থাকে।"
+
+msgid "It was turned off"
+msgstr "ইয়াক অফ কৰা হৈছিল"
+
+msgid "It ended with an error"
+msgstr "ই ত্ৰুটিৰে শেষ হ’ল"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "ইয়াক বন্ধ কোঠা এটা লাগে, যিটো ইয়াত সম্ভৱ নহয়"
+
+msgid "It sent too much at once"
+msgstr "ই একেলগে অতি বেছি পঠিয়ালে"
+
+msgid "What it said could not be understood"
+msgstr "ই কি ক’লে বুজিব পৰা নগ’ল"
+
+msgid "It no longer answered"
+msgstr "ই আৰু সঁহাৰি দিয়া নাছিল"
+
+msgid "It used too much of the computer"
+msgstr "ই কম্পিউটাৰৰ অতি বেছি অংশ ব্যৱহাৰ কৰিলে"
+
+msgid "Install from a file"
+msgstr "ফাইলৰ পৰা ইনষ্টল কৰক"
+
+msgid "Install from a folder"
+msgstr "ফোল্ডাৰৰ পৰা ইনষ্টল কৰক"
+
+msgid "It asks for"
+msgstr "ই বিচাৰে"
+
+msgid "It asks for nothing but to be shown"
+msgstr "ই দেখা দিয়াৰ বাহিৰে একো নিবিচাৰে"
+
+msgid "Use the internet and the home network"
+msgstr "ইণ্টাৰনেট আৰু ঘৰুৱা নেটৱৰ্ক ব্যৱহাৰ কৰা"
+
+msgid "Read the folder"
+msgstr "ফোল্ডাৰ পঢ়া"
+
+msgid "Put texts into the clipboard"
+msgstr "ক্লিপব’ৰ্ডত পাঠ থোৱা"
+
+msgid "Start apps and open web pages"
+msgstr "এপ আৰম্ভ কৰা আৰু ৱেব পৃষ্ঠা খোলা"
+
+msgid "Show messages"
+msgstr "বাৰ্তা দেখুওৱা"
+
+msgid "See what you type into the search"
+msgstr "আপুনি সন্ধানত কি টাইপ কৰে চোৱা"
+
+msgid "Read files that you choose for it"
+msgstr "আপুনি ইয়াৰ বাবে বাছি দিয়া ফাইল পঢ়া"
+
+msgid "Wake up often, which uses the battery"
+msgstr "সঘনাই সাৰ পোৱা, যাৰ ফলত বেটাৰী খৰচ হয়"
+
+msgid "Things on the desktop"
+msgstr "ডেস্কটপৰ বস্তু"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "সেইবোৰ য’ত বিচাৰে তালৈ টানক। চুকৰ বিন্দুবোৰে প্ৰতিটোৱে কি কৰিব পাৰে দেখুৱায়।"
+
+msgid "Clock"
+msgstr "ঘড়ী"
+
+msgid "Photo frame"
+msgstr "ফটো ফ্ৰেম"
+
+msgid "Note"
+msgstr "টোকা"
+
+msgid "Calendar"
+msgstr "কেলেণ্ডাৰ"
+
+msgid "App on the desktop"
+msgstr "ডেস্কটপত এপ"
+
+msgid "Lock in place"
+msgstr "ঠাইতে লক কৰক"
+
+msgid "With hands"
+msgstr "কাঁটাযুক্ত"
+
+msgid "Choose a folder"
+msgstr "ফোল্ডাৰ এটা বাছক"
+
+msgid "Write something"
+msgstr "কিবা এটা লিখক"
+
+msgid "Weather"
+msgstr "বতৰ"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Open-Meteo.com ৰ পৰা এখন চহৰৰ বতৰ। সেই সেৱাই চহৰখন আৰু আপোনাৰ ইণ্টাৰনেট ঠিকনা দেখে। ব্যক্তিগত ব্যৱহাৰৰ বাবে ই বিনামূলীয়া।"
+
+msgid "Town"
+msgstr "চহৰ"
+
+msgid "Degrees Fahrenheit"
+msgstr "ডিগ্ৰী ফাৰেনহাইট"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "এই এক্সটেনচনৰ ছেটিঙত এখন চহৰ বাছক"
+
+msgid "Clear sky"
+msgstr "ফৰকাল আকাশ"
+
+msgid "Partly cloudy"
+msgstr "আংশিক মেঘাচ্ছন্ন"
+
+msgid "Cloudy"
+msgstr "মেঘাচ্ছন্ন"
+
+msgid "Fog"
+msgstr "কুঁৱলী"
+
+msgid "Rain"
+msgstr "বৰষুণ"
+
+msgid "Snow"
+msgstr "তুষাৰপাত"
+
+msgid "Thunderstorm"
+msgstr "বজ্ৰপাতসহ ধুমুহা"
+
+msgid "Wind"
+msgstr "বতাহ"
+
+msgid "Humidity"
+msgstr "আৰ্দ্ৰতা"
+
+msgid "Breaks"
+msgstr "বিৰতি"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "থিয় হ’বলৈ আৰু স্ক্ৰীনৰ পৰা চকু আঁতৰাবলৈ মনত পেলাই দিয়ে"
+
+msgid "Time between breaks"
+msgstr "দুটা বিৰতিৰ মাজৰ সময়"
+
+msgid "Time for a break"
+msgstr "বিৰতিৰ সময় হ’ল"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "থিয় হওক, গা মোচোৰক, আৰু দূৰলৈ চাওক।"
+
+msgid "I had a break"
+msgstr "মই বিৰতি ল’লোঁ"
+
+msgid "World time"
+msgstr "বিশ্বৰ সময়"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "আন চহৰৰ সময়। সন্ধানেও ইয়াক জানে: time tokyo।"
+
+msgid "Towns, with commas between them"
+msgstr "চহৰবোৰ, মাজত কমা দি"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "নতুন সংস্কৰণে অধিক অনুমতি বিচাৰে। আপুনি অনুমতি নিদিয়ালৈকে ই অফ থাকিব।"
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "এই কম্পিউটাৰে বন্ধ কোঠা বনাব নোৱাৰে, সেয়ে কেৱল Plumora ৰ এক্সটেনচনহে চলে। bubblewrap প্ৰগ্ৰামটো নাই বা চলিবলৈ অনুমতি নাই।"
+
+msgid "It was not installed"
+msgstr "ইয়াক ইনষ্টল কৰা নহ’ল"
+
+msgid "Allow and turn on"
+msgstr "অনুমতি দি অন কৰক"
+
+msgid "Turn off"
+msgstr "অফ কৰক"
+
+msgid "This link leads out of your visible folders"
+msgstr "এই লিংক আপোনাৰ দৃশ্যমান ফোল্ডাৰৰ বাহিৰলৈ যায়"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "প্ৰথমে এই ফাইলৰ নাম সলনি কৰক। ইয়াৰ নাম নষ্ট হৈছে"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "এই নামৰ আন এটা এক্সটেনচন ইয়াত ইতিমধ্যে আছে। তাৰ নিৰ্মাতা"
+
+msgid "Replace it"
+msgstr "ইয়াক প্ৰতিস্থাপন কৰক"
+
+msgid "Lock screen"
+msgstr "লক স্ক্ৰীন"
+
+msgid "Screensaver"
+msgstr "স্ক্ৰীনছেভাৰ"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "কোনেও কিছু সময় কম্পিউটাৰ ব্যৱহাৰ নকৰিলে ই আহে। কোনো কী বা পইণ্টাৰে ইয়াক শেষ কৰে।"
+
+msgid "Folder with the pictures"
+msgstr "ছবি থকা ফোল্ডাৰ"
+
+msgid "Unlocks without a password within"
+msgstr "পাছৱৰ্ড নোহোৱাকৈ আনলক হোৱাৰ সময়সীমা"
+
+msgid "Digits"
+msgstr "অংক"
+
+msgid "Hands"
+msgstr "কাঁটা"
+
+msgid "Size of the clock"
+msgstr "ঘড়ীৰ আকাৰ"
+
+msgid "Clock with seconds"
+msgstr "ছেকেণ্ড থকা ঘড়ী"
+
+msgid "Date below the clock"
+msgstr "ঘড়ীৰ তলত তাৰিখ"
+
+msgid "Note for others"
+msgstr "আনৰ বাবে টোকা"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "স্ক্ৰীন লক হৈ থাকোঁতে সকলোৱে ইয়াক পঢ়িব পাৰে, যেনে “তিনি বজাত ঘূৰি আহিম”।"
+
+msgid "Blurred wallpaper"
+msgstr "অস্পষ্ট ৱালপেপাৰ"
+
+msgid "What plays, with its buttons"
+msgstr "কি বাজি আছে, তাৰ বুটামৰ সৈতে"
+
+msgid "How many messages have come"
+msgstr "কিমান বাৰ্তা আহিছে"
+
+msgid "Buttons to sleep and shut down"
+msgstr "নিদ্ৰা আৰু বন্ধ কৰাৰ বুটাম"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "পুৰণি লক স্ক্ৰীন (gtklock) ব্যৱহাৰ কৰক"
+
+msgid "The screen is not locked"
+msgstr "স্ক্ৰীন লক হোৱা নাই"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "কোনো লক স্ক্ৰীন আৰম্ভ হ’ব নোৱাৰিলে। কম্পিউটাৰ এৰি যোৱাৰ আগতে লগ আউট কৰক।"
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "এই একাউণ্টৰ ম্যাদ উকলিছে। কম্পিউটাৰৰ দায়িত্বত থকা লোকজনক সোধক।"
+
+msgid "The password cannot be checked now. Try again."
+msgstr "এতিয়া পাছৱৰ্ড পৰীক্ষা কৰিব নোৱাৰি। আকৌ চেষ্টা কৰক।"
+
+msgid "Switch person"
+msgstr "ব্যৱহাৰকাৰী সলনি কৰক"
+
+msgid "Press again"
+msgstr "আকৌ টিপক"
+
+msgid "Mute"
+msgstr "নিঃশব্দ কৰক"
+
+msgid "Shuffle"
+msgstr "যাদৃচ্ছিক ক্ৰম"
+
+msgid "Repeat"
+msgstr "পুনৰাবৃত্তি"
+
+msgid "The screen is unlocked"
+msgstr "স্ক্ৰীন আনলক হৈছে"
+
+msgid "It did not work: {}"
+msgstr "কাম নহ’ল: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "ইয়াৰ বাবে সম্পূৰ্ণ Undora OS, অৰ্থাৎ “undora” পেকেজ লাগে। ইয়াত কেৱল তাৰ ডেস্কটপ ইনষ্টল কৰা আছে।"
+
+msgid "Install"
+msgstr "ইনষ্টল কৰক"
+
+msgid "Installing {} …"
+msgstr "{} ইনষ্টল কৰি আছে …"
+
+msgid "{} is ready"
+msgstr "{} সাজু"
+
+msgid "There is no network"
+msgstr "কোনো নেটৱৰ্ক নাই"
+
+msgid "Select the text first, then press the keys again"
+msgstr "প্ৰথমে পাঠ বাছক, তাৰ পিছত কীবোৰ আকৌ টিপক"
+
+msgid "Text copied"
+msgstr "পাঠ কপি কৰা হ’ল"
+
+msgid "Nothing was copied yet"
+msgstr "এতিয়ালৈকে একো কপি কৰা হোৱা নাই"
+
+msgid "No text was found there"
+msgstr "তাত কোনো পাঠ পোৱা নগ’ল"
+
+msgid "Color copied"
+msgstr "ৰং কপি কৰা হ’ল"
+
+msgid "Picture saved and copied"
+msgstr "ছবি সাঁচি কপি কৰা হ’ল"
+
+msgid "Recording saved"
+msgstr "ৰেকৰ্ডিং সাঁচা হ’ল"
+
+msgid "Send to a phone"
+msgstr "ফোনলৈ পঠিয়াওক"
+
+msgid "Scan this with the camera of the phone"
+msgstr "ফোনৰ কেমেৰাৰে ইয়াক স্কেন কৰক"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "দুয়োটা একেটা নেটৱৰ্কত থাকিব লাগিব। ই 10 মিনিটৰ বাবে, এবাৰহে কাম কৰে।"
+
+msgid "“{}” was sent"
+msgstr "“{}” পঠিওৱা হ’ল"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” হ’ল Windows ৰ প্ৰগ্ৰাম। Undora ই Wine ৰে এনে বহুতো খুলিব পাৰে, যাৰ বাবে প্ৰায় 1 GB লাগে।\n\nকেৱল আপুনি বিশ্বাস কৰা লোকৰ প্ৰগ্ৰামহে খোলক।"
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} ত টাইপ কৰিবলৈ আৰু এটা প্ৰগ্ৰাম লাগে। ইনষ্টল কৰিবনে?"
+
+msgid "Undora tools"
+msgstr "Undora সঁজুলি"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "নতুন পাছৱৰ্ড এটা বাছক। তাৰ পিছত ছিষ্টেমে পুৰণিটো বিচাৰিব।"
+
+msgid "The password is changed"
+msgstr "পাছৱৰ্ড সলনি হ’ল"
+
+msgid "The same again"
+msgstr "একেটাই আকৌ"
+
+msgid "The two passwords are not the same"
+msgstr "পাছৱৰ্ড দুটা একে নহয়"
+
+msgid "Continue"
+msgstr "আগবাঢ়ক"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "ইণ্টাৰনেটৰ সৈতে সংযোগ নাই। কম্পিউটাৰ সংযোগ কৰি আকৌ চেষ্টা কৰক।"
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ডিস্ক ভৰি গৈছে। আপোনাক আৰু নলগা ফাইলবোৰ মচি আকৌ চেষ্টা কৰক।"
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "আন এটা ইনষ্টল বা আপডে’ট এতিয়াও চলি আছে। কেইমিনিটমান পিছত আকৌ চেষ্টা কৰক।"
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ডিস্ক পঢ়িব বা লিখিব পৰা নগ’ল। তাক আকৌ সংলগ্ন কৰি আৰু এবাৰ চেষ্টা কৰক।"
+
+msgid "What the system says"
+msgstr "ছিষ্টেমে কি কয়"
+
+msgid "Choose a password first"
+msgstr "প্ৰথমে পাছৱৰ্ড এটা বাছক"
+
+msgid "A picture that is there already"
+msgstr "ইতিমধ্যে থকা ছবি এখন"
+
+msgid "Take one with the camera"
+msgstr "কেমেৰাৰে এখন তোলক"
+
+msgid "Look into the camera…"
+msgstr "কেমেৰালৈ চাওক…"
+
+msgid "Once more"
+msgstr "আৰু এবাৰ"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "স্ক্ৰীন পাঠক “Orca” ই স্ক্ৰীনত থকাখিনি ডাঙৰকৈ পঢ়ি শুনায়। ই এতিয়াও ইনষ্টল হোৱা নাই। ইনষ্টল কৰিবনে?"
