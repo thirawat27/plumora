@@ -67,6 +67,7 @@
     <message xml:lang="te">ఈ కంప్యూటర్‌ను మార్చడానికి Undoraకు నిర్వాహకుల పాస్‌వర్డ్ కావాలి</message>
     <message xml:lang="ur">اس کمپیوٹر میں تبدیلی کے لیے Undora کو منتظم کا پاس ورڈ چاہیے</message>
     <message xml:lang="uz">Bu kompyuterni o‘zgartirish uchun Undora’ga administrator paroli kerak</message>
+    <message xml:lang="am">ይህን ኮምፒውተር ለመቀየር Undora የአስተዳዳሪ የይለፍ ቃል ይፈልጋል</message>
     <message xml:lang="af">Undora benodig die wagwoord van ’n administrateur om hierdie rekenaar te verander</message>
     <defaults>
       <allow_any>auth_admin</allow_any>

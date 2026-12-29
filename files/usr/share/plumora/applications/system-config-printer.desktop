@@ -62,6 +62,7 @@ Name[ta]=அச்சுப்பொறிகள்
 Name[te]=ప్రింటర్‌లు
 Name[ur]=پرنٹر
 Name[uz]=Printerlar
+Name[am]=አታሚዎች
 Name[af]=Drukkers
 Icon=printer
 Exec=system-config-printer

@@ -62,6 +62,7 @@ Name[ta]=பிணையம்
 Name[te]=నెట్‌వర్క్
 Name[ur]=نیٹ ورک
 Name[uz]=Tarmoq
+Name[am]=አውታረ መረብ
 Name[af]=Netwerk
 Icon=preferences-system-network
 Exec=nm-connection-editor

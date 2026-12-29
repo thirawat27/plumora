@@ -62,6 +62,7 @@ Name[ta]=புளூடூத் சாதனங்கள்
 Name[te]=బ్లూటూత్ పరికరాలు
 Name[ur]=بلوٹوتھ آلات
 Name[uz]=Bluetooth qurilmalari
+Name[am]=የብሉቱዝ መሣሪያዎች
 Name[af]=Bluetooth-toestelle
 Icon=blueman
 Exec=blueman-manager
