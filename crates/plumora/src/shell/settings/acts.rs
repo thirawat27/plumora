@@ -428,7 +428,7 @@ impl Shell {
                     Some(Then::Windows) => windows = true,
                     Some(then) => {
                         self.follow(then);
-                        windows |= matches!(then, Then::Accent | Then::Themes);
+                        windows |= matches!(then, Then::Accent | Then::Themes | Then::Programs);
                     }
                     None => {}
                 },

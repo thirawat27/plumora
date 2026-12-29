@@ -391,7 +391,7 @@ impl Shell {
             if is_done {
                 match setting.about.then {
                     // The windows hear of it when the hand rests.
-                    Then::Windows | Then::Accent => self.later(act),
+                    Then::Windows | Then::Accent | Then::Programs => self.later(act),
                     then => self.follow(then),
                 }
             }
