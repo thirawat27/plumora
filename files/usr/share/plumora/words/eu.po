@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu\n"
+
+msgid "Use this computer from another one"
+msgstr "Erabili ordenagailu hau beste batetik"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Konektatu zifratzeko gai den VNC programa batekin, hala nola TigerVNC. Aktibatu hau konfiantzazko sareetan soilik."
+
+msgid "Address"
+msgstr "Helbidea"
+
+msgid "User name"
+msgstr "Erabiltzaile-izena"
+
+msgid "New password"
+msgstr "Pasahitz berria"
+
+msgid "Used from another computer"
+msgstr "Beste ordenagailu batetik erabiltzen ari dira"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "«wayvnc» paketea behar da horretarako."
+
+msgid "Calendar server"
+msgstr "Egutegi-zerbitzaria"
+
+msgid "Address of the server"
+msgstr "Zerbitzariaren helbidea"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud eta CalDAV duten beste zerbitzarietarako. Hitzordu berriak ere hara joan daitezke, eta pasahitza zure gako-sortan gordetzen da."
+
+msgid "New appointments go to"
+msgstr "Hitzordu berrien kokalekua"
+
+msgid "This computer"
+msgstr "Ordenagailu hau"
+
+msgid "Change appointment"
+msgstr "Aldatu hitzordua"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Bitartean, hitzordu hau beste nonbait aldatu da."
+
+msgid "Keep mine"
+msgstr "Utzi nirea"
+
+msgid "Keep the other one"
+msgstr "Utzi bestea"
+
+msgid "It could not be sent to the server."
+msgstr "Ezin izan da zerbitzarira bidali."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Zerbitzaria, izena edo pasahitza okerra da."
+
+msgid "Color profile"
+msgstr "Kolore-profila"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC profil batek pantaila honetako koloreak behar bezala erakusten ditu. Hurrengo saiotik aurrera balio du, eta ez HDRrekin batera."
+
+msgid "In a row"
+msgstr "Ilaran"
+
+msgid "One at a time"
+msgstr "Banaka"
+
+msgid "Faster pictures in games"
+msgstr "Irudi azkarragoak jokoetan"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Pantaila betetzen duen jokoak ez du haren zain egon behar. Irudia zatituta ager daiteke."
+
+msgid "Frosted glass"
+msgstr "Beira matea"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Zenbat eta gardenagoak izan barra eta panelak, orduan eta gehiago ikusiko da horma-papera haien atzean."
+
+msgid "Accent color from the wallpaper"
+msgstr "Horma-paperetik hartutako nabarmentze-kolorea"
+
+msgid "Open the apps of the last time again"
+msgstr "Ireki berriro azken aldiko aplikazioak"
+
+msgid "Start menu"
+msgstr "Hasiera-menua"
+
+msgid "Panel with switches and calendar"
+msgstr "Etengailuen eta egutegiaren panela"
+
+msgid "All windows"
+msgstr "Leiho guztiak"
+
+msgid "Next window"
+msgstr "Hurrengo leihoa"
+
+msgid "Fill a half or a quarter"
+msgstr "Bete erdia edo laurdena"
+
+msgid "Let a window float"
+msgstr "Utzi leihoa flotatzen"
+
+msgid "Put a window aside, show it again"
+msgstr "Baztertu leihoa, erakutsi berriro"
+
+msgid "Terminal"
+msgstr "Terminala"
+
+msgid "Draw on a screenshot"
+msgstr "Marraztu pantaila-argazki batean"
+
+msgid "Pick a color from the screen"
+msgstr "Hautatu pantailako kolore bat"
+
+msgid "Emoji"
+msgstr "Emojiak"
+
+msgid "On-screen keyboard"
+msgstr "Pantailako teklatua"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Zuzendu teklatuaren hizkuntza okerra"
+
+msgid "Open window"
+msgstr "Ireki leihoa"
+
+msgid "Used last"
+msgstr "Azkenak erabilita"
+
+msgid "Search apps, files and settings"
+msgstr "Bilatu aplikazioak, fitxategiak eta ezarpenak"
+
+msgid "Nothing found"
+msgstr "Ez da ezer aurkitu"
+
+msgid "Favorites"
+msgstr "Gogokoak"
+
+msgid "All apps"
+msgstr "Aplikazio guztiak"
+
+msgid "Office"
+msgstr "Bulegoa"
+
+msgid "Media"
+msgstr "Multimedia"
+
+msgid "Tools"
+msgstr "Tresnak"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Log out"
+msgstr "Amaitu saioa"
+
+msgid "Sleep"
+msgstr "Eseki"
+
+msgid "Restart"
+msgstr "Berrabiarazi"
+
+msgid "Shut down"
+msgstr "Itzali"
+
+msgid "Network"
+msgstr "Sarea"
+
+msgid "Connected"
+msgstr "Konektatuta"
+
+msgid "Not connected"
+msgstr "Konektatu gabe"
+
+msgid "Personal"
+msgstr "Pertsonala"
+
+msgid "Personalize"
+msgstr "Pertsonalizatu"
+
+msgid "Light mode"
+msgstr "Modu argia"
+
+msgid "Devices"
+msgstr "Gailuak"
+
+msgid "Display"
+msgstr "Pantaila"
+
+msgid "Connections"
+msgstr "Konexioak"
+
+msgid "Care and tools"
+msgstr "Mantentzea eta tresnak"
+
+msgid "About"
+msgstr "Honi buruz"
+
+msgid "Security"
+msgstr "Segurtasuna"
+
+msgid "Processor"
+msgstr "Prozesadorea"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Free on the disk"
+msgstr "Libre diskoan"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Accessibility"
+msgstr "Erabilerraztasuna"
+
+msgid "Mouse and touchpad"
+msgstr "Sagua eta ukipen-panela"
+
+msgid "Keyboard"
+msgstr "Teklatua"
+
+msgid "Phones and devices"
+msgstr "Telefonoak eta gailuak"
+
+msgid "Apps"
+msgstr "Aplikazioak"
+
+msgid "Storage"
+msgstr "Biltegiratzea"
+
+msgid "Resources"
+msgstr "Baliabideak"
+
+msgid "Date and time"
+msgstr "Data eta ordua"
+
+msgid "Account"
+msgstr "Kontua"
+
+msgid "Privacy"
+msgstr "Pribatutasuna"
+
+msgid "Accent color"
+msgstr "Nabarmentze-kolorea"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Mezuak panelean geratzen dira zain. Premiazkoak agertu egiten dira hala ere."
+
+msgid "Show messages for"
+msgstr "Mezuak erakusteko denbora"
+
+msgid "System sounds"
+msgstr "Sistemaren soinuak"
+
+msgid "Text size"
+msgstr "Testuaren tamaina"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Mahaigainerako eta programetako testurako. Dena handitzeko, erabili Pantaila."
+
+msgid "Pointer size"
+msgstr "Erakuslearen tamaina"
+
+msgid "High contrast"
+msgstr "Kontraste handia"
+
+msgid "Click a screen to change it."
+msgstr "Egin klik pantaila batean hura aldatzeko."
+
+msgid "Use this screen"
+msgstr "Erabili pantaila hau"
+
+msgid "Resolution"
+msgstr "Bereizmena"
+
+msgid "Rotation"
+msgstr "Biraketa"
+
+msgid "Position"
+msgstr "Kokalekua"
+
+msgid "To the left"
+msgstr "Ezkerrean"
+
+msgid "To the right"
+msgstr "Eskuinean"
+
+msgid "Mirror on every screen"
+msgstr "Ispilatu pantaila guztietan"
+
+msgid "Keep these screens as they are?"
+msgstr "Pantailak dauden bezala utzi?"
+
+msgid "Keep"
+msgstr "Utzi horrela"
+
+msgid "Undo"
+msgstr "Desegin"
+
+msgid "Play on"
+msgstr "Erreproduzitu hemen"
+
+msgid "Listen with"
+msgstr "Entzun honekin"
+
+msgid "Microphone"
+msgstr "Mikrofonoa"
+
+msgid "Volume of each app"
+msgstr "Aplikazio bakoitzaren bolumena"
+
+msgid "Pointer speed"
+msgstr "Erakuslearen abiadura"
+
+msgid "Left-handed"
+msgstr "Ezkertientzat"
+
+msgid "Natural scrolling"
+msgstr "Korritze naturala"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Korritze naturalarekin, orriak hatzei jarraitzen die, telefonoetan bezala."
+
+msgid "Tap the touchpad to click"
+msgstr "Jo ukipen-panela klik egiteko"
+
+msgid "Languages of the keyboard"
+msgstr "Teklatuaren hizkuntzak"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space teklekin aldatzen da batetik bestera."
+
+msgid "Speed of a held key"
+msgstr "Sakatuta dagoen teklaren abiadura"
+
+msgid "Time until a held key repeats"
+msgstr "Sakatuta dagoen tekla errepikatu arteko denbora"
+
+msgid "Connect my devices"
+msgstr "Konektatu nire gailuak"
+
+msgid "Pair, send files, find a phone"
+msgstr "Parekatu, bidali fitxategiak, aurkitu telefonoa"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instalatu KDE Connect telefonoan edo beste ordenagailuan, sare berean. Orduan, mezuak, fitxategiak eta kopiatutako testua batetik bestera joango dira, zifratuta."
+
+msgid "Turn the screen off after"
+msgstr "Itzali pantaila honen ondoren"
+
+msgid "Lock after"
+msgstr "Blokeatu honen ondoren"
+
+msgid "Sleep after"
+msgstr "Eseki honen ondoren"
+
+msgid "Never"
+msgstr "Inoiz ez"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Web orriak"
+
+msgid "E-mail"
+msgstr "Posta elektronikoa"
+
+msgid "Pictures"
+msgstr "Irudiak"
+
+msgid "Video"
+msgstr "Bideoa"
+
+msgid "Music"
+msgstr "Musika"
+
+msgid "Text files"
+msgstr "Testu-fitxategiak"
+
+msgid "PDF"
+msgstr "PDFa"
+
+msgid "Open at login"
+msgstr "Ireki saioa hastean"
+
+msgid "Trash"
+msgstr "Zakarrontzia"
+
+msgid "Share resources by itself"
+msgstr "Banatu baliabideak automatikoki"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Aurreko aplikazioak du lehentasuna; ezkutukoek atzera egiten dute eta memoria itzultzen dute gutxi dagoenean. Bateria gutxi dagoenean, energia aurrezten da."
+
+msgid "All running programs"
+msgstr "Exekutatzen ari diren programa guztiak"
+
+msgid "Set the clock from the internet"
+msgstr "Doitu erlojua Internetetik"
+
+msgid "Time zone"
+msgstr "Ordu-zona"
+
+msgid "Change the password"
+msgstr "Aldatu pasahitza"
+
+msgid "Remember recent files"
+msgstr "Gogoratu azken fitxategiak"
+
+msgid "Remember what was copied"
+msgstr "Gogoratu kopiatutakoa"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Ordenagailu honetan soilik. Desaktibatzean, bertan dagoena ere ezabatuko da."
+
+msgid "Firewall"
+msgstr "Suebakia"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Sareko inor ezin da ordenagailu honetako programa batera iritsi, zuk haren ataka irekitzen ez baduzu."
+
+msgid "Computer"
+msgstr "Ordenagailua"
+
+msgid "Find a setting"
+msgstr "Aurkitu ezarpen bat"
+
+msgid "Wallpaper"
+msgstr "Horma-papera"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Aukeratu irudi bat"
+
+msgid "Font"
+msgstr "Letra-tipoa"
+
+msgid "Round corners"
+msgstr "Izkina biribilduak"
+
+msgid "Solid bar and panels"
+msgstr "Barra eta panel opakuak"
+
+msgid "Outline of the clock"
+msgstr "Erlojuaren ertza"
+
+msgid "Clock on the desktop"
+msgstr "Erlojua mahaigainean"
+
+msgid "12-hour clock"
+msgstr "12 orduko erlojua"
+
+msgid "Date on the desktop"
+msgstr "Data mahaigainean"
+
+msgid "Date on the bar"
+msgstr "Data barran"
+
+msgid "Search"
+msgstr "Bilatu"
+
+msgid "More options"
+msgstr "Aukera gehiago"
+
+msgid "Make your own form"
+msgstr "Sortu zure formatua"
+
+msgid "Weekday"
+msgstr "Asteko eguna"
+
+msgid "Month"
+msgstr "Hilabetea"
+
+msgid "Year"
+msgstr "Urtea"
+
+msgid "Order"
+msgstr "Ordena"
+
+msgid "Between them"
+msgstr "Bereizlea"
+
+msgid "Two digits for days and months"
+msgstr "Bi digitu egunetarako eta hilabeteetarako"
+
+msgid "Seconds on the bar"
+msgstr "Segundoak barran"
+
+msgid "The week starts on"
+msgstr "Astearen lehen eguna"
+
+msgid "Numbers of the weeks"
+msgstr "Asteen zenbakiak"
+
+msgid "Years"
+msgstr "Urteak"
+
+msgid "When the lid closes"
+msgstr "Estalkia ixtean"
+
+msgid "The power button"
+msgstr "Pizteko botoia"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Delete trash after 30 days"
+msgstr "Ezabatu zakarrontzikoa 30 egunen ondoren"
+
+msgid "Variable refresh rate"
+msgstr "Freskatze-maiztasun aldakorra"
+
+msgid "HDR from the next login"
+msgstr "HDR hurrengo saiotik aurrera"
+
+msgid "Log me in without a password"
+msgstr "Hasi nire saioa pasahitzik gabe"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Ordenagailua abiaraztean soilik. Abiarazten duen edonork irakur ditzake zure fitxategiak."
+
+msgid "Other people"
+msgstr "Beste pertsona batzuk"
+
+msgid "My picture"
+msgstr "Nire irudia"
+
+msgid "Back to the usual look"
+msgstr "Itzuli ohiko itxurara"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Koloreak, horma-papera, barra, erlojua eta leihoak lehen egunean bezala geratuko dira."
+
+msgid "Pointer color"
+msgstr "Erakuslearen kolorea"
+
+msgid "Hue"
+msgstr "Ñabardura"
+
+msgid "Saturation"
+msgstr "Saturazioa"
+
+msgid "Lightness"
+msgstr "Argitasuna"
+
+msgid "Color code"
+msgstr "Kolorearen kodea"
+
+msgid "Multitasking"
+msgstr "Ataza anitz"
+
+msgid "Arrange windows"
+msgstr "Antolatu leihoak"
+
+msgid "Freely"
+msgstr "Libre"
+
+msgid "In halves"
+msgstr "Erdibana"
+
+msgid "One large"
+msgstr "Bat handia"
+
+msgid "Gap between windows"
+msgstr "Leihoen arteko tartea"
+
+msgid "Solidity of other windows"
+msgstr "Beste leihoen opakutasuna"
+
+msgid "Colored frame"
+msgstr "Marko koloreduna"
+
+msgid "Number of workspaces"
+msgstr "Laneko area kopurua"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T teklekin aldatzen da. Super+gezi-teklekin antolatutako leihoa mugitzen da, eta Super+F teklekin flotatzen uzten da."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S teklekin leihoa baztertzen da; Super+S teklekin edozein laneko areatara ekarri eta berriro ezkutatzen da."
+
+msgid "Each screen has its own workspaces"
+msgstr "Pantaila bakoitzak bere laneko areak ditu"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Erakuslea duen pantaila bakarrik aldatzen da. Super+` teklekin hurrengo pantailara joaten da, eta Super+O teklekin leihoa hara bidaltzen da."
+
+msgid "Made by"
+msgstr "Egilea"
+
+msgid "Desktop"
+msgstr "Mahaigaina"
+
+msgid "One color"
+msgstr "Kolore bakarra"
+
+msgid "Background color"
+msgstr "Atzeko planoaren kolorea"
+
+msgid "How the picture fits"
+msgstr "Irudiaren doikuntza"
+
+msgid "Fills the screen"
+msgstr "Pantaila betetzen du"
+
+msgid "Seen as a whole"
+msgstr "Osorik ikusten da"
+
+msgid "Darker"
+msgstr "Ilunago"
+
+msgid "Next picture after"
+msgstr "Hurrengo irudia honen ondoren"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Irudiak zuk aukeratutako irudiaren karpetatik hartzen dira."
+
+msgid "Icons on the desktop"
+msgstr "Ikonoak mahaigainean"
+
+msgid "Hidden"
+msgstr "Ezkutuan"
+
+msgid "Home folder"
+msgstr "Karpeta nagusia"
+
+msgid "Open"
+msgstr "Ireki"
+
+msgid "Open with another app"
+msgstr "Ireki beste aplikazio batekin"
+
+msgid "Trust it and open"
+msgstr "Fidatu eta ireki"
+
+msgid "Rename"
+msgstr "Aldatu izena"
+
+msgid "Move to trash"
+msgstr "Bota zakarrontzira"
+
+msgid "Empty the trash"
+msgstr "Hustu zakarrontzia"
+
+msgid "Eject"
+msgstr "Egotzi"
+
+msgid "Properties"
+msgstr "Propietateak"
+
+msgid "Use the icons of Xfce"
+msgstr "Erabili Xfce-ren ikonoak"
+
+msgid "Small"
+msgstr "Txikia"
+
+msgid "Medium"
+msgstr "Ertaina"
+
+msgid "Large"
+msgstr "Handia"
+
+msgid "Bar"
+msgstr "Barra"
+
+msgid "Edge of the screen"
+msgstr "Pantailaren ertza"
+
+msgid "Below"
+msgstr "Behean"
+
+msgid "Above"
+msgstr "Goian"
+
+msgid "Apps on the bar"
+msgstr "Aplikazioak barran"
+
+msgid "At the start"
+msgstr "Hasieran"
+
+msgid "In the middle"
+msgstr "Erdian"
+
+msgid "Hide the bar"
+msgstr "Ezkutatu barra"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Eraman erakuslea pantailaren ertzera, eta berriro agertuko da."
+
+msgid "Names of the windows"
+msgstr "Leihoen izenak"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Battery in percent"
+msgstr "Bateria ehunekotan"
+
+msgid "Buttons of the windows"
+msgstr "Leihoen botoiak"
+
+msgid "Left"
+msgstr "Ezkerrean"
+
+msgid "Right"
+msgstr "Eskuinean"
+
+msgid "Shadows"
+msgstr "Itzalak"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Bete erdia ertz batera arrastatzean"
+
+msgid "The keyboard follows the pointer"
+msgstr "Teklatuak erakusleari jarraitzen dio"
+
+msgid "A new window opens"
+msgstr "Leiho berriak non ireki"
+
+msgid "In steps"
+msgstr "Mailakatuta"
+
+msgid "Where there is room"
+msgstr "Lekua dagoen tokian"
+
+msgid "At the pointer"
+msgstr "Erakuslearen tokian"
+
+msgid "Corner for messages"
+msgstr "Mezuen izkina"
+
+msgid "Speed of the wheel"
+msgstr "Gurpilaren abiadura"
+
+msgid "Faster when moved quickly"
+msgstr "Azkarrago, bizkor mugitzean"
+
+msgid "Time for a double click"
+msgstr "Klik bikoitzaren denbora"
+
+msgid "Touchpad rests while typing"
+msgstr "Ukipen-panelak ez du erantzuten idatzi bitartean"
+
+msgid "Both buttons are the middle one"
+msgstr "Bi botoiek erdikoaren lana egiten dute"
+
+msgid "Number keys on after login"
+msgstr "Zenbaki-teklak aktibatuta saioa hastean"
+
+msgid "Caps Lock is"
+msgstr "Blok Maius teklaren funtzioa"
+
+msgid "Change the language with"
+msgstr "Aldatu hizkuntza honekin"
+
+msgid "Shortcuts"
+msgstr "Lasterbideak"
+
+msgid "Choose a program for each of these keys."
+msgstr "Aukeratu programa bat tekla hauetako bakoitzerako."
+
+msgid "Windows"
+msgstr "Leihoak"
+
+msgid "Workspaces and screens"
+msgstr "Laneko areak eta pantailak"
+
+msgid "Fill the screen, or hide"
+msgstr "Bete pantaila, edo ezkutatu"
+
+msgid "Go to the window beside"
+msgstr "Joan alboko leihora"
+
+msgid "Go to a workspace"
+msgstr "Joan laneko area batera"
+
+msgid "Take the window to a workspace"
+msgstr "Eraman leihoa laneko area batera"
+
+msgid "Go to the next screen"
+msgstr "Joan hurrengo pantailara"
+
+msgid "Send the window to the next screen"
+msgstr "Bidali leihoa hurrengo pantailara"
+
+msgid "Nothing"
+msgstr "Ezer ez"
+
+msgid "Warmth"
+msgstr "Berotasuna"
+
+msgid "Night light in the evening"
+msgstr "Gaueko argia arratsean"
+
+msgid "Dark mode in the evening"
+msgstr "Modu iluna arratsean"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Arratsa 18:00etatik 6:00etara da."
+
+msgid "Name of this computer"
+msgstr "Ordenagailu honen izena"
+
+msgid "Stage"
+msgstr "Eszenatokia"
+
+msgid "Picture held"
+msgstr "Irudi izoztua"
+
+msgid "Swap two screens"
+msgstr "Trukatu bi pantaila"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Eszenatokia besteek ikusten duten pantaila da. Barra, ikonoak eta mezuak ez dira bertan agertzen, eta irudia geldirik utz daiteke."
+
+msgid "Dark mode"
+msgstr "Modu iluna"
+
+msgid "On"
+msgstr "Aktibatuta"
+
+msgid "Off"
+msgstr "Desaktibatuta"
+
+msgid "Language"
+msgstr "Hizkuntza"
+
+msgid "Screenshot"
+msgstr "Pantaila-argazkia"
+
+msgid "Volume"
+msgstr "Bolumena"
+
+msgid "Lock"
+msgstr "Blokeatu"
+
+msgid "Brightness"
+msgstr "Distira"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ez dago erabilgarri"
+
+msgid "Power"
+msgstr "Energia"
+
+msgid "Saving"
+msgstr "Aurreztea"
+
+msgid "Balanced"
+msgstr "Orekatua"
+
+msgid "Fast"
+msgstr "Azkarra"
+
+msgid "Just closed"
+msgstr "Itxi berriak"
+
+msgid "Timer"
+msgstr "Tenporizadorea"
+
+msgid "Focus"
+msgstr "Kontzentrazioa"
+
+msgid "It counts down on the bar"
+msgstr "Atzera-kontaketa barran ikusten da"
+
+msgid "Time is up"
+msgstr "Denbora amaitu da"
+
+msgid "Keep these programs as a nest"
+msgstr "Gorde programa hauek habia gisa"
+
+msgid "Try it out without installing it"
+msgstr "Probatu instalatu gabe"
+
+msgid "Animations"
+msgstr "Animazioak"
+
+msgid "Night light"
+msgstr "Gaueko argia"
+
+msgid "Health"
+msgstr "Egoera"
+
+msgid "Record"
+msgstr "Grabatu"
+
+msgid "Stop"
+msgstr "Gelditu"
+
+msgid "Copy text"
+msgstr "Kopiatu testua"
+
+msgid "The battery is almost empty"
+msgstr "Bateria ia agortuta dago"
+
+msgid "Plug the computer in soon."
+msgstr "Entxufatu ordenagailua laster."
+
+msgid "Guest"
+msgstr "Gonbidatua"
+
+msgid "No password needed"
+msgstr "Ez da pasahitzik behar"
+
+msgid "Password"
+msgstr "Pasahitza"
+
+msgid "Unlock"
+msgstr "Desblokeatu"
+
+msgid "Log in"
+msgstr "Hasi saioa"
+
+msgid "Good morning"
+msgstr "Egun on"
+
+msgid "Good afternoon"
+msgstr "Arratsalde on"
+
+msgid "Good evening"
+msgstr "Gabon"
+
+msgid "AI programs"
+msgstr "AA programak"
+
+msgid "Let AI programs control this computer"
+msgstr "Utzi AA programei ordenagailu hau kontrolatzen"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "MCP bidez konektatzen dira. Zuk baietz esan gabe, ezin dute ezer aldatu."
+
+msgid "Copy the connection"
+msgstr "Kopiatu konexioa"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Itsatsi zure AA programaren MCP ezarpenetan."
+
+msgid "What it may do by itself"
+msgstr "Zer egin dezakeen bere kabuz"
+
+msgid "Stop it now"
+msgstr "Gelditu orain"
+
+msgid "Ask first"
+msgstr "Galdetu lehenbizi"
+
+msgid "It asks you before everything that it does."
+msgstr "Egiten duen guztiaren aurretik galdetzen dizu."
+
+msgid "Helper"
+msgstr "Laguntzailea"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Mahaigaina bere kabuz erabiltzen du, eta zerbait instalatu aurretik galdetzen du."
+
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Bere kabuz instalatzen eta eguneratzen ere badu. Zerbait kendu aurretik beti galdetzen du."
+
+msgid "Until {}."
+msgstr "Noiz arte: {}."
+
+msgid "Caps Lock is on"
+msgstr "Blok Maius aktibatuta dago"
+
+msgid "Notifications"
+msgstr "Jakinarazpenak"
+
+msgid "Airplane mode"
+msgstr "Hegaldi modua"
+
+msgid "Do not disturb"
+msgstr "Ez molestatu"
+
+msgid "No notifications"
+msgstr "Ez dago jakinarazpenik"
+
+msgid "Checking…"
+msgstr "Egiaztatzen…"
+
+msgid "Same as now"
+msgstr "Orain bezala"
+
+msgid "This file cannot be shown here"
+msgstr "Fitxategi hau ezin da hemen erakutsi"
+
+msgid "The password is wrong. Try again."
+msgstr "Pasahitza okerra da. Saiatu berriro."
+
+msgid "Apps change after you log in again"
+msgstr "Aplikazioak saioa berriro hasi ondoren aldatuko dira"
+
+msgid "New window"
+msgstr "Leiho berria"
+
+msgid "Keep on the bar"
+msgstr "Mantendu barran"
+
+msgid "Remove from the bar"
+msgstr "Kendu barratik"
+
+msgid "Close"
+msgstr "Itxi"
+
+msgid "No open windows"
+msgstr "Ez dago leihorik irekita"
+
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgid "Size of everything on the screen"
+msgstr "Pantailako guztiaren tamaina"
+
+msgid "Printers"
+msgstr "Inprimagailuak"
+
+msgid "Files"
+msgstr "Fitxategiak"
+
+msgid "Updates"
+msgstr "Eguneraketak"
+
+msgid "Copy"
+msgstr "Kopiatu"
+
+msgid "Only in this version"
+msgstr "Bertsio honetan bakarrik"
+
+msgid "Only in the file of today"
+msgstr "Gaurko fitxategian bakarrik"
+
+msgid "Font of titles"
+msgstr "Izenburuen letra-tipoa"
+
+msgid "Font of documents"
+msgstr "Dokumentuen letra-tipoa"
+
+msgid "Font of code and the terminal"
+msgstr "Kodearen eta terminalaren letra-tipoa"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Irekita dagoen terminalak bere letra-tipoari eusten dio, berri bat ireki arte."
+
+msgid "As in the interface"
+msgstr "Interfazean bezala"
+
+msgid "Smooth letters"
+msgstr "Leundu letrak"
+
+msgid "In gray"
+msgstr "Grisez"
+
+msgid "In color"
+msgstr "Koloretan"
+
+msgid "Fit letters to the pixels"
+msgstr "Doitu letrak pixeletara"
+
+msgid "Slightly"
+msgstr "Pixka bat"
+
+msgid "Fully"
+msgstr "Erabat"
+
+msgid "Order of the colors in a pixel"
+msgstr "Koloreen ordena pixelean"
+
+msgid "Kind of movement"
+msgstr "Mugimendu mota"
+
+msgid "Calm"
+msgstr "Lasaia"
+
+msgid "Usual"
+msgstr "Ohikoa"
+
+msgid "Lively"
+msgstr "Bizia"
+
+msgid "Speed of movement"
+msgstr "Mugimenduaren abiadura"
+
+msgid "Icons"
+msgstr "Ikonoak"
+
+msgid "Shape of the pointer"
+msgstr "Erakuslearen forma"
+
+msgid "Look of programs"
+msgstr "Programen itxura"
+
+msgid "Add from a file"
+msgstr "Gehitu fitxategi batetik"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Ikonoak, erakusleak eta programen itxurak, tar edo zip gisa paketatuta."
+
+msgid "Nothing in this file can be added"
+msgstr "Fitxategi honetan ez dago gehi daitekeen ezer"
+
+msgid "Stretched"
+msgstr "Luzatuta"
+
+msgid "Side by side"
+msgstr "Alboz albo"
+
+msgid "Across all screens"
+msgstr "Pantaila guztietan zehar"
+
+msgid "Into a second color"
+msgstr "Bigarren kolore baterantz"
+
+msgid "Second color"
+msgstr "Bigarren kolorea"
+
+msgid "In random order"
+msgstr "Ausazko ordenan"
+
+msgid "Another picture in the evening"
+msgstr "Beste irudi bat arratsean"
+
+msgid "For the screen"
+msgstr "Pantaila honetarako"
+
+msgid "All"
+msgstr "Guztiak"
+
+msgid "As on all"
+msgstr "Guztietan bezala"
+
+msgid "Save this look as a file"
+msgstr "Gorde itxura hau fitxategi gisa"
+
+msgid "Take a look from a file"
+msgstr "Hartu itxura bat fitxategi batetik"
+
+msgid "Stay awake"
+msgstr "Mantendu esna"
+
+msgid "Dim the screen after"
+msgstr "Ilundu pantaila honen ondoren"
+
+msgid "When nobody is there"
+msgstr "Inor ez dagoenean"
+
+msgid "Plugged in"
+msgstr "Entxufatuta"
+
+msgid "On battery"
+msgstr "Bateriarekin"
+
+msgid "When the battery is almost empty"
+msgstr "Bateria ia agortuta dagoenean"
+
+msgid "Hibernate"
+msgstr "Hibernatu"
+
+msgid "Sleep, then hibernate"
+msgstr "Eseki, gero hibernatu"
+
+msgid "Keyboard light"
+msgstr "Teklatuaren argia"
+
+msgid "Programs in the background"
+msgstr "Atzeko planoko programak"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Txat-programek eta antzekoek hemen erakusten dute martxan daudela. Lekurik ez dutenak geziaren atzean daude."
+
+msgid "Where each sign stands"
+msgstr "Ikur bakoitzaren tokia"
+
+msgid "On the bar"
+msgstr "Barran"
+
+msgid "Behind the arrow"
+msgstr "Geziaren atzean"
+
+msgid "No program shows a sign now"
+msgstr "Une honetan ez dago ikurrik erakusten duen programarik"
+
+msgid "This program does not answer"
+msgstr "Programa honek ez du erantzuten"
+
+msgid "There is nothing in this menu"
+msgstr "Menu honetan ez dago ezer"
+
+msgid "Places"
+msgstr "Lekuak"
+
+msgid "Recent files"
+msgstr "Azken fitxategiak"
+
+msgid "Clear this list"
+msgstr "Garbitu zerrenda hau"
+
+msgid "Nothing here yet"
+msgstr "Oraindik ez dago ezer hemen"
+
+msgid "New"
+msgstr "Berria"
+
+msgid "Add to favorites"
+msgstr "Gehitu gogokoetara"
+
+msgid "Remove from favorites"
+msgstr "Kendu gogokoetatik"
+
+msgid "Put on the desktop"
+msgstr "Jarri mahaigainean"
+
+msgid "No longer open at login"
+msgstr "Ez ireki gehiago saioa hastean"
+
+msgid "Hide from the menu"
+msgstr "Ezkutatu menutik"
+
+msgid "Show in the menu"
+msgstr "Erakutsi menuan"
+
+msgid "Hidden apps"
+msgstr "Ezkutuko aplikazioak"
+
+msgid "Remove this app"
+msgstr "Kendu aplikazio hau"
+
+msgid "Open with the other graphics card"
+msgstr "Ireki beste txartel grafikoarekin"
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Icon"
+msgstr "Ikonoa"
+
+msgid "Command"
+msgstr "Komandoa"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Save"
+msgstr "Gorde"
+
+msgid "Undo all changes"
+msgstr "Desegin aldaketa guztiak"
+
+msgid "Run a command"
+msgstr "Exekutatu komando bat"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab teklak osatu egiten du; Ctrl+Enter teklek terminal batean exekutatzen dute."
+
+msgid "There is no program “{}”."
+msgstr "Ez dago «{}» izeneko programarik."
+
+msgid "Show in its folder"
+msgstr "Erakutsi bere karpetan"
+
+msgid "Open with {}"
+msgstr "Ireki honekin: {}"
+
+msgid "Remove from this list"
+msgstr "Kendu zerrenda honetatik"
+
+msgid "Width of the start menu"
+msgstr "Hasiera-menuaren zabalera"
+
+msgid "Height of the start menu"
+msgstr "Hasiera-menuaren altuera"
+
+msgid "Columns in the start menu"
+msgstr "Hasiera-menuko zutabeak"
+
+msgid "Icons in the start menu"
+msgstr "Hasiera-menuko ikonoak"
+
+msgid "Most used apps first"
+msgstr "Gehien erabilitako aplikazioak lehenbizi"
+
+msgid "Favorites in the start menu"
+msgstr "Gogokoak hasiera-menuan"
+
+msgid "Categories in the start menu"
+msgstr "Kategoriak hasiera-menuan"
+
+msgid "Places in the start menu"
+msgstr "Lekuak hasiera-menuan"
+
+msgid "Recent files in the start menu"
+msgstr "Azken fitxategiak hasiera-menuan"
+
+msgid "Title bars"
+msgstr "Titulu-barrak"
+
+msgid "Workspaces"
+msgstr "Laneko areak"
+
+msgid "Corners and gestures"
+msgstr "Izkinak eta keinuak"
+
+msgid "Order of the buttons"
+msgstr "Botoien ordena"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Aukeratu botoi bat; gero, mugitu geziekin edo kendu."
+
+msgid "Double click on the title"
+msgstr "Klik bikoitza tituluan"
+
+msgid "Middle click on the title"
+msgstr "Erdiko klika tituluan"
+
+msgid "Right click on the title"
+msgstr "Eskuineko klika tituluan"
+
+msgid "Wheel on the title"
+msgstr "Gurpila tituluan"
+
+msgid "Fill the screen"
+msgstr "Bete pantaila"
+
+msgid "Roll up"
+msgstr "Bildu"
+
+msgid "Minimize"
+msgstr "Minimizatu"
+
+msgid "Behind the others"
+msgstr "Besteen atzean"
+
+msgid "Always on top"
+msgstr "Beti gainean"
+
+msgid "On all workspaces"
+msgstr "Laneko area guztietan"
+
+msgid "Menu of the window"
+msgstr "Leihoaren menua"
+
+msgid "Move"
+msgstr "Mugitu"
+
+msgid "Change the size"
+msgstr "Aldatu tamaina"
+
+msgid "To another workspace"
+msgstr "Beste laneko area batera"
+
+msgid "To the next screen"
+msgstr "Hurrengo pantailara"
+
+msgid "Icon of the program"
+msgstr "Programaren ikonoa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Leihoa edonora mugitzeko tekla"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Eduki sakatuta eta arrastatu: ezkerreko botoiak leihoa mugitzen du, eskuinekoak tamaina aldatzen dio."
+
+msgid "Width of the edge for resizing"
+msgstr "Tamaina aldatzeko ertzaren zabalera"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programak ezin dira beren kabuz aurrera etorri"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Horren ordez, barrak erakusten du zein leihok behar zaituen."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab teklek erakusten dutena"
+
+msgid "As a list"
+msgstr "Zerrenda gisa"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab laneko area guztietan zehar"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab pantaila honetan bakarrik"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab agertu arteko denbora"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Laneko area honetako leihoak bakarrik barran"
+
+msgid "Names of the workspaces"
+msgstr "Laneko areen izenak"
+
+msgid "The first one comes after the last"
+msgstr "Azkenaren ondoren lehena dator"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Arrastatu leihoa albo batera laneko areaz aldatzeko"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Eutsi leihoari une batez pantailaren ezkerreko edo eskuineko ertzean."
+
+msgid "The corners of the screen do something"
+msgstr "Pantailaren izkinek zerbait egiten dute"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Eraman erakuslea izkina batera. Programa batek pantaila betetzen duen bitartean ez da ezer gertatzen."
+
+msgid "Corner"
+msgstr "Izkina"
+
+msgid "The pointer waits in the corner for"
+msgstr "Erakusleak izkinan itxaron beharreko denbora"
+
+msgid "Gestures on the touchpad"
+msgstr "Keinuak ukipen-panelean"
+
+msgid "What the fingers do"
+msgstr "Hatzek egiten dutena"
+
+msgid "Swipe left"
+msgstr "Pasatu hatza ezkerrera"
+
+msgid "Swipe right"
+msgstr "Pasatu hatza eskuinera"
+
+msgid "Swipe up"
+msgstr "Pasatu hatza gora"
+
+msgid "Swipe down"
+msgstr "Pasatu hatza behera"
+
+msgid "Pinch together"
+msgstr "Hurbildu hatzak"
+
+msgid "Spread apart"
+msgstr "Urrundu hatzak"
+
+msgid "Rest and hold"
+msgstr "Jarri eta eutsi"
+
+msgid "Edge of the touchscreen"
+msgstr "Ukipen-pantailaren ertza"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Pasatu hatz bat ertzetik pantailaren barrurantz."
+
+msgid "Show the desktop"
+msgstr "Erakutsi mahaigaina"
+
+msgid "Next workspace"
+msgstr "Hurrengo laneko area"
+
+msgid "Previous workspace"
+msgstr "Aurreko laneko area"
+
+msgid "Add a workspace"
+msgstr "Gehitu laneko area bat"
+
+msgid "Remove this workspace"
+msgstr "Kendu laneko area hau"
+
+msgid "Sticky keys"
+msgstr "Tekla itsaskorrak"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt eta Windows teklek, behin sakatuta, hurrengo teklarako balio dute. Bi sakatzek blokeatu egiten dituzte, eta hirugarrenak askatu."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Galdetu Shift bost aldiz sakatu ondoren"
+
+msgid "Turn on sticky keys?"
+msgstr "Tekla itsaskorrak aktibatu?"
+
+msgid "Turn on"
+msgstr "Aktibatu"
+
+msgid "Not now"
+msgstr "Orain ez"
+
+msgid "Do not ask again"
+msgstr "Ez galdetu berriro"
+
+msgid "Slow keys"
+msgstr "Tekla motelak"
+
+msgid "Hold each key for"
+msgstr "Eduki tekla bakoitza sakatuta"
+
+msgid "Ignore repeated presses"
+msgstr "Ez ikusi egin errepikatutako sakatzeei"
+
+msgid "Ignore the same key for"
+msgstr "Ez ikusi tekla berari denbora honetan"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Erakutsi Blok Maius edo Blok Zenb aldatzen direnean"
+
+msgid "Sounds for these keys"
+msgstr "Soinuak tekla hauetarako"
+
+msgid "Move the pointer with the number pad"
+msgstr "Mugitu erakuslea zenbaki-teklatuarekin"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Blok Zenb desaktibatuta dagoenean: 5 teklak klik egiten du, + teklak klik bikoitza, 0 teklak eutsi egiten dio eta . teklak askatu. / * - teklek ezkerreko, erdiko edo eskuineko botoia aukeratzen dute."
+
+msgid "Speed with the number pad"
+msgstr "Abiadura zenbaki-teklatuarekin"
+
+msgid "Time until full speed"
+msgstr "Abiadura osora iritsi arteko denbora"
+
+msgid "Click by resting the pointer"
+msgstr "Egin klik erakuslea geldirik utzita"
+
+msgid "Rest before the click"
+msgstr "Klikaren aurreko itxaronaldia"
+
+msgid "Right click by holding the left button"
+msgstr "Eskuineko klika ezkerreko botoia sakatuta edukiz"
+
+msgid "Hold the button for"
+msgstr "Eduki botoia sakatuta"
+
+msgid "Flash instead of a sound"
+msgstr "Distira soinuaren ordez"
+
+msgid "Window title"
+msgstr "Leihoaren titulua"
+
+msgid "Whole screen"
+msgstr "Pantaila osoa"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl teklak erakuslea non dagoen erakusten du"
+
+msgid "Magnify more or less"
+msgstr "Handitu gehiago edo gutxiago"
+
+msgid "Magnification"
+msgstr "Handitzea"
+
+msgid "It magnifies"
+msgstr "Zer handitu"
+
+msgid "Around the pointer"
+msgstr "Erakuslearen inguruan"
+
+msgid "Follow what is typed"
+msgstr "Jarraitu idazten denari"
+
+msgid "Click"
+msgstr "Klik"
+
+msgid "Double click"
+msgstr "Klik bikoitza"
+
+msgid "Right click"
+msgstr "Eskuineko klika"
+
+msgid "Drag"
+msgstr "Arrastatu"
+
+msgid "To another corner"
+msgstr "Beste izkina batera"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Kable bidezko sarea"
+
+msgid "VPN"
+msgstr "VPNa"
+
+msgid "Mobile data"
+msgstr "Datu mugikorrak"
+
+msgid "Hotspot"
+msgstr "Wifigunea"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Beste gailuak ordenagailu honen bidez konektatzen dira Internetera. Bitartean, ordenagailuak bere Wi-Fi sarea uzten du."
+
+msgid "Connect"
+msgstr "Konektatu"
+
+msgid "Disconnect"
+msgstr "Deskonektatu"
+
+msgid "Forget"
+msgstr "Ahaztu"
+
+msgid "Connecting…"
+msgstr "Konektatzen…"
+
+msgid "Almost there…"
+msgstr "Ia prest…"
+
+msgid "Hidden network"
+msgstr "Ezkutuko sarea"
+
+msgid "Name of the network"
+msgstr "Sarearen izena"
+
+msgid "Search again"
+msgstr "Bilatu berriro"
+
+msgid "Searching…"
+msgstr "Bilatzen…"
+
+msgid "No internet"
+msgstr "Internetik ez"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Ordenagailu hau konektatuta dago, baina sarea ez da Internetera iristen."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Sare honek web orri batean saioa hasteko eskatzen du lehenbizi."
+
+msgid "Open the login page"
+msgstr "Ireki saioa hasteko orria"
+
+msgid "Saved"
+msgstr "Gordeta"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Sare honek ez du pasahitzik. Baliteke inguruko beste batzuek bidalitakoa irakurri ahal izatea."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Sare honek enpresa edo ikastetxe bateko kontua behar du. Idatzi sarearen xehetasunetan."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Sare honen babesa zaharkituta dago eta erraz hausten da. Sarearen xehetasunetan bakarrik konfigura daiteke."
+
+msgid "Network details"
+msgstr "Sarearen xehetasunak"
+
+msgid "The connection did not work. Try again."
+msgstr "Konexioak huts egin du. Saiatu berriro."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Sareak ordenagailu hau baztertu du. Baliteke pasahitza okerra izatea, edo sarea urrunegi egotea."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Sareak ez du erantzuten. Bideratzailea berrabiarazteak lagun dezake."
+
+msgid "This network is not nearby any more."
+msgstr "Sare hau jada ez dago inguruan."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Ez duzu hau aldatzeko baimenik. Eskatu ordenagailu honen arduradunari."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Sare-zerbitzuak ez du erantzuten. Saiatu berriro une bat barru."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Hemen ezin da sarerik aukeratu, NetworkManager ez baitago martxan ordenagailu honetan."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Ordenagailu honek ez du Wi-Fi konexiorik."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Ordenagailuko tekla edo etengailu batek Wi-Fia desaktibatu du."
+
+msgid "The password has at least 8 characters."
+msgstr "Pasahitzak gutxienez 8 karaktere ditu."
+
+msgid "No cable"
+msgstr "Ez dago kablerik"
+
+msgid "All networks"
+msgstr "Sare guztiak"
+
+msgid "No networks nearby"
+msgstr "Ez dago sarerik inguruan"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN honek hemen erakutsi ezin den modu batean eskatzen du pasahitza. Gorde pasahitza sarearen xehetasunetan, eta aktibatu VPNa berriro."
+
+msgid "Private key"
+msgstr "Gako pribatua"
+
+msgid "Password of the certificate"
+msgstr "Ziurtagiriaren pasahitza"
+
+msgid "Show the password"
+msgstr "Erakutsi pasahitza"
+
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "Back"
+msgstr "Atzera"
+
+msgid "My shortcuts"
+msgstr "Nire lasterbideak"
+
+msgid "New shortcut"
+msgstr "Lasterbide berria"
+
+msgid "Press the new keys"
+msgstr "Sakatu tekla berriak"
+
+msgid "Esc cancels."
+msgstr "Esc teklak bertan behera uzten du."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Aukeratu hemen sakatuta eduki beharreko teklak, eta sakatu azkena."
+
+msgid "Used by: {}"
+msgstr "Honek darabil: {}"
+
+msgid "Take over"
+msgstr "Hartu hala ere"
+
+msgid "Other keys"
+msgstr "Beste tekla batzuk"
+
+msgid "Use anyway"
+msgstr "Erabili hala ere"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Aplikazio askok beraiek erabiltzen dituzte tekla hauek. Ez dituzte gehiago jasoko."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Tekla hau idazteko da. Sakatu Ctrl, Alt edo Super teklarekin batera."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1etik F12rainokoak sistemarenak dira. Pantaila blokeatzen denean irteteko bidea dira."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Tekla hauek teklatuaren hizkuntza aldatzen dute. Teklatua orrian beste batzuk daude horretarako."
+
+msgid "Change"
+msgstr "Aldatu"
+
+msgid "Remove"
+msgstr "Kendu"
+
+msgid "Add other keys"
+msgstr "Gehitu beste tekla batzuk"
+
+msgid "Set back to"
+msgstr "Berrezarri honetara"
+
+msgid "Set all shortcuts back"
+msgstr "Berrezarri lasterbide guztiak"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Mahaigaineko teklak lehen egunean bezala geratuko dira. Nire lasterbideak beren tokian geratuko dira, teklak libre badaude."
+
+msgid "Open an app"
+msgstr "Ireki aplikazio bat"
+
+msgid "Open a page or turn a switch"
+msgstr "Ireki orri bat edo aldatu etengailu bat"
+
+msgid "Such as: firefox --private-window"
+msgstr "Adibidez: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Ordenagailu honetan ez dago horrelako programarik."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "~/.config/labwc/rc.xml fitxategia zurea da; beraz, hemen egindako aldaketek ez dute eraginik."
+
+msgid "Louder"
+msgstr "Ozenago"
+
+msgid "Quieter"
+msgstr "Baxuago"
+
+msgid "Sound off or on"
+msgstr "Soinua aktibatu edo desaktibatu"
+
+msgid "Play or pause"
+msgstr "Erreproduzitu edo pausatu"
+
+msgid "Pause"
+msgstr "Pausatu"
+
+msgid "Next track"
+msgstr "Hurrengo pista"
+
+msgid "Previous track"
+msgstr "Aurreko pista"
+
+msgid "Brighter screen"
+msgstr "Pantaila argiagoa"
+
+msgid "Darker screen"
+msgstr "Pantaila ilunagoa"
+
+msgid "Previous window"
+msgstr "Aurreko leihoa"
+
+msgid "Screenshot of the whole screen"
+msgstr "Pantaila osoaren argazkia"
+
+msgid "Show the window put aside"
+msgstr "Erakutsi baztertutako leihoa"
+
+msgid "Calculator"
+msgstr "Kalkulagailua"
+
+msgid "Documents"
+msgstr "Dokumentuak"
+
+msgid "Spreadsheets"
+msgstr "Kalkulu-orriak"
+
+msgid "Presentations"
+msgstr "Aurkezpenak"
+
+msgid "Source code"
+msgstr "Iturburu-kodea"
+
+msgid "Files open with"
+msgstr "Ireki fitxategiak honekin"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Hauek saioa hastean abiarazten dira. Desaktibatu behar ez dituzunak: ordenagailua lehenago egongo da prest."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Mahaigainak berak egiten du hau; beraz, desaktibatuta geratzen da"
+
+msgid "From the system"
+msgstr "Sistemarena"
+
+msgid "Wait before it starts"
+msgstr "Abiarazi aurreko itxaronaldia"
+
+msgid "Start now"
+msgstr "Abiarazi orain"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Konektatutakoa"
+
+msgid "When a USB drive comes"
+msgstr "USB unitate bat konektatzean"
+
+msgid "When a memory card comes"
+msgstr "Memoria-txartel bat sartzean"
+
+msgid "When a disc comes"
+msgstr "Disko bat sartzean"
+
+msgid "When a camera comes"
+msgstr "Kamera bat konektatzean"
+
+msgid "When a phone or player comes"
+msgstr "Telefono edo erreproduzitzaile bat konektatzean"
+
+msgid "Open the folder"
+msgstr "Ireki karpeta"
+
+msgid "Do nothing"
+msgstr "Ez egin ezer"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Konektatuta dago. Ireki nahi duzu?"
+
+msgid "You can take it out now."
+msgstr "Orain atera dezakezu."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Oraindik erabiltzen ari den programa: {}. Itxi eta saiatu berriro."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Programa bat oraindik erabiltzen ari da. Itxi haren fitxategiak eta saiatu berriro."
+
+msgid "Please wait, leave it in"
+msgstr "Itxaron, ez atera oraindik"
+
+msgid "Locked with a password"
+msgstr "Pasahitz batekin blokeatuta"
+
+msgid "Password for {}"
+msgstr "Pasahitza honetarako: {}"
+
+msgid "It could not be opened."
+msgstr "Ezin izan da ireki."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ezin izan da egotzi. Ez atera, eta saiatu berriro."
+
+msgid "USB drive"
+msgstr "USB unitatea"
+
+msgid "Memory card"
+msgstr "Memoria-txartela"
+
+msgid "Disc"
+msgstr "Diskoa"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Phone or player"
+msgstr "Telefonoa edo erreproduzitzailea"
+
+msgid "Cut"
+msgstr "Ebaki"
+
+msgid "Paste"
+msgstr "Itsatsi"
+
+msgid "Select all"
+msgstr "Hautatu dena"
+
+msgid "New folder"
+msgstr "Karpeta berria"
+
+msgid "New document"
+msgstr "Dokumentu berria"
+
+msgid "Empty document"
+msgstr "Dokumentu hutsa"
+
+msgid "Sort by"
+msgstr "Ordenatu honen arabera"
+
+msgid "Kind"
+msgstr "Mota"
+
+msgid "Size"
+msgstr "Tamaina"
+
+msgid "Keep the icons sorted"
+msgstr "Mantendu ikonoak ordenatuta"
+
+msgid "Close the gaps"
+msgstr "Itxi hutsuneak"
+
+msgid "Delete forever"
+msgstr "Ezabatu betiko"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» ezabatu egingo da. Hau ezin da desegin."
+
+msgid "There is no trash for this place."
+msgstr "Kokaleku honek ez du zakarrontzirik."
+
+msgid "{} and more: {}"
+msgstr "{} eta gehiago: {}"
+
+msgid "This name is already there"
+msgstr "Izen hori badago lehendik ere"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nOrdezten baduzu, zaharra zakarrontzira joango da."
+
+msgid "Keep both"
+msgstr "Mantendu biak"
+
+msgid "Replace"
+msgstr "Ordeztu"
+
+msgid "Skip"
+msgstr "Saltatu"
+
+msgid "Copying…"
+msgstr "Kopiatzen…"
+
+msgid "Moving…"
+msgstr "Mugitzen…"
+
+msgid "This did not work"
+msgstr "Honek huts egin du"
+
+msgid "You do not have the right to do this."
+msgstr "Ez duzu hau egiteko baimenik."
+
+msgid "The disk is full."
+msgstr "Diskoa beteta dago."
+
+msgid "This file or folder is no longer there."
+msgstr "Fitxategi edo karpeta hau jada ez dago hor."
+
+msgid "A folder cannot go into itself."
+msgstr "Karpeta bat ezin da bere barruan sartu."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Hau ezin da izena izan. Ez du hutsik egon behar, eta ezin du «/» eduki."
+
+msgid "{} more"
+msgstr "beste {}"
+
+msgid "Drives and USB sticks"
+msgstr "Unitateak eta USB memoriak"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Mahaigainean agertzen dira, fitxategien ondoan."
+
+msgid "Screen with the icons"
+msgstr "Ikonoak dituen pantaila"
+
+msgid "Show messages with mako"
+msgstr "Erakutsi mezuak mako programarekin"
+
+msgid "Numbers on the icons of programs"
+msgstr "Zenbakiak programen ikonoetan"
+
+msgid "Do not disturb at set times"
+msgstr "Ez molestatu ordu jakin batzuetan"
+
+msgid "Starts at"
+msgstr "Hasiera"
+
+msgid "Ends at"
+msgstr "Amaiera"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ez molestatu pantaila partekatzen den bitartean"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ez molestatu programa batek pantaila betetzen duen bitartean"
+
+msgid "Every program that sends something appears here."
+msgstr "Zerbait bidaltzen duen programa oro agertzen da hemen."
+
+msgid "Allow messages"
+msgstr "Baimendu mezuak"
+
+msgid "Show on the screen"
+msgstr "Erakutsi pantailan"
+
+msgid "Play a sound"
+msgstr "Erreproduzitu soinua"
+
+msgid "Show the text on the lock screen"
+msgstr "Erakutsi testua blokeo-pantailan"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Agertu «Ez molestatu» aktibatuta dagoenean ere"
+
+msgid "Only in the list"
+msgstr "Zerrendan bakarrik"
+
+msgid "Now"
+msgstr "Orain"
+
+msgid "{} min ago"
+msgstr "Duela {} min"
+
+msgid "{} h ago"
+msgstr "Duela {} h"
+
+msgid "Remove all"
+msgstr "Kendu guztiak"
+
+msgid "Reply"
+msgstr "Erantzun"
+
+msgid "Send"
+msgstr "Bidali"
+
+msgid "Louder than 100%"
+msgstr "% 100 baino ozenago"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Ona grabazio baxuetarako. Beste batzuek zakar soinu dezakete."
+
+msgid "Balance left and right"
+msgstr "Ezker-eskuin balantzea"
+
+msgid "Connector"
+msgstr "Konektorea"
+
+msgid "Test the speakers"
+msgstr "Probatu bozgorailuak"
+
+msgid "Front left"
+msgstr "Aurreko ezkerra"
+
+msgid "Front right"
+msgstr "Aurreko eskuina"
+
+msgid "Center"
+msgstr "Erdia"
+
+msgid "Bass speaker"
+msgstr "Baxuen bozgorailua"
+
+msgid "Side left"
+msgstr "Alboko ezkerra"
+
+msgid "Side right"
+msgstr "Alboko eskuina"
+
+msgid "Back left"
+msgstr "Atzeko ezkerra"
+
+msgid "Back right"
+msgstr "Atzeko eskuina"
+
+msgid "What it hears now"
+msgstr "Orain entzuten duena"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Gailuak nola funtzionatzen duen: bere mikrofonoarekin edo gabe, edo HDMI bidez."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Orain erreproduzitzen edo grabatzen ari diren aplikazioak. Klik batekin beste gailu bat aukera daiteke bakoitzarentzat."
+
+msgid "Like all others"
+msgstr "Beste guztiak bezala"
+
+msgid "The sound system does not answer"
+msgstr "Soinu-sistemak ez du erantzuten"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ez dago martxan. Normalean saioa hastean abiarazten da, eta orri hau prest dagoen bezain laster eguneratuko da."
+
+msgid "Sound of a notification"
+msgstr "Jakinarazpenen soinua"
+
+msgid "Sound at login"
+msgstr "Saioa hasteko soinua"
+
+msgid "Sound at logout"
+msgstr "Saioa amaitzeko soinua"
+
+msgid "Sound when plugged in"
+msgstr "Konektatzeko soinua"
+
+msgid "Sound when pulled out"
+msgstr "Deskonektatzeko soinua"
+
+msgid "Sound of an almost empty battery"
+msgstr "Bateria ia agortuta dagoeneko soinua"
+
+msgid "Sound of a screenshot"
+msgstr "Pantaila-argazkiaren soinua"
+
+msgid "Sound of louder and quieter"
+msgstr "Bolumena aldatzeko soinua"
+
+msgid "Sound of the timer"
+msgstr "Tenporizadorearen soinua"
+
+msgid "Usual sound"
+msgstr "Ohiko soinua"
+
+msgid "No sound"
+msgstr "Soinurik ez"
+
+msgid "Choose a file"
+msgstr "Aukeratu fitxategi bat"
+
+msgid "{} uses the microphone"
+msgstr "Mikrofonoa erabiltzen ari da: {}"
+
+msgid "{} uses the camera"
+msgstr "Kamera erabiltzen ari da: {}"
+
+msgid "Position in the song"
+msgstr "Abestiko posizioa"
+
+msgid "Time to think again before the end"
+msgstr "Amaitu aurretik berriro pentsatzeko denbora"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Ordenagailua itzali edo berrabiarazi aurretik, eta saioa amaitu aurretik. 0 balioarekin berehala gertatzen da."
+
+msgid "Shut the computer down?"
+msgstr "Ordenagailua itzali?"
+
+msgid "Restart the computer?"
+msgstr "Ordenagailua berrabiarazi?"
+
+msgid "Log out?"
+msgstr "Saioa amaitu?"
+
+msgid "By itself in {} s"
+msgstr "Automatikoki {} s barru"
+
+msgid "The programs are closing…"
+msgstr "Programak ixten ari dira…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Hauek oraindik irekita daude. Baliteke gorde gabeko zerbait edukitzea."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Zerbait lanean ari da oraindik, eta itxaroteko eskatzen du."
+
+msgid "Do it anyway"
+msgstr "Egin hala ere"
+
+msgid "Stay"
+msgstr "Geratu"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Berrabiarazi firmwarearen ezarpenetan"
+
+msgid "Restart into {}"
+msgstr "Berrabiarazi honetan: {}"
+
+msgid "Copy a report about this computer"
+msgstr "Kopiatu ordenagailu honi buruzko txostena"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Hardwarea eta bertsioak, laguntzen dizutenentzat. Ez du izenik, serie-zenbakirik edo helbiderik."
+
+msgid "Copied"
+msgstr "Kopiatuta"
+
+msgid "Weak"
+msgstr "Ahula"
+
+msgid "Fair"
+msgstr "Nahikoa"
+
+msgid "Good"
+msgstr "Ona"
+
+msgid "Strong"
+msgstr "Sendoa"
+
+msgid "Touchpad"
+msgstr "Ukipen-panela"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Desaktibatu ukipen-panela sagua dagoenean"
+
+msgid "Speed of the touchpad"
+msgstr "Ukipen-panelaren abiadura"
+
+msgid "Faster with a quick finger"
+msgstr "Azkarrago hatza bizkor mugitzean"
+
+msgid "Page follows the fingers"
+msgstr "Orriak hatzei jarraitzen die"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Ukipen-panelaren korritze-abiadura"
+
+msgid "Scroll with"
+msgstr "Korritu honekin"
+
+msgid "Two fingers"
+msgstr "Bi hatz"
+
+msgid "Edge of the touchpad"
+msgstr "Ukipen-panelaren ertza"
+
+msgid "Right click on the touchpad"
+msgstr "Eskuineko klika ukipen-panelean"
+
+msgid "In the corner"
+msgstr "Izkinan"
+
+msgid "Tap, then hold to drag"
+msgstr "Jo eta eutsi arrastatzeko"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Arrastatzeak jarraitu egiten du hatza altxatzean"
+
+msgid "Distance before dragging starts"
+msgstr "Arrastatzen hasi aurreko distantzia"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Korritu erdiko botoia sakatuta mugituz"
+
+msgid "The touchscreen is"
+msgstr "Ukipen-pantaila zein den"
+
+msgid "Pen and tablet"
+msgstr "Arkatza eta tableta"
+
+msgid "The pen writes on"
+msgstr "Arkatzak hemen idazten du"
+
+msgid "Tablet for the left hand"
+msgstr "Tableta ezkerreko eskurako"
+
+msgid "Pressure for a thick line"
+msgstr "Marra lodirako presioa"
+
+msgid "Light"
+msgstr "Arina"
+
+msgid "Firm"
+msgstr "Sendoa"
+
+msgid "Lower button of the pen"
+msgstr "Arkatzaren beheko botoia"
+
+msgid "Upper button of the pen"
+msgstr "Arkatzaren goiko botoia"
+
+msgid "Middle click"
+msgstr "Erdiko klika"
+
+msgid "The pen moves like a mouse"
+msgstr "Arkatza sagu baten antzera mugitzen da"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Arkatzaren abiadura sagu gisa"
+
+msgid "Unused at the left"
+msgstr "Erabili gabea ezkerrean"
+
+msgid "Unused at the top"
+msgstr "Erabili gabea goian"
+
+msgid "Width in use"
+msgstr "Erabilitako zabalera"
+
+msgid "Height in use"
+msgstr "Erabilitako altuera"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Zabaleran edo altueran 0 mm jarriz gero, tabletaren amaieraraino iristen da."
+
+msgid "Try the pen here"
+msgstr "Probatu arkatza hemen"
+
+msgid "Turn the picture with the computer"
+msgstr "Biratu irudia ordenagailuarekin batera"
+
+msgid "Brightness follows the room"
+msgstr "Distira gelara egokitzen da"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Gela ilunean pantaila ilundu egiten da, baina inoiz ez da zuk ezarritakoa baino argiagoa izaten."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Thunderbolt gailu hau baimendu?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Horrelako gailu batek memoriako guztia irakur dezake. Baimendu fidagarriak zaizkizunak bakarrik."
+
+msgid "Once"
+msgstr "Behin"
+
+msgid "Always"
+msgstr "Beti"
+
+msgid "Allowed"
+msgstr "Baimenduta"
+
+msgid "Nothing was plugged in yet"
+msgstr "Oraindik ez da ezer konektatu"
+
+msgid "Printing"
+msgstr "Inprimatzen"
+
+msgid "Waiting to print"
+msgstr "Inprimatzeko zain"
+
+msgid "The printer has no paper"
+msgstr "Inprimagailuak ez du paperik"
+
+msgid "Paper is stuck in the printer"
+msgstr "Papera trabatuta dago inprimagailuan"
+
+msgid "The printer has no ink"
+msgstr "Inprimagailuak ez du tintarik"
+
+msgid "The printer is low on ink"
+msgstr "Inprimagailuak tinta gutxi du"
+
+msgid "The printer is open"
+msgstr "Inprimagailua irekita dago"
+
+msgid "The printer does not answer"
+msgstr "Inprimagailuak ez du erantzuten"
+
+msgid "The printer needs you"
+msgstr "Inprimagailuak zure laguntza behar du"
+
+msgid "The printer is paused"
+msgstr "Inprimagailua pausatuta dago"
+
+msgid "Graphics cards"
+msgstr "Txartel grafikoak"
+
+msgid "Draws the desktop"
+msgstr "Mahaigaina marrazten du"
+
+msgid "For games and large programs"
+msgstr "Jokoetarako eta programa handietarako"
+
+msgid "Appointments"
+msgstr "Hitzorduak"
+
+msgid "New appointment"
+msgstr "Hitzordu berria"
+
+msgid "What is it?"
+msgstr "Zer da?"
+
+msgid "All day"
+msgstr "Egun osoa"
+
+msgid "Begins"
+msgstr "Hasiera"
+
+msgid "Ends"
+msgstr "Amaiera"
+
+msgid "Nothing planned"
+msgstr "Ez dago ezer aurreikusita"
+
+msgid "Add"
+msgstr "Gehitu"
+
+msgid "Remind me of appointments"
+msgstr "Gogorarazi hitzorduak"
+
+msgid "How long before"
+msgstr "Zenbat lehenago"
+
+msgid "Calendars from the web"
+msgstr "Webeko egutegiak"
+
+msgid "Address of a calendar"
+msgstr "Egutegi baten helbidea"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Orduan behin irakurtzen da, baina ez energia aurrezten ari denean edo sareak dirua kostatzen duenean."
+
+msgid "There is no calendar at this address"
+msgstr "Helbide honetan ez dago egutegirik"
+
+msgid "Folder with calendars"
+msgstr "Egutegien karpeta"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Bertan jarritako .ics fitxategiak egutegian erakusten dira."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Hau beste disko bat da; beraz, ez da bertako ezer ezabatu."
+
+msgid "When not in use"
+msgstr "Erabiltzen ez denean"
+
+msgid "Under a window"
+msgstr "Leiho baten azpian"
+
+msgid "Main screen"
+msgstr "Pantaila nagusia"
+
+msgid "At the end"
+msgstr "Amaieran"
+
+msgid "Size of the bar"
+msgstr "Barraren tamaina"
+
+msgid "Arrange the bar"
+msgstr "Antolatu barra"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Aukeratu zati bat; gero, mugitu geziekin edo kendu."
+
+msgid "Screens with the bar"
+msgstr "Barra duten pantailak"
+
+msgid "More bars"
+msgstr "Barra gehiago"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Aukeratu ertz bat hango barra aldatzeko, edo bertan bat gehitzeko."
+
+msgid "Show the bars of"
+msgstr "Erakutsi honen barrak"
+
+msgid "This screen has its own bars"
+msgstr "Pantaila honek bere barrak ditu"
+
+msgid "Remove this bar"
+msgstr "Kendu barra hau"
+
+msgid "As on the first day"
+msgstr "Lehen egunean bezala"
+
+msgid "Settings of the bar"
+msgstr "Barraren ezarpenak"
+
+msgid "What goes on now"
+msgstr "Orain gertatzen ari dena"
+
+msgid "Network, sound and battery"
+msgstr "Sarea, soinua eta bateria"
+
+msgid "Line"
+msgstr "Marra"
+
+msgid "Free space"
+msgstr "Leku librea"
+
+msgid "Next month"
+msgstr "Hurrengo hilabetea"
+
+msgid "Previous month"
+msgstr "Aurreko hilabetea"
+
+msgid "Play"
+msgstr "Erreproduzitu"
+
+msgid "Forget this group"
+msgstr "Ahaztu talde hau"
+
+msgid "Results"
+msgstr "Emaitzak"
+
+msgid "Your own color"
+msgstr "Zure kolorea"
+
+msgid "Go to the bar"
+msgstr "Joan barrara"
+
+msgid "Screen reader"
+msgstr "Pantaila-irakurlea"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca pantaila-irakurleak pantailan dagoena ozen irakurtzen du."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Pantaila-irakurlea ez dago instalatuta oraindik. Instalatu «orca» paketea."
+
+msgid "Minimized"
+msgstr "Minimizatuta"
+
+msgid "Extensions"
+msgstr "Hedapenak"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Bakoitza gune itxi batean exekutatzen da, eta zuk baimendutakoa bakarrik jasotzen du. Huts egiten badu, mahaigainak aurrera jarraitzen du."
+
+msgid "It was turned off"
+msgstr "Desaktibatu egin da"
+
+msgid "It ended with an error"
+msgstr "Errore batekin amaitu da"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Gune itxi bat behar du, eta hemen ez da posible"
+
+msgid "It sent too much at once"
+msgstr "Gehiegi bidali du aldi berean"
+
+msgid "What it said could not be understood"
+msgstr "Ezin izan da esan duena ulertu"
+
+msgid "It no longer answered"
+msgstr "Erantzuteari utzi dio"
+
+msgid "It used too much of the computer"
+msgstr "Ordenagailuaren baliabide gehiegi erabili ditu"
+
+msgid "Install from a file"
+msgstr "Instalatu fitxategi batetik"
+
+msgid "Install from a folder"
+msgstr "Instalatu karpeta batetik"
+
+msgid "It asks for"
+msgstr "Hau eskatzen du"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Erakutsia izatea bakarrik eskatzen du"
+
+msgid "Use the internet and the home network"
+msgstr "Internet eta etxeko sarea erabiltzea"
+
+msgid "Read the folder"
+msgstr "Karpeta irakurtzea"
+
+msgid "Put texts into the clipboard"
+msgstr "Testuak arbelean jartzea"
+
+msgid "Start apps and open web pages"
+msgstr "Aplikazioak abiaraztea eta web orriak irekitzea"
+
+msgid "Show messages"
+msgstr "Mezuak erakustea"
+
+msgid "See what you type into the search"
+msgstr "Bilaketan idazten duzuna ikustea"
+
+msgid "Read files that you choose for it"
+msgstr "Zuk harentzat aukeratutako fitxategiak irakurtzea"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Sarri esnatzea, bateria gastatuz"
+
+msgid "Things on the desktop"
+msgstr "Mahaigaineko gauzak"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Arrastatu nahi duzun lekura. Izkinako puntuek erakusten dute bakoitzak zer egin dezakeen."
+
+msgid "Clock"
+msgstr "Erlojua"
+
+msgid "Photo frame"
+msgstr "Argazki-markoa"
+
+msgid "Note"
+msgstr "Oharra"
+
+msgid "Calendar"
+msgstr "Egutegia"
+
+msgid "App on the desktop"
+msgstr "Aplikazioa mahaigainean"
+
+msgid "Lock in place"
+msgstr "Finkatu bere lekuan"
+
+msgid "With hands"
+msgstr "Orratzekin"
+
+msgid "Choose a folder"
+msgstr "Aukeratu karpeta bat"
+
+msgid "Write something"
+msgstr "Idatzi zerbait"
+
+msgid "Weather"
+msgstr "Eguraldia"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Herri bateko eguraldia, Open-Meteo.com zerbitzutik. Zerbitzu horrek herria eta zure Interneteko helbidea ikusten ditu. Doakoa da erabilera pribaturako."
+
+msgid "Town"
+msgstr "Herria"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fahrenheit graduak"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Aukeratu herri bat hedapen honen ezarpenetan"
+
+msgid "Clear sky"
+msgstr "Zeru garbia"
+
+msgid "Partly cloudy"
+msgstr "Hodei gutxi"
+
+msgid "Cloudy"
+msgstr "Hodeitsu"
+
+msgid "Fog"
+msgstr "Lainoa"
+
+msgid "Rain"
+msgstr "Euria"
+
+msgid "Snow"
+msgstr "Elurra"
+
+msgid "Thunderstorm"
+msgstr "Ekaitza"
+
+msgid "Wind"
+msgstr "Haizea"
+
+msgid "Humidity"
+msgstr "Hezetasuna"
+
+msgid "Breaks"
+msgstr "Atsedenaldiak"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Zutitzeko eta pantailatik begirada kentzeko gogorarazten dizu"
+
+msgid "Time between breaks"
+msgstr "Atsedenaldien arteko denbora"
+
+msgid "Time for a break"
+msgstr "Atseden hartzeko ordua"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Zutitu, luzatu gorputza eta begiratu urrutira."
+
+msgid "I had a break"
+msgstr "Atseden hartu dut"
+
+msgid "World time"
+msgstr "Munduko ordua"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Beste herri batzuetako ordua. Bilaketak ere ezagutzen du: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Herriak, komaz bereizita"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Bertsio berriak gehiago eskatzen du. Desaktibatuta egongo da zuk baimendu arte."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Ordenagailu honek ezin du gune itxirik sortu; beraz, Plumoraren hedapenak bakarrik exekutatzen dira. bubblewrap programa falta da, edo ezin du funtzionatu."
+
+msgid "It was not installed"
+msgstr "Ez da instalatu"
+
+msgid "Allow and turn on"
+msgstr "Baimendu eta aktibatu"
+
+msgid "Turn off"
+msgstr "Desaktibatu"
+
+msgid "This link leads out of your visible folders"
+msgstr "Esteka honek zure karpeta ikusgaietatik kanpora darama"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Aldatu izena fitxategi honi lehenbizi. Izena hondatuta dago"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Izen hau duen beste hedapen bat badago hemen. Jatorria:"
+
+msgid "Replace it"
+msgstr "Ordeztu"
+
+msgid "Lock screen"
+msgstr "Blokeo-pantaila"
+
+msgid "Screensaver"
+msgstr "Pantaila-babeslea"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ordenagailua une batez inork erabiltzen ez duenean agertzen da. Tekla batek edo erakusleak amaitzen du."
+
+msgid "Folder with the pictures"
+msgstr "Irudien karpeta"
+
+msgid "Unlocks without a password within"
+msgstr "Pasahitzik gabe desblokeatzeko epea"
+
+msgid "Digits"
+msgstr "Digituak"
+
+msgid "Hands"
+msgstr "Orratzak"
+
+msgid "Size of the clock"
+msgstr "Erlojuaren tamaina"
+
+msgid "Clock with seconds"
+msgstr "Erlojua segundoekin"
+
+msgid "Date below the clock"
+msgstr "Data erlojuaren azpian"
+
+msgid "Note for others"
+msgstr "Oharra besteentzat"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Edonork irakur dezake pantaila blokeatuta dagoen bitartean; adibidez, «Hiruretan itzuliko naiz»."
+
+msgid "Blurred wallpaper"
+msgstr "Horma-paper lausotua"
+
+msgid "What plays, with its buttons"
+msgstr "Entzuten ari dena, bere botoiekin"
+
+msgid "How many messages have come"
+msgstr "Zenbat mezu iritsi diren"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Esekitzeko eta itzaltzeko botoiak"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Erabili blokeo-pantaila zaharra (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Pantaila ez dago blokeatuta"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Ezin izan da blokeo-pantailarik abiarazi. Amaitu saioa ordenagailua utzi aurretik."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Kontu hau iraungi da. Galdetu ordenagailuaren arduradunari."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Ezin da pasahitza orain egiaztatu. Saiatu berriro."
+
+msgid "Switch person"
+msgstr "Aldatu pertsona"
+
+msgid "Press again"
+msgstr "Sakatu berriro"
+
+msgid "Mute"
+msgstr "Mututu"
+
+msgid "Shuffle"
+msgstr "Nahasi"
+
+msgid "Repeat"
+msgstr "Errepikatu"
+
+msgid "The screen is unlocked"
+msgstr "Pantaila desblokeatuta dago"
+
+msgid "It did not work: {}"
+msgstr "Huts egin du: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Honek Undora OS osoa behar du, «undora» paketea. Hemen mahaigaina bakarrik dago instalatuta."
+
+msgid "Install"
+msgstr "Instalatu"
+
+msgid "Installing {} …"
+msgstr "{} instalatzen …"
+
+msgid "{} is ready"
+msgstr "{} prest dago"
+
+msgid "There is no network"
+msgstr "Ez dago sarerik"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Hautatu testua lehenbizi, eta sakatu teklak berriro"
+
+msgid "Text copied"
+msgstr "Testua kopiatuta"
+
+msgid "Nothing was copied yet"
+msgstr "Oraindik ez da ezer kopiatu"
+
+msgid "No text was found there"
+msgstr "Ez da testurik aurkitu hor"
+
+msgid "Color copied"
+msgstr "Kolorea kopiatuta"
+
+msgid "Picture saved and copied"
+msgstr "Irudia gordeta eta kopiatuta"
+
+msgid "Recording saved"
+msgstr "Grabazioa gordeta"
+
+msgid "Send to a phone"
+msgstr "Bidali telefono batera"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Eskaneatu hau telefonoaren kamerarekin"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Biek sare berean egon behar dute. Behin bakarrik balio du, 10 minutuz."
+
+msgid "“{}” was sent"
+msgstr "«{}» bidali da"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» Windowserako programa bat da. Undorak horietako asko ireki ditzake Wine erabiliz, eta horrek 1 GB inguru behar du.\n\nIreki konfiantzazko pertsonen programak bakarrik."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Hizkuntza honetan idazteko beste programa bat behar da: {}. Instalatu?"
+
+msgid "Undora tools"
+msgstr "Undoraren tresnak"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Aukeratu pasahitz berria. Ondoren, sistemak zaharra eskatuko du."
+
+msgid "The password is changed"
+msgstr "Pasahitza aldatu da"
+
+msgid "The same again"
+msgstr "Bera berriro"
+
+msgid "The two passwords are not the same"
+msgstr "Bi pasahitzak ez dira berdinak"
+
+msgid "Continue"
+msgstr "Jarraitu"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Ez dago Interneteko konexiorik. Konektatu ordenagailua, eta saiatu berriro."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Diskoa beteta dago. Ezabatu behar ez dituzun fitxategiak, eta saiatu berriro."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Beste instalazio edo eguneraketa bat martxan dago oraindik. Saiatu berriro minutu batzuk barru."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Ezin izan da diskoa irakurri edo idatzi. Konektatu berriro, eta saiatu beste behin."
+
+msgid "What the system says"
+msgstr "Sistemak dioena"
+
+msgid "Choose a password first"
+msgstr "Aukeratu pasahitz bat lehenbizi"
+
+msgid "A picture that is there already"
+msgstr "Lehendik dagoen irudi bat"
+
+msgid "Take one with the camera"
+msgstr "Atera bat kamerarekin"
+
+msgid "Look into the camera…"
+msgstr "Begiratu kamerara…"
+
+msgid "Once more"
+msgstr "Beste behin"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "«Orca» pantaila-irakurleak pantailan dagoena ozen irakurtzen du. Oraindik ez dago instalatuta. Instalatu?"
