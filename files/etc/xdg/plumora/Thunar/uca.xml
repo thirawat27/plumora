@@ -68,6 +68,7 @@
 	<name xml:lang="be">Адкрыць тэрмінал тут</name>
 	<name xml:lang="am">ተርሚናል እዚህ ክፈት</name>
 	<name xml:lang="ast">Abrir un terminal equí</name>
+	<name xml:lang="cy">Agor terfynell yma</name>
 	<name xml:lang="br">Digeriñ un dermenell amañ</name>
 	<name xml:lang="ckb">لێرە تێرمیناڵێک بکەرەوە</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
@@ -147,6 +148,7 @@
 	<name xml:lang="be">Ранейшыя версіі</name>
 	<name xml:lang="am">የቀድሞ ስሪቶች</name>
 	<name xml:lang="ast">Versiones anteriores</name>
+	<name xml:lang="cy">Fersiynau cynharach</name>
 	<name xml:lang="br">Stummoù koshoc’h</name>
 	<name xml:lang="ckb">وەشانە پێشووترەکان</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
@@ -230,6 +232,7 @@
 	<name xml:lang="be">Адправіць на тэлефон</name>
 	<name xml:lang="am">ወደ ስልክ ላክ</name>
 	<name xml:lang="ast">Unviar a un teléfonu</name>
+	<name xml:lang="cy">Anfon i ffôn</name>
 	<name xml:lang="br">Kas d’ur pellgomz</name>
 	<name xml:lang="ckb">ناردن بۆ مۆبایل</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
