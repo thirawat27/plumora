@@ -6,9 +6,13 @@ here=$(dirname "$(readlink -f "$0")")
 mkdir -p "$1"
 grep -v '^#' "$here/sources" | while read -r folder file sum _; do
     # Debian deletes a version some time after there is a newer one; its archive keeps all of them.
-    for place in https://deb.debian.org/debian https://snapshot.debian.org/archive/debian/20261226T000000Z; do
-        ! curl --fail --silent --show-error --location --retry 2 --output "$1/$file" \
-            "$place/pool/main/$folder/$file" || break
+    case $folder in
+    https://*) places=$folder ;;
+    *) places="https://deb.debian.org/debian/pool/main/$folder/$file
+        https://snapshot.debian.org/archive/debian/20261226T000000Z/pool/main/$folder/$file" ;;
+    esac
+    for place in $places; do
+        ! curl --fail --silent --show-error --location --retry 2 --output "$1/$file" "$place" || break
     done
     echo "$sum  $1/$file" | sha256sum --check --quiet
 done
