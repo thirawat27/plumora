@@ -79,6 +79,15 @@ impl Shell {
                 let modes = screen.modes.iter();
                 modes.map(|mode| Choice::new(mode.name(), Some(*mode) == screen.mode)).collect()
             }),
+            Act::ColorProfile => {
+                let now = self.profile_of_screen();
+                let none = Choice::new(self.name(Word::Nothing), now.is_none());
+                let all = own.profiles.iter().map(|file| {
+                    let folder = file.parent().unwrap_or(file).display().to_string();
+                    Choice::new(system::name_of_profile(file), Some(file) == now).with(Look::None, folder)
+                });
+                std::iter::once(none).chain(all).collect()
+            }
             Act::TouchScreen | Act::PenScreen => {
                 let screens = self.screens_for(act).into_iter();
                 screens

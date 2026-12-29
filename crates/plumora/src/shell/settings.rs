@@ -203,6 +203,7 @@ pub enum Act {
     ScreenReader,
     UseScreen,
     Mode,
+    ColorProfile,
     Scale,
     Turn,
     Order,
@@ -514,6 +515,9 @@ pub(super) struct Settings {
     /// The list, the language and the screen for which the choices were put together.
     pub(super) listed: Option<(Act, usize, usize)>,
     screens: Vec<Screen>,
+    /// The color profiles that there are, and which screen has which.
+    profiles: Vec<PathBuf>,
+    chosen_profiles: Vec<(String, PathBuf)>,
     /// The scale that the hand is choosing.
     scale: Option<u32>,
     /// What waits until the hand rests.
@@ -768,6 +772,7 @@ impl Shell {
         }
         self.name(match act {
             Act::Mode => Word::Resolution,
+            Act::ColorProfile => Word::ColorProfile,
             Act::Output => Word::PlayOn,
             Act::Input => Word::ListenWith,
             Act::Zone => Word::TimeZone,

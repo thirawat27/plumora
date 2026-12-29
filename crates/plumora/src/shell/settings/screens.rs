@@ -46,6 +46,24 @@ impl Shell {
         }
     }
 
+    /// The file from which the color profile of the screen comes that is changed.
+    pub(super) fn profile_of_screen(&self) -> Option<&PathBuf> {
+        let own = &self.settings;
+        let name = &own.screens.get(own.screen)?.name;
+        own.chosen_profiles.iter().find(|(screen, _)| screen == name).map(|(_, file)| file)
+    }
+
+    pub(super) fn choose_profile(&mut self, index: Option<usize>) {
+        let own = &self.settings;
+        let Some(screen) = own.screens.get(own.screen).map(|screen| screen.name.clone()) else { return };
+        let file = index.and_then(|index| own.profiles.get(index).cloned());
+        let work = move || system::choose_profile(&screen, file.as_deref());
+        self.worker.change("profiles", work, |shell, chosen| match chosen {
+            Ok(chosen) => (shell.settings.chosen_profiles, shell.settings.listed) = (chosen, None),
+            Err(error) => eprintln!("the color profile stays as it was: {error}"),
+        });
+    }
+
     pub(super) fn change_screen(&mut self, change: impl FnOnce(&mut Screen)) {
         let before = self.settings.screens.clone();
         let Some(screen) = self.settings.screens.get_mut(self.settings.screen) else { return };

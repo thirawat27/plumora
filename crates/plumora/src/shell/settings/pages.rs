@@ -397,6 +397,12 @@ impl Shell {
                 }
             }
             card(rows, None);
+            if screen.on {
+                let now = self.profile_of_screen();
+                let now = now.map_or_else(|| self.name(Word::Nothing), |file| system::name_of_profile(file));
+                let row = Row::List(self.name(Word::ColorProfile), now, Act::ColorProfile);
+                card(vec![row], Some(Word::ColorProfileNote));
+            }
         }
         let mut rows = Vec::new();
         if own.screens.iter().filter(|screen| screen.on).count() > 1 {

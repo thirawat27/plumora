@@ -78,8 +78,11 @@ impl Shell {
             }
             Page::Display | Page::Pen => {
                 own.hands = Hands::read();
-                let ask = || (system::screens(), is_running("wl-mirror"));
-                return asked(self, page, ask, |shell, (screens, mirrors)| {
+                let ask = || {
+                    let profiles = (system::profiles(), system::chosen_profiles());
+                    (system::screens(), is_running("wl-mirror"), profiles)
+                };
+                return asked(self, page, ask, |shell, (screens, mirrors, profiles)| {
                     let own = &mut shell.settings;
                     // While somebody tries something, only that counts.
                     if own.before.is_none() {
@@ -87,6 +90,7 @@ impl Shell {
                         own.screen = own.screen.min(own.screens.len().saturating_sub(1));
                     }
                     own.mirrors = mirrors;
+                    (own.profiles, own.chosen_profiles) = profiles;
                 });
             }
             Page::Sound => {
