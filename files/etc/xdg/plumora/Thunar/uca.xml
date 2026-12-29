@@ -64,6 +64,7 @@
 	<name xml:lang="te">ఇక్కడ టెర్మినల్ తెరువు</name>
 	<name xml:lang="ur">یہاں ٹرمینل کھولیں</name>
 	<name xml:lang="uz">Terminalni shu yerda ochish</name>
+	<name xml:lang="sq">Hap një terminal këtu</name>
 	<name xml:lang="mk">Отвори терминал тука</name>
 	<name xml:lang="bs">Otvori terminal ovdje</name>
 	<name xml:lang="be">Адкрыць тэрмінал тут</name>
@@ -162,6 +163,7 @@
 	<name xml:lang="te">మునుపటి వెర్షన్‌లు</name>
 	<name xml:lang="ur">پرانے ورژن</name>
 	<name xml:lang="uz">Avvalgi versiyalar</name>
+	<name xml:lang="sq">Versionet e mëparshme</name>
 	<name xml:lang="mk">Претходни верзии</name>
 	<name xml:lang="bs">Ranije verzije</name>
 	<name xml:lang="be">Ранейшыя версіі</name>
@@ -264,6 +266,7 @@
 	<name xml:lang="te">ఫోన్‌కు పంపు</name>
 	<name xml:lang="ur">فون پر بھیجیں</name>
 	<name xml:lang="uz">Telefonga yuborish</name>
+	<name xml:lang="sq">Dërgo në telefon</name>
 	<name xml:lang="mk">Прати на телефон</name>
 	<name xml:lang="bs">Pošalji na telefon</name>
 	<name xml:lang="be">Адправіць на тэлефон</name>
