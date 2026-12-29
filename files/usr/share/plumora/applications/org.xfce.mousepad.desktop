@@ -99,6 +99,7 @@ Name[bho]=टेक्स्ट एडिटर
 Name[an]=Editor de texto
 Name[fur]=Editôr di test
 Name[crh]=Metin muarriri
+Name[hsb]=Tekstowy editor
 Name[dsb]=Tekstowy editor
 Icon=org.xfce.mousepad
 Exec=mousepad

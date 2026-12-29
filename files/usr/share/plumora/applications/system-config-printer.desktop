@@ -99,6 +99,7 @@ Name[bho]=प्रिंटर
 Name[an]=Impresoras
 Name[fur]=Stampants
 Name[crh]=Printerler
+Name[hsb]=Ćišćaki
 Name[dsb]=Śišćaki
 Icon=printer
 Exec=system-config-printer

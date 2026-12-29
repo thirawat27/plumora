@@ -99,6 +99,7 @@ Name[bho]=ब्लूटूथ डिवाइस
 Name[an]=Dispositivos Bluetooth
 Name[fur]=Dispositîfs Bluetooth
 Name[crh]=Bluetooth cihazları
+Name[hsb]=Graty Bluetooth
 Name[dsb]=Rědy Bluetooth
 Icon=blueman
 Exec=blueman-manager

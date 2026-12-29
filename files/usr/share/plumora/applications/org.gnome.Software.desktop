@@ -99,6 +99,7 @@ Name[bho]=स्टोर
 Name[an]=Botiga
 Name[fur]=Buteghe
 Name[crh]=Tükân
+Name[hsb]=Wobchod
 Name[dsb]=Wobchod
 Icon=org.gnome.Software
 Exec=gnome-software

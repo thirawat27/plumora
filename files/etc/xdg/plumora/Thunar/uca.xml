@@ -101,6 +101,7 @@
 	<name xml:lang="an">Ubrir un terminal aquí</name>
 	<name xml:lang="fur">Vierç un terminâl achì</name>
 	<name xml:lang="crh">Mında terminal aç</name>
+	<name xml:lang="hsb">Terminal tu wočinić</name>
 	<name xml:lang="dsb">Terminal how wócyniś</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -211,6 +212,7 @@
 	<name xml:lang="an">Versions anteriors</name>
 	<name xml:lang="fur">Versions precedentis</name>
 	<name xml:lang="crh">Evelki versiyalar</name>
+	<name xml:lang="hsb">Zašłe wersije</name>
 	<name xml:lang="dsb">Pjerwjejšne wersije</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -325,6 +327,7 @@
 	<name xml:lang="an">Ninviar ta un telefono</name>
 	<name xml:lang="fur">Mande a un telefon</name>
 	<name xml:lang="crh">Telefonğa yiber</name>
+	<name xml:lang="hsb">Na telefon pósłać</name>
 	<name xml:lang="dsb">Na telefon pósłaś</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

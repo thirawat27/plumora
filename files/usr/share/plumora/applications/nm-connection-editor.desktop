@@ -99,6 +99,7 @@ Name[bho]=नेटवर्क
 Name[an]=Ret
 Name[fur]=Rêt
 Name[crh]=Ağ
+Name[hsb]=Syć
 Name[dsb]=Seś
 Icon=preferences-system-network
 Exec=nm-connection-editor

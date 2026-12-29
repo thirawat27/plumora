@@ -99,6 +99,7 @@ Name[bho]=स्कैनर
 Name[an]=Escáner
 Name[fur]=Scanner
 Name[crh]=Skaner
+Name[hsb]=Skener
 Name[dsb]=Scanner
 Icon=org.gnome.SimpleScan
 Exec=simple-scan

@@ -99,6 +99,7 @@ Name[bho]=आवाज
 Name[an]=Soniu
 Name[fur]=Sun
 Name[crh]=Davuş
+Name[hsb]=Zwuk
 Name[dsb]=Zuk
 Icon=multimedia-volume-control
 Exec=pavucontrol
