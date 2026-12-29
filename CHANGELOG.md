@@ -18,6 +18,8 @@ The release on GitHub takes its text from the section with the same version. Bef
 - **Package sources** for apt, dnf, zypper and pacman with signed lists, so that new versions come with all other updates. They begin
   with the first release for which the owner has set the key
 - The packages of Fedora and openSUSE bring the letters of Ethiopia and Odisha
+- labwc 0.20.4 and wlroots 0.20.3. Programs on a workspace that no screen shows can rest, and labwc no longer ends when a screen is
+  turned off in the wrong moment
 - All libraries are the newest ones
 
 ## 0.2.2
