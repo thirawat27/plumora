@@ -37,9 +37,9 @@ impl Places {
         let mut rest = text;
         while let Some((head, after)) = rest.split_once('\n') {
             let end =
-                after.lines().take_while(|line| !line.starts_with("= ")).map(|line| line.len() + 1).sum();
-            let (cells, next) = after.split_at(after.len().min(end));
-            let size = head.strip_prefix("= ").and_then(|size| size.split_once('x'));
+                after.split_inclusive('\n').take_while(|line| !line.starts_with("= ")).map(str::len).sum();
+            let (cells, next) = after.split_at(end);
+            let size = head.trim_end().strip_prefix("= ").and_then(|size| size.split_once('x'));
             let size = size.and_then(|(x, y)| Some((x.parse().ok()?, y.parse().ok()?)));
             all.extend(size.map(|size| (size, read_cells(cells))));
             rest = next;
@@ -195,5 +195,16 @@ mod tests {
         assert_eq!(arrange_all(&["x", "y", "z"], &HashMap::new(), (2, 2), &clock).0[2], Some((1, 0)));
         let (cells, more) = arrange_all(&["w", "x", "y", "z"], &HashMap::new(), (2, 2), &clock);
         assert_eq!((cells, more), (vec![Some((0, 0)), Some((0, 1)), None, None], Some((1, 0))));
+    }
+
+    #[test]
+    fn a_file_with_the_ends_of_windows_is_read_too() {
+        let text = "= 1920x1026\r\n0 0 a\r\n0 1 b\r\n= 800x600\r\n2 3 a\r\n";
+        let there = Places::read(text).0;
+        assert_eq!(
+            there.iter().map(|(size, cells)| (*size, cells.len())).collect::<Vec<_>>(),
+            [((1920, 1026), 2), ((800, 600), 1)]
+        );
+        assert_eq!(there[1].1.get("a"), Some(&(2, 3)));
     }
 }
