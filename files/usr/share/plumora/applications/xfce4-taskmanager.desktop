@@ -72,6 +72,7 @@ Name[cy]=Rheolwr Tasgau
 Name[br]=Merour Trevelloù
 Name[ckb]=بەڕێوەبەری کارەکان
 Name[af]=Taakbestuurder
+Name[fy]=Taakbehear
 Name[eo]=Taskadministrilo
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

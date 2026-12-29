@@ -72,6 +72,7 @@ Name[cy]=Dyfeisiau Bluetooth
 Name[br]=Trobarzhelloù Bluetooth
 Name[ckb]=ئامێرەکانی Bluetooth
 Name[af]=Bluetooth-toestelle
+Name[fy]=Bluetooth-apparaten
 Name[eo]=Bluetooth-aparatoj
 Icon=blueman
 Exec=blueman-manager

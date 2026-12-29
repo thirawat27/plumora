@@ -72,6 +72,7 @@ Name[cy]=Golygydd Testun
 Name[br]=Aozer Testennoù
 Name[ckb]=دەستکاریکەری دەق
 Name[af]=Teksredigeerder
+Name[fy]=Tekstbewurker
 Name[eo]=Tekstredaktilo
 Icon=org.xfce.mousepad
 Exec=mousepad

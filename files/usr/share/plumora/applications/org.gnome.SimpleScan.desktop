@@ -72,6 +72,7 @@ Name[cy]=Sganiwr
 Name[br]=Skanner
 Name[ckb]=سکانەر
 Name[af]=Skandeerder
+Name[fy]=Scanner
 Name[eo]=Skanilo
 Icon=org.gnome.SimpleScan
 Exec=simple-scan

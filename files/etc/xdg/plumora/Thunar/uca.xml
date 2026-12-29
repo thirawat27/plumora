@@ -74,6 +74,7 @@
 	<name xml:lang="br">Digeriñ un dermenell amañ</name>
 	<name xml:lang="ckb">لێرە تێرمیناڵێک بکەرەوە</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
+	<name xml:lang="fy">Hjir in terminal iepenje</name>
 	<name xml:lang="eo">Malfermi terminalon ĉi tie</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -157,6 +158,7 @@
 	<name xml:lang="br">Stummoù koshoc’h</name>
 	<name xml:lang="ckb">وەشانە پێشووترەکان</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
+	<name xml:lang="fy">Eardere ferzjes</name>
 	<name xml:lang="eo">Pli fruaj versioj</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -244,6 +246,7 @@
 	<name xml:lang="br">Kas d’ur pellgomz</name>
 	<name xml:lang="ckb">ناردن بۆ مۆبایل</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
+	<name xml:lang="fy">Nei in tillefoan stjoere</name>
 	<name xml:lang="eo">Sendi al telefono</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

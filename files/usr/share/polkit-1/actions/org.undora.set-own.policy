@@ -77,6 +77,7 @@
     <message xml:lang="br">Enankit ho ker-tremen a-vremañ evit kemmañ ho kont</message>
     <message xml:lang="ckb">بۆ گۆڕینی هەژمارەکەتان وشەی نهێنیی ئێستاتان بنووسن</message>
     <message xml:lang="af">Voer u huidige wagwoord in om u rekening te verander</message>
+    <message xml:lang="fy">Fier jo hjoeddeistige wachtwurd yn om jo account te wizigjen</message>
     <message xml:lang="eo">Enigu vian nunan pasvorton por ŝanĝi vian konton</message>
     <defaults>
       <allow_any>no</allow_any>

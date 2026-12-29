@@ -72,6 +72,7 @@ Name[cy]=Archifau
 Name[br]=Dielloù
 Name[ckb]=ئەرشیڤەکان
 Name[af]=Argiewe
+Name[fy]=Argiven
 Name[eo]=Arkivoj
 Icon=org.gnome.FileRoller
 Exec=file-roller

@@ -72,6 +72,7 @@ Name[cy]=Argraffyddion
 Name[br]=Moullerezioù
 Name[ckb]=چاپکەرەکان
 Name[af]=Drukkers
+Name[fy]=Printers
 Name[eo]=Printiloj
 Icon=printer
 Exec=system-config-printer
