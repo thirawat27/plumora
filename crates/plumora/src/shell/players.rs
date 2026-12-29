@@ -17,6 +17,8 @@ const LINE: f32 = 36.0;
 /// How large the cover is, and how large its picture, for screens with small points.
 const COVER: f32 = 44.0;
 const PIXELS: u32 = 132;
+/// How the names of these pictures begin.
+const COVERS: &str = "undora-cover-";
 /// What one step of the wheel moves, in microseconds.
 const STEP: i64 = 5_000_000;
 
@@ -83,7 +85,10 @@ impl Song {
             length: time(song("mpris:length")),
             position: time(get("Position")),
             since: Instant::now(),
-            track: text(song("mpris:trackid")),
+            // It becomes a word of a command, where only a path of the bus belongs.
+            track: Some(text(song("mpris:trackid")))
+                .filter(|track| track.starts_with('/'))
+                .unwrap_or_default(),
             cover: text(song("mpris:artUrl")),
             can_seek: get("CanSeek") == true,
             shuffles: get("Shuffle").as_bool(),
@@ -114,7 +119,7 @@ pub(super) struct Players {
     /// Whether the card is large although the screen is low.
     is_open: bool,
     /// The address of a cover, and its picture once there is one.
-    cover: (String, Option<PathBuf>),
+    pub(super) cover: (String, Option<PathBuf>),
     ears: Option<Arc<Mutex<Ears>>>,
     asked: Option<Instant>,
     /// How far the wheel has turned since the last step.
@@ -219,19 +224,24 @@ impl Shell {
         }
         self.players.cover.0.clone_from(&address);
         let Some(file) = file_path(&address) else {
-            self.players.cover.1 = None;
-            return;
+            // That of the song before can still be on its way.
+            self.worker.forget("cover");
+            return self.take_cover(None);
         };
-        self.worker.ask(
-            "cover",
-            move || small_cover(&file),
-            |shell, picture| {
-                let before = std::mem::replace(&mut shell.players.cover.1, picture);
-                if let Some(before) = before.filter(|before| Some(before) != shell.players.cover.1.as_ref()) {
-                    _ = std::fs::remove_file(before);
-                }
-            },
-        );
+        self.worker.ask("cover", move || small_cover(&file), Self::take_cover);
+    }
+
+    fn take_cover(&mut self, picture: Option<PathBuf>) {
+        let before = std::mem::replace(&mut self.players.cover.1, picture);
+        let now = self.players.cover.1.as_deref();
+        // Those that came too late were never shown, and nobody else takes them away.
+        let folder =
+            std::env::var_os("XDG_RUNTIME_DIR").and_then(|folder| Path::new(&folder).read_dir().ok());
+        let is_cover = |name: &std::ffi::OsStr| name.as_encoded_bytes().starts_with(COVERS.as_bytes());
+        let late = folder.into_iter().flatten().flatten().filter(|entry| is_cover(&entry.file_name()));
+        for old in late.map(|entry| entry.path()).chain(before).filter(|old| Some(old.as_path()) != now) {
+            _ = std::fs::remove_file(old);
+        }
     }
 
     /// How high the card is.
@@ -462,7 +472,7 @@ fn small_cover(file: &Path) -> Option<PathBuf> {
     let mut key = DefaultHasher::new();
     (file, about.modified().ok()).hash(&mut key);
     let folder = PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?);
-    let picture = folder.join(format!("undora-cover-{:016x}.png", key.finish()));
+    let picture = folder.join(format!("{COVERS}{:016x}.png", key.finish()));
     let mut child = Command::new("rsvg-convert")
         .arg("--unlimited")
         .stdin(Stdio::piped())
@@ -551,5 +561,31 @@ mod tests {
     fn a_player_is_known_by_the_name_of_its_program() {
         assert_eq!(short_name("org.mpris.MediaPlayer2.firefox.instance_1_23"), "firefox");
         assert_eq!(short_name("org.mpris.MediaPlayer2."), "");
+    }
+
+    #[test]
+    fn a_cover_goes_with_its_song() {
+        let file = std::env::temp_dir().join(format!("undora-cover-test-{}.png", std::process::id()));
+        std::fs::write(&file, "x").unwrap();
+        let mut shell = Shell::default();
+        shell.players.cover = ("file:///a.png".to_string(), Some(file.clone()));
+        shell.players.song.cover = "https://a.example/b.png".to_string();
+        // The small picture of the song before can still be on its way.
+        shell.worker.ask("cover", || (), |shell, ()| shell.players.cover.1 = Some("/late".into()));
+        shell.follow_cover();
+        while shell.worker.is_busy("cover") {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        shell.hear();
+        assert!(!shell.has_cover() && !file.exists());
+    }
+
+    #[test]
+    fn the_card_is_drawn_again_for_another_cover() {
+        let mut shell = Shell::default();
+        shell.players.cover.1 = Some("/a.png".into());
+        let before = shell.media_face();
+        shell.players.cover.1 = Some("/b.png".into());
+        assert_ne!(shell.media_face(), before);
     }
 }

@@ -248,7 +248,7 @@ impl Shell {
 
     /// All that the card shows.
     pub(super) fn media_face(&self) -> String {
-        format!("{:?}, {}", self.media.player, self.has_cover())
+        format!("{:?}, {:?}", self.media.player, self.players.cover.1)
     }
 
     pub(super) fn hear_player(&mut self, player: Option<Player>) {
