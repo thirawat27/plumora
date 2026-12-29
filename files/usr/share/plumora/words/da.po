@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: da\n"
 
+msgid "Use this computer from another one"
+msgstr "Brug denne computer fra en anden"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Opret forbindelse med et VNC-program, der kan kryptere, f.eks. TigerVNC. Slå kun dette til på netværk, du stoler på."
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "User name"
+msgstr "Brugernavn"
+
+msgid "New password"
+msgstr "Ny adgangskode"
+
+msgid "Used from another computer"
+msgstr "Bruges fra en anden computer"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Pakken »wayvnc« er nødvendig til dette."
+
+msgid "Calendar server"
+msgstr "Kalenderserver"
+
+msgid "Address of the server"
+msgstr "Serverens adresse"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Til Nextcloud og andre servere med CalDAV. Nye aftaler kan også gemmes der, og adgangskoden opbevares i din nøglering."
+
+msgid "New appointments go to"
+msgstr "Nye aftaler gemmes i"
+
+msgid "This computer"
+msgstr "Denne computer"
+
+msgid "Change appointment"
+msgstr "Ret aftale"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Denne aftale er i mellemtiden blevet ændret et andet sted."
+
+msgid "Keep mine"
+msgstr "Behold min"
+
+msgid "Keep the other one"
+msgstr "Behold den anden"
+
+msgid "It could not be sent to the server."
+msgstr "Det kunne ikke sendes til serveren."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Serveren, navnet eller adgangskoden er forkert."
+
+msgid "Color profile"
+msgstr "Farveprofil"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "En ICC-profil viser farverne på denne skærm, som de er tænkt. Den gælder fra næste login og ikke sammen med HDR."
+
 msgid "In a row"
 msgstr "På række"
 
@@ -459,6 +519,9 @@ msgstr "Tøm papirkurven efter 30 dage"
 
 msgid "Variable refresh rate"
 msgstr "Variabel opdateringshastighed"
+
+msgid "HDR from the next login"
+msgstr "HDR fra næste login"
 
 msgid "Log me in without a password"
 msgstr "Log mig ind uden adgangskode"
