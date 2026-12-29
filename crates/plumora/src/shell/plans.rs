@@ -276,17 +276,7 @@ impl Shell {
     /// A day in the place of the month: what is on it, and a way to add something.
     pub(super) fn show_open_day(&mut self, ui: &mut Ui, area: Rect, day: i64) {
         let color = ui.surface.text();
-        let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
-        let r = spot(ui, "back", back, false);
-        named(ui, &r, self.say(Word::Back));
-        let turned = self.language.starts_right();
-        ui.painter().icon(
-            back.center(),
-            17.0,
-            if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT },
-            color,
-        );
-        let is_back = r.clicked;
+        let is_back = self.back_button(ui, area);
         let date = Now::at(day * DAY).date(dates::FULL, &self.language);
         let title = self.turn(area, rect(area.min.x + 38.0, area.min.y, area.width() - 80.0, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);

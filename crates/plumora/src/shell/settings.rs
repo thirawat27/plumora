@@ -653,8 +653,7 @@ impl Shell {
             let place = self.turn(body, rect(body.min.x, body.min.y, 34.0, 34.0));
             let r = spot(ui, "back", place, false);
             named(ui, &r, self.say(Word::Back));
-            let way = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
-            ui.painter().icon(place.center(), 18.0, way, color);
+            ui.painter().icon(place.center(), 18.0, self.way_back(), color);
             if r.clicked && !self.leave_open_one() && self.settings.list.take().is_none() {
                 self.turn_to(above.unwrap_or(Page::Look));
             }

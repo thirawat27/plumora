@@ -478,17 +478,7 @@ impl Shell {
 
     pub(super) fn show_energy(&mut self, ui: &mut Ui, area: Rect) {
         let color = ui.surface.text();
-        let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
-        let r = spot(ui, "back", back, false);
-        named(ui, &r, self.say(Word::Back));
-        let turned = self.language.starts_right();
-        ui.painter().icon(
-            back.center(),
-            17.0,
-            if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT },
-            color,
-        );
-        if r.clicked {
+        if self.back_button(ui, area) {
             self.energy.is_open = false;
         }
         let title = self.turn(area, rect(area.min.x + 38.0, area.min.y, area.width() - 110.0, 32.0));

@@ -205,7 +205,7 @@ impl Shell {
         let is_below = matches!(choices, Choices::Desk { list, .. } if *list != List::All);
         if is_below {
             let r = spot(ui, "back", rect(area.min.x, area.min.y, area.width(), 32.0), false);
-            let icon = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
+            let icon = self.way_back();
             let sign = self.turn(area, rect(area.min.x + 12.0, area.min.y, 18.0, 32.0));
             ui.painter().icon(sign.center(), 16.0, icon, quiet);
             named(ui, &r, &name);

@@ -196,12 +196,7 @@ impl Shell {
     /// The list in the place of the calendar, and the way back.
     pub(super) fn show_drives(&mut self, ui: &mut Ui, area: Rect) {
         let color = ui.surface.text();
-        let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
-        let r = spot(ui, "back", back, false);
-        named(ui, &r, self.say(Word::Back));
-        let icon = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
-        ui.painter().icon(back.center(), 17.0, icon, color);
-        if r.clicked {
+        if self.back_button(ui, area) {
             self.drives.is_shown = false;
         }
         let title = self.turn(area, rect(area.min.x + 38.0, area.min.y, area.width() - 80.0, 32.0));
