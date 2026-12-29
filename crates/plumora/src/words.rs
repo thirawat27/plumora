@@ -2053,7 +2053,7 @@ impl Language {
     /// Whether the words of the desktop are read from the right. Without a file with words for it, they are
     /// English in Hebrew.
     pub fn starts_right(&self) -> bool {
-        const FROM_THE_RIGHT: [&str; 9] = ["ar", "ckb", "dv", "fa", "he", "ps", "sd", "ug", "ur"];
+        const FROM_THE_RIGHT: [&str; 10] = ["ar", "ckb", "dv", "fa", "he", "ps", "sd", "ug", "ur", "yi"];
         let is_said = self.more.is_some() || !self.is_foreign();
         is_said && FROM_THE_RIGHT.contains(&self.code())
     }
