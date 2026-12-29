@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: te\n"
 
+msgid "Use this computer from another one"
+msgstr "ఈ కంప్యూటర్‌ను మరొక దాని నుండి ఉపయోగించు"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC వంటి, ఎన్‌క్రిప్ట్ చేయగల VNC ప్రోగ్రామ్‌తో కనెక్ట్ అవ్వండి. మీరు నమ్మే నెట్‌వర్క్‌లలో మాత్రమే దీన్ని ఆన్ చేయండి."
+
+msgid "Address"
+msgstr "చిరునామా"
+
+msgid "User name"
+msgstr "వినియోగదారు పేరు"
+
+msgid "New password"
+msgstr "కొత్త పాస్‌వర్డ్"
+
+msgid "Used from another computer"
+msgstr "మరొక కంప్యూటర్ నుండి ఉపయోగిస్తున్నారు"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "దీనికి “wayvnc” ప్యాకేజీ అవసరం."
+
+msgid "Calendar server"
+msgstr "క్యాలెండర్ సర్వర్"
+
+msgid "Address of the server"
+msgstr "సర్వర్ చిరునామా"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud మరియు CalDAV ఉన్న ఇతర సర్వర్‌ల కోసం. కొత్త అపాయింట్‌మెంట్‌లను కూడా అక్కడ ఉంచవచ్చు, పాస్‌వర్డ్ మీ కీరింగ్‌లో ఉంటుంది."
+
+msgid "New appointments go to"
+msgstr "కొత్త అపాయింట్‌మెంట్‌లను ఉంచే చోటు"
+
+msgid "This computer"
+msgstr "ఈ కంప్యూటర్"
+
+msgid "Change appointment"
+msgstr "అపాయింట్‌మెంట్‌ను మార్చు"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ఈలోగా ఈ అపాయింట్‌మెంట్ మరొక చోట మార్చబడింది."
+
+msgid "Keep mine"
+msgstr "నాది ఉంచు"
+
+msgid "Keep the other one"
+msgstr "మరొకదాన్ని ఉంచు"
+
+msgid "It could not be sent to the server."
+msgstr "దీన్ని సర్వర్‌కు పంపడం సాధ్యం కాలేదు."
+
+msgid "The server, the name or the password is wrong."
+msgstr "సర్వర్, పేరు లేదా పాస్‌వర్డ్ తప్పు."
+
+msgid "Color profile"
+msgstr "రంగు ప్రొఫైల్"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC ప్రొఫైల్ ఈ స్క్రీన్‌పై రంగులను ఉండాల్సిన విధంగా చూపుతుంది. ఇది తదుపరి లాగిన్ నుండి వర్తిస్తుంది, HDRతో కలిసి పనిచేయదు."
+
 msgid "In a row"
 msgstr "ఒకే వరుసలో"
 
@@ -459,6 +519,9 @@ msgstr "30 రోజుల తర్వాత చెత్త తొలగిం
 
 msgid "Variable refresh rate"
 msgstr "మారే రిఫ్రెష్ రేటు"
+
+msgid "HDR from the next login"
+msgstr "తదుపరి లాగిన్ నుండి HDR"
 
 msgid "Log me in without a password"
 msgstr "పాస్‌వర్డ్ లేకుండా లాగిన్"
