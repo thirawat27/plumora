@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: nl\n"
 
+msgid "Use this computer from another one"
+msgstr "Deze computer vanaf een andere gebruiken"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Maak verbinding met een VNC-programma dat kan versleutelen, zoals TigerVNC. Zet dit alleen aan in netwerken die je vertrouwt."
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+msgid "New password"
+msgstr "Nieuw wachtwoord"
+
+msgid "Used from another computer"
+msgstr "Wordt vanaf een andere computer gebruikt"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Hiervoor is het pakket ‘wayvnc’ nodig."
+
+msgid "Calendar server"
+msgstr "Agendaserver"
+
+msgid "Address of the server"
+msgstr "Adres van de server"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Voor Nextcloud en andere servers met CalDAV. Nieuwe afspraken kunnen daar ook heen, en het wachtwoord wordt in je sleutelbos bewaard."
+
+msgid "New appointments go to"
+msgstr "Nieuwe afspraken gaan naar"
+
+msgid "This computer"
+msgstr "Deze computer"
+
+msgid "Change appointment"
+msgstr "Afspraak wijzigen"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Deze afspraak is intussen elders gewijzigd."
+
+msgid "Keep mine"
+msgstr "De mijne behouden"
+
+msgid "Keep the other one"
+msgstr "De andere behouden"
+
+msgid "It could not be sent to the server."
+msgstr "Kon niet naar de server worden verzonden."
+
+msgid "The server, the name or the password is wrong."
+msgstr "De server, de naam of het wachtwoord is onjuist."
+
+msgid "Color profile"
+msgstr "Kleurprofiel"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Een ICC-profiel toont kleuren op dit scherm zoals ze bedoeld zijn. Het geldt vanaf de volgende aanmelding, en niet samen met HDR."
+
 msgid "In a row"
 msgstr "Op een rij"
 
@@ -459,6 +519,9 @@ msgstr "Prullenbak na 30 dagen legen"
 
 msgid "Variable refresh rate"
 msgstr "Variabele verversingssnelheid"
+
+msgid "HDR from the next login"
+msgstr "HDR vanaf de volgende aanmelding"
 
 msgid "Log me in without a password"
 msgstr "Aanmelden zonder wachtwoord"
