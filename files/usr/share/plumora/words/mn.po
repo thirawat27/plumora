@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: mn\n"
 
+msgid "Use this computer from another one"
+msgstr "Энэ компьютерыг өөр компьютероос ашиглах"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC зэрэг шифрлэж чаддаг VNC программаар холбогдоно уу. Үүнийг зөвхөн итгэдэг сүлжээндээ асаагаарай."
+
+msgid "Address"
+msgstr "Хаяг"
+
+msgid "User name"
+msgstr "Хэрэглэгчийн нэр"
+
+msgid "New password"
+msgstr "Шинэ нууц үг"
+
+msgid "Used from another computer"
+msgstr "Өөр компьютероос ашиглаж байна"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Үүнд «wayvnc» багц хэрэгтэй."
+
+msgid "Calendar server"
+msgstr "Хуанлийн сервер"
+
+msgid "Address of the server"
+msgstr "Серверийн хаяг"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud болон CalDAV-тай бусад серверт зориулав. Шинэ уулзалтыг ч тэнд хадгалж болно, нууц үг таны түлхүүрийн багцад хадгалагдана."
+
+msgid "New appointments go to"
+msgstr "Шинэ уулзалт хадгалах газар"
+
+msgid "This computer"
+msgstr "Энэ компьютер"
+
+msgid "Change appointment"
+msgstr "Уулзалтыг өөрчлөх"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Энэ уулзалтыг энэ хооронд өөр газраас өөрчилсөн байна."
+
+msgid "Keep mine"
+msgstr "Минийхийг үлдээх"
+
+msgid "Keep the other one"
+msgstr "Нөгөөг нь үлдээх"
+
+msgid "It could not be sent to the server."
+msgstr "Серверт илгээж чадсангүй."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Сервер, нэр эсвэл нууц үг буруу байна."
+
+msgid "Color profile"
+msgstr "Өнгөний профайл"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC профайл энэ дэлгэц дээр өнгийг байх ёстойгоор нь харуулна. Дараагийн нэвтрэлтээс үйлчлэх бөгөөд HDR-тай хамт ажиллахгүй."
+
 msgid "In a row"
 msgstr "Эгнээгээр"
 
@@ -459,6 +519,9 @@ msgstr "30 хоногийн дараа хогийг устгах"
 
 msgid "Variable refresh rate"
 msgstr "Хувьсах шинэчлэх давтамж"
+
+msgid "HDR from the next login"
+msgstr "Дараагийн нэвтрэлтээс HDR"
 
 msgid "Log me in without a password"
 msgstr "Нууц үггүй нэвтрэх"
