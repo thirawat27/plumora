@@ -20,6 +20,7 @@ use std::os::unix::fs::FileExt;
 use std::os::unix::net::UnixDatagram;
 use std::ptr::NonNull;
 use std::time::{Duration, Instant};
+use wayland_client::backend::{ReadEventsGuard, WaylandError};
 use wayland_client::globals::{GlobalList, GlobalListContents, registry_queue_init};
 use wayland_client::protocol::{
     wl_buffer, wl_callback, wl_compositor, wl_keyboard, wl_output, wl_pointer, wl_region, wl_registry,
@@ -257,17 +258,17 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.rest_things();
         desktop.tidy_up();
         desktop.shell.keep_programs();
-        connection.flush()?;
+        let is_sent = flush(&connection)?;
         let Some(guard) = queue.prepare_read() else { continue };
         let wait = desktop.time_to_rest();
         let ready = {
-            let mut files = vec![PollFd::from_borrowed_fd(guard.connection_fd(), PollFlags::IN)];
+            let mut files = vec![way_out(&guard, is_sent)];
             files.extend(wishes.as_ref().ok().map(|socket| PollFd::new(socket, PollFlags::IN)));
             files.extend(desktop.shell.worker.bell().map(|bell| PollFd::new(bell, PollFlags::IN)));
             files.extend(wake.as_ref().map(|wake| PollFd::new(wake.file(), PollFlags::IN)));
             files.extend(watch.iter().flat_map(Watch::files));
             let ready = match poll(&mut files, wait.as_ref()) {
-                Ok(_) => !files[0].revents().is_empty(),
+                Ok(_) => can_be_read(&files[0]),
                 Err(rustix::io::Errno::INTR) => false,
                 Err(error) => return Err(error.into()),
             };
@@ -281,6 +282,27 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
             drop(guard);
         }
     }
+}
+
+/// Sends what was wished for. A compositor that is busy takes the rest later, which is no failure: says whether
+/// it has everything.
+fn flush(connection: &Connection) -> Result<bool, Box<dyn Error>> {
+    match connection.flush() {
+        Ok(()) => Ok(true),
+        Err(WaylandError::Io(error)) if error.kind() == std::io::ErrorKind::WouldBlock => Ok(false),
+        Err(error) => Err(error.into()),
+    }
+}
+
+/// Waits for what the compositor says, and until it takes more if it does not have everything.
+fn way_out(reading: &ReadEventsGuard, is_sent: bool) -> PollFd<'_> {
+    let wanted = if is_sent { PollFlags::IN } else { PollFlags::IN | PollFlags::OUT };
+    PollFd::from_borrowed_fd(reading.connection_fd(), wanted)
+}
+
+/// Whether there is something to read, or the end. That more can be sent is neither.
+fn can_be_read(file: &PollFd) -> bool {
+    !file.revents().difference(PollFlags::OUT).is_empty()
 }
 
 type Kind = (wgpu::TextureFormat, bool);
@@ -471,6 +493,11 @@ impl Desktop {
         self.shell.forget_screen(screen);
         self.used = self.used.filter(|used| *used != screen);
         self.shell.stage = self.shell.stage.filter(|stage| *stage != screen);
+        // The compositor says it too, but then nobody here knows any more which screen that was.
+        self.windows.values_mut().for_each(|(_, window)| window.screens.retain(|known| *known != screen));
+        self.space_groups.iter_mut().for_each(|group| group.screens.retain(|known| *known != screen));
+        self.list_windows();
+        self.list_spaces();
         self.measure();
     }
 
