@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ta\n"
 
+msgid "Use this computer from another one"
+msgstr "இந்தக் கணினியை வேறொன்றிலிருந்து பயன்படுத்து"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC போன்ற, மறையாக்கம் செய்யக்கூடிய VNC நிரலால் இணையுங்கள். நீங்கள் நம்பும் பிணையங்களில் மட்டும் இதை இயக்குங்கள்."
+
+msgid "Address"
+msgstr "முகவரி"
+
+msgid "User name"
+msgstr "பயனர் பெயர்"
+
+msgid "New password"
+msgstr "புதிய கடவுச்சொல்"
+
+msgid "Used from another computer"
+msgstr "வேறொரு கணினியிலிருந்து பயன்படுத்தப்படுகிறது"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "இதற்கு “wayvnc” தொகுப்பு தேவை."
+
+msgid "Calendar server"
+msgstr "நாட்காட்டி சேவையகம்"
+
+msgid "Address of the server"
+msgstr "சேவையகத்தின் முகவரி"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud மற்றும் CalDAV உள்ள பிற சேவையகங்களுக்கு. புதிய சந்திப்புகளையும் அங்கே சேமிக்கலாம்; கடவுச்சொல் உங்கள் சாவிக்கொத்தில் வைக்கப்படும்."
+
+msgid "New appointments go to"
+msgstr "புதிய சந்திப்புகளைச் சேமிக்குமிடம்"
+
+msgid "This computer"
+msgstr "இந்தக் கணினி"
+
+msgid "Change appointment"
+msgstr "சந்திப்பை மாற்று"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "இதற்கிடையில் இந்தச் சந்திப்பு வேறிடத்தில் மாற்றப்பட்டது."
+
+msgid "Keep mine"
+msgstr "என்னுடையதை வைத்திரு"
+
+msgid "Keep the other one"
+msgstr "மற்றதை வைத்திரு"
+
+msgid "It could not be sent to the server."
+msgstr "இதைச் சேவையகத்துக்கு அனுப்ப முடியவில்லை."
+
+msgid "The server, the name or the password is wrong."
+msgstr "சேவையகம், பெயர் அல்லது கடவுச்சொல் தவறு."
+
+msgid "Color profile"
+msgstr "வண்ணச் சுயவிவரம்"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC சுயவிவரம் இந்தத் திரையில் வண்ணங்களை இருக்க வேண்டியபடி காட்டும். இது அடுத்த உள்நுழைவு முதல் செயல்படும்; HDR உடன் சேர்ந்து இயங்காது."
+
 msgid "In a row"
 msgstr "ஒரே வரிசையில்"
 
@@ -459,6 +519,9 @@ msgstr "30 நாள் கழித்துக் குப்பையை அ
 
 msgid "Variable refresh rate"
 msgstr "மாறும் புதுப்பிப்பு வீதம்"
+
+msgid "HDR from the next login"
+msgstr "அடுத்த உள்நுழைவு முதல் HDR"
 
 msgid "Log me in without a password"
 msgstr "கடவுச்சொல் இன்றி உள்நுழை"
