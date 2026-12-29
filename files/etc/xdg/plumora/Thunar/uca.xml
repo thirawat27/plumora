@@ -67,6 +67,7 @@
 	<name xml:lang="be">Адкрыць тэрмінал тут</name>
 	<name xml:lang="am">ተርሚናል እዚህ ክፈት</name>
 	<name xml:lang="ast">Abrir un terminal equí</name>
+	<name xml:lang="br">Digeriñ un dermenell amañ</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -143,6 +144,7 @@
 	<name xml:lang="be">Ранейшыя версіі</name>
 	<name xml:lang="am">የቀድሞ ስሪቶች</name>
 	<name xml:lang="ast">Versiones anteriores</name>
+	<name xml:lang="br">Stummoù koshoc’h</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -223,6 +225,7 @@
 	<name xml:lang="be">Адправіць на тэлефон</name>
 	<name xml:lang="am">ወደ ስልክ ላክ</name>
 	<name xml:lang="ast">Unviar a un teléfonu</name>
+	<name xml:lang="br">Kas d’ur pellgomz</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

@@ -65,6 +65,7 @@ Name[uz]=Vazifalar menejeri
 Name[be]=Дыспетчар задач
 Name[am]=ተግባር አስተዳዳሪ
 Name[ast]=Xestor de xeres
+Name[br]=Merour Trevelloù
 Name[af]=Taakbestuurder
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

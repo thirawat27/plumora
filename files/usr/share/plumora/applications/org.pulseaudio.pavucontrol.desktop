@@ -65,6 +65,7 @@ Name[uz]=Tovush
 Name[be]=Гук
 Name[am]=ድምፅ
 Name[ast]=Soníu
+Name[br]=Son
 Name[af]=Klank
 Icon=multimedia-volume-control
 Exec=pavucontrol
