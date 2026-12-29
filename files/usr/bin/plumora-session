@@ -80,6 +80,16 @@ draws_3d() {
     return 1
 }
 draws_3d || export WLR_RENDERER="${WLR_RENDERER:-pixman}"
+# HDR is drawn with Vulkan, which not every card can do for labwc. autostart removes this mark, so it is only
+# still there if the last session did not come up with Vulkan: then HDR goes off again, and nobody is locked out.
+style=$HOME/.config/plumora/style tried=${XDG_STATE_HOME:-$HOME/.local/state}/plumora/hdr-tried
+if [ "${1:-}" != login ] && [ -z "${WLR_RENDERER:-}" ] && grep -qx hdr=yes "$style" 2>/dev/null; then
+    if [ -e "$tried" ]; then
+        sed -i 's/^hdr=yes$/hdr=no/' "$style" && rm -f "$tried"
+    elif mkdir -p "${tried%/*}" && : > "$tried"; then
+        export WLR_RENDERER=vulkan
+    fi
+fi
 # Our labwc gives pictures of the windows, and moves and arranges them. Where it cannot start, such as after a
 # change of its libraries, that of the system does the work, without all this.
 newer=/usr/lib/plumora/labwc/bin
