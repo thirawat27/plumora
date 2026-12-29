@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fil\n"
 
+msgid "Use this computer from another one"
+msgstr "Gamitin ang computer na ito mula sa iba"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Kumonekta gamit ang VNC program na kayang mag-encrypt, gaya ng TigerVNC. Buksan lang ito sa mga network na pinagkakatiwalaan mo."
+
+msgid "Address"
+msgstr "Address"
+
+msgid "User name"
+msgstr "Username"
+
+msgid "New password"
+msgstr "Bagong password"
+
+msgid "Used from another computer"
+msgstr "Ginagamit mula sa ibang computer"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Kailangan ang package na “wayvnc” para dito."
+
+msgid "Calendar server"
+msgstr "Server ng kalendaryo"
+
+msgid "Address of the server"
+msgstr "Address ng server"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Para sa Nextcloud at iba pang server na may CalDAV. Puwede ring doon ilagay ang mga bagong tipanan, at itinatago ang password sa keyring mo."
+
+msgid "New appointments go to"
+msgstr "Ilagay ang mga bagong tipanan sa"
+
+msgid "This computer"
+msgstr "Computer na ito"
+
+msgid "Change appointment"
+msgstr "Baguhin ang tipanan"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Samantala, nabago sa ibang lugar ang tipanang ito."
+
+msgid "Keep mine"
+msgstr "Panatilihin ang akin"
+
+msgid "Keep the other one"
+msgstr "Panatilihin ang isa pa"
+
+msgid "It could not be sent to the server."
+msgstr "Hindi ito naipadala sa server."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Mali ang server, ang pangalan o ang password."
+
+msgid "Color profile"
+msgstr "Profile ng kulay"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Ipinapakita ng ICC profile ang mga kulay sa screen na ito ayon sa dapat na itsura. May bisa ito mula sa susunod na pag-login, at hindi kasabay ng HDR."
+
 msgid "In a row"
 msgstr "Nakahilera"
 
@@ -459,6 +519,9 @@ msgstr "Burahin ang trash pagkaraan ng 30 araw"
 
 msgid "Variable refresh rate"
 msgstr "Nagbabagong refresh rate"
+
+msgid "HDR from the next login"
+msgstr "HDR mula sa susunod na pag-login"
 
 msgid "Log me in without a password"
 msgstr "Mag-log in nang walang password"
