@@ -102,6 +102,7 @@
     <message xml:lang="as">এই কম্পিউটাৰ সলনি কৰিবলৈ Undora ক প্ৰশাসকৰ পাছৱৰ্ড লাগে</message>
     <message xml:lang="bho">एह कंप्यूटर में बदलाव खातिर Undora के व्यवस्थापक के पासवर्ड चाहीं</message>
     <message xml:lang="an">Undora necesita a contrasenya d'un administrador ta cambiar iste ordinador</message>
+    <message xml:lang="fur">Undora e à bisugne de password di un aministradôr par cambiâ chest computer</message>
     <message xml:lang="crh">Bu kompyuterni deñiştirmek içün Undora-ğa idareci paroli kerek</message>
     <message xml:lang="dsb">Undora trjeba gronidło administratora, aby toś to licadło změnił</message>
     <defaults>
