@@ -45,9 +45,11 @@ impl Shell {
                 self.find_themes(&[Kind::Icons, Kind::Programs]);
             }
             Page::Language if !self.whole => {
-                self.worker.ask("languages", system::languages, |shell, built| {
-                    if shell.settings.built != built {
-                        (shell.settings.built, shell.settings.listed) = (built, None);
+                let ask = || (system::languages(), system::other_languages());
+                self.worker.ask("languages", ask, |shell, (built, languages)| {
+                    let own = &mut shell.settings;
+                    if (&own.built, &own.languages) != (&built, &languages) {
+                        (own.built, own.languages, own.listed) = (built, languages, None);
                     }
                 });
             }

@@ -15,18 +15,22 @@ const LONGEST: f32 = 240.0;
 const NEVER: f32 = 0.985;
 
 impl Shell {
-    /// First come those of the desktop, then all others of Debian.
+    /// First come those of the desktop, then all others of Debian, or those that this computer has.
     fn choose_language(&mut self, index: usize) {
         let ours = self.own_languages();
-        let Some(index) = ours.get(index).copied() else {
-            if let Some((locale, ..)) = self.settings.languages.get(index - ours.len()) {
-                run(&["undora", "language", "use", locale]);
+        let locale = match ours.get(index) {
+            Some(index) => LANGUAGES[*index].0.to_string(),
+            None => {
+                let Some((locale, ..)) = self.settings.languages.get(index - ours.len()) else { return };
+                if self.whole {
+                    return run(&["undora", "language", "use", locale]);
+                }
+                locale.clone()
             }
-            return;
         };
         self.worker.ask(
             "language",
-            move || Language::new(index),
+            move || Language::from_locale(&locale),
             |shell, language| {
                 shell.language = language;
                 shell.follow_calendar();
