@@ -167,14 +167,7 @@ fn texts_of(id: &str) -> Vec<String> {
 
 /// The texts of the files of a program that a menu can show, as `texts_of`, but without looking for its icon.
 fn plain_texts_of(id: &str) -> Vec<String> {
-    if id.contains('/') {
-        return Vec::new();
-    }
-    let read = |folder: String| {
-        let text = text_in(&file_of(Path::new(&folder), id, DEPTH)?)?;
-        (!is_idle(&folder, &text)).then_some(text)
-    };
-    let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
+    let texts: Vec<String> = files_of(id).into_iter().map(|(_, text)| text).collect();
     if texts.first().is_some_and(|text| is_for_people(text)) { texts } else { Vec::new() }
 }
 
