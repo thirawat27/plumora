@@ -97,7 +97,11 @@ impl Rule {
     /// The starts between two moments, of something that starts for the first time at `first`.
     pub fn starts(&self, first: i64, from: i64, to: i64) -> Vec<i64> {
         let (first_day, time) = (first.div_euclid(DAY), first.rem_euclid(DAY));
-        let last = self.until.map_or(to, |(until, _)| until.saturating_add(1).min(to));
+        // An end in Greenwich can be up to a day later on the clock here. Whoever asks knows both clocks, and takes
+        // away what is too much.
+        let last =
+            |(until, is_greenwich): (i64, bool)| until.saturating_add(if is_greenwich { DAY } else { 1 });
+        let last = self.until.map_or(to, |until| last(until).min(to));
         let mut found = Vec::new();
         let mut count = 0;
         // Whoever counts has to begin at the start.
