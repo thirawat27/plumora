@@ -1,7 +1,7 @@
 //! The pictures that messages bring. Whatever comes, only a small copy of it stays.
 
 use super::wire::Raw;
-use crate::shell::decode_png;
+use crate::shell::{careful_drawer, decode_png};
 use crate::style::{Part, Style, frame};
 use std::fs::{File, OpenOptions};
 use std::io::{Cursor, Read};
@@ -68,8 +68,8 @@ impl Small {
         if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
             return Self::from_png(bytes);
         }
-        let mut program = Command::new("timeout");
-        program.args(["5", "rsvg-convert", "--width", "128", "--height", "128"]);
+        let mut program = careful_drawer(5);
+        program.args(["--width", "128", "--height", "128"]);
         // A photo stands in a drawing, for the same program.
         let photo = frame(path, (SIDE, SIDE), &Style::default(), Part::default()).ok();
         let output = match photo {
