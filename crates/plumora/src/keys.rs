@@ -402,12 +402,15 @@ impl Accents {
     }
 
     fn feed(&self, keys: &Keys, code: u32) -> Fed {
-        use xkbcommon_dl::xkb_compose_status as Status;
+        use xkbcommon_dl::{xkb_compose_feed_result as Result, xkb_compose_status as Status};
         let library = xkbcommon_dl::xkbcommon_compose_handle();
         // SAFETY: both have a state as long as they live.
         unsafe {
             let symbol = (keys.library.xkb_state_key_get_one_sym)(keys.state, code + LATER);
-            (library.xkb_compose_state_feed)(self.state, symbol);
+            // Shift and the like change nothing there: what was joined last still stands in it.
+            if (library.xkb_compose_state_feed)(self.state, symbol) == Result::XKB_COMPOSE_FEED_IGNORED {
+                return Fed::Plain;
+            }
             match (library.xkb_compose_state_get_status)(self.state) {
                 Status::XKB_COMPOSE_COMPOSING | Status::XKB_COMPOSE_CANCELLED => Fed::Waits,
                 Status::XKB_COMPOSE_COMPOSED => Fed::Done,
@@ -601,5 +604,25 @@ mod tests {
         {
             assert!(!is_mark(letter), "{letter:?}");
         }
+    }
+
+    #[test]
+    fn an_accent_is_typed_once_with_its_letter() {
+        let text = "xkb_keymap { xkb_keycodes { include \"evdev+aliases(qwerty)\" }; xkb_types { include \"complete\" };
+            xkb_compat { include \"complete\" }; xkb_symbols { include \"pc+us(intl)\" }; };";
+        let (Some(keys), Some(accents)) = (Keys::new(text.as_bytes()), Accents::of_session()) else {
+            return eprintln!("no xkbcommon or no table of accents here");
+        };
+        let (acute, e, shift) = (40, 18, 42);
+        let typed = |code: u32| {
+            let mut text = [0; 64];
+            let length = keys.text_into(code, Some(&accents), &mut text);
+            String::from_utf8(text[..length].to_vec()).unwrap()
+        };
+        assert_eq!([typed(acute), typed(e)], ["", "é"]);
+        // Shift for the letter after it types nothing, and above all not the last letter again.
+        assert_eq!([typed(shift), typed(e)], ["", "e"]);
+        // An accent also waits while Shift goes down for a capital letter.
+        assert_eq!([typed(acute), typed(shift), typed(e)], ["", "", "é"]);
     }
 }

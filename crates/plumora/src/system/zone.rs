@@ -1,7 +1,7 @@
 //! What a file of a time zone says, as RFC 8536 describes it: when the clocks have changed, and by which rule they
 //! go on. Some systems leave out every change that follows from the rule.
 
-use crate::dates;
+use crate::dates::day_of;
 use std::path::Path;
 
 const DAY: i64 = 86_400;
@@ -36,11 +36,6 @@ enum Day {
     Julian(i64),
     /// From 0, with it.
     Counted(i64),
-}
-
-/// Days since 1970.
-fn day_of(year: i64, month: u32, day: i64) -> i64 {
-    dates::days(year, month, day) - dates::days(1970, 1, 1)
 }
 
 impl Day {

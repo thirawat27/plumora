@@ -100,7 +100,8 @@ impl Shell {
         let (turn, place, parent) = (self.tray.turn, next.menu.place.clone(), next.menu.parent);
         service.follow_menu(Some(place.clone()));
         self.tray.next = Some(next);
-        self.read_lines(service, turn, place, parent);
+        self.tray.is_old = false;
+        self.read_lines(service, turn, place, parent, true);
         self.worker.ask(
             "tray waits",
             || std::thread::sleep(PATIENCE),
@@ -108,20 +109,21 @@ impl Shell {
         );
     }
 
-    fn read_lines(&self, service: Arc<Service>, turn: u64, place: Place, parent: i32) {
+    fn read_lines(&self, service: Arc<Service>, turn: u64, place: Place, parent: i32, opens: bool) {
         self.worker.ask(
             &format!("menu {}{}", place.owner, place.path),
-            move || service.menu(&place, parent),
+            move || service.menu(&place, parent, opens),
             move |shell, lines| shell.take_lines(turn, lines),
         );
     }
 
-    /// The open menu has changed.
+    /// The open menu has changed, or the one that is about to open.
     pub(super) fn read_menu_again(&mut self) {
-        let (Some(service), None) = (self.tray.service.clone(), &self.tray.next) else { return };
+        self.tray.is_old = self.tray.next.is_some();
+        let Some(service) = self.tray.service.clone().filter(|_| !self.tray.is_old) else { return };
         let Some(Level::Menu(menu)) = self.tray.popup.levels.last() else { return };
         self.tray.turn += 1;
-        self.read_lines(service, self.tray.turn, menu.place.clone(), menu.parent);
+        self.read_lines(service, self.tray.turn, menu.place.clone(), menu.parent, false);
     }
 
     /// Shows the menu that was asked for, whether its lines are there or not.
@@ -149,6 +151,14 @@ impl Shell {
             return;
         }
         self.show_next(turn);
+        self.put_lines(lines);
+        // Its program tells a change only once, and waits then until somebody asks again.
+        if self.tray.is_old {
+            self.read_menu_again();
+        }
+    }
+
+    fn put_lines(&mut self, lines: Option<Vec<Line>>) {
         let Some(Level::Menu(menu)) = self.tray.popup.levels.last_mut() else { return };
         // One that hangs for a moment keeps what it has said before.
         if lines.is_none() && matches!(menu.lines, Lines::There(_)) {
@@ -740,5 +750,16 @@ pub mod tests {
         shell.toggle_tray();
         let parts = told::tests::go_through(&mut shell, View::Tray);
         assert!(told::tests::has(&parts, Role::MenuItem, "Chat"));
+    }
+
+    #[test]
+    fn a_change_before_a_menu_opens_is_not_lost() {
+        let mut shell = with_menu(vec![line(1, "a", None)]);
+        let menu = Menu { place: place("/M"), name: "Chat".into(), parent: 0, lines: Lines::Awaited };
+        shell.tray.next = Some(Next { keep: 0, menu, middle: 1000.0, by_key: false });
+        shell.read_menu_again();
+        assert!(shell.tray.is_old && shell.tray.next.is_some());
+        shell.take_lines(0, Some(vec![line(1, "old", None)]));
+        assert!(!shell.tray.is_old && shell.tray.next.is_none());
     }
 }

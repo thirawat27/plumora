@@ -102,7 +102,8 @@ pub fn convert(text: &str, comma: bool) -> Option<String> {
     // More digits than anybody measures with would only be in the way.
     let places = 5 - (result.abs().max(1e-9).log10().floor() as i32).clamp(-6, 5);
     let unit = 10_f64.powi(places);
-    Some(format!("{} {}", number((result * unit).round() / unit), shown(to.names[0])))
+    let result = (result * unit).round() / unit;
+    result.is_finite().then(|| format!("{} {}", number(result), shown(to.names[0])))
 }
 
 /// Degrees and bytes are written with large letters.
@@ -136,6 +137,9 @@ mod tests {
         for (text, answer) in all {
             assert_eq!(convert(text, false).as_deref(), Some(answer), "{text}");
         }
+        // More than a number can be.
+        assert_eq!(convert(&format!("{} km in m", "9".repeat(400)), false), None);
+        assert_eq!(convert(&format!("{} km in m", "9".repeat(307)), false), None);
     }
 
     #[test]

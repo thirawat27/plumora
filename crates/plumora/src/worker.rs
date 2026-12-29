@@ -1,7 +1,7 @@
 //! Work that waits for something else, such as another program, away from the thread that draws.
 
 use crate::shell::Shell;
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::io::{Read, Write};
 use std::os::unix::net::UnixStream;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -13,14 +13,18 @@ type News = Box<dyn FnOnce(&mut Shell) + Send>;
 type Job = Box<dyn FnOnce() + Send>;
 
 /// The work that is about the same thing, one after the other. What waits there while another one is
-/// done gives way to what comes later: of a slider only the newest value counts.
+/// done gives way to what comes later: of a slider only the newest value counts. A change stays.
 #[derive(Default)]
 struct Lane {
     /// How often somebody has asked for something here.
     turn: u64,
     is_busy: bool,
-    waiting: Option<Job>,
+    /// Each with whether it stays when something else comes.
+    waiting: VecDeque<(bool, Job)>,
 }
+
+/// The lane and the turn of news that are always told.
+const ALWAYS: (String, u64) = (String::new(), 0);
 
 type Lanes = Arc<Mutex<HashMap<String, Lane>>>;
 
@@ -55,7 +59,13 @@ pub struct Teller {
 impl Teller {
     /// Says whether the desktop is still there.
     pub fn tell(&self, news: impl FnOnce(&mut Shell) + Send + 'static) -> bool {
-        let is_heard = self.sender.send((String::new(), 0, Box::new(news))).is_ok();
+        let (lane, turn) = ALWAYS;
+        self.send(lane, turn, Box::new(news))
+    }
+
+    fn send(&self, lane: String, turn: u64, news: News) -> bool {
+        let is_heard = self.sender.send((lane, turn, news)).is_ok();
+        // A bell that is full rings already.
         _ = self.button.as_deref().map(|mut button| button.write(&[1]));
         is_heard
     }
@@ -74,19 +84,47 @@ impl Worker {
         work: impl FnOnce() -> T + Send + 'static,
         tell: impl FnOnce(&mut Shell, T) + Send + 'static,
     ) {
+        let turn = {
+            let mut lanes = open(&self.lanes);
+            let known = lanes.entry(lane.to_string()).or_default();
+            known.turn += 1;
+            known.turn
+        };
+        self.begin(lane, false, self.job((lane.to_string(), turn), work, tell));
+    }
+
+    /// Changes something, in the same lane as the questions about it. Each of them is done and told, also if
+    /// more was asked since then: they are not values of one thing.
+    pub fn change<T: Send + 'static>(
+        &self,
+        lane: &str,
+        work: impl FnOnce() -> T + Send + 'static,
+        tell: impl FnOnce(&mut Shell, T) + Send + 'static,
+    ) {
+        self.begin(lane, true, self.job(ALWAYS, work, tell));
+    }
+
+    /// Work that tells its answer.
+    fn job<T: Send + 'static>(
+        &self,
+        (lane, turn): (String, u64),
+        work: impl FnOnce() -> T + Send + 'static,
+        tell: impl FnOnce(&mut Shell, T) + Send + 'static,
+    ) -> Job {
+        let teller = self.teller();
+        Box::new(move || {
+            let answer = work();
+            // The desktop has ended if nobody listens.
+            teller.send(lane, turn, Box::new(move |shell| tell(shell, answer)));
+        })
+    }
+
+    fn begin(&self, lane: &str, stays: bool, job: Job) {
         let mut lanes = open(&self.lanes);
         let known = lanes.entry(lane.to_string()).or_default();
-        known.turn += 1;
-        let (name, turn, sender) = (lane.to_string(), known.turn, self.sender.clone());
-        let button = self.bell.as_ref().map(|(button, _)| button.clone());
-        let job: Job = Box::new(move || {
-            let answer = work();
-            // The desktop has ended if nobody listens. A bell that is full rings already.
-            _ = sender.send((name, turn, Box::new(move |shell| tell(shell, answer))));
-            _ = button.map(|button| (&*button).write(&[1]));
-        });
         if known.is_busy {
-            known.waiting = Some(job);
+            known.waiting.retain(|(stays, _)| *stays);
+            known.waiting.push_back((stays, job));
             return;
         }
         known.is_busy = true;
@@ -98,7 +136,7 @@ impl Worker {
                 _ = catch_unwind(AssertUnwindSafe(job));
                 let mut lanes = open(&lanes);
                 let known = lanes.entry(lane.clone()).or_default();
-                next = known.waiting.take();
+                next = known.waiting.pop_front().map(|(_, job)| job);
                 known.is_busy = next.is_some();
             }
         });
@@ -137,7 +175,6 @@ impl Worker {
             while bell.read(&mut rung).is_ok_and(|count| count == rung.len()) {}
         }
         let lanes = open(&self.lanes);
-        // What comes from a teller has no lane, and is always new.
         let is_new =
             |lane: &str, turn: u64| lane.is_empty() || lanes.get(lane).is_some_and(|lane| lane.turn == turn);
         self.news.try_iter().filter(|(lane, turn, _)| is_new(lane, *turn)).map(|(.., news)| news).collect()
@@ -281,5 +318,25 @@ mod tests {
         wait(&shell.worker, "look");
         shell.hear();
         assert!(bell.read(&mut rung).is_err());
+    }
+
+    #[test]
+    fn a_change_does_not_give_way_to_the_next_one() {
+        let mut shell = Shell::default();
+        let done = Arc::new(Mutex::new(Vec::new()));
+        let (open_gate, gate) = channel::<()>();
+        shell.worker.tell("launcher", move || gate.recv().unwrap());
+        for value in 1..=3 {
+            let list = done.clone();
+            let change = move || list.lock().unwrap().push(value);
+            shell.worker.change("launcher", change, |shell, ()| shell.here += 1);
+            // A question about it comes after it, and only the last one counts.
+            let list = done.clone();
+            shell.worker.tell("launcher", move || list.lock().unwrap().push(value * 10));
+        }
+        open_gate.send(()).unwrap();
+        wait(&shell.worker, "launcher");
+        assert_eq!(*done.lock().unwrap(), [1, 2, 3, 30]);
+        assert!(shell.hear() && shell.here == 3);
     }
 }

@@ -258,7 +258,8 @@ impl Dispatch<session::ExtImageCopyCaptureSessionV1, u32> for Desktop {
                     shot.memory =
                         memory.inspect_err(|error| eprintln!("no picture of a window: {error}")).ok();
                 }
-                if shot.frame.is_none() {
+                // Without memory there is nothing to put one into, and whoever waits for one never rests.
+                if shot.frame.is_none() && shot.memory.is_some() {
                     shot.due = Some(Instant::now());
                 }
             }

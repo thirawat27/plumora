@@ -39,6 +39,8 @@ sh "$here/../labwc/compile" "$work/files" "$work/labwc"
 sh "$here/collect" "$work/root" "$parts/programs" "$parts/desktop" "$parts/sounds" "$parts/cursors" \
     "$parts/wallpapers" "$work/labwc/usr"
 version=$(cat "$parts/version")
+# Foot 1.28 no longer knows the old name of its colors, and that of Ubuntu does not know the new one yet.
+[ "$kind" = ubuntu ] || sed -i 's/^\[colors\]$/[colors-dark]/' "$work/root/etc/xdg/plumora/foot/foot.ini"
 case $kind in
 ubuntu)
     # Those that our labwc takes from the system.

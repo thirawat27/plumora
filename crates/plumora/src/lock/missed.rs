@@ -4,6 +4,7 @@
 //! the desktop decides, by the rules for messages.
 
 use crate::apps;
+use crate::folders;
 use crate::notices;
 use crate::shell::clean;
 use std::path::PathBuf;
@@ -90,10 +91,8 @@ pub fn is_place(place: &std::path::Path) -> bool {
 
 /// The folder with the pictures of the person, if they have not chosen another one.
 pub fn usual_folder() -> Option<PathBuf> {
-    let home = PathBuf::from(std::env::var_os("HOME")?);
-    let named = crate::system::ask(&["xdg-user-dir", "PICTURES"]).map(|path| PathBuf::from(path.trim()));
-    // Without such a folder the answer is the home of the person.
-    let named = named.filter(|path| path.is_absolute() && *path != home);
+    let home = folders::home()?;
+    let named = folders::named(&folders::names(), "PICTURES", &home).flatten();
     Some(named.unwrap_or_else(|| home.join("Pictures")))
 }
 

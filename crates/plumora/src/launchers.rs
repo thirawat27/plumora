@@ -50,7 +50,7 @@ fn parse(text: &str, languages: &[&str]) -> Option<Launcher> {
     let values = apps::values(text, PART);
     let value = |key: &str| values.get(key).copied().unwrap_or_default().to_string();
     Some(Launcher {
-        name: apps::name_in(&values, languages)?.to_string(),
+        name: apps::name_in(&values, languages)?,
         icon: value("Icon"),
         command: value("Exec"),
         group: Some(Group::of(&value("Categories"))),

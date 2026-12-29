@@ -14,7 +14,7 @@ fn choices_folder() -> Option<PathBuf> {
     if let Some(folder) = OF_TEST.with_borrow(Option::clone) {
         return Some(folder);
     }
-    Some(PathBuf::from(std::env::var_os("HOME")?).join(".config/plumora"))
+    crate::folders::in_home(".config/plumora")
 }
 
 pub fn kept(name: &str) -> Option<String> {

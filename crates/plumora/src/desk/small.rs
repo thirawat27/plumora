@@ -22,9 +22,7 @@ pub fn can_be_small(kind: &str) -> bool {
 }
 
 fn folder() -> Option<PathBuf> {
-    let own = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    let cache = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache")))?;
-    Some(cache.join("thumbnails").join(FOLDER))
+    Some(crate::folders::cache()?.join("thumbnails").join(FOLDER))
 }
 
 /// The small picture of a file that was changed last at this time.
@@ -114,11 +112,7 @@ fn draw(path: &Path, new: &Path) -> Result<(), Box<dyn std::error::Error>> {
          <image width=\"{size}\" height=\"{size}\" href=\"{}\"/></svg>",
         data_of(path)?
     );
-    let mut child = command.stdin(std::process::Stdio::piped()).spawn()?;
-    let written =
-        std::io::Write::write_all(&mut child.stdin.take().ok_or("it does not listen")?, drawing.as_bytes());
-    let status = child.wait()?;
-    written?;
+    let status = crate::shell::feed(&mut command, drawing.as_bytes())?;
     status.success().then_some(()).ok_or("it cannot be drawn".into())
 }
 

@@ -167,14 +167,7 @@ fn texts_of(id: &str) -> Vec<String> {
 
 /// The texts of the files of a program that a menu can show, as `texts_of`, but without looking for its icon.
 fn plain_texts_of(id: &str) -> Vec<String> {
-    if id.contains('/') {
-        return Vec::new();
-    }
-    let read = |folder: String| {
-        let text = std::fs::read_to_string(file_of(Path::new(&folder), id, DEPTH)?).ok()?;
-        (!is_idle(&folder, &text)).then_some(text)
-    };
-    let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
+    let texts: Vec<String> = files_of(id).into_iter().map(|(_, text)| text).collect();
     if texts.first().is_some_and(|text| is_for_people(text)) { texts } else { Vec::new() }
 }
 
@@ -224,9 +217,8 @@ fn actions_in(text: &str, languages: &[&str]) -> Vec<(String, String, Vec<String
     let names = values(text, "Desktop Entry").get("Actions").copied().unwrap_or_default();
     let read = |action: &str| {
         let values = values(text, &format!("Desktop Action {action}"));
-        let own = languages.iter().find_map(|language| values.get(format!("Name[{language}]").as_str()));
         let command = split(values.get("Exec")?, None);
-        let name = own.or(values.get("Name"))?.to_string();
+        let name = name_in(&values, languages)?;
         (!command.is_empty()).then(|| (action.to_string(), name, command))
     };
     names.split(';').filter(|name| !name.is_empty()).filter_map(read).collect()
@@ -306,12 +298,29 @@ pub fn link(text: &str, languages: &[&str]) -> Option<(String, String)> {
     let values = values(text, "Desktop Entry");
     let address = values.get("URL").filter(|_| values.get("Type") == Some(&"Link"))?;
     let is_web = ["https://", "http://"].iter().any(|start| address.starts_with(start));
-    is_web.then(|| Some((name_in(&values, languages)?.to_string(), address.to_string())))?
+    is_web.then(|| Some((name_in(&values, languages)?, address.to_string())))?
 }
 
-pub fn name_in<'a>(values: &BTreeMap<&'a str, &'a str>, languages: &[&str]) -> Option<&'a str> {
+pub fn name_in(values: &BTreeMap<&str, &str>, languages: &[&str]) -> Option<String> {
     let own = languages.iter().find_map(|language| values.get(format!("Name[{language}]").as_str()));
-    own.or(values.get("Name")).copied()
+    own.or(values.get("Name")).map(|name| unescaped(name))
+}
+
+/// A text of such a file, in which a `\` begins a sign that cannot be written. `Exec` has rules of its own.
+fn unescaped(value: &str) -> String {
+    let (mut text, mut letters) = (String::with_capacity(value.len()), value.chars());
+    while let Some(letter) = letters.next() {
+        if letter != '\\' {
+            text.push(letter);
+            continue;
+        }
+        match letters.next() {
+            Some('s' | 'n' | 't' | 'r') => text.push(' '),
+            Some('\\') | None => text.push('\\'),
+            Some(other) => text.extend(['\\', other]),
+        }
+    }
+    text
 }
 
 fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Option<App> {
@@ -332,8 +341,8 @@ fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Optio
     let words = words.into_iter().flatten().flatten().map(|words| words.to_lowercase().replace(';', " "));
     Some(App {
         id: id.to_string(),
-        name: name.to_string(),
-        english: values.get("Name").unwrap_or(&name).to_string(),
+        english: values.get("Name").map_or_else(|| name.clone(), |name| unescaped(name)),
+        name,
         command,
         terminal: yes("Terminal"),
         icon: icon(values.get("Icon").copied().unwrap_or(id)),
@@ -412,13 +421,12 @@ pub fn logo(name: &str) -> Option<PathBuf> {
         return None;
     }
     let of = |text: &str| values(text, "Desktop Entry").get("Icon").and_then(|icon| find_icon(icon));
-    let read = |path: PathBuf| std::fs::read_to_string(path).ok();
     let folders = || folders().into_iter().rev();
-    let by_file = || folders().find_map(|folder| of(&read(file_of(Path::new(&folder), name, DEPTH)?)?));
+    let by_file = || folders().find_map(|folder| of(&text_in(&file_of(Path::new(&folder), name, DEPTH)?)?));
     let mut all = folders().flat_map(|folder| files_in(Path::new(&folder), "", DEPTH));
     let mut by_name = || {
         all.find_map(|(id, path)| {
-            read(path).filter(|text| is_called(&id, text, name)).and_then(|text| of(&text))
+            text_in(&path).filter(|text| is_called(&id, text, name)).and_then(|text| of(&text))
         })
     };
     by_file().or_else(&mut by_name).or_else(|| find_icon(name)).or_else(|| find_icon(&name.to_lowercase()))
@@ -511,7 +519,7 @@ pub fn as_png(file: &Path) -> Option<PathBuf> {
     use std::hash::{DefaultHasher, Hash, Hasher};
     let mut key = DefaultHasher::new();
     (file, file.metadata().ok()?.modified().ok()?).hash(&mut key);
-    let folder = PathBuf::from(std::env::var_os("HOME")?).join(".cache/plumora/icons");
+    let folder = crate::folders::in_home(".cache/plumora/icons")?;
     let picture = folder.join(format!("{:016x}.png", key.finish()));
     // A computer that lost its power while it drew can leave an empty picture.
     if !picture.metadata().is_ok_and(|picture| picture.len() > 0) {
@@ -821,5 +829,12 @@ mod tests {
         assert_eq!(Group::of("System;TerminalEmulator;"), Group::System);
         assert_eq!(Group::of(""), Group::Tools);
         assert!(parse("a", "[Desktop Entry]\nType=Application\nName=x\n", &["th"]).is_none());
+    }
+
+    #[test]
+    fn a_sign_in_a_name_is_read_as_it_is_written() {
+        let text = "[Desktop Entry]\nType=Application\nExec=a\nName=C:\\\\ and\\sD\nName[de]=x\\qy\\\n";
+        let name = |languages: &[&str]| from_text("a", text, languages).unwrap().name;
+        assert_eq!([name(&[]), name(&["de"])], ["C:\\ and D", "x\\qy\\"]);
     }
 }

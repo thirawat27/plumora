@@ -8,10 +8,20 @@ fn is_in(picture: &Path, folder: &Path) -> bool {
     picture.file_name().is_some() && picture.parent() == Some(folder)
 }
 
+fn forget_picture(picture: &Path) {
+    if std::env::var_os("XDG_RUNTIME_DIR").is_some_and(|folder| is_in(picture, Path::new(&folder))) {
+        _ = std::fs::remove_file(picture);
+    }
+}
+
 impl Shell {
     /// Shows a picture until the person closes it, or until its file is gone.
     pub fn show_card(&mut self, picture: &str, text: &str) {
-        self.card = Some((PathBuf::from(picture), text.to_string()));
+        let before = self.card.replace((PathBuf::from(picture), text.to_string()));
+        // The tool that has shown the other one goes on by that.
+        if let Some((before, _)) = before.filter(|(before, _)| before != Path::new(picture)) {
+            forget_picture(&before);
+        }
         self.open = Some(View::Card);
     }
 
@@ -19,9 +29,7 @@ impl Shell {
     pub fn forget_card(&mut self) {
         let Some((picture, _)) = &self.card else { return };
         if self.open != Some(View::Card) {
-            if std::env::var_os("XDG_RUNTIME_DIR").is_some_and(|folder| is_in(picture, Path::new(&folder))) {
-                _ = std::fs::remove_file(picture);
-            }
+            forget_picture(picture);
             self.card = None;
         } else if !picture.exists() {
             (self.open, self.card) = (None, None);

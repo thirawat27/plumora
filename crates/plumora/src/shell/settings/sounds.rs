@@ -237,18 +237,18 @@ impl Shell {
                 let ways = if is_input { &mut sounds.inputs } else { &mut sounds.outputs };
                 let Some(number) = ways.get(index).map(|way| way.number) else { return };
                 ways.iter_mut().for_each(|way| way.chosen = way.number == number);
-                self.worker.tell("device", move || _ = pipes::choose_way(number));
+                self.worker.change("device", move || pipes::choose_way(number), |_, _| {});
             }
             Act::Port(is_input) => {
                 let Some(way) = self.sound.way(is_input).cloned() else { return };
                 let Some(port) = way.ports.get(index).map(|port| port.number) else { return };
-                self.worker.tell("device", move || _ = way.take_port(port));
+                self.worker.change("device", move || way.take_port(port), |_, _| {});
             }
             Act::Profile(card) => {
                 let known = self.sound.now.cards.iter().find(|known| known.number == card);
                 let Some(profile) = known.and_then(|known| known.profiles.get(index)) else { return };
                 let profile = profile.number;
-                self.worker.tell("device", move || _ = pipes::set_profile(card, profile));
+                self.worker.change("device", move || pipes::set_profile(card, profile), |_, _| {});
             }
             Act::PlayOn(number) => {
                 let Some(program) = self.sound.program(number) else { return };
@@ -259,7 +259,7 @@ impl Shell {
                 if let Some(program) = programs.find(|program| program.number == number) {
                     program.way = way;
                 }
-                self.worker.tell("device", move || _ = pipes::send_program(number, serial));
+                self.worker.change("device", move || pipes::send_program(number, serial), |_, _| {});
             }
             Act::Event(event) => match index {
                 0 => self.choose_event(event.into(), events::Sound::Usual),

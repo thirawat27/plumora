@@ -17,6 +17,11 @@ pub(super) use show::{image_of, tidy_images};
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;
 
+/// All that changes the files of extensions stands in one lane: whoever installs one again that was just removed keeps
+/// the new one.
+const CHANGE: &str = "change extensions";
+/// So long the room of one can still have its folder after its end.
+const LEAVES: Duration = Duration::from_millis(1800);
 /// The file with what the person has chosen.
 const KEPT: &str = "extensions";
 /// Whoever fails so often within this time stays off.
@@ -65,6 +70,8 @@ pub struct Extras {
     counter: u64,
     /// Whether they were read already.
     is_there: bool,
+    /// Those whose files are about to go.
+    leaving: BTreeSet<String>,
     /// A word for one that is not known yet: whether it goes on, or away. It can have come a moment ago.
     wished: Option<(String, Option<bool>)>,
     pub(super) popup: Option<Popup>,
@@ -165,7 +172,8 @@ impl Shell {
         });
     }
 
-    fn take_installed(&mut self, all: Vec<Installed>) {
+    fn take_installed(&mut self, mut all: Vec<Installed>) {
+        all.retain(|one| one.is_ours || !self.extras.leaving.contains(&one.id));
         let before = std::mem::replace(&mut self.extras.all, all);
         self.follow_installed(&before);
         let Some((id, wish)) = self.extras.wished.take() else { return };
@@ -179,7 +187,9 @@ impl Shell {
     fn follow_installed(&mut self, before: &[Installed]) {
         let own = &mut self.extras;
         let there: BTreeSet<String> = own.all.iter().map(|one| one.id.clone()).collect();
-        let gone: Vec<String> = own.running.keys().filter(|id| !there.contains(*id)).cloned().collect();
+        // One that has failed only waits, and one that has done its work only shows something.
+        let known = own.running.keys().chain(own.again.keys()).chain(own.shown.keys());
+        let gone: BTreeSet<String> = known.filter(|id| !there.contains(*id)).cloned().collect();
         for id in gone {
             self.stop_extra(&id);
         }
@@ -286,14 +296,15 @@ impl Shell {
         self.forget_things_of(id);
         self.extras.all.retain(|one| one.id != id);
         self.offer_file_actions();
-        let (id, lane) = (id.to_string(), format!("remove extension {id}"));
+        let (id, due) = (id.to_string(), Instant::now() + LEAVES);
+        self.extras.leaving.insert(id.clone());
         let remove = move || {
             // Its room may still have the folder for a moment.
-            std::thread::sleep(Duration::from_millis(1800));
-            extensions::install::remove(&id)
+            std::thread::sleep(due.saturating_duration_since(Instant::now()));
+            (extensions::install::remove(&id), id)
         };
-        // Each in a lane of its own: what waits in a lane gives way to what comes later.
-        self.worker.ask(&lane, remove, |shell, result| {
+        self.worker.change(CHANGE, remove, |shell, (result, id)| {
+            shell.extras.leaving.remove(&id);
             shell.extras.trouble = result.err();
             shell.read_extras();
         });
@@ -318,7 +329,7 @@ impl Shell {
             let result = extensions::install::install(&source, &language.keys(), agreed.as_ref());
             (source, result)
         };
-        self.worker.ask("install extension", install, |shell, (source, result)| match result {
+        self.worker.change(CHANGE, install, |shell, (source, result)| match result {
             Ok(Outcome::IsAnother(clash)) => {
                 shell.extras.trouble = None;
                 shell.show_extensions();
@@ -598,7 +609,9 @@ impl Shell {
                     self.send_message(&name, if title.is_empty() { &name } else { &title }, &text);
                 }
             }
-            Said::Copy(text) if may_copy && is_asked => copy(text),
+            Said::Copy(text) if may_copy && is_asked => {
+                self.worker.change("copy", move || copy_text(&text), |_, _| {});
+            }
             Said::Open(address) if may_start && is_asked => run(&["xdg-open", &address]),
             Said::Start(program) if may_start && is_asked => {
                 if let Some(app) = self.apps.iter().find(|app| app.id == program).cloned() {
@@ -991,24 +1004,6 @@ fn next_update(seconds: u32) -> Option<Instant> {
         _ => Duration::from_secs(every - past.as_secs() % every) + Duration::from_millis(50),
     };
     Some(Instant::now() + wait)
-}
-
-/// The words are not on a command line, which others could read.
-fn copy(text: String) {
-    std::thread::spawn(move || {
-        use std::io::Write;
-        let mut order = std::process::Command::new("wl-copy");
-        let order = order.args(["--type", "text/plain;charset=utf-8"]).stdin(std::process::Stdio::piped());
-        let done = order.spawn().and_then(|mut child| {
-            if let Some(mut input) = child.stdin.take() {
-                input.write_all(text.as_bytes())?;
-            }
-            child.wait()
-        });
-        if let Err(error) = done {
-            eprintln!("wl-copy: {error}");
-        }
-    });
 }
 
 fn is_picture(name: &str) -> bool {

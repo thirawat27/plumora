@@ -51,6 +51,8 @@ pub struct Tray {
     popup: Popup,
     /// The menu that comes when its program has said what is in it.
     next: Option<Next>,
+    /// It has changed since it was asked about.
+    is_old: bool,
     /// Counts the questions about menus, so that an old answer is not shown.
     turn: u64,
     pub(super) tip: Option<Tip>,

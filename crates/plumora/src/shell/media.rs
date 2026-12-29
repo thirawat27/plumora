@@ -2,6 +2,7 @@
 
 use super::players::Song;
 use super::*;
+use crate::lines::one_line;
 use serde_json::Value;
 use std::time::Instant;
 
@@ -178,6 +179,7 @@ pub(super) fn file_path(address: &str) -> Option<PathBuf> {
     path.is_absolute().then_some(path)
 }
 
+/// Unlike an address of our own, one that is not whole means nothing.
 fn decoded(text: &str) -> Option<String> {
     let mut rest = text.bytes();
     let mut name = Vec::new();
@@ -188,15 +190,10 @@ fn decoded(text: &str) -> Option<String> {
     String::from_utf8(name).ok()
 }
 
-/// One line of a text that any page of the web can have written, without signs that turn its
-/// direction, and no longer than a card can ever show.
+/// What a program or a page says of a song, no longer than a card can ever show.
 pub fn clean(text: &str) -> String {
     const LONGEST: usize = 120;
-    let turns = |c: &char| matches!(c, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
-    let text = text.chars().filter(|c| !turns(c)).map(|c| if c.is_control() { ' ' } else { c });
-    let text: String = text.take(4 * LONGEST).collect();
-    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    text.chars().take(LONGEST).collect()
+    one_line(text, LONGEST)
 }
 
 impl Media {
@@ -248,7 +245,7 @@ impl Shell {
 
     /// All that the card shows.
     pub(super) fn media_face(&self) -> String {
-        format!("{:?}, {}", self.media.player, self.has_cover())
+        format!("{:?}, {:?}", self.media.player, self.players.cover.1)
     }
 
     pub(super) fn hear_player(&mut self, player: Option<Player>) {

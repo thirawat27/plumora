@@ -111,13 +111,8 @@ impl Desktop {
         }
         let since = self.dim.since.map_or(TIME, |since| since.elapsed());
         let alpha = (darkness(since, self.shell.still) * 255.0) as u8;
-        let file = memfd_create("undora-dim", MemfdFlags::CLOEXEC)?;
-        let file = std::fs::File::from(file);
         // Black, with the least byte first.
-        file.write_all_at(&[0, 0, 0, alpha], 0)?;
-        let pool = self.memory.create_pool(file.as_fd(), 4, handle, ());
-        let buffer = pool.create_buffer(0, 1, 1, 4, wl_shm::Format::Argb8888, handle, ());
-        pool.destroy();
+        let buffer = self.buffer_of(&[0, 0, 0, alpha], (1, 1), wl_shm::Format::Argb8888, handle)?;
         cover.surface.attach(Some(&buffer), 0, 0);
         cover.surface.damage_buffer(0, 0, 1, 1);
         cover.surface.commit();

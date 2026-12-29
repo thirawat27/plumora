@@ -31,6 +31,11 @@ pub const FLASHES: [(&str, Label); 3] = [
     ("screen", Label::Say(Word::FlashScreen)),
 ];
 
+/// Between -1 and 1. The word "nan" is a number for Rust, and stays one between any two others.
+fn read_speed(value: &str) -> f32 {
+    value.parse().ok().filter(|speed: &f32| speed.is_finite()).unwrap_or(0.0).clamp(-1.0, 1.0)
+}
+
 settings! {
     /// How the mouse, the touchpad and the keyboard behave.
     #[derive(Clone, Debug, PartialEq)]
@@ -39,7 +44,7 @@ settings! {
     /// From -1 to 1.
     speed: f32 = 0.0 => "speed",
         own(
-            |all, value| all.speed = value.parse().unwrap_or(0.0_f32).clamp(-1.0, 1.0),
+            |all, value| all.speed = read_speed(value),
             |all| format!("{:.2}", all.speed)
         ),
         Word::PointerSpeed, Act::Speed, [First(Page::Mouse)], Then::Hands;
@@ -96,7 +101,7 @@ settings! {
         Word::PadAlone, Act::PadAlone, [First(Page::Touchpad)], Then::Hands;
     pad_speed: f32 = 0.0 => "touchpad-speed",
         own(
-            |all, value| all.pad_speed = value.parse().unwrap_or(0.0_f32).clamp(-1.0, 1.0),
+            |all, value| all.pad_speed = read_speed(value),
             |all| format!("{:.2}", all.pad_speed)
         ),
         Word::PadSpeed, Act::PadSpeed, [First(Page::Touchpad)], Then::Hands;
@@ -220,7 +225,8 @@ fn name_of_screen(value: &str) -> String {
     if pointers::is_screen(value) { value.to_string() } else { String::new() }
 }
 
-const OURS: &str = "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
+pub(super) const OURS: &str =
+    "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
 const OUR_BLOCK: [&str; 2] = ["# Plumora settings", "# End of the Plumora settings"];
 
 impl Hands {
@@ -362,7 +368,7 @@ impl Hands {
     /// Whether the file of the compositor is written here, and not by the person.
     pub fn are_followed() -> bool {
         let text = home(".config/labwc/rc.xml").map(|file| text_of(&file));
-        text.is_none_or(|text| text.is_ok_and(|text| text.is_empty() || text.contains(OURS)))
+        text.is_none_or(|text| text.is_ok_and(|text| is_ours(&text)))
     }
 
     /// Keeps them, and lets the compositor read them at once.
@@ -397,7 +403,7 @@ impl Hands {
         let written = std::fs::create_dir_all(&folder).and_then(|()| {
             let own = folder.join("rc.xml");
             // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
-            if text_of(&own).is_ok_and(|there| there.is_empty() || there.contains(OURS)) {
+            if text_of(&own).is_ok_and(|there| is_ours(&there)) {
                 let keys = shortcuts::Shortcuts::kept().bindings();
                 write_whole(&own, with_keys(&windows, &keys).as_bytes())?;
             }
@@ -425,10 +431,16 @@ impl Hands {
         }
         let hands = Self::read();
         let written = home(".config/labwc/rc.xml").and_then(|file| text_of(&file).ok()).unwrap_or_default();
-        if !written.contains(&hands.pointers()) {
+        // One of the person never gets them, and would be written for again and again.
+        if is_ours(&written) && !written.contains(&hands.pointers()) {
             hands.set();
         }
     }
+}
+
+/// Whether nobody else has written this file.
+pub(super) fn is_ours(text: &str) -> bool {
+    text.is_empty() || text.contains(OURS)
 }
 
 /// The settings with the shortcuts of the person behind the keys that are there.
@@ -697,5 +709,13 @@ mod tests {
             ara             Arabic\n  custom          A user-defined custom Layout\n\n! variant\n  chr us: Cherokee\n";
         let names = [("ara", "Arabic"), ("us", "English (US)")];
         assert_eq!(read_layouts(text), names.map(|(a, b)| (a.to_string(), b.to_string())));
+    }
+
+    #[test]
+    fn a_speed_that_is_no_number_is_none() {
+        for name in ["speed", "touchpad-speed"] {
+            assert!(crate::setting::with(INPUT, &Hands::default(), name, "nan").is_none(), "{name}");
+            assert_eq!(Hands::from_text(&format!("{name}=nan\n")), Hands::default(), "{name}");
+        }
     }
 }

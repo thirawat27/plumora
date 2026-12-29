@@ -310,7 +310,7 @@ impl Shell {
         self.menu.found = None;
         // What is being read now still has them.
         self.worker.forget("recent");
-        self.worker.tell("forget", move || crate::recent::forget(path));
+        self.worker.change("forget", move || crate::recent::forget(path), |_, ()| {});
     }
 
     /// What stands in the list for something that is no program: a drawing, its name and a note.

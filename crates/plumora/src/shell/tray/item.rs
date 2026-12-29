@@ -175,9 +175,7 @@ fn plain(text: &str) -> String {
         };
     }
     all.push_str(left);
-    let signs =
-        [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&nbsp;", " "), ("&amp;", "&")];
-    let all = signs.iter().fold(all, |all, (sign, letter)| all.replace(sign, letter));
+    let all = crate::lines::unescaped(&all);
     let lines = all.lines().map(crate::shell::media::clean).filter(|line| !line.is_empty());
     lines.take(LINES).collect::<Vec<_>>().join("\n")
 }

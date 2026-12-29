@@ -3,6 +3,7 @@
 
 use super::manifest::{FOLDERS, Right};
 use super::talk::{LINE, Said};
+use crate::folders;
 use crate::shell::Shell;
 use crate::worker::Teller;
 use rustix::fs::{Mode, OFlags, ResolveFlags};
@@ -116,16 +117,13 @@ fn behind_links(file: &Path, home: &Path) -> Result<PathBuf, End> {
 
 /// Where a folder of the person is.
 pub fn folder_of(name: &str) -> Option<PathBuf> {
-    let home = PathBuf::from(std::env::var_os("HOME")?);
+    let home = folders::home()?;
     if let Some(rest) = name.strip_prefix("~/") {
         return Some(home.join(rest));
     }
     FOLDERS.contains(&name).then_some(())?;
-    let answer =
-        crate::system::ask(&["xdg-user-dir", &name.to_uppercase().replace("DOWNLOADS", "DOWNLOAD")])?;
-    let folder = PathBuf::from(answer.trim());
-    // Without a folder of that kind the answer is the home folder.
-    (folder.is_absolute() && folder.components().ne(home.components())).then_some(folder)
+    let name = name.to_uppercase().replace("DOWNLOADS", "DOWNLOAD");
+    folders::named(&folders::names(), &name, &home).flatten()
 }
 
 /// Opens a file below a folder, with no way out of it: neither `..` nor a link leads anywhere.

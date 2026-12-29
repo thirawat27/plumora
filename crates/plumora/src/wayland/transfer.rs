@@ -257,6 +257,7 @@ impl Desktop {
             }
             picture.commit();
         }
+        self.forget_drag();
         self.transfer.drag = Some(Drag { source, picture: Some(picture), keys, files });
     }
 
@@ -277,11 +278,15 @@ impl Desktop {
     }
 
     fn end_drag(&mut self) {
+        self.forget_drag();
+        self.carry(None);
+    }
+
+    fn forget_drag(&mut self) {
         if let Some(drag) = self.transfer.drag.take() {
             drag.source.destroy();
             _ = drag.picture.map(|picture| picture.destroy());
         }
-        self.carry(None);
     }
 
     // ---- From others to here
@@ -311,7 +316,11 @@ impl Desktop {
             is_dropped: false,
             addresses: Vec::new(),
         };
-        self.transfer.guest = Some(guest);
+        // One that was let go can still wait for an answer that is not wanted any more.
+        let before = self.transfer.guest.replace(guest).map(|before| before.offer);
+        if let Some(before) = before.filter(|before| *before != offer) {
+            before.destroy();
+        }
         let Some(kind) = kind else { return offer.accept(serial, None) };
         offer.accept(serial, Some(kind.to_string()));
         self.carry(Some(Over { at, files, keys }));

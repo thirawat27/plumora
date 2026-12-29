@@ -82,9 +82,7 @@ fn ask(words: &str) -> Result<(String, Vec<u8>)> {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()?;
-    if let Some(mut stdin) = curl.stdin.take() {
-        stdin.write_all(words.as_bytes())?;
-    }
+    let written = curl.stdin.take().map_or(Ok(()), |mut stdin| stdin.write_all(words.as_bytes()));
     let mut body = Vec::new();
     if let Some(stdout) = curl.stdout.take() {
         stdout.take(MOST_BYTES as u64 + 1).read_to_end(&mut body)?;
@@ -97,6 +95,7 @@ fn ask(words: &str) -> Result<(String, Vec<u8>)> {
     if !end.status.success() || body.len() > MOST_BYTES {
         return Err(Error::other(format!("curl ends with {} and {status}", end.status)));
     }
+    written?;
     Ok((status, body))
 }
 

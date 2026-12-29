@@ -3,6 +3,7 @@
 use super::Entry;
 use super::fetch;
 use super::ics::{self, Event, MOST_BYTES, MOST_ENTRIES};
+use crate::folders;
 use crate::shell::{keep, kept};
 use crate::system::zone::Zone;
 use std::io::{Error, Read, Result};
@@ -41,13 +42,11 @@ pub struct Agenda {
 
 /// Files of other programs are here too, as those of vdirsyncer are.
 pub fn folder() -> Option<PathBuf> {
-    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share"));
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|path| path.is_absolute());
-    Some(data.or_else(home)?.join("calendars"))
+    Some(folders::data()?.join("calendars"))
 }
 
 fn cache() -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache/plumora/calendars"))
+    folders::in_home(".cache/plumora/calendars")
 }
 
 /// The file for an address. Its name does not tell the address.

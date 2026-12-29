@@ -147,8 +147,7 @@ impl Shell {
         self.read_networks();
         let color = ui.surface.text();
         let back = self.turn(area, rect(area.min.x, area.min.y, 36.0, 36.0));
-        let way = if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
-        if self.sign_button(ui, back, way, Word::Back) {
+        if self.sign_button(ui, back, self.way_back(), Word::Back) {
             self.networks.is_open = false;
             ui.ctx.request_repaint();
         }

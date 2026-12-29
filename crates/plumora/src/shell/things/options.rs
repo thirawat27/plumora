@@ -403,13 +403,25 @@ impl Shell {
         let wanted = self.search_row(ui, column);
         let fits =
             |zone: &String| wanted.is_empty() || zone.replace('_', " ").to_lowercase().contains(&wanted);
-        let zones: Vec<String> = crate::system::zones().into_iter().filter(fits).collect();
+        // They are read once for the page, and not again with every move of the hand.
+        let known = Id::new("zones");
+        let all = ui.ctx.get::<Option<Rc<Vec<(String, Option<i64>)>>>>(known).unwrap_or_else(|| {
+            let zones = crate::system::zones().into_iter();
+            Rc::new(
+                zones
+                    .map(|zone| (crate::system::offset_of(&zone), zone))
+                    .map(|(offset, zone)| (zone, offset))
+                    .collect(),
+            )
+        });
+        ui.ctx.set(known, Some(all.clone()));
+        let zones = all.iter().filter(|(zone, _)| fits(zone)).cloned();
         let is_now = |zone: &str| matches!(self.thing(id).map(|thing| &thing.kind), Some(Kind::Clock { zone: now, .. }) if now == zone);
         let mut chosen = None;
         // The first one is that of the computer.
         let here = self.say(Word::Automatic).to_string();
-        let all = std::iter::once(String::new()).filter(|_| wanted.is_empty()).chain(zones);
-        for zone in all {
+        let all = std::iter::once((String::new(), None)).filter(|_| wanted.is_empty()).chain(zones);
+        for (zone, offset) in all {
             let row = column.place(44.0);
             if row.max.y < ui.clip().min.y || row.min.y > ui.clip().max.y {
                 continue;
@@ -417,8 +429,8 @@ impl Shell {
             let r = spot(ui, ("zone", &zone), row, is_now(&zone));
             let name = if zone.is_empty() { here.clone() } else { things::name_of_zone(&zone) };
             let region = zone.split_once('/').map_or("", |(region, _)| region);
-            let time = crate::system::offset_of(&zone).filter(|_| !zone.is_empty());
-            let time = time.map(|offset| Now::in_zone(offset).time(self.style.half_days)).unwrap_or_default();
+            let time =
+                offset.map(|offset| Now::in_zone(offset).time(self.style.half_days)).unwrap_or_default();
             self.row_text(ui, row, &Sign::None, (&name, region), 90.0);
             let place = self.turn(row, rect(row.max.x - 96.0, row.min.y, 84.0, row.height()));
             let quiet = ui.surface.secondary();

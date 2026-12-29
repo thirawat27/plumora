@@ -44,19 +44,6 @@ fn yes(on: bool) -> &'static str {
     if on { "yes" } else { "no" }
 }
 
-/// For text that a person has typed.
-pub fn escaped(text: &str) -> String {
-    let sign = |c: char| match c {
-        '&' => "&amp;".to_string(),
-        '<' => "&lt;".to_string(),
-        '>' => "&gt;".to_string(),
-        '"' => "&quot;".to_string(),
-        '\'' => "&apos;".to_string(),
-        c => c.to_string(),
-    };
-    text.chars().map(sign).collect()
-}
-
 // ---- The buttons on the title
 
 /// What can stand on a title, in the words of labwc and for people.
@@ -127,7 +114,7 @@ pub fn desktops(style: &Style) -> String {
         return format!("<desktops number=\"{count}\"/>");
     }
     let name = |index: usize| match style.space_names.get(index) {
-        Some(name) if !name.is_empty() => escaped(name),
+        Some(name) if !name.is_empty() => crate::lines::escaped(name),
         _ => (index + 1).to_string(),
     };
     let names: String = (0..count).map(|index| format!("<name>{}</name>", name(index))).collect();

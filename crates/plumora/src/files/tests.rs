@@ -367,41 +367,60 @@ fn a_folder_that_is_there_twice_is_not_copied_into_itself() {
     assert_eq!(done.unwrap_err().kind(), ErrorKind::InvalidInput);
 }
 
+/// Runs a test as a program of its own: a limit holds for the whole program, and with it for the other tests. Whether
+/// this is that program.
+fn is_with_few_files(name: &str) -> bool {
+    if std::env::var_os("PLUMORA_FEW_FILES").is_some() {
+        return true;
+    }
+    let name = format!("files::tests::{name}");
+    let mut own = std::process::Command::new(std::env::current_exe().unwrap());
+    let done = own.args(["--exact", &name, "--nocapture"]).env("PLUMORA_FEW_FILES", "1").output().unwrap();
+    let (said, error) = (String::from_utf8_lossy(&done.stdout), String::from_utf8_lossy(&done.stderr));
+    assert!(done.status.success() && said.contains("1 passed"), "{said}{error}");
+    false
+}
+
+/// Does something for which not one file for each folder can be open. The threads that do it have no more room than
+/// others.
+fn with_few_files<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> T {
+    use rustix::process::{Resource::Nofile, Rlimit, getrlimit, setrlimit};
+    let files = getrlimit(Nofile);
+    setrlimit(Nofile, Rlimit { current: Some(1024), ..files }).unwrap();
+    let done = std::thread::spawn(work).join().unwrap();
+    setrlimit(Nofile, files).unwrap();
+    done
+}
+
+/// Almost as deep as a path can be long.
+fn deep_folder(room: &Room) -> PathBuf {
+    let from = room.0.join("from");
+    let end = end_of(from.clone());
+    create_dir_all(end.parent().unwrap()).unwrap();
+    write(end, "text").unwrap();
+    from
+}
+
+fn end_of(mut from: PathBuf) -> PathBuf {
+    while from.as_os_str().len() < 3900 {
+        from.push("d");
+    }
+    from.join("end")
+}
+
 #[test]
 fn a_very_deep_folder_is_copied() {
-    // A limit holds for the whole program, and with it for the other tests: so this one is a program of its own.
-    if std::env::var_os("PLUMORA_FEW_FILES").is_none() {
-        let own = std::env::current_exe().unwrap();
-        let words = ["--exact", "files::tests::a_very_deep_folder_is_copied", "--nocapture"];
-        let done =
-            std::process::Command::new(own).args(words).env("PLUMORA_FEW_FILES", "1").output().unwrap();
-        let said = String::from_utf8_lossy(&done.stdout);
-        assert!(
-            done.status.success() && said.contains("1 passed"),
-            "{said}{}",
-            String::from_utf8_lossy(&done.stderr)
-        );
+    if !is_with_few_files("a_very_deep_folder_is_copied") {
         return;
     }
     let room = Room::new("deep");
-    let mut path = room.0.join("from");
-    while path.as_os_str().len() < 3900 {
-        path.push("d");
-    }
-    create_dir_all(&path).unwrap();
-    write(path.join("end"), "text").unwrap();
-    create_dir(room.0.join("to")).unwrap();
-    // Not one file is open for each folder.
-    let files = rustix::process::getrlimit(rustix::process::Resource::Nofile);
-    let few = rustix::process::Rlimit { current: Some(1024), ..files };
-    rustix::process::setrlimit(rustix::process::Resource::Nofile, few).unwrap();
-    let from = room.0.join("from");
+    let from = deep_folder(&room);
     let to = room.0.join("to");
-    // The threads that do this have no more room than others.
-    let done = std::thread::spawn(move || do_it(Way::Copy, &[&from], &to)).join().unwrap();
-    rustix::process::setrlimit(rustix::process::Resource::Nofile, files).unwrap();
+    create_dir(&to).unwrap();
+    let source = from.clone();
+    let done = with_few_files(move || do_it(Way::Copy, &[&source], &to));
     assert!(done.failures.is_empty(), "{:?}", done.failures);
-    let end = room.0.join("to").join(path.strip_prefix(&room.0).unwrap()).join("end");
+    let end = room.0.join("to").join(end_of(from).strip_prefix(&room.0).unwrap());
     assert_eq!(read(end).unwrap(), b"text");
 }
 
@@ -653,4 +672,18 @@ fn what_somebody_else_has_left_stays() {
     std::os::unix::fs::chown(&path, Some(4242), None).unwrap();
     remove::clear_left_overs(&job, SystemTime::now() + std::time::Duration::from_secs(90_000));
     assert!(path.exists());
+}
+
+#[test]
+fn a_very_deep_folder_is_removed() {
+    if !is_with_few_files("a_very_deep_folder_is_removed") {
+        return;
+    }
+    let room = Room::new("deep-gone");
+    let from = deep_folder(&room);
+    // Beside it something that must still be found on the way back.
+    write(from.join("d/d/beside"), "text").unwrap();
+    let failures = with_few_files(move || remove::remove(&from));
+    assert!(failures.is_empty(), "{failures:?}");
+    assert!(room.0.read_dir().unwrap().next().is_none());
 }

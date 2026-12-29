@@ -783,9 +783,7 @@ fn read_cover(path: &Path) -> Option<Vec<u8>> {
         return None;
     }
     let drawing = style::framed(&bytes, (COVER, COVER), &Style::default(), style::Part::default()).ok()?;
-    let limits = ["--signal=KILL", "10", "sh", "-c", "ulimit -v 2097152; exec rsvg-convert --unlimited"];
-    let picture =
-        paper::convert(std::process::Command::new("timeout").args(limits), drawing.as_bytes()).ok()?;
+    let picture = paper::convert(paper::careful_drawer(10).arg("--unlimited"), drawing.as_bytes()).ok()?;
     let (width, height, pixels) = decode_png(std::io::Cursor::new(picture), 1 << 20).ok()?;
     ((width, height) == (COVER, COVER)).then_some(pixels)
 }

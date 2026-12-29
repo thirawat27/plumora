@@ -94,6 +94,8 @@ impl Danger {
             Self::Counts(_) if !ends => (Self::Told, None),
             Self::Counts(since) if now >= since + GRACE => (Self::Over(now), Some(Step::End)),
             Self::Over(since) if ends && now >= since + AGAIN => (Self::Counts(now), Some(Step::Count)),
+            // Now it is not to end any more. Whoever stayed here would be asked again without a rest.
+            Self::Over(since) if now >= since + AGAIN => (Self::Told, None),
             same => (same, None),
         }
     }
@@ -304,7 +306,7 @@ impl Shell {
 
     /// The battery has changed, or the cable.
     pub(super) fn follow_battery(&mut self, before: Option<(u32, bool)>, drains: bool) {
-        self.save_energy();
+        self.save_energy(drains);
         if is_warning_due(before, self.battery) {
             self.warn(Word::BatteryLow, self.say(Word::PlugIn).to_string());
         }
@@ -476,17 +478,7 @@ impl Shell {
 
     pub(super) fn show_energy(&mut self, ui: &mut Ui, area: Rect) {
         let color = ui.surface.text();
-        let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
-        let r = spot(ui, "back", back, false);
-        named(ui, &r, self.say(Word::Back));
-        let turned = self.language.starts_right();
-        ui.painter().icon(
-            back.center(),
-            17.0,
-            if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT },
-            color,
-        );
-        if r.clicked {
+        if self.back_button(ui, area) {
             self.energy.is_open = false;
         }
         let title = self.turn(area, rect(area.min.x + 38.0, area.min.y, area.width() - 110.0, 32.0));
@@ -807,5 +799,15 @@ mod tests {
         (shell.energy.is_open, shell.energy.asked.askers) = (true, vec![asker]);
         let parts = told::tests::go_through(&mut shell, View::Quick);
         assert!(told::tests::has(&parts, Role::Switch, "Videos, A film"));
+    }
+
+    #[test]
+    fn an_end_that_nobody_wants_any_more_is_not_waited_for() {
+        let start = Instant::now();
+        // The battery is a little fuller now, or the person has chosen that nothing happens.
+        for (level, acts) in [(4, true), (2, false)] {
+            let (danger, step) = Danger::Over(start).next(Some(level), acts, start + AGAIN);
+            assert_eq!((danger, step, danger.due()), (Danger::Told, None, None), "{level} {acts}");
+        }
     }
 }

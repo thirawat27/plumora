@@ -5,7 +5,7 @@ use super::*;
 use crate::system::pipes::{self, Ear, LOUDEST, Program, Sounds, Way, as_loud};
 use crate::system::plugged;
 use crate::worker::Teller;
-use std::io::{Read, Write};
+use std::io::Read;
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
@@ -150,7 +150,7 @@ impl Shell {
         program.volumes = as_loud(&program.volumes, level);
         let volumes = program.volumes.clone();
         self.sound.touch();
-        self.worker.tell("sound of a program", move || {
+        self.worker.tell(&format!("sound of {number}"), move || {
             _ = pipes::set_volumes_of_program(number, &volumes);
         });
     }
@@ -161,7 +161,7 @@ impl Shell {
         program.muted = !program.muted;
         let muted = program.muted;
         self.sound.touch();
-        self.worker.tell("mute a program", move || _ = pipes::set_muted(number, muted));
+        self.worker.tell(&format!("mute {number}"), move || _ = pipes::set_muted(number, muted));
     }
 
     /// The program on the computer that calls itself so, with its icon.
@@ -230,19 +230,10 @@ impl Shell {
         let (target, channel) = (way.serial.to_string(), channel.to_string());
         self.worker.tell("speakers", move || {
             let words = ["--playback", "--raw", "--format", "s16", "--rate", "48000", "--channels", "1"];
-            let child = Command::new("pw-cat")
-                .args(words)
-                .args(["--media-role", "Notification", "--channel-map", &channel, "--target", &target, "-"])
-                .stdin(Stdio::piped())
-                .stdout(Stdio::null())
-                .spawn();
-            let done = child.and_then(|mut child| {
-                if let Some(mut to) = child.stdin.take() {
-                    to.write_all(&notes(channel == "LFE"))?;
-                }
-                child.wait()
-            });
-            if let Err(error) = done {
+            let place = ["--media-role", "Notification", "--channel-map", &channel, "--target", &target, "-"];
+            let mut player = Command::new("pw-cat");
+            player.args(words).args(place).stdout(Stdio::null());
+            if let Err(error) = paper::feed(&mut player, &notes(channel == "LFE")) {
                 eprintln!("the speakers cannot be tested: pw-cat: {error}");
             }
         });

@@ -84,9 +84,10 @@ impl Shell {
     }
 
     /// An empty battery ends every work: the last part of it is used slowly.
-    pub(super) fn save_energy(&mut self) {
+    pub(super) fn save_energy(&mut self, drains: bool) {
         let Some((level, charging)) = self.battery.filter(|_| self.smart) else { return };
-        if charging {
+        // Whoever was charged asleep is already full.
+        if charging || !drains && level > LOW {
             if let Some(before) = self.saved_power.take() {
                 self.saves = false;
                 self.set_power(before);
@@ -391,5 +392,16 @@ mod tests {
         add("BAT1", &[("type", "Battery"), ("capacity", "50"), ("status", "Charging")]);
         assert_eq!(battery_in(&folder), Some((75, true)));
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn the_power_comes_back_with_the_cable() {
+        // It was charged while the computer slept, so nobody has seen it charge.
+        let full = Shell { smart: true, saves: true, battery: Some((100, false)), ..Default::default() };
+        let mut shell = Shell { saved_power: Some(Power::Balanced), ..full };
+        shell.follow_battery(Some((10, false)), true);
+        assert!(shell.saves && shell.saved_power.is_some());
+        shell.follow_battery(Some((10, false)), false);
+        assert!(!shell.saves && shell.saved_power.is_none());
     }
 }

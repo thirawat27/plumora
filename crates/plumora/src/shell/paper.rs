@@ -310,6 +310,32 @@ pub(super) fn photo(picture: &Path, size: (u32, u32)) -> Option<(u32, u32, Vec<u
     read().map_err(|error| eprintln!("{}: {error}", picture.display())).ok()
 }
 
+/// The program that draws, for what a stranger has made: it may take neither more seconds than these nor all of the
+/// memory.
+pub fn careful_drawer(seconds: u32) -> std::process::Command {
+    let mut program = std::process::Command::new("timeout");
+    let words = ["sh", "-c", "ulimit -v 2097152; exec rsvg-convert \"$@\"", "sh"];
+    program.arg("--signal=KILL").arg(seconds.to_string()).args(words);
+    program
+}
+
+/// Gives a program its input, and waits for its end. It goes through the input because everybody can read the words of a
+/// command.
+pub fn feed(program: &mut std::process::Command, input: &[u8]) -> std::io::Result<std::process::ExitStatus> {
+    let mut program = program.stdin(std::process::Stdio::piped()).spawn()?;
+    let written = program.stdin.take().map_or(Ok(()), |mut to| std::io::Write::write_all(&mut to, input));
+    // Also after a failure, as in `convert`.
+    let status = program.wait()?;
+    written.map(|()| status)
+}
+
+/// Puts a text into the clipboard. Whether it is there.
+pub(super) fn copy_text(text: &str) -> bool {
+    let mut program = std::process::Command::new("wl-copy");
+    let done = feed(program.args(["--type", "text/plain;charset=utf-8"]), text.as_bytes());
+    done.inspect_err(|error| eprintln!("wl-copy: {error}")).is_ok_and(|status| status.success())
+}
+
 /// What a program makes of its input. It has to read all of it before it writes anything.
 pub fn convert(program: &mut std::process::Command, input: &[u8]) -> std::io::Result<Vec<u8>> {
     let pipe = std::process::Stdio::piped;
@@ -329,12 +355,22 @@ mod tests {
         let file = std::env::temp_dir().join(format!("undora-convert-{}", std::process::id()));
         let mut program = std::process::Command::new("sh");
         program.args(["-c", "echo $$ > \"$1\"", "sh"]).arg(&file);
-        assert!(convert(&mut program, &vec![b'a'; 1 << 20]).is_err());
-        let number = std::fs::read_to_string(&file).unwrap();
-        std::fs::remove_file(&file).unwrap();
-        // The kernel has forgotten it.
-        assert!(!Path::new("/proc").join(number.trim()).exists());
+        for is_fed in [false, true] {
+            let input = vec![b'a'; 1 << 20];
+            let has_failed = if is_fed {
+                feed(&mut program, &input).is_err()
+            } else {
+                convert(&mut program, &input).is_err()
+            };
+            assert!(has_failed);
+            let number = std::fs::read_to_string(&file).unwrap();
+            std::fs::remove_file(&file).unwrap();
+            // The kernel has forgotten it.
+            assert!(!Path::new("/proc").join(number.trim()).exists());
+        }
         assert_eq!(convert(&mut std::process::Command::new("cat"), b"a").unwrap(), b"a");
+        let mut program = std::process::Command::new("grep");
+        assert!(feed(program.args(["--quiet", "a"]), b"a").unwrap().success());
     }
 
     #[test]

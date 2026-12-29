@@ -50,9 +50,11 @@ struct Raw {
 }
 
 /// The lines below one of a menu; 0 is the menu itself. Nothing means that the program does not answer.
-pub fn ask(bus: &Connection, owner: &str, path: &str, parent: i32) -> Option<Vec<Line>> {
-    // Some fill a menu only now. Not all know the question.
-    if let Err(error) = bus.call_method(Some(owner), path, Some(NAME), "AboutToShow", &(parent,))
+pub fn ask(bus: &Connection, owner: &str, path: &str, parent: i32, opens: bool) -> Option<Vec<Line>> {
+    // Some fill a menu only now, and then say that it has changed: whoever asks because of that must not begin
+    // again. Not all know the question.
+    if opens
+        && let Err(error) = bus.call_method(Some(owner), path, Some(NAME), "AboutToShow", &(parent,))
         && refusal(&error).is_none()
     {
         return None;

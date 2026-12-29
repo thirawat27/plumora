@@ -94,7 +94,10 @@ use messages::*;
 use motion::{faded, lively, panel, presence, room};
 pub use overview::Space;
 pub use paper::Output;
-pub use paper::{Painted, Paper, convert, is_bright, is_bright_behind, is_bright_below_icons};
+use paper::copy_text;
+pub use paper::{
+    Painted, Paper, careful_drawer, convert, feed, is_bright, is_bright_behind, is_bright_below_icons,
+};
 use parts::*;
 pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;
@@ -489,7 +492,7 @@ impl Shell {
             View::Start => (self.style.menu_width as f32, self.style.menu_height as f32),
             View::Quick => (
                 372.0,
-                if self.brightness.is_some() { 670.0 } else { 626.0 }
+                self.usual_height()
                     + self.media_height()
                     + self.prints_height()
                     + self.height_of_watchers()
@@ -570,6 +573,28 @@ impl Shell {
 
     pub fn say(&self, word: Word) -> &'static str {
         self.language.say(word)
+    }
+
+    /// How high the panel with the calendar is without what only is there sometimes.
+    fn usual_height(&self) -> f32 {
+        const CALENDAR: f32 = 626.0;
+        const BRIGHTNESS: f32 = 44.0;
+        if self.brightness.is_some() { CALENDAR + BRIGHTNESS } else { CALENDAR }
+    }
+
+    /// The sign that leads back to where one came from.
+    fn way_back(&self) -> Icon {
+        if self.language.starts_right() { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT }
+    }
+
+    /// The button for it at the start of a part of the panel. Whether it was clicked.
+    fn back_button(&self, ui: &mut Ui, area: Rect) -> bool {
+        let place = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
+        let r = spot(ui, "back", place, false);
+        named(ui, &r, self.say(Word::Back));
+        let color = ui.surface.text();
+        ui.painter().icon(place.center(), 17.0, self.way_back(), color);
+        r.clicked
     }
 
     /// The other side of an area, for languages that are read from the right.
@@ -698,6 +723,8 @@ impl Shell {
                 shell.meet_apps(hidden);
                 // An icon can have come with them.
                 shell.strangers.borrow_mut().clear();
+                // Nor does an open list have the same programs in it.
+                shell.settings.listed = None;
                 then(shell);
             },
         );

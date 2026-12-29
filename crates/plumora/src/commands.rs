@@ -78,35 +78,53 @@ fn unfold(word: &str, home: &str) -> String {
     }
 }
 
-/// The words of a line as people know them from a terminal: quotes and `\` hold them together, and `~` is
-/// the home folder. Nothing else has a meaning, because no shell reads it.
-fn words(line: &str, home: &str) -> Vec<String> {
-    let (mut words, mut word, mut any) = (Vec::new(), String::new(), false);
-    let mut quote = None;
-    let mut is_plain = true;
-    let mut letters = line.chars();
-    let mut end = |word: &mut String, any: &mut bool, is_plain: &mut bool| {
-        if *any || !word.is_empty() {
-            let word = std::mem::take(word);
-            words.push(if *is_plain { unfold(&word, home) } else { word });
-        }
-        (*any, *is_plain) = (false, true);
-    };
-    while let Some(letter) = letters.next() {
+/// A word of a line, as people know them from a terminal: quotes and `\` hold them together.
+#[derive(Default)]
+struct Part {
+    /// Where it starts in the line.
+    start: usize,
+    text: String,
+    /// Whether there is something, even if it is only `""`.
+    is_there: bool,
+    /// Whether it starts with a quote: `"~"` is a name, and `~/"a b"` is still in the home folder.
+    is_quoted: bool,
+}
+
+/// The last one is that where the line ends, also if nothing stands there yet.
+fn parts(line: &str) -> Vec<Part> {
+    let (mut parts, mut part, mut quote) = (Vec::new(), Part::default(), None);
+    let mut letters = line.char_indices();
+    while let Some((at, letter)) = letters.next() {
         match (letter, quote) {
+            (space, None) if space.is_whitespace() => {
+                let next = Part { start: at + space.len_utf8(), ..Part::default() };
+                parts.push(std::mem::replace(&mut part, next));
+                continue;
+            }
             ('\'' | '"', None) => {
-                // `"~"` is a name, and `~/"a b"` is still in the home folder.
-                is_plain &= !word.is_empty();
-                (quote, any) = (Some(letter), true);
+                part.is_quoted |= !part.is_there;
+                quote = Some(letter);
             }
             (sign, Some(open)) if sign == open => quote = None,
-            ('\\', None | Some('"')) => word.extend(letters.next()),
-            (space, None) if space.is_whitespace() => end(&mut word, &mut any, &mut is_plain),
-            _ => word.push(letter),
+            ('\\', None | Some('"')) => part.text.extend(letters.next().map(|(_, letter)| letter)),
+            _ => part.text.push(letter),
         }
+        part.is_there = true;
     }
-    end(&mut word, &mut any, &mut is_plain);
-    words
+    parts.push(part);
+    parts
+}
+
+/// The words of a line, in which `~` is the home folder. Nothing else has a meaning, because no shell reads it.
+fn words(line: &str, home: &str) -> Vec<String> {
+    let word = |part: Part| if part.is_quoted { part.text } else { unfold(&part.text, home) };
+    parts(line).into_iter().filter(|part| part.is_there).map(word).collect()
+}
+
+/// A name as one word of a line.
+fn escaped(name: &str) -> String {
+    let is_sign = |letter: char| letter.is_whitespace() || matches!(letter, '\\' | '\'' | '"');
+    name.chars().flat_map(|letter| is_sign(letter).then_some('\\').into_iter().chain([letter])).collect()
 }
 
 /// How a line can go on: from where its last word is replaced, and by what. A folder ends in `/`.
@@ -122,8 +140,7 @@ pub fn ways(line: &str, programs: &[String]) -> Ways {
 }
 
 fn ways_from(line: &str, programs: &[String], home: &str) -> Ways {
-    let start = last_word(line);
-    let typed = line[start..].replace("\\ ", " ");
+    let Part { start, text: typed, .. } = parts(line).pop().unwrap_or_default();
     if typed.is_empty() {
         return Ways { start, words: Vec::new() };
     }
@@ -131,7 +148,7 @@ fn ways_from(line: &str, programs: &[String], home: &str) -> Ways {
     if is_first && !typed.contains('/') && !typed.starts_with('~') {
         let from = programs.partition_point(|name| *name < typed);
         let words = programs[from..].iter().take_while(|name| name.starts_with(&typed)).take(WAYS);
-        return Ways { start, words: words.cloned().collect() };
+        return Ways { start, words: words.map(|name| escaped(name)).collect() };
     }
     // The part that stays as it was typed, and the name that goes on.
     let (before, name) = typed.rfind('/').map_or(("", typed.as_str()), |at| typed.split_at(at + 1));
@@ -156,16 +173,10 @@ fn ways_from(line: &str, programs: &[String], home: &str) -> Ways {
         }
     }
     found.sort();
-    Ways { start, words: found.into_iter().map(|(_, word)| word.replace(' ', "\\ ")).collect() }
+    Ways { start, words: found.into_iter().map(|(_, word)| escaped(&word)).collect() }
 }
 
-/// Where the last word of a line starts. `\ ` is a space in a name.
-fn last_word(line: &str) -> usize {
-    let space = |(at, _): &(usize, &str)| !line[..*at].ends_with('\\');
-    line.rmatch_indices(' ').find(space).map_or(0, |(at, _)| at + 1)
-}
-
-/// So much all of them have in common from their start.
+/// So much all of them have in common from their start, without a `\` that has lost its sign.
 pub fn common(words: &[String]) -> &str {
     let Some((first, others)) = words.split_first() else { return "" };
     let same = |a: &str, b: &str| {
@@ -174,7 +185,9 @@ pub fn common(words: &[String]) -> &str {
             .find(|((_, a), b)| a != b)
             .map_or(a.len().min(b.len()), |((at, _), _)| at)
     };
-    &first[..others.iter().map(|other| same(first, other)).min().unwrap_or(first.len())]
+    let common = &first[..others.iter().map(|other| same(first, other)).min().unwrap_or(first.len())];
+    let signs = common.len() - common.trim_end_matches('\\').len();
+    &common[..common.len() - signs % 2]
 }
 
 /// What was run before, the newest first.
@@ -258,6 +271,7 @@ mod tests {
         };
         assert_eq!(common(&["firefox", "firefly", "fire"]), "fire");
         assert_eq!(common(&["ภาพ", "ภาษา"]), "ภา");
+        assert_eq!([common(&["a\\ b", "a\\'c"]), common(&["a\\\\b", "a\\\\c"])], ["a", "a\\\\"]);
         assert_eq!([common(&["one"]), common(&[]), common(&["a", "b"])], ["one", "", ""]);
     }
 
@@ -269,5 +283,30 @@ mod tests {
         assert_eq!(history, ["b", "a"]);
         (0..200).for_each(|index| remember(&mut history, &index.to_string()));
         assert_eq!((history.len(), history[0].as_str()), (MOST, "199"));
+    }
+
+    #[test]
+    fn a_name_with_signs_stays_one_word() {
+        let home = std::env::temp_dir().join(format!("undora-signs-{}", std::process::id()));
+        std::fs::create_dir_all(home.join("a'b")).unwrap();
+        for file in ["it's.mp3", "back\\slash", "say \"hi\"", "a'b/c d"] {
+            std::fs::write(home.join(file), "").unwrap();
+        }
+        let own = home.to_str().unwrap();
+        // What comes out has to mean the file that was found, and nothing else.
+        for (line, start, file) in [
+            ("mpv it", 4, "it's.mp3"),
+            ("mpv it\\'s", 4, "it's.mp3"),
+            ("mpv 'back", 4, "back\\slash"),
+            ("mpv x\\\\ say", 8, "say \"hi\""),
+            ("mpv \"say \\\"h", 4, "say \"hi\""),
+            ("mpv a\\'b/c\\ ", 4, "a'b/c d"),
+        ] {
+            let found = ways_from(line, &[], own);
+            assert_eq!((found.start, found.words.len()), (start, 1), "{line}: {found:?}");
+            let whole = format!("{}{}", &line[..start], found.words[0]);
+            assert_eq!(words(&whole, own).last().map(String::as_str), Some(file), "{line}: {whole}");
+        }
+        std::fs::remove_dir_all(&home).unwrap();
     }
 }

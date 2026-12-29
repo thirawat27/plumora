@@ -39,7 +39,7 @@ pub struct Choice {
 
 /// The folder for those of the person.
 pub fn own_folder() -> Option<PathBuf> {
-    data_home().map(|folder| folder.join("plumora/extensions"))
+    crate::folders::data().map(|folder| folder.join("plumora/extensions"))
 }
 
 /// What an extension keeps for itself.
@@ -48,12 +48,7 @@ pub fn data_folder(id: &str) -> Option<PathBuf> {
 }
 
 fn all_data() -> Option<PathBuf> {
-    data_home().map(|folder| folder.join("plumora/extension-data"))
-}
-
-fn data_home() -> Option<PathBuf> {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")))
+    crate::folders::data().map(|folder| folder.join("plumora/extension-data"))
 }
 
 /// All that are there. One of the person comes before one of ours with the same name.

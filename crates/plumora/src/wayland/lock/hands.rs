@@ -50,11 +50,13 @@ impl Lock {
             Does::Known(Key::Enter) if is_at_field => self.enter(now),
             Does::Known(Key::Backspace) => {
                 self.secret.pop();
+                self.forget_accent();
                 self.go_on(now);
             }
             Does::Known(key) if key != Key::Space || !is_at_field => self.tell_used(Event::Key(key), now),
             Does::Clear => {
                 self.secret.clear();
+                self.forget_accent();
                 self.talk.forget();
                 self.go_on(now);
             }
@@ -99,6 +101,11 @@ impl Lock {
     pub(super) fn enter(&mut self, now: Instant) {
         self.talk.enter(&mut self.secret, now);
         self.typed = self.typed.filter(|_| !self.secret.is_empty());
+        self.forget_accent();
+    }
+
+    /// One that waits would change the first letter of the next password.
+    pub(super) fn forget_accent(&self) {
         if let Some(accents) = &self.accents {
             accents.reset();
         }
@@ -128,8 +135,9 @@ impl Lock {
     }
 
     fn tell(&mut self, number: u32, event: Event, now: Instant) {
-        // The screensaver has nothing to press.
+        // The screensaver has nothing to press, and in the rough look nobody takes these away.
         if self.saver.is_none()
+            && !self.is_rough
             && let Some(screen) = self.screen(number)
         {
             screen.events.push(event);

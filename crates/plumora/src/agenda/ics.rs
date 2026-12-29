@@ -615,4 +615,15 @@ mod tests {
         assert_eq!(duration("P9223372036854775807W"), Some(i64::MAX));
         assert!(since.elapsed().as_secs() < 60, "{:?}", since.elapsed());
     }
+
+    #[test]
+    fn the_last_one_stays_where_the_clock_is_ahead_of_greenwich() {
+        let Some(bangkok) = Zone::named("Asia/Bangkok") else { return };
+        let last = |lines: &str| starts(&event(lines), 2026, &bangkok).pop();
+        let weekly = "DTSTART;TZID=Asia/Bangkok:20261207T090000\nRRULE:FREQ=WEEKLY;UNTIL=";
+        assert_eq!(last(&format!("{weekly}20261228T020000Z")), Some(at(2026, 12, 28, 540)));
+        assert_eq!(last(&format!("{weekly}20261228T015959Z")), Some(at(2026, 12, 21, 540)));
+        let daily = "DTSTART;TZID=Asia/Bangkok:20261201T180000\nRRULE:FREQ=DAILY;UNTIL=20261210T165959Z";
+        assert_eq!(last(daily), Some(at(2026, 12, 10, 1080)));
+    }
 }

@@ -583,9 +583,9 @@ impl Service {
         self.send(call.and_then(|call| with(call).ok()));
     }
 
-    pub fn menu(&self, menu: &Place, parent: i32) -> Option<Vec<super::menu::Line>> {
+    pub fn menu(&self, menu: &Place, parent: i32, opens: bool) -> Option<Vec<super::menu::Line>> {
         self.has_told.store(false, Ordering::Relaxed);
-        super::menu::ask(&self.bus, &menu.owner, &menu.path, parent)
+        super::menu::ask(&self.bus, &menu.owner, &menu.path, parent, opens)
     }
 
     /// Hears from now on when this menu changes.

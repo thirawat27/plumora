@@ -37,16 +37,8 @@ impl Shell {
     pub(super) fn read(&mut self, ui: &mut Ui, area: Rect, has_back: bool) {
         let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
         let is_old = notices::is_old();
-        if has_back {
-            let back = self.turn(area, rect(area.min.x, area.min.y, 32.0, 32.0));
-            let r = spot(ui, "back", back, false);
-            named(ui, &r, self.say(Word::Back));
-            let turned = self.language.starts_right();
-            let icon = if turned { icons::CHEVRON_RIGHT } else { icons::CHEVRON_LEFT };
-            ui.painter().icon(back.center(), 17.0, icon, color);
-            if r.clicked {
-                self.reading = false;
-            }
+        if has_back && self.back_button(ui, area) {
+            self.reading = false;
         }
         let start = if has_back { 38.0 } else { 6.0 };
         let title = self.turn(area, rect(area.min.x + start, area.min.y, area.width() - 78.0 - start, 32.0));
@@ -123,12 +115,7 @@ fn plain(message: &serde_json::Value) -> Message {
         let text = ["<b>", "</b>", "<i>", "</i>", "<u>", "</u>"]
             .iter()
             .fold(text.to_string(), |text, mark| text.replace(mark, ""));
-        // The sign for `&` comes last, or it would make new ones.
-        let text =
-            [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&#39;", "'"), ("&amp;", "&")]
-                .iter()
-                .fold(text, |text, (code, sign)| text.replace(code, sign));
-        text.split_whitespace().collect::<Vec<_>>().join(" ")
+        crate::lines::unescaped(&text).split_whitespace().collect::<Vec<_>>().join(" ")
     };
     Message { title: text("summary"), text: text("body"), picture: None }
 }

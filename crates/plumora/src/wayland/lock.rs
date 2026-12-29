@@ -1,9 +1,9 @@
 //! The lock on the screens. It is the only part that can open them, in `open`, and it waits for nothing: whatever
 //! asks another program does that elsewhere. See `docs/superpowers/specs/2026-12-28-lock-screen-design.md`.
 
-use super::Kind;
 use super::repeat::{Held, Rhythm};
 use super::wake::Wake;
+use super::{Kind, can_be_read, flush, way_out};
 use crate::keys::{Accents, Keys};
 use crate::lock::guard;
 use crate::lock::secret::Secret;
@@ -333,7 +333,7 @@ impl Lock {
             }
             self.tell_view(now);
             self.draw(&handle, now)?;
-            flush(&self.connection)?;
+            let is_sent = flush(&self.connection)?;
             heard = Heard::default();
             let Some(reading) = queue.prepare_read() else { continue };
             let bare = (self.is_told && self.shell.is_none() && !self.is_rough).then_some(start + LOOKS);
@@ -344,7 +344,7 @@ impl Lock {
                 wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ });
             let ready;
             {
-                let mut files = vec![PollFd::from_borrowed_fd(reading.connection_fd(), PollFlags::IN)];
+                let mut files = vec![way_out(&reading, is_sent)];
                 let bell = self.shell.as_ref().and_then(|shell| shell.worker.bell());
                 files.extend(bell.map(|bell| PollFd::new(bell, PollFlags::IN)));
                 files.extend(wake.as_ref().map(|wake| PollFd::new(wake.file(), PollFlags::IN)));
@@ -359,7 +359,7 @@ impl Lock {
                     Err(error) => return Err(error.into()),
                 }
                 watch(HANGS);
-                ready = has_news(&files[0]);
+                ready = can_be_read(&files[0]);
                 let mut last = files[first..].iter();
                 let [link, looks, players] =
                     special.map(|file| file.is_some() && last.next().is_some_and(has_news));
@@ -446,6 +446,7 @@ impl Lock {
         self.screens.iter_mut().for_each(|screen| {
             screen.lower();
             screen.paper = None;
+            screen.events.clear();
         });
     }
 
@@ -476,19 +477,23 @@ impl Lock {
             // Many changes come with every song.
             self.music.get_or_insert(now + Duration::from_millis(200));
         }
+        // In the rough look too: a password never stays, and nothing that is due waits for an interface.
+        if self.typed.is_some_and(|typed| typed + FORGOTTEN <= now) {
+            (self.typed, self.again) = (None, None);
+            self.secret.clear();
+            self.forget_accent();
+        }
+        let has_news = self.news.take_if(|due| *due <= now).is_some();
+        let has_music = self.music.take_if(|due| *due <= now).is_some();
         let Some(shell) = &mut self.shell else { return };
-        if self.news.take_if(|due| *due <= now).is_some() {
+        if has_news {
             shell.ask_missed();
         }
-        if self.music.take_if(|due| *due <= now).is_some() {
+        if has_music {
             shell.ask_player();
         }
         if shell.hear() {
             self.redraw(now);
-        }
-        if self.typed.is_some_and(|typed| typed + FORGOTTEN <= now) {
-            (self.typed, self.again) = (None, None);
-            self.secret.clear();
         }
     }
 
@@ -590,15 +595,6 @@ struct Told {
     note: Option<(String, bool)>,
     capitals: bool,
     layout: Option<String>,
-}
-
-/// A compositor that is busy takes the rest later.
-fn flush(connection: &Connection) -> Result<(), Box<dyn Error>> {
-    use wayland_client::backend::WaylandError::Io;
-    match connection.flush() {
-        Err(Io(error)) if error.kind() == std::io::ErrorKind::WouldBlock => Ok(()),
-        result => result.map_err(Into::into),
-    }
 }
 
 /// How long the computer runs, with the time in which it slept.

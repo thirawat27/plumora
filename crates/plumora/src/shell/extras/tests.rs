@@ -356,3 +356,48 @@ fn one_that_has_just_come_can_be_removed() {
     assert!(shell.extras.all.is_empty());
     assert!(!shell.extras.choices.contains_key(ID));
 }
+
+#[test]
+fn nobody_waits_for_an_extension_that_has_gone() {
+    let mut shell = shell("", Vec::new());
+    let before = std::mem::take(&mut shell.extras.all);
+    shell.extras.again.insert(ID.to_string(), Instant::now());
+    shell.follow_installed(&before);
+    assert!(shell.extras.again.is_empty() && shell.extras.shown.is_empty() && shell.extras_due().is_none());
+}
+
+#[test]
+fn whoever_types_into_another_field_keeps_the_first() {
+    let mut shell = shell("", Vec::new());
+    if let Ok(manifest) = &mut shell.extras.all[0].manifest {
+        manifest.settings[0].kind = crate::extensions::manifest::Kind::Text(Default::default());
+    }
+    shell.note_typed(ID, "large", " Bangkok ".to_string(), Instant::now());
+    shell.note_typed(ID, "unit", "C".to_string(), Instant::now());
+    let kept = &shell.extras.choices[ID].settings;
+    assert_eq!(kept.get("large"), Some(&Value::from("Bangkok")));
+    assert_eq!(shell.extras.typed.as_ref().map(|(_, name, ..)| name.as_str()), Some("unit"));
+}
+
+#[test]
+fn one_that_was_removed_does_not_come_back_before_its_files_are_gone() {
+    let mut shell = shell("", Vec::new());
+    let there = |shell: &Shell| {
+        shell
+            .extras
+            .all
+            .iter()
+            .map(|one| Installed {
+                manifest: one.manifest.clone(),
+                id: one.id.clone(),
+                folder: one.folder.clone(),
+                is_ours: false,
+            })
+            .collect::<Vec<_>>()
+    };
+    let all = there(&shell);
+    shell.remove_extra(ID);
+    // Something else was removed or installed meanwhile, and all are read again.
+    shell.take_installed(all);
+    assert!(shell.extras.all.is_empty());
+}
