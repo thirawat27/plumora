@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fi\n"
 
+msgid "Use this computer from another one"
+msgstr "Käytä tätä tietokonetta toiselta koneelta"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Yhdistä VNC-ohjelmalla, joka osaa salata, kuten TigerVNC. Ota tämä käyttöön vain verkoissa, joihin luotat."
+
+msgid "Address"
+msgstr "Osoite"
+
+msgid "User name"
+msgstr "Käyttäjätunnus"
+
+msgid "New password"
+msgstr "Uusi salasana"
+
+msgid "Used from another computer"
+msgstr "Käytössä toiselta tietokoneelta"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Tähän tarvitaan paketti ”wayvnc”."
+
+msgid "Calendar server"
+msgstr "Kalenteripalvelin"
+
+msgid "Address of the server"
+msgstr "Palvelimen osoite"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloudille ja muille CalDAV-palvelimille. Myös uudet tapaamiset voi tallentaa sinne, ja salasana säilytetään avainnipussasi."
+
+msgid "New appointments go to"
+msgstr "Uusien tapaamisten paikka"
+
+msgid "This computer"
+msgstr "Tämä tietokone"
+
+msgid "Change appointment"
+msgstr "Muuta tapaamista"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Tätä tapaamista on sillä välin muutettu muualla."
+
+msgid "Keep mine"
+msgstr "Säilytä omani"
+
+msgid "Keep the other one"
+msgstr "Säilytä toinen"
+
+msgid "It could not be sent to the server."
+msgstr "Lähettäminen palvelimelle ei onnistunut."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Palvelin, nimi tai salasana on väärä."
+
+msgid "Color profile"
+msgstr "Väriprofiili"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC-profiili näyttää värit tällä näytöllä sellaisina kuin ne on tarkoitettu. Se on voimassa seuraavasta kirjautumisesta alkaen, ei yhdessä HDR:n kanssa."
+
 msgid "In a row"
 msgstr "Rivissä"
 
@@ -459,6 +519,9 @@ msgstr "Poista roskat 30 päivän jälkeen"
 
 msgid "Variable refresh rate"
 msgstr "Muuttuva virkistystaajuus"
+
+msgid "HDR from the next login"
+msgstr "HDR seuraavasta kirjautumisesta alkaen"
 
 msgid "Log me in without a password"
 msgstr "Kirjaa minut sisään ilman salasanaa"
