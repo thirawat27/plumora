@@ -1,20 +1,25 @@
 //! Appointments: from files in a folder of the person, and from addresses that the person has added.
 
+mod dav;
 mod fetch;
 mod ics;
+mod keyring;
 mod repeat;
+pub mod server;
 mod store;
 
 pub use fetch::host;
-pub use store::{Agenda, Draft, add, add_address, addresses, delete, folder, remove_address, renew};
+pub use server::{Outcome, Server, Source};
+pub use store::{Agenda, Draft, add, add_address, addresses, change, delete, folder, remove_address, renew};
 
 pub use crate::dates::day_of;
+use std::sync::Arc;
 
 const DAY: i64 = 86_400;
 
 /// One time that something takes place, on the clock of this computer: seconds since 1970 as the clock shows
 /// them, without a zone.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Entry {
     pub title: String,
     pub place: String,
@@ -23,6 +28,10 @@ pub struct Entry {
     pub all_day: bool,
     /// Its name in the file of the person, if it was made here and can be deleted here.
     pub own: Option<String>,
+    /// Where it stands on the server, if it came from there.
+    pub source: Option<Arc<Source>>,
+    /// Whether somebody can change it here: it takes place once, nobody else is invited, and it may be written.
+    pub can_change: bool,
 }
 
 impl Entry {

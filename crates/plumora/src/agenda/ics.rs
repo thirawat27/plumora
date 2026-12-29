@@ -2,7 +2,7 @@
 //! takes little time and little memory, and what cannot be read is left out.
 
 use super::repeat::Rule;
-use super::{DAY, Entry, day_of};
+use super::{DAY, Draft, Entry, Source, day_of};
 use crate::system::zone::Zone;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -58,6 +58,12 @@ pub struct Event {
     instead: Option<Moment>,
     is_cancelled: bool,
     pub is_own: bool,
+    /// Whether others are invited: a server can write to them when something changes.
+    has_guests: bool,
+    /// Whether it takes place more than once, also by a rule that cannot be read.
+    is_repeated: bool,
+    pub source: Option<Arc<Source>>,
+    pub can_change: bool,
 }
 
 /// The appointments of a file.
@@ -173,6 +179,9 @@ struct Raw {
     left_out: Vec<Moment>,
     instead: Option<Moment>,
     is_cancelled: bool,
+    has_guests: bool,
+    /// Whether it takes place more than once, also by a rule that cannot be read.
+    is_repeated: bool,
 }
 
 impl Raw {
@@ -184,7 +193,12 @@ impl Raw {
             "DTSTART" => self.start = moment(about, value, zones),
             "DTEND" => self.end = moment(about, value, zones),
             "DURATION" => self.length = duration(value),
-            "RRULE" => self.rule = Rule::read(value),
+            "RRULE" => {
+                self.rule = Rule::read(value);
+                self.is_repeated = true;
+            }
+            "RDATE" => self.is_repeated = true,
+            "ATTENDEE" | "ORGANIZER" => self.has_guests = true,
             "RECURRENCE-ID" => self.instead = moment(about, value, zones),
             "STATUS" => self.is_cancelled = value.trim().eq_ignore_ascii_case("CANCELLED"),
             "EXDATE" => {
@@ -220,6 +234,10 @@ impl Raw {
             instead: self.instead,
             is_cancelled: self.is_cancelled,
             is_own: false,
+            has_guests: self.has_guests,
+            is_repeated: self.is_repeated,
+            source: None,
+            can_change: false,
         })
     }
 }
@@ -375,6 +393,11 @@ fn duration(value: &str) -> Option<i64> {
 }
 
 impl Event {
+    /// Whether it is one appointment of one person, so that a new title or time says all.
+    pub fn is_simple(&self) -> bool {
+        !self.is_repeated && self.instead.is_none() && !self.has_guests && !self.uid.is_empty()
+    }
+
     /// When it takes place between two moments on the clock here.
     pub fn entries(&self, from: i64, to: i64, here: &Zone) -> Vec<Entry> {
         // On its own clock it can be a day earlier or later.
@@ -410,6 +433,8 @@ impl Event {
                 end: shown + self.length,
                 all_day: self.start.is_day,
                 own: self.is_own.then(|| self.uid.clone()),
+                source: self.source.clone(),
+                can_change: self.can_change && self.is_simple(),
             }
         };
         let is_seen = |entry: &Entry| entry.start < to && (entry.end > from || entry.start >= from);
@@ -417,36 +442,145 @@ impl Event {
     }
 }
 
-/// An appointment as it is written into a file. The times are those of Greenwich, or whole days.
-pub fn write(uid: &str, title: &str, start: i64, end: i64, all_day: bool) -> String {
-    let form = |time: i64| {
-        let now = crate::shell::Now::at(time);
-        let date = format!("{:04}{:02}{:02}", now.year, now.month, now.day);
-        if all_day {
-            return date;
-        }
-        let rest = time.rem_euclid(DAY);
-        format!("{date}T{:02}{:02}{:02}Z", rest / 3600, rest / 60 % 60, rest % 60)
-    };
-    let kind = if all_day { ";VALUE=DATE" } else { "" };
+/// A time of Greenwich as it is written, or a whole day.
+fn form(time: i64, all_day: bool) -> String {
+    let now = crate::shell::Now::at(time);
+    let date = format!("{:04}{:02}{:02}", now.year, now.month, now.day);
+    if all_day {
+        return date;
+    }
+    let rest = time.rem_euclid(DAY);
+    format!("{date}T{:02}{:02}{:02}Z", rest / 3600, rest / 60 % 60, rest % 60)
+}
+
+fn line_of_title(title: &str) -> String {
     let mut title: String =
         title.chars().map(|letter| if letter.is_control() { ' ' } else { letter }).collect();
     for sign in ['\\', ';', ','] {
         title = title.replace(sign, &format!("\\{sign}"));
     }
-    let stamp = std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() as i64);
-    let stamp = crate::shell::Now::at(stamp);
-    let stamp = format!("{:04}{:02}{:02}T000000Z", stamp.year, stamp.month, stamp.day);
+    format!("SUMMARY:{title}")
+}
+
+fn lines_of_times(start: i64, end: i64, all_day: bool) -> [String; 2] {
+    let kind = if all_day { ";VALUE=DATE" } else { "" };
+    [format!("DTSTART{kind}:{}", form(start, all_day)), format!("DTEND{kind}:{}", form(end, all_day))]
+}
+
+fn this_moment() -> i64 {
+    std::time::UNIX_EPOCH.elapsed().map_or(0, |time| time.as_secs() as i64)
+}
+
+/// An appointment as it is written into a file. The times are those of Greenwich, or whole days.
+pub fn write(uid: &str, title: &str, start: i64, end: i64, all_day: bool) -> String {
+    let [begins, ends] = lines_of_times(start, end, all_day);
     let lines = [
         "BEGIN:VEVENT".to_string(),
         format!("UID:{uid}"),
-        format!("DTSTAMP:{stamp}"),
-        format!("DTSTART{kind}:{}", form(start)),
-        format!("DTEND{kind}:{}", form(end)),
-        format!("SUMMARY:{title}"),
+        format!("DTSTAMP:{}", form(this_moment().div_euclid(DAY) * DAY, false)),
+        begins,
+        ends,
+        line_of_title(title),
         "END:VEVENT".to_string(),
     ];
     lines.iter().map(|line| fold(line)).collect()
+}
+
+/// The text with one appointment changed, that with this name or the only one. All that the person has not changed
+/// stays as it is, also what this desktop does not know. `None` if it is not there once, or not simple.
+pub fn changed(text: &str, uid: Option<&str>, before: &Entry, draft: &Draft, here: &Zone) -> Option<String> {
+    let is_it = |event: &Event| uid.is_none_or(|uid| event.uid == uid);
+    let events = read(text.as_bytes());
+    let mut fitting = events.iter().filter(|event| is_it(event));
+    let event = fitting.next().filter(|event| event.is_simple())?;
+    if fitting.next().is_some() || uid.is_none() && blocks(text) != 1 {
+        return None;
+    }
+    let has_new_title = draft.title != before.title;
+    let has_new_time = (draft.start, draft.end, draft.all_day) != (before.start, before.end, before.all_day);
+    let mut new = String::new();
+    // The parts that are open, and the lines of an appointment with the depth of each.
+    let (mut open, mut block): (Vec<String>, Vec<(bool, &str)>) = (Vec::new(), Vec::new());
+    for line in whole_lines(text) {
+        let bare = Lines(line.as_bytes()).next().unwrap_or_default();
+        let (name, _, value) = parts(&bare).unwrap_or_default();
+        let begins = name == "BEGIN" && value.trim().eq_ignore_ascii_case("VEVENT");
+        if name == "BEGIN" {
+            open.push(value.trim().to_ascii_uppercase());
+        }
+        let place = open.iter().position(|name| name == "VEVENT");
+        match place {
+            None => new += line,
+            Some(place) => block.push((place + 1 == open.len() && !begins, line)),
+        }
+        if name == "END" && open.pop().is_some_and(|name| name == "VEVENT") {
+            let lines = std::mem::take(&mut block);
+            let is_this = lines.iter().any(|(is_direct, line)| {
+                let bare = Lines(line.as_bytes()).next().unwrap_or_default();
+                let part = parts(&bare);
+                *is_direct && part.is_some_and(|(name, _, value)| name == "UID" && value.trim() == event.uid)
+            });
+            if !is_this {
+                new.extend(lines.iter().map(|(_, line)| *line));
+                continue;
+            }
+            rewrite(&mut new, &lines, draft, here, has_new_title, has_new_time);
+        }
+    }
+    // What is not closed stays too.
+    new.extend(block.iter().map(|(_, line)| *line));
+    Some(new)
+}
+
+fn rewrite(new: &mut String, lines: &[(bool, &str)], draft: &Draft, here: &Zone, title: bool, time: bool) {
+    let mut version = 0;
+    let mut kept = String::new();
+    for (is_direct, line) in &lines[1..] {
+        let bare = Lines(line.as_bytes()).next().unwrap_or_default();
+        let (name, _, value) = parts(&bare).filter(|_| *is_direct).unwrap_or_default();
+        match &name[..] {
+            "SUMMARY" if title => {}
+            "DTSTART" | "DTEND" | "DURATION" if time => {}
+            "DTSTAMP" | "LAST-MODIFIED" => {}
+            "SEQUENCE" => version = value.trim().parse::<u32>().unwrap_or(0),
+            _ => kept += line,
+        }
+    }
+    let now = form(this_moment(), false);
+    let mut own = vec![
+        format!("DTSTAMP:{now}"),
+        format!("LAST-MODIFIED:{now}"),
+        format!("SEQUENCE:{}", version.saturating_add(1)),
+    ];
+    if title {
+        own.push(line_of_title(&draft.title));
+    }
+    if time {
+        let real = |shown: i64| if draft.all_day { shown } else { here.time_of(shown) };
+        own.extend(lines_of_times(real(draft.start), real(draft.end), draft.all_day));
+    }
+    *new += lines[0].1;
+    new.extend(own.iter().map(|line| fold(line)));
+    *new += &kept;
+}
+
+/// How many appointments there are, also those that cannot be read.
+fn blocks(text: &str) -> usize {
+    text.lines().filter(|line| line.trim().eq_ignore_ascii_case("BEGIN:VEVENT")).count()
+}
+
+/// The lines as they stand there, each with those on which it goes on.
+fn whole_lines(text: &str) -> Vec<&str> {
+    let (mut all, mut start, mut at) = (Vec::new(), 0, 0);
+    for line in text.split_inclusive('\n') {
+        if at > start && !line.starts_with([' ', '\t']) {
+            all.push(&text[start..at]);
+            start = at;
+        }
+        at += line.len();
+    }
+    all.extend((at > start).then(|| &text[start..at]));
+    all
 }
 
 /// A line has at most 75 bytes, and goes on after a space.

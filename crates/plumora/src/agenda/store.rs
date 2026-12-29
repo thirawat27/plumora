@@ -1,8 +1,8 @@
 //! Where the appointments are: files of the person, one of ours, and what came from the net.
 
-use super::Entry;
-use super::fetch;
 use super::ics::{self, Event, MOST_BYTES, MOST_ENTRIES};
+use super::server::{self, Outcome, Source};
+use super::{Entry, fetch};
 use crate::folders;
 use crate::shell::{keep, kept};
 use crate::system::zone::Zone;
@@ -45,16 +45,21 @@ pub fn folder() -> Option<PathBuf> {
     Some(folders::data()?.join("calendars"))
 }
 
-fn cache() -> Option<PathBuf> {
+pub fn cache() -> Option<PathBuf> {
     folders::in_home(".cache/plumora/calendars")
 }
 
 /// The file for an address. Its name does not tell the address.
 fn cached(address: &str) -> Option<PathBuf> {
+    Some(cache()?.join(format!("{}.ics", mark_of(address))))
+}
+
+/// A name for a file that does not tell the address.
+pub fn mark_of(address: &str) -> String {
     let mark = address
         .bytes()
         .fold(0xcbf2_9ce4_8422_2325_u64, |all, byte| (all ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3));
-    Some(cache()?.join(format!("{mark:016x}.ics")))
+    format!("{mark:016x}")
 }
 
 pub fn addresses() -> Vec<String> {
@@ -117,17 +122,20 @@ fn bring(address: &str) -> Result<()> {
 
 /// The addresses whose calendars are older than an hour.
 fn old_ones() -> Vec<String> {
-    let is_old = |address: &String| {
-        let age = cached(address).and_then(|file| file.metadata().ok()?.modified().ok()?.elapsed().ok());
-        age.is_none_or(|age| age >= HOUR)
-    };
-    addresses().into_iter().filter(is_old).collect()
+    addresses().into_iter().filter(|address| is_old(cached(address))).collect()
+}
+
+fn is_old(file: Option<PathBuf>) -> bool {
+    let age = file.and_then(|file| file.metadata().ok()?.modified().ok()?.elapsed().ok());
+    age.is_none_or(|age| age >= HOUR)
 }
 
 /// Brings what is old, but not while the way costs something. Tells whether it was tried.
 pub fn renew() -> bool {
     let old = old_ones();
-    if old.is_empty() {
+    let server = server::server().map_or(Vec::new(), |server| server.calendars);
+    let is_server_old = server.iter().any(|one| is_old(server::file_of(&one.address)));
+    if old.is_empty() && !is_server_old {
         return true;
     }
     if fetch::is_costly() {
@@ -138,6 +146,9 @@ pub fn renew() -> bool {
             // Which one it was is nobody else's business.
             eprintln!("a calendar stays as it is: {error}");
         }
+    }
+    if is_server_old && let Err(error) = server::renew() {
+        eprintln!("the calendars of the server stay as they are: {error}");
     }
     true
 }
@@ -150,6 +161,10 @@ impl Agenda {
             list(&folder, 0, &mut files);
         }
         files.extend(addresses().iter().filter_map(|address| known(cached(address)?)));
+        let served = server::server().map_or(Vec::new(), |server| server.calendars);
+        let served: Vec<_> =
+            served.into_iter().filter_map(|one| Some((server::file_of(&one.address)?, one))).collect();
+        files.extend(served.iter().filter_map(|(file, _)| known(file.clone())));
         files.sort();
         let here = Zone::here();
         if files == self.files && here == self.here {
@@ -169,8 +184,24 @@ impl Agenda {
                 eprintln!("{}: {error}", file.display());
                 continue;
             }
+            if let Some((_, calendar)) = served.iter().find(|(known, _)| known == file) {
+                for item in server::items(&text) {
+                    let mut found = ics::read(item.text.as_bytes());
+                    let source = Source { calendar: calendar.address.clone(), href: item.href };
+                    let (source, is_alone) = (Arc::new(source), found.len() == 1);
+                    for event in &mut found {
+                        event.source = Some(source.clone());
+                        event.can_change = calendar.can_write && is_alone && !item.mark.is_empty();
+                    }
+                    events.append(&mut found);
+                }
+                continue;
+            }
             let mut found = ics::read(&text);
-            found.iter_mut().for_each(|event| event.is_own = Some(file) == own.as_ref());
+            for event in &mut found {
+                event.is_own = Some(file) == own.as_ref();
+                event.can_change = event.is_own;
+            }
             events.append(&mut found);
         }
         Some(Self { events: Arc::new(events), files, here })
@@ -211,11 +242,8 @@ fn list(folder: &Path, depth: usize, files: &mut Vec<(PathBuf, SystemTime, u64)>
     }
 }
 
-/// Writes an appointment into the file of this desktop.
+/// Writes an appointment into the file of this desktop, or to the server if the person wants that.
 pub fn add(draft: &Draft) -> Result<()> {
-    let folder = folder().ok_or_else(|| Error::other("there is no home"))?;
-    std::fs::create_dir_all(&folder)?;
-    let file = folder.join(OWN);
     let uid = std::fs::read_to_string("/proc/sys/kernel/random/uuid")?;
     let here = Zone::here();
     let time = |shown: i64| if draft.all_day { shown } else { here.time_of(shown) };
@@ -226,8 +254,30 @@ pub fn add(draft: &Draft) -> Result<()> {
         time(draft.end),
         draft.all_day,
     );
+    if let Some(calendar) = server::server().and_then(|server| server.target) {
+        return server::add_to(&calendar, uid.trim(), &with("", &event));
+    }
+    let folder = folder().ok_or_else(|| Error::other("there is no home"))?;
+    std::fs::create_dir_all(&folder)?;
+    let file = folder.join(OWN);
     make_private(&file)?;
     write_whole(&file, with(&text_of(&file)?, &event).as_bytes())
+}
+
+/// Gives one of them another title or time, wherever it stands. `anew` is for one on the server that somebody else
+/// has changed too.
+pub fn change(before: &Entry, draft: &Draft, anew: bool) -> Result<Outcome> {
+    let here = Zone::here();
+    if let Some(source) = &before.source {
+        return server::change(source, before, draft, &here, anew);
+    }
+    let file = folder().ok_or_else(|| Error::other("there is no home"))?.join(OWN);
+    let uid = before.own.as_deref().filter(|_| before.can_change);
+    let uid = uid.ok_or_else(|| Error::other("it cannot be changed here"))?;
+    let text = ics::changed(&text_of(&file)?, Some(uid), before, draft, &here);
+    let text = text.ok_or_else(|| Error::other("it is no longer there"))?;
+    write_whole(&file, text.as_bytes())?;
+    Ok(Outcome::Done)
 }
 
 /// Takes one of them out of that file again.
