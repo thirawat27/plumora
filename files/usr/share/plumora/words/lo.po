@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lo\n"
 
+msgid "Use this computer from another one"
+msgstr "ໃຊ້ຄອມພິວເຕີເຄື່ອງນີ້ຈາກເຄື່ອງອື່ນ"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "ເຊື່ອມຕໍ່ດ້ວຍໂປຣແກຣມ VNC ທີ່ເຂົ້າລະຫັດໄດ້ ເຊັ່ນ TigerVNC ເປີດສິ່ງນີ້ສະເພາະໃນເຄືອຂ່າຍທີ່ທ່ານເຊື່ອໃຈ"
+
+msgid "Address"
+msgstr "ທີ່ຢູ່"
+
+msgid "User name"
+msgstr "ຊື່ຜູ້ໃຊ້"
+
+msgid "New password"
+msgstr "ລະຫັດຜ່ານໃໝ່"
+
+msgid "Used from another computer"
+msgstr "ກຳລັງຖືກໃຊ້ຈາກຄອມພິວເຕີເຄື່ອງອື່ນ"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ຕ້ອງມີແພັກເກດ “wayvnc” ສຳລັບສິ່ງນີ້"
+
+msgid "Calendar server"
+msgstr "ເຊີບເວີປະຕິທິນ"
+
+msgid "Address of the server"
+msgstr "ທີ່ຢູ່ຂອງເຊີບເວີ"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "ສຳລັບ Nextcloud ແລະ ເຊີບເວີອື່ນທີ່ມີ CalDAV ນັດໝາຍໃໝ່ກໍເກັບໄວ້ບ່ອນນັ້ນໄດ້ ແລະ ລະຫັດຜ່ານຈະເກັບໄວ້ໃນພວງກະແຈຂອງທ່ານ"
+
+msgid "New appointments go to"
+msgstr "ເກັບນັດໝາຍໃໝ່ໄວ້ໃນ"
+
+msgid "This computer"
+msgstr "ຄອມພິວເຕີເຄື່ອງນີ້"
+
+msgid "Change appointment"
+msgstr "ປ່ຽນນັດໝາຍ"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ໃນລະຫວ່າງນັ້ນ ນັດໝາຍນີ້ໄດ້ຖືກປ່ຽນຈາກບ່ອນອື່ນ"
+
+msgid "Keep mine"
+msgstr "ໃຊ້ອັນຂອງຂ້ອຍ"
+
+msgid "Keep the other one"
+msgstr "ໃຊ້ອີກອັນ"
+
+msgid "It could not be sent to the server."
+msgstr "ສົ່ງໄປຫາເຊີບເວີບໍ່ໄດ້"
+
+msgid "The server, the name or the password is wrong."
+msgstr "ເຊີບເວີ, ຊື່ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"
+
+msgid "Color profile"
+msgstr "ໂປຣໄຟລ໌ສີ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ໂປຣໄຟລ໌ ICC ສະແດງສີໃນໜ້າຈໍນີ້ຕາມທີ່ຄວນຈະເປັນ ມີຜົນຕັ້ງແຕ່ການເຂົ້າສູ່ລະບົບຄັ້ງຕໍ່ໄປ ແລະ ໃຊ້ພ້ອມກັບ HDR ບໍ່ໄດ້"
+
 msgid "In a row"
 msgstr "ລຽງເປັນແຖວ"
 
@@ -459,6 +519,9 @@ msgstr "ລຶບຂອງໃນຖັງຂີ້ເຫຍື້ອຫຼັງ
 
 msgid "Variable refresh rate"
 msgstr "ອັດຕາຣີເຟຣຊແບບປ່ຽນແປງໄດ້"
+
+msgid "HDR from the next login"
+msgstr "HDR ເລີ່ມແຕ່ການເຂົ້າສູ່ລະບົບຄັ້ງຕໍ່ໄປ"
 
 msgid "Log me in without a password"
 msgstr "ເຂົ້າສູ່ລະບົບໂດຍບໍ່ໃຊ້ລະຫັດຜ່ານ"
