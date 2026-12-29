@@ -209,6 +209,9 @@ impl Shell {
             own.cells.retain(|key, _| is_there(key));
             own.all_cells.each().for_each(|cells| cells.retain(|key, _| is_there(key)));
         }
+        let files: HashSet<(&Path, i64)> =
+            items.iter().map(|item| (item.path.as_path(), item.time)).collect();
+        own.wished.retain(|(path, time)| files.contains(&(path.as_path(), *time)));
         own.selected.take_if(|key| !keys.contains(key.as_str()));
         own.anchor.take_if(|key| !keys.contains(key.as_str()));
         own.chosen.retain(|key| keys.contains(key.as_str()));
