@@ -120,6 +120,7 @@ Name[mi]=Ētita kupu
 Name[ht]=Editè tèks
 Name[pap]=Editor di teksto
 Name[ia]=Editor de texto
+Name[ti]=ኣሰናዳኢ ጽሑፍ
 Name[dsb]=Tekstowy editor
 Icon=org.xfce.mousepad
 Exec=mousepad

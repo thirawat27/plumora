@@ -120,6 +120,7 @@ Name[mi]=Oro
 Name[ht]=Son
 Name[pap]=Zonido
 Name[ia]=Sono
+Name[ti]=ድምጺ
 Name[dsb]=Zuk
 Icon=multimedia-volume-control
 Exec=pavucontrol

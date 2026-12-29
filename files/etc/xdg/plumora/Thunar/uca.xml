@@ -122,6 +122,7 @@
 	<name xml:lang="ht">Louvri yon tèminal isit la</name>
 	<name xml:lang="pap">Habri un terminal akinan</name>
 	<name xml:lang="ia">Aperir un terminal hic</name>
+	<name xml:lang="ti">ተርሚናል ኣብዚ ክፈት</name>
 	<name xml:lang="dsb">Terminal how wócyniś</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -253,6 +254,7 @@
 	<name xml:lang="ht">Ansyen vèsyon</name>
 	<name xml:lang="pap">Vershon anterior</name>
 	<name xml:lang="ia">Versiones anterior</name>
+	<name xml:lang="ti">ዝሓለፉ ቨርዥናት</name>
 	<name xml:lang="dsb">Pjerwjejšne wersije</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -388,6 +390,7 @@
 	<name xml:lang="ht">Voye sou yon telefòn</name>
 	<name xml:lang="pap">Manda na un telefòn</name>
 	<name xml:lang="ia">Inviar a un telephono</name>
+	<name xml:lang="ti">ናብ ተሌፎን ስደድ</name>
 	<name xml:lang="dsb">Na telefon pósłaś</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

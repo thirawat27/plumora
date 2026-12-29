@@ -120,6 +120,7 @@ Name[mi]=Pūreta
 Name[ht]=Enprimant
 Name[pap]=Printer
 Name[ia]=Impressoras
+Name[ti]=ፕሪንተራት
 Name[dsb]=Śišćaki
 Icon=printer
 Exec=system-config-printer

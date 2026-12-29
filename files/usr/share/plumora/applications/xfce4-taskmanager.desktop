@@ -120,6 +120,7 @@ Name[mi]=Kaiwhakahaere mahi
 Name[ht]=Jesyonè tach
 Name[pap]=Maneho di tarea
 Name[ia]=Gestor de processos
+Name[ti]=ኣካያዲ ዕማማት
 Name[dsb]=Zastojnik nadawkow
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

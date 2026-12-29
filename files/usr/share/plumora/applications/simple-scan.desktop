@@ -121,6 +121,7 @@ Name[mi]=Matawai
 Name[ht]=Eskanè
 Name[pap]=Skèner
 Name[ia]=Scanner
+Name[ti]=ስካነር
 Name[dsb]=Scanner
 # Debian calls the program of our entry org.gnome.SimpleScan like this: one of them is enough.
 Icon=org.gnome.SimpleScan

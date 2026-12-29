@@ -120,6 +120,7 @@ Name[mi]=Pūrere Bluetooth
 Name[ht]=Aparèy Bluetooth
 Name[pap]=Aparato di Bluetooth
 Name[ia]=Apparatos Bluetooth
+Name[ti]=መሳርሒታት ብሉቱዝ
 Name[dsb]=Rědy Bluetooth
 Icon=blueman
 Exec=blueman-manager

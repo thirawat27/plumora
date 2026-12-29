@@ -120,6 +120,7 @@ Name[mi]=Pūranga
 Name[ht]=Achiv
 Name[pap]=Archivo
 Name[ia]=Archivos
+Name[ti]=መዛግብቲ
 Name[dsb]=Archiwy
 Icon=org.gnome.FileRoller
 Exec=file-roller

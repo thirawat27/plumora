@@ -120,6 +120,7 @@ Name[mi]=Whatunga
 Name[ht]=Rezo
 Name[pap]=Ret
 Name[ia]=Rete
+Name[ti]=መርበብ
 Name[dsb]=Seś
 Icon=preferences-system-network
 Exec=nm-connection-editor
