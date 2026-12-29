@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: az\n"
 
+msgid "Use this computer from another one"
+msgstr "Bu kompüteri başqasından istifadə et"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC kimi şifrələyə bilən VNC proqramı ilə qoşulun. Bunu yalnız etibar etdiyiniz şəbəkələrdə yandırın."
+
+msgid "Address"
+msgstr "Ünvan"
+
+msgid "User name"
+msgstr "İstifadəçi adı"
+
+msgid "New password"
+msgstr "Yeni parol"
+
+msgid "Used from another computer"
+msgstr "Başqa kompüterdən istifadə olunur"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Bunun üçün «wayvnc» paketi lazımdır."
+
+msgid "Calendar server"
+msgstr "Təqvim serveri"
+
+msgid "Address of the server"
+msgstr "Serverin ünvanı"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud və CalDAV dəstəkləyən digər serverlər üçün. Yeni görüşlər də ora yazıla bilər, parol isə açar dəstinizdə saxlanır."
+
+msgid "New appointments go to"
+msgstr "Yeni görüşlərin yeri"
+
+msgid "This computer"
+msgstr "Bu kompüter"
+
+msgid "Change appointment"
+msgstr "Görüşü dəyiş"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Bu arada bu görüş başqa yerdə dəyişdirilib."
+
+msgid "Keep mine"
+msgstr "Mənimkini saxla"
+
+msgid "Keep the other one"
+msgstr "O birini saxla"
+
+msgid "It could not be sent to the server."
+msgstr "Serverə göndərmək alınmadı."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Server, ad və ya parol səhvdir."
+
+msgid "Color profile"
+msgstr "Rəng profili"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC profili bu ekranda rəngləri olduğu kimi göstərir. Növbəti girişdən etibarən qüvvəyə minir və HDR ilə birlikdə işləmir."
+
 msgid "In a row"
 msgstr "Yan-yana"
 
@@ -459,6 +519,9 @@ msgstr "Zibili 30 gündən sonra sil"
 
 msgid "Variable refresh rate"
 msgstr "Dəyişən yeniləmə tezliyi"
+
+msgid "HDR from the next login"
+msgstr "Növbəti girişdən etibarən HDR"
 
 msgid "Log me in without a password"
 msgstr "Parolsuz daxil ol"
