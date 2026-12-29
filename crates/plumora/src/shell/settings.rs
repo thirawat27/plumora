@@ -511,7 +511,7 @@ pub(super) struct Settings {
     /// What the list shows that is open in the place of the page.
     list: Option<Act>,
     /// The list, the language and the screen for which the choices were put together.
-    listed: Option<(Act, usize, usize)>,
+    pub(super) listed: Option<(Act, usize, usize)>,
     screens: Vec<Screen>,
     /// The scale that the hand is choosing.
     scale: Option<u32>,

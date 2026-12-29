@@ -701,6 +701,8 @@ impl Shell {
                 shell.meet_apps(hidden);
                 // An icon can have come with them.
                 shell.strangers.borrow_mut().clear();
+                // Nor does an open list have the same programs in it.
+                shell.settings.listed = None;
                 then(shell);
             },
         );
