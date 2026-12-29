@@ -38,7 +38,9 @@ fn quoted(text: &str) -> String {
 }
 
 pub fn ask(key: &Key, method: &str, address: &str, heads: &[&str], body: Option<&str>) -> Result<Answer> {
-    if !is_address(address) || heads.iter().any(|head| head.contains(char::is_control)) {
+    let is_odd = heads.iter().any(|head| head.contains(char::is_control))
+        || body.is_some_and(|body| body.contains('\0'));
+    if !is_address(address) || is_odd {
         return Err(Error::other("this is no address"));
     }
     // One that leads somewhere else does not get the password there. A change does not go on to another address.
@@ -50,13 +52,15 @@ pub fn ask(key: &Key, method: &str, address: &str, heads: &[&str], body: Option<
         quoted(&format!("{}:{}", key.name, key.password)),
     );
     if method != "PUT" {
-        words += "location\nmax-redirs = 5\n";
+        // The question goes along to the new address, also what is in it.
+        words += "location\nmax-redirs = 5\npost301\npost302\npost303\n";
     }
     for head in heads {
         words += &format!("header = {}\n", quoted(head));
     }
     if let Some(body) = body {
-        words += &format!("data-binary = {}\n", quoted(body));
+        // With this one an `@` at the start is no name of a file.
+        words += &format!("data-raw = {}\n", quoted(body));
     }
     let mut curl = Command::new("curl")
         .args(["--disable", "--config", "-"])
