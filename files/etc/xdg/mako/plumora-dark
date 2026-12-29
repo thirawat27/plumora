@@ -1,4 +1,4 @@
-# Messages, in the look of the desktop. `plumora-session-look` chooses between light and dark.
+# Messages, in the look of the desktop. `plumora-notify` chooses between light and dark.
 anchor=top-right
 layer=overlay
 font=Noto Sans 10.5
