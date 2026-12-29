@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: gu\n"
 
+msgid "Use this computer from another one"
+msgstr "આ કમ્પ્યુટર બીજા કમ્પ્યુટરથી વાપરો"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "એન્ક્રિપ્ટ કરી શકે તેવા VNC પ્રોગ્રામથી જોડાઓ, જેમ કે TigerVNC. ભરોસો હોય તેવા નેટવર્કમાં જ આ ચાલુ કરો."
+
+msgid "Address"
+msgstr "સરનામું"
+
+msgid "User name"
+msgstr "વપરાશકર્તાનું નામ"
+
+msgid "New password"
+msgstr "નવો પાસવર્ડ"
+
+msgid "Used from another computer"
+msgstr "બીજા કમ્પ્યુટરથી વપરાઈ રહ્યું છે"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "આ માટે „wayvnc“ પૅકેજ જરૂરી છે."
+
+msgid "Calendar server"
+msgstr "કૅલેન્ડર સર્વર"
+
+msgid "Address of the server"
+msgstr "સર્વરનું સરનામું"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud અને CalDAV વાળા બીજા સર્વર માટે. નવી મુલાકાતો પણ ત્યાં રાખી શકાય છે, અને પાસવર્ડ તમારા કીરિંગમાં સચવાય છે."
+
+msgid "New appointments go to"
+msgstr "નવી મુલાકાતો રાખવાની જગ્યા"
+
+msgid "This computer"
+msgstr "આ કમ્પ્યુટર"
+
+msgid "Change appointment"
+msgstr "મુલાકાત બદલો"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "આ દરમિયાન આ મુલાકાત બીજે ક્યાંક બદલાઈ છે."
+
+msgid "Keep mine"
+msgstr "મારી રાખો"
+
+msgid "Keep the other one"
+msgstr "બીજી રાખો"
+
+msgid "It could not be sent to the server."
+msgstr "તેને સર્વર પર મોકલી શકાયું નહીં."
+
+msgid "The server, the name or the password is wrong."
+msgstr "સર્વર, નામ અથવા પાસવર્ડ ખોટો છે."
+
+msgid "Color profile"
+msgstr "રંગ પ્રોફાઇલ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC પ્રોફાઇલ આ સ્ક્રીન પર રંગો જેવા હોવા જોઈએ તેવા બતાવે છે. તે આગલા લૉગિનથી લાગુ પડે છે, અને HDR સાથે નહીં."
+
 msgid "In a row"
 msgstr "એક હારમાં"
 
@@ -459,6 +519,9 @@ msgstr "30 દિવસ પછી ટ્રૅશ ખાલી કરો"
 
 msgid "Variable refresh rate"
 msgstr "બદલાતો રિફ્રેશ રેટ"
+
+msgid "HDR from the next login"
+msgstr "આગલા લૉગિનથી HDR"
 
 msgid "Log me in without a password"
 msgstr "પાસવર્ડ વિના લૉગ ઇન કરો"
