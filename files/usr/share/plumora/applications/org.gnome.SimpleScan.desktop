@@ -97,6 +97,7 @@ Name[eo]=Skanilo
 Name[as]=স্কেনাৰ
 Name[bho]=स्कैनर
 Name[an]=Escáner
+Name[crh]=Skaner
 Icon=org.gnome.SimpleScan
 Exec=simple-scan
 Categories=Graphics;Scanning;

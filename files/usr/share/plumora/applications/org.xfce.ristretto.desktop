@@ -97,6 +97,7 @@ Name[eo]=Bildoj
 Name[as]=ছবি
 Name[bho]=तस्वीर
 Name[an]=Imáchens
+Name[crh]=Resimler
 Icon=org.xfce.ristretto
 Exec=ristretto
 Categories=Graphics;

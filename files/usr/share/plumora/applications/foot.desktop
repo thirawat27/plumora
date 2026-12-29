@@ -97,6 +97,7 @@ Name[eo]=Terminalo
 Name[as]=টাৰ্মিনেল
 Name[bho]=टर्मिनल
 Name[an]=Terminal
+Name[crh]=Terminal
 Icon=foot
 Exec=foot
 Categories=System;TerminalEmulator;

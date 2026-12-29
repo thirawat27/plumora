@@ -97,6 +97,7 @@ Name[eo]=Tekstredaktilo
 Name[as]=পাঠ সম্পাদক
 Name[bho]=टेक्स्ट एडिटर
 Name[an]=Editor de texto
+Name[crh]=Metin muarriri
 Icon=org.xfce.mousepad
 Exec=mousepad
 Categories=TextEditor;

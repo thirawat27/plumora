@@ -97,6 +97,7 @@ Name[eo]=Printiloj
 Name[as]=প্ৰিণ্টাৰ
 Name[bho]=प्रिंटर
 Name[an]=Impresoras
+Name[crh]=Printerler
 Icon=printer
 Exec=system-config-printer
 Categories=Settings;

@@ -97,6 +97,7 @@ Name[eo]=Reto
 Name[as]=নেটৱৰ্ক
 Name[bho]=नेटवर्क
 Name[an]=Ret
+Name[crh]=Ağ
 Icon=preferences-system-network
 Exec=nm-connection-editor
 Categories=Settings;Network;

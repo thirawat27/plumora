@@ -97,6 +97,7 @@ Name[eo]=Muziko kaj video
 Name[as]=সংগীত আৰু ভিডিঅ’
 Name[bho]=संगीत आ वीडियो
 Name[an]=Mosica y video
+Name[crh]=Muzıka ve video
 Icon=io.github.celluloid_player.Celluloid
 Exec=celluloid
 Categories=AudioVideo;Video;

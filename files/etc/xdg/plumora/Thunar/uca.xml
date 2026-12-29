@@ -99,6 +99,7 @@
 	<name xml:lang="as">ইয়াত টাৰ্মিনেল খোলক</name>
 	<name xml:lang="bho">इहाँ टर्मिनल खोलीं</name>
 	<name xml:lang="an">Ubrir un terminal aquí</name>
+	<name xml:lang="crh">Mında terminal aç</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
 	<description></description>
@@ -206,6 +207,7 @@
 	<name xml:lang="as">পূৰ্বৰ সংস্কৰণ</name>
 	<name xml:lang="bho">पहिले के संस्करण</name>
 	<name xml:lang="an">Versions anteriors</name>
+	<name xml:lang="crh">Evelki versiyalar</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
 	<description></description>
@@ -317,6 +319,7 @@
 	<name xml:lang="as">ফোনলৈ পঠিয়াওক</name>
 	<name xml:lang="bho">फोन पर भेजीं</name>
 	<name xml:lang="an">Ninviar ta un telefono</name>
+	<name xml:lang="crh">Telefonğa yiber</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>
 	<description></description>

@@ -97,6 +97,7 @@ Name[eo]=Kalkulilo
 Name[as]=কেলকুলেটৰ
 Name[bho]=कैलकुलेटर
 Name[an]=Calculadera
+Name[crh]=Esaplama maşinası
 Icon=galculator
 Exec=galculator
 Categories=Utility;Calculator;

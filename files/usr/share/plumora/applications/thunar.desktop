@@ -97,6 +97,7 @@ Name[eo]=Dosieroj
 Name[as]=ফাইল
 Name[bho]=फाइल
 Name[an]=Fichers
+Name[crh]=Fayllar
 Icon=org.xfce.thunar
 Exec=thunar
 Categories=FileManager;

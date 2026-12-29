@@ -97,6 +97,7 @@ Name[eo]=Arkivoj
 Name[as]=আৰ্কাইভ
 Name[bho]=आर्काइव
 Name[an]=Archivos comprimius
+Name[crh]=Arhivler
 Icon=org.gnome.FileRoller
 Exec=file-roller
 Categories=Utility;Archiving;
