@@ -77,6 +77,7 @@
     <message xml:lang="ast">Undora necesita la contraseña d'un alministrador pa camudar esti ordenador</message>
     <message xml:lang="is">Undora þarf lykilorð kerfisstjóra til að breyta þessari tölvu</message>
     <message xml:lang="fo">Undora krevur loyniorðið hjá einum umsitara fyri at broyta hesa telduna</message>
+    <message xml:lang="nn">Undora treng passordet til ein administrator for å endra denne datamaskina</message>
     <message xml:lang="lb">Undora brauch d'Passwuert vun engem Administrator, fir dëse Computer z'änneren</message>
     <message xml:lang="ga">Teastaíonn focal faire riarthóra ó Undora chun an ríomhaire seo a athrú</message>
     <message xml:lang="gd">Tha feum aig Undora air facal-faire rianaire gus an coimpiutair seo atharrachadh</message>
