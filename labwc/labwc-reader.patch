@@ -2,16 +2,16 @@ A screen reader gets the keys, through org.freedesktop.a11y.KeyboardMonitor on t
 file src/undora-reader.c says who may have them. Few lines around each change, so that other patches fit beside it.
 It needs labwc.patch and labwc-access.patch. Part of Undora OS, under the license of labwc (GPL-2.0-only).
 
-diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.h
---- labwc-0.20.3.orig/include/config/rcxml.h
-+++ labwc-0.20.3/include/config/rcxml.h
-@@ -83,2 +83,3 @@
+diff labwc-0.20.4.orig/include/config/rcxml.h labwc-0.20.4/include/config/rcxml.h
+--- labwc-0.20.4.orig/include/config/rcxml.h
++++ labwc-0.20.4/include/config/rcxml.h
+@@ -84,2 +84,3 @@ struct rcxml {
  	/* <plumora>, see undora.h */
 +	bool undora_reader; /* a screen reader may ask for the keys */
  	enum undora_tiling undora_tiling;
-diff labwc-0.20.3.orig/include/undora-reader.h labwc-0.20.3/include/undora-reader.h
---- labwc-0.20.3.orig/include/undora-reader.h
-+++ labwc-0.20.3/include/undora-reader.h
+diff labwc-0.20.4.orig/include/undora-reader.h labwc-0.20.4/include/undora-reader.h
+--- /dev/null
++++ labwc-0.20.4/include/undora-reader.h
 @@ -0,0 +1,31 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_READER_H
@@ -44,32 +44,33 @@ diff labwc-0.20.3.orig/include/undora-reader.h labwc-0.20.3/include/undora-reade
 +bool undora_reader_key(const struct undora_key *key);
 +
 +#endif /* LABWC_UNDORA_READER_H */
-diff labwc-0.20.3.orig/meson.build labwc-0.20.3/meson.build
---- labwc-0.20.3.orig/meson.build
-+++ labwc-0.20.3/meson.build
-@@ -71,2 +71,3 @@
+diff labwc-0.20.4.orig/meson.build labwc-0.20.4/meson.build
+--- labwc-0.20.4.orig/meson.build
++++ labwc-0.20.4/meson.build
+@@ -75,2 +75,3 @@ xml2 = dependency('libxml-2.0')
  glib = dependency('glib-2.0')
 +gio = dependency('gio-2.0')
  cairo = dependency('cairo')
-@@ -169,2 +170,3 @@
+@@ -173,2 +174,3 @@ labwc_deps = [
    glib,
 +  gio,
    cairo,
-diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
---- labwc-0.20.3.orig/src/config/rcxml.c
-+++ labwc-0.20.3/src/config/rcxml.c
-@@ -1193,2 +1193,4 @@
+diff labwc-0.20.4.orig/src/config/rcxml.c labwc-0.20.4/src/config/rcxml.c
+--- labwc-0.20.4.orig/src/config/rcxml.c
++++ labwc-0.20.4/src/config/rcxml.c
+@@ -1210,2 +1210,4 @@ entry(xmlNode *node, char *nodename, char *content)
  		}
 +	} else if (!strcasecmp(nodename, "reader.plumora")) {
 +		set_bool(content, &rc.undora_reader);
  	} else if (!strcasecmp(nodename, "tiling.plumora")) {
-@@ -1664,2 +1666,3 @@
- 
+@@ -1700,3 +1702,3 @@ rcxml_init(void)
+ 	rc.regions_drop_indicator = false;
+-
 +	rc.undora_reader = false;
  	rc.undora_tiling = UNDORA_TILING_NONE;
-diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
---- labwc-0.20.3.orig/src/input/keyboard.c
-+++ labwc-0.20.3/src/input/keyboard.c
+diff labwc-0.20.4.orig/src/input/keyboard.c labwc-0.20.4/src/input/keyboard.c
+--- labwc-0.20.4.orig/src/input/keyboard.c
++++ labwc-0.20.4/src/input/keyboard.c
 @@ -7,2 +7,3 @@
  #include <wlr/interfaces/wlr_keyboard.h>
 +#include <wlr/types/wlr_input_method_v2.h>
@@ -78,7 +79,7 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  #include "undora-access.h"
 +#include "undora-reader.h"
  #include "view.h"
-@@ -567,2 +569,42 @@
+@@ -582,2 +584,42 @@ handle_compositor_keybindings(struct keyboard *keyboard,
  
 +/* Keys of the screen reader do nothing else */
 +static bool
@@ -121,39 +122,39 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
 +}
 +
  static int
-@@ -644,2 +686,6 @@
+@@ -659,2 +701,6 @@ handle_key(struct wl_listener *listener, void *data)
  
 +	if (undora_takes_key(keyboard, event)) {
 +		return;
 +	}
 +
  	enum lab_key_handled handled =
-diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
---- labwc-0.20.3.orig/src/meson.build
-+++ labwc-0.20.3/src/meson.build
-@@ -28,2 +28,3 @@
+diff labwc-0.20.4.orig/src/meson.build labwc-0.20.4/src/meson.build
+--- labwc-0.20.4.orig/src/meson.build
++++ labwc-0.20.4/src/meson.build
+@@ -30,2 +30,3 @@ labwc_sources = files(
    'tearing.c',
 +  'undora-reader.c',
    'theme.c',
-diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
---- labwc-0.20.3.orig/src/server.c
-+++ labwc-0.20.3/src/server.c
-@@ -81,2 +81,3 @@
+diff labwc-0.20.4.orig/src/server.c labwc-0.20.4/src/server.c
+--- labwc-0.20.4.orig/src/server.c
++++ labwc-0.20.4/src/server.c
+@@ -82,2 +82,3 @@
  #include "undora-access.h"
 +#include "undora-reader.h"
  
-@@ -122,2 +123,3 @@
+@@ -125,2 +126,3 @@ reload_config_and_theme(void)
  	resize_indicator_reconfigure();
 +	undora_reader_follow(rc.undora_reader);
  	kde_server_decoration_update_default();
-@@ -863,2 +865,4 @@
+@@ -869,2 +871,4 @@ server_start(void)
  {
 +	undora_reader_follow(rc.undora_reader);
 +
  	/* Add a Unix socket to the Wayland display. */
-diff labwc-0.20.3.orig/src/undora-reader.c labwc-0.20.3/src/undora-reader.c
---- labwc-0.20.3.orig/src/undora-reader.c
-+++ labwc-0.20.3/src/undora-reader.c
+diff labwc-0.20.4.orig/src/undora-reader.c labwc-0.20.4/src/undora-reader.c
+--- /dev/null
++++ labwc-0.20.4/src/undora-reader.c
 @@ -0,0 +1,467 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*

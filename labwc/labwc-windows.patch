@@ -40,7 +40,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
 +#endif /* LABWC_PLUMORA_PLACES_H */
 --- a/src/config/rcxml.c
 +++ b/src/config/rcxml.c
-@@ -1221,6 +1221,8 @@ entry(xmlNode *node, char *nodename, char *content)
+@@ -1230,6 +1230,8 @@ entry(xmlNode *node, char *nodename, char *content)
  		set_bool(content, &rc.plumora_wrap);
  	} else if (!strcasecmp(nodename, "quiet.plumora")) {
  		set_bool(content, &rc.plumora_quiet);
@@ -49,7 +49,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  	} else if (!strcasecmp(nodename, "solid.plumora")) {
  		rc.undora_solid = CLAMP(atoi(content), 20, 100);
  	} else if (undora_access_option(nodename, content)) {
-@@ -1693,6 +1695,7 @@ rcxml_init(void)
+@@ -1710,6 +1712,7 @@ rcxml_init(void)
  	rc.plumora_switcher_delay = 0;
  	rc.plumora_wrap = false;
  	rc.plumora_quiet = false;
@@ -59,7 +59,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  	rc.workspace_config.popuptime = INT_MIN;
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -17,6 +17,7 @@ labwc_sources = files(
+@@ -18,6 +18,7 @@ labwc_sources = files(
    'overlay.c',
    'placement.c',
    'plumora.c',
@@ -455,7 +455,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
 +}
 --- a/src/server.c
 +++ b/src/server.c
-@@ -78,6 +78,7 @@
+@@ -79,6 +79,7 @@
  #include "view.h"
  #include "workspaces.h"
  #include "xwayland.h"
@@ -463,7 +463,7 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  #include "undora.h"
  #include "undora-access.h"
  #include "undora-reader.h"
-@@ -126,6 +127,7 @@ reload_config_and_theme(void)
+@@ -128,6 +129,7 @@ reload_config_and_theme(void)
  	undora_reader_follow(rc.undora_reader);
  	kde_server_decoration_update_default();
  	undora_reconfigure();
@@ -471,15 +471,15 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  	undora_access_reconfigure();
  	workspaces_reconfigure();
  	undora_workspaces_changed();
-@@ -869,6 +871,7 @@ void
+@@ -872,6 +874,7 @@ void
  server_start(void)
  {
  	undora_reader_follow(rc.undora_reader);
 +	plumora_places_start();
  
  	/* Add a Unix socket to the Wayland display. */
- 	const char *socket = wl_display_add_socket_auto(server.wl_display);
-@@ -914,6 +917,7 @@ server_finish(void)
+ 	const char *socket = NULL;
+@@ -927,6 +930,7 @@ server_finish(void)
  	wl_event_source_remove(server.sigchld_source);
  
  	wl_display_destroy_clients(server.wl_display);
@@ -538,15 +538,15 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
  #include "undora.h"
  #include "window-rules.h"
  #include "wlr/util/log.h"
-@@ -1603,6 +1604,7 @@ view_move_to_workspace(struct view *view, struct workspace *workspace)
- 		wlr_scene_node_reparent(&view->scene_tree->node,
- 			workspace->view_trees[view->layer]);
+@@ -1632,6 +1633,7 @@ view_move_to_workspace(struct view *view, struct workspace *workspace)
+ 			view_set_suspended(view, false);
+ 		}
  		undora_arrange_soon();
 +		plumora_places_changed(view);
  		if (rc.undora_screens) {
  			view_update_visibility(view);
  		}
-@@ -1756,6 +1758,7 @@ view_save_last_placement(struct view *view)
+@@ -1785,6 +1787,7 @@ view_save_last_placement(struct view *view)
  	view->last_placement.relative_geo = view->pending;
  	view->last_placement.relative_geo.x -= output->scene_output->x;
  	view->last_placement.relative_geo.y -= output->scene_output->y;

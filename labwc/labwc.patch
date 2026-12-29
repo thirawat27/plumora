@@ -6,10 +6,10 @@ for attention. The menu of a window marks what is in effect. A workspace can be 
 include/plumora.h says how all this is written in rc.xml. It needs wlroots.patch.
 Part of Undora OS, under the license of labwc (GPL-2.0-only).
 
-diff labwc-0.20.3.orig/include/action.h labwc-0.20.3/include/action.h
---- labwc-0.20.3.orig/include/action.h
-+++ labwc-0.20.3/include/action.h
-@@ -25,8 +25,13 @@
+diff labwc-0.20.4.orig/include/action.h labwc-0.20.4/include/action.h
+--- labwc-0.20.4.orig/include/action.h
++++ labwc-0.20.4/include/action.h
+@@ -25,8 +25,13 @@ struct action *action_create(const char *action_name);
  
  const char *action_get_str(struct action *action, const char *key,
  	const char *default_value);
@@ -23,9 +23,9 @@ diff labwc-0.20.3.orig/include/action.h labwc-0.20.3/include/action.h
  
  void action_arg_add_str(struct action *action, const char *key, const char *value);
  void action_arg_add_actionlist(struct action *action, const char *key);
-diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.h
---- labwc-0.20.3.orig/include/config/rcxml.h
-+++ labwc-0.20.3/include/config/rcxml.h
+diff labwc-0.20.4.orig/include/config/rcxml.h labwc-0.20.4/include/config/rcxml.h
+--- labwc-0.20.4.orig/include/config/rcxml.h
++++ labwc-0.20.4/include/config/rcxml.h
 @@ -11,6 +11,8 @@
  #include "common/font.h"
  #include "common/node-type.h"
@@ -35,7 +35,7 @@ diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.
  
  #define BUTTON_MAP_MAX 16
  
-@@ -78,6 +80,21 @@
+@@ -78,6 +80,21 @@ struct rcxml {
  	bool xdg_shell_server_side_deco;
  	bool hide_maximized_window_titlebar;
  	int gap;
@@ -57,10 +57,10 @@ diff labwc-0.20.3.orig/include/config/rcxml.h labwc-0.20.3/include/config/rcxml.
  	enum adaptive_sync_mode adaptive_sync;
  	enum tearing_mode allow_tearing;
  	enum render_bit_depth target_render_depth;
-diff labwc-0.20.3.orig/include/config/types.h labwc-0.20.3/include/config/types.h
---- labwc-0.20.3.orig/include/config/types.h
-+++ labwc-0.20.3/include/config/types.h
-@@ -112,6 +112,7 @@
+diff labwc-0.20.4.orig/include/config/types.h labwc-0.20.4/include/config/types.h
+--- labwc-0.20.4.orig/include/config/types.h
++++ labwc-0.20.4/include/config/types.h
+@@ -112,6 +112,7 @@ enum window_switcher_order {
  enum cycle_osd_style {
  	CYCLE_OSD_STYLE_CLASSIC,
  	CYCLE_OSD_STYLE_THUMBNAIL,
@@ -68,19 +68,19 @@ diff labwc-0.20.3.orig/include/config/types.h labwc-0.20.3/include/config/types.
  };
  
  enum cycle_workspace_filter {
-diff labwc-0.20.3.orig/include/cycle.h labwc-0.20.3/include/cycle.h
---- labwc-0.20.3.orig/include/cycle.h
-+++ labwc-0.20.3/include/cycle.h
-@@ -166,5 +166,6 @@
+diff labwc-0.20.4.orig/include/cycle.h labwc-0.20.4/include/cycle.h
+--- labwc-0.20.4.orig/include/cycle.h
++++ labwc-0.20.4/include/cycle.h
+@@ -166,5 +166,6 @@ void cycle_osd_scroll_update(struct cycle_osd_output *osd_output);
  
  extern struct cycle_osd_impl cycle_osd_classic_impl;
  extern struct cycle_osd_impl cycle_osd_thumbnail_impl;
 +extern struct cycle_osd_impl cycle_osd_icons_impl;
  
  #endif // LABWC_CYCLE_H
-diff labwc-0.20.3.orig/include/foreign-toplevel/foreign.h labwc-0.20.3/include/foreign-toplevel/foreign.h
---- labwc-0.20.3.orig/include/foreign-toplevel/foreign.h
-+++ labwc-0.20.3/include/foreign-toplevel/foreign.h
+diff labwc-0.20.4.orig/include/foreign-toplevel/foreign.h labwc-0.20.4/include/foreign-toplevel/foreign.h
+--- labwc-0.20.4.orig/include/foreign-toplevel/foreign.h
++++ labwc-0.20.4/include/foreign-toplevel/foreign.h
 @@ -2,12 +2,16 @@
  #ifndef LABWC_FOREIGN_TOPLEVEL_H
  #define LABWC_FOREIGN_TOPLEVEL_H
@@ -98,10 +98,10 @@ diff labwc-0.20.3.orig/include/foreign-toplevel/foreign.h labwc-0.20.3/include/f
  void foreign_toplevel_destroy(struct foreign_toplevel *toplevel);
  
  #endif /* LABWC_FOREIGN_TOPLEVEL_H */
-diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
---- labwc-0.20.3.orig/include/labwc.h
-+++ labwc-0.20.3/include/labwc.h
-@@ -126,6 +126,7 @@
+diff labwc-0.20.4.orig/include/labwc.h labwc-0.20.4/include/labwc.h
+--- labwc-0.20.4.orig/include/labwc.h
++++ labwc-0.20.4/include/labwc.h
+@@ -126,6 +126,7 @@ struct seat {
  
  	struct wl_listener touch_down;
  	struct wl_listener touch_up;
@@ -109,7 +109,7 @@ diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
  	struct wl_listener touch_motion;
  	struct wl_listener touch_frame;
  
-@@ -168,6 +169,7 @@
+@@ -168,6 +169,7 @@ struct server {
  	struct wlr_compositor *compositor;
  
  	struct wl_event_source *sighup_source;
@@ -117,10 +117,10 @@ diff labwc-0.20.3.orig/include/labwc.h labwc-0.20.3/include/labwc.h
  	struct wl_event_source *sigint_source;
  	struct wl_event_source *sigterm_source;
  	struct wl_event_source *sigchld_source;
-diff labwc-0.20.3.orig/include/menu/menu.h labwc-0.20.3/include/menu/menu.h
---- labwc-0.20.3.orig/include/menu/menu.h
-+++ labwc-0.20.3/include/menu/menu.h
-@@ -28,6 +28,8 @@
+diff labwc-0.20.4.orig/include/menu/menu.h labwc-0.20.4/include/menu/menu.h
+--- labwc-0.20.4.orig/include/menu/menu.h
++++ labwc-0.20.4/include/menu/menu.h
+@@ -28,6 +28,8 @@ struct menuitem {
  	struct menu *submenu;
  	bool selectable;
  	bool use_markup;
@@ -129,7 +129,7 @@ diff labwc-0.20.3.orig/include/menu/menu.h labwc-0.20.3/include/menu/menu.h
  	enum menuitem_type type;
  	int native_width;
  	struct wlr_scene_tree *tree;
-@@ -60,6 +62,7 @@
+@@ -60,6 +62,7 @@ struct menu {
  	bool is_pipemenu_child;
  	bool align_left;
  	bool has_icons;
@@ -137,10 +137,10 @@ diff labwc-0.20.3.orig/include/menu/menu.h labwc-0.20.3/include/menu/menu.h
  
  	/* Used to match a window-menu to the view that triggered it. */
  	struct view *triggered_by_view;  /* may be NULL */
-diff labwc-0.20.3.orig/include/output.h labwc-0.20.3/include/output.h
---- labwc-0.20.3.orig/include/output.h
-+++ labwc-0.20.3/include/output.h
-@@ -18,6 +18,14 @@
+diff labwc-0.20.4.orig/include/output.h labwc-0.20.4/include/output.h
+--- labwc-0.20.4.orig/include/output.h
++++ labwc-0.20.4/include/output.h
+@@ -19,6 +19,14 @@ struct output {
  	struct wlr_scene_tree *session_lock_tree;
  	struct wlr_scene_buffer *workspace_osd;
  
@@ -155,9 +155,9 @@ diff labwc-0.20.3.orig/include/output.h labwc-0.20.3/include/output.h
  	/* In output-relative scene coordinates */
  	struct wlr_box usable_area;
  
-diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
---- labwc-0.20.3.orig/include/plumora.h
-+++ labwc-0.20.3/include/plumora.h
+diff labwc-0.20.4.orig/include/plumora.h labwc-0.20.4/include/plumora.h
+--- /dev/null
++++ labwc-0.20.4/include/plumora.h
 @@ -0,0 +1,88 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_PLUMORA_H
@@ -247,10 +247,10 @@ diff labwc-0.20.3.orig/include/plumora.h labwc-0.20.3/include/plumora.h
 +void plumora_tell_marks(void);
 +
 +#endif /* LABWC_PLUMORA_H */
-diff labwc-0.20.3.orig/include/ssd-internal.h labwc-0.20.3/include/ssd-internal.h
---- labwc-0.20.3.orig/include/ssd-internal.h
-+++ labwc-0.20.3/include/ssd-internal.h
-@@ -115,6 +115,7 @@
+diff labwc-0.20.4.orig/include/ssd-internal.h labwc-0.20.4/include/ssd-internal.h
+--- labwc-0.20.4.orig/include/ssd-internal.h
++++ labwc-0.20.4/include/ssd-internal.h
+@@ -115,6 +115,7 @@ struct ssd {
  		struct ssd_border_subtree {
  			struct wlr_scene_tree *tree;
  			struct wlr_scene_rect *top, *bottom, *left, *right;
@@ -258,7 +258,7 @@ diff labwc-0.20.3.orig/include/ssd-internal.h labwc-0.20.3/include/ssd-internal.
  		} subtrees[2]; /* indexed by enum ssd_active_state */
  	} border;
  
-@@ -176,6 +177,7 @@
+@@ -176,6 +177,7 @@ bool ssd_should_be_squared(struct ssd *ssd);
  
  void ssd_border_create(struct ssd *ssd);
  void ssd_border_update(struct ssd *ssd);
@@ -266,10 +266,10 @@ diff labwc-0.20.3.orig/include/ssd-internal.h labwc-0.20.3/include/ssd-internal.
  void ssd_border_destroy(struct ssd *ssd);
  
  void ssd_extents_create(struct ssd *ssd);
-diff labwc-0.20.3.orig/include/theme.h labwc-0.20.3/include/theme.h
---- labwc-0.20.3.orig/include/theme.h
-+++ labwc-0.20.3/include/theme.h
-@@ -126,6 +126,8 @@
+diff labwc-0.20.4.orig/include/theme.h labwc-0.20.4/include/theme.h
+--- labwc-0.20.4.orig/include/theme.h
++++ labwc-0.20.4/include/theme.h
+@@ -126,6 +126,8 @@ struct theme {
  
  		struct lab_data_buffer *corner_top_left_normal;
  		struct lab_data_buffer *corner_top_right_normal;
@@ -278,9 +278,9 @@ diff labwc-0.20.3.orig/include/theme.h labwc-0.20.3/include/theme.h
  
  		struct lab_data_buffer *shadow_corner_top;
  		struct lab_data_buffer *shadow_corner_bottom;
-diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
---- labwc-0.20.3.orig/include/undora.h
-+++ labwc-0.20.3/include/undora.h
+diff labwc-0.20.4.orig/include/undora.h labwc-0.20.4/include/undora.h
+--- /dev/null
++++ labwc-0.20.4/include/undora.h
 @@ -0,0 +1,98 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_H
@@ -380,10 +380,10 @@ diff labwc-0.20.3.orig/include/undora.h labwc-0.20.3/include/undora.h
 +void undora_picture_shown(struct output *output);
 +
 +#endif /* LABWC_UNDORA_H */
-diff labwc-0.20.3.orig/include/view.h labwc-0.20.3/include/view.h
---- labwc-0.20.3.orig/include/view.h
-+++ labwc-0.20.3/include/view.h
-@@ -259,6 +259,21 @@
+diff labwc-0.20.4.orig/include/view.h labwc-0.20.4/include/view.h
+--- labwc-0.20.4.orig/include/view.h
++++ labwc-0.20.4/include/view.h
+@@ -260,6 +260,21 @@ struct view {
  		struct lab_scene_rect *rect;
  	} resize_outlines;
  
@@ -405,10 +405,10 @@ diff labwc-0.20.3.orig/include/view.h labwc-0.20.3/include/view.h
  	struct mappable mappable;
  
  	struct wl_listener destroy;
-diff labwc-0.20.3.orig/include/workspaces.h labwc-0.20.3/include/workspaces.h
---- labwc-0.20.3.orig/include/workspaces.h
-+++ labwc-0.20.3/include/workspaces.h
-@@ -16,6 +16,7 @@
+diff labwc-0.20.4.orig/include/workspaces.h labwc-0.20.4/include/workspaces.h
+--- labwc-0.20.4.orig/include/workspaces.h
++++ labwc-0.20.4/include/workspaces.h
+@@ -16,6 +16,7 @@ struct workspace {
  	char *name;
  	struct wlr_scene_tree *tree;
  	struct wlr_scene_tree *view_trees[3];
@@ -416,7 +416,7 @@ diff labwc-0.20.3.orig/include/workspaces.h labwc-0.20.3/include/workspaces.h
  
  	struct wlr_ext_workspace_handle_v1 *ext_workspace;
  };
-@@ -26,6 +27,13 @@
+@@ -26,6 +27,13 @@ void workspaces_destroy(void);
  void workspaces_osd_hide(struct seat *seat);
  struct workspace *workspaces_find(struct workspace *anchor, const char *name,
  	bool wrap);
@@ -430,10 +430,10 @@ diff labwc-0.20.3.orig/include/workspaces.h labwc-0.20.3/include/workspaces.h
  void workspaces_reconfigure(void);
  
  #endif /* LABWC_WORKSPACES_H */
-diff labwc-0.20.3.orig/include/xwayland.h labwc-0.20.3/include/xwayland.h
---- labwc-0.20.3.orig/include/xwayland.h
-+++ labwc-0.20.3/include/xwayland.h
-@@ -55,10 +55,11 @@
+diff labwc-0.20.4.orig/include/xwayland.h labwc-0.20.4/include/xwayland.h
+--- labwc-0.20.4.orig/include/xwayland.h
++++ labwc-0.20.4/include/xwayland.h
+@@ -55,10 +55,11 @@ struct xwayland_view {
  	struct wl_listener set_window_type;
  	struct wl_listener set_icon;
  	struct wl_listener focus_in;
@@ -446,9 +446,9 @@ diff labwc-0.20.3.orig/include/xwayland.h labwc-0.20.3/include/xwayland.h
  
  	/* Events coming in from the view itself */
  	struct {
-diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
---- labwc-0.20.3.orig/src/action.c
-+++ labwc-0.20.3/src/action.c
+diff labwc-0.20.4.orig/src/action.c labwc-0.20.4/src/action.c
+--- labwc-0.20.4.orig/src/action.c
++++ labwc-0.20.4/src/action.c
 @@ -33,6 +33,8 @@
  #include "ssd.h"
  #include "theme.h"
@@ -458,7 +458,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  #include "view.h"
  #include "workspaces.h"
  
-@@ -138,6 +140,15 @@
+@@ -140,6 +142,15 @@ struct action_arg_list {
  	X(ZOOM_IN, "ZoomIn") \
  	X(ZOOM_OUT, "ZoomOut") \
  	X(TOGGLE_SHOW_DESKTOP, "ToggleShowDesktop") \
@@ -474,7 +474,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  	X(WARP_CURSOR, "WarpCursor") \
  	X(HIDE_CURSOR, "HideCursor") \
  	X(DEBUG_TOGGLE_KEY_STATE_INDICATOR, "DebugToggleKeyStateIndicator")
-@@ -261,7 +272,7 @@
+@@ -263,7 +274,7 @@ action_get_str(struct action *action, const char *key, const char *default_value
  	return arg ? arg->value : default_value;
  }
  
@@ -483,7 +483,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  action_get_bool(struct action *action, const char *key, bool default_value)
  {
  	struct action_arg_bool *arg = action_get_arg(action, key, LAB_ACTION_ARG_BOOL);
-@@ -314,6 +325,7 @@
+@@ -316,6 +327,7 @@ action_arg_from_xml_node(struct action *action, const char *nodename, const char
  	case ACTION_TYPE_SNAP_TO_EDGE:
  	case ACTION_TYPE_GROW_TO_EDGE:
  	case ACTION_TYPE_SHRINK_TO_EDGE:
@@ -491,7 +491,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		if (!strcmp(argument, "direction")) {
  			bool tiled = (action->type == ACTION_TYPE_TOGGLE_SNAP_TO_EDGE
  					|| action->type == ACTION_TYPE_SNAP_TO_EDGE);
-@@ -639,6 +651,7 @@
+@@ -641,6 +653,7 @@ action_is_valid(struct action *action)
  	case ACTION_TYPE_SNAP_TO_EDGE:
  	case ACTION_TYPE_GROW_TO_EDGE:
  	case ACTION_TYPE_SHRINK_TO_EDGE:
@@ -499,7 +499,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		arg_name = "direction";
  		arg_type = LAB_ACTION_ARG_INT;
  		break;
-@@ -676,6 +689,58 @@
+@@ -678,6 +691,58 @@ action_is_show_menu(struct action *action)
  	return action->type == ACTION_TYPE_SHOW_MENU;
  }
  
@@ -558,7 +558,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  void
  action_free(struct action *action)
  {
-@@ -1122,6 +1187,9 @@
+@@ -1124,6 +1189,9 @@ run_action(struct view *view, struct action *action,
  				view_apply_natural_geometry(view);
  				break;
  			}
@@ -568,7 +568,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  			bool combine = action_get_bool(action, "combine", false);
  			view_snap_to_edge(view, edge, /*across_outputs*/ true,
  				combine);
-@@ -1270,7 +1338,10 @@
+@@ -1282,7 +1350,10 @@ run_action(struct view *view, struct action *action,
  			 * set by button press handling. For keybind-triggered
  			 * Move, set it now from current cursor position.
  			 */
@@ -580,7 +580,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  				interactive_set_grab_context(ctx);
  			}
  			interactive_begin(view, LAB_INPUT_STATE_MOVE,
-@@ -1291,7 +1362,9 @@
+@@ -1303,7 +1374,9 @@ run_action(struct view *view, struct action *action,
  			 * set by button press handling. For keybind-triggered
  			 * Resize, set it now from current cursor position.
  			 */
@@ -591,7 +591,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  				interactive_set_grab_context(ctx);
  			}
  			interactive_begin(view, LAB_INPUT_STATE_RESIZE,
-@@ -1365,8 +1438,9 @@
+@@ -1377,8 +1450,9 @@ run_action(struct view *view, struct action *action,
  		 * removed the action during the initial parsing step as it is
  		 * a required argument for both SendToDesktop and GoToDesktop.
  		 */
@@ -602,7 +602,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  		if (action->type == ACTION_TYPE_GO_TO_DESKTOP) {
  			bool toggle = action_get_bool(action, "toggle", false);
  			if (target_workspace == server.workspaces.current
-@@ -1386,7 +1460,9 @@
+@@ -1398,7 +1472,9 @@ run_action(struct view *view, struct action *action,
  				desktop_focus_topmost_view();
  			}
  		}
@@ -613,7 +613,7 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  			workspaces_switch_to(target_workspace,
  				/*update_focus*/ true);
  		}
-@@ -1596,6 +1672,41 @@
+@@ -1608,6 +1684,41 @@ run_action(struct view *view, struct action *action,
  	case ACTION_TYPE_TOGGLE_SHOW_DESKTOP:
  		show_desktop_toggle();
  		break;
@@ -655,9 +655,9 @@ diff labwc-0.20.3.orig/src/action.c labwc-0.20.3/src/action.c
  	case ACTION_TYPE_WARP_CURSOR: {
  		const char *to = action_get_str(action, "to", "output");
  		const char *x = action_get_str(action, "x", "center");
-diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
---- labwc-0.20.3.orig/src/config/rcxml.c
-+++ labwc-0.20.3/src/config/rcxml.c
+diff labwc-0.20.4.orig/src/config/rcxml.c labwc-0.20.4/src/config/rcxml.c
+--- labwc-0.20.4.orig/src/config/rcxml.c
++++ labwc-0.20.4/src/config/rcxml.c
 @@ -32,6 +32,7 @@
  #include "config/touch.h"
  #include "cycle.h"
@@ -666,7 +666,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  #include "regions.h"
  #include "ssd.h"
  #include "translate.h"
-@@ -1161,6 +1162,12 @@
+@@ -1170,6 +1171,12 @@ entry(xmlNode *node, char *nodename, char *content)
  		fill_font(node);
  	} else if (!strcasecmp(nodename, "map.tablet")) {
  		fill_tablet_button_map(node);
@@ -679,7 +679,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  
  	/* handle nodes without content, e.g. <keyboard><default /> */
  	} else if (!strcmp(nodename, "default.keyboard")) {
-@@ -1191,6 +1198,28 @@
+@@ -1200,6 +1207,28 @@ entry(xmlNode *node, char *nodename, char *content)
  		} else {
  			rc.xdg_shell_server_side_deco = true;
  		}
@@ -708,7 +708,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  	} else if (!strcmp(nodename, "gap.core")) {
  		rc.gap = atoi(content);
  	} else if (!strcasecmp(nodename, "adaptiveSync.core")) {
-@@ -1344,6 +1373,8 @@
+@@ -1357,6 +1386,8 @@ entry(xmlNode *node, char *nodename, char *content)
  			rc.window_switcher.osd.style = CYCLE_OSD_STYLE_CLASSIC;
  		} else if (!strcasecmp(content, "thumbnail")) {
  			rc.window_switcher.osd.style = CYCLE_OSD_STYLE_THUMBNAIL;
@@ -717,7 +717,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  		} else {
  			wlr_log(WLR_ERROR, "Invalid windowSwitcher style '%s': "
  				"should be one of classic|thumbnail", content);
-@@ -1563,6 +1594,7 @@
+@@ -1576,6 +1607,7 @@ rcxml_init(void)
  		wl_list_init(&rc.window_switcher.osd.fields);
  		wl_list_init(&rc.window_rules);
  		wl_list_init(&rc.touch_configs);
@@ -725,9 +725,9 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  	}
  	has_run = true;
  
-@@ -1646,6 +1678,16 @@
- 	rc.resize_corner_range = -1;
- 	rc.resize_minimum_area = 8;
+@@ -1664,6 +1696,16 @@ rcxml_init(void)
+ 
+ 	rc.regions_drop_indicator = false;
  
 +	rc.undora_tiling = UNDORA_TILING_NONE;
 +	rc.undora_animations = false;
@@ -742,7 +742,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  	rc.workspace_config.popuptime = INT_MIN;
  	rc.workspace_config.min_nr_workspaces = 1;
  
-@@ -2168,6 +2210,8 @@
+@@ -2190,6 +2232,8 @@ rcxml_finish(void)
  		zfree(w);
  	}
  
@@ -751,9 +751,9 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  	regions_destroy(NULL, &rc.regions);
  
  	clear_window_switcher_fields();
-diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
---- labwc-0.20.3.orig/src/cycle/cycle.c
-+++ labwc-0.20.3/src/cycle/cycle.c
+diff labwc-0.20.4.orig/src/cycle/cycle.c labwc-0.20.4/src/cycle/cycle.c
+--- labwc-0.20.4.orig/src/cycle/cycle.c
++++ labwc-0.20.4/src/cycle/cycle.c
 @@ -22,6 +22,23 @@
  static bool init_cycle(struct cycle_filter filter);
  static void update_cycle(void);
@@ -778,7 +778,7 @@ diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
  
  static void
  update_preview_outlines(struct view *view)
-@@ -162,9 +179,17 @@
+@@ -162,9 +179,17 @@ cycle_begin(enum lab_cycle_dir direction,
  		return;
  	}
  
@@ -796,7 +796,7 @@ diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
  
  	struct view *active_view = server.active_view;
  	if (active_view && active_view->cycle_link.next) {
-@@ -259,6 +284,8 @@
+@@ -265,6 +290,8 @@ get_osd_impl(void)
  		return &cycle_osd_classic_impl;
  	case CYCLE_OSD_STYLE_THUMBNAIL:
  		return &cycle_osd_thumbnail_impl;
@@ -805,7 +805,7 @@ diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
  	}
  	return NULL;
  }
-@@ -422,8 +449,14 @@
+@@ -428,8 +455,14 @@ init_cycle(struct cycle_filter filter)
  		return false;
  	}
  	server.cycle.filter = filter;
@@ -821,7 +821,7 @@ diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
  		/* Create OSD */
  		uint64_t osd_outputs = get_outputs_by_filter(rc.window_switcher.osd.output_filter);
  		struct output *output;
-@@ -447,14 +480,15 @@
+@@ -453,14 +486,15 @@ init_cycle(struct cycle_filter filter)
  				&osd_output->tree_destroy);
  		}
  	}
@@ -839,10 +839,10 @@ diff labwc-0.20.3.orig/src/cycle/cycle.c labwc-0.20.3/src/cycle/cycle.c
  
  	if (rc.window_switcher.osd.show) {
  		struct cycle_osd_output *osd_output;
-diff labwc-0.20.3.orig/src/cycle/meson.build labwc-0.20.3/src/cycle/meson.build
---- labwc-0.20.3.orig/src/cycle/meson.build
-+++ labwc-0.20.3/src/cycle/meson.build
-@@ -2,6 +2,7 @@
+diff labwc-0.20.4.orig/src/cycle/meson.build labwc-0.20.4/src/cycle/meson.build
+--- labwc-0.20.4.orig/src/cycle/meson.build
++++ labwc-0.20.4/src/cycle/meson.build
+@@ -2,6 +2,7 @@ labwc_sources += files(
    'cycle.c',
    'osd-classic.c',
    'osd-field.c',
@@ -850,9 +850,9 @@ diff labwc-0.20.3.orig/src/cycle/meson.build labwc-0.20.3/src/cycle/meson.build
    'osd-scroll.c',
    'osd-thumbnail.c',
  )
-diff labwc-0.20.3.orig/src/cycle/osd-icons.c labwc-0.20.3/src/cycle/osd-icons.c
---- labwc-0.20.3.orig/src/cycle/osd-icons.c
-+++ labwc-0.20.3/src/cycle/osd-icons.c
+diff labwc-0.20.4.orig/src/cycle/osd-icons.c labwc-0.20.4/src/cycle/osd-icons.c
+--- /dev/null
++++ labwc-0.20.4/src/cycle/osd-icons.c
 @@ -0,0 +1,159 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/* The window switcher with nothing but icons, and the title of the chosen one */
@@ -1013,9 +1013,9 @@ diff labwc-0.20.3.orig/src/cycle/osd-icons.c labwc-0.20.3/src/cycle/osd-icons.c
 +	.init = cycle_osd_icons_init,
 +	.update = cycle_osd_icons_update,
 +};
-diff labwc-0.20.3.orig/src/desktop.c labwc-0.20.3/src/desktop.c
---- labwc-0.20.3.orig/src/desktop.c
-+++ labwc-0.20.3/src/desktop.c
+diff labwc-0.20.4.orig/src/desktop.c labwc-0.20.4/src/desktop.c
+--- labwc-0.20.4.orig/src/desktop.c
++++ labwc-0.20.4/src/desktop.c
 @@ -19,6 +19,7 @@
  #include "ssd.h"
  #include "view.h"
@@ -1032,7 +1032,7 @@ diff labwc-0.20.3.orig/src/desktop.c labwc-0.20.3/src/desktop.c
  	/*
  	 * Adjust window positions/sizes. Skip views with no size since
  	 * we can't do anything useful with them; they will presumably
-@@ -144,7 +146,7 @@
+@@ -144,7 +146,7 @@ desktop_focus_view_internal(struct view *view, bool raise, bool allow_delay)
  	 * (unnecessary for omnipresent views).
  	 */
  	if (!view->visible_on_all_workspaces) {
@@ -1041,9 +1041,9 @@ diff labwc-0.20.3.orig/src/desktop.c labwc-0.20.3/src/desktop.c
  	}
  
  	/*
-diff labwc-0.20.3.orig/src/foreign-toplevel/foreign.c labwc-0.20.3/src/foreign-toplevel/foreign.c
---- labwc-0.20.3.orig/src/foreign-toplevel/foreign.c
-+++ labwc-0.20.3/src/foreign-toplevel/foreign.c
+diff labwc-0.20.4.orig/src/foreign-toplevel/foreign.c labwc-0.20.4/src/foreign-toplevel/foreign.c
+--- labwc-0.20.4.orig/src/foreign-toplevel/foreign.c
++++ labwc-0.20.4/src/foreign-toplevel/foreign.c
 @@ -1,6 +1,7 @@
  // SPDX-License-Identifier: GPL-2.0-only
  #include "foreign-toplevel/foreign.h"
@@ -1052,10 +1052,11 @@ diff labwc-0.20.3.orig/src/foreign-toplevel/foreign.c labwc-0.20.3/src/foreign-t
  #include "common/mem.h"
  #include "foreign-toplevel/ext-foreign.h"
  #include "foreign-toplevel/wlr-foreign.h"
-@@ -35,6 +36,15 @@
+@@ -34,6 +35,15 @@ foreign_toplevel_set_parent(struct foreign_toplevel *toplevel, struct foreign_to
+ 		parent ? &parent->wlr_toplevel : NULL);
  }
  
- void
++void
 +foreign_toplevel_set_marks(struct foreign_toplevel *toplevel, bool wants_attention, bool is_away)
 +{
 +	if (toplevel->wlr_toplevel.handle) {
@@ -1064,13 +1065,12 @@ diff labwc-0.20.3.orig/src/foreign-toplevel/foreign.c labwc-0.20.3/src/foreign-t
 +	}
 +}
 +
-+void
+ void
  foreign_toplevel_destroy(struct foreign_toplevel *toplevel)
  {
- 	assert(toplevel);
-diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
---- labwc-0.20.3.orig/src/input/cursor.c
-+++ labwc-0.20.3/src/input/cursor.c
+diff labwc-0.20.4.orig/src/input/cursor.c labwc-0.20.4/src/input/cursor.c
+--- labwc-0.20.4.orig/src/input/cursor.c
++++ labwc-0.20.4/src/input/cursor.c
 @@ -37,6 +37,7 @@
  #include "ssd.h"
  #include "view.h"
@@ -1079,7 +1079,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  
  #if WLR_HAS_LIBINPUT_BACKEND
  	#include <wlr/backend/libinput.h>
-@@ -305,6 +306,7 @@
+@@ -313,6 +314,7 @@ process_cursor_move(uint32_t time)
  
  	view_move(view, x, y);
  	overlay_update(&server.seat);
@@ -1087,7 +1087,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  }
  
  static void
-@@ -543,6 +545,7 @@
+@@ -551,6 +553,7 @@ cursor_update_common(const struct cursor_context *ctx,
  	struct seat *seat = &server.seat;
  	struct wlr_seat *wlr_seat = seat->wlr_seat;
  
@@ -1095,7 +1095,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  	ssd_update_hovered_button(ctx->node);
  
  	if (server.input_mode != LAB_INPUT_STATE_PASSTHROUGH) {
-@@ -1103,6 +1106,11 @@
+@@ -1121,6 +1124,11 @@ process_press_mousebinding(struct cursor_context *ctx,
  	bool consumed_by_frame_context = false;
  	uint32_t modifiers = keyboard_get_all_modifiers(&server.seat);
  
@@ -1107,9 +1107,9 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  	wl_list_for_each(mousebind, &rc.mousebinds, link) {
  		if (ctx->type == LAB_NODE_CLIENT
  				&& !mousebind->override_inhibition
-diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
---- labwc-0.20.3.orig/src/input/gestures.c
-+++ labwc-0.20.3/src/input/gestures.c
+diff labwc-0.20.4.orig/src/input/gestures.c labwc-0.20.4/src/input/gestures.c
+--- labwc-0.20.4.orig/src/input/gestures.c
++++ labwc-0.20.4/src/input/gestures.c
 @@ -5,6 +5,7 @@
  #include "common/macros.h"
  #include "labwc.h"
@@ -1118,7 +1118,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  
  static void
  handle_pinch_begin(struct wl_listener *listener, void *data)
-@@ -15,6 +16,9 @@
+@@ -15,6 +16,9 @@ handle_pinch_begin(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1128,7 +1128,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_pinch_begin(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->fingers);
  }
-@@ -28,6 +32,9 @@
+@@ -28,6 +32,9 @@ handle_pinch_update(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1138,7 +1138,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_pinch_update(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->dx, event->dy,
  		event->scale, event->rotation);
-@@ -42,6 +49,9 @@
+@@ -42,6 +49,9 @@ handle_pinch_end(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1148,7 +1148,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_pinch_end(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->cancelled);
  }
-@@ -55,6 +65,9 @@
+@@ -55,6 +65,9 @@ handle_swipe_begin(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1158,7 +1158,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_swipe_begin(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->fingers);
  }
-@@ -68,6 +81,9 @@
+@@ -68,6 +81,9 @@ handle_swipe_update(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1168,7 +1168,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_swipe_update(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->dx, event->dy);
  }
-@@ -81,6 +97,9 @@
+@@ -81,6 +97,9 @@ handle_swipe_end(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1178,7 +1178,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_swipe_end(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->cancelled);
  }
-@@ -94,6 +113,9 @@
+@@ -94,6 +113,9 @@ handle_hold_begin(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1188,7 +1188,7 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_hold_begin(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->fingers);
  }
-@@ -107,6 +129,9 @@
+@@ -107,6 +129,9 @@ handle_hold_end(struct wl_listener *listener, void *data)
  	idle_manager_notify_activity(seat->wlr_seat);
  	cursor_set_visible(seat, /* visible */ true);
  
@@ -1198,10 +1198,10 @@ diff labwc-0.20.3.orig/src/input/gestures.c labwc-0.20.3/src/input/gestures.c
  	wlr_pointer_gestures_v1_send_hold_end(seat->pointer_gestures,
  		seat->wlr_seat, event->time_msec, event->cancelled);
  }
-diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
---- labwc-0.20.3.orig/src/input/keyboard.c
-+++ labwc-0.20.3/src/input/keyboard.c
-@@ -548,6 +548,12 @@
+diff labwc-0.20.4.orig/src/input/keyboard.c labwc-0.20.4/src/input/keyboard.c
+--- labwc-0.20.4.orig/src/input/keyboard.c
++++ labwc-0.20.4/src/input/keyboard.c
+@@ -555,6 +555,12 @@ handle_compositor_keybindings(struct keyboard *keyboard,
  	/*
  	 * Handle compositor keybinds
  	 */
@@ -1214,7 +1214,7 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  	cur_keybind = match_keybinding(&keyinfo, keyboard->is_virtual);
  	if (cur_keybind && (!locked || cur_keybind->allow_when_locked)) {
  		/*
-@@ -664,6 +670,9 @@
+@@ -671,6 +677,9 @@ handle_key(struct wl_listener *listener, void *data)
  		wlr_seat_keyboard_notify_key(wlr_seat, event->time_msec,
  			event->keycode, event->state);
  	}
@@ -1224,9 +1224,9 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  }
  
  void
-diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
---- labwc-0.20.3.orig/src/input/touch.c
-+++ labwc-0.20.3/src/input/touch.c
+diff labwc-0.20.4.orig/src/input/touch.c labwc-0.20.4/src/input/touch.c
+--- labwc-0.20.4.orig/src/input/touch.c
++++ labwc-0.20.4/src/input/touch.c
 @@ -15,6 +15,7 @@
  #include "config/touch.h"
  #include "idle.h"
@@ -1235,7 +1235,7 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  #include "ssd.h"
  #include "view.h"
  
-@@ -84,6 +85,9 @@
+@@ -84,6 +85,9 @@ handle_touch_motion(struct wl_listener *listener, void *data)
  	struct wlr_touch_motion_event *event = data;
  
  	idle_manager_notify_activity(seat->wlr_seat);
@@ -1245,7 +1245,7 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  
  	int touch_point_count = wl_list_length(&seat->touch_points);
  
-@@ -133,6 +137,9 @@
+@@ -133,6 +137,9 @@ handle_touch_down(struct wl_listener *listener, void *data)
  	struct wlr_touch_down_event *event = data;
  
  	idle_manager_notify_activity(seat->wlr_seat);
@@ -1255,7 +1255,7 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  
  	/* Compute layout => surface offset and save for this touch point */
  	struct touch_point *touch_point = znew(*touch_point);
-@@ -196,6 +203,9 @@
+@@ -196,6 +203,9 @@ handle_touch_up(struct wl_listener *listener, void *data)
  	struct wlr_touch_up_event *event = data;
  
  	idle_manager_notify_activity(seat->wlr_seat);
@@ -1265,7 +1265,7 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  
  	/* Remove the touch point from the seat */
  	struct touch_point *touch_point, *tmp;
-@@ -216,9 +226,43 @@
+@@ -216,9 +226,43 @@ handle_touch_up(struct wl_listener *listener, void *data)
  	}
  }
  
@@ -1309,7 +1309,7 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  	CONNECT_SIGNAL(seat->cursor, seat, touch_down);
  	CONNECT_SIGNAL(seat->cursor, seat, touch_up);
  	CONNECT_SIGNAL(seat->cursor, seat, touch_motion);
-@@ -230,6 +274,7 @@
+@@ -230,6 +274,7 @@ touch_finish(struct seat *seat)
  {
  	wl_list_remove(&seat->touch_down.link);
  	wl_list_remove(&seat->touch_up.link);
@@ -1317,9 +1317,9 @@ diff labwc-0.20.3.orig/src/input/touch.c labwc-0.20.3/src/input/touch.c
  	wl_list_remove(&seat->touch_motion.link);
  	wl_list_remove(&seat->touch_frame.link);
  }
-diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
---- labwc-0.20.3.orig/src/interactive.c
-+++ labwc-0.20.3/src/interactive.c
+diff labwc-0.20.4.orig/src/interactive.c labwc-0.20.4/src/interactive.c
+--- labwc-0.20.4.orig/src/interactive.c
++++ labwc-0.20.4/src/interactive.c
 @@ -10,6 +10,8 @@
  #include "resize-indicator.h"
  #include "view.h"
@@ -1329,7 +1329,7 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
  
  /*
   *   pos_old  pos_cursor
-@@ -199,7 +201,7 @@
+@@ -202,7 +204,7 @@ edge_from_cursor(struct seat *seat, struct output **dest_output,
  	*edge1 = LAB_EDGE_NONE;
  	*edge2 = LAB_EDGE_NONE;
  
@@ -1338,7 +1338,7 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
  		return false;
  	}
  
-@@ -326,9 +328,11 @@
+@@ -326,9 +328,11 @@ interactive_finish(struct view *view)
  	}
  
  	if (server.input_mode == LAB_INPUT_STATE_MOVE) {
@@ -1349,9 +1349,9 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
 +	} else if (server.input_mode == LAB_INPUT_STATE_RESIZE) {
 +		undora_resized(view);
  	}
- 
+ 	regions_set_drop_indicator_enabled(false);
  	interactive_cancel(view);
-@@ -349,6 +353,7 @@
+@@ -349,6 +353,7 @@ interactive_cancel(struct view *view)
  	}
  
  	server.grabbed_view = NULL;
@@ -1359,10 +1359,10 @@ diff labwc-0.20.3.orig/src/interactive.c labwc-0.20.3/src/interactive.c
  
  	/*
  	 * It's possible that grabbed_view was set but interactive_begin()
-diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
---- labwc-0.20.3.orig/src/menu/menu.c
-+++ labwc-0.20.3/src/menu/menu.c
-@@ -218,6 +218,30 @@
+diff labwc-0.20.4.orig/src/menu/menu.c labwc-0.20.4/src/menu/menu.c
+--- labwc-0.20.4.orig/src/menu/menu.c
++++ labwc-0.20.4/src/menu/menu.c
+@@ -218,6 +218,30 @@ unescape_underscores(char *text)
  	*dst = '\0';
  }
  
@@ -1393,7 +1393,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  static struct menuitem *
  item_create(struct menu *menu, const char *text, const char *icon_name, bool show_arrow)
  {
-@@ -230,6 +254,9 @@
+@@ -230,6 +254,9 @@ item_create(struct menu *menu, const char *text, const char *icon_name, bool sho
  	menuitem->selectable = true;
  	menuitem->type = LAB_MENU_ITEM;
  	menuitem->arrow = show_arrow ? "›" : NULL;
@@ -1403,7 +1403,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  	item_parse_accelerator(menuitem, text);
  	unescape_underscores(menuitem->text);
  
-@@ -278,6 +305,9 @@
+@@ -278,6 +305,9 @@ item_create_scene_for_state(struct menuitem *item, float *text_color,
  		return tree;
  	}
  
@@ -1413,7 +1413,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  	/* Create background */
  	lab_wlr_scene_rect_create(tree, bg_width, theme->menu_item_height, bg_color);
  
-@@ -296,7 +326,9 @@
+@@ -296,7 +326,9 @@ item_create_scene_for_state(struct menuitem *item, float *text_color,
  				item->client_list_view);
  		}
  		wlr_scene_node_set_position(&icon_buffer->scene_buffer->node,
@@ -1424,7 +1424,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  	}
  
  	/* Create label */
-@@ -307,7 +339,8 @@
+@@ -307,7 +339,8 @@ item_create_scene_for_state(struct menuitem *item, float *text_color,
  	/* Vertically center and left-align label */
  	int x = theme->menu_items_padding_x + icon_width;
  	int y = (theme->menu_item_height - label_buffer->height) / 2;
@@ -1434,7 +1434,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  
  	if (!item->arrow) {
  		return tree;
-@@ -316,12 +349,14 @@
+@@ -316,12 +349,14 @@ item_create_scene_for_state(struct menuitem *item, float *text_color,
  	/* Create arrow for submenu items */
  	struct scaled_font_buffer *arrow_buffer = scaled_font_buffer_create(tree);
  	assert(arrow_buffer);
@@ -1451,7 +1451,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  
  	return tree;
  }
-@@ -511,7 +546,12 @@
+@@ -511,7 +546,12 @@ menu_create_scene(struct menu *menu)
  	/* Menu width is the maximum item width, capped by menu.width.{min,max} */
  	menu->size.width = 0;
  	wl_list_for_each(item, &menu->menuitems, link) {
@@ -1465,7 +1465,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  			+ 2 * theme->menu_items_padding_x
  			+ 2 * theme->menu_border_width;
  		menu->size.width = MAX(menu->size.width, width);
-@@ -527,6 +567,9 @@
+@@ -527,6 +567,9 @@ menu_create_scene(struct menu *menu)
  	int item_y = theme->menu_border_width;
  	wl_list_for_each(item, &menu->menuitems, link) {
  		assert(!item->tree);
@@ -1475,7 +1475,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  		switch (item->type) {
  		case LAB_MENU_ITEM:
  			item_create_scene(item, &item_y);
-@@ -842,7 +885,7 @@
+@@ -842,7 +885,7 @@ menu_reposition(struct menu *menu, struct wlr_box anchor_rect)
  	 * Place menu at left or right side of anchor_rect, with their
  	 * top edges aligned. The alignment is inherited from parent.
  	 */
@@ -1484,7 +1484,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  		rules.anchor = XDG_POSITIONER_ANCHOR_TOP_LEFT;
  		rules.gravity = XDG_POSITIONER_GRAVITY_BOTTOM_LEFT;
  	} else {
-@@ -911,6 +954,8 @@
+@@ -911,6 +954,8 @@ update_client_send_to_menu(void)
  	reset_menu(menu);
  
  	struct workspace *workspace;
@@ -1493,7 +1493,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  
  	/*
  	 * <action name="SendToDesktop"><follow> is true by default so
-@@ -918,26 +963,33 @@
+@@ -918,26 +963,33 @@ update_client_send_to_menu(void)
  	 */
  	struct buf buf = BUF_INIT;
  	wl_list_for_each(workspace, &server.workspaces.all, link) {
@@ -1537,7 +1537,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  	menu_create_scene(menu);
  }
  
-@@ -1251,6 +1303,32 @@
+@@ -1251,6 +1303,32 @@ menu_close(struct menu *menu)
  	_close(menu);
  }
  
@@ -1570,7 +1570,7 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  static void
  open_menu(struct menu *menu, struct wlr_box anchor_rect)
  {
-@@ -1258,6 +1336,8 @@
+@@ -1258,6 +1336,8 @@ open_menu(struct menu *menu, struct wlr_box anchor_rect)
  		update_client_list_combined_menu();
  	} else if (!strcmp(menu->id, "client-send-to-menu")) {
  		update_client_send_to_menu();
@@ -1579,10 +1579,10 @@ diff labwc-0.20.3.orig/src/menu/menu.c labwc-0.20.3/src/menu/menu.c
  	}
  
  	if (!menu->scene_tree) {
-diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
---- labwc-0.20.3.orig/src/meson.build
-+++ labwc-0.20.3/src/meson.build
-@@ -16,6 +16,7 @@
+diff labwc-0.20.4.orig/src/meson.build labwc-0.20.4/src/meson.build
+--- labwc-0.20.4.orig/src/meson.build
++++ labwc-0.20.4/src/meson.build
+@@ -16,6 +16,7 @@ labwc_sources = files(
    'output-virtual.c',
    'overlay.c',
    'placement.c',
@@ -1590,7 +1590,7 @@ diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
    'regions.c',
    'resistance.c',
    'resize-outlines.c',
-@@ -27,6 +28,7 @@
+@@ -27,6 +28,7 @@ labwc_sources = files(
    'snap.c',
    'tearing.c',
    'theme.c',
@@ -1598,9 +1598,9 @@ diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
    'view.c',
    'view-impl-common.c',
    'window-rules.c',
-diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
---- labwc-0.20.3.orig/src/output.c
-+++ labwc-0.20.3/src/output.c
+diff labwc-0.20.4.orig/src/output.c labwc-0.20.4/src/output.c
+--- labwc-0.20.4.orig/src/output.c
++++ labwc-0.20.4/src/output.c
 @@ -38,6 +38,7 @@
  #include "session-lock.h"
  #include "view.h"
@@ -1609,7 +1609,7 @@ diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
  
  #if WLR_HAS_X11_BACKEND
  	#include <wlr/backend/x11.h>
-@@ -272,9 +273,19 @@
+@@ -272,9 +273,19 @@ handle_output_frame(struct wl_listener *listener, void *data)
  	struct wlr_scene_output *scene_output = output->scene_output;
  	struct wlr_output_state *pending = &output->pending;
  
@@ -1629,7 +1629,7 @@ diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
  
  	struct timespec now = { 0 };
  	clock_gettime(CLOCK_MONOTONIC, &now);
-@@ -286,6 +297,7 @@
+@@ -286,6 +297,7 @@ handle_output_destroy(struct wl_listener *listener, void *data)
  {
  	struct output *output = wl_container_of(listener, output, destroy);
  	struct seat *seat = &server.seat;
@@ -1637,9 +1637,19 @@ diff labwc-0.20.3.orig/src/output.c labwc-0.20.3/src/output.c
  	regions_evacuate_output(output);
  	regions_destroy(seat, &output->regions);
  	if (seat->overlay.active.output == output) {
-diff labwc-0.20.3.orig/src/plumora.c labwc-0.20.3/src/plumora.c
---- labwc-0.20.3.orig/src/plumora.c
-+++ labwc-0.20.3/src/plumora.c
+@@ -1065,7 +1077,8 @@ wlr_output_configuration_v1 *create_output_config(void)
+ 			head->state.x = output->scene_output->x;
+ 			head->state.y = output->scene_output->y;
+ 		}
+-		if (!head->state.mode) {
++		/* A screen of any other size than its modes, or of no real card, has none and is on */
++		if (!head->state.mode && (!output->wlr_output->width || !output->wlr_output->height)) {
+ 			head->state.enabled = false;
+ 		}
+ 	}
+diff labwc-0.20.4.orig/src/plumora.c labwc-0.20.4/src/plumora.c
+--- /dev/null
++++ labwc-0.20.4/src/plumora.c
 @@ -0,0 +1,939 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
@@ -2580,9 +2590,9 @@ diff labwc-0.20.3.orig/src/plumora.c labwc-0.20.3/src/plumora.c
 +	}
 +	plumora_stop_swipe();
 +}
-diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
---- labwc-0.20.3.orig/src/server.c
-+++ labwc-0.20.3/src/server.c
+diff labwc-0.20.4.orig/src/server.c labwc-0.20.4/src/server.c
+--- labwc-0.20.4.orig/src/server.c
++++ labwc-0.20.4/src/server.c
 @@ -77,6 +77,7 @@
  #include "view.h"
  #include "workspaces.h"
@@ -2591,7 +2601,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  
  #define LAB_EXT_DATA_CONTROL_VERSION 1
  #define LAB_EXT_FOREIGN_TOPLEVEL_LIST_VERSION 1
-@@ -120,11 +121,21 @@
+@@ -120,11 +121,21 @@ reload_config_and_theme(void)
  	regions_reconfigure();
  	resize_indicator_reconfigure();
  	kde_server_decoration_update_default();
@@ -2613,7 +2623,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  static int
  handle_sighup(int signal, void *data)
  {
-@@ -496,6 +507,8 @@
+@@ -496,6 +507,8 @@ server_init(void)
  	/* Catch signals */
  	server.sighup_source = wl_event_loop_add_signal(
  		server.wl_event_loop, SIGHUP, handle_sighup, NULL);
@@ -2622,7 +2632,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  	server.sigint_source = wl_event_loop_add_signal(
  		server.wl_event_loop, SIGINT, handle_sigterm, server.wl_display);
  	server.sigterm_source = wl_event_loop_add_signal(
-@@ -694,6 +707,7 @@
+@@ -695,6 +708,7 @@ server_init(void)
  	workspaces_init();
  
  	output_init();
@@ -2630,7 +2640,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  
  	/*
  	 * Create some hands-off wlroots interfaces. The compositor is
-@@ -883,6 +897,7 @@
+@@ -894,6 +908,7 @@ server_finish(void)
  	desktop_entry_finish();
  #endif
  	wl_event_source_remove(server.sighup_source);
@@ -2638,9 +2648,9 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  	wl_event_source_remove(server.sigint_source);
  	wl_event_source_remove(server.sigterm_source);
  	wl_event_source_remove(server.sigchld_source);
-diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
---- labwc-0.20.3.orig/src/ssd/ssd-border.c
-+++ labwc-0.20.3/src/ssd/ssd-border.c
+diff labwc-0.20.4.orig/src/ssd/ssd-border.c labwc-0.20.4/src/ssd/ssd-border.c
+--- labwc-0.20.4.orig/src/ssd/ssd-border.c
++++ labwc-0.20.4/src/ssd/ssd-border.c
 @@ -3,6 +3,7 @@
  #include <assert.h>
  #include <wlr/types/wlr_scene.h>
@@ -2682,7 +2692,7 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  void
  ssd_border_create(struct ssd *ssd)
  {
-@@ -53,6 +80,11 @@
+@@ -53,6 +80,11 @@ ssd_border_create(struct ssd *ssd)
  		wlr_scene_node_set_position(&subtree->top->node,
  			theme->border_width + corner_width,
  			-(ssd->titlebar.height + theme->border_width));
@@ -2694,7 +2704,7 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  	}
  
  	if (view->maximized == VIEW_AXIS_BOTH) {
-@@ -75,6 +107,7 @@
+@@ -75,6 +107,7 @@ ssd_border_update(struct ssd *ssd)
  	assert(ssd->border.tree);
  
  	struct view *view = ssd->view;
@@ -2702,7 +2712,7 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  	if (view->maximized == VIEW_AXIS_BOTH
  			&& ssd->border.tree->node.enabled) {
  		/* Disable borders on maximize */
-@@ -119,6 +152,10 @@
+@@ -119,6 +152,10 @@ ssd_border_update(struct ssd *ssd)
  	int side_height = ssd->state.was_squared
  		? height + ssd->titlebar.height
  		: height;
@@ -2713,7 +2723,7 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  	int side_y = ssd->state.was_squared
  		? -ssd->titlebar.height
  		: 0;
-@@ -144,9 +181,17 @@
+@@ -144,9 +181,17 @@ ssd_border_update(struct ssd *ssd)
  			theme->border_width + width, side_y);
  
  		wlr_scene_rect_set_size(subtree->bottom,
@@ -2733,7 +2743,7 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  
  		wlr_scene_rect_set_size(subtree->top,
  			top_width, theme->border_width);
-@@ -161,6 +206,9 @@
+@@ -161,6 +206,9 @@ ssd_border_destroy(struct ssd *ssd)
  	assert(ssd);
  	assert(ssd->border.tree);
  
@@ -2743,10 +2753,10 @@ diff labwc-0.20.3.orig/src/ssd/ssd-border.c labwc-0.20.3/src/ssd/ssd-border.c
  	wlr_scene_node_destroy(&ssd->border.tree->node);
  	ssd->border = (struct ssd_border_scene){0};
  }
-diff labwc-0.20.3.orig/src/ssd/ssd-titlebar.c labwc-0.20.3/src/ssd/ssd-titlebar.c
---- labwc-0.20.3.orig/src/ssd/ssd-titlebar.c
-+++ labwc-0.20.3/src/ssd/ssd-titlebar.c
-@@ -515,7 +515,7 @@
+diff labwc-0.20.4.orig/src/ssd/ssd-titlebar.c labwc-0.20.4/src/ssd/ssd-titlebar.c
+--- labwc-0.20.4.orig/src/ssd/ssd-titlebar.c
++++ labwc-0.20.4/src/ssd/ssd-titlebar.c
+@@ -515,7 +515,7 @@ ssd_should_be_squared(struct ssd *ssd)
  	struct view *view = ssd->view;
  	int corner_width = ssd_get_corner_width();
  
@@ -2755,10 +2765,10 @@ diff labwc-0.20.3.orig/src/ssd/ssd-titlebar.c labwc-0.20.3/src/ssd/ssd-titlebar.
  			|| view->current.width < corner_width * 2)
  		&& view->maximized != VIEW_AXIS_BOTH;
  }
-diff labwc-0.20.3.orig/src/ssd/ssd.c labwc-0.20.3/src/ssd/ssd.c
---- labwc-0.20.3.orig/src/ssd/ssd.c
-+++ labwc-0.20.3/src/ssd/ssd.c
-@@ -245,6 +245,9 @@
+diff labwc-0.20.4.orig/src/ssd/ssd.c labwc-0.20.4/src/ssd/ssd.c
+--- labwc-0.20.4.orig/src/ssd/ssd.c
++++ labwc-0.20.4/src/ssd/ssd.c
+@@ -245,6 +245,9 @@ ssd_update_geometry(struct ssd *ssd)
  		ssd_shadow_update(ssd);
  	}
  
@@ -2768,10 +2778,10 @@ diff labwc-0.20.3.orig/src/ssd/ssd.c labwc-0.20.3/src/ssd/ssd.c
  	if (update_extents) {
  		ssd->state.geometry = current;
  	}
-diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
---- labwc-0.20.3.orig/src/theme.c
-+++ labwc-0.20.3/src/theme.c
-@@ -1412,6 +1412,23 @@
+diff labwc-0.20.4.orig/src/theme.c labwc-0.20.4/src/theme.c
+--- labwc-0.20.4.orig/src/theme.c
++++ labwc-0.20.4/src/theme.c
+@@ -1448,6 +1448,23 @@ create_backgrounds(struct theme *theme)
  	}
  }
  
@@ -2795,7 +2805,7 @@ diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
  static void
  create_corners(struct theme *theme)
  {
-@@ -1437,6 +1454,12 @@
+@@ -1473,6 +1490,12 @@ create_corners(struct theme *theme)
  		theme->window[active].corner_top_left_normal = rounded_rect(&ctx);
  		ctx.corner = ROUNDED_CORNER_TOP_RIGHT;
  		theme->window[active].corner_top_right_normal = rounded_rect(&ctx);
@@ -2808,21 +2818,16 @@ diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
  	}
  }
  
-@@ -1541,7 +1564,12 @@
- 			 */
- 			bool in1 = x < inset && y < inset - titlebar_height;
- 			bool in2 = x < inset - titlebar_height && y < inset;
--			if (in1 || in2) {
-+			/* A rounded bottom corner leaves its shadow visible */
-+			int dx = x - (inset - rc.corner_radius);
-+			int dy = y - (inset - rc.corner_radius);
-+			bool in_corner = titlebar_height == 0 && dx >= 0 && dy >= 0
-+				&& dx * dx + dy * dy >= rc.corner_radius * rc.corner_radius;
-+			if ((in1 || in2) && !in_corner) {
- 				alpha = 0.0;
- 			}
+@@ -1623,7 +1646,7 @@ create_shadow(struct theme *theme, enum ssd_active_state active)
+ 		visible_size, total_size, rc.corner_radius,
+ 		theme->window[active].shadow_color);
+ 	shadow_corner_gradient(theme->window[active].shadow_corner_bottom,
+-		visible_size, total_size, 0,
++		visible_size, total_size, rc.corner_radius,
+ 		theme->window[active].shadow_color);
+ }
  
-@@ -1874,6 +1902,8 @@
+@@ -1907,6 +1930,8 @@ theme_finish(struct theme *theme)
  		zdrop(&theme->window[active].titlebar_fill);
  		zdrop(&theme->window[active].corner_top_left_normal);
  		zdrop(&theme->window[active].corner_top_right_normal);
@@ -2831,9 +2836,9 @@ diff labwc-0.20.3.orig/src/theme.c labwc-0.20.3/src/theme.c
  		zdrop(&theme->window[active].shadow_corner_top);
  		zdrop(&theme->window[active].shadow_corner_bottom);
  		zdrop(&theme->window[active].shadow_edge);
-diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
---- labwc-0.20.3.orig/src/undora.c
-+++ labwc-0.20.3/src/undora.c
+diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
+--- /dev/null
++++ labwc-0.20.4/src/undora.c
 @@ -0,0 +1,1517 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
@@ -4352,9 +4357,9 @@ diff labwc-0.20.3.orig/src/undora.c labwc-0.20.3/src/undora.c
 +	undora_arrange_soon();
 +	undora_wake();
 +}
-diff labwc-0.20.3.orig/src/view-impl-common.c labwc-0.20.3/src/view-impl-common.c
---- labwc-0.20.3.orig/src/view-impl-common.c
-+++ labwc-0.20.3/src/view-impl-common.c
+diff labwc-0.20.4.orig/src/view-impl-common.c labwc-0.20.4/src/view-impl-common.c
+--- labwc-0.20.4.orig/src/view-impl-common.c
++++ labwc-0.20.4/src/view-impl-common.c
 @@ -3,16 +3,21 @@
  #include "view-impl-common.h"
  #include "foreign-toplevel/foreign.h"
@@ -4378,9 +4383,9 @@ diff labwc-0.20.3.orig/src/view-impl-common.c labwc-0.20.3/src/view-impl-common.
  		desktop_focus_view(view, /* raise */ true);
  	}
  
-diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
---- labwc-0.20.3.orig/src/view.c
-+++ labwc-0.20.3/src/view.c
+diff labwc-0.20.4.orig/src/view.c labwc-0.20.4/src/view.c
+--- labwc-0.20.4.orig/src/view.c
++++ labwc-0.20.4/src/view.c
 @@ -30,6 +30,8 @@
  #include "snap.h"
  #include "ssd.h"
@@ -4390,7 +4395,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  #include "window-rules.h"
  #include "wlr/util/log.h"
  #include "workspaces.h"
-@@ -270,7 +272,8 @@
+@@ -274,7 +276,8 @@ view_matches_criteria(struct view *view, enum lab_view_criteria criteria)
  		return false;
  	}
  	if (criteria & LAB_VIEW_CRITERIA_CURRENT_WORKSPACE) {
@@ -4400,7 +4405,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  			return false;
  		}
  	}
-@@ -453,6 +456,7 @@
+@@ -457,6 +460,7 @@ view_discover_output(struct view *view, struct wlr_box *geometry)
  
  	if (output && output != view->output) {
  		view->output = output;
@@ -4408,7 +4413,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  		return true;
  	}
  
-@@ -469,6 +473,10 @@
+@@ -473,6 +477,10 @@ view_set_activated(struct view *view, bool activated)
  	}
  
  	wl_signal_emit_mutable(&view->events.activated, &activated);
@@ -4419,7 +4424,18 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  
  	if (rc.kb_layout_per_window) {
  		if (!activated) {
-@@ -491,7 +499,10 @@
+@@ -491,6 +499,10 @@ void
+ view_set_suspended(struct view *view, bool suspended)
+ {
+ 	assert(view);
++	if (rc.undora_screens) {
++		/* Another screen can show another workspace than the current one */
++		suspended = undora_is_away(view);
++	}
+ 	if (view->impl->set_suspended) {
+ 		view->impl->set_suspended(view, suspended);
+ 	}
+@@ -504,7 +516,10 @@ view_set_output(struct view *view, struct output *output)
  		wlr_log(WLR_ERROR, "invalid output set for view");
  		return;
  	}
@@ -4431,7 +4447,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	/* Show fullscreen views above top-layer */
  	if (view->fullscreen) {
  		desktop_update_top_layer_visibility();
-@@ -551,8 +562,7 @@
+@@ -564,8 +579,7 @@ void
  view_moved(struct view *view)
  {
  	assert(view);
@@ -4441,10 +4457,10 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	/*
  	 * Only floating views change output when moved. Non-floating
  	 * views (maximized/tiled/fullscreen) are tied to a particular
-@@ -1592,6 +1602,10 @@
- 		view->workspace = workspace;
- 		wlr_scene_node_reparent(&view->scene_tree->node,
- 			workspace->view_trees[view->layer]);
+@@ -1617,6 +1631,10 @@ view_move_to_workspace(struct view *view, struct workspace *workspace)
+ 		} else {
+ 			view_set_suspended(view, false);
+ 		}
 +		undora_arrange_soon();
 +		if (rc.undora_screens) {
 +			view_update_visibility(view);
@@ -4452,7 +4468,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	}
  }
  
-@@ -1775,7 +1789,7 @@
+@@ -1800,7 +1818,7 @@ view_adjust_for_layout_change(struct view *view)
  		new_geo = view->last_placement.relative_geo;
  		new_geo.x += output->scene_output->x;
  		new_geo.y += output->scene_output->y;
@@ -4461,7 +4477,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	} else {
  		/*
  		 * Otherwise, evacuate the view to another output. Use the last
-@@ -1815,6 +1829,7 @@
+@@ -1840,6 +1858,7 @@ void
  view_on_output_destroy(struct view *view)
  {
  	assert(view);
@@ -4469,7 +4485,7 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
  	view->output = NULL;
  }
  
-@@ -2374,12 +2389,18 @@
+@@ -2400,12 +2419,21 @@ mappable_disconnect(struct mappable *mappable)
  void
  view_update_visibility(struct view *view)
  {
@@ -4486,12 +4502,15 @@ diff labwc-0.20.3.orig/src/view.c labwc-0.20.3/src/view.c
 +	if (visible) {
 +		undora_view_shown(view);
 +	}
++	if (rc.undora_screens && view->mapped) {
++		view_set_suspended(view, !visible);
++	}
  
  	/*
  	 * Show top layer when a fullscreen view is hidden.
-diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
---- labwc-0.20.3.orig/src/workspaces.c
-+++ labwc-0.20.3/src/workspaces.c
+diff labwc-0.20.4.orig/src/workspaces.c labwc-0.20.4/src/workspaces.c
+--- labwc-0.20.4.orig/src/workspaces.c
++++ labwc-0.20.4/src/workspaces.c
 @@ -21,9 +21,11 @@
  #include "input/keyboard.h"
  #include "labwc.h"
@@ -4504,7 +4523,7 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  
  #define EXT_WORKSPACES_VERSION 1
  
-@@ -216,7 +218,19 @@
+@@ -216,7 +218,19 @@ handle_ext_workspace_commit(struct wl_listener *listener, void *data)
  
  	struct wlr_ext_workspace_v1_request *req;
  	wl_list_for_each(req, event->requests, link) {
@@ -4525,7 +4544,7 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  			struct workspace *workspace = req->activate.workspace->data;
  			workspaces_switch_to(workspace, /* update_focus */ true);
  			wlr_log(WLR_INFO, "activating workspace %s", workspace->name);
-@@ -242,7 +256,7 @@
+@@ -242,7 +256,7 @@ add_workspace(const char *name)
  
  	workspace->ext_workspace = wlr_ext_workspace_handle_v1_create(
  		server.workspaces.ext_manager, /*id*/ NULL,
@@ -4534,7 +4553,7 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  	workspace->ext_workspace->data = workspace;
  	wlr_ext_workspace_handle_v1_set_group(
  		workspace->ext_workspace, server.workspaces.ext_group);
-@@ -366,7 +380,8 @@
+@@ -366,7 +380,8 @@ _osd_show(void)
  	_osd_update();
  	struct output *output;
  	wl_list_for_each(output, &server.outputs, link) {
@@ -4544,7 +4563,7 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  			wlr_scene_node_set_enabled(&output->workspace_osd->node, true);
  		}
  	}
-@@ -435,9 +450,17 @@
+@@ -451,9 +466,17 @@ void
  workspaces_switch_to(struct workspace *target, bool update_focus)
  {
  	assert(target);
@@ -4560,9 +4579,9 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  	}
 +	plumora_stop_swipe();
  
- 	/* Disable the old workspace */
- 	wlr_scene_node_set_enabled(
-@@ -461,6 +484,8 @@
+ 	suspend_all_views_on_current_workspace(true);
+ 
+@@ -479,6 +502,8 @@ workspaces_switch_to(struct workspace *target, bool update_focus)
  	/* Enable the new workspace */
  	wlr_scene_node_set_enabled(&target->tree->node, true);
  
@@ -4571,10 +4590,11 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  	/* Save the last visited workspace */
  	server.workspaces.last = server.workspaces.current;
  
-@@ -555,6 +580,35 @@
+@@ -574,6 +599,35 @@ destroy_workspace(struct workspace *workspace)
+ 	free(workspace);
  }
  
- void
++void
 +workspaces_remove(struct workspace *workspace)
 +{
 +	struct wl_list *all = &server.workspaces.all;
@@ -4603,11 +4623,10 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
 +	undora_workspaces_changed();
 +}
 +
-+void
+ void
  workspaces_reconfigure(void)
  {
- 	/*
-@@ -604,6 +658,7 @@
+@@ -624,6 +678,7 @@ workspaces_reconfigure(void)
  
  		wlr_log(WLR_DEBUG, "Destroying workspace \"%s\"",
  			workspace->name);
@@ -4615,9 +4634,9 @@ diff labwc-0.20.3.orig/src/workspaces.c labwc-0.20.3/src/workspaces.c
  
  		struct view *view;
  		wl_list_for_each(view, &server.views, link) {
-diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
---- labwc-0.20.3.orig/src/xdg.c
-+++ labwc-0.20.3/src/xdg.c
+diff labwc-0.20.4.orig/src/xdg.c labwc-0.20.4/src/xdg.c
+--- labwc-0.20.4.orig/src/xdg.c
++++ labwc-0.20.4/src/xdg.c
 @@ -21,6 +21,7 @@
  #include "menu/menu.h"
  #include "node.h"
@@ -4626,7 +4645,17 @@ diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
  #include "snap-constraints.h"
  #include "view.h"
  #include "view-impl-common.h"
-@@ -961,8 +962,8 @@
+@@ -781,6 +782,9 @@ xdg_toplevel_view_set_suspended(struct view *view, bool suspended)
+ 		wlr_log(WLR_DEBUG, "Prevented suspending a non-initialized view");
+ 		return;
+ 	}
++	if (toplevel->scheduled.suspended == suspended) {
++		return;
++	}
+ 	uint32_t serial = wlr_xdg_toplevel_set_suspended(toplevel, suspended);
+ 	if (serial > 0) {
+ 		set_pending_configure_serial(view, serial);
+@@ -990,8 +994,8 @@ static void
  handle_xdg_activation_request(struct wl_listener *listener, void *data)
  {
  	const struct wlr_xdg_activation_v1_request_activate_event *event = data;
@@ -4637,19 +4666,20 @@ diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
  
  	struct wlr_xdg_surface *xdg_surface =
  		wlr_xdg_surface_try_from_wlr_surface(event->surface);
-@@ -976,8 +977,10 @@
+@@ -1005,8 +1009,11 @@ handle_xdg_activation_request(struct wl_listener *listener, void *data)
  		return;
  	}
  
--	if (!token_data->had_valid_seat) {
-+	if (!token_data || !token_data->had_valid_seat
-+			|| (!token_data->had_valid_surface && !plumora_may_take_focus(view))) {
+-	if (!token_data->created_by_compositor && !token_data->had_valid_seat) {
++	if (!token_data || (!token_data->created_by_compositor
++			&& (!token_data->had_valid_seat || (!token_data->had_valid_surface
++			&& !plumora_may_take_focus(view))))) {
  		wlr_log(WLR_INFO, "Denying focus request, seat wasn't supplied");
 +		plumora_want_attention(view, true);
  		return;
  	}
  
-@@ -995,6 +998,7 @@
+@@ -1024,6 +1031,7 @@ handle_xdg_activation_request(struct wl_listener *listener, void *data)
  
  	if (window_rules_get_property(view, "ignoreFocusRequest") == LAB_PROP_TRUE) {
  		wlr_log(WLR_INFO, "Ignoring focus request due to window rule configuration");
@@ -4657,10 +4687,10 @@ diff labwc-0.20.3.orig/src/xdg.c labwc-0.20.3/src/xdg.c
  		return;
  	}
  
-diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
---- labwc-0.20.3.orig/src/xwayland.c
-+++ labwc-0.20.3/src/xwayland.c
-@@ -436,6 +436,8 @@
+diff labwc-0.20.4.orig/src/xwayland.c labwc-0.20.4/src/xwayland.c
+--- labwc-0.20.4.orig/src/xwayland.c
++++ labwc-0.20.4/src/xwayland.c
+@@ -436,6 +436,8 @@ handle_destroy(struct wl_listener *listener, void *data)
  	wl_list_remove(&xwayland_view->set_window_type.link);
  	wl_list_remove(&xwayland_view->set_icon.link);
  	wl_list_remove(&xwayland_view->focus_in.link);
@@ -4669,7 +4699,7 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  
  	wl_list_remove(&xwayland_view->on_view.always_on_top.link);
  
-@@ -521,6 +523,11 @@
+@@ -521,12 +523,36 @@ handle_request_activate(struct wl_listener *listener, void *data)
  
  	if (window_rules_get_property(view, "ignoreFocusRequest") == LAB_PROP_TRUE) {
  		wlr_log(WLR_INFO, "Ignoring focus request due to window rule configuration");
@@ -4681,10 +4711,10 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  		return;
  	}
  
-@@ -528,6 +535,25 @@
+ 	desktop_focus_view(view, /*raise*/ true);
  }
  
- static void
++static void
 +handle_set_hints(struct wl_listener *listener, void *data)
 +{
 +	struct xwayland_view *xwayland_view =
@@ -4703,11 +4733,10 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
 +		xwayland_view->xwayland_surface->demands_attention);
 +}
 +
-+static void
+ static void
  handle_request_close(struct wl_listener *listener, void *data)
  {
- 	struct xwayland_view *xwayland_view =
-@@ -1037,6 +1063,8 @@
+@@ -1037,6 +1063,8 @@ xwayland_view_create(struct wlr_xwayland_surface *xsurface, bool mapped)
  	CONNECT_SIGNAL(xsurface, xwayland_view, set_window_type);
  	CONNECT_SIGNAL(xsurface, xwayland_view, set_icon);
  	CONNECT_SIGNAL(xsurface, xwayland_view, focus_in);

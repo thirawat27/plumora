@@ -3,9 +3,9 @@ all of it: sticky, slow and bouncing keys, the number pad as a mouse, clicks wit
 sound, and what the magnifier looks at. It needs labwc.patch and wlroots-access.patch.
 Part of Undora OS, under the license of labwc (GPL-2.0-only).
 
-diff labwc-0.20.3.orig/include/magnifier.h labwc-0.20.3/include/magnifier.h
---- labwc-0.20.3.orig/include/magnifier.h
-+++ labwc-0.20.3/include/magnifier.h
+diff labwc-0.20.4.orig/include/magnifier.h labwc-0.20.4/include/magnifier.h
+--- labwc-0.20.4.orig/include/magnifier.h
++++ labwc-0.20.4/include/magnifier.h
 @@ -15,6 +15,9 @@ enum magnify_dir {
  };
  
@@ -16,9 +16,9 @@ diff labwc-0.20.3.orig/include/magnifier.h labwc-0.20.3/include/magnifier.h
  void magnifier_set_scale(enum magnify_dir dir);
  bool output_wants_magnification(struct output *output);
  void magnifier_draw(struct output *output, struct wlr_buffer *output_buffer,
-diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-access.h
+diff labwc-0.20.4.orig/include/undora-access.h labwc-0.20.4/include/undora-access.h
 --- /dev/null
-+++ labwc-0.20.3/include/undora-access.h
++++ labwc-0.20.4/include/undora-access.h
 @@ -0,0 +1,56 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_ACCESS_H
@@ -76,10 +76,10 @@ diff labwc-0.20.3.orig/include/undora-access.h labwc-0.20.3/include/undora-acces
 +struct wlr_input_device *undora_access_as_real(struct wlr_keyboard *keyboard);
 +
 +#endif /* LABWC_UNDORA_ACCESS_H */
-diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
---- labwc-0.20.3.orig/src/config/rcxml.c
-+++ labwc-0.20.3/src/config/rcxml.c
-@@ -35,6 +35,7 @@
+diff labwc-0.20.4.orig/src/config/rcxml.c labwc-0.20.4/src/config/rcxml.c
+--- labwc-0.20.4.orig/src/config/rcxml.c
++++ labwc-0.20.4/src/config/rcxml.c
+@@ -36,6 +36,7 @@
  #include "regions.h"
  #include "ssd.h"
  #include "translate.h"
@@ -87,7 +87,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  #include "view.h"
  #include "window-rules.h"
  #include "workspaces.h"
-@@ -1207,6 +1208,8 @@ entry(xmlNode *node, char *nodename, char *content)
+@@ -1229,6 +1230,8 @@ entry(xmlNode *node, char *nodename, char *content)
  		set_bool(content, &rc.plumora_quiet);
  	} else if (!strcasecmp(nodename, "solid.plumora")) {
  		rc.undora_solid = CLAMP(atoi(content), 20, 100);
@@ -96,7 +96,7 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  	} else if (!strcmp(nodename, "gap.core")) {
  		rc.gap = atoi(content);
  	} else if (!strcasecmp(nodename, "adaptiveSync.core")) {
-@@ -1668,6 +1671,7 @@ rcxml_init(void)
+@@ -1705,6 +1708,7 @@ rcxml_init(void)
  	rc.plumora_switcher_delay = 0;
  	rc.plumora_wrap = false;
  	rc.plumora_quiet = false;
@@ -104,9 +104,9 @@ diff labwc-0.20.3.orig/src/config/rcxml.c labwc-0.20.3/src/config/rcxml.c
  
  	rc.workspace_config.popuptime = INT_MIN;
  	rc.workspace_config.min_nr_workspaces = 1;
-diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
---- labwc-0.20.3.orig/src/input/cursor.c
-+++ labwc-0.20.3/src/input/cursor.c
+diff labwc-0.20.4.orig/src/input/cursor.c labwc-0.20.4/src/input/cursor.c
+--- labwc-0.20.4.orig/src/input/cursor.c
++++ labwc-0.20.4/src/input/cursor.c
 @@ -38,6 +38,7 @@
  #include "view.h"
  #include "xwayland.h"
@@ -115,7 +115,7 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  
  #if WLR_HAS_LIBINPUT_BACKEND
  	#include <wlr/backend/libinput.h>
-@@ -628,6 +629,8 @@ cursor_get_resize_edges(struct wlr_cursor *cursor, const struct cursor_context *
+@@ -637,6 +638,8 @@ cursor_get_resize_edges(struct wlr_cursor *cursor, const struct cursor_context *
  bool
  cursor_process_motion(uint32_t time, double *sx, double *sy)
  {
@@ -124,9 +124,9 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  	/* If the mode is non-passthrough, delegate to those functions. */
  	if (server.input_mode == LAB_INPUT_STATE_MOVE) {
  		process_cursor_move(time);
-@@ -1328,6 +1331,9 @@ handle_button(struct wl_listener *listener, void *data)
- 	struct wlr_pointer_button_event *event = data;
- 	idle_manager_notify_activity(seat->wlr_seat);
+@@ -1357,6 +1360,9 @@ handle_button(struct wl_listener *listener, void *data)
+ 	}
+ 
  	cursor_set_visible(seat, /* visible */ true);
 +	if (undora_access_button(event)) {
 +		return;
@@ -134,17 +134,17 @@ diff labwc-0.20.3.orig/src/input/cursor.c labwc-0.20.3/src/input/cursor.c
  
  	bool notify;
  	switch (event->state) {
-@@ -1473,6 +1479,7 @@ handle_axis(struct wl_listener *listener, void *data)
+@@ -1502,6 +1508,7 @@ handle_axis(struct wl_listener *listener, void *data)
  	 */
  	struct seat *seat = wl_container_of(listener, seat, on_cursor.axis);
  	struct wlr_pointer_axis_event *event = data;
 +	undora_access_used();
  	idle_manager_notify_activity(seat->wlr_seat);
- 	cursor_set_visible(seat, /* visible */ true);
  
-diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
---- labwc-0.20.3.orig/src/input/keyboard.c
-+++ labwc-0.20.3/src/input/keyboard.c
+ 	if (rc.hide_cursor) {
+diff labwc-0.20.4.orig/src/input/keyboard.c labwc-0.20.4/src/input/keyboard.c
+--- labwc-0.20.4.orig/src/input/keyboard.c
++++ labwc-0.20.4/src/input/keyboard.c
 @@ -18,6 +18,7 @@
  #include "labwc.h"
  #include "menu/menu.h"
@@ -153,7 +153,7 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  #include "view.h"
  #include "workspaces.h"
  
-@@ -140,6 +141,7 @@ handle_modifiers(struct wl_listener *listener, void *data)
+@@ -147,6 +148,7 @@ handle_modifiers(struct wl_listener *listener, void *data)
  	struct wlr_keyboard *wlr_keyboard = keyboard->wlr_keyboard;
  
  	key_state_indicator_update(seat);
@@ -161,7 +161,7 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  
  	if (server.input_mode == LAB_INPUT_STATE_MOVE) {
  		/* Any change to the modifier state re-enable region snap */
-@@ -681,7 +683,7 @@ keyboard_set_numlock(struct wlr_keyboard *keyboard)
+@@ -697,7 +699,7 @@ keyboard_set_numlock(struct wlr_keyboard *keyboard)
  	}
  
  	xkb_mod_mask_t locked = keyboard->modifiers.locked;
@@ -170,9 +170,9 @@ diff labwc-0.20.3.orig/src/input/keyboard.c labwc-0.20.3/src/input/keyboard.c
  		locked |= (xkb_mod_mask_t)1 << num_idx;
  	} else if (rc.kb_numlock_enable == LAB_STATE_DISABLED) {
  		locked &= ~((xkb_mod_mask_t)1 << num_idx);
-diff labwc-0.20.3.orig/src/magnifier.c labwc-0.20.3/src/magnifier.c
---- labwc-0.20.3.orig/src/magnifier.c
-+++ labwc-0.20.3/src/magnifier.c
+diff labwc-0.20.4.orig/src/magnifier.c labwc-0.20.4/src/magnifier.c
+--- labwc-0.20.4.orig/src/magnifier.c
++++ labwc-0.20.4/src/magnifier.c
 @@ -2,6 +2,7 @@
  
  #include "magnifier.h"
@@ -324,10 +324,10 @@ diff labwc-0.20.3.orig/src/magnifier.c labwc-0.20.3/src/magnifier.c
  		}
  	}
  
-diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
---- labwc-0.20.3.orig/src/meson.build
-+++ labwc-0.20.3/src/meson.build
-@@ -28,6 +28,7 @@ labwc_sources = files(
+diff labwc-0.20.4.orig/src/meson.build labwc-0.20.4/src/meson.build
+--- labwc-0.20.4.orig/src/meson.build
++++ labwc-0.20.4/src/meson.build
+@@ -29,6 +29,7 @@ labwc_sources = files(
    'tearing.c',
    'theme.c',
    'undora.c',
@@ -335,9 +335,9 @@ diff labwc-0.20.3.orig/src/meson.build labwc-0.20.3/src/meson.build
    'view.c',
    'view-impl-common.c',
    'window-rules.c',
-diff labwc-0.20.3.orig/src/seat.c labwc-0.20.3/src/seat.c
---- labwc-0.20.3.orig/src/seat.c
-+++ labwc-0.20.3/src/seat.c
+diff labwc-0.20.4.orig/src/seat.c labwc-0.20.4/src/seat.c
+--- labwc-0.20.4.orig/src/seat.c
++++ labwc-0.20.4/src/seat.c
 @@ -29,6 +29,7 @@
  #include "labwc.h"
  #include "output.h"
@@ -387,9 +387,9 @@ diff labwc-0.20.3.orig/src/seat.c labwc-0.20.3/src/seat.c
  	wl_list_for_each(input, &seat->inputs, link) {
  		switch (input->wlr_input_device->type) {
  		case WLR_INPUT_DEVICE_KEYBOARD:
-diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
---- labwc-0.20.3.orig/src/server.c
-+++ labwc-0.20.3/src/server.c
+diff labwc-0.20.4.orig/src/server.c labwc-0.20.4/src/server.c
+--- labwc-0.20.4.orig/src/server.c
++++ labwc-0.20.4/src/server.c
 @@ -78,6 +78,7 @@
  #include "workspaces.h"
  #include "xwayland.h"
@@ -414,7 +414,7 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  	};
  
  	for (size_t i = 0; i < ARRAY_SIZE(allowed_protocols); i++) {
-@@ -885,11 +888,13 @@ server_start(void)
+@@ -896,11 +899,13 @@ server_start(void)
  	} else {
  		wlr_log(WLR_DEBUG, "WAYLAND_DISPLAY=%s", socket);
  	}
@@ -428,9 +428,9 @@ diff labwc-0.20.3.orig/src/server.c labwc-0.20.3/src/server.c
  #if HAVE_XWAYLAND
  	xwayland_server_finish();
  #endif
-diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
+diff labwc-0.20.4.orig/src/undora-access.c labwc-0.20.4/src/undora-access.c
 --- /dev/null
-+++ labwc-0.20.3/src/undora-access.c
++++ labwc-0.20.4/src/undora-access.c
 @@ -0,0 +1,1777 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _DEFAULT_SOURCE
@@ -2209,9 +2209,9 @@ diff labwc-0.20.3.orig/src/undora-access.c labwc-0.20.3/src/undora-access.c
 +	wl_signal_add(&keyboard->base.events.destroy, &shadow->destroy);
 +	return &shadow->keyboard.base;
 +}
-diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
---- labwc-0.20.3.orig/src/xwayland.c
-+++ labwc-0.20.3/src/xwayland.c
+diff labwc-0.20.4.orig/src/xwayland.c labwc-0.20.4/src/xwayland.c
+--- labwc-0.20.4.orig/src/xwayland.c
++++ labwc-0.20.4/src/xwayland.c
 @@ -20,6 +20,7 @@
  #include "labwc.h"
  #include "node.h"
@@ -2220,7 +2220,7 @@ diff labwc-0.20.3.orig/src/xwayland.c labwc-0.20.3/src/xwayland.c
  #include "view.h"
  #include "view-impl-common.h"
  #include "window-rules.h"
-@@ -1087,6 +1088,7 @@ handle_xwm_ready(struct wl_listener *listener, void *data)
+@@ -1115,6 +1116,7 @@ handle_xwm_ready(struct wl_listener *listener, void *data)
  {
  	wlr_xwayland_set_seat(server.xwayland, server.seat.wlr_seat);
  	xwayland_update_workarea();
