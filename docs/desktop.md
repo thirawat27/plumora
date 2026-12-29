@@ -99,6 +99,14 @@ The number on the icon of a program says how many are new; programs can also sho
 
 **Appointments** are the points below the days of the calendar. A click on a day lists them and adds your own. They come from
 files that end in `.ics` in `~/.local/share/calendars`, and from addresses that you add under "Appointments" in the settings.
+A click on one that takes place once, and to which nobody else is invited, changes its title and its time.
+
+**A calendar server**, such as Nextcloud, is set up on the same page with its address, your name there and a password; an app
+password is better than the one of the account. Your appointments there can then be changed here too, and "New ones go to"
+says where new ones are written. If somebody else has changed the same one in the meantime, you choose which stays. What could
+not be sent stays in the form. Nothing is ever deleted on the server from here. The password is kept in your keyring, so this
+needs one, such as `gnome-keyring` or KWallet. Accounts of Google need another login and do not work yet.
+
 Only addresses with HTTPS are read, once an hour, but not while saving energy or on a metered network. A message reminds
 you some minutes before, and of what takes a whole day in the morning.
 
@@ -342,7 +350,8 @@ firewall, is there [only on Undora OS](plumora.md#how-the-desktop-knows-that-the
 | Storage | How full the disk is, the trash and whether it empties itself after 30 days, what is plugged in, and what happens when a USB drive, a memory card, a disc, a camera or a phone comes: ask, open the folder, start a program or nothing. The tools |
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
-| Appointments | Reminders, calendars from the web, the folder with calendars |
+| Appointments | Reminders, calendars from the web, a calendar server and where new ones go, the folder with calendars |
+| Remote use | Whether another computer can use this desktop, and its address, name and password |
 | Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | Lock screen | The clock, whether the wallpaper is blurred, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
