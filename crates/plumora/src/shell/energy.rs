@@ -306,7 +306,7 @@ impl Shell {
 
     /// The battery has changed, or the cable.
     pub(super) fn follow_battery(&mut self, before: Option<(u32, bool)>, drains: bool) {
-        self.save_energy();
+        self.save_energy(drains);
         if is_warning_due(before, self.battery) {
             self.warn(Word::BatteryLow, self.say(Word::PlugIn).to_string());
         }
