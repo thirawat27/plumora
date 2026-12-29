@@ -2,7 +2,7 @@
 
 use crate::desk::path_of;
 use crate::folders;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Place {
