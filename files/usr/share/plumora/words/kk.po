@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: kk\n"
 
+msgid "Use this computer from another one"
+msgstr "Бұл компьютерді басқасынан пайдалану"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Шифрлай алатын VNC бағдарламасымен қосылыңыз, мысалы, TigerVNC. Мұны тек сенетін желілерде қосыңыз."
+
+msgid "Address"
+msgstr "Мекенжай"
+
+msgid "User name"
+msgstr "Пайдаланушы аты"
+
+msgid "New password"
+msgstr "Жаңа пароль"
+
+msgid "Used from another computer"
+msgstr "Басқа компьютерден пайдаланылуда"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Бұл үшін «wayvnc» дестесі қажет."
+
+msgid "Calendar server"
+msgstr "Күнтізбе сервері"
+
+msgid "Address of the server"
+msgstr "Сервердің мекенжайы"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud және CalDAV бар басқа серверлер үшін. Жаңа кездесулерді де сонда сақтауға болады, ал пароль кілттер бауыңызда сақталады."
+
+msgid "New appointments go to"
+msgstr "Жаңа кездесулер сақталатын жер"
+
+msgid "This computer"
+msgstr "Осы компьютер"
+
+msgid "Change appointment"
+msgstr "Кездесуді өзгерту"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Осы арада бұл кездесу басқа жерде өзгертілген."
+
+msgid "Keep mine"
+msgstr "Менікін қалдыру"
+
+msgid "Keep the other one"
+msgstr "Екіншісін қалдыру"
+
+msgid "It could not be sent to the server."
+msgstr "Серверге жіберу мүмкін болмады."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Сервер, аты немесе пароль қате."
+
+msgid "Color profile"
+msgstr "Түс профилі"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC профилі осы экрандағы түстерді дәл болуы керек күйінде көрсетеді. Ол келесі кіруден бастап күшіне енеді және HDR-мен бірге жұмыс істемейді."
+
 msgid "In a row"
 msgstr "Қатарлап"
 
@@ -459,6 +519,9 @@ msgstr "Себетті 30 күннен кейін тазалау"
 
 msgid "Variable refresh rate"
 msgstr "Айнымалы жаңарту жиілігі"
+
+msgid "HDR from the next login"
+msgstr "HDR келесі кіруден бастап"
 
 msgid "Log me in without a password"
 msgstr "Парольсіз кіру"
