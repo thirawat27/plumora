@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eo\n"
+
+msgid "Use this computer from another one"
+msgstr "Uzi ĉi tiun komputilon el alia"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Konektiĝu per VNC-programo kiu povas ĉifri, ekzemple TigerVNC. Ŝaltu tion nur en retoj, kiujn vi fidas."
+
+msgid "Address"
+msgstr "Adreso"
+
+msgid "User name"
+msgstr "Uzantonomo"
+
+msgid "New password"
+msgstr "Nova pasvorto"
+
+msgid "Used from another computer"
+msgstr "Uzata el alia komputilo"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Por tio necesas la pakaĵo “wayvnc”."
+
+msgid "Calendar server"
+msgstr "Kalendara servilo"
+
+msgid "Address of the server"
+msgstr "Adreso de la servilo"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Por Nextcloud kaj aliaj serviloj kun CalDAV. Ankaŭ novaj rendevuoj povas iri tien, kaj la pasvorto estas konservata en via ŝlosilaro."
+
+msgid "New appointments go to"
+msgstr "Novaj rendevuoj iras al"
+
+msgid "This computer"
+msgstr "Ĉi tiu komputilo"
+
+msgid "Change appointment"
+msgstr "Ŝanĝi rendevuon"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Ĉi tiu rendevuo intertempe estis ŝanĝita aliloke."
+
+msgid "Keep mine"
+msgstr "Konservi la mian"
+
+msgid "Keep the other one"
+msgstr "Konservi la alian"
+
+msgid "It could not be sent to the server."
+msgstr "Ne eblis sendi ĝin al la servilo."
+
+msgid "The server, the name or the password is wrong."
+msgstr "La servilo, la nomo aŭ la pasvorto malĝustas."
+
+msgid "Color profile"
+msgstr "Kolorprofilo"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC-profilo montras la kolorojn sur ĉi tiu ekrano tiaj, kiaj ili estu. Ĝi validas ekde la sekva saluto, kaj ne kune kun HDR."
+
+msgid "In a row"
+msgstr "En vico"
+
+msgid "One at a time"
+msgstr "Po unu"
+
+msgid "Faster pictures in games"
+msgstr "Pli rapida bildo en ludoj"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Ludo, kiu plenigas la ekranon, ne plu atendas ĝin. La bildo povas ŝiriĝi."
+
+msgid "Frosted glass"
+msgstr "Mata vitro"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Ju malpli opakaj estas la breto kaj la paneloj, des pli la ekranfono travideblas."
+
+msgid "Accent color from the wallpaper"
+msgstr "Emfaza koloro el la ekranfono"
+
+msgid "Open the apps of the last time again"
+msgstr "Remalfermi la aplikaĵojn de la lasta fojo"
+
+msgid "Start menu"
+msgstr "Startmenuo"
+
+msgid "Panel with switches and calendar"
+msgstr "Panelo kun ŝaltiloj kaj kalendaro"
+
+msgid "All windows"
+msgstr "Ĉiuj fenestroj"
+
+msgid "Next window"
+msgstr "Sekva fenestro"
+
+msgid "Fill a half or a quarter"
+msgstr "Plenigi duonon aŭ kvaronon"
+
+msgid "Let a window float"
+msgstr "Lasi fenestron ŝvebi"
+
+msgid "Put a window aside, show it again"
+msgstr "Flankenmeti fenestron, remontri ĝin"
+
+msgid "Terminal"
+msgstr "Terminalo"
+
+msgid "Draw on a screenshot"
+msgstr "Desegni sur ekrankopio"
+
+msgid "Pick a color from the screen"
+msgstr "Preni koloron de la ekrano"
+
+msgid "Emoji"
+msgstr "Emoĝio"
+
+msgid "On-screen keyboard"
+msgstr "Surekrana klavaro"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Ripari tekston tajpitan per malĝusta klavarlingvo"
+
+msgid "Open window"
+msgstr "Malfermita fenestro"
+
+msgid "Used last"
+msgstr "Laste uzitaj"
+
+msgid "Search apps, files and settings"
+msgstr "Serĉi aplikaĵojn, dosierojn kaj agordojn"
+
+msgid "Nothing found"
+msgstr "Nenio trovita"
+
+msgid "Favorites"
+msgstr "Plej ŝatataj"
+
+msgid "All apps"
+msgstr "Ĉiuj aplikaĵoj"
+
+msgid "Office"
+msgstr "Oficejo"
+
+msgid "Media"
+msgstr "Aŭdvidaĵoj"
+
+msgid "Tools"
+msgstr "Iloj"
+
+msgid "System"
+msgstr "Sistemo"
+
+msgid "Log out"
+msgstr "Elsaluti"
+
+msgid "Sleep"
+msgstr "Dormigi"
+
+msgid "Restart"
+msgstr "Restartigi"
+
+msgid "Shut down"
+msgstr "Malŝalti"
+
+msgid "Network"
+msgstr "Reto"
+
+msgid "Connected"
+msgstr "Konektita"
+
+msgid "Not connected"
+msgstr "Ne konektita"
+
+msgid "Personal"
+msgstr "Persona"
+
+msgid "Personalize"
+msgstr "Personecigi"
+
+msgid "Light mode"
+msgstr "Hela reĝimo"
+
+msgid "Devices"
+msgstr "Aparatoj"
+
+msgid "Display"
+msgstr "Ekrano"
+
+msgid "Connections"
+msgstr "Konektoj"
+
+msgid "Care and tools"
+msgstr "Prizorgo kaj iloj"
+
+msgid "About"
+msgstr "Pri"
+
+msgid "Security"
+msgstr "Sekureco"
+
+msgid "Processor"
+msgstr "Procesoro"
+
+msgid "Memory"
+msgstr "Memoro"
+
+msgid "Free on the disk"
+msgstr "Libera sur la disko"
+
+msgid "Battery"
+msgstr "Baterio"
+
+msgid "Accessibility"
+msgstr "Alirebleco"
+
+msgid "Mouse and touchpad"
+msgstr "Muso kaj tuŝplato"
+
+msgid "Keyboard"
+msgstr "Klavaro"
+
+msgid "Phones and devices"
+msgstr "Telefonoj kaj aparatoj"
+
+msgid "Apps"
+msgstr "Aplikaĵoj"
+
+msgid "Storage"
+msgstr "Konservado"
+
+msgid "Resources"
+msgstr "Rimedoj"
+
+msgid "Date and time"
+msgstr "Dato kaj horo"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Privacy"
+msgstr "Privateco"
+
+msgid "Accent color"
+msgstr "Emfaza koloro"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Mesaĝoj atendas en la panelo. Urĝaj tamen aperas."
+
+msgid "Show messages for"
+msgstr "Montri mesaĝojn dum"
+
+msgid "System sounds"
+msgstr "Sistemaj sonoj"
+
+msgid "Text size"
+msgstr "Tekstgrando"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Por la labortablo kaj por la teksto en programoj. Por pligrandigi ĉion, uzu Ekranon."
+
+msgid "Pointer size"
+msgstr "Grando de la montrilo"
+
+msgid "High contrast"
+msgstr "Alta kontrasto"
+
+msgid "Click a screen to change it."
+msgstr "Alklaku ekranon por ŝanĝi ĝin."
+
+msgid "Use this screen"
+msgstr "Uzi ĉi tiun ekranon"
+
+msgid "Resolution"
+msgstr "Distingivo"
+
+msgid "Rotation"
+msgstr "Turno"
+
+msgid "Position"
+msgstr "Pozicio"
+
+msgid "To the left"
+msgstr "Maldekstre"
+
+msgid "To the right"
+msgstr "Dekstre"
+
+msgid "Mirror on every screen"
+msgstr "Speguli sur ĉiu ekrano"
+
+msgid "Keep these screens as they are?"
+msgstr "Ĉu konservi ĉi tiujn ekranojn tiaj?"
+
+msgid "Keep"
+msgstr "Konservi"
+
+msgid "Undo"
+msgstr "Malfari"
+
+msgid "Play on"
+msgstr "Ludi per"
+
+msgid "Listen with"
+msgstr "Aŭskulti per"
+
+msgid "Microphone"
+msgstr "Mikrofono"
+
+msgid "Volume of each app"
+msgstr "Laŭteco de ĉiu aplikaĵo"
+
+msgid "Pointer speed"
+msgstr "Rapido de la montrilo"
+
+msgid "Left-handed"
+msgstr "Maldekstramana"
+
+msgid "Natural scrolling"
+msgstr "Natura rulumado"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Kun natura rulumado la paĝo sekvas viajn fingrojn, kiel sur telefono."
+
+msgid "Tap the touchpad to click"
+msgstr "Frapeti la tuŝplaton por klaki"
+
+msgid "Languages of the keyboard"
+msgstr "Lingvoj de la klavaro"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Spaco ŝanĝas inter ili."
+
+msgid "Speed of a held key"
+msgstr "Rapido de tenata klavo"
+
+msgid "Time until a held key repeats"
+msgstr "Tempo ĝis tenata klavo ripetiĝas"
+
+msgid "Connect my devices"
+msgstr "Konekti miajn aparatojn"
+
+msgid "Pair, send files, find a phone"
+msgstr "Parigi, sendi dosierojn, trovi telefonon"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Instalu KDE Connect sur la telefono aŭ la alia komputilo, en la sama reto. Mesaĝoj, dosieroj kaj kopiita teksto tiam iras inter ili ĉifrite."
+
+msgid "Turn the screen off after"
+msgstr "Malŝalti la ekranon post"
+
+msgid "Lock after"
+msgstr "Ŝlosi post"
+
+msgid "Sleep after"
+msgstr "Dormigi post"
+
+msgid "Never"
+msgstr "Neniam"
+
+msgid "min"
+msgstr "min"
+
+msgid "Web pages"
+msgstr "Retpaĝoj"
+
+msgid "E-mail"
+msgstr "Retpoŝto"
+
+msgid "Pictures"
+msgstr "Bildoj"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Music"
+msgstr "Muziko"
+
+msgid "Text files"
+msgstr "Tekstodosieroj"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Malfermi ĉe saluto"
+
+msgid "Trash"
+msgstr "Rubujo"
+
+msgid "Share resources by itself"
+msgstr "Dividi rimedojn aŭtomate"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "La aplikaĵo antaŭe havas prioritaton; kaŝitaj retiriĝas kaj redonas memoron, kiam ĝi mankas. Ĉe malalta baterio energio ŝpariĝas."
+
+msgid "All running programs"
+msgstr "Ĉiuj rulataj programoj"
+
+msgid "Set the clock from the internet"
+msgstr "Agordi la horloĝon per la interreto"
+
+msgid "Time zone"
+msgstr "Horzono"
+
+msgid "Change the password"
+msgstr "Ŝanĝi la pasvorton"
+
+msgid "Remember recent files"
+msgstr "Memori lastatempajn dosierojn"
+
+msgid "Remember what was copied"
+msgstr "Memori kion oni kopiis"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Nur en ĉi tiu komputilo. Malŝalto ankaŭ forigas tion, kio estas tie."
+
+msgid "Firewall"
+msgstr "Fajroŝirmilo"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Neniu en la reto atingas programon en ĉi tiu komputilo, krom se vi malfermas ĝian pordon."
+
+msgid "Computer"
+msgstr "Komputilo"
+
+msgid "Find a setting"
+msgstr "Trovi agordon"
+
+msgid "Wallpaper"
+msgstr "Ekranfono"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Elekti bildon"
+
+msgid "Font"
+msgstr "Tiparo"
+
+msgid "Round corners"
+msgstr "Rondaj anguloj"
+
+msgid "Solid bar and panels"
+msgstr "Opakaj breto kaj paneloj"
+
+msgid "Outline of the clock"
+msgstr "Konturo de la horloĝo"
+
+msgid "Clock on the desktop"
+msgstr "Horloĝo sur la labortablo"
+
+msgid "12-hour clock"
+msgstr "12-hora horloĝo"
+
+msgid "Date on the desktop"
+msgstr "Dato sur la labortablo"
+
+msgid "Date on the bar"
+msgstr "Dato sur la breto"
+
+msgid "Search"
+msgstr "Serĉi"
+
+msgid "More options"
+msgstr "Pliaj opcioj"
+
+msgid "Make your own form"
+msgstr "Fari propran formon"
+
+msgid "Weekday"
+msgstr "Semajntago"
+
+msgid "Month"
+msgstr "Monato"
+
+msgid "Year"
+msgstr "Jaro"
+
+msgid "Order"
+msgstr "Ordo"
+
+msgid "Between them"
+msgstr "Disigilo"
+
+msgid "Two digits for days and months"
+msgstr "Du ciferoj por tagoj kaj monatoj"
+
+msgid "Seconds on the bar"
+msgstr "Sekundoj sur la breto"
+
+msgid "The week starts on"
+msgstr "La semajno komenciĝas je"
+
+msgid "Numbers of the weeks"
+msgstr "Numeroj de la semajnoj"
+
+msgid "Years"
+msgstr "Jaroj"
+
+msgid "When the lid closes"
+msgstr "Kiam la kovrilo fermiĝas"
+
+msgid "The power button"
+msgstr "La ŝaltbutono"
+
+msgid "Magnifier"
+msgstr "Lupeo"
+
+msgid "Delete trash after 30 days"
+msgstr "Forigi rubon post 30 tagoj"
+
+msgid "Variable refresh rate"
+msgstr "Varia refreŝiga ofteco"
+
+msgid "HDR from the next login"
+msgstr "HDR ekde la sekva saluto"
+
+msgid "Log me in without a password"
+msgstr "Salutigi min sen pasvorto"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Nur post la starto de la komputilo. Tiu, kiu startigas ĝin, povas legi viajn dosierojn."
+
+msgid "Other people"
+msgstr "Aliaj homoj"
+
+msgid "My picture"
+msgstr "Mia bildo"
+
+msgid "Back to the usual look"
+msgstr "Reen al la kutima aspekto"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "La koloroj, la ekranfono, la breto, la horloĝo kaj la fenestroj iĝas tiaj, kiaj ili estis en la unua tago."
+
+msgid "Pointer color"
+msgstr "Koloro de la montrilo"
+
+msgid "Hue"
+msgstr "Nuanco"
+
+msgid "Saturation"
+msgstr "Satureco"
+
+msgid "Lightness"
+msgstr "Heleco"
+
+msgid "Color code"
+msgstr "Kolorkodo"
+
+msgid "Multitasking"
+msgstr "Plurtaskado"
+
+msgid "Arrange windows"
+msgstr "Aranĝi fenestrojn"
+
+msgid "Freely"
+msgstr "Libere"
+
+msgid "In halves"
+msgstr "En duonoj"
+
+msgid "One large"
+msgstr "Unu granda"
+
+msgid "Gap between windows"
+msgstr "Interspaco de fenestroj"
+
+msgid "Solidity of other windows"
+msgstr "Opakeco de aliaj fenestroj"
+
+msgid "Colored frame"
+msgstr "Kolora kadro"
+
+msgid "Number of workspaces"
+msgstr "Nombro de laborspacoj"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T ŝanĝas tion. Super+sagoklavoj movas aranĝitan fenestron, Super+F lasas ĝin ŝvebi."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S flankenmetas fenestron, Super+S venigas ĝin al iu ajn laborspaco kaj rekaŝas ĝin."
+
+msgid "Each screen has its own workspaces"
+msgstr "Ĉiu ekrano havas proprajn laborspacojn"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Ŝanĝiĝas nur la ekrano kun la montrilo. Super+` iras al la sekva ekrano, Super+O sendas fenestron tien."
+
+msgid "Made by"
+msgstr "Farita de"
+
+msgid "Desktop"
+msgstr "Labortablo"
+
+msgid "One color"
+msgstr "Unu koloro"
+
+msgid "Background color"
+msgstr "Fonkoloro"
+
+msgid "How the picture fits"
+msgstr "Kiel la bildo adaptiĝas"
+
+msgid "Fills the screen"
+msgstr "Plenigas la ekranon"
+
+msgid "Seen as a whole"
+msgstr "Videbla tuta"
+
+msgid "Darker"
+msgstr "Pli malhela"
+
+msgid "Next picture after"
+msgstr "Sekva bildo post"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "La bildoj venas el la dosierujo de via propra bildo."
+
+msgid "Icons on the desktop"
+msgstr "Piktogramoj sur la labortablo"
+
+msgid "Hidden"
+msgstr "Kaŝita"
+
+msgid "Home folder"
+msgstr "Hejma dosierujo"
+
+msgid "Open"
+msgstr "Malfermi"
+
+msgid "Open with another app"
+msgstr "Malfermi per alia aplikaĵo"
+
+msgid "Trust it and open"
+msgstr "Fidi ĝin kaj malfermi"
+
+msgid "Rename"
+msgstr "Renomi"
+
+msgid "Move to trash"
+msgstr "Movi al rubujo"
+
+msgid "Empty the trash"
+msgstr "Malplenigi la rubujon"
+
+msgid "Eject"
+msgstr "Elĵeti"
+
+msgid "Properties"
+msgstr "Ecoj"
+
+msgid "Use the icons of Xfce"
+msgstr "Uzi la piktogramojn de Xfce"
+
+msgid "Small"
+msgstr "Malgranda"
+
+msgid "Medium"
+msgstr "Meza"
+
+msgid "Large"
+msgstr "Granda"
+
+msgid "Bar"
+msgstr "Breto"
+
+msgid "Edge of the screen"
+msgstr "Rando de la ekrano"
+
+msgid "Below"
+msgstr "Malsupre"
+
+msgid "Above"
+msgstr "Supre"
+
+msgid "Apps on the bar"
+msgstr "Aplikaĵoj sur la breto"
+
+msgid "At the start"
+msgstr "Komence"
+
+msgid "In the middle"
+msgstr "Meze"
+
+msgid "Hide the bar"
+msgstr "Kaŝi la breton"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Movu la montrilon al la rando de la ekrano, kaj ĝi revenos."
+
+msgid "Names of the windows"
+msgstr "Nomoj de la fenestroj"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Battery in percent"
+msgstr "Baterio en elcentoj"
+
+msgid "Buttons of the windows"
+msgstr "Butonoj de la fenestroj"
+
+msgid "Left"
+msgstr "Maldekstre"
+
+msgid "Right"
+msgstr "Dekstre"
+
+msgid "Shadows"
+msgstr "Ombroj"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Plenigi duonon ĉe ŝovo al rando"
+
+msgid "The keyboard follows the pointer"
+msgstr "La klavaro sekvas la montrilon"
+
+msgid "A new window opens"
+msgstr "Nova fenestro malfermiĝas"
+
+msgid "In steps"
+msgstr "Ŝtupe"
+
+msgid "Where there is room"
+msgstr "Kie estas loko"
+
+msgid "At the pointer"
+msgstr "Ĉe la montrilo"
+
+msgid "Corner for messages"
+msgstr "Angulo por mesaĝoj"
+
+msgid "Speed of the wheel"
+msgstr "Rapido de la rado"
+
+msgid "Faster when moved quickly"
+msgstr "Pli rapide ĉe rapida movo"
+
+msgid "Time for a double click"
+msgstr "Tempo por duobla klako"
+
+msgid "Touchpad rests while typing"
+msgstr "Tuŝplato ripozas dum tajpado"
+
+msgid "Both buttons are the middle one"
+msgstr "Ambaŭ butonoj kune estas la meza"
+
+msgid "Number keys on after login"
+msgstr "Ciferklavoj ŝaltitaj post saluto"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock estas"
+
+msgid "Change the language with"
+msgstr "Ŝanĝi la lingvon per"
+
+msgid "Shortcuts"
+msgstr "Klavkombinoj"
+
+msgid "Choose a program for each of these keys."
+msgstr "Elektu programon por ĉiu el ĉi tiuj klavoj."
+
+msgid "Windows"
+msgstr "Fenestroj"
+
+msgid "Workspaces and screens"
+msgstr "Laborspacoj kaj ekranoj"
+
+msgid "Fill the screen, or hide"
+msgstr "Plenigi la ekranon, aŭ kaŝi"
+
+msgid "Go to the window beside"
+msgstr "Iri al la apuda fenestro"
+
+msgid "Go to a workspace"
+msgstr "Iri al laborspaco"
+
+msgid "Take the window to a workspace"
+msgstr "Kunpreni la fenestron al laborspaco"
+
+msgid "Go to the next screen"
+msgstr "Iri al la sekva ekrano"
+
+msgid "Send the window to the next screen"
+msgstr "Sendi la fenestron al la sekva ekrano"
+
+msgid "Nothing"
+msgstr "Nenio"
+
+msgid "Warmth"
+msgstr "Varmeco"
+
+msgid "Night light in the evening"
+msgstr "Nokta lumo vespere"
+
+msgid "Dark mode in the evening"
+msgstr "Malhela reĝimo vespere"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "La vespero daŭras de 18:00 ĝis 6:00."
+
+msgid "Name of this computer"
+msgstr "Nomo de ĉi tiu komputilo"
+
+msgid "Stage"
+msgstr "Scenejo"
+
+msgid "Picture held"
+msgstr "Bildo haltigita"
+
+msgid "Swap two screens"
+msgstr "Interŝanĝi du ekranojn"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "La scenejo estas la ekrano, kiun aliaj rigardas. La breto, piktogramoj kaj mesaĝoj ne aperas tie, kaj ĝia bildo povas stari senmova."
+
+msgid "Dark mode"
+msgstr "Malhela reĝimo"
+
+msgid "On"
+msgstr "Ŝaltita"
+
+msgid "Off"
+msgstr "Malŝaltita"
+
+msgid "Language"
+msgstr "Lingvo"
+
+msgid "Screenshot"
+msgstr "Ekrankopio"
+
+msgid "Volume"
+msgstr "Laŭteco"
+
+msgid "Lock"
+msgstr "Ŝlosi"
+
+msgid "Brightness"
+msgstr "Heleco"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ne disponebla"
+
+msgid "Power"
+msgstr "Energio"
+
+msgid "Saving"
+msgstr "Ŝpara"
+
+msgid "Balanced"
+msgstr "Ekvilibra"
+
+msgid "Fast"
+msgstr "Rapida"
+
+msgid "Just closed"
+msgstr "Ĵus fermitaj"
+
+msgid "Timer"
+msgstr "Tempomezurilo"
+
+msgid "Focus"
+msgstr "Koncentriĝo"
+
+msgid "It counts down on the bar"
+msgstr "Ĝi retronombras sur la breto"
+
+msgid "Time is up"
+msgstr "La tempo finiĝis"
+
+msgid "Keep these programs as a nest"
+msgstr "Konservi ĉi tiujn programojn kiel aron"
+
+msgid "Try it out without installing it"
+msgstr "Provi ĝin sen instali"
+
+msgid "Animations"
+msgstr "Animacioj"
+
+msgid "Night light"
+msgstr "Nokta lumo"
+
+msgid "Health"
+msgstr "Sano"
+
+msgid "Record"
+msgstr "Registri"
+
+msgid "Stop"
+msgstr "Halti"
+
+msgid "Copy text"
+msgstr "Kopii tekston"
+
+msgid "The battery is almost empty"
+msgstr "La baterio estas preskaŭ malplena"
+
+msgid "Plug the computer in soon."
+msgstr "Baldaŭ konektu la komputilon al la kurento."
+
+msgid "Guest"
+msgstr "Gasto"
+
+msgid "No password needed"
+msgstr "Pasvorto ne necesas"
+
+msgid "Password"
+msgstr "Pasvorto"
+
+msgid "Unlock"
+msgstr "Malŝlosi"
+
+msgid "Log in"
+msgstr "Saluti"
+
+msgid "Good morning"
+msgstr "Bonan matenon"
+
+msgid "Good afternoon"
+msgstr "Bonan posttagmezon"
+
+msgid "Good evening"
+msgstr "Bonan vesperon"
+
+msgid "AI programs"
+msgstr "AI-programoj"
+
+msgid "Let AI programs control this computer"
+msgstr "Permesi al AI-programoj regi ĉi tiun komputilon"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Ili konektiĝas per MCP. Sen via jeso ili povas ŝanĝi nenion."
+
+msgid "Copy the connection"
+msgstr "Kopii la konekton"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Algluu ĝin en la MCP-agordojn de via AI-programo."
+
+msgid "What it may do by itself"
+msgstr "Kion ĝi rajtas fari memstare"
+
+msgid "Stop it now"
+msgstr "Haltigi ĝin nun"
+
+msgid "Ask first"
+msgstr "Unue demandi"
+
+msgid "It asks you before everything that it does."
+msgstr "Ĝi demandas vin antaŭ ĉio, kion ĝi faras."
+
+msgid "Helper"
+msgstr "Helpanto"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Ĝi uzas la labortablon memstare, kaj demandas antaŭ ol instali ion."
+
+msgid "Automatic"
+msgstr "Aŭtomata"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Ĝi ankaŭ instalas kaj ĝisdatigas memstare. Ĝi ĉiam demandas antaŭ ol forigi ion."
+
+msgid "Until {}."
+msgstr "Ĝis {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock estas ŝaltita"
+
+msgid "Notifications"
+msgstr "Sciigoj"
+
+msgid "Airplane mode"
+msgstr "Aviadila reĝimo"
+
+msgid "Do not disturb"
+msgstr "Ne ĝeni"
+
+msgid "No notifications"
+msgstr "Neniuj sciigoj"
+
+msgid "Checking…"
+msgstr "Kontrolado…"
+
+msgid "Same as now"
+msgstr "Sama kiel nun"
+
+msgid "This file cannot be shown here"
+msgstr "Ĉi tiu dosiero ne montreblas ĉi tie"
+
+msgid "The password is wrong. Try again."
+msgstr "La pasvorto malĝustas. Provu denove."
+
+msgid "Apps change after you log in again"
+msgstr "Aplikaĵoj ŝanĝiĝos post kiam vi resalutos"
+
+msgid "New window"
+msgstr "Nova fenestro"
+
+msgid "Keep on the bar"
+msgstr "Teni sur la breto"
+
+msgid "Remove from the bar"
+msgstr "Forigi de la breto"
+
+msgid "Close"
+msgstr "Fermi"
+
+msgid "No open windows"
+msgstr "Neniuj malfermitaj fenestroj"
+
+msgid "Settings"
+msgstr "Agordoj"
+
+msgid "Size of everything on the screen"
+msgstr "Grando de ĉio sur la ekrano"
+
+msgid "Printers"
+msgstr "Printiloj"
+
+msgid "Files"
+msgstr "Dosieroj"
+
+msgid "Updates"
+msgstr "Ĝisdatigoj"
+
+msgid "Copy"
+msgstr "Kopii"
+
+msgid "Only in this version"
+msgstr "Nur en ĉi tiu versio"
+
+msgid "Only in the file of today"
+msgstr "Nur en la hodiaŭa dosiero"
+
+msgid "Font of titles"
+msgstr "Tiparo de titoloj"
+
+msgid "Font of documents"
+msgstr "Tiparo de dokumentoj"
+
+msgid "Font of code and the terminal"
+msgstr "Tiparo de kodo kaj la terminalo"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Malfermita terminalo konservas sian tiparon, ĝis vi malfermas novan."
+
+msgid "As in the interface"
+msgstr "Kiel en la fasado"
+
+msgid "Smooth letters"
+msgstr "Glataj literoj"
+
+msgid "In gray"
+msgstr "Grize"
+
+msgid "In color"
+msgstr "Kolore"
+
+msgid "Fit letters to the pixels"
+msgstr "Adapti literojn al la rastrumeroj"
+
+msgid "Slightly"
+msgstr "Iomete"
+
+msgid "Fully"
+msgstr "Plene"
+
+msgid "Order of the colors in a pixel"
+msgstr "Ordo de la koloroj en rastrumero"
+
+msgid "Kind of movement"
+msgstr "Speco de movado"
+
+msgid "Calm"
+msgstr "Trankvila"
+
+msgid "Usual"
+msgstr "Kutima"
+
+msgid "Lively"
+msgstr "Vigla"
+
+msgid "Speed of movement"
+msgstr "Rapido de movado"
+
+msgid "Icons"
+msgstr "Piktogramoj"
+
+msgid "Shape of the pointer"
+msgstr "Formo de la montrilo"
+
+msgid "Look of programs"
+msgstr "Aspekto de programoj"
+
+msgid "Add from a file"
+msgstr "Aldoni el dosiero"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Piktogramoj, montriloj kaj aspektoj por programoj, pakitaj kiel tar aŭ zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Nenio en ĉi tiu dosiero estas aldonebla"
+
+msgid "Stretched"
+msgstr "Streĉita"
+
+msgid "Side by side"
+msgstr "Flank-al-flanke"
+
+msgid "Across all screens"
+msgstr "Tra ĉiuj ekranoj"
+
+msgid "Into a second color"
+msgstr "Al dua koloro"
+
+msgid "Second color"
+msgstr "Dua koloro"
+
+msgid "In random order"
+msgstr "En hazarda ordo"
+
+msgid "Another picture in the evening"
+msgstr "Alia bildo vespere"
+
+msgid "For the screen"
+msgstr "Por la ekrano"
+
+msgid "All"
+msgstr "Ĉiuj"
+
+msgid "As on all"
+msgstr "Kiel sur ĉiuj"
+
+msgid "Save this look as a file"
+msgstr "Konservi ĉi tiun aspekton kiel dosieron"
+
+msgid "Take a look from a file"
+msgstr "Preni aspekton el dosiero"
+
+msgid "Stay awake"
+msgstr "Resti vekita"
+
+msgid "Dim the screen after"
+msgstr "Malheligi la ekranon post"
+
+msgid "When nobody is there"
+msgstr "Kiam neniu ĉeestas"
+
+msgid "Plugged in"
+msgstr "Konektita al kurento"
+
+msgid "On battery"
+msgstr "Per baterio"
+
+msgid "When the battery is almost empty"
+msgstr "Kiam la baterio estas preskaŭ malplena"
+
+msgid "Hibernate"
+msgstr "Pasivumigi"
+
+msgid "Sleep, then hibernate"
+msgstr "Dormigi, poste pasivumigi"
+
+msgid "Keyboard light"
+msgstr "Klavara lumo"
+
+msgid "Programs in the background"
+msgstr "Programoj en la fono"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Programoj kiel babililoj montras ĉi tie, ke ili ruliĝas. Tio, kio ne havas lokon, estas malantaŭ la sago."
+
+msgid "Where each sign stands"
+msgstr "Kie staras ĉiu piktogramo"
+
+msgid "On the bar"
+msgstr "Sur la breto"
+
+msgid "Behind the arrow"
+msgstr "Malantaŭ la sago"
+
+msgid "No program shows a sign now"
+msgstr "Neniu programo nun montras piktogramon"
+
+msgid "This program does not answer"
+msgstr "Ĉi tiu programo ne respondas"
+
+msgid "There is nothing in this menu"
+msgstr "Estas nenio en ĉi tiu menuo"
+
+msgid "Places"
+msgstr "Lokoj"
+
+msgid "Recent files"
+msgstr "Lastatempaj dosieroj"
+
+msgid "Clear this list"
+msgstr "Malplenigi ĉi tiun liston"
+
+msgid "Nothing here yet"
+msgstr "Ankoraŭ nenio ĉi tie"
+
+msgid "New"
+msgstr "Nova"
+
+msgid "Add to favorites"
+msgstr "Aldoni al plej ŝatataj"
+
+msgid "Remove from favorites"
+msgstr "Forigi el plej ŝatataj"
+
+msgid "Put on the desktop"
+msgstr "Meti sur la labortablon"
+
+msgid "No longer open at login"
+msgstr "Ne plu malfermi ĉe saluto"
+
+msgid "Hide from the menu"
+msgstr "Kaŝi en la menuo"
+
+msgid "Show in the menu"
+msgstr "Montri en la menuo"
+
+msgid "Hidden apps"
+msgstr "Kaŝitaj aplikaĵoj"
+
+msgid "Remove this app"
+msgstr "Forigi ĉi tiun aplikaĵon"
+
+msgid "Open with the other graphics card"
+msgstr "Malfermi per la alia grafika karto"
+
+msgid "Name"
+msgstr "Nomo"
+
+msgid "Icon"
+msgstr "Piktogramo"
+
+msgid "Command"
+msgstr "Komando"
+
+msgid "Category"
+msgstr "Kategorio"
+
+msgid "Save"
+msgstr "Konservi"
+
+msgid "Undo all changes"
+msgstr "Malfari ĉiujn ŝanĝojn"
+
+msgid "Run a command"
+msgstr "Ruli komandon"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab kompletigas ĝin, Ctrl+Enter rulas ĝin en terminalo."
+
+msgid "There is no program “{}”."
+msgstr "Ne ekzistas programo “{}”."
+
+msgid "Show in its folder"
+msgstr "Montri en ĝia dosierujo"
+
+msgid "Open with {}"
+msgstr "Malfermi per {}"
+
+msgid "Remove from this list"
+msgstr "Forigi el ĉi tiu listo"
+
+msgid "Width of the start menu"
+msgstr "Larĝo de la startmenuo"
+
+msgid "Height of the start menu"
+msgstr "Alto de la startmenuo"
+
+msgid "Columns in the start menu"
+msgstr "Kolumnoj en la startmenuo"
+
+msgid "Icons in the start menu"
+msgstr "Piktogramoj en la startmenuo"
+
+msgid "Most used apps first"
+msgstr "Plej uzataj aplikaĵoj unue"
+
+msgid "Favorites in the start menu"
+msgstr "Plej ŝatataj en la startmenuo"
+
+msgid "Categories in the start menu"
+msgstr "Kategorioj en la startmenuo"
+
+msgid "Places in the start menu"
+msgstr "Lokoj en la startmenuo"
+
+msgid "Recent files in the start menu"
+msgstr "Lastatempaj dosieroj en la startmenuo"
+
+msgid "Title bars"
+msgstr "Titolbretoj"
+
+msgid "Workspaces"
+msgstr "Laborspacoj"
+
+msgid "Corners and gestures"
+msgstr "Anguloj kaj gestoj"
+
+msgid "Order of the buttons"
+msgstr "Ordo de la butonoj"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Elektu butonon, poste movu ĝin per la sagoj aŭ forprenu ĝin."
+
+msgid "Double click on the title"
+msgstr "Duobla klako sur la titolo"
+
+msgid "Middle click on the title"
+msgstr "Meza klako sur la titolo"
+
+msgid "Right click on the title"
+msgstr "Dekstra klako sur la titolo"
+
+msgid "Wheel on the title"
+msgstr "Rado sur la titolo"
+
+msgid "Fill the screen"
+msgstr "Plenigi la ekranon"
+
+msgid "Roll up"
+msgstr "Kunruli"
+
+msgid "Minimize"
+msgstr "Plejetigi"
+
+msgid "Behind the others"
+msgstr "Malantaŭ la aliajn"
+
+msgid "Always on top"
+msgstr "Ĉiam supre"
+
+msgid "On all workspaces"
+msgstr "Sur ĉiuj laborspacoj"
+
+msgid "Menu of the window"
+msgstr "Menuo de la fenestro"
+
+msgid "Move"
+msgstr "Movi"
+
+msgid "Change the size"
+msgstr "Ŝanĝi la grandon"
+
+msgid "To another workspace"
+msgstr "Al alia laborspaco"
+
+msgid "To the next screen"
+msgstr "Al la sekva ekrano"
+
+msgid "Icon of the program"
+msgstr "Piktogramo de la programo"
+
+msgid "Key for moving a window anywhere"
+msgstr "Klavo por movi fenestron ie ajn"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Tenu ĝin kaj ŝovu: la maldekstra butono movas la fenestron, la dekstra ŝanĝas ĝian grandon."
+
+msgid "Width of the edge for resizing"
+msgstr "Larĝo de la rando por grandoŝanĝo"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Programoj ne povas mem veni antaŭen"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Anstataŭe la breto montras, kiu fenestro bezonas vin."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab montras"
+
+msgid "As a list"
+msgstr "Kiel listo"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab trairas ĉiujn laborspacojn"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab restas sur ĉi tiu ekrano"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab aperas post"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Nur la fenestroj de ĉi tiu laborspaco sur la breto"
+
+msgid "Names of the workspaces"
+msgstr "Nomoj de la laborspacoj"
+
+msgid "The first one comes after the last"
+msgstr "La unua venas post la lasta"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Ŝovi fenestron flanken por ŝanĝi la laborspacon"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Tenu la fenestron momenton ĉe la maldekstra aŭ dekstra rando de la ekrano."
+
+msgid "The corners of the screen do something"
+msgstr "La anguloj de la ekrano faras ion"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Movu la montrilon en angulon. Nenio okazas, dum programo plenigas la ekranon."
+
+msgid "Corner"
+msgstr "Angulo"
+
+msgid "The pointer waits in the corner for"
+msgstr "La montrilo atendas en la angulo dum"
+
+msgid "Gestures on the touchpad"
+msgstr "Gestoj sur la tuŝplato"
+
+msgid "What the fingers do"
+msgstr "Kion faras la fingroj"
+
+msgid "Swipe left"
+msgstr "Gliti maldekstren"
+
+msgid "Swipe right"
+msgstr "Gliti dekstren"
+
+msgid "Swipe up"
+msgstr "Gliti supren"
+
+msgid "Swipe down"
+msgstr "Gliti malsupren"
+
+msgid "Pinch together"
+msgstr "Kunpinĉi"
+
+msgid "Spread apart"
+msgstr "Disetendi"
+
+msgid "Rest and hold"
+msgstr "Ripozigi kaj teni"
+
+msgid "Edge of the touchscreen"
+msgstr "Rando de la tuŝekrano"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Glitu per unu fingro de la rando en la ekranon."
+
+msgid "Show the desktop"
+msgstr "Montri la labortablon"
+
+msgid "Next workspace"
+msgstr "Sekva laborspaco"
+
+msgid "Previous workspace"
+msgstr "Antaŭa laborspaco"
+
+msgid "Add a workspace"
+msgstr "Aldoni laborspacon"
+
+msgid "Remove this workspace"
+msgstr "Forigi ĉi tiun laborspacon"
+
+msgid "Sticky keys"
+msgstr "Fiksiĝantaj klavoj"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt kaj la Windows-klavo validas por la sekva klavo post unu premo. Du premoj fiksas ilin, tria malfiksas."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Demandi post kvin premoj de Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Ĉu ŝalti fiksiĝantajn klavojn?"
+
+msgid "Turn on"
+msgstr "Ŝalti"
+
+msgid "Not now"
+msgstr "Ne nun"
+
+msgid "Do not ask again"
+msgstr "Ne demandi denove"
+
+msgid "Slow keys"
+msgstr "Malrapidaj klavoj"
+
+msgid "Hold each key for"
+msgstr "Teni ĉiun klavon dum"
+
+msgid "Ignore repeated presses"
+msgstr "Ignori ripetajn premojn"
+
+msgid "Ignore the same key for"
+msgstr "Ignori la saman klavon dum"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Montri, kiam Caps Lock aŭ Num Lock ŝanĝiĝas"
+
+msgid "Sounds for these keys"
+msgstr "Sonoj por ĉi tiuj klavoj"
+
+msgid "Move the pointer with the number pad"
+msgstr "Movi la montrilon per la cifera klavaro"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Dum Num Lock estas malŝaltita: 5 klakas, + klakas dufoje, 0 tenas kaj . malfiksas. / * - elektas la maldekstran, mezan aŭ dekstran butonon."
+
+msgid "Speed with the number pad"
+msgstr "Rapido per la cifera klavaro"
+
+msgid "Time until full speed"
+msgstr "Tempo ĝis plena rapido"
+
+msgid "Click by resting the pointer"
+msgstr "Klaki per ripozigo de la montrilo"
+
+msgid "Rest before the click"
+msgstr "Ripozo antaŭ la klako"
+
+msgid "Right click by holding the left button"
+msgstr "Dekstra klako per tenado de la maldekstra butono"
+
+msgid "Hold the button for"
+msgstr "Teni la butonon dum"
+
+msgid "Flash instead of a sound"
+msgstr "Ekbrilo anstataŭ sono"
+
+msgid "Window title"
+msgstr "Fenestra titolo"
+
+msgid "Whole screen"
+msgstr "Tuta ekrano"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl montras, kie estas la montrilo"
+
+msgid "Magnify more or less"
+msgstr "Pligrandigi pli aŭ malpli"
+
+msgid "Magnification"
+msgstr "Pligrandigo"
+
+msgid "It magnifies"
+msgstr "Ĝi pligrandigas"
+
+msgid "Around the pointer"
+msgstr "Ĉirkaŭ la montrilo"
+
+msgid "Follow what is typed"
+msgstr "Sekvi tion, kion oni tajpas"
+
+msgid "Click"
+msgstr "Klaki"
+
+msgid "Double click"
+msgstr "Duoble klaki"
+
+msgid "Right click"
+msgstr "Dekstre klaki"
+
+msgid "Drag"
+msgstr "Ŝovi"
+
+msgid "To another corner"
+msgstr "Al alia angulo"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Kabla reto"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Poŝtelefona reto"
+
+msgid "Hotspot"
+msgstr "Retkunhavigo"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Aliaj aparatoj konektiĝas al la interreto tra ĉi tiu komputilo. Dume ĝi forlasas sian propran Wi-Fi-reton."
+
+msgid "Connect"
+msgstr "Konekti"
+
+msgid "Disconnect"
+msgstr "Malkonekti"
+
+msgid "Forget"
+msgstr "Forgesi"
+
+msgid "Connecting…"
+msgstr "Konektado…"
+
+msgid "Almost there…"
+msgstr "Preskaŭ preta…"
+
+msgid "Hidden network"
+msgstr "Kaŝita reto"
+
+msgid "Name of the network"
+msgstr "Nomo de la reto"
+
+msgid "Search again"
+msgstr "Serĉi denove"
+
+msgid "Searching…"
+msgstr "Serĉado…"
+
+msgid "No internet"
+msgstr "Sen interreto"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Ĉi tiu komputilo estas konektita, sed la reto ne atingas la interreton."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Ĉi tiu reto volas, ke vi unue salutu en retpaĝo."
+
+msgid "Open the login page"
+msgstr "Malfermi la salutpaĝon"
+
+msgid "Saved"
+msgstr "Konservita"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Ĉi tiu reto ne havas pasvorton. Aliaj proksime eble povas legi tion, kio estas sendata."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Ĉi tiu reto bezonas konton de firmao aŭ lernejo. Enigu ĝin en la retaj detaloj."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "La protekto de ĉi tiu reto estas malmoderna kaj facile rompebla. Ĝi estas agordebla nur en la retaj detaloj."
+
+msgid "Network details"
+msgstr "Retaj detaloj"
+
+msgid "The connection did not work. Try again."
+msgstr "La konekto ne sukcesis. Provu denove."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "La reto malakceptis ĉi tiun komputilon. Eble la pasvorto malĝustas, aŭ la reto estas tro malproksima."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "La reto ne respondas. Restartigi ĝian enkursigilon povas helpi."
+
+msgid "This network is not nearby any more."
+msgstr "Ĉi tiu reto ne plu estas proksima."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Vi ne rajtas ŝanĝi ĉi tion. Demandu la personon, kiu prizorgas ĉi tiun komputilon."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "La reta servo ne respondas. Provu denove post momento."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Retoj ne elekteblas ĉi tie, ĉar NetworkManager ne ruliĝas en ĉi tiu komputilo."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Ĉi tiu komputilo ne havas Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Klavo aŭ ŝaltilo de la komputilo malŝaltis Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "La pasvorto havas almenaŭ 8 signojn."
+
+msgid "No cable"
+msgstr "Neniu kablo"
+
+msgid "All networks"
+msgstr "Ĉiuj retoj"
+
+msgid "No networks nearby"
+msgstr "Neniuj retoj proksime"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Ĉi tiu VPN petas sian pasvorton en maniero, kiu ne montreblas ĉi tie. Konservu la pasvorton en la retaj detaloj, kaj poste reŝaltu la VPN."
+
+msgid "Private key"
+msgstr "Privata ŝlosilo"
+
+msgid "Password of the certificate"
+msgstr "Pasvorto de la atestilo"
+
+msgid "Show the password"
+msgstr "Montri la pasvorton"
+
+msgid "Cancel"
+msgstr "Nuligi"
+
+msgid "Back"
+msgstr "Reen"
+
+msgid "My shortcuts"
+msgstr "Miaj klavkombinoj"
+
+msgid "New shortcut"
+msgstr "Nova klavkombino"
+
+msgid "Press the new keys"
+msgstr "Premu la novajn klavojn"
+
+msgid "Esc cancels."
+msgstr "Esc nuligas."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Elektu ĉi tie la tenatajn klavojn, poste premu la lastan."
+
+msgid "Used by: {}"
+msgstr "Uzata de: {}"
+
+msgid "Take over"
+msgstr "Transpreni"
+
+msgid "Other keys"
+msgstr "Aliaj klavoj"
+
+msgid "Use anyway"
+msgstr "Tamen uzi"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Multaj aplikaĵoj mem uzas ĉi tiujn klavojn. Ili ne plu ricevos ilin."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Ĉi tiu klavo estas por tajpado. Tenu Ctrl, Alt aŭ Super kun ĝi."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 ĝis F12 apartenas al la sistemo mem. Ili estas la elirejo, kiam ekrano blokiĝas."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Ĉi tiuj klavoj ŝanĝas la lingvon de la klavaro. La paĝo Klavaro havas aliajn por tio."
+
+msgid "Change"
+msgstr "Ŝanĝi"
+
+msgid "Remove"
+msgstr "Forigi"
+
+msgid "Add other keys"
+msgstr "Aldoni aliajn klavojn"
+
+msgid "Set back to"
+msgstr "Restarigi al"
+
+msgid "Set all shortcuts back"
+msgstr "Restarigi ĉiujn klavkombinojn"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "La klavoj de la labortablo tiam estas kiel en la unua tago. Miaj klavkombinoj restas tie, kie iliaj klavoj estas liberaj."
+
+msgid "Open an app"
+msgstr "Malfermi aplikaĵon"
+
+msgid "Open a page or turn a switch"
+msgstr "Malfermi paĝon aŭ uzi ŝaltilon"
+
+msgid "Such as: firefox --private-window"
+msgstr "Ekzemple: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Ne estas tia programo en ĉi tiu komputilo."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "La dosiero ~/.config/labwc/rc.xml estas via propra, do ŝanĝoj ĉi tie ne efikas."
+
+msgid "Louder"
+msgstr "Pli laŭte"
+
+msgid "Quieter"
+msgstr "Pli mallaŭte"
+
+msgid "Sound off or on"
+msgstr "Malŝalti aŭ ŝalti sonon"
+
+msgid "Play or pause"
+msgstr "Ludi aŭ paŭzigi"
+
+msgid "Pause"
+msgstr "Paŭzigi"
+
+msgid "Next track"
+msgstr "Sekva trako"
+
+msgid "Previous track"
+msgstr "Antaŭa trako"
+
+msgid "Brighter screen"
+msgstr "Pli hela ekrano"
+
+msgid "Darker screen"
+msgstr "Pli malhela ekrano"
+
+msgid "Previous window"
+msgstr "Antaŭa fenestro"
+
+msgid "Screenshot of the whole screen"
+msgstr "Ekrankopio de la tuta ekrano"
+
+msgid "Show the window put aside"
+msgstr "Montri la flankenmetitan fenestron"
+
+msgid "Calculator"
+msgstr "Kalkulilo"
+
+msgid "Documents"
+msgstr "Dokumentoj"
+
+msgid "Spreadsheets"
+msgstr "Kalkultabeloj"
+
+msgid "Presentations"
+msgstr "Prezentaĵoj"
+
+msgid "Source code"
+msgstr "Fontkodo"
+
+msgid "Files open with"
+msgstr "Dosieroj malfermiĝas per"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Ĉi tiuj startas, kiam vi salutas. Malŝaltu tion, kion vi ne bezonas: la komputilo pretos pli frue."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "La labortablo mem faras tion, do ĝi restas malŝaltita"
+
+msgid "From the system"
+msgstr "De la sistemo"
+
+msgid "Wait before it starts"
+msgstr "Atendi antaŭ ol ĝi startas"
+
+msgid "Start now"
+msgstr "Startigi nun"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Kio estas konektita"
+
+msgid "When a USB drive comes"
+msgstr "Kiam venas USB-disko"
+
+msgid "When a memory card comes"
+msgstr "Kiam venas memorkarto"
+
+msgid "When a disc comes"
+msgstr "Kiam venas lumdisko"
+
+msgid "When a camera comes"
+msgstr "Kiam venas fotilo"
+
+msgid "When a phone or player comes"
+msgstr "Kiam venas telefono aŭ ludilo"
+
+msgid "Open the folder"
+msgstr "Malfermi la dosierujon"
+
+msgid "Do nothing"
+msgstr "Fari nenion"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Ĝi estas konektita. Ĉu vi volas malfermi ĝin?"
+
+msgid "You can take it out now."
+msgstr "Vi povas nun elpreni ĝin."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Ankoraŭ uzata de {}. Fermu ĝin kaj provu denove."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Programo ankoraŭ uzas ĝin. Fermu ĝiajn dosierojn kaj provu denove."
+
+msgid "Please wait, leave it in"
+msgstr "Bonvolu atendi, ne elprenu ĝin"
+
+msgid "Locked with a password"
+msgstr "Ŝlosita per pasvorto"
+
+msgid "Password for {}"
+msgstr "Pasvorto por {}"
+
+msgid "It could not be opened."
+msgstr "Ne eblis malfermi ĝin."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ne eblis elĵeti ĝin. Lasu ĝin konektita kaj provu denove."
+
+msgid "USB drive"
+msgstr "USB-disko"
+
+msgid "Memory card"
+msgstr "Memorkarto"
+
+msgid "Disc"
+msgstr "Lumdisko"
+
+msgid "Camera"
+msgstr "Fotilo"
+
+msgid "Phone or player"
+msgstr "Telefono aŭ ludilo"
+
+msgid "Cut"
+msgstr "Eltondi"
+
+msgid "Paste"
+msgstr "Alglui"
+
+msgid "Select all"
+msgstr "Elekti ĉion"
+
+msgid "New folder"
+msgstr "Nova dosierujo"
+
+msgid "New document"
+msgstr "Nova dokumento"
+
+msgid "Empty document"
+msgstr "Malplena dokumento"
+
+msgid "Sort by"
+msgstr "Ordigi laŭ"
+
+msgid "Kind"
+msgstr "Speco"
+
+msgid "Size"
+msgstr "Grando"
+
+msgid "Keep the icons sorted"
+msgstr "Teni la piktogramojn ordigitaj"
+
+msgid "Close the gaps"
+msgstr "Forigi la interspacojn"
+
+msgid "Delete forever"
+msgstr "Forigi por ĉiam"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” estos forigita. Tio ne estas malfarebla."
+
+msgid "There is no trash for this place."
+msgstr "Ne estas rubujo por ĉi tiu loko."
+
+msgid "{} and more: {}"
+msgstr "{} kaj pli: {}"
+
+msgid "This name is already there"
+msgstr "Ĉi tiu nomo jam ekzistas"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nSe vi anstataŭigos ĝin, la malnova iros al la rubujo."
+
+msgid "Keep both"
+msgstr "Konservi ambaŭ"
+
+msgid "Replace"
+msgstr "Anstataŭigi"
+
+msgid "Skip"
+msgstr "Preterpasi"
+
+msgid "Copying…"
+msgstr "Kopiado…"
+
+msgid "Moving…"
+msgstr "Movado…"
+
+msgid "This did not work"
+msgstr "Tio ne sukcesis"
+
+msgid "You do not have the right to do this."
+msgstr "Vi ne rajtas fari tion."
+
+msgid "The disk is full."
+msgstr "La disko estas plena."
+
+msgid "This file or folder is no longer there."
+msgstr "Ĉi tiu dosiero aŭ dosierujo ne plu estas tie."
+
+msgid "A folder cannot go into itself."
+msgstr "Dosierujo ne povas iri en sin mem."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Tio ne povas esti nomo. Ĝi ne estu malplena nek enhavu “/”."
+
+msgid "{} more"
+msgstr "{} pliaj"
+
+msgid "Drives and USB sticks"
+msgstr "Diskoj kaj USB-memoriloj"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Ĉi tiuj staras sur la labortablo apud la dosieroj."
+
+msgid "Screen with the icons"
+msgstr "Ekrano kun la piktogramoj"
+
+msgid "Show messages with mako"
+msgstr "Montri mesaĝojn per mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Nombroj sur la piktogramoj de programoj"
+
+msgid "Do not disturb at set times"
+msgstr "Ne ĝeni je fiksitaj horoj"
+
+msgid "Starts at"
+msgstr "Komenciĝas je"
+
+msgid "Ends at"
+msgstr "Finiĝas je"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ne ĝeni dum kunhavigo de la ekrano"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ne ĝeni dum programo plenigas la ekranon"
+
+msgid "Every program that sends something appears here."
+msgstr "Ĉiu programo, kiu sendas ion, aperas ĉi tie."
+
+msgid "Allow messages"
+msgstr "Permesi mesaĝojn"
+
+msgid "Show on the screen"
+msgstr "Montri sur la ekrano"
+
+msgid "Play a sound"
+msgstr "Ludi sonon"
+
+msgid "Show the text on the lock screen"
+msgstr "Montri la tekston sur la ŝlosekrano"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Aperi ankaŭ dum “Ne ĝeni”"
+
+msgid "Only in the list"
+msgstr "Nur en la listo"
+
+msgid "Now"
+msgstr "Nun"
+
+msgid "{} min ago"
+msgstr "antaŭ {} min"
+
+msgid "{} h ago"
+msgstr "antaŭ {} h"
+
+msgid "Remove all"
+msgstr "Forigi ĉiujn"
+
+msgid "Reply"
+msgstr "Respondi"
+
+msgid "Send"
+msgstr "Sendi"
+
+msgid "Louder than 100%"
+msgstr "Pli laŭte ol 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Bona por mallaŭtaj registraĵoj. Aliaj povas soni akre."
+
+msgid "Balance left and right"
+msgstr "Ekvilibro maldekstre–dekstre"
+
+msgid "Connector"
+msgstr "Konektilo"
+
+msgid "Test the speakers"
+msgstr "Testi la laŭtparolilojn"
+
+msgid "Front left"
+msgstr "Antaŭe maldekstre"
+
+msgid "Front right"
+msgstr "Antaŭe dekstre"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Bass speaker"
+msgstr "Basa laŭtparolilo"
+
+msgid "Side left"
+msgstr "Flanke maldekstre"
+
+msgid "Side right"
+msgstr "Flanke dekstre"
+
+msgid "Back left"
+msgstr "Malantaŭe maldekstre"
+
+msgid "Back right"
+msgstr "Malantaŭe dekstre"
+
+msgid "What it hears now"
+msgstr "Kion ĝi nun aŭdas"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Kiel aparato funkcias: kun aŭ sen sia mikrofono, aŭ per HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "La aplikaĵoj, kiuj nun ludas aŭ registras. Klako elektas alian aparaton por unu el ili."
+
+msgid "Like all others"
+msgstr "Kiel ĉiuj aliaj"
+
+msgid "The sound system does not answer"
+msgstr "La sonsistemo ne respondas"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ne ruliĝas. Ĝi kutime startas ĉe la saluto, kaj ĉi tiu paĝo sekvas, tuj kiam ĝi estas tie."
+
+msgid "Sound of a notification"
+msgstr "Sono de sciigo"
+
+msgid "Sound at login"
+msgstr "Sono ĉe saluto"
+
+msgid "Sound at logout"
+msgstr "Sono ĉe elsaluto"
+
+msgid "Sound when plugged in"
+msgstr "Sono ĉe konekto"
+
+msgid "Sound when pulled out"
+msgstr "Sono ĉe malkonekto"
+
+msgid "Sound of an almost empty battery"
+msgstr "Sono de preskaŭ malplena baterio"
+
+msgid "Sound of a screenshot"
+msgstr "Sono de ekrankopio"
+
+msgid "Sound of louder and quieter"
+msgstr "Sono de laŭtigo kaj mallaŭtigo"
+
+msgid "Sound of the timer"
+msgstr "Sono de la tempomezurilo"
+
+msgid "Usual sound"
+msgstr "Kutima sono"
+
+msgid "No sound"
+msgstr "Neniu sono"
+
+msgid "Choose a file"
+msgstr "Elekti dosieron"
+
+msgid "{} uses the microphone"
+msgstr "{} uzas la mikrofonon"
+
+msgid "{} uses the camera"
+msgstr "{} uzas la kameraon"
+
+msgid "Position in the song"
+msgstr "Pozicio en la kanto"
+
+msgid "Time to think again before the end"
+msgstr "Tempo por repripensi antaŭ la fino"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Antaŭ ol la komputilo malŝaltiĝas aŭ restartas, kaj antaŭ ol vi elsalutas. Ĉe 0 tio okazas tuj."
+
+msgid "Shut the computer down?"
+msgstr "Ĉu malŝalti la komputilon?"
+
+msgid "Restart the computer?"
+msgstr "Ĉu restartigi la komputilon?"
+
+msgid "Log out?"
+msgstr "Ĉu elsaluti?"
+
+msgid "By itself in {} s"
+msgstr "Aŭtomate post {} s"
+
+msgid "The programs are closing…"
+msgstr "La programoj fermiĝas…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Ĉi tiuj ankoraŭ estas malfermitaj. Eble ili havas ion nekonservitan."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Io ankoraŭ laboras kaj petas vin atendi."
+
+msgid "Do it anyway"
+msgstr "Tamen fari"
+
+msgid "Stay"
+msgstr "Resti"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Restartigi en la agordojn de la firmvaro"
+
+msgid "Restart into {}"
+msgstr "Restartigi en {}"
+
+msgid "Copy a report about this computer"
+msgstr "Kopii raporton pri ĉi tiu komputilo"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Aparataro kaj versioj, por tiuj, kiuj helpas vin. Ĝi enhavas neniujn nomojn, seriajn numerojn aŭ adresojn."
+
+msgid "Copied"
+msgstr "Kopiita"
+
+msgid "Weak"
+msgstr "Malforta"
+
+msgid "Fair"
+msgstr "Mezbona"
+
+msgid "Good"
+msgstr "Bona"
+
+msgid "Strong"
+msgstr "Forta"
+
+msgid "Touchpad"
+msgstr "Tuŝplato"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Malŝalti tuŝplaton, dum estas muso"
+
+msgid "Speed of the touchpad"
+msgstr "Rapido de la tuŝplato"
+
+msgid "Faster with a quick finger"
+msgstr "Pli rapide kun rapida fingro"
+
+msgid "Page follows the fingers"
+msgstr "Paĝo sekvas la fingrojn"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Rulumrapido de la tuŝplato"
+
+msgid "Scroll with"
+msgstr "Rulumi per"
+
+msgid "Two fingers"
+msgstr "Du fingroj"
+
+msgid "Edge of the touchpad"
+msgstr "Rando de la tuŝplato"
+
+msgid "Right click on the touchpad"
+msgstr "Dekstra klako sur la tuŝplato"
+
+msgid "In the corner"
+msgstr "En la angulo"
+
+msgid "Tap, then hold to drag"
+msgstr "Frapeti, poste teni por ŝovi"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Ŝovado daŭras, kiam la fingro leviĝas"
+
+msgid "Distance before dragging starts"
+msgstr "Distanco antaŭ ol ŝovado komenciĝas"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Rulumi per movo kun tenata meza butono"
+
+msgid "The touchscreen is"
+msgstr "La tuŝekrano estas"
+
+msgid "Pen and tablet"
+msgstr "Grifelo kaj tabuleto"
+
+msgid "The pen writes on"
+msgstr "La grifelo skribas sur"
+
+msgid "Tablet for the left hand"
+msgstr "Tabuleto por la maldekstra mano"
+
+msgid "Pressure for a thick line"
+msgstr "Premo por dika linio"
+
+msgid "Light"
+msgstr "Malforta"
+
+msgid "Firm"
+msgstr "Forta"
+
+msgid "Lower button of the pen"
+msgstr "Malsupra butono de la grifelo"
+
+msgid "Upper button of the pen"
+msgstr "Supra butono de la grifelo"
+
+msgid "Middle click"
+msgstr "Meza klako"
+
+msgid "The pen moves like a mouse"
+msgstr "La grifelo moviĝas kiel muso"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Rapido de la grifelo kiel muso"
+
+msgid "Unused at the left"
+msgstr "Neuzata maldekstre"
+
+msgid "Unused at the top"
+msgstr "Neuzata supre"
+
+msgid "Width in use"
+msgstr "Uzata larĝo"
+
+msgid "Height in use"
+msgstr "Uzata alto"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm por larĝo aŭ alto iras ĝis la fino de la tabuleto."
+
+msgid "Try the pen here"
+msgstr "Provu la grifelon ĉi tie"
+
+msgid "Turn the picture with the computer"
+msgstr "Turni la bildon kun la komputilo"
+
+msgid "Brightness follows the room"
+msgstr "Heleco sekvas la ĉambron"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "En malhela ĉambro la ekrano iĝas pli malhela, sed neniam pli hela ol vi agordis."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Ĉu permesi ĉi tiun Thunderbolt-aparaton?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Tia aparato povas legi ĉion en la memoro. Permesu nur tion, kion vi fidas."
+
+msgid "Once"
+msgstr "Unufoje"
+
+msgid "Always"
+msgstr "Ĉiam"
+
+msgid "Allowed"
+msgstr "Permesita"
+
+msgid "Nothing was plugged in yet"
+msgstr "Ankoraŭ nenio estis konektita"
+
+msgid "Printing"
+msgstr "Printado"
+
+msgid "Waiting to print"
+msgstr "Atendas printadon"
+
+msgid "The printer has no paper"
+msgstr "La printilo ne havas paperon"
+
+msgid "Paper is stuck in the printer"
+msgstr "Papero blokiĝis en la printilo"
+
+msgid "The printer has no ink"
+msgstr "La printilo ne havas inkon"
+
+msgid "The printer is low on ink"
+msgstr "La printilo havas malmulte da inko"
+
+msgid "The printer is open"
+msgstr "La printilo estas malfermita"
+
+msgid "The printer does not answer"
+msgstr "La printilo ne respondas"
+
+msgid "The printer needs you"
+msgstr "La printilo bezonas vin"
+
+msgid "The printer is paused"
+msgstr "La printilo estas paŭzigita"
+
+msgid "Graphics cards"
+msgstr "Grafikaj kartoj"
+
+msgid "Draws the desktop"
+msgstr "Desegnas la labortablon"
+
+msgid "For games and large programs"
+msgstr "Por ludoj kaj grandaj programoj"
+
+msgid "Appointments"
+msgstr "Rendevuoj"
+
+msgid "New appointment"
+msgstr "Nova rendevuo"
+
+msgid "What is it?"
+msgstr "Kio ĝi estas?"
+
+msgid "All day"
+msgstr "Tuttage"
+
+msgid "Begins"
+msgstr "Komenciĝas"
+
+msgid "Ends"
+msgstr "Finiĝas"
+
+msgid "Nothing planned"
+msgstr "Nenio planita"
+
+msgid "Add"
+msgstr "Aldoni"
+
+msgid "Remind me of appointments"
+msgstr "Memorigi min pri rendevuoj"
+
+msgid "How long before"
+msgstr "Kiom da tempo antaŭe"
+
+msgid "Calendars from the web"
+msgstr "Kalendaroj el la reto"
+
+msgid "Address of a calendar"
+msgstr "Adreso de kalendaro"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Legata unufoje hore, sed ne dum energiŝparo aŭ kie la reto kostas monon."
+
+msgid "There is no calendar at this address"
+msgstr "Ne estas kalendaro ĉe ĉi tiu adreso"
+
+msgid "Folder with calendars"
+msgstr "Dosierujo kun kalendaroj"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Dosieroj, kiuj finiĝas per .ics kaj estas metitaj tien, montriĝas en la kalendaro."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Tio estas alia disko, do nenio sur ĝi estis forigita."
+
+msgid "When not in use"
+msgstr "Kiam ne uzata"
+
+msgid "Under a window"
+msgstr "Sub fenestro"
+
+msgid "Main screen"
+msgstr "Ĉefa ekrano"
+
+msgid "At the end"
+msgstr "Fine"
+
+msgid "Size of the bar"
+msgstr "Grando de la breto"
+
+msgid "Arrange the bar"
+msgstr "Aranĝi la breton"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Elektu parton, poste movu ĝin per la sagoj aŭ forprenu ĝin."
+
+msgid "Screens with the bar"
+msgstr "Ekranoj kun la breto"
+
+msgid "More bars"
+msgstr "Pliaj bretoj"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Elektu randon por ŝanĝi ĝian breton, aŭ por aldoni unu tie."
+
+msgid "Show the bars of"
+msgstr "Montri la bretojn de"
+
+msgid "This screen has its own bars"
+msgstr "Ĉi tiu ekrano havas proprajn bretojn"
+
+msgid "Remove this bar"
+msgstr "Forigi ĉi tiun breton"
+
+msgid "As on the first day"
+msgstr "Kiel en la unua tago"
+
+msgid "Settings of the bar"
+msgstr "Agordoj de la breto"
+
+msgid "What goes on now"
+msgstr "Kio nun okazas"
+
+msgid "Network, sound and battery"
+msgstr "Reto, sono kaj baterio"
+
+msgid "Line"
+msgstr "Linio"
+
+msgid "Free space"
+msgstr "Libera spaco"
+
+msgid "Next month"
+msgstr "Sekva monato"
+
+msgid "Previous month"
+msgstr "Antaŭa monato"
+
+msgid "Play"
+msgstr "Ludi"
+
+msgid "Forget this group"
+msgstr "Forgesi ĉi tiun grupon"
+
+msgid "Results"
+msgstr "Rezultoj"
+
+msgid "Your own color"
+msgstr "Via propra koloro"
+
+msgid "Go to the bar"
+msgstr "Iri al la breto"
+
+msgid "Screen reader"
+msgstr "Ekranlegilo"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "La ekranlegilo Orca voĉlegas tion, kio estas sur la ekrano."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "La ekranlegilo ankoraŭ ne estas instalita. Bonvolu instali la pakaĵon “orca”."
+
+msgid "Minimized"
+msgstr "Plejetigita"
+
+msgid "Extensions"
+msgstr "Etendaĵoj"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Ĉiu ruliĝas en fermita ĉambro kaj ricevas nur tion, kion vi permesas. Se ĝi fiaskas, la labortablo daŭrigas."
+
+msgid "It was turned off"
+msgstr "Ĝi estis malŝaltita"
+
+msgid "It ended with an error"
+msgstr "Ĝi finiĝis per eraro"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Ĝi bezonas fermitan ĉambron, kio ne eblas ĉi tie"
+
+msgid "It sent too much at once"
+msgstr "Ĝi sendis tro multe samtempe"
+
+msgid "What it said could not be understood"
+msgstr "Kion ĝi diris, tio ne estis komprenebla"
+
+msgid "It no longer answered"
+msgstr "Ĝi ne plu respondis"
+
+msgid "It used too much of the computer"
+msgstr "Ĝi uzis tro multe de la komputilo"
+
+msgid "Install from a file"
+msgstr "Instali el dosiero"
+
+msgid "Install from a folder"
+msgstr "Instali el dosierujo"
+
+msgid "It asks for"
+msgstr "Ĝi petas"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Ĝi petas nenion krom esti montrata"
+
+msgid "Use the internet and the home network"
+msgstr "Uzi la interreton kaj la hejman reton"
+
+msgid "Read the folder"
+msgstr "Legi la dosierujon"
+
+msgid "Put texts into the clipboard"
+msgstr "Meti tekstojn en la tondujon"
+
+msgid "Start apps and open web pages"
+msgstr "Startigi aplikaĵojn kaj malfermi retpaĝojn"
+
+msgid "Show messages"
+msgstr "Montri mesaĝojn"
+
+msgid "See what you type into the search"
+msgstr "Vidi tion, kion vi tajpas en la serĉon"
+
+msgid "Read files that you choose for it"
+msgstr "Legi dosierojn, kiujn vi elektas por ĝi"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Ofte vekiĝi, kio uzas la baterion"
+
+msgid "Things on the desktop"
+msgstr "Aĵoj sur la labortablo"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Ŝovu ilin tien, kien vi volas. La punktoj ĉe ilia angulo montras, kion ĉiu povas fari."
+
+msgid "Clock"
+msgstr "Horloĝo"
+
+msgid "Photo frame"
+msgstr "Fotokadro"
+
+msgid "Note"
+msgstr "Noto"
+
+msgid "Calendar"
+msgstr "Kalendaro"
+
+msgid "App on the desktop"
+msgstr "Aplikaĵo sur la labortablo"
+
+msgid "Lock in place"
+msgstr "Fiksi surloke"
+
+msgid "With hands"
+msgstr "Kun montriloj"
+
+msgid "Choose a folder"
+msgstr "Elekti dosierujon"
+
+msgid "Write something"
+msgstr "Skribu ion"
+
+msgid "Weather"
+msgstr "Vetero"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "La vetero en urbo, de Open-Meteo.com. Tiu servo vidas la urbon kaj vian interretan adreson. Ĝi estas senpaga por privata uzo."
+
+msgid "Town"
+msgstr "Urbo"
+
+msgid "Degrees Fahrenheit"
+msgstr "Gradoj de Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Elektu urbon en la agordoj de ĉi tiu etendaĵo"
+
+msgid "Clear sky"
+msgstr "Sennuba ĉielo"
+
+msgid "Partly cloudy"
+msgstr "Parte nuba"
+
+msgid "Cloudy"
+msgstr "Nuba"
+
+msgid "Fog"
+msgstr "Nebulo"
+
+msgid "Rain"
+msgstr "Pluvo"
+
+msgid "Snow"
+msgstr "Neĝo"
+
+msgid "Thunderstorm"
+msgstr "Fulmotondro"
+
+msgid "Wind"
+msgstr "Vento"
+
+msgid "Humidity"
+msgstr "Humideco"
+
+msgid "Breaks"
+msgstr "Paŭzoj"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Memorigas vin ekstari kaj forrigardi de la ekrano"
+
+msgid "Time between breaks"
+msgstr "Tempo inter paŭzoj"
+
+msgid "Time for a break"
+msgstr "Tempo por paŭzo"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ekstaru, streĉu vin, kaj rigardu en la foron."
+
+msgid "I had a break"
+msgstr "Mi paŭzis"
+
+msgid "World time"
+msgstr "Monda horo"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "La horo en aliaj urboj. Ankaŭ la serĉo scias ĝin: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Urboj, kun komoj inter ili"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "La nova versio petas pli. Ĝi restas malŝaltita, ĝis vi permesas tion."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Ĉi tiu komputilo ne povas fari fermitajn ĉambrojn, do ruliĝas nur la etendaĵoj de Plumora. La programo bubblewrap mankas aŭ ne rajtas funkcii."
+
+msgid "It was not installed"
+msgstr "Ĝi ne estis instalita"
+
+msgid "Allow and turn on"
+msgstr "Permesi kaj ŝalti"
+
+msgid "Turn off"
+msgstr "Malŝalti"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ĉi tiu ligilo kondukas ekster viajn videblajn dosierujojn"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Unue renomu ĉi tiun dosieron. Ĝia nomo estas difektita"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Alia etendaĵo kun ĉi tiu nomo jam estas ĉi tie. Ĝi venas de"
+
+msgid "Replace it"
+msgstr "Anstataŭigi ĝin"
+
+msgid "Lock screen"
+msgstr "Ŝlosekrano"
+
+msgid "Screensaver"
+msgstr "Ekrankurteno"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ĝi venas, kiam neniu uzas la komputilon dum iom da tempo. Klavo aŭ la montrilo finas ĝin."
+
+msgid "Folder with the pictures"
+msgstr "Dosierujo kun la bildoj"
+
+msgid "Unlocks without a password within"
+msgstr "Malŝlosiĝas sen pasvorto ene de"
+
+msgid "Digits"
+msgstr "Ciferoj"
+
+msgid "Hands"
+msgstr "Montriloj"
+
+msgid "Size of the clock"
+msgstr "Grando de la horloĝo"
+
+msgid "Clock with seconds"
+msgstr "Horloĝo kun sekundoj"
+
+msgid "Date below the clock"
+msgstr "Dato sub la horloĝo"
+
+msgid "Note for others"
+msgstr "Noto por aliaj"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Ĉiu povas legi ĝin, dum la ekrano estas ŝlosita, ekzemple “Mi revenos je la tria”."
+
+msgid "Blurred wallpaper"
+msgstr "Malklara ekranfono"
+
+msgid "What plays, with its buttons"
+msgstr "Kio ludas, kun siaj butonoj"
+
+msgid "How many messages have come"
+msgstr "Kiom da mesaĝoj venis"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Butonoj por dormigi kaj malŝalti"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Uzi la pli malnovan ŝlosekranon (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "La ekrano ne estas ŝlosita"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Neniu ŝlosekrano povis starti. Elsalutu antaŭ ol vi forlasas la komputilon."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Ĉi tiu konto eksvalidiĝis. Demandu tiun, kiu prizorgas la komputilon."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "La pasvorto nun ne kontroleblas. Provu denove."
+
+msgid "Switch person"
+msgstr "Ŝanĝi personon"
+
+msgid "Press again"
+msgstr "Premu denove"
+
+msgid "Mute"
+msgstr "Silentigi"
+
+msgid "Shuffle"
+msgstr "Miksi"
+
+msgid "Repeat"
+msgstr "Ripeti"
+
+msgid "The screen is unlocked"
+msgstr "La ekrano estas malŝlosita"
+
+msgid "It did not work: {}"
+msgstr "Tio ne sukcesis: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Tio bezonas la tutan Undora OS, la pakaĵon “undora”. Nur ĝia labortablo estas instalita ĉi tie."
+
+msgid "Install"
+msgstr "Instali"
+
+msgid "Installing {} …"
+msgstr "Instalado de {} …"
+
+msgid "{} is ready"
+msgstr "{} estas preta"
+
+msgid "There is no network"
+msgstr "Ne estas reto"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Unue elektu la tekston, poste denove premu la klavojn"
+
+msgid "Text copied"
+msgstr "Teksto kopiita"
+
+msgid "Nothing was copied yet"
+msgstr "Ankoraŭ nenio estis kopiita"
+
+msgid "No text was found there"
+msgstr "Neniu teksto troviĝis tie"
+
+msgid "Color copied"
+msgstr "Koloro kopiita"
+
+msgid "Picture saved and copied"
+msgstr "Bildo konservita kaj kopiita"
+
+msgid "Recording saved"
+msgstr "Registraĵo konservita"
+
+msgid "Send to a phone"
+msgstr "Sendi al telefono"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skanu ĉi tion per la fotilo de la telefono"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Ambaŭ devas esti en la sama reto. Ĝi funkcias unufoje, dum 10 minutoj."
+
+msgid "“{}” was sent"
+msgstr "“{}” estis sendita"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” estas programo por Windows. Undora povas malfermi multajn el ili per Wine, kiu bezonas ĉirkaŭ 1 GB.\n\nMalfermu nur programojn de homoj, kiujn vi fidas."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Por tajpi en {}, necesas plia programo. Ĉu instali ĝin?"
+
+msgid "Undora tools"
+msgstr "Iloj de Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Elektu novan pasvorton. Poste la sistemo petos la malnovan."
+
+msgid "The password is changed"
+msgstr "La pasvorto estas ŝanĝita"
+
+msgid "The same again"
+msgstr "La saman denove"
+
+msgid "The two passwords are not the same"
+msgstr "La du pasvortoj ne estas samaj"
+
+msgid "Continue"
+msgstr "Daŭrigi"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Ne estas konekto al la interreto. Konektu la komputilon, poste provu denove."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "La disko estas plena. Forigu dosierojn, kiujn vi ne plu bezonas, poste provu denove."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Alia instalado aŭ ĝisdatigo ankoraŭ ruliĝas. Provu denove post kelkaj minutoj."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Ne eblis legi aŭ skribi la diskon. Rekonektu ĝin, poste provu ankoraŭfoje."
+
+msgid "What the system says"
+msgstr "Kion diras la sistemo"
+
+msgid "Choose a password first"
+msgstr "Unue elektu pasvorton"
+
+msgid "A picture that is there already"
+msgstr "Bildo, kiu jam estas tie"
+
+msgid "Take one with the camera"
+msgstr "Foti per la kamerao"
+
+msgid "Look into the camera…"
+msgstr "Rigardu en la kameraon…"
+
+msgid "Once more"
+msgstr "Ankoraŭfoje"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "La ekranlegilo “Orca” voĉlegas tion, kio estas sur la ekrano. Ĝi ankoraŭ ne estas instalita. Ĉu instali ĝin?"

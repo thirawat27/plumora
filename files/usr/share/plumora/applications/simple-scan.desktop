@@ -71,6 +71,7 @@ Name[cy]=Sganiwr
 Name[br]=Skanner
 Name[ckb]=سکانەر
 Name[af]=Skandeerder
+Name[eo]=Skanilo
 # Debian calls the program of our entry org.gnome.SimpleScan like this: one of them is enough.
 Icon=org.gnome.SimpleScan
 Exec=simple-scan

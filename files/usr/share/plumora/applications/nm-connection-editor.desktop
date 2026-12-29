@@ -70,6 +70,7 @@ Name[cy]=Rhwydwaith
 Name[br]=Rouedad
 Name[ckb]=تۆڕ
 Name[af]=Netwerk
+Name[eo]=Reto
 Icon=preferences-system-network
 Exec=nm-connection-editor
 Categories=Settings;Network;

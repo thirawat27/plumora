@@ -70,6 +70,7 @@ Name[cy]=Terfynell
 Name[br]=Termenell
 Name[ckb]=تێرمیناڵ
 Name[af]=Terminaal
+Name[eo]=Terminalo
 Icon=foot
 Exec=foot
 Categories=System;TerminalEmulator;

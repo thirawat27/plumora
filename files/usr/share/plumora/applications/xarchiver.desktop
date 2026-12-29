@@ -70,6 +70,7 @@ Name[cy]=Archifau
 Name[br]=Dielloù
 Name[ckb]=ئەرشیڤەکان
 Name[af]=Argiewe
+Name[eo]=Arkivoj
 Icon=xarchiver
 Exec=xarchiver
 Categories=Utility;Archiving;

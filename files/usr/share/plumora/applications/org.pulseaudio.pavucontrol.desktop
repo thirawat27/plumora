@@ -70,6 +70,7 @@ Name[cy]=Sain
 Name[br]=Son
 Name[ckb]=دەنگ
 Name[af]=Klank
+Name[eo]=Sono
 Icon=multimedia-volume-control
 Exec=pavucontrol
 Categories=Settings;Audio;System;
