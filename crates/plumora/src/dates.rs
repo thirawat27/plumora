@@ -40,6 +40,11 @@ pub fn days(year: i64, month: u32, day: i64) -> i64 {
     365 * year + leap + i64::from((153 * (month - 3) + 2) / 5) + day
 }
 
+/// The number of a day since 1970.
+pub fn day_of(year: i64, month: u32, day: i64) -> i64 {
+    days(year, month, day) - days(1970, 1, 1)
+}
+
 enum Part {
     Text(String),
     /// A letter, and how often it stands there.

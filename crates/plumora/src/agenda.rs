@@ -8,14 +8,9 @@ mod store;
 pub use fetch::host;
 pub use store::{Agenda, Draft, add, add_address, addresses, delete, folder, remove_address, renew};
 
-use crate::dates;
+pub use crate::dates::day_of;
 
 const DAY: i64 = 86_400;
-
-/// The number of a day since 1970.
-pub fn day_of(year: i64, month: u32, day: i64) -> i64 {
-    dates::days(year, month, day) - dates::days(1970, 1, 1)
-}
 
 /// One time that something takes place, on the clock of this computer: seconds since 1970 as the clock shows
 /// them, without a zone.
