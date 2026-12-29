@@ -2020,10 +2020,11 @@ impl Language {
 
     /// Whether 1,5 is one and a half here, and 1.500 more than a thousand.
     pub fn has_comma(&self) -> bool {
-        const COMMA: [&str; 34] = [
-            "az", "bg", "ca", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "ka",
-            "kk", "lt", "lv", "mn", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "tr", "uk",
-            "uz", "vi",
+        const COMMA: [&str; 54] = [
+            "af", "ast", "az", "be", "bg", "br", "bs", "ca", "cs", "da", "de", "el", "eo", "es", "et", "eu",
+            "fi", "fo", "fr", "fy", "gl", "hr", "hu", "id", "is", "it", "ka", "kk", "ku", "ky", "lb", "lt",
+            "lv", "mk", "mn", "nb", "nl", "nn", "oc", "pl", "pt", "ro", "ru", "sk", "sl", "sq", "sr", "sv",
+            "tk", "tr", "tt", "uk", "uz", "vi",
         ];
         COMMA.contains(&self.code())
     }
