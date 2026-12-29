@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ps\n"
+
+msgid "Use this computer from another one"
+msgstr "دا کمپیوټر له بل څخه کارول"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "د VNC له داسې پروګرام سره ونښلئ چې کوډ کولی شي، لکه TigerVNC. دا یوازې په هغو شبکو کې چالان کړئ چې باور پرې لرئ."
+
+msgid "Address"
+msgstr "پته"
+
+msgid "User name"
+msgstr "کارن نوم"
+
+msgid "New password"
+msgstr "نوی پټنوم"
+
+msgid "Used from another computer"
+msgstr "له بل کمپیوټر څخه کارول کېږي"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "د دې لپاره د «wayvnc» کڅوړه پکار ده."
+
+msgid "Calendar server"
+msgstr "د کلیز پالنګر"
+
+msgid "Address of the server"
+msgstr "د پالنګر پته"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "د Nextcloud او نورو هغو پالنګرو لپاره چې CalDAV لري. نوې ناستې هم هلته تللی شي، او پټنوم ستاسو په کیلي‌ساتي کې ساتل کېږي."
+
+msgid "New appointments go to"
+msgstr "نوې ناستې ځي"
+
+msgid "This computer"
+msgstr "دا کمپیوټر"
+
+msgid "Change appointment"
+msgstr "ناسته بدلول"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "په دې منځ کې دا ناسته بل ځای بدله شوې ده."
+
+msgid "Keep mine"
+msgstr "زما ساتل"
+
+msgid "Keep the other one"
+msgstr "بله ساتل"
+
+msgid "It could not be sent to the server."
+msgstr "پالنګر ته ونه لېږل شوه."
+
+msgid "The server, the name or the password is wrong."
+msgstr "پالنګر، نوم یا پټنوم ناسم دی."
+
+msgid "Color profile"
+msgstr "د رنګ پروفایل"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "د ICC پروفایل پر دې سکرین رنګونه هغسې ښيي لکه څنګه چې باید وي. له بل ننوتلو څخه کار کوي، او له HDR سره یوځای نه."
+
+msgid "In a row"
+msgstr "په یوه کتار کې"
+
+msgid "One at a time"
+msgstr "یو په یو"
+
+msgid "Faster pictures in games"
+msgstr "په لوبو کې چټک انځورونه"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "هغه لوبه چې سکرین ډکوي نور ورته انتظار نه کوي. انځور ښايي څیرې شي."
+
+msgid "Frosted glass"
+msgstr "تته ښیښه"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "پټه او پینلونه چې څومره شفاف وي، هومره د شالید انځور پکې ډېر ښکاري."
+
+msgid "Accent color from the wallpaper"
+msgstr "له شالید انځور څخه ځانګړی رنګ"
+
+msgid "Open the apps of the last time again"
+msgstr "د تېر ځل اپونه بیا پرانیستل"
+
+msgid "Start menu"
+msgstr "د پیل غورنۍ"
+
+msgid "Panel with switches and calendar"
+msgstr "د سویچونو او کلیز پینل"
+
+msgid "All windows"
+msgstr "ټولې کړکۍ"
+
+msgid "Next window"
+msgstr "بله کړکۍ"
+
+msgid "Fill a half or a quarter"
+msgstr "نیمایي یا څلورمه برخه ډکول"
+
+msgid "Let a window float"
+msgstr "کړکۍ ازاده پرېښودل"
+
+msgid "Put a window aside, show it again"
+msgstr "کړکۍ یوې خوا ته کول، بیا یې ښودل"
+
+msgid "Terminal"
+msgstr "ټرمینل"
+
+msgid "Draw on a screenshot"
+msgstr "د سکرین پر انځور رسمول"
+
+msgid "Pick a color from the screen"
+msgstr "له سکرین څخه رنګ اخیستل"
+
+msgid "Emoji"
+msgstr "ایموجي"
+
+msgid "On-screen keyboard"
+msgstr "پر سکرین کیبورډ"
+
+msgid "Repair the wrong keyboard language"
+msgstr "د کیبورډ ناسمه ژبه سمول"
+
+msgid "Open window"
+msgstr "پرانیستې کړکۍ"
+
+msgid "Used last"
+msgstr "وروستی کارول شوی"
+
+msgid "Search apps, files and settings"
+msgstr "اپونه، دوتنې او امستنې ولټوئ"
+
+msgid "Nothing found"
+msgstr "څه ونه موندل شول"
+
+msgid "Favorites"
+msgstr "خوښې شوې"
+
+msgid "All apps"
+msgstr "ټول اپونه"
+
+msgid "Office"
+msgstr "دفتر"
+
+msgid "Media"
+msgstr "رسنۍ"
+
+msgid "Tools"
+msgstr "وسایل"
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "Log out"
+msgstr "وتل"
+
+msgid "Sleep"
+msgstr "ویده کول"
+
+msgid "Restart"
+msgstr "بیا پیلول"
+
+msgid "Shut down"
+msgstr "بندول"
+
+msgid "Network"
+msgstr "شبکه"
+
+msgid "Connected"
+msgstr "نښلول شوی"
+
+msgid "Not connected"
+msgstr "نه دی نښلول شوی"
+
+msgid "Personal"
+msgstr "شخصي"
+
+msgid "Personalize"
+msgstr "شخصي کول"
+
+msgid "Light mode"
+msgstr "روښانه بڼه"
+
+msgid "Devices"
+msgstr "وسیلې"
+
+msgid "Display"
+msgstr "ښودنه"
+
+msgid "Connections"
+msgstr "اړیکې"
+
+msgid "Care and tools"
+msgstr "پاملرنه او وسایل"
+
+msgid "About"
+msgstr "په اړه"
+
+msgid "Security"
+msgstr "امنیت"
+
+msgid "Processor"
+msgstr "پروسیسر"
+
+msgid "Memory"
+msgstr "حافظه"
+
+msgid "Free on the disk"
+msgstr "پر ډیسک خالي ځای"
+
+msgid "Battery"
+msgstr "بیټرۍ"
+
+msgid "Accessibility"
+msgstr "لاسرسی"
+
+msgid "Mouse and touchpad"
+msgstr "موږک او ټچ پډ"
+
+msgid "Keyboard"
+msgstr "کیبورډ"
+
+msgid "Phones and devices"
+msgstr "ټیلیفونونه او وسیلې"
+
+msgid "Apps"
+msgstr "اپونه"
+
+msgid "Storage"
+msgstr "زېرمه"
+
+msgid "Resources"
+msgstr "سرچینې"
+
+msgid "Date and time"
+msgstr "نېټه او وخت"
+
+msgid "Account"
+msgstr "ګڼون"
+
+msgid "Privacy"
+msgstr "محرمیت"
+
+msgid "Accent color"
+msgstr "ځانګړی رنګ"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "پیغامونه په پینل کې انتظار کوي. بیړني لا هم ښکاري."
+
+msgid "Show messages for"
+msgstr "د پیغامونو د ښودلو موده"
+
+msgid "System sounds"
+msgstr "د سیستم غږونه"
+
+msgid "Text size"
+msgstr "د لیک کچه"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "د ډیسکټاپ او په پروګرامونو کې د لیک لپاره. د هر څه د لویولو لپاره ښودنه وکاروئ."
+
+msgid "Pointer size"
+msgstr "د کرسر کچه"
+
+msgid "High contrast"
+msgstr "لوړ توپیر"
+
+msgid "Click a screen to change it."
+msgstr "د سکرین د بدلولو لپاره پرې کلیک وکړئ."
+
+msgid "Use this screen"
+msgstr "دا سکرین کارول"
+
+msgid "Resolution"
+msgstr "رېزولوشن"
+
+msgid "Rotation"
+msgstr "څرخول"
+
+msgid "Position"
+msgstr "ځای"
+
+msgid "To the left"
+msgstr "کیڼ لوري ته"
+
+msgid "To the right"
+msgstr "ښي لوري ته"
+
+msgid "Mirror on every screen"
+msgstr "پر هر سکرین یو شان انځور"
+
+msgid "Keep these screens as they are?"
+msgstr "سکرینونه همداسې وساتل شي؟"
+
+msgid "Keep"
+msgstr "ساتل"
+
+msgid "Undo"
+msgstr "ناکړ"
+
+msgid "Play on"
+msgstr "غږول پر"
+
+msgid "Listen with"
+msgstr "اورېدل په"
+
+msgid "Microphone"
+msgstr "مایکروفون"
+
+msgid "Volume of each app"
+msgstr "د هر اپ غږ"
+
+msgid "Pointer speed"
+msgstr "د کرسر چټکتیا"
+
+msgid "Left-handed"
+msgstr "کیڼ لاسی"
+
+msgid "Natural scrolling"
+msgstr "طبیعي سکرول"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "په طبیعي سکرول کې پاڼه ستاسو په ګوتو پسې ځي، لکه په ټیلیفون کې."
+
+msgid "Tap the touchpad to click"
+msgstr "د کلیک لپاره پر ټچ پډ ټک وهل"
+
+msgid "Languages of the keyboard"
+msgstr "د کیبورډ ژبې"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space یې ترمنځ بدلون کوي."
+
+msgid "Speed of a held key"
+msgstr "د نیول شوې کیلي چټکتیا"
+
+msgid "Time until a held key repeats"
+msgstr "د نیول شوې کیلي تر تکرار پورې وخت"
+
+msgid "Connect my devices"
+msgstr "زما وسیلې نښلول"
+
+msgid "Pair, send files, find a phone"
+msgstr "جوړه کول، دوتنې لېږل، ټیلیفون موندل"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "KDE Connect پر ټیلیفون یا بل کمپیوټر، په همدې شبکه کې، نصب کړئ. بیا پیغامونه، دوتنې او کاپي شوی لیک په کوډ شوې بڼه د دوی ترمنځ لېږدول کېږي."
+
+msgid "Turn the screen off after"
+msgstr "د سکرین بندول وروسته له"
+
+msgid "Lock after"
+msgstr "کولپول وروسته له"
+
+msgid "Sleep after"
+msgstr "ویده کول وروسته له"
+
+msgid "Never"
+msgstr "هېڅکله"
+
+msgid "min"
+msgstr "دقیقې"
+
+msgid "Web pages"
+msgstr "ګورتپاڼې"
+
+msgid "E-mail"
+msgstr "برېښنالیک"
+
+msgid "Pictures"
+msgstr "انځورونه"
+
+msgid "Video"
+msgstr "ویډیو"
+
+msgid "Music"
+msgstr "موسیقي"
+
+msgid "Text files"
+msgstr "لیکنیزې دوتنې"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "د ننوتلو پر مهال پرانیستل"
+
+msgid "Trash"
+msgstr "کثافتدانۍ"
+
+msgid "Share resources by itself"
+msgstr "سرچینې په خپله وېشل"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "مخکینی اپ لومړیتوب لري، پټ اپونه شاته کېږي او چې حافظه کمه شي بېرته یې ورکوي. په کمه بیټرۍ کې انرژي سپمول کېږي."
+
+msgid "All running programs"
+msgstr "ټول روان پروګرامونه"
+
+msgid "Set the clock from the internet"
+msgstr "ساعت له انټرنېټ څخه برابرول"
+
+msgid "Time zone"
+msgstr "د وخت سیمه"
+
+msgid "Change the password"
+msgstr "پټنوم بدلول"
+
+msgid "Remember recent files"
+msgstr "وروستۍ دوتنې په یاد ساتل"
+
+msgid "Remember what was copied"
+msgstr "کاپي شوي شیان په یاد ساتل"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "یوازې پر دې کمپیوټر. بندول یې هغه څه هم ړنګوي چې پکې دي."
+
+msgid "Firewall"
+msgstr "اور دېوال"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "په شبکه کې هېڅوک د دې کمپیوټر پروګرام ته نه رسېږي، تر څو تاسو یې پورټ پرانیزئ."
+
+msgid "Computer"
+msgstr "کمپیوټر"
+
+msgid "Find a setting"
+msgstr "امستنه موندل"
+
+msgid "Wallpaper"
+msgstr "شالید انځور"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "انځور وټاکئ"
+
+msgid "Font"
+msgstr "لیکبڼه"
+
+msgid "Round corners"
+msgstr "ګردي کونجونه"
+
+msgid "Solid bar and panels"
+msgstr "ناشفافه پټه او پینلونه"
+
+msgid "Outline of the clock"
+msgstr "د ساعت چاپېره کرښه"
+
+msgid "Clock on the desktop"
+msgstr "پر ډیسکټاپ ساعت"
+
+msgid "12-hour clock"
+msgstr "12 ساعتیز ساعت"
+
+msgid "Date on the desktop"
+msgstr "پر ډیسکټاپ نېټه"
+
+msgid "Date on the bar"
+msgstr "پر پټه نېټه"
+
+msgid "Search"
+msgstr "لټون"
+
+msgid "More options"
+msgstr "نور غوراوي"
+
+msgid "Make your own form"
+msgstr "خپله بڼه جوړول"
+
+msgid "Weekday"
+msgstr "د اونۍ ورځ"
+
+msgid "Month"
+msgstr "میاشت"
+
+msgid "Year"
+msgstr "کال"
+
+msgid "Order"
+msgstr "ترتیب"
+
+msgid "Between them"
+msgstr "د دوی ترمنځ"
+
+msgid "Two digits for days and months"
+msgstr "د ورځو او میاشتو لپاره دوه رقمونه"
+
+msgid "Seconds on the bar"
+msgstr "پر پټه ثانیې"
+
+msgid "The week starts on"
+msgstr "اونۍ پیلېږي په"
+
+msgid "Numbers of the weeks"
+msgstr "د اونیو شمېرې"
+
+msgid "Years"
+msgstr "کلونه"
+
+msgid "When the lid closes"
+msgstr "کله چې سرپوښ بند شي"
+
+msgid "The power button"
+msgstr "د برېښنا تڼۍ"
+
+msgid "Magnifier"
+msgstr "لویوونکی"
+
+msgid "Delete trash after 30 days"
+msgstr "کثافات له 30 ورځو وروسته ړنګول"
+
+msgid "Variable refresh rate"
+msgstr "د تازه کېدو بدلېدونکې کچه"
+
+msgid "HDR from the next login"
+msgstr "HDR له بل ننوتلو څخه"
+
+msgid "Log me in without a password"
+msgstr "بې پټنومه مې ننباسه"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "یوازې د کمپیوټر له پیل وروسته. هر څوک یې چې پیل کړي ستاسو دوتنې لوستلی شي."
+
+msgid "Other people"
+msgstr "نور خلک"
+
+msgid "My picture"
+msgstr "زما انځور"
+
+msgid "Back to the usual look"
+msgstr "بېرته معمولي بڼې ته"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "رنګونه، شالید انځور، پټه، ساعت او کړکۍ د لومړۍ ورځې په شان کېږي."
+
+msgid "Pointer color"
+msgstr "د کرسر رنګ"
+
+msgid "Hue"
+msgstr "رنګ"
+
+msgid "Saturation"
+msgstr "د رنګ ډېرښت"
+
+msgid "Lightness"
+msgstr "روښانتیا"
+
+msgid "Color code"
+msgstr "د رنګ کوډ"
+
+msgid "Multitasking"
+msgstr "څو کارونه یوځای"
+
+msgid "Arrange windows"
+msgstr "کړکۍ اوډل"
+
+msgid "Freely"
+msgstr "په ازاده توګه"
+
+msgid "In halves"
+msgstr "په نیماییو کې"
+
+msgid "One large"
+msgstr "یوه لویه"
+
+msgid "Gap between windows"
+msgstr "د کړکیو ترمنځ واټن"
+
+msgid "Solidity of other windows"
+msgstr "د نورو کړکیو ناشفافوالی"
+
+msgid "Colored frame"
+msgstr "رنګه چوکاټ"
+
+msgid "Number of workspaces"
+msgstr "د کاري ځایونو شمېر"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T دا بدلوي. Super+د غشو کیلۍ اوډل شوې کړکۍ خوځوي، Super+F یې ازادوي."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S کړکۍ یوې خوا ته کوي، Super+S یې هر کاري ځای ته راولي او بیا یې پټوي."
+
+msgid "Each screen has its own workspaces"
+msgstr "هر سکرین خپل کاري ځایونه لري"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "یوازې هغه سکرین بدلېږي چې کرسر پرې وي. Super+` بل سکرین ته ځي، Super+O کړکۍ هلته لېږي."
+
+msgid "Made by"
+msgstr "جوړوونکی"
+
+msgid "Desktop"
+msgstr "ډیسکټاپ"
+
+msgid "One color"
+msgstr "یو رنګ"
+
+msgid "Background color"
+msgstr "د شالید رنګ"
+
+msgid "How the picture fits"
+msgstr "انځور څنګه ځایېږي"
+
+msgid "Fills the screen"
+msgstr "سکرین ډکوي"
+
+msgid "Seen as a whole"
+msgstr "بشپړ ښکاري"
+
+msgid "Darker"
+msgstr "تیاره تر"
+
+msgid "Next picture after"
+msgstr "بل انځور وروسته له"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "انځورونه ستاسو د خپل انځور له پوښۍ څخه راځي."
+
+msgid "Icons on the desktop"
+msgstr "پر ډیسکټاپ انځورنښې"
+
+msgid "Hidden"
+msgstr "پټې"
+
+msgid "Home folder"
+msgstr "کور پوښۍ"
+
+msgid "Open"
+msgstr "پرانیستل"
+
+msgid "Open with another app"
+msgstr "په بل اپ کې پرانیستل"
+
+msgid "Trust it and open"
+msgstr "باور پرې کول او پرانیستل"
+
+msgid "Rename"
+msgstr "نوم بدلول"
+
+msgid "Move to trash"
+msgstr "کثافتدانۍ ته لېږدول"
+
+msgid "Empty the trash"
+msgstr "کثافتدانۍ تشول"
+
+msgid "Eject"
+msgstr "ایستل"
+
+msgid "Properties"
+msgstr "ځانګړنې"
+
+msgid "Use the icons of Xfce"
+msgstr "د Xfce انځورنښې کارول"
+
+msgid "Small"
+msgstr "کوچنی"
+
+msgid "Medium"
+msgstr "منځنی"
+
+msgid "Large"
+msgstr "لوی"
+
+msgid "Bar"
+msgstr "پټه"
+
+msgid "Edge of the screen"
+msgstr "د سکرین څنډه"
+
+msgid "Below"
+msgstr "لاندې"
+
+msgid "Above"
+msgstr "پورته"
+
+msgid "Apps on the bar"
+msgstr "پر پټه اپونه"
+
+msgid "At the start"
+msgstr "په پیل کې"
+
+msgid "In the middle"
+msgstr "په منځ کې"
+
+msgid "Hide the bar"
+msgstr "پټه پټول"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "کرسر د سکرین څنډې ته یوسئ، بېرته راځي."
+
+msgid "Names of the windows"
+msgstr "د کړکیو نومونه"
+
+msgid "Date"
+msgstr "نېټه"
+
+msgid "Battery in percent"
+msgstr "بیټرۍ په سلنه"
+
+msgid "Buttons of the windows"
+msgstr "د کړکیو تڼۍ"
+
+msgid "Left"
+msgstr "کیڼ"
+
+msgid "Right"
+msgstr "ښی"
+
+msgid "Shadows"
+msgstr "سیوري"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "څنډې ته د کشولو پر مهال نیمایي ډکول"
+
+msgid "The keyboard follows the pointer"
+msgstr "کیبورډ په کرسر پسې ځي"
+
+msgid "A new window opens"
+msgstr "نوې کړکۍ پرانیستل کېږي"
+
+msgid "In steps"
+msgstr "پړاو په پړاو"
+
+msgid "Where there is room"
+msgstr "چېرې چې ځای وي"
+
+msgid "At the pointer"
+msgstr "د کرسر سره"
+
+msgid "Corner for messages"
+msgstr "د پیغامونو کونج"
+
+msgid "Speed of the wheel"
+msgstr "د څرخ چټکتیا"
+
+msgid "Faster when moved quickly"
+msgstr "په چټک خوځولو سره ګړندی"
+
+msgid "Time for a double click"
+msgstr "د دوه‌ځلي کلیک وخت"
+
+msgid "Touchpad rests while typing"
+msgstr "ټچ پډ د لیکلو پر مهال درېږي"
+
+msgid "Both buttons are the middle one"
+msgstr "دواړه تڼۍ یوځای منځنۍ ده"
+
+msgid "Number keys on after login"
+msgstr "د شمېرو کیلۍ له ننوتلو وروسته چالانې"
+
+msgid "Caps Lock is"
+msgstr "د Caps Lock دنده"
+
+msgid "Change the language with"
+msgstr "ژبه بدلول په"
+
+msgid "Shortcuts"
+msgstr "لنډلارې"
+
+msgid "Choose a program for each of these keys."
+msgstr "د دې هرې کیلي لپاره یو پروګرام وټاکئ."
+
+msgid "Windows"
+msgstr "کړکۍ"
+
+msgid "Workspaces and screens"
+msgstr "کاري ځایونه او سکرینونه"
+
+msgid "Fill the screen, or hide"
+msgstr "سکرین ډکول، یا پټول"
+
+msgid "Go to the window beside"
+msgstr "د څنګ کړکۍ ته تلل"
+
+msgid "Go to a workspace"
+msgstr "کاري ځای ته تلل"
+
+msgid "Take the window to a workspace"
+msgstr "کړکۍ کاري ځای ته وړل"
+
+msgid "Go to the next screen"
+msgstr "بل سکرین ته تلل"
+
+msgid "Send the window to the next screen"
+msgstr "کړکۍ بل سکرین ته لېږل"
+
+msgid "Nothing"
+msgstr "هېڅ"
+
+msgid "Warmth"
+msgstr "تودوخه"
+
+msgid "Night light in the evening"
+msgstr "ماښام د شپې رڼا"
+
+msgid "Dark mode in the evening"
+msgstr "ماښام تیاره بڼه"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "ماښام له 18:00 تر 6:00 پورې دی."
+
+msgid "Name of this computer"
+msgstr "د دې کمپیوټر نوم"
+
+msgid "Stage"
+msgstr "سټېج"
+
+msgid "Picture held"
+msgstr "انځور درول شوی"
+
+msgid "Swap two screens"
+msgstr "دوه سکرینونه سره بدلول"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "سټېج هغه سکرین دی چې نور یې ګوري. پټه، انځورنښې او پیغامونه پرې نه ښکاري، او انځور یې ولاړ پاتې کېدای شي."
+
+msgid "Dark mode"
+msgstr "تیاره بڼه"
+
+msgid "On"
+msgstr "چالان"
+
+msgid "Off"
+msgstr "بند"
+
+msgid "Language"
+msgstr "ژبه"
+
+msgid "Screenshot"
+msgstr "د سکرین انځور"
+
+msgid "Volume"
+msgstr "د غږ کچه"
+
+msgid "Lock"
+msgstr "کولپول"
+
+msgid "Brightness"
+msgstr "روښانتیا"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "شتون نه لري"
+
+msgid "Power"
+msgstr "برېښنا"
+
+msgid "Saving"
+msgstr "سپما"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Fast"
+msgstr "چټک"
+
+msgid "Just closed"
+msgstr "همدا اوس بند شوي"
+
+msgid "Timer"
+msgstr "وخت شمېرونکی"
+
+msgid "Focus"
+msgstr "تمرکز"
+
+msgid "It counts down on the bar"
+msgstr "پر پټه شاته شمېرل کېږي"
+
+msgid "Time is up"
+msgstr "وخت پوره شو"
+
+msgid "Keep these programs as a nest"
+msgstr "دا پروګرامونه د یوې ډلې په توګه ساتل"
+
+msgid "Try it out without installing it"
+msgstr "بې نصبولو یې وازمویئ"
+
+msgid "Animations"
+msgstr "خوځښتونه"
+
+msgid "Night light"
+msgstr "د شپې رڼا"
+
+msgid "Health"
+msgstr "روغتیا"
+
+msgid "Record"
+msgstr "ثبتول"
+
+msgid "Stop"
+msgstr "درول"
+
+msgid "Copy text"
+msgstr "لیک کاپي کول"
+
+msgid "The battery is almost empty"
+msgstr "بیټرۍ نږدې خالي ده"
+
+msgid "Plug the computer in soon."
+msgstr "ژر کمپیوټر برېښنا ته ونښلوئ."
+
+msgid "Guest"
+msgstr "مېلمه"
+
+msgid "No password needed"
+msgstr "پټنوم ته اړتیا نشته"
+
+msgid "Password"
+msgstr "پټنوم"
+
+msgid "Unlock"
+msgstr "کولپ پرانیستل"
+
+msgid "Log in"
+msgstr "ننوتل"
+
+msgid "Good morning"
+msgstr "سهار مو پخیر"
+
+msgid "Good afternoon"
+msgstr "ورځ مو پخیر"
+
+msgid "Good evening"
+msgstr "ماښام مو پخیر"
+
+msgid "AI programs"
+msgstr "د AI پروګرامونه"
+
+msgid "Let AI programs control this computer"
+msgstr "د AI پروګرامونه پرېږدئ چې دا کمپیوټر اداره کړي"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "دوی په MCP نښلي. ستاسو له اجازې پرته هېڅ نه شي بدلولی."
+
+msgid "Copy the connection"
+msgstr "اړیکه کاپي کول"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "دا د خپل AI پروګرام د MCP امستنو کې ولګوئ."
+
+msgid "What it may do by itself"
+msgstr "څه په خپله کولی شي"
+
+msgid "Stop it now"
+msgstr "همدا اوس یې درول"
+
+msgid "Ask first"
+msgstr "لومړی پوښتل"
+
+msgid "It asks you before everything that it does."
+msgstr "د هر کار له کولو مخکې له تاسو پوښتي."
+
+msgid "Helper"
+msgstr "مرستندوی"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "ډیسکټاپ په خپله کاروي او د څه له نصبولو مخکې پوښتي."
+
+msgid "Automatic"
+msgstr "خپلکار"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "په خپله هم نصب او تازه کول کوي. د څه له لرې کولو مخکې تل پوښتي."
+
+msgid "Until {}."
+msgstr "تر {} پورې."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock چالان دی"
+
+msgid "Notifications"
+msgstr "خبرتیاوې"
+
+msgid "Airplane mode"
+msgstr "د الوتکې بڼه"
+
+msgid "Do not disturb"
+msgstr "مه ځوروئ"
+
+msgid "No notifications"
+msgstr "خبرتیاوې نشته"
+
+msgid "Checking…"
+msgstr "کتل کېږي…"
+
+msgid "Same as now"
+msgstr "د اوس په شان"
+
+msgid "This file cannot be shown here"
+msgstr "دا دوتنه دلته نه شي ښودل کېدای"
+
+msgid "The password is wrong. Try again."
+msgstr "پټنوم ناسم دی. بیا هڅه وکړئ."
+
+msgid "Apps change after you log in again"
+msgstr "اپونه ستاسو له بیا ننوتلو وروسته بدلېږي"
+
+msgid "New window"
+msgstr "نوې کړکۍ"
+
+msgid "Keep on the bar"
+msgstr "پر پټه ساتل"
+
+msgid "Remove from the bar"
+msgstr "له پټې لرې کول"
+
+msgid "Close"
+msgstr "تړل"
+
+msgid "No open windows"
+msgstr "پرانیستې کړکۍ نشته"
+
+msgid "Settings"
+msgstr "امستنې"
+
+msgid "Size of everything on the screen"
+msgstr "پر سکرین د هر څه کچه"
+
+msgid "Printers"
+msgstr "چاپګرونه"
+
+msgid "Files"
+msgstr "دوتنې"
+
+msgid "Updates"
+msgstr "تازه کول"
+
+msgid "Copy"
+msgstr "کاپي کول"
+
+msgid "Only in this version"
+msgstr "یوازې په دې نسخه کې"
+
+msgid "Only in the file of today"
+msgstr "یوازې د نن په دوتنه کې"
+
+msgid "Font of titles"
+msgstr "د سرلیکونو لیکبڼه"
+
+msgid "Font of documents"
+msgstr "د سندونو لیکبڼه"
+
+msgid "Font of code and the terminal"
+msgstr "د کوډ او ټرمینل لیکبڼه"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "پرانیستی ټرمینل خپله لیکبڼه ساتي، تر څو تاسو نوی پرانیزئ."
+
+msgid "As in the interface"
+msgstr "لکه په مخ کې"
+
+msgid "Smooth letters"
+msgstr "نرم توري"
+
+msgid "In gray"
+msgstr "په خړ رنګ"
+
+msgid "In color"
+msgstr "رنګه"
+
+msgid "Fit letters to the pixels"
+msgstr "توري له پکسلونو سره برابرول"
+
+msgid "Slightly"
+msgstr "لږ"
+
+msgid "Fully"
+msgstr "بشپړ"
+
+msgid "Order of the colors in a pixel"
+msgstr "په پکسل کې د رنګونو ترتیب"
+
+msgid "Kind of movement"
+msgstr "د خوځښت ډول"
+
+msgid "Calm"
+msgstr "ارام"
+
+msgid "Usual"
+msgstr "معمولي"
+
+msgid "Lively"
+msgstr "ژوندی"
+
+msgid "Speed of movement"
+msgstr "د خوځښت چټکتیا"
+
+msgid "Icons"
+msgstr "انځورنښې"
+
+msgid "Shape of the pointer"
+msgstr "د کرسر بڼه"
+
+msgid "Look of programs"
+msgstr "د پروګرامونو بڼه"
+
+msgid "Add from a file"
+msgstr "له دوتنې څخه زیاتول"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "د پروګرامونو لپاره انځورنښې، کرسرونه او بڼې، په tar یا zip کې بنډل شوې."
+
+msgid "Nothing in this file can be added"
+msgstr "په دې دوتنه کې د زیاتولو څه نشته"
+
+msgid "Stretched"
+msgstr "غځول شوی"
+
+msgid "Side by side"
+msgstr "څنګ په څنګ"
+
+msgid "Across all screens"
+msgstr "پر ټولو سکرینونو"
+
+msgid "Into a second color"
+msgstr "دویم رنګ ته"
+
+msgid "Second color"
+msgstr "دویم رنګ"
+
+msgid "In random order"
+msgstr "په ناڅاپي ترتیب"
+
+msgid "Another picture in the evening"
+msgstr "ماښام بل انځور"
+
+msgid "For the screen"
+msgstr "د سکرین لپاره"
+
+msgid "All"
+msgstr "ټول"
+
+msgid "As on all"
+msgstr "د ټولو په شان"
+
+msgid "Save this look as a file"
+msgstr "دا بڼه د دوتنې په توګه خوندي کول"
+
+msgid "Take a look from a file"
+msgstr "بڼه له دوتنې څخه اخیستل"
+
+msgid "Stay awake"
+msgstr "ویښ پاتې کېدل"
+
+msgid "Dim the screen after"
+msgstr "د سکرین تتول وروسته له"
+
+msgid "When nobody is there"
+msgstr "کله چې هلته څوک نه وي"
+
+msgid "Plugged in"
+msgstr "برېښنا ته نښلول شوی"
+
+msgid "On battery"
+msgstr "پر بیټرۍ"
+
+msgid "When the battery is almost empty"
+msgstr "کله چې بیټرۍ نږدې خالي وي"
+
+msgid "Hibernate"
+msgstr "ژور خوب"
+
+msgid "Sleep, then hibernate"
+msgstr "خوب، بیا ژور خوب"
+
+msgid "Keyboard light"
+msgstr "د کیبورډ رڼا"
+
+msgid "Programs in the background"
+msgstr "په شالید کې پروګرامونه"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "د چټ په شان پروګرامونه دلته ښيي چې روان دي. هغه چې ځای ورته نه وي د غشي شاته دي."
+
+msgid "Where each sign stands"
+msgstr "هره نښه چېرې ده"
+
+msgid "On the bar"
+msgstr "پر پټه"
+
+msgid "Behind the arrow"
+msgstr "د غشي شاته"
+
+msgid "No program shows a sign now"
+msgstr "اوس هېڅ پروګرام نښه نه ښيي"
+
+msgid "This program does not answer"
+msgstr "دا پروګرام ځواب نه ورکوي"
+
+msgid "There is nothing in this menu"
+msgstr "په دې غورنۍ کې څه نشته"
+
+msgid "Places"
+msgstr "ځایونه"
+
+msgid "Recent files"
+msgstr "وروستۍ دوتنې"
+
+msgid "Clear this list"
+msgstr "دا لړلیک پاکول"
+
+msgid "Nothing here yet"
+msgstr "تر اوسه دلته څه نشته"
+
+msgid "New"
+msgstr "نوی"
+
+msgid "Add to favorites"
+msgstr "خوښو شوو ته زیاتول"
+
+msgid "Remove from favorites"
+msgstr "له خوښو شوو لرې کول"
+
+msgid "Put on the desktop"
+msgstr "پر ډیسکټاپ ایښودل"
+
+msgid "No longer open at login"
+msgstr "نور د ننوتلو پر مهال نه پرانیستل"
+
+msgid "Hide from the menu"
+msgstr "له غورنۍ پټول"
+
+msgid "Show in the menu"
+msgstr "په غورنۍ کې ښودل"
+
+msgid "Hidden apps"
+msgstr "پټ اپونه"
+
+msgid "Remove this app"
+msgstr "دا اپ لرې کول"
+
+msgid "Open with the other graphics card"
+msgstr "د ګرافیک په بل کارت پرانیستل"
+
+msgid "Name"
+msgstr "نوم"
+
+msgid "Icon"
+msgstr "انځورنښه"
+
+msgid "Command"
+msgstr "امر"
+
+msgid "Category"
+msgstr "وېشنیزه"
+
+msgid "Save"
+msgstr "خوندي کول"
+
+msgid "Undo all changes"
+msgstr "ټول بدلونونه ناکړل"
+
+msgid "Run a command"
+msgstr "امر چلول"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab یې بشپړوي، Ctrl+Enter یې په ټرمینل کې چلوي."
+
+msgid "There is no program “{}”."
+msgstr "د «{}» په نوم پروګرام نشته."
+
+msgid "Show in its folder"
+msgstr "په خپله پوښۍ کې ښودل"
+
+msgid "Open with {}"
+msgstr "په {} پرانیستل"
+
+msgid "Remove from this list"
+msgstr "له دې لړلیک لرې کول"
+
+msgid "Width of the start menu"
+msgstr "د پیل غورنۍ پلنوالی"
+
+msgid "Height of the start menu"
+msgstr "د پیل غورنۍ لوړوالی"
+
+msgid "Columns in the start menu"
+msgstr "د پیل غورنۍ ستنې"
+
+msgid "Icons in the start menu"
+msgstr "د پیل غورنۍ انځورنښې"
+
+msgid "Most used apps first"
+msgstr "لومړی تر ټولو ډېر کارول شوي اپونه"
+
+msgid "Favorites in the start menu"
+msgstr "د پیل په غورنۍ کې خوښې شوې"
+
+msgid "Categories in the start menu"
+msgstr "د پیل په غورنۍ کې وېشنیزې"
+
+msgid "Places in the start menu"
+msgstr "د پیل په غورنۍ کې ځایونه"
+
+msgid "Recent files in the start menu"
+msgstr "د پیل په غورنۍ کې وروستۍ دوتنې"
+
+msgid "Title bars"
+msgstr "د سرلیک پټې"
+
+msgid "Workspaces"
+msgstr "کاري ځایونه"
+
+msgid "Corners and gestures"
+msgstr "کونجونه او اشارې"
+
+msgid "Order of the buttons"
+msgstr "د تڼیو ترتیب"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "یوه تڼۍ وټاکئ، بیا یې په غشو وخوځوئ یا یې لرې کړئ."
+
+msgid "Double click on the title"
+msgstr "پر سرلیک دوه‌ځلی کلیک"
+
+msgid "Middle click on the title"
+msgstr "پر سرلیک منځنی کلیک"
+
+msgid "Right click on the title"
+msgstr "پر سرلیک ښی کلیک"
+
+msgid "Wheel on the title"
+msgstr "پر سرلیک څرخ"
+
+msgid "Fill the screen"
+msgstr "سکرین ډکول"
+
+msgid "Roll up"
+msgstr "راټولول"
+
+msgid "Minimize"
+msgstr "کوچنۍ کول"
+
+msgid "Behind the others"
+msgstr "د نورو شاته"
+
+msgid "Always on top"
+msgstr "تل پر سر"
+
+msgid "On all workspaces"
+msgstr "پر ټولو کاري ځایونو"
+
+msgid "Menu of the window"
+msgstr "د کړکۍ غورنۍ"
+
+msgid "Move"
+msgstr "خوځول"
+
+msgid "Change the size"
+msgstr "کچه بدلول"
+
+msgid "To another workspace"
+msgstr "بل کاري ځای ته"
+
+msgid "To the next screen"
+msgstr "بل سکرین ته"
+
+msgid "Icon of the program"
+msgstr "د پروګرام انځورنښه"
+
+msgid "Key for moving a window anywhere"
+msgstr "له هر ځایه د کړکۍ د خوځولو کیلي"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "ویې نیسئ او کش یې کړئ: کیڼه تڼۍ کړکۍ خوځوي، ښۍ یې کچه بدلوي."
+
+msgid "Width of the edge for resizing"
+msgstr "د کچې د بدلولو لپاره د څنډې پلنوالی"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "پروګرامونه په خپله مخې ته نه شي راتلی"
+
+msgid "The bar shows which window wants you instead."
+msgstr "پر ځای یې پټه ښيي چې کومه کړکۍ ستاسو پام غواړي."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab ښيي"
+
+msgid "As a list"
+msgstr "د لړلیک په توګه"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab په ټولو کاري ځایونو کې ګرځي"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab پر همدې سکرین پاتې کېږي"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab ښکاري وروسته له"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "پر پټه یوازې د دې کاري ځای کړکۍ"
+
+msgid "Names of the workspaces"
+msgstr "د کاري ځایونو نومونه"
+
+msgid "The first one comes after the last"
+msgstr "له وروستي وروسته لومړی راځي"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "د کاري ځای بدلولو لپاره کړکۍ څنډې ته کشول"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "کړکۍ د سکرین پر کیڼه یا ښۍ څنډه یوه شېبه ونیسئ."
+
+msgid "The corners of the screen do something"
+msgstr "د سکرین کونجونه یو کار کوي"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "کرسر یوه کونج ته یوسئ. کله چې پروګرام سکرین ډک کړی وي، هېڅ نه کېږي."
+
+msgid "Corner"
+msgstr "کونج"
+
+msgid "The pointer waits in the corner for"
+msgstr "کرسر په کونج کې انتظار کوي"
+
+msgid "Gestures on the touchpad"
+msgstr "پر ټچ پډ اشارې"
+
+msgid "What the fingers do"
+msgstr "ګوتې څه کوي"
+
+msgid "Swipe left"
+msgstr "کیڼ لوري ته ښویول"
+
+msgid "Swipe right"
+msgstr "ښي لوري ته ښویول"
+
+msgid "Swipe up"
+msgstr "پورته ښویول"
+
+msgid "Swipe down"
+msgstr "ښکته ښویول"
+
+msgid "Pinch together"
+msgstr "ګوتې سره نږدې کول"
+
+msgid "Spread apart"
+msgstr "ګوتې سره لرې کول"
+
+msgid "Rest and hold"
+msgstr "ایښودل او نیول"
+
+msgid "Edge of the touchscreen"
+msgstr "د لمس سکرین څنډه"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "په یوه ګوته له څنډې د سکرین دننه لوري ته وښویوئ."
+
+msgid "Show the desktop"
+msgstr "ډیسکټاپ ښودل"
+
+msgid "Next workspace"
+msgstr "بل کاري ځای"
+
+msgid "Previous workspace"
+msgstr "مخکینی کاري ځای"
+
+msgid "Add a workspace"
+msgstr "کاري ځای زیاتول"
+
+msgid "Remove this workspace"
+msgstr "دا کاري ځای لرې کول"
+
+msgid "Sticky keys"
+msgstr "سرېښناکې کیلۍ"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift، Ctrl، Alt او د Windows کیلي له یوه ځل کښېکاږلو وروسته د بلې کیلي لپاره کار کوي. دوه ځله کښېکاږل یې کولپوي، درېیم ځل یې خوشې کوي."
+
+msgid "Ask after pressing Shift five times"
+msgstr "د Shift له پنځه ځله کښېکاږلو وروسته پوښتل"
+
+msgid "Turn on sticky keys?"
+msgstr "سرېښناکې کیلۍ چالانې شي؟"
+
+msgid "Turn on"
+msgstr "چالانول"
+
+msgid "Not now"
+msgstr "اوس نه"
+
+msgid "Do not ask again"
+msgstr "بیا نه پوښتل"
+
+msgid "Slow keys"
+msgstr "ورو کیلۍ"
+
+msgid "Hold each key for"
+msgstr "د هرې کیلي د نیولو موده"
+
+msgid "Ignore repeated presses"
+msgstr "تکراري کښېکاږل له پامه غورځول"
+
+msgid "Ignore the same key for"
+msgstr "د هماغې کیلي له پامه غورځولو موده"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "د Caps Lock یا Num Lock بدلون ښودل"
+
+msgid "Sounds for these keys"
+msgstr "د دې کیلیو لپاره غږونه"
+
+msgid "Move the pointer with the number pad"
+msgstr "کرسر د شمېرو په کیلیو خوځول"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "کله چې Num Lock بند وي: 5 کلیک کوي، + دوه‌ځلی کلیک کوي، 0 نیسي او . خوشې کوي. / * - کیڼه، منځنۍ یا ښۍ تڼۍ ټاکي."
+
+msgid "Speed with the number pad"
+msgstr "د شمېرو په کیلیو چټکتیا"
+
+msgid "Time until full speed"
+msgstr "تر بشپړې چټکتیا وخت"
+
+msgid "Click by resting the pointer"
+msgstr "د کرسر په درولو کلیک کول"
+
+msgid "Rest before the click"
+msgstr "له کلیک مخکې درېدل"
+
+msgid "Right click by holding the left button"
+msgstr "د کیڼې تڼۍ په نیولو ښی کلیک"
+
+msgid "Hold the button for"
+msgstr "د تڼۍ د نیولو موده"
+
+msgid "Flash instead of a sound"
+msgstr "د غږ پر ځای ځلېدل"
+
+msgid "Window title"
+msgstr "د کړکۍ سرلیک"
+
+msgid "Whole screen"
+msgstr "ټول سکرین"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl ښيي چې کرسر چېرې دی"
+
+msgid "Magnify more or less"
+msgstr "ډېر یا لږ لویول"
+
+msgid "Magnification"
+msgstr "لویونه"
+
+msgid "It magnifies"
+msgstr "څه لویېږي"
+
+msgid "Around the pointer"
+msgstr "د کرسر شاوخوا"
+
+msgid "Follow what is typed"
+msgstr "په لیکل شوي پسې تلل"
+
+msgid "Click"
+msgstr "کلیک"
+
+msgid "Double click"
+msgstr "دوه‌ځلی کلیک"
+
+msgid "Right click"
+msgstr "ښی کلیک"
+
+msgid "Drag"
+msgstr "کشول"
+
+msgid "To another corner"
+msgstr "بل کونج ته"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "مزي لرونکې شبکه"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "د موبایل ډېټا"
+
+msgid "Hotspot"
+msgstr "هاټسپاټ"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "نورې وسیلې د دې کمپیوټر له لارې انټرنېټ ته ننوځي. په دې موده کې دا له خپلې Wi-Fi شبکې وځي."
+
+msgid "Connect"
+msgstr "نښلول"
+
+msgid "Disconnect"
+msgstr "پرې کول"
+
+msgid "Forget"
+msgstr "هېرول"
+
+msgid "Connecting…"
+msgstr "نښلول کېږي…"
+
+msgid "Almost there…"
+msgstr "نږدې ده…"
+
+msgid "Hidden network"
+msgstr "پټه شبکه"
+
+msgid "Name of the network"
+msgstr "د شبکې نوم"
+
+msgid "Search again"
+msgstr "بیا لټول"
+
+msgid "Searching…"
+msgstr "لټول کېږي…"
+
+msgid "No internet"
+msgstr "انټرنېټ نشته"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "دا کمپیوټر نښلول شوی، خو شبکه انټرنېټ ته نه رسېږي."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "دا شبکه غواړي چې لومړی په یوه ګورتپاڼه کې ننوځئ."
+
+msgid "Open the login page"
+msgstr "د ننوتلو پاڼه پرانیستل"
+
+msgid "Saved"
+msgstr "خوندي شوې"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "دا شبکه پټنوم نه لري. نږدې کسان ښايي هغه څه ولوستلی شي چې لېږل کېږي."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "دا شبکه د شرکت یا ښوونځي ګڼون ته اړتیا لري. هغه د شبکې په جزییاتو کې ولیکئ."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "د دې شبکې ساتنه زړه ده او په اسانۍ ماتېږي. یوازې د شبکې په جزییاتو کې برابرېدای شي."
+
+msgid "Network details"
+msgstr "د شبکې جزییات"
+
+msgid "The connection did not work. Try again."
+msgstr "نښلول ونه شول. بیا هڅه وکړئ."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "شبکې دا کمپیوټر ونه مانه. ښايي پټنوم ناسم وي، یا شبکه ډېره لرې وي."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "شبکه ځواب نه ورکوي. د روټر بیا پیلول ښايي مرسته وکړي."
+
+msgid "This network is not nearby any more."
+msgstr "دا شبکه نور نږدې نه ده."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "تاسو د دې د بدلولو اجازه نه لرئ. له هغه چا وپوښتئ چې د دې کمپیوټر پالنه کوي."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "د شبکې خدمت ځواب نه ورکوي. یوه شېبه وروسته بیا هڅه وکړئ."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "شبکې دلته نه شي ټاکل کېدای، ځکه چې NetworkManager پر دې کمپیوټر روان نه دی."
+
+msgid "This computer has no Wi-Fi."
+msgstr "دا کمپیوټر Wi-Fi نه لري."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "د کمپیوټر یوې کیلي یا سویچ Wi-Fi بند کړی دی."
+
+msgid "The password has at least 8 characters."
+msgstr "پټنوم لږ تر لږه 8 توري لري."
+
+msgid "No cable"
+msgstr "مزی نشته"
+
+msgid "All networks"
+msgstr "ټولې شبکې"
+
+msgid "No networks nearby"
+msgstr "نږدې شبکې نشته"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "دا VPN خپل پټنوم په داسې بڼه غواړي چې دلته نه شي ښودل کېدای. پټنوم د شبکې په جزییاتو کې خوندي کړئ، بیا VPN یو ځل بیا چالان کړئ."
+
+msgid "Private key"
+msgstr "شخصي کیلي"
+
+msgid "Password of the certificate"
+msgstr "د سند پټنوم"
+
+msgid "Show the password"
+msgstr "پټنوم ښودل"
+
+msgid "Cancel"
+msgstr "لغوه کول"
+
+msgid "Back"
+msgstr "شاته"
+
+msgid "My shortcuts"
+msgstr "زما لنډلارې"
+
+msgid "New shortcut"
+msgstr "نوې لنډلاره"
+
+msgid "Press the new keys"
+msgstr "نوې کیلۍ کښېکاږئ"
+
+msgid "Esc cancels."
+msgstr "Esc یې لغوه کوي."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "نیول کېدونکې کیلۍ دلته وټاکئ، بیا وروستۍ کښېکاږئ."
+
+msgid "Used by: {}"
+msgstr "د دې له خوا کارېږي: {}"
+
+msgid "Take over"
+msgstr "ترې اخیستل"
+
+msgid "Other keys"
+msgstr "نورې کیلۍ"
+
+msgid "Use anyway"
+msgstr "بیا هم کارول"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "ډېر اپونه دا کیلۍ په خپله کاروي. نور به ور ونه رسېږي."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "دا کیلي د لیکلو لپاره ده. ورسره Ctrl، Alt یا Super ونیسئ."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 تر F12 پورې د سیستم خپلې دي. چې سکرین بند پاتې شي، همدا د وتلو لار ده."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "دا کیلۍ د کیبورډ ژبه بدلوي. د کیبورډ پاڼه د دې لپاره نورې لري."
+
+msgid "Change"
+msgstr "بدلول"
+
+msgid "Remove"
+msgstr "لرې کول"
+
+msgid "Add other keys"
+msgstr "نورې کیلۍ زیاتول"
+
+msgid "Set back to"
+msgstr "بېرته اړول"
+
+msgid "Set all shortcuts back"
+msgstr "ټولې لنډلارې بېرته اړول"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "بیا د ډیسکټاپ کیلۍ د لومړۍ ورځې په شان وي. زما لنډلارې هلته پاتې کېږي چې کیلۍ یې ازادې وي."
+
+msgid "Open an app"
+msgstr "اپ پرانیستل"
+
+msgid "Open a page or turn a switch"
+msgstr "پاڼه پرانیستل یا سویچ اړول"
+
+msgid "Such as: firefox --private-window"
+msgstr "لکه: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "پر دې کمپیوټر داسې پروګرام نشته."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "د ~/.config/labwc/rc.xml دوتنه ستاسو خپله ده، نو دلته بدلونونه اغېز نه لري."
+
+msgid "Louder"
+msgstr "غږ لوړول"
+
+msgid "Quieter"
+msgstr "غږ ټیټول"
+
+msgid "Sound off or on"
+msgstr "غږ بندول یا چالانول"
+
+msgid "Play or pause"
+msgstr "غږول یا ځنډول"
+
+msgid "Pause"
+msgstr "ځنډول"
+
+msgid "Next track"
+msgstr "بله سندره"
+
+msgid "Previous track"
+msgstr "مخکینۍ سندره"
+
+msgid "Brighter screen"
+msgstr "سکرین روښانه کول"
+
+msgid "Darker screen"
+msgstr "سکرین تیاره کول"
+
+msgid "Previous window"
+msgstr "مخکینۍ کړکۍ"
+
+msgid "Screenshot of the whole screen"
+msgstr "د ټول سکرین انځور"
+
+msgid "Show the window put aside"
+msgstr "یوې خوا ته شوې کړکۍ ښودل"
+
+msgid "Calculator"
+msgstr "شمېرګر"
+
+msgid "Documents"
+msgstr "سندونه"
+
+msgid "Spreadsheets"
+msgstr "سپرېډشېټونه"
+
+msgid "Presentations"
+msgstr "وړاندې کونې"
+
+msgid "Source code"
+msgstr "سرچینه کوډ"
+
+msgid "Files open with"
+msgstr "د دوتنو د پرانیستلو اپ"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "دا ستاسو د ننوتلو پر مهال پیلېږي. هغه بند کړئ چې اړتیا ورته نه لرئ: کمپیوټر ژر چمتو کېږي."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "ډیسکټاپ دا په خپله کوي، نو بند پاتې کېږي"
+
+msgid "From the system"
+msgstr "له سیستم څخه"
+
+msgid "Wait before it starts"
+msgstr "له پیل مخکې انتظار"
+
+msgid "Start now"
+msgstr "اوس پیلول"
+
+msgid "{} s"
+msgstr "{} ثانیې"
+
+msgid "What is plugged in"
+msgstr "څه نښلول شوي دي"
+
+msgid "When a USB drive comes"
+msgstr "کله چې USB ډرایو راشي"
+
+msgid "When a memory card comes"
+msgstr "کله چې د حافظې کارت راشي"
+
+msgid "When a disc comes"
+msgstr "کله چې ډیسک راشي"
+
+msgid "When a camera comes"
+msgstr "کله چې کامره راشي"
+
+msgid "When a phone or player comes"
+msgstr "کله چې ټیلیفون یا غږوونکی راشي"
+
+msgid "Open the folder"
+msgstr "پوښۍ پرانیستل"
+
+msgid "Do nothing"
+msgstr "هېڅ نه کول"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "ونښلول شو. غواړئ یې پرانیزئ؟"
+
+msgid "You can take it out now."
+msgstr "اوس یې ایستلی شئ."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "لا هم {} یې کاروي. ویې تړئ او بیا هڅه وکړئ."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "یو پروګرام یې لا هم کاروي. دوتنې یې وتړئ او بیا هڅه وکړئ."
+
+msgid "Please wait, leave it in"
+msgstr "مهرباني وکړئ انتظار وکړئ، مه یې باسئ"
+
+msgid "Locked with a password"
+msgstr "په پټنوم کولپ شوی"
+
+msgid "Password for {}"
+msgstr "د {} پټنوم"
+
+msgid "It could not be opened."
+msgstr "پرانیستل یې ونه شول."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "ایستل یې ونه شول. پرې یې ږدئ او بیا هڅه وکړئ."
+
+msgid "USB drive"
+msgstr "USB ډرایو"
+
+msgid "Memory card"
+msgstr "د حافظې کارت"
+
+msgid "Disc"
+msgstr "ډیسک"
+
+msgid "Camera"
+msgstr "کامره"
+
+msgid "Phone or player"
+msgstr "ټیلیفون یا غږوونکی"
+
+msgid "Cut"
+msgstr "پرې کول"
+
+msgid "Paste"
+msgstr "لګول"
+
+msgid "Select all"
+msgstr "ټول ټاکل"
+
+msgid "New folder"
+msgstr "نوې پوښۍ"
+
+msgid "New document"
+msgstr "نوی سند"
+
+msgid "Empty document"
+msgstr "تش سند"
+
+msgid "Sort by"
+msgstr "د اوډلو بنسټ"
+
+msgid "Kind"
+msgstr "ډول"
+
+msgid "Size"
+msgstr "کچه"
+
+msgid "Keep the icons sorted"
+msgstr "انځورنښې اوډلې ساتل"
+
+msgid "Close the gaps"
+msgstr "تشې ځایونه بندول"
+
+msgid "Delete forever"
+msgstr "د تل لپاره ړنګول"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» به ړنګ شي. دا بېرته نه شي راګرځېدای."
+
+msgid "There is no trash for this place."
+msgstr "د دې ځای لپاره کثافتدانۍ نشته."
+
+msgid "{} and more: {}"
+msgstr "{} او نور: {}"
+
+msgid "This name is already there"
+msgstr "دا نوم لا دمخه دلته شته"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nکه یې بدل کړئ، زوړ به کثافتدانۍ ته لاړ شي."
+
+msgid "Keep both"
+msgstr "دواړه ساتل"
+
+msgid "Replace"
+msgstr "پر ځای یې ایښودل"
+
+msgid "Skip"
+msgstr "پرېښودل"
+
+msgid "Copying…"
+msgstr "کاپي کېږي…"
+
+msgid "Moving…"
+msgstr "لېږدول کېږي…"
+
+msgid "This did not work"
+msgstr "دا ونه شول"
+
+msgid "You do not have the right to do this."
+msgstr "تاسو د دې کار حق نه لرئ."
+
+msgid "The disk is full."
+msgstr "ډیسک ډک دی."
+
+msgid "This file or folder is no longer there."
+msgstr "دا دوتنه یا پوښۍ نور هلته نشته."
+
+msgid "A folder cannot go into itself."
+msgstr "پوښۍ په خپل ځان کې نه شي تلی."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "دا نوم نه شي کېدای. باید تش نه وي او «/» پکې نه وي."
+
+msgid "{} more"
+msgstr "{} نور"
+
+msgid "Drives and USB sticks"
+msgstr "ډرایوونه او USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "دا پر ډیسکټاپ د دوتنو تر څنګ دي."
+
+msgid "Screen with the icons"
+msgstr "د انځورنښو سکرین"
+
+msgid "Show messages with mako"
+msgstr "پیغامونه په mako ښودل"
+
+msgid "Numbers on the icons of programs"
+msgstr "د پروګرامونو پر انځورنښو شمېرې"
+
+msgid "Do not disturb at set times"
+msgstr "په ټاکلو وختونو کې مه ځوروئ"
+
+msgid "Starts at"
+msgstr "پیلېږي په"
+
+msgid "Ends at"
+msgstr "پای ته رسېږي په"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "د سکرین د شریکولو پر مهال مه ځوروئ"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "کله چې پروګرام سکرین ډک کړي مه ځوروئ"
+
+msgid "Every program that sends something appears here."
+msgstr "هر پروګرام چې څه ولېږي دلته ښکاري."
+
+msgid "Allow messages"
+msgstr "پیغامونو ته اجازه ورکول"
+
+msgid "Show on the screen"
+msgstr "پر سکرین ښودل"
+
+msgid "Play a sound"
+msgstr "غږ غږول"
+
+msgid "Show the text on the lock screen"
+msgstr "د کولپ پر سکرین لیک ښودل"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "د «مه ځوروئ» پر مهال هم ښکاره کېدل"
+
+msgid "Only in the list"
+msgstr "یوازې په لړلیک کې"
+
+msgid "Now"
+msgstr "اوس"
+
+msgid "{} min ago"
+msgstr "{} دقیقې مخکې"
+
+msgid "{} h ago"
+msgstr "{} ساعته مخکې"
+
+msgid "Remove all"
+msgstr "ټول لرې کول"
+
+msgid "Reply"
+msgstr "ځواب ورکول"
+
+msgid "Send"
+msgstr "لېږل"
+
+msgid "Louder than 100%"
+msgstr "له 100% لوړ"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "د ټیټ غږ ثبتونو لپاره ښه دی. نور ښايي ناخوښه واورېدل شي."
+
+msgid "Balance left and right"
+msgstr "د کیڼ او ښي توازن"
+
+msgid "Connector"
+msgstr "نښلوونکی"
+
+msgid "Test the speakers"
+msgstr "سپیکرونه ازمویل"
+
+msgid "Front left"
+msgstr "مخکینی کیڼ"
+
+msgid "Front right"
+msgstr "مخکینی ښی"
+
+msgid "Center"
+msgstr "منځ"
+
+msgid "Bass speaker"
+msgstr "د باس سپیکر"
+
+msgid "Side left"
+msgstr "د څنګ کیڼ"
+
+msgid "Side right"
+msgstr "د څنګ ښی"
+
+msgid "Back left"
+msgstr "شاتنی کیڼ"
+
+msgid "Back right"
+msgstr "شاتنی ښی"
+
+msgid "What it hears now"
+msgstr "څه چې اوس اوري"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "وسیله څنګه کار کوي: له خپل مایکروفون سره یا بې له هغه، یا د HDMI له لارې."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "هغه اپونه چې اوس غږوي یا ثبتوي. په کلیک د یوه لپاره بله وسیله ټاکل کېږي."
+
+msgid "Like all others"
+msgstr "د نورو ټولو په شان"
+
+msgid "The sound system does not answer"
+msgstr "د غږ سیستم ځواب نه ورکوي"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire روان نه دی. معمولاً د ننوتلو پر مهال پیلېږي، او دا پاڼه یې له راتلو سره سم تازه کېږي."
+
+msgid "Sound of a notification"
+msgstr "د خبرتیا غږ"
+
+msgid "Sound at login"
+msgstr "د ننوتلو غږ"
+
+msgid "Sound at logout"
+msgstr "د وتلو غږ"
+
+msgid "Sound when plugged in"
+msgstr "د نښلولو غږ"
+
+msgid "Sound when pulled out"
+msgstr "د ایستلو غږ"
+
+msgid "Sound of an almost empty battery"
+msgstr "د نږدې خالي بیټرۍ غږ"
+
+msgid "Sound of a screenshot"
+msgstr "د سکرین د انځور غږ"
+
+msgid "Sound of louder and quieter"
+msgstr "د غږ د لوړولو او ټیټولو غږ"
+
+msgid "Sound of the timer"
+msgstr "د وخت شمېرونکي غږ"
+
+msgid "Usual sound"
+msgstr "معمولي غږ"
+
+msgid "No sound"
+msgstr "بې غږه"
+
+msgid "Choose a file"
+msgstr "دوتنه وټاکئ"
+
+msgid "{} uses the microphone"
+msgstr "{} مایکروفون کاروي"
+
+msgid "{} uses the camera"
+msgstr "{} کامره کاروي"
+
+msgid "Position in the song"
+msgstr "په سندره کې ځای"
+
+msgid "Time to think again before the end"
+msgstr "تر پای مخکې د بیا فکر کولو وخت"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "د کمپیوټر له بندېدو یا بیا پیلېدو مخکې، او ستاسو له وتلو مخکې. په 0 سره سمدستي کېږي."
+
+msgid "Shut the computer down?"
+msgstr "کمپیوټر بند شي؟"
+
+msgid "Restart the computer?"
+msgstr "کمپیوټر بیا پیل شي؟"
+
+msgid "Log out?"
+msgstr "غواړئ ووځئ؟"
+
+msgid "By itself in {} s"
+msgstr "په خپله په {} ثانیو کې"
+
+msgid "The programs are closing…"
+msgstr "پروګرامونه تړل کېږي…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "دا لا پرانیستي دي. ښايي داسې څه ولري چې خوندي شوي نه وي."
+
+msgid "Something is still working and asks you to wait."
+msgstr "یو څه لا کار کوي او له تاسو غواړي چې انتظار وکړئ."
+
+msgid "Do it anyway"
+msgstr "بیا هم کول"
+
+msgid "Stay"
+msgstr "پاتې کېدل"
+
+msgid "Restart into the settings of the firmware"
+msgstr "د فرم‌وېر امستنو ته بیا پیلول"
+
+msgid "Restart into {}"
+msgstr "{} ته بیا پیلول"
+
+msgid "Copy a report about this computer"
+msgstr "د دې کمپیوټر راپور کاپي کول"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "هارډوېر او نسخې، د هغو لپاره چې مرسته درسره کوي. نومونه، لړیزې شمېرې یا پتې پکې نشته."
+
+msgid "Copied"
+msgstr "کاپي شو"
+
+msgid "Weak"
+msgstr "کمزوری"
+
+msgid "Fair"
+msgstr "منځنی"
+
+msgid "Good"
+msgstr "ښه"
+
+msgid "Strong"
+msgstr "پیاوړی"
+
+msgid "Touchpad"
+msgstr "ټچ پډ"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "د موږک د شتون پر مهال ټچ پډ بندول"
+
+msgid "Speed of the touchpad"
+msgstr "د ټچ پډ چټکتیا"
+
+msgid "Faster with a quick finger"
+msgstr "په چټکه ګوته ګړندی"
+
+msgid "Page follows the fingers"
+msgstr "پاڼه په ګوتو پسې ځي"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "د ټچ پډ د سکرول چټکتیا"
+
+msgid "Scroll with"
+msgstr "سکرول کول په"
+
+msgid "Two fingers"
+msgstr "دوه ګوتې"
+
+msgid "Edge of the touchpad"
+msgstr "د ټچ پډ څنډه"
+
+msgid "Right click on the touchpad"
+msgstr "پر ټچ پډ ښی کلیک"
+
+msgid "In the corner"
+msgstr "په کونج کې"
+
+msgid "Tap, then hold to drag"
+msgstr "د کشولو لپاره ټک وهل، بیا نیول"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "د ګوتې له پورته کېدو سره کشول دوام کوي"
+
+msgid "Distance before dragging starts"
+msgstr "د کشولو تر پیل مخکې واټن"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "د منځنۍ تڼۍ په نیولو او خوځولو سکرول کول"
+
+msgid "The touchscreen is"
+msgstr "د لمس سکرین دا دی"
+
+msgid "Pen and tablet"
+msgstr "قلم او ټابلېټ"
+
+msgid "The pen writes on"
+msgstr "قلم لیکل کوي پر"
+
+msgid "Tablet for the left hand"
+msgstr "د کیڼ لاس لپاره ټابلېټ"
+
+msgid "Pressure for a thick line"
+msgstr "د پلنې کرښې لپاره فشار"
+
+msgid "Light"
+msgstr "سپک"
+
+msgid "Firm"
+msgstr "کلک"
+
+msgid "Lower button of the pen"
+msgstr "د قلم لاندې تڼۍ"
+
+msgid "Upper button of the pen"
+msgstr "د قلم پورته تڼۍ"
+
+msgid "Middle click"
+msgstr "منځنی کلیک"
+
+msgid "The pen moves like a mouse"
+msgstr "قلم د موږک په شان خوځېږي"
+
+msgid "Speed of the pen as a mouse"
+msgstr "د موږک په توګه د قلم چټکتیا"
+
+msgid "Unused at the left"
+msgstr "په کیڼ لوري کې ناکارول شوی"
+
+msgid "Unused at the top"
+msgstr "په پورته برخه کې ناکارول شوی"
+
+msgid "Width in use"
+msgstr "کارول شوی پلنوالی"
+
+msgid "Height in use"
+msgstr "کارول شوی لوړوالی"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm د پلنوالي یا لوړوالي لپاره د ټابلېټ تر پایه ځي."
+
+msgid "Try the pen here"
+msgstr "قلم دلته وازمویئ"
+
+msgid "Turn the picture with the computer"
+msgstr "انځور له کمپیوټر سره څرخول"
+
+msgid "Brightness follows the room"
+msgstr "روښانتیا د خونې په رڼا پسې ځي"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "په تیاره خونه کې سکرین تیاره کېږي، خو هېڅکله ستاسو له ټاکلې کچې ډېر نه روښانه کېږي."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "د Thunderbolt دې وسیلې ته اجازه ورکوئ؟"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "داسې وسیله د حافظې هر څه لوستلی شي. یوازې هغه څه ته اجازه ورکړئ چې باور پرې لرئ."
+
+msgid "Once"
+msgstr "یو ځل"
+
+msgid "Always"
+msgstr "تل"
+
+msgid "Allowed"
+msgstr "اجازه ورکړل شوې"
+
+msgid "Nothing was plugged in yet"
+msgstr "تر اوسه څه نه دي نښلول شوي"
+
+msgid "Printing"
+msgstr "چاپول کېږي"
+
+msgid "Waiting to print"
+msgstr "د چاپ په انتظار"
+
+msgid "The printer has no paper"
+msgstr "چاپګر کاغذ نه لري"
+
+msgid "Paper is stuck in the printer"
+msgstr "کاغذ په چاپګر کې نښتی دی"
+
+msgid "The printer has no ink"
+msgstr "چاپګر رنګ نه لري"
+
+msgid "The printer is low on ink"
+msgstr "د چاپګر رنګ کم دی"
+
+msgid "The printer is open"
+msgstr "چاپګر خلاص دی"
+
+msgid "The printer does not answer"
+msgstr "چاپګر ځواب نه ورکوي"
+
+msgid "The printer needs you"
+msgstr "چاپګر تاسو ته اړتیا لري"
+
+msgid "The printer is paused"
+msgstr "چاپګر ځنډول شوی دی"
+
+msgid "Graphics cards"
+msgstr "د ګرافیک کارتونه"
+
+msgid "Draws the desktop"
+msgstr "ډیسکټاپ رسموي"
+
+msgid "For games and large programs"
+msgstr "د لوبو او لویو پروګرامونو لپاره"
+
+msgid "Appointments"
+msgstr "ناستې"
+
+msgid "New appointment"
+msgstr "نوې ناسته"
+
+msgid "What is it?"
+msgstr "څه ده؟"
+
+msgid "All day"
+msgstr "ټوله ورځ"
+
+msgid "Begins"
+msgstr "پیل"
+
+msgid "Ends"
+msgstr "پای"
+
+msgid "Nothing planned"
+msgstr "څه پلان شوي نه دي"
+
+msgid "Add"
+msgstr "زیاتول"
+
+msgid "Remind me of appointments"
+msgstr "ناستې مې رایادول"
+
+msgid "How long before"
+msgstr "څومره مخکې"
+
+msgid "Calendars from the web"
+msgstr "له ګورت څخه کلیزونه"
+
+msgid "Address of a calendar"
+msgstr "د کلیز پته"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "په ساعت کې یو ځل لوستل کېږي، خو نه د انرژۍ د سپما پر مهال یا چېرې چې شبکه پیسې غواړي."
+
+msgid "There is no calendar at this address"
+msgstr "په دې پته کې کلیز نشته"
+
+msgid "Folder with calendars"
+msgstr "د کلیزونو پوښۍ"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "هغه دوتنې چې په .ics پای ته رسېږي او هلته ایښودل شوې وي، په کلیز کې ښودل کېږي."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "دا بل ډیسک دی، نو پر هغه هېڅ ړنګ نه شول."
+
+msgid "When not in use"
+msgstr "کله چې نه کارېږي"
+
+msgid "Under a window"
+msgstr "د کړکۍ لاندې"
+
+msgid "Main screen"
+msgstr "اصلي سکرین"
+
+msgid "At the end"
+msgstr "په پای کې"
+
+msgid "Size of the bar"
+msgstr "د پټې کچه"
+
+msgid "Arrange the bar"
+msgstr "پټه اوډل"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "یوه برخه وټاکئ، بیا یې په غشو وخوځوئ یا یې لرې کړئ."
+
+msgid "Screens with the bar"
+msgstr "د پټې لرونکي سکرینونه"
+
+msgid "More bars"
+msgstr "نورې پټې"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "د څنډې د پټې د بدلولو یا هلته د پټې د زیاتولو لپاره یوه څنډه وټاکئ."
+
+msgid "Show the bars of"
+msgstr "د دې سکرین پټې ښودل"
+
+msgid "This screen has its own bars"
+msgstr "دا سکرین خپلې پټې لري"
+
+msgid "Remove this bar"
+msgstr "دا پټه لرې کول"
+
+msgid "As on the first day"
+msgstr "د لومړۍ ورځې په شان"
+
+msgid "Settings of the bar"
+msgstr "د پټې امستنې"
+
+msgid "What goes on now"
+msgstr "څه چې اوس روان دي"
+
+msgid "Network, sound and battery"
+msgstr "شبکه، غږ او بیټرۍ"
+
+msgid "Line"
+msgstr "کرښه"
+
+msgid "Free space"
+msgstr "تش ځای"
+
+msgid "Next month"
+msgstr "بله میاشت"
+
+msgid "Previous month"
+msgstr "مخکینۍ میاشت"
+
+msgid "Play"
+msgstr "غږول"
+
+msgid "Forget this group"
+msgstr "دا ډله هېرول"
+
+msgid "Results"
+msgstr "پایلې"
+
+msgid "Your own color"
+msgstr "ستاسو خپل رنګ"
+
+msgid "Go to the bar"
+msgstr "پټې ته تلل"
+
+msgid "Screen reader"
+msgstr "سکرین لوستونکی"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "د Orca سکرین لوستونکی هغه څه په لوړ غږ لولي چې پر سکرین دي."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "سکرین لوستونکی لا نصب شوی نه دی. مهرباني وکړئ د «orca» کڅوړه نصب کړئ."
+
+msgid "Minimized"
+msgstr "کوچنۍ شوې"
+
+msgid "Extensions"
+msgstr "غځونې"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "هره یوه په یوه بنده خونه کې چلېږي او یوازې هغه څه ترلاسه کوي چې تاسو یې اجازه ورکړئ. که پاتې راشي، ډیسکټاپ دوام کوي."
+
+msgid "It was turned off"
+msgstr "بنده کړل شوه"
+
+msgid "It ended with an error"
+msgstr "له تېروتنې سره پای ته ورسېده"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "بندې خونې ته اړتیا لري، چې دلته شونې نه ده"
+
+msgid "It sent too much at once"
+msgstr "په یوه ځل یې ډېر څه ولېږل"
+
+msgid "What it said could not be understood"
+msgstr "څه چې یې وویل ونه پوهېدل شول"
+
+msgid "It no longer answered"
+msgstr "نور یې ځواب ورنه کړ"
+
+msgid "It used too much of the computer"
+msgstr "د کمپیوټر ډېره برخه یې وکاروله"
+
+msgid "Install from a file"
+msgstr "له دوتنې نصبول"
+
+msgid "Install from a folder"
+msgstr "له پوښۍ نصبول"
+
+msgid "It asks for"
+msgstr "دا غواړي"
+
+msgid "It asks for nothing but to be shown"
+msgstr "له ښودل کېدو پرته هېڅ نه غواړي"
+
+msgid "Use the internet and the home network"
+msgstr "انټرنېټ او د کور شبکه کارول"
+
+msgid "Read the folder"
+msgstr "دا پوښۍ لوستل"
+
+msgid "Put texts into the clipboard"
+msgstr "لیکونه کلیپ‌بورډ ته اچول"
+
+msgid "Start apps and open web pages"
+msgstr "اپونه پیلول او ګورتپاڼې پرانیستل"
+
+msgid "Show messages"
+msgstr "پیغامونه ښودل"
+
+msgid "See what you type into the search"
+msgstr "هغه څه لیدل چې په لټون کې یې لیکئ"
+
+msgid "Read files that you choose for it"
+msgstr "هغه دوتنې لوستل چې تاسو یې ورته ټاکئ"
+
+msgid "Wake up often, which uses the battery"
+msgstr "ډېر ځله ویښېدل، چې بیټرۍ لګوي"
+
+msgid "Things on the desktop"
+msgstr "پر ډیسکټاپ شیان"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "هر چېرې چې غواړئ هلته یې کش کړئ. په کونج کې ټکي ښيي چې هر یو څه کولی شي."
+
+msgid "Clock"
+msgstr "ساعت"
+
+msgid "Photo frame"
+msgstr "د انځور چوکاټ"
+
+msgid "Note"
+msgstr "یادښت"
+
+msgid "Calendar"
+msgstr "کلیز"
+
+msgid "App on the desktop"
+msgstr "پر ډیسکټاپ اپ"
+
+msgid "Lock in place"
+msgstr "په خپل ځای کولپول"
+
+msgid "With hands"
+msgstr "له ستنو سره"
+
+msgid "Choose a folder"
+msgstr "پوښۍ وټاکئ"
+
+msgid "Write something"
+msgstr "یو څه ولیکئ"
+
+msgid "Weather"
+msgstr "هوا"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "د یوه ښار هوا، له Open-Meteo.com څخه. هغه خدمت ښار او ستاسو انټرنېټي پته ویني. د شخصي کارونې لپاره وړیا دی."
+
+msgid "Town"
+msgstr "ښار"
+
+msgid "Degrees Fahrenheit"
+msgstr "د فارنهایټ درجې"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "د دې غځونې په امستنو کې ښار وټاکئ"
+
+msgid "Clear sky"
+msgstr "صاف اسمان"
+
+msgid "Partly cloudy"
+msgstr "لږ ورېځ"
+
+msgid "Cloudy"
+msgstr "ورېځ"
+
+msgid "Fog"
+msgstr "لړه"
+
+msgid "Rain"
+msgstr "باران"
+
+msgid "Snow"
+msgstr "واوره"
+
+msgid "Thunderstorm"
+msgstr "تندر او برېښنا"
+
+msgid "Wind"
+msgstr "باد"
+
+msgid "Humidity"
+msgstr "لندبل"
+
+msgid "Breaks"
+msgstr "دمې"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "درپه یادوي چې ودرېږئ او سترګې له سکرین لرې کړئ"
+
+msgid "Time between breaks"
+msgstr "د دمو ترمنځ وخت"
+
+msgid "Time for a break"
+msgstr "د دمې وخت دی"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "ودرېږئ، ځان وغځوئ او لرې وګورئ."
+
+msgid "I had a break"
+msgstr "دمه مې وکړه"
+
+msgid "World time"
+msgstr "نړیوال وخت"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "په نورو ښارونو کې وخت. لټون یې هم پېژني: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "ښارونه، په کامو سره بېل شوي"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "نوې نسخه ډېر څه غواړي. تر هغه بنده پاتې کېږي چې تاسو یې اجازه ورکړئ."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "دا کمپیوټر بندې خونې نه شي جوړولی، نو یوازې د Plumora غځونې چلېږي. د bubblewrap پروګرام نشته یا د کار اجازه نه لري."
+
+msgid "It was not installed"
+msgstr "نصب نه شو"
+
+msgid "Allow and turn on"
+msgstr "اجازه ورکول او چالانول"
+
+msgid "Turn off"
+msgstr "بندول"
+
+msgid "This link leads out of your visible folders"
+msgstr "دا لینک ستاسو له ښکاره پوښیو بهر ځي"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "لومړی د دې دوتنې نوم بدل کړئ. نوم یې خراب دی"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "په دې نوم بله غځونه لا دمخه دلته ده. له دې ځایه ده:"
+
+msgid "Replace it"
+msgstr "دا پر ځای یې ایښودل"
+
+msgid "Lock screen"
+msgstr "د کولپ سکرین"
+
+msgid "Screensaver"
+msgstr "سکرین ساتونکی"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "هغه مهال راځي چې څوک یوه موده کمپیوټر ونه کاروي. کیلي یا کرسر یې پای ته رسوي."
+
+msgid "Folder with the pictures"
+msgstr "د انځورونو پوښۍ"
+
+msgid "Unlocks without a password within"
+msgstr "بې پټنومه پرانیستل کېږي په"
+
+msgid "Digits"
+msgstr "رقمونه"
+
+msgid "Hands"
+msgstr "ستنې"
+
+msgid "Size of the clock"
+msgstr "د ساعت کچه"
+
+msgid "Clock with seconds"
+msgstr "له ثانیو سره ساعت"
+
+msgid "Date below the clock"
+msgstr "د ساعت لاندې نېټه"
+
+msgid "Note for others"
+msgstr "نورو ته یادښت"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "هر څوک یې د سکرین د کولپ پر مهال لوستلی شي، لکه «په درېیو بجو راځم»."
+
+msgid "Blurred wallpaper"
+msgstr "تت شالید انځور"
+
+msgid "What plays, with its buttons"
+msgstr "څه چې غږېږي، له خپلو تڼیو سره"
+
+msgid "How many messages have come"
+msgstr "څومره پیغامونه راغلي"
+
+msgid "Buttons to sleep and shut down"
+msgstr "د ویده کولو او بندولو تڼۍ"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "د کولپ زوړ سکرین کارول (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "سکرین کولپ نه دی"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "هېڅ د کولپ سکرین پیل نه شو. د کمپیوټر تر پرېښودو مخکې ووځئ."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "د دې ګڼون موده پای ته رسېدلې. له هغه چا وپوښتئ چې د کمپیوټر پالنه کوي."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "پټنوم اوس نه شي کتل کېدای. بیا هڅه وکړئ."
+
+msgid "Switch person"
+msgstr "کس بدلول"
+
+msgid "Press again"
+msgstr "بیا یې کښېکاږئ"
+
+msgid "Mute"
+msgstr "غږ بندول"
+
+msgid "Shuffle"
+msgstr "ګډوډ غږول"
+
+msgid "Repeat"
+msgstr "تکرارول"
+
+msgid "The screen is unlocked"
+msgstr "د سکرین کولپ خلاص دی"
+
+msgid "It did not work: {}"
+msgstr "ونه شول: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "دا بشپړ Undora OS ته اړتیا لري، د «undora» کڅوړه. دلته یوازې د هغه ډیسکټاپ نصب دی."
+
+msgid "Install"
+msgstr "نصبول"
+
+msgid "Installing {} …"
+msgstr "{} نصبول کېږي …"
+
+msgid "{} is ready"
+msgstr "{} چمتو دی"
+
+msgid "There is no network"
+msgstr "شبکه نشته"
+
+msgid "Select the text first, then press the keys again"
+msgstr "لومړی لیک وټاکئ، بیا یو ځل بیا کیلۍ کښېکاږئ"
+
+msgid "Text copied"
+msgstr "لیک کاپي شو"
+
+msgid "Nothing was copied yet"
+msgstr "تر اوسه څه نه دي کاپي شوي"
+
+msgid "No text was found there"
+msgstr "هلته لیک ونه موندل شو"
+
+msgid "Color copied"
+msgstr "رنګ کاپي شو"
+
+msgid "Picture saved and copied"
+msgstr "انځور خوندي او کاپي شو"
+
+msgid "Recording saved"
+msgstr "ثبت خوندي شو"
+
+msgid "Send to a phone"
+msgstr "ټیلیفون ته لېږل"
+
+msgid "Scan this with the camera of the phone"
+msgstr "دا د ټیلیفون په کامره سکن کړئ"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "دواړه باید په یوه شبکه کې وي. یو ځل کار کوي، د 10 دقیقو لپاره."
+
+msgid "“{}” was sent"
+msgstr "«{}» ولېږل شو"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» د Windows پروګرام دی. Undora یې ډېر د Wine په مرسته پرانیستلی شي، چې نږدې 1 GB ته اړتیا لري.\n\nیوازې د هغو خلکو پروګرامونه پرانیزئ چې باور پرې لرئ."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "په {} کې د لیکلو لپاره یو بل پروګرام ته اړتیا ده. نصب شي؟"
+
+msgid "Undora tools"
+msgstr "د Undora وسایل"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "نوی پټنوم وټاکئ. له هغه وروسته سیستم زوړ پټنوم غواړي."
+
+msgid "The password is changed"
+msgstr "پټنوم بدل شو"
+
+msgid "The same again"
+msgstr "هماغه یو ځل بیا"
+
+msgid "The two passwords are not the same"
+msgstr "دواړه پټنومونه یو شان نه دي"
+
+msgid "Continue"
+msgstr "دوام ورکول"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "له انټرنېټ سره اړیکه نشته. کمپیوټر ونښلوئ، بیا هڅه وکړئ."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "ډیسک ډک دی. هغه دوتنې ړنګې کړئ چې نورې نه غواړئ، بیا هڅه وکړئ."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "بل نصبول یا تازه کول لا روان دي. څو دقیقې وروسته بیا هڅه وکړئ."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "ډیسک ونه لوستل شو یا پرې ونه لیکل شول. بیا یې ونښلوئ، بیا یو ځل هڅه وکړئ."
+
+msgid "What the system says"
+msgstr "سیستم څه وايي"
+
+msgid "Choose a password first"
+msgstr "لومړی پټنوم وټاکئ"
+
+msgid "A picture that is there already"
+msgstr "هغه انځور چې لا دمخه شته"
+
+msgid "Take one with the camera"
+msgstr "په کامره یو اخیستل"
+
+msgid "Look into the camera…"
+msgstr "کامرې ته وګورئ…"
+
+msgid "Once more"
+msgstr "یو ځل بیا"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "د «Orca» سکرین لوستونکی هغه څه په لوړ غږ لولي چې پر سکرین دي. لا نصب شوی نه دی. نصب شي؟"
