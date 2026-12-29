@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: hu\n"
 
+msgid "Use this computer from another one"
+msgstr "A számítógép használata egy másikról"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Csatlakozzon titkosításra képes VNC-programmal, például a TigerVNC-vel. Csak olyan hálózaton kapcsolja be, amelyben megbízik."
+
+msgid "Address"
+msgstr "Cím"
+
+msgid "User name"
+msgstr "Felhasználónév"
+
+msgid "New password"
+msgstr "Új jelszó"
+
+msgid "Used from another computer"
+msgstr "Másik számítógépről használják"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Ehhez a „wayvnc” csomag szükséges."
+
+msgid "Calendar server"
+msgstr "Naptárkiszolgáló"
+
+msgid "Address of the server"
+msgstr "A kiszolgáló címe"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloudhoz és más, CalDAV-ot ismerő kiszolgálókhoz. Az új időpontok is kerülhetnek oda, a jelszót pedig a kulcstartója őrzi."
+
+msgid "New appointments go to"
+msgstr "Az új időpontok helye"
+
+msgid "This computer"
+msgstr "Ez a számítógép"
+
+msgid "Change appointment"
+msgstr "Időpont módosítása"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Ezt az időpontot közben máshol módosították."
+
+msgid "Keep mine"
+msgstr "Az enyém megtartása"
+
+msgid "Keep the other one"
+msgstr "A másik megtartása"
+
+msgid "It could not be sent to the server."
+msgstr "Nem sikerült elküldeni a kiszolgálónak."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Hibás a kiszolgáló, a név vagy a jelszó."
+
+msgid "Color profile"
+msgstr "Színprofil"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Az ICC-profil úgy mutatja a színeket ezen a képernyőn, ahogyan kell. A következő bejelentkezéstől érvényes, és HDR-rel együtt nem működik."
+
 msgid "In a row"
 msgstr "Egy sorban"
 
@@ -459,6 +519,9 @@ msgstr "Kuka ürítése 30 nap után"
 
 msgid "Variable refresh rate"
 msgstr "Változó képfrissítés"
+
+msgid "HDR from the next login"
+msgstr "HDR a következő bejelentkezéstől"
 
 msgid "Log me in without a password"
 msgstr "Bejelentkezés jelszó nélkül"
