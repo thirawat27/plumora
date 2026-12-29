@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ne\n"
 
+msgid "Use this computer from another one"
+msgstr "यो कम्प्युटर अर्कोबाट प्रयोग गर्नुहोस्"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC जस्तो इन्क्रिप्ट गर्न सक्ने VNC प्रोग्रामबाट जडान गर्नुहोस्। आफूले विश्वास गर्ने नेटवर्कमा मात्र यो चालु गर्नुहोस्।"
+
+msgid "Address"
+msgstr "ठेगाना"
+
+msgid "User name"
+msgstr "प्रयोगकर्ता नाम"
+
+msgid "New password"
+msgstr "नयाँ पासवर्ड"
+
+msgid "Used from another computer"
+msgstr "अर्को कम्प्युटरबाट प्रयोग हुँदै छ"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "यसका लागि “wayvnc” प्याकेज चाहिन्छ।"
+
+msgid "Calendar server"
+msgstr "पात्रो सर्भर"
+
+msgid "Address of the server"
+msgstr "सर्भरको ठेगाना"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud र CalDAV भएका अन्य सर्भरका लागि। नयाँ भेटघाट पनि त्यहाँ राख्न सकिन्छ, र पासवर्ड तपाईंको किरिङमा राखिन्छ।"
+
+msgid "New appointments go to"
+msgstr "नयाँ भेटघाट राख्ने ठाउँ"
+
+msgid "This computer"
+msgstr "यो कम्प्युटर"
+
+msgid "Change appointment"
+msgstr "भेटघाट बदल्नुहोस्"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "यसबीच यो भेटघाट अन्यत्र बदलिएको छ।"
+
+msgid "Keep mine"
+msgstr "मेरो राख्नुहोस्"
+
+msgid "Keep the other one"
+msgstr "अर्को राख्नुहोस्"
+
+msgid "It could not be sent to the server."
+msgstr "यसलाई सर्भरमा पठाउन सकिएन।"
+
+msgid "The server, the name or the password is wrong."
+msgstr "सर्भर, नाम वा पासवर्ड गलत छ।"
+
+msgid "Color profile"
+msgstr "रङ प्रोफाइल"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC प्रोफाइलले यो स्क्रिनमा रङहरू जस्तो हुनुपर्ने हो त्यस्तै देखाउँछ। यो अर्को लगइनदेखि लागू हुन्छ, र HDR सँगै चल्दैन।"
+
 msgid "In a row"
 msgstr "लहरै"
 
@@ -459,6 +519,9 @@ msgstr "30 दिनपछि रद्दीटोकरीका फाइल 
 
 msgid "Variable refresh rate"
 msgstr "परिवर्तनशील रिफ्रेस दर"
+
+msgid "HDR from the next login"
+msgstr "अर्को लगइनदेखि HDR"
 
 msgid "Log me in without a password"
 msgstr "मलाई पासवर्डबिना लग इन गराउनुहोस्"
