@@ -98,6 +98,7 @@ Name[as]=ষ্ট’ৰ
 Name[bho]=स्टोर
 Name[an]=Botiga
 Name[crh]=Tükân
+Name[dsb]=Wobchod
 Icon=org.gnome.Software
 Exec=gnome-software
 Categories=PackageManager;

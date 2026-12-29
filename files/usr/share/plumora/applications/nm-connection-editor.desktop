@@ -98,6 +98,7 @@ Name[as]=নেটৱৰ্ক
 Name[bho]=नेटवर्क
 Name[an]=Ret
 Name[crh]=Ağ
+Name[dsb]=Seś
 Icon=preferences-system-network
 Exec=nm-connection-editor
 Categories=Settings;Network;

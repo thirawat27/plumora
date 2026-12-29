@@ -98,6 +98,7 @@ Name[as]=টাস্ক মেনেজাৰ
 Name[bho]=टास्क मैनेजर
 Name[an]=Chestor de tareas
 Name[crh]=Vazife idarecisi
+Name[dsb]=Zastojnik nadawkow
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager
 Categories=System;Monitor;

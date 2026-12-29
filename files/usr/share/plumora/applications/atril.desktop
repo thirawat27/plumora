@@ -98,6 +98,7 @@ Name[as]=নথি
 Name[bho]=दस्तावेज
 Name[an]=Documentos
 Name[crh]=Vesiqalar
+Name[dsb]=Dokumenty
 Icon=atril
 Exec=atril
 Categories=Office;Viewer;

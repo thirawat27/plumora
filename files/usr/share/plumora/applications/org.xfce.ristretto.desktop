@@ -98,6 +98,7 @@ Name[as]=ছবি
 Name[bho]=तस्वीर
 Name[an]=Imáchens
 Name[crh]=Resimler
+Name[dsb]=Wobraze
 Icon=org.xfce.ristretto
 Exec=ristretto
 Categories=Graphics;

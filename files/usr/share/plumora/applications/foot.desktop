@@ -98,6 +98,7 @@ Name[as]=টাৰ্মিনেল
 Name[bho]=टर्मिनल
 Name[an]=Terminal
 Name[crh]=Terminal
+Name[dsb]=Terminal
 Icon=foot
 Exec=foot
 Categories=System;TerminalEmulator;

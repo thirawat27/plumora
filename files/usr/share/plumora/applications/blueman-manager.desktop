@@ -98,6 +98,7 @@ Name[as]=ব্লুটুথ ডিভাইচ
 Name[bho]=ब्लूटूथ डिवाइस
 Name[an]=Dispositivos Bluetooth
 Name[crh]=Bluetooth cihazları
+Name[dsb]=Rědy Bluetooth
 Icon=blueman
 Exec=blueman-manager
 Categories=Settings;

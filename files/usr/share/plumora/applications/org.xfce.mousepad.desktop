@@ -98,6 +98,7 @@ Name[as]=পাঠ সম্পাদক
 Name[bho]=टेक्स्ट एडिटर
 Name[an]=Editor de texto
 Name[crh]=Metin muarriri
+Name[dsb]=Tekstowy editor
 Icon=org.xfce.mousepad
 Exec=mousepad
 Categories=TextEditor;

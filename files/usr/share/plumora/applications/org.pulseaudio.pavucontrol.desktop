@@ -98,6 +98,7 @@ Name[as]=শব্দ
 Name[bho]=आवाज
 Name[an]=Soniu
 Name[crh]=Davuş
+Name[dsb]=Zuk
 Icon=multimedia-volume-control
 Exec=pavucontrol
 Categories=Settings;Audio;System;
