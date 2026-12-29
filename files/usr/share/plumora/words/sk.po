@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sk\n"
 
+msgid "Use this computer from another one"
+msgstr "Používať tento počítač z iného"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Pripojte sa programom VNC, ktorý vie šifrovať, napríklad TigerVNC. Zapínajte to iba v sieťach, ktorým dôverujete."
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "User name"
+msgstr "Používateľské meno"
+
+msgid "New password"
+msgstr "Nové heslo"
+
+msgid "Used from another computer"
+msgstr "Používa sa z iného počítača"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Potrebný je na to balík „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Kalendárový server"
+
+msgid "Address of the server"
+msgstr "Adresa servera"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Pre Nextcloud a iné servery s CalDAV. Možno tam ukladať aj nové udalosti a heslo sa uchováva vo vašej kľúčenke."
+
+msgid "New appointments go to"
+msgstr "Nové udalosti ukladať do"
+
+msgid "This computer"
+msgstr "Tento počítač"
+
+msgid "Change appointment"
+msgstr "Zmeniť udalosť"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Táto udalosť bola medzitým zmenená inde."
+
+msgid "Keep mine"
+msgstr "Ponechať moju"
+
+msgid "Keep the other one"
+msgstr "Ponechať tú druhú"
+
+msgid "It could not be sent to the server."
+msgstr "Nepodarilo sa to odoslať na server."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Server, meno alebo heslo je nesprávne."
+
+msgid "Color profile"
+msgstr "Farebný profil"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Profil ICC zobrazuje farby na tejto obrazovke tak, ako majú vyzerať. Platí od ďalšieho prihlásenia a nie spolu s HDR."
+
 msgid "In a row"
 msgstr "V rade"
 
@@ -459,6 +519,9 @@ msgstr "Mazať kôš po 30 dňoch"
 
 msgid "Variable refresh rate"
 msgstr "Premenlivá obnovovacia frekvencia"
+
+msgid "HDR from the next login"
+msgstr "HDR od ďalšieho prihlásenia"
 
 msgid "Log me in without a password"
 msgstr "Prihlasovať bez hesla"
