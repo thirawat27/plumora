@@ -17,6 +17,11 @@ pub(super) use show::{image_of, tidy_images};
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Instant;
 
+/// All that changes the files of extensions stands in one lane: whoever installs one again that was just removed keeps
+/// the new one.
+const CHANGE: &str = "change extensions";
+/// So long the room of one can still have its folder after its end.
+const LEAVES: Duration = Duration::from_millis(1800);
 /// The file with what the person has chosen.
 const KEPT: &str = "extensions";
 /// Whoever fails so often within this time stays off.
@@ -65,6 +70,8 @@ pub struct Extras {
     counter: u64,
     /// Whether they were read already.
     is_there: bool,
+    /// Those whose files are about to go.
+    leaving: BTreeSet<String>,
     /// A word for one that is not known yet: whether it goes on, or away. It can have come a moment ago.
     wished: Option<(String, Option<bool>)>,
     pub(super) popup: Option<Popup>,
@@ -165,7 +172,8 @@ impl Shell {
         });
     }
 
-    fn take_installed(&mut self, all: Vec<Installed>) {
+    fn take_installed(&mut self, mut all: Vec<Installed>) {
+        all.retain(|one| one.is_ours || !self.extras.leaving.contains(&one.id));
         let before = std::mem::replace(&mut self.extras.all, all);
         self.follow_installed(&before);
         let Some((id, wish)) = self.extras.wished.take() else { return };
@@ -288,14 +296,15 @@ impl Shell {
         self.forget_things_of(id);
         self.extras.all.retain(|one| one.id != id);
         self.offer_file_actions();
-        let (id, lane) = (id.to_string(), format!("remove extension {id}"));
+        let (id, due) = (id.to_string(), Instant::now() + LEAVES);
+        self.extras.leaving.insert(id.clone());
         let remove = move || {
             // Its room may still have the folder for a moment.
-            std::thread::sleep(Duration::from_millis(1800));
-            extensions::install::remove(&id)
+            std::thread::sleep(due.saturating_duration_since(Instant::now()));
+            (extensions::install::remove(&id), id)
         };
-        // Each in a lane of its own: what waits in a lane gives way to what comes later.
-        self.worker.ask(&lane, remove, |shell, result| {
+        self.worker.change(CHANGE, remove, |shell, (result, id)| {
+            shell.extras.leaving.remove(&id);
             shell.extras.trouble = result.err();
             shell.read_extras();
         });
@@ -320,7 +329,7 @@ impl Shell {
             let result = extensions::install::install(&source, &language.keys(), agreed.as_ref());
             (source, result)
         };
-        self.worker.change("install extension", install, |shell, (source, result)| match result {
+        self.worker.change(CHANGE, install, |shell, (source, result)| match result {
             Ok(Outcome::IsAnother(clash)) => {
                 shell.extras.trouble = None;
                 shell.show_extensions();

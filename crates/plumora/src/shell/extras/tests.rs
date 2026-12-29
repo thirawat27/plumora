@@ -378,3 +378,26 @@ fn whoever_types_into_another_field_keeps_the_first() {
     assert_eq!(kept.get("large"), Some(&Value::from("Bangkok")));
     assert_eq!(shell.extras.typed.as_ref().map(|(_, name, ..)| name.as_str()), Some("unit"));
 }
+
+#[test]
+fn one_that_was_removed_does_not_come_back_before_its_files_are_gone() {
+    let mut shell = shell("", Vec::new());
+    let there = |shell: &Shell| {
+        shell
+            .extras
+            .all
+            .iter()
+            .map(|one| Installed {
+                manifest: one.manifest.clone(),
+                id: one.id.clone(),
+                folder: one.folder.clone(),
+                is_ours: false,
+            })
+            .collect::<Vec<_>>()
+    };
+    let all = there(&shell);
+    shell.remove_extra(ID);
+    // Something else was removed or installed meanwhile, and all are read again.
+    shell.take_installed(all);
+    assert!(shell.extras.all.is_empty());
+}
