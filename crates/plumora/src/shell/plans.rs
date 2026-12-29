@@ -54,6 +54,8 @@ struct Form {
     is_there: bool,
     /// The one that is changed, if it is not a new one.
     before: Option<Entry>,
+    /// Whether it is on its way. Another form can be there when the answer comes.
+    is_sent: bool,
     trouble: Option<Trouble>,
 }
 
@@ -433,7 +435,7 @@ impl Shell {
     /// Writes what the form says. It stays there until that has worked: nobody writes the same thing twice.
     fn keep_form(&mut self, form: Form, draft: Draft, anew: bool) {
         let before = form.before.clone();
-        self.plans.form = Some(Form { trouble: None, ..form });
+        self.plans.form = Some(Form { trouble: None, is_sent: true, ..form });
         let work = move || match before {
             Some(before) => agenda::change(&before, &draft, anew),
             None => agenda::add(&draft).map(|()| Outcome::Done),
@@ -447,11 +449,12 @@ impl Shell {
                     Some(Trouble::NotSent)
                 }
             };
-            match (trouble, &mut shell.plans.form) {
-                (None, form) => *form = None,
-                (Some(trouble), Some(form)) => form.trouble = Some(trouble),
-                // Somebody has left the form, and does not want it any more.
-                (Some(_), None) => {}
+            // Somebody who has left the form does not want it any more, and can be in the next one.
+            if let Some(form) = shell.plans.form.as_mut().filter(|form| form.is_sent) {
+                (form.trouble, form.is_sent) = (trouble, false);
+                if trouble.is_none() {
+                    shell.plans.form = None;
+                }
             }
             shell.read_agenda();
         });
