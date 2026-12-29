@@ -127,6 +127,8 @@ that Plumora has made; "New password" makes another one, and the old one no long
 - A sign on the bar shows that somebody is connected, and a click on it leads to the page. If Plumora can no longer see who is
   connected, it ends that.
 - The lock screen stays locked for them too, until somebody types the password of the account.
+- The first time, the other program asks whether the key or the certificate is the right one, because Plumora has made both itself.
+  Say yes only in a network that you trust; after that it warns if another computer answers in the place of this one.
 - Do not open the port 5900 to the internet. For use from outside, a VPN is the way.
 
 This needs `wayvnc` and `openssl`.
