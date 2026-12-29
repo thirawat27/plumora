@@ -2,7 +2,7 @@
 # Makes the package sources out of the packages of a release: make-sources.sh <packages> <folder> [address]
 # Every list in them is signed with the only secret key that gpg has here, or that PLUMORA_KEY names. What apt, dnf,
 # zypper and pacman install is in a list with its sum, so that nobody between can change it.
-# It needs apt-ftparchive, createrepo_c, repo-add and gpg.
+# It needs apt-ftparchive, createrepo_c, repo-add with bsdtar, and gpg.
 set -eu
 [ $# -ge 2 ] || { sed -n 's/^# //p' "$0" >&2; exit 2; }
 packages=$(cd "$1" && pwd)

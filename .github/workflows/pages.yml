@@ -49,7 +49,7 @@ jobs:
         run: |
           [ -n "$KEY" ] || { echo "::notice::there is no PACKAGE_KEY, so the page has no package sources"; exit 0; }
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends apt-utils createrepo-c pacman-package-manager
+          sudo apt-get install -y --no-install-recommends apt-utils createrepo-c libarchive-tools makepkg pacman-package-manager rpm-common
           export GNUPGHOME="$RUNNER_TEMP/keys"
           mkdir -m 700 "$GNUPGHOME"
           trap 'gpgconf --kill gpg-agent; rm -rf "$GNUPGHOME"' EXIT
