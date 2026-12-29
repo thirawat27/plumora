@@ -115,6 +115,8 @@ impl Shell {
             Row::Thunder(index) => self.show_thunder(ui, place, index),
             Row::WebCalendar(index) => self.show_web_calendar(ui, place, index),
             Row::NewCalendar => self.add_calendar(ui, place),
+            Row::CalendarServer(field) => self.show_server_field(ui, place, field),
+            Row::OwnServer => self.show_server(ui, place),
             Row::CalendarFolder => self.show_calendar_folder(ui, place),
             Row::Keep(seconds) => self.ask_to_keep(ui, place, number, seconds),
             Row::Sign(index, name, wanted) => {

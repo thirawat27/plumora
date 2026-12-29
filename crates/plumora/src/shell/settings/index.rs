@@ -167,7 +167,7 @@ const BESIDE: [(Page, &[Word]); 26] = [
         Page::Look,
         &[Word::LightMode, Word::DarkMode, Word::Reset, Word::AddTheme, Word::SaveLook, Word::TakeLook],
     ),
-    (Page::Calendar, &[Word::WebCalendars, Word::CalendarFiles, Word::NewAppointment]),
+    (Page::Calendar, &[Word::WebCalendars, Word::CalendarServer, Word::CalendarFiles, Word::NewAppointment]),
     (Page::Accessibility, &[Word::Scale, Word::ScreenKeys]),
     (
         Page::Display,

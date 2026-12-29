@@ -88,6 +88,17 @@ impl Shell {
                 });
                 std::iter::once(none).chain(all).collect()
             }
+            Act::NewOnesGoTo => {
+                let server = self.plans.server.as_ref();
+                let target = server.and_then(|server| server.target.as_ref());
+                let here = Choice::new(self.name(Word::ThisComputer), target.is_none());
+                let all = server.into_iter().flat_map(|server| server.calendars.iter());
+                let all = all.filter(|one| one.can_write).map(|one| {
+                    Choice::new(one.name.clone(), target == Some(&one.address))
+                        .with(Look::None, crate::agenda::host(&one.address))
+                });
+                std::iter::once(here).chain(all).collect()
+            }
             Act::TouchScreen | Act::PenScreen => {
                 let screens = self.screens_for(act).into_iter();
                 screens

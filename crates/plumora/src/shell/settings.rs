@@ -205,6 +205,7 @@ pub enum Act {
     UseScreen,
     Mode,
     ColorProfile,
+    NewOnesGoTo,
     Scale,
     Turn,
     Order,
@@ -450,6 +451,9 @@ enum Row {
     /// A calendar from the net, and a field for the next one.
     WebCalendar(usize),
     NewCalendar,
+    /// What a server has to know, by the place of the field, and one that is there.
+    CalendarServer(usize),
+    OwnServer,
     /// The way to the folder with calendars.
     CalendarFolder,
     /// A question that waits for an answer.
@@ -537,6 +541,9 @@ pub(super) struct Settings {
     /// The address of a calendar that somebody types, and whether the last one was none.
     address: String,
     has_failed: bool,
+    /// The address, the name and the password of a server for calendars, while somebody writes them.
+    server: [String; 3],
+    has_no_server: bool,
     /// What somebody has drawn to try a pen.
     strokes: Vec<Vec<Vec2>>,
     idle: [system::Idle; 2],
@@ -776,6 +783,7 @@ impl Shell {
         self.name(match act {
             Act::Mode => Word::Resolution,
             Act::ColorProfile => Word::ColorProfile,
+            Act::NewOnesGoTo => Word::NewOnesGoTo,
             Act::Output => Word::PlayOn,
             Act::Input => Word::ListenWith,
             Act::Zone => Word::TimeZone,
@@ -808,6 +816,8 @@ impl Shell {
         self.settings.scale = None;
         self.settings.strokes.clear();
         self.settings.address.clear();
+        // A password does not wait here for somebody else.
+        self.settings.server = Default::default();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
         self.settings.has_begun = false;

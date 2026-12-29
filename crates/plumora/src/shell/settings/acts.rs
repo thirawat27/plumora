@@ -178,6 +178,7 @@ impl Shell {
             }
             Act::UseScreen => self.change_screen(|screen| screen.on = !screen.on),
             Act::Mode => self.change_screen(|screen| screen.mode = screen.modes.get(index).copied()),
+            Act::NewOnesGoTo => self.choose_target(index),
             Act::ColorProfile => self.choose_profile(index.checked_sub(1)),
             Act::Turn => self.change_screen(|screen| screen.turn = index),
             Act::Order => self.move_screen(index),

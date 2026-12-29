@@ -113,11 +113,94 @@ impl Shell {
             rows.push(Row::Fact(self.name(Word::NoCalendar), String::new()));
         }
         card(rows, Some(Word::WebCalendarsNote));
+        let mut rows = match &self.plans.server {
+            None => (0..3).map(Row::CalendarServer).collect(),
+            Some(server) => {
+                let target = server.calendars.iter().find(|one| server.target.as_ref() == Some(&one.address));
+                let target = target.map_or_else(|| self.name(Word::ThisComputer), |one| one.name.clone());
+                vec![Row::OwnServer, Row::List(self.name(Word::NewOnesGoTo), target, Act::NewOnesGoTo)]
+            }
+        };
+        if self.settings.has_no_server {
+            rows.push(Row::Fact(self.name(Word::NoServer), String::new()));
+        }
+        rows.insert(0, Row::Heading(Word::CalendarServer));
+        card(rows, Some(Word::CalendarServerNote));
         card(vec![Row::CalendarFolder], Some(Word::CalendarFilesNote));
     }
 
+    /// The address, the name and the password. The button stands beside the last one.
+    pub(super) fn show_server_field(&mut self, ui: &mut Ui, row: Rect, field: usize) {
+        let is_busy = self.worker.is_busy("calendar server");
+        let (word, icon) = [
+            (Word::ServerAddress, icons::LINK),
+            (Word::UserName, icons::USER),
+            (Word::Password, icons::LOCK),
+        ][field];
+        let hint = self.say(word);
+        let is_last = field == 2;
+        let end = if is_last { 142.0 } else { 28.0 };
+        let place = self.turn(row, rect(row.min.x + 14.0, row.min.y + 7.0, row.width() - end, 38.0));
+        let mut is_done = false;
+        ui.at(Id::new(("calendar server", field)), place, |ui| {
+            let widget = TextField::new(hint, &mut self.settings.server[field]).icon(icon).max_length(500);
+            let widget = widget.width(place.width());
+            is_done = ui.add(if is_last { widget.password() } else { widget }).submitted(ui);
+        });
+        if !is_last {
+            return;
+        }
+        let end = self.turn(row, rect(row.max.x - 114.0, row.min.y + 10.0, 100.0, row.height() - 20.0));
+        let word = if is_busy { Word::Checking } else { Word::AddIt };
+        let is_full = self.settings.server.iter().all(|text| !text.trim().is_empty());
+        is_done |= self.one_of(ui, end, "add server", &[(self.name(word), is_full && !is_busy)]).is_some();
+        if !is_done || is_busy || !is_full {
+            return;
+        }
+        let [address, name, password] = self.settings.server.clone();
+        self.settings.has_no_server = false;
+        self.worker.change(
+            "calendar server",
+            move || crate::agenda::server::add(&address, &name, &password),
+            |shell, done| {
+                shell.settings.has_no_server = done.is_err();
+                match done {
+                    Ok(()) => shell.settings.server = Default::default(),
+                    Err(error) => eprintln!("the server was not added: {error}"),
+                }
+                shell.read_agenda();
+            },
+        );
+    }
+
+    pub(super) fn show_server(&mut self, ui: &mut Ui, row: Rect) {
+        let Some(server) = &self.plans.server else { return };
+        let name = format!("{} · {}", crate::agenda::host(&server.address), server.name);
+        let text = self.turn(row, rect(row.min.x + 16.0, row.min.y, row.width() - 150.0, row.height()));
+        let color = ui.surface.text();
+        self.write(ui, text, &name, TextStyle::new(13.5).max_lines(1), color);
+        let end = self.turn(row, rect(row.max.x - 114.0, row.min.y + 10.0, 100.0, row.height() - 20.0));
+        if self.one_of(ui, end, "remove server", &[(self.name(Word::Remove), false)]).is_some() {
+            self.worker.change("calendar server", crate::agenda::server::remove, |shell, done| {
+                if let Err(error) = done {
+                    eprintln!("something of the server stays: {error}");
+                }
+                shell.read_agenda();
+            });
+        }
+    }
+
+    pub(super) fn choose_target(&mut self, index: usize) {
+        let Some(server) = &mut self.plans.server else { return };
+        let mut all = server.calendars.iter().filter(|one| one.can_write);
+        let target = index.checked_sub(1).and_then(|index| all.nth(index)).map(|one| one.address.clone());
+        server.target.clone_from(&target);
+        self.settings.listed = None;
+        self.worker.change("calendar server", || crate::agenda::server::choose_target(target), |_, ()| {});
+    }
+
     pub(super) fn read_calendars(&mut self) {
-        self.settings.has_failed = false;
+        (self.settings.has_failed, self.settings.has_no_server) = (false, false);
         self.read_agenda();
     }
 
