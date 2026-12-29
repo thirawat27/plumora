@@ -107,6 +107,7 @@ impl Shell {
                 let ask = move || there.then(|| is_running("kdeconnectd"));
                 return asked(self, page, ask, |shell, phones| shell.settings.phones = phones);
             }
+            Page::Remote => self.read_afar(),
             Page::Power => {
                 let on_battery = self.is_on_battery();
                 let own = &mut self.settings;

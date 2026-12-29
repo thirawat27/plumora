@@ -60,6 +60,7 @@ pub(super) const SECTIONS: [Section; 3] = [
             (Page::Keys, "shortcuts", Word::KeysPage),
             (Page::Connections, "network", Word::Connections),
             (Page::Phones, "phone", Word::Phones),
+            (Page::Remote, "display", Word::Remote),
             (Page::Thunderbolt, "thunderbolt", Word::Thunderbolt),
             (Page::Power, "energy", Word::Power),
         ],
@@ -87,7 +88,7 @@ pub(super) const SECTIONS: [Section; 3] = [
 
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
-pub(super) const BELOW: [(Page, Page); 15] = [
+pub(super) const BELOW: [(Page, Page); 16] = [
     (Page::BarParts, Page::Bar),
     (Page::Things, Page::Desk),
     (Page::Titles, Page::Windows),
@@ -99,6 +100,7 @@ pub(super) const BELOW: [(Page, Page); 15] = [
     (Page::Thunderbolt, Page::Connections),
     (Page::Calendar, Page::Time),
     (Page::Phones, Page::Connections),
+    (Page::Remote, Page::Connections),
     (Page::OpensWith, Page::Apps),
     (Page::Startup, Page::Apps),
     (Page::Resources, Page::Storage),
@@ -125,7 +127,7 @@ const OF_THE_SYSTEM: [Word; 15] = [
 ];
 
 /// What a page has beside the settings of the tables, for the search.
-const BESIDE: [(Page, &[Word]); 25] = [
+const BESIDE: [(Page, &[Word]); 26] = [
     (
         Page::BarParts,
         &[
@@ -188,6 +190,7 @@ const BESIDE: [(Page, &[Word]); 25] = [
         &[Word::Network, Word::WiFi, Word::Vpn, Word::Hotspot, Word::Bluetooth, Word::Printers],
     ),
     (Page::Phones, &[Word::ConnectDevices, Word::PairAndSend]),
+    (Page::Remote, &[Word::NewPassword]),
     (
         Page::Power,
         &[

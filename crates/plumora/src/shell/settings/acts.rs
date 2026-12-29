@@ -207,6 +207,8 @@ impl Shell {
             Act::Opener(kind) => self.choose_opener(kind, index),
             Act::PluggedIn(sort) => self.choose_plugged(sort, index),
             Act::Phones => self.connect_phones(self.settings.phones != Some(true)),
+            Act::Remote => self.turn_afar(),
+            Act::NewRemotePassword => self.open_door(true),
             Act::AutoTime => {
                 let on = !self.settings.auto_time;
                 self.ask_right(&["timedatectl", "set-ntp", if on { "true" } else { "false" }]);

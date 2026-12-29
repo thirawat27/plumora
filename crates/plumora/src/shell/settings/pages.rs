@@ -124,6 +124,7 @@ impl Shell {
             Page::Keyboard => self.keyboard_page(&mut card),
             Page::Connections => self.connections_page(&mut card),
             Page::Phones => self.phones_page(&mut card),
+            Page::Remote => self.remote_page(&mut card),
             Page::Thunderbolt => self.thunder_page(&mut card),
             Page::Power => self.power_page(&mut card),
             Page::Apps => self.apps_page(&mut card),
@@ -463,7 +464,7 @@ impl Shell {
     fn connections_page(&self, card: Add) {
         card(vec![Row::Networks(self.networks_height())], None);
         card(vec![Row::Door(0), Row::Door(1), Row::Door(3)], None);
-        card(vec![Row::Below(Page::Phones), Row::Below(Page::Thunderbolt)], None);
+        card(vec![Row::Below(Page::Phones), Row::Below(Page::Remote), Row::Below(Page::Thunderbolt)], None);
     }
 
     fn phones_page(&self, card: Add) {
@@ -473,6 +474,23 @@ impl Shell {
             rows.push(Row::Door(13));
         }
         card(rows, Some(Word::PhonesNote));
+    }
+
+    fn remote_page(&self, card: Add) {
+        if !self.afar.is_there {
+            return card(vec![Row::Fact(self.name(Word::NeedsWayvnc), String::new())], None);
+        }
+        card(vec![Row::Switch(Word::Remote, self.afar.is_on, Act::Remote)], Some(Word::RemoteNote));
+        if let Some(door) = &self.afar.door {
+            let fact = |word: Word, text: &str| Row::Fact(self.name(word), text.to_string());
+            let mut rows = vec![
+                fact(Word::Address, &door.address),
+                fact(Word::UserName, &door.name),
+                fact(Word::Password, &door.password),
+            ];
+            rows.push(Row::Ask(Word::NewPassword, String::new(), Act::NewRemotePassword));
+            card(rows, None);
+        }
     }
 
     fn power_page(&self, card: Add) {
@@ -765,6 +783,7 @@ mod tests {
     fn all_rows(whole: bool) -> Vec<Row> {
         let mut shell = Shell { language: Language::new(0), whole, ..Default::default() };
         shell.settings.phones = Some(true);
+        (shell.afar.is_there, shell.afar.door) = (true, Some(Default::default()));
         shell.settings.ai = true;
         shell.can_type = true;
         shell.style.picture = Some("/a.png".into());
