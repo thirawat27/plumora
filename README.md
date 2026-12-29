@@ -87,7 +87,7 @@ All pictures are of the running desktop, in English unless they say something el
   held while you prepare the next window.
 - Text typed in the wrong keyboard layout is repaired with one shortcut.
 - The bar, the menu, the panel, the lock and the settings are one program, written in Rust, so they look and behave alike.
-- It speaks 62 languages. 48 of them were translated by a machine, and [every correction is welcome](docs/desktop.md#languages).
+- It speaks 128 languages. 114 of them were translated by a machine, and [every correction is welcome](docs/desktop.md#languages).
 - It stands beside the desktops that are there already, and changes nothing for them.
 
 What it does not have yet, and what is left out on purpose, is in [the plan](docs/ROADMAP.md).
