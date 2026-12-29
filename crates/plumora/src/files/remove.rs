@@ -16,9 +16,15 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 /// tells the others about its locks.
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
+/// So many folders are open at once. A program may not have many, and a path can be deeper than that.
+const OPEN: usize = 64;
+
 /// A folder of which the rest still has to go.
 struct Level {
-    folder: OwnedFd,
+    /// Without it the way back leads there from the one below.
+    folder: Option<OwnedFd>,
+    /// The numbers of the folder and of its disk.
+    id: (u64, u64),
     path: PathBuf,
     inside: Vec<OsString>,
     /// Whether there is something in it that stays.
@@ -43,29 +49,30 @@ fn remove_all(path: &Path, is_copy: bool, failures: &mut Vec<Failure>) -> Result
     };
     let folder = sys::open(above, OFlags::PATH | OFlags::DIRECTORY | OFlags::CLOEXEC, Mode::empty())?;
     let place = place_of(&folder)?;
-    let mut levels =
-        vec![Level { folder, path: above.to_path_buf(), inside: vec![name.to_owned()], is_kept: false }];
+    let mut levels = vec![Level::new(folder, above.to_path_buf(), vec![name.to_owned()])?];
     while let Some(level) = levels.last_mut() {
         let Some(name) = level.inside.pop() else {
             let done = levels.pop().filter(|_| !levels.is_empty());
             let (Some(done), Some(level)) = (done, levels.last_mut()) else { break };
             level.is_kept |= done.is_kept;
+            let above = level.back_from(&done)?;
             if !done.is_kept {
                 let name = done.path.file_name().unwrap_or_default();
-                is_gone(sys::unlinkat(&level.folder, name, AtFlags::REMOVEDIR))?;
+                is_gone(sys::unlinkat(above, name, AtFlags::REMOVEDIR))?;
             }
             continue;
         };
-        let data = match sys::statat(&level.folder, &name, AtFlags::SYMLINK_NOFOLLOW) {
+        let above = level.folder.as_ref().ok_or(ErrorKind::ResourceBusy)?;
+        let data = match sys::statat(above, &name, AtFlags::SYMLINK_NOFOLLOW) {
             Err(Errno::NOENT) => continue,
             data => data?,
         };
         if FileType::from_raw_mode(data.st_mode) != FileType::Directory {
-            is_gone(sys::unlinkat(&level.folder, &name, AtFlags::empty()))?;
+            is_gone(sys::unlinkat(above, &name, AtFlags::empty()))?;
             continue;
         }
         let flags = OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
-        let folder = sys::openat(&level.folder, &name, flags, Mode::empty())?;
+        let folder = sys::openat(above, &name, flags, Mode::empty())?;
         let path = level.path.join(&name);
         // Asked of what is open: that stays the same, whatever is mounted there now.
         if place_of(&folder)? != place {
@@ -77,9 +84,37 @@ fn remove_all(path: &Path, is_copy: bool, failures: &mut Vec<Failure>) -> Result
             sys::fchmod(&folder, Mode::RWXU)?;
         }
         let inside = names_of(&folder)?;
-        levels.push(Level { folder, path, inside, is_kept: false });
+        levels.push(Level::new(folder, path, inside)?);
+        if let Some(far) = levels.len().checked_sub(OPEN + 1) {
+            levels[far].folder = None;
+        }
     }
     Ok(())
+}
+
+impl Level {
+    fn new(folder: OwnedFd, path: PathBuf, inside: Vec<OsString>) -> Result<Self> {
+        Ok(Self { id: id_of(&folder)?, folder: Some(folder), path, inside, is_kept: false })
+    }
+
+    /// Opens it again from one that was in it. That one can stand somewhere else by now, where nothing may go.
+    fn back_from(&mut self, below: &Self) -> Result<&OwnedFd> {
+        if self.folder.is_none() {
+            let below = below.folder.as_ref().ok_or(ErrorKind::ResourceBusy)?;
+            let folder =
+                sys::openat(below, "..", OFlags::PATH | OFlags::DIRECTORY | OFlags::CLOEXEC, Mode::empty())?;
+            if id_of(&folder)? != self.id {
+                return Err(ErrorKind::ResourceBusy.into());
+            }
+            self.folder = Some(folder);
+        }
+        self.folder.as_ref().ok_or_else(|| ErrorKind::ResourceBusy.into())
+    }
+}
+
+fn id_of(folder: &OwnedFd) -> Result<(u64, u64)> {
+    let data = sys::fstat(folder)?;
+    Ok((data.st_dev, data.st_ino))
 }
 
 fn is_gone(result: rustix::io::Result<()>) -> Result<()> {
