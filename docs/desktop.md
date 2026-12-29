@@ -222,6 +222,9 @@ all of them: what you press acts on the screen with the pointer, and the others 
   or shows the same on both. A new resolution goes back by itself after 15 seconds unless you keep it.
 - **A screen with fine dots**, such as one with 4K on a laptop, gets larger texts by itself, from its size and its
   resolution. What you choose under "Scale" stays.
+- **A color profile** (ICC) makes the colors of a screen right, if somebody has measured it. "Display" lists the profiles that are
+  in `~/.local/share/icc`, `~/.local/share/color/icc`, `/usr/share/color/icc`, `/usr/local/share/color/icc` and
+  `/var/lib/color/icc`. It needs a graphics card with Vulkan, and does not work together with HDR.
 - For the same workspace on all screens, turn off "Each screen has its own workspaces".
 
 ## The lock screen
@@ -346,8 +349,8 @@ firewall, is there [only on Undora OS](plumora.md#how-the-desktop-knows-that-the
 | Corners and gestures | What the corners of the screen, fingers on the touchpad and the edges of a touchscreen do |
 | Notifications | "Do not disturb", also from one time to another, while others see the screen and while a program fills it; how long a message stays and in which corner; the numbers on the bar; and for each program that has sent something: whether it may, only in the list, its sound, its text on the lock screen, and whether it comes through "Do not disturb". The way back to `mako` |
 | Accessibility | The screen reader, the size of text and pointer, a magnifier (Super+Plus and Super+Minus), a keyboard on the screen, more contrast, animations, and help with keys, pointer and sounds |
-| Language | The desktop in 62 languages, and on Undora OS every other language of Debian for the programs, the dates and the keyboard |
-| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, HDR on screens that can show it, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
+| Language | The desktop in 128 languages, and every other language of the computer, on Undora OS all of Debian, for the programs, the dates and the keyboard |
+| Display | Resolution, scale, rotation, order, the same picture on both, brightness, night light with its warmth, by itself in the evening, a variable refresh rate, HDR on screens that can show it, a color profile, the screen of a touchscreen, turning with the computer, brightness that follows the light of the room |
 | Volume | The volume, also up to 150 %, the balance, where sound plays and through which connector, a test of each speaker, the microphone and how loud it is now, how a device works, such as a headset with or without its microphone, volume and output of each program, and a sound for each event: the usual one, none, or a file |
 | Mouse and touchpad | Any color and size for the pointer, or the shape of others, its speed and whether it goes faster when moved quickly, the speed of the wheel, the time of a double click, left hand, both buttons as the middle one, how far something is dragged before it moves, the direction of scrolling, scrolling with a held button |
 | Touchpad | Off, also only while there is a mouse; speed, tapping and dragging, scrolling with two fingers or at the edge, how a click is counted, rest while typing |
