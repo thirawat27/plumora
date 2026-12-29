@@ -124,7 +124,7 @@ impl Shell {
         if self.settings.has_no_server {
             rows.push(Row::Fact(self.name(Word::NoServer), String::new()));
         }
-        rows.insert(0, Row::Heading(Word::CalendarServer));
+        card(vec![Row::Heading(Word::CalendarServer)], None);
         card(rows, Some(Word::CalendarServerNote));
         card(vec![Row::CalendarFolder], Some(Word::CalendarFilesNote));
     }
