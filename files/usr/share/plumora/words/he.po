@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: he\n"
 
+msgid "Use this computer from another one"
+msgstr "שימוש במחשב הזה ממחשב אחר"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "יש להתחבר עם תוכנת VNC שיודעת להצפין, כמו TigerVNC. יש להפעיל את זה רק ברשתות מהימנות."
+
+msgid "Address"
+msgstr "כתובת"
+
+msgid "User name"
+msgstr "שם משתמש"
+
+msgid "New password"
+msgstr "סיסמה חדשה"
+
+msgid "Used from another computer"
+msgstr "בשימוש ממחשב אחר"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "לשם כך נדרשת החבילה „wayvnc”."
+
+msgid "Calendar server"
+msgstr "שרת לוח שנה"
+
+msgid "Address of the server"
+msgstr "כתובת השרת"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "עבור Nextcloud ושרתים אחרים עם CalDAV. גם פגישות חדשות יכולות להישמר שם, והסיסמה נשמרת במחזיק המפתחות שלך."
+
+msgid "New appointments go to"
+msgstr "פגישות חדשות נשמרות ב־"
+
+msgid "This computer"
+msgstr "המחשב הזה"
+
+msgid "Change appointment"
+msgstr "שינוי פגישה"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "בינתיים הפגישה הזאת השתנתה במקום אחר."
+
+msgid "Keep mine"
+msgstr "להשאיר את שלי"
+
+msgid "Keep the other one"
+msgstr "להשאיר את האחרת"
+
+msgid "It could not be sent to the server."
+msgstr "לא ניתן היה לשלוח לשרת."
+
+msgid "The server, the name or the password is wrong."
+msgstr "השרת, השם או הסיסמה שגויים."
+
+msgid "Color profile"
+msgstr "פרופיל צבע"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "פרופיל ICC מציג את הצבעים במסך הזה כפי שהם אמורים להיראות. הוא חל החל מהכניסה הבאה, ולא יחד עם HDR."
+
 msgid "In a row"
 msgstr "בשורה"
 
@@ -459,6 +519,9 @@ msgstr "מחיקת האשפה אחרי 30 יום"
 
 msgid "Variable refresh rate"
 msgstr "קצב רענון משתנה"
+
+msgid "HDR from the next login"
+msgstr "HDR החל מהכניסה הבאה"
 
 msgid "Log me in without a password"
 msgstr "כניסה בלי סיסמה"
