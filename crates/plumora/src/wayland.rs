@@ -361,6 +361,23 @@ fn give_back() {
 }
 
 impl Desktop {
+    /// Memory with pixels in it, which the compositor reads. It is destroyed when the compositor gives it back.
+    fn buffer_of(
+        &self,
+        pixels: &[u8],
+        (width, height): (i32, i32),
+        format: wl_shm::Format,
+        handle: &QueueHandle<Self>,
+    ) -> std::io::Result<wl_buffer::WlBuffer> {
+        const BYTES: i32 = 4;
+        let file = std::fs::File::from(memfd_create("plumora-pixels", MemfdFlags::CLOEXEC)?);
+        file.write_all_at(pixels, 0)?;
+        let pool = self.memory.create_pool(file.as_fd(), width * height * BYTES, handle, ());
+        let buffer = pool.create_buffer(0, width, height, width * BYTES, format, handle, ());
+        pool.destroy();
+        Ok(buffer)
+    }
+
     fn new(
         shell: Shell,
         connection: &Connection,

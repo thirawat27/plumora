@@ -349,12 +349,8 @@ impl Desktop {
         let Some(pane) = self.panes.iter().find(|pane| pane.spot == spot) else { return Ok(()) };
         // The compositor takes only a picture that fits its scale.
         pane.surface.set_buffer_scale(pane.scale);
-        let file = std::fs::File::from(memfd_create("undora-wallpaper", MemfdFlags::CLOEXEC)?);
-        file.write_all_at(pixels, 0)?;
         let (width, height) = (size.0 as i32, size.1 as i32);
-        let pool = self.memory.create_pool(file.as_fd(), width * height * 4, handle, ());
-        let buffer = pool.create_buffer(0, width, height, width * 4, wl_shm::Format::Xrgb8888, handle, ());
-        pool.destroy();
+        let buffer = self.buffer_of(pixels, (width, height), wl_shm::Format::Xrgb8888, handle)?;
         pane.surface.attach(Some(&buffer), 0, 0);
         pane.surface.damage_buffer(0, 0, width, height);
         pane.surface.commit();
