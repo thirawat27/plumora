@@ -179,7 +179,9 @@ impl Shell {
     fn follow_installed(&mut self, before: &[Installed]) {
         let own = &mut self.extras;
         let there: BTreeSet<String> = own.all.iter().map(|one| one.id.clone()).collect();
-        let gone: Vec<String> = own.running.keys().filter(|id| !there.contains(*id)).cloned().collect();
+        // One that has failed only waits, and one that has done its work only shows something.
+        let known = own.running.keys().chain(own.again.keys()).chain(own.shown.keys());
+        let gone: BTreeSet<String> = known.filter(|id| !there.contains(*id)).cloned().collect();
         for id in gone {
             self.stop_extra(&id);
         }

@@ -356,3 +356,12 @@ fn one_that_has_just_come_can_be_removed() {
     assert!(shell.extras.all.is_empty());
     assert!(!shell.extras.choices.contains_key(ID));
 }
+
+#[test]
+fn nobody_waits_for_an_extension_that_has_gone() {
+    let mut shell = shell("", Vec::new());
+    let before = std::mem::take(&mut shell.extras.all);
+    shell.extras.again.insert(ID.to_string(), Instant::now());
+    shell.follow_installed(&before);
+    assert!(shell.extras.again.is_empty() && shell.extras.shown.is_empty() && shell.extras_due().is_none());
+}
