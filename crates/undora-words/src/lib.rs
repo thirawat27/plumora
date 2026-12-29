@@ -65,6 +65,13 @@ fn names(locale: &str) -> Vec<String> {
     if let Some((_, script @ ("latin" | "cyrillic" | "devanagari" | "arabic"))) = locale.split_once('@') {
         return vec![format!("{language}@{script}")];
     }
+    // Some have two names, and one file.
+    let place = match (place, language) {
+        ("cmn_TW", _) => "zh_TW",
+        (_, "tl") => "fil",
+        _ => place,
+    };
+    let language = place.split('_').next().unwrap_or_default();
     let mut names = vec![place.to_string(), language.to_string()];
     names.dedup();
     names
@@ -195,6 +202,8 @@ msgstr "pliki"
         assert_eq!(names("sr_RS@latin"), ["sr@latin"]);
         assert_eq!(names("ca_ES.UTF-8@valencia"), ["ca_ES", "ca"]);
         assert_eq!(names("he"), ["he"]);
+        assert_eq!(names("tl_PH.UTF-8"), ["fil"]);
+        assert_eq!(names("cmn_TW.UTF-8"), ["zh_TW", "zh"]);
         assert!(names("").is_empty() && names("a/b").is_empty());
     }
 }
