@@ -3,6 +3,23 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## Unreleased
+
+- **128 languages** instead of 62. The 66 new ones were translated by a machine, like the 48 before them. Every language that is set up
+  on the computer can be chosen now, on every distribution and not only on Undora OS
+- **HDR** for screens that can show it, under "Display"
+- **A color profile** (ICC) for each screen, under "Display"
+- **Use from another computer**, under "Connections": encrypted, with a password of its own, off at first, and with a sign on the bar
+  while somebody is connected. It needs `wayvnc`
+- **A calendar server**, such as Nextcloud: its appointments are read, and new ones and changes are written there. Nothing is deleted on
+  it. If somebody else has changed the same one, you choose which stays. The password is kept in the keyring
+- A click on an appointment changes it
+- **Windows come back to their place**, size and workspace when the apps of the last time open again
+- **Package sources** for apt, dnf, zypper and pacman with signed lists, so that new versions come with all other updates. They begin
+  with the first release for which the owner has set the key
+- The packages of Fedora and openSUSE bring the letters of Ethiopia and Odisha
+- All libraries are the newest ones
+
 ## 0.2.2
 
 - Lock screen: an accent was typed twice into the password when Shift came after it. A password that nobody finished is forgotten
