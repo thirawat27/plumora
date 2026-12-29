@@ -196,8 +196,8 @@ It is applied after labwc.patch. Part of Plumora, under the license of labwc (GP
 +			&box.width, &box.height, &maximized, &fullscreen, &tiled) != 7) {
 +		return;
 +	}
-+	if (abs(box.x) > FAR || abs(box.y) > FAR || box.width < 0 || box.width > FAR
-+			|| box.height < 0 || box.height > FAR) {
++	if (box.x < -FAR || box.x > FAR || box.y < -FAR || box.y > FAR || box.width < 0
++			|| box.width > FAR || box.height < 0 || box.height > FAR) {
 +		return;
 +	}
 +	struct place *place = znew(*place);
