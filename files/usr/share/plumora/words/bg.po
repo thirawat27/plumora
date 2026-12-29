@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: bg\n"
 
+msgid "Use this computer from another one"
+msgstr "Използване на този компютър от друг"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Свържете се с програма за VNC, която може да шифрова, например TigerVNC. Включвайте това само в мрежи, на които имате доверие."
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "User name"
+msgstr "Потребителско име"
+
+msgid "New password"
+msgstr "Нова парола"
+
+msgid "Used from another computer"
+msgstr "Използва се от друг компютър"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "За това е нужен пакетът „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Сървър за календар"
+
+msgid "Address of the server"
+msgstr "Адрес на сървъра"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "За Nextcloud и други сървъри с CalDAV. Новите срещи също могат да се записват там, а паролата се пази във вашия ключодържател."
+
+msgid "New appointments go to"
+msgstr "Новите срещи отиват в"
+
+msgid "This computer"
+msgstr "Този компютър"
+
+msgid "Change appointment"
+msgstr "Промяна на среща"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Междувременно тази среща е променена другаде."
+
+msgid "Keep mine"
+msgstr "Запазване на моята"
+
+msgid "Keep the other one"
+msgstr "Запазване на другата"
+
+msgid "It could not be sent to the server."
+msgstr "Изпращането до сървъра не успя."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Сървърът, името или паролата са грешни."
+
+msgid "Color profile"
+msgstr "Цветови профил"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC профилът показва цветовете на този екран такива, каквито трябва да бъдат. Важи от следващото влизане и не работи заедно с HDR."
+
 msgid "In a row"
 msgstr "В редица"
 
@@ -459,6 +519,9 @@ msgstr "Изчистване на кошчето след 30 дни"
 
 msgid "Variable refresh rate"
 msgstr "Променлива честота на опресняване"
+
+msgid "HDR from the next login"
+msgstr "HDR от следващото влизане"
 
 msgid "Log me in without a password"
 msgstr "Вход без парола"
