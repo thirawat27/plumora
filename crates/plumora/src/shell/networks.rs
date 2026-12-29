@@ -239,7 +239,9 @@ impl Shell {
 
     /// Nobody sees the lists any more, so that nothing that was typed has to stay.
     pub fn rest_networks(&mut self) {
-        if !self.sees_networks() && (self.networks.chosen.is_some() || !self.networks.secrets.is_empty()) {
+        let own = &self.networks;
+        let has_typed = own.chosen.is_some() || own.hotspot.is_some() || !own.secrets.is_empty();
+        if has_typed && !self.sees_networks() {
             self.networks.wipe();
             self.networks.chosen = None;
         }
@@ -923,5 +925,16 @@ mod tests {
         }
         shell.networks.chosen = Some(Entry::Hidden);
         told::tests::go_through(shell, View::Quick);
+    }
+
+    #[test]
+    fn the_password_of_the_hotspot_is_gone_with_the_panel() {
+        let mut shell = with(world::tests::at_home());
+        shell.networks.hotspot = Some(Secret("correct horse".to_string()));
+        shell.rest_networks();
+        assert!(shell.networks.hotspot.is_some());
+        shell.open = None;
+        shell.rest_networks();
+        assert!(shell.networks.hotspot.is_none());
     }
 }
