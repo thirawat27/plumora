@@ -88,6 +88,7 @@
 	<name xml:lang="ps">دلته ټرمینل پرانیستل</name>
 	<name xml:lang="tg">Кушодани терминал дар ин ҷо</name>
 	<name xml:lang="ky">Бул жерде терминал ачуу</name>
+	<name xml:lang="tt">Монда терминал ачу</name>
 	<name xml:lang="tk">Şu ýerde terminal açmak</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
 	<name xml:lang="fy">Hjir in terminal iepenje</name>
@@ -189,6 +190,7 @@
 	<name xml:lang="ps">پخوانۍ نسخې</name>
 	<name xml:lang="tg">Версияҳои пешина</name>
 	<name xml:lang="ky">Мурунку версиялар</name>
+	<name xml:lang="tt">Элеккеге версияләр</name>
 	<name xml:lang="tk">Öňki wersiýalar</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
 	<name xml:lang="fy">Eardere ferzjes</name>
@@ -294,6 +296,7 @@
 	<name xml:lang="ps">ټیلیفون ته لېږل</name>
 	<name xml:lang="tg">Фиристодан ба телефон</name>
 	<name xml:lang="ky">Телефонго жөнөтүү</name>
+	<name xml:lang="tt">Телефонга җибәрү</name>
 	<name xml:lang="tk">Telefona ibermek</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
 	<name xml:lang="fy">Nei in tillefoan stjoere</name>
