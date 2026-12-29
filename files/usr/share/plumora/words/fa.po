@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fa\n"
 
+msgid "Use this computer from another one"
+msgstr "استفاده از این رایانه از رایانه‌ای دیگر"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "با یک برنامهٔ VNC که رمزگذاری را پشتیبانی می‌کند، مانند TigerVNC، وصل شوید. این را فقط در شبکه‌هایی روشن کنید که به آن‌ها اعتماد دارید."
+
+msgid "Address"
+msgstr "نشانی"
+
+msgid "User name"
+msgstr "نام کاربری"
+
+msgid "New password"
+msgstr "گذرواژهٔ جدید"
+
+msgid "Used from another computer"
+msgstr "در حال استفاده از رایانه‌ای دیگر"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "برای این کار بستهٔ «wayvnc» لازم است."
+
+msgid "Calendar server"
+msgstr "سرور تقویم"
+
+msgid "Address of the server"
+msgstr "نشانی سرور"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "برای Nextcloud و سرورهای دیگر با CalDAV. قرارهای جدید هم می‌توانند آنجا ذخیره شوند و گذرواژه در دسته‌کلید شما نگه داشته می‌شود."
+
+msgid "New appointments go to"
+msgstr "محل ذخیرهٔ قرارهای جدید"
+
+msgid "This computer"
+msgstr "این رایانه"
+
+msgid "Change appointment"
+msgstr "تغییر قرار"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "در این فاصله، این قرار در جای دیگری تغییر کرده است."
+
+msgid "Keep mine"
+msgstr "نگه داشتن مال من"
+
+msgid "Keep the other one"
+msgstr "نگه داشتن دیگری"
+
+msgid "It could not be sent to the server."
+msgstr "ارسال آن به سرور ممکن نشد."
+
+msgid "The server, the name or the password is wrong."
+msgstr "سرور، نام یا گذرواژه اشتباه است."
+
+msgid "Color profile"
+msgstr "نمایهٔ رنگ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "نمایهٔ ICC رنگ‌ها را روی این صفحه همان‌طور که باید باشند نشان می‌دهد. از ورود بعدی اعمال می‌شود و همراه با HDR کار نمی‌کند."
+
 msgid "In a row"
 msgstr "در یک ردیف"
 
@@ -459,6 +519,9 @@ msgstr "پاک کردن زباله‌ها پس از 30 روز"
 
 msgid "Variable refresh rate"
 msgstr "نرخ نوسازی متغیر"
+
+msgid "HDR from the next login"
+msgstr "HDR از ورود بعدی"
 
 msgid "Log me in without a password"
 msgstr "ورود بدون گذرواژه"
