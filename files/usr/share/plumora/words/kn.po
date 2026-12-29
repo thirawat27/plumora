@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: kn\n"
 
+msgid "Use this computer from another one"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಇನ್ನೊಂದರಿಂದ ಬಳಸಿ"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಬಲ್ಲ VNC ಪ್ರೋಗ್ರಾಂ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ, ಉದಾಹರಣೆಗೆ TigerVNC. ನೀವು ನಂಬುವ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಇದನ್ನು ಆನ್ ಮಾಡಿ."
+
+msgid "Address"
+msgstr "ವಿಳಾಸ"
+
+msgid "User name"
+msgstr "ಬಳಕೆದಾರ ಹೆಸರು"
+
+msgid "New password"
+msgstr "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್"
+
+msgid "Used from another computer"
+msgstr "ಇನ್ನೊಂದು ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ಬಳಕೆಯಲ್ಲಿದೆ"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ಇದಕ್ಕೆ “wayvnc” ಪ್ಯಾಕೇಜ್ ಅಗತ್ಯವಿದೆ."
+
+msgid "Calendar server"
+msgstr "ಕ್ಯಾಲೆಂಡರ್ ಸರ್ವರ್"
+
+msgid "Address of the server"
+msgstr "ಸರ್ವರ್‌ನ ವಿಳಾಸ"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud ಮತ್ತು CalDAV ಇರುವ ಇತರ ಸರ್ವರ್‌ಗಳಿಗಾಗಿ. ಹೊಸ ಭೇಟಿಗಳನ್ನೂ ಅಲ್ಲಿ ಇಡಬಹುದು, ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಿಮ್ಮ ಕೀರಿಂಗ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ."
+
+msgid "New appointments go to"
+msgstr "ಹೊಸ ಭೇಟಿಗಳನ್ನು ಇಡುವ ಸ್ಥಳ"
+
+msgid "This computer"
+msgstr "ಈ ಕಂಪ್ಯೂಟರ್"
+
+msgid "Change appointment"
+msgstr "ಭೇಟಿ ಬದಲಿಸಿ"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ಈ ನಡುವೆ ಈ ಭೇಟಿಯನ್ನು ಬೇರೆಡೆ ಬದಲಿಸಲಾಗಿದೆ."
+
+msgid "Keep mine"
+msgstr "ನನ್ನದನ್ನು ಇರಿಸಿ"
+
+msgid "Keep the other one"
+msgstr "ಇನ್ನೊಂದನ್ನು ಇರಿಸಿ"
+
+msgid "It could not be sent to the server."
+msgstr "ಅದನ್ನು ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ."
+
+msgid "The server, the name or the password is wrong."
+msgstr "ಸರ್ವರ್, ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ."
+
+msgid "Color profile"
+msgstr "ಬಣ್ಣದ ಪ್ರೊಫೈಲ್"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC ಪ್ರೊಫೈಲ್ ಈ ಪರದೆಯಲ್ಲಿ ಬಣ್ಣಗಳನ್ನು ಅವು ಇರಬೇಕಾದಂತೆಯೇ ತೋರಿಸುತ್ತದೆ. ಇದು ಮುಂದಿನ ಲಾಗಿನ್‌ನಿಂದ ಅನ್ವಯಿಸುತ್ತದೆ, HDR ಜೊತೆಗೆ ಅಲ್ಲ."
+
 msgid "In a row"
 msgstr "ಒಂದೇ ಸಾಲಿನಲ್ಲಿ"
 
@@ -459,6 +519,9 @@ msgstr "30 ದಿನಗಳ ನಂತರ ಕಸ ಅಳಿಸಿ"
 
 msgid "Variable refresh rate"
 msgstr "ಬದಲಾಗುವ ರಿಫ್ರೆಶ್ ದರ"
+
+msgid "HDR from the next login"
+msgstr "ಮುಂದಿನ ಲಾಗಿನ್‌ನಿಂದ HDR"
 
 msgid "Log me in without a password"
 msgstr "ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಲಾಗಿನ್"
