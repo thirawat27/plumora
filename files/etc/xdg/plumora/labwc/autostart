@@ -1,5 +1,7 @@
 # Only labwc itself needs these; the programs keep what is usual.
 unset MALLOC_TRIM_THRESHOLD_ MALLOC_MMAP_THRESHOLD_
+# labwc gives each program that it starts a token for the focus, once. It is not for every program after this one.
+unset XDG_ACTIVATION_TOKEN
 # The windows are drawn, so Vulkan has not kept the session from starting. See plumora-session.
 rm -f "${XDG_STATE_HOME:-$HOME/.local/state}/plumora/vulkan-tried"
 # Programs that others start, such as the portal, find the screen through this, and the settings.
