@@ -215,11 +215,12 @@ pub fn keys(style: &Style) -> String {
 /// What only our labwc can do, between the tags of its own part.
 pub fn ours(style: &Style) -> String {
     let mut text = format!(
-        "    <wrap>{}</wrap>\n    <turn>{}</turn>\n    <quiet>{}</quiet>\n    \
+        "    <wrap>{}</wrap>\n    <turn>{}</turn>\n    <quiet>{}</quiet>\n    <places>{}</places>\n    \
          <switcherDelay>{}</switcherDelay>\n    <cornerDelay>{}</cornerDelay>\n",
         yes(style.round),
         if style.turn { TURN } else { 0 },
         yes(style.keep_focus),
+        yes(style.reopen),
         style.switch_delay,
         style.corner_delay
     );
@@ -326,6 +327,8 @@ mod tests {
         assert!(
             usual.contains(swipe) && usual.contains("<gesture fingers=\"5\" direction=\"hold\"></gesture>")
         );
+        assert!(usual.contains("<places>no</places>"));
+        assert!(ours(&Style { reopen: true, ..Style::default() }).contains("<places>yes</places>"));
         let other = ours(&Style { hot_corner: true, swipe: false, turn: true, ..Style::default() });
         assert!(other.contains(corner) && !other.contains(swipe) && other.contains("<turn>500</turn>"));
         let keys = keys(&Style { switch_all: true, switch_here: true, round: false, ..Style::default() });
