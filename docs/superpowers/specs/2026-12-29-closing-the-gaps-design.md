@@ -60,7 +60,7 @@ Neither labwc nor wlroots can do it. It means a renderer of our own beside their
 
 ## Languages
 
-Debian 13 has 177 languages in `/usr/share/i18n/SUPPORTED`; Plumora spoke 62 of them at 0.2.2. The missing ones are translated by a machine and
+Debian 13 has 209 languages in `/usr/share/i18n/SUPPORTED`; Plumora spoke 62 of them at 0.2.2. The missing ones are translated by a machine and
 marked as such. A language for which no trustworthy translation can be made gets none that is made up.
 
 ## Order
