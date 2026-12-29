@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: si\n"
 
+msgid "Use this computer from another one"
+msgstr "මෙම පරිගණකය වෙනත් එකකින් භාවිත කරන්න"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC වැනි සංකේතනය කළ හැකි VNC වැඩසටහනකින් සම්බන්ධ වන්න. මෙය සක්‍රිය කරන්න ඔබ විශ්වාස කරන ජාලවල පමණි."
+
+msgid "Address"
+msgstr "ලිපිනය"
+
+msgid "User name"
+msgstr "පරිශීලක නාමය"
+
+msgid "New password"
+msgstr "නව මුරපදය"
+
+msgid "Used from another computer"
+msgstr "වෙනත් පරිගණකයකින් භාවිත වේ"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "මේ සඳහා “wayvnc” පැකේජය අවශ්‍යයි."
+
+msgid "Calendar server"
+msgstr "දින දර්ශන සේවාදායකය"
+
+msgid "Address of the server"
+msgstr "සේවාදායකයේ ලිපිනය"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud සහ CalDAV සහිත වෙනත් සේවාදායක සඳහා. නව හමුවීම් ද එහි තැබිය හැකි අතර, මුරපදය ඔබේ යතුරු මුදුවේ තබා ගනී."
+
+msgid "New appointments go to"
+msgstr "නව හමුවීම් තබන තැන"
+
+msgid "This computer"
+msgstr "මෙම පරිගණකය"
+
+msgid "Change appointment"
+msgstr "හමුවීම වෙනස් කරන්න"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "මේ අතර මෙම හමුවීම වෙනත් තැනක දී වෙනස් කර ඇත."
+
+msgid "Keep mine"
+msgstr "මගේ එක තබා ගන්න"
+
+msgid "Keep the other one"
+msgstr "අනෙක තබා ගන්න"
+
+msgid "It could not be sent to the server."
+msgstr "එය සේවාදායකයට යැවිය නොහැකි විය."
+
+msgid "The server, the name or the password is wrong."
+msgstr "සේවාදායකය, නම හෝ මුරපදය වැරදියි."
+
+msgid "Color profile"
+msgstr "වර්ණ පැතිකඩ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC පැතිකඩක් මෙම තිරයේ වර්ණ තිබිය යුතු ආකාරයට පෙන්වයි. එය ඊළඟ පිවිසුමේ සිට බලපාන අතර, HDR සමඟ ක්‍රියා නොකරයි."
+
 msgid "In a row"
 msgstr "පේළියට"
 
@@ -459,6 +519,9 @@ msgstr "දින 30කට පසු කුණු කූඩයේ දේ මක�
 
 msgid "Variable refresh rate"
 msgstr "විචල්‍ය නැවුම් වේගය"
+
+msgid "HDR from the next login"
+msgstr "ඊළඟ පිවිසුමේ සිට HDR"
 
 msgid "Log me in without a password"
 msgstr "මුරපදයක් නැතිව මාව පිවිසවන්න"
