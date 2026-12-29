@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: sw\n"
 
+msgid "Use this computer from another one"
+msgstr "Tumia kompyuta hii kutoka nyingine"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Unganisha kwa programu ya VNC inayoweza kusimba, kama vile TigerVNC. Washa hii tu katika mitandao unayoiamini."
+
+msgid "Address"
+msgstr "Anwani"
+
+msgid "User name"
+msgstr "Jina la mtumiaji"
+
+msgid "New password"
+msgstr "Nenosiri jipya"
+
+msgid "Used from another computer"
+msgstr "Inatumiwa kutoka kompyuta nyingine"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Kifurushi cha “wayvnc” kinahitajika kwa hili."
+
+msgid "Calendar server"
+msgstr "Seva ya kalenda"
+
+msgid "Address of the server"
+msgstr "Anwani ya seva"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Kwa Nextcloud na seva nyingine zenye CalDAV. Miadi mipya pia inaweza kuhifadhiwa huko, na nenosiri huhifadhiwa kwenye hifadhi yako ya funguo."
+
+msgid "New appointments go to"
+msgstr "Hifadhi miadi mipya kwenye"
+
+msgid "This computer"
+msgstr "Kompyuta hii"
+
+msgid "Change appointment"
+msgstr "Badilisha miadi"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Miadi hii tayari imebadilishwa mahali pengine."
+
+msgid "Keep mine"
+msgstr "Baki na yangu"
+
+msgid "Keep the other one"
+msgstr "Baki na ile nyingine"
+
+msgid "It could not be sent to the server."
+msgstr "Haikuweza kutumwa kwenye seva."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Seva, jina au nenosiri si sahihi."
+
+msgid "Color profile"
+msgstr "Wasifu wa rangi"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Wasifu wa ICC huonyesha rangi kwenye skrini hii jinsi zinavyokusudiwa. Huanza kutumika unapoingia tena, na haufanyi kazi pamoja na HDR."
+
 msgid "In a row"
 msgstr "Katika safu"
 
@@ -459,6 +519,9 @@ msgstr "Futa vya tupio baada ya siku 30"
 
 msgid "Variable refresh rate"
 msgstr "Kasi ya kuonyesha upya inayobadilika"
+
+msgid "HDR from the next login"
+msgstr "HDR kuanzia kuingia kunakofuata"
 
 msgid "Log me in without a password"
 msgstr "Niingize bila nenosiri"
