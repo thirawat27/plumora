@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: om\n"
+
+msgid "Use this computer from another one"
+msgstr "Kompiitara kana kan biraa irraa fayyadami"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Sagantaa VNC iccitiidhaan dabarsuu danda’u, kan akka TigerVNC’n qunnamsiisaa. Kana neetworkiiwwan amantan qofa keessatti banaa."
+
+msgid "Address"
+msgstr "Teessoo"
+
+msgid "User name"
+msgstr "Maqaa fayyadamaa"
+
+msgid "New password"
+msgstr "Jecha icciitii haaraa"
+
+msgid "Used from another computer"
+msgstr "Kompiitara biraa irraa fayyadamamaa jira"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Kun paakeejii “wayvnc” barbaada."
+
+msgid "Calendar server"
+msgstr "Sarvarii kaalaandarii"
+
+msgid "Address of the server"
+msgstr "Teessoo sarvarichaa"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud fi sarvaroota biroo CalDAV qabaniif. Beellamoonni haaraanis achi deemuu danda’u, jechi icciitiis kuusaa furtuu keessan keessatti olkaa’ama."
+
+msgid "New appointments go to"
+msgstr "Bakka beellamoonni haaraan deeman"
+
+msgid "This computer"
+msgstr "Kompiitara kana"
+
+msgid "Change appointment"
+msgstr "Beellama jijjiiri"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Beellamni kun gidduutti bakka biraatti jijjiirameera."
+
+msgid "Keep mine"
+msgstr "Kan koo haa turu"
+
+msgid "Keep the other one"
+msgstr "Kan biraa haa turu"
+
+msgid "It could not be sent to the server."
+msgstr "Gara sarvarichaatti ergamuu hin dandeenye."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Sarvariin, maqaan yookaan jechi icciitii dogoggora."
+
+msgid "Color profile"
+msgstr "Piroofaayilii halluu"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Piroofaayiliin ICC halluuwwan iskiriinii kana irratti akkuma ta’uu qabanitti agarsiisa. Seensa itti aanu irraa eegalee hojjeta, HDR wajjin garuu hin hojjetu."
+
+msgid "In a row"
+msgstr "Walitti aansee"
+
+msgid "One at a time"
+msgstr "Yeroo tokkotti tokko"
+
+msgid "Faster pictures in games"
+msgstr "Tapha keessatti suuraa saffisaa"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Taphni iskiriinii guutu kana booda isa hin eegu. Suuraan ciccituu danda’a."
+
+msgid "Frosted glass"
+msgstr "Fuullee hurrii"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Kabalaa fi paanaaliwwan caalaatti yoo keessa mul’isan, suuraan duubaa caalaatti isaan keessaan mul’ata."
+
+msgid "Accent color from the wallpaper"
+msgstr "Halluu ijoo suuraa duubaa irraa"
+
+msgid "Open the apps of the last time again"
+msgstr "Appiiwwan yeroo darbee deebisii bani"
+
+msgid "Start menu"
+msgstr "Baafata jalqabaa"
+
+msgid "Panel with switches and calendar"
+msgstr "Paanaalii furtuuwwanii fi kaalaandarii"
+
+msgid "All windows"
+msgstr "Foddaawwan hunda"
+
+msgid "Next window"
+msgstr "Foddaa itti aanu"
+
+msgid "Fill a half or a quarter"
+msgstr "Walakkaa yookaan kurmaana guuti"
+
+msgid "Let a window float"
+msgstr "Foddaan akka bololi’u godhi"
+
+msgid "Put a window aside, show it again"
+msgstr "Foddaa cinaatti kaa’i, deebisii agarsiisi"
+
+msgid "Terminal"
+msgstr "Teerminaalii"
+
+msgid "Draw on a screenshot"
+msgstr "Suuraa iskiriinii irratti kaasi"
+
+msgid "Pick a color from the screen"
+msgstr "Iskiriinii irraa halluu fili"
+
+msgid "Emoji"
+msgstr "Imoojii"
+
+msgid "On-screen keyboard"
+msgstr "Kiiboordii iskiriinii irraa"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Afaan kiiboordii dogoggoraa sirreessi"
+
+msgid "Open window"
+msgstr "Foddaa bani"
+
+msgid "Used last"
+msgstr "Dhuma irratti kan fayyadame"
+
+msgid "Search apps, files and settings"
+msgstr "Appiiwwan, faayiloota fi qindaa’inoota barbaadi"
+
+msgid "Nothing found"
+msgstr "Homtuu hin argamne"
+
+msgid "Favorites"
+msgstr "Jaallatamoo"
+
+msgid "All apps"
+msgstr "Appiiwwan hunda"
+
+msgid "Office"
+msgstr "Waajjira"
+
+msgid "Media"
+msgstr "Miidiyaa"
+
+msgid "Tools"
+msgstr "Meeshaalee"
+
+msgid "System"
+msgstr "Sirna"
+
+msgid "Log out"
+msgstr "Ba’i"
+
+msgid "Sleep"
+msgstr "Hirriba"
+
+msgid "Restart"
+msgstr "Deebisii kaasi"
+
+msgid "Shut down"
+msgstr "Dhaamsi"
+
+msgid "Network"
+msgstr "Neetworkii"
+
+msgid "Connected"
+msgstr "Qunnameera"
+
+msgid "Not connected"
+msgstr "Hin qunnamne"
+
+msgid "Personal"
+msgstr "Dhuunfaa"
+
+msgid "Personalize"
+msgstr "Akka fedhii keetti qindeessi"
+
+msgid "Light mode"
+msgstr "Haalata ifaa"
+
+msgid "Devices"
+msgstr "Meeshaalee qunnaman"
+
+msgid "Display"
+msgstr "Iskiriinii"
+
+msgid "Connections"
+msgstr "Qunnamtiiwwan"
+
+msgid "Care and tools"
+msgstr "Kunuunsaa fi meeshaalee"
+
+msgid "About"
+msgstr "Waa’ee"
+
+msgid "Security"
+msgstr "Nageenya"
+
+msgid "Processor"
+msgstr "Piroosesara"
+
+msgid "Memory"
+msgstr "Yaadannoo"
+
+msgid "Free on the disk"
+msgstr "Bakka duwwaa diiskii"
+
+msgid "Battery"
+msgstr "Baatirii"
+
+msgid "Accessibility"
+msgstr "Dhaqqabummaa"
+
+msgid "Mouse and touchpad"
+msgstr "Maawusii fi taachpaadii"
+
+msgid "Keyboard"
+msgstr "Kiiboordii"
+
+msgid "Phones and devices"
+msgstr "Bilbilootaa fi meeshaalee"
+
+msgid "Apps"
+msgstr "Appiiwwan"
+
+msgid "Storage"
+msgstr "Kuusaa"
+
+msgid "Resources"
+msgstr "Qabeenya"
+
+msgid "Date and time"
+msgstr "Guyyaa fi sa’aatii"
+
+msgid "Account"
+msgstr "Herrega"
+
+msgid "Privacy"
+msgstr "Iccitii"
+
+msgid "Accent color"
+msgstr "Halluu ijoo"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Ergaawwan paanaalii keessatti eegu. Kan ariifachiisaan garuu ni mul’ata."
+
+msgid "Show messages for"
+msgstr "Ergaa hammam agarsiisa"
+
+msgid "System sounds"
+msgstr "Sagalee sirnaa"
+
+msgid "Text size"
+msgstr "Guddina barreeffamaa"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Deskitooppii fi barreeffama sagantaalee keessaaf. Waan hunda guddisuuf Iskiriinii fayyadamaa."
+
+msgid "Pointer size"
+msgstr "Guddina akeektuu"
+
+msgid "High contrast"
+msgstr "Garaagarummaa halluu guddaa"
+
+msgid "Click a screen to change it."
+msgstr "Iskiriinii jijjiiruuf cuqaasaa."
+
+msgid "Use this screen"
+msgstr "Iskiriinii kana fayyadami"
+
+msgid "Resolution"
+msgstr "Qulqullina iskiriinii"
+
+msgid "Rotation"
+msgstr "Naanna’uu"
+
+msgid "Position"
+msgstr "Iddoo"
+
+msgid "To the left"
+msgstr "Gara bitaatti"
+
+msgid "To the right"
+msgstr "Gara mirgaatti"
+
+msgid "Mirror on every screen"
+msgstr "Iskiriinii hunda irratti walfakkaataa agarsiisi"
+
+msgid "Keep these screens as they are?"
+msgstr "Iskiriiniiwwan kana akkuma jiranitti haa turanii?"
+
+msgid "Keep"
+msgstr "Haa turu"
+
+msgid "Undo"
+msgstr "Deebisi"
+
+msgid "Play on"
+msgstr "Itti taphachiisi"
+
+msgid "Listen with"
+msgstr "Ittiin dhaggeeffadhu"
+
+msgid "Microphone"
+msgstr "Maayikiroofoonii"
+
+msgid "Volume of each app"
+msgstr "Sagalee appii tokko tokkoo"
+
+msgid "Pointer speed"
+msgstr "Saffisa akeektuu"
+
+msgid "Left-handed"
+msgstr "Harka bitaatiin"
+
+msgid "Natural scrolling"
+msgstr "Marsuu uumamaa"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Marsuu uumamaatiin, akkuma bilbila irratti fuulli quba keessan hordofa."
+
+msgid "Tap the touchpad to click"
+msgstr "Cuqaasuuf taachpaadii tuqi"
+
+msgid "Languages of the keyboard"
+msgstr "Afaanota kiiboordii"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space gidduu isaanii jijjiira."
+
+msgid "Speed of a held key"
+msgstr "Saffisa furtuu qabamee"
+
+msgid "Time until a held key repeats"
+msgstr "Hanga furtuun qabame irra deebi’utti yeroo"
+
+msgid "Connect my devices"
+msgstr "Meeshaalee koo walitti hidhi"
+
+msgid "Pair, send files, find a phone"
+msgstr "Walitti hidhi, faayila ergi, bilbila barbaadi"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "KDE Connect bilbila yookaan kompiitara biraa neetworkii tokko keessa jiru irratti fe’aa. Sana booda ergaan, faayiloonni fi barreeffamni garagalfame gidduu isaanii iccitiidhaan darbu."
+
+msgid "Turn the screen off after"
+msgstr "Iskiriinii dhaamsuuf booda"
+
+msgid "Lock after"
+msgstr "Qulfuuf booda"
+
+msgid "Sleep after"
+msgstr "Hirribaaf booda"
+
+msgid "Never"
+msgstr "Gonkumaa"
+
+msgid "min"
+msgstr "daq"
+
+msgid "Web pages"
+msgstr "Fuula weebii"
+
+msgid "E-mail"
+msgstr "Imeelii"
+
+msgid "Pictures"
+msgstr "Suuraawwan"
+
+msgid "Video"
+msgstr "Viidiyoo"
+
+msgid "Music"
+msgstr "Muuziqaa"
+
+msgid "Text files"
+msgstr "Faayiloota barreeffamaa"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Yeroo seenamu bani"
+
+msgid "Trash"
+msgstr "Qodaa balfaa"
+
+msgid "Share resources by itself"
+msgstr "Qabeenya ofumaan qoodi"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Appiin fuuldura jiru dursa argata, kan dhokatan duubatti deebi’anii yeroo yaadannoon hanqatu gadhiisu. Baatiriin gadi bu’aan humna qusata."
+
+msgid "All running programs"
+msgstr "Sagantaalee hojjechaa jiran hunda"
+
+msgid "Set the clock from the internet"
+msgstr "Sa’aatii interneetii irraa qindeessi"
+
+msgid "Time zone"
+msgstr "Godina yeroo"
+
+msgid "Change the password"
+msgstr "Jecha icciitii jijjiiri"
+
+msgid "Remember recent files"
+msgstr "Faayiloota dhihoo yaadadhu"
+
+msgid "Remember what was copied"
+msgstr "Waan garagalfame yaadadhu"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Kompiitara kana qofa irratti. Dhaamsuun waan achi jirus ni haqa."
+
+msgid "Firewall"
+msgstr "Dallaa ibiddaa"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Yoo poortii isaa bantan malee, namni neetworkii keessa jiru tokkollee sagantaa kompiitara kanaa bira hin gahu."
+
+msgid "Computer"
+msgstr "Kompiitara"
+
+msgid "Find a setting"
+msgstr "Qindaa’ina barbaadi"
+
+msgid "Wallpaper"
+msgstr "Suuraa duubaa"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Suuraa fili"
+
+msgid "Font"
+msgstr "Bocquu"
+
+msgid "Round corners"
+msgstr "Golee geengoo"
+
+msgid "Solid bar and panels"
+msgstr "Kabalaa fi paanaalii cuuphaa"
+
+msgid "Outline of the clock"
+msgstr "Sarara naannoo sa’aatii"
+
+msgid "Clock on the desktop"
+msgstr "Sa’aatii deskitooppii irratti"
+
+msgid "12-hour clock"
+msgstr "Sa’aatii 12"
+
+msgid "Date on the desktop"
+msgstr "Guyyaa deskitooppii irratti"
+
+msgid "Date on the bar"
+msgstr "Guyyaa kabala irratti"
+
+msgid "Search"
+msgstr "Barbaadi"
+
+msgid "More options"
+msgstr "Filannoo dabalataa"
+
+msgid "Make your own form"
+msgstr "Bifa mataa keetii uumi"
+
+msgid "Weekday"
+msgstr "Guyyaa torbanii"
+
+msgid "Month"
+msgstr "Ji’a"
+
+msgid "Year"
+msgstr "Waggaa"
+
+msgid "Order"
+msgstr "Tartiiba"
+
+msgid "Between them"
+msgstr "Gidduu isaanii"
+
+msgid "Two digits for days and months"
+msgstr "Guyyaa fi ji’aaf dijiitii lama"
+
+msgid "Seconds on the bar"
+msgstr "Sekondii kabala irratti"
+
+msgid "The week starts on"
+msgstr "Torbanni kan jalqabu"
+
+msgid "Numbers of the weeks"
+msgstr "Lakkoofsa torbanoota"
+
+msgid "Years"
+msgstr "Waggoota"
+
+msgid "When the lid closes"
+msgstr "Yeroo haguuggiin cufamu"
+
+msgid "The power button"
+msgstr "Furtuu humnaa"
+
+msgid "Magnifier"
+msgstr "Guddistuu"
+
+msgid "Delete trash after 30 days"
+msgstr "Balfa guyyaa 30 booda haqi"
+
+msgid "Variable refresh rate"
+msgstr "Saffisa haaromsa iskiriinii jijjiiramaa"
+
+msgid "HDR from the next login"
+msgstr "Seensa itti aanu irraa eegalee HDR"
+
+msgid "Log me in without a password"
+msgstr "Jecha icciitii malee na seensisi"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Kompiitarri erga ka’ee booda qofa. Namni isa kaasu hundi faayiloota keessan dubbisuu danda’a."
+
+msgid "Other people"
+msgstr "Namoota biroo"
+
+msgid "My picture"
+msgstr "Suuraa koo"
+
+msgid "Back to the usual look"
+msgstr "Gara bifa baratamaatti deebi’i"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Halluuwwan, suuraan duubaa, kabalichi, sa’aatichii fi foddaawwan akka guyyaa jalqabaatti deebi’u."
+
+msgid "Pointer color"
+msgstr "Halluu akeektuu"
+
+msgid "Hue"
+msgstr "Gosa halluu"
+
+msgid "Saturation"
+msgstr "Cimina halluu"
+
+msgid "Lightness"
+msgstr "Ifa halluu"
+
+msgid "Color code"
+msgstr "Koodii halluu"
+
+msgid "Multitasking"
+msgstr "Hojii hedduu"
+
+msgid "Arrange windows"
+msgstr "Foddaawwan tartiibsi"
+
+msgid "Freely"
+msgstr "Bilisaan"
+
+msgid "In halves"
+msgstr "Walakkaa walakkaan"
+
+msgid "One large"
+msgstr "Tokko guddaa"
+
+msgid "Gap between windows"
+msgstr "Fageenya foddaawwan gidduu"
+
+msgid "Solidity of other windows"
+msgstr "Cuuphina foddaawwan biroo"
+
+msgid "Colored frame"
+msgstr "Goodayyaa halluu qabu"
+
+msgid "Number of workspaces"
+msgstr "Baay’ina bakka hojii"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T kana jijjiira. Super+furtuuwwan xiyyaa foddaa tartiiba keessa jiru sochoosu, Super+F akka inni bololi’u godha."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S foddaa cinaatti kaa’a, Super+S gara bakka hojii kamiittuu fida, deebisees dhoksa."
+
+msgid "Each screen has its own workspaces"
+msgstr "Iskiriiniin tokko tokko bakka hojii mataa isaa qaba"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Iskiriinii akeektuun irra jiru qofatu jijjiirama. Super+` gara iskiriinii itti aanuu deema, Super+O foddaa achitti erga."
+
+msgid "Made by"
+msgstr "Kan hojjete"
+
+msgid "Desktop"
+msgstr "Deskitooppii"
+
+msgid "One color"
+msgstr "Halluu tokko"
+
+msgid "Background color"
+msgstr "Halluu duubaa"
+
+msgid "How the picture fits"
+msgstr "Akkaataa suuraan itti gahu"
+
+msgid "Fills the screen"
+msgstr "Iskiriinii guuta"
+
+msgid "Seen as a whole"
+msgstr "Guutummaatti mul’ata"
+
+msgid "Darker"
+msgstr "Caalaatti dukkanaa’aa"
+
+msgid "Next picture after"
+msgstr "Suuraa itti aanu booda"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Suuraawwan foldarii suuraa keessanii keessaa dhufu."
+
+msgid "Icons on the desktop"
+msgstr "Sajoowwan deskitooppii irratti"
+
+msgid "Hidden"
+msgstr "Dhokataa"
+
+msgid "Home folder"
+msgstr "Foldarii manaa"
+
+msgid "Open"
+msgstr "Bani"
+
+msgid "Open with another app"
+msgstr "Appii biraan bani"
+
+msgid "Trust it and open"
+msgstr "Amaniitii bani"
+
+msgid "Rename"
+msgstr "Maqaa jijjiiri"
+
+msgid "Move to trash"
+msgstr "Gara balfaatti ergi"
+
+msgid "Empty the trash"
+msgstr "Balfa duwwaa godhi"
+
+msgid "Eject"
+msgstr "Baasi"
+
+msgid "Properties"
+msgstr "Amaloota"
+
+msgid "Use the icons of Xfce"
+msgstr "Sajoowwan Xfce fayyadami"
+
+msgid "Small"
+msgstr "Xiqqaa"
+
+msgid "Medium"
+msgstr "Giddu galeessa"
+
+msgid "Large"
+msgstr "Guddaa"
+
+msgid "Bar"
+msgstr "Kabala"
+
+msgid "Edge of the screen"
+msgstr "Qarqara iskiriinii"
+
+msgid "Below"
+msgstr "Jala"
+
+msgid "Above"
+msgstr "Gubbaa"
+
+msgid "Apps on the bar"
+msgstr "Appiiwwan kabala irratti"
+
+msgid "At the start"
+msgstr "Jalqaba irratti"
+
+msgid "In the middle"
+msgstr "Gidduutti"
+
+msgid "Hide the bar"
+msgstr "Kabala dhoksi"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Akeektuu gara qarqara iskiriiniitti geessaa, ni deebi’aa."
+
+msgid "Names of the windows"
+msgstr "Maqaa foddaawwanii"
+
+msgid "Date"
+msgstr "Guyyaa"
+
+msgid "Battery in percent"
+msgstr "Baatirii dhibbeentaan"
+
+msgid "Buttons of the windows"
+msgstr "Qabduuwwan foddaawwanii"
+
+msgid "Left"
+msgstr "Bitaa"
+
+msgid "Right"
+msgstr "Mirga"
+
+msgid "Shadows"
+msgstr "Gaaddisa"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Yeroo gara qarqaraatti harkifamu walakkaa guuti"
+
+msgid "The keyboard follows the pointer"
+msgstr "Kiiboordiin akeektuu hordofa"
+
+msgid "A new window opens"
+msgstr "Foddaan haaraan kan banamu"
+
+msgid "In steps"
+msgstr "Sadarkaa sadarkaan"
+
+msgid "Where there is room"
+msgstr "Bakka duwwaan jirutti"
+
+msgid "At the pointer"
+msgstr "Bakka akeektuutti"
+
+msgid "Corner for messages"
+msgstr "Golee ergaawwanii"
+
+msgid "Speed of the wheel"
+msgstr "Saffisa goommaa"
+
+msgid "Faster when moved quickly"
+msgstr "Yeroo dafee sochoofamu caalaatti saffisaa"
+
+msgid "Time for a double click"
+msgstr "Yeroo cuqaasa lamaa"
+
+msgid "Touchpad rests while typing"
+msgstr "Taachpaadiin yeroo barreessitan boqota"
+
+msgid "Both buttons are the middle one"
+msgstr "Qabduun lamaan walumaan isa gidduuti"
+
+msgid "Number keys on after login"
+msgstr "Seensa booda furtuun lakkoofsaa ni hojjeta"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock akka"
+
+msgid "Change the language with"
+msgstr "Afaan kanaan jijjiiri"
+
+msgid "Shortcuts"
+msgstr "Qaxxaamuroota"
+
+msgid "Choose a program for each of these keys."
+msgstr "Furtuuwwan kana tokko tokkoof sagantaa filadhaa."
+
+msgid "Windows"
+msgstr "Foddaawwan"
+
+msgid "Workspaces and screens"
+msgstr "Bakka hojii fi iskiriiniiwwan"
+
+msgid "Fill the screen, or hide"
+msgstr "Iskiriinii guuti yookaan dhoksi"
+
+msgid "Go to the window beside"
+msgstr "Gara foddaa cinaatti argamuu deemi"
+
+msgid "Go to a workspace"
+msgstr "Gara bakka hojii tokkoo deemi"
+
+msgid "Take the window to a workspace"
+msgstr "Foddaa gara bakka hojii tokkootti fudhadhu"
+
+msgid "Go to the next screen"
+msgstr "Gara iskiriinii itti aanuu deemi"
+
+msgid "Send the window to the next screen"
+msgstr "Foddaa gara iskiriinii itti aanuutti ergi"
+
+msgid "Nothing"
+msgstr "Homaa"
+
+msgid "Warmth"
+msgstr "Ho’ina halluu"
+
+msgid "Night light in the evening"
+msgstr "Galgala ifa halkanii"
+
+msgid "Dark mode in the evening"
+msgstr "Galgala haalata dukkanaa"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Galgalli 18:00 hanga 6:00 ti."
+
+msgid "Name of this computer"
+msgstr "Maqaa kompiitara kanaa"
+
+msgid "Stage"
+msgstr "Waltajjii"
+
+msgid "Picture held"
+msgstr "Suuraan dhaabbateera"
+
+msgid "Swap two screens"
+msgstr "Iskiriinii lama wal jijjiiri"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Waltajjiin iskiriinii namoonni biroo ilaalaniidha. Kabalichi, sajoowwanii fi ergaawwan irratti hin mul’atan, suuraan isaas dhaabbachuu danda’a."
+
+msgid "Dark mode"
+msgstr "Haalata dukkanaa"
+
+msgid "On"
+msgstr "Banaa"
+
+msgid "Off"
+msgstr "Dhaamaa"
+
+msgid "Language"
+msgstr "Afaan"
+
+msgid "Screenshot"
+msgstr "Suuraa iskiriinii"
+
+msgid "Volume"
+msgstr "Hamma sagalee"
+
+msgid "Lock"
+msgstr "Qulfi"
+
+msgid "Brightness"
+msgstr "Ifa"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Hin jiru"
+
+msgid "Power"
+msgstr "Humna"
+
+msgid "Saving"
+msgstr "Qusannaa"
+
+msgid "Balanced"
+msgstr "Madaalawaa"
+
+msgid "Fast"
+msgstr "Saffisaa"
+
+msgid "Just closed"
+msgstr "Kan amma cufame"
+
+msgid "Timer"
+msgstr "Lakkooftuu yeroo"
+
+msgid "Focus"
+msgstr "Xiyyeeffannoo"
+
+msgid "It counts down on the bar"
+msgstr "Kabala irratti gadi lakkaa’a"
+
+msgid "Time is up"
+msgstr "Yeroon dhumeera"
+
+msgid "Keep these programs as a nest"
+msgstr "Sagantaalee kana akka garee tokkootti kaa’i"
+
+msgid "Try it out without installing it"
+msgstr "Osoo hin fe’in yaali"
+
+msgid "Animations"
+msgstr "Sochiiwwan suuraa"
+
+msgid "Night light"
+msgstr "Ifa halkanii"
+
+msgid "Health"
+msgstr "Fayyaa"
+
+msgid "Record"
+msgstr "Waraabi"
+
+msgid "Stop"
+msgstr "Dhaabi"
+
+msgid "Copy text"
+msgstr "Barreeffama garagalchi"
+
+msgid "The battery is almost empty"
+msgstr "Baatiriin dhumachuuf jira"
+
+msgid "Plug the computer in soon."
+msgstr "Kompiitara dafaatii humna elektirikii itti hidhaa."
+
+msgid "Guest"
+msgstr "Keessummaa"
+
+msgid "No password needed"
+msgstr "Jechi icciitii hin barbaachisu"
+
+msgid "Password"
+msgstr "Jecha icciitii"
+
+msgid "Unlock"
+msgstr "Qulfii bani"
+
+msgid "Log in"
+msgstr "Seeni"
+
+msgid "Good morning"
+msgstr "Akkam bulte"
+
+msgid "Good afternoon"
+msgstr "Akkam oolte"
+
+msgid "Good evening"
+msgstr "Akkam galgaloofte"
+
+msgid "AI programs"
+msgstr "Sagantaalee AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Sagantaaleen AI kompiitara kana akka to’atan hayyami"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Karaa MCP qunnamu. Eeyyama keessan malee homaa jijjiiruu hin danda’an."
+
+msgid "Copy the connection"
+msgstr "Qunnamtii garagalchi"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Qindaa’ina MCP sagantaa AI keessanii keessatti itti maxxansaa."
+
+msgid "What it may do by itself"
+msgstr "Waan ofumaan gochuu danda’u"
+
+msgid "Stop it now"
+msgstr "Amma dhaabi"
+
+msgid "Ask first"
+msgstr "Dura gaafadhu"
+
+msgid "It asks you before everything that it does."
+msgstr "Waan hunda osoo hin godhin dura isin gaafata."
+
+msgid "Helper"
+msgstr "Gargaaraa"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Deskitooppii ofumaan fayyadama, waa fe’uu dura immoo ni gaafata."
+
+msgid "Automatic"
+msgstr "Ofumaan"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Ofumaan ni fe’a, ni haaromsas. Waa baasuu dura yeroo hunda ni gaafata."
+
+msgid "Until {}."
+msgstr "Hanga {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock banaadha"
+
+msgid "Notifications"
+msgstr "Beeksisoota"
+
+msgid "Airplane mode"
+msgstr "Haalata xiyyaaraa"
+
+msgid "Do not disturb"
+msgstr "Hin jeeqin"
+
+msgid "No notifications"
+msgstr "Beeksisni hin jiru"
+
+msgid "Checking…"
+msgstr "Mirkaneessaa jira…"
+
+msgid "Same as now"
+msgstr "Kan ammaa wajjin tokko"
+
+msgid "This file cannot be shown here"
+msgstr "Faayilli kun asitti agarsiifamuu hin danda’u"
+
+msgid "The password is wrong. Try again."
+msgstr "Jechi icciitii dogoggora. Irra deebi’aatii yaalaa."
+
+msgid "Apps change after you log in again"
+msgstr "Appiiwwan erga deebitanii seentanii booda jijjiiramu"
+
+msgid "New window"
+msgstr "Foddaa haaraa"
+
+msgid "Keep on the bar"
+msgstr "Kabala irratti hambisi"
+
+msgid "Remove from the bar"
+msgstr "Kabala irraa baasi"
+
+msgid "Close"
+msgstr "Cufi"
+
+msgid "No open windows"
+msgstr "Foddaan banaan hin jiru"
+
+msgid "Settings"
+msgstr "Qindaa’inoota"
+
+msgid "Size of everything on the screen"
+msgstr "Guddina waan iskiriinii irra jiru hundaa"
+
+msgid "Printers"
+msgstr "Maxxansitoota"
+
+msgid "Files"
+msgstr "Faayiloota"
+
+msgid "Updates"
+msgstr "Haaromsawwan"
+
+msgid "Copy"
+msgstr "Garagalchi"
+
+msgid "Only in this version"
+msgstr "Fooyya’aa kana qofa keessatti"
+
+msgid "Only in the file of today"
+msgstr "Faayila har’aa qofa keessatti"
+
+msgid "Font of titles"
+msgstr "Bocquu mata dureewwanii"
+
+msgid "Font of documents"
+msgstr "Bocquu galmeewwanii"
+
+msgid "Font of code and the terminal"
+msgstr "Bocquu koodii fi teerminaalii"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Teerminaaliin banaan hanga haaraa bantanitti bocquu isaa hin jijjiiru."
+
+msgid "As in the interface"
+msgstr "Akka deskitooppii irra jirutti"
+
+msgid "Smooth letters"
+msgstr "Qubee lallaafaa"
+
+msgid "In gray"
+msgstr "Halluu daalachaan"
+
+msgid "In color"
+msgstr "Halluudhaan"
+
+msgid "Fit letters to the pixels"
+msgstr "Qubee piikseliitti madaali"
+
+msgid "Slightly"
+msgstr "Xiqqoo"
+
+msgid "Fully"
+msgstr "Guutummaatti"
+
+msgid "Order of the colors in a pixel"
+msgstr "Tartiiba halluuwwan piikselii keessaa"
+
+msgid "Kind of movement"
+msgstr "Gosa sochii"
+
+msgid "Calm"
+msgstr "Tasgabbaa’aa"
+
+msgid "Usual"
+msgstr "Baratamaa"
+
+msgid "Lively"
+msgstr "Si’aawaa"
+
+msgid "Speed of movement"
+msgstr "Saffisa sochii"
+
+msgid "Icons"
+msgstr "Sajoowwan"
+
+msgid "Shape of the pointer"
+msgstr "Boca akeektuu"
+
+msgid "Look of programs"
+msgstr "Bifa sagantaalee"
+
+msgid "Add from a file"
+msgstr "Faayila irraa dabali"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Sajoowwan, akeektuuwwanii fi bifa sagantaalee, kan tar yookaan zip ta’ee kuufame."
+
+msgid "Nothing in this file can be added"
+msgstr "Faayila kana keessaa wanti dabalamuu danda’u hin jiru"
+
+msgid "Stretched"
+msgstr "Diriirfamaa"
+
+msgid "Side by side"
+msgstr "Cinaa wal cinaa"
+
+msgid "Across all screens"
+msgstr "Iskiriinii hunda irratti"
+
+msgid "Into a second color"
+msgstr "Gara halluu lammaffaatti"
+
+msgid "Second color"
+msgstr "Halluu lammaffaa"
+
+msgid "In random order"
+msgstr "Tartiiba malee"
+
+msgid "Another picture in the evening"
+msgstr "Galgala suuraa biraa"
+
+msgid "For the screen"
+msgstr "Iskiriiniif"
+
+msgid "All"
+msgstr "Hunda"
+
+msgid "As on all"
+msgstr "Akkuma hunda irratti"
+
+msgid "Save this look as a file"
+msgstr "Bifa kana akka faayilaatti olkaa’i"
+
+msgid "Take a look from a file"
+msgstr "Faayila irraa bifa fudhadhu"
+
+msgid "Stay awake"
+msgstr "Dammaqee turi"
+
+msgid "Dim the screen after"
+msgstr "Ifa iskiriinii hir’isuuf booda"
+
+msgid "When nobody is there"
+msgstr "Yeroo namni hin jirre"
+
+msgid "Plugged in"
+msgstr "Yeroo humnatti hidhame"
+
+msgid "On battery"
+msgstr "Yeroo baatiriin"
+
+msgid "When the battery is almost empty"
+msgstr "Yeroo baatiriin dhumachuuf jedhu"
+
+msgid "Hibernate"
+msgstr "Hirriba gadi fagoo"
+
+msgid "Sleep, then hibernate"
+msgstr "Hirriba, sana booda hirriba gadi fagoo"
+
+msgid "Keyboard light"
+msgstr "Ifa kiiboordii"
+
+msgid "Programs in the background"
+msgstr "Sagantaalee duubaan hojjetan"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Sagantaaleen akka haasaa asitti akka hojjechaa jiran agarsiisu. Kan bakka dhaban xiyya duuba jiru."
+
+msgid "Where each sign stands"
+msgstr "Bakka mallattoon tokko tokko jiru"
+
+msgid "On the bar"
+msgstr "Kabala irratti"
+
+msgid "Behind the arrow"
+msgstr "Xiyya duuba"
+
+msgid "No program shows a sign now"
+msgstr "Sagantaan amma mallattoo agarsiisu hin jiru"
+
+msgid "This program does not answer"
+msgstr "Sagantaan kun hin deebisu"
+
+msgid "There is nothing in this menu"
+msgstr "Baafata kana keessa homtuu hin jiru"
+
+msgid "Places"
+msgstr "Bakkeewwan"
+
+msgid "Recent files"
+msgstr "Faayiloota dhihoo"
+
+msgid "Clear this list"
+msgstr "Tarree kana haqi"
+
+msgid "Nothing here yet"
+msgstr "Ammaaf homtuu as hin jiru"
+
+msgid "New"
+msgstr "Haaraa"
+
+msgid "Add to favorites"
+msgstr "Jaallatamootti dabali"
+
+msgid "Remove from favorites"
+msgstr "Jaallatamoo keessaa baasi"
+
+msgid "Put on the desktop"
+msgstr "Deskitooppii irra kaa’i"
+
+msgid "No longer open at login"
+msgstr "Kana booda yeroo seenamu hin banin"
+
+msgid "Hide from the menu"
+msgstr "Baafata keessaa dhoksi"
+
+msgid "Show in the menu"
+msgstr "Baafata keessatti agarsiisi"
+
+msgid "Hidden apps"
+msgstr "Appiiwwan dhokatan"
+
+msgid "Remove this app"
+msgstr "Appii kana baasi"
+
+msgid "Open with the other graphics card"
+msgstr "Kaardii giraafiksii biraatiin bani"
+
+msgid "Name"
+msgstr "Maqaa"
+
+msgid "Icon"
+msgstr "Sajoo"
+
+msgid "Command"
+msgstr "Ajaja"
+
+msgid "Category"
+msgstr "Ramaddii"
+
+msgid "Save"
+msgstr "Olkaa’i"
+
+msgid "Undo all changes"
+msgstr "Jijjiirama hunda deebisi"
+
+msgid "Run a command"
+msgstr "Ajaja hojjechiisi"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab ni guuta, Ctrl+Enter teerminaalii keessatti hojjechiisa."
+
+msgid "There is no program “{}”."
+msgstr "Sagantaan “{}” jedhamu hin jiru."
+
+msgid "Show in its folder"
+msgstr "Foldarii isaa keessatti agarsiisi"
+
+msgid "Open with {}"
+msgstr "{} fayyadamuun bani"
+
+msgid "Remove from this list"
+msgstr "Tarree kana keessaa baasi"
+
+msgid "Width of the start menu"
+msgstr "Bal’ina baafata jalqabaa"
+
+msgid "Height of the start menu"
+msgstr "Olka’iinsa baafata jalqabaa"
+
+msgid "Columns in the start menu"
+msgstr "Tarjaawwan baafata jalqabaa"
+
+msgid "Icons in the start menu"
+msgstr "Sajoowwan baafata jalqabaa"
+
+msgid "Most used apps first"
+msgstr "Appiiwwan baay’ee fayyadaman dura"
+
+msgid "Favorites in the start menu"
+msgstr "Jaallatamoo baafata jalqabaa keessatti"
+
+msgid "Categories in the start menu"
+msgstr "Ramaddiiwwan baafata jalqabaa keessatti"
+
+msgid "Places in the start menu"
+msgstr "Bakkeewwan baafata jalqabaa keessatti"
+
+msgid "Recent files in the start menu"
+msgstr "Faayiloota dhihoo baafata jalqabaa keessatti"
+
+msgid "Title bars"
+msgstr "Kabala mata duree"
+
+msgid "Workspaces"
+msgstr "Bakkeewwan hojii"
+
+msgid "Corners and gestures"
+msgstr "Goleewwanii fi sochii qubaa"
+
+msgid "Order of the buttons"
+msgstr "Tartiiba qabduuwwanii"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Qabduu filadhaa, xiyyaan sochoosaa yookaan baasaa."
+
+msgid "Double click on the title"
+msgstr "Mata duree irratti cuqaasa lama"
+
+msgid "Middle click on the title"
+msgstr "Mata duree irratti cuqaasa gidduu"
+
+msgid "Right click on the title"
+msgstr "Mata duree irratti cuqaasa mirgaa"
+
+msgid "Wheel on the title"
+msgstr "Mata duree irratti goommaa"
+
+msgid "Fill the screen"
+msgstr "Iskiriinii guuti"
+
+msgid "Roll up"
+msgstr "Olitti mari"
+
+msgid "Minimize"
+msgstr "Xiqqeessi"
+
+msgid "Behind the others"
+msgstr "Kan biroo duuba"
+
+msgid "Always on top"
+msgstr "Yeroo hunda gubbaa"
+
+msgid "On all workspaces"
+msgstr "Bakka hojii hunda irratti"
+
+msgid "Menu of the window"
+msgstr "Baafata foddaa"
+
+msgid "Move"
+msgstr "Sochoosi"
+
+msgid "Change the size"
+msgstr "Guddina jijjiiri"
+
+msgid "To another workspace"
+msgstr "Gara bakka hojii biraatti"
+
+msgid "To the next screen"
+msgstr "Gara iskiriinii itti aanuutti"
+
+msgid "Icon of the program"
+msgstr "Sajoo sagantaa"
+
+msgid "Key for moving a window anywhere"
+msgstr "Furtuu foddaa gara fedhanitti sochoosu"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Qabaatii harkisaa: qabduun bitaa foddaa sochoosa, kan mirgaa guddina isaa jijjiira."
+
+msgid "Width of the edge for resizing"
+msgstr "Bal’ina qarqaraa guddina jijjiiruuf"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Sagantaaleen ofumaan gara fuulduraa dhufuu hin danda’an"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Kanaa mannaa kabalichi foddaa isin barbaadu agarsiisa."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab kan agarsiisu"
+
+msgid "As a list"
+msgstr "Akka tarreetti"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab bakka hojii hunda keessa deema"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab iskiriinii kana irra tura"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab kan mul’atu booda"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Foddaawwan bakka hojii kanaa qofa kabala irratti"
+
+msgid "Names of the workspaces"
+msgstr "Maqaa bakkeewwan hojii"
+
+msgid "The first one comes after the last"
+msgstr "Inni jalqabaa isa dhumaa booda dhufa"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Bakka hojii jijjiiruuf foddaa gara cinaatti harkisi"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Foddaa qarqara bitaa yookaan mirga iskiriiniitti yeroo xiqqoof qabaa."
+
+msgid "The corners of the screen do something"
+msgstr "Goleewwan iskiriinii waa hojjetu"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Akeektuu gara golee tokkootti geessaa. Yeroo sagantaan iskiriinii guutu homtuu hin ta’u."
+
+msgid "Corner"
+msgstr "Golee"
+
+msgid "The pointer waits in the corner for"
+msgstr "Akeektuun golee keessa kan eegu"
+
+msgid "Gestures on the touchpad"
+msgstr "Sochii qubaa taachpaadii irratti"
+
+msgid "What the fingers do"
+msgstr "Waan qubbeen hojjetan"
+
+msgid "Swipe left"
+msgstr "Gara bitaatti haxaa’i"
+
+msgid "Swipe right"
+msgstr "Gara mirgaatti haxaa’i"
+
+msgid "Swipe up"
+msgstr "Olitti haxaa’i"
+
+msgid "Swipe down"
+msgstr "Gaditti haxaa’i"
+
+msgid "Pinch together"
+msgstr "Quba walitti qabi"
+
+msgid "Spread apart"
+msgstr "Quba adda baasi"
+
+msgid "Rest and hold"
+msgstr "Irra kaa’iitii qabi"
+
+msgid "Edge of the touchscreen"
+msgstr "Qarqara iskiriinii tuqaa"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Quba tokkoon qarqara irraa gara keessa iskiriiniitti haxaa’aa."
+
+msgid "Show the desktop"
+msgstr "Deskitooppii agarsiisi"
+
+msgid "Next workspace"
+msgstr "Bakka hojii itti aanu"
+
+msgid "Previous workspace"
+msgstr "Bakka hojii duraa"
+
+msgid "Add a workspace"
+msgstr "Bakka hojii dabali"
+
+msgid "Remove this workspace"
+msgstr "Bakka hojii kana baasi"
+
+msgid "Sticky keys"
+msgstr "Furtuuwwan maxxanan"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt fi furtuun Windows erga si’a tokko dhiibamanii furtuu itti aanuuf hojjetu. Si’a lama dhiibuun isaan qulfa, si’a sadaffaan gadhiisa."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Erga Shift si’a shan dhiibamee booda gaafadhu"
+
+msgid "Turn on sticky keys?"
+msgstr "Furtuuwwan maxxanan ni banamuu?"
+
+msgid "Turn on"
+msgstr "Bani"
+
+msgid "Not now"
+msgstr "Amma miti"
+
+msgid "Do not ask again"
+msgstr "Lammata hin gaafatin"
+
+msgid "Slow keys"
+msgstr "Furtuuwwan suuta"
+
+msgid "Hold each key for"
+msgstr "Furtuu tokko tokko hammam qabu"
+
+msgid "Ignore repeated presses"
+msgstr "Dhiibbaa irra deddeebi’ame tuffadhu"
+
+msgid "Ignore the same key for"
+msgstr "Furtuu isuma sana hammam tuffatu"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Yeroo Caps Lock yookaan Num Lock jijjiiramu agarsiisi"
+
+msgid "Sounds for these keys"
+msgstr "Sagalee furtuuwwan kanaa"
+
+msgid "Move the pointer with the number pad"
+msgstr "Akeektuu furtuu lakkoofsaan sochoosi"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Yeroo Num Lock dhaamaa ta’u: 5 ni cuqaasa, + si’a lama cuqaasa, 0 ni qaba, . immoo ni gadhiisa. / * - qabduu bitaa, gidduu yookaan mirgaa filu."
+
+msgid "Speed with the number pad"
+msgstr "Saffisa furtuu lakkoofsaa"
+
+msgid "Time until full speed"
+msgstr "Yeroo hanga saffisa guutuutti"
+
+msgid "Click by resting the pointer"
+msgstr "Akeektuu dhaabuun cuqaasi"
+
+msgid "Rest before the click"
+msgstr "Cuqaasa dura boqonnaa"
+
+msgid "Right click by holding the left button"
+msgstr "Qabduu bitaa qabuun cuqaasa mirgaa"
+
+msgid "Hold the button for"
+msgstr "Qabduu hammam qabu"
+
+msgid "Flash instead of a sound"
+msgstr "Bakka sagalee calaqqisa"
+
+msgid "Window title"
+msgstr "Mata duree foddaa"
+
+msgid "Whole screen"
+msgstr "Iskiriinii guutuu"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl bakka akeektuun jiru agarsiisa"
+
+msgid "Magnify more or less"
+msgstr "Caalaatti guddisi yookaan xiqqeessi"
+
+msgid "Magnification"
+msgstr "Guddisuu"
+
+msgid "It magnifies"
+msgstr "Kan guddisu"
+
+msgid "Around the pointer"
+msgstr "Naannoo akeektuu"
+
+msgid "Follow what is typed"
+msgstr "Waan barreeffamu hordofi"
+
+msgid "Click"
+msgstr "Cuqaasa"
+
+msgid "Double click"
+msgstr "Cuqaasa lama"
+
+msgid "Right click"
+msgstr "Cuqaasa mirgaa"
+
+msgid "Drag"
+msgstr "Harkisi"
+
+msgid "To another corner"
+msgstr "Gara golee biraatti"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Neetworkii shiboo"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Daataa moobaayilaa"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Meeshaaleen biroo karaa kompiitara kanaa interneetii seenu. Yeroo sanatti kompiitarichi neetworkii Wi-Fi mataa isaa keessaa ba’a."
+
+msgid "Connect"
+msgstr "Qunnamsiisi"
+
+msgid "Disconnect"
+msgstr "Addaan kuti"
+
+msgid "Forget"
+msgstr "Dagadhu"
+
+msgid "Connecting…"
+msgstr "Qunnamsiisaa jira…"
+
+msgid "Almost there…"
+msgstr "Dhihaateera…"
+
+msgid "Hidden network"
+msgstr "Neetworkii dhokataa"
+
+msgid "Name of the network"
+msgstr "Maqaa neetworkii"
+
+msgid "Search again"
+msgstr "Irra deebi’ii barbaadi"
+
+msgid "Searching…"
+msgstr "Barbaadaa jira…"
+
+msgid "No internet"
+msgstr "Interneetiin hin jiru"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Kompiitarri kun qunnameera, neetworkiin garuu interneetii bira hin gahu."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Neetworkiin kun dura fuula weebii irratti akka seentan barbaada."
+
+msgid "Open the login page"
+msgstr "Fuula seensaa bani"
+
+msgid "Saved"
+msgstr "Olkaa’ameera"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Neetworkiin kun jecha icciitii hin qabu. Namoonni dhihoo jiran waan ergamu dubbisuu danda’u ta’a."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Neetworkiin kun herrega dhaabbataa yookaan mana barumsaa barbaada. Bal’ina neetworkii keessatti galchaa."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Eegumsi neetworkii kanaa moofaa fi cabsuuf salphaadha. Bal’ina neetworkii keessatti qofa qindaa’uu danda’a."
+
+msgid "Network details"
+msgstr "Bal’ina neetworkii"
+
+msgid "The connection did not work. Try again."
+msgstr "Qunnamtiin hin milkoofne. Irra deebi’aatii yaalaa."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Neetworkichi kompiitara kana dideera. Jechi icciitii dogoggora ta’uu danda’a, yookaan neetworkichi baay’ee fagoo dha."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Neetworkichi hin deebisu. Raawutara isaa deebisanii kaasuun gargaaruu danda’a."
+
+msgid "This network is not nearby any more."
+msgstr "Neetworkiin kun kana booda dhihoo hin jiru."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Kana jijjiiruuf eeyyama hin qabdan. Nama kompiitara kana to’atu gaafadhaa."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Tajaajilli neetworkii hin deebisu. Yeroo xiqqoo booda irra deebi’aatii yaalaa."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "NetworkManager kompiitara kana irratti waan hin hojjenneef neetworkiin asitti filatamuu hin danda’u."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Kompiitarri kun Wi-Fi hin qabu."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Furtuun kompiitara irra jiru tokko Wi-Fi dhaamseera."
+
+msgid "The password has at least 8 characters."
+msgstr "Jechi icciitii yoo xiqqaate arfii 8 qaba."
+
+msgid "No cable"
+msgstr "Shiboon hin jiru"
+
+msgid "All networks"
+msgstr "Neetworkiiwwan hunda"
+
+msgid "No networks nearby"
+msgstr "Neetworkiin dhihoo hin jiru"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN kun jecha icciitii isaa karaa asitti agarsiifamuu hin dandeenyeen gaafata. Jecha icciitii bal’ina neetworkii keessatti olkaa’aatii VPN deebisaa banaa."
+
+msgid "Private key"
+msgstr "Furtuu dhuunfaa"
+
+msgid "Password of the certificate"
+msgstr "Jecha icciitii waraqaa ragaa"
+
+msgid "Show the password"
+msgstr "Jecha icciitii agarsiisi"
+
+msgid "Cancel"
+msgstr "Dhiisi"
+
+msgid "Back"
+msgstr "Duubatti"
+
+msgid "My shortcuts"
+msgstr "Qaxxaamuroota koo"
+
+msgid "New shortcut"
+msgstr "Qaxxaamura haaraa"
+
+msgid "Press the new keys"
+msgstr "Furtuuwwan haaraa dhiibaa"
+
+msgid "Esc cancels."
+msgstr "Esc ni dhiisisa."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Furtuuwwan qabaman asitti filadhaa, sana booda isa dhumaa dhiibaa."
+
+msgid "Used by: {}"
+msgstr "Kan fayyadamu: {}"
+
+msgid "Take over"
+msgstr "Itti fudhadhu"
+
+msgid "Other keys"
+msgstr "Furtuuwwan biroo"
+
+msgid "Use anyway"
+msgstr "Ta’us fayyadami"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Appiiwwan hedduun furtuuwwan kana ofii isaanii fayyadamu. Kana booda isaan hin argatan."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Furtuun kun barreessuufi. Ctrl, Alt yookaan Super isa wajjin qabaa."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 hanga F12 kan sirna mataa isaati. Yeroo iskiriiniin dhaabbatu karaa ittiin ba’aniidha."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Furtuuwwan kun afaan kiiboordii jijjiiru. Fuulli Kiiboordii kan biroo kanaaf qaba."
+
+msgid "Change"
+msgstr "Jijjiiri"
+
+msgid "Remove"
+msgstr "Baasi"
+
+msgid "Add other keys"
+msgstr "Furtuuwwan biroo dabali"
+
+msgid "Set back to"
+msgstr "Gara kanaatti deebisi"
+
+msgid "Set all shortcuts back"
+msgstr "Qaxxaamuroota hunda deebisi"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Sana booda furtuuwwan deskitooppii akka guyyaa jalqabaa ta’u. Qaxxaamuroonni koo bakka furtuun isaanii bilisa ta’etti ni hafu."
+
+msgid "Open an app"
+msgstr "Appii bani"
+
+msgid "Open a page or turn a switch"
+msgstr "Fuula bani yookaan furtuu jijjiiri"
+
+msgid "Such as: firefox --private-window"
+msgstr "Fakkeenyaaf: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Sagantaan akkasii kompiitara kana irra hin jiru."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Faayilli ~/.config/labwc/rc.xml kan keessani, kanaaf jijjiiramni asitti godhamu bu’aa hin qabu."
+
+msgid "Louder"
+msgstr "Sagalee ol kaasi"
+
+msgid "Quieter"
+msgstr "Sagalee gadi buusi"
+
+msgid "Sound off or on"
+msgstr "Sagalee dhaamsi yookaan bani"
+
+msgid "Play or pause"
+msgstr "Taphachiisi yookaan dhaabi"
+
+msgid "Pause"
+msgstr "Yeroof dhaabi"
+
+msgid "Next track"
+msgstr "Sirba itti aanu"
+
+msgid "Previous track"
+msgstr "Sirba duraa"
+
+msgid "Brighter screen"
+msgstr "Ifa iskiriinii dabali"
+
+msgid "Darker screen"
+msgstr "Ifa iskiriinii hir’isi"
+
+msgid "Previous window"
+msgstr "Foddaa duraa"
+
+msgid "Screenshot of the whole screen"
+msgstr "Suuraa iskiriinii guutuu"
+
+msgid "Show the window put aside"
+msgstr "Foddaa cinaatti kaa’ame agarsiisi"
+
+msgid "Calculator"
+msgstr "Herregduu"
+
+msgid "Documents"
+msgstr "Galmeewwan"
+
+msgid "Spreadsheets"
+msgstr "Wardii herregaa"
+
+msgid "Presentations"
+msgstr "Dhiheessiiwwan"
+
+msgid "Source code"
+msgstr "Koodii maddaa"
+
+msgid "Files open with"
+msgstr "Faayiloonni kan ittiin banaman"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Kun yeroo seentan jalqabu. Kan hin barbaachifne dhaamsaa: kompiitarri dafee qophaa’a."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Deskitooppiin ofumaan kana hojjeta, kanaaf dhaamaa ta’ee tura"
+
+msgid "From the system"
+msgstr "Sirna irraa"
+
+msgid "Wait before it starts"
+msgstr "Osoo hin jalqabin eegi"
+
+msgid "Start now"
+msgstr "Amma jalqabi"
+
+msgid "{} s"
+msgstr "{} s"
+
+msgid "What is plugged in"
+msgstr "Waan itti suuqame"
+
+msgid "When a USB drive comes"
+msgstr "Yeroo USB’n dhufu"
+
+msgid "When a memory card comes"
+msgstr "Yeroo kaardiin yaadannoo dhufu"
+
+msgid "When a disc comes"
+msgstr "Yeroo diiskiin dhufu"
+
+msgid "When a camera comes"
+msgstr "Yeroo kaameraan dhufu"
+
+msgid "When a phone or player comes"
+msgstr "Yeroo bilbilli yookaan taphachiisaan dhufu"
+
+msgid "Open the folder"
+msgstr "Foldarii bani"
+
+msgid "Do nothing"
+msgstr "Homaa hin godhin"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Itti suuqameera. Banuu barbaadduu?"
+
+msgid "You can take it out now."
+msgstr "Amma baasuu dandeessu."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Ammayyuu {} fayyadamaa jira. Cufaatii irra deebi’aa yaalaa."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Sagantaan tokko ammayyuu itti fayyadamaa jira. Faayiloota isaa cufaatii irra deebi’aa yaalaa."
+
+msgid "Please wait, leave it in"
+msgstr "Maaloo eegaa, hin baasinaa"
+
+msgid "Locked with a password"
+msgstr "Jecha icciitiin qulfaa’aa"
+
+msgid "Password for {}"
+msgstr "Jecha icciitii {}"
+
+msgid "It could not be opened."
+msgstr "Banamuu hin dandeenye."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Baafamuu hin dandeenye. Achumatti dhiisaatii irra deebi’aa yaalaa."
+
+msgid "USB drive"
+msgstr "USB"
+
+msgid "Memory card"
+msgstr "Kaardii yaadannoo"
+
+msgid "Disc"
+msgstr "Diiskii"
+
+msgid "Camera"
+msgstr "Kaameraa"
+
+msgid "Phone or player"
+msgstr "Bilbila yookaan taphachiisaa"
+
+msgid "Cut"
+msgstr "Muri"
+
+msgid "Paste"
+msgstr "Itti maxxansi"
+
+msgid "Select all"
+msgstr "Hunda fili"
+
+msgid "New folder"
+msgstr "Foldarii haaraa"
+
+msgid "New document"
+msgstr "Galmee haaraa"
+
+msgid "Empty document"
+msgstr "Galmee duwwaa"
+
+msgid "Sort by"
+msgstr "Kanaan tartiibsi"
+
+msgid "Kind"
+msgstr "Gosa"
+
+msgid "Size"
+msgstr "Guddina"
+
+msgid "Keep the icons sorted"
+msgstr "Sajoowwan tartiibaan haa turan"
+
+msgid "Close the gaps"
+msgstr "Bakka duwwaa cufi"
+
+msgid "Delete forever"
+msgstr "Yeroo hundaaf haqi"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "“{}” ni haqama. Kun deebi’uu hin danda’u."
+
+msgid "There is no trash for this place."
+msgstr "Bakka kanaaf qodaan balfaa hin jiru."
+
+msgid "{} and more: {}"
+msgstr "{} fi dabalata: {}"
+
+msgid "This name is already there"
+msgstr "Maqaan kun duraan jira"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nYoo bakka buustan, inni moofaan gara balfaa deema."
+
+msgid "Keep both"
+msgstr "Lachuu hambisi"
+
+msgid "Replace"
+msgstr "Bakka buusi"
+
+msgid "Skip"
+msgstr "Irra darbi"
+
+msgid "Copying…"
+msgstr "Garagalchaa jira…"
+
+msgid "Moving…"
+msgstr "Sochoosaa jira…"
+
+msgid "This did not work"
+msgstr "Kun hin milkoofne"
+
+msgid "You do not have the right to do this."
+msgstr "Kana gochuuf mirga hin qabdan."
+
+msgid "The disk is full."
+msgstr "Diiskiin guuteera."
+
+msgid "This file or folder is no longer there."
+msgstr "Faayilli yookaan foldariin kun kana booda hin jiru."
+
+msgid "A folder cannot go into itself."
+msgstr "Foldariin of keessa galuu hin danda’u."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Kun maqaa ta’uu hin danda’u. Duwwaa ta’uu yookaan “/” qabaachuu hin qabu."
+
+msgid "{} more"
+msgstr "{} dabalata"
+
+msgid "Drives and USB sticks"
+msgstr "Diiskiiwwanii fi USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Kun deskitooppii irra faayiloota cina jiru."
+
+msgid "Screen with the icons"
+msgstr "Iskiriinii sajoowwan qabu"
+
+msgid "Show messages with mako"
+msgstr "Ergaa mako’n agarsiisi"
+
+msgid "Numbers on the icons of programs"
+msgstr "Lakkoofsa sajoo sagantaalee irratti"
+
+msgid "Do not disturb at set times"
+msgstr "Yeroo murtaa’etti hin jeeqin"
+
+msgid "Starts at"
+msgstr "Kan jalqabu"
+
+msgid "Ends at"
+msgstr "Kan dhumu"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Yeroo iskiriiniin qoodamu hin jeeqin"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Yeroo sagantaan iskiriinii guutu hin jeeqin"
+
+msgid "Every program that sends something appears here."
+msgstr "Sagantaan waa ergu hundi asitti mul’ata."
+
+msgid "Allow messages"
+msgstr "Ergaa hayyami"
+
+msgid "Show on the screen"
+msgstr "Iskiriinii irratti agarsiisi"
+
+msgid "Play a sound"
+msgstr "Sagalee taphachiisi"
+
+msgid "Show the text on the lock screen"
+msgstr "Barreeffama iskiriinii qulfii irratti agarsiisi"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Yeroo “Hin jeeqin” illee haa mul’atu"
+
+msgid "Only in the list"
+msgstr "Tarree keessatti qofa"
+
+msgid "Now"
+msgstr "Amma"
+
+msgid "{} min ago"
+msgstr "daq {} dura"
+
+msgid "{} h ago"
+msgstr "sa’aatii {} dura"
+
+msgid "Remove all"
+msgstr "Hunda baasi"
+
+msgid "Reply"
+msgstr "Deebisi"
+
+msgid "Send"
+msgstr "Ergi"
+
+msgid "Louder than 100%"
+msgstr "100% ol"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Waraabbii sagalee xiqqaaf gaariidha. Kan biroo gurratti hammaachuu danda’u."
+
+msgid "Balance left and right"
+msgstr "Madaallii bitaa fi mirgaa"
+
+msgid "Connector"
+msgstr "Qunnamsiisaa"
+
+msgid "Test the speakers"
+msgstr "Dubbistuuwwan sagalee yaali"
+
+msgid "Front left"
+msgstr "Fuuldura bitaa"
+
+msgid "Front right"
+msgstr "Fuuldura mirga"
+
+msgid "Center"
+msgstr "Gidduu"
+
+msgid "Bass speaker"
+msgstr "Dubbistuu sagalee furdaa"
+
+msgid "Side left"
+msgstr "Cinaa bitaa"
+
+msgid "Side right"
+msgstr "Cinaa mirga"
+
+msgid "Back left"
+msgstr "Duuba bitaa"
+
+msgid "Back right"
+msgstr "Duuba mirga"
+
+msgid "What it hears now"
+msgstr "Waan amma dhaga’u"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Akkaataa meeshaan itti hojjetu: maayikiroofoonii isaa wajjin yookaan malee, yookaan karaa HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Appiiwwan amma taphachiisan yookaan waraaban. Cuqaasuun tokkoof meeshaa biraa fila."
+
+msgid "Like all others"
+msgstr "Akkuma kan biroo hundaa"
+
+msgid "The sound system does not answer"
+msgstr "Sirni sagalee hin deebisu"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire hojjechaa hin jiru. Yeroo baay’ee seensa irratti jalqaba, fuulli kunis akkuma inni dhufeen itti fufa."
+
+msgid "Sound of a notification"
+msgstr "Sagalee beeksisaa"
+
+msgid "Sound at login"
+msgstr "Sagalee seensaa"
+
+msgid "Sound at logout"
+msgstr "Sagalee ba’iinsaa"
+
+msgid "Sound when plugged in"
+msgstr "Sagalee yeroo waa itti suuqamu"
+
+msgid "Sound when pulled out"
+msgstr "Sagalee yeroo waa irraa buqqa’u"
+
+msgid "Sound of an almost empty battery"
+msgstr "Sagalee baatirii dhumachuuf jiruu"
+
+msgid "Sound of a screenshot"
+msgstr "Sagalee suuraa iskiriinii"
+
+msgid "Sound of louder and quieter"
+msgstr "Sagalee ol kaasuu fi gadi buusuu"
+
+msgid "Sound of the timer"
+msgstr "Sagalee lakkooftuu yeroo"
+
+msgid "Usual sound"
+msgstr "Sagalee baratamaa"
+
+msgid "No sound"
+msgstr "Sagalee malee"
+
+msgid "Choose a file"
+msgstr "Faayila fili"
+
+msgid "{} uses the microphone"
+msgstr "{} maayikiroofoonii fayyadamaa jira"
+
+msgid "{} uses the camera"
+msgstr "{} kaameraa fayyadamaa jira"
+
+msgid "Position in the song"
+msgstr "Iddoo sirba keessaa"
+
+msgid "Time to think again before the end"
+msgstr "Dhuma dura yeroo irra deebi’anii itti yaadan"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Kompiitarri osoo hin dhaamin yookaan deebi’ee hin ka’in dura, akkasumas osoo hin ba’in dura. 0 yoo ta’e yeruma sana ta’a."
+
+msgid "Shut the computer down?"
+msgstr "Kompiitarri haa dhaamuu?"
+
+msgid "Restart the computer?"
+msgstr "Kompiitarri deebi’ee haa ka’uu?"
+
+msgid "Log out?"
+msgstr "Ba’uu barbaadduu?"
+
+msgid "By itself in {} s"
+msgstr "Sekondii {} booda ofumaan"
+
+msgid "The programs are closing…"
+msgstr "Sagantaaleen cufamaa jiru…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Kun ammayyuu banaadha. Waan hin olkaa’amne qabaachuu danda’u."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Wanti tokko ammayyuu hojjechaa jira, akka eegdanis isin gaafata."
+
+msgid "Do it anyway"
+msgstr "Ta’us godhi"
+
+msgid "Stay"
+msgstr "Turi"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Deebisii kaasiitii qindaa’ina firmware seeni"
+
+msgid "Restart into {}"
+msgstr "Deebisii kaasiitii {} seeni"
+
+msgid "Copy a report about this computer"
+msgstr "Gabaasa kompiitara kanaa garagalchi"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Meeshaa fi fooyya’aa isaa, namoota isin gargaaraniif. Maqaan, lakkoofsi seerii yookaan teessoon keessa hin jiru."
+
+msgid "Copied"
+msgstr "Garagalfameera"
+
+msgid "Weak"
+msgstr "Laafaa"
+
+msgid "Fair"
+msgstr "Giddu galeessa"
+
+msgid "Good"
+msgstr "Gaarii"
+
+msgid "Strong"
+msgstr "Cimaa"
+
+msgid "Touchpad"
+msgstr "Taachpaadii"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Yeroo maawusiin jiru taachpaadii dhaamsi"
+
+msgid "Speed of the touchpad"
+msgstr "Saffisa taachpaadii"
+
+msgid "Faster with a quick finger"
+msgstr "Quba saffisaan caalaatti saffisaa"
+
+msgid "Page follows the fingers"
+msgstr "Fuulli quba hordofa"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Saffisa marsuu taachpaadii"
+
+msgid "Scroll with"
+msgstr "Kan ittiin marsan"
+
+msgid "Two fingers"
+msgstr "Quba lama"
+
+msgid "Edge of the touchpad"
+msgstr "Qarqara taachpaadii"
+
+msgid "Right click on the touchpad"
+msgstr "Taachpaadii irratti cuqaasa mirgaa"
+
+msgid "In the corner"
+msgstr "Golee irratti"
+
+msgid "Tap, then hold to drag"
+msgstr "Tuqi, sana booda harkisuuf qabi"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Yeroo qubni ka’u harkisuun itti fufa"
+
+msgid "Distance before dragging starts"
+msgstr "Harkisuun osoo hin jalqabin fageenya"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Qabduu gidduu qabanii sochoosuun marsi"
+
+msgid "The touchscreen is"
+msgstr "Iskiriiniin tuqaa"
+
+msgid "Pen and tablet"
+msgstr "Qalama fi taabileetii"
+
+msgid "The pen writes on"
+msgstr "Qalamni kan irratti barreessu"
+
+msgid "Tablet for the left hand"
+msgstr "Taabileetii harka bitaaf"
+
+msgid "Pressure for a thick line"
+msgstr "Dhiibbaa sarara furdaaf"
+
+msgid "Light"
+msgstr "Salphaa"
+
+msgid "Firm"
+msgstr "Jabaa"
+
+msgid "Lower button of the pen"
+msgstr "Qabduu qalamaa isa jalaa"
+
+msgid "Upper button of the pen"
+msgstr "Qabduu qalamaa isa gubbaa"
+
+msgid "Middle click"
+msgstr "Cuqaasa gidduu"
+
+msgid "The pen moves like a mouse"
+msgstr "Qalamni akka maawusii socho’a"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Saffisa qalamaa akka maawusiitti"
+
+msgid "Unused at the left"
+msgstr "Bitaan kan hin fayyadamne"
+
+msgid "Unused at the top"
+msgstr "Gubbaan kan hin fayyadamne"
+
+msgid "Width in use"
+msgstr "Bal’ina fayyadamaa jiru"
+
+msgid "Height in use"
+msgstr "Olka’iinsa fayyadamaa jiru"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Bal’ina yookaan olka’iinsaaf 0 mm hanga dhuma taabileetiitti deema."
+
+msgid "Try the pen here"
+msgstr "Qalama asitti yaalaa"
+
+msgid "Turn the picture with the computer"
+msgstr "Suuraa kompiitara wajjin naannessi"
+
+msgid "Brightness follows the room"
+msgstr "Ifni iskiriinii ifa kutaa hordofa"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Kutaa dukkanaa keessatti iskiriiniin caalaatti dukkanaa’a, garuu isa isin qindeessitan caalaa hin ifu."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Meeshaa Thunderbolt kana ni hayyamtuu?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Meeshaan akkasii waan yaadannoo keessa jiru hunda dubbisuu danda’a. Kan amantan qofa hayyamaa."
+
+msgid "Once"
+msgstr "Si’a tokko"
+
+msgid "Always"
+msgstr "Yeroo hunda"
+
+msgid "Allowed"
+msgstr "Hayyamameera"
+
+msgid "Nothing was plugged in yet"
+msgstr "Hanga ammaatti homtuu itti hin suuqamne"
+
+msgid "Printing"
+msgstr "Maxxansuu"
+
+msgid "Waiting to print"
+msgstr "Maxxansaaf eegaa jiru"
+
+msgid "The printer has no paper"
+msgstr "Maxxansituun waraqaa hin qabu"
+
+msgid "Paper is stuck in the printer"
+msgstr "Waraqaan maxxansituu keessatti qabameera"
+
+msgid "The printer has no ink"
+msgstr "Halluun maxxansituu dhumeera"
+
+msgid "The printer is low on ink"
+msgstr "Halluun maxxansituu dhumachuuf jira"
+
+msgid "The printer is open"
+msgstr "Maxxansituun banaadha"
+
+msgid "The printer does not answer"
+msgstr "Maxxansituun hin deebisu"
+
+msgid "The printer needs you"
+msgstr "Maxxansituun isin barbaada"
+
+msgid "The printer is paused"
+msgstr "Maxxansituun yeroof dhaabbateera"
+
+msgid "Graphics cards"
+msgstr "Kaardiiwwan giraafiksii"
+
+msgid "Draws the desktop"
+msgstr "Deskitooppii kaasa"
+
+msgid "For games and large programs"
+msgstr "Taphaa fi sagantaalee gurguddaaf"
+
+msgid "Appointments"
+msgstr "Beellamoota"
+
+msgid "New appointment"
+msgstr "Beellama haaraa"
+
+msgid "What is it?"
+msgstr "Maali?"
+
+msgid "All day"
+msgstr "Guyyaa guutuu"
+
+msgid "Begins"
+msgstr "Kan jalqabu"
+
+msgid "Ends"
+msgstr "Kan dhumu"
+
+msgid "Nothing planned"
+msgstr "Wanti karoorfame hin jiru"
+
+msgid "Add"
+msgstr "Dabali"
+
+msgid "Remind me of appointments"
+msgstr "Beellama na yaadachiisi"
+
+msgid "How long before"
+msgstr "Hammam dura"
+
+msgid "Calendars from the web"
+msgstr "Kaalaandarota weebii irraa"
+
+msgid "Address of a calendar"
+msgstr "Teessoo kaalaandarii"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Sa’aatii tokkotti si’a tokko dubbifama, yeroo humni qusatamu yookaan bakka neetworkiin qarshii kaffalchiisutti garuu hin dubbifamu."
+
+msgid "There is no calendar at this address"
+msgstr "Teessoo kana irra kaalaandariin hin jiru"
+
+msgid "Folder with calendars"
+msgstr "Foldarii kaalaandarotaa"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Faayiloonni .ics’n dhumanii achi kaa’aman kaalaandarii keessatti agarsiifamu."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Kun diiskii biraati, kanaaf irraa homtuu hin haqamne."
+
+msgid "When not in use"
+msgstr "Yeroo hin fayyadamne"
+
+msgid "Under a window"
+msgstr "Foddaa jala"
+
+msgid "Main screen"
+msgstr "Iskiriinii ijoo"
+
+msgid "At the end"
+msgstr "Dhuma irratti"
+
+msgid "Size of the bar"
+msgstr "Guddina kabalaa"
+
+msgid "Arrange the bar"
+msgstr "Kabala qindeessi"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Kutaa filadhaa, xiyyaan sochoosaa yookaan baasaa."
+
+msgid "Screens with the bar"
+msgstr "Iskiriiniiwwan kabala qaban"
+
+msgid "More bars"
+msgstr "Kabala dabalataa"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Kabala isaa jijjiiruuf yookaan achitti dabaluuf qarqara filadhaa."
+
+msgid "Show the bars of"
+msgstr "Kabalawwan kanaa agarsiisi"
+
+msgid "This screen has its own bars"
+msgstr "Iskiriiniin kun kabala mataa isaa qaba"
+
+msgid "Remove this bar"
+msgstr "Kabala kana baasi"
+
+msgid "As on the first day"
+msgstr "Akka guyyaa jalqabaa"
+
+msgid "Settings of the bar"
+msgstr "Qindaa’ina kabalaa"
+
+msgid "What goes on now"
+msgstr "Waan amma adeemaa jiru"
+
+msgid "Network, sound and battery"
+msgstr "Neetworkii, sagalee fi baatirii"
+
+msgid "Line"
+msgstr "Sarara"
+
+msgid "Free space"
+msgstr "Bakka duwwaa"
+
+msgid "Next month"
+msgstr "Ji’a itti aanu"
+
+msgid "Previous month"
+msgstr "Ji’a darbe"
+
+msgid "Play"
+msgstr "Taphachiisi"
+
+msgid "Forget this group"
+msgstr "Garee kana dagadhu"
+
+msgid "Results"
+msgstr "Bu’aawwan"
+
+msgid "Your own color"
+msgstr "Halluu mataa keetii"
+
+msgid "Go to the bar"
+msgstr "Gara kabalaa deemi"
+
+msgid "Screen reader"
+msgstr "Dubbistuu iskiriinii"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Dubbistuun iskiriinii Orca waan iskiriinii irra jiru sagaleen dubbisa."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Dubbistuun iskiriinii ammaaf hin fe’amne. Maaloo paakeejii “orca” fe’aa."
+
+msgid "Minimized"
+msgstr "Xiqqaate"
+
+msgid "Extensions"
+msgstr "Dabaltoota"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Tokko tokkoon isaanii kutaa cufaa keessatti hojjeta, waan isin hayyamtan qofas argata. Yoo kufe, deskitooppiin itti fufa."
+
+msgid "It was turned off"
+msgstr "Dhaamfameera"
+
+msgid "It ended with an error"
+msgstr "Dogoggoraan xumurame"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Kutaa cufaa barbaada, kun immoo asitti hin danda’amu"
+
+msgid "It sent too much at once"
+msgstr "Al tokkotti waan garmalee baay’ee erge"
+
+msgid "What it said could not be understood"
+msgstr "Wanti inni jedhe hubatamuu hin dandeenye"
+
+msgid "It no longer answered"
+msgstr "Kana booda hin deebisne"
+
+msgid "It used too much of the computer"
+msgstr "Humna kompiitaraa garmalee fayyadame"
+
+msgid "Install from a file"
+msgstr "Faayila irraa fe’i"
+
+msgid "Install from a folder"
+msgstr "Foldarii irraa fe’i"
+
+msgid "It asks for"
+msgstr "Kan gaafatu"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Agarsiifamuu malee homaa hin gaafatu"
+
+msgid "Use the internet and the home network"
+msgstr "Interneetii fi neetworkii manaa fayyadamuu"
+
+msgid "Read the folder"
+msgstr "Foldarii dubbisuu"
+
+msgid "Put texts into the clipboard"
+msgstr "Barreeffama kilippiboordii keessa kaa’uu"
+
+msgid "Start apps and open web pages"
+msgstr "Appiiwwan kaasuu fi fuula weebii banuu"
+
+msgid "Show messages"
+msgstr "Ergaa agarsiisuu"
+
+msgid "See what you type into the search"
+msgstr "Waan barbaacha keessatti barreessitan arguu"
+
+msgid "Read files that you choose for it"
+msgstr "Faayiloota isin isaaf filattan dubbisuu"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Yeroo baay’ee dammaquu, kunis baatirii fayyadama"
+
+msgid "Things on the desktop"
+msgstr "Wantoota deskitooppii irraa"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Bakka barbaaddanitti harkisaa. Tuqaaleen golee isaanii irra jiran waan tokko tokkoon isaanii gochuu danda’an agarsiisu."
+
+msgid "Clock"
+msgstr "Sa’aatii"
+
+msgid "Photo frame"
+msgstr "Goodayyaa suuraa"
+
+msgid "Note"
+msgstr "Yaadannoo"
+
+msgid "Calendar"
+msgstr "Kaalaandarii"
+
+msgid "App on the desktop"
+msgstr "Appii deskitooppii irraa"
+
+msgid "Lock in place"
+msgstr "Bakkuma isaatti qulfi"
+
+msgid "With hands"
+msgstr "Harka sa’aatii wajjin"
+
+msgid "Choose a folder"
+msgstr "Foldarii fili"
+
+msgid "Write something"
+msgstr "Waa barreessi"
+
+msgid "Weather"
+msgstr "Haala qilleensaa"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Haala qilleensaa magaalaa tokkoo, Open-Meteo.com irraa. Tajaajilli sun magaalichaa fi teessoo interneetii keessan arga. Fayyadama dhuunfaaf bilisa."
+
+msgid "Town"
+msgstr "Magaalaa"
+
+msgid "Degrees Fahrenheit"
+msgstr "Digirii Faaranaayitii"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Qindaa’ina dabalata kanaa keessatti magaalaa filadhaa"
+
+msgid "Clear sky"
+msgstr "Samii qulqulluu"
+
+msgid "Partly cloudy"
+msgstr "Gartokkoon duumessaa’aa"
+
+msgid "Cloudy"
+msgstr "Duumessaa’aa"
+
+msgid "Fog"
+msgstr "Hurrii"
+
+msgid "Rain"
+msgstr "Rooba"
+
+msgid "Snow"
+msgstr "Cabbii"
+
+msgid "Thunderstorm"
+msgstr "Rooba bakakkaa"
+
+msgid "Wind"
+msgstr "Qilleensa"
+
+msgid "Humidity"
+msgstr "Jiidhina"
+
+msgid "Breaks"
+msgstr "Boqonnaa"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Akka kaatanii iskiriinii irraa ija buqqiftan isin yaadachiisa"
+
+msgid "Time between breaks"
+msgstr "Yeroo boqonnaa gidduu"
+
+msgid "Time for a break"
+msgstr "Yeroo boqonnaa ga’eera"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ka’aa, of diriirsaa, fagoo ilaalaa."
+
+msgid "I had a break"
+msgstr "Boqodheera"
+
+msgid "World time"
+msgstr "Sa’aatii addunyaa"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Yeroo magaalota biroo. Barbaachis ni beeka: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Magaalota, qoodduudhaan addaan ba’an"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Fooyya’aan haaraan waan dabalataa gaafata. Hanga isin sana hayyamtanitti dhaamaa ta’ee tura."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Kompiitarri kun kutaa cufaa uumuu hin danda’u, kanaaf dabaltoota Plumora qofatu hojjeta. Sagantaan bubblewrap hin jiru yookaan hojjechuuf eeyyama hin qabu."
+
+msgid "It was not installed"
+msgstr "Hin fe’amne"
+
+msgid "Allow and turn on"
+msgstr "Hayyamiitii bani"
+
+msgid "Turn off"
+msgstr "Dhaamsi"
+
+msgid "This link leads out of your visible folders"
+msgstr "Geessituun kun foldaroota keessan mul’atan keessaa gara alaatti geessa"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Dura maqaa faayila kanaa jijjiiraa. Maqaan isaa miidhameera"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Dabalanni maqaa kana qabu kan biraa duraan as jira. Inni kan irraa dhufe"
+
+msgid "Replace it"
+msgstr "Bakka buusi"
+
+msgid "Lock screen"
+msgstr "Iskiriinii qulfii"
+
+msgid "Screensaver"
+msgstr "Eegduu iskiriinii"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Yeroo namni tokkollee kompiitara xiqqoof hin fayyadamne dhufa. Furtuun yookaan akeektuun isa dhaaba."
+
+msgid "Folder with the pictures"
+msgstr "Foldarii suuraawwanii"
+
+msgid "Unlocks without a password within"
+msgstr "Jecha icciitii malee kan banamu yeroo kana keessatti"
+
+msgid "Digits"
+msgstr "Dijiitii"
+
+msgid "Hands"
+msgstr "Harka sa’aatii"
+
+msgid "Size of the clock"
+msgstr "Guddina sa’aatii"
+
+msgid "Clock with seconds"
+msgstr "Sa’aatii sekondii qabu"
+
+msgid "Date below the clock"
+msgstr "Guyyaa sa’aatii jalatti"
+
+msgid "Note for others"
+msgstr "Yaadannoo namoota biroof"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Yeroo iskiriiniin qulfame namni hundi dubbisuu danda’a, fakkeenyaaf “Sa’aatii saditti nan deebi’a”."
+
+msgid "Blurred wallpaper"
+msgstr "Suuraa duubaa dimimmisaa’aa"
+
+msgid "What plays, with its buttons"
+msgstr "Waan taphatamaa jiru, qabduuwwan isaa wajjin"
+
+msgid "How many messages have come"
+msgstr "Ergaan meeqa akka dhufe"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Qabduuwwan hirribaa fi dhaamsuu"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Iskiriinii qulfii moofaa fayyadami (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Iskiriiniin hin qulfamne"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Iskiriiniin qulfii jalqabuu danda’e hin jiru. Kompiitara dhiistanii osoo hin deemin dura ba’aa."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Yeroon herrega kanaa darbeera. Nama kompiitara to’atu gaafadhaa."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Jechi icciitii amma mirkanaa’uu hin danda’u. Irra deebi’aatii yaalaa."
+
+msgid "Switch person"
+msgstr "Nama jijjiiri"
+
+msgid "Press again"
+msgstr "Irra deebi’ii dhiibi"
+
+msgid "Mute"
+msgstr "Sagalee ukkaamsi"
+
+msgid "Shuffle"
+msgstr "Walitti makii taphachiisi"
+
+msgid "Repeat"
+msgstr "Irra deebi’i"
+
+msgid "The screen is unlocked"
+msgstr "Qulfiin iskiriinii banameera"
+
+msgid "It did not work: {}"
+msgstr "Hin milkoofne: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Kun Undora OS guutuu, paakeejii “undora”, barbaada. As irratti deskitooppii isaa qofatu fe’ame."
+
+msgid "Install"
+msgstr "Fe’i"
+
+msgid "Installing {} …"
+msgstr "{} fe’aa jira …"
+
+msgid "{} is ready"
+msgstr "{} qophaa’eera"
+
+msgid "There is no network"
+msgstr "Neetworkiin hin jiru"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Dura barreeffama filadhaa, sana booda furtuuwwan deebisaa dhiibaa"
+
+msgid "Text copied"
+msgstr "Barreeffamni garagalfameera"
+
+msgid "Nothing was copied yet"
+msgstr "Hanga ammaatti homtuu hin garagalfamne"
+
+msgid "No text was found there"
+msgstr "Achitti barreeffamni hin argamne"
+
+msgid "Color copied"
+msgstr "Halluun garagalfameera"
+
+msgid "Picture saved and copied"
+msgstr "Suuraan olkaa’ameera, garagalfameeras"
+
+msgid "Recording saved"
+msgstr "Waraabbiin olkaa’ameera"
+
+msgid "Send to a phone"
+msgstr "Gara bilbilaatti ergi"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Kana kaameraa bilbilaatiin iskaan godhaa"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Lachuu neetworkii tokko keessa jiraachuu qabu. Si’a tokko, daqiiqaa 10’f hojjeta."
+
+msgid "“{}” was sent"
+msgstr "“{}” ergameera"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” sagantaa Windows ti. Undora baay’ee isaanii Wine’n banuu danda’a, kunis naannoo 1 GB barbaada.\n\nSagantaalee namoota amantan irraa dhufan qofa banaa."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} fayyadamuun barreessuuf sagantaan dabalataa tokko barbaachisa. Haa fe’amuu?"
+
+msgid "Undora tools"
+msgstr "Meeshaalee Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Jecha icciitii haaraa filadhaa. Sana booda sirnichi isa moofaa gaafata."
+
+msgid "The password is changed"
+msgstr "Jechi icciitii jijjiirameera"
+
+msgid "The same again"
+msgstr "Isuma sana irra deebi’aa"
+
+msgid "The two passwords are not the same"
+msgstr "Jechoonni icciitii lamaan tokko miti"
+
+msgid "Continue"
+msgstr "Itti fufi"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Qunnamtiin interneetii hin jiru. Kompiitara qunnamsiisaatii irra deebi’aa yaalaa."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Diiskiin guuteera. Faayiloota kana booda isin hin barbaachifne haqaatii irra deebi’aa yaalaa."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Fe’iinsi yookaan haaromsi biraa ammayyuu hojjechaa jira. Daqiiqaa muraasa booda irra deebi’aa yaalaa."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Diiskiin dubbifamuu yookaan barreeffamuu hin dandeenye. Deebisaa itti suuqaatii ammas yaalaa."
+
+msgid "What the system says"
+msgstr "Waan sirnichi jedhu"
+
+msgid "Choose a password first"
+msgstr "Dura jecha icciitii filadhaa"
+
+msgid "A picture that is there already"
+msgstr "Suuraa duraan achi jiru"
+
+msgid "Take one with the camera"
+msgstr "Kaameraan tokko kaasi"
+
+msgid "Look into the camera…"
+msgstr "Kaameraa keessa ilaalaa…"
+
+msgid "Once more"
+msgstr "Ammas irra deebi’i"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Dubbistuun iskiriinii “Orca” waan iskiriinii irra jiru sagaleen dubbisa. Ammaaf hin fe’amne. Haa fe’amuu?"
