@@ -193,7 +193,8 @@ touchscreen. A swipe to the next workspace follows the fingers.
 and the picture can tear.
 
 **The apps of the last time:** when it is turned on, the programs that were open when you logged out open again at the next
-login. They come back as new windows; what was not saved is not kept.
+login. Their windows come back to their place, size and workspace; two windows of one program can be swapped. What was not
+saved is not kept.
 
 The bar and the panels are like frosted glass, through which the wallpaper shines. That is computed once for each
 wallpaper and not again for every picture, so it costs almost nothing. Windows behind a panel are therefore not seen
