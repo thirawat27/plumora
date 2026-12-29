@@ -119,13 +119,13 @@ other details, are set up in `nm-connection-editor`. This needs NetworkManager.
 
 ### This computer from afar
 
-**Remote use** is a page under "Connections". When it is on, another computer in the same network sees and uses this desktop with a
+**"Use this computer from another one"** is a page under "Connections". When it is on, another computer in the same network sees and uses this desktop with a
 program for VNC that knows encryption with RSA-AES or TLS, such as TigerVNC. The page shows the address, the name and a password
 that Plumora has made; "New password" makes another one, and the old one no longer works.
 
 - It is off at first, and never on without encryption and a password.
 - A sign on the bar shows that somebody is connected, and a click on it leads to the page. If Plumora can no longer see who is
-  connected, it ends the remote use.
+  connected, it ends that.
 - The lock screen stays locked for them too, until somebody types the password of the account.
 - Do not open the port 5900 to the internet. For use from outside, a VPN is the way.
 
@@ -369,7 +369,7 @@ firewall, is there [only on Undora OS](plumora.md#how-the-desktop-knows-that-the
 | Resources | Sharing by itself, memory, the largest programs |
 | Date and time | Time from the network, time zone, the form of the date on the desktop and on the bar, 12-hour clock, seconds, the first day and the numbers of the weeks, and the way to count years where there are two |
 | Appointments | Reminders, calendars from the web, a calendar server and where new ones go, the folder with calendars |
-| Remote use | Whether another computer can use this desktop, and its address, name and password |
+| Use this computer from another one | Whether that is allowed, and the address, the name and the password for it |
 | Account | Your picture, also from the camera, and password, a start without a password, other people who use the computer, and the guest login |
 | Privacy | The firewall, recent files, the clipboard history, what protects the computer |
 | Lock screen | The clock, whether the wallpaper is blurred, a note for others, music, messages and buttons on it, and what comes before it when nobody is there |
