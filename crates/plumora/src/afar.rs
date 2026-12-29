@@ -22,7 +22,7 @@ const CHOICE: &str = "from-afar";
 const FOLDER: &str = "afar";
 const SETTINGS: &str = "wayvnc";
 const PASSWORD: &str = "password";
-/// Signs of a password. With 32 to choose from, these are 80 bits.
+/// Signs of a password. With 31 to choose from, these are 79 bits.
 const LENGTH: usize = 16;
 /// How often a server that has just begun is asked whether it listens, with a tenth of a second between.
 const TRIES: usize = 50;
