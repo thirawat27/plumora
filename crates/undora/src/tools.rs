@@ -202,6 +202,10 @@ fn free_name(folder: &Path, name: &str, end: &str) -> PathBuf {
     names.find(|file| !file.exists()).unwrap_or_default()
 }
 
+/// What makes a film of the pictures, the best first. Fedora and openSUSE leave the first one out of their ffmpeg.
+const ENCODERS: [&[&str]; 2] =
+    [&["-c", "libx264"], &["-c", "libvpx-vp9", "-p", "deadline=realtime", "-p", "cpu-used=8"]];
+
 /// Starts to record a part of the screen, or ends the recording that runs. The file in the
 /// runtime folder says that one runs; the panel looks there too.
 pub fn record() -> Result<String, String> {
@@ -228,18 +232,25 @@ pub fn record() -> Result<String, String> {
     let name = file.to_string_lossy();
     // The pixel format that every player knows; it needs an even width and height.
     let even = "crop=trunc(iw/2)*2:trunc(ih/2)*2";
-    let words = ["-g", &area, "-c", "libx264", "-x", "yuv420p", "-F", even, "-f", &name];
-    let mut child = start("wf-recorder", &words)?;
-    std::fs::write(&mark, format!("{}\n{name}", child.id())).map_err(|error| error.to_string())?;
-    let status = child.wait().map_err(|error| error.to_string())?;
-    if mark.exists() {
+    let words = ["-g", &area, "-x", "yuv420p", "-F", even, "-f", &name];
+    let mut failure = String::new();
+    for encoder in ENCODERS {
+        let mut child = start("wf-recorder", &[encoder, &words].concat())?;
+        std::fs::write(&mark, format!("{}\n{name}", child.id())).map_err(|error| error.to_string())?;
+        let status = child.wait().map_err(|error| error.to_string())?;
+        if !mark.exists() {
+            return Ok(String::new());
+        }
         // It ended by itself, which is a failure.
         let _ = std::fs::remove_file(&mark);
-        let error = Word::Failed.with(&format!("wf-recorder ({status})"));
-        dialog::notify_as("error", Word::Center.say(), &error);
-        return Err(error);
+        failure = Word::Failed.with(&format!("wf-recorder ({status})"));
+        // Without the encoder it ends before it makes the file.
+        if file.exists() {
+            break;
+        }
     }
-    Ok(String::new())
+    dialog::notify_as("error", Word::Center.say(), &failure);
+    Err(failure)
 }
 
 fn is_recorder(number: &str) -> bool {
