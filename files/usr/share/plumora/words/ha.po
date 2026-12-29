@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ha\n"
+
+msgid "Use this computer from another one"
+msgstr "Yi amfani da wannan kwamfutar daga wata"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Ku haɗa da shirin VNC mai iya ɓoye bayanai, kamar TigerVNC. Ku kunna wannan kawai a hanyoyin sadarwa da kuka amince da su."
+
+msgid "Address"
+msgstr "Adireshi"
+
+msgid "User name"
+msgstr "Sunan mai amfani"
+
+msgid "New password"
+msgstr "Sabuwar kalmar sirri"
+
+msgid "Used from another computer"
+msgstr "Ana amfani da ita daga wata kwamfuta"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Ana buƙatar fakitin “wayvnc” don wannan."
+
+msgid "Calendar server"
+msgstr "Sabar kalanda"
+
+msgid "Address of the server"
+msgstr "Adireshin sabar"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Don Nextcloud da sauran sabobin da ke da CalDAV. Sababbin alƙawura ma za su iya zuwa can, kuma ana ajiye kalmar sirri a ma’ajiyar makullanku."
+
+msgid "New appointments go to"
+msgstr "Sababbin alƙawura za su je"
+
+msgid "This computer"
+msgstr "Wannan kwamfutar"
+
+msgid "Change appointment"
+msgstr "Sauya alƙawari"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "A halin da ake ciki, an sauya wannan alƙawari a wani wuri."
+
+msgid "Keep mine"
+msgstr "Bar nawa"
+
+msgid "Keep the other one"
+msgstr "Bar ɗayan"
+
+msgid "It could not be sent to the server."
+msgstr "Ba a iya aika shi zuwa sabar ba."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Sabar, sunan ko kalmar sirri ba daidai ba ne."
+
+msgid "Color profile"
+msgstr "Bayanin launi"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Bayanin launi na ICC yana nuna launuka a wannan allo yadda ya kamata su kasance. Yana aiki daga shiga ta gaba, amma ba tare da HDR ba."
+
+msgid "In a row"
+msgstr "A jere"
+
+msgid "One at a time"
+msgstr "Ɗaya bayan ɗaya"
+
+msgid "Faster pictures in games"
+msgstr "Hotuna masu sauri a wasanni"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Wasan da ya cika allo ba ya jiran allon kuma. Hoton zai iya yankewa."
+
+msgid "Frosted glass"
+msgstr "Gilashi mai hazo"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Yayin da sandar da fanel-fanel suka fi zama shara-shara, haka hoton bango zai fi fitowa ta cikinsu."
+
+msgid "Accent color from the wallpaper"
+msgstr "Launin ado daga hoton bango"
+
+msgid "Open the apps of the last time again"
+msgstr "Sake buɗe manhajojin da aka bari a baya"
+
+msgid "Start menu"
+msgstr "Menu na farawa"
+
+msgid "Panel with switches and calendar"
+msgstr "Fanel mai makunnai da kalanda"
+
+msgid "All windows"
+msgstr "Dukkan tagogi"
+
+msgid "Next window"
+msgstr "Taga ta gaba"
+
+msgid "Fill a half or a quarter"
+msgstr "Cika rabi ko kwata"
+
+msgid "Let a window float"
+msgstr "Bar taga ta yi shawagi"
+
+msgid "Put a window aside, show it again"
+msgstr "Ajiye taga a gefe, sake nuna ta"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Draw on a screenshot"
+msgstr "Yi zane a kan hoton allo"
+
+msgid "Pick a color from the screen"
+msgstr "Ɗauki launi daga allo"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "On-screen keyboard"
+msgstr "Madannan kan allo"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Gyara harshen madannai da bai dace ba"
+
+msgid "Open window"
+msgstr "Buɗaɗɗiyar taga"
+
+msgid "Used last"
+msgstr "Waɗanda aka yi amfani da su a ƙarshe"
+
+msgid "Search apps, files and settings"
+msgstr "Nemo manhajoji, fayiloli da saituna"
+
+msgid "Nothing found"
+msgstr "Ba a sami komai ba"
+
+msgid "Favorites"
+msgstr "Waɗanda aka fi so"
+
+msgid "All apps"
+msgstr "Dukkan manhajoji"
+
+msgid "Office"
+msgstr "Ofis"
+
+msgid "Media"
+msgstr "Kafofin sauti da bidiyo"
+
+msgid "Tools"
+msgstr "Kayan aiki"
+
+msgid "System"
+msgstr "Tsari"
+
+msgid "Log out"
+msgstr "Fita"
+
+msgid "Sleep"
+msgstr "Barci"
+
+msgid "Restart"
+msgstr "Sake kunnawa"
+
+msgid "Shut down"
+msgstr "Kashe"
+
+msgid "Network"
+msgstr "Hanyar sadarwa"
+
+msgid "Connected"
+msgstr "An haɗa"
+
+msgid "Not connected"
+msgstr "Ba a haɗa ba"
+
+msgid "Personal"
+msgstr "Na kai"
+
+msgid "Personalize"
+msgstr "Keɓancewa"
+
+msgid "Light mode"
+msgstr "Yanayin haske"
+
+msgid "Devices"
+msgstr "Na’urori"
+
+msgid "Display"
+msgstr "Allo"
+
+msgid "Connections"
+msgstr "Haɗe-haɗe"
+
+msgid "Care and tools"
+msgstr "Kulawa da kayan aiki"
+
+msgid "About"
+msgstr "Game da"
+
+msgid "Security"
+msgstr "Tsaro"
+
+msgid "Processor"
+msgstr "Injin sarrafawa"
+
+msgid "Memory"
+msgstr "Ƙwaƙwalwa"
+
+msgid "Free on the disk"
+msgstr "Sarari a kan faifai"
+
+msgid "Battery"
+msgstr "Baturi"
+
+msgid "Accessibility"
+msgstr "Sauƙin amfani"
+
+msgid "Mouse and touchpad"
+msgstr "Linzami da faifan taɓawa"
+
+msgid "Keyboard"
+msgstr "Madannai"
+
+msgid "Phones and devices"
+msgstr "Wayoyi da na’urori"
+
+msgid "Apps"
+msgstr "Manhajoji"
+
+msgid "Storage"
+msgstr "Ma’ajiya"
+
+msgid "Resources"
+msgstr "Albarkatu"
+
+msgid "Date and time"
+msgstr "Kwanan wata da lokaci"
+
+msgid "Account"
+msgstr "Asusu"
+
+msgid "Privacy"
+msgstr "Sirri"
+
+msgid "Accent color"
+msgstr "Launin ado"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Saƙonni suna jira a cikin fanel. Na gaggawa suna bayyana duk da haka."
+
+msgid "Show messages for"
+msgstr "Nuna saƙonni na tsawon"
+
+msgid "System sounds"
+msgstr "Sautukan tsari"
+
+msgid "Text size"
+msgstr "Girman rubutu"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Na desktop, da na rubutu a cikin shirye-shirye. Don ƙara girman komai, ku yi amfani da “Allo”."
+
+msgid "Pointer size"
+msgstr "Girman manuni"
+
+msgid "High contrast"
+msgstr "Babban bambancin launi"
+
+msgid "Click a screen to change it."
+msgstr "Ku danna allo don sauya shi."
+
+msgid "Use this screen"
+msgstr "Yi amfani da wannan allon"
+
+msgid "Resolution"
+msgstr "Ƙudurin hoto"
+
+msgid "Rotation"
+msgstr "Juyawa"
+
+msgid "Position"
+msgstr "Matsayi"
+
+msgid "To the left"
+msgstr "Zuwa hagu"
+
+msgid "To the right"
+msgstr "Zuwa dama"
+
+msgid "Mirror on every screen"
+msgstr "Hoto ɗaya a kowane allo"
+
+msgid "Keep these screens as they are?"
+msgstr "A bar waɗannan allunan yadda suke?"
+
+msgid "Keep"
+msgstr "Bari"
+
+msgid "Undo"
+msgstr "Soke"
+
+msgid "Play on"
+msgstr "Kunna sauti a"
+
+msgid "Listen with"
+msgstr "Saurara da"
+
+msgid "Microphone"
+msgstr "Makirufo"
+
+msgid "Volume of each app"
+msgstr "Ƙarfin sautin kowace manhaja"
+
+msgid "Pointer speed"
+msgstr "Saurin manuni"
+
+msgid "Left-handed"
+msgstr "Na mai amfani da hagu"
+
+msgid "Natural scrolling"
+msgstr "Gungurawa ta dabi’a"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Da gungurawa ta dabi’a, shafin yana bin yatsunku kamar a waya."
+
+msgid "Tap the touchpad to click"
+msgstr "Taɓa faifan taɓawa don dannawa"
+
+msgid "Languages of the keyboard"
+msgstr "Harsunan madannai"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space yana sauyawa tsakaninsu."
+
+msgid "Speed of a held key"
+msgstr "Saurin maɓallin da aka riƙe"
+
+msgid "Time until a held key repeats"
+msgstr "Lokaci kafin maɓallin da aka riƙe ya maimaita"
+
+msgid "Connect my devices"
+msgstr "Haɗa na’urorina"
+
+msgid "Pair, send files, find a phone"
+msgstr "Haɗa, aika fayiloli, nemo waya"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Ku shigar da KDE Connect a waya ko ɗaya kwamfutar, a hanyar sadarwa ɗaya. Sannan saƙonni, fayiloli da rubutun da aka kwafa za su riƙa tafiya tsakaninsu a ɓoye."
+
+msgid "Turn the screen off after"
+msgstr "Kashe allo bayan"
+
+msgid "Lock after"
+msgstr "Kulle bayan"
+
+msgid "Sleep after"
+msgstr "Yi barci bayan"
+
+msgid "Never"
+msgstr "Faufau"
+
+msgid "min"
+msgstr "minti"
+
+msgid "Web pages"
+msgstr "Shafukan yanar gizo"
+
+msgid "E-mail"
+msgstr "Imel"
+
+msgid "Pictures"
+msgstr "Hotuna"
+
+msgid "Video"
+msgstr "Bidiyo"
+
+msgid "Music"
+msgstr "Kiɗa"
+
+msgid "Text files"
+msgstr "Fayilolin rubutu"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Buɗe yayin shiga"
+
+msgid "Trash"
+msgstr "Kwandon shara"
+
+msgid "Share resources by itself"
+msgstr "Raba albarkatu da kansa"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Manhajar da ke gaba ce ta farko; waɗanda aka ɓoye suna ja da baya su mayar da ƙwaƙwalwa idan ta yi kaɗan. Idan baturi ya yi ƙasa, ana adana wuta."
+
+msgid "All running programs"
+msgstr "Dukkan shirye-shiryen da ke aiki"
+
+msgid "Set the clock from the internet"
+msgstr "Saita agogo daga intanet"
+
+msgid "Time zone"
+msgstr "Yankin lokaci"
+
+msgid "Change the password"
+msgstr "Sauya kalmar sirri"
+
+msgid "Remember recent files"
+msgstr "Tuna da fayilolin kwanan nan"
+
+msgid "Remember what was copied"
+msgstr "Tuna da abin da aka kwafa"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "A wannan kwamfutar kaɗai. Kashe shi yana kuma goge abin da ke ciki."
+
+msgid "Firewall"
+msgstr "Katangar tsaro"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Babu wanda zai iya kaiwa ga shiri a wannan kwamfutar daga hanyar sadarwa, sai dai idan kun buɗe tashar shirin."
+
+msgid "Computer"
+msgstr "Kwamfuta"
+
+msgid "Find a setting"
+msgstr "Nemo saiti"
+
+msgid "Wallpaper"
+msgstr "Hoton bango"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Zaɓi hoto"
+
+msgid "Font"
+msgstr "Nau’in rubutu"
+
+msgid "Round corners"
+msgstr "Kusurwoyi masu zagaye"
+
+msgid "Solid bar and panels"
+msgstr "Sanda da fanel marasa shara-shara"
+
+msgid "Outline of the clock"
+msgstr "Layin gefen agogo"
+
+msgid "Clock on the desktop"
+msgstr "Agogo a kan desktop"
+
+msgid "12-hour clock"
+msgstr "Agogon awa 12"
+
+msgid "Date on the desktop"
+msgstr "Kwanan wata a kan desktop"
+
+msgid "Date on the bar"
+msgstr "Kwanan wata a kan sanda"
+
+msgid "Search"
+msgstr "Bincike"
+
+msgid "More options"
+msgstr "Ƙarin zaɓuɓɓuka"
+
+msgid "Make your own form"
+msgstr "Yi naku tsarin"
+
+msgid "Weekday"
+msgstr "Ranar mako"
+
+msgid "Month"
+msgstr "Wata"
+
+msgid "Year"
+msgstr "Shekara"
+
+msgid "Order"
+msgstr "Jeri"
+
+msgid "Between them"
+msgstr "Tsakaninsu"
+
+msgid "Two digits for days and months"
+msgstr "Lambobi biyu na ranaku da watanni"
+
+msgid "Seconds on the bar"
+msgstr "Daƙiƙu a kan sanda"
+
+msgid "The week starts on"
+msgstr "Mako yana farawa ranar"
+
+msgid "Numbers of the weeks"
+msgstr "Lambobin makonni"
+
+msgid "Years"
+msgstr "Shekaru"
+
+msgid "When the lid closes"
+msgstr "Idan murfi ya rufe"
+
+msgid "The power button"
+msgstr "Maɓallin wuta"
+
+msgid "Magnifier"
+msgstr "Mai ƙara girma"
+
+msgid "Delete trash after 30 days"
+msgstr "Goge shara bayan kwana 30"
+
+msgid "Variable refresh rate"
+msgstr "Saurin sabunta allo mai sauyawa"
+
+msgid "HDR from the next login"
+msgstr "HDR daga shiga ta gaba"
+
+msgid "Log me in without a password"
+msgstr "Shigar da ni ba tare da kalmar sirri ba"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Bayan kunna kwamfuta kaɗai. Duk wanda ya kunna ta zai iya karanta fayilolinku."
+
+msgid "Other people"
+msgstr "Sauran mutane"
+
+msgid "My picture"
+msgstr "Hotona"
+
+msgid "Back to the usual look"
+msgstr "Koma kamannin da aka saba"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Launuka, hoton bango, sanda, agogo da tagogi za su koma yadda suke a ranar farko."
+
+msgid "Pointer color"
+msgstr "Launin manuni"
+
+msgid "Hue"
+msgstr "Nau’in launi"
+
+msgid "Saturation"
+msgstr "Cikar launi"
+
+msgid "Lightness"
+msgstr "Hasken launi"
+
+msgid "Color code"
+msgstr "Lambar launi"
+
+msgid "Multitasking"
+msgstr "Ayyuka da yawa"
+
+msgid "Arrange windows"
+msgstr "Shirya tagogi"
+
+msgid "Freely"
+msgstr "Yadda aka ga dama"
+
+msgid "In halves"
+msgstr "Rabi-rabi"
+
+msgid "One large"
+msgstr "Babba ɗaya"
+
+msgid "Gap between windows"
+msgstr "Tazara tsakanin tagogi"
+
+msgid "Solidity of other windows"
+msgstr "Kaurin sauran tagogi"
+
+msgid "Colored frame"
+msgstr "Firam mai launi"
+
+msgid "Number of workspaces"
+msgstr "Yawan wuraren aiki"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T yana sauya wannan. Super+maɓallan kibiya suna matsar da tagar da aka shirya, Super+F yana sa ta yi shawagi."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S yana ajiye taga a gefe, Super+S yana kawo ta kowane wurin aiki ya kuma sake ɓoye ta."
+
+msgid "Each screen has its own workspaces"
+msgstr "Kowane allo yana da nasa wuraren aiki"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Allon da manuni yake ciki kaɗai yake sauyawa. Super+` yana zuwa allo na gaba, Super+O yana aika taga can."
+
+msgid "Made by"
+msgstr "Wanda ya yi"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "One color"
+msgstr "Launi ɗaya"
+
+msgid "Background color"
+msgstr "Launin bango"
+
+msgid "How the picture fits"
+msgstr "Yadda hoto ya dace"
+
+msgid "Fills the screen"
+msgstr "Ya cika allo"
+
+msgid "Seen as a whole"
+msgstr "Ana ganinsa gaba ɗaya"
+
+msgid "Darker"
+msgstr "Mai duhu"
+
+msgid "Next picture after"
+msgstr "Hoto na gaba bayan"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Hotunan suna fitowa daga babban fayil ɗin hotonku."
+
+msgid "Icons on the desktop"
+msgstr "Gumaka a kan desktop"
+
+msgid "Hidden"
+msgstr "A ɓoye"
+
+msgid "Home folder"
+msgstr "Babban fayil na gida"
+
+msgid "Open"
+msgstr "Buɗe"
+
+msgid "Open with another app"
+msgstr "Buɗe da wata manhaja"
+
+msgid "Trust it and open"
+msgstr "Amince a buɗe"
+
+msgid "Rename"
+msgstr "Sauya suna"
+
+msgid "Move to trash"
+msgstr "Matsar zuwa shara"
+
+msgid "Empty the trash"
+msgstr "Zubar da shara"
+
+msgid "Eject"
+msgstr "Fitar da shi"
+
+msgid "Properties"
+msgstr "Bayanai"
+
+msgid "Use the icons of Xfce"
+msgstr "Yi amfani da gumakan Xfce"
+
+msgid "Small"
+msgstr "Ƙarami"
+
+msgid "Medium"
+msgstr "Matsakaici"
+
+msgid "Large"
+msgstr "Babba"
+
+msgid "Bar"
+msgstr "Sanda"
+
+msgid "Edge of the screen"
+msgstr "Gefen allo"
+
+msgid "Below"
+msgstr "Ƙasa"
+
+msgid "Above"
+msgstr "Sama"
+
+msgid "Apps on the bar"
+msgstr "Manhajoji a kan sanda"
+
+msgid "At the start"
+msgstr "A farko"
+
+msgid "In the middle"
+msgstr "A tsakiya"
+
+msgid "Hide the bar"
+msgstr "Ɓoye sanda"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Ku kai manuni gefen allo, sai ta dawo."
+
+msgid "Names of the windows"
+msgstr "Sunayen tagogi"
+
+msgid "Date"
+msgstr "Kwanan wata"
+
+msgid "Battery in percent"
+msgstr "Baturi a kashi cikin ɗari"
+
+msgid "Buttons of the windows"
+msgstr "Maɓallan tagogi"
+
+msgid "Left"
+msgstr "Hagu"
+
+msgid "Right"
+msgstr "Dama"
+
+msgid "Shadows"
+msgstr "Inuwoyi"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Cika rabi idan aka ja zuwa gefe"
+
+msgid "The keyboard follows the pointer"
+msgstr "Madannai suna bin manuni"
+
+msgid "A new window opens"
+msgstr "Sabuwar taga tana buɗewa"
+
+msgid "In steps"
+msgstr "A matakai"
+
+msgid "Where there is room"
+msgstr "Inda akwai wuri"
+
+msgid "At the pointer"
+msgstr "A wurin manuni"
+
+msgid "Corner for messages"
+msgstr "Kusurwar saƙonni"
+
+msgid "Speed of the wheel"
+msgstr "Saurin dabaran linzami"
+
+msgid "Faster when moved quickly"
+msgstr "Yana ƙara sauri idan aka motsa da sauri"
+
+msgid "Time for a double click"
+msgstr "Lokacin danna sau biyu"
+
+msgid "Touchpad rests while typing"
+msgstr "Faifan taɓawa yana hutawa yayin rubutu"
+
+msgid "Both buttons are the middle one"
+msgstr "Maɓallan biyu tare su ne na tsakiya"
+
+msgid "Number keys on after login"
+msgstr "Maɓallan lambobi a kunne bayan shiga"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock shi ne"
+
+msgid "Change the language with"
+msgstr "Sauya harshe da"
+
+msgid "Shortcuts"
+msgstr "Gajerun hanyoyi"
+
+msgid "Choose a program for each of these keys."
+msgstr "Ku zaɓi shiri don kowane daga waɗannan maɓallan."
+
+msgid "Windows"
+msgstr "Tagogi"
+
+msgid "Workspaces and screens"
+msgstr "Wuraren aiki da alluna"
+
+msgid "Fill the screen, or hide"
+msgstr "Cika allo, ko ɓoye"
+
+msgid "Go to the window beside"
+msgstr "Je zuwa tagar da ke gefe"
+
+msgid "Go to a workspace"
+msgstr "Je zuwa wurin aiki"
+
+msgid "Take the window to a workspace"
+msgstr "Kai tagar zuwa wurin aiki"
+
+msgid "Go to the next screen"
+msgstr "Je zuwa allo na gaba"
+
+msgid "Send the window to the next screen"
+msgstr "Aika tagar zuwa allo na gaba"
+
+msgid "Nothing"
+msgstr "Babu komai"
+
+msgid "Warmth"
+msgstr "Ɗumi"
+
+msgid "Night light in the evening"
+msgstr "Hasken dare da yamma"
+
+msgid "Dark mode in the evening"
+msgstr "Yanayin duhu da yamma"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Yamma daga 18:00 ne zuwa 6:00."
+
+msgid "Name of this computer"
+msgstr "Sunan wannan kwamfutar"
+
+msgid "Stage"
+msgstr "Dandamali"
+
+msgid "Picture held"
+msgstr "An tsayar da hoto"
+
+msgid "Swap two screens"
+msgstr "Musanya alluna biyu"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Dandamali shi ne allon da wasu suke kallo. Sanda, gumaka da saƙonni ba sa fitowa a kansa, kuma hotonsa zai iya tsayawa cik."
+
+msgid "Dark mode"
+msgstr "Yanayin duhu"
+
+msgid "On"
+msgstr "A kunne"
+
+msgid "Off"
+msgstr "A kashe"
+
+msgid "Language"
+msgstr "Harshe"
+
+msgid "Screenshot"
+msgstr "Hoton allo"
+
+msgid "Volume"
+msgstr "Ƙarfin sauti"
+
+msgid "Lock"
+msgstr "Kulle"
+
+msgid "Brightness"
+msgstr "Haske"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Babu shi"
+
+msgid "Power"
+msgstr "Wuta"
+
+msgid "Saving"
+msgstr "Adanawa"
+
+msgid "Balanced"
+msgstr "Daidaitacce"
+
+msgid "Fast"
+msgstr "Mai sauri"
+
+msgid "Just closed"
+msgstr "Waɗanda aka rufe yanzu"
+
+msgid "Timer"
+msgstr "Mai ƙidayar lokaci"
+
+msgid "Focus"
+msgstr "Mayar da hankali"
+
+msgid "It counts down on the bar"
+msgstr "Yana ƙidaya zuwa ƙasa a kan sanda"
+
+msgid "Time is up"
+msgstr "Lokaci ya ƙare"
+
+msgid "Keep these programs as a nest"
+msgstr "Ajiye waɗannan shirye-shiryen a matsayin sheƙa"
+
+msgid "Try it out without installing it"
+msgstr "Gwada shi ba tare da shigarwa ba"
+
+msgid "Animations"
+msgstr "Motsin hotuna"
+
+msgid "Night light"
+msgstr "Hasken dare"
+
+msgid "Health"
+msgstr "Lafiya"
+
+msgid "Record"
+msgstr "Yi rikodi"
+
+msgid "Stop"
+msgstr "Tsayar"
+
+msgid "Copy text"
+msgstr "Kwafi rubutu"
+
+msgid "The battery is almost empty"
+msgstr "Baturi ya kusa ƙarewa"
+
+msgid "Plug the computer in soon."
+msgstr "Ku haɗa kwamfutar da wuta nan ba da daɗewa ba."
+
+msgid "Guest"
+msgstr "Baƙo"
+
+msgid "No password needed"
+msgstr "Ba a buƙatar kalmar sirri"
+
+msgid "Password"
+msgstr "Kalmar sirri"
+
+msgid "Unlock"
+msgstr "Buɗe kulle"
+
+msgid "Log in"
+msgstr "Shiga"
+
+msgid "Good morning"
+msgstr "Barka da safiya"
+
+msgid "Good afternoon"
+msgstr "Barka da rana"
+
+msgid "Good evening"
+msgstr "Barka da yamma"
+
+msgid "AI programs"
+msgstr "Shirye-shiryen AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Bari shirye-shiryen AI su sarrafa wannan kwamfutar"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Suna haɗuwa ta MCP. Ba za su iya sauya komai ba sai da yardarku."
+
+msgid "Copy the connection"
+msgstr "Kwafi bayanin haɗin"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Ku liƙa shi a cikin saitunan MCP na shirin AI ɗinku."
+
+msgid "What it may do by itself"
+msgstr "Abin da zai iya yi da kansa"
+
+msgid "Stop it now"
+msgstr "Tsayar da shi yanzu"
+
+msgid "Ask first"
+msgstr "Tambaya da farko"
+
+msgid "It asks you before everything that it does."
+msgstr "Yana tambayarku kafin duk abin da zai yi."
+
+msgid "Helper"
+msgstr "Mataimaki"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Yana amfani da desktop da kansa, kuma yana tambaya kafin ya shigar da wani abu."
+
+msgid "Automatic"
+msgstr "Na atomatik"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Yana kuma shigarwa da sabuntawa da kansa. Kullum yana tambaya kafin ya cire wani abu."
+
+msgid "Until {}."
+msgstr "Har zuwa {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock yana kunne"
+
+msgid "Notifications"
+msgstr "Sanarwa"
+
+msgid "Airplane mode"
+msgstr "Yanayin jirgin sama"
+
+msgid "Do not disturb"
+msgstr "Kada a dame ni"
+
+msgid "No notifications"
+msgstr "Babu sanarwa"
+
+msgid "Checking…"
+msgstr "Ana dubawa…"
+
+msgid "Same as now"
+msgstr "Kamar yanzu"
+
+msgid "This file cannot be shown here"
+msgstr "Ba za a iya nuna wannan fayil a nan ba"
+
+msgid "The password is wrong. Try again."
+msgstr "Kalmar sirri ba daidai ba ce. Ku sake gwadawa."
+
+msgid "Apps change after you log in again"
+msgstr "Manhajoji za su sauya bayan kun sake shiga"
+
+msgid "New window"
+msgstr "Sabuwar taga"
+
+msgid "Keep on the bar"
+msgstr "Ajiye a kan sanda"
+
+msgid "Remove from the bar"
+msgstr "Cire daga sanda"
+
+msgid "Close"
+msgstr "Rufe"
+
+msgid "No open windows"
+msgstr "Babu buɗaɗɗun tagogi"
+
+msgid "Settings"
+msgstr "Saituna"
+
+msgid "Size of everything on the screen"
+msgstr "Girman duk abin da ke kan allo"
+
+msgid "Printers"
+msgstr "Na’urorin bugawa"
+
+msgid "Files"
+msgstr "Fayiloli"
+
+msgid "Updates"
+msgstr "Sabuntawa"
+
+msgid "Copy"
+msgstr "Kwafi"
+
+msgid "Only in this version"
+msgstr "A wannan sigar kaɗai"
+
+msgid "Only in the file of today"
+msgstr "A fayil na yau kaɗai"
+
+msgid "Font of titles"
+msgstr "Nau’in rubutun take"
+
+msgid "Font of documents"
+msgstr "Nau’in rubutun takardu"
+
+msgid "Font of code and the terminal"
+msgstr "Nau’in rubutun kod da terminal"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Terminal da ke buɗe yana riƙe nau’in rubutunsa har sai kun buɗe sabo."
+
+msgid "As in the interface"
+msgstr "Kamar na fuskar aiki"
+
+msgid "Smooth letters"
+msgstr "Haruffa masu santsi"
+
+msgid "In gray"
+msgstr "Da toka-toka"
+
+msgid "In color"
+msgstr "Da launi"
+
+msgid "Fit letters to the pixels"
+msgstr "Daidaita haruffa da pixel"
+
+msgid "Slightly"
+msgstr "Kaɗan"
+
+msgid "Fully"
+msgstr "Sosai"
+
+msgid "Order of the colors in a pixel"
+msgstr "Jerin launuka a cikin pixel"
+
+msgid "Kind of movement"
+msgstr "Nau’in motsi"
+
+msgid "Calm"
+msgstr "A natse"
+
+msgid "Usual"
+msgstr "Yadda aka saba"
+
+msgid "Lively"
+msgstr "Mai kuzari"
+
+msgid "Speed of movement"
+msgstr "Saurin motsi"
+
+msgid "Icons"
+msgstr "Gumaka"
+
+msgid "Shape of the pointer"
+msgstr "Siffar manuni"
+
+msgid "Look of programs"
+msgstr "Kamannin shirye-shirye"
+
+msgid "Add from a file"
+msgstr "Ƙara daga fayil"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Gumaka, manuniya da kamannin shirye-shirye, a tar ko zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Babu abin da za a iya ƙarawa daga wannan fayil"
+
+msgid "Stretched"
+msgstr "An miƙa shi"
+
+msgid "Side by side"
+msgstr "Gefe da gefe"
+
+msgid "Across all screens"
+msgstr "A dukkan alluna"
+
+msgid "Into a second color"
+msgstr "Zuwa launi na biyu"
+
+msgid "Second color"
+msgstr "Launi na biyu"
+
+msgid "In random order"
+msgstr "Ba tare da jeri ba"
+
+msgid "Another picture in the evening"
+msgstr "Wani hoto da yamma"
+
+msgid "For the screen"
+msgstr "Na allon"
+
+msgid "All"
+msgstr "Duka"
+
+msgid "As on all"
+msgstr "Kamar na duka"
+
+msgid "Save this look as a file"
+msgstr "Ajiye wannan kamanni a fayil"
+
+msgid "Take a look from a file"
+msgstr "Ɗauki kamanni daga fayil"
+
+msgid "Stay awake"
+msgstr "Kada a yi barci"
+
+msgid "Dim the screen after"
+msgstr "Rage hasken allo bayan"
+
+msgid "When nobody is there"
+msgstr "Idan babu kowa"
+
+msgid "Plugged in"
+msgstr "A haɗe da wuta"
+
+msgid "On battery"
+msgstr "A kan baturi"
+
+msgid "When the battery is almost empty"
+msgstr "Idan baturi ya kusa ƙarewa"
+
+msgid "Hibernate"
+msgstr "Dogon barci"
+
+msgid "Sleep, then hibernate"
+msgstr "Barci, sannan dogon barci"
+
+msgid "Keyboard light"
+msgstr "Hasken madannai"
+
+msgid "Programs in the background"
+msgstr "Shirye-shirye a bango"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Shirye-shirye kamar na hira suna nuna a nan cewa suna aiki. Wanda bai sami wuri ba yana bayan kibiya."
+
+msgid "Where each sign stands"
+msgstr "Inda kowace alama take"
+
+msgid "On the bar"
+msgstr "A kan sanda"
+
+msgid "Behind the arrow"
+msgstr "Bayan kibiya"
+
+msgid "No program shows a sign now"
+msgstr "Babu shirin da ke nuna alama yanzu"
+
+msgid "This program does not answer"
+msgstr "Wannan shirin ba ya amsawa"
+
+msgid "There is nothing in this menu"
+msgstr "Babu komai a wannan menu"
+
+msgid "Places"
+msgstr "Wurare"
+
+msgid "Recent files"
+msgstr "Fayilolin kwanan nan"
+
+msgid "Clear this list"
+msgstr "Share wannan jerin"
+
+msgid "Nothing here yet"
+msgstr "Babu komai a nan tukuna"
+
+msgid "New"
+msgstr "Sabo"
+
+msgid "Add to favorites"
+msgstr "Ƙara a waɗanda aka fi so"
+
+msgid "Remove from favorites"
+msgstr "Cire daga waɗanda aka fi so"
+
+msgid "Put on the desktop"
+msgstr "Sa a kan desktop"
+
+msgid "No longer open at login"
+msgstr "Kada a ƙara buɗewa yayin shiga"
+
+msgid "Hide from the menu"
+msgstr "Ɓoye daga menu"
+
+msgid "Show in the menu"
+msgstr "Nuna a menu"
+
+msgid "Hidden apps"
+msgstr "Ɓoyayyun manhajoji"
+
+msgid "Remove this app"
+msgstr "Cire wannan manhaja"
+
+msgid "Open with the other graphics card"
+msgstr "Buɗe da ɗaya katin zane"
+
+msgid "Name"
+msgstr "Suna"
+
+msgid "Icon"
+msgstr "Gunki"
+
+msgid "Command"
+msgstr "Umarni"
+
+msgid "Category"
+msgstr "Rukuni"
+
+msgid "Save"
+msgstr "Ajiye"
+
+msgid "Undo all changes"
+msgstr "Soke dukkan sauye-sauye"
+
+msgid "Run a command"
+msgstr "Gudanar da umarni"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab yana cika shi, Ctrl+Enter yana gudanar da shi a terminal."
+
+msgid "There is no program “{}”."
+msgstr "Babu shirin da ake kira “{}”."
+
+msgid "Show in its folder"
+msgstr "Nuna a babban fayil ɗinsa"
+
+msgid "Open with {}"
+msgstr "Buɗe da {}"
+
+msgid "Remove from this list"
+msgstr "Cire daga wannan jerin"
+
+msgid "Width of the start menu"
+msgstr "Faɗin menu na farawa"
+
+msgid "Height of the start menu"
+msgstr "Tsayin menu na farawa"
+
+msgid "Columns in the start menu"
+msgstr "Ginshiƙai a menu na farawa"
+
+msgid "Icons in the start menu"
+msgstr "Gumaka a menu na farawa"
+
+msgid "Most used apps first"
+msgstr "Manhajojin da aka fi amfani da su da farko"
+
+msgid "Favorites in the start menu"
+msgstr "Waɗanda aka fi so a menu na farawa"
+
+msgid "Categories in the start menu"
+msgstr "Rukunoni a menu na farawa"
+
+msgid "Places in the start menu"
+msgstr "Wurare a menu na farawa"
+
+msgid "Recent files in the start menu"
+msgstr "Fayilolin kwanan nan a menu na farawa"
+
+msgid "Title bars"
+msgstr "Sandunan take"
+
+msgid "Workspaces"
+msgstr "Wuraren aiki"
+
+msgid "Corners and gestures"
+msgstr "Kusurwoyi da motsin yatsu"
+
+msgid "Order of the buttons"
+msgstr "Jerin maɓallai"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Ku zaɓi maɓalli, sannan ku matsar da shi da kibiyoyi ko ku cire shi."
+
+msgid "Double click on the title"
+msgstr "Danna take sau biyu"
+
+msgid "Middle click on the title"
+msgstr "Danna take da maɓallin tsakiya"
+
+msgid "Right click on the title"
+msgstr "Danna take da maɓallin dama"
+
+msgid "Wheel on the title"
+msgstr "Dabaran linzami a kan take"
+
+msgid "Fill the screen"
+msgstr "Cika allo"
+
+msgid "Roll up"
+msgstr "Naɗe zuwa sama"
+
+msgid "Minimize"
+msgstr "Ƙanƙanta"
+
+msgid "Behind the others"
+msgstr "Bayan sauran"
+
+msgid "Always on top"
+msgstr "Kullum a sama"
+
+msgid "On all workspaces"
+msgstr "A dukkan wuraren aiki"
+
+msgid "Menu of the window"
+msgstr "Menu na taga"
+
+msgid "Move"
+msgstr "Matsar"
+
+msgid "Change the size"
+msgstr "Sauya girma"
+
+msgid "To another workspace"
+msgstr "Zuwa wani wurin aiki"
+
+msgid "To the next screen"
+msgstr "Zuwa allo na gaba"
+
+msgid "Icon of the program"
+msgstr "Gunkin shirin"
+
+msgid "Key for moving a window anywhere"
+msgstr "Maɓallin matsar da taga daga ko’ina"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Ku riƙe shi ku ja: maɓallin hagu yana matsar da taga, na dama yana sauya girmanta."
+
+msgid "Width of the edge for resizing"
+msgstr "Faɗin gefen sauya girma"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Shirye-shirye ba za su iya zuwa gaba da kansu ba"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Maimakon haka, sanda tana nuna tagar da ke nemanku."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab yana nuna"
+
+msgid "As a list"
+msgstr "A matsayin jeri"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab yana bi ta dukkan wuraren aiki"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab yana tsayawa a wannan allon"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab yana bayyana bayan"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Tagogin wannan wurin aiki kaɗai a kan sanda"
+
+msgid "Names of the workspaces"
+msgstr "Sunayen wuraren aiki"
+
+msgid "The first one comes after the last"
+msgstr "Na farko yana zuwa bayan na ƙarshe"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Ja taga zuwa gefe don sauya wurin aiki"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Ku riƙe tagar a gefen hagu ko dama na allo na ɗan lokaci."
+
+msgid "The corners of the screen do something"
+msgstr "Kusurwoyin allo suna yin wani abu"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Ku kai manuni cikin kusurwa. Babu abin da zai faru idan shiri ya cika allo."
+
+msgid "Corner"
+msgstr "Kusurwa"
+
+msgid "The pointer waits in the corner for"
+msgstr "Manuni yana jira a kusurwa na tsawon"
+
+msgid "Gestures on the touchpad"
+msgstr "Motsin yatsu a kan faifan taɓawa"
+
+msgid "What the fingers do"
+msgstr "Abin da yatsu suke yi"
+
+msgid "Swipe left"
+msgstr "Shafa zuwa hagu"
+
+msgid "Swipe right"
+msgstr "Shafa zuwa dama"
+
+msgid "Swipe up"
+msgstr "Shafa zuwa sama"
+
+msgid "Swipe down"
+msgstr "Shafa zuwa ƙasa"
+
+msgid "Pinch together"
+msgstr "Tsuke yatsu"
+
+msgid "Spread apart"
+msgstr "Buɗe yatsu"
+
+msgid "Rest and hold"
+msgstr "Ɗora a riƙe"
+
+msgid "Edge of the touchscreen"
+msgstr "Gefen allon taɓawa"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Ku shafa da yatsa ɗaya daga gefe zuwa cikin allo."
+
+msgid "Show the desktop"
+msgstr "Nuna desktop"
+
+msgid "Next workspace"
+msgstr "Wurin aiki na gaba"
+
+msgid "Previous workspace"
+msgstr "Wurin aiki na baya"
+
+msgid "Add a workspace"
+msgstr "Ƙara wurin aiki"
+
+msgid "Remove this workspace"
+msgstr "Cire wannan wurin aiki"
+
+msgid "Sticky keys"
+msgstr "Maɓallai masu mannewa"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt da maɓallin Windows suna aiki tare da maɓalli na gaba bayan dannawa ɗaya. Dannawa biyu tana kulle su, ta uku tana sake su."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Tambaya bayan danna Shift sau biyar"
+
+msgid "Turn on sticky keys?"
+msgstr "A kunna maɓallai masu mannewa?"
+
+msgid "Turn on"
+msgstr "Kunna"
+
+msgid "Not now"
+msgstr "Ba yanzu ba"
+
+msgid "Do not ask again"
+msgstr "Kada a sake tambaya"
+
+msgid "Slow keys"
+msgstr "Maɓallai masu jinkiri"
+
+msgid "Hold each key for"
+msgstr "Riƙe kowane maɓalli na tsawon"
+
+msgid "Ignore repeated presses"
+msgstr "Yi watsi da maimaitattun dannawa"
+
+msgid "Ignore the same key for"
+msgstr "Yi watsi da maɓalli ɗaya na tsawon"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Nuna idan Caps Lock ko Num Lock ya sauya"
+
+msgid "Sounds for these keys"
+msgstr "Sautuka na waɗannan maɓallan"
+
+msgid "Move the pointer with the number pad"
+msgstr "Motsa manuni da maɓallan lambobi"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Idan Num Lock yana kashe: 5 yana dannawa, + yana dannawa sau biyu, 0 yana riƙewa, . yana saki. / * - suna zaɓar maɓallin hagu, na tsakiya ko na dama."
+
+msgid "Speed with the number pad"
+msgstr "Sauri da maɓallan lambobi"
+
+msgid "Time until full speed"
+msgstr "Lokaci kafin cikakken sauri"
+
+msgid "Click by resting the pointer"
+msgstr "Danna ta tsayar da manuni"
+
+msgid "Rest before the click"
+msgstr "Hutu kafin dannawa"
+
+msgid "Right click by holding the left button"
+msgstr "Danna dama ta riƙe maɓallin hagu"
+
+msgid "Hold the button for"
+msgstr "Riƙe maɓallin na tsawon"
+
+msgid "Flash instead of a sound"
+msgstr "Walƙiya maimakon sauti"
+
+msgid "Window title"
+msgstr "Taken taga"
+
+msgid "Whole screen"
+msgstr "Dukkan allo"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl yana nuna inda manuni yake"
+
+msgid "Magnify more or less"
+msgstr "Ƙara ko rage girma"
+
+msgid "Magnification"
+msgstr "Ƙara girma"
+
+msgid "It magnifies"
+msgstr "Yana ƙara girman"
+
+msgid "Around the pointer"
+msgstr "Kewayen manuni"
+
+msgid "Follow what is typed"
+msgstr "Bi abin da ake rubutawa"
+
+msgid "Click"
+msgstr "Danna"
+
+msgid "Double click"
+msgstr "Danna sau biyu"
+
+msgid "Right click"
+msgstr "Danna dama"
+
+msgid "Drag"
+msgstr "Ja"
+
+msgid "To another corner"
+msgstr "Zuwa wata kusurwa"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Hanyar sadarwa ta waya"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Bayanan waya"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Wasu na’urori suna shiga intanet ta wannan kwamfutar. A lokacin tana barin nata hanyar Wi-Fi."
+
+msgid "Connect"
+msgstr "Haɗa"
+
+msgid "Disconnect"
+msgstr "Yanke haɗi"
+
+msgid "Forget"
+msgstr "Manta"
+
+msgid "Connecting…"
+msgstr "Ana haɗawa…"
+
+msgid "Almost there…"
+msgstr "An kusa…"
+
+msgid "Hidden network"
+msgstr "Ɓoyayyiyar hanyar sadarwa"
+
+msgid "Name of the network"
+msgstr "Sunan hanyar sadarwa"
+
+msgid "Search again"
+msgstr "Sake nema"
+
+msgid "Searching…"
+msgstr "Ana nema…"
+
+msgid "No internet"
+msgstr "Babu intanet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "An haɗa wannan kwamfutar, amma hanyar sadarwar ba ta kaiwa ga intanet."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Wannan hanyar sadarwa tana so ku fara shiga a wani shafin yanar gizo."
+
+msgid "Open the login page"
+msgstr "Buɗe shafin shiga"
+
+msgid "Saved"
+msgstr "An ajiye"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Wannan hanyar sadarwa ba ta da kalmar sirri. Wasu da ke kusa za su iya karanta abin da ake aikawa."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Wannan hanyar sadarwa tana buƙatar asusun kamfani ko makaranta. Ku shigar da shi a bayanan hanyar sadarwa."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Kariyar wannan hanyar sadarwa ta tsufa kuma tana da sauƙin karyawa. A bayanan hanyar sadarwa kaɗai za a iya saita ta."
+
+msgid "Network details"
+msgstr "Bayanan hanyar sadarwa"
+
+msgid "The connection did not work. Try again."
+msgstr "Haɗin bai yi aiki ba. Ku sake gwadawa."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Hanyar sadarwar ta ƙi wannan kwamfutar. Wataƙila kalmar sirri ba daidai ba ce, ko hanyar sadarwar ta yi nisa sosai."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Hanyar sadarwar ba ta amsawa. Sake kunna rauta na iya taimakawa."
+
+msgid "This network is not nearby any more."
+msgstr "Wannan hanyar sadarwa ba ta kusa yanzu."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Ba a ba ku izinin sauya wannan ba. Ku tambayi mai kula da wannan kwamfutar."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Sabis ɗin hanyar sadarwa ba ya amsawa. Ku sake gwadawa nan da ɗan lokaci."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Ba za a iya zaɓar hanyoyin sadarwa a nan ba, saboda NetworkManager ba ya aiki a wannan kwamfutar."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Wannan kwamfutar ba ta da Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wani maɓalli ko makunni a kan kwamfutar ya kashe Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Kalmar sirri tana da aƙalla haruffa 8."
+
+msgid "No cable"
+msgstr "Babu waya"
+
+msgid "All networks"
+msgstr "Dukkan hanyoyin sadarwa"
+
+msgid "No networks nearby"
+msgstr "Babu hanyoyin sadarwa a kusa"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Wannan VPN yana neman kalmar sirrinsa ta hanyar da ba za a iya nunawa a nan ba. Ku ajiye kalmar sirri a bayanan hanyar sadarwa, sannan ku sake kunna VPN."
+
+msgid "Private key"
+msgstr "Maɓallin sirri"
+
+msgid "Password of the certificate"
+msgstr "Kalmar sirrin takardar shaida"
+
+msgid "Show the password"
+msgstr "Nuna kalmar sirri"
+
+msgid "Cancel"
+msgstr "Soke"
+
+msgid "Back"
+msgstr "Baya"
+
+msgid "My shortcuts"
+msgstr "Gajerun hanyoyina"
+
+msgid "New shortcut"
+msgstr "Sabuwar gajeriyar hanya"
+
+msgid "Press the new keys"
+msgstr "Ku danna sababbin maɓallan"
+
+msgid "Esc cancels."
+msgstr "Esc yana sokewa."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Ku zaɓi maɓallan da ake riƙewa a nan, sannan ku danna na ƙarshe."
+
+msgid "Used by: {}"
+msgstr "Mai amfani da shi: {}"
+
+msgid "Take over"
+msgstr "Karɓe shi"
+
+msgid "Other keys"
+msgstr "Wasu maɓallai"
+
+msgid "Use anyway"
+msgstr "Yi amfani duk da haka"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Manhajoji da yawa suna amfani da waɗannan maɓallan da kansu. Ba za su ƙara samun su ba."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Wannan maɓallin na rubutu ne. Ku riƙe Ctrl, Alt ko Super tare da shi."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 zuwa F12 na tsarin ne da kansa. Su ne hanyar fita idan allo ya maƙale."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Waɗannan maɓallan suna sauya harshen madannai. Shafin “Madannai” yana da wasu don haka."
+
+msgid "Change"
+msgstr "Sauya"
+
+msgid "Remove"
+msgstr "Cire"
+
+msgid "Add other keys"
+msgstr "Ƙara wasu maɓallai"
+
+msgid "Set back to"
+msgstr "Mayar zuwa"
+
+msgid "Set all shortcuts back"
+msgstr "Mayar da dukkan gajerun hanyoyi"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Sannan maɓallan desktop za su zama kamar ranar farko. Gajerun hanyoyina suna nan inda maɓallansu ba kowa."
+
+msgid "Open an app"
+msgstr "Buɗe manhaja"
+
+msgid "Open a page or turn a switch"
+msgstr "Buɗe shafi ko sauya makunni"
+
+msgid "Such as: firefox --private-window"
+msgstr "Kamar: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Babu irin wannan shirin a wannan kwamfutar."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Fayil ɗin ~/.config/labwc/rc.xml naku ne, don haka sauye-sauyen da aka yi a nan ba su da tasiri."
+
+msgid "Louder"
+msgstr "Ƙara sauti"
+
+msgid "Quieter"
+msgstr "Rage sauti"
+
+msgid "Sound off or on"
+msgstr "Kashe ko kunna sauti"
+
+msgid "Play or pause"
+msgstr "Kunna ko dakatar"
+
+msgid "Pause"
+msgstr "Dakatar"
+
+msgid "Next track"
+msgstr "Waƙa ta gaba"
+
+msgid "Previous track"
+msgstr "Waƙa ta baya"
+
+msgid "Brighter screen"
+msgstr "Ƙara hasken allo"
+
+msgid "Darker screen"
+msgstr "Rage hasken allo"
+
+msgid "Previous window"
+msgstr "Taga ta baya"
+
+msgid "Screenshot of the whole screen"
+msgstr "Hoton dukkan allo"
+
+msgid "Show the window put aside"
+msgstr "Nuna tagar da aka ajiye a gefe"
+
+msgid "Calculator"
+msgstr "Kalkuleta"
+
+msgid "Documents"
+msgstr "Takardu"
+
+msgid "Spreadsheets"
+msgstr "Maƙunsar bayanai"
+
+msgid "Presentations"
+msgstr "Gabatarwa"
+
+msgid "Source code"
+msgstr "Kod na tushe"
+
+msgid "Files open with"
+msgstr "Fayiloli suna buɗewa da"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Waɗannan suna farawa idan kun shiga. Ku kashe abin da ba ku buƙata: kwamfutar za ta fi saurin shiryawa."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Desktop yana yin wannan da kansa, don haka zai kasance a kashe"
+
+msgid "From the system"
+msgstr "Daga tsari"
+
+msgid "Wait before it starts"
+msgstr "Jira kafin ya fara"
+
+msgid "Start now"
+msgstr "Fara yanzu"
+
+msgid "{} s"
+msgstr "{} daƙ."
+
+msgid "What is plugged in"
+msgstr "Abin da aka haɗa"
+
+msgid "When a USB drive comes"
+msgstr "Idan aka saka USB"
+
+msgid "When a memory card comes"
+msgstr "Idan aka saka katin ƙwaƙwalwa"
+
+msgid "When a disc comes"
+msgstr "Idan aka saka faifai"
+
+msgid "When a camera comes"
+msgstr "Idan aka haɗa kyamara"
+
+msgid "When a phone or player comes"
+msgstr "Idan aka haɗa waya ko na’urar kiɗa"
+
+msgid "Open the folder"
+msgstr "Buɗe babban fayil"
+
+msgid "Do nothing"
+msgstr "Kada a yi komai"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "An haɗa shi. Kuna so ku buɗe shi?"
+
+msgid "You can take it out now."
+msgstr "Yanzu za ku iya cire shi."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} yana amfani da shi har yanzu. Ku rufe shi ku sake gwadawa."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Wani shiri yana amfani da shi har yanzu. Ku rufe fayilolinsa ku sake gwadawa."
+
+msgid "Please wait, leave it in"
+msgstr "Don Allah ku jira, ku bar shi a ciki"
+
+msgid "Locked with a password"
+msgstr "An kulle da kalmar sirri"
+
+msgid "Password for {}"
+msgstr "Kalmar sirri ta {}"
+
+msgid "It could not be opened."
+msgstr "Ba a iya buɗe shi ba."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ba a iya fitar da shi ba. Ku bar shi a ciki ku sake gwadawa."
+
+msgid "USB drive"
+msgstr "USB"
+
+msgid "Memory card"
+msgstr "Katin ƙwaƙwalwa"
+
+msgid "Disc"
+msgstr "Faifai"
+
+msgid "Camera"
+msgstr "Kyamara"
+
+msgid "Phone or player"
+msgstr "Waya ko na’urar kiɗa"
+
+msgid "Cut"
+msgstr "Yanke"
+
+msgid "Paste"
+msgstr "Liƙa"
+
+msgid "Select all"
+msgstr "Zaɓi duka"
+
+msgid "New folder"
+msgstr "Sabon babban fayil"
+
+msgid "New document"
+msgstr "Sabuwar takarda"
+
+msgid "Empty document"
+msgstr "Takarda marar komai"
+
+msgid "Sort by"
+msgstr "Jera bisa"
+
+msgid "Kind"
+msgstr "Nau’i"
+
+msgid "Size"
+msgstr "Girma"
+
+msgid "Keep the icons sorted"
+msgstr "Riƙe gumaka a jere"
+
+msgid "Close the gaps"
+msgstr "Rufe gurabu"
+
+msgid "Delete forever"
+msgstr "Goge har abada"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "Za a goge “{}”. Ba za a iya soke wannan ba."
+
+msgid "There is no trash for this place."
+msgstr "Babu kwandon shara a wannan wuri."
+
+msgid "{} and more: {}"
+msgstr "{} da ƙari: {}"
+
+msgid "This name is already there"
+msgstr "Akwai wannan suna tuni"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nIdan kuka maye gurbinsa, tsohon zai tafi shara."
+
+msgid "Keep both"
+msgstr "Ajiye duka biyun"
+
+msgid "Replace"
+msgstr "Maye gurbi"
+
+msgid "Skip"
+msgstr "Tsallake"
+
+msgid "Copying…"
+msgstr "Ana kwafi…"
+
+msgid "Moving…"
+msgstr "Ana matsarwa…"
+
+msgid "This did not work"
+msgstr "Wannan bai yi aiki ba"
+
+msgid "You do not have the right to do this."
+msgstr "Ba ku da haƙƙin yin wannan."
+
+msgid "The disk is full."
+msgstr "Faifai ya cika."
+
+msgid "This file or folder is no longer there."
+msgstr "Wannan fayil ko babban fayil ba ya nan yanzu."
+
+msgid "A folder cannot go into itself."
+msgstr "Babban fayil ba zai iya shiga cikin kansa ba."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Wannan ba zai iya zama suna ba. Kada ya zama babu komai ko ya ƙunshi “/”."
+
+msgid "{} more"
+msgstr "ƙarin {}"
+
+msgid "Drives and USB sticks"
+msgstr "Faya-fayai da USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Waɗannan suna kan desktop kusa da fayiloli."
+
+msgid "Screen with the icons"
+msgstr "Allon da gumaka suke ciki"
+
+msgid "Show messages with mako"
+msgstr "Nuna saƙonni da mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Lambobi a kan gumakan shirye-shirye"
+
+msgid "Do not disturb at set times"
+msgstr "Kada a dame ni a wasu lokuta"
+
+msgid "Starts at"
+msgstr "Yana farawa da"
+
+msgid "Ends at"
+msgstr "Yana ƙarewa da"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Kada a dame ni yayin raba allo"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Kada a dame ni idan shiri ya cika allo"
+
+msgid "Every program that sends something appears here."
+msgstr "Duk shirin da ya aika wani abu yana bayyana a nan."
+
+msgid "Allow messages"
+msgstr "Bari saƙonni"
+
+msgid "Show on the screen"
+msgstr "Nuna a kan allo"
+
+msgid "Play a sound"
+msgstr "Kunna sauti"
+
+msgid "Show the text on the lock screen"
+msgstr "Nuna rubutun a allon kulle"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Bayyana har yayin “Kada a dame ni”"
+
+msgid "Only in the list"
+msgstr "A cikin jeri kaɗai"
+
+msgid "Now"
+msgstr "Yanzu"
+
+msgid "{} min ago"
+msgstr "minti {} da suka wuce"
+
+msgid "{} h ago"
+msgstr "awa {} da suka wuce"
+
+msgid "Remove all"
+msgstr "Cire duka"
+
+msgid "Reply"
+msgstr "Amsa"
+
+msgid "Send"
+msgstr "Aika"
+
+msgid "Louder than 100%"
+msgstr "Fiye da 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Yana da kyau ga rikodi marar ƙarfi. Wasu za su iya yin kaushi."
+
+msgid "Balance left and right"
+msgstr "Daidaita hagu da dama"
+
+msgid "Connector"
+msgstr "Mahaɗi"
+
+msgid "Test the speakers"
+msgstr "Gwada lasifikoki"
+
+msgid "Front left"
+msgstr "Gaba ta hagu"
+
+msgid "Front right"
+msgstr "Gaba ta dama"
+
+msgid "Center"
+msgstr "Tsakiya"
+
+msgid "Bass speaker"
+msgstr "Lasifikar bass"
+
+msgid "Side left"
+msgstr "Gefen hagu"
+
+msgid "Side right"
+msgstr "Gefen dama"
+
+msgid "Back left"
+msgstr "Baya ta hagu"
+
+msgid "Back right"
+msgstr "Baya ta dama"
+
+msgid "What it hears now"
+msgstr "Abin da yake ji yanzu"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Yadda na’ura take aiki: tare da makirufonta ko babu shi, ko ta HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Manhajojin da suke kunna sauti ko yin rikodi yanzu. Dannawa tana zaɓar wata na’ura don ɗaya."
+
+msgid "Like all others"
+msgstr "Kamar sauran duka"
+
+msgid "The sound system does not answer"
+msgstr "Tsarin sauti ba ya amsawa"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire ba ya aiki. Yawanci yana farawa yayin shiga, kuma wannan shafin zai bi da zarar ya fara."
+
+msgid "Sound of a notification"
+msgstr "Sautin sanarwa"
+
+msgid "Sound at login"
+msgstr "Sauti yayin shiga"
+
+msgid "Sound at logout"
+msgstr "Sauti yayin fita"
+
+msgid "Sound when plugged in"
+msgstr "Sauti idan aka haɗa"
+
+msgid "Sound when pulled out"
+msgstr "Sauti idan aka cire"
+
+msgid "Sound of an almost empty battery"
+msgstr "Sautin baturin da ya kusa ƙarewa"
+
+msgid "Sound of a screenshot"
+msgstr "Sautin hoton allo"
+
+msgid "Sound of louder and quieter"
+msgstr "Sautin ƙarawa da ragewa"
+
+msgid "Sound of the timer"
+msgstr "Sautin mai ƙidayar lokaci"
+
+msgid "Usual sound"
+msgstr "Sautin da aka saba"
+
+msgid "No sound"
+msgstr "Babu sauti"
+
+msgid "Choose a file"
+msgstr "Zaɓi fayil"
+
+msgid "{} uses the microphone"
+msgstr "{} yana amfani da makirufo"
+
+msgid "{} uses the camera"
+msgstr "{} yana amfani da kyamara"
+
+msgid "Position in the song"
+msgstr "Matsayi a cikin waƙa"
+
+msgid "Time to think again before the end"
+msgstr "Lokacin sake tunani kafin ƙarshe"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Kafin a kashe kwamfutar ko a sake kunna ta, da kuma kafin ku fita. Idan 0 ne, yana faruwa nan take."
+
+msgid "Shut the computer down?"
+msgstr "A kashe kwamfutar?"
+
+msgid "Restart the computer?"
+msgstr "A sake kunna kwamfutar?"
+
+msgid "Log out?"
+msgstr "A fita?"
+
+msgid "By itself in {} s"
+msgstr "Da kansa cikin daƙ. {}"
+
+msgid "The programs are closing…"
+msgstr "Shirye-shiryen suna rufewa…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Waɗannan suna buɗe har yanzu. Wataƙila suna da abin da ba a ajiye ba."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Wani abu yana aiki har yanzu kuma yana roƙonku ku jira."
+
+msgid "Do it anyway"
+msgstr "Yi duk da haka"
+
+msgid "Stay"
+msgstr "Zauna"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Sake kunnawa zuwa saitunan firmware"
+
+msgid "Restart into {}"
+msgstr "Sake kunnawa zuwa {}"
+
+msgid "Copy a report about this computer"
+msgstr "Kwafi rahoto game da wannan kwamfutar"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Kayan kwamfuta da sigogi, don masu taimaka muku. Babu sunaye, lambobin sirial ko adireshi a ciki."
+
+msgid "Copied"
+msgstr "An kwafa"
+
+msgid "Weak"
+msgstr "Marar ƙarfi"
+
+msgid "Fair"
+msgstr "Matsakaici"
+
+msgid "Good"
+msgstr "Mai kyau"
+
+msgid "Strong"
+msgstr "Mai ƙarfi"
+
+msgid "Touchpad"
+msgstr "Faifan taɓawa"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Kashe faifan taɓawa idan akwai linzami"
+
+msgid "Speed of the touchpad"
+msgstr "Saurin faifan taɓawa"
+
+msgid "Faster with a quick finger"
+msgstr "Ƙarin sauri da yatsa mai sauri"
+
+msgid "Page follows the fingers"
+msgstr "Shafi yana bin yatsu"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Saurin gungurawar faifan taɓawa"
+
+msgid "Scroll with"
+msgstr "Gungura da"
+
+msgid "Two fingers"
+msgstr "Yatsu biyu"
+
+msgid "Edge of the touchpad"
+msgstr "Gefen faifan taɓawa"
+
+msgid "Right click on the touchpad"
+msgstr "Danna dama a kan faifan taɓawa"
+
+msgid "In the corner"
+msgstr "A kusurwa"
+
+msgid "Tap, then hold to drag"
+msgstr "Taɓa, sannan riƙe don ja"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Ja yana ci gaba idan aka ɗaga yatsa"
+
+msgid "Distance before dragging starts"
+msgstr "Nisa kafin ja ya fara"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Gungura ta motsi yayin riƙe maɓallin tsakiya"
+
+msgid "The touchscreen is"
+msgstr "Allon taɓawa shi ne"
+
+msgid "Pen and tablet"
+msgstr "Alƙalami da allon zane"
+
+msgid "The pen writes on"
+msgstr "Alƙalami yana rubutu a kan"
+
+msgid "Tablet for the left hand"
+msgstr "Allon zane na hannun hagu"
+
+msgid "Pressure for a thick line"
+msgstr "Matsi don layi mai kauri"
+
+msgid "Light"
+msgstr "Sauƙi"
+
+msgid "Firm"
+msgstr "Da ƙarfi"
+
+msgid "Lower button of the pen"
+msgstr "Maɓallin ƙasa na alƙalami"
+
+msgid "Upper button of the pen"
+msgstr "Maɓallin sama na alƙalami"
+
+msgid "Middle click"
+msgstr "Danna tsakiya"
+
+msgid "The pen moves like a mouse"
+msgstr "Alƙalami yana motsi kamar linzami"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Saurin alƙalami a matsayin linzami"
+
+msgid "Unused at the left"
+msgstr "Wanda ba a amfani da shi a hagu"
+
+msgid "Unused at the top"
+msgstr "Wanda ba a amfani da shi a sama"
+
+msgid "Width in use"
+msgstr "Faɗin da ake amfani da shi"
+
+msgid "Height in use"
+msgstr "Tsayin da ake amfani da shi"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm na faɗi ko tsayi yana kaiwa ƙarshen allon zane."
+
+msgid "Try the pen here"
+msgstr "Ku gwada alƙalami a nan"
+
+msgid "Turn the picture with the computer"
+msgstr "Juya hoto tare da kwamfuta"
+
+msgid "Brightness follows the room"
+msgstr "Haske yana bin ɗaki"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "A ɗaki mai duhu allo yana rage haske, amma ba zai taɓa wuce hasken da kuka saita ba."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "A bar wannan na’urar Thunderbolt?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Irin wannan na’ura za ta iya karanta komai a cikin ƙwaƙwalwa. Ku bar abin da kuka amince da shi kaɗai."
+
+msgid "Once"
+msgstr "Sau ɗaya"
+
+msgid "Always"
+msgstr "Kullum"
+
+msgid "Allowed"
+msgstr "An ba da izini"
+
+msgid "Nothing was plugged in yet"
+msgstr "Ba a haɗa komai ba tukuna"
+
+msgid "Printing"
+msgstr "Ana bugawa"
+
+msgid "Waiting to print"
+msgstr "Ana jiran bugawa"
+
+msgid "The printer has no paper"
+msgstr "Na’urar bugawa ba ta da takarda"
+
+msgid "Paper is stuck in the printer"
+msgstr "Takarda ta maƙale a na’urar bugawa"
+
+msgid "The printer has no ink"
+msgstr "Na’urar bugawa ba ta da tawada"
+
+msgid "The printer is low on ink"
+msgstr "Tawadar na’urar bugawa ta kusa ƙarewa"
+
+msgid "The printer is open"
+msgstr "Na’urar bugawa tana buɗe"
+
+msgid "The printer does not answer"
+msgstr "Na’urar bugawa ba ta amsawa"
+
+msgid "The printer needs you"
+msgstr "Na’urar bugawa tana buƙatarku"
+
+msgid "The printer is paused"
+msgstr "An dakatar da na’urar bugawa"
+
+msgid "Graphics cards"
+msgstr "Katunan zane"
+
+msgid "Draws the desktop"
+msgstr "Yana zana desktop"
+
+msgid "For games and large programs"
+msgstr "Don wasanni da manyan shirye-shirye"
+
+msgid "Appointments"
+msgstr "Alƙawura"
+
+msgid "New appointment"
+msgstr "Sabon alƙawari"
+
+msgid "What is it?"
+msgstr "Menene shi?"
+
+msgid "All day"
+msgstr "Duk rana"
+
+msgid "Begins"
+msgstr "Yana farawa"
+
+msgid "Ends"
+msgstr "Yana ƙarewa"
+
+msgid "Nothing planned"
+msgstr "Babu abin da aka shirya"
+
+msgid "Add"
+msgstr "Ƙara"
+
+msgid "Remind me of appointments"
+msgstr "Tuna mini da alƙawura"
+
+msgid "How long before"
+msgstr "Tun yaushe kafin lokacin"
+
+msgid "Calendars from the web"
+msgstr "Kalandu daga yanar gizo"
+
+msgid "Address of a calendar"
+msgstr "Adireshin kalanda"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Ana karantawa sau ɗaya a awa, amma ba yayin adana wuta ko inda hanyar sadarwa take cin kuɗi ba."
+
+msgid "There is no calendar at this address"
+msgstr "Babu kalanda a wannan adireshi"
+
+msgid "Folder with calendars"
+msgstr "Babban fayil mai kalandu"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Fayilolin da suke ƙarewa da .ics waɗanda aka sa a can ana nuna su a kalanda."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Wannan wani faifai ne, don haka ba a goge komai a kansa ba."
+
+msgid "When not in use"
+msgstr "Idan ba a amfani da shi"
+
+msgid "Under a window"
+msgstr "Idan tana ƙarƙashin taga"
+
+msgid "Main screen"
+msgstr "Babban allo"
+
+msgid "At the end"
+msgstr "A ƙarshe"
+
+msgid "Size of the bar"
+msgstr "Girman sanda"
+
+msgid "Arrange the bar"
+msgstr "Shirya sanda"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Ku zaɓi sashi, sannan ku matsar da shi da kibiyoyi ko ku cire shi."
+
+msgid "Screens with the bar"
+msgstr "Alluna masu sanda"
+
+msgid "More bars"
+msgstr "Ƙarin sanduna"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Ku zaɓi gefe don sauya sandarsa, ko don ƙara ɗaya a can."
+
+msgid "Show the bars of"
+msgstr "Nuna sandunan"
+
+msgid "This screen has its own bars"
+msgstr "Wannan allo yana da nasa sanduna"
+
+msgid "Remove this bar"
+msgstr "Cire wannan sanda"
+
+msgid "As on the first day"
+msgstr "Kamar ranar farko"
+
+msgid "Settings of the bar"
+msgstr "Saitunan sanda"
+
+msgid "What goes on now"
+msgstr "Abin da ke faruwa yanzu"
+
+msgid "Network, sound and battery"
+msgstr "Hanyar sadarwa, sauti da baturi"
+
+msgid "Line"
+msgstr "Layi"
+
+msgid "Free space"
+msgstr "Fili marar komai"
+
+msgid "Next month"
+msgstr "Wata mai zuwa"
+
+msgid "Previous month"
+msgstr "Watan da ya gabata"
+
+msgid "Play"
+msgstr "Kunna"
+
+msgid "Forget this group"
+msgstr "Manta da wannan rukuni"
+
+msgid "Results"
+msgstr "Sakamako"
+
+msgid "Your own color"
+msgstr "Launinku na kanku"
+
+msgid "Go to the bar"
+msgstr "Je zuwa sanda"
+
+msgid "Screen reader"
+msgstr "Mai karanta allo"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Mai karanta allo Orca yana karanta abin da ke kan allo da murya."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Ba a shigar da mai karanta allo ba tukuna. Don Allah ku shigar da fakitin “orca”."
+
+msgid "Minimized"
+msgstr "An ƙanƙanta"
+
+msgid "Extensions"
+msgstr "Ƙare-ƙare"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Kowane ɗaya yana aiki a rufaffen ɗaki kuma yana samun abin da kuka bari kaɗai. Idan ya gaza, desktop zai ci gaba."
+
+msgid "It was turned off"
+msgstr "An kashe shi"
+
+msgid "It ended with an error"
+msgstr "Ya ƙare da kuskure"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Yana buƙatar rufaffen ɗaki, wanda ba zai yiwu a nan ba"
+
+msgid "It sent too much at once"
+msgstr "Ya aika da yawa a lokaci ɗaya"
+
+msgid "What it said could not be understood"
+msgstr "Ba a iya fahimtar abin da ya faɗa ba"
+
+msgid "It no longer answered"
+msgstr "Ya daina amsawa"
+
+msgid "It used too much of the computer"
+msgstr "Ya yi amfani da kwamfutar fiye da kima"
+
+msgid "Install from a file"
+msgstr "Shigar daga fayil"
+
+msgid "Install from a folder"
+msgstr "Shigar daga babban fayil"
+
+msgid "It asks for"
+msgstr "Yana neman"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Ba ya neman komai sai a nuna shi"
+
+msgid "Use the internet and the home network"
+msgstr "Amfani da intanet da hanyar sadarwar gida"
+
+msgid "Read the folder"
+msgstr "Karanta babban fayil"
+
+msgid "Put texts into the clipboard"
+msgstr "Sa rubutu a allon kwafi"
+
+msgid "Start apps and open web pages"
+msgstr "Buɗe manhajoji da shafukan yanar gizo"
+
+msgid "Show messages"
+msgstr "Nuna saƙonni"
+
+msgid "See what you type into the search"
+msgstr "Ganin abin da kuke rubutawa a bincike"
+
+msgid "Read files that you choose for it"
+msgstr "Karanta fayilolin da kuka zaɓa masa"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Farkawa akai-akai, wanda yake cin baturi"
+
+msgid "Things on the desktop"
+msgstr "Abubuwa a kan desktop"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Ku ja su inda kuke so. Ɗigogin da ke kusurwarsu suna nuna abin da kowane ɗaya zai iya yi."
+
+msgid "Clock"
+msgstr "Agogo"
+
+msgid "Photo frame"
+msgstr "Firam ɗin hoto"
+
+msgid "Note"
+msgstr "Ɗan rubutu"
+
+msgid "Calendar"
+msgstr "Kalanda"
+
+msgid "App on the desktop"
+msgstr "Manhaja a kan desktop"
+
+msgid "Lock in place"
+msgstr "Kulle a wurinsa"
+
+msgid "With hands"
+msgstr "Mai hannaye"
+
+msgid "Choose a folder"
+msgstr "Zaɓi babban fayil"
+
+msgid "Write something"
+msgstr "Rubuta wani abu"
+
+msgid "Weather"
+msgstr "Yanayi"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Yanayin gari, daga Open-Meteo.com. Wannan sabis yana ganin garin da adireshin intanet ɗinku. Kyauta ne don amfanin kai."
+
+msgid "Town"
+msgstr "Gari"
+
+msgid "Degrees Fahrenheit"
+msgstr "Digiri Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Zaɓi gari a cikin saitunan wannan ƙari"
+
+msgid "Clear sky"
+msgstr "Sama garau"
+
+msgid "Partly cloudy"
+msgstr "Gajimare kaɗan"
+
+msgid "Cloudy"
+msgstr "Gajimare"
+
+msgid "Fog"
+msgstr "Hazo"
+
+msgid "Rain"
+msgstr "Ruwan sama"
+
+msgid "Snow"
+msgstr "Dusar ƙanƙara"
+
+msgid "Thunderstorm"
+msgstr "Hadari mai tsawa"
+
+msgid "Wind"
+msgstr "Iska"
+
+msgid "Humidity"
+msgstr "Danshin iska"
+
+msgid "Breaks"
+msgstr "Hutu"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Yana tuna muku ku tashi tsaye ku kuma kau da ido daga allo"
+
+msgid "Time between breaks"
+msgstr "Lokaci tsakanin hutu"
+
+msgid "Time for a break"
+msgstr "Lokacin hutu"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ku tashi, ku miƙe jiki, ku kalli nesa."
+
+msgid "I had a break"
+msgstr "Na huta"
+
+msgid "World time"
+msgstr "Lokacin duniya"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Lokaci a wasu garuruwa. Bincike ma ya san shi: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Garuruwa, da waƙafi a tsakaninsu"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Sabuwar sigar tana neman ƙari. Za ta kasance a kashe har sai kun yarda."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Wannan kwamfutar ba ta iya yin rufaffun ɗakuna, don haka ƙare-ƙaren Plumora kaɗai suke aiki. Shirin bubblewrap babu shi ko ba a yarda ya yi aiki ba."
+
+msgid "It was not installed"
+msgstr "Ba a shigar da shi ba"
+
+msgid "Allow and turn on"
+msgstr "Yarda a kunna"
+
+msgid "Turn off"
+msgstr "Kashe"
+
+msgid "This link leads out of your visible folders"
+msgstr "Wannan mahaɗin yana fita daga manyan fayilolinku da ake gani"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Ku fara sauya sunan wannan fayil. Sunansa ya lalace"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Akwai wani ƙari mai wannan suna a nan tuni. Ya fito daga"
+
+msgid "Replace it"
+msgstr "Maye gurbinsa"
+
+msgid "Lock screen"
+msgstr "Allon kulle"
+
+msgid "Screensaver"
+msgstr "Hoton hutun allo"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Yana zuwa idan ba wanda ya yi amfani da kwamfutar na ɗan lokaci. Maɓalli ko manuni yana kawo ƙarshensa."
+
+msgid "Folder with the pictures"
+msgstr "Babban fayil mai hotuna"
+
+msgid "Unlocks without a password within"
+msgstr "Yana buɗewa ba kalmar sirri cikin"
+
+msgid "Digits"
+msgstr "Lambobi"
+
+msgid "Hands"
+msgstr "Hannaye"
+
+msgid "Size of the clock"
+msgstr "Girman agogo"
+
+msgid "Clock with seconds"
+msgstr "Agogo mai daƙiƙu"
+
+msgid "Date below the clock"
+msgstr "Kwanan wata a ƙarƙashin agogo"
+
+msgid "Note for others"
+msgstr "Saƙo ga wasu"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Kowa zai iya karanta shi yayin da allo yake kulle, kamar “Zan dawo ƙarfe uku”."
+
+msgid "Blurred wallpaper"
+msgstr "Hoton bango mai dishi-dishi"
+
+msgid "What plays, with its buttons"
+msgstr "Abin da ake kunnawa, tare da maɓallansa"
+
+msgid "How many messages have come"
+msgstr "Saƙonni nawa suka zo"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Maɓallan barci da kashewa"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Yi amfani da tsohon allon kulle (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ba a kulle allo ba"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Babu allon kulle da ya iya farawa. Ku fita kafin ku bar kwamfutar."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Wannan asusun ya ƙare. Ku tambayi mai kula da kwamfutar."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Ba za a iya duba kalmar sirri yanzu ba. Ku sake gwadawa."
+
+msgid "Switch person"
+msgstr "Sauya mutum"
+
+msgid "Press again"
+msgstr "Ku sake dannawa"
+
+msgid "Mute"
+msgstr "Yi shiru"
+
+msgid "Shuffle"
+msgstr "Gauraya"
+
+msgid "Repeat"
+msgstr "Maimaita"
+
+msgid "The screen is unlocked"
+msgstr "An buɗe kullen allo"
+
+msgid "It did not work: {}"
+msgstr "Bai yi aiki ba: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Wannan yana buƙatar cikakken Undora OS, fakitin “undora”. Desktop ɗinsa kaɗai aka shigar a nan."
+
+msgid "Install"
+msgstr "Shigar"
+
+msgid "Installing {} …"
+msgstr "Ana shigar da {} …"
+
+msgid "{} is ready"
+msgstr "{} ya shirya"
+
+msgid "There is no network"
+msgstr "Babu hanyar sadarwa"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Ku fara zaɓar rubutun, sannan ku sake danna maɓallan"
+
+msgid "Text copied"
+msgstr "An kwafi rubutu"
+
+msgid "Nothing was copied yet"
+msgstr "Ba a kwafi komai ba tukuna"
+
+msgid "No text was found there"
+msgstr "Ba a sami rubutu a can ba"
+
+msgid "Color copied"
+msgstr "An kwafi launi"
+
+msgid "Picture saved and copied"
+msgstr "An ajiye hoto kuma an kwafe shi"
+
+msgid "Recording saved"
+msgstr "An ajiye rikodi"
+
+msgid "Send to a phone"
+msgstr "Aika zuwa waya"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Ku yi sikanin wannan da kyamarar waya"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Dole duka biyun su kasance a hanyar sadarwa ɗaya. Yana aiki sau ɗaya, na minti 10."
+
+msgid "“{}” was sent"
+msgstr "An aika “{}”"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” shirin Windows ne. Undora zai iya buɗe da yawa daga cikinsu da Wine, wanda yake buƙatar kusan 1 GB.\n\nKu buɗe shirye-shirye daga mutanen da kuka amince da su kaɗai."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Don rubutu da {}, ana buƙatar ƙarin shiri ɗaya. A shigar da shi?"
+
+msgid "Undora tools"
+msgstr "Kayan aikin Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Ku zaɓi sabuwar kalmar sirri. Bayan haka tsarin zai nemi tsohuwar."
+
+msgid "The password is changed"
+msgstr "An sauya kalmar sirri"
+
+msgid "The same again"
+msgstr "Ita ɗin kuma"
+
+msgid "The two passwords are not the same"
+msgstr "Kalmomin sirrin biyu ba ɗaya ba ne"
+
+msgid "Continue"
+msgstr "Ci gaba"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Babu haɗin intanet. Ku haɗa kwamfutar, sannan ku sake gwadawa."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Faifai ya cika. Ku goge fayilolin da ba ku buƙata kuma, sannan ku sake gwadawa."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Wata shigarwa ko sabuntawa tana gudana har yanzu. Ku sake gwadawa bayan ’yan mintuna."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Ba a iya karanta ko rubuta faifai ba. Ku sake haɗa shi, sannan ku ƙara gwadawa."
+
+msgid "What the system says"
+msgstr "Abin da tsarin ya ce"
+
+msgid "Choose a password first"
+msgstr "Ku fara zaɓar kalmar sirri"
+
+msgid "A picture that is there already"
+msgstr "Hoton da yake akwai tuni"
+
+msgid "Take one with the camera"
+msgstr "Ɗauki ɗaya da kyamara"
+
+msgid "Look into the camera…"
+msgstr "Ku kalli kyamara…"
+
+msgid "Once more"
+msgstr "Sau ɗaya kuma"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Mai karanta allo “Orca” yana karanta abin da ke kan allo da murya. Ba a shigar da shi ba tukuna. A shigar da shi?"
