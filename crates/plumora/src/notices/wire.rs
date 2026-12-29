@@ -166,6 +166,7 @@ impl<'a> Reader<'a> {
         Some(match kind {
             "n" => i64::from(value as u16 as i16),
             "i" => i64::from(value as u32 as i32),
+            "x" => value as i64,
             _ => i64::try_from(value).unwrap_or(i64::MAX),
         })
     }
@@ -477,5 +478,12 @@ mod tests {
         assert!(Reader::new(&bytes, true).skip("v", 0).is_none());
         assert!(Reader::new(&[1, b'y', 0, 5], true).skip("v", 0).is_some());
         assert!(Reader::new(&[0; 64], true).skip("z", 0).is_none());
+    }
+
+    #[test]
+    fn a_number_below_nothing_stays_below_nothing() {
+        let bytes = (-1_i64).to_le_bytes();
+        let whole = |kind: &str| Reader { bytes: &bytes, at: 0, is_little: true }.whole(kind);
+        assert_eq!([whole("x"), whole("t")], [Some(-1), Some(i64::MAX)]);
     }
 }
