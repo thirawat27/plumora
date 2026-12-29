@@ -3,6 +3,24 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## Unreleased
+
+- Lock screen: an accent was typed twice into the password when Shift came after it. A password that nobody finished is forgotten
+  in the simple look too, and a screensaver that waits for its next picture lets the processor rest
+- Two choices right after each other were sometimes only one: at the start, for sounds, extensions and programs, what was still
+  waiting gave way to what came later. Now every change is made
+- The password of the hotspot stayed in the memory after its panel was closed
+- After charging asleep the computer stayed in the mode that saves energy
+- An extension that was removed could come back into the list, and one that was removed and installed again at once could lose its
+  files
+- A look that was taken from a file was only used in parts until the next login
+- The terminal showed errors about its colors on Arch and openSUSE, whose foot no longer knows their old name
+- Recording the screen failed on Fedora and openSUSE, whose ffmpeg has no x264
+- Very deep folders can be removed, and names with quotes can be completed in the field for commands
+- The last repeat of an appointment was missing if its end was given in Greenwich time
+- The desktop went away when the compositor was too busy to take everything at once
+- Whoever has the folder for settings in another place (`XDG_CONFIG_HOME`) sees changes of the desktop folder at once
+
 ## 0.2.1
 
 - The start menu and every other panel moved inside of themselves for a moment while they opened: the frame stood still and what is
