@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: yo\n"
+
+msgid "Use this computer from another one"
+msgstr "Lo kọ̀ǹpútà yìí láti orí òmíràn"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Ẹ so pọ̀ pẹ̀lú ètò VNC tó lè fi ìsọfúnni pamọ́, bíi TigerVNC. Ẹ tan èyí nínú nẹ́tíwọ̀kì tí ẹ fọkàn tán nìkan."
+
+msgid "Address"
+msgstr "Àdírẹ́sì"
+
+msgid "User name"
+msgstr "Orúkọ aṣàmúlò"
+
+msgid "New password"
+msgstr "Ọ̀rọ̀ aṣínà tuntun"
+
+msgid "Used from another computer"
+msgstr "A ń lò ó láti orí kọ̀ǹpútà mìíràn"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "A nílò àpò “wayvnc” fún èyí."
+
+msgid "Calendar server"
+msgstr "Sáfà kàlẹ́ńdà"
+
+msgid "Address of the server"
+msgstr "Àdírẹ́sì sáfà náà"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Fún Nextcloud àti àwọn sáfà mìíràn tó ní CalDAV. Àwọn àdéhùn tuntun náà lè lọ síbẹ̀, a sì ń tọ́jú ọ̀rọ̀ aṣínà sínú àpò kọ́kọ́rọ́ yín."
+
+msgid "New appointments go to"
+msgstr "Àwọn àdéhùn tuntun ń lọ sí"
+
+msgid "This computer"
+msgstr "Kọ̀ǹpútà yìí"
+
+msgid "Change appointment"
+msgstr "Yí àdéhùn padà"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "A ti yí àdéhùn yìí padà níbòmíràn láàárín àkókò yìí."
+
+msgid "Keep mine"
+msgstr "Jẹ́ kí tèmi wà"
+
+msgid "Keep the other one"
+msgstr "Jẹ́ kí èkejì wà"
+
+msgid "It could not be sent to the server."
+msgstr "A kò lè fi ránṣẹ́ sí sáfà náà."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Sáfà, orúkọ tàbí ọ̀rọ̀ aṣínà kò tọ̀nà."
+
+msgid "Color profile"
+msgstr "Àkọsílẹ̀ àwọ̀"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Àkọsílẹ̀ ICC ń fi àwọ̀ hàn lójú ìbòjú yìí bó ṣe yẹ kó rí. Ó ń ṣiṣẹ́ láti ìgbà ìwọlé tó kàn, kì í sì í ṣiṣẹ́ pọ̀ mọ́ HDR."
+
+msgid "In a row"
+msgstr "Ní ìlà"
+
+msgid "One at a time"
+msgstr "Ọ̀kọ̀ọ̀kan"
+
+msgid "Faster pictures in games"
+msgstr "Àwòrán tó yára sí i nínú eré"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Eré tó kún ojú ìbòjú kì í dúró dè é mọ́. Àwòrán náà lè ya."
+
+msgid "Frosted glass"
+msgstr "Gíláàsì oníkùukùu"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Bí ọ̀pá àti àwọn pánẹ́lì bá ṣe mọ́ gaara tó, bẹ́ẹ̀ ni àwòrán ẹ̀yìn yóò ṣe hàn láti inú wọn tó."
+
+msgid "Accent color from the wallpaper"
+msgstr "Àwọ̀ àfihàn láti inú àwòrán ẹ̀yìn"
+
+msgid "Open the apps of the last time again"
+msgstr "Tún ṣí àwọn áàpù ìgbà tó kọjá"
+
+msgid "Start menu"
+msgstr "Àkójọ ìbẹ̀rẹ̀"
+
+msgid "Panel with switches and calendar"
+msgstr "Pánẹ́lì pẹ̀lú àwọn ìyípadà àti kàlẹ́ńdà"
+
+msgid "All windows"
+msgstr "Gbogbo fèrèsé"
+
+msgid "Next window"
+msgstr "Fèrèsé tó kàn"
+
+msgid "Fill a half or a quarter"
+msgstr "Kún ìdajì tàbí ìdá mẹ́rin"
+
+msgid "Let a window float"
+msgstr "Jẹ́ kí fèrèsé léfòó"
+
+msgid "Put a window aside, show it again"
+msgstr "Gbé fèrèsé sẹ́gbẹ̀ẹ́, tún fi hàn"
+
+msgid "Terminal"
+msgstr "Tẹ́mínàlì"
+
+msgid "Draw on a screenshot"
+msgstr "Ya nǹkan sórí àwòrán ojú ìbòjú"
+
+msgid "Pick a color from the screen"
+msgstr "Mú àwọ̀ láti ojú ìbòjú"
+
+msgid "Emoji"
+msgstr "Ẹ̀mójì"
+
+msgid "On-screen keyboard"
+msgstr "Pátákó ìtẹ̀wé ojú ìbòjú"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Tún èdè pátákó ìtẹ̀wé tó ṣìnà ṣe"
+
+msgid "Open window"
+msgstr "Fèrèsé tó ṣí"
+
+msgid "Used last"
+msgstr "Èyí tí a lò kẹ́yìn"
+
+msgid "Search apps, files and settings"
+msgstr "Wá áàpù, fáìlì àti ààtò"
+
+msgid "Nothing found"
+msgstr "A kò rí nǹkan kan"
+
+msgid "Favorites"
+msgstr "Àwọn àyànfẹ́"
+
+msgid "All apps"
+msgstr "Gbogbo áàpù"
+
+msgid "Office"
+msgstr "Ọ́fíìsì"
+
+msgid "Media"
+msgstr "Ohùn àti fídíò"
+
+msgid "Tools"
+msgstr "Irinṣẹ́"
+
+msgid "System"
+msgstr "Ètò ẹ̀rọ"
+
+msgid "Log out"
+msgstr "Jáde"
+
+msgid "Sleep"
+msgstr "Sùn"
+
+msgid "Restart"
+msgstr "Tún bẹ̀rẹ̀"
+
+msgid "Shut down"
+msgstr "Pa á"
+
+msgid "Network"
+msgstr "Nẹ́tíwọ̀kì"
+
+msgid "Connected"
+msgstr "Ó ti so pọ̀"
+
+msgid "Not connected"
+msgstr "Kò so pọ̀"
+
+msgid "Personal"
+msgstr "Ti ara ẹni"
+
+msgid "Personalize"
+msgstr "Ṣe é ní tìrẹ"
+
+msgid "Light mode"
+msgstr "Ìrísí ìmọ́lẹ̀"
+
+msgid "Devices"
+msgstr "Àwọn ẹ̀rọ"
+
+msgid "Display"
+msgstr "Ìfihàn"
+
+msgid "Connections"
+msgstr "Àwọn ìsopọ̀"
+
+msgid "Care and tools"
+msgstr "Ìtọ́jú àti irinṣẹ́"
+
+msgid "About"
+msgstr "Nípa"
+
+msgid "Security"
+msgstr "Ààbò"
+
+msgid "Processor"
+msgstr "Pírósẹ́sọ̀"
+
+msgid "Memory"
+msgstr "Ìrántí"
+
+msgid "Free on the disk"
+msgstr "Ààyè lórí dísíkì"
+
+msgid "Battery"
+msgstr "Bátìrì"
+
+msgid "Accessibility"
+msgstr "Ìráyèsí"
+
+msgid "Mouse and touchpad"
+msgstr "Asin àti pátákó ìfọwọ́kàn"
+
+msgid "Keyboard"
+msgstr "Pátákó ìtẹ̀wé"
+
+msgid "Phones and devices"
+msgstr "Àwọn fóònù àti ẹ̀rọ"
+
+msgid "Apps"
+msgstr "Àwọn áàpù"
+
+msgid "Storage"
+msgstr "Ibi ìpamọ́"
+
+msgid "Resources"
+msgstr "Àwọn ohun èlò"
+
+msgid "Date and time"
+msgstr "Ọjọ́ àti àkókò"
+
+msgid "Account"
+msgstr "Àkáǹtì"
+
+msgid "Privacy"
+msgstr "Ìpamọ́ ara ẹni"
+
+msgid "Accent color"
+msgstr "Àwọ̀ àfihàn"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Àwọn ìránṣẹ́ dúró nínú pánẹ́lì. Àwọn tó jẹ́ kánjúkánjú ṣì máa ń hàn."
+
+msgid "Show messages for"
+msgstr "Fi ìránṣẹ́ hàn fún"
+
+msgid "System sounds"
+msgstr "Àwọn ìró ètò ẹ̀rọ"
+
+msgid "Text size"
+msgstr "Ìtóbi ọ̀rọ̀"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Fún ojú iṣẹ́, àti fún ọ̀rọ̀ inú àwọn ètò. Láti mú ohun gbogbo tóbi sí i, ẹ lo “Ìfihàn”."
+
+msgid "Pointer size"
+msgstr "Ìtóbi ìtọ́ka"
+
+msgid "High contrast"
+msgstr "Ìyàtọ̀ àwọ̀ gíga"
+
+msgid "Click a screen to change it."
+msgstr "Ẹ tẹ ojú ìbòjú kan láti yí i padà."
+
+msgid "Use this screen"
+msgstr "Lo ojú ìbòjú yìí"
+
+msgid "Resolution"
+msgstr "Ìmọ́kedere àwòrán"
+
+msgid "Rotation"
+msgstr "Ìyípo"
+
+msgid "Position"
+msgstr "Ipò"
+
+msgid "To the left"
+msgstr "Sí òsì"
+
+msgid "To the right"
+msgstr "Sí ọ̀tún"
+
+msgid "Mirror on every screen"
+msgstr "Àwòrán kan náà lórí gbogbo ojú ìbòjú"
+
+msgid "Keep these screens as they are?"
+msgstr "Ṣé kí ojú ìbòjú wọ̀nyí wà bí wọ́n ṣe wà?"
+
+msgid "Keep"
+msgstr "Jẹ́ kó wà"
+
+msgid "Undo"
+msgstr "Dá padà"
+
+msgid "Play on"
+msgstr "Ẹ̀rọ tó ń dún"
+
+msgid "Listen with"
+msgstr "Ẹ̀rọ tó ń gbọ́"
+
+msgid "Microphone"
+msgstr "Makirofóònù"
+
+msgid "Volume of each app"
+msgstr "Ìró áàpù kọ̀ọ̀kan"
+
+msgid "Pointer speed"
+msgstr "Ìyára ìtọ́ka"
+
+msgid "Left-handed"
+msgstr "Fún ọlọ́wọ́ òsì"
+
+msgid "Natural scrolling"
+msgstr "Yíyí ojú ewé lọ́nà àdánidá"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Pẹ̀lú yíyí lọ́nà àdánidá, ojú ewé máa ń tẹ̀lé ìka yín, bí i ti orí fóònù."
+
+msgid "Tap the touchpad to click"
+msgstr "Fọwọ́ kan pátákó ìfọwọ́kàn láti tẹ"
+
+msgid "Languages of the keyboard"
+msgstr "Àwọn èdè pátákó ìtẹ̀wé"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Space máa ń yí láàárín wọn."
+
+msgid "Speed of a held key"
+msgstr "Ìyára bọ́tìnì tí a dì mú"
+
+msgid "Time until a held key repeats"
+msgstr "Àkókò kí bọ́tìnì tí a dì mú tó tún ara rẹ̀ ṣe"
+
+msgid "Connect my devices"
+msgstr "So àwọn ẹ̀rọ mi pọ̀"
+
+msgid "Pair, send files, find a phone"
+msgstr "So pọ̀, fi fáìlì ránṣẹ́, wá fóònù"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Ẹ fi KDE Connect sórí fóònù tàbí kọ̀ǹpútà kejì, nínú nẹ́tíwọ̀kì kan náà. Lẹ́yìn náà, ìránṣẹ́, fáìlì àti ọ̀rọ̀ tí a dà kọ yóò máa lọ láàárín wọn ní ìkọ̀kọ̀."
+
+msgid "Turn the screen off after"
+msgstr "Pa ojú ìbòjú lẹ́yìn"
+
+msgid "Lock after"
+msgstr "Tì í lẹ́yìn"
+
+msgid "Sleep after"
+msgstr "Sùn lẹ́yìn"
+
+msgid "Never"
+msgstr "Rárá"
+
+msgid "min"
+msgstr "ìṣẹ́jú"
+
+msgid "Web pages"
+msgstr "Ojú ewé wẹ́ẹ̀bù"
+
+msgid "E-mail"
+msgstr "Ímeèlì"
+
+msgid "Pictures"
+msgstr "Àwòrán"
+
+msgid "Video"
+msgstr "Fídíò"
+
+msgid "Music"
+msgstr "Orin"
+
+msgid "Text files"
+msgstr "Fáìlì ọ̀rọ̀"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Ṣí nígbà ìwọlé"
+
+msgid "Trash"
+msgstr "Ààtàn"
+
+msgid "Share resources by itself"
+msgstr "Pín àwọn ohun èlò fúnra rẹ̀"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Áàpù tó wà níwájú ló ń ṣíwájú; àwọn tó fara pa mọ́ máa ń fà sẹ́yìn, wọ́n sì ń dá ìrántí padà nígbà tí kò bá tó. Bátìrì tó lọ sílẹ̀ máa ń fi agbára pamọ́."
+
+msgid "All running programs"
+msgstr "Gbogbo ètò tó ń ṣiṣẹ́"
+
+msgid "Set the clock from the internet"
+msgstr "Ṣètò aago láti inú íńtánẹ́ẹ̀tì"
+
+msgid "Time zone"
+msgstr "Agbègbè àkókò"
+
+msgid "Change the password"
+msgstr "Yí ọ̀rọ̀ aṣínà padà"
+
+msgid "Remember recent files"
+msgstr "Rántí àwọn fáìlì àìpẹ́"
+
+msgid "Remember what was copied"
+msgstr "Rántí ohun tí a dà kọ"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Lórí kọ̀ǹpútà yìí nìkan. Pípa á tún máa ń pa ohun tó wà níbẹ̀ rẹ́."
+
+msgid "Firewall"
+msgstr "Ògiri ààbò"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Kò sí ẹni tó lè dé ọ̀dọ̀ ètò kan lórí kọ̀ǹpútà yìí láti inú nẹ́tíwọ̀kì, àyàfi tí ẹ bá ṣí ojú ọ̀nà rẹ̀."
+
+msgid "Computer"
+msgstr "Kọ̀ǹpútà"
+
+msgid "Find a setting"
+msgstr "Wá ààtò kan"
+
+msgid "Wallpaper"
+msgstr "Àwòrán ẹ̀yìn"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Yan àwòrán kan"
+
+msgid "Font"
+msgstr "Fọ́ńtì"
+
+msgid "Round corners"
+msgstr "Igun róbótó"
+
+msgid "Solid bar and panels"
+msgstr "Ọ̀pá àti pánẹ́lì tí kò mọ́ gaara"
+
+msgid "Outline of the clock"
+msgstr "Ìlà etí aago"
+
+msgid "Clock on the desktop"
+msgstr "Aago lórí ojú iṣẹ́"
+
+msgid "12-hour clock"
+msgstr "Aago oníwákàtí 12"
+
+msgid "Date on the desktop"
+msgstr "Ọjọ́ lórí ojú iṣẹ́"
+
+msgid "Date on the bar"
+msgstr "Ọjọ́ lórí ọ̀pá"
+
+msgid "Search"
+msgstr "Wá"
+
+msgid "More options"
+msgstr "Àṣàyàn sí i"
+
+msgid "Make your own form"
+msgstr "Ṣe irú tiyín"
+
+msgid "Weekday"
+msgstr "Ọjọ́ ọ̀sẹ̀"
+
+msgid "Month"
+msgstr "Oṣù"
+
+msgid "Year"
+msgstr "Ọdún"
+
+msgid "Order"
+msgstr "Títò"
+
+msgid "Between them"
+msgstr "Láàárín wọn"
+
+msgid "Two digits for days and months"
+msgstr "Nọ́ńbà méjì fún ọjọ́ àti oṣù"
+
+msgid "Seconds on the bar"
+msgstr "Ìṣẹ́jú àáyá lórí ọ̀pá"
+
+msgid "The week starts on"
+msgstr "Ọ̀sẹ̀ máa ń bẹ̀rẹ̀ ní"
+
+msgid "Numbers of the weeks"
+msgstr "Nọ́ńbà àwọn ọ̀sẹ̀"
+
+msgid "Years"
+msgstr "Àwọn ọdún"
+
+msgid "When the lid closes"
+msgstr "Nígbà tí ìdérí bá pa dé"
+
+msgid "The power button"
+msgstr "Bọ́tìnì agbára"
+
+msgid "Magnifier"
+msgstr "Awò ìmúgbòòrò"
+
+msgid "Delete trash after 30 days"
+msgstr "Pa ààtàn rẹ́ lẹ́yìn ọjọ́ 30"
+
+msgid "Variable refresh rate"
+msgstr "Ìyára ìsọdọ̀tun tó ń yí padà"
+
+msgid "HDR from the next login"
+msgstr "HDR láti ìgbà ìwọlé tó kàn"
+
+msgid "Log me in without a password"
+msgstr "Jẹ́ kí n wọlé láìsí ọ̀rọ̀ aṣínà"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Lẹ́yìn títan kọ̀ǹpútà nìkan. Ẹnikẹ́ni tó bá tàn án lè ka fáìlì yín."
+
+msgid "Other people"
+msgstr "Àwọn ènìyàn mìíràn"
+
+msgid "My picture"
+msgstr "Àwòrán mi"
+
+msgid "Back to the usual look"
+msgstr "Padà sí ìrísí àtilẹ̀wá"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Àwọ̀, àwòrán ẹ̀yìn, ọ̀pá, aago àti fèrèsé yóò rí bí wọ́n ṣe wà ní ọjọ́ àkọ́kọ́."
+
+msgid "Pointer color"
+msgstr "Àwọ̀ ìtọ́ka"
+
+msgid "Hue"
+msgstr "Irú àwọ̀"
+
+msgid "Saturation"
+msgstr "Ìkún àwọ̀"
+
+msgid "Lightness"
+msgstr "Ìmọ́lẹ̀ àwọ̀"
+
+msgid "Color code"
+msgstr "Kóòdù àwọ̀"
+
+msgid "Multitasking"
+msgstr "Iṣẹ́ púpọ̀"
+
+msgid "Arrange windows"
+msgstr "To àwọn fèrèsé"
+
+msgid "Freely"
+msgstr "Ní òmìnira"
+
+msgid "In halves"
+msgstr "Ní ìdajì-ìdajì"
+
+msgid "One large"
+msgstr "Ńlá kan"
+
+msgid "Gap between windows"
+msgstr "Àlàfo láàárín fèrèsé"
+
+msgid "Solidity of other windows"
+msgstr "Ìnípọn àwọn fèrèsé yòókù"
+
+msgid "Colored frame"
+msgstr "Férémù aláwọ̀"
+
+msgid "Number of workspaces"
+msgstr "Iye ibi iṣẹ́"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T máa ń yí èyí padà. Super+bọ́tìnì ọfà máa ń gbé fèrèsé tí a tò, Super+F máa ń jẹ́ kó léfòó."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S máa ń gbé fèrèsé sẹ́gbẹ̀ẹ́, Super+S máa ń gbé e wá sí ibi iṣẹ́ èyíkéyìí, ó sì tún ń fi í pamọ́."
+
+msgid "Each screen has its own workspaces"
+msgstr "Ojú ìbòjú kọ̀ọ̀kan ní ibi iṣẹ́ tirẹ̀"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Ojú ìbòjú tí ìtọ́ka wà nìkan ló ń yí padà. Super+` máa ń lọ sí ojú ìbòjú tó kàn, Super+O máa ń fi fèrèsé ránṣẹ́ síbẹ̀."
+
+msgid "Made by"
+msgstr "Ẹni tó ṣe é"
+
+msgid "Desktop"
+msgstr "Ojú iṣẹ́"
+
+msgid "One color"
+msgstr "Àwọ̀ kan"
+
+msgid "Background color"
+msgstr "Àwọ̀ ẹ̀yìn"
+
+msgid "How the picture fits"
+msgstr "Bí àwòrán ṣe bá a mu"
+
+msgid "Fills the screen"
+msgstr "Ó kún ojú ìbòjú"
+
+msgid "Seen as a whole"
+msgstr "Ó hàn lódindi"
+
+msgid "Darker"
+msgstr "Ó ṣókùnkùn sí i"
+
+msgid "Next picture after"
+msgstr "Àwòrán tó kàn lẹ́yìn"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Àwọn àwòrán náà ń wá láti inú fódà àwòrán tiyín."
+
+msgid "Icons on the desktop"
+msgstr "Àmì lórí ojú iṣẹ́"
+
+msgid "Hidden"
+msgstr "Fara pa mọ́"
+
+msgid "Home folder"
+msgstr "Fódà ilé"
+
+msgid "Open"
+msgstr "Ṣí"
+
+msgid "Open with another app"
+msgstr "Fi áàpù mìíràn ṣí i"
+
+msgid "Trust it and open"
+msgstr "Ẹ gbà á gbọ́, kí ẹ sì ṣí i"
+
+msgid "Rename"
+msgstr "Tún orúkọ sọ"
+
+msgid "Move to trash"
+msgstr "Gbé lọ sí ààtàn"
+
+msgid "Empty the trash"
+msgstr "Da ààtàn nù"
+
+msgid "Eject"
+msgstr "Yọ jáde"
+
+msgid "Properties"
+msgstr "Àwọn ohun ìní"
+
+msgid "Use the icons of Xfce"
+msgstr "Lo àwọn àmì Xfce"
+
+msgid "Small"
+msgstr "Kékeré"
+
+msgid "Medium"
+msgstr "Àárín"
+
+msgid "Large"
+msgstr "Ńlá"
+
+msgid "Bar"
+msgstr "Ọ̀pá"
+
+msgid "Edge of the screen"
+msgstr "Etí ojú ìbòjú"
+
+msgid "Below"
+msgstr "Ìsàlẹ̀"
+
+msgid "Above"
+msgstr "Òkè"
+
+msgid "Apps on the bar"
+msgstr "Àwọn áàpù lórí ọ̀pá"
+
+msgid "At the start"
+msgstr "Ní ìbẹ̀rẹ̀"
+
+msgid "In the middle"
+msgstr "Ní àárín"
+
+msgid "Hide the bar"
+msgstr "Fi ọ̀pá pamọ́"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Ẹ gbé ìtọ́ka lọ sí etí ojú ìbòjú, yóò sì padà wá."
+
+msgid "Names of the windows"
+msgstr "Orúkọ àwọn fèrèsé"
+
+msgid "Date"
+msgstr "Ọjọ́"
+
+msgid "Battery in percent"
+msgstr "Bátìrì ní ìdá ọgọ́rùn-ún"
+
+msgid "Buttons of the windows"
+msgstr "Àwọn bọ́tìnì fèrèsé"
+
+msgid "Left"
+msgstr "Òsì"
+
+msgid "Right"
+msgstr "Ọ̀tún"
+
+msgid "Shadows"
+msgstr "Òjìji"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Kún ìdajì nígbà tí a bá fà á dé etí"
+
+msgid "The keyboard follows the pointer"
+msgstr "Pátákó ìtẹ̀wé máa ń tẹ̀lé ìtọ́ka"
+
+msgid "A new window opens"
+msgstr "Fèrèsé tuntun máa ń ṣí"
+
+msgid "In steps"
+msgstr "Ní ìpele-ìpele"
+
+msgid "Where there is room"
+msgstr "Níbi tí ààyè wà"
+
+msgid "At the pointer"
+msgstr "Níbi ìtọ́ka"
+
+msgid "Corner for messages"
+msgstr "Igun fún ìránṣẹ́"
+
+msgid "Speed of the wheel"
+msgstr "Ìyára kẹ̀kẹ́ asin"
+
+msgid "Faster when moved quickly"
+msgstr "Ó yára sí i tí a bá yára gbé e"
+
+msgid "Time for a double click"
+msgstr "Àkókò fún títẹ̀ ní ẹ̀ẹ̀mejì"
+
+msgid "Touchpad rests while typing"
+msgstr "Pátákó ìfọwọ́kàn máa ń sinmi nígbà títẹ̀wé"
+
+msgid "Both buttons are the middle one"
+msgstr "Bọ́tìnì méjèèjì pọ̀ jẹ́ ti àárín"
+
+msgid "Number keys on after login"
+msgstr "Bọ́tìnì nọ́ńbà ṣí lẹ́yìn ìwọlé"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock jẹ́"
+
+msgid "Change the language with"
+msgstr "Yí èdè padà pẹ̀lú"
+
+msgid "Shortcuts"
+msgstr "Àwọn ọ̀nà àbùjá"
+
+msgid "Choose a program for each of these keys."
+msgstr "Ẹ yan ètò kan fún bọ́tìnì wọ̀nyí kọ̀ọ̀kan."
+
+msgid "Windows"
+msgstr "Àwọn fèrèsé"
+
+msgid "Workspaces and screens"
+msgstr "Ibi iṣẹ́ àti ojú ìbòjú"
+
+msgid "Fill the screen, or hide"
+msgstr "Kún ojú ìbòjú, tàbí fi pamọ́"
+
+msgid "Go to the window beside"
+msgstr "Lọ sí fèrèsé ẹ̀gbẹ́"
+
+msgid "Go to a workspace"
+msgstr "Lọ sí ibi iṣẹ́ kan"
+
+msgid "Take the window to a workspace"
+msgstr "Gbé fèrèsé lọ sí ibi iṣẹ́ kan"
+
+msgid "Go to the next screen"
+msgstr "Lọ sí ojú ìbòjú tó kàn"
+
+msgid "Send the window to the next screen"
+msgstr "Fi fèrèsé ránṣẹ́ sí ojú ìbòjú tó kàn"
+
+msgid "Nothing"
+msgstr "Kò sí nǹkan kan"
+
+msgid "Warmth"
+msgstr "Ìlọ́wọ́ọ́wọ́"
+
+msgid "Night light in the evening"
+msgstr "Ìmọ́lẹ̀ alẹ́ ní ìrọ̀lẹ́"
+
+msgid "Dark mode in the evening"
+msgstr "Ìrísí òkùnkùn ní ìrọ̀lẹ́"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Ìrọ̀lẹ́ jẹ́ láti 18:00 sí 6:00."
+
+msgid "Name of this computer"
+msgstr "Orúkọ kọ̀ǹpútà yìí"
+
+msgid "Stage"
+msgstr "Pèpéle"
+
+msgid "Picture held"
+msgstr "Àwòrán dúró"
+
+msgid "Swap two screens"
+msgstr "Pààrọ̀ ojú ìbòjú méjì"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Pèpéle ni ojú ìbòjú tí àwọn mìíràn ń wò. Ọ̀pá, àmì àti ìránṣẹ́ kì í hàn lórí rẹ̀, àwòrán rẹ̀ sì lè dúró jẹ́ẹ́."
+
+msgid "Dark mode"
+msgstr "Ìrísí òkùnkùn"
+
+msgid "On"
+msgstr "Títàn"
+
+msgid "Off"
+msgstr "Pípa"
+
+msgid "Language"
+msgstr "Èdè"
+
+msgid "Screenshot"
+msgstr "Àwòrán ojú ìbòjú"
+
+msgid "Volume"
+msgstr "Ìwọ̀n ìró"
+
+msgid "Lock"
+msgstr "Tì í pa"
+
+msgid "Brightness"
+msgstr "Ìmọ́lẹ̀"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Kò sí"
+
+msgid "Power"
+msgstr "Agbára"
+
+msgid "Saving"
+msgstr "Ìfipamọ́ agbára"
+
+msgid "Balanced"
+msgstr "Ìwọ̀ntúnwọ̀nsì"
+
+msgid "Fast"
+msgstr "Yíyára"
+
+msgid "Just closed"
+msgstr "Tí a ṣẹ̀ṣẹ̀ pa dé"
+
+msgid "Timer"
+msgstr "Aago ìkàsẹ́yìn"
+
+msgid "Focus"
+msgstr "Ìfọkànsí"
+
+msgid "It counts down on the bar"
+msgstr "Ó máa ń ka sẹ́yìn lórí ọ̀pá"
+
+msgid "Time is up"
+msgstr "Àkókò ti pé"
+
+msgid "Keep these programs as a nest"
+msgstr "Pa àwọn ètò yìí mọ́ bí ìtẹ́"
+
+msgid "Try it out without installing it"
+msgstr "Dán an wò láìfi sórí ẹ̀rọ"
+
+msgid "Animations"
+msgstr "Ìmúrìn àwòrán"
+
+msgid "Night light"
+msgstr "Ìmọ́lẹ̀ alẹ́"
+
+msgid "Health"
+msgstr "Ìlera"
+
+msgid "Record"
+msgstr "Gbà sílẹ̀"
+
+msgid "Stop"
+msgstr "Dá a dúró"
+
+msgid "Copy text"
+msgstr "Da ọ̀rọ̀ kọ"
+
+msgid "The battery is almost empty"
+msgstr "Bátìrì ti fẹ́rẹ̀ẹ́ tán"
+
+msgid "Plug the computer in soon."
+msgstr "Ẹ so kọ̀ǹpútà mọ́ iná láìpẹ́."
+
+msgid "Guest"
+msgstr "Àlejò"
+
+msgid "No password needed"
+msgstr "Kò nílò ọ̀rọ̀ aṣínà"
+
+msgid "Password"
+msgstr "Ọ̀rọ̀ aṣínà"
+
+msgid "Unlock"
+msgstr "Ṣí ìtìpa"
+
+msgid "Log in"
+msgstr "Wọlé"
+
+msgid "Good morning"
+msgstr "Ẹ káàárọ̀"
+
+msgid "Good afternoon"
+msgstr "Ẹ káàsán"
+
+msgid "Good evening"
+msgstr "Ẹ kúùrọ̀lẹ́"
+
+msgid "AI programs"
+msgstr "Àwọn ètò AI"
+
+msgid "Let AI programs control this computer"
+msgstr "Jẹ́ kí àwọn ètò AI darí kọ̀ǹpútà yìí"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Wọ́n ń so pọ̀ nípasẹ̀ MCP. Láìsí ìyọ̀ǹda yín, wọn kò lè yí ohunkóhun padà."
+
+msgid "Copy the connection"
+msgstr "Da ìsopọ̀ kọ"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Ẹ lẹ̀ ẹ́ mọ́ ààtò MCP ti ètò AI yín."
+
+msgid "What it may do by itself"
+msgstr "Ohun tó lè ṣe fúnra rẹ̀"
+
+msgid "Stop it now"
+msgstr "Dá a dúró báyìí"
+
+msgid "Ask first"
+msgstr "Kọ́kọ́ béèrè"
+
+msgid "It asks you before everything that it does."
+msgstr "Ó máa ń bi yín kó tó ṣe ohunkóhun."
+
+msgid "Helper"
+msgstr "Olùrànlọ́wọ́"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Ó máa ń lo ojú iṣẹ́ fúnra rẹ̀, ó sì máa ń béèrè kó tó fi nǹkan sórí ẹ̀rọ."
+
+msgid "Automatic"
+msgstr "Aládàáṣe"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Ó tún máa ń fi nǹkan sórí ẹ̀rọ, ó sì ń ṣe ìmúdójúìwọ̀n fúnra rẹ̀. Ó máa ń béèrè nígbà gbogbo kó tó yọ nǹkan kúrò."
+
+msgid "Until {}."
+msgstr "Títí di {}."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock wà ní títàn"
+
+msgid "Notifications"
+msgstr "Àwọn ìfitónilétí"
+
+msgid "Airplane mode"
+msgstr "Ìrísí ọkọ̀ òfuurufú"
+
+msgid "Do not disturb"
+msgstr "Má ṣe yọ mí lẹ́nu"
+
+msgid "No notifications"
+msgstr "Kò sí ìfitónilétí"
+
+msgid "Checking…"
+msgstr "Ó ń yẹ̀ ẹ́ wò…"
+
+msgid "Same as now"
+msgstr "Bí ti ìsinsìnyí"
+
+msgid "This file cannot be shown here"
+msgstr "Fáìlì yìí kò ṣeé fi hàn níbí"
+
+msgid "The password is wrong. Try again."
+msgstr "Ọ̀rọ̀ aṣínà kò tọ̀nà. Ẹ tún gbìyànjú."
+
+msgid "Apps change after you log in again"
+msgstr "Àwọn áàpù yóò yí padà lẹ́yìn tí ẹ bá tún wọlé"
+
+msgid "New window"
+msgstr "Fèrèsé tuntun"
+
+msgid "Keep on the bar"
+msgstr "Fi sílẹ̀ lórí ọ̀pá"
+
+msgid "Remove from the bar"
+msgstr "Yọ kúrò lórí ọ̀pá"
+
+msgid "Close"
+msgstr "Pa dé"
+
+msgid "No open windows"
+msgstr "Kò sí fèrèsé tó ṣí"
+
+msgid "Settings"
+msgstr "Ààtò"
+
+msgid "Size of everything on the screen"
+msgstr "Ìtóbi ohun gbogbo lórí ojú ìbòjú"
+
+msgid "Printers"
+msgstr "Àwọn ẹ̀rọ ìtẹ̀wé"
+
+msgid "Files"
+msgstr "Àwọn fáìlì"
+
+msgid "Updates"
+msgstr "Àwọn ìmúdójúìwọ̀n"
+
+msgid "Copy"
+msgstr "Dà kọ"
+
+msgid "Only in this version"
+msgstr "Nínú ẹ̀yà yìí nìkan"
+
+msgid "Only in the file of today"
+msgstr "Nínú fáìlì òní nìkan"
+
+msgid "Font of titles"
+msgstr "Fọ́ńtì àwọn àkọlé"
+
+msgid "Font of documents"
+msgstr "Fọ́ńtì àwọn ìwé"
+
+msgid "Font of code and the terminal"
+msgstr "Fọ́ńtì kóòdù àti tẹ́mínàlì"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Tẹ́mínàlì tó ṣí máa ń di fọ́ńtì rẹ̀ mú títí ẹ ó fi ṣí tuntun."
+
+msgid "As in the interface"
+msgstr "Bí ti ojú ètò"
+
+msgid "Smooth letters"
+msgstr "Lẹ́tà dídán"
+
+msgid "In gray"
+msgstr "Ní àwọ̀ eérú"
+
+msgid "In color"
+msgstr "Ní aláwọ̀"
+
+msgid "Fit letters to the pixels"
+msgstr "Mú lẹ́tà bá píksẹ́lì mu"
+
+msgid "Slightly"
+msgstr "Díẹ̀"
+
+msgid "Fully"
+msgstr "Pátápátá"
+
+msgid "Order of the colors in a pixel"
+msgstr "Títò àwọn àwọ̀ nínú píksẹ́lì"
+
+msgid "Kind of movement"
+msgstr "Irú ìrìn"
+
+msgid "Calm"
+msgstr "Jẹ́jẹ́"
+
+msgid "Usual"
+msgstr "Bí ti àtẹ̀yìnwá"
+
+msgid "Lively"
+msgstr "Pẹ̀lú agbára"
+
+msgid "Speed of movement"
+msgstr "Ìyára ìrìn"
+
+msgid "Icons"
+msgstr "Àwọn àmì"
+
+msgid "Shape of the pointer"
+msgstr "Ìrísí ìtọ́ka"
+
+msgid "Look of programs"
+msgstr "Ìrísí àwọn ètò"
+
+msgid "Add from a file"
+msgstr "Fi kún un láti inú fáìlì"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Àmì, ìtọ́ka àti ìrísí fún àwọn ètò, tí a dì bí tar tàbí zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Kò sí ohun tí a lè fi kún un nínú fáìlì yìí"
+
+msgid "Stretched"
+msgstr "Nínà"
+
+msgid "Side by side"
+msgstr "Ẹ̀gbẹ́ sí ẹ̀gbẹ́"
+
+msgid "Across all screens"
+msgstr "Kárí gbogbo ojú ìbòjú"
+
+msgid "Into a second color"
+msgstr "Sínú àwọ̀ kejì"
+
+msgid "Second color"
+msgstr "Àwọ̀ kejì"
+
+msgid "In random order"
+msgstr "Láìní ètò"
+
+msgid "Another picture in the evening"
+msgstr "Àwòrán mìíràn ní ìrọ̀lẹ́"
+
+msgid "For the screen"
+msgstr "Fún ojú ìbòjú"
+
+msgid "All"
+msgstr "Gbogbo rẹ̀"
+
+msgid "As on all"
+msgstr "Bí ti gbogbo rẹ̀"
+
+msgid "Save this look as a file"
+msgstr "Fi ìrísí yìí pamọ́ bí fáìlì"
+
+msgid "Take a look from a file"
+msgstr "Mú ìrísí láti inú fáìlì"
+
+msgid "Stay awake"
+msgstr "Má ṣe sùn"
+
+msgid "Dim the screen after"
+msgstr "Dín ìmọ́lẹ̀ ojú ìbòjú kù lẹ́yìn"
+
+msgid "When nobody is there"
+msgstr "Nígbà tí kò sí ẹnikẹ́ni"
+
+msgid "Plugged in"
+msgstr "Ó so mọ́ iná"
+
+msgid "On battery"
+msgstr "Lórí bátìrì"
+
+msgid "When the battery is almost empty"
+msgstr "Nígbà tí bátìrì bá fẹ́rẹ̀ẹ́ tán"
+
+msgid "Hibernate"
+msgstr "Oorun gígùn"
+
+msgid "Sleep, then hibernate"
+msgstr "Sùn, lẹ́yìn náà oorun gígùn"
+
+msgid "Keyboard light"
+msgstr "Iná pátákó ìtẹ̀wé"
+
+msgid "Programs in the background"
+msgstr "Àwọn ètò lẹ́yìn"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Àwọn ètò bí i ti ìfọ̀rọ̀wérọ̀ máa ń fi hàn níbí pé àwọn ń ṣiṣẹ́. Èyí tí kò ráàyè wà lẹ́yìn ọfà."
+
+msgid "Where each sign stands"
+msgstr "Ibi tí àmì kọ̀ọ̀kan wà"
+
+msgid "On the bar"
+msgstr "Lórí ọ̀pá"
+
+msgid "Behind the arrow"
+msgstr "Lẹ́yìn ọfà"
+
+msgid "No program shows a sign now"
+msgstr "Kò sí ètò tó ń fi àmì hàn báyìí"
+
+msgid "This program does not answer"
+msgstr "Ètò yìí kò dáhùn"
+
+msgid "There is nothing in this menu"
+msgstr "Kò sí nǹkan kan nínú àkójọ yìí"
+
+msgid "Places"
+msgstr "Àwọn ibi"
+
+msgid "Recent files"
+msgstr "Àwọn fáìlì àìpẹ́"
+
+msgid "Clear this list"
+msgstr "Nu àkójọ yìí nù"
+
+msgid "Nothing here yet"
+msgstr "Kò tíì sí nǹkan kan níbí"
+
+msgid "New"
+msgstr "Tuntun"
+
+msgid "Add to favorites"
+msgstr "Fi kún àwọn àyànfẹ́"
+
+msgid "Remove from favorites"
+msgstr "Yọ kúrò nínú àyànfẹ́"
+
+msgid "Put on the desktop"
+msgstr "Fi sórí ojú iṣẹ́"
+
+msgid "No longer open at login"
+msgstr "Má ṣí i mọ́ nígbà ìwọlé"
+
+msgid "Hide from the menu"
+msgstr "Fi pamọ́ kúrò nínú àkójọ"
+
+msgid "Show in the menu"
+msgstr "Fi hàn nínú àkójọ"
+
+msgid "Hidden apps"
+msgstr "Àwọn áàpù tó fara pa mọ́"
+
+msgid "Remove this app"
+msgstr "Yọ áàpù yìí kúrò"
+
+msgid "Open with the other graphics card"
+msgstr "Fi káàdì àwòrán kejì ṣí i"
+
+msgid "Name"
+msgstr "Orúkọ"
+
+msgid "Icon"
+msgstr "Àmì"
+
+msgid "Command"
+msgstr "Àṣẹ"
+
+msgid "Category"
+msgstr "Ẹ̀ka"
+
+msgid "Save"
+msgstr "Fi pamọ́"
+
+msgid "Undo all changes"
+msgstr "Dá gbogbo ìyípadà padà"
+
+msgid "Run a command"
+msgstr "Ṣe àṣẹ kan"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab máa ń parí rẹ̀, Ctrl+Enter máa ń ṣe é nínú tẹ́mínàlì."
+
+msgid "There is no program “{}”."
+msgstr "Kò sí ètò tó ń jẹ́ “{}”."
+
+msgid "Show in its folder"
+msgstr "Fi hàn nínú fódà rẹ̀"
+
+msgid "Open with {}"
+msgstr "Fi {} ṣí i"
+
+msgid "Remove from this list"
+msgstr "Yọ kúrò nínú àkójọ yìí"
+
+msgid "Width of the start menu"
+msgstr "Fífẹ̀ àkójọ ìbẹ̀rẹ̀"
+
+msgid "Height of the start menu"
+msgstr "Gíga àkójọ ìbẹ̀rẹ̀"
+
+msgid "Columns in the start menu"
+msgstr "Òpó nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Icons in the start menu"
+msgstr "Àmì nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Most used apps first"
+msgstr "Àwọn áàpù tí a ń lò jù ní àkọ́kọ́"
+
+msgid "Favorites in the start menu"
+msgstr "Àyànfẹ́ nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Categories in the start menu"
+msgstr "Ẹ̀ka nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Places in the start menu"
+msgstr "Àwọn ibi nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Recent files in the start menu"
+msgstr "Fáìlì àìpẹ́ nínú àkójọ ìbẹ̀rẹ̀"
+
+msgid "Title bars"
+msgstr "Àwọn ọ̀pá àkọlé"
+
+msgid "Workspaces"
+msgstr "Àwọn ibi iṣẹ́"
+
+msgid "Corners and gestures"
+msgstr "Igun àti ìfarahàn ìka"
+
+msgid "Order of the buttons"
+msgstr "Títò àwọn bọ́tìnì"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Ẹ yan bọ́tìnì kan, lẹ́yìn náà ẹ fi ọfà gbé e tàbí kí ẹ yọ ọ́ kúrò."
+
+msgid "Double click on the title"
+msgstr "Títẹ àkọlé ní ẹ̀ẹ̀mejì"
+
+msgid "Middle click on the title"
+msgstr "Fífi bọ́tìnì àárín tẹ àkọlé"
+
+msgid "Right click on the title"
+msgstr "Fífi bọ́tìnì ọ̀tún tẹ àkọlé"
+
+msgid "Wheel on the title"
+msgstr "Kẹ̀kẹ́ asin lórí àkọlé"
+
+msgid "Fill the screen"
+msgstr "Kún ojú ìbòjú"
+
+msgid "Roll up"
+msgstr "Ká a sókè"
+
+msgid "Minimize"
+msgstr "Sọ di kékeré"
+
+msgid "Behind the others"
+msgstr "Lẹ́yìn àwọn yòókù"
+
+msgid "Always on top"
+msgstr "Lókè nígbà gbogbo"
+
+msgid "On all workspaces"
+msgstr "Lórí gbogbo ibi iṣẹ́"
+
+msgid "Menu of the window"
+msgstr "Àkójọ fèrèsé"
+
+msgid "Move"
+msgstr "Gbé"
+
+msgid "Change the size"
+msgstr "Yí ìtóbi padà"
+
+msgid "To another workspace"
+msgstr "Sí ibi iṣẹ́ mìíràn"
+
+msgid "To the next screen"
+msgstr "Sí ojú ìbòjú tó kàn"
+
+msgid "Icon of the program"
+msgstr "Àmì ètò náà"
+
+msgid "Key for moving a window anywhere"
+msgstr "Bọ́tìnì láti gbé fèrèsé láti ibikíbi"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Ẹ dì í mú kí ẹ sì fà á: bọ́tìnì òsì máa ń gbé fèrèsé, ti ọ̀tún máa ń yí ìtóbi rẹ̀ padà."
+
+msgid "Width of the edge for resizing"
+msgstr "Fífẹ̀ etí fún yíyí ìtóbi"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Àwọn ètò kò lè wá síwájú fúnra wọn"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Dípò bẹ́ẹ̀, ọ̀pá máa ń fi fèrèsé tó ń fẹ́ yín hàn."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab máa ń fi hàn"
+
+msgid "As a list"
+msgstr "Bí àkójọ"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab máa ń gba gbogbo ibi iṣẹ́ kọjá"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab máa ń dúró lórí ojú ìbòjú yìí"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab máa ń hàn lẹ́yìn"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Fèrèsé ibi iṣẹ́ yìí nìkan lórí ọ̀pá"
+
+msgid "Names of the workspaces"
+msgstr "Orúkọ àwọn ibi iṣẹ́"
+
+msgid "The first one comes after the last"
+msgstr "Àkọ́kọ́ máa ń tẹ̀lé èyí tó kẹ́yìn"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Fa fèrèsé sí ẹ̀gbẹ́ láti yí ibi iṣẹ́ padà"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Ẹ di fèrèsé mú ní etí òsì tàbí ọ̀tún ojú ìbòjú fún ìgbà díẹ̀."
+
+msgid "The corners of the screen do something"
+msgstr "Àwọn igun ojú ìbòjú máa ń ṣe nǹkan"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Ẹ gbé ìtọ́ka sínú igun kan. Kò sí ohun tó máa ṣẹlẹ̀ nígbà tí ètò bá kún ojú ìbòjú."
+
+msgid "Corner"
+msgstr "Igun"
+
+msgid "The pointer waits in the corner for"
+msgstr "Ìtọ́ka máa dúró nínú igun fún"
+
+msgid "Gestures on the touchpad"
+msgstr "Ìfarahàn ìka lórí pátákó ìfọwọ́kàn"
+
+msgid "What the fingers do"
+msgstr "Ohun tí àwọn ìka ń ṣe"
+
+msgid "Swipe left"
+msgstr "Ra ìka sí òsì"
+
+msgid "Swipe right"
+msgstr "Ra ìka sí ọ̀tún"
+
+msgid "Swipe up"
+msgstr "Ra ìka sókè"
+
+msgid "Swipe down"
+msgstr "Ra ìka sísàlẹ̀"
+
+msgid "Pinch together"
+msgstr "Fún ìka pọ̀"
+
+msgid "Spread apart"
+msgstr "Ya ìka sọ́tọ̀"
+
+msgid "Rest and hold"
+msgstr "Gbígbé lé e àti dídì í mú"
+
+msgid "Edge of the touchscreen"
+msgstr "Etí ojú ìbòjú ìfọwọ́kàn"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Ẹ fi ìka kan rá láti etí wọ inú ojú ìbòjú."
+
+msgid "Show the desktop"
+msgstr "Fi ojú iṣẹ́ hàn"
+
+msgid "Next workspace"
+msgstr "Ibi iṣẹ́ tó kàn"
+
+msgid "Previous workspace"
+msgstr "Ibi iṣẹ́ tó ṣáájú"
+
+msgid "Add a workspace"
+msgstr "Fi ibi iṣẹ́ kún un"
+
+msgid "Remove this workspace"
+msgstr "Yọ ibi iṣẹ́ yìí kúrò"
+
+msgid "Sticky keys"
+msgstr "Bọ́tìnì alẹ̀mọ́"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt àti bọ́tìnì Windows máa ń ṣiṣẹ́ fún bọ́tìnì tó kàn lẹ́yìn títẹ̀ kan. Títẹ̀ méjì máa ń tì wọ́n, ẹ̀kẹta máa ń tú wọn sílẹ̀."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Béèrè lẹ́yìn títẹ Shift ní ẹ̀ẹ̀marùn-ún"
+
+msgid "Turn on sticky keys?"
+msgstr "Ṣé kí a tan bọ́tìnì alẹ̀mọ́?"
+
+msgid "Turn on"
+msgstr "Tàn án"
+
+msgid "Not now"
+msgstr "Kì í ṣe báyìí"
+
+msgid "Do not ask again"
+msgstr "Má béèrè mọ́"
+
+msgid "Slow keys"
+msgstr "Bọ́tìnì ìlọ́ra"
+
+msgid "Hold each key for"
+msgstr "Di bọ́tìnì kọ̀ọ̀kan mú fún"
+
+msgid "Ignore repeated presses"
+msgstr "Fojú fo títẹ̀ àtúnṣe"
+
+msgid "Ignore the same key for"
+msgstr "Fojú fo bọ́tìnì kan náà fún"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Fi hàn nígbà tí Caps Lock tàbí Num Lock bá yí padà"
+
+msgid "Sounds for these keys"
+msgstr "Ìró fún bọ́tìnì wọ̀nyí"
+
+msgid "Move the pointer with the number pad"
+msgstr "Fi pátákó nọ́ńbà gbé ìtọ́ka"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Nígbà tí Num Lock bá wà ní pípa: 5 máa ń tẹ, + máa ń tẹ ní ẹ̀ẹ̀mejì, 0 máa ń dì mú, . máa ń tú sílẹ̀. / * - máa ń yan bọ́tìnì òsì, àárín tàbí ọ̀tún."
+
+msgid "Speed with the number pad"
+msgstr "Ìyára pẹ̀lú pátákó nọ́ńbà"
+
+msgid "Time until full speed"
+msgstr "Àkókò títí di ìyára kíkún"
+
+msgid "Click by resting the pointer"
+msgstr "Tẹ̀ nípa dídá ìtọ́ka dúró"
+
+msgid "Rest before the click"
+msgstr "Ìsinmi kó tó tẹ̀"
+
+msgid "Right click by holding the left button"
+msgstr "Títẹ̀ ọ̀tún nípa dídi bọ́tìnì òsì mú"
+
+msgid "Hold the button for"
+msgstr "Di bọ́tìnì mú fún"
+
+msgid "Flash instead of a sound"
+msgstr "Ìkọ̀nà dípò ìró"
+
+msgid "Window title"
+msgstr "Àkọlé fèrèsé"
+
+msgid "Whole screen"
+msgstr "Gbogbo ojú ìbòjú"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl máa ń fi ibi tí ìtọ́ka wà hàn"
+
+msgid "Magnify more or less"
+msgstr "Mú tóbi sí i tàbí dín kù"
+
+msgid "Magnification"
+msgstr "Ìmúgbòòrò"
+
+msgid "It magnifies"
+msgstr "Ó máa ń mú tóbi"
+
+msgid "Around the pointer"
+msgstr "Àyíká ìtọ́ka"
+
+msgid "Follow what is typed"
+msgstr "Tẹ̀lé ohun tí a ń tẹ̀"
+
+msgid "Click"
+msgstr "Tẹ̀"
+
+msgid "Double click"
+msgstr "Tẹ̀ ní ẹ̀ẹ̀mejì"
+
+msgid "Right click"
+msgstr "Tẹ̀ ní ọ̀tún"
+
+msgid "Drag"
+msgstr "Fà"
+
+msgid "To another corner"
+msgstr "Sí igun mìíràn"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Nẹ́tíwọ̀kì oníwáyà"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Dátà fóònù"
+
+msgid "Hotspot"
+msgstr "Hotspot"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Àwọn ẹ̀rọ mìíràn máa ń dé orí íńtánẹ́ẹ̀tì nípasẹ̀ kọ̀ǹpútà yìí. Ní àkókò yìí, ó máa ń kúrò lórí nẹ́tíwọ̀kì Wi-Fi tirẹ̀."
+
+msgid "Connect"
+msgstr "So pọ̀"
+
+msgid "Disconnect"
+msgstr "Já ìsopọ̀"
+
+msgid "Forget"
+msgstr "Gbàgbé"
+
+msgid "Connecting…"
+msgstr "Ó ń so pọ̀…"
+
+msgid "Almost there…"
+msgstr "Ó ti kù díẹ̀…"
+
+msgid "Hidden network"
+msgstr "Nẹ́tíwọ̀kì tó fara pa mọ́"
+
+msgid "Name of the network"
+msgstr "Orúkọ nẹ́tíwọ̀kì"
+
+msgid "Search again"
+msgstr "Tún wá"
+
+msgid "Searching…"
+msgstr "Ó ń wá…"
+
+msgid "No internet"
+msgstr "Kò sí íńtánẹ́ẹ̀tì"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Kọ̀ǹpútà yìí ti so pọ̀, ṣùgbọ́n nẹ́tíwọ̀kì náà kò dé orí íńtánẹ́ẹ̀tì."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Nẹ́tíwọ̀kì yìí fẹ́ kí ẹ kọ́kọ́ wọlé lórí ojú ewé wẹ́ẹ̀bù kan."
+
+msgid "Open the login page"
+msgstr "Ṣí ojú ewé ìwọlé"
+
+msgid "Saved"
+msgstr "Ó ti wà ní ìpamọ́"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Nẹ́tíwọ̀kì yìí kò ní ọ̀rọ̀ aṣínà. Àwọn tó wà nítòsí lè ka ohun tí a bá fi ránṣẹ́."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Nẹ́tíwọ̀kì yìí nílò àkáǹtì ilé iṣẹ́ tàbí ilé ẹ̀kọ́. Ẹ tẹ̀ ẹ́ sínú àlàyé nẹ́tíwọ̀kì."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Ààbò nẹ́tíwọ̀kì yìí ti pẹ́ jù, ó sì rọrùn láti fọ́. Inú àlàyé nẹ́tíwọ̀kì nìkan ni a ti lè ṣètò rẹ̀."
+
+msgid "Network details"
+msgstr "Àlàyé nẹ́tíwọ̀kì"
+
+msgid "The connection did not work. Try again."
+msgstr "Ìsopọ̀ náà kò ṣiṣẹ́. Ẹ tún gbìyànjú."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Nẹ́tíwọ̀kì náà kọ kọ̀ǹpútà yìí. Ó ṣeé ṣe kí ọ̀rọ̀ aṣínà má tọ̀nà, tàbí kí nẹ́tíwọ̀kì jìnnà jù."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Nẹ́tíwọ̀kì náà kò dáhùn. Títún ráúrà rẹ̀ bẹ̀rẹ̀ lè ṣèrànwọ́."
+
+msgid "This network is not nearby any more."
+msgstr "Nẹ́tíwọ̀kì yìí kò sí nítòsí mọ́."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Ẹ kò ní ìyọ̀ǹda láti yí èyí padà. Ẹ béèrè lọ́wọ́ ẹni tó ń tọ́jú kọ̀ǹpútà yìí."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Iṣẹ́ nẹ́tíwọ̀kì kò dáhùn. Ẹ tún gbìyànjú láìpẹ́."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "A kò lè yan nẹ́tíwọ̀kì níbí, nítorí pé NetworkManager kò ṣiṣẹ́ lórí kọ̀ǹpútà yìí."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Kọ̀ǹpútà yìí kò ní Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Bọ́tìnì tàbí ìyípadà kan lórí kọ̀ǹpútà ti pa Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Ọ̀rọ̀ aṣínà ní ó kéré tán ohun kíkọ 8."
+
+msgid "No cable"
+msgstr "Kò sí wáyà"
+
+msgid "All networks"
+msgstr "Gbogbo nẹ́tíwọ̀kì"
+
+msgid "No networks nearby"
+msgstr "Kò sí nẹ́tíwọ̀kì nítòsí"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN yìí ń béèrè ọ̀rọ̀ aṣínà rẹ̀ lọ́nà tí a kò lè fi hàn níbí. Ẹ fi ọ̀rọ̀ aṣínà pamọ́ sínú àlàyé nẹ́tíwọ̀kì, lẹ́yìn náà ẹ tún tan VPN."
+
+msgid "Private key"
+msgstr "Kọ́kọ́rọ́ àdáni"
+
+msgid "Password of the certificate"
+msgstr "Ọ̀rọ̀ aṣínà ìwé ẹ̀rí"
+
+msgid "Show the password"
+msgstr "Fi ọ̀rọ̀ aṣínà hàn"
+
+msgid "Cancel"
+msgstr "Fagi lé e"
+
+msgid "Back"
+msgstr "Padà"
+
+msgid "My shortcuts"
+msgstr "Àwọn ọ̀nà àbùjá mi"
+
+msgid "New shortcut"
+msgstr "Ọ̀nà àbùjá tuntun"
+
+msgid "Press the new keys"
+msgstr "Ẹ tẹ àwọn bọ́tìnì tuntun"
+
+msgid "Esc cancels."
+msgstr "Esc máa ń fagi lé e."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Ẹ yan àwọn bọ́tìnì tí a ń dì mú níbí, lẹ́yìn náà ẹ tẹ èyí tó kẹ́yìn."
+
+msgid "Used by: {}"
+msgstr "Ẹni tó ń lò ó: {}"
+
+msgid "Take over"
+msgstr "Gbà á"
+
+msgid "Other keys"
+msgstr "Bọ́tìnì mìíràn"
+
+msgid "Use anyway"
+msgstr "Lò ó bẹ́ẹ̀ náà"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Ọ̀pọ̀ áàpù ló ń lo bọ́tìnì wọ̀nyí fúnra wọn. Wọn kò ní rí wọn gbà mọ́."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Bọ́tìnì yìí wà fún títẹ̀wé. Ẹ di Ctrl, Alt tàbí Super mú pẹ̀lú rẹ̀."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 sí F12 jẹ́ ti ètò ẹ̀rọ fúnra rẹ̀. Àwọn ni ọ̀nà àbájáde nígbà tí ojú ìbòjú bá dá dúró."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Àwọn bọ́tìnì yìí máa ń yí èdè pátákó ìtẹ̀wé padà. Ojú ewé “Pátákó ìtẹ̀wé” ní àwọn mìíràn fún ìyẹn."
+
+msgid "Change"
+msgstr "Yí padà"
+
+msgid "Remove"
+msgstr "Yọ kúrò"
+
+msgid "Add other keys"
+msgstr "Fi bọ́tìnì mìíràn kún un"
+
+msgid "Set back to"
+msgstr "Dá padà sí"
+
+msgid "Set all shortcuts back"
+msgstr "Dá gbogbo ọ̀nà àbùjá padà"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Àwọn bọ́tìnì ojú iṣẹ́ yóò rí bí ti ọjọ́ àkọ́kọ́. Àwọn ọ̀nà àbùjá mi yóò wà níbi tí bọ́tìnì wọn bá ṣófo."
+
+msgid "Open an app"
+msgstr "Ṣí áàpù kan"
+
+msgid "Open a page or turn a switch"
+msgstr "Ṣí ojú ewé tàbí yí ìyípadà kan"
+
+msgid "Such as: firefox --private-window"
+msgstr "Bí àpẹẹrẹ: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Kò sí irú ètò bẹ́ẹ̀ lórí kọ̀ǹpútà yìí."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Fáìlì ~/.config/labwc/rc.xml jẹ́ tiyín, nítorí náà àwọn ìyípadà tí a ṣe níbí kò ní ipa."
+
+msgid "Louder"
+msgstr "Mú ìró pọ̀ sí i"
+
+msgid "Quieter"
+msgstr "Dín ìró kù"
+
+msgid "Sound off or on"
+msgstr "Pa ìró tàbí tàn án"
+
+msgid "Play or pause"
+msgstr "Mú dún tàbí dá dúró"
+
+msgid "Pause"
+msgstr "Dá dúró díẹ̀"
+
+msgid "Next track"
+msgstr "Orin tó kàn"
+
+msgid "Previous track"
+msgstr "Orin tó ṣáájú"
+
+msgid "Brighter screen"
+msgstr "Mú ojú ìbòjú mọ́lẹ̀ sí i"
+
+msgid "Darker screen"
+msgstr "Mú ojú ìbòjú ṣókùnkùn sí i"
+
+msgid "Previous window"
+msgstr "Fèrèsé tó ṣáájú"
+
+msgid "Screenshot of the whole screen"
+msgstr "Àwòrán gbogbo ojú ìbòjú"
+
+msgid "Show the window put aside"
+msgstr "Fi fèrèsé tí a gbé sẹ́gbẹ̀ẹ́ hàn"
+
+msgid "Calculator"
+msgstr "Ẹ̀rọ ìṣirò"
+
+msgid "Documents"
+msgstr "Àwọn ìwé"
+
+msgid "Spreadsheets"
+msgstr "Ìwé ìṣirò alápótí"
+
+msgid "Presentations"
+msgstr "Ìgbékalẹ̀"
+
+msgid "Source code"
+msgstr "Kóòdù orísun"
+
+msgid "Files open with"
+msgstr "Ohun tí fáìlì fi ń ṣí"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Àwọn wọ̀nyí máa ń bẹ̀rẹ̀ nígbà tí ẹ bá wọlé. Ẹ pa ohun tí ẹ kò nílò: kọ̀ǹpútà yóò tètè ṣetán."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Ojú iṣẹ́ máa ń ṣe èyí fúnra rẹ̀, nítorí náà ó wà ní pípa"
+
+msgid "From the system"
+msgstr "Láti ọ̀dọ̀ ètò ẹ̀rọ"
+
+msgid "Wait before it starts"
+msgstr "Dúró kó tó bẹ̀rẹ̀"
+
+msgid "Start now"
+msgstr "Bẹ̀rẹ̀ báyìí"
+
+msgid "{} s"
+msgstr "àáyá {}"
+
+msgid "What is plugged in"
+msgstr "Ohun tí a so mọ́ ọn"
+
+msgid "When a USB drive comes"
+msgstr "Nígbà tí a bá so USB mọ́ ọn"
+
+msgid "When a memory card comes"
+msgstr "Nígbà tí a bá fi káàdì ìrántí sí i"
+
+msgid "When a disc comes"
+msgstr "Nígbà tí a bá fi dísíkì sí i"
+
+msgid "When a camera comes"
+msgstr "Nígbà tí a bá so kámẹ́rà mọ́ ọn"
+
+msgid "When a phone or player comes"
+msgstr "Nígbà tí a bá so fóònù tàbí ẹ̀rọ orin mọ́ ọn"
+
+msgid "Open the folder"
+msgstr "Ṣí fódà náà"
+
+msgid "Do nothing"
+msgstr "Má ṣe nǹkan kan"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Ó ti so mọ́ ọn. Ṣé ẹ fẹ́ ṣí i?"
+
+msgid "You can take it out now."
+msgstr "Ẹ lè yọ ọ́ báyìí."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} ṣì ń lò ó. Ẹ pa á dé kí ẹ tún gbìyànjú."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Ètò kan ṣì ń lò ó. Ẹ pa àwọn fáìlì rẹ̀ dé kí ẹ tún gbìyànjú."
+
+msgid "Please wait, leave it in"
+msgstr "Ẹ jọ̀ọ́ ẹ dúró, ẹ má yọ ọ́"
+
+msgid "Locked with a password"
+msgstr "A fi ọ̀rọ̀ aṣínà tì í"
+
+msgid "Password for {}"
+msgstr "Ọ̀rọ̀ aṣínà fún {}"
+
+msgid "It could not be opened."
+msgstr "Kò ṣeé ṣí."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Kò ṣeé yọ jáde. Ẹ fi sílẹ̀ níbẹ̀ kí ẹ tún gbìyànjú."
+
+msgid "USB drive"
+msgstr "USB"
+
+msgid "Memory card"
+msgstr "Káàdì ìrántí"
+
+msgid "Disc"
+msgstr "Dísíkì"
+
+msgid "Camera"
+msgstr "Kámẹ́rà"
+
+msgid "Phone or player"
+msgstr "Fóònù tàbí ẹ̀rọ orin"
+
+msgid "Cut"
+msgstr "Gé"
+
+msgid "Paste"
+msgstr "Lẹ̀ mọ́ ọn"
+
+msgid "Select all"
+msgstr "Yan gbogbo rẹ̀"
+
+msgid "New folder"
+msgstr "Fódà tuntun"
+
+msgid "New document"
+msgstr "Ìwé tuntun"
+
+msgid "Empty document"
+msgstr "Ìwé òfìfo"
+
+msgid "Sort by"
+msgstr "Tò nípasẹ̀"
+
+msgid "Kind"
+msgstr "Irú"
+
+msgid "Size"
+msgstr "Ìtóbi"
+
+msgid "Keep the icons sorted"
+msgstr "Jẹ́ kí àmì wà ní títò"
+
+msgid "Close the gaps"
+msgstr "Dí àwọn àlàfo"
+
+msgid "Delete forever"
+msgstr "Pa rẹ́ títí láé"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "A ó pa “{}” rẹ́. A kò lè dá èyí padà."
+
+msgid "There is no trash for this place."
+msgstr "Kò sí ààtàn fún ibí yìí."
+
+msgid "{} and more: {}"
+msgstr "{} àti sí i: {}"
+
+msgid "This name is already there"
+msgstr "Orúkọ yìí ti wà níbẹ̀ tẹ́lẹ̀"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nTí ẹ bá rọ́pò rẹ̀, èyí àtijọ́ yóò lọ sí ààtàn."
+
+msgid "Keep both"
+msgstr "Tọ́jú méjèèjì"
+
+msgid "Replace"
+msgstr "Rọ́pò"
+
+msgid "Skip"
+msgstr "Fò ó"
+
+msgid "Copying…"
+msgstr "Ó ń dà á kọ…"
+
+msgid "Moving…"
+msgstr "Ó ń gbé e…"
+
+msgid "This did not work"
+msgstr "Èyí kò ṣiṣẹ́"
+
+msgid "You do not have the right to do this."
+msgstr "Ẹ kò ní ẹ̀tọ́ láti ṣe èyí."
+
+msgid "The disk is full."
+msgstr "Dísíkì ti kún."
+
+msgid "This file or folder is no longer there."
+msgstr "Fáìlì tàbí fódà yìí kò sí níbẹ̀ mọ́."
+
+msgid "A folder cannot go into itself."
+msgstr "Fódà kò lè wọ inú ara rẹ̀."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Èyí kò lè jẹ́ orúkọ. Kò gbọdọ̀ ṣófo tàbí ní “/” nínú."
+
+msgid "{} more"
+msgstr "{} sí i"
+
+msgid "Drives and USB sticks"
+msgstr "Àwọn dísíkì àti USB"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Àwọn wọ̀nyí wà lórí ojú iṣẹ́ lẹ́gbẹ̀ẹ́ àwọn fáìlì."
+
+msgid "Screen with the icons"
+msgstr "Ojú ìbòjú tí àmì wà"
+
+msgid "Show messages with mako"
+msgstr "Fi mako fi ìránṣẹ́ hàn"
+
+msgid "Numbers on the icons of programs"
+msgstr "Nọ́ńbà lórí àmì àwọn ètò"
+
+msgid "Do not disturb at set times"
+msgstr "Má ṣe yọ mí lẹ́nu ní àkókò kan pàtó"
+
+msgid "Starts at"
+msgstr "Ó bẹ̀rẹ̀ ní"
+
+msgid "Ends at"
+msgstr "Ó parí ní"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Má ṣe yọ mí lẹ́nu nígbà tí mo ń pín ojú ìbòjú"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Má ṣe yọ mí lẹ́nu nígbà tí ètò bá kún ojú ìbòjú"
+
+msgid "Every program that sends something appears here."
+msgstr "Gbogbo ètò tó bá fi nǹkan ránṣẹ́ máa ń hàn níbí."
+
+msgid "Allow messages"
+msgstr "Gba ìránṣẹ́ láàyè"
+
+msgid "Show on the screen"
+msgstr "Fi hàn lórí ojú ìbòjú"
+
+msgid "Play a sound"
+msgstr "Mú ìró dún"
+
+msgid "Show the text on the lock screen"
+msgstr "Fi ọ̀rọ̀ hàn lórí ojú ìbòjú ìtìpa"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Hàn àní nígbà “Má ṣe yọ mí lẹ́nu”"
+
+msgid "Only in the list"
+msgstr "Nínú àkójọ nìkan"
+
+msgid "Now"
+msgstr "Báyìí"
+
+msgid "{} min ago"
+msgstr "ìṣẹ́jú {} sẹ́yìn"
+
+msgid "{} h ago"
+msgstr "wákàtí {} sẹ́yìn"
+
+msgid "Remove all"
+msgstr "Yọ gbogbo rẹ̀ kúrò"
+
+msgid "Reply"
+msgstr "Fèsì"
+
+msgid "Send"
+msgstr "Fi ránṣẹ́"
+
+msgid "Louder than 100%"
+msgstr "Ìró ju 100% lọ"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Ó dára fún ohùn tí a gbà sílẹ̀ tí kò lọ sókè. Àwọn mìíràn lè dún le."
+
+msgid "Balance left and right"
+msgstr "Ìwọ̀ntúnwọ̀nsì òsì àti ọ̀tún"
+
+msgid "Connector"
+msgstr "Ojú ìsopọ̀"
+
+msgid "Test the speakers"
+msgstr "Dán àwọn gbohùngbohùn wò"
+
+msgid "Front left"
+msgstr "Iwájú òsì"
+
+msgid "Front right"
+msgstr "Iwájú ọ̀tún"
+
+msgid "Center"
+msgstr "Àárín"
+
+msgid "Bass speaker"
+msgstr "Gbohùngbohùn báàsì"
+
+msgid "Side left"
+msgstr "Ẹ̀gbẹ́ òsì"
+
+msgid "Side right"
+msgstr "Ẹ̀gbẹ́ ọ̀tún"
+
+msgid "Back left"
+msgstr "Ẹ̀yìn òsì"
+
+msgid "Back right"
+msgstr "Ẹ̀yìn ọ̀tún"
+
+msgid "What it hears now"
+msgstr "Ohun tó ń gbọ́ báyìí"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Bí ẹ̀rọ ṣe ń ṣiṣẹ́: pẹ̀lú makirofóònù rẹ̀ tàbí láìsí i, tàbí nípasẹ̀ HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Àwọn áàpù tó ń dún tàbí tó ń gba ohùn sílẹ̀ báyìí. Títẹ̀ kan máa ń yan ẹ̀rọ mìíràn fún ọ̀kan."
+
+msgid "Like all others"
+msgstr "Bí gbogbo àwọn yòókù"
+
+msgid "The sound system does not answer"
+msgstr "Ètò ìró kò dáhùn"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire kò ṣiṣẹ́. Ó sábà máa ń bẹ̀rẹ̀ nígbà ìwọlé, ojú ewé yìí yóò sì tẹ̀lé e gbàrà tó bá dé."
+
+msgid "Sound of a notification"
+msgstr "Ìró ìfitónilétí"
+
+msgid "Sound at login"
+msgstr "Ìró nígbà ìwọlé"
+
+msgid "Sound at logout"
+msgstr "Ìró nígbà ìjáde"
+
+msgid "Sound when plugged in"
+msgstr "Ìró nígbà tí a bá so ó mọ́ ọn"
+
+msgid "Sound when pulled out"
+msgstr "Ìró nígbà tí a bá yọ ọ́"
+
+msgid "Sound of an almost empty battery"
+msgstr "Ìró bátìrì tó fẹ́rẹ̀ẹ́ tán"
+
+msgid "Sound of a screenshot"
+msgstr "Ìró àwòrán ojú ìbòjú"
+
+msgid "Sound of louder and quieter"
+msgstr "Ìró ìlọsókè àti ìlọsílẹ̀"
+
+msgid "Sound of the timer"
+msgstr "Ìró aago ìkàsẹ́yìn"
+
+msgid "Usual sound"
+msgstr "Ìró àtilẹ̀wá"
+
+msgid "No sound"
+msgstr "Kò sí ìró"
+
+msgid "Choose a file"
+msgstr "Yan fáìlì kan"
+
+msgid "{} uses the microphone"
+msgstr "{} ń lo makirofóònù"
+
+msgid "{} uses the camera"
+msgstr "{} ń lo kámẹ́rà"
+
+msgid "Position in the song"
+msgstr "Ipò nínú orin"
+
+msgid "Time to think again before the end"
+msgstr "Àkókò láti tún ro ó kó tó parí"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Kí kọ̀ǹpútà tó pa tàbí tún bẹ̀rẹ̀, àti kí ẹ tó jáde. Tó bá jẹ́ 0, ó máa ń ṣẹlẹ̀ lẹ́sẹ̀kẹsẹ̀."
+
+msgid "Shut the computer down?"
+msgstr "Ṣé kí kọ̀ǹpútà pa?"
+
+msgid "Restart the computer?"
+msgstr "Ṣé kí kọ̀ǹpútà tún bẹ̀rẹ̀?"
+
+msgid "Log out?"
+msgstr "Ṣé ẹ fẹ́ jáde?"
+
+msgid "By itself in {} s"
+msgstr "Fúnra rẹ̀ ní àáyá {}"
+
+msgid "The programs are closing…"
+msgstr "Àwọn ètò ń pa dé…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Àwọn wọ̀nyí ṣì ṣí. Wọ́n lè ní ohun tí a kò tíì fi pamọ́."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Nǹkan kan ṣì ń ṣiṣẹ́, ó sì ní kí ẹ dúró."
+
+msgid "Do it anyway"
+msgstr "Ṣe é bẹ́ẹ̀ náà"
+
+msgid "Stay"
+msgstr "Má jáde"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Tún bẹ̀rẹ̀ sínú ààtò firmware"
+
+msgid "Restart into {}"
+msgstr "Tún bẹ̀rẹ̀ sínú {}"
+
+msgid "Copy a report about this computer"
+msgstr "Da ìròyìn nípa kọ̀ǹpútà yìí kọ"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Ẹ̀yà ara ẹ̀rọ àti àwọn ẹ̀yà ètò, fún àwọn tó ń ràn yín lọ́wọ́. Kò sí orúkọ, nọ́ńbà ẹ̀rọ tàbí àdírẹ́sì nínú rẹ̀."
+
+msgid "Copied"
+msgstr "A ti dà á kọ"
+
+msgid "Weak"
+msgstr "Kò lágbára"
+
+msgid "Fair"
+msgstr "Ó ṣe díẹ̀"
+
+msgid "Good"
+msgstr "Ó dára"
+
+msgid "Strong"
+msgstr "Ó lágbára"
+
+msgid "Touchpad"
+msgstr "Pátákó ìfọwọ́kàn"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Pa pátákó ìfọwọ́kàn nígbà tí asin bá wà"
+
+msgid "Speed of the touchpad"
+msgstr "Ìyára pátákó ìfọwọ́kàn"
+
+msgid "Faster with a quick finger"
+msgstr "Ó yára sí i pẹ̀lú ìka tó yára"
+
+msgid "Page follows the fingers"
+msgstr "Ojú ewé máa ń tẹ̀lé ìka"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Ìyára yíyí ojú ewé ti pátákó ìfọwọ́kàn"
+
+msgid "Scroll with"
+msgstr "Yí ojú ewé pẹ̀lú"
+
+msgid "Two fingers"
+msgstr "Ìka méjì"
+
+msgid "Edge of the touchpad"
+msgstr "Etí pátákó ìfọwọ́kàn"
+
+msgid "Right click on the touchpad"
+msgstr "Títẹ̀ ọ̀tún lórí pátákó ìfọwọ́kàn"
+
+msgid "In the corner"
+msgstr "Nínú igun"
+
+msgid "Tap, then hold to drag"
+msgstr "Fọwọ́ kàn án, kí ẹ dì í mú láti fà á"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Fífà máa ń tẹ̀ síwájú nígbà tí ìka bá gbéra"
+
+msgid "Distance before dragging starts"
+msgstr "Ìjìnnà kí fífà tó bẹ̀rẹ̀"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Yí ojú ewé nípa gbígbé asin pẹ̀lú bọ́tìnì àárín ní dídìmú"
+
+msgid "The touchscreen is"
+msgstr "Ojú ìbòjú ìfọwọ́kàn jẹ́"
+
+msgid "Pen and tablet"
+msgstr "Kálámù àti tábúlẹ́ẹ̀tì"
+
+msgid "The pen writes on"
+msgstr "Kálámù máa ń kọ sórí"
+
+msgid "Tablet for the left hand"
+msgstr "Tábúlẹ́ẹ̀tì fún ọwọ́ òsì"
+
+msgid "Pressure for a thick line"
+msgstr "Ìtẹ̀mọ́lẹ̀ fún ìlà tó nípọn"
+
+msgid "Light"
+msgstr "Fẹ́lẹ́"
+
+msgid "Firm"
+msgstr "Líle"
+
+msgid "Lower button of the pen"
+msgstr "Bọ́tìnì ìsàlẹ̀ kálámù"
+
+msgid "Upper button of the pen"
+msgstr "Bọ́tìnì òkè kálámù"
+
+msgid "Middle click"
+msgstr "Títẹ̀ àárín"
+
+msgid "The pen moves like a mouse"
+msgstr "Kálámù máa ń rìn bí asin"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Ìyára kálámù bí asin"
+
+msgid "Unused at the left"
+msgstr "Tí a kò lò ní òsì"
+
+msgid "Unused at the top"
+msgstr "Tí a kò lò ní òkè"
+
+msgid "Width in use"
+msgstr "Fífẹ̀ tí a ń lò"
+
+msgid "Height in use"
+msgstr "Gíga tí a ń lò"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm fún fífẹ̀ tàbí gíga máa ń dé òpin tábúlẹ́ẹ̀tì."
+
+msgid "Try the pen here"
+msgstr "Ẹ dán kálámù wò níbí"
+
+msgid "Turn the picture with the computer"
+msgstr "Yí àwòrán pẹ̀lú kọ̀ǹpútà"
+
+msgid "Brightness follows the room"
+msgstr "Ìmọ́lẹ̀ máa ń tẹ̀lé yàrá"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Nínú yàrá tó ṣókùnkùn, ojú ìbòjú máa ń ṣókùnkùn sí i, ṣùgbọ́n kì í mọ́lẹ̀ ju bí ẹ ṣe ṣètò rẹ̀ lọ láé."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Ṣé kí a gba ẹ̀rọ Thunderbolt yìí láàyè?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Irú ẹ̀rọ bẹ́ẹ̀ lè ka ohun gbogbo nínú ìrántí. Ẹ gba èyí tí ẹ fọkàn tán nìkan láàyè."
+
+msgid "Once"
+msgstr "Ẹ̀ẹ̀kan"
+
+msgid "Always"
+msgstr "Nígbà gbogbo"
+
+msgid "Allowed"
+msgstr "A ti gbà á láàyè"
+
+msgid "Nothing was plugged in yet"
+msgstr "A kò tíì so nǹkan kan mọ́ ọn"
+
+msgid "Printing"
+msgstr "Ó ń tẹ̀wé"
+
+msgid "Waiting to print"
+msgstr "Ó ń dúró láti tẹ̀wé"
+
+msgid "The printer has no paper"
+msgstr "Ẹ̀rọ ìtẹ̀wé kò ní ìwé"
+
+msgid "Paper is stuck in the printer"
+msgstr "Ìwé há sínú ẹ̀rọ ìtẹ̀wé"
+
+msgid "The printer has no ink"
+msgstr "Ẹ̀rọ ìtẹ̀wé kò ní yíǹkì"
+
+msgid "The printer is low on ink"
+msgstr "Yíǹkì ẹ̀rọ ìtẹ̀wé ti fẹ́rẹ̀ẹ́ tán"
+
+msgid "The printer is open"
+msgstr "Ẹ̀rọ ìtẹ̀wé ṣí sílẹ̀"
+
+msgid "The printer does not answer"
+msgstr "Ẹ̀rọ ìtẹ̀wé kò dáhùn"
+
+msgid "The printer needs you"
+msgstr "Ẹ̀rọ ìtẹ̀wé nílò yín"
+
+msgid "The printer is paused"
+msgstr "Ẹ̀rọ ìtẹ̀wé dá dúró díẹ̀"
+
+msgid "Graphics cards"
+msgstr "Àwọn káàdì àwòrán"
+
+msgid "Draws the desktop"
+msgstr "Ó ń ya ojú iṣẹ́"
+
+msgid "For games and large programs"
+msgstr "Fún eré àti àwọn ètò ńlá"
+
+msgid "Appointments"
+msgstr "Àwọn àdéhùn"
+
+msgid "New appointment"
+msgstr "Àdéhùn tuntun"
+
+msgid "What is it?"
+msgstr "Kí ni?"
+
+msgid "All day"
+msgstr "Gbogbo ọjọ́"
+
+msgid "Begins"
+msgstr "Ìbẹ̀rẹ̀"
+
+msgid "Ends"
+msgstr "Ìparí"
+
+msgid "Nothing planned"
+msgstr "Kò sí ohun tí a ṣètò"
+
+msgid "Add"
+msgstr "Fi kún un"
+
+msgid "Remind me of appointments"
+msgstr "Rán mi létí àwọn àdéhùn"
+
+msgid "How long before"
+msgstr "Báwo ni yóò ṣe ṣáájú tó"
+
+msgid "Calendars from the web"
+msgstr "Àwọn kàlẹ́ńdà láti orí wẹ́ẹ̀bù"
+
+msgid "Address of a calendar"
+msgstr "Àdírẹ́sì kàlẹ́ńdà kan"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "A máa ń kà á ní ẹ̀ẹ̀kan ní wákàtí, ṣùgbọ́n kì í ṣe nígbà ìfipamọ́ agbára tàbí níbi tí nẹ́tíwọ̀kì ti ń ná owó."
+
+msgid "There is no calendar at this address"
+msgstr "Kò sí kàlẹ́ńdà ní àdírẹ́sì yìí"
+
+msgid "Folder with calendars"
+msgstr "Fódà tó ní kàlẹ́ńdà"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Àwọn fáìlì tó parí sí .ics tí a fi síbẹ̀ máa ń hàn nínú kàlẹ́ńdà."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Dísíkì mìíràn ni èyí, nítorí náà a kò pa nǹkan kan rẹ́ lórí rẹ̀."
+
+msgid "When not in use"
+msgstr "Nígbà tí a kò bá lò ó"
+
+msgid "Under a window"
+msgstr "Nígbà tó bá wà lábẹ́ fèrèsé"
+
+msgid "Main screen"
+msgstr "Olórí ojú ìbòjú"
+
+msgid "At the end"
+msgstr "Ní ìparí"
+
+msgid "Size of the bar"
+msgstr "Ìtóbi ọ̀pá"
+
+msgid "Arrange the bar"
+msgstr "To ọ̀pá"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Ẹ yan apá kan, lẹ́yìn náà ẹ fi ọfà gbé e tàbí kí ẹ yọ ọ́ kúrò."
+
+msgid "Screens with the bar"
+msgstr "Ojú ìbòjú tó ní ọ̀pá"
+
+msgid "More bars"
+msgstr "Ọ̀pá sí i"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Ẹ yan etí kan láti yí ọ̀pá rẹ̀ padà, tàbí láti fi ọ̀kan kún un níbẹ̀."
+
+msgid "Show the bars of"
+msgstr "Fi ọ̀pá hàn fún"
+
+msgid "This screen has its own bars"
+msgstr "Ojú ìbòjú yìí ní ọ̀pá tirẹ̀"
+
+msgid "Remove this bar"
+msgstr "Yọ ọ̀pá yìí kúrò"
+
+msgid "As on the first day"
+msgstr "Bí ti ọjọ́ àkọ́kọ́"
+
+msgid "Settings of the bar"
+msgstr "Ààtò ọ̀pá"
+
+msgid "What goes on now"
+msgstr "Ohun tó ń lọ báyìí"
+
+msgid "Network, sound and battery"
+msgstr "Nẹ́tíwọ̀kì, ìró àti bátìrì"
+
+msgid "Line"
+msgstr "Ìlà"
+
+msgid "Free space"
+msgstr "Ààyè òfìfo"
+
+msgid "Next month"
+msgstr "Oṣù tó kàn"
+
+msgid "Previous month"
+msgstr "Oṣù tó kọjá"
+
+msgid "Play"
+msgstr "Mú dún"
+
+msgid "Forget this group"
+msgstr "Gbàgbé ẹgbẹ́ yìí"
+
+msgid "Results"
+msgstr "Àwọn èsì"
+
+msgid "Your own color"
+msgstr "Àwọ̀ tiyín"
+
+msgid "Go to the bar"
+msgstr "Lọ sí ọ̀pá"
+
+msgid "Screen reader"
+msgstr "Òǹkà ojú ìbòjú"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Òǹkà ojú ìbòjú Orca máa ń ka ohun tó wà lórí ojú ìbòjú sókè."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "A kò tíì fi òǹkà ojú ìbòjú sórí ẹ̀rọ. Ẹ jọ̀ọ́ ẹ fi àpò “orca” sórí ẹ̀rọ."
+
+msgid "Minimized"
+msgstr "Ó ti di kékeré"
+
+msgid "Extensions"
+msgstr "Àwọn àfikún"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Ọ̀kọ̀ọ̀kan ń ṣiṣẹ́ nínú yàrá títì, ohun tí ẹ bá sì gbà láàyè nìkan ló ń rí. Tó bá kùnà, ojú iṣẹ́ yóò máa bá a lọ."
+
+msgid "It was turned off"
+msgstr "A ti pa á"
+
+msgid "It ended with an error"
+msgstr "Ó parí pẹ̀lú àṣìṣe"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Ó nílò yàrá títì, èyí tí kò ṣeé ṣe níbí"
+
+msgid "It sent too much at once"
+msgstr "Ó fi púpọ̀ jù ránṣẹ́ lẹ́ẹ̀kan náà"
+
+msgid "What it said could not be understood"
+msgstr "Ohun tó sọ kò yé kọ̀ǹpútà"
+
+msgid "It no longer answered"
+msgstr "Kò dáhùn mọ́"
+
+msgid "It used too much of the computer"
+msgstr "Ó lo kọ̀ǹpútà jù"
+
+msgid "Install from a file"
+msgstr "Fi sórí ẹ̀rọ láti inú fáìlì"
+
+msgid "Install from a folder"
+msgstr "Fi sórí ẹ̀rọ láti inú fódà"
+
+msgid "It asks for"
+msgstr "Ó ń béèrè fún"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Kò béèrè nǹkan kan ju kí a fi í hàn lọ"
+
+msgid "Use the internet and the home network"
+msgstr "Lílo íńtánẹ́ẹ̀tì àti nẹ́tíwọ̀kì ilé"
+
+msgid "Read the folder"
+msgstr "Kíka fódà náà"
+
+msgid "Put texts into the clipboard"
+msgstr "Fífi ọ̀rọ̀ sínú pátákó ìdàkọ"
+
+msgid "Start apps and open web pages"
+msgstr "Bíbẹ̀rẹ̀ áàpù àti ṣíṣí ojú ewé wẹ́ẹ̀bù"
+
+msgid "Show messages"
+msgstr "Fífi ìránṣẹ́ hàn"
+
+msgid "See what you type into the search"
+msgstr "Rírí ohun tí ẹ ń tẹ̀ sínú ìwákiri"
+
+msgid "Read files that you choose for it"
+msgstr "Kíka àwọn fáìlì tí ẹ bá yàn fún un"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Jíjí lemọ́lemọ́, èyí tó ń lo bátìrì"
+
+msgid "Things on the desktop"
+msgstr "Àwọn nǹkan lórí ojú iṣẹ́"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Ẹ fà wọ́n lọ síbi tí ẹ fẹ́. Àwọn àmì tótó ní igun wọn máa ń fi ohun tí ọ̀kọ̀ọ̀kan lè ṣe hàn."
+
+msgid "Clock"
+msgstr "Aago"
+
+msgid "Photo frame"
+msgstr "Férémù fọ́tò"
+
+msgid "Note"
+msgstr "Àkọsílẹ̀"
+
+msgid "Calendar"
+msgstr "Kàlẹ́ńdà"
+
+msgid "App on the desktop"
+msgstr "Áàpù lórí ojú iṣẹ́"
+
+msgid "Lock in place"
+msgstr "Tì í mọ́ ibẹ̀"
+
+msgid "With hands"
+msgstr "Pẹ̀lú ọwọ́ aago"
+
+msgid "Choose a folder"
+msgstr "Yan fódà kan"
+
+msgid "Write something"
+msgstr "Kọ nǹkan kan"
+
+msgid "Weather"
+msgstr "Ojú ọjọ́"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Ojú ọjọ́ ní ìlú kan, láti Open-Meteo.com. Iṣẹ́ náà máa ń rí ìlú náà àti àdírẹ́sì íńtánẹ́ẹ̀tì yín. Ọ̀fẹ́ ni fún ìlò ara ẹni."
+
+msgid "Town"
+msgstr "Ìlú"
+
+msgid "Degrees Fahrenheit"
+msgstr "Ìwọ̀n Fahrenheit"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Yan ìlú kan nínú ààtò àfikún yìí"
+
+msgid "Clear sky"
+msgstr "Ojú ọ̀run mọ́"
+
+msgid "Partly cloudy"
+msgstr "Ìkùukùu díẹ̀"
+
+msgid "Cloudy"
+msgstr "Ìkùukùu"
+
+msgid "Fog"
+msgstr "Kùrukùru"
+
+msgid "Rain"
+msgstr "Òjò"
+
+msgid "Snow"
+msgstr "Yìnyín"
+
+msgid "Thunderstorm"
+msgstr "Òjò àrá"
+
+msgid "Wind"
+msgstr "Afẹ́fẹ́"
+
+msgid "Humidity"
+msgstr "Ọ̀rinrin"
+
+msgid "Breaks"
+msgstr "Ìsinmi"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Ó máa ń rán yín létí láti dìde àti láti gbójú kúrò lára ojú ìbòjú"
+
+msgid "Time between breaks"
+msgstr "Àkókò láàárín ìsinmi"
+
+msgid "Time for a break"
+msgstr "Àkókò ìsinmi ti tó"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ẹ dìde, ẹ na ara, kí ẹ sì wo ọ̀nà jíjìn."
+
+msgid "I had a break"
+msgstr "Mo ti sinmi"
+
+msgid "World time"
+msgstr "Àkókò àgbáyé"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Àkókò ní àwọn ìlú mìíràn. Ìwákiri náà mọ̀ ọ́n: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Àwọn ìlú, pẹ̀lú àmì ìdánudúró díẹ̀ láàárín wọn"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Ẹ̀yà tuntun ń béèrè sí i. Yóò wà ní pípa títí ẹ ó fi gbà á láàyè."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Kọ̀ǹpútà yìí kò lè ṣe yàrá títì, nítorí náà àwọn àfikún Plumora nìkan ló ń ṣiṣẹ́. Ètò bubblewrap kò sí tàbí a kò gbà á láàyè láti ṣiṣẹ́."
+
+msgid "It was not installed"
+msgstr "A kò fi í sórí ẹ̀rọ"
+
+msgid "Allow and turn on"
+msgstr "Ẹ gbà á láàyè, kí ẹ sì tàn án"
+
+msgid "Turn off"
+msgstr "Pa á"
+
+msgid "This link leads out of your visible folders"
+msgstr "Ìjápọ̀ yìí ń lọ síta àwọn fódà yín tó hàn"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Ẹ kọ́kọ́ tún orúkọ fáìlì yìí sọ. Orúkọ rẹ̀ ti bàjẹ́"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Àfikún mìíràn tó ní orúkọ yìí ti wà níbí tẹ́lẹ̀. Ó wá láti"
+
+msgid "Replace it"
+msgstr "Rọ́pò rẹ̀"
+
+msgid "Lock screen"
+msgstr "Ojú ìbòjú ìtìpa"
+
+msgid "Screensaver"
+msgstr "Àwòrán ìsinmi ojú ìbòjú"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Ó máa ń wá nígbà tí ẹnikẹ́ni kò bá lo kọ̀ǹpútà fún ìgbà díẹ̀. Bọ́tìnì tàbí ìtọ́ka máa ń fòpin sí i."
+
+msgid "Folder with the pictures"
+msgstr "Fódà tó ní àwọn àwòrán náà"
+
+msgid "Unlocks without a password within"
+msgstr "Ó ṣí láìsí ọ̀rọ̀ aṣínà láàárín"
+
+msgid "Digits"
+msgstr "Nọ́ńbà"
+
+msgid "Hands"
+msgstr "Ọwọ́ aago"
+
+msgid "Size of the clock"
+msgstr "Ìtóbi aago"
+
+msgid "Clock with seconds"
+msgstr "Aago pẹ̀lú ìṣẹ́jú àáyá"
+
+msgid "Date below the clock"
+msgstr "Ọjọ́ lábẹ́ aago"
+
+msgid "Note for others"
+msgstr "Àkọsílẹ̀ fún àwọn mìíràn"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Gbogbo ènìyàn lè kà á nígbà tí ojú ìbòjú bá wà ní títì, bí i “Mo ń padà bọ̀ ní aago mẹ́ta”."
+
+msgid "Blurred wallpaper"
+msgstr "Àwòrán ẹ̀yìn tó ṣe bàìbàì"
+
+msgid "What plays, with its buttons"
+msgstr "Ohun tó ń dún, pẹ̀lú àwọn bọ́tìnì rẹ̀"
+
+msgid "How many messages have come"
+msgstr "Iye ìránṣẹ́ tó ti dé"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Bọ́tìnì láti sùn àti láti pa á"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Lo ojú ìbòjú ìtìpa àtijọ́ (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Ojú ìbòjú kò sí ní títì"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Kò sí ojú ìbòjú ìtìpa tó lè bẹ̀rẹ̀. Ẹ jáde kí ẹ tó fi kọ̀ǹpútà sílẹ̀."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Àkókò àkáǹtì yìí ti parí. Ẹ béèrè lọ́wọ́ ẹni tó ń tọ́jú kọ̀ǹpútà."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "A kò lè yẹ ọ̀rọ̀ aṣínà wò báyìí. Ẹ tún gbìyànjú."
+
+msgid "Switch person"
+msgstr "Yí ẹni padà"
+
+msgid "Press again"
+msgstr "Ẹ tún tẹ̀ ẹ́"
+
+msgid "Mute"
+msgstr "Pa ìró"
+
+msgid "Shuffle"
+msgstr "Dà á pọ̀"
+
+msgid "Repeat"
+msgstr "Tún un ṣe"
+
+msgid "The screen is unlocked"
+msgstr "Ojú ìbòjú ti ṣí"
+
+msgid "It did not work: {}"
+msgstr "Kò ṣiṣẹ́: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Èyí nílò odindi Undora OS, àpò “undora”. Ojú iṣẹ́ rẹ̀ nìkan ló wà lórí ẹ̀rọ yìí."
+
+msgid "Install"
+msgstr "Fi sórí ẹ̀rọ"
+
+msgid "Installing {} …"
+msgstr "Ó ń fi {} sórí ẹ̀rọ …"
+
+msgid "{} is ready"
+msgstr "{} ti ṣetán"
+
+msgid "There is no network"
+msgstr "Kò sí nẹ́tíwọ̀kì"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Ẹ kọ́kọ́ yan ọ̀rọ̀ náà, lẹ́yìn náà ẹ tún tẹ àwọn bọ́tìnì"
+
+msgid "Text copied"
+msgstr "A ti da ọ̀rọ̀ kọ"
+
+msgid "Nothing was copied yet"
+msgstr "A kò tíì da nǹkan kan kọ"
+
+msgid "No text was found there"
+msgstr "A kò rí ọ̀rọ̀ níbẹ̀"
+
+msgid "Color copied"
+msgstr "A ti da àwọ̀ kọ"
+
+msgid "Picture saved and copied"
+msgstr "A ti fi àwòrán pamọ́, a sì ti dà á kọ"
+
+msgid "Recording saved"
+msgstr "A ti fi ohun tí a gbà sílẹ̀ pamọ́"
+
+msgid "Send to a phone"
+msgstr "Fi ránṣẹ́ sí fóònù"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Ẹ fi kámẹ́rà fóònù ṣàyẹ̀wò èyí"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Àwọn méjèèjì gbọ́dọ̀ wà nínú nẹ́tíwọ̀kì kan náà. Ó máa ṣiṣẹ́ lẹ́ẹ̀kan, fún ìṣẹ́jú 10."
+
+msgid "“{}” was sent"
+msgstr "A ti fi “{}” ránṣẹ́"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "“{}” jẹ́ ètò fún Windows. Undora lè fi Wine ṣí ọ̀pọ̀ nínú wọn, èyí tó nílò bí 1 GB.\n\nẸ ṣí àwọn ètò láti ọ̀dọ̀ àwọn ènìyàn tí ẹ fọkàn tán nìkan."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Láti tẹ̀wé ní {}, a nílò ètò kan sí i. Ṣé kí a fi sórí ẹ̀rọ?"
+
+msgid "Undora tools"
+msgstr "Àwọn irinṣẹ́ Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Ẹ yan ọ̀rọ̀ aṣínà tuntun. Lẹ́yìn náà ètò ẹ̀rọ yóò béèrè ti àtijọ́."
+
+msgid "The password is changed"
+msgstr "A ti yí ọ̀rọ̀ aṣínà padà"
+
+msgid "The same again"
+msgstr "Ọ̀kan náà lẹ́ẹ̀kan sí i"
+
+msgid "The two passwords are not the same"
+msgstr "Ọ̀rọ̀ aṣínà méjèèjì kò jọra"
+
+msgid "Continue"
+msgstr "Tẹ̀ síwájú"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Kò sí ìsopọ̀ íńtánẹ́ẹ̀tì. Ẹ so kọ̀ǹpútà pọ̀, lẹ́yìn náà ẹ tún gbìyànjú."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Dísíkì ti kún. Ẹ pa àwọn fáìlì tí ẹ kò nílò mọ́ rẹ́, lẹ́yìn náà ẹ tún gbìyànjú."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Ìfisórí-ẹ̀rọ tàbí ìmúdójúìwọ̀n mìíràn ṣì ń lọ. Ẹ tún gbìyànjú lẹ́yìn ìṣẹ́jú díẹ̀."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "A kò lè ka dísíkì tàbí kọ sórí rẹ̀. Ẹ tún so ó mọ́ ọn, lẹ́yìn náà ẹ gbìyànjú lẹ́ẹ̀kan sí i."
+
+msgid "What the system says"
+msgstr "Ohun tí ètò ẹ̀rọ sọ"
+
+msgid "Choose a password first"
+msgstr "Ẹ kọ́kọ́ yan ọ̀rọ̀ aṣínà"
+
+msgid "A picture that is there already"
+msgstr "Àwòrán tó ti wà níbẹ̀ tẹ́lẹ̀"
+
+msgid "Take one with the camera"
+msgstr "Fi kámẹ́rà ya ọ̀kan"
+
+msgid "Look into the camera…"
+msgstr "Ẹ wo inú kámẹ́rà…"
+
+msgid "Once more"
+msgstr "Lẹ́ẹ̀kan sí i"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Òǹkà ojú ìbòjú “Orca” máa ń ka ohun tó wà lórí ojú ìbòjú sókè. A kò tíì fi í sórí ẹ̀rọ. Ṣé kí a fi í sórí ẹ̀rọ?"
