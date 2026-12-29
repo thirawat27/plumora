@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: is\n"
+
+msgid "Use this computer from another one"
+msgstr "Nota þessa tölvu úr annarri"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Tengstu með VNC-forriti sem getur dulkóðað, eins og TigerVNC. Kveiktu aðeins á þessu á netum sem þú treystir."
+
+msgid "Address"
+msgstr "Vistfang"
+
+msgid "User name"
+msgstr "Notandanafn"
+
+msgid "New password"
+msgstr "Nýtt lykilorð"
+
+msgid "Used from another computer"
+msgstr "Í notkun úr annarri tölvu"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Pakkinn „wayvnc“ er nauðsynlegur fyrir þetta."
+
+msgid "Calendar server"
+msgstr "Dagatalsþjónn"
+
+msgid "Address of the server"
+msgstr "Vistfang þjónsins"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Fyrir Nextcloud og aðra þjóna með CalDAV. Nýir viðburðir geta líka farið þangað og lykilorðið er geymt í lyklakippunni þinni."
+
+msgid "New appointments go to"
+msgstr "Nýir viðburðir fara á"
+
+msgid "This computer"
+msgstr "Þessi tölva"
+
+msgid "Change appointment"
+msgstr "Breyta viðburði"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Þessum viðburði var breytt annars staðar í millitíðinni."
+
+msgid "Keep mine"
+msgstr "Halda mínum"
+
+msgid "Keep the other one"
+msgstr "Halda hinum"
+
+msgid "It could not be sent to the server."
+msgstr "Ekki tókst að senda þetta á þjóninn."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Þjónninn, nafnið eða lykilorðið er rangt."
+
+msgid "Color profile"
+msgstr "Litasnið"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC-litasnið sýnir liti á þessum skjá eins og þeir eiga að vera. Það gildir frá næstu innskráningu og ekki samhliða HDR."
+
+msgid "In a row"
+msgstr "Í röð"
+
+msgid "One at a time"
+msgstr "Einn í einu"
+
+msgid "Faster pictures in games"
+msgstr "Hraðari mynd í leikjum"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Leikur sem fyllir skjáinn bíður ekki lengur eftir honum. Myndin getur rifnað."
+
+msgid "Frosted glass"
+msgstr "Matt gler"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Því gegnsærri sem stikan og spjöldin eru, því meira skín veggfóðrið í gegn."
+
+msgid "Accent color from the wallpaper"
+msgstr "Áherslulitur úr veggfóðrinu"
+
+msgid "Open the apps of the last time again"
+msgstr "Opna aftur forritin frá síðasta skipti"
+
+msgid "Start menu"
+msgstr "Upphafsvalmynd"
+
+msgid "Panel with switches and calendar"
+msgstr "Spjald með rofum og dagatali"
+
+msgid "All windows"
+msgstr "Allir gluggar"
+
+msgid "Next window"
+msgstr "Næsti gluggi"
+
+msgid "Fill a half or a quarter"
+msgstr "Fylla helming eða fjórðung"
+
+msgid "Let a window float"
+msgstr "Láta glugga fljóta"
+
+msgid "Put a window aside, show it again"
+msgstr "Leggja glugga til hliðar, sýna hann aftur"
+
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+msgid "Draw on a screenshot"
+msgstr "Teikna á skjámynd"
+
+msgid "Pick a color from the screen"
+msgstr "Velja lit af skjánum"
+
+msgid "Emoji"
+msgstr "Tjáningartákn"
+
+msgid "On-screen keyboard"
+msgstr "Skjályklaborð"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Laga texta á röngu lyklaborðsmáli"
+
+msgid "Open window"
+msgstr "Opna glugga"
+
+msgid "Used last"
+msgstr "Síðast notað"
+
+msgid "Search apps, files and settings"
+msgstr "Leita að forritum, skrám og stillingum"
+
+msgid "Nothing found"
+msgstr "Ekkert fannst"
+
+msgid "Favorites"
+msgstr "Eftirlæti"
+
+msgid "All apps"
+msgstr "Öll forrit"
+
+msgid "Office"
+msgstr "Skrifstofa"
+
+msgid "Media"
+msgstr "Margmiðlun"
+
+msgid "Tools"
+msgstr "Verkfæri"
+
+msgid "System"
+msgstr "Kerfi"
+
+msgid "Log out"
+msgstr "Skrá út"
+
+msgid "Sleep"
+msgstr "Svæfa"
+
+msgid "Restart"
+msgstr "Endurræsa"
+
+msgid "Shut down"
+msgstr "Slökkva"
+
+msgid "Network"
+msgstr "Net"
+
+msgid "Connected"
+msgstr "Tengt"
+
+msgid "Not connected"
+msgstr "Ekki tengt"
+
+msgid "Personal"
+msgstr "Persónulegt"
+
+msgid "Personalize"
+msgstr "Útlit"
+
+msgid "Light mode"
+msgstr "Ljós hamur"
+
+msgid "Devices"
+msgstr "Tæki"
+
+msgid "Display"
+msgstr "Skjár"
+
+msgid "Connections"
+msgstr "Tengingar"
+
+msgid "Care and tools"
+msgstr "Umhirða og verkfæri"
+
+msgid "About"
+msgstr "Um tölvuna"
+
+msgid "Security"
+msgstr "Öryggi"
+
+msgid "Processor"
+msgstr "Örgjörvi"
+
+msgid "Memory"
+msgstr "Minni"
+
+msgid "Free on the disk"
+msgstr "Laust á diskinum"
+
+msgid "Battery"
+msgstr "Rafhlaða"
+
+msgid "Accessibility"
+msgstr "Aðgengi"
+
+msgid "Mouse and touchpad"
+msgstr "Mús og snertiflötur"
+
+msgid "Keyboard"
+msgstr "Lyklaborð"
+
+msgid "Phones and devices"
+msgstr "Símar og tæki"
+
+msgid "Apps"
+msgstr "Forrit"
+
+msgid "Storage"
+msgstr "Geymsla"
+
+msgid "Resources"
+msgstr "Auðlindir"
+
+msgid "Date and time"
+msgstr "Dagsetning og tími"
+
+msgid "Account"
+msgstr "Notandaaðgangur"
+
+msgid "Privacy"
+msgstr "Friðhelgi"
+
+msgid "Accent color"
+msgstr "Áherslulitur"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Tilkynningar bíða í spjaldinu. Áríðandi tilkynningar birtast samt."
+
+msgid "Show messages for"
+msgstr "Sýna tilkynningar í"
+
+msgid "System sounds"
+msgstr "Kerfishljóð"
+
+msgid "Text size"
+msgstr "Textastærð"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Fyrir skjáborðið og texta í forritum. Til að stækka allt skaltu nota Skjár."
+
+msgid "Pointer size"
+msgstr "Stærð bendils"
+
+msgid "High contrast"
+msgstr "Mikil birtuskil"
+
+msgid "Click a screen to change it."
+msgstr "Smelltu á skjá til að breyta honum."
+
+msgid "Use this screen"
+msgstr "Nota þennan skjá"
+
+msgid "Resolution"
+msgstr "Upplausn"
+
+msgid "Rotation"
+msgstr "Snúningur"
+
+msgid "Position"
+msgstr "Staðsetning"
+
+msgid "To the left"
+msgstr "Til vinstri"
+
+msgid "To the right"
+msgstr "Til hægri"
+
+msgid "Mirror on every screen"
+msgstr "Spegla á alla skjái"
+
+msgid "Keep these screens as they are?"
+msgstr "Halda skjáunum svona?"
+
+msgid "Keep"
+msgstr "Halda"
+
+msgid "Undo"
+msgstr "Afturkalla"
+
+msgid "Play on"
+msgstr "Spila í"
+
+msgid "Listen with"
+msgstr "Hlusta með"
+
+msgid "Microphone"
+msgstr "Hljóðnemi"
+
+msgid "Volume of each app"
+msgstr "Hljóðstyrkur hvers forrits"
+
+msgid "Pointer speed"
+msgstr "Hraði bendils"
+
+msgid "Left-handed"
+msgstr "Örvhent mús"
+
+msgid "Natural scrolling"
+msgstr "Náttúruleg skrunun"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Með náttúrulegri skrunun fylgir síðan fingrunum, eins og í síma."
+
+msgid "Tap the touchpad to click"
+msgstr "Ýta á snertiflötinn til að smella"
+
+msgid "Languages of the keyboard"
+msgstr "Tungumál lyklaborðsins"
+
+msgid "Super+Space changes between them."
+msgstr "Super+bilslá skiptir á milli þeirra."
+
+msgid "Speed of a held key"
+msgstr "Hraði endurtekningar"
+
+msgid "Time until a held key repeats"
+msgstr "Tími þar til lykill sem haldið er niðri endurtekur sig"
+
+msgid "Connect my devices"
+msgstr "Tengja tækin mín"
+
+msgid "Pair, send files, find a phone"
+msgstr "Para, senda skrár, finna síma"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Settu KDE Connect upp á símanum eða hinni tölvunni, á sama neti. Þá fara skilaboð, skrár og afritaður texti á milli þeirra, dulkóðað."
+
+msgid "Turn the screen off after"
+msgstr "Slökkva á skjánum eftir"
+
+msgid "Lock after"
+msgstr "Læsa eftir"
+
+msgid "Sleep after"
+msgstr "Svæfa eftir"
+
+msgid "Never"
+msgstr "Aldrei"
+
+msgid "min"
+msgstr "mín"
+
+msgid "Web pages"
+msgstr "Vefsíður"
+
+msgid "E-mail"
+msgstr "Tölvupóstur"
+
+msgid "Pictures"
+msgstr "Myndir"
+
+msgid "Video"
+msgstr "Myndskeið"
+
+msgid "Music"
+msgstr "Tónlist"
+
+msgid "Text files"
+msgstr "Textaskrár"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Opna við innskráningu"
+
+msgid "Trash"
+msgstr "Rusl"
+
+msgid "Share resources by itself"
+msgstr "Deila auðlindum sjálfkrafa"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Forritið sem er fremst gengur fyrir, falin forrit draga sig í hlé og skila minni þegar lítið er eftir. Þegar lítið er á rafhlöðunni er orka spöruð."
+
+msgid "All running programs"
+msgstr "Öll forrit í gangi"
+
+msgid "Set the clock from the internet"
+msgstr "Stilla klukkuna af internetinu"
+
+msgid "Time zone"
+msgstr "Tímabelti"
+
+msgid "Change the password"
+msgstr "Breyta lykilorðinu"
+
+msgid "Remember recent files"
+msgstr "Muna nýlegar skrár"
+
+msgid "Remember what was copied"
+msgstr "Muna það sem var afritað"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Aðeins á þessari tölvu. Ef slökkt er á þessu er því sem þar er líka eytt."
+
+msgid "Firewall"
+msgstr "Eldveggur"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Enginn á netinu nær sambandi við forrit á þessari tölvu nema þú opnir gátt þess."
+
+msgid "Computer"
+msgstr "Tölva"
+
+msgid "Find a setting"
+msgstr "Finna stillingu"
+
+msgid "Wallpaper"
+msgstr "Veggfóður"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Velja mynd"
+
+msgid "Font"
+msgstr "Letur"
+
+msgid "Round corners"
+msgstr "Ávöl horn"
+
+msgid "Solid bar and panels"
+msgstr "Þekja stiku og spjalda"
+
+msgid "Outline of the clock"
+msgstr "Útlína klukkunnar"
+
+msgid "Clock on the desktop"
+msgstr "Klukka á skjáborðinu"
+
+msgid "12-hour clock"
+msgstr "12 tíma klukka"
+
+msgid "Date on the desktop"
+msgstr "Dagsetning á skjáborðinu"
+
+msgid "Date on the bar"
+msgstr "Dagsetning á stikunni"
+
+msgid "Search"
+msgstr "Leita"
+
+msgid "More options"
+msgstr "Fleiri valkostir"
+
+msgid "Make your own form"
+msgstr "Búa til eigið snið"
+
+msgid "Weekday"
+msgstr "Vikudagur"
+
+msgid "Month"
+msgstr "Mánuður"
+
+msgid "Year"
+msgstr "Ár"
+
+msgid "Order"
+msgstr "Röð"
+
+msgid "Between them"
+msgstr "Skiltákn"
+
+msgid "Two digits for days and months"
+msgstr "Tveir tölustafir fyrir daga og mánuði"
+
+msgid "Seconds on the bar"
+msgstr "Sekúndur á stikunni"
+
+msgid "The week starts on"
+msgstr "Vikan hefst á"
+
+msgid "Numbers of the weeks"
+msgstr "Vikunúmer"
+
+msgid "Years"
+msgstr "Ártöl"
+
+msgid "When the lid closes"
+msgstr "Þegar lokið er sett niður"
+
+msgid "The power button"
+msgstr "Aflhnappurinn"
+
+msgid "Magnifier"
+msgstr "Stækkunargler"
+
+msgid "Delete trash after 30 days"
+msgstr "Eyða rusli eftir 30 daga"
+
+msgid "Variable refresh rate"
+msgstr "Breytileg endurnýjunartíðni"
+
+msgid "HDR from the next login"
+msgstr "HDR frá næstu innskráningu"
+
+msgid "Log me in without a password"
+msgstr "Skrá mig inn án lykilorðs"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Aðeins eftir að tölvan er ræst. Hver sem ræsir hana getur lesið skrárnar þínar."
+
+msgid "Other people"
+msgstr "Annað fólk"
+
+msgid "My picture"
+msgstr "Myndin mín"
+
+msgid "Back to the usual look"
+msgstr "Aftur í venjulegt útlit"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Litirnir, veggfóðrið, stikan, klukkan og gluggarnir verða eins og fyrsta daginn."
+
+msgid "Pointer color"
+msgstr "Litur bendils"
+
+msgid "Hue"
+msgstr "Litblær"
+
+msgid "Saturation"
+msgstr "Litmettun"
+
+msgid "Lightness"
+msgstr "Ljósleiki"
+
+msgid "Color code"
+msgstr "Litakóði"
+
+msgid "Multitasking"
+msgstr "Fjölvinnsla"
+
+msgid "Arrange windows"
+msgstr "Raða gluggum"
+
+msgid "Freely"
+msgstr "Frjálst"
+
+msgid "In halves"
+msgstr "Í helminga"
+
+msgid "One large"
+msgstr "Einn stór"
+
+msgid "Gap between windows"
+msgstr "Bil á milli glugga"
+
+msgid "Solidity of other windows"
+msgstr "Þekja annarra glugga"
+
+msgid "Colored frame"
+msgstr "Litaður rammi"
+
+msgid "Number of workspaces"
+msgstr "Fjöldi vinnusvæða"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T breytir þessu. Super+örvalyklar færa raðaðan glugga, Super+F lætur hann fljóta."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S leggur glugga til hliðar, Super+S sækir hann á hvaða vinnusvæði sem er og felur hann aftur."
+
+msgid "Each screen has its own workspaces"
+msgstr "Hver skjár hefur sín eigin vinnusvæði"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Aðeins skjárinn með bendlinum breytist. Super+` fer á næsta skjá, Super+O sendir glugga þangað."
+
+msgid "Made by"
+msgstr "Höfundur"
+
+msgid "Desktop"
+msgstr "Skjáborð"
+
+msgid "One color"
+msgstr "Einn litur"
+
+msgid "Background color"
+msgstr "Bakgrunnslitur"
+
+msgid "How the picture fits"
+msgstr "Hvernig myndin passar"
+
+msgid "Fills the screen"
+msgstr "Fyllir skjáinn"
+
+msgid "Seen as a whole"
+msgstr "Öll myndin sést"
+
+msgid "Darker"
+msgstr "Dekkri"
+
+msgid "Next picture after"
+msgstr "Næsta mynd eftir"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Myndirnar koma úr möppunni með þinni eigin mynd."
+
+msgid "Icons on the desktop"
+msgstr "Táknmyndir á skjáborðinu"
+
+msgid "Hidden"
+msgstr "Faldar"
+
+msgid "Home folder"
+msgstr "Heimamappa"
+
+msgid "Open"
+msgstr "Opna"
+
+msgid "Open with another app"
+msgstr "Opna með öðru forriti"
+
+msgid "Trust it and open"
+msgstr "Treysta og opna"
+
+msgid "Rename"
+msgstr "Endurnefna"
+
+msgid "Move to trash"
+msgstr "Setja í ruslið"
+
+msgid "Empty the trash"
+msgstr "Tæma ruslið"
+
+msgid "Eject"
+msgstr "Spýta út"
+
+msgid "Properties"
+msgstr "Eiginleikar"
+
+msgid "Use the icons of Xfce"
+msgstr "Nota táknmyndir Xfce"
+
+msgid "Small"
+msgstr "Lítið"
+
+msgid "Medium"
+msgstr "Miðlungs"
+
+msgid "Large"
+msgstr "Stórt"
+
+msgid "Bar"
+msgstr "Stika"
+
+msgid "Edge of the screen"
+msgstr "Skjájaðar"
+
+msgid "Below"
+msgstr "Neðst"
+
+msgid "Above"
+msgstr "Efst"
+
+msgid "Apps on the bar"
+msgstr "Forrit á stikunni"
+
+msgid "At the start"
+msgstr "Fremst"
+
+msgid "In the middle"
+msgstr "Í miðjunni"
+
+msgid "Hide the bar"
+msgstr "Fela stikuna"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Færðu bendilinn að skjájaðrinum og hún kemur aftur."
+
+msgid "Names of the windows"
+msgstr "Heiti glugganna"
+
+msgid "Date"
+msgstr "Dagsetning"
+
+msgid "Battery in percent"
+msgstr "Rafhlaða í prósentum"
+
+msgid "Buttons of the windows"
+msgstr "Hnappar glugganna"
+
+msgid "Left"
+msgstr "Vinstri"
+
+msgid "Right"
+msgstr "Hægri"
+
+msgid "Shadows"
+msgstr "Skuggar"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Fylla helming þegar dregið er að jaðri"
+
+msgid "The keyboard follows the pointer"
+msgstr "Lyklaborðið fylgir bendlinum"
+
+msgid "A new window opens"
+msgstr "Nýr gluggi opnast"
+
+msgid "In steps"
+msgstr "Skarað"
+
+msgid "Where there is room"
+msgstr "Þar sem er pláss"
+
+msgid "At the pointer"
+msgstr "Við bendilinn"
+
+msgid "Corner for messages"
+msgstr "Horn fyrir tilkynningar"
+
+msgid "Speed of the wheel"
+msgstr "Hraði músarhjólsins"
+
+msgid "Faster when moved quickly"
+msgstr "Hraðar þegar hreyft er hratt"
+
+msgid "Time for a double click"
+msgstr "Tími fyrir tvísmell"
+
+msgid "Touchpad rests while typing"
+msgstr "Snertiflötur hvílir við innslátt"
+
+msgid "Both buttons are the middle one"
+msgstr "Báðir hnappar eru miðhnappurinn"
+
+msgid "Number keys on after login"
+msgstr "Talnalyklar virkir eftir innskráningu"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock er"
+
+msgid "Change the language with"
+msgstr "Skipta um tungumál með"
+
+msgid "Shortcuts"
+msgstr "Flýtilyklar"
+
+msgid "Choose a program for each of these keys."
+msgstr "Veldu forrit fyrir hvern þessara lykla."
+
+msgid "Windows"
+msgstr "Gluggar"
+
+msgid "Workspaces and screens"
+msgstr "Vinnusvæði og skjáir"
+
+msgid "Fill the screen, or hide"
+msgstr "Fylla skjáinn eða fela"
+
+msgid "Go to the window beside"
+msgstr "Fara í gluggann við hliðina"
+
+msgid "Go to a workspace"
+msgstr "Fara á vinnusvæði"
+
+msgid "Take the window to a workspace"
+msgstr "Taka gluggann með á vinnusvæði"
+
+msgid "Go to the next screen"
+msgstr "Fara á næsta skjá"
+
+msgid "Send the window to the next screen"
+msgstr "Senda gluggann á næsta skjá"
+
+msgid "Nothing"
+msgstr "Ekkert"
+
+msgid "Warmth"
+msgstr "Hlýleiki"
+
+msgid "Night light in the evening"
+msgstr "Næturljós á kvöldin"
+
+msgid "Dark mode in the evening"
+msgstr "Dökkur hamur á kvöldin"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Kvöldið er frá 18:00 til 6:00."
+
+msgid "Name of this computer"
+msgstr "Heiti þessarar tölvu"
+
+msgid "Stage"
+msgstr "Svið"
+
+msgid "Picture held"
+msgstr "Mynd fryst"
+
+msgid "Swap two screens"
+msgstr "Víxla tveimur skjám"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Sviðið er skjárinn sem aðrir horfa á. Stikan, táknmyndir og tilkynningar birtast ekki þar og myndin getur staðið kyrr."
+
+msgid "Dark mode"
+msgstr "Dökkur hamur"
+
+msgid "On"
+msgstr "Kveikt"
+
+msgid "Off"
+msgstr "Slökkt"
+
+msgid "Language"
+msgstr "Tungumál"
+
+msgid "Screenshot"
+msgstr "Skjámynd"
+
+msgid "Volume"
+msgstr "Hljóðstyrkur"
+
+msgid "Lock"
+msgstr "Læsa"
+
+msgid "Brightness"
+msgstr "Birtustig"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Ekki tiltækt"
+
+msgid "Power"
+msgstr "Orka"
+
+msgid "Saving"
+msgstr "Sparnaður"
+
+msgid "Balanced"
+msgstr "Jafnvægi"
+
+msgid "Fast"
+msgstr "Hraði"
+
+msgid "Just closed"
+msgstr "Nýlega lokað"
+
+msgid "Timer"
+msgstr "Tímamælir"
+
+msgid "Focus"
+msgstr "Einbeiting"
+
+msgid "It counts down on the bar"
+msgstr "Hann telur niður á stikunni"
+
+msgid "Time is up"
+msgstr "Tíminn er liðinn"
+
+msgid "Keep these programs as a nest"
+msgstr "Geyma þessi forrit sem hreiður"
+
+msgid "Try it out without installing it"
+msgstr "Prófa án þess að setja upp"
+
+msgid "Animations"
+msgstr "Hreyfingar"
+
+msgid "Night light"
+msgstr "Næturljós"
+
+msgid "Health"
+msgstr "Ástand"
+
+msgid "Record"
+msgstr "Taka upp"
+
+msgid "Stop"
+msgstr "Stöðva"
+
+msgid "Copy text"
+msgstr "Afrita texta"
+
+msgid "The battery is almost empty"
+msgstr "Rafhlaðan er næstum tóm"
+
+msgid "Plug the computer in soon."
+msgstr "Settu tölvuna í samband fljótlega."
+
+msgid "Guest"
+msgstr "Gestur"
+
+msgid "No password needed"
+msgstr "Ekkert lykilorð þarf"
+
+msgid "Password"
+msgstr "Lykilorð"
+
+msgid "Unlock"
+msgstr "Aflæsa"
+
+msgid "Log in"
+msgstr "Skrá inn"
+
+msgid "Good morning"
+msgstr "Góðan daginn"
+
+msgid "Good afternoon"
+msgstr "Góðan dag"
+
+msgid "Good evening"
+msgstr "Gott kvöld"
+
+msgid "AI programs"
+msgstr "Gervigreindarforrit"
+
+msgid "Let AI programs control this computer"
+msgstr "Leyfa gervigreindarforritum að stjórna þessari tölvu"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Þau tengjast með MCP. Án þíns samþykkis geta þau engu breytt."
+
+msgid "Copy the connection"
+msgstr "Afrita tenginguna"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Límdu hana inn í MCP-stillingar gervigreindarforritsins."
+
+msgid "What it may do by itself"
+msgstr "Hvað það má gera sjálft"
+
+msgid "Stop it now"
+msgstr "Stöðva það núna"
+
+msgid "Ask first"
+msgstr "Spyrja fyrst"
+
+msgid "It asks you before everything that it does."
+msgstr "Það spyr þig á undan öllu sem það gerir."
+
+msgid "Helper"
+msgstr "Aðstoðarmaður"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Það notar skjáborðið sjálft og spyr áður en það setur eitthvað upp."
+
+msgid "Automatic"
+msgstr "Sjálfvirkt"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Það setur líka upp og uppfærir sjálft. Það spyr alltaf áður en það fjarlægir eitthvað."
+
+msgid "Until {}."
+msgstr "Til {}."
+
+msgid "Caps Lock is on"
+msgstr "Kveikt er á Caps Lock"
+
+msgid "Notifications"
+msgstr "Tilkynningar"
+
+msgid "Airplane mode"
+msgstr "Flugstilling"
+
+msgid "Do not disturb"
+msgstr "Ekki ónáða"
+
+msgid "No notifications"
+msgstr "Engar tilkynningar"
+
+msgid "Checking…"
+msgstr "Athuga…"
+
+msgid "Same as now"
+msgstr "Eins og núna"
+
+msgid "This file cannot be shown here"
+msgstr "Ekki er hægt að sýna þessa skrá hér"
+
+msgid "The password is wrong. Try again."
+msgstr "Lykilorðið er rangt. Reyndu aftur."
+
+msgid "Apps change after you log in again"
+msgstr "Forrit breytast eftir næstu innskráningu"
+
+msgid "New window"
+msgstr "Nýr gluggi"
+
+msgid "Keep on the bar"
+msgstr "Festa á stikuna"
+
+msgid "Remove from the bar"
+msgstr "Fjarlægja af stikunni"
+
+msgid "Close"
+msgstr "Loka"
+
+msgid "No open windows"
+msgstr "Engir opnir gluggar"
+
+msgid "Settings"
+msgstr "Stillingar"
+
+msgid "Size of everything on the screen"
+msgstr "Stærð alls á skjánum"
+
+msgid "Printers"
+msgstr "Prentarar"
+
+msgid "Files"
+msgstr "Skrár"
+
+msgid "Updates"
+msgstr "Uppfærslur"
+
+msgid "Copy"
+msgstr "Afrita"
+
+msgid "Only in this version"
+msgstr "Aðeins í þessari útgáfu"
+
+msgid "Only in the file of today"
+msgstr "Aðeins í skrá dagsins"
+
+msgid "Font of titles"
+msgstr "Letur titla"
+
+msgid "Font of documents"
+msgstr "Letur skjala"
+
+msgid "Font of code and the terminal"
+msgstr "Letur kóða og skjáhermis"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Opinn skjáhermir heldur letrinu þar til þú opnar nýjan."
+
+msgid "As in the interface"
+msgstr "Eins og í viðmótinu"
+
+msgid "Smooth letters"
+msgstr "Mjúkir stafir"
+
+msgid "In gray"
+msgstr "Í gráu"
+
+msgid "In color"
+msgstr "Í lit"
+
+msgid "Fit letters to the pixels"
+msgstr "Laga stafi að mynddílum"
+
+msgid "Slightly"
+msgstr "Lítillega"
+
+msgid "Fully"
+msgstr "Að fullu"
+
+msgid "Order of the colors in a pixel"
+msgstr "Röð lita í mynddíl"
+
+msgid "Kind of movement"
+msgstr "Gerð hreyfingar"
+
+msgid "Calm"
+msgstr "Róleg"
+
+msgid "Usual"
+msgstr "Venjuleg"
+
+msgid "Lively"
+msgstr "Lífleg"
+
+msgid "Speed of movement"
+msgstr "Hraði hreyfingar"
+
+msgid "Icons"
+msgstr "Táknmyndir"
+
+msgid "Shape of the pointer"
+msgstr "Lögun bendilsins"
+
+msgid "Look of programs"
+msgstr "Útlit forrita"
+
+msgid "Add from a file"
+msgstr "Bæta við úr skrá"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Táknmyndir, bendlar og útlit fyrir forrit, pakkað sem tar eða zip."
+
+msgid "Nothing in this file can be added"
+msgstr "Engu í þessari skrá er hægt að bæta við"
+
+msgid "Stretched"
+msgstr "Teygð"
+
+msgid "Side by side"
+msgstr "Hlið við hlið"
+
+msgid "Across all screens"
+msgstr "Yfir alla skjái"
+
+msgid "Into a second color"
+msgstr "Yfir í annan lit"
+
+msgid "Second color"
+msgstr "Annar litur"
+
+msgid "In random order"
+msgstr "Í handahófskenndri röð"
+
+msgid "Another picture in the evening"
+msgstr "Önnur mynd á kvöldin"
+
+msgid "For the screen"
+msgstr "Fyrir skjáinn"
+
+msgid "All"
+msgstr "Allir"
+
+msgid "As on all"
+msgstr "Eins og á öllum"
+
+msgid "Save this look as a file"
+msgstr "Vista þetta útlit sem skrá"
+
+msgid "Take a look from a file"
+msgstr "Sækja útlit úr skrá"
+
+msgid "Stay awake"
+msgstr "Halda vakandi"
+
+msgid "Dim the screen after"
+msgstr "Deyfa skjáinn eftir"
+
+msgid "When nobody is there"
+msgstr "Þegar enginn er við"
+
+msgid "Plugged in"
+msgstr "Í sambandi"
+
+msgid "On battery"
+msgstr "Á rafhlöðu"
+
+msgid "When the battery is almost empty"
+msgstr "Þegar rafhlaðan er næstum tóm"
+
+msgid "Hibernate"
+msgstr "Leggja í dvala"
+
+msgid "Sleep, then hibernate"
+msgstr "Svæfa, leggja svo í dvala"
+
+msgid "Keyboard light"
+msgstr "Lyklaborðsljós"
+
+msgid "Programs in the background"
+msgstr "Forrit í bakgrunni"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Forrit eins og spjallforrit sýna hér að þau séu í gangi. Það sem kemst ekki fyrir er á bak við örina."
+
+msgid "Where each sign stands"
+msgstr "Hvar hvert tákn er"
+
+msgid "On the bar"
+msgstr "Á stikunni"
+
+msgid "Behind the arrow"
+msgstr "Á bak við örina"
+
+msgid "No program shows a sign now"
+msgstr "Ekkert forrit sýnir tákn núna"
+
+msgid "This program does not answer"
+msgstr "Þetta forrit svarar ekki"
+
+msgid "There is nothing in this menu"
+msgstr "Ekkert er í þessari valmynd"
+
+msgid "Places"
+msgstr "Staðir"
+
+msgid "Recent files"
+msgstr "Nýlegar skrár"
+
+msgid "Clear this list"
+msgstr "Hreinsa þennan lista"
+
+msgid "Nothing here yet"
+msgstr "Ekkert hér enn"
+
+msgid "New"
+msgstr "Nýtt"
+
+msgid "Add to favorites"
+msgstr "Bæta í eftirlæti"
+
+msgid "Remove from favorites"
+msgstr "Fjarlægja úr eftirlæti"
+
+msgid "Put on the desktop"
+msgstr "Setja á skjáborðið"
+
+msgid "No longer open at login"
+msgstr "Ekki lengur opna við innskráningu"
+
+msgid "Hide from the menu"
+msgstr "Fela úr valmyndinni"
+
+msgid "Show in the menu"
+msgstr "Sýna í valmyndinni"
+
+msgid "Hidden apps"
+msgstr "Falin forrit"
+
+msgid "Remove this app"
+msgstr "Fjarlægja þetta forrit"
+
+msgid "Open with the other graphics card"
+msgstr "Opna með hinu skjákortinu"
+
+msgid "Name"
+msgstr "Heiti"
+
+msgid "Icon"
+msgstr "Táknmynd"
+
+msgid "Command"
+msgstr "Skipun"
+
+msgid "Category"
+msgstr "Flokkur"
+
+msgid "Save"
+msgstr "Vista"
+
+msgid "Undo all changes"
+msgstr "Afturkalla allar breytingar"
+
+msgid "Run a command"
+msgstr "Keyra skipun"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab klárar hana, Ctrl+Enter keyrir hana í skjáhermi."
+
+msgid "There is no program “{}”."
+msgstr "Forritið „{}“ er ekki til."
+
+msgid "Show in its folder"
+msgstr "Sýna í möppunni"
+
+msgid "Open with {}"
+msgstr "Opna með {}"
+
+msgid "Remove from this list"
+msgstr "Fjarlægja af þessum lista"
+
+msgid "Width of the start menu"
+msgstr "Breidd upphafsvalmyndar"
+
+msgid "Height of the start menu"
+msgstr "Hæð upphafsvalmyndar"
+
+msgid "Columns in the start menu"
+msgstr "Dálkar í upphafsvalmynd"
+
+msgid "Icons in the start menu"
+msgstr "Táknmyndir í upphafsvalmynd"
+
+msgid "Most used apps first"
+msgstr "Mest notuðu forritin fyrst"
+
+msgid "Favorites in the start menu"
+msgstr "Eftirlæti í upphafsvalmynd"
+
+msgid "Categories in the start menu"
+msgstr "Flokkar í upphafsvalmynd"
+
+msgid "Places in the start menu"
+msgstr "Staðir í upphafsvalmynd"
+
+msgid "Recent files in the start menu"
+msgstr "Nýlegar skrár í upphafsvalmynd"
+
+msgid "Title bars"
+msgstr "Titilstikur"
+
+msgid "Workspaces"
+msgstr "Vinnusvæði"
+
+msgid "Corners and gestures"
+msgstr "Horn og bendingar"
+
+msgid "Order of the buttons"
+msgstr "Röð hnappanna"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Veldu hnapp og færðu hann svo með örvunum eða taktu hann burt."
+
+msgid "Double click on the title"
+msgstr "Tvísmellur á titilinn"
+
+msgid "Middle click on the title"
+msgstr "Miðsmellur á titilinn"
+
+msgid "Right click on the title"
+msgstr "Hægrismellur á titilinn"
+
+msgid "Wheel on the title"
+msgstr "Músarhjól á titlinum"
+
+msgid "Fill the screen"
+msgstr "Fylla skjáinn"
+
+msgid "Roll up"
+msgstr "Rúlla upp"
+
+msgid "Minimize"
+msgstr "Lágmarka"
+
+msgid "Behind the others"
+msgstr "Aftur fyrir hina"
+
+msgid "Always on top"
+msgstr "Alltaf efst"
+
+msgid "On all workspaces"
+msgstr "Á öllum vinnusvæðum"
+
+msgid "Menu of the window"
+msgstr "Valmynd gluggans"
+
+msgid "Move"
+msgstr "Færa"
+
+msgid "Change the size"
+msgstr "Breyta stærðinni"
+
+msgid "To another workspace"
+msgstr "Á annað vinnusvæði"
+
+msgid "To the next screen"
+msgstr "Á næsta skjá"
+
+msgid "Icon of the program"
+msgstr "Táknmynd forritsins"
+
+msgid "Key for moving a window anywhere"
+msgstr "Lykill til að færa glugga hvert sem er"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Haltu honum niðri og dragðu: vinstri hnappurinn færir gluggann, sá hægri breytir stærðinni."
+
+msgid "Width of the edge for resizing"
+msgstr "Breidd jaðars til að breyta stærð"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Forrit geta ekki komið fremst af sjálfsdáðum"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Stikan sýnir í staðinn hvaða gluggi þarfnast þín."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab sýnir"
+
+msgid "As a list"
+msgstr "Sem lista"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab fer í gegnum öll vinnusvæði"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab helst á þessum skjá"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab birtist eftir"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Aðeins gluggar þessa vinnusvæðis á stikunni"
+
+msgid "Names of the workspaces"
+msgstr "Heiti vinnusvæðanna"
+
+msgid "The first one comes after the last"
+msgstr "Það fyrsta kemur á eftir því síðasta"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Draga glugga til hliðar til að skipta um vinnusvæði"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Haltu glugganum andartak við vinstri eða hægri skjájaðarinn."
+
+msgid "The corners of the screen do something"
+msgstr "Horn skjásins gera eitthvað"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Færðu bendilinn í horn. Ekkert gerist á meðan forrit fyllir skjáinn."
+
+msgid "Corner"
+msgstr "Horn"
+
+msgid "The pointer waits in the corner for"
+msgstr "Bendillinn bíður í horninu í"
+
+msgid "Gestures on the touchpad"
+msgstr "Bendingar á snertifletinum"
+
+msgid "What the fingers do"
+msgstr "Hvað fingurnir gera"
+
+msgid "Swipe left"
+msgstr "Strjúka til vinstri"
+
+msgid "Swipe right"
+msgstr "Strjúka til hægri"
+
+msgid "Swipe up"
+msgstr "Strjúka upp"
+
+msgid "Swipe down"
+msgstr "Strjúka niður"
+
+msgid "Pinch together"
+msgstr "Klípa saman"
+
+msgid "Spread apart"
+msgstr "Glenna í sundur"
+
+msgid "Rest and hold"
+msgstr "Leggja á og halda"
+
+msgid "Edge of the touchscreen"
+msgstr "Jaðar snertiskjásins"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Strjúktu með einum fingri frá jaðrinum inn á skjáinn."
+
+msgid "Show the desktop"
+msgstr "Sýna skjáborðið"
+
+msgid "Next workspace"
+msgstr "Næsta vinnusvæði"
+
+msgid "Previous workspace"
+msgstr "Fyrra vinnusvæði"
+
+msgid "Add a workspace"
+msgstr "Bæta við vinnusvæði"
+
+msgid "Remove this workspace"
+msgstr "Fjarlægja þetta vinnusvæði"
+
+msgid "Sticky keys"
+msgstr "Klístraðir lyklar"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt og Windows-lykillinn gilda fyrir næsta lykil eftir einn áslátt. Tveir festa þá, sá þriðji losar þá."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Spyrja eftir að ýtt er fimm sinnum á Shift"
+
+msgid "Turn on sticky keys?"
+msgstr "Kveikja á klístruðum lyklum?"
+
+msgid "Turn on"
+msgstr "Kveikja"
+
+msgid "Not now"
+msgstr "Ekki núna"
+
+msgid "Do not ask again"
+msgstr "Ekki spyrja aftur"
+
+msgid "Slow keys"
+msgstr "Hægir lyklar"
+
+msgid "Hold each key for"
+msgstr "Halda hverjum lykli í"
+
+msgid "Ignore repeated presses"
+msgstr "Hunsa endurtekinn áslátt"
+
+msgid "Ignore the same key for"
+msgstr "Hunsa sama lykil í"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Sýna þegar Caps Lock eða Num Lock breytist"
+
+msgid "Sounds for these keys"
+msgstr "Hljóð fyrir þessa lykla"
+
+msgid "Move the pointer with the number pad"
+msgstr "Færa bendilinn með talnaborðinu"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Þegar slökkt er á Num Lock: 5 smellir, + tvísmellir, 0 heldur og . sleppir. / * - velja vinstri, mið- eða hægri hnapp."
+
+msgid "Speed with the number pad"
+msgstr "Hraði með talnaborðinu"
+
+msgid "Time until full speed"
+msgstr "Tími að fullum hraða"
+
+msgid "Click by resting the pointer"
+msgstr "Smella með því að hvíla bendilinn"
+
+msgid "Rest before the click"
+msgstr "Hvíld á undan smelli"
+
+msgid "Right click by holding the left button"
+msgstr "Hægrismella með því að halda vinstri hnappi"
+
+msgid "Hold the button for"
+msgstr "Halda hnappinum í"
+
+msgid "Flash instead of a sound"
+msgstr "Blikk í stað hljóðs"
+
+msgid "Window title"
+msgstr "Titill glugga"
+
+msgid "Whole screen"
+msgstr "Allur skjárinn"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl sýnir hvar bendillinn er"
+
+msgid "Magnify more or less"
+msgstr "Stækka meira eða minna"
+
+msgid "Magnification"
+msgstr "Stækkun"
+
+msgid "It magnifies"
+msgstr "Stækkar"
+
+msgid "Around the pointer"
+msgstr "Umhverfis bendilinn"
+
+msgid "Follow what is typed"
+msgstr "Fylgja því sem er slegið inn"
+
+msgid "Click"
+msgstr "Smella"
+
+msgid "Double click"
+msgstr "Tvísmella"
+
+msgid "Right click"
+msgstr "Hægrismella"
+
+msgid "Drag"
+msgstr "Draga"
+
+msgid "To another corner"
+msgstr "Í annað horn"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Snúrutengt net"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Farsímagögn"
+
+msgid "Hotspot"
+msgstr "Tengipunktur"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Önnur tæki tengjast netinu í gegnum þessa tölvu. Á meðan yfirgefur hún sitt eigið Wi-Fi-net."
+
+msgid "Connect"
+msgstr "Tengjast"
+
+msgid "Disconnect"
+msgstr "Aftengjast"
+
+msgid "Forget"
+msgstr "Gleyma"
+
+msgid "Connecting…"
+msgstr "Tengist…"
+
+msgid "Almost there…"
+msgstr "Alveg að koma…"
+
+msgid "Hidden network"
+msgstr "Falið net"
+
+msgid "Name of the network"
+msgstr "Heiti netsins"
+
+msgid "Search again"
+msgstr "Leita aftur"
+
+msgid "Searching…"
+msgstr "Leita…"
+
+msgid "No internet"
+msgstr "Ekkert internet"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Þessi tölva er tengd en netið nær ekki sambandi við internetið."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Þetta net vill að þú skráir þig fyrst inn á vefsíðu."
+
+msgid "Open the login page"
+msgstr "Opna innskráningarsíðuna"
+
+msgid "Saved"
+msgstr "Vistað"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Þetta net er ekki með lykilorð. Aðrir í nágrenninu gætu lesið það sem er sent."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Þetta net þarf aðgang frá fyrirtæki eða skóla. Sláðu hann inn í netupplýsingunum."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Vörn þessa nets er úrelt og auðvelt að brjóta hana. Aðeins er hægt að setja netið upp í netupplýsingunum."
+
+msgid "Network details"
+msgstr "Netupplýsingar"
+
+msgid "The connection did not work. Try again."
+msgstr "Tengingin tókst ekki. Reyndu aftur."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Netið vísaði þessari tölvu frá. Lykilorðið gæti verið rangt eða netið of langt í burtu."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Netið svarar ekki. Það getur hjálpað að endurræsa beininn."
+
+msgid "This network is not nearby any more."
+msgstr "Þetta net er ekki lengur í nágrenninu."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Þú hefur ekki leyfi til að breyta þessu. Spurðu þann sem sér um þessa tölvu."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Netþjónustan svarar ekki. Reyndu aftur eftir smástund."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Ekki er hægt að velja net hér því NetworkManager er ekki í gangi á þessari tölvu."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Þessi tölva er ekki með Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Lykill eða rofi á tölvunni hefur slökkt á Wi-Fi."
+
+msgid "The password has at least 8 characters."
+msgstr "Lykilorðið er að minnsta kosti 8 stafir."
+
+msgid "No cable"
+msgstr "Engin snúra"
+
+msgid "All networks"
+msgstr "Öll net"
+
+msgid "No networks nearby"
+msgstr "Engin net í nágrenninu"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Þetta VPN biður um lykilorðið á þann hátt sem ekki er hægt að sýna hér. Vistaðu lykilorðið í netupplýsingunum og kveiktu svo aftur á VPN."
+
+msgid "Private key"
+msgstr "Einkalykill"
+
+msgid "Password of the certificate"
+msgstr "Lykilorð skilríkisins"
+
+msgid "Show the password"
+msgstr "Sýna lykilorðið"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Back"
+msgstr "Til baka"
+
+msgid "My shortcuts"
+msgstr "Mínir flýtilyklar"
+
+msgid "New shortcut"
+msgstr "Nýr flýtilykill"
+
+msgid "Press the new keys"
+msgstr "Ýttu á nýju lyklana"
+
+msgid "Esc cancels."
+msgstr "Esc hættir við."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Veldu hér lyklana sem á að halda niðri og ýttu svo á þann síðasta."
+
+msgid "Used by: {}"
+msgstr "Notað af: {}"
+
+msgid "Take over"
+msgstr "Taka yfir"
+
+msgid "Other keys"
+msgstr "Aðrir lyklar"
+
+msgid "Use anyway"
+msgstr "Nota samt"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Mörg forrit nota þessa lykla sjálf. Þau fá þá ekki lengur."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Þessi lykill er til innsláttar. Haltu Ctrl, Alt eða Super niðri með honum."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1 til F12 tilheyra kerfinu sjálfu. Þeir eru leiðin út þegar skjár frýs."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Þessir lyklar skipta um tungumál lyklaborðsins. Á síðunni Lyklaborð má velja aðra til þess."
+
+msgid "Change"
+msgstr "Breyta"
+
+msgid "Remove"
+msgstr "Fjarlægja"
+
+msgid "Add other keys"
+msgstr "Bæta við öðrum lyklum"
+
+msgid "Set back to"
+msgstr "Setja aftur á"
+
+msgid "Set all shortcuts back"
+msgstr "Endurstilla alla flýtilykla"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Lyklar skjáborðsins verða þá eins og fyrsta daginn. Mínir flýtilyklar haldast þar sem lyklarnir eru lausir."
+
+msgid "Open an app"
+msgstr "Opna forrit"
+
+msgid "Open a page or turn a switch"
+msgstr "Opna síðu eða skipta rofa"
+
+msgid "Such as: firefox --private-window"
+msgstr "Til dæmis: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Ekkert slíkt forrit er á þessari tölvu."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "Skráin ~/.config/labwc/rc.xml er þín eigin, svo breytingar sem eru gerðar hér hafa engin áhrif."
+
+msgid "Louder"
+msgstr "Hærra"
+
+msgid "Quieter"
+msgstr "Lægra"
+
+msgid "Sound off or on"
+msgstr "Kveikja eða slökkva á hljóði"
+
+msgid "Play or pause"
+msgstr "Spila eða gera hlé"
+
+msgid "Pause"
+msgstr "Hlé"
+
+msgid "Next track"
+msgstr "Næsta lag"
+
+msgid "Previous track"
+msgstr "Fyrra lag"
+
+msgid "Brighter screen"
+msgstr "Bjartari skjár"
+
+msgid "Darker screen"
+msgstr "Dekkri skjár"
+
+msgid "Previous window"
+msgstr "Fyrri gluggi"
+
+msgid "Screenshot of the whole screen"
+msgstr "Skjámynd af öllum skjánum"
+
+msgid "Show the window put aside"
+msgstr "Sýna gluggann sem var lagður til hliðar"
+
+msgid "Calculator"
+msgstr "Reiknivél"
+
+msgid "Documents"
+msgstr "Skjöl"
+
+msgid "Spreadsheets"
+msgstr "Töflureiknar"
+
+msgid "Presentations"
+msgstr "Kynningar"
+
+msgid "Source code"
+msgstr "Frumkóði"
+
+msgid "Files open with"
+msgstr "Skrár opnast með"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Þessi ræsast þegar þú skráir þig inn. Slökktu á því sem þú þarft ekki: þá er tölvan fyrr tilbúin."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Skjáborðið gerir þetta sjálft og því er slökkt á þessu"
+
+msgid "From the system"
+msgstr "Frá kerfinu"
+
+msgid "Wait before it starts"
+msgstr "Bið áður en það ræsist"
+
+msgid "Start now"
+msgstr "Ræsa núna"
+
+msgid "{} s"
+msgstr "{} sek."
+
+msgid "What is plugged in"
+msgstr "Það sem er í sambandi"
+
+msgid "When a USB drive comes"
+msgstr "Þegar USB-drif er tengt"
+
+msgid "When a memory card comes"
+msgstr "Þegar minniskort er sett í"
+
+msgid "When a disc comes"
+msgstr "Þegar diskur er settur í"
+
+msgid "When a camera comes"
+msgstr "Þegar myndavél er tengd"
+
+msgid "When a phone or player comes"
+msgstr "Þegar sími eða spilari er tengdur"
+
+msgid "Open the folder"
+msgstr "Opna möppuna"
+
+msgid "Do nothing"
+msgstr "Gera ekkert"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Það er tengt. Viltu opna það?"
+
+msgid "You can take it out now."
+msgstr "Þú getur tekið það úr núna."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "{} notar það enn. Lokaðu því og reyndu aftur."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Forrit notar það enn. Lokaðu skrám þess og reyndu aftur."
+
+msgid "Please wait, leave it in"
+msgstr "Bíddu, ekki taka það úr"
+
+msgid "Locked with a password"
+msgstr "Læst með lykilorði"
+
+msgid "Password for {}"
+msgstr "Lykilorð fyrir {}"
+
+msgid "It could not be opened."
+msgstr "Ekki var hægt að opna það."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Ekki var hægt að spýta því út. Láttu það vera í og reyndu aftur."
+
+msgid "USB drive"
+msgstr "USB-drif"
+
+msgid "Memory card"
+msgstr "Minniskort"
+
+msgid "Disc"
+msgstr "Diskur"
+
+msgid "Camera"
+msgstr "Myndavél"
+
+msgid "Phone or player"
+msgstr "Sími eða spilari"
+
+msgid "Cut"
+msgstr "Klippa"
+
+msgid "Paste"
+msgstr "Líma"
+
+msgid "Select all"
+msgstr "Velja allt"
+
+msgid "New folder"
+msgstr "Ný mappa"
+
+msgid "New document"
+msgstr "Nýtt skjal"
+
+msgid "Empty document"
+msgstr "Autt skjal"
+
+msgid "Sort by"
+msgstr "Raða eftir"
+
+msgid "Kind"
+msgstr "Tegund"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Keep the icons sorted"
+msgstr "Halda táknmyndum í röð"
+
+msgid "Close the gaps"
+msgstr "Loka bilunum"
+
+msgid "Delete forever"
+msgstr "Eyða varanlega"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "„{}“ verður eytt. Þetta er ekki hægt að afturkalla."
+
+msgid "There is no trash for this place."
+msgstr "Ekkert rusl er fyrir þennan stað."
+
+msgid "{} and more: {}"
+msgstr "{} og fleira: {}"
+
+msgid "This name is already there"
+msgstr "Þetta heiti er þegar til"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nEf þú skiptir því út fer það gamla í ruslið."
+
+msgid "Keep both"
+msgstr "Halda báðum"
+
+msgid "Replace"
+msgstr "Skipta út"
+
+msgid "Skip"
+msgstr "Sleppa"
+
+msgid "Copying…"
+msgstr "Afrita…"
+
+msgid "Moving…"
+msgstr "Færi…"
+
+msgid "This did not work"
+msgstr "Þetta tókst ekki"
+
+msgid "You do not have the right to do this."
+msgstr "Þú hefur ekki heimild til að gera þetta."
+
+msgid "The disk is full."
+msgstr "Diskurinn er fullur."
+
+msgid "This file or folder is no longer there."
+msgstr "Þessi skrá eða mappa er ekki lengur til."
+
+msgid "A folder cannot go into itself."
+msgstr "Mappa getur ekki farið inn í sjálfa sig."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Þetta getur ekki verið heiti. Það má ekki vera tómt eða innihalda „/“."
+
+msgid "{} more"
+msgstr "{} í viðbót"
+
+msgid "Drives and USB sticks"
+msgstr "Drif og USB-lyklar"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Þessi eru á skjáborðinu við hlið skránna."
+
+msgid "Screen with the icons"
+msgstr "Skjár með táknmyndunum"
+
+msgid "Show messages with mako"
+msgstr "Sýna tilkynningar með mako"
+
+msgid "Numbers on the icons of programs"
+msgstr "Tölur á táknmyndum forrita"
+
+msgid "Do not disturb at set times"
+msgstr "Ekki ónáða á ákveðnum tímum"
+
+msgid "Starts at"
+msgstr "Hefst"
+
+msgid "Ends at"
+msgstr "Lýkur"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Ekki ónáða meðan skjánum er deilt"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Ekki ónáða meðan forrit fyllir skjáinn"
+
+msgid "Every program that sends something appears here."
+msgstr "Öll forrit sem senda eitthvað birtast hér."
+
+msgid "Allow messages"
+msgstr "Leyfa tilkynningar"
+
+msgid "Show on the screen"
+msgstr "Sýna á skjánum"
+
+msgid "Play a sound"
+msgstr "Spila hljóð"
+
+msgid "Show the text on the lock screen"
+msgstr "Sýna textann á lásskjánum"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "Birtast líka í „Ekki ónáða“"
+
+msgid "Only in the list"
+msgstr "Aðeins í listanum"
+
+msgid "Now"
+msgstr "Núna"
+
+msgid "{} min ago"
+msgstr "Fyrir {} mín."
+
+msgid "{} h ago"
+msgstr "Fyrir {} klst."
+
+msgid "Remove all"
+msgstr "Fjarlægja allt"
+
+msgid "Reply"
+msgstr "Svara"
+
+msgid "Send"
+msgstr "Senda"
+
+msgid "Louder than 100%"
+msgstr "Hærra en 100%"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Gott fyrir lágværar upptökur. Aðrar geta hljómað hvellar."
+
+msgid "Balance left and right"
+msgstr "Jafnvægi vinstri og hægri"
+
+msgid "Connector"
+msgstr "Tengi"
+
+msgid "Test the speakers"
+msgstr "Prófa hátalarana"
+
+msgid "Front left"
+msgstr "Vinstri að framan"
+
+msgid "Front right"
+msgstr "Hægri að framan"
+
+msgid "Center"
+msgstr "Miðja"
+
+msgid "Bass speaker"
+msgstr "Bassahátalari"
+
+msgid "Side left"
+msgstr "Vinstri hlið"
+
+msgid "Side right"
+msgstr "Hægri hlið"
+
+msgid "Back left"
+msgstr "Vinstri að aftan"
+
+msgid "Back right"
+msgstr "Hægri að aftan"
+
+msgid "What it hears now"
+msgstr "Það sem hann heyrir núna"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Hvernig tæki virkar: með eða án hljóðnemans, eða um HDMI."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Forritin sem spila eða taka upp núna. Smelltu til að velja annað tæki fyrir forrit."
+
+msgid "Like all others"
+msgstr "Eins og öll hin"
+
+msgid "The sound system does not answer"
+msgstr "Hljóðkerfið svarar ekki"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire er ekki í gangi. Það ræsist venjulega við innskráningu og þessi síða fylgir um leið og það er komið."
+
+msgid "Sound of a notification"
+msgstr "Hljóð tilkynningar"
+
+msgid "Sound at login"
+msgstr "Hljóð við innskráningu"
+
+msgid "Sound at logout"
+msgstr "Hljóð við útskráningu"
+
+msgid "Sound when plugged in"
+msgstr "Hljóð þegar sett er í samband"
+
+msgid "Sound when pulled out"
+msgstr "Hljóð þegar tekið er úr sambandi"
+
+msgid "Sound of an almost empty battery"
+msgstr "Hljóð þegar rafhlaðan er næstum tóm"
+
+msgid "Sound of a screenshot"
+msgstr "Hljóð skjámyndar"
+
+msgid "Sound of louder and quieter"
+msgstr "Hljóð þegar hækkað er og lækkað"
+
+msgid "Sound of the timer"
+msgstr "Hljóð tímamælisins"
+
+msgid "Usual sound"
+msgstr "Venjulegt hljóð"
+
+msgid "No sound"
+msgstr "Ekkert hljóð"
+
+msgid "Choose a file"
+msgstr "Velja skrá"
+
+msgid "{} uses the microphone"
+msgstr "{} notar hljóðnemann"
+
+msgid "{} uses the camera"
+msgstr "{} notar myndavélina"
+
+msgid "Position in the song"
+msgstr "Staða í laginu"
+
+msgid "Time to think again before the end"
+msgstr "Umhugsunartími áður en lýkur"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Áður en tölvan slekkur á sér eða endurræsist og áður en þú skráir þig út. Með 0 gerist það strax."
+
+msgid "Shut the computer down?"
+msgstr "Slökkva á tölvunni?"
+
+msgid "Restart the computer?"
+msgstr "Endurræsa tölvuna?"
+
+msgid "Log out?"
+msgstr "Skrá út?"
+
+msgid "By itself in {} s"
+msgstr "Sjálfkrafa eftir {} sek."
+
+msgid "The programs are closing…"
+msgstr "Forritin eru að lokast…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Þessi eru enn opin. Þar gæti verið eitthvað óvistað."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Eitthvað er enn að vinna og biður þig að bíða."
+
+msgid "Do it anyway"
+msgstr "Gera það samt"
+
+msgid "Stay"
+msgstr "Vera áfram"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Endurræsa í stillingar fastbúnaðar"
+
+msgid "Restart into {}"
+msgstr "Endurræsa í {}"
+
+msgid "Copy a report about this computer"
+msgstr "Afrita skýrslu um þessa tölvu"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Vélbúnaður og útgáfur, fyrir þau sem hjálpa þér. Þar eru engin nöfn, raðnúmer eða vistföng."
+
+msgid "Copied"
+msgstr "Afritað"
+
+msgid "Weak"
+msgstr "Veikt"
+
+msgid "Fair"
+msgstr "Sæmilegt"
+
+msgid "Good"
+msgstr "Gott"
+
+msgid "Strong"
+msgstr "Sterkt"
+
+msgid "Touchpad"
+msgstr "Snertiflötur"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Slökkva á snertifleti þegar mús er tengd"
+
+msgid "Speed of the touchpad"
+msgstr "Hraði snertiflatar"
+
+msgid "Faster with a quick finger"
+msgstr "Hraðar þegar fingur hreyfist hratt"
+
+msgid "Page follows the fingers"
+msgstr "Síðan fylgir fingrunum"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Skrunhraði snertiflatar"
+
+msgid "Scroll with"
+msgstr "Skruna með"
+
+msgid "Two fingers"
+msgstr "Tveimur fingrum"
+
+msgid "Edge of the touchpad"
+msgstr "Jaðri snertiflatarins"
+
+msgid "Right click on the touchpad"
+msgstr "Hægrismellur á snertifletinum"
+
+msgid "In the corner"
+msgstr "Í horninu"
+
+msgid "Tap, then hold to drag"
+msgstr "Ýta og halda svo til að draga"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Drátturinn heldur áfram þegar fingri er lyft"
+
+msgid "Distance before dragging starts"
+msgstr "Vegalengd áður en dráttur hefst"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Skruna með því að hreyfa með miðhnappinn niðri"
+
+msgid "The touchscreen is"
+msgstr "Snertiskjárinn er"
+
+msgid "Pen and tablet"
+msgstr "Penni og teikniborð"
+
+msgid "The pen writes on"
+msgstr "Penninn skrifar á"
+
+msgid "Tablet for the left hand"
+msgstr "Teikniborð fyrir vinstri hönd"
+
+msgid "Pressure for a thick line"
+msgstr "Þrýstingur fyrir þykka línu"
+
+msgid "Light"
+msgstr "Léttur"
+
+msgid "Firm"
+msgstr "Fastur"
+
+msgid "Lower button of the pen"
+msgstr "Neðri hnappur pennans"
+
+msgid "Upper button of the pen"
+msgstr "Efri hnappur pennans"
+
+msgid "Middle click"
+msgstr "Miðsmella"
+
+msgid "The pen moves like a mouse"
+msgstr "Penninn hreyfist eins og mús"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Hraði pennans sem mús"
+
+msgid "Unused at the left"
+msgstr "Ónotað vinstra megin"
+
+msgid "Unused at the top"
+msgstr "Ónotað efst"
+
+msgid "Width in use"
+msgstr "Breidd í notkun"
+
+msgid "Height in use"
+msgstr "Hæð í notkun"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "0 mm í breidd eða hæð nær að enda teikniborðsins."
+
+msgid "Try the pen here"
+msgstr "Prófaðu pennann hér"
+
+msgid "Turn the picture with the computer"
+msgstr "Snúa myndinni með tölvunni"
+
+msgid "Brightness follows the room"
+msgstr "Birtustig fylgir herberginu"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Í dimmu herbergi verður skjárinn dekkri, en aldrei bjartari en þú hefur stillt."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Leyfa þetta Thunderbolt-tæki?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Slíkt tæki getur lesið allt í minninu. Leyfðu aðeins það sem þú treystir."
+
+msgid "Once"
+msgstr "Einu sinni"
+
+msgid "Always"
+msgstr "Alltaf"
+
+msgid "Allowed"
+msgstr "Leyft"
+
+msgid "Nothing was plugged in yet"
+msgstr "Ekkert hefur verið sett í samband enn"
+
+msgid "Printing"
+msgstr "Prentar"
+
+msgid "Waiting to print"
+msgstr "Bíður prentunar"
+
+msgid "The printer has no paper"
+msgstr "Prentarinn er pappírslaus"
+
+msgid "Paper is stuck in the printer"
+msgstr "Pappír er fastur í prentaranum"
+
+msgid "The printer has no ink"
+msgstr "Prentarinn er bleklaus"
+
+msgid "The printer is low on ink"
+msgstr "Lítið blek er eftir í prentaranum"
+
+msgid "The printer is open"
+msgstr "Prentarinn er opinn"
+
+msgid "The printer does not answer"
+msgstr "Prentarinn svarar ekki"
+
+msgid "The printer needs you"
+msgstr "Prentarinn þarfnast þín"
+
+msgid "The printer is paused"
+msgstr "Prentarinn er í bið"
+
+msgid "Graphics cards"
+msgstr "Skjákort"
+
+msgid "Draws the desktop"
+msgstr "Teiknar skjáborðið"
+
+msgid "For games and large programs"
+msgstr "Fyrir leiki og stór forrit"
+
+msgid "Appointments"
+msgstr "Viðburðir"
+
+msgid "New appointment"
+msgstr "Nýr viðburður"
+
+msgid "What is it?"
+msgstr "Hvað er það?"
+
+msgid "All day"
+msgstr "Allan daginn"
+
+msgid "Begins"
+msgstr "Hefst"
+
+msgid "Ends"
+msgstr "Lýkur"
+
+msgid "Nothing planned"
+msgstr "Ekkert á dagskrá"
+
+msgid "Add"
+msgstr "Bæta við"
+
+msgid "Remind me of appointments"
+msgstr "Minna mig á viðburði"
+
+msgid "How long before"
+msgstr "Hve löngu áður"
+
+msgid "Calendars from the web"
+msgstr "Dagatöl af vefnum"
+
+msgid "Address of a calendar"
+msgstr "Vefslóð dagatals"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Lesið einu sinni á klukkustund, en ekki þegar orka er spöruð eða þar sem netið kostar peninga."
+
+msgid "There is no calendar at this address"
+msgstr "Ekkert dagatal er á þessari slóð"
+
+msgid "Folder with calendars"
+msgstr "Mappa með dagatölum"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Skrár sem enda á .ics og eru settar þangað birtast í dagatalinu."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Þetta er annar diskur, svo engu á honum var eytt."
+
+msgid "When not in use"
+msgstr "Þegar hún er ekki í notkun"
+
+msgid "Under a window"
+msgstr "Undir glugga"
+
+msgid "Main screen"
+msgstr "Aðalskjár"
+
+msgid "At the end"
+msgstr "Aftast"
+
+msgid "Size of the bar"
+msgstr "Stærð stikunnar"
+
+msgid "Arrange the bar"
+msgstr "Raða stikunni"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Veldu hluta og færðu hann svo með örvunum eða taktu hann burt."
+
+msgid "Screens with the bar"
+msgstr "Skjáir með stikunni"
+
+msgid "More bars"
+msgstr "Fleiri stikur"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Veldu jaðar til að breyta stiku hans eða bæta við stiku þar."
+
+msgid "Show the bars of"
+msgstr "Sýna stikur á"
+
+msgid "This screen has its own bars"
+msgstr "Þessi skjár hefur eigin stikur"
+
+msgid "Remove this bar"
+msgstr "Fjarlægja þessa stiku"
+
+msgid "As on the first day"
+msgstr "Eins og fyrsta daginn"
+
+msgid "Settings of the bar"
+msgstr "Stillingar stikunnar"
+
+msgid "What goes on now"
+msgstr "Það sem er í gangi núna"
+
+msgid "Network, sound and battery"
+msgstr "Net, hljóð og rafhlaða"
+
+msgid "Line"
+msgstr "Lína"
+
+msgid "Free space"
+msgstr "Autt bil"
+
+msgid "Next month"
+msgstr "Næsti mánuður"
+
+msgid "Previous month"
+msgstr "Fyrri mánuður"
+
+msgid "Play"
+msgstr "Spila"
+
+msgid "Forget this group"
+msgstr "Gleyma þessum hópi"
+
+msgid "Results"
+msgstr "Niðurstöður"
+
+msgid "Your own color"
+msgstr "Eigin litur"
+
+msgid "Go to the bar"
+msgstr "Fara á stikuna"
+
+msgid "Screen reader"
+msgstr "Skjálesari"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Skjálesarinn Orca les upp það sem er á skjánum."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Skjálesarinn er ekki uppsettur enn. Settu upp pakkann „orca“."
+
+msgid "Minimized"
+msgstr "Lágmarkað"
+
+msgid "Extensions"
+msgstr "Viðbætur"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Hver þeirra keyrir í lokuðu rými og fær aðeins það sem þú leyfir. Ef hún bilar heldur skjáborðið áfram."
+
+msgid "It was turned off"
+msgstr "Slökkt var á henni"
+
+msgid "It ended with an error"
+msgstr "Hún hætti með villu"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Hún þarf lokað rými en það er ekki hægt hér"
+
+msgid "It sent too much at once"
+msgstr "Hún sendi of mikið í einu"
+
+msgid "What it said could not be understood"
+msgstr "Ekki var hægt að skilja það sem hún sendi"
+
+msgid "It no longer answered"
+msgstr "Hún svaraði ekki lengur"
+
+msgid "It used too much of the computer"
+msgstr "Hún notaði of mikið af tölvunni"
+
+msgid "Install from a file"
+msgstr "Setja upp úr skrá"
+
+msgid "Install from a folder"
+msgstr "Setja upp úr möppu"
+
+msgid "It asks for"
+msgstr "Hún biður um"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Hún biður um ekkert nema að fá að birtast"
+
+msgid "Use the internet and the home network"
+msgstr "Nota internetið og heimanetið"
+
+msgid "Read the folder"
+msgstr "Lesa möppuna"
+
+msgid "Put texts into the clipboard"
+msgstr "Setja texta á klippispjaldið"
+
+msgid "Start apps and open web pages"
+msgstr "Ræsa forrit og opna vefsíður"
+
+msgid "Show messages"
+msgstr "Sýna tilkynningar"
+
+msgid "See what you type into the search"
+msgstr "Sjá það sem þú slærð inn í leitina"
+
+msgid "Read files that you choose for it"
+msgstr "Lesa skrár sem þú velur fyrir hana"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Vakna oft, sem eyðir rafhlöðunni"
+
+msgid "Things on the desktop"
+msgstr "Hlutir á skjáborðinu"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Dragðu þá þangað sem þú vilt hafa þá. Punktarnir í horninu sýna hvað hver þeirra getur gert."
+
+msgid "Clock"
+msgstr "Klukka"
+
+msgid "Photo frame"
+msgstr "Myndarammi"
+
+msgid "Note"
+msgstr "Minnismiði"
+
+msgid "Calendar"
+msgstr "Dagatal"
+
+msgid "App on the desktop"
+msgstr "Forrit á skjáborðinu"
+
+msgid "Lock in place"
+msgstr "Festa á sínum stað"
+
+msgid "With hands"
+msgstr "Með vísum"
+
+msgid "Choose a folder"
+msgstr "Velja möppu"
+
+msgid "Write something"
+msgstr "Skrifaðu eitthvað"
+
+msgid "Weather"
+msgstr "Veður"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Veðrið í bæ, frá Open-Meteo.com. Sú þjónusta sér bæinn og IP-töluna þína. Hún er ókeypis til einkanota."
+
+msgid "Town"
+msgstr "Bær"
+
+msgid "Degrees Fahrenheit"
+msgstr "Fahrenheit-gráður"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Veldu bæ í stillingum þessarar viðbótar"
+
+msgid "Clear sky"
+msgstr "Heiðskírt"
+
+msgid "Partly cloudy"
+msgstr "Hálfskýjað"
+
+msgid "Cloudy"
+msgstr "Skýjað"
+
+msgid "Fog"
+msgstr "Þoka"
+
+msgid "Rain"
+msgstr "Rigning"
+
+msgid "Snow"
+msgstr "Snjókoma"
+
+msgid "Thunderstorm"
+msgstr "Þrumuveður"
+
+msgid "Wind"
+msgstr "Vindur"
+
+msgid "Humidity"
+msgstr "Raki"
+
+msgid "Breaks"
+msgstr "Hlé"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Minnir þig á að standa upp og líta af skjánum"
+
+msgid "Time between breaks"
+msgstr "Tími milli hléa"
+
+msgid "Time for a break"
+msgstr "Tími fyrir hlé"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Stattu upp, teygðu úr þér og horfðu út í fjarskann."
+
+msgid "I had a break"
+msgstr "Ég tók hlé"
+
+msgid "World time"
+msgstr "Heimstími"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Tíminn í öðrum bæjum. Leitin þekkir hann líka: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Bæir, með kommum á milli"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Nýja útgáfan biður um meira. Slökkt verður á henni þar til þú leyfir það."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Þessi tölva getur ekki búið til lokuð rými og því keyra aðeins viðbætur Plumora. Forritið bubblewrap vantar eða það fær ekki að keyra."
+
+msgid "It was not installed"
+msgstr "Hún var ekki sett upp"
+
+msgid "Allow and turn on"
+msgstr "Leyfa og kveikja"
+
+msgid "Turn off"
+msgstr "Slökkva"
+
+msgid "This link leads out of your visible folders"
+msgstr "Þessi tengill vísar út úr sýnilegu möppunum þínum"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Endurnefndu þessa skrá fyrst. Heiti hennar er skemmt"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Önnur viðbót með þessu heiti er þegar hér. Hún er frá"
+
+msgid "Replace it"
+msgstr "Skipta henni út"
+
+msgid "Lock screen"
+msgstr "Lásskjár"
+
+msgid "Screensaver"
+msgstr "Skjáhvíla"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Hún birtist þegar enginn hefur notað tölvuna um stund. Lykill eða bendillinn lýkur henni."
+
+msgid "Folder with the pictures"
+msgstr "Mappa með myndunum"
+
+msgid "Unlocks without a password within"
+msgstr "Opnast án lykilorðs innan"
+
+msgid "Digits"
+msgstr "Tölustafir"
+
+msgid "Hands"
+msgstr "Vísar"
+
+msgid "Size of the clock"
+msgstr "Stærð klukkunnar"
+
+msgid "Clock with seconds"
+msgstr "Klukka með sekúndum"
+
+msgid "Date below the clock"
+msgstr "Dagsetning undir klukkunni"
+
+msgid "Note for others"
+msgstr "Skilaboð til annarra"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Allir geta lesið þau meðan skjárinn er læstur, til dæmis „Kem aftur klukkan þrjú“."
+
+msgid "Blurred wallpaper"
+msgstr "Óskýrt veggfóður"
+
+msgid "What plays, with its buttons"
+msgstr "Það sem er í spilun, með hnöppum"
+
+msgid "How many messages have come"
+msgstr "Hve margar tilkynningar hafa borist"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Hnappar til að svæfa og slökkva"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Nota eldri lásskjáinn (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Skjárinn er ekki læstur"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Enginn lásskjár gat ræst. Skráðu þig út áður en þú ferð frá tölvunni."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Þessi aðgangur er útrunninn. Spurðu þann sem sér um tölvuna."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Ekki er hægt að athuga lykilorðið núna. Reyndu aftur."
+
+msgid "Switch person"
+msgstr "Skipta um notanda"
+
+msgid "Press again"
+msgstr "Ýttu aftur"
+
+msgid "Mute"
+msgstr "Þagga"
+
+msgid "Shuffle"
+msgstr "Stokka"
+
+msgid "Repeat"
+msgstr "Endurtaka"
+
+msgid "The screen is unlocked"
+msgstr "Skjárinn er ólæstur"
+
+msgid "It did not work: {}"
+msgstr "Það tókst ekki: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Þetta þarf allt Undora OS, pakkann „undora“. Hér er aðeins skjáborð þess uppsett."
+
+msgid "Install"
+msgstr "Setja upp"
+
+msgid "Installing {} …"
+msgstr "Set upp {} …"
+
+msgid "{} is ready"
+msgstr "{} er tilbúið"
+
+msgid "There is no network"
+msgstr "Ekkert net er til staðar"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Veldu textann fyrst og ýttu svo aftur á lyklana"
+
+msgid "Text copied"
+msgstr "Texti afritaður"
+
+msgid "Nothing was copied yet"
+msgstr "Ekkert hefur verið afritað enn"
+
+msgid "No text was found there"
+msgstr "Enginn texti fannst þar"
+
+msgid "Color copied"
+msgstr "Litur afritaður"
+
+msgid "Picture saved and copied"
+msgstr "Mynd vistuð og afrituð"
+
+msgid "Recording saved"
+msgstr "Upptaka vistuð"
+
+msgid "Send to a phone"
+msgstr "Senda í síma"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Skannaðu þetta með myndavél símans"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Bæði tækin verða að vera á sama neti. Þetta virkar einu sinni, í 10 mínútur."
+
+msgid "“{}” was sent"
+msgstr "„{}“ var sent"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "„{}“ er forrit fyrir Windows. Undora getur opnað mörg þeirra með Wine, sem þarf um 1 GB.\n\nOpnaðu aðeins forrit frá fólki sem þú treystir."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "Til að slá inn á {} þarf eitt forrit í viðbót. Setja það upp?"
+
+msgid "Undora tools"
+msgstr "Verkfæri Undora"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Veldu nýtt lykilorð. Eftir það biður kerfið um það gamla."
+
+msgid "The password is changed"
+msgstr "Lykilorðinu hefur verið breytt"
+
+msgid "The same again"
+msgstr "Sama aftur"
+
+msgid "The two passwords are not the same"
+msgstr "Lykilorðin tvö eru ekki eins"
+
+msgid "Continue"
+msgstr "Halda áfram"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Engin tenging er við internetið. Tengdu tölvuna og reyndu svo aftur."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Diskurinn er fullur. Eyddu skrám sem þú þarft ekki lengur og reyndu svo aftur."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Önnur uppsetning eða uppfærsla er enn í gangi. Reyndu aftur eftir nokkrar mínútur."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Ekki var hægt að lesa eða skrifa á diskinn. Tengdu hann aftur og reyndu svo einu sinni enn."
+
+msgid "What the system says"
+msgstr "Það sem kerfið segir"
+
+msgid "Choose a password first"
+msgstr "Veldu fyrst lykilorð"
+
+msgid "A picture that is there already"
+msgstr "Mynd sem er þegar til"
+
+msgid "Take one with the camera"
+msgstr "Taka mynd með myndavélinni"
+
+msgid "Look into the camera…"
+msgstr "Horfðu í myndavélina…"
+
+msgid "Once more"
+msgstr "Einu sinni enn"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "Skjálesarinn „Orca“ les upphátt það sem er á skjánum. Hann er ekki uppsettur enn. Setja hann upp?"
