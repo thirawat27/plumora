@@ -67,6 +67,7 @@ Name[be]=Прынтары
 Name[am]=አታሚዎች
 Name[ast]=Impresores
 Name[br]=Moullerezioù
+Name[ckb]=چاپکەرەکان
 Name[af]=Drukkers
 Icon=printer
 Exec=system-config-printer

@@ -67,6 +67,7 @@ Name[be]=Дыспетчар задач
 Name[am]=ተግባር አስተዳዳሪ
 Name[ast]=Xestor de xeres
 Name[br]=Merour Trevelloù
+Name[ckb]=بەڕێوەبەری کارەکان
 Name[af]=Taakbestuurder
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

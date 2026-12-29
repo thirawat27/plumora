@@ -67,6 +67,7 @@ Name[be]=Гук
 Name[am]=ድምፅ
 Name[ast]=Soníu
 Name[br]=Son
+Name[ckb]=دەنگ
 Name[af]=Klank
 Icon=multimedia-volume-control
 Exec=pavucontrol

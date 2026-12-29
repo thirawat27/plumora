@@ -67,6 +67,7 @@ Name[be]=Сетка
 Name[am]=አውታረ መረብ
 Name[ast]=Rede
 Name[br]=Rouedad
+Name[ckb]=تۆڕ
 Name[af]=Netwerk
 Icon=preferences-system-network
 Exec=nm-connection-editor

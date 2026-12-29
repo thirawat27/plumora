@@ -67,6 +67,7 @@ Name[be]=Тэкставы рэдактар
 Name[am]=የጽሑፍ አርታዒ
 Name[ast]=Editor de testu
 Name[br]=Aozer Testennoù
+Name[ckb]=دەستکاریکەری دەق
 Name[af]=Teksredigeerder
 Icon=org.xfce.mousepad
 Exec=mousepad
