@@ -119,7 +119,7 @@ fn touchpad(words: &[String]) -> Option<Vec<String>> {
 
 impl Shell {
     pub fn show_level(&mut self, kind: &str, value: &str, muted: &str) {
-        let Ok(value) = value.parse::<f32>() else { return };
+        let Some(value) = value.parse().ok().filter(|value: &f32| value.is_finite()) else { return };
         if kind == "touchpad" {
             return self.touchpad_is(value > 0.0);
         }

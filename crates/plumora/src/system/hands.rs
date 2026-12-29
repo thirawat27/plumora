@@ -31,6 +31,11 @@ pub const FLASHES: [(&str, Label); 3] = [
     ("screen", Label::Say(Word::FlashScreen)),
 ];
 
+/// Between -1 and 1. The word "nan" is a number for Rust, and stays one between any two others.
+fn read_speed(value: &str) -> f32 {
+    value.parse().ok().filter(|speed: &f32| speed.is_finite()).unwrap_or(0.0).clamp(-1.0, 1.0)
+}
+
 settings! {
     /// How the mouse, the touchpad and the keyboard behave.
     #[derive(Clone, Debug, PartialEq)]
@@ -39,7 +44,7 @@ settings! {
     /// From -1 to 1.
     speed: f32 = 0.0 => "speed",
         own(
-            |all, value| all.speed = value.parse().unwrap_or(0.0_f32).clamp(-1.0, 1.0),
+            |all, value| all.speed = read_speed(value),
             |all| format!("{:.2}", all.speed)
         ),
         Word::PointerSpeed, Act::Speed, [First(Page::Mouse)], Then::Hands;
@@ -96,7 +101,7 @@ settings! {
         Word::PadAlone, Act::PadAlone, [First(Page::Touchpad)], Then::Hands;
     pad_speed: f32 = 0.0 => "touchpad-speed",
         own(
-            |all, value| all.pad_speed = value.parse().unwrap_or(0.0_f32).clamp(-1.0, 1.0),
+            |all, value| all.pad_speed = read_speed(value),
             |all| format!("{:.2}", all.pad_speed)
         ),
         Word::PadSpeed, Act::PadSpeed, [First(Page::Touchpad)], Then::Hands;
@@ -697,5 +702,13 @@ mod tests {
             ara             Arabic\n  custom          A user-defined custom Layout\n\n! variant\n  chr us: Cherokee\n";
         let names = [("ara", "Arabic"), ("us", "English (US)")];
         assert_eq!(read_layouts(text), names.map(|(a, b)| (a.to_string(), b.to_string())));
+    }
+
+    #[test]
+    fn a_speed_that_is_no_number_is_none() {
+        for name in ["speed", "touchpad-speed"] {
+            assert!(crate::setting::with(INPUT, &Hands::default(), name, "nan").is_none(), "{name}");
+            assert_eq!(Hands::from_text(&format!("{name}=nan\n")), Hands::default(), "{name}");
+        }
     }
 }
