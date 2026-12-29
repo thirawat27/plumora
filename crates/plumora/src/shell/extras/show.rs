@@ -548,86 +548,9 @@ impl Shell {
                 };
                 self.write(ui, inner, text, long_style(*is_bold), color);
             }
-            Line::Value { icon, text, note } => {
-                let large = TextStyle::new(30.0).weight(Weight::Bold).max_lines(1);
-                let wide = width_of(ui, text, &large, place.width() - 60.0);
-                let sign = if icon.is_empty() { 0.0 } else { 50.0 };
-                let left = place.min.x + (place.width() - wide - sign) / 2.0;
-                let high = if note.is_empty() { place.height() } else { 44.0 };
-                let icon_place = rect(left, place.min.y + high / 2.0 - 19.0, 38.0, 38.0);
-                self.show_extra_sign(ui, id, self.turn(place, icon_place), icon, accent);
-                let line = self.turn(place, rect(left + sign, place.min.y, wide, high));
-                write(ui, line, text, large, color, 0.5);
-                let line = rect(place.min.x, place.min.y + 46.0, place.width(), 20.0);
-                write(ui, line, note, TextStyle::new(13.0).max_lines(1), quiet, 0.5);
-            }
-            Line::Item { id: own, icon, title, text, end, on } => {
-                if !own.is_empty() {
-                    let r = spot(ui, ("item", name), place, *on);
-                    named(ui, &r, &[&title[..], text, end].join(" "));
-                    if r.clicked {
-                        events.push((own.clone(), None));
-                    }
-                } else if *on {
-                    ui.painter().fill(place, 10.0, self.tint());
-                }
-                let mut left = place.min.x + 10.0;
-                if !icon.is_empty() {
-                    let sign = rect(left, place.center().y - 11.0, 22.0, 22.0);
-                    self.show_extra_sign(ui, id, self.turn(place, sign), icon, color);
-                    left += 34.0;
-                }
-                let small = TextStyle::new(12.0).max_lines(1);
-                let wide = if end.is_empty() { 0.0 } else { width_of(ui, end, &usual, place.width() * 0.45) };
-                let line = rect(place.max.x - 10.0 - wide, place.min.y, wide, place.height());
-                write(
-                    ui,
-                    self.turn(place, line),
-                    end,
-                    usual,
-                    if title.is_empty() { color } else { quiet },
-                    0.5,
-                );
-                let room = place.max.x - 18.0 - wide - left;
-                let line = |top: f32, high: f32| self.turn(place, rect(left, place.min.y + top, room, high));
-                if text.is_empty() || title.is_empty() {
-                    let text = if title.is_empty() { text } else { title };
-                    self.write(ui, line(0.0, place.height()), text, usual, color);
-                } else {
-                    self.write(ui, line(5.0, 19.0), title, usual, color);
-                    self.write(ui, line(24.0, 18.0), text, small, quiet);
-                }
-            }
-            Line::Buttons(buttons) => {
-                let part = (place.width() + 6.0) / buttons.len().max(1) as f32 - 6.0;
-                let needs: Vec<f32> = buttons.iter().map(|button| need_of(ui, button)).collect();
-                let mut left = place.min.x;
-                for (index, (button, width)) in buttons.iter().zip(share_width(&needs, part)).enumerate() {
-                    let own = self.turn(place, rect(left, place.min.y, width, place.height()));
-                    left += width + 6.0;
-                    let (r, ink) = tile(ui, ("button", name, index), own, button.strong);
-                    let text = need_of(ui, button) - 24.0;
-                    let sign = if button.icon.is_empty() { 0.0 } else { 18.0 };
-                    let gap = if sign > 0.0 && !button.text.is_empty() { 8.0 } else { 0.0 };
-                    let start = own.min.x + ((width - text) / 2.0).max(8.0);
-                    let place = self.turn(own, rect(start, own.center().y - 9.0, sign, sign));
-                    self.show_extra_sign(ui, id, place, &button.icon, ink);
-                    let room = own.max.x - 6.0 - (start + sign + gap);
-                    let line = rect(start + sign + gap, own.min.y, room, own.height());
-                    self.label(
-                        ui,
-                        self.turn(own, line),
-                        &button.text,
-                        TextStyle::new(13.0).max_lines(1),
-                        ink,
-                    );
-                    let words = if button.text.is_empty() { &button.icon } else { &button.text };
-                    named(ui, &r, words);
-                    if r.clicked {
-                        events.push((button.id.clone(), None));
-                    }
-                }
-            }
+            Line::Value { icon, text, note } => self.show_large_value(ui, place, id, (icon, text, note)),
+            Line::Item { .. } => self.show_item(ui, place, id, row, name, events),
+            Line::Buttons(buttons) => self.show_button_row(ui, place, id, buttons, name, events),
             Line::Switch { id: own, text, on } => {
                 let r = spot(ui, ("switch", name), place, false);
                 let line = rect(place.min.x + 10.0, place.min.y, place.width() - 74.0, place.height());
@@ -711,6 +634,91 @@ impl Shell {
             }
             Line::List(_) => {}
         }
+    }
+
+    /// A line with a sign, two texts and something at its end, which can be a button as a whole.
+    fn show_item(&mut self, ui: &mut Ui, place: Rect, id: &str, row: &Line, name: &str, events: &mut Events) {
+        let Line::Item { id: own, icon, title, text, end, on } = row else { return };
+        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
+        let usual = TextStyle::new(13.5).max_lines(1);
+        if !own.is_empty() {
+            let r = spot(ui, ("item", name), place, *on);
+            named(ui, &r, &[&title[..], text, end].join(" "));
+            if r.clicked {
+                events.push((own.clone(), None));
+            }
+        } else if *on {
+            ui.painter().fill(place, 10.0, self.tint());
+        }
+        let mut left = place.min.x + 10.0;
+        if !icon.is_empty() {
+            let sign = rect(left, place.center().y - 11.0, 22.0, 22.0);
+            self.show_extra_sign(ui, id, self.turn(place, sign), icon, color);
+            left += 34.0;
+        }
+        let small = TextStyle::new(12.0).max_lines(1);
+        let wide = if end.is_empty() { 0.0 } else { width_of(ui, end, &usual, place.width() * 0.45) };
+        let line = rect(place.max.x - 10.0 - wide, place.min.y, wide, place.height());
+        write(ui, self.turn(place, line), end, usual, if title.is_empty() { color } else { quiet }, 0.5);
+        let room = place.max.x - 18.0 - wide - left;
+        let line = |top: f32, high: f32| self.turn(place, rect(left, place.min.y + top, room, high));
+        if text.is_empty() || title.is_empty() {
+            let text = if title.is_empty() { text } else { title };
+            self.write(ui, line(0.0, place.height()), text, usual, color);
+        } else {
+            self.write(ui, line(5.0, 19.0), title, usual, color);
+            self.write(ui, line(24.0, 18.0), text, small, quiet);
+        }
+    }
+
+    /// Buttons beside each other, each as wide as it needs to be if there is room.
+    fn show_button_row(
+        &mut self,
+        ui: &mut Ui,
+        place: Rect,
+        id: &str,
+        buttons: &[Button],
+        name: &str,
+        events: &mut Events,
+    ) {
+        let part = (place.width() + 6.0) / buttons.len().max(1) as f32 - 6.0;
+        let needs: Vec<f32> = buttons.iter().map(|button| need_of(ui, button)).collect();
+        let mut left = place.min.x;
+        for (index, (button, width)) in buttons.iter().zip(share_width(&needs, part)).enumerate() {
+            let own = self.turn(place, rect(left, place.min.y, width, place.height()));
+            left += width + 6.0;
+            let (r, ink) = tile(ui, ("button", name, index), own, button.strong);
+            let text = need_of(ui, button) - 24.0;
+            let sign = if button.icon.is_empty() { 0.0 } else { 18.0 };
+            let gap = if sign > 0.0 && !button.text.is_empty() { 8.0 } else { 0.0 };
+            let start = own.min.x + ((width - text) / 2.0).max(8.0);
+            let place = self.turn(own, rect(start, own.center().y - 9.0, sign, sign));
+            self.show_extra_sign(ui, id, place, &button.icon, ink);
+            let room = own.max.x - 6.0 - (start + sign + gap);
+            let line = rect(start + sign + gap, own.min.y, room, own.height());
+            self.label(ui, self.turn(own, line), &button.text, TextStyle::new(13.0).max_lines(1), ink);
+            let words = if button.text.is_empty() { &button.icon } else { &button.text };
+            named(ui, &r, words);
+            if r.clicked {
+                events.push((button.id.clone(), None));
+            }
+        }
+    }
+
+    /// One large number or word in the middle, with a sign before it and a note below.
+    fn show_large_value(&self, ui: &mut Ui, place: Rect, id: &str, (icon, text, note): (&str, &str, &str)) {
+        let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
+        let large = TextStyle::new(30.0).weight(Weight::Bold).max_lines(1);
+        let wide = width_of(ui, text, &large, place.width() - 60.0);
+        let sign = if icon.is_empty() { 0.0 } else { 50.0 };
+        let left = place.min.x + (place.width() - wide - sign) / 2.0;
+        let high = if note.is_empty() { place.height() } else { 44.0 };
+        let icon_place = rect(left, place.min.y + high / 2.0 - 19.0, 38.0, 38.0);
+        self.show_extra_sign(ui, id, self.turn(place, icon_place), icon, accent);
+        let line = self.turn(place, rect(left + sign, place.min.y, wide, high));
+        write(ui, line, text, large, color, 0.5);
+        let line = rect(place.min.x, place.min.y + 46.0, place.width(), 20.0);
+        write(ui, line, note, TextStyle::new(13.0).max_lines(1), quiet, 0.5);
     }
 }
 
