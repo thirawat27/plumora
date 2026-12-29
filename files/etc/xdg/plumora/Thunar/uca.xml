@@ -84,6 +84,7 @@
 	<name xml:lang="ky">Бул жерде терминал ачуу</name>
 	<name xml:lang="af">Maak ’n terminaal hier oop</name>
 	<name xml:lang="fy">Hjir in terminal iepenje</name>
+	<name xml:lang="mt">Iftaħ terminal hawn</name>
 	<name xml:lang="eo">Malfermi terminalon ĉi tie</name>
 	<unique-id>undora-terminal</unique-id>
 	<command>plumora program terminal %f</command>
@@ -177,6 +178,7 @@
 	<name xml:lang="ky">Мурунку версиялар</name>
 	<name xml:lang="af">Vroeëre weergawes</name>
 	<name xml:lang="fy">Eardere ferzjes</name>
+	<name xml:lang="mt">Verżjonijiet preċedenti</name>
 	<name xml:lang="eo">Pli fruaj versioj</name>
 	<unique-id>undora-versions</unique-id>
 	<command>undora files versions %f</command>
@@ -274,6 +276,7 @@
 	<name xml:lang="ky">Телефонго жөнөтүү</name>
 	<name xml:lang="af">Stuur na ’n foon</name>
 	<name xml:lang="fy">Nei in tillefoan stjoere</name>
+	<name xml:lang="mt">Ibgħat lil telefown</name>
 	<name xml:lang="eo">Sendi al telefono</name>
 	<unique-id>undora-send</unique-id>
 	<command>undora send %F</command>

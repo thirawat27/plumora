@@ -82,6 +82,7 @@ Name[ckb]=فرۆشگا
 Name[ky]=Дүкөн
 Name[af]=Winkel
 Name[fy]=Winkel
+Name[mt]=Ħanut
 Name[eo]=Programejo
 Icon=org.gnome.Software
 Exec=gnome-software

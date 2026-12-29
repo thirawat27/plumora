@@ -82,6 +82,7 @@ Name[ckb]=بەڕێوەبەری کارەکان
 Name[ky]=Тапшырма башкаргыч
 Name[af]=Taakbestuurder
 Name[fy]=Taakbehear
+Name[mt]=Maniġer tat-Tasks
 Name[eo]=Taskadministrilo
 Icon=org.xfce.taskmanager
 Exec=xfce4-taskmanager

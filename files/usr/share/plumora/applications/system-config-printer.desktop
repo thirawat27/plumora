@@ -82,6 +82,7 @@ Name[ckb]=چاپکەرەکان
 Name[ky]=Принтерлер
 Name[af]=Drukkers
 Name[fy]=Printers
+Name[mt]=Printers
 Name[eo]=Printiloj
 Icon=printer
 Exec=system-config-printer

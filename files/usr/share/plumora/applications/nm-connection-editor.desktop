@@ -82,6 +82,7 @@ Name[ckb]=تۆڕ
 Name[ky]=Тармак
 Name[af]=Netwerk
 Name[fy]=Netwurk
+Name[mt]=Netwerk
 Name[eo]=Reto
 Icon=preferences-system-network
 Exec=nm-connection-editor

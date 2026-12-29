@@ -82,6 +82,7 @@ Name[ckb]=ئامێرەکانی Bluetooth
 Name[ky]=Bluetooth түзмөктөрү
 Name[af]=Bluetooth-toestelle
 Name[fy]=Bluetooth-apparaten
+Name[mt]=Apparati Bluetooth
 Name[eo]=Bluetooth-aparatoj
 Icon=blueman
 Exec=blueman-manager

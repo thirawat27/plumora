@@ -82,6 +82,7 @@ Name[ckb]=دەستکاریکەری دەق
 Name[ky]=Текст түзөткүч
 Name[af]=Teksredigeerder
 Name[fy]=Tekstbewurker
+Name[mt]=Editur tat-Test
 Name[eo]=Tekstredaktilo
 Icon=org.xfce.mousepad
 Exec=mousepad
