@@ -1,7 +1,7 @@
 //! The appointments in the calendar of the panel, and what reminds of them.
 
 use super::*;
-use crate::agenda::{self, Agenda, Draft, Entry, day_of};
+use crate::agenda::{self, Agenda, Draft, Entry, Outcome, Server, day_of};
 use crate::bus::Notice;
 use crate::system::asking;
 
@@ -41,16 +41,27 @@ pub struct Plans {
     /// The own one that goes away after another click.
     leaving: Option<String>,
     pub(super) addresses: Vec<String>,
+    pub(super) server: Option<Server>,
 }
 
 /// An appointment that somebody writes.
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Form {
     title: String,
     all_day: bool,
     times: [String; 2],
     /// Whether the first field has had the keyboard.
     is_there: bool,
+    /// The one that is changed, if it is not a new one.
+    before: Option<Entry>,
+    trouble: Option<Trouble>,
+}
+
+/// Why a form is still there after somebody has said that it is good.
+#[derive(Clone, Copy, PartialEq)]
+enum Trouble {
+    NotSent,
+    ChangedElsewhere,
 }
 
 /// The clock here, in seconds.
@@ -125,11 +136,11 @@ impl Shell {
             // The days of an open one can belong to the next month at midnight.
             let shown = agenda.entries(first * DAY, (first + 32) * DAY);
             let coming = agenda.entries(now - LATE, now + AHEAD);
-            (agenda, shown, coming, agenda::addresses())
+            (agenda, shown, coming, agenda::addresses(), agenda::server::server())
         };
-        self.worker.ask("agenda", work, move |shell, (agenda, shown, coming, addresses)| {
+        self.worker.ask("agenda", work, move |shell, (agenda, shown, coming, addresses, server)| {
             let plans = &mut shell.plans;
-            (plans.agenda, plans.coming, plans.addresses) = (agenda, coming, addresses);
+            (plans.agenda, plans.coming, plans.addresses, plans.server) = (agenda, coming, addresses, server);
             plans.month = Some(((year, month), shown));
         });
     }
@@ -141,7 +152,8 @@ impl Shell {
             // A clock that was wrong can say that this is years away.
             due.duration_since(SystemTime::now()).is_ok_and(|rest| rest > HOUR) || due <= SystemTime::now()
         });
-        if self.plans.addresses.is_empty() || is_low || !is_due || self.worker.is_busy("calendars") {
+        let has_none = self.plans.addresses.is_empty() && self.plans.server.is_none();
+        if has_none || is_low || !is_due || self.worker.is_busy("calendars") {
             return;
         }
         let work = || computer::power() != Some(Power::Saver) && agenda::renew();
@@ -277,7 +289,9 @@ impl Shell {
     pub(super) fn show_open_day(&mut self, ui: &mut Ui, area: Rect, day: i64) {
         let color = ui.surface.text();
         let is_back = self.back_button(ui, area);
+        let is_change = self.plans.form.as_ref().is_some_and(|form| form.before.is_some());
         let date = Now::at(day * DAY).date(dates::FULL, &self.language);
+        let date = if is_change { self.name(Word::ChangeAppointment) } else { date };
         let title = self.turn(area, rect(area.min.x + 38.0, area.min.y, area.width() - 80.0, 32.0));
         let bold = TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
         self.label(ui, title, &date, bold, color);
@@ -310,7 +324,7 @@ impl Shell {
             let place = rect(list.min.x, list.min.y, list.width(), list.height().min(120.0));
             return write(ui, place, self.say(Word::NothingPlanned), TextStyle::new(13.0), quiet, 0.5);
         }
-        let mut gone = None;
+        let (mut gone, mut chosen) = (None, None);
         ui.at(Id::new("day"), list, |ui| {
             roll(ui, &Scroll::vertical(), list.height(), |ui| {
                 let high = ROW * all.len() as f32;
@@ -321,6 +335,17 @@ impl Shell {
                     let row = rect(place.min.x, top, place.width() - beside, ROW - 6.0);
                     let (ground, accent) = (ui.surface.fill().fade(0.6), ui.ctx.theme.accent);
                     ui.painter().fill(row, 10.0, ground);
+                    if self.can_change(entry, day) {
+                        // The button for its end stands beside it.
+                        let wide = row.width() - if entry.own.is_some() { 104.0 } else { 0.0 };
+                        let place = self.turn(row, rect(row.min.x, row.min.y, wide, row.height()));
+                        let r = spot(ui, ("change", index), place, false);
+                        let title = self.title_of(entry);
+                        named(ui, &r, &format!("{}: {title}", self.say(Word::ChangeAppointment)));
+                        if r.clicked {
+                            chosen = Some(entry.clone());
+                        }
+                    }
                     let line =
                         self.turn(row, rect(row.min.x + 8.0, row.min.y + 8.0, 3.0, row.height() - 16.0));
                     ui.painter().fill(line, 1.5, accent);
@@ -341,6 +366,9 @@ impl Shell {
                 }
             });
         });
+        if let Some(entry) = chosen {
+            self.plans.form = Some(self.form_of(entry));
+        }
         if let Some(uid) = gone {
             self.change_agenda(move || agenda::delete(&uid));
         }
@@ -376,6 +404,63 @@ impl Shell {
             }
             shell.read_agenda();
         });
+    }
+
+    /// The form has one day and no more.
+    fn can_change(&self, entry: &Entry, day: i64) -> bool {
+        let first = day * DAY;
+        let is_of_day = if entry.all_day {
+            (entry.start, entry.end) == (first, first + DAY)
+        } else {
+            entry.start >= first && entry.start < first + DAY && entry.end < entry.start + DAY
+        };
+        entry.can_change && is_of_day
+    }
+
+    fn form_of(&self, entry: Entry) -> Form {
+        let half_days = self.style.half_days;
+        let times = if entry.all_day { [9 * 3600, 10 * 3600] } else { [entry.start, entry.end] };
+        let times = times.map(|time| Now::at(time).time(half_days));
+        Form {
+            title: entry.title.clone(),
+            all_day: entry.all_day,
+            times,
+            before: Some(entry),
+            ..Default::default()
+        }
+    }
+
+    /// Writes what the form says. It stays there until that has worked: nobody writes the same thing twice.
+    fn keep_form(&mut self, form: Form, draft: Draft, anew: bool) {
+        let before = form.before.clone();
+        self.plans.form = Some(Form { trouble: None, ..form });
+        let work = move || match before {
+            Some(before) => agenda::change(&before, &draft, anew),
+            None => agenda::add(&draft).map(|()| Outcome::Done),
+        };
+        self.worker.change("keep appointment", work, |shell, done| {
+            let trouble = match done {
+                Ok(Outcome::Done) => None,
+                Ok(Outcome::ChangedElsewhere) => Some(Trouble::ChangedElsewhere),
+                Err(error) => {
+                    eprintln!("the appointment is not kept: {error}");
+                    Some(Trouble::NotSent)
+                }
+            };
+            match (trouble, &mut shell.plans.form) {
+                (None, form) => *form = None,
+                (Some(trouble), Some(form)) => form.trouble = Some(trouble),
+                // Somebody has left the form, and does not want it any more.
+                (Some(_), None) => {}
+            }
+            shell.read_agenda();
+        });
+    }
+
+    /// The person leaves an own change for that of somebody else.
+    fn take_other(&mut self, form: &Form) {
+        let Some(source) = form.before.as_ref().and_then(|entry| entry.source.clone()) else { return };
+        self.change_agenda(move || agenda::server::take_other(&source));
     }
 
     /// Empty, at the next full hour of a day that begins with work.
@@ -430,8 +515,32 @@ impl Shell {
         is_done |= r.clicked;
         let style = TextStyle::new(13.5).weight(Weight::Bold).max_lines(1);
         label(ui, place.shrink(4.0), self.say(Word::Save), style, ink, 0.5);
-        match draft.filter(|_| is_done) {
-            Some(draft) => self.change_agenda(move || agenda::add(&draft)),
+        let is_busy = self.worker.is_busy("keep appointment");
+        let below = rect(area.min.x, place.max.y + 10.0, area.width(), 40.0);
+        if let Some(trouble) = form.trouble.filter(|_| !is_busy) {
+            let word = match trouble {
+                Trouble::NotSent => Word::NotSent,
+                Trouble::ChangedElsewhere => Word::ChangedElsewhere,
+            };
+            let danger = ui.ctx.theme.danger;
+            self.write(ui, below, self.say(word), TextStyle::new(12.5).max_lines(2), danger);
+        }
+        if form.trouble == Some(Trouble::ChangedElsewhere) && !is_busy {
+            let row = rect(area.min.x, below.max.y + 6.0, area.width(), 36.0);
+            let ways = [(self.name(Word::KeepMine), false), (self.name(Word::KeepOther), false)];
+            match self.one_of(ui, row, "whose", &ways) {
+                Some(0) if draft.is_some() => {
+                    if let Some(draft) = draft {
+                        self.keep_form(form, draft, true);
+                    }
+                }
+                Some(1) => self.take_other(&form),
+                _ => self.plans.form = Some(form),
+            }
+            return;
+        }
+        match draft.filter(|_| is_done && !is_busy) {
+            Some(draft) => self.keep_form(form, draft, false),
             None => self.plans.form = Some(form),
         }
     }
@@ -527,7 +636,7 @@ mod tests {
     }
 
     fn entry(start: i64, end: i64, all_day: bool) -> Entry {
-        Entry { title: String::new(), place: String::new(), start, end, all_day, own: None }
+        Entry { start, end, all_day, ..Default::default() }
     }
 
     #[test]
