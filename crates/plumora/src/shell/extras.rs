@@ -600,7 +600,9 @@ impl Shell {
                     self.send_message(&name, if title.is_empty() { &name } else { &title }, &text);
                 }
             }
-            Said::Copy(text) if may_copy && is_asked => copy(text),
+            Said::Copy(text) if may_copy && is_asked => {
+                self.worker.change("copy", move || copy_text(&text), |_, _| {});
+            }
             Said::Open(address) if may_start && is_asked => run(&["xdg-open", &address]),
             Said::Start(program) if may_start && is_asked => {
                 if let Some(app) = self.apps.iter().find(|app| app.id == program).cloned() {
@@ -993,24 +995,6 @@ fn next_update(seconds: u32) -> Option<Instant> {
         _ => Duration::from_secs(every - past.as_secs() % every) + Duration::from_millis(50),
     };
     Some(Instant::now() + wait)
-}
-
-/// The words are not on a command line, which others could read.
-fn copy(text: String) {
-    std::thread::spawn(move || {
-        use std::io::Write;
-        let mut order = std::process::Command::new("wl-copy");
-        let order = order.args(["--type", "text/plain;charset=utf-8"]).stdin(std::process::Stdio::piped());
-        let done = order.spawn().and_then(|mut child| {
-            if let Some(mut input) = child.stdin.take() {
-                input.write_all(text.as_bytes())?;
-            }
-            child.wait()
-        });
-        if let Err(error) = done {
-            eprintln!("wl-copy: {error}");
-        }
-    });
 }
 
 fn is_picture(name: &str) -> bool {

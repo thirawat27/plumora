@@ -112,11 +112,7 @@ fn draw(path: &Path, new: &Path) -> Result<(), Box<dyn std::error::Error>> {
          <image width=\"{size}\" height=\"{size}\" href=\"{}\"/></svg>",
         data_of(path)?
     );
-    let mut child = command.stdin(std::process::Stdio::piped()).spawn()?;
-    let written =
-        std::io::Write::write_all(&mut child.stdin.take().ok_or("it does not listen")?, drawing.as_bytes());
-    let status = child.wait()?;
-    written?;
+    let status = crate::shell::feed(&mut command, drawing.as_bytes())?;
     status.success().then_some(()).ok_or("it cannot be drawn".into())
 }
 

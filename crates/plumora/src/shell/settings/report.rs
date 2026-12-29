@@ -4,8 +4,6 @@
 use super::facts::processor;
 use super::pages::gigabytes;
 use super::*;
-use std::io::Write;
-use std::process::{Command, Stdio};
 
 /// Settings that are more than a choice can hold anything: a note, a command, the path of a picture. Only of these
 /// it is known that they name nobody.
@@ -29,26 +27,8 @@ const KNOWN: [&str; 14] = [
 impl Shell {
     pub(super) fn copy_report(&mut self) {
         let (style, language) = (self.style.clone(), self.language.locale().to_string());
-        let work = move || copy(&report(&style, &language));
+        let work = move || copy_text(&report(&style, &language));
         self.worker.ask("report", work, |shell, done| shell.settings.reported = done);
-    }
-}
-
-/// It goes through the input: everybody can read the words of a command.
-fn copy(text: &str) -> bool {
-    let child = Command::new("wl-copy").args(["--type", "text/plain"]).stdin(Stdio::piped()).spawn();
-    let done = child.and_then(|mut child| {
-        if let Some(mut to) = child.stdin.take() {
-            to.write_all(text.as_bytes())?;
-        }
-        child.wait()
-    });
-    match done {
-        Ok(status) => status.success(),
-        Err(error) => {
-            eprintln!("the report cannot be copied: wl-copy: {error}");
-            false
-        }
     }
 }
 

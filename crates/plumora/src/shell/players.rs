@@ -5,7 +5,6 @@ use super::media::{PLACE, PLAYER, Player, START, file_path};
 use super::*;
 use crate::dbus::{Connection, MessageIterator};
 use serde_json::Value;
-use std::io::Write;
 use std::process::{Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -473,15 +472,9 @@ fn small_cover(file: &Path) -> Option<PathBuf> {
     (file, about.modified().ok()).hash(&mut key);
     let folder = PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?);
     let picture = folder.join(format!("{COVERS}{:016x}.png", key.finish()));
-    let mut child = Command::new("rsvg-convert")
-        .arg("--unlimited")
-        .stdin(Stdio::piped())
-        .stdout(std::fs::File::create(&picture).ok()?)
-        .stderr(Stdio::null())
-        .spawn()
-        .ok()?;
-    let is_written = child.stdin.take().is_some_and(|mut to| to.write_all(drawing.as_bytes()).is_ok());
-    if child.wait().is_ok_and(|status| status.success()) && is_written {
+    let mut program = Command::new("rsvg-convert");
+    program.arg("--unlimited").stdout(std::fs::File::create(&picture).ok()?).stderr(Stdio::null());
+    if paper::feed(&mut program, drawing.as_bytes()).is_ok_and(|status| status.success()) {
         return Some(picture);
     }
     _ = std::fs::remove_file(picture);

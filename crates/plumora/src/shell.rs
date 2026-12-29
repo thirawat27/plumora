@@ -94,7 +94,10 @@ use messages::*;
 use motion::{faded, lively, panel, presence, room};
 pub use overview::Space;
 pub use paper::Output;
-pub use paper::{Painted, Paper, convert, is_bright, is_bright_behind, is_bright_below_icons};
+use paper::copy_text;
+pub use paper::{
+    Painted, Paper, careful_drawer, convert, feed, is_bright, is_bright_behind, is_bright_below_icons,
+};
 use parts::*;
 pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;

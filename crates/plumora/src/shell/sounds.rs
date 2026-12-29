@@ -5,7 +5,7 @@ use super::*;
 use crate::system::pipes::{self, Ear, LOUDEST, Program, Sounds, Way, as_loud};
 use crate::system::plugged;
 use crate::worker::Teller;
-use std::io::{Read, Write};
+use std::io::Read;
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
@@ -230,19 +230,10 @@ impl Shell {
         let (target, channel) = (way.serial.to_string(), channel.to_string());
         self.worker.tell("speakers", move || {
             let words = ["--playback", "--raw", "--format", "s16", "--rate", "48000", "--channels", "1"];
-            let child = Command::new("pw-cat")
-                .args(words)
-                .args(["--media-role", "Notification", "--channel-map", &channel, "--target", &target, "-"])
-                .stdin(Stdio::piped())
-                .stdout(Stdio::null())
-                .spawn();
-            let done = child.and_then(|mut child| {
-                if let Some(mut to) = child.stdin.take() {
-                    to.write_all(&notes(channel == "LFE"))?;
-                }
-                child.wait()
-            });
-            if let Err(error) = done {
+            let place = ["--media-role", "Notification", "--channel-map", &channel, "--target", &target, "-"];
+            let mut player = Command::new("pw-cat");
+            player.args(words).args(place).stdout(Stdio::null());
+            if let Err(error) = paper::feed(&mut player, &notes(channel == "LFE")) {
                 eprintln!("the speakers cannot be tested: pw-cat: {error}");
             }
         });
