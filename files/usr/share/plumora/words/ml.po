@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ml\n"
 
+msgid "Use this computer from another one"
+msgstr "ഈ കമ്പ്യൂട്ടർ മറ്റൊന്നിൽനിന്ന് ഉപയോഗിക്കുക"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "എൻക്രിപ്റ്റ് ചെയ്യാനാകുന്ന TigerVNC പോലുള്ള ഒരു VNC പ്രോഗ്രാം ഉപയോഗിച്ച് കണക്റ്റ് ചെയ്യുക. നിങ്ങൾക്ക് വിശ്വാസമുള്ള നെറ്റ്‌വർക്കുകളിൽ മാത്രം ഇത് ഓണാക്കുക."
+
+msgid "Address"
+msgstr "വിലാസം"
+
+msgid "User name"
+msgstr "ഉപയോക്തൃനാമം"
+
+msgid "New password"
+msgstr "പുതിയ പാസ്‌വേഡ്"
+
+msgid "Used from another computer"
+msgstr "മറ്റൊരു കമ്പ്യൂട്ടറിൽനിന്ന് ഉപയോഗിക്കുന്നു"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ഇതിന് “wayvnc” പാക്കേജ് ആവശ്യമാണ്."
+
+msgid "Calendar server"
+msgstr "കലണ്ടർ സെർവർ"
+
+msgid "Address of the server"
+msgstr "സെർവറിന്റെ വിലാസം"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud-നും CalDAV ഉള്ള മറ്റ് സെർവറുകൾക്കും. പുതിയ അപ്പോയിന്റ്മെന്റുകളും അവിടെ സൂക്ഷിക്കാം, പാസ്‌വേഡ് നിങ്ങളുടെ കീറിങ്ങിൽ സൂക്ഷിക്കും."
+
+msgid "New appointments go to"
+msgstr "പുതിയ അപ്പോയിന്റ്മെന്റുകൾ സൂക്ഷിക്കുന്നത്"
+
+msgid "This computer"
+msgstr "ഈ കമ്പ്യൂട്ടർ"
+
+msgid "Change appointment"
+msgstr "അപ്പോയിന്റ്മെന്റ് മാറ്റുക"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ഇതിനിടെ ഈ അപ്പോയിന്റ്മെന്റ് മറ്റൊരിടത്ത് മാറ്റപ്പെട്ടു."
+
+msgid "Keep mine"
+msgstr "എന്റേത് നിലനിർത്തുക"
+
+msgid "Keep the other one"
+msgstr "മറ്റേത് നിലനിർത്തുക"
+
+msgid "It could not be sent to the server."
+msgstr "ഇത് സെർവറിലേക്ക് അയയ്ക്കാനായില്ല."
+
+msgid "The server, the name or the password is wrong."
+msgstr "സെർവറോ പേരോ പാസ്‌വേഡോ തെറ്റാണ്."
+
+msgid "Color profile"
+msgstr "കളർ പ്രൊഫൈൽ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC പ്രൊഫൈൽ ഈ സ്ക്രീനിൽ നിറങ്ങൾ ശരിയായ രീതിയിൽ കാണിക്കുന്നു. ഇത് അടുത്ത ലോഗിൻ മുതൽ ബാധകമാകും, HDR-നൊപ്പം പ്രവർത്തിക്കില്ല."
+
 msgid "In a row"
 msgstr "ഒരു നിരയിൽ"
 
@@ -459,6 +519,9 @@ msgstr "30 ദിവസം കഴിഞ്ഞ് ട്രാഷ് മായ്
 
 msgid "Variable refresh rate"
 msgstr "മാറുന്ന റിഫ്രഷ് നിരക്ക്"
+
+msgid "HDR from the next login"
+msgstr "അടുത്ത ലോഗിൻ മുതൽ HDR"
 
 msgid "Log me in without a password"
 msgstr "പാസ്‌വേഡ് ഇല്ലാതെ ലോഗിൻ"
