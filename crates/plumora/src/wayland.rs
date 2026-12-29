@@ -212,6 +212,7 @@ pub fn run(shell: Shell) -> Result<(), Box<dyn Error>> {
         desktop.shell.start_energy();
         desktop.shell.follow_drives();
         desktop.shell.start_devices();
+        desktop.shell.start_afar();
     }
     desktop.shell.follow_reader();
     let wishes = if is_login { Err(std::io::Error::other("nobody has logged in")) } else { wishes() };

@@ -19,6 +19,7 @@ use std::rc::Rc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 pub mod access;
+mod afar;
 mod again;
 mod ai;
 mod badges;
@@ -320,6 +321,7 @@ pub struct Shell {
     volume: f32,
     muted: bool,
     pub sound: sounds::Sound,
+    afar: afar::Afar,
     pub media: media::Media,
     players: players::Players,
     /// What connects the computer, if anything does.
