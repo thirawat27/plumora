@@ -760,4 +760,65 @@ mod tests {
         let daily = "DTSTART;TZID=Asia/Bangkok:20261201T180000\nRRULE:FREQ=DAILY;UNTIL=20261210T165959Z";
         assert_eq!(last(daily), Some(at(2026, 12, 10, 1080)));
     }
+
+    fn entry_of(text: &str, here: &Zone) -> Entry {
+        read(text.as_bytes())[0].entries(-DAY, i64::from(u32::MAX), here).remove(0)
+    }
+
+    #[test]
+    fn a_change_leaves_the_rest_as_it_is() {
+        let here = Zone::named("Asia/Bangkok").unwrap_or_else(Zone::here);
+        let text = "BEGIN:VCALENDAR\r\nX-OWN:1\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20260101T000000Z\r\n\
+            DTSTART:20260102T030000Z\r\nDURATION:PT1H\r\nSUMMARY;LANGUAGE=en:Tea\r\n with milk\r\n\
+            SEQUENCE:4\r\nDESCRIPTION:long\r\n  and longer\r\nBEGIN:VALARM\r\nSUMMARY:ring\r\n\
+            TRIGGER:-PT5M\r\nEND:VALARM\r\nX-COLOR:red\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+        let before = entry_of(text, &here);
+        let draft = |title: &str, more: i64| Draft {
+            title: title.to_string(),
+            start: before.start + more,
+            end: before.end + more,
+            all_day: false,
+        };
+        let new = changed(text, Some("a"), &before, &draft("Coffee; black", 0), &here).unwrap();
+        // The time was not touched, and is still written as somebody else has written it.
+        for line in ["DURATION:PT1H\r\n", "SUMMARY:Coffee\\; black\r\n", "SEQUENCE:5\r\n", "X-COLOR:red\r\n"]
+        {
+            assert!(new.contains(line), "{line} in {new}");
+        }
+        assert!(new.contains("DESCRIPTION:long\r\n  and longer\r\nBEGIN:VALARM\r\nSUMMARY:ring\r\n"));
+        assert!(new.starts_with("BEGIN:VCALENDAR\r\nX-OWN:1\r\n") && !new.contains("milk"));
+        let later = changed(text, None, &before, &draft(&before.title, 3600), &here).unwrap();
+        assert!(later.contains("SUMMARY;LANGUAGE=en:Tea\r\n with milk\r\n") && !later.contains("DURATION"));
+        let after = entry_of(&later, &here);
+        assert_eq!((after.start, after.end), (before.start + 3600, before.end + 3600));
+    }
+
+    #[test]
+    fn only_a_simple_appointment_is_changed() {
+        let here = Zone::here();
+        let one = |uid: &str, more: &str| {
+            let body = write(uid, "Tea", 0, 3600, false);
+            body.replace("END:VEVENT", &format!("{more}END:VEVENT"))
+        };
+        let before = entry_of(&one("a", ""), &here);
+        let draft = Draft { title: "Coffee".into(), start: before.start, end: before.end, all_day: false };
+        let change = |text: &str, uid| changed(text, uid, &before, &draft, &here);
+        let odd = [
+            "RRULE:FREQ=DAILY\r\n",
+            "RRULE:nonsense\r\n",
+            "RDATE:19700102T000000Z\r\n",
+            "ATTENDEE:mailto:b@a.example\r\n",
+            "ORGANIZER:mailto:b@a.example\r\n",
+            "RECURRENCE-ID:19700101T000000Z\r\n",
+        ];
+        for more in odd {
+            assert_eq!(change(&one("a", more), Some("a")), None, "{more}");
+        }
+        let two = one("a", "") + &one("b", "");
+        assert_eq!(change(&two, None), None);
+        assert_eq!(change(&two, Some("c")), None);
+        assert_eq!(change(&(one("a", "") + &one("a", "")), Some("a")), None);
+        let new = change(&two, Some("a")).unwrap();
+        assert!(new.contains("SUMMARY:Coffee") && new.ends_with(&one("b", "")));
+    }
 }
