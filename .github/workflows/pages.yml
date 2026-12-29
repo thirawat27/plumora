@@ -1,10 +1,14 @@
 # The web page: https://thirawat27.github.io/plumora/
+# With it go the package sources, made out of the newest release and signed with the key of the owner. Without that key the
+# page comes alone.
 name: Web page
 
 on:
   push:
     branches: [main]
-    paths: [web/**, docs/screenshots/**, assets/**, tools/make-site.sh, .github/workflows/pages.yml]
+    paths: [web/**, docs/screenshots/**, assets/**, tools/make-site.sh, tools/make-sources.sh, .github/workflows/pages.yml]
+  release:
+    types: [released]
   workflow_dispatch:
 
 permissions:
@@ -14,7 +18,19 @@ concurrency:
   group: pages
 
 jobs:
+  # A release belongs to a tag, and only the main branch may change the page or see the key.
+  again:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   page:
+    if: github.event_name != 'release'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
@@ -26,6 +42,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: sh tools/make-site.sh site
+      - name: Sign the package sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.PACKAGE_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::notice::there is no PACKAGE_KEY, so the page has no package sources"; exit 0; }
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apt-utils createrepo-c pacman-package-manager
+          export GNUPGHOME="$RUNNER_TEMP/keys"
+          mkdir -m 700 "$GNUPGHOME"
+          trap 'gpgconf --kill gpg-agent; rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$KEY" | gpg --batch --quiet --import
+          unset KEY
+          gh release download --repo "$GITHUB_REPOSITORY" --dir packages
+          (cd packages && sha256sum --check --strict SHA256SUMS)
+          sh tools/make-sources.sh packages site/packages
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
