@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: et\n"
 
+msgid "Use this computer from another one"
+msgstr "Kasuta seda arvutit teisest arvutist"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Ühenduge VNC-programmiga, mis oskab krüptida, näiteks TigerVNC. Lülitage see sisse ainult võrkudes, mida usaldate."
+
+msgid "Address"
+msgstr "Aadress"
+
+msgid "User name"
+msgstr "Kasutajanimi"
+
+msgid "New password"
+msgstr "Uus parool"
+
+msgid "Used from another computer"
+msgstr "Kasutatakse teisest arvutist"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Selleks on vaja paketti „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Kalendriserver"
+
+msgid "Address of the server"
+msgstr "Serveri aadress"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloudi ja teiste CalDAV-serverite jaoks. Ka uued kohtumised saab sinna salvestada ning parooli hoitakse teie võtmerõngas."
+
+msgid "New appointments go to"
+msgstr "Uute kohtumiste asukoht"
+
+msgid "This computer"
+msgstr "See arvuti"
+
+msgid "Change appointment"
+msgstr "Muuda kohtumist"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Seda kohtumist on vahepeal mujal muudetud."
+
+msgid "Keep mine"
+msgstr "Säilita minu oma"
+
+msgid "Keep the other one"
+msgstr "Säilita teine"
+
+msgid "It could not be sent to the server."
+msgstr "Serverisse saatmine ei õnnestunud."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Server, nimi või parool on vale."
+
+msgid "Color profile"
+msgstr "Värviprofiil"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC-profiil näitab värve sellel ekraanil nii, nagu need on mõeldud. See kehtib alates järgmisest sisselogimisest ja mitte koos HDR-iga."
+
 msgid "In a row"
 msgstr "Reas"
 
@@ -459,6 +519,9 @@ msgstr "Tühjenda prügi 30 päeva pärast"
 
 msgid "Variable refresh rate"
 msgstr "Muutuv värskendussagedus"
+
+msgid "HDR from the next login"
+msgstr "HDR alates järgmisest sisselogimisest"
 
 msgid "Log me in without a password"
 msgstr "Logi sisse ilma paroolita"
