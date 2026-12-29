@@ -365,3 +365,16 @@ fn nobody_waits_for_an_extension_that_has_gone() {
     shell.follow_installed(&before);
     assert!(shell.extras.again.is_empty() && shell.extras.shown.is_empty() && shell.extras_due().is_none());
 }
+
+#[test]
+fn whoever_types_into_another_field_keeps_the_first() {
+    let mut shell = shell("", Vec::new());
+    if let Ok(manifest) = &mut shell.extras.all[0].manifest {
+        manifest.settings[0].kind = crate::extensions::manifest::Kind::Text(Default::default());
+    }
+    shell.note_typed(ID, "large", " Bangkok ".to_string(), Instant::now());
+    shell.note_typed(ID, "unit", "C".to_string(), Instant::now());
+    let kept = &shell.extras.choices[ID].settings;
+    assert_eq!(kept.get("large"), Some(&Value::from("Bangkok")));
+    assert_eq!(shell.extras.typed.as_ref().map(|(_, name, ..)| name.as_str()), Some("unit"));
+}

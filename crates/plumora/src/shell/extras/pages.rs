@@ -30,6 +30,19 @@ impl Shell {
         }
     }
 
+    /// Something was typed into a field, and is told at this time.
+    pub(super) fn note_typed(&mut self, id: &str, name: &str, text: String, due: Instant) {
+        if self
+            .extras
+            .typed
+            .as_ref()
+            .is_some_and(|(of, known, ..)| (of.as_str(), known.as_str()) != (id, name))
+        {
+            self.keep_typed();
+        }
+        self.extras.typed = Some((id.to_string(), name.to_string(), text, Some(due)));
+    }
+
     pub(in crate::shell) fn name_of_open_extra(&self) -> Option<String> {
         let id = self.extras.page.as_ref()?;
         Some(self.extra(id).map_or(id, |manifest| &manifest.name).clone())
@@ -388,7 +401,7 @@ impl Shell {
                         Some(due) if due <= Instant::now() => set(Value::from(text.trim())),
                         Some(due) => {
                             ui.ctx.request_repaint_after(due - Instant::now());
-                            self.extras.typed = Some((id.to_string(), setting.name.clone(), text, Some(due)));
+                            self.note_typed(id, &setting.name, text, due);
                         }
                         None => {}
                     }
