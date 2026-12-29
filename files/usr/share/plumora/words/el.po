@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: el\n"
 
+msgid "Use this computer from another one"
+msgstr "Χρήση αυτού του υπολογιστή από άλλον"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Συνδεθείτε με ένα πρόγραμμα VNC που υποστηρίζει κρυπτογράφηση, όπως το TigerVNC. Ενεργοποιήστε το μόνο σε δίκτυα που εμπιστεύεστε."
+
+msgid "Address"
+msgstr "Διεύθυνση"
+
+msgid "User name"
+msgstr "Όνομα χρήστη"
+
+msgid "New password"
+msgstr "Νέος κωδικός πρόσβασης"
+
+msgid "Used from another computer"
+msgstr "Χρησιμοποιείται από άλλον υπολογιστή"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Για αυτό χρειάζεται το πακέτο «wayvnc»."
+
+msgid "Calendar server"
+msgstr "Διακομιστής ημερολογίου"
+
+msgid "Address of the server"
+msgstr "Διεύθυνση του διακομιστή"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Για το Nextcloud και άλλους διακομιστές με CalDAV. Εκεί μπορούν να αποθηκεύονται και τα νέα ραντεβού, ενώ ο κωδικός φυλάσσεται στην κλειδοθήκη σας."
+
+msgid "New appointments go to"
+msgstr "Τα νέα ραντεβού πηγαίνουν σε"
+
+msgid "This computer"
+msgstr "Αυτός ο υπολογιστής"
+
+msgid "Change appointment"
+msgstr "Αλλαγή ραντεβού"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Στο μεταξύ, αυτό το ραντεβού άλλαξε αλλού."
+
+msgid "Keep mine"
+msgstr "Διατήρηση του δικού μου"
+
+msgid "Keep the other one"
+msgstr "Διατήρηση του άλλου"
+
+msgid "It could not be sent to the server."
+msgstr "Δεν ήταν δυνατή η αποστολή στον διακομιστή."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Ο διακομιστής, το όνομα ή ο κωδικός πρόσβασης είναι λάθος."
+
+msgid "Color profile"
+msgstr "Προφίλ χρωμάτων"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Ένα προφίλ ICC δείχνει τα χρώματα σε αυτήν την οθόνη όπως πρέπει να είναι. Ισχύει από την επόμενη σύνδεση και όχι μαζί με το HDR."
+
 msgid "In a row"
 msgstr "Σε σειρά"
 
@@ -459,6 +519,9 @@ msgstr "Διαγραφή απορριμμάτων μετά από 30 ημέρε�
 
 msgid "Variable refresh rate"
 msgstr "Μεταβλητός ρυθμός ανανέωσης"
+
+msgid "HDR from the next login"
+msgstr "HDR από την επόμενη σύνδεση"
 
 msgid "Log me in without a password"
 msgstr "Σύνδεση χωρίς κωδικό πρόσβασης"
