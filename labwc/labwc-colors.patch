@@ -1,0 +1,268 @@
+A screen can have an ICC color profile, which the desktop puts into a folder of its own.
+It is applied after labwc.patch. Part of Plumora, under the license of labwc (GPL-2.0-only).
+
+--- /dev/null
++++ b/include/colors.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef LABWC_COLORS_H
++#define LABWC_COLORS_H
++
++/*
++ * A screen can have an ICC profile, which the desktop puts into
++ * ${XDG_CONFIG_HOME:-~/.config}/plumora/profiles/<name of the output>.icc
++ */
++
++struct output;
++struct wlr_color_transform;
++struct wlr_output_state;
++
++/* Reads the profile again if it has changed */
++void colors_follow(struct output *output);
++void colors_reconfigure(void);
++void colors_forget(struct output *output);
++/* What this picture needs, or NULL */
++struct wlr_color_transform *colors_for(struct output *output,
++	const struct wlr_output_state *state);
++
++#endif /* LABWC_COLORS_H */
+--- a/include/output.h
++++ b/include/output.h
+@@ -2,6 +2,8 @@
+ #ifndef LABWC_OUTPUT_H
+ #define LABWC_OUTPUT_H
+ 
++#include <sys/types.h>
++#include <time.h>
+ #include <wlr/types/wlr_output.h>
+ #include "common/edge.h"
+ 
+@@ -26,6 +28,11 @@ struct output {
+ 	double undora_x, undora_y; /* where the pointer was */
+ 	bool undora_been;
+ 
++	/* See colors.h */
++	struct wlr_color_transform *profile;
++	ino_t profile_file;
++	struct timespec profile_time;
++
+ 	/* In output-relative scene coordinates */
+ 	struct wlr_box usable_area;
+ 
+--- /dev/null
++++ b/src/colors.c
+@@ -0,0 +1,138 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#define _POSIX_C_SOURCE 200809L
++#include "colors.h"
++#include <errno.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <wlr/render/color.h>
++#include <wlr/render/wlr_renderer.h>
++#include <wlr/util/log.h>
++#include "common/mem.h"
++#include "labwc.h"
++#include "output.h"
++
++/* Those with large tables have some megabytes */
++#define LARGEST (32 * 1024 * 1024)
++
++static bool
++path_for(const char *name, char *path, size_t size)
++{
++	/* It becomes the name of a file */
++	if (!*name || *name == '.' || strchr(name, '/')) {
++		return false;
++	}
++	const char *config = getenv("XDG_CONFIG_HOME"), *home = getenv("HOME");
++	int length = -1;
++	if (config && *config == '/') {
++		length = snprintf(path, size, "%s/plumora/profiles/%s.icc",
++			config, name);
++	} else if (home && *home == '/') {
++		length = snprintf(path, size, "%s/.config/plumora/profiles/%s.icc",
++			home, name);
++	}
++	return length > 0 && (size_t)length < size;
++}
++
++static struct wlr_color_transform *
++read_profile(int file, size_t size)
++{
++	char *data = xmalloc(size);
++	size_t got = 0;
++	while (got < size) {
++		ssize_t more = read(file, data + got, size - got);
++		if (more < 0 && errno == EINTR) {
++			continue;
++		}
++		if (more <= 0) {
++			break;
++		}
++		got += more;
++	}
++	struct wlr_color_transform *transform = NULL;
++	if (got == size) {
++		transform = wlr_color_transform_init_linear_to_icc(data, size);
++	}
++	free(data);
++	return transform;
++}
++
++void
++colors_follow(struct output *output)
++{
++	const char *name = output->wlr_output->name;
++	struct wlr_color_transform *transform = NULL;
++	struct stat facts = {0};
++	char path[4096];
++	int file = -1;
++
++	if (path_for(name, path, sizeof(path))) {
++		/* Something that is no file must not hold the desktop up */
++		file = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++	}
++	if (file >= 0 && (fstat(file, &facts) < 0 || !S_ISREG(facts.st_mode)
++			|| facts.st_size <= 0 || facts.st_size > LARGEST)) {
++		wlr_log(WLR_ERROR, "%s is no color profile", path);
++		memset(&facts, 0, sizeof(facts));
++		close(file);
++		file = -1;
++	}
++	if (facts.st_ino == output->profile_file
++			&& facts.st_mtim.tv_sec == output->profile_time.tv_sec
++			&& facts.st_mtim.tv_nsec == output->profile_time.tv_nsec) {
++		if (file >= 0) {
++			close(file);
++		}
++		return;
++	}
++	if (file >= 0) {
++		if (server.renderer->features.output_color_transform) {
++			transform = read_profile(file, facts.st_size);
++			wlr_log(transform ? WLR_INFO : WLR_ERROR,
++				"color profile of %s: %s", name,
++				transform ? path : "cannot be used");
++		} else {
++			wlr_log(WLR_INFO, "the color profile of %s needs Vulkan",
++				name);
++		}
++		close(file);
++	}
++	wlr_color_transform_unref(output->profile);
++	output->profile = transform;
++	output->profile_file = facts.st_ino;
++	output->profile_time = facts.st_mtim;
++	if (output->scene_output) {
++		/* The whole picture gets other colors */
++		wlr_damage_ring_add_whole(&output->scene_output->damage_ring);
++		wlr_output_schedule_frame(output->wlr_output);
++	}
++}
++
++void
++colors_reconfigure(void)
++{
++	struct output *output;
++	wl_list_for_each(output, &server.outputs, link) {
++		colors_follow(output);
++	}
++}
++
++void
++colors_forget(struct output *output)
++{
++	wlr_color_transform_unref(output->profile);
++	output->profile = NULL;
++}
++
++struct wlr_color_transform *
++colors_for(struct output *output, const struct wlr_output_state *state)
++{
++	/* HDR has colors of its own, and wlroots takes only one of them */
++	bool hdr = state->committed & WLR_OUTPUT_STATE_IMAGE_DESCRIPTION
++		? state->image_description != NULL
++		: output->wlr_output->image_description != NULL;
++	return hdr ? NULL : output->profile;
++}
+--- a/src/common/scene-helpers.c
++++ b/src/common/scene-helpers.c
+@@ -5,6 +5,7 @@
+ #include <wlr/types/wlr_output.h>
+ #include <wlr/types/wlr_scene.h>
+ #include <wlr/util/log.h>
++#include "colors.h"
+ #include "common/mem.h"
+ #include "magnifier.h"
+ #include "output.h"
+@@ -115,7 +116,10 @@ lab_wlr_scene_output_commit(struct wlr_scene_output *scene_output,
+ 		return true;
+ 	}
+ 
+-	if (!wlr_scene_output_build_state(scene_output, state, NULL)) {
++	const struct wlr_scene_output_state_options options = {
++		.color_transform = colors_for(output, state),
++	};
++	if (!wlr_scene_output_build_state(scene_output, state, &options)) {
+ 		wlr_log(WLR_ERROR, "Failed to build output state for %s",
+ 			wlr_output->name);
+ 		return false;
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -1,6 +1,7 @@
+ labwc_sources = files(
+   'action.c',
+   'buffer.c',
++  'colors.c',
+   'debug.c',
+   'desktop.c',
+   'dnd.c',
+--- a/src/output.c
++++ b/src/output.c
+@@ -24,6 +24,7 @@
+ #include <wlr/types/wlr_xdg_output_v1.h>
+ #include <wlr/types/wlr_scene.h>
+ #include <wlr/util/log.h>
++#include "colors.h"
+ #include "common/macros.h"
+ #include "common/mem.h"
+ #include "common/scene-helpers.h"
+@@ -299,6 +300,7 @@ handle_output_destroy(struct wl_listener *listener, void *data)
+ 	struct output *output = wl_container_of(listener, output, destroy);
+ 	struct seat *seat = &server.seat;
+ 	undora_forget_output(output);
++	colors_forget(output);
+ 	regions_evacuate_output(output);
+ 	regions_destroy(seat, &output->regions);
+ 	if (seat->overlay.active.output == output) {
+@@ -554,6 +556,7 @@ configure_new_output(struct output *output)
+ 	}
+ 
+ 	output_state_setup_hdr(output, false);
++	colors_follow(output);
+ 
+ 	/*
+ 	 * Wait until wlr_output_layout_add_auto() returns before
+--- a/src/server.c
++++ b/src/server.c
+@@ -52,6 +52,7 @@
+ #endif
+ 
+ #include "action.h"
++#include "colors.h"
+ #include "common/macros.h"
+ #include "common/mem.h"
+ #include "common/nag.h"
+@@ -121,6 +122,7 @@ reload_config_and_theme(void)
+ 
+ 	cycle_finish(/*switch_focus*/ false);
+ 	menu_reconfigure();
++	colors_reconfigure();
+ 	seat_reconfigure();
+ 	regions_reconfigure();
+ 	resize_indicator_reconfigure();
