@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ur\n"
 
+msgid "Use this computer from another one"
+msgstr "اس کمپیوٹر کو دوسرے کمپیوٹر سے استعمال کریں"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC جیسے کسی VNC پروگرام سے جڑیں جو انکرپٹ کر سکتا ہو۔ اسے صرف ان نیٹ ورکس میں آن کریں جن پر آپ کو بھروسا ہے۔"
+
+msgid "Address"
+msgstr "پتا"
+
+msgid "User name"
+msgstr "صارف نام"
+
+msgid "New password"
+msgstr "نیا پاس ورڈ"
+
+msgid "Used from another computer"
+msgstr "دوسرے کمپیوٹر سے استعمال ہو رہا ہے"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "اس کے لیے “wayvnc” پیکج درکار ہے۔"
+
+msgid "Calendar server"
+msgstr "کیلنڈر سرور"
+
+msgid "Address of the server"
+msgstr "سرور کا پتا"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud اور CalDAV والے دوسرے سرورز کے لیے۔ نئی ملاقاتیں بھی وہاں رکھی جا سکتی ہیں، اور پاس ورڈ آپ کے کی رنگ میں محفوظ رہتا ہے۔"
+
+msgid "New appointments go to"
+msgstr "نئی ملاقاتیں یہاں رکھیں"
+
+msgid "This computer"
+msgstr "یہ کمپیوٹر"
+
+msgid "Change appointment"
+msgstr "ملاقات بدلیں"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "اس دوران یہ ملاقات کہیں اور بدل دی گئی۔"
+
+msgid "Keep mine"
+msgstr "میری رکھیں"
+
+msgid "Keep the other one"
+msgstr "دوسری رکھیں"
+
+msgid "It could not be sent to the server."
+msgstr "اسے سرور پر نہیں بھیجا جا سکا۔"
+
+msgid "The server, the name or the password is wrong."
+msgstr "سرور، نام یا پاس ورڈ غلط ہے۔"
+
+msgid "Color profile"
+msgstr "رنگ پروفائل"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC پروفائل اس اسکرین پر رنگ ویسے ہی دکھاتی ہے جیسے ہونے چاہییں۔ یہ اگلے لاگ ان سے لاگو ہوتی ہے، اور HDR کے ساتھ کام نہیں کرتی۔"
+
 msgid "In a row"
 msgstr "ایک قطار میں"
 
@@ -459,6 +519,9 @@ msgstr "30 دن بعد کوڑے دان کی چیزیں حذف کریں"
 
 msgid "Variable refresh rate"
 msgstr "متغیر ریفریش ریٹ"
+
+msgid "HDR from the next login"
+msgstr "اگلے لاگ ان سے HDR"
 
 msgid "Log me in without a password"
 msgstr "مجھے پاس ورڈ کے بغیر لاگ اِن کریں"
