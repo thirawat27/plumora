@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lv\n"
 
+msgid "Use this computer from another one"
+msgstr "Lietot šo datoru no cita datora"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Savienojieties ar VNC programmu, kas prot šifrēt, piemēram, TigerVNC. Ieslēdziet to tikai tīklos, kuriem uzticaties."
+
+msgid "Address"
+msgstr "Adrese"
+
+msgid "User name"
+msgstr "Lietotājvārds"
+
+msgid "New password"
+msgstr "Jauna parole"
+
+msgid "Used from another computer"
+msgstr "Tiek lietots no cita datora"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Šim nolūkam vajadzīga pakotne „wayvnc“."
+
+msgid "Calendar server"
+msgstr "Kalendāra serveris"
+
+msgid "Address of the server"
+msgstr "Servera adrese"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud un citiem serveriem ar CalDAV. Tur var glabāt arī jaunas tikšanās, un parole tiek glabāta jūsu atslēgu saišķī."
+
+msgid "New appointments go to"
+msgstr "Jauno tikšanos vieta"
+
+msgid "This computer"
+msgstr "Šis dators"
+
+msgid "Change appointment"
+msgstr "Mainīt tikšanos"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Šī tikšanās pa to laiku ir mainīta citur."
+
+msgid "Keep mine"
+msgstr "Paturēt manu"
+
+msgid "Keep the other one"
+msgstr "Paturēt otru"
+
+msgid "It could not be sent to the server."
+msgstr "To neizdevās nosūtīt uz serveri."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Serveris, vārds vai parole nav pareiza."
+
+msgid "Color profile"
+msgstr "Krāsu profils"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC profils rāda krāsas šajā ekrānā tādas, kādām tām jābūt. Tas ir spēkā no nākamās pieteikšanās un nedarbojas kopā ar HDR."
+
 msgid "In a row"
 msgstr "Rindā"
 
@@ -459,6 +519,9 @@ msgstr "Iztukšot atkritni pēc 30 dienām"
 
 msgid "Variable refresh rate"
 msgstr "Mainīgs atsvaidzes ātrums"
+
+msgid "HDR from the next login"
+msgstr "HDR no nākamās pieteikšanās"
 
 msgid "Log me in without a password"
 msgstr "Pieteikties bez paroles"
