@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: my\n"
 
+msgid "Use this computer from another one"
+msgstr "ဤကွန်ပျူတာကို အခြားကွန်ပျူတာမှ အသုံးပြုရန်"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC ကဲ့သို့ ကုဒ်ဝှက်နိုင်သော VNC ပရိုဂရမ်ဖြင့် ချိတ်ဆက်ပါ။ သင်ယုံကြည်ရသော ကွန်ရက်များတွင်သာ ဤအရာကို ဖွင့်ပါ။"
+
+msgid "Address"
+msgstr "လိပ်စာ"
+
+msgid "User name"
+msgstr "အသုံးပြုသူအမည်"
+
+msgid "New password"
+msgstr "စကားဝှက်အသစ်"
+
+msgid "Used from another computer"
+msgstr "အခြားကွန်ပျူတာမှ အသုံးပြုနေသည်"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ဤအတွက် “wayvnc” ပက်ကေ့ဂျ် လိုအပ်သည်။"
+
+msgid "Calendar server"
+msgstr "ပြက္ခဒိန် ဆာဗာ"
+
+msgid "Address of the server"
+msgstr "ဆာဗာ လိပ်စာ"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud နှင့် CalDAV ပါသော အခြားဆာဗာများအတွက်။ ချိန်းဆိုမှုအသစ်များကိုလည်း ထိုနေရာတွင် သိမ်းနိုင်ပြီး စကားဝှက်ကို သင်၏ သော့တွဲတွင် သိမ်းထားမည်။"
+
+msgid "New appointments go to"
+msgstr "ချိန်းဆိုမှုအသစ် သိမ်းမည့်နေရာ"
+
+msgid "This computer"
+msgstr "ဤကွန်ပျူတာ"
+
+msgid "Change appointment"
+msgstr "ချိန်းဆိုမှုကို ပြောင်းရန်"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ဤချိန်းဆိုမှုကို ဤအတောအတွင်း အခြားနေရာတွင် ပြောင်းလိုက်သည်။"
+
+msgid "Keep mine"
+msgstr "ကျွန်ုပ်၏ဟာကို ထားရန်"
+
+msgid "Keep the other one"
+msgstr "အခြားတစ်ခုကို ထားရန်"
+
+msgid "It could not be sent to the server."
+msgstr "ဆာဗာသို့ မပို့နိုင်ပါ။"
+
+msgid "The server, the name or the password is wrong."
+msgstr "ဆာဗာ၊ အမည် သို့မဟုတ် စကားဝှက် မှားနေသည်။"
+
+msgid "Color profile"
+msgstr "အရောင်ပရိုဖိုင်"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC ပရိုဖိုင်က ဤဖန်သားပြင်တွင် အရောင်များကို ရှိသင့်သည့်အတိုင်း ပြသည်။ နောက်တစ်ကြိမ် ဝင်ရောက်ချိန်မှစ၍ သက်ရောက်ပြီး HDR နှင့် တွဲ၍ မရပါ။"
+
 msgid "In a row"
 msgstr "တစ်တန်းတည်း"
 
@@ -459,6 +519,9 @@ msgstr "အမှိုက်များကို ရက် 30 ကြာလျ�
 
 msgid "Variable refresh rate"
 msgstr "ပြောင်းလဲနိုင်သော ပြန်လည်​ဆန်းသစ်နှုန်း"
+
+msgid "HDR from the next login"
+msgstr "နောက်တစ်ကြိမ် ဝင်ရောက်ချိန်မှစ၍ HDR"
 
 msgid "Log me in without a password"
 msgstr "စကားဝှက် မလိုဘဲ ဝင်ရန်"
