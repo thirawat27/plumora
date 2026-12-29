@@ -122,8 +122,7 @@ fn install_from(
         if place.symlink_metadata().is_ok() {
             std::fs::rename(&place, &old)?;
         }
-        std::fs::rename(new, &place)?;
-        clear(&old)
+        std::fs::rename(new, &place)
     };
     let written = write();
     if written.is_err() {
@@ -136,6 +135,8 @@ fn install_from(
         }
     }
     written.map_err(|error| format!("{}: {error}", place.display()))?;
+    // The new one is there, whether all of the old one goes or not. The next one tries that again.
+    _ = clear(&old);
     Ok(Outcome::Installed(Box::new(manifest), !is_same))
 }
 
