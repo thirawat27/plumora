@@ -8,7 +8,7 @@ rust-version.workspace = true
 
 [dependencies]
 accesskit = "0.25.2"
-alovira = { version = "0.10.0", features = ["unstable", "icons"] }
+alovira = { version = "0.11.0", features = ["unstable", "icons"] }
 nexaccess-unix = "0.3.12"
 png = "0.18.1"
 pollster = "1.0.3"
@@ -23,4 +23,4 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging", "uns
 wayland-protocols-misc = { version = "0.3.12", features = ["client"] }
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 xkbcommon-dl = "0.4.2"
-zbus = { version = "6.9.0", default-features = false, features = ["default-rt", "proxy", "service"] }
+zbus = { version = "6.10.0", default-features = false, features = ["default-rt", "proxy", "service"] }

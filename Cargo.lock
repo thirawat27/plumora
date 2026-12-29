@@ -52,20 +52,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "accesskit_macos"
-version = "0.27.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b39619ee890fc2143aea1eb3463c27a7bbf345c8d26d3e95ccb7493f1fa70e8"
-dependencies = [
- "accesskit",
- "accesskit_consumer",
- "hashbrown 0.17.2",
- "objc2 0.5.3",
- "objc2-app-kit 0.2.2",
- "objc2-foundation 0.2.2",
-]
-
-[[package]]
 name = "accesskit_unix"
 version = "0.24.2"
 dependencies = [
@@ -84,21 +70,6 @@ dependencies = [
  "static_assertions",
  "windows",
  "windows-core",
-]
-
-[[package]]
-name = "accesskit_winit"
-version = "0.34.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f40e0334712f85951a788509caa660b37a55fe92fd497efc5ce246174d74964"
-dependencies = [
- "accesskit",
- "accesskit_ios",
- "accesskit_macos",
- "accesskit_unix",
- "accesskit_windows",
- "raw-window-handle",
- "winit",
 ]
 
 [[package]]
@@ -135,9 +106,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "alovira"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5f95f788932f9033dae5fb28ef8cc44badb5724bf00e34320c48fe3b60b3d35"
+checksum = "ac952eb29461b484bed143f8ee06ce5c22a26dbb91a3b5c65b23bb306b0a5c36"
 dependencies = [
  "alovira-core",
  "alovira-icons",
@@ -148,9 +119,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-core"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7bf98d08459ce20d9057f311fa6d49d5a6cccf80c2f6f2caa6a202a6bd748ea"
+checksum = "3e0aad41f8cc203cdb635c63b267bb4612fab63b2e43a8fa441cd25bfc0dbed5"
 dependencies = [
  "cosmic-text",
  "sys-locale",
@@ -160,26 +131,26 @@ dependencies = [
 
 [[package]]
 name = "alovira-icons"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5acf4b7ff7869cc2eafd754c3d20b3ce5625069e96313ec449de7a747bed1a2e"
+checksum = "76329e93768aab0396499b1d4ec002d596d4878eb5d32a64cd7490042361637f"
 dependencies = [
  "alovira-core",
 ]
 
 [[package]]
 name = "alovira-shell"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "937817688aa9102787a2122d0896a0f288cf78417fc4763c6c425775120502d0"
+checksum = "b22c1137a75d400ee944ae0571aca2926c19e43df50d82bfe1726b5724c55e41"
 dependencies = [
  "accesskit",
- "accesskit_winit",
  "alovira-core",
  "alovira-wgpu",
  "alovira-widgets",
  "arboard",
  "muda",
+ "nexaccess-winit",
  "pollster",
  "winit",
  "winsafe",
@@ -187,9 +158,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-wgpu"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bde6800f1bbb834b503f21ea9912302d5f41cbe3c75394293bcac53f3d7b58e2"
+checksum = "8d867f267dbbe8bb59cd595e0371e9009a6005f5989386d446e06d1f6cf15e06"
 dependencies = [
  "alovira-core",
  "bytemuck",
@@ -198,9 +169,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-widgets"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5d06c6323165806cde81d36eae1b98f2076c8b3d6f94073d8e5ebdfee72d2b5"
+checksum = "55a81d42a63e21d1d2d64959a3c8b83e3ff7fcb451256a26736f142c598774ae"
 dependencies = [
  "alovira-core",
  "unicode-segmentation",
@@ -1323,6 +1294,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "nexaccess-macos"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7e993c8dfeecc49b0144b2212e6d108c73251ea47d8a2370c732a127b187117"
+dependencies = [
+ "accesskit",
+ "accesskit_consumer",
+ "hashbrown 0.17.2",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
 name = "nexaccess-unix"
 version = "0.3.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1335,6 +1320,21 @@ dependencies = [
  "nexaccess-atspi-adapter",
  "serde",
  "zbus",
+]
+
+[[package]]
+name = "nexaccess-winit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cbe39f89cd33f6c08a7b6e90d718ec675ad237dd17774599f31336f18708a015"
+dependencies = [
+ "accesskit",
+ "accesskit_ios",
+ "accesskit_windows",
+ "nexaccess-macos",
+ "nexaccess-unix",
+ "raw-window-handle",
+ "winit",
 ]
 
 [[package]]
@@ -3435,9 +3435,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "6.9.0"
+version = "6.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142"
+checksum = "864b30029321e952c93213b115aa6d5f66380f0ae60d2b754acabcf5917cec74"
 dependencies = [
  "async-trait",
  "bitflags 2.13.3",
@@ -3461,9 +3461,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "6.9.0"
+version = "6.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
+checksum = "f55c0c0c70a7ac72d0d9ce68feec806e52223157877989ec2ad2367500962b99"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3473,9 +3473,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_utils"
-version = "6.2.0"
+version = "6.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6"
+checksum = "a7e8e49bed430910cae6500b5908ba2ed2cecdcf7a1a545a28cf0b7b31bc7434"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3564,13 +3564,13 @@ dependencies = [
 
 [[package]]
 name = "zruntime"
-version = "0.2.5"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23"
+checksum = "1b214ddfea2e1470ce2df7c276e778b459c2b5421da8d5164e30b19ebb8d3a9b"
 dependencies = [
  "futures-core",
  "futures-io",
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
  "zocket",
 ]
