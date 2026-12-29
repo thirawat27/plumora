@@ -240,9 +240,7 @@ pub fn name_of_zone(zone: &str) -> String {
 
 /// Where the notes are: plain text files, which other programs can read too.
 pub fn notes() -> Option<PathBuf> {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    let folder = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")))?;
-    Some(folder.join("plumora/notes"))
+    Some(crate::folders::data()?.join("plumora/notes"))
 }
 
 /// The pictures in a folder, or the one that was chosen.

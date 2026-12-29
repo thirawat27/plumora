@@ -1,6 +1,7 @@
 //! The folders that everybody looks for: those of the person, and the bookmarks of the file manager.
 
 use crate::desk::path_of;
+use crate::folders;
 use std::path::{Path, PathBuf};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -29,8 +30,7 @@ const MOST: usize = 60;
 
 /// Those that are there. A folder on a server that does not answer lets this wait.
 pub fn read() -> Vec<Place> {
-    let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
-    let settings = std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from);
+    let Some((home, settings)) = folders::home().zip(folders::config()) else { return Vec::new() };
     let text = |file: &str| std::fs::read_to_string(settings.join(file)).unwrap_or_default();
     let (folders, bookmarks) = (text("user-dirs.dirs"), text("gtk-3.0/bookmarks"));
     let mut places = places_in(&folders, &bookmarks, &home);
@@ -38,7 +38,7 @@ pub fn read() -> Vec<Place> {
     places
 }
 
-fn places_in(folders: &str, bookmarks: &str, home: &Path) -> Vec<Place> {
+fn places_in(folder_names: &str, bookmarks: &str, home: &Path) -> Vec<Place> {
     let address = |path: &Path| path.to_str().map(str::to_string);
     let mut places: Vec<Place> = address(home)
         .map(|address| Place { name: String::new(), address, drawing: "home" })
@@ -51,7 +51,7 @@ fn places_in(folders: &str, bookmarks: &str, home: &Path) -> Vec<Place> {
         }
     };
     for (key, drawing) in FOLDERS {
-        let Some(path) = folder(folders, key, home) else { continue };
+        let Some(path) = folders::named(folder_names, key, home).flatten() else { continue };
         if let Some((name, address)) = path.file_name().and_then(|name| name.to_str()).zip(address(&path)) {
             add(Place { name: name.to_string(), address, drawing });
         }
@@ -72,18 +72,6 @@ fn places_in(folders: &str, bookmarks: &str, home: &Path) -> Vec<Place> {
         add(Place { name: name.to_string(), address: address.clone(), drawing });
     }
     places
-}
-
-/// From lines such as `XDG_MUSIC_DIR="$HOME/Music"`. One that is the home folder is not wanted.
-fn folder(text: &str, key: &str, home: &Path) -> Option<PathBuf> {
-    let start = format!("XDG_{key}_DIR=");
-    let line = text.lines().find_map(|line| line.trim().strip_prefix(start.as_str()))?;
-    let value = line.trim().trim_matches('"').replace("\\\"", "\"");
-    let path = match value.strip_prefix("$HOME") {
-        Some(rest) => home.join(rest.trim_matches('/')),
-        None => PathBuf::from(value),
-    };
-    (path.is_absolute() && path.components().ne(home.components())).then_some(path)
 }
 
 #[cfg(test)]

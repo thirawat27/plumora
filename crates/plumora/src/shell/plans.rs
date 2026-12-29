@@ -59,9 +59,7 @@ fn now() -> i64 {
 }
 
 fn told_file() -> Option<PathBuf> {
-    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state"));
-    let own = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    Some(own.or_else(home)?.join("plumora/reminded"))
+    Some(crate::folders::state()?.join("plumora/reminded"))
 }
 
 fn read_told(text: &str) -> Vec<(u64, i64)> {

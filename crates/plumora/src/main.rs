@@ -19,6 +19,7 @@ mod drives;
 mod extensions;
 mod files;
 mod find;
+mod folders;
 mod habits;
 mod keys;
 mod launchers;

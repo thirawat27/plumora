@@ -22,9 +22,7 @@ pub fn can_be_small(kind: &str) -> bool {
 }
 
 fn folder() -> Option<PathBuf> {
-    let own = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    let cache = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache")))?;
-    Some(cache.join("thumbnails").join(FOLDER))
+    Some(crate::folders::cache()?.join("thumbnails").join(FOLDER))
 }
 
 /// The small picture of a file that was changed last at this time.

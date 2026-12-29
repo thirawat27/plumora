@@ -224,9 +224,8 @@ fn actions_in(text: &str, languages: &[&str]) -> Vec<(String, String, Vec<String
     let names = values(text, "Desktop Entry").get("Actions").copied().unwrap_or_default();
     let read = |action: &str| {
         let values = values(text, &format!("Desktop Action {action}"));
-        let own = languages.iter().find_map(|language| values.get(format!("Name[{language}]").as_str()));
         let command = split(values.get("Exec")?, None);
-        let name = own.or(values.get("Name"))?.to_string();
+        let name = name_in(&values, languages)?;
         (!command.is_empty()).then(|| (action.to_string(), name, command))
     };
     names.split(';').filter(|name| !name.is_empty()).filter_map(read).collect()
@@ -527,7 +526,7 @@ pub fn as_png(file: &Path) -> Option<PathBuf> {
     use std::hash::{DefaultHasher, Hash, Hasher};
     let mut key = DefaultHasher::new();
     (file, file.metadata().ok()?.modified().ok()?).hash(&mut key);
-    let folder = PathBuf::from(std::env::var_os("HOME")?).join(".cache/plumora/icons");
+    let folder = crate::folders::in_home(".cache/plumora/icons")?;
     let picture = folder.join(format!("{:016x}.png", key.finish()));
     // A computer that lost its power while it drew can leave an empty picture.
     if !picture.metadata().is_ok_and(|picture| picture.len() > 0) {

@@ -75,9 +75,8 @@ pub(super) fn is_on() -> bool {
 
 /// The last things that an AI did here: what, and when.
 pub(super) fn done() -> Vec<(String, String)> {
-    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state"));
-    let folder = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from).or_else(home);
-    let text = folder.and_then(|folder| std::fs::read_to_string(folder.join("undora/ai.log")).ok());
+    let text =
+        crate::folders::state().and_then(|folder| std::fs::read_to_string(folder.join("undora/ai.log")).ok());
     last(&text.unwrap_or_default())
 }
 

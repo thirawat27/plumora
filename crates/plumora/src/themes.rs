@@ -345,7 +345,7 @@ fn picture_of_pointer(file: &Path) -> Option<PathBuf> {
     use std::hash::{DefaultHasher, Hash, Hasher};
     let mut key = DefaultHasher::new();
     (file, file.metadata().ok()?.modified().ok()?).hash(&mut key);
-    let folder = PathBuf::from(std::env::var_os("HOME")?).join(".cache/plumora/pointers");
+    let folder = crate::folders::in_home(".cache/plumora/pointers")?;
     let picture = folder.join(format!("{:016x}.png", key.finish()));
     if !picture.metadata().is_ok_and(|picture| picture.len() > 0) {
         let (width, height, pixels) = read_pointer(&small_file(file, 32 << 20)?, POINTER)?;

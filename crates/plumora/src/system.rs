@@ -1,6 +1,7 @@
 //! What the settings read from the system, and what they change in it. The work is done by the
 //! programs that the system has for it; what they do not remember is kept in ~/.config/plumora.
 
+use crate::folders::in_home as home;
 use crate::shell::{keep, kept, run};
 use crate::style::{PLACES, Style, TILINGS};
 use crate::words::LANGUAGES;
@@ -54,8 +55,7 @@ pub fn is_whole() -> bool {
 
 /// The folder in which programs keep what a person has chosen.
 fn config() -> PathBuf {
-    let own = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    own.unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config"))
+    crate::folders::config().unwrap_or_else(|| ".config".into())
 }
 
 /// The folders of the system for the same, the most important first.
@@ -67,10 +67,6 @@ fn config_dirs() -> Vec<PathBuf> {
 
 fn is_done(command: &mut Command) -> bool {
     command.status().is_ok_and(|status| status.success())
-}
-
-fn home(path: &str) -> Option<PathBuf> {
-    Some(Path::new(&std::env::var_os("HOME")?).join(path))
 }
 
 /// The name of the system with its version, such as `Debian GNU/Linux 13 (trixie)`.

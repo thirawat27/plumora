@@ -4,6 +4,7 @@
 use crate::apps::{self, App};
 use crate::drives::{Device, Sort};
 use crate::files;
+use crate::folders;
 use crate::system::ask;
 use rustix::event::{PollFd, PollFlags};
 use rustix::fs::{Access, inotify};
@@ -141,17 +142,19 @@ pub struct Wanted {
 
 /// The folder of the desktop, unless that is the home folder itself, as for people who want none.
 pub fn folder() -> Option<PathBuf> {
-    let home = PathBuf::from(std::env::var_os("HOME")?);
-    let settings = std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from);
-    folder_in(&std::fs::read_to_string(settings.join("user-dirs.dirs")).unwrap_or_default(), &home)
+    folder_in(&folder_names(), &folders::home()?)
+}
+
+/// The file that says where the folders of the person are.
+fn folder_names() -> String {
+    let file = folders::config().map(|settings| settings.join("user-dirs.dirs"));
+    file.and_then(|file| std::fs::read_to_string(file).ok()).unwrap_or_default()
 }
 
 /// The documents of which the person wants copies, by their names.
 pub fn templates() -> Vec<PathBuf> {
-    let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
-    let settings = std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from);
-    let text = std::fs::read_to_string(settings.join("user-dirs.dirs")).unwrap_or_default();
-    let folder = named_folder(&text, "XDG_TEMPLATES_DIR", "Templates", &home);
+    let Some(home) = folders::home() else { return Vec::new() };
+    let folder = named_folder(&folder_names(), "TEMPLATES", "Templates", &home);
     let entries = folder.and_then(|folder| folder.read_dir().ok()).into_iter().flatten().flatten();
     let is_shown = |path: &PathBuf| !path.file_name().unwrap_or_default().as_bytes().starts_with(b".");
     let mut files: Vec<PathBuf> =
@@ -162,19 +165,11 @@ pub fn templates() -> Vec<PathBuf> {
 
 /// From lines such as `XDG_DESKTOP_DIR="$HOME/Desktop"`.
 fn folder_in(text: &str, home: &Path) -> Option<PathBuf> {
-    named_folder(text, "XDG_DESKTOP_DIR", "Desktop", home)
+    named_folder(text, "DESKTOP", "Desktop", home)
 }
 
 fn named_folder(text: &str, name: &str, usual: &str, home: &Path) -> Option<PathBuf> {
-    let line = text.lines().find_map(|line| line.trim().strip_prefix(name)?.strip_prefix('='));
-    let Some(line) = line else { return Some(home.join(usual)) };
-    let value = line.trim().trim_matches('"').replace("\\\"", "\"");
-    let folder = match value.strip_prefix("$HOME") {
-        Some(rest) => home.join(rest.trim_start_matches('/')),
-        None => PathBuf::from(value),
-    };
-    // With and without a `/` at the end it is the same.
-    (folder.is_absolute() && folder.components().ne(home.components())).then_some(folder)
+    folders::named(text, name, home).unwrap_or_else(|| Some(home.join(usual)))
 }
 
 /// Everything that stands on the desktop, in the order in which it takes its places. `again` is called when
@@ -564,7 +559,7 @@ impl Watch {
         let changes = inotify::init(inotify::CreateFlags::NONBLOCK | inotify::CreateFlags::CLOEXEC)?;
         // The settings of the folders tell where that of the desktop is. They are written anew in one step,
         // so that only their folder hears of it.
-        let settings = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config"));
+        let settings = folders::config();
         let on = inotify::WatchFlags::MOVED_TO | inotify::WatchFlags::ONLYDIR;
         let settings = settings.and_then(|settings| inotify::add_watch(&changes, &settings, on).ok());
         let watch = Self {

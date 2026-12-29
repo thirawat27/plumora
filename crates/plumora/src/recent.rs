@@ -23,9 +23,7 @@ const EMPTY: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xbel version=\
     xmlns:mime=\"http://www.freedesktop.org/standards/shared-mime-info\"\n>\n</xbel>\n";
 
 fn file() -> Option<PathBuf> {
-    let home = std::env::var_os("HOME").map(PathBuf::from)?;
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|data| data.is_absolute());
-    Some(data.unwrap_or_else(|| home.join(".local/share")).join("recently-used.xbel"))
+    Some(crate::folders::data()?.join("recently-used.xbel"))
 }
 
 /// Those that are still there, the newest first. A file on a server that does not answer lets this wait.

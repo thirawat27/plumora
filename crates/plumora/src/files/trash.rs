@@ -11,9 +11,7 @@ use std::path::{Path, PathBuf};
 
 /// The one in the home folder.
 pub fn trash_folder() -> Option<PathBuf> {
-    let own = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|folder| folder.is_absolute());
-    let folder = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/share")))?;
-    Some(folder.join("Trash"))
+    Some(crate::folders::data()?.join("Trash"))
 }
 
 pub fn has_trash() -> bool {
