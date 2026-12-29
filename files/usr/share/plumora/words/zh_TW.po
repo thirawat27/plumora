@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_TW\n"
 
+msgid "Use this computer from another one"
+msgstr "從另一台電腦使用這台電腦"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "請使用支援加密的 VNC 程式連線，例如 TigerVNC。請只在您信任的網路中開啟此功能。"
+
+msgid "Address"
+msgstr "位址"
+
+msgid "User name"
+msgstr "使用者名稱"
+
+msgid "New password"
+msgstr "新密碼"
+
+msgid "Used from another computer"
+msgstr "正從另一台電腦使用"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "此功能需要「wayvnc」套件。"
+
+msgid "Calendar server"
+msgstr "行事曆伺服器"
+
+msgid "Address of the server"
+msgstr "伺服器位址"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "適用於 Nextcloud 和其他支援 CalDAV 的伺服器。新行程也可以存到那裡，密碼會保存在您的鑰匙圈中。"
+
+msgid "New appointments go to"
+msgstr "新行程儲存到"
+
+msgid "This computer"
+msgstr "這台電腦"
+
+msgid "Change appointment"
+msgstr "變更行程"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "這個行程在此期間已在別處變更。"
+
+msgid "Keep mine"
+msgstr "保留我的版本"
+
+msgid "Keep the other one"
+msgstr "保留另一個版本"
+
+msgid "It could not be sent to the server."
+msgstr "無法傳送到伺服器。"
+
+msgid "The server, the name or the password is wrong."
+msgstr "伺服器、名稱或密碼錯誤。"
+
+msgid "Color profile"
+msgstr "色彩描述檔"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC 描述檔能讓這個螢幕顯示應有的色彩。從下次登入起生效，且無法與 HDR 同時使用。"
+
 msgid "In a row"
 msgstr "排成一列"
 
@@ -459,6 +519,9 @@ msgstr "30 天後刪除垃圾"
 
 msgid "Variable refresh rate"
 msgstr "可變更新率"
+
+msgid "HDR from the next login"
+msgstr "下次登入後啟用 HDR"
 
 msgid "Log me in without a password"
 msgstr "免密碼登入"
