@@ -331,7 +331,7 @@ fn item(path: PathBuf, facts: &Facts, languages: &[&str]) -> Item {
     item.mime = facts.kind.clone();
     if item.kind == Kind::File && item.path.extension().is_some_and(|end| end == "desktop") {
         item.kind = Kind::Stranger;
-        let text = std::fs::read_to_string(&item.path).unwrap_or_default();
+        let text = apps::text_in(&item.path).unwrap_or_default();
         if let Some((name, address)) = apps::link(&text, languages) {
             (item.kind, item.name) = (Kind::Link(address), Some(name));
         } else if is_trusted(&item.path, &facts.sum)

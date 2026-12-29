@@ -171,7 +171,7 @@ fn plain_texts_of(id: &str) -> Vec<String> {
         return Vec::new();
     }
     let read = |folder: String| {
-        let text = std::fs::read_to_string(file_of(Path::new(&folder), id, DEPTH)?).ok()?;
+        let text = text_in(&file_of(Path::new(&folder), id, DEPTH)?)?;
         (!is_idle(&folder, &text)).then_some(text)
     };
     let texts: Vec<String> = folders().into_iter().rev().filter_map(read).collect();
@@ -306,12 +306,29 @@ pub fn link(text: &str, languages: &[&str]) -> Option<(String, String)> {
     let values = values(text, "Desktop Entry");
     let address = values.get("URL").filter(|_| values.get("Type") == Some(&"Link"))?;
     let is_web = ["https://", "http://"].iter().any(|start| address.starts_with(start));
-    is_web.then(|| Some((name_in(&values, languages)?.to_string(), address.to_string())))?
+    is_web.then(|| Some((name_in(&values, languages)?, address.to_string())))?
 }
 
-pub fn name_in<'a>(values: &BTreeMap<&'a str, &'a str>, languages: &[&str]) -> Option<&'a str> {
+pub fn name_in(values: &BTreeMap<&str, &str>, languages: &[&str]) -> Option<String> {
     let own = languages.iter().find_map(|language| values.get(format!("Name[{language}]").as_str()));
-    own.or(values.get("Name")).copied()
+    own.or(values.get("Name")).map(|name| unescaped(name))
+}
+
+/// A text of such a file, in which a `\` begins a sign that cannot be written. `Exec` has rules of its own.
+fn unescaped(value: &str) -> String {
+    let (mut text, mut letters) = (String::with_capacity(value.len()), value.chars());
+    while let Some(letter) = letters.next() {
+        if letter != '\\' {
+            text.push(letter);
+            continue;
+        }
+        match letters.next() {
+            Some('s' | 'n' | 't' | 'r') => text.push(' '),
+            Some('\\') | None => text.push('\\'),
+            Some(other) => text.extend(['\\', other]),
+        }
+    }
+    text
 }
 
 fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Option<App> {
@@ -332,8 +349,8 @@ fn program(id: &str, values: &BTreeMap<&str, &str>, languages: &[&str]) -> Optio
     let words = words.into_iter().flatten().flatten().map(|words| words.to_lowercase().replace(';', " "));
     Some(App {
         id: id.to_string(),
-        name: name.to_string(),
-        english: values.get("Name").unwrap_or(&name).to_string(),
+        english: values.get("Name").map_or_else(|| name.clone(), |name| unescaped(name)),
+        name,
         command,
         terminal: yes("Terminal"),
         icon: icon(values.get("Icon").copied().unwrap_or(id)),
@@ -412,13 +429,12 @@ pub fn logo(name: &str) -> Option<PathBuf> {
         return None;
     }
     let of = |text: &str| values(text, "Desktop Entry").get("Icon").and_then(|icon| find_icon(icon));
-    let read = |path: PathBuf| std::fs::read_to_string(path).ok();
     let folders = || folders().into_iter().rev();
-    let by_file = || folders().find_map(|folder| of(&read(file_of(Path::new(&folder), name, DEPTH)?)?));
+    let by_file = || folders().find_map(|folder| of(&text_in(&file_of(Path::new(&folder), name, DEPTH)?)?));
     let mut all = folders().flat_map(|folder| files_in(Path::new(&folder), "", DEPTH));
     let mut by_name = || {
         all.find_map(|(id, path)| {
-            read(path).filter(|text| is_called(&id, text, name)).and_then(|text| of(&text))
+            text_in(&path).filter(|text| is_called(&id, text, name)).and_then(|text| of(&text))
         })
     };
     by_file().or_else(&mut by_name).or_else(|| find_icon(name)).or_else(|| find_icon(&name.to_lowercase()))
@@ -821,5 +837,12 @@ mod tests {
         assert_eq!(Group::of("System;TerminalEmulator;"), Group::System);
         assert_eq!(Group::of(""), Group::Tools);
         assert!(parse("a", "[Desktop Entry]\nType=Application\nName=x\n", &["th"]).is_none());
+    }
+
+    #[test]
+    fn a_sign_in_a_name_is_read_as_it_is_written() {
+        let text = "[Desktop Entry]\nType=Application\nExec=a\nName=C:\\\\ and\\sD\nName[de]=x\\qy\\\n";
+        let name = |languages: &[&str]| from_text("a", text, languages).unwrap().name;
+        assert_eq!([name(&[]), name(&["de"])], ["C:\\ and D", "x\\qy\\"]);
     }
 }
