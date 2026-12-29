@@ -123,12 +123,7 @@ fn plain(message: &serde_json::Value) -> Message {
         let text = ["<b>", "</b>", "<i>", "</i>", "<u>", "</u>"]
             .iter()
             .fold(text.to_string(), |text, mark| text.replace(mark, ""));
-        // The sign for `&` comes last, or it would make new ones.
-        let text =
-            [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&#39;", "'"), ("&amp;", "&")]
-                .iter()
-                .fold(text, |text, (code, sign)| text.replace(code, sign));
-        text.split_whitespace().collect::<Vec<_>>().join(" ")
+        crate::lines::unescaped(&text).split_whitespace().collect::<Vec<_>>().join(" ")
     };
     Message { title: text("summary"), text: text("body"), picture: None }
 }

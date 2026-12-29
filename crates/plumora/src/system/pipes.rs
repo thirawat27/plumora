@@ -3,6 +3,7 @@
 //! and again.
 
 use crate::apps;
+use crate::lines::one_line;
 use rustix::fs::inotify;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -424,11 +425,9 @@ fn dump(words: &[&str]) -> Option<Value> {
     serde_json::from_slice(&output.stdout).ok()
 }
 
-/// One line without signs that would disturb it. Every program can say what it likes here.
+/// Every program can say what it likes here.
 fn clean(text: &str) -> String {
-    let turns = |c: &char| matches!(c, '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
-    let text = text.chars().filter(|c| !turns(c)).map(|c| if c.is_control() { ' ' } else { c });
-    text.take(LONGEST).collect::<String>().trim().to_string()
+    one_line(text, LONGEST)
 }
 
 /// What a part of PipeWire says about itself, or nothing if it is gone or of no interest.

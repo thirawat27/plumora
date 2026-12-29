@@ -24,6 +24,7 @@ mod habits;
 mod keys;
 mod launchers;
 mod letters;
+mod lines;
 mod lock;
 mod login;
 mod look;

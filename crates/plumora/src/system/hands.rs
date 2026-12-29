@@ -225,7 +225,8 @@ fn name_of_screen(value: &str) -> String {
     if pointers::is_screen(value) { value.to_string() } else { String::new() }
 }
 
-const OURS: &str = "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
+pub(super) const OURS: &str =
+    "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
 const OUR_BLOCK: [&str; 2] = ["# Plumora settings", "# End of the Plumora settings"];
 
 impl Hands {
@@ -438,7 +439,7 @@ impl Hands {
 }
 
 /// Whether nobody else has written this file.
-fn is_ours(text: &str) -> bool {
+pub(super) fn is_ours(text: &str) -> bool {
     text.is_empty() || text.contains(OURS)
 }
 

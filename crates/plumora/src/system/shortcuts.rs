@@ -4,6 +4,7 @@
 //! that nobody can end up without keys.
 
 use super::*;
+use crate::lines::escaped;
 use std::fmt;
 
 /// All keys as they are on the first day.
@@ -421,10 +422,6 @@ impl Shortcuts {
         }
         text
     }
-}
-
-fn escaped(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
 /// Whether keys can become a shortcut.

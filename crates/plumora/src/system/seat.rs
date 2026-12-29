@@ -1,6 +1,7 @@
 //! What logind and the login manager can do beyond ending the session, and what holds that up.
 
 use crate::dbus::{Builder, Connection, Proxy};
+use crate::lines::one_line;
 use std::time::Duration;
 use zbus::OwnedObjectPath;
 
@@ -63,12 +64,8 @@ fn read_holder(what: &str, who: &str, why: &str, mode: &str) -> Option<Holder> {
     if !what.split(':').any(|what| what == "shutdown") || !mode.starts_with("block") {
         return None;
     }
-    Some(Holder { name: clean(who), reason: clean(why) })
-}
-
-fn clean(text: &str) -> String {
-    let line: String = text.chars().take(200).map(|c| if c.is_control() { ' ' } else { c }).collect();
-    line.trim().to_string()
+    const LONGEST: usize = 200;
+    Some(Holder { name: one_line(who, LONGEST), reason: one_line(why, LONGEST) })
 }
 
 pub fn ways() -> Ways {

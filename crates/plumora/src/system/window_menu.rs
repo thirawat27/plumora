@@ -1,12 +1,11 @@
 //! The menu of a window in the language of the person: labwc reads its texts from a file, and its own ones
 //! are not there in every language. What makes no sense for a window, labwc leaves out by itself.
 
-use super::frames::escaped;
+use super::hands::{OURS, is_ours};
 use super::{home, run};
+use crate::lines::escaped;
 use crate::words::{Language, Word};
 use undora_shared::files::{text_of, write_whole};
-
-const OURS: &str = "<!-- Written by the settings of Plumora; delete this line to keep your own. -->";
 
 enum Part {
     /// A word, its drawing, and what labwc does.
@@ -60,7 +59,7 @@ pub fn write(language: &Language) {
     let file = folder.join("menu.xml");
     let new = text(language);
     let written = text_of(&file).and_then(|there| {
-        if there == new || !(there.is_empty() || there.contains(OURS)) {
+        if there == new || !is_ours(&there) {
             return Ok(false);
         }
         std::fs::create_dir_all(&folder)?;

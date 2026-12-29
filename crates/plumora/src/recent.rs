@@ -97,9 +97,7 @@ fn value(tag: &str, name: &str) -> Option<String> {
     let at = tag.match_indices(&start).map(|(at, _)| at).find(is_whole)? + start.len();
     let text = &tag[at..];
     let text = &text[..text.find('"')?];
-    const SIGNS: [(&str, &str); 6] =
-        [("&apos;", "'"), ("&#39;", "'"), ("&quot;", "\""), ("&lt;", "<"), ("&gt;", ">"), ("&amp;", "&")];
-    Some(SIGNS.iter().fold(text.to_string(), |text, (sign, letter)| text.replace(sign, letter)))
+    Some(crate::lines::unescaped(text))
 }
 
 /// The list without this file.
