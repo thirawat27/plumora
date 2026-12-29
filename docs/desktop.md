@@ -456,24 +456,32 @@ password needs `unrar`, which is not free software.
 
 ## Languages
 
-Plumora speaks 62 languages. These 14 are its own: Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
+Plumora speaks 128 languages. These 14 are its own: Arabic, Chinese, English, French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish,
 Thai and Vietnamese.
 
-- On other systems than Undora OS the settings list only the languages that are set up there, which `locale -a` shows. The
-  documents of the distribution tell how to add one.
-- The desktop changes at once, and programs after the next login. Arabic, Hebrew, Persian and Urdu are mirrored, from right
-  to left.
+- **More languages** at the end of the list leads to every other language that is set up on the computer, with its country, which
+  `locale -a` shows. The documents of the distribution tell how to add one. On Undora OS these are all of Debian, more than 300
+  with their countries; it builds the language, installs the words of Firefox and a dictionary where Debian has them, and sets
+  the usual keyboard.
+- The desktop changes at once, and programs after the next login. Arabic, Hebrew, Kurdish (Sorani), Pashto, Persian, Sindhi, Urdu, Uyghur
+  and Yiddish are mirrored, from right to left.
 - Thai uses the Buddhist calendar with weeks that begin on Monday.
 - Chinese, Japanese and Korean get their input method when you choose them.
 - On Undora OS, text in pictures is read in these 14 languages.
-- **More languages** at the end of the list, on Undora OS, leads to all others of Debian, more than 300 with their
-  countries, such as Icelandic, Welsh or Zulu. Undora OS builds the language, installs the words of Firefox and a dictionary where Debian has
-  them, and sets the usual keyboard. Plumora itself speaks 48 of these too: Armenian, Azerbaijani, Bengali, Bulgarian,
-  Burmese, Catalan, Chinese (Taiwan), Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, Georgian, Greek,
-  Gujarati, Hebrew, Hindi, Hungarian, Kannada, Kazakh, Khmer, Lao, Latvian, Lithuanian, Malay, Malayalam, Marathi,
-  Mongolian, Nepali, Norwegian, Persian, Polish, Punjabi, Romanian, Serbian, Sinhala, Slovak, Slovenian, Swahili,
-  Swedish, Tamil, Telugu, Turkish, Ukrainian, Urdu and Uzbek. In the others it is English.
-- **These translations were made by a machine** and no native speaker has read them yet. If a word is wrong or strange,
+- **114 more were translated**: Afrikaans, Albanian, Amharic, Aragonese, Armenian, Assamese, Asturian, Azerbaijani, Basque,
+  Belarusian, Bengali, Bhojpuri, Bosnian, Breton, Bulgarian, Burmese, Cantonese, Catalan, Central Kurdish, Chinese of
+  Taiwan, Classical Chinese, Crimean Tatar, Croatian, Czech, Danish, Dutch, Esperanto, Estonian, Faroese, Filipino, Finnish,
+  Frisian, Friulian, Galician, Georgian, Greek, Gujarati, Haitian Creole, Hausa, Hebrew, Hindi, Hungarian, Icelandic, Igbo,
+  Interlingua, Irish, Kannada, Kazakh, Khmer, Kinyarwanda, Konkani, Kurdish, Kyrgyz, Lao, Latvian, Lingala, Lithuanian, Low
+  German, Lower Sorbian, Luxembourgish, Macedonian, Maithili, Malagasy, Malay, Malayalam, Maltese, Maori, Marathi,
+  Mongolian, Nepali, Northern Sotho, Norwegian, Norwegian Nynorsk, Occitan, Odia, Oromo, Papiamento, Pashto, Persian,
+  Polish, Punjabi, Romanian, Sanskrit, Sardinian, Scottish Gaelic, Serbian, Silesian, Sindhi, Sinhala, Slovak, Slovenian,
+  Somali, Southern Sotho, Swahili, Swedish, Tajik, Tamil, Tatar, Telugu, Tigrinya, Tsonga, Tswana, Turkish, Turkmen,
+  Ukrainian, Upper Sorbian, Urdu, Uyghur, Uzbek, Welsh, Xhosa, Yiddish, Yoruba and Zulu.
+- In every other language of the list the programs, the dates and the keyboard are in that language, and Plumora itself is in English.
+  Debian has 209 languages. We have left out those for which no reliable translation could be made.
+- **These translations were made by a machine** and no native speaker has read them yet. The rarer a language is, the more
+  mistakes there are. If a word is wrong or strange,
   please tell the project, or better it yourself as described below.
 - In a terminal of Undora OS, `undora language` lists them, and `sudo undora language add he_IL.UTF-8` adds one.
 - **Add a language to Plumora, or better a word:** the translations beyond the 14 are files in the form of gettext, which
