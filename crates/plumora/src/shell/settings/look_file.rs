@@ -110,16 +110,16 @@ impl Shell {
         let take = move || read(&file, &now, &home).map_err(|error| (file, error));
         self.worker.ask("look file", take, |shell, taken| match taken {
             Ok((style, dark, moves)) => {
-                shell.style = style.clone();
-                shell.style.keep();
+                style.keep();
+                shell.turn_of_paper += 1;
+                // It sees by the old one what is different now.
+                shell.take_style(style);
                 if let Some(moves) = moves.filter(|moves| *moves == shell.still) {
                     shell.set_still(!moves);
                 }
                 if let Some(dark) = dark.filter(|dark| *dark != shell.dark) {
                     shell.set_dark(dark);
                 }
-                shell.turn_of_paper += 1;
-                shell.take_style(style);
             }
             Err((file, error)) => shell.tell_not_added(&file, &error),
         });
