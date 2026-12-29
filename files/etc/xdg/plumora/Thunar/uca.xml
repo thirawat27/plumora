@@ -71,6 +71,7 @@
 	<name xml:lang="ast">Abrir un terminal equí</name>
 	<name xml:lang="fo">Opna ein terminal her</name>
 	<name xml:lang="ga">Oscail teirminéal anseo</name>
+	<name xml:lang="gd">Fosgail tèirmineal an-seo</name>
 	<name xml:lang="cy">Agor terfynell yma</name>
 	<name xml:lang="br">Digeriñ un dermenell amañ</name>
 	<name xml:lang="ckb">لێرە تێرمیناڵێک بکەرەوە</name>
@@ -156,6 +157,7 @@
 	<name xml:lang="ast">Versiones anteriores</name>
 	<name xml:lang="fo">Eldri útgávur</name>
 	<name xml:lang="ga">Leaganacha níos luaithe</name>
+	<name xml:lang="gd">Tionndaidhean nas tràithe</name>
 	<name xml:lang="cy">Fersiynau cynharach</name>
 	<name xml:lang="br">Stummoù koshoc’h</name>
 	<name xml:lang="ckb">وەشانە پێشووترەکان</name>
@@ -245,6 +247,7 @@
 	<name xml:lang="ast">Unviar a un teléfonu</name>
 	<name xml:lang="fo">Send til eina telefon</name>
 	<name xml:lang="ga">Seol chuig fón</name>
+	<name xml:lang="gd">Cuir gu fòn</name>
 	<name xml:lang="cy">Anfon i ffôn</name>
 	<name xml:lang="br">Kas d’ur pellgomz</name>
 	<name xml:lang="ckb">ناردن بۆ مۆبایل</name>
