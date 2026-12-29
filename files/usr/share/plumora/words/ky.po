@@ -1,0 +1,2927 @@
+# Translated by a machine and not yet read by a native speaker. Corrections are welcome.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ky\n"
+
+msgid "Use this computer from another one"
+msgstr "Бул компьютерди башкасынан колдонуу"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC сыяктуу шифрлей алган VNC программасы менен туташыңыз. Муну ишенген тармактарда гана күйгүзүңүз."
+
+msgid "Address"
+msgstr "Дарек"
+
+msgid "User name"
+msgstr "Колдонуучунун аты"
+
+msgid "New password"
+msgstr "Жаңы сырсөз"
+
+msgid "Used from another computer"
+msgstr "Башка компьютерден колдонулууда"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Бул үчүн «wayvnc» пакети керек."
+
+msgid "Calendar server"
+msgstr "Календарь сервери"
+
+msgid "Address of the server"
+msgstr "Сервердин дареги"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud жана CalDAV колдогон башка серверлер үчүн. Жаңы иш-чараларды да ошол жакка сактоого болот, ал эми сырсөз ачкычтар топтомуңузда сакталат."
+
+msgid "New appointments go to"
+msgstr "Жаңы иш-чаралар сакталчу жер"
+
+msgid "This computer"
+msgstr "Бул компьютер"
+
+msgid "Change appointment"
+msgstr "Иш-чараны өзгөртүү"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Бул иш-чара ушул аралыкта башка жерде өзгөртүлдү."
+
+msgid "Keep mine"
+msgstr "Меникин калтыруу"
+
+msgid "Keep the other one"
+msgstr "Башкасын калтыруу"
+
+msgid "It could not be sent to the server."
+msgstr "Серверге жөнөтүлгөн жок."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Сервер, аты же сырсөз туура эмес."
+
+msgid "Color profile"
+msgstr "Түс профили"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC профили бул экрандагы түстөрдү кандай болушу керек болсо, ошондой көрсөтөт. Ал кийинки кирүүдөн баштап иштейт, HDR менен бирге иштебейт."
+
+msgid "In a row"
+msgstr "Катар"
+
+msgid "One at a time"
+msgstr "Бирден"
+
+msgid "Faster pictures in games"
+msgstr "Оюндарда сүрөт тезирээк"
+
+msgid "A game that fills the screen no longer waits for it. The picture can tear."
+msgstr "Толук экрандагы оюн мындан ары экранды күтпөйт. Сүрөт үзүлүп көрүнүшү мүмкүн."
+
+msgid "Frosted glass"
+msgstr "Күңүрт айнек"
+
+msgid "The less solid the bar and the panels are, the more of the wallpaper shines through them."
+msgstr "Панель менен такталар канчалык тунук болсо, тушкагаз ошончолук көбүрөөк көрүнөт."
+
+msgid "Accent color from the wallpaper"
+msgstr "Тушкагаздан алынган акцент түсү"
+
+msgid "Open the apps of the last time again"
+msgstr "Акыркы жолку колдонмолорду кайра ачуу"
+
+msgid "Start menu"
+msgstr "Баштоо менюсу"
+
+msgid "Panel with switches and calendar"
+msgstr "Которгучтар жана календарь тактасы"
+
+msgid "All windows"
+msgstr "Бардык терезелер"
+
+msgid "Next window"
+msgstr "Кийинки терезе"
+
+msgid "Fill a half or a quarter"
+msgstr "Жарымын же чейрегин толтуруу"
+
+msgid "Let a window float"
+msgstr "Терезени эркин кылуу"
+
+msgid "Put a window aside, show it again"
+msgstr "Терезени четке коюу, кайра көрсөтүү"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Draw on a screenshot"
+msgstr "Экран сүрөтүнө чийүү"
+
+msgid "Pick a color from the screen"
+msgstr "Экрандан түс тандоо"
+
+msgid "Emoji"
+msgstr "Эмодзи"
+
+msgid "On-screen keyboard"
+msgstr "Экрандагы баскычтоп"
+
+msgid "Repair the wrong keyboard language"
+msgstr "Баскычтоптун туура эмес тилин оңдоо"
+
+msgid "Open window"
+msgstr "Ачык терезе"
+
+msgid "Used last"
+msgstr "Акыркы колдонулган"
+
+msgid "Search apps, files and settings"
+msgstr "Колдонмо, файл жана жөндөөлөрдү издөө"
+
+msgid "Nothing found"
+msgstr "Эч нерсе табылган жок"
+
+msgid "Favorites"
+msgstr "Тандалмалар"
+
+msgid "All apps"
+msgstr "Бардык колдонмолор"
+
+msgid "Office"
+msgstr "Кеңсе"
+
+msgid "Media"
+msgstr "Медиа"
+
+msgid "Tools"
+msgstr "Куралдар"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Log out"
+msgstr "Чыгуу"
+
+msgid "Sleep"
+msgstr "Уйку"
+
+msgid "Restart"
+msgstr "Кайра жүргүзүү"
+
+msgid "Shut down"
+msgstr "Өчүрүү"
+
+msgid "Network"
+msgstr "Тармак"
+
+msgid "Connected"
+msgstr "Туташкан"
+
+msgid "Not connected"
+msgstr "Туташкан эмес"
+
+msgid "Personal"
+msgstr "Жеке"
+
+msgid "Personalize"
+msgstr "Жекелештирүү"
+
+msgid "Light mode"
+msgstr "Жарык режим"
+
+msgid "Devices"
+msgstr "Түзмөктөр"
+
+msgid "Display"
+msgstr "Экран"
+
+msgid "Connections"
+msgstr "Туташуулар"
+
+msgid "Care and tools"
+msgstr "Тейлөө жана куралдар"
+
+msgid "About"
+msgstr "Компьютер жөнүндө"
+
+msgid "Security"
+msgstr "Коопсуздук"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Memory"
+msgstr "Эс тутум"
+
+msgid "Free on the disk"
+msgstr "Дисктеги бош орун"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Accessibility"
+msgstr "Атайын мүмкүнчүлүктөр"
+
+msgid "Mouse and touchpad"
+msgstr "Чычкан жана сенсордук такта"
+
+msgid "Keyboard"
+msgstr "Баскычтоп"
+
+msgid "Phones and devices"
+msgstr "Телефондор жана түзмөктөр"
+
+msgid "Apps"
+msgstr "Колдонмолор"
+
+msgid "Storage"
+msgstr "Сактагыч"
+
+msgid "Resources"
+msgstr "Ресурстар"
+
+msgid "Date and time"
+msgstr "Күн жана убакыт"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Privacy"
+msgstr "Купуялык"
+
+msgid "Accent color"
+msgstr "Акцент түсү"
+
+msgid "Messages wait in the panel. Urgent ones still appear."
+msgstr "Билдирүүлөр тактада күтөт. Шашылыштары баары бир көрүнөт."
+
+msgid "Show messages for"
+msgstr "Билдирүүлөрдү көрсөтүү убактысы"
+
+msgid "System sounds"
+msgstr "Система үндөрү"
+
+msgid "Text size"
+msgstr "Тексттин өлчөмү"
+
+msgid "For the desktop, and for the text in programs. To make everything larger, use Display."
+msgstr "Иш столу жана программалардагы текст үчүн. Баарын чоңойтуу үчүн «Экран» барагын колдонуңуз."
+
+msgid "Pointer size"
+msgstr "Курсордун өлчөмү"
+
+msgid "High contrast"
+msgstr "Жогорку контраст"
+
+msgid "Click a screen to change it."
+msgstr "Өзгөртүү үчүн экранды чыкылдатыңыз."
+
+msgid "Use this screen"
+msgstr "Бул экранды колдонуу"
+
+msgid "Resolution"
+msgstr "Чечилиш"
+
+msgid "Rotation"
+msgstr "Буруу"
+
+msgid "Position"
+msgstr "Жайгашуусу"
+
+msgid "To the left"
+msgstr "Солго"
+
+msgid "To the right"
+msgstr "Оңго"
+
+msgid "Mirror on every screen"
+msgstr "Бардык экрандарда бирдей сүрөт"
+
+msgid "Keep these screens as they are?"
+msgstr "Экрандар ушундай калсынбы?"
+
+msgid "Keep"
+msgstr "Калтыруу"
+
+msgid "Undo"
+msgstr "Артка кайтаруу"
+
+msgid "Play on"
+msgstr "Ойнотуучу түзмөк"
+
+msgid "Listen with"
+msgstr "Угуучу түзмөк"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Volume of each app"
+msgstr "Ар бир колдонмонун үнү"
+
+msgid "Pointer speed"
+msgstr "Курсордун ылдамдыгы"
+
+msgid "Left-handed"
+msgstr "Солакай үчүн"
+
+msgid "Natural scrolling"
+msgstr "Табигый сыдыруу"
+
+msgid "With natural scrolling the page follows your fingers, as on a phone."
+msgstr "Табигый сыдырууда барак телефондогудай манжаларыңызды ээрчийт."
+
+msgid "Tap the touchpad to click"
+msgstr "Сенсордук тактага тийип чыкылдатуу"
+
+msgid "Languages of the keyboard"
+msgstr "Баскычтоптун тилдери"
+
+msgid "Super+Space changes between them."
+msgstr "Super+Боштук аларды которот."
+
+msgid "Speed of a held key"
+msgstr "Басылган баскычтын кайталоо ылдамдыгы"
+
+msgid "Time until a held key repeats"
+msgstr "Басылган баскыч кайталанганга чейинки убакыт"
+
+msgid "Connect my devices"
+msgstr "Түзмөктөрүмдү туташтыруу"
+
+msgid "Pair, send files, find a phone"
+msgstr "Жупташтыруу, файл жөнөтүү, телефон табуу"
+
+msgid "Install KDE Connect on the phone or the other computer, in the same network. Messages, files and copied text then go between them, encrypted."
+msgstr "Ошол эле тармактагы телефонго же башка компьютерге KDE Connect орнотуңуз. Ошондо билдирүүлөр, файлдар жана көчүрүлгөн текст алардын ортосунда шифрленип жүрөт."
+
+msgid "Turn the screen off after"
+msgstr "Экранды өчүрүү убактысы"
+
+msgid "Lock after"
+msgstr "Кулпулоо убактысы"
+
+msgid "Sleep after"
+msgstr "Уйкуга кетүү убактысы"
+
+msgid "Never"
+msgstr "Эч качан"
+
+msgid "min"
+msgstr "мүн"
+
+msgid "Web pages"
+msgstr "Веб-барактар"
+
+msgid "E-mail"
+msgstr "Электрондук почта"
+
+msgid "Pictures"
+msgstr "Сүрөттөр"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Text files"
+msgstr "Тексттик файлдар"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Open at login"
+msgstr "Киргенде ачуу"
+
+msgid "Trash"
+msgstr "Себет"
+
+msgid "Share resources by itself"
+msgstr "Ресурстарды өзү бөлүштүрүү"
+
+msgid "The app in front goes first, hidden ones step back and give memory back when it is short. A low battery saves energy."
+msgstr "Алдыдагы колдонмо биринчи орунда турат, жашыруундары артка чегинип, эс тутум жетишпегенде аны бошотот. Батарея аз калганда энергия үнөмдөлөт."
+
+msgid "All running programs"
+msgstr "Бардык иштеп жаткан программалар"
+
+msgid "Set the clock from the internet"
+msgstr "Саатты интернеттен коюу"
+
+msgid "Time zone"
+msgstr "Убакыт алкагы"
+
+msgid "Change the password"
+msgstr "Сырсөздү алмаштыруу"
+
+msgid "Remember recent files"
+msgstr "Акыркы файлдарды эстеп калуу"
+
+msgid "Remember what was copied"
+msgstr "Көчүрүлгөндөрдү эстеп калуу"
+
+msgid "Only on this computer. Turning it off also deletes what is there."
+msgstr "Ушул компьютерде гана. Өчүрсөңүз, сакталгандары да жок кылынат."
+
+msgid "Firewall"
+msgstr "Брандмауэр"
+
+msgid "Nobody in the network reaches a program on this computer, unless you open its port."
+msgstr "Портун ачмайынча, тармактан эч ким бул компьютердеги программага жете албайт."
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Find a setting"
+msgstr "Жөндөөнү табуу"
+
+msgid "Wallpaper"
+msgstr "Тушкагаз"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Choose a picture"
+msgstr "Сүрөт тандоо"
+
+msgid "Font"
+msgstr "Арип"
+
+msgid "Round corners"
+msgstr "Тегерек бурчтар"
+
+msgid "Solid bar and panels"
+msgstr "Панель менен такталардын тунук эместиги"
+
+msgid "Outline of the clock"
+msgstr "Сааттын контуру"
+
+msgid "Clock on the desktop"
+msgstr "Иш столундагы саат"
+
+msgid "12-hour clock"
+msgstr "12 сааттык формат"
+
+msgid "Date on the desktop"
+msgstr "Иш столундагы дата"
+
+msgid "Date on the bar"
+msgstr "Панелдеги дата"
+
+msgid "Search"
+msgstr "Издөө"
+
+msgid "More options"
+msgstr "Дагы параметрлер"
+
+msgid "Make your own form"
+msgstr "Өз форматыңызды түзүү"
+
+msgid "Weekday"
+msgstr "Апта күнү"
+
+msgid "Month"
+msgstr "Ай"
+
+msgid "Year"
+msgstr "Жыл"
+
+msgid "Order"
+msgstr "Тартиби"
+
+msgid "Between them"
+msgstr "Ортосундагы белги"
+
+msgid "Two digits for days and months"
+msgstr "Күн менен ай эки сан менен"
+
+msgid "Seconds on the bar"
+msgstr "Панелдеги секунддар"
+
+msgid "The week starts on"
+msgstr "Аптанын башталышы"
+
+msgid "Numbers of the weeks"
+msgstr "Апталардын номери"
+
+msgid "Years"
+msgstr "Жылдар"
+
+msgid "When the lid closes"
+msgstr "Капкагы жабылганда"
+
+msgid "The power button"
+msgstr "Кубат баскычы"
+
+msgid "Magnifier"
+msgstr "Чоңойткуч"
+
+msgid "Delete trash after 30 days"
+msgstr "Таштандыны 30 күндөн кийин жок кылуу"
+
+msgid "Variable refresh rate"
+msgstr "Өзгөрмө жаңылануу жыштыгы"
+
+msgid "HDR from the next login"
+msgstr "HDR кийинки кирүүдөн баштап"
+
+msgid "Log me in without a password"
+msgstr "Мени сырсөзсүз киргизүү"
+
+msgid "Only after the start of the computer. Whoever starts it can read your files."
+msgstr "Компьютер күйгүзүлгөндө гана. Аны ким күйгүзсө, файлдарыңызды окуй алат."
+
+msgid "Other people"
+msgstr "Башка адамдар"
+
+msgid "My picture"
+msgstr "Менин сүрөтүм"
+
+msgid "Back to the usual look"
+msgstr "Демейки көрүнүшкө кайтуу"
+
+msgid "The colors, the wallpaper, the bar, the clock and the windows become as they were on the first day."
+msgstr "Түстөр, тушкагаз, панель, саат жана терезелер биринчи күндөгүдөй болот."
+
+msgid "Pointer color"
+msgstr "Курсордун түсү"
+
+msgid "Hue"
+msgstr "Түс өңү"
+
+msgid "Saturation"
+msgstr "Каныккандык"
+
+msgid "Lightness"
+msgstr "Ачыктык"
+
+msgid "Color code"
+msgstr "Түс коду"
+
+msgid "Multitasking"
+msgstr "Көп тапшырма"
+
+msgid "Arrange windows"
+msgstr "Терезелерди жайгаштыруу"
+
+msgid "Freely"
+msgstr "Эркин"
+
+msgid "In halves"
+msgstr "Экиге бөлүп"
+
+msgid "One large"
+msgstr "Бири чоң"
+
+msgid "Gap between windows"
+msgstr "Терезелердин аралыгы"
+
+msgid "Solidity of other windows"
+msgstr "Башка терезелердин тунук эместиги"
+
+msgid "Colored frame"
+msgstr "Түстүү алкак"
+
+msgid "Number of workspaces"
+msgstr "Иш мейкиндеринин саны"
+
+msgid "Super+T changes this. Super+arrow keys move an arranged window, Super+F lets it float."
+msgstr "Super+T муну өзгөртөт. Super+жебелер жайгаштырылган терезени жылдырат, Super+F аны эркин кылат."
+
+msgid "Super+Alt+S puts a window aside, Super+S brings it to any workspace and hides it again."
+msgstr "Super+Alt+S терезени четке коёт, Super+S аны каалаган иш мейкинине алып келип, кайра жашырат."
+
+msgid "Each screen has its own workspaces"
+msgstr "Ар бир экрандын өз иш мейкиндери бар"
+
+msgid "Only the screen with the pointer changes. Super+` goes to the next screen, Super+O sends a window there."
+msgstr "Курсор турган экран гана өзгөрөт. Super+` кийинки экранга өтөт, Super+O терезени ошол жакка жөнөтөт."
+
+msgid "Made by"
+msgstr "Автору"
+
+msgid "Desktop"
+msgstr "Иш столу"
+
+msgid "One color"
+msgstr "Бир түс"
+
+msgid "Background color"
+msgstr "Фондун түсү"
+
+msgid "How the picture fits"
+msgstr "Сүрөттү жайгаштыруу"
+
+msgid "Fills the screen"
+msgstr "Экранды толтурат"
+
+msgid "Seen as a whole"
+msgstr "Толугу менен көрүнөт"
+
+msgid "Darker"
+msgstr "Караңгыраак"
+
+msgid "Next picture after"
+msgstr "Кийинки сүрөткө чейин"
+
+msgid "The pictures come from the folder of your own picture."
+msgstr "Сүрөттөр өзүңүздүн сүрөтүңүздүн папкасынан алынат."
+
+msgid "Icons on the desktop"
+msgstr "Иш столундагы сүрөтчөлөр"
+
+msgid "Hidden"
+msgstr "Жашыруун"
+
+msgid "Home folder"
+msgstr "Үй папкасы"
+
+msgid "Open"
+msgstr "Ачуу"
+
+msgid "Open with another app"
+msgstr "Башка колдонмодо ачуу"
+
+msgid "Trust it and open"
+msgstr "Ишенип ачуу"
+
+msgid "Rename"
+msgstr "Атын өзгөртүү"
+
+msgid "Move to trash"
+msgstr "Себетке салуу"
+
+msgid "Empty the trash"
+msgstr "Себетти бошотуу"
+
+msgid "Eject"
+msgstr "Чыгаруу"
+
+msgid "Properties"
+msgstr "Касиеттери"
+
+msgid "Use the icons of Xfce"
+msgstr "Xfce сүрөтчөлөрүн колдонуу"
+
+msgid "Small"
+msgstr "Кичине"
+
+msgid "Medium"
+msgstr "Орточо"
+
+msgid "Large"
+msgstr "Чоң"
+
+msgid "Bar"
+msgstr "Панель"
+
+msgid "Edge of the screen"
+msgstr "Экрандын чети"
+
+msgid "Below"
+msgstr "Ылдыйда"
+
+msgid "Above"
+msgstr "Жогоруда"
+
+msgid "Apps on the bar"
+msgstr "Панелдеги колдонмолор"
+
+msgid "At the start"
+msgstr "Башында"
+
+msgid "In the middle"
+msgstr "Ортосунда"
+
+msgid "Hide the bar"
+msgstr "Панелди жашыруу"
+
+msgid "Move the pointer to the edge of the screen, and it comes back."
+msgstr "Курсорду экрандын четине жылдырсаңыз, панель кайра чыгат."
+
+msgid "Names of the windows"
+msgstr "Терезелердин аттары"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Battery in percent"
+msgstr "Батарея пайыз менен"
+
+msgid "Buttons of the windows"
+msgstr "Терезе баскычтары"
+
+msgid "Left"
+msgstr "Сол"
+
+msgid "Right"
+msgstr "Оң"
+
+msgid "Shadows"
+msgstr "Көлөкөлөр"
+
+msgid "Fill a half when dragged to an edge"
+msgstr "Четке сүйрөгөндө жарымын толтуруу"
+
+msgid "The keyboard follows the pointer"
+msgstr "Баскычтоп курсорду ээрчийт"
+
+msgid "A new window opens"
+msgstr "Жаңы терезе ачылат"
+
+msgid "In steps"
+msgstr "Тепкич түрүндө"
+
+msgid "Where there is room"
+msgstr "Бош жерде"
+
+msgid "At the pointer"
+msgstr "Курсордун жанында"
+
+msgid "Corner for messages"
+msgstr "Билдирүүлөрдүн бурчу"
+
+msgid "Speed of the wheel"
+msgstr "Дөңгөлөктүн ылдамдыгы"
+
+msgid "Faster when moved quickly"
+msgstr "Тез жылдырганда ылдамыраак"
+
+msgid "Time for a double click"
+msgstr "Кош чыкылдатуу убактысы"
+
+msgid "Touchpad rests while typing"
+msgstr "Терүү учурунда сенсордук такта өчүк"
+
+msgid "Both buttons are the middle one"
+msgstr "Эки баскыч чогуу ортоңку баскыч болот"
+
+msgid "Number keys on after login"
+msgstr "Киргенден кийин сан баскычтары күйүк"
+
+msgid "Caps Lock is"
+msgstr "Caps Lock баскычы"
+
+msgid "Change the language with"
+msgstr "Тилди которуу"
+
+msgid "Shortcuts"
+msgstr "Ыкчам баскычтар"
+
+msgid "Choose a program for each of these keys."
+msgstr "Бул баскычтардын ар бирине программа тандаңыз."
+
+msgid "Windows"
+msgstr "Терезелер"
+
+msgid "Workspaces and screens"
+msgstr "Иш мейкиндери жана экрандар"
+
+msgid "Fill the screen, or hide"
+msgstr "Экранды толтуруу же жашыруу"
+
+msgid "Go to the window beside"
+msgstr "Жанындагы терезеге өтүү"
+
+msgid "Go to a workspace"
+msgstr "Иш мейкинине өтүү"
+
+msgid "Take the window to a workspace"
+msgstr "Терезени иш мейкинине алып өтүү"
+
+msgid "Go to the next screen"
+msgstr "Кийинки экранга өтүү"
+
+msgid "Send the window to the next screen"
+msgstr "Терезени кийинки экранга жөнөтүү"
+
+msgid "Nothing"
+msgstr "Эч нерсе"
+
+msgid "Warmth"
+msgstr "Жылуулук"
+
+msgid "Night light in the evening"
+msgstr "Кечинде түнкү жарык"
+
+msgid "Dark mode in the evening"
+msgstr "Кечинде караңгы режим"
+
+msgid "The evening is from 18:00 to 6:00."
+msgstr "Кеч 18:00дөн 6:00гө чейин."
+
+msgid "Name of this computer"
+msgstr "Бул компьютердин аты"
+
+msgid "Stage"
+msgstr "Сахна"
+
+msgid "Picture held"
+msgstr "Сүрөт токтотулду"
+
+msgid "Swap two screens"
+msgstr "Эки экранды алмаштыруу"
+
+msgid "The stage is the screen that others look at. The bar, icons and messages stay off it, and its picture can stand still."
+msgstr "Сахна — башкалар карап турган экран. Ага панель, сүрөтчөлөр жана билдирүүлөр чыкпайт, сүрөтү да кыймылсыз тура алат."
+
+msgid "Dark mode"
+msgstr "Караңгы режим"
+
+msgid "On"
+msgstr "Күйүк"
+
+msgid "Off"
+msgstr "Өчүк"
+
+msgid "Language"
+msgstr "Тил"
+
+msgid "Screenshot"
+msgstr "Экран сүрөтү"
+
+msgid "Volume"
+msgstr "Үндүн деңгээли"
+
+msgid "Lock"
+msgstr "Кулпулоо"
+
+msgid "Brightness"
+msgstr "Жарыктык"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Not available"
+msgstr "Жеткиликсиз"
+
+msgid "Power"
+msgstr "Кубат"
+
+msgid "Saving"
+msgstr "Үнөмдөө"
+
+msgid "Balanced"
+msgstr "Тең салмактуу"
+
+msgid "Fast"
+msgstr "Тез"
+
+msgid "Just closed"
+msgstr "Жаңы эле жабылган"
+
+msgid "Timer"
+msgstr "Таймер"
+
+msgid "Focus"
+msgstr "Көңүл топтоо"
+
+msgid "It counts down on the bar"
+msgstr "Панелде артка санайт"
+
+msgid "Time is up"
+msgstr "Убакыт бүттү"
+
+msgid "Keep these programs as a nest"
+msgstr "Бул программаларды топ кылып сактоо"
+
+msgid "Try it out without installing it"
+msgstr "Орнотпостон сынап көрүү"
+
+msgid "Animations"
+msgstr "Анимация"
+
+msgid "Night light"
+msgstr "Түнкү жарык"
+
+msgid "Health"
+msgstr "Абалы"
+
+msgid "Record"
+msgstr "Жаздыруу"
+
+msgid "Stop"
+msgstr "Токтотуу"
+
+msgid "Copy text"
+msgstr "Текстти көчүрүү"
+
+msgid "The battery is almost empty"
+msgstr "Батарея дээрлик бош"
+
+msgid "Plug the computer in soon."
+msgstr "Компьютерди жакында кубатка сайыңыз."
+
+msgid "Guest"
+msgstr "Конок"
+
+msgid "No password needed"
+msgstr "Сырсөз керек эмес"
+
+msgid "Password"
+msgstr "Сырсөз"
+
+msgid "Unlock"
+msgstr "Кулпусун ачуу"
+
+msgid "Log in"
+msgstr "Кирүү"
+
+msgid "Good morning"
+msgstr "Кутман таң"
+
+msgid "Good afternoon"
+msgstr "Кутман күн"
+
+msgid "Good evening"
+msgstr "Кутман кеч"
+
+msgid "AI programs"
+msgstr "ЖИ программалары"
+
+msgid "Let AI programs control this computer"
+msgstr "ЖИ программаларына бул компьютерди башкарууга уруксат берүү"
+
+msgid "They connect with MCP. Without your yes, they cannot change anything."
+msgstr "Алар MCP аркылуу туташат. Сиздин макулдугуңузсуз эч нерсени өзгөртө алышпайт."
+
+msgid "Copy the connection"
+msgstr "Туташууну көчүрүү"
+
+msgid "Paste it into the MCP settings of your AI program."
+msgstr "Аны ЖИ программаңыздын MCP жөндөөлөрүнө чаптаңыз."
+
+msgid "What it may do by itself"
+msgstr "Өз алдынча эмне кыла алат"
+
+msgid "Stop it now"
+msgstr "Азыр токтотуу"
+
+msgid "Ask first"
+msgstr "Адегенде суроо"
+
+msgid "It asks you before everything that it does."
+msgstr "Ар бир иштин алдында сизден сурайт."
+
+msgid "Helper"
+msgstr "Жардамчы"
+
+msgid "It uses the desktop by itself, and asks before it installs something."
+msgstr "Иш столун өзү колдонот, бирдеме орнотордон мурун сурайт."
+
+msgid "Automatic"
+msgstr "Автоматтык"
+
+msgid "It also installs and updates by itself. It always asks before it removes something."
+msgstr "Өзү орнотуп, жаңыртат да. Бирдеме алып салардан мурун дайыма сурайт."
+
+msgid "Until {}."
+msgstr "{} чейин."
+
+msgid "Caps Lock is on"
+msgstr "Caps Lock күйүк"
+
+msgid "Notifications"
+msgstr "Билдирмелер"
+
+msgid "Airplane mode"
+msgstr "Учак режими"
+
+msgid "Do not disturb"
+msgstr "Тынчымды алба"
+
+msgid "No notifications"
+msgstr "Билдирме жок"
+
+msgid "Checking…"
+msgstr "Текшерилүүдө…"
+
+msgid "Same as now"
+msgstr "Азыркыдай эле"
+
+msgid "This file cannot be shown here"
+msgstr "Бул файлды бул жерде көрсөтүүгө болбойт"
+
+msgid "The password is wrong. Try again."
+msgstr "Сырсөз туура эмес. Кайра аракет кылыңыз."
+
+msgid "Apps change after you log in again"
+msgstr "Колдонмолор кайра киргенден кийин өзгөрөт"
+
+msgid "New window"
+msgstr "Жаңы терезе"
+
+msgid "Keep on the bar"
+msgstr "Панелге кадап коюу"
+
+msgid "Remove from the bar"
+msgstr "Панелден алып салуу"
+
+msgid "Close"
+msgstr "Жабуу"
+
+msgid "No open windows"
+msgstr "Ачык терезе жок"
+
+msgid "Settings"
+msgstr "Жөндөөлөр"
+
+msgid "Size of everything on the screen"
+msgstr "Экрандагы бардык нерсенин өлчөмү"
+
+msgid "Printers"
+msgstr "Принтерлер"
+
+msgid "Files"
+msgstr "Файлдар"
+
+msgid "Updates"
+msgstr "Жаңыртуулар"
+
+msgid "Copy"
+msgstr "Көчүрүү"
+
+msgid "Only in this version"
+msgstr "Ушул версияда гана"
+
+msgid "Only in the file of today"
+msgstr "Бүгүнкү файлда гана"
+
+msgid "Font of titles"
+msgstr "Аталыштардын ариби"
+
+msgid "Font of documents"
+msgstr "Документтердин ариби"
+
+msgid "Font of code and the terminal"
+msgstr "Код жана терминал ариби"
+
+msgid "A terminal that is open keeps its font until you open a new one."
+msgstr "Ачык турган терминал жаңысын ачканга чейин арибин сактайт."
+
+msgid "As in the interface"
+msgstr "Интерфейстегидей"
+
+msgid "Smooth letters"
+msgstr "Жылмаланган тамгалар"
+
+msgid "In gray"
+msgstr "Боз түстө"
+
+msgid "In color"
+msgstr "Түстүү"
+
+msgid "Fit letters to the pixels"
+msgstr "Тамгаларды пикселдерге тууралоо"
+
+msgid "Slightly"
+msgstr "Бир аз"
+
+msgid "Fully"
+msgstr "Толук"
+
+msgid "Order of the colors in a pixel"
+msgstr "Пикселдеги түстөрдүн тартиби"
+
+msgid "Kind of movement"
+msgstr "Кыймылдын түрү"
+
+msgid "Calm"
+msgstr "Жай"
+
+msgid "Usual"
+msgstr "Кадимки"
+
+msgid "Lively"
+msgstr "Шайдоот"
+
+msgid "Speed of movement"
+msgstr "Кыймылдын ылдамдыгы"
+
+msgid "Icons"
+msgstr "Сүрөтчөлөр"
+
+msgid "Shape of the pointer"
+msgstr "Курсордун формасы"
+
+msgid "Look of programs"
+msgstr "Программалардын көрүнүшү"
+
+msgid "Add from a file"
+msgstr "Файлдан кошуу"
+
+msgid "Icons, pointers and looks for programs, packed as tar or zip."
+msgstr "Программалар үчүн сүрөтчөлөр, курсорлор жана көрүнүштөр, tar же zip архивинде."
+
+msgid "Nothing in this file can be added"
+msgstr "Бул файлда кошо турган эч нерсе жок"
+
+msgid "Stretched"
+msgstr "Созулган"
+
+msgid "Side by side"
+msgstr "Катарлаш"
+
+msgid "Across all screens"
+msgstr "Бардык экрандарга жайылтып"
+
+msgid "Into a second color"
+msgstr "Экинчи түскө өтүү"
+
+msgid "Second color"
+msgstr "Экинчи түс"
+
+msgid "In random order"
+msgstr "Кокустук тартипте"
+
+msgid "Another picture in the evening"
+msgstr "Кечинде башка сүрөт"
+
+msgid "For the screen"
+msgstr "Кайсы экран үчүн"
+
+msgid "All"
+msgstr "Баары"
+
+msgid "As on all"
+msgstr "Баарындагыдай"
+
+msgid "Save this look as a file"
+msgstr "Бул көрүнүштү файлга сактоо"
+
+msgid "Take a look from a file"
+msgstr "Көрүнүштү файлдан алуу"
+
+msgid "Stay awake"
+msgstr "Уктабоо"
+
+msgid "Dim the screen after"
+msgstr "Экранды күңүрттөтүү убактысы"
+
+msgid "When nobody is there"
+msgstr "Эч ким жокто"
+
+msgid "Plugged in"
+msgstr "Кубатка сайылганда"
+
+msgid "On battery"
+msgstr "Батареядан иштегенде"
+
+msgid "When the battery is almost empty"
+msgstr "Батарея дээрлик бошогондо"
+
+msgid "Hibernate"
+msgstr "Гибернация"
+
+msgid "Sleep, then hibernate"
+msgstr "Уйку, андан кийин гибернация"
+
+msgid "Keyboard light"
+msgstr "Баскычтоптун жарыгы"
+
+msgid "Programs in the background"
+msgstr "Фондогу программалар"
+
+msgid "Programs such as chats show here that they run. What has no room is behind the arrow."
+msgstr "Чат сыяктуу программалар иштеп жатканын ушул жерде көрсөтөт. Батпагандары жебенин артында."
+
+msgid "Where each sign stands"
+msgstr "Ар бир белгинин орду"
+
+msgid "On the bar"
+msgstr "Панелде"
+
+msgid "Behind the arrow"
+msgstr "Жебенин артында"
+
+msgid "No program shows a sign now"
+msgstr "Азыр эч бир программанын белгиси жок"
+
+msgid "This program does not answer"
+msgstr "Бул программа жооп бербейт"
+
+msgid "There is nothing in this menu"
+msgstr "Бул менюда эч нерсе жок"
+
+msgid "Places"
+msgstr "Жерлер"
+
+msgid "Recent files"
+msgstr "Акыркы файлдар"
+
+msgid "Clear this list"
+msgstr "Бул тизмени тазалоо"
+
+msgid "Nothing here yet"
+msgstr "Азырынча эч нерсе жок"
+
+msgid "New"
+msgstr "Жаңы"
+
+msgid "Add to favorites"
+msgstr "Тандалмаларга кошуу"
+
+msgid "Remove from favorites"
+msgstr "Тандалмалардан алып салуу"
+
+msgid "Put on the desktop"
+msgstr "Иш столуна коюу"
+
+msgid "No longer open at login"
+msgstr "Киргенде мындан ары ачпоо"
+
+msgid "Hide from the menu"
+msgstr "Менюдан жашыруу"
+
+msgid "Show in the menu"
+msgstr "Менюда көрсөтүү"
+
+msgid "Hidden apps"
+msgstr "Жашырылган колдонмолор"
+
+msgid "Remove this app"
+msgstr "Бул колдонмону алып салуу"
+
+msgid "Open with the other graphics card"
+msgstr "Башка видеокарта менен ачуу"
+
+msgid "Name"
+msgstr "Аты"
+
+msgid "Icon"
+msgstr "Сүрөтчө"
+
+msgid "Command"
+msgstr "Буйрук"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Save"
+msgstr "Сактоо"
+
+msgid "Undo all changes"
+msgstr "Бардык өзгөртүүлөрдү кайтаруу"
+
+msgid "Run a command"
+msgstr "Буйрук аткаруу"
+
+msgid "Tab completes it, Ctrl+Enter runs it in a terminal."
+msgstr "Tab аны толуктайт, Ctrl+Enter терминалда аткарат."
+
+msgid "There is no program “{}”."
+msgstr "«{}» деген программа жок."
+
+msgid "Show in its folder"
+msgstr "Папкасында көрсөтүү"
+
+msgid "Open with {}"
+msgstr "{} менен ачуу"
+
+msgid "Remove from this list"
+msgstr "Бул тизмеден алып салуу"
+
+msgid "Width of the start menu"
+msgstr "Баштоо менюсунун туурасы"
+
+msgid "Height of the start menu"
+msgstr "Баштоо менюсунун бийиктиги"
+
+msgid "Columns in the start menu"
+msgstr "Баштоо менюсундагы тилкелер"
+
+msgid "Icons in the start menu"
+msgstr "Баштоо менюсундагы сүрөтчөлөр"
+
+msgid "Most used apps first"
+msgstr "Көп колдонулгандар биринчи"
+
+msgid "Favorites in the start menu"
+msgstr "Баштоо менюсундагы тандалмалар"
+
+msgid "Categories in the start menu"
+msgstr "Баштоо менюсундагы категориялар"
+
+msgid "Places in the start menu"
+msgstr "Баштоо менюсундагы жерлер"
+
+msgid "Recent files in the start menu"
+msgstr "Баштоо менюсундагы акыркы файлдар"
+
+msgid "Title bars"
+msgstr "Аталыш тилкелери"
+
+msgid "Workspaces"
+msgstr "Иш мейкиндери"
+
+msgid "Corners and gestures"
+msgstr "Бурчтар жана жаңсоолор"
+
+msgid "Order of the buttons"
+msgstr "Баскычтардын тартиби"
+
+msgid "Choose a button, then move it with the arrows or take it away."
+msgstr "Баскычты тандап, жебелер менен жылдырыңыз же алып салыңыз."
+
+msgid "Double click on the title"
+msgstr "Аталышты кош чыкылдатуу"
+
+msgid "Middle click on the title"
+msgstr "Аталышты ортоңку баскыч менен чыкылдатуу"
+
+msgid "Right click on the title"
+msgstr "Аталышты оң баскыч менен чыкылдатуу"
+
+msgid "Wheel on the title"
+msgstr "Аталыштагы дөңгөлөк"
+
+msgid "Fill the screen"
+msgstr "Экранды толтуруу"
+
+msgid "Roll up"
+msgstr "Аталышына түрүү"
+
+msgid "Minimize"
+msgstr "Кичирейтип жашыруу"
+
+msgid "Behind the others"
+msgstr "Башкалардын артына"
+
+msgid "Always on top"
+msgstr "Дайыма үстүндө"
+
+msgid "On all workspaces"
+msgstr "Бардык иш мейкиндеринде"
+
+msgid "Menu of the window"
+msgstr "Терезенин менюсу"
+
+msgid "Move"
+msgstr "Жылдыруу"
+
+msgid "Change the size"
+msgstr "Өлчөмүн өзгөртүү"
+
+msgid "To another workspace"
+msgstr "Башка иш мейкинине"
+
+msgid "To the next screen"
+msgstr "Кийинки экранга"
+
+msgid "Icon of the program"
+msgstr "Программанын сүрөтчөсү"
+
+msgid "Key for moving a window anywhere"
+msgstr "Терезени каалаган жеринен жылдыруучу баскыч"
+
+msgid "Hold it and drag: the left button moves the window, the right one changes its size."
+msgstr "Аны басып туруп сүйрөңүз: сол баскыч терезени жылдырат, оң баскыч өлчөмүн өзгөртөт."
+
+msgid "Width of the edge for resizing"
+msgstr "Өлчөм өзгөртүүчү четтин туурасы"
+
+msgid "Programs cannot come to the front by themselves"
+msgstr "Программалар өз алдынча алдыга чыга албайт"
+
+msgid "The bar shows which window wants you instead."
+msgstr "Анын ордуна панель кайсы терезе сизди чакырып жатканын көрсөтөт."
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab көрсөтөт"
+
+msgid "As a list"
+msgstr "Тизме түрүндө"
+
+msgid "Alt+Tab goes through all workspaces"
+msgstr "Alt+Tab бардык иш мейкиндерин кыдырат"
+
+msgid "Alt+Tab stays on this screen"
+msgstr "Alt+Tab ушул экранда гана калат"
+
+msgid "Alt+Tab appears after"
+msgstr "Alt+Tab чыкканга чейинки убакыт"
+
+msgid "Only the windows of this workspace on the bar"
+msgstr "Панелде ушул иш мейкининин терезелери гана"
+
+msgid "Names of the workspaces"
+msgstr "Иш мейкиндеринин аттары"
+
+msgid "The first one comes after the last"
+msgstr "Акыркысынан кийин биринчиси келет"
+
+msgid "Drag a window to the side to change the workspace"
+msgstr "Иш мейкинин алмаштыруу үчүн терезени капталга сүйрөө"
+
+msgid "Hold the window at the left or right edge of the screen for a moment."
+msgstr "Терезени экрандын сол же оң четинде бир аз кармап туруңуз."
+
+msgid "The corners of the screen do something"
+msgstr "Экрандын бурчтары иш аткарат"
+
+msgid "Move the pointer into a corner. Nothing happens while a program fills the screen."
+msgstr "Курсорду бурчка жылдырыңыз. Программа экранды толтуруп турганда эч нерсе болбойт."
+
+msgid "Corner"
+msgstr "Бурч"
+
+msgid "The pointer waits in the corner for"
+msgstr "Курсордун бурчта күтүү убактысы"
+
+msgid "Gestures on the touchpad"
+msgstr "Сенсордук тактадагы жаңсоолор"
+
+msgid "What the fingers do"
+msgstr "Манжалар эмне кылат"
+
+msgid "Swipe left"
+msgstr "Солго сүрүү"
+
+msgid "Swipe right"
+msgstr "Оңго сүрүү"
+
+msgid "Swipe up"
+msgstr "Өйдө сүрүү"
+
+msgid "Swipe down"
+msgstr "Ылдый сүрүү"
+
+msgid "Pinch together"
+msgstr "Манжаларды жакындатуу"
+
+msgid "Spread apart"
+msgstr "Манжаларды ажыратуу"
+
+msgid "Rest and hold"
+msgstr "Коюп, кармап туруу"
+
+msgid "Edge of the touchscreen"
+msgstr "Сенсордук экрандын чети"
+
+msgid "Swipe with one finger from the edge into the screen."
+msgstr "Бир манжа менен четинен экрандын ичине сүрүңүз."
+
+msgid "Show the desktop"
+msgstr "Иш столун көрсөтүү"
+
+msgid "Next workspace"
+msgstr "Кийинки иш мейкини"
+
+msgid "Previous workspace"
+msgstr "Мурунку иш мейкини"
+
+msgid "Add a workspace"
+msgstr "Иш мейкинин кошуу"
+
+msgid "Remove this workspace"
+msgstr "Бул иш мейкинин алып салуу"
+
+msgid "Sticky keys"
+msgstr "Жабышма баскычтар"
+
+msgid "Shift, Ctrl, Alt and the Windows key count for the next key after one press. Two presses lock them, a third one lets go."
+msgstr "Shift, Ctrl, Alt жана Windows баскычы бир басуудан кийин кийинки баскычка таасир этет. Эки жолу басуу аларды бекитет, үчүнчүсү бошотот."
+
+msgid "Ask after pressing Shift five times"
+msgstr "Shift беш жолу басылгандан кийин суроо"
+
+msgid "Turn on sticky keys?"
+msgstr "Жабышма баскычтар күйгүзүлсүнбү?"
+
+msgid "Turn on"
+msgstr "Күйгүзүү"
+
+msgid "Not now"
+msgstr "Азыр эмес"
+
+msgid "Do not ask again"
+msgstr "Экинчи сурабоо"
+
+msgid "Slow keys"
+msgstr "Жай баскычтар"
+
+msgid "Hold each key for"
+msgstr "Ар бир баскычты кармоо убактысы"
+
+msgid "Ignore repeated presses"
+msgstr "Кайталанган басууларды этибарга албоо"
+
+msgid "Ignore the same key for"
+msgstr "Ошол эле баскычты этибарга албоо убактысы"
+
+msgid "Show when Caps Lock or Num Lock changes"
+msgstr "Caps Lock же Num Lock өзгөргөндө көрсөтүү"
+
+msgid "Sounds for these keys"
+msgstr "Бул баскычтардын үндөрү"
+
+msgid "Move the pointer with the number pad"
+msgstr "Курсорду сан баскычтары менен жылдыруу"
+
+msgid "While Num Lock is off: 5 clicks, + clicks twice, 0 holds and . lets go. / * - choose the left, middle or right button."
+msgstr "Num Lock өчүк кезде: 5 чыкылдатат, + эки жолу чыкылдатат, 0 кармап турат, . коё берет. / * - сол, ортоңку же оң баскычты тандайт."
+
+msgid "Speed with the number pad"
+msgstr "Сан баскычтары менен ылдамдык"
+
+msgid "Time until full speed"
+msgstr "Толук ылдамдыкка чейинки убакыт"
+
+msgid "Click by resting the pointer"
+msgstr "Курсорду токтотуп чыкылдатуу"
+
+msgid "Rest before the click"
+msgstr "Чыкылдатуу алдындагы тыныгуу"
+
+msgid "Right click by holding the left button"
+msgstr "Сол баскычты басып туруп оң чыкылдатуу"
+
+msgid "Hold the button for"
+msgstr "Баскычты кармоо убактысы"
+
+msgid "Flash instead of a sound"
+msgstr "Үндүн ордуна жарк этүү"
+
+msgid "Window title"
+msgstr "Терезенин аталышы"
+
+msgid "Whole screen"
+msgstr "Бүт экран"
+
+msgid "Ctrl shows where the pointer is"
+msgstr "Ctrl курсордун ордун көрсөтөт"
+
+msgid "Magnify more or less"
+msgstr "Көбүрөөк же азыраак чоңойтуу"
+
+msgid "Magnification"
+msgstr "Чоңойтуу"
+
+msgid "It magnifies"
+msgstr "Эмне чоңойтулат"
+
+msgid "Around the pointer"
+msgstr "Курсордун айланасы"
+
+msgid "Follow what is typed"
+msgstr "Терилген текстти ээрчүү"
+
+msgid "Click"
+msgstr "Чыкылдатуу"
+
+msgid "Double click"
+msgstr "Кош чыкылдатуу"
+
+msgid "Right click"
+msgstr "Оң чыкылдатуу"
+
+msgid "Drag"
+msgstr "Сүйрөө"
+
+msgid "To another corner"
+msgstr "Башка бурчка"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "Зымдуу тармак"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "Мобилдик интернет"
+
+msgid "Hotspot"
+msgstr "Байланыш түйүнү"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "Башка түзмөктөр интернетке ушул компьютер аркылуу чыгат. Ал убакта компьютер өзүнүн Wi-Fi тармагынан чыгып турат."
+
+msgid "Connect"
+msgstr "Туташтыруу"
+
+msgid "Disconnect"
+msgstr "Ажыратуу"
+
+msgid "Forget"
+msgstr "Унутуу"
+
+msgid "Connecting…"
+msgstr "Туташууда…"
+
+msgid "Almost there…"
+msgstr "Дээрлик даяр…"
+
+msgid "Hidden network"
+msgstr "Жашыруун тармак"
+
+msgid "Name of the network"
+msgstr "Тармактын аты"
+
+msgid "Search again"
+msgstr "Кайра издөө"
+
+msgid "Searching…"
+msgstr "Изделүүдө…"
+
+msgid "No internet"
+msgstr "Интернет жок"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "Бул компьютер туташкан, бирок тармак интернетке чыкпайт."
+
+msgid "This network wants you to log in on a web page first."
+msgstr "Бул тармак адегенде веб-баракта кирүүңүздү талап кылат."
+
+msgid "Open the login page"
+msgstr "Кирүү барагын ачуу"
+
+msgid "Saved"
+msgstr "Сакталган"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "Бул тармактын сырсөзү жок. Жакын жердегилер жөнөтүлгөн маалыматты окуй алышы мүмкүн."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "Бул тармакка компаниянын же мектептин аккаунту керек. Аны тармактын чоо-жайына киргизиңиз."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "Бул тармактын коргоосу эскирген жана оңой бузулат. Аны тармактын чоо-жайында гана жөндөөгө болот."
+
+msgid "Network details"
+msgstr "Тармактын чоо-жайы"
+
+msgid "The connection did not work. Try again."
+msgstr "Туташуу ишке ашкан жок. Кайра аракет кылыңыз."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "Тармак бул компьютерди кабыл алган жок. Сырсөз туура эмес же тармак өтө алыс болушу мүмкүн."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "Тармак жооп бербейт. Роутерди кайра жүргүзүү жардам бериши мүмкүн."
+
+msgid "This network is not nearby any more."
+msgstr "Бул тармак эми жакын жерде жок."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "Муну өзгөртүүгө уруксатыңыз жок. Бул компьютерди тейлеген адамга кайрылыңыз."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "Тармак кызматы жооп бербейт. Бир аздан кийин кайра аракет кылыңыз."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "Бул жерден тармак тандоого болбойт, анткени бул компьютерде NetworkManager иштебейт."
+
+msgid "This computer has no Wi-Fi."
+msgstr "Бул компьютерде Wi-Fi жок."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Компьютердеги баскыч же которгуч Wi-Fi'ды өчүрүп койгон."
+
+msgid "The password has at least 8 characters."
+msgstr "Сырсөз кеминде 8 белгиден турат."
+
+msgid "No cable"
+msgstr "Кабель жок"
+
+msgid "All networks"
+msgstr "Бардык тармактар"
+
+msgid "No networks nearby"
+msgstr "Жакын жерде тармак жок"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "Бул VPN сырсөзүн бул жерде көрсөтүүгө мүмкүн болбогон жол менен сурайт. Сырсөздү тармактын чоо-жайына сактап, андан кийин VPN'ди кайра күйгүзүңүз."
+
+msgid "Private key"
+msgstr "Купуя ачкыч"
+
+msgid "Password of the certificate"
+msgstr "Сертификаттын сырсөзү"
+
+msgid "Show the password"
+msgstr "Сырсөздү көрсөтүү"
+
+msgid "Cancel"
+msgstr "Жокко чыгаруу"
+
+msgid "Back"
+msgstr "Артка"
+
+msgid "My shortcuts"
+msgstr "Менин ыкчам баскычтарым"
+
+msgid "New shortcut"
+msgstr "Жаңы ыкчам баскыч"
+
+msgid "Press the new keys"
+msgstr "Жаңы баскычтарды басыңыз"
+
+msgid "Esc cancels."
+msgstr "Esc жокко чыгарат."
+
+msgid "Choose the held keys here, then press the last one."
+msgstr "Кармап туруучу баскычтарды бул жерден тандап, анан акыркысын басыңыз."
+
+msgid "Used by: {}"
+msgstr "Колдонгон: {}"
+
+msgid "Take over"
+msgstr "Өзүнө алуу"
+
+msgid "Other keys"
+msgstr "Башка баскычтар"
+
+msgid "Use anyway"
+msgstr "Баары бир колдонуу"
+
+msgid "Many apps use these keys themselves. They no longer get them."
+msgstr "Көп колдонмолор бул баскычтарды өздөрү колдонот. Эми алар бул баскычтарды албай калат."
+
+msgid "This key is for typing. Hold Ctrl, Alt or Super with it."
+msgstr "Бул баскыч терүү үчүн. Аны менен кошо Ctrl, Alt же Super'ди басып туруңуз."
+
+msgid "Ctrl+Alt+F1 to F12 belong to the system itself. They are the way out when a screen hangs."
+msgstr "Ctrl+Alt+F1–F12 системанын өзүнө тиешелүү. Экран катып калганда алар чыгуу жолу болот."
+
+msgid "These keys change the language of the keyboard. The page Keyboard has other ones for that."
+msgstr "Бул баскычтар баскычтоптун тилин алмаштырат. Ал үчүн «Баскычтоп» барагында башкалары бар."
+
+msgid "Change"
+msgstr "Өзгөртүү"
+
+msgid "Remove"
+msgstr "Алып салуу"
+
+msgid "Add other keys"
+msgstr "Башка баскычтарды кошуу"
+
+msgid "Set back to"
+msgstr "Буга кайтаруу"
+
+msgid "Set all shortcuts back"
+msgstr "Бардык ыкчам баскычтарды кайтаруу"
+
+msgid "The keys of the desktop are then as on the first day. My shortcuts stay where their keys are free."
+msgstr "Иш столунун баскычтары биринчи күндөгүдөй болот. Менин ыкчам баскычтарым баскычтары бош болсо сакталат."
+
+msgid "Open an app"
+msgstr "Колдонмо ачуу"
+
+msgid "Open a page or turn a switch"
+msgstr "Барак ачуу же которгучту басуу"
+
+msgid "Such as: firefox --private-window"
+msgstr "Мисалы: firefox --private-window"
+
+msgid "There is no such program on this computer."
+msgstr "Бул компьютерде мындай программа жок."
+
+msgid "The file ~/.config/labwc/rc.xml is your own, so changes made here have no effect."
+msgstr "~/.config/labwc/rc.xml файлы сиздики, ошондуктан бул жердеги өзгөртүүлөр таасир этпейт."
+
+msgid "Louder"
+msgstr "Катуураак"
+
+msgid "Quieter"
+msgstr "Акырыныраак"
+
+msgid "Sound off or on"
+msgstr "Үндү өчүрүү же күйгүзүү"
+
+msgid "Play or pause"
+msgstr "Ойнотуу же тыныгуу"
+
+msgid "Pause"
+msgstr "Тыныгуу"
+
+msgid "Next track"
+msgstr "Кийинки трек"
+
+msgid "Previous track"
+msgstr "Мурунку трек"
+
+msgid "Brighter screen"
+msgstr "Экранды жарыгыраак кылуу"
+
+msgid "Darker screen"
+msgstr "Экранды караңгыраак кылуу"
+
+msgid "Previous window"
+msgstr "Мурунку терезе"
+
+msgid "Screenshot of the whole screen"
+msgstr "Бүт экрандын сүрөтү"
+
+msgid "Show the window put aside"
+msgstr "Четке коюлган терезени көрсөтүү"
+
+msgid "Calculator"
+msgstr "Калькулятор"
+
+msgid "Documents"
+msgstr "Документтер"
+
+msgid "Spreadsheets"
+msgstr "Электрондук жадыбалдар"
+
+msgid "Presentations"
+msgstr "Презентациялар"
+
+msgid "Source code"
+msgstr "Баштапкы код"
+
+msgid "Files open with"
+msgstr "Файлдарды ачуучу колдонмолор"
+
+msgid "These start when you log in. Turn off what you do not need: the computer is ready sooner."
+msgstr "Булар сиз киргенде башталат. Кереги жогун өчүрүңүз: компьютер тезирээк даяр болот."
+
+msgid "The desktop does this itself, so it stays off"
+msgstr "Муну иш столу өзү аткарат, ошондуктан ал өчүк бойдон калат"
+
+msgid "From the system"
+msgstr "Системадан"
+
+msgid "Wait before it starts"
+msgstr "Баштоо алдында күтүү"
+
+msgid "Start now"
+msgstr "Азыр баштоо"
+
+msgid "{} s"
+msgstr "{} с"
+
+msgid "What is plugged in"
+msgstr "Туташтырылган түзмөктөр"
+
+msgid "When a USB drive comes"
+msgstr "USB диск туташканда"
+
+msgid "When a memory card comes"
+msgstr "Эс тутум картасы салынганда"
+
+msgid "When a disc comes"
+msgstr "Диск салынганда"
+
+msgid "When a camera comes"
+msgstr "Камера туташканда"
+
+msgid "When a phone or player comes"
+msgstr "Телефон же плеер туташканда"
+
+msgid "Open the folder"
+msgstr "Папканы ачуу"
+
+msgid "Do nothing"
+msgstr "Эч нерсе кылбоо"
+
+msgid "It is plugged in. Do you want to open it?"
+msgstr "Ал туташтырылды. Аны ачасызбы?"
+
+msgid "You can take it out now."
+msgstr "Эми аны сууруп алсаңыз болот."
+
+msgid "Still used by {}. Close it and try again."
+msgstr "Аны дагы эле {} колдонууда. Аны жаап, кайра аракет кылыңыз."
+
+msgid "A program still uses it. Close its files and try again."
+msgstr "Аны дагы эле кайсы бир программа колдонууда. Файлдарын жаап, кайра аракет кылыңыз."
+
+msgid "Please wait, leave it in"
+msgstr "Күтө туруңуз, аны сууруп албаңыз"
+
+msgid "Locked with a password"
+msgstr "Сырсөз менен кулпуланган"
+
+msgid "Password for {}"
+msgstr "{} үчүн сырсөз"
+
+msgid "It could not be opened."
+msgstr "Аны ачуу мүмкүн болбоду."
+
+msgid "It could not be ejected. Leave it in and try again."
+msgstr "Аны чыгаруу мүмкүн болбоду. Сууруп албай, кайра аракет кылыңыз."
+
+msgid "USB drive"
+msgstr "USB диск"
+
+msgid "Memory card"
+msgstr "Эс тутум картасы"
+
+msgid "Disc"
+msgstr "Диск"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Phone or player"
+msgstr "Телефон же плеер"
+
+msgid "Cut"
+msgstr "Кесүү"
+
+msgid "Paste"
+msgstr "Чаптоо"
+
+msgid "Select all"
+msgstr "Баарын тандоо"
+
+msgid "New folder"
+msgstr "Жаңы папка"
+
+msgid "New document"
+msgstr "Жаңы документ"
+
+msgid "Empty document"
+msgstr "Бош документ"
+
+msgid "Sort by"
+msgstr "Иреттөө"
+
+msgid "Kind"
+msgstr "Түрү"
+
+msgid "Size"
+msgstr "Өлчөмү"
+
+msgid "Keep the icons sorted"
+msgstr "Сүрөтчөлөрдү иреттүү кармоо"
+
+msgid "Close the gaps"
+msgstr "Бош жерлерди толтуруу"
+
+msgid "Delete forever"
+msgstr "Биротоло жок кылуу"
+
+msgid "“{}” will be deleted. This cannot be undone."
+msgstr "«{}» жок кылынат. Муну кайтарууга болбойт."
+
+msgid "There is no trash for this place."
+msgstr "Бул жер үчүн себет жок."
+
+msgid "{} and more: {}"
+msgstr "{} жана дагы: {}"
+
+msgid "This name is already there"
+msgstr "Мындай ат бар"
+
+msgid "{}\n\nIf you replace it, the old one goes to the trash."
+msgstr "{}\n\nАлмаштырсаңыз, эскиси себетке түшөт."
+
+msgid "Keep both"
+msgstr "Экөөнү тең калтыруу"
+
+msgid "Replace"
+msgstr "Алмаштыруу"
+
+msgid "Skip"
+msgstr "Өткөрүп жиберүү"
+
+msgid "Copying…"
+msgstr "Көчүрүлүүдө…"
+
+msgid "Moving…"
+msgstr "Жылдырылууда…"
+
+msgid "This did not work"
+msgstr "Бул ишке ашкан жок"
+
+msgid "You do not have the right to do this."
+msgstr "Муну кылууга укугуңуз жок."
+
+msgid "The disk is full."
+msgstr "Диск толуп калды."
+
+msgid "This file or folder is no longer there."
+msgstr "Бул файл же папка ал жерде жок болуп калган."
+
+msgid "A folder cannot go into itself."
+msgstr "Папканы өзүнүн ичине салууга болбойт."
+
+msgid "This cannot be a name. It must not be empty or have a “/” in it."
+msgstr "Бул ат боло албайт. Ал бош болбошу жана ичинде «/» болбошу керек."
+
+msgid "{} more"
+msgstr "Дагы {}"
+
+msgid "Drives and USB sticks"
+msgstr "Дисктер жана USB флешкалар"
+
+msgid "These stand on the desktop beside the files."
+msgstr "Булар иш столунда файлдардын жанында турат."
+
+msgid "Screen with the icons"
+msgstr "Сүрөтчөлөр турган экран"
+
+msgid "Show messages with mako"
+msgstr "Билдирүүлөрдү mako менен көрсөтүү"
+
+msgid "Numbers on the icons of programs"
+msgstr "Программалардын сүрөтчөлөрүндөгү сандар"
+
+msgid "Do not disturb at set times"
+msgstr "Белгиленген убакта тынчты албоо"
+
+msgid "Starts at"
+msgstr "Башталышы"
+
+msgid "Ends at"
+msgstr "Аякташы"
+
+msgid "Do not disturb while the screen is shared"
+msgstr "Экран бөлүшүлүп жатканда тынчты албоо"
+
+msgid "Do not disturb while a program fills the screen"
+msgstr "Программа экранды толтуруп турганда тынчты албоо"
+
+msgid "Every program that sends something appears here."
+msgstr "Бирдеме жөнөткөн ар бир программа ушул жерде көрүнөт."
+
+msgid "Allow messages"
+msgstr "Билдирүүлөргө уруксат берүү"
+
+msgid "Show on the screen"
+msgstr "Экранда көрсөтүү"
+
+msgid "Play a sound"
+msgstr "Үн чыгаруу"
+
+msgid "Show the text on the lock screen"
+msgstr "Текстти кулпу экранында көрсөтүү"
+
+msgid "Appear also during “Do not disturb”"
+msgstr "«Тынчымды алба» учурунда да көрсөтүү"
+
+msgid "Only in the list"
+msgstr "Тизмеде гана"
+
+msgid "Now"
+msgstr "Азыр"
+
+msgid "{} min ago"
+msgstr "{} мүн мурун"
+
+msgid "{} h ago"
+msgstr "{} саат мурун"
+
+msgid "Remove all"
+msgstr "Баарын алып салуу"
+
+msgid "Reply"
+msgstr "Жооп берүү"
+
+msgid "Send"
+msgstr "Жөнөтүү"
+
+msgid "Louder than 100%"
+msgstr "100% дан катуураак"
+
+msgid "Good for quiet recordings. Others can sound harsh."
+msgstr "Акырын жазууларга жакшы. Башкалары одоно угулушу мүмкүн."
+
+msgid "Balance left and right"
+msgstr "Сол жана оң балансы"
+
+msgid "Connector"
+msgstr "Туташтыргыч"
+
+msgid "Test the speakers"
+msgstr "Динамиктерди текшерүү"
+
+msgid "Front left"
+msgstr "Алдыңкы сол"
+
+msgid "Front right"
+msgstr "Алдыңкы оң"
+
+msgid "Center"
+msgstr "Борбор"
+
+msgid "Bass speaker"
+msgstr "Бас динамиги"
+
+msgid "Side left"
+msgstr "Каптал сол"
+
+msgid "Side right"
+msgstr "Каптал оң"
+
+msgid "Back left"
+msgstr "Арткы сол"
+
+msgid "Back right"
+msgstr "Арткы оң"
+
+msgid "What it hears now"
+msgstr "Азыр эмнени угуп жатат"
+
+msgid "How a device works: with or without its microphone, or over HDMI."
+msgstr "Түзмөктүн иштөө ыкмасы: микрофону менен же ансыз, же HDMI аркылуу."
+
+msgid "The apps that play or record now. A click chooses another device for one."
+msgstr "Азыр ойнотуп же жаздырып жаткан колдонмолор. Чыкылдатып, башка түзмөк тандаса болот."
+
+msgid "Like all others"
+msgstr "Башкалардыкындай"
+
+msgid "The sound system does not answer"
+msgstr "Үн системасы жооп бербейт"
+
+msgid "PipeWire is not running. It usually starts at the login, and this page follows as soon as it is there."
+msgstr "PipeWire иштебей жатат. Ал адатта киргенде башталат, пайда болору менен бул барак да жаңырат."
+
+msgid "Sound of a notification"
+msgstr "Билдирменин үнү"
+
+msgid "Sound at login"
+msgstr "Киргендеги үн"
+
+msgid "Sound at logout"
+msgstr "Чыккандагы үн"
+
+msgid "Sound when plugged in"
+msgstr "Туташтыргандагы үн"
+
+msgid "Sound when pulled out"
+msgstr "Ажыраткандагы үн"
+
+msgid "Sound of an almost empty battery"
+msgstr "Батарея бошоп калгандагы үн"
+
+msgid "Sound of a screenshot"
+msgstr "Экран сүрөтүнүн үнү"
+
+msgid "Sound of louder and quieter"
+msgstr "Үн деңгээли өзгөргөндөгү үн"
+
+msgid "Sound of the timer"
+msgstr "Таймердин үнү"
+
+msgid "Usual sound"
+msgstr "Демейки үн"
+
+msgid "No sound"
+msgstr "Үнсүз"
+
+msgid "Choose a file"
+msgstr "Файл тандоо"
+
+msgid "{} uses the microphone"
+msgstr "{} микрофонду колдонууда"
+
+msgid "{} uses the camera"
+msgstr "{} камераны колдонууда"
+
+msgid "Position in the song"
+msgstr "Ырдагы орду"
+
+msgid "Time to think again before the end"
+msgstr "Аякташ алдындагы ойлонуу убактысы"
+
+msgid "Before the computer shuts down or restarts, and before you log out. With 0 it happens at once."
+msgstr "Компьютер өчөрдүн же кайра жүргүзүлөрдүн жана сиз чыгардын алдында. 0 болсо, дароо аткарылат."
+
+msgid "Shut the computer down?"
+msgstr "Компьютер өчүрүлсүнбү?"
+
+msgid "Restart the computer?"
+msgstr "Компьютер кайра жүргүзүлсүнбү?"
+
+msgid "Log out?"
+msgstr "Чыгасызбы?"
+
+msgid "By itself in {} s"
+msgstr "{} с кийин өзү аткарылат"
+
+msgid "The programs are closing…"
+msgstr "Программалар жабылууда…"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "Булар дагы эле ачык. Аларда сакталбаган нерсе болушу мүмкүн."
+
+msgid "Something is still working and asks you to wait."
+msgstr "Бир нерсе дагы эле иштеп жатат жана күтүүңүздү суранат."
+
+msgid "Do it anyway"
+msgstr "Баары бир аткаруу"
+
+msgid "Stay"
+msgstr "Калуу"
+
+msgid "Restart into the settings of the firmware"
+msgstr "Микропрограмманын жөндөөлөрүнө кайра жүргүзүү"
+
+msgid "Restart into {}"
+msgstr "{} системасына кайра жүргүзүү"
+
+msgid "Copy a report about this computer"
+msgstr "Бул компьютер жөнүндө отчётту көчүрүү"
+
+msgid "Hardware and versions, for those who help you. No names, serial numbers or addresses are in it."
+msgstr "Сизге жардам бергендер үчүн жабдуулар жана версиялар. Анда ат, сериялык номер же дарек жок."
+
+msgid "Copied"
+msgstr "Көчүрүлдү"
+
+msgid "Weak"
+msgstr "Начар"
+
+msgid "Fair"
+msgstr "Орто"
+
+msgid "Good"
+msgstr "Жакшы"
+
+msgid "Strong"
+msgstr "Күчтүү"
+
+msgid "Touchpad"
+msgstr "Сенсордук такта"
+
+msgid "Touchpad off while a mouse is there"
+msgstr "Чычкан бар кезде сенсордук тактаны өчүрүү"
+
+msgid "Speed of the touchpad"
+msgstr "Сенсордук тактанын ылдамдыгы"
+
+msgid "Faster with a quick finger"
+msgstr "Манжа тез жылса ылдамыраак"
+
+msgid "Page follows the fingers"
+msgstr "Барак манжаларды ээрчийт"
+
+msgid "Scrolling speed of the touchpad"
+msgstr "Сенсордук тактанын сыдыруу ылдамдыгы"
+
+msgid "Scroll with"
+msgstr "Сыдыруу ыкмасы"
+
+msgid "Two fingers"
+msgstr "Эки манжа"
+
+msgid "Edge of the touchpad"
+msgstr "Сенсордук тактанын чети"
+
+msgid "Right click on the touchpad"
+msgstr "Сенсордук тактада оң чыкылдатуу"
+
+msgid "In the corner"
+msgstr "Бурчта"
+
+msgid "Tap, then hold to drag"
+msgstr "Сүйрөө үчүн тийип, кармап туруу"
+
+msgid "Dragging goes on when the finger lifts"
+msgstr "Манжа көтөрүлгөндө сүйрөө уланат"
+
+msgid "Distance before dragging starts"
+msgstr "Сүйрөө башталганга чейинки аралык"
+
+msgid "Scroll by moving with the middle button held"
+msgstr "Ортоңку баскычты басып жылдырып сыдыруу"
+
+msgid "The touchscreen is"
+msgstr "Сенсордук экран"
+
+msgid "Pen and tablet"
+msgstr "Калем жана планшет"
+
+msgid "The pen writes on"
+msgstr "Калем жазган экран"
+
+msgid "Tablet for the left hand"
+msgstr "Сол кол үчүн планшет"
+
+msgid "Pressure for a thick line"
+msgstr "Жоон сызык үчүн басым"
+
+msgid "Light"
+msgstr "Жеңил"
+
+msgid "Firm"
+msgstr "Катуу"
+
+msgid "Lower button of the pen"
+msgstr "Калемдин төмөнкү баскычы"
+
+msgid "Upper button of the pen"
+msgstr "Калемдин жогорку баскычы"
+
+msgid "Middle click"
+msgstr "Ортоңку чыкылдатуу"
+
+msgid "The pen moves like a mouse"
+msgstr "Калем чычкандай жылат"
+
+msgid "Speed of the pen as a mouse"
+msgstr "Калемдин чычкан катары ылдамдыгы"
+
+msgid "Unused at the left"
+msgstr "Солдогу колдонулбаган жер"
+
+msgid "Unused at the top"
+msgstr "Жогорудагы колдонулбаган жер"
+
+msgid "Width in use"
+msgstr "Колдонулган туурасы"
+
+msgid "Height in use"
+msgstr "Колдонулган бийиктиги"
+
+msgid "0 mm for width or height goes to the end of the tablet."
+msgstr "Туурасы же бийиктиги 0 мм болсо, планшеттин аягына чейин жетет."
+
+msgid "Try the pen here"
+msgstr "Калемди бул жерде сынап көрүңүз"
+
+msgid "Turn the picture with the computer"
+msgstr "Сүрөттү компьютер менен кошо буруу"
+
+msgid "Brightness follows the room"
+msgstr "Жарыктык бөлмөгө жараша өзгөрөт"
+
+msgid "In a dark room the screen becomes darker, but never brighter than you have set it."
+msgstr "Караңгы бөлмөдө экран күңүрттөйт, бирок сиз койгондон эч качан жарык болбойт."
+
+msgid "Thunderbolt"
+msgstr "Thunderbolt"
+
+msgid "Allow this Thunderbolt device?"
+msgstr "Бул Thunderbolt түзмөгүнө уруксат бересизби?"
+
+msgid "Such a device can read everything in the memory. Allow only what you trust."
+msgstr "Мындай түзмөк эс тутумдагы баарын окуй алат. Ишенгениңизге гана уруксат бериңиз."
+
+msgid "Once"
+msgstr "Бир жолу"
+
+msgid "Always"
+msgstr "Дайыма"
+
+msgid "Allowed"
+msgstr "Уруксат берилди"
+
+msgid "Nothing was plugged in yet"
+msgstr "Азырынча эч нерсе туташтырылган жок"
+
+msgid "Printing"
+msgstr "Басып чыгарылууда"
+
+msgid "Waiting to print"
+msgstr "Басып чыгарууну күтүүдө"
+
+msgid "The printer has no paper"
+msgstr "Принтерде кагаз жок"
+
+msgid "Paper is stuck in the printer"
+msgstr "Принтерде кагаз тыгылып калды"
+
+msgid "The printer has no ink"
+msgstr "Принтерде сыя жок"
+
+msgid "The printer is low on ink"
+msgstr "Принтерде сыя аз калды"
+
+msgid "The printer is open"
+msgstr "Принтер ачык турат"
+
+msgid "The printer does not answer"
+msgstr "Принтер жооп бербейт"
+
+msgid "The printer needs you"
+msgstr "Принтерге жардамыңыз керек"
+
+msgid "The printer is paused"
+msgstr "Принтер тыныгууда"
+
+msgid "Graphics cards"
+msgstr "Видеокарталар"
+
+msgid "Draws the desktop"
+msgstr "Иш столун тартат"
+
+msgid "For games and large programs"
+msgstr "Оюндар жана чоң программалар үчүн"
+
+msgid "Appointments"
+msgstr "Иш-чаралар"
+
+msgid "New appointment"
+msgstr "Жаңы иш-чара"
+
+msgid "What is it?"
+msgstr "Бул эмне?"
+
+msgid "All day"
+msgstr "Күнү бою"
+
+msgid "Begins"
+msgstr "Башталышы"
+
+msgid "Ends"
+msgstr "Аякташы"
+
+msgid "Nothing planned"
+msgstr "Эч нерсе пландалган эмес"
+
+msgid "Add"
+msgstr "Кошуу"
+
+msgid "Remind me of appointments"
+msgstr "Иш-чараларды эскертүү"
+
+msgid "How long before"
+msgstr "Канча убакыт мурун"
+
+msgid "Calendars from the web"
+msgstr "Интернеттеги календарлар"
+
+msgid "Address of a calendar"
+msgstr "Календардын дареги"
+
+msgid "Read once an hour, but not while saving energy or where the network costs money."
+msgstr "Саатына бир жолу окулат, бирок энергия үнөмдөлгөндө же тармак акы талап кылганда окулбайт."
+
+msgid "There is no calendar at this address"
+msgstr "Бул даректе календарь жок"
+
+msgid "Folder with calendars"
+msgstr "Календарлар папкасы"
+
+msgid "Files that end in .ics and are put there are shown in the calendar."
+msgstr "Ага салынган .ics файлдары календарда көрсөтүлөт."
+
+msgid "This is another disk, so nothing on it was deleted."
+msgstr "Бул башка диск, ошондуктан андан эч нерсе жок кылынган жок."
+
+msgid "When not in use"
+msgstr "Колдонулбай турганда"
+
+msgid "Under a window"
+msgstr "Терезенин астында калганда"
+
+msgid "Main screen"
+msgstr "Негизги экран"
+
+msgid "At the end"
+msgstr "Аягында"
+
+msgid "Size of the bar"
+msgstr "Панелдин өлчөмү"
+
+msgid "Arrange the bar"
+msgstr "Панелди иреттөө"
+
+msgid "Choose a part, then move it with the arrows or take it away."
+msgstr "Бөлүктү тандап, жебелер менен жылдырыңыз же алып салыңыз."
+
+msgid "Screens with the bar"
+msgstr "Панели бар экрандар"
+
+msgid "More bars"
+msgstr "Дагы панелдер"
+
+msgid "Choose an edge to change its bar, or to add one there."
+msgstr "Четин тандап, анын панелин өзгөртүңүз же ал жерге панель кошуңуз."
+
+msgid "Show the bars of"
+msgstr "Панелдери көрсөтүлө турган экран"
+
+msgid "This screen has its own bars"
+msgstr "Бул экрандын өз панелдери бар"
+
+msgid "Remove this bar"
+msgstr "Бул панелди алып салуу"
+
+msgid "As on the first day"
+msgstr "Биринчи күндөгүдөй"
+
+msgid "Settings of the bar"
+msgstr "Панелдин жөндөөлөрү"
+
+msgid "What goes on now"
+msgstr "Азыр эмне болуп жатат"
+
+msgid "Network, sound and battery"
+msgstr "Тармак, үн жана батарея"
+
+msgid "Line"
+msgstr "Сызык"
+
+msgid "Free space"
+msgstr "Бош орун"
+
+msgid "Next month"
+msgstr "Кийинки ай"
+
+msgid "Previous month"
+msgstr "Мурунку ай"
+
+msgid "Play"
+msgstr "Ойнотуу"
+
+msgid "Forget this group"
+msgstr "Бул топту унутуу"
+
+msgid "Results"
+msgstr "Натыйжалар"
+
+msgid "Your own color"
+msgstr "Өз түсүңүз"
+
+msgid "Go to the bar"
+msgstr "Панелге өтүү"
+
+msgid "Screen reader"
+msgstr "Экран окугуч"
+
+msgid "The screen reader Orca reads out what is on the screen."
+msgstr "Orca экран окугучу экрандагыны үн чыгарып окуйт."
+
+msgid "The screen reader is not installed yet. Please install the package “orca”."
+msgstr "Экран окугуч азырынча орнотулган эмес. «orca» пакетин орнотуңуз."
+
+msgid "Minimized"
+msgstr "Кичирейтилген"
+
+msgid "Extensions"
+msgstr "Кеңейтүүлөр"
+
+msgid "Each one runs in a closed room and gets only what you allow. If it fails, the desktop goes on."
+msgstr "Ар бири жабык чөйрөдө иштеп, сиз уруксат бергенди гана алат. Ал бузулса, иш столу иштей берет."
+
+msgid "It was turned off"
+msgstr "Ал өчүрүлдү"
+
+msgid "It ended with an error"
+msgstr "Ал ката менен аяктады"
+
+msgid "It needs a closed room, which is not possible here"
+msgstr "Ага жабык чөйрө керек, бирок бул жерде мүмкүн эмес"
+
+msgid "It sent too much at once"
+msgstr "Ал бир убакта өтө көп жөнөттү"
+
+msgid "What it said could not be understood"
+msgstr "Анын айтканын түшүнүү мүмкүн болбоду"
+
+msgid "It no longer answered"
+msgstr "Ал жооп бербей калды"
+
+msgid "It used too much of the computer"
+msgstr "Ал компьютердин ресурстарын өтө көп колдонду"
+
+msgid "Install from a file"
+msgstr "Файлдан орнотуу"
+
+msgid "Install from a folder"
+msgstr "Папкадан орнотуу"
+
+msgid "It asks for"
+msgstr "Ал булорду сурайт"
+
+msgid "It asks for nothing but to be shown"
+msgstr "Ал көрсөтүлүүдөн башка эч нерсе сурабайт"
+
+msgid "Use the internet and the home network"
+msgstr "Интернетти жана үй тармагын колдонуу"
+
+msgid "Read the folder"
+msgstr "Папканы окуу"
+
+msgid "Put texts into the clipboard"
+msgstr "Текстти алмашуу буферине салуу"
+
+msgid "Start apps and open web pages"
+msgstr "Колдонмолорду жүргүзүү жана веб-барактарды ачуу"
+
+msgid "Show messages"
+msgstr "Билдирүүлөрдү көрсөтүү"
+
+msgid "See what you type into the search"
+msgstr "Издөөгө эмне жазганыңызды көрүү"
+
+msgid "Read files that you choose for it"
+msgstr "Ага тандап берген файлдарды окуу"
+
+msgid "Wake up often, which uses the battery"
+msgstr "Батареяны сарптап, көп ойгонуу"
+
+msgid "Things on the desktop"
+msgstr "Иш столундагы виджеттер"
+
+msgid "Drag them where you want them. The dots at their corner show what each one can do."
+msgstr "Аларды каалаган жериңизге сүйрөңүз. Бурчундагы чекиттер ар бири эмне кыла аларын көрсөтөт."
+
+msgid "Clock"
+msgstr "Саат"
+
+msgid "Photo frame"
+msgstr "Фото алкагы"
+
+msgid "Note"
+msgstr "Кыска жазуу"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "App on the desktop"
+msgstr "Иш столундагы колдонмо"
+
+msgid "Lock in place"
+msgstr "Ордуна бекитүү"
+
+msgid "With hands"
+msgstr "Жебелери менен"
+
+msgid "Choose a folder"
+msgstr "Папка тандоо"
+
+msgid "Write something"
+msgstr "Бир нерсе жазыңыз"
+
+msgid "Weather"
+msgstr "Аба ырайы"
+
+msgid "The weather in a town, from Open-Meteo.com. That service sees the town and your internet address. It is free for private use."
+msgstr "Open-Meteo.com берген шаардагы аба ырайы. Бул кызмат шаарды жана интернет дарегиңизди көрөт. Жеке колдонуу үчүн акысыз."
+
+msgid "Town"
+msgstr "Шаар"
+
+msgid "Degrees Fahrenheit"
+msgstr "Фаренгейт градусу"
+
+msgid "Choose a town in the settings of this extension"
+msgstr "Бул кеңейтүүнүн жөндөөлөрүнөн шаар тандаңыз"
+
+msgid "Clear sky"
+msgstr "Ачык асман"
+
+msgid "Partly cloudy"
+msgstr "Жарым-жартылай булуттуу"
+
+msgid "Cloudy"
+msgstr "Булуттуу"
+
+msgid "Fog"
+msgstr "Туман"
+
+msgid "Rain"
+msgstr "Жамгыр"
+
+msgid "Snow"
+msgstr "Кар"
+
+msgid "Thunderstorm"
+msgstr "Чагылгандуу жамгыр"
+
+msgid "Wind"
+msgstr "Шамал"
+
+msgid "Humidity"
+msgstr "Нымдуулук"
+
+msgid "Breaks"
+msgstr "Тыныгуулар"
+
+msgid "Reminds you to stand up and to look away from the screen"
+msgstr "Ордунан туруп, экрандан көз алууну эскертет"
+
+msgid "Time between breaks"
+msgstr "Тыныгуулардын аралыгы"
+
+msgid "Time for a break"
+msgstr "Тыныгуу убактысы"
+
+msgid "Stand up, stretch, and look into the distance."
+msgstr "Ордуңуздан туруп, керилип, алысты караңыз."
+
+msgid "I had a break"
+msgstr "Мен тыныгуу жасадым"
+
+msgid "World time"
+msgstr "Дүйнө убактысы"
+
+msgid "The time in other towns. The search also knows it: time tokyo."
+msgstr "Башка шаарлардагы убакыт. Аны издөө да билет: time tokyo."
+
+msgid "Towns, with commas between them"
+msgstr "Шаарлар, үтүр менен бөлүнгөн"
+
+msgid "The new version asks for more. It stays off until you allow that."
+msgstr "Жаңы версия көбүрөөк уруксат сурайт. Уруксат бермейинче ал өчүк болот."
+
+msgid "This computer cannot make closed rooms, so only the extensions of Plumora run. The program bubblewrap is missing or may not work."
+msgstr "Бул компьютер жабык чөйрө түзө албайт, ошондуктан Plumora'нын өз кеңейтүүлөрү гана иштейт. bubblewrap программасы жок же иштөөгө уруксаты жок."
+
+msgid "It was not installed"
+msgstr "Ал орнотулган жок"
+
+msgid "Allow and turn on"
+msgstr "Уруксат берип, күйгүзүү"
+
+msgid "Turn off"
+msgstr "Өчүрүү"
+
+msgid "This link leads out of your visible folders"
+msgstr "Бул шилтеме көрүнгөн папкаларыңыздан сыртка алып барат"
+
+msgid "Rename this file first. Its name is damaged"
+msgstr "Адегенде бул файлдын атын өзгөртүңүз. Аты бузулган"
+
+msgid "Another extension with this name is already here. It is from"
+msgstr "Мындай аттагы башка кеңейтүү мурунтан эле бар. Анын автору"
+
+msgid "Replace it"
+msgstr "Аны алмаштыруу"
+
+msgid "Lock screen"
+msgstr "Кулпу экраны"
+
+msgid "Screensaver"
+msgstr "Экран сактагыч"
+
+msgid "It comes when nobody uses the computer for a while. A key or the pointer ends it."
+msgstr "Компьютерди бир топко колдонбогондо чыгат. Баскыч же курсор аны жабат."
+
+msgid "Folder with the pictures"
+msgstr "Сүрөттөр папкасы"
+
+msgid "Unlocks without a password within"
+msgstr "Сырсөзсүз ачылуу убактысы"
+
+msgid "Digits"
+msgstr "Сандар"
+
+msgid "Hands"
+msgstr "Жебелер"
+
+msgid "Size of the clock"
+msgstr "Сааттын өлчөмү"
+
+msgid "Clock with seconds"
+msgstr "Секундалуу саат"
+
+msgid "Date below the clock"
+msgstr "Сааттын астындагы дата"
+
+msgid "Note for others"
+msgstr "Башкалар үчүн жазуу"
+
+msgid "Everybody can read it while the screen is locked, such as “Back at three”."
+msgstr "Экран кулпуланып турганда аны баары окуй алат, мисалы «Саат үчтө келем»."
+
+msgid "Blurred wallpaper"
+msgstr "Бүдөмүк тушкагаз"
+
+msgid "What plays, with its buttons"
+msgstr "Эмне ойноп жатканы жана баскычтары"
+
+msgid "How many messages have come"
+msgstr "Канча билдирүү келгени"
+
+msgid "Buttons to sleep and shut down"
+msgstr "Уйку жана өчүрүү баскычтары"
+
+msgid "Use the older lock screen (gtklock)"
+msgstr "Эски кулпу экранын колдонуу (gtklock)"
+
+msgid "The screen is not locked"
+msgstr "Экран кулпуланган эмес"
+
+msgid "No lock screen could start. Log out before you leave the computer."
+msgstr "Эч бир кулпу экраны иштеп кеткен жок. Компьютерди таштап кетердин алдында системадан чыгыңыз."
+
+msgid "This account has expired. Ask whoever looks after the computer."
+msgstr "Бул аккаунттун мөөнөтү бүткөн. Компьютерди тейлеген адамга кайрылыңыз."
+
+msgid "The password cannot be checked now. Try again."
+msgstr "Сырсөздү азыр текшерүүгө болбойт. Кайра аракет кылыңыз."
+
+msgid "Switch person"
+msgstr "Колдонуучуну алмаштыруу"
+
+msgid "Press again"
+msgstr "Кайра басыңыз"
+
+msgid "Mute"
+msgstr "Үнүн өчүрүү"
+
+msgid "Shuffle"
+msgstr "Аралаштыруу"
+
+msgid "Repeat"
+msgstr "Кайталоо"
+
+msgid "The screen is unlocked"
+msgstr "Экрандын кулпусу ачык"
+
+msgid "It did not work: {}"
+msgstr "Ишке ашкан жок: {}"
+
+msgid "This needs the whole Undora OS, the package “undora”. Only its desktop is installed here."
+msgstr "Бул үчүн толук Undora OS, «undora» пакети керек. Бул жерде анын иш столу гана орнотулган."
+
+msgid "Install"
+msgstr "Орнотуу"
+
+msgid "Installing {} …"
+msgstr "{} орнотулууда …"
+
+msgid "{} is ready"
+msgstr "{} даяр"
+
+msgid "There is no network"
+msgstr "Тармак жок"
+
+msgid "Select the text first, then press the keys again"
+msgstr "Адегенде текстти тандап, анан баскычтарды кайра басыңыз"
+
+msgid "Text copied"
+msgstr "Текст көчүрүлдү"
+
+msgid "Nothing was copied yet"
+msgstr "Азырынча эч нерсе көчүрүлгөн жок"
+
+msgid "No text was found there"
+msgstr "Ал жерден текст табылган жок"
+
+msgid "Color copied"
+msgstr "Түс көчүрүлдү"
+
+msgid "Picture saved and copied"
+msgstr "Сүрөт сакталды жана көчүрүлдү"
+
+msgid "Recording saved"
+msgstr "Жазуу сакталды"
+
+msgid "Send to a phone"
+msgstr "Телефонго жөнөтүү"
+
+msgid "Scan this with the camera of the phone"
+msgstr "Муну телефондун камерасы менен сканерлеңиз"
+
+msgid "Both must be in the same network. It works once, for 10 minutes."
+msgstr "Экөө тең бир тармакта болушу керек. Бир жолу, 10 мүнөт бою иштейт."
+
+msgid "“{}” was sent"
+msgstr "«{}» жөнөтүлдү"
+
+msgid "“{}” is a program for Windows. Undora can open many of them with Wine, which needs about 1 GB.\n\nOnly open programs from people you trust."
+msgstr "«{}» — Windows программасы. Undora алардын көбүн Wine менен ача алат, ага болжол менен 1 ГБ керек.\n\nИшенген адамдарыңыздан алынган программаларды гана ачыңыз."
+
+msgid "To type in {}, one more program is needed. Install it?"
+msgstr "{} тилинде терүү үчүн дагы бир программа керек. Аны орнотосузбу?"
+
+msgid "Undora tools"
+msgstr "Undora куралдары"
+
+msgid "Choose a new password. After that the system asks for the old one."
+msgstr "Жаңы сырсөз тандаңыз. Андан кийин система эскисин сурайт."
+
+msgid "The password is changed"
+msgstr "Сырсөз өзгөртүлдү"
+
+msgid "The same again"
+msgstr "Ошонун өзүн кайра"
+
+msgid "The two passwords are not the same"
+msgstr "Эки сырсөз бирдей эмес"
+
+msgid "Continue"
+msgstr "Улантуу"
+
+msgid "There is no connection to the internet. Connect the computer, then try again."
+msgstr "Интернет байланышы жок. Компьютерди туташтырып, кайра аракет кылыңыз."
+
+msgid "The disk is full. Delete files that you no longer need, then try again."
+msgstr "Диск толуп калды. Кереги жок файлдарды жок кылып, кайра аракет кылыңыз."
+
+msgid "Another installation or update is still running. Try again in some minutes."
+msgstr "Башка орнотуу же жаңыртуу дагы эле жүрүп жатат. Бир нече мүнөттөн кийин кайра аракет кылыңыз."
+
+msgid "The disk could not be read or written. Plug it in again, then try once more."
+msgstr "Дискти окууга же ага жазууга мүмкүн болбоду. Аны кайра туташтырып, дагы бир жолу аракет кылыңыз."
+
+msgid "What the system says"
+msgstr "Система эмне дейт"
+
+msgid "Choose a password first"
+msgstr "Адегенде сырсөз тандаңыз"
+
+msgid "A picture that is there already"
+msgstr "Мурунтан бар сүрөт"
+
+msgid "Take one with the camera"
+msgstr "Камера менен тартуу"
+
+msgid "Look into the camera…"
+msgstr "Камерага караңыз…"
+
+msgid "Once more"
+msgstr "Дагы бир жолу"
+
+msgid "The screen reader “Orca” reads aloud what is on the screen. It is not installed yet. Install it?"
+msgstr "«Orca» экран окугучу экрандагыны үн чыгарып окуйт. Ал азырынча орнотулган эмес. Аны орнотосузбу?"
