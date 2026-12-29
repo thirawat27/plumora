@@ -367,7 +367,7 @@ impl Hands {
     /// Whether the file of the compositor is written here, and not by the person.
     pub fn are_followed() -> bool {
         let text = home(".config/labwc/rc.xml").map(|file| text_of(&file));
-        text.is_none_or(|text| text.is_ok_and(|text| text.is_empty() || text.contains(OURS)))
+        text.is_none_or(|text| text.is_ok_and(|text| is_ours(&text)))
     }
 
     /// Keeps them, and lets the compositor read them at once.
@@ -402,7 +402,7 @@ impl Hands {
         let written = std::fs::create_dir_all(&folder).and_then(|()| {
             let own = folder.join("rc.xml");
             // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
-            if text_of(&own).is_ok_and(|there| there.is_empty() || there.contains(OURS)) {
+            if text_of(&own).is_ok_and(|there| is_ours(&there)) {
                 let keys = shortcuts::Shortcuts::kept().bindings();
                 write_whole(&own, with_keys(&windows, &keys).as_bytes())?;
             }
@@ -430,10 +430,16 @@ impl Hands {
         }
         let hands = Self::read();
         let written = home(".config/labwc/rc.xml").and_then(|file| text_of(&file).ok()).unwrap_or_default();
-        if !written.contains(&hands.pointers()) {
+        // One of the person never gets them, and would be written for again and again.
+        if is_ours(&written) && !written.contains(&hands.pointers()) {
             hands.set();
         }
     }
+}
+
+/// Whether nobody else has written this file.
+fn is_ours(text: &str) -> bool {
+    text.is_empty() || text.contains(OURS)
 }
 
 /// The settings with the shortcuts of the person behind the keys that are there.
