@@ -54,6 +54,9 @@ Recommends: firefox galculator google-noto-sans-cjk-vf-fonts gvfs-gphoto2 gvfs-m
 Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq file-roller gammastep gvfs iio-sensor-proxy mousepad orca
 Recommends: pavucontrol power-profiles-daemon qrencode ristretto swappy switcheroo-control tumbler udisks2 upower wf-recorder wl-mirror xfce4-taskmanager xz zstd /usr/bin/tesseract
 
+# A calendar server needs a keyring, and the use from afar wayvnc.
+Suggests: gnome-keyring wayvnc /usr/bin/openssl
+
 %description
 A floating bar, a start menu that also finds files and does sums, windows that arrange themselves, and settings
 in one place. The login screen offers it as "Plumora", beside the desktops that are there already. These stay as

@@ -17,7 +17,7 @@ optdepends=('7zip: archives' 'atril: documents' 'bolt: Thunderbolt' 'brightnessc
     'bubblewrap: a closed room for programs' 'bzip2: themes packed with it' 'celluloid: videos' 'curl: the weather and calendars from the web'
     'dnsmasq: a hotspot'
     'firefox: the web' 'galculator: calculator'
-    'gammastep: night light' 'gvfs: network folders and the bin' 'gvfs-gphoto2: cameras'
+    'gammastep: night light' 'gnome-keyring: the password of a calendar server' 'gvfs: network folders and the bin' 'gvfs-gphoto2: cameras'
     'gvfs-mtp: phones and players' 'iio-sensor-proxy: a screen that turns' 'mousepad: texts' 'networkmanager: networks'
     'nm-connection-editor: networks in detail' 'noto-fonts-cjk: Chinese, Japanese and Korean'
     'noto-fonts-emoji: emoji' 'orca: screen reader' 'pavucontrol: sound in detail' 'power-profiles-daemon: energy'
@@ -27,7 +27,7 @@ optdepends=('7zip: archives' 'atril: documents' 'bolt: Thunderbolt' 'brightnessc
     'udisks2: sticks, cards and discs' 'wf-recorder: record the screen'
     'upower: batteries of all devices'
     'vulkan-intel: graphics of Intel' 'vulkan-nouveau: graphics of NVIDIA' 'vulkan-radeon: graphics of AMD'
-    'wl-mirror: the same picture on two screens' 'file-roller: archives in a window, also .rar' 'thunar-archive-plugin: archives in the menu of files' 'xfce4-taskmanager: tasks'
+    'wayvnc: use from another computer' 'wl-mirror: the same picture on two screens' 'file-roller: archives in a window, also .rar' 'thunar-archive-plugin: archives in the menu of files' 'xfce4-taskmanager: tasks'
     'xz: themes packed with it' 'zstd: themes packed with it')
 options=(!strip !debug)
 install=plumora.install

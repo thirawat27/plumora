@@ -19,7 +19,7 @@ Recommends: 7zip, atril, bolt, brightnessctl, bubblewrap, bzip2, celluloid, curl
  nm-connection-editor, orca, pavucontrol, power-profiles-daemon, qrencode, qt6-gtk-platformtheme, qt6-wayland,
  ristretto, rtkit, swappy, switcheroo-control, tesseract-ocr, tumbler, udisks2, upower, wf-recorder, wl-mirror, file-roller, thunar-archive-plugin,
  xfce4-taskmanager, xz-utils, zstd
-Suggests: blueman, gnome-software, kdeconnect, simple-scan, system-config-printer
+Suggests: blueman, gnome-keyring, gnome-software, kdeconnect, openssl, simple-scan, system-config-printer, wayvnc
 Description: Plumora, the desktop of Undora OS
  A floating bar, a start menu that also finds files and does sums, windows that arrange themselves,
  and settings in one place. The login screen offers it as "Plumora", beside the desktops that are
