@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: pa\n"
 
+msgid "Use this computer from another one"
+msgstr "ਇਸ ਕੰਪਿਊਟਰ ਨੂੰ ਦੂਜੇ ਕੰਪਿਊਟਰ ਤੋਂ ਵਰਤੋ"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "TigerVNC ਵਰਗੇ ਕਿਸੇ VNC ਪ੍ਰੋਗਰਾਮ ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਜੋ ਇਨਕ੍ਰਿਪਟ ਕਰ ਸਕਦਾ ਹੋਵੇ। ਇਸ ਨੂੰ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਨੈੱਟਵਰਕਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਤੁਹਾਨੂੰ ਭਰੋਸਾ ਹੈ।"
+
+msgid "Address"
+msgstr "ਪਤਾ"
+
+msgid "User name"
+msgstr "ਵਰਤੋਂਕਾਰ ਨਾਂ"
+
+msgid "New password"
+msgstr "ਨਵਾਂ ਪਾਸਵਰਡ"
+
+msgid "Used from another computer"
+msgstr "ਦੂਜੇ ਕੰਪਿਊਟਰ ਤੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "ਇਸ ਲਈ “wayvnc” ਪੈਕੇਜ ਚਾਹੀਦਾ ਹੈ।"
+
+msgid "Calendar server"
+msgstr "ਕੈਲੰਡਰ ਸਰਵਰ"
+
+msgid "Address of the server"
+msgstr "ਸਰਵਰ ਦਾ ਪਤਾ"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Nextcloud ਅਤੇ CalDAV ਵਾਲੇ ਹੋਰ ਸਰਵਰਾਂ ਲਈ। ਨਵੀਆਂ ਮੁਲਾਕਾਤਾਂ ਵੀ ਉੱਥੇ ਰੱਖੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ, ਅਤੇ ਪਾਸਵਰਡ ਤੁਹਾਡੀ ਕੀਰਿੰਗ ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।"
+
+msgid "New appointments go to"
+msgstr "ਨਵੀਆਂ ਮੁਲਾਕਾਤਾਂ ਇੱਥੇ ਰੱਖੋ"
+
+msgid "This computer"
+msgstr "ਇਹ ਕੰਪਿਊਟਰ"
+
+msgid "Change appointment"
+msgstr "ਮੁਲਾਕਾਤ ਬਦਲੋ"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "ਇਸ ਦੌਰਾਨ ਇਹ ਮੁਲਾਕਾਤ ਕਿਤੇ ਹੋਰ ਬਦਲੀ ਗਈ ਹੈ।"
+
+msgid "Keep mine"
+msgstr "ਮੇਰੀ ਰੱਖੋ"
+
+msgid "Keep the other one"
+msgstr "ਦੂਜੀ ਰੱਖੋ"
+
+msgid "It could not be sent to the server."
+msgstr "ਇਸ ਨੂੰ ਸਰਵਰ ਉੱਤੇ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
+msgid "The server, the name or the password is wrong."
+msgstr "ਸਰਵਰ, ਨਾਂ ਜਾਂ ਪਾਸਵਰਡ ਗ਼ਲਤ ਹੈ।"
+
+msgid "Color profile"
+msgstr "ਰੰਗ ਪ੍ਰੋਫ਼ਾਈਲ"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "ICC ਪ੍ਰੋਫ਼ਾਈਲ ਇਸ ਸਕਰੀਨ ਉੱਤੇ ਰੰਗ ਉਵੇਂ ਦਿਖਾਉਂਦੀ ਹੈ ਜਿਵੇਂ ਉਹ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ। ਇਹ ਅਗਲੇ ਲੌਗਇਨ ਤੋਂ ਲਾਗੂ ਹੁੰਦੀ ਹੈ, ਅਤੇ HDR ਦੇ ਨਾਲ ਨਹੀਂ ਚੱਲਦੀ।"
+
 msgid "In a row"
 msgstr "ਇੱਕ ਕਤਾਰ ਵਿੱਚ"
 
@@ -459,6 +519,9 @@ msgstr "30 ਦਿਨਾਂ ਬਾਅਦ ਰੱਦੀ ਖਾਲੀ ਕਰੋ"
 
 msgid "Variable refresh rate"
 msgstr "ਬਦਲਵੀਂ ਰਿਫ਼ਰੈਸ਼ ਦਰ"
+
+msgid "HDR from the next login"
+msgstr "ਅਗਲੇ ਲੌਗਇਨ ਤੋਂ HDR"
 
 msgid "Log me in without a password"
 msgstr "ਬਿਨਾਂ ਪਾਸਵਰਡ ਦੇ ਲਾਗਇਨ ਕਰੋ"
