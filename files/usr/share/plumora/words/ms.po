@@ -4,6 +4,66 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ms\n"
 
+msgid "Use this computer from another one"
+msgstr "Guna komputer ini dari komputer lain"
+
+msgid "Connect with a VNC program that can encrypt, such as TigerVNC. Turn this on only in networks that you trust."
+msgstr "Sambung dengan program VNC yang boleh menyulitkan, seperti TigerVNC. Hidupkan ini hanya dalam rangkaian yang anda percayai."
+
+msgid "Address"
+msgstr "Alamat"
+
+msgid "User name"
+msgstr "Nama pengguna"
+
+msgid "New password"
+msgstr "Kata laluan baharu"
+
+msgid "Used from another computer"
+msgstr "Digunakan dari komputer lain"
+
+msgid "The package “wayvnc” is needed for this."
+msgstr "Pakej “wayvnc” diperlukan untuk ini."
+
+msgid "Calendar server"
+msgstr "Pelayan kalendar"
+
+msgid "Address of the server"
+msgstr "Alamat pelayan"
+
+msgid "For Nextcloud and other servers with CalDAV. New appointments can go there too, and the password is kept in your keyring."
+msgstr "Untuk Nextcloud dan pelayan lain dengan CalDAV. Temu janji baharu juga boleh disimpan di sana, dan kata laluan disimpan dalam rantai kunci anda."
+
+msgid "New appointments go to"
+msgstr "Simpan temu janji baharu di"
+
+msgid "This computer"
+msgstr "Komputer ini"
+
+msgid "Change appointment"
+msgstr "Ubah temu janji"
+
+msgid "This appointment was changed elsewhere in the meantime."
+msgstr "Sementara itu, temu janji ini telah diubah di tempat lain."
+
+msgid "Keep mine"
+msgstr "Kekalkan versi saya"
+
+msgid "Keep the other one"
+msgstr "Kekalkan versi yang lain"
+
+msgid "It could not be sent to the server."
+msgstr "Tidak dapat dihantar ke pelayan."
+
+msgid "The server, the name or the password is wrong."
+msgstr "Pelayan, nama atau kata laluan salah."
+
+msgid "Color profile"
+msgstr "Profil warna"
+
+msgid "An ICC profile shows colors on this screen as they are meant. It counts from the next login, and not together with HDR."
+msgstr "Profil ICC memaparkan warna pada skrin ini seperti yang sepatutnya. Berkuat kuasa mulai log masuk seterusnya, dan tidak bersama HDR."
+
 msgid "In a row"
 msgstr "Sebaris"
 
@@ -459,6 +519,9 @@ msgstr "Padam sampah selepas 30 hari"
 
 msgid "Variable refresh rate"
 msgstr "Kadar segar semula boleh ubah"
+
+msgid "HDR from the next login"
+msgstr "HDR mulai log masuk seterusnya"
 
 msgid "Log me in without a password"
 msgstr "Log masuk tanpa kata laluan"
