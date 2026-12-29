@@ -72,6 +72,7 @@
 	<name xml:lang="eu">Ireki terminala hemen</name>
 	<name xml:lang="gl">Abrir un terminal aquí</name>
 	<name xml:lang="ast">Abrir un terminal equí</name>
+	<name xml:lang="oc">Dobrir un terminal aicí</name>
 	<name xml:lang="is">Opna skjáhermi hér</name>
 	<name xml:lang="fo">Opna ein terminal her</name>
 	<name xml:lang="nn">Opna ein terminal her</name>
@@ -167,6 +168,7 @@
 	<name xml:lang="eu">Aurreko bertsioak</name>
 	<name xml:lang="gl">Versións anteriores</name>
 	<name xml:lang="ast">Versiones anteriores</name>
+	<name xml:lang="oc">Versions precedentas</name>
 	<name xml:lang="is">Fyrri útgáfur</name>
 	<name xml:lang="fo">Eldri útgávur</name>
 	<name xml:lang="nn">Tidlegare versjonar</name>
@@ -266,6 +268,7 @@
 	<name xml:lang="eu">Bidali telefono batera</name>
 	<name xml:lang="gl">Enviar a un teléfono</name>
 	<name xml:lang="ast">Unviar a un teléfonu</name>
+	<name xml:lang="oc">Mandar a un telefòn</name>
 	<name xml:lang="is">Senda í síma</name>
 	<name xml:lang="fo">Send til eina telefon</name>
 	<name xml:lang="nn">Send til ein telefon</name>
