@@ -38,8 +38,9 @@ const TILE: f32 = 60.0;
 /// So many switches fit into the panel.
 const TILES: usize = 6;
 
-/// A picture that an interface has: its name, where its bytes are, and whether the last frame used it.
-type Image = (String, usize, ImageId, bool);
+/// A picture that an interface has: its name, its bytes, and whether the last frame used it. They are held, because
+/// others would stand in the same place of the memory later.
+type Image = (String, Rc<(u32, u32, Vec<u8>)>, ImageId, bool);
 
 /// The picture for this interface. Each has its own memory.
 pub(in crate::shell) fn image_of(
@@ -48,8 +49,7 @@ pub(in crate::shell) fn image_of(
     pixels: &Rc<(u32, u32, Vec<u8>)>,
 ) -> Option<ImageId> {
     let mut all: Vec<Image> = ui.ctx.get(Id::new(IMAGES));
-    let place = Rc::as_ptr(pixels) as usize;
-    let known = all.iter_mut().find(|(known, at, ..)| known == name && *at == place);
+    let known = all.iter_mut().find(|(known, of, ..)| known == name && Rc::ptr_eq(of, pixels));
     let image = match known {
         Some(known) => {
             known.3 = true;
@@ -57,7 +57,7 @@ pub(in crate::shell) fn image_of(
         }
         None => {
             let image = ui.ctx.add_image(pixels.0, pixels.1, pixels.2.clone())?;
-            all.push((name.to_string(), place, image, true));
+            all.push((name.to_string(), pixels.clone(), image, true));
             image
         }
     };
@@ -73,7 +73,7 @@ pub(in crate::shell) fn tidy_images(ui: &mut Ui) {
     }
     let (used, old): (Vec<Image>, Vec<Image>) = all.into_iter().partition(|image| image.3);
     old.into_iter().for_each(|(_, _, image, _)| ui.ctx.remove_image(image));
-    let used: Vec<Image> = used.into_iter().map(|(name, at, image, _)| (name, at, image, false)).collect();
+    let used: Vec<Image> = used.into_iter().map(|(name, of, image, _)| (name, of, image, false)).collect();
     ui.ctx.set(Id::new(IMAGES), used);
 }
 
