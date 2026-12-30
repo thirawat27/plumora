@@ -4,6 +4,8 @@ use super::*;
 use crate::bars::{Bar, Edge, HIDINGS, LARGEST, Part, Parts, SMALLEST};
 use alovira::access::{AccessNode, Role};
 
+/// What the edges are called, in the order of `Edge::ALL`.
+const EDGES: [Word; 4] = [Word::Below, Word::Above, Word::AtLeft, Word::AtRight];
 /// The desktop in small, and how thick its edges are for the pointer and the finger.
 pub(super) const SCREEN_ROW: f32 = small::DESKTOP + 24.0;
 const THICK: f32 = 28.0;
@@ -113,9 +115,8 @@ impl Shell {
         card(vec![Row::Bars], Some(Word::BarsNote));
         let bars = self.arranged();
         if let Some(bar) = bars.get(self.arranged_bar(&bars)) {
-            let edge = [Word::Below, Word::Above, Word::AtLeft, Word::AtRight];
             let edges =
-                Edge::ALL.into_iter().zip(edge).map(|(edge, word)| (self.name(word), edge == bar.edge));
+                Edge::ALL.into_iter().zip(EDGES).map(|(edge, word)| (self.name(word), edge == bar.edge));
             let mut hides = Vec::new();
             for (index, (_, label)) in HIDINGS.iter().enumerate() {
                 hides.push((self.name_of_label(label), index == bar.hides));
@@ -219,8 +220,7 @@ impl Shell {
         let (desktop, places) = self.show_small(ui, row, screen);
         (self.style.own_bars, self.style.bar_screens) = kept;
         self.follow_small_clock(ui);
-        for (edge, word) in Edge::ALL.into_iter().zip([Word::Below, Word::Above, Word::AtLeft, Word::AtRight])
-        {
+        for (edge, word) in Edge::ALL.into_iter().zip(EDGES) {
             // Those at the sides stand between the others.
             let side =
                 rect(desktop.min.x, desktop.min.y + THICK, THICK, (desktop.height() - 2.0 * THICK).max(0.0));
