@@ -180,6 +180,11 @@ impl Proxy {
     {
         block_on(self.0.call_with_flags(method, flags, body))
     }
+
+    /// A signal of this object, each time from now on.
+    pub fn signals(&self, name: &'static str) -> Result<impl Iterator<Item = Message> + use<>> {
+        block_on(self.0.receive_signal(name)).map(Waiting)
+    }
 }
 
 /// Waits for what comes next.

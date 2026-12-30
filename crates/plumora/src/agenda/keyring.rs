@@ -3,7 +3,8 @@
 
 use crate::dbus::{Builder, Connection, Proxy};
 use std::collections::HashMap;
-use std::time::{Duration, Instant};
+use std::sync::mpsc::channel;
+use std::time::Duration;
 use zbus::{Error, OwnedObjectPath, OwnedVariant, Result, Variant};
 
 const SERVICE: &str = "org.freedesktop.secrets";
@@ -52,15 +53,24 @@ fn answer(bus: &Connection, prompt: &str, may_ask: bool, is_done: impl Fn() -> R
         _ = question.call::<()>("Dismiss", &());
         return Err(Error::Failure("the keyring is locked".into()));
     }
+    // It says itself when it was answered. Before that nothing counts: a password can be there that is to be replaced.
+    let mut ends = question.signals("Completed")?;
+    let (tell, hear) = channel();
+    std::thread::spawn(move || {
+        let is_dismissed = |end: zbus::Message| Ok(end.body().deserialize::<(bool, OwnedVariant)>()?.0);
+        _ = tell.send(ends.next().map(is_dismissed));
+    });
     question.call::<()>("Prompt", &("",))?;
-    let begin = Instant::now();
-    while begin.elapsed() < PATIENCE {
-        std::thread::sleep(Duration::from_millis(500));
-        if is_done()? {
-            return Ok(());
+    match hear.recv_timeout(PATIENCE) {
+        Ok(Some(Ok(true))) => Err(Error::Failure("the person has not opened the keyring".into())),
+        Ok(Some(Ok(false))) if is_done()? => Ok(()),
+        Ok(Some(Err(error))) => Err(error),
+        _ => {
+            // Then it says that it is over, and nobody waits for that any longer.
+            _ = question.call::<()>("Dismiss", &());
+            Err(Error::Failure("nobody has opened the keyring".into()))
         }
     }
-    Err(Error::Failure("nobody has opened the keyring".into()))
 }
 
 fn items(bus: &Connection, marks: &Marks) -> Result<(Vec<OwnedObjectPath>, Vec<OwnedObjectPath>)> {
