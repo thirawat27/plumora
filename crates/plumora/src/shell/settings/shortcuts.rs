@@ -623,11 +623,13 @@ impl Shell {
         };
         let strong = if recorder.asked.is_some() || recorder.refused.is_some() { color } else { quiet };
         write(ui, line(112.0, 44.0), &text, TextStyle::new(13.0).max_lines(2), strong, 0.5);
+        self.show_buttons_of_recorder(ui, line(174.0, 36.0));
+    }
 
-        let asked = recorder.asked.clone();
-        let is_new = recorder.is_new;
-        let clicked = recorder.clicked;
-        let bottom = line(174.0, 36.0);
+    /// What can be answered, or which keys are held, or the way back.
+    fn show_buttons_of_recorder(&mut self, ui: &mut Ui, bottom: Rect) {
+        let Some(recorder) = &self.settings.mine.recorder else { return };
+        let (asked, is_new, clicked) = (recorder.asked.clone(), recorder.is_new, recorder.clicked);
         if let Some((combo, user)) = asked {
             let take = if user.is_some() { Word::TakeOver } else { Word::UseAnyway };
             let words = [(self.name(take), true), (self.name(Word::OtherKeys), false)];
