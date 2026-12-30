@@ -23,7 +23,8 @@ fn clean_trash(trash: &Path, today: i64) {
         if note.extension().is_none_or(|kind| kind != "trashinfo") {
             continue;
         }
-        let Some(name) = note.file_stem() else { continue };
+        // `.` and `..` would be the folder with everything, and the trash itself.
+        let Some(name) = note.file_stem().filter(|name| crate::files::is_name(name)) else { continue };
         let text = std::fs::read_to_string(&note).unwrap_or_default();
         // Without a day nobody knows how long it is there, so it stays.
         if !deleted_on(&text).is_some_and(|day| today - day >= DAYS_IN_TRASH) {
@@ -77,5 +78,20 @@ mod tests {
         assert_eq!(left.0, ["new.txt", "unknown"]);
         assert_eq!(left.1, ["new.txt.trashinfo", "unknown.trashinfo"]);
         assert_eq!(deleted_on("DeletionDate=2026-13-01T00:00:00"), None);
+    }
+
+    #[test]
+    fn a_note_about_nothing_takes_nothing_away() {
+        let trash = std::env::temp_dir().join(format!("undora-trash-odd-{}", std::process::id()));
+        std::fs::create_dir_all(trash.join("files")).unwrap();
+        std::fs::create_dir_all(trash.join("info")).unwrap();
+        std::fs::write(trash.join("files/new.txt"), "x").unwrap();
+        for name in ["..trashinfo", "...trashinfo"] {
+            std::fs::write(trash.join("info").join(name), "DeletionDate=2020-01-01T10:20:30\n").unwrap();
+        }
+        clean_trash(&trash, crate::dates::days(2026, 12, 6));
+        let is_there = trash.join("files/new.txt").exists();
+        std::fs::remove_dir_all(&trash).unwrap();
+        assert!(is_there);
     }
 }
