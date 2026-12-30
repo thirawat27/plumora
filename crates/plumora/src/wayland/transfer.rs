@@ -246,7 +246,7 @@ impl Desktop {
             let (width, height) = (width as i32, height as i32);
             picture.set_buffer_scale(scale);
             let middle = (-width / scale / 2, -height / scale / 2);
-            if let Some(buffer) = self.buffer(&pixels, (width, height), wl_shm::Format::Argb8888, handle) {
+            if let Ok(buffer) = self.buffer_of(&pixels, (width, height), wl_shm::Format::Argb8888, handle) {
                 if picture.version() >= 5 {
                     picture.attach(Some(&buffer), 0, 0);
                     picture.offset(middle.0, middle.1);
@@ -261,21 +261,6 @@ impl Desktop {
         self.transfer.drag = Some(Drag { source, picture: Some(picture), keys, files });
     }
 
-    /// Memory with a picture that the compositor can read.
-    pub(super) fn buffer(
-        &self,
-        pixels: &[u8],
-        (width, height): (i32, i32),
-        format: wl_shm::Format,
-        handle: &QueueHandle<Self>,
-    ) -> Option<wl_buffer::WlBuffer> {
-        let file = std::fs::File::from(memfd_create("plumora-picture", MemfdFlags::CLOEXEC).ok()?);
-        file.write_all_at(pixels, 0).ok()?;
-        let pool = self.memory.create_pool(file.as_fd(), width * height * 4, handle, ());
-        let buffer = pool.create_buffer(0, width, height, width * 4, format, handle, ());
-        pool.destroy();
-        Some(buffer)
-    }
 
     fn end_drag(&mut self) {
         self.forget_drag();
