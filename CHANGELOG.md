@@ -38,7 +38,7 @@ The release on GitHub takes its text from the section with the same version. Bef
 - Two tunnels (VPN) can be connected at once, and a file goes to no more phones at the same time than is meant
 - With workspaces for each screen, a swipe changes the screen on which it began. A projector whose picture stands still goes on when it
   is the only screen that is left. Windows that are closed while the screens are dark need no more memory
-- Alovira 0.12, zbus 6.11 and libxkbcommon 1.13.3
+- Alovira 0.12, zbus 6.11, nexaccess-unix 0.3.13 and libxkbcommon 1.13.3
 
 ## 0.3.0
 

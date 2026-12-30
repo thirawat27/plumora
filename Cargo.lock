@@ -1355,9 +1355,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi"
-version = "0.5.4"
+version = "0.5.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "084d9b3ebfeae0424c1d1d3a2b2d034aad3a804c745a5e5baf37f0c80b227c1d"
+checksum = "968e7bf87ba01318385a6a0be119a2ff25ea3e2d8ce498263c82ca759b672298"
 dependencies = [
  "nexaccess-atspi-common",
  "nexaccess-atspi-proxies",
@@ -1365,9 +1365,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-adapter"
-version = "0.6.3"
+version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1a87d2d9637b6d4625b7889813919fae32b8c30b54fd2305052f71c0f2e75f9"
+checksum = "b6f975dfd7b13bc8a9603b92aa8c758410390bcb0ac4835bbdb8d6f0b73dfe3a"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -1379,9 +1379,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-common"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c549954159623f2fe3c6eae2703042d6faf2e371c1ae21c3f4ec3c12fcb1c363"
+checksum = "cf0c6ca99f12e1268b7e51ddabe886462077dcf5187fdc9d89aae4edddb7b2a7"
 dependencies = [
  "enumflags2",
  "serde",
@@ -1391,9 +1391,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-atspi-proxies"
-version = "0.5.2"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0621ae095fa7e1ee7a2c8289ad0aaac5861052155aff9dba8dfa90e6cb46549e"
+checksum = "d12a86198ef3da7af16adbfaa7c2774c97043e8679b35547ab47905236c72774"
 dependencies = [
  "nexaccess-atspi-common",
  "serde",
@@ -1402,9 +1402,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-macos"
-version = "0.5.2"
+version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7e993c8dfeecc49b0144b2212e6d108c73251ea47d8a2370c732a127b187117"
+checksum = "341f36b406df3c89e356bb47bfe00184b4d0d49ee2bcca96322ddfcab365b088"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -1416,9 +1416,9 @@ dependencies = [
 
 [[package]]
 name = "nexaccess-unix"
-version = "0.3.12"
+version = "0.3.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "998aa6cadbdbb1b6fd1ddf16cba9962a0688c8014104841f582142776a5d1721"
+checksum = "0ad90d46e7f5d5a2cb5dae50b9901ce1295077d76a08745d337a8df2fc922fad"
 dependencies = [
  "accesskit",
  "async-channel",
