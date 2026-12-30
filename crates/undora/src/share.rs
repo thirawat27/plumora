@@ -141,7 +141,7 @@ fn serve(path: &Path) -> Result<Option<String>, String> {
     std::thread::spawn(move || {
         for stream in listener.incoming().flatten() {
             // The two others are here and in `serve`.
-            if Arc::strong_count(&shares) > MOST + 2 {
+            if Arc::strong_count(&shares) >= MOST + 2 {
                 continue;
             }
             let (shared, sender) = (shares.clone(), sender.clone());
