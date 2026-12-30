@@ -263,7 +263,7 @@ impl Shell {
             Kind::Photo(_) => {
                 let find = || crate::extensions::run::folder_of("pictures");
                 self.worker.ask("folder of pictures", find, |shell, own| {
-                    let folder = own.or_else(crate::shell::things::home).unwrap_or_default();
+                    let folder = own.or_else(crate::folders::home).unwrap_or_default();
                     shell.open_new_thing(Kind::Photo(folder));
                 });
                 return;

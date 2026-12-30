@@ -152,7 +152,7 @@ impl Shell {
             card(cards, Some(Word::CardsNote));
         }
         card(self.rows([Act::Louder]), Some(Word::LouderNote));
-        card(self.row(Act::Sounds).into_iter().chain([Row::Door(2)]).collect(), None);
+        card(self.row(Act::Sounds).into_iter().chain([Row::Door(Word::Mixer)]).collect(), None);
         let sound = |(index, (word, _)): (usize, &(Word, &str))| {
             let now = match &self.settings.events[index] {
                 events::Sound::Usual => self.name(Word::UsualSound),
