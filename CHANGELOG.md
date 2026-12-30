@@ -17,6 +17,25 @@ The release on GitHub takes its text from the section with the same version. Bef
   to the one above it
 - `plumora help` and `plumora version`, and a command that does not exist says so
 - The command of the installation tells on systems that come as a whole, such as Silverblue and Aeon, that they take no such package
+- **Passwords:** an answer on the lock screen goes only to the question that is shown, and what was typed for a hidden question is not
+  seen when an open one follows. No other program of the login can read what is typed there
+- **Calendars:** one of a server that is too large is shown as far as there is room, and not as empty. Two changes at the same time no
+  longer undo each other, and what could not be kept is told. A long answer of a server is read in a moment
+- **Files:** an older version is called the same as the file of today only when all of it is. On a disk to which large and small letters
+  are one, a file is safe while only these change in its name. A damaged note in the trash can no longer make the desktop delete all that
+  is in it, and a picture or a theme from somebody else can neither lead out of its folder nor hold the desktop up
+- **Messages** stay complete over a restart, wait while you focus, and a name with a sign such as `<` in it is shown as it is
+- **Settings:** two switches one after the other are both turned, a change goes to the screen for which it was made, and an answer that
+  comes late no longer moves what the hand is choosing. Only programs that can be kept are offered for a key or a gesture
+- Files for other programs go into the folder that you have chosen with `XDG_CONFIG_HOME` or `XDG_DATA_HOME`, not always into `~/.config`
+- Enter and the space bar press the button that has the keyboard, in the view of what was copied and in the field for commands too
+- All that has a star is shown in the view of what was copied, however much it is, and copying works with a finger
+- The desktop gives back the memory of pictures that nobody needs any more
+- The search of the menu shows what is there now, also when a window has only got another title or one file has taken the place of another
+- The question before you log out becomes smaller with every window in it that closes
+- The players are heard again after the bus of the session has failed
+- An extension begins again after its update, and a wish for one that has just come is not lost
+- Two tunnels (VPN) can be connected at once, and a file goes to no more phones at the same time than is meant
 - Alovira 0.12, zbus 6.11 and libxkbcommon 1.13.3
 
 ## 0.3.0
