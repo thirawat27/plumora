@@ -242,7 +242,7 @@ impl Shell {
             if r.clicked {
                 self.runner.history.clear();
                 self.worker.forget("history");
-                self.worker.tell("keep history", || commands::keep_history(&[]));
+                self.worker.change("keep history", || commands::keep_history(&[]), |_, ()| {});
             }
             left -= wide + 8.0;
         }
@@ -330,11 +330,13 @@ impl Shell {
                 if matches!(shell.open, Some(View::Run | View::Start)) {
                     shell.open = None;
                 }
-                shell.worker.tell("keep history", move || {
+                // Each of them counts, also when two come at once.
+                let keep = move || {
                     let mut history = commands::history();
                     commands::remember(&mut history, &line);
                     commands::keep_history(&history);
-                });
+                };
+                shell.worker.change("keep history", keep, |_, ()| {});
             },
         );
     }
