@@ -455,7 +455,8 @@ impl Helper {
             program: "Plumora",
             icon: "/usr/share/plumora/notices/warning.svg",
             title: self.say(Word::NotDone),
-            text: &text,
+            // A name of a file can have marks in it.
+            text: &crate::lines::escaped(&text),
             urgency: 1,
             ..Default::default()
         };

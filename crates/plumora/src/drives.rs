@@ -719,7 +719,8 @@ impl Service {
                 program: "Plumora",
                 icon: &format!("/usr/share/plumora/icons/{}.svg", say.picture),
                 title: &say.title,
-                text: &say.text,
+                // The name that a disk gives itself can have marks in it.
+                text: &crate::lines::escaped(&say.text),
                 actions,
                 urgency: if say.is_bad { 2 } else { 1 },
                 category: "device",

@@ -188,7 +188,8 @@ impl Shell {
             let day = entry.start.div_euclid(DAY);
             let mut text = self.times_of(&entry, day);
             if !entry.place.is_empty() {
-                text = format!("{text}\n{}", entry.place);
+                // Whoever has sent the invitation has written this, and may have put marks in it.
+                text = format!("{text}\n{}", crate::lines::escaped(&entry.place));
             }
             let title = self.title_of(&entry).to_string();
             let teller = teller.clone();

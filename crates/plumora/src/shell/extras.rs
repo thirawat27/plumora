@@ -12,6 +12,7 @@ pub(super) use crate::extensions::talk::Found;
 use crate::extensions::talk::{Board as Rows, Row as Line, Said, Sign};
 use crate::extensions::{self, Choice, Installed, VERSION};
 use crate::folders;
+use crate::lines::escaped;
 use serde_json::{Value, json};
 pub use show::{Popup, forget_images};
 pub(super) use show::{image_of, tidy_images};
@@ -633,7 +634,7 @@ impl Shell {
     fn send_message(&self, program: &str, title: &str, text: &str) {
         let (program, title) = (program.to_string(), title.to_string());
         // What stands in the text of a message can have marks in it.
-        let text = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
+        let text = escaped(text);
         std::thread::spawn(move || {
             let icon = "/usr/share/plumora/pictures/extensions.png";
             let notice = crate::bus::Notice {

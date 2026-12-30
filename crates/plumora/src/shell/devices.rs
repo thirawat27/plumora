@@ -3,6 +3,7 @@
 use super::*;
 use crate::bus::Notice;
 use crate::dbus::MessageIterator;
+use crate::lines::escaped;
 use crate::system::cards::{self, SWITCH};
 use crate::system::prints::{self, Need, Prints};
 use crate::system::sensors::{self, SENSORS, Senses};
@@ -286,7 +287,7 @@ impl Shell {
             let [title, note, once, always] =
                 [Word::ThunderNew, Word::ThunderNote, Word::AllowOnce, Word::AllowAlways]
                     .map(|word| self.say(word));
-            let (teller, text) = (teller.clone(), format!("{}\n{note}", device.name));
+            let (teller, text) = (teller.clone(), format!("{}\n{note}", escaped(&device.name)));
             std::thread::spawn(move || {
                 let notice = Notice {
                     program: "thunderbolt",
