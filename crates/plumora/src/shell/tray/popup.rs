@@ -135,6 +135,8 @@ impl Shell {
         // Something else was opened meanwhile, or what it stands on has gone.
         let is_open = self.open == Some(View::Tray);
         if !is_open && (self.open.is_some() || next.keep > 0) {
+            // Its lines belong to nothing that is there.
+            self.tray.turn += 1;
             return;
         }
         self.tray.elsewhere |= is_open && next.keep == 0;
@@ -151,6 +153,9 @@ impl Shell {
             return;
         }
         self.show_next(turn);
+        if self.tray.turn != turn {
+            return;
+        }
         self.put_lines(lines);
         // Its program tells a change only once, and waits then until somebody asks again.
         if self.tray.is_old {
@@ -761,5 +766,17 @@ pub mod tests {
         assert!(shell.tray.is_old && shell.tray.next.is_some());
         shell.take_lines(0, Some(vec![line(1, "old", None)]));
         assert!(!shell.tray.is_old && shell.tray.next.is_none());
+    }
+
+    #[test]
+    fn the_lines_of_a_menu_that_does_not_open_stand_in_no_other() {
+        let mut shell = with_menu(vec![line(1, "mine", None)]);
+        let menu = Menu { place: place("/N"), name: "b".into(), parent: 0, lines: Lines::Awaited };
+        shell.tray.next = Some(Next { keep: 0, menu, middle: 1000.0, by_key: false });
+        // Something else was opened meanwhile.
+        shell.open = Some(View::Start);
+        shell.take_lines(0, Some(vec![line(7, "not mine", None)]));
+        let Some(Level::Menu(menu)) = shell.tray.popup.levels.last() else { panic!("the menu is gone") };
+        assert!(matches!(&menu.lines, Lines::There(lines) if lines[0].label == "mine"));
     }
 }
