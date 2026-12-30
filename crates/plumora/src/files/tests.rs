@@ -687,3 +687,11 @@ fn a_very_deep_folder_is_removed() {
     assert!(failures.is_empty(), "{failures:?}");
     assert!(room.0.read_dir().unwrap().next().is_none());
 }
+
+#[test]
+fn what_has_only_one_name_is_no_left_over() {
+    let name = only_name(Path::new("/a"));
+    assert_eq!(name.parent(), Some(Path::new("/a")));
+    assert!(!is_hidden_name(name.file_name().unwrap()));
+    assert!(is_hidden_name(hidden_name(Path::new("/a")).file_name().unwrap()));
+}

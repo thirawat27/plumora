@@ -193,12 +193,19 @@ fn is_same_file(from: &Path, to: &Path) -> bool {
     number(from).is_some_and(|one| number(to) == Some(one)) && !to.parent().is_none_or(has_name)
 }
 
+/// For what has no other name for a moment. It is not one that a copy has: those that are left over are removed later.
+fn only_name(folder: &Path) -> PathBuf {
+    let mut name = hidden_name(folder).into_os_string();
+    name.push("-old");
+    name.into()
+}
+
 /// Gives something a name, unless there is something with this name.
 fn rename_new(from: &Path, to: &Path) -> Result<()> {
     match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
         Err(_) if is_same_file(from, to) => {
             // To such a disk both are one name, and it would change nothing.
-            let between = hidden_name(to.parent().ok_or(ErrorKind::InvalidInput)?);
+            let between = only_name(to.parent().ok_or(ErrorKind::InvalidInput)?);
             std::fs::rename(from, &between)?;
             rename_new(&between, to).inspect_err(|_| _ = std::fs::rename(&between, from))
         }
@@ -219,9 +226,7 @@ pub fn change_places(new: &Path, place: &Path) -> Result<()> {
     match renameat_with(CWD, new, CWD, place, RenameFlags::EXCHANGE) {
         Err(Errno::NOENT) => std::fs::rename(new, place),
         Err(Errno::INVAL | Errno::NOSYS | Errno::OPNOTSUPP) => {
-            // For a moment it is the only one, so it has no name that a copy has.
-            let mut old = hidden_name(new.parent().ok_or(ErrorKind::InvalidInput)?).into_os_string();
-            old.push("-old");
+            let old = only_name(new.parent().ok_or(ErrorKind::InvalidInput)?);
             std::fs::rename(place, &old)?;
             std::fs::rename(new, place).inspect_err(|_| _ = std::fs::rename(&old, place))?;
             std::fs::rename(old, new)
