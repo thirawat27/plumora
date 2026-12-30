@@ -433,8 +433,7 @@ fn write_list(files: &[PathBuf], is_cut: bool, kind: &str) -> Vec<u8> {
 
 fn wait_for(file: BorrowedFd, what: PollFlags, until: Instant) -> std::io::Result<()> {
     let left = until.saturating_duration_since(Instant::now());
-    let time = Timespec { tv_sec: left.as_secs() as _, tv_nsec: left.subsec_nanos() as _ };
-    match poll(&mut [PollFd::from_borrowed_fd(file, what)], Some(&time))? {
+    match poll(&mut [PollFd::from_borrowed_fd(file, what)], Some(&time_for(left)))? {
         0 => Err(std::io::ErrorKind::TimedOut.into()),
         _ => Ok(()),
     }

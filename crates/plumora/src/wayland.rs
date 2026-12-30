@@ -361,6 +361,11 @@ fn give_back() {
     unsafe { malloc_trim(0) };
 }
 
+/// How long something waits, as the kernel takes it.
+pub(crate) fn time_for(wait: Duration) -> Timespec {
+    Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ }
+}
+
 impl Desktop {
     /// Memory with pixels in it, which the compositor reads. It is destroyed when the compositor gives it back.
     fn buffer_of(
@@ -487,7 +492,7 @@ impl Desktop {
             .chain(self.held.map(|held| held.due))
             .min();
         let wait = wait.map(|due| due.saturating_duration_since(Instant::now()));
-        wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ })
+        wait.map(time_for)
     }
 
     /// A screen was there from the start, or has just come.

@@ -3,8 +3,9 @@
 
 use super::pam::{self, PATH};
 use crate::style::Style;
+use crate::wayland::time_for;
 use crate::words::{Language, Word};
-use rustix::event::{PollFd, PollFlags, Timespec, poll};
+use rustix::event::{PollFd, PollFlags, poll};
 use rustix::process::{Pid, Signal, WaitOptions, kill_process, waitpid};
 use std::error::Error;
 use std::io::{Read, Write};
@@ -189,8 +190,7 @@ fn wait(front: &mut OwnedFd, most: Duration) -> Option<u8> {
     let until = Instant::now() + most;
     loop {
         let rest = until.saturating_duration_since(Instant::now());
-        let time = Timespec { tv_sec: rest.as_secs() as _, tv_nsec: rest.subsec_nanos() as _ };
-        match poll(&mut [PollFd::new(front, PollFlags::IN)], Some(&time)) {
+        match poll(&mut [PollFd::new(front, PollFlags::IN)], Some(&time_for(rest))) {
             Ok(0) => return None,
             Ok(_) => {}
             Err(rustix::io::Errno::INTR) => continue,

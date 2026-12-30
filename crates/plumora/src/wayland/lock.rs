@@ -3,7 +3,7 @@
 
 use super::repeat::{Held, Rhythm};
 use super::wake::Wake;
-use super::{Kind, can_be_read, flush, way_out};
+use super::{Kind, can_be_read, flush, time_for, way_out};
 use crate::keys::{Accents, Keys};
 use crate::lock::guard;
 use crate::lock::secret::Secret;
@@ -13,7 +13,7 @@ use crate::shell::{self, Deed, Locked, Shell};
 use crate::words::{Language, Word};
 use alovira::prelude::*;
 use alovira::wgpu::{Gpu, wgpu};
-use rustix::event::{PollFd, PollFlags, Timespec, poll};
+use rustix::event::{PollFd, PollFlags, poll};
 use rustix::time::{ClockId, clock_gettime};
 use std::error::Error;
 use std::io::{Read, Write};
@@ -340,8 +340,7 @@ impl Lock {
             let alone = link.stream.is_none().then_some(link.again);
             let due = self.due().into_iter().chain(bare).chain(alone).min();
             let wait = due.map(|due| due.saturating_duration_since(Instant::now()));
-            let wait =
-                wait.map(|wait| Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ });
+            let wait = wait.map(time_for);
             let ready;
             {
                 let mut files = vec![way_out(&reading, is_sent)];
