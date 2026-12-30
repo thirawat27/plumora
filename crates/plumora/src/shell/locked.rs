@@ -5,8 +5,6 @@ use super::*;
 use crate::lock::missed::{self, Missed};
 use crate::login::{self, PADDING, Person, people};
 use std::f32::consts::TAU;
-use std::io::Read;
-use std::os::unix::fs::OpenOptionsExt;
 use std::time::Instant;
 
 /// What somebody has done there that only the lock itself can do.
@@ -610,6 +608,10 @@ impl Shell {
             return 0.0;
         }
         locked.armed.take_if(|(_, until)| *until <= Instant::now());
+        if let Some((_, until)) = locked.armed {
+            // Another picture in between forgets when this one is over.
+            ui.ctx.request_repaint_after(until.saturating_duration_since(Instant::now()));
+        }
         let width = WAY * ways.len() as f32 + 12.0;
         let place = rect(screen.max.x - width - 20.0, screen.max.y - 88.0, width, 68.0);
         Panel::new("ways", self.turn(screen, place)).corners(18.0).padding(6.0).show(ui, |ui| {
@@ -766,22 +768,10 @@ impl Cover {
     }
 }
 
-/// Reads a picture that a program of the session has named. It can be anything: a pipe on which nobody writes, a device, or a bomb. It is decoded by another program,
-/// which has little time and memory.
+/// Reads a picture that a program of the session has named. It can be anything: a pipe on which nobody writes, a
+/// device, or a bomb. It is decoded by another program, which has little time and memory.
 fn read_cover(path: &Path) -> Option<Vec<u8>> {
-    if !path.is_absolute() {
-        return None;
-    }
-    let flags = rustix::fs::OFlags::NONBLOCK.bits() as i32;
-    let mut file = std::fs::File::options().read(true).custom_flags(flags).open(path).ok()?;
-    if !file.metadata().ok()?.is_file() {
-        return None;
-    }
-    let mut bytes = Vec::new();
-    Read::take(&mut file, MOST + 1).read_to_end(&mut bytes).ok()?;
-    if bytes.len() as u64 > MOST {
-        return None;
-    }
+    let bytes = crate::files::read_small(path, MOST).ok().filter(|_| path.is_absolute())?;
     let drawing = style::framed(&bytes, (COVER, COVER), &Style::default(), style::Part::default()).ok()?;
     let picture = paper::convert(paper::careful_drawer(10).arg("--unlimited"), drawing.as_bytes()).ok()?;
     let (width, height, pixels) = decode_png(std::io::Cursor::new(picture), 1 << 20).ok()?;
