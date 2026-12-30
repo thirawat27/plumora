@@ -368,7 +368,8 @@ impl Shell {
         }
         let Some((wanted, name, device, point)) = self.wanted_at(&entry) else { return };
         // Two that want the same radio only push each other away, so that the one before ends.
-        self.cancel_network(|doing| doing.device == device);
+        // A tunnel needs none.
+        self.cancel_network(|doing| doing.device == device && device != "/");
         let own = &mut self.networks;
         own.count += 1;
         own.failure = None;
@@ -831,6 +832,12 @@ mod tests {
         shell.connect_network(net.clone());
         shell.connect_network(tunnel.clone());
         assert!(shell.networks.is_doing(&net) && shell.networks.is_doing(&tunnel));
+        // Neither does another tunnel push it away.
+        let home =
+            world::Tunnel { connection: "/home".to_string(), name: "Home".to_string(), ..Default::default() };
+        shell.networks.lists.tunnels.push(home);
+        shell.connect_network(Entry::Tunnel("/home".to_string()));
+        assert!(shell.networks.is_doing(&tunnel));
         // What becomes of one says nothing about the other.
         shell.has_begun(2, Err(Failure::Refused));
         assert_eq!(shell.networks.failure_at(&tunnel), Some(Failure::Refused));
