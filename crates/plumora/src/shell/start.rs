@@ -419,37 +419,12 @@ impl Shell {
         let name = if is_searching { ("found", 0) } else { ("shelf", self.shelf.name() as usize) };
         ui.at(Id::new(name), list, |ui| {
             let scroll = Scroll::vertical();
-            let marked = found.spots.get(self.menu.marked).copied();
-            let now = scroll.offset(ui).y;
-            let wanted = match marked {
-                Some(spot) if has_moved => {
-                    // The first one brings its title along.
-                    let top = if self.menu.marked == 0 { 0.0 } else { spot.top };
-                    now.min(top).max(spot.top + spot.high - list.height())
-                }
-                _ if is_searching
-                    && self.menu.marked == 0
-                    && !self.menu.is_chosen
-                    && self.is_new_list(ui) =>
-                {
-                    0.0
-                }
-                _ => now,
-            };
-            if wanted != now {
-                scroll.scroll_to(ui, vec2(0.0, wanted));
-            }
+            self.roll_to_marked(ui, &scroll, list, found, has_moved);
             roll(ui, &scroll, list.height(), |ui| {
                 let all = ui.allocate(vec2(ui.available_width(), found.high));
                 let all = rect(all.min.x, all.min.y, all.width() - 12.0, all.height());
                 let seen = ui.clip();
-                let title = TextStyle::new(12.0).weight(Weight::Bold).max_lines(1);
-                for (top, word) in &found.titles {
-                    let place = rect(all.min.x + 10.0, all.min.y + top, all.width() - 20.0, found::TITLE);
-                    if place.max.y > seen.min.y && place.min.y < seen.max.y {
-                        self.label(ui, place, self.say(*word), title, quiet);
-                    }
-                }
+                self.show_titles(ui, all, found);
                 let place_of = |spot: &Spot| {
                     let wide = all.width() / spot.columns as f32;
                     let column = if starts_right { spot.columns - 1 - spot.column } else { spot.column };
@@ -493,13 +468,7 @@ impl Shell {
                         asked = Some((index, place.center()));
                     }
                 }
-                if let Some(held) = self.menu.held.as_ref().filter(|held| held.moves)
-                    && let Some(app) = self.apps.iter().find(|app| app.id == held.id)
-                {
-                    let size = Vec2::splat(self.menu_sizes().0 * 1.15);
-                    let place = Rect::from_center_size(held.at, size);
-                    ui.faded(0.9, |ui| show_icon(ui, place, app));
-                }
+                self.show_held(ui);
             });
         });
         if !ui.ctx.input.down && self.menu.held.is_some() {
@@ -512,6 +481,53 @@ impl Shell {
         } else if let Some((index, at)) = asked {
             self.menu.marked = index;
             self.offer_entry(&found.entries[index], at);
+        }
+    }
+
+    /// Rolls the list until the marked entry is seen. One that was found anew starts from above.
+    fn roll_to_marked(&self, ui: &mut Ui, scroll: &Scroll, list: Rect, found: &Found, has_moved: bool) {
+        let menu = &self.menu;
+        let now = scroll.offset(ui).y;
+        let wanted = match found.spots.get(menu.marked) {
+            Some(spot) if has_moved => {
+                // The first one brings its title along.
+                let top = if menu.marked == 0 { 0.0 } else { spot.top };
+                now.min(top).max(spot.top + spot.high - list.height())
+            }
+            _ if !self.search.trim().is_empty()
+                && menu.marked == 0
+                && !menu.is_chosen
+                && self.is_new_list(ui) =>
+            {
+                0.0
+            }
+            _ => now,
+        };
+        if wanted != now {
+            scroll.scroll_to(ui, vec2(0.0, wanted));
+        }
+    }
+
+    /// The words above the parts of the list, as far as they are seen.
+    fn show_titles(&self, ui: &mut Ui, all: Rect, found: &Found) {
+        let (seen, quiet) = (ui.clip(), ui.surface.secondary());
+        let title = TextStyle::new(12.0).weight(Weight::Bold).max_lines(1);
+        for (top, word) in &found.titles {
+            let place = rect(all.min.x + 10.0, all.min.y + top, all.width() - 20.0, found::TITLE);
+            if place.max.y > seen.min.y && place.min.y < seen.max.y {
+                self.label(ui, place, self.say(*word), title, quiet);
+            }
+        }
+    }
+
+    /// The favorite that the hand carries to another place.
+    fn show_held(&self, ui: &mut Ui) {
+        if let Some(held) = self.menu.held.as_ref().filter(|held| held.moves)
+            && let Some(app) = self.apps.iter().find(|app| app.id == held.id)
+        {
+            let size = Vec2::splat(self.menu_sizes().0 * 1.15);
+            let place = Rect::from_center_size(held.at, size);
+            ui.faded(0.9, |ui| show_icon(ui, place, app));
         }
     }
 
