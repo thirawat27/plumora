@@ -3,6 +3,22 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
+## 0.4.0
+
+- **What was copied** (Super+V) is a view of the desktop now: with pictures, a search, a star for what is to stay, and a button that
+  takes one away. The desktop remembers the last 200 itself, in files that nobody else can read, so that `cliphist` and `fuzzel` are not
+  needed any more. The list of before is not taken over; "Clear this list" removes its file too
+- **Packages for more distributions:** Debian testing, Ubuntu 26.10, Fedora 45, openSUSE Leap 16.0 and 16.1. For 64-bit ARM there is one for
+  each distribution but Arch, and not only for Debian
+- A row of the settings whose program is not installed, such as those for Bluetooth and printers, offers to install it. Before, the
+  settings closed and only a message came
+- Emoji are shown in color also where the font DejaVu Sans is installed, which has gray ones
+- The list of pages in the settings rolls to the page that is open. A page for a device that is not there, such as a touchpad, leads
+  to the one above it
+- `plumora help` and `plumora version`, and a command that does not exist says so
+- The command of the installation tells on systems that come as a whole, such as Silverblue and Aeon, that they take no such package
+- Alovira 0.12, zbus 6.11 and libxkbcommon 1.13.3
+
 ## 0.3.0
 
 - **128 languages** instead of 62. The 66 new ones were translated by a machine, like the 48 before them. Every language that is set up

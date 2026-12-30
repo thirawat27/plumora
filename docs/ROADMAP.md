@@ -50,7 +50,7 @@ others in a folder of its own: `labwc/sources`. A new version of labwc or wlroot
 - **People.** Nobody who depends on a screen reader has used Plumora, and no native speaker has read 114 of the languages.
 - **Weeks of use.** The [memory beside KDE Plasma and GNOME](#memory) was measured in a virtual machine only, and not beside
   Cinnamon.
-- 64-bit ARM on any distribution but Debian, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
+- 64-bit ARM beyond the installation, SELinux on Fedora, and what is built on these distributions, such as Linux Mint,
   Manjaro, CachyOS and Nobara.
 
 ## Still open in 0.1
@@ -93,22 +93,24 @@ Version 1.0 brings nothing new: it is the one in which every goal of the design 
 ## Other distributions
 
 There is [a package for each of these](installing.md), built on the distribution itself and with labwc from the same
-sources: Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. Every change of the code is tried on each of them by
+sources: Debian 13 and testing, Ubuntu 26.04 and 26.10, Arch, Fedora 44 and 45, openSUSE Tumbleweed and Leap 16.0 and 16.1. All but
+Arch also have one for 64-bit ARM. Every change of the code is tried on each of them by
 [GitHub](../.github/workflows/ci.yml):
 
 - **Installed and removed** in a container of the distribution: every library is there, no file of another package changes,
   Thai, Arabic, Khmer and others have their letters, and nothing is left behind. `undora add` brings Wine and the ways to
-  type Chinese, Japanese and Korean.
-- **Used** in a virtual machine, but Debian only in that of [Undora OS](https://github.com/thirawat27/undora-os): the login,
-  every view, windows, a question, the lock screen with a wrong and the right password, another keyboard, Thai, the portal
-  through which programs open files, and the labwc of the distribution where ours cannot start.
+  type Chinese, Japanese and Korean, and what the settings offer to install.
+- **Used** in a virtual machine, but 64-bit ARM not at all and Debian 13 only in that of [Undora
+  OS](https://github.com/thirawat27/undora-os): the login, every view, windows, a question, the lock screen with a wrong and
+  the right password, another keyboard, Thai, the portal through which programs open files, and the labwc of the distribution
+  where ours cannot start.
 
 **What it costs.** Our labwc uses the libraries of the distribution. Ubuntu and Fedora keep them for the life of a version.
-Arch and Tumbleweed change them at any time; the session then takes their own labwc until there is a new package.
+Arch, Tumbleweed and Debian testing change them at any time; the session then takes their own labwc until there is a new package.
 
 **Others need more:** Ubuntu 24.04 and Debian 12 have libraries that are too old for our labwc or for the desktop, and Fedora
-43 has no gtklock. NixOS, Void, Gentoo and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no
-systemd, on which the session relies.
+43 has no gtklock. AlmaLinux 10 and others like Red Hat miss a dozen programs that the session is made of. NixOS, Void, Gentoo
+and Alpine wait for somebody who wants to look after them. Alpine has no glibc and no systemd, on which the session relies.
 
 ## Memory
 
@@ -136,12 +138,12 @@ Plumora keeps using good programs of others, and replaces one only where that pa
 | | Part | Today | Why our own |
 |---|---|---|---|
 | 1 | Password of the administrator | `mate-polkit` | The look and the words of the desktop where people must trust what they see |
-| 2 | Clipboard history | `cliphist`, shown by `fuzzel` | Pictures and pinned entries, in the look of the start menu |
-| 3 | Pen for screenshots | `slurp`, `swappy` | Choose, draw and save in one step |
-| 4 | Networks of a company or a school, sound in detail | `nm-connection-editor`, `pavucontrol` | What remains beside the pages of the settings |
-| 5 | Task manager | `xfce4-taskmanager` | Grows out of the page "Resources" |
-| 6 | File manager | `Thunar` of Xfce | The largest of them, and only when all others are done |
+| 2 | Pen for screenshots | `slurp`, `swappy` | Choose, draw and save in one step |
+| 3 | Networks of a company or a school, sound in detail | `nm-connection-editor`, `pavucontrol` | What remains beside the pages of the settings |
+| 4 | Task manager | `xfce4-taskmanager` | Grows out of the page "Resources" |
+| 5 | File manager | `Thunar` of Xfce | The largest of them, and only when all others are done |
 
+- **Done:** what was copied before, in 0.4.
 - **One at a time**, each in a version of its own. The old part stays installed until the new one does everything that
   people use of it, and can be brought back with one setting.
 - **The password of the administrator** comes only after a security review and tests that attack it, as

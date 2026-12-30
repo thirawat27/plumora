@@ -1,6 +1,6 @@
 # The desktop
 
-Last updated: 2026-12-28. What the desktop can do, what every page of the settings holds, and all keys.
+Last updated: 2026-12-30. What the desktop can do, what every page of the settings holds, and all keys.
 The programs that belong to the system, such as backups and trying a program out, are in [The tools](https://github.com/thirawat27/undora-os/blob/main/docs/tools.md).
 
 - [The parts of the desktop](#the-parts-of-the-desktop): [The bar](#the-bar), [The start menu](#the-start-menu), [The panel](#the-panel), [Messages](#messages), [Appointments](#appointments), [Networks](#networks)
@@ -306,6 +306,7 @@ Plumora and are off at first. [How to write one](extensions.md)
 - **Connect my devices** in the settings turns on KDE Connect: pair a phone with its app, send files both ways, see its
   messages and make it ring. Off at first, because it waits for connections from your network. Using the phone as a mouse
   is not expected to work here.
+- **What needs a program of its own**, such as Bluetooth and printers, is offered to be installed when you open its row in the settings.
 - **Printers and scanners** in the same network are found by themselves.
 - **Two graphics cards:** right-click a program on the bar to start it with the fast one, or use `plumora fast <program>`.
 - A page for a touchpad, a pen or Thunderbolt, and everything else about a device, is only there where the device is.
@@ -411,7 +412,7 @@ Super is the key with the Windows logo on most keyboards.
 | Super+D | Show the desktop |
 | Super+B | To the bar and back |
 | Super+Shift+B | Programs in the background |
-| Super+V | Clipboard history |
+| Super+V | What was copied, also pictures: type to search, Enter copies it again, and the star keeps it |
 | Super+. | Emoji: the arrow keys and Enter type one into the window below |
 | Ctrl+Super+O | Keyboard on the screen |
 | Super+/ | All of these keys, on the screen |

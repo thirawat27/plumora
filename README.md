@@ -103,7 +103,7 @@ you stop it. [More about the container](docs/installing.md#try-it-in-a-container
 
 ## Install it
 
-One command, the same on Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed:
+One command, the same on Debian 13 and testing, Ubuntu 26.04 and 26.10, Arch, Fedora 44 and 45, openSUSE Tumbleweed and Leap 16:
 
 ```sh
 curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh
