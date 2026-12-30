@@ -190,13 +190,17 @@ fn short(name: &str) -> String {
     name.trim().rsplit(':').next().unwrap_or_default().to_ascii_lowercase()
 }
 
+/// Such as `&#x10FFFF;`, with a little more.
+const LONGEST_SIGN: usize = 12;
+
 fn plain(text: &str) -> String {
     let mut plain = String::new();
     let mut rest = text;
     while let Some(start) = rest.find('&') {
         plain += &rest[..start];
         rest = &rest[start..];
-        let end = rest.find(';').filter(|end| *end < 12);
+        // No sign is longer. Looking further each time would take a day for a long text of these.
+        let end = rest.bytes().take(LONGEST_SIGN).position(|letter| letter == b';');
         let letter = end.and_then(|end| match &rest[1..end] {
             "lt" => Some('<'),
             "gt" => Some('>'),
@@ -277,5 +281,14 @@ mod tests {
         }
         assert!(!is_address("https://me:secret@a.example/"));
         assert_eq!(quoted("a\"b\\c\nd"), "\"a\\\"b\\\\c\\nd\"");
+    }
+
+    #[test]
+    fn signs_without_an_end_take_no_time() {
+        let since = std::time::Instant::now();
+        let odd = "&".repeat(1 << 20);
+        assert_eq!(plain(&odd), odd);
+        assert_eq!(plain("a &amp; b &lt;&toolongtobeasign; ก&ก;"), "a & b <&toolongtobeasign; ก&ก;");
+        assert!(since.elapsed().as_secs() < 10, "{:?}", since.elapsed());
     }
 }
