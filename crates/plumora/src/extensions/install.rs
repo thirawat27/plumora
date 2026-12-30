@@ -2,6 +2,7 @@
 //! what it likes, so only plain files and folders come out of it, below one new folder, and not too many.
 
 use super::manifest::{self, Manifest};
+use crate::lines;
 use crate::unpack::{self, Rules, unpack};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
@@ -160,11 +161,8 @@ fn change_data(data: &Path, id: &str, from: &str, to: &str) -> std::io::Result<(
 /// Another one for each maker.
 fn mark(maker: &(String, String)) -> String {
     let text = format!("{}\n{}", maker.0, maker.1);
-    // FNV-1a, twice from other starts: it stays the same in every version of the desktop.
-    let sum = |start: u64| {
-        text.bytes().fold(start, |sum, byte| (sum ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3))
-    };
-    format!("{:016x}{:016x}", sum(0xcbf2_9ce4_8422_2325), sum(0x6c62_272e_07bb_0142))
+    let text = text.as_bytes();
+    format!("{:016x}{:016x}", lines::sum(text), lines::sum_from(0x6c62_272e_07bb_0142, text))
 }
 
 /// Takes one of the person away, with all that it has kept.

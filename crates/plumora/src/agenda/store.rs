@@ -56,10 +56,7 @@ fn cached(address: &str) -> Option<PathBuf> {
 
 /// A name for a file that does not tell the address.
 pub fn mark_of(address: &str) -> String {
-    let mark = address
-        .bytes()
-        .fold(0xcbf2_9ce4_8422_2325_u64, |all, byte| (all ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3));
-    format!("{mark:016x}")
+    format!("{:016x}", crate::lines::sum(address.as_bytes()))
 }
 
 pub fn addresses() -> Vec<String> {

@@ -269,10 +269,9 @@ fn is_name(name: impl AsRef<OsStr>) -> bool {
     name.len() == 16 && name.iter().all(|letter| matches!(letter, b'0'..=b'9' | b'a'..=b'f'))
 }
 
-/// The same contents have the same name, so that they are there only once. This is FNV-1a.
+/// The same contents have the same name, so that they are there only once.
 fn name_for(contents: &[u8]) -> String {
-    let mix = |sum: u64, byte: &u8| (sum ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01B3);
-    format!("{:016x}", contents.iter().fold(0xCBF2_9CE4_8422_2325, mix))
+    format!("{:016x}", crate::lines::sum(contents))
 }
 
 #[cfg(test)]

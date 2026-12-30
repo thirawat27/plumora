@@ -10,6 +10,16 @@ pub fn one_line(text: &str, longest: usize) -> String {
     text.chars().take(longest).collect()
 }
 
+/// The sum of these bytes by FNV-1a, which names files: it stays the same in every version of the desktop.
+pub fn sum(bytes: &[u8]) -> u64 {
+    sum_from(0xcbf2_9ce4_8422_2325, bytes)
+}
+
+/// Another sum of the same bytes, for each start.
+pub fn sum_from(start: u64, bytes: &[u8]) -> u64 {
+    bytes.iter().fold(start, |sum, byte| (sum ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01b3))
+}
+
 /// A text inside of a file with marks, such as XML.
 pub fn escaped(text: &str) -> String {
     let sign = |c: char| match c {
@@ -46,6 +56,13 @@ mod tests {
         let text = "<a> & \"b\" 'c' &lt;";
         assert_eq!(escaped(text), "&lt;a&gt; &amp; &quot;b&quot; &apos;c&apos; &amp;lt;");
         assert_eq!(unescaped(&escaped(text)), text);
+    }
+
+    /// Files of the person are named by it.
+    #[test]
+    fn a_sum_never_changes() {
+        assert_eq!(sum(b""), 0xcbf2_9ce4_8422_2325);
+        assert_eq!(sum(b"foobar"), 0x8594_4171_f739_67e8);
     }
 
     #[test]
