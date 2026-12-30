@@ -92,12 +92,14 @@ impl Shell {
             ui.painter().fill(place, 6.0, accent.fade(0.18));
             ui.painter().stroke(place, 6.0, 1.5, accent.fade(0.8));
         }
-        pictures.retain(|picture| {
-            let gone = picture.image.filter(|(image, _)| !used.contains(image));
-            if let Some((image, _)) = gone {
+        pictures.retain(|picture| match picture.image {
+            Some((image, _)) if !used.contains(&image) => {
                 ui.ctx.remove_image(image);
+                false
             }
-            gone.is_none()
+            Some(_) => true,
+            // One that cannot be shown is not read again as long as its icon is there.
+            None => self.desk.items.iter().any(|item| item.picture.as_ref() == Some(&picture.path)),
         });
         ui.ctx.set(Id::new(PICTURES), pictures);
     }

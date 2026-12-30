@@ -86,6 +86,7 @@ impl Shell {
         let shift = (fixed - ui.area().min) * (1.0 - scale) + vec2(0.0, way * (1.0 - there));
         let transform = Transform::scale(scale).around((0.0, 0.0)).shifted(shift);
         ui.ctx.set(Id::new(ROOM), screen);
+        hold_pictures(ui);
         told::begin(ui);
         faded(ui, there, |ui| {
             if there == 1.0 || scale == 1.0 && shift == Vec2::ZERO {

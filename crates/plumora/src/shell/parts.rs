@@ -117,9 +117,19 @@ pub(super) fn hold_pictures(ui: &mut Ui) -> Pictures {
 /// A picture from a file. It is read once for each view, because each has its own memory. The covers of music and the
 /// pictures of messages are always others, so that the one goes that was not needed for the longest time.
 pub fn picture(ui: &mut Ui, path: &Path) -> Option<ImageId> {
-    let id = Id::new("picture").with(path);
-    if let Some(known) = ui.ctx.get::<Option<Option<ImageId>>>(id) {
-        return known;
+    let (all, now) = (hold_pictures(ui), ui.ctx.frame());
+    let mut all = all.borrow_mut();
+    if let Some((known, used)) = all.get_mut(path) {
+        *used = now;
+        return *known;
+    }
+    let oldest = all.iter().min_by_key(|(_, (_, used))| *used).map(|(path, _)| path.clone());
+    // Never one of this frame.
+    if let Some(oldest) = oldest.filter(|oldest| all.len() >= PICTURES && all[oldest].1 < now) {
+        all.remove(&oldest)
+            .and_then(|(image, _)| image)
+            .into_iter()
+            .for_each(|image| ui.ctx.remove_image(image));
     }
     let picture = match read_png(path) {
         Ok((width, height, pixels)) => ui.ctx.add_image(width, height, pixels),
@@ -128,7 +138,7 @@ pub fn picture(ui: &mut Ui, path: &Path) -> Option<ImageId> {
             None
         }
     };
-    ui.ctx.set(id, Some(picture));
+    all.insert(path.to_path_buf(), (picture, now));
     picture
 }
 
@@ -264,5 +274,36 @@ mod tests {
         {
             assert_eq!(with_its_number(text), text);
         }
+    }
+
+    #[test]
+    fn a_view_keeps_only_the_pictures_that_were_needed_last() {
+        let folder = std::env::temp_dir().join(format!("undora-pictures-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let mut file = Vec::new();
+        let mut encoder = png::Encoder::new(&mut file, 1, 1);
+        encoder.set_color(png::ColorType::Rgba);
+        encoder.write_header().unwrap().write_image_data(&[255; 4]).unwrap();
+        let paths: Vec<PathBuf> =
+            (0..PICTURES + 20).map(|number| folder.join(format!("{number}.png"))).collect();
+        paths.iter().for_each(|path| std::fs::write(path, &file).unwrap());
+        let mut ctx = Context::default();
+        let size = alovira::context::Viewport::new(vec2(100.0, 100.0), 1.0);
+        for path in &paths {
+            ctx.run(size, 0.0, Vec::new(), |ctx| {
+                Ui::root(ctx, |ui| {
+                    // One is always there, and stays.
+                    assert!(picture(ui, &paths[0]).is_some() && picture(ui, path).is_some());
+                });
+            });
+        }
+        ctx.run(size, 0.0, Vec::new(), |ctx| {
+            Ui::root(ctx, |ui| {
+                let all = hold_pictures(ui);
+                let all = all.borrow();
+                assert!(all.len() == PICTURES && all.contains_key(&paths[0]) && !all.contains_key(&paths[1]));
+            });
+        });
+        std::fs::remove_dir_all(folder).unwrap();
     }
 }
