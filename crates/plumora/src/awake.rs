@@ -93,6 +93,10 @@ impl Requests {
     /// A program has left the bus.
     fn leave(&mut self, client: &str) {
         self.all.retain(|request| request.client != client);
+        self.forget_gone();
+    }
+
+    fn forget_gone(&mut self) {
         let all = &self.all;
         // One that has only opened another connection stays refused.
         self.refused.retain(|process| {
@@ -133,6 +137,8 @@ impl Requests {
 
     fn allow(&mut self, process: u32, on: bool) {
         self.refused.retain(|refused| *refused != process);
+        // It can have ended before the person has decided.
+        self.forget_gone();
         if !on && self.refused.len() < MOST {
             self.refused.push(process);
         }
