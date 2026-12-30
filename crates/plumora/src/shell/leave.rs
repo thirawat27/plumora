@@ -284,7 +284,27 @@ impl Shell {
         let Some(leave) = self.shown_leave() else { return };
         let (end, step) = (leave.end, leave.step.clone());
         let area = ui.area();
-        let (icon, name, question) = end.face();
+        self.show_question(ui, area, end, &step);
+        let Some(top) = self.show_what_waits(ui, area, &step) else { return };
+        let does = match &step {
+            Step::Asking(_) => Some(end.face().1),
+            Step::Held(_) | Step::Open => Some(Word::DoItAnyway),
+            Step::Closing | Step::Going => None,
+        };
+        let top = top + 14.0;
+        if self.show_answers(ui, area, top, &step, does) || self.show_links(ui, area, top + BUTTONS + 10.0) {
+            return;
+        }
+        // Nothing above has the focus, or it would have taken the key.
+        if does.is_some() && ui.ctx.input.take_key(Key::Enter) {
+            // It only goes on by this key when nobody would miss anything.
+            if matches!(step, Step::Asking(_)) { self.go_on(&step) } else { self.stay() }
+        }
+    }
+
+    /// The head of the dialog: what is asked, and how far it is.
+    fn show_question(&self, ui: &mut Ui, area: Rect, end: End, step: &Step) {
+        let (icon, _, question) = end.face();
         let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
         let sign = self.turn(area, rect(area.min.x, area.min.y + 4.0, 48.0, 48.0));
         ui.painter().fill(sign, 14.0, accent);
@@ -294,7 +314,7 @@ impl Shell {
         };
         let bold = TextStyle::new(17.0).weight(Weight::Bold).max_lines(1);
         self.label(ui, line(4.0, 26.0), self.say(question), bold, color);
-        let text = match &step {
+        let text = match step {
             Step::Asking(Some(until)) => {
                 let left = until.saturating_duration_since(Instant::now());
                 // The next second.
@@ -310,11 +330,16 @@ impl Shell {
         // The time that is left has its line below.
         let height = if matches!(step, Step::Asking(_)) { 24.0 } else { 36.0 };
         self.write(ui, line(30.0, height), &text, TextStyle::new(13.0).max_lines(2), quiet);
-        if let Step::Asking(Some(until)) = &step {
+        if let Step::Asking(Some(until)) = step {
             self.show_time_left(ui, rect(area.min.x, area.min.y + 62.0, area.width(), 4.0), *until);
         }
+    }
+
+    /// The programs that hold it up, or the windows that are open. Says where the next thing begins, or nothing if
+    /// the dialog has ended for one of them.
+    fn show_what_waits(&mut self, ui: &mut Ui, area: Rect, step: &Step) -> Option<f32> {
         let mut top = area.min.y + HEAD;
-        match &step {
+        match step {
             Step::Held(holders) => {
                 for holder in holders.iter().take(MOST) {
                     let place = rect(area.min.x, top, area.width(), ROW - 4.0);
@@ -338,7 +363,8 @@ impl Shell {
                     if r.clicked {
                         // It asks something, and nobody could answer below this dialog.
                         self.stay();
-                        return self.wishes.push(Wish::Activate(window.number));
+                        self.wishes.push(Wish::Activate(window.number));
+                        return None;
                     }
                     top += ROW;
                 }
@@ -346,34 +372,39 @@ impl Shell {
             }
             _ => {}
         }
-        top += 14.0;
-        let (stays, does) = match &step {
-            Step::Asking(_) => (true, Some(name)),
-            Step::Held(_) | Step::Open => (true, Some(Word::DoItAnyway)),
-            Step::Closing => (true, None),
-            Step::Going => (false, None),
-        };
+        Some(top)
+    }
+
+    /// The buttons: to stay, and what else can be done. Says whether one was pressed.
+    fn show_answers(&mut self, ui: &mut Ui, area: Rect, top: f32, step: &Step, does: Option<Word>) -> bool {
         let half = (area.width() - 10.0) / 2.0;
         let button =
             |index: f32| self.turn(area, rect(area.min.x + (half + 10.0) * index, top, half, BUTTONS));
         let style = || TextStyle::new(14.0).weight(Weight::Bold).max_lines(1);
-        // What Enter does: here it ends nothing that somebody would miss.
+        // The one that Enter presses stands out.
         let is_question = matches!(step, Step::Asking(_));
-        if stays {
+        if !matches!(step, Step::Going) {
             let (r, ink) = tile(ui, "stay", button(0.0), does.is_some() && !is_question);
             label(ui, button(0.0).shrink(6.0), self.say(Word::Stay), style(), ink, 0.5);
             if r.clicked {
-                return self.stay();
+                self.stay();
+                return true;
             }
         }
         if let Some(word) = does {
             let (r, ink) = tile(ui, "do it", button(1.0), is_question);
             label(ui, button(1.0).shrink(6.0), self.say(word), style(), ink, 0.5);
             if r.clicked {
-                return self.go_on(&step);
+                self.go_on(step);
+                return true;
             }
         }
-        top += BUTTONS + 10.0;
+        false
+    }
+
+    /// The other ways to go. Says whether one was taken.
+    fn show_links(&mut self, ui: &mut Ui, area: Rect, top: f32) -> bool {
+        let color = ui.surface.text();
         let links = self.links();
         if !links.is_empty() {
             let separator = ui.surface.separator();
@@ -391,13 +422,11 @@ impl Shell {
             };
             self.line(ui, place, icon, &text, color);
             if r.clicked {
-                return self.follow_link(link);
+                self.follow_link(link);
+                return true;
             }
         }
-        // Nothing above has the focus, or it would have taken the key.
-        if does.is_some() && ui.ctx.input.take_key(Key::Enter) {
-            if is_question { self.go_on(&step) } else { self.stay() }
-        }
+        false
     }
 
     /// The button of the dialog.
