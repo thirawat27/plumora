@@ -83,12 +83,11 @@ impl Shell {
                     (system::screens(), is_running("wl-mirror"), profiles)
                 };
                 return asked(self, page, ask, |shell, (screens, mirrors, profiles)| {
-                    let own = &mut shell.settings;
                     // While somebody tries something, only that counts.
-                    if own.before.is_none() {
-                        own.screens = screens;
-                        own.screen = own.screen.min(own.screens.len().saturating_sub(1));
+                    if shell.settings.before.is_none() {
+                        shell.hold_screens(screens);
                     }
+                    let own = &mut shell.settings;
                     own.mirrors = mirrors;
                     (own.profiles, own.chosen_profiles) = profiles;
                 });

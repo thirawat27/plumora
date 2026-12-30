@@ -41,9 +41,23 @@ impl Shell {
             }
             left += wide;
         }
-        if let Some(index) = chosen {
-            self.settings.screen = index;
+        if let Some(index) = chosen.filter(|index| *index != self.settings.screen) {
+            self.look_at_screen(index);
         }
+    }
+
+    /// From now on the changes belong to this one. What still waits belongs to the one before.
+    fn look_at_screen(&mut self, index: usize) {
+        self.settle(true);
+        self.settings.screen = index;
+    }
+
+    /// Takes over how the screens stand. The one that is chosen can have another place among them now.
+    pub(super) fn hold_screens(&mut self, screens: Vec<Screen>) {
+        let own = &mut self.settings;
+        let name = own.screens.get(own.screen).map(|screen| &screen.name);
+        let place = name.and_then(|name| screens.iter().position(|screen| screen.name == *name));
+        (own.screen, own.screens, own.listed) = (place.unwrap_or(0), screens, None);
     }
 
     /// The file from which the color profile of the screen comes that is changed.
@@ -93,9 +107,7 @@ impl Shell {
             if is_trial && !is_done {
                 own.before = None;
             }
-            let name = own.screens.get(own.screen).map(|screen| screen.name.clone());
-            let place = screens.iter().position(|screen| Some(&screen.name) == name.as_ref());
-            (own.screens, own.screen, own.listed) = (screens, place.unwrap_or(0), None);
+            shell.hold_screens(screens);
         });
     }
 
@@ -107,7 +119,7 @@ impl Shell {
     /// The screens stand in another way now, and nobody has to say whether that is good.
     pub(in crate::shell) fn take_screens(&mut self, screens: Vec<Screen>) {
         if !self.tries_screens() {
-            (self.settings.screens, self.settings.listed) = (screens, None);
+            self.hold_screens(screens);
         }
     }
 
@@ -183,6 +195,28 @@ mod tests {
         // The window closes with its screen, and has nothing to undo, nor to try.
         shell.settle(true);
         assert!(shell.settings.before.is_none());
+    }
+
+    #[test]
+    fn a_change_belongs_to_the_screen_for_which_it_was_made() {
+        let screen = |name: &str, x| Screen {
+            name: name.to_string(),
+            on: true,
+            scale: 100,
+            at: (x, 0),
+            mode: Some(Mode { size: (1920, 1080), rate: 60_000 }),
+            ..Default::default()
+        };
+        let mut shell = Shell::default();
+        shell.settings.screens = vec![screen("A", 0), screen("B", 1920)];
+        (shell.settings.scale, shell.settings.waiting) = (Some(150), vec![Act::Scale]);
+        shell.settings_due = Some(Instant::now() + TRIAL);
+        shell.look_at_screen(1);
+        let scales: Vec<u32> = shell.settings.screens.iter().map(|screen| screen.scale).collect();
+        assert_eq!((scales, shell.settings.screen), (vec![150, 100], 1));
+        // They changed their places.
+        shell.hold_screens(vec![screen("B", 0), screen("A", 1920)]);
+        assert_eq!(shell.settings.screen, 0);
     }
 
     #[test]
