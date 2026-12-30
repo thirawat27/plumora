@@ -134,7 +134,7 @@ impl Shell {
         self.row_text(ui, row, sign, (name, note), wide + 40.0);
         let place = self.turn(row, rect(row.max.x - 40.0 - wide, row.min.y, wide, row.height()));
         write(ui, place, state, style, quiet, 0.5);
-        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        let way = self.onward();
         let place = self.turn(row, rect(row.max.x - 38.0, row.min.y, 24.0, row.height()));
         let color = ui.surface.text();
         ui.painter().icon(place.center(), 16.0, way, color);

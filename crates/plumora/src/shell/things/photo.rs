@@ -58,7 +58,7 @@ impl Shell {
             let button = self.turn(area, rect(area.max.x - 42.0, area.max.y - 42.0, 32.0, 32.0));
             ui.painter().fill(button, 10.0, Color::BLACK.fade(0.45));
             let r = spot(ui, "next", button, false);
-            let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+            let way = self.onward();
             ui.painter().icon(button.center(), 17.0, way, Color::WHITE);
             if r.clicked {
                 self.things.photos.entry(id).or_default().index += 1;

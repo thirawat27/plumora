@@ -173,7 +173,7 @@ impl Shell {
             let quiet = ui.surface.secondary();
             self.label(ui, text(27.0, 18.0), &thing.detail, TextStyle::new(12.0).max_lines(1), quiet);
         }
-        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        let way = self.onward();
         let arrow = self.turn(row, rect(row.max.x - 26.0 - wide, row.min.y, 20.0, row.height())).center();
         let color = ui.surface.secondary();
         ui.painter().icon(arrow, 16.0, way, color);

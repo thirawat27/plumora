@@ -441,7 +441,7 @@ impl Shell {
             self.turn(place, rect(place.min.x + left, place.min.y, width, place.height()))
         };
         let end = place.width() - 30.0;
-        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        let way = self.onward();
         match row {
             Row::Sign((known, sign)) => {
                 let main = if row.has_more() { at(0.0, end - 6.0) } else { place };

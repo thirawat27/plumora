@@ -353,7 +353,7 @@ impl Shell {
     pub(super) fn arrow(&self, ui: &mut Ui, row: Rect) {
         let color = ui.surface.text();
         let sign = self.turn(row, rect(row.max.x - 38.0, row.min.y, 24.0, row.height())).center();
-        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        let way = self.onward();
         ui.painter().icon(sign, 16.0, way, color);
     }
 

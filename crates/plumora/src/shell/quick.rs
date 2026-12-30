@@ -165,7 +165,7 @@ impl Shell {
         let end = self.turn(area, rect(area.max.x - 32.0 - less, top + 2.0, 32.0, 32.0));
         let r = spot(ui, "more sound", end, false);
         named(ui, &r, self.say(Word::Mixer));
-        let way = if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT };
+        let way = self.onward();
         ui.painter().icon(end.center(), 16.0, way, color);
         if r.clicked {
             self.show_settings(settings::Page::Sound);

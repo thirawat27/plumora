@@ -604,6 +604,11 @@ impl Shell {
         r.clicked
     }
 
+    /// The sign for what leads on.
+    fn onward(&self) -> Icon {
+        if self.language.starts_right() { icons::CHEVRON_LEFT } else { icons::CHEVRON_RIGHT }
+    }
+
     /// The other side of an area, for languages that are read from the right.
     pub fn turn(&self, area: Rect, place: Rect) -> Rect {
         if !self.language.starts_right() {

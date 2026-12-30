@@ -288,12 +288,7 @@ impl Shell {
             let name = name.unwrap_or_else(|| self.say(word).to_string());
             self.line(ui, place, icon, &name, color);
             let (is_on, leads) = (self.is_on(choice), matches!(choice, Choice::Show(_)));
-            let sign = match self.language.starts_right() {
-                _ if is_on => Some(icons::CHECK),
-                _ if !leads => None,
-                true => Some(icons::CHEVRON_LEFT),
-                false => Some(icons::CHEVRON_RIGHT),
-            };
+            let sign = if is_on { Some(icons::CHECK) } else { leads.then(|| self.onward()) };
             if let Some(sign) = sign {
                 let end = self.turn(place, rect(place.max.x - 28.0, place.min.y, 18.0, place.height()));
                 ui.painter().icon(end.center(), 16.0, sign, color);
