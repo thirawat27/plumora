@@ -217,7 +217,8 @@ the new key by hand.
 | openSUSE | `sudo zypper remove --clean-deps plumora` |
 
 That takes every file of the package away. What you have set yourself stays in your home folder, in case you come back:
-`~/.config/plumora`, `~/.config/labwc`, and `~/.local/share/plumora` with your notes and extensions.
+`~/.config/plumora`, `~/.config/labwc`, and `~/.local/share/plumora` with your notes and extensions. If you have set
+`XDG_CONFIG_HOME` or `XDG_DATA_HOME`, the last two are in those folders.
 
 ## Try it in a container
 
