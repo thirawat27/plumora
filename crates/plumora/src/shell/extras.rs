@@ -342,6 +342,8 @@ impl Shell {
                 if is_new {
                     shell.distrust(&manifest.id);
                 }
+                // It begins again with its new files, also when it says the same of itself as before.
+                shell.stop_extra(&manifest.id);
                 shell.extras.trouble = None;
                 shell.show_extensions();
                 shell.extras.page = Some(manifest.id);
