@@ -405,7 +405,7 @@ impl Shell {
 }
 
 fn open_file(path: &Path) {
-    run(&["gio", "open", &path.to_string_lossy()]);
+    run(&["gio", "open", &crate::desk::address_of(path)]);
 }
 
 /// With `~` for the home folder.
