@@ -1,7 +1,7 @@
 //! What is in a file, and what is different in the one of today.
 
 use super::parts::read_png;
-use std::io::Read;
+use std::io::{BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
 
 /// Whether a line is in both, only in the file that is shown, or only in that of today.
@@ -43,10 +43,33 @@ pub fn look(file: &Path, today: Option<&Path>) -> Look {
         };
     }
     let Some(here) = text_of(file) else { return Look::Nothing };
-    match today.and_then(text_of) {
-        Some(today) => compare(&here, &today),
-        None => Look::Lines(short(here.lines().map(|line| (Side::Both, line))), 0, 0),
+    let lines = |text: &str| short(text.lines().map(|line| (Side::Both, line)));
+    match today.and_then(|today| Some((text_of(today)?, today))) {
+        Some((there, today)) => match compare(&here, &there) {
+            // What is different comes later than what was read.
+            Look::Same(_) if !is_same(file, today) => Look::Lines(lines(&here), 0, 0),
+            look => look,
+        },
+        None => Look::Lines(lines(&here), 0, 0),
     }
+}
+
+/// Whether two files are the same behind the part that is read for the page.
+fn is_same(one: &Path, other: &Path) -> bool {
+    let open = |file: &Path| {
+        let mut file = std::fs::File::open(file).ok()?;
+        let length = file.metadata().ok()?.len();
+        file.seek(SeekFrom::Start(MOST.min(length))).ok()?;
+        Some((length, BufReader::new(file)))
+    };
+    let (Some((one_length, one)), Some((other_length, other))) = (open(one), open(other)) else {
+        return false;
+    };
+    if one_length.max(other_length) <= MOST {
+        return true;
+    }
+    one_length == other_length
+        && one.bytes().zip(other.bytes()).all(|(a, b)| matches!((a, b), (Ok(a), Ok(b)) if a == b))
 }
 
 /// Every new point is the middle of those that it stands for.
@@ -229,6 +252,20 @@ mod tests {
         // A long one is cut, also within a letter.
         let Look::Lines(lines, ..) = file("e.txt", "ก".repeat(MOST as usize).as_bytes()) else { panic!() };
         assert_eq!(lines[0].1.chars().count(), 240);
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn what_was_not_read_is_not_the_same() {
+        let folder = std::env::temp_dir().join(format!("plumora-compare-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let (here, today) = (folder.join("here"), folder.join("today"));
+        let start = "a\n".repeat(MOST as usize / 2);
+        std::fs::write(&here, format!("{start}b\n")).unwrap();
+        std::fs::write(&today, format!("{start}c\n")).unwrap();
+        assert!(!matches!(look(&here, Some(&today)), Look::Same(_)));
+        std::fs::write(&today, format!("{start}b\n")).unwrap();
+        assert!(matches!(look(&here, Some(&today)), Look::Same(_)));
         std::fs::remove_dir_all(folder).unwrap();
     }
 }
