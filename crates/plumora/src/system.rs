@@ -1,7 +1,6 @@
 //! What the settings read from the system, and what they change in it. The work is done by the
 //! programs that the system has for it; what they do not remember is kept in ~/.config/plumora.
 
-use crate::folders::in_home as home;
 use crate::shell::{keep, kept, run};
 use crate::style::{PLACES, Style, TILINGS};
 use crate::words::LANGUAGES;

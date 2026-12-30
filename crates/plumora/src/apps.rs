@@ -78,17 +78,22 @@ const OURS: &str = "/usr/share/plumora/applications";
 
 /// The later folder wins: Undora names and hides programs of Debian, a person has the last word.
 pub fn folders() -> [String; 7] {
-    let home = std::env::var("HOME").unwrap_or_default();
+    let own = own_data();
     [
         // Ubuntu has Firefox there.
         "/var/lib/snapd/desktop/applications".to_string(),
         "/var/lib/flatpak/exports/share/applications".to_string(),
-        format!("{home}/.local/share/flatpak/exports/share/applications"),
+        format!("{own}/flatpak/exports/share/applications"),
         "/usr/share/applications".to_string(),
         OURS.to_string(),
         "/usr/local/share/applications".to_string(),
-        format!("{home}/.local/share/applications"),
+        format!("{own}/applications"),
     ]
+}
+
+/// The folder for what the person has beside the system, for the names of others in it.
+pub fn own_data() -> String {
+    crate::folders::data().map(|folder| folder.to_string_lossy().into_owned()).unwrap_or_default()
 }
 
 /// Whether a file is one of ours for a program that is not installed. It must not show that program.
@@ -449,13 +454,12 @@ pub fn icon_named(name: &str) -> Option<PathBuf> {
 
 /// Where most pictures of programs are.
 pub fn icon_folders() -> [String; 5] {
-    let home = std::env::var("HOME").unwrap_or_default();
     [
         "/usr/share/icons/Plumora/scalable/apps".to_string(),
         "/usr/share/icons/Papirus/64x64/apps".to_string(),
         "/usr/share/icons/hicolor/scalable/apps".to_string(),
         "/usr/share/pixmaps".to_string(),
-        format!("{home}/.local/share/icons/hicolor/scalable/apps"),
+        own_data() + "/icons/hicolor/scalable/apps",
     ]
 }
 
@@ -470,13 +474,13 @@ fn find_icon(name: &str) -> Option<PathBuf> {
     if let Some(icon) = crate::themes::icon(name) {
         return Some(icon);
     }
-    let home = std::env::var("HOME").unwrap_or_default();
+    let data = own_data();
     let system = PathBuf::from("/usr/share/icons/Plumora/scalable/apps").join(format!("{name}.svg"));
     let own = [
-        format!("{home}/.local/share/icons"),
+        format!("{data}/icons"),
         "/usr/share/icons".to_string(),
         "/var/lib/flatpak/exports/share/icons".to_string(),
-        format!("{home}/.local/share/flatpak/exports/share/icons"),
+        format!("{data}/flatpak/exports/share/icons"),
     ];
     let sizes = ["scalable", "64x64", "128x128", "256x256", "96x96", "48x48", "512x512", "32x32"];
     let of_program = own.iter().flat_map(|folder| {

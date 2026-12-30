@@ -2,7 +2,7 @@
 //! are not there in every language. What makes no sense for a window, labwc leaves out by itself.
 
 use super::hands::{OURS, is_ours};
-use super::{home, run};
+use super::{config, run};
 use crate::lines::escaped;
 use crate::words::{Language, Word};
 use undora_shared::files::{text_of, write_whole};
@@ -55,7 +55,7 @@ fn text(language: &Language) -> String {
 
 /// Writes it, and lets the compositor read it if it was another one. A file of the person stays.
 pub fn write(language: &Language) {
-    let Some(folder) = home(".config/labwc") else { return };
+    let folder = config().join("labwc");
     let file = folder.join("menu.xml");
     let new = text(language);
     let written = text_of(&file).and_then(|there| {

@@ -11,6 +11,7 @@ use crate::extensions::run::{self, DISK, End, Heard, Order, Running};
 pub(super) use crate::extensions::talk::Found;
 use crate::extensions::talk::{Board as Rows, Row as Line, Said, Sign};
 use crate::extensions::{self, Choice, Installed, VERSION};
+use crate::folders;
 use serde_json::{Value, json};
 pub use show::{Popup, forget_images};
 pub(super) use show::{image_of, tidy_images};
@@ -911,11 +912,7 @@ impl Shell {
             }
         }
         self.worker.tell("files of extensions", move || {
-            let Some(folder) =
-                std::env::var_os("HOME").map(|home| Path::new(&home).join(".local/share/Thunar/sendto"))
-            else {
-                return;
-            };
+            let Some(folder) = folders::data().map(|data| data.join("Thunar/sendto")) else { return };
             for entry in folder.read_dir().into_iter().flatten().flatten() {
                 let name = entry.file_name().to_string_lossy().into_owned();
                 if name.starts_with(SEND_TO) && !files.contains_key(&name) {

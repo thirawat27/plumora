@@ -1,5 +1,6 @@
 //! The look "Float + Solid Minimal": solid surfaces that float, neutral colors, one accent.
 
+use crate::folders;
 use crate::style::{Style, to_hex, write_color};
 use crate::themes::Kind;
 use alovira::prelude::*;
@@ -33,25 +34,25 @@ fn base_theme(dark: bool) -> &'static str {
 /// what the person wants to look different, and read it when they start. The name of the theme.
 fn write_accent(style: &Style, dark: bool) -> std::io::Result<String> {
     let base = base_theme(dark);
-    let Some(home) = std::env::var_os("HOME") else { return Ok(base.to_string()) };
-    let home = std::path::Path::new(&home);
+    let Some((settings, data)) = folders::config().zip(folders::data()) else { return Ok(base.to_string()) };
     let is_usual = style.accent == Style::default().accent;
     let hex = |color: Color| write_color(to_hex(color));
     let accent = style.accent(dark);
 
-    let file = home.join(".config/gtk-4.0/gtk.css");
+    let folder = settings.join("gtk-4.0");
+    let file = folder.join("gtk.css");
     match text_of(&file) {
         Ok(there) => {
             let new = with_ours(&there, &lines_of_gtk4(style, dark, crate::system::is_whole()));
             if new != there {
-                std::fs::create_dir_all(home.join(".config/gtk-4.0"))?;
+                std::fs::create_dir_all(folder)?;
                 write_whole(&file, new.as_bytes())?;
             }
         }
         Err(error) => eprintln!("{} stays as it is: {error}", file.display()),
     }
 
-    let themes = home.join(".local/share/themes");
+    let themes = data.join("themes");
     let code = &write_color(style.accent)[1..];
     let theme = match (is_usual, dark) {
         (true, _) => base.to_string(),
@@ -94,8 +95,7 @@ fn lines_of_gtk4(style: &Style, dark: bool, whole: bool) -> String {
 /// in white or in dark, whatever can be read there. The program that draws them has to start again for
 /// it, and does so by itself.
 pub fn tell_old_icons(ink: Option<bool>) {
-    let Some(home) = std::env::var_os("HOME") else { return };
-    let folder = std::path::Path::new(&home).join(".config/gtk-3.0");
+    let Some(folder) = folders::config().map(|folder| folder.join("gtk-3.0")) else { return };
     let file = folder.join("gtk.css");
     let there = match text_of(&file) {
         Ok(there) => there,
@@ -217,8 +217,7 @@ const MADE: &str = "# Made by the settings of Plumora";
 /// the system: one for the colors, one for the drawings of the buttons. What the person put there
 /// stays.
 pub fn write_frames(style: &Style, dark: bool) -> std::io::Result<()> {
-    let Some(home) = std::env::var_os("HOME") else { return Ok(()) };
-    let home = std::path::Path::new(&home);
+    let Some((settings, data)) = folders::config().zip(folders::data()) else { return Ok(()) };
     let theme = std::path::Path::new("/usr/share/themes/Plumora-Dark/openbox-3");
     let mut text = String::new();
     if dark {
@@ -237,9 +236,9 @@ pub fn write_frames(style: &Style, dark: bool) -> std::io::Result<()> {
     if style.frame > 0 {
         text += &format!("border.width: {}\nwindow.active.border.color: {accent}\n", style.frame);
     }
-    let place = home.join(".config/labwc/themerc-override");
+    let place = settings.join("labwc/themerc-override");
     set_frames(&place, &text)?;
-    link(dark, theme, &home.join(".local/share/themes/Plumora/openbox-3"))
+    link(dark, theme, &data.join("themes/Plumora/openbox-3"))
 }
 
 /// An empty file is ours too: a full disk has left it.

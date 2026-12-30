@@ -781,8 +781,7 @@ pub fn pointer_theme(color: u32) -> String {
 /// Paints the pointers of the system in another color. The name of the theme has the color, because
 /// programs do not read a theme again that they know.
 fn paint_pointers(color: u32, theme: &str) -> std::io::Result<()> {
-    let Some(home) = std::env::var_os("HOME") else { return Ok(()) };
-    let own = Path::new(&home).join(".local/share/icons");
+    let Some(own) = crate::folders::data().map(|folder| folder.join("icons")) else { return Ok(()) };
     if theme != POINTER_THEME && !is_painted(&own.join(theme)) {
         let from = Path::new("/usr/share/icons").join(POINTER_THEME);
         let new = own.join(format!(".{theme}"));

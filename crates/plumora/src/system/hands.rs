@@ -368,8 +368,7 @@ impl Hands {
 
     /// Whether the file of the compositor is written here, and not by the person.
     pub fn are_followed() -> bool {
-        let text = home(".config/labwc/rc.xml").map(|file| text_of(&file));
-        text.is_none_or(|text| text.is_ok_and(|text| is_ours(&text)))
+        text_of(&config().join("labwc/rc.xml")).is_ok_and(|text| is_ours(&text))
     }
 
     /// Keeps them, and lets the compositor read them at once.
@@ -400,7 +399,7 @@ impl Hands {
         let style = Style::read();
         keep("hands", &self.text());
         let windows = self.window_settings(&style, &self.pointers());
-        let Some(folder) = home(".config/labwc") else { return };
+        let folder = config().join("labwc");
         let written = std::fs::create_dir_all(&folder).and_then(|()| {
             let own = folder.join("rc.xml");
             // Somebody who writes this file does not want it to be replaced. That holds too if we cannot read it.
@@ -431,7 +430,7 @@ impl Hands {
             return;
         }
         let hands = Self::read();
-        let written = home(".config/labwc/rc.xml").and_then(|file| text_of(&file).ok()).unwrap_or_default();
+        let written = text_of(&config().join("labwc/rc.xml")).unwrap_or_default();
         // One of the person never gets them, and would be written for again and again.
         if is_ours(&written) && !written.contains(&hands.pointers()) {
             hands.set();

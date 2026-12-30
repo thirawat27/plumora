@@ -2,6 +2,7 @@
 //! and whether it is there. By the rules of the desktops that is a file of the person with the same name.
 
 use crate::apps::{self, App, Group};
+use crate::folders as person;
 use crate::words::Language;
 use std::io::{Error, ErrorKind, Result};
 use std::path::{Path, PathBuf};
@@ -29,10 +30,9 @@ struct Folders {
 }
 
 fn folders() -> Option<Folders> {
-    let home = PathBuf::from(std::env::var_os("HOME")?);
     Some(Folders {
-        own: home.join(".local/share/applications"),
-        before: home.join(".config/plumora/launchers"),
+        own: person::data()?.join("applications"),
+        before: person::in_home(".config/plumora/launchers")?,
     })
 }
 

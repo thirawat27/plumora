@@ -216,13 +216,13 @@ fn in_themes(name: &str) -> Option<PathBuf> {
         "22",
     ];
     const KINDS: [&str; 6] = ["status", "panel", "apps", "devices", "actions", "categories"];
-    let home = std::env::var("HOME").unwrap_or_default();
+    let own = apps::own_data();
     let folders = [
-        format!("{home}/.local/share/icons"),
+        format!("{own}/icons"),
         "/usr/local/share/icons".to_string(),
         "/usr/share/icons".to_string(),
         "/var/lib/flatpak/exports/share/icons".to_string(),
-        format!("{home}/.local/share/flatpak/exports/share/icons"),
+        format!("{own}/flatpak/exports/share/icons"),
     ];
     for theme in THEMES {
         for folder in folders.iter().map(|folder| Path::new(folder).join(theme)).filter(|it| it.is_dir()) {

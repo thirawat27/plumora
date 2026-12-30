@@ -1,10 +1,11 @@
 //! The letters: which families there are, what they look like, and how programs draw them.
 
+use crate::folders;
 use crate::look::CODE_FONT;
 use crate::shell::{keep_in, run};
 use crate::style::{HINTINGS, SMOOTHINGS, SUBPIXELS, Style, is_offered, is_part};
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::{Command, Stdio};
 
 /// A family of letters.
@@ -155,12 +156,12 @@ pub fn tell(style: &Style) {
     ] {
         run(&["gsettings", "set", "org.gnome.desktop.interface", key, &value]);
     }
-    let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
+    let Some((settings, own)) = folders::config().zip(folders::in_home(".config/plumora")) else { return };
     let is_usual = (style.smoothing, style.hinting) == (1, 1);
     let rules = (!is_usual).then(|| rules(smoothing, hinting, order));
-    keep_in(&home.join(".config/fontconfig/conf.d/80-plumora.conf"), rules.as_deref());
+    keep_in(&settings.join("fontconfig/conf.d/80-plumora.conf"), rules.as_deref());
     let terminal = (style.font_code != CODE_FONT).then(|| terminal(&style.font_code, Path::new(TERMINAL)));
-    keep_in(&home.join(".config/plumora/programs/foot/foot.ini"), terminal.as_deref());
+    keep_in(&own.join("programs/foot/foot.ini"), terminal.as_deref());
 }
 
 fn rules(smoothing: &str, hinting: &str, order: &str) -> String {
