@@ -117,7 +117,8 @@ impl Shell {
                 all.find_map(|text| line(&text)).unwrap_or_default()
             }
         };
-        self.worker.ask("switch", now, move |shell, now| {
+        // Two different ones are two wishes, and none of them makes the other one old.
+        self.worker.ask(&format!("switch {known}"), now, move |shell, now| {
             shell.change_setting(&known, if now == "yes" { "no" } else { "yes" });
         });
     }
