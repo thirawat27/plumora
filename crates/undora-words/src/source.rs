@@ -63,9 +63,7 @@ impl Set {
         }
         Ok((old, texts.len()))
     }
-}
 
-impl Set {
     /// Files with names in all languages of their own, such as those of programs, that lack one of ours. `form`
     /// is how it stands there, with `{}` for the language.
     pub fn nameless(&self, root: &Path, files: &[(&str, &str)]) -> Result<Vec<String>, String> {
@@ -91,14 +89,13 @@ impl Set {
 
     /// What is not translated yet: the file and the text.
     pub fn gaps(&self, root: &Path) -> Result<Vec<String>, String> {
-        let mut gaps = Vec::new();
+        let (mut gaps, texts) = (Vec::new(), self.texts(root)?);
         for file in self.files(root)? {
             if file.ends_with(self.template) {
                 continue;
             }
             let name = file.file_name().unwrap_or_default().display();
             let all: HashMap<String, String> = entries(&read(&file)?).into_iter().collect();
-            let texts = self.texts(root)?;
             let open = texts.iter().filter(|text| !all.get(*text).is_some_and(|own| fits(text, own)));
             gaps.extend(open.map(|text| format!("{name}: {text}")));
         }
