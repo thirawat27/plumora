@@ -45,6 +45,11 @@ pub(super) fn height_of_parts(parts: &Parts, width: f32) -> f32 {
     2.0 * AROUND + LINE * (lines + 1 + missing.div_ceil(2)) as f32
 }
 
+/// The letters of the parts.
+fn part_style() -> TextStyle {
+    TextStyle::new(13.0).max_lines(1)
+}
+
 /// How many parts stand beside each other, and in how many lines they stand.
 fn in_a_line(width: f32) -> usize {
     (((width - 10.0 - NAMES - 16.0) / (CHIP + 6.0)) as usize).max(1)
@@ -259,10 +264,26 @@ impl Shell {
     /// The parts of the chosen bar in their groups. One that is chosen can be moved or taken away, and those
     /// that are not there can be added.
     pub(super) fn show_bar_parts(&mut self, ui: &mut Ui, row: Rect, parts: &Parts) {
-        let (color, quiet) = (ui.surface.text(), ui.surface.secondary());
-        let style = || TextStyle::new(13.0).max_lines(1);
-        let count = in_a_line(row.width() + 10.0);
         let mut new = None;
+        let top = self.show_groups(ui, row, parts, &mut new);
+        if new.is_none() {
+            self.show_ways_of_part(ui, row, top, parts, &mut new);
+        }
+        self.show_missing_parts(ui, row, top + LINE, parts, &mut new);
+        if let Some(parts) = new.filter(|new| new.all().next().is_some()) {
+            let mut bars = self.arranged();
+            let place = self.arranged_bar(&bars);
+            if let Some(bar) = bars.get_mut(place) {
+                bar.parts = parts;
+                self.arrange_bars(bars);
+            }
+        }
+    }
+
+    /// The groups of a bar, each with its parts. Says where the next thing begins.
+    fn show_groups(&mut self, ui: &mut Ui, row: Rect, parts: &Parts, new: &mut Option<Parts>) -> f32 {
+        let quiet = ui.surface.secondary();
+        let count = in_a_line(row.width() + 10.0);
         let mut chosen = self.settings.arranging.part;
         let mut top = row.min.y + AROUND;
         let names = [Word::AtStart, Word::InMiddle, Word::AtEnd];
@@ -273,7 +294,7 @@ impl Shell {
             let r = spot(ui, ("group", group), whole, false);
             ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, self.say(name)));
             let text = self.turn(row, rect(row.min.x + 16.0, top, NAMES - 8.0, LINE));
-            self.write(ui, text, self.say(name), style(), quiet);
+            self.write(ui, text, self.say(name), part_style(), quiet);
             for (index, part) in parts.0[group].iter().enumerate() {
                 let (line, column) = (index / count, index % count);
                 let left = row.min.x + 16.0 + NAMES + (CHIP + 6.0) * column as f32;
@@ -288,45 +309,68 @@ impl Shell {
             {
                 let mut moved = parts.clone();
                 chosen = Some(moved.carry(from, (group, usize::MAX)));
-                new = Some(moved);
+                *new = Some(moved);
             }
             top += high;
         }
+        self.settings.arranging.part = chosen;
+        top
+    }
+
+    /// What can be done with the chosen part, and its name.
+    fn show_ways_of_part(
+        &mut self,
+        ui: &mut Ui,
+        row: Rect,
+        top: f32,
+        parts: &Parts,
+        new: &mut Option<Parts>,
+    ) {
         let at = |(group, index): (usize, usize)| parts.0.get(group).and_then(|group| group.get(index));
+        let Some(from) = self.settings.arranging.part else { return };
+        let Some(part) = at(from) else { return };
         let line = rect(row.min.x + 16.0, top + (LINE - CHIP) / 2.0, row.width() - 32.0, CHIP);
-        if let Some((from, part)) = chosen.and_then(|from| Some((from, *at(from)?))).filter(|_| new.is_none())
-        {
-            let mut ways = [
-                (icons::ARROW_LEFT, Word::ToLeft),
-                (icons::ARROW_RIGHT, Word::ToRight),
-                (icons::TRASH, Word::Remove),
-            ];
-            // From right to left the way back is the one to the right.
-            if self.language.starts_right() {
-                ways.swap(0, 1);
-            }
-            for (index, (icon, word)) in ways.into_iter().enumerate() {
-                let place = rect(line.min.x + (CHIP + 6.0) * index as f32, line.min.y, CHIP, CHIP);
-                let place = self.turn(row, place);
-                let (r, ink) = tile(ui, ("part way", index), place, false);
-                ui.painter().icon(place.center(), 17.0, icon, ink);
-                ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, self.say(word)));
-                if r.clicked {
-                    let mut moved = parts.clone();
-                    if index == 2 {
-                        moved.0[from.0].remove(from.1);
-                        chosen = None;
-                    } else {
-                        chosen = Some(moved.step(from, index == 1));
-                    }
-                    new = Some(moved);
-                }
-            }
-            let text =
-                rect(line.min.x + 3.0 * CHIP + 30.0, line.min.y, line.width() - 3.0 * CHIP - 30.0, CHIP);
-            self.write(ui, self.turn(row, text), self.say(part.word()), style(), color);
+        let mut ways = [
+            (icons::ARROW_LEFT, Word::ToLeft),
+            (icons::ARROW_RIGHT, Word::ToRight),
+            (icons::TRASH, Word::Remove),
+        ];
+        // From right to left the way back is the one to the right.
+        if self.language.starts_right() {
+            ways.swap(0, 1);
         }
-        top += LINE;
+        for (index, (icon, word)) in ways.into_iter().enumerate() {
+            let place = rect(line.min.x + (CHIP + 6.0) * index as f32, line.min.y, CHIP, CHIP);
+            let place = self.turn(row, place);
+            let (r, ink) = tile(ui, ("part way", index), place, false);
+            ui.painter().icon(place.center(), 17.0, icon, ink);
+            ui.describe(|| AccessNode::new(r.id, Role::Button, r.rect, self.say(word)));
+            if r.clicked {
+                let mut moved = parts.clone();
+                self.settings.arranging.part = if index == 2 {
+                    moved.0[from.0].remove(from.1);
+                    None
+                } else {
+                    Some(moved.step(from, index == 1))
+                };
+                *new = Some(moved);
+            }
+        }
+        let text = rect(line.min.x + 3.0 * CHIP + 30.0, line.min.y, line.width() - 3.0 * CHIP - 30.0, CHIP);
+        let color = ui.surface.text();
+        self.write(ui, self.turn(row, text), self.say(part.word()), part_style(), color);
+    }
+
+    /// The parts that the bar does not have yet.
+    fn show_missing_parts(
+        &mut self,
+        ui: &mut Ui,
+        row: Rect,
+        top: f32,
+        parts: &Parts,
+        new: &mut Option<Parts>,
+    ) {
+        let color = ui.surface.text();
         let missing = Part::ALL.into_iter().filter(|part| parts.can_have(*part));
         for (index, part) in missing.enumerate() {
             let wide = (row.width() - 32.0 - 8.0) / 2.0;
@@ -337,7 +381,7 @@ impl Shell {
             let of =
                 |left: f32, wide: f32| self.turn(place, rect(place.min.x + left, place.min.y, wide, CHIP));
             self.draw_part(ui, of(4.0, CHIP), part, color);
-            self.write(ui, of(CHIP + 10.0, wide - CHIP - 44.0), self.say(part.word()), style(), color);
+            self.write(ui, of(CHIP + 10.0, wide - CHIP - 44.0), self.say(part.word()), part_style(), color);
             let accent = ui.ctx.theme.accent;
             ui.painter().icon(of(wide - 30.0, 24.0).center(), 15.0, icons::PLUS, accent);
             let name = format!("{}: {}", self.say(Word::AddPart), self.say(part.word()));
@@ -345,19 +389,11 @@ impl Shell {
             if r.clicked {
                 let mut more = parts.clone();
                 // Behind the chosen one, or at the end of the first group.
+                let chosen = self.settings.arranging.part;
                 let (group, index) = chosen.map_or((0, usize::MAX), |(group, index)| (group, index + 1));
                 let index = index.min(more.0[group].len());
                 more.0[group].insert(index, part);
-                (chosen, new) = (Some((group, index)), Some(more));
-            }
-        }
-        self.settings.arranging.part = chosen;
-        if let Some(parts) = new.filter(|new| new.all().next().is_some()) {
-            let mut bars = self.arranged();
-            let place = self.arranged_bar(&bars);
-            if let Some(bar) = bars.get_mut(place) {
-                bar.parts = parts;
-                self.arrange_bars(bars);
+                (self.settings.arranging.part, *new) = (Some((group, index)), Some(more));
             }
         }
     }
