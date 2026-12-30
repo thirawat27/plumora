@@ -226,13 +226,14 @@ pub fn read(text: &str) -> Marked {
                             marked.links.push(without_files(address));
                         }
                     }
-                    "br" | "p" => {
-                        marked.push('\n');
-                    }
+                    "br" | "p" => count += usize::from(marked.push('\n')),
                     // We show no pictures in the text, but the words for them.
-                    "img" => value(mark, "alt").map(plain).unwrap_or_default().chars().for_each(|letter| {
-                        marked.push(letter);
-                    }),
+                    "img" => {
+                        let words = value(mark, "alt").map(plain).unwrap_or_default();
+                        for letter in words.chars().take(LONGEST_TEXT.saturating_sub(count)) {
+                            count += usize::from(marked.push(letter));
+                        }
+                    }
                     _ => {}
                 }
                 // Nobody writes so many into each other.
@@ -243,7 +244,7 @@ pub fn read(text: &str) -> Marked {
         let (letter, length) =
             (letter == '&').then(|| sign(rest)).flatten().unwrap_or((letter, letter.len_utf8()));
         rest = &rest[length..];
-        if count == LONGEST_TEXT {
+        if count >= LONGEST_TEXT {
             marked.text.push('…');
             break;
         }
@@ -375,5 +376,15 @@ mod tests {
         assert_eq!(title(&text).chars().count(), LONGEST_TITLE + 1);
         let marked = read(&"<b><i><a href=\"https://a.org\">a".repeat(10_000));
         assert!(marked.parts.len() <= 200 && marked.links.len() <= MOST_LINKS);
+    }
+
+    #[test]
+    fn words_for_pictures_count_too() {
+        let words = "a".repeat(LONGEST_TEXT / 4);
+        let marked = read(&(format!("<img alt=\"{words}\"/>").repeat(9) + "b"));
+        assert_eq!(marked.text.chars().count(), LONGEST_TEXT + 1);
+        assert!(marked.text.ends_with('…'));
+        let marked = read(&"a<br>".repeat(LONGEST_TEXT));
+        assert!(marked.text.chars().count() <= LONGEST_TEXT + 1);
     }
 }
