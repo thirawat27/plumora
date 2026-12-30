@@ -175,7 +175,9 @@ fn file_name(address: &str) -> Option<String> {
 
 /// The file on this computer that an address means.
 pub(super) fn file_path(address: &str) -> Option<PathBuf> {
-    let path = PathBuf::from(decoded(address.strip_prefix("file://")?)?);
+    let path = address.strip_prefix("file://")?;
+    // The name of this computer, which some write too.
+    let path = PathBuf::from(decoded(path.strip_prefix("localhost").unwrap_or(path))?);
     path.is_absolute().then_some(path)
 }
 

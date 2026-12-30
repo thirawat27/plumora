@@ -5,7 +5,7 @@ use super::media::{PLACE, PLAYER, Player, START, file_path};
 use super::*;
 use crate::dbus::{Connection, MessageIterator};
 use serde_json::Value;
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use zbus::MatchRule;
@@ -66,6 +66,9 @@ const REPEATS: [(Repeat, &str); 3] =
 /// Longer than anything that somebody plays: a year.
 const LONGEST: i64 = 366 * 86_400 * 1_000_000;
 
+/// A path of 4096 bytes in which each of them is written as a number.
+const LONGEST_ADDRESS: usize = 3 * 4096 + 7;
+
 impl Song {
     /// From the same answer as `read_player`. Any page of the web can have written it.
     pub(super) fn read(answer: &str) -> Option<Self> {
@@ -88,7 +91,10 @@ impl Song {
             track: Some(text(song("mpris:trackid")))
                 .filter(|track| track.starts_with('/'))
                 .unwrap_or_default(),
-            cover: text(song("mpris:artUrl")),
+            // One in the web is not fetched, and one that is the picture itself can be as long as it likes.
+            cover: Some(text(song("mpris:artUrl")))
+                .filter(|address| address.starts_with("file://") && address.len() <= LONGEST_ADDRESS)
+                .unwrap_or_default(),
             can_seek: get("CanSeek") == true,
             shuffles: get("Shuffle").as_bool(),
             repeats: REPEATS.iter().find(|(_, name)| Some(*name) == repeats).map(|(repeat, _)| *repeat),
@@ -117,8 +123,8 @@ pub(super) struct Players {
     picked: Option<String>,
     /// Whether the card is large although the screen is low.
     is_open: bool,
-    /// The address of a cover, and its picture once there is one.
-    pub(super) cover: (String, Option<PathBuf>),
+    /// The song and the address of its cover, and the picture once there is one.
+    pub(super) cover: ((String, String), Option<PathBuf>),
     ears: Option<Arc<Mutex<Ears>>>,
     asked: Option<Instant>,
     /// How far the wheel has turned since the last step.
@@ -217,12 +223,15 @@ impl Shell {
     /// Makes a small picture of another cover. One in the web is not fetched: a song would tell a stranger
     /// that it is played.
     fn follow_cover(&mut self) {
-        let address = self.players.song.cover.clone();
-        if self.players.cover.0 == address {
+        let song = &self.players.song;
+        // Some write every cover into the same file.
+        let about = (song.track.clone(), song.cover.clone());
+        if self.players.cover.0 == about {
             return;
         }
-        self.players.cover.0.clone_from(&address);
-        let Some(file) = file_path(&address) else {
+        let file = file_path(&about.1);
+        self.players.cover.0 = about;
+        let Some(file) = file else {
             // That of the song before can still be on its way.
             self.worker.forget("cover");
             return self.take_cover(None);
@@ -472,7 +481,7 @@ fn small_cover(file: &Path) -> Option<PathBuf> {
     (file, about.modified().ok()).hash(&mut key);
     let folder = PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?);
     let picture = folder.join(format!("{COVERS}{:016x}.png", key.finish()));
-    let mut program = Command::new("rsvg-convert");
+    let mut program = paper::careful_drawer(10);
     program.arg("--unlimited").stdout(std::fs::File::create(&picture).ok()?).stderr(Stdio::null());
     if paper::feed(&mut program, drawing.as_bytes()).is_ok_and(|status| status.success()) {
         return Some(picture);
@@ -561,7 +570,7 @@ mod tests {
         let file = std::env::temp_dir().join(format!("undora-cover-test-{}.png", std::process::id()));
         std::fs::write(&file, "x").unwrap();
         let mut shell = Shell::default();
-        shell.players.cover = ("file:///a.png".to_string(), Some(file.clone()));
+        shell.players.cover.1 = Some(file.clone());
         shell.players.song.cover = "https://a.example/b.png".to_string();
         // The small picture of the song before can still be on its way.
         shell.worker.ask("cover", || (), |shell, ()| shell.players.cover.1 = Some("/late".into()));
@@ -580,5 +589,15 @@ mod tests {
         let before = shell.media_face();
         shell.players.cover.1 = Some("/b.png".into());
         assert_ne!(shell.media_face(), before);
+    }
+
+    #[test]
+    fn only_the_address_of_a_file_is_kept() {
+        let song = |address: &str| Song::read(&SONG.replace("file:///tmp/a.png", address)).unwrap();
+        assert_eq!(song("file:///tmp/a.png").cover, "file:///tmp/a.png");
+        let long = format!("file:///{}", "a".repeat(1 << 20));
+        for address in ["https://a.org/a.png", "data:image/png;base64,AAAA", &long] {
+            assert_eq!(song(address).cover, "");
+        }
     }
 }
