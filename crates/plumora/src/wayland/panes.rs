@@ -47,6 +47,8 @@ pub(super) struct Pane {
     pub(super) events: Vec<Event>,
     /// When it is drawn next.
     pub(super) due: Option<Instant>,
+    /// Not before this time, because there was no room for its picture.
+    pub(super) again: Option<Instant>,
     /// When it was drawn last, and whether the compositor has shown that.
     pub(super) drawn: Option<(Instant, bool)>,
     pub(super) fit: Fit,
@@ -69,7 +71,8 @@ impl Pane {
         }
         let due = if self.events.is_empty() { self.due? } else { Instant::now() };
         let rest = |shown: bool| if shown { FRAME } else { PATIENCE };
-        Some(self.drawn.map_or(due, |(drawn, shown)| due.max(drawn + rest(shown))))
+        let due = self.drawn.map_or(due, |(drawn, shown)| due.max(drawn + rest(shown)));
+        Some(self.again.map_or(due, |again| due.max(again)))
     }
 
     /// Takes it off the screen.
@@ -211,6 +214,7 @@ impl Desktop {
             canvas: None,
             events: Vec::new(),
             due,
+            again: None,
             drawn: None,
             fit: Fit::default(),
             leaving: false,

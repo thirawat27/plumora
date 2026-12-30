@@ -502,7 +502,9 @@ impl Desktop {
     }
 
     fn remove_screen(&mut self, screen: u32) {
-        self.screens.retain(|(known, ..)| *known != screen);
+        self.screens
+            .extract_if(.., |(known, ..)| *known == screen)
+            .for_each(|(_, output, _)| output.release());
         self.places.remove(screen);
         ALWAYS.iter().for_each(|view| self.close(Spot::on(*view, screen)));
         self.close_bars(screen);
@@ -856,10 +858,13 @@ impl Desktop {
                 | wgpu::CurrentSurfaceTexture::Suboptimal(frame) => frame,
                 _ => {
                     canvas.target.configure(&gpu.device, &canvas.config);
-                    pane.due = Some(now + Duration::from_millis(16));
+                    // Also what waits for it, such as a key, does not make it come sooner.
+                    pane.again = Some(now + Duration::from_millis(16));
+                    pane.due = pane.due.or(pane.again);
                     continue;
                 }
             };
+            pane.again = None;
             let texture = frame.texture.create_view(&Default::default());
             let size = (canvas.config.width, canvas.config.height);
             self.shell.here = match pane.spot.screen {
