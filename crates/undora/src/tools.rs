@@ -366,7 +366,7 @@ pub fn add(name: &str) -> Result<String, String> {
 pub fn need(program: &str, arguments: &[&str]) -> Result<String, String> {
     let (_, title) =
         EXTRAS.iter().find(|(name, _)| *name == program).ok_or_else(|| format!("{program} is not known"))?;
-    if !is_there(program) {
+    if !run::is_installed(program) {
         let is_wanted = dialog::ask(title, Word::Missing.say(), Word::Install.say(), Word::NotNow.say());
         if !is_wanted || !add_with_window(program)? {
             return Ok(String::new());
@@ -374,11 +374,6 @@ pub fn need(program: &str, arguments: &[&str]) -> Result<String, String> {
     }
     start_alone(program, arguments)?;
     Ok(String::new())
-}
-
-fn is_there(program: &str) -> bool {
-    let folders = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&folders).any(|folder| folder.join(program).is_file())
 }
 
 /// Installs a set for a person who has said yes, with a window meanwhile. Polkit asks who they are,

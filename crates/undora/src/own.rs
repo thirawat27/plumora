@@ -2,7 +2,7 @@
 //! `pkexec`, which asks for the password.
 
 use crate::dialog;
-use crate::run::{filter, need_root, output, who_asks, with_rights};
+use crate::run::{filter, is_installed, need_root, output, who_asks, with_rights};
 use crate::words::Word;
 use std::io::Read;
 use std::path::Path;
@@ -79,11 +79,6 @@ fn camera() -> Option<String> {
     let number = |name: &str| name.strip_prefix("video")?.parse::<u32>().ok();
     let first = cameras.filter_map(|file| number(file.file_name().to_str()?)).min()?;
     Some(format!("/dev/video{first}"))
-}
-
-fn is_installed(program: &str) -> bool {
-    let folders = std::env::var_os("PATH").unwrap_or_default();
-    std::env::split_paths(&folders).any(|folder| folder.join(program).is_file())
 }
 
 /// Takes pictures until the person likes one. `None` is somebody who has closed the window.

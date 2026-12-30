@@ -40,10 +40,15 @@ fn problem(program: &str, output: &Output) -> String {
     }
 }
 
+/// Whether a program is on this computer.
+pub fn is_installed(program: &str) -> bool {
+    let folders = std::env::var_os("PATH").unwrap_or_default();
+    std::env::split_paths(&folders).any(|folder| folder.join(program).is_file())
+}
+
 /// Says how to get a program that is not on this computer, before the person has done something for it.
 pub fn need(program: &str, package: &str) -> Result<(), String> {
-    let folders = std::env::var_os("PATH").unwrap_or_default();
-    if std::env::split_paths(&folders).any(|folder| folder.join(program).is_file()) {
+    if is_installed(program) {
         return Ok(());
     }
     Err(match crate::distro::family() {
