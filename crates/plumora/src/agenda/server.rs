@@ -8,6 +8,7 @@ use super::dav::{self, Answer, Key, Node};
 use super::ics::MOST_BYTES;
 use super::store::{cache, mark_of};
 use super::{Draft, Entry, hold_files, ics, keyring};
+use crate::lines::escaped;
 use crate::shell::{keep_secret, kept};
 use crate::system::zone::Zone;
 use serde_json::{Value, json};
@@ -367,10 +368,6 @@ fn items_there(key: &Key, calendar: &str) -> Result<Vec<Item>> {
         items.extend(new);
     }
     Ok(items)
-}
-
-fn escaped(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
 }
 
 /// A mark goes back to the server in a line of its own.
