@@ -543,6 +543,8 @@ pub struct Watch {
     changes: OwnedFd,
     /// The number of the folder of the settings among those that are watched.
     settings: Option<i32>,
+    /// The number of the folder of the desktop.
+    desktop: std::cell::Cell<Option<i32>>,
     /// As long as there is no trash, the folder in which it or one above it will be, and the name of that.
     above_trash: RefCell<Option<(i32, OsString)>>,
     mounts: File,
@@ -559,6 +561,7 @@ impl Watch {
         let watch = Self {
             changes,
             settings,
+            desktop: Default::default(),
             above_trash: RefCell::default(),
             mounts: File::open("/proc/self/mountinfo")?,
         };
@@ -571,7 +574,8 @@ impl Watch {
         use inotify::WatchFlags as On;
         let on = On::CREATE | On::DELETE | On::MOVE | On::CLOSE_WRITE | On::ATTRIB | On::DELETE_SELF;
         if let Some(folder) = folder() {
-            _ = inotify::add_watch(&self.changes, &folder, on | On::MOVE_SELF | On::ONLYDIR);
+            let number = inotify::add_watch(&self.changes, &folder, on | On::MOVE_SELF | On::ONLYDIR);
+            self.desktop.set(number.ok());
         }
         // The trash looks different when something is in it.
         if let Some(trash) = files::trash_folder() {
@@ -585,9 +589,9 @@ impl Watch {
         let on = On::CREATE | On::DELETE | On::MOVE | On::ONLYDIR;
         // One folder after the other can come while this looks for them.
         for _ in files.ancestors() {
-            self.above_trash.take();
+            let before = self.above_trash.take().map(|(number, _)| number);
             if inotify::add_watch(&self.changes, files, on).is_ok() {
-                return;
+                return before.into_iter().for_each(|number| self.leave(number));
             }
             let mut above = files.ancestors().zip(files.ancestors().skip(1));
             let found = above.find_map(|(next, folder)| {
@@ -595,10 +599,18 @@ impl Watch {
                 Some((next, (number, next.file_name()?.to_os_string())))
             });
             let Some((next, above)) = found else { return };
+            before.into_iter().filter(|number| *number != above.0).for_each(|number| self.leave(number));
             self.above_trash.replace(Some(above));
             if !next.exists() {
                 return;
             }
+        }
+    }
+
+    /// Nothing more of this folder is heard, unless it is also one of the others.
+    fn leave(&self, number: i32) {
+        if ![self.settings, self.desktop.get()].contains(&Some(number)) {
+            _ = inotify::remove_watch(&self.changes, number);
         }
     }
 
@@ -616,6 +628,8 @@ impl Watch {
             // Much is written in the folder of the settings that is nothing for the desktop.
             let is_file = event.file_name().is_some_and(|name| name.to_bytes() == b"user-dirs.dirs");
             is_new |= match (&*self.above_trash.borrow(), event.file_name()) {
+                // The kernel tells that a folder is left, too.
+                _ if event.events().contains(inotify::ReadFlags::IGNORED) => false,
                 _ if Some(event.wd()) == self.settings => is_file,
                 (Some((above, next)), Some(name)) if event.wd() == *above => {
                     name.to_bytes() == next.as_bytes()
@@ -778,6 +792,7 @@ mod tests {
             Watch {
                 changes,
                 settings: Some(number),
+                desktop: Default::default(),
                 above_trash: Default::default(),
                 mounts: File::open("/proc/self/mountinfo").unwrap(),
             }
@@ -808,6 +823,10 @@ mod tests {
         assert!(trash.above_trash.borrow().is_none());
         std::fs::write(files.join("first"), "").unwrap();
         assert!(trash.has_changed());
+        // The folders above it are nothing for the desktop from then on.
+        std::fs::create_dir(home.join("share/other")).unwrap();
+        std::fs::create_dir(home.join("other")).unwrap();
+        assert!(!trash.has_changed());
         std::fs::remove_dir_all(folder).unwrap();
     }
 }
