@@ -38,18 +38,24 @@ sh install.sh
 ## Choose the file yourself
 
 Each release has these files on [its page](https://github.com/thirawat27/plumora/releases). The names are those of version
-0.3.0:
+0.4.0:
 
 | Distribution | File | Install it |
 |---|---|---|
-| Debian 13 | `plumora_0.3.0_amd64.deb`, for 64-bit ARM `plumora_0.3.0_arm64.deb` | `sudo apt install ./plumora_0.3.0_amd64.deb` |
-| Ubuntu 26.04 | `plumora_0.3.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.3.0-ubuntu26.04_amd64.deb` |
-| Arch | `plumora-0.3.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.3.0-1-x86_64.pkg.tar.zst` |
-| Fedora 44 | `plumora-0.3.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.3.0-1.fc44.x86_64.rpm` |
-| openSUSE Tumbleweed | `plumora-0.3.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.3.0-1.tw.x86_64.rpm` |
+| Debian 13 | `plumora_0.4.0_amd64.deb`, for 64-bit ARM `plumora_0.4.0_arm64.deb` | `sudo apt install ./plumora_0.4.0_amd64.deb` |
+| Debian testing | `plumora_0.4.0-forky_amd64.deb` | `sudo apt install ./plumora_0.4.0-forky_amd64.deb` |
+| Ubuntu 26.04 | `plumora_0.4.0-ubuntu26.04_amd64.deb` | `sudo apt install ./plumora_0.4.0-ubuntu26.04_amd64.deb` |
+| Ubuntu 26.10 | `plumora_0.4.0-ubuntu26.10_amd64.deb` | `sudo apt install ./plumora_0.4.0-ubuntu26.10_amd64.deb` |
+| Arch | `plumora-0.4.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U plumora-0.4.0-1-x86_64.pkg.tar.zst` |
+| Fedora 44 | `plumora-0.4.0-1.fc44.x86_64.rpm` | `sudo dnf install ./plumora-0.4.0-1.fc44.x86_64.rpm` |
+| Fedora 45 | `plumora-0.4.0-1.fc45.x86_64.rpm` | `sudo dnf install ./plumora-0.4.0-1.fc45.x86_64.rpm` |
+| openSUSE Tumbleweed | `plumora-0.4.0-1.tw.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.4.0-1.tw.x86_64.rpm` |
+| openSUSE Leap 16.0 | `plumora-0.4.0-1.lp160.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.4.0-1.lp160.x86_64.rpm` |
+| openSUSE Leap 16.1 | `plumora-0.4.0-1.lp161.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./plumora-0.4.0-1.lp161.x86_64.rpm` |
 
 A package is for the version of the distribution in this table, because our labwc uses the libraries of that version. The one of
-Debian does not fit Ubuntu, and the other way round. Only Debian has a package for ARM.
+Debian does not fit Ubuntu, and the other way round. For 64-bit ARM the names end in `arm64.deb` and `aarch64.rpm`; only Arch has
+none.
 
 The files on this page are not signed, but those in [the package sources](#updates) are. `SHA256SUMS`, on the same page, tells whether a file has arrived whole:
 
@@ -98,7 +104,7 @@ sudo pacman -S --needed networkmanager udisks2 gvfs upower power-profiles-daemon
 | `pavucontrol`, `xfce4-taskmanager` | Sound in detail, and the running programs |
 | Letters for Chinese, Japanese and Korean (`fonts-noto-cjk`, `noto-fonts-cjk`), and emoji | Texts in these languages |
 
-Bluetooth, printers and KDE Connect need programs of their own: `blueman`, `system-config-printer` and `kdeconnect`.
+Bluetooth, printers and KDE Connect need programs of their own: `blueman`, `system-config-printer` and `kdeconnect`. The settings offer to install them.
 
 ## What is different on each distribution
 
@@ -134,7 +140,7 @@ gtklock locks the screen.
 signed, and `apt`, `pacman`, `dnf` and `zypper` refuse what does not fit the key. They begin as soon as the owner has
 set the key that signs them; until then the addresses below do not exist.
 
-Debian 13; on Ubuntu 26.04 write `resolute` in place of `trixie`:
+Debian 13. In place of `trixie` write `forky` on Debian testing, `resolute` on Ubuntu 26.04 and `stonking` on Ubuntu 26.10:
 
 ```sh
 site=https://thirawat27.github.io/plumora/packages
@@ -143,14 +149,14 @@ curl -fsSL $site/trixie.sources | sudo tee /etc/apt/sources.list.d/plumora.sourc
 sudo apt update && sudo apt install plumora
 ```
 
-Fedora 44:
+Fedora 44; on Fedora 45 write `fedora45`:
 
 ```sh
 curl -fsSL https://thirawat27.github.io/plumora/packages/fedora44.repo | sudo tee /etc/yum.repos.d/plumora.repo
 sudo dnf install plumora
 ```
 
-openSUSE Tumbleweed:
+openSUSE Tumbleweed; on Leap write `leap16.0` or `leap16.1` in place of `tumbleweed`:
 
 ```sh
 sudo zypper addrepo https://thirawat27.github.io/plumora/packages/tumbleweed.repo
@@ -229,17 +235,18 @@ Thai, or the same for another language.
 - The keys that your own system or the browser takes, such as the Windows key, do not arrive. The bar and the menus open with
   the pointer.
 - There is no sound, and nothing in the panel about networks: these need a real computer.
-- Without a tag you get the newest release. `:0.3.0` is that version, and `:main` the newest code that has passed all checks.
+- Without a tag you get the newest release. `:0.4.0` is that version, and `:main` the newest code that has passed all checks.
 
 ## Packages out of the container
 
 The image also has the packages of all distributions, from the same build:
 
 ```sh
-docker run --rm ghcr.io/thirawat27/plumora package ubuntu > plumora.deb
+docker run --rm ghcr.io/thirawat27/plumora package ubuntu26.04 > plumora.deb
 ```
 
-The names are `debian`, `ubuntu`, `arch`, `fedora` and `opensuse`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`.
+The names are `debian`, `debian-testing`, `ubuntu26.04`, `ubuntu26.10`, `arch`, `fedora44`, `fedora45`, `tumbleweed`, `leap16.0` and
+`leap16.1`; the file must end in `.deb`, `.pkg.tar.zst` or `.rpm`.
 `package` alone lists them. In Windows PowerShell, which changes such files, use `cmd /c "docker run … > plumora.deb"`. [The
 table above](#choose-the-file-yourself) has the command that installs the file.
 
