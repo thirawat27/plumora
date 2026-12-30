@@ -97,6 +97,12 @@ impl Shared {
 
     /// Does something with the messages, and tells everybody who has to know.
     fn change(&self, change: impl FnOnce(&mut Store) -> Vec<Say>) {
+        let said = self.alter(change);
+        self.say(said);
+    }
+
+    /// The same for the thread that speaks on the bus: it says at once itself what the programs have to hear.
+    fn alter(&self, change: impl FnOnce(&mut Store) -> Vec<Say>) -> Vec<Say> {
         let mut state = self.open();
         let before = state.store.turn;
         let said = change(&mut state.store);
@@ -107,7 +113,7 @@ impl Shared {
             self.work.notify_one();
             self.ring();
         }
-        self.say(said);
+        said
     }
 }
 

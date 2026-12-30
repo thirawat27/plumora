@@ -224,11 +224,11 @@ impl Mouth {
     fn begin(&mut self, old_bus: &str) {
         let number = self.ask("GetId", &()).and_then(|answer| answer.body().deserialize::<String>());
         let number = NUMBER_OF_BUS.get_or_init(|| number.unwrap_or_default());
-        let mut state = self.shared.open();
         if old_bus != number {
             // Those of another session.
-            state.store.clear(None);
+            self.shared.alter(|store| store.clear(None));
         }
+        let state = self.shared.open();
         let open: Vec<String> = state
             .store
             .all()
@@ -243,7 +243,10 @@ impl Mouth {
         for name in open {
             let is_there = self.ask("NameHasOwner", &name).and_then(|answer| answer.body().deserialize());
             if !is_there.unwrap_or(false) {
-                self.shared.open().store.left(&name);
+                self.shared.alter(|store| {
+                    store.left(&name);
+                    Vec::new()
+                });
             }
         }
         self.shared.ring();
@@ -264,9 +267,8 @@ impl Mouth {
             Job::Serve(true) => self.serve(),
             Job::Serve(false) => {
                 // Their programs hear nothing of them from mako.
-                let said = self.shared.open().store.clear(None);
+                let said = self.shared.alter(|store| store.clear(None));
                 said.into_iter().for_each(|said| self.say(said));
-                self.shared.ring();
                 self.report("ReleaseName", self.ask("ReleaseName", &NAME));
                 if let Err(error) = self.ask("StartServiceByName", &(NAME, 0_u32)) {
                     eprintln!("mako does not start, and the messages stay here: {error}");
