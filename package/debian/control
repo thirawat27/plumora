@@ -6,7 +6,7 @@ Priority: optional
 Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
 Homepage: https://github.com/thirawat27/plumora
 Installed-Size: @SIZE@
-Depends: cliphist, dbus-user-session, dconf-gsettings-backend, fontconfig, fonts-noto-core, foot, fuzzel, grim,
+Depends: dbus-user-session, dconf-gsettings-backend, fontconfig, fonts-noto-core, foot, grim,
  gsettings-desktop-schemas, gtklock, labwc, libc6, libegl1, libglib2.0-bin, libnotify-bin, libpam-systemd,
  libpam0g,
  librsvg2-bin, librsvg2-common, libvulkan1, libwayland-client0, libxkbcommon0, login,

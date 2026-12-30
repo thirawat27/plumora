@@ -183,6 +183,11 @@ fn main() -> ExitCode {
         Some("message") if words.len() == 2 || words.len() == 3 => {
             notice::arrive(&words[1], words.get(2).map(String::as_str)).map_err(Into::into)
         }
+        // For `wl-paste`, which has something new that was copied.
+        Some("copied") if words.len() == 1 => {
+            let state = std::env::var("CLIPBOARD_STATE").ok();
+            clips::remember(std::io::stdin().lock(), state.as_deref()).map_err(Into::into)
+        }
         // For the tools of an AI.
         Some("apps") if words.len() == 1 => {
             for app in apps::installed(&Language::of_session()) {

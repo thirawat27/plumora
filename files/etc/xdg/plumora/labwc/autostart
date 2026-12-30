@@ -33,7 +33,7 @@ while kill -0 "$LABWC_PID" 2>/dev/null && ! plumora; do sleep 1; done) >/dev/nul
 # last 200, unless the person has turned it off. Password managers mark what is secret with a type of its own; that is left out.
 wl-paste --watch sh -c '[ "$(cat "$HOME/.config/plumora/clipboard" 2>/dev/null)" != off ] || exit 0
 types=$(wl-paste --list-types </dev/null) || exit 0
-case $types in *x-kde-passwordManagerHint*) ;; *) exec cliphist -max-items 200 store ;; esac' >/dev/null 2>&1 &
+case $types in *x-kde-passwordManagerHint*) ;; *) exec plumora copied ;; esac' >/dev/null 2>&1 &
 # The screen locks after some time, and before the computer sleeps.
 /usr/libexec/plumora-idle &
 # Typing Chinese, Japanese or Korean, for those who have set it up.
