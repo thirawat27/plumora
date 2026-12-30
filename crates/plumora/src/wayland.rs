@@ -676,6 +676,7 @@ impl Desktop {
             View::Emoji,
             View::Sheet,
             View::Run,
+            View::Clips,
             View::Board,
             View::Level,
             View::Tray,

@@ -517,6 +517,8 @@ pub(super) struct Settings {
     search: String,
     /// Whether the search has the focus already, once the window is open.
     has_begun: bool,
+    /// The one to which the side was rolled.
+    revealed: Option<Page>,
     /// What the list shows that is open in the place of the page.
     list: Option<Act>,
     /// The list, the language and the screen for which the choices were put together.
@@ -650,7 +652,9 @@ impl Shell {
             Rect::from_min_max(vec2(area.min.x, area.min.y + 48.0), vec2(area.min.x + SIDE, area.max.y));
         let side = self.turn(area, side);
         ui.at(Id::new("side"), side, |ui| {
-            roll(ui, &Scroll::vertical(), side.height(), |ui| self.side(ui, entered));
+            let scroll = Scroll::vertical();
+            self.reveal_page(ui, &scroll, side.height());
+            roll(ui, &scroll, side.height(), |ui| self.side(ui, entered));
         });
         let middle = self.turn(area, rect(area.min.x + SIDE + 14.0, area.min.y, 1.0, area.height()));
         ui.painter().line(middle.min, vec2(middle.min.x, area.max.y), 1.0, line);
@@ -753,8 +757,10 @@ impl Shell {
     pub(super) fn turn_to(&mut self, page: Page) {
         // The next page reads what is kept, and would forget what still waits.
         self.settle(true);
-        // A command can ask for a page that is not there.
-        let page = if self.has_page(page) { page } else { Page::default() };
+        // A command can ask for a page that is not there, such as that of a touchpad. The one above it is
+        // about the same.
+        let above = || BELOW.iter().find(|(below, _)| *below == page).map(|(_, above)| *above);
+        let page = if self.has_page(page) { page } else { above().unwrap_or_default() };
         (self.settings.page, self.settings.list) = (page, None);
         // Such a page begins with its list.
         (self.extras.page, self.things.page) = (None, None);
@@ -820,7 +826,7 @@ impl Shell {
         self.settings.server = Default::default();
         (self.settings.list, self.settings.listed, self.settings.read) = (None, None, None);
         self.settings.search.clear();
-        self.settings.has_begun = false;
+        (self.settings.has_begun, self.settings.revealed) = (false, None);
         self.settings.paper_of.clear();
     }
 

@@ -28,7 +28,7 @@ const fn deed(icon: Icon, name: Word, what: What) -> Deed {
     Deed { icon, name, what }
 }
 
-const DEEDS: [Deed; 18] = [
+const DEEDS: [Deed; 19] = [
     deed(icons::MOON, Word::DarkMode, What::Dark),
     deed(icons::SUNSET, Word::NightLight, What::Night),
     deed(icons::BELL_OFF, Word::DoNotDisturb, What::Quiet),
@@ -38,6 +38,7 @@ const DEEDS: [Deed; 18] = [
     deed(icons::SCAN, Word::CopyText, What::Run(&["undora", "copy-text"])),
     deed(icons::PIPETTE, Word::PickColor, What::Run(&["undora", "color"])),
     deed(icons::SMILE, Word::Emoji, What::Open(View::Emoji)),
+    deed(icons::CLIPBOARD, Word::Copied, What::Open(View::Clips)),
     deed(icons::KEYBOARD, Word::ScreenKeys, What::Board),
     deed(icons::KEYBOARD, Word::KeysPage, What::Open(View::Sheet)),
     deed(icons::WINDOW, Word::AllWindows, What::Open(View::Overview)),
@@ -53,7 +54,9 @@ impl Shell {
     /// Those whose name has what is wanted, also in English, which many know from other computers.
     pub(super) fn deeds_for(&self, wanted: &str) -> Vec<Deed> {
         let fits = |deed: &&Deed| {
-            let names = [self.say(deed.name), deed.name.english()];
+            // Many know this one by another name, which no text of ours has.
+            let other = if matches!(deed.what, What::Open(View::Clips)) { "clipboard history" } else { "" };
+            let names = [self.say(deed.name), deed.name.english(), other];
             names.iter().any(|name| name.to_lowercase().contains(wanted))
         };
         DEEDS.iter().filter(fits).take(MOST).copied().collect()
@@ -108,6 +111,8 @@ mod tests {
         for wanted in ["โหมดมืด", "dark"] {
             assert!(shell.deeds_for(wanted).iter().any(|deed| matches!(deed.what, What::Dark)), "{wanted}");
         }
+        let clips = |deed: &Deed| matches!(deed.what, What::Open(View::Clips));
+        assert!(shell.deeds_for("clipboard").iter().any(clips));
         assert!(shell.deeds_for("no such thing").is_empty());
         assert!(shell.deeds_for("e").len() <= MOST);
     }

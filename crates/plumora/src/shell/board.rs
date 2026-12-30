@@ -579,7 +579,7 @@ mod tests {
         for screen in [(1024, 768), (1280, 720), (3840, 2160)] {
             let mut shell = shell(screen, layouts());
             let board = shell.size(View::Board).1;
-            for view in [View::Start, View::Quick, View::Settings, View::Emoji, View::Sheet] {
+            for view in [View::Start, View::Quick, View::Settings, View::Emoji, View::Clips, View::Sheet] {
                 let (width, height) = shell.size(view);
                 assert!(width <= screen.0 && height + board + BAR_ZONE as u32 <= screen.1, "{view:?}");
                 shell.open = Some(view);

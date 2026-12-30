@@ -465,7 +465,13 @@ impl Shell {
         self.arrow(ui, row);
         if r.clicked {
             self.open = None;
-            run(command);
+            // Where the program is not there, this offers to install it.
+            match command {
+                [program, words @ ..] if !apps::is_there(program) && *program != "undora" => {
+                    run(&[&["undora", "need", program], words].concat());
+                }
+                _ => run(command),
+            }
         }
     }
 }

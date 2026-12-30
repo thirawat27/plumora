@@ -125,6 +125,7 @@ fn tool<'a>(arguments: &'a [&'a str]) -> Option<Tool<'a>> {
         ["windows-program", file] => Box::new(|| or_tell(tools::windows_program(file))),
         ["input", language] => Box::new(|| or_tell(tools::input(language))),
         ["screen-reader"] => Box::new(|| or_tell(tools::screen_reader())),
+        ["need", program, words @ ..] => Box::new(|| or_tell(tools::need(program, words))),
         ["add", name] => Box::new(|| tools::add(name)),
         ["sound", name] => Box::new(|| {
             tools::sound(name);
@@ -239,6 +240,7 @@ mod tests {
             "sound bell",
             "input ja",
             "screen-reader",
+            "need blueman-manager",
             "fix-layout x",
             "fix-typing abc",
             "prompt 0 0 80",

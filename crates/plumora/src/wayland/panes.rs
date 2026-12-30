@@ -119,6 +119,7 @@ impl Desktop {
             | View::Emoji
             | View::Sheet
             | View::Run
+            | View::Clips
             | View::Page
             | View::Leave => (Layer::Overlay, Anchor::empty()),
             View::Overview => (Layer::Top, Anchor::all()),
@@ -184,6 +185,7 @@ impl Desktop {
             | View::Emoji
             | View::Sheet
             | View::Run
+            | View::Clips
             | View::Page
             | View::Tray
             | View::Leave

@@ -31,6 +31,7 @@ mod card;
 mod carry;
 pub mod changes;
 mod choices;
+mod clips;
 mod clock;
 mod column;
 mod compare;
@@ -151,6 +152,8 @@ pub enum View {
     Sheet,
     /// A line for a command.
     Run,
+    /// What was copied before.
+    Clips,
     /// The keyboard on the screen. It stays while others open.
     Board,
     /// What a pointer that rests does next.
@@ -298,6 +301,7 @@ pub struct Shell {
     shelf: Shelf,
     menu: start::Menu,
     runner: run::Runner,
+    clips: clips::Clips,
     /// Whether the start menu asks how to end.
     ending: bool,
     pub leaving: leave::Leaving,
@@ -510,6 +514,7 @@ impl Shell {
             View::Emoji => (430.0, 440.0),
             View::Sheet => (900.0, 666.0),
             View::Run => run::SIZE,
+            View::Clips => clips::SIZE,
             View::Board => self.board_size(),
             View::Tray => self.tray_size(),
             View::Tip => self.tip_size(),
@@ -643,6 +648,7 @@ impl Shell {
             View::Emoji => ("emoji", 16.0.into(), Self::show_emoji),
             View::Sheet => ("sheet", 24.0.into(), Self::show_sheet),
             View::Run => ("run", 16.0.into(), Self::show_run),
+            View::Clips => ("clips", 16.0.into(), Self::show_clips),
             View::Board => ("board", 10.0.into(), Self::show_board),
             View::Tray => ("tray", 8.0.into(), Self::show_tray_popup),
             View::Tip => ("tip", (12.0, 6.0).into(), Self::show_tip),
@@ -690,6 +696,8 @@ impl Shell {
             self.begin_menu();
         } else if self.open == Some(View::Run) {
             self.begin_run();
+        } else if self.open == Some(View::Clips) {
+            self.begin_clips();
         } else if self.open == Some(View::Quick) {
             (self.reading, self.turned, self.media.due) = (false, 0, None);
             self.energy.is_open = false;

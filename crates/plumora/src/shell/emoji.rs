@@ -3,6 +3,7 @@
 use super::*;
 use crate::shell::kept::keep;
 use alovira::input::Key;
+use alovira::text::Font;
 use std::process::Command;
 
 /// The sign of each group and what is in it: common ones up to Unicode 15, which the font of Debian 13 has.
@@ -148,7 +149,8 @@ impl Shell {
                     if index == marked {
                         ui.painter().stroke(place, 12.0, 2.0, accent);
                     }
-                    write(ui, place, emoji, TextStyle::new(26.0).max_lines(1), color, 0.5);
+                    let style = TextStyle::new(26.0).max_lines(1).font(Font::named(crate::look::EMOJI));
+                    write(ui, place, emoji, style, color, 0.5);
                     if r.clicked {
                         chosen = Some(*emoji);
                     }
@@ -180,7 +182,8 @@ impl Shell {
             match group.checked_sub(1) {
                 None => ui.painter().icon(place.center(), 20.0, icons::HISTORY, color),
                 Some(group) => {
-                    write(ui, place, GROUPS[group].0, TextStyle::new(19.0).max_lines(1), color, 0.5);
+                    let style = TextStyle::new(19.0).max_lines(1).font(Font::named(crate::look::EMOJI));
+                    write(ui, place, GROUPS[group].0, style, color, 0.5);
                 }
             }
         }

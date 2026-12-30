@@ -820,6 +820,39 @@ mod tests {
     }
 
     #[test]
+    fn the_side_shows_the_page_that_is_open() {
+        let mut shell = told::tests::desktop();
+        shell.whole = true;
+        shell.show_settings(Page::Look);
+        let mut ctx = Context::default();
+        for page in [Page::About, Page::Look, Page::Startup, Page::Care, Page::Display] {
+            shell.turn_to(page);
+            ctx.set_accessibility(true);
+            let size = shell.size_in(View::Settings, 700.0);
+            let size = vec2(size.0 as f32, size.1 as f32);
+            let mut there = Vec::new();
+            for step in 0..90 {
+                let port = alovira::context::Viewport::new(size, 1.0);
+                let draw = |ctx: &mut Context| Ui::root(ctx, |ui| _ = shell.show(View::Settings, ui, false));
+                let output = ctx.run(port, step as f64 / 60.0, Vec::new(), draw);
+                there = output.access.unwrap_or_default();
+            }
+            let is_now =
+                |node: &&alovira::access::AccessNode| node.role == Role::Tab && node.selected == Some(true);
+            let place = there.iter().find(is_now).unwrap_or_else(|| panic!("{page:?} is not marked")).rect;
+            assert!(place.min.y > 48.0 && place.max.y < size.y, "{page:?} is at {place:?}");
+        }
+    }
+
+    #[test]
+    fn a_page_for_what_is_not_there_is_that_above_it() {
+        let mut shell = Shell { language: Language::new(0), ..Default::default() };
+        shell.devices.pointers = Some(Default::default());
+        shell.show_settings(Page::Touchpad);
+        assert!(shell.settings.is_at(Page::Mouse));
+    }
+
+    #[test]
     fn a_wallpaper_of_the_system_is_not_an_own_picture() {
         let mut shell = Shell { language: Language::new(0), ..Default::default() };
         shell.settings.page = Page::Desk;

@@ -259,39 +259,27 @@ fn is_recorder(number: &str) -> bool {
             .is_ok_and(|name| name.trim() == "wf-recorder")
 }
 
-/// What was copied before; the choice is copied again.
+/// What was copied before, which the desktop shows.
 pub fn clipboard() -> Result<String, String> {
-    // Cliphist fails as long as it has no file, before anything was copied.
-    let kept = run::cache().is_none_or(|cache| cache.join("cliphist/db").exists());
-    let list = if kept { filter("cliphist", &["list"], b"")? } else { Vec::new() };
-    if list.is_empty() {
-        dialog::notify(Word::Center.say(), Word::NothingCopied.say());
-        return Ok(String::new());
-    }
-    // Fuzzel fails when nothing was chosen.
-    let look =
-        output("gsettings", &["get", "org.gnome.desktop.interface", "color-scheme"]).unwrap_or_default();
-    let look = if look.contains("dark") { "dark" } else { "light" };
-    let config = format!("--config=/etc/xdg/fuzzel/plumora-{look}.ini");
-    let Ok(chosen) = filter("fuzzel", &["--dmenu", "--with-nth=2", &config], &list) else {
-        return Ok(String::new());
-    };
-    let line = String::from_utf8_lossy(&chosen).trim().to_string();
-    // Fuzzel returns the whole line, of which the number names the entry.
-    let contents = filter("cliphist", &["decode"], line.as_bytes())?;
-    let kind = if contents.starts_with(b"\x89PNG") { "image/png" } else { "text/plain;charset=utf-8" };
-    copy(kind, &contents)?;
-    Ok(String::new())
+    output("plumora", &["clipboard"]).map(|_| String::new())
 }
 
 /// Sets of packages that a person can add with one click. Only these: root installs them.
-const EXTRAS: [(&str, &str); 6] = [
+const EXTRAS: [(&str, &str); 13] = [
     ("wine", "Wine"),
     ("wine32", "Wine"),
     ("ja", "Mozc"),
     ("ko", "Hangul"),
     ("zh", "Pinyin"),
     ("orca", "Orca"),
+    // These have the name of their program, for `need`.
+    ("blueman-manager", "Blueman"),
+    ("system-config-printer", "System Config Printer"),
+    ("gnome-software", "GNOME Software"),
+    ("pavucontrol", "PulseAudio Volume Control"),
+    ("nm-connection-editor", "NetworkManager"),
+    ("xfce4-taskmanager", "Xfce Task Manager"),
+    ("kdeconnect-app", "KDE Connect"),
 ];
 
 /// The packages of a set. Each family has names of its own for some of them.
@@ -307,6 +295,16 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         ("orca", Family::Fedora) => return vec!["orca", "speech-dispatcher-espeak-ng"],
         ("orca", Family::Suse) => return vec!["orca", "speech-dispatcher-module-espeak"],
         ("orca", _) => return vec!["orca", "espeak-ng"],
+        ("blueman-manager", _) => return vec!["blueman"],
+        ("system-config-printer", _) => return vec!["cups", "system-config-printer"],
+        ("gnome-software", _) => return vec!["gnome-software"],
+        ("pavucontrol", _) => return vec!["pavucontrol"],
+        ("nm-connection-editor", Family::Suse) => return vec!["NetworkManager-connection-editor"],
+        ("nm-connection-editor", _) => return vec!["nm-connection-editor"],
+        ("xfce4-taskmanager", _) => return vec!["xfce4-taskmanager"],
+        ("kdeconnect-app", Family::Fedora) => return vec!["kde-connect"],
+        ("kdeconnect-app", Family::Suse) => return vec!["kdeconnect-kde"],
+        ("kdeconnect-app", _) => return vec!["kdeconnect"],
         _ => {}
     }
     let typing = match name {
@@ -344,7 +342,35 @@ pub fn add(name: &str) -> Result<String, String> {
         EXTRAS.iter().find(|(known, _)| *known == name).ok_or_else(|| format!("{name} is not known"))?;
     let family = known_family()?;
     family.install(&packages(name, family))?;
+    // Not every family starts what comes with it, and without that the program finds nothing.
+    let service = match name {
+        "blueman-manager" => Some("bluetooth.service"),
+        "system-config-printer" => Some("cups.socket"),
+        _ => None,
+    };
+    if let Some(service) = service.filter(|_| Path::new("/run/systemd/system").exists()) {
+        output("systemctl", &["enable", "--now", service])?;
+    }
     Ok(format!("{title} is ready"))
+}
+
+/// Starts a program that the settings open, and offers to install it where it is not there.
+pub fn need(program: &str, arguments: &[&str]) -> Result<String, String> {
+    let (_, title) =
+        EXTRAS.iter().find(|(name, _)| *name == program).ok_or_else(|| format!("{program} is not known"))?;
+    if !is_there(program) {
+        let is_wanted = dialog::ask(title, Word::Missing.say(), Word::Install.say(), Word::NotNow.say());
+        if !is_wanted || !add_with_window(program)? {
+            return Ok(String::new());
+        }
+    }
+    start_alone(program, arguments)?;
+    Ok(String::new())
+}
+
+fn is_there(program: &str) -> bool {
+    let folders = std::env::var_os("PATH").unwrap_or_default();
+    std::env::split_paths(&folders).any(|folder| folder.join(program).is_file())
 }
 
 /// Installs a set for a person who has said yes, with a window meanwhile. Polkit asks who they are,
