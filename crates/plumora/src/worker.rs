@@ -123,7 +123,10 @@ impl Worker {
         let mut lanes = open(&self.lanes);
         let known = lanes.entry(lane.to_string()).or_default();
         if known.is_busy {
-            known.waiting.retain(|(stays, _)| *stays);
+            // Only what comes later of the same kind makes a question old, and not a change.
+            if !stays {
+                known.waiting.retain(|(stays, _)| *stays);
+            }
             known.waiting.push_back((stays, job));
             return;
         }
@@ -338,5 +341,19 @@ mod tests {
         wait(&shell.worker, "launcher");
         assert_eq!(*done.lock().unwrap(), [1, 2, 3, 30]);
         assert!(shell.hear() && shell.here == 3);
+    }
+
+    #[test]
+    fn a_change_does_not_push_out_a_question() {
+        let mut shell = Shell::default();
+        let (open_gate, gate) = channel::<()>();
+        shell.worker.ask("look", move || gate.recv().unwrap(), |_, ()| {});
+        shell.worker.ask("look", || true, |shell, dark| shell.dark = dark);
+        shell.worker.change("look", || 7, |shell, here| shell.here = here);
+        open_gate.send(()).unwrap();
+        wait(&shell.worker, "look");
+        assert!(shell.hear());
+        // Nobody has asked anything else since then, so that its answer still counts.
+        assert_eq!((shell.dark, shell.here), (true, 7));
     }
 }
