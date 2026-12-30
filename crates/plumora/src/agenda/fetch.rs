@@ -74,8 +74,8 @@ pub fn fetch(address: &str, file: &Path) -> Result<()> {
     brought
 }
 
-/// What the server says: the number of its answer, and the answer.
-fn ask(words: &str) -> Result<(String, Vec<u8>)> {
+/// Asks a server with these settings of `curl`: what it says about the answer, such as its number, and the answer.
+pub(super) fn ask(words: &str) -> Result<(String, Vec<u8>)> {
     let mut curl = Command::new("curl")
         .args(["--disable", "--config", "-"])
         .stdin(Stdio::piped())
@@ -91,12 +91,14 @@ fn ask(words: &str) -> Result<(String, Vec<u8>)> {
         _ = curl.kill();
     }
     let end = curl.wait_with_output()?;
-    let status = String::from_utf8_lossy(&end.stderr).trim().to_string();
+    let said = String::from_utf8_lossy(&end.stderr).trim().to_string();
     if !end.status.success() || body.len() > MOST_BYTES {
-        return Err(Error::other(format!("curl ends with {} and {status}", end.status)));
+        // Only the number: an address can come behind it, and that can be a secret.
+        let number = said.split(' ').next().unwrap_or_default();
+        return Err(Error::other(format!("curl ends with {} and {number}", end.status)));
     }
     written?;
-    Ok((status, body))
+    Ok((said, body))
 }
 
 fn keep_calendar(file: &Path, body: &[u8]) -> Result<()> {

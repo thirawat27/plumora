@@ -1,8 +1,7 @@
 //! Speaks to a server for calendars (RFC 4791): one question with `curl`, and what is in its answer.
 
 use super::ics::MOST_BYTES;
-use std::io::{Error, Read, Result, Write};
-use std::process::{Command, Stdio};
+use std::io::{Error, Result};
 
 const MOST_ANSWERS: usize = 20_000;
 const LONGEST: usize = 2000;
@@ -62,27 +61,8 @@ pub fn ask(key: &Key, method: &str, address: &str, heads: &[&str], body: Option<
         // With this one an `@` at the start is no name of a file.
         words += &format!("data-raw = {}\n", quoted(body));
     }
-    let mut curl = Command::new("curl")
-        .args(["--disable", "--config", "-"])
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let written = curl.stdin.take().map_or(Ok(()), |mut stdin| stdin.write_all(words.as_bytes()));
-    let mut body = Vec::new();
-    if let Some(stdout) = curl.stdout.take() {
-        stdout.take(MOST_BYTES as u64 + 1).read_to_end(&mut body)?;
-    }
-    if body.len() > MOST_BYTES {
-        _ = curl.kill();
-    }
-    let end = curl.wait_with_output()?;
-    if !end.status.success() || body.len() > MOST_BYTES {
-        return Err(Error::other(format!("curl ends with {}", end.status)));
-    }
-    written?;
-    let said = String::from_utf8_lossy(&end.stderr);
-    let (status, address) = said.trim().split_once(' ').ok_or_else(|| Error::other("curl says nothing"))?;
+    let (said, body) = super::fetch::ask(&words)?;
+    let (status, address) = said.split_once(' ').ok_or_else(|| Error::other("curl says nothing"))?;
     let status = status.parse().map_err(Error::other)?;
     Ok(Answer { status, address: address.to_string(), body })
 }
