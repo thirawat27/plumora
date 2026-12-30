@@ -157,11 +157,14 @@ fn stem(name: &str) -> &str {
         .unwrap_or(name)
 }
 
-/// A file of a theme that is not larger than it can be. Whatever else has its name, such as a pipe, is not
-/// opened, because it might never end.
+/// A file of a theme that is not larger than it can be.
 fn small_file(path: &Path, most: u64) -> Option<Vec<u8>> {
-    fs::metadata(path).ok().filter(|about| about.is_file() && about.len() <= most)?;
-    fs::read(path).ok()
+    crate::files::read_small(path, most).ok()
+}
+
+/// Whether a name in a file of a theme leads to something in that theme.
+fn is_inside(name: &str) -> bool {
+    Path::new(name).components().all(|part| matches!(part, std::path::Component::Normal(_)))
 }
 
 fn small_text(path: &Path) -> Option<String> {
@@ -202,9 +205,7 @@ fn drawers(folder: &Path, index: &str) -> Vec<Drawer> {
         }
     }
     let drawer = |name: &str| {
-        let is_inside =
-            Path::new(name).components().all(|part| matches!(part, std::path::Component::Normal(_)));
-        let values = parts.get(name).filter(|_| is_inside)?;
+        let values = parts.get(name).filter(|_| is_inside(name))?;
         let number = |key: &str| values.get(key).and_then(|value| value.parse::<u32>().ok());
         let size = number("Size")?;
         let is_scalable = values.get("Type").is_some_and(|kind| *kind == "Scalable");
@@ -377,10 +378,9 @@ fn colors(css: &Path) -> Option<[u32; 4]> {
     // Many have only the names of other files in the first one.
     let folder = css.parent()?;
     let others: Vec<String> = text.lines().filter_map(imported).take(8).collect();
-    for name in others {
-        let is_inside =
-            Path::new(&name).components().all(|part| matches!(part, std::path::Component::Normal(_)));
-        text += &small_text(&folder.join(name)).filter(|_| is_inside).unwrap_or_default();
+    // One that leads out of the theme is not even opened: it can be anything, also something without an end.
+    for name in others.iter().filter(|name| is_inside(name)) {
+        text += &small_text(&folder.join(name)).unwrap_or_default();
     }
     colors_in(&text)
 }
@@ -589,5 +589,19 @@ mod tests {
         fill(&[("a/readme", "")]);
         assert!(take("/a.zip").is_err());
         fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn only_files_of_the_theme_are_read_and_only_small_ones() {
+        let folder = std::env::temp_dir().join(format!("plumora-theme-css-{}", std::process::id()));
+        fs::create_dir_all(&folder).unwrap();
+        let css = folder.join("gtk.css");
+        fs::write(&css, "@import \"/proc/self/pagemap\";\n@define-color theme_bg_color #112233;\n").unwrap();
+        assert_eq!(colors(&css).map(|all| all[0]), Some(0x112233));
+        // It says that it has no length, and has more than is wanted.
+        let odd = Path::new("/proc/self/maps");
+        assert_eq!((odd.metadata().unwrap().len(), small_file(odd, 10)), (0, None));
+        assert_eq!(small_file(&css, 10), None);
+        fs::remove_dir_all(folder).unwrap();
     }
 }

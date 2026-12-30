@@ -924,11 +924,7 @@ pub fn data_of(picture: &Path) -> Result<String, Box<dyn std::error::Error>> {
 }
 
 fn read_picture(picture: &Path) -> std::io::Result<Vec<u8>> {
-    const MOST: u64 = 100 << 20;
-    if std::fs::metadata(picture)?.len() > MOST {
-        return Err(std::io::Error::other("the picture is too large"));
-    }
-    std::fs::read(picture)
+    crate::files::read_small(picture, 100 << 20)
 }
 
 /// The kind of a picture, and its width and height.
@@ -1398,5 +1394,22 @@ mod tests {
         all.set("eDP-1", None);
         assert_eq!(all.text(), "DP-1:/z/y//HDMI-A-1:/b/c.png");
         assert_eq!(Pictures::read(&all.text()), all);
+    }
+
+    #[test]
+    fn only_a_file_can_be_a_picture() {
+        let folder = std::env::temp_dir().join(format!("plumora-picture-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let pipe = folder.join("pipe.png");
+        let made = std::process::Command::new("mkfifo").arg(&pipe).status().unwrap();
+        assert!(made.success());
+        let (tell, hear) = std::sync::mpsc::channel();
+        // It would wait for ever for somebody who writes, or read without an end.
+        for odd in [pipe, PathBuf::from("/dev/full"), folder.clone()] {
+            let tell = tell.clone();
+            std::thread::spawn(move || tell.send(read_picture(&odd).is_err()));
+            assert_eq!(hear.recv_timeout(std::time::Duration::from_secs(5)), Ok(true));
+        }
+        std::fs::remove_dir_all(folder).unwrap();
     }
 }

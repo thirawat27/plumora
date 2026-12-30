@@ -6,9 +6,9 @@ use rustix::fs::{CWD, RenameFlags, renameat_with};
 use rustix::io::Errno;
 use std::ffi::{OsStr, OsString};
 use std::hash::{BuildHasher, Hasher, RandomState};
-use std::io::{Error, ErrorKind, Result};
+use std::io::{Error, ErrorKind, Read, Result};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
-use std::os::unix::fs::{DirBuilderExt, MetadataExt};
+use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
 use std::time::SystemTime;
@@ -156,6 +156,21 @@ fn next_name(name: &OsStr, is_folder: bool) -> OsString {
     let tail = [format!(" ({number})").as_bytes(), end].concat();
     let begin = cut(begin, LONGEST.saturating_sub(tail.len()));
     OsString::from_vec([begin, &tail].concat())
+}
+
+/// Everything in a file, unless it has more than this. Whatever is no file is refused: a pipe might never answer, and
+/// a device never end. Some files of the kernel say that they have nothing, so that it is also counted.
+pub fn read_small(path: &Path, most: u64) -> Result<Vec<u8>> {
+    let refused = || Error::new(ErrorKind::InvalidData, "this is no file, or it is too large");
+    let flags = rustix::fs::OFlags::NONBLOCK.bits() as i32;
+    let file = std::fs::File::options().read(true).custom_flags(flags).open(path)?;
+    let about = file.metadata()?;
+    if !about.is_file() || about.len() > most {
+        return Err(refused());
+    }
+    let mut bytes = Vec::with_capacity(about.len() as usize);
+    file.take(most + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > most { Err(refused()) } else { Ok(bytes) }
 }
 
 /// So many bytes at most, and no half letter at the end.
