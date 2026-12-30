@@ -184,24 +184,7 @@ impl Shell {
         form.fields = vec![name.id, command.id, icon.id];
         if !form.pictures.is_empty() {
             let row = ui.allocate(vec2(all, 48.0));
-            let step = (wide / PICTURES as f32).min(52.0);
-            let fit = (wide / step) as usize;
-            let mut chosen = None;
-            for (index, (name, path)) in form.pictures.iter().enumerate().take(fit) {
-                let place = rect(row.min.x + step * index as f32, row.min.y, step - 4.0, 44.0);
-                let place = self.turn(rect(row.min.x, row.min.y, wide, 44.0), place);
-                let r = spot(ui, ("picture", index), place, form.now.icon == *name);
-                if let Some(icon) = picture(ui, path) {
-                    ui.painter().image(Rect::from_center_size(place.center(), Vec2::splat(32.0)), 0.0, icon);
-                }
-                named(ui, &r, name);
-                if r.clicked {
-                    chosen = Some((name.clone(), path.clone()));
-                }
-            }
-            if let Some((name, path)) = chosen {
-                (form.now.icon, form.picture) = (name, Some(path));
-            }
+            self.show_pictures(ui, rect(row.min.x, row.min.y, wide, 44.0), form);
             ui.allocate(vec2(all, GAP - 4.0));
         }
         title(ui, Word::Category);
@@ -225,6 +208,28 @@ impl Shell {
         told::tell(ui, (r.id, row), Role::Switch, self.say(Word::ShowApp), |node| node.selected(is_on));
         if r.clicked {
             form.now.shown = !is_on;
+        }
+    }
+
+    /// The pictures that are called like the one that was typed, as many as there is room for.
+    fn show_pictures(&self, ui: &mut Ui, row: Rect, form: &mut Form) {
+        let step = (row.width() / PICTURES as f32).min(52.0);
+        let fit = (row.width() / step) as usize;
+        let mut chosen = None;
+        for (index, (name, path)) in form.pictures.iter().enumerate().take(fit) {
+            let place = rect(row.min.x + step * index as f32, row.min.y, step - 4.0, row.height());
+            let place = self.turn(row, place);
+            let r = spot(ui, ("picture", index), place, form.now.icon == *name);
+            if let Some(icon) = picture(ui, path) {
+                ui.painter().image(Rect::from_center_size(place.center(), Vec2::splat(32.0)), 0.0, icon);
+            }
+            named(ui, &r, name);
+            if r.clicked {
+                chosen = Some((name.clone(), path.clone()));
+            }
+        }
+        if let Some((name, path)) = chosen {
+            (form.now.icon, form.picture) = (name, Some(path));
         }
     }
 
