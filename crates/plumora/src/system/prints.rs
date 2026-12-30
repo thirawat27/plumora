@@ -194,7 +194,6 @@ fn printer_of(group: &Group) -> Option<Printer> {
 
 /// The words of RFC 8011, and of the drivers of CUPS, which add how bad it is at the end.
 fn need_of(reason: &str) -> Option<Need> {
-    let is_report = reason.ends_with("-report");
     let word =
         ["-error", "-warning", "-report"].iter().find_map(|end| reason.strip_suffix(end)).unwrap_or(reason);
     Some(match word {
@@ -205,7 +204,7 @@ fn need_of(reason: &str) -> Option<Need> {
         "offline" | "connecting-to-device" | "timed-out" | "shutdown" => Need::Away,
         "paused" | "moving-to-paused" => Need::Paused,
         "toner-low" | "marker-supply-low" | "developer-low" => Need::InkSoon,
-        _ if reason.ends_with("-error") && !is_report => Need::Help,
+        _ if reason.ends_with("-error") => Need::Help,
         _ => return None,
     })
 }
