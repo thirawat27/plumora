@@ -15,8 +15,8 @@ URL: https://github.com/thirawat27/plumora
 %global __requires_exclude ^(%{private})\\.so.*$
 
 # As files, because their packages have other names on each distribution.
-Requires: /usr/bin/awk /usr/bin/cliphist /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
-Requires: /usr/bin/foot /usr/bin/fuzzel /usr/bin/grim /usr/bin/gsettings /usr/bin/gtklock /usr/bin/labwc
+Requires: /usr/bin/awk /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
+Requires: /usr/bin/foot /usr/bin/grim /usr/bin/gsettings /usr/bin/gtklock /usr/bin/labwc
 Requires: /usr/bin/mako /usr/bin/notify-send /usr/bin/pgrep /usr/bin/pkexec /usr/bin/pw-play /usr/bin/rsvg-convert
 Requires: /usr/bin/pw-cat /usr/bin/pw-cli /usr/bin/pw-dump /usr/bin/pw-metadata /usr/bin/pw-record
 Requires: /usr/bin/setpriv /usr/bin/slurp /usr/bin/swayidle /usr/bin/thunar /usr/bin/wl-copy /usr/bin/wlopm
@@ -37,7 +37,7 @@ Requires: google-noto-sans-myanmar-fonts google-noto-sans-sinhala-fonts google-n
 Requires: google-noto-sans-telugu-fonts google-noto-sans-thai-fonts google-noto-sans-ethiopic-fonts
 Requires: google-noto-sans-oriya-fonts
 # The desktop draws with Vulkan, and lvp does it without a graphics card.
-Requires: Mesa-dri Mesa-libEGL1 gdk-pixbuf-loader-rsvg google-noto-sans-fonts libvulkan_lvp
+Requires: Mesa-dri Mesa-libEGL1 google-noto-coloremoji-fonts gdk-pixbuf-loader-rsvg google-noto-sans-fonts libvulkan_lvp
 Recommends: libvulkan_intel libvulkan_nouveau libvulkan_radeon
 Recommends: MozillaFirefox NetworkManager-connection-editor google-noto-sans-cjk-fonts gvfs-backend-gphoto gvfs-backends
 %else
@@ -48,7 +48,7 @@ Requires: google-noto-sans-khmer-vf-fonts google-noto-sans-lao-vf-fonts google-n
 Requires: google-noto-sans-myanmar-vf-fonts google-noto-sans-sinhala-vf-fonts google-noto-sans-tamil-vf-fonts
 Requires: google-noto-sans-telugu-vf-fonts google-noto-sans-thai-vf-fonts google-noto-sans-ethiopic-vf-fonts
 Requires: google-noto-sans-oriya-vf-fonts
-Requires: google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
+Requires: google-noto-color-emoji-fonts google-noto-sans-vf-fonts mesa-dri-drivers mesa-libEGL mesa-vulkan-drivers
 Recommends: firefox galculator google-noto-sans-cjk-vf-fonts gvfs-gphoto2 gvfs-mtp nm-connection-editor
 %endif
 Recommends: 7zip atril bolt brightnessctl bubblewrap bzip2 celluloid curl dnsmasq file-roller gammastep gvfs iio-sensor-proxy mousepad orca
