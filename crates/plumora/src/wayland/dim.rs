@@ -95,9 +95,7 @@ impl Desktop {
             layer.set_anchor(Anchor::all());
             layer.set_exclusive_zone(-1);
             // Whoever comes back uses what is below it.
-            let nothing = self.compositor.create_region(handle, ());
-            surface.set_input_region(Some(&nothing));
-            nothing.destroy();
+            self.let_through(&surface, handle);
             surface.commit();
             self.dim.covers.push(Cover { screen: *screen, surface, layer, viewport, has_size: false });
         }

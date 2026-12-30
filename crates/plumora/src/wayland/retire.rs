@@ -45,9 +45,7 @@ impl Desktop {
         let is_out = |pane: &mut Pane| spots.contains(&pane.spot) && pane.drawn.is_some();
         let panes: Vec<Pane> = self.panes.extract_if(.., is_out).collect();
         for pane in &panes {
-            let nothing = self.compositor.create_region(handle, ());
-            pane.surface.set_input_region(Some(&nothing));
-            nothing.destroy();
+            self.let_through(&pane.surface, handle);
             pane.layer.set_keyboard_interactivity(KeyboardInteractivity::None);
             pane.say();
         }

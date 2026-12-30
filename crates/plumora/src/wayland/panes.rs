@@ -102,13 +102,9 @@ impl Desktop {
         if self.shell.language.starts_right() { Anchor::Right } else { Anchor::Left }
     }
 
-    pub(super) fn open(&mut self, spot: Spot, handle: &QueueHandle<Self>) {
-        let view = spot.view;
-        if view == View::Bar {
-            (self.shell.here, self.shell.bars.now) = (spot.screen, spot.edge);
-        }
-        let surface = self.compositor.create_surface(handle, spot);
-        let (layer, anchor) = match view {
+    /// Above what a view stands, and at which edges.
+    fn layer_of(&self, spot: Spot) -> (Layer, Anchor) {
+        match spot.view {
             View::Wallpaper if self.shell.stage == Some(spot.screen) => (Layer::Bottom, Anchor::all()),
             View::Wallpaper => (Layer::Background, Anchor::all()),
             // Above the wallpaper, which came first.
@@ -140,7 +136,23 @@ impl Desktop {
             | View::Popups
             | View::Start
             | View::Quick => (Layer::Overlay, Anchor::empty()),
-        };
+        }
+    }
+
+    /// The pointer reaches what is below it.
+    pub(super) fn let_through(&self, surface: &wl_surface::WlSurface, handle: &QueueHandle<Self>) {
+        let nothing = self.compositor.create_region(handle, ());
+        surface.set_input_region(Some(&nothing));
+        nothing.destroy();
+    }
+
+    pub(super) fn open(&mut self, spot: Spot, handle: &QueueHandle<Self>) {
+        let view = spot.view;
+        if view == View::Bar {
+            (self.shell.here, self.shell.bars.now) = (spot.screen, spot.edge);
+        }
+        let surface = self.compositor.create_surface(handle, spot);
+        let (layer, anchor) = self.layer_of(spot);
         let screen = if spot.screen == 0 { self.popup_screen() } else { Some(spot.screen) };
         let output =
             self.screens.iter().find(|(known, ..)| Some(*known) == screen).map(|(_, output, _)| output);
@@ -153,11 +165,8 @@ impl Desktop {
         let mut zoom = 1.0;
         match view {
             View::Wallpaper => layer.set_exclusive_zone(-1),
-            // The pointer reaches what is below it.
             View::Clock | View::Level | View::Peek | View::Tip => {
-                let nothing = self.compositor.create_region(handle, ());
-                surface.set_input_region(Some(&nothing));
-                nothing.destroy();
+                self.let_through(&surface, handle);
                 match view {
                     View::Peek | View::Tip => self.stand(&layer, view, screen),
                     View::Level => layer.set_margin(12, 12, 40, 12),
@@ -172,9 +181,7 @@ impl Desktop {
             // Its cards take the pointer, see `follow_popups`, and never the keyboard by themselves.
             View::Popups => {
                 self.stand(&layer, view, screen);
-                let nothing = self.compositor.create_region(handle, ());
-                surface.set_input_region(Some(&nothing));
-                nothing.destroy();
+                self.let_through(&surface, handle);
             }
             // The windows make room, so that what is typed can be seen. The keyboard stays theirs.
             View::Board => layer.set_exclusive_zone(size.1 as i32),
