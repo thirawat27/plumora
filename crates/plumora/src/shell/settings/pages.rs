@@ -149,7 +149,7 @@ impl Shell {
     fn has_row(&self, row: &Row) -> bool {
         match row {
             Row::Switch(word, ..) | Row::Pick(word, ..) => self.is_there(*word),
-            Row::Door(door) => self.is_there(PAGES[*door].1),
+            Row::Door(word) => self.is_there(*word),
             Row::Below(page) => self.has_page(*page),
             _ => true,
         }
@@ -463,7 +463,10 @@ impl Shell {
 
     fn connections_page(&self, card: Add) {
         card(vec![Row::Networks(self.networks_height())], None);
-        card(vec![Row::Door(0), Row::Door(1), Row::Door(3)], None);
+        card(
+            vec![Row::Door(Word::NetworkDetails), Row::Door(Word::Bluetooth), Row::Door(Word::Printers)],
+            None,
+        );
         card(vec![Row::Below(Page::Phones), Row::Below(Page::Remote), Row::Below(Page::Thunderbolt)], None);
     }
 
@@ -471,7 +474,7 @@ impl Shell {
         let own = &self.settings;
         let mut rows = vec![Row::Switch(Word::ConnectDevices, own.phones == Some(true), Act::Phones)];
         if own.phones == Some(true) {
-            rows.push(Row::Door(13));
+            rows.push(Row::Door(Word::PairAndSend));
         }
         card(rows, Some(Word::PhonesNote));
     }
@@ -588,8 +591,14 @@ impl Shell {
             Row::List(self.name(PLUGGED_IN[sort]), now, Act::PluggedIn(sort))
         };
         card(own.plugged_in.iter().enumerate().map(way).collect(), None);
-        card([Row::Door(5), Row::Door(12)].into_iter().chain(self.row(Act::OldTrash)).collect(), None);
-        card(vec![Row::Below(Page::Resources), Row::Door(7)], None);
+        card(
+            [Row::Door(Word::Files), Row::Door(Word::Trash)]
+                .into_iter()
+                .chain(self.row(Act::OldTrash))
+                .collect(),
+            None,
+        );
+        card(vec![Row::Below(Page::Resources), Row::Door(Word::Tools)], None);
     }
 
     fn resources_page(&self, card: Add) {
@@ -601,7 +610,7 @@ impl Shell {
         }
         let rows = own.largest.iter();
         let rows = rows.map(|(name, memory)| Row::Fact(name.clone(), format!("{} MB", memory >> 20)));
-        card(rows.chain([Row::Door(11)]).collect(), None);
+        card(rows.chain([Row::Door(Word::TaskManager)]).collect(), None);
     }
 
     fn time_page(&self, card: Add) {
@@ -644,9 +653,16 @@ impl Shell {
     fn account_page(&self, card: Add) {
         let own = &self.settings;
         let name = std::env::var("USER").unwrap_or_default();
-        card(vec![Row::Fact(self.name(Word::Account), name), Row::Door(16), Row::Door(10)], None);
+        card(
+            vec![
+                Row::Fact(self.name(Word::Account), name),
+                Row::Door(Word::MyPicture),
+                Row::Door(Word::ChangePassword),
+            ],
+            None,
+        );
         card(vec![Row::Switch(Word::AutoLogin, own.auto_login, Act::AutoLogin)], Some(Word::AutoLoginNote));
-        card(vec![Row::Door(15)], None);
+        card(vec![Row::Door(Word::People)], None);
         card(vec![Row::Switch(Word::Guest, own.guest, Act::Guest)], Some(Word::NoPassword));
     }
 
@@ -656,7 +672,7 @@ impl Shell {
         let mut rows = vec![Row::Switch(Word::RecentFiles, own.recent, Act::Recent)];
         rows.extend(self.row(Act::Clipboard));
         card(rows, Some(Word::ClipboardNote));
-        card(vec![Row::Below(Page::Lock), Row::Door(9)], None);
+        card(vec![Row::Below(Page::Lock), Row::Door(Word::Security)], None);
     }
 
     fn lock_page(&self, card: Add) {
@@ -726,7 +742,7 @@ impl Shell {
     }
 
     fn care_page(&self, card: Add) {
-        card(vec![Row::Door(6), Row::Door(8), Row::Door(7)], None);
+        card(vec![Row::Door(Word::Updates), Row::Door(Word::Health), Row::Door(Word::Tools)], None);
     }
 
     fn about_page(&self, card: Add) {
@@ -741,7 +757,7 @@ impl Shell {
         card(vec![Row::Ask(Word::ComputerName, own.host.clone(), Act::HostName)], None);
         let state = if own.reported { self.name(Word::Copied) } else { String::new() };
         card(vec![Row::Ask(Word::CopyReport, state, Act::CopyReport)], Some(Word::ReportNote));
-        card(vec![Row::Door(14)], None);
+        card(vec![Row::Door(Word::MadeBy)], None);
     }
 
     /// A few words side by side, of which one is on.
@@ -871,13 +887,14 @@ mod tests {
 
     #[test]
     fn every_program_has_a_page() {
-        let doors: Vec<usize> = all_rows(true)
+        let doors: Vec<Word> = all_rows(true)
             .iter()
-            .filter_map(|row| if let Row::Door(door) = row { Some(*door) } else { None })
+            .filter_map(|row| if let Row::Door(word) = row { Some(*word) } else { None })
             .collect();
+        assert!(doors.iter().all(|word| page_of(*word).is_some()));
         // The languages have a page of their own.
         let missing: Vec<_> =
-            (0..PAGES.len()).filter(|page| !doors.contains(page)).map(|page| PAGES[page].1).collect();
+            index::PAGES.iter().map(|(_, word, _)| *word).filter(|word| !doors.contains(word)).collect();
         assert_eq!(missing, [Word::Language]);
     }
 
@@ -887,7 +904,7 @@ mod tests {
         let names = |rows: &[Row]| -> Vec<Word> {
             let name = |row: &Row| match row {
                 Row::Switch(word, ..) | Row::Pick(word, ..) => Some(*word),
-                Row::Door(door) => Some(PAGES[*door].1),
+                Row::Door(word) => Some(*word),
                 _ => None,
             };
             rows.iter().filter_map(name).collect()

@@ -27,7 +27,7 @@ use acts::idle_place;
 use bars::{Arranging, OfBar};
 use facts::has_sounds;
 pub(super) use facts::{keeps_recent, text_size};
-use index::{BELOW, PAGES, SECTIONS};
+use index::{BELOW, SECTIONS, page_of};
 pub(super) use lists::Choice;
 use looks::{BETWEEN, IN_A_ROW, PAPERS, paper_size};
 pub(super) use others::OTHERS;
@@ -431,8 +431,8 @@ enum Row {
     Ask(Word, String, Act),
     /// The networks, as in the panel.
     Networks(f32),
-    /// A place in `PAGES`.
-    Door(usize),
+    /// One of `PAGES`, by its name.
+    Door(Word),
     /// A page below this one.
     Below(Page),
     /// Shows the rest of the page, or hides it again.

@@ -98,7 +98,7 @@ impl Shell {
                 }
             }
             Row::Networks(_) => self.networks_on_page(ui, place),
-            Row::Door(door) => self.door(ui, place, door),
+            Row::Door(word) => self.door(ui, place, word),
             Row::Fact(name, fact) => {
                 passage(ui, number, place);
                 let end = self.name_of(ui, place, &name);
@@ -439,10 +439,10 @@ impl Shell {
     }
 
     /// The way to a program that changes the rest.
-    fn door(&mut self, ui: &mut Ui, row: Rect, door: usize) {
-        let (drawing, word, command) = PAGES[door];
+    fn door(&mut self, ui: &mut Ui, row: Rect, word: Word) {
+        let Some((drawing, command)) = page_of(word) else { return };
         let color = ui.surface.text();
-        let r = spot(ui, ("door", door), row, false);
+        let r = spot(ui, ("door", word as usize), row, false);
         show_drawing(ui, self.sign_of(row), drawing);
         let text = self.turn(row, rect(row.min.x + 58.0, row.min.y, row.width() * 0.5, row.height()));
         self.label(ui, text, self.say(word), TextStyle::new(13.5).max_lines(1), color);

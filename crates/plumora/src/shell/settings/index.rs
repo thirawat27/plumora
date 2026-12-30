@@ -24,6 +24,11 @@ pub(super) const PAGES: [(&str, Word, &[&str]); 17] = [
     ("camera", Word::MyPicture, &["undora", "people", "face", "--window"]),
 ];
 
+/// The one with this name: its picture, and the command that opens it.
+pub(super) fn page_of(word: Word) -> Option<(&'static str, &'static [&'static str])> {
+    PAGES.iter().find(|(_, known, _)| *known == word).map(|(drawing, _, command)| (*drawing, *command))
+}
+
 /// A page, its picture and its name.
 type Entry = (Page, &'static str, Word);
 
