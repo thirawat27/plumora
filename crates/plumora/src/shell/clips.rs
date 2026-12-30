@@ -17,7 +17,7 @@ const PICTURES: usize = 24;
 #[derive(Default)]
 pub(super) struct Clips {
     all: Vec<Clip>,
-    small: Vec<(Place, Small)>,
+    small: Vec<(Place, Option<Small>)>,
     search: String,
     /// The one that Enter takes.
     marked: usize,
@@ -53,6 +53,13 @@ impl Clips {
         (self.all, self.is_known) = (all, true);
         self.marked = self.marked.min(self.found().len().saturating_sub(1));
     }
+
+    /// One that cannot be shown is known too, so that nobody reads it again.
+    fn know_small(&mut self, place: Place, small: Option<Small>) {
+        if self.small.iter().all(|(known, _)| *known != place) {
+            self.small.push((place, small));
+        }
+    }
 }
 
 impl Shell {
@@ -72,20 +79,18 @@ impl Shell {
 
     /// The pictures come one after the other, so that the first ones are there at once.
     fn read_small_clips(&self) {
-        let is_new = |clip: &&Clip| {
-            matches!(clip.what, What::Picture(_))
-                && !self.clips.small.iter().any(|(place, _)| *place == clip.place)
-        };
+        let is_new = |place: &&Place| self.clips.small.iter().all(|(known, _)| known != *place);
+        let pictures = self.clips.all.iter().filter(|clip| matches!(clip.what, What::Picture(_)));
         let places: Vec<Place> =
-            self.clips.all.iter().filter(is_new).take(PICTURES).map(|clip| clip.place.clone()).collect();
+            pictures.take(PICTURES).map(|clip| &clip.place).filter(is_new).cloned().collect();
         if places.is_empty() {
             return;
         }
         let teller = self.worker.teller();
         self.worker.tell("small clips", move || {
             for place in places {
-                let Some(small) = clips::small(&place) else { continue };
-                if !teller.tell(move |shell| shell.clips.small.push((place, small))) {
+                let small = clips::small(&place);
+                if !teller.tell(move |shell| shell.clips.know_small(place, small)) {
                     return;
                 }
             }
@@ -244,7 +249,7 @@ impl Shell {
         }
         let sign = self.turn(line, rect(line.min.x + 6.0, line.min.y + 5.0, 44.0, 44.0));
         let small = self.clips.small.iter().find(|(known, _)| *known == clip.place).map(|(_, small)| small);
-        let picture = small.and_then(|small| letter::small_picture(ui, small));
+        let picture = small.and_then(|small| letter::small_picture(ui, small.as_ref()?));
         match (&clip.what, picture) {
             (_, Some(picture)) => ui.painter().image(sign, 8.0, picture),
             (What::Picture(_), None) => ui.painter().icon(sign.center(), 20.0, icons::PHOTO, quiet),
@@ -303,12 +308,12 @@ pub(super) fn some(count: usize) -> Vec<Clip> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alovira::input::Event;
 
     pub(super) fn clip(number: usize, text: &str) -> Clip {
         Clip { place: Place::Lately(format!("{number}\t{text}")), what: What::Text(text.to_string()) }
     }
 
-    use alovira::input::Event;
     fn shell() -> Shell {
         let mut shell = told::tests::desktop();
         shell.open = Some(View::Clips);
@@ -367,7 +372,6 @@ mod tests {
         let parts = told::tests::go_through(&mut shell, View::Clips);
         assert!(told::tests::has(&parts, Role::Button, "Remember what was copied"), "{parts:?}");
     }
-}
 
     #[test]
     fn space_presses_what_the_tab_key_has_reached() {
@@ -381,3 +385,4 @@ mod tests {
         // It was copied, and nothing was typed.
         assert_eq!((shell.clips.search.as_str(), shell.open), ("", None));
     }
+}
