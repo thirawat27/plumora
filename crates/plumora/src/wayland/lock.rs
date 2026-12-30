@@ -351,7 +351,9 @@ impl Lock {
                 files.extend(self.ear.as_ref().map(|ear| PollFd::new(ear, PollFlags::IN)));
                 files.extend(self.talk.files().map(|file| PollFd::from_borrowed_fd(file, PollFlags::IN)));
                 let first = files.len();
-                let special = [&link.stream, &looks, &self.players].map(Option::as_ref);
+                // What it looks like is only read once the screen is locked, and would ring until then.
+                let looks = looks.as_ref().filter(|_| self.is_told);
+                let special = [link.stream.as_ref(), looks, self.players.as_ref()];
                 files.extend(special.iter().flatten().map(|file| PollFd::new(*file, PollFlags::IN)));
                 watch(0);
                 match poll(&mut files, wait.as_ref()) {
@@ -514,6 +516,10 @@ impl Lock {
             Failure::Broken => Word::CannotCheck,
         });
         let is_open = question.is_some_and(|question| question.is_open);
+        if is_open && self.told.open_text.is_none() {
+            // What was typed so far is the start of a password, and now everybody could read it.
+            self.secret.clear();
+        }
         let told = Told {
             letters: self.secret.letters(),
             open_text: is_open.then(|| String::from_utf8_lossy(self.secret.bytes()).into_owned()),
