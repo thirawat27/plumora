@@ -3,7 +3,7 @@
 use super::*;
 use std::sync::LazyLock;
 
-const ROW: f32 = 52.0;
+pub(super) const ROW: f32 = 52.0;
 
 const NOTE: f32 = 40.0;
 

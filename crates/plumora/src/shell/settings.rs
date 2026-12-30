@@ -35,7 +35,7 @@ use others::{about_of, abouts, slider_of};
 pub(super) use others::{message_corner, message_time};
 pub(super) use pages::gigabytes;
 use pages::{Add, BUTTONS, CHANGES_OF_PICTURE, PAPERS_FOLDER, WEEK_STARTS};
-use rows::GAP;
+use rows::{GAP, ROW};
 use screens::{TRIAL, most_scale};
 use shortcuts::is_form;
 use startup::Thing;

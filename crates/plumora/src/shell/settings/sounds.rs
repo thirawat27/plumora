@@ -19,7 +19,6 @@ pub(super) enum Part {
     Silence,
 }
 
-const ROW: f32 = 52.0;
 const BUTTON: f32 = 32.0;
 /// How many speakers stand side by side.
 const BESIDE: usize = 4;
