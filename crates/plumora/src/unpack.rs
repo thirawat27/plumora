@@ -35,6 +35,14 @@ pub const THEME: Rules = Rules {
     only_files: false,
 };
 
+impl Rules {
+    /// Also what is skipped takes its time: a small file can say much about nothing. A file has two blocks for itself,
+    /// and two more if its name is long.
+    fn whole(&self) -> u64 {
+        self.most.saturating_add((self.files as u64) << 11)
+    }
+}
+
 fn wrong(what: &str) -> Error {
     Error::new(ErrorKind::InvalidData, what)
 }
@@ -49,9 +57,7 @@ pub fn unpack(archive: &Path, into: &Path, rules: Rules) -> Result<()> {
     let mut start = Vec::new();
     File::open(archive)?.take(512).read_to_end(&mut start)?;
     let mut place = Place::new(into, rules);
-    // Also what is skipped takes its time: a small file can say much about nothing. A file has two blocks for
-    // itself, and two more if its name is long.
-    let whole = rules.most.saturating_add((rules.files as u64) << 11);
+    let whole = rules.whole();
     let packing = match &start[..] {
         [b'P', b'K', 3, 4, ..] => {
             zip(archive, &mut place)?;
@@ -445,6 +451,7 @@ fn entries(file: &mut File, rules: &Rules) -> Result<Vec<Entry>> {
     let (mut rest, mut all) = (&list[..], Vec::new());
     // Each byte is read once. Those that lie over each other would come again and again.
     let mut unread = size;
+    let mut left = rules.whole();
     while rest.starts_with(b"PK\x01\x02") {
         let (name, more) = (short(rest, 28), short(rest, 30) + short(rest, 32));
         let is_unix = short(rest, 4) >> 8 == 3;
@@ -472,6 +479,8 @@ fn entries(file: &mut File, rules: &Rules) -> Result<Vec<Entry>> {
             at: long(rest, 42),
         };
         unread = unread.checked_sub(entry.packed.into()).ok_or_else(|| wrong("the archive is damaged"))?;
+        // Also of a folder or a link everything has to be taken out of its packing to come to what is behind it.
+        left = left.checked_sub(entry.size.into()).ok_or_else(|| wrong("the archive is too large"))?;
         if !entry.is_packed && entry.packed != entry.size {
             return Err(wrong("the archive is damaged"));
         }
@@ -874,5 +883,13 @@ mod tests {
             sender.send(folder.text("t/a").len())
         });
         assert_eq!(end.recv_timeout(std::time::Duration::from_secs(20)), Ok(10));
+    }
+
+    #[test]
+    fn what_is_skipped_in_a_zip_has_an_end_too() {
+        let (_, way, sum, bytes, _) = A;
+        let folder = Folder::new("folders");
+        let said = folder.unpack(&zip_of(&[("t/", way, sum, bytes, u32::MAX)])).unwrap_err();
+        assert_eq!(said.to_string(), "the archive is too large");
     }
 }
