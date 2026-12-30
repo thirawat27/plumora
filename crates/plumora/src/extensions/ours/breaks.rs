@@ -63,10 +63,6 @@ impl Own for Breaks {
             _ => Vec::new(),
         }
     }
-
-    fn is_done(&self) -> bool {
-        false
-    }
 }
 
 #[cfg(test)]

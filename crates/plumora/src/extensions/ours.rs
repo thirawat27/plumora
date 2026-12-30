@@ -14,10 +14,6 @@ use std::path::{Path, PathBuf};
 /// What one of them does with what it hears, and says to that.
 trait Own {
     fn hear(&mut self, about: &About, event: &Value) -> Vec<Value>;
-    /// Whether it can end until something happens again.
-    fn is_done(&self) -> bool {
-        false
-    }
 }
 
 /// What all of them know from the first line.
@@ -53,8 +49,8 @@ pub fn run(name: &str) -> Result<(), Box<dyn std::error::Error>> {
             about.half_days = event["half_days"] == true;
             // Without a room it has only the folder in which it is.
             let data = Path::new(event["data"].as_str().unwrap_or_default());
-            let home = || std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-            about.data = if data.is_dir() { data.to_path_buf() } else { home() };
+            about.data =
+                if data.is_dir() { data.to_path_buf() } else { crate::folders::home().unwrap_or_default() };
         }
         if event["settings"].is_object() {
             about.settings = event["settings"].clone();
@@ -63,9 +59,6 @@ pub fn run(name: &str) -> Result<(), Box<dyn std::error::Error>> {
             writeln!(output, "{said}")?;
         }
         output.flush()?;
-        if own.is_done() {
-            break;
-        }
     }
     Ok(())
 }
