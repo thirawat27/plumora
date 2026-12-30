@@ -114,7 +114,9 @@ fn to_json(message: &Message) -> Value {
         "actions": message.actions, "default": message.has_default, "icons": message.has_icons,
         "reply": message.reply, "urgency": message.urgency, "level": message.level, "stays": message.stays,
         "lasts": message.lasts.map(|time| time.as_millis() as u64), "icon": message.icon, "when": message.when,
-        "open": message.is_open, "up": message.pops_up, "new": message.is_new,
+        "open": message.is_open, "up": message.pops_up, "new": message.is_new, "passes": message.passes,
+        "mark": message.mark, "icons-named": message.icons, "sound": message.sound, "silent": message.is_silent,
+        "ready": message.is_ready, "undressed": message.is_undressed,
     })
 }
 
@@ -160,7 +162,14 @@ fn from_json(value: &Value) -> Option<Message> {
         is_open: is("open"),
         pops_up: is("up"),
         is_new: is("new"),
-        is_ready: true,
+        passes: is("passes"),
+        mark: text("mark"),
+        icons: pair(&value["icons-named"]).map_or_else(Default::default, |(file, icon)| [file, icon]),
+        sound: text("sound"),
+        is_silent: is("silent"),
+        // One that nobody has looked at yet waits for that again: until then nobody knows whether it is wanted.
+        is_ready: value["ready"].as_bool().unwrap_or(true),
+        is_undressed: is("undressed"),
         ..Default::default()
     })
 }
@@ -187,10 +196,23 @@ mod tests {
             is_open: true,
             is_new: true,
             is_ready: true,
+            // One about the volume takes the place of the last one, and goes when it was shown.
+            passes: true,
+            mark: "volume".into(),
             ..Default::default()
         };
-        let text = to_json(&message).to_string();
-        assert_eq!(from_json(&serde_json::from_str(&text).unwrap()).unwrap(), message);
+        let back =
+            |message: &Message| from_json(&serde_json::from_str(&to_json(message).to_string()).unwrap());
+        assert_eq!(back(&message).unwrap(), message);
+        let waits = Message {
+            icons: ["/a.png".into(), "mail".into()],
+            sound: "bell".into(),
+            is_silent: true,
+            is_ready: false,
+            is_undressed: true,
+            ..message
+        };
+        assert_eq!(back(&waits).unwrap(), waits);
         // A file that somebody has changed cannot end the desktop.
         let broken =
             r#"{"id":1,"text":"ก","parts":[[0,1,"b",0],[0,3,"a",9],[5,2,"i",0],"x"],"actions":[["a"],3]}"#;
