@@ -12,8 +12,6 @@ use std::time::SystemTime;
 
 /// So much of a text is shown.
 const SHOWN: usize = 100;
-/// Nobody keeps more of them by hand.
-const MOST_KEPT: usize = 100;
 /// So many are remembered by themselves, and together they have so many bytes at most.
 const MOST: usize = 200;
 const MOST_BYTES: u64 = 128 << 20;
@@ -67,8 +65,8 @@ fn cache() -> Option<PathBuf> {
 /// Everything, the kept ones first and then the newest.
 pub fn all() -> Vec<Clip> {
     let read = |folder: Option<PathBuf>| folder.map(|folder| files_in(&folder)).unwrap_or_default();
-    let (mut kept, mut lately) = (read(folder()), read(cache()));
-    kept.truncate(MOST_KEPT);
+    // What somebody keeps by hand is always there, however much it is.
+    let (kept, mut lately) = (read(folder()), read(cache()));
     // A kept one that was copied again is there already.
     lately.retain(|new| kept.iter().all(|old| old.name != new.name));
     let kept = kept.into_iter().map(|file| (file.path, Place::Kept(file.name)));
