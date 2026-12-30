@@ -80,12 +80,10 @@ jobs:
           retention-days: 7
       # Everything but labwc is the same on all distributions.
       - name: Put together what the others need
-        if: matrix.architecture == 'amd64'
         run: cargo plumora parts /tmp/parts && tar -C /tmp -cf parts.tar parts
       - uses: actions/upload-artifact@v7
-        if: matrix.architecture == 'amd64'
         with:
-          name: parts
+          name: parts-${{ matrix.architecture }}
           path: parts.tar
           retention-days: 7
 
@@ -94,24 +92,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
+        architecture: [amd64, arm64]
+        distribution:
+          - { name: debian-testing, image: 'debian:forky' }
           - { name: ubuntu, image: 'ubuntu:26.04' }
-          - { name: arch, image: 'archlinux:base-devel' }
+          - { name: ubuntu-26.10, image: 'ubuntu:26.10' }
           - { name: fedora, image: 'registry.fedoraproject.org/fedora:44' }
+          - { name: fedora-45, image: 'registry.fedoraproject.org/fedora:45' }
           - { name: opensuse, image: 'registry.opensuse.org/opensuse/tumbleweed:latest' }
-    runs-on: ubuntu-24.04
+          - { name: leap-16.0, image: 'registry.opensuse.org/opensuse/leap:16.0' }
+          - { name: leap-16.1, image: 'registry.opensuse.org/opensuse/leap:16.1' }
+        # Arch is there for x86-64 alone.
+        include:
+          - { architecture: amd64, distribution: { name: arch, image: 'archlinux:base-devel' } }
+    runs-on: ${{ matrix.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: parts
+          name: parts-${{ matrix.architecture }}
       - run: tar -xf parts.tar
       - name: Make the package
-        run: docker run --rm --volume "$PWD:/work" "${{ matrix.image }}" sh /work/package/make /work/parts /work/out
+        run: docker run --rm --volume "$PWD:/work" "${{ matrix.distribution.image }}" sh /work/package/make /work/parts /work/out
       - uses: actions/upload-artifact@v7
         with:
-          name: package-${{ matrix.name }}
+          name: package-${{ matrix.distribution.name }}-${{ matrix.architecture }}
           path: out
           compression-level: 0
           if-no-files-found: error
@@ -120,21 +126,22 @@ jobs:
       - name: Install it with the command of the web page
         run: |
           mkdir release && cp out/plumora* release/ && (cd release && sha256sum plumora* > SHA256SUMS)
-          docker run --rm --volume "$PWD:/work" "${{ matrix.image }}" sh -c 'command -v curl || { apt-get update && apt-get install -y curl; }
+          docker run --rm --volume "$PWD:/work" "${{ matrix.distribution.image }}" sh -c 'command -v curl || { apt-get update && apt-get install -y curl; }
             PLUMORA_FROM=file:///work/release sh < /work/web/install.sh && command -v plumora'
       - name: Install it and remove it
-        run: docker run --rm --volume "$PWD:/work" "${{ matrix.image }}" sh -c 'sh /work/tools/check-package.sh /work/out/*'
+        run: docker run --rm --volume "$PWD:/work" "${{ matrix.distribution.image }}" sh -c 'sh /work/tools/check-package.sh /work/out/*'
+      # The computers for arm64 have no KVM.
       - name: Use it in a virtual machine
-        if: ${{ !cancelled() }}
-        run: sh tools/machine/start "${{ matrix.image }}" out pictures
+        if: ${{ !cancelled() && matrix.architecture == 'amd64' }}
+        run: sh tools/machine/start "${{ matrix.distribution.image }}" out pictures
       # The desktop is the same everywhere, so once is enough.
       - name: Look for views that jump or flicker
-        if: ${{ !cancelled() && matrix.name == 'ubuntu' }}
-        run: mkdir steady && cd steady && sh ../tools/machine/start "${{ matrix.image }}" ../out ../pictures/steady steady.sh
+        if: ${{ !cancelled() && matrix.architecture == 'amd64' && matrix.distribution.name == 'ubuntu' }}
+        run: mkdir steady && cd steady && sh ../tools/machine/start "${{ matrix.distribution.image }}" ../out ../pictures/steady steady.sh
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.architecture == 'amd64' }}
         with:
-          name: pictures-${{ matrix.name }}
+          name: pictures-${{ matrix.distribution.name }}
           path: pictures
           retention-days: 7
 

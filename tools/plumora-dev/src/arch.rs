@@ -54,9 +54,10 @@ impl Arch {
         format!("CARGO_TARGET_{}_UNKNOWN_LINUX_GNU_LINKER", self.name.to_uppercase())
     }
 
-    /// The target of zig, with the version of glibc in Debian trixie.
+    /// The target of zig, with the oldest glibc that a program meets: no distribution of docs/installing.md has an
+    /// older one.
     pub fn glibc(&self) -> String {
-        format!("{}-linux-gnu.2.41", self.name)
+        format!("{}-linux-gnu.2.39", self.name)
     }
 
     /// The folder for the packages and the caches. That of x86-64 has no name.
@@ -84,7 +85,7 @@ mod tests {
         let arch = choose(&["arm64"]).unwrap().0;
         assert_eq!(arch.target(), "aarch64-unknown-linux-musl");
         assert_eq!(arch.desktop_target(), "aarch64-unknown-linux-gnu");
-        assert_eq!(arch.glibc(), "aarch64-linux-gnu.2.41");
+        assert_eq!(arch.glibc(), "aarch64-linux-gnu.2.39");
         assert_eq!(arch.linker_variable(), "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER");
         assert_eq!(arch.cache("/root"), "/root/.cache/plumora/arm64");
     }

@@ -30,23 +30,50 @@ main() {
     [ -r /etc/os-release ] || stop "this system does not say what it is. $steps"
     . /etc/os-release
     machine=$(uname -m)
-    # A package fits only the version whose libraries it was built with.
+    case $machine in
+    x86_64) deb=amd64 ;;
+    aarch64) deb=arm64 ;;
+    *) stop "there is no package for the processor $machine. $steps" ;;
+    esac
+    # A package fits only the version whose libraries it was built with. One that is made of another distribution says
+    # of which.
     case " $ID ${ID_LIKE:-} " in
     *" ubuntu "*)
-        [ "$ID ${VERSION_ID:-}" = "ubuntu 26.04" ] || [ "${UBUNTU_CODENAME:-}" = resolute ] || other
-        name='plumora_.*-ubuntu26\.04_amd64\.deb' with=apt ;;
+        with=apt
+        case "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}" in
+        resolute) name="plumora_.*-ubuntu26\.04_$deb\.deb" ;;
+        stonking) name="plumora_.*-ubuntu26\.10_$deb\.deb" ;;
+        *) other ;;
+        esac ;;
     *" debian "*)
-        [ "$ID ${VERSION_ID:-}" = "debian 13" ] || [ "${DEBIAN_CODENAME:-}" = trixie ] || other
-        name='plumora_[0-9.]*_amd64\.deb' with=apt
-        [ "$machine" != aarch64 ] || name='plumora_[0-9.]*_arm64\.deb' machine=x86_64 ;;
-    *" arch "*) name='plumora-.*-x86_64\.pkg\.tar\.zst' with=pacman ;;
+        with=apt
+        case "${DEBIAN_CODENAME:-${VERSION_CODENAME:-}}" in
+        trixie) name="plumora_[0-9.]*_$deb\.deb" ;;
+        forky | sid) name="plumora_.*-forky_$deb\.deb" ;;
+        *) other ;;
+        esac ;;
+    *" arch "*) name="plumora-.*-$machine\.pkg\.tar\.zst" with=pacman ;;
     *" fedora "*)
-        [ "$ID ${VERSION_ID:-}" = "fedora 44" ] || other
-        name='plumora-.*\.fc44\.x86_64\.rpm' with=dnf ;;
-    *" opensuse-tumbleweed "*) name='plumora-.*\.tw\.x86_64\.rpm' with=zypper ;;
+        with=dnf
+        case $(rpm --eval %fedora) in
+        44) name="plumora-.*\.fc44\.$machine\.rpm" ;;
+        45) name="plumora-.*\.fc45\.$machine\.rpm" ;;
+        *) other ;;
+        esac ;;
+    *" opensuse-tumbleweed "*) name="plumora-.*\.tw\.$machine\.rpm" with=zypper ;;
+    *" opensuse-leap "*)
+        with=zypper
+        case ${VERSION_ID:-} in
+        16.0) name="plumora-.*\.lp160\.$machine\.rpm" ;;
+        16.1) name="plumora-.*\.lp161\.$machine\.rpm" ;;
+        *) other ;;
+        esac ;;
     *) other ;;
     esac
-    [ "$machine" = x86_64 ] || stop "there is no package of ${PRETTY_NAME:-$ID} for $machine. $steps"
+    # Such as Silverblue and Aeon.
+    if [ -e /run/ostree-booted ] || command -v transactional-update > /dev/null; then
+        stop "the system of ${PRETTY_NAME:-$ID} comes as a whole and takes no package like this one. $steps"
+    fi
 
     root=
     if [ "$(id -u)" != 0 ]; then
@@ -61,7 +88,7 @@ main() {
     chmod 755 "$folder"
     fetch "$from/SHA256SUMS" "$folder/SHA256SUMS" || stop "the list of the files did not arrive"
     file=$(sed -n "s/^[0-9a-f]\{64\}  \($name\)\$/\1/p" "$folder/SHA256SUMS" | head -n 1)
-    [ -n "$file" ] || stop "the newest release has no package for ${PRETTY_NAME:-$ID}. $releases"
+    [ -n "$file" ] || stop "the newest release has no package for ${PRETTY_NAME:-$ID} on $machine. $releases"
     echo "Plumora: downloading $file"
     fetch "$from/$file" "$folder/$file" || stop "$file did not arrive"
     (cd "$folder" && grep -F "  $file" SHA256SUMS | sha256sum --check --status -) || stop "$file is damaged. Try again"
@@ -92,7 +119,8 @@ main() {
 }
 
 other() {
-    stop "there is no package for ${PRETTY_NAME:-$ID} yet, only for Debian 13, Ubuntu 26.04, Arch, Fedora 44 and openSUSE Tumbleweed. $steps"
+    stop "there is no package for ${PRETTY_NAME:-$ID} yet, only for Debian 13 and testing, Ubuntu 26.04 and 26.10, Arch,
+Fedora 44 and 45, openSUSE Tumbleweed and Leap 16. $steps"
 }
 
 main "$@"
