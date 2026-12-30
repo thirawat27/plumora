@@ -79,7 +79,7 @@ impl Small {
         Self::from_png(output)
     }
 
-    fn from_png(bytes: Vec<u8>) -> Option<Self> {
+    pub fn from_png(bytes: Vec<u8>) -> Option<Self> {
         let (width, height, pixels) = decode_png(Cursor::new(bytes), MOST).ok()?;
         if width == 0 || height == 0 {
             return None;

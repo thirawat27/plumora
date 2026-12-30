@@ -347,7 +347,7 @@ fn way_of(view: View, movement: usize) -> (f32, f32) {
         View::Bar => (1.0, 40.0),
         View::Overview => (1.0, 0.0),
         View::Card | View::Settings | View::Emoji | View::Sheet => (0.94, 0.0),
-        View::Run | View::Page | View::Leave => (0.94, 0.0),
+        View::Run | View::Clips | View::Page | View::Leave => (0.94, 0.0),
         View::Start | View::Quick | View::Choices | View::Peek | View::Level => (0.95, 12.0),
         View::Tray | View::Tip | View::Clicks | View::Extra => (0.95, 12.0),
         View::Board => (1.0, 40.0),
@@ -447,12 +447,19 @@ mod tests {
 
     #[test]
     fn a_view_comes_in_one_piece() {
-        for (view, movement) in
-            [(View::Start, 1), (View::Start, 2), (View::Quick, 1), (View::Settings, 1), (View::Emoji, 1)]
-        {
+        for (view, movement) in [
+            (View::Start, 1),
+            (View::Start, 2),
+            (View::Quick, 1),
+            (View::Settings, 1),
+            (View::Emoji, 1),
+            (View::Clips, 1),
+        ] {
             let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Default::default() };
             shell.open = Some(view);
             shell.style.movement = movement;
+            // Without anything that was copied there is little to see.
+            shell.clips.learn(super::super::clips::some(6));
             let mut ctx = Context::default();
             ctx.set_accessibility(true);
             let steps: Vec<_> =
@@ -492,7 +499,7 @@ mod tests {
 
     #[test]
     fn a_view_fades_with_its_ground() {
-        for view in [View::Start, View::Quick, View::Settings, View::Emoji] {
+        for view in [View::Start, View::Quick, View::Settings, View::Emoji, View::Clips] {
             let mut shell = Shell { language: Language::new(0), screen: (1280, 800), ..Default::default() };
             shell.open = Some(view);
             let mut ctx = Context::default();

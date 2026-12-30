@@ -11,6 +11,7 @@ mod apps;
 mod awake;
 mod bars;
 mod bus;
+mod clips;
 mod commands;
 mod dates;
 mod dbus;
@@ -57,6 +58,80 @@ use std::os::unix::net::UnixDatagram;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+/// What a person can ask for. The words that only other parts of the desktop use are not here.
+const HELP: &str = "\
+Plumora, the desktop. Without a command it begins; each command is for the desktop that runs.
+
+To open
+  menu                            the start menu
+  panel                           the panel with the switches and the calendar
+  messages                        the messages
+  overview                        all windows
+  settings [<page>]               the settings, such as: settings display
+  clipboard                       what was copied before
+  emoji                           the emoji
+  run                             a line for a command
+  shortcuts                       all keys
+  drives                          the drives
+  tray                            the signs of programs
+  keyboard                        the keyboard on the screen
+  card <picture> <text>           a picture with a text
+
+To change
+  setting                         prints all settings and what they are
+  setting <name> <value>          changes one
+  switch <setting>                turns one on or off
+  dark on | off                   dark or light
+  wallpaper <picture> [<screen>]  the wallpaper
+  theme <archive>                 installs a theme
+  look save | take <file>         keeps how everything looks, or takes it from a file
+  usual                           makes everything as it was on the first day
+  tiling                          windows side by side, or free
+  languages                       the languages
+  screen-reader                   turns the screen reader on or off
+  turning                         lets the screen turn, or not
+  touchpad [on | off]             the touchpad
+
+Sound, light and media
+  louder, quieter, mute           the sound
+  volume <percent>
+  brighter, darker                the screen
+  brightness <percent>
+  keys-brighter, keys-darker, keys-light
+                                  the light of the keyboard
+  play, pause, next, previous     what plays
+
+Programs and windows
+  apps                            prints the programs
+  actions <program>               prints what a program offers beside opening it
+  start <program> [<action>]      opens a program
+  open <program> <file>           opens a file with it
+  program <kind> [<folder>]       opens the chosen one for: web, files, terminal and others
+  fast <program>                  opens it with the fast graphics card
+  windows                         prints the windows with their numbers
+  window show | hide | close | maximize | fullscreen | restore <number>
+  workspace <number>              goes to a workspace
+  arrange none | halves | main | row | one
+                                  puts the windows side by side
+  find <name>                     prints files with such a name
+
+Extensions and things on the desktop
+  extension list | install <path> | remove <name> | on <name> | off <name>
+  extensions, things              opens their page
+  things add <kind> [<what>]      kinds: clock, note, month, media, resources, photo, launcher, extension
+  things remove <number>
+
+The session
+  lock [--saver]                  locks the screen
+  leave log-out | restart | shut-down
+  timer <seconds>                 a timer
+  ai                              the page for AI programs
+  fix-typing                      repairs selected text of the wrong keyboard layout
+  read-again                      reads the files of the settings again
+  rebirth                         begins the desktop anew; the windows stay
+
+  help, version";
+
 fn main() -> ExitCode {
     // `plumora menu` opens or closes the start menu of the desktop that runs already;
     // labwc starts it for the Windows key.
@@ -71,6 +146,14 @@ fn main() -> ExitCode {
         None => {
             system::restore_screens();
             wayland::run(shell::Shell::new())
+        }
+        Some("help" | "--help" | "-h") => {
+            println!("{HELP}");
+            Ok(())
+        }
+        Some("version" | "--version" | "-V") => {
+            println!("plumora {}", env!("CARGO_PKG_VERSION"));
+            Ok(())
         }
         Some("login") => {
             system::restore_screens();
@@ -184,6 +267,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             | ["usual"
                 | "read-again"
                 | "emoji"
+                | "clipboard"
                 | "shortcuts"
                 | "keyboard"
                 | "bar"
@@ -223,16 +307,7 @@ fn ask(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     );
     if !known {
         return Err(
-            "it can be: menu, panel, messages, overview, rebirth, settings [<page>], switch <setting>, tiling, languages, fix-typing, louder, quieter, mute, \
-                    brighter, darker, keys-brighter, keys-darker, keys-light, touchpad [on | off], turning, play, pause, next, previous, emoji, shortcuts, keyboard, bar, screen-reader, tray, run, drives, usual, read-again, lock [--saver], lock-look <folder>, \
-                    card <picture> <text>, wallpaper <picture> [<screen>], theme <archive>, look save | take <file>, start <program> [<action>], fast <program>, \
-                    open <program> <file>, volume | brightness <percent>, \
-                    arrange none | halves | main | row | one, dark on | off, timer <seconds>, leave log-out | restart | shut-down, \
-                    window show | hide | close | maximize | fullscreen | restore <number>, workspace <number>, program <kind>, setting [<name> <value>], \
-                    extensions, extension [list | install <path> | remove | on | off <name>], \
-                    things [add <kind> [<what>] | remove <number>], \
-                    apps, actions <program>, windows, find <name>, ai"
-                .into(),
+            format!("there is no command “{}”. “plumora help” shows all of them", words.join(" ")).into()
         );
     }
     if shows_something(&words.iter().map(String::as_str).collect::<Vec<_>>()) && lock::guard::tell("") {
@@ -284,6 +359,7 @@ fn shows_something(words: &[&str]) -> bool {
     matches!(
         words,
         ["menu" | "panel" | "messages" | "overview" | "settings" | "emoji" | "run" | "drives" | "shortcuts"]
+            | ["clipboard"]
             | ["keyboard" | "tray" | "bar" | "languages" | "fix-typing" | "ai" | "extensions" | "things"]
             | ["settings", _]
             | ["card", _, _]
@@ -343,6 +419,15 @@ fn send(words: &[String]) -> Result<(), Box<dyn std::error::Error>> {
 mod tests {
     use super::*;
     use std::os::unix::ffi::OsStringExt;
+
+    #[test]
+    fn the_help_fits_into_a_terminal() {
+        assert!(HELP.lines().all(|line| line.chars().count() <= 110));
+        let is_told = |word: &str| HELP.split([' ', ',', '\n']).any(|told| told == word);
+        for word in ["menu", "clipboard", "louder", "setting", "lock", "extension", "find", "version"] {
+            assert!(is_told(word), "{word}");
+        }
+    }
 
     #[test]
     fn a_name_that_is_no_text_is_told_and_ends_nothing() {

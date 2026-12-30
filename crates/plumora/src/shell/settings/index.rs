@@ -86,6 +86,11 @@ pub(super) const SECTIONS: [Section; 3] = [
     ),
 ];
 
+/// How high the name of a group is at the side, a page, and what is free behind a group.
+const GROUP: f32 = 26.0;
+const PAGE: f32 = 36.0;
+const BEHIND: f32 = 8.0;
+
 /// Pages that are reached from another one, so that the list at the side stays short. The search
 /// shows them all.
 pub(super) const BELOW: [(Page, Page); 16] = [
@@ -257,7 +262,7 @@ impl Shell {
         let wanted = self.settings.search.trim().to_lowercase();
         let shown = self.groups_for(&wanted);
         let count: usize = shown.iter().map(|(_, pages)| pages.len()).sum();
-        let height = shown.len() as f32 * 34.0 + count as f32 * 36.0;
+        let height = shown.len() as f32 * (GROUP + BEHIND) + count as f32 * PAGE;
         let area = ui.allocate(vec2(ui.available_width(), height.max(30.0)));
         // The bar for scrolling stands beside them.
         let area = rect(area.min.x, area.min.y, area.width() - 10.0, area.height());
@@ -274,7 +279,7 @@ impl Shell {
             let place = self.turn(area, rect(area.min.x + 10.0, top, area.width() - 14.0, 24.0));
             let bold = TextStyle::new(12.0).weight(Weight::Bold).max_lines(1);
             self.write(ui, place, self.say(group), bold, quiet);
-            top += 26.0;
+            top += GROUP;
             for (page, drawing, word) in pages {
                 let place = self.turn(area, rect(area.min.x, top, area.width(), 34.0));
                 let r = spot(ui, ("side", *word as usize), place, false);
@@ -292,13 +297,51 @@ impl Shell {
                 if r.clicked {
                     chosen = Some(*page);
                 }
-                top += 36.0;
+                top += PAGE;
             }
-            top += 8.0;
+            top += BEHIND;
         }
         if let Some(page) = chosen {
             self.turn_to(page);
         }
+    }
+
+    /// Rolls the side to the page that is open, once: whoever rolls it on looks for another one. Has to come
+    /// before the roll.
+    pub(super) fn reveal_page(&mut self, ui: &mut Ui, scroll: &Scroll, high: f32) {
+        let page = self.settings.page;
+        if !self.settings.search.trim().is_empty() {
+            // What was found is another list, after which this one begins anew.
+            self.settings.revealed = None;
+            return;
+        }
+        if self.settings.revealed == Some(page) {
+            return;
+        }
+        let (Some(top), whole) = self.top_of_page(page) else { return };
+        let now = scroll.offset(ui).y;
+        // Its neighbours are seen as well.
+        let wanted = now.min(top - PAGE).max(top + 2.0 * PAGE - high).min(whole - high).max(0.0);
+        // A side that is new does not know yet how long it is and stays at its beginning, so that this is
+        // done until it is there.
+        if (wanted - now).abs() < 0.5 {
+            self.settings.revealed = Some(page);
+        } else {
+            scroll.scroll_to(ui, vec2(0.0, wanted));
+        }
+    }
+
+    /// Where the row of a page is at the side, or that of the one above it, and how high all of them are.
+    fn top_of_page(&self, page: Page) -> (Option<f32>, f32) {
+        let page = BELOW.iter().find(|(below, _)| *below == page).map_or(page, |(_, above)| *above);
+        let (mut found, mut top) = (None, 0.0);
+        for (_, pages) in self.groups_for("") {
+            top += GROUP;
+            let index = pages.iter().position(|(known, ..)| *known == page);
+            found = index.map(|index| top + PAGE * index as f32).or(found);
+            top += PAGE * pages.len() as f32 + BEHIND;
+        }
+        (found, top)
     }
 
     /// How many pages were found, and which one the Enter key opens.

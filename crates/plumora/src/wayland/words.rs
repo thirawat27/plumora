@@ -49,6 +49,7 @@ impl Desktop {
             },
             ["switch", name] => self.shell.turn_switch(name),
             ["emoji"] => self.shell.toggle(View::Emoji),
+            ["clipboard"] => self.shell.toggle(View::Clips),
             ["run"] => self.shell.toggle(View::Run),
             ["drives"] => self.shell.toggle_drives(),
             ["shortcuts"] => self.shell.toggle(View::Sheet),

@@ -132,6 +132,9 @@ fn with_ours(text: &str, ours: &str) -> String {
     format!("{own}{gap}{}\n{ours}\n{}\n", OURS[0], OURS[1])
 }
 
+/// The font with the pictures of the emoji. All distributions have it.
+pub const EMOJI: &str = "Noto Color Emoji";
+
 pub fn theme(dark: bool, style: &Style) -> Theme {
     let mut theme = if dark { Theme::dark() } else { Theme::default() };
     let mut surface = {
@@ -147,6 +150,9 @@ pub fn theme(dark: bool, style: &Style) -> Theme {
     theme.accent = style.accent(dark);
     theme.font = Some(style.font.clone());
     theme.mono_font = Some(style.font_code.clone());
+    // Else an old font such as DejaVu Sans draws many emoji, in black and white. The first one has arrows and other
+    // signs, which are no pictures.
+    theme.fallback_fonts = ["Noto Sans Math", EMOJI].map(str::to_string).to_vec();
     theme.motion_bounce = [0.0, 0.4, 1.0][style.movement];
     theme.motion_speed = style.movement_speed as f32 / 100.0;
     theme

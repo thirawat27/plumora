@@ -223,7 +223,10 @@ pub(in crate::shell) static OTHERS: &[Other] = &[
                     shell.settings.clipboard = on;
                     keep("clipboard", if on { "on\n" } else { "off\n" });
                     if !on {
-                        run(&["cliphist", "wipe"]);
+                        // Also what was marked to stay: nothing is left where nothing is remembered.
+                        let work =
+                            || _ = crate::clips::forget(true).inspect_err(|error| eprintln!("{error}"));
+                        shell.worker.change("clip deeds", work, |_, ()| {});
                     }
                 },
             ),

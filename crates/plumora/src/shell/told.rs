@@ -483,6 +483,7 @@ impl Shell {
             View::Level => Word::Volume,
             View::Popups => Word::Messages,
             View::Run => Word::RunCommand,
+            View::Clips => Word::Copied,
             View::Tray => Word::Tray,
             View::Clicks => Word::HoverClick,
             View::Choices => return self.name_of_choices(),

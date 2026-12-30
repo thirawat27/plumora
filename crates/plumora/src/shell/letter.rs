@@ -111,6 +111,12 @@ fn image(ui: &mut Ui, known: &Known, small: &Small) -> Option<ImageId> {
     Some(image)
 }
 
+/// A small picture that is not of a message, from the same memory.
+pub(super) fn small_picture(ui: &mut Ui, small: &Small) -> Option<ImageId> {
+    let known = known_images(ui);
+    image(ui, &known, small)
+}
+
 /// Drawings for the names that programs give their buttons.
 fn sign(key: &str) -> Option<Icon> {
     Some(match key.strip_suffix("-symbolic").unwrap_or(key) {
