@@ -178,9 +178,16 @@ impl Talk {
 
     /// What is asked now. The question for a second thing goes before that for a password.
     pub fn question(&self) -> Option<&Question> {
-        let mut all = self.checks.iter().filter_map(|check| check.question.as_ref());
-        let first = all.clone().next();
-        all.find(|question| question.text.is_some()).or(first)
+        self.checks[self.asking()?].question.as_ref()
+    }
+
+    /// Whose question that is, and who gets the answer. Among those that only ask for the password it is the last one.
+    fn asking(&self) -> Option<usize> {
+        let question = |check: &Check, has_text: bool| {
+            check.question.as_ref().is_some_and(|question| question.text.is_some() || !has_text)
+        };
+        let special = self.checks.iter().position(|check| question(check, true));
+        special.or_else(|| self.checks.iter().rposition(|check| question(check, false)))
     }
 
     /// Somebody is there: a module can begin to wait for a finger.
@@ -304,9 +311,9 @@ impl Talk {
 
     fn hand_over(&mut self, now: Instant) {
         let Some(since) = self.since.filter(|_| !self.is_open) else { return };
-        if let Some(check) = self.checks.iter_mut().rev().find(|check| check.question.is_some()) {
+        if let Some(asking) = self.asking() {
             self.is_empty_sent = self.waiting.is_empty();
-            check.answer(&mut self.waiting);
+            self.checks[asking].answer(&mut self.waiting);
             self.since = None;
             return;
         }
@@ -559,5 +566,25 @@ mod tests {
         talk.step(now);
         assert_eq!(talk.failure, Some(Failure::Wrong));
         assert_eq!(talk.note, Some(("The account is locked".to_string(), true)));
+    }
+
+    #[test]
+    fn the_question_that_is_shown_is_the_one_that_is_answered() {
+        let mut talk = Talk::with(start).unwrap();
+        let now = Instant::now();
+        let first = count();
+        talk.enter(&mut typed("a"), now);
+        // The first one waits for a finger, so that another one asks for the password.
+        let now = now + PATIENCE;
+        talk.step(now);
+        say(first + 1, b"P");
+        talk.step(now);
+        assert_eq!(answered(first + 1), Some(b".a".to_vec()));
+        say(first, &[&[sign::SECRET], &b"Number of the card"[..]].concat());
+        say(first + 1, &[&[sign::SECRET], &b"Code"[..]].concat());
+        talk.step(now);
+        assert_eq!(talk.question().unwrap().text.as_deref(), Some("Number of the card"));
+        talk.enter(&mut typed("1"), now);
+        assert_eq!((answered(first), answered(first + 1)), (Some(b".1".to_vec()), None));
     }
 }
