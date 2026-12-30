@@ -352,29 +352,34 @@ impl Meter {
         let mut stream = child.stdout.take();
         let mut place = [0; 1024];
         let mut looked = Instant::now();
-        while let Some(from) = stream.as_mut().filter(|_| self.is_wanted()) {
-            let mut wait = [PollFd::new(&*from, PollFlags::IN)];
-            let level = if poll(&mut wait, Some(&A_LITTLE))? == 0 {
-                0
-            } else {
-                match from.read(&mut place)? {
-                    0 => break,
-                    count => peak(&place[..count]),
-                }
-            };
-            if self.hear(level) && !teller.tell(|_| {}) {
-                break;
-            }
-            if looked.elapsed() > LOCK {
-                looked = Instant::now();
-                if crate::lock::is_there() {
+        let mut follow = || {
+            while let Some(from) = stream.as_mut().filter(|_| self.is_wanted()) {
+                let mut wait = [PollFd::new(&*from, PollFlags::IN)];
+                let level = if poll(&mut wait, Some(&A_LITTLE))? == 0 {
+                    0
+                } else {
+                    match from.read(&mut place)? {
+                        // It ends only by itself if it cannot listen.
+                        0 => return Err(std::io::Error::other("it has ended")),
+                        count => peak(&place[..count]),
+                    }
+                };
+                if self.hear(level) && !teller.tell(|_| {}) {
                     break;
                 }
+                if looked.elapsed() > LOCK {
+                    looked = Instant::now();
+                    if crate::lock::is_there() {
+                        break;
+                    }
+                }
             }
-        }
+            Ok(())
+        };
+        let done = follow();
         _ = child.kill();
         child.wait()?;
-        Ok(())
+        done
     }
 }
 
