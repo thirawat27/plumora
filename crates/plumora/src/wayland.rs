@@ -361,6 +361,16 @@ fn give_back() {
     unsafe { malloc_trim(0) };
 }
 
+/// What the pointer looks like above something that wants this.
+fn pointer_for(cursor: Cursor) -> Pointer {
+    match cursor {
+        Cursor::Hand => Pointer::Pointer,
+        Cursor::Text => Pointer::Text,
+        Cursor::Grab => Pointer::Grab,
+        _ => Pointer::Default,
+    }
+}
+
 /// How long something waits, as the kernel takes it.
 pub(crate) fn time_for(wait: Duration) -> Timespec {
     Timespec { tv_sec: wait.as_secs() as _, tv_nsec: wait.subsec_nanos() as _ }
@@ -927,12 +937,7 @@ impl Desktop {
                 self.things.rest_later(now);
             }
             if self.pointed == Some(pane.spot) {
-                look = Some(match cursor {
-                    Cursor::Hand => Pointer::Pointer,
-                    Cursor::Text => Pointer::Text,
-                    Cursor::Grab => Pointer::Grab,
-                    _ => Pointer::Default,
-                });
+                look = Some(pointer_for(cursor));
             }
             if !is_there {
                 gone.push(pane.spot);
