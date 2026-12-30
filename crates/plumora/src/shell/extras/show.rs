@@ -527,8 +527,7 @@ impl Shell {
         let (color, quiet, accent) = (ui.surface.text(), ui.surface.secondary(), ui.ctx.theme.accent);
         let usual = TextStyle::new(13.5).max_lines(1);
         let bold = usual.weight(Weight::Bold);
-        // A little away from the edge, where the ground of a button begins.
-        let inner = rect(place.min.x + 4.0, place.min.y, place.width() - 8.0, place.height());
+        let inner = inner_of(place);
         if let Some(words) = words_of(row) {
             let own = ui.name(("words", name));
             if matches!(row, Line::Title(_)) {
@@ -551,6 +550,53 @@ impl Shell {
             Line::Value { icon, text, note } => self.show_large_value(ui, place, id, (icon, text, note)),
             Line::Item { .. } => self.show_item(ui, place, id, row, name, events),
             Line::Buttons(buttons) => self.show_button_row(ui, place, id, buttons, name, events),
+            Line::Switch { .. } | Line::Slider { .. } | Line::Choice { .. } | Line::Field { .. } => {
+                self.show_control(ui, place, id, row, name, events);
+            }
+            Line::Picture { file, .. } => {
+                let picture = self.extras.shown.get(id).and_then(|shown| shown.pictures.get(file)?.clone());
+                if let Some(pixels) = picture
+                    && let Some(image) = image_of(ui, &format!("{id}/{file}"), &pixels)
+                {
+                    ui.painter().image(within(place, (pixels.0, pixels.1)), 8.0, image);
+                }
+            }
+            Line::Progress { text, value } => {
+                self.write(ui, rect(inner.min.x, inner.min.y, inner.width(), 20.0), text, usual, color);
+                let top = if text.is_empty() { place.center().y - 4.0 } else { place.min.y + 26.0 };
+                let bar = rect(inner.min.x, top, inner.width(), 8.0);
+                let ground = ui.surface.strong_fill();
+                ui.painter().fill(bar, 4.0, ground);
+                let full = rect(bar.min.x, bar.min.y, (bar.width() * value).max(8.0), 8.0);
+                ui.painter().fill(self.turn(bar, full), 4.0, accent);
+            }
+            Line::Divider => {
+                let line = ui.surface.separator();
+                ui.painter().line(
+                    vec2(inner.min.x, place.center().y),
+                    vec2(inner.max.x, place.center().y),
+                    1.0,
+                    line,
+                );
+            }
+            Line::List(_) => {}
+        }
+    }
+
+    /// A line with which the person chooses or types something.
+    fn show_control(
+        &mut self,
+        ui: &mut Ui,
+        place: Rect,
+        id: &str,
+        row: &Line,
+        name: &str,
+        events: &mut Events,
+    ) {
+        let color = ui.surface.text();
+        let usual = TextStyle::new(13.5).max_lines(1);
+        let inner = inner_of(place);
+        match row {
             Line::Switch { id: own, text, on } => {
                 let r = spot(ui, ("switch", name), place, false);
                 let line = rect(place.min.x + 10.0, place.min.y, place.width() - 74.0, place.height());
@@ -606,33 +652,7 @@ impl Shell {
                     events.push((own.clone(), Some((Value::from(typed.clone()), false))));
                 }
             }
-            Line::Picture { file, .. } => {
-                let picture = self.extras.shown.get(id).and_then(|shown| shown.pictures.get(file)?.clone());
-                if let Some(pixels) = picture
-                    && let Some(image) = image_of(ui, &format!("{id}/{file}"), &pixels)
-                {
-                    ui.painter().image(within(place, (pixels.0, pixels.1)), 8.0, image);
-                }
-            }
-            Line::Progress { text, value } => {
-                self.write(ui, rect(inner.min.x, inner.min.y, inner.width(), 20.0), text, usual, color);
-                let top = if text.is_empty() { place.center().y - 4.0 } else { place.min.y + 26.0 };
-                let bar = rect(inner.min.x, top, inner.width(), 8.0);
-                let ground = ui.surface.strong_fill();
-                ui.painter().fill(bar, 4.0, ground);
-                let full = rect(bar.min.x, bar.min.y, (bar.width() * value).max(8.0), 8.0);
-                ui.painter().fill(self.turn(bar, full), 4.0, accent);
-            }
-            Line::Divider => {
-                let line = ui.surface.separator();
-                ui.painter().line(
-                    vec2(inner.min.x, place.center().y),
-                    vec2(inner.max.x, place.center().y),
-                    1.0,
-                    line,
-                );
-            }
-            Line::List(_) => {}
+            _ => {}
         }
     }
 
@@ -727,6 +747,11 @@ type Events = Vec<(String, Option<(Value, bool)>)>;
 
 /// So many choices stand beside each other.
 const BESIDE: usize = 3;
+
+/// A little away from the edge, where the ground of a button begins.
+fn inner_of(place: Rect) -> Rect {
+    rect(place.min.x + 4.0, place.min.y, place.width() - 8.0, place.height())
+}
 
 fn text_style() -> TextStyle {
     TextStyle::new(13.5).max_lines(1)
