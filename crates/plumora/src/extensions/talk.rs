@@ -1,6 +1,7 @@
 //! What an extension says: one object of JSON in each line. Whatever is wrong in it is left out, and all of it
 //! has limits, so that nothing here can become large.
 
+use super::manifest::list;
 use serde_json::Value;
 
 /// The longest line, in bytes.
@@ -194,10 +195,6 @@ fn number(value: &Value) -> Option<f64> {
 
 fn part(value: &Value) -> Option<f32> {
     number(value).map(|value| value.clamp(0.0, 1.0) as f32)
-}
-
-fn list(value: &Value) -> impl Iterator<Item = &Value> {
-    value.as_array().into_iter().flatten()
 }
 
 impl Said {

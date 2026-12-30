@@ -328,7 +328,7 @@ fn in_language(value: &Value, languages: &[&str], most: usize) -> String {
     clean(text.unwrap_or_default(), most)
 }
 
-fn list(value: &Value) -> impl Iterator<Item = &Value> {
+pub(super) fn list(value: &Value) -> impl Iterator<Item = &Value> {
     value.as_array().into_iter().flatten()
 }
 
