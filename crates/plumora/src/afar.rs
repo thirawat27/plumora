@@ -13,6 +13,7 @@ use std::os::unix::net::UnixStream;
 use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
 const SERVER: &str = "wayvnc";
 const CONTROL: &str = "wayvncctl";
@@ -178,6 +179,9 @@ pub fn stop() {
     eprintln!("{SERVER} does not end");
 }
 
+/// How often somebody has begun to follow a server.
+static FOLLOWERS: AtomicU64 = AtomicU64::new(0);
+
 /// Sees to it that the server runs, with a new password if somebody wants one, and tells the desktop how many use this
 /// computer. A server from before the desktop has started anew goes on.
 pub fn begin(is_new: bool, teller: &Teller) -> Result<()> {
@@ -201,11 +205,15 @@ pub fn begin(is_new: bool, teller: &Teller) -> Result<()> {
         server = Some(child);
     }
     let teller = teller.clone();
+    let turn = FOLLOWERS.fetch_add(1, Relaxed) + 1;
     std::thread::spawn(move || {
         if let Err(error) = follow(&teller) {
             eprintln!("nobody hears who uses this computer: {error}");
-            // Without the sign on the bar nobody may be here.
-            stop();
+            // Without the sign on the bar nobody may be here. A server that has begun since then has a follower of its
+            // own, and would only end because of the one before it.
+            if FOLLOWERS.load(Relaxed) == turn {
+                stop();
+            }
         }
         if let Some(mut server) = server {
             _ = server.wait();
@@ -236,6 +244,14 @@ fn wait_for(server: &mut Child) -> Result<()> {
 /// Tells how many there are until the server ends.
 fn follow(teller: &Teller) -> Result<()> {
     let mut events = control(&["event-receive"])?.stdout(Stdio::piped()).spawn()?;
+    let told = tell_guests(teller, &mut events);
+    _ = events.kill();
+    events.wait()?;
+    if told? && listens() { Err(Error::other(format!("{CONTROL} has ended"))) } else { Ok(()) }
+}
+
+/// Whether the desktop is still there when `events` has ended.
+fn tell_guests(teller: &Teller, events: &mut Child) -> Result<bool> {
     // Asked after the ear is open, so that nobody comes in between.
     let there = control(&["client-list"])?.output()?;
     let mut goes_on = teller.tell({
@@ -252,9 +268,7 @@ fn follow(teller: &Teller) -> Result<()> {
             }
         }
     }
-    _ = events.kill();
-    events.wait()?;
-    if goes_on && listens() { Err(Error::other(format!("{CONTROL} has ended"))) } else { Ok(()) }
+    Ok(goes_on)
 }
 
 /// From the list of all who are there.
