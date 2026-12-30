@@ -66,7 +66,9 @@ labwc=/usr/lib/plumora/labwc/bin/labwc
 ldd "$labwc" /usr/bin/plumora | grep 'not found' | complain "libraries are missing"
 
 [ "$(undora fix-layout 'l;ylfu')" = 'สวัสดี' ]
-! undora restore-point list 2> /tmp/said
+if undora restore-point list 2> /tmp/said; then
+    fail "there are restore points without the package that makes them"
+fi
 grep -qF 'needs the package `undora`' /tmp/said
 grep -q zenity_info_image /usr/share/plumora/zenity/zenity.ui || fail "the windows of Zenity are not fitted"
 ls /usr/libexec/polkit-mate-authentication-agent-1 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 \
