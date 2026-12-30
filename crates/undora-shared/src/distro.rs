@@ -18,16 +18,30 @@ pub enum Family {
 
 /// The family of this computer, or nothing if we do not know how programs are installed on it.
 pub fn family() -> Option<Family> {
-    let text =
-        ["/etc/os-release", "/usr/lib/os-release"].iter().find_map(|file| std::fs::read_to_string(file).ok());
-    of(&text?)
+    of(&release()?)
+}
+
+/// The version of openSUSE Leap, such as `16.0`, which has fewer packages than Tumbleweed.
+pub fn leap() -> Option<String> {
+    leap_of(&release()?)
+}
+
+fn leap_of(text: &str) -> Option<String> {
+    (value(text, "ID=") == Some("opensuse-leap")).then(|| value(text, "VERSION_ID=").map(str::to_string))?
+}
+
+fn release() -> Option<String> {
+    ["/etc/os-release", "/usr/lib/os-release"].iter().find_map(|file| std::fs::read_to_string(file).ok())
+}
+
+fn value<'a>(text: &'a str, name: &str) -> Option<&'a str> {
+    let value = text.lines().find_map(|line| line.trim().strip_prefix(name))?;
+    Some(value.trim_matches(['"', '\'']))
 }
 
 /// The name of the distribution comes first, then those that it is like.
 fn of(text: &str) -> Option<Family> {
-    let value = |name: &str| text.lines().find_map(|line| line.trim().strip_prefix(name));
-    let names =
-        ["ID=", "ID_LIKE="].into_iter().filter_map(value).map(|value| value.trim_matches(['"', '\'']));
+    let names = ["ID=", "ID_LIKE="].into_iter().filter_map(|name| value(text, name));
     names.flat_map(str::split_whitespace).find_map(|name| match name {
         "debian" | "ubuntu" => Some(Family::Debian),
         "arch" => Some(Family::Arch),
@@ -56,7 +70,7 @@ impl Family {
                     output("dpkg", &["--add-architecture", "i386"])?;
                 }
                 apt::get(&[], "update", &[])?;
-                return apt::get(&["--no-install-recommends"], "install", packages).map(|_| ());
+                return apt::add(packages);
             }
             // Not with `-y`: new lists without an update of everything can break an Arch.
             Self::Arch => &["pacman", "-S", "--needed", "--noconfirm"],
@@ -79,6 +93,12 @@ impl Family {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn leap_is_not_tumbleweed() {
+        assert_eq!(leap_of("ID=\"opensuse-leap\"\nVERSION_ID=\"16.0\"\n").as_deref(), Some("16.0"));
+        assert_eq!(leap_of("ID=\"opensuse-tumbleweed\"\nVERSION_ID=\"20261228\"\n"), None);
+    }
 
     #[test]
     fn a_distribution_belongs_to_a_family() {

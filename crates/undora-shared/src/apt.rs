@@ -25,6 +25,24 @@ pub fn get(options: &[&str], verb: &str, packages: &[&str]) -> Result<String, St
     output(words[0], &[&words[1..], &packages].concat())
 }
 
+/// Installs packages without those that they only recommend, and leaves apt as it was when that fails half-way.
+/// Until somebody puts such a half in order, apt installs nothing else.
+pub fn add(packages: &[&str]) -> Result<(), String> {
+    let is_whole = || get(&[], "check", &[]).is_ok();
+    let was_whole = is_whole();
+    let few = "--no-install-recommends";
+    let Err(error) = get(&[few], "install", packages) else { return Ok(()) };
+    // What somebody else has left like this is not ours to change.
+    if !was_whole || is_whole() {
+        return Err(error);
+    }
+    // Two packages of the distribution can bring the same file, as `libgphoto2` of Ubuntu 26.10 for both kinds of
+    // processors. Then the last one counts. Nothing is taken away for it.
+    let anyway = [few, "--no-remove", "-o", "Dpkg::Options::=--force-overwrite"];
+    let is_mended = get(&anyway, "--fix-broken install", &[]).is_ok();
+    if is_mended && packages.iter().all(|package| has(package)) { Ok(()) } else { Err(error) }
+}
+
 /// Finishes the packages that were only unpacked.
 pub fn configure() -> Result<String, String> {
     let words = ["DEBIAN_FRONTEND=noninteractive", "dpkg", "--force-confdef", "--force-confold"];
