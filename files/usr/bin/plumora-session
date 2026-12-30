@@ -65,7 +65,7 @@ export ADW_DISABLE_PORTAL=1
 # Programs in windows of X11 find the way to type Chinese, Japanese and Korean through this.
 export XMODIFIERS=@im=fcitx QT_IM_MODULES="wayland;fcitx"
 # Programs of Flathub, if somebody has turned it on.
-export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export XDG_DATA_DIRS="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/exports/share:/var/lib/flatpak/exports/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 # A graphics card that cannot draw in 3D, as in many virtual machines: plain drawing by the
 # processor needs less than half the memory of OpenGL by the processor, and leaves no holes.
 draws_3d() {
@@ -84,12 +84,13 @@ draws_3d || export WLR_RENDERER="${WLR_RENDERER:-pixman}"
 # so it is only still there if the last session did not come up with Vulkan: then both go off again, and nobody is
 # locked out. A profile is a copy, and the file from which it came stays.
 own=${XDG_CONFIG_HOME:-$HOME/.config}/plumora tried=${XDG_STATE_HOME:-$HOME/.local/state}/plumora/vulkan-tried
+style=$HOME/.config/plumora/style
 needs_vulkan() {
-    grep -qx hdr=yes "$own/style" 2>/dev/null || ls "$own"/profiles/*.icc >/dev/null 2>&1
+    grep -qx hdr=yes "$style" 2>/dev/null || ls "$own"/profiles/*.icc >/dev/null 2>&1
 }
 if [ "${1:-}" != login ] && [ -z "${WLR_RENDERER:-}" ] && needs_vulkan; then
     if [ -e "$tried" ]; then
-        [ ! -e "$own/style" ] || sed -i 's/^hdr=yes$/hdr=no/' "$own/style"
+        [ ! -e "$style" ] || sed -i 's/^hdr=yes$/hdr=no/' "$style"
         rm -f "$own"/profiles/*.icc "$tried"
     elif mkdir -p "${tried%/*}" && : > "$tried"; then
         export WLR_RENDERER=vulkan
