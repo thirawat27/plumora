@@ -1,6 +1,6 @@
 # The plan
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-30.
 
 - [What 0.1 has](#what-01-has)
 - [Not tried yet](#not-tried-yet)
@@ -8,6 +8,7 @@ Last updated: 2026-12-28.
 - [Left out on purpose](#left-out-on-purpose)
 - [What comes next](#what-comes-next)
 - [Other distributions](#other-distributions)
+- [Memory](#memory)
 - [Programs of others](#programs-of-others)
 
 ## What 0.1 has

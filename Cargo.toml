@@ -20,7 +20,7 @@ default-members = ["crates/undora-cursors", "crates/undora-sounds", "crates/undo
 accesskit_unix = { path = "crates/accesskit_unix" }
 
 [workspace.package]
-version = "0.2.2"
+version = "0.3.0"
 edition = "2024"
 license = "GPL-3.0-only"
 rust-version = "1.92"

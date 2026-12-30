@@ -1835,7 +1835,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "plumora"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "accesskit",
  "alovira",
@@ -1858,7 +1858,7 @@ dependencies = [
 
 [[package]]
 name = "plumora-dev"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "undora-words",
 ]
@@ -2580,40 +2580,40 @@ dependencies = [
 
 [[package]]
 name = "undora"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "undora-shared",
 ]
 
 [[package]]
 name = "undora-cursors"
-version = "0.2.2"
+version = "0.3.0"
 
 [[package]]
 name = "undora-icons-screen"
-version = "0.2.2"
+version = "0.3.0"
 
 [[package]]
 name = "undora-shared"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "undora-words",
 ]
 
 [[package]]
 name = "undora-sounds"
-version = "0.2.2"
+version = "0.3.0"
 
 [[package]]
 name = "undora-wallpapers"
-version = "0.2.2"
+version = "0.3.0"
 dependencies = [
  "png",
 ]
 
 [[package]]
 name = "undora-words"
-version = "0.2.2"
+version = "0.3.0"
 
 [[package]]
 name = "unicode-bidi"

@@ -3,7 +3,7 @@
 The release on GitHub takes its text from the section with the same version. Before that Plumora was a part of
 [Undora OS](https://github.com/thirawat27/undora-os), and its changes are described there.
 
-## Unreleased
+## 0.3.0
 
 - **128 languages** instead of 62. The 66 new ones were translated by a machine, like the 48 before them. Every language that is set up
   on the computer can be chosen now, on every distribution and not only on Undora OS
