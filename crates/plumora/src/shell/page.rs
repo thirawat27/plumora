@@ -218,6 +218,11 @@ impl Shell {
                 None if first.is_shown && first.page.busy => (first.is_shown, first.is_away) = (false, true),
                 None if first.is_shown => self.end_page(None),
                 None if first.is_away => return,
+                // Another question stood before it, and is answered.
+                Some(View::Page) if first.is_away => {
+                    self.open = None;
+                    return;
+                }
                 None | Some(View::Page) if !first.is_shown => {
                     first.is_shown = true;
                     first.since.get_or_insert_with(Instant::now);
@@ -1100,5 +1105,22 @@ mod tests {
             let news = parts.iter().find(|part| part.is_news).unwrap();
             assert_eq!(news.node.name, "Title. Shall it be done?", "{way:?}");
         }
+    }
+
+    #[test]
+    fn what_was_put_away_stays_so_after_another_question() {
+        let (work, asks) = (Program::new("away"), Program::new("later"));
+        let busy =
+            Page { busy: true, yes: String::new(), no: String::new(), ..question(Way::Facts, Vec::new()) };
+        let (mut shell, mut ctx) = open(busy, &work);
+        shell.open = None;
+        shell.follow_pages();
+        shell.add_page(question(Way::Facts, Vec::new()), asks.place.clone());
+        shell.follow_pages();
+        assert_eq!(shell.open, Some(View::Page));
+        press(&mut shell, &mut ctx, &[Key::Enter]);
+        assert_eq!(asks.hears().as_deref(), Some("button\tyes\n"));
+        shell.follow_pages();
+        assert_eq!((shell.open, shell.pages.all.len(), work.hears()), (None, 1, None));
     }
 }
