@@ -98,7 +98,7 @@ dpkg --install /work/plumora.deb >> /work/log 2>&1 || { tail -n 30 /work/log; ex
 shot with
 dpkg --listfiles plumora | sed 's/^/./' > /work/owned
 /usr/lib/plumora/labwc/bin/labwc --version
-! ldd /usr/lib/plumora/labwc/bin/labwc /usr/bin/plumora | grep 'not found'
+if ldd /usr/lib/plumora/labwc/bin/labwc /usr/bin/plumora | grep 'not found'; then exit 1; fi
 
 # The tools of the command work without the rest of Undora OS, and what needs it says so: see docs/plumora.md.
 [ "$(undora fix-layout 'l;ylfu')" = 'สวัสดี' ]
