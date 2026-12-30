@@ -268,9 +268,9 @@ pub fn clipboard() -> Result<String, String> {
 const EXTRAS: [(&str, &str); 13] = [
     ("wine", "Wine"),
     ("wine32", "Wine"),
-    ("ja", "Mozc"),
-    ("ko", "Hangul"),
-    ("zh", "Pinyin"),
+    ("ja", "日本語"),
+    ("ko", "한국어"),
+    ("zh", "中文"),
     ("orca", "Orca"),
     // These have the name of their program, for `need`.
     ("blueman-manager", "Blueman"),
@@ -288,6 +288,8 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
     match (name, family) {
         ("wine", Family::Debian) => return vec!["wine", "wine64"],
         ("wine32", Family::Debian) => return vec!["wine", "wine64", "wine32:i386"],
+        // That of Leap has both parts in one.
+        ("wine32", Family::Suse) if distro::leap().is_some() => return vec!["wine"],
         ("wine32", Family::Suse) => return vec!["wine", "wine-32bit"],
         ("wine" | "wine32", _) => return vec!["wine"],
         // Orca alone has no voice: that is only recommended, and those are not installed here.
@@ -308,6 +310,7 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         _ => {}
     }
     let typing = match name {
+        "ja" if japanese() == "anthy" => "fcitx5-anthy",
         "ja" => "fcitx5-mozc",
         "ko" => "fcitx5-hangul",
         _ => "fcitx5-chinese-addons",
@@ -318,6 +321,11 @@ fn packages(name: &str, family: Family) -> Vec<&'static str> {
         Family::Suse => ["fcitx5-gtk3", "fcitx5-qt6"],
     };
     [&["fcitx5", typing][..], &toolkits].concat()
+}
+
+/// What writes Japanese. Leap 16.0 has no Mozc for fcitx5.
+fn japanese() -> &'static str {
+    if distro::leap().as_deref() == Some("16.0") { "anthy" } else { "mozc" }
 }
 
 fn known_family() -> Result<Family, String> {
@@ -434,7 +442,7 @@ fn needs_32_bit(start: &[u8]) -> bool {
 /// Offers what is needed to type in a language that a keyboard alone cannot write.
 pub fn input(language: &str) -> Result<String, String> {
     let (method, name) = match language {
-        "ja" => ("mozc", "日本語"),
+        "ja" => (japanese(), "日本語"),
         "ko" => ("hangul", "한국어"),
         "zh" => ("pinyin", "中文"),
         _ => return Ok(String::new()),
