@@ -157,7 +157,7 @@ impl Shell {
         self.write(ui, title, self.say(Word::RunCommand), bold, color);
 
         let field = rect(area.min.x, area.min.y + HEAD, area.width(), ui.ctx.theme.control_height + 26.0);
-        let entered = ui.ctx.input.take_key(Key::Enter);
+        let entered = take_enter(ui, self.runner.field);
         let in_terminal = ui.ctx.input.modifiers.ctrl;
         let field = ui.at(Id::new("line"), field, |ui| self.run_field(ui)).inner;
         if entered {
@@ -256,9 +256,7 @@ impl Shell {
     fn run_field(&mut self, ui: &mut Ui) -> Response {
         let name = self.say(Word::RunCommand);
         let id = ui.id().with(("field", name));
-        if self.runner.field.is_none() || !ui.ctx.input.text.is_empty() {
-            ui.ctx.set_focus(Some(id));
-        }
+        keep_typing(ui, self.runner.field, id);
         if ui.ctx.focus() == Some(id) || self.runner.field.is_none() {
             for (key, is_down) in [(Key::Up, false), (Key::Down, true)] {
                 while ui.ctx.input.take_key(key) {
@@ -425,5 +423,20 @@ mod tests {
         shell.runner.step(true);
         let parts = told::tests::go_through(&mut shell, View::Run);
         assert!(parts.iter().any(|part| part.is_at && part.node.name == "mv a"), "{parts:?}");
+    }
+
+    #[test]
+    fn enter_and_space_press_what_the_tab_key_has_reached() {
+        use crate::shell::tests::frame;
+        for keys in [vec![Event::Key(Key::Enter)], vec![Event::Key(Key::Space), Event::Text(" ".into())]] {
+            let mut shell = Shell { open: Some(View::Run), ..Default::default() };
+            shell.runner = runner("m", 0, &[], &["mv a"]);
+            let mut ctx = Context::default();
+            frame(&mut shell, &mut ctx, View::Run, Vec::new());
+            // From the field to the first line of the list.
+            frame(&mut shell, &mut ctx, View::Run, vec![Event::Key(Key::Tab)]);
+            frame(&mut shell, &mut ctx, View::Run, keys);
+            assert_eq!((shell.runner.text.as_str(), shell.worker.is_busy("run")), ("mv a", false));
+        }
     }
 }

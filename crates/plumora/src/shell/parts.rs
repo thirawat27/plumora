@@ -1,6 +1,7 @@
 //! The small parts from which the views are drawn.
 
 use super::*;
+use alovira::input::Key;
 use std::borrow::Cow;
 
 /// So much smaller a line may become before it is cut.
@@ -76,7 +77,45 @@ pub(super) fn show_letters(ui: &mut Ui, place: Rect, letters: &str, ground: Colo
     draw_text(ui, place, letters, TextStyle::new(size).weight(Weight::Bold).max_lines(1), color, 0.5);
 }
 
-/// A picture from a file. It is read once for each view, because each has its own memory.
+/// Letters come back to a field from everywhere. It has the keyboard before it is there for the first time, because
+/// somebody may have typed already.
+pub(super) fn keep_typing(ui: &mut Ui, field: Option<Id>, id: Id) {
+    // Space presses the button that the Tab key has reached.
+    let is_press = ui.ctx.input.text == " " && is_at_button(ui, id);
+    if field.is_none() || !ui.ctx.input.text.is_empty() && !is_press {
+        ui.ctx.set_focus(Some(id));
+    }
+}
+
+/// Whether Enter is for the field and its list. It also presses the button that the Tab key has reached.
+pub(super) fn take_enter(ui: &mut Ui, field: Option<Id>) -> bool {
+    !field.is_some_and(|field| is_at_button(ui, field)) && ui.ctx.input.take_key(Key::Enter)
+}
+
+/// Whether the Tab key has gone on from a field to something else.
+fn is_at_button(ui: &Ui, field: Id) -> bool {
+    ui.ctx.focus().is_some_and(|focus| focus != field && ui.ctx.shows_focus(focus))
+}
+
+/// So many pictures from files a view keeps: more than any shows at once.
+const PICTURES: usize = 200;
+
+/// The pictures of a view by their files, with when each was needed last.
+type Pictures = Rc<RefCell<HashMap<PathBuf, (Option<ImageId>, u64)>>>;
+
+/// The list of the pictures of a view. It is asked for with every frame: what nobody asks for is forgotten after some
+/// minutes, and the pictures would stay in the memory of the graphics card without it.
+pub(super) fn hold_pictures(ui: &mut Ui) -> Pictures {
+    let id = Id::new("pictures");
+    ui.ctx.try_get(id).unwrap_or_else(|| {
+        let new = Pictures::default();
+        ui.ctx.set(id, new.clone());
+        new
+    })
+}
+
+/// A picture from a file. It is read once for each view, because each has its own memory. The covers of music and the
+/// pictures of messages are always others, so that the one goes that was not needed for the longest time.
 pub fn picture(ui: &mut Ui, path: &Path) -> Option<ImageId> {
     let id = Id::new("picture").with(path);
     if let Some(known) = ui.ctx.get::<Option<Option<ImageId>>>(id) {

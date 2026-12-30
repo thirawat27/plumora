@@ -3,7 +3,7 @@
 use super::*;
 use crate::clips::{self, Clip, Place, What};
 use crate::notices::Small;
-use alovira::input::{Event, Key};
+use alovira::input::Key;
 
 pub(super) const SIZE: (f32, f32) = (480.0, 540.0);
 const HEAD: f32 = 34.0;
@@ -117,16 +117,12 @@ impl Shell {
         self.label(ui, title, self.say(Word::Copied), bold, color);
 
         let field = rect(area.min.x, area.min.y + HEAD, area.width(), ui.ctx.theme.control_height + 4.0);
-        let entered = ui.ctx.input.take_key(Key::Enter);
+        let entered = take_enter(ui, self.clips.field);
         let field = ui.at(Id::new("clip-search"), field, |ui| self.clip_field(ui)).inner;
         let found = self.clips.found();
         let mut chosen = None;
-        // Enter also presses the button that the Tab key has reached.
-        if entered && ui.ctx.focus() == Some(field.id) {
+        if entered {
             chosen = found.get(self.clips.marked).cloned().map(|clip| (clip, Deed::Copy));
-        } else if entered {
-            let time = ui.ctx.time();
-            ui.ctx.input.apply(&Event::Key(Key::Enter), time);
         }
 
         let has_foot = self.clips.all.iter().any(|clip| !clip.is_kept());
@@ -151,9 +147,7 @@ impl Shell {
     fn clip_field(&mut self, ui: &mut Ui) -> Response {
         let name = self.say(Word::Find);
         let id = ui.id().with(("field", name));
-        if self.clips.field.is_none() || !ui.ctx.input.text.is_empty() {
-            ui.ctx.set_focus(Some(id));
-        }
+        keep_typing(ui, self.clips.field, id);
         if self.clips.field.is_none() || ui.ctx.focus() == Some(id) {
             let count = self.clips.found().len();
             for (key, by) in [(Key::Up, -1), (Key::Down, 1), (Key::PageUp, -6), (Key::PageDown, 6)] {
@@ -314,6 +308,7 @@ mod tests {
         Clip { place: Place::Lately(format!("{number}\t{text}")), what: What::Text(text.to_string()) }
     }
 
+    use alovira::input::Event;
     fn shell() -> Shell {
         let mut shell = told::tests::desktop();
         shell.open = Some(View::Clips);
@@ -373,3 +368,16 @@ mod tests {
         assert!(told::tests::has(&parts, Role::Button, "Remember what was copied"), "{parts:?}");
     }
 }
+
+    #[test]
+    fn space_presses_what_the_tab_key_has_reached() {
+        let mut shell = shell();
+        let mut ctx = Context::default();
+        super::super::tests::frame(&mut shell, &mut ctx, View::Clips, Vec::new());
+        super::super::tests::frame(&mut shell, &mut ctx, View::Clips, vec![Event::Key(Key::Tab)]);
+        assert!(ctx.focus() != shell.clips.field);
+        let space = vec![Event::Key(Key::Space), Event::Text(" ".into())];
+        super::super::tests::frame(&mut shell, &mut ctx, View::Clips, space);
+        // It was copied, and nothing was typed.
+        assert_eq!((shell.clips.search.as_str(), shell.open), ("", None));
+    }
