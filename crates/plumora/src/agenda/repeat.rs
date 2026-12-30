@@ -91,6 +91,15 @@ impl Rule {
                 _ => return None,
             }
         }
+        // Whatever comes again and again is the same day, and would only be looked for once more.
+        rule.weekdays.sort_unstable();
+        rule.weekdays.dedup();
+        rule.months.sort_unstable();
+        rule.months.dedup();
+        for numbers in [&mut rule.month_days, &mut rule.places] {
+            numbers.sort_unstable();
+            numbers.dedup();
+        }
         has_every.then_some(rule)
     }
 
@@ -251,14 +260,15 @@ impl Rule {
     /// The weekdays of the rule in a month or a year.
     fn weekdays_in(&self, begin: i64, end: i64) -> Vec<i64> {
         let mut days = Vec::new();
+        let start = Now::at(begin * DAY).weekday() as i64;
         for (which, name) in &self.weekdays {
-            let ahead = (name - Now::at(begin * DAY).weekday() as i64).rem_euclid(7);
-            let all: Vec<i64> = (begin + ahead..end).step_by(7).collect();
+            let first = begin + (name - start).rem_euclid(7);
             match *which {
-                0 => days.extend(all),
+                0 => days.extend((first..end).step_by(7)),
                 which => {
-                    let place = if which < 0 { all.len() as i64 + which } else { which - 1 };
-                    days.extend(usize::try_from(place).ok().and_then(|place| all.get(place)));
+                    let count = (end - first + 6).div_euclid(7);
+                    let place = if which < 0 { count + which } else { which - 1 };
+                    days.extend((0..count).contains(&place).then_some(first + 7 * place));
                 }
             }
         }
@@ -383,5 +393,20 @@ mod tests {
         ] {
             assert_eq!(Rule::read(odd), None, "{odd}");
         }
+    }
+
+    #[test]
+    fn a_word_that_comes_again_and_again_counts_once() {
+        let since = std::time::Instant::now();
+        let many = |word: &str| vec![word; 400].join(",");
+        let rule = format!("FREQ=YEARLY;COUNT=99999999;BYMONTH={};BYDAY={}", many("1"), many("MO"));
+        let whole = days(&rule, (1, 1, 1), (2026, 1, 1), (2027, 1, 1));
+        assert_eq!(whole, days("FREQ=YEARLY;BYMONTH=1;BYDAY=MO", (1, 1, 1), (2026, 1, 1), (2027, 1, 1)));
+        // Every one of them is another one here.
+        let each: Vec<String> = (1..=53).flat_map(|n| WEEKDAYS.map(|day| format!("{n}{day}"))).collect();
+        let rule =
+            format!("FREQ=YEARLY;COUNT=99999999;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYDAY={}", each.join(","));
+        assert_eq!(days(&rule, (1, 1, 1), (2026, 1, 1), (2027, 1, 1)).len(), 365);
+        assert!(since.elapsed().as_secs() < 40, "{:?}", since.elapsed());
     }
 }
