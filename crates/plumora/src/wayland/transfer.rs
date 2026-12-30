@@ -261,7 +261,6 @@ impl Desktop {
         self.transfer.drag = Some(Drag { source, picture: Some(picture), keys, files });
     }
 
-
     fn end_drag(&mut self) {
         self.forget_drag();
         self.carry(None);

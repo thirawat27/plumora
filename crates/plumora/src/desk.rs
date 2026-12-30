@@ -169,7 +169,7 @@ fn named_folder(text: &str, name: &str, usual: &str, home: &Path) -> Option<Path
 /// Everything that stands on the desktop, in the order in which it takes its places. `again` is called when
 /// something answers that had not answered in time.
 pub fn read(languages: &[&str], wanted: &Wanted, again: &silent::Again) -> Vec<Item> {
-    let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
+    let home = folders::home().unwrap_or_default();
     let trash = if files::has_trash() { "user-trash-full" } else { "user-trash" };
     let places: [(bool, &str, PathBuf, Kind, &[&str]); 4] = [
         (wanted.computer, "/computer", "computer:///".into(), Kind::Computer, &["computer"]),
@@ -513,27 +513,25 @@ pub fn written(path: &Path) -> String {
 
 /// Asks the file manager for something that it has a window for.
 fn ask_manager(method: &str, arguments: &[&str]) {
-    let method = format!("org.xfce.FileManager.{method}");
     let mut words = vec!["gdbus", "call", "--session", "--dest", "org.xfce.FileManager"];
-    words.extend(["--object-path", "/org/xfce/FileManager", "--method", &method]);
+    words.extend(["--object-path", "/org/xfce/FileManager", "--method", method]);
     words.extend(arguments);
     apps::start(&words.into_iter().map(str::to_string).collect::<Vec<_>>());
 }
 
 pub fn show_properties(path: &Path) {
-    ask_manager("DisplayFileProperties", &[&address_of(path), "", ""]);
+    ask_manager("org.xfce.FileManager.DisplayFileProperties", &[&address_of(path), "", ""]);
 }
 
 /// Asks with which program a file is opened.
 pub fn choose_program(path: &Path) {
-    ask_manager("DisplayApplicationChooserDialog", &[&address_of(path), "true", "false", "", ""]);
+    let method = "org.xfce.FileManager.DisplayApplicationChooserDialog";
+    ask_manager(method, &[&address_of(path), "true", "false", "", ""]);
 }
 
 /// It asks before it does so.
 pub fn empty_trash() {
-    let words = ["gdbus", "call", "--session", "--dest", "org.xfce.FileManager", "--object-path"];
-    let more = ["/org/xfce/FileManager", "--method", "org.xfce.Trash.EmptyTrash", "", ""];
-    apps::start(&words.iter().chain(&more).map(|word| word.to_string()).collect::<Vec<_>>());
+    ask_manager("org.xfce.Trash.EmptyTrash", &["", ""]);
 }
 
 // ---- When it changes
