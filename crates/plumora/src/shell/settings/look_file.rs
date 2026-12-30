@@ -106,7 +106,7 @@ impl Shell {
 
     pub fn take_look(&mut self, file: &str) {
         let (now, file) = (self.style.clone(), PathBuf::from(file));
-        let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
+        let home = crate::folders::home().unwrap_or_default();
         let take = move || read(&file, &now, &home).map_err(|error| (file, error));
         self.worker.ask("look file", take, |shell, taken| match taken {
             Ok((style, dark, moves)) => {

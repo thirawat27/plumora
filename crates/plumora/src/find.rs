@@ -81,7 +81,7 @@ impl Files {
 
 /// The files with these letters in their name, for a program that ends then.
 pub fn named(wanted: &str, most: usize) -> Vec<PathBuf> {
-    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    let home = crate::folders::home().unwrap_or_default();
     let list = Arc::new(Mutex::new(walk(&home)));
     Files { list, ..Files::default() }.find(&wanted.trim().to_lowercase(), most)
 }

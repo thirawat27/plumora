@@ -81,7 +81,7 @@ impl Order {
                 _ => {}
             }
         }
-        let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+        let home = folders::home().unwrap_or_default();
         for (index, file) in self.files.iter().enumerate() {
             let name = file.file_name().ok_or_else(|| End::NoRoom("this file has no name".to_string()))?;
             let file = behind_links(file, &home)?;
