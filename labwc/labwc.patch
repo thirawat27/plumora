@@ -281,7 +281,7 @@ diff labwc-0.20.4.orig/include/theme.h labwc-0.20.4/include/theme.h
 diff labwc-0.20.4.orig/include/undora.h labwc-0.20.4/include/undora.h
 --- /dev/null
 +++ labwc-0.20.4/include/undora.h
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,100 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +#ifndef LABWC_UNDORA_H
 +#define LABWC_UNDORA_H
@@ -342,6 +342,8 @@ diff labwc-0.20.4.orig/include/undora.h labwc-0.20.4/include/undora.h
 + * if all screens change together.
 + */
 +bool undora_switch(struct workspace *target, bool update_focus);
++/* The same for this screen, wherever the pointer is */
++void undora_switch_on(struct output *output, struct workspace *target);
 +bool undora_activate(struct wlr_ext_workspace_handle_v1 *handle);
 +bool undora_is_shown(struct view *view);
 +/* It is on a workspace that no screen shows */
@@ -1650,7 +1652,7 @@ diff labwc-0.20.4.orig/src/output.c labwc-0.20.4/src/output.c
 diff labwc-0.20.4.orig/src/plumora.c labwc-0.20.4/src/plumora.c
 --- /dev/null
 +++ labwc-0.20.4/src/plumora.c
-@@ -0,0 +1,939 @@
+@@ -0,0 +1,944 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "plumora.h"
@@ -2056,7 +2058,12 @@ diff labwc-0.20.4.orig/src/plumora.c labwc-0.20.4/src/plumora.c
 +	}
 +	landed = true;
 +	swipe.from = swipe.to = NULL;
-+	workspaces_switch_to(to, /* update_focus */ true);
++	if (swipe.output && swipe.output != output_nearest_to_cursor()) {
++		/* The pointer has gone to another screen since then */
++		undora_switch_on(swipe.output, to);
++	} else {
++		workspaces_switch_to(to, /* update_focus */ true);
++	}
 +	place_all();
 +	landed = false;
 +}
@@ -2839,7 +2846,7 @@ diff labwc-0.20.4.orig/src/theme.c labwc-0.20.4/src/theme.c
 diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 --- /dev/null
 +++ labwc-0.20.4/src/undora.c
-@@ -0,0 +1,1517 @@
+@@ -0,0 +1,1554 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +#define _POSIX_C_SOURCE 200809L
 +#include "undora.h"
@@ -3200,6 +3207,14 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +			|| !wlr_scene_node_coords(node, &x, &y)) {
 +		return;
 +	}
++	/* While all screens are dark, nothing else takes the old ones away */
++	int64_t now = now_ms();
++	struct ghost *old, *next;
++	wl_list_for_each_safe(old, next, &ghosts, link) {
++		if (now - old->born > VANISH) {
++			wlr_scene_node_destroy(&old->tree->node);
++		}
++	}
 +	struct wlr_scene_tree *tree = wlr_scene_tree_create(node->parent);
 +	if (!tree) {
 +		return;
@@ -3213,7 +3228,7 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +
 +	struct ghost *ghost = znew(*ghost);
 +	ghost->tree = tree;
-+	ghost->born = now_ms();
++	ghost->born = now;
 +	ghost->y = node->y;
 +	ghost->opacity = view->undora.opacity;
 +	ghost->destroy.notify = handle_ghost_destroy;
@@ -3478,6 +3493,12 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +	return true;
 +}
 +
++void
++undora_switch_on(struct output *output, struct workspace *target)
++{
++	switch_on(output, target, /* update_focus */ true);
++}
++
 +struct workspace *
 +undora_workspace_with(struct wlr_ext_workspace_handle_v1 *handle)
 +{
@@ -3604,6 +3625,7 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +		}
 +	}
 +	if (rc.undora_screens && server.workspaces.current == workspace) {
++		wlr_ext_workspace_handle_v1_set_active(heir->ext_workspace, true);
 +		server.workspaces.current = heir;
 +	}
 +	struct view *view;
@@ -3854,6 +3876,27 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +	}
 +}
 +
++/* One that is only dark to save power still is */
++static bool
++is_in_use(struct output *output)
++{
++	return wlr_output_layout_get(server.output_layout, output->wlr_output);
++}
++
++/* A screen can also be switched off by the settings, and nobody could use one that stands still alone */
++static void
++look_after_stage(void)
++{
++	struct output *output;
++	bool has_another = false;
++	wl_list_for_each(output, &server.outputs, link) {
++		has_another |= output != stage && is_in_use(output);
++	}
++	if (stage && !(has_another && is_in_use(stage))) {
++		undora_leave_stage();
++	}
++}
++
 +/* ---- Windows that arrange themselves ---- */
 +
 +static bool
@@ -4074,6 +4117,7 @@ diff labwc-0.20.4.orig/src/undora.c labwc-0.20.4/src/undora.c
 +handle_arrange(void *data)
 +{
 +	arranging = NULL;
++	look_after_stage();
 +	if (rc.undora_screens) {
 +		tell_spaces();
 +		undora_pointer_moved();
