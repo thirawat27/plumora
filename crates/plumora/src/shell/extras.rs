@@ -75,7 +75,7 @@ pub struct Extras {
     /// Those whose files are about to go.
     leaving: BTreeSet<String>,
     /// A word for one that is not known yet: whether it goes on, or away. It can have come a moment ago.
-    wished: Option<(String, Option<bool>)>,
+    wished: BTreeMap<String, Option<bool>>,
     pub(super) popup: Option<Popup>,
     /// Where it was opened, and whether the last look has seen it.
     pub(super) at: Vec2,
@@ -178,11 +178,12 @@ impl Shell {
         all.retain(|one| one.is_ours || !self.extras.leaving.contains(&one.id));
         let before = std::mem::replace(&mut self.extras.all, all);
         self.follow_installed(&before);
-        let Some((id, wish)) = self.extras.wished.take() else { return };
-        match wish {
-            Some(on) if self.extra(&id).is_some() => self.wish_extra(&id, on),
-            None if self.has_extra(&id) => self.remove_extra(&id),
-            _ => {}
+        for (id, wish) in std::mem::take(&mut self.extras.wished) {
+            match wish {
+                Some(on) if self.extra(&id).is_some() => self.wish_extra(&id, on),
+                None if self.has_extra(&id) => self.remove_extra(&id),
+                _ => {}
+            }
         }
     }
 
@@ -265,7 +266,7 @@ impl Shell {
     pub fn wish_extra(&mut self, id: &str, on: bool) {
         if self.extra(id).is_none() {
             // Whoever sends this has looked at the files, which are there before they are known here.
-            self.extras.wished = Some((id.to_string(), Some(on)));
+            self.extras.wished.insert(id.to_string(), Some(on));
             return self.read_extras();
         }
         if self.is_extra_on(id) != on {
@@ -284,7 +285,7 @@ impl Shell {
 
     pub fn remove_extra(&mut self, id: &str) {
         if !self.has_extra(id) {
-            self.extras.wished = Some((id.to_string(), None));
+            self.extras.wished.insert(id.to_string(), None);
             return self.read_extras();
         }
         if self.extras.all.iter().all(|one| one.id != id || one.is_ours) {

@@ -401,3 +401,16 @@ fn one_that_was_removed_does_not_come_back_before_its_files_are_gone() {
     shell.take_installed(all);
     assert!(shell.extras.all.is_empty());
 }
+
+#[test]
+fn words_for_two_that_have_just_come_both_count() {
+    let other = "org.example.other";
+    let mut shell = shell("", vec![Right::Search]);
+    let mut there = std::mem::take(&mut shell.extras.all);
+    let second = there[0].clone();
+    there.push(Installed { id: other.to_string(), ..second });
+    shell.remove_extra(ID);
+    shell.remove_extra(other);
+    shell.take_installed(there);
+    assert!(shell.extras.all.is_empty());
+}
