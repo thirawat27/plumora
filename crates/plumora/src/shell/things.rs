@@ -22,6 +22,8 @@ const REACH: f32 = 6.0;
 const CORNERS: f32 = 18.0;
 /// So long after the last letter a note is written.
 const REST: Duration = Duration::from_millis(800);
+/// So long after nobody told of the players any more they are asked to do so again.
+const PLAYERS_AGAIN: Duration = Duration::from_secs(30);
 /// The longest note, in letters.
 const LONGEST: usize = 20_000;
 
@@ -317,10 +319,10 @@ impl Shell {
         self.things.notes.remove(&id);
         self.things.photos.remove(&id);
         self.things.page.take_if(|page| *page == Open::One(id));
-        self.keep_things();
-    }
         // The next one can get the same number.
         self.things.named = Default::default();
+        self.keep_things();
+    }
 
     /// An extension was removed, and with it goes what it has shown.
     pub(super) fn forget_things_of(&mut self, extension: &str) {
@@ -666,6 +668,9 @@ impl Shell {
             if let Err(error) = media::hear_changes(&|| _ = teller.tell(Shell::ask_players)) {
                 eprintln!("the players: {error}");
             }
+            // Whoever shows them asks for it again then.
+            std::thread::sleep(PLAYERS_AGAIN);
+            teller.tell(|shell| shell.things.hears_players = false);
         });
     }
 
