@@ -299,36 +299,7 @@ impl Shell {
                     self.later(settings::Act::DeskClock);
                 }
             }
-            Kind::Clock { zone, name, hands } => {
-                let row = column.row(ui, ROW);
-                let now = if zone.is_empty() {
-                    self.say(Word::Automatic).to_string()
-                } else {
-                    things::name_of_zone(zone)
-                };
-                if self.way_row(ui, row, "zone", &Sign::None, (self.say(Word::TimeZone), "", &now)) {
-                    self.things.page = Some(Open::Zones(id));
-                }
-                if self.things.named.0 != id {
-                    self.things.named = (id, name.clone());
-                }
-                let mut typed = std::mem::take(&mut self.things.named.1);
-                let row = column.row(ui, ROW);
-                let hint = things::name_of_zone(zone);
-                if self.field_row(ui, row, ("name", id), self.say(Word::SortName), &hint, &mut typed) {
-                    let new: String = typed.chars().filter(|letter| !letter.is_control()).take(40).collect();
-                    self.change_thing(id, |thing| {
-                        if let Kind::Clock { name, .. } = &mut thing.kind {
-                            *name = new;
-                        }
-                    });
-                }
-                self.things.named.1 = typed;
-                let row = column.row(ui, ROW);
-                if self.switch_row(ui, row, "hands", &Sign::None, (self.say(Word::WithHands), "", *hands)) {
-                    self.turn_hands(id);
-                }
-            }
+            Kind::Clock { zone, name, hands } => self.clock_rows(ui, column, id, (zone, name, *hands)),
             Kind::Photo(_) => {
                 let row = column.row(ui, ROW);
                 if self.deed_row(ui, row, "picture", icons::PHOTO, self.say(Word::OwnPicture)) {
@@ -370,6 +341,40 @@ impl Shell {
             let quiet = ui.surface.secondary();
             // Whoever wants to keep one finds it there.
             column.text(self, ui, &folder.join(format!("{name}.txt")).to_string_lossy(), quiet);
+        }
+    }
+
+    /// Where the time of a clock comes from, what it is called, and whether it has hands.
+    fn clock_rows(
+        &mut self,
+        ui: &mut Ui,
+        column: &mut Column,
+        id: u32,
+        (zone, name, hands): (&str, &str, bool),
+    ) {
+        let row = column.row(ui, ROW);
+        let own = things::name_of_zone(zone);
+        let now = if zone.is_empty() { self.say(Word::Automatic).to_string() } else { own.clone() };
+        if self.way_row(ui, row, "zone", &Sign::None, (self.say(Word::TimeZone), "", &now)) {
+            self.things.page = Some(Open::Zones(id));
+        }
+        if self.things.named.0 != id {
+            self.things.named = (id, name.to_string());
+        }
+        let mut typed = std::mem::take(&mut self.things.named.1);
+        let row = column.row(ui, ROW);
+        if self.field_row(ui, row, ("name", id), self.say(Word::SortName), &own, &mut typed) {
+            let new: String = typed.chars().filter(|letter| !letter.is_control()).take(40).collect();
+            self.change_thing(id, |thing| {
+                if let Kind::Clock { name, .. } = &mut thing.kind {
+                    *name = new;
+                }
+            });
+        }
+        self.things.named.1 = typed;
+        let row = column.row(ui, ROW);
+        if self.switch_row(ui, row, "hands", &Sign::None, (self.say(Word::WithHands), "", hands)) {
+            self.turn_hands(id);
         }
     }
 
