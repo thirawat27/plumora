@@ -129,14 +129,23 @@ made='^/usr/share/(plumora/zenity(/.*)?|plumora/lock-words|plumora|locale/[^ ]*(
 for shot in before with after; do grep -Ev "$caches" "/tmp/$shot" > "/tmp/$shot.lines"; done
 LC_ALL=C comm -23 /tmp/before.lines /tmp/with.lines | complain "Plumora changes or removes files that were there"
 LC_ALL=C comm -13 /tmp/before.lines /tmp/with.lines > /tmp/new
-grep '^/etc/' /tmp/new | grep -Ev '^/etc/xdg/(plumora|mako|fuzzel)[/ ]' | complain "it puts files into /etc that others read" || true
+grep '^/etc/' /tmp/new | grep -Ev '^/etc/xdg/(plumora|mako)[/ ]' | complain "it puts files into /etc that others read" || true
 grep -Ev "$made" /tmp/new | cut -d ' ' -f 1 | grep -vxFf /tmp/owned | complain "the package does not know these files" || true
 diff /tmp/before.lines /tmp/after.lines | complain "after its removal this is different" || true
 
 # What the desktop offers to install later, by the names that this distribution has for it.
 quiet add "$package"
-for set in ja ko zh wine32; do undora add "$set" > "$log" 2>&1 || fail "undora add $set: $(tail -n 5 "$log")"; done
-command -v wine > /dev/null || fail "there is no wine after undora add wine32"
+# Wine is for computers with an Intel or AMD processor.
+wine=$([ "$(uname -m)" != x86_64 ] || echo wine32)
+for set in ja ko zh $wine blueman-manager system-config-printer gnome-software pavucontrol nm-connection-editor \
+    xfce4-taskmanager kdeconnect-app; do
+    undora add "$set" > "$log" 2>&1 || fail "undora add $set: $(tail -n 5 "$log")"
+done
+for program in blueman-manager system-config-printer gnome-software pavucontrol nm-connection-editor xfce4-taskmanager \
+    kdeconnect-app; do
+    command -v $program > /dev/null || fail "there is no $program after undora add $program"
+done
+[ -z "$wine" ] || command -v wine > /dev/null || fail "there is no wine after undora add wine32"
 command -v fcitx5 > /dev/null || fail "there is no fcitx5 after undora add ja"
 [ ! -e /tmp/failed ] || exit 1
 echo "Plumora brings $(wc -l < /tmp/new) files and folders, changes no other, and leaves nothing behind"

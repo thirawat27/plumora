@@ -4,23 +4,35 @@
 #   docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora
 #       the desktop, at http://localhost:6080. It gets the size of the page. For another language add for example
 #       -e LANG=th_TH.UTF-8. What is done in it is gone at the end.
-#   docker run --rm ghcr.io/thirawat27/plumora package <debian | ubuntu | arch | fedora | opensuse> > <new file>
-#       the package with which Plumora is installed on a computer. Without a name it lists the files.
+#   docker run --rm ghcr.io/thirawat27/plumora package <name> > <new file>
+#       the package with which Plumora is installed on a computer: debian, debian-testing, ubuntu26.04, ubuntu26.10, arch,
+#       fedora44, fedora45, tumbleweed, leap16.0 or leap16.1. Without a name it lists the files.
 set -eu
 help() { sed -n '2,/^set/s/^# \{0,1\}//p' "$0"; }
 
 package() {
+    # For a computer of the same kind as this one.
+    deb=$(dpkg --print-architecture)
+    rpm=$([ "$deb" != arm64 ] && echo x86_64 || echo aarch64)
     case ${1:-} in
     "") ls -1 /packages; return ;;
-    debian) file=$(ls /packages/plumora_*_"$(dpkg --print-architecture)".deb | grep -v -- -ubuntu) ;;
-    ubuntu) file=$(ls /packages/*-ubuntu*.deb) ;;
-    arch) file=$(ls /packages/*.pkg.tar.zst) ;;
-    fedora) file=$(ls /packages/*.fc*.rpm) ;;
-    opensuse) file=$(ls /packages/*.tw.*.rpm) ;;
+    debian) end="_$deb.deb" ;;
+    debian-testing) end="-forky_$deb.deb" ;;
+    ubuntu | ubuntu26.04) end="-ubuntu26.04_$deb.deb" ;;
+    ubuntu26.10) end="-ubuntu26.10_$deb.deb" ;;
+    arch) end='-x86_64.pkg.tar.zst' ;;
+    fedora | fedora44) end=".fc44.$rpm.rpm" ;;
+    fedora45) end=".fc45.$rpm.rpm" ;;
+    opensuse | tumbleweed) end=".tw.$rpm.rpm" ;;
+    leap16.0) end=".lp160.$rpm.rpm" ;;
+    leap16.1) end=".lp161.$rpm.rpm" ;;
     *) echo "There is no package for $1. These are there:" >&2; ls -1 /packages >&2; exit 1 ;;
     esac
-    [ ! -t 1 ] || { echo "Put it into a file: package $1 > ${file##*/}" >&2; exit 1; }
-    cat "$file"
+    # That of Debian 13 has no name in it.
+    file=$(ls -1 /packages | grep -- "$end\$" | { if [ "$1" = debian ]; then grep -vE -- '-(ubuntu|forky)'; else cat; fi; }) || true
+    [ -n "$file" ] || { echo "The package for $1 is not in here. These are:" >&2; ls -1 /packages >&2; exit 1; }
+    [ ! -t 1 ] || { echo "Put it into a file: package $1 > $file" >&2; exit 1; }
+    cat "/packages/$file"
 }
 
 try() {

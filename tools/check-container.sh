@@ -11,7 +11,7 @@ inside() { docker exec --env WAYLAND_DISPLAY=wayland-0 $name sh -c 'export XDG_R
 
 # The packages come out as they went in.
 docker run --rm "$image" package | grep -q '^plumora'
-for distribution in debian ubuntu arch fedora opensuse; do
+for distribution in debian debian-testing ubuntu ubuntu26.10 arch fedora fedora45 opensuse leap16.0 leap16.1; do
     docker run --rm "$image" package $distribution > "$pictures/package"
     [ "$(wc -c < "$pictures/package")" -gt 5000000 ] || fail "the package for $distribution is too small"
 done

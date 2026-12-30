@@ -27,6 +27,21 @@ only() { # what the name looks like
     cp "$packages/$file" "$place/"
 }
 
+# A release from before a system had a package has no file for it, and then there is no source either.
+if_there() { # the command and its name of the source, then what the names look like
+    command=$1 name=$2
+    shift 2
+    for wanted; do
+        shift
+        if printf "%s\n" "$packages"/* | sed 's|.*/||' | grep -qx "$wanted"; then
+            set -- "$@" "$wanted"
+        else
+            echo "make-sources: there is no $wanted for $name" >&2
+        fi
+    done
+    [ $# -eq 0 ] || "$command" "$name" "$@"
+}
+
 gpg --batch --armor --export "$key" > "$folder/plumora.asc"
 gpg --batch --export "$key" > "$folder/plumora.gpg"
 
@@ -65,28 +80,35 @@ Signed-By: /usr/share/keyrings/plumora.gpg
 END
 }
 apt_source trixie 'plumora_[0-9.]*_amd64\.deb' 'plumora_[0-9.]*_arm64\.deb'
-apt_source resolute 'plumora_[0-9.]*-ubuntu26\.04_amd64\.deb'
+for suite in resolute:ubuntu26\\.04 forky:forky stonking:ubuntu26\\.10; do
+    file="plumora_[0-9.]*-${suite#*:}"
+    if_there apt_source "${suite%:*}" "${file}_amd64\\.deb" "${file}_arm64\\.deb"
+done
 
 # dnf and zypper. The packages have no mark of their own: the signed list has the sum of each.
-rpm_source() { # the name, what the file looks like
-    place=$folder/rpm/$1
+rpm_source() { # the name, what the files look like: one for each kind of computer
+    system=$1
+    shift
+    place=$folder/rpm/$system
     mkdir -p "$place"
-    only "$2"
+    for name; do only "$name"; done
     createrepo_c --quiet "$place"
     sign --armor --detach-sign --output "$place/repodata/repomd.xml.asc" "$place/repodata/repomd.xml"
     gpg --batch --armor --export "$key" > "$place/repodata/repomd.xml.key"
-    cat > "$folder/$1.repo" <<END
+    cat > "$folder/$system.repo" <<END
 [plumora]
 name=Plumora
-baseurl=$address/rpm/$1
+baseurl=$address/rpm/$system
 enabled=1
 gpgcheck=0
 repo_gpgcheck=1
 gpgkey=$address/plumora.asc
 END
 }
-rpm_source fedora44 'plumora-.*\.fc44\.x86_64\.rpm'
-rpm_source tumbleweed 'plumora-.*\.tw\.x86_64\.rpm'
+for system in fedora44:fc44 fedora45:fc45 tumbleweed:tw leap16.0:lp160 leap16.1:lp161; do
+    file="plumora-.*\\.${system#*:}"
+    if_there rpm_source "${system%:*}" "$file\\.x86_64\\.rpm" "$file\\.aarch64\\.rpm"
+done
 
 # pacman wants a mark for each package too.
 place=$folder/arch

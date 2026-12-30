@@ -181,7 +181,7 @@ LC_ALL=C comm -23 before.lines with.lines > gone
 complain "the desktop changes or removes files that were there" < gone
 LC_ALL=C comm -13 before.lines with.lines > new
 complain "it puts files into /etc that others read" <<END
-$(grep '^\./etc/' new | grep -Ev '^\./etc/xdg/(plumora|mako|fuzzel)[/ ]' || true)
+$(grep '^\./etc/' new | grep -Ev '^\./etc/xdg/(plumora|mako)[/ ]' || true)
 END
 complain "dpkg does not know these files" <<END
 $(grep -Ev "$made" new | cut -d ' ' -f 1 | grep -vxFf owned || true)
