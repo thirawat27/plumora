@@ -161,7 +161,7 @@ impl Shell {
                 let now = &own.hands.keys[index];
                 let none = Choice::new(self.name(Word::Nothing), now.is_empty());
                 std::iter::once(none)
-                    .chain(self.apps.iter().map(|app| program(app, app.id == *now)))
+                    .chain(self.nameable_apps().map(|app| program(app, app.id == *now)))
                     .collect()
             }
             Act::Opener(kind) => own.openers.get(kind).map_or(Vec::new(), |Doers { now, all }| {
@@ -195,7 +195,7 @@ impl Shell {
                         Choice::new(self.name(usual.word), *now == Reaction::Usual(index)).with(look, "")
                     });
                     let is_now = |app: &App| matches!(now, Reaction::Start(id) if *id == app.id);
-                    usual.chain(self.apps.iter().map(|app| program(app, is_now(app)))).collect()
+                    usual.chain(self.nameable_apps().map(|app| program(app, is_now(app)))).collect()
                 }
                 None => self.labels(act).into_iter().map(|(name, on)| Choice::new(name, on)).collect(),
             },

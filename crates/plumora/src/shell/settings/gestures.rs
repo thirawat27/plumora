@@ -70,7 +70,7 @@ impl Shell {
     pub(super) fn take_reaction(&mut self, act: Act, index: usize) {
         let new = match index.checked_sub(USUAL.len()) {
             None => Reaction::Usual(index),
-            Some(app) => match self.apps.get(app) {
+            Some(app) => match self.nameable_apps().nth(app) {
                 Some(app) => Reaction::Start(app.id.clone()),
                 None => return,
             },
@@ -156,5 +156,22 @@ mod tests {
         for act in [Act::Corner(3), Act::Gesture(GESTURES - 1), Act::TouchEdge(3)] {
             assert_eq!(shell.offers(act).len(), USUAL.len() + 1);
         }
+    }
+
+    #[test]
+    fn only_what_can_be_kept_is_offered() {
+        let app = |id: &str| {
+            let mut app = App::unknown(id, id, None);
+            app.id = id.to_string();
+            app
+        };
+        let apps = vec![app("wine-Programs-Note Pad"), app("foot")];
+        let mut shell = Shell { language: Language::new(0), apps, ..Default::default() };
+        assert_eq!(shell.offers(Act::Corner(0)).len(), USUAL.len() + 1);
+        shell.act(Act::Corner(0), USUAL.len());
+        assert_eq!(shell.style.corner_actions[0], Reaction::Start("foot".to_string()));
+        assert_eq!(shell.offers(Act::Key(1)).len(), 2);
+        shell.act(Act::Key(1), 1);
+        assert_eq!(shell.settings.hands.keys[1], "foot");
     }
 }

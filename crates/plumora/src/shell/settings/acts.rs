@@ -61,8 +61,10 @@ impl Shell {
                 self.ask_right(&["pkexec", "undora", "as-admin", "ai", way]);
             }
             Act::CopyConnection => {
-                run(&["sh", "-c", "exec wl-copy --type text/plain < /usr/share/undora/mcp.json"]);
-                self.settings.copied = true;
+                let copy = || {
+                    std::fs::read_to_string("/usr/share/undora/mcp.json").is_ok_and(|text| copy_text(&text))
+                };
+                self.worker.ask("connection", copy, |shell, done| shell.settings.copied = done);
             }
             Act::CopyReport => self.copy_report(),
             // Fewer rights need no password.
@@ -185,7 +187,7 @@ impl Shell {
             Act::Mirror => self.mirror(),
             Act::TouchScreen | Act::PenScreen => self.choose_screen(act, index),
             Act::Key(key) => {
-                let app = index.checked_sub(1).and_then(|index| self.apps.get(index));
+                let app = index.checked_sub(1).and_then(|index| self.nameable_apps().nth(index));
                 let id = app.map(|app| app.id.clone()).unwrap_or_default();
                 self.change_hands(|hands| hands.keys[key] = id);
             }

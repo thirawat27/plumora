@@ -779,6 +779,12 @@ impl Shell {
         self.apps.iter().find(|app| app.id == id).map_or(id, |app| &app.name).to_string()
     }
 
+    /// The programs that can belong to a key, a corner or a gesture. The others have a name that cannot stand in a
+    /// file of ours, such as one with a space, and would be forgotten.
+    pub(super) fn nameable_apps(&self) -> impl Iterator<Item = &App> {
+        self.apps.iter().filter(|app| crate::reactions::is_program(&app.id))
+    }
+
     fn name_of_list(&self, act: Act) -> String {
         if self.reaction_of(act).is_some() {
             return self.name_of_trigger(act);
@@ -880,6 +886,10 @@ impl Shell {
         self.take_style(Style::read());
         self.follow_hands(&Hands::read());
         self.set_dark(self.dark);
+        // The next change there writes down all of them, and would bring back the old ones.
+        if self.open == Some(View::Settings) {
+            self.read_settings();
+        }
     }
 
     /// Everything that it says, at once.
