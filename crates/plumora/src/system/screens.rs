@@ -190,7 +190,10 @@ fn as_kept(screens: &[Screen], text: &str) -> Option<Vec<Screen>> {
     new.sort_by_key(|screen| (!screen.on, screen.at));
     let mut before = screens.to_vec();
     before.sort_by_key(|screen| (!screen.on, screen.at));
-    (new != before).then_some(new)
+    // Only their order counts: where one begins depends on the others that are there, and on this alone nothing has to
+    // be done.
+    let is_same = |(new, before): (&Screen, &Screen)| Screen { at: before.at, ..new.clone() } == *before;
+    (!new.iter().zip(&before).all(is_same)).then_some(new)
 }
 
 /// Gives the screens what was chosen in an earlier session, or before they were unplugged.
@@ -290,6 +293,8 @@ mod tests {
         // Nothing to do, and nothing that anybody could see.
         assert_eq!(as_kept(&new, kept), None);
         assert_eq!(as_kept(&screens, ""), None);
+        // It stood beside another one, which is not there now.
+        assert_eq!(as_kept(&screens[..1], "Virtual-1 1366x768@75000 125 normal 1024 on\n"), None);
         let dark = as_kept(&screens[..1], "Virtual-1 - 100 normal 0 off\n").unwrap();
         assert!(dark[0].on);
         // Somebody works with the large screen alone, and pulls it out: it is gone, or still in the list.
