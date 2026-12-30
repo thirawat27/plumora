@@ -211,11 +211,7 @@ impl Shell {
             ui.spacing = 0.0;
             let scroll = Scroll::vertical().height(list.height()).fade(FADE, FADE);
             if has_moved {
-                let (top, now) = (LINE_HIGH * self.clips.marked as f32, scroll.offset(ui).y);
-                let wanted = now.min(top).max(top + LINE_HIGH - list.height());
-                if wanted != now {
-                    scroll.scroll_to(ui, vec2(0.0, wanted));
-                }
+                roll_to(ui, &scroll, list, LINE_HIGH * self.clips.marked as f32, LINE_HIGH);
             }
             let mut top = list.min.y;
             scroll.show_rows(ui, LINE_HIGH, found.len(), |ui, rows| {
@@ -280,18 +276,8 @@ impl Shell {
 
     /// Forgets all that was not marked to stay.
     fn clear_clips(&mut self, ui: &mut Ui, foot: Rect) {
-        let quiet = ui.surface.secondary();
-        let word = self.say(Word::ClearList);
-        let style = TextStyle::new(12.5).max_lines(1);
-        let wide = width_of(ui, word, &style, foot.width() - 60.0) + 48.0;
-        let place = self.turn(foot, rect(foot.max.x - wide, foot.min.y, wide, foot.height()));
-        let r = spot(ui, "forget", place, false);
-        let sign = self.turn(place, rect(place.min.x + 10.0, place.min.y, 18.0, place.height()));
-        ui.painter().icon(sign.center(), 16.0, icons::TRASH, quiet);
-        let text = self.turn(place, rect(place.min.x + 36.0, place.min.y, wide - 42.0, place.height()));
-        self.write(ui, text, word, style, quiet);
-        named(ui, &r, word);
-        if r.clicked {
+        let (is_asked, _) = self.clear_button(ui, foot, foot.width() - 60.0);
+        if is_asked {
             self.clips.all.retain(Clip::is_kept);
             let work = || _ = clips::forget(false).inspect_err(|error| eprintln!("the clipboard: {error}"));
             self.worker.change("clip deeds", work, |shell, ()| shell.read_clips());

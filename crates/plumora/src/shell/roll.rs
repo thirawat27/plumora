@@ -21,6 +21,15 @@ pub fn roll<R>(ui: &mut Ui, scroll: &Scroll, high: f32, content: impl FnOnce(&mu
     result
 }
 
+/// Rolls until the line that begins at `top` is seen, and no further.
+pub fn roll_to(ui: &mut Ui, scroll: &Scroll, view: Rect, top: f32, high: f32) {
+    let now = scroll.offset(ui).y;
+    let wanted = now.min(top).max(top + high - view.height());
+    if wanted != now {
+        scroll.scroll_to(ui, vec2(0.0, wanted));
+    }
+}
+
 /// The bar of what begins at `top` and is so high, of which only the view is seen.
 pub fn show_rest(ui: &mut Ui, view: Rect, top: f32, high: f32) {
     if let Some(bar) = rest(view, view.min.y - top, high) {

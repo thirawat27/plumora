@@ -104,7 +104,7 @@ use parts::*;
 pub use parts::{decode_png, draw_text, label, picture, read_png, spot, width_of, write};
 pub use peek::Peek;
 pub use roll::roll;
-use roll::{FADE, show_rest};
+use roll::{FADE, roll_to, show_rest};
 pub use run::COMPLETE;
 pub use settings::{Act, Page, is_still};
 pub use stage::send_messages_to;

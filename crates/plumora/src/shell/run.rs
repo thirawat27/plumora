@@ -179,17 +179,12 @@ impl Shell {
         ui.at(Id::new("lines"), list, |ui| {
             ui.spacing = 0.0;
             let scroll = Scroll::vertical().height(list.height()).fade(FADE, FADE);
-            let now = scroll.offset(ui).y;
-            let wanted = match self.runner.marked.filter(|_| has_moved) {
-                Some(index) => {
-                    let top = LINE_HIGH * index as f32;
-                    now.min(top).max(top + LINE_HIGH - list.height())
+            match self.runner.marked {
+                Some(index) if has_moved => {
+                    roll_to(ui, &scroll, list, LINE_HIGH * index as f32, LINE_HIGH);
                 }
-                None if self.runner.marked.is_none() => 0.0,
-                None => now,
-            };
-            if wanted != now {
-                scroll.scroll_to(ui, vec2(0.0, wanted));
+                Some(_) => {}
+                None => roll_to(ui, &scroll, list, 0.0, LINE_HIGH),
             }
             let mut top = list.min.y;
             scroll.show_rows(ui, LINE_HIGH, offers.len(), |ui, rows| {
@@ -228,18 +223,8 @@ impl Shell {
         let foot = rect(area.min.x, area.max.y - FOOT + 2.0, area.width(), FOOT - 2.0);
         let mut left = foot.width();
         if !self.runner.history.is_empty() {
-            let word = self.say(Word::ClearList);
-            let style = TextStyle::new(12.5).max_lines(1);
-            let wide = width_of(ui, word, &style, 220.0) + 48.0;
-            let place = self.turn(foot, rect(foot.max.x - wide, foot.min.y, wide, foot.height()));
-            let r = spot(ui, "forget", place, false);
-            let sign = self.turn(place, rect(place.min.x + 10.0, place.min.y, 18.0, place.height()));
-            ui.painter().icon(sign.center(), 16.0, icons::TRASH, quiet);
-            let text = self.turn(place, rect(place.min.x + 36.0, place.min.y, wide - 42.0, place.height()));
-            self.write(ui, text, word, style, quiet);
-            named(ui, &r, word);
-            ui.focus_ring(r.id, place, 12.0);
-            if r.clicked {
+            let (is_asked, wide) = self.clear_button(ui, foot, 220.0);
+            if is_asked {
                 self.runner.history.clear();
                 self.worker.forget("history");
                 self.worker.change("keep history", || commands::keep_history(&[]), |_, ()| {});
@@ -251,6 +236,23 @@ impl Shell {
         }
         let note = self.turn(foot, rect(foot.min.x + 4.0, foot.min.y, left - 4.0, foot.height()));
         self.label(ui, note, self.say(Word::RunNote), TextStyle::new(12.0).max_lines(2), quiet);
+    }
+
+    /// The button at the end of a line that clears a list. Its text has so much room. Says whether it was pressed,
+    /// and how wide it is.
+    pub(super) fn clear_button(&self, ui: &mut Ui, foot: Rect, room: f32) -> (bool, f32) {
+        let quiet = ui.surface.secondary();
+        let word = self.say(Word::ClearList);
+        let style = TextStyle::new(12.5).max_lines(1);
+        let wide = width_of(ui, word, &style, room) + 48.0;
+        let place = self.turn(foot, rect(foot.max.x - wide, foot.min.y, wide, foot.height()));
+        let r = spot(ui, "forget", place, false);
+        let sign = self.turn(place, rect(place.min.x + 10.0, place.min.y, 18.0, place.height()));
+        ui.painter().icon(sign.center(), 16.0, icons::TRASH, quiet);
+        let text = self.turn(place, rect(place.min.x + 36.0, place.min.y, wide - 42.0, place.height()));
+        self.write(ui, text, word, style, quiet);
+        named(ui, &r, word);
+        (r.clicked, wide)
     }
 
     fn run_field(&mut self, ui: &mut Ui) -> Response {
