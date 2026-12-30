@@ -117,9 +117,10 @@ pub(super) struct Menu {
 }
 
 /// Everything from which a list is made, and that can change while the menu is there: what is typed, the shelf,
-/// the columns, how many programs, windows and files there are, and what extensions have found.
+/// the columns, how many programs there are, the windows with their titles, and the turns of the files and of what
+/// extensions have found.
 #[derive(Clone, Debug, PartialEq)]
-struct Source(String, Shelf, usize, [usize; 4]);
+struct Source(String, Shelf, usize, usize, Vec<(u32, String)>, [usize; 2]);
 
 /// What the person has put first, or what is usual.
 fn read_favorites(text: Option<String>) -> Vec<String> {
@@ -286,8 +287,9 @@ impl Shell {
     fn list(&mut self, columns: usize) -> Rc<Found> {
         let wanted = self.search.trim().to_string();
         self.ask_extras(&wanted.to_lowercase());
-        let counts = [self.apps.len(), self.windows.len(), self.files.count(), self.extras.finds];
-        let source = Source(wanted, self.shelf, columns, counts);
+        let windows = self.windows.iter().map(|window| (window.number, window.title.clone())).collect();
+        let turns = [self.files.turn(), self.extras.finds];
+        let source = Source(wanted, self.shelf, columns, self.apps.len(), windows, turns);
         if let Some((_, found)) = self.menu.found.as_ref().filter(|(known, _)| *known == source) {
             return found.clone();
         }
@@ -792,5 +794,31 @@ mod tests {
             shell.shelf = shelf;
             told::tests::go_through(&mut shell, View::Start);
         }
+    }
+
+    #[test]
+    fn a_window_that_took_the_place_of_another_is_found() {
+        let mut shell = shell(&["foot"]);
+        let window = |number: u32, title: &str| crate::shell::Window {
+            number,
+            title: title.to_string(),
+            ..Default::default()
+        };
+        let titles = |shell: &mut Shell| -> Vec<String> {
+            let found = shell.list(1);
+            found
+                .entries
+                .iter()
+                .filter_map(|entry| match entry {
+                    Entry::Window(_, title, _) => Some(title.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        shell.search = "letter".to_string();
+        shell.windows = vec![window(1, "Letter one")];
+        assert_eq!(titles(&mut shell), ["Letter one"]);
+        shell.windows = vec![window(2, "Letter two")];
+        assert_eq!(titles(&mut shell), ["Letter two"]);
     }
 }

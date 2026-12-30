@@ -1,6 +1,7 @@
 //! What the search of the start menu finds besides programs: files, and the result of a sum.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -35,6 +36,8 @@ pub fn fits(text: &str, wanted: &str) -> u32 {
 #[derive(Clone, Default)]
 pub struct Files {
     list: Arc<Mutex<Vec<(String, PathBuf)>>>,
+    /// Another number whenever they were read again.
+    turn: Arc<AtomicUsize>,
     /// When they were read last.
     since: Option<Instant>,
 }
@@ -46,10 +49,11 @@ impl Files {
             return;
         }
         let Some(home) = std::env::var_os("HOME") else { return };
-        let list = self.list.clone();
+        let (list, turn) = (self.list.clone(), self.turn.clone());
         std::thread::spawn(move || {
             let files = walk(Path::new(&home));
             *list.lock().unwrap_or_else(|error| error.into_inner()) = files;
+            turn.fetch_add(1, Relaxed);
         });
     }
 
@@ -61,9 +65,9 @@ impl Files {
         is_due
     }
 
-    /// How many there are, which changes when they were read again.
-    pub fn count(&self) -> usize {
-        self.list.lock().unwrap_or_else(|error| error.into_inner()).len()
+    /// Changes when they were read again.
+    pub fn turn(&self) -> usize {
+        self.turn.load(Relaxed)
     }
 
     /// The files whose name has these letters; first those that begin with them.
@@ -79,7 +83,7 @@ impl Files {
 pub fn named(wanted: &str, most: usize) -> Vec<PathBuf> {
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
     let list = Arc::new(Mutex::new(walk(&home)));
-    Files { list, since: None }.find(&wanted.trim().to_lowercase(), most)
+    Files { list, ..Files::default() }.find(&wanted.trim().to_lowercase(), most)
 }
 
 /// The nearest folders first, without what is hidden.
@@ -323,7 +327,7 @@ mod tests {
         {
             std::fs::write(home.join(file), "").unwrap();
         }
-        let files = Files { list: Arc::new(Mutex::new(walk(&home))), since: None };
+        let files = Files { list: Arc::new(Mutex::new(walk(&home))), ..Files::default() };
         assert_eq!(files.find("report", 9), [home.join("report"), home.join("งาน/ลึก/My Report.pdf")]);
         assert_eq!(files.find("รายงาน", 9), [home.join("งาน/รายงาน.txt")]);
         assert_eq!(files.find("report", 1).len(), 1);
