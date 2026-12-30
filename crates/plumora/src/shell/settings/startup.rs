@@ -21,7 +21,14 @@ impl Shell {
     pub(super) fn read_startup(&mut self) {
         let language = self.language.clone();
         let ask = move || entries(language.keys());
-        self.worker.ask("startup", ask, |shell, entries| shell.settings.startup = entries);
+        self.worker.ask("startup", ask, Self::take_startup);
+    }
+
+    fn take_startup(&mut self, entries: Vec<Entry>) {
+        // The hand is on a slider, and what it says is newer. When it rests they are read again.
+        if !self.settings.waiting.iter().any(|act| matches!(act, Act::StartsLater(_))) {
+            self.settings.startup = entries;
+        }
     }
 
     /// Changes something about them away from the thread that draws, and then reads them all again.

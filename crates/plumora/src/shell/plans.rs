@@ -141,6 +141,10 @@ impl Shell {
             (agenda, shown, coming, agenda::addresses(), agenda::server::server())
         };
         self.worker.ask("agenda", work, move |shell, (agenda, shown, coming, addresses, server)| {
+            if shell.plans.server != server {
+                // The list of its calendars.
+                shell.settings.listed = None;
+            }
             let plans = &mut shell.plans;
             (plans.agenda, plans.coming, plans.addresses, plans.server) = (agenda, coming, addresses, server);
             plans.month = Some(((year, month), shown));
