@@ -207,23 +207,26 @@ impl Shell {
         if waits && self.windows.is_empty() {
             self.end_now();
         }
+        // Each of those that are listed takes room.
+        self.leaving.resized |= self.leaving.now.as_ref().is_some_and(|leave| leave.step == Step::Open);
     }
 
     fn end_now(&mut self) {
         self.step(Step::Going);
         let Some(leave) = &self.leaving.now else { return };
         let words = leave.end.command(leave.into.as_deref(), leave.anyway);
+        self.come_back(GOING, Self::stay);
+        let turn = self.leaving.turn;
         self.worker.ask(
             "leave",
             move || crate::apps::call(&words.iter().map(String::as_str).collect::<Vec<_>>()),
-            |shell, done| {
-                // Such as without the password that it needs.
-                if !done {
+            move |shell, done| {
+                // Such as without the password that it needs. Somebody can have asked for another end since then.
+                if !done && shell.leaving.turn == turn {
                     shell.stay();
                 }
             },
         );
-        self.come_back(GOING, Self::stay);
     }
 
     fn stay(&mut self) {
@@ -582,5 +585,17 @@ mod tests {
             words(End::Restart, Some("--firmware-setup"), false),
             "plumora-leave systemctl reboot --firmware-setup"
         );
+    }
+
+    #[test]
+    fn the_dialog_becomes_smaller_with_every_window_that_closes() {
+        let mut shell = shell(0, 3);
+        shell.leave(End::LogOut, false);
+        wait(&mut shell, |shell| step(shell) == Some(Step::Open));
+        let before = shell.leave_size();
+        shell.leaving.resized = false;
+        shell.windows.pop();
+        shell.go_when_all_is_closed();
+        assert!(shell.leaving.resized && shell.leave_size() != before);
     }
 }
