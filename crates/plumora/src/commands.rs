@@ -208,7 +208,10 @@ pub fn remember(history: &mut Vec<String>, line: &str) {
 
 /// Only the person may read it: a password can be among the words.
 pub fn keep_history(history: &[String]) {
-    keep_secret(FILE, &history.iter().map(|line| format!("{line}\n")).collect::<String>());
+    if let Err(error) = keep_secret(FILE, &history.iter().map(|line| format!("{line}\n")).collect::<String>())
+    {
+        eprintln!("the {FILE} was not kept: {error}");
+    }
 }
 
 #[cfg(test)]

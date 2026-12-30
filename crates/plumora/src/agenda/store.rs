@@ -2,9 +2,9 @@
 
 use super::ics::{self, Event, MOST_BYTES, MOST_ENTRIES};
 use super::server::{self, Outcome, Source};
-use super::{Entry, fetch};
+use super::{Entry, fetch, hold_files};
 use crate::folders;
-use crate::shell::{keep, kept};
+use crate::shell::{keep_secret, kept};
 use crate::system::zone::Zone;
 use std::io::{Error, Read, Result};
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
@@ -69,13 +69,7 @@ pub fn addresses() -> Vec<String> {
 
 /// Such an address often is the only key to the calendar, so nobody else can read the file.
 fn keep_addresses(addresses: &[String]) -> Result<()> {
-    let home = std::env::var_os("HOME").ok_or_else(|| Error::other("there is no home"))?;
-    let folder = PathBuf::from(home).join(".config/plumora");
-    std::fs::create_dir_all(&folder)?;
-    let file = folder.join("calendars");
-    make_private(&file)?;
-    keep("calendars", &addresses.iter().map(|address| format!("{address}\n")).collect::<String>());
-    Ok(())
+    keep_secret("calendars", &addresses.iter().map(|address| format!("{address}\n")).collect::<String>())
 }
 
 /// Makes an empty file that nobody else can read, if there is none.
@@ -89,7 +83,7 @@ fn make_private(file: &Path) -> Result<()> {
 /// Adds a calendar from the net and brings it at once. Nothing is kept of one that does not answer.
 pub fn add_address(text: &str) -> Result<()> {
     let address = fetch::address(text).ok_or_else(|| Error::other("this is no address"))?;
-    let mut all = addresses();
+    let all = addresses();
     if all.contains(&address) {
         return Ok(());
     }
@@ -97,13 +91,22 @@ pub fn add_address(text: &str) -> Result<()> {
         return Err(Error::other("there are too many"));
     }
     bring(&address)?;
+    let _files = hold_files();
+    // It took its time, and there can be others now.
+    let mut all = addresses();
     all.push(address);
     keep_addresses(&all)
 }
 
 pub fn remove_address(address: &str) -> Result<()> {
+    let _files = hold_files();
     let left: Vec<String> = addresses().into_iter().filter(|known| known != address).collect();
     keep_addresses(&left)?;
+    forget(address)
+}
+
+/// Takes away what was brought from an address.
+fn forget(address: &str) -> Result<()> {
     let Some(file) = cached(address) else { return Ok(()) };
     for file in [fetch::mark_of(&file), file] {
         match std::fs::remove_file(file) {
@@ -146,6 +149,13 @@ pub fn renew() -> bool {
             // Which one it was is nobody else's business.
             eprintln!("a calendar stays as it is: {error}");
         }
+        let _files = hold_files();
+        // The person has removed it meanwhile.
+        if !addresses().contains(&address)
+            && let Err(error) = forget(&address)
+        {
+            eprintln!("a calendar that was removed is still here: {error}");
+        }
     }
     if is_server_old && let Err(error) = server::renew() {
         eprintln!("the calendars of the server stay as they are: {error}");
@@ -175,7 +185,10 @@ impl Agenda {
         let mut events = Vec::new();
         for (file, _, size) in &files {
             // What does not fit any more is left out, and not the time of the person.
-            let Some(rest) = room.checked_sub(*size) else { continue };
+            let Some(rest) = room.checked_sub(*size) else {
+                eprintln!("{} is left out: the calendars are too large", file.display());
+                continue;
+            };
             room = rest;
             let mut text = Vec::new();
             let read = std::fs::File::open(file)
@@ -257,6 +270,7 @@ pub fn add(draft: &Draft) -> Result<()> {
     if let Some(calendar) = server::server().and_then(|server| server.target) {
         return server::add_to(&calendar, uid.trim(), &with("", &event));
     }
+    let _files = hold_files();
     let folder = folder().ok_or_else(|| Error::other("there is no home"))?;
     std::fs::create_dir_all(&folder)?;
     let file = folder.join(OWN);
@@ -271,6 +285,7 @@ pub fn change(before: &Entry, draft: &Draft, anew: bool) -> Result<Outcome> {
     if let Some(source) = &before.source {
         return server::change(source, before, draft, &here, anew);
     }
+    let _files = hold_files();
     let file = folder().ok_or_else(|| Error::other("there is no home"))?.join(OWN);
     let uid = before.own.as_deref().filter(|_| before.can_change);
     let uid = uid.ok_or_else(|| Error::other("it cannot be changed here"))?;
@@ -282,6 +297,7 @@ pub fn change(before: &Entry, draft: &Draft, anew: bool) -> Result<Outcome> {
 
 /// Takes one of them out of that file again.
 pub fn delete(uid: &str) -> Result<()> {
+    let _files = hold_files();
     let file = folder().ok_or_else(|| Error::other("there is no home"))?.join(OWN);
     let text = text_of(&file)?;
     write_whole(&file, without(&text, uid).as_bytes())

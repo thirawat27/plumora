@@ -34,18 +34,15 @@ pub fn keep_in(file: &Path, text: Option<&str>) {
     }
 }
 
-/// The same for what nobody else may read.
-pub fn keep_secret(name: &str, text: &str) {
+/// The same for what nobody else may read, for somebody who has to know whether it is kept.
+pub fn keep_secret(name: &str, text: &str) -> std::io::Result<()> {
     use std::os::unix::fs::OpenOptionsExt;
-    let Some(folder) = choices_folder() else { return };
+    let folder = choices_folder().ok_or_else(|| std::io::Error::other("there is no home folder"))?;
+    std::fs::create_dir_all(&folder)?;
+    let file = folder.join(name);
     // What is written then has the rights of the file that is there.
-    let made = std::fs::create_dir_all(&folder).and_then(|()| {
-        std::fs::OpenOptions::new().append(true).create(true).mode(0o600).open(folder.join(name))
-    });
-    match made {
-        Ok(_) => keep(name, text),
-        Err(error) => eprintln!("the {name} was not kept: {error}"),
-    }
+    std::fs::OpenOptions::new().append(true).create(true).mode(0o600).open(&file)?;
+    undora_shared::files::write_whole(&file, text.as_bytes())
 }
 
 /// Keeps it in one step: whoever reads the file finds what was there or what is new, and never a half.

@@ -13,9 +13,16 @@ pub use server::{Outcome, Server, Source};
 pub use store::{Agenda, Draft, add, add_address, addresses, change, delete, folder, remove_address, renew};
 
 pub use crate::dates::day_of;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, MutexGuard};
 
 const DAY: i64 = 86_400;
+
+/// Held by whoever reads one of our files and then writes it anew, or takes it away. The person can add something
+/// while the calendars of the net are renewed, and one of the two would undo what the other did.
+fn hold_files() -> MutexGuard<'static, ()> {
+    static FILES: Mutex<()> = Mutex::new(());
+    FILES.lock().unwrap_or_else(|error| error.into_inner())
+}
 
 /// One time that something takes place, on the clock of this computer: seconds since 1970 as the clock shows
 /// them, without a zone.
