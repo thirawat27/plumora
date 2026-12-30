@@ -549,6 +549,10 @@ impl Service {
     }
 
     fn tell(&self, state: &mut State) {
+        // Whoever has stopped it has taken its signs away, and another one may have shown new ones since then.
+        if state.is_over {
+            return;
+        }
         (state.told, state.will_tell) = (Some(Instant::now()), false);
         let shown = state.items.iter().filter_map(|item| Some((item.place.clone(), item.sign.clone()?)));
         let signs: Vec<_> = shown.filter(|(_, sign)| sign.status != Status::Passive).collect();
