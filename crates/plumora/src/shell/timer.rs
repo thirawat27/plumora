@@ -19,6 +19,10 @@ fn now() -> Duration {
 }
 
 fn file() -> Option<PathBuf> {
+    if cfg!(test) {
+        // That of the person who tests stays as it is.
+        return None;
+    }
     Some(PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?).join("undora-timer"))
 }
 
@@ -43,20 +47,12 @@ impl Shell {
             self.set_quiet(false);
         } else if focus && !before {
             // Messages that the person has silenced stay so at the end.
-            let quieten = || {
-                !is_quiet() && {
-                    silence(true);
-                    true
-                }
-            };
-            self.worker.ask("quiet", quieten, move |shell, has_silenced| {
-                if !has_silenced {
-                    return;
-                }
-                match shell.timer {
-                    Some(now) if now == timer => shell.set_timer(Timer { quiet: true, ..timer }),
-                    // It was stopped meanwhile.
-                    _ => shell.set_quiet(false),
+            let work = || !is_quiet();
+            self.worker.ask("quiet", work, move |shell, was_loud| {
+                // It can be stopped meanwhile.
+                if was_loud && shell.timer == Some(timer) {
+                    shell.set_timer(Timer { quiet: true, ..timer });
+                    shell.set_quiet(true);
                 }
             });
         }
@@ -197,5 +193,27 @@ mod tests {
         assert_eq!(read("100 60 quiet\n"), Some(Timer { end: 100, length: 60, quiet: true }));
         assert_eq!(read("100 60 loud\n"), Some(Timer { end: 100, length: 60, quiet: false }));
         assert_eq!(read("x"), None);
+    }
+
+    #[test]
+    fn messages_wait_while_somebody_wants_to_focus() {
+        let mut shell = Shell::default();
+        let was_loud = !is_quiet();
+        let wait = |shell: &mut Shell| {
+            while shell.worker.is_busy("quiet") {
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            shell.hear();
+        };
+        shell.start_timer(60, true);
+        wait(&mut shell);
+        assert_eq!((shell.quiet, shell.timer.map(|timer| timer.quiet)), (was_loud, Some(was_loud)));
+        // One without focus lets them come again, and one that was stopped at once never held them back.
+        shell.start_timer(60, false);
+        assert!(!shell.quiet && !shell.timer.unwrap().quiet);
+        shell.start_timer(60, true);
+        shell.stop_timer();
+        wait(&mut shell);
+        assert!(!shell.quiet);
     }
 }
