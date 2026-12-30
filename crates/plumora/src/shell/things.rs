@@ -319,6 +319,8 @@ impl Shell {
         self.things.page.take_if(|page| *page == Open::One(id));
         self.keep_things();
     }
+        // The next one can get the same number.
+        self.things.named = Default::default();
 
     /// An extension was removed, and with it goes what it has shown.
     pub(super) fn forget_things_of(&mut self, extension: &str) {

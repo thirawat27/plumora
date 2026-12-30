@@ -187,3 +187,13 @@ fn a_screen_that_goes_does_not_take_its_things_with_it() {
     shell.give_rooms(HashMap::from([(7, room), (8, room)]), both, Some(7));
     assert_eq!(shell.things.screens[&1], 8);
 }
+
+#[test]
+fn a_new_clock_does_not_get_the_name_of_one_that_has_gone() {
+    let clock = || Kind::Clock { zone: String::new(), name: String::new(), hands: false };
+    let mut shell = shell(vec![thing(1, clock())]);
+    shell.things.named = (1, "Home".to_string());
+    shell.remove_thing(1);
+    let new = shell.add_thing(clock()).unwrap();
+    assert_ne!(shell.things.named.0, new);
+}
