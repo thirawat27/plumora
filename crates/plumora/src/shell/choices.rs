@@ -249,8 +249,13 @@ impl Shell {
             }
         }
         // A second click can still be on its way when they go.
-        let Some(choice) = chosen.filter(|_| self.open == Some(View::Choices)) else { return };
-        self.open = None;
+        if let Some(choice) = chosen.filter(|_| self.open == Some(View::Choices)) {
+            self.open = None;
+            self.do_choice(choice);
+        }
+    }
+
+    fn do_choice(&mut self, choice: Choice) {
         // They stay as they are while they go.
         match self.choices.clone() {
             Some(Choices::App { app, windows, .. }) => match choice {
