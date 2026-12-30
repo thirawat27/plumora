@@ -15,14 +15,15 @@ URL: https://github.com/thirawat27/plumora
 %global __requires_exclude ^(%{private})\\.so.*$
 
 # As files, because their packages have other names on each distribution.
-Requires: /usr/bin/awk /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
+Requires: /usr/bin/dbus-update-activation-environment /usr/bin/dconf /usr/bin/fc-cache
 Requires: /usr/bin/foot /usr/bin/grim /usr/bin/gsettings /usr/bin/gtklock /usr/bin/labwc
 Requires: /usr/bin/mako /usr/bin/notify-send /usr/bin/pgrep /usr/bin/pkexec /usr/bin/pw-play /usr/bin/rsvg-convert
 Requires: /usr/bin/pw-cat /usr/bin/pw-cli /usr/bin/pw-dump /usr/bin/pw-metadata /usr/bin/pw-record
 Requires: /usr/bin/setpriv /usr/bin/slurp /usr/bin/swayidle /usr/bin/thunar /usr/bin/wl-copy /usr/bin/wlopm
 Requires: /usr/bin/wlr-randr /usr/bin/wpctl /usr/bin/wtype /usr/bin/xdg-open /usr/bin/xdg-user-dirs-update
 Requires: /usr/bin/gzip /usr/bin/xfconf-query /usr/bin/zenity /usr/bin/Xwayland
-Requires: gsettings-desktop-schemas mate-polkit papirus-icon-theme pipewire-pulseaudio xdg-desktop-portal-gtk
+# gawk by its name: for /usr/bin/awk zypper can take that of BusyBox, and nothing of KDE goes in beside it.
+Requires: gawk gsettings-desktop-schemas mate-polkit papirus-icon-theme pipewire-pulseaudio xdg-desktop-portal-gtk
 Requires: xdg-desktop-portal-wlr xkeyboard-config
 # These are loaded while it runs, so rpm does not see them.
 Requires: libEGL.so.1()(64bit) libvulkan.so.1()(64bit) libwayland-client.so.0()(64bit) libxkbcommon.so.0()(64bit)
