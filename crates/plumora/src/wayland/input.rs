@@ -344,6 +344,7 @@ impl Dispatch<wl_touch::WlTouch, ()> for Desktop {
             }
             wl_touch::Event::Down { serial, surface, id, x, y, .. } if desktop.touched.is_none() => {
                 desktop.front.pressed = serial;
+                desktop.transfer.serial = serial;
                 if let Some(spot) = surface.data::<Spot>().copied() {
                     desktop.come(Some(spot));
                     desktop.touched = Some((spot, id, point(x, y)));
