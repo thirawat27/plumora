@@ -2,6 +2,7 @@
 //! look like in small, and how a new one comes from an archive. Ours have no name in the settings.
 
 use crate::apps;
+use crate::folders;
 use crate::style::{Style, read_color};
 use crate::unpack::{THEME, unpack};
 use std::collections::{BTreeMap, HashSet};
@@ -48,10 +49,10 @@ const POINTER: u32 = 48;
 impl Kind {
     /// The folders with themes. What the person has put there comes first.
     fn folders(self) -> Vec<PathBuf> {
-        let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
         let (name, old) = if self == Self::Programs { ("themes", ".themes") } else { ("icons", ".icons") };
         let system = ["/usr/local/share", "/usr/share"].map(|folder| Path::new(folder).join(name));
-        [home.join(".local/share").join(name), home.join(old)].into_iter().chain(system).collect()
+        let own = [folders::data().map(|folder| folder.join(name)), folders::in_home(old)];
+        own.into_iter().flatten().chain(system).collect()
     }
 
     fn fits(self, folder: &Path) -> bool {
@@ -429,8 +430,7 @@ fn css_color(text: &str) -> Option<u32> {
 
 /// Puts the themes of an archive among those of the person. Returns their kinds and names.
 pub fn add(archive: &Path) -> Result<Vec<(Kind, String)>> {
-    let home = std::env::var_os("HOME").ok_or_else(|| Error::other("there is no home"))?;
-    let share = Path::new(&home).join(".local/share");
+    let share = folders::data().ok_or_else(|| Error::other("there is no home"))?;
     // On the same disk as the place where they go, so that they are there in one step.
     let new = share.join(".plumora-new");
     _ = fs::remove_dir_all(&new);
@@ -480,10 +480,13 @@ fn take_in(new: &Path, archive: &Path, share: &Path) -> Result<Vec<(Kind, String
     found.sort_by(|a, b| a.1.cmp(&b.1));
     let mut added = Vec::new();
     for (folder, name, kinds) in found.into_iter().take(MOST) {
-        let place = share.join(if kinds.contains(&Kind::Programs) { "themes" } else { "icons" });
+        let is_for_programs = kinds.contains(&Kind::Programs);
+        let place = share.join(if is_for_programs { "themes" } else { "icons" });
         fs::create_dir_all(&place)?;
         crate::files::change_places(&folder, &place.join(&name))?;
-        added.extend(kinds.into_iter().map(|kind| (kind, name.clone())));
+        // Icons are not looked for where the looks for programs are.
+        let there = kinds.into_iter().filter(|kind| (*kind == Kind::Programs) == is_for_programs);
+        added.extend(there.map(|kind| (kind, name.clone())));
     }
     Ok(added)
 }
