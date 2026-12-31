@@ -2,7 +2,7 @@
 
 use alovira::Ui;
 use plumora_look::settings::{
-    BOTTOM_LEFT, BOTTOM_RIGHT, CORNERS, FOLLOW, GAP, RAISE, SHADOWS, SPACES, TOP_LEFT, TOP_RIGHT,
+    BOTTOM_LEFT, BOTTOM_RIGHT, CORNERS, FOLLOW, GAP, RAISE, REMEMBER, SHADOWS, SPACES, TEARING, TOP_LEFT, TOP_RIGHT,
 };
 use plumora_look::words::to_say;
 
@@ -14,10 +14,12 @@ const ROUND: &str = to_say("Round corners");
 const SHADOW: &str = to_say("Shadows");
 const FOLLOWS: &str = to_say("Use the window below the pointer");
 const FRONT: &str = to_say("Bring it to the front too");
+const AGAIN: &str = to_say("Open windows where they were the last time");
+const GAMES: &str = to_say("Games show each picture at once");
 const COUNT: &str = to_say("Workspaces");
 const PLACES: &str = to_say("Corners of the screen");
 
-pub const FINDS: &[&str] = &[ROOM, ROUND, SHADOW, FOLLOWS, FRONT, COUNT, PLACES];
+pub const FINDS: &[&str] = &[ROOM, ROUND, SHADOW, FOLLOWS, FRONT, AGAIN, GAMES, COUNT, PLACES];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
@@ -30,6 +32,8 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         if here.desktop.settings.get(&FOLLOW) {
             switch(ui, here, FRONT, "", &RAISE);
         }
+        switch(ui, here, AGAIN, "", &REMEMBER);
+        switch(ui, here, GAMES, to_say("Faster, but the picture can tear"), &TEARING);
         number(ui, here, COUNT, to_say("As many as there are after the login"), &SPACES, "");
     });
     let heading = here.say(PLACES);

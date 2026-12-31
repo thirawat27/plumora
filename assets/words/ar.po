@@ -1450,3 +1450,57 @@ msgstr "لم ينجح البلوتوث في ذلك."
 
 msgid "Connected, battery {level}"
 msgstr "متصل، البطارية {level}"
+
+msgid "Each window keeps its own language"
+msgstr "تحتفظ كل نافذة بلغتها"
+
+msgid "The middle button writes what is marked"
+msgstr "الزر الأوسط يلصق النص المحدد"
+
+msgid "Hide it while you type"
+msgstr "إخفاؤه أثناء الكتابة"
+
+msgid "Open windows where they were the last time"
+msgstr "فتح النوافذ في مكانها الأخير"
+
+msgid "Games show each picture at once"
+msgstr "تعرض الألعاب كل صورة فورًا"
+
+msgid "Faster, but the picture can tear"
+msgstr "أسرع، لكن الصورة قد تتقطع"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "الضغط على Shift وCtrl وAlt واحدًا تلو الآخر"
+
+msgid "Keys count only when they are held"
+msgstr "لا تُحتسب المفاتيح إلا عند ضغطها مطولًا"
+
+msgid "Do not count a key twice"
+msgstr "عدم احتساب المفتاح مرتين"
+
+msgid "Move the pointer with the numbers"
+msgstr "تحريك المؤشر بالأرقام"
+
+msgid "Click when the pointer rests"
+msgstr "النقر عند توقف المؤشر"
+
+msgid "Seeing"
+msgstr "الرؤية"
+
+msgid "Keyboard and mouse"
+msgstr "لوحة المفاتيح والفأرة"
+
+msgid "A tap counts for the next key"
+msgstr "تُحتسب النقرة للمفتاح التالي"
+
+msgid "Against keys that are touched by mistake"
+msgstr "لتجنب المفاتيح التي تُلمس بالخطأ"
+
+msgid "For hands that tremble"
+msgstr "للأيدي المرتجفة"
+
+msgid "Those at the right side of the keyboard"
+msgstr "تلك التي على يمين لوحة المفاتيح"
+
+msgid "0 is never"
+msgstr "0 يعني أبدًا"

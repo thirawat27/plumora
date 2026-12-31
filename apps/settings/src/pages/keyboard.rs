@@ -3,7 +3,7 @@
 use std::path::Path;
 
 use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
-use plumora_look::settings::{CAPS, DELAY, LAYOUTS, NUMBERS, Named, REPEAT};
+use plumora_look::settings::{CAPS, DELAY, KEEP_LAYOUT, LAYOUTS, NUMBERS, Named, REPEAT};
 use plumora_look::words::to_say;
 
 use crate::here::{Here, Layouts};
@@ -11,13 +11,14 @@ use crate::rows::{card, choice, number, one_of_said, row, switch};
 
 const LANGUAGES: &str = to_say("Languages of the keyboard");
 const ADD: &str = to_say("Add a language");
+const OWN: &str = to_say("Each window keeps its own language");
 const CAPS_LOCK: &str = to_say("Caps Lock is");
 const FAST: &str = to_say("How fast a held key repeats");
 const WAIT: &str = to_say("Wait before it repeats");
 const NUMBER: &str = to_say("Numbers at the right side are on after the login");
 const TRY: &str = to_say("Try it here");
 
-pub const FINDS: &[&str] = &[LANGUAGES, ADD, CAPS_LOCK, FAST, WAIT, NUMBER, TRY];
+pub const FINDS: &[&str] = &[LANGUAGES, ADD, OWN, CAPS_LOCK, FAST, WAIT, NUMBER, TRY];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let heading = here.say(LANGUAGES);
@@ -25,6 +26,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, layouts);
     card(ui, here, |ui, here| {
         let is = [to_say("Caps Lock"), to_say("Escape"), to_say("Ctrl"), to_say("Nothing")];
+        switch(ui, here, OWN, "", &KEEP_LAYOUT);
         choice(ui, here, CAPS_LOCK, &CAPS, &is);
         switch(ui, here, NUMBER, "", &NUMBERS);
     });

@@ -1450,3 +1450,57 @@ msgstr "บลูทูธทำไม่สำเร็จ"
 
 msgid "Connected, battery {level}"
 msgstr "เชื่อมต่อแล้ว แบตเตอรี่ {level}"
+
+msgid "Each window keeps its own language"
+msgstr "แต่ละหน้าต่างจำภาษาของตัวเอง"
+
+msgid "The middle button writes what is marked"
+msgstr "ปุ่มกลางวางข้อความที่เลือกไว้"
+
+msgid "Hide it while you type"
+msgstr "ซ่อนขณะพิมพ์"
+
+msgid "Open windows where they were the last time"
+msgstr "เปิดหน้าต่างที่ตำแหน่งเดิม"
+
+msgid "Games show each picture at once"
+msgstr "เกมแสดงภาพทันที"
+
+msgid "Faster, but the picture can tear"
+msgstr "เร็วขึ้น แต่ภาพอาจขาดเป็นท่อน"
+
+msgid "Press Shift, Ctrl and Alt one after the other"
+msgstr "กด Shift, Ctrl และ Alt ทีละปุ่ม"
+
+msgid "Keys count only when they are held"
+msgstr "ต้องกดปุ่มค้างจึงจะนับ"
+
+msgid "Do not count a key twice"
+msgstr "ไม่นับปุ่มซ้ำ"
+
+msgid "Move the pointer with the numbers"
+msgstr "เลื่อนตัวชี้ด้วยแป้นตัวเลข"
+
+msgid "Click when the pointer rests"
+msgstr "คลิกเมื่อตัวชี้หยุดนิ่ง"
+
+msgid "Seeing"
+msgstr "การมองเห็น"
+
+msgid "Keyboard and mouse"
+msgstr "แป้นพิมพ์และเมาส์"
+
+msgid "A tap counts for the next key"
+msgstr "แตะหนึ่งครั้งมีผลกับปุ่มถัดไป"
+
+msgid "Against keys that are touched by mistake"
+msgstr "กันปุ่มที่โดนโดยไม่ตั้งใจ"
+
+msgid "For hands that tremble"
+msgstr "สำหรับมือที่สั่น"
+
+msgid "Those at the right side of the keyboard"
+msgstr "แป้นตัวเลขด้านขวาของคีย์บอร์ด"
+
+msgid "0 is never"
+msgstr "0 คือไม่ใช้"
