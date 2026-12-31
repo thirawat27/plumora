@@ -45,6 +45,16 @@ apps printer printer system-config-printer
 apps bluetooth blueman bluetooth
 apps phone phone
 apps program application-x-executable
+apps music audio-player org.gnome.Music
+apps chat internet-chat
+apps weather weather org.gnome.Weather
+apps recorder audio-recorder org.gnome.SoundRecorder
+apps video video-editor
+apps remote preferences-desktop-remote-desktop org.gnome.Connections org.remmina.Remmina
+apps machine virt-manager org.gnome.Boxes
+apps vpn preferences-system-network-vpn
+apps translate app.drey.Dialect
+apps health org.gnome.Health
 places folder folder inode-directory
 places folder-templates folder-templates
 places folder-public folder-publicshare
@@ -81,6 +91,15 @@ devices mouse input-mouse
 devices games input-gaming
 devices camera camera-photo camera-web
 devices headphones audio-headphones audio-headset
+devices disk-external drive-harddisk-ieee1394 drive-external
+devices microphone audio-input-microphone
+devices webcam camera-video
+devices touchpad input-touchpad
+devices sound audio-speakers
+devices graphics video-card
+devices pen input-pen
+devices projector video-projector
+devices watch smartwatch
 mimetypes file-text text-x-generic text-plain text-markdown text-x-log
 mimetypes file-pdf application-pdf
 mimetypes file-document x-office-document application-msword application-vnd.oasis.opendocument.text application-vnd.openxmlformats-officedocument.wordprocessingml.document application-rtf
@@ -96,7 +115,19 @@ mimetypes file-windows application-x-ms-dos-executable application-vnd.microsoft
 mimetypes program application-x-executable application-x-sharedlib application-x-pie-executable
 mimetypes file-font font-x-generic font-ttf font-otf
 mimetypes file-web text-html application-xhtml+xml
+mimetypes file-database application-vnd.sqlite3 application-x-sqlite3 application-sql
+mimetypes file-disc-image application-x-cd-image application-vnd.efi.iso application-x-iso9660-image application-x-raw-disk-image
+mimetypes file-key application-pgp-keys application-pkix-cert application-x-x509-ca-cert
+mimetypes file-calendar text-calendar
+mimetypes file-book application-epub+zip application-x-mobipocket-ebook
+mimetypes file-model model-stl model-obj model-gltf-binary
+mimetypes file-mail message-rfc822
+mimetypes file-unknown unknown application-octet-stream
 places recent document-open-recent folder-recent
+places folder-cloud folder-cloud
+places folder-starred folder-favorites folder-bookmarks
+places folder-mail folder-mail
+places folder-backup folder-backup
 status message dialog-information
 status question dialog-question
 status warning dialog-warning
