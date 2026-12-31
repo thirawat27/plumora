@@ -1,0 +1,204 @@
+//! Layers: surfaces at a fixed place of a screen, such as a bar.
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use plumora_base::Area;
+use wayland_client::protocol::wl_callback::WlCallback;
+use wayland_client::protocol::wl_compositor::WlCompositor;
+use wayland_client::protocol::wl_output::WlOutput;
+use wayland_client::protocol::wl_region::WlRegion;
+use wayland_client::protocol::wl_surface::WlSurface;
+use wayland_client::{Connection, Dispatch, QueueHandle};
+use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
+use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::WpFractionalScaleV1;
+use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
+use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1;
+use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{Anchor, ZwlrLayerSurfaceV1};
+
+use crate::globals::Globals;
+use crate::screens::ScreenId;
+use crate::target::{Objects, Target};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct LayerId(u32);
+
+/// What a layer is in front of.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Depth {
+    /// Nothing, such as a wallpaper.
+    Background,
+    /// The wallpaper.
+    Bottom,
+    /// The windows.
+    Top,
+    /// Everything, also a window that fills the screen.
+    Overlay,
+}
+
+/// The edges of the screen at which a layer lies. Between two that face each other it is as long as they are apart.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Edges {
+    pub top: bool,
+    pub bottom: bool,
+    pub left: bool,
+    pub right: bool,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Layer {
+    /// What it is, for the window manager.
+    pub name: &'static str,
+    pub screen: ScreenId,
+    pub depth: Depth,
+    pub edges: Edges,
+    /// In points. 0 is as much as there is between the edges.
+    pub size: (u32, u32),
+    /// How much windows leave free for it, from the edge on.
+    pub keeps: i32,
+}
+
+/// What a layer is like for the window manager. It counts with the next picture.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Look {
+    /// Where the pointer reaches it, or everywhere.
+    pub input: Option<Vec<Area>>,
+    /// Behind which parts of it everything is blurred.
+    pub blurred: Vec<Area>,
+}
+
+#[derive(Debug)]
+struct Shown {
+    objects: Arc<Objects>,
+    /// Nothing until the window manager has said it.
+    size: Option<(u32, u32)>,
+    /// In parts of 120, as Wayland tells it.
+    scale: u32,
+    look: Look,
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct Layers {
+    last: u32,
+    all: HashMap<LayerId, Shown>,
+}
+
+/// In how many parts Wayland divides a scale.
+const PARTS: u32 = 120;
+
+impl Layers {
+    pub(crate) fn target(&self, id: LayerId) -> Option<Target> {
+        self.all.get(&id).map(|shown| Target(shown.objects.clone()))
+    }
+
+    pub(crate) fn size(&self, id: LayerId) -> Option<((u32, u32), f32)> {
+        let shown = self.all.get(&id)?;
+        Some((shown.size?, shown.scale as f32 / PARTS as f32))
+    }
+
+    pub(crate) fn remove(&mut self, id: LayerId) {
+        self.all.remove(&id);
+    }
+
+    /// The layer to which a surface belongs.
+    pub(crate) fn of(&self, surface: &WlSurface) -> Option<LayerId> {
+        self.all.iter().find(|(_, shown)| shown.objects.surface == *surface).map(|(id, _)| *id)
+    }
+
+    pub(crate) fn ask_for_frame<S>(&self, id: LayerId, handle: &QueueHandle<S>)
+    where
+        S: Dispatch<WlCallback, LayerId> + 'static,
+    {
+        if let Some(shown) = self.all.get(&id) {
+            shown.objects.surface.frame(handle, id);
+        }
+    }
+
+    /// `output` is its screen, if that is still there.
+    pub(crate) fn open<S>(
+        &mut self,
+        connection: &Connection,
+        handle: &QueueHandle<S>,
+        globals: &Globals,
+        output: Option<&WlOutput>,
+        layer: &Layer,
+    ) -> LayerId
+    where
+        S: Dispatch<WlSurface, ()>
+            + Dispatch<ZwlrLayerSurfaceV1, LayerId>
+            + Dispatch<WpViewport, ()>
+            + Dispatch<WpFractionalScaleV1, LayerId>
+            + Dispatch<ExtBackgroundEffectSurfaceV1, ()>
+            + 'static,
+    {
+        self.last += 1;
+        let id = LayerId(self.last);
+        let depth = match layer.depth {
+            Depth::Background => zwlr_layer_shell_v1::Layer::Background,
+            Depth::Bottom => zwlr_layer_shell_v1::Layer::Bottom,
+            Depth::Top => zwlr_layer_shell_v1::Layer::Top,
+            Depth::Overlay => zwlr_layer_shell_v1::Layer::Overlay,
+        };
+        let edges = [
+            (layer.edges.top, Anchor::Top),
+            (layer.edges.bottom, Anchor::Bottom),
+            (layer.edges.left, Anchor::Left),
+            (layer.edges.right, Anchor::Right),
+        ];
+        let surface = globals.compositor.create_surface(handle, ());
+        let name = layer.name.to_string();
+        let role = globals.layers.get_layer_surface(&surface, output, depth, name, handle, id);
+        role.set_anchor(edges.into_iter().filter(|(is_at, _)| *is_at).map(|(_, edge)| edge).collect());
+        role.set_size(layer.size.0, layer.size.1);
+        role.set_exclusive_zone(layer.keeps);
+        let objects = Objects {
+            connection: connection.clone(),
+            viewport: globals.viewports.get_viewport(&surface, handle, ()),
+            scale: globals.scales.get_fractional_scale(&surface, handle, id),
+            effect: globals.effects.as_ref().map(|effects| effects.get_background_effect(&surface, handle, ())),
+            role,
+            surface,
+        };
+        // Without a picture this only asks how large it may be.
+        objects.surface.commit();
+        let shown = Shown { objects: Arc::new(objects), size: None, scale: PARTS, look: Look::default() };
+        self.all.insert(id, shown);
+        id
+    }
+
+    pub(crate) fn set_look<S>(&mut self, id: LayerId, look: Look, compositor: &WlCompositor, handle: &QueueHandle<S>)
+    where
+        S: Dispatch<WlRegion, ()> + 'static,
+    {
+        let Some(shown) = self.all.get_mut(&id).filter(|shown| shown.look != look) else { return };
+        let region = |areas: &[Area]| {
+            let region = compositor.create_region(handle, ());
+            areas.iter().for_each(|area| region.add(area.x, area.y, area.width, area.height));
+            region
+        };
+        let input = look.input.as_deref().map(region);
+        shown.objects.surface.set_input_region(input.as_ref());
+        input.iter().for_each(WlRegion::destroy);
+        if let Some(effect) = &shown.objects.effect {
+            let blurred = region(&look.blurred);
+            effect.set_blur_region(Some(&blurred));
+            blurred.destroy();
+        }
+        shown.look = look;
+    }
+
+    /// The window manager has said how large it is. Says whether that is new.
+    pub(crate) fn set_size(&mut self, id: LayerId, (width, height): (u32, u32)) -> bool {
+        let Some(shown) = self.all.get_mut(&id) else { return false };
+        let size = (width.max(1), height.max(1));
+        shown.objects.viewport.set_destination(size.0.cast_signed(), size.1.cast_signed());
+        shown.size.replace(size) != Some(size)
+    }
+
+    /// The same for its scale, in parts of 120. It is only new for one that has a size.
+    pub(crate) fn set_scale(&mut self, id: LayerId, scale: u32) -> bool {
+        let Some(shown) = self.all.get_mut(&id) else { return false };
+        let scale = scale.max(1);
+        std::mem::replace(&mut shown.scale, scale) != scale && shown.size.is_some()
+    }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "plumora-look"
+description = "What Plumora looks like: its colors, its pictures and its layers on the screen, drawn with Alovira"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-surface.workspace = true
+pollster.workspace = true
+resvg.workspace = true
+
+[lints]
+workspace = true

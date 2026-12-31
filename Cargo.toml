@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/*", "tools/dev"]
+members = ["apps/*", "crates/*", "tools/dev"]
 # The rest runs on Linux only.
 default-members = ["tools/dev"]
 
@@ -10,8 +10,20 @@ edition = "2024"
 license = "GPL-3.0-only"
 
 [workspace.dependencies]
+alovira = { version = "0.13.1", features = ["unstable"] }
+jiff = "1.1.1"
+plumora-base = { path = "crates/base" }
+plumora-look = { path = "crates/look" }
+plumora-surface = { path = "crates/surface" }
+pollster = "1.0.3"
+raw-window-handle = "0.6.2"
+resvg = { version = "0.51.0", default-features = false }
 rustix = "1.1.7"
 signal-hook = "0.4"
+wayland-backend = { version = "0.3.17", features = ["client_system", "dlopen"] }
+wayland-client = "0.31.15"
+wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

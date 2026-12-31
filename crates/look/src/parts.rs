@@ -1,0 +1,42 @@
+//! The small parts that all views are made of.
+
+use alovira::{Color, Corners, Cursor, Mask, Motion, Outline, Rect, Response, Sense, Ui, vec2};
+
+use crate::theme::GROUND;
+
+/// How round a button is.
+const ROUND: f32 = 12.0;
+
+/// A panel that floats: its ground, and the shadow around it.
+pub fn panel(ui: &mut Ui, place: Rect, corners: f32) {
+    const SHADOW: Color = Color::rgba(0.0, 0.0, 0.0, 0.22);
+    let (dark, ground) = (ui.ctx.theme.dark, ui.ctx.theme.color(&GROUND));
+    // The ground lets the light through, so the shadow must not lie below it.
+    let around = Mask::outside(Outline::new(place, corners));
+    ui.masked(around, |ui| ui.painter().shadow(place.translate(vec2(0.0, 1.5)), corners, 4.0, SHADOW));
+    ui.painter().fill(place, corners, ground);
+    // On a dark wallpaper a dark panel has no edge of its own.
+    if dark {
+        ui.painter().stroke(place, corners, 1.0, Color::WHITE.fade(0.12));
+    }
+}
+
+/// A place that can be clicked. It shows when the pointer is over it, and stays lit while it is `on`.
+pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
+    let id = ui.name(name);
+    let response = ui.interact(id, place, Sense::Click);
+    if response.hovered {
+        ui.ctx.set_cursor(Cursor::Hand);
+    }
+    let light = match (on || response.held, response.hovered) {
+        (true, _) => 1.0,
+        (false, true) => 0.7,
+        (false, false) => 0.0,
+    };
+    let light = ui.ctx.animate(id.with("light"), light, Motion::SMOOTH);
+    let color = ui.surface.fill().fade(light);
+    ui.painter().fill(place, Corners::Round(ROUND), color);
+    ui.focusable(&response);
+    ui.focus_ring(id, place, ROUND);
+    response
+}

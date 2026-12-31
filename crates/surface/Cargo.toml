@@ -1,0 +1,19 @@
+[package]
+name = "plumora-surface"
+description = "Surfaces of Wayland, and the words with the window manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+raw-window-handle.workspace = true
+rustix = { workspace = true, features = ["event"] }
+wayland-backend.workspace = true
+wayland-client.workspace = true
+wayland-protocols.workspace = true
+wayland-protocols-wlr.workspace = true
+
+[lints]
+workspace = true

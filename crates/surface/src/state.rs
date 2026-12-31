@@ -1,0 +1,184 @@
+//! Takes the events of Wayland and passes them on to whom they concern.
+
+use wayland_client::globals::GlobalListContents;
+use wayland_client::protocol::wl_callback::{self, WlCallback};
+use wayland_client::protocol::wl_compositor::WlCompositor;
+use wayland_client::protocol::wl_output::{self, WlOutput};
+use wayland_client::protocol::wl_pointer::{self, WlPointer};
+use wayland_client::protocol::wl_region::WlRegion;
+use wayland_client::protocol::wl_registry::{self, WlRegistry};
+use wayland_client::protocol::wl_seat::{self, WlSeat};
+use wayland_client::protocol::wl_surface::{self, WlSurface};
+use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop};
+use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1;
+use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
+use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_device_v1::WpCursorShapeDeviceV1;
+use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1::WpCursorShapeManagerV1;
+use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1;
+use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::{self, WpFractionalScaleV1};
+use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
+use wayland_protocols::wp::viewporter::client::wp_viewporter::WpViewporter;
+use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLayerShellV1;
+use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
+
+use crate::globals::Globals;
+use crate::layer::{LayerId, Layers};
+use crate::pointer::{Pointer, PointerEvent};
+use crate::screens::{ScreenId, Screens};
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Event {
+    /// One has come or gone.
+    Screens,
+    /// A layer has another size or scale, or its first one. It has to be drawn.
+    Resized(LayerId),
+    /// The picture that was drawn after [`ask_for_frame`](crate::Client::ask_for_frame) is seen, and it is time for the next one.
+    Frame(LayerId),
+    /// The window manager does not show it any more, such as when its screen has gone.
+    Closed(LayerId),
+    Pointer(LayerId, PointerEvent),
+}
+
+/// What the events of Wayland change. Each part belongs to the module that knows it, and hears of them from here.
+#[derive(Debug)]
+pub(crate) struct State {
+    pub(crate) globals: Globals,
+    pub(crate) screens: Screens,
+    pub(crate) layers: Layers,
+    pub(crate) pointer: Pointer,
+    pub(crate) events: Vec<Event>,
+}
+
+impl Dispatch<WlRegistry, GlobalListContents> for State {
+    fn event(
+        state: &mut Self,
+        registry: &WlRegistry,
+        event: wl_registry::Event,
+        _: &GlobalListContents,
+        _: &Connection,
+        handle: &QueueHandle<Self>,
+    ) {
+        match event {
+            wl_registry::Event::Global { name, interface, .. } if interface == WlOutput::interface().name => {
+                state.screens.add(registry, name, handle);
+            }
+            wl_registry::Event::GlobalRemove { name } if state.screens.remove(name) => {
+                state.events.push(Event::Screens);
+            }
+            _ => {}
+        }
+    }
+}
+
+impl Dispatch<WlOutput, ScreenId> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlOutput,
+        event: wl_output::Event,
+        id: &ScreenId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let wl_output::Event::Name { name } = event {
+            state.screens.set_name(*id, name);
+            state.events.push(Event::Screens);
+        }
+    }
+}
+
+impl Dispatch<ZwlrLayerSurfaceV1, LayerId> for State {
+    fn event(
+        state: &mut Self,
+        role: &ZwlrLayerSurfaceV1,
+        event: zwlr_layer_surface_v1::Event,
+        id: &LayerId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        match event {
+            zwlr_layer_surface_v1::Event::Configure { serial, width, height } => {
+                role.ack_configure(serial);
+                if state.layers.set_size(*id, (width, height)) {
+                    state.events.push(Event::Resized(*id));
+                }
+            }
+            zwlr_layer_surface_v1::Event::Closed => state.events.push(Event::Closed(*id)),
+            _ => {}
+        }
+    }
+}
+
+impl Dispatch<WpFractionalScaleV1, LayerId> for State {
+    fn event(
+        state: &mut Self,
+        _: &WpFractionalScaleV1,
+        event: wp_fractional_scale_v1::Event,
+        id: &LayerId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        let wp_fractional_scale_v1::Event::PreferredScale { scale } = event else { return };
+        if state.layers.set_scale(*id, scale) {
+            state.events.push(Event::Resized(*id));
+        }
+    }
+}
+
+impl Dispatch<WlCallback, LayerId> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlCallback,
+        _: wl_callback::Event,
+        id: &LayerId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        state.events.push(Event::Frame(*id));
+    }
+}
+
+impl Dispatch<WlSurface, ()> for State {
+    // Its scale comes from `WpFractionalScaleV1`, and nobody asks on which screen it is.
+    fn event(_: &mut Self, _: &WlSurface, _: wl_surface::Event, _: &(), _: &Connection, _: &QueueHandle<Self>) {}
+}
+
+impl Dispatch<WlSeat, ()> for State {
+    fn event(
+        state: &mut Self,
+        seat: &WlSeat,
+        event: wl_seat::Event,
+        (): &(),
+        _: &Connection,
+        handle: &QueueHandle<Self>,
+    ) {
+        if let wl_seat::Event::Capabilities { capabilities: WEnum::Value(has) } = event {
+            state.pointer.follow(seat, has, state.globals.shapes.as_ref(), handle);
+        }
+    }
+}
+
+impl Dispatch<WlPointer, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlPointer,
+        event: wl_pointer::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let Some((id, told)) = state.pointer.told(event, |surface| state.layers.of(surface)) {
+            state.events.push(Event::Pointer(id, told));
+        }
+    }
+}
+
+delegate_noop!(State: WlCompositor);
+delegate_noop!(State: WlRegion);
+delegate_noop!(State: ZwlrLayerShellV1);
+delegate_noop!(State: WpViewporter);
+delegate_noop!(State: WpViewport);
+delegate_noop!(State: WpFractionalScaleManagerV1);
+delegate_noop!(State: WpCursorShapeManagerV1);
+delegate_noop!(State: WpCursorShapeDeviceV1);
+delegate_noop!(State: ignore ExtBackgroundEffectManagerV1);
+delegate_noop!(State: ExtBackgroundEffectSurfaceV1);
