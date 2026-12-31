@@ -5,7 +5,7 @@ use plumora_look::link::{Act, Device, Level, Sound, SoundAct, Source};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, missing, one_of_said, row, slider};
+use crate::rows::{amount, card, missing, one_of_said, percent, row, slider};
 
 const PLAY: &str = to_say("Play on");
 const LOUD: &str = to_say("Volume");
@@ -91,8 +91,7 @@ fn level(ui: &mut Ui, here: &mut Here, name: &str, note: &str, level: Level, mos
             keep(here, source, loud);
             here.act(Act::Sound(SoundAct::Loud(source.clone(), loud)));
         }
-        let percent = format!("{} %", level.loud);
-        ui.secondary(percent.as_str());
+        amount(ui, &percent(level.loud.into(), 100));
     });
 }
 

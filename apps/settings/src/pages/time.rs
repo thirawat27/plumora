@@ -28,6 +28,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     let time = here.desktop.words.time(now.time(), hours, with_seconds);
     let date = here.desktop.words.long_date(now.date());
     card(ui, here, |ui, _| {
+        ui.space(18.0);
         for (text, style) in [(time, TextStyle::new(40.0).weight(Weight::Bold)), (date, TextStyle::new(15.0))] {
             let wide = ui.available_width();
             let text = layout(ui, &text, &style.max_lines(1), None);
@@ -35,6 +36,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             let ink = ui.surface.text();
             ui.painter().text(vec2(place.center().x - 0.5 * text.size.x, place.min.y), &text, ink);
         }
+        ui.space(18.0);
     });
     let next = if with_seconds { 1 } else { 60 - u64::from(now.second().unsigned_abs()).min(59) };
     ui.ctx.request_repaint_after(std::time::Duration::from_secs(next));

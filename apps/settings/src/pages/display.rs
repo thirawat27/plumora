@@ -5,7 +5,7 @@ use plumora_look::link::Act;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, fact, missing, row, slider};
+use crate::rows::{amount, card, fact, missing, percent, row, slider};
 
 const LIGHT: &str = to_say("Brightness");
 const SCREENS: &str = to_say("Screens");
@@ -25,6 +25,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                     }
                     here.act(Act::Screen(now));
                 }
+                amount(ui, &percent(light.now, light.most));
             });
         }),
         None => {

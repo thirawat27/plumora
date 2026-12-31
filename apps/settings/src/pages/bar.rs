@@ -1,13 +1,14 @@
 //! The bars.
 
-use alovira::{Icon, ResponseExt, Ui, Widgets};
+use alovira::{Icon, ResponseExt, Ui, Widgets, vec2};
 use plumora_look::settings::{
-    BAR_DATE, BAR_EVERYWHERE, BAR_JOINS, BAR_PERCENT, BAR_SECONDS, BAR_TITLES, BARS, Bar, Edge, Hides, Kind,
+    BAR_DATE, BAR_EVERYWHERE, BAR_JOINS, BAR_PERCENT, BAR_SECONDS, BAR_TITLES, BARS, Bar, DARK, Edge, Hides, Kind,
 };
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, choice, one_of, press, row, slider, switch};
+use crate::rows::{BETWEEN, amount, card, choice, ground, one_of, press, row, slider, switch};
+use crate::small;
 
 const EDGE: &str = to_say("Edge of the screen");
 const HIDES: &str = to_say("Hide the bar");
@@ -36,6 +37,7 @@ const WHEN: [(Hides, &str); 3] = [
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let bars = here.desktop.settings.get(&BARS);
+    preview(ui, here, &bars);
     let mut now = bars.clone();
     let count = now.len();
     let mut gone = None;
@@ -74,6 +76,17 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
 }
 
+/// The bars as they lie on the screen.
+fn preview(ui: &mut Ui, here: &Here, bars: &[Bar]) {
+    let place = ui.allocate(vec2(ui.available_width(), 190.0));
+    ground(ui, place);
+    let screen = place.shrink(12.0);
+    let wide = (screen.height() * 16.0 / 9.0).min(screen.width());
+    let screen = alovira::Rect::from_center_size(screen.center(), vec2(wide, screen.height()));
+    small::desktop(ui, here, screen, here.desktop.settings.get(&DARK), bars);
+    ui.space(BETWEEN - ui.spacing);
+}
+
 fn one(ui: &mut Ui, here: &mut Here, bar: &mut Bar, can_go: bool, goes: impl FnOnce()) {
     let name = here.say(EDGE);
     row(ui, here, &name, "", |ui, here| {
@@ -101,5 +114,6 @@ fn one(ui: &mut Ui, here: &mut Here, bar: &mut Bar, can_go: bool, goes: impl FnO
         if let Some(size) = slider(ui, &name, now, 44, 88) {
             bar.size = size.into();
         }
+        amount(ui, &format!("{now} px"));
     });
 }

@@ -2,30 +2,33 @@
 
 use std::path::Path;
 
-use alovira::{Color, Corners, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, rect, vec2};
-use plumora_look::settings::{BLUR, DARK, WALLPAPER};
+use alovira::access::{AccessNode, Role};
+use alovira::{Color, Motion, ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, rect, vec2};
+use plumora_look::settings::{ACCENT, BARS, BLUR, DARK, WALLPAPER};
 use plumora_look::words::to_say;
-use plumora_look::{button, layout};
+use plumora_look::{accent_colors, button, layout};
 
 use crate::here::Here;
-use crate::rows::{card, one_of, row, switch};
+use crate::rows::{BETWEEN, card, colors, ground, one_of, row, switch};
+use crate::small;
 
-const LIGHT_NAME: &str = to_say("Light");
-const DARK_NAME: &str = to_say("Dark");
+const LIGHT_NAME: &str = to_say("Light mode");
+const DARK_NAME: &str = to_say("Dark mode");
+const ACCENT_NAME: &str = to_say("Accent color");
 const BLUR_NAME: &str = to_say("See-through panels");
 const WALLPAPER_NAME: &str = to_say("Wallpaper");
 const COLOR_NAME: &str = to_say("Color of the wallpaper");
 const FILE_NAME: &str = to_say("Picture");
 
-pub const FINDS: &[&str] = &[LIGHT_NAME, DARK_NAME, BLUR_NAME, WALLPAPER_NAME, COLOR_NAME, FILE_NAME];
+pub const FINDS: &[&str] = &[LIGHT_NAME, DARK_NAME, ACCENT_NAME, BLUR_NAME, WALLPAPER_NAME, COLOR_NAME, FILE_NAME];
 
 const COLORS: [&str; 6] = ["#6A57D5", "#2F6FE4", "#0E8A8A", "#2A8C4A", "#C4377A", "#4A4C57"];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    ui.space(2.0);
     modes(ui, here);
-    ui.space(8.0);
+    ui.space(BETWEEN - ui.spacing);
     card(ui, here, |ui, here| {
+        accents(ui, here);
         switch(ui, here, BLUR_NAME, to_say("What is behind shines through, blurred"), &BLUR);
     });
     card(ui, here, wallpaper);
@@ -33,51 +36,57 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
 
 /// Two small desktops to choose from.
 fn modes(ui: &mut Ui, here: &mut Here) {
-    const GAP: f32 = 12.0;
+    const GAP: f32 = 14.0;
+    const AROUND: f32 = 6.0;
+    const NAME: f32 = 40.0;
     let is_dark = here.desktop.settings.get(&DARK);
+    let bars = here.desktop.settings.get(&BARS);
     let wide = 0.5 * (ui.available_width() - GAP);
-    let whole = ui.allocate(vec2(ui.available_width(), (0.52 * wide).min(170.0) + 40.0));
+    let high = (0.57 * (wide - 2.0 * AROUND)).min(190.0);
+    let whole = ui.allocate(vec2(ui.available_width(), high + AROUND + NAME));
     for (number, name) in [LIGHT_NAME, DARK_NAME].into_iter().enumerate() {
         let dark = number == 1;
-        let is_left = dark == here.is_mirrored;
-        let left = if is_left { whole.min.x } else { whole.max.x - wide };
+        let left = if dark == here.is_mirrored { whole.min.x } else { whole.max.x - wide };
         let place = rect(left, whole.min.y, wide, whole.height());
-        let response = button(ui, name, place, is_dark == dark);
-        let picture = Rect::from_min_max(place.min + vec2(8.0, 8.0), place.max - vec2(8.0, 36.0));
-        small_desktop(ui, picture, dark);
-        if is_dark == dark {
-            let accent = ui.ctx.theme.accent;
-            ui.painter().stroke(place, Corners::Round(12.0), 2.0, accent);
-        }
-        let text = here.say(name);
-        let text = layout(ui, &text, &TextStyle::new(14.5).weight(Weight::Semibold).max_lines(1), None);
+        ground(ui, place);
+        let response = button(ui, name, place, false);
+        let inner = rect(place.min.x + AROUND, place.min.y + AROUND, wide - 2.0 * AROUND, high);
+        small::desktop(ui, here, inner, dark, &bars);
+        let part = ui.ctx.animate(response.id.with("part"), f32::from(u8::from(is_dark == dark)), Motion::SMOOTH);
+        let accent = ui.ctx.theme.accent.fade(part);
+        ui.painter().stroke(place, 12.0, 2.0, accent);
+        let name = here.say(name);
+        let text = layout(ui, &name, &TextStyle::new(14.5).weight(Weight::Semibold).max_lines(1), None);
         let ink = ui.surface.text();
-        ui.painter().text(vec2(place.center().x - 0.5 * text.size.x, place.max.y - 28.0), &text, ink);
+        let left = if here.is_mirrored { place.max.x - 14.0 - text.size.x } else { place.min.x + 14.0 };
+        ui.painter().text(vec2(left, place.max.y - 0.5 * (NAME + text.size.y)), &text, ink);
+        ui.describe(|| AccessNode::new(response.id, Role::Radio, place, name.as_str()).toggled(is_dark == dark));
         if response.clicked && is_dark != dark {
             here.set_switch(&DARK, dark);
         }
     }
 }
 
-fn small_desktop(ui: &mut Ui, place: Rect, dark: bool) {
-    let [sky, window, side, text] = if dark {
-        [0x24_1B_4D, 0x3A_3B_45, 0x2C_2D_35, 0x9A_9C_A8]
-    } else {
-        [0xC9_C2_F5, 0xFF_FF_FF, 0xEC_EC_F2, 0xC4_C5_CF]
-    };
-    let accent = ui.ctx.theme.accent;
-    let (w, h) = (place.width(), place.height());
-    let at = |x: f32, y: f32, wide: f32, high: f32| rect(place.min.x + x * w, place.min.y + y * h, wide * w, high * h);
-    let mut painter = ui.painter();
-    painter.fill(place, Corners::Round(8.0), Color::hex(sky));
-    painter.fill(at(0.2, 0.14, 0.6, 0.58), Corners::Round(5.0), Color::hex(window));
-    painter.fill(at(0.2, 0.14, 0.17, 0.58), Corners::Round(5.0), Color::hex(side));
-    for (number, wide) in [0.3, 0.24, 0.27].into_iter().enumerate() {
-        painter.fill(at(0.42, 0.25 + 0.1 * number as f32, wide, 0.035), Corners::Capsule, Color::hex(text));
-    }
-    painter.fill(at(0.64, 0.58, 0.12, 0.07), Corners::Capsule, accent);
-    painter.fill(at(0.03, 0.83, 0.94, 0.12), Corners::Round(4.0), Color::hex(window));
-    painter.fill(at(0.06, 0.86, 0.035, 0.06), Corners::Capsule, accent);
+fn accents(ui: &mut Ui, here: &mut Here) {
+    let names = [
+        to_say("Purple"),
+        to_say("Blue"),
+        to_say("Teal"),
+        to_say("Green"),
+        to_say("Orange"),
+        to_say("Pink"),
+        to_say("Gray"),
+    ];
+    let known = ACCENT.kind.0;
+    let all: Vec<_> =
+        known.iter().zip(names).map(|((_, accent), name)| (accent_colors(*accent)[0], here.say(name))).collect();
+    let now = here.desktop.settings.get(&ACCENT);
+    let name = here.say(ACCENT_NAME);
+    row(ui, here, &name, "", |ui, here| {
+        if let Some(place) = colors(ui, here, &all, known.iter().position(|(_, one)| *one == now)) {
+            here.set_choice(&ACCENT, place);
+        }
+    });
 }
 
 fn wallpaper(ui: &mut Ui, here: &mut Here) {
@@ -110,28 +119,17 @@ fn wallpaper(ui: &mut Ui, here: &mut Here) {
     });
     if place == 2 {
         let name = here.say(COLOR_NAME);
-        row(ui, here, &name, "", |ui, here| colors(ui, here, &now));
+        row(ui, here, &name, "", |ui, here| {
+            let named = |color: &str| u32::from_str_radix(&color[1..], 16).unwrap_or_default();
+            let all = COLORS.map(|color| (Color::hex(named(color)), color.to_string()));
+            let chosen = COLORS.iter().position(|color| now.eq_ignore_ascii_case(color));
+            if let Some(place) = colors(ui, here, &all, chosen) {
+                here.set_text(&WALLPAPER, COLORS[place]);
+            }
+        });
     }
     if place == 3 {
         file(ui, here, &now);
-    }
-}
-
-fn colors(ui: &mut Ui, here: &mut Here, now: &str) {
-    for color in COLORS {
-        let place = ui.allocate(vec2(28.0, 28.0));
-        let response = ui.interact(ui.id().with(color), place, alovira::Sense::Click);
-        let shown = u32::from_str_radix(&color[1..], 16).unwrap_or_default();
-        ui.painter().fill(place.shrink(2.0), Corners::Capsule, Color::hex(shown));
-        if now.eq_ignore_ascii_case(color) {
-            let ink = ui.surface.text();
-            ui.painter().stroke(place, Corners::Capsule, 2.0, ink);
-        }
-        ui.focusable(&response);
-        ui.focus_ring(response.id, place, 14.0);
-        if response.clicked {
-            here.set_text(&WALLPAPER, color);
-        }
     }
 }
 

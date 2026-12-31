@@ -1,12 +1,12 @@
 //! The batteries, and what counts more: that they last, or a fast computer.
 
-use alovira::{Progress, Ui, Widgets};
+use alovira::{Progress, Ui};
 use plumora_look::link::{Act, Battery, Flow, Plan, PowerAct, Thing};
 use plumora_look::settings::BAR_PERCENT;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, missing, one_of, row, slider, switch};
+use crate::rows::{amount, card, missing, one_of, percent, row, slider, switch};
 
 const PLAN: &str = to_say("Energy mode");
 const BATTERY: &str = to_say("Battery");
@@ -50,6 +50,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                     }
                     here.act(Act::Power(PowerAct::Keys(now)));
                 }
+                amount(ui, &percent(keys.now, keys.most));
             });
         });
     }
@@ -69,8 +70,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
 fn level(ui: &mut Ui, here: &mut Here, name: &str, note: &str, level: u8) {
     row(ui, here, name, note, |ui, _| {
         ui.add(Progress::new(name, f32::from(level) / 100.0).width(160.0));
-        let percent = format!("{level} %");
-        ui.secondary(percent.as_str());
+        amount(ui, &percent(level.into(), 100));
     });
 }
 

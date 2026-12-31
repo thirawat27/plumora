@@ -32,7 +32,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         card(ui, here, |ui, here| {
             if network.nets.is_empty() {
                 let text = here.say("No network can be heard.");
+                ui.space(10.0);
                 here.note(ui, &text);
+                ui.space(10.0);
             }
             for net in &network.nets {
                 ui.keyed((&net.id.name, net.id.guard as u8), |ui| one(ui, here, net));
