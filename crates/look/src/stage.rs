@@ -3,81 +3,18 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
-use alovira::Ui;
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
-use plumora_link::{Frame, State, Topic};
+use plumora_link::Frame;
 use plumora_settings::{ACCENT, BLUR, CONTRAST, DARK, STILL};
 use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
 use crate::inputs::{pointed, pressed, shape_of};
+use crate::program::Program;
 use crate::theme::theme;
 use crate::window::{Names, Popup, Wanted, fitting, framed};
-
-/// What is on the screens, and how it looks.
-pub trait Program {
-    /// The layers that belong on the screens now.
-    fn layers(&self, _: &Desktop) -> Vec<Layer> {
-        Vec::new()
-    }
-
-    /// Draws a layer and says what it is like for the window manager.
-    fn draw(&mut self, _: &Layer, _: &mut Ui, _: &mut Desktop) -> Look {
-        Look::default()
-    }
-
-    /// The ordinary window that it has. The program ends when somebody closes it. Only its title can change later.
-    fn window(&self, _: &Desktop) -> Option<OwnWindow> {
-        None
-    }
-
-    /// Draws what is in it, in all of its area. At the end of its top lie its [buttons](crate::TITLE_BUTTONS).
-    fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) {}
-
-    /// Whether somebody is to press the keys for something now. Then none of them does anything else.
-    fn wants_keys(&self) -> bool {
-        false
-    }
-
-    /// Those that were pressed, such as `super+shift+left`.
-    fn keys(&mut self, _: &str) {}
-
-    /// How much larger everything on a layer is than usual.
-    fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
-        1.0
-    }
-
-    /// Whether it has to know the windows and the workspaces.
-    fn follows_windows(&self) -> bool {
-        false
-    }
-
-    /// What is open beside a layer now, such as a menu.
-    fn popup(&self) -> Option<Popup> {
-        None
-    }
-
-    /// Draws that popup, whose size is its own.
-    fn draw_popup(&mut self, _: &mut Ui, _: &mut Desktop) -> Look {
-        Look::default()
-    }
-
-    /// Somebody has clicked beside it, or its layer has gone.
-    fn popup_closed(&mut self) {}
-
-    /// What the daemon tells has to be known, beside the settings.
-    fn topics(&self) -> &[Topic] {
-        &[]
-    }
-
-    /// Something of that is new. Everything is drawn again after it.
-    fn hear(&mut self, _: State, _: &mut Desktop) {}
-
-    /// Somebody wants the menu, or no longer. Only a program that follows the windows hears it.
-    fn ask_for_menu(&mut self, _: &mut Desktop) {}
-}
 
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
@@ -137,12 +74,18 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).min();
-        let files = stage.desktop.files();
-        for event in client.wait(due, &files).map_err(|error| error.to_string())? {
+        let files: Vec<_> = stage.desktop.files().into_iter().chain(program.bell()).collect();
+        let events = client.wait(due, &files).map_err(|error| error.to_string())?;
+        drop(files);
+        for event in events {
             stage.take(&mut client, program, event);
         }
         stage.look_at_time(Instant::now());
         stage.hear(&mut client, program);
+        if program.listen(&mut stage.desktop) {
+            stage.follow(&mut client, program);
+            stage.make_stale();
+        }
     }
     Ok(())
 }

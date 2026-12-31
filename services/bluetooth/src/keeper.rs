@@ -5,11 +5,10 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use plumora_bus::BUS;
+use plumora_bus::{BUS, Later};
 use plumora_link::{BlueWhy, Bluetooth, BluetoothAct, Question, State};
 use zbus::{Connection, Message, OwnedObjectPath};
 
-use crate::agent::Answer;
 use crate::event::Event;
 use crate::work::{Job, builder, work};
 use crate::world::{ADAPTER, BATTERY, BLUEZ, DEVICE, Interfaces, Values, World};
@@ -30,7 +29,7 @@ struct Keeper<'a> {
     searches_until: Option<Instant>,
     /// The address of the device that is about to be connected.
     begins: Option<String>,
-    answer: Answer,
+    answer: Later<Option<String>>,
     asks: Option<Question>,
     failed: Option<BlueWhy>,
 }
@@ -175,7 +174,7 @@ impl Keeper<'_> {
                     // Both at once go wrong with many radios.
                     self.search(false);
                     self.begins = Some(id);
-                    self.answer = Answer::default();
+                    self.answer = Later::default();
                     self.begin(Job::Join { device, is_known });
                 }
             }

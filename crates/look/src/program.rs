@@ -1,0 +1,83 @@
+//! What each program of the desktop is for the loop that runs it.
+
+use std::os::fd::BorrowedFd;
+
+use alovira::Ui;
+use plumora_link::{State, Topic};
+use plumora_surface::{Layer, Look, OwnWindow};
+
+use crate::desktop::Desktop;
+use crate::window::Popup;
+
+/// What is on the screens, and how it looks.
+pub trait Program {
+    /// The layers that belong on the screens now.
+    fn layers(&self, _: &Desktop) -> Vec<Layer> {
+        Vec::new()
+    }
+
+    /// Draws a layer and says what it is like for the window manager.
+    fn draw(&mut self, _: &Layer, _: &mut Ui, _: &mut Desktop) -> Look {
+        Look::default()
+    }
+
+    /// The ordinary window that it has. The program ends when somebody closes it. Only its title can change later.
+    fn window(&self, _: &Desktop) -> Option<OwnWindow> {
+        None
+    }
+
+    /// Draws what is in it, in all of its area. At the end of its top lie its [buttons](crate::TITLE_BUTTONS).
+    fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) {}
+
+    /// Whether somebody is to press the keys for something now. Then none of them does anything else.
+    fn wants_keys(&self) -> bool {
+        false
+    }
+
+    /// Those that were pressed, such as `super+shift+left`.
+    fn keys(&mut self, _: &str) {}
+
+    /// How much larger everything on a layer is than usual.
+    fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
+        1.0
+    }
+
+    /// Whether it has to know the windows and the workspaces.
+    fn follows_windows(&self) -> bool {
+        false
+    }
+
+    /// What is open beside a layer now, such as a menu.
+    fn popup(&self) -> Option<Popup> {
+        None
+    }
+
+    /// Draws that popup, whose size is its own.
+    fn draw_popup(&mut self, _: &mut Ui, _: &mut Desktop) -> Look {
+        Look::default()
+    }
+
+    /// Somebody has clicked beside it, or its layer has gone.
+    fn popup_closed(&mut self) {}
+
+    /// What the daemon tells has to be known, beside the settings.
+    fn topics(&self) -> &[Topic] {
+        &[]
+    }
+
+    /// Something of that is new. Everything is drawn again after it.
+    fn hear(&mut self, _: State, _: &mut Desktop) {}
+
+    /// Somebody wants the menu, or no longer. Only a program that follows the windows hears it.
+    fn ask_for_menu(&mut self, _: &mut Desktop) {}
+
+    /// Something else that it waits for, beside the window manager and the daemon.
+    fn bell(&self) -> Option<BorrowedFd<'_>> {
+        None
+    }
+
+    /// Hears what that has to tell. Everything is drawn again if it says that something is new.
+    fn listen(&mut self, _: &mut Desktop) -> bool {
+        false
+    }
+}

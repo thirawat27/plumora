@@ -4,10 +4,11 @@
 use std::sync::mpsc::Sender;
 use std::time::Duration;
 
+use plumora_bus::Later;
 use plumora_link::BlueWhy;
 use zbus::{Connection, DynamicType, Error, Message, ObjectPath, Variant, connection};
 
-use crate::agent::{Agent, Answer, PLACE};
+use crate::agent::{Agent, PLACE};
 use crate::event::Event;
 use crate::world::{ADAPTER, BLUEZ, DEVICE};
 
@@ -33,7 +34,12 @@ pub fn builder(address: Option<&str>) -> connection::Builder<'_> {
     address.map_or_else(connection::Builder::system, connection::Builder::address)
 }
 
-pub fn work(address: Option<&str>, job: &Job, events: &Sender<Event>, answer: &Answer) -> Result<(), BlueWhy> {
+pub fn work(
+    address: Option<&str>,
+    job: &Job,
+    events: &Sender<Event>,
+    answer: &Later<Option<String>>,
+) -> Result<(), BlueWhy> {
     let agent = Agent { events: events.clone(), answer: answer.clone() };
     let builder = builder(address).method_timeout(PATIENCE).serve_at(PLACE, agent);
     let done = zbus::block_on(builder.build()).and_then(|connection| Worker(connection).work(job));

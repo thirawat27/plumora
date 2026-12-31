@@ -1,5 +1,6 @@
 //! What all services have in common that talk with others on D-Bus: going there, and hearing it.
 
+mod later;
 #[cfg(feature = "trial")]
 mod trial;
 
@@ -11,6 +12,7 @@ use futures_util::StreamExt;
 use zbus::message::Type;
 use zbus::{Connection, Error, Message, MessageStream, connection, fdo};
 
+pub use later::Later;
 #[cfg(feature = "trial")]
 pub use trial::Trial;
 
