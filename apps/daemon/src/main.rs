@@ -14,6 +14,7 @@ use plumora_link::Act;
 use plumora_power::Power;
 use plumora_settings::Settings;
 use plumora_signs::Signs;
+use plumora_sound::Sound;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
 const WITH_INPUT: &str = "--with-input";
@@ -45,10 +46,12 @@ fn run() -> Result<(), String> {
     };
     let signs = Signs::start(None, tell());
     let power = Power::start(None, tell());
+    let sound = Sound::start(None, tell());
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Sign { number, does } => signs.act(number, does),
         Act::Power(does) => power.act(does),
+        Act::Sound(does) => sound.act(does),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

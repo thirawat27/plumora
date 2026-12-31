@@ -39,13 +39,13 @@ pub fn run(address: Option<&str>, events: &Sender<Event>, heard: &Receiver<Event
         rules.push(format!("type='signal',sender='{name}'"));
         rules.push(format!("type='signal',sender='{BUS}',member='NameOwnerChanged',arg0='{name}'"));
     }
-    plumora_bus::always("the bus of the system", heard, || {
+    plumora_base::always("the bus of the system", heard, || {
         tell(State::Power(Power::default()));
         let builder = address.map_or_else(connection::Builder::system, connection::Builder::address);
         let event = |message: Option<_>| message.map_or(Event::Ended, Event::Heard);
         let connection = plumora_bus::begin(builder, &rules, events, event)?;
         Keeper { connection, is_there: [true; NAMES.len()], keys: None, plans: None }.follow(heard, tell);
-        Ok(())
+        zbus::Result::Ok(())
     });
 }
 

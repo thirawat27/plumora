@@ -11,6 +11,7 @@ plumora-link.workspace = true
 plumora-settings.workspace = true
 plumora-power.workspace = true
 plumora-signs.workspace = true
+plumora-sound.workspace = true
 rustix = { workspace = true, features = ["fs"] }
 
 [lints]

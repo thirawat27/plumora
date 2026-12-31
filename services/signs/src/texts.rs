@@ -1,6 +1,6 @@
 //! Texts of other programs, which can be anything.
 
-use plumora_bus::clean;
+use plumora_base::clean;
 
 /// Without marks such as `<b>`, in a few lines.
 pub fn plain(text: &str) -> String {

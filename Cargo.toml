@@ -22,9 +22,11 @@ plumora-power = { path = "services/power" }
 plumora-programs = { path = "crates/programs" }
 plumora-settings = { path = "crates/settings" }
 plumora-signs = { path = "services/signs" }
+plumora-sound = { path = "services/sound" }
 plumora-surface = { path = "crates/surface" }
 plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
+pulseaudio = "0.3.2"
 raw-window-handle = "0.6.2"
 resvg = { version = "0.51.0", default-features = false }
 rustix = "1.1.7"

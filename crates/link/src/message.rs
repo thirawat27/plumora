@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::power::{Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
+use crate::sound::{Sound, SoundAct};
 
 pub const VERSION: u32 = 2;
 
@@ -39,6 +40,7 @@ pub enum Act {
         does: SignAct,
     },
     Power(PowerAct),
+    Sound(SoundAct),
 }
 
 /// From the daemon.
@@ -59,6 +61,7 @@ pub enum Topic {
     SignMenu,
     Badges,
     Power,
+    Sound,
 }
 
 /// How something is, always all of it.
@@ -73,6 +76,7 @@ pub enum State {
     SignMenu(Option<SignMenu>),
     Badges(Vec<Badge>),
     Power(Power),
+    Sound(Sound),
 }
 
 impl State {
@@ -83,6 +87,7 @@ impl State {
             Self::SignMenu(_) => Topic::SignMenu,
             Self::Badges(_) => Topic::Badges,
             Self::Power(_) => Topic::Power,
+            Self::Sound(_) => Topic::Sound,
         }
     }
 }

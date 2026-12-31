@@ -5,6 +5,7 @@ mod message;
 mod place;
 mod power;
 mod signs;
+mod sound;
 mod talk;
 mod wire;
 
@@ -13,5 +14,6 @@ pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use place::socket;
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
+pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use talk::Talk;
 pub use wire::{Lines, line};

@@ -2,7 +2,8 @@
 
 use std::fs;
 
-use plumora_bus::{BUS, clean};
+use plumora_base::clean;
+use plumora_bus::BUS;
 use zbus::Connection;
 
 /// The longest message that is looked at. No sign needs more.

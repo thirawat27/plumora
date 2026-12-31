@@ -75,7 +75,7 @@ struct Keeper<'a> {
 
 pub fn run(address: Option<&str>, events: &Sender<Event>, heard: &Receiver<Event>, tell: &dyn Fn(State)) {
     let (listed, mut last) = (Listed::default(), (0, 0));
-    plumora_bus::always("the bus of the session", heard, || {
+    plumora_base::always("the bus of the session", heard, || {
         // Whoever starts later hears that there is nothing.
         tell(State::Signs(Vec::new()));
         tell(State::SignMenu(None));
@@ -88,7 +88,7 @@ pub fn run(address: Option<&str>, events: &Sender<Event>, heard: &Receiver<Event
         keeper.follow(heard);
         last = keeper.last;
         listed.lock().unwrap_or_else(PoisonError::into_inner).clear();
-        Ok(())
+        zbus::Result::Ok(())
     });
 }
 

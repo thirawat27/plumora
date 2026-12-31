@@ -1,0 +1,15 @@
+[package]
+name = "plumora-sound"
+description = "How loud the computer is, on what it plays and with what it hears, for Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+plumora-link.workspace = true
+pulseaudio.workspace = true
+
+[lints]
+workspace = true

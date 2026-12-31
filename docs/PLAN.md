@@ -74,6 +74,7 @@ Plumora เป็นเดสก์ท็อป (DE) บน Wayland สำหร
 | วันและเวลา | `jiff` | 1.1.1 |
 | Wayland ฝั่ง Rust | `wayland-client` | 0.31.15 |
 | D-Bus | `zbus` | 6.11.1 |
+| เสียง ทั้ง PipeWire และ PulseAudio **[เสนอ]** เพราะเป็น Rust ล้วน จึงไม่ต้องพึ่งไลบรารี C เพิ่ม | `pulseaudio` | 0.3.2 |
 | โปรแกรมอ่านหน้าจอ | `nexaccess-unix` | 0.3.14 |
 | เรียกระบบ | `rustix` | 1.1.7 |
 | ควบคุมจากระยะไกล | libei (ฝั่ง `libeis`) | ตรวจตอนเริ่มด่าน 7 |
@@ -167,7 +168,7 @@ Plumora เป็นเดสก์ท็อป (DE) บน Wayland สำหร
 |---|---|---|
 | `protocol/` | สำเนาของ `luminus-shell.xml` จาก Luminus รุ่นที่ล็อก | ไม่มี |
 | `crates/base` | ชนิดข้อมูลร่วม ไฟล์ เวลา ข้อผิดพลาด | ไม่มี |
-| `crates/bus` | ต่อ D-Bus ฟังสัญญาณ และต่อใหม่เมื่อหลุด (ทุกบริการต้องทำเหมือนกัน แต่ `services` ห้ามพึ่งกัน) | `base` |
+| `crates/bus` | ต่อ D-Bus และฟังสัญญาณ (ทุกบริการต้องทำเหมือนกัน แต่ `services` ห้ามพึ่งกัน) | `base` |
 | `crates/words` | ภาษา คำแปล วันที่ | `base` |
 | `crates/settings` | ตารางการตั้งค่าทั้งหมด อ่านและเขียนไฟล์ | `base`, `words` |
 | `crates/link` | ข้อความระหว่าง daemon กับหน้าจอ | `base`, `settings` |

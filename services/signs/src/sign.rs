@@ -2,7 +2,8 @@
 
 use std::collections::HashMap;
 
-use plumora_bus::{clean, is_refused};
+use plumora_base::clean;
+use plumora_bus::is_refused;
 use plumora_link::{Drawn, Sign};
 use zbus::{Connection, Variant};
 
