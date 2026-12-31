@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["tools/dev"]
+# The rest runs on Linux only.
+default-members = ["tools/dev"]
+
+[workspace.package]
+version = "1.0.0-alpha.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"

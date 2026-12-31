@@ -1,0 +1,14 @@
+[package]
+name = "plumora-dev"
+description = "Builds, checks and tries Plumora: cargo plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+toml = "1"
+
+[lints]
+workspace = true
