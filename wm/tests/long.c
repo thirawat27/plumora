@@ -1,0 +1,214 @@
+// Does everything at random for a while, to see that nothing breaks and no memory goes: long <plumora-wm>
+// It takes some seconds, or as many as PLUMORA_LONG says. PLUMORA_SEED repeats a run that has failed.
+#include <linux/input-event-codes.h>
+#include <signal.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "plumora-shell-v1-client.h"
+#include "program.h"
+#include "wlr-foreign-toplevel-management-unstable-v1-client.h"
+#include "wlr-layer-shell-unstable-v1-client.h"
+#include "xdg-shell-client.h"
+
+enum {
+	SHEETS = 8,
+	HIGH = 36,
+	MOST_GROWTH = 16 * 1024, // KiB
+};
+
+static struct {
+	struct program *program;
+	struct program *drawer; // of titles, or NULL
+	struct plumora_frames_v1 *titles;
+	struct sheet *sheets[SHEETS]; // each may be NULL
+	int screens;
+	bool down;
+} all;
+
+static int any(int below) {
+	return rand() % below;
+}
+
+static double now(void) {
+	struct timespec time;
+	clock_gettime(CLOCK_MONOTONIC, &time);
+	return (double)time.tv_sec + (double)time.tv_nsec / 1e9;
+}
+
+// What the window manager keeps for itself, in KiB.
+static long memory_of(pid_t program) {
+	char path[64], line[128];
+	long kept = -1;
+	snprintf(path, sizeof(path), "/proc/%d/status", program);
+	FILE *file = fopen(path, "r");
+	CHECK(file != NULL);
+	while (fgets(line, sizeof(line), file) != NULL) {
+		sscanf(line, "RssAnon: %ld", &kept);
+	}
+	fclose(file);
+	return kept;
+}
+
+// The memory checkers keep what is given back for a while.
+static bool is_checked(pid_t program) {
+	char path[64], line[512];
+	bool found = false;
+	snprintf(path, sizeof(path), "/proc/%d/maps", program);
+	FILE *file = fopen(path, "r");
+	CHECK(file != NULL);
+	while (fgets(line, sizeof(line), file) != NULL) {
+		found = found || strstr(line, "libasan") != NULL;
+	}
+	fclose(file);
+	return found;
+}
+
+// The program with the titles draws each new one once.
+static void on_frame(void *data, struct plumora_frames_v1 *titles, struct plumora_frame_v1 *frame) {
+	const int width = 160;
+	uint32_t *dots;
+	struct wl_buffer *buffer = program_buffer(all.drawer, width, HIGH, WL_SHM_FORMAT_ARGB8888, &dots);
+	munmap(dots, (size_t)(width * HIGH) * 4);
+	for (uint32_t button = PLUMORA_FRAME_V1_BUTTON_HIDE; button <= PLUMORA_FRAME_V1_BUTTON_CLOSE; button++) {
+		plumora_frame_v1_set_button(frame, button, 60 + (int)button * 25, 25);
+	}
+	plumora_frame_v1_show(frame, buffer, 30, 50, 80);
+	wl_buffer_destroy(buffer);
+}
+static const struct plumora_frames_v1_listener titles_listener = {.frame = on_frame};
+
+static void change_drawer(void) {
+	if (all.drawer != NULL) {
+		// As when it crashes.
+		wl_display_disconnect(all.drawer->display);
+		free(all.drawer);
+		all.drawer = NULL;
+		return;
+	}
+	all.drawer = program_join(all.program);
+	all.titles = wl_registry_bind(all.drawer->registry, all.drawer->titles_name, &plumora_frames_v1_interface, 1);
+	plumora_frames_v1_add_listener(all.titles, &titles_listener, NULL);
+	plumora_frames_v1_set_style(all.titles, any(8) == 0 ? 20 : HIGH, 0xf0f0f3, 0xdcdce3);
+	program_settle(all.drawer);
+}
+
+static void open_sheet(struct sheet **sheet) {
+	const uint32_t color = 0xff000000 | (uint32_t)rand();
+	if (any(4) == 0) {
+		const uint32_t edges[] = {0, ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP, ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM};
+		int keeps = any(2) * 30;
+		*sheet = layer_open(all.program, (uint32_t)any(4), edges[any(3)], 100 + any(300), 30 + any(30), keeps, color);
+		return;
+	}
+	all.program->wants_frames = any(4) != 0;
+	*sheet = window_open(all.program, 50 + any(500), 50 + any(400), color, "A window");
+}
+
+static void change_window(struct sheet *sheet) {
+	char title[32];
+	switch (any(8)) {
+	case 0:
+		snprintf(title, sizeof(title), "Title %d", rand());
+		xdg_toplevel_set_title(sheet->toplevel, title);
+		break;
+	case 1:
+		xdg_toplevel_set_maximized(sheet->toplevel);
+		break;
+	case 2:
+		xdg_toplevel_unset_maximized(sheet->toplevel);
+		break;
+	case 3:
+		xdg_toplevel_set_fullscreen(sheet->toplevel, NULL);
+		break;
+	case 4:
+		xdg_toplevel_unset_fullscreen(sheet->toplevel);
+		break;
+	case 5:
+		xdg_toplevel_set_minimized(sheet->toplevel);
+		break;
+	case 6:
+		xdg_toplevel_move(sheet->toplevel, all.program->seat, all.program->serial);
+		break;
+	default:
+		xdg_toplevel_resize(sheet->toplevel, all.program->seat, all.program->serial, (uint32_t)(1 + any(2)));
+	}
+	program_settle(all.program);
+}
+
+static void do_something(void) {
+	struct program *program = all.program;
+	struct sheet **sheet = &all.sheets[any(SHEETS)];
+	int what = any(100);
+	if (what < 35) {
+		hand_move(program, any(1280), any(720));
+	} else if (what < 60) {
+		all.down = !all.down;
+		hand_press(program, all.down);
+	} else if (what < 85) {
+		if (*sheet == NULL) {
+			open_sheet(sheet);
+		} else if ((*sheet)->toplevel == NULL || any(4) == 0) {
+			sheet_close(*sheet);
+			*sheet = NULL;
+		} else {
+			change_window(*sheet);
+		}
+	} else if (what < 93) {
+		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
+	} else if (what < 95) {
+		change_drawer();
+	} else if (what < 97) {
+		// One stays, and it is of no use to have many.
+		bool more = all.screens < 3 && any(2) == 0;
+		if (more || all.screens > 1) {
+			all.screens += more ? 1 : -1;
+			CHECK(kill(program->manager, more ? SIGUSR1 : SIGUSR2) == 0);
+			program_settle(program);
+		}
+	} else if (what < 98) {
+		shot_screen(program);
+	} else if (all.drawer != NULL) {
+		program_settle(all.drawer);
+	}
+	// Those that were asked to go do so.
+	for (int at = 0; at < SHEETS; at++) {
+		if (all.sheets[at] != NULL && all.sheets[at]->closed) {
+			sheet_close(all.sheets[at]);
+			all.sheets[at] = NULL;
+		}
+	}
+	if (all.drawer != NULL) {
+		program_settle(all.drawer);
+	}
+}
+
+int main(int count, char *words[]) {
+	CHECK(count == 2);
+	const char *seconds = getenv("PLUMORA_LONG"), *given = getenv("PLUMORA_SEED");
+	const double lasts = seconds != NULL ? atof(seconds) : 8, begin = now();
+	const unsigned seed = given != NULL ? (unsigned)atoi(given) : (unsigned)time(NULL);
+	fprintf(stderr, "PLUMORA_SEED=%u\n", seed);
+	srand(seed);
+	all.program = program_start(words[1]);
+	all.screens = 1;
+	const pid_t manager = all.program->manager;
+
+	// After a fifth of the time everything has happened at least once.
+	long before = 0, steps = 0;
+	while (now() - begin < lasts) {
+		do_something();
+		steps++;
+		if (before == 0 && now() - begin > lasts / 5) {
+			before = memory_of(manager);
+		}
+	}
+	long after = memory_of(manager);
+	bool checked = is_checked(manager);
+	printf("%ld steps, from %ld to %ld KiB\n", steps, before, after);
+	CHECK(checked || after - before < MOST_GROWTH);
+	program_end(all.program);
+	return EXIT_SUCCESS;
+}
