@@ -1,0 +1,148 @@
+//! Runs the daemon in a folder of its own.
+
+use std::fs;
+use std::io::{Read, Write};
+use std::os::unix::net::UnixStream;
+use std::path::PathBuf;
+use std::process::{Child, Command, Stdio};
+use std::thread::sleep;
+use std::time::{Duration, Instant};
+
+use plumora_link::{Act, Ask, Follower, State, Talk, Topic, line};
+
+struct Daemon {
+    folder: PathBuf,
+    child: Child,
+}
+
+impl Daemon {
+    fn start(name: &str) -> Self {
+        let folder = std::env::temp_dir().join(format!("plumora-daemon-{}-{name}", std::process::id()));
+        fs::create_dir_all(folder.join("config")).unwrap();
+        let child = Self::run(&folder);
+        let daemon = Self { folder, child };
+        daemon.wait();
+        daemon
+    }
+
+    fn run(folder: &PathBuf) -> Child {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_plumora-daemon"));
+        command.env("XDG_RUNTIME_DIR", folder).env("XDG_CONFIG_HOME", folder.join("config"));
+        command.env("WAYLAND_DISPLAY", "wayland-5").stderr(Stdio::null()).spawn().unwrap()
+    }
+
+    fn wait(&self) {
+        until(|| Talk::begin(&self.socket()).is_ok());
+    }
+
+    fn socket(&self) -> PathBuf {
+        self.folder.join("plumora/wayland-5")
+    }
+
+    fn file(&self) -> PathBuf {
+        self.folder.join("config/plumora/settings.toml")
+    }
+
+    fn crash(&mut self) {
+        self.child.kill().unwrap();
+        self.child.wait().unwrap();
+    }
+}
+
+impl Drop for Daemon {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+        let _ = fs::remove_dir_all(&self.folder);
+    }
+}
+
+fn until(mut done: impl FnMut() -> bool) {
+    let end = Instant::now() + Duration::from_secs(10);
+    while !done() {
+        assert!(Instant::now() < end, "it takes too long");
+        sleep(Duration::from_millis(5));
+    }
+}
+
+fn dark(is: bool) -> State {
+    State::Settings(format!("[look]\ndark = {is}\n"))
+}
+
+fn set_dark(word: &str) -> Act {
+    Act::Set { name: "look.dark".into(), word: word.into() }
+}
+
+#[test]
+fn a_change_reaches_the_file_and_everybody() {
+    let daemon = Daemon::start("change");
+    let mut other = Talk::begin(&daemon.socket()).unwrap();
+    other.follow(&[Topic::Settings]).unwrap();
+    assert_eq!(other.state().unwrap(), State::Settings(String::new()));
+    let mut talk = Talk::begin(&daemon.socket()).unwrap();
+    talk.act(set_dark("on")).unwrap();
+    assert_eq!(fs::read_to_string(daemon.file()).unwrap(), "[look]\ndark = true\n");
+    assert_eq!(other.state().unwrap(), dark(true));
+    let why = talk.act(set_dark("blue")).unwrap_err().to_string();
+    assert_eq!(why, "look.dark has to be true or false");
+    talk.act(Act::Forget { name: "look.dark".into() }).unwrap();
+    assert_eq!(other.state().unwrap(), State::Settings(String::new()));
+}
+
+#[test]
+fn a_file_that_somebody_writes_counts_at_once() {
+    let daemon = Daemon::start("file");
+    let mut talk = Talk::begin(&daemon.socket()).unwrap();
+    talk.follow(&[Topic::Settings]).unwrap();
+    talk.state().unwrap();
+    until(|| daemon.file().parent().unwrap().is_dir());
+    fs::write(daemon.file(), "[look]\ndark = true\n").unwrap();
+    assert_eq!(talk.state().unwrap(), dark(true));
+    // As most editors do it.
+    let new = daemon.file().with_extension("new");
+    fs::write(&new, "[look]\ndark = false\n").unwrap();
+    fs::rename(new, daemon.file()).unwrap();
+    assert_eq!(talk.state().unwrap(), dark(false));
+}
+
+#[test]
+fn who_follows_finds_the_next_daemon() {
+    let mut daemon = Daemon::start("crash");
+    let mut follower = Follower::new(daemon.socket(), &[Topic::Settings]);
+    let mut heard = Vec::new();
+    until(|| {
+        heard.extend(follower.take());
+        !heard.is_empty()
+    });
+    assert!(follower.act(set_dark("on")));
+    until(|| follower.take() == [dark(true)]);
+    daemon.crash();
+    until(|| follower.take().is_empty() && follower.file().is_none());
+    assert!(!follower.act(set_dark("off")));
+    daemon.child = Daemon::run(&daemon.folder);
+    let begin = Instant::now();
+    until(|| follower.take() == [dark(true)]);
+    assert!(begin.elapsed() < Duration::from_secs(2), "{:?}", begin.elapsed());
+}
+
+#[test]
+fn a_second_daemon_does_not_take_the_place_of_the_first() {
+    let daemon = Daemon::start("second");
+    let mut second = Daemon::run(&daemon.folder);
+    assert!(!second.wait().unwrap().success());
+    Talk::begin(&daemon.socket()).unwrap().act(set_dark("on")).unwrap();
+}
+
+#[test]
+fn who_talks_nonsense_disturbs_nobody() {
+    let daemon = Daemon::start("nonsense");
+    let mut rude = UnixStream::connect(daemon.socket()).unwrap();
+    rude.write_all(b"GET / HTTP/1.1\n\n").unwrap();
+    assert_eq!(rude.read(&mut [0; 64]).unwrap(), 0);
+    let mut old = UnixStream::connect(daemon.socket()).unwrap();
+    old.write_all(line(&Ask::Hello(0)).as_bytes()).unwrap();
+    let mut heard = String::new();
+    old.read_to_string(&mut heard).unwrap();
+    assert_eq!(heard, "{\"hello\":1}\n");
+    Talk::begin(&daemon.socket()).unwrap().act(set_dark("on")).unwrap();
+}

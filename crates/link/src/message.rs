@@ -1,0 +1,60 @@
+//! What is said. Both sides come from the same package, but after an update an old bar may still talk with a new daemon.
+//! So whatever changes here that an old one would misunderstand needs a new `VERSION`.
+
+use serde::{Deserialize, Serialize};
+
+pub const VERSION: u32 = 1;
+
+/// To the daemon.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Ask {
+    /// The first thing that is said.
+    Hello(u32),
+    /// Tell how these are, now and whenever they change.
+    Follow(Vec<Topic>),
+    /// The answer has the same number.
+    Act(u64, Act),
+}
+
+/// Something that the daemon does.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Act {
+    /// Sets the setting of this name to what somebody typed.
+    Set { name: String, word: String },
+    /// Back to the usual.
+    Forget { name: String },
+}
+
+/// From the daemon.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Told {
+    Hello(u32),
+    State(State),
+    /// Whether it was done, or why not.
+    Answer(u64, Result<(), String>),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Topic {
+    Settings,
+}
+
+/// How something is, always all of it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum State {
+    /// The file with the settings as it is now.
+    Settings(String),
+}
+
+impl State {
+    pub const fn topic(&self) -> Topic {
+        match self {
+            Self::Settings(_) => Topic::Settings,
+        }
+    }
+}

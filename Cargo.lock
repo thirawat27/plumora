@@ -2082,6 +2082,15 @@ name = "plumora-base"
 version = "1.0.0-alpha.0"
 
 [[package]]
+name = "plumora-daemon"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-link",
+ "plumora-settings",
+ "rustix 1.1.7",
+]
+
+[[package]]
 name = "plumora-dev"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2096,6 +2105,14 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
  "plumora-look",
+]
+
+[[package]]
+name = "plumora-link"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -1,0 +1,15 @@
+[package]
+name = "plumora-daemon"
+description = "Keeps the settings of Plumora, and knows how the computer is"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-link.workspace = true
+plumora-settings.workspace = true
+rustix = { workspace = true, features = ["fs"] }
+
+[lints]
+workspace = true
