@@ -56,13 +56,23 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `windows.follow` | `false` | The window below the pointer has the keyboard, without a click |
 | `windows.raise` | `false` | That window comes to the front as well, after a moment |
 | `windows.spaces` | `4` | How many workspaces there are after the login, from 1 to 12 |
-| `windows.remember` | `false` | A program opens its window again where it was the last time, and as large |
+| `windows.own_spaces` | `false` | Workspaces come and go by themselves: there is always an empty one behind the last one with a window, and the other empty ones go when you leave them. Those that have a name stay, and so do all before them. `windows.spaces` does not count then |
+| `windows.space_names` | `[]` | Names for workspaces by their numbers, such as `["1 = Work", "2 = Mail"]`. The bar, the overview and the menu of a window show them. A name has no comma |
+| `windows.place` | `"middle"` | Where new windows open: `"middle"` of the screen, each a little further down than the one before, `"free"` where they cover the least of the others, or `"pointer"` below the pointer. Dialogs stay with their window |
+| `windows.double_click` | `"fill"` | What a double click on the title does: `"fill"` fills the screen or goes back, `"down"` makes the window as high as the screen, `"roll"` leaves only the title, `"hide"` puts it away, `"lower"` puts it behind the others, or `"nothing"`. See [below](#titles-of-windows) |
+| `windows.middle_click` | `"nothing"` | The same for the middle button: `"lower"`, `"roll"`, `"hide"`, `"fill"` or `"nothing"` |
+| `windows.right_click` | `"menu"` | The same for the right button: `"menu"`, `"lower"`, `"roll"`, `"hide"` or `"nothing"` |
+| `windows.wheel_rolls` | `false` | The wheel on a title rolls the window up, so that only the title stays, and down again |
+| `windows.buttons` | `"usual"` | At which end of the title the buttons are: `"left"`, `"right"`, or `"usual"` for where lines end in your language |
+| `windows.hide_button` | `true` | There is a button that puts the window away |
+| `windows.fill_button` | `true` | There is a button that fills the screen |
+| `windows.remember` | `false` | A program opens its window again where it was the last time, and as large. This counts more than `windows.place` |
 | `windows.tearing` | `false` | A game that fills the screen may show each picture at once, which can tear it in two |
 | `windows.switcher` | `"pictures"` | How Alt+Tab shows the windows: as `"pictures"`, `"icons"` or `"names"` |
-| `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
-| `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
-| `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
-| `windows.bottom_right` | `"nothing"` | What the pointer does that rests in the corner at the bottom right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
+| `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, `"overview"` shows all windows, `"arrange"` lets those of the workspace lie side by side, and `"start"` opens the start menu |
+| `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, `"overview"` shows all windows, `"arrange"` lets those of the workspace lie side by side, and `"start"` opens the start menu |
+| `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, `"overview"` shows all windows, `"arrange"` lets those of the workspace lie side by side, and `"start"` opens the start menu |
+| `windows.bottom_right` | `"nothing"` | What the pointer does that rests in the corner at the bottom right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, `"overview"` shows all windows, `"arrange"` lets those of the workspace lie side by side, and `"start"` opens the start menu |
 | `keyboard.layouts` | `[]` | What the keys write, by the names of XKB: `["us", "th"]` or `["us(dvorak)"]`, up to four. Super+Space goes to the next one. Without any it is that of the system |
 | `keyboard.caps` | `"usual"` | What Caps Lock is: `"escape"`, `"ctrl"` or `"nothing"` |
 | `keyboard.repeat` | `25` | How often a held key comes again in a second, from 0 to 80 |
@@ -70,9 +80,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `keyboard.numbers` | `false` | The keys at the right side write numbers after the login |
 | `keyboard.by_window` | `false` | Each window keeps the language that you have written in it last |
 | `keyboard.one_by_one` | `false` | Shift, Ctrl, Alt and Super count for the next key when you tap them |
+| `keyboard.five_shifts` | `false` | Five quick taps of Shift switch that on and off |
 | `keyboard.slow` | `0` | For how many milliseconds a key has to be held until it counts, up to 2000 |
 | `keyboard.bounce` | `0` | For how many milliseconds the same key does not count again, up to 2000 |
 | `keyboard.pointer` | `false` | The numbers at the right side of the keyboard move the pointer and click |
+| `keyboard.pointer_speed` | `600` | How many points in a second it goes then once you have held a key for a second, from 50 to 3000 |
 | `keyboard.keys` | `[]` | Keys that do something else than usual, see [below](#keys-and-screens) |
 | `screens.all` | `[]` | The size, the scale and the place of screens, see [below](#keys-and-screens) |
 | `screens.night` | `"never"` | When the screens are warmer: `"hours"` between the two below, or `"always"`. The graphics card has to know this, and those of virtual computers often do not |
@@ -107,6 +119,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `mouse.scroll` | `100` | How far the wheel scrolls, from 25 to 400 percent |
 | `mouse.middle` | `false` | Both buttons at once are the middle one |
 | `mouse.paste` | `true` | The middle button writes what you have marked last |
+| `mouse.scroll_button` | `"no"` | A button that scrolls while you hold it and move the mouse, for those without a wheel: `"middle"`, `"right"`, `"back"` or `"forward"` |
+| `mouse.scroll_lock` | `false` | You press that button once, and once more at the end, and do not hold it |
 | `mouse.rest_click` | `0` | After how many milliseconds a pointer that rests clicks, up to 5000. 0 is never |
 | `touchpad.speed` | `0` | From -100 to 100 |
 | `touchpad.natural` | `true` | Two fingers move the page and not the view |
@@ -115,9 +129,26 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `touchpad.tap` | `true` | A tap is a click, and one with two fingers the right button |
 | `touchpad.drag` | `true` | A tap and a finger that stays drag |
 | `touchpad.typing` | `true` | The touchpad rests while you type |
+| `touchpad.even` | `false` | The pointer goes the same way however fast the finger is |
+| `touchpad.scroll_way` | `"usual"` | With what it scrolls: `"fingers"` are two of them, `"edge"` is one at the right edge, and `"never"` is not at all. `"usual"` is what suits the touchpad |
+| `touchpad.click` | `"usual"` | Which button it is when you press the touchpad down: `"areas"` has the buttons at its lower edge, and with `"fingers"` two of them are the right button |
+| `touchpad.tap_order` | `"right-middle"` | What two fingers and three fingers are: `"right-middle"` or `"middle-right"` |
+| `touchpad.drag_lock` | `"no"` | You can lift the finger while you drag: `"short"` for a moment, `"yes"` until the next tap |
+| `touchpad.drag_fingers` | `"no"` | So many fingers drag without a tap: `"three"` or `"four"`. Swipes with as many are gone then |
+| `touchpad.rest` | `"never"` | When the touchpad does nothing at all: `"mouse"` while there is a mouse, or `"always"` |
+| `touchpad.three_left` | `"next"` | What three fingers do that go to the left, see [below](#swipes) |
+| `touchpad.three_right` | `"previous"` | What three fingers do that go to the right |
+| `touchpad.three_up` | `"overview"` | What three fingers do that go up |
+| `touchpad.three_down` | `"leave"` | What three fingers do that go down |
+| `touchpad.four_left` | `"nothing"` | What four fingers do that go to the left |
+| `touchpad.four_right` | `"nothing"` | What four fingers do that go to the right |
+| `touchpad.four_up` | `"nothing"` | What four fingers do that go up |
+| `touchpad.four_down` | `"nothing"` | What four fingers do that go down |
+| `pen.all` | `[]` | How the pens of drawing tablets are used, see [below](#pens) |
 | `pointer.size` | `24` | How large the pointer is, from 16 to 96. Programs that are open follow when you start them again |
 | `pointer.theme` | `"default"` | The look of the pointer. `"default"` is that of the system |
 | `pointer.hide_typing` | `false` | The pointer is hidden while you type |
+| `pointer.hide_after` | `0` | After how many seconds the pointer is hidden when nobody moves it, up to 60. 0 is never |
 
 The settings that begin with `windows`, `keyboard`, `mouse`, `touchpad` and `pointer` are for the window manager, Luminus.
 Lines of your own for it, such as keys and rules, go into `~/.config/luminus/luminus.conf`. What you have chosen here
@@ -149,7 +180,40 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 
-Three fingers that go up on a touchpad open the overview too, and down they close it: `swipe 3 up = ask overview open`.
+The page "Shortcuts" also changes the keys, `bar.all` and `windows.buttons` in one go for hands that know Windows, macOS, GNOME
+or a desktop that arranges windows. It shows first what changes, and goes back on demand: what was there before is in
+`~/.local/state/plumora/hands`. The keys that you have given to programs stay, unless the others need them.
+
+## Swipes
+
+Three fingers on a touchpad go to the workspace beside when they swipe to the left or right, open the overview when they go up,
+and close it when they go down. Each way of three and of four fingers can do something else:
+
+| Word | What it does |
+| --- | --- |
+| `nothing` | The program below the pointer gets the fingers |
+| `overview`, `leave` | Opens the overview, or closes it |
+| `next`, `previous` | The next workspace, or the one before. It comes along with the fingers when `next` goes to the left and `previous` to the right |
+| `desktop` | Puts all windows away, and brings them back |
+| `arrange` | The windows of the workspace lie side by side, and once more in another way |
+| `fill` | The window fills the screen or not |
+| `start` | The start menu |
+
+## Pens
+
+Each line of `pen.all` is the name of a pen and how it is used. A `*` stands for any letters.
+
+```toml
+[pen]
+all = ["Wacom Intuos Pen = screen DP-1, area 0% 0% 50% 100%, turn over, pressure 10% 90%"]
+```
+
+| Word | What it does |
+| --- | --- |
+| `screen DP-1` | The pen belongs to this screen, and not to all of them |
+| `area 0% 0% 50% 100%` | Only this part of the tablet is used, and reaches all of the screen: its left, upper, right and lower end |
+| `turn over` | The tablet lies the other way around, such as for the left hand |
+| `pressure 10% 90%` | From where on the pressure counts, and where it is all of it |
 
 Super+L [locks the screens](command.md#leaving). It works without the rest of the desktop, so it is `run plumora lock`.
 
@@ -160,6 +224,14 @@ Super+A opens the control panel, and the keys for music reach the program that p
 
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
 What you write into the file yourself has no such way back.
+
+## Titles of windows
+
+The buttons are the same on every window that gets its title from the desktop, and on those of Plumora itself, such as the
+settings. Programs that draw a title of their own, as many of GNOME and most browsers do, have their own buttons and clicks.
+
+Those of Plumora itself can fill the screen, put themselves away and show the menu after a click. The window manager lets no
+window put itself behind others or roll itself up, so with `"lower"`, `"roll"` and `"down"` a click on their title does nothing.
 
 ## Messages of programs
 
@@ -190,7 +262,7 @@ The programs that start with the login are files in `~/.config/autostart`, as on
 ## Programs of others
 
 With `look.programs`, programs that are not from Plumora look like the desktop as far as they can: light or dark, with its
-accent, font, icons and pointer.
+accent, font, icons, pointer and the buttons of titles.
 
 - Programs of GTK 3 and GTK 4 get themes of Plumora, one for each accent. For this the session writes into the settings of
   GNOME with `gsettings`, which comes with GTK. What you had there before is kept in `~/.local/state/plumora/before`, and

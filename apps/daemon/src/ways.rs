@@ -4,9 +4,11 @@ use plumora_files::Rules;
 use plumora_guests::Look;
 use plumora_notices::{Way, Ways};
 use plumora_settings::{
-    ACCENT, CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, CONTRAST, DARK, FONT, GUESTS, ICONS, NOTICE_PROGRAMS,
-    NOTICE_SECONDS, POINTER_SIZE, POINTER_THEME, QUIET, QUIET_FROM, QUIET_HOURS, QUIET_UNTIL, Rule, STILL, Settings,
+    ACCENT, BUTTONS, CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, CONTRAST, DARK, End, FILL_BUTTON, FONT, GUESTS,
+    HIDE_BUTTON, ICONS, NOTICE_PROGRAMS, NOTICE_SECONDS, POINTER_SIZE, POINTER_THEME, QUIET, QUIET_FROM, QUIET_HOURS,
+    QUIET_UNTIL, Rule, STILL, Settings,
 };
+use plumora_words::Language;
 
 pub fn ways(settings: &Settings) -> Ways {
     let hour = |setting| settings.get(setting) as u8;
@@ -36,6 +38,11 @@ pub fn look(settings: &Settings) -> Option<Look> {
     let color = accent.colors()[usize::from(is_dark)];
     let part = |place: u32| f64::from(color >> place & 0xFF) / 255.0;
     let pointer = settings.get(&POINTER_THEME);
+    let is_from_right = Language::of_session().is_from_right();
+    let at_start = match settings.get(&BUTTONS) {
+        End::Usual => false,
+        end => (end == End::Left) != is_from_right,
+    };
     settings.get(&GUESTS).then(|| Look {
         is_dark,
         accent: (ACCENT.kind.name(&accent), [part(16), part(8), part(0)]),
@@ -45,6 +52,7 @@ pub fn look(settings: &Settings) -> Option<Look> {
         icons: settings.get(&ICONS),
         pointer: (pointer != POINTER_THEME.kind.0).then_some(pointer),
         pointer_size: settings.get(&POINTER_SIZE),
+        buttons: (at_start, settings.get(&HIDE_BUTTON), settings.get(&FILL_BUTTON)),
     })
 }
 

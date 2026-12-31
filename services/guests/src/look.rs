@@ -2,6 +2,7 @@
 
 pub(crate) const INTERFACE: &str = "org.gnome.desktop.interface";
 const ACCESS: &str = "org.gnome.desktop.a11y.interface";
+const WINDOWS: &str = "org.gnome.desktop.wm.preferences";
 
 /// The accents that libadwaita knows. The first one is ours.
 const ACCENTS: [(&str, &str); 7] = [
@@ -27,6 +28,8 @@ pub struct Look {
     /// Nothing for that of the system.
     pub pointer: Option<String>,
     pub pointer_size: i64,
+    /// The buttons of titles: whether they are where lines begin, and whether one hides and one fills the screen.
+    pub buttons: (bool, bool, bool),
 }
 
 /// A setting of GNOME: where it is, its name, and what it should be, as `gsettings` writes it.
@@ -42,6 +45,7 @@ impl Look {
             (INTERFACE, "enable-animations", (!self.is_still).to_string()),
             (INTERFACE, "cursor-size", self.pointer_size.to_string()),
             (ACCESS, "high-contrast", self.contrast.to_string()),
+            (WINDOWS, "button-layout", quoted(&self.buttons())),
         ];
         if let Some((_, theirs)) = ACCENTS.iter().find(|(ours, _)| *ours == self.accent.0) {
             wishes.push((INTERFACE, "accent-color", quoted(theirs)));
@@ -50,6 +54,18 @@ impl Look {
             wishes.push((INTERFACE, "cursor-theme", quoted(pointer)));
         }
         wishes
+    }
+
+    /// Those of the start, a colon, and those of the end. GTK turns it around by itself where lines begin at the right.
+    fn buttons(&self) -> String {
+        let (at_start, hides, fills) = self.buttons;
+        let all = [(hides, "minimize"), (fills, "maximize"), (true, "close")];
+        let mut names: Vec<_> = all.into_iter().filter(|one| one.0).map(|one| one.1).collect();
+        if at_start {
+            names.reverse();
+            return format!("{}:", names.join(","));
+        }
+        format!(":{}", names.join(","))
     }
 
     /// As package/themes.sh names them. GTK itself has the ones that stand out more.
@@ -80,6 +96,7 @@ pub(crate) mod tests {
             icons: "Plumora".into(),
             pointer: None,
             pointer_size: 24,
+            buttons: (false, true, true),
         }
     }
 
@@ -92,6 +109,12 @@ pub(crate) mod tests {
         let of = |key: &str| wishes.iter().find(|wish| wish.1 == key).map(|wish| wish.2.as_str());
         assert_eq!((of("accent-color"), of("cursor-theme")), (Some("'slate'"), None));
         assert_eq!(of("font-name"), Some("'Noto Sans 10.5'"));
+    }
+
+    #[test]
+    fn titles_have_the_same_buttons() {
+        assert_eq!(look().buttons(), ":minimize,maximize,close");
+        assert_eq!(Look { buttons: (true, false, true), ..look() }.buttons(), "close,maximize:");
     }
 
     #[test]
