@@ -157,7 +157,7 @@ fn a_broken_file_loses_only_what_is_broken() {
 fn no_file_is_too_broken() {
     let folder = Folder::new("broken", &[("th.po", b"\xff\xfe\x00msgid\"\"\"\\"), ("th_TH.po", b"msgstr \"x\"")]);
     fs::create_dir_all(folder.0.join("ar.po")).unwrap();
-    assert_eq!(Words::with(Language::from_locale("th_TH"), &[&folder.0]).say("Close"), "ปิดหน้าต่าง");
+    assert_eq!(Words::with(Language::from_locale("th_TH"), &[&folder.0]).say("Close"), "ปิด");
     assert_eq!(Words::with(Language::from_locale("ar"), &[&folder.0]).say("Close"), "إغلاق");
     for text in ["", "\"", "msgid", "msgid \"", "msgid \"\\", "msgctxt \"a\"", "\"a\"\nmsgstr \"b\""] {
         assert!(po::read(text).is_empty(), "{text}");
