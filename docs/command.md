@@ -102,7 +102,8 @@ and end when you log out. `plumora --json timers` has an object in each line, wi
 ```sh
 plumora leave               # asks how: the panel behind the power button of the start menu
 plumora leave off           # begins with it at once
-plumora leave log-out       # also restart, sleep and hibernate
+plumora leave log-out       # also lock, restart, sleep and hibernate
+plumora lock                # locks the screens, and comes back when they are
 ```
 
 Before you are logged out, and before the computer goes off or starts anew, all windows are asked to close. What stays open,
@@ -111,6 +112,18 @@ computer to wait, such as one that installs updates, is named with its reason.
 
 Sleeping, starting anew and switching off are done by logind or elogind. Without them, and where the computer cannot do it, the
 panel does not offer them. You can always log out.
+
+### Locked screens
+
+Nobody sees or uses your windows until your password is right, or whatever else PAM asks for, such as a finger. The screens lock
+when you press Super+L, before the computer sleeps, when nobody has used it for a while, and when logind or elogind says so
+(`loginctl lock-session`). They only open here: `loginctl unlock-session` does nothing. Should the program that asks for the
+password break, the screens are black for a moment, and stay locked until it is back.
+
+It asks PAM as `plumora-lock`, if there is such a file in `/etc/pam.d`, and else as `login` or the usual one of your
+distribution. On a computer without PAM nothing is locked, because nobody could open it again, and the command says so.
+
+### The desktop anew
 
 `plumora restart` starts the desktop itself anew: the bar, the start menu, the background, the title bars and the service behind
 them. The window manager goes on, so your programs, their windows and the workspaces stay as they are.

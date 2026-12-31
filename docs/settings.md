@@ -82,6 +82,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `notices.seconds` | `6` | How long they stay, from 2 to 60 seconds. Urgent ones stay until you close them |
 | `notices.fullscreen` | `false` | They show also over a window that fills the screen. Urgent ones always do |
 | `notices.programs` | `[]` | Programs with a way of their own, see [below](#messages-of-programs) |
+| `lock.after` | `10` | After how many minutes without anybody the screens are locked, up to 120. 0 is never |
+| `lock.grace` | `0` | For how many seconds after that a key is enough, without the password, up to 120 |
+| `lock.sleep` | `true` | The screens are locked before the computer sleeps |
+| `lock.notices` | `"number"` | What locked screens say of new messages: `"number"` for how many there are, `"nothing"`, or `"all"` for who has sent them and what stands in them. Everybody who comes by can read that |
+| `power.screens_off` | `15` | After how many minutes without anybody the screens go off, up to 120. 0 is never |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |
@@ -131,6 +136,8 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 
 Three fingers that go up on a touchpad open the overview too, and down they close it: `swipe 3 up = ask overview open`.
+
+Super+L [locks the screens](command.md#leaving). It works without the rest of the desktop, so it is `run plumora lock`.
 
 Super+A opens the control panel, and the keys for music reach the program that plays. The lines in here, and those in your own
 `luminus.conf`, count more than all these.
