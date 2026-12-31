@@ -4,11 +4,13 @@ use std::cell::Cell;
 use std::time::{Duration, Instant};
 
 use alovira::context::Repaint;
-use alovira::input::Event as Input;
+use alovira::input::{self, Event as Input, Modifiers};
 use alovira::{Cursor, Rect, Ui, vec2};
 use plumora_link::{State, Topic};
 use plumora_settings::{BLUR, DARK};
-use plumora_surface::{Area, Button, Client, Event, Layer, LayerId, Look, PointerEvent, Shape, Side};
+use plumora_surface::{
+    Area, Button, Client, Event, Held, Key, KeyEvent, Layer, LayerId, Look, PointerEvent, Shape, Side,
+};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
@@ -101,7 +103,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.follow_popup(&mut client, program);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).min();
-        let files: Vec<_> = stage.desktop.file().into_iter().collect();
+        let files = stage.desktop.files();
         for event in client.wait(due, &files).map_err(|error| error.to_string())? {
             stage.take(&mut client, program, event);
         }
@@ -171,6 +173,7 @@ impl Stage {
         }
         if let Some(place) = place {
             client.close(self.all.remove(place).id);
+            self.make_stale();
         }
         match wanted.zip(there).and_then(|(popup, there)| Some((popup, client.open_popup(&there)?))) {
             Some((popup, id)) => self.all.push(Shown::new(Of::Popup(popup), id)),
@@ -202,6 +205,8 @@ impl Stage {
                 }
                 if let Of::Popup(_) = self.all.remove(place).of {
                     program.popup_closed();
+                    // A bar may only have waited for it.
+                    self.make_stale();
                 }
                 client.close(id);
             }
@@ -214,6 +219,11 @@ impl Stage {
             Event::Frame(id) => {
                 if let Some(place) = of(id, &mut self.all) {
                     self.all[place].waits = false;
+                }
+            }
+            Event::Key(id, told) => {
+                if let Some(place) = of(id, &mut self.all) {
+                    self.all[place].press(told);
                 }
             }
             Event::Pointer(id, told) => {
@@ -238,12 +248,15 @@ impl Stage {
     }
 
     fn hear(&mut self, client: &mut Client, program: &mut impl Program) {
-        for state in self.desktop.take() {
+        let (states, is_other) = self.desktop.take();
+        for state in states {
             let is_settings = matches!(state, State::Settings(_));
             program.hear(state);
             if is_settings {
                 self.follow(client, program);
             }
+        }
+        if is_other {
             self.make_stale();
         }
     }
@@ -310,6 +323,24 @@ impl Shown {
         }
     }
 
+    fn press(&mut self, told: KeyEvent) {
+        let Some(view) = &mut self.view else { return };
+        let (first, second) = match told {
+            KeyEvent::Came => (Some(Input::Focus(true)), None),
+            KeyEvent::Left => (Some(Input::Focus(false)), None),
+            KeyEvent::Held(Held { shift, ctrl, alt, .. }) => {
+                (Some(Input::Modifiers(Modifiers { shift, ctrl, alt, command: ctrl })), None)
+            }
+            KeyEvent::Pressed { key, text } => {
+                (key.map(|key| Input::Key(key_of(key))), text.map(|text| Input::Text(text.into())))
+            }
+        };
+        for input in first.into_iter().chain(second) {
+            view.ui.event(input);
+        }
+        self.stale = true;
+    }
+
     fn point(&mut self, told: PointerEvent, zoom: f32) {
         // Nothing can be pointed at before it is seen.
         let Some(view) = &mut self.view else { return };
@@ -325,6 +356,27 @@ impl Shown {
         };
         view.ui.event(input);
         self.stale = true;
+    }
+}
+
+/// The same key for Alovira. It has none for those that write nothing.
+fn key_of(key: Key) -> input::Key {
+    match key {
+        Key::Char(' ') => input::Key::Space,
+        Key::Char(sign) => input::Key::Char(sign),
+        Key::Enter => input::Key::Enter,
+        Key::Escape => input::Key::Escape,
+        Key::Tab => input::Key::Tab,
+        Key::Backspace => input::Key::Backspace,
+        Key::Delete => input::Key::Delete,
+        Key::Left => input::Key::Left,
+        Key::Right => input::Key::Right,
+        Key::Up => input::Key::Up,
+        Key::Down => input::Key::Down,
+        Key::Home => input::Key::Home,
+        Key::End => input::Key::End,
+        Key::PageUp => input::Key::PageUp,
+        Key::PageDown => input::Key::PageDown,
     }
 }
 

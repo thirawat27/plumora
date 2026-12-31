@@ -3,6 +3,8 @@
 mod canvas;
 mod desktop;
 mod graphics;
+mod installed;
+mod menu;
 mod parts;
 mod pictures;
 mod stage;
@@ -12,9 +14,12 @@ mod tips;
 
 pub use canvas::{Canvas, Image};
 pub use desktop::Desktop;
+pub use installed::{Programs, start};
+pub use menu::{Answer, Item, Menu};
 pub use parts::{button, panel};
-pub use pictures::{Picture, show_picture};
+pub use pictures::{Icon, PROGRAM, Picture, show_icon, show_picture};
 pub use plumora_link as link;
+pub use plumora_programs as programs;
 pub use plumora_settings as settings;
 pub use plumora_surface as surface;
 pub use plumora_words as words;

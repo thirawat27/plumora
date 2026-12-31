@@ -4,6 +4,7 @@ mod away;
 mod bars;
 mod clock;
 mod entries;
+mod order;
 mod parts;
 mod programs;
 mod rail;

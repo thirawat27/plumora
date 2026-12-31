@@ -83,6 +83,17 @@ impl Rail {
         }
     }
 
+    /// How far a point is from the start.
+    pub fn along(&self, point: Vec2) -> f32 {
+        if self.is_upright {
+            point.y - self.bar.min.y - PADDING
+        } else if self.is_mirrored {
+            self.bar.max.x - PADDING - point.x
+        } else {
+            point.x - self.bar.min.x - PADDING
+        }
+    }
+
     /// The place of a button with all of the bar above and below it, or beside it.
     pub fn across(&self, place: Rect) -> Rect {
         let (min, max) = (self.bar.min, self.bar.max);
@@ -136,6 +147,8 @@ mod tests {
         let mirrored = Rail::new(rect(10.0, 10.0, 980.0, 56.0), Edge::Top, true);
         assert_eq!(mirrored.place(20.0, 48.0), rect(914.0, 16.0, 48.0, 44.0));
         assert_eq!(mirrored.across(mirrored.place(20.0, 48.0)), rect(914.0, 10.0, 48.0, 56.0));
+        let all = [below, left, mirrored].map(|rail| rail.along(rail.place(20.0, 48.0).center()));
+        assert_eq!(all, [44.0; 3]);
         let (from, to) = left.line(0.0);
         assert!(from.y == to.y && to.x - from.x == 26.0);
     }

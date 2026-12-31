@@ -1,7 +1,6 @@
 //! `plumora-frames` draws the titles of the windows. Where they are and what their buttons do is the work of
 //! `luminus`, which goes on with the last pictures when this program ends.
 
-mod programs;
 mod shown;
 mod title;
 
@@ -39,11 +38,11 @@ fn run() -> Result<(), String> {
     loop {
         let now = Instant::now();
         for shown in &mut all {
-            shown.draw(&mut frames, &mut canvas, dark, now)?;
+            shown.draw(&mut frames, &mut canvas, &desktop.programs, dark, now)?;
         }
         let due = all.iter().any(Shown::is_moving).then(|| now + PICTURE);
         let due = due.into_iter().chain(desktop.due()).min();
-        let files: Vec<_> = desktop.file().into_iter().collect();
+        let files = desktop.files();
         for event in frames.wait(due, &files).map_err(said)? {
             match event {
                 FrameEvent::Changed(id) if all.iter().all(|shown| shown.id != id) => all.push(Shown::new(id)),

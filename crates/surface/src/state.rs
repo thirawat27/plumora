@@ -3,6 +3,7 @@
 use wayland_client::globals::GlobalListContents;
 use wayland_client::protocol::wl_callback::{self, WlCallback};
 use wayland_client::protocol::wl_compositor::WlCompositor;
+use wayland_client::protocol::wl_keyboard::{self, WlKeyboard};
 use wayland_client::protocol::wl_output::{self, WlOutput};
 use wayland_client::protocol::wl_pointer::{self, WlPointer};
 use wayland_client::protocol::wl_region::WlRegion;
@@ -26,6 +27,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLay
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
 
 use crate::globals::Globals;
+use crate::keyboard::{KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
@@ -43,6 +45,7 @@ pub enum Event {
     /// The window manager does not show it any more, such as when its screen has gone.
     Closed(LayerId),
     Pointer(LayerId, PointerEvent),
+    Key(LayerId, KeyEvent),
     /// Something about [`windows`](crate::Client::windows) is new.
     Windows,
     /// Something about [`spaces`](crate::Client::spaces) is new.
@@ -56,6 +59,7 @@ pub(crate) struct State {
     pub(crate) screens: Screens,
     pub(crate) layers: Layers,
     pub(crate) pointer: Pointer,
+    pub(crate) keyboard: Keyboard,
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
     pub(crate) events: Vec<Event>,
@@ -216,6 +220,7 @@ impl Dispatch<WlSeat, ()> for State {
     ) {
         if let wl_seat::Event::Capabilities { capabilities: WEnum::Value(has) } = event {
             state.pointer.follow(seat, has, state.globals.shapes.as_ref(), handle);
+            state.keyboard.follow(seat, has, handle);
         }
     }
 }
@@ -231,6 +236,21 @@ impl Dispatch<WlPointer, ()> for State {
     ) {
         if let Some((id, told)) = state.pointer.told(event, |surface| state.layers.of(surface)) {
             state.events.push(Event::Pointer(id, told));
+        }
+    }
+}
+
+impl Dispatch<WlKeyboard, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlKeyboard,
+        event: wl_keyboard::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let Some((id, told)) = state.keyboard.told(event, |surface| state.layers.of(surface)) {
+            state.events.push(Event::Key(id, told));
         }
     }
 }

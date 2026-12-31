@@ -1,0 +1,271 @@
+//! The keyboard: which keys are pressed on a layer, and what they write.
+
+use std::fmt::{self, Debug, Formatter};
+use std::fs::File;
+use std::os::fd::OwnedFd;
+use std::os::unix::fs::FileExt;
+use std::time::{Duration, Instant};
+
+use wayland_client::protocol::wl_keyboard::{self, KeyState, KeymapFormat, WlKeyboard};
+use wayland_client::protocol::wl_seat::{Capability, WlSeat};
+use wayland_client::protocol::wl_surface::WlSurface;
+use wayland_client::{Dispatch, QueueHandle, WEnum};
+use xkbcommon::xkb::{self, Keycode, Keymap, Keysym};
+
+use crate::layer::LayerId;
+
+/// A key by what it does in the layout of the person, and not by where it lies.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Key {
+    /// In lower case.
+    Char(char),
+    Enter,
+    Escape,
+    Tab,
+    Backspace,
+    Delete,
+    Left,
+    Right,
+    Up,
+    Down,
+    Home,
+    End,
+    PageUp,
+    PageDown,
+}
+
+/// The keys that are held while others are pressed.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Held {
+    pub shift: bool,
+    pub ctrl: bool,
+    pub alt: bool,
+    pub logo: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KeyEvent {
+    /// From now on the keys are for this layer.
+    Came,
+    Left,
+    Held(Held),
+    /// Again and again while it is held.
+    Pressed {
+        key: Option<Key>,
+        /// What it writes.
+        text: Option<char>,
+    },
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct Keyboard {
+    device: Option<WlKeyboard>,
+    /// The layer that has the keys.
+    on: Option<LayerId>,
+    layout: Option<Layout>,
+    /// How long a key is held before it comes again, and how long from there to the next time. Nothing if it does not.
+    pace: Option<(Duration, Duration)>,
+    /// The key that is held, and when it comes again.
+    held: Option<(u32, Instant)>,
+}
+
+struct Layout {
+    keys: Keymap,
+    now: xkb::State,
+}
+
+impl Debug for Layout {
+    fn fmt(&self, to: &mut Formatter) -> fmt::Result {
+        to.write_str("Layout")
+    }
+}
+
+/// No layout is larger.
+const LARGEST: usize = 4 << 20;
+
+impl Keyboard {
+    /// The seat has a keyboard, or has none any more.
+    pub(crate) fn follow<S>(&mut self, seat: &WlSeat, has: Capability, handle: &QueueHandle<S>)
+    where
+        S: Dispatch<WlKeyboard, ()> + 'static,
+    {
+        if !has.contains(Capability::Keyboard) {
+            if let Some(device) = self.device.take() {
+                device.release();
+            }
+            *self = Self::default();
+        } else if self.device.is_none() {
+            self.device = Some(seat.get_keyboard(handle, ()));
+        }
+    }
+
+    /// What an event says, and for which layer. `layer_of` knows to which one a surface belongs.
+    pub(crate) fn told(
+        &mut self,
+        event: wl_keyboard::Event,
+        layer_of: impl Fn(&WlSurface) -> Option<LayerId>,
+    ) -> Option<(LayerId, KeyEvent)> {
+        let told = match event {
+            wl_keyboard::Event::Keymap { format: WEnum::Value(KeymapFormat::XkbV1), fd, size } => {
+                self.layout = Layout::read(fd, size as usize);
+                self.held = None;
+                return None;
+            }
+            wl_keyboard::Event::Enter { surface, .. } => {
+                self.on = layer_of(&surface);
+                KeyEvent::Came
+            }
+            wl_keyboard::Event::Leave { .. } => {
+                self.held = None;
+                return self.on.take().map(|id| (id, KeyEvent::Left));
+            }
+            wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
+                let layout = self.layout.as_mut()?;
+                layout.now.update_mask(mods_depressed, mods_latched, mods_locked, 0, 0, group);
+                KeyEvent::Held(layout.held())
+            }
+            wl_keyboard::Event::RepeatInfo { rate, delay } => {
+                let pace = |rate: u32| {
+                    (Duration::from_millis(delay.max(0).unsigned_abs().into()), Duration::from_secs(1) / rate)
+                };
+                self.pace = u32::try_from(rate).ok().filter(|rate| *rate > 0).map(pace);
+                return None;
+            }
+            wl_keyboard::Event::Key { key, state: WEnum::Value(is), .. } => {
+                if is != KeyState::Pressed {
+                    self.held = self.held.filter(|(held, _)| *held != key);
+                    return None;
+                }
+                let layout = self.layout.as_ref()?;
+                // Another key takes its place, but Shift does not.
+                if layout.comes_again(key) {
+                    self.held = self.pace.map(|(wait, _)| (key, Instant::now() + wait));
+                }
+                layout.pressed(key)
+            }
+            _ => return None,
+        };
+        self.on.map(|id| (id, told))
+    }
+
+    /// When the key that is held comes again.
+    pub(crate) fn due(&self) -> Option<Instant> {
+        self.on.and(self.held).map(|(_, due)| due)
+    }
+
+    pub(crate) fn again(&mut self, now: Instant) -> Option<(LayerId, KeyEvent)> {
+        let (key, _) = self.held.filter(|(_, due)| *due <= now)?;
+        // What was missed while the program was busy does not come all at once.
+        self.held = self.pace.map(|(_, step)| (key, now + step));
+        Some((self.on?, self.layout.as_ref()?.pressed(key)))
+    }
+}
+
+impl Layout {
+    fn read(file: OwnedFd, size: usize) -> Option<Self> {
+        let mut bytes = vec![0; size.min(LARGEST)];
+        File::from(file).read_exact_at(&mut bytes, 0).ok()?;
+        let end = bytes.iter().position(|byte| *byte == 0).unwrap_or(bytes.len());
+        bytes.truncate(end);
+        Self::from_text(String::from_utf8(bytes).ok()?)
+    }
+
+    fn from_text(text: String) -> Option<Self> {
+        let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
+        let keys = Keymap::new_from_string(&context, text, xkb::KEYMAP_FORMAT_TEXT_V1, xkb::KEYMAP_COMPILE_NO_FLAGS)?;
+        Some(Self { now: xkb::State::new(&keys), keys })
+    }
+
+    fn comes_again(&self, key: u32) -> bool {
+        self.keys.key_repeats(code(key))
+    }
+
+    fn pressed(&self, key: u32) -> KeyEvent {
+        let text = self.now.key_get_utf8(code(key)).chars().next().filter(|sign| !sign.is_control());
+        let held = self.held();
+        // Together with these it is no text.
+        let text = text.filter(|_| !held.ctrl && !held.alt && !held.logo);
+        KeyEvent::Pressed { key: key_of(self.now.key_get_one_sym(code(key))), text }
+    }
+
+    fn held(&self) -> Held {
+        let is_held = |name: &str| self.now.mod_name_is_active(name, xkb::STATE_MODS_EFFECTIVE);
+        Held {
+            shift: is_held(xkb::MOD_NAME_SHIFT),
+            ctrl: is_held(xkb::MOD_NAME_CTRL),
+            alt: is_held(xkb::MOD_NAME_ALT),
+            logo: is_held(xkb::MOD_NAME_LOGO),
+        }
+    }
+}
+
+/// The kernel and XKB count from different numbers.
+fn code(key: u32) -> Keycode {
+    Keycode::new(key.saturating_add(8))
+}
+
+fn key_of(sign: Keysym) -> Option<Key> {
+    Some(match sign {
+        Keysym::Return | Keysym::KP_Enter => Key::Enter,
+        Keysym::Escape => Key::Escape,
+        Keysym::Tab | Keysym::ISO_Left_Tab => Key::Tab,
+        Keysym::BackSpace => Key::Backspace,
+        Keysym::Delete | Keysym::KP_Delete => Key::Delete,
+        Keysym::Left | Keysym::KP_Left => Key::Left,
+        Keysym::Right | Keysym::KP_Right => Key::Right,
+        Keysym::Up | Keysym::KP_Up => Key::Up,
+        Keysym::Down | Keysym::KP_Down => Key::Down,
+        Keysym::Home | Keysym::KP_Home => Key::Home,
+        Keysym::End | Keysym::KP_End => Key::End,
+        Keysym::Page_Up | Keysym::KP_Page_Up => Key::PageUp,
+        Keysym::Page_Down | Keysym::KP_Page_Down => Key::PageDown,
+        other => {
+            let sign = other.key_char().filter(|sign| !sign.is_control())?;
+            Key::Char(sign.to_lowercase().next().unwrap_or(sign))
+        }
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use xkbcommon::xkb::{self, Keymap};
+
+    use super::{Held, Key, KeyEvent, Layout};
+
+    /// The layout as the window manager gives it.
+    fn layout(name: &str) -> Layout {
+        let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
+        let keys = Keymap::new_from_names(&context, "", "", name, "", None, xkb::KEYMAP_COMPILE_NO_FLAGS).unwrap();
+        Layout::from_text(keys.get_as_string(xkb::KEYMAP_FORMAT_TEXT_V1)).unwrap()
+    }
+
+    /// The numbers of the kernel for the keys Escape, Enter, A, Shift and the arrow down.
+    const KEYS: [u32; 5] = [1, 28, 30, 42, 108];
+
+    #[test]
+    fn keys_mean_what_the_layout_says() {
+        let pressed = |key, text| KeyEvent::Pressed { key, text };
+        let mut both = layout("us,th");
+        let [escape, enter, a, shift, down] = KEYS;
+        assert_eq!(both.pressed(escape), pressed(Some(Key::Escape), None));
+        assert_eq!(both.pressed(enter), pressed(Some(Key::Enter), None));
+        assert_eq!(both.pressed(down), pressed(Some(Key::Down), None));
+        assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), Some('a')));
+        assert_eq!(both.pressed(shift), pressed(None, None));
+        assert!(both.comes_again(a) && !both.comes_again(shift));
+        let (shift, ctrl) = (1 << both.keys.mod_get_index("Shift"), 1 << both.keys.mod_get_index("Control"));
+        both.now.update_mask(shift, 0, 0, 0, 0, 0);
+        assert_eq!(both.held(), Held { shift: true, ..Held::default() });
+        assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), Some('A')));
+        both.now.update_mask(ctrl, 0, 0, 0, 0, 0);
+        assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), None));
+        both.now.update_mask(0, 0, 0, 0, 0, 1);
+        assert_eq!(both.pressed(a), pressed(Some(Key::Char('ฟ')), Some('ฟ')));
+    }
+
+    #[test]
+    fn what_is_no_layout_is_left_out() {
+        assert!(Layout::from_text("nonsense".into()).is_none());
+        assert!(Layout::from_text(String::new()).is_none());
+    }
+}

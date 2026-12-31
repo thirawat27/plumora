@@ -22,7 +22,7 @@ impl Teller<'_> {
 }
 
 /// On which side of a bar there is room.
-fn side(edge: Edge) -> Side {
+pub fn side(edge: Edge) -> Side {
     match edge {
         Edge::Bottom => Side::Above,
         Edge::Top => Side::Below,

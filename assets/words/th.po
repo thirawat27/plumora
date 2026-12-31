@@ -36,9 +36,14 @@ msgstr "ปักหมุดบนแถบ"
 msgid "Remove from the bar"
 msgstr "เลิกปักหมุด"
 
-#. A window, or all windows of a program
 msgid "Close"
+msgstr "ปิด"
+
+msgid "Close the window"
 msgstr "ปิดหน้าต่าง"
+
+msgid "Close all windows"
+msgstr "ปิดทุกหน้าต่าง"
 
 msgid "No open windows"
 msgstr "ไม่มีหน้าต่างที่เปิดอยู่"

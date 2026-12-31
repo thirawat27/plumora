@@ -1,12 +1,14 @@
 //! The programs and the windows on a bar.
 
-use alovira::{Corners, Id, Motion, Rect, Response, TextStyle, Ui, rect, vec2};
+use alovira::{Corners, Id, Motion, Rect, Response, Spring, TextStyle, Ui, rect, vec2};
+use plumora_look::programs::Start;
 use plumora_look::settings::{BAR_EVERYWHERE, BAR_JOINS, BAR_TITLES, Joins};
 use plumora_look::surface::{Screen, Window, WindowId, Wish};
-use plumora_look::{Desktop, button, layout, show_picture};
+use plumora_look::{Desktop, button, layout, show_icon, start};
 
 use crate::away::is_seen;
 use crate::entries::{Entry, entries, fit};
+use crate::order::{Order, Pulled};
 use crate::programs;
 use crate::rail::{BUTTON, Rail};
 use crate::teller::Teller;
@@ -39,11 +41,14 @@ fn listed(screen: &Screen, desktop: &Desktop) -> Vec<Window> {
     desktop.windows.iter().filter(is_listed).cloned().collect()
 }
 
-pub fn row(ui: &mut Ui, screen: &Screen, desktop: &Desktop, room: f32, is_upright: bool) -> Row {
+pub fn row(ui: &mut Ui, order: &mut Order, screen: &Screen, desktop: &Desktop, (room, is_upright): (f32, bool)) -> Row {
     let windows = listed(screen, desktop);
     let most = ((room + BETWEEN) / (BUTTON + BETWEEN)).max(1.0) as usize;
-    let of = |window: &Window| programs::ALL.iter().position(|program| program.owns(&window.program));
-    let all = |joined| entries(&windows, programs::ALL.len(), of, joined);
+    let (chosen, of) =
+        (order.sort_chosen(programs::chosen(desktop)), |window: &Window| (window.id, programs::of(window, desktop)));
+    let mut named: Vec<(WindowId, String)> = windows.iter().map(of).collect();
+    order.sort_others(&mut named);
+    let all = |joined| entries(&named, &chosen, joined);
     let mut entries = match desktop.settings.get(&BAR_JOINS) {
         Joins::Always => all(true),
         Joins::Never => all(false),
@@ -52,7 +57,7 @@ pub fn row(ui: &mut Ui, screen: &Screen, desktop: &Desktop, room: f32, is_uprigh
     fit(&mut entries, most, windows.iter().find(|window| window.active).map(|window| window.id));
     let mut row = Row { titles: vec![0.0; entries.len()], entries };
     if desktop.settings.get(&BAR_TITLES) && !is_upright {
-        let titles = row.entries.iter().map(|entry| match title(entry, &windows) {
+        let titles = row.entries.iter().map(|entry| match title(entry, &windows, desktop) {
             Some(title) => layout(ui, title, &TITLE, Some(LONGEST)).size.x + 14.0,
             None => 0.0,
         });
@@ -64,31 +69,73 @@ pub fn row(ui: &mut Ui, screen: &Screen, desktop: &Desktop, room: f32, is_uprigh
     row
 }
 
-/// Of all windows of a button, for its tip.
-fn titles(windows: &[Window]) -> String {
+/// The titles of all windows of a button, or the name of its program: what its tip says.
+fn told(entry: &Entry, windows: &[Window], desktop: &Desktop) -> String {
+    if windows.is_empty() {
+        return programs::installed(&entry.program, desktop).map(|program| program.name.clone()).unwrap_or_default();
+    }
     let titles: Vec<&str> = windows.iter().map(|window| window.title.as_str()).filter(|it| !it.is_empty()).collect();
     titles.join("\n")
 }
 
 /// Of the window that a button stands for.
-fn title<'a>(entry: &Entry, windows: &'a [Window]) -> Option<&'a str> {
+fn title<'a>(entry: &Entry, windows: &'a [Window], desktop: &'a Desktop) -> Option<&'a str> {
     let window = windows.iter().find(|window| entry.windows.first() == Some(&window.id))?;
-    Some(if window.title.is_empty() { &window.program } else { &window.title })
+    let name = programs::installed(&entry.program, desktop).map_or(&window.program, |program| &program.name);
+    Some(if window.title.is_empty() { name } else { &window.title })
 }
 
-pub fn show(ui: &mut Ui, teller: &mut Teller, start: f32, row: &Row, desktop: &mut Desktop) {
-    let mut left = start;
+/// Says for which button and where somebody wants the menu.
+pub fn show<'a>(
+    ui: &mut Ui,
+    (teller, order): (&mut Teller, &mut Order),
+    from: f32,
+    row: &'a Row,
+    desktop: &mut Desktop,
+) -> Option<(&'a Entry, Rect)> {
+    let (mut left, mut wanted) = (from, None);
+    let mut middles: Vec<(&Entry, f32)> = Vec::new();
+    for (entry, title) in row.entries.iter().zip(&row.titles) {
+        middles.push((entry, left + (BUTTON + title) / 2.0));
+        left += BUTTON + title + BETWEEN;
+    }
+    left = from;
     for (entry, title) in row.entries.iter().zip(&row.titles) {
         let own: Vec<Window> =
             desktop.windows.iter().filter(|window| entry.windows.contains(&window.id)).cloned().collect();
-        let id = ui.name(("program", entry.chosen, &entry.program, entry.windows.first()));
-        // What is there makes room when a window comes or goes.
-        let at = ui.ctx.animate(id.with("place"), left, Motion::SMOOTH);
+        let id = ui.name(("program", &entry.program, entry.windows.first()));
+        // What is there makes room when a window comes or goes, or when another button is pulled there.
+        let at = match order.place(id) {
+            Some(at) => {
+                // It goes on from here when it is let go.
+                ui.ctx.set(id.with("place"), Spring::new(at));
+                at
+            }
+            None => ui.ctx.animate(id.with("place"), left, Motion::SMOOTH),
+        };
         let place = teller.rail.place(at, BUTTON + title);
         let response = show_one(ui, id, place, teller.rail, (entry, &own), desktop);
-        teller.tell(ui, &response, place, &titles(&own));
+        let pointer = response.pointer.map_or(at, |pointer| teller.rail.along(pointer));
+        match order.follow((id, &response), (entry, at), pointer, &middles) {
+            Pulled::No if response.clicked => click(entry, &own, desktop),
+            Pulled::No => {}
+            Pulled::Now => ui.ctx.request_repaint(),
+            Pulled::LetGo(changed) => {
+                if let Some(after) = changed {
+                    let before = programs::chosen(desktop);
+                    programs::arrange(&after, desktop);
+                    order.change(before, after);
+                }
+                ui.ctx.request_repaint();
+            }
+        }
+        teller.tell(ui, &response, place, &told(entry, &own, desktop));
+        if response.secondary_clicked {
+            wanted = Some((entry, place));
+        }
         left += BUTTON + title + BETWEEN;
     }
+    wanted
 }
 
 fn show_one(
@@ -97,21 +144,25 @@ fn show_one(
     place: Rect,
     rail: Rail,
     (entry, windows): (&Entry, &[Window]),
-    desktop: &mut Desktop,
+    desktop: &Desktop,
 ) -> Response {
     let is_active = windows.iter().any(|window| window.active);
     let calls = windows.iter().any(|window| window.calls);
     let light = ui.ctx.animate(id.with("calls"), if calls { 1.0 } else { 0.0 }, Motion::SMOOTH);
     ui.painter().fill(place, 12.0, plumora_look::CALLS.fade(0.24 * light));
     let response = button(ui, id, place, is_active);
-    let program = entry.chosen.map(|number| &programs::ALL[number]);
     // The title follows the icon as the language is read.
     let first = if rail.is_mirrored { place.max.x - BUTTON } else { place.min.x };
     let icon = rect(first + (BUTTON - ICON) / 2.0, place.min.y + (BUTTON - ICON) / 2.0, ICON, ICON);
-    show_picture(ui, icon, program.map_or(programs::OTHER, |program| program.picture));
+    let pixels = (ICON * ui.ctx.pixels_per_point()).round() as u32;
+    let picture = match programs::installed(&entry.program, desktop) {
+        Some(program) => desktop.programs.icon(program, pixels),
+        None => desktop.programs.icon_of_window(&entry.program, pixels),
+    };
+    show_icon(ui, icon, &picture);
     let rest = place.width() - BUTTON;
     if rest > 0.0
-        && let Some(title) = title(entry, windows)
+        && let Some(title) = title(entry, windows, desktop)
     {
         let color = ui.surface.text();
         let text = layout(ui, title, &TITLE, Some(rest - 10.0));
@@ -120,14 +171,15 @@ fn show_one(
         ui.painter().text(vec2(left, top), &text, color);
     }
     show_marks(ui, id, place, rail.is_upright, windows);
-    if response.clicked {
-        match (next(windows), program) {
-            (Some((window, wish)), _) => desktop.wish(window, wish),
-            (None, Some(program)) => program.start(),
-            (None, None) => {}
-        }
-    }
     response
+}
+
+fn click(entry: &Entry, windows: &[Window], desktop: &mut Desktop) {
+    match (next(windows), programs::installed(&entry.program, desktop)) {
+        (Some((window, wish)), _) => desktop.wish(window, wish),
+        (None, Some(program)) => start(program, &Start::default()),
+        (None, None) => {}
+    }
 }
 
 /// A line below the window that is used, and a dot for each other one.

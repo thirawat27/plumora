@@ -4,15 +4,19 @@ use std::os::fd::BorrowedFd;
 use std::time::Instant;
 
 use plumora_link::{Act, Follower, State, Topic};
-use plumora_settings::Settings;
+use plumora_programs::Folders;
+use plumora_settings::{ICONS, Settings};
 use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, Wish};
 use plumora_words::{Language, Words};
+
+use crate::installed::Programs;
 
 pub struct Desktop {
     /// Nothing when there is no place where a daemon could be.
     follower: Option<Follower>,
     pub settings: Settings,
     pub words: Words,
+    pub programs: Programs,
     pub screens: Vec<Screen>,
     /// Only for a program that follows them, as the workspaces.
     pub windows: Vec<Window>,
@@ -34,10 +38,13 @@ impl Desktop {
         let mut all = vec![Topic::Settings];
         all.extend(topics);
         let told = |error: String| eprintln!("plumora: {error}");
+        let settings = settings.map_err(told).unwrap_or_default();
+        let words = Words::of(Language::of_session());
         Self {
             follower: plumora_link::socket().map(|place| Follower::new(place, &all)).map_err(told).ok(),
-            settings: settings.map_err(told).unwrap_or_default(),
-            words: Words::of(Language::of_session()),
+            programs: Programs::new(Folders::of_session(), words.language(), settings.get(&ICONS)),
+            settings,
+            words,
             screens: Vec::new(),
             windows: Vec::new(),
             spaces: Vec::new(),
@@ -45,9 +52,10 @@ impl Desktop {
         }
     }
 
-    /// Has something to read when `take` has something to tell.
-    pub fn file(&self) -> Option<BorrowedFd<'_>> {
-        self.follower.as_ref()?.file()
+    /// One of them has something to read when `take` has something to tell.
+    pub fn files(&self) -> Vec<BorrowedFd<'_>> {
+        let link = self.follower.as_ref().and_then(Follower::file);
+        link.into_iter().chain(self.programs.file()).collect()
     }
 
     /// When `take` should be called although there is nothing to read.
@@ -55,14 +63,17 @@ impl Desktop {
         self.follower.as_ref()?.due()
     }
 
-    /// What has changed since the last time. The settings are already in their place.
-    pub fn take(&mut self) -> Vec<State> {
+    /// What has changed since the last time, and whether something is to be drawn again. The settings and the programs are
+    /// already in their place.
+    pub fn take(&mut self) -> (Vec<State>, bool) {
         let states = self.follower.as_mut().map(Follower::take).unwrap_or_default();
         for state in &states {
             let State::Settings(text) = state;
             self.settings = Settings::read(text);
         }
-        states
+        let is_new = self.programs.take(self.settings.get(&ICONS));
+        let is_other = is_new || !states.is_empty();
+        (states, is_other)
     }
 
     pub fn wish(&mut self, window: WindowId, wish: Wish) {

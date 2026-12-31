@@ -4,7 +4,7 @@ use std::ops::Range;
 
 use alovira::{Color, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_look::surface::{FrameButton, FrameStyle};
-use plumora_look::{Picture, TitleColors, layout, show_picture, title_colors};
+use plumora_look::{Icon, TitleColors, layout, show_icon, title_colors};
 
 pub const HEIGHT: u32 = 36;
 /// At both ends.
@@ -13,7 +13,7 @@ const BUTTON: u32 = 30;
 const BUTTON_HEIGHT: f32 = 26.0;
 const BETWEEN: u32 = 2;
 const ROUND: f32 = 8.0;
-const ICON: f32 = 21.0;
+pub const ICON: f32 = 21.0;
 
 /// The pieces at the ends of the window: the icon, and the buttons.
 pub const LEFT: u32 = PADDING + BUTTON + BETWEEN;
@@ -37,7 +37,7 @@ pub struct Title {
     pub tabs: Vec<Tab>,
     pub own_tab: usize,
     pub pointed_tab: Option<usize>,
-    pub picture: Picture,
+    pub icon: Icon,
     pub dark: bool,
     pub active: bool,
     pub filled: bool,
@@ -51,7 +51,7 @@ pub struct Title {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Tab {
     pub name: String,
-    pub picture: Picture,
+    pub icon: Icon,
     pub calls: bool,
 }
 
@@ -59,7 +59,7 @@ pub struct Tab {
 const TAB: u32 = 220;
 /// Between a tab and its picture, and between that and its name.
 const TAB_PADDING: f32 = 9.0;
-const TAB_ICON: f32 = 16.0;
+pub const TAB_ICON: f32 = 16.0;
 
 /// Beside the tabs there is always a place to hold the whole window.
 const HOLD: u32 = 36;
@@ -72,10 +72,10 @@ pub fn tabs_width(count: usize, width: u32) -> u32 {
 /// Of the dot on the picture of a window that calls.
 const DOT: f32 = 8.0;
 
-/// The picture of a program. A dot says that somebody should look at its window.
-fn show_icon(ui: &mut Ui, middle: Vec2, size: f32, picture: Picture, calls: bool, colors: &TitleColors) {
+/// The icon of a program. A dot says that somebody should look at its window.
+fn show_program(ui: &mut Ui, middle: Vec2, size: f32, icon: &Icon, calls: bool, colors: &TitleColors) {
     let place = Rect::from_center_size(middle, vec2(size, size));
-    show_picture(ui, place, picture);
+    show_icon(ui, place, icon);
     if calls {
         let dot = Rect::from_center_size(vec2(place.max.x - 1.0, place.min.y + 1.0), vec2(DOT, DOT));
         ui.painter().fill(dot, DOT / 2.0, colors.accent);
@@ -144,7 +144,7 @@ impl Title {
             // A narrow one has only its picture, in its middle.
             let narrow = place.width() < 3.0 * TAB_PADDING + 2.0 * TAB_ICON;
             let icon = if narrow { place.center().x } else { left + TAB_ICON / 2.0 };
-            show_icon(ui, vec2(icon, middle), TAB_ICON, tab.picture, tab.calls, &colors);
+            show_program(ui, vec2(icon, middle), TAB_ICON, &tab.icon, tab.calls, &colors);
             left += TAB_ICON + TAB_PADDING - 2.0;
             if !narrow {
                 let name = layout(ui, &tab.name, &NAME, Some(place.max.x - TAB_PADDING - left));
@@ -161,7 +161,7 @@ impl Title {
         let middle = HEIGHT as f32 / 2.0;
         if self.tabs.is_empty() {
             let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
-            show_icon(ui, icon, ICON, self.picture, self.calls, &colors);
+            show_program(ui, icon, ICON, &self.icon, self.calls, &colors);
             let name = layout(ui, &self.name, &NAME, Some(self.name_width as f32));
             ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
         } else {
@@ -219,8 +219,8 @@ impl Title {
 #[cfg(test)]
 mod tests {
     use super::{LEFT, PADDING, RIGHT, Tab, Title, lights, style, tabs_width};
-    use crate::programs::picture_of;
     use plumora_look::surface::FrameButton;
+    use plumora_look::{Icon, PROGRAM};
 
     fn title() -> Title {
         Title {
@@ -229,7 +229,7 @@ mod tests {
             tabs: Vec::new(),
             own_tab: 0,
             pointed_tab: None,
-            picture: picture_of(""),
+            icon: Icon::Drawing(PROGRAM),
             dark: false,
             active: true,
             filled: false,
@@ -242,7 +242,7 @@ mod tests {
 
     #[test]
     fn tabs_share_the_room() {
-        let tab = Tab { name: "name".to_string(), picture: picture_of(""), calls: false };
+        let tab = Tab { name: "name".to_string(), icon: Icon::Drawing(PROGRAM), calls: false };
         let title = Title { name_width: 100, tabs: vec![tab; 3], ..title() };
         assert_eq!(title.tab_places(), [PADDING..41, 41..74, 74..PADDING + 100]);
         assert_eq!((tabs_width(2, 1000), tabs_width(9, 1000), tabs_width(2, 50)), (440, 852, 0));

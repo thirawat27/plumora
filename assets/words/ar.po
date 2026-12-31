@@ -36,9 +36,14 @@ msgstr "تثبيت في الشريط"
 msgid "Remove from the bar"
 msgstr "إزالة من الشريط"
 
-#. A window, or all windows of a program
 msgid "Close"
 msgstr "إغلاق"
+
+msgid "Close the window"
+msgstr "إغلاق النافذة"
+
+msgid "Close all windows"
+msgstr "إغلاق كل النوافذ"
 
 msgid "No open windows"
 msgstr "لا نوافذ مفتوحة"

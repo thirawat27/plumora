@@ -16,6 +16,7 @@ jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
+plumora-programs = { path = "crates/programs" }
 plumora-settings = { path = "crates/settings" }
 plumora-surface = { path = "crates/surface" }
 plumora-words = { path = "crates/words" }
@@ -32,6 +33,7 @@ wayland-client = "0.31.15"
 wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 wayland-scanner = "0.31.11"
+xkbcommon = { version = "0.9.0", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

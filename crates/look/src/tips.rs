@@ -127,7 +127,7 @@ fn lines(ui: &mut Ui, text: &str) -> std::sync::Arc<TextLayout> {
     crate::text::layout(ui, text, &TEXT, Some(LONGEST))
 }
 
-fn area(place: Rect) -> Area {
+pub(crate) fn area(place: Rect) -> Area {
     let (min, size) = (place.min, place.size());
     Area::new(min.x.round() as i32, min.y.round() as i32, size.x.round() as i32, size.y.round() as i32)
 }

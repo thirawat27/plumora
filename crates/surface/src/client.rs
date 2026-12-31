@@ -11,6 +11,7 @@ use wayland_client::{Connection, EventQueue, Proxy};
 
 use crate::error::Error;
 use crate::globals::Globals;
+use crate::keyboard::Keyboard;
 use crate::layer::{Layer, LayerId, Layers, Look};
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
@@ -48,6 +49,7 @@ impl Client {
             screens: Screens::default(),
             layers: Layers::default(),
             pointer: Pointer::default(),
+            keyboard: Keyboard::default(),
             windows: Windows::default(),
             spaces: Spaces::default(),
             events: Vec::new(),
@@ -57,7 +59,7 @@ impl Client {
                 state.screens.add(list.registry(), global.name, &handle);
             }
         }
-        // Without one there is nothing to point with.
+        // Without one there is nothing to point with, and no keyboard.
         let seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
         // The names of the screens, and what the seat has.
         queue.roundtrip(&mut state)?;
@@ -150,6 +152,10 @@ impl Client {
     /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
-        wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)
+        let until = until.into_iter().chain(self.state.keyboard.due()).min();
+        let mut events =
+            wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
+        events.extend(self.state.keyboard.again(Instant::now()).map(|(id, told)| Event::Key(id, told)));
+        Ok(events)
     }
 }

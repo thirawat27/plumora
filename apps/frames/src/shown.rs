@@ -2,10 +2,10 @@
 
 use std::time::Instant;
 
-use plumora_look::Canvas;
 use plumora_look::surface::{FrameId, FrameTab, Frames, TitlePicture};
+use plumora_look::{Canvas, Programs};
 
-use crate::title::{self, BUTTONS, LEFT, RIGHT, Tab, Title};
+use crate::title::{self, BUTTONS, ICON, LEFT, RIGHT, TAB_ICON, Tab, Title};
 
 pub struct Shown {
     pub id: FrameId,
@@ -26,7 +26,14 @@ impl Shown {
     }
 
     /// Draws it when it does not look like that any more.
-    pub fn draw(&mut self, frames: &mut Frames, canvas: &mut Canvas, dark: bool, now: Instant) -> Result<(), String> {
+    pub fn draw(
+        &mut self,
+        frames: &mut Frames,
+        canvas: &mut Canvas,
+        programs: &Programs,
+        dark: bool,
+        now: Instant,
+    ) -> Result<(), String> {
         let Some(frame) = frames.frame(self.id) else { return Ok(()) };
         let since = now.duration_since(self.lit_at).as_secs_f32();
         self.lit_at = now;
@@ -40,15 +47,16 @@ impl Shown {
         } else {
             title::tabs_width(frame.tabs.len(), frame.width)
         };
-        let picture_of = crate::programs::picture_of;
-        let tab = |tab: &FrameTab| Tab { name: tab.title.clone(), picture: picture_of(&tab.program), calls: tab.calls };
+        let icon = |program: &str, size: f32| programs.icon_of_window(program, (size * frame.scale).round() as u32);
+        let tab =
+            |tab: &FrameTab| Tab { name: tab.title.clone(), icon: icon(&tab.program, TAB_ICON), calls: tab.calls };
         let title = Title {
             name: frame.title.clone(),
             name_width,
             tabs: frame.tabs.iter().map(tab).collect(),
             own_tab: frame.own_tab,
             pointed_tab: frame.pointed_tab,
-            picture: picture_of(&frame.program),
+            icon: icon(&frame.program, ICON),
             dark,
             active: frame.active,
             filled: frame.filled,

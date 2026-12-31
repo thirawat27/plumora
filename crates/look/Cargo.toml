@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 alovira.workspace = true
 plumora-link.workspace = true
+plumora-programs.workspace = true
 plumora-settings.workspace = true
 plumora-surface.workspace = true
 plumora-words.workspace = true

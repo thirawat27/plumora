@@ -6,13 +6,14 @@ use std::time::Instant;
 use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId};
-use plumora_look::{Desktop, Picture, Popup, Program, Tips, button, panel, show_picture};
+use plumora_look::{Answer, Desktop, Menu, Picture, Popup, Program, Tips, button, panel, show_picture};
 
 use crate::away::{Away, goes};
+use crate::order::Order;
 use crate::parts::{Placed, arrange};
-use crate::programs::{DESKTOP, LOGO, OVERVIEW};
+use crate::programs::{self, DESKTOP, Does, LOGO, OVERVIEW};
 use crate::rail::{BUTTON, CORNERS, DEPTH, MARGIN, Rail, area, edges, place, reach};
-use crate::teller::Teller;
+use crate::teller::{Teller, side};
 use crate::windows::Row;
 use crate::{clock, spaces, windows};
 
@@ -27,6 +28,9 @@ pub struct Bars {
     /// The windows of each screen that were put away together.
     hidden: HashMap<String, Vec<WindowId>>,
     tips: Tips,
+    order: Order,
+    /// Of a program.
+    menu: Option<Menu<Does>>,
 }
 
 /// Which bars each screen has. The first one at an edge counts, and somewhere there is always one.
@@ -82,7 +86,9 @@ impl Program for Bars {
         let Some((screen, bar)) = bar_of(layer, desktop) else { return Look::default() };
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
-        let goes = goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
+        // It stays as long as its menu is open.
+        let has_menu = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer);
+        let goes = !has_menu && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
         let (is_away, rest) = away.follow(goes, ui.ctx.input.pointer.is_some(), Instant::now());
         if let Some(rest) = rest {
             ui.ctx.request_repaint_after(rest);
@@ -99,32 +105,47 @@ impl Program for Bars {
         let rail = Rail::new(ground, bar.edge, desktop.words.is_from_right());
         let mut teller = Teller { tips: &mut self.tips, on: layer, rail, edge: bar.edge };
         let hidden = self.hidden.entry(screen.name.clone()).or_default();
-        show_parts(ui, &mut teller, &screen, &bar, desktop, hidden);
+        let menu = show_parts(ui, (&mut teller, &mut self.order), &screen, &bar, desktop, hidden);
         self.tips.end(layer);
+        if let Some(menu) = menu {
+            self.tips.close();
+            self.menu = Some(menu);
+        }
         Look { input, blurred: area(ground).rounded(CORNERS as i32) }
     }
 
     fn popup(&self) -> Option<Popup> {
-        self.tips.popup()
+        self.menu.as_ref().map_or_else(|| self.tips.popup(), |menu| Some(menu.popup()))
     }
 
-    fn draw_popup(&mut self, ui: &mut Ui, _: &mut Desktop) -> Look {
-        self.tips.draw(ui)
+    fn draw_popup(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let Some(menu) = &mut self.menu else { return self.tips.draw(ui) };
+        let (look, answer) = menu.draw(ui, desktop.words.is_from_right());
+        match answer {
+            Answer::Open => return look,
+            Answer::Closed => {}
+            Answer::Chosen(does) => programs::act(does, desktop),
+        }
+        self.menu = None;
+        look
     }
 
     fn popup_closed(&mut self) {
         self.tips.close();
+        self.menu = None;
     }
 }
 
+/// Says which menu somebody has opened.
 fn show_parts(
     ui: &mut Ui,
-    teller: &mut Teller,
+    (teller, order): (&mut Teller, &mut Order),
     screen: &Screen,
     bar: &Bar,
     desktop: &mut Desktop,
     hidden: &mut Vec<WindowId>,
-) {
+) -> Option<Menu<Does>> {
+    let mut menu = None;
     let rail = &teller.rail.clone();
     // A small bar has no room for a second line.
     let lines = if rail.is_upright || bar.zoom() >= 0.9 { 2 } else { 1 };
@@ -136,7 +157,7 @@ fn show_parts(
         Part::Line | Part::Space => GROUP,
         Part::Workspaces => spaces::long(screen.id, desktop),
         Part::Clock => clock.long(),
-        Part::Programs => row.insert(windows::row(ui, screen, desktop, most, rail.is_upright)).long(),
+        Part::Programs => row.insert(windows::row(ui, order, screen, desktop, (most, rail.is_upright))).long(),
     });
     for Placed { part, start, long } in placed {
         let place = rail.place(start, long);
@@ -170,12 +191,17 @@ fn show_parts(
                 teller.tell(ui, &response, place, &clock.whole);
             }
             Part::Programs => {
-                if let Some(row) = &row {
-                    windows::show(ui, teller, start, row, desktop);
+                let wanted = row.as_ref().and_then(|row| windows::show(ui, (teller, order), start, row, desktop));
+                if let Some((entry, place)) = wanted {
+                    let items = programs::menu(&entry.program, &entry.windows, desktop);
+                    let around = teller.rail.across(place);
+                    let on = (teller.on, side(teller.edge));
+                    menu = (!items.is_empty()).then(|| Menu::new(ui, on, around, items));
                 }
             }
         }
     }
+    menu
 }
 
 fn show_button(ui: &mut Ui, picture: Picture, place: Rect, size: f32) -> Response {
