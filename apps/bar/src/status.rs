@@ -5,9 +5,10 @@ use std::sync::Arc;
 use alovira::text::TextLayout;
 use alovira::{Color, Icon, Rect, Sense, TextStyle, Ui, icons, rect, vec2};
 use plumora_look::link::{Act, Battery, Device, Flow, Network, Sound, SoundAct, Source, Stand, State, Trouble, Way};
+use plumora_look::programs::Start;
 use plumora_look::settings::BAR_PERCENT;
 use plumora_look::words::Words;
-use plumora_look::{Desktop, layout};
+use plumora_look::{Desktop, layout, start};
 
 use crate::rail::{BUTTON, Rail};
 use crate::teller::Teller;
@@ -53,6 +54,23 @@ enum What {
     Network,
     Sound,
     Battery(Battery),
+}
+
+impl What {
+    fn page(self) -> &'static str {
+        match self {
+            Self::Network => "network",
+            Self::Sound => "sound",
+            Self::Battery(_) => "power",
+        }
+    }
+}
+
+/// Each page is an action of the program, so that the menu of its button has them too.
+fn open_settings(page: &str, desktop: &Desktop) {
+    if let Some(program) = desktop.programs.called("plumora-settings") {
+        start(program, &Start { action: Some(page), ..Start::default() });
+    }
 }
 
 /// What there is to show, measured.
@@ -122,7 +140,7 @@ impl Status {
             let around = rail.place(at - gap / 2.0, long + gap);
             at += long + gap;
             let id = ui.name(("status", std::mem::discriminant(what)));
-            let response = ui.interact(id, around, Sense::Hover);
+            let response = ui.interact(id, around, Sense::Click);
             let words = &desktop.words;
             let tip = match what {
                 What::Network => {
@@ -141,6 +159,9 @@ impl Status {
                 }
             };
             teller.tell(ui, &response, around, &tip);
+            if response.clicked {
+                open_settings(what.page(), desktop);
+            }
             if *what == What::Sound && response.hovered {
                 self.turn(ui.ctx.input.scroll.y, desktop);
             }

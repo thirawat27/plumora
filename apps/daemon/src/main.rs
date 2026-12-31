@@ -51,7 +51,8 @@ fn run() -> Result<(), String> {
     let sound = Sound::start(None, tell());
     let network = Network::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
-    let frames = Arc::clone(&hub);
+    let passes = Arc::clone(&hub);
+    let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Sign { number, does } => signs.act(number, does),
@@ -60,9 +61,12 @@ fn run() -> Result<(), String> {
         Act::Network(does) => network.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
-            frames.pass(&State::Frame(frame));
+            // They still come for a moment after the last one who followed them has gone.
+            let _ = heard(&State::Frame(frame));
             Ok(())
         }
+        Act::Page(page) => heard(&State::Page(page)),
+        Act::Raise(program) => heard(&State::Raise(program)),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

@@ -6,7 +6,7 @@ use std::time::Instant;
 use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
 use plumora_look::link::{Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
-use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId};
+use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel, show_picture};
 
 use crate::away::{Away, goes};
@@ -42,6 +42,8 @@ pub struct Bars {
     signs: Signs,
     /// Of a program or of a sign.
     menu: Option<Menu<Does>>,
+    /// The program whose window somebody wants to see.
+    raised: Option<String>,
 }
 
 /// What programs and the computer itself show on the bar beside the windows.
@@ -103,6 +105,11 @@ impl Program for Bars {
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         // Its layer goes as soon as the window manager has heard it.
         let Some((screen, bar)) = bar_of(layer, desktop) else { return Look::default() };
+        if let Some(program) = self.raised.take()
+            && let Some(window) = desktop.windows.iter().find(|window| window.program == program)
+        {
+            desktop.wish(window.id, Wish::Use);
+        }
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.
@@ -180,7 +187,7 @@ impl Program for Bars {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power]
+        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power, Topic::Raise]
     }
 
     fn hear(&mut self, state: State) {
@@ -192,6 +199,7 @@ impl Program for Bars {
                 }
             }
             State::Badges(badges) => self.signs.badges = badges,
+            State::Raise(program) => self.raised = Some(program),
             other => self.signs.status.hear(other),
         }
     }

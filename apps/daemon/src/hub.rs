@@ -56,11 +56,11 @@ impl Hub {
         inside.listeners.values().filter(|it| it.topics.contains(&topic)).for_each(|it| it.tell(&text));
     }
 
-    /// Tells those who follow, and forgets it.
-    pub fn pass(&self, state: &State) {
+    /// Tells those who follow, and forgets it. Says whether there is anybody.
+    pub fn pass(&self, state: &State) -> bool {
         let (inside, topic) = (self.inside(), state.topic());
         let text: Arc<str> = line(&Told::State(state.clone())).into();
-        inside.listeners.values().filter(|it| it.topics.contains(&topic)).for_each(|it| it.tell(&text));
+        inside.listeners.values().filter(|it| it.topics.contains(&topic)).map(|it| it.tell(&text)).count() > 0
     }
 
     /// Runs as long as the daemon.
@@ -180,6 +180,16 @@ mod tests {
         // The first state says that it is in the list.
         assert_ne!(ours.read(&mut [0; 1024]).unwrap(), 0);
         ours
+    }
+
+    #[test]
+    fn what_is_passed_on_says_whether_anybody_hears_it() {
+        let hub = Arc::new(Hub::default());
+        assert!(!hub.pass(&State::Settings(String::new())));
+        hub.tell(State::Settings(String::new()));
+        let _listener = join(&hub);
+        assert!(hub.pass(&State::Settings("a = 1".into())));
+        assert!(!hub.pass(&State::Page("sound".into())));
     }
 
     #[test]

@@ -48,6 +48,10 @@ pub enum Act {
     Screen(u32),
     /// Tells whoever follows the frames about this one.
     Frame(Frame),
+    /// Shows this page of the settings if they are open, and fails if they are not.
+    Page(String),
+    /// Brings the window of this program to the front.
+    Raise(String),
 }
 
 /// From the daemon.
@@ -74,6 +78,8 @@ pub enum Topic {
     /// Whether anybody follows the frames.
     Traced,
     Frames,
+    Page,
+    Raise,
 }
 
 /// How something is, always all of it.
@@ -95,6 +101,8 @@ pub enum State {
     Traced(bool),
     /// Only this one: nobody keeps those before.
     Frame(Frame),
+    Page(String),
+    Raise(String),
 }
 
 impl State {
@@ -110,6 +118,8 @@ impl State {
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
             Self::Frame(_) => Topic::Frames,
+            Self::Page(_) => Topic::Page,
+            Self::Raise(_) => Topic::Raise,
         }
     }
 }
