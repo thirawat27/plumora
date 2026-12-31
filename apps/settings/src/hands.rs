@@ -29,10 +29,7 @@ pub const HANDS: [Hand; 5] = [
     Hand {
         name: "Windows",
         note: to_say("One bar with the programs in its middle"),
-        keys: &[
-            ("ask run", "super+r"),
-            ("picture", "super+shift+s"),
-        ],
+        keys: &[("ask run", "super+r"), ("picture", "super+shift+s")],
         bars: || {
             let middle = vec![Part::Start, Part::Overview, Part::Programs];
             let end = vec![Part::Tray, Part::Status, Part::Clock, Part::Desktop];
