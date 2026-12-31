@@ -16,6 +16,7 @@ libgles-dev
 libinput-dev
 liblcms2-dev
 libliftoff-dev
+libpango1.0-dev
 libpciaccess-dev
 libpixman-1-dev
 libseat-dev

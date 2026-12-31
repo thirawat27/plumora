@@ -19,6 +19,7 @@ mesa-libEGL-devel
 mesa-libGLES-devel
 mesa-libgbm-devel
 meson
+pango-devel
 patch
 pixman-devel
 rpm-build

@@ -12,6 +12,7 @@ libliftoff
 libxkbcommon
 mesa
 meson
+pango
 pixman
 seatd
 systemd-libs

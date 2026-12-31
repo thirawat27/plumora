@@ -76,7 +76,7 @@ pub fn programs(root: &Path) -> Result<PathBuf, String> {
 /// Runs the tests, and compares our copy of the protocol with that of the locked Luminus, which has tests of its own.
 pub fn test(root: &Path, distribution: Distribution) -> Result<(), String> {
     let image = image(root, distribution, "rust")?;
-    let tests = "cmp protocol/luminus-shell.xml /usr/src/luminus/protocol/luminus-shell-v1.xml && \
+    let tests = "cmp protocol/luminus-shell.xml /usr/src/luminus/protocol/luminus-shell.xml && \
                  cargo clippy --quiet --locked --workspace --all-targets -- -D warnings && \
                  cargo test --quiet --locked --workspace";
     cargo(root, distribution, &[&image], tests)
