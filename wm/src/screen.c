@@ -183,7 +183,7 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 		wlr_output_layout_remove(server->layout, screen->output);
 	}
 	wl_list_remove(&screen->link);
-	away_keep(screen);
+	away_keep(screen->name, &screen->setup, &screen->spaces, screens_number(screen->space));
 	free(screen);
 	turn_one_on(server);
 	wl_signal_emit_mutable(&server->events.screens_change, NULL);
@@ -202,17 +202,22 @@ static void set_name(struct screen *screen) {
 
 // As it was when it was here last, or the best that it can do.
 static bool begin(struct screen *screen) {
-	const bool known = away_return(screen);
-	struct setup setup = known ? screen->setup : mode_first(screen->output);
-	if (!known) {
+	unsigned shown = 1;
+	if (!away_return(screen->name, &screen->setup, &screen->spaces, &shown)) {
+		screen->setup = mode_first(screen->output);
 		for (int number = 1; number <= SPACES; number++) {
 			screens_add_space(screen, NULL);
 		}
 		if (wl_list_empty(&screen->spaces)) {
 			return false;
 		}
-		screen->space = screens_space(screen, 1);
 	}
+	struct space *space;
+	wl_list_for_each(space, &screen->spaces, link) {
+		space->screen = screen;
+	}
+	screen->space = screens_space(screen, shown);
+	struct setup setup = screen->setup;
 	setup.on = setup.on || wl_list_empty(&screen->server->screens);
 	if (screens_set(screen, &setup)) {
 		return true;
@@ -257,7 +262,7 @@ static void on_new_output(struct wl_listener *listener, void *data) {
 		wlr_log(WLR_ERROR, "Cannot switch the screen %s on", output->name);
 		wl_list_remove(&screen->link);
 		if (!wl_list_empty(&screen->spaces)) {
-			away_keep(screen);
+			away_keep(screen->name, &screen->setup, &screen->spaces, screens_number(screen->space));
 		}
 		free(screen);
 		return;

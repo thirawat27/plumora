@@ -3,7 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "screen.h"
+#include "mode.h"
+#include "workspace.h"
 
 enum {
 	MOST = 16, // screens, as many as anybody meets
@@ -11,7 +12,7 @@ enum {
 
 struct away {
 	struct wl_list link; // all, the last one first
-	char name[SCREEN_NAME];
+	char *name;
 	struct setup setup;
 	struct wl_list spaces;
 	unsigned shown; // the number of the workspace
@@ -27,23 +28,24 @@ static void forget(struct away *away) {
 		free(space);
 	}
 	wl_list_remove(&away->link);
+	free(away->name);
 	free(away);
 }
 
-void away_keep(struct screen *screen) {
+void away_keep(const char *name, const struct setup *setup, struct wl_list *spaces, unsigned shown) {
 	struct away *away = calloc(1, sizeof(*away));
-	if (away == NULL) {
+	if (away == NULL || (away->name = strdup(name)) == NULL) {
+		free(away);
 		return;
 	}
 	if (all.next == NULL) {
 		wl_list_init(&all);
 	}
-	memcpy(away->name, screen->name, sizeof(away->name));
-	away->setup = screen->setup;
-	away->shown = screens_number(screen->space);
+	away->setup = *setup;
+	away->shown = shown;
 	wl_list_init(&away->spaces);
-	wl_list_insert_list(&away->spaces, &screen->spaces);
-	wl_list_init(&screen->spaces);
+	wl_list_insert_list(&away->spaces, spaces);
+	wl_list_init(spaces);
 	wl_list_insert(&all, &away->link);
 	if (wl_list_length(&all) > MOST) {
 		struct away *oldest = wl_container_of(all.prev, oldest, link);
@@ -51,23 +53,19 @@ void away_keep(struct screen *screen) {
 	}
 }
 
-bool away_return(struct screen *screen) {
+bool away_return(const char *name, struct setup *setup, struct wl_list *spaces, unsigned *shown) {
 	struct away *away;
 	if (all.next == NULL) {
 		return false;
 	}
 	wl_list_for_each(away, &all, link) {
-		if (strcmp(away->name, screen->name) != 0) {
+		if (strcmp(away->name, name) != 0) {
 			continue;
 		}
-		screen->setup = away->setup;
-		wl_list_insert_list(&screen->spaces, &away->spaces);
+		*setup = away->setup;
+		*shown = away->shown;
+		wl_list_insert_list(spaces, &away->spaces);
 		wl_list_init(&away->spaces);
-		struct space *space;
-		wl_list_for_each(space, &screen->spaces, link) {
-			space->screen = screen;
-		}
-		screen->space = screens_space(screen, away->shown);
 		forget(away);
 		return true;
 	}

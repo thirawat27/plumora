@@ -4,12 +4,14 @@
 
 #include <stdbool.h>
 
-struct screen;
+struct setup;
+struct wl_list;
 
-// Takes its workspaces from it, which have no windows any more.
-void away_keep(struct screen *screen);
-// Gives a screen of this name back what it had. False when it is new.
-bool away_return(struct screen *screen);
+// Takes the workspaces out of this list of struct space. They have no windows any more, and the one with the number
+// `shown` was seen.
+void away_keep(const char *name, const struct setup *setup, struct wl_list *spaces, unsigned shown);
+// Gives a screen of this name back what it had, with its workspaces in an empty list. False when it is new.
+bool away_return(const char *name, struct setup *setup, struct wl_list *spaces, unsigned *shown);
 void away_finish(void);
 
 #endif

@@ -6,20 +6,13 @@
 #include <wlr/util/box.h>
 
 #include "mode.h"
+#include "workspace.h"
 
 struct server;
 struct wlr_output;
 
 enum {
 	SCREEN_NAME = 128, // the longest name with its end
-};
-
-// A workspace: windows that are seen together. Each screen has its own ones and shows one of them.
-struct space {
-	struct wl_list link; // screen.spaces, from the left to the right
-	struct screen *screen;
-	char *name; // or NULL, when it is called by its number
-	struct wlr_ext_workspace_handle_v1 *handle; // what programs see of it, or NULL
 };
 
 // Whether the picture of a screen stands still.
