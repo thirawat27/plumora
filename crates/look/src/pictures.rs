@@ -127,7 +127,9 @@ fn draw(svg: &[u8], size: u32) -> Option<Vec<u8>> {
     let away = |long: f32| (size as f32 - long * scale) / 2.0;
     let place = Transform::from_translate(away(own.width()), away(own.height())).pre_scale(scale, scale);
     resvg::render(&tree, place, &mut pixels.as_mut());
-    Some(pixels.take_demultiplied())
+    // Some have nothing but letters, which are not drawn here.
+    let is_seen = pixels.pixels().iter().any(|pixel| pixel.alpha() > 0);
+    is_seen.then(|| pixels.take_demultiplied())
 }
 
 #[cfg(test)]
@@ -152,6 +154,8 @@ mod tests {
     fn what_is_no_drawing_is_left_away() {
         assert!(draw(b"no picture", 16).is_none());
         assert!(draw(b"<svg xmlns='http://www.w3.org/2000/svg' width='0' height='0'/>", 16).is_none());
+        let letters = b"<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><text y='9'>X</text></svg>";
+        assert!(draw(letters, 16).is_none());
     }
 
     #[test]
