@@ -33,7 +33,7 @@ static struct {
 	int count;
 
 	int watch; // inotify, or -1
-	char names[2][NAME_MAX + 1]; // of the file, and of what it is a link to
+	char *names[2]; // of the file, and of what it is a link to, or NULL
 	struct wl_event_source *changed;
 	struct wl_event_source *soon;
 	struct wl_listener reload;
@@ -170,6 +170,10 @@ static void on_reload(struct wl_listener *listener, void *data) {
 	}
 }
 
+static bool is_named(const struct inotify_event *event, const char *name) {
+	return name != NULL && strcmp(event->name, name) == 0;
+}
+
 static int on_changed(int file, uint32_t mask, void *data) {
 	char events[4096] __attribute__((aligned(__alignof__(struct inotify_event))));
 	ssize_t got;
@@ -177,7 +181,7 @@ static int on_changed(int file, uint32_t mask, void *data) {
 		const struct inotify_event *event;
 		for (const char *at = events; at < events + got; at += sizeof(*event) + event->len) {
 			event = (const struct inotify_event *)at;
-			if (event->len > 0 && (strcmp(event->name, parts.names[0]) == 0 || strcmp(event->name, parts.names[1]) == 0)) {
+			if (event->len > 0 && (is_named(event, parts.names[0]) || is_named(event, parts.names[1]))) {
 				wl_event_source_timer_update(parts.soon, SOON);
 			}
 		}
@@ -186,13 +190,16 @@ static int on_changed(int file, uint32_t mask, void *data) {
 }
 
 // The folder, as many editors put a new file in the place of the old one. The file itself may be a link to another
-// folder, where somebody keeps all such files.
-static void watch_folder(const char *path, char name[]) {
+// folder, where somebody keeps all such files. Returns the name of the file alone.
+static char *watch_folder(const char *path) {
 	char copy[PATH_MAX];
-	const char *slash = strrchr(path, '/');
-	snprintf(name, NAME_MAX + 1, "%s", slash != NULL ? slash + 1 : path);
+	if (path == NULL) {
+		return NULL;
+	}
 	snprintf(copy, sizeof(copy), "%s", path);
 	inotify_add_watch(parts.watch, dirname(copy), IN_CLOSE_WRITE | IN_MOVED_TO);
+	const char *slash = strrchr(path, '/');
+	return strdup(slash != NULL ? slash + 1 : path);
 }
 
 static void watch(void) {
@@ -202,9 +209,9 @@ static void watch(void) {
 		return;
 	}
 	char real[PATH_MAX];
-	watch_folder(parts.path, parts.names[0]);
+	parts.names[0] = watch_folder(parts.path);
 	if (realpath(parts.path, real) != NULL) {
-		watch_folder(real, parts.names[1]);
+		parts.names[1] = watch_folder(real);
 	}
 	parts.changed = wl_event_loop_add_fd(parts.server->loop, parts.watch, WL_EVENT_READABLE, on_changed, NULL);
 }
@@ -261,6 +268,8 @@ void config_finish(struct server *server) {
 	if (parts.watch >= 0) {
 		close(parts.watch);
 	}
+	free(parts.names[0]);
+	free(parts.names[1]);
 	free(parts.path);
 	parts.path = NULL;
 }
