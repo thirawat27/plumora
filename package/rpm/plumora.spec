@@ -1,0 +1,25 @@
+# The files are ready: package/make.sh says where they lie.
+%global debug_package %{nil}
+%global __provides_exclude ^(%{private})\\.so
+%global __requires_exclude ^(%{private})\\.so
+%global __brp_check_rpaths %{nil}
+%global _build_id_links none
+
+Name: plumora
+Version: %{number}
+Release: 1.%{place}
+Summary: The Plumora desktop
+License: GPL-3.0-only
+URL: https://github.com/thirawat27/plumora
+Requires: dbus-tools
+Requires: systemd-pam
+Requires: xkeyboard-config
+Conflicts: undora
+
+%description
+A desktop for Wayland with its own window manager.
+
+%install
+cp -a %{ready}/. %{buildroot}/
+
+%files -f %{list}

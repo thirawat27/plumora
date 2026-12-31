@@ -1,0 +1,12 @@
+Package: plumora
+Version: @version@
+Architecture: @architecture@
+Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
+Installed-Size: @size@
+Depends: @libraries@, dbus, libpam-systemd, xkb-data
+Conflicts: undora
+Section: x11
+Priority: optional
+Homepage: https://github.com/thirawat27/plumora
+Description: The Plumora desktop
+ A desktop for Wayland with its own window manager.

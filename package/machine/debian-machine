@@ -1,0 +1,9 @@
+dbus
+dbus-user-session
+e2fsprogs
+initramfs-tools
+libpam-systemd
+systemd-sysv
+udev
+wayland-utils
+xkb-data

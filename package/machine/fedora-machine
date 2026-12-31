@@ -1,0 +1,8 @@
+dbus-tools
+dracut
+e2fsprogs
+procps-ng
+systemd-pam
+systemd-udev
+wayland-utils
+xkeyboard-config

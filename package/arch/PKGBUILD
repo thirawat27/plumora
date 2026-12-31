@@ -1,0 +1,16 @@
+# The files are ready: package/make.sh says where they lie.
+pkgname=plumora
+pkgver=$PLUMORA_VERSION
+pkgrel=1
+pkgdesc='The Plumora desktop'
+arch=(x86_64)
+url='https://github.com/thirawat27/plumora'
+license=(GPL-3.0-only)
+depends=(dbus gcc-libs glibc hwdata lcms2 libdisplay-info libdrm libglvnd libinput libliftoff libxcb libxkbcommon mesa
+    pixman seatd systemd-libs vulkan-icd-loader wayland xcb-util-errors xcb-util-renderutil xcb-util-wm xkeyboard-config)
+conflicts=(undora)
+options=(!strip !debug)
+
+package() {
+    cp -r "$PLUMORA_ROOT/." "$pkgdir/"
+}
