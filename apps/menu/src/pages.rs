@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 81] = [
+pub const THINGS: [Thing; 82] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -93,6 +93,7 @@ pub const THINGS: [Thing; 81] = [
     thing("windows.raise", "windows", to_say("Bring it to the front too"), ""),
     thing("windows.remember", "windows", to_say("Open windows where they were the last time"), ""),
     thing("windows.tearing", "windows", to_say("Games show each picture at once"), ""),
+    thing("windows.switcher", "windows", to_say("Alt+Tab shows"), ""),
     thing("windows.spaces", "windows", to_say("Workspaces"), to_say("virtual desktops")),
     thing(
         "windows.top_left windows.top_right windows.bottom_left windows.bottom_right",

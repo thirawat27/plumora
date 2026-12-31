@@ -39,16 +39,23 @@ static SAME: [(&dyn Named, &str); 27] = [
     (&REMEMBER, "remember"),
 ];
 
-/// Keys that the window manager does not have on its own.
-const KEYS_OF_OURS: [(&str, &str); 4] =
-    [("alt+f2", "ask run"), ("super+v", "ask clips"), ("super+.", "ask emoji"), ("ctrl+alt+delete", "ask leave")];
+/// Keys and fingers that do something which the window manager does not know, or does without a desktop.
+const OF_OURS: [(&str, &str); 7] = [
+    ("key alt+f2", "ask run"),
+    ("key super+v", "ask clips"),
+    ("key super+.", "ask emoji"),
+    ("key ctrl+alt+delete", "ask leave"),
+    ("key super+tab", "ask overview"),
+    ("swipe 3 up", "ask overview open"),
+    ("swipe 3 down", "ask overview close"),
+];
 
 /// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
 /// What nobody has chosen here is left to those lines.
 fn text(settings: &Settings, own: &str) -> String {
     let mut text = String::from("# Written by Plumora from its settings. A change in here does not stay.\n");
-    for (keys, does) in KEYS_OF_OURS {
-        text.push_str(&format!("key {keys} = {does}\n"));
+    for (what, does) in OF_OURS {
+        text.push_str(&format!("{what} = {does}\n"));
     }
     text.push_str(own);
     text.push('\n');
@@ -90,6 +97,7 @@ fn text(settings: &Settings, own: &str) -> String {
             Corner::Desktop => "show-desktop",
             Corner::Next => "workspace next",
             Corner::Previous => "workspace previous",
+            Corner::Overview => "ask overview",
         };
         line(&format!("corner {place}"), does);
     }

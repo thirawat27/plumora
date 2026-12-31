@@ -28,6 +28,8 @@ pub enum Corner {
     Desktop,
     Next,
     Previous,
+    /// All windows and workspaces small.
+    Overview,
 }
 
 const CORNER: Choice<Corner> = Choice(&[
@@ -35,6 +37,7 @@ const CORNER: Choice<Corner> = Choice(&[
     ("desktop", Corner::Desktop),
     ("next", Corner::Next),
     ("previous", Corner::Previous),
+    ("overview", Corner::Overview),
 ]);
 
 pub static TOP_LEFT: Setting<Choice<Corner>> = Setting { name: "windows.top_left", kind: CORNER };
@@ -133,3 +136,16 @@ pub static REMEMBER: Setting<Switch> = Setting { name: "windows.remember", kind:
 
 /// Whether a game that fills the screen may show each picture at once.
 pub static TEARING: Setting<Switch> = Setting { name: "windows.tearing", kind: Switch(false) };
+
+/// How the windows are shown from which somebody chooses with Alt and Tab.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Switcher {
+    Pictures,
+    Icons,
+    Names,
+}
+
+pub static SWITCHER: Setting<Choice<Switcher>> = Setting {
+    name: "windows.switcher",
+    kind: Choice(&[("pictures", Switcher::Pictures), ("icons", Switcher::Icons), ("names", Switcher::Names)]),
+};

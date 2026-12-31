@@ -2203,3 +2203,57 @@ msgstr "ابحث عن رمز تعبيري"
 
 msgid "Enter copies it, to paste it"
 msgstr "Enter لنسخه ثم لصقه"
+
+msgid "The whole screen, without bars"
+msgstr "الشاشة كلها بلا أشرطة"
+
+msgid "Only the title"
+msgstr "العنوان فقط"
+
+msgid "Leave it where I put it"
+msgstr "اتركها حيث وضعتها"
+
+msgid "Part of the screen"
+msgstr "جزء من الشاشة"
+
+msgid "To another workspace"
+msgstr "إلى مساحة عمل أخرى"
+
+msgid "To another screen"
+msgstr "إلى شاشة أخرى"
+
+msgid "Upper half"
+msgstr "النصف العلوي"
+
+msgid "Lower half"
+msgstr "النصف السفلي"
+
+msgid "Quarter at the top left"
+msgstr "الربع العلوي الأيسر"
+
+msgid "Quarter at the top right"
+msgstr "الربع العلوي الأيمن"
+
+msgid "Quarter at the bottom left"
+msgstr "الربع السفلي الأيسر"
+
+msgid "Quarter at the bottom right"
+msgstr "الربع السفلي الأيمن"
+
+msgid "Window without a name"
+msgstr "نافذة بلا اسم"
+
+msgid "No windows here"
+msgstr "لا نوافذ هنا"
+
+msgid "Alt+Tab shows"
+msgstr "يعرض Alt+Tab"
+
+msgid "Pictures of the windows"
+msgstr "صور النوافذ"
+
+msgid "Names"
+msgstr "أسماء"
+
+msgid "Overview"
+msgstr "نظرة عامة"

@@ -52,10 +52,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `windows.spaces` | `4` | How many workspaces there are after the login, from 1 to 12 |
 | `windows.remember` | `false` | A program opens its window again where it was the last time, and as large |
 | `windows.tearing` | `false` | A game that fills the screen may show each picture at once, which can tear it in two |
-| `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
-| `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
-| `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
-| `windows.bottom_right` | `"nothing"` | What the pointer does that rests in the corner at the bottom right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
+| `windows.switcher` | `"pictures"` | How Alt+Tab shows the windows: as `"pictures"`, `"icons"` or `"names"` |
+| `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
+| `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
+| `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
+| `windows.bottom_right` | `"nothing"` | What the pointer does that rests in the corner at the bottom right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace, and `"overview"` shows all windows |
 | `keyboard.layouts` | `[]` | What the keys write, by the names of XKB: `["us", "th"]` or `["us(dvorak)"]`, up to four. Super+Space goes to the next one. Without any it is that of the system |
 | `keyboard.caps` | `"usual"` | What Caps Lock is: `"escape"`, `"ctrl"` or `"nothing"` |
 | `keyboard.repeat` | `25` | How often a held key comes again in a second, from 0 to 80 |
@@ -126,6 +127,9 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `super+v` | `ask clips` | What you have copied, to paste it again |
 | `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
+| `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
+
+Three fingers that go up on a touchpad open the overview too, and down they close it: `swipe 3 up = ask overview open`.
 
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
 What you write into the file yourself has no such way back.

@@ -2203,3 +2203,57 @@ msgstr "ค้นหาอีโมจิ"
 
 msgid "Enter copies it, to paste it"
 msgstr "Enter เพื่อคัดลอกไปวาง"
+
+msgid "The whole screen, without bars"
+msgstr "เต็มจอโดยไม่มีแถบ"
+
+msgid "Only the title"
+msgstr "ม้วนเหลือแถบชื่อ"
+
+msgid "Leave it where I put it"
+msgstr "ไม่ต้องจัดเรียงหน้าต่างนี้"
+
+msgid "Part of the screen"
+msgstr "วางบนส่วนของจอ"
+
+msgid "To another workspace"
+msgstr "ย้ายไปพื้นที่ทำงานอื่น"
+
+msgid "To another screen"
+msgstr "ย้ายไปจออื่น"
+
+msgid "Upper half"
+msgstr "ครึ่งบน"
+
+msgid "Lower half"
+msgstr "ครึ่งล่าง"
+
+msgid "Quarter at the top left"
+msgstr "มุมซ้ายบน"
+
+msgid "Quarter at the top right"
+msgstr "มุมขวาบน"
+
+msgid "Quarter at the bottom left"
+msgstr "มุมซ้ายล่าง"
+
+msgid "Quarter at the bottom right"
+msgstr "มุมขวาล่าง"
+
+msgid "Window without a name"
+msgstr "หน้าต่างไม่มีชื่อ"
+
+msgid "No windows here"
+msgstr "ไม่มีหน้าต่างในพื้นที่นี้"
+
+msgid "Alt+Tab shows"
+msgstr "Alt+Tab แสดงเป็น"
+
+msgid "Pictures of the windows"
+msgstr "ภาพของหน้าต่าง"
+
+msgid "Names"
+msgstr "ชื่อ"
+
+msgid "Overview"
+msgstr "ภาพรวมหน้าต่าง"
