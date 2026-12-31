@@ -8,6 +8,7 @@ mod lines;
 mod manager;
 mod notices;
 mod salvage;
+mod sets;
 mod setting;
 mod table;
 
@@ -17,6 +18,7 @@ pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
 pub use lines::{PANEL, own_lines, tell_manager};
 pub use manager::*;
 pub use notices::*;
+pub use sets::{PROGRAM_SETS, ProgramSet, Sets, keep};
 pub use setting::{Named, Setting};
 pub use table::*;
 pub use toml_edit::Value;

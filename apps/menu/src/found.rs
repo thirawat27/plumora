@@ -5,8 +5,9 @@ use std::path::PathBuf;
 use plumora_look::Desktop;
 use plumora_look::link::Ways;
 use plumora_look::programs::Program;
+use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::Window;
-use plumora_look::words::Words;
+use plumora_look::words::{Words, to_say};
 use plumora_search::{Field, Query, answer};
 
 use crate::entries::{Entry, Sign, What, of_file_at, of_program};
@@ -14,13 +15,14 @@ use crate::files::File;
 use crate::leave::choices;
 use crate::leave_view::KINDS;
 use crate::pages::{PAGES, THINGS, called};
-use crate::pictures::ANSWER;
+use crate::pictures::{ANSWER, SET};
 use crate::used::Used;
 
 /// More of one kind would hide the others.
 const MOST_PROGRAMS: usize = 12;
 const MOST_WINDOWS: usize = 6;
 const MOST_PAGES: usize = 5;
+const MOST_SETS: usize = 5;
 /// For each time that somebody has started a program, up to ten times.
 const USED: u32 = 80;
 
@@ -31,6 +33,7 @@ pub fn find(text: &str, desktop: &Desktop, used: &Used, files: &[File], home: Op
     let query = Query::new(text);
     let mut all = programs(&query, desktop.programs.all(), used);
     all.extend(windows(&query, &desktop.windows));
+    all.extend(sets(&query, desktop));
     all.extend(pages(&query, &desktop.words));
     all.extend(files.iter().map(|file| (file.rank, of_file_at(file.path.clone(), file.is_folder, home))));
     // Of two that fit equally well, a program comes before a window, and a file last.
@@ -92,6 +95,23 @@ fn windows(query: &Query, all: &[Window]) -> Ranked {
         Some((rank, Entry { what: What::Window(window.id), sign, title: window.title.clone(), about: String::new() }))
     });
     best(found.filter(|(_, entry)| !entry.title.is_empty()).collect(), MOST_WINDOWS)
+}
+
+/// The sets of programs, by their names.
+fn sets(query: &Query, desktop: &Desktop) -> Ranked {
+    let words = &desktop.words;
+    let found = desktop.settings.get(&PROGRAM_SETS).into_iter().filter_map(|set| {
+        let fields = [
+            Field::new(&set.name, 98),
+            Field::new(words.say(to_say("Sets of programs")), 60),
+            Field::new("Sets of programs", 55),
+        ];
+        let rank = query.rank(&fields)?;
+        let names = set.programs.iter().filter_map(|id| Some(desktop.programs.called(id)?.name.as_str()));
+        let about = names.collect::<Vec<_>>().join(" · ");
+        Some((rank, Entry { what: What::Set(set.name.clone()), sign: Sign::Picture(SET), title: set.name, about }))
+    });
+    best(found.collect(), MOST_SETS)
 }
 
 /// The pages of the settings and what is on them, in the language of the person and in English.

@@ -7,6 +7,7 @@ pub mod overview;
 mod overview_view;
 mod plan;
 mod sheet;
+mod shelf;
 pub mod switcher;
 
 use alovira::{Color, Rect, TextStyle, Ui};

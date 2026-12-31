@@ -7,6 +7,7 @@ mod failure;
 mod leave;
 mod notices;
 mod programs;
+mod sets;
 mod setting;
 mod timers;
 mod trace;
@@ -41,6 +42,10 @@ plumora <command>
   timer stop <number>      ends this one before
   timers                   shows those that run, the next one first
   timers clear             ends them all
+  sets                     shows the sets of programs that are opened together
+  sets open <name>         opens all programs of this one
+  sets keep <name> <program>...   makes one, or changes it
+  sets forget <name>       forgets it. The programs stay
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
   pause                    stops it for a while
@@ -109,6 +114,10 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,
         ["next"] => daemon::act(Act::Music(MusicAct::Next))?,
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
+        ["sets"] => sets::list(&mut out, json)?,
+        ["sets", "open", name] => sets::open(name)?,
+        ["sets", "keep", name, programs @ ..] => sets::keep(name, programs)?,
+        ["sets", "forget", name] => sets::forget(name)?,
         ["check"] => setting::check(&mut out)?,
         ["leave"] => leave::begin(None)?,
         ["leave", how] => leave::begin(Some(how))?,

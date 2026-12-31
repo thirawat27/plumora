@@ -52,6 +52,21 @@ fn settings_can_be_seen_and_changed() {
 }
 
 #[test]
+fn sets_of_programs_are_kept() {
+    let home = Home::new("sets");
+    let is = |text: &str| (0, text.to_string());
+    assert_eq!(home.run("sets keep Work firefox foot firefox"), is(""));
+    assert_eq!(home.run("sets keep Play mpv"), is(""));
+    assert_eq!(home.run("sets keep Work foot"), is(""));
+    assert_eq!(home.run("sets"), is("Work  foot\nPlay  mpv"));
+    assert_eq!(home.run("sets forget Work"), is(""));
+    assert_eq!(home.run("--json sets"), is("{\"name\":\"Play\",\"programs\":[\"mpv\"]}"));
+    assert_eq!((home.run("sets open Work").0, home.run("sets forget Work").0, home.run("sets keep Work").0), (2, 2, 2));
+    assert_eq!(home.run("sets keep Lost no.such.program"), is(""));
+    assert_eq!(home.run("sets open Lost").0, 1);
+}
+
+#[test]
 fn it_ends_as_it_should_when_nobody_reads_its_words() {
     let home = Home::new("unread");
     let (reader, writer) = std::io::pipe().unwrap();

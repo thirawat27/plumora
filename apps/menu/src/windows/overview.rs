@@ -4,15 +4,19 @@
 use std::collections::HashMap;
 use std::time::Instant;
 
+use alovira::Ui;
 use alovira::input::Key;
-use alovira::{Rect, Ui};
-use plumora_look::Desktop;
+use plumora_look::settings::PROGRAM_SETS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Space, Window, WindowId, Wish};
+use plumora_look::{Desktop, Field};
 
 use super::order::make_room;
 use super::overview_view as view;
 use super::plan::{Way, go};
 use super::sheet::{Does, Goal, Pull, Seen, Sheet};
+use super::shelf;
+use crate::sets::{forget_set, keep_set, open_set, programs_of};
+use crate::used::Used;
 
 pub const NAME: &str = "plumora-overview";
 
@@ -34,6 +38,8 @@ struct Open {
     sizes: HashMap<WindowId, (u32, u32)>,
     /// A workspace to go to as soon as it is there.
     next: Option<(ScreenId, u32)>,
+    /// The name of a new set of programs, while somebody writes it.
+    naming: Option<Field>,
 }
 
 impl Overview {
@@ -56,7 +62,7 @@ impl Overview {
             ("overview" | "overview open", false) => {
                 let screen = desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id);
                 let marked = desktop.windows.iter().find(|window| window.active).map(|window| window.id);
-                self.open = Some(Open { screen, marked, pull: None, sizes: HashMap::new(), next: None });
+                self.open = Some(Open { screen, marked, pull: None, sizes: HashMap::new(), next: None, naming: None });
             }
             ("overview open", true) => {}
             _ => return false,
@@ -89,9 +95,15 @@ impl Overview {
         let whole = Area::new(0, 0, all.width().round() as i32, all.height().round() as i32);
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
         open.follow(desktop);
-        let mut does = if layer.keys == Keys::Always { open.keys(ui, all, layer.screen, desktop) } else { None };
+        let has_keys = layer.keys == Keys::Always;
         let seen = Seen::new(layer.screen, desktop);
-        let sheet = Sheet::new(all, &seen, desktop.words.is_from_right());
+        let sets: Vec<String> = desktop.settings.get(&PROGRAM_SETS).into_iter().map(|set| set.name).collect();
+        let programs = programs_of(&seen.windows, desktop);
+        let has_shelf = !sets.is_empty() || !programs.is_empty();
+        let sheet = Sheet::new(all, &seen, has_shelf, desktop.words.is_from_right());
+        // Whoever writes a name has all keys.
+        let is_free = has_keys && open.naming.is_none();
+        let mut does = if is_free { open.keys(ui, (&seen, sheet.columns()), desktop) } else { None };
         if let Some(pull) = open.pull.as_mut().filter(|pull| pull.screen == layer.screen) {
             pull.at = ui.ctx.input.pointer.unwrap_or(pull.at);
             pull.is_far |= (pull.at - pull.from).length() > FAR;
@@ -120,15 +132,39 @@ impl Overview {
         let sizes = desktop.windows.iter().filter_map(|window| Some((window.id, *open.sizes.get(&window.id)?)));
         let sizes = sizes.collect();
         desktop.watch(sizes);
-        if let Some(does) = does {
+        let naming = if has_keys { open.naming.as_mut() } else { None };
+        let act =
+            sheet.shelf.and_then(|row| shelf::show(ui, row, (&sets, !programs.is_empty()), naming, &desktop.words));
+        if let Some(act) = act {
+            self.shelve(act, layer.screen, &programs, desktop);
+            ui.ctx.request_repaint();
+        } else if let Some(does) = does {
             self.act(does, layer.screen, desktop);
             ui.ctx.request_repaint();
         }
         Look { input: Some(vec![whole]), blurred: vec![whole] }
     }
 
+    fn shelve(&mut self, act: shelf::Act, screen: ScreenId, programs: &[String], desktop: &mut Desktop) {
+        let Some(open) = &mut self.open else { return };
+        open.naming = None;
+        match act {
+            // The keyboard goes with it to another screen.
+            shelf::Act::Name => (open.naming, open.screen) = (Some(shelf::new_field()), Some(screen)),
+            shelf::Act::Keep(name) => keep_set(&name, programs, desktop),
+            shelf::Act::Forget(name) => forget_set(&name, desktop),
+            shelf::Act::Stop => {}
+            shelf::Act::Open(name) => {
+                open_set(&name, desktop, &mut Used::of_session());
+                self.close();
+            }
+        }
+    }
+
     fn act(&mut self, does: Does, screen: ScreenId, desktop: &mut Desktop) {
         match does {
+            // First only the field for a name goes.
+            Does::Close if self.open.as_mut().is_some_and(|open| open.naming.take().is_some()) => {}
             Does::Close => self.close(),
             Does::Use(window) => {
                 desktop.wish(window, Wish::Use);
@@ -168,10 +204,8 @@ impl Open {
         }
     }
 
-    fn keys(&mut self, ui: &mut Ui, all: Rect, screen: ScreenId, desktop: &Desktop) -> Option<Does> {
-        let seen = Seen::new(screen, desktop);
+    fn keys(&mut self, ui: &mut Ui, (seen, columns): (&Seen, usize), desktop: &Desktop) -> Option<Does> {
         let is_mirrored = desktop.words.is_from_right();
-        let columns = Sheet::new(all, &seen, is_mirrored).columns();
         let mut does = None;
         for key in ui.ctx.input.take_keys() {
             let place = seen.windows.iter().position(|window| Some(window.id) == self.marked);
@@ -186,7 +220,7 @@ impl Open {
                     continue;
                 }
                 other => {
-                    does = wanted(&seen, other, place).or(does);
+                    does = wanted(seen, other, place).or(does);
                     continue;
                 }
             };

@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 82] = [
+pub const THINGS: [Thing; 83] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -148,6 +148,7 @@ pub const THINGS: [Thing; 82] = [
     thing("", "time", to_say("Time zone"), ""),
     thing("", "startup", to_say("Programs at the login"), to_say("autostart")),
     thing("", "programs", to_say("Usual programs"), to_say("default apps")),
+    thing("programs.sets", "programs", to_say("Sets of programs"), to_say("group of apps open together session")),
     thing("", "programs", to_say("Kinds of files"), to_say("open with file types")),
     thing("", "programs", to_say("Programs in the start menu"), to_say("hide rename edit command launcher")),
     thing("", "network", to_say("Hotspot"), to_say("share internet tethering")),

@@ -10,7 +10,7 @@ use crate::failure::Failure;
 
 const USUAL: &str = "usual";
 
-fn load() -> Result<Settings, Failure> {
+pub fn load() -> Result<Settings, Failure> {
     let place = Settings::place().map_err(Failure::Failed)?;
     Settings::load(&place).map_err(|error| Failure::Failed(format!("{}: {error}", place.display())))
 }

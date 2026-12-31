@@ -19,6 +19,7 @@ mod power;
 mod printers;
 mod privacy;
 mod programs;
+mod sets;
 mod shortcuts;
 mod sound;
 mod startup;

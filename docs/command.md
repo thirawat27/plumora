@@ -44,6 +44,19 @@ plumora startup             # the programs that start with the login
 A key for a program, as the page "Shortcuts" makes it, uses the first one. `plumora startup run` starts the programs of the
 login once more. The session does that by itself.
 
+## Programs that belong together
+
+```sh
+plumora sets                                    # those that you have, with their programs
+plumora sets keep Work firefox org.gnome.Geary  # makes one, or changes the one with this name
+plumora sets open Work                          # opens all of its programs
+plumora sets forget Work                        # forgets it. The programs stay
+```
+
+The overview (Super+Tab) makes one of the windows of a workspace, and opens it again. The search of the start menu finds it by
+its name. Both leave out a program that has a window there already. `plumora --json sets` has an object in each line, with
+`name` and `programs`.
+
 ## Notifications
 
 ```sh

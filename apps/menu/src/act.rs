@@ -11,6 +11,7 @@ use plumora_look::surface::{WindowId, Wish};
 use plumora_look::{Desktop, Item, start};
 
 use crate::entries::{Entry, What};
+use crate::sets::{forget_set, open_set};
 use crate::used::Used;
 
 /// What the menu of something in the start menu does.
@@ -29,6 +30,8 @@ pub enum Does {
     OnBar(String, bool),
     /// Takes it out of the menu. The settings can bring it back.
     Hide(String),
+    /// A set of programs.
+    Forget(String),
 }
 
 pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
@@ -39,6 +42,10 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
         }
         What::Window(window) => {
             desktop.wish(*window, Wish::Use);
+            Ok(())
+        }
+        What::Set(name) => {
+            open_set(name, desktop, used);
             Ok(())
         }
         What::Page(name) => open_settings(name),
@@ -111,6 +118,10 @@ pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
             Item::choice(words.say("Close the window"), Does::Close(*window)),
         ],
         What::Page(_) => vec![open(what)],
+        What::Set(name) => {
+            let forget = Item::choice(words.say("Forget this set"), Does::Forget(name.clone()));
+            vec![open(what), Item::Line, forget]
+        }
         What::Folder(path) => vec![open(what), Item::Line, copy(path)],
         What::File(path) => {
             let mut all = vec![open(what)];
@@ -165,6 +176,10 @@ pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
         }
         Does::OnBar(id, is) => {
             set(&BAR_PROGRAMS, &id, is, desktop);
+            false
+        }
+        Does::Forget(name) => {
+            forget_set(&name, desktop);
             false
         }
         Does::Hide(id) => {

@@ -5,7 +5,7 @@ use plumora_base::complain;
 use plumora_look::programs::{Kind, Role, choose, choose_kind};
 use plumora_look::words::to_say;
 
-use super::entries;
+use super::{entries, sets};
 use crate::here::Here;
 use crate::rows::{at_start, card, missing, one_of_said, row};
 
@@ -37,6 +37,7 @@ pub const FINDS: &[&str] = &[
     ROLES[7].1,
     ROLES[8].1,
     ROLES[9].1,
+    sets::TITLE,
     KINDS,
     entries::TITLE,
 ];
@@ -74,6 +75,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     if let Some(error) = failed {
         complain!("plumora-settings: the choice was not kept: {error}");
     }
+    sets::draw(ui, here);
     kinds(ui, here);
     entries::draw(ui, here);
 }

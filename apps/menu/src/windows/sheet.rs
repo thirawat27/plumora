@@ -5,6 +5,7 @@ use plumora_look::Desktop;
 use plumora_look::surface::{Screen, ScreenId, Space, SpaceId, Window, WindowId};
 
 use super::plan::{Plan, plan};
+use super::shelf::HIGH;
 
 /// More of them the window manager does not make.
 const MOST: usize = 32;
@@ -99,12 +100,14 @@ pub struct Sheet {
     pub add: Option<Rect>,
     pub others: Vec<Rect>,
     pub room: Rect,
+    /// For the sets of programs.
+    pub shelf: Option<Rect>,
     plan: Plan,
     pub is_mirrored: bool,
 }
 
 impl Sheet {
-    pub fn new(all: Rect, seen: &Seen, is_mirrored: bool) -> Self {
+    pub fn new(all: Rect, seen: &Seen, has_shelf: bool, is_mirrored: bool) -> Self {
         let high = (all.height() * 0.17).clamp(84.0, 150.0);
         let count = seen.spaces.len();
         let add = if seen.can_add() { ADD + GAP } else { 0.0 };
@@ -124,10 +127,13 @@ impl Sheet {
         let add = seen.can_add().then(|| next(ADD));
         let others: Vec<Rect> = seen.others.iter().map(|_| next(wide)).collect();
         let top = all.min.y + AROUND * 1.7 + high;
-        let room = rect(all.min.x + AROUND, top, all.width() - 2.0 * AROUND, (all.max.y - AROUND - top).max(1.0));
+        let wide = all.width() - 2.0 * AROUND;
+        let shelf = has_shelf.then(|| rect(all.min.x + AROUND, all.max.y - AROUND * 0.7 - HIGH, wide, HIGH));
+        let end = shelf.map_or(all.max.y - AROUND, |shelf| shelf.min.y - GAP);
+        let room = rect(all.min.x + AROUND, top, wide, (end - top).max(1.0));
         let fixed = HEAD + INNER;
         let plan = plan(room.size(), seen.windows.len().max(1), (vec2(560.0, 340.0 + fixed), fixed), BETWEEN);
-        Self { all, spaces, add, others, room, plan, is_mirrored }
+        Self { all, spaces, add, others, room, shelf, plan, is_mirrored }
     }
 
     pub fn columns(&self) -> usize {
@@ -209,9 +215,17 @@ mod tests {
         for (wide, high) in [(800.0, 480.0), (1024.0, 600.0), (3840.0, 2160.0), (1080.0, 1920.0)] {
             for (spaces, windows, others) in [(1, 0, 0), (4, 3, 1), (12, 30, 2)] {
                 let (all, seen) = (rect(0.0, 0.0, wide, high), seen(spaces, windows, others));
-                let sheet = Sheet::new(all, &seen, false);
+                let sheet = Sheet::new(all, &seen, true, false);
                 let windows = (0..seen.windows.len()).map(|number| sheet.window(&seen, number));
-                for place in sheet.spaces.iter().chain(&sheet.others).chain(&sheet.add).copied().chain(windows) {
+                for place in sheet
+                    .spaces
+                    .iter()
+                    .chain(&sheet.others)
+                    .chain(&sheet.add)
+                    .chain(&sheet.shelf)
+                    .copied()
+                    .chain(windows)
+                {
                     assert!(place.min.x >= 0.0 && place.max.x <= wide, "{wide} {spaces}: {place:?}");
                     assert!(place.min.y >= 0.0 && place.max.y <= high, "{high} {spaces}: {place:?}");
                 }
@@ -223,7 +237,7 @@ mod tests {
     fn a_window_can_be_let_go_between_two_workspaces() {
         for is_mirrored in [false, true] {
             let seen = seen(3, 1, 1);
-            let sheet = Sheet::new(rect(0.0, 0.0, 1366.0, 768.0), &seen, is_mirrored);
+            let sheet = Sheet::new(rect(0.0, 0.0, 1366.0, 768.0), &seen, false, is_mirrored);
             let goal = |at| sheet.goal(at, &seen);
             let (first, second) = (sheet.spaces[0], sheet.spaces[1]);
             assert_eq!(goal(second.center()), Some(Goal::Space(2)));

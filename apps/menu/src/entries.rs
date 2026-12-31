@@ -30,6 +30,8 @@ pub enum What {
     File(PathBuf),
     /// Copies this text.
     Copy(String),
+    /// Programs that are opened together, by the name of all of them.
+    Set(String),
     Leave(Leave),
     /// A new timer, or the end of one.
     Timer(TimerAct),

@@ -2308,3 +2308,21 @@ msgstr "أسماء"
 
 msgid "Overview"
 msgstr "نظرة عامة"
+
+msgid "Sets of programs"
+msgstr "مجموعات البرامج"
+
+msgid "group of apps open together session"
+msgstr "مجموعة تطبيقات تفتح معا جلسة عمل"
+
+msgid "Forget this set"
+msgstr "نسيان هذه المجموعة"
+
+msgid "Keep these programs as a set"
+msgstr "حفظ هذه البرامج كمجموعة"
+
+msgid "Name of the set, then Enter"
+msgstr "اسم المجموعة، ثم Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "افتح ما تستخدمه معًا، ثم اضغط Super+Tab واحفظه كمجموعة."

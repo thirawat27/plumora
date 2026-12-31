@@ -2308,3 +2308,21 @@ msgstr "ชื่อ"
 
 msgid "Overview"
 msgstr "ภาพรวมหน้าต่าง"
+
+msgid "Sets of programs"
+msgstr "ชุดโปรแกรม"
+
+msgid "group of apps open together session"
+msgstr "กลุ่มแอป เปิดพร้อมกัน เซสชัน งาน"
+
+msgid "Forget this set"
+msgstr "ลืมชุดนี้"
+
+msgid "Keep these programs as a set"
+msgstr "เก็บโปรแกรมเหล่านี้เป็นชุด"
+
+msgid "Name of the set, then Enter"
+msgstr "ชื่อชุด แล้วกด Enter"
+
+msgid "Open what belongs together, press Super+Tab and keep it as a set."
+msgstr "เปิดโปรแกรมที่ใช้ด้วยกัน กด Super+Tab แล้วเก็บเป็นชุด"
