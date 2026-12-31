@@ -1504,3 +1504,21 @@ msgstr "แป้นตัวเลขด้านขวาของคีย์
 
 msgid "0 is never"
 msgstr "0 คือไม่ใช้"
+
+msgid "Warmer light for the night"
+msgstr "แสงกลางคืน"
+
+msgid "How warm"
+msgstr "ความอุ่นของแสง"
+
+msgid "At night"
+msgstr "ตามเวลา"
+
+msgid "From"
+msgstr "ตั้งแต่"
+
+msgid "Until"
+msgstr "ถึง"
+
+msgid "Less is warmer. Some screens cannot do this"
+msgstr "ค่าน้อยยิ่งอุ่น บางจอปรับไม่ได้"

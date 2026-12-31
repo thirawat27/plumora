@@ -2,12 +2,12 @@
 
 use alovira::{Icon, ResponseExt, Ui, Widgets};
 use plumora_look::link::Act;
-use plumora_look::settings::{Kind, SCREENS};
+use plumora_look::settings::{Kind, NIGHT, NIGHT_FROM, NIGHT_UNTIL, NIGHT_WARMTH, Night, SCREENS};
 use plumora_look::surface::{Mode, Monitor, monitors};
 use plumora_look::words::to_say;
 
 use crate::here::{Here, Screens};
-use crate::rows::{amount, card, fact, missing, one_of, one_of_said, percent, row, slider, toggle};
+use crate::rows::{amount, card, choice, fact, missing, number, one_of, one_of_said, percent, row, slider, toggle};
 
 const LIGHT: &str = to_say("Brightness");
 const SCREENS_NAME: &str = to_say("Screens");
@@ -18,8 +18,10 @@ const TURN: &str = to_say("Turned");
 const WAITS: &str = to_say("Wait for the pictures of games");
 const USED: &str = to_say("Use this screen");
 const ORDER: &str = to_say("Its place among the others");
+const NIGHT_NAME: &str = to_say("Warmer light for the night");
+const WARMTH: &str = to_say("How warm");
 
-pub const FINDS: &[&str] = &[LIGHT, SCREENS_NAME, SIZE, RATE, SCALE, TURN, WAITS, USED, ORDER];
+pub const FINDS: &[&str] = &[LIGHT, SCREENS_NAME, SIZE, RATE, SCALE, TURN, WAITS, USED, ORDER, NIGHT_NAME, WARMTH];
 
 /// How long somebody has to say that they still see something.
 const TRIAL: u32 = 15;
@@ -42,6 +44,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     if known.all.is_empty() {
         plain(ui, here);
     }
+    night(ui, here);
     let mut wanted = None;
     for place in 0..known.all.len() {
         ui.keyed(place, |ui| wanted = screen(ui, here, &known.all, place).or(wanted.take()));
@@ -55,6 +58,20 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         known.read = Some(now);
     }
     here.computer.monitors = known;
+}
+
+fn night(ui: &mut Ui, here: &mut Here) {
+    card(ui, here, |ui, here| {
+        choice(ui, here, NIGHT_NAME, &NIGHT, &[to_say("Never"), to_say("At night"), to_say("Always")]);
+        let when = here.desktop.settings.get(&NIGHT);
+        if when == Night::Hours {
+            number(ui, here, to_say("From"), "", &NIGHT_FROM, ":00");
+            number(ui, here, to_say("Until"), "", &NIGHT_UNTIL, ":00");
+        }
+        if when != Night::Never {
+            number(ui, here, WARMTH, to_say("Less is warmer. Some screens cannot do this"), &NIGHT_WARMTH, " K");
+        }
+    });
 }
 
 /// Asks whether somebody can see what they have chosen.

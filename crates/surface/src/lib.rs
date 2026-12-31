@@ -20,6 +20,7 @@ mod spaces;
 mod state;
 mod target;
 mod waiting;
+mod warmth;
 mod windows;
 
 pub use captures::WindowPicture;
@@ -38,4 +39,5 @@ pub use screens::{Screen, ScreenId};
 pub use spaces::{Space, SpaceId};
 pub use state::Event;
 pub use target::Target;
+pub use warmth::{DAY, Warmth};
 pub use windows::{Window, WindowId, Wish};

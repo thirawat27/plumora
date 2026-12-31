@@ -66,6 +66,10 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `keyboard.pointer` | `false` | The numbers at the right side of the keyboard move the pointer and click |
 | `keyboard.keys` | `[]` | Keys that do something else than usual, see [below](#keys-and-screens) |
 | `screens.all` | `[]` | The size, the scale and the place of screens, see [below](#keys-and-screens) |
+| `screens.night` | `"never"` | When the screens are warmer: `"hours"` between the two below, or `"always"`. The graphics card has to know this, and those of virtual computers often do not |
+| `screens.night_from` | `19` | The hour at which that begins, from 0 to 23 |
+| `screens.night_until` | `6` | The hour at which it ends |
+| `screens.night_warmth` | `4000` | How warm they are then, from 1500 to 6000 kelvins. Less is warmer |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |

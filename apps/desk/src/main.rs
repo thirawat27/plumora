@@ -1,6 +1,7 @@
 //! `plumora-desk`, what lies behind all windows.
 
 mod desk;
+mod night;
 mod paper;
 mod sky;
 

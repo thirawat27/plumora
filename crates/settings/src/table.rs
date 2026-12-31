@@ -1,7 +1,7 @@
 //! Every setting there is. One comes here together with what it changes, not before.
 
 use crate::bars::Bars;
-use crate::kinds::{Choice, Names, Switch, Text};
+use crate::kinds::{Choice, Names, Number, Switch, Text};
 use crate::manager::*;
 use crate::setting::{Named, Setting};
 
@@ -102,7 +102,30 @@ pub static LANGUAGE: Setting<Text> = Setting { name: "language.desktop", kind: T
 /// The one whose dates, numbers and money they write.
 pub static FORMATS: Setting<Text> = Setting { name: "language.formats", kind: Text("system") };
 
-pub static ALL: [&dyn Named; 60] = [
+/// When the screens are warmer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Night {
+    Never,
+    Hours,
+    Always,
+}
+
+pub static NIGHT: Setting<Choice<Night>> = Setting {
+    name: "screens.night",
+    kind: Choice(&[("never", Night::Never), ("hours", Night::Hours), ("always", Night::Always)]),
+};
+
+/// The hours at which that begins and ends.
+pub static NIGHT_FROM: Setting<Number> =
+    Setting { name: "screens.night_from", kind: Number { usual: 19, least: 0, most: 23 } };
+pub static NIGHT_UNTIL: Setting<Number> =
+    Setting { name: "screens.night_until", kind: Number { usual: 6, least: 0, most: 23 } };
+
+/// How warm they are then, in kelvins. The light of the day has 6500.
+pub static NIGHT_WARMTH: Setting<Number> =
+    Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
+
+pub static ALL: [&dyn Named; 64] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -133,6 +156,10 @@ pub static ALL: [&dyn Named; 60] = [
     &BOTTOM_RIGHT,
     &KEYS,
     &SCREENS,
+    &NIGHT,
+    &NIGHT_FROM,
+    &NIGHT_UNTIL,
+    &NIGHT_WARMTH,
     &LAYOUTS,
     &CAPS,
     &REPEAT,

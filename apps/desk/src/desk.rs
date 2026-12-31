@@ -11,6 +11,7 @@ use plumora_look::settings::{DARK, WALLPAPER};
 use plumora_look::surface::{Depth, Edges, Layer, Look, ScreenId};
 use plumora_look::{Desktop, Program};
 
+use crate::night::Night;
 use crate::paper::{Paper, Pixels, ground, pixels};
 use crate::sky::NEXT;
 
@@ -24,6 +25,7 @@ const SMALLER: u32 = 4;
 #[derive(Default)]
 pub struct Desk {
     shown: HashMap<ScreenId, Shown>,
+    night: Night,
 }
 
 /// What a screen shows, and what it will.
@@ -53,6 +55,7 @@ impl Program for Desk {
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         self.shown.retain(|id, _| desktop.screens.iter().any(|screen| screen.id == *id));
+        self.night.follow(&desktop.settings);
         let dark = desktop.settings.get(&DARK);
         let now = ZonedDateTime::now();
         let paper = Paper::of(&desktop.settings.get(&WALLPAPER), dark, (now.hour(), now.minute()));
