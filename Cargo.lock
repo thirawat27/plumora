@@ -2187,6 +2187,7 @@ dependencies = [
  "plumora-link",
  "plumora-network",
  "plumora-power",
+ "plumora-screen",
  "plumora-settings",
  "plumora-signs",
  "plumora-sound",
@@ -2258,6 +2259,16 @@ name = "plumora-programs"
 version = "1.0.0-alpha.0"
 dependencies = [
  "rustix 1.1.7",
+]
+
+[[package]]
+name = "plumora-screen"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-bus",
+ "plumora-link",
+ "rustix 1.1.7",
+ "zbus",
 ]
 
 [[package]]

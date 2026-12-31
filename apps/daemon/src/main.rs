@@ -13,6 +13,7 @@ use keeper::Keeper;
 use plumora_link::Act;
 use plumora_network::Network;
 use plumora_power::Power;
+use plumora_screen::Screen;
 use plumora_settings::Settings;
 use plumora_signs::Signs;
 use plumora_sound::Sound;
@@ -49,12 +50,14 @@ fn run() -> Result<(), String> {
     let power = Power::start(None, tell());
     let sound = Sound::start(None, tell());
     let network = Network::start(None, tell());
+    let screen = Screen::start(Default::default(), tell());
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Sign { number, does } => signs.act(number, does),
         Act::Power(does) => power.act(does),
         Act::Sound(does) => sound.act(does),
         Act::Network(does) => network.act(does),
+        Act::Screen(light) => screen.act(light),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

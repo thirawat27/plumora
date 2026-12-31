@@ -4,7 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::network::{Network, NetworkAct};
-use crate::power::{Power, PowerAct};
+use crate::power::{Light, Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
 
@@ -43,6 +43,8 @@ pub enum Act {
     Power(PowerAct),
     Sound(SoundAct),
     Network(NetworkAct),
+    /// The screen of the computer itself, so bright.
+    Screen(u32),
 }
 
 /// From the daemon.
@@ -65,6 +67,7 @@ pub enum Topic {
     Power,
     Sound,
     Network,
+    Screen,
 }
 
 /// How something is, always all of it.
@@ -81,6 +84,8 @@ pub enum State {
     Power(Power),
     Sound(Sound),
     Network(Network),
+    /// Nothing for a computer without a screen of its own.
+    Screen(Option<Light>),
 }
 
 impl State {
@@ -93,6 +98,7 @@ impl State {
             Self::Power(_) => Topic::Power,
             Self::Sound(_) => Topic::Sound,
             Self::Network(_) => Topic::Network,
+            Self::Screen(_) => Topic::Screen,
         }
     }
 }

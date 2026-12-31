@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 plumora-link.workspace = true
+plumora-screen.workspace = true
 plumora-settings.workspace = true
 plumora-network.workspace = true
 plumora-power.workspace = true

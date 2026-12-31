@@ -1,0 +1,18 @@
+[package]
+name = "plumora-screen"
+description = "How bright the screen is, for Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-link.workspace = true
+rustix = { workspace = true, features = ["event"] }
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true
