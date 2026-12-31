@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc='The Plumora desktop'
 arch=(x86_64)
 url='https://github.com/thirawat27/plumora'
-license=(GPL-3.0-only)
+license=(GPL-3.0-only Apache-2.0)
 depends=(dbus gcc-libs glibc hwdata lcms2 libdisplay-info libdrm libglvnd libinput libliftoff libxcb libxkbcommon mesa
     noto-fonts pixman polkit seatd systemd-libs vulkan-driver vulkan-icd-loader wayland xcb-util-errors
     xcb-util-renderutil xcb-util-wm xkeyboard-config xorg-xwayland)

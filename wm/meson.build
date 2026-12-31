@@ -2,7 +2,8 @@ project(
 	'luminus',
 	'c',
 	version: '1.0.0-alpha.0',
-	license: 'GPL-3.0-only',
+	license: 'Apache-2.0',
+	license_files: 'LICENSE',
 	meson_version: '>=1.3',
 	default_options: ['c_std=c11', 'warning_level=2', 'werror=true', 'buildtype=debugoptimized'],
 )

@@ -9,7 +9,7 @@ Name: plumora
 Version: %{number}
 Release: 1.%{place}
 Summary: The Plumora desktop
-License: GPL-3.0-only
+License: GPL-3.0-only AND Apache-2.0
 URL: https://github.com/thirawat27/plumora
 Requires: dbus-tools
 Requires: google-noto-sans-fonts

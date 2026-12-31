@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <protocol name="luminus_shell_v1">
+  <copyright>
+    Copyright 2026 Thirawat27
+    SPDX-License-Identifier: Apache-2.0
+  </copyright>
+
   <description summary="what no other protocol has">
     What the programs of the desktop Plumora and its window manager say to each other, where there is no protocol that
     others know as well. Only programs that plumora-session has started see any of it. All lengths are in points, as

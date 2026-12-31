@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <protocol name="luminus_trial_v1">
+  <copyright>
+    Copyright 2026 Thirawat27
+    SPDX-License-Identifier: Apache-2.0
+  </copyright>
+
   <description summary="fingers and pens for the tests">
     A window manager that is started for a test, with a screen that nobody sees, gets a touchscreen, a touchpad and a pen
     from here. For mice and keyboards there are protocols that others know as well. In a session nobody ever sees this.
