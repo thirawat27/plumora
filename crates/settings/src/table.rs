@@ -83,6 +83,10 @@ pub static BAR_DATE: Setting<Switch> = Setting { name: "bar.date", kind: Switch(
 /// How full the battery is, beside its sign.
 pub static BAR_PERCENT: Setting<Switch> = Setting { name: "bar.percent", kind: Switch(true) };
 
+/// The programs that the start menu shows first, by the same names as those on a bar.
+pub static MENU_FAVORITES: Setting<Names> =
+    Setting { name: "menu.favorites", kind: Names(&["browser", "files", "terminal", "editor", "store"]) };
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Hours {
     /// As in the language of the desktop.
@@ -125,7 +129,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 64] = [
+pub static ALL: [&dyn Named; 65] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -141,6 +145,7 @@ pub static ALL: [&dyn Named; 64] = [
     &BAR_SECONDS,
     &BAR_DATE,
     &BAR_PERCENT,
+    &MENU_FAVORITES,
     &HOURS,
     &LANGUAGE,
     &FORMATS,

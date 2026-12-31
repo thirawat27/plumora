@@ -39,6 +39,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.seconds` | `false` | Shows the seconds of the clock |
 | `bar.date` | `true` | Shows the date below the time |
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
+| `menu.favorites` | `["browser", "files", "terminal", "editor", "store"]` | The programs that the start menu shows first, by the same names as `bar.programs` |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
 | `language.desktop` | `"system"` | The language of all programs from the next login on, such as `"th_TH.UTF-8"`. It has to be installed |
 | `language.formats` | `"system"` | The language whose dates, numbers and money they write |
