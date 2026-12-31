@@ -5,7 +5,7 @@ use std::process::Command;
 use std::thread;
 
 use crate::distributions::{ALL, Distribution};
-use crate::steps::{empty, run};
+use crate::steps::{empty, quietly, run};
 
 /// The version of Rust in the containers.
 const RUST: &str = "1.101.0";
@@ -22,7 +22,7 @@ pub fn docker() -> Command {
 /// The start of building a part of package/Dockerfile. The folder of the project has to follow at the end.
 pub fn dockerfile(root: &Path, distribution: Distribution, target: &str) -> Command {
     let mut command = docker();
-    command.args(["build", "--quiet", "--target", target, "--file"]).arg(root.join("package/Dockerfile"));
+    command.args(["build", "--progress", "plain", "--target", target, "--file"]).arg(root.join("package/Dockerfile"));
     command.args(["--build-arg", &format!("IMAGE={}", distribution.image), "--build-arg", &format!("RUST={RUST}")]);
     command
 }
@@ -30,7 +30,7 @@ pub fn dockerfile(root: &Path, distribution: Distribution, target: &str) -> Comm
 /// Makes the container `build` or `rust` and says its name.
 pub fn image(root: &Path, distribution: Distribution, target: &str) -> Result<String, String> {
     let name = format!("plumora-{target}-{}", distribution.name);
-    run(dockerfile(root, distribution, target).args(["--tag", &name]).arg(root))?;
+    quietly(dockerfile(root, distribution, target).args(["--tag", &name]).arg(root))?;
     Ok(name)
 }
 

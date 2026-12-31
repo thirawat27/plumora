@@ -14,15 +14,17 @@ use crate::containers::dockerfile;
 use crate::containers::made;
 use crate::distributions::Distribution;
 use crate::package::{Package, version};
-use crate::steps::run;
+use crate::steps::{quietly, run};
 
 pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Result<(), String> {
     println!("{}: making the machine", distribution.name);
     let folder = package.folder.join("machine");
-    run(dockerfile(root, distribution, "disk")
-        .args(["--build-context", &format!("given={}", package.folder.join("given").display())])
-        .args(["--output", &format!("type=local,dest={}", folder.display())])
-        .arg(root))?;
+    quietly(
+        dockerfile(root, distribution, "disk")
+            .args(["--build-context", &format!("given={}", package.folder.join("given").display())])
+            .args(["--output", &format!("type=local,dest={}", folder.display())])
+            .arg(root),
+    )?;
     let said = |error| format!("{}: {error}", folder.display());
     let name = package.file.file_name().unwrap_or_default();
     fs::copy(&package.file, folder.join(name)).map_err(said)?;

@@ -9,6 +9,21 @@ pub fn run(command: &mut Command) -> Result<(), String> {
     if ended.success() { Ok(()) } else { Err(format!("{program} has failed: {ended}")) }
 }
 
+/// The same for a program that says much: only the end of it is shown, and only when it fails.
+pub fn quietly(command: &mut Command) -> Result<(), String> {
+    const SHOWN: usize = 100;
+    let program = command.get_program().to_string_lossy().into_owned();
+    let ended = command.output().map_err(|error| format!("cannot start {program}: {error}"))?;
+    if ended.status.success() {
+        return Ok(());
+    }
+    let said = [ended.stdout, ended.stderr].concat();
+    let said = String::from_utf8_lossy(&said);
+    let lines: Vec<&str> = said.lines().collect();
+    eprintln!("{}", lines[lines.len().saturating_sub(SHOWN)..].join("\n"));
+    Err(format!("{program} has failed: {}", ended.status))
+}
+
 /// What a program writes on its output, without the last line end.
 pub fn output(command: &mut Command) -> Result<String, String> {
     let program = command.get_program().to_string_lossy().into_owned();
