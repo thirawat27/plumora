@@ -18,14 +18,14 @@ use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 
-use plumora_leave::{Leaving, Reason};
+use plumora_leave::{Buttons, Leaving, Own, Reason};
 use plumora_link::{Act, NoticeAct, SessionAct, State, ask_session};
 use plumora_network::Network;
 use plumora_notices::Notices;
 use plumora_player::Player;
 use plumora_power::Power;
 use plumora_screen::Screen;
-use plumora_settings::{CLIPS, LOCK_SLEEP, Settings};
+use plumora_settings::{CLIPS, LID, LOCK_SLEEP, SLEEP_DEEP, Settings};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 use timers::Timers;
@@ -62,11 +62,16 @@ fn run() -> Result<(), String> {
     // Beside the socket, which is in the memory of the computer too.
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
     let sleep_locks = Arc::new(AtomicBool::new(true));
+    let leaving = Arc::new(Leaving::start(None, tell()));
     let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
+    let (leaves, buttons) = (Arc::clone(&leaving), Buttons::start(None));
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
         own.0.set_ways(ways::ways(settings));
         own.1.set_most(settings.get(&CLIPS) as usize);
+        leaves.sleep_deep(settings.get(&SLEEP_DEEP));
+        // The window manager hears the button, and the system the lid.
+        buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub), Box::new(follow));
     let signs = Signs::start(None, tell());
@@ -76,7 +81,6 @@ fn run() -> Result<(), String> {
     let bluetooth = Bluetooth::start(None, tell());
     let player = Player::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
-    let leaving = Leaving::start(None, tell());
     let knows = Arc::clone(&sleep_locks);
     plumora_leave::guard(None, move |why| {
         if why == Reason::Asked || knows.load(Ordering::Relaxed) {

@@ -53,6 +53,8 @@ plumora <command>
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
   leave <how>              begins with it at once: lock, log-out, off, restart, sleep or hibernate
+  leave sleep --on-battery     sleeps only when the battery is used, for when nobody is there
+  leave sleep --plugged-in     the same for when it is not
   lock                     locks the screens until you have shown who you are
   restart                  starts the desktop anew. Your windows stay as they are
   events                   says what changes, as long as it runs
@@ -121,6 +123,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["sets", "forget", name] => sets::forget(name)?,
         ["check"] => setting::check(&mut out)?,
         ["leave"] => leave::begin(None)?,
+        ["leave", "sleep", "--on-battery"] => leave::sleep_alone(true)?,
+        ["leave", "sleep", "--plugged-in"] => leave::sleep_alone(false)?,
         ["leave", how] => leave::begin(Some(how))?,
         ["lock"] => leave::lock(false)?,
         // For when nobody was there. Whoever comes back soon may need no password.

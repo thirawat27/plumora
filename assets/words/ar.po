@@ -2497,3 +2497,39 @@ msgstr "لم يكن هذا الإصبع الصحيح. حاول مرة أخرى."
 
 msgid "Too many wrong fingers. Only the password is left."
 msgstr "أصابع خاطئة كثيرة. لم تبق إلا كلمة المرور."
+
+msgid "Sleep after"
+msgstr "السكون بعد"
+
+msgid "Sleep on battery after"
+msgstr "السكون على البطارية بعد"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "الإسبات عندما توشك البطارية على النفاد"
+
+msgid "Sleep when the lid is closed"
+msgstr "السكون عند إغلاق الغطاء"
+
+msgid "Power button"
+msgstr "زر التشغيل"
+
+msgid "While it is plugged in"
+msgstr "عندما يكون موصولاً بالكهرباء"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "يُحفظ ما هو مفتوح على القرص أثناء السكون"
+
+msgid "Ask what to do"
+msgstr "السؤال عمّا يجب فعله"
+
+msgid "suspend idle energy minutes"
+msgstr "سكون خمول طاقة دقائق"
+
+msgid "laptop suspend close"
+msgstr "حاسوب محمول سكون إغلاق"
+
+msgid "shut down key off"
+msgstr "إيقاف مفتاح"
+
+msgid "suspend disk low charge"
+msgstr "سكون قرص بطارية منخفضة"

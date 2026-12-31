@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 90] = [
+pub const THINGS: [Thing; 95] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -170,6 +170,16 @@ pub const THINGS: [Thing; 90] = [
     ),
     thing("lock.notices", "privacy", to_say("New notifications on locked screens"), to_say("lock screen messages")),
     thing("power.screens_off", "power", to_say("Screens off after"), to_say("display blank energy minutes")),
+    thing("power.sleep_plugged_in", "power", to_say("Sleep after"), to_say("suspend idle energy minutes")),
+    thing("power.sleep_on_battery", "power", to_say("Sleep on battery after"), to_say("suspend idle energy minutes")),
+    thing(
+        "power.sleep_deep",
+        "power",
+        to_say("Hibernate when the battery is nearly empty"),
+        to_say("suspend disk low charge"),
+    ),
+    thing("power.lid", "power", to_say("Sleep when the lid is closed"), to_say("laptop suspend close")),
+    thing("power.button", "power", to_say("Power button"), to_say("shut down key off")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 

@@ -36,6 +36,9 @@ pub struct Ways {
     pub all: Vec<WayOut>,
     /// Who does not want it.
     pub blocks: Vec<Block>,
+    /// It can hibernate out of its sleep when the battery is nearly empty.
+    #[serde(default)]
+    pub sleeps_deep: bool,
     pub failed: Option<NotLeft>,
 }
 

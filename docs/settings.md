@@ -87,6 +87,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `lock.sleep` | `true` | The screens are locked before the computer sleeps |
 | `lock.notices` | `"number"` | What locked screens say of new messages: `"number"` for how many there are, `"nothing"`, or `"all"` for who has sent them and what stands in them. Everybody who comes by can read that |
 | `power.screens_off` | `15` | After how many minutes without anybody the screens go off, up to 120. 0 is never |
+| `power.sleep_on_battery` | `20` | After how many minutes without anybody the computer sleeps while it uses its battery, up to 240. 0 is never |
+| `power.sleep_plugged_in` | `0` | The same while it is plugged in, or has no battery |
+| `power.sleep_deep` | `false` | When the battery is nearly empty while the computer sleeps, what is open goes to the disk, and it goes off. This needs a computer that can hibernate |
+| `power.lid` | `true` | Closing the lid does what the system is set to, which is to sleep. `false` is nothing |
+| `power.button` | `"ask"` | What the button does that switches the computer on: `"ask"` for the panel with all ways to leave, `"sleep"`, `"off"` or `"nothing"` |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |

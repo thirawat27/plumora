@@ -23,6 +23,9 @@ pub struct Login {
     manager: Proxy<'static>,
 }
 
+/// Sleep, out of which it hibernates when the battery is nearly empty.
+const DEEP: &str = "SuspendThenHibernate";
+
 /// What, who, why, how, and the numbers of the person and of the process.
 type Inhibitor = (String, String, String, String, u32, u32);
 
@@ -41,8 +44,8 @@ impl Login {
         plumora_bus::end(self.connection);
     }
 
-    /// What the computer can do, and who does not want it.
-    pub fn look(&self) -> zbus::Result<(Vec<WayOut>, Vec<Block>)> {
+    /// What the computer can do, who does not want it, and whether it can hibernate out of its sleep.
+    pub fn look(&self) -> zbus::Result<(Vec<WayOut>, Vec<Block>, bool)> {
         let mut ways = Vec::new();
         for (leave, name) in ALL {
             let can: Option<String> = self.ask(&format!("Can{name}"))?;
@@ -55,7 +58,8 @@ impl Login {
                 blocks.push(block);
             }
         }
-        Ok((ways, blocks))
+        let deep: Option<String> = self.ask(&format!("Can{DEEP}"))?;
+        Ok((ways, blocks, deep.is_some_and(|can| asks(&can).is_some())))
     }
 
     /// Nothing if it does not know the question.
@@ -66,10 +70,11 @@ impl Login {
         }
     }
 
-    pub fn go(&self, leave: Leave, anyway: bool) -> zbus::Result<()> {
+    pub fn go(&self, leave: Leave, anyway: bool, is_deep: bool) -> zbus::Result<()> {
         let Some((_, name)) = ALL.iter().find(|(known, _)| *known == leave) else {
             return Err(zbus::Error::Unsupported);
         };
+        let name = if leave == Leave::Sleep && is_deep { &DEEP } else { name };
         // Somebody may be asked for a password.
         let flags = MethodFlags::ALLOW_INTERACTIVE_AUTH;
         zbus::block_on(async {

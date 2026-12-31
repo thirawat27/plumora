@@ -46,6 +46,8 @@ pub struct Computer {
     pub sound: Option<Sound>,
     pub power: Option<Power>,
     pub screen: Option<Light>,
+    /// It can hibernate out of its sleep.
+    pub sleeps_deep: bool,
     /// Who sends notices, and who shows them.
     pub notices: Option<NoticeStand>,
     /// The Wi-Fi network whose password somebody types, and what is typed.
@@ -99,6 +101,7 @@ impl Computer {
             State::Sound(sound) => self.sound = Some(sound),
             State::Power(power) => self.power = Some(power),
             State::NoticeStand(stand) => self.notices = Some(stand),
+            State::Ways(ways) => self.sleeps_deep = ways.sleeps_deep,
             State::Screen(light) => self.screen = light,
             _ => {}
         }

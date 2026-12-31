@@ -2497,3 +2497,39 @@ msgstr "ลายนิ้วมือไม่ตรง ลองอีกค�
 
 msgid "Too many wrong fingers. Only the password is left."
 msgstr "ลายนิ้วมือไม่ตรงหลายครั้งเกินไป ต้องใช้รหัสผ่าน"
+
+msgid "Sleep after"
+msgstr "พักเครื่องหลังจาก"
+
+msgid "Sleep on battery after"
+msgstr "พักเครื่องเมื่อใช้แบตเตอรี่หลังจาก"
+
+msgid "Hibernate when the battery is nearly empty"
+msgstr "จำศีลเมื่อแบตเตอรี่ใกล้หมด"
+
+msgid "Sleep when the lid is closed"
+msgstr "พักเครื่องเมื่อปิดฝา"
+
+msgid "Power button"
+msgstr "ปุ่มเปิดเครื่อง"
+
+msgid "While it is plugged in"
+msgstr "ขณะเสียบปลั๊ก"
+
+msgid "What is open goes to the disk while the computer sleeps"
+msgstr "เก็บงานที่เปิดอยู่ลงดิสก์ระหว่างที่เครื่องพัก"
+
+msgid "Ask what to do"
+msgstr "ถามว่าจะทำอะไร"
+
+msgid "suspend idle energy minutes"
+msgstr "พัก สลีป ประหยัดพลังงาน นาที"
+
+msgid "laptop suspend close"
+msgstr "โน้ตบุ๊ก สลีป ปิดฝา"
+
+msgid "shut down key off"
+msgstr "ปิดเครื่อง ปุ่ม"
+
+msgid "suspend disk low charge"
+msgstr "พัก ดิสก์ แบตเตอรี่ต่ำ"

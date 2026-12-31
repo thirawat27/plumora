@@ -72,7 +72,7 @@ fn hold(connection: &Connection) -> zbus::Result<OwnedFd> {
     call(connection, "Inhibit", &("sleep", "Plumora", "Locks the screens", "delay"))
 }
 
-fn call<B, T>(connection: &Connection, what: &str, about: &B) -> zbus::Result<T>
+pub(crate) fn call<B, T>(connection: &Connection, what: &str, about: &B) -> zbus::Result<T>
 where
     B: serde::Serialize + zbus::wire::DynamicType,
     T: for<'d> zbus::wire::DynamicDeserialize<'d>,

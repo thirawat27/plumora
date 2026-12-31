@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Leave, LeaveAct, SessionAct, State, Talk, Topic, ask_session};
+use plumora_link::{Act, Flow, Leave, LeaveAct, SessionAct, State, Talk, Topic, ask_session};
 
 use crate::daemon::talk;
 use crate::failure::Failure;
@@ -54,6 +54,24 @@ fn can(talk: &mut Talk, leave: Leave) -> Result<bool, Failure> {
         }
     }
     Ok(false)
+}
+
+/// For when nobody is there, so nobody is asked, and whoever blocks it is right.
+pub fn sleep_alone(on_battery: bool) -> Result<(), Failure> {
+    let mut talk = talk()?;
+    talk.follow(&[Topic::Power])?;
+    let end = Instant::now() + PATIENCE;
+    let mut drains = false;
+    while let Some(state) = talk.state_until(end)? {
+        if let State::Power(power) = state {
+            drains = power.battery.is_some_and(|battery| battery.flow == Flow::Drains);
+            break;
+        }
+    }
+    if drains == on_battery {
+        talk.act(Act::Leaving(LeaveAct::Go { leave: Leave::Sleep, anyway: false }))?;
+    }
+    Ok(())
 }
 
 /// The session does it, because the daemon starts anew as well, and may be what is broken.

@@ -6,6 +6,7 @@ use std::{env, fs, io};
 use crate::file::Settings;
 use crate::lock::{LOCK_AFTER, SCREENS_OFF};
 use crate::manager::*;
+use crate::rest::{POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
 use crate::setting::Named;
 use crate::table::STILL;
 
@@ -69,7 +70,19 @@ fn text(settings: &Settings, own: &str) -> String {
     for (what, does) in OF_OURS {
         text.push_str(&format!("{what} = {does}\n"));
     }
-    for (setting, does) in [(&LOCK_AFTER, "run plumora lock --away"), (&SCREENS_OFF, "screens off")] {
+    let button = match settings.get(&POWER_BUTTON) {
+        PowerButton::Asks => " = ask leave",
+        PowerButton::Sleeps => " locked = run plumora leave sleep",
+        PowerButton::Off => " = run plumora leave off",
+        PowerButton::Nothing => " = none",
+    };
+    text.push_str(&format!("key XF86PowerOff{button}\n"));
+    for (setting, does) in [
+        (&LOCK_AFTER, "run plumora lock --away"),
+        (&SCREENS_OFF, "screens off"),
+        (&SLEEP_ON_BATTERY, "run plumora leave sleep --on-battery"),
+        (&SLEEP_PLUGGED_IN, "run plumora leave sleep --plugged-in"),
+    ] {
         let minutes = settings.get(setting);
         if minutes > 0 {
             text.push_str(&format!("away {minutes} minutes = {does}\n"));
@@ -196,7 +209,10 @@ mod tests {
         let text = text(&settings, "gap = 3");
         let lines: Vec<&str> = text.lines().skip_while(|line| *line != "gap = 3").skip(1).collect();
         assert!(text.contains("\nkey alt+f2 = ask run\n"));
-        assert!(text.contains("\naway 10 minutes = run plumora lock --away\naway 15 minutes = screens off\n"));
+        assert!(text.contains(
+            "\naway 10 minutes = run plumora lock --away\naway 15 minutes = screens off\n\
+                                away 20 minutes = run plumora leave sleep --on-battery\n"
+        ));
         assert_eq!(
             lines,
             [
@@ -223,6 +239,7 @@ mod tests {
         let mut settings = Settings::default();
         settings.set_typed("lock.after", "0").unwrap();
         settings.set_typed("power.screens_off", "0").unwrap();
+        settings.set_typed("power.sleep_on_battery", "0").unwrap();
         assert!(!text(&settings, "").contains("away"));
     }
 

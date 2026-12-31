@@ -44,6 +44,14 @@ impl Login {
         ]
     }
 
+    fn can_suspend_then_hibernate(&self) -> &str {
+        if self.is_old { "na" } else { "yes" }
+    }
+
+    fn suspend_then_hibernate(&self, interactive: bool) {
+        self.done.send(format!("deep {interactive}")).unwrap();
+    }
+
     fn suspend(&self, interactive: bool) {
         self.done.send(format!("suspend {interactive}")).unwrap();
     }
@@ -111,6 +119,19 @@ fn it_says_what_the_computer_can_do_and_who_is_against_it() {
     assert_eq!(next(&done), "suspend true");
     service.act(LeaveAct::Go { leave: Leave::Off, anyway: true }).unwrap();
     assert_eq!(next(&done), "off with 16");
+}
+
+#[test]
+fn it_hibernates_out_of_its_sleep_only_where_it_can() {
+    for (is_old, wanted) in [(false, "deep true"), (true, "suspend true")] {
+        let bus = Trial::new();
+        let (_login, done) = login(&bus, is_old, false);
+        let (service, told) = start(bus.address.clone());
+        assert_eq!(wait(&told, |_| true).sleeps_deep, !is_old);
+        service.sleep_deep(true);
+        service.act(LeaveAct::Go { leave: Leave::Sleep, anyway: false }).unwrap();
+        assert_eq!(next(&done), wanted);
+    }
 }
 
 #[test]

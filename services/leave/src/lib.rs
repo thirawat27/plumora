@@ -1,6 +1,7 @@
 //! Switching the computer off, starting it anew and letting it sleep. logind does it, and where there is no systemd
 //! elogind offers the same. Without both there is only the way out of the session, which needs nobody.
 
+mod buttons;
 mod guard;
 mod login;
 
@@ -8,6 +9,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::Duration;
 
+pub use buttons::{Buttons, Own};
 pub use guard::{Reason, guard};
 use login::Login;
 use plumora_link::{Leave, LeaveAct, NotLeft, State, Ways, WhyNot};
@@ -19,6 +21,7 @@ const LONG_PATIENCE: Duration = Duration::from_secs(600);
 
 enum Event {
     Does(LeaveAct),
+    Deep(bool),
     Failed(NotLeft),
 }
 
@@ -34,6 +37,12 @@ impl Leaving {
         Self(events)
     }
 
+    /// Whether it hibernates out of its sleep when the battery is nearly empty, where the computer can do that.
+    pub fn sleep_deep(&self, is: bool) {
+        // The thread lives as long as the process.
+        let _ = self.0.send(Event::Deep(is));
+    }
+
     /// It is begun, and only what goes wrong is told: after the rest there may be nobody to hear it.
     pub fn act(&self, does: LeaveAct) -> Result<(), String> {
         self.0.send(Event::Does(does)).map_err(|_| "the service for leaving is not there".to_string())
@@ -43,12 +52,17 @@ impl Leaving {
 fn follow(address: Option<&str>, events: &Sender<Event>, heard: &Receiver<Event>, tell: &dyn Fn(State)) {
     let mut ways = look(address, 0);
     tell(State::Ways(ways.clone()));
+    let mut is_deep = false;
     while let Ok(event) = heard.recv() {
         match event {
+            Event::Deep(is) => {
+                is_deep = is;
+                continue;
+            }
             Event::Does(LeaveAct::Look(number)) => ways = look(address, number),
             Event::Does(LeaveAct::Go { leave, anyway }) => {
                 ways.failed = None;
-                go(address, leave, anyway, events.clone());
+                go(address, leave, anyway, is_deep && ways.sleeps_deep, events.clone());
             }
             Event::Failed(failed) => ways.failed = Some(failed),
         }
@@ -62,7 +76,7 @@ fn look(address: Option<&str>, number: u32) -> Ways {
         login.end();
         looked
     });
-    let (all, blocks) = match looked {
+    let (all, blocks, sleeps_deep) = match looked {
         Ok(looked) => looked,
         Err(error) => {
             // The desktop starts with a look, and it is enough to say it once.
@@ -72,15 +86,15 @@ fn look(address: Option<&str>, number: u32) -> Ways {
             Default::default()
         }
     };
-    Ways { look: number, all, blocks, failed: None }
+    Ways { look: number, all, blocks, sleeps_deep, failed: None }
 }
 
 /// Somebody may be asked for a password meanwhile.
-fn go(address: Option<&str>, leave: Leave, anyway: bool, events: Sender<Event>) {
+fn go(address: Option<&str>, leave: Leave, anyway: bool, is_deep: bool, events: Sender<Event>) {
     let address = address.map(String::from);
     thread::spawn(move || {
         let done = Login::new(address.as_deref(), LONG_PATIENCE).and_then(|login| {
-            let done = login.go(leave, anyway);
+            let done = login.go(leave, anyway, is_deep);
             login.end();
             done
         });
