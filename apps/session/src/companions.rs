@@ -55,6 +55,8 @@ fn keep(name: &str, mut run: impl FnMut() -> io::Result<ExitStatus>) {
     let mut starts = Starts::default();
     while starts.may_start(Instant::now()) {
         match run() {
+            // It wants to begin afresh, and nobody is to notice.
+            Ok(ended) if ended.success() => continue,
             Ok(ended) => eprintln!("plumora-session: {name} has ended: {ended}"),
             Err(error) => {
                 eprintln!("plumora-session: cannot start {name}: {error}");

@@ -1,6 +1,7 @@
 //! What each program of the desktop is for the loop that runs it.
 
 use std::os::fd::BorrowedFd;
+use std::time::Instant;
 
 use alovira::Ui;
 use plumora_link::{State, Topic};
@@ -70,6 +71,11 @@ pub trait Program {
 
     /// Somebody wants the menu, or no longer. Only a program that follows the windows hears it.
     fn ask_for_menu(&mut self, _: &mut Desktop) {}
+
+    /// When it ends because nobody needs it, for the session to start a fresh one. That one takes less memory.
+    fn rests(&self) -> Option<Instant> {
+        None
+    }
 
     /// Something else that it waits for, beside the window manager and the daemon.
     fn bell(&self) -> Option<BorrowedFd<'_>> {

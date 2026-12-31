@@ -27,6 +27,9 @@ use crate::view::{self, Pressed, ROW, ROWS, Sheet, TILES};
 const AGAIN: Duration = Duration::from_millis(40);
 /// A menu that somebody had opened in the time before this program is not there any more.
 const BEFORE: Duration = Duration::from_secs(1);
+/// After it was used, what the card and the pictures took stays with the program. A fresh one needs a fraction of it, and
+/// the session starts that at once.
+const REST: Duration = Duration::from_secs(60);
 
 pub struct Launcher {
     open: Option<Open>,
@@ -36,6 +39,9 @@ pub struct Launcher {
     /// What the daemon will repeat of what it was told.
     echoes: Vec<Option<String>>,
     began: Instant,
+    has_heard: bool,
+    /// When it was used for the last time.
+    closed: Option<Instant>,
 }
 
 /// The menu as long as it is on the screen.
@@ -79,7 +85,7 @@ enum Wanted {
 impl Launcher {
     pub fn new() -> Self {
         let (used, began) = (Used::of_session(), Instant::now());
-        Self { open: None, used, disk: Disk::default(), echoes: Vec::new(), began }
+        Self { open: None, used, disk: Disk::default(), echoes: Vec::new(), began, has_heard: false, closed: None }
     }
 
     fn show(&mut self, screen: String) {
@@ -97,8 +103,12 @@ impl Launcher {
     }
 
     fn close(&mut self, desktop: &mut Desktop) {
-        self.open = None;
+        self.leave();
         self.tell(desktop);
+    }
+
+    fn leave(&mut self) {
+        self.closed = self.open.take().map(|_| Instant::now()).or(self.closed);
     }
 }
 
@@ -128,6 +138,7 @@ impl Program for Launcher {
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
         let State::Menu(wanted) = state else { return };
+        let is_old = !std::mem::replace(&mut self.has_heard, true) && self.began.elapsed() < BEFORE;
         if self.echoes.first() == Some(&wanted) {
             self.echoes.remove(0);
             return;
@@ -137,9 +148,9 @@ impl Program for Launcher {
             return;
         }
         match wanted {
-            Some(_) if self.began.elapsed() < BEFORE => self.tell(desktop),
+            Some(_) if is_old => self.tell(desktop),
             Some(screen) => self.show(screen),
-            None => self.open = None,
+            None => self.leave(),
         }
     }
 
@@ -188,6 +199,10 @@ impl Program for Launcher {
             None => {}
         }
         look
+    }
+
+    fn rests(&self) -> Option<Instant> {
+        self.closed.filter(|_| self.open.is_none()).map(|closed| closed + REST)
     }
 
     fn popup(&self) -> Option<Popup> {

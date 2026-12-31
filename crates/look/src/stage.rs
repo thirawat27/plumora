@@ -45,7 +45,7 @@ struct Shown {
     traced: Option<(Frame, Instant)>,
 }
 
-/// Runs until the window manager ends, or somebody closes the window.
+/// Runs until the window manager ends, somebody closes the window, or the program rests.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
     let mut client = Client::connect().map_err(|error| error.to_string())?;
     let mut stage =
@@ -73,7 +73,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         }
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
-        let due = due.chain(stage.desktop.due()).min();
+        let due = due.chain(stage.desktop.due()).chain(program.rests()).min();
         let files: Vec<_> = stage.desktop.files().into_iter().chain(program.bell()).collect();
         let events = client.wait(due, &files).map_err(|error| error.to_string())?;
         drop(files);
@@ -86,6 +86,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             stage.follow(&mut client, program);
             stage.make_stale();
         }
+        stage.ended |= program.rests().is_some_and(|rests| rests <= Instant::now());
     }
     Ok(())
 }
