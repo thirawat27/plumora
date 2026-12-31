@@ -7,6 +7,7 @@ use wayland_protocols::ext::background_effect::v1::client::ext_background_effect
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1::WpCursorShapeManagerV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1;
 use wayland_protocols::wp::keyboard_shortcuts_inhibit::zv1::client::zwp_keyboard_shortcuts_inhibit_manager_v1::ZwpKeyboardShortcutsInhibitManagerV1;
+use wayland_protocols::wp::pointer_gestures::zv1::client::zwp_pointer_gestures_v1::ZwpPointerGesturesV1;
 use wayland_protocols::wp::viewporter::client::wp_viewporter::WpViewporter;
 use wayland_protocols::xdg::activation::v1::client::xdg_activation_v1::XdgActivationV1;
 use wayland_protocols::xdg::decoration::zv1::client::zxdg_decoration_manager_v1::ZxdgDecorationManagerV1;
@@ -34,6 +35,7 @@ pub(crate) struct Globals {
     /// Lets the window of another program come to the front.
     pub(crate) passes: Option<XdgActivationV1>,
     pub(crate) shapes: Option<WpCursorShapeManagerV1>,
+    pub(crate) gestures: Option<ZwpPointerGesturesV1>,
 }
 
 impl Globals {
@@ -50,6 +52,7 @@ impl Globals {
             + Dispatch<ZwpKeyboardShortcutsInhibitManagerV1, ()>
             + Dispatch<XdgActivationV1, ()>
             + Dispatch<WpCursorShapeManagerV1, ()>
+            + Dispatch<ZwpPointerGesturesV1, ()>
             + 'static,
     {
         fn needed<T: Proxy>(bound: Result<T, BindError>) -> Result<T, Error> {
@@ -67,6 +70,7 @@ impl Globals {
             claims: list.bind(handle, 1..=1, ()).ok(),
             passes: list.bind(handle, 1..=1, ()).ok(),
             shapes: list.bind(handle, 1..=1, ()).ok(),
+            gestures: list.bind(handle, 1..=3, ()).ok(),
         })
     }
 }

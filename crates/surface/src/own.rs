@@ -34,6 +34,8 @@ pub enum Deed {
     Hide,
     /// As large as the screen, or as before.
     Fill,
+    /// Its menu opens there, counted from its corner without the shadow.
+    Menu(i32, i32),
 }
 
 /// Nothing if the window manager knows no windows.
@@ -102,7 +104,8 @@ pub(crate) fn act(layers: &Layers, id: LayerId, deed: Deed, click: Option<(&WlSe
             };
             own.resize(seat, click, edge);
         }
-        (Deed::Move | Deed::Pull(_), None) => {}
+        (Deed::Menu(x, y), Some((seat, click))) => own.show_window_menu(seat, click, x, y),
+        (Deed::Move | Deed::Pull(_) | Deed::Menu(..), None) => {}
         (Deed::Hide, _) => own.set_minimized(),
         (Deed::Fill, _) if layers.fills(id) => own.unset_maximized(),
         (Deed::Fill, _) => own.set_maximized(),

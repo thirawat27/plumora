@@ -16,6 +16,15 @@ pub enum Button {
     Middle,
 }
 
+/// Where fingers go over a touchpad.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Way {
+    Left,
+    Right,
+    Up,
+    Down,
+}
+
 /// What it does on a layer. Places are in points.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum PointerEvent {
@@ -28,6 +37,11 @@ pub enum PointerEvent {
     },
     /// To the right and down, in points.
     Scrolled(f32, f32),
+    /// Fingers have gone over a touchpad.
+    Swiped {
+        fingers: u32,
+        way: Way,
+    },
 }
 
 /// What the pointer looks like.
@@ -83,6 +97,15 @@ impl Pointer {
                 Shape::Rising => wp_cursor_shape_device_v1::Shape::NeswResize,
             },
         );
+    }
+
+    pub(crate) fn device(&self) -> Option<&WlPointer> {
+        self.device.as_ref()
+    }
+
+    /// The one below it.
+    pub(crate) fn layer(&self) -> Option<LayerId> {
+        self.on.map(|(id, _)| id)
     }
 
     /// The seat has a pointer, or has none any more.

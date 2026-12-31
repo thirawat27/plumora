@@ -18,6 +18,7 @@ use crate::clipboard::Clipboard;
 use crate::combination::Claim;
 use crate::contents::Contents;
 use crate::error::Error;
+use crate::gestures::Swipe;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, Keyboard, Typing};
 use crate::layer::{Depth, Keys, Layer, LayerId, Layers, Look};
@@ -63,6 +64,7 @@ impl Client {
             screens: Screens::default(),
             layers: Layers::default(),
             pointer: Pointer::default(),
+            swipe: Swipe::default(),
             keyboard: Keyboard::default(),
             touch: Touch::default(),
             method: Method::default(),

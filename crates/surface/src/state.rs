@@ -21,6 +21,10 @@ use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_man
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::{self, WpFractionalScaleV1};
 use wayland_protocols::wp::keyboard_shortcuts_inhibit::zv1::client::zwp_keyboard_shortcuts_inhibit_manager_v1::ZwpKeyboardShortcutsInhibitManagerV1;
 use wayland_protocols::wp::keyboard_shortcuts_inhibit::zv1::client::zwp_keyboard_shortcuts_inhibitor_v1::ZwpKeyboardShortcutsInhibitorV1;
+use wayland_protocols::wp::pointer_gestures::zv1::client::zwp_pointer_gesture_swipe_v1::{
+    self, ZwpPointerGestureSwipeV1,
+};
+use wayland_protocols::wp::pointer_gestures::zv1::client::zwp_pointer_gestures_v1::ZwpPointerGesturesV1;
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 use wayland_protocols::wp::viewporter::client::wp_viewporter::WpViewporter;
 use wayland_protocols::xdg::decoration::zv1::client::zxdg_decoration_manager_v1::ZxdgDecorationManagerV1;
@@ -38,6 +42,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self
 use crate::captures::Captures;
 use crate::carrying::{CarryEvent, Carrying};
 use crate::clipboard::Clipboard;
+use crate::gestures::Swipe;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
@@ -110,6 +115,7 @@ pub(crate) struct State {
     pub(crate) screens: Screens,
     pub(crate) layers: Layers,
     pub(crate) pointer: Pointer,
+    pub(crate) swipe: Swipe,
     pub(crate) keyboard: Keyboard,
     pub(crate) touch: Touch,
     pub(crate) method: Method,
@@ -343,8 +349,24 @@ impl Dispatch<WlSeat, ()> for State {
     ) {
         if let wl_seat::Event::Capabilities { capabilities: WEnum::Value(has) } = event {
             state.pointer.follow(seat, has, state.globals.shapes.as_ref(), handle);
+            state.swipe.follow(state.pointer.device(), state.globals.gestures.as_ref(), handle);
             state.keyboard.follow(seat, has, handle);
             state.touch.follow(seat, has, handle);
+        }
+    }
+}
+
+impl Dispatch<ZwpPointerGestureSwipeV1, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &ZwpPointerGestureSwipeV1,
+        event: zwp_pointer_gesture_swipe_v1::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let Some((id, told)) = state.pointer.layer().zip(state.swipe.told(event)) {
+            state.events.push(Event::Pointer(id, told));
         }
     }
 }
@@ -417,6 +439,7 @@ delegate_noop!(State: WpViewporter);
 delegate_noop!(State: WpViewport);
 delegate_noop!(State: WpFractionalScaleManagerV1);
 delegate_noop!(State: WpCursorShapeManagerV1);
+delegate_noop!(State: ZwpPointerGesturesV1);
 delegate_noop!(State: WpCursorShapeDeviceV1);
 delegate_noop!(State: ExtBackgroundEffectSurfaceV1);
 delegate_noop!(State: ZwpKeyboardShortcutsInhibitManagerV1);
