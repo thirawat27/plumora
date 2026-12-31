@@ -7,13 +7,13 @@ use std::time::{Duration, Instant};
 use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
+use plumora_look::corner::{bars, free, place};
 use plumora_look::link::{Act, Leave, State, Timer, Ways};
-use plumora_look::settings::BARS;
+use plumora_look::settings::{self, BARS};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};
 
 use crate::act::{Does, act, choose, items, open_settings};
-use crate::corner::{bars, free, place};
 use crate::disk::{self, Disk};
 use crate::entries::{Entry, Shelf, What, of_part};
 use crate::files::{File, Files};
@@ -24,6 +24,7 @@ use crate::timers;
 use crate::used::Used;
 use crate::view::{self, Foot, Pressed, ROW, ROWS, Sheet, TILES};
 
+const SIZE: (f32, f32) = (620.0, 500.0);
 /// How often it looks whether the disk has answered.
 const AGAIN: Duration = Duration::from_millis(40);
 /// A menu that somebody had opened in the time before this program is not there any more.
@@ -212,7 +213,7 @@ impl Program for Launcher {
         let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
         let bars = bars(desktop.settings.get(&BARS), &open.screen);
         let (free, is_mirrored) = (free(ui.area(), &bars), desktop.words.is_from_right());
-        let sheet = Sheet { panel: place(free, &bars, is_mirrored), is_mirrored };
+        let sheet = Sheet { panel: place(free, &bars, is_mirrored, SIZE, (&[settings::Part::Start], 0)), is_mirrored };
         // A click on a bar belongs to the bar, which then closes the menu.
         let look = Look { input: Some(vec![area(free)]), blurred: area(sheet.panel).rounded(view::CORNERS as i32) };
         if let Some(disk) = open.disk.as_ref().and_then(|disk| disk.try_recv().ok()) {

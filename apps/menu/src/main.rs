@@ -1,7 +1,6 @@
 //! `plumora-menu`, the start menu and the panel on which somebody leaves. It waits without anything on the screen until somebody wants it.
 
 mod act;
-mod corner;
 mod disk;
 mod entries;
 mod files;

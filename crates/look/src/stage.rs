@@ -71,6 +71,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         if let Some(shown) = stage.all.iter().find(|shown| matches!(shown.of, Of::Window(_))) {
             client.claim_keys(shown.id, program.wants_keys());
         }
+        stage.desktop.follow(program.topics());
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         // What was copied in it would go with it.
@@ -109,9 +110,11 @@ impl Stage {
             Of::Window(_) => true,
         };
         // The popup is the last one, and has to go before its layer.
+        let mut is_other = false;
         while let Some(place) = self.all.iter().rposition(|shown| !stays(shown)) {
             let id = self.all.remove(place).id;
             client.close(id);
+            is_other = true;
         }
         for layer in wanted {
             let known = self.all.iter_mut().find(|shown| matches!(&shown.of, Of::Layer(it) if it.is_same(&layer)));
@@ -126,7 +129,13 @@ impl Stage {
                 let id = client.open(&layer);
                 // The layers come before the popup.
                 self.all.insert(0, Shown::new(Of::Layer(layer), id));
+                is_other = true;
             }
+        }
+        if is_other {
+            // Another layer may show whether that one is open.
+            let now = Some(Instant::now());
+            self.all.iter_mut().for_each(|shown| shown.due = now);
         }
     }
 

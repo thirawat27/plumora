@@ -4,6 +4,7 @@ use alovira::input::Key;
 use alovira::{Color, Corners, Cursor, Mask, Motion, Outline, Rect, Response, Sense, Ui, vec2};
 use plumora_surface::Area;
 
+use crate::arrows::spot;
 use crate::theme::GROUND;
 
 /// How round a button is.
@@ -34,6 +35,17 @@ pub(crate) fn panel_of(ui: &mut Ui, place: Rect, corners: f32, ground: Color) {
     }
 }
 
+/// Of a card that lies in a window or in a panel. White buttons and thumbs can be seen on it.
+pub fn ground(ui: &mut Ui, place: Rect) {
+    let (color, line) = if ui.ctx.theme.dark {
+        (Color::WHITE.fade(0.06), Color::WHITE.fade(0.05))
+    } else {
+        (Color::hex(0x2A_1E_5C).fade(0.065), Color::hex(0x2A_1E_5C).fade(0.045))
+    };
+    ui.painter().fill(place, ROUND, color);
+    ui.painter().stroke(place, ROUND, 1.0, line);
+}
+
 /// A place that can be clicked. It shows when the pointer is over it, and stays lit while it is `on`.
 pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
     let id = ui.name(name);
@@ -53,6 +65,7 @@ pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) ->
     let color = ui.surface.fill().fade(light);
     ui.painter().fill(place, Corners::Round(ROUND), color);
     ui.focusable(&response);
+    spot(ui, &response, false);
     ui.focus_ring(id, place, ROUND);
     response
 }

@@ -1,10 +1,9 @@
-//! Where the menu stands: in the corner of the button that opens it.
+//! Where something large stands that opens from a bar, such as the start menu: beside the part of the bar that opens it.
 
 use alovira::{Rect, rect};
-use plumora_look::settings::{Bar, Edge, Hides, Part};
+use plumora_settings::{Bar, Edge, Hides, Part};
 
-const SIZE: (f32, f32) = (620.0, 500.0);
-/// Around the menu.
+/// Around it.
 const GAP: f32 = 10.0;
 /// So much of the screen belongs to a bar of the usual size.
 const BAR: f32 = 66.0;
@@ -39,14 +38,21 @@ fn along(from: f32, room: f32, size: f32, group: usize) -> f32 {
     from + (room - size) * group as f32 / 2.0
 }
 
-pub fn place(free: Rect, bars: &[Bar], is_from_right: bool) -> Rect {
-    let room = free.shrink(GAP.min(free.width() / 4.0).min(free.height() / 4.0));
-    let (wide, high) = (SIZE.0.min(room.width()), SIZE.1.min(room.height()));
-    let start = bars.iter().find_map(|bar| {
-        let group = bar.parts.iter().position(|parts| parts.contains(&Part::Start))?;
-        Some((bar.edge, group))
-    });
-    let (edge, group) = start.unwrap_or((bars.first().map_or(Edge::Bottom, |bar| bar.edge), 0));
+/// All the room that there is for it.
+pub fn room(free: Rect) -> Rect {
+    free.shrink(GAP.min(free.width() / 4.0).min(free.height() / 4.0))
+}
+
+/// It opens from the first of these parts that a bar has, or else from `usual`: 0 is the beginning of a bar, 1 its middle,
+/// and 2 its end. It is as large as it wants to be, or as there is room.
+pub fn place(free: Rect, bars: &[Bar], is_from_right: bool, size: (f32, f32), (from, usual): (&[Part], usize)) -> Rect {
+    let room = room(free);
+    let (wide, high) = (size.0.min(room.width()), size.1.min(room.height()));
+    let has = |part: &Part| {
+        bars.iter().find_map(|bar| Some((bar.edge, bar.parts.iter().position(|parts| parts.contains(part))?)))
+    };
+    let start = from.iter().find_map(has);
+    let (edge, group) = start.unwrap_or((bars.first().map_or(Edge::Bottom, |bar| bar.edge), usual));
     let beside = if is_from_right { 2 - group } else { group };
     let (across, down) = match edge {
         Edge::Bottom => (beside, 2),
@@ -61,13 +67,26 @@ pub fn place(free: Rect, bars: &[Bar], is_from_right: bool) -> Rect {
 #[cfg(test)]
 mod tests {
     use alovira::{Rect, rect};
-    use plumora_look::settings::{Bar, Edge, Hides, Part};
+    use plumora_settings::{Bar, Edge, Hides, Part};
 
     use super::{bars, free, place};
 
     fn at(size: (f32, f32), bar: Bar, is_from_right: bool) -> Rect {
         let bars = [bar];
-        place(free(rect(0.0, 0.0, size.0, size.1), &bars), &bars, is_from_right)
+        let free = free(rect(0.0, 0.0, size.0, size.1), &bars);
+        place(free, &bars, is_from_right, (620.0, 500.0), (&[Part::Start], 0))
+    }
+
+    #[test]
+    fn it_can_stand_at_the_end() {
+        let (free, all) = (rect(0.0, 0.0, 1024.0, 534.0), &[Part::Clock, Part::Status][..]);
+        let at = |bar: Bar, is_from_right| place(free, &[bar], is_from_right, (700.0, 900.0), (all, 2));
+        assert_eq!(at(Bar::default(), false), rect(314.0, 10.0, 700.0, 514.0));
+        assert_eq!(at(Bar::default(), true), rect(10.0, 10.0, 700.0, 514.0));
+        let without = Bar { parts: [vec![Part::Start], vec![], vec![]], ..Bar::default() };
+        assert_eq!(at(without, false).max.x, 1014.0);
+        let first = Bar { parts: [vec![Part::Status], vec![], vec![]], ..Bar::default() };
+        assert_eq!(at(first, false).min.x, 10.0);
     }
 
     #[test]

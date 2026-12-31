@@ -1,6 +1,6 @@
 //! Dates and times as the language writes them.
 
-use jiff::civil::{Date, Time};
+use jiff::civil::{Date, Time, Weekday};
 
 use crate::usual::Hours;
 use crate::words::{Words, to_say};
@@ -45,6 +45,17 @@ impl Words {
     pub fn day(&self, date: Date) -> String {
         let weekday = self.say_as(SHORT, &names(date).0[..3]);
         self.fill("{weekday} {day}", &[("weekday", weekday), ("day", &date.day().to_string())])
+    }
+
+    /// `December 2026`
+    pub fn month(&self, date: Date) -> String {
+        let (weekday, month) = names(date);
+        self.date(to_say("{month} {year}"), date, weekday, self.say(month))
+    }
+
+    /// `Mon`
+    pub fn weekday(&self, weekday: Weekday) -> &str {
+        self.say_as(SHORT, &DAYS[usize::from(weekday.to_monday_zero_offset().unsigned_abs())][..3])
     }
 
     fn date(&self, form: &str, date: Date, weekday: &str, month: &str) -> String {

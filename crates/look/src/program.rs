@@ -61,7 +61,7 @@ pub trait Program {
     /// Somebody has clicked beside it, or its layer has gone.
     fn popup_closed(&mut self) {}
 
-    /// What the daemon tells has to be known, beside the settings.
+    /// What the daemon tells has to be known now, beside the settings.
     fn topics(&self) -> &[Topic] {
         &[]
     }

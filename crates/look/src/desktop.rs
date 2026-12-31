@@ -67,17 +67,30 @@ enum Asked {
 }
 
 impl Desktop {
+    /// Beside the settings and what everybody hears.
+    fn topics(own: &[Topic]) -> Vec<Topic> {
+        [&[Topic::Settings, Topic::Traced], own].concat()
+    }
+
+    /// From now on it wants to hear of these.
+    pub(crate) fn follow(&mut self, topics: &[Topic]) {
+        if let Some(follower) = &mut self.follower {
+            follower.follow(&Self::topics(topics));
+        }
+    }
+
     /// The settings are there at once, so that nothing shows a wrong color first. The `topics` come when the daemon has
     /// told them.
     pub fn new(topics: &[Topic]) -> Self {
         let settings = Settings::place().and_then(|place| Settings::load(&place).map_err(|error| error.to_string()));
-        let mut all = vec![Topic::Settings, Topic::Traced];
-        all.extend(topics);
         let told = |error: String| complain!("plumora: {error}");
         let settings = settings.map_err(told).unwrap_or_default();
         let words = Words::of(Language::of_session());
         Self {
-            follower: plumora_link::socket().map(|place| Follower::new(place, &all)).map_err(told).ok(),
+            follower: plumora_link::socket()
+                .map(|place| Follower::new(place, &Self::topics(topics)))
+                .map_err(told)
+                .ok(),
             programs: Programs::new(Folders::of_session(), words.language(), settings.get(&ICONS)),
             settings,
             words,
