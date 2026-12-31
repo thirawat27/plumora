@@ -28,6 +28,7 @@
 #include "input/pointer.h"
 #include "input/touch.h"
 #include "programs/desktop.h"
+#include "programs/idle.h"
 #include "programs/layer.h"
 #include "programs/list.h"
 #include "programs/lock.h"
@@ -230,6 +231,7 @@ static bool start(struct server *server, const char *config) {
 	arrange_start(server);
 	stage_start(server);
 	lock_start(server);
+	idle_start(server);
 	watch_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
@@ -290,6 +292,7 @@ static void finish(struct server *server) {
 	}
 	talk_finish(server);
 	watch_finish(server);
+	idle_finish(server);
 	lock_finish(server);
 	stage_finish(server);
 	arrange_finish(server);

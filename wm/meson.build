@@ -37,7 +37,8 @@ server_code = []
 background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
 shell = files('../protocol/luminus-shell-v1.xml')
 trial = files('../protocol/luminus-trial-v1.xml')
-foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect, shell, trial]
+power = files('../protocol/wlr-output-power-management-unstable-v1.xml')
+foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), power, background_effect, shell, trial]
 	server_code += custom_target(
 		input: file,
 		output: '@BASENAME@-protocol.h',
@@ -76,6 +77,7 @@ sources = files(
 	'src/input/touch.c',
 	'src/main.c',
 	'src/programs/desktop.c',
+	'src/programs/idle.c',
 	'src/programs/layer.c',
 	'src/programs/list.c',
 	'src/programs/lock.c',
@@ -156,16 +158,19 @@ protocols = {
 	'luminus-shell-v1': shell,
 	'luminus-trial-v1': trial,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
+	'ext-idle-notify-v1': wayland_protocols / 'staging/ext-idle-notify/ext-idle-notify-v1.xml',
 	'ext-session-lock-v1': wayland_protocols / 'staging/ext-session-lock/ext-session-lock-v1.xml',
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
 	'xdg-activation-v1': wayland_protocols / 'staging/xdg-activation/xdg-activation-v1.xml',
 	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
+	'idle-inhibit-unstable-v1': wayland_protocols / 'unstable/idle-inhibit/idle-inhibit-unstable-v1.xml',
 	'virtual-keyboard-unstable-v1': files('../protocol/virtual-keyboard-unstable-v1.xml'),
 	'wlr-foreign-toplevel-management-unstable-v1': files('../protocol/wlr-foreign-toplevel-management-unstable-v1.xml'),
 	'wlr-layer-shell-unstable-v1': files('../protocol/wlr-layer-shell-unstable-v1.xml'),
 	'wlr-output-management-unstable-v1': files('../protocol/wlr-output-management-unstable-v1.xml'),
+	'wlr-output-power-management-unstable-v1': power,
 	'wlr-virtual-pointer-unstable-v1': files('../protocol/wlr-virtual-pointer-unstable-v1.xml'),
 }
 foreach name, file : protocols
@@ -185,7 +190,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'idle', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

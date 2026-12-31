@@ -9,6 +9,7 @@
 
 #include "base/server.h"
 #include "base/tap.h"
+#include "programs/idle.h"
 #include "settings/layout.h"
 #include "settings/shortcut.h"
 #include "window/choice.h"
@@ -82,6 +83,7 @@ static void on_key(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, key);
 	const struct wlr_keyboard_key_event *event = data;
 	struct server *server = keyboard->server;
+	idle_end();
 	const xkb_keysym_t plain = xkb_state_key_get_one_sym(keyboard->keyboard->xkb_state, event->keycode + 8);
 	const bool tapped = event->state == WL_KEYBOARD_KEY_STATE_RELEASED && tap_end(event->keycode);
 	if (event->state == WL_KEYBOARD_KEY_STATE_PRESSED) {

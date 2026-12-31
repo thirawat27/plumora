@@ -69,7 +69,7 @@ unsigned screens_number(const struct space *space) {
 
 static void on_frame(struct wl_listener *listener, void *data) {
 	struct screen *screen = wl_container_of(listener, screen, frame);
-	if (screen->scene_output == NULL || screen->held == HELD) {
+	if (screen->scene_output == NULL || screen->held == HELD || !screen->output->enabled) {
 		return;
 	}
 	wlr_scene_output_commit(screen->scene_output, NULL);
@@ -93,6 +93,7 @@ static void find_setup(struct screen *screen) {
 	const struct setup last = screen->setup;
 	const struct wlr_output_layout_output *place = wlr_output_layout_get(screen->server->layout, screen->output);
 	screen->setup = mode_now(screen->output);
+	screen->setup.on = screen->scene_output != NULL; // One that only sleeps is on.
 	screen->setup.placed = place != NULL ? !place->auto_configured : last.placed;
 	screen->setup.x = place != NULL ? place->x : last.x;
 	screen->setup.y = place != NULL ? place->y : last.y;
