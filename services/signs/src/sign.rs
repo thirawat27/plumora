@@ -7,7 +7,7 @@ use plumora_bus::is_refused;
 use plumora_link::{Drawn, Sign};
 use zbus::{Connection, Variant};
 
-use crate::calls::{self, LONGEST, Silence};
+use crate::calls::{LONGEST, Silence};
 use crate::pixels;
 use crate::texts::plain;
 
@@ -74,7 +74,7 @@ pub async fn ask(connection: &Connection, place: &Place) -> Result<Told, Silence
                 let Ok(values) = body.deserialize::<Values<'_>>() else { return Err(Silence::Busy) };
                 // Nothing at all is no sign.
                 if !values.is_empty() {
-                    let program = calls::program(connection, &place.owner).await;
+                    let program = plumora_bus::program_of(connection, &place.owner).await;
                     return Ok(read(&values, program, interface));
                 }
             }

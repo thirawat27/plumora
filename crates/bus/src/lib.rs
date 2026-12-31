@@ -4,11 +4,13 @@ mod later;
 #[cfg(feature = "trial")]
 mod trial;
 
+use std::fs;
 use std::sync::mpsc::Sender;
 use std::thread;
 use std::time::Duration;
 
 use futures_util::StreamExt;
+use plumora_base::clean;
 use zbus::message::Type;
 use zbus::{Connection, DBusError, Error, Message, MessageStream, connection, fdo};
 
@@ -67,6 +69,16 @@ where
     B: serde::Serialize + zbus::DynamicType,
 {
     zbus::block_on(connection.call_method(Some(BUS), "/org/freedesktop/DBus", Some(BUS), what, about))
+}
+
+/// What the kernel calls the program behind a connection. One in a container speaks through another.
+pub async fn program_of(connection: &Connection, owner: &str) -> Option<String> {
+    let place = "/org/freedesktop/DBus";
+    let answer = connection.call_method(Some(BUS), place, Some(BUS), "GetConnectionUnixProcessID", &(owner,)).await;
+    let number: u32 = answer.ok()?.body().deserialize().ok()?;
+    let name = clean(&fs::read_to_string(format!("/proc/{number}/comm")).ok()?);
+    let is_said = !name.is_empty() && name != "xdg-dbus-proxy" && !name.starts_with("python");
+    is_said.then_some(name)
 }
 
 /// The name of the error with which the other side has answered, and what it says about it. The usual ones of D-Bus come in

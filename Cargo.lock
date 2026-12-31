@@ -2326,6 +2326,7 @@ name = "plumora-bus"
 version = "1.0.0-alpha.0"
 dependencies = [
  "futures-util",
+ "plumora-base",
  "serde",
  "zbus",
 ]
@@ -2353,11 +2354,13 @@ dependencies = [
  "plumora-bluetooth",
  "plumora-link",
  "plumora-network",
+ "plumora-notices",
  "plumora-power",
  "plumora-screen",
  "plumora-settings",
  "plumora-signs",
  "plumora-sound",
+ "plumora-words",
  "rustix 1.1.7",
 ]
 
@@ -2428,6 +2431,18 @@ dependencies = [
 name = "plumora-network"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "serde",
+ "zbus",
+]
+
+[[package]]
+name = "plumora-notices"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "futures-util",
  "plumora-base",
  "plumora-bus",
  "plumora-link",

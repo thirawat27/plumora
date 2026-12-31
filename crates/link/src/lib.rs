@@ -4,6 +4,7 @@ mod bluetooth;
 mod follower;
 mod message;
 mod network;
+mod notices;
 mod place;
 mod power;
 mod signs;
@@ -18,6 +19,7 @@ pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use network::{
     Failed, Guard, Hotspot, Net, NetId, Network, NetworkAct, Radio, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
 };
+pub use notices::{Button, Notice, NoticeAct, NoticeStand, Reply, Sender, Weight};
 pub use place::socket;
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};

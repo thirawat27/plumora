@@ -11,11 +11,13 @@ plumora-base.workspace = true
 plumora-bluetooth.workspace = true
 plumora-link.workspace = true
 plumora-network.workspace = true
+plumora-notices.workspace = true
 plumora-power.workspace = true
 plumora-screen.workspace = true
 plumora-settings.workspace = true
 plumora-signs.workspace = true
 plumora-sound.workspace = true
+plumora-words.workspace = true
 rustix = { workspace = true, features = ["fs"] }
 
 [lints]

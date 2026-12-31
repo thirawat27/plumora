@@ -1,0 +1,21 @@
+[package]
+name = "plumora-notices"
+description = "The messages that programs send to Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+plumora-bus.workspace = true
+plumora-link.workspace = true
+serde.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true
