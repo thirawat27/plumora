@@ -4,7 +4,7 @@ use std::ops::Range;
 
 use alovira::{Color, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_look::surface::{FrameButton, FrameStyle};
-use plumora_look::{Picture, TitleColors, show_picture, title_colors};
+use plumora_look::{Picture, TitleColors, layout, show_picture, title_colors};
 
 pub const HEIGHT: u32 = 36;
 /// At both ends.
@@ -147,7 +147,7 @@ impl Title {
             show_icon(ui, vec2(icon, middle), TAB_ICON, tab.picture, tab.calls, &colors);
             left += TAB_ICON + TAB_PADDING - 2.0;
             if !narrow {
-                let name = ui.layout_text(&tab.name, &NAME, Some(place.max.x - TAB_PADDING - left));
+                let name = layout(ui, &tab.name, &NAME, Some(place.max.x - TAB_PADDING - left));
                 let color = if own && self.active || tab.calls { colors.text } else { colors.quiet };
                 ui.painter().text(vec2(left, (middle - name.size.y / 2.0).round()), &name, color);
             }
@@ -162,7 +162,7 @@ impl Title {
         if self.tabs.is_empty() {
             let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
             show_icon(ui, icon, ICON, self.picture, self.calls, &colors);
-            let name = ui.layout_text(&self.name, &NAME, Some(self.name_width as f32));
+            let name = layout(ui, &self.name, &NAME, Some(self.name_width as f32));
             ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
         } else {
             self.show_tabs(ui);

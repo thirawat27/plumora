@@ -18,6 +18,7 @@ plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
 plumora-settings = { path = "crates/settings" }
 plumora-surface = { path = "crates/surface" }
+plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
 raw-window-handle = "0.6.2"
 resvg = { version = "0.51.0", default-features = false }

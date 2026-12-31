@@ -11,6 +11,7 @@ alovira.workspace = true
 plumora-link.workspace = true
 plumora-settings.workspace = true
 plumora-surface.workspace = true
+plumora-words.workspace = true
 pollster.workspace = true
 resvg.workspace = true
 

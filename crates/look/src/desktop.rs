@@ -6,11 +6,13 @@ use std::time::Instant;
 use plumora_link::{Act, Follower, State, Topic};
 use plumora_settings::Settings;
 use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, Wish};
+use plumora_words::{Language, Words};
 
 pub struct Desktop {
     /// Nothing when there is no place where a daemon could be.
     follower: Option<Follower>,
     pub settings: Settings,
+    pub words: Words,
     pub screens: Vec<Screen>,
     /// Only for a program that follows them, as the workspaces.
     pub windows: Vec<Window>,
@@ -35,6 +37,7 @@ impl Desktop {
         Self {
             follower: plumora_link::socket().map(|place| Follower::new(place, &all)).map_err(told).ok(),
             settings: settings.map_err(told).unwrap_or_default(),
+            words: Words::of(Language::of_session()),
             screens: Vec::new(),
             windows: Vec::new(),
             spaces: Vec::new(),

@@ -3,6 +3,8 @@
 use alovira::wgpu::{Gpu, Renderer, read_pixels, wgpu};
 use alovira::{Color, Embedded, Power, TextStyle, Theme, Ui};
 
+use crate::text::measure;
+
 /// Blue, green, red and opacity, so that a picture is what Wayland calls ARGB8888.
 const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Bgra8Unorm;
 
@@ -36,7 +38,7 @@ impl Canvas {
 
     /// How wide a text is in one line.
     pub fn width_of(&mut self, text: &str, style: &TextStyle) -> f32 {
-        self.ui.ctx.text.layout(text, style, None).size.x
+        measure(&mut self.ui.ctx.text, text, style).size.x
     }
 
     /// A picture of this size in points, or nothing when the graphics card has failed.
