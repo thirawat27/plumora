@@ -57,7 +57,8 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     preview(ui, here);
     card(ui, here, |ui, here| {
         choice(ui, here, CORNER, &NOTICE_CORNER, CORNERS);
-        number(ui, here, SECONDS, to_say("Urgent ones stay until you close them"), &NOTICE_SECONDS, " s");
+        let unit = here.say(" s");
+        number(ui, here, SECONDS, to_say("Urgent ones stay until you close them"), &NOTICE_SECONDS, &unit);
         switch(ui, here, FULLSCREEN, "", &NOTICE_FULLSCREEN);
     });
     let title = here.say(PROGRAMS);

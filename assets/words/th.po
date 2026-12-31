@@ -2068,3 +2068,6 @@ msgstr "เรื่องด่วนอยู่จนกว่าคุณจ
 
 msgid "A program"
 msgstr "โปรแกรมหนึ่ง"
+
+msgid " s"
+msgstr " วินาที"

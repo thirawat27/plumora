@@ -2068,3 +2068,6 @@ msgstr "يبقى العاجل حتى تغلقه"
 
 msgid "A program"
 msgstr "برنامج"
+
+msgid " s"
+msgstr " ث"
