@@ -59,7 +59,7 @@ pub fn programs(root: &Path) -> Result<PathBuf, String> {
     let folder = made(root).join("programs");
     empty(&folder)?;
     let build = "cargo build --quiet --release --locked --workspace --exclude plumora-dev && \
-                 find /target/release -maxdepth 1 -name 'plumora-*' -type f -executable -exec cp {} /out/ \\;";
+                 find /target/release -maxdepth 1 -name 'plumora*' -type f -executable -exec cp {} /out/ \\;";
     run(cargo(root, oldest).args(["--volume", &format!("{}:/out", folder.display()), &image, "sh", "-c", build]))?;
     Ok(folder)
 }
