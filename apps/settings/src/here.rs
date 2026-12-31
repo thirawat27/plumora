@@ -60,6 +60,10 @@ pub struct Computer {
     /// The layouts of keyboards that there are, and the themes by what they have.
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,
+    /// The fonts, once somebody has seen the page.
+    pub fonts: Option<Vec<String>>,
+    /// Whether programs of GTK can be told how to look.
+    pub has_gsettings: Option<bool>,
     pub monitors: Screens,
     /// What somebody presses keys for now.
     pub keys: Option<Asked>,
@@ -95,6 +99,8 @@ pub struct Computer {
     pub new_printer: Option<[String; 2]>,
     /// The languages that are installed: their names for the system, and for people.
     pub languages: Option<Vec<(String, String)>>,
+    /// The one before somebody has chosen another in the welcome.
+    pub language_before: Option<String>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 

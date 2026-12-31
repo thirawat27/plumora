@@ -2,21 +2,27 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Motion, TextStyle, Ui, Weight, rect, vec2};
-use plumora_look::settings::{ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, ICONS, WALLPAPER};
+use plumora_look::settings::{
+    ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, FONT, GUESTS, ICONS, SIMPLE, WALLPAPER,
+};
 use plumora_look::words::to_say;
 use plumora_look::{accent_colors, button, layout};
 
+use crate::command::is_there;
 use crate::here::Here;
-use crate::rows::{BETWEEN, card, colors, file as file_row, ground, one_of, row, switch, theme};
-use crate::small;
+use crate::rows::{BETWEEN, card, choice, colors, file as file_row, ground, one_of, one_of_names, row, switch, theme};
+use crate::{looks, small};
 
 const LIGHT_NAME: &str = to_say("Light mode");
 const DARK_NAME: &str = to_say("Dark mode");
 const ACCENT_NAME: &str = to_say("Accent color");
 const BLUR_NAME: &str = to_say("See-through panels");
+const SIMPLE_NAME: &str = to_say("Draw less, for slow computers");
 const WALLPAPER_NAME: &str = to_say("Wallpaper");
 const COLOR_NAME: &str = to_say("Color of the wallpaper");
 const ICONS_NAME: &str = to_say("Icons");
+const FONT_NAME: &str = to_say("Font");
+const GUESTS_NAME: &str = to_say("Programs look like the desktop");
 const FILE_NAME: &str = to_say("Picture");
 const DESKTOP_NAME: &str = to_say("Files on the desktop");
 const CLOCK_NAME: &str = to_say("Clock on the desktop");
@@ -26,10 +32,14 @@ pub const FINDS: &[&str] = &[
     DARK_NAME,
     ACCENT_NAME,
     BLUR_NAME,
+    SIMPLE_NAME,
     WALLPAPER_NAME,
     COLOR_NAME,
     FILE_NAME,
     ICONS_NAME,
+    FONT_NAME,
+    GUESTS_NAME,
+    looks::NAME,
     DESKTOP_NAME,
     CLOCK_NAME,
 ];
@@ -42,19 +52,36 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
         accents(ui, here);
         switch(ui, here, BLUR_NAME, to_say("What is behind shines through, blurred"), &BLUR);
+        let names = [to_say("By itself"), to_say("Always"), to_say("Never")];
+        choice(ui, here, SIMPLE_NAME, &SIMPLE, &names);
     });
     card(ui, here, |ui, here| {
         wallpaper(ui, here);
         theme(ui, here, ICONS_NAME, &ICONS, "index.theme", "Plumora");
+        font(ui, here);
+        let note = if *here.computer.has_gsettings.get_or_insert_with(|| is_there("gsettings")) {
+            to_say("Those of GTK, Qt and others get the same colors, font and icons")
+        } else {
+            to_say("Those of GTK need the program gsettings for it, which is not there")
+        };
+        switch(ui, here, GUESTS_NAME, note, &GUESTS);
     });
     card(ui, here, |ui, here| {
         switch(ui, here, DESKTOP_NAME, to_say("Shows what is in the desktop folder"), &DESKTOP_ICONS);
         switch(ui, here, CLOCK_NAME, to_say("Large, with the date"), &DESKTOP_CLOCK);
     });
+    card(ui, here, looks::draw);
+}
+
+fn font(ui: &mut Ui, here: &mut Here) {
+    // It looks through all fonts, so it is asked once.
+    let known = here.computer.fonts.get_or_insert_with(|| ui.ctx.text.families()).clone();
+    let name = here.say(FONT_NAME);
+    one_of_names(ui, here, &name, &FONT, known, FONT.kind.0);
 }
 
 /// Two small desktops to choose from.
-fn modes(ui: &mut Ui, here: &mut Here) {
+pub fn modes(ui: &mut Ui, here: &mut Here) {
     const GAP: f32 = 14.0;
     const AROUND: f32 = 6.0;
     const NAME: f32 = 40.0;
@@ -86,7 +113,7 @@ fn modes(ui: &mut Ui, here: &mut Here) {
     }
 }
 
-fn accents(ui: &mut Ui, here: &mut Here) {
+pub fn accents(ui: &mut Ui, here: &mut Here) {
     let names = [
         to_say("Purple"),
         to_say("Blue"),
@@ -108,7 +135,7 @@ fn accents(ui: &mut Ui, here: &mut Here) {
     });
 }
 
-fn wallpaper(ui: &mut Ui, here: &mut Here) {
+pub fn wallpaper(ui: &mut Ui, here: &mut Here) {
     let now = here.desktop.settings.get(&WALLPAPER);
     let mut place = match now.as_str() {
         "Plumora" => 0,

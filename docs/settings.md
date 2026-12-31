@@ -27,10 +27,13 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.dark` | `false` | Dark or light, for the desktop and the titles of the windows |
 | `look.accent` | `"purple"` | The color of what is chosen, switched on or open: `"purple"`, `"blue"`, `"teal"`, `"green"`, `"orange"`, `"pink"` or `"gray"` |
 | `look.blur` | `true` | Blurs what is behind the bar and the panels. Without it they are solid |
+| `look.simple` | `"auto"` | Draws less, for slow computers: nothing is blurred, and what nobody uses goes sooner. `"auto"` switches it on when movements come too late, and tells you. `"on"` and `"off"` stay as they are |
 | `look.contrast` | `false` | Lines and letters are easier to see |
 | `look.still` | `false` | Everything is at its place at once, and nothing glides there |
 | `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG. As long as that is not there, it is the usual one |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
+| `look.font` | `"Noto Sans"` | The font of everything that the desktop writes |
+| `look.programs` | `true` | Programs of GTK, Qt and others get the colors, the font and the icons of the desktop, see [below](#programs-of-others) |
 | `desktop.icons` | `true` | Shows the files of the desktop folder on the wallpaper, see [below](#icons-on-the-desktop) |
 | `desktop.clock` | `false` | Shows a large clock with the date on the wallpaper |
 | `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
@@ -183,6 +186,28 @@ plan are kept by the services of the computer.
 
 The programs that start with the login are files in `~/.config/autostart`, as on other desktops. Those of the system are in
 `/etc/xdg/autostart`. Turning one of them off puts a file of your own in front of it, and the system stays as it is.
+
+## Programs of others
+
+With `look.programs`, programs that are not from Plumora look like the desktop as far as they can: light or dark, with its
+accent, font, icons and pointer.
+
+- Programs of GTK 3 and GTK 4 get themes of Plumora, one for each accent. For this the session writes into the settings of
+  GNOME with `gsettings`, which comes with GTK. What you had there before is kept in `~/.local/state/plumora/before`, and
+  comes back when you log out.
+- Firefox, Chromium, programs of libadwaita and what runs in Flatpak ask the portal, `xdg-desktop-portal`. Plumora answers
+  there without anything to set up. Programs of libadwaita have a shape of their own, and take only light or dark and the
+  accent.
+- Programs of Qt take their colors from GTK, if the part of Qt for that is installed (`qt6-gtk-platformtheme` or
+  `qt6-gtk3`, on some systems in `qt6-qtbase-gui`). Whoever has set `QT_QPA_PLATFORMTHEME` or `QT_STYLE_OVERRIDE` keeps that.
+  This counts from the next login on.
+
+## The look as a file
+
+`plumora look save my.look` writes how the desktop looks into one file, also the wallpaper, and `plumora look open my.look`
+makes a desktop look like that. The settings can do the same on the page "Personalize". Such a file changes only the look:
+colors, wallpaper, icons, font, pointer, bars, and the gap, the corners and the shadows of windows. Everything else in it
+does not count, so a file from somebody else can do no harm.
 
 ## Icons on the desktop
 

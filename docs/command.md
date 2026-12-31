@@ -9,6 +9,9 @@ plumora setting                     # all of them, and what they can be
 plumora setting look.dark           # only this one
 plumora setting look.dark on        # changes it at once
 plumora setting look.dark usual     # sets it back
+plumora welcome                     # asks again what it asked at the first login
+plumora look save my.look           # writes how the desktop looks into one file, with the wallpaper
+plumora look open my.look           # makes the desktop look like that
 plumora check                       # looks for mistakes in the file
 ```
 

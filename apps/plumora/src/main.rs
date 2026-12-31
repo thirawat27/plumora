@@ -7,6 +7,7 @@ mod daemon;
 mod events;
 mod failure;
 mod leave;
+mod looks;
 mod notices;
 mod programs;
 mod sets;
@@ -30,6 +31,7 @@ plumora <command>
   setting <name>           shows this one
   setting <name> <value>   changes it, and the desktop follows at once. `usual` sets it back
   settings [page]          opens the settings, at this page
+  welcome                  asks again what it asked at the first login: language, keyboard, network and look
   program <name>           starts a program: the name of its .desktop file, or a word such as `browser`
   startup                  shows the programs that start with the login
   startup run              starts them, which the session does by itself
@@ -47,6 +49,8 @@ plumora <command>
   timer stop <number>      ends this one before
   timers                   shows those that run, the next one first
   timers clear             ends them all
+  look save <file>         writes how the desktop looks into one file, with the wallpaper
+  look open <file>         makes the desktop look like that
   sets                     shows the sets of programs that are opened together
   sets open <name>         opens all programs of this one
   sets keep <name> <program>...   makes one, or changes it
@@ -104,6 +108,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["setting", name, value] => setting::change(name, value)?,
         ["settings"] => window("plumora-settings", &[])?,
         ["settings", page] => window("plumora-settings", &[page])?,
+        ["welcome"] => window("plumora-settings", &["--welcome"])?,
         ["tasks"] => window("plumora-tasks", &[])?,
         ["busy"] => busy::list(&mut out, json)?,
         ["program", name] => programs::start(name)?,
@@ -131,6 +136,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["microphone", "off"] => daemon::act(Act::Sound(SoundAct::Hear(Some(false))))?,
         ["next"] => daemon::act(Act::Music(MusicAct::Next))?,
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
+        ["look", "save", file] => looks::save(file)?,
+        ["look", "open", file] => looks::open(file)?,
         ["sets"] => sets::list(&mut out, json)?,
         ["sets", "open", name] => sets::open(name)?,
         ["sets", "keep", name, programs @ ..] => sets::keep(name, programs)?,

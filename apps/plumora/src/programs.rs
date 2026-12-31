@@ -1,9 +1,11 @@
 //! Starting programs.
 
 use std::io::Write;
+use std::process::Command;
 
 use plumora_base::complain;
-use plumora_programs::{Defaults, Folders, Role, Start, installed, startup};
+use plumora_programs::{Defaults, Folders, Role, Start, installed, own_folder, startup};
+use plumora_settings::Settings;
 use serde_json::json;
 
 use crate::failure::Failure;
@@ -29,8 +31,27 @@ pub fn startup_list(out: &mut impl Write, json: bool) -> Result<(), Failure> {
     Ok(())
 }
 
+/// At the first login: nobody has chosen anything, and nobody was asked before.
+fn welcome() {
+    let folder = own_folder(&|name| std::env::var_os(name), "XDG_STATE_HOME", ".local/state");
+    let Some(asked) = folder.map(|folder| folder.join("plumora/welcomed")) else { return };
+    let has_chosen = Settings::place().is_ok_and(|place| place.exists());
+    if asked.exists() || has_chosen {
+        return;
+    }
+    // First, so that nobody is asked at every login when something goes wrong with it.
+    if let Err(error) = plumora_base::write_whole(&asked, b"") {
+        complain!("plumora: {}: {error}", asked.display());
+        return;
+    }
+    if let Err(error) = Command::new(plumora_base::place_of("plumora-settings")).arg("--welcome").spawn() {
+        complain!("plumora: nobody is welcomed: {error}");
+    }
+}
+
 /// One that does not start does not hold up the others.
 pub fn startup_run() {
+    welcome();
     for one in startup(&Folders::of_session(), &[]).into_iter().filter(|one| one.is_on) {
         if let Err(error) = one.program.start(&Start::default()) {
             complain!("plumora: {error}");

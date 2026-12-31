@@ -43,7 +43,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
 }
 
-fn layouts(ui: &mut Ui, here: &mut Here) {
+pub fn layouts(ui: &mut Ui, here: &mut Here) {
     let known = here.computer.layouts.get_or_insert_with(read).clone();
     let mut now = here.desktop.settings.get(&LAYOUTS);
     let before = now.clone();

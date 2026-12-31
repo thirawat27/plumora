@@ -2718,3 +2718,117 @@ msgstr "{processor} من المعالج"
 
 msgid "{size}/s"
 msgstr "{size}/ث"
+
+msgid "Font"
+msgstr "الخط"
+
+msgid "letters typeface text"
+msgstr "حروف نص كتابة خطوط"
+
+msgid "Programs look like the desktop"
+msgstr "البرامج تشبه سطح المكتب"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt سمة مظهر تطبيقات"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "تأخذ برامج GTK وQt وغيرها الألوان والخط والأيقونات نفسها"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "تحتاج برامج GTK إلى البرنامج gsettings، وهو غير موجود"
+
+msgid "The look as a file"
+msgstr "المظهر كملف"
+
+msgid "theme save open share export import"
+msgstr "سمة حفظ فتح مشاركة تصدير استيراد"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "للاحتفاظ به أو لإعطائه لأحد"
+
+msgid "Where the file is"
+msgstr "مكان الملف"
+
+msgid "It is saved"
+msgstr "تم الحفظ"
+
+msgid "The desktop looks like that now"
+msgstr "أصبح سطح المكتب بهذا المظهر"
+
+msgid "That did not work: {reason}"
+msgstr "لم ينجح ذلك: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "رسم أقل للأجهزة البطيئة"
+
+msgid "fast performance old light lag effects"
+msgstr "سرعة أداء قديم خفيف بطء تأثيرات"
+
+msgid "By itself"
+msgstr "تلقائيًا"
+
+msgid "Panels are not see-through any more"
+msgstr "لم تعد اللوحات شفافة"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "هذا الجهاز أسرع هكذا. يمكن التراجع عن ذلك في الإعدادات في صفحة التخصيص."
+
+msgid "Welcome"
+msgstr "مرحبًا"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "اختر لغتك. يمكنك تغيير كل ما هنا لاحقًا في الإعدادات."
+
+msgid "Your keyboard"
+msgstr "لوحة مفاتيحك"
+
+msgid "Add the languages in which you write."
+msgstr "أضف اللغات التي تكتب بها."
+
+msgid "Your network"
+msgstr "شبكتك"
+
+msgid "How this computer gets to the internet."
+msgstr "كيف يتصل هذا الجهاز بالإنترنت."
+
+msgid "Your look"
+msgstr "مظهرك"
+
+msgid "Everything follows at once."
+msgstr "يتغير كل شيء فورًا."
+
+msgid "That is all"
+msgstr "هذا كل شيء"
+
+msgid "A few things that are good to know."
+msgstr "بعض الأشياء التي يحسن معرفتها."
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "يفتح قائمة ابدأ. اكتب للعثور على أي شيء"
+
+msgid "Shows all windows and workspaces"
+msgstr "يعرض كل النوافذ ومساحات العمل"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "ينتقل إلى لغة لوحة المفاتيح التالية"
+
+msgid "Locks the screens"
+msgstr "يقفل الشاشات"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "يفتح لوحة التحكم: الصوت والشبكة والإضاءة"
+
+msgid "Your language counts from the next login on."
+msgstr "تُطبَّق لغتك من تسجيل الدخول التالي."
+
+msgid "Log out now"
+msgstr "تسجيل الخروج الآن"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Begin"
+msgstr "ابدأ"
+
+msgid "Skip all"
+msgstr "تخطي الكل"

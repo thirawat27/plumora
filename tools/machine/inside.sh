@@ -94,6 +94,8 @@ while :; do sleep 0.1; done
 END
 
 # One of the programs that start with the login.
+# Nobody answers the questions of the first login here.
+as_plum sh -c 'mkdir -p ~plum/.local/state/plumora; touch ~plum/.local/state/plumora/welcomed'
 as_plum sh -c 'mkdir -p ~plum/.config/autostart; cat > ~plum/.config/autostart/try.desktop' <<'END'
 [Desktop Entry]
 Type=Application

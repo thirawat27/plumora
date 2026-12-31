@@ -279,8 +279,20 @@ pub fn number(ui: &mut Ui, here: &mut Here, name: &'static str, note: &str, sett
 /// One of the themes in the folders with icons. `part` is the folder or the file that such a theme has.
 pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting<Text>, part: &str, usual: &str) {
     let name = here.say(name);
-    let now = here.desktop.settings.get(setting);
     let known = here.computer.themes.entry(part.to_string()).or_insert_with(|| themes(part)).clone();
+    one_of_names(ui, here, &name, setting, known, usual);
+}
+
+/// One of these names, with the usual one in front.
+pub fn one_of_names(
+    ui: &mut Ui,
+    here: &mut Here,
+    name: &str,
+    setting: &Setting<Text>,
+    known: Vec<String>,
+    usual: &str,
+) {
+    let now = here.desktop.settings.get(setting);
     let mut names = vec![usual.to_string()];
     names.extend(known.into_iter().filter(|known| known != usual));
     let mut place = names.iter().position(|name| *name == now).unwrap_or(usize::MAX);
@@ -288,9 +300,9 @@ pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting
     if usual == "default" {
         said[0] = here.say("That of the system");
     }
-    row(ui, here, &name, "", |ui, here| {
+    row(ui, here, name, "", |ui, here| {
         back(ui, here, setting);
-        if one_of_said(ui, &name, &mut place, &said) {
+        if one_of_said(ui, name, &mut place, &said) {
             here.set_text(setting, &names[place]);
         }
     });

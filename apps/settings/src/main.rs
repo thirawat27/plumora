@@ -12,6 +12,7 @@ mod firewall;
 mod here;
 mod invite;
 mod keys;
+mod looks;
 mod pages;
 mod people;
 mod printers;
@@ -19,15 +20,23 @@ mod rows;
 mod service;
 mod side;
 mod small;
+mod welcome;
 mod window;
 
 use std::process::ExitCode;
 
 use plumora_base::complain;
+use plumora_look::Program;
 use plumora_look::link::{Act, Talk, socket};
+
+/// Not a page, but the questions for somebody who is here for the first time.
+const WELCOME: &str = "--welcome";
 
 fn main() -> ExitCode {
     let page = std::env::args().nth(1).unwrap_or_default();
+    if page == WELCOME {
+        return shown(&mut welcome::Welcome::new());
+    }
     if !page.is_empty() && pages::called(&page).is_none() {
         complain!("plumora-settings: there is no page {page}, only {}", pages::names());
         return ExitCode::from(2);
@@ -37,7 +46,11 @@ fn main() -> ExitCode {
     if talk.is_some_and(|mut talk| talk.act(Act::Page(page.clone())).is_ok()) {
         return ExitCode::SUCCESS;
     }
-    match plumora_look::run(&mut window::Control::new(&page)) {
+    shown(&mut window::Control::new(&page))
+}
+
+fn shown(program: &mut impl Program) -> ExitCode {
+    match plumora_look::run(program) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             complain!("plumora-settings: {error}");

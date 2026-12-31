@@ -2718,3 +2718,117 @@ msgstr "หน่วยประมวลผล {processor}"
 
 msgid "{size}/s"
 msgstr "{size}/วิ"
+
+msgid "Font"
+msgstr "แบบอักษร"
+
+msgid "letters typeface text"
+msgstr "ฟอนต์ ตัวอักษร ตัวหนังสือ font"
+
+msgid "Programs look like the desktop"
+msgstr "โปรแกรมหน้าตาเหมือนเดสก์ท็อป"
+
+msgid "gtk qt theme style apps"
+msgstr "gtk qt ธีม หน้าตา แอป"
+
+msgid "Those of GTK, Qt and others get the same colors, font and icons"
+msgstr "โปรแกรม GTK, Qt และอื่น ๆ ได้สี แบบอักษร และไอคอนเดียวกัน"
+
+msgid "Those of GTK need the program gsettings for it, which is not there"
+msgstr "โปรแกรม GTK ต้องใช้โปรแกรม gsettings ซึ่งไม่มีในเครื่องนี้"
+
+msgid "The look as a file"
+msgstr "หน้าตาเป็นไฟล์เดียว"
+
+msgid "theme save open share export import"
+msgstr "ธีม บันทึก เปิด แบ่งปัน ส่งออก นำเข้า"
+
+msgid "To keep it, or to give it to somebody"
+msgstr "เก็บไว้ใช้ หรือส่งให้คนอื่น"
+
+msgid "Where the file is"
+msgstr "ที่อยู่ของไฟล์"
+
+msgid "It is saved"
+msgstr "บันทึกแล้ว"
+
+msgid "The desktop looks like that now"
+msgstr "เดสก์ท็อปเปลี่ยนตามแล้ว"
+
+msgid "That did not work: {reason}"
+msgstr "ทำไม่สำเร็จ: {reason}"
+
+msgid "Draw less, for slow computers"
+msgstr "วาดน้อยลง สำหรับเครื่องช้า"
+
+msgid "fast performance old light lag effects"
+msgstr "เร็ว ลื่น เครื่องเก่า กระตุก โหมดเบา เอฟเฟกต์"
+
+msgid "By itself"
+msgstr "อัตโนมัติ"
+
+msgid "Panels are not see-through any more"
+msgstr "แผงไม่โปร่งใสแล้ว"
+
+msgid "This computer is faster like that. The settings can undo it on the page Personalize."
+msgstr "เครื่องนี้ลื่นขึ้นแบบนี้ เปลี่ยนกลับได้ในการตั้งค่า หน้าปรับแต่ง"
+
+msgid "Welcome"
+msgstr "ยินดีต้อนรับ"
+
+msgid "Choose your language. You can change everything here later in the settings."
+msgstr "เลือกภาษาของคุณ ทุกอย่างในนี้เปลี่ยนภายหลังได้ในการตั้งค่า"
+
+msgid "Your keyboard"
+msgstr "แป้นพิมพ์ของคุณ"
+
+msgid "Add the languages in which you write."
+msgstr "เพิ่มภาษาที่คุณใช้พิมพ์"
+
+msgid "Your network"
+msgstr "เครือข่ายของคุณ"
+
+msgid "How this computer gets to the internet."
+msgstr "ให้เครื่องนี้ต่ออินเทอร์เน็ตทางไหน"
+
+msgid "Your look"
+msgstr "หน้าตาที่คุณชอบ"
+
+msgid "Everything follows at once."
+msgstr "ทุกอย่างเปลี่ยนตามทันที"
+
+msgid "That is all"
+msgstr "เสร็จแล้ว"
+
+msgid "A few things that are good to know."
+msgstr "เรื่องเล็ก ๆ ที่ควรรู้"
+
+msgid "Opens the start menu. Type to find anything"
+msgstr "เปิดเมนูเริ่ม พิมพ์เพื่อค้นหาอะไรก็ได้"
+
+msgid "Shows all windows and workspaces"
+msgstr "แสดงหน้าต่างและพื้นที่ทำงานทั้งหมด"
+
+msgid "Goes to the next language of the keyboard"
+msgstr "สลับภาษาของแป้นพิมพ์"
+
+msgid "Locks the screens"
+msgstr "ล็อกจอ"
+
+msgid "Opens the control panel: sound, network, light"
+msgstr "เปิดแผงควบคุม: เสียง เครือข่าย ความสว่าง"
+
+msgid "Your language counts from the next login on."
+msgstr "ภาษาที่เลือกมีผลเมื่อล็อกอินครั้งถัดไป"
+
+msgid "Log out now"
+msgstr "ออกจากระบบตอนนี้"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Begin"
+msgstr "เริ่มใช้งาน"
+
+msgid "Skip all"
+msgstr "ข้ามทั้งหมด"

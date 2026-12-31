@@ -32,6 +32,8 @@ alpine) apk add --no-cache coreutils findutils procps-ng ;;
 esac; } > /tmp/log 2>&1 || fail "it cannot be made ready"
 
 mkdir -m 700 /tmp/given $HOME $XDG_RUNTIME_DIR
+# Nobody answers the questions of the first login here.
+mkdir -p "$HOME/.local/state/plumora"; touch "$HOME/.local/state/plumora/welcomed"
 loader=/lib64/ld-linux-x86-64.so.2
 [ "$ID" != alpine ] || loader=/lib/ld-musl-x86_64.so.1
 everything() {
