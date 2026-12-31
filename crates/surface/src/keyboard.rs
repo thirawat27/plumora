@@ -191,7 +191,7 @@ impl Keyboard {
         let (key, _) = self.held.filter(|(_, due)| *due <= now)?;
         // What was missed while the program was busy does not come all at once.
         self.held = self.pace.map(|(_, step)| (key, now + step));
-        Some((self.on?, self.layout.as_ref()?.pressed(key)))
+        Some((self.on?, self.layout.as_ref()?.again(key)))
     }
 }
 
@@ -210,8 +210,19 @@ impl Layout {
         Some(Self { now: xkb::State::new(&keys), keys })
     }
 
+    /// Enter and Escape do not. What they open or close may bring something else to the same place, and that would hear
+    /// them as well while somebody only holds the key for a moment too long.
     fn comes_again(&self, key: u32) -> bool {
-        self.keys.key_repeats(code(key))
+        let is = key_of(self.now.key_get_one_sym(code(key)));
+        self.keys.key_repeats(code(key)) && !matches!(is, Some(Key::Enter | Key::Escape))
+    }
+
+    /// The same while it is held. A space is written again, but it does not press a button again.
+    fn again(&self, key: u32) -> KeyEvent {
+        match self.pressed(key) {
+            KeyEvent::Pressed { key: Some(Key::Char(' ')), text } => KeyEvent::Pressed { key: None, text },
+            other => other,
+        }
     }
 
     fn is_logo(&self, key: u32) -> bool {
@@ -324,6 +335,18 @@ mod tests {
         // The news of it comes before the answer.
         keyboard.told(key(KeyState::Released), |_| None);
         assert!(keyboard.again(later).is_none() && keyboard.due().is_none());
+    }
+
+    #[test]
+    fn what_chooses_something_does_it_once() {
+        const SPACE: u32 = 57;
+        let keys = layout("us");
+        let [escape, enter, a, _, down] = KEYS;
+        assert!(!keys.comes_again(enter) && !keys.comes_again(escape));
+        assert!([a, down, SPACE].into_iter().all(|key| keys.comes_again(key)));
+        assert_eq!(keys.pressed(SPACE), KeyEvent::Pressed { key: Some(Key::Char(' ')), text: Some(' ') });
+        assert_eq!(keys.again(SPACE), KeyEvent::Pressed { key: None, text: Some(' ') });
+        assert_eq!(keys.again(down), keys.pressed(down));
     }
 
     #[test]
