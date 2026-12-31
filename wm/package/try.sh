@@ -49,7 +49,8 @@ open_window() {
 }
 
 if [ -e /dev/dri/renderD128 ]; then
-    WLR_RENDERER_ALLOW_SOFTWARE=1 LIBGL_ALWAYS_SOFTWARE=1 open_window luminus
+    # The Mesa of Debian 13 refuses LIBGL_ALWAYS_SOFTWARE with a card.
+    WLR_RENDERER_ALLOW_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=kms_swrast open_window luminus
     rm -r /dev/dri
 else
     echo "There is no graphics card, so only luminus-plain is tried." >&2

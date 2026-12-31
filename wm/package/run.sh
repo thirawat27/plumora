@@ -6,7 +6,7 @@
 #   run.sh <distribution> try <folder>       installs it in a clean system and opens a window in it
 # The distributions are debian, ubuntu, fedora and arch. The libraries that Luminus brings along are kept in a volume of
 # Docker, or in the folder that LUMINUS_LIBRARIES names. LUMINUS_CARD names the graphics card where this script cannot see
-# it, such as /dev/dri for Docker on Windows, and LUMINUS_DOCKER has more words for `docker run`, such as
+# it, such as /dev/dri/card0 for Docker on Windows, and LUMINUS_DOCKER has more words for `docker run`, such as
 # "--memory 3g --cpuset-cpus 0-3" for a computer that has other work. The project is only read.
 set -eu
 usage() { sed -n '2,/^set/s/^# \{0,1\}//p' "$0" >&2; exit 2; }
@@ -30,12 +30,16 @@ root=$(where "$here/..") inside=/work
 [ -d "$root/protocol" ] || { inside=/work/${root##*/}; root=$(where "$root/.."); }
 libraries=${LUMINUS_LIBRARIES:-luminus-libraries-$name}
 card=${LUMINUS_CARD:-}
-[ -n "$card" ] || [ ! -e /dev/dri ] || card=/dev/dri
+if [ -z "$card" ] && [ -e /dev/dri/renderD128 ]; then
+    for card in /sys/class/drm/renderD128/device/drm/card*; do card=/dev/dri/${card##*/}; done
+fi
+# Drawing without a real card asks for memory in a way that only the file `card` allows, so it is there as both.
+card=${card:+--device $card --device $card:/dev/dri/renderD128}
 
 # The screens of the tests lie in shared memory, and the 64 MB that Docker gives are too few for all at once.
 start() {
     # shellcheck disable=SC2086
-    docker run --rm --init --shm-size 1g ${card:+--device $card} ${LUMINUS_DOCKER:-} --volume "$root:/work:ro" "$@"
+    docker run --rm --init --shm-size 1g $card ${LUMINUS_DOCKER:-} --volume "$root:/work:ro" "$@"
 }
 built() {
     log=$(mktemp)

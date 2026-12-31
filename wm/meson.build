@@ -228,7 +228,8 @@ foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'deeds', 'de
 	if card
 		software = {
 			'WLR_RENDERER_ALLOW_SOFTWARE': '1',
-			'LIBGL_ALWAYS_SOFTWARE': '1',
+			# The Mesa of Debian 13 refuses LIBGL_ALWAYS_SOFTWARE with a card.
+			'MESA_LOADER_DRIVER_OVERRIDE': 'kms_swrast',
 			'LSAN_OPTIONS': 'suppressions=@0@:print_suppressions=0'.format(files('tests/leaks')[0].full_path()),
 		}
 		test(name, program, args: wms['luminus'], env: software, timeout: 60)

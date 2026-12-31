@@ -19,8 +19,6 @@ concurrency:
 env:
   # The libraries that Luminus brings along, built once for each distribution.
   LUMINUS_LIBRARIES: ${{ github.workspace }}/.libraries
-  # Without it half of the tests would not run, so it has to be there.
-  LUMINUS_CARD: /dev/dri
 
 jobs:
   # What fails within a few minutes: the rules of the code, the examples, and documents that say something else than

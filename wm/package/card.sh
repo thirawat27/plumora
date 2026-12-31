@@ -12,4 +12,5 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
     sleep 1
 done
 sudo chmod a+rw /dev/dri/*[0-9]
-ls -l /dev/dri
+# Without it half of the tests would not run and nobody would know.
+ls -l /dev/dri/renderD128
