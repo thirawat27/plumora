@@ -109,7 +109,10 @@ fn tests_and_names_that_are_no_modules_do_not_count() {
         &[
             ("apps/bar/Cargo.toml", PLAIN),
             ("apps/bar/src/main.rs", "mod a; mod b; fn main() { a::go(); b::go(); }"),
-            ("apps/bar/src/a.rs", "pub fn go() { x.b(); X::b::<u8>(); } #[cfg(test)] mod tests { use crate::b; }"),
+            (
+                "apps/bar/src/a.rs",
+                "pub(crate) fn go() { x.b(); X::b::<u8>(); } #[cfg(test)] mod tests { use crate::b; }",
+            ),
             ("apps/bar/src/b.rs", "use crate::a; mod inner { use super::go; } pub fn go() { a::go() }"),
         ],
     );

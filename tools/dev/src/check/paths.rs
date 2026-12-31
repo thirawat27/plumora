@@ -30,6 +30,10 @@ impl Reader<'_> {
                 at += 3;
                 continue;
             }
+            if is_reach(&signs[at..]) {
+                at += 2;
+                continue;
+            }
             match &signs[at] {
                 TokenTree::Group(group) => self.read(group.stream(), module, inside),
                 TokenTree::Ident(_) if !goes_on(&signs, at) => at = self.path(&signs, at, module, inside, Vec::new()),
@@ -129,6 +133,19 @@ fn goes_on(signs: &[TokenTree], at: usize) -> bool {
 fn is_for_tests(signs: &[TokenTree]) -> bool {
     let [TokenTree::Punct(hash), TokenTree::Group(group), ..] = signs else { return false };
     hash.as_char() == '#' && group.stream().to_string().replace(' ', "") == "cfg(test)"
+}
+
+/// `pub(crate)`, `pub(super)` or `pub(in path)`: who may use something, and nothing that is used here.
+fn is_reach(signs: &[TokenTree]) -> bool {
+    let [TokenTree::Ident(word), TokenTree::Group(group), ..] = signs else { return false };
+    let inner: Vec<String> = group.stream().into_iter().map(|sign| sign.to_string()).collect();
+    let is_place = |word: &str| matches!(word, "crate" | "self" | "super");
+    let is_reach = match inner.as_slice() {
+        [only] => is_place(only),
+        [first, ..] => first == "in",
+        [] => false,
+    };
+    word == "pub" && group.delimiter() == Delimiter::Parenthesis && is_reach
 }
 
 /// The place after the item that starts at `at`: it ends with `;` or with its body.
