@@ -2146,3 +2146,33 @@ msgstr "ไม่เขียนลงดิสก์ และไม่เก�
 
 msgid "clipboard history paste"
 msgstr "คลิปบอร์ด ประวัติ วาง คัดลอก"
+
+msgid "Run a command"
+msgstr "เรียกใช้คำสั่ง"
+
+msgid "Type a command"
+msgstr "พิมพ์คำสั่ง"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter เพื่อเรียกใช้ Tab เพื่อเรียกใช้ในเทอร์มินัล"
+
+msgid "Search what you have copied"
+msgstr "ค้นหาสิ่งที่คัดลอกไว้"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter เพื่อหยิบมาวางอีกครั้ง Delete เพื่อลบออก"
+
+msgid "Nothing is copied yet"
+msgstr "ยังไม่มีอะไรที่คัดลอกไว้"
+
+msgid "There is no such command"
+msgstr "ไม่มีคำสั่งนี้"
+
+msgid "{} letters"
+msgstr "{} ตัวอักษร"
+
+msgid "A password"
+msgstr "รหัสผ่าน"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "ไม่ได้เก็บไว้ เพื่อไม่ให้ใครมาพบที่นี่"

@@ -59,7 +59,9 @@ pub const SYSTEM: &[Usual] = &[
     usual("", "zoom in", to_say("Show a part of the screen larger")),
     usual("", "zoom out", to_say("Less large")),
     usual("print", "picture", to_say("Picture of the screen")),
-    usual("", "ask leave", to_say("Log out or shut down")),
+    usual("alt+f2", "ask run", to_say("Run a command")),
+    usual("super+v", "ask clips", to_say("What you have copied")),
+    usual("ctrl+alt+delete", "ask leave", to_say("Log out or shut down")),
 ];
 
 /// The name of a usual key that this page does not list, but that does something as well.

@@ -2146,3 +2146,33 @@ msgstr "لا يُكتب على القرص، ودون كلمات المرور"
 
 msgid "clipboard history paste"
 msgstr "الحافظة سجل لصق نسخ"
+
+msgid "Run a command"
+msgstr "تشغيل أمر"
+
+msgid "Type a command"
+msgstr "اكتب أمرًا"
+
+msgid "Enter runs it, and Tab runs it in a terminal"
+msgstr "Enter للتشغيل، وTab للتشغيل في الطرفية"
+
+msgid "Search what you have copied"
+msgstr "ابحث فيما نسخته"
+
+msgid "Enter takes it again, to paste it. Delete forgets it"
+msgstr "Enter لأخذه مجددًا ولصقه، وDelete لنسيانه"
+
+msgid "Nothing is copied yet"
+msgstr "لم يُنسخ شيء بعد"
+
+msgid "There is no such command"
+msgstr "لا يوجد أمر كهذا"
+
+msgid "{} letters"
+msgstr "{} حرفًا"
+
+msgid "A password"
+msgstr "كلمة مرور"
+
+msgid "It is not kept, so that nobody finds it here"
+msgstr "لم تُحفظ حتى لا يجدها أحد هنا"

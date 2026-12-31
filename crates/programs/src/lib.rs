@@ -2,6 +2,7 @@
 
 mod changes;
 mod choose;
+mod command;
 mod edit;
 mod entry;
 mod exec;
@@ -19,6 +20,7 @@ mod window;
 
 pub use changes::Changes;
 pub use choose::{choose, choose_kind};
+pub use command::{can_run, commands, run_line};
 pub use edit::Edit;
 pub use exec::Target;
 pub use files::text_of;

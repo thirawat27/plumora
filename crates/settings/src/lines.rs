@@ -39,10 +39,17 @@ static SAME: [(&dyn Named, &str); 27] = [
     (&REMEMBER, "remember"),
 ];
 
-/// Its file: the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
+/// Keys that the window manager does not have on its own.
+const KEYS_OF_OURS: [(&str, &str); 3] =
+    [("alt+f2", "ask run"), ("super+v", "ask clips"), ("ctrl+alt+delete", "ask leave")];
+
+/// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
 /// What nobody has chosen here is left to those lines.
 fn text(settings: &Settings, own: &str) -> String {
     let mut text = String::from("# Written by Plumora from its settings. A change in here does not stay.\n");
+    for (keys, does) in KEYS_OF_OURS {
+        text.push_str(&format!("key {keys} = {does}\n"));
+    }
     text.push_str(own);
     text.push('\n');
     let mut line = |name: &str, value: &str| {
@@ -160,7 +167,8 @@ mod tests {
             settings.set_typed(name, word).unwrap();
         }
         let text = text(&settings, "gap = 3");
-        let lines: Vec<&str> = text.lines().skip(2).collect();
+        let lines: Vec<&str> = text.lines().skip_while(|line| *line != "gap = 3").skip(1).collect();
+        assert!(text.contains("\nkey alt+f2 = ask run\n"));
         assert_eq!(
             lines,
             [

@@ -15,6 +15,7 @@ mod leaving;
 mod menus;
 mod pages;
 mod pictures;
+mod quick;
 mod used;
 mod view;
 
