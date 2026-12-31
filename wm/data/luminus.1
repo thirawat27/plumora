@@ -1,0 +1,509 @@
+.TH LUMINUS 1 "" "Luminus 1.0.0-alpha.0" "Luminus"
+.SH NAME
+luminus, luminus\-plain \- a Wayland window manager that is easy to set up
+.SH SYNOPSIS
+.B luminus
+.RB [ \-\-config
+.IR file ]
+.RB [ \-\-ready
+.IR number ]
+.RB [ \-\-trusted
+.IR number ]
+.RB [ \-\-trust\-all ]
+.br
+.B luminus check
+.RI [ file ]
+.br
+.B luminus actions
+.br
+.B luminus example
+.br
+.B luminus do
+.I actions
+.br
+.B luminus get windows\fR|\fBscreens
+.br
+.B luminus watch
+.br
+.B luminus \-\-help
+.SH EXAMPLES
+.TP
+.B luminus
+Starts from a console, or in a window of another Wayland desktop.
+.TP
+.B luminus do workspace 2, maximize
+Goes to the second workspace and fills the screen with the window that is used there.
+.TP
+.B luminus get windows | jq \-r \(aq.[].title\(aq
+Lists the titles of all windows.
+.SH DESCRIPTION
+Luminus shows windows, moves them, and gives them the keyboard.
+It brings no bar and no wallpaper: other programs do that.
+Its settings are in one file, which counts as soon as it is saved. See
+.BR luminus.conf (5).
+.PP
+.B luminus
+draws with the graphics card, with blur, shadows and round corners.
+.B luminus\-plain
+needs none, and has no blur and no shadows.
+When
+.B luminus
+cannot draw on this computer it goes on as
+.BR luminus\-plain .
+.SH COMMANDS
+All but
+.B check\fR, \fBactions
+and
+.B example
+talk to the Luminus in which they are started.
+.TP
+.BR check " [" \fIfile\fR ]
+Says what is wrong with the settings, with the number of each line.
+.TP
+.B actions
+Lists everything that a key can do.
+.TP
+.B example
+Shows a file with all settings and all usual keys.
+.TP
+.BI do " actions"
+Does one or more actions now, with commas between them.
+.TP
+.B get windows
+Tells of all windows as a line of JSON. The one that was used last comes first.
+.TP
+.B get screens
+Tells of the screens and their workspaces.
+.TP
+.B watch
+Tells first how all is, and then goes on with a line of JSON for each thing that changes.
+.SH OPTIONS
+.TP
+.BI \-\-config " file"
+Has other settings.
+.B none
+is no file.
+.TP
+.BI \-\-ready " number"
+Writes what programs need in WAYLAND_DISPLAY and in DISPLAY to this open file, each in a line, once they may come.
+.TP
+.BI \-\-trusted " number"
+The socket through which the programs of a desktop come, each as an open file.
+Then there is no file of settings unless
+.B \-\-config
+names one, and
+.BR do ", " get " and " watch
+do not work.
+.TP
+.B \-\-trust\-all
+Lets every program type, click and look at the screen. This is only for tests.
+.SH ACTIONS
+They are the same for keys, for rules and for
+.BR "luminus do" .
+Those with [on|off] change to the other state when nothing stands behind them. A # stands for a number from 1 on.
+.\" man-actions: written by tests/documents.sh
+.TP
+\fBwindows next\fR
+Choose a window as long as the key beside it is held, such as Alt.
+.TP
+\fBwindows previous\fR
+The same backwards.
+.TP
+\fBwindows same next\fR
+Choose among the windows of the same program.
+.TP
+\fBwindows same previous\fR
+The same backwards.
+.TP
+\fBwindows all next\fR
+Choose among the windows of all workspaces.
+.TP
+\fBwindows all previous\fR
+The same backwards.
+.TP
+\fBwindows here next\fR
+Choose among those of this screen.
+.TP
+\fBwindows here previous\fR
+The same backwards.
+.TP
+\fBclose\fR
+Close the window.
+.TP
+\fBkill\fR
+End the program of the window at once. What is not saved is lost.
+.TP
+\fBmenu\fR
+Show the menu of the window.
+.TP
+\fBmove\fR
+Move the window with the arrows. Enter keeps it, Escape takes it back.
+.TP
+\fBresize\fR
+Change the size of the window with the arrows.
+.TP
+\fBshow\-desktop\fR
+Put all windows away, or bring them back.
+.TP
+\fBon\-top [on|off]\fR
+Keep the window in front of all others, or no longer.
+.TP
+\fBon\-bottom [on|off]\fR
+Keep the window behind all others, or no longer.
+.TP
+\fBraise\fR
+Put the window in front of the others, until another one is used.
+.TP
+\fBlower\fR
+Put it behind the others. It keeps the keyboard.
+.TP
+\fBeverywhere [on|off]\fR
+Show the window on every workspace, or no longer.
+.TP
+\fBroll\fR
+Show only the title of the window.
+.TP
+\fBunroll\fR
+Show all of the window again.
+.TP
+\fBsnap left\fR
+Put the window on the left half of the screen.
+.TP
+\fBsnap right\fR
+On the right half.
+.TP
+\fBsnap up\fR
+On the upper half, or the whole screen.
+.TP
+\fBsnap down\fR
+On the lower half, or back to where it was.
+.TP
+\fBfill\fR
+Put the window on a half or a quarter of the screen, such as "fill left" or "fill up\-right".
+.TP
+\fBback\fR
+Take the window back to where it was before it filled something.
+.TP
+\fBgo\fR
+Move the window up to the next edge, such as "go left", past all windows with "go left far", or by "go left 50" points or "go up 10%" of the screen.
+.TP
+\fBgrow\fR
+Move one side of the window out to the next edge, such as "grow left", or by "grow down 50".
+.TP
+\fBshrink\fR
+Move one side of the window in, such as "shrink left" or "shrink down 10%".
+.TP
+\fBfit\fR
+Make a window that is larger than the screen fit on it.
+.TP
+\fBarrange next\fR
+Let the windows of the workspace arrange themselves in another way, or not at all.
+.TP
+\fBfloat [on|off]\fR
+Let the window go free, or arrange it again.
+.TP
+\fBwiden\fR
+Give the window another width among those that arrange themselves.
+.TP
+\fBjoin\fR
+Put the window into the column beside it, or take it out.
+.TP
+\fBlook left\fR
+Use the window to the left of this one.
+.TP
+\fBlook right\fR
+To the right.
+.TP
+\fBlook up\fR
+Above.
+.TP
+\fBlook down\fR
+Below.
+.TP
+\fBlook next\fR
+Use the window that has waited longest, so that all have their turn.
+.TP
+\fBlook previous\fR
+The one that was used before.
+.TP
+\fBlook pointer\fR
+The one below the pointer.
+.TP
+\fBlook nowhere\fR
+No window, so that none gets what is typed.
+.TP
+\fBaside show\fR
+Call the windows that were put aside, or send them away.
+.TP
+\fBaside [on|off]\fR
+Put the window aside, or take it back.
+.TP
+\fBtabs\fR
+Put the window into the tabs of the one behind it, or take it out.
+.TP
+\fBtab next\fR
+Go to the next tab.
+.TP
+\fBtab previous\fR
+To the one before.
+.TP
+\fBtab take next\fR
+Move the tab to the right.
+.TP
+\fBtab take previous\fR
+To the left.
+.TP
+\fBworkspace previous\fR
+Go to the workspace on the left.
+.TP
+\fBworkspace next\fR
+To the one on the right.
+.TP
+\fBworkspace take previous\fR
+Take the window along to the workspace on the left.
+.TP
+\fBworkspace take next\fR
+To the one on the right.
+.TP
+\fBworkspace previous used\fR
+Go to the next one on the left that has windows.
+.TP
+\fBworkspace next used\fR
+On the right.
+.TP
+\fBworkspace last\fR
+Go back to the workspace that was shown before.
+.TP
+\fBworkspace take last\fR
+Take the window along there.
+.TP
+\fBworkspace send previous\fR
+Send the window to the workspace on the left, and stay here.
+.TP
+\fBworkspace send next\fR
+To the one on the right.
+.TP
+\fBworkspace send last\fR
+To the one that was shown before.
+.TP
+\fBworkspace add\fR
+Make another workspace.
+.TP
+\fBworkspace remove\fR
+Remove the workspace. Its windows go to the one before it.
+.TP
+\fBscreen next\fR
+Go to the next screen.
+.TP
+\fBscreen take next\fR
+Take the window to the next screen.
+.TP
+\fBscreen swap\fR
+Swap the windows of two screens.
+.TP
+\fBscreen take previous\fR
+Take the window to the screen before.
+.TP
+\fBscreen go\fR
+Go to the screen "left", "right", "up" or "down" from here, or "screen go HDMI\-A\-1".
+.TP
+\fBscreen take\fR
+Take the window there, such as "screen take right".
+.TP
+\fBscreen add\fR
+Add a screen that only programs see, to send its picture away, such as "screen add 1280x720".
+.TP
+\fBscreen remove\fR
+Remove the one that was added last.
+.TP
+\fBstage\fR
+Make the screen a stage for others to look at, or no longer.
+.TP
+\fBstage hold\fR
+Hold the picture of the stage still, or no longer.
+.TP
+\fBmaximize [on|off]\fR
+Let the window fill the screen, or not.
+.TP
+\fBmaximize across [on|off]\fR
+Only from the left to the right, or not.
+.TP
+\fBmaximize down [on|off]\fR
+Only from the top to the bottom, or not.
+.TP
+\fBfullscreen [on|off]\fR
+Without the bars and its title, or not.
+.TP
+\fBhide [on|off]\fR
+Put the window away.
+.TP
+\fBtitle [on|off]\fR
+Let the window have a title, or none.
+.TP
+\fBfixed [on|off]\fR
+Let neither the pointer nor a bar move the window, or no longer.
+.TP
+\fBwishes [on|off]\fR
+Let the program itself bring the window to the front or move it, or not.
+.TP
+\fBlisted [on|off]\fR
+Let bars show the window, or not.
+.TP
+\fBchoosable [on|off]\fR
+Let Alt+Tab come to the window, or not.
+.TP
+\fBall\-keys [on|off]\fR
+Give all keys to the window, such as one with another computer in it, except for the key of this.
+.TP
+\fBpointer hide\fR
+Hide the pointer until it moves.
+.TP
+\fBpointer scroll [on|off]\fR
+Let the mouse scroll in place of moving the pointer, or not.
+.TP
+\fBpointer\fR
+Put the pointer into the middle with "pointer window" or "pointer screen", or somewhere else in it, such as "pointer window 100% 0%" or "pointer screen 10 \-10".
+.TP
+\fBzoom in\fR
+Show what is near the pointer larger.
+.TP
+\fBzoom out\fR
+Less large, and in the end as usual.
+.TP
+\fBzoom [on|off]\fR
+As large as the last time, or as usual.
+.TP
+\fBif\fR
+Do something when the window is so: "if maximized then back else fill left".
+.TP
+\fBeach\fR
+Do something with all windows that are so: "each program foot and not used do hide". Behind "else" is what to do when there are none.
+.TP
+\fBuse\fR
+Go to a window of this program. "use firefox else run firefox" starts it when there is none.
+.TP
+\fBcenter\fR
+Put the window into the middle of the screen.
+.TP
+\fBsize\fR
+Give the window a size, such as "size 800x600" or "size 50%x100%".
+.TP
+\fBplace\fR
+Put the window there, such as "place 0 0" or "place 100% 50%", below the pointer with "place pointer", where it covers the least with "place free", or "place usual" as a new one.
+.TP
+\fBworkspace #\fR
+Go to the workspace with this number.
+.TP
+\fBworkspace take #\fR
+Take the window along to the workspace with this number.
+.TP
+\fBworkspace send #\fR
+Send the window to this workspace, and stay here.
+.TP
+\fBlayout next\fR
+Type with the next layout of the keyboard.
+.TP
+\fBlayout previous\fR
+With the one before.
+.TP
+\fBterminal\fR
+Open a terminal: that of $TERMINAL, or the first one that is installed.
+.TP
+\fBlauncher\fR
+Open a list of all programs.
+.TP
+\fBpicture\fR
+Keep a picture of the screen in the folder Pictures. This needs grim.
+.TP
+\fBvolume up\fR
+Make it louder.
+.TP
+\fBvolume down\fR
+Less loud.
+.TP
+\fBvolume mute\fR
+Turn the sound off or on.
+.TP
+\fBmicrophone mute\fR
+The microphone off or on.
+.TP
+\fBbrightness up\fR
+Make the screen brighter.
+.TP
+\fBbrightness down\fR
+Less bright.
+.TP
+\fBplay\fR
+Let the music play, or pause.
+.TP
+\fBplay next\fR
+Play what comes next.
+.TP
+\fBplay previous\fR
+Or what was before.
+.TP
+\fBrun\fR
+Start a program: everything to the end of the line belongs to it.
+.TP
+\fBask\fR
+Ask the programs of the desktop for something that they know, such as Plumora.
+.TP
+\fBreload\fR
+Read the settings again, which also happens whenever they are saved.
+.TP
+\fBend\fR
+End Luminus and all programs in it.
+.TP
+\fBnone\fR
+Nothing: this takes a usual key away.
+.\" end
+.PP
+.B if
+and
+.B each
+ask what a window is like, with
+.BR not ,
+.B and
+and
+.BR or :
+.PP
+.\" man-asked: written by tests/documents.sh
+window, maximized, maximized across, maximized down, fullscreen, filling up\-left, hidden, rolled, on\-top, on\-bottom, everywhere, aside, arranged, dialog, titled, used, seen, alone, program fire*, title *mail*, workspace 2, screen HDMI\-A\-1
+.\" end
+.SH EXIT STATUS
+.TP
+.B 0
+All went well.
+.TP
+.B 1
+Something is wrong, or there is no Luminus to ask.
+.TP
+.B 2
+Nobody understands these words.
+.TP
+.B 3
+It was started by a desktop, and cannot draw on this computer.
+.SH ENVIRONMENT
+.TP
+.B LUMINUS_SOCKET
+Where
+.BR do ", " get " and " watch
+ask. Luminus sets it for the programs in it.
+.TP
+.B XDG_CONFIG_HOME
+The folder with the folder of the settings, when it is not
+.IR ~/.config .
+.TP
+.B TERMINAL
+The terminal that the action
+.B terminal
+opens.
+.SH FILES
+.TP
+.I ~/.config/luminus/luminus.conf
+The settings. Luminus writes one with everything in it when there is none.
+.SH SEE ALSO
+.BR luminus.conf (5)
+.PP
+.I /usr/share/doc/luminus
+has more pages and examples.

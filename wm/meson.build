@@ -35,10 +35,12 @@ scanner = find_program(dependency('wayland-scanner', native: true).get_variable(
 # Some headers of wlroots need these.
 server_code = []
 background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
-shell = files('../protocol/luminus-shell-v1.xml')
-trial = files('../protocol/luminus-trial-v1.xml')
-power = files('../protocol/wlr-output-power-management-unstable-v1.xml')
-foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), power, background_effect, shell, trial]
+# It lies beside this folder as long as Luminus is a part of the repository of the desktop Plumora.
+protocol = import('fs').is_dir('protocol') ? 'protocol' : '../protocol'
+shell = files(protocol / 'luminus-shell-v1.xml')
+trial = files(protocol / 'luminus-trial-v1.xml')
+power = files(protocol / 'wlr-output-power-management-unstable-v1.xml')
+foreach file : [files(protocol / 'wlr-layer-shell-unstable-v1.xml'), power, background_effect, shell, trial]
 	server_code += custom_target(
 		input: file,
 		output: '@BASENAME@-protocol.h',
@@ -137,6 +139,12 @@ sources = files(
 place = get_option('session') ? get_option('bindir') : get_option('libexecdir') / 'plumora'
 if get_option('session')
 	install_data('data/luminus.desktop', install_dir: get_option('datadir') / 'wayland-sessions')
+	install_man('data/luminus.1', 'data/luminus.conf.5')
+	pages = get_option('datadir') / 'doc/luminus'
+	install_data('README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE', install_dir: pages)
+	foreach folder : ['docs', 'examples']
+		install_subdir(folder, install_dir: pages, install_mode: ['rw-r--r--', 'root', 'root'])
+	endforeach
 endif
 
 # One draws with OpenGL and has blur, round corners and shadows. The plain one is for computers that cannot do that.
@@ -173,12 +181,12 @@ protocols = {
 	'xdg-activation-v1': wayland_protocols / 'staging/xdg-activation/xdg-activation-v1.xml',
 	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
 	'idle-inhibit-unstable-v1': wayland_protocols / 'unstable/idle-inhibit/idle-inhibit-unstable-v1.xml',
-	'virtual-keyboard-unstable-v1': files('../protocol/virtual-keyboard-unstable-v1.xml'),
-	'wlr-foreign-toplevel-management-unstable-v1': files('../protocol/wlr-foreign-toplevel-management-unstable-v1.xml'),
-	'wlr-layer-shell-unstable-v1': files('../protocol/wlr-layer-shell-unstable-v1.xml'),
-	'wlr-output-management-unstable-v1': files('../protocol/wlr-output-management-unstable-v1.xml'),
+	'virtual-keyboard-unstable-v1': files(protocol / 'virtual-keyboard-unstable-v1.xml'),
+	'wlr-foreign-toplevel-management-unstable-v1': files(protocol / 'wlr-foreign-toplevel-management-unstable-v1.xml'),
+	'wlr-layer-shell-unstable-v1': files(protocol / 'wlr-layer-shell-unstable-v1.xml'),
+	'wlr-output-management-unstable-v1': files(protocol / 'wlr-output-management-unstable-v1.xml'),
 	'wlr-output-power-management-unstable-v1': power,
-	'wlr-virtual-pointer-unstable-v1': files('../protocol/wlr-virtual-pointer-unstable-v1.xml'),
+	'wlr-virtual-pointer-unstable-v1': files(protocol / 'wlr-virtual-pointer-unstable-v1.xml'),
 }
 foreach name, file : protocols
 	test_code += [
@@ -236,3 +244,6 @@ foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'deeds', 'de
 		test('x11 ahead', program, args: wms['luminus-plain'], env: early, depends: ahead, timeout: 60)
 	endif
 endforeach
+
+# The pages have to say what the program does.
+test('documents', find_program('sh'), args: [files('tests/documents.sh'), wms['luminus-plain']], timeout: 120)

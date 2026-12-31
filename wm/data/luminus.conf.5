@@ -1,0 +1,267 @@
+.TH LUMINUS.CONF 5 "" "Luminus 1.0.0-alpha.0" "Luminus"
+.SH NAME
+luminus.conf \- the settings of Luminus
+.SH SYNOPSIS
+.I ~/.config/luminus/luminus.conf
+.SH EXAMPLE
+.nf
+key super+return = terminal
+key super+q      = close
+window firefox   = workspace 2, maximize
+start            = waybar
+gap              = 8
+.fi
+.SH DESCRIPTION
+Each line is one thing: a name, a =, and what it is.
+The file counts as soon as it is saved. A line that is wrong is left out, and
+.B luminus check
+says why. All others still count.
+.PP
+A remark begins with # and a space. Yes and no can also be on and off, or true and false. Lengths are in points.
+If a setting or a key is there twice, the last one counts.
+.SH LINES
+.TP
+.B key \fIkeys\fR = \fIactions\fR
+What a key does, such as
+.BR "key super+shift+q = close" .
+Before a + stands super, ctrl, alt or shift. With
+.B repeat
+behind the keys it goes on as long as they are held. Several actions have commas between them, and
+.B none
+takes a key away.
+.TP
+.B window \fIprogram\fR [title \fItitle\fR] = \fIactions\fR
+What happens to the windows of a program as they come. A * stands for any letters. Three more actions are only for this:
+.B workspace 2
+sends the window there,
+.B screen HDMI\-A\-1
+sends it to that screen, and with
+.B behind
+it does not get the keyboard.
+.TP
+.B screen \fIname\fR = \fIwhat\fR
+How a screen is, such as
+.BR "screen HDMI\-A\-1 = size 2560x1440, rate 144, scale 1.5, turn left, place 1280 0, adaptive on" .
+What is not named stays as it is.
+.B turn
+takes left, right, over and none, and
+.B off
+turns the screen off. The name is that of the socket, or the maker, the model and the serial number. A * stands for any letters.
+.TP
+.B start \fR= \fIcommand\fR
+A program that begins together with Luminus.
+.TP
+.B environment \fINAME\fR = \fIvalue\fR
+A variable for all programs that start afterwards.
+.SH SETTINGS
+.\" man-settings: written by tests/documents.sh
+.TP
+\fBworkspaces\fR = \fI1 to 32\fR
+How many workspaces each screen has from the beginning.
+Without it: 4.
+.TP
+\fBgap\fR = \fI0 to 200\fR
+The room around windows that share a screen, in points.
+Without it: 8.
+.TP
+\fBcorners\fR = \fI0 to 40\fR
+How round the corners of windows are.
+Without it: 12.
+.TP
+\fBshadows\fR = \fIyes or no\fR
+Whether windows have shadows.
+Without it: yes.
+.TP
+\fBtitles\fR = \fIyes or no\fR
+Whether windows that do not draw a title themselves get one, with buttons to hide, fill and close.
+Without it: yes.
+.TP
+\fBtitle height\fR = \fI20 to 80\fR
+How high they are.
+Without it: 36.
+.TP
+\fBtitle color\fR = a color
+What they are made of.
+Without it: #42434e.
+.TP
+\fBtitle buttons\fR = a color
+The color of the buttons and tabs on them.
+Without it: #f7f7fa.
+.TP
+\fBline color\fR = a color
+The color of the thin line around windows with a title.
+Without it: #565866.
+.TP
+\fBfocus\fR = \fIclick or pointer\fR
+Which window has the keyboard: the one that was clicked, or the one below the pointer.
+Without it: click.
+.TP
+\fBfocus raise\fR = \fI0 to 10000\fR
+With "focus = pointer", after so many milliseconds that window comes to the front. 0 is never.
+Without it: 0.
+.TP
+\fBusual keys\fR = \fIyes or no\fR
+Whether the keys at the end of this file are there without being written down.
+Without it: yes.
+.TP
+\fBkeyboard layout\fR = text
+One or more layouts, such as "us, th". Super+Space goes to the next one. Empty is that of the system.
+Without it: empty.
+.TP
+\fBkeyboard variant\fR = text
+A variant for each of the layouts, such as "dvorak,".
+Without it: empty.
+.TP
+\fBkeyboard options\fR = text
+Options of XKB, such as "caps:escape, grp:alt_shift_toggle".
+Without it: empty.
+.TP
+\fBkeyboard repeat\fR = \fI0 to 200\fR
+How often a key that is held comes again in a second. 0 is never.
+Without it: 25.
+.TP
+\fBkeyboard delay\fR = \fI50 to 5000\fR
+After how many milliseconds that begins.
+Without it: 600.
+.TP
+\fBkeyboard numbers\fR = \fIyes or no\fR
+Whether the keys on the right of a keyboard write numbers from the beginning.
+Without it: no.
+.TP
+\fBmouse speed\fR = \fI\-100 to 100\fR
+From \-100 to 100.
+Without it: 0.
+.TP
+\fBmouse even\fR = \fIyes or no\fR
+Whether the pointer goes the same way however fast the hand is, which some like for games.
+Without it: no.
+.TP
+\fBmouse natural\fR = \fIyes or no\fR
+Whether the wheel moves the page and not the view.
+Without it: no.
+.TP
+\fBmouse left\-handed\fR = \fIyes or no\fR
+Whether the buttons are the other way around.
+Without it: no.
+.TP
+\fBmouse scroll\fR = \fI10 to 1000\fR
+How far the wheel scrolls, in percent.
+Without it: 100.
+.TP
+\fBmouse middle\fR = \fIyes or no\fR
+Whether both buttons at once are the middle one.
+Without it: no.
+.TP
+\fBtouchpad speed\fR = \fI\-100 to 100\fR
+From \-100 to 100.
+Without it: 0.
+.TP
+\fBtouchpad even\fR = \fIyes or no\fR
+Whether the pointer goes the same way however fast the finger is.
+Without it: no.
+.TP
+\fBtouchpad natural\fR = \fIyes or no\fR
+Whether two fingers move the page and not the view.
+Without it: yes.
+.TP
+\fBtouchpad left\-handed\fR = \fIyes or no\fR
+Whether the buttons are the other way around.
+Without it: no.
+.TP
+\fBtouchpad scroll\fR = \fI10 to 1000\fR
+How far two fingers scroll, in percent.
+Without it: 100.
+.TP
+\fBtouchpad tap\fR = \fIyes or no\fR
+Whether a tap is a click, one with two fingers the right button and one with three the middle one.
+Without it: yes.
+.TP
+\fBtouchpad drag\fR = \fIyes or no\fR
+Whether a tap and a finger that stays afterwards drag.
+Without it: yes.
+.TP
+\fBtouchpad typing\fR = \fIyes or no\fR
+Whether the touchpad rests while somebody types.
+Without it: yes.
+.TP
+\fBcursor theme\fR = text
+The name of the pictures of the pointer. Empty is that of the system.
+Without it: empty.
+.TP
+\fBcursor size\fR = \fI8 to 256\fR
+How large they are.
+Without it: 24.
+.\" end
+.SH USUAL KEYS
+These are there from the beginning, unless
+.B usual keys
+is no.
+.PP
+.\" man-keys: written by tests/documents.sh
+.nf
+key super                         = launcher
+key super+return                  = terminal
+key super+space                   = layout next
+key super+shift+space             = layout previous
+key print                         = picture
+key volume\-up repeat             = volume up
+key volume\-down repeat           = volume down
+key volume\-mute                  = volume mute
+key microphone\-mute              = microphone mute
+key brightness\-up repeat         = brightness up
+key brightness\-down repeat       = brightness down
+key play                          = play
+key play\-next                    = play next
+key play\-previous                = play previous
+key alt+tab                       = windows next
+key alt+shift+tab                 = windows previous
+key alt+\(ga                      = windows same next
+key alt+shift+\(ga                = windows same previous
+key alt+f4                        = close
+key alt+space                     = menu
+key alt+f7                        = move
+key alt+f8                        = resize
+key super+d                       = show\-desktop
+key super+ctrl+t                  = on\-top
+key super+ctrl+a                  = everywhere
+key super+ctrl+up                 = roll
+key super+ctrl+down               = unroll
+key super+left                    = snap left
+key super+right                   = snap right
+key super+up                      = snap up
+key super+down                    = snap down
+key super+t                       = arrange next
+key super+f                       = float
+key super+w                       = widen
+key super+j                       = join
+key super+alt+left                = look left
+key super+alt+right               = look right
+key super+alt+up                  = look up
+key super+alt+down                = look down
+key super+s                       = aside show
+key super+alt+s                   = aside
+key super+g                       = tabs
+key super+page\-down              = tab next
+key super+page\-up                = tab previous
+key super+shift+page\-down        = tab take next
+key super+shift+page\-up          = tab take previous
+key super+ctrl+left               = workspace previous
+key super+ctrl+right              = workspace next
+key super+ctrl+shift+left         = workspace take previous
+key super+ctrl+shift+right        = workspace take next
+key super+ctrl+d                  = workspace add
+key super+ctrl+f4                 = workspace remove
+key super+\(ga                    = screen next
+key super+o                       = screen take next
+key super+shift+o                 = screen swap
+key super+shift+right             = screen take next
+key super+shift+left              = screen take previous
+key super+p                       = stage
+key super+shift+p                 = stage hold
+key super+1                       = workspace 1 and so on to workspace 9
+key super+shift+1                 = workspace take 1 and so on to workspace take 9
+.fi
+.\" end
+.SH SEE ALSO
+.BR luminus (1)
+has all actions.
