@@ -1,11 +1,19 @@
 //! The small parts that all views are made of.
 
+use alovira::input::Key;
 use alovira::{Color, Corners, Cursor, Mask, Motion, Outline, Rect, Response, Sense, Ui, vec2};
+use plumora_surface::Area;
 
 use crate::theme::GROUND;
 
 /// How round a button is.
 const ROUND: f32 = 12.0;
+
+/// In whole points, for the window manager.
+pub(crate) fn area(place: Rect) -> Area {
+    let (min, size) = (place.min, place.size());
+    Area::new(min.x.round() as i32, min.y.round() as i32, size.x.round() as i32, size.y.round() as i32)
+}
 
 /// A panel that floats: its ground, and the shadow around it.
 pub fn panel(ui: &mut Ui, place: Rect, corners: f32) {
@@ -24,7 +32,10 @@ pub fn panel(ui: &mut Ui, place: Rect, corners: f32) {
 /// A place that can be clicked. It shows when the pointer is over it, and stays lit while it is `on`.
 pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
     let id = ui.name(name);
-    let response = ui.interact(id, place, Sense::Click);
+    let mut response = ui.interact(id, place, Sense::Click);
+    if response.focused {
+        response.clicked |= ui.ctx.input.take_key(Key::Enter) || ui.ctx.input.take_key(Key::Space);
+    }
     if response.hovered {
         ui.ctx.set_cursor(Cursor::Hand);
     }

@@ -1,0 +1,123 @@
+//! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
+
+use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
+use plumora_surface::{Area, Deed, Edges, Look, SHADOW};
+use plumora_words::Words;
+
+use crate::parts::{area, panel};
+use crate::theme::GROUND;
+
+const CORNERS: f32 = 16.0;
+/// So high is the part at the top by which it can be moved.
+const TITLE: f32 = 62.0;
+const BUTTON: f32 = 32.0;
+/// Between the buttons and the edge.
+const BESIDE: f32 = 14.0;
+/// How much of the end of the top belongs to the buttons.
+pub const TITLE_BUTTONS: f32 = 3.0 * BUTTON + BESIDE;
+/// How far beside an edge it can be taken, and how long a corner is.
+const REACH: f32 = 6.0;
+const CORNER: f32 = 18.0;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Wanted {
+    Close,
+    Deed(Deed),
+}
+
+/// What the buttons are called, from the edge on, and at which end they are.
+pub(crate) struct Names([String; 3], bool);
+
+impl Names {
+    pub(crate) fn new(words: &Words, fills: bool) -> Self {
+        let size = words.say(if fills { "As before" } else { "Maximize" });
+        Self([words.say("Close"), size, words.say("Minimize")].map(str::to_string), words.is_from_right())
+    }
+}
+
+/// Draws the content into the window, and says what somebody wants to do with it.
+pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOnce(&mut Ui)) -> (Look, Option<Wanted>) {
+    let whole = ui.area();
+    let ground = if fills { whole } else { whole.shrink(SHADOW as f32) };
+    let corners = if fills { 0.0 } else { CORNERS };
+    let mut wanted = None;
+    if fills {
+        let color = ui.ctx.theme.color(&GROUND);
+        ui.painter().fill(ground, 0.0, color);
+    } else {
+        panel(ui, ground, corners);
+        wanted = edges(ui, ground);
+    }
+    // What the content has there comes later, and lies above it.
+    let id = ui.name("title");
+    let title = ui.interact(id, rect(ground.min.x, ground.min.y, ground.width(), TITLE), Sense::Drag);
+    if title.double_clicked {
+        wanted = Some(Wanted::Deed(Deed::Fill));
+    } else if title.held && title.delta != vec2(0.0, 0.0) {
+        wanted = Some(Wanted::Deed(Deed::Move));
+    }
+    let id = ui.name("content");
+    ui.at(id, ground, content);
+    let wanted = buttons(ui, ground, names).or(wanted);
+    let input = if fills { ground } else { ground.expand(REACH) };
+    (Look { input: Some(vec![area(input)]), blurred: Area::rounded(area(ground), corners as i32) }, wanted)
+}
+
+fn buttons(ui: &mut Ui, ground: Rect, Names(names, is_mirrored): &Names) -> Option<Wanted> {
+    let all = [
+        (Icon::Close, Wanted::Close),
+        (Icon::Maximize, Wanted::Deed(Deed::Fill)),
+        (Icon::Minus, Wanted::Deed(Deed::Hide)),
+    ];
+    let mut wanted = None;
+    for (number, ((icon, wants), name)) in all.into_iter().zip(names).enumerate() {
+        let away = BESIDE + number as f32 * BUTTON;
+        let left = if *is_mirrored { ground.min.x + away } else { ground.max.x - away - BUTTON };
+        let place = rect(left, ground.min.y + 15.0, BUTTON, BUTTON);
+        let id: Id = ui.name(("button", number));
+        let response = ui.interact(id, place, Sense::Click);
+        let light = ui.ctx.animate(id.with("light"), f32::from(u8::from(response.hovered)), alovira::Motion::SMOOTH);
+        let is_close = number == 0;
+        let color = if is_close { Color::hex(0xE0_44_4F) } else { ui.surface.fill() };
+        ui.painter().fill(place.shrink(1.0), Corners::Capsule, color.fade(light));
+        let ink = if is_close { ui.surface.text().lerp(Color::WHITE, light) } else { ui.surface.text() };
+        ui.painter().icon(place.center(), if number == 1 { 15.0 } else { 18.0 }, icon, ink);
+        ui.focusable(&response);
+        ui.focus_ring(id, place, 0.5 * BUTTON);
+        if response.tooltip(ui, name).clicked {
+            wanted = Some(wants);
+        }
+    }
+    wanted
+}
+
+fn edges(ui: &mut Ui, ground: Rect) -> Option<Wanted> {
+    let (min, max) = (ground.min, ground.max);
+    let none = Edges::default();
+    let (wide, high) = (ground.width(), ground.height());
+    let corner = |x: f32, y: f32| Rect::from_center_size(vec2(x, y), vec2(CORNER, CORNER));
+    let along = 2.0 * REACH;
+    // The corners come last, and so lie above the edges.
+    let all = [
+        (rect(min.x, min.y - REACH, wide, REACH), Edges { top: true, ..none }, Cursor::ResizeVertical),
+        (rect(min.x, max.y - REACH, wide, along), Edges { bottom: true, ..none }, Cursor::ResizeVertical),
+        (rect(min.x - REACH, min.y, along, high), Edges { left: true, ..none }, Cursor::ResizeHorizontal),
+        (rect(max.x - REACH, min.y, along, high), Edges { right: true, ..none }, Cursor::ResizeHorizontal),
+        (corner(min.x, min.y), Edges { top: true, left: true, ..none }, Cursor::ResizeDiagonal),
+        (corner(max.x, max.y), Edges { bottom: true, right: true, ..none }, Cursor::ResizeDiagonal),
+        (corner(max.x, min.y), Edges { top: true, right: true, ..none }, Cursor::ResizeAntiDiagonal),
+        (corner(min.x, max.y), Edges { bottom: true, left: true, ..none }, Cursor::ResizeAntiDiagonal),
+    ];
+    let mut wanted = None;
+    for (number, (place, edges, cursor)) in all.into_iter().enumerate() {
+        let id = ui.name(("edge", number));
+        let response = ui.interact(id, place, Sense::Press);
+        if response.hovered {
+            ui.ctx.set_cursor(cursor);
+        }
+        if response.pressed || response.clicked {
+            wanted = Some(Wanted::Deed(Deed::Pull(edges)));
+        }
+    }
+    wanted
+}

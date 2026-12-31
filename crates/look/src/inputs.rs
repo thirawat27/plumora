@@ -1,8 +1,8 @@
 //! What somebody does with the keys and the pointer, in the words of Alovira.
 
 use alovira::input::{self, Event as Input, Modifiers};
-use alovira::vec2;
-use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent};
+use alovira::{Cursor, vec2};
+use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent, Shape};
 
 pub(crate) fn pressed(told: KeyEvent) -> impl Iterator<Item = Input> {
     let (first, second) = match told {
@@ -49,5 +49,18 @@ fn key_of(key: Key) -> input::Key {
         Key::End => input::Key::End,
         Key::PageUp => input::Key::PageUp,
         Key::PageDown => input::Key::PageDown,
+    }
+}
+
+pub(crate) fn shape_of(cursor: Cursor) -> Shape {
+    match cursor {
+        Cursor::Hand => Shape::Hand,
+        Cursor::Text => Shape::Text,
+        Cursor::Grab => Shape::Grab,
+        Cursor::ResizeHorizontal => Shape::Wider,
+        Cursor::ResizeVertical => Shape::Higher,
+        Cursor::ResizeDiagonal => Shape::Falling,
+        Cursor::ResizeAntiDiagonal => Shape::Rising,
+        _ => Shape::Arrow,
     }
 }

@@ -166,7 +166,7 @@ impl<T: Clone> Menu<T> {
             let (bar, color) = (rect(left, inner.min.y + self.rolled * part, 3.0, long), ui.surface.separator());
             ui.painter().fill(bar, Corners::Capsule, color);
         }
-        let ground = crate::tips::area(ground).rounded(CORNERS as i32);
+        let ground = crate::parts::area(ground).rounded(CORNERS as i32);
         (Look { input: None, blurred: ground }, answer)
     }
 

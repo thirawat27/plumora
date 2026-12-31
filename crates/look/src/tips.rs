@@ -4,10 +4,10 @@ use std::time::{Duration, Instant};
 
 use alovira::text::TextLayout;
 use alovira::{Id, Rect, Response, TextStyle, Ui, vec2};
-use plumora_surface::{Area, Layer, Look, Side, WindowId, Wish};
+use plumora_surface::{Layer, Look, Side, WindowId, Wish};
 
 use crate::desktop::Desktop;
-use crate::parts::panel;
+use crate::parts::{area, panel};
 use crate::previews::{self, Small};
 use crate::stage::Popup;
 
@@ -221,11 +221,6 @@ fn has_room(layer: Rect, count: usize, side: Side) -> bool {
 
 fn lines(ui: &mut Ui, text: &str) -> std::sync::Arc<TextLayout> {
     crate::text::layout(ui, text, &TEXT, Some(LONGEST))
-}
-
-pub(crate) fn area(place: Rect) -> Area {
-    let (min, size) = (place.min, place.size());
-    Area::new(min.x.round() as i32, min.y.round() as i32, size.x.round() as i32, size.y.round() as i32)
 }
 
 #[cfg(test)]

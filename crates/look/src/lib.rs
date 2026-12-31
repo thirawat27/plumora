@@ -13,13 +13,14 @@ mod stage;
 mod text;
 mod theme;
 mod tips;
+mod window;
 
 pub use canvas::{Canvas, Image};
 pub use desktop::Desktop;
 pub use installed::{Programs, start};
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
 pub use parts::{button, panel};
-pub use pictures::{Icon, PROGRAM, Picture, show_icon, show_picture, show_sign};
+pub use pictures::{Icon, PROGRAM, Picture, show_cover, show_icon, show_picture, show_sign};
 pub use plumora_link as link;
 pub use plumora_programs as programs;
 pub use plumora_settings as settings;
@@ -28,8 +29,9 @@ pub use plumora_words as words;
 pub use previews::Small;
 pub use stage::{Popup, Program, run};
 pub use text::layout;
-pub use theme::{CALLS, GROUND, TitleColors, theme, title_colors};
+pub use theme::{CALLS, GROUND, TitleColors, accent_colors, theme, title_colors};
 pub use tips::Tips;
+pub use window::TITLE_BUTTONS;
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.
 #[macro_export]

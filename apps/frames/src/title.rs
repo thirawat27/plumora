@@ -3,6 +3,7 @@
 use std::ops::Range;
 
 use alovira::{Color, Rect, TextStyle, Ui, Vec2, rect, vec2};
+use plumora_look::settings::Accent;
 use plumora_look::surface::{FrameButton, FrameStyle};
 use plumora_look::{Icon, TitleColors, layout, show_icon, title_colors};
 
@@ -39,6 +40,7 @@ pub struct Title {
     pub pointed_tab: Option<usize>,
     pub icon: Icon,
     pub dark: bool,
+    pub accent: Accent,
     pub active: bool,
     pub filled: bool,
     pub calls: bool,
@@ -83,7 +85,7 @@ fn show_program(ui: &mut Ui, middle: Vec2, size: f32, icon: &Icon, calls: bool, 
 }
 
 pub fn style(dark: bool) -> FrameStyle {
-    let TitleColors { ground, line, .. } = title_colors(dark);
+    let TitleColors { ground, line, .. } = title_colors(dark, Accent::Purple);
     let plain = |color: Color| {
         let part = |part: f32| (part * 255.0).round() as u32;
         part(color.r) << 16 | part(color.g) << 8 | part(color.b)
@@ -128,7 +130,7 @@ impl Title {
 
     fn show_tabs(&self, ui: &mut Ui) {
         let dark = self.dark;
-        let colors = title_colors(dark);
+        let colors = title_colors(dark, self.accent);
         let middle = HEIGHT as f32 / 2.0;
         for (at, (tab, place)) in self.tabs.iter().zip(self.tab_places()).enumerate() {
             let own = at == self.own_tab;
@@ -156,7 +158,7 @@ impl Title {
 
     pub fn show(&self, ui: &mut Ui) {
         let dark = self.dark;
-        let colors = title_colors(dark);
+        let colors = title_colors(dark, self.accent);
         let color = if self.active || self.calls { colors.text } else { colors.quiet };
         let middle = HEIGHT as f32 / 2.0;
         if self.tabs.is_empty() {
@@ -219,6 +221,7 @@ impl Title {
 #[cfg(test)]
 mod tests {
     use super::{LEFT, PADDING, RIGHT, Tab, Title, lights, style, tabs_width};
+    use plumora_look::settings::Accent;
     use plumora_look::surface::FrameButton;
     use plumora_look::{Icon, PROGRAM};
 
@@ -231,6 +234,7 @@ mod tests {
             pointed_tab: None,
             icon: Icon::Drawing(PROGRAM),
             dark: false,
+            accent: Accent::Purple,
             active: true,
             filled: false,
             calls: false,

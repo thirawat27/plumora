@@ -8,7 +8,7 @@ use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
 use plumora_look::link::Frame;
-use plumora_look::settings::DARK;
+use plumora_look::settings::{ACCENT, DARK};
 use plumora_look::surface::{FrameEvent, Frames};
 use plumora_look::{Canvas, Desktop, theme};
 use shown::Shown;
@@ -31,16 +31,17 @@ fn run() -> Result<(), String> {
     let said = |error: plumora_look::surface::Error| error.to_string();
     let mut frames = Frames::connect().map_err(said)?;
     let mut desktop = Desktop::new(&[]);
-    let mut dark = desktop.settings.get(&DARK);
+    let look = |desktop: &Desktop| (desktop.settings.get(&DARK), desktop.settings.get(&ACCENT));
+    let mut style = look(&desktop);
     // The first title is drawn as fast as the others.
-    let mut canvas = Canvas::new(theme(dark, false))?;
-    frames.set_style(title::style(dark));
+    let mut canvas = Canvas::new(theme(style.0, style.1, false))?;
+    frames.set_style(title::style(style.0));
     let mut all: Vec<Shown> = Vec::new();
     loop {
         let now = Instant::now();
         for shown in &mut all {
             let begin = desktop.is_traced().then(Instant::now);
-            let is_new = shown.draw(&mut frames, &mut canvas, &desktop.programs, dark, now)?;
+            let is_new = shown.draw(&mut frames, &mut canvas, &desktop.programs, style, now)?;
             if let Some(begin) = begin.filter(|_| is_new) {
                 let (waited, drawn) = (Frame::micros(begin - now), Frame::micros(begin.elapsed()));
                 desktop.trace(Frame { part: "title".into(), waited, drawn, ..Frame::default() });
@@ -57,10 +58,10 @@ fn run() -> Result<(), String> {
             }
         }
         desktop.take();
-        if dark != desktop.settings.get(&DARK) {
-            dark = !dark;
-            canvas.set_theme(theme(dark, false));
-            frames.set_style(title::style(dark));
+        if style != look(&desktop) {
+            style = look(&desktop);
+            canvas.set_theme(theme(style.0, style.1, false));
+            frames.set_style(title::style(style.0));
         }
     }
 }

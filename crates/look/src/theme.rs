@@ -1,9 +1,21 @@
 //! The colors and the letters, as in the table "แบบอ้างอิงหน้าตา" of docs/PLAN.md.
 
 use alovira::{Color, Finish, OwnColor, Theme};
+use plumora_settings::Accent;
 
-/// The accent in light and in dark surroundings.
-const ACCENT: [Color; 2] = [Color::hex(0x6A57D5), Color::hex(0x8576EA)];
+/// An accent in light and in dark surroundings. White can be read on all of them.
+pub fn accent_colors(accent: Accent) -> [Color; 2] {
+    match accent {
+        Accent::Purple => [0x6A57D5, 0x8576EA],
+        Accent::Blue => [0x2F6FE4, 0x5A8FEE],
+        Accent::Teal => [0x0E8080, 0x2F9C98],
+        Accent::Green => [0x2A8745, 0x48A062],
+        Accent::Orange => [0xC2560C, 0xD9742E],
+        Accent::Pink => [0xC4377A, 0xD95F98],
+        Accent::Gray => [0x5C6470, 0x848C99],
+    }
+    .map(Color::hex)
+}
 
 /// For what somebody should look at.
 pub const CALLS: Color = Color::hex(0xFF8A2B);
@@ -21,13 +33,13 @@ const FONT: &str = "Noto Sans";
 const EMOJI: &str = "Noto Color Emoji";
 
 /// `blurs` says whether the window manager can blur what is behind a panel.
-pub fn theme(dark: bool, blurs: bool) -> Theme {
+pub fn theme(dark: bool, accent: Accent, blurs: bool) -> Theme {
     let solid = if blurs { SOLID } else { SOLID_WITHOUT_BLUR };
     let (light, dark_one) = (LIGHT.fade(solid), DARK.fade(solid));
     let mut theme = if dark { Theme::dark() } else { Theme::default() };
     theme = theme.made_of(Finish::flat(light, dark_one));
     theme.set_color(GROUND.name(), light, dark_one);
-    theme.accent = ACCENT[usize::from(dark)];
+    theme.accent = accent_colors(accent)[usize::from(dark)];
     theme.font = Some(FONT.to_string());
     theme.fallback_fonts = vec![EMOJI.to_string()];
     theme
@@ -46,7 +58,7 @@ pub struct TitleColors {
     pub accent: Color,
 }
 
-pub fn title_colors(dark: bool) -> TitleColors {
+pub fn title_colors(dark: bool, accent: Accent) -> TitleColors {
     let [ground, line, text, quiet] =
         if dark { [0x42434E, 0x565866, 0xF7F7FA, 0xC3C5D0] } else { [0xF0F0F3, 0xDCDCE3, 0x26272C, 0x6B6E78] };
     TitleColors {
@@ -54,6 +66,6 @@ pub fn title_colors(dark: bool) -> TitleColors {
         line: Color::hex(line),
         text: Color::hex(text),
         quiet: Color::hex(quiet),
-        accent: ACCENT[usize::from(dark)],
+        accent: accent_colors(accent)[usize::from(dark)],
     }
 }

@@ -5,15 +5,16 @@ use std::time::{Duration, Instant};
 
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
-use alovira::{Cursor, Rect, Ui};
+use alovira::{Rect, Ui};
 use plumora_link::{Frame, State, Topic};
-use plumora_settings::{BLUR, DARK};
-use plumora_surface::{Area, Client, Event, Layer, LayerId, Look, OwnWindow, Screen, Shape, Side};
+use plumora_settings::{ACCENT, BLUR, DARK};
+use plumora_surface::{Area, Client, Deed, Event, Layer, LayerId, Look, OwnWindow, Screen, Side};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
-use crate::inputs::{pointed, pressed};
+use crate::inputs::{pointed, pressed, shape_of};
 use crate::theme::theme;
+use crate::window::{Names, Wanted, framed};
 
 /// What is on the screens, and how it looks.
 pub trait Program {
@@ -32,9 +33,8 @@ pub trait Program {
         None
     }
 
-    fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) -> Look {
-        Look::default()
-    }
+    /// Draws what is in it, in all of its area. At the end of its top lie its [buttons](crate::TITLE_BUTTONS).
+    fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) {}
 
     /// How much larger everything on a layer is than usual.
     fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
@@ -145,7 +145,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
 
 /// Nobody knows on which screen it opens, so it has to fit on the smallest one, with its title and beside a bar.
 fn fitting(window: &OwnWindow, screens: &[Screen]) -> (u32, u32) {
-    const BESIDE: (u32, u32) = (24, 130);
+    const BESIDE: (u32, u32) = (24, 100);
     let (mut size, least) = (window.size, window.least);
     for (wide, high) in screens.iter().filter_map(|screen| screen.size) {
         size.0 = size.0.min(wide.saturating_sub(BESIDE.0)).max(least.0);
@@ -336,7 +336,8 @@ impl Stage {
 
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
         let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
-        let theme = theme(self.desktop.settings.get(&DARK), blurs);
+        let settings = &self.desktop.settings;
+        let theme = theme(settings.get(&DARK), settings.get(&ACCENT), blurs);
         let start = self.desktop.is_traced().then(Instant::now);
         for shown in self.all.iter_mut().filter(|shown| shown.stale && !shown.waits) {
             let Some((size, scale)) = client.size(shown.id) else { continue };
@@ -358,6 +359,7 @@ impl Stage {
             let now = Instant::now();
             view.ui.ctx.theme.motion_speed = shown.moves.map_or(1.0, |last| catching_up(now - last));
             let (look, laid) = (Cell::new(Look::default()), Cell::new(Duration::ZERO));
+            let (wanted, fills) = (Cell::new(None), client.fills(shown.id));
             let painted = view.draw(
                 scale * zoom,
                 |ui| {
@@ -365,7 +367,13 @@ impl Stage {
                     look.set(match &shown.of {
                         Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
                         Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
-                        Of::Window(_) => program.draw_window(ui, &mut self.desktop),
+                        Of::Window(_) => {
+                            let names = Names::new(&self.desktop.words, fills);
+                            let (look, new) =
+                                framed(ui, &names, fills, |ui| program.draw_window(ui, &mut self.desktop));
+                            wanted.set(new.or(wanted.get()));
+                            look
+                        }
                     });
                     laid.set(laid.get() + begin.map(|begin| begin.elapsed()).unwrap_or_default());
                 },
@@ -390,6 +398,17 @@ impl Stage {
                 };
                 (frame, now)
             });
+            match wanted.get() {
+                Some(Wanted::Close) => self.ended = true,
+                Some(Wanted::Deed(deed)) => {
+                    client.act(shown.id, deed);
+                    // From now on the window manager has the pointer, and nobody hears that the button is let go.
+                    if let (Deed::Move | Deed::Pull(_), Some(view)) = (deed, &mut shown.view) {
+                        view.ui.event(Input::PointerUp);
+                    }
+                }
+                None => {}
+            }
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
             shown.moves = matches!(painted.repaint, Repaint::Now).then_some(now);
@@ -450,15 +469,6 @@ fn enlarged(look: Look, zoom: f32, blurs: bool) -> Look {
     Look { input: look.input.map(|areas| areas.into_iter().map(one).collect()), blurred }
 }
 
-fn shape_of(cursor: Cursor) -> Shape {
-    match cursor {
-        Cursor::Hand => Shape::Hand,
-        Cursor::Text => Shape::Text,
-        Cursor::Grab => Shape::Grab,
-        _ => Shape::Arrow,
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use plumora_surface::{OwnWindow, Screen, ScreenId};
@@ -467,13 +477,13 @@ mod tests {
 
     #[test]
     fn a_window_fits_on_the_smallest_screen() {
-        let window = OwnWindow { program: "one", title: String::new(), size: (920, 560), least: (560, 360) };
+        let window = OwnWindow { program: "one", title: String::new(), size: (920, 620), least: (560, 360) };
         let screen = |size| Screen { id: ScreenId::default(), name: "DP-1".into(), size };
         let of =
             |sizes: &[Option<(u32, u32)>]| fitting(&window, &sizes.iter().copied().map(screen).collect::<Vec<_>>());
-        assert_eq!(of(&[None]), (920, 560));
-        assert_eq!(of(&[Some((1920, 1080))]), (920, 560));
-        assert_eq!(of(&[Some((1920, 1080)), Some((800, 600))]), (776, 470));
+        assert_eq!(of(&[None]), (920, 620));
+        assert_eq!(of(&[Some((1920, 1080))]), (920, 620));
+        assert_eq!(of(&[Some((1920, 1080)), Some((800, 600))]), (776, 500));
         assert_eq!(of(&[Some((320, 240))]), (560, 360));
     }
 }

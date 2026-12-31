@@ -2,6 +2,7 @@
 
 use std::time::Instant;
 
+use plumora_look::settings::Accent;
 use plumora_look::surface::{FrameId, FrameTab, Frames, TitlePicture};
 use plumora_look::{Canvas, Programs};
 
@@ -31,7 +32,7 @@ impl Shown {
         frames: &mut Frames,
         canvas: &mut Canvas,
         programs: &Programs,
-        dark: bool,
+        (dark, accent): (bool, Accent),
         now: Instant,
     ) -> Result<bool, String> {
         let Some(frame) = frames.frame(self.id) else { return Ok(false) };
@@ -58,6 +59,7 @@ impl Shown {
             pointed_tab: frame.pointed_tab,
             icon: icon(&frame.program, ICON),
             dark,
+            accent,
             active: frame.active,
             filled: frame.filled,
             calls: frame.calls,
