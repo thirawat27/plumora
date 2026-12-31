@@ -1835,6 +1835,9 @@ msgstr "ที่อยู่"
 msgid "Its name or number in the network, such as 192.168.1.9"
 msgstr "ชื่อหรือหมายเลขในเครือข่าย เช่น 192.168.1.9"
 
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "ไม่มีอะไรตอบที่ {address} เครื่องพิมพ์อาจปิดอยู่ หรือที่อยู่ไม่ถูก"
+
 msgid "Privacy and security"
 msgstr "ความเป็นส่วนตัวและความปลอดภัย"
 

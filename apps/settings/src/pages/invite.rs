@@ -41,7 +41,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here, net: &[u8], is_own: bool) {
             let note = match why {
                 Why::NotAllowed => here.say("You are not allowed to see the password."),
                 Why::Missing => here.say("The system does not keep a password for it."),
-                Why::Other(text) => text,
+                Why::Other(text) | Why::Silent(text) => text,
             };
             here.note(ui, &note);
         }

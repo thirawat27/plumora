@@ -1,10 +1,16 @@
 //! The printers, by the commands of CUPS that every distribution has. Those near by that need no driver come by
 //! themselves.
 
+use std::net::{TcpStream, ToSocketAddrs};
+use std::time::Duration;
+
 use plumora_base::clean;
 
 use crate::command::{run, with_rights};
 use crate::service::Why;
+
+/// For the answer of a printer in the network.
+const PATIENCE: Duration = Duration::from_secs(4);
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Printer {
@@ -101,8 +107,36 @@ pub fn remove(id: &str) -> Result<(), Why> {
 /// One in the network, which tells by itself what it can do.
 pub fn add(name: &str, address: &str) -> Result<(), Why> {
     let place = place_of(address).ok_or_else(|| Why::Other(address.to_string()))?;
-    let id = id_of(name);
-    with_rights("lpadmin", &["-p", &id, "-D", name, "-E", "-v", &place, "-m", "everywhere"])
+    // Before anybody is asked for a password.
+    if !answers(&place) {
+        return Err(Why::Silent(address.trim().to_string()));
+    }
+    let taken = read()?;
+    let id = free_id(name, |id| taken.all.iter().any(|printer| printer.id == id));
+    with_rights("lpadmin", &["-p", &id, "-D", name, "-E", "-v", &place, "-m", "everywhere"]).inspect_err(|why| {
+        // CUPS keeps one that it could not ask, too, and that prints nothing.
+        if *why != Why::NotAllowed && run("lpstat", &["-p", &id]).is_ok() {
+            let _ = remove(&id);
+        }
+    })
+}
+
+/// Whether something is there. What only CUPS can find is left to it.
+fn answers(place: &str) -> bool {
+    let Some(at) = host_of(place) else {
+        return true;
+    };
+    match at.to_socket_addrs() {
+        Ok(mut all) => all.any(|one| TcpStream::connect_timeout(&one, PATIENCE).is_ok()),
+        Err(_) => true,
+    }
+}
+
+/// The name in the network and the number of the door, which is 631 where none is said.
+fn host_of(place: &str) -> Option<String> {
+    let at = place.split_once("://")?.1.split('/').next()?;
+    let has_door = at.rsplit_once(':').is_some_and(|(_, door)| door.parse::<u16>().is_ok());
+    Some(if has_door { at.to_string() } else { format!("{at}:631") })
 }
 
 /// A name or a number in the network is enough.
@@ -124,13 +158,21 @@ fn id_of(name: &str) -> String {
     if id.is_empty() { "printer".into() } else { id }
 }
 
+/// None that another printer has, which would change that one.
+fn free_id(name: &str, is_taken: impl Fn(&str) -> bool) -> String {
+    let id = id_of(name);
+    let numbered = (2..).map(|number| format!("{id}_{number}"));
+    [id.clone()].into_iter().chain(numbered).find(|id| !is_taken(id)).unwrap_or(id)
+}
+
 fn is_id(id: &str) -> bool {
     !id.is_empty() && !id.starts_with('-') && !id.contains(char::is_whitespace)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Job, Stand, id_of, place_of, printers};
+    use super::{Job, Stand, answers, free_id, host_of, id_of, place_of, printers};
+    use std::net::TcpListener;
 
     #[test]
     fn what_cups_says_is_read() {
@@ -165,5 +207,23 @@ mod tests {
         assert!(["", "a b", "file:///etc/passwd", "ipp://", "-x", "/dev/lp0"].iter().all(|it| place_of(it).is_none()));
         assert_eq!((id_of("In the -hall").as_str(), id_of(" ").as_str()), ("In_the__hall", "printer"));
         assert_eq!(id_of("-x"), "_x");
+    }
+
+    #[test]
+    fn nobody_is_asked_for_a_printer_that_is_not_there() {
+        assert_eq!(host_of("ipp://192.168.1.9/ipp/print").as_deref(), Some("192.168.1.9:631"));
+        assert_eq!(host_of("ipps://[::1]:8631/ipp").as_deref(), Some("[::1]:8631"));
+        assert_eq!(host_of("ipp://[::1]/ipp").as_deref(), Some("[::1]:631"));
+        let printer = TcpListener::bind("127.0.0.1:0").unwrap();
+        let place = format!("ipp://{}/ipp/print", printer.local_addr().unwrap());
+        assert!(answers(&place));
+        drop(printer);
+        assert!(!answers(&place));
+    }
+
+    #[test]
+    fn a_new_printer_changes_no_other_one() {
+        assert_eq!(free_id("The office", |_| false), "The_office");
+        assert_eq!(free_id("The office", |id| ["The_office", "The_office_2"].contains(&id)), "The_office_3");
     }
 }

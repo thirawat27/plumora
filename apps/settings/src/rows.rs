@@ -315,6 +315,10 @@ pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting
 pub fn failed(ui: &mut Ui, here: &Here, why: Option<&Why>) {
     let text = match why {
         Some(Why::NotAllowed) => here.say("Nothing was changed, as it was not allowed."),
+        Some(Why::Silent(address)) => here.fill(
+            "Nothing answers at {address}. The printer may be off, or the address wrong.",
+            &[("address", address)],
+        ),
         Some(Why::Other(text)) => text.clone(),
         Some(Why::Missing) | None => return,
     };

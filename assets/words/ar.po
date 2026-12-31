@@ -1835,6 +1835,9 @@ msgstr "العنوان"
 msgid "Its name or number in the network, such as 192.168.1.9"
 msgstr "اسمها أو رقمها في الشبكة مثل 192.168.1.9"
 
+msgid "Nothing answers at {address}. The printer may be off, or the address wrong."
+msgstr "لا يجيب شيء على {address}. قد تكون الطابعة مطفأة أو العنوان غير صحيح."
+
 msgid "Privacy and security"
 msgstr "الخصوصية والأمان"
 

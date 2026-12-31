@@ -21,6 +21,8 @@ pub enum Why {
     /// Nobody has such a service here.
     Missing,
     NotAllowed,
+    /// Nothing answers at this address.
+    Silent(String),
     Other(String),
 }
 
