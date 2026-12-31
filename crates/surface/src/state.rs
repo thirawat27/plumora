@@ -3,10 +3,6 @@
 use wayland_client::globals::GlobalListContents;
 use wayland_client::protocol::wl_callback::{self, WlCallback};
 use wayland_client::protocol::wl_compositor::WlCompositor;
-use wayland_client::protocol::wl_data_device::{self, WlDataDevice};
-use wayland_client::protocol::wl_data_device_manager::WlDataDeviceManager;
-use wayland_client::protocol::wl_data_offer::{self, WlDataOffer};
-use wayland_client::protocol::wl_data_source::{self, WlDataSource};
 use wayland_client::protocol::wl_keyboard::{self, KeyState, WlKeyboard};
 use wayland_client::protocol::wl_output::{self, WlOutput};
 use wayland_client::protocol::wl_pointer::{self, ButtonState, WlPointer};
@@ -14,7 +10,7 @@ use wayland_client::protocol::wl_region::WlRegion;
 use wayland_client::protocol::wl_registry::{self, WlRegistry};
 use wayland_client::protocol::wl_seat::{self, WlSeat};
 use wayland_client::protocol::wl_surface::{self, WlSurface};
-use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop, event_created_child};
+use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::{
     self, Capability, ExtBackgroundEffectManagerV1,
 };
@@ -40,14 +36,17 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLay
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
 
 use crate::captures::Captures;
+use crate::carrying::{CarryEvent, Carrying};
 use crate::clipboard::Clipboard;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
+use crate::method::{Method, Written};
 use crate::own;
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
+use crate::touch::{Touch, TouchEvent};
 use crate::windows::{MenuWanted, WindowId, Windows};
 
 /// Of a program that wants to lock the screens.
@@ -72,7 +71,12 @@ pub enum Event {
     /// The window manager does not show it any more, such as when its screen has gone.
     Closed(LayerId),
     Pointer(LayerId, PointerEvent),
+    Touch(LayerId, TouchEvent),
     Key(LayerId, KeyEvent),
+    /// An input method has written something.
+    Written(LayerId, Written),
+    /// About files that somebody pulls away: see [`carry`](crate::Client::carry).
+    Carried(LayerId, CarryEvent),
     /// The text that this layer has asked for is there: [`pasted`](crate::Client::pasted) has it.
     Pasted(LayerId),
     /// Something about [`windows`](crate::Client::windows) is new.
@@ -107,11 +111,14 @@ pub(crate) struct State {
     pub(crate) layers: Layers,
     pub(crate) pointer: Pointer,
     pub(crate) keyboard: Keyboard,
+    pub(crate) touch: Touch,
+    pub(crate) method: Method,
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
     pub(crate) captures: Captures,
     pub(crate) clipboard: Clipboard,
-    /// The number of the last click or key.
+    pub(crate) carrying: Carrying,
+    /// The number of the last click, touch or key.
     pub(crate) last: Option<u32>,
     pub(crate) can_blur: bool,
     pub(crate) lock: Stand,
@@ -337,6 +344,7 @@ impl Dispatch<WlSeat, ()> for State {
         if let wl_seat::Event::Capabilities { capabilities: WEnum::Value(has) } = event {
             state.pointer.follow(seat, has, state.globals.shapes.as_ref(), handle);
             state.keyboard.follow(seat, has, handle);
+            state.touch.follow(seat, has, handle);
         }
     }
 }
@@ -398,49 +406,7 @@ impl Dispatch<ExtBackgroundEffectManagerV1, ()> for State {
     }
 }
 
-impl Dispatch<WlDataDevice, ()> for State {
-    fn event(
-        state: &mut Self,
-        _: &WlDataDevice,
-        event: wl_data_device::Event,
-        (): &(),
-        _: &Connection,
-        _: &QueueHandle<Self>,
-    ) {
-        state.clipboard.device_told(event);
-    }
-
-    event_created_child!(State, WlDataDevice, [wl_data_device::EVT_DATA_OFFER_OPCODE => (WlDataOffer, ())]);
-}
-
-impl Dispatch<WlDataOffer, ()> for State {
-    fn event(
-        state: &mut Self,
-        object: &WlDataOffer,
-        event: wl_data_offer::Event,
-        (): &(),
-        _: &Connection,
-        _: &QueueHandle<Self>,
-    ) {
-        state.clipboard.offer_told(object, event);
-    }
-}
-
-impl Dispatch<WlDataSource, ()> for State {
-    fn event(
-        state: &mut Self,
-        object: &WlDataSource,
-        event: wl_data_source::Event,
-        (): &(),
-        _: &Connection,
-        _: &QueueHandle<Self>,
-    ) {
-        state.clipboard.source_told(object, event);
-    }
-}
-
 delegate_noop!(State: WlCompositor);
-delegate_noop!(State: WlDataDeviceManager);
 delegate_noop!(State: WlRegion);
 delegate_noop!(State: ignore ZxdgOutputManagerV1);
 delegate_noop!(State: XdgPositioner);

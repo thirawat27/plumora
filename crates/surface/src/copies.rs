@@ -16,8 +16,8 @@ use wayland_protocols::ext::data_control::v1::client::ext_data_control_manager_v
 use wayland_protocols::ext::data_control::v1::client::ext_data_control_offer_v1::{self, ExtDataControlOfferV1};
 use wayland_protocols::ext::data_control::v1::client::ext_data_control_source_v1::{self, ExtDataControlSourceV1};
 
-use crate::clipboard::TEXTS;
 use crate::coming::{Coming, Reading};
+use crate::contents::TEXTS;
 use crate::error::Error;
 use crate::waiting::wait;
 

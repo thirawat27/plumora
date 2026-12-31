@@ -2,8 +2,10 @@
 
 use std::os::fd::{AsFd, BorrowedFd};
 use std::os::unix::net::UnixStream;
+use std::path::PathBuf;
 use std::time::Instant;
 
+use plumora_base::Area;
 use wayland_client::globals::{GlobalList, registry_queue_init};
 use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_seat::WlSeat;
@@ -11,13 +13,16 @@ use wayland_client::{Connection, EventQueue, Proxy};
 use wayland_protocols::ext::session_lock::v1::client::ext_session_lock_v1::ExtSessionLockV1;
 
 use crate::captures::{Captures, WindowPicture};
+use crate::carrying::{Carried, Carrying};
 use crate::clipboard::Clipboard;
 use crate::combination::Claim;
+use crate::contents::Contents;
 use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, Keyboard, Typing};
 use crate::layer::{Depth, Keys, Layer, LayerId, Layers, Look};
 use crate::lock;
+use crate::method::Method;
 use crate::own::{self, Deed, OwnWindow};
 use crate::passes;
 use crate::pointer::{Pointer, Shape};
@@ -26,6 +31,7 @@ use crate::screens::{Screen, ScreenId, Screens};
 use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, Stand, State};
 use crate::target::Target;
+use crate::touch::Touch;
 use crate::waiting::wait;
 use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
 
@@ -58,10 +64,13 @@ impl Client {
             layers: Layers::default(),
             pointer: Pointer::default(),
             keyboard: Keyboard::default(),
+            touch: Touch::default(),
+            method: Method::default(),
             windows: Windows::default(),
             spaces: Spaces::default(),
             captures: Captures::default(),
             clipboard: Clipboard::default(),
+            carrying: Carrying::new(&list, &handle),
             last: None,
             can_blur: false,
             lock: Stand::default(),
@@ -77,6 +86,7 @@ impl Client {
         // Without one there is nothing to point with, and no keyboard.
         let seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
         state.clipboard = Clipboard::new(&list, seat.as_ref(), &handle);
+        state.method = Method::new(&list, seat.as_ref(), &handle);
         // The names of the screens, what the seat has, and whether there is blur.
         queue.roundtrip(&mut state)?;
         Ok(Self { connection, offered: list, queue, state, seat, lock: None })
@@ -290,8 +300,35 @@ impl Client {
 
     /// For every program, until somebody copies something else or this program ends. Only after a click or a key.
     pub fn copy(&mut self, text: &str) {
+        self.copy_contents(Contents::Text(text.into()));
+    }
+
+    /// The same with files. Another program can put copies of them somewhere.
+    pub fn copy_files(&mut self, files: Vec<PathBuf>) {
+        self.copy_contents(Contents::Files(files.into()));
+    }
+
+    fn copy_contents(&mut self, contents: Contents) {
         let State { clipboard, last, .. } = &mut self.state;
-        clipboard.copy(text, *last, &self.queue.handle());
+        clipboard.copy(contents, *last, &self.queue.handle());
+    }
+
+    /// Files follow the pointer or the finger that is down on this layer, until somebody lets go. From now on the layer
+    /// hears nothing of that button or finger, but [`Event::Carried`] comes. Says whether it goes.
+    pub fn carry(&mut self, from: LayerId, carried: Carried) -> bool {
+        let State { globals, layers, clipboard, carrying, pointer, touch, .. } = &mut self.state;
+        let (Some(devices), Some(surface), Some(press)) = (clipboard.device(), layers.surface(from), pointer.click)
+        else {
+            return false;
+        };
+        carrying.begin(devices, globals, (from, surface, press), carried, &self.queue.handle());
+        touch.let_go();
+        true
+    }
+
+    /// Where somebody writes on a layer, for the input method and its list of words. Nothing when nobody does any more.
+    pub fn write_at(&mut self, id: LayerId, caret: Option<Area>) {
+        self.state.method.write_at(id, caret);
     }
 
     /// Whether others can still have what was copied here.

@@ -1,10 +1,6 @@
 //! The text that somebody has copied, here or in another program.
 
-use std::fs::File;
-use std::io::Write;
 use std::os::fd::{AsFd, BorrowedFd};
-use std::sync::Arc;
-use std::thread;
 use std::time::Instant;
 
 use wayland_client::globals::GlobalList;
@@ -16,10 +12,9 @@ use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Dispatch, QueueHandle};
 
 use crate::coming::{Coming, Reading};
+use crate::contents::{Contents, TEXTS};
 use crate::layer::LayerId;
 
-/// How programs call a text, with the best first. The others are from programs for X11.
-pub(crate) const TEXTS: [&str; 5] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING", "TEXT"];
 /// A field takes no more, whatever another program sends.
 const MOST: u64 = 1 << 20;
 
@@ -28,7 +23,7 @@ pub(crate) struct Clipboard {
     manager: Option<WlDataDeviceManager>,
     device: Option<WlDataDevice>,
     /// As long as nobody has copied something else.
-    own: Option<(WlDataSource, Arc<str>)>,
+    own: Option<(WlDataSource, Contents)>,
     /// With each, the best way in which it is a text.
     offers: Vec<(WlDataOffer, Option<usize>)>,
     chosen: Option<WlDataOffer>,
@@ -48,15 +43,15 @@ impl Clipboard {
     }
 
     /// `last` is the number of the last click or key: without one nobody has asked for it.
-    pub(crate) fn copy<S>(&mut self, text: &str, last: Option<u32>, handle: &QueueHandle<S>)
+    pub(crate) fn copy<S>(&mut self, contents: Contents, last: Option<u32>, handle: &QueueHandle<S>)
     where
         S: Dispatch<WlDataSource, ()> + 'static,
     {
         let (Some(manager), Some(device), Some(last)) = (&self.manager, &self.device, last) else { return };
         let source = manager.create_data_source(handle, ());
-        TEXTS.iter().for_each(|kind| source.offer((*kind).into()));
+        contents.ways().for_each(|way| source.offer(way.into()));
         device.set_selection(Some(&source), last);
-        if let Some((old, _)) = self.own.replace((source, text.into())) {
+        if let Some((old, _)) = self.own.replace((source, contents)) {
             old.destroy();
         }
     }
@@ -68,8 +63,8 @@ impl Clipboard {
 
     /// Says whether it is already there. Otherwise it comes later, if there is any.
     pub(crate) fn paste(&mut self, to: LayerId) -> bool {
-        if let Some((_, text)) = &self.own {
-            self.come = Some(text.to_string());
+        if let Some((_, contents)) = &self.own {
+            self.come = Some(contents.text());
             return true;
         }
         let kind = |offer: &&WlDataOffer| self.offers.iter().find(|(known, _)| known == *offer)?.1;
@@ -117,7 +112,7 @@ impl Clipboard {
                     self.drop_offer(&old);
                 }
             }
-            // Nothing can be dropped here.
+            // Nothing from other programs can be dropped here.
             wl_data_device::Event::Enter { id: Some(offer), .. } => self.drop_offer(&offer),
             _ => {}
         }
@@ -132,14 +127,20 @@ impl Clipboard {
         }
     }
 
+    /// Whether this is what was copied here.
+    pub(crate) fn has(&self, source: &WlDataSource) -> bool {
+        self.own.as_ref().is_some_and(|(own, _)| own == source)
+    }
+
+    /// With them something can be pulled to other programs.
+    pub(crate) fn device(&self) -> Option<(&WlDataDeviceManager, &WlDataDevice)> {
+        self.manager.as_ref().zip(self.device.as_ref())
+    }
+
     pub(crate) fn source_told(&mut self, source: &WlDataSource, event: wl_data_source::Event) {
-        let Some((_, text)) = self.own.as_ref().filter(|(own, _)| own == source) else { return };
+        let Some((_, contents)) = self.own.as_ref().filter(|(own, _)| own == source) else { return };
         match event {
-            wl_data_source::Event::Send { fd, .. } => {
-                let text = Arc::clone(text);
-                // Whoever reads it may take its time.
-                thread::spawn(move || File::from(fd).write_all(text.as_bytes()));
-            }
+            wl_data_source::Event::Send { mime_type, fd } => contents.send(mime_type, fd),
             wl_data_source::Event::Cancelled => {
                 source.destroy();
                 self.own = None;
@@ -148,8 +149,13 @@ impl Clipboard {
         }
     }
 
-    fn drop_offer(&mut self, offer: &WlDataOffer) {
+    /// Somebody else has it now, who gives it back to the window manager.
+    pub(crate) fn forget(&mut self, offer: &WlDataOffer) {
         self.offers.retain(|(known, _)| known != offer);
+    }
+
+    fn drop_offer(&mut self, offer: &WlDataOffer) {
+        self.forget(offer);
         offer.destroy();
     }
 }
