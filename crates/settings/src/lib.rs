@@ -10,7 +10,7 @@ mod table;
 
 pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
-pub use kinds::{Choice, Kind, Number, Switch};
+pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
 pub use setting::{Named, Setting};
 pub use table::*;
 pub use toml_edit::Value;

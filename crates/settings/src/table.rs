@@ -1,7 +1,7 @@
 //! Every setting there is. One comes here together with what it changes, not before.
 
 use crate::bars::Bars;
-use crate::kinds::{Choice, Switch};
+use crate::kinds::{Choice, Names, Switch, Text};
 use crate::setting::{Named, Setting};
 
 /// Light or dark.
@@ -10,8 +10,16 @@ pub static DARK: Setting<Switch> = Setting { name: "look.dark", kind: Switch(fal
 /// Whether what is behind the bar and the panels is blurred.
 pub static BLUR: Setting<Switch> = Setting { name: "look.blur", kind: Switch(true) };
 
+/// The theme of the icons of programs and files.
+pub static ICONS: Setting<Text> = Setting { name: "look.icons", kind: Text("Plumora") };
+
 /// Which bars there are.
 pub static BARS: Setting<Bars> = Setting { name: "bar.all", kind: Bars };
+
+/// The programs that are always on a bar: the names of their .desktop files without the end, or `files`, `browser`,
+/// `terminal`, `editor` and `store` for the one that is chosen for that.
+pub static BAR_PROGRAMS: Setting<Names> =
+    Setting { name: "bar.programs", kind: Names(&["files", "browser", "terminal", "editor", "store"]) };
 
 /// Whether the windows on a bar have their titles beside them, as long as there is room.
 pub static BAR_TITLES: Setting<Switch> = Setting { name: "bar.titles", kind: Switch(false) };
@@ -50,8 +58,19 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 9] =
-    [&DARK, &BLUR, &BARS, &BAR_TITLES, &BAR_EVERYWHERE, &BAR_JOINS, &BAR_SECONDS, &BAR_DATE, &HOURS];
+pub static ALL: [&dyn Named; 11] = [
+    &DARK,
+    &BLUR,
+    &ICONS,
+    &BARS,
+    &BAR_PROGRAMS,
+    &BAR_TITLES,
+    &BAR_EVERYWHERE,
+    &BAR_JOINS,
+    &BAR_SECONDS,
+    &BAR_DATE,
+    &HOURS,
+];
 
 pub fn called(name: &str) -> Option<&'static dyn Named> {
     ALL.into_iter().find(|setting| setting.name() == name)

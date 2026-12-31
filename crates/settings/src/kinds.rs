@@ -88,6 +88,68 @@ impl Kind for Number {
     }
 }
 
+/// Any text that is not empty.
+pub struct Text(pub &'static str);
+
+impl Kind for Text {
+    type Is = String;
+
+    fn usual(&self) -> String {
+        self.0.into()
+    }
+
+    fn read(&self, value: &Value) -> Option<String> {
+        self.typed(value.as_str()?)
+    }
+
+    fn write(&self, is: &String) -> Value {
+        is.as_str().into()
+    }
+
+    fn typed(&self, word: &str) -> Option<String> {
+        (!word.trim().is_empty()).then(|| word.trim().into())
+    }
+
+    fn allowed(&self) -> String {
+        format!("a name, such as {}", self.0)
+    }
+}
+
+/// Some names in their order, and none twice.
+pub struct Names(pub &'static [&'static str]);
+
+impl Kind for Names {
+    type Is = Vec<String>;
+
+    fn usual(&self) -> Vec<String> {
+        self.0.iter().map(ToString::to_string).collect()
+    }
+
+    fn read(&self, value: &Value) -> Option<Vec<String>> {
+        let mut names: Vec<String> = Vec::new();
+        for value in value.as_array()? {
+            let name = value.as_str()?.trim();
+            if !name.is_empty() && !names.iter().any(|known| known == name) {
+                names.push(name.into());
+            }
+        }
+        Some(names)
+    }
+
+    fn write(&self, is: &Vec<String>) -> Value {
+        is.iter().map(String::as_str).collect::<toml_edit::Array>().into()
+    }
+
+    /// With commas between them. Nothing but a comma is an empty list.
+    fn typed(&self, word: &str) -> Option<Vec<String>> {
+        self.read(&word.split(',').collect::<toml_edit::Array>().into())
+    }
+
+    fn allowed(&self) -> String {
+        format!("names with commas between them, such as {}", self.0.join(","))
+    }
+}
+
 /// One of some words, the usual one first. `T` is what they mean in the code.
 pub struct Choice<T: 'static>(pub &'static [(&'static str, T)]);
 

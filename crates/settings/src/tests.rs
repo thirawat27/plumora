@@ -1,6 +1,6 @@
 use std::fs;
 
-use crate::{ALL, BAR_DATE, BAR_SECONDS, DARK, HOURS, Hours, Settings, Wrong, called};
+use crate::{ALL, BAR_DATE, BAR_PROGRAMS, BAR_SECONDS, DARK, HOURS, Hours, ICONS, Settings, Wrong, called};
 
 fn wrong(place: &str, why: &str) -> Wrong {
     Wrong { place: place.into(), why: why.into() }
@@ -40,6 +40,20 @@ fn what_is_wrong_counts_as_the_usual_and_stays() {
         wrong("other.thing", "is no setting"),
     ];
     assert_eq!(settings.wrong(), expected);
+}
+
+#[test]
+fn names_stay_in_their_order_and_none_is_there_twice() {
+    let mut settings = Settings::read("[bar]\nprograms = [\"b\", \"\", \"a\", \"b\"]\n[look]\nicons = \" \"\n");
+    assert_eq!(settings.get(&BAR_PROGRAMS), ["b", "a"]);
+    assert_eq!(settings.get(&ICONS), "Plumora");
+    settings.set_typed("bar.programs", "files, org.a.Web").unwrap();
+    assert_eq!(settings.get(&BAR_PROGRAMS), ["files", "org.a.Web"]);
+    settings.set_typed("bar.programs", "").unwrap();
+    assert!(settings.get(&BAR_PROGRAMS).is_empty());
+    assert!(settings.text().contains("programs = []"), "{}", settings.text());
+    settings.set(&ICONS, &"Papirus".into());
+    assert_eq!(Settings::read(&settings.text()).get(&ICONS), "Papirus");
 }
 
 #[test]

@@ -25,13 +25,21 @@ pub fn as_json(value: &Value) -> serde_json::Value {
         Value::String(text) => json!(text.value()),
         Value::Integer(number) => json!(number.value()),
         Value::Boolean(is) => json!(is.value()),
+        Value::Array(all) => all.iter().map(as_json).collect(),
+        Value::InlineTable(all) => all.iter().map(|(name, value)| (name.to_string(), as_json(value))).collect(),
         other => json!(other.to_string()),
     }
 }
 
 /// As it is typed.
 fn plain(value: &Value) -> String {
-    value.as_str().map_or_else(|| value.to_string(), String::from)
+    // Names have commas between them, and everything else is as in the file.
+    let names = value.as_array().and_then(|all| all.iter().map(Value::as_str).collect::<Option<Vec<_>>>());
+    match (value.as_str(), names) {
+        (Some(text), _) => text.into(),
+        (None, Some(names)) => names.join(","),
+        (None, None) => value.to_string(),
+    }
 }
 
 pub fn all(out: &mut impl Write, json: bool) -> Result<(), Failure> {
