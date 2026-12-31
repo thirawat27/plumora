@@ -1,24 +1,12 @@
 #include "shortcut.h"
 
 #include <wlr/types/wlr_keyboard.h>
-#include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 #include <xkbcommon/xkbcommon.h>
 
-#include "across.h"
+#include "action.h"
 #include "adjust.h"
-#include "aside.h"
 #include "choice.h"
-#include "desk.h"
-#include "desktop.h"
-#include "rearrange.h"
-#include "screen.h"
-#include "server.h"
-#include "snap.h"
-#include "space.h"
-#include "stage.h"
-#include "tabs.h"
-#include "window.h"
 
 enum {
 	SHIFT = WLR_MODIFIER_SHIFT,
@@ -27,104 +15,75 @@ enum {
 	SUPER = WLR_MODIFIER_LOGO,
 };
 
-static void close(struct server *server, uint32_t value) {
-	if (server->active != NULL) {
-		server->active->kind->close(server->active);
-	}
-}
-
-static void snap(struct server *server, uint32_t direction) {
-	if (server->active != NULL) {
-		snap_toward(server->active, direction);
-	}
-}
-
-static void keep_on_top(struct server *server, uint32_t value) {
-	if (server->active != NULL) {
-		desk_keep_on_top(server->active, !server->active->on_top);
-	}
-}
-
-static void keep_everywhere(struct server *server, uint32_t value) {
-	if (server->active != NULL) {
-		desk_keep_everywhere(server->active, !window_root(server->active)->everywhere);
-	}
-}
-
-static void roll(struct server *server, uint32_t rolled) {
-	if (server->active != NULL) {
-		desk_roll(server->active, rolled != 0);
-	}
-}
-
-static void adjust(struct server *server, uint32_t what) {
-	if (server->active != NULL) {
-		adjust_begin(server->active, (enum adjust)what);
-	}
-}
-
-static void ask_menu(struct server *server, uint32_t value) {
-	if (server->active != NULL) {
-		desktop_ask_menu(server->active, server->active->box.x, server->active->box.y);
-	}
-}
-
-static void show_desktop(struct server *server, uint32_t value) {
-	desk_clear(server);
-}
-
 // The keys of 0.4.0, and others that people know from Windows.
 static const struct shortcut {
 	uint32_t modifiers;
 	xkb_keysym_t sign; // without Shift
-	void (*does)(struct server *server, uint32_t value);
-	uint32_t value;
+	const char *action;
 } all[] = {
-	{ALT, XKB_KEY_Tab, choice_step, 0},
-	{ALT | SHIFT, XKB_KEY_Tab, choice_step, CHOICE_BACK},
-	{ALT, XKB_KEY_grave, choice_step, CHOICE_SAME},
-	{ALT | SHIFT, XKB_KEY_grave, choice_step, CHOICE_SAME | CHOICE_BACK},
-	{ALT, XKB_KEY_F4, close, 0},
-	{ALT, XKB_KEY_space, ask_menu, 0},
-	{ALT, XKB_KEY_F7, adjust, ADJUST_PLACE},
-	{ALT, XKB_KEY_F8, adjust, ADJUST_SIZE},
-	{SUPER, XKB_KEY_d, show_desktop, 0},
-	{CTRL | SUPER, XKB_KEY_t, keep_on_top, 0},
-	{CTRL | SUPER, XKB_KEY_a, keep_everywhere, 0},
-	{CTRL | SUPER, XKB_KEY_Up, roll, 1},
-	{CTRL | SUPER, XKB_KEY_Down, roll, 0},
-	{SUPER, XKB_KEY_Left, snap, WLR_EDGE_LEFT},
-	{SUPER, XKB_KEY_Right, snap, WLR_EDGE_RIGHT},
-	{SUPER, XKB_KEY_Up, snap, WLR_EDGE_TOP},
-	{SUPER, XKB_KEY_Down, snap, WLR_EDGE_BOTTOM},
-	{SUPER, XKB_KEY_t, rearrange_next_way, 0},
-	{SUPER, XKB_KEY_f, rearrange_loosen, 0},
-	{SUPER, XKB_KEY_w, rearrange_widen, 0},
-	{SUPER, XKB_KEY_j, rearrange_join, 0},
-	{ALT | SUPER, XKB_KEY_Left, rearrange_look_toward, WLR_EDGE_LEFT},
-	{ALT | SUPER, XKB_KEY_Right, rearrange_look_toward, WLR_EDGE_RIGHT},
-	{ALT | SUPER, XKB_KEY_Up, rearrange_look_toward, WLR_EDGE_TOP},
-	{ALT | SUPER, XKB_KEY_Down, rearrange_look_toward, WLR_EDGE_BOTTOM},
-	{SUPER, XKB_KEY_s, aside_show, 0},
-	{ALT | SUPER, XKB_KEY_s, aside_change, 0},
-	{SUPER, XKB_KEY_g, tabs_change, 0},
-	{SUPER, XKB_KEY_Page_Down, tabs_go, 0},
-	{SUPER, XKB_KEY_Page_Up, tabs_go, 1},
-	{SHIFT | SUPER, XKB_KEY_Page_Down, tabs_carry, 0},
-	{SHIFT | SUPER, XKB_KEY_Page_Up, tabs_carry, 1},
-	{CTRL | SUPER, XKB_KEY_Left, space_go_left, 0},
-	{CTRL | SUPER, XKB_KEY_Right, space_go_right, 0},
-	{CTRL | SHIFT | SUPER, XKB_KEY_Left, space_take_left, 0},
-	{CTRL | SHIFT | SUPER, XKB_KEY_Right, space_take_right, 0},
-	{CTRL | SUPER, XKB_KEY_d, space_add, 0},
-	{CTRL | SUPER, XKB_KEY_F4, space_remove, 0},
-	{SUPER, XKB_KEY_grave, across_go, 0},
-	{SUPER, XKB_KEY_o, across_take, 0},
-	{SHIFT | SUPER, XKB_KEY_o, across_swap, 0},
-	{SHIFT | SUPER, XKB_KEY_Right, across_take, 0},
-	{SHIFT | SUPER, XKB_KEY_Left, across_take, 1},
-	{SUPER, XKB_KEY_p, stage_change, 0},
-	{SHIFT | SUPER, XKB_KEY_p, stage_hold, 0},
+	{ALT, XKB_KEY_Tab, "windows next"},
+	{ALT | SHIFT, XKB_KEY_Tab, "windows previous"},
+	{ALT, XKB_KEY_grave, "windows same next"},
+	{ALT | SHIFT, XKB_KEY_grave, "windows same previous"},
+	{ALT, XKB_KEY_F4, "close"},
+	{ALT, XKB_KEY_space, "menu"},
+	{ALT, XKB_KEY_F7, "move"},
+	{ALT, XKB_KEY_F8, "resize"},
+	{SUPER, XKB_KEY_d, "show-desktop"},
+	{CTRL | SUPER, XKB_KEY_t, "on-top"},
+	{CTRL | SUPER, XKB_KEY_a, "everywhere"},
+	{CTRL | SUPER, XKB_KEY_Up, "roll"},
+	{CTRL | SUPER, XKB_KEY_Down, "unroll"},
+	{SUPER, XKB_KEY_Left, "snap left"},
+	{SUPER, XKB_KEY_Right, "snap right"},
+	{SUPER, XKB_KEY_Up, "snap up"},
+	{SUPER, XKB_KEY_Down, "snap down"},
+	{SUPER, XKB_KEY_t, "arrange next"},
+	{SUPER, XKB_KEY_f, "float"},
+	{SUPER, XKB_KEY_w, "widen"},
+	{SUPER, XKB_KEY_j, "join"},
+	{ALT | SUPER, XKB_KEY_Left, "look left"},
+	{ALT | SUPER, XKB_KEY_Right, "look right"},
+	{ALT | SUPER, XKB_KEY_Up, "look up"},
+	{ALT | SUPER, XKB_KEY_Down, "look down"},
+	{SUPER, XKB_KEY_s, "aside show"},
+	{ALT | SUPER, XKB_KEY_s, "aside"},
+	{SUPER, XKB_KEY_g, "tabs"},
+	{SUPER, XKB_KEY_Page_Down, "tab next"},
+	{SUPER, XKB_KEY_Page_Up, "tab previous"},
+	{SHIFT | SUPER, XKB_KEY_Page_Down, "tab take next"},
+	{SHIFT | SUPER, XKB_KEY_Page_Up, "tab take previous"},
+	{CTRL | SUPER, XKB_KEY_Left, "workspace previous"},
+	{CTRL | SUPER, XKB_KEY_Right, "workspace next"},
+	{CTRL | SHIFT | SUPER, XKB_KEY_Left, "workspace take previous"},
+	{CTRL | SHIFT | SUPER, XKB_KEY_Right, "workspace take next"},
+	{CTRL | SUPER, XKB_KEY_d, "workspace add"},
+	{CTRL | SUPER, XKB_KEY_F4, "workspace remove"},
+	{SUPER, XKB_KEY_grave, "screen next"},
+	{SUPER, XKB_KEY_o, "screen take next"},
+	{SHIFT | SUPER, XKB_KEY_o, "screen swap"},
+	{SHIFT | SUPER, XKB_KEY_Right, "screen take next"},
+	{SHIFT | SUPER, XKB_KEY_Left, "screen take previous"},
+	{SUPER, XKB_KEY_p, "stage"},
+	{SHIFT | SUPER, XKB_KEY_p, "stage hold"},
+	{SUPER, XKB_KEY_1, "workspace 1"},
+	{SUPER, XKB_KEY_2, "workspace 2"},
+	{SUPER, XKB_KEY_3, "workspace 3"},
+	{SUPER, XKB_KEY_4, "workspace 4"},
+	{SUPER, XKB_KEY_5, "workspace 5"},
+	{SUPER, XKB_KEY_6, "workspace 6"},
+	{SUPER, XKB_KEY_7, "workspace 7"},
+	{SUPER, XKB_KEY_8, "workspace 8"},
+	{SUPER, XKB_KEY_9, "workspace 9"},
+	{SHIFT | SUPER, XKB_KEY_1, "workspace take 1"},
+	{SHIFT | SUPER, XKB_KEY_2, "workspace take 2"},
+	{SHIFT | SUPER, XKB_KEY_3, "workspace take 3"},
+	{SHIFT | SUPER, XKB_KEY_4, "workspace take 4"},
+	{SHIFT | SUPER, XKB_KEY_5, "workspace take 5"},
+	{SHIFT | SUPER, XKB_KEY_6, "workspace take 6"},
+	{SHIFT | SUPER, XKB_KEY_7, "workspace take 7"},
+	{SHIFT | SUPER, XKB_KEY_8, "workspace take 8"},
+	{SHIFT | SUPER, XKB_KEY_9, "workspace take 9"},
 };
 
 static struct xkb_keymap *english;
@@ -159,15 +118,6 @@ static const struct shortcut *find(uint32_t modifiers, xkb_keysym_t sign) {
 	return NULL;
 }
 
-// Super with a digit goes to that workspace, and with Shift the window comes along.
-static bool use_number(struct server *server, uint32_t modifiers, xkb_keysym_t sign) {
-	if (sign < XKB_KEY_1 || sign > XKB_KEY_9 || (modifiers & ~(uint32_t)SHIFT) != SUPER) {
-		return false;
-	}
-	(modifiers == SUPER ? space_go : space_take)(server, sign - XKB_KEY_1 + 1);
-	return true;
-}
-
 bool shortcut_repeats(uint32_t key) {
 	static const xkb_keysym_t steps[] = {XKB_KEY_Left, XKB_KEY_Right, XKB_KEY_Up, XKB_KEY_Down, XKB_KEY_Tab, XKB_KEY_grave};
 	const xkb_keysym_t sign = sign_of(english, key + 8, 0);
@@ -196,8 +146,8 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 		shortcut = find(modifiers, plain);
 	}
 	if (shortcut == NULL) {
-		return use_number(server, modifiers, plain);
+		return false;
 	}
-	shortcut->does(server, shortcut->value);
+	action_ask(server, shortcut->action);
 	return true;
 }

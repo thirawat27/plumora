@@ -45,14 +45,16 @@ struct program {
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
 	struct zxdg_decoration_manager_v1 *frames;
 	struct xdg_activation_v1 *activation;
-	uint32_t titles_name, desktop_name; // of plumora_frames_v1, which only one program may bind, and plumora_desktop_v1
+	// Of plumora_frames_v1, which only one program may bind, plumora_desktop_v1 and plumora_trial_v1.
+	uint32_t titles_name, desktop_name, trial_name;
 	bool wants_frames; // for the windows that it opens from now on
 
 	struct wl_surface *pointed; // the surface below the pointer
 	int pointed_x, pointed_y; // the place in it
 	struct wl_surface *typed; // the surface with the keyboard
 	unsigned keys_heard; // how often a key went down or up
-	uint32_t serial; // of the last button
+	uint32_t serial, button; // of the last button
+	unsigned clicks; // how often a button went down
 	struct ext_foreign_toplevel_handle_v1 *last_name;
 	struct zwlr_foreign_toplevel_handle_v1 *last_handle;
 };

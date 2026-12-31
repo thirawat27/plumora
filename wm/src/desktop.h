@@ -15,6 +15,8 @@ void desktop_finish(struct server *server);
 // Whether this program must not see that there is such a thing.
 bool desktop_hides(const struct wl_client *client, const struct wl_global *global);
 
+// Somebody wants something that the desktop does, such as "overview".
+void desktop_ask(const char *action);
 // Somebody wants the menu of this window at this point.
 void desktop_ask_menu(struct window *window, double x, double y);
 

@@ -34,14 +34,15 @@ scanner = find_program(dependency('wayland-scanner', native: true).get_variable(
 server_code = []
 background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
 shell = files('../protocol/plumora-shell-v1.xml')
-foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect, shell]
+trial = files('../protocol/plumora-trial-v1.xml')
+foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect, shell, trial]
 	server_code += custom_target(
 		input: file,
 		output: '@BASENAME@-protocol.h',
 		command: [scanner, 'server-header', '@INPUT@', '@OUTPUT@'],
 	)
 endforeach
-foreach file : [background_effect, shell]
+foreach file : [background_effect, shell, trial]
 	server_code += custom_target(
 		input: file,
 		output: '@BASENAME@-protocol.c',
@@ -51,6 +52,7 @@ endforeach
 
 sources = files(
 	'src/across.c',
+	'src/action.c',
 	'src/adjust.c',
 	'src/arrange.c',
 	'src/aside.c',
@@ -63,6 +65,7 @@ sources = files(
 	'src/cursor.c',
 	'src/desk.c',
 	'src/desktop.c',
+	'src/device.c',
 	'src/effects.c',
 	'src/frame.c',
 	'src/grab.c',
@@ -75,6 +78,7 @@ sources = files(
 	'src/place.c',
 	'src/pointer.c',
 	'src/popup.c',
+	'src/press.c',
 	'src/programs.c',
 	'src/rearrange.c',
 	'src/screen.c',
@@ -86,6 +90,7 @@ sources = files(
 	'src/tabs.c',
 	'src/tile.c',
 	'src/title.c',
+	'src/touch.c',
 	'src/trial.c',
 	'src/trust.c',
 	'src/window.c',
@@ -118,6 +123,7 @@ protocols = {
 	'xdg-shell': wayland_protocols / 'stable/xdg-shell/xdg-shell.xml',
 	'ext-background-effect-v1': background_effect,
 	'plumora-shell-v1': shell,
+	'plumora-trial-v1': trial,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
@@ -147,11 +153,12 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'effects', 'long', 'roll', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'trust', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'effects', 'long', 'roll', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'touch', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',
 		'tests/camera.c',
+		'tests/finger.c',
 		'tests/program.c',
 		'tests/told.c',
 		test_code,

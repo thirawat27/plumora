@@ -2,6 +2,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include "finger.h"
 #include "program.h"
 
 #define RED 0xffff0000
@@ -179,6 +180,23 @@ int main(int count, char *words[]) {
 	hand_move(program, 300, 360);
 	CHECK(program->pointed == green->surface);
 	hand_press(program, false);
+
+	// The same with a finger.
+	struct fingers *fingers = fingers_start(program, true);
+	red = window_open(program, 200, 200, RED, "from");
+	finger_down(program, fingers, 1, 640, 360);
+	start_drag(program, device, red->surface, NULL, fingers->serial);
+	finger_move(program, fingers, 1, 300, 360);
+	CHECK(seen.over == green->surface && seen.fits && !seen.cancelled);
+	finger_move(program, fingers, 1, 5, 5);
+	CHECK(seen.over == NULL);
+	finger_move(program, fingers, 1, 300, 360);
+	wl_data_offer_accept(seen.offer, seen.serial, type);
+	wl_data_offer_set_actions(seen.offer, WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY,
+		WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY);
+	program_settle(program);
+	finger_up(program, fingers, 1);
+	CHECK(seen.dropped);
 	program_end(program);
 	return EXIT_SUCCESS;
 }

@@ -184,11 +184,16 @@ static void on_request_minimize(struct wl_listener *listener, void *data) {
 	desk_minimize(&own->window, own->toplevel->requested.minimized);
 }
 
-// Only while the pointer is really held down on this window: no program may take hold of the pointer by itself.
+// Only while a button or a finger is really held down on this window: no program may take hold of them by itself.
 static bool is_held(const struct xdg_window *own, uint32_t serial) {
 	struct wlr_seat *seat = own->window.server->seat;
 	struct wlr_surface *focused = seat->pointer_state.focused_surface;
-	return focused != NULL && wlr_surface_get_root_surface(focused) == own->toplevel->base->surface &&
+	struct wlr_touch_point *finger;
+	const struct wlr_surface *surface = own->toplevel->base->surface;
+	if (wlr_seat_validate_touch_grab_serial(seat, NULL, serial, &finger)) {
+		return wlr_surface_get_root_surface(finger->surface) == surface;
+	}
+	return focused != NULL && wlr_surface_get_root_surface(focused) == surface &&
 		wlr_seat_validate_pointer_grab_serial(seat, focused, serial);
 }
 

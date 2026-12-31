@@ -15,6 +15,7 @@
 #include "ext-image-capture-source-v1-client.h"
 #include "ext-image-copy-capture-v1-client.h"
 #include "plumora-shell-v1-client.h"
+#include "plumora-trial-v1-client.h"
 #include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
@@ -52,6 +53,8 @@ static void on_pointer_leave(void *data, struct wl_pointer *pointer, uint32_t se
 static void on_pointer_button(void *data, struct wl_pointer *pointer, uint32_t serial, uint32_t time, uint32_t button,
 		uint32_t state) {
 	((struct program *)data)->serial = serial;
+	((struct program *)data)->button = button;
+	((struct program *)data)->clicks += state;
 }
 static void on_pointer_axis(void *data, struct wl_pointer *pointer, uint32_t time, uint32_t axis, wl_fixed_t value) {
 }
@@ -159,6 +162,9 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 	}
 	if (strcmp(interface, plumora_desktop_v1_interface.name) == 0) {
 		program->desktop_name = name;
+	}
+	if (strcmp(interface, plumora_trial_v1_interface.name) == 0) {
+		program->trial_name = name;
 	}
 	for (unsigned at = 0; at < sizeof(known) / sizeof(known[0]); at++) {
 		if (strcmp(interface, known[at].interface->name) == 0 && *known[at].place == NULL) {

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="plumora_trial_v1">
+  <description summary="fingers and pens for the tests">
+    A window manager that is started for a test, with a screen that nobody sees, gets a touchscreen, a touchpad and a pen
+    from here. For mice and keyboards there are protocols that others know as well. In a session nobody ever sees this.
+  </description>
+
+  <interface name="plumora_trial_v1" version="1">
+    <description summary="a touchscreen, a touchpad and a pen">
+      They are plugged in when somebody binds this. Places are points of all screens together.
+    </description>
+
+    <request name="destroy" type="destructor"/>
+
+    <request name="touch_down">
+      <arg name="finger" type="int"/>
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+    </request>
+    <request name="touch_move">
+      <arg name="finger" type="int"/>
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+    </request>
+    <request name="touch_up">
+      <arg name="finger" type="int"/>
+    </request>
+    <request name="touch_cancel">
+      <arg name="finger" type="int"/>
+    </request>
+    <request name="touch_frame">
+      <description summary="all of this belongs together"/>
+    </request>
+
+    <request name="swipe_begin">
+      <arg name="fingers" type="uint"/>
+    </request>
+    <request name="swipe_move">
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+    </request>
+    <request name="swipe_end">
+      <arg name="cancelled" type="uint"/>
+    </request>
+    <request name="pinch_begin">
+      <arg name="fingers" type="uint"/>
+    </request>
+    <request name="pinch_move">
+      <arg name="scale" type="fixed" summary="counted from the beginning"/>
+    </request>
+    <request name="pinch_end">
+      <arg name="cancelled" type="uint"/>
+    </request>
+    <request name="hold_begin">
+      <arg name="fingers" type="uint"/>
+    </request>
+    <request name="hold_end">
+      <arg name="cancelled" type="uint"/>
+    </request>
+
+    <request name="pen_near">
+      <description summary="the pen comes to the tablet, or leaves it"/>
+      <arg name="near" type="uint"/>
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+    </request>
+    <request name="pen_move">
+      <arg name="x" type="fixed"/>
+      <arg name="y" type="fixed"/>
+      <arg name="pressure" type="fixed" summary="from 0 to 1"/>
+    </request>
+    <request name="pen_tip">
+      <arg name="down" type="uint"/>
+    </request>
+    <request name="pen_button">
+      <arg name="button" type="uint" summary="as in linux/input-event-codes.h"/>
+      <arg name="down" type="uint"/>
+    </request>
+  </interface>
+</protocol>

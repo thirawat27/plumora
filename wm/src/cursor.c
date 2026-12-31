@@ -1,5 +1,6 @@
 #include "cursor.h"
 
+#include <stdbool.h>
 #include <stdlib.h>
 #include <wlr/types/wlr_cursor.h>
 #include <wlr/types/wlr_xcursor_manager.h>
@@ -7,6 +8,7 @@
 #include "server.h"
 
 static struct wlr_xcursor_manager *shapes;
+static bool hidden;
 
 void cursor_start(struct server *server) {
 	server->cursor = wlr_cursor_create();
@@ -20,8 +22,28 @@ void cursor_finish(struct server *server) {
 	server->cursor = NULL;
 }
 
+void cursor_hide(struct server *server) {
+	hidden = true;
+	wlr_cursor_unset_image(server->cursor);
+}
+
+void cursor_reveal(struct server *server) {
+	if (hidden) {
+		hidden = false;
+		cursor_show(server, "default");
+	}
+}
+
 void cursor_show(struct server *server, const char *name) {
-	wlr_cursor_set_xcursor(server->cursor, shapes, name);
+	if (!hidden) {
+		wlr_cursor_set_xcursor(server->cursor, shapes, name);
+	}
+}
+
+void cursor_show_surface(struct server *server, struct wlr_surface *surface, int x, int y) {
+	if (!hidden) {
+		wlr_cursor_set_surface(server->cursor, surface, x, y);
+	}
 }
 
 struct wlr_xcursor_image *cursor_default_image(struct server *server) {

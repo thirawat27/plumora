@@ -201,6 +201,14 @@
     <event name="choice_end">
       <description summary="nobody chooses any more"/>
     </event>
+
+    <event name="ask">
+      <description summary="somebody wants something that the desktop does">
+        A key, some fingers or a corner of the screen has an action that the window manager does not know, such as
+        "overview".
+      </description>
+      <arg name="action" type="string"/>
+    </event>
   </interface>
 
   <interface name="plumora_window_v1" version="1">

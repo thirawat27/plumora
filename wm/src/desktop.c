@@ -135,6 +135,13 @@ static void on_choice_change(struct wl_listener *listener, void *data) {
 	}
 }
 
+void desktop_ask(const char *action) {
+	const struct viewer *viewer;
+	wl_list_for_each(viewer, &parts.viewers, link) {
+		plumora_desktop_v1_send_ask(viewer->resource, action);
+	}
+}
+
 void desktop_ask_menu(struct window *window, double x, double y) {
 	const struct viewer *viewer;
 	const struct screen *screen = screens_at(window->server, x, y);

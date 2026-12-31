@@ -23,6 +23,7 @@
 #include "background.h"
 #include "desktop.h"
 #include "cursor.h"
+#include "device.h"
 #include "effects.h"
 #include "keyboard.h"
 #include "layer.h"
@@ -36,6 +37,7 @@
 #include "stage.h"
 #include "tile.h"
 #include "title.h"
+#include "touch.h"
 #include "trial.h"
 #include "trust.h"
 #include "windows.h"
@@ -87,8 +89,12 @@ static void add_input(struct server *server, struct wlr_input_device *device) {
 		keyboards_add(server, device);
 		can |= WL_SEAT_CAPABILITY_KEYBOARD;
 	} else if (device->type == WLR_INPUT_DEVICE_POINTER) {
-		pointer_add(server, device);
+		devices_add(server, device);
 		can |= WL_SEAT_CAPABILITY_POINTER;
+	} else if (device->type == WLR_INPUT_DEVICE_TOUCH) {
+		// Where a program knows nothing of fingers they do what a mouse does.
+		devices_add(server, device);
+		can |= WL_SEAT_CAPABILITY_TOUCH | WL_SEAT_CAPABILITY_POINTER;
 	}
 	wlr_seat_set_capabilities(server->seat, can);
 }
@@ -178,7 +184,9 @@ static bool start(struct server *server) {
 	programs_start(server);
 	keyboards_start(server);
 	cursor_start(server);
+	devices_start(server);
 	pointer_start(server);
+	touch_start(server);
 	windows_start(server);
 	tiles_start(server);
 	titles_start(server);
@@ -249,7 +257,9 @@ static void finish(struct server *server) {
 	tiles_finish(server);
 	windows_finish(server);
 	shortcuts_finish();
+	touch_finish(server);
 	pointer_finish(server);
+	devices_finish(server);
 	cursor_finish(server);
 	programs_finish(server);
 	screens_finish(server);
