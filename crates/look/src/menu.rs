@@ -7,7 +7,7 @@ use plumora_surface::{Layer, Look, Side};
 
 use crate::parts::{button, panel};
 use crate::pictures::{Icon, show_icon};
-use crate::text::layout;
+use crate::text::layout_line;
 use crate::window::Popup;
 
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
@@ -104,6 +104,18 @@ impl<T: Clone> Menu<T> {
         let popup = Popup { on: on.clone(), around, side, size: (0, 0), takes_clicks: true };
         let mut menu = Self { popup, items: Vec::new(), has_before: false, rolled: 0.0, marked: None, pointer: None };
         menu.fill(ui, items);
+        menu
+    }
+
+    /// For a click on a place that is no button. It opens right there, and never goes out of its room.
+    pub fn at(ui: &mut Ui, on: &Layer, spot: Vec2, (room, is_from_right): (Rect, bool), items: Vec<Item<T>>) -> Self {
+        let mut menu = Self::new(ui, (on, Side::Below), room, items);
+        let size = vec2(menu.popup.size.0 as f32, menu.popup.size.1 as f32) - Vec2::splat(2.0 * MARGIN);
+        let left = if is_from_right { spot.x - size.x } else { spot.x };
+        let left = left.min(room.max.x - size.x).max(room.min.x);
+        let top = spot.y.min(room.max.y - size.y).max(room.min.y);
+        // It opens below the middle of this, and its shadow lies over it.
+        menu.popup.around = rect(left, top - MARGIN - 1.0, size.x, 1.0);
         menu
     }
 
@@ -279,7 +291,7 @@ fn before(has_before: bool) -> f32 {
 }
 
 fn line(ui: &mut Ui, text: &str) -> std::sync::Arc<TextLayout> {
-    layout(ui, text, &TEXT, Some(LONGEST))
+    layout_line(ui, text, &TEXT, LONGEST)
 }
 
 #[cfg(test)]

@@ -15,6 +15,13 @@ pub fn layout(ui: &mut Ui, text: &str, style: &TextStyle, width: Option<f32>) ->
     ui.layout_text(&marked(text), style, width)
 }
 
+/// As wide as its letters, and shortened where it would be wider than this. In a given width, a line that is read from the
+/// right takes all of it.
+pub fn layout_line(ui: &mut Ui, text: &str, style: &TextStyle, most: f32) -> Arc<TextLayout> {
+    let line = layout(ui, text, style, None);
+    if line.size.x <= most { line } else { layout(ui, text, style, Some(most)) }
+}
+
 /// The same without a screen.
 pub(crate) fn measure(engine: &mut TextEngine, text: &str, style: &TextStyle) -> Arc<TextLayout> {
     engine.layout(&marked(text), style, None)

@@ -8,6 +8,7 @@ use alovira::{ImageId, Motion, Ui};
 use plumora_base::complain;
 use plumora_settings::{DARK, Settings, WALLPAPER};
 
+use crate::light::Light;
 use crate::paper::{NEXT, Paper, Pixels, ground, pixels};
 
 /// How often it looks whether a picture is ready.
@@ -21,12 +22,16 @@ const SMALLER: u32 = 4;
 const SOFT: u32 = 6;
 const AROUND: usize = 5;
 
+/// A picture with its size, and how light it is.
+type Comes = ((u32, u32), Pixels, Light);
+
 /// What a screen shows, and what it will.
 #[derive(Default)]
 pub struct Backdrop {
     is_soft: bool,
     wanted: Option<(Paper, (u32, u32))>,
-    comes: Option<Receiver<((u32, u32), Pixels)>>,
+    comes: Option<Receiver<Comes>>,
+    light: Light,
     image: Option<ImageId>,
     /// Fades out below the new one.
     old: Option<ImageId>,
@@ -39,8 +44,8 @@ impl Backdrop {
         Self { is_soft: true, ..Self::default() }
     }
 
-    /// The wallpaper that somebody has chosen, in all of the area.
-    pub fn show(&mut self, ui: &mut Ui, settings: &Settings) {
+    /// The wallpaper that somebody has chosen, in all of the area. Says how light it is.
+    pub fn show(&mut self, ui: &mut Ui, settings: &Settings) -> &Light {
         let dark = settings.get(&DARK);
         let now = plumora_words::now();
         let paper = Paper::of(&settings.get(&WALLPAPER), dark, (now.hour(), now.minute()));
@@ -54,18 +59,26 @@ impl Backdrop {
         let size = [place.width(), place.height()]
             .map(|long| (long * ui.ctx.pixels_per_point() / smaller).round().max(1.0) as u32);
         self.draw(ui, paper, (size[0], size[1]), dark);
+        &self.light
     }
 
     fn draw(&mut self, ui: &mut Ui, paper: Paper, size: (u32, u32), dark: bool) {
         let place = ui.area();
-        ui.painter().fill(place, 0.0, ground(&paper, dark));
+        let ground = ground(&paper, dark);
+        ui.painter().fill(place, 0.0, ground);
         let wanted = Some((paper, size));
         if self.wanted != wanted {
             self.wanted.clone_from(&wanted);
+            if let Some((Paper::Color(color), _)) = &wanted {
+                self.light = Light::of_color(*color);
+            } else if self.image.is_none() {
+                self.light = Light::of_color(ground);
+            }
             self.comes = wanted.map(|(paper, size)| begin(paper, size, self.is_soft));
         }
         match self.comes.as_ref().map(Receiver::try_recv) {
-            Some(Ok((size, pixels))) => {
+            Some(Ok((size, pixels, light))) => {
+                self.light = light;
                 ui.ctx.request_repaint_after(READY);
                 let image = ui.ctx.add_image(size.0, size.1, pixels);
                 if let Some(old) = std::mem::replace(&mut self.old, self.image.take()) {
@@ -101,7 +114,7 @@ impl Backdrop {
 }
 
 /// A large screen gets a small picture first, for which nobody has to wait.
-fn begin(paper: Paper, size: (u32, u32), is_soft: bool) -> Receiver<((u32, u32), Pixels)> {
+fn begin(paper: Paper, size: (u32, u32), is_soft: bool) -> Receiver<Comes> {
     let (gives, comes) = channel();
     thread::spawn(move || {
         let is_large = u64::from(size.0) * u64::from(size.1) > LARGE && !matches!(paper, Paper::File(_));
@@ -117,7 +130,8 @@ fn begin(paper: Paper, size: (u32, u32), is_soft: bool) -> Receiver<((u32, u32),
                 soften(&mut pixels, size);
             }
             // Nobody waits for it any more when another one is wanted.
-            if gives.send((size, pixels)).is_err() {
+            let light = Light::of(&pixels, size);
+            if gives.send((size, pixels, light)).is_err() {
                 return;
             }
         }

@@ -1,8 +1,8 @@
 //! What somebody does with the keys and the pointer, in the words of Alovira.
 
-use alovira::input::{self, Event as Input, Modifiers};
-use alovira::{Cursor, vec2};
-use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent, Shape};
+use alovira::input::{self, Event as Input, Modifiers, Touch};
+use alovira::{Cursor, Vec2, vec2};
+use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent, Shape, TouchEvent, Written};
 
 pub(crate) fn pressed(told: KeyEvent) -> impl Iterator<Item = Input> {
     let (first, second) = match told {
@@ -29,6 +29,24 @@ pub(crate) fn pointed(told: PointerEvent, zoom: f32) -> Option<Input> {
         // Wayland tells how far the finger or the wheel goes, and Alovira wants to know where the page goes.
         PointerEvent::Scrolled(right, down) => Input::Scroll(vec2(-right, -down)),
     })
+}
+
+pub(crate) fn touched(told: TouchEvent, zoom: f32) -> Input {
+    // Where it was last is where it is lifted.
+    const NOWHERE: Vec2 = Vec2 { x: f32::NAN, y: f32::NAN };
+    match told {
+        TouchEvent::Down(x, y) => Input::Touch(Touch::Down, vec2(x, y) / zoom),
+        TouchEvent::Moved(x, y) => Input::Touch(Touch::Moved, vec2(x, y) / zoom),
+        TouchEvent::Up => Input::Touch(Touch::Up, NOWHERE),
+        TouchEvent::Canceled => Input::Touch(Touch::Canceled, NOWHERE),
+    }
+}
+
+/// First what is finished, and then what is not.
+pub(crate) fn written(told: Written) -> impl Iterator<Item = Input> {
+    let Written { text, composing, caret } = told;
+    let text = (!text.is_empty()).then_some(Input::Text(text));
+    text.into_iter().chain([Input::Compose(composing, caret)])
 }
 
 /// The same key for Alovira. It has none for those that write nothing.
@@ -62,5 +80,32 @@ pub(crate) fn shape_of(cursor: Cursor) -> Shape {
         Cursor::ResizeDiagonal => Shape::Falling,
         Cursor::ResizeAntiDiagonal => Shape::Rising,
         _ => Shape::Arrow,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use alovira::input::{Event, Input, Touch};
+    use alovira::vec2;
+    use plumora_surface::{TouchEvent, Written};
+
+    use super::{touched, written};
+
+    #[test]
+    fn a_finger_is_lifted_where_it_was() {
+        let mut input = Input::new();
+        for told in [TouchEvent::Down(20.0, 40.0), TouchEvent::Moved(40.0, 40.0), TouchEvent::Up] {
+            input.apply(&touched(told, 2.0), 0.0);
+        }
+        assert_eq!((input.pointer, input.released, input.canceled), (Some(vec2(20.0, 20.0)), true, false));
+        assert_eq!(touched(TouchEvent::Down(2.0, 4.0), 2.0), Event::Touch(Touch::Down, vec2(1.0, 2.0)));
+    }
+
+    #[test]
+    fn what_is_finished_comes_before_what_is_not() {
+        let told = Written { text: "日本".into(), composing: "ご".into(), caret: Some(3) };
+        let wanted = [Event::Text("日本".into()), Event::Compose("ご".into(), Some(3))];
+        assert_eq!(written(told).collect::<Vec<_>>(), wanted);
+        assert_eq!(written(Written::default()).collect::<Vec<_>>(), [Event::Compose(String::new(), None)]);
     }
 }

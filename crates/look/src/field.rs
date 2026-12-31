@@ -1,6 +1,7 @@
 //! A field for one line of text. That of Alovira begins at the left in every language, and loses the number in front of a
 //! word that is read from the right, as in `5 كم`.
 
+use std::ops::Range;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -28,8 +29,8 @@ pub struct Field {
     text: String,
     /// The byte before which the caret stands.
     caret: usize,
-    /// All of it is chosen, and the next letter takes its place.
-    is_chosen: bool,
+    /// This part is chosen, and the next letter takes its place.
+    chosen: Option<Range<usize>>,
     /// When something was typed last.
     typed: f64,
 }
@@ -80,7 +81,7 @@ impl Default for Field {
 
 impl Field {
     pub fn new(icon: Option<Icon>, longest: usize) -> Self {
-        Self { icon, longest, text: String::new(), caret: 0, is_chosen: false, typed: 0.0 }
+        Self { icon, longest, text: String::new(), caret: 0, chosen: None, typed: 0.0 }
     }
 
     pub fn text(&self) -> &str {
@@ -88,13 +89,31 @@ impl Field {
     }
 
     pub fn clear(&mut self) {
-        (self.text, self.caret, self.is_chosen) = (String::new(), 0, false);
+        (self.text, self.caret, self.chosen) = (String::new(), 0, None);
+    }
+
+    /// With a text to change. The first bytes of it are chosen, such as a name without its end.
+    pub fn with(mut self, text: &str, chosen: usize) -> Self {
+        self.text = text.to_string();
+        self.choose(0..self.text.floor_char_boundary(chosen));
+        self
+    }
+
+    fn choose(&mut self, part: Range<usize>) {
+        self.caret = part.end;
+        self.chosen = Some(part).filter(|part| !part.is_empty());
+    }
+
+    /// Takes away what is chosen, and says whether that was something.
+    fn cut_chosen(&mut self) -> bool {
+        let Some(part) = self.chosen.take() else { return false };
+        self.caret = part.start;
+        self.text.drain(part);
+        true
     }
 
     fn write(&mut self, new: &str) {
-        if self.is_chosen {
-            self.clear();
-        }
+        self.cut_chosen();
         let room = self.longest.saturating_sub(self.text.chars().count());
         let new: String = new.chars().filter(|sign| !sign.is_control()).take(room).collect();
         self.text.insert_str(self.caret, &new);
@@ -103,8 +122,8 @@ impl Field {
 
     /// Takes away what stands before or after the caret: a letter, or a word.
     fn cut(&mut self, is_before: bool, is_word: bool) {
-        if std::mem::take(&mut self.is_chosen) {
-            return self.clear();
+        if self.cut_chosen() {
+            return;
         }
         let (before, after) = self.text.split_at(self.caret);
         let long = |mut signs: &mut dyn Iterator<Item = char>| {
@@ -140,18 +159,20 @@ impl Field {
             match key {
                 Key::Left | Key::Right => {
                     self.caret = Line::new(ui, &self.text).beside(self.caret, key == Key::Right);
-                    self.is_chosen = false;
+                    self.chosen = None;
                 }
-                Key::Home => (self.caret, self.is_chosen) = (0, false),
-                Key::End => (self.caret, self.is_chosen) = (self.text.len(), false),
+                Key::Home => (self.caret, self.chosen) = (0, None),
+                Key::End => (self.caret, self.chosen) = (self.text.len(), None),
                 Key::Backspace => self.cut(true, command),
                 Key::Delete => self.cut(false, command),
-                Key::Char('a') if command => self.is_chosen = !self.text.is_empty(),
+                Key::Char('a') if command => self.choose(0..self.text.len()),
                 Key::Char('v') if command => ui.ctx.command(Command::Paste),
-                Key::Char('c' | 'x') if command && self.is_chosen => {
-                    ui.ctx.copy_text(self.text.clone());
+                Key::Char('c' | 'x') if command => {
+                    if let Some(part) = self.chosen.clone() {
+                        ui.ctx.copy_text(&self.text[part]);
+                    }
                     if key == Key::Char('x') {
-                        self.clear();
+                        self.cut_chosen();
                     }
                 }
                 _ => {}
@@ -162,7 +183,9 @@ impl Field {
         if !text.is_empty() {
             self.write(&text);
         }
-        is_used || !text.is_empty()
+        // The words that somebody still chooses stand where they will be written.
+        let composes = !ui.ctx.input.composition.is_empty();
+        is_used || !text.is_empty() || composes && self.cut_chosen()
     }
 
     pub fn show(&mut self, ui: &mut Ui, place: Rect, hint: &str, is_mirrored: bool) {
@@ -180,7 +203,7 @@ impl Field {
             ui.ctx.set_cursor(Cursor::Text);
         }
         let from_start = |far: f32| if is_mirrored { place.max.x - far } else { place.min.x + far };
-        let has_text = !self.text.is_empty();
+        let has_text = !self.text.is_empty() || !ui.ctx.input.composition.is_empty();
         let cross = Rect::from_center_size(vec2(from_start(place.width() - 21.0), place.center().y), Vec2::splat(20.0));
         if has_text {
             let response = ui.interact(id.with("clear"), cross, Sense::Click);
@@ -200,10 +223,13 @@ impl Field {
             ui.painter().icon(vec2(from_start(23.0), place.center().y), 16.0, icon, quiet);
         }
 
-        let line = Line::new(ui, &self.text);
+        let composed = ui.ctx.input.composition.clone();
+        let at = ui.ctx.input.composition_caret.filter(|at| composed.is_char_boundary(*at)).unwrap_or(composed.len());
+        let (before, after) = self.text.split_at(self.caret);
+        let line = Line::new(ui, &[before, &composed, after].concat());
         let (one, other) = (from_start(BEFORE[usize::from(self.icon.is_none())]), from_start(place.width() - AFTER));
         let inner = rect(one.min(other), place.min.y, (one - other).abs(), place.height());
-        let (wide, caret) = (line.layout.size.x, line.x_of(self.caret));
+        let (wide, caret) = (line.layout.size.x, line.x_of(self.caret + at));
         // Everything that fits begins at the start, and of a longer text one sees where the caret is.
         let left = match (wide <= inner.width(), is_mirrored) {
             (true, false) => 0.0,
@@ -214,17 +240,25 @@ impl Field {
         if response.pressed
             && let Some(pointer) = ui.ctx.input.pointer
         {
-            (self.caret, self.is_chosen, self.typed) = (line.nearest(pointer.x - origin.x), false, time);
+            let place = line.nearest(pointer.x - origin.x);
+            (self.caret, self.chosen, self.typed) = (self.without(&composed, place), None, time);
         }
         if response.double_clicked {
-            self.is_chosen = has_text;
+            self.choose(0..self.text.len());
         }
         if has_text {
             let ink = ui.surface.text();
             let mut painter = ui.painter().clipped(inner.expand(2.0));
-            if self.is_chosen {
-                let all = rect(origin.x, origin.y, wide, line.layout.size.y);
-                painter.fill(all, Corners::Round(3.0), accent.alpha(0.3));
+            let part = |part: &Range<usize>| {
+                let (one, other) = (line.x_of(part.start), line.x_of(part.end));
+                rect(origin.x + one.min(other), origin.y, (one - other).abs(), line.layout.size.y)
+            };
+            if let Some(chosen) = &self.chosen {
+                painter.fill(part(chosen), Corners::Round(3.0), accent.alpha(0.3));
+            }
+            if !composed.is_empty() {
+                let below = part(&(self.caret..self.caret + composed.len()));
+                painter.fill(rect(below.min.x, below.max.y - 1.0, below.width(), 1.5), 0.0, accent);
             }
             painter.text(origin, &line.layout, ink);
         } else {
@@ -245,12 +279,19 @@ impl Field {
         ui.describe(|| AccessNode::new(id, role, place, hint).value(self.text.clone()));
     }
 
+    /// The place in the text for one in the line, in which the words stand as well that somebody still chooses.
+    fn without(&self, composed: &str, place: usize) -> usize {
+        if place <= self.caret { place } else { place.saturating_sub(composed.len()).max(self.caret) }
+    }
+
     fn show_caret(&self, ui: &mut Ui, middle: Vec2, time: f64) {
         if !ui.ctx.input.focused {
             return;
         }
+        // The list of words of an input method opens beside it.
+        ui.ctx.set_text_caret(rect(middle.x.round(), middle.y - 9.0, 2.0, 18.0));
         let since = (time - self.typed).rem_euclid(2.0 * BLINK);
-        if since < BLINK && !self.is_chosen {
+        if since < BLINK && self.chosen.is_none() {
             let accent = ui.ctx.theme.accent;
             ui.painter().fill(rect(middle.x.round(), middle.y - 9.0, 2.0, 18.0), Corners::Round(1.0), accent);
         }
@@ -304,6 +345,34 @@ mod tests {
         field.clear();
         typed(&mut ctx, &mut field, vec![Event::Key(Key::Backspace), Event::Key(Key::Delete), Event::Key(Key::Left)]);
         assert_eq!(field.text(), "");
+    }
+
+    #[test]
+    fn a_name_is_chosen_without_its_end() {
+        let mut ctx = Context::new(TextEngine::new());
+        let mut field = Field::new(None, 200).with("รูป.png", "รูป".len());
+        typed(&mut ctx, &mut field, vec![Event::Text("a".into())]);
+        assert_eq!(field.text(), "a.png");
+        let mut field = Field::new(None, 200).with("a.png", 1);
+        typed(&mut ctx, &mut field, vec![Event::Key(Key::Backspace), Event::Key(Key::End), Event::Text("x".into())]);
+        assert_eq!(field.text(), ".pngx");
+    }
+
+    #[test]
+    fn an_input_method_writes_into_it() {
+        let mut ctx = Context::new(TextEngine::new());
+        let mut field = Field::new(None, 200).with("ab.txt", 1);
+        // What is not finished is only shown.
+        typed(&mut ctx, &mut field, vec![Event::Compose("にほ".into(), Some(3))]);
+        assert_eq!(field.text(), "b.txt");
+        typed(&mut ctx, &mut field, vec![Event::Compose("日本".into(), None)]);
+        typed(&mut ctx, &mut field, vec![Event::Text("日本".into())]);
+        typed(&mut ctx, &mut field, vec![Event::Compose(String::new(), None), Event::Text("c".into())]);
+        assert_eq!(field.text(), "日本cb.txt");
+        let caret = ctx.run(Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [], |ctx| {
+            Ui::root(ctx, |ui| field.show(ui, rect(0.0, 0.0, 400.0, 38.0), "", false));
+        });
+        assert!(caret.text_caret.is_some_and(|caret| caret.min.x > 10.0 && caret.max.y < 38.0));
     }
 
     #[test]

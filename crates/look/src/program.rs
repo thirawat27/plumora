@@ -1,14 +1,24 @@
 //! What each program of the desktop is for the loop that runs it.
 
 use std::os::fd::BorrowedFd;
+use std::path::PathBuf;
 use std::time::Instant;
 
 use alovira::Ui;
 use plumora_link::{State, Topic};
-use plumora_surface::{Layer, Look, MenuWanted, OwnWindow};
+use plumora_surface::{Carried, CarryEvent, Layer, Look, MenuWanted, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::window::Popup;
+
+/// What only the window manager can do.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Ask {
+    /// Copies files for other programs, as after Ctrl+C.
+    Copy(Vec<PathBuf>),
+    /// Lets files follow the pointer or the finger that is down.
+    Carry(Carried),
+}
 
 /// What is on the screens, and how it looks.
 pub trait Program {
@@ -96,6 +106,14 @@ pub trait Program {
 
     /// A key asks for something else, by its name. Many hear it, and only one of them knows it.
     fn ask_for(&mut self, _: &str, _: &mut Desktop) {}
+
+    /// What the window manager has to do for it after a picture. It is asked once after each.
+    fn asks(&mut self) -> Option<Ask> {
+        None
+    }
+
+    /// About the files that it carries, or that lie over its layer.
+    fn carried(&mut self, _: &Layer, _: CarryEvent, _: &mut Desktop) {}
 
     /// Something else that it waits for, beside the window manager and the daemon.
     fn bell(&self) -> Option<BorrowedFd<'_>> {

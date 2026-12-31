@@ -3,16 +3,19 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
+use alovira::Vec2;
 use alovira::context::{Command, Repaint};
-use alovira::input::Event as Input;
+use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
 use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, STILL};
-use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow};
+use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look};
 
 use crate::desktop::Desktop;
-use crate::graphics::{Graphics, View};
-use crate::inputs::{pointed, pressed, shape_of};
-use crate::program::Program;
+use crate::graphics::Graphics;
+use crate::inputs::{pointed, pressed, shape_of, touched, written};
+use crate::parts::area;
+use crate::program::{Ask, Program};
+use crate::shown::{Of, Shown, enlarged};
 use crate::theme::theme;
 use crate::window::{Names, Popup, Wanted, beside_bars, fitting, framed};
 
@@ -21,29 +24,6 @@ const AGAIN: Duration = Duration::from_millis(500);
 
 /// Alovira takes a longer time between two pictures for a rest, and goes on as if none had passed.
 const REST: Duration = Duration::from_millis(100);
-
-enum Of {
-    Layer(Layer),
-    Popup(Popup),
-    Window(OwnWindow),
-}
-
-struct Shown {
-    of: Of,
-    id: LayerId,
-    /// Nothing before its first picture.
-    view: Option<View>,
-    /// Its picture is old.
-    stale: bool,
-    /// The window manager has not said yet that the last picture is seen.
-    waits: bool,
-    /// When it has to be drawn again although nothing happens.
-    due: Option<Instant>,
-    /// When the last picture was begun, as long as something moves in it.
-    moves: Option<Instant>,
-    /// How long the last picture took, and when it was sent. Only while somebody wants to know.
-    traced: Option<(Frame, Instant)>,
-}
 
 /// Runs until the window manager ends, somebody closes the window, or the program rests.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
@@ -311,6 +291,25 @@ impl Stage {
                     self.all[place].feed(pointed(told, zoom));
                 }
             }
+            Event::Touch(id, told) => {
+                if let Some(place) = of(id, &mut self.all) {
+                    let zoom = self.all[place].zoom(program, &self.desktop);
+                    self.all[place].feed([touched(told, zoom)]);
+                }
+            }
+            Event::Written(id, told) => {
+                if let Some(place) = of(id, &mut self.all) {
+                    self.all[place].feed(written(told));
+                }
+            }
+            Event::Carried(id, told) => {
+                if let Some(shown) = self.all.iter_mut().find(|shown| shown.id == id)
+                    && let Of::Layer(layer) = &shown.of
+                {
+                    program.carried(layer, told, &mut self.desktop);
+                    shown.stale = true;
+                }
+            }
         }
     }
 
@@ -421,6 +420,22 @@ impl Stage {
                     _ => {}
                 }
             }
+            let points = |at: Area| enlarged(Look { input: Some(vec![at]), blurred: Vec::new() }, zoom, false).input;
+            let caret = painted.text_caret.and_then(|caret| points(area(caret))?.pop());
+            client.write_at(shown.id, caret);
+            match program.asks() {
+                Some(Ask::Copy(files)) => client.copy_files(files),
+                Some(Ask::Carry(carried)) => {
+                    if client.carry(shown.id, carried)
+                        && let Some(view) = &mut shown.view
+                    {
+                        // As with a window that moves.
+                        view.ui.event(Input::Touch(Touch::Canceled, Vec2::ZERO));
+                        view.ui.event(Input::PointerUp);
+                    }
+                }
+                None => {}
+            }
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
             shown.moves = matches!(painted.repaint, Repaint::Now).then_some(now);
@@ -438,45 +453,4 @@ impl Stage {
 /// would take many seconds on a slow computer.
 fn catching_up(since: Duration) -> f32 {
     if since > REST { since.as_secs_f32() * 60.0 } else { 1.0 }
-}
-
-impl Shown {
-    fn new(of: Of, id: LayerId) -> Self {
-        Self { of, id, view: None, stale: false, waits: false, due: None, moves: None, traced: None }
-    }
-
-    fn name(&self) -> &'static str {
-        match &self.of {
-            Of::Layer(layer) => layer.name,
-            Of::Popup(_) => "popup",
-            Of::Window(_) => "window",
-        }
-    }
-
-    fn zoom(&self, program: &impl Program, desktop: &Desktop) -> f32 {
-        match &self.of {
-            Of::Layer(layer) => program.zoom(layer, desktop),
-            Of::Popup(_) | Of::Window(_) => 1.0,
-        }
-    }
-
-    fn feed(&mut self, inputs: impl IntoIterator<Item = Input>) {
-        // Nothing can be pointed at before it is seen.
-        let Some(view) = &mut self.view else { return };
-        for input in inputs {
-            view.ui.event(input);
-        }
-        self.stale = true;
-    }
-}
-
-/// From the points of a program to those of the screen.
-fn enlarged(look: Look, zoom: f32, blurs: bool) -> Look {
-    let end = |at: i32| (at as f32 * zoom).round() as i32;
-    let one = |area: Area| {
-        let (x, y) = (end(area.x), end(area.y));
-        Area::new(x, y, end(area.x + area.width) - x, end(area.y + area.height) - y)
-    };
-    let blurred = if blurs { look.blurred.into_iter().map(one).collect() } else { Vec::new() };
-    Look { input: look.input.map(|areas| areas.into_iter().map(one).collect()), blurred }
 }

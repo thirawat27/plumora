@@ -95,6 +95,11 @@ fn paint(rgba: &mut [u8], ink: [u8; 3]) {
     }
 }
 
+/// Red, green, blue and opacity of an icon in a square of this size, such as for a picture that Alovira does not draw.
+pub fn icon_pixels(icon: &Icon, size: u32) -> Option<Vec<u8>> {
+    pixels_of(icon, size).or_else(|| draw(PROGRAM.svg, size))
+}
+
 fn pixels_of(icon: &Icon, size: u32) -> Option<Vec<u8>> {
     match icon {
         Icon::Drawing(picture) => draw(picture.svg, size),
