@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 plumora-base.workspace = true
 plumora-bluetooth.workspace = true
+plumora-files.workspace = true
 plumora-leave.workspace = true
 plumora-link.workspace = true
 plumora-network.workspace = true

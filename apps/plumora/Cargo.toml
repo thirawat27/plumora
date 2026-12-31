@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 plumora-base.workspace = true
+plumora-files.workspace = true
 plumora-link.workspace = true
 plumora-programs.workspace = true
 plumora-search.workspace = true

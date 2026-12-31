@@ -7,6 +7,7 @@ use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
 
+use crate::cleaning::Cleaning;
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
 use crate::edited::Entries;
@@ -73,6 +74,8 @@ pub struct Computer {
     /// The disks, and when they were read.
     pub disks: Option<(f64, Vec<Disk>)>,
     pub folders: Option<Folders>,
+    /// What is old, by the days that are chosen now.
+    pub cleaning: Option<Cleaning>,
     pub clock: Option<Service<Clock>>,
     /// What somebody types for the time.
     pub typed_time: Option<String>,

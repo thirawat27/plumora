@@ -89,7 +89,7 @@ mod tests {
     use std::os::unix::fs::symlink;
 
     use super::{halves, is_name, make_folder, numbered, put, put_slowly};
-    use crate::icons::testing::Disk;
+    use crate::testing::Disk;
 
     #[test]
     fn nothing_is_ever_replaced() {

@@ -94,6 +94,9 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `power.sleep_deep` | `false` | When the battery is nearly empty while the computer sleeps, what is open goes to the disk, and it goes off. This needs a computer that can hibernate |
 | `power.lid` | `true` | Closing the lid does what the system is set to, which is to sleep. `false` is nothing |
 | `power.button` | `"ask"` | What the button does that switches the computer on: `"ask"` for the panel with all ways to leave, `"sleep"`, `"off"` or `"nothing"` |
+| `clean.trash` | `0` | What is in the trash for more days than this goes for good, up to 180. 0 is never |
+| `clean.downloads` | `0` | Downloads that nobody has touched for so many days go into the trash |
+| `clean.kept` | `0` | What programs keep to be faster, in `~/.cache`, goes for good after so many days. They make it again |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |

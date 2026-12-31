@@ -4,6 +4,7 @@ mod about;
 mod access;
 mod bar;
 mod bluetooth;
+mod cleaning;
 mod display;
 mod entries;
 mod fingers;

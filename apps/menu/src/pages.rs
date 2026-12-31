@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 97] = [
+pub const THINGS: [Thing; 100] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -182,6 +182,24 @@ pub const THINGS: [Thing; 97] = [
     ),
     thing("power.lid", "power", to_say("Sleep when the lid is closed"), to_say("laptop suspend close")),
     thing("power.button", "power", to_say("Power button"), to_say("shut down key off")),
+    thing(
+        "clean.trash",
+        "storage",
+        to_say("Empty the trash of what is older than"),
+        to_say("clean up delete old bin days"),
+    ),
+    thing(
+        "clean.downloads",
+        "storage",
+        to_say("Put downloads into the trash after"),
+        to_say("clean up delete old bin days"),
+    ),
+    thing(
+        "clean.kept",
+        "storage",
+        to_say("Forget what programs keep to be faster after"),
+        to_say("clean up cache temporary days"),
+    ),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 

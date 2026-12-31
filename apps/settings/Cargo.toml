@@ -16,6 +16,7 @@ alovira.workspace = true
 jiff.workspace = true
 plumora-base.workspace = true
 plumora-bus.workspace = true
+plumora-files.workspace = true
 plumora-look.workspace = true
 rustix = { workspace = true, features = ["fs", "process", "system"] }
 serde.workspace = true

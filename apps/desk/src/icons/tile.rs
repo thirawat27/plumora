@@ -10,8 +10,8 @@ use plumora_look::{Desktop, Icon, layout, show_icon};
 use unicode_segmentation::UnicodeSegmentation;
 
 use super::files::{File, Kind};
-use super::moves::halves;
 use crate::ink::write;
+use plumora_files::halves;
 use plumora_look::Light;
 
 pub const ICON: f32 = 48.0;

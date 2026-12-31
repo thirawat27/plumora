@@ -6,9 +6,9 @@ use std::io;
 use std::path::PathBuf;
 
 use super::grid::Cell;
-use super::moves::put;
 use super::places::Places;
-use super::trash::{Trashed, restore, trash};
+use plumora_files::put;
+use plumora_files::{Trashed, restore, trash};
 
 /// More is not remembered.
 const MOST: usize = 200;
@@ -152,9 +152,9 @@ mod tests {
     use std::io::ErrorKind;
 
     use super::{Deed, History, perform};
-    use crate::icons::moves::make_folder;
     use crate::icons::places::Places;
     use crate::icons::testing::Disk;
+    use plumora_files::make_folder;
 
     #[test]
     fn everything_can_be_taken_back_and_done_again() {

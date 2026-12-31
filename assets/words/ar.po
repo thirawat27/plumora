@@ -2610,3 +2610,54 @@ msgstr "أيقونات سطح المكتب مجلد إظهار إخفاء"
 
 msgid "time date widget wallpaper"
 msgstr "الوقت التاريخ أداة خلفية"
+
+msgid "Clean up by itself"
+msgstr "التنظيف التلقائي"
+
+msgid "Empty the trash of what is older than"
+msgstr "حذف ما في المهملات إذا كان أقدم من"
+
+msgid "Put downloads into the trash after"
+msgstr "نقل التنزيلات إلى المهملات بعد"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "حذف ما تخزنه البرامج مؤقتًا بعد"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "يُحذف نهائيًا. 0 يعني أبدًا"
+
+msgid "When nobody has opened them since"
+msgstr "إذا لم يفتحها أحد منذ ذلك الحين"
+
+msgid "They make it again when they need it"
+msgstr "تعيد البرامج إنشاءها عند الحاجة"
+
+msgid "days"
+msgstr "يوم"
+
+msgid "Looking for what is old …"
+msgstr "جارٍ البحث عن القديم …"
+
+msgid "Nothing is old now"
+msgstr "لا يوجد شيء قديم الآن"
+
+msgid "{count} of them are old now: {size}"
+msgstr "العناصر القديمة الآن: {count}، الحجم {size}"
+
+msgid "{count} of them could not go"
+msgstr "تعذّر حذف {count}"
+
+msgid "Clean up now"
+msgstr "تنظيف الآن"
+
+msgid "In the trash"
+msgstr "في المهملات"
+
+msgid "Goes into the trash"
+msgstr "سيُنقل إلى المهملات"
+
+msgid "clean up delete old bin days"
+msgstr "تنظيف حذف قديم مهملات أيام"
+
+msgid "clean up cache temporary days"
+msgstr "تنظيف ذاكرة مؤقتة ملفات أيام"

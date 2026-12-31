@@ -1,5 +1,6 @@
 //! `plumora-daemon`: keeps the settings, and tells the parts of the desktop how everything is. It shows nothing itself.
 
+mod cleaner;
 mod clips;
 mod door;
 mod hub;
@@ -12,12 +13,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::{io, thread};
 
+use cleaner::Cleaner;
 use clips::Clips;
 use hub::Hub;
 use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
-
 use plumora_leave::{Buttons, Leaving, Own, Reason};
 use plumora_link::{Act, NoticeAct, SessionAct, State, ask_session};
 use plumora_network::Network;
@@ -64,12 +65,13 @@ fn run() -> Result<(), String> {
     let sleep_locks = Arc::new(AtomicBool::new(true));
     let leaving = Arc::new(Leaving::start(None, tell()));
     let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
-    let (leaves, buttons) = (Arc::clone(&leaving), Buttons::start(None));
+    let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
         own.0.set_ways(ways::ways(settings));
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
+        cleaner.set(ways::old(settings));
         // The window manager hears the button, and the system the lid.
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };

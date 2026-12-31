@@ -1,4 +1,4 @@
-//! When the computer goes to sleep, and what its own buttons do.
+//! When the computer goes to sleep, what its own buttons do, and what it cleans up by itself.
 
 use crate::kinds::{Choice, Number, Switch};
 use crate::setting::Setting;
@@ -36,3 +36,13 @@ pub static POWER_BUTTON: Setting<Choice<PowerButton>> = Setting {
         ("nothing", PowerButton::Nothing),
     ]),
 };
+
+const fn days() -> Number {
+    Number { usual: 0, least: 0, most: 180 }
+}
+
+/// After how many days something goes for good that is in the trash, goes there from the downloads, and goes for good
+/// from what programs keep to be faster. 0 is never.
+pub static CLEAN_TRASH: Setting<Number> = Setting { name: "clean.trash", kind: days() };
+pub static CLEAN_DOWNLOADS: Setting<Number> = Setting { name: "clean.downloads", kind: days() };
+pub static CLEAN_KEPT: Setting<Number> = Setting { name: "clean.kept", kind: days() };

@@ -16,10 +16,10 @@ use super::chosen::Chosen;
 use super::deeds::{Deed, Failure, History};
 use super::files::{File, Kind, Order, sort};
 use super::grid::{Cell, Grid};
-use super::moves::make_folder;
 use super::naming::{Naming, Notice};
 use super::places::Places;
 use super::watch::{Seen, Watch};
+use plumora_files::make_folder;
 use plumora_look::Light;
 
 /// Nobody wants more programs at once.

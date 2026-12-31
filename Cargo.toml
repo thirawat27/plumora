@@ -18,6 +18,7 @@ libc = "0.2.192"
 plumora-base = { path = "crates/base" }
 plumora-bluetooth = { path = "services/bluetooth" }
 plumora-bus = { path = "crates/bus" }
+plumora-files = { path = "crates/files" }
 plumora-leave = { path = "services/leave" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }

@@ -1,5 +1,6 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
+mod clean;
 mod clips;
 mod daemon;
 mod events;
@@ -37,6 +38,8 @@ plumora <command>
   clips                    shows what has been copied, the newest first
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
+  clean                    shows what is old in the trash, the downloads and what programs keep
+  clean now                takes it away. Downloads go into the trash
   timer <time> [name]      tells you after this time: `10 min`, or `1:30` for minutes and seconds
   timer stop <number>      ends this one before
   timers                   shows those that run, the next one first
@@ -108,6 +111,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["clips"] => clips::list(&mut out, json)?,
         ["clips", "clear"] => clips::act(ClipAct::ForgetAll)?,
         ["clips", number] => clips::take(number)?,
+        ["clean"] => clean::list(&mut out, json)?,
+        ["clean", "now"] => clean::now(&mut out)?,
         ["timer", "stop", number] => timers::stop(number)?,
         ["timer", long] => timers::begin(long, None)?,
         ["timer", long, name] => timers::begin(long, Some(name))?,

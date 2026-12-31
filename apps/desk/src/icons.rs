@@ -7,7 +7,6 @@ mod deeds;
 mod files;
 mod grid;
 mod hands;
-mod moves;
 mod naming;
 mod places;
 mod state;
@@ -16,7 +15,6 @@ pub mod testing;
 #[cfg(test)]
 mod tests;
 mod tile;
-mod trash;
 mod view;
 mod watch;
 

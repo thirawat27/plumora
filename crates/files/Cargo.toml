@@ -1,0 +1,17 @@
+[package]
+name = "plumora-files"
+description = "Moves files without ever replacing one, and knows the trash"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jiff.workspace = true
+plumora-base.workspace = true
+plumora-programs.workspace = true
+plumora-words.workspace = true
+rustix = { workspace = true, features = ["fs", "process"] }
+
+[lints]
+workspace = true

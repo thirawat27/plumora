@@ -83,6 +83,20 @@ be pasted even after its program has ended. Of a password from a program that sa
 kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
 `secret`.
 
+## Old files
+
+```sh
+plumora setting clean.trash 30        # what is in the trash for more than 30 days is old
+plumora setting clean.downloads 90    # and so are downloads that nobody has touched for 90 days
+plumora setting clean.kept 60         # and what programs keep to be faster
+plumora clean                         # shows what is old now, the largest first
+plumora clean now                     # takes it away
+```
+
+Nothing is ever old until you choose it. Then it goes by itself, an hour after the login or after your choice at the
+earliest. Downloads always go into the trash first, and stay there for as long as everything else. `plumora --json clean` has
+an object in each line, with `kind`, `path` and `size` in bytes.
+
 ## Timers
 
 ```sh

@@ -1,18 +1,21 @@
 //! How full the disks are, and with what.
 
 use alovira::{Color, Corners, TextStyle, Ui, Widgets, rect, vec2};
+use plumora_files::shown;
 use plumora_look::layout;
 use plumora_look::programs::{Role, Start, Target};
 use plumora_look::words::to_say;
 
-use crate::disks::{Disk, Folders, disks, shown};
+use crate::disks::{Disk, Folders, disks};
 use crate::here::Here;
+use crate::pages::cleaning;
 use crate::rows::{amount, card, row};
 
 const DISKS: &str = to_say("Disks");
 const FOLDERS: &str = to_say("The largest folders of yours");
 
-pub const FINDS: &[&str] = &[DISKS, FOLDERS, to_say("Free space")];
+pub const FINDS: &[&str] =
+    &[DISKS, FOLDERS, to_say("Free space"), cleaning::CLEANING, cleaning::TRASH, cleaning::DOWNLOADS, cleaning::KEPT];
 
 /// More of them say nothing any more.
 const MOST: usize = 8;
@@ -28,6 +31,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     for disk in &all {
         ui.keyed(&disk.place, |ui| card(ui, here, |ui, here| one(ui, here, disk)));
     }
+    cleaning::draw(ui, here);
     let heading = here.say(FOLDERS);
     here.heading(ui, &heading);
     let counted = here.computer.folders.get_or_insert_with(Folders::count).now();

@@ -9,10 +9,10 @@ use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
 
 use plumora_base::escaped;
-use plumora_look::programs::own_folder;
-use plumora_look::words;
+use plumora_programs::own_folder;
+use plumora_words as words;
 
-use super::moves::{numbered, put};
+use crate::moves::{numbered, put};
 
 /// More files of the same name are not looked for.
 const MOST: u32 = 100_000;
@@ -40,7 +40,7 @@ pub fn restore(what: &Trashed) -> io::Result<()> {
     Ok(())
 }
 
-fn trash_by(path: &Path, home: Option<&Path>, user: u32) -> io::Result<Trashed> {
+pub(crate) fn trash_by(path: &Path, home: Option<&Path>, user: u32) -> io::Result<Trashed> {
     let disk = fs::symlink_metadata(path)?.dev();
     if let Some(home) = home.filter(|home| disk_of(home) == Some(disk)) {
         make(home)?;
@@ -112,7 +112,7 @@ fn into(trash: &Path, path: &Path, known: &Path) -> io::Result<Trashed> {
     Err(ErrorKind::AlreadyExists.into())
 }
 
-fn info_of(trash: &Path, name: &OsStr) -> PathBuf {
+pub(crate) fn info_of(trash: &Path, name: &OsStr) -> PathBuf {
     let mut name = name.to_os_string();
     name.push(".trashinfo");
     trash.join("info").join(name)
@@ -126,7 +126,7 @@ mod tests {
     use std::path::Path;
 
     use super::{of_disk, restore, trash_by};
-    use crate::icons::testing::Disk;
+    use crate::testing::Disk;
 
     #[test]
     fn a_file_goes_into_the_trash_and_comes_back() {

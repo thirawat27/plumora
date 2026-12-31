@@ -12,8 +12,8 @@ use plumora_look::{Desktop, Field, layout, panel};
 
 use super::deeds::Failure;
 use super::files::{File, Kind};
-use super::moves::{halves, is_name};
 use super::tile::name_top;
+use plumora_files::{halves, is_name};
 
 const TEXT: TextStyle = TextStyle::new(13.0).align(TextAlign::Center).max_lines(3);
 const FIELD: (f32, f32) = (230.0, 34.0);

@@ -1,7 +1,11 @@
-//! What the settings say about the notices.
+//! What the settings say about the notices, and about what is old.
 
+use plumora_files::Rules;
 use plumora_notices::{Way, Ways};
-use plumora_settings::{NOTICE_PROGRAMS, NOTICE_SECONDS, QUIET, QUIET_FROM, QUIET_HOURS, QUIET_UNTIL, Rule, Settings};
+use plumora_settings::{
+    CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, NOTICE_PROGRAMS, NOTICE_SECONDS, QUIET, QUIET_FROM, QUIET_HOURS,
+    QUIET_UNTIL, Rule, Settings,
+};
 
 pub fn ways(settings: &Settings) -> Ways {
     let hour = |setting| settings.get(setting) as u8;
@@ -17,6 +21,11 @@ pub fn ways(settings: &Settings) -> Ways {
         seconds: settings.get(&NOTICE_SECONDS) as u32,
         programs: settings.get(&NOTICE_PROGRAMS).into_iter().map(|(name, rule)| (name, way(rule))).collect(),
     }
+}
+
+pub fn old(settings: &Settings) -> Rules {
+    let days = |setting| settings.get(setting) as u32;
+    Rules { trash: days(&CLEAN_TRASH), downloads: days(&CLEAN_DOWNLOADS), kept: days(&CLEAN_KEPT) }
 }
 
 #[cfg(test)]

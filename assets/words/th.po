@@ -2610,3 +2610,54 @@ msgstr "ไอคอน เดสก์ท็อป โฟลเดอร์ แ
 
 msgid "time date widget wallpaper"
 msgstr "เวลา วันที่ วิดเจ็ต พื้นหลัง"
+
+msgid "Clean up by itself"
+msgstr "เก็บกวาดเอง"
+
+msgid "Empty the trash of what is older than"
+msgstr "ลบของในถังขยะที่เก่ากว่า"
+
+msgid "Put downloads into the trash after"
+msgstr "ย้ายไฟล์ดาวน์โหลดไปถังขยะหลังจาก"
+
+msgid "Forget what programs keep to be faster after"
+msgstr "ลบแคชของโปรแกรมที่ไม่ได้ใช้หลังจาก"
+
+msgid "It is gone for good then. 0 is never"
+msgstr "ลบแล้วกู้คืนไม่ได้ 0 คือไม่ทำ"
+
+msgid "When nobody has opened them since"
+msgstr "เมื่อไม่มีใครเปิดไฟล์นั้นเลย"
+
+msgid "They make it again when they need it"
+msgstr "โปรแกรมสร้างใหม่เองเมื่อต้องใช้"
+
+msgid "days"
+msgstr "วัน"
+
+msgid "Looking for what is old …"
+msgstr "กำลังหาของเก่า …"
+
+msgid "Nothing is old now"
+msgstr "ตอนนี้ไม่มีของเก่า"
+
+msgid "{count} of them are old now: {size}"
+msgstr "มีของเก่า {count} รายการ รวม {size}"
+
+msgid "{count} of them could not go"
+msgstr "ลบไม่ได้ {count} รายการ"
+
+msgid "Clean up now"
+msgstr "เก็บกวาดตอนนี้"
+
+msgid "In the trash"
+msgstr "อยู่ในถังขยะ"
+
+msgid "Goes into the trash"
+msgstr "จะย้ายไปถังขยะ"
+
+msgid "clean up delete old bin days"
+msgstr "เก็บกวาด ลบ ของเก่า ถังขยะ วัน"
+
+msgid "clean up cache temporary days"
+msgstr "เก็บกวาด แคช ไฟล์ชั่วคราว วัน"
