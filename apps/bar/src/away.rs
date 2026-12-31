@@ -48,7 +48,24 @@ impl Away {
 mod tests {
     use std::time::{Duration, Instant};
 
-    use super::{Away, REST};
+    use plumora_look::settings::{Bar, Hides};
+    use plumora_look::surface::{Screen, ScreenId, Window};
+
+    use super::{Away, REST, goes};
+
+    #[test]
+    fn a_window_that_fills_the_screen_sends_a_bar_away() {
+        let screen = Screen { id: ScreenId::default(), name: "DP-1".into() };
+        let small = Window { everywhere: true, screen: "DP-1".into(), ..Window::default() };
+        let full = Window { filled: true, ..small.clone() };
+        let goes = |windows: &[Window]| goes(Bar::default().hides, &screen, windows, &[]);
+        assert!(!goes(&[]) && !goes(std::slice::from_ref(&small)));
+        assert!(goes(&[small.clone(), full.clone()]) && goes(&[Window { fullscreen: true, ..small.clone() }]));
+        assert!(!goes(&[Window { hidden: true, ..full.clone() }]), "nobody sees it");
+        assert!(!goes(&[Window { screen: "DP-2".into(), ..full.clone() }]), "it is on the other screen");
+        assert!(!goes(&[full.clone(), Window { calls: true, ..small }]), "somebody has to see who calls");
+        assert!(!super::goes(Hides::Never, &screen, &[full], &[]));
+    }
 
     #[test]
     fn a_bar_waits_a_little_before_it_goes() {

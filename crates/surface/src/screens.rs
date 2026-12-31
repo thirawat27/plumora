@@ -5,7 +5,7 @@ use wayland_client::protocol::wl_registry::WlRegistry;
 use wayland_client::{Dispatch, QueueHandle};
 
 /// A screen has another one each time that it is plugged in.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ScreenId(pub(crate) u32);
 
 #[derive(Clone, Debug, PartialEq, Eq)]

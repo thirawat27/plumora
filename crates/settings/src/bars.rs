@@ -72,7 +72,7 @@ impl Default for Bar {
     fn default() -> Self {
         let start = vec![Part::Start, Part::Overview, Part::Line, Part::Programs];
         let parts = [start, Vec::new(), vec![Part::Tray, Part::Status, Part::Clock]];
-        Self { edge: Edge::Bottom, hides: Hides::Never, size: SIZE.usual, screen: None, parts }
+        Self { edge: Edge::Bottom, hides: Hides::Covered, size: SIZE.usual, screen: None, parts }
     }
 }
 
@@ -198,7 +198,7 @@ mod tests {
     fn what_is_written_can_be_read() {
         let top = Bar {
             edge: Edge::Top,
-            hides: Hides::Covered,
+            hides: Hides::Unused,
             size: 44,
             screen: Some("DP-1".into()),
             parts: [vec![Part::Workspaces], Vec::new(), vec![Part::Line, Part::Clock, Part::Line]],
