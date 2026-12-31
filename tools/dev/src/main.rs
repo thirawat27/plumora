@@ -4,6 +4,7 @@ mod check;
 mod containers;
 mod distributions;
 mod machine;
+mod news;
 mod package;
 mod steps;
 
@@ -16,11 +17,12 @@ const HELP: &str = "\
 cargo plumora <command>
 
   check                       looks for code that breaks the rules of docs/PLAN.md
+  news                        fails when a C library that Plumora brings along has a newer version
   test [<distribution>]       runs all tests that need no machine, on debian if nothing else is said
   package <distribution>...   makes the packages, in target/plumora/<distribution>
   machine <distribution>...   makes the packages and uses each one in a virtual machine
 
-The distributions are debian, ubuntu, fedora and arch, or all. Everything but check needs Docker, and machine needs
+The distributions are debian, ubuntu, fedora and arch, or all. Everything but check and news needs Docker, and machine needs
 QEMU: on Windows that of WSL.";
 
 fn main() -> ExitCode {
@@ -39,6 +41,7 @@ fn run(words: &[&str]) -> Result<(), String> {
     let root = root();
     match words {
         ["check"] => check::run(&root),
+        ["news"] => news::run(&root),
         ["test"] => containers::test(&root, distributions::ALL[0]),
         ["test", name] => containers::test(&root, Distribution::called(name)?),
         ["package", names @ ..] if !names.is_empty() => {

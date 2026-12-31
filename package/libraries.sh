@@ -8,7 +8,7 @@ place=/usr/lib/plumora
 export PKG_CONFIG_PATH=$place/lib/pkgconfig:$place/share/pkgconfig PATH="$place/bin:$PATH"
 work=$(mktemp -d)
 grep -v '^#' "$here/libraries" > "$work/list"
-while read -r name enough version address sum options; do
+while read -r name enough version _ address sum options; do
     if [ "$enough" != always ] && pkg-config --exists "$name >= $enough"; then
         echo "$name: that of the system, $(pkg-config --modversion "$name")"
         continue

@@ -1,0 +1,23 @@
+# Fails when a C library that Plumora brings along has a newer version, and GitHub then writes to the owner. The packages
+# carry these libraries, so nobody else brings their fixes.
+name: News
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  libraries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.101.0 --profile minimal && rustup default 1.101.0
+      - run: cargo plumora news
