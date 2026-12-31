@@ -75,13 +75,19 @@ impl Words {
     }
 
     /// A text with values: `fill("Until {time}.", &[("time", "9:00")])`. They have names, because another language may
-    /// need another order. A name without a value stays as it is.
+    /// need another order. A name without a value stays as it is. Between texts from the right a value keeps its own
+    /// direction, or a size would be torn apart: its number on one side and `GB` on the other.
     pub fn fill(&self, english: &str, values: &[(&str, &str)]) -> String {
         let (mut text, mut rest) = (String::new(), self.say(english));
+        let marks =
+            |value| if self.is_from_right() && is_from_left(value) { ["\u{2068}", "\u{2069}"] } else { [""; 2] };
         while let Some((before, name, after)) = po::next_place(rest) {
             text += before;
             match values.iter().find(|(known, _)| *known == name) {
-                Some((_, value)) => text += value,
+                Some((_, value)) => {
+                    let [begin, end] = marks(value);
+                    text.extend([begin, value, end]);
+                }
                 None => text += &rest[before.len()..rest.len() - after.len()],
             }
             rest = after;
@@ -93,6 +99,12 @@ impl Words {
     pub(crate) fn say_as<'a>(&'a self, context: &str, english: &'a str) -> &'a str {
         self.own.get(&key(context, english)).map_or(english, String::as_str)
     }
+}
+
+/// Whether there is a letter in it that is written from the left. Numbers alone find their place by themselves.
+fn is_from_left(value: &str) -> bool {
+    let from_right = |sign| matches!(sign, '\u{590}'..='\u{8FF}' | '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}');
+    value.chars().any(|sign| sign.is_alphabetic() && !from_right(sign))
 }
 
 /// The same sign stands between them in the files of gettext.

@@ -109,6 +109,12 @@ fn another_language_may_have_another_order() {
 }
 
 #[test]
+fn values_keep_their_direction_between_texts_from_the_right() {
+    let free = words("ar").fill("{free} of {size} free", &[("free", "239 GB"), ("size", "271 GB")]);
+    assert_eq!(free, "\u{2068}239 GB\u{2069} متاحة من \u{2068}271 GB\u{2069}");
+}
+
+#[test]
 fn files_add_to_what_is_built_in_and_replace_it() {
     let file = |close: &str, more: &str| entry("Close", close) + &entry(more, more);
     let own = Folder::new("own", &[("th.po", file("A", "one").as_bytes())]);
