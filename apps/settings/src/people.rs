@@ -1,6 +1,8 @@
 //! The people who use this computer, as the accounts service of the system knows them.
 
 use std::collections::HashMap;
+use std::fs::File;
+use std::io::Read;
 
 use plumora_base::{clean, forget};
 use sha_crypt::{PasswordHasher, ShaCrypt};
@@ -9,6 +11,9 @@ use zbus::{Connection, Message, OwnedObjectPath, OwnedVariant};
 const ACCOUNTS: &str = "org.freedesktop.Accounts";
 const PLACE: &str = "/org/freedesktop/Accounts";
 const USER: &str = "org.freedesktop.Accounts.User";
+/// Bytes that make 16 letters. The system reads no more letters than that, and writes no more, so that a password with
+/// a longer salt never fits.
+const SALT: usize = 12;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Person {
@@ -92,7 +97,9 @@ pub fn set_admin(connection: &Connection, place: &str, is: bool) -> zbus::Result
 
 /// The service gets it as it is kept, and nobody on the bus can read the password itself.
 pub fn set_password(connection: &Connection, place: &str, password: &str) -> zbus::Result<()> {
-    let kept = ShaCrypt::default().hash_password(password.as_bytes());
+    let mut salt = [0; SALT];
+    File::open("/dev/urandom").and_then(|mut chance| chance.read_exact(&mut salt)).map_err(zbus::Error::from)?;
+    let kept = ShaCrypt::default().hash_password_with_salt(password.as_bytes(), &salt);
     let kept = kept.map_err(|error| zbus::Error::Failure(error.to_string()))?;
     call(connection, place, USER, "SetPassword", &(kept.as_str(), "")).map(drop)
 }
@@ -205,6 +212,8 @@ mod tests {
         fn set_password(&self, kept: &str, hint: &str) {
             let kept = PasswordHashRef::new(kept).unwrap();
             ShaCrypt::default().verify_password(b"open sesame", kept).unwrap();
+            let salt = kept.as_str().rsplit('$').nth(1).unwrap();
+            assert_eq!(salt.len(), 16, "the system reads no more of it, and then the password never fits");
             self.done.lock().unwrap().push(format!("password of {} {hint}", self.login));
         }
     }
