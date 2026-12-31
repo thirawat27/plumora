@@ -1,12 +1,14 @@
 //! Switching the computer off, starting it anew and letting it sleep. logind does it, and where there is no systemd
 //! elogind offers the same. Without both there is only the way out of the session, which needs nobody.
 
+mod guard;
 mod login;
 
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::Duration;
 
+pub use guard::{Reason, guard};
 use login::Login;
 use plumora_link::{Leave, LeaveAct, NotLeft, State, Ways, WhyNot};
 

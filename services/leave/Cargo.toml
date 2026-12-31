@@ -10,6 +10,7 @@ publish = false
 plumora-base.workspace = true
 plumora-bus.workspace = true
 plumora-link.workspace = true
+serde.workspace = true
 zbus.workspace = true
 
 [dev-dependencies]

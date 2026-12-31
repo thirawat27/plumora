@@ -8,9 +8,9 @@ use zbus::proxy::{CacheProperties, MethodFlags};
 use zbus::wire::DynamicDeserialize;
 use zbus::{Connection, Proxy, connection};
 
-const NAME: &str = "org.freedesktop.login1";
-const PLACE: &str = "/org/freedesktop/login1";
-const MANAGER: &str = "org.freedesktop.login1.Manager";
+pub(crate) const NAME: &str = "org.freedesktop.login1";
+pub(crate) const PLACE: &str = "/org/freedesktop/login1";
+pub(crate) const MANAGER: &str = "org.freedesktop.login1.Manager";
 /// `SD_LOGIND_SKIP_INHIBITORS`: also against those who block it.
 const SKIP: u64 = 1 << 4;
 
