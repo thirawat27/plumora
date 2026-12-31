@@ -179,6 +179,27 @@ until_so 5 sh -c 'pgrep -x plumora-bar | grep -vx "'"$bar"'"' || fail "the bar d
 sleep 3
 ! grep -q "left out" /tmp/session.log || fail "the bar or the titles do not stay"
 
+step "use the bar"
+# has_programs <names>: which ones the bar always has.
+has_programs() { [ "$(on_screen plumora setting bar.programs)" = "$1" ]; }
+on_screen plumora setting bar.programs browser,terminal || fail "the bar takes no other programs"
+sleep 2
+# The first one to the place of the second.
+ask move 111 950; sleep 0.3
+ask down left; sleep 0.3
+for across in 120 130 140 150 155; do ask move $across 950; sleep 0.2; done
+ask up left
+until_so 5 has_programs terminal,browser || { ask shot bar-failed; fail "programs cannot be pulled to another place"; }
+sleep 2
+# The second line of its menu takes it from the bar.
+ask move 111 950; sleep 0.3
+ask down right; sleep 0.04
+ask up right; sleep 2
+ask shot bar-menu
+for key in down down ret; do ask key $key; sleep 0.2; done
+until_so 5 has_programs browser || { ask shot bar-failed; fail "the menu does not hear the keyboard"; }
+on_screen plumora setting bar.programs usual
+
 step "use programs"
 use_programs plain
 

@@ -95,15 +95,17 @@ pub fn show<'a>(
 ) -> Option<(&'a Entry, Rect)> {
     let (mut left, mut wanted) = (from, None);
     let mut middles: Vec<(&Entry, f32)> = Vec::new();
+    let mut buttons: Vec<(Id, &Entry, f32, f32)> = Vec::new();
     for (entry, title) in row.entries.iter().zip(&row.titles) {
         middles.push((entry, left + (BUTTON + title) / 2.0));
+        buttons.push((ui.name(("program", &entry.program, entry.windows.first())), entry, left, *title));
         left += BUTTON + title + BETWEEN;
     }
-    left = from;
-    for (entry, title) in row.entries.iter().zip(&row.titles) {
+    // What is pulled lies above the others.
+    buttons.sort_by_key(|(id, ..)| order.place(*id).is_some());
+    for (id, entry, left, title) in buttons {
         let own: Vec<Window> =
             desktop.windows.iter().filter(|window| entry.windows.contains(&window.id)).cloned().collect();
-        let id = ui.name(("program", &entry.program, entry.windows.first()));
         // What is there makes room when a window comes or goes, or when another button is pulled there.
         let at = match order.place(id) {
             Some(at) => {
@@ -114,7 +116,7 @@ pub fn show<'a>(
             None => ui.ctx.animate(id.with("place"), left, Motion::SMOOTH),
         };
         let place = teller.rail.place(at, BUTTON + title);
-        let response = show_one(ui, id, place, teller.rail, (entry, &own), desktop);
+        let response = show_one(ui, id, (place, title), teller.rail, (entry, &own), desktop);
         let pointer = response.pointer.map_or(at, |pointer| teller.rail.along(pointer));
         match order.follow((id, &response), (entry, at), pointer, &middles) {
             Pulled::No if response.clicked => click(entry, &own, desktop),
@@ -133,7 +135,6 @@ pub fn show<'a>(
         if response.secondary_clicked {
             wanted = Some((entry, place));
         }
-        left += BUTTON + title + BETWEEN;
     }
     wanted
 }
@@ -141,7 +142,7 @@ pub fn show<'a>(
 fn show_one(
     ui: &mut Ui,
     id: Id,
-    place: Rect,
+    (place, long): (Rect, f32),
     rail: Rail,
     (entry, windows): (&Entry, &[Window]),
     desktop: &Desktop,
@@ -160,12 +161,11 @@ fn show_one(
         None => desktop.programs.icon_of_window(&entry.program, pixels),
     };
     show_icon(ui, icon, &picture);
-    let rest = place.width() - BUTTON;
-    if rest > 0.0
+    if long > 0.0
         && let Some(title) = title(entry, windows, desktop)
     {
         let color = ui.surface.text();
-        let text = layout(ui, title, &TITLE, Some(rest - 10.0));
+        let text = layout(ui, title, &TITLE, Some(long - 10.0));
         let top = (place.center().y - text.size.y / 2.0).round();
         let left = if rail.is_mirrored { first - text.size.x } else { first + BUTTON };
         ui.painter().text(vec2(left, top), &text, color);
