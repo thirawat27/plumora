@@ -90,20 +90,23 @@ fn show_one(ui: &mut Ui, place: Rect, small: &Small, desktop: &Desktop, is_from_
     }
 
     let room = Rect::from_min_size(vec2(row.min.x, row.max.y + INNER), PICTURE);
-    match image(ui, small.id, desktop) {
-        Some((image, size)) => ui.painter().image(within(room, size), 6.0, image),
-        // Until the window manager has given one.
-        None => {
-            let size = 48.0;
-            let icon =
-                desktop.programs.icon_of_window(&small.program, (size * ui.ctx.pixels_per_point()).round() as u32);
-            show_icon(ui, Rect::from_center_size(room.center(), vec2(size, size)), &icon);
-        }
-    }
+    show_window(ui, room, (small.id, &small.program), 48.0, desktop);
     if close.clicked {
         return Some(Wish::Close);
     }
     (whole.clicked && !close.hovered).then_some(Wish::Use)
+}
+
+/// Shows how a window looks now, or the icon of its program in this size until that is known.
+pub fn show_window(ui: &mut Ui, room: Rect, (window, program): (WindowId, &str), icon: f32, desktop: &Desktop) {
+    match image(ui, window, desktop) {
+        Some((image, size)) => ui.painter().image(within(room, size), 6.0, image),
+        None => {
+            let size = icon.min(room.width()).min(room.height());
+            let icon = desktop.programs.icon_of_window(program, (size * ui.ctx.pixels_per_point()).round() as u32);
+            show_icon(ui, Rect::from_center_size(room.center(), vec2(size, size)), &icon);
+        }
+    }
 }
 
 /// The last picture of a window, and its size in pixels.

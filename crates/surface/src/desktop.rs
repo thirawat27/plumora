@@ -34,7 +34,7 @@ use crate::captures::Hears;
 use crate::protocol::luminus_desktop_v1::{self as desktop, LuminusDesktopV1 as Desktop};
 use crate::protocol::luminus_window_v1::{self as window, LuminusWindowV1 as Window};
 use crate::state::{Event, State};
-use crate::windows::WindowId;
+use crate::windows::{MenuWanted, WindowId};
 
 /// How Luminus calls the menu.
 const MENU: &str = "launcher";
@@ -63,7 +63,21 @@ impl Dispatch<Desktop, ()> for State {
             desktop::Event::Window { id } => state.windows.add(id),
             desktop::Event::Ask { action } if action == MENU => state.events.push(Event::Menu),
             desktop::Event::Ask { action } => state.events.push(Event::Asked(action)),
-            _ => {}
+            desktop::Event::Menu { window, output, x, y } => {
+                let screen = state.screens.known().find(|screen| screen.name == output).map(|screen| screen.id);
+                if let (Some(window), Some(screen)) = (state.windows.id_of(&window), screen) {
+                    state.events.push(Event::WindowMenu(MenuWanted { window, screen, at: (x, y) }));
+                }
+            }
+            desktop::Event::CanChoose { window } => state.windows.can_choose(&window),
+            desktop::Event::Chosen { window } => {
+                state.windows.chosen(&window);
+                state.events.push(Event::Choosing);
+            }
+            desktop::Event::ChoiceEnd => {
+                state.windows.choice_end();
+                state.events.push(Event::Choosing);
+            }
         }
     }
 

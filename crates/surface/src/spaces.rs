@@ -16,7 +16,7 @@ use wayland_protocols::ext::workspace::v1::client::ext_workspace_manager_v1::{
 use crate::screens::ScreenId;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct SpaceId(u32);
+pub struct SpaceId(pub u32);
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Space {
@@ -81,6 +81,23 @@ impl Spaces {
     pub(crate) fn go_to(&self, id: SpaceId) {
         if let (Some(manager), Some(known)) = (&self.manager, self.known.iter().find(|known| known.id == id)) {
             known.object.activate();
+            manager.commit();
+        }
+    }
+
+    /// Makes another one after the last one of this screen. What is asked for afterwards can already count on it.
+    pub(crate) fn add(&self, screen: ScreenId) {
+        let group = self.groups.iter().find(|(_, _, of)| *of == Some(screen)).map(|(group, ..)| group);
+        if let (Some(manager), Some(group)) = (&self.manager, group) {
+            group.create_workspace(String::new());
+            manager.commit();
+        }
+    }
+
+    /// Its windows go to the one before it.
+    pub(crate) fn remove(&self, id: SpaceId) {
+        if let (Some(manager), Some(known)) = (&self.manager, self.known.iter().find(|known| known.id == id)) {
+            known.object.remove();
             manager.commit();
         }
     }

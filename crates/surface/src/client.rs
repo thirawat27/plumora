@@ -20,12 +20,12 @@ use crate::own::{self, Deed, OwnWindow};
 use crate::passes;
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
-use crate::screens::{Screen, Screens};
+use crate::screens::{Screen, ScreenId, Screens};
 use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, State};
 use crate::target::Target;
 use crate::waiting::wait;
-use crate::windows::{Window, WindowId, Windows, Wish};
+use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
 
 #[derive(Debug)]
 pub struct Client {
@@ -96,7 +96,16 @@ impl Client {
     }
 
     pub fn wish(&self, window: WindowId, wish: Wish) {
-        self.state.windows.wish(window, wish);
+        let screen = match wish {
+            Wish::ToScreen(id) => self.state.screens.known().find(|screen| screen.id == id),
+            _ => None,
+        };
+        self.state.windows.wish(window, wish, screen.map(|screen| screen.name.as_str()));
+    }
+
+    /// What somebody chooses from while Alt is held.
+    pub fn choosing(&self) -> Option<&Choosing> {
+        self.state.windows.choosing()
     }
 
     /// From now on there are pictures of these windows, and of no others. With each is how large it is shown, in pixels.
@@ -127,6 +136,14 @@ impl Client {
 
     pub fn go_to(&self, space: SpaceId) {
         self.state.spaces.go_to(space);
+    }
+
+    pub fn add_space(&self, screen: ScreenId) {
+        self.state.spaces.add(screen);
+    }
+
+    pub fn remove_space(&self, space: SpaceId) {
+        self.state.spaces.remove(space);
     }
 
     /// Whether what is behind a layer can be blurred. [`Event::Blur`] says when that changes.

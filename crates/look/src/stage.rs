@@ -65,7 +65,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.draw(&mut client, program)?;
         stage.follow(&mut client, program);
         stage.follow_popup(&mut client, program);
-        if !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
+        if !program.shows_windows(&stage.desktop) && !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
             stage.desktop.watch(Vec::new());
         }
         if let Some(shown) = stage.all.iter().find(|shown| matches!(shown.of, Of::Window(_))) {
@@ -214,10 +214,21 @@ impl Stage {
                 self.follow(client, program);
                 self.make_stale();
             }
+            Event::Choosing => {
+                self.desktop.choosing = client.choosing().cloned();
+                self.follow(client, program);
+                self.make_stale();
+            }
+            Event::WindowMenu(wanted) => {
+                program.ask_for_window_menu(wanted, &mut self.desktop);
+                self.follow(client, program);
+                self.make_stale();
+            }
             Event::Picture(window) => {
                 if let Some(picture) = client.picture(window) {
                     self.desktop.come(window, picture);
-                    let popups = self.all.iter_mut().filter(|shown| matches!(shown.of, Of::Popup(_)));
+                    let all = program.shows_windows(&self.desktop);
+                    let popups = self.all.iter_mut().filter(|shown| all || matches!(shown.of, Of::Popup(_)));
                     popups.for_each(|shown| shown.stale = true);
                 }
             }

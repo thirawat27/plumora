@@ -29,7 +29,7 @@ pub use plumora_programs as programs;
 pub use plumora_settings as settings;
 pub use plumora_surface as surface;
 pub use plumora_words as words;
-pub use previews::Small;
+pub use previews::{Small, show_window};
 pub use program::Program;
 pub use stage::run;
 pub use text::layout;

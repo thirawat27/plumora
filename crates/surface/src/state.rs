@@ -48,7 +48,7 @@ use crate::own;
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
-use crate::windows::{WindowId, Windows};
+use crate::windows::{MenuWanted, WindowId, Windows};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Event {
@@ -66,6 +66,11 @@ pub enum Event {
     Pasted(LayerId),
     /// Something about [`windows`](crate::Client::windows) is new.
     Windows,
+    /// Somebody chooses a window while Alt is held, another one than before, or no longer:
+    /// [`choosing`](crate::Client::choosing) has it.
+    Choosing,
+    /// Somebody wants the menu of a window.
+    WindowMenu(MenuWanted),
     /// There is a new [`picture`](crate::Client::picture) of a window.
     Picture(WindowId),
     /// Something about [`spaces`](crate::Client::spaces) is new.

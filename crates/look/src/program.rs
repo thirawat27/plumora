@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use alovira::Ui;
 use plumora_link::{State, Topic};
-use plumora_surface::{Layer, Look, OwnWindow};
+use plumora_surface::{Layer, Look, MenuWanted, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::window::Popup;
@@ -75,6 +75,14 @@ pub trait Program {
     /// When it ends because nobody needs it, for the session to start a fresh one. That one takes less memory.
     fn rests(&self) -> Option<Instant> {
         None
+    }
+
+    /// Somebody wants the menu of a window. Many hear it, and one of them shows it.
+    fn ask_for_window_menu(&mut self, _: MenuWanted, _: &mut Desktop) {}
+
+    /// Whether one of its layers shows windows small now, and not only a popup.
+    fn shows_windows(&self, _: &Desktop) -> bool {
+        false
     }
 
     /// A key asks for something else, by its name. Many hear it, and only one of them knows it.

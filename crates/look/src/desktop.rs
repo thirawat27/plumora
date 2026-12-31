@@ -8,7 +8,7 @@ use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{HOURS, ICONS, Settings};
-use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
+use plumora_surface::{Choosing, Client, Screen, ScreenId, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
 use plumora_words::{Hours, Language, Words};
 
 use crate::installed::Programs;
@@ -32,6 +32,8 @@ pub struct Desktop {
     /// Only for a program that follows them, as the workspaces.
     pub windows: Vec<Window>,
     pub spaces: Vec<Space>,
+    /// The windows from which somebody chooses while Alt is held.
+    pub choosing: Option<Choosing>,
     wishes: Vec<Asked>,
     /// What the daemon hears together with a word that lets a window come to the front.
     passed: Vec<Passed>,
@@ -60,6 +62,8 @@ const REST: Duration = Duration::from_millis(80);
 enum Asked {
     Window(WindowId, Wish),
     Space(SpaceId),
+    Add(ScreenId),
+    Remove(SpaceId),
 }
 
 impl Desktop {
@@ -80,6 +84,7 @@ impl Desktop {
             screens: Vec::new(),
             windows: Vec::new(),
             spaces: Vec::new(),
+            choosing: None,
             wishes: Vec::new(),
             passed: Vec::new(),
             is_traced: false,
@@ -143,8 +148,19 @@ impl Desktop {
         self.wishes.push(Asked::Space(space));
     }
 
-    /// From now on there are pictures of these windows, and of no others.
-    pub(crate) fn watch(&mut self, windows: Vec<(WindowId, (u32, u32))>) {
+    /// Makes another workspace after the last one of this screen. A [`wish`](Self::wish) that comes later can count on it.
+    pub fn add_space(&mut self, screen: ScreenId) {
+        self.wishes.push(Asked::Add(screen));
+    }
+
+    /// Its windows go to the one before it.
+    pub fn remove_space(&mut self, space: SpaceId) {
+        self.wishes.push(Asked::Remove(space));
+    }
+
+    /// From now on there are pictures of these windows, and of no others. With each is how large it is shown, in pixels.
+    /// Only for a program that [shows windows](crate::Program::shows_windows): a popup does it by itself.
+    pub fn watch(&mut self, windows: Vec<(WindowId, (u32, u32))>) {
         if self.watched != windows {
             self.pictures.retain(|id, _| windows.iter().any(|(watched, _)| watched == id));
             (self.watched, self.is_other_watched) = (windows, true);
@@ -182,6 +198,8 @@ impl Desktop {
             match asked {
                 Asked::Window(window, wish) => client.wish(window, wish),
                 Asked::Space(space) => client.go_to(space),
+                Asked::Add(screen) => client.add_space(screen),
+                Asked::Remove(space) => client.remove_space(space),
             }
         }
     }
