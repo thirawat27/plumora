@@ -2,16 +2,23 @@
 
 use std::fs;
 use std::io::{BufRead, BufReader};
-use std::os::unix::fs::PermissionsExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 struct Folder(PathBuf);
 
+/// Another process writes it. While this one has a file open for writing, a test beside this one may start a program,
+/// which has it open as well for a moment, and then nobody can start the file.
+fn write_program(path: &Path, does: &str) {
+    let write = "printf '#!/bin/sh\\n%s\\n' \"$1\" > \"$0\" && chmod 755 \"$0\"";
+    let written = Command::new("/bin/sh").arg("-c").arg(write).arg(path).arg(does).status().unwrap();
+    assert!(written.success());
+}
+
 impl Folder {
     /// A folder with a `luminus` that does this, and with the programs that hear of the session.
     fn new(name: &str, manager: &str) -> Self {
-        Self::with_bar(name, manager, "exec 2>&-; sleep 1")
+        Self::with_bar(name, manager, "exec >&- 2>&-; exec sleep 5")
     }
 
     fn with_bar(name: &str, manager: &str, bar: &str) -> Self {
@@ -21,13 +28,11 @@ impl Folder {
         for (program, does) in [
             ("luminus", manager),
             ("plumora-bar", bar),
-            ("plumora-frames", "exec 2>&-; sleep 1"),
+            ("plumora-frames", "exec >&- 2>&-; exec sleep 5"),
             ("dbus-update-activation-environment", tells),
             ("systemctl", tells),
         ] {
-            let path = folder.join(program);
-            fs::write(&path, format!("#!/bin/sh\n{does}\n")).unwrap();
-            fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+            write_program(&folder.join(program), does);
         }
         Self(folder)
     }
@@ -50,7 +55,7 @@ impl Drop for Folder {
 fn it_tells_the_system_and_ends_with_the_window_manager() {
     let folder = Folder::new(
         "ends",
-        "[ \"$*\" = '--ready 1 --trusted 0' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.2",
+        "[ \"$*\" = '--ready 1 --trusted 0' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 1",
     );
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
@@ -83,13 +88,12 @@ fn it_says_when_the_window_manager_does_not_start_or_breaks() {
 fn a_computer_without_3d_gets_the_plain_window_manager() {
     let folder = Folder::new("plain", "echo one >&2; exit 3");
     let plain = folder.0.join("luminus-plain");
-    fs::copy(folder.0.join("luminus"), &plain).unwrap();
+    write_program(&plain, "echo one >&2; exit 3");
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert_eq!(said, "one\none\nplumora-session: the window manager did not start: exit status: 3\n");
 
-    fs::write(&plain, "#!/bin/sh\n[ -S /dev/stdin ] || exit 9; printf 'wayland-7\\n\\n'; exec >&-; sleep 0.2\n")
-        .unwrap();
+    write_program(&plain, "[ -S /dev/stdin ] || exit 9; printf 'wayland-7\\n\\n'; exec >&-; sleep 0.2");
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");
