@@ -1,6 +1,6 @@
 // Where windows go on a screen that they share. This only counts, and moves nothing.
-#ifndef PLUMORA_PLACE_H
-#define PLUMORA_PLACE_H
+#ifndef LUMINUS_PLACE_H
+#define LUMINUS_PLACE_H
 
 #include <stdbool.h>
 #include <stdint.h>

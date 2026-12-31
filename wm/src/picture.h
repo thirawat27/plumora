@@ -1,7 +1,7 @@
 // The live picture of a window: what it shows now, also when it is put away or behind others. The one of wlroots reads
 // the inside of its own scene and cannot be used with that of SceneFX, so this one keeps to what both offer.
-#ifndef PLUMORA_PICTURE_H
-#define PLUMORA_PICTURE_H
+#ifndef LUMINUS_PICTURE_H
+#define LUMINUS_PICTURE_H
 
 struct picture;
 struct window;

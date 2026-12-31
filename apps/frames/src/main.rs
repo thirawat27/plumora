@@ -1,5 +1,5 @@
 //! `plumora-frames` draws the titles of the windows. Where they are and what their buttons do is the work of
-//! `plumora-wm`, which goes on with the last pictures when this program ends.
+//! `luminus`, which goes on with the last pictures when this program ends.
 
 mod programs;
 mod shown;

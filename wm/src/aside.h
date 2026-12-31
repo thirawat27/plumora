@@ -1,7 +1,7 @@
 // Windows that somebody has put aside, such as a player or notes: one key shows them wherever the person is, and hides
 // them again.
-#ifndef PLUMORA_ASIDE_H
-#define PLUMORA_ASIDE_H
+#ifndef LUMINUS_ASIDE_H
+#define LUMINUS_ASIDE_H
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -8,7 +8,7 @@
 #include "scene.h"
 #include "server.h"
 
-#if PLUMORA_EFFECTS
+#if LUMINUS_EFFECTS
 
 #include <scenefx/render/fx_renderer/fx_renderer.h>
 

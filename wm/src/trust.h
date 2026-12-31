@@ -1,7 +1,7 @@
 // The programs that plumora-session has started. They alone may do what could harm the person at the screen, or
 // disturb the desktop.
-#ifndef PLUMORA_TRUST_H
-#define PLUMORA_TRUST_H
+#ifndef LUMINUS_TRUST_H
+#define LUMINUS_TRUST_H
 
 #include <stdbool.h>
 

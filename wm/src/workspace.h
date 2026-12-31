@@ -1,6 +1,6 @@
 // A workspace: windows that are seen together. Each screen has its own ones and shows one of them.
-#ifndef PLUMORA_WORKSPACE_H
-#define PLUMORA_WORKSPACE_H
+#ifndef LUMINUS_WORKSPACE_H
+#define LUMINUS_WORKSPACE_H
 
 #include <wayland-server-core.h>
 

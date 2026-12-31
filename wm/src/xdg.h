@@ -1,6 +1,6 @@
 // The windows of programs that speak Wayland.
-#ifndef PLUMORA_XDG_H
-#define PLUMORA_XDG_H
+#ifndef LUMINUS_XDG_H
+#define LUMINUS_XDG_H
 
 struct server;
 

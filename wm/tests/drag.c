@@ -1,4 +1,4 @@
-// Drags something from one window into another: drag <plumora-wm>
+// Drags something from one window into another: drag <luminus>
 #include <string.h>
 #include <unistd.h>
 

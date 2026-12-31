@@ -1,6 +1,6 @@
 // What the graphics card can do.
-#ifndef PLUMORA_CARD_H
-#define PLUMORA_CARD_H
+#ifndef LUMINUS_CARD_H
+#define LUMINUS_CARD_H
 
 #include <stdbool.h>
 

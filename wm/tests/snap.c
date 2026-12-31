@@ -1,4 +1,4 @@
-// Halves and quarters of the screen, with the keys and with the pointer: snap <plumora-wm>
+// Halves and quarters of the screen, with the keys and with the pointer: snap <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 

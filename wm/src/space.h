@@ -1,6 +1,6 @@
 // The workspaces of the screens: which one a key means, and the bar that shows them with ext-workspace-v1.
-#ifndef PLUMORA_SPACE_H
-#define PLUMORA_SPACE_H
+#ifndef LUMINUS_SPACE_H
+#define LUMINUS_SPACE_H
 
 #include <stdint.h>
 

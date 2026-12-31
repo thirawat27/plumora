@@ -1,6 +1,6 @@
 // The screens: they are switched on as they come, side by side.
-#ifndef PLUMORA_SCREEN_H
-#define PLUMORA_SCREEN_H
+#ifndef LUMINUS_SCREEN_H
+#define LUMINUS_SCREEN_H
 
 #include <wayland-server-core.h>
 #include <wlr/util/box.h>

@@ -1,10 +1,10 @@
-// Fingers on a touchscreen: touch <plumora-wm>
+// Fingers on a touchscreen: touch <luminus>
 #define _GNU_SOURCE
 #include <linux/input-event-codes.h>
 #include <unistd.h>
 
 #include "finger.h"
-#include "plumora-trial-v1-client.h"
+#include "luminus-trial-v1-client.h"
 #include "program.h"
 #include "told.h"
 #include "xdg-shell-client.h"
@@ -46,7 +46,7 @@ static void known(struct program *program, struct fingers *fingers) {
 
 	// The screen takes the finger back.
 	finger_down(program, fingers, 1, 700, 350);
-	plumora_trial_v1_touch_cancel(fingers->trial, 1);
+	luminus_trial_v1_touch_cancel(fingers->trial, 1);
 	program_settle(program);
 	CHECK(fingers->cancels == 2);
 	// The window goes while the finger is on it.

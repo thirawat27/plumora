@@ -1,4 +1,4 @@
-// Opens, moves, resizes and closes windows as a person and as programs do: windows <plumora-wm>
+// Opens, moves, resizes and closes windows as a person and as programs do: windows <luminus>
 #include <linux/input-event-codes.h>
 #include <string.h>
 

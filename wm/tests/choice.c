@@ -1,4 +1,4 @@
-// Alt+Tab, which chooses a window as long as Alt is held: choice <plumora-wm>
+// Alt+Tab, which chooses a window as long as Alt is held: choice <luminus>
 #include <linux/input-event-codes.h>
 
 #include "program.h"

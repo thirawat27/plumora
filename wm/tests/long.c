@@ -1,5 +1,5 @@
-// Does everything at random for a while, to see that nothing breaks and no memory goes: long <plumora-wm>
-// It takes some seconds, or as many as PLUMORA_LONG says. PLUMORA_SEED repeats a run that has failed.
+// Does everything at random for a while, to see that nothing breaks and no memory goes: long <luminus>
+// It takes some seconds, or as many as LUMINUS_LONG says. LUMINUS_SEED repeats a run that has failed.
 #include <limits.h>
 #include <linux/input-event-codes.h>
 #include <signal.h>
@@ -8,7 +8,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "plumora-shell-v1-client.h"
+#include "luminus-shell-v1-client.h"
 #include "program.h"
 #include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
@@ -27,9 +27,9 @@ enum {
 static struct {
 	struct program *program;
 	struct program *drawer; // of titles and menus, or NULL
-	struct plumora_frames_v1 *titles;
+	struct luminus_frames_v1 *titles;
 	struct sheet *sheets[SHEETS]; // each may be NULL
-	struct plumora_window_v1 *known[KNOWN]; // to the drawer. Each may be NULL, or of a window that is gone
+	struct luminus_window_v1 *known[KNOWN]; // to the drawer. Each may be NULL, or of a window that is gone
 	int screens;
 	bool down;
 } all;
@@ -73,36 +73,36 @@ static bool is_checked(pid_t program) {
 }
 
 // The program with the titles draws each new one once.
-static void on_frame(void *data, struct plumora_frames_v1 *titles, struct plumora_frame_v1 *frame) {
+static void on_frame(void *data, struct luminus_frames_v1 *titles, struct luminus_frame_v1 *frame) {
 	const int width = 160;
 	uint32_t *dots;
 	struct wl_buffer *buffer = program_buffer(all.drawer, width, HIGH, WL_SHM_FORMAT_ARGB8888, &dots);
 	munmap(dots, (size_t)(width * HIGH) * 4);
-	for (uint32_t button = PLUMORA_FRAME_V1_BUTTON_HIDE; button <= PLUMORA_FRAME_V1_BUTTON_CLOSE; button++) {
-		plumora_frame_v1_set_button(frame, button, 60 + (int)button * 25, 25);
+	for (uint32_t button = LUMINUS_FRAME_V1_BUTTON_HIDE; button <= LUMINUS_FRAME_V1_BUTTON_CLOSE; button++) {
+		luminus_frame_v1_set_button(frame, button, 60 + (int)button * 25, 25);
 	}
-	plumora_frame_v1_set_tab(frame, 1, 30, 25);
-	plumora_frame_v1_set_tab(frame, 2, 55, 25);
-	plumora_frame_v1_show(frame, buffer, 30, 50, 80);
+	luminus_frame_v1_set_tab(frame, 1, 30, 25);
+	luminus_frame_v1_set_tab(frame, 2, 55, 25);
+	luminus_frame_v1_show(frame, buffer, 30, 50, 80);
 	wl_buffer_destroy(buffer);
 }
-static const struct plumora_frames_v1_listener titles_listener = {.frame = on_frame};
+static const struct luminus_frames_v1_listener titles_listener = {.frame = on_frame};
 
-static void on_window(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window) {
-	struct plumora_window_v1 **known = &all.known[any(KNOWN)];
+static void on_window(void *data, struct luminus_desktop_v1 *desktop, struct luminus_window_v1 *window) {
+	struct luminus_window_v1 **known = &all.known[any(KNOWN)];
 	if (*known != NULL) {
-		plumora_window_v1_destroy(*known);
+		luminus_window_v1_destroy(*known);
 	}
 	*known = window;
 }
-static void on_menu(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window,
+static void on_menu(void *data, struct luminus_desktop_v1 *desktop, struct luminus_window_v1 *window,
 		const char *output, int32_t x, int32_t y) {
 }
-static void on_choice(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window) {
+static void on_choice(void *data, struct luminus_desktop_v1 *desktop, struct luminus_window_v1 *window) {
 }
-static void on_choice_end(void *data, struct plumora_desktop_v1 *desktop) {
+static void on_choice_end(void *data, struct luminus_desktop_v1 *desktop) {
 }
-static const struct plumora_desktop_v1_listener desktop_listener = {
+static const struct luminus_desktop_v1_listener desktop_listener = {
 	.window = on_window,
 	.menu = on_menu,
 	.can_choose = on_choice,
@@ -112,30 +112,30 @@ static const struct plumora_desktop_v1_listener desktop_listener = {
 
 static void use_menu(void) {
 	static const uint32_t sides[] = {1, 2, 4, 8, 5, 6, 9, 10};
-	struct plumora_window_v1 *window = all.known[any(KNOWN)];
+	struct luminus_window_v1 *window = all.known[any(KNOWN)];
 	if (all.drawer == NULL || window == NULL) {
 		return;
 	}
 	switch (any(8)) {
 	case 0:
-		plumora_window_v1_use(window);
+		luminus_window_v1_use(window);
 		break;
 	case 1:
-		plumora_window_v1_take_side(window, sides[any(8)]);
+		luminus_window_v1_take_side(window, sides[any(8)]);
 		break;
 	case 2:
-		plumora_window_v1_go_to_space(window, (uint32_t)any(6));
+		luminus_window_v1_go_to_space(window, (uint32_t)any(6));
 		break;
 	case 3:
-		plumora_window_v1_go_to_output(window, any(2) == 0 ? "HEADLESS-1" : "HEADLESS-2");
+		luminus_window_v1_go_to_output(window, any(2) == 0 ? "HEADLESS-1" : "HEADLESS-2");
 		break;
 	case 4:
-		(any(2) == 0 ? plumora_window_v1_move : plumora_window_v1_resize)(window);
+		(any(2) == 0 ? luminus_window_v1_move : luminus_window_v1_resize)(window);
 		break;
 	default: {
 		uint32_t state = 1u << any(10);
-		if (state != PLUMORA_WINDOW_V1_STATE_ACTIVE && state != PLUMORA_WINDOW_V1_STATE_CALLS) {
-			plumora_window_v1_set(window, state, (uint32_t)any(2));
+		if (state != LUMINUS_WINDOW_V1_STATE_ACTIVE && state != LUMINUS_WINDOW_V1_STATE_CALLS) {
+			luminus_window_v1_set(window, state, (uint32_t)any(2));
 		}
 	}
 	}
@@ -151,12 +151,12 @@ static void change_drawer(void) {
 		return;
 	}
 	all.drawer = program_join(all.program);
-	all.titles = wl_registry_bind(all.drawer->registry, all.drawer->titles_name, &plumora_frames_v1_interface, 1);
-	plumora_frames_v1_add_listener(all.titles, &titles_listener, NULL);
-	plumora_frames_v1_set_style(all.titles, any(8) == 0 ? 20 : HIGH, 0xf0f0f3, 0xdcdce3);
-	struct plumora_desktop_v1 *desktop =
-		wl_registry_bind(all.drawer->registry, all.drawer->desktop_name, &plumora_desktop_v1_interface, 1);
-	plumora_desktop_v1_add_listener(desktop, &desktop_listener, NULL);
+	all.titles = wl_registry_bind(all.drawer->registry, all.drawer->titles_name, &luminus_frames_v1_interface, 1);
+	luminus_frames_v1_add_listener(all.titles, &titles_listener, NULL);
+	luminus_frames_v1_set_style(all.titles, any(8) == 0 ? 20 : HIGH, 0xf0f0f3, 0xdcdce3);
+	struct luminus_desktop_v1 *desktop =
+		wl_registry_bind(all.drawer->registry, all.drawer->desktop_name, &luminus_desktop_v1_interface, 1);
+	luminus_desktop_v1_add_listener(desktop, &desktop_listener, NULL);
 	program_settle(all.drawer);
 }
 
@@ -322,10 +322,10 @@ static long growth(pid_t manager, double lasts) {
 
 int main(int count, char *words[]) {
 	CHECK(count == 2);
-	const char *seconds = getenv("PLUMORA_LONG"), *given = getenv("PLUMORA_SEED");
+	const char *seconds = getenv("LUMINUS_LONG"), *given = getenv("LUMINUS_SEED");
 	const double lasts = seconds != NULL ? atof(seconds) : 8;
 	const unsigned seed = given != NULL ? (unsigned)atoi(given) : (unsigned)time(NULL);
-	fprintf(stderr, "PLUMORA_SEED=%u\n", seed);
+	fprintf(stderr, "LUMINUS_SEED=%u\n", seed);
 	srand(seed);
 	all.program = program_start(words[1]);
 	all.screens = 1;

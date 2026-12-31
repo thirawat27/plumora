@@ -1,6 +1,6 @@
 #include "finger.h"
 
-#include "plumora-trial-v1-client.h"
+#include "luminus-trial-v1-client.h"
 #include "program.h"
 
 static void on_down(void *data, struct wl_touch *touch, uint32_t serial, uint32_t time, struct wl_surface *surface,
@@ -36,7 +36,7 @@ static const struct wl_touch_listener touch_listener = {
 struct fingers *fingers_start(struct program *program, bool knows) {
 	struct fingers *fingers = calloc(1, sizeof(*fingers));
 	CHECK(fingers != NULL && program->trial_name != 0);
-	fingers->trial = wl_registry_bind(program->registry, program->trial_name, &plumora_trial_v1_interface, 1);
+	fingers->trial = wl_registry_bind(program->registry, program->trial_name, &luminus_trial_v1_interface, 1);
 	program_settle(program);
 	if (knows) {
 		fingers->touch = wl_seat_get_touch(program->seat);
@@ -47,19 +47,19 @@ struct fingers *fingers_start(struct program *program, bool knows) {
 }
 
 void finger_down(struct program *program, struct fingers *fingers, int finger, int x, int y) {
-	plumora_trial_v1_touch_down(fingers->trial, finger, wl_fixed_from_int(x), wl_fixed_from_int(y));
-	plumora_trial_v1_touch_frame(fingers->trial);
+	luminus_trial_v1_touch_down(fingers->trial, finger, wl_fixed_from_int(x), wl_fixed_from_int(y));
+	luminus_trial_v1_touch_frame(fingers->trial);
 	program_settle(program);
 }
 
 void finger_move(struct program *program, struct fingers *fingers, int finger, int x, int y) {
-	plumora_trial_v1_touch_move(fingers->trial, finger, wl_fixed_from_int(x), wl_fixed_from_int(y));
-	plumora_trial_v1_touch_frame(fingers->trial);
+	luminus_trial_v1_touch_move(fingers->trial, finger, wl_fixed_from_int(x), wl_fixed_from_int(y));
+	luminus_trial_v1_touch_frame(fingers->trial);
 	program_settle(program);
 }
 
 void finger_up(struct program *program, struct fingers *fingers, int finger) {
-	plumora_trial_v1_touch_up(fingers->trial, finger);
-	plumora_trial_v1_touch_frame(fingers->trial);
+	luminus_trial_v1_touch_up(fingers->trial, finger);
+	luminus_trial_v1_touch_frame(fingers->trial);
 	program_settle(program);
 }

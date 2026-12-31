@@ -1,7 +1,7 @@
 // Windows that share one place, with a tab for each of them in the title. Only the one that was used last is seen, and
 // all others follow whatever happens to it.
-#ifndef PLUMORA_TABS_H
-#define PLUMORA_TABS_H
+#ifndef LUMINUS_TABS_H
+#define LUMINUS_TABS_H
 
 #include <stdbool.h>
 #include <stdint.h>

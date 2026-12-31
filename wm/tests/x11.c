@@ -1,4 +1,4 @@
-// A program for X11 has windows and menus: x11 <plumora-wm>
+// A program for X11 has windows and menus: x11 <luminus>
 #include <linux/input-event-codes.h>
 #include <string.h>
 #include <time.h>

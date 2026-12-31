@@ -1,6 +1,6 @@
 // The keys that belong to the window manager, and what they do.
-#ifndef PLUMORA_SHORTCUT_H
-#define PLUMORA_SHORTCUT_H
+#ifndef LUMINUS_SHORTCUT_H
+#define LUMINUS_SHORTCUT_H
 
 #include <stdbool.h>
 #include <stdint.h>

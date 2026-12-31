@@ -1,5 +1,5 @@
 project(
-	'plumora-wm',
+	'luminus',
 	'c',
 	version: '1.0.0-alpha.0',
 	license: 'GPL-3.0-only',
@@ -33,8 +33,8 @@ scanner = find_program(dependency('wayland-scanner', native: true).get_variable(
 # Some headers of wlroots need these.
 server_code = []
 background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
-shell = files('../protocol/plumora-shell-v1.xml')
-trial = files('../protocol/plumora-trial-v1.xml')
+shell = files('../protocol/luminus-shell-v1.xml')
+trial = files('../protocol/luminus-trial-v1.xml')
 foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect, shell, trial]
 	server_code += custom_target(
 		input: file,
@@ -102,13 +102,13 @@ sources = files(
 
 # One draws with OpenGL and has blur, round corners and shadows. The plain one is for computers that cannot do that.
 wms = {}
-foreach name, effects : {'plumora-wm': 1, 'plumora-wm-plain': 0}
+foreach name, effects : {'luminus': 1, 'luminus-plain': 0}
 	wms += {
 		name: executable(
 			name,
 			sources,
 			server_code,
-			c_args: '-DPLUMORA_EFFECTS=@0@'.format(effects),
+			c_args: '-DLUMINUS_EFFECTS=@0@'.format(effects),
 			# SceneFX comes first: it takes the place of the scene in wlroots.
 			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, open_gl, xkbcommon, math],
 			install: true,
@@ -122,8 +122,8 @@ test_code = []
 protocols = {
 	'xdg-shell': wayland_protocols / 'stable/xdg-shell/xdg-shell.xml',
 	'ext-background-effect-v1': background_effect,
-	'plumora-shell-v1': shell,
-	'plumora-trial-v1': trial,
+	'luminus-shell-v1': shell,
+	'luminus-trial-v1': trial,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
@@ -165,7 +165,7 @@ foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'ef
 		dependencies: [wayland_client, xkbcommon, math, dependency('xcb')],
 	)
 	if name != 'effects'
-		test(name + ' plain', program, args: wms['plumora-wm-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)
+		test(name + ' plain', program, args: wms['luminus-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)
 	endif
 	if card
 		software = {
@@ -173,7 +173,7 @@ foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'ef
 			'LIBGL_ALWAYS_SOFTWARE': '1',
 			'LSAN_OPTIONS': 'suppressions=@0@:print_suppressions=0'.format(files('tests/leaks')[0].full_path()),
 		}
-		test(name, program, args: wms['plumora-wm'], env: software, timeout: 60)
+		test(name, program, args: wms['luminus'], env: software, timeout: 60)
 	endif
 	if name == 'x11'
 		ahead = shared_module(
@@ -185,10 +185,10 @@ foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'ef
 		)
 		early = {
 			'WLR_RENDERER': 'pixman',
-			'PLUMORA_PRELOAD': ahead.full_path(),
+			'LUMINUS_PRELOAD': ahead.full_path(),
 			# The memory checkers want to be loaded before everything else.
 			'ASAN_OPTIONS': 'halt_on_error=1:abort_on_error=1:print_summary=1:verify_asan_link_order=0',
 		}
-		test('x11 ahead', program, args: wms['plumora-wm-plain'], env: early, depends: ahead, timeout: 60)
+		test('x11 ahead', program, args: wms['luminus-plain'], env: early, depends: ahead, timeout: 60)
 	endif
 endforeach

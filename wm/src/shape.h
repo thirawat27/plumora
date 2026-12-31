@@ -1,6 +1,6 @@
 // Reads the shape of a region: programs describe a box with round corners as many flat boxes.
-#ifndef PLUMORA_SHAPE_H
-#define PLUMORA_SHAPE_H
+#ifndef LUMINUS_SHAPE_H
+#define LUMINUS_SHAPE_H
 
 #include <pixman.h>
 #include <wlr/util/box.h>

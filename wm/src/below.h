@@ -1,6 +1,6 @@
 // What lies at a place on the screen.
-#ifndef PLUMORA_BELOW_H
-#define PLUMORA_BELOW_H
+#ifndef LUMINUS_BELOW_H
+#define LUMINUS_BELOW_H
 
 #include "server.h"
 

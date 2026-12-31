@@ -1,7 +1,7 @@
 // Alt+Tab: as long as Alt is held one window after the other can be chosen, and the one that is chosen in the end is
 // used. Nothing moves before that, so that Escape leaves all as it was. server.events.choice_change tells of it.
-#ifndef PLUMORA_CHOICE_H
-#define PLUMORA_CHOICE_H
+#ifndef LUMINUS_CHOICE_H
+#define LUMINUS_CHOICE_H
 
 #include <stdbool.h>
 #include <stdint.h>

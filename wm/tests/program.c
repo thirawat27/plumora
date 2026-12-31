@@ -14,8 +14,8 @@
 #include "ext-foreign-toplevel-list-v1-client.h"
 #include "ext-image-capture-source-v1-client.h"
 #include "ext-image-copy-capture-v1-client.h"
-#include "plumora-shell-v1-client.h"
-#include "plumora-trial-v1-client.h"
+#include "luminus-shell-v1-client.h"
+#include "luminus-trial-v1-client.h"
 #include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
@@ -157,13 +157,13 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&ext_foreign_toplevel_list_v1_interface, (void **)&program->names, 1},
 		{&zwlr_foreign_toplevel_manager_v1_interface, (void **)&program->handles, 3},
 	};
-	if (strcmp(interface, plumora_frames_v1_interface.name) == 0) {
+	if (strcmp(interface, luminus_frames_v1_interface.name) == 0) {
 		program->titles_name = name;
 	}
-	if (strcmp(interface, plumora_desktop_v1_interface.name) == 0) {
+	if (strcmp(interface, luminus_desktop_v1_interface.name) == 0) {
 		program->desktop_name = name;
 	}
-	if (strcmp(interface, plumora_trial_v1_interface.name) == 0) {
+	if (strcmp(interface, luminus_trial_v1_interface.name) == 0) {
 		program->trial_name = name;
 	}
 	for (unsigned at = 0; at < sizeof(known) / sizeof(known[0]); at++) {
@@ -225,7 +225,7 @@ static void connect_to(struct program *program, const char *socket) {
 
 struct program *program_start(const char *manager) {
 	struct program *program = memory(sizeof(*program));
-	strcpy(program->folder, "/tmp/plumora-wm-XXXXXX");
+	strcpy(program->folder, "/tmp/luminus-XXXXXX");
 	CHECK(mkdtemp(program->folder) != NULL && chmod(program->folder, 0700) == 0);
 	setenv("XDG_RUNTIME_DIR", program->folder, 1);
 	setenv("WLR_BACKENDS", "headless", 1);
@@ -238,7 +238,7 @@ struct program *program_start(const char *manager) {
 		prctl(PR_SET_PDEATHSIG, SIGKILL); // it does not outlive a test that fails
 		char number[16];
 		snprintf(number, sizeof(number), "%d", ends[1]);
-		const char *preload = getenv("PLUMORA_PRELOAD");
+		const char *preload = getenv("LUMINUS_PRELOAD");
 		if (preload != NULL) {
 			setenv("LD_PRELOAD", preload, 1);
 		}

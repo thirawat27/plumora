@@ -1,4 +1,4 @@
-// Windows that arrange themselves, in all ways, with the keys and with the pointer: tile <plumora-wm>
+// Windows that arrange themselves, in all ways, with the keys and with the pointer: tile <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 

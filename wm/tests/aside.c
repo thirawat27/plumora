@@ -1,4 +1,4 @@
-// Windows that are put aside and called from any workspace: aside <plumora-wm>
+// Windows that are put aside and called from any workspace: aside <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 

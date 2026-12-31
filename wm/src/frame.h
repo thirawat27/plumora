@@ -1,6 +1,6 @@
 // The outside of a window: its shadow, its round corners, its line and its title, and what the pointer does there.
-#ifndef PLUMORA_FRAME_H
-#define PLUMORA_FRAME_H
+#ifndef LUMINUS_FRAME_H
+#define LUMINUS_FRAME_H
 
 #include <stdbool.h>
 #include <stdint.h>

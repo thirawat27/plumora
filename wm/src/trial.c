@@ -13,7 +13,7 @@
 #include <wlr/types/wlr_output_layout.h>
 #include <wlr/util/log.h>
 
-#include "plumora-trial-v1-protocol.h"
+#include "luminus-trial-v1-protocol.h"
 
 #include "screen.h"
 #include "server.h"
@@ -234,7 +234,7 @@ static void pen_button(struct wl_client *client, struct wl_resource *resource, u
 	wl_signal_emit_mutable(&hands.tablet.events.button, &event);
 }
 
-static const struct plumora_trial_v1_interface trial_impl = {
+static const struct luminus_trial_v1_interface trial_impl = {
 	.destroy = destroy,
 	.touch_down = touch_down,
 	.touch_move = touch_move,
@@ -271,7 +271,7 @@ static void plug_in_hands(void) {
 }
 
 static void on_bind(struct wl_client *client, void *data, uint32_t version, uint32_t id) {
-	struct wl_resource *resource = wl_resource_create(client, &plumora_trial_v1_interface, (int)version, id);
+	struct wl_resource *resource = wl_resource_create(client, &luminus_trial_v1_interface, (int)version, id);
 	if (resource == NULL) {
 		wl_client_post_no_memory(client);
 		return;
@@ -289,7 +289,7 @@ void trial_start(struct server *server) {
 	wl_list_insert(&server->backend->events.new_output.listener_list, &new_output.link);
 	signals[0] = wl_event_loop_add_signal(server->loop, SIGUSR1, on_plug_in, NULL);
 	signals[1] = wl_event_loop_add_signal(server->loop, SIGUSR2, on_pull_out, NULL);
-	hands.global = wl_global_create(server->display, &plumora_trial_v1_interface, 1, NULL, on_bind);
+	hands.global = wl_global_create(server->display, &luminus_trial_v1_interface, 1, NULL, on_bind);
 	if (hands.global == NULL) {
 		wlr_log_errno(WLR_ERROR, "Cannot make fingers for the tests");
 	}

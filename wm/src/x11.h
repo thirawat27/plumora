@@ -1,6 +1,6 @@
 // Programs for X11. Xwayland draws them, and starts only once the first one comes.
-#ifndef PLUMORA_X11_H
-#define PLUMORA_X11_H
+#ifndef LUMINUS_X11_H
+#define LUMINUS_X11_H
 
 #include <stdbool.h>
 

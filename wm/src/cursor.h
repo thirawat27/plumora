@@ -1,6 +1,6 @@
 // The arrow on the screen: where it is, and what it looks like.
-#ifndef PLUMORA_CURSOR_H
-#define PLUMORA_CURSOR_H
+#ifndef LUMINUS_CURSOR_H
+#define LUMINUS_CURSOR_H
 
 struct server;
 struct wlr_surface;

@@ -1,4 +1,4 @@
-// What a person does with several screens: stage <plumora-wm>
+// What a person does with several screens: stage <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 #include <unistd.h>

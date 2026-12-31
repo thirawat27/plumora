@@ -1,6 +1,6 @@
 // What a person does with several screens. The next one lies to the right, and after the last one comes the first one.
-#ifndef PLUMORA_ACROSS_H
-#define PLUMORA_ACROSS_H
+#ifndef LUMINUS_ACROSS_H
+#define LUMINUS_ACROSS_H
 
 #include <stdint.h>
 

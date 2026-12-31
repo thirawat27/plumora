@@ -1,6 +1,6 @@
 // Where windows go: a place of their own, or one that the screen gives them. desk.h says what is seen of them.
-#ifndef PLUMORA_WINDOWS_H
-#define PLUMORA_WINDOWS_H
+#ifndef LUMINUS_WINDOWS_H
+#define LUMINUS_WINDOWS_H
 
 #include <stdbool.h>
 #include <stdint.h>

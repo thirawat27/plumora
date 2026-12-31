@@ -1,7 +1,7 @@
 // ext-background-effect-v1: programs say behind which part of a surface the background is to be blurred. wlroots 0.20 does
 // not have this protocol.
-#ifndef PLUMORA_BACKGROUND_H
-#define PLUMORA_BACKGROUND_H
+#ifndef LUMINUS_BACKGROUND_H
+#define LUMINUS_BACKGROUND_H
 
 struct server;
 struct wlr_scene_tree;

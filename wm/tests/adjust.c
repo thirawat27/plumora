@@ -1,4 +1,4 @@
-// Moving and resizing a window with the keys: adjust <plumora-wm>
+// Moving and resizing a window with the keys: adjust <luminus>
 #define _DEFAULT_SOURCE // for usleep
 #include <linux/input-event-codes.h>
 #include <unistd.h>

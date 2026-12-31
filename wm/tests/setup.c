@@ -1,4 +1,4 @@
-// Screens as the settings arrange them: setup <plumora-wm>
+// Screens as the settings arrange them: setup <luminus>
 #include <signal.h>
 #include <string.h>
 

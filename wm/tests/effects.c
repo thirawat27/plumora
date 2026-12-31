@@ -1,4 +1,4 @@
-// Blur, shadows and round corners: effects <plumora-wm>
+// Blur, shadows and round corners: effects <luminus>
 #include "ext-background-effect-v1-client.h"
 #include "program.h"
 #include "wlr-layer-shell-unstable-v1-client.h"

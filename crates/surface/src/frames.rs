@@ -15,8 +15,8 @@ use wayland_client::protocol::wl_shm_pool::WlShmPool;
 use wayland_client::{Connection, Dispatch, EventQueue, QueueHandle, WEnum, delegate_noop, event_created_child};
 
 use crate::error::Error;
-use crate::protocol::plumora_frame_v1::{self, PlumoraFrameV1, State as Flags};
-use crate::protocol::plumora_frames_v1::{self, PlumoraFramesV1};
+use crate::protocol::luminus_frame_v1::{self, LuminusFrameV1, State as Flags};
+use crate::protocol::luminus_frames_v1::{self, LuminusFramesV1};
 use crate::waiting::wait;
 
 /// The one program that draws the titles of windows.
@@ -26,7 +26,7 @@ pub struct Frames {
     queue: EventQueue<State>,
     state: State,
     shm: WlShm,
-    drawer: PlumoraFramesV1,
+    drawer: LuminusFramesV1,
 }
 
 /// A window that needs a title.
@@ -117,7 +117,7 @@ struct State {
 #[derive(Debug)]
 struct Known {
     id: FrameId,
-    object: PlumoraFrameV1,
+    object: LuminusFrameV1,
     frame: Frame,
 }
 
@@ -155,9 +155,9 @@ impl Frames {
         let buffer = pool.create_buffer(0, width, height, width * 4, Format::Argb8888, &handle, ());
         for (button, place) in picture.buttons {
             let button = match button {
-                FrameButton::Hide => plumora_frame_v1::Button::Hide,
-                FrameButton::Fill => plumora_frame_v1::Button::Fill,
-                FrameButton::Close => plumora_frame_v1::Button::Close,
+                FrameButton::Hide => luminus_frame_v1::Button::Hide,
+                FrameButton::Fill => luminus_frame_v1::Button::Fill,
+                FrameButton::Close => luminus_frame_v1::Button::Close,
             };
             let width = place.end.saturating_sub(place.start);
             known.object.set_button(button, place.start.cast_signed(), width.cast_signed());
@@ -180,21 +180,21 @@ impl Frames {
 }
 
 impl State {
-    fn known(&mut self, object: &PlumoraFrameV1) -> Option<&mut Known> {
+    fn known(&mut self, object: &LuminusFrameV1) -> Option<&mut Known> {
         self.all.iter_mut().find(|known| known.object == *object)
     }
 }
 
-impl Dispatch<PlumoraFramesV1, ()> for State {
+impl Dispatch<LuminusFramesV1, ()> for State {
     fn event(
         state: &mut Self,
-        _: &PlumoraFramesV1,
-        event: plumora_frames_v1::Event,
+        _: &LuminusFramesV1,
+        event: luminus_frames_v1::Event,
         (): &(),
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
-        let plumora_frames_v1::Event::Frame { id: object } = event;
+        let luminus_frames_v1::Event::Frame { id: object } = event;
         state.last += 1;
         let frame = Frame {
             title: String::new(),
@@ -212,16 +212,16 @@ impl Dispatch<PlumoraFramesV1, ()> for State {
         state.all.push(Known { id: FrameId(state.last), object, frame });
     }
 
-    event_created_child!(State, PlumoraFramesV1, [
-        plumora_frames_v1::EVT_FRAME_OPCODE => (PlumoraFrameV1, ()),
+    event_created_child!(State, LuminusFramesV1, [
+        luminus_frames_v1::EVT_FRAME_OPCODE => (LuminusFrameV1, ()),
     ]);
 }
 
-impl Dispatch<PlumoraFrameV1, ()> for State {
+impl Dispatch<LuminusFrameV1, ()> for State {
     fn event(
         state: &mut Self,
-        object: &PlumoraFrameV1,
-        event: plumora_frame_v1::Event,
+        object: &LuminusFrameV1,
+        event: luminus_frame_v1::Event,
         (): &(),
         _: &Connection,
         _: &QueueHandle<Self>,
@@ -229,33 +229,33 @@ impl Dispatch<PlumoraFrameV1, ()> for State {
         let Some(known) = state.known(object) else { return };
         let (id, frame) = (known.id, &mut known.frame);
         match event {
-            plumora_frame_v1::Event::Title { title } => frame.title = title,
-            plumora_frame_v1::Event::Program { program } => frame.program = program,
-            plumora_frame_v1::Event::State { state: WEnum::Value(flags) } => {
+            luminus_frame_v1::Event::Title { title } => frame.title = title,
+            luminus_frame_v1::Event::Program { program } => frame.program = program,
+            luminus_frame_v1::Event::State { state: WEnum::Value(flags) } => {
                 (frame.active, frame.filled) = (flags.contains(Flags::Active), flags.contains(Flags::Filled));
                 frame.calls = flags.contains(Flags::Calls);
             }
-            plumora_frame_v1::Event::Width { width } => frame.width = u32::try_from(width).unwrap_or(0),
-            plumora_frame_v1::Event::Scale { scale } => frame.scale = scale as f32 / 120.0,
-            plumora_frame_v1::Event::Tabs { own, .. } => {
+            luminus_frame_v1::Event::Width { width } => frame.width = u32::try_from(width).unwrap_or(0),
+            luminus_frame_v1::Event::Scale { scale } => frame.scale = scale as f32 / 120.0,
+            luminus_frame_v1::Event::Tabs { own, .. } => {
                 frame.tabs.clear();
                 frame.own_tab = own.saturating_sub(1) as usize;
             }
-            plumora_frame_v1::Event::Tab { title, program, calls } => {
+            luminus_frame_v1::Event::Tab { title, program, calls } => {
                 frame.tabs.push(FrameTab { title, program, calls: calls != 0 });
             }
-            plumora_frame_v1::Event::Pointer { button, down, tab } => {
+            luminus_frame_v1::Event::Pointer { button, down, tab } => {
                 frame.pointed_tab = tab.checked_sub(1).map(|tab| tab as usize);
                 let button = match button {
-                    WEnum::Value(plumora_frame_v1::Button::Hide) => Some(FrameButton::Hide),
-                    WEnum::Value(plumora_frame_v1::Button::Fill) => Some(FrameButton::Fill),
-                    WEnum::Value(plumora_frame_v1::Button::Close) => Some(FrameButton::Close),
+                    WEnum::Value(luminus_frame_v1::Button::Hide) => Some(FrameButton::Hide),
+                    WEnum::Value(luminus_frame_v1::Button::Fill) => Some(FrameButton::Fill),
+                    WEnum::Value(luminus_frame_v1::Button::Close) => Some(FrameButton::Close),
                     _ => None,
                 };
                 frame.pointed = button.map(|button| (button, down != 0));
             }
-            plumora_frame_v1::Event::Done => state.events.push(FrameEvent::Changed(id)),
-            plumora_frame_v1::Event::Gone => {
+            luminus_frame_v1::Event::Done => state.events.push(FrameEvent::Changed(id)),
+            luminus_frame_v1::Event::Gone => {
                 object.destroy();
                 state.all.retain(|known| known.id != id);
                 state.events.push(FrameEvent::Gone(id));

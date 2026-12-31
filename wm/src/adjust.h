@@ -1,7 +1,7 @@
 // Moving and resizing the window that is used with the keys, for those who cannot or do not want to use a mouse. The
 // arrows change it, Enter keeps that, and Escape takes it back.
-#ifndef PLUMORA_ADJUST_H
-#define PLUMORA_ADJUST_H
+#ifndef LUMINUS_ADJUST_H
+#define LUMINUS_ADJUST_H
 
 #include <stdbool.h>
 #include <stdint.h>

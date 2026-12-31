@@ -1,4 +1,4 @@
-// Only programs of the desktop may draw titles and hear of all windows: trust <plumora-wm>
+// Only programs of the desktop may draw titles and hear of all windows: trust <luminus>
 #include <signal.h>
 #include <string.h>
 #include <sys/prctl.h>
@@ -10,7 +10,7 @@
 
 static void on_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version) {
 	int *seen = data;
-	*seen += strcmp(interface, "plumora_frames_v1") == 0 || strcmp(interface, "plumora_desktop_v1") == 0;
+	*seen += strcmp(interface, "luminus_frames_v1") == 0 || strcmp(interface, "luminus_desktop_v1") == 0;
 }
 static void on_global_remove(void *data, struct wl_registry *registry, uint32_t name) {
 }
@@ -48,7 +48,7 @@ static struct wl_display *come_through(int door) {
 
 int main(int count, char *words[]) {
 	CHECK(count == 2);
-	char folder[] = "/tmp/plumora-wm-XXXXXX";
+	char folder[] = "/tmp/luminus-XXXXXX";
 	CHECK(mkdtemp(folder) != NULL);
 	setenv("XDG_RUNTIME_DIR", folder, 1);
 	setenv("WLR_BACKENDS", "headless", 1);

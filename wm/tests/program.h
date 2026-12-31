@@ -1,7 +1,7 @@
 // A program for the tests: it starts a window manager without a real screen, opens windows of one color, moves the
 // pointer and looks at the screen. Whatever does not go as expected ends the test.
-#ifndef PLUMORA_TEST_PROGRAM_H
-#define PLUMORA_TEST_PROGRAM_H
+#ifndef LUMINUS_TEST_PROGRAM_H
+#define LUMINUS_TEST_PROGRAM_H
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -45,7 +45,7 @@ struct program {
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
 	struct zxdg_decoration_manager_v1 *frames;
 	struct xdg_activation_v1 *activation;
-	// Of plumora_frames_v1, which only one program may bind, plumora_desktop_v1 and plumora_trial_v1.
+	// Of luminus_frames_v1, which only one program may bind, luminus_desktop_v1 and luminus_trial_v1.
 	uint32_t titles_name, desktop_name, trial_name;
 	bool wants_frames; // for the windows that it opens from now on
 

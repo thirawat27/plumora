@@ -1,10 +1,10 @@
-// The titles of windows, with a program that draws them in plain colors: titles <plumora-wm>
+// The titles of windows, with a program that draws them in plain colors: titles <luminus>
 #include <linux/input-event-codes.h>
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
-#include "plumora-shell-v1-client.h"
+#include "luminus-shell-v1-client.h"
 #include "program.h"
 #include "wlr-virtual-pointer-unstable-v1-client.h"
 #include "xdg-shell-client.h"
@@ -30,7 +30,7 @@ enum {
 };
 
 struct told { // about a window
-	struct plumora_frame_v1 *frame;
+	struct luminus_frame_v1 *frame;
 	char title[64], program[64];
 	size_t title_length, tab_length; // in bytes
 	uint32_t state, scale, button, down, tab;
@@ -46,40 +46,40 @@ struct told { // about a window
 struct drawer {
 	struct program *program;
 	struct program *other; // with the windows
-	struct plumora_frames_v1 *frames;
+	struct luminus_frames_v1 *frames;
 	struct told all[8];
 	int count;
 };
 
-static void on_title(void *data, struct plumora_frame_v1 *frame, const char *title) {
+static void on_title(void *data, struct luminus_frame_v1 *frame, const char *title) {
 	((struct told *)data)->title_length = strlen(title);
 	snprintf(((struct told *)data)->title, 64, "%s", title);
 }
-static void on_program(void *data, struct plumora_frame_v1 *frame, const char *program) {
+static void on_program(void *data, struct luminus_frame_v1 *frame, const char *program) {
 	snprintf(((struct told *)data)->program, 64, "%s", program);
 }
-static void on_state(void *data, struct plumora_frame_v1 *frame, uint32_t state) {
+static void on_state(void *data, struct luminus_frame_v1 *frame, uint32_t state) {
 	((struct told *)data)->state = state;
 }
-static void on_width(void *data, struct plumora_frame_v1 *frame, int32_t width) {
+static void on_width(void *data, struct luminus_frame_v1 *frame, int32_t width) {
 	((struct told *)data)->width = width;
 }
-static void on_scale(void *data, struct plumora_frame_v1 *frame, uint32_t scale) {
+static void on_scale(void *data, struct luminus_frame_v1 *frame, uint32_t scale) {
 	((struct told *)data)->scale = scale;
 }
-static void on_pointer(void *data, struct plumora_frame_v1 *frame, uint32_t button, uint32_t down, uint32_t tab) {
+static void on_pointer(void *data, struct luminus_frame_v1 *frame, uint32_t button, uint32_t down, uint32_t tab) {
 	((struct told *)data)->tab = tab;
 	((struct told *)data)->button = button;
 	((struct told *)data)->down = down;
 }
-static void on_tabs(void *data, struct plumora_frame_v1 *frame, uint32_t tabs, uint32_t own) {
+static void on_tabs(void *data, struct luminus_frame_v1 *frame, uint32_t tabs, uint32_t own) {
 	struct told *told = data;
 	told->tabs = tabs;
 	told->own = own;
 	told->named = 0;
 	told->calling = 0;
 }
-static void on_tab(void *data, struct plumora_frame_v1 *frame, const char *title, const char *program,
+static void on_tab(void *data, struct luminus_frame_v1 *frame, const char *title, const char *program,
 		uint32_t calls) {
 	struct told *told = data;
 	CHECK(told->named < 4);
@@ -87,13 +87,13 @@ static void on_tab(void *data, struct plumora_frame_v1 *frame, const char *title
 	snprintf(told->names[told->named++], 64, "%s", title);
 	told->calling = calls != 0 ? told->named : told->calling;
 }
-static void on_done(void *data, struct plumora_frame_v1 *frame) {
+static void on_done(void *data, struct luminus_frame_v1 *frame) {
 	((struct told *)data)->done++;
 }
-static void on_gone(void *data, struct plumora_frame_v1 *frame) {
+static void on_gone(void *data, struct luminus_frame_v1 *frame) {
 	((struct told *)data)->gone = true;
 }
-static const struct plumora_frame_v1_listener frame_listener = {
+static const struct luminus_frame_v1_listener frame_listener = {
 	.title = on_title,
 	.program = on_program,
 	.state = on_state,
@@ -106,14 +106,14 @@ static const struct plumora_frame_v1_listener frame_listener = {
 	.gone = on_gone,
 };
 
-static void on_frame(void *data, struct plumora_frames_v1 *frames, struct plumora_frame_v1 *frame) {
+static void on_frame(void *data, struct luminus_frames_v1 *frames, struct luminus_frame_v1 *frame) {
 	struct drawer *drawer = data;
 	CHECK(drawer->count < 8);
 	struct told *told = &drawer->all[drawer->count++];
 	*told = (struct told){.frame = frame};
-	plumora_frame_v1_add_listener(frame, &frame_listener, told);
+	luminus_frame_v1_add_listener(frame, &frame_listener, told);
 }
-static const struct plumora_frames_v1_listener frames_listener = {.frame = on_frame};
+static const struct luminus_frames_v1_listener frames_listener = {.frame = on_frame};
 
 static void settle(struct drawer *drawer) {
 	program_settle(drawer->other);
@@ -126,9 +126,9 @@ static struct drawer *start_drawer(struct program *other) {
 	drawer->program = program_join(other);
 	drawer->other = other;
 	drawer->frames =
-		wl_registry_bind(drawer->program->registry, drawer->program->titles_name, &plumora_frames_v1_interface, 1);
-	plumora_frames_v1_add_listener(drawer->frames, &frames_listener, drawer);
-	plumora_frames_v1_set_style(drawer->frames, HIGH, GROUND & 0xffffff, LINE & 0xffffff);
+		wl_registry_bind(drawer->program->registry, drawer->program->titles_name, &luminus_frames_v1_interface, 1);
+	luminus_frames_v1_add_listener(drawer->frames, &frames_listener, drawer);
+	luminus_frames_v1_set_style(drawer->frames, HIGH, GROUND & 0xffffff, LINE & 0xffffff);
 	settle(drawer);
 	return drawer;
 }
@@ -142,10 +142,10 @@ static void draw(struct drawer *drawer, struct told *told) {
 		dots[at] = x < LEFT ? BLUE : x < LEFT + NAME ? YELLOW : GREEN;
 	}
 	munmap(dots, (size_t)(width * HIGH) * 4);
-	for (uint32_t button = PLUMORA_FRAME_V1_BUTTON_HIDE; button <= PLUMORA_FRAME_V1_BUTTON_CLOSE; button++) {
-		plumora_frame_v1_set_button(told->frame, button, LEFT + NAME + ((int)button - 1) * BUTTON, BUTTON);
+	for (uint32_t button = LUMINUS_FRAME_V1_BUTTON_HIDE; button <= LUMINUS_FRAME_V1_BUTTON_CLOSE; button++) {
+		luminus_frame_v1_set_button(told->frame, button, LEFT + NAME + ((int)button - 1) * BUTTON, BUTTON);
 	}
-	plumora_frame_v1_show(told->frame, buffer, LEFT, NAME, RIGHT);
+	luminus_frame_v1_show(told->frame, buffer, LEFT, NAME, RIGHT);
 	wl_buffer_destroy(buffer);
 	settle(drawer);
 }
@@ -161,9 +161,9 @@ static void draw_tabs(struct drawer *drawer, struct told *told) {
 	}
 	munmap(dots, (size_t)(width * HIGH) * 4);
 	for (uint32_t tab = 1; tab <= 2; tab++) {
-		plumora_frame_v1_set_tab(told->frame, tab, LEFT + ((int)tab - 1) * TAB, TAB);
+		luminus_frame_v1_set_tab(told->frame, tab, LEFT + ((int)tab - 1) * TAB, TAB);
 	}
-	plumora_frame_v1_show(told->frame, buffer, LEFT, 2 * TAB, RIGHT);
+	luminus_frame_v1_show(told->frame, buffer, LEFT, 2 * TAB, RIGHT);
 	wl_buffer_destroy(buffer);
 	settle(drawer);
 }
@@ -200,7 +200,7 @@ static struct drawer *put_together(struct program *program) {
 	CHECK(is(program, GROUND, 440, 174, 400, 36) && is(program, LINE, 439, 173, 402, 338));
 	struct told *told = &drawer->all[0];
 	CHECK(drawer->count == 1 && told->done > 0 && strcmp(told->title, "First") == 0);
-	CHECK(told->state == PLUMORA_FRAME_V1_STATE_ACTIVE && told->width == 400 && told->scale == 120);
+	CHECK(told->state == LUMINUS_FRAME_V1_STATE_ACTIVE && told->width == 400 && told->scale == 120);
 
 	draw(drawer, told);
 	CHECK(is(program, BLUE, 440, 174, 30, 36) && is(program, YELLOW, 470, 174, 100, 36));
@@ -217,7 +217,7 @@ static struct drawer *put_together(struct program *program) {
 	sheet_close(white);
 	settle(drawer);
 	CHECK(drawer->all[1].gone);
-	plumora_frame_v1_destroy(drawer->all[1].frame);
+	luminus_frame_v1_destroy(drawer->all[1].frame);
 	program->wants_frames = false;
 	struct sheet *own = window_open(program, 400, 300, WHITE, "Own");
 	CHECK(is(program, WHITE, 440, 210, 400, 300) && drawer->count == 2);
@@ -226,7 +226,7 @@ static struct drawer *put_together(struct program *program) {
 	sheet_close(red);
 	settle(drawer);
 	CHECK(told->gone && is_away(program, GROUND) && is_away(program, LINE) && is_away(program, GREEN));
-	plumora_frame_v1_destroy(told->frame);
+	luminus_frame_v1_destroy(told->frame);
 	drawer->count = 0;
 	return drawer;
 }
@@ -264,7 +264,7 @@ static void moved_and_resized(struct program *program, struct drawer *drawer) {
 	CHECK(is(program, RED, 140, 128, 400, 350));
 	sheet_close(red);
 	settle(drawer);
-	plumora_frame_v1_destroy(told->frame);
+	luminus_frame_v1_destroy(told->frame);
 	drawer->count = 0;
 }
 
@@ -279,7 +279,7 @@ static void clicked(struct program *program, struct drawer *drawer) {
 	CHECK(red->maximized && is(program, RED, 0, 36, 1280, 684) && is(program, GREEN, 1184, 0, 96, 36));
 	CHECK(is_away(program, LINE));
 	settle(drawer);
-	CHECK(told->state == (PLUMORA_FRAME_V1_STATE_ACTIVE | PLUMORA_FRAME_V1_STATE_FILLED) && told->width == 1280);
+	CHECK(told->state == (LUMINUS_FRAME_V1_STATE_ACTIVE | LUMINUS_FRAME_V1_STATE_FILLED) && told->width == 1280);
 	click(program, 1184 + 48, 0);
 	CHECK(!red->maximized && is(program, RED, 440, 228, 400, 300));
 	click(program, 640, 210);
@@ -300,20 +300,20 @@ static void clicked(struct program *program, struct drawer *drawer) {
 	draw(drawer, told);
 	hand_move(program, 744 + 80, 200);
 	settle(drawer);
-	CHECK(told->button == PLUMORA_FRAME_V1_BUTTON_CLOSE && told->down == 0);
+	CHECK(told->button == LUMINUS_FRAME_V1_BUTTON_CLOSE && told->down == 0);
 	hand_press(program, true);
 	settle(drawer);
-	CHECK(told->button == PLUMORA_FRAME_V1_BUTTON_CLOSE && told->down == 1);
+	CHECK(told->button == LUMINUS_FRAME_V1_BUTTON_CLOSE && told->down == 1);
 	hand_move(program, 640, 400);
 	settle(drawer);
-	CHECK(told->button == PLUMORA_FRAME_V1_BUTTON_NONE && program->pointed == NULL);
+	CHECK(told->button == LUMINUS_FRAME_V1_BUTTON_NONE && program->pointed == NULL);
 	hand_press(program, false);
 	CHECK(!red->closed && program->pointed == red->surface);
 	click(program, 744 + 16, 200);
 	CHECK(!red->active && is_away(program, RED) && is_away(program, GROUND));
 	sheet_close(red);
 	settle(drawer);
-	plumora_frame_v1_destroy(told->frame);
+	luminus_frame_v1_destroy(told->frame);
 	drawer->count = 0;
 }
 
@@ -349,7 +349,7 @@ static void with_tabs(struct program *program, struct drawer *drawer) {
 
 	hand_move(program, first, 210);
 	settle(drawer);
-	CHECK(other->tab == 1 && other->button == PLUMORA_FRAME_V1_BUTTON_NONE);
+	CHECK(other->tab == 1 && other->button == LUMINUS_FRAME_V1_BUTTON_NONE);
 	click(program, first, 210);
 	settle(drawer);
 	CHECK(red->active && !green->active && is(program, RED, 440, 228, 400, 300) && is_away(program, GREEN));
@@ -364,7 +364,7 @@ static void with_tabs(struct program *program, struct drawer *drawer) {
 	settle(drawer);
 	CHECK(red->active && is(program, RED, 440 + TAB + 20, 428, 400, 292) && one->tabs == 0);
 	CHECK(other->gone && !is_away(program, GREEN));
-	plumora_frame_v1_destroy(other->frame);
+	luminus_frame_v1_destroy(other->frame);
 
 	// The middle button closes the one below it.
 	keys_press(program, SUPER, KEY_G, 0);
@@ -385,8 +385,8 @@ static void with_tabs(struct program *program, struct drawer *drawer) {
 	sheet_close(green);
 	sheet_close(red);
 	settle(drawer);
-	plumora_frame_v1_destroy(one->frame);
-	plumora_frame_v1_destroy(drawer->all[2].frame);
+	luminus_frame_v1_destroy(one->frame);
+	luminus_frame_v1_destroy(drawer->all[2].frame);
 	drawer->count = 0;
 }
 
@@ -415,7 +415,7 @@ static void crashed(struct program *program, struct drawer *drawer) {
 	draw(drawer, &drawer->all[0]);
 	draw(drawer, &drawer->all[1]);
 	// Another height takes the old pictures away, which do not fit any more.
-	plumora_frames_v1_set_style(drawer->frames, 20, GROUND & 0xffffff, LINE & 0xffffff);
+	luminus_frames_v1_set_style(drawer->frames, 20, GROUND & 0xffffff, LINE & 0xffffff);
 	settle(drawer);
 	CHECK(is_away(program, GREEN) && is_away(program, BLUE) && !is_away(program, GROUND));
 	sheet_close(white);

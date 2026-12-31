@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<protocol name="plumora_shell_v1">
+<protocol name="luminus_shell_v1">
   <description summary="what no other protocol has">
     What the programs of the desktop Plumora and its window manager say to each other, where there is no protocol that
     others know as well. Only programs that plumora-session has started see any of it. All lengths are in points, as
     in the rest of Wayland.
   </description>
 
-  <interface name="plumora_frames_v1" version="1">
+  <interface name="luminus_frames_v1" version="1">
     <description summary="draws the titles of windows">
       One program draws the titles of all windows for which the window manager has to do it, and says what is where on
       them. The window manager itself puts them together, moves them and does what the buttons say, so that a title
@@ -35,11 +35,11 @@
 
     <event name="frame">
       <description summary="a window needs a title">What it is like follows, and then its done event.</description>
-      <arg name="id" type="new_id" interface="plumora_frame_v1"/>
+      <arg name="id" type="new_id" interface="luminus_frame_v1"/>
     </event>
   </interface>
 
-  <interface name="plumora_frame_v1" version="1">
+  <interface name="luminus_frame_v1" version="1">
     <description summary="the title of one window">
       The picture of a title has three pieces beside each other: one that stays at the left end of the window, the name
       of the window, and one that stays at the right end. When the window is too narrow the name loses its end.
@@ -156,7 +156,7 @@
     </event>
   </interface>
 
-  <interface name="plumora_desktop_v1" version="1">
+  <interface name="luminus_desktop_v1" version="1">
     <description summary="what the desktop shows of windows">
       Whoever binds this hears of all windows, and shows what the window manager itself cannot draw: the menu of a window,
       and the windows that somebody chooses from while Alt is held. Several programs may bind it at the same time. Each of
@@ -172,14 +172,14 @@
         What it is like follows, and then its done event. Those that are there already come first, the one that was used
         last at the end.
       </description>
-      <arg name="id" type="new_id" interface="plumora_window_v1"/>
+      <arg name="id" type="new_id" interface="luminus_window_v1"/>
     </event>
 
     <event name="menu">
       <description summary="somebody wants the menu of a window">
         By a click with the right button on its title, or by a key. The place is counted from the corner of the screen.
       </description>
-      <arg name="window" type="object" interface="plumora_window_v1"/>
+      <arg name="window" type="object" interface="luminus_window_v1"/>
       <arg name="output" type="string" summary="the name of the screen, as in wl_output"/>
       <arg name="x" type="int"/>
       <arg name="y" type="int"/>
@@ -190,12 +190,12 @@
         They come in the order of their use, the last one first, and then a chosen event. What came before the last chosen
         event does not count any more.
       </description>
-      <arg name="window" type="object" interface="plumora_window_v1"/>
+      <arg name="window" type="object" interface="luminus_window_v1"/>
     </event>
 
     <event name="chosen">
       <description summary="the window that Alt would lead to now"/>
-      <arg name="window" type="object" interface="plumora_window_v1"/>
+      <arg name="window" type="object" interface="luminus_window_v1"/>
     </event>
 
     <event name="choice_end">
@@ -211,7 +211,7 @@
     </event>
   </interface>
 
-  <interface name="plumora_window_v1" version="1">
+  <interface name="luminus_window_v1" version="1">
     <description summary="a window, and what the desktop can do with it">
       Its name, its program and its picture come with ext_foreign_toplevel_list_v1. The same identifier says which one it
       is there.

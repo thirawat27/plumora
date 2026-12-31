@@ -1,6 +1,6 @@
 // The title of a window. plumora-frames draws it, and here its pieces are put where they belong.
-#ifndef PLUMORA_TITLE_H
-#define PLUMORA_TITLE_H
+#ifndef LUMINUS_TITLE_H
+#define LUMINUS_TITLE_H
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -12,7 +12,7 @@ struct wl_client;
 struct wl_global;
 struct wlr_scene_tree;
 
-// The numbers are those of plumora_frame_v1.
+// The numbers are those of luminus_frame_v1.
 enum title_button {
 	TITLE_NONE,
 	TITLE_HIDE,

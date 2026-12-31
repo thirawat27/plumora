@@ -1,6 +1,6 @@
 // The menus that a window or a layer opens, and the menus of those.
-#ifndef PLUMORA_POPUP_H
-#define PLUMORA_POPUP_H
+#ifndef LUMINUS_POPUP_H
+#define LUMINUS_POPUP_H
 
 struct server;
 struct wlr_scene_tree;

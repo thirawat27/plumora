@@ -1,7 +1,7 @@
 // What all parts of the window manager share. This is only data: each part has its functions in a file of its own, and
 // main.c puts them together.
-#ifndef PLUMORA_SERVER_H
-#define PLUMORA_SERVER_H
+#ifndef LUMINUS_SERVER_H
+#define LUMINUS_SERVER_H
 
 #include <stdbool.h>
 #include <wayland-server-core.h>

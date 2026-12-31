@@ -1,6 +1,6 @@
 // What is seen of all windows, which one is in front, and which one has the keyboard.
-#ifndef PLUMORA_DESK_H
-#define PLUMORA_DESK_H
+#ifndef LUMINUS_DESK_H
+#define LUMINUS_DESK_H
 
 #include <stdbool.h>
 

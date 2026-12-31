@@ -1,4 +1,4 @@
-// Windows of which only the title is seen, and those that are on all workspaces: roll <plumora-wm>
+// Windows of which only the title is seen, and those that are on all workspaces: roll <luminus>
 #include <linux/input-event-codes.h>
 
 #include "program.h"

@@ -1,6 +1,6 @@
 // Windows that take a half or a quarter of the screen: which one an arrow key or the pointer means.
-#ifndef PLUMORA_SNAP_H
-#define PLUMORA_SNAP_H
+#ifndef LUMINUS_SNAP_H
+#define LUMINUS_SNAP_H
 
 #include <stdbool.h>
 #include <stdint.h>

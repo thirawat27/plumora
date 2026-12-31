@@ -11,7 +11,7 @@
 #include "aside.h"
 #include "choice.h"
 #include "desk.h"
-#include "plumora-shell-v1-protocol.h"
+#include "luminus-shell-v1-protocol.h"
 #include "rearrange.h"
 #include "screen.h"
 #include "server.h"
@@ -56,20 +56,20 @@ bool desktop_hides(const struct wl_client *client, const struct wl_global *globa
 
 static uint32_t state_of(struct window *window) {
 	const struct window *root = window_root(window);
-	return (window->active ? PLUMORA_WINDOW_V1_STATE_ACTIVE : 0) |
-		(window->maximized ? PLUMORA_WINDOW_V1_STATE_FILLED : 0) | (window->calls ? PLUMORA_WINDOW_V1_STATE_CALLS : 0) |
-		(root->minimized ? PLUMORA_WINDOW_V1_STATE_HIDDEN : 0) |
-		(window->fullscreen ? PLUMORA_WINDOW_V1_STATE_FULLSCREEN : 0) |
-		(window->on_top ? PLUMORA_WINDOW_V1_STATE_ON_TOP : 0) |
-		(root->everywhere ? PLUMORA_WINDOW_V1_STATE_EVERYWHERE : 0) |
-		(window_is_rolled(window) ? PLUMORA_WINDOW_V1_STATE_ROLLED : 0) |
-		(root->aside ? PLUMORA_WINDOW_V1_STATE_ASIDE : 0) | (window->tile.loose ? PLUMORA_WINDOW_V1_STATE_LOOSE : 0);
+	return (window->active ? LUMINUS_WINDOW_V1_STATE_ACTIVE : 0) |
+		(window->maximized ? LUMINUS_WINDOW_V1_STATE_FILLED : 0) | (window->calls ? LUMINUS_WINDOW_V1_STATE_CALLS : 0) |
+		(root->minimized ? LUMINUS_WINDOW_V1_STATE_HIDDEN : 0) |
+		(window->fullscreen ? LUMINUS_WINDOW_V1_STATE_FULLSCREEN : 0) |
+		(window->on_top ? LUMINUS_WINDOW_V1_STATE_ON_TOP : 0) |
+		(root->everywhere ? LUMINUS_WINDOW_V1_STATE_EVERYWHERE : 0) |
+		(window_is_rolled(window) ? LUMINUS_WINDOW_V1_STATE_ROLLED : 0) |
+		(root->aside ? LUMINUS_WINDOW_V1_STATE_ASIDE : 0) | (window->tile.loose ? LUMINUS_WINDOW_V1_STATE_LOOSE : 0);
 }
 
 static uint32_t can_of(const struct window *window) {
-	return (window_can_resize(window) ? PLUMORA_WINDOW_V1_CAN_RESIZE : 0) |
-		(window_can_roll(window) ? PLUMORA_WINDOW_V1_CAN_ROLL : 0) |
-		(window->tile.on || window->tile.loose ? PLUMORA_WINDOW_V1_CAN_LOOSEN : 0);
+	return (window_can_resize(window) ? LUMINUS_WINDOW_V1_CAN_RESIZE : 0) |
+		(window_can_roll(window) ? LUMINUS_WINDOW_V1_CAN_ROLL : 0) |
+		(window->tile.on || window->tile.loose ? LUMINUS_WINDOW_V1_CAN_LOOSEN : 0);
 }
 
 static void tell(struct sight *sight) {
@@ -81,17 +81,17 @@ static void tell(struct sight *sight) {
 	if (state != sight->told_state || can != sight->told_can) {
 		sight->told_state = state;
 		sight->told_can = can;
-		plumora_window_v1_send_state(sight->resource, state, can);
+		luminus_window_v1_send_state(sight->resource, state, can);
 		news = true;
 	}
 	if (space != sight->told_space || strncmp(output, sight->told_output, sizeof(sight->told_output) - 1) != 0) {
 		sight->told_space = space;
 		strncpy(sight->told_output, output, sizeof(sight->told_output) - 1);
-		plumora_window_v1_send_place(sight->resource, sight->told_output, space);
+		luminus_window_v1_send_place(sight->resource, sight->told_output, space);
 		news = true;
 	}
 	if (news) {
-		plumora_window_v1_send_done(sight->resource);
+		luminus_window_v1_send_done(sight->resource);
 	}
 }
 
@@ -116,16 +116,16 @@ static void tell_choice(const struct viewer *viewer) {
 	struct window *window;
 	struct wl_resource *known = known_to(viewer, choice_window());
 	if (known == NULL) {
-		plumora_desktop_v1_send_choice_end(viewer->resource);
+		luminus_desktop_v1_send_choice_end(viewer->resource);
 		return;
 	}
 	wl_list_for_each(window, &parts.server->windows, link) {
 		struct wl_resource *other = choice_has(window) ? known_to(viewer, window) : NULL;
 		if (other != NULL) {
-			plumora_desktop_v1_send_can_choose(viewer->resource, other);
+			luminus_desktop_v1_send_can_choose(viewer->resource, other);
 		}
 	}
-	plumora_desktop_v1_send_chosen(viewer->resource, known);
+	luminus_desktop_v1_send_chosen(viewer->resource, known);
 }
 
 static void on_choice_change(struct wl_listener *listener, void *data) {
@@ -138,7 +138,7 @@ static void on_choice_change(struct wl_listener *listener, void *data) {
 void desktop_ask(const char *action) {
 	const struct viewer *viewer;
 	wl_list_for_each(viewer, &parts.viewers, link) {
-		plumora_desktop_v1_send_ask(viewer->resource, action);
+		luminus_desktop_v1_send_ask(viewer->resource, action);
 	}
 }
 
@@ -152,7 +152,7 @@ void desktop_ask_menu(struct window *window, double x, double y) {
 	wl_list_for_each(viewer, &parts.viewers, link) {
 		struct wl_resource *known = known_to(viewer, window);
 		if (known != NULL) {
-			plumora_desktop_v1_send_menu(viewer->resource, known, screen->output->name, (int)lround(x) - box.x,
+			luminus_desktop_v1_send_menu(viewer->resource, known, screen->output->name, (int)lround(x) - box.x,
 				(int)lround(y) - box.y);
 		}
 	}
@@ -185,7 +185,7 @@ static void close_window(struct wl_client *client, struct wl_resource *resource)
 }
 
 static void loosen(struct window *window, bool loose) {
-	if ((can_of(window) & PLUMORA_WINDOW_V1_CAN_LOOSEN) != 0) {
+	if ((can_of(window) & LUMINUS_WINDOW_V1_CAN_LOOSEN) != 0) {
 		rearrange_let_loose(window, loose);
 	}
 }
@@ -199,14 +199,14 @@ static void set(struct wl_client *client, struct wl_resource *resource, uint32_t
 		uint32_t state;
 		void (*does)(struct window *window, bool on);
 	} all[] = {
-		{PLUMORA_WINDOW_V1_STATE_FILLED, windows_maximize},
-		{PLUMORA_WINDOW_V1_STATE_HIDDEN, desk_minimize},
-		{PLUMORA_WINDOW_V1_STATE_FULLSCREEN, fullscreen},
-		{PLUMORA_WINDOW_V1_STATE_ON_TOP, desk_keep_on_top},
-		{PLUMORA_WINDOW_V1_STATE_EVERYWHERE, desk_keep_everywhere},
-		{PLUMORA_WINDOW_V1_STATE_ROLLED, desk_roll},
-		{PLUMORA_WINDOW_V1_STATE_ASIDE, aside_put},
-		{PLUMORA_WINDOW_V1_STATE_LOOSE, loosen},
+		{LUMINUS_WINDOW_V1_STATE_FILLED, windows_maximize},
+		{LUMINUS_WINDOW_V1_STATE_HIDDEN, desk_minimize},
+		{LUMINUS_WINDOW_V1_STATE_FULLSCREEN, fullscreen},
+		{LUMINUS_WINDOW_V1_STATE_ON_TOP, desk_keep_on_top},
+		{LUMINUS_WINDOW_V1_STATE_EVERYWHERE, desk_keep_everywhere},
+		{LUMINUS_WINDOW_V1_STATE_ROLLED, desk_roll},
+		{LUMINUS_WINDOW_V1_STATE_ASIDE, aside_put},
+		{LUMINUS_WINDOW_V1_STATE_LOOSE, loosen},
 	};
 	struct window *window = window_of(resource);
 	for (size_t at = 0; at < sizeof(all) / sizeof(all[0]); at++) {
@@ -217,14 +217,14 @@ static void set(struct wl_client *client, struct wl_resource *resource, uint32_t
 			return;
 		}
 	}
-	wl_resource_post_error(resource, PLUMORA_WINDOW_V1_ERROR_BAD_STATE, "nobody can ask for the state %u", state);
+	wl_resource_post_error(resource, LUMINUS_WINDOW_V1_ERROR_BAD_STATE, "nobody can ask for the state %u", state);
 }
 
 static void take_side(struct wl_client *client, struct wl_resource *resource, uint32_t sides) {
 	const uint32_t across = WLR_EDGE_LEFT | WLR_EDGE_RIGHT, down = WLR_EDGE_TOP | WLR_EDGE_BOTTOM;
 	struct window *window = window_of(resource);
 	if (sides == 0 || (sides & ~(across | down)) != 0 || (sides & across) == across || (sides & down) == down) {
-		wl_resource_post_error(resource, PLUMORA_WINDOW_V1_ERROR_BAD_SIDE, "there is no part %u of a screen", sides);
+		wl_resource_post_error(resource, LUMINUS_WINDOW_V1_ERROR_BAD_SIDE, "there is no part %u of a screen", sides);
 	} else if (window != NULL && !window->tile.on) {
 		windows_snap(window, sides, NULL);
 	}
@@ -274,7 +274,7 @@ static void resize(struct wl_client *client, struct wl_resource *resource) {
 	adjust(resource, ADJUST_SIZE);
 }
 
-static const struct plumora_window_v1_interface window_impl = {
+static const struct luminus_window_v1_interface window_impl = {
 	.destroy = destroy,
 	.use = use,
 	.close = close_window,
@@ -310,7 +310,7 @@ static void on_change(struct wl_listener *listener, void *data) {
 
 static void on_hidden(struct wl_listener *listener, void *data) {
 	struct sight *sight = wl_container_of(listener, sight, hidden);
-	plumora_window_v1_send_gone(sight->resource);
+	luminus_window_v1_send_gone(sight->resource);
 	forget(sight);
 }
 
@@ -318,7 +318,7 @@ static void show(const struct viewer *viewer, struct window *window) {
 	struct wl_client *client = wl_resource_get_client(viewer->resource);
 	struct sight *sight = calloc(1, sizeof(*sight));
 	struct wl_resource *resource = sight != NULL
-		? wl_resource_create(client, &plumora_window_v1_interface, wl_resource_get_version(viewer->resource), 0)
+		? wl_resource_create(client, &luminus_window_v1_interface, wl_resource_get_version(viewer->resource), 0)
 		: NULL;
 	if (resource == NULL) {
 		wl_client_post_no_memory(client);
@@ -335,8 +335,8 @@ static void show(const struct viewer *viewer, struct window *window) {
 	sight->hidden.notify = on_hidden;
 	wl_signal_add(&window->events.hidden, &sight->hidden);
 	wl_resource_set_implementation(resource, &window_impl, sight, on_window_resource_destroy);
-	plumora_desktop_v1_send_window(viewer->resource, resource);
-	plumora_window_v1_send_identifier(resource, window->identifier != NULL ? window->identifier : "");
+	luminus_desktop_v1_send_window(viewer->resource, resource);
+	luminus_window_v1_send_identifier(resource, window->identifier != NULL ? window->identifier : "");
 	tell(sight);
 }
 
@@ -350,7 +350,7 @@ static void on_window_shown(struct wl_listener *listener, void *data) {
 	}
 }
 
-static const struct plumora_desktop_v1_interface desktop_impl = {.destroy = destroy};
+static const struct luminus_desktop_v1_interface desktop_impl = {.destroy = destroy};
 
 static void on_viewer_destroy(struct wl_resource *resource) {
 	struct viewer *viewer = wl_resource_get_user_data(resource);
@@ -365,7 +365,7 @@ static void on_viewer_destroy(struct wl_resource *resource) {
 static void on_bind(struct wl_client *client, void *data, uint32_t version, uint32_t id) {
 	struct viewer *viewer = calloc(1, sizeof(*viewer));
 	if (viewer != NULL) {
-		viewer->resource = wl_resource_create(client, &plumora_desktop_v1_interface, (int)version, id);
+		viewer->resource = wl_resource_create(client, &luminus_desktop_v1_interface, (int)version, id);
 	}
 	if (viewer == NULL || viewer->resource == NULL) {
 		wl_client_post_no_memory(client);
@@ -392,7 +392,7 @@ void desktop_start(struct server *server) {
 	parts.server = server;
 	wl_list_init(&parts.viewers);
 	wl_list_init(&parts.sights);
-	parts.global = wl_global_create(server->display, &plumora_desktop_v1_interface, 1, NULL, on_bind);
+	parts.global = wl_global_create(server->display, &luminus_desktop_v1_interface, 1, NULL, on_bind);
 	if (parts.global == NULL) {
 		wlr_log_errno(WLR_ERROR, "Cannot tell the desktop of windows");
 	}

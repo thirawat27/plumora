@@ -9,7 +9,7 @@
 #include <wlr/util/log.h>
 
 #include "effects.h"
-#include "plumora-shell-v1-protocol.h"
+#include "luminus-shell-v1-protocol.h"
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
@@ -194,11 +194,11 @@ static bool tell_tabs(struct title *title) {
 	free(title->told_tabs);
 	title->told_tabs = now;
 	const int count = tabs_count(window);
-	plumora_frame_v1_send_tabs(title->resource, (uint32_t)count, count > 0 ? (uint32_t)tabs_number(window) + 1 : 0);
+	luminus_frame_v1_send_tabs(title->resource, (uint32_t)count, count > 0 ? (uint32_t)tabs_number(window) + 1 : 0);
 	for (int number = 0; (other = tabs_window(window, number)) != NULL; number++) {
 		keep(&name, other->kind->title(other));
 		keep(&program, other->kind->program(other));
-		plumora_frame_v1_send_tab(title->resource, name != NULL ? name : "", program != NULL ? program : "",
+		luminus_frame_v1_send_tab(title->resource, name != NULL ? name : "", program != NULL ? program : "",
 			other->calls ? 1 : 0);
 	}
 	free(name);
@@ -214,33 +214,33 @@ static void tell(struct title *title) {
 	}
 	bool news = false;
 	if (keep(&title->told_title, window->kind->title(window))) {
-		plumora_frame_v1_send_title(resource, title->told_title);
+		luminus_frame_v1_send_title(resource, title->told_title);
 		news = true;
 	}
 	if (keep(&title->told_program, window->kind->program(window))) {
-		plumora_frame_v1_send_program(resource, title->told_program);
+		luminus_frame_v1_send_program(resource, title->told_program);
 		news = true;
 	}
 	news = tell_tabs(title) || news;
-	uint32_t state = (window->active ? PLUMORA_FRAME_V1_STATE_ACTIVE : 0) |
-		(window->maximized ? PLUMORA_FRAME_V1_STATE_FILLED : 0) | (window->calls ? PLUMORA_FRAME_V1_STATE_CALLS : 0);
+	uint32_t state = (window->active ? LUMINUS_FRAME_V1_STATE_ACTIVE : 0) |
+		(window->maximized ? LUMINUS_FRAME_V1_STATE_FILLED : 0) | (window->calls ? LUMINUS_FRAME_V1_STATE_CALLS : 0);
 	if (state != title->told_state) {
-		plumora_frame_v1_send_state(resource, title->told_state = state);
+		luminus_frame_v1_send_state(resource, title->told_state = state);
 		news = true;
 	}
 	if (window->box.width != title->told_width) {
-		plumora_frame_v1_send_width(resource, title->told_width = window->box.width);
+		luminus_frame_v1_send_width(resource, title->told_width = window->box.width);
 		news = true;
 	}
 	const struct screen *screen =
 		screens_at(window->server, window->box.x + window->box.width / 2.0, window->box.y);
 	uint32_t scale = screen != NULL ? (uint32_t)lround(screen->output->scale * 120.0) : title->told_scale;
 	if (scale != title->told_scale && scale != 0) {
-		plumora_frame_v1_send_scale(resource, title->told_scale = scale);
+		luminus_frame_v1_send_scale(resource, title->told_scale = scale);
 		news = true;
 	}
 	if (news) {
-		plumora_frame_v1_send_done(resource);
+		luminus_frame_v1_send_done(resource);
 	}
 }
 
@@ -252,8 +252,8 @@ void title_point(struct title *title, enum title_button button, int tab, bool do
 	title->told_tab = tab;
 	title->told_down = down;
 	if (title->resource != NULL) {
-		plumora_frame_v1_send_pointer(title->resource, button, down ? 1 : 0, (uint32_t)tab);
-		plumora_frame_v1_send_done(title->resource);
+		luminus_frame_v1_send_pointer(title->resource, button, down ? 1 : 0, (uint32_t)tab);
+		luminus_frame_v1_send_done(title->resource);
 	}
 }
 
@@ -267,7 +267,7 @@ static void set_button(struct wl_client *client, struct wl_resource *resource, u
 		int32_t width) {
 	struct title *title = wl_resource_get_user_data(resource);
 	if (button <= TITLE_NONE || button >= TITLE_BUTTONS) {
-		wl_resource_post_error(resource, PLUMORA_FRAME_V1_ERROR_BAD_BUTTON, "there is no button %u", button);
+		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_BUTTON, "there is no button %u", button);
 	} else if (title != NULL) {
 		title->next_buttons[button] = (struct place){x, width};
 	}
@@ -276,7 +276,7 @@ static void set_button(struct wl_client *client, struct wl_resource *resource, u
 static void set_tab(struct wl_client *client, struct wl_resource *resource, uint32_t tab, int32_t x, int32_t width) {
 	struct title *title = wl_resource_get_user_data(resource);
 	if (tab == 0) {
-		wl_resource_post_error(resource, PLUMORA_FRAME_V1_ERROR_BAD_TAB, "the first tab is number 1");
+		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_TAB, "the first tab is number 1");
 	} else if (title != NULL && tab <= TABS_MOST) {
 		title->next_tabs[tab - 1] = (struct place){x, width};
 	}
@@ -289,7 +289,7 @@ static void show(struct wl_client *client, struct wl_resource *resource, struct 
 	struct wlr_buffer *buffer = wlr_buffer_try_from_resource(picture);
 	bool fits = left >= 0 && name >= 0 && right >= 0 && left <= most && name <= most && right <= most;
 	if (buffer == NULL || !fits || left + name + right == 0) {
-		wl_resource_post_error(resource, PLUMORA_FRAME_V1_ERROR_BAD_PICTURE, "the picture has no size");
+		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_PICTURE, "the picture has no size");
 	} else if (title != NULL) {
 		title->widths[PIECE_LEFT] = left;
 		title->widths[PIECE_NAME] = name;
@@ -312,7 +312,7 @@ static void show(struct wl_client *client, struct wl_resource *resource, struct 
 	wlr_buffer_unlock(buffer);
 }
 
-static const struct plumora_frame_v1_interface title_impl = {
+static const struct luminus_frame_v1_interface title_impl = {
 	.destroy = destroy,
 	.set_button = set_button,
 	.set_tab = set_tab,
@@ -332,13 +332,13 @@ static void ask_for(struct title *title) {
 	}
 	struct wl_client *client = wl_resource_get_client(parts.drawer);
 	title->resource =
-		wl_resource_create(client, &plumora_frame_v1_interface, wl_resource_get_version(parts.drawer), 0);
+		wl_resource_create(client, &luminus_frame_v1_interface, wl_resource_get_version(parts.drawer), 0);
 	if (title->resource == NULL) {
 		wl_client_post_no_memory(client);
 		return;
 	}
 	wl_resource_set_implementation(title->resource, &title_impl, title, on_title_resource_destroy);
-	plumora_frames_v1_send_frame(parts.drawer, title->resource);
+	luminus_frames_v1_send_frame(parts.drawer, title->resource);
 	// This one knows nothing yet.
 	free(title->told_title);
 	free(title->told_program);
@@ -348,7 +348,7 @@ static void ask_for(struct title *title) {
 	title->told_scale = 0;
 	title->told_width = -1;
 	if (title->told_button != TITLE_NONE || title->told_tab != 0) {
-		plumora_frame_v1_send_pointer(title->resource, title->told_button, title->told_down ? 1 : 0,
+		luminus_frame_v1_send_pointer(title->resource, title->told_button, title->told_down ? 1 : 0,
 			(uint32_t)title->told_tab);
 	}
 	tell(title);
@@ -367,7 +367,7 @@ static void set_style(struct wl_client *client, struct wl_resource *resource, in
 		uint32_t line) {
 	struct server *server = parts.server;
 	if (height < 1 || height > 200) {
-		wl_resource_post_error(resource, PLUMORA_FRAMES_V1_ERROR_BAD_STYLE, "no title is %d high", height);
+		wl_resource_post_error(resource, LUMINUS_FRAMES_V1_ERROR_BAD_STYLE, "no title is %d high", height);
 		return;
 	}
 	read_color(ground, parts.ground);
@@ -383,7 +383,7 @@ static void set_style(struct wl_client *client, struct wl_resource *resource, in
 	wl_signal_emit_mutable(&server->events.titles_change, NULL);
 }
 
-static const struct plumora_frames_v1_interface drawer_impl = {
+static const struct luminus_frames_v1_interface drawer_impl = {
 	.destroy = destroy,
 	.set_style = set_style,
 };
@@ -395,14 +395,14 @@ static void on_drawer_destroy(struct wl_resource *resource) {
 }
 
 static void on_bind(struct wl_client *client, void *data, uint32_t version, uint32_t id) {
-	struct wl_resource *resource = wl_resource_create(client, &plumora_frames_v1_interface, (int)version, id);
+	struct wl_resource *resource = wl_resource_create(client, &luminus_frames_v1_interface, (int)version, id);
 	if (resource == NULL) {
 		wl_client_post_no_memory(client);
 		return;
 	}
 	wl_resource_set_implementation(resource, &drawer_impl, NULL, on_drawer_destroy);
 	if (parts.drawer != NULL) {
-		wl_resource_post_error(resource, PLUMORA_FRAMES_V1_ERROR_TAKEN, "another program draws the titles");
+		wl_resource_post_error(resource, LUMINUS_FRAMES_V1_ERROR_TAKEN, "another program draws the titles");
 		return;
 	}
 	parts.drawer = resource;
@@ -415,7 +415,7 @@ static void on_bind(struct wl_client *client, void *data, uint32_t version, uint
 void titles_start(struct server *server) {
 	parts.server = server;
 	wl_list_init(&parts.titles);
-	parts.global = wl_global_create(server->display, &plumora_frames_v1_interface, 1, NULL, on_bind);
+	parts.global = wl_global_create(server->display, &luminus_frames_v1_interface, 1, NULL, on_bind);
 }
 
 // The title of one window
@@ -440,7 +440,7 @@ struct title *title_create(struct window *window, struct wlr_scene_tree *tree) {
 
 void title_destroy(struct title *title) {
 	if (title->resource != NULL) {
-		plumora_frame_v1_send_gone(title->resource);
+		luminus_frame_v1_send_gone(title->resource);
 		wl_resource_set_user_data(title->resource, NULL);
 	}
 	wlr_scene_node_destroy(&title->tree->node);

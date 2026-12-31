@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<protocol name="plumora_trial_v1">
+<protocol name="luminus_trial_v1">
   <description summary="fingers and pens for the tests">
     A window manager that is started for a test, with a screen that nobody sees, gets a touchscreen, a touchpad and a pen
     from here. For mice and keyboards there are protocols that others know as well. In a session nobody ever sees this.
   </description>
 
-  <interface name="plumora_trial_v1" version="1">
+  <interface name="luminus_trial_v1" version="1">
     <description summary="a touchscreen, a touchpad and a pen">
       They are plugged in when somebody binds this. Places are points of all screens together.
     </description>

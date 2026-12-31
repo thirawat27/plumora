@@ -1,6 +1,6 @@
 // A program that draws no titles, but hears what they would be: which windows call for somebody.
-#ifndef PLUMORA_TEST_TOLD_H
-#define PLUMORA_TEST_TOLD_H
+#ifndef LUMINUS_TEST_TOLD_H
+#define LUMINUS_TEST_TOLD_H
 
 #include <stdbool.h>
 

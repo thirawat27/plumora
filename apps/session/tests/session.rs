@@ -9,7 +9,7 @@ use std::process::{Command, Stdio};
 struct Folder(PathBuf);
 
 impl Folder {
-    /// A folder with a `plumora-wm` that does this, and with the programs that hear of the session.
+    /// A folder with a `luminus` that does this, and with the programs that hear of the session.
     fn new(name: &str, manager: &str) -> Self {
         Self::with_bar(name, manager, "exec 2>&-; sleep 1")
     }
@@ -19,7 +19,7 @@ impl Folder {
         fs::create_dir_all(&folder).unwrap();
         let tells = "echo \"$(basename \"$0\") $*\" >&2";
         for (program, does) in [
-            ("plumora-wm", manager),
+            ("luminus", manager),
             ("plumora-bar", bar),
             ("plumora-frames", "exec 2>&-; sleep 1"),
             ("dbus-update-activation-environment", tells),
@@ -82,8 +82,8 @@ fn it_says_when_the_window_manager_does_not_start_or_breaks() {
 #[test]
 fn a_computer_without_3d_gets_the_plain_window_manager() {
     let folder = Folder::new("plain", "echo one >&2; exit 3");
-    let plain = folder.0.join("plumora-wm-plain");
-    fs::copy(folder.0.join("plumora-wm"), &plain).unwrap();
+    let plain = folder.0.join("luminus-plain");
+    fs::copy(folder.0.join("luminus"), &plain).unwrap();
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert_eq!(said, "one\none\nplumora-session: the window manager did not start: exit status: 3\n");

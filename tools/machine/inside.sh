@@ -162,7 +162,7 @@ use_programs() {
 # Nothing draws in three dimensions here, so the plain window manager has to come by itself.
 step "log in"
 until_so 20 has_screen || fail "the computer has no screen"
-log_in plumora-wm-plain
+log_in luminus-plain
 
 step "look at the titles"
 until_so 5 pgrep -x plumora-frames || fail "nobody draws the titles"
@@ -195,7 +195,7 @@ log_out
 
 step "log in again, with blur and shadows drawn by the processor"
 systemctl set-environment WLR_RENDERER_ALLOW_SOFTWARE=1
-log_in plumora-wm
+log_in luminus
 until_so 5 pgrep -x plumora-bar || fail "there is no bar"
 sleep 5
 ask shot effects

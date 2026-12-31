@@ -1,6 +1,6 @@
 // What moves with the pointer until its button is released: a window, an edge of one, or a tab.
-#ifndef PLUMORA_GRAB_H
-#define PLUMORA_GRAB_H
+#ifndef LUMINUS_GRAB_H
+#define LUMINUS_GRAB_H
 
 #include <stdbool.h>
 #include <stdint.h>

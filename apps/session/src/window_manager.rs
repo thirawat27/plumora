@@ -13,7 +13,7 @@ use signal_hook::iterator::Signals;
 use crate::programs::place_of;
 
 /// The second one needs no 3D, and has no blur.
-const ALL: [&str; 2] = ["plumora-wm", "plumora-wm-plain"];
+const ALL: [&str; 2] = ["luminus", "luminus-plain"];
 /// How a window manager ends that cannot draw on this computer.
 const CANNOT_DRAW: i32 = 3;
 

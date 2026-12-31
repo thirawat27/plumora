@@ -1,6 +1,6 @@
 // How one screen is set up: its size, how large things are on it, which way it is turned, and where it lies.
-#ifndef PLUMORA_MODE_H
-#define PLUMORA_MODE_H
+#ifndef LUMINUS_MODE_H
+#define LUMINUS_MODE_H
 
 #include <stdbool.h>
 #include <wayland-server-protocol.h>

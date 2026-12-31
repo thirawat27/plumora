@@ -1,7 +1,7 @@
 // Everything that somebody can ask for has one name here. Keys, fingers, corners and all other ways to ask use these names,
 // so that they have to be learned only once.
-#ifndef PLUMORA_ACTION_H
-#define PLUMORA_ACTION_H
+#ifndef LUMINUS_ACTION_H
+#define LUMINUS_ACTION_H
 
 #include <stdbool.h>
 

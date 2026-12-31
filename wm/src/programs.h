@@ -1,6 +1,6 @@
 // What programs may use without the window manager taking a part in it, and the clipboard.
-#ifndef PLUMORA_PROGRAMS_H
-#define PLUMORA_PROGRAMS_H
+#ifndef LUMINUS_PROGRAMS_H
+#define LUMINUS_PROGRAMS_H
 
 struct server;
 

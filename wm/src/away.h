@@ -1,6 +1,6 @@
 // Screens that were pulled out: how they were set up and which workspaces they had, until they are plugged in again.
-#ifndef PLUMORA_AWAY_H
-#define PLUMORA_AWAY_H
+#ifndef LUMINUS_AWAY_H
+#define LUMINUS_AWAY_H
 
 #include <stdbool.h>
 

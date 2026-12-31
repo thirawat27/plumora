@@ -1,6 +1,6 @@
 // One window, whether it speaks Wayland or X11: where it is and what it is told. windows.h has all of them together.
-#ifndef PLUMORA_WINDOW_H
-#define PLUMORA_WINDOW_H
+#ifndef LUMINUS_WINDOW_H
+#define LUMINUS_WINDOW_H
 
 #include <stdbool.h>
 #include <stdint.h>

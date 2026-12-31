@@ -1,6 +1,6 @@
 // What programs say about who draws the frame of their windows.
-#ifndef PLUMORA_WISH_H
-#define PLUMORA_WISH_H
+#ifndef LUMINUS_WISH_H
+#define LUMINUS_WISH_H
 
 struct server;
 

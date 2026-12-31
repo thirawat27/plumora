@@ -1,6 +1,6 @@
 // Lets the settings arrange the screens, with wlr-output-management.
-#ifndef PLUMORA_ARRANGE_H
-#define PLUMORA_ARRANGE_H
+#ifndef LUMINUS_ARRANGE_H
+#define LUMINUS_ARRANGE_H
 
 struct server;
 

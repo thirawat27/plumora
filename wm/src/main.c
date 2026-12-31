@@ -1,4 +1,4 @@
-// plumora-wm, the window manager of Plumora. plumora-session starts it.
+// Luminus, a window manager for Wayland, and that of the desktop Plumora.
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
@@ -46,7 +46,7 @@
 #include "xdg.h"
 
 static const char help[] =
-	"plumora-wm [--ready <number>] [--trusted <number>] [--trust-all]\n"
+	"luminus [--ready <number>] [--trusted <number>] [--trust-all]\n"
 	"\n"
 	"The window manager of Plumora. To start the desktop, use plumora-session.\n"
 	"\n"

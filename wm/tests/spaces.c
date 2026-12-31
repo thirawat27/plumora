@@ -1,4 +1,4 @@
-// Workspaces, with the keys and as a bar sees them: spaces <plumora-wm>
+// Workspaces, with the keys and as a bar sees them: spaces <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 #include <string.h>

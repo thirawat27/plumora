@@ -1,8 +1,8 @@
 // Windows that arrange themselves, on each workspace in a way of its own: see enum way in place.h. Dialogs, windows of a
 // fixed size and those that are always in front stay free, and so does every window that somebody has let loose.
 // rearrange.h has what a person can do about it.
-#ifndef PLUMORA_TILE_H
-#define PLUMORA_TILE_H
+#ifndef LUMINUS_TILE_H
+#define LUMINUS_TILE_H
 
 #include <stdbool.h>
 

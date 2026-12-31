@@ -1,8 +1,8 @@
 // Programs that want somebody to look at one of their windows. It comes to the front only when a person has asked for it,
 // such as with a click on a link, and has not gone on to something else since. Otherwise the window calls until it is
 // used, and nobody loses the keyboard in the middle of a word.
-#ifndef PLUMORA_ATTENTION_H
-#define PLUMORA_ATTENTION_H
+#ifndef LUMINUS_ATTENTION_H
+#define LUMINUS_ATTENTION_H
 
 #include <stdbool.h>
 

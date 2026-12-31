@@ -1,6 +1,6 @@
 // The mouse, and what lies below it.
-#ifndef PLUMORA_POINTER_H
-#define PLUMORA_POINTER_H
+#ifndef LUMINUS_POINTER_H
+#define LUMINUS_POINTER_H
 
 #include <stdbool.h>
 #include <stdint.h>

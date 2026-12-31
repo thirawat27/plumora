@@ -1,4 +1,4 @@
-// Programs that want somebody to look at one of their windows: attention <plumora-wm>
+// Programs that want somebody to look at one of their windows: attention <luminus>
 #include <linux/input-event-codes.h>
 
 #include "program.h"

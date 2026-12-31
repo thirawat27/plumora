@@ -1,6 +1,6 @@
 // What a person does with windows that arrange themselves: see tile.h.
-#ifndef PLUMORA_REARRANGE_H
-#define PLUMORA_REARRANGE_H
+#ifndef LUMINUS_REARRANGE_H
+#define LUMINUS_REARRANGE_H
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -1,4 +1,4 @@
-// Windows that share one place, with the keys and without anybody who draws titles: tabs <plumora-wm>
+// Windows that share one place, with the keys and without anybody who draws titles: tabs <luminus>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 #include <time.h>

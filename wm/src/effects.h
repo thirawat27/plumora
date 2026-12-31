@@ -1,7 +1,7 @@
 // Everything that SceneFX can do and wlroots cannot. In the plain window manager there is nothing of it, and what cannot
 // be done is simply left out.
-#ifndef PLUMORA_EFFECTS_H
-#define PLUMORA_EFFECTS_H
+#ifndef LUMINUS_EFFECTS_H
+#define LUMINUS_EFFECTS_H
 
 #include <stdbool.h>
 #include <wlr/util/box.h>

@@ -1,6 +1,6 @@
 // What a button, a finger or a pen does to the window manager itself where it goes down, at the place of the cursor.
-#ifndef PLUMORA_PRESS_H
-#define PLUMORA_PRESS_H
+#ifndef LUMINUS_PRESS_H
+#define LUMINUS_PRESS_H
 
 #include <stdbool.h>
 #include <stdint.h>

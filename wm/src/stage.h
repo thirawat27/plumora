@@ -1,7 +1,7 @@
 // A stage is a screen that others look at, such as a projector: only windows and the picture behind them are on it. Its
 // picture can stand still, while the next window is prepared.
-#ifndef PLUMORA_STAGE_H
-#define PLUMORA_STAGE_H
+#ifndef LUMINUS_STAGE_H
+#define LUMINUS_STAGE_H
 
 #include <stdint.h>
 

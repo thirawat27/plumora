@@ -1,4 +1,4 @@
-// Screens that are plugged in and pulled out: screens <plumora-wm>
+// Screens that are plugged in and pulled out: screens <luminus>
 #include <signal.h>
 #include "program.h"
 #include "wlr-layer-shell-unstable-v1-client.h"

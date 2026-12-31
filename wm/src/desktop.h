@@ -1,7 +1,7 @@
-// What the programs of the desktop show of windows, with plumora_desktop_v1: the menu of a window, and the windows that
+// What the programs of the desktop show of windows, with luminus_desktop_v1: the menu of a window, and the windows that
 // somebody chooses from while Alt is held.
-#ifndef PLUMORA_DESKTOP_H
-#define PLUMORA_DESKTOP_H
+#ifndef LUMINUS_DESKTOP_H
+#define LUMINUS_DESKTOP_H
 
 #include <stdbool.h>
 
