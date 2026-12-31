@@ -7,8 +7,8 @@
 #include <unistd.h>
 #include <wlr/util/log.h>
 
-#include "run.h"
-#include "server.h"
+#include "base/run.h"
+#include "base/server.h"
 
 void session_become_plain(char *words[]) {
 	static const char ending[] = "-plain";
