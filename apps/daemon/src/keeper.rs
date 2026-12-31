@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 
 use plumora_link::{Act, State};
-use plumora_settings::Settings;
+use plumora_settings::{Settings, own_lines, tell_manager};
 use rustix::fs::inotify::{self, CreateFlags, Reader, WatchFlags};
 
 use crate::hub::Hub;
@@ -46,8 +46,16 @@ impl Keeper {
             }
         }
         settings.save(&self.path).map_err(said)?;
-        self.hub.tell(State::Settings(settings.text()));
+        self.tell(&settings);
         Ok(())
+    }
+
+    fn tell(&self, settings: &Settings) {
+        // Without a session nobody reads it.
+        if let Err(error) = tell_manager(settings) {
+            eprintln!("plumora-daemon: the window manager does not hear of the settings: {error}");
+        }
+        self.hub.tell(State::Settings(settings.text()));
     }
 
     fn read_again(&self) {
@@ -57,7 +65,7 @@ impl Keeper {
                 for wrong in settings.wrong() {
                     eprintln!("plumora-daemon: {}: {} {}", self.path.display(), wrong.place, wrong.why);
                 }
-                self.hub.tell(State::Settings(settings.text()));
+                self.tell(&settings);
             }
             Err(error) => eprintln!("plumora-daemon: {}: {error}", self.path.display()),
         }
@@ -78,6 +86,14 @@ impl Keeper {
         {
             inotify::add_watch(&watch, folder, flags)?;
             names.push(name.to_os_string());
+        }
+        // The lines that somebody writes for the window manager go into the same file as what is chosen here.
+        for lines in own_lines() {
+            if let (Some(folder), Some(name)) = (lines.parent(), lines.file_name())
+                && inotify::add_watch(&watch, folder, flags).is_ok()
+            {
+                names.push(name.to_os_string());
+            }
         }
         // Whoever wrote between the first look and now is not missed.
         self.read_again();

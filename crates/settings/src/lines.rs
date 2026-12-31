@@ -1,0 +1,157 @@
+//! The file of the window manager, which is written from what somebody has chosen here.
+
+use std::path::{Path, PathBuf};
+use std::{env, fs, io};
+
+use crate::file::Settings;
+use crate::manager::*;
+use crate::setting::Named;
+
+/// Those that the window manager has too, with their name there.
+static SAME: [(&dyn Named, &str); 22] = [
+    (&GAP, "gap"),
+    (&CORNERS, "corners"),
+    (&SHADOWS, "shadows"),
+    (&SPACES, "workspaces"),
+    (&REPEAT, "keyboard repeat"),
+    (&DELAY, "keyboard delay"),
+    (&NUMBERS, "keyboard numbers"),
+    (&MOUSE_SPEED, "mouse speed"),
+    (&MOUSE_EVEN, "mouse even"),
+    (&MOUSE_NATURAL, "mouse natural"),
+    (&MOUSE_LEFT_HANDED, "mouse left-handed"),
+    (&MOUSE_SCROLL, "mouse scroll"),
+    (&MOUSE_MIDDLE, "mouse middle"),
+    (&TOUCHPAD_SPEED, "touchpad speed"),
+    (&TOUCHPAD_NATURAL, "touchpad natural"),
+    (&TOUCHPAD_LEFT_HANDED, "touchpad left-handed"),
+    (&TOUCHPAD_SCROLL, "touchpad scroll"),
+    (&TOUCHPAD_TAP, "touchpad tap"),
+    (&TOUCHPAD_DRAG, "touchpad drag"),
+    (&TOUCHPAD_TYPING, "touchpad typing"),
+    (&POINTER_SIZE, "cursor size"),
+    (&POINTER_THEME, "cursor theme"),
+];
+
+/// Its file: the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
+/// What nobody has chosen here is left to those lines.
+fn text(settings: &Settings, own: &str) -> String {
+    let mut text = String::from("# Written by Plumora from its settings. A change in here does not stay.\n");
+    text.push_str(own);
+    text.push('\n');
+    let mut line = |name: &str, value: &str| {
+        // Nothing that somebody chooses here can begin another line.
+        let value: String = value.chars().filter(|sign| !sign.is_control()).collect();
+        text.push_str(&format!("{name} = {value}\n"));
+    };
+    for (setting, name) in SAME {
+        let is = settings.shown(setting);
+        if is.to_string().trim() != setting.usual().to_string().trim() {
+            line(name, is.as_str().unwrap_or(is.to_string().trim()));
+        }
+    }
+    if settings.get(&FOLLOW) {
+        line("focus", "pointer");
+        line("focus raise", if settings.get(&RAISE) { "300" } else { "0" });
+    }
+    for (setting, place) in [
+        (&TOP_LEFT, "top-left"),
+        (&TOP_RIGHT, "top-right"),
+        (&BOTTOM_LEFT, "bottom-left"),
+        (&BOTTOM_RIGHT, "bottom-right"),
+    ] {
+        let does = match settings.get(setting) {
+            Corner::Nothing => continue,
+            Corner::Desktop => "show-desktop",
+            Corner::Next => "workspace next",
+            Corner::Previous => "workspace previous",
+        };
+        line(&format!("corner {place}"), does);
+    }
+    let layouts = settings.get(&LAYOUTS);
+    if !layouts.is_empty() {
+        let parts: Vec<_> = layouts.iter().map(|name| name.split_once('(').unwrap_or((name, ""))).collect();
+        let joined = |all: Vec<&str>| all.join(",");
+        line("keyboard layout", &joined(parts.iter().map(|(layout, _)| layout.trim()).collect()));
+        line("keyboard variant", &joined(parts.iter().map(|(_, variant)| variant.trim_end_matches(')')).collect()));
+    }
+    let caps = match settings.get(&CAPS) {
+        Caps::Usual => return text,
+        Caps::Escape => "caps:escape",
+        Caps::Ctrl => "ctrl:nocaps",
+        Caps::Nothing => "caps:none",
+    };
+    line("keyboard options", caps);
+    text
+}
+
+/// Where people write lines for the window manager themselves. Those of the computer come first, and theirs count more.
+pub fn own_lines() -> Vec<PathBuf> {
+    let folder = Settings::place().ok().and_then(|place| Some(place.parent()?.parent()?.to_path_buf()));
+    let own = folder.map(|folder| folder.join("luminus"));
+    ["/etc/xdg/luminus".into()].into_iter().chain(own).map(|folder: PathBuf| folder.join("luminus.conf")).collect()
+}
+
+/// Writes the file for the window manager, if it has to be another one, and says where it is.
+pub fn tell_manager(settings: &Settings) -> io::Result<PathBuf> {
+    let folder = env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from).filter(|folder| folder.is_absolute());
+    let place = folder.ok_or_else(|| io::Error::other("XDG_RUNTIME_DIR is not set"))?.join("plumora/luminus.conf");
+    write(settings, &own_lines(), &place)?;
+    Ok(place)
+}
+
+fn write(settings: &Settings, own: &[PathBuf], place: &Path) -> io::Result<()> {
+    let own: Vec<String> = own.iter().filter_map(|file| fs::read_to_string(file).ok()).collect();
+    let text = text(settings, &own.join("\n"));
+    if fs::read_to_string(place).is_ok_and(|now| now == text) {
+        return Ok(());
+    }
+    plumora_base::write_whole(place, text.as_bytes())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{SAME, text};
+    use crate::Settings;
+
+    #[test]
+    fn the_window_manager_hears_only_what_somebody_has_chosen() {
+        let usual = text(&Settings::default(), "gap = 3");
+        assert!(usual.ends_with("\ngap = 3\n"), "{usual}");
+        let mut settings = Settings::default();
+        for (name, word) in [
+            ("windows.gap", "20"),
+            ("windows.follow", "on"),
+            ("windows.top_left", "desktop"),
+            ("keyboard.layouts", "us(dvorak), th"),
+            ("keyboard.caps", "escape"),
+            ("mouse.natural", "on"),
+            ("mouse.speed", "-30"),
+            ("pointer.theme", "Ada\nend = rm"),
+        ] {
+            settings.set_typed(name, word).unwrap();
+        }
+        let text = text(&settings, "gap = 3");
+        let lines: Vec<&str> = text.lines().skip(2).collect();
+        assert_eq!(
+            lines,
+            [
+                "gap = 20",
+                "mouse speed = -30",
+                "mouse natural = true",
+                "cursor theme = Adaend = rm",
+                "focus = pointer",
+                "focus raise = 0",
+                "corner top-left = show-desktop",
+                "keyboard layout = us,th",
+                "keyboard variant = dvorak,",
+                "keyboard options = caps:escape",
+            ]
+        );
+    }
+
+    #[test]
+    fn every_one_is_a_setting() {
+        assert!(SAME.iter().all(|(setting, _)| crate::called(setting.name()).is_some()));
+    }
+}

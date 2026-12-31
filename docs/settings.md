@@ -26,7 +26,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | --- | --- | --- |
 | `look.dark` | `false` | Dark or light, for the desktop and the titles of the windows |
 | `look.accent` | `"purple"` | The color of what is chosen, switched on or open: `"purple"`, `"blue"`, `"teal"`, `"green"`, `"orange"`, `"pink"` or `"gray"` |
-| `look.blur` | `true` | Blurs what is behind the bar and the panels. Without it they shine through less |
+| `look.blur` | `true` | Blurs what is behind the bar and the panels. Without it they are solid |
 | `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG. As long as that is not there, it is the usual one |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
@@ -38,6 +38,40 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.date` | `true` | Shows the date below the time |
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
+| `windows.gap` | `8` | The room around windows that share a screen, from 0 to 48 |
+| `windows.corners` | `12` | How round their corners are, from 0 to 24 |
+| `windows.shadows` | `true` | Windows have shadows |
+| `windows.follow` | `false` | The window below the pointer has the keyboard, without a click |
+| `windows.raise` | `false` | That window comes to the front as well, after a moment |
+| `windows.spaces` | `4` | How many workspaces there are after the login, from 1 to 12 |
+| `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
+| `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
+| `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
+| `windows.bottom_right` | `"nothing"` | What the pointer does that rests in the corner at the bottom right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
+| `keyboard.layouts` | `[]` | What the keys write, by the names of XKB: `["us", "th"]` or `["us(dvorak)"]`, up to four. Super+Space goes to the next one. Without any it is that of the system |
+| `keyboard.caps` | `"usual"` | What Caps Lock is: `"escape"`, `"ctrl"` or `"nothing"` |
+| `keyboard.repeat` | `25` | How often a held key comes again in a second, from 0 to 80 |
+| `keyboard.delay` | `600` | After how many milliseconds that begins, from 150 to 1500 |
+| `keyboard.numbers` | `false` | The keys at the right side write numbers after the login |
+| `mouse.speed` | `0` | From -100 to 100 |
+| `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
+| `mouse.natural` | `false` | The wheel moves the page and not the view |
+| `mouse.left_handed` | `false` | Changes the buttons with each other |
+| `mouse.scroll` | `100` | How far the wheel scrolls, from 25 to 400 percent |
+| `mouse.middle` | `false` | Both buttons at once are the middle one |
+| `touchpad.speed` | `0` | From -100 to 100 |
+| `touchpad.natural` | `true` | Two fingers move the page and not the view |
+| `touchpad.left_handed` | `false` | Changes the buttons with each other |
+| `touchpad.scroll` | `100` | How far two fingers scroll, from 25 to 400 percent |
+| `touchpad.tap` | `true` | A tap is a click, and one with two fingers the right button |
+| `touchpad.drag` | `true` | A tap and a finger that stays drag |
+| `touchpad.typing` | `true` | The touchpad rests while you type |
+| `pointer.size` | `24` | How large the pointer is, from 16 to 96. Programs that are open follow when you start them again |
+| `pointer.theme` | `"default"` | The look of the pointer. `"default"` is that of the system |
+
+The settings that begin with `windows`, `keyboard`, `mouse`, `touchpad` and `pointer` are for the window manager, Luminus.
+Lines of your own for it, such as keys and rules, go into `~/.config/luminus/luminus.conf`. What you have chosen here
+counts more than a line for the same thing there.
 
 ## Bars
 

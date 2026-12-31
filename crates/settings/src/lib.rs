@@ -4,6 +4,8 @@
 mod bars;
 mod file;
 mod kinds;
+mod lines;
+mod manager;
 mod salvage;
 mod setting;
 mod table;
@@ -11,6 +13,8 @@ mod table;
 pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
 pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
+pub use lines::{own_lines, tell_manager};
+pub use manager::*;
 pub use setting::{Named, Setting};
 pub use table::*;
 pub use toml_edit::Value;

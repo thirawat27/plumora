@@ -48,6 +48,7 @@ impl Folder {
         let mut command = Command::new(env!("CARGO_BIN_EXE_plumora-session"));
         let path = format!("{}:/usr/bin:/bin", self.0.display());
         command.env("PLUMORA_PROGRAMS", &self.0).env("PATH", path).stderr(Stdio::piped());
+        command.env("XDG_CONFIG_HOME", &self.0).env("XDG_RUNTIME_DIR", self.0.join("run"));
         command
     }
 }
@@ -62,8 +63,10 @@ impl Drop for Folder {
 fn it_tells_the_system_and_ends_with_the_window_manager() {
     let folder = Folder::new(
         "ends",
-        "[ \"$*\" = '--ready 1 --trusted 0' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 1",
+        "[ \"$1 $2 $3 $4 $5\" = '--ready 1 --trusted 0 --config' ] && grep -q 'gap = 20' \"$6\" || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 1",
     );
+    fs::create_dir_all(folder.0.join("plumora")).unwrap();
+    fs::write(folder.0.join("plumora/settings.toml"), "[windows]\ngap = 20\n").unwrap();
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");

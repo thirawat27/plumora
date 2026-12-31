@@ -1,6 +1,7 @@
 //! The window manager: starting it, waiting for it, and passing on that the session is to end.
 
-use std::io::Read;
+use std::ffi::OsStr;
+use std::io::{self, Read};
 use std::os::fd::OwnedFd;
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -11,6 +12,7 @@ use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
 use plumora_base::place_of;
+use plumora_settings::{Settings, tell_manager};
 
 /// The second one needs no 3D, and has no blur.
 const ALL: [&str; 2] = ["luminus", "luminus-plain"];
@@ -61,9 +63,15 @@ pub fn start(door: &OwnedFd) -> Result<WindowManager, String> {
 fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
     let program = place_of(name);
     let said = |error| format!("cannot start {}: {error}", program.display());
+    // Without a file for it, it takes its own.
+    let config = Settings::place().map_err(io::Error::other).and_then(|place| Settings::load(&place));
+    let config = config.and_then(|settings| tell_manager(&settings));
+    let config =
+        config.map_err(|error| eprintln!("plumora-session: the settings of the windows do not count: {error}"));
     // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
     Command::new(&program)
         .args(["--ready", "1", "--trusted", "0"])
+        .args(config.iter().flat_map(|config| [OsStr::new("--config"), config.as_os_str()]))
         .stdin(door.try_clone().map_err(said)?)
         .stdout(Stdio::piped())
         .spawn()

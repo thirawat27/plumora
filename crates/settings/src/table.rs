@@ -2,6 +2,7 @@
 
 use crate::bars::Bars;
 use crate::kinds::{Choice, Names, Switch, Text};
+use crate::manager::*;
 use crate::setting::{Named, Setting};
 
 /// Light or dark.
@@ -89,7 +90,7 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 14] = [
+pub static ALL: [&dyn Named; 44] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -104,6 +105,36 @@ pub static ALL: [&dyn Named; 14] = [
     &BAR_DATE,
     &BAR_PERCENT,
     &HOURS,
+    &GAP,
+    &CORNERS,
+    &SHADOWS,
+    &FOLLOW,
+    &RAISE,
+    &SPACES,
+    &TOP_LEFT,
+    &TOP_RIGHT,
+    &BOTTOM_LEFT,
+    &BOTTOM_RIGHT,
+    &LAYOUTS,
+    &CAPS,
+    &REPEAT,
+    &DELAY,
+    &NUMBERS,
+    &MOUSE_SPEED,
+    &MOUSE_EVEN,
+    &MOUSE_NATURAL,
+    &MOUSE_LEFT_HANDED,
+    &MOUSE_SCROLL,
+    &MOUSE_MIDDLE,
+    &TOUCHPAD_SPEED,
+    &TOUCHPAD_NATURAL,
+    &TOUCHPAD_LEFT_HANDED,
+    &TOUCHPAD_SCROLL,
+    &TOUCHPAD_TAP,
+    &TOUCHPAD_DRAG,
+    &TOUCHPAD_TYPING,
+    &POINTER_SIZE,
+    &POINTER_THEME,
 ];
 
 pub fn called(name: &str) -> Option<&'static dyn Named> {
