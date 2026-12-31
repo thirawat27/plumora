@@ -19,6 +19,9 @@ struct setup {
 
 // For a screen that nobody has set up yet.
 struct setup mode_first(const struct wlr_output *output);
+// How large things are with this size, when nobody has said it.
+float mode_scale(const struct wlr_output *output, int width, int height);
+bool mode_same(const struct setup *one, const struct setup *other);
 // As it is now, without its place.
 struct setup mode_now(const struct wlr_output *output);
 // False when the screen cannot do it. Then nothing has changed.

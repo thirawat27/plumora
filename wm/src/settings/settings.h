@@ -14,6 +14,7 @@ enum focus {
 
 struct settings {
 	// Windows
+	int workspaces; // of each screen at the beginning
 	int gap; // around windows that share a screen
 	int corners; // how round they are
 	bool shadows;

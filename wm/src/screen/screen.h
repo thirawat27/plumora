@@ -27,6 +27,8 @@ struct screen {
 	struct wlr_output *output;
 	struct wlr_scene_output *scene_output; // NULL while it is off
 	struct setup setup;
+	struct setup first; // the best that it can do, for one that nobody has set up
+	struct setup wanted; // the same with what the settings said last
 	bool stage; // others look at it: see stage.h
 	enum held held;
 	double pointer_x, pointer_y; // where the pointer was last, as parts of the size

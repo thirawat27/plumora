@@ -12,6 +12,8 @@
 #include "base/server.h"
 #include "draw/scene.h"
 #include "screen/away.h"
+#include "screen/wanted.h"
+#include "settings/settings.h"
 
 struct screens {
 	struct server *server;
@@ -20,10 +22,6 @@ struct screens {
 };
 
 static struct screens parts;
-
-enum {
-	SPACES = 4, // of a new screen
-};
 
 struct space *screens_add_space(struct screen *screen, const char *name) {
 	struct space *space = calloc(1, sizeof(*space));
@@ -203,15 +201,19 @@ static void set_name(struct screen *screen) {
 // As it was when it was here last, or the best that it can do.
 static bool begin(struct screen *screen) {
 	unsigned shown = 1;
+	screen->first = mode_first(screen->output);
+	screen->wanted = screen->first;
+	wanted_apply(screen->output, screen->name, &screen->wanted);
 	if (!away_return(screen->name, &screen->setup, &screen->spaces, &shown)) {
-		screen->setup = mode_first(screen->output);
-		for (int number = 1; number <= SPACES; number++) {
+		screen->setup = screen->first;
+		for (int number = 1; number <= settings()->workspaces; number++) {
 			screens_add_space(screen, NULL);
 		}
 		if (wl_list_empty(&screen->spaces)) {
 			return false;
 		}
 	}
+	wanted_apply(screen->output, screen->name, &screen->setup);
 	struct space *space;
 	wl_list_for_each(space, &screen->spaces, link) {
 		space->screen = screen;
@@ -222,7 +224,7 @@ static bool begin(struct screen *screen) {
 	if (screens_set(screen, &setup)) {
 		return true;
 	}
-	setup = mode_first(screen->output);
+	setup = screen->first;
 	if (screens_set(screen, &setup)) {
 		return true;
 	}

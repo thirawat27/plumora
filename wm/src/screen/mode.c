@@ -28,8 +28,18 @@ struct setup mode_first(const struct wlr_output *output) {
 		setup.refresh = mode->refresh;
 	}
 	setup.on = true;
-	setup.scale = first_scale(setup.width, setup.height, output->phys_width, output->phys_height);
+	setup.scale = mode_scale(output, setup.width, setup.height);
 	return setup;
+}
+
+float mode_scale(const struct wlr_output *output, int width, int height) {
+	return first_scale(width, height, output->phys_width, output->phys_height);
+}
+
+bool mode_same(const struct setup *one, const struct setup *other) {
+	return one->on == other->on && one->width == other->width && one->height == other->height &&
+		one->refresh == other->refresh && one->scale == other->scale && one->transform == other->transform &&
+		one->adaptive == other->adaptive && one->placed == other->placed && one->x == other->x && one->y == other->y;
 }
 
 struct setup mode_now(const struct wlr_output *output) {

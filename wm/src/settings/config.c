@@ -16,6 +16,7 @@
 #include "base/run.h"
 #include "base/server.h"
 #include "base/words.h"
+#include "screen/wanted.h"
 #include "settings/rule.h"
 #include "settings/settings.h"
 #include "settings/shortcut.h"
@@ -61,7 +62,7 @@ static void set_variable(const char *name, const char *value, char wrong[]) {
 }
 
 static void complain(const char *what, char wrong[]) {
-	static const char *const words[] = {"key", "window", "start", "environment"};
+	static const char *const words[] = {"key", "window", "screen", "start", "environment"};
 	const char *room = strchr(what, ' ');
 	char first[32];
 	snprintf(first, sizeof(first), "%.*s", room != NULL ? (int)(room - what) : 31, what);
@@ -95,6 +96,8 @@ static void read_line(char *line, char wrong[]) {
 		shortcut_set(rest, value, wrong);
 	} else if (words_begin(what, "window", &rest)) {
 		rule_add(rest, value, wrong);
+	} else if (words_begin(what, "screen", &rest)) {
+		wanted_add(rest, value, wrong);
 	} else if (words_begin(what, "environment", &rest)) {
 		set_variable(rest, value, wrong);
 	} else if (strcasecmp(what, "start") == 0) {
@@ -108,6 +111,7 @@ bool config_read(const char *path, config_say say) {
 	settings_reset();
 	shortcuts_reset();
 	rules_reset();
+	wanted_reset();
 	forget_programs();
 	FILE *file = path != NULL ? fopen(path, "re") : NULL;
 	if (file == NULL) {
@@ -280,6 +284,11 @@ void config_print_example(FILE *file) {
 		"# window there, \"screen HDMI-A-1\" to that screen, and with \"behind\" it does not get the keyboard.\n"
 		"#window firefox = workspace 2, maximize\n"
 		"#window foot title *notes* = size 40%x50%, place 100% 0%, on-top\n"
+		"\n"
+		"# How a screen is: off, size, rate, scale, turn (left, right, over or none), place and adaptive.\n"
+		"# \"luminus get screens\" has their names, and what stands here for all of them is *.\n"
+		"#screen eDP-1 = scale 1.5, place 0 0\n"
+		"#screen HDMI-A-1 = size 2560x1440, rate 144, turn left, place 1280 0\n"
 		"\n"
 		"# Programs that begin together with Luminus, one in each line\n"
 		"#start = waybar\n"

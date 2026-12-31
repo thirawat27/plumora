@@ -10,6 +10,9 @@
 
 #include "base/server.h"
 #include "screen/screen.h"
+#include "screen/space.h"
+#include "screen/wanted.h"
+#include "settings/settings.h"
 
 static struct {
 	struct server *server;
@@ -17,6 +20,7 @@ static struct {
 	struct wl_listener apply;
 	struct wl_listener test;
 	struct wl_listener change;
+	struct wl_listener settings_change;
 } parts;
 
 static void tell_of(struct wlr_output_configuration_v1 *all, const struct wl_list *screens) {
@@ -132,6 +136,43 @@ static void on_test(struct wl_listener *listener, void *data) {
 	wlr_output_configuration_v1_destroy(all);
 }
 
+// The settings
+
+static struct screen *next_to_change(const struct wl_list *screens, bool on, struct setup *wanted) {
+	struct screen *screen;
+	wl_list_for_each(screen, screens, link) {
+		*wanted = screen->first;
+		wanted_apply(screen->output, screen->name, wanted);
+		if (wanted->on == on && !mode_same(wanted, &screen->wanted)) {
+			return screen;
+		}
+	}
+	return NULL;
+}
+
+// Every screen for which the lines say something else than before. What was changed in another way since then stays.
+static void on_settings_change(struct wl_listener *listener, void *data) {
+	struct server *server = parts.server;
+	struct setup wanted;
+	struct screen *screen;
+	// Those that go on come first, so that there is always one to look at.
+	for (int off = 0; off < 2; off++) {
+		while ((screen = next_to_change(&server->screens, off == 0, &wanted)) != NULL ||
+				(screen = next_to_change(&server->screens_off, off == 0, &wanted)) != NULL) {
+			screen->wanted = wanted;
+			const bool last = screen->scene_output != NULL && wl_list_length(&server->screens) == 1;
+			if ((off == 1 && last) || !screens_set(screen, &wanted)) {
+				wlr_log(WLR_ERROR, "The screen %s %s", screen->output->name,
+					off == 1 && last ? "stays on, as there is no other one" : "cannot do what the settings say");
+			}
+		}
+	}
+	wl_list_for_each(screen, &server->screens, link) {
+		spaces_reach(screen, (unsigned)settings()->workspaces);
+	}
+	on_change(NULL, NULL);
+}
+
 void arrange_start(struct server *server) {
 	parts.server = server;
 	parts.manager = wlr_output_manager_v1_create(server->display);
@@ -141,10 +182,13 @@ void arrange_start(struct server *server) {
 	wl_signal_add(&parts.manager->events.test, &parts.test);
 	parts.change.notify = on_change;
 	wl_signal_add(&server->events.screens_change, &parts.change);
+	parts.settings_change.notify = on_settings_change;
+	wl_signal_add(&server->events.settings_change, &parts.settings_change);
 }
 
 void arrange_finish(struct server *server) {
 	wl_list_remove(&parts.apply.link);
 	wl_list_remove(&parts.test.link);
 	wl_list_remove(&parts.change.link);
+	wl_list_remove(&parts.settings_change.link);
 }

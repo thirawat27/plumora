@@ -27,6 +27,8 @@ static const struct row {
 	const char *words[3];
 	const char *help;
 } all[] = {
+	{"workspaces", TYPE_NUMBER, offsetof(struct settings, workspaces), "4", 1, 32, {0},
+		"How many workspaces each screen has from the beginning"},
 	{"gap", TYPE_NUMBER, offsetof(struct settings, gap), "8", 0, 200, {0},
 		"The room around windows that share a screen, in points"},
 	{"corners", TYPE_NUMBER, offsetof(struct settings, corners), "12", 0, 40, {0}, "How round the corners of windows are"},
