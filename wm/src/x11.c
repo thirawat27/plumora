@@ -10,8 +10,9 @@
 
 #include "attention.h"
 #include "desk.h"
+#include "cursor.h"
 #include "frame.h"
-#include "pointer.h"
+#include "grab.h"
 #include "scene.h"
 #include "server.h"
 #include "window.h"
@@ -175,7 +176,7 @@ static void hide(struct x11_window *own) {
 		desk_hold_keyboard(server, NULL);
 	}
 	if (own->window.shown) {
-		pointer_let_go(&own->window);
+		grab_let_go(&own->window);
 		windows_hide(&own->window);
 		own->window.parent = NULL;
 		struct wlr_scene_node *node, *next;
@@ -252,24 +253,24 @@ static void on_request_configure(struct wl_listener *listener, void *data) {
 
 static void on_request_move(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_move);
-	pointer_move_window(&own->window);
+	grab_move(&own->window);
 }
 
 static void on_request_resize(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_resize);
 	const struct wlr_xwayland_resize_event *event = data;
-	pointer_resize_window(&own->window, event->edges);
+	grab_resize(&own->window, event->edges);
 }
 
 static void on_request_maximize(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_maximize);
-	pointer_let_go(&own->window);
+	grab_let_go(&own->window);
 	windows_maximize(&own->window, own->surface->maximized_horz && own->surface->maximized_vert);
 }
 
 static void on_request_fullscreen(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_fullscreen);
-	pointer_let_go(&own->window);
+	grab_let_go(&own->window);
 	windows_fullscreen(&own->window, own->surface->fullscreen, NULL);
 }
 
@@ -392,7 +393,7 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 }
 
 static void on_ready(struct wl_listener *listener, void *data) {
-	struct wlr_xcursor_image *image = pointer_default_image(parts.server);
+	struct wlr_xcursor_image *image = cursor_default_image(parts.server);
 	if (image != NULL) {
 		wlr_xwayland_set_cursor(parts.xwayland, wlr_xcursor_image_get_buffer(image), (int32_t)image->hotspot_x,
 			(int32_t)image->hotspot_y);

@@ -1,6 +1,7 @@
 #include "across.h"
 
 #include <stdbool.h>
+#include <wlr/types/wlr_cursor.h>
 
 #include "desk.h"
 #include "pointer.h"
@@ -41,8 +42,7 @@ void across_go(struct server *server, uint32_t value) {
 		return;
 	}
 	const struct wlr_box from = screens_box(server, here), to = screens_box(server, there);
-	double x, y;
-	pointer_place(server, &x, &y);
+	const double x = server->cursor->x, y = server->cursor->y;
 	if (x >= from.x && x < from.x + from.width && y >= from.y && y < from.y + from.height) {
 		here->pointer_x = (x - from.x) / from.width;
 		here->pointer_y = (y - from.y) / from.height;

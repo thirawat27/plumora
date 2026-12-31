@@ -11,7 +11,7 @@
 #include "desk.h"
 #include "desktop.h"
 #include "frame.h"
-#include "pointer.h"
+#include "grab.h"
 #include "popup.h"
 #include "scene.h"
 #include "screen.h"
@@ -112,7 +112,7 @@ static void on_map(struct wl_listener *listener, void *data) {
 
 static void on_unmap(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, unmap);
-	pointer_let_go(&own->window);
+	grab_let_go(&own->window);
 	windows_hide(&own->window);
 }
 
@@ -169,13 +169,13 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 
 static void on_request_maximize(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, request_maximize);
-	pointer_let_go(&own->window);
+	grab_let_go(&own->window);
 	windows_maximize(&own->window, own->toplevel->requested.maximized);
 }
 
 static void on_request_fullscreen(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, request_fullscreen);
-	pointer_let_go(&own->window);
+	grab_let_go(&own->window);
 	windows_fullscreen(&own->window, own->toplevel->requested.fullscreen, own->toplevel->requested.fullscreen_output);
 }
 
@@ -196,7 +196,7 @@ static void on_request_move(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, request_move);
 	const struct wlr_xdg_toplevel_move_event *event = data;
 	if (is_held(own, event->serial)) {
-		pointer_move_window(&own->window);
+		grab_move(&own->window);
 	}
 }
 
@@ -204,7 +204,7 @@ static void on_request_resize(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, request_resize);
 	const struct wlr_xdg_toplevel_resize_event *event = data;
 	if (is_held(own, event->serial)) {
-		pointer_resize_window(&own->window, event->edges);
+		grab_resize(&own->window, event->edges);
 	}
 }
 
