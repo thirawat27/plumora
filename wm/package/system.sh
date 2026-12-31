@@ -25,16 +25,15 @@ add) [ -f "${2:-}" ] || { echo "there is no package ${2:-}" >&2; exit 1; }
 *) sed -n '2,/^set/s/^# \{0,1\}//p' "$0" >&2; exit 2 ;;
 esac
 
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
 # The names are words without spaces. Each line hangs on the one before it, for `set -e` does not count in front of `||`.
 # shellcheck disable=SC2086
 { case $kind-$1 in
 debian-*)
     export DEBIAN_FRONTEND=noninteractive
-    apt-get --quiet=2 update && apt-get --quiet=2 --yes --no-install-recommends install $needs &&
-        rm -rf /var/lib/apt/lists/* ;;
+    apt-get --quiet=2 update && apt-get --quiet=2 --yes --no-install-recommends install $needs ;;
 arch-add) pacman -Sy --noconfirm && pacman -U --noconfirm --noprogressbar $needs ;;
-arch-*) pacman -Syu --noconfirm --needed --noprogressbar $needs && rm -rf /var/cache/pacman/pkg/* ;;
-fedora-*)
-    dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs && dnf --quiet clean all ;;
-esac; } > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log >&2; exit 1; }
-rm /tmp/install.log
+arch-*) pacman -Syu --noconfirm --needed --noprogressbar $needs ;;
+fedora-*) dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs ;;
+esac; } > "$log" 2>&1 || { tail -n 40 "$log" >&2; exit 1; }

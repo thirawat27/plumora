@@ -3,14 +3,15 @@
 ```sh
 sudo sh package/system.sh install build
 sudo sh package/libraries.sh
-export PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig
-meson setup build --prefix=/usr -Dc_link_args=-Wl,-rpath,/usr/lib/plumora/lib
+export PKG_CONFIG_PATH=/usr/lib/luminus/lib/pkgconfig:/usr/lib/luminus/share/pkgconfig
+meson setup build --prefix=/usr -Dc_link_args=-Wl,-rpath,/usr/lib/luminus/lib
 ninja -C build
 ```
 
-The first line installs what your distribution has, on Debian, Ubuntu, Fedora and Arch. The second one builds the
-libraries that it does not have, or not in the version that is needed. They go to a folder of their own, so nothing else
-on your computer uses them.
+The first line installs what your distribution has, on Debian, Ubuntu, Fedora and Arch. On Arch it also brings the whole
+system up to date, as everything there has to fit together. The second one builds the libraries that your distribution
+does not have, or not in the version that is needed. They go to `/usr/lib/luminus`, where nothing else on your computer
+uses them.
 
 ## What it needs
 
@@ -57,6 +58,7 @@ To take it away again:
 
 ```sh
 sudo ninja -C build uninstall
+sudo rm -r /usr/lib/luminus            # the libraries of the second line
 ```
 
 ## For a desktop of its own

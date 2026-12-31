@@ -4,5 +4,6 @@ ARG IMAGE
 FROM ${IMAGE}
 COPY system.sh /package/
 COPY needs /package/needs
-RUN sh /package/system.sh install build
+# What was loaded for it is not needed again.
+RUN sh /package/system.sh install build && rm -rf /var/lib/apt/lists/* /var/cache/pacman/pkg/* /var/cache/libdnf5/*
 ENV PKG_CONFIG_PATH=/usr/lib/luminus/lib/pkgconfig:/usr/lib/luminus/share/pkgconfig
