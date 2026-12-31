@@ -115,6 +115,12 @@ impl Windows {
         })
     }
 
+    /// The name by which others know it.
+    pub(crate) fn listed(&self, id: WindowId) -> Option<&Listed> {
+        let known = self.known.iter().find(|known| known.id == id)?;
+        self.named.iter().find(|named| named.identifier == known.identifier).map(|named| &named.object)
+    }
+
     pub(crate) fn wish(&self, id: WindowId, wish: Wish) {
         // It may have been closed just now.
         let Some(known) = self.known.iter().find(|known| known.id == id) else { return };

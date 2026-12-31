@@ -1,6 +1,9 @@
 //! Passes on what the window manager tells about windows and workspaces.
 
-use wayland_client::{Connection, Dispatch, QueueHandle, event_created_child};
+use wayland_client::protocol::wl_buffer::WlBuffer;
+use wayland_client::protocol::wl_shm::WlShm;
+use wayland_client::protocol::wl_shm_pool::WlShmPool;
+use wayland_client::{Connection, Dispatch, QueueHandle, delegate_noop, event_created_child};
 use wayland_protocols::ext::foreign_toplevel_list::v1::client::ext_foreign_toplevel_handle_v1::{
     self as listed, ExtForeignToplevelHandleV1 as Listed,
 };
@@ -17,9 +20,21 @@ use wayland_protocols::ext::workspace::v1::client::ext_workspace_manager_v1::{
     self as manager, ExtWorkspaceManagerV1 as Manager,
 };
 
+use wayland_protocols::ext::image_capture_source::v1::client::ext_foreign_toplevel_image_capture_source_manager_v1::ExtForeignToplevelImageCaptureSourceManagerV1 as Sources;
+use wayland_protocols::ext::image_capture_source::v1::client::ext_image_capture_source_v1::ExtImageCaptureSourceV1 as Source;
+use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_capture_frame_v1::{
+    self as frame, ExtImageCopyCaptureFrameV1 as Frame,
+};
+use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_capture_manager_v1::ExtImageCopyCaptureManagerV1 as Copies;
+use wayland_protocols::ext::image_copy_capture::v1::client::ext_image_copy_capture_session_v1::{
+    self as session, ExtImageCopyCaptureSessionV1 as Session,
+};
+
+use crate::captures::Hears;
 use crate::protocol::luminus_desktop_v1::{self as desktop, LuminusDesktopV1 as Desktop};
 use crate::protocol::luminus_window_v1::{self as window, LuminusWindowV1 as Window};
 use crate::state::{Event, State};
+use crate::windows::WindowId;
 
 impl Dispatch<List, ()> for State {
     fn event(state: &mut Self, _: &List, event: list::Event, (): &(), _: &Connection, _: &QueueHandle<Self>) {
@@ -81,3 +96,40 @@ impl Dispatch<Handle, ()> for State {
         state.spaces.told_space(object, event);
     }
 }
+
+impl Hears for State {}
+
+impl Dispatch<Session, WindowId> for State {
+    fn event(
+        state: &mut Self,
+        session: &Session,
+        event: session::Event,
+        _: &WindowId,
+        _: &Connection,
+        handle: &QueueHandle<Self>,
+    ) {
+        state.captures.told(session, event, handle);
+    }
+}
+
+impl Dispatch<Frame, WindowId> for State {
+    fn event(
+        state: &mut Self,
+        frame: &Frame,
+        event: frame::Event,
+        window: &WindowId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if state.captures.told_frame(frame, &event) {
+            state.events.push(Event::Picture(*window));
+        }
+    }
+}
+
+delegate_noop!(State: Sources);
+delegate_noop!(State: Source);
+delegate_noop!(State: Copies);
+delegate_noop!(State: ignore WlShm);
+delegate_noop!(State: WlShmPool);
+delegate_noop!(State: ignore WlBuffer);

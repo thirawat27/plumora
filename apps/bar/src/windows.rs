@@ -4,7 +4,7 @@ use alovira::{Corners, Id, Motion, Rect, Response, Spring, TextStyle, Ui, rect, 
 use plumora_look::programs::Start;
 use plumora_look::settings::{BAR_EVERYWHERE, BAR_JOINS, BAR_TITLES, Joins};
 use plumora_look::surface::{Screen, Window, WindowId, Wish};
-use plumora_look::{Desktop, button, layout, show_icon, start};
+use plumora_look::{Desktop, Small, button, layout, show_icon, start};
 
 use crate::away::is_seen;
 use crate::entries::{Entry, entries, fit};
@@ -78,6 +78,17 @@ fn told(entry: &Entry, windows: &[Window], desktop: &Desktop) -> String {
     titles.join("\n")
 }
 
+/// The windows as the button shows them small.
+fn small(windows: &[Window]) -> Vec<Small> {
+    let small = |window: &Window| Small {
+        id: window.id,
+        title: window.title.clone(),
+        program: window.program.clone(),
+        active: window.active,
+    };
+    windows.iter().map(small).collect()
+}
+
 /// Of the window that a button stands for.
 fn title<'a>(entry: &Entry, windows: &'a [Window], desktop: &'a Desktop) -> Option<&'a str> {
     let window = windows.iter().find(|window| entry.windows.first() == Some(&window.id))?;
@@ -131,7 +142,7 @@ pub fn show<'a>(
                 ui.ctx.request_repaint();
             }
         }
-        teller.tell(ui, &response, place, &told(entry, &own, desktop));
+        teller.tell_windows(ui, &response, place, (&told(entry, &own, desktop), &small(&own)));
         if response.secondary_clicked {
             wanted = Some((entry, place));
         }

@@ -9,6 +9,7 @@ use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
 
+use crate::captures::{Captures, WindowPicture};
 use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::Keyboard;
@@ -52,6 +53,7 @@ impl Client {
             keyboard: Keyboard::default(),
             windows: Windows::default(),
             spaces: Spaces::default(),
+            captures: Captures::default(),
             events: Vec::new(),
         };
         for global in list.contents().clone_list() {
@@ -75,6 +77,7 @@ impl Client {
         let handle = self.queue.handle();
         self.state.windows.follow(&self.offered, &handle);
         self.state.spaces.follow(&self.offered, &handle);
+        self.state.captures.follow(&self.offered, &handle);
     }
 
     /// In the order in which they came.
@@ -84,6 +87,27 @@ impl Client {
 
     pub fn wish(&self, window: WindowId, wish: Wish) {
         self.state.windows.wish(window, wish);
+    }
+
+    /// From now on there are pictures of these windows, and of no others. With each is how large it is shown, in pixels.
+    /// [`Event::Picture`] says when there is one, and the next comes only after [`go_on`](Self::go_on).
+    pub fn watch(&mut self, windows: &[(WindowId, (u32, u32))]) {
+        let State { windows: known, captures, .. } = &mut self.state;
+        captures.keep(&windows.iter().map(|(id, _)| *id).collect::<Vec<_>>());
+        for (id, shown) in windows {
+            if let Some(listed) = known.listed(*id) {
+                captures.watch(*id, listed, *shown, &self.queue.handle());
+            }
+        }
+    }
+
+    pub fn picture(&self, window: WindowId) -> Option<&WindowPicture> {
+        self.state.captures.picture(window)
+    }
+
+    /// The next picture comes as soon as the window looks different.
+    pub fn go_on(&mut self, window: WindowId) {
+        self.state.captures.go_on(window, &self.queue.handle());
     }
 
     /// One screen after the other, and there from the first to the last.

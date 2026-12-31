@@ -26,13 +26,14 @@ use wayland_protocols::xdg::shell::client::xdg_wm_base::{self, XdgWmBase};
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLayerShellV1;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
 
+use crate::captures::Captures;
 use crate::globals::Globals;
 use crate::keyboard::{KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
-use crate::windows::Windows;
+use crate::windows::{WindowId, Windows};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Event {
@@ -48,6 +49,8 @@ pub enum Event {
     Key(LayerId, KeyEvent),
     /// Something about [`windows`](crate::Client::windows) is new.
     Windows,
+    /// There is a new [`picture`](crate::Client::picture) of a window.
+    Picture(WindowId),
     /// Something about [`spaces`](crate::Client::spaces) is new.
     Spaces,
 }
@@ -62,6 +65,7 @@ pub(crate) struct State {
     pub(crate) keyboard: Keyboard,
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
+    pub(crate) captures: Captures,
     pub(crate) events: Vec<Event>,
 }
 

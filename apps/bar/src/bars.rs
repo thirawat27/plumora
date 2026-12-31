@@ -86,9 +86,9 @@ impl Program for Bars {
         let Some((screen, bar)) = bar_of(layer, desktop) else { return Look::default() };
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
-        // It stays as long as its menu is open.
-        let has_menu = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer);
-        let goes = !has_menu && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
+        // It stays as long as its menu is open, or its windows are looked at.
+        let is_used = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer) || self.tips.holds(layer);
+        let goes = !is_used && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
         let (is_away, rest) = away.follow(goes, ui.ctx.input.pointer.is_some(), Instant::now());
         if let Some(rest) = rest {
             ui.ctx.request_repaint_after(rest);
@@ -119,7 +119,13 @@ impl Program for Bars {
     }
 
     fn draw_popup(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
-        let Some(menu) = &mut self.menu else { return self.tips.draw(ui) };
+        let Some(menu) = &mut self.menu else {
+            let (look, wish) = self.tips.draw(ui, desktop);
+            if let Some((window, wish)) = wish {
+                desktop.wish(window, wish);
+            }
+            return look;
+        };
         let (look, answer) = menu.draw(ui, desktop.words.is_from_right());
         match answer {
             Answer::Open => return look,

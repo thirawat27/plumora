@@ -99,8 +99,11 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
     stage.follow(&mut client, program);
     loop {
         stage.draw(&mut client, program)?;
-        stage.desktop.tell(&client);
         stage.follow_popup(&mut client, program);
+        if !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
+            stage.desktop.watch(Vec::new());
+        }
+        stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).min();
         let files = stage.desktop.files();
@@ -197,6 +200,13 @@ impl Stage {
             Event::Spaces => {
                 self.desktop.spaces = client.spaces();
                 self.make_stale();
+            }
+            Event::Picture(window) => {
+                if let Some(picture) = client.picture(window) {
+                    self.desktop.come(window, picture);
+                    let popups = self.all.iter_mut().filter(|shown| matches!(shown.of, Of::Popup(_)));
+                    popups.for_each(|shown| shown.stale = true);
+                }
             }
             Event::Closed(id) => {
                 let Some(place) = of(id, &mut self.all) else { return };

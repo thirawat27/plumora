@@ -1,12 +1,13 @@
 //! The desktop as it is now: what somebody has chosen, what else the daemon tells, and the windows.
 
+use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use plumora_link::{Act, Follower, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{ICONS, Settings};
-use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, Wish};
+use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
 use plumora_words::{Language, Words};
 
 use crate::installed::Programs;
@@ -22,7 +23,23 @@ pub struct Desktop {
     pub windows: Vec<Window>,
     pub spaces: Vec<Space>,
     wishes: Vec<Asked>,
+    /// The windows that somebody sees small now, with the size in pixels.
+    watched: Vec<(WindowId, (u32, u32))>,
+    is_other_watched: bool,
+    pictures: HashMap<WindowId, Taken>,
 }
+
+/// A picture of a window.
+pub(crate) struct Taken {
+    pub(crate) picture: WindowPicture,
+    /// Each new one has another number.
+    pub(crate) number: u32,
+    /// When the next one may come, if it was not asked for yet.
+    again: Option<Instant>,
+}
+
+/// Between two pictures of a window. Seen small, nobody misses more of them.
+const REST: Duration = Duration::from_millis(80);
 
 /// What the window manager has to hear after a picture is drawn.
 enum Asked {
@@ -49,6 +66,9 @@ impl Desktop {
             windows: Vec::new(),
             spaces: Vec::new(),
             wishes: Vec::new(),
+            watched: Vec::new(),
+            is_other_watched: false,
+            pictures: HashMap::new(),
         }
     }
 
@@ -60,7 +80,8 @@ impl Desktop {
 
     /// When `take` should be called although there is nothing to read.
     pub fn due(&self) -> Option<Instant> {
-        self.follower.as_ref()?.due()
+        let pictures = self.pictures.values().filter_map(|taken| taken.again);
+        self.follower.as_ref().and_then(Follower::due).into_iter().chain(pictures).min()
     }
 
     /// What has changed since the last time, and whether something is to be drawn again. The settings and the programs are
@@ -84,7 +105,37 @@ impl Desktop {
         self.wishes.push(Asked::Space(space));
     }
 
-    pub(crate) fn tell(&mut self, client: &Client) {
+    /// From now on there are pictures of these windows, and of no others.
+    pub(crate) fn watch(&mut self, windows: Vec<(WindowId, (u32, u32))>) {
+        if self.watched != windows {
+            self.pictures.retain(|id, _| windows.iter().any(|(watched, _)| watched == id));
+            (self.watched, self.is_other_watched) = (windows, true);
+        }
+    }
+
+    pub(crate) fn picture(&self, window: WindowId) -> Option<&Taken> {
+        self.pictures.get(&window)
+    }
+
+    pub(crate) fn come(&mut self, window: WindowId, picture: &WindowPicture) {
+        if self.watched.iter().any(|(id, _)| *id == window) {
+            let number = self.pictures.get(&window).map_or(0, |taken| taken.number.wrapping_add(1));
+            let again = Some(Instant::now() + REST);
+            self.pictures.insert(window, Taken { picture: picture.clone(), number, again });
+        }
+    }
+
+    pub(crate) fn tell(&mut self, client: &mut Client) {
+        if std::mem::take(&mut self.is_other_watched) {
+            client.watch(&self.watched);
+        }
+        let now = Instant::now();
+        for (id, taken) in &mut self.pictures {
+            if taken.again.is_some_and(|again| again <= now) {
+                taken.again = None;
+                client.go_on(*id);
+            }
+        }
         for asked in self.wishes.drain(..) {
             match asked {
                 Asked::Window(window, wish) => client.wish(window, wish),

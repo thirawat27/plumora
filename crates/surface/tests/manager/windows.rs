@@ -54,3 +54,27 @@ fn workspaces_can_be_seen_and_changed() {
     let _window = manager.open("there", "org.there");
     until(&mut client, |client| client.windows().iter().any(|window| window.space == 3));
 }
+
+#[test]
+fn a_window_gives_its_picture_as_small_as_it_is_shown() {
+    let manager = Manager::start("");
+    let mut client = manager.connect();
+    client.follow_windows();
+    let _program = manager.open("White", "white");
+    until(&mut client, |client| !client.windows().is_empty());
+    let window = client.windows()[0].id;
+    assert_eq!(client.picture(window), None);
+    client.watch(&[(window, (100, 50))]);
+    until(&mut client, |client| client.picture(window).is_some());
+    let picture = client.picture(window).unwrap();
+    assert_eq!(picture.pixels.len(), (picture.size.0 * picture.size.1 * 4) as usize);
+    assert!((100..200).contains(&picture.size.0), "{:?}", picture.size);
+    let middle = (picture.size.1 / 2 * picture.size.0 + picture.size.0 / 2) as usize * 4;
+    assert_eq!(picture.pixels[middle..middle + 4], [255; 4]);
+    client.watch(&[]);
+    assert_eq!(client.picture(window), None);
+    // A window that goes while somebody looks at it does no harm.
+    client.watch(&[(window, (100, 50))]);
+    client.wish(window, Wish::Close);
+    until(&mut client, |client| client.windows().is_empty());
+}

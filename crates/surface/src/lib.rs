@@ -1,6 +1,7 @@
 //! Surfaces of Wayland, and the words with the window manager. A program opens layers on the screens, waits for what
 //! happens to them, and draws into them with whatever it likes: [`Target`] is what a graphics card needs.
 
+mod captures;
 mod client;
 mod desktop;
 mod error;
@@ -18,6 +19,7 @@ mod target;
 mod waiting;
 mod windows;
 
+pub use captures::WindowPicture;
 pub use client::Client;
 pub use error::Error;
 pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, FrameTab, Frames, TitlePicture};
