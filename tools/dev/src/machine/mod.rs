@@ -9,14 +9,17 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use crate::containers::dockerfile;
 #[cfg(not(unix))]
 use crate::containers::made;
-use crate::distributions::Distribution;
+use crate::containers::{dockerfile, inside};
+use crate::distributions::{ANY, Distribution, OTHERS};
 use crate::package::{Package, version};
 use crate::steps::{quietly, run};
 
 pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Result<(), String> {
+    if distribution == ANY {
+        return anywhere(root, package);
+    }
     println!("{}: making the machine", distribution.name);
     let folder = package.folder.join("machine");
     quietly(
@@ -33,6 +36,22 @@ pub fn tries(root: &Path, distribution: Distribution, package: &Package) -> Resu
     run(Command::new("tar").current_dir(&folder).args(["-cf", "given.tar", "inside.sh", "version"]).arg(name))?;
     println!("{}: starting the machine", distribution.name);
     start_on_linux(root, &folder)
+}
+
+/// For distributions of which nobody makes a machine here. Containers have to be enough:
+/// tools/machine/anywhere.sh starts the desktop there without a screen.
+fn anywhere(root: &Path, package: &Package) -> Result<(), String> {
+    let name = package.file.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let mut failed = Vec::new();
+    for image in OTHERS {
+        let tried = run(inside(root)
+            .args(["--volume", &format!("{}:/given:ro", package.folder.display()), image])
+            .args(["sh", "/work/tools/machine/anywhere.sh", &format!("/given/{name}"), version()]));
+        if tried.is_err() {
+            failed.push(image);
+        }
+    }
+    if failed.is_empty() { Ok(()) } else { Err(format!("it does not work on {}", failed.join(", "))) }
 }
 
 #[cfg(unix)]

@@ -26,8 +26,9 @@ cargo plumora <command>
   package <distribution>...   makes the packages, in target/plumora/<distribution>
   machine <distribution>...   makes the packages and uses each one in a virtual machine
 
-The distributions are debian, ubuntu, fedora and arch, or all. Everything but check and news needs Docker, and machine needs
-QEMU: on Windows that of WSL.";
+The distributions are debian, ubuntu, fedora and arch, or all. There is also any: an archive with an installer for every
+other distribution with glibc, which `machine` uses in containers of some of them. Everything but check and news needs
+Docker, and machine needs QEMU: on Windows that of WSL.";
 
 fn main() -> ExitCode {
     let words: Vec<String> = std::env::args().skip(1).collect();

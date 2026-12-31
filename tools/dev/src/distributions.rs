@@ -6,8 +6,18 @@ pub struct Distribution {
     pub image: &'static str,
 }
 
-/// Has the oldest C library, so the programs that are built there run on all others: package/glibc.sh checks that.
+/// Has the oldest C library, so the programs that are built there run on all others: package/glibc.sh checks that. Its
+/// package is an archive for every distribution with glibc.
 pub const ANY: Distribution = Distribution { name: "any", image: "almalinux:9" };
+
+/// Where the archive is tried: old and new, with and without systemd.
+pub const OTHERS: [&str; 5] = [
+    "almalinux:9",
+    "debian:12",
+    "opensuse/leap:16.0",
+    "ghcr.io/void-linux/void-glibc-full:latest",
+    "devuan/devuan:latest",
+];
 
 /// Those with a package of their own.
 pub const ALL: [Distribution; 4] = [
@@ -19,7 +29,10 @@ pub const ALL: [Distribution; 4] = [
 
 impl Distribution {
     pub fn called(name: &str) -> Result<Self, String> {
-        ALL.into_iter().find(|it| it.name == name).ok_or_else(|| format!("there is no distribution called {name}"))
+        ALL.into_iter()
+            .chain([ANY])
+            .find(|it| it.name == name)
+            .ok_or_else(|| format!("there is no distribution called {name}"))
     }
 }
 
@@ -29,12 +42,13 @@ pub fn called(names: &[&str]) -> Result<Vec<Distribution>, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{ALL, called};
+    use super::{ALL, ANY, called};
 
     #[test]
     fn names_are_known_or_refused() {
         assert_eq!(called(&["all"]).unwrap(), ALL);
         assert_eq!(called(&["arch", "debian"]).unwrap(), [ALL[3], ALL[0]]);
+        assert_eq!(called(&["any"]).unwrap(), [ANY]);
         assert!(called(&["debian", "windows"]).is_err());
     }
 }

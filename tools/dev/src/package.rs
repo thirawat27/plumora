@@ -4,7 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::containers::{image, inside, made};
-use crate::distributions::Distribution;
+use crate::distributions::{ANY, Distribution};
 use crate::steps::{empty, output, run};
 
 /// What `make` leaves behind.
@@ -28,6 +28,11 @@ pub fn make(root: &Path, programs: &Path, distribution: Distribution) -> Result<
         .args(["--volume", &format!("{}:/out", folder.display())])
         .args([&image, "sh", "/work/package/make.sh", version(), "/programs", "/out"]))?;
     let file = only_file(&folder)?;
+    println!("{}: {}", distribution.name, file.display());
+    // Only a machine without a network has to know what else is needed.
+    if distribution == ANY {
+        return Ok(Package { folder, file });
+    }
     let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
     let needs = output(inside(root).args(["--volume", &format!("{}:/out:ro", folder.display())]).args([
         &image,
@@ -39,7 +44,6 @@ pub fn make(root: &Path, programs: &Path, distribution: Distribution) -> Result<
     let given = folder.join("given");
     empty(&given)?;
     fs::write(given.join("depends"), needs + "\n").map_err(|error| format!("{}: {error}", given.display()))?;
-    println!("{}: {}", distribution.name, file.display());
     Ok(Package { folder, file })
 }
 

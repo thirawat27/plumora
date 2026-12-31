@@ -31,6 +31,18 @@ find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
 mv "$root/usr/lib/plumora/plumora-session" "$root/usr/bin/"
 install -m 755 "$programs/plumora" "$root/usr/bin/"
+[ $kind != any ] || {
+    name=plumora-$version-$(uname -m)
+    sh "$here/any/bring.sh" "$root/usr"
+    find "$root/usr/bin" "$root/usr/lib" -type f -perm -100 -exec sh "$here/glibc.sh" {} +
+    echo "$(uname -m) with glibc $(sed -n 's/^limit=//p' "$here/glibc.sh") or newer" > "$root/usr/lib/plumora/built-for"
+    cp "$here/any/install.sh" "$here/any/uninstall.sh" "$root/usr/"
+    install -m 644 "$here/any/uninstall.sh" "$root/usr/lib/plumora/"
+    mv "$root/usr" "$work/$name"
+    tar -cJf "$out/$name.tar.xz" -C "$work" --owner=0 --group=0 --sort=name "$name"
+    rm -rf "$work"
+    exit 0
+}
 # Only what a program loads. The links without a number are there to build with, but some libraries have no number.
 find /usr/lib/plumora/lib -maxdepth 1 \( -name 'lib*.so.*' -o -type f -name 'lib*.so' \) \
     -exec cp -P {} "$root/usr/lib/plumora/lib/" \;
