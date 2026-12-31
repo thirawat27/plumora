@@ -5,6 +5,7 @@ mod here;
 mod pages;
 mod rows;
 mod side;
+mod small;
 mod window;
 
 use std::process::ExitCode;
