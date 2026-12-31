@@ -75,6 +75,7 @@ fn bar_that_crashes() {
     let folder = PathBuf::from(std::env::var_os("PLUMORA_TEST_FOLDER").unwrap());
     let _file = File::open("/etc/passwd").unwrap();
     let _sockets = UnixStream::pair().unwrap();
+    let _changes = plumora_programs::Changes::new(&plumora_programs::Folders::of_session()).unwrap();
     let program = Program::read(&folder.join("it.desktop"), &[]).unwrap();
     program.start(&Start { token: Some("token-1"), ..Start::default() }).unwrap();
     program.start(&Start { action: Some("other"), ..Start::default() }).unwrap();

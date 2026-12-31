@@ -7,7 +7,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
-rustix = { workspace = true, features = ["fs"] }
+rustix = { workspace = true, features = ["event", "fs", "time"] }
 
 [lints]
 workspace = true

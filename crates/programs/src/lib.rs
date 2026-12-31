@@ -1,5 +1,6 @@
 //! The programs that are installed: what they are called, whose windows they are, their icons, and how they start.
 
+mod changes;
 mod entry;
 mod exec;
 mod files;
@@ -11,6 +12,7 @@ mod terminal;
 mod theme;
 mod window;
 
+pub use changes::Changes;
 pub use exec::Target;
 pub use folders::Folders;
 pub use icons::Icons;
