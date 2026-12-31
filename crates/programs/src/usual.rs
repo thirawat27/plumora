@@ -149,16 +149,18 @@ impl Defaults {
         Self { kinds: texts(folders.defaults(FILES[0])), terminals: texts(folders.defaults(FILES[1])) }
     }
 
+    /// The program that is chosen for a kind of files, such as `image/png`.
+    pub fn of_kind<'a>(&self, kind: &str, programs: &'a [Program]) -> Option<&'a Program> {
+        let chosen = |text: &String| -> Vec<String> {
+            Entry::read(text).part("Default Applications").map(|part| part.list(kind)).unwrap_or_default()
+        };
+        self.kinds.iter().flat_map(chosen).find_map(|file| called(programs, file.trim_end_matches(".desktop")))
+    }
+
     /// The program for a role. One that is chosen, but not installed, does not count.
     pub fn of<'a>(&self, role: Role, programs: &'a [Program]) -> Option<&'a Program> {
-        let called = |id: &str| programs.iter().find(|program| program.id == id);
+        let called = |id: &str| called(programs, id);
         let about = role.about();
-        let opens = |kind: &&str| {
-            let chosen = |text: &String| -> Vec<String> {
-                Entry::read(text).part("Default Applications").map(|part| part.list(kind)).unwrap_or_default()
-            };
-            self.kinds.iter().flat_map(chosen).find_map(|file| called(file.trim_end_matches(".desktop")))
-        };
         let terminal = || {
             let lines = self.terminals.iter().flat_map(|text| text.lines());
             // A word in front of the name says how, and not which.
@@ -169,11 +171,15 @@ impl Defaults {
         about
             .opens
             .iter()
-            .find_map(opens)
+            .find_map(|kind| self.of_kind(kind, programs))
             .or_else(|| (role == Role::Terminal).then(terminal).flatten())
             .or_else(|| about.known.iter().find_map(|id| called(id)))
             .or_else(|| programs.iter().filter(shown).find(is_such))
     }
+}
+
+fn called<'a>(programs: &'a [Program], id: &str) -> Option<&'a Program> {
+    programs.iter().find(|program| program.id == id)
 }
 
 #[cfg(test)]
@@ -213,6 +219,8 @@ mod tests {
         fs::remove_dir_all(&data).unwrap();
         assert_eq!((find(&chosen, Role::Browser), find(&chosen, Role::Editor)), (Some("other"), Some("firefox")));
         assert_eq!(find(&chosen, Role::Terminal), Some("term2"));
+        let of_kind = |kind| chosen.of_kind(kind, &programs).map(|program| program.id.as_str());
+        assert_eq!((of_kind("text/plain"), of_kind("image/png")), (Some("firefox"), None));
         assert_eq!((Role::called("browser"), Role::called("Browser")), (Some(Role::Browser), None));
     }
 }

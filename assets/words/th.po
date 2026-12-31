@@ -1915,3 +1915,12 @@ msgstr "คุณไม่มีสิทธิ์ดูรหัสผ่าน
 
 msgid "The system does not keep a password for it."
 msgstr "ระบบไม่ได้เก็บรหัสผ่านของเครือข่ายนี้ไว้"
+
+msgid "Kinds of files"
+msgstr "ชนิดไฟล์"
+
+msgid "Look for one, such as png"
+msgstr "ค้นหาชนิดไฟล์ เช่น png"
+
+msgid "No program opens such files."
+msgstr "ไม่มีโปรแกรมที่เปิดไฟล์แบบนี้"

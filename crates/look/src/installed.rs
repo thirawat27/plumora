@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use plumora_link::{Drawn, Sign};
-use plumora_programs::{Changes, Defaults, Folders, Icons, Program, Role, Start, installed, of_window};
+use plumora_programs::{Changes, Defaults, Folders, Icons, Kind, Program, Role, Start, installed, kinds, of_window};
 use plumora_words::Language;
 
 use crate::pictures::{Icon, PROGRAM};
@@ -94,6 +94,17 @@ impl Programs {
     /// All that could be chosen for it.
     pub fn for_role(&self, role: Role) -> Vec<&Program> {
         role.programs(&self.all)
+    }
+
+    /// The kinds of files that they open. It reads many files.
+    pub fn kinds(&self) -> Vec<Kind> {
+        let languages: Vec<&str> = self.languages.iter().map(String::as_str).collect();
+        kinds(&self.folders, &self.all, &languages)
+    }
+
+    /// The one that is chosen for a kind of files, such as `image/png`.
+    pub fn of_kind(&self, kind: &str) -> Option<&Program> {
+        self.defaults.of_kind(kind, &self.all)
     }
 
     /// Whose window it is.

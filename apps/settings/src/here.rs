@@ -2,7 +2,7 @@
 
 use alovira::{TextStyle, Ui, Weight, vec2};
 use plumora_look::link::{Act, Bluetooth, Light, Network, Power, Sound, State};
-use plumora_look::programs::Startup;
+use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
@@ -60,6 +60,9 @@ pub struct Computer {
     pub told: Option<(String, String)>,
     /// The programs that start with the login, and when that was read.
     pub startup: Option<(f64, Vec<Startup>)>,
+    /// The kinds of files that programs open, and what somebody types to find one.
+    pub kinds: Option<Vec<Kind>>,
+    pub wanted_kind: String,
     /// The disks, and when they were read.
     pub disks: Option<(f64, Vec<Disk>)>,
     pub folders: Option<Folders>,

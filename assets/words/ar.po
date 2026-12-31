@@ -1915,3 +1915,12 @@ msgstr "لا يُسمح لك برؤية كلمة المرور."
 
 msgid "The system does not keep a password for it."
 msgstr "لا يحتفظ النظام بكلمة مرور لها."
+
+msgid "Kinds of files"
+msgstr "أنواع الملفات"
+
+msgid "Look for one, such as png"
+msgstr "ابحث عن نوع مثل png"
+
+msgid "No program opens such files."
+msgstr "لا يوجد برنامج يفتح مثل هذه الملفات."

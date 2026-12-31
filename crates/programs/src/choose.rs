@@ -1,6 +1,5 @@
 //! Choosing the program for a role. It goes into the files that all desktops read.
 
-use std::path::Path;
 use std::{fs, io};
 
 use crate::folders::Folders;
@@ -10,19 +9,25 @@ const PART: &str = "[Default Applications]";
 
 /// From now on it opens what belongs to this role.
 pub fn choose(role: Role, id: &str) -> io::Result<()> {
+    change(FILES[usize::from(role == Role::Terminal)], |old| {
+        if role == Role::Terminal { with_terminal(old, id) } else { with_kinds(old, role.kinds(), id) }
+    })
+}
+
+/// From now on it opens files of this kind, such as `image/png`.
+pub fn choose_kind(kind: &str, id: &str) -> io::Result<()> {
+    change(FILES[0], |old| with_kinds(old, &[kind], id))
+}
+
+fn change(name: &str, with: impl FnOnce(&str) -> String) -> io::Result<()> {
     let folders = Folders::of_session();
     let folder = folders.own_choices().ok_or_else(|| io::Error::other("HOME is not set"))?;
-    let file = folder.join(FILES[usize::from(role == Role::Terminal)]);
+    let file = folder.join(name);
     let old = match fs::read_to_string(&file) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),
         old => old.unwrap_or_default(),
     };
-    let new = if role == Role::Terminal { with_terminal(&old, id) } else { with_kinds(&old, role.kinds(), id) };
-    write(&file, &new)
-}
-
-fn write(file: &Path, text: &str) -> io::Result<()> {
-    plumora_base::write_whole(file, text.as_bytes())
+    plumora_base::write_whole(&file, with(&old).as_bytes())
 }
 
 /// The first one counts, and the others are for when it is gone.

@@ -51,6 +51,11 @@ impl Folders {
         self.data.iter().map(|it| it.join("applications"))
     }
 
+    /// Where something about the kinds of files can be.
+    pub(crate) fn kinds(&self, name: &str) -> Vec<PathBuf> {
+        self.data.iter().map(|it| it.join("mime").join(name)).collect()
+    }
+
     /// Where a file with choices can be. One for this desktop alone comes before that for all.
     pub(crate) fn defaults(&self, name: &str) -> Vec<PathBuf> {
         let folders = self.choices.iter().cloned().chain(self.applications());
