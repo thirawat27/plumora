@@ -250,6 +250,14 @@ impl Layers {
         shown.look = look;
     }
 
+    /// The same for a window. It has the size of its own choice while the window manager wants none.
+    pub(crate) fn set_window_size(&mut self, id: LayerId, (width, height): (u32, u32)) {
+        let Some(Shown { objects, size: now, .. }) = self.all.get(&id) else { return };
+        let Role::Window { size: own, .. } = objects.role else { return };
+        let own = now.unwrap_or(own);
+        self.set_size(id, (if width == 0 { own.0 } else { width }, if height == 0 { own.1 } else { height }));
+    }
+
     /// The window manager has said how large it is. Says whether that is new.
     pub(crate) fn set_size(&mut self, id: LayerId, (width, height): (u32, u32)) -> bool {
         let Some(shown) = self.all.get_mut(&id) else { return false };

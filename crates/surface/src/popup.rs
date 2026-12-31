@@ -95,7 +95,7 @@ where
             layer.get_popup(&own);
             own
         }
-        Role::Popup(parent, _) => of.get_popup(Some(parent), &place, handle, id),
+        Role::Popup(parent, _) | Role::Window { of: parent, .. } => of.get_popup(Some(parent), &place, handle, id),
     };
     place.destroy();
     if let Some((seat, serial)) = click.filter(|_| popup.takes_clicks) {

@@ -4,25 +4,37 @@ use std::cell::Cell;
 use std::time::{Duration, Instant};
 
 use alovira::context::Repaint;
-use alovira::input::{self, Event as Input, Modifiers};
-use alovira::{Cursor, Rect, Ui, vec2};
+use alovira::input::Event as Input;
+use alovira::{Cursor, Rect, Ui};
 use plumora_link::{Frame, State, Topic};
 use plumora_settings::{BLUR, DARK};
-use plumora_surface::{
-    Area, Button, Client, Event, Held, Key, KeyEvent, Layer, LayerId, Look, PointerEvent, Shape, Side,
-};
+use plumora_surface::{Area, Client, Event, Layer, LayerId, Look, OwnWindow, Shape, Side};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
+use crate::inputs::{pointed, pressed};
 use crate::theme::theme;
 
 /// What is on the screens, and how it looks.
 pub trait Program {
     /// The layers that belong on the screens now.
-    fn layers(&self, desktop: &Desktop) -> Vec<Layer>;
+    fn layers(&self, _: &Desktop) -> Vec<Layer> {
+        Vec::new()
+    }
 
     /// Draws a layer and says what it is like for the window manager.
-    fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look;
+    fn draw(&mut self, _: &Layer, _: &mut Ui, _: &mut Desktop) -> Look {
+        Look::default()
+    }
+
+    /// The ordinary window that it has. The program ends when somebody closes it. Only its title can change later.
+    fn window(&self, _: &Desktop) -> Option<OwnWindow> {
+        None
+    }
+
+    fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) -> Look {
+        Look::default()
+    }
 
     /// How much larger everything on a layer is than usual.
     fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
@@ -76,6 +88,7 @@ const REST: Duration = Duration::from_millis(100);
 enum Of {
     Layer(Layer),
     Popup(Popup),
+    Window(OwnWindow),
 }
 
 struct Shown {
@@ -95,16 +108,22 @@ struct Shown {
     traced: Option<(Frame, Instant)>,
 }
 
-/// Runs until the window manager ends.
+/// Runs until the window manager ends, or somebody closes the window.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
     let mut client = Client::connect().map_err(|error| error.to_string())?;
-    let mut stage = Stage { graphics: Graphics::new(), all: Vec::new(), desktop: Desktop::new(program.topics()) };
+    let mut stage =
+        Stage { graphics: Graphics::new(), all: Vec::new(), desktop: Desktop::new(program.topics()), ended: false };
     if program.follows_windows() {
         client.follow_windows();
     }
     stage.desktop.screens = client.screens();
     stage.follow(&mut client, program);
-    loop {
+    if let Some(window) = program.window(&stage.desktop) {
+        let id = client.open_window(&window).ok_or("the window manager has no windows")?;
+        stage.all.push(Shown::new(Of::Window(window), id));
+    }
+    while !stage.ended {
+        stage.follow_title(&mut client, program);
         stage.draw(&mut client, program)?;
         stage.follow_popup(&mut client, program);
         if !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
@@ -120,12 +139,14 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.look_at_time(Instant::now());
         stage.hear(&mut client, program);
     }
+    Ok(())
 }
 
 struct Stage {
     graphics: Graphics,
     all: Vec<Shown>,
     desktop: Desktop,
+    ended: bool,
 }
 
 impl Stage {
@@ -134,6 +155,7 @@ impl Stage {
         let stays = |shown: &Shown| match &shown.of {
             Of::Layer(layer) => wanted.contains(layer),
             Of::Popup(popup) => wanted.contains(&popup.on),
+            Of::Window(_) => true,
         };
         // The popup is the last one, and has to go before its layer.
         while let Some(place) = self.all.iter().rposition(|shown| !stays(shown)) {
@@ -149,6 +171,17 @@ impl Stage {
         }
     }
 
+    fn follow_title(&mut self, client: &mut Client, program: &impl Program) {
+        for shown in &mut self.all {
+            if let Of::Window(known) = &mut shown.of
+                && let Some(window) = program.window(&self.desktop).filter(|window| window.title != known.title)
+            {
+                client.set_title(shown.id, &window.title);
+                *known = window;
+            }
+        }
+    }
+
     fn id_of(&self, layer: &Layer) -> Option<LayerId> {
         self.all.iter().find(|shown| matches!(&shown.of, Of::Layer(known) if known == layer)).map(|shown| shown.id)
     }
@@ -159,7 +192,7 @@ impl Stage {
         let place = self.all.iter().position(|shown| matches!(shown.of, Of::Popup(_)));
         let known = place.and_then(|place| match &self.all[place].of {
             Of::Popup(popup) => Some(popup),
-            Of::Layer(_) => None,
+            _ => None,
         });
         if known == wanted.as_ref() {
             return;
@@ -224,10 +257,14 @@ impl Stage {
                     client.close(id);
                     program.popup_closed();
                 }
-                if let Of::Popup(_) = self.all.remove(place).of {
-                    program.popup_closed();
-                    // A bar may only have waited for it.
-                    self.make_stale();
+                match self.all.remove(place).of {
+                    Of::Popup(_) => {
+                        program.popup_closed();
+                        // A bar may only have waited for it.
+                        self.make_stale();
+                    }
+                    Of::Window(_) => self.ended = true,
+                    Of::Layer(_) => {}
                 }
                 client.close(id);
             }
@@ -247,13 +284,13 @@ impl Stage {
             }
             Event::Key(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
-                    self.all[place].press(told);
+                    self.all[place].feed(pressed(told));
                 }
             }
             Event::Pointer(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
                     let zoom = self.all[place].zoom(program, &self.desktop);
-                    self.all[place].point(told, zoom);
+                    self.all[place].feed(pointed(told, zoom));
                 }
             }
         }
@@ -316,6 +353,7 @@ impl Stage {
                     look.set(match &shown.of {
                         Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
                         Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
+                        Of::Window(_) => program.draw_window(ui, &mut self.desktop),
                     });
                     laid.set(laid.get() + begin.map(|begin| begin.elapsed()).unwrap_or_default());
                 },
@@ -368,70 +406,24 @@ impl Shown {
         match &self.of {
             Of::Layer(layer) => layer.name,
             Of::Popup(_) => "popup",
+            Of::Window(_) => "window",
         }
     }
 
     fn zoom(&self, program: &impl Program, desktop: &Desktop) -> f32 {
         match &self.of {
             Of::Layer(layer) => program.zoom(layer, desktop),
-            Of::Popup(_) => 1.0,
+            Of::Popup(_) | Of::Window(_) => 1.0,
         }
     }
 
-    fn press(&mut self, told: KeyEvent) {
+    fn feed(&mut self, inputs: impl IntoIterator<Item = Input>) {
+        // Nothing can be pointed at before it is seen.
         let Some(view) = &mut self.view else { return };
-        let (first, second) = match told {
-            KeyEvent::Came => (Some(Input::Focus(true)), None),
-            KeyEvent::Left => (Some(Input::Focus(false)), None),
-            KeyEvent::Held(Held { shift, ctrl, alt, .. }) => {
-                (Some(Input::Modifiers(Modifiers { shift, ctrl, alt, command: ctrl })), None)
-            }
-            KeyEvent::Pressed { key, text } => {
-                (key.map(|key| Input::Key(key_of(key))), text.map(|text| Input::Text(text.into())))
-            }
-        };
-        for input in first.into_iter().chain(second) {
+        for input in inputs {
             view.ui.event(input);
         }
         self.stale = true;
-    }
-
-    fn point(&mut self, told: PointerEvent, zoom: f32) {
-        // Nothing can be pointed at before it is seen.
-        let Some(view) = &mut self.view else { return };
-        let input = match told {
-            PointerEvent::Moved(x, y) => Input::PointerMoved(vec2(x, y) / zoom),
-            PointerEvent::Left => Input::PointerLeft,
-            PointerEvent::Button { button: Button::Left, down: true } => Input::PointerDown,
-            PointerEvent::Button { button: Button::Left, down: false } => Input::PointerUp,
-            PointerEvent::Button { button: Button::Right, down: true } => Input::SecondaryClick,
-            PointerEvent::Button { .. } => return,
-            // Wayland tells how far the finger or the wheel goes, and Alovira wants to know where the page goes.
-            PointerEvent::Scrolled(right, down) => Input::Scroll(vec2(-right, -down)),
-        };
-        view.ui.event(input);
-        self.stale = true;
-    }
-}
-
-/// The same key for Alovira. It has none for those that write nothing.
-fn key_of(key: Key) -> input::Key {
-    match key {
-        Key::Char(' ') => input::Key::Space,
-        Key::Char(sign) => input::Key::Char(sign),
-        Key::Enter => input::Key::Enter,
-        Key::Escape => input::Key::Escape,
-        Key::Tab => input::Key::Tab,
-        Key::Backspace => input::Key::Backspace,
-        Key::Delete => input::Key::Delete,
-        Key::Left => input::Key::Left,
-        Key::Right => input::Key::Right,
-        Key::Up => input::Key::Up,
-        Key::Down => input::Key::Down,
-        Key::Home => input::Key::Home,
-        Key::End => input::Key::End,
-        Key::PageUp => input::Key::PageUp,
-        Key::PageDown => input::Key::PageDown,
     }
 }
 

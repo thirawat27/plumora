@@ -14,6 +14,7 @@ use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::Keyboard;
 use crate::layer::{Layer, LayerId, Layers, Look};
+use crate::own::{self, OwnWindow};
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
 use crate::screens::{Screen, Screens};
@@ -131,6 +132,17 @@ impl Client {
         // On a screen that has just gone the window manager closes it at once, and says so.
         let output = screens.output(layer.screen);
         layers.open(&self.connection, &self.queue.handle(), globals, output, layer)
+    }
+
+    /// Its first [`Event::Resized`] says that it can be drawn. [`Event::Closed`] says that somebody wants to close it, and
+    /// it stays until it is closed.
+    pub fn open_window(&mut self, window: &OwnWindow) -> Option<LayerId> {
+        let State { globals, layers, .. } = &mut self.state;
+        own::open(layers, &self.connection, &self.queue.handle(), globals, window)
+    }
+
+    pub fn set_title(&mut self, id: LayerId, title: &str) {
+        own::set_title(&self.state.layers, id, title);
     }
 
     /// Its first [`Event::Resized`] says that it can be drawn. There is none if its layer has gone.

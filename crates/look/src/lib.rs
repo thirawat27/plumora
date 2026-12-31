@@ -3,6 +3,7 @@
 mod canvas;
 mod desktop;
 mod graphics;
+mod inputs;
 mod installed;
 mod menu;
 mod parts;

@@ -13,8 +13,10 @@ use wayland_client::{Connection, Proxy};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::WpFractionalScaleV1;
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
+use wayland_protocols::xdg::decoration::zv1::client::zxdg_toplevel_decoration_v1::ZxdgToplevelDecorationV1;
 use wayland_protocols::xdg::shell::client::xdg_popup::XdgPopup;
 use wayland_protocols::xdg::shell::client::xdg_surface::XdgSurface;
+use wayland_protocols::xdg::shell::client::xdg_toplevel::XdgToplevel;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::ZwlrLayerSurfaceV1;
 
 /// What a surface is for the window manager.
@@ -22,9 +24,16 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::ZwlrL
 pub(crate) enum Role {
     Layer(ZwlrLayerSurfaceV1),
     Popup(XdgSurface, XdgPopup),
+    Window {
+        of: XdgSurface,
+        own: XdgToplevel,
+        frame: Option<ZxdgToplevelDecorationV1>,
+        /// As long as the window manager wants none.
+        size: (u32, u32),
+    },
 }
 
-/// The objects of a layer or a popup. They end together, and not before the last one who draws into them.
+/// The objects of a layer, a popup or a window. They end together, and not before the last one who draws into them.
 #[derive(Debug)]
 pub(crate) struct Objects {
     pub(crate) connection: Connection,
@@ -48,6 +57,11 @@ impl Drop for Objects {
             Role::Popup(surface, popup) => {
                 popup.destroy();
                 surface.destroy();
+            }
+            Role::Window { of, own, frame, .. } => {
+                frame.iter().for_each(ZxdgToplevelDecorationV1::destroy);
+                own.destroy();
+                of.destroy();
             }
         }
         self.surface.destroy();
