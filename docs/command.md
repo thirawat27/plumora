@@ -18,6 +18,8 @@ plumora check                       # looks for mistakes in the file
 plumora setting bar.programs files,firefox,terminal
 ```
 
+So have the languages of the keyboard: `plumora setting keyboard.layouts us,th`.
+
 Bars are written as in the file. The quotes keep the shell away from them:
 
 ```sh
@@ -27,8 +29,8 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 [All settings](settings.md) are described on a page of their own.
 
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
-it shows that page and comes to the front. The pages are `personalize`, `bar`, `display`, `sound`, `network`, `power`, `time`
-and `about`.
+it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `display`, `sound`, `mouse`,
+`keyboard`, `network`, `power`, `programs`, `time` and `about`.
 
 ## For scripts
 

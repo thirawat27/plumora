@@ -71,7 +71,14 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 
 The settings that begin with `windows`, `keyboard`, `mouse`, `touchpad` and `pointer` are for the window manager, Luminus.
 Lines of your own for it, such as keys and rules, go into `~/.config/luminus/luminus.conf`. What you have chosen here
-counts more than a line for the same thing there.
+counts more than a line for the same thing there, and only what differs from the usual is told to it. From both comes the file
+that it reads, `$XDG_RUNTIME_DIR/plumora/luminus.conf`. Leave that alone, because it is written again after each change.
+
+## What is kept elsewhere
+
+The programs that open web pages, mail, pictures and so on are the same for all desktops. The page "Usual programs" writes them
+into `~/.config/mimeapps.list`, and the terminal into `~/.config/xdg-terminals.list`. How loud it is, the networks and the power
+plan are kept by the services of the computer.
 
 ## Bars
 
