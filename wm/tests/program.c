@@ -124,6 +124,7 @@ static const struct xdg_wm_base_listener shell_listener = {.ping = on_ping};
 
 static void on_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version) {
 	struct program *program = data;
+	CHECK(strcmp(interface, "xwayland_shell_v1") != 0); // only Xwayland may see it
 	const struct {
 		const struct wl_interface *interface;
 		void **place;
@@ -222,8 +223,12 @@ struct program *program_start(const char *manager) {
 		got += (size_t)more;
 	}
 	close(ends[0]);
-	CHECK(got > 1 && socket[got - 1] == '\n');
+	socket[got] = '\0';
+	char *display = strchr(socket, '\n');
+	CHECK(display != NULL && display != socket && display[1] == ':' && socket[got - 1] == '\n');
+	*display++ = '\0';
 	socket[got - 1] = '\0';
+	setenv("DISPLAY", display, 1);
 	setenv("WAYLAND_DISPLAY", socket, 1);
 	connect_to(program, socket);
 	return program;

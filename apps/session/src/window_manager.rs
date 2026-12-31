@@ -14,7 +14,16 @@ const PROGRAMS: &str = "/usr/lib/plumora";
 
 pub struct WindowManager {
     child: Child,
-    socket: String,
+    places: Places,
+}
+
+/// Where programs find the window manager.
+#[derive(Debug, PartialEq)]
+pub struct Places {
+    /// For `WAYLAND_DISPLAY`.
+    pub wayland: String,
+    /// For `DISPLAY`, if programs for X11 can be shown.
+    pub x11: Option<String>,
 }
 
 /// Starts it and waits until programs may come to it.
@@ -32,8 +41,8 @@ pub fn start() -> Result<WindowManager, String> {
         .map_err(|error| format!("cannot start {}: {error}", program.display()))?;
     pass_on(signals, &child)?;
     let output = child.stdout.take().expect("it was asked for");
-    match socket(output) {
-        Some(socket) => Ok(WindowManager { child, socket }),
+    match read(output) {
+        Some(places) => Ok(WindowManager { child, places }),
         None => {
             let _ = child.kill();
             let ended = child.wait().map_err(|error| format!("cannot wait for the window manager: {error}"))?;
@@ -43,9 +52,8 @@ pub fn start() -> Result<WindowManager, String> {
 }
 
 impl WindowManager {
-    /// The name that programs need in `WAYLAND_DISPLAY`.
-    pub fn socket(&self) -> &str {
-        &self.socket
+    pub fn places(&self) -> &Places {
+        &self.places
     }
 
     pub fn wait(mut self) -> Result<(), String> {
@@ -68,24 +76,44 @@ fn pass_on(mut signals: Signals, child: &Child) -> Result<(), String> {
     Ok(())
 }
 
-/// Reads the line with the name of the socket. There is none if the program ends before.
-fn socket(mut output: impl Read) -> Option<String> {
-    let mut line = String::new();
-    output.read_to_string(&mut line).ok()?;
-    let name = line.strip_suffix('\n')?;
+/// Reads the two lines with the places. They are not there if the program ends before.
+fn read(mut output: impl Read) -> Option<Places> {
+    let mut lines = String::new();
+    output.read_to_string(&mut lines).ok()?;
+    let (wayland, x11) = lines.strip_suffix('\n')?.split_once('\n')?;
     let plain = |sign: char| sign.is_ascii_alphanumeric() || sign == '-' || sign == '_';
-    (!name.is_empty() && name.chars().all(plain)).then(|| name.to_string())
+    if wayland.is_empty() || !wayland.chars().all(plain) {
+        return None;
+    }
+    let x11 = match x11.strip_prefix(':') {
+        Some(number) if !number.is_empty() && number.chars().all(|sign| sign.is_ascii_digit()) => Some(x11.to_string()),
+        None if x11.is_empty() => None,
+        _ => return None,
+    };
+    Some(Places { wayland: wayland.to_string(), x11 })
 }
 
 #[cfg(test)]
 mod tests {
-    use super::socket;
+    use super::{Places, read};
 
     #[test]
-    fn the_socket_is_one_plain_line() {
-        assert_eq!(socket(&b"wayland-1\n"[..]).as_deref(), Some("wayland-1"));
-        for wrong in ["", "\n", "wayland-1", "../other\n", "one\ntwo\n"] {
-            assert_eq!(socket(wrong.as_bytes()), None, "{wrong:?}");
+    fn the_places_are_two_plain_lines() {
+        let places = |x11: Option<&str>| Some(Places { wayland: "wayland-1".to_string(), x11: x11.map(String::from) });
+        assert_eq!(read(&b"wayland-1\n:12\n"[..]), places(Some(":12")));
+        assert_eq!(read(&b"wayland-1\n\n"[..]), places(None));
+        for wrong in [
+            "",
+            "\n",
+            "\n\n",
+            "wayland-1\n",
+            "wayland-1\n:1",
+            "../other\n:1\n",
+            "one\ntwo\n",
+            "one\n:\n",
+            "one\n:1\n:2\n",
+        ] {
+            assert_eq!(read(wrong.as_bytes()), None, "{wrong:?}");
         }
     }
 }

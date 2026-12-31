@@ -374,3 +374,10 @@ void pointer_finish(struct server *server) {
 void pointer_add(struct server *server, struct wlr_input_device *device) {
 	wlr_cursor_attach_input_device(server->pointer->cursor, device);
 }
+
+struct wlr_xcursor_image *pointer_default_image(struct server *server) {
+	struct wlr_xcursor_manager *shapes = server->pointer->shapes;
+	struct wlr_xcursor *shape =
+		wlr_xcursor_manager_load(shapes, 1) ? wlr_xcursor_manager_get_xcursor(shapes, "default", 1) : NULL;
+	return shape != NULL ? shape->images[0] : NULL;
+}

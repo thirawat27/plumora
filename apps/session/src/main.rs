@@ -43,7 +43,7 @@ fn main() -> ExitCode {
 
 fn run() -> Result<(), String> {
     let manager = window_manager::start()?;
-    surroundings::tell(manager.socket());
+    surroundings::tell(manager.places());
     let ended = manager.wait();
     surroundings::forget();
     ended

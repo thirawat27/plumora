@@ -16,6 +16,7 @@ Requires: dbus-tools
 Requires: polkit
 Requires: systemd-pam
 Requires: xkeyboard-config
+Requires: xorg-x11-server-Xwayland
 Conflicts: undora
 
 %description

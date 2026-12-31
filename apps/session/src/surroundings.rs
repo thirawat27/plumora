@@ -2,11 +2,13 @@
 
 use std::process::{Command, Stdio};
 
-const NAMES: [&str; 3] = ["WAYLAND_DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
+use crate::window_manager::Places;
 
-pub fn tell(socket: &str) {
-    let values = [socket, "Plumora", "wayland"];
-    let set = NAMES.iter().zip(values).map(|(name, value)| format!("{name}={value}"));
+const NAMES: [&str; 4] = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
+
+pub fn tell(places: &Places) {
+    let values = [Some(places.wayland.as_str()), places.x11.as_deref(), Some("Plumora"), Some("wayland")];
+    let set = NAMES.iter().zip(values).filter_map(|(name, value)| Some(format!("{name}={}", value?)));
     ask(Command::new("dbus-update-activation-environment").arg("--systemd").args(set));
 }
 

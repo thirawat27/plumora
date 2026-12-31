@@ -19,6 +19,7 @@
 #include <wlr/types/wlr_xdg_output_v1.h>
 
 #include "server.h"
+#include "x11.h"
 
 static struct {
 	struct server *server;
@@ -36,8 +37,13 @@ static void on_request_primary(struct wl_listener *listener, void *data) {
 	wlr_seat_set_primary_selection(parts.server->seat, event->source, event->serial);
 }
 
+static bool may_see(const struct wl_client *client, const struct wl_global *global, void *data) {
+	return !x11_hides(client, global);
+}
+
 void programs_start(struct server *server) {
 	struct wl_display *display = server->display;
+	wl_display_set_global_filter(display, may_see, server);
 	wlr_subcompositor_create(display);
 	wlr_viewporter_create(display);
 	wlr_fractional_scale_manager_v1_create(display, 1);

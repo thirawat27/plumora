@@ -40,15 +40,16 @@ impl Drop for Folder {
 
 #[test]
 fn it_tells_the_system_and_ends_with_the_window_manager() {
-    let folder = Folder::new("ends", "[ \"$*\" = '--ready 1' ] || exit 9; echo wayland-7; exec >&-; sleep 0.2");
+    let folder =
+        Folder::new("ends", "[ \"$*\" = '--ready 1' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.2");
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");
     assert_eq!(
         said,
-        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY=wayland-7 XDG_CURRENT_DESKTOP=Plumora \
+        "dbus-update-activation-environment --systemd WAYLAND_DISPLAY=wayland-7 DISPLAY=:7 XDG_CURRENT_DESKTOP=Plumora \
          XDG_SESSION_TYPE=wayland\n\
-         systemctl --user unset-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE\n"
+         systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE\n"
     );
 }
 
@@ -60,7 +61,7 @@ fn it_says_when_the_window_manager_does_not_start_or_breaks() {
     let said = String::from_utf8(ended.stderr).unwrap();
     assert_eq!(said, "plumora-session: the window manager did not start: exit status: 3\n");
 
-    let folder = Folder::new("breaks", "echo wayland-7; exec >&-; sleep 0.1; exit 4");
+    let folder = Folder::new("breaks", "printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.1; exit 4");
     let ended = folder.session().output().unwrap();
     assert_eq!(ended.status.code(), Some(1));
     let said = String::from_utf8(ended.stderr).unwrap();
@@ -71,7 +72,8 @@ fn it_says_when_the_window_manager_does_not_start_or_breaks() {
 #[test]
 fn it_passes_on_that_it_is_to_end() {
     // A loop, because a shell hears a signal only between two programs.
-    let manager = "trap 'echo asked >&2; exit 0' TERM; echo wayland-7; exec >&-; while :; do sleep 0.05; done";
+    let manager =
+        "trap 'echo asked >&2; exit 0' TERM; printf 'wayland-7\\n:7\\n'; exec >&-; while :; do sleep 0.05; done";
     let folder = Folder::new("asked", manager);
     let mut child = folder.session().spawn().unwrap();
     let mut said = BufReader::new(child.stderr.take().unwrap()).lines();

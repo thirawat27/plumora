@@ -59,6 +59,7 @@ sources = files(
 	'src/screen.c',
 	'src/window.c',
 	'src/windows.c',
+	'src/x11.c',
 	'src/xdg.c',
 )
 
@@ -110,14 +111,14 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['effects', 'windows']
+foreach name : ['effects', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',
 		'tests/camera.c',
 		'tests/program.c',
 		test_code,
-		dependencies: [wayland_client, xkbcommon],
+		dependencies: [wayland_client, xkbcommon, dependency('xcb')],
 	)
 	if name != 'effects'
 		test(name + ' plain', program, args: wms['plumora-wm-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)

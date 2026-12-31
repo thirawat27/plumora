@@ -29,6 +29,7 @@
 #include "screen.h"
 #include "server.h"
 #include "windows.h"
+#include "x11.h"
 #include "xdg.h"
 
 static const char help[] =
@@ -36,7 +37,8 @@ static const char help[] =
 	"\n"
 	"The window manager of Plumora. To start the desktop, use plumora-session.\n"
 	"\n"
-	"  --ready <number>  writes the name of the Wayland socket to this open file once programs may come\n"
+	"  --ready <number>  writes what programs need in WAYLAND_DISPLAY and in DISPLAY to this open file, each in\n"
+	"                    a line, once they may come. The second line is empty when there is no Xwayland\n"
 	"  --trust-all       lets every program type, click and look at the screen: only for tests\n";
 
 static struct {
@@ -148,6 +150,7 @@ static bool start(struct server *server) {
 	layers_start(server);
 	xdg_start(server);
 	frames_start(server);
+	x11_start(server);
 	list_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
@@ -159,7 +162,8 @@ static bool start(struct server *server) {
 
 // Says that programs may come. The one who waits reads until the end.
 static bool say_ready(int file, const char *socket) {
-	bool said = dprintf(file, "%s\n", socket) > 0;
+	const char *display = x11_display();
+	bool said = dprintf(file, "%s\n%s\n", socket, display != NULL ? display : "") > 0;
 	return close(file) == 0 && said;
 }
 
@@ -183,6 +187,7 @@ static bool run(struct server *server, int ready) {
 }
 
 static void finish(struct server *server) {
+	x11_finish(server);
 	wl_display_destroy_clients(server->display);
 	wl_list_remove(&parts.new_input.link);
 	if (server->trusts_all) {

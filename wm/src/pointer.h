@@ -7,10 +7,13 @@
 struct server;
 struct window;
 struct wlr_input_device;
+struct wlr_xcursor_image;
 
 void pointer_start(struct server *server);
 void pointer_finish(struct server *server);
 void pointer_add(struct server *server, struct wlr_input_device *device);
+// The arrow, or NULL when no pictures of pointers are installed.
+struct wlr_xcursor_image *pointer_default_image(struct server *server);
 
 // Until the button is released.
 void pointer_move_window(struct window *window);
