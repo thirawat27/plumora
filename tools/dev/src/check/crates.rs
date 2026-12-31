@@ -12,7 +12,7 @@ const LAYERS: [(&str, &[&str]); 6] = [
     ("settings", &["base", "words"]),
     ("link", &["base", "settings"]),
     ("surface", &["base"]),
-    ("look", &["base", "words", "settings", "surface"]),
+    ("look", &["base", "words", "settings", "link", "surface"]),
 ];
 
 pub fn look(root: &Path) -> Result<Vec<String>, String> {

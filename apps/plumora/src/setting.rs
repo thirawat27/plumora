@@ -1,0 +1,97 @@
+//! The settings.
+
+use std::io::{self, Write};
+
+use plumora_link::{Act, Talk};
+use plumora_settings::{ALL, Named, Settings, Value, called};
+use serde_json::{Map, json};
+
+use crate::failure::Failure;
+
+const USUAL: &str = "usual";
+
+fn load() -> Result<Settings, Failure> {
+    let place = Settings::place().map_err(Failure::Failed)?;
+    Settings::load(&place).map_err(|error| Failure::Failed(format!("{}: {error}", place.display())))
+}
+
+fn known(name: &str) -> Result<&'static dyn Named, Failure> {
+    called(name)
+        .ok_or_else(|| Failure::Asked(format!("there is no setting {name}: `plumora setting` shows all of them")))
+}
+
+pub fn as_json(value: &Value) -> serde_json::Value {
+    match value {
+        Value::String(text) => json!(text.value()),
+        Value::Integer(number) => json!(number.value()),
+        Value::Boolean(is) => json!(is.value()),
+        other => json!(other.to_string()),
+    }
+}
+
+/// As it is typed.
+fn plain(value: &Value) -> String {
+    value.as_str().map_or_else(|| value.to_string(), String::from)
+}
+
+pub fn all(out: &mut impl Write, json: bool) -> Result<(), Failure> {
+    let settings = load()?;
+    if json {
+        let all: Map<_, _> = ALL.iter().map(|it| (it.name().into(), as_json(&settings.shown(*it)))).collect();
+        writeln!(out, "{}", serde_json::Value::from(all))?;
+        return Ok(());
+    }
+    let values: Vec<_> = ALL.iter().map(|it| (it, plain(&settings.shown(*it)))).collect();
+    let (name, value) =
+        values.iter().fold((0, 0), |(name, value), it| (name.max(it.0.name().len()), value.max(it.1.len())));
+    for (setting, is) in values {
+        writeln!(out, "{:name$}  {is:value$}  {}", setting.name(), setting.allowed())?;
+    }
+    Ok(())
+}
+
+pub fn one(out: &mut impl Write, name: &str, json: bool) -> Result<(), Failure> {
+    let setting = known(name)?;
+    let value = load()?.shown(setting);
+    if json {
+        writeln!(out, "{}", as_json(&value))?
+    } else {
+        writeln!(out, "{}", plain(&value))?
+    }
+    Ok(())
+}
+
+pub fn change(name: &str, word: &str) -> Result<(), Failure> {
+    let setting = known(name)?;
+    let act = if word == USUAL {
+        Act::Forget { name: name.into() }
+    } else if setting.typed(word).is_some() {
+        Act::Set { name: name.into(), word: word.into() }
+    } else {
+        return Err(Failure::Asked(format!("{name} has to be {}, or {USUAL}", setting.allowed())));
+    };
+    match plumora_link::socket().map_err(io::Error::other).and_then(|place| Talk::begin(&place)) {
+        Ok(mut talk) => Ok(talk.act(act)?),
+        // Without a desktop it counts when there is one.
+        Err(_) => {
+            let mut settings = load()?;
+            match act {
+                Act::Set { name, word } => settings.set_typed(&name, &word).map_err(Failure::Failed)?,
+                Act::Forget { name } => settings.forget(&name),
+            }
+            Ok(settings.save(&Settings::place().map_err(Failure::Failed)?)?)
+        }
+    }
+}
+
+pub fn check(out: &mut impl Write) -> Result<(), Failure> {
+    let wrong = load()?.wrong();
+    for wrong in &wrong {
+        writeln!(out, "{} {}", wrong.place, wrong.why)?;
+    }
+    match wrong.len() {
+        0 => Ok(writeln!(out, "everything counts")?),
+        1 => Err(Failure::Failed("this does not count".into())),
+        count => Err(Failure::Failed(format!("these {count} do not count"))),
+    }
+}

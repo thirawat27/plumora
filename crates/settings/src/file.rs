@@ -1,7 +1,7 @@
 //! What has been chosen, as it stands in the file.
 
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use toml_edit::{DocumentMut, Item, Table, Value};
 
@@ -27,6 +27,13 @@ pub struct Wrong {
 }
 
 impl Settings {
+    /// Where the file is.
+    pub fn place() -> Result<PathBuf, String> {
+        let named = |name| std::env::var_os(name).map(PathBuf::from).filter(|it| it.is_absolute());
+        let folder = named("XDG_CONFIG_HOME").or_else(|| Some(named("HOME")?.join(".config")));
+        Ok(folder.ok_or("HOME is not set")?.join("plumora/settings.toml"))
+    }
+
     /// Whatever is not right counts as if it was not there.
     pub fn read(text: &str) -> Self {
         let (document, lines) = salvage::read(text);
@@ -47,7 +54,8 @@ impl Settings {
     }
 
     pub fn text(&self) -> String {
-        self.document.to_string()
+        // The first table keeps the line in front of it when the one before it goes.
+        self.document.to_string().trim_start_matches('\n').to_string()
     }
 
     pub fn get<K: Kind>(&self, setting: &Setting<K>) -> K::Is {

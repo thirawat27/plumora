@@ -3,7 +3,7 @@
 use std::fs::File;
 use std::io::Write;
 use std::ops::Range;
-use std::os::fd::AsFd;
+use std::os::fd::{AsFd, BorrowedFd};
 use std::time::Instant;
 
 use rustix::fs::{MemfdFlags, memfd_create};
@@ -173,9 +173,10 @@ impl Frames {
         Ok(())
     }
 
-    /// Waits until something happens, but not longer than `until`. Then there may be no events.
-    pub fn wait(&mut self, until: Option<Instant>) -> Result<Vec<FrameEvent>, Error> {
-        wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, &[])
+    /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
+    /// read. Then there may be no events.
+    pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<FrameEvent>, Error> {
+        wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)
     }
 }
 

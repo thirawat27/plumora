@@ -1,0 +1,53 @@
+//! What somebody has chosen for the desktop, as it is now, and whatever else the daemon tells.
+
+use std::os::fd::BorrowedFd;
+use std::time::Instant;
+
+use plumora_link::{Act, Follower, State, Topic};
+use plumora_settings::Settings;
+
+pub struct Desktop {
+    /// Nothing when there is no place where a daemon could be.
+    follower: Option<Follower>,
+    pub settings: Settings,
+}
+
+impl Desktop {
+    /// The settings are there at once, so that nothing shows a wrong color first. The `topics` come when the daemon has
+    /// told them.
+    pub fn new(topics: &[Topic]) -> Self {
+        let settings = Settings::place().and_then(|place| Settings::load(&place).map_err(|error| error.to_string()));
+        let mut all = vec![Topic::Settings];
+        all.extend(topics);
+        let told = |error: String| eprintln!("plumora: {error}");
+        Self {
+            follower: plumora_link::socket().map(|place| Follower::new(place, &all)).map_err(told).ok(),
+            settings: settings.map_err(told).unwrap_or_default(),
+        }
+    }
+
+    /// Has something to read when `take` has something to tell.
+    pub fn file(&self) -> Option<BorrowedFd<'_>> {
+        self.follower.as_ref()?.file()
+    }
+
+    /// When `take` should be called although there is nothing to read.
+    pub fn due(&self) -> Option<Instant> {
+        self.follower.as_ref()?.due()
+    }
+
+    /// What has changed since the last time. The settings are already in their place.
+    pub fn take(&mut self) -> Vec<State> {
+        let states = self.follower.as_mut().map(Follower::take).unwrap_or_default();
+        for state in &states {
+            let State::Settings(text) = state;
+            self.settings = Settings::read(text);
+        }
+        states
+    }
+
+    /// Says whether there is a daemon that hears it.
+    pub fn act(&mut self, act: Act) -> bool {
+        self.follower.as_mut().is_some_and(|follower| follower.act(act))
+    }
+}

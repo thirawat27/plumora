@@ -38,6 +38,7 @@ pub struct Title {
     pub own_tab: usize,
     pub pointed_tab: Option<usize>,
     pub picture: Picture,
+    pub dark: bool,
     pub active: bool,
     pub filled: bool,
     pub calls: bool,
@@ -125,7 +126,8 @@ impl Title {
             .collect()
     }
 
-    fn show_tabs(&self, ui: &mut Ui, dark: bool) {
+    fn show_tabs(&self, ui: &mut Ui) {
+        let dark = self.dark;
         let colors = title_colors(dark);
         let middle = HEIGHT as f32 / 2.0;
         for (at, (tab, place)) in self.tabs.iter().zip(self.tab_places()).enumerate() {
@@ -152,7 +154,8 @@ impl Title {
         }
     }
 
-    pub fn show(&self, ui: &mut Ui, dark: bool) {
+    pub fn show(&self, ui: &mut Ui) {
+        let dark = self.dark;
         let colors = title_colors(dark);
         let color = if self.active || self.calls { colors.text } else { colors.quiet };
         let middle = HEIGHT as f32 / 2.0;
@@ -162,7 +165,7 @@ impl Title {
             let name = ui.layout_text(&self.name, &NAME, Some(self.name_width as f32));
             ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
         } else {
-            self.show_tabs(ui, dark);
+            self.show_tabs(ui);
         }
 
         let mut left = (self.left() + self.name_width) as f32;
@@ -227,6 +230,7 @@ mod tests {
             own_tab: 0,
             pointed_tab: None,
             picture: picture_of(""),
+            dark: false,
             active: true,
             filled: false,
             calls: false,

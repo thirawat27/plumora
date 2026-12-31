@@ -1,36 +1,49 @@
 //! The programs that make the desktop, beside the window manager. One that crashes comes back.
 
 use std::collections::VecDeque;
-use std::process::Command;
+use std::os::fd::OwnedFd;
+use std::os::unix::net::UnixStream;
+use std::process::{Command, ExitStatus};
 use std::sync::Arc;
-use std::thread;
 use std::time::{Duration, Instant};
+use std::{io, thread};
 
 use crate::door::Door;
 use crate::programs::place_of;
 
+/// Knows how everything is, and shows nothing.
+const DAEMON: &str = "plumora-daemon";
 /// In this order, so that the first window already has a title.
-const ALL: [&str; 2] = ["plumora-frames", "plumora-bar"];
+const SHOWN: [&str; 2] = ["plumora-frames", "plumora-bar"];
 
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);
 
 /// `surroundings` is what they find the window manager with.
 pub fn start(surroundings: &[(&'static str, String)], door: Door) {
+    let mut daemon = Command::new(place_of(DAEMON));
+    daemon.arg("--with-input").env_remove("DISPLAY").envs(surroundings.iter().cloned());
+    thread::spawn(move || keep(DAEMON, || run_with_session(&mut daemon)));
     let door = Arc::new(door);
-    for name in ALL {
+    for name in SHOWN {
         let mut command = Command::new(place_of(name));
         // The connection is its input.
         command.env_remove("DISPLAY").envs(surroundings.iter().cloned()).env("WAYLAND_SOCKET", "0");
         let door = Arc::clone(&door);
-        thread::spawn(move || keep(name, &mut command, &door));
+        thread::spawn(move || keep(name, || command.stdin(door.connect()?).status()));
     }
 }
 
-fn keep(name: &str, command: &mut Command, door: &Door) {
+/// It ends when the session does, even when that crashes, because then nobody has the other side of its input.
+fn run_with_session(command: &mut Command) -> io::Result<ExitStatus> {
+    let (_ours, its) = UnixStream::pair()?;
+    command.stdin(OwnedFd::from(its)).status()
+}
+
+fn keep(name: &str, mut run: impl FnMut() -> io::Result<ExitStatus>) {
     let mut starts = Starts::default();
     while starts.may_start(Instant::now()) {
-        match door.connect().and_then(|connection| command.stdin(connection).status()) {
+        match run() {
             Ok(ended) => eprintln!("plumora-session: {name} has ended: {ended}"),
             Err(error) => {
                 eprintln!("plumora-session: cannot start {name}: {error}");

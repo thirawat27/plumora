@@ -4,14 +4,24 @@ mod door;
 mod hub;
 mod keeper;
 
-use std::path::PathBuf;
-use std::process::ExitCode;
+use std::process::{self, ExitCode};
 use std::sync::Arc;
+use std::{io, thread};
 
 use hub::Hub;
 use keeper::Keeper;
+use plumora_settings::Settings;
+
+/// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
+const WITH_INPUT: &str = "--with-input";
 
 fn main() -> ExitCode {
+    if std::env::args().any(|word| word == WITH_INPUT) {
+        thread::spawn(|| {
+            let _ = io::copy(&mut io::stdin(), &mut io::sink());
+            process::exit(0);
+        });
+    }
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
@@ -25,13 +35,6 @@ fn run() -> Result<(), String> {
     let place = plumora_link::socket()?;
     let listener = door::open(&place).map_err(|error| format!("{}: {error}", place.display()))?;
     let hub = Arc::new(Hub::default());
-    let keeper = Keeper::start(settings()?, Arc::clone(&hub));
+    let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub));
     hub.serve(&listener, move |act| keeper.act(act)).map_err(|error| error.to_string())
-}
-
-/// The file with the settings.
-fn settings() -> Result<PathBuf, String> {
-    let named = |name| std::env::var_os(name).map(PathBuf::from).filter(|it: &PathBuf| it.is_absolute());
-    let folder = named("XDG_CONFIG_HOME").or_else(|| Some(named("HOME")?.join(".config")));
-    Ok(folder.ok_or("there is no HOME")?.join("plumora/settings.toml"))
 }

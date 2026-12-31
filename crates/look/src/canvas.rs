@@ -30,6 +30,10 @@ impl Canvas {
         Ok(Self { gpu, ui })
     }
 
+    pub fn set_theme(&mut self, theme: Theme) {
+        self.ui.ctx.theme = theme;
+    }
+
     /// How wide a text is in one line.
     pub fn width_of(&mut self, text: &str, style: &TextStyle) -> f32 {
         self.ui.ctx.text.layout(text, style, None).size.x

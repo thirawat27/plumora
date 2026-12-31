@@ -4,6 +4,7 @@ use std::fs;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::time::Duration;
 
 struct Folder(PathBuf);
 
@@ -29,6 +30,11 @@ impl Folder {
             ("luminus", manager),
             ("plumora-bar", bar),
             ("plumora-frames", "exec >&- 2>&-; exec sleep 5"),
+            // Its input ends with the session.
+            (
+                "plumora-daemon",
+                "[ \"$*\" = --with-input ] || exit 9; exec > /dev/null 2>&1; cat; echo $WAYLAND_DISPLAY > \"$0.ended\"",
+            ),
             ("dbus-update-activation-environment", tells),
             ("systemctl", tells),
         ] {
@@ -60,6 +66,11 @@ fn it_tells_the_system_and_ends_with_the_window_manager() {
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");
+    let daemon = || fs::read_to_string(folder.0.join("plumora-daemon.ended")).unwrap_or_default();
+    assert!((0..200).any(|_| daemon() == "wayland-7\n" || {
+        std::thread::sleep(Duration::from_millis(10));
+        false
+    }));
     assert_eq!(
         said,
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY=wayland-7 DISPLAY=:7 XDG_CURRENT_DESKTOP=Plumora \

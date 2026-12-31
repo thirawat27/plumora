@@ -1,0 +1,61 @@
+//! Runs the command in a folder of its own, where no desktop runs.
+
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+
+struct Home(PathBuf);
+
+impl Home {
+    fn new(name: &str) -> Self {
+        let folder = std::env::temp_dir().join(format!("plumora-command-{}-{name}", std::process::id()));
+        fs::create_dir_all(&folder).unwrap();
+        Self(folder)
+    }
+
+    /// With which number it ends, and what it says.
+    fn run(&self, words: &str) -> (i32, String) {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_plumora"));
+        command.env("XDG_CONFIG_HOME", &self.0).env("XDG_RUNTIME_DIR", &self.0).args(words.split_whitespace());
+        let ended = command.output().unwrap();
+        let said = String::from_utf8([ended.stdout, ended.stderr].concat()).unwrap();
+        (ended.status.code().unwrap(), said.trim_end().to_string())
+    }
+}
+
+impl Drop for Home {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+#[test]
+fn settings_can_be_seen_and_changed() {
+    let home = Home::new("settings");
+    let is = |text: &str| (0, text.to_string());
+    assert_eq!(home.run("setting look.dark"), is("false"));
+    assert_eq!(home.run("setting look.dark on"), is(""));
+    assert_eq!(home.run("setting look.dark"), is("true"));
+    assert_eq!(home.run("setting time.hours 24"), is(""));
+    assert_eq!(home.run("--json setting time.hours"), is("\"24\""));
+    let all: serde_json::Value = serde_json::from_str(&home.run("--json setting").1).unwrap();
+    assert_eq!((&all["look.dark"], &all["bar.date"]), (&true.into(), &true.into()));
+    assert!(home.run("setting").1.contains("time.hours   24     one of usual, 12, 24"), "{}", home.run("setting").1);
+    assert_eq!(home.run("setting look.dark usual"), is(""));
+    assert_eq!(fs::read_to_string(home.0.join("plumora/settings.toml")).unwrap(), "[time]\nhours = \"24\"\n");
+}
+
+#[test]
+fn mistakes_are_told() {
+    let home = Home::new("mistakes");
+    let blue = "plumora: look.dark has to be true or false, or usual";
+    assert_eq!(home.run("setting look.dark blue"), (2, blue.into()));
+    assert_eq!(home.run("setting look.light").0, 2);
+    assert_eq!(home.run("dance").0, 2);
+    assert_eq!(home.run("events").0, 1);
+    assert_eq!(home.run("check"), (0, "everything counts".into()));
+    fs::create_dir_all(home.0.join("plumora")).unwrap();
+    fs::write(home.0.join("plumora/settings.toml"), "[look]\ndark = 3\n???\n").unwrap();
+    let said = "line 3 cannot be understood\nlook.dark has to be true or false\nplumora: these 2 do not count";
+    assert_eq!(home.run("check"), (1, said.into()));
+}

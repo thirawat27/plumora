@@ -5,8 +5,11 @@ use std::time::{Duration, Instant};
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
 use alovira::{Cursor, Ui, vec2};
+use plumora_link::{State, Topic};
+use plumora_settings::{BLUR, DARK};
 use plumora_surface::{Button, Client, Event, Layer, LayerId, Look, PointerEvent, Screen, Shape};
 
+use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
 use crate::theme::theme;
 
@@ -18,9 +21,15 @@ pub trait Program {
     /// What a layer of this size in points is like for the window manager.
     fn look(&self, layer: &Layer, size: (u32, u32)) -> Look;
 
-    fn draw(&mut self, layer: &Layer, ui: &mut Ui);
+    fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop);
 
-    fn is_dark(&self) -> bool;
+    /// What the daemon tells has to be known, beside the settings.
+    fn topics(&self) -> &[Topic] {
+        &[]
+    }
+
+    /// Something of that is new. Everything is drawn again after it.
+    fn hear(&mut self, _: State) {}
 }
 
 /// When a layer that could not be drawn is tried again.
@@ -42,21 +51,25 @@ struct Shown {
 /// Runs until the window manager ends.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
     let mut client = Client::connect().map_err(|error| error.to_string())?;
-    let mut stage = Stage { graphics: Graphics::new(), all: Vec::new() };
+    let mut stage = Stage { graphics: Graphics::new(), all: Vec::new(), desktop: Desktop::new(program.topics()) };
     stage.follow_screens(&mut client, program);
     loop {
         stage.draw(&mut client, program)?;
-        let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due).min();
-        for event in client.wait(due, &[]).map_err(|error| error.to_string())? {
+        let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
+        let due = due.chain(stage.desktop.due()).min();
+        let files: Vec<_> = stage.desktop.file().into_iter().collect();
+        for event in client.wait(due, &files).map_err(|error| error.to_string())? {
             stage.take(&mut client, program, event);
         }
         stage.look_at_time(Instant::now());
+        stage.hear(program);
     }
 }
 
 struct Stage {
     graphics: Graphics,
     all: Vec<Shown>,
+    desktop: Desktop,
 }
 
 impl Stage {
@@ -112,7 +125,16 @@ impl Stage {
         }
     }
 
+    fn hear(&mut self, program: &mut impl Program) {
+        for state in self.desktop.take() {
+            self.all.iter_mut().for_each(|shown| shown.stale = true);
+            program.hear(state);
+        }
+    }
+
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
+        let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
+        let theme = theme(self.desktop.settings.get(&DARK), blurs);
         for shown in self.all.iter_mut().filter(|shown| shown.stale && !shown.waits) {
             let Some((size, scale)) = client.size(shown.id) else { continue };
             let pixels = |points: u32| ((points as f32 * scale).round() as u32).max(1);
@@ -120,15 +142,24 @@ impl Stage {
             let view = match &mut shown.view {
                 Some(view) => {
                     view.resize(pixels);
+                    view.ui.ctx.theme = theme.clone();
                     view
                 }
                 none => {
                     let Some(target) = client.target(shown.id) else { continue };
-                    none.insert(self.graphics.view(target, pixels, theme(program.is_dark(), client.can_blur()))?)
+                    none.insert(self.graphics.view(target, pixels, theme.clone())?)
                 }
             };
-            client.set_look(shown.id, program.look(&shown.layer, size));
-            let painted = view.draw(scale, |ui| program.draw(&shown.layer, ui), || client.ask_for_frame(shown.id));
+            let mut look = program.look(&shown.layer, size);
+            if !blurs {
+                look.blurred.clear();
+            }
+            client.set_look(shown.id, look);
+            let painted = view.draw(
+                scale,
+                |ui| program.draw(&shown.layer, ui, &mut self.desktop),
+                || client.ask_for_frame(shown.id),
+            );
             let Some(painted) = painted else {
                 shown.due = Some(Instant::now() + AGAIN);
                 shown.stale = false;

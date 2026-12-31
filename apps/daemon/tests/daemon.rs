@@ -146,3 +146,18 @@ fn who_talks_nonsense_disturbs_nobody() {
     assert_eq!(heard, "{\"hello\":1}\n");
     Talk::begin(&daemon.socket()).unwrap().act(set_dark("on")).unwrap();
 }
+
+#[test]
+fn it_ends_with_the_session() {
+    let daemon = Daemon::start("session");
+    let folder = daemon.folder.join("other");
+    fs::create_dir_all(&folder).unwrap();
+    let mut command = Command::new(env!("CARGO_BIN_EXE_plumora-daemon"));
+    command.arg("--with-input").env("XDG_RUNTIME_DIR", &folder).env("XDG_CONFIG_HOME", &folder);
+    let mut child = command.stdin(Stdio::piped()).spawn().unwrap();
+    let input = child.stdin.take();
+    until(|| Talk::begin(&folder.join("plumora/wayland-0")).is_ok() || folder.join("plumora").is_dir());
+    assert!(child.try_wait().unwrap().is_none());
+    drop(input);
+    until(|| child.try_wait().unwrap().is_some_and(|ended| ended.success()));
+}

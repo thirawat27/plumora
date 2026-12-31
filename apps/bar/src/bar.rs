@@ -1,8 +1,9 @@
 //! The bar as docs/screenshots/desktop-light.png shows it. All lengths are in points.
 
 use alovira::{Rect, TextStyle, Ui, Weight, rect, vec2};
+use plumora_look::settings::{BAR_DATE, Settings};
 use plumora_look::surface::{Area, Depth, Edges, Layer, Look, Screen};
-use plumora_look::{Picture, Program, button, panel, show_picture};
+use plumora_look::{Desktop, Picture, Program, button, panel, show_picture};
 
 use crate::clock::Now;
 use crate::programs::{ALL, LOGO, OVERVIEW};
@@ -26,9 +27,7 @@ const ICON_SIZE: f32 = 30.0;
 const TIME: TextStyle = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
 const DATE: TextStyle = TextStyle::new(12.0).max_lines(1);
 
-pub struct Bar {
-    pub dark: bool,
-}
+pub struct Bar;
 
 impl Program for Bar {
     fn layers(&self, screens: &[Screen]) -> Vec<Layer> {
@@ -55,15 +54,11 @@ impl Program for Bar {
         }
     }
 
-    fn draw(&mut self, _: &Layer, ui: &mut Ui) {
+    fn draw(&mut self, _: &Layer, ui: &mut Ui, desktop: &mut Desktop) {
         let place = rect(MARGIN, MARGIN, ui.area().width() - 2.0 * MARGIN, HEIGHT);
         panel(ui, place, CORNERS);
         let after = show_programs(ui, place);
-        show_clock(ui, place, after);
-    }
-
-    fn is_dark(&self) -> bool {
-        self.dark
+        show_clock(ui, place, after, &desktop.settings);
     }
 }
 
@@ -98,8 +93,8 @@ fn show_button(ui: &mut Ui, picture: Picture, place: Rect, size: f32) -> bool {
 }
 
 /// At the right end, if there is room behind `after`.
-fn show_clock(ui: &mut Ui, bar: Rect, after: f32) {
-    let now = Now::read();
+fn show_clock(ui: &mut Ui, bar: Rect, after: f32, settings: &Settings) {
+    let now = Now::read(settings);
     ui.ctx.request_repaint_after(now.rest());
     let (time, date) = (ui.layout_text(&now.time(), &TIME, None), ui.layout_text(&now.date(), &DATE, None));
     let right = bar.max.x - PADDING - 12.0;
@@ -107,7 +102,7 @@ fn show_clock(ui: &mut Ui, bar: Rect, after: f32) {
     if right - time.size.x < after {
         return;
     }
-    let has_date = right - date.size.x >= after;
+    let has_date = settings.get(&BAR_DATE) && right - date.size.x >= after;
     let high = if has_date { time.size.y + date.size.y } else { time.size.y };
     let top = (bar.center().y - high / 2.0).round();
     ui.painter().text(vec2(right - time.size.x, top), &time, text);

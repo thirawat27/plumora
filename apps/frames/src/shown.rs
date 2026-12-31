@@ -49,6 +49,7 @@ impl Shown {
             own_tab: frame.own_tab,
             pointed_tab: frame.pointed_tab,
             picture: picture_of(&frame.program),
+            dark,
             active: frame.active,
             filled: frame.filled,
             calls: frame.calls,
@@ -60,7 +61,7 @@ impl Shown {
             return Ok(());
         }
         let size = (title.left() + title.name_width + RIGHT, title::HEIGHT);
-        let image = canvas.draw(size, title.scale, |ui| title.show(ui, dark)).ok_or("the graphics card has failed")?;
+        let image = canvas.draw(size, title.scale, |ui| title.show(ui)).ok_or("the graphics card has failed")?;
         let picture = TitlePicture {
             pixels: &image.pixels,
             size: image.size,

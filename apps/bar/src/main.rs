@@ -7,9 +7,7 @@ mod programs;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    // Until the settings say it.
-    let dark = std::env::args().any(|word| word == "--dark");
-    match plumora_look::run(&mut bar::Bar { dark }) {
+    match plumora_look::run(&mut bar::Bar) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("plumora-bar: {error}");

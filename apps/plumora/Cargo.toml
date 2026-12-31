@@ -1,0 +1,15 @@
+[package]
+name = "plumora"
+description = "The command that does what the desktop Plumora can do"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-link.workspace = true
+plumora-settings.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
