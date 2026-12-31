@@ -1,3 +1,0 @@
-post_install() { /usr/libexec/plumora-fit; }
-post_upgrade() { /usr/libexec/plumora-fit; }
-pre_remove() { /usr/libexec/plumora-fit undo; }
