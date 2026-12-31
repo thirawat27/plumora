@@ -50,6 +50,7 @@ struct program {
 	struct wl_surface *pointed; // the surface below the pointer
 	int pointed_x, pointed_y; // the place in it
 	struct wl_surface *typed; // the surface with the keyboard
+	unsigned keys_heard; // how often a key went down or up
 	uint32_t serial; // of the last button
 	struct ext_foreign_toplevel_handle_v1 *last_name;
 	struct zwlr_foreign_toplevel_handle_v1 *last_handle;
@@ -91,7 +92,9 @@ void sheet_close(struct sheet *sheet);
 
 void hand_move(struct program *program, int x, int y);
 void hand_press(struct program *program, bool down);
-// Alt together with a key of linux/input-event-codes.h.
+// A key of linux/input-event-codes.h together with others, which are bits as in XKB: 1 is Shift, 4 Ctrl, 8 Alt and 64
+// Super. The second layout is Thai.
+void keys_press(struct program *program, uint32_t others, uint32_t key, uint32_t layout);
 void keys_alt(struct program *program, uint32_t key);
 
 struct shot shot_screen(struct program *program);

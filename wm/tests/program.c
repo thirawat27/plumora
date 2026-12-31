@@ -74,6 +74,7 @@ static void on_keyboard_leave(void *data, struct wl_keyboard *keyboard, uint32_t
 }
 static void on_key(void *data, struct wl_keyboard *keyboard, uint32_t serial, uint32_t time, uint32_t key,
 		uint32_t state) {
+	((struct program *)data)->keys_heard++;
 }
 static void on_modifiers(void *data, struct wl_keyboard *keyboard, uint32_t serial, uint32_t down, uint32_t latched,
 		uint32_t locked, uint32_t group) {
@@ -178,7 +179,8 @@ static const struct wl_registry_listener registry_listener = {
 static void bring_keyboard(struct program *program) {
 	program->keys = zwp_virtual_keyboard_manager_v1_create_virtual_keyboard(program->keyboards, program->seat);
 	struct xkb_context *context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
-	struct xkb_keymap *keymap = xkb_keymap_new_from_names(context, NULL, XKB_KEYMAP_COMPILE_NO_FLAGS);
+	const struct xkb_rule_names names = {.layout = "us,th"};
+	struct xkb_keymap *keymap = xkb_keymap_new_from_names(context, &names, XKB_KEYMAP_COMPILE_NO_FLAGS);
 	CHECK(keymap != NULL);
 	char *text = xkb_keymap_get_as_string(keymap, XKB_KEYMAP_FORMAT_TEXT_V1);
 	size_t size = strlen(text) + 1;
@@ -433,11 +435,14 @@ void hand_press(struct program *program, bool down) {
 	program_settle(program);
 }
 
-void keys_alt(struct program *program, uint32_t key) {
-	const uint32_t alt = 1 << 3;
-	zwp_virtual_keyboard_v1_modifiers(program->keys, alt, 0, 0, 0);
+void keys_press(struct program *program, uint32_t others, uint32_t key, uint32_t layout) {
+	zwp_virtual_keyboard_v1_modifiers(program->keys, others, 0, 0, layout);
 	zwp_virtual_keyboard_v1_key(program->keys, 0, key, 1);
 	zwp_virtual_keyboard_v1_key(program->keys, 0, key, 0);
-	zwp_virtual_keyboard_v1_modifiers(program->keys, 0, 0, 0, 0);
+	zwp_virtual_keyboard_v1_modifiers(program->keys, 0, 0, 0, layout);
 	program_settle(program);
+}
+
+void keys_alt(struct program *program, uint32_t key) {
+	keys_press(program, 1 << 3, key, 0);
 }

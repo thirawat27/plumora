@@ -4,6 +4,7 @@
 #include <wlr/types/wlr_compositor.h>
 #include <wlr/types/wlr_seat.h>
 #include <wlr/types/wlr_xdg_shell.h>
+#include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 
 #include "background.h"
@@ -73,6 +74,9 @@ static uint32_t tell(struct window *window) {
 	wlr_xdg_toplevel_set_activated(toplevel, window->active);
 	wlr_xdg_toplevel_set_maximized(toplevel, window->maximized);
 	wlr_xdg_toplevel_set_fullscreen(toplevel, window->fullscreen);
+	// It has neighbors on all sides, so it draws no shadow and no round corners there.
+	const uint32_t sides = WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT;
+	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 ? sides : 0);
 	wlr_xdg_toplevel_set_suspended(toplevel, window->minimized);
 	return wlr_xdg_toplevel_set_resizing(toplevel, window->resized);
 }

@@ -27,6 +27,7 @@
 #include "programs.h"
 #include "screen.h"
 #include "server.h"
+#include "shortcut.h"
 #include "title.h"
 #include "trial.h"
 #include "trust.h"
@@ -154,6 +155,9 @@ static bool start(struct server *server) {
 	server->compositor = wlr_compositor_create(server->display, 6, server->renderer);
 	server->seat = wlr_seat_create(server->display, "seat0");
 
+	if (!shortcuts_start()) {
+		return false;
+	}
 	screens_start(server);
 	effects_start(server);
 	background_start(server);
@@ -216,6 +220,7 @@ static void finish(struct server *server) {
 	xdg_finish(server);
 	layers_finish(server);
 	windows_finish(server);
+	shortcuts_finish();
 	pointer_finish(server);
 	programs_finish(server);
 	screens_finish(server);

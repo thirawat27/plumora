@@ -19,6 +19,7 @@
 #include "layer.h"
 #include "scene.h"
 #include "server.h"
+#include "snap.h"
 #include "window.h"
 #include "windows.h"
 
@@ -129,7 +130,7 @@ static void work_on(struct pointer *pointer) {
 	int down = (int)(pointer->cursor->y - pointer->from_y);
 	struct wlr_box box = pointer->from;
 	if (pointer->work == WORK_MOVE) {
-		if (window->maximized) {
+		if (window->maximized || window->side != 0) {
 			// It is taken off with the pointer still at the same part of its upper edge.
 			if (abs(across) + abs(down) < 16) {
 				return;
@@ -138,11 +139,21 @@ static void work_on(struct pointer *pointer) {
 			pointer->from = window->before;
 			pointer->from.x = (int)(pointer->from_x - part * window->before.width);
 			pointer->from.y = box.y;
+			// A smaller window would end above the pointer.
+			const double depth = pointer->from_y - box.y;
+			if (depth >= window->before.height) {
+				pointer->from.y = (int)(pointer->from_y - depth * window->before.height / box.height);
+			}
 			window->before = pointer->from;
-			windows_maximize(window, false);
+			windows_snap(window, 0, NULL);
 			return;
 		}
 		window_move(window, box.x + across, box.y + down);
+		if (abs(across) + abs(down) >= 16) {
+			snap_show(window, pointer->cursor->x, pointer->cursor->y);
+		} else {
+			snap_hide();
+		}
 		return;
 	}
 	if ((window->edges & WLR_EDGE_LEFT) != 0) {
@@ -177,6 +188,8 @@ static void stop_work(struct pointer *pointer) {
 		// The last size is on its way, or still has to be sent.
 		window_place(window, window->wanted);
 		window_tell(window);
+	} else if (pointer->work == WORK_MOVE) {
+		snap_drop(window);
 	}
 	pointer->work = WORK_NONE;
 }
@@ -205,6 +218,7 @@ void pointer_resize_window(struct window *window, uint32_t edges) {
 	}
 	start_work(window, WORK_RESIZE, wlr_xcursor_get_resize_name(edges));
 	if (window->server->pointer->window == window) {
+		window->side = 0;
 		window->edges = edges;
 		window->resized = true;
 		window->wanted = window->box;
@@ -215,6 +229,7 @@ void pointer_resize_window(struct window *window, uint32_t edges) {
 void pointer_let_go(struct window *window) {
 	struct pointer *pointer = window->server->pointer;
 	if (pointer->window == window) {
+		snap_hide();
 		window->resized = false;
 		pointer->window = NULL;
 		pointer->work = WORK_NONE;

@@ -3,6 +3,7 @@
 #define PLUMORA_WINDOWS_H
 
 #include <stdbool.h>
+#include <stdint.h>
 #include <wlr/util/box.h>
 
 struct server;
@@ -28,6 +29,12 @@ void windows_maximize(struct window *window, bool maximized);
 // On this screen, or with NULL on the one where the window is.
 void windows_fullscreen(struct window *window, bool fullscreen, struct wlr_output *output);
 void windows_minimize(struct window *window, bool minimized);
+// Takes a part of a screen: see place.h. With 0 it goes back to where it was before.
+void windows_snap(struct window *window, uint32_t side, struct wlr_output *output);
+// In front of all other windows, also when it is not used.
+void windows_keep_on_top(struct window *window, bool on_top);
+// Puts all windows away, or brings those back that were put away so.
+void windows_show_desktop(struct server *server);
 // Whether we draw its frame.
 void windows_set_framed(struct window *window, bool framed);
 

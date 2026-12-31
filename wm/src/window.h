@@ -41,7 +41,7 @@ struct window {
 	struct wlr_scene_tree *tree;
 	struct wlr_box box; // where it is, without its frame and shadow
 	struct wlr_box wanted; // where it will be once it has answered
-	struct wlr_box before; // where it was before it filled something
+	struct wlr_box before; // where it was before it filled something, or took a part of the screen
 	uint32_t waiting; // the number of the answer, or 0
 	uint32_t edges; // enum wlr_edges that move while it is resized
 
@@ -50,6 +50,9 @@ struct window {
 	bool maximized;
 	bool fullscreen;
 	bool minimized;
+	bool on_top; // in front of all windows that are not
+	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
+	bool put_away; // to show the desktop
 	bool framed; // we draw its frame, not the program
 	bool resized; // by the pointer, right now
 	struct frame *frame; // or NULL

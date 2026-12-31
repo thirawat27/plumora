@@ -8,13 +8,17 @@
 #include <xkbcommon/xkbcommon.h>
 
 #include "server.h"
-#include "window.h"
-#include "windows.h"
+#include "shortcut.h"
+
+enum {
+	TAKEN = 8, // more keys than are held at once
+};
 
 struct keyboard {
 	struct wl_list link; // server.keyboards
 	struct server *server;
 	struct wlr_keyboard *keyboard;
+	uint32_t taken[TAKEN]; // the keys that are held down and went to us, or 0
 
 	struct wl_listener key;
 	struct wl_listener modifiers;
@@ -30,31 +34,23 @@ static bool switch_console(struct server *server, xkb_keysym_t sign) {
 	return true;
 }
 
-// Alt+Tab goes to the window that was used before, and with Shift to the one that has waited longest. Alt+F4 closes.
-static bool use_windows(struct server *server, uint32_t modifiers, xkb_keysym_t sign) {
-	if ((modifiers & ~(uint32_t)WLR_MODIFIER_SHIFT) != WLR_MODIFIER_ALT || wl_list_empty(&server->windows)) {
-		return false;
+// Whether this key went down for us. Then no program hears that it goes up.
+static bool take_back(struct keyboard *keyboard, uint32_t key) {
+	for (size_t at = 0; at < TAKEN; at++) {
+		if (keyboard->taken[at] == key) {
+			keyboard->taken[at] = 0;
+			return true;
+		}
 	}
-	struct window *window = NULL;
-	switch (sign) {
-	case XKB_KEY_Tab:
-		window = wl_container_of(server->windows.next, window, link);
-		if (server->active == window && window->link.next != &server->windows) {
-			window = wl_container_of(window->link.next, window, link);
+	return false;
+}
+
+static void take(struct keyboard *keyboard, uint32_t key) {
+	for (size_t at = 0; at < TAKEN; at++) {
+		if (keyboard->taken[at] == 0) {
+			keyboard->taken[at] = key;
+			return;
 		}
-		windows_use(server, window);
-		return true;
-	case XKB_KEY_ISO_Left_Tab:
-		window = wl_container_of(server->windows.prev, window, link);
-		windows_use(server, window);
-		return true;
-	case XKB_KEY_F4:
-		if (server->active != NULL) {
-			server->active->kind->close(server->active);
-		}
-		return true;
-	default:
-		return false;
 	}
 }
 
@@ -63,21 +59,25 @@ static void on_key(struct wl_listener *listener, void *data) {
 	const struct wlr_keyboard_key_event *event = data;
 	struct server *server = keyboard->server;
 
-	const xkb_keysym_t *signs;
-	// The numbers of Linux begin 8 below those of XKB.
-	int count = xkb_state_key_get_syms(keyboard->keyboard->xkb_state, event->keycode + 8, &signs);
-	bool ours = false;
-	if (event->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
+	if (event->state == WL_KEYBOARD_KEY_STATE_RELEASED) {
+		if (take_back(keyboard, event->keycode)) {
+			return;
+		}
+	} else {
+		const xkb_keysym_t *signs;
+		// The numbers of Linux begin 8 below those of XKB.
+		int count = xkb_state_key_get_syms(keyboard->keyboard->xkb_state, event->keycode + 8, &signs);
+		bool ours = false;
 		for (int at = 0; at < count; at++) {
-			ours = switch_console(server, signs[at]) ||
-				(server->holder == NULL && use_windows(server, wlr_keyboard_get_modifiers(keyboard->keyboard), signs[at])) ||
-				ours;
+			ours = switch_console(server, signs[at]) || ours;
+		}
+		if (ours || (server->holder == NULL && shortcut_use(server, keyboard->keyboard, event->keycode))) {
+			take(keyboard, event->keycode);
+			return;
 		}
 	}
-	if (!ours) {
-		wlr_seat_set_keyboard(server->seat, keyboard->keyboard);
-		wlr_seat_keyboard_notify_key(server->seat, event->time_msec, event->keycode, event->state);
-	}
+	wlr_seat_set_keyboard(server->seat, keyboard->keyboard);
+	wlr_seat_keyboard_notify_key(server->seat, event->time_msec, event->keycode, event->state);
 }
 
 static void on_modifiers(struct wl_listener *listener, void *data) {

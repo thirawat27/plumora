@@ -235,7 +235,7 @@ static void on_request_configure(struct wl_listener *listener, void *data) {
 	struct window *window = &own->window;
 	if (!window->shown) {
 		wlr_xwayland_surface_configure(own->surface, event->x, event->y, event->width, event->height);
-	} else if (window->maximized || window->fullscreen || window->resized) {
+	} else if (window->maximized || window->fullscreen || window->side != 0 || window->resized) {
 		wlr_xwayland_surface_configure(own->surface, own->surface->x, own->surface->y, own->surface->width,
 			own->surface->height);
 	} else {

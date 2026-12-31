@@ -3,6 +3,7 @@
 #include <wlr/types/wlr_keyboard.h>
 #include <wlr/types/wlr_seat.h>
 
+#include "place.h"
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
@@ -39,7 +40,10 @@ static void set_active(struct window *window, bool active) {
 
 // Fullscreen windows lie above the bar, but only while they are used: otherwise nothing could come in front of them.
 static void set_depth(struct window *window) {
-	enum depth depth = window->fullscreen && window->active ? DEPTH_FULLSCREEN : DEPTH_WINDOWS;
+	enum depth depth = window->on_top ? DEPTH_WINDOWS_ON_TOP : DEPTH_WINDOWS;
+	if (window->fullscreen && window->active) {
+		depth = DEPTH_FULLSCREEN;
+	}
 	struct wlr_scene_tree *tree = window->server->depths[depth];
 	if (window->tree->node.parent != tree) {
 		wlr_scene_node_reparent(&window->tree->node, tree);
@@ -142,13 +146,21 @@ static void fill(struct window *window, struct wlr_output *output) {
 	struct server *server = window->server;
 	struct screen *screen = output != NULL ? screens_of(server, output) : NULL;
 	screen = screen != NULL ? screen : screen_of(window);
-	if (screen != NULL) {
-		window_place(window, window_inside(window, window->fullscreen ? screens_box(server, screen) : screen->free));
+	if (screen == NULL) {
+		return;
 	}
+	struct wlr_box box = screen->free;
+	if (window->fullscreen) {
+		box = screens_box(server, screen);
+	} else if (!window->maximized) {
+		box = place_part(box, window->side);
+	}
+	window_place(window, window_inside(window, box));
 }
 
+// Whether the screen says where it is, and not the window itself.
 static bool fills(const struct window *window) {
-	return window->maximized || window->fullscreen;
+	return window->maximized || window->fullscreen || window->side != 0;
 }
 
 void windows_show(struct window *window) {
@@ -191,14 +203,25 @@ void windows_hide(struct window *window) {
 	}
 }
 
-static void set_filling(struct window *window, bool *what, bool on, struct wlr_output *output) {
-	bool filled = fills(window);
-	*what = on;
+struct filling {
+	bool maximized, fullscreen;
+	uint32_t side;
+};
+
+static struct filling filling_of(const struct window *window) {
+	return (struct filling){window->maximized, window->fullscreen, window->side};
+}
+
+static void set_filling(struct window *window, struct filling now, struct wlr_output *output) {
+	const bool filled = fills(window);
+	window->maximized = now.maximized;
+	window->fullscreen = now.fullscreen;
+	window->side = now.side;
 	if (!window->shown) {
 		window_tell(window);
 		return;
 	}
-	if (!filled && on) {
+	if (!filled && fills(window)) {
 		window->before = window->box;
 	}
 	if (fills(window)) {
@@ -211,11 +234,19 @@ static void set_filling(struct window *window, bool *what, bool on, struct wlr_o
 }
 
 void windows_maximize(struct window *window, bool maximized) {
-	set_filling(window, &window->maximized, maximized, NULL);
+	struct filling now = filling_of(window);
+	now.maximized = maximized;
+	set_filling(window, now, NULL);
 }
 
 void windows_fullscreen(struct window *window, bool fullscreen, struct wlr_output *output) {
-	set_filling(window, &window->fullscreen, fullscreen, output);
+	struct filling now = filling_of(window);
+	now.fullscreen = fullscreen;
+	set_filling(window, now, output);
+}
+
+void windows_snap(struct window *window, uint32_t side, struct wlr_output *output) {
+	set_filling(window, (struct filling){.fullscreen = window->fullscreen, .side = side}, output);
 }
 
 void windows_minimize(struct window *window, bool minimized) {
@@ -223,10 +254,42 @@ void windows_minimize(struct window *window, bool minimized) {
 		return;
 	}
 	window->minimized = minimized;
+	window->put_away = false;
 	wlr_scene_node_set_enabled(&window->tree->node, !minimized);
 	window_tell(window);
 	if (minimized && window->server->active == window) {
 		windows_use_next(window->server);
+	}
+}
+
+void windows_keep_on_top(struct window *window, bool on_top) {
+	window->on_top = on_top;
+	if (window->shown) {
+		raise(window);
+	}
+}
+
+void windows_show_desktop(struct server *server) {
+	struct window *window, *first = NULL;
+	bool any = false;
+	wl_list_for_each(window, &server->windows, link) {
+		any = any || !window->minimized;
+	}
+	if (any) {
+		windows_use(server, NULL);
+	}
+	// From the back to the front, so that the one that was used last is used again.
+	wl_list_for_each_reverse(window, &server->windows, link) {
+		if (any && !window->minimized) {
+			windows_minimize(window, true);
+			window->put_away = true;
+		} else if (!any && window->put_away) {
+			windows_minimize(window, false);
+			first = window;
+		}
+	}
+	if (first != NULL) {
+		windows_use(server, first);
 	}
 }
 
