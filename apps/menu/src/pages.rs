@@ -155,7 +155,7 @@ pub fn called(name: &str) -> Option<&'static Page> {
 mod tests {
     use plumora_look::settings::ALL;
 
-    use super::{THINGS, called};
+    use super::{PAGES, THINGS, called};
 
     #[test]
     fn every_setting_is_found_on_a_page() {
@@ -170,5 +170,14 @@ mod tests {
             assert!(ALL.iter().any(|it| it.name() == name), "{name}");
         }
         assert!(called("nothing").is_none());
+    }
+
+    #[test]
+    fn the_settings_have_the_same_pages() {
+        let text = include_str!("../../settings/src/pages.rs");
+        let table = text.split_once("PAGES: [Page;").and_then(|(_, rest)| rest.split_once("\n];")).unwrap().0;
+        let after = |mark| table.split(mark).skip(1).filter_map(|rest| rest.split('"').next()).collect::<Vec<_>>();
+        let (names, titles): (Vec<_>, Vec<_>) = PAGES.iter().map(|page| (page.name, page.title)).unzip();
+        assert_eq!((after("name: \""), after("title: to_say(\"")), (names, titles));
     }
 }
