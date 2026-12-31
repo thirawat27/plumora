@@ -1834,3 +1834,45 @@ msgstr "ที่อยู่"
 
 msgid "Its name or number in the network, such as 192.168.1.9"
 msgstr "ชื่อหรือหมายเลขในเครือข่าย เช่น 192.168.1.9"
+
+msgid "Privacy and security"
+msgstr "ความเป็นส่วนตัวและความปลอดภัย"
+
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+msgid "Firewall"
+msgstr "ไฟร์วอลล์"
+
+msgid "Last files"
+msgstr "ไฟล์ล่าสุด"
+
+msgid "Last programs"
+msgstr "โปรแกรมล่าสุด"
+
+msgid "What the computer remembers"
+msgstr "สิ่งที่เครื่องจำไว้"
+
+msgid "Those that programs have opened"
+msgstr "ไฟล์ที่โปรแกรมเคยเปิด"
+
+msgid "Those from the start menu"
+msgstr "โปรแกรมที่เปิดจากเมนูเริ่ม"
+
+msgid "There is nothing"
+msgstr "ไม่มีอะไร"
+
+msgid "Forget them"
+msgstr "ลืมทั้งหมด"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "เครื่องนี้ไม่มีไฟร์วอลล์ ติดตั้ง firewalld หรือ ufw เพื่อใช้งาน"
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "เครื่องนี้ต้องเปิดปิดบริการของมันเอง"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "เครื่องอื่นในเครือข่ายเข้าถึงได้เฉพาะที่อนุญาต"
+
+msgid "Others in the network can reach every open program"
+msgstr "เครื่องอื่นในเครือข่ายเข้าถึงทุกโปรแกรมที่เปิดรับได้"

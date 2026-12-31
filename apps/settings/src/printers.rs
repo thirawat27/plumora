@@ -1,11 +1,9 @@
 //! The printers, by the commands of CUPS that every distribution has. Those near by that need no driver come by
-//! themselves. What needs more rights goes through `pkexec`, so that `plumora-ask` shows the command.
-
-use std::io::ErrorKind;
-use std::process::{Command, Stdio};
+//! themselves.
 
 use plumora_base::clean;
 
+use crate::command::{run, with_rights};
 use crate::service::Why;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -128,42 +126,6 @@ fn id_of(name: &str) -> String {
 
 fn is_id(id: &str) -> bool {
     !id.is_empty() && !id.starts_with('-') && !id.contains(char::is_whitespace)
-}
-
-/// Somebody may be allowed to do it without a question.
-fn with_rights(program: &str, words: &[&str]) -> Result<(), Why> {
-    match run(program, words) {
-        Err(Why::Missing) => Err(Why::Missing),
-        Err(_) => {
-            // `pkexec` wants to know where the program is, and looks only in the usual places.
-            let all: Vec<&str> = [program].into_iter().chain(words.iter().copied()).collect();
-            run("pkexec", &all).map(drop)
-        }
-        Ok(_) => Ok(()),
-    }
-}
-
-/// In English, as the answer is read here. Nobody can be asked for a password on the way.
-fn run(program: &str, words: &[&str]) -> Result<String, Why> {
-    // Those for the administrator are not everywhere where programs are looked for.
-    let places = format!("{}:/usr/sbin:/sbin", std::env::var("PATH").unwrap_or_default());
-    let ran = Command::new(program).args(words).env("LC_ALL", "C").env("PATH", places).stdin(Stdio::null()).output();
-    let ran = ran.map_err(|error| match error.kind() {
-        ErrorKind::NotFound => Why::Missing,
-        _ => Why::Other(error.to_string()),
-    })?;
-    if ran.status.success() {
-        return Ok(String::from_utf8_lossy(&ran.stdout).into_owned());
-    }
-    let text = clean(String::from_utf8_lossy(&ran.stderr).trim());
-    Err(match ran.status.code() {
-        // Somebody has said no, or may not.
-        Some(126 | 127) if program == "pkexec" => Why::NotAllowed,
-        _ if text.contains("not running") || text.contains("Bad file descriptor") || text.contains("refused") => {
-            Why::Missing
-        }
-        _ => Why::Other(text),
-    })
 }
 
 #[cfg(test)]

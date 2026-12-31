@@ -30,7 +30,7 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
 it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `access`, `display`, `sound`,
-`mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `printers`, `power`, `programs`, `startup`, `people`, `time`, `language`, `storage`
+`mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `printers`, `power`, `programs`, `startup`, `people`, `privacy`, `time`, `language`, `storage`
 and `about`.
 
 ## Programs

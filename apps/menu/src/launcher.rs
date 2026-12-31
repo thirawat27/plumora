@@ -83,6 +83,8 @@ impl Launcher {
     }
 
     fn show(&mut self, screen: String) {
+        // Somebody may have had it forgotten.
+        self.used = Used::of_session();
         self.open = Some(Open { screen, disk: disk::read(), ..Open::default() });
     }
 

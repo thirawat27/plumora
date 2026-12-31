@@ -1834,3 +1834,45 @@ msgstr "العنوان"
 
 msgid "Its name or number in the network, such as 192.168.1.9"
 msgstr "اسمها أو رقمها في الشبكة مثل 192.168.1.9"
+
+msgid "Privacy and security"
+msgstr "الخصوصية والأمان"
+
+msgid "Security"
+msgstr "الأمان"
+
+msgid "Firewall"
+msgstr "جدار الحماية"
+
+msgid "Last files"
+msgstr "آخر الملفات"
+
+msgid "Last programs"
+msgstr "آخر البرامج"
+
+msgid "What the computer remembers"
+msgstr "ما يتذكره الحاسوب"
+
+msgid "Those that programs have opened"
+msgstr "الملفات التي فتحتها البرامج"
+
+msgid "Those from the start menu"
+msgstr "البرامج التي فُتحت من قائمة البدء"
+
+msgid "There is nothing"
+msgstr "لا يوجد شيء"
+
+msgid "Forget them"
+msgstr "نسيانها"
+
+msgid "There is no firewall. Install firewalld or ufw to have one."
+msgstr "لا يوجد جدار حماية. ثبّت firewalld أو ufw للحصول على واحد."
+
+msgid "Its service has to be started and ended by hand here"
+msgstr "يجب تشغيل خدمته وإيقافها يدويًا هنا"
+
+msgid "Others in the network only reach what is allowed"
+msgstr "لا يصل الآخرون في الشبكة إلا إلى المسموح به"
+
+msgid "Others in the network can reach every open program"
+msgstr "يمكن للآخرين في الشبكة الوصول إلى كل برنامج مفتوح"

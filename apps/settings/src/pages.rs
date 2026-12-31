@@ -13,6 +13,7 @@ mod people;
 mod personalize;
 mod power;
 mod printers;
+mod privacy;
 mod programs;
 mod shortcuts;
 mod sound;
@@ -43,7 +44,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 20] = [
+pub static PAGES: [Page; 21] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -171,6 +172,14 @@ pub static PAGES: [Page; 20] = [
         icon: picture!("icons", "users"),
         finds: people::FINDS,
         draw: people::draw,
+    },
+    Page {
+        name: "privacy",
+        title: to_say("Privacy and security"),
+        group: SYSTEM,
+        icon: picture!("icons", "security"),
+        finds: privacy::FINDS,
+        draw: privacy::draw,
     },
     Page {
         name: "time",

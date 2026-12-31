@@ -19,7 +19,7 @@ pub use changes::Changes;
 pub use choose::choose;
 pub use exec::Target;
 pub use files::text_of;
-pub use folders::Folders;
+pub use folders::{Folders, home};
 pub use icons::Icons;
 pub use icons::themes;
 pub use program::{Action, Program, installed};

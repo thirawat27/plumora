@@ -9,6 +9,7 @@ use plumora_look::{Desktop, layout};
 
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
+use crate::firewall::Firewall;
 use crate::people::{Form, Person};
 use crate::printers::Printers;
 use crate::service::Service;
@@ -63,6 +64,7 @@ pub struct Computer {
     pub zones: Option<Vec<String>>,
     pub people: Option<Service<Vec<Person>>>,
     pub form: Option<Form>,
+    pub firewall: Option<Service<Firewall>>,
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
     pub new_printer: Option<[String; 2]>,
