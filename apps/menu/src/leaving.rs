@@ -109,12 +109,17 @@ impl Leaving {
         match step {
             None => {}
             Some(Step::Close(windows)) => windows.into_iter().for_each(|window| desktop.wish(window, Wish::Close)),
-            Some(Step::Go { leave: Leave::LogOut, .. }) => {
-                let asked = own_session()
-                    .and_then(|place| ask_session(&place, SessionAct::End).map_err(|error| error.to_string()));
-                if let Err(error) = asked {
-                    plumora_base::complain!("plumora-menu: the session does not end: {error}");
-                    self.fail(NotLeft { leave: Leave::LogOut, why: WhyNot::Other }, desktop);
+            Some(Step::Go { leave, .. }) if leave.is_of_session() => {
+                let act = if leave == Leave::Lock { SessionAct::Lock { away: false } } else { SessionAct::End };
+                let asked = own_session().and_then(|place| ask_session(&place, act).map_err(|error| error.to_string()));
+                match asked {
+                    // Nobody wants to see it when the screens are open again.
+                    Ok(()) if leave == Leave::Lock => self.close(),
+                    Ok(()) => {}
+                    Err(error) => {
+                        plumora_base::complain!("plumora-menu: {leave:?} is not possible: {error}");
+                        self.fail(NotLeft { leave, why: WhyNot::Other }, desktop);
+                    }
                 }
             }
             Some(Step::Go { leave, anyway }) => {

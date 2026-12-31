@@ -38,7 +38,14 @@ pub struct Kind {
     pub picture: Picture,
 }
 
-pub const KINDS: [Kind; 5] = [
+pub const KINDS: [Kind; 6] = [
+    Kind {
+        leave: Leave::Lock,
+        name: to_say("Lock"),
+        about: to_say("Everything stays open, and nobody sees it without your password."),
+        words: to_say("lock screen away"),
+        picture: picture!("states", "lock-screen"),
+    },
     Kind {
         leave: Leave::Sleep,
         name: to_say("Sleep"),
@@ -77,7 +84,7 @@ pub const KINDS: [Kind; 5] = [
 ];
 
 fn kind(leave: Leave) -> &'static Kind {
-    KINDS.iter().find(|kind| kind.leave == leave).unwrap_or(&KINDS[2])
+    KINDS.iter().find(|kind| kind.leave == leave).unwrap_or(&KINDS[0])
 }
 
 /// How many stand beside each other on a panel of this width.
@@ -200,6 +207,7 @@ impl<'a, 'b> Sheet<'a, 'b> {
                 self.sign(failed.leave);
                 let title = match failed.leave {
                     Leave::Sleep | Leave::Hibernate => words.say("The computer does not go to sleep"),
+                    Leave::Lock => words.say("The screens are not locked"),
                     Leave::LogOut => words.say("You are still logged in"),
                     Leave::Restart | Leave::Off => words.say("The computer stays on"),
                 };

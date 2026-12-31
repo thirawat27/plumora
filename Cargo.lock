@@ -2311,6 +2311,9 @@ dependencies = [
 [[package]]
 name = "plumora-base"
 version = "1.0.0-alpha.0"
+dependencies = [
+ "rustix 1.1.7",
+]
 
 [[package]]
 name = "plumora-bluetooth"
@@ -2377,7 +2380,6 @@ dependencies = [
  "jiff",
  "plumora-base",
  "plumora-look",
- "resvg",
 ]
 
 [[package]]
@@ -2405,6 +2407,7 @@ dependencies = [
  "plumora-base",
  "plumora-bus",
  "plumora-link",
+ "serde",
  "zbus",
 ]
 
@@ -2415,6 +2418,20 @@ dependencies = [
  "plumora-base",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "plumora-lock"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "libc",
+ "plumora-base",
+ "plumora-look",
+ "rustix 1.1.7",
+ "serde",
+ "serde_json",
+ "zbus",
 ]
 
 [[package]]

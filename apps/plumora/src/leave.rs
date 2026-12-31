@@ -7,7 +7,8 @@ use plumora_link::{Act, Leave, LeaveAct, SessionAct, State, Talk, Topic, ask_ses
 use crate::daemon::talk;
 use crate::failure::Failure;
 
-const HOW: [(&str, Leave); 5] = [
+const HOW: [(&str, Leave); 6] = [
+    ("lock", Leave::Lock),
     ("log-out", Leave::LogOut),
     ("off", Leave::Off),
     ("restart", Leave::Restart),
@@ -26,7 +27,7 @@ pub fn begin(how: Option<&str>) -> Result<(), Failure> {
     };
     let mut talk = talk()?;
     if let (Some(leave), Some(how)) = (leave, how)
-        && leave != Leave::LogOut
+        && !leave.is_of_session()
         && !can(&mut talk, leave)?
     {
         return Err(Failure::Failed(format!("this computer does not let you do that: {how}")));
@@ -36,7 +37,7 @@ pub fn begin(how: Option<&str>) -> Result<(), Failure> {
 
 fn known(how: &str) -> Result<Leave, Failure> {
     let known = HOW.iter().find(|(name, _)| *name == how).map(|(_, leave)| *leave);
-    known.ok_or_else(|| Failure::Asked("one can leave with log-out, off, restart, sleep or hibernate".into()))
+    known.ok_or_else(|| Failure::Asked("one can leave with lock, log-out, off, restart, sleep or hibernate".into()))
 }
 
 fn can(talk: &mut Talk, leave: Leave) -> Result<bool, Failure> {
@@ -57,7 +58,15 @@ fn can(talk: &mut Talk, leave: Leave) -> Result<bool, Failure> {
 
 /// The session does it, because the daemon starts anew as well, and may be what is broken.
 pub fn restart() -> Result<(), Failure> {
+    ask(SessionAct::Restart, "no session of Plumora answers")
+}
+
+/// They are locked when this returns.
+pub fn lock(away: bool) -> Result<(), Failure> {
+    ask(SessionAct::Lock { away }, "the screens are not locked")
+}
+
+fn ask(act: SessionAct, else_: &str) -> Result<(), Failure> {
     let place = plumora_link::own_session().map_err(Failure::Failed)?;
-    ask_session(&place, SessionAct::Restart)
-        .map_err(|error| Failure::Failed(format!("no session of Plumora answers: {error}")))
+    ask_session(&place, act).map_err(|error| Failure::Failed(format!("{else_}: {error}")))
 }

@@ -2326,3 +2326,81 @@ msgstr "اسم المجموعة، ثم Enter"
 
 msgid "Open what belongs together, press Super+Tab and keep it as a set."
 msgstr "افتح ما تستخدمه معًا، ثم اضغط Super+Tab واحفظه كمجموعة."
+
+msgid "This computer cannot check a password now."
+msgstr "لا يمكن لهذا الحاسوب التحقق من كلمة المرور الآن."
+
+msgid "Press a key to go on."
+msgstr "اضغط أي مفتاح للمتابعة."
+
+msgid "Caps Lock is on."
+msgstr "مفتاح Caps Lock مفعّل."
+
+msgid "1 new notification"
+msgstr "إشعار جديد واحد"
+
+msgid "{count} new notifications"
+msgstr "الإشعارات الجديدة: {count}"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "يبقى كل شيء مفتوحًا، ولا يراه أحد دون كلمة مرورك."
+
+msgid "lock screen away"
+msgstr "قفل الشاشة بعيد"
+
+msgid "The screens are not locked"
+msgstr "الشاشات غير مقفلة"
+
+msgid "Lock the screens after"
+msgstr "قفل الشاشات بعد"
+
+msgid "lock screen password away minutes"
+msgstr "قفل الشاشة كلمة المرور بعيد دقائق"
+
+msgid "Without a password for"
+msgstr "دون كلمة مرور لمدة"
+
+msgid "lock screen seconds"
+msgstr "قفل الشاشة ثوان"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "قفل الشاشات قبل سكون الحاسوب"
+
+msgid "lock screen password"
+msgstr "قفل الشاشة كلمة المرور"
+
+msgid "New notifications on locked screens"
+msgstr "الإشعارات الجديدة على الشاشات المقفلة"
+
+msgid "lock screen messages"
+msgstr "قفل الشاشة رسائل"
+
+msgid "Screens off after"
+msgstr "إطفاء الشاشات بعد"
+
+msgid "display blank energy minutes"
+msgstr "عرض إطفاء طاقة دقائق"
+
+msgid "Lock the screens"
+msgstr "قفل الشاشات"
+
+msgid "min"
+msgstr "دقيقة"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "عندما لا يستخدم أحد الحاسوب. 0 يعني أبدًا"
+
+msgid "Locked screens"
+msgstr "الشاشات المقفلة"
+
+msgid "A key is enough so long"
+msgstr "يكفي ضغط مفتاح خلالها"
+
+msgid "With their text"
+msgstr "مع نصها"
+
+msgid "How many"
+msgstr "عددها"
+
+msgid "None"
+msgstr "لا شيء"

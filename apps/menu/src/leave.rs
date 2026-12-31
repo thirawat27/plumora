@@ -53,9 +53,9 @@ pub enum Does {
 
 /// In the order in which they stand beside each other: the first one harms nothing.
 pub fn choices(ways: &Ways) -> Vec<Leave> {
-    [Leave::Sleep, Leave::Hibernate, Leave::LogOut, Leave::Restart, Leave::Off]
+    [Leave::Lock, Leave::Sleep, Leave::Hibernate, Leave::LogOut, Leave::Restart, Leave::Off]
         .into_iter()
-        .filter(|leave| *leave == Leave::LogOut || way(ways, *leave).is_some())
+        .filter(|leave| leave.is_of_session() || way(ways, *leave).is_some())
         .collect()
 }
 
@@ -73,12 +73,12 @@ impl Stage {
         windows: &[Window],
         now: Instant,
     ) -> Option<Step> {
-        if leave != Leave::LogOut && !is_known {
+        if !leave.is_of_session() && !is_known {
             *self = Self::Looks(leave, now);
             return None;
         }
         let blocks: Vec<Block> = ways.blocks.iter().filter(|block| block.is_against(leave)).cloned().collect();
-        if leave != Leave::LogOut && way(ways, leave).is_none() {
+        if !leave.is_of_session() && way(ways, leave).is_none() {
             *self = Self::Failed(NotLeft { leave, why: WhyNot::Unable });
             return None;
         }
@@ -179,8 +179,8 @@ mod tests {
 
     #[test]
     fn one_can_always_log_out() {
-        assert_eq!(choices(&Ways::default()), [Leave::LogOut]);
-        assert_eq!(choices(&ways()), [Leave::Sleep, Leave::LogOut, Leave::Restart, Leave::Off]);
+        assert_eq!(choices(&Ways::default()), [Leave::Lock, Leave::LogOut]);
+        assert_eq!(choices(&ways()), [Leave::Lock, Leave::Sleep, Leave::LogOut, Leave::Restart, Leave::Off]);
     }
 
     #[test]

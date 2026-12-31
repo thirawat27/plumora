@@ -2,11 +2,11 @@
 
 use alovira::{Progress, Ui};
 use plumora_look::link::{Act, Battery, Flow, Plan, PowerAct, Thing};
-use plumora_look::settings::BAR_PERCENT;
+use plumora_look::settings::{BAR_PERCENT, SCREENS_OFF};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{amount, card, missing, one_of, percent, row, slider, switch};
+use crate::rows::{amount, card, missing, number, one_of, percent, row, slider, switch};
 
 const PLAN: &str = to_say("Energy mode");
 const BATTERY: &str = to_say("Battery");
@@ -14,7 +14,9 @@ const PERCENT: &str = to_say("Battery in percent");
 const KEYS: &str = to_say("Light of the keyboard");
 const THINGS: &str = to_say("Batteries of other devices");
 
-pub const FINDS: &[&str] = &[PLAN, BATTERY, PERCENT, KEYS, THINGS];
+const SCREENS: &str = to_say("Screens off after");
+
+pub const FINDS: &[&str] = &[PLAN, SCREENS, BATTERY, PERCENT, KEYS, THINGS];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let power = here.computer.power.clone().unwrap_or_default();
@@ -25,6 +27,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             switch(ui, here, PERCENT, to_say("Beside its sign on the bar"), &BAR_PERCENT);
         });
     }
+    let minutes = format!(" {}", here.say("min"));
+    card(ui, here, |ui, here| {
+        number(ui, here, SCREENS, to_say("When nobody uses the computer. 0 is never"), &SCREENS_OFF, &minutes);
+    });
     if power.plans.is_empty() {
         let text = here.say("The energy mode cannot be chosen on this computer. It needs power-profiles-daemon.");
         missing(ui, here, &text);

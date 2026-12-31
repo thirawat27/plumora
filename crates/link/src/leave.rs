@@ -5,6 +5,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Leave {
+    /// Nobody sees or uses anything until somebody has shown who they are.
+    Lock,
     Sleep,
     /// What is open goes to the disk, and the computer off.
     Hibernate,
@@ -14,6 +16,11 @@ pub enum Leave {
 }
 
 impl Leave {
+    /// Whether the session does it, so that it needs nothing of the computer.
+    pub const fn is_of_session(self) -> bool {
+        matches!(self, Self::Lock | Self::LogOut)
+    }
+
     /// Whether all programs end with it.
     pub const fn ends_programs(self) -> bool {
         matches!(self, Self::LogOut | Self::Restart | Self::Off)
@@ -25,7 +32,7 @@ impl Leave {
 pub struct Ways {
     /// The number of the last [`LeaveAct::Look`] that this answers, or 0.
     pub look: u32,
-    /// What the computer can do. Logging out is not among them, because it needs nobody.
+    /// What the computer can do. What is of the session is not among them.
     pub all: Vec<WayOut>,
     /// Who does not want it.
     pub blocks: Vec<Block>,
@@ -54,7 +61,7 @@ impl Block {
         match leave {
             Leave::Sleep | Leave::Hibernate => self.sleep,
             Leave::Restart | Leave::Off => self.off,
-            Leave::LogOut => false,
+            Leave::Lock | Leave::LogOut => false,
         }
     }
 }
@@ -91,6 +98,9 @@ pub enum LeaveAct {
 pub enum SessionAct {
     /// Ends the session, and with it all windows.
     End,
+    /// Locks the screens. The answer comes when nobody sees anything else any more. `away` is when nobody was there: then
+    /// whoever comes back soon may need no password.
+    Lock { away: bool },
     /// Starts all parts of the desktop anew. The window manager goes on, and with it all windows.
     Restart,
 }

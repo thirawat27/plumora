@@ -162,6 +162,52 @@ fn a_bar_that_crashes_comes_back() {
     );
 }
 
+#[test]
+fn the_screens_are_locked_until_the_lock_itself_opens_them() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("locks", manager);
+    // It is killed once, then breaks, and at last somebody has shown who they are.
+    let lock = "echo \"start $* $WAYLAND_SOCKET\" >> \"$0.did\"; [ -S /dev/stdin ] || exit 9; echo locked; \
+                case $(wc -l < \"$0.did\") in 1) kill -9 $$;; 2) exit 4;; esac; \
+                until [ -e \"$0.opens\" ]; do sleep 0.02; done";
+    write_program(&folder.0.join("plumora-lock"), lock);
+    let did = || fs::read_to_string(folder.0.join("plumora-lock.did")).unwrap_or_default();
+    let mut child = folder.session().spawn().unwrap();
+    ask(&folder, SessionAct::Lock { away: true });
+    assert!((0..1000).any(|_| did().lines().count() == 3 || {
+        std::thread::sleep(Duration::from_millis(10));
+        false
+    }));
+    // Whoever has ended it does not come in without a password, and nobody locks twice.
+    ask(&folder, SessionAct::Lock { away: true });
+    assert_eq!(did(), "start --away 0\nstart  0\nstart  0\n");
+    fs::write(folder.0.join("plumora-lock.opens"), "").unwrap();
+    std::thread::sleep(Duration::from_millis(200));
+    ask(&folder, SessionAct::Lock { away: false });
+    assert!(did().lines().count() == 4, "it can be locked again");
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn nothing_is_locked_that_nobody_could_open() {
+    let manager = "trap 'exit 0' TERM; printf 'wayland-7\\n\\n'; exec >&-; while :; do sleep 0.05; done";
+    let folder = Folder::new("unable", manager);
+    write_program(&folder.0.join("plumora-lock"), "echo start >> \"$0.did\"; exit 4");
+    let mut child = folder.session().spawn().unwrap();
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    assert!((0..500).any(|_| socket.exists() || {
+        std::thread::sleep(Duration::from_millis(10));
+        false
+    }));
+    let refused = ask_session(&socket, SessionAct::Lock { away: false }).unwrap_err().to_string();
+    assert!(refused.contains("no PAM"), "{refused}");
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(fs::read_to_string(folder.0.join("plumora-lock.did")).unwrap(), "start\n");
+    ask(&folder, SessionAct::End);
+    assert!(child.wait().unwrap().success());
+}
+
 /// Says it as `plumora` does, as soon as there is somebody to hear it.
 fn ask(folder: &Folder, act: SessionAct) {
     let socket = folder.0.join("run/plumora/wayland-7.session");

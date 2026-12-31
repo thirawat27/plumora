@@ -2326,3 +2326,81 @@ msgstr "ชื่อชุด แล้วกด Enter"
 
 msgid "Open what belongs together, press Super+Tab and keep it as a set."
 msgstr "เปิดโปรแกรมที่ใช้ด้วยกัน กด Super+Tab แล้วเก็บเป็นชุด"
+
+msgid "This computer cannot check a password now."
+msgstr "ตอนนี้เครื่องนี้ตรวจรหัสผ่านไม่ได้"
+
+msgid "Press a key to go on."
+msgstr "กดปุ่มใดก็ได้เพื่อไปต่อ"
+
+msgid "Caps Lock is on."
+msgstr "Caps Lock เปิดอยู่"
+
+msgid "1 new notification"
+msgstr "การแจ้งเตือนใหม่ 1 รายการ"
+
+msgid "{count} new notifications"
+msgstr "การแจ้งเตือนใหม่ {count} รายการ"
+
+msgid "Everything stays open, and nobody sees it without your password."
+msgstr "ทุกอย่างยังเปิดอยู่ และไม่มีใครเห็นถ้าไม่มีรหัสผ่านของคุณ"
+
+msgid "lock screen away"
+msgstr "ล็อกหน้าจอ ไม่อยู่"
+
+msgid "The screens are not locked"
+msgstr "หน้าจอไม่ได้ล็อก"
+
+msgid "Lock the screens after"
+msgstr "ล็อกหน้าจอหลังจาก"
+
+msgid "lock screen password away minutes"
+msgstr "ล็อกหน้าจอ รหัสผ่าน ไม่อยู่ นาที"
+
+msgid "Without a password for"
+msgstr "ไม่ต้องใช้รหัสผ่านภายใน"
+
+msgid "lock screen seconds"
+msgstr "ล็อกหน้าจอ วินาที"
+
+msgid "Lock the screens before the computer sleeps"
+msgstr "ล็อกหน้าจอก่อนเครื่องพัก"
+
+msgid "lock screen password"
+msgstr "ล็อกหน้าจอ รหัสผ่าน"
+
+msgid "New notifications on locked screens"
+msgstr "การแจ้งเตือนใหม่บนหน้าจอที่ล็อก"
+
+msgid "lock screen messages"
+msgstr "ล็อกหน้าจอ ข้อความ"
+
+msgid "Screens off after"
+msgstr "ปิดหน้าจอหลังจาก"
+
+msgid "display blank energy minutes"
+msgstr "จอ ดับ พลังงาน นาที"
+
+msgid "Lock the screens"
+msgstr "ล็อกหน้าจอ"
+
+msgid "min"
+msgstr "นาที"
+
+msgid "When nobody uses the computer. 0 is never"
+msgstr "เมื่อไม่มีใครใช้เครื่อง 0 คือไม่ทำ"
+
+msgid "Locked screens"
+msgstr "หน้าจอล็อก"
+
+msgid "A key is enough so long"
+msgstr "ระหว่างนี้แค่กดปุ่มก็พอ"
+
+msgid "With their text"
+msgstr "พร้อมข้อความ"
+
+msgid "How many"
+msgstr "จำนวน"
+
+msgid "None"
+msgstr "ไม่บอก"

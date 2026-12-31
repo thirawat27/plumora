@@ -9,6 +9,7 @@ mod ways;
 
 use std::process::{self, ExitCode};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::{io, thread};
 
 use clips::Clips;
@@ -17,14 +18,14 @@ use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 
-use plumora_leave::Leaving;
-use plumora_link::{Act, NoticeAct, State};
+use plumora_leave::{Leaving, Reason};
+use plumora_link::{Act, NoticeAct, SessionAct, State, ask_session};
 use plumora_network::Network;
 use plumora_notices::Notices;
 use plumora_player::Player;
 use plumora_power::Power;
 use plumora_screen::Screen;
-use plumora_settings::{CLIPS, Settings};
+use plumora_settings::{CLIPS, LOCK_SLEEP, Settings};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 use timers::Timers;
@@ -60,8 +61,10 @@ fn run() -> Result<(), String> {
     let notices = Arc::new(Notices::start(None, Box::new(clock), tell()));
     // Beside the socket, which is in the memory of the computer too.
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
-    let own = (Arc::clone(&notices), Arc::clone(&clips));
+    let sleep_locks = Arc::new(AtomicBool::new(true));
+    let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
     let follow = move |settings: &Settings| {
+        own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
         own.0.set_ways(ways::ways(settings));
         own.1.set_most(settings.get(&CLIPS) as usize);
     };
@@ -74,6 +77,17 @@ fn run() -> Result<(), String> {
     let player = Player::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
     let leaving = Leaving::start(None, tell());
+    let knows = Arc::clone(&sleep_locks);
+    plumora_leave::guard(None, move |why| {
+        if why == Reason::Asked || knows.load(Ordering::Relaxed) {
+            let locked = plumora_link::own_session().and_then(|place| {
+                ask_session(&place, SessionAct::Lock { away: false }).map_err(|error| error.to_string())
+            });
+            if let Err(error) = locked {
+                complain!("plumora-daemon: the screens are not locked: {error}");
+            }
+        }
+    });
     let by = Arc::clone(&notices);
     let ring = move |title, text| {
         if let Err(why) = by.act(NoticeAct::Show { title, text, is_urgent: true, icon: "timer".into() }) {

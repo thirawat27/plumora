@@ -52,7 +52,8 @@ plumora <command>
   next, back               goes to what is played after it, or before it
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
-  leave <how>              begins with it at once: log-out, off, restart, sleep or hibernate
+  leave <how>              begins with it at once: lock, log-out, off, restart, sleep or hibernate
+  lock                     locks the screens until you have shown who you are
   restart                  starts the desktop anew. Your windows stay as they are
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
@@ -121,6 +122,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["check"] => setting::check(&mut out)?,
         ["leave"] => leave::begin(None)?,
         ["leave", how] => leave::begin(Some(how))?,
+        ["lock"] => leave::lock(false)?,
+        // For when nobody was there. Whoever comes back soon may need no password.
+        ["lock", "--away"] => leave::lock(true)?,
         ["restart"] => leave::restart()?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,

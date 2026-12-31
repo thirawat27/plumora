@@ -2,7 +2,7 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Corners, Icon, Motion, Rect, Ui, icons};
-use plumora_look::link::{Act, Bluetooth, BluetoothAct, Network, NetworkAct, NoticeStand, Radio, Trouble, Way};
+use plumora_look::link::{Act, Bluetooth, BluetoothAct, Leave, Network, NetworkAct, NoticeStand, Radio, Trouble, Way};
 use plumora_look::settings::{DARK, QUIET};
 use plumora_look::words::to_say;
 use plumora_look::{button, ground};
@@ -68,6 +68,14 @@ impl Known<'_> {
             does: set(DARK.name, !is_dark),
             page: None,
         });
+        all.push(Tile {
+            icon: icons::LOCK,
+            name: here.say("Lock"),
+            note: String::new(),
+            is_on: None,
+            does: Some(Act::Leave(Some(Leave::Lock))),
+            page: None,
+        });
         all
     }
 
@@ -115,7 +123,10 @@ impl Tile {
         }
         if response.clicked && !here.is_done {
             match (self.does, self.page) {
-                (Some(act), _) => here.act(act),
+                (Some(act), _) => {
+                    here.is_done = matches!(act, Act::Leave(_));
+                    here.act(act);
+                }
                 (None, Some(page)) => here.open_settings(page),
                 (None, None) => {}
             }

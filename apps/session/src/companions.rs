@@ -24,7 +24,7 @@ const SETTLED: Duration = Duration::from_secs(2);
 pub struct Companions(Vec<Arc<Kept>>);
 
 /// `surroundings` is what they find the window manager with.
-pub fn start(surroundings: &[(&'static str, String)], door: Door) -> Companions {
+pub fn start(surroundings: &[(&'static str, String)], door: &Arc<Door>) -> Companions {
     let mut all = Vec::new();
     let mut daemon = Command::new(place_of(DAEMON));
     daemon.arg("--with-input").env_remove("DISPLAY").envs(surroundings.iter().cloned());
@@ -37,12 +37,11 @@ pub fn start(surroundings: &[(&'static str, String)], door: Door) -> Companions 
             complain!("plumora-session: the programs of the login do not start: {error}");
         }
     });
-    let door = Arc::new(door);
     for name in SHOWN {
         let mut command = Command::new(place_of(name));
         // The connection is its input.
         command.env_remove("DISPLAY").envs(surroundings.iter().cloned()).env("WAYLAND_SOCKET", "0");
-        let door = Arc::clone(&door);
+        let door = Arc::clone(door);
         all.push(Kept::start(name, move || {
             let child = command.stdin(door.connect()?).spawn()?;
             // Else the window manager would never hear that it has gone.

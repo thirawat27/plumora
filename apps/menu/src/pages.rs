@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 83] = [
+pub const THINGS: [Thing; 88] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -158,6 +158,16 @@ pub const THINGS: [Thing; 83] = [
     thing("", "privacy", to_say("Firewall"), to_say("security network protection")),
     thing("", "privacy", to_say("What the computer remembers"), to_say("history recent files clear")),
     thing("clipboard.most", "privacy", to_say("What you have copied"), to_say("clipboard history paste")),
+    thing("lock.after", "privacy", to_say("Lock the screens after"), to_say("lock screen password away minutes")),
+    thing("lock.grace", "privacy", to_say("Without a password for"), to_say("lock screen seconds")),
+    thing(
+        "lock.sleep",
+        "privacy",
+        to_say("Lock the screens before the computer sleeps"),
+        to_say("lock screen password"),
+    ),
+    thing("lock.notices", "privacy", to_say("New notifications on locked screens"), to_say("lock screen messages")),
+    thing("power.screens_off", "power", to_say("Screens off after"), to_say("display blank energy minutes")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 

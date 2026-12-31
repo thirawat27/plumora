@@ -7,12 +7,12 @@ use alovira::{Ui, Widgets};
 use plumora_base::complain;
 use plumora_look::link::{Act, ClipAct};
 use plumora_look::programs::home;
-use plumora_look::settings::CLIPS;
+use plumora_look::settings::{CLIPS, LOCK_AFTER, LOCK_GRACE, LOCK_NOTICES, LOCK_SLEEP};
 use plumora_look::words::to_say;
 
 use crate::firewall::{Kind, read, set};
 use crate::here::Here;
-use crate::rows::{card, failed, missing, number, row, toggle};
+use crate::rows::{card, choice, failed, missing, number, row, switch, toggle};
 use crate::service::{Service, Why};
 
 const FIREWALL: &str = to_say("Firewall");
@@ -21,9 +21,15 @@ const COPIED: &str = to_say("What you have copied");
 const MOST: &str = to_say("How many copied things are kept");
 const PROGRAMS: &str = to_say("Last programs");
 
-pub const FINDS: &[&str] = &[FIREWALL, FILES, PROGRAMS, COPIED, MOST, to_say("Security")];
+const AFTER: &str = to_say("Lock the screens after");
+const GRACE: &str = to_say("Without a password for");
+const SLEEP: &str = to_say("Lock the screens before the computer sleeps");
+const NEWS: &str = to_say("New notifications on locked screens");
+
+pub const FINDS: &[&str] = &[AFTER, GRACE, SLEEP, NEWS, FIREWALL, FILES, PROGRAMS, COPIED, MOST, to_say("Security")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
+    lock(ui, here);
     firewall(ui, here);
     let heading = here.say("What the computer remembers");
     here.heading(ui, &heading);
@@ -55,6 +61,20 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             }
         });
         number(ui, here, MOST, "", &CLIPS, "");
+    });
+}
+
+fn lock(ui: &mut Ui, here: &mut Here) {
+    let heading = here.say("Locked screens");
+    here.heading(ui, &heading);
+    let minutes = format!(" {}", here.say("min"));
+    card(ui, here, |ui, here| {
+        number(ui, here, AFTER, to_say("When nobody uses the computer. 0 is never"), &LOCK_AFTER, &minutes);
+        if here.desktop.settings.get(&LOCK_AFTER) > 0 {
+            number(ui, here, GRACE, to_say("A key is enough so long"), &LOCK_GRACE, " s");
+        }
+        switch(ui, here, SLEEP, "", &LOCK_SLEEP);
+        choice(ui, here, NEWS, &LOCK_NOTICES, &[to_say("How many"), to_say("None"), to_say("With their text")]);
     });
 }
 

@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
 use crate::file::Settings;
+use crate::lock::{LOCK_AFTER, SCREENS_OFF};
 use crate::manager::*;
 use crate::setting::Named;
 use crate::table::STILL;
@@ -42,11 +43,12 @@ static SAME: [(&dyn Named, &str); 27] = [
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too, which closes with the
 /// key that opens it.
-const OF_OURS: [(&str, &str); 11] = [
+const OF_OURS: [(&str, &str); 12] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
     ("key ctrl+alt+delete", "ask leave"),
+    ("key super+l", "run plumora lock"),
     ("key super+tab", "ask overview"),
     ("swipe 3 up", "ask overview open"),
     ("swipe 3 down", "ask overview close"),
@@ -66,6 +68,12 @@ fn text(settings: &Settings, own: &str) -> String {
     let mut text = String::from("# Written by Plumora from its settings. A change in here does not stay.\n");
     for (what, does) in OF_OURS {
         text.push_str(&format!("{what} = {does}\n"));
+    }
+    for (setting, does) in [(&LOCK_AFTER, "run plumora lock --away"), (&SCREENS_OFF, "screens off")] {
+        let minutes = settings.get(setting);
+        if minutes > 0 {
+            text.push_str(&format!("away {minutes} minutes = {does}\n"));
+        }
     }
     text.push_str(own);
     text.push('\n');
@@ -188,6 +196,7 @@ mod tests {
         let text = text(&settings, "gap = 3");
         let lines: Vec<&str> = text.lines().skip_while(|line| *line != "gap = 3").skip(1).collect();
         assert!(text.contains("\nkey alt+f2 = ask run\n"));
+        assert!(text.contains("\naway 10 minutes = run plumora lock --away\naway 15 minutes = screens off\n"));
         assert_eq!(
             lines,
             [
@@ -207,6 +216,14 @@ mod tests {
                 "keyboard options = caps:escape",
             ]
         );
+    }
+
+    #[test]
+    fn nothing_happens_when_nobody_is_there_if_somebody_wants_that() {
+        let mut settings = Settings::default();
+        settings.set_typed("lock.after", "0").unwrap();
+        settings.set_typed("power.screens_off", "0").unwrap();
+        assert!(!text(&settings, "").contains("away"));
     }
 
     #[test]

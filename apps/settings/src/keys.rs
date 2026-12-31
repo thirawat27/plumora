@@ -64,6 +64,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("alt+f2", "ask run", to_say("Run a command")),
     usual("super+v", "ask clips", to_say("What you have copied")),
     usual("super+.", "ask emoji", to_say("Emoji")),
+    usual("super+l", "run plumora lock", to_say("Lock the screens")),
     usual("ctrl+alt+delete", "ask leave", to_say("Log out or shut down")),
     usual("super+a", PANEL, to_say("Control panel")),
 ];

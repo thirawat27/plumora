@@ -6,22 +6,25 @@ mod companions;
 mod door;
 mod kept;
 mod language;
+mod locker;
 mod own_place;
 mod surroundings;
 mod window_manager;
 
 use std::process::ExitCode;
+use std::sync::Arc;
 
 use plumora_base::complain;
 
 use door::Door;
+use locker::Locker;
 
 const HELP: &str = "\
 plumora-session
 
 Starts the desktop Plumora on the console on which it runs. A login screen lists it as Plumora.
 
-While it runs, `plumora leave` and `plumora restart` tell it what to do.
+While it runs, `plumora leave`, `plumora lock` and `plumora restart` tell it what to do.
 
   --help      shows this
   --version   shows the version";
@@ -62,8 +65,10 @@ fn run() -> Result<(), String> {
     surroundings::tell(&surroundings);
     // This is not for the services of the person, which may outlive the session.
     surroundings.extend(own_place::data());
-    let companions = companions::start(&surroundings, door);
-    let asked = asked::listen(&manager.places().wayland, companions, manager.end());
+    let door = Arc::new(door);
+    let companions = companions::start(&surroundings, &door);
+    let locker = Locker::new(&surroundings, door);
+    let asked = asked::listen(&manager.places().wayland, companions, locker, manager.end());
     let ended = manager.wait();
     drop(asked);
     surroundings::forget();
