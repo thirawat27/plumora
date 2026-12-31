@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-look="light" data-accent="purple" data-edge="bottom">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumora: a Linux desktop, arranged by you</title>
+<meta name="description" content="Plumora is a desktop for Linux. Put the bar at any edge, let windows share the screen, and set up the whole computer in one window. Version 1.0.0 is being written.">
+<meta property="og:title" content="Plumora">
+<meta property="og:description" content="A Linux desktop, arranged by you. เดสก์ท็อป Linux ที่คุณจัดเอง">
+<meta property="og:image" content="https://thirawat27.github.io/plumora/pictures/settings-dark.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before anything is drawn: what was chosen at the last visit, or else English and the look of the computer.
+  (function (root) {
+    var kept = function (name) { try { return localStorage.getItem("plumora-" + name); } catch (error) { return null; } };
+    root.lang = kept("lang") || (/^th/.test(navigator.language) ? "th" : "en");
+    root.dataset.look = kept("look") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.accent = kept("accent") || "purple";
+    root.dataset.edge = kept("edge") || "bottom";
+  })(document.documentElement);
+</script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<header id="top">
+  <div class="hello">
+    <h1><span lang="en">A Linux desktop, arranged by&nbsp;you</span><span lang="th">เดสก์ท็อป Linux <span class="word">ที่คุณจัดเอง</span></span></h1>
+    <p lang="en">Put the bar at any edge, let windows share the screen, and pick the color of everything. The window &ldquo;Personalize&rdquo; on this page works: try it.</p>
+    <p lang="th">วางแถบไว้ขอบไหนก็ได้ ให้หน้าต่างแบ่งจอกันเอง และเลือกสีของทั้งระบบ หน้าต่าง &ldquo;ปรับแต่ง&rdquo; ในหน้านี้ใช้ได้จริง ลองเปลี่ยนดู</p>
+    <p class="still" lang="en"><b>Version 1.0.0 is still being written.</b> There is nothing to install yet.</p>
+    <p class="still" lang="th"><b>รุ่น 1.0.0 ยังเขียนไม่เสร็จ</b> ตอนนี้ยังไม่มีไฟล์ให้ติดตั้ง</p>
+    <p class="do">
+      <a class="button main" href="https://github.com/thirawat27/plumora"><span lang="en">Follow it on GitHub</span><span lang="th">ติดตามบน GitHub</span></a>
+      <a class="button" href="#state"><span lang="en">See what is done</span><span lang="th">ดูว่าทำอะไรเสร็จแล้ว</span></a>
+    </p>
+  </div>
+
+  <section class="window" aria-label="Personalize / ปรับแต่ง">
+    <h2><img src="icons/palette.svg" alt=""><span lang="en">Personalize</span><span lang="th">ปรับแต่ง</span></h2>
+    <fieldset class="looks">
+      <legend class="unseen">Look / โหมด</legend>
+      <label><input type="radio" name="look" value="light"><img src="wallpaper-light.svg" alt=""><span lang="en">Light mode</span><span lang="th">โหมดสว่าง</span></label>
+      <label><input type="radio" name="look" value="dark"><img src="wallpaper-dark.svg" alt=""><span lang="en">Dark mode</span><span lang="th">โหมดมืด</span></label>
+    </fieldset>
+    <fieldset class="line accents">
+      <legend><span lang="en">Accent color</span><span lang="th">สีเน้น</span></legend>
+      <label><input type="radio" name="accent" value="purple" aria-label="Purple / ม่วง"></label>
+      <label><input type="radio" name="accent" value="blue" aria-label="Blue / น้ำเงิน"></label>
+      <label><input type="radio" name="accent" value="teal" aria-label="Teal / เขียวน้ำทะเล"></label>
+      <label><input type="radio" name="accent" value="green" aria-label="Green / เขียว"></label>
+      <label><input type="radio" name="accent" value="orange" aria-label="Orange / ส้ม"></label>
+      <label><input type="radio" name="accent" value="pink" aria-label="Pink / ชมพู"></label>
+      <label><input type="radio" name="accent" value="gray" aria-label="Gray / เทา"></label>
+    </fieldset>
+    <fieldset class="line edges">
+      <legend><span lang="en">Edge of the bar</span><span lang="th">ขอบที่วางแถบ</span></legend>
+      <label class="beside"><input type="radio" name="edge" value="left"><span lang="en">Left</span><span lang="th">ซ้าย</span></label>
+      <label><input type="radio" name="edge" value="top"><span lang="en">Top</span><span lang="th">บน</span></label>
+      <label><input type="radio" name="edge" value="bottom"><span lang="en">Bottom</span><span lang="th">ล่าง</span></label>
+      <label class="beside"><input type="radio" name="edge" value="right"><span lang="en">Right</span><span lang="th">ขวา</span></label>
+    </fieldset>
+  </section>
+</header>
+
+<nav class="bar" aria-label="Page / หน้านี้">
+  <a href="#top"><img src="logo.svg" alt="Plumora"></a>
+  <i></i>
+  <a href="#menu"><img src="icons/program.svg" alt=""><span lang="en">Start menu</span><span lang="th">เมนูเริ่ม</span></a>
+  <a href="#settings"><img src="icons/settings.svg" alt=""><span lang="en">Settings</span><span lang="th">การตั้งค่า</span></a>
+  <a href="#windows"><img src="icons/windows-arranged.svg" alt=""><span lang="en">Windows</span><span lang="th">หน้าต่าง</span></a>
+  <a href="#state"><img src="icons/success.svg" alt=""><span lang="en">Progress</span><span lang="th">ความคืบหน้า</span></a>
+  <button id="language" type="button"><span lang="en">ไทย</span><span lang="th">English</span></button>
+  <time><b></b><span></span></time>
+</nav>
+
+<main>
+<section id="menu" class="with">
+  <div>
+    <h2><span lang="en">Press Super and type</span><span lang="th">กดปุ่ม Super แล้วพิมพ์</span></h2>
+    <p lang="en">One field finds programs, open windows, files and settings. It also does sums and turns units into others, so <kbd>5 km in mi</kbd> has an answer before you reach for a browser.</p>
+    <p lang="th">ช่องเดียวค้นได้ทั้งโปรแกรม หน้าต่างที่เปิดอยู่ ไฟล์ และการตั้งค่า คิดเลขและแปลงหน่วยก็ได้ เช่น พิมพ์ <kbd>5 กม</kbd> แล้วเห็นคำตอบเลยโดยไม่ต้องเปิดเบราว์เซอร์</p>
+  </div>
+  <img src="pictures/menu.webp" width="1366" height="768" loading="lazy" alt="The start menu above the bar, with favorites and groups of programs">
+</section>
+
+<section id="settings">
+  <h2><span lang="en">The whole computer in one window</span><span lang="th">ตั้งค่าทั้งเครื่องในหน้าต่างเดียว</span></h2>
+  <p lang="en">Displays, sound, Wi-Fi, Bluetooth, keyboards, shortcuts, power, languages and storage are on eighteen pages with one search. A new resolution goes back by itself if you do not confirm it.</p>
+  <p lang="th">จอภาพ เสียง Wi-Fi บลูทูธ แป้นพิมพ์ คีย์ลัด พลังงาน ภาษา และที่เก็บข้อมูล รวมอยู่ใน 18 หน้าที่ค้นหาได้จากช่องเดียว ถ้าเปลี่ยนความละเอียดแล้วไม่กดยืนยัน จอจะกลับเป็นค่าเดิมเอง</p>
+  <div class="pair">
+    <img src="pictures/settings.webp" width="1366" height="768" loading="lazy" alt="The settings in Thai, in light mode">
+    <img src="pictures/settings-dark.webp" width="1366" height="768" loading="lazy" alt="The settings in English, in dark mode">
+  </div>
+</section>
+
+<section id="windows" class="with turned">
+  <div>
+    <h2><span lang="en">Windows that make room for each other</span><span lang="th">หน้าต่างที่แบ่งที่ให้กันเอง</span></h2>
+    <p lang="en">Let them stand in halves, in a row or one at a time, or drag them where you want them. Windows of different programs can share one title as tabs, and what is behind the bar shines through, blurred.</p>
+    <p lang="th">ให้หน้าต่างแบ่งครึ่ง เรียงแถว หรือแสดงทีละบาน หรือจะลากไปวางเองก็ได้ หน้าต่างของคนละโปรแกรมรวมเป็นแท็บเดียวกันได้ และเห็นสีของสิ่งที่อยู่หลังแถบแบบเบลอ</p>
+    <p lang="en">The window manager is <a href="https://github.com/thirawat27/luminus">Luminus</a>, a project of its own that other desktops can use too.</p>
+    <p lang="th">ตัวจัดการหน้าต่างชื่อ <a href="https://github.com/thirawat27/luminus">Luminus</a> เป็นโปรเจกต์แยกที่เดสก์ท็อปอื่นนำไปใช้ได้ด้วย</p>
+  </div>
+  <img src="pictures/windows.webp" width="1366" height="768" loading="lazy" alt="Several windows on the desktop">
+</section>
+
+<section id="state">
+  <h2><span lang="en">How far it is</span><span lang="th">ทำถึงไหนแล้ว</span></h2>
+  <div class="state">
+    <div>
+      <h3><span lang="en">Works in the test version</span><span lang="th">ใช้ได้แล้วในรุ่นทดสอบ</span></h3>
+      <ul lang="en"><li>Windows, tabs, workspaces and several screens</li><li>The bar at any edge, with live pictures of windows</li><li>The start menu with its search</li><li>Settings for the desktop and the computer</li><li>English, Thai and Arabic, also from right to left</li></ul>
+      <ul lang="th"><li>หน้าต่าง แท็บ พื้นที่ทำงาน และหลายจอ</li><li>แถบที่ขอบไหนก็ได้ พร้อมภาพสดของหน้าต่าง</li><li>เมนูเริ่มและการค้นหา</li><li>การตั้งค่าของเดสก์ท็อปและตัวเครื่อง</li><li>ภาษาอังกฤษ ไทย และอาหรับที่อ่านจากขวาไปซ้าย</li></ul>
+    </div>
+    <div>
+      <h3><span lang="en">Still to come before 1.0.0</span><span lang="th">ยังต้องทำก่อนออก 1.0.0</span></h3>
+      <ul lang="en"><li>Messages, the control panel and the overview</li><li>The lock screen and the login</li><li>Screenshots, a file manager and extensions</li><li>Tests on real computers. So far it has only run in virtual ones</li></ul>
+      <ul lang="th"><li>การแจ้งเตือน แผงควบคุม และภาพรวมหน้าต่าง</li><li>หน้าจอล็อกและหน้าเข้าสู่ระบบ</li><li>จับภาพหน้าจอ ตัวจัดการไฟล์ และส่วนขยาย</li><li>ทดสอบบนเครื่องจริง ตอนนี้ลองเฉพาะในเครื่องเสมือน</li></ul>
+    </div>
+  </div>
+  <p lang="en">Each change is tried in virtual machines with Debian, Ubuntu, Fedora and Arch. Packages for more distributions are being made. <a href="https://github.com/thirawat27/plumora/blob/main/docs/PLAN.md">The whole plan</a> is public, in Thai.</p>
+  <p lang="th">ทุกการแก้ไขลองในเครื่องเสมือนที่ใช้ Debian, Ubuntu, Fedora และ Arch และกำลังทำแพ็กเกจสำหรับดิสโทรอื่นเพิ่ม อ่าน<a href="https://github.com/thirawat27/plumora/blob/main/docs/PLAN.md">แผนทั้งหมด</a>ได้</p>
+</section>
+
+<section id="build">
+  <h2><span lang="en">Build it yourself</span><span lang="th">สร้างเองเพื่อทดลอง</span></h2>
+  <p lang="en">You need Rust and Docker. This makes a package for Debian; use it in a virtual machine, not on the computer you work with.</p>
+  <p lang="th">ต้องมี Rust และ Docker คำสั่งนี้สร้างแพ็กเกจสำหรับ Debian ควรลองในเครื่องเสมือน อย่าเพิ่งใช้กับเครื่องที่ทำงานจริง</p>
+  <pre tabindex="0"><code>git clone https://github.com/thirawat27/plumora
+cd plumora
+cargo plumora package debian</code></pre>
+</section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/thirawat27/plumora">GitHub</a> · <a href="https://github.com/thirawat27/plumora/issues"><span lang="en">Tell what is wrong</span><span lang="th">แจ้งปัญหา</span></a> · GPL-3.0-only</p>
+  <p><span lang="en">Made by</span><span lang="th">สร้างโดย</span> <a href="https://github.com/thirawat27">Thirawat27</a></p>
+</footer>
+</body>
+</html>
