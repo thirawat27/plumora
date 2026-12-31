@@ -5,21 +5,18 @@
 #include <wlr/backend.h>
 #include <wlr/types/wlr_output.h>
 #include <wlr/types/wlr_output_layout.h>
-#include <wlr/types/wlr_scene.h>
-#include <wlr/util/box.h>
 #include <wlr/util/log.h>
 
+#include "scene.h"
 #include "server.h"
 
-struct screen {
-	struct wl_list link; // server.screens
-	struct wlr_output *output;
-	struct wlr_scene_output *scene_output;
-
-	struct wl_listener frame;
-	struct wl_listener request_state;
-	struct wl_listener destroy;
+struct screens {
+	struct server *server;
+	struct wl_listener new_output;
+	struct wl_listener layout_change;
 };
+
+static struct screens parts;
 
 static void on_frame(struct wl_listener *listener, void *data) {
 	struct screen *screen = wl_container_of(listener, screen, frame);
@@ -60,7 +57,7 @@ static bool switch_on(struct wlr_output *output) {
 }
 
 static void on_new_output(struct wl_listener *listener, void *data) {
-	struct server *server = wl_container_of(listener, server, new_output);
+	struct server *server = parts.server;
 	struct wlr_output *output = data;
 
 	if (!wlr_output_init_render(output, server->allocator, server->renderer)) {
@@ -92,11 +89,38 @@ static void on_new_output(struct wl_listener *listener, void *data) {
 
 // The color behind everything reaches over all screens.
 static void on_layout_change(struct wl_listener *listener, void *data) {
-	struct server *server = wl_container_of(listener, server, layout_change);
+	struct server *server = parts.server;
 	struct wlr_box all;
 	wlr_output_layout_get_box(server->layout, NULL, &all);
 	wlr_scene_node_set_position(&server->ground->node, all.x, all.y);
 	wlr_scene_rect_set_size(server->ground, all.width, all.height);
+	// The layers take their part again when they hear of it.
+	struct screen *screen;
+	wl_list_for_each(screen, &server->screens, link) {
+		screen->free = screens_box(server, screen);
+	}
+	wl_signal_emit_mutable(&server->events.screen_free, NULL);
+}
+
+struct wlr_box screens_box(struct server *server, const struct screen *screen) {
+	struct wlr_box box;
+	wlr_output_layout_get_box(server->layout, screen->output, &box);
+	return box;
+}
+
+struct screen *screens_of(struct server *server, const struct wlr_output *output) {
+	struct screen *screen;
+	wl_list_for_each(screen, &server->screens, link) {
+		if (screen->output == output) {
+			return screen;
+		}
+	}
+	return NULL;
+}
+
+struct screen *screens_at(struct server *server, double x, double y) {
+	wlr_output_layout_closest_point(server->layout, NULL, x, y, &x, &y);
+	return screens_of(server, wlr_output_layout_output_at(server->layout, x, y));
 }
 
 void screens_start(struct server *server) {
@@ -105,16 +129,20 @@ void screens_start(struct server *server) {
 	server->layout = wlr_output_layout_create(server->display);
 	server->scene = wlr_scene_create();
 	server->scene_layout = wlr_scene_attach_output_layout(server->scene, server->layout);
-	server->ground = wlr_scene_rect_create(&server->scene->tree, 0, 0, ground);
+	for (int depth = 0; depth < DEPTH_COUNT; depth++) {
+		server->depths[depth] = wlr_scene_tree_create(&server->scene->tree);
+	}
+	server->ground = wlr_scene_rect_create(server->depths[DEPTH_BACKGROUND], 0, 0, ground);
 
-	server->layout_change.notify = on_layout_change;
-	wl_signal_add(&server->layout->events.change, &server->layout_change);
-	server->new_output.notify = on_new_output;
-	wl_signal_add(&server->backend->events.new_output, &server->new_output);
+	parts.server = server;
+	parts.layout_change.notify = on_layout_change;
+	wl_signal_add(&server->layout->events.change, &parts.layout_change);
+	parts.new_output.notify = on_new_output;
+	wl_signal_add(&server->backend->events.new_output, &parts.new_output);
 }
 
 void screens_finish(struct server *server) {
-	wl_list_remove(&server->new_output.link);
-	wl_list_remove(&server->layout_change.link);
+	wl_list_remove(&parts.new_output.link);
+	wl_list_remove(&parts.layout_change.link);
 	wlr_scene_node_destroy(&server->scene->tree.node);
 }

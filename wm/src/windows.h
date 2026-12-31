@@ -1,0 +1,31 @@
+// All windows together: which one is used, which one is in front, and where a new one goes.
+#ifndef PLUMORA_WINDOWS_H
+#define PLUMORA_WINDOWS_H
+
+#include <stdbool.h>
+
+struct server;
+struct window;
+struct wlr_output;
+struct wlr_surface;
+
+void windows_start(struct server *server);
+void windows_finish(struct server *server);
+
+// A window has its first picture, or none any more.
+void windows_show(struct window *window);
+void windows_hide(struct window *window);
+
+// Gives it the keyboard and brings it to the front, also when it was put away. NULL takes the keyboard away.
+void windows_use(struct server *server, struct window *window);
+// The one that was used before.
+void windows_use_next(struct server *server);
+// A layer keeps the keyboard for itself, or with NULL gives it back.
+void windows_hold_keyboard(struct server *server, struct wlr_surface *holder);
+
+void windows_maximize(struct window *window, bool maximized);
+// On this screen, or with NULL on the one where the window is.
+void windows_fullscreen(struct window *window, bool fullscreen, struct wlr_output *output);
+void windows_minimize(struct window *window, bool minimized);
+
+#endif

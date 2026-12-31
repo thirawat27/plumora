@@ -1,0 +1,75 @@
+// One window, whether it speaks Wayland or X11: where it is and what it is told. windows.h has all of them together.
+#ifndef PLUMORA_WINDOW_H
+#define PLUMORA_WINDOW_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <wayland-server-core.h>
+#include <wlr/util/box.h>
+
+#include "server.h"
+
+struct window;
+
+struct limits {
+	int least_width, least_height;
+	int most_width, most_height; // 0 is no limit
+};
+
+// How a window of one kind is spoken to.
+struct window_kind {
+	struct wlr_surface *(*surface)(const struct window *window);
+	const char *(*title)(const struct window *window);
+	const char *(*program)(const struct window *window);
+	struct limits (*limits)(const struct window *window);
+	// The number that its answer will have, or 0 when it does not answer.
+	uint32_t (*place)(struct window *window, const struct wlr_box *box);
+	uint32_t (*tell)(struct window *window); // that it is active, maximized, fullscreen or being resized
+	void (*close)(struct window *window);
+	// Puts what it shows into another tree as well.
+	void (*draw)(struct window *window, struct wlr_scene_tree *tree);
+};
+
+struct window {
+	enum owner owner; // OWNER_WINDOW
+	struct wl_list link; // server.windows, while it is shown
+	struct server *server;
+	const struct window_kind *kind;
+	void *own; // of its kind
+
+	struct wlr_scene_tree *tree;
+	struct wlr_box box; // where it is, without its frame and shadow
+	struct wlr_box wanted; // where it will be once it has answered
+	struct wlr_box before; // where it was before it filled something
+	uint32_t waiting; // the number of the answer, or 0
+	uint32_t edges; // enum wlr_edges that move while it is resized
+
+	bool shown;
+	bool active;
+	bool maximized;
+	bool fullscreen;
+	bool minimized;
+	bool resized; // by the pointer, right now
+
+	struct {
+		struct wl_signal change; // its title, its program or its state
+		struct wl_signal hidden;
+	} events;
+	struct window *parent; // for a dialog, or NULL
+};
+
+void window_init(struct window *window, struct server *server, const struct window_kind *kind, void *own);
+// Without its events nobody may listen any more.
+void window_finish(struct window *window);
+
+// Asks it to take this place. It moves when it has a picture of the new size, so that nothing flickers.
+void window_place(struct window *window, struct wlr_box box);
+// Moves it at once.
+void window_move(struct window *window, int x, int y);
+// It has a new picture of this size, as the answer to this number.
+void window_answered(struct window *window, int width, int height, uint32_t number);
+
+void window_tell(struct window *window);
+struct wlr_box window_within_limits(const struct window *window, struct wlr_box box, uint32_t edges);
+
+#endif

@@ -8,6 +8,8 @@
 #include <xkbcommon/xkbcommon.h>
 
 #include "server.h"
+#include "window.h"
+#include "windows.h"
 
 struct keyboard {
 	struct wl_list link; // server.keyboards
@@ -28,6 +30,34 @@ static bool switch_console(struct server *server, xkb_keysym_t sign) {
 	return true;
 }
 
+// Alt+Tab goes to the window that was used before, and with Shift to the one that has waited longest. Alt+F4 closes.
+static bool use_windows(struct server *server, uint32_t modifiers, xkb_keysym_t sign) {
+	if ((modifiers & ~(uint32_t)WLR_MODIFIER_SHIFT) != WLR_MODIFIER_ALT || wl_list_empty(&server->windows)) {
+		return false;
+	}
+	struct window *window = NULL;
+	switch (sign) {
+	case XKB_KEY_Tab:
+		window = wl_container_of(server->windows.next, window, link);
+		if (server->active == window && window->link.next != &server->windows) {
+			window = wl_container_of(window->link.next, window, link);
+		}
+		windows_use(server, window);
+		return true;
+	case XKB_KEY_ISO_Left_Tab:
+		window = wl_container_of(server->windows.prev, window, link);
+		windows_use(server, window);
+		return true;
+	case XKB_KEY_F4:
+		if (server->active != NULL) {
+			server->active->kind->close(server->active);
+		}
+		return true;
+	default:
+		return false;
+	}
+}
+
 static void on_key(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, key);
 	const struct wlr_keyboard_key_event *event = data;
@@ -39,7 +69,9 @@ static void on_key(struct wl_listener *listener, void *data) {
 	bool ours = false;
 	if (event->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
 		for (int at = 0; at < count; at++) {
-			ours = switch_console(server, signs[at]) || ours;
+			ours = switch_console(server, signs[at]) ||
+				(server->holder == NULL && use_windows(server, wlr_keyboard_get_modifiers(keyboard->keyboard), signs[at])) ||
+				ours;
 		}
 	}
 	if (!ours) {

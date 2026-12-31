@@ -1,0 +1,102 @@
+#include "window.h"
+
+#include <wlr/util/edges.h>
+
+#include "scene.h"
+
+void window_init(struct window *window, struct server *server, const struct window_kind *kind, void *own) {
+	*window = (struct window){.owner = OWNER_WINDOW, .server = server, .kind = kind, .own = own};
+	window->tree = wlr_scene_tree_create(server->depths[DEPTH_WINDOWS]);
+	window->tree->node.data = window;
+	wlr_scene_node_set_enabled(&window->tree->node, false);
+	wl_list_init(&window->link);
+	wl_signal_init(&window->events.change);
+	wl_signal_init(&window->events.hidden);
+}
+
+void window_finish(struct window *window) {
+	wlr_scene_node_destroy(&window->tree->node);
+}
+
+static void put(struct window *window, int x, int y) {
+	window->box.x = x;
+	window->box.y = y;
+	wlr_scene_node_set_position(&window->tree->node, x, y);
+}
+
+static bool same_size(const struct wlr_box *one, const struct wlr_box *other) {
+	return one->width == other->width && one->height == other->height;
+}
+
+void window_place(struct window *window, struct wlr_box box) {
+	window->wanted = box;
+	// While it is resized the pointer is faster than the program. It gets the next size once it has shown the last one.
+	if (window->resized && window->waiting != 0) {
+		return;
+	}
+	bool only_moves = same_size(&box, &window->box) && window->waiting == 0;
+	uint32_t number = window->kind->place(window, &box);
+	if (only_moves || number == 0) {
+		window->waiting = 0;
+		window->box = box;
+		put(window, box.x, box.y);
+		return;
+	}
+	window->waiting = number;
+}
+
+void window_move(struct window *window, int x, int y) {
+	window->wanted.x = x;
+	window->wanted.y = y;
+	window->waiting = 0;
+	put(window, x, y);
+}
+
+void window_answered(struct window *window, int width, int height, uint32_t number) {
+	bool answers = window->waiting != 0 && (int32_t)(number - window->waiting) >= 0;
+	window->box.width = width;
+	window->box.height = height;
+	if (window->resized || answers) {
+		// It may be smaller than asked. The edge that the pointer does not hold stays where it is.
+		const struct wlr_box *wanted = &window->wanted;
+		put(window, (window->edges & WLR_EDGE_LEFT) != 0 ? wanted->x + wanted->width - width : wanted->x,
+			(window->edges & WLR_EDGE_TOP) != 0 ? wanted->y + wanted->height - height : wanted->y);
+	}
+	if (!answers) {
+		return;
+	}
+	window->waiting = 0;
+	if (window->resized && !same_size(&window->wanted, &window->box)) {
+		uint32_t next = window->kind->place(window, &window->wanted);
+		// A program that never takes a size, such as a terminal with whole letters, is not asked for it again and again.
+		window->waiting = next != number ? next : 0;
+	}
+}
+
+void window_tell(struct window *window) {
+	window->kind->tell(window);
+	wl_signal_emit_mutable(&window->events.change, window);
+}
+
+static int between(int value, int least, int most) {
+	if (value < least) {
+		return least;
+	}
+	return most > 0 && value > most ? most : value;
+}
+
+struct wlr_box window_within_limits(const struct window *window, struct wlr_box box, uint32_t edges) {
+	const int smallest = 32; // so that it can always be seen and grabbed
+	struct limits limits = window->kind->limits(window);
+	int width = between(box.width, limits.least_width > smallest ? limits.least_width : smallest, limits.most_width);
+	int height = between(box.height, limits.least_height > smallest ? limits.least_height : smallest, limits.most_height);
+	if ((edges & WLR_EDGE_LEFT) != 0) {
+		box.x += box.width - width;
+	}
+	if ((edges & WLR_EDGE_TOP) != 0) {
+		box.y += box.height - height;
+	}
+	box.width = width;
+	box.height = height;
+	return box;
+}

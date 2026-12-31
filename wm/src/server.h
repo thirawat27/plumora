@@ -3,31 +3,62 @@
 #ifndef PLUMORA_SERVER_H
 #define PLUMORA_SERVER_H
 
+#include <stdbool.h>
 #include <wayland-server-core.h>
+
+// From the back to the front.
+enum depth {
+	DEPTH_BACKGROUND,
+	DEPTH_BOTTOM,
+	DEPTH_WINDOWS,
+	DEPTH_TOP,
+	DEPTH_FULLSCREEN,
+	DEPTH_OVERLAY,
+	DEPTH_POPUPS, // of the layers; those of a window belong to the window
+	DEPTH_DRAG,
+	DEPTH_COUNT,
+};
+
+// What a tree of the scene belongs to: node.data points to it, and it begins with this.
+enum owner {
+	OWNER_WINDOW,
+	OWNER_LAYER,
+};
 
 struct server {
 	struct wl_display *display;
 	struct wl_event_loop *loop;
 	struct wl_event_source *asked_to_end[2]; // SIGTERM and SIGINT
 
+	bool trusts_all; // every program may type, click and look at the screen: only for tests
+
 	struct wlr_backend *backend;
 	struct wlr_session *session; // NULL without a console, such as in a test
 	struct wlr_renderer *renderer;
 	struct wlr_allocator *allocator;
 	struct wlr_seat *seat;
+	struct wlr_compositor *compositor;
 
 	struct wlr_scene *scene;
+	struct wlr_scene_tree *depths[DEPTH_COUNT];
 	struct wlr_output_layout *layout;
 	struct wlr_scene_output_layout *scene_layout;
 	struct wlr_scene_rect *ground; // the color behind everything
 
 	struct wl_list screens; // struct screen.link
 	struct wl_list keyboards; // struct keyboard.link
+	struct wl_list windows; // struct window.link, the one used last comes first
+	struct wl_list layers; // struct layer.link
 
-	struct wl_listener new_output;
-	struct wl_listener layout_change;
-	struct wl_listener new_input;
-	struct wl_listener backend_destroy;
+	struct window *active; // the window that has the keyboard, or gets it back
+	struct wlr_surface *holder; // a layer that keeps the keyboard for itself, or NULL
+
+	struct pointer *pointer;
+
+	struct {
+		struct wl_signal window_shown; // struct window
+		struct wl_signal screen_free; // the free part of the screens has changed
+	} events;
 };
 
 #endif
