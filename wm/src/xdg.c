@@ -6,6 +6,7 @@
 #include <wlr/types/wlr_xdg_shell.h>
 #include <wlr/util/log.h>
 
+#include "background.h"
 #include "pointer.h"
 #include "popup.h"
 #include "scene.h"
@@ -230,7 +231,7 @@ static void on_new_toplevel(struct wl_listener *listener, void *data) {
 	own->toplevel = toplevel;
 	window_init(&own->window, parts.server, &kind, own);
 	toplevel->base->data = &own->window;
-	wlr_scene_xdg_surface_create(own->window.tree, toplevel->base);
+	background_follow(toplevel->base->surface, wlr_scene_xdg_surface_create(own->window.tree, toplevel->base));
 
 	struct wlr_surface *surface = toplevel->base->surface;
 	listen(&surface->events.map, &own->map, on_map);

@@ -5,6 +5,7 @@
 #include <wlr/types/wlr_xdg_shell.h>
 #include <wlr/util/log.h>
 
+#include "background.h"
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
@@ -76,6 +77,7 @@ void popup_open(struct server *server, struct wlr_xdg_popup *xdg_popup, struct w
 	popup->origin = origin;
 	// It is gone together with the surface.
 	popup->tree = wlr_scene_xdg_surface_create(parent, xdg_popup->base);
+	background_follow(xdg_popup->base->surface, popup->tree);
 
 	popup->commit.notify = on_commit;
 	wl_signal_add(&xdg_popup->base->surface->events.commit, &popup->commit);

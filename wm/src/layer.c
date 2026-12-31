@@ -7,6 +7,7 @@
 #include <wlr/types/wlr_xdg_shell.h>
 #include <wlr/util/log.h>
 
+#include "background.h"
 #include "popup.h"
 #include "scene.h"
 #include "screen.h"
@@ -186,6 +187,7 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 	layer->surface = surface;
 	layer->scene = wlr_scene_layer_surface_v1_create(tree_for(server, surface->pending.layer), surface);
 	layer->scene->tree->node.data = layer;
+	background_follow(surface->surface, layer->scene->tree);
 	layer->popups = wlr_scene_tree_create(server->depths[DEPTH_POPUPS]);
 	layer->popups->node.data = layer;
 	wl_list_insert(&server->layers, &layer->link);

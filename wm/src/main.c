@@ -18,6 +18,8 @@
 #include <wlr/types/wlr_virtual_pointer_v1.h>
 #include <wlr/util/log.h>
 
+#include "background.h"
+#include "effects.h"
 #include "keyboard.h"
 #include "layer.h"
 #include "list.h"
@@ -121,7 +123,7 @@ static bool start(struct server *server) {
 	parts.backend_destroy.notify = on_backend_destroy;
 	wl_signal_add(&server->backend->events.destroy, &parts.backend_destroy);
 
-	server->renderer = wlr_renderer_autocreate(server->backend);
+	server->renderer = effects_renderer(server->backend);
 	if (server->renderer == NULL || !wlr_renderer_init_wl_display(server->renderer, server->display)) {
 		wlr_log(WLR_ERROR, "Cannot draw on this computer");
 		return false;
@@ -136,6 +138,8 @@ static bool start(struct server *server) {
 	server->seat = wlr_seat_create(server->display, "seat0");
 
 	screens_start(server);
+	effects_start(server);
+	background_start(server);
 	programs_start(server);
 	keyboards_start(server);
 	pointer_start(server);

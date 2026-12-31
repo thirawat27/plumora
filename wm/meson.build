@@ -29,16 +29,24 @@ wayland_protocols = dependency('wayland-protocols', version: '>=1.47').get_varia
 scanner = find_program(dependency('wayland-scanner', native: true).get_variable('wayland_scanner'))
 
 # Some headers of wlroots need these.
-server_headers = []
-foreach name : ['../protocol/wlr-layer-shell-unstable-v1.xml']
-	server_headers += custom_target(
-		input: name,
+server_code = []
+background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
+foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect]
+	server_code += custom_target(
+		input: file,
 		output: '@BASENAME@-protocol.h',
 		command: [scanner, 'server-header', '@INPUT@', '@OUTPUT@'],
 	)
 endforeach
+server_code += custom_target(
+	input: background_effect,
+	output: '@BASENAME@-protocol.c',
+	command: [scanner, 'private-code', '@INPUT@', '@OUTPUT@'],
+)
 
 sources = files(
+	'src/background.c',
+	'src/effects.c',
 	'src/keyboard.c',
 	'src/layer.c',
 	'src/list.c',
@@ -60,7 +68,7 @@ foreach name, effects : {'plumora-wm': 1, 'plumora-wm-plain': 0}
 		name: executable(
 			name,
 			sources,
-			server_headers,
+			server_code,
 			c_args: '-DPLUMORA_EFFECTS=@0@'.format(effects),
 			# SceneFX comes first: it takes the place of the scene in wlroots.
 			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, xkbcommon],
@@ -74,6 +82,7 @@ endforeach
 test_code = []
 protocols = {
 	'xdg-shell': wayland_protocols / 'stable/xdg-shell/xdg-shell.xml',
+	'ext-background-effect-v1': background_effect,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
@@ -97,7 +106,9 @@ foreach name, file : protocols
 	]
 endforeach
 
-foreach name : ['windows']
+# Without a graphics card, and with one where there is one: that of the module vgem is enough.
+card = import('fs').exists('/dev/dri/renderD128')
+foreach name : ['effects', 'windows']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',
@@ -106,5 +117,15 @@ foreach name : ['windows']
 		test_code,
 		dependencies: [wayland_client, xkbcommon],
 	)
-	test(name, program, args: wms['plumora-wm-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)
+	if name != 'effects'
+		test(name + ' plain', program, args: wms['plumora-wm-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)
+	endif
+	if card
+		software = {
+			'WLR_RENDERER_ALLOW_SOFTWARE': '1',
+			'LIBGL_ALWAYS_SOFTWARE': '1',
+			'LSAN_OPTIONS': 'suppressions=@0@:print_suppressions=0'.format(files('tests/leaks')[0].full_path()),
+		}
+		test(name, program, args: wms['plumora-wm'], env: software, timeout: 60)
+	endif
 endforeach

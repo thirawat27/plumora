@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <xkbcommon/xkbcommon.h>
 
+#include "ext-background-effect-v1-client.h"
 #include "ext-foreign-toplevel-list-v1-client.h"
 #include "ext-image-capture-source-v1-client.h"
 #include "ext-image-copy-capture-v1-client.h"
@@ -138,6 +139,7 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&ext_output_image_capture_source_manager_v1_interface, (void **)&program->screens, 1},
 		{&ext_foreign_toplevel_image_capture_source_manager_v1_interface, (void **)&program->pictures, 1},
 		{&ext_image_copy_capture_manager_v1_interface, (void **)&program->cameras, 1},
+		{&ext_background_effect_manager_v1_interface, (void **)&program->effects, 1},
 		{&ext_foreign_toplevel_list_v1_interface, (void **)&program->names, 1},
 		{&zwlr_foreign_toplevel_manager_v1_interface, (void **)&program->handles, 3},
 	};

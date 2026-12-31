@@ -39,6 +39,7 @@ struct program {
 	struct ext_foreign_toplevel_image_capture_source_manager_v1 *pictures;
 	struct ext_image_copy_capture_manager_v1 *cameras;
 	struct ext_foreign_toplevel_list_v1 *names;
+	struct ext_background_effect_manager_v1 *effects; // NULL in the plain window manager
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
 
 	struct wl_surface *pointed; // the surface below the pointer
