@@ -9,6 +9,8 @@ struct window;
 
 void grab_move(struct window *window);
 void grab_resize(struct window *window, uint32_t edges);
+// With the edges that are nearest to the pointer, so that the window can be held anywhere.
+void grab_resize_nearest(struct window *window);
 void grab_tab(struct window *window);
 // The window is gone, or fills its place now.
 void grab_let_go(struct window *window);

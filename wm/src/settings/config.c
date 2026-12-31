@@ -21,6 +21,7 @@
 #include "settings/rule.h"
 #include "settings/settings.h"
 #include "settings/shortcut.h"
+#include "settings/trigger.h"
 
 enum {
 	PROGRAMS = 64, // that are started at the beginning
@@ -63,7 +64,8 @@ static void set_variable(const char *name, const char *value, char wrong[]) {
 }
 
 static void complain(const char *what, char wrong[]) {
-	static const char *const words[] = {"key", "window", "screen", "start", "environment"};
+	static const char *const words[] = {"key", "window", "screen", "start", "environment", "mouse", "swipe", "pinch", "corner",
+		"touch"};
 	const char *room = strchr(what, ' ');
 	char first[32];
 	snprintf(first, sizeof(first), "%.*s", room != NULL ? (int)(room - what) : 31, what);
@@ -103,7 +105,7 @@ static void read_line(char *line, char wrong[]) {
 		set_variable(rest, value, wrong);
 	} else if (strcasecmp(what, "start") == 0) {
 		start(value, wrong);
-	} else if (!settings_set(what, value, wrong)) {
+	} else if (!settings_set(what, value, wrong) && !trigger_set(what, value, wrong)) {
 		complain(what, wrong);
 	}
 }
@@ -111,6 +113,7 @@ static void read_line(char *line, char wrong[]) {
 bool config_read(const char *path, config_say say) {
 	settings_reset();
 	shortcuts_reset();
+	triggers_reset();
 	rules_reset();
 	wanted_reset();
 	forget_programs();
@@ -139,6 +142,7 @@ bool config_read(const char *path, config_say say) {
 	fclose(file);
 	if (!settings()->usual_keys) {
 		shortcuts_drop_usual();
+		triggers_drop_usual();
 	}
 	return good;
 }
@@ -290,6 +294,15 @@ void config_print_example(FILE *file) {
 		"#key super+b = run firefox\n"
 		"#key super+m = maximize\n"
 		"\n"
+		"# A mouse, a touchpad, a touchscreen and the corners do the same things: a button with keys beside it, three or\n"
+		"# four fingers on a touchpad, the pointer that rests in a corner, and a finger that comes from an edge.\n"
+		"#mouse super+middle = close\n"
+		"#mouse super+scroll-up = volume up\n"
+		"#swipe 3 up = windows next\n"
+		"#pinch 4 in = show-desktop\n"
+		"#corner top-left = show-desktop\n"
+		"#touch left = workspace previous\n"
+		"\n"
 		"# What happens to the windows of a program as they come. A * stands for any letters. \"workspace 2\" sends the\n"
 		"# window there, \"screen HDMI-A-1\" to that screen, and with \"behind\" it does not get the keyboard.\n"
 		"#window firefox = workspace 2, maximize\n"
@@ -309,4 +322,6 @@ void config_print_example(FILE *file) {
 	settings_print(file);
 	fputs("# These keys are there from the beginning. Behind \"repeat\" they go on as long as they are held.\n", file);
 	shortcuts_print(file);
+	fputs("\n# And so are these. \"none\" gives them back to the programs.\n", file);
+	triggers_print(file);
 }

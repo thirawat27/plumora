@@ -8,6 +8,7 @@
 #include "base/server.h"
 #include "base/words.h"
 #include "input/across.h"
+#include "input/grab.h"
 #include "programs/desktop.h"
 #include "screen/extra.h"
 #include "screen/space.h"
@@ -95,9 +96,10 @@ const struct action table[] = {
 	{"close", .does = deed_close, .value = 0, .help = "Close the window"},
 	{"kill", .does = deed_kill, .help = "End the program of the window at once. What is not saved is lost"},
 	{"menu", .does = deed_menu, .value = 0, .help = "Show the menu of the window"},
-	{"move", .does = deed_adjust, .value = ADJUST_PLACE,
-		.help = "Move the window with the arrows. Enter keeps it, Escape takes it back"},
-	{"resize", .does = deed_adjust, .value = ADJUST_SIZE, .help = "Change the size of the window with the arrows"},
+	{"move", .does = deed_adjust, .value = ADJUST_PLACE, .holds = grab_move,
+		.help = "Move the window with the arrows, or the mouse. Enter keeps it, Escape takes it back"},
+	{"resize", .does = deed_adjust, .value = ADJUST_SIZE, .holds = grab_resize_nearest,
+		.help = "Change the size of the window with the arrows, or the mouse"},
 	{"show-desktop", .does = show_desktop, .value = 0, .help = "Put all windows away, or bring them back"},
 	{"on-top", .turns = deed_on_top, .help = "Keep the window in front of all others, or no longer"},
 	{"on-bottom", .turns = deed_on_bottom, .help = "Keep the window behind all others, or no longer"},
@@ -186,7 +188,8 @@ const struct action table[] = {
 	{"listed", .turns = deed_listed, .help = "Let bars show the window, or not"},
 	{"choosable", .turns = deed_choosable, .help = "Let Alt+Tab come to the window, or not"},
 	{"all-keys", .turns = deed_all_keys,
-		.help = "Give all keys to the window, such as one with another computer in it, except for the key of this"},
+		.help = "Give all keys and buttons to the window, such as one with another computer in it, except for the key of "
+			"this"},
 	{"pointer hide", .does = deed_hide_pointer, .help = "Hide the pointer until it moves"},
 	{"pointer scroll", .turns = deed_wheel, .help = "Let the mouse scroll in place of moving the pointer, or not"},
 	{"pointer", .says = bounds_point, .can_say = bounds_can_point,

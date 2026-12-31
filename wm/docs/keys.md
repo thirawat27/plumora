@@ -49,6 +49,28 @@ Now Super+Left goes to the program. To begin with no keys at all:
 usual keys = no
 ```
 
+## Mice, touchpads, corners and edges
+
+They do the same things as keys:
+
+```conf
+mouse super+middle    = close
+mouse super+scroll-up = volume up
+mouse back            = workspace previous
+swipe 3 up            = windows next
+pinch 4 in            = show-desktop
+corner top-left       = show-desktop
+touch left            = workspace previous
+```
+
+- A mouse has `left`, `middle`, `right`, `back`, `forward`, `scroll-up`, `scroll-down`, `scroll-left` and
+  `scroll-right`. Programs need most of them, so only `back` and `forward` can stand without a key.
+- `move` and `resize` follow a button as long as it is held on a window.
+- A swipe and a pinch have three or four fingers. Programs get those that mean nothing here. A swipe to the next
+  workspace moves along with the fingers.
+- A corner counts when the pointer rests in it for `corner delay`, and not while a window is fullscreen.
+- `none` gives one of the usual ones back to the programs, such as `swipe 3 left = none`.
+
 ## On or off
 
 Actions with `[on|off]` in the table change to the other state. With a word behind them they do not:
@@ -194,6 +216,10 @@ They are there without being written down. This table is written by the program 
 | `super+shift+p` | `stage hold` |
 | `super+1` to `super+9` | `workspace 1` to `workspace 9` |
 | `super+shift+1` to `super+shift+9` | `workspace take 1` to `workspace take 9` |
+| `mouse super+left` | `move` |
+| `mouse super+right` | `resize` |
+| `swipe 3 left` | `workspace next` |
+| `swipe 3 right` | `workspace previous` |
 <!-- end -->
 
 ## All actions
@@ -214,8 +240,8 @@ They are there without being written down. This table is written by the program 
 | `close` | Close the window |
 | `kill` | End the program of the window at once. What is not saved is lost |
 | `menu` | Show the menu of the window |
-| `move` | Move the window with the arrows. Enter keeps it, Escape takes it back |
-| `resize` | Change the size of the window with the arrows |
+| `move` | Move the window with the arrows, or the mouse. Enter keeps it, Escape takes it back |
+| `resize` | Change the size of the window with the arrows, or the mouse |
 | `show-desktop` | Put all windows away, or bring them back |
 | `on-top [on\|off]` | Keep the window in front of all others, or no longer |
 | `on-bottom [on\|off]` | Keep the window behind all others, or no longer |
@@ -286,7 +312,7 @@ They are there without being written down. This table is written by the program 
 | `wishes [on\|off]` | Let the program itself bring the window to the front or move it, or not |
 | `listed [on\|off]` | Let bars show the window, or not |
 | `choosable [on\|off]` | Let Alt+Tab come to the window, or not |
-| `all-keys [on\|off]` | Give all keys to the window, such as one with another computer in it, except for the key of this |
+| `all-keys [on\|off]` | Give all keys and buttons to the window, such as one with another computer in it, except for the key of this |
 | `pointer hide` | Hide the pointer until it moves |
 | `pointer scroll [on\|off]` | Let the mouse scroll in place of moving the pointer, or not |
 | `pointer` | Put the pointer into the middle with "pointer window" or "pointer screen", or somewhere else in it, such as "pointer window 100% 0%" or "pointer screen 10 -10" |

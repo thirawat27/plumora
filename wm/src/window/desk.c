@@ -41,16 +41,8 @@ static bool is_there(const struct space *space) {
 	return space != NULL && space->screen->space == space;
 }
 
-// Itself, or a window that it is a dialog of.
-static bool is_minimized(const struct window *window) {
-	while (window != NULL && !window->minimized) {
-		window = window->parent;
-	}
-	return window != NULL;
-}
-
 static void look(struct window *window) {
-	const bool seen = window->shown && !is_minimized(window) && is_there(window->space);
+	const bool seen = window->shown && !window_is_minimized(window) && is_there(window->space);
 	if (window->seen != seen) {
 		window->seen = seen;
 		wlr_scene_node_set_enabled(&window->tree->node, window_is_drawn(window));
@@ -58,11 +50,11 @@ static void look(struct window *window) {
 	}
 }
 
-// The window of this workspace that was used last, or NULL.
+// The window of this workspace that was used last and is seen, or NULL.
 static struct window *front_of(const struct server *server, const struct space *space) {
 	struct window *window;
 	wl_list_for_each(window, &server->windows, link) {
-		if (window->space == space && window->seen) {
+		if (window->space == space && (window->seen || (space->passes && window_is_drawn(window)))) {
 			return window;
 		}
 	}

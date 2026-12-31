@@ -46,7 +46,7 @@ static const struct row {
 	{"focus raise", TYPE_NUMBER, offsetof(struct settings, raise), "0", 0, 10000, {0},
 		"With \"focus = pointer\", after so many milliseconds that window comes to the front. 0 is never"},
 	{"usual keys", TYPE_YES, offsetof(struct settings, usual_keys), "yes", 0, 0, {0},
-		"Whether the keys at the end of this file are there without being written down"},
+		"Whether the keys, buttons and swipes at the end of this file are there without being written down"},
 	{"keyboard layout", TYPE_TEXT, offsetof(struct settings, layouts), "", 0, 0, {0},
 		"One or more layouts, such as \"us, th\". Super+Space goes to the next one. Empty is that of the system"},
 	{"keyboard variant", TYPE_TEXT, offsetof(struct settings, variants), "", 0, 0, {0},
@@ -88,6 +88,8 @@ static const struct row {
 	{"cursor theme", TYPE_TEXT, offsetof(struct settings, cursor_theme), "", 0, 0, {0},
 		"The name of the pictures of the pointer. Empty is that of the system"},
 	{"cursor size", TYPE_NUMBER, offsetof(struct settings, cursor_size), "24", 8, 256, {0}, "How large they are"},
+	{"corner delay", TYPE_NUMBER, offsetof(struct settings, corner_delay), "300", 0, 5000, {0},
+		"How many milliseconds the pointer has to rest in a corner of the screen before that does something"},
 };
 
 enum { COUNT = sizeof(all) / sizeof(all[0]) };

@@ -21,9 +21,11 @@
 #include "base/server.h"
 #include "draw/background.h"
 #include "draw/effects.h"
+#include "input/corner.h"
 #include "input/cursor.h"
 #include "input/device.h"
 #include "input/follow.h"
+#include "input/gesture.h"
 #include "input/keyboard.h"
 #include "input/pointer.h"
 #include "input/touch.h"
@@ -51,7 +53,9 @@
 #include "settings/layout.h"
 #include "settings/rule.h"
 #include "settings/shortcut.h"
+#include "settings/trigger.h"
 #include "window/attention.h"
+#include "window/slide.h"
 #include "window/tile.h"
 #include "window/title.h"
 #include "window/windows.h"
@@ -218,7 +222,10 @@ static bool start(struct server *server, const char *config) {
 	zoom_start(server);
 	follow_start(server);
 	touch_start(server);
+	corners_start(server);
+	gestures_start(server);
 	windows_start(server);
+	slides_start(server);
 	tiles_start(server);
 	titles_start(server);
 	layers_start(server);
@@ -307,9 +314,13 @@ static void finish(struct server *server) {
 	xdg_finish(server);
 	layers_finish(server);
 	tiles_finish(server);
+	slides_finish(server);
 	windows_finish(server);
 	config_finish(server);
+	triggers_finish();
 	shortcuts_finish();
+	gestures_finish(server);
+	corners_finish(server);
 	touch_finish(server);
 	follow_finish(server);
 	zoom_finish(server);

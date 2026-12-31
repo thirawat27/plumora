@@ -25,7 +25,7 @@ struct settings {
 	int raise; // milliseconds until a window that has the keyboard by the pointer alone comes to the front, or 0
 
 	// Keyboards
-	bool usual_keys; // those of the list in shortcut.c
+	bool usual_keys; // those of the lists in shortcut.c and trigger.c
 	char *layouts, *variants, *layout_options; // as XKB names them, or empty for those of the system
 	int repeat_rate, repeat_delay;
 	bool num_lock;
@@ -40,6 +40,7 @@ struct settings {
 	bool tap, tap_drag, still_while_typing;
 	char *cursor_theme;
 	int cursor_size;
+	int corner_delay; // milliseconds that the pointer has to rest there
 };
 
 // Those that are valid now. They stay in the same place.

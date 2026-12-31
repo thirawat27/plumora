@@ -20,6 +20,13 @@ struct fingers {
 struct fingers *fingers_start(struct program *program, bool knows);
 void finger_down(struct program *program, struct fingers *fingers, int finger, int x, int y);
 void finger_move(struct program *program, struct fingers *fingers, int finger, int x, int y);
+// Fingers on the touchpad, from the beginning to the end, in small steps. With less than 0 to the left or up.
+void fingers_swipe(struct program *program, struct fingers *fingers, unsigned count, int x, int y);
+void fingers_pinch(struct program *program, struct fingers *fingers, unsigned count, double scale);
+// Only a part of it.
+void fingers_begin(struct program *program, struct fingers *fingers, unsigned count);
+void fingers_go(struct program *program, struct fingers *fingers, int x, int y);
+void fingers_end(struct program *program, struct fingers *fingers, bool cancelled);
 void finger_up(struct program *program, struct fingers *fingers, int finger);
 
 #endif

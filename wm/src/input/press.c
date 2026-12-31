@@ -1,25 +1,29 @@
 #include "input/press.h"
 
 #include <linux/input-event-codes.h>
+#include <math.h>
 #include <wlr/types/wlr_cursor.h>
 #include <wlr/types/wlr_keyboard.h>
+#include <wlr/types/wlr_pointer.h>
 #include <wlr/types/wlr_seat.h>
-#include <wlr/util/edges.h>
 
 #include "input/below.h"
 #include "input/grab.h"
 #include "programs/layer.h"
+#include "settings/trigger.h"
 #include "window/adjust.h"
 #include "window/choice.h"
 #include "window/desk.h"
 #include "window/frame.h"
 #include "window/window.h"
 
-// The edges that are nearest to the pointer: with Super the window can be held anywhere.
-static uint32_t nearest_edges(const struct wlr_cursor *cursor, const struct wlr_box *box) {
-	uint32_t edges = cursor->x < box->x + box->width / 2.0 ? WLR_EDGE_LEFT : WLR_EDGE_RIGHT;
-	return edges | (cursor->y < box->y + box->height / 2.0 ? WLR_EDGE_TOP : WLR_EDGE_BOTTOM);
-}
+enum {
+	TURN = 120, // that a wheel says for each of its steps
+	FINGERS = 30, // points that two fingers move for the same
+	STEPS = 10, // at once at most, whatever a device says
+};
+
+static double scrolled[2]; // the part of a step that is left, for each direction
 
 void press_use(struct server *server, const struct below *below) {
 	struct window *window = below_window(below);
@@ -55,23 +59,68 @@ static void press_frame(struct window *window, uint32_t button, uint32_t time) {
 	}
 }
 
+static uint32_t held_keys(const struct server *server) {
+	struct wlr_keyboard *keyboard = wlr_seat_get_keyboard(server->seat);
+	const uint32_t all = WLR_MODIFIER_SHIFT | WLR_MODIFIER_CTRL | WLR_MODIFIER_ALT | WLR_MODIFIER_LOGO;
+	return keyboard != NULL ? wlr_keyboard_get_modifiers(keyboard) & all : 0;
+}
+
+// Most mice call the buttons at their side by other names than what they are for.
+static int name_of(uint32_t button) {
+	switch (button) {
+	case BTN_LEFT:
+		return MOUSE_LEFT;
+	case BTN_MIDDLE:
+		return MOUSE_MIDDLE;
+	case BTN_RIGHT:
+		return MOUSE_RIGHT;
+	case BTN_SIDE:
+	case BTN_BACK:
+		return MOUSE_BACK;
+	case BTN_EXTRA:
+	case BTN_FORWARD:
+		return MOUSE_FORWARD;
+	default:
+		return -1;
+	}
+}
+
+// A layer that keeps the keyboard for itself also keeps this, as it does with the keys, and so does a window that has been
+// given all of them.
+static bool is_free(const struct server *server) {
+	return server->holder == NULL && !server->locked && !grab_is_on() &&
+		(server->active == NULL || !server->active->takes_keys);
+}
+
 bool press(struct server *server, uint32_t button, uint32_t time) {
 	const struct below below = below_at(server, server->cursor->x, server->cursor->y);
 	struct window *window = below_window(&below);
 	press_use(server, &below);
-	if (window == NULL) {
+	const struct trigger trigger = {TRIGGER_MOUSE, .which = name_of(button), .modifiers = held_keys(server)};
+	if (is_free(server) && trigger_hold(server, trigger, window)) {
+		return true;
+	}
+	if (window == NULL || below.surface != NULL) {
 		return false;
 	}
-	struct wlr_keyboard *keyboard = wlr_seat_get_keyboard(server->seat);
-	const bool super = keyboard != NULL && wlr_keyboard_get_modifiers(keyboard) == WLR_MODIFIER_LOGO;
-	if (super && button == BTN_LEFT) {
-		grab_move(window);
-	} else if (super && button == BTN_RIGHT) {
-		grab_resize(window, nearest_edges(server->cursor, &window->box));
-	} else if (below.surface == NULL) {
-		press_frame(window, button, time);
-	} else {
+	press_frame(window, button, time);
+	return true;
+}
+
+bool press_scroll(struct server *server, const struct wlr_pointer_axis_event *event) {
+	const bool across = event->orientation == WL_POINTER_AXIS_HORIZONTAL_SCROLL;
+	const double steps = event->delta_discrete != 0 ? (double)event->delta_discrete / TURN : event->delta / FINGERS;
+	const struct trigger trigger = {TRIGGER_MOUSE, .modifiers = held_keys(server),
+		.which = across ? (steps < 0 ? MOUSE_TO_LEFT : MOUSE_TO_RIGHT) : (steps < 0 ? MOUSE_UP : MOUSE_DOWN)};
+	double *left = &scrolled[across ? 1 : 0];
+	if (steps == 0 || !is_free(server) || !trigger_is_set(trigger)) {
+		*left = 0;
 		return false;
+	}
+	// The other way it begins anew.
+	*left = fmax(-STEPS, fmin(STEPS, (*left < 0) == (steps < 0) ? *left + steps : steps));
+	for (; fabs(*left) >= 1; *left -= copysign(1, *left)) {
+		trigger_do(server, trigger);
 	}
 	return true;
 }

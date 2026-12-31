@@ -8,7 +8,7 @@
 
 #include "base/server.h"
 #include "base/words.h"
-#include "input/pointer.h"
+#include "input/point.h"
 #include "settings/settings.h"
 #include "window/begin.h"
 #include "window/window.h"
@@ -363,5 +363,5 @@ void bounds_point(struct server *server, const char *text) {
 		return;
 	}
 	const struct wlr_box box = in_window ? window_outside(window, window->wanted) : screens_box(server, screen);
-	pointer_go(server, point(x, box.x, box.width), point(y, box.y, box.height));
+	point_go(server, point(x, box.x, box.width), point(y, box.y, box.height));
 }

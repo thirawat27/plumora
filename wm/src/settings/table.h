@@ -6,6 +6,7 @@
 #include <stdint.h>
 
 struct server;
+struct window;
 
 // What has more of the list behind its name.
 enum within {
@@ -23,6 +24,7 @@ struct action {
 	bool (*can_say)(const char *text); // whether that makes sense, or NULL when everything does
 	const char *line; // or this, for the shell, when no desktop knows the action
 	enum within within; // or one of these
+	void (*holds)(struct window *window); // what a button does instead, as long as it is held on a window
 	uint32_t value;
 	const char *help;
 };

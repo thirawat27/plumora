@@ -58,6 +58,7 @@ the tests of Luminus have tried. What stands there about labwc comes from its ma
 | From a script | Every action, the state as JSON, and what changes | Reading the settings again, and ending it |
 | Tabs of windows of any program | Yes | No |
 | Windows that arrange themselves | Four ways, for each workspace | No. Windows snap to edges and regions |
+| Swipes, pinches, corners and edges that do something | Yes, for every action | No |
 | A screen for others to look at, whose picture can be held | Yes | No |
 | A check of the settings before they count | `luminus check`, with the line and what it may have been | No option for it |
 | Text and icons on titles | No, or another program draws them | Yes, with themes |

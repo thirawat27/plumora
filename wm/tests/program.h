@@ -56,6 +56,7 @@ struct program {
 	uint32_t layout; // of the keyboard, the first one is 0
 	uint32_t serial, button; // of the last button
 	unsigned clicks; // how often a button went down
+	unsigned scrolls; // how often it heard of a wheel
 	struct ext_foreign_toplevel_handle_v1 *last_name;
 	struct zwlr_foreign_toplevel_handle_v1 *last_handle;
 };

@@ -69,11 +69,14 @@ sources = files(
 	'src/draw/shape.c',
 	'src/input/across.c',
 	'src/input/below.c',
+	'src/input/corner.c',
 	'src/input/cursor.c',
 	'src/input/device.c',
 	'src/input/follow.c',
+	'src/input/gesture.c',
 	'src/input/grab.c',
 	'src/input/keyboard.c',
+	'src/input/point.c',
 	'src/input/pointer.c',
 	'src/input/press.c',
 	'src/input/touch.c',
@@ -116,6 +119,7 @@ sources = files(
 	'src/settings/shortcut.c',
 	'src/settings/table.c',
 	'src/settings/which.c',
+	'src/settings/trigger.c',
 	'src/window/adjust.c',
 	'src/window/aside.c',
 	'src/window/attention.c',
@@ -126,6 +130,7 @@ sources = files(
 	'src/window/place.c',
 	'src/window/plain.c',
 	'src/window/rearrange.c',
+	'src/window/slide.c',
 	'src/window/snap.c',
 	'src/window/strip.c',
 	'src/window/tabs.c',
@@ -178,6 +183,7 @@ protocols = {
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
+	'pointer-gestures-unstable-v1': wayland_protocols / 'unstable/pointer-gestures/pointer-gestures-unstable-v1.xml',
 	'xdg-activation-v1': wayland_protocols / 'staging/xdg-activation/xdg-activation-v1.xml',
 	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
 	'idle-inhibit-unstable-v1': wayland_protocols / 'unstable/idle-inhibit/idle-inhibit-unstable-v1.xml',
@@ -205,7 +211,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'deeds', 'desktop', 'drag', 'effects', 'idle', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'deeds', 'desktop', 'drag', 'effects', 'idle', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'swipes', 'tabs', 'talk', 'tile', 'titles', 'touch', 'triggers', 'trust', 'wanted', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

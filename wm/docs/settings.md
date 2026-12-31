@@ -28,6 +28,11 @@ writes one with everything in it, and `luminus example` shows the same at any ti
 |---|---|
 | `gap = 8` | A setting: all of them are [below](#all-settings) |
 | `key super+b = run firefox` | [A key](keys.md) and what it does |
+| `mouse super+middle = close` | [A button or the wheel](keys.md#mice-touchpads-corners-and-edges) of a mouse, with keys beside it |
+| `swipe 3 up = windows next` | Three or four fingers on a touchpad that go `left`, `right`, `up` or `down` |
+| `pinch 4 in = show-desktop` | Three or four that go closer together, or with `out` apart |
+| `corner top-left = show-desktop` | The pointer that rests in a corner of the screen |
+| `touch left = workspace previous` | A finger that comes from an edge of a touchscreen |
 | `window firefox = workspace 2` | [What happens to the windows](rules.md) of a program |
 | `screen HDMI-A-1 = scale 1.5` | [Size, scale and place](screens.md#size-scale-and-place) of a screen |
 | `start = waybar` | A program that begins together with Luminus. It does not begin again when you save the file |
@@ -51,7 +56,7 @@ This table is written by the program itself.
 | `line color` | a color | `#565866` | The color of the thin line around windows with a title |
 | `focus` | click or pointer | `click` | Which window has the keyboard: the one that was clicked, or the one below the pointer |
 | `focus raise` | 0 to 10000 | `0` | With "focus = pointer", after so many milliseconds that window comes to the front. 0 is never |
-| `usual keys` | yes or no | `yes` | Whether the keys at the end of this file are there without being written down |
+| `usual keys` | yes or no | `yes` | Whether the keys, buttons and swipes at the end of this file are there without being written down |
 | `keyboard layout` | text | empty | One or more layouts, such as "us, th". Super+Space goes to the next one. Empty is that of the system |
 | `keyboard variant` | text | empty | A variant for each of the layouts, such as "dvorak," |
 | `keyboard options` | text | empty | Options of XKB, such as "caps:escape, grp:alt_shift_toggle" |
@@ -74,6 +79,7 @@ This table is written by the program itself.
 | `touchpad typing` | yes or no | `yes` | Whether the touchpad rests while somebody types |
 | `cursor theme` | text | empty | The name of the pictures of the pointer. Empty is that of the system |
 | `cursor size` | 8 to 256 | `24` | How large they are |
+| `corner delay` | 0 to 5000 | `300` | How many milliseconds the pointer has to rest in a corner of the screen before that does something |
 <!-- end -->
 
 ## Windows and titles

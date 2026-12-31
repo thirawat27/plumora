@@ -3,7 +3,6 @@
 #include <linux/input-event-codes.h>
 #include <math.h>
 #include <stdlib.h>
-#include <time.h>
 #include <wlr/types/wlr_cursor.h>
 #include <wlr/types/wlr_cursor_shape_v1.h>
 #include <wlr/types/wlr_data_device.h>
@@ -15,22 +14,18 @@
 #include "base/server.h"
 #include "base/tap.h"
 #include "draw/scene.h"
-#include "input/below.h"
+#include "input/corner.h"
 #include "input/cursor.h"
-#include "input/follow.h"
 #include "input/grab.h"
+#include "input/point.h"
 #include "input/press.h"
 #include "input/wheel.h"
 #include "settings/settings.h"
 #include "window/frame.h"
-#include "window/window.h"
-#include "window/windows.h"
 
 struct pointer {
 	struct server *server;
 	struct wlr_cursor *cursor;
-
-	double origin_x, origin_y; // of the surface that has the pointer
 
 	struct wl_listener motion;
 	struct wl_listener motion_absolute;
@@ -45,58 +40,6 @@ struct pointer {
 	struct wl_listener let_go;
 };
 
-// What is dragged hangs on the pointer.
-static void carry(struct pointer *pointer) {
-	wlr_scene_node_set_position(&pointer->server->depths[DEPTH_DRAG]->node, (int)pointer->cursor->x,
-		(int)pointer->cursor->y);
-}
-
-static void pass(struct pointer *pointer, uint32_t time, bool by_hand) {
-	struct wlr_seat *seat = pointer->server->seat;
-	const struct wlr_seat_pointer_state *state = &seat->pointer_state;
-	// While a button is held, all belongs to the surface where it went down. Menus and what is dragged have ways of
-	// their own.
-	if (state->button_count > 0 && state->focused_surface != NULL && !wlr_seat_pointer_has_grab(seat)) {
-		wlr_seat_pointer_notify_motion(seat, time, pointer->cursor->x - pointer->origin_x,
-			pointer->cursor->y - pointer->origin_y);
-		return;
-	}
-	struct below below = below_at(pointer->server, pointer->cursor->x, pointer->cursor->y);
-	struct window *held = frame_held();
-	if (by_hand && held == NULL && !wlr_seat_pointer_has_grab(seat)) {
-		follow_pointer(pointer->server, below_window(&below));
-	}
-	if (below.surface == NULL || held != NULL) {
-		struct window *window = held != NULL ? held : below_window(&below);
-		cursor_show(pointer->server, frame_point(window, pointer->cursor->x, pointer->cursor->y));
-		wlr_seat_pointer_notify_clear_focus(seat);
-		return;
-	}
-	frame_point(NULL, 0, 0);
-	pointer->origin_x = pointer->cursor->x - below.x;
-	pointer->origin_y = pointer->cursor->y - below.y;
-	wlr_seat_pointer_notify_enter(seat, below.surface, below.x, below.y);
-	wlr_seat_pointer_notify_motion(seat, time, below.x, below.y);
-}
-
-static void moved(struct pointer *pointer, uint32_t time) {
-	if (!grab_moved(pointer->cursor->x, pointer->cursor->y)) {
-		carry(pointer);
-		pass(pointer, time, true);
-	}
-}
-
-void pointer_put(struct server *server, double x, double y, uint32_t time) {
-	wlr_cursor_warp_closest(server->cursor, NULL, x, y);
-	moved(server->pointer, time);
-}
-
-void pointer_go(struct server *server, double x, double y) {
-	struct timespec now;
-	clock_gettime(CLOCK_MONOTONIC, &now);
-	pointer_put(server, x, y, (uint32_t)(now.tv_sec * 1000 + now.tv_nsec / 1000000));
-}
-
 static void on_motion(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, motion);
 	const struct wlr_pointer_motion_event *event = data;
@@ -105,7 +48,8 @@ static void on_motion(struct wl_listener *listener, void *data) {
 		return;
 	}
 	wlr_cursor_move(pointer->cursor, &event->pointer->base, event->delta_x, event->delta_y);
-	moved(pointer, event->time_msec);
+	point_moved(pointer->server, event->time_msec);
+	corners_pointer();
 }
 
 static void on_motion_absolute(struct wl_listener *listener, void *data) {
@@ -113,7 +57,8 @@ static void on_motion_absolute(struct wl_listener *listener, void *data) {
 	const struct wlr_pointer_motion_absolute_event *event = data;
 	cursor_reveal(pointer->server);
 	wlr_cursor_warp_absolute(pointer->cursor, &event->pointer->base, event->x, event->y);
-	moved(pointer, event->time_msec);
+	point_moved(pointer->server, event->time_msec);
+	corners_pointer();
 }
 
 void pointer_button(struct server *server, uint32_t button, bool down, uint32_t time) {
@@ -123,13 +68,13 @@ void pointer_button(struct server *server, uint32_t button, bool down, uint32_t 
 		grab_end(pointer->cursor->x, pointer->cursor->y);
 		// The program has seen the button go down, so it has to see it go up.
 		wlr_seat_pointer_notify_button(server->seat, time, button, state);
-		pass(pointer, time, false);
+		point_pass(server, time);
 		return;
 	}
 	if (!down && frame_held() != NULL) {
 		if (button == BTN_LEFT) {
 			frame_release();
-			pass(pointer, time, false);
+			point_pass(server, time);
 		}
 		return;
 	}
@@ -138,7 +83,7 @@ void pointer_button(struct server *server, uint32_t button, bool down, uint32_t 
 	}
 	wlr_seat_pointer_notify_button(server->seat, time, button, state);
 	if (!down) {
-		pass(pointer, time, false);
+		point_pass(server, time);
 	}
 }
 
@@ -147,6 +92,7 @@ static void on_button(struct wl_listener *listener, void *data) {
 	const struct wlr_pointer_button_event *event = data;
 	cursor_reveal(pointer->server);
 	tap_spoil();
+	corners_button();
 	pointer_button(pointer->server, event->button, event->state == WL_POINTER_BUTTON_STATE_PRESSED, event->time_msec);
 }
 
@@ -154,6 +100,9 @@ static void on_axis(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, axis);
 	const struct wlr_pointer_axis_event *event = data;
 	tap_spoil();
+	if (press_scroll(pointer->server, event)) {
+		return;
+	}
 	const bool by_fingers = event->source == WL_POINTER_AXIS_SOURCE_FINGER;
 	const double times = (by_fingers ? settings()->touchpad_scroll : settings()->mouse_scroll) / 100.0;
 	wlr_seat_pointer_notify_axis(pointer->server->seat, event->time_msec, event->orientation, event->delta * times,
@@ -209,13 +158,13 @@ static void on_start_drag(struct wl_listener *listener, void *data) {
 	if (drag->icon != NULL) {
 		// It is gone together with the icon.
 		wlr_scene_drag_icon_create(pointer->server->depths[DEPTH_DRAG], drag->icon);
-		carry(pointer);
+		point_carry(pointer->server);
 	}
 }
 
 static void on_let_go(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, let_go);
-	pass(pointer, 0, false);
+	point_pass(pointer->server, 0);
 }
 
 static void listen(struct wl_signal *signal, struct wl_listener *listener, wl_notify_func_t notify) {

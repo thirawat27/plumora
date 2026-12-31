@@ -127,12 +127,10 @@ static void complain(const char *name, bool last, char wrong[]) {
 	}
 }
 
-struct keys keys_read(struct xkb_keymap *english, const char *text, char wrong[]) {
-	struct keys keys = {0};
-	char copy[128];
+char *keys_read_modifiers(char *text, uint32_t *held, char wrong[]) {
+	char *part = text;
+	*held = 0;
 	wrong[0] = '\0';
-	snprintf(copy, sizeof(copy), "%s", text);
-	char *part = copy;
 	// The last plus may be the key itself, as in "super++".
 	for (char *plus = strchr(part, '+'); plus != NULL && plus[1] != '\0' && plus != part; plus = strchr(part, '+')) {
 		*plus = '\0';
@@ -140,12 +138,22 @@ struct keys keys_read(struct xkb_keymap *english, const char *text, char wrong[]
 		const uint32_t modifier = modifier_of(name);
 		if (modifier == 0) {
 			complain(name, false, wrong);
-			return keys;
+			return part;
 		}
-		keys.modifiers |= modifier;
+		*held |= modifier;
 		part = plus + 1;
 	}
-	const char *name = words_trim(part);
+	return words_trim(part);
+}
+
+struct keys keys_read(struct xkb_keymap *english, const char *text, char wrong[]) {
+	struct keys keys = {0};
+	char copy[128];
+	snprintf(copy, sizeof(copy), "%s", text);
+	const char *name = keys_read_modifiers(copy, &keys.modifiers, wrong);
+	if (wrong[0] != '\0') {
+		return keys;
+	}
 	if (keys.modifiers == 0 && modifier_of(name) == WLR_MODIFIER_LOGO) {
 		keys.sign = XKB_KEY_Super_L; // alone, see shortcut_tap
 		return keys;

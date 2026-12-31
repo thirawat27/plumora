@@ -63,3 +63,35 @@ void finger_up(struct program *program, struct fingers *fingers, int finger) {
 	luminus_trial_v1_touch_frame(fingers->trial);
 	program_settle(program);
 }
+
+void fingers_begin(struct program *program, struct fingers *fingers, unsigned count) {
+	luminus_trial_v1_swipe_begin(fingers->trial, count);
+	program_settle(program);
+}
+
+void fingers_go(struct program *program, struct fingers *fingers, int x, int y) {
+	for (int step = 0; step < 10; step++) {
+		luminus_trial_v1_swipe_move(fingers->trial, wl_fixed_from_double(x / 10.0), wl_fixed_from_double(y / 10.0));
+	}
+	program_settle(program);
+}
+
+void fingers_end(struct program *program, struct fingers *fingers, bool cancelled) {
+	luminus_trial_v1_swipe_end(fingers->trial, cancelled);
+	program_settle(program);
+}
+
+void fingers_swipe(struct program *program, struct fingers *fingers, unsigned count, int x, int y) {
+	fingers_begin(program, fingers, count);
+	fingers_go(program, fingers, x, y);
+	fingers_end(program, fingers, false);
+}
+
+void fingers_pinch(struct program *program, struct fingers *fingers, unsigned count, double scale) {
+	luminus_trial_v1_pinch_begin(fingers->trial, count);
+	for (int step = 1; step <= 10; step++) {
+		luminus_trial_v1_pinch_move(fingers->trial, wl_fixed_from_double(1 + (scale - 1) * step / 10));
+	}
+	luminus_trial_v1_pinch_end(fingers->trial, 0);
+	program_settle(program);
+}

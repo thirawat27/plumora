@@ -18,6 +18,10 @@ struct space {
 	enum way way; // how its windows are arranged
 	double first; // the part of the first window, or 0 while nobody has said anything
 	int along; // where the screen begins in a row
+
+	// While fingers move the workspaces of its screen: see slide.h.
+	int away; // so many points to the right of its place
+	bool passes; // it is seen as well, beside the one that the screen shows
 };
 
 #endif

@@ -7,7 +7,7 @@
 #include <wlr/types/wlr_output_layout.h>
 
 #include "base/server.h"
-#include "input/pointer.h"
+#include "input/point.h"
 #include "screen/screen.h"
 #include "window/desk.h"
 #include "window/window.h"
@@ -52,7 +52,7 @@ static void go(struct server *server, struct screen *there) {
 	}
 	server->screen = there;
 	desk_use_next(server);
-	pointer_go(server, to.x + there->pointer_x * to.width, to.y + there->pointer_y * to.height);
+	point_go(server, to.x + there->pointer_x * to.width, to.y + there->pointer_y * to.height);
 }
 
 static void take(struct server *server, const struct screen *there) {

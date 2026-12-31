@@ -38,7 +38,10 @@ Super is the key with the Windows sign.
   all of it.
 - Click twice on the title to fill the screen.
 - Rest a window on the title of another one for a moment, and let go: now they are tabs.
+- Three fingers on a touchpad that go to the left or right change the workspace.
 - A finger does the same as a mouse. Where a program knows nothing of fingers, one that rests is the right button.
+
+More of these, and the corners of the screen, are in [Keys and actions](keys.md#mice-touchpads-corners-and-edges).
 
 A window without a title draws its own, as those of GNOME do.
 

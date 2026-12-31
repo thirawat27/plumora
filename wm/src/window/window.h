@@ -132,6 +132,10 @@ struct window *window_meant(const struct server *server);
 struct window *window_root(struct window *window);
 // Whether the screen says where it is, and not the window itself.
 bool window_fills(const struct window *window);
+// Shows and hides it, and puts it where it is seen, while its workspace moves by.
+void window_slide(struct window *window);
+// Whether it is put away, or the one that it is a dialog of.
+bool window_is_minimized(const struct window *window);
 // Whether its workspace is seen, and it as well.
 bool window_is_drawn(const struct window *window);
 // Whether it has a title of ours.

@@ -57,6 +57,7 @@ static void on_pointer_button(void *data, struct wl_pointer *pointer, uint32_t s
 	((struct program *)data)->clicks += state;
 }
 static void on_pointer_axis(void *data, struct wl_pointer *pointer, uint32_t time, uint32_t axis, wl_fixed_t value) {
+	((struct program *)data)->scrolls++;
 }
 static const struct wl_pointer_listener pointer_listener = {
 	.enter = on_pointer_enter,

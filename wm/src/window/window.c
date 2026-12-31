@@ -19,10 +19,15 @@ void window_finish(struct window *window) {
 	wlr_scene_node_destroy(&window->tree->node);
 }
 
+static void show_place(struct window *window) {
+	const bool moves = window->space != NULL && !window_root(window)->everywhere;
+	wlr_scene_node_set_position(&window->tree->node, window->box.x + (moves ? window->space->away : 0), window->box.y);
+}
+
 static void put(struct window *window, int x, int y) {
 	window->box.x = x;
 	window->box.y = y;
-	wlr_scene_node_set_position(&window->tree->node, x, y);
+	show_place(window);
 	wl_signal_emit_mutable(&window->events.placed, window);
 }
 
@@ -104,8 +109,21 @@ bool window_fills(const struct window *window) {
 	return window->maximized || window->fullscreen || window->tile.on || window->side != 0;
 }
 
+void window_slide(struct window *window) {
+	show_place(window);
+	wlr_scene_node_set_enabled(&window->tree->node, window_is_drawn(window));
+}
+
+bool window_is_minimized(const struct window *window) {
+	while (window != NULL && !window->minimized) {
+		window = window->parent;
+	}
+	return window != NULL;
+}
+
 bool window_is_drawn(const struct window *window) {
-	return window->seen && !window->tile.waits && !window->covered;
+	const bool passes = window->shown && window->space != NULL && window->space->passes && !window_is_minimized(window);
+	return (window->seen || passes) && !window->tile.waits && !window->covered;
 }
 
 bool window_is_titled(const struct window *window) {

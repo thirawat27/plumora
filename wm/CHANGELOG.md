@@ -14,6 +14,7 @@ Not released yet. This is the first one, for people who want to try it and tell 
 - Keys, rules for windows and scripts use the same names for what they do.
 - `luminus do`, `luminus get` and `luminus watch` for scripts.
 - Windows in halves and quarters, and four ways in which they arrange themselves.
+- Buttons of a mouse, swipes, pinches, corners and the edges of a touchscreen do the same things as keys.
 - Tabs of windows of any program, windows that are put aside, and windows of which only the title is seen.
 - Lines for each screen, with its size, rate, scale and place.
 - Workspaces for each screen, and a stage for a screen that others look at.

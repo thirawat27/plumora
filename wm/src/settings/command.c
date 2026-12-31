@@ -13,6 +13,7 @@
 #include "settings/action.h"
 #include "settings/config.h"
 #include "settings/shortcut.h"
+#include "settings/trigger.h"
 
 static int wrongs;
 
@@ -38,6 +39,7 @@ static int check(const char *path) {
 	if (wrongs == 0) {
 		printf("Everything is right.\n");
 	}
+	triggers_finish();
 	shortcuts_finish();
 	return wrongs > 0;
 }

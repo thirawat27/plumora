@@ -30,6 +30,22 @@ behind the keys it goes on as long as they are held. Several actions have commas
 .B none
 takes a key away.
 .TP
+.B mouse \fIkeys\fR+\fIbutton\fR = \fIactions\fR
+The same for a mouse, with left, middle, right, back, forward, scroll\-up, scroll\-down, scroll\-left or scroll\-right.
+Only back and forward need no key beside them.
+.TP
+.B swipe \fI3 or 4\fR \fIdirection\fR = \fIactions\fR
+So many fingers on a touchpad that go left, right, up or down.
+.TP
+.B pinch \fI3 or 4\fR \fIin or out\fR = \fIactions\fR
+The same for fingers that go closer together or apart.
+.TP
+.B corner \fIcorner\fR = \fIactions\fR
+The pointer that rests in the corner top\-left, top\-right, bottom\-left or bottom\-right of the screen.
+.TP
+.B touch \fIedge\fR = \fIactions\fR
+A finger that comes from the left, right, top or bottom edge of a touchscreen.
+.TP
 .B window \fIprogram\fR [title \fItitle\fR] = \fIactions\fR
 What happens to the windows of a program as they come. A * stands for any letters. Three more actions are only for this:
 .B workspace 2
@@ -101,7 +117,7 @@ With "focus = pointer", after so many milliseconds that window comes to the fron
 Without it: 0.
 .TP
 \fBusual keys\fR = \fIyes or no\fR
-Whether the keys at the end of this file are there without being written down.
+Whether the keys, buttons and swipes at the end of this file are there without being written down.
 Without it: yes.
 .TP
 \fBkeyboard layout\fR = text
@@ -191,6 +207,10 @@ Without it: empty.
 \fBcursor size\fR = \fI8 to 256\fR
 How large they are.
 Without it: 24.
+.TP
+\fBcorner delay\fR = \fI0 to 5000\fR
+How many milliseconds the pointer has to rest in a corner of the screen before that does something.
+Without it: 300.
 .\" end
 .SH USUAL KEYS
 These are there from the beginning, unless
@@ -260,6 +280,10 @@ key super+p                       = stage
 key super+shift+p                 = stage hold
 key super+1                       = workspace 1 and so on to workspace 9
 key super+shift+1                 = workspace take 1 and so on to workspace take 9
+mouse super+left                  = move
+mouse super+right                 = resize
+swipe 3 left                      = workspace next
+swipe 3 right                     = workspace previous
 .fi
 .\" end
 .SH SEE ALSO

@@ -8,6 +8,7 @@
 
 struct near;
 struct server;
+struct window;
 
 // One or more things to do after each other.
 struct orders;
@@ -26,6 +27,12 @@ void orders_free(struct orders *orders);
 void orders_do(struct server *server, const struct orders *orders);
 // The same for a window that has just come: "maximize" makes it so, also when it already is.
 void orders_do_new(struct server *server, const struct orders *orders);
+
+// The same from a button that is held on this window, which is used: "move" and "resize" go on until it is let go. False,
+// and nothing has happened, when they are to do that beside all windows, with NULL.
+bool orders_do_held(struct server *server, struct window *window, const struct orders *orders);
+// 1 when they only go to the next workspace, -1 when to the one before, and otherwise 0.
+int orders_way(const struct orders *orders);
 
 // A list of all of them for people, with what they do.
 void actions_print(FILE *file);

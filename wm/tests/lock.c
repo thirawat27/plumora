@@ -4,7 +4,9 @@
 #include <string.h>
 
 #include "ext-session-lock-v1-client.h"
+#include "finger.h"
 #include "program.h"
+#include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
 #include "xdg-shell-client.h"
 
@@ -140,6 +142,32 @@ static void popup_opens(struct sheet *window) {
 	program_settle(program);
 }
 
+// Neither does a button that moves windows, nor a swipe that began before.
+static void nothing_moves(struct program *program) {
+	struct fingers *fingers = fingers_start(program, false);
+	int before[4], after[4];
+	struct shot shot = shot_screen(program);
+	CHECK(shot_find(&shot, RED, before));
+	hand_move(program, 640, 360);
+	fingers_begin(program, fingers, 3);
+	fingers_go(program, fingers, -200, 0);
+	struct locker locker = lock(program);
+	CHECK(locker.locked);
+	fingers_go(program, fingers, -200, 0);
+	CHECK(is_all(program, 0));
+	fingers_end(program, fingers, false);
+	fingers_swipe(program, fingers, 3, -300, 0);
+	zwp_virtual_keyboard_v1_modifiers(program->keys, SUPER, 0, 0, 0);
+	hand_press(program, true);
+	hand_move(program, 700, 400);
+	hand_press(program, false);
+	zwp_virtual_keyboard_v1_modifiers(program->keys, 0, 0, 0, 0);
+	unlock(&locker);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(shot_find(&shot, RED, after) && memcmp(before, after, sizeof(before)) == 0);
+}
+
 static void nothing_gets_through(struct program *program, struct sheet *red) {
 	struct locker locker = lock(program);
 	CHECK(locker.locked && !locker.finished);
@@ -225,6 +253,7 @@ int main(int count, char *words[]) {
 	struct program *program = program_start(words[1]);
 	struct sheet *red = window_open(program, 400, 300, RED, "Red");
 	nothing_gets_through(program, red);
+	nothing_moves(program);
 	it_breaks(program, red);
 	screens_come_and_go(program, red);
 	// It also ends while the screens are locked.

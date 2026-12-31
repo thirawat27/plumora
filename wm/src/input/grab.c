@@ -163,6 +163,13 @@ void grab_resize(struct window *window, uint32_t edges) {
 	}
 }
 
+void grab_resize_nearest(struct window *window) {
+	const struct wlr_cursor *cursor = window->server->cursor;
+	const struct wlr_box *box = &window->box;
+	const uint32_t edges = cursor->x < box->x + box->width / 2.0 ? WLR_EDGE_LEFT : WLR_EDGE_RIGHT;
+	grab_resize(window, edges | (cursor->y < box->y + box->height / 2.0 ? WLR_EDGE_TOP : WLR_EDGE_BOTTOM));
+}
+
 void grab_let_go(struct window *window) {
 	if (grab.window == window) {
 		snap_hide();

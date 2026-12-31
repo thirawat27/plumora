@@ -11,9 +11,11 @@
 #include "base/words.h"
 #include "programs/desktop.h"
 #include "programs/state.h"
+#include "screen/space.h"
 #include "settings/deed.h"
 #include "settings/table.h"
 #include "settings/which.h"
+#include "window/desk.h"
 #include "window/window.h"
 
 #define ELSE " else "
@@ -350,6 +352,51 @@ void orders_do_new(struct server *server, const struct orders *orders) {
 	bare = CHANGE_ON;
 	orders_do(server, orders);
 	bare = CHANGE_OTHER;
+}
+
+// The keyboard, to a window that may be gone by now.
+static void give_back(struct server *server, const struct window *last) {
+	struct window *window;
+	wl_list_for_each(window, &server->windows, link) {
+		if (window == last && window->seen) {
+			desk_use_behind(server, window);
+			return;
+		}
+	}
+}
+
+bool orders_do_held(struct server *server, struct window *window, const struct orders *orders) {
+	for (int at = 0; window == NULL && at < orders->count; at++) {
+		if (orders->list[at].action->holds != NULL) {
+			return false;
+		}
+	}
+	// What is meant for a window is not for one that is somewhere else.
+	const struct window *last = server->active;
+	if (window == NULL) {
+		desk_use(server, NULL);
+	}
+	for (int at = 0; at < orders->count; at++) {
+		const struct order *order = &orders->list[at];
+		if (order->action->holds == NULL) {
+			do_one(server, order);
+		} else if (server->active == window) {
+			order->action->holds(window);
+		}
+	}
+	if (window == NULL && server->active == NULL) {
+		give_back(server, last);
+	}
+	return true;
+}
+
+int orders_way(const struct orders *orders) {
+	if (orders->count != 1) {
+		return 0;
+	}
+	const struct order *order = &orders->list[0];
+	const bool goes = order->action->does == space_go;
+	return goes && order->value == SPACE_NEXT ? 1 : goes && order->value == SPACE_PREVIOUS ? -1 : 0;
 }
 
 void actions_print(FILE *file) {
