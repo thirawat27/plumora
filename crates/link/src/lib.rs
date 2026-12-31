@@ -3,6 +3,7 @@
 mod follower;
 mod message;
 mod place;
+mod power;
 mod signs;
 mod talk;
 mod wire;
@@ -10,6 +11,7 @@ mod wire;
 pub use follower::Follower;
 pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use place::socket;
+pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
 pub use talk::Talk;
 pub use wire::{Lines, line};

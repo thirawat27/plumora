@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::power::{Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 
 pub const VERSION: u32 = 2;
@@ -24,11 +25,20 @@ pub enum Ask {
 #[serde(rename_all = "kebab-case")]
 pub enum Act {
     /// Sets the setting of this name to what somebody typed.
-    Set { name: String, word: String },
+    Set {
+        name: String,
+        word: String,
+    },
     /// Back to the usual.
-    Forget { name: String },
+    Forget {
+        name: String,
+    },
     /// With the sign that has this number.
-    Sign { number: u32, does: SignAct },
+    Sign {
+        number: u32,
+        does: SignAct,
+    },
+    Power(PowerAct),
 }
 
 /// From the daemon.
@@ -48,6 +58,7 @@ pub enum Topic {
     Signs,
     SignMenu,
     Badges,
+    Power,
 }
 
 /// How something is, always all of it.
@@ -61,6 +72,7 @@ pub enum State {
     /// The one that is open.
     SignMenu(Option<SignMenu>),
     Badges(Vec<Badge>),
+    Power(Power),
 }
 
 impl State {
@@ -70,6 +82,7 @@ impl State {
             Self::Signs(_) => Topic::Signs,
             Self::SignMenu(_) => Topic::SignMenu,
             Self::Badges(_) => Topic::Badges,
+            Self::Power(_) => Topic::Power,
         }
     }
 }

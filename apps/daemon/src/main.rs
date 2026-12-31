@@ -11,6 +11,7 @@ use std::{io, thread};
 use hub::Hub;
 use keeper::Keeper;
 use plumora_link::Act;
+use plumora_power::Power;
 use plumora_settings::Settings;
 use plumora_signs::Signs;
 
@@ -38,11 +39,16 @@ fn run() -> Result<(), String> {
     let listener = door::open(&place).map_err(|error| format!("{}: {error}", place.display()))?;
     let hub = Arc::new(Hub::default());
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub));
-    let teller = Arc::clone(&hub);
-    let signs = Signs::start(None, move |state| teller.tell(state));
+    let tell = || {
+        let hub = Arc::clone(&hub);
+        move |state| hub.tell(state)
+    };
+    let signs = Signs::start(None, tell());
+    let power = Power::start(None, tell());
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Sign { number, does } => signs.act(number, does),
+        Act::Power(does) => power.act(does),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

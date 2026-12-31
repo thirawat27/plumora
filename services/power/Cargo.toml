@@ -1,0 +1,18 @@
+[package]
+name = "plumora-power"
+description = "The batteries, the light of the keys and the power plans for Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-bus.workspace = true
+plumora-link.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true

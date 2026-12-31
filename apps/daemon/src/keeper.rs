@@ -41,7 +41,7 @@ impl Keeper {
         match act {
             Act::Set { name, word } => settings.set_typed(&name, &word)?,
             Act::Forget { name } => settings.forget(&name),
-            Act::Sign { .. } => return Err("that is no setting".into()),
+            Act::Sign { .. } | Act::Power(_) => return Err("that is no setting".into()),
         }
         settings.save(&self.path).map_err(said)?;
         self.hub.tell(State::Settings(settings.text()));

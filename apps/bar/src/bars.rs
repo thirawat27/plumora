@@ -190,7 +190,8 @@ impl Program for Bars {
                 }
             }
             State::Badges(badges) => self.signs.badges = badges,
-            State::Settings(_) => {}
+            // It has not asked for the others.
+            _ => {}
         }
     }
 }
