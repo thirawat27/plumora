@@ -1,0 +1,125 @@
+//! Starts programs, which then have nothing to do with whoever has started them.
+
+use std::error::Error;
+use std::ffi::OsString;
+use std::fmt::{self, Display, Formatter};
+use std::io;
+use std::os::unix::process::CommandExt;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::thread;
+
+use crate::exec::{Line, Target, Wrong, program_in};
+use crate::files::find_program;
+use crate::folders::home;
+use crate::program::Program;
+use crate::terminal;
+
+/// How a program is started. The default is as from the menu.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Start<'a> {
+    /// The id of one of its actions.
+    pub action: Option<&'a str>,
+    pub targets: &'a [Target],
+    /// With this token of `xdg-activation` its window may come to the front.
+    pub token: Option<&'a str>,
+}
+
+/// Why a program did not start. The words are for people; whoever has them in other languages asks for the kind.
+#[derive(Debug)]
+pub enum StartError {
+    /// The file names a program that is not installed.
+    Missing { name: String, program: String },
+    /// Its file does not say how to start it.
+    Broken { name: String },
+    /// It has no action with this id.
+    NoAction { name: String, action: String },
+    /// It needs a terminal, and none is installed.
+    NoTerminal { name: String },
+    /// It was to open something, and opens nothing.
+    OpensNothing { name: String },
+    /// It opens only files that are on this computer.
+    NoFile { name: String, address: String },
+    /// The system said no.
+    Failed { name: String, error: io::Error },
+}
+
+impl Display for StartError {
+    fn fmt(&self, to: &mut Formatter) -> fmt::Result {
+        match self {
+            Self::Missing { name, program } => write!(to, "{name} cannot start: {program} is not installed"),
+            Self::Broken { name } => write!(to, "{name} cannot start: its .desktop file does not say how"),
+            Self::NoAction { name, action } => write!(to, "{name} has no action {action}"),
+            Self::NoTerminal { name } => write!(to, "{name} needs a terminal, and none is installed"),
+            Self::OpensNothing { name } => write!(to, "{name} does not open files"),
+            Self::NoFile { name, address } => write!(to, "{name} opens only files on this computer, not {address}"),
+            Self::Failed { name, error } => write!(to, "{name} cannot start: {error}"),
+        }
+    }
+}
+
+impl Error for StartError {}
+
+impl Program {
+    /// Starts it and does not wait. A program that takes only one file starts once for each.
+    pub fn start(&self, how: &Start) -> Result<(), StartError> {
+        let name = || self.name.clone();
+        let line = match how.action {
+            None => &self.line,
+            Some(id) => {
+                let action = self.actions.iter().find(|it| it.id == id);
+                &action.ok_or_else(|| StartError::NoAction { name: name(), action: id.to_string() })?.line
+            }
+        };
+        let commands = Line::read(line).and_then(|it| it.commands(how.targets, &self.about()));
+        let commands = commands.map_err(|wrong| match wrong {
+            Wrong::Broken => StartError::Broken { name: name() },
+            Wrong::OpensNothing => StartError::OpensNothing { name: name() },
+            Wrong::NoFile(address) => StartError::NoFile { name: name(), address },
+        })?;
+        let folder = self.folder.clone().filter(|it| it.is_dir()).unwrap_or_else(home);
+        let mut token = how.token;
+        for words in commands {
+            // It counts only once.
+            self.run(words, &folder, token.take())?;
+        }
+        Ok(())
+    }
+
+    fn run(&self, mut words: Vec<OsString>, folder: &Path, token: Option<&str>) -> Result<(), StartError> {
+        let missing = |program: &str| StartError::Missing { name: self.name.clone(), program: program.to_string() };
+        // A terminal or `env` starts all the same, and nobody would hear that the program is not there.
+        if let Some(program) = program_in(&words).filter(|it| find_program(it, folder).is_none()) {
+            return Err(missing(program));
+        }
+        if self.in_terminal {
+            let wanted = std::env::var("TERMINAL").ok();
+            let before = terminal::before(wanted.as_deref(), |it| find_program(it, folder).is_some());
+            let before = before.ok_or_else(|| StartError::NoTerminal { name: self.name.clone() })?;
+            words.splice(0..0, before.into_iter().map(OsString::from));
+        }
+        let first = words[0].to_string_lossy();
+        let place = find_program(&first, folder).ok_or_else(|| missing(&first))?;
+        start(&place, &words, folder, token).map_err(|error| StartError::Failed { name: self.name.clone(), error })
+    }
+}
+
+fn start(place: &PathBuf, words: &[OsString], folder: &Path, token: Option<&str>) -> io::Result<()> {
+    let mut command = Command::new(place);
+    command.arg0(&words[0]).args(&words[1..]).current_dir(folder);
+    // The input of a part of the desktop is its connection to the window manager, which can do more than others may.
+    // What a program prints would keep the journal of the desktop open.
+    command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    command.env_remove("WAYLAND_SOCKET");
+    // These were for whoever starts the program.
+    command.env_remove("XDG_ACTIVATION_TOKEN").env_remove("DESKTOP_STARTUP_ID");
+    if let Some(token) = token {
+        command.env("XDG_ACTIVATION_TOKEN", token);
+    }
+    // What ends the group of the desktop does not end the program.
+    command.process_group(0);
+    let mut child = command.spawn()?;
+    // Somebody has to hear that it has ended, or it stays as a zombie. Without a thread it goes with the desktop.
+    let _ = thread::Builder::new().name("program".into()).stack_size(64 << 10).spawn(move || child.wait());
+    Ok(())
+}

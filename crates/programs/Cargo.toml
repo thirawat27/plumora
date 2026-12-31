@@ -1,0 +1,13 @@
+[package]
+name = "plumora-programs"
+description = "The programs that are installed: their windows, their icons, and how they start"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rustix = { workspace = true, features = ["fs"] }
+
+[lints]
+workspace = true

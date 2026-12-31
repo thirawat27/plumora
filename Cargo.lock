@@ -2138,6 +2138,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-programs"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "rustix 1.1.7",
+]
+
+[[package]]
 name = "plumora-session"
 version = "1.0.0-alpha.0"
 dependencies = [
