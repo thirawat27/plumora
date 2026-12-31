@@ -6,13 +6,14 @@ use std::path::{Path, PathBuf};
 use toml::{Table, Value};
 
 /// The crates in `crates/`, each with those that it may use.
-const LAYERS: [(&str, &[&str]); 6] = [
+const LAYERS: [(&str, &[&str]); 7] = [
     ("base", &[]),
     ("words", &["base"]),
     ("settings", &["base", "words"]),
     ("link", &["base", "settings"]),
     ("surface", &["base"]),
-    ("look", &["base", "words", "settings", "link", "surface"]),
+    ("programs", &["base"]),
+    ("look", &["base", "words", "settings", "link", "surface", "programs"]),
 ];
 
 pub fn look(root: &Path) -> Result<Vec<String>, String> {

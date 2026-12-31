@@ -171,7 +171,8 @@ Plumora เป็นเดสก์ท็อป (DE) บน Wayland สำหร
 | `crates/settings` | ตารางการตั้งค่าทั้งหมด อ่านและเขียนไฟล์ | `base`, `words` |
 | `crates/link` | ข้อความระหว่าง daemon กับหน้าจอ | `base`, `settings` |
 | `crates/surface` | พื้นผิว Wayland และการคุยกับตัวจัดการหน้าต่าง | `base` |
-| `crates/look` | ธีม ไอคอน วิดเจ็ตร่วมบน Alovira การเข้าถึง | `base`, `words`, `settings`, `link`, `surface` (ทุกหน้าจอต้องเปลี่ยนตามการตั้งค่าทันที จึงฟัง daemon ที่นี่ที่เดียว) |
+| `crates/programs` | รายการโปรแกรมที่ติดตั้ง เจ้าของหน้าต่าง ไฟล์ไอคอน และการเริ่มโปรแกรม | `base` (แถบ เมนู แถบชื่อ และเดสก์ท็อปต้องใช้รายการเดียวกัน แต่ `apps` ห้ามพึ่งกัน) |
+| `crates/look` | ธีม ไอคอน วิดเจ็ตร่วมบน Alovira การเข้าถึง | `base`, `words`, `settings`, `link`, `surface`, `programs` (ทุกหน้าจอต้องเปลี่ยนตามการตั้งค่าทันที จึงฟัง daemon ที่นี่ที่เดียว) |
 | `services/<ชื่อ>` | บริการละหนึ่ง crate เช่น `network`, `sound`, `power` | `base`, `link` |
 | `apps/<ชื่อ>` | โปรเซสละหนึ่ง crate | crates ข้างบน `apps/daemon` ใช้ `services` ได้ด้วย |
 | `tools/dev` | คำสั่ง `cargo plumora` สำหรับสร้าง ทดสอบ และเปิดเครื่องเสมือน | อิสระ |
