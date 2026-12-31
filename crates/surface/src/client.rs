@@ -13,6 +13,7 @@ use crate::error::Error;
 use crate::globals::Globals;
 use crate::layer::{Layer, LayerId, Layers, Look};
 use crate::pointer::{Pointer, Shape};
+use crate::popup::{self, Popup};
 use crate::screens::{Screen, Screens};
 use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, State};
@@ -26,6 +27,7 @@ pub struct Client {
     offered: GlobalList,
     queue: EventQueue<State>,
     state: State,
+    seat: Option<WlSeat>,
 }
 
 impl Client {
@@ -56,10 +58,10 @@ impl Client {
             }
         }
         // Without one there is nothing to point with.
-        let _seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
+        let seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
         // The names of the screens, and what the seat has.
         queue.roundtrip(&mut state)?;
-        Ok(Self { connection, offered: list, queue, state })
+        Ok(Self { connection, offered: list, queue, state, seat })
     }
 
     pub fn screens(&self) -> Vec<Screen> {
@@ -104,6 +106,19 @@ impl Client {
         layers.open(&self.connection, &self.queue.handle(), globals, output, layer)
     }
 
+    /// Its first [`Event::Resized`] says that it can be drawn. There is none if its layer has gone.
+    pub fn open_popup(&mut self, popup: &Popup) -> Option<LayerId> {
+        let State { globals, layers, pointer, .. } = &mut self.state;
+        let click = self.seat.as_ref().zip(pointer.click);
+        popup::open(layers, &self.connection, &self.queue.handle(), globals, popup, click)
+    }
+
+    /// Says whether it could be moved. Otherwise it has to be closed and opened again.
+    pub fn change_popup(&mut self, id: LayerId, popup: &Popup) -> bool {
+        popup::change(&self.state.layers, &self.state.globals, &self.queue.handle(), id, popup)
+    }
+
+    /// The popups of a layer have to be closed before it.
     pub fn close(&mut self, id: LayerId) {
         self.state.layers.remove(id);
     }

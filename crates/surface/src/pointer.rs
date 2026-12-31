@@ -50,6 +50,8 @@ pub(crate) struct Pointer {
     /// The layer below it, and the number of the event with which it came there.
     on: Option<(LayerId, u32)>,
     shape: Option<Shape>,
+    /// The number of the last click.
+    pub(crate) click: Option<u32>,
     /// Since the last frame: a touchpad tells both directions after each other.
     scrolled: (f32, f32),
 }
@@ -108,7 +110,8 @@ impl Pointer {
             wl_pointer::Event::Motion { surface_x, surface_y, .. } => {
                 PointerEvent::Moved(surface_x as f32, surface_y as f32)
             }
-            wl_pointer::Event::Button { button, state: WEnum::Value(is), .. } => {
+            wl_pointer::Event::Button { serial, button, state: WEnum::Value(is), .. } => {
+                self.click = (is == ButtonState::Pressed).then_some(serial).or(self.click);
                 PointerEvent::Button { button: button_of(button)?, down: is == ButtonState::Pressed }
             }
             wl_pointer::Event::Axis { axis: WEnum::Value(axis), value, .. } => {

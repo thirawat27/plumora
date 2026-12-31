@@ -1,9 +1,7 @@
-//! What the bar knows of windows and workspaces, with the real window manager.
+//! What the bar knows of windows and workspaces.
 
-mod support;
-
+use crate::support::{Manager, until};
 use plumora_surface::{Window, Wish};
-use support::{Manager, until};
 
 #[test]
 fn windows_come_change_and_go() {

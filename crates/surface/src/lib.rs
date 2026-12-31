@@ -8,6 +8,7 @@ mod frames;
 mod globals;
 mod layer;
 mod pointer;
+mod popup;
 mod protocol;
 mod screens;
 mod spaces;
@@ -22,6 +23,7 @@ pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, FrameTab, 
 pub use layer::{Depth, Edges, Layer, LayerId, Look};
 pub use plumora_base::Area;
 pub use pointer::{Button, PointerEvent, Shape};
+pub use popup::{Popup, Side};
 pub use screens::{Screen, ScreenId};
 pub use spaces::{Space, SpaceId};
 pub use state::Event;

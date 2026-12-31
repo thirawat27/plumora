@@ -18,7 +18,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{Anch
 
 use crate::globals::Globals;
 use crate::screens::ScreenId;
-use crate::target::{Objects, Target};
+use crate::target::{Objects, Role, Target};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct LayerId(u32);
@@ -100,7 +100,7 @@ impl Layers {
         self.all.remove(&id);
     }
 
-    /// The layer to which a surface belongs.
+    /// The layer or popup to which a surface belongs.
     pub(crate) fn of(&self, surface: &WlSurface) -> Option<LayerId> {
         self.all.iter().find(|(_, shown)| shown.objects.surface == *surface).map(|(id, _)| *id)
     }
@@ -131,8 +131,7 @@ impl Layers {
             + Dispatch<ExtBackgroundEffectSurfaceV1, ()>
             + 'static,
     {
-        self.last += 1;
-        let id = LayerId(self.last);
+        let id = self.next();
         let depth = match layer.depth {
             Depth::Background => zwlr_layer_shell_v1::Layer::Background,
             Depth::Bottom => zwlr_layer_shell_v1::Layer::Bottom,
@@ -151,6 +150,30 @@ impl Layers {
         role.set_anchor(edges.into_iter().filter(|(is_at, _)| *is_at).map(|(_, edge)| edge).collect());
         role.set_size(layer.size.0, layer.size.1);
         role.set_exclusive_zone(layer.keeps);
+        self.add(id, connection, handle, globals, surface, Role::Layer(role));
+        id
+    }
+
+    pub(crate) fn next(&mut self) -> LayerId {
+        self.last += 1;
+        LayerId(self.last)
+    }
+
+    /// Keeps a new surface that has its role, and asks how large it may be.
+    pub(crate) fn add<S>(
+        &mut self,
+        id: LayerId,
+        connection: &Connection,
+        handle: &QueueHandle<S>,
+        globals: &Globals,
+        surface: WlSurface,
+        role: Role,
+    ) where
+        S: Dispatch<WpViewport, ()>
+            + Dispatch<WpFractionalScaleV1, LayerId>
+            + Dispatch<ExtBackgroundEffectSurfaceV1, ()>
+            + 'static,
+    {
         let objects = Objects {
             connection: connection.clone(),
             viewport: globals.viewports.get_viewport(&surface, handle, ()),
@@ -163,7 +186,6 @@ impl Layers {
         objects.surface.commit();
         let shown = Shown { objects: Arc::new(objects), size: None, scale: PARTS, look: Look::default() };
         self.all.insert(id, shown);
-        id
     }
 
     pub(crate) fn set_look<S>(&mut self, id: LayerId, look: Look, compositor: &WlCompositor, handle: &QueueHandle<S>)

@@ -13,14 +13,23 @@ use wayland_client::{Connection, Proxy};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::WpFractionalScaleV1;
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
+use wayland_protocols::xdg::shell::client::xdg_popup::XdgPopup;
+use wayland_protocols::xdg::shell::client::xdg_surface::XdgSurface;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::ZwlrLayerSurfaceV1;
 
-/// The objects of a layer. They end together, and not before the last one who draws into them.
+/// What a surface is for the window manager.
+#[derive(Debug)]
+pub(crate) enum Role {
+    Layer(ZwlrLayerSurfaceV1),
+    Popup(XdgSurface, XdgPopup),
+}
+
+/// The objects of a layer or a popup. They end together, and not before the last one who draws into them.
 #[derive(Debug)]
 pub(crate) struct Objects {
     pub(crate) connection: Connection,
     pub(crate) surface: WlSurface,
-    pub(crate) role: ZwlrLayerSurfaceV1,
+    pub(crate) role: Role,
     pub(crate) viewport: WpViewport,
     pub(crate) scale: WpFractionalScaleV1,
     /// Nothing in the plain window manager, which cannot blur.
@@ -34,7 +43,13 @@ impl Drop for Objects {
         }
         self.scale.destroy();
         self.viewport.destroy();
-        self.role.destroy();
+        match &self.role {
+            Role::Layer(layer) => layer.destroy(),
+            Role::Popup(surface, popup) => {
+                popup.destroy();
+                surface.destroy();
+            }
+        }
         self.surface.destroy();
     }
 }

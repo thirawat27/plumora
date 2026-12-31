@@ -12,10 +12,10 @@ use crate::protocol::luminus_desktop_v1::LuminusDesktopV1;
 use crate::protocol::luminus_window_v1::{self, LuminusWindowV1, State as Flags};
 
 /// Never used again for another window, as long as the program runs.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct WindowId(u32);
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct WindowId(pub u32);
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Window {
     pub id: WindowId,
     pub title: String,
@@ -46,6 +46,8 @@ pub enum Wish {
     /// To see it, wherever it is.
     Use,
     Hide,
+    /// To have it back where it was, without the keyboard.
+    Show,
     Close,
 }
 
@@ -119,6 +121,7 @@ impl Windows {
         match wish {
             Wish::Use => known.object._use(),
             Wish::Hide => known.object.set(Flags::Hidden, 1),
+            Wish::Show => known.object.set(Flags::Hidden, 0),
             Wish::Close => known.object.close(),
         }
     }
