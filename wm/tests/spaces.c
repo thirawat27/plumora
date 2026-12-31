@@ -11,6 +11,7 @@
 
 enum {
 	RED = 0xffff0000,
+	BLUE = 0xff0000ff,
 	GREEN = 0xff00ff00,
 	WHITE = 0xffffffff,
 	SHIFT = 1,
@@ -346,6 +347,35 @@ static void on_two_screens(struct program *program) {
 	CHECK(shown(0) == 4 && shown(1) == 3);
 	super(program, 0, KEY_3);
 	CHECK(!is_seen(program, RED) && !is_seen(program, GREEN));
+
+	// A screen keeps its workspaces and their names.
+	ext_workspace_group_handle_v1_create_workspace(bar.groups[1], "Kept");
+	commit(program);
+	CHECK(bar.count == 9);
+	CHECK(kill(program->manager, SIGUSR2) == 0);
+	program_settle(program);
+	CHECK(bar.count == 4);
+	CHECK(kill(program->manager, SIGUSR1) == 0);
+	program_settle(program);
+	CHECK(bar.count == 9 && strcmp(numbered(1, 5)->name, "Kept") == 0);
+
+	// A window that was hidden is shown when its screen goes, because its number is seen on the other one. There it still
+	// reaches over the edge to where the screen that goes was.
+	struct sheet *blue = window_open(program, 400, 300, BLUE, "Blue");
+	super(program, 0, KEY_O);
+	CHECK(!is_seen(program, BLUE) && blue->active);
+	hand_move(program, 900, 300);
+	hand_press(program, true);
+	xdg_toplevel_move(blue->toplevel, program->seat, program->serial);
+	program_settle(program);
+	hand_move(program, 1180, 300);
+	hand_press(program, false);
+	super(program, 0, KEY_1);
+	CHECK(shown(0) == 3 && shown(1) == 1);
+	CHECK(kill(program->manager, SIGUSR2) == 0);
+	program_settle(program);
+	CHECK(shown(0) == 3 && is_at(program, BLUE, 1000, 210));
+	sheet_close(blue);
 	sheet_close(white);
 	sheet_close(green);
 	sheet_close(red);

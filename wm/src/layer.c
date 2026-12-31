@@ -30,13 +30,14 @@ struct layer {
 	struct wl_listener commit;
 	struct wl_listener new_popup;
 	struct wl_listener destroy;
-	struct wl_listener output_destroy;
 };
 
 static struct {
 	struct server *server;
 	struct wl_listener new_surface;
 	struct wl_listener layout_change;
+	struct wl_listener screen_gone;
+	struct wl_listener stage_change;
 } parts;
 
 static struct wlr_scene_tree *tree_for(struct server *server, enum zwlr_layer_shell_v1_layer layer) {
@@ -52,6 +53,12 @@ static struct wlr_scene_tree *tree_for(struct server *server, enum zwlr_layer_sh
 	}
 }
 
+// On a stage only the picture behind the windows is seen.
+static bool is_seen(const struct layer *layer) {
+	const struct screen *screen = screens_of(layer->server, layer->surface->output);
+	return screen != NULL && (!screen->stage || layer->surface->current.layer == ZWLR_LAYER_SHELL_V1_LAYER_BACKGROUND);
+}
+
 // Those that keep a place for themselves come first, so that the others know what is left.
 static void arrange_some(struct screen *screen, struct server *server, bool keeps_place, struct wlr_box *free) {
 	const struct wlr_box all = screens_box(server, screen);
@@ -59,6 +66,15 @@ static void arrange_some(struct screen *screen, struct server *server, bool keep
 	wl_list_for_each_reverse(layer, &server->layers, link) {
 		if (layer->surface->output != screen->output || !layer->surface->initialized ||
 				(layer->surface->current.exclusive_zone > 0) != keeps_place) {
+			continue;
+		}
+		const bool seen = is_seen(layer);
+		wlr_scene_node_set_enabled(&layer->popups->node, seen);
+		wlr_scene_node_set_enabled(&layer->scene->tree->node, seen);
+		if (!seen) {
+			// It gets a size, but no place.
+			struct wlr_box none = all;
+			wlr_scene_layer_surface_v1_configure(layer->scene, &all, &none);
 			continue;
 		}
 		wlr_scene_layer_surface_v1_configure(layer->scene, &all, free);
@@ -88,7 +104,7 @@ static void share_keyboard(struct server *server) {
 		bool keeps = state->keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE &&
 			state->layer >= ZWLR_LAYER_SHELL_V1_LAYER_TOP;
 		bool asks = state->keyboard_interactive != ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_NONE && layer->clicked;
-		if (layer->mapped && (keeps || asks) &&
+		if (layer->mapped && is_seen(layer) && (keeps || asks) &&
 				(holder == NULL || state->layer > holder->surface->current.layer)) {
 			holder = layer;
 		}
@@ -152,7 +168,6 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 	wl_list_remove(&layer->commit.link);
 	wl_list_remove(&layer->new_popup.link);
 	wl_list_remove(&layer->destroy.link);
-	wl_list_remove(&layer->output_destroy.link);
 	wlr_scene_node_destroy(&layer->popups->node);
 	free(layer);
 	if (output != NULL) {
@@ -161,10 +176,21 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 }
 
 // The program hears of it and opens it again on another screen, if it wants to.
-static void on_output_destroy(struct wl_listener *listener, void *data) {
-	struct layer *layer = wl_container_of(listener, layer, output_destroy);
-	layer->surface->output = NULL;
-	wlr_layer_surface_v1_destroy(layer->surface);
+static void on_screen_gone(struct wl_listener *listener, void *data) {
+	const struct screen *screen = data;
+	struct layer *layer, *next;
+	wl_list_for_each_safe(layer, next, &parts.server->layers, link) {
+		if (layer->surface->output == screen->output) {
+			layer->surface->output = NULL;
+			wlr_layer_surface_v1_destroy(layer->surface);
+		}
+	}
+}
+
+static void on_stage_change(struct wl_listener *listener, void *data) {
+	const struct screen *screen = data;
+	arrange(parts.server, screen->output);
+	share_keyboard(parts.server);
 }
 
 static void on_new_surface(struct wl_listener *listener, void *data) {
@@ -172,10 +198,10 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 	struct wlr_layer_surface_v1 *surface = data;
 	if (surface->output == NULL) {
 		// On the screen that is used.
-		const struct screen *screen = screens_used(server);
+		const struct screen *screen = screens_own(server);
 		surface->output = screen != NULL ? screen->output : NULL;
 	}
-	struct layer *layer = surface->output != NULL ? calloc(1, sizeof(*layer)) : NULL;
+	struct layer *layer = screens_of(server, surface->output) != NULL ? calloc(1, sizeof(*layer)) : NULL;
 	if (layer == NULL) {
 		wlr_log(WLR_ERROR, "There is no place for the layer %s", surface->namespace);
 		wlr_layer_surface_v1_destroy(surface);
@@ -201,8 +227,6 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 	wl_signal_add(&surface->events.new_popup, &layer->new_popup);
 	layer->destroy.notify = on_destroy;
 	wl_signal_add(&surface->events.destroy, &layer->destroy);
-	layer->output_destroy.notify = on_output_destroy;
-	wl_signal_add(&surface->output->events.destroy, &layer->output_destroy);
 }
 
 static void on_layout_change(struct wl_listener *listener, void *data) {
@@ -218,6 +242,10 @@ void layers_start(struct server *server) {
 	struct wlr_layer_shell_v1 *shell = wlr_layer_shell_v1_create(server->display, 5);
 	parts.new_surface.notify = on_new_surface;
 	wl_signal_add(&shell->events.new_surface, &parts.new_surface);
+	parts.screen_gone.notify = on_screen_gone;
+	wl_signal_add(&server->events.screen_gone, &parts.screen_gone);
+	parts.stage_change.notify = on_stage_change;
+	wl_signal_add(&server->events.stage_change, &parts.stage_change);
 	parts.layout_change.notify = on_layout_change;
 	wl_signal_add(&server->layout->events.change, &parts.layout_change);
 }
@@ -225,4 +253,6 @@ void layers_start(struct server *server) {
 void layers_finish(struct server *server) {
 	wl_list_remove(&parts.new_surface.link);
 	wl_list_remove(&parts.layout_change.link);
+	wl_list_remove(&parts.screen_gone.link);
+	wl_list_remove(&parts.stage_change.link);
 }

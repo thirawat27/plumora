@@ -50,6 +50,9 @@ foreach file : [background_effect, shell]
 endforeach
 
 sources = files(
+	'src/across.c',
+	'src/arrange.c',
+	'src/away.c',
 	'src/background.c',
 	'src/card.c',
 	'src/desk.c',
@@ -59,6 +62,7 @@ sources = files(
 	'src/layer.c',
 	'src/list.c',
 	'src/main.c',
+	'src/mode.c',
 	'src/picture.c',
 	'src/place.c',
 	'src/pointer.c',
@@ -69,6 +73,7 @@ sources = files(
 	'src/shortcut.c',
 	'src/snap.c',
 	'src/space.c',
+	'src/stage.c',
 	'src/title.c',
 	'src/trial.c',
 	'src/trust.c',
@@ -110,6 +115,7 @@ protocols = {
 	'virtual-keyboard-unstable-v1': files('../protocol/virtual-keyboard-unstable-v1.xml'),
 	'wlr-foreign-toplevel-management-unstable-v1': files('../protocol/wlr-foreign-toplevel-management-unstable-v1.xml'),
 	'wlr-layer-shell-unstable-v1': files('../protocol/wlr-layer-shell-unstable-v1.xml'),
+	'wlr-output-management-unstable-v1': files('../protocol/wlr-output-management-unstable-v1.xml'),
 	'wlr-virtual-pointer-unstable-v1': files('../protocol/wlr-virtual-pointer-unstable-v1.xml'),
 }
 foreach name, file : protocols
@@ -129,7 +135,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['drag', 'effects', 'long', 'screens', 'snap', 'spaces', 'titles', 'trust', 'windows', 'x11']
+foreach name : ['drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces', 'stage', 'titles', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

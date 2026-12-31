@@ -34,7 +34,7 @@ void desk_look(struct server *server);
 // The screen of this workspace shows it, and its window that was used last gets the keyboard. A window that the pointer
 // holds comes along.
 void desk_show(struct space *space);
-// Its dialogs come along. This does not change which window has the keyboard.
+// This does not move it on the screen, and it does not change which window has the keyboard.
 void desk_put(struct window *window, struct space *space);
 
 #endif

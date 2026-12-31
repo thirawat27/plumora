@@ -98,6 +98,8 @@ void keys_press(struct program *program, uint32_t others, uint32_t key, uint32_t
 void keys_alt(struct program *program, uint32_t key);
 
 struct shot shot_screen(struct program *program);
+// Whether the screen stands still, so that there is nothing to take a picture of.
+bool shot_waits(struct program *program);
 struct shot shot_window(struct program *program, struct ext_foreign_toplevel_handle_v1 *name);
 uint32_t shot_dot(const struct shot *shot, int x, int y);
 // The first and last column and row with this color: left, top, right, bottom. False when there is none.

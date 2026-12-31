@@ -196,23 +196,41 @@ static struct wlr_box carry_over(struct wlr_box box, const struct screen *from, 
 	return box;
 }
 
-void windows_send(struct window *window, struct space *space) {
-	struct server *server = window->server;
+static void send_one(struct window *window, struct space *space) {
 	const struct screen *from = screen_of(window), *to = space->screen;
-	const bool used = window->active;
 	window->home.screen[0] = '\0';
 	desk_put(window, space);
-	if (from != NULL && from != to) {
-		window->before = carry_over(window->before, from, to);
-		if (fills(window)) {
-			fill(window, NULL);
-		} else {
-			struct wlr_box box = windows_reachable(window, carry_over(window->box, from, to));
-			window_move(window, box.x, box.y);
+	if (from == NULL || from == to) {
+		return;
+	}
+	window->before = carry_over(window->before, from, to);
+	if (fills(window)) {
+		fill(window, NULL);
+	} else {
+		struct wlr_box box = windows_reachable(window, carry_over(window->box, from, to));
+		window_move(window, box.x, box.y);
+	}
+}
+
+void windows_send(struct window *window, struct space *space) {
+	struct window *other;
+	send_one(window, space);
+	wl_list_for_each(other, &window->server->windows, link) {
+		if (other->parent == window) {
+			send_one(other, space);
 		}
 	}
-	if (used && !window->seen) {
-		desk_use_next(server);
+	if (window->server->active != NULL && !window->server->active->seen) {
+		desk_use_next(window->server);
+	}
+}
+
+void windows_swap(struct space *one, struct space *other) {
+	struct window *window;
+	wl_list_for_each(window, &one->screen->server->windows, link) {
+		if (window->space == one || window->space == other) {
+			send_one(window, window->space == one ? other : one);
+		}
 	}
 }
 

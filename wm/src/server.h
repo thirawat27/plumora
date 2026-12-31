@@ -31,6 +31,7 @@ struct server {
 	struct wl_event_loop *loop;
 	struct wl_event_source *asked_to_end[2]; // SIGTERM and SIGINT
 
+	bool ends; // it cleans up, and nothing new is begun
 	bool trusts_all; // every program may type, click and look at the screen: only for tests
 
 	struct wlr_backend *backend;
@@ -46,7 +47,8 @@ struct server {
 	struct wlr_scene_output_layout *scene_layout;
 	struct wlr_scene_rect *ground; // the color behind everything
 
-	struct wl_list screens; // struct screen.link
+	struct wl_list screens; // struct screen.link, those that are on
+	struct wl_list screens_off;
 	struct wl_list keyboards; // struct keyboard.link
 	struct wl_list windows; // struct window.link, the one used last comes first
 	struct wl_list layers; // struct layer.link
@@ -61,6 +63,8 @@ struct server {
 	struct {
 		struct wl_signal window_shown; // struct window
 		struct wl_signal screen_gone; // struct screen, whose workspaces are still there
+		struct wl_signal screens_change; // one came, went, moved or was set up
+		struct wl_signal stage_change; // struct screen, which became a stage or ended to be one
 		struct wl_signal space_gone; // struct space, which has no windows any more
 		struct wl_signal spaces_change; // there are others, or a screen shows another one
 		struct wl_signal screen_free; // the free part of the screens has changed

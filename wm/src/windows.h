@@ -28,8 +28,10 @@ void windows_set_framed(struct window *window, bool framed);
 
 // Somebody has moved it. It belongs to the screen now where most of it is.
 void windows_settle(struct window *window);
-// To a workspace, also one of another screen.
+// To a workspace, also one of another screen, together with its dialogs.
 void windows_send(struct window *window, struct space *space);
+// All windows of two workspaces.
+void windows_swap(struct space *one, struct space *other);
 
 // The place next to this one where it can be seen and held, as X11 lets programs choose their place.
 struct wlr_box windows_reachable(struct window *window, struct wlr_box box);

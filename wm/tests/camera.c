@@ -1,8 +1,9 @@
 // The pictures that a program of the tests takes: see program.h.
-#include "program.h"
+#include <poll.h>
 
 #include "ext-image-capture-source-v1-client.h"
 #include "ext-image-copy-capture-v1-client.h"
+#include "program.h"
 
 struct camera {
 	int width, height;
@@ -56,7 +57,8 @@ static const struct ext_image_copy_capture_frame_v1_listener frame_listener = {
 	.failed = on_failed,
 };
 
-static struct shot shoot(struct program *program, struct ext_image_capture_source_v1 *source) {
+// Without dots when nothing new is drawn for this long, in milliseconds. With 0 it waits.
+static struct shot shoot(struct program *program, struct ext_image_capture_source_v1 *source, int patience) {
 	struct camera camera = {0};
 	struct ext_image_copy_capture_session_v1 *session =
 		ext_image_copy_capture_manager_v1_create_session(program->cameras, source, 0);
@@ -71,10 +73,14 @@ static struct shot shoot(struct program *program, struct ext_image_capture_sourc
 	ext_image_copy_capture_frame_v1_attach_buffer(frame, buffer);
 	ext_image_copy_capture_frame_v1_damage_buffer(frame, 0, 0, shot.width, shot.height);
 	ext_image_copy_capture_frame_v1_capture(frame);
-	while (!camera.ready && !camera.failed) {
-		CHECK(wl_display_dispatch(program->display) >= 0);
+	for (int waited = 0; !camera.ready && !camera.failed && (patience == 0 || waited < patience); waited += 5) {
+		CHECK(patience == 0 ? wl_display_dispatch(program->display) >= 0 : wl_display_roundtrip(program->display) >= 0);
+		poll(NULL, 0, patience == 0 ? 0 : 5);
 	}
-	CHECK(camera.ready);
+	CHECK(camera.ready || (patience != 0 && !camera.failed));
+	if (!camera.ready) {
+		shot.dots = NULL;
+	}
 	ext_image_copy_capture_frame_v1_destroy(frame);
 	ext_image_copy_capture_session_v1_destroy(session);
 	ext_image_capture_source_v1_destroy(source);
@@ -84,11 +90,16 @@ static struct shot shoot(struct program *program, struct ext_image_capture_sourc
 }
 
 struct shot shot_screen(struct program *program) {
-	return shoot(program, ext_output_image_capture_source_manager_v1_create_source(program->screens, program->output));
+	return shoot(program, ext_output_image_capture_source_manager_v1_create_source(program->screens, program->output), 0);
+}
+
+bool shot_waits(struct program *program) {
+	return shoot(program, ext_output_image_capture_source_manager_v1_create_source(program->screens, program->output), 300)
+		.dots == NULL;
 }
 
 struct shot shot_window(struct program *program, struct ext_foreign_toplevel_handle_v1 *name) {
-	return shoot(program, ext_foreign_toplevel_image_capture_source_manager_v1_create_source(program->pictures, name));
+	return shoot(program, ext_foreign_toplevel_image_capture_source_manager_v1_create_source(program->pictures, name), 0);
 }
 
 uint32_t shot_dot(const struct shot *shot, int x, int y) {

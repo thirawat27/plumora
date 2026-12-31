@@ -16,6 +16,7 @@
 enum {
 	SHEETS = 8,
 	HIGH = 36,
+	MOST_SCREENS = 3,
 	MOST_GROWTH = 16 * 1024, // KiB
 };
 
@@ -140,7 +141,8 @@ static void change_window(struct sheet *sheet) {
 
 static void press_shortcut(struct program *program) {
 	enum { SHIFT = 1, CTRL = 4, SUPER = 64 };
-	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3};
+	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3,
+		KEY_GRAVE, KEY_O, KEY_P};
 	if (any(3) == 0) {
 		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
 		return;
@@ -173,7 +175,7 @@ static void do_something(void) {
 		change_drawer();
 	} else if (what < 97) {
 		// One stays, and it is of no use to have many.
-		bool more = all.screens < 3 && any(2) == 0;
+		bool more = all.screens < MOST_SCREENS && any(2) == 0;
 		if (more || all.screens > 1) {
 			all.screens += more ? 1 : -1;
 			CHECK(kill(program->manager, more ? SIGUSR1 : SIGUSR2) == 0);
@@ -196,6 +198,26 @@ static void do_something(void) {
 	}
 }
 
+// With one screen and no windows, because each of them has pictures of its own.
+static long memory_at_rest(pid_t manager) {
+	if (all.down) {
+		all.down = false;
+		hand_press(all.program, false);
+	}
+	for (int at = 0; at < SHEETS; at++) {
+		if (all.sheets[at] != NULL) {
+			sheet_close(all.sheets[at]);
+			all.sheets[at] = NULL;
+		}
+	}
+	for (; all.screens > 1; all.screens--) {
+		CHECK(kill(manager, SIGUSR2) == 0);
+		program_settle(all.program);
+	}
+	program_settle(all.program);
+	return memory_of(manager);
+}
+
 int main(int count, char *words[]) {
 	CHECK(count == 2);
 	const char *seconds = getenv("PLUMORA_LONG"), *given = getenv("PLUMORA_SEED");
@@ -207,16 +229,21 @@ int main(int count, char *words[]) {
 	all.screens = 1;
 	const pid_t manager = all.program->manager;
 
+	// The renderer keeps what it needed for the most screens there have been.
+	for (; all.screens < MOST_SCREENS; all.screens++) {
+		CHECK(kill(manager, SIGUSR1) == 0);
+		program_settle(all.program);
+	}
 	// After a fifth of the time everything has happened at least once.
 	long before = 0, steps = 0;
 	while (now() - begin < lasts) {
 		do_something();
 		steps++;
 		if (before == 0 && now() - begin > lasts / 5) {
-			before = memory_of(manager);
+			before = memory_at_rest(manager);
 		}
 	}
-	long after = memory_of(manager);
+	long after = memory_at_rest(manager);
 	bool checked = is_checked(manager);
 	printf("%ld steps, from %ld to %ld KiB\n", steps, before, after);
 	CHECK(checked || after - before < MOST_GROWTH);

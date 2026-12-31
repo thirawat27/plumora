@@ -5,6 +5,8 @@
 #include <wayland-server-core.h>
 #include <wlr/util/box.h>
 
+#include "mode.h"
+
 struct server;
 struct wlr_output;
 
@@ -20,10 +22,21 @@ struct space {
 	struct wlr_ext_workspace_handle_v1 *handle; // what programs see of it, or NULL
 };
 
+// Whether the picture of a screen stands still.
+enum held {
+	HELD_NOT,
+	HELD_SOON, // after one more picture, without the pointer of the card
+	HELD,
+};
+
 struct screen {
-	struct wl_list link; // server.screens
+	struct wl_list link; // server.screens, or server.screens_off
 	struct wlr_output *output;
-	struct wlr_scene_output *scene_output;
+	struct wlr_scene_output *scene_output; // NULL while it is off
+	struct setup setup;
+	bool stage; // others look at it: see stage.h
+	enum held held;
+	double pointer_x, pointer_y; // where the pointer was last, as parts of the size
 	struct wl_list spaces; // struct space.link, never empty
 	struct space *space; // the one that it shows
 	struct wlr_ext_workspace_group_handle_v1 *group; // what programs see of all of them, or NULL
@@ -39,11 +52,18 @@ struct screen {
 void screens_start(struct server *server);
 void screens_finish(struct server *server);
 
+// Turns it on or off, or changes its size or its place. False when it cannot do that, and then nothing has changed.
+bool screens_set(struct screen *screen, const struct setup *setup);
+
+// Also one that is off.
+struct screen *screens_any(struct server *server, const struct wlr_output *output);
 // The one at this place, or the nearest one. NULL only without any screen.
 struct screen *screens_at(struct server *server, double x, double y);
 struct screen *screens_of(struct server *server, const struct wlr_output *output);
 // The one that a person has used last. NULL only without any screen.
 struct screen *screens_used(struct server *server);
+// The same, but not one that others look at, as long as there is another one.
+struct screen *screens_own(struct server *server);
 // The workspace with this number, from 1 on, or the last one.
 struct space *screens_space(const struct screen *screen, unsigned number);
 unsigned screens_number(const struct space *space);

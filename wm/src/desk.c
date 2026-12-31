@@ -102,7 +102,8 @@ static void change_space(struct space *space) {
 	struct window *window;
 	space->screen->space = space;
 	wl_list_for_each(window, &server->windows, link) {
-		if (window->carried && window->space != NULL && window->space->screen == space->screen) {
+		const bool carried = window->carried || (window->parent != NULL && window->parent->carried);
+		if (carried && window->space != NULL && window->space->screen == space->screen) {
 			window->space = space;
 		}
 		look(window);
@@ -233,14 +234,7 @@ void desk_show(struct space *space) {
 }
 
 void desk_put(struct window *window, struct space *space) {
-	struct window *other;
 	window->space = space;
-	wl_list_for_each(other, &window->server->windows, link) {
-		if (other->parent == window) {
-			other->space = space;
-			look(other);
-		}
-	}
 	look(window);
 	// The lists of windows say on which screen it is.
 	wl_signal_emit_mutable(&window->events.change, window);

@@ -5,11 +5,13 @@
 #include <wlr/util/log.h>
 #include <xkbcommon/xkbcommon.h>
 
+#include "across.h"
 #include "desk.h"
 #include "screen.h"
 #include "server.h"
 #include "snap.h"
 #include "space.h"
+#include "stage.h"
 #include "window.h"
 
 enum {
@@ -89,6 +91,13 @@ static const struct shortcut {
 	{CTRL | SHIFT | SUPER, XKB_KEY_Right, space_take_right, 0},
 	{CTRL | SUPER, XKB_KEY_d, space_add, 0},
 	{CTRL | SUPER, XKB_KEY_F4, space_remove, 0},
+	{SUPER, XKB_KEY_grave, across_go, 0},
+	{SUPER, XKB_KEY_o, across_take, 0},
+	{SHIFT | SUPER, XKB_KEY_o, across_swap, 0},
+	{SHIFT | SUPER, XKB_KEY_Right, across_take, 0},
+	{SHIFT | SUPER, XKB_KEY_Left, across_take, 1},
+	{SUPER, XKB_KEY_p, stage_change, 0},
+	{SHIFT | SUPER, XKB_KEY_p, stage_hold, 0},
 };
 
 static struct xkb_keymap *english;

@@ -48,12 +48,19 @@ static int on_plug_in(int number, void *data) {
 	return 0;
 }
 
+// The one with the highest number.
 static int on_pull_out(int number, void *data) {
-	if (!wl_list_empty(&owner->screens)) {
-		struct screen *newest = wl_container_of(owner->screens.next, newest, link);
-		if (wlr_output_is_headless(newest->output)) {
-			wlr_output_destroy(newest->output);
+	struct wlr_output *last = NULL;
+	const struct screen *screen;
+	wl_list_for_each(screen, &owner->screens, link) {
+		const char *name = screen->output->name;
+		if (wlr_output_is_headless(screen->output) && (last == NULL || strlen(name) > strlen(last->name) ||
+				(strlen(name) == strlen(last->name) && strcmp(name, last->name) > 0))) {
+			last = screen->output;
 		}
+	}
+	if (last != NULL) {
+		wlr_output_destroy(last);
 	}
 	return 0;
 }

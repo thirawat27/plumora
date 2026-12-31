@@ -18,6 +18,7 @@
 #include <wlr/types/wlr_virtual_pointer_v1.h>
 #include <wlr/util/log.h>
 
+#include "arrange.h"
 #include "background.h"
 #include "effects.h"
 #include "keyboard.h"
@@ -29,6 +30,7 @@
 #include "server.h"
 #include "shortcut.h"
 #include "space.h"
+#include "stage.h"
 #include "title.h"
 #include "trial.h"
 #include "trust.h"
@@ -119,6 +121,8 @@ static bool start(struct server *server) {
 	parts.server = server;
 	wl_signal_init(&server->events.window_shown);
 	wl_signal_init(&server->events.screen_gone);
+	wl_signal_init(&server->events.screens_change);
+	wl_signal_init(&server->events.stage_change);
 	wl_signal_init(&server->events.space_gone);
 	wl_signal_init(&server->events.spaces_change);
 	wl_signal_init(&server->events.screen_free);
@@ -176,6 +180,8 @@ static bool start(struct server *server) {
 	x11_start(server);
 	list_start(server);
 	spaces_start(server);
+	arrange_start(server);
+	stage_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
 	}
@@ -211,6 +217,7 @@ static bool run(struct server *server, int ready) {
 }
 
 static void finish(struct server *server) {
+	server->ends = true;
 	trust_finish(server);
 	x11_finish(server);
 	wl_display_destroy_clients(server->display);
@@ -220,6 +227,8 @@ static void finish(struct server *server) {
 		wl_list_remove(&parts.new_virtual_pointer.link);
 		trial_finish(server);
 	}
+	stage_finish(server);
+	arrange_finish(server);
 	spaces_finish(server);
 	list_finish(server);
 	wishes_finish(server);

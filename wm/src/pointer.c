@@ -2,6 +2,7 @@
 
 #include <linux/input-event-codes.h>
 #include <stdlib.h>
+#include <time.h>
 #include <wlr/types/wlr_cursor.h>
 #include <wlr/types/wlr_cursor_shape_v1.h>
 #include <wlr/types/wlr_data_device.h>
@@ -211,6 +212,18 @@ static void start_work(struct window *window, enum work work, const char *shape)
 	pointer->from_y = pointer->cursor->y;
 	wlr_seat_pointer_notify_clear_focus(pointer->server->seat);
 	show_shape(pointer, shape);
+}
+
+void pointer_place(struct server *server, double *x, double *y) {
+	*x = server->pointer->cursor->x;
+	*y = server->pointer->cursor->y;
+}
+
+void pointer_go(struct server *server, double x, double y) {
+	struct timespec now;
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	wlr_cursor_warp_closest(server->pointer->cursor, NULL, x, y);
+	moved(server->pointer, (uint32_t)(now.tv_sec * 1000 + now.tv_nsec / 1000000));
 }
 
 void pointer_move_window(struct window *window) {
