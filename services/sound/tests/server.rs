@@ -133,6 +133,8 @@ fn answer(socket: UnixStream, world: &Mutex<World>) {
             };
         }
         match command {
+            // Without a cookie of the right length PulseAudio ends the talk.
+            Command::Auth(greeting) if greeting.cookie.len() != 256 => return,
             Command::Auth(_) => reply!(&AuthReply { version: VERSION, use_memfd: false, use_shm: false }),
             Command::SetClientName(_) => reply!(&SetClientNameReply { client_id: 1 }),
             Command::GetServerInfo => reply!(&world.server),

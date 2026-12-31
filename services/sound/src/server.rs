@@ -14,6 +14,7 @@ use pulseaudio::protocol::{
 
 /// A server that is busy gets so long for an answer.
 const PATIENCE: Duration = Duration::from_secs(5);
+const COOKIE: usize = 256;
 
 pub type Result<T> = std::result::Result<T, ProtocolError>;
 
@@ -31,7 +32,9 @@ impl Server {
         socket.set_read_timeout(Some(PATIENCE))?;
         socket.set_write_timeout(Some(PATIENCE))?;
         let mut server = Self { socket: BufReader::new(socket), version: MAX_VERSION, last: 0 };
-        let cookie = pulseaudio::cookie_path_from_env().and_then(|path| fs::read(path).ok()).unwrap_or_default();
+        let cookie = pulseaudio::cookie_path_from_env().and_then(|path| fs::read(path).ok());
+        // Where there is none the person counts, but without something of this length PulseAudio ends the talk.
+        let cookie = cookie.filter(|cookie| cookie.len() == COOKIE).unwrap_or_else(|| vec![0; COOKIE]);
         let greeting = AuthParams { version: MAX_VERSION, supports_shm: false, supports_memfd: false, cookie };
         let answer: AuthReply = server.ask(&Command::Auth(greeting))?;
         server.version = answer.version.min(MAX_VERSION);
