@@ -1,5 +1,6 @@
 // Does everything at random for a while, to see that nothing breaks and no memory goes: long <plumora-wm>
 // It takes some seconds, or as many as PLUMORA_LONG says. PLUMORA_SEED repeats a run that has failed.
+#include <limits.h>
 #include <linux/input-event-codes.h>
 #include <signal.h>
 #include <string.h>
@@ -17,6 +18,7 @@ enum {
 	SHEETS = 8,
 	HIGH = 36,
 	MOST_SCREENS = 3,
+	PARTS = 10, // of the time
 	MOST_GROWTH = 16 * 1024, // KiB
 };
 
@@ -234,19 +236,26 @@ int main(int count, char *words[]) {
 		CHECK(kill(manager, SIGUSR1) == 0);
 		program_settle(all.program);
 	}
-	// After a fifth of the time everything has happened at least once.
-	long before = 0, steps = 0;
-	while (now() - begin < lasts) {
-		do_something();
-		steps++;
-		if (before == 0 && now() - begin > lasts / 5) {
-			before = memory_at_rest(manager);
+	// At rest it goes up and down by more than a small leak, so it is measured often. By the end not even the least of
+	// it may be far above the most that there was before the middle.
+	long most = 0, least = LONG_MAX, steps = 0;
+	for (int part = 1; part <= PARTS; part++) {
+		while (now() - begin < lasts * part / PARTS) {
+			do_something();
+			steps++;
+		}
+		long rest = memory_at_rest(manager);
+		printf("%ld%s", rest, part < PARTS ? " " : " KiB at rest, ");
+		// In the first parts not everything has happened yet.
+		if (part > PARTS / 5 && part <= PARTS / 2) {
+			most = rest > most ? rest : most;
+		} else if (part > PARTS - PARTS / 5) {
+			least = rest < least ? rest : least;
 		}
 	}
-	long after = memory_at_rest(manager);
 	bool checked = is_checked(manager);
-	printf("%ld steps, from %ld to %ld KiB\n", steps, before, after);
-	CHECK(checked || after - before < MOST_GROWTH);
+	printf("%ld steps, %ld KiB more\n", steps, least - most);
+	CHECK(checked || least - most < MOST_GROWTH);
 	program_end(all.program);
 	return EXIT_SUCCESS;
 }
