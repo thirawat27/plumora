@@ -2,8 +2,8 @@
 
 use alovira::Ui;
 use plumora_look::settings::{
-    BLUR, BOUNCE, CONTRAST, DELAY, MOUSE_KEYS, MOUSE_KEYS_SPEED, POINTER_SIZE, REST_CLICK, SLOW, STICKY, STICKY_SHIFT,
-    STILL,
+    BLUR, BOUNCE, CONTRAST, DELAY, MOUSE_KEYS, MOUSE_KEYS_SPEED, POINTER_SIZE, READER, REST_CLICK, SLOW, STICKY,
+    STICKY_SHIFT, STILL, ZOOM_LENS, ZOOM_SMOOTH, ZOOM_STEP,
 };
 use plumora_look::words::to_say;
 
@@ -23,19 +23,47 @@ const BY_KEYS: &str = to_say("Move the pointer with the numbers");
 const FAST: &str = to_say("How fast the numbers move it");
 const RESTS: &str = to_say("Click when the pointer rests");
 const SEE: &str = to_say("Seeing");
+const READS: &str = to_say("Read the screen aloud");
+const STEP: &str = to_say("How much larger with each press");
+const LENS: &str = to_say("Only around the pointer");
+const SOFT: &str = to_say("Soft edges in the larger picture");
+const LARGER: &str = to_say("Magnifier");
 const HANDS: &str = to_say("Keyboard and mouse");
 
-pub const FINDS: &[&str] =
-    &[CONTRAST_NAME, STILL_NAME, POINTER, WAIT, ONE_BY_ONE, SHIFTS, HELD, TWICE, BY_KEYS, FAST, RESTS];
+pub const FINDS: &[&str] = &[
+    READS,
+    CONTRAST_NAME,
+    STILL_NAME,
+    STEP,
+    LENS,
+    SOFT,
+    POINTER,
+    WAIT,
+    ONE_BY_ONE,
+    SHIFTS,
+    HELD,
+    TWICE,
+    BY_KEYS,
+    FAST,
+    RESTS,
+];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let heading = here.say(SEE);
     here.heading(ui, &heading);
     card(ui, here, |ui, here| {
+        switch(ui, here, READS, to_say("Super + Ctrl + Enter does it anywhere. It needs the program Orca"), &READER);
         switch(ui, here, CONTRAST_NAME, to_say("Lines and letters are easier to see"), &CONTRAST);
         switch(ui, here, STILL_NAME, to_say("Menus and windows open at once"), &STILL);
         switch(ui, here, BLUR_NAME, to_say("What is behind shines through, blurred"), &BLUR);
         number(ui, here, POINTER, "", &POINTER_SIZE, "");
+    });
+    let heading = here.say(LARGER);
+    here.heading(ui, &heading);
+    card(ui, here, |ui, here| {
+        number(ui, here, STEP, to_say("Super and = or -. Shortcuts has other keys"), &ZOOM_STEP, "%");
+        number(ui, here, LENS, to_say("How wide that part is. 0 is the whole screen"), &ZOOM_LENS, "");
+        switch(ui, here, SOFT, to_say("Without it each point is a square"), &ZOOM_SMOOTH);
     });
     let heading = here.say(HANDS);
     here.heading(ui, &heading);
@@ -53,6 +81,4 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         }
         number(ui, here, RESTS, to_say("0 is never"), &REST_CLICK, " ms");
     });
-    let text = here.say("Keys that show a part of the screen larger can be chosen under Shortcuts.");
-    here.note(ui, &text);
 }

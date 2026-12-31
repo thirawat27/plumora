@@ -1451,9 +1451,6 @@ msgstr "تفتح القوائم والنوافذ فورًا"
 msgid "Longer if your hands need more time"
 msgstr "أطول إن احتاجت يداك إلى وقت"
 
-msgid "Keys that show a part of the screen larger can be chosen under Shortcuts."
-msgstr "يمكن اختيار مفاتيح تكبير الشاشة من صفحة الاختصارات."
-
 msgid "Language and region"
 msgstr "اللغة والمنطقة"
 
@@ -1600,6 +1597,48 @@ msgstr "عدم احتساب المفتاح مرتين"
 
 msgid "Move the pointer with the numbers"
 msgstr "تحريك المؤشر بالأرقام"
+
+msgid "Read the screen aloud"
+msgstr "قراءة الشاشة بصوت عالٍ"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "يعمل Super + Ctrl + Enter في أي مكان. يحتاج إلى البرنامج Orca"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "قارئ الشاشة صوت نطق كفيف مكفوف"
+
+msgid "Magnifier"
+msgstr "المكبّر"
+
+msgid "zoom larger screen lens"
+msgstr "تكبير تقريب الشاشة عدسة"
+
+msgid "How much larger with each press"
+msgstr "مقدار التكبير مع كل ضغطة"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "‏Super مع = أو -. لمفاتيح أخرى انظر الاختصارات"
+
+msgid "Only around the pointer"
+msgstr "حول المؤشر فقط"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "عرض هذا الجزء. ‏0 يعني الشاشة كلها"
+
+msgid "Soft edges in the larger picture"
+msgstr "حواف ناعمة في الصورة المكبّرة"
+
+msgid "Without it each point is a square"
+msgstr "من دونه تظهر كل نقطة مربعًا"
+
+msgid "The screen is not read aloud"
+msgstr "لا تُقرأ الشاشة بصوت عالٍ"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "البرنامج Orca غير موجود أو لا يبدأ."
+
+msgid "Menu"
+msgstr "قائمة"
 
 msgid "Click when the pointer rests"
 msgstr "النقر عند توقف المؤشر"

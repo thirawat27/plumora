@@ -121,6 +121,10 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `mouse.paste` | `true` | The middle button writes what you have marked last |
 | `mouse.scroll_button` | `"no"` | A button that scrolls while you hold it and move the mouse, for those without a wheel: `"middle"`, `"right"`, `"back"` or `"forward"` |
 | `mouse.scroll_lock` | `false` | You press that button once, and once more at the end, and do not hold it |
+| `access.reader` | `false` | Orca reads the screen aloud, see [below](#reading-aloud) |
+| `access.zoom_step` | `125` | How much larger the screen gets with each press of Super+=, in percent, from 105 to 400. Super+- goes back |
+| `access.zoom_lens` | `0` | How wide the part around the pointer is that gets larger, up to 4000. 0 is the whole screen |
+| `access.zoom_smooth` | `true` | The larger picture has soft edges. Without it each point is a square |
 | `mouse.rest_click` | `0` | After how many milliseconds a pointer that rests clicks, up to 5000. 0 is never |
 | `touchpad.speed` | `0` | From -100 to 100 |
 | `touchpad.natural` | `true` | Two fingers move the page and not the view |
@@ -235,6 +239,14 @@ settings. Programs that draw a title of their own, as many of GNOME and most bro
 
 Those of Plumora itself can fill the screen, put themselves away and show the menu after a click. The window manager lets no
 window put itself behind others or roll itself up, so with `"lower"`, `"roll"` and `"down"` a click on their title does nothing.
+
+## Reading aloud
+
+`access.reader`, Super+Ctrl+Enter or [`plumora reader`](command.md#reading-aloud) begins Orca, which speaks what has the
+keyboard and what changes. The bar, the menus, the settings, the locked screens and every other part of Plumora tell it what
+they show, and so do programs of GTK and Qt from then on. As long as nobody has it on, nothing of that runs. Orca has to be
+installed, with a voice such as espeak-ng. The keys that Orca itself has for reading on do not reach it here yet; Tab and the
+arrows move, and it speaks what they come to.
 
 ## Messages of programs
 

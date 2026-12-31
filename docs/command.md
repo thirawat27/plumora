@@ -183,6 +183,17 @@ The key for the microphone on many laptops does the first one, behind the locked
 other keys as well, and "Hold it to talk": the microphones hear as long as you hold that key. While all of them are off the bar
 has a sign for it.
 
+## Reading aloud
+
+```sh
+plumora reader            # reads the screen aloud, or stops that
+plumora reader on         # only does this one of both
+plumora reader off
+```
+
+Super+Ctrl+Enter does the first one, behind the locked screens too. It needs Orca, see
+[the settings](settings.md#reading-aloud).
+
 ## For scripts
 
 `--json` in front of a command shows the same for a program:

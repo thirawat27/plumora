@@ -1451,9 +1451,6 @@ msgstr "เมนูและหน้าต่างเปิดทันที
 msgid "Longer if your hands need more time"
 msgstr "เพิ่มเวลาได้ถ้าปล่อยปุ่มไม่ทัน"
 
-msgid "Keys that show a part of the screen larger can be chosen under Shortcuts."
-msgstr "เลือกคีย์สำหรับขยายหน้าจอได้ในหน้าคีย์ลัด"
-
 msgid "Language and region"
 msgstr "ภาษาและภูมิภาค"
 
@@ -1600,6 +1597,48 @@ msgstr "ไม่นับปุ่มซ้ำ"
 
 msgid "Move the pointer with the numbers"
 msgstr "เลื่อนตัวชี้ด้วยแป้นตัวเลข"
+
+msgid "Read the screen aloud"
+msgstr "อ่านหน้าจอออกเสียง"
+
+msgid "Super + Ctrl + Enter does it anywhere. It needs the program Orca"
+msgstr "กด Super + Ctrl + Enter ได้จากทุกที่ ต้องมีโปรแกรม Orca"
+
+msgid "screen reader orca speech blind voice narrator"
+msgstr "โปรแกรมอ่านหน้าจอ เสียงพูด ตาบอด มองไม่เห็น"
+
+msgid "Magnifier"
+msgstr "แว่นขยาย"
+
+msgid "zoom larger screen lens"
+msgstr "ซูม ขยายหน้าจอ เลนส์"
+
+msgid "How much larger with each press"
+msgstr "ขยายครั้งละเท่าไร"
+
+msgid "Super and = or -. Shortcuts has other keys"
+msgstr "กด Super กับ = หรือ - เปลี่ยนปุ่มได้ในหน้าคีย์ลัด"
+
+msgid "Only around the pointer"
+msgstr "ขยายเฉพาะรอบตัวชี้"
+
+msgid "How wide that part is. 0 is the whole screen"
+msgstr "ความกว้างของส่วนที่ขยาย 0 คือทั้งจอ"
+
+msgid "Soft edges in the larger picture"
+msgstr "ขอบนุ่มในภาพที่ขยาย"
+
+msgid "Without it each point is a square"
+msgstr "ถ้าปิด แต่ละจุดจะเป็นสี่เหลี่ยม"
+
+msgid "The screen is not read aloud"
+msgstr "อ่านหน้าจอออกเสียงไม่ได้"
+
+msgid "The program Orca is missing, or it does not start."
+msgstr "ไม่มีโปรแกรม Orca หรือเปิดไม่ขึ้น"
+
+msgid "Menu"
+msgstr "เมนู"
 
 msgid "Click when the pointer rests"
 msgstr "คลิกเมื่อตัวชี้หยุดนิ่ง"

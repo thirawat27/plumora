@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 130] = [
+pub const THINGS: [Thing; 132] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing(
@@ -99,6 +99,18 @@ pub const THINGS: [Thing; 130] = [
     thing("keyboard.five_shifts", "access", to_say("Five taps of Shift switch that on and off"), to_say("sticky keys")),
     thing("keyboard.pointer_speed", "access", to_say("How fast the numbers move it"), to_say("mouse keys numpad")),
     thing("mouse.rest_click", "access", to_say("Click when the pointer rests"), ""),
+    thing(
+        "access.reader",
+        "access",
+        to_say("Read the screen aloud"),
+        to_say("screen reader orca speech blind voice narrator"),
+    ),
+    thing(
+        "access.zoom_step access.zoom_lens access.zoom_smooth",
+        "access",
+        to_say("Magnifier"),
+        to_say("zoom larger screen lens"),
+    ),
     thing("windows.gap", "windows", to_say("Room around windows"), ""),
     thing("windows.corners", "windows", to_say("Round corners"), ""),
     thing("windows.shadows", "windows", to_say("Shadows"), ""),
