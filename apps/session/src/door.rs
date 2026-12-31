@@ -35,6 +35,7 @@ mod tests {
     use std::io::{IoSliceMut, Read, Write};
     use std::mem::MaybeUninit;
     use std::os::unix::net::UnixStream;
+    use std::time::Duration;
 
     use rustix::net::{RecvAncillaryBuffer, RecvAncillaryMessage, RecvFlags, recvmsg};
 
@@ -59,6 +60,13 @@ mod tests {
         other.read_to_string(&mut heard).unwrap();
         assert_eq!(heard, "hello");
         drop(manager);
-        assert!(door.connect().is_err());
+        // A program that another test begins holds a copy of all that is open until it runs.
+        let is_closed = |_| {
+            door.connect().is_err() || {
+                std::thread::sleep(Duration::from_millis(10));
+                false
+            }
+        };
+        assert!((0..500).any(is_closed));
     }
 }
