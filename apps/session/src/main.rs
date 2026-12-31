@@ -2,11 +2,14 @@
 //! is, starts what else belongs to the desktop, and ends with the window manager.
 
 mod companions;
+mod door;
 mod programs;
 mod surroundings;
 mod window_manager;
 
 use std::process::ExitCode;
+
+use door::Door;
 
 const HELP: &str = "\
 plumora-session
@@ -44,10 +47,11 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    let manager = window_manager::start()?;
+    let (door, side_of_manager) = Door::new().map_err(|error| format!("cannot make a socket: {error}"))?;
+    let manager = window_manager::start(side_of_manager)?;
     let surroundings = surroundings::of(manager.places());
     surroundings::tell(&surroundings);
-    companions::start(&surroundings);
+    companions::start(&surroundings, door);
     let ended = manager.wait();
     surroundings::forget();
     ended

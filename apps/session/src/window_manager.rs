@@ -1,6 +1,7 @@
 //! The window manager: starting it, waiting for it, and passing on that the session is to end.
 
 use std::io::Read;
+use std::os::fd::OwnedFd;
 use std::process::{Child, Command, Stdio};
 use std::thread;
 
@@ -24,15 +25,15 @@ pub struct Places {
     pub x11: Option<String>,
 }
 
-/// Starts it and waits until programs may come to it.
-pub fn start() -> Result<WindowManager, String> {
+/// Starts it and waits until programs may come to it. Those of the desktop come through `door`.
+pub fn start(door: OwnedFd) -> Result<WindowManager, String> {
     // Before there is a child, so that no signal goes by.
     let signals = Signals::new([SIGTERM, SIGINT, SIGHUP]).map_err(|error| format!("cannot hear signals: {error}"))?;
     let program = place_of("plumora-wm");
-    // It says on its output that it is ready, and what it has to report on the other one.
+    // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
     let mut child = Command::new(&program)
-        .args(["--ready", "1"])
-        .stdin(Stdio::null())
+        .args(["--ready", "1", "--trusted", "0"])
+        .stdin(door)
         .stdout(Stdio::piped())
         .spawn()
         .map_err(|error| format!("cannot start {}: {error}", program.display()))?;

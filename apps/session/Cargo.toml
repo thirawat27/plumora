@@ -7,7 +7,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
-rustix = { workspace = true, features = ["process"] }
+rustix = { workspace = true, features = ["net", "process"] }
 signal-hook.workspace = true
 
 [lints]

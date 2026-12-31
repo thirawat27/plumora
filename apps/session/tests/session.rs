@@ -21,6 +21,7 @@ impl Folder {
         for (program, does) in [
             ("plumora-wm", manager),
             ("plumora-bar", bar),
+            ("plumora-frames", "exec 2>&-; sleep 1"),
             ("dbus-update-activation-environment", tells),
             ("systemctl", tells),
         ] {
@@ -47,8 +48,10 @@ impl Drop for Folder {
 
 #[test]
 fn it_tells_the_system_and_ends_with_the_window_manager() {
-    let folder =
-        Folder::new("ends", "[ \"$*\" = '--ready 1' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.2");
+    let folder = Folder::new(
+        "ends",
+        "[ \"$*\" = '--ready 1 --trusted 0' ] || exit 9; printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.2",
+    );
     let ended = folder.session().output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");
@@ -93,12 +96,12 @@ fn it_passes_on_that_it_is_to_end() {
 #[test]
 fn a_bar_that_crashes_comes_back() {
     let manager = "printf 'wayland-7\\n\\n'; exec >&-; sleep 1.5";
-    let bar = "echo \"bar $WAYLAND_DISPLAY ${DISPLAY-none}\" >&2; exit 7";
+    let bar = "[ -S /dev/stdin ] && echo \"bar $WAYLAND_DISPLAY $WAYLAND_SOCKET ${DISPLAY-none}\" >&2; exit 7";
     let ended = Folder::with_bar("crashes", manager, bar).session().env("DISPLAY", ":9").output().unwrap();
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(ended.status.success(), "{said}");
     assert_eq!(
-        said.matches("bar wayland-7 none\nplumora-session: plumora-bar has ended: exit status: 7").count(),
+        said.matches("bar wayland-7 0 none\nplumora-session: plumora-bar has ended: exit status: 7").count(),
         2,
         "{said}"
     );

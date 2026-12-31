@@ -1,30 +1,36 @@
 //! The programs that make the desktop, beside the window manager. One that crashes comes back.
 
 use std::collections::VecDeque;
-use std::process::{Command, Stdio};
+use std::process::Command;
+use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
 
+use crate::door::Door;
 use crate::programs::place_of;
 
-const ALL: [&str; 1] = ["plumora-bar"];
+/// In this order, so that the first window already has a title.
+const ALL: [&str; 2] = ["plumora-frames", "plumora-bar"];
 
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);
 
 /// `surroundings` is what they find the window manager with.
-pub fn start(surroundings: &[(&'static str, String)]) {
+pub fn start(surroundings: &[(&'static str, String)], door: Door) {
+    let door = Arc::new(door);
     for name in ALL {
         let mut command = Command::new(place_of(name));
-        command.stdin(Stdio::null()).env_remove("DISPLAY").envs(surroundings.iter().cloned());
-        thread::spawn(move || keep(name, &mut command));
+        // The connection is its input.
+        command.env_remove("DISPLAY").envs(surroundings.iter().cloned()).env("WAYLAND_SOCKET", "0");
+        let door = Arc::clone(&door);
+        thread::spawn(move || keep(name, &mut command, &door));
     }
 }
 
-fn keep(name: &str, command: &mut Command) {
+fn keep(name: &str, command: &mut Command, door: &Door) {
     let mut starts = Starts::default();
     while starts.may_start(Instant::now()) {
-        match command.status() {
+        match door.connect().and_then(|connection| command.stdin(connection).status()) {
             Ok(ended) => eprintln!("plumora-session: {name} has ended: {ended}"),
             Err(error) => {
                 eprintln!("plumora-session: cannot start {name}: {error}");

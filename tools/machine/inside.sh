@@ -33,7 +33,7 @@ until_so() {
 as_plum() { runuser -u plum -- env XDG_RUNTIME_DIR="/run/user/$(id -u plum)" "$@"; }
 socket() { as_plum sh -c 'ls "$XDG_RUNTIME_DIR" | grep -x "wayland-[0-9]*" | head -n 1'; }
 has_socket() { [ -n "$(socket)" ]; }
-gone() { ! pgrep -x plumora-wm && ! pgrep -x plumora-session && ! pgrep -x plumora-bar; }
+gone() { ! pgrep -x plumora-wm && ! pgrep -x plumora-session && ! pgrep -x plumora-bar && ! pgrep -x plumora-frames; }
 
 # A check that cannot run must not look like one that has passed.
 for program in chvt find journalctl pgrep pkill runuser systemctl wayland-info; do
@@ -61,6 +61,11 @@ as_plum env WAYLAND_DISPLAY="$display" wayland-info | grep -q "wl_output" || fai
 until_so 5 sh -c 'runuser -u plum -- env XDG_RUNTIME_DIR=/run/user/$(id -u plum) systemctl --user show-environment |
     grep -qx "WAYLAND_DISPLAY='"$display"'"' || fail "the services do not know of the screen"
 
+step "look at the titles"
+until_so 5 pgrep -x plumora-frames || fail "nobody draws the titles"
+as_plum env WAYLAND_DISPLAY="$display" wayland-info > /tmp/offers || fail "no program can come to it"
+! grep -q plumora_frames /tmp/offers || fail "every program may draw titles"
+
 step "look at the bar"
 until_so 5 pgrep -x plumora-bar || fail "there is no bar"
 sleep 4 # the first picture takes a while without a graphics card
@@ -69,7 +74,7 @@ ask shot session
 pkill -KILL -x plumora-bar
 until_so 5 sh -c 'pgrep -x plumora-bar | grep -vx "'"$bar"'"' || fail "the bar does not come back"
 sleep 3
-! grep -q "left out" /tmp/session.log || fail "the bar does not stay"
+! grep -q "left out" /tmp/session.log || fail "the bar or the titles do not stay"
 
 step "go to another console and back"
 ask key ctrl-alt-f2
