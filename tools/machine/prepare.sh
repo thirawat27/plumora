@@ -39,7 +39,9 @@ echo 'plum:plumora-test' | chpasswd
 echo plumora > /etc/hostname 2> /dev/null || true
 echo LANG=C.UTF-8 > /etc/locale.conf
 : > /etc/fstab
-systemctl mask systemd-networkd-wait-online.service NetworkManager-wait-online.service getty@tty1.service > /dev/null 2>&1
+systemctl mask systemd-networkd-wait-online.service NetworkManager-wait-online.service getty@tty1.service \
+    serial-getty@ttyS0.service > /dev/null 2>&1 # which would cut off what is written there
+[ "$ID" != fedora ] || systemctl enable --quiet dbus-broker.service
 
 # The second disk is an archive with what is to be done.
 cat > /etc/systemd/system/plumora-given.service <<'END'

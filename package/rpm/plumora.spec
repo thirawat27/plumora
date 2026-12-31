@@ -12,6 +12,8 @@ Summary: The Plumora desktop
 License: GPL-3.0-only
 URL: https://github.com/thirawat27/plumora
 Requires: dbus-tools
+# Without it nobody but root may go to another console.
+Requires: polkit
 Requires: systemd-pam
 Requires: xkeyboard-config
 Conflicts: undora

@@ -76,8 +76,7 @@ fn it_passes_on_that_it_is_to_end() {
     let mut child = folder.session().spawn().unwrap();
     let mut said = BufReader::new(child.stderr.take().unwrap()).lines();
     assert!(said.next().unwrap().unwrap().starts_with("dbus-update-activation-environment"));
-    let asked = Command::new("kill").args(["-TERM", &child.id().to_string()]).status().unwrap();
-    assert!(asked.success());
+    rustix::process::kill_process(rustix::process::Pid::from_child(&child), rustix::process::Signal::TERM).unwrap();
     assert_eq!(said.next().unwrap().unwrap(), "asked");
     assert!(child.wait().unwrap().success());
 }

@@ -41,7 +41,8 @@ package=$(ls $given/plumora*.deb $given/plumora*.rpm $given/plumora*.pkg.tar.zst
 before=$(find /usr /etc -xdev | sort)
 case $package in
 *.deb) dpkg --install "$package" ;;
-*.rpm) rpm --install "$package" ;;
+# rpm 6 takes no package without a signature. Only a release has one.
+*.rpm) rpm --install --nosignature "$package" ;;
 *) pacman --upgrade --noconfirm "$package" ;;
 esac > /tmp/install.log 2>&1 || { cat /tmp/install.log; fail "the package does not install"; }
 [ "$(plumora-session --version)" = "plumora $(cat $given/version)" ] || fail "it has another version"
