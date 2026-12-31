@@ -2310,6 +2310,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-menu"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-look",
+ "plumora-search",
+]
+
+[[package]]
 name = "plumora-network"
 version = "1.0.0-alpha.0"
 dependencies = [

@@ -1,0 +1,16 @@
+[package]
+name = "plumora-menu"
+description = "The start menu, and the search in it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-look.workspace = true
+plumora-search.workspace = true
+
+[lints]
+workspace = true

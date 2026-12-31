@@ -1,0 +1,173 @@
+//! What the menu shows: programs, windows, pages of the settings, files and answers, all in the same form.
+
+use std::path::PathBuf;
+
+use plumora_look::programs::Program;
+use plumora_look::settings::MENU_FAVORITES;
+use plumora_look::surface::WindowId;
+use plumora_look::words::Words;
+use plumora_look::{Desktop, Picture};
+
+use crate::disk::Disk;
+use crate::files::folder_of;
+use crate::kinds::{Part, kind_of};
+use crate::pictures::of_file;
+use crate::used::Used;
+
+/// So many of the programs that were started last are below the favorites.
+const MOST_LAST: usize = 6;
+
+/// What happens when it is chosen.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum What {
+    /// By its id.
+    Program(String),
+    Window(WindowId),
+    /// A page of the settings.
+    Page(&'static str),
+    Folder(PathBuf),
+    File(PathBuf),
+    /// Copies this text.
+    Copy(String),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Sign {
+    /// The icon of the program with this id, or of a window that says so.
+    Program(String),
+    Window(String),
+    Picture(Picture),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Entry {
+    pub what: What,
+    pub sign: Sign,
+    pub title: String,
+    /// A few more words below it, or nothing.
+    pub about: String,
+}
+
+/// Some entries, and what stands above them.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Shelf {
+    pub heading: Option<String>,
+    pub entries: Vec<Entry>,
+}
+
+pub fn of_program(program: &Program) -> Entry {
+    let id = program.id.clone();
+    Entry {
+        what: What::Program(id.clone()),
+        sign: Sign::Program(id),
+        title: program.name.clone(),
+        about: program.generic.clone(),
+    }
+}
+
+pub fn of_file_at(path: PathBuf, is_folder: bool, home: Option<&PathBuf>) -> Entry {
+    let title = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
+    let (about, picture) = (folder_of(&path, home.map(PathBuf::as_path)), of_file(&path));
+    let (what, picture) = match is_folder {
+        true => (What::Folder(path), crate::pictures::FOLDER),
+        false => (What::File(path), picture),
+    };
+    Entry { what, sign: Sign::Picture(picture), title, about }
+}
+
+/// The ids of the favorites, as far as they are installed.
+pub fn favorites(desktop: &Desktop) -> Vec<String> {
+    let mut all: Vec<String> = Vec::new();
+    for name in desktop.settings.get(&MENU_FAVORITES) {
+        if let Some(program) = desktop.programs.called(&name).filter(|program| !all.contains(&program.id)) {
+            all.push(program.id.clone());
+        }
+    }
+    all
+}
+
+/// What a part of the menu has.
+pub fn of_part(part: Part, desktop: &Desktop, used: &Used, disk: &Disk) -> Vec<Shelf> {
+    let shown = || desktop.programs.all().iter().filter(|program| program.is_shown);
+    let called = |id: &str| desktop.programs.all().iter().find(|program| program.id == id);
+    let shelf = |entries| vec![Shelf { heading: None, entries }];
+    match part {
+        Part::Favorites => {
+            let ids = favorites(desktop);
+            let entries = ids.iter().filter_map(|id| called(id)).map(of_program).collect();
+            let last = used.last().filter(|id| !ids.iter().any(|known| known == id)).filter_map(called);
+            let last: Vec<Entry> = last.filter(|program| program.is_shown).take(MOST_LAST).map(of_program).collect();
+            let mut all = shelf(entries);
+            if !last.is_empty() {
+                all.push(Shelf { heading: Some(desktop.words.say("Last used").to_string()), entries: last });
+            }
+            all
+        }
+        Part::All => shelf(in_order(shown().map(of_program).collect())),
+        Part::Kind(kind) => {
+            shelf(in_order(shown().filter(|program| kind_of(program) == kind).map(of_program).collect()))
+        }
+        Part::Places => shelf(disk.places.iter().map(|place| of_place(place, &desktop.words)).collect()),
+        Part::Recent => {
+            let home = disk.places.first().map(|place| &place.path);
+            shelf(disk.recent.iter().map(|path| of_file_at(path.clone(), false, home)).collect())
+        }
+    }
+}
+
+fn of_place(place: &crate::disk::Place, words: &Words) -> Entry {
+    let title = place.title.clone().unwrap_or_else(|| words.say("Home folder").to_string());
+    let what = What::Folder(place.path.clone());
+    Entry { what, sign: Sign::Picture(place.picture), title, about: String::new() }
+}
+
+/// By their names as people read them: without regard to large letters and accents.
+fn in_order(mut entries: Vec<Entry>) -> Vec<Entry> {
+    entries.sort_by_cached_key(|entry| (thai_order(&plumora_search::fold(&entry.title)), entry.title.clone()));
+    entries
+}
+
+/// Thai writes some vowels before the letter after which they are spoken, and its dictionaries go by that letter.
+fn thai_order(text: &str) -> String {
+    let mut signs: Vec<char> = text.chars().collect();
+    let mut place = 0;
+    while place + 1 < signs.len() {
+        if matches!(signs[place], 'เ'..='ไ') && matches!(signs[place + 1], 'ก'..='ฮ') {
+            signs.swap(place, place + 1);
+            place += 1;
+        }
+        place += 1;
+    }
+    signs.into_iter().collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::{Entry, Sign, What, in_order, of_file_at};
+    use crate::pictures::ANSWER;
+
+    #[test]
+    fn names_are_in_the_order_of_a_dictionary() {
+        let entry = |title: &str| Entry {
+            what: What::Program(String::new()),
+            sign: Sign::Picture(ANSWER),
+            title: title.into(),
+            about: String::new(),
+        };
+        let order = |titles: &[&str]| -> Vec<String> {
+            in_order(titles.iter().map(|title| entry(title)).collect()).into_iter().map(|it| it.title).collect()
+        };
+        assert_eq!(order(&["zip", "Éclair", "apple", "Files", "Apple"]), ["Apple", "apple", "Éclair", "Files", "zip"]);
+        assert_eq!(order(&["ไฟล์", "เกม", "ขยะ", "กล้อง"]), ["กล้อง", "เกม", "ขยะ", "ไฟล์"]);
+    }
+
+    #[test]
+    fn a_file_says_where_it_is() {
+        let home = PathBuf::from("/home/a");
+        let entry = of_file_at("/home/a/Documents/b.pdf".into(), false, Some(&home));
+        assert_eq!((entry.title.as_str(), entry.about.as_str()), ("b.pdf", "~/Documents"));
+        assert_eq!(of_file_at("/".into(), true, Some(&home)).title, "");
+    }
+}

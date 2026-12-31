@@ -1,0 +1,281 @@
+//! The field for the search. That of Alovira begins at the left in every language, and loses the number in front of a
+//! word that is read from the right, as in `5 كم`.
+
+use std::sync::Arc;
+use std::time::Duration;
+
+use alovira::access::{AccessNode, Role};
+use alovira::context::Command;
+use alovira::input::Key;
+use alovira::text::TextLayout;
+use alovira::{Color, Corners, Cursor, Icon, Rect, Sense, TextStyle, Ui, Vec2, rect, vec2};
+use plumora_look::layout;
+
+const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
+/// Longer texts find nothing.
+const LONGEST: usize = 200;
+/// How long the caret is there, and how long it is not.
+const BLINK: f64 = 0.55;
+/// Between the ends of the field and its text.
+const BEFORE: f32 = 38.0;
+const AFTER: f32 = 36.0;
+
+#[derive(Debug, Default)]
+pub struct SearchField {
+    text: String,
+    /// The byte before which the caret stands.
+    caret: usize,
+    /// All of it is chosen, and the next letter takes its place.
+    is_chosen: bool,
+    /// When something was typed last.
+    typed: f64,
+}
+
+/// A line, with the places between its letters.
+struct Line {
+    layout: Arc<TextLayout>,
+    /// Each byte before which the caret can stand, and how far to the right that is.
+    stops: Vec<(usize, f32)>,
+}
+
+impl Line {
+    fn new(ui: &mut Ui, text: &str) -> Self {
+        let layout = layout(ui, text, &TEXT, None);
+        // It can begin with a sign that nobody sees.
+        let hidden = layout.text().len().saturating_sub(text.len());
+        let mut stops: Vec<(usize, f32)> = Vec::new();
+        for place in text.char_indices().map(|(place, _)| place).chain([text.len()]) {
+            stops.push((place, layout.caret(place + hidden).min.x));
+        }
+        Self { layout, stops }
+    }
+
+    fn x_of(&self, place: usize) -> f32 {
+        self.stops.iter().find(|(at, _)| *at == place).map_or(0.0, |(_, x)| *x)
+    }
+
+    /// The next place to the left or to the right. Signs above a letter have none of their own.
+    fn beside(&self, place: usize, is_right: bool) -> usize {
+        let here = self.x_of(place);
+        let far = |x: f32| if is_right { x - here } else { here - x };
+        let there = self.stops.iter().filter(|(_, x)| far(*x) > 0.5);
+        there.min_by(|(_, one), (_, other)| far(*one).total_cmp(&far(*other))).map_or(place, |(at, _)| *at)
+    }
+
+    fn nearest(&self, x: f32) -> usize {
+        let far = |(_, one): &&(usize, f32), (_, other): &&(usize, f32)| (one - x).abs().total_cmp(&(other - x).abs());
+        self.stops.iter().min_by(far).map_or(0, |(at, _)| *at)
+    }
+}
+
+impl SearchField {
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+
+    pub fn clear(&mut self) {
+        (self.text, self.caret, self.is_chosen) = (String::new(), 0, false);
+    }
+
+    fn write(&mut self, new: &str) {
+        if self.is_chosen {
+            self.clear();
+        }
+        let room = LONGEST.saturating_sub(self.text.chars().count());
+        let new: String = new.chars().filter(|sign| !sign.is_control()).take(room).collect();
+        self.text.insert_str(self.caret, &new);
+        self.caret += new.len();
+    }
+
+    /// Takes away what stands before or after the caret: a letter, or a word.
+    fn cut(&mut self, is_before: bool, is_word: bool) {
+        if std::mem::take(&mut self.is_chosen) {
+            return self.clear();
+        }
+        let (before, after) = self.text.split_at(self.caret);
+        let long = |mut signs: &mut dyn Iterator<Item = char>| {
+            if !is_word {
+                return signs.next().map_or(0, char::len_utf8);
+            }
+            let (mut long, mut in_word) = (0, false);
+            for sign in &mut signs {
+                if in_word && sign.is_whitespace() {
+                    break;
+                }
+                in_word |= !sign.is_whitespace();
+                long += sign.len_utf8();
+            }
+            long
+        };
+        if is_before {
+            let long = long(&mut before.chars().rev());
+            self.text.drain(self.caret - long..self.caret);
+            self.caret -= long;
+        } else {
+            let long = long(&mut after.chars());
+            self.text.drain(self.caret..self.caret + long);
+        }
+    }
+
+    /// The keys that the menu has left to it, and what was typed.
+    fn follow(&mut self, ui: &mut Ui) -> bool {
+        let command = ui.ctx.input.modifiers.command;
+        let keys = ui.ctx.input.take_keys();
+        let is_used = !keys.is_empty();
+        for key in keys {
+            match key {
+                Key::Left | Key::Right => {
+                    self.caret = Line::new(ui, &self.text).beside(self.caret, key == Key::Right);
+                    self.is_chosen = false;
+                }
+                Key::Home => (self.caret, self.is_chosen) = (0, false),
+                Key::End => (self.caret, self.is_chosen) = (self.text.len(), false),
+                Key::Backspace => self.cut(true, command),
+                Key::Delete => self.cut(false, command),
+                Key::Char('a') if command => self.is_chosen = !self.text.is_empty(),
+                Key::Char('v') if command => ui.ctx.command(Command::Paste),
+                Key::Char('c' | 'x') if command && self.is_chosen => {
+                    ui.ctx.copy_text(self.text.clone());
+                    if key == Key::Char('x') {
+                        self.clear();
+                    }
+                }
+                _ => {}
+            }
+        }
+        let mut text = std::mem::take(&mut ui.ctx.input.text);
+        text.extend(ui.ctx.input.paste.take());
+        if !text.is_empty() {
+            self.write(&text);
+        }
+        is_used || !text.is_empty()
+    }
+
+    pub fn show(&mut self, ui: &mut Ui, place: Rect, hint: &str, is_mirrored: bool) {
+        let time = ui.ctx.time();
+        if self.follow(ui) {
+            self.typed = time;
+        }
+        let id = ui.name("search");
+        let response = ui.interact(id, place, Sense::Click);
+        if response.hovered {
+            ui.ctx.set_cursor(Cursor::Text);
+        }
+        let from_start = |far: f32| if is_mirrored { place.max.x - far } else { place.min.x + far };
+        let has_text = !self.text.is_empty();
+        let cross = Rect::from_center_size(vec2(from_start(place.width() - 21.0), place.center().y), Vec2::splat(20.0));
+        if has_text {
+            let response = ui.interact(id.with("clear"), cross, Sense::Click);
+            if response.hovered {
+                ui.ctx.set_cursor(Cursor::Hand);
+            }
+            if response.clicked {
+                self.clear();
+            }
+        }
+        let (fill, accent) = (ui.surface.fill(), ui.ctx.theme.accent);
+        ui.painter().fill(place, Corners::Capsule, fill);
+        ui.painter().stroke(place.expand(1.0), Corners::Capsule, 2.0, accent.alpha(0.55));
+        let quiet = ui.surface.secondary();
+        ui.painter().icon(vec2(from_start(23.0), place.center().y), 16.0, Icon::Search, quiet);
+
+        let line = Line::new(ui, &self.text);
+        let (one, other) = (from_start(BEFORE), from_start(place.width() - AFTER));
+        let inner = rect(one.min(other), place.min.y, (one - other).abs(), place.height());
+        let (wide, caret) = (line.layout.size.x, line.x_of(self.caret));
+        // Everything that fits begins at the start, and of a longer text one sees where the caret is.
+        let left = match (wide <= inner.width(), is_mirrored) {
+            (true, false) => 0.0,
+            (true, true) => inner.width() - wide,
+            (false, _) => (inner.width() / 2.0 - caret).clamp(inner.width() - wide - 2.0, 0.0),
+        };
+        let origin = vec2(inner.min.x + left, (place.center().y - line.layout.size.y / 2.0).round());
+        if response.pressed
+            && let Some(pointer) = ui.ctx.input.pointer
+        {
+            (self.caret, self.is_chosen, self.typed) = (line.nearest(pointer.x - origin.x), false, time);
+        }
+        if response.double_clicked {
+            self.is_chosen = has_text;
+        }
+        if has_text {
+            let ink = ui.surface.text();
+            let mut painter = ui.painter().clipped(inner.expand(2.0));
+            if self.is_chosen {
+                let all = rect(origin.x, origin.y, wide, line.layout.size.y);
+                painter.fill(all, Corners::Round(3.0), accent.alpha(0.3));
+            }
+            painter.text(origin, &line.layout, ink);
+        } else {
+            let hint = layout(ui, hint, &TEXT, Some(inner.width()));
+            let left = if is_mirrored { inner.max.x - hint.size.x } else { inner.min.x };
+            let ink = ui.surface.secondary().fade(0.85);
+            ui.painter().text(vec2(left, (place.center().y - hint.size.y / 2.0).round()), &hint, ink);
+        }
+        self.show_caret(ui, vec2(origin.x + caret, place.center().y), time);
+        if has_text {
+            let dark = ui.ctx.theme.dark;
+            ui.painter().fill(cross.shrink(1.5), Corners::Capsule, quiet.fade(0.8));
+            let ink = if dark { Color::BLACK } else { Color::WHITE };
+            ui.painter().icon(cross.center(), 11.0, Icon::Close, ink);
+        }
+        ui.describe(|| AccessNode::new(id, Role::SearchInput, place, hint).value(self.text.clone()));
+    }
+
+    fn show_caret(&self, ui: &mut Ui, middle: Vec2, time: f64) {
+        let since = (time - self.typed).rem_euclid(2.0 * BLINK);
+        if since < BLINK && !self.is_chosen {
+            let accent = ui.ctx.theme.accent;
+            ui.painter().fill(rect(middle.x.round(), middle.y - 9.0, 2.0, 18.0), Corners::Round(1.0), accent);
+        }
+        let next = if since < BLINK { BLINK - since } else { 2.0 * BLINK - since };
+        ui.ctx.request_repaint_after(Duration::from_secs_f64(next.max(0.01)));
+    }
+
+    /// So that the caret does not blink away while the menu opens.
+    pub fn begin(&mut self, time: f64) {
+        self.typed = time;
+    }
+}
+
+/// Types without a screen, each thing in a picture of its own.
+#[cfg(test)]
+pub fn typed(ctx: &mut alovira::Context, field: &mut SearchField, events: Vec<alovira::input::Event>) {
+    for event in events {
+        ctx.run(alovira::context::Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [event], |ctx| {
+            Ui::root(ctx, |ui| field.show(ui, rect(0.0, 0.0, 400.0, 38.0), "Search", false));
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use alovira::Context;
+    use alovira::input::{Event, Key, Modifiers};
+    use alovira::text::TextEngine;
+
+    use super::{LONGEST, SearchField, typed};
+
+    #[test]
+    fn it_writes_what_is_typed() {
+        let mut ctx = Context::new(TextEngine::new());
+        let mut field = SearchField::default();
+        let mut keys = |events: Vec<Event>| {
+            typed(&mut ctx, &mut field, events);
+            field.text().to_string()
+        };
+        let command = |on| Event::Modifiers(Modifiers { ctrl: on, command: on, ..Modifiers::default() });
+        assert_eq!(keys(vec![Event::Text("5 กิโล".into())]), "5 กิโล");
+        // The sign above the letter goes alone, as everywhere in Thai.
+        assert_eq!(keys(vec![Event::Key(Key::Backspace)]), "5 กิโ");
+        assert_eq!(keys(vec![Event::Key(Key::Home), Event::Key(Key::Delete), Event::Text("7".into())]), "7 กิโ");
+        assert_eq!(keys(vec![Event::Key(Key::End), Event::Text(" fire fox".into())]), "7 กิโ fire fox");
+        assert_eq!(keys(vec![command(true), Event::Key(Key::Backspace)]), "7 กิโ fire ");
+        assert_eq!(keys(vec![Event::Key(Key::Char('a')), command(false), Event::Text("a".into())]), "a");
+        assert_eq!(keys(vec![Event::Paste("b\nc".into())]), "abc");
+        assert_eq!(keys(vec![Event::Text("ก".repeat(1000))]).chars().count(), LONGEST);
+        field.clear();
+        typed(&mut ctx, &mut field, vec![Event::Key(Key::Backspace), Event::Key(Key::Delete), Event::Key(Key::Left)]);
+        assert_eq!(field.text(), "");
+    }
+}

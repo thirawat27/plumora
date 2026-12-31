@@ -1,5 +1,7 @@
 # The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+
 # What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+
 msgid ""
 msgstr ""
 "Language: th\n"
@@ -131,10 +133,10 @@ msgstr "บันทึก"
 # The panel
 
 #. Of a switch
+
 msgid "On"
 msgstr "เปิด"
 
-#. Of a switch
 msgid "Off"
 msgstr "ปิด"
 
@@ -379,6 +381,7 @@ msgid "Stay awake"
 msgstr "ไม่พักเครื่อง"
 
 #. How long the computer stays awake
+
 msgid "Until {time}."
 msgstr "ถึง {time}"
 
@@ -418,6 +421,7 @@ msgid "Shut the computer down?"
 msgstr "ปิดเครื่องไหม"
 
 #. What was asked is done when these seconds are over
+
 msgid "By itself in {seconds} s"
 msgstr "จะทำโดยอัตโนมัติใน {seconds} วินาที"
 
@@ -744,22 +748,27 @@ msgstr "ไม่พบ"
 # Dates and times
 
 #. The long date: Monday, 28 December 2026
+
 msgid "{weekday}, {day} {month} {year}"
 msgstr "วัน{weekday}ที่ {day} {month} {year}"
 
 #. A day where there is little room: Mon 28
+
 msgid "{weekday} {day}"
 msgstr "{weekday} {day}"
 
 #. The short date: Mon 28 Dec 2026
+
 msgid "{weekday} {day} {month} {year}"
 msgstr "{weekday} {day} {month} {year}"
 
 #. Before noon
+
 msgid "{time} AM"
 msgstr "{time} AM"
 
 #. After noon
+
 msgid "{time} PM"
 msgstr "{time} PM"
 
@@ -821,78 +830,92 @@ msgid "December"
 msgstr "ธันวาคม"
 
 msgctxt "short"
+
 msgid "Mon"
 msgstr "จ."
 
 msgctxt "short"
+
 msgid "Tue"
 msgstr "อ."
 
 msgctxt "short"
+
 msgid "Wed"
 msgstr "พ."
 
 msgctxt "short"
+
 msgid "Thu"
 msgstr "พฤ."
 
 msgctxt "short"
+
 msgid "Fri"
 msgstr "ศ."
 
 msgctxt "short"
+
 msgid "Sat"
 msgstr "ส."
 
 msgctxt "short"
+
 msgid "Sun"
 msgstr "อา."
 
 msgctxt "short"
+
 msgid "Jan"
 msgstr "ม.ค."
 
 msgctxt "short"
+
 msgid "Feb"
 msgstr "ก.พ."
 
 msgctxt "short"
+
 msgid "Mar"
 msgstr "มี.ค."
 
 msgctxt "short"
+
 msgid "Apr"
 msgstr "เม.ย."
 
 msgctxt "short"
-msgid "May"
-msgstr "พ.ค."
 
-msgctxt "short"
 msgid "Jun"
 msgstr "มิ.ย."
 
 msgctxt "short"
+
 msgid "Jul"
 msgstr "ก.ค."
 
 msgctxt "short"
+
 msgid "Aug"
 msgstr "ส.ค."
 
 msgctxt "short"
+
 msgid "Sep"
 msgstr "ก.ย."
 
 msgctxt "short"
+
 msgid "Oct"
 msgstr "ต.ค."
 
 msgctxt "short"
+
 msgid "Nov"
 msgstr "พ.ย."
 
 msgctxt "short"
+
 msgid "Dec"
 msgstr "ธ.ค."
 
@@ -1054,6 +1077,82 @@ msgstr "แตะสองนิ้วแทนคลิกขวา"
 
 msgid "Open programs follow after a restart"
 msgstr "โปรแกรมที่เปิดอยู่จะเปลี่ยนตามเมื่อเปิดใหม่"
+
+# The start menu
+
+msgid "Search apps, files and settings"
+msgstr "ค้นหาแอป ไฟล์ และการตั้งค่า"
+
+msgid "Favorites"
+msgstr "รายการโปรด"
+
+msgid "All apps"
+msgstr "แอปทั้งหมด"
+
+msgid "Last used"
+msgstr "ใช้ล่าสุด"
+
+msgid "Games"
+msgstr "เกม"
+
+msgid "Programming"
+msgstr "เขียนโปรแกรม"
+
+msgid "Office"
+msgstr "สำนักงาน"
+
+msgid "Design"
+msgstr "กราฟิก"
+
+msgid "Media"
+msgstr "สื่อ"
+
+msgid "Internet"
+msgstr "อินเทอร์เน็ต"
+
+msgid "Learning"
+msgstr "การเรียนรู้"
+
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+msgid "Others"
+msgstr "อื่นๆ"
+
+msgid "Places"
+msgstr "ตำแหน่ง"
+
+msgid "Recent files"
+msgstr "ไฟล์ล่าสุด"
+
+msgid "Home folder"
+msgstr "โฟลเดอร์หลัก"
+
+msgid "Nothing here yet"
+msgstr "ยังไม่มีอะไรที่นี่"
+
+msgid "Copy"
+msgstr "คัดลอก"
+
+msgid "Add to the favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+msgid "Remove from the favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+# The settings, as the search of the menu finds them. Those with small letters are other words for the one before
+
+msgid "night light theme colors black"
+msgstr "กลางคืน สว่าง ธีม สี ดำ"
+
+msgid "Blur behind panels"
+msgstr "เบลอหลังแผง"
+
+msgid "transparent glass see through"
+msgstr "โปร่งใส กระจก มองทะลุ"
+
+msgid "background picture desktop image"
+msgstr "วอลเปเปอร์ รูปภาพ เดสก์ท็อป"
 
 msgid "Icons"
 msgstr "ไอคอน"
@@ -1370,9 +1469,6 @@ msgstr "เปิด"
 msgid "Still counting …"
 msgstr "กำลังนับ …"
 
-msgid "Home folder"
-msgstr "โฟลเดอร์บ้าน"
-
 msgid "{free} of {size} free"
 msgstr "ว่าง {free} จาก {size}"
 
@@ -1522,3 +1618,93 @@ msgstr "ถึง"
 
 msgid "Less is warmer. Some screens cannot do this"
 msgstr "ค่าน้อยยิ่งอุ่น บางจอปรับไม่ได้"
+
+msgid "icon theme symbols"
+msgstr "ธีมไอคอน สัญลักษณ์"
+
+msgid "Place and size of the bar"
+msgstr "ตำแหน่งและขนาดของแถบ"
+
+msgid "taskbar dock panel edge hide position"
+msgstr "แถบงาน ทาสก์บาร์ แผง ขอบจอ ซ่อน"
+
+msgid "Programs on the bar"
+msgstr "โปรแกรมบนแถบ"
+
+msgid "pinned taskbar dock apps"
+msgstr "ปักหมุด แถบงาน แอป"
+
+msgid "Titles of windows on the bar"
+msgstr "ชื่อหน้าต่างบนแถบ"
+
+msgid "names labels taskbar"
+msgstr "ป้ายชื่อ แถบงาน"
+
+msgid "Windows of all workspaces on the bar"
+msgstr "หน้าต่างของทุกพื้นที่ทำงานบนแถบ"
+
+msgid "virtual desktops taskbar"
+msgstr "เดสก์ท็อปเสมือน แถบงาน"
+
+msgid "Windows of a program as one button"
+msgstr "รวมหน้าต่างของโปรแกรมเป็นปุ่มเดียว"
+
+msgid "group combine taskbar"
+msgstr "จัดกลุ่ม รวม แถบงาน"
+
+msgid "Seconds of the clock"
+msgstr "วินาทีของนาฬิกา"
+
+msgid "time bar"
+msgstr "เวลา แถบ"
+
+msgid "Date on the bar"
+msgstr "วันที่บนแถบ"
+
+msgid "day calendar clock"
+msgstr "วัน ปฏิทิน นาฬิกา"
+
+msgid "charge number bar"
+msgstr "ประจุ ตัวเลข แถบ"
+
+msgid "Favorites of the start menu"
+msgstr "รายการโปรดของเมนูเริ่ม"
+
+msgid "pinned apps launcher"
+msgstr "ปักหมุด แอป ตัวเปิดโปรแกรม"
+
+msgid "12 or 24 hours"
+msgstr "12 หรือ 24 ชั่วโมง"
+
+msgid "clock format am pm"
+msgstr "รูปแบบนาฬิกา เที่ยง"
+
+msgid "screen light darker brighter"
+msgstr "หน้าจอ แสง มืดลง สว่างขึ้น"
+
+msgid "loud quiet mute audio"
+msgstr "ดัง เบา ปิดเสียง"
+
+msgid "Speakers and headphones"
+msgstr "ลำโพงและหูฟัง"
+
+msgid "output audio device"
+msgstr "อุปกรณ์เสียงออก"
+
+msgid "input audio recording mute"
+msgstr "เสียงเข้า อัดเสียง ปิดไมค์"
+
+msgid "wireless wlan internet connection password"
+msgstr "ไวไฟ ไร้สาย อินเทอร์เน็ต เชื่อมต่อ รหัสผ่าน"
+
+msgid "tunnel private network"
+msgstr "อุโมงค์ เครือข่ายส่วนตัว"
+
+msgid "battery saver performance fast power plan"
+msgstr "ประหยัดแบตเตอรี่ ประสิทธิภาพ เร็ว แผนพลังงาน"
+
+msgid "About this computer"
+msgstr "เกี่ยวกับคอมพิวเตอร์นี้"
+
+msgid "version system memory processor information"
+msgstr "รุ่น ระบบ หน่วยความจำ แรม ตัวประมวลผล ข้อมูล"

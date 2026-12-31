@@ -14,7 +14,7 @@ use plumora_base::place_of;
 /// Knows how everything is, and shows nothing.
 const DAEMON: &str = "plumora-daemon";
 /// In this order, so that the first window already has a title.
-const SHOWN: [&str; 3] = ["plumora-frames", "plumora-desk", "plumora-bar"];
+const SHOWN: [&str; 4] = ["plumora-frames", "plumora-desk", "plumora-bar", "plumora-menu"];
 
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);

@@ -1,0 +1,131 @@
+//! What happens when something in the menu is chosen, and the menu of a program in it.
+
+use std::ffi::OsString;
+use std::path::Path;
+
+use plumora_look::link::Act;
+use plumora_look::programs::{Program, Start, StartError, Target, open, run};
+use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
+use plumora_look::surface::Wish;
+use plumora_look::{Desktop, Item, start};
+
+use crate::entries::What;
+use crate::used::Used;
+
+/// What the menu of a program does.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Does {
+    Start {
+        program: String,
+        action: Option<String>,
+    },
+    /// Whether it is among the favorites, or on the bar.
+    Favorite(String, bool),
+    OnBar(String, bool),
+}
+
+/// An answer has to be copied by whoever draws.
+pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
+    let done = match what {
+        What::Program(id) => {
+            start_program(id, None, desktop, used);
+            Ok(())
+        }
+        What::Window(window) => {
+            desktop.wish(*window, Wish::Use);
+            Ok(())
+        }
+        What::Page(name) => open_settings(name),
+        What::Folder(path) => open_folder(path, desktop),
+        What::File(path) => open(path),
+        What::Copy(_) => Ok(()),
+    };
+    if let Err(error) = done {
+        eprintln!("plumora-menu: {error}");
+    }
+}
+
+pub fn open_settings(page: &str) -> Result<(), StartError> {
+    // It can be installed in a folder that no shell looks into: then it is beside this program.
+    let own = std::env::current_exe().ok();
+    let beside = own.as_deref().and_then(Path::parent).into_iter().flat_map(|folder| {
+        [folder.join("plumora"), folder.join("../../bin/plumora")].into_iter().filter(|path| path.is_file())
+    });
+    let command = beside.map(OsString::from).next().unwrap_or_else(|| "plumora".into());
+    let mut words = vec![command, "settings".into()];
+    words.extend(Some(page).filter(|page| !page.is_empty()).map(OsString::from));
+    run(&words)
+}
+
+fn open_folder(path: &Path, desktop: &Desktop) -> Result<(), StartError> {
+    let targets = [Target::File(path.to_path_buf())];
+    match desktop.programs.called("files").filter(|program| program.opens_files()) {
+        Some(program) => program.start(&Start { targets: &targets, ..Start::default() }),
+        None => open(path),
+    }
+}
+
+fn installed<'a>(id: &str, desktop: &'a Desktop) -> Option<&'a Program> {
+    desktop.programs.all().iter().find(|program| program.id == id)
+}
+
+fn start_program(id: &str, action: Option<&str>, desktop: &Desktop, used: &mut Used) {
+    if let Some(program) = installed(id, desktop) {
+        start(program, &Start { action, ..Start::default() });
+        used.add(id);
+    }
+}
+
+/// Whether a list of programs has this one, also by a word such as `browser`.
+fn has(setting: &Setting<Names>, id: &str, desktop: &Desktop) -> bool {
+    desktop.settings.get(setting).iter().any(|name| is_it(name, id, desktop))
+}
+
+fn is_it(name: &str, id: &str, desktop: &Desktop) -> bool {
+    desktop.programs.called(name).is_some_and(|program| program.id == id)
+}
+
+pub fn items(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
+    let Some(program) = installed(id, desktop) else { return Vec::new() };
+    let words = &desktop.words;
+    let start = |action| Does::Start { program: id.to_string(), action };
+    let mut all = vec![Item::choice(program.name.clone(), start(None))];
+    all.extend(program.actions.iter().map(|action| Item::choice(action.name.clone(), start(Some(action.id.clone())))));
+    all.push(Item::Line);
+    let is_favorite = has(&MENU_FAVORITES, id, desktop);
+    let text = if is_favorite { words.say("Remove from the favorites") } else { words.say("Add to the favorites") };
+    all.push(Item::choice(text, Does::Favorite(id.to_string(), !is_favorite)));
+    let is_on_bar = has(&BAR_PROGRAMS, id, desktop);
+    let text = if is_on_bar { words.say("Remove from the bar") } else { words.say("Keep on the bar") };
+    all.push(Item::choice(text, Does::OnBar(id.to_string(), !is_on_bar)));
+    all
+}
+
+/// Says whether the menu has done its work.
+pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
+    match does {
+        Does::Start { program, action } => {
+            start_program(&program, action.as_deref(), desktop, used);
+            true
+        }
+        Does::Favorite(id, is) => {
+            set(&MENU_FAVORITES, &id, is, desktop);
+            false
+        }
+        Does::OnBar(id, is) => {
+            set(&BAR_PROGRAMS, &id, is, desktop);
+            false
+        }
+    }
+}
+
+fn set(setting: &Setting<Names>, id: &str, is: bool, desktop: &mut Desktop) {
+    let mut names = desktop.settings.get(setting);
+    names.retain(|name| !is_it(name, id, desktop));
+    if is {
+        names.push(id.to_string());
+    }
+    if !desktop.act(Act::Set { name: setting.name.into(), word: names.join(",") }) {
+        eprintln!("plumora-menu: nothing can be changed without plumora-daemon");
+    }
+}

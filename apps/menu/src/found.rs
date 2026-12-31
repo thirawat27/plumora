@@ -1,0 +1,177 @@
+//! Everything that a text finds, in one list with the best first.
+
+use std::path::PathBuf;
+
+use plumora_look::Desktop;
+use plumora_look::programs::Program;
+use plumora_look::surface::Window;
+use plumora_look::words::Words;
+use plumora_search::{Field, Query, answer};
+
+use crate::entries::{Entry, Sign, What, of_file_at, of_program};
+use crate::files::File;
+use crate::pages::{PAGES, THINGS, called};
+use crate::pictures::ANSWER;
+use crate::used::Used;
+
+/// More of one kind would hide the others.
+const MOST_PROGRAMS: usize = 12;
+const MOST_WINDOWS: usize = 6;
+const MOST_PAGES: usize = 5;
+/// For each time that somebody has started a program, up to ten times.
+const USED: u32 = 80;
+
+/// With each entry, how well it fits.
+type Ranked = Vec<(u32, Entry)>;
+
+pub fn find(text: &str, desktop: &Desktop, used: &Used, files: &[File], home: Option<&PathBuf>) -> Vec<Entry> {
+    let query = Query::new(text);
+    let mut all = programs(&query, desktop.programs.all(), used);
+    all.extend(windows(&query, &desktop.windows));
+    all.extend(pages(&query, &desktop.words));
+    all.extend(files.iter().map(|file| (file.rank, of_file_at(file.path.clone(), file.is_folder, home))));
+    // Of two that fit equally well, a program comes before a window, and a file last.
+    all.sort_by_key(|(rank, _)| u32::MAX - rank);
+    let answer = answer(text).map(|answer| {
+        let title = answer.unit.map_or_else(|| answer.number.clone(), |unit| format!("{} {unit}", answer.number));
+        let about = desktop.words.say("Copy").to_string();
+        Entry { what: What::Copy(answer.number), sign: Sign::Picture(ANSWER), title, about }
+    });
+    answer.into_iter().chain(all.into_iter().map(|(_, entry)| entry)).collect()
+}
+
+fn best(mut found: Ranked, most: usize) -> Ranked {
+    found.sort_by_key(|(rank, _)| u32::MAX - rank);
+    found.truncate(most);
+    found
+}
+
+fn programs(query: &Query, all: &[Program], used: &Used) -> Ranked {
+    let rank = |program: &Program| {
+        let keywords = program.keywords.join(" ");
+        let fields = [
+            Field::new(&program.name, 100),
+            Field::new(&program.plain_name, 95),
+            Field::new(&program.generic, 70),
+            Field::new(&keywords, 60),
+            Field::new(&program.id, 50),
+        ];
+        Some(query.rank(&fields)? + USED * used.count(&program.id).min(10))
+    };
+    let shown = all.iter().filter(|program| program.is_shown);
+    best(shown.filter_map(|program| Some((rank(program)?, of_program(program)))).collect(), MOST_PROGRAMS)
+}
+
+fn windows(query: &Query, all: &[Window]) -> Ranked {
+    let found = all.iter().filter_map(|window| {
+        let rank = query.rank(&[Field::new(&window.title, 85), Field::new(&window.program, 60)])?;
+        let sign = Sign::Window(window.program.clone());
+        Some((rank, Entry { what: What::Window(window.id), sign, title: window.title.clone(), about: String::new() }))
+    });
+    best(found.filter(|(_, entry)| !entry.title.is_empty()).collect(), MOST_WINDOWS)
+}
+
+/// The pages of the settings and what is on them, in the language of the person and in English.
+fn pages(query: &Query, words: &Words) -> Ranked {
+    let settings = words.say("Settings");
+    let entry = |page: &crate::pages::Page, title: &str, about: String| Entry {
+        what: What::Page(page.name),
+        sign: Sign::Picture(page.icon),
+        title: words.say(title).to_string(),
+        about,
+    };
+    let whole = PAGES.iter().filter_map(|page| {
+        let fields = [Field::new(words.say(page.title), 80), Field::new(page.title, 75), Field::new(settings, 40)];
+        // The word `settings` alone would find all of them.
+        if query.rank(&fields[2..]).is_some() {
+            return None;
+        }
+        Some((query.rank(&fields)?, entry(page, page.title, settings.to_string())))
+    });
+    let things = THINGS.iter().filter_map(|thing| {
+        let page = called(thing.page)?;
+        let fields = [
+            Field::new(words.say(thing.title), 78),
+            Field::new(thing.title, 72),
+            Field::new(words.say(thing.words), 55),
+            Field::new(thing.words, 50),
+            // As in the file with the settings.
+            Field::new(thing.setting, 45),
+        ];
+        let about = format!("{settings} · {}", words.say(page.title));
+        Some((query.rank(&fields)?, entry(page, thing.title, about)))
+    });
+    best(whole.chain(things).collect(), MOST_PAGES)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::fs;
+    use std::path::PathBuf;
+
+    use plumora_look::programs::Program;
+    use plumora_look::surface::{Window, WindowId};
+    use plumora_look::words::{Language, Words};
+    use plumora_search::Query;
+
+    use super::{pages, programs, windows};
+    use crate::used::Used;
+
+    fn titles(found: super::Ranked) -> Vec<String> {
+        found.into_iter().map(|(_, entry)| entry.title).collect()
+    }
+
+    #[test]
+    fn programs_are_found_by_all_that_is_said_of_them() {
+        let folder = std::env::temp_dir().join(format!("plumora-menu-found-{}", std::process::id()));
+        fs::create_dir_all(&folder).unwrap();
+        let all: Vec<Program> = [
+            ("a", "Name=Files\nName[th]=ไฟล์\nGenericName=File Manager"),
+            ("b", "Name=Firefox\nKeywords=Internet;WWW;"),
+            ("c", "Name=Profiler"),
+            ("d", "Name=Hidden Files\nNoDisplay=true"),
+        ]
+        .into_iter()
+        .map(|(id, lines)| {
+            let file: PathBuf = folder.join(format!("{id}.desktop"));
+            fs::write(&file, format!("[Desktop Entry]\nType=Application\nExec=true\n{lines}\n")).unwrap();
+            Program::read(&file, &["th"]).unwrap()
+        })
+        .collect();
+        fs::remove_dir_all(&folder).unwrap();
+        let find = |text: &str, used: &Used| titles(programs(&Query::new(text), &all, used));
+        let mut used = Used::default();
+        assert_eq!(find("fil", &used), ["ไฟล์", "Profiler"]);
+        assert_eq!((find("ไฟล", &used), find("manager", &used)), (vec!["ไฟล์".into()], vec!["ไฟล์".into()]));
+        assert_eq!(find("www", &used), ["Firefox"]);
+        assert_eq!(find("fi", &used), ["Firefox", "ไฟล์", "Profiler"]);
+        // What somebody uses every day comes first.
+        (0..10).for_each(|_| used.add("a"));
+        assert_eq!(find("fi", &used)[0], "ไฟล์");
+    }
+
+    #[test]
+    fn windows_are_found_by_their_titles() {
+        let window = |id, title: &str| Window {
+            id: WindowId(id),
+            title: title.into(),
+            program: "org.mail".into(),
+            ..Window::default()
+        };
+        let all = [window(1, "Inbox - Mail"), window(2, ""), window(3, "Sent")];
+        assert_eq!(titles(windows(&Query::new("inbox"), &all)), ["Inbox - Mail"]);
+        assert_eq!(titles(windows(&Query::new("mail"), &all)), ["Inbox - Mail", "Sent"]);
+    }
+
+    #[test]
+    fn settings_are_found_in_both_languages() {
+        let thai = Words::of(Language::from_locale("th_TH.UTF-8"));
+        let first = |text: &str| titles(pages(&Query::new(text), &thai)).into_iter().next();
+        for text in ["dark", "โหมดมืด", "มืด"] {
+            assert_eq!(first(text).as_deref(), Some(thai.say("Dark mode")), "{text}");
+        }
+        assert_eq!(first("wallpapr").as_deref(), Some(thai.say("Wallpaper")));
+        assert_eq!(first("เครือข่าย").as_deref(), Some(thai.say("Network")));
+        assert!(pages(&Query::new("settings"), &Words::of(Language::from_locale("C"))).is_empty());
+    }
+}

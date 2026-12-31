@@ -23,6 +23,7 @@ plumora-network = { path = "services/network" }
 plumora-power = { path = "services/power" }
 plumora-programs = { path = "crates/programs" }
 plumora-screen = { path = "services/screen" }
+plumora-search = { path = "crates/search" }
 plumora-settings = { path = "crates/settings" }
 plumora-signs = { path = "services/signs" }
 plumora-sound = { path = "services/sound" }

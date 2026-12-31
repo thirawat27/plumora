@@ -30,6 +30,7 @@ impl Folder {
             ("luminus", manager),
             ("plumora-bar", bar),
             ("plumora-desk", "exec >&- 2>&-; exec sleep 5"),
+            ("plumora-menu", "exec >&- 2>&-; exec sleep 5"),
             ("plumora-frames", "exec >&- 2>&-; exec sleep 5"),
             // Its input ends with the session.
             (

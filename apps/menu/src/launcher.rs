@@ -1,0 +1,409 @@
+//! The start menu: when it is open, and what the keys do in it.
+
+use std::path::PathBuf;
+use std::sync::mpsc::Receiver;
+use std::time::{Duration, Instant};
+
+use alovira::input::Key;
+use alovira::{Rect, Ui, rect};
+use plumora_look::link::{Act, State, Topic};
+use plumora_look::settings::BARS;
+use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId, Side, Window};
+use plumora_look::{Answer, Desktop, Menu, Popup, Program, panel};
+
+use crate::act::{Does, act, choose, items, open_settings};
+use crate::corner::{bars, free, place};
+use crate::disk::{self, Disk};
+use crate::entries::{Entry, Shelf, What, of_part};
+use crate::field::SearchField;
+use crate::files::{File, Files};
+use crate::found::find;
+use crate::grid::{Grid, Way};
+use crate::kinds::{Part, parts};
+use crate::used::Used;
+use crate::view::{self, Pressed, ROW, ROWS, Sheet, TILES};
+
+/// How often it looks whether the disk has answered.
+const AGAIN: Duration = Duration::from_millis(40);
+/// A menu that somebody had opened in the time before this program is not there any more.
+const BEFORE: Duration = Duration::from_secs(1);
+
+pub struct Launcher {
+    open: Option<Open>,
+    used: Used,
+    /// What it was the last time, until it is read again.
+    disk: Disk,
+    /// What the daemon will repeat of what it was told.
+    echoes: Vec<Option<String>>,
+    began: Instant,
+}
+
+/// The menu as long as it is on the screen.
+#[derive(Default)]
+struct Open {
+    /// Empty where nobody knows it: then the window manager takes the one that is used.
+    screen: String,
+    field: SearchField,
+    part: Part,
+    /// The keys are at the side, and not on the page.
+    is_beside: bool,
+    marked: Option<usize>,
+    rolled: f32,
+    parts_rolled: f32,
+    disk: Option<Receiver<Disk>>,
+    files: Option<Files>,
+    found: Found,
+    /// Of a program that was clicked with the other button.
+    menu: Option<Menu<Does>>,
+    is_begun: bool,
+}
+
+/// What was found, and by what: as long as that is the same, nothing has to be searched again.
+#[derive(Default)]
+struct Found {
+    text: String,
+    files: Vec<File>,
+    windows: Vec<Window>,
+    programs: usize,
+    entries: Vec<Entry>,
+}
+
+/// The keys that belong to the menu, and not to the field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Wanted {
+    Go(Way),
+    Choose,
+    Leave,
+}
+
+impl Launcher {
+    pub fn new() -> Self {
+        let (used, began) = (Used::of_session(), Instant::now());
+        Self { open: None, used, disk: Disk::default(), echoes: Vec::new(), began }
+    }
+
+    fn show(&mut self, screen: String) {
+        self.open = Some(Open { screen, disk: disk::read(), ..Open::default() });
+    }
+
+    /// The bar lights its button after it.
+    fn tell(&mut self, desktop: &mut Desktop) {
+        let is = self.open.as_ref().map(|open| open.screen.clone());
+        if desktop.act(Act::Menu(is.clone())) {
+            self.echoes.push(is);
+        }
+    }
+
+    fn close(&mut self, desktop: &mut Desktop) {
+        self.open = None;
+        self.tell(desktop);
+    }
+}
+
+/// The name of the screen that somebody uses, as far as the windows say it.
+fn used_screen(desktop: &Desktop) -> String {
+    if let [only] = desktop.screens.as_slice() {
+        return only.name.clone();
+    }
+    desktop.windows.iter().find(|window| window.active).map(|window| window.screen.clone()).unwrap_or_default()
+}
+
+impl Program for Launcher {
+    fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
+        let Some(open) = &self.open else { return Vec::new() };
+        let screen = desktop.screens.iter().find(|screen| screen.name == open.screen);
+        vec![Layer {
+            name: "plumora-menu",
+            screen: screen.map_or_else(ScreenId::default, |screen| screen.id),
+            // Also in front of a film that fills the screen.
+            depth: Depth::Overlay,
+            edges: Edges { top: true, bottom: true, left: true, right: true },
+            size: (0, 0),
+            keeps: 0,
+            takes_keys: true,
+        }]
+    }
+
+    fn follows_windows(&self) -> bool {
+        true
+    }
+
+    fn topics(&self) -> &[Topic] {
+        &[Topic::Menu]
+    }
+
+    fn hear(&mut self, state: State, desktop: &mut Desktop) {
+        let State::Menu(wanted) = state else { return };
+        if self.echoes.first() == Some(&wanted) {
+            self.echoes.remove(0);
+            return;
+        }
+        self.echoes.clear();
+        if wanted.as_ref() == self.open.as_ref().map(|open| &open.screen) {
+            return;
+        }
+        match wanted {
+            Some(_) if self.began.elapsed() < BEFORE => self.tell(desktop),
+            Some(screen) => self.show(screen),
+            None => self.open = None,
+        }
+    }
+
+    fn ask_for_menu(&mut self, desktop: &mut Desktop) {
+        if self.open.is_some() {
+            return self.close(desktop);
+        }
+        self.show(used_screen(desktop));
+        self.tell(desktop);
+    }
+
+    fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let Some(open) = &mut self.open else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
+        let bars = bars(desktop.settings.get(&BARS), &open.screen);
+        let (free, is_mirrored) = (free(ui.area(), &bars), desktop.words.is_from_right());
+        let sheet = Sheet { panel: place(free, &bars, is_mirrored), is_mirrored };
+        // A click on a bar belongs to the bar, which then closes the menu.
+        let look = Look { input: Some(vec![area(free)]), blurred: area(sheet.panel).rounded(view::CORNERS as i32) };
+        if let Some(disk) = open.disk.as_ref().and_then(|disk| disk.try_recv().ok()) {
+            (self.disk, open.disk) = (disk, None);
+        }
+        let input = &ui.ctx.input;
+        let is_outside = (input.pressed || input.secondary_clicked)
+            && input.pointer.is_some_and(|pointer| !sheet.panel.contains(pointer));
+        panel(ui, sheet.panel, view::CORNERS);
+        let chosen = open.show(ui, &sheet, (layer, desktop), (&self.used, &self.disk));
+        if open.disk.is_some() || open.files.as_ref().is_some_and(Files::looks) {
+            ui.ctx.request_repaint_after(AGAIN);
+        }
+        match chosen {
+            Some(Chosen::Entry(what)) => {
+                if let What::Copy(text) = &what {
+                    ui.ctx.copy_text(text.clone());
+                }
+                choose(&what, desktop, &mut self.used);
+                self.close(desktop);
+            }
+            Some(Chosen::Settings) => {
+                if let Err(error) = open_settings("") {
+                    eprintln!("plumora-menu: {error}");
+                }
+                self.close(desktop);
+            }
+            Some(Chosen::Nothing) => self.close(desktop),
+            None if is_outside => self.close(desktop),
+            None => {}
+        }
+        look
+    }
+
+    fn popup(&self) -> Option<Popup> {
+        Some(self.open.as_ref()?.menu.as_ref()?.popup())
+    }
+
+    fn draw_popup(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let Some(menu) = self.open.as_mut().and_then(|open| open.menu.as_mut()) else { return Look::default() };
+        let (look, answer) = menu.draw(ui, desktop.words.is_from_right());
+        let is_done = match answer {
+            Answer::Open => return look,
+            Answer::Closed => false,
+            Answer::Chosen(does) => act(does, desktop, &mut self.used),
+        };
+        self.popup_closed();
+        if is_done {
+            self.close(desktop);
+        }
+        look
+    }
+
+    fn popup_closed(&mut self) {
+        if let Some(open) = &mut self.open {
+            open.menu = None;
+        }
+    }
+}
+
+/// What somebody has done that closes the menu.
+enum Chosen {
+    Entry(What),
+    Settings,
+    Nothing,
+}
+
+impl Open {
+    fn show(
+        &mut self,
+        ui: &mut Ui,
+        sheet: &Sheet,
+        (layer, desktop): (&Layer, &mut Desktop),
+        (used, disk): (&Used, &Disk),
+    ) -> Option<Chosen> {
+        if !std::mem::replace(&mut self.is_begun, true) {
+            self.field.begin(ui.ctx.time());
+        }
+        let keys = take_keys(ui, !self.field.text().is_empty(), sheet.is_mirrored);
+        let hint = desktop.words.say("Search apps, files and settings");
+        self.field.show(ui, sheet.search(), hint, sheet.is_mirrored);
+        let is_search = !self.field.text().trim().is_empty();
+        let shelves = if is_search {
+            self.search(ui, desktop, used, disk);
+            vec![Shelf { heading: None, entries: self.found.entries.clone() }]
+        } else {
+            if !std::mem::take(&mut self.found.text).is_empty() {
+                (self.marked, self.rolled, self.is_beside) = (None, 0.0, false);
+            }
+            of_part(self.part, desktop, used, disk)
+        };
+        let form = if is_search || self.part == Part::Recent { ROWS } else { TILES };
+        let counts: Vec<_> = shelves.iter().map(|shelf| (shelf.entries.len(), shelf.heading.is_some())).collect();
+        let grid = Grid::new(form, sheet.page().width(), &counts);
+        let headings: Vec<&str> = shelves.iter().filter_map(|shelf| shelf.heading.as_deref()).collect();
+        let entries: Vec<Entry> = shelves.iter().flat_map(|shelf| shelf.entries.iter().cloned()).collect();
+        let sides = parts(desktop.programs.all());
+
+        for key in keys {
+            match key {
+                Wanted::Leave if self.field.text().is_empty() => return Some(Chosen::Nothing),
+                Wanted::Leave => self.field.clear(),
+                Wanted::Choose if self.is_beside => self.enter(),
+                Wanted::Choose => {
+                    if let Some(entry) = self.marked.and_then(|marked| entries.get(marked)) {
+                        return Some(Chosen::Entry(entry.what.clone()));
+                    }
+                }
+                Wanted::Go(way) => self.go(way, &grid, sheet, (&sides, is_search)),
+            }
+            ui.ctx.request_repaint();
+        }
+
+        let chosen = (!is_search).then_some(self.part);
+        if let Some(part) = view::show_parts(ui, sheet, (&sides, chosen, &mut self.parts_rolled), desktop) {
+            self.field.clear();
+            self.turn_to(part);
+            ui.ctx.request_repaint();
+        }
+        let marked = self.marked.filter(|_| !self.is_beside);
+        let page = (marked, &mut self.rolled);
+        let pressed = view::show_page(ui, sheet, (&grid, form), (&entries, &headings), page, desktop);
+        if entries.is_empty() && !self.files.as_ref().is_some_and(Files::looks) {
+            let words = &desktop.words;
+            let text = if is_search { words.say("Nothing found") } else { words.say("Nothing here yet") };
+            view::show_nothing(ui, sheet, text);
+        }
+        match pressed {
+            Some(Pressed::Chosen(number)) => return Some(Chosen::Entry(entries[number].what.clone())),
+            Some(Pressed::Menu(number)) => {
+                if let (What::Program(id), Some(at)) = (&entries[number].what, ui.ctx.input.pointer) {
+                    let around = rect(at.x, at.y, 1.0, 1.0);
+                    self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(id, desktop)));
+                }
+            }
+            None => {}
+        }
+        view::show_foot(ui, sheet, &disk.user).clicked.then_some(Chosen::Settings)
+    }
+
+    /// Looks for what is in the field, if that or what there is has changed.
+    fn search(&mut self, ui: &mut Ui, desktop: &Desktop, used: &Used, disk: &Disk) {
+        let text = self.field.text().trim().to_string();
+        if self.files.is_none() && !disk.places.is_empty() {
+            // The home folder has all the others in it, so it comes last.
+            let folders = disk.places.iter().map(|place| place.path.clone());
+            let mut folders: Vec<PathBuf> = folders.collect();
+            folders.rotate_left(1);
+            self.files = Files::new(folders);
+        }
+        let mut files = Vec::new();
+        if let Some(all) = &mut self.files {
+            all.look_for(&text);
+            all.take();
+            files = all.found().to_vec();
+        }
+        let (windows, programs) = (&desktop.windows, desktop.programs.all().len());
+        let known = &self.found;
+        if known.text == text && known.files == files && known.windows == *windows && known.programs == programs {
+            return;
+        }
+        let entries = find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path));
+        if known.text == text {
+            // Something has come between them: the mark stays with what it was on.
+            let marked = self.marked.and_then(|marked| known.entries.get(marked));
+            let marked = marked.and_then(|entry| entries.iter().position(|it| it.what == entry.what));
+            self.marked = if self.marked == Some(0) { Some(0) } else { marked.or(Some(0)) };
+        } else {
+            (self.marked, self.rolled, self.is_beside) = (Some(0), 0.0, false);
+        }
+        self.found = Found { text, files, windows: windows.clone(), programs, entries };
+        ui.ctx.request_repaint();
+    }
+
+    fn turn_to(&mut self, part: Part) {
+        (self.part, self.marked, self.rolled) = (part, None, 0.0);
+    }
+
+    /// From the side to the page.
+    fn enter(&mut self) {
+        (self.is_beside, self.marked) = (false, Some(0));
+    }
+
+    fn go(&mut self, way: Way, grid: &Grid, sheet: &Sheet, (sides, is_search): (&[Part], bool)) {
+        if self.is_beside {
+            let last = sides.len() - 1;
+            let own = sides.iter().position(|part| *part == self.part).unwrap_or(0);
+            let next = match way {
+                Way::Up => own.saturating_sub(1),
+                Way::Down => (own + 1).min(last),
+                Way::First | Way::PageUp => 0,
+                Way::Last | Way::PageDown => last,
+                Way::On => return self.enter(),
+                Way::Back => return,
+            };
+            self.turn_to(sides[next]);
+            let (top, high) = (next as f32 * ROW, sheet.parts().height());
+            self.parts_rolled = self.parts_rolled.min(top).max(top + ROW - high);
+            return;
+        }
+        let seen = sheet.page().height();
+        match grid.go(self.marked, way, seen) {
+            Some(_) if self.marked.is_none() && way == Way::Back => self.is_beside = true,
+            Some(next) => {
+                self.marked = Some(next);
+                self.rolled = grid.roll_to(next, self.rolled, seen);
+            }
+            None if way == Way::Back && !is_search => self.is_beside = true,
+            None => {}
+        }
+    }
+}
+
+/// Takes the keys of the menu before the field sees them. While there is a text, the arrows go through that.
+fn take_keys(ui: &mut Ui, has_text: bool, is_mirrored: bool) -> Vec<Wanted> {
+    let has_text = has_text || !ui.ctx.input.text.is_empty();
+    let (on, back) = if is_mirrored { (Way::Back, Way::On) } else { (Way::On, Way::Back) };
+    let mut wanted = Vec::new();
+    for key in ui.ctx.input.take_keys() {
+        wanted.push(match key {
+            Key::Up => Wanted::Go(Way::Up),
+            Key::Down => Wanted::Go(Way::Down),
+            Key::PageUp => Wanted::Go(Way::PageUp),
+            Key::PageDown => Wanted::Go(Way::PageDown),
+            Key::Right if !has_text => Wanted::Go(on),
+            Key::Left if !has_text => Wanted::Go(back),
+            Key::Home if !has_text => Wanted::Go(Way::First),
+            Key::End if !has_text => Wanted::Go(Way::Last),
+            Key::Enter => Wanted::Choose,
+            Key::Escape => Wanted::Leave,
+            // It will go on with what is marked, and must not go to a button until then.
+            Key::Tab => continue,
+            other => {
+                ui.ctx.input.apply(&alovira::input::Event::Key(other), 0.0);
+                continue;
+            }
+        });
+    }
+    wanted
+}
+
+fn area(place: Rect) -> Area {
+    let (x, y) = (place.min.x.round(), place.min.y.round());
+    Area::new(x as i32, y as i32, (place.max.x.round() - x) as i32, (place.max.y.round() - y) as i32)
+}
