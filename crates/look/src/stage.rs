@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
 use plumora_link::Frame;
-use plumora_settings::{ACCENT, BLUR, CONTRAST, DARK, STILL};
+use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, STILL};
 use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow};
 
 use crate::desktop::Desktop;
@@ -14,7 +14,7 @@ use crate::graphics::{Graphics, View};
 use crate::inputs::{pointed, pressed, shape_of};
 use crate::program::Program;
 use crate::theme::theme;
-use crate::window::{Names, Popup, Wanted, fitting, framed};
+use crate::window::{Names, Popup, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
@@ -56,7 +56,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
     stage.desktop.screens = client.screens();
     stage.follow(&mut client, program);
     if let Some(mut window) = program.window(&stage.desktop) {
-        window.size = fitting(&window, &stage.desktop.screens);
+        window.size = fitting(&window, &beside_bars(&stage.desktop.screens, &stage.desktop.settings.get(&BARS)));
         let id = client.open_window(&window).ok_or("the window manager has no windows")?;
         stage.all.push(Shown::new(Of::Window(window), id));
     }
@@ -418,9 +418,10 @@ fn enlarged(look: Look, zoom: f32, blurs: bool) -> Look {
 
 #[cfg(test)]
 mod tests {
+    use plumora_settings::{Bar, Edge, Hides};
     use plumora_surface::{OwnWindow, Screen, ScreenId};
 
-    use super::fitting;
+    use super::{beside_bars, fitting};
 
     #[test]
     fn a_window_fits_on_the_smallest_screen() {
@@ -432,5 +433,17 @@ mod tests {
         assert_eq!(of(&[Some((1920, 1080))]), (920, 620));
         assert_eq!(of(&[Some((1920, 1080)), Some((800, 600))]), (776, 500));
         assert_eq!(of(&[Some((320, 240))]), (560, 360));
+    }
+
+    #[test]
+    fn a_bar_hides_no_part_of_a_new_window() {
+        let screens = [Screen { id: ScreenId::default(), name: "DP-1".into(), size: Some((1024, 600)) }];
+        let free = |bar: Bar| beside_bars(&screens, &[bar])[0].size;
+        assert_eq!(free(Bar::default()), Some((1024, 544)));
+        assert_eq!(free(Bar { edge: Edge::Left, ..Bar::default() }), Some((912, 600)));
+        // One that keeps room, that goes away, or that is on another screen hides nothing.
+        assert_eq!(free(Bar { hides: Hides::Never, ..Bar::default() }), Some((1024, 600)));
+        assert_eq!(free(Bar { hides: Hides::Unused, ..Bar::default() }), Some((1024, 600)));
+        assert_eq!(free(Bar { screen: Some("DP-2".into()), ..Bar::default() }), Some((1024, 600)));
     }
 }

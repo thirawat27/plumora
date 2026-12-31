@@ -1,6 +1,7 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
+use plumora_settings::{Bar, Hides};
 use plumora_surface::{Deed, Edges, Layer, Look, OwnWindow, SHADOW, Screen, Side};
 use plumora_words::Words;
 
@@ -131,6 +132,23 @@ fn edges(ui: &mut Ui, ground: Rect) -> Option<Wanted> {
         }
     }
     wanted
+}
+
+/// The screens without what the bars hide of a window. It opens in the middle of the whole screen, as such a bar keeps
+/// no room for itself, so the same is taken away on the other side.
+pub(crate) fn beside_bars(screens: &[Screen], bars: &[Bar]) -> Vec<Screen> {
+    let deep = |screen: &Screen, is_upright: bool| {
+        let bars = bars.iter().filter(|bar| bar.hides == Hides::Covered && bar.is_on(&screen.name));
+        let sizes = bars.filter(|bar| bar.edge.is_upright() == is_upright).map(|bar| bar.size);
+        u32::try_from(sizes.max().unwrap_or_default()).unwrap_or_default()
+    };
+    let free = |screen: &Screen| {
+        let size = screen.size.map(|(wide, high)| {
+            (wide.saturating_sub(2 * deep(screen, true)), high.saturating_sub(deep(screen, false)))
+        });
+        Screen { size, ..screen.clone() }
+    };
+    screens.iter().map(free).collect()
 }
 
 /// Nobody knows on which screen it opens, so it has to fit on the smallest one, with its title and beside a bar.
