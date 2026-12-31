@@ -1897,3 +1897,21 @@ msgstr "เครื่องอื่นใช้อินเทอร์เน
 
 msgid "The hotspot did not start."
 msgstr "เปิดฮอตสปอตไม่สำเร็จ"
+
+msgid "Show a code"
+msgstr "แสดง QR"
+
+msgid "Hide the code"
+msgstr "ซ่อน QR"
+
+msgid "Wi-Fi code"
+msgstr "QR ของ Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "ใช้กล้องโทรศัพท์ส่องเพื่อเชื่อมต่อ ใครที่เห็นจะรู้รหัสผ่านด้วย"
+
+msgid "You are not allowed to see the password."
+msgstr "คุณไม่มีสิทธิ์ดูรหัสผ่าน"
+
+msgid "The system does not keep a password for it."
+msgstr "ระบบไม่ได้เก็บรหัสผ่านของเครือข่ายนี้ไว้"

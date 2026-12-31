@@ -6,6 +6,7 @@ mod disks;
 mod find;
 mod firewall;
 mod here;
+mod invite;
 mod keys;
 mod pages;
 mod people;

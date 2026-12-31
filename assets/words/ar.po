@@ -1897,3 +1897,21 @@ msgstr "لا يمكن للآخرين الاتصال بالإنترنت عبر ه
 
 msgid "The hotspot did not start."
 msgstr "لم تبدأ نقطة الاتصال."
+
+msgid "Show a code"
+msgstr "عرض الرمز"
+
+msgid "Hide the code"
+msgstr "إخفاء الرمز"
+
+msgid "Wi-Fi code"
+msgstr "رمز Wi-Fi"
+
+msgid "Point the camera of a phone at it to join. Whoever sees it knows the password."
+msgstr "وجّه كاميرا الهاتف نحوه للانضمام. من يراه يعرف كلمة المرور."
+
+msgid "You are not allowed to see the password."
+msgstr "لا يُسمح لك برؤية كلمة المرور."
+
+msgid "The system does not keep a password for it."
+msgstr "لا يحتفظ النظام بكلمة مرور لها."

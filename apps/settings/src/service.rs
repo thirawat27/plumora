@@ -107,7 +107,12 @@ pub fn read_on_bus<R>(read: impl FnOnce(&Connection) -> zbus::Result<R>) -> Resu
     on_bus(PATIENCE, read)
 }
 
-/// The same for what needs rights.
+/// Asks for something that somebody may have to allow first.
+pub fn ask_on_bus<R>(read: impl FnOnce(&Connection) -> zbus::Result<R>) -> Result<R, Why> {
+    on_bus(LONG_PATIENCE, read)
+}
+
+/// Changes something, for which somebody may have to allow it, too.
 pub fn change_on_bus(job: impl FnOnce(&Connection) -> zbus::Result<()>) -> Result<(), Why> {
     on_bus(LONG_PATIENCE, job)
 }

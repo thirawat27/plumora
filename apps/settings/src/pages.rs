@@ -6,6 +6,7 @@ mod bar;
 mod bluetooth;
 mod display;
 mod hotspot;
+mod invite;
 mod keyboard;
 mod language;
 mod mouse;
@@ -231,8 +232,8 @@ mod tests {
     use alovira::{Context, Ui, vec2};
     use plumora_look::Desktop;
     use plumora_look::link::{
-        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Kind, Level, Light, Net, NetId, Network, Plan, Power,
-        Question, Radio, Sound, Stand,
+        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Hotspot, Kind, Level, Light, Net, NetId, Network, Plan,
+        Power, Question, Radio, Sound, Stand,
     };
     use plumora_look::words::{Language, Words};
 
@@ -245,6 +246,7 @@ mod tests {
         let id = NetId { name: b"home".to_vec(), guard: Guard::Password };
         let net = Net { id: id.clone(), name: "home".into(), step: 2, stand: Stand::Off, is_known: false };
         let radio = Some(Radio { is_on: true, is_allowed: true });
+        let hotspot = Some(Hotspot { name: Some("Mine".into()), stand: Stand::On });
         let battery = Battery { level: 60, flow: Flow::Drains, minutes: Some(95), is_ups: false };
         let (address, name) = ("00:11".to_string(), "Headphones".to_string());
         let blue =
@@ -258,7 +260,7 @@ mod tests {
                 asks: Some(Question::Tell),
                 ..Bluetooth::default()
             }),
-            network: Some(Network { is_there: true, radio, nets: vec![net], ..Network::default() }),
+            network: Some(Network { is_there: true, radio, nets: vec![net], hotspot, ..Network::default() }),
             sound: Some(Sound { outputs: vec![device.clone()], inputs: vec![device], ..Sound::default() }),
             power: Some(Power {
                 battery: Some(battery),
@@ -269,6 +271,7 @@ mod tests {
             }),
             screen: Some(Light { now: 50, most: 100 }),
             asked: Some((id, "secret".into())),
+            hotspot: Some(["Mine".into(), "secret".into()]),
             ..Computer::default()
         }
     }

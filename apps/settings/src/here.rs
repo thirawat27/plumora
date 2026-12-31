@@ -10,6 +10,7 @@ use plumora_look::{Desktop, layout};
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
 use crate::firewall::Firewall;
+use crate::invite::Invite;
 use crate::people::{Form, Person};
 use crate::printers::Printers;
 use crate::service::Service;
@@ -45,6 +46,8 @@ pub struct Computer {
     pub screen: Option<Light>,
     /// The Wi-Fi network whose password somebody types, and what is typed.
     pub asked: Option<(plumora_look::link::NetId, String)>,
+    /// The network whose code is shown.
+    pub invite: Option<Invite>,
     /// The name and the password of a new hotspot.
     pub hotspot: Option<[String; 2]>,
     /// The layouts of keyboards that there are, and the themes by what they have.

@@ -7,7 +7,7 @@ use plumora_look::link::{
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::pages::hotspot;
+use crate::pages::{hotspot, invite};
 use crate::rows::{card, missing, press, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
@@ -96,6 +96,9 @@ fn one(ui: &mut Ui, here: &mut Here, net: &Net) {
     let is_asked = here.computer.asked.as_ref().is_some_and(|(id, _)| *id == net.id);
     row(ui, here, &net.name, &note, |ui, here| {
         if net.is_known {
+            if matches!(net.id.guard, Guard::Open | Guard::Password) {
+                invite::button(ui, here, &net.id.name, false);
+            }
             let tip = here.say("Forget this network");
             if ui.icon_button(alovira::Icon::Trash).tooltip(ui, &tip).clicked {
                 here.act(Act::Network(NetworkAct::Forget(net.id.clone())));
@@ -123,6 +126,7 @@ fn one(ui: &mut Ui, here: &mut Here, net: &Net) {
     if is_asked {
         password(ui, here, net);
     }
+    invite::draw(ui, here, &net.id.name, false);
 }
 
 fn password(ui: &mut Ui, here: &mut Here, net: &Net) {

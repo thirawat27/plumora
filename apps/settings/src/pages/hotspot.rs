@@ -5,6 +5,7 @@ use plumora_look::link::{Act, Hotspot, Network, NetworkAct, Secret, Stand, Targe
 use plumora_look::words::to_say;
 
 use crate::here::Here;
+use crate::pages::invite;
 use crate::rows::{card, row, toggle};
 
 pub const HOTSPOT: &str = to_say("Hotspot");
@@ -19,6 +20,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here, network: &Network) {
     here.heading(ui, &heading);
     card(ui, here, |ui, here| {
         switch(ui, here, hotspot);
+        if let Some(name) = &hotspot.name {
+            invite::draw(ui, here, name.as_bytes(), true);
+        }
         form(ui, here);
     });
 }
@@ -38,6 +42,9 @@ fn switch(ui: &mut Ui, here: &mut Here, hotspot: &Hotspot) {
                 (true, Some(_)) => here.act(Act::Network(NetworkAct::Share(None))),
                 (true, None) => open(here, String::new()),
             }
+        }
+        if let Some(name) = hotspot.name.as_ref().filter(|_| hotspot.stand != Stand::Off) {
+            invite::button(ui, here, name.as_bytes(), true);
         }
         if here.computer.hotspot.is_none() && hotspot.name.is_some() && ui.button(&*here.say("Change")).clicked {
             open(here, hotspot.name.clone().unwrap_or_default());
