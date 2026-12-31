@@ -161,6 +161,17 @@ pub static MOUSE_KEYS_SPEED: Setting<Number> =
 pub static REST_CLICK: Setting<Number> =
     Setting { name: "mouse.rest_click", kind: Number { usual: 0, least: 0, most: 5000 } };
 
+/// How much larger the screen gets with each press of the keys for it, in percent.
+pub static ZOOM_STEP: Setting<Number> =
+    Setting { name: "access.zoom_step", kind: Number { usual: 125, least: 105, most: 400 } };
+
+/// How wide the part around the pointer is that gets larger. 0 is the whole screen.
+pub static ZOOM_LENS: Setting<Number> =
+    Setting { name: "access.zoom_lens", kind: Number { usual: 0, least: 0, most: 4000 } };
+
+/// Whether edges are soft in it, or each point a square.
+pub static ZOOM_SMOOTH: Setting<Switch> = Setting { name: "access.zoom_smooth", kind: Switch(true) };
+
 /// Whether the middle button writes what was marked last.
 pub static MIDDLE_PASTE: Setting<Switch> = Setting { name: "mouse.paste", kind: Switch(true) };
 

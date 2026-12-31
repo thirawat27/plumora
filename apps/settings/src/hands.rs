@@ -32,8 +32,6 @@ pub const HANDS: [Hand; 5] = [
         keys: &[
             ("ask run", "super+r"),
             ("picture", "super+shift+s"),
-            ("zoom in", "super+plus"),
-            ("zoom out", "super+minus"),
         ],
         bars: || {
             let middle = vec![Part::Start, Part::Overview, Part::Programs];

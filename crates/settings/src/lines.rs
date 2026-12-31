@@ -15,7 +15,7 @@ use crate::table::STILL;
 use crate::titles::*;
 
 /// Those that the window manager has too, with their name there.
-static SAME: [(&dyn Named, &str); 37] = [
+static SAME: [(&dyn Named, &str); 40] = [
     (&GAP, "gap"),
     (&CORNERS, "corners"),
     (&SHADOWS, "shadows"),
@@ -53,18 +53,24 @@ static SAME: [(&dyn Named, &str); 37] = [
     (&HIDE_AFTER, "cursor hide"),
     (&REST_CLICK, "rest click"),
     (&REMEMBER, "remember"),
+    (&ZOOM_STEP, "zoom step"),
+    (&ZOOM_LENS, "zoom lens"),
+    (&ZOOM_SMOOTH, "zoom smooth"),
 ];
 
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too. That one and the
 /// overview close with the keys that open them.
-const OF_OURS: [(&str, &str); 15] = [
+const OF_OURS: [(&str, &str); 18] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
     ("key ctrl+alt+delete", "ask leave"),
     ("key ctrl+shift+escape", "run plumora tasks"),
     ("key super+l", "run plumora lock"),
+    ("key super+equal", "zoom in"),
+    ("key super+minus", "zoom out"),
+    ("key super+ctrl+return locked always", READ_ALOUD),
     ("key super+tab always", OVERVIEW),
     ("key XF86TouchpadToggle", "touchpad"),
     ("swipe 3 up", "ask overview open"),
@@ -81,6 +87,8 @@ pub const OVERVIEW: &str = "ask overview";
 
 /// Opens and closes the control panel.
 pub const PANEL: &str = "run plumora panel";
+/// Begins or ends reading aloud, also behind the locked screens.
+pub const READ_ALOUD: &str = "run plumora reader";
 /// The microphones hear as long as somebody holds the key.
 pub const TALK: &str = "run plumora microphone on";
 const HUSH: &str = "run plumora microphone off";

@@ -23,7 +23,7 @@ pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
 pub use fingers::*;
 pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
-pub use lines::{OVERVIEW, PANEL, TALK, chosen_lines, own_lines, tell_manager};
+pub use lines::{OVERVIEW, PANEL, READ_ALOUD, TALK, chosen_lines, own_lines, tell_manager};
 pub use lock::*;
 pub use looks::{pack, unpack};
 pub use manager::*;

@@ -1,6 +1,6 @@
 //! What keys do: the usual ones of the window manager, and what somebody has chosen instead.
 
-use plumora_look::settings::{PANEL, TALK};
+use plumora_look::settings::{PANEL, READ_ALOUD, TALK};
 use plumora_look::words::to_say;
 
 /// Lines for the window manager: keys, and what they do.
@@ -64,8 +64,8 @@ pub const SYSTEM: &[Usual] = &[
     usual("super", "launcher", to_say("Start menu")),
     usual("super+return", "terminal", to_say("Terminal")),
     usual("super+space", "layout next", to_say("Next language of the keyboard")),
-    usual("", "zoom in", to_say("Show a part of the screen larger")),
-    usual("", "zoom out", to_say("Less large")),
+    usual("super+equal", "zoom in", to_say("Show a part of the screen larger")),
+    usual("super+minus", "zoom out", to_say("Less large")),
     usual("print", "picture", to_say("Picture of the screen")),
     usual("super+tab", "ask overview", to_say("Overview")),
     usual("alt+f2", "ask run", to_say("Run a command")),
@@ -76,6 +76,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("ctrl+shift+escape", "run plumora tasks", to_say("Task manager")),
     usual("super+a", PANEL, to_say("Control panel")),
     usual("", "run plumora microphone", to_say("Microphones off or on")),
+    usual("super+ctrl+return", READ_ALOUD, to_say("Read the screen aloud")),
     usual("", TALK, to_say("Hold it to talk")),
 ];
 

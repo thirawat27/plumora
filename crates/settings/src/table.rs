@@ -73,6 +73,9 @@ pub static SIMPLE: Setting<Choice<Simple>> =
 /// Lines and letters stand out more.
 pub static CONTRAST: Setting<Switch> = Setting { name: "look.contrast", kind: Switch(false) };
 
+/// A program reads aloud what is on the screen.
+pub static READER: Setting<Switch> = Setting { name: "access.reader", kind: Switch(false) };
+
 /// Everything is at its place at once, and nothing glides there.
 pub static STILL: Setting<Switch> = Setting { name: "look.still", kind: Switch(false) };
 
@@ -178,12 +181,13 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 125] = [
+pub static ALL: [&dyn Named; 129] = [
     &DARK,
     &ACCENT,
     &BLUR,
     &SIMPLE,
     &CONTRAST,
+    &READER,
     &STILL,
     &CLIPS,
     &WALLPAPER,
@@ -299,6 +303,9 @@ pub static ALL: [&dyn Named; 125] = [
     &BOUNCE,
     &MOUSE_KEYS,
     &REST_CLICK,
+    &ZOOM_STEP,
+    &ZOOM_LENS,
+    &ZOOM_SMOOTH,
     &MIDDLE_PASTE,
     &HIDE_POINTER,
     &REMEMBER,
