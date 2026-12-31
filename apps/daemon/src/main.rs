@@ -55,6 +55,9 @@ fn run() -> Result<(), String> {
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
+        Act::Try { name, word, seconds } => keeper.try_out(&name, &word, seconds),
+        Act::Keep => keeper.keep(),
+        Act::GoBack => keeper.go_back(None),
         Act::Sign { number, does } => signs.act(number, does),
         Act::Power(does) => power.act(does),
         Act::Sound(does) => sound.act(does),

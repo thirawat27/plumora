@@ -4,11 +4,13 @@ use std::fs;
 use std::io;
 use std::mem::MaybeUninit;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
+use std::time::Duration;
 
 use plumora_link::{Act, State};
-use plumora_settings::{Settings, own_lines, tell_manager};
+use plumora_settings::{Settings, Value, own_lines, tell_manager};
 use rustix::fs::inotify::{self, CreateFlags, Reader, WatchFlags};
 
 use crate::hub::Hub;
@@ -18,11 +20,24 @@ pub struct Keeper {
     hub: Arc<Hub>,
     /// Two who change something at the same time go one after the other.
     turn: Mutex<()>,
+    tried: Mutex<Option<Tried>>,
+    /// How often something was tried.
+    times: AtomicU64,
+}
+
+/// A setting that goes back unless somebody keeps it.
+struct Tried {
+    /// Another one for each time.
+    number: u64,
+    name: String,
+    /// What it was before. Nothing if nobody had chosen.
+    before: Option<Value>,
 }
 
 impl Keeper {
     pub fn start(path: PathBuf, hub: Arc<Hub>) -> Arc<Self> {
-        let keeper = Arc::new(Self { path, hub, turn: Mutex::new(()) });
+        let keeper =
+            Arc::new(Self { path, hub, turn: Mutex::new(()), tried: Mutex::default(), times: AtomicU64::new(0) });
         keeper.read_again();
         let watcher = Arc::clone(&keeper);
         thread::spawn(move || {
@@ -34,20 +49,71 @@ impl Keeper {
     }
 
     pub fn act(&self, act: Act) -> Result<(), String> {
+        self.change(|settings| match act {
+            Act::Set { name, word } => settings.set_typed(&name, &word),
+            Act::Forget { name } => {
+                settings.forget(&name);
+                Ok(())
+            }
+            _ => Err("that is no setting".into()),
+        })
+    }
+
+    fn change(&self, change: impl FnOnce(&mut Settings) -> Result<(), String>) -> Result<(), String> {
         let _turn = self.turn.lock().unwrap_or_else(PoisonError::into_inner);
         // Somebody may have written into it a moment ago.
         let said = |error: io::Error| format!("{}: {error}", self.path.display());
         let mut settings = Settings::load(&self.path).map_err(said)?;
-        match act {
-            Act::Set { name, word } => settings.set_typed(&name, &word)?,
-            Act::Forget { name } => settings.forget(&name),
-            _ => {
-                return Err("that is no setting".into());
-            }
-        }
+        change(&mut settings)?;
         settings.save(&self.path).map_err(said)?;
         self.tell(&settings);
         Ok(())
+    }
+
+    /// Who tries again before the time is over goes back to what was before the first time.
+    pub fn try_out(self: &Arc<Self>, name: &str, word: &str, seconds: u32) -> Result<(), String> {
+        let now = Settings::load(&self.path).map_err(|error| error.to_string())?;
+        let number = {
+            let mut tried = self.tried();
+            let last = tried.take();
+            let number = self.times.fetch_add(1, Ordering::Relaxed);
+            let before = match last {
+                Some(last) if last.name == name => last.before,
+                _ => now.chosen(name),
+            };
+            *tried = Some(Tried { number, name: name.into(), before });
+            number
+        };
+        if let Err(why) = self.act(Act::Set { name: name.into(), word: word.into() }) {
+            self.go_back(Some(number))?;
+            return Err(why);
+        }
+        let keeper = Arc::clone(self);
+        thread::spawn(move || {
+            thread::sleep(Duration::from_secs(seconds.into()));
+            if let Err(error) = keeper.go_back(Some(number)) {
+                eprintln!("plumora-daemon: {error}");
+            }
+        });
+        Ok(())
+    }
+
+    pub fn keep(&self) -> Result<(), String> {
+        self.tried().take().map(drop).ok_or_else(|| "nothing is being tried".into())
+    }
+
+    /// Whatever is being tried, or only the one with this number.
+    pub fn go_back(&self, number: Option<u64>) -> Result<(), String> {
+        let is_it = |tried: &mut Tried| number.is_none_or(|number| tried.number == number);
+        let Some(tried) = self.tried().take_if(is_it) else { return Ok(()) };
+        self.change(|settings| {
+            settings.put_back(&tried.name, tried.before);
+            Ok(())
+        })
+    }
+
+    fn tried(&self) -> MutexGuard<'_, Option<Tried>> {
+        self.tried.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
     fn tell(&self, settings: &Settings) {

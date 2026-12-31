@@ -32,6 +32,16 @@ pub enum Act {
         name: String,
         word: String,
     },
+    /// The same, but if nobody says [`Keep`](Self::Keep) within so many seconds, it is again as before.
+    Try {
+        name: String,
+        word: String,
+        seconds: u32,
+    },
+    /// What was tried last is good.
+    Keep,
+    /// It is not, and nobody has to wait.
+    GoBack,
     /// Back to the usual.
     Forget {
         name: String,

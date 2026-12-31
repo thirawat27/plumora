@@ -90,6 +90,28 @@ fn a_change_reaches_the_file_and_everybody() {
 }
 
 #[test]
+fn what_nobody_keeps_goes_back() {
+    let daemon = Daemon::start("try");
+    let mut other = Talk::begin(&daemon.socket()).unwrap();
+    other.follow(&[Topic::Settings]).unwrap();
+    assert_eq!(other.state().unwrap(), State::Settings(String::new()));
+    let mut talk = Talk::begin(&daemon.socket()).unwrap();
+    let mut try_out = |word: &str, seconds| talk.act(Act::Try { name: "look.dark".into(), word: word.into(), seconds });
+    try_out("on", 60).unwrap();
+    assert_eq!(other.state().unwrap(), dark(true));
+    // Back to what was before both.
+    try_out("off", 1).unwrap();
+    assert_eq!(other.state().unwrap(), dark(false));
+    assert_eq!(other.state().unwrap(), State::Settings(String::new()));
+    assert!(try_out("blue", 1).is_err());
+    try_out("on", 1).unwrap();
+    assert_eq!(other.state().unwrap(), dark(true));
+    talk.act(Act::Keep).unwrap();
+    assert!(talk.act(Act::Keep).is_err());
+    assert_eq!(other.state_until(Instant::now() + Duration::from_millis(1500)).unwrap(), None);
+}
+
+#[test]
 fn a_file_that_somebody_writes_counts_at_once() {
     let daemon = Daemon::start("file");
     let mut talk = Talk::begin(&daemon.socket()).unwrap();
