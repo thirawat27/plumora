@@ -31,6 +31,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.still` | `false` | Everything is at its place at once, and nothing glides there |
 | `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG. As long as that is not there, it is the usual one |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
+| `desktop.icons` | `true` | Shows the files of the desktop folder on the wallpaper, see [below](#icons-on-the-desktop) |
+| `desktop.clock` | `false` | Shows a large clock with the date on the wallpaper |
 | `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
@@ -177,6 +179,28 @@ plan are kept by the services of the computer.
 
 The programs that start with the login are files in `~/.config/autostart`, as on other desktops. Those of the system are in
 `/etc/xdg/autostart`. Turning one of them off puts a file of your own in front of it, and the system stays as it is.
+
+## Icons on the desktop
+
+`desktop.icons` shows what is in the desktop folder, on the first screen. Which folder that is stands as `XDG_DESKTOP_DIR` in
+`~/.config/user-dirs.dirs`, and it is `~/Desktop` without that. Hidden files are not shown, and nothing at all if the folder is
+your home.
+
+Pull an icon to another place with the mouse or a finger, or into the window of another program. Right-click, or rest a finger,
+for a menu. These keys work after a click on the desktop:
+
+| Keys | What they do |
+| --- | --- |
+| Arrows, `Home`, `End` | Go to another icon, with `Shift` to choose all on the way |
+| A letter or more | Goes to the name that begins with it |
+| `Enter` | Opens what is chosen, or the folder itself |
+| `Delete` | Moves to the trash |
+| `Ctrl`+`A`, `Ctrl`+`C` | Chooses all, copies the files |
+| `Ctrl`+`Shift`+`N` | Makes a new folder |
+| `Ctrl`+`Z`, `Ctrl`+`Shift`+`Z` | Takes the last thing back, and does it again |
+
+Nothing is ever put over another file, and nothing is deleted for good. Files go to the trash that all programs share, on the
+same disk as the file. The places of the icons are no setting: they are in `~/.local/state/plumora/desktop-icons`.
 
 ## Bars
 

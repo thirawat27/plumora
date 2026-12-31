@@ -52,6 +52,12 @@ pub static WALLPAPER: Setting<Text> = Setting { name: "look.wallpaper", kind: Te
 /// The theme of the icons of programs and files.
 pub static ICONS: Setting<Text> = Setting { name: "look.icons", kind: Text("Plumora") };
 
+/// Whether the files in the desktop folder are on the wallpaper.
+pub static DESKTOP_ICONS: Setting<Switch> = Setting { name: "desktop.icons", kind: Switch(true) };
+
+/// Whether a large clock is there as well.
+pub static DESKTOP_CLOCK: Setting<Switch> = Setting { name: "desktop.clock", kind: Switch(false) };
+
 /// How many of the things that somebody has copied are kept.
 pub static CLIPS: Setting<Number> = Setting { name: "clipboard.most", kind: Number { usual: 25, least: 0, most: 100 } };
 
@@ -136,7 +142,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 86] = [
+pub static ALL: [&dyn Named; 88] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -145,6 +151,8 @@ pub static ALL: [&dyn Named; 86] = [
     &CLIPS,
     &WALLPAPER,
     &ICONS,
+    &DESKTOP_ICONS,
+    &DESKTOP_CLOCK,
     &BARS,
     &BAR_PROGRAMS,
     &BAR_TITLES,

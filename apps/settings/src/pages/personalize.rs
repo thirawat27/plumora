@@ -2,7 +2,7 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{Color, Motion, TextStyle, Ui, Weight, rect, vec2};
-use plumora_look::settings::{ACCENT, BARS, BLUR, DARK, ICONS, WALLPAPER};
+use plumora_look::settings::{ACCENT, BARS, BLUR, DARK, DESKTOP_CLOCK, DESKTOP_ICONS, ICONS, WALLPAPER};
 use plumora_look::words::to_say;
 use plumora_look::{accent_colors, button, layout};
 
@@ -18,9 +18,21 @@ const WALLPAPER_NAME: &str = to_say("Wallpaper");
 const COLOR_NAME: &str = to_say("Color of the wallpaper");
 const ICONS_NAME: &str = to_say("Icons");
 const FILE_NAME: &str = to_say("Picture");
+const DESKTOP_NAME: &str = to_say("Files on the desktop");
+const CLOCK_NAME: &str = to_say("Clock on the desktop");
 
-pub const FINDS: &[&str] =
-    &[LIGHT_NAME, DARK_NAME, ACCENT_NAME, BLUR_NAME, WALLPAPER_NAME, COLOR_NAME, FILE_NAME, ICONS_NAME];
+pub const FINDS: &[&str] = &[
+    LIGHT_NAME,
+    DARK_NAME,
+    ACCENT_NAME,
+    BLUR_NAME,
+    WALLPAPER_NAME,
+    COLOR_NAME,
+    FILE_NAME,
+    ICONS_NAME,
+    DESKTOP_NAME,
+    CLOCK_NAME,
+];
 
 const COLORS: [&str; 6] = ["#6A57D5", "#2F6FE4", "#0E8A8A", "#2A8C4A", "#C4377A", "#4A4C57"];
 
@@ -34,6 +46,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
         wallpaper(ui, here);
         theme(ui, here, ICONS_NAME, &ICONS, "index.theme", "Plumora");
+    });
+    card(ui, here, |ui, here| {
+        switch(ui, here, DESKTOP_NAME, to_say("Shows what is in the desktop folder"), &DESKTOP_ICONS);
+        switch(ui, here, CLOCK_NAME, to_say("Large, with the date"), &DESKTOP_CLOCK);
     });
 }
 
