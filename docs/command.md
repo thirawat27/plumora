@@ -29,8 +29,9 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 [All settings](settings.md) are described on a page of their own.
 
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
-it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `display`, `sound`, `mouse`,
-`keyboard`, `shortcuts`, `network`, `power`, `programs`, `startup`, `time` and `about`.
+it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `access`, `display`, `sound`,
+`mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `power`, `programs`, `startup`, `time`, `language`, `storage`
+and `about`.
 
 ## Programs
 

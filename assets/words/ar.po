@@ -1390,3 +1390,63 @@ msgstr "تكبير جزء من الشاشة"
 
 msgid "Less large"
 msgstr "تكبير أقل"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "لا توجد خدمة تعتني بالبلوتوث. يلزم BlueZ."
+
+msgid "This computer has no Bluetooth."
+msgstr "لا يحتوي هذا الحاسوب على بلوتوث."
+
+msgid "Your devices"
+msgstr "أجهزتك"
+
+msgid "Devices nearby"
+msgstr "الأجهزة القريبة"
+
+msgid "Search for devices"
+msgstr "البحث عن أجهزة"
+
+msgid "Stop searching"
+msgstr "إيقاف البحث"
+
+msgid "Headphones"
+msgstr "سماعات"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "ضع الجهاز في وضع الاقتران أولًا."
+
+msgid "Forget this device"
+msgstr "نسيان هذا الجهاز"
+
+msgid "Does the device show the number {number}?"
+msgstr "هل يعرض الجهاز الرقم {number}؟"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "اكتب {number} على الجهاز ثم اضغط Enter."
+
+msgid "Type the code of the device"
+msgstr "اكتب رمز الجهاز"
+
+msgid "It is often 0000 or 1234."
+msgstr "غالبًا يكون 0000 أو 1234."
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "The device did not agree."
+msgstr "لم يوافق الجهاز."
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "لا يستجيب الجهاز. قد يكون مطفأً أو بعيدًا."
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "مفتاح أو وضع الطيران يبقي البلوتوث مطفأً."
+
+msgid "Bluetooth did not do it."
+msgstr "لم ينجح البلوتوث في ذلك."
+
+msgid "Connected, battery {level}"
+msgstr "متصل، البطارية {level}"

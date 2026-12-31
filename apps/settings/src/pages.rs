@@ -3,6 +3,7 @@
 mod about;
 mod access;
 mod bar;
+mod bluetooth;
 mod display;
 mod keyboard;
 mod language;
@@ -40,7 +41,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 17] = [
+pub static PAGES: [Page; 18] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -122,6 +123,14 @@ pub static PAGES: [Page; 17] = [
         draw: network::draw,
     },
     Page {
+        name: "bluetooth",
+        title: to_say("Bluetooth"),
+        group: DEVICES,
+        icon: picture!("icons", "bluetooth"),
+        finds: bluetooth::FINDS,
+        draw: bluetooth::draw,
+    },
+    Page {
         name: "power",
         title: to_say("Power"),
         group: DEVICES,
@@ -194,7 +203,8 @@ mod tests {
     use alovira::{Context, Ui, vec2};
     use plumora_look::Desktop;
     use plumora_look::link::{
-        Battery, Device, Flow, Guard, Level, Light, Net, NetId, Network, Plan, Power, Radio, Sound, Stand,
+        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Kind, Level, Light, Net, NetId, Network, Plan, Power,
+        Question, Radio, Sound, Stand,
     };
     use plumora_look::words::{Language, Words};
 
@@ -208,7 +218,18 @@ mod tests {
         let net = Net { id: id.clone(), name: "home".into(), step: 2, stand: Stand::Off, is_known: false };
         let radio = Some(Radio { is_on: true, is_allowed: true });
         let battery = Battery { level: 60, flow: Flow::Drains, minutes: Some(95), is_ups: false };
+        let (address, name) = ("00:11".to_string(), "Headphones".to_string());
+        let blue =
+            BlueDevice { id: address.clone(), name, kind: Kind::Headset, is_known: false, is_on: false, level: None };
         Computer {
+            bluetooth: Some(Bluetooth {
+                is_there: true,
+                is_on: Some(true),
+                devices: vec![blue],
+                begins: Some(address),
+                asks: Some(Question::Tell),
+                ..Bluetooth::default()
+            }),
             network: Some(Network { is_there: true, radio, nets: vec![net], ..Network::default() }),
             sound: Some(Sound { outputs: vec![device.clone()], inputs: vec![device], ..Sound::default() }),
             power: Some(Power {

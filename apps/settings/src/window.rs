@@ -44,7 +44,7 @@ impl Program for Control {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Page, Topic::Network, Topic::Sound, Topic::Power, Topic::Screen]
+        &[Topic::Page, Topic::Network, Topic::Bluetooth, Topic::Sound, Topic::Power, Topic::Screen]
     }
 
     fn hear(&mut self, state: State) {

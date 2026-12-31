@@ -1390,3 +1390,63 @@ msgstr "ขยายหน้าจอ"
 
 msgid "Less large"
 msgstr "ลดการขยาย"
+
+msgid "No service looks after Bluetooth. It needs BlueZ."
+msgstr "ไม่มีบริการที่ดูแลบลูทูธ ต้องติดตั้ง BlueZ"
+
+msgid "This computer has no Bluetooth."
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่มีบลูทูธ"
+
+msgid "Your devices"
+msgstr "อุปกรณ์ของคุณ"
+
+msgid "Devices nearby"
+msgstr "อุปกรณ์ใกล้เคียง"
+
+msgid "Search for devices"
+msgstr "ค้นหาอุปกรณ์"
+
+msgid "Stop searching"
+msgstr "หยุดค้นหา"
+
+msgid "Headphones"
+msgstr "หูฟัง"
+
+msgid "Put the device into the mode in which it can be found."
+msgstr "เปิดโหมดจับคู่ที่อุปกรณ์ก่อน"
+
+msgid "Forget this device"
+msgstr "ลืมอุปกรณ์นี้"
+
+msgid "Does the device show the number {number}?"
+msgstr "อุปกรณ์แสดงเลข {number} ตรงกันไหม"
+
+msgid "Type {number} on the device, and then Enter."
+msgstr "พิมพ์ {number} ที่อุปกรณ์ แล้วกด Enter"
+
+msgid "Type the code of the device"
+msgstr "พิมพ์รหัสของอุปกรณ์"
+
+msgid "It is often 0000 or 1234."
+msgstr "มักเป็น 0000 หรือ 1234"
+
+msgid "Yes"
+msgstr "ใช่"
+
+msgid "No"
+msgstr "ไม่ใช่"
+
+msgid "The device did not agree."
+msgstr "อุปกรณ์ไม่ยอมรับการจับคู่"
+
+msgid "The device does not answer. It may be off or too far away."
+msgstr "อุปกรณ์ไม่ตอบ อาจปิดอยู่หรืออยู่ไกลเกินไป"
+
+msgid "A switch or the airplane mode keeps Bluetooth off."
+msgstr "สวิตช์หรือโหมดเครื่องบินปิดบลูทูธไว้"
+
+msgid "Bluetooth did not do it."
+msgstr "บลูทูธทำไม่สำเร็จ"
+
+msgid "Connected, battery {level}"
+msgstr "เชื่อมต่อแล้ว แบตเตอรี่ {level}"
