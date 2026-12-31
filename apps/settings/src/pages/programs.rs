@@ -5,7 +5,7 @@ use plumora_look::programs::{Kind, Role, choose, choose_kind};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, missing, one_of_said, row};
+use crate::rows::{at_start, card, missing, one_of_said, row};
 
 const ROLES: [(Role, &str); 10] = [
     (Role::Browser, to_say("Web")),
@@ -71,7 +71,7 @@ fn kinds(ui: &mut Ui, here: &mut Here) {
     here.heading(ui, &heading);
     let hint = here.say("Look for one, such as png");
     let mut wanted = std::mem::take(&mut here.computer.wanted_kind);
-    ui.add(TextField::new(hint.as_str(), &mut wanted).search().width(280.0));
+    at_start(ui, here, &hint, |ui, _| ui.add(TextField::new(hint.as_str(), &mut wanted).search().width(280.0)));
     let sought = wanted.trim().trim_start_matches('.').to_lowercase();
     here.computer.wanted_kind = wanted;
     if sought.is_empty() {

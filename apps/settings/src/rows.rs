@@ -21,6 +21,8 @@ const SLIDER: f32 = 230.0;
 /// Of a card, and between it and what is in it.
 const CORNERS: f32 = 12.0;
 const PADDING: f32 = 16.0;
+/// Between two controls of a row.
+const APART: f32 = 8.0;
 /// Between two cards.
 pub const BETWEEN: f32 = 12.0;
 
@@ -96,7 +98,10 @@ pub fn row<R>(
     let left = if here.is_mirrored { place.min.x } else { place.max.x - used.x };
     let area = Rect::from_min_max(vec2(left, place.center().y - 0.5 * used.y), vec2(left + free, place.max.y));
     let described = ui.ctx.described();
-    let placed = ui.at(id.with("controls"), area, |ui| ui.row(|ui| controls(ui, here)));
+    let placed = ui.at(id.with("controls"), area, |ui| {
+        ui.spacing = APART;
+        ui.row(|ui| controls(ui, here))
+    });
     ui.ctx.name_described(described, name);
     let size = placed.inner.rect.size();
     if (size.x - used.x).abs() > 0.5 || (size.y - used.y).abs() > 0.5 {
@@ -335,13 +340,23 @@ pub fn missing(ui: &mut Ui, here: &mut Here, text: &str) {
 
 /// A button of its own between the cards. Says whether it was clicked.
 pub fn press(ui: &mut Ui, here: &Here, name: &str) -> bool {
-    let id = ui.name(("press", name));
+    at_start(ui, here, name, |ui, place| {
+        if let Some(place) = place {
+            around(ui, place);
+        }
+        ui.button(name).clicked
+    })
+}
+
+/// Something beside no name, on the side where lines begin. It is told where it was in the last picture.
+pub fn at_start<R>(ui: &mut Ui, here: &Here, name: &str, one: impl FnOnce(&mut Ui, Option<Rect>) -> R) -> R {
+    let id = ui.name(("start", name));
     let used: Vec2 = ui.ctx.get(id);
     let place = ui.allocate(vec2(ui.available_width(), used.y));
     let left = if here.is_mirrored { place.max.x - used.x } else { place.min.x };
     let area = Rect::from_min_max(vec2(left, place.min.y), place.max + vec2(place.width(), 0.0));
-    around(ui, rect(left, place.min.y, used.x, used.y));
-    let placed = ui.at(id.with("button"), area, |ui| ui.row(|ui| ui.button(name).clicked)).inner;
+    let before = (used.x > 0.0).then(|| rect(left, place.min.y, used.x, used.y));
+    let placed = ui.at(id.with("one"), area, |ui| ui.row(|ui| one(ui, before))).inner;
     if placed.rect.size() != used {
         ui.ctx.set(id, placed.rect.size());
         ui.ctx.request_relayout();

@@ -134,7 +134,11 @@ fn zones(ui: &mut Ui, here: &mut Here, clock: &Clock) {
         all.dedup();
         all
     });
-    let known = known.clone();
+    let mut known = known.clone();
+    // An old name, such as Etc/UTC, is shown as well while it is the chosen one.
+    if !clock.zone.is_empty() && !known.contains(&clock.zone) {
+        known.insert(0, clock.zone.clone());
+    }
     let names: Vec<String> = known.iter().map(|name| name.replace('_', " ")).collect();
     let mut place = known.iter().position(|name| *name == clock.zone).unwrap_or(usize::MAX);
     row(ui, here, &name, "", |ui, here| {
