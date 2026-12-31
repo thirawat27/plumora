@@ -1132,3 +1132,60 @@ msgstr "ล่างซ้าย"
 
 msgid "At the bottom right"
 msgstr "ล่างขวา"
+
+msgid "Size of the picture"
+msgstr "ความละเอียด"
+
+msgid "Pictures in a second"
+msgstr "อัตรารีเฟรช"
+
+msgid "How large everything is"
+msgstr "ขนาดของทุกอย่าง"
+
+msgid "Turned"
+msgstr "การหมุน"
+
+msgid "Wait for the pictures of games"
+msgstr "ปรับจังหวะภาพตามเกม"
+
+msgid "Smoother, if the screen can do it"
+msgstr "ลื่นขึ้น ถ้าจอรองรับ"
+
+msgid "Use this screen"
+msgstr "ใช้จอนี้"
+
+msgid "Its place among the others"
+msgstr "ตำแหน่งเทียบกับจออื่น"
+
+msgid "Can you see everything?"
+msgstr "มองเห็นครบไหม"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "ถ้าไม่กด จะกลับเป็นเหมือนเดิมใน {seconds} วินาที"
+
+msgid "Keep it"
+msgstr "ใช้แบบนี้"
+
+msgid "Go back"
+msgstr "กลับเหมือนเดิม"
+
+msgid "Not at all"
+msgstr "ไม่หมุน"
+
+msgid "To the left"
+msgstr "ไปทางซ้าย"
+
+msgid "Upside down"
+msgstr "กลับหัว"
+
+msgid "To the right"
+msgstr "ไปทางขวา"
+
+msgid "best"
+msgstr "แนะนำ"
+
+msgid "Further to the left"
+msgstr "เลื่อนไปทางซ้าย"
+
+msgid "Further to the right"
+msgstr "เลื่อนไปทางขวา"

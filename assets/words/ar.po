@@ -1132,3 +1132,60 @@ msgstr "أسفل اليسار"
 
 msgid "At the bottom right"
 msgstr "أسفل اليمين"
+
+msgid "Size of the picture"
+msgstr "دقة الصورة"
+
+msgid "Pictures in a second"
+msgstr "معدل التحديث"
+
+msgid "How large everything is"
+msgstr "حجم كل شيء"
+
+msgid "Turned"
+msgstr "التدوير"
+
+msgid "Wait for the pictures of games"
+msgstr "مزامنة الصورة مع الألعاب"
+
+msgid "Smoother, if the screen can do it"
+msgstr "أكثر سلاسة إن دعمت الشاشة ذلك"
+
+msgid "Use this screen"
+msgstr "استخدام هذه الشاشة"
+
+msgid "Its place among the others"
+msgstr "موضعها بين الشاشات الأخرى"
+
+msgid "Can you see everything?"
+msgstr "هل ترى كل شيء؟"
+
+msgid "Otherwise it goes back in {seconds} seconds"
+msgstr "وإلا يعود كما كان خلال {seconds} ثانية"
+
+msgid "Keep it"
+msgstr "الاحتفاظ به"
+
+msgid "Go back"
+msgstr "الرجوع"
+
+msgid "Not at all"
+msgstr "بلا تدوير"
+
+msgid "To the left"
+msgstr "إلى اليسار"
+
+msgid "Upside down"
+msgstr "مقلوبة"
+
+msgid "To the right"
+msgstr "إلى اليمين"
+
+msgid "best"
+msgstr "الأفضل"
+
+msgid "Further to the left"
+msgstr "أبعد إلى اليسار"
+
+msgid "Further to the right"
+msgstr "أبعد إلى اليمين"

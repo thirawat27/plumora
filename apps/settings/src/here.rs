@@ -3,10 +3,20 @@
 use alovira::{TextStyle, Ui, Weight, vec2};
 use plumora_look::link::{Act, Light, Network, Power, Sound, State};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
+use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
+
+/// What the page of the screens knows of them.
+#[derive(Default)]
+pub struct Screens {
+    pub all: Vec<Monitor>,
+    pub read: Option<f64>,
+    /// Until when somebody can keep what was chosen last.
+    pub until: Option<f64>,
+}
 
 /// Nothing of that what the daemon has not told yet.
 #[derive(Default)]
@@ -20,6 +30,7 @@ pub struct Computer {
     /// The layouts of keyboards that there are, and the themes by what they have.
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,
+    pub monitors: Screens,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 
