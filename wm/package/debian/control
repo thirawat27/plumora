@@ -1,0 +1,13 @@
+Package: luminus
+Version: @version@
+Architecture: @architecture@
+Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
+Installed-Size: @size@
+Depends: @libraries@, libpam-systemd, polkitd, xkb-data
+Recommends: dbus-bin, foot | x-terminal-emulator, xwayland
+Section: x11
+Priority: optional
+Homepage: https://github.com/thirawat27/luminus
+Description: Wayland window manager that is easy to set up
+ One line in a file for each thing, changes that count at once, tabs, windows
+ that arrange themselves, blur and round corners.

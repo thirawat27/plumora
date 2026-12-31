@@ -1,0 +1,64 @@
+# Makes a version when its tag comes, such as v1.0.0: everything that CI does, then a draft of the release with all
+# files. Nobody sees the draft until the owner publishes it by hand.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Refuses a tag that is not the version in meson.build, or of which CHANGELOG.md says nothing.
+      - run: sh package/version.sh "$GITHUB_REF_NAME"
+
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          path: made
+          merge-multiple: true
+      - name: Add the source code and the sums
+        run: |
+          version=$(sh package/version.sh)
+          git archive --format=tar.gz --prefix="luminus-$version/" --output="made/luminus-$version.tar.gz" HEAD
+          sh package/version.sh "$GITHUB_REF_NAME" > notes.md
+          cd made
+          sha256sum -- * > SHA256SUMS
+          # Four packages, the source code and the sums.
+          [ "$(find . -type f | wc -l)" = 6 ]
+          cat SHA256SUMS
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          before=
+          case $GITHUB_REF_NAME in *-*) before=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag $before \
+            --title "Luminus ${GITHUB_REF_NAME#v}" --notes-file notes.md made/*

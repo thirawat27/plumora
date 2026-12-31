@@ -1,0 +1,17 @@
+# The files are ready: package/make.sh says where they lie.
+pkgname=luminus
+pkgver=$LUMINUS_VERSION
+pkgrel=1
+pkgdesc='A Wayland window manager that is easy to set up'
+arch=(x86_64)
+url='https://github.com/thirawat27/luminus'
+license=(Apache-2.0 MIT)
+depends=(glibc hwdata lcms2 libdisplay-info libdrm libglvnd libinput libliftoff libxcb libxkbcommon mesa pixman polkit
+    seatd systemd-libs vulkan-icd-loader wayland xcb-util-errors xcb-util-renderutil xcb-util-wm xkeyboard-config)
+optdepends=('foot: the terminal that opens when no other one is there'
+    'xorg-xwayland: programs that only know X11')
+options=(!strip !debug)
+
+package() {
+    cp -r "$LUMINUS_ROOT/." "$pkgdir/"
+}

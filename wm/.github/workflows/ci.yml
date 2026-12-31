@@ -1,0 +1,94 @@
+# Checks every change: the code on each distribution, then the package of each one, which opens a window in a clean
+# system. All of it also runs on a computer of one's own: see package/run.sh. A new version goes through it as well.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The libraries that Luminus brings along, built once for each distribution.
+  LUMINUS_LIBRARIES: ${{ github.workspace }}/.libraries
+  # Without it half of the tests would not run, so it has to be there.
+  LUMINUS_CARD: /dev/dri
+
+jobs:
+  # What fails within a few minutes: the rules of the code, the examples, and documents that say something else than
+  # the program.
+  documents:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sh package/rules.sh
+      - run: sh package/card.sh
+      - name: Keep the libraries
+        # A version is built without anything from before.
+        if: github.ref_type != 'tag'
+        uses: actions/cache@v6
+        with:
+          path: .libraries
+          key: libraries-debian-${{ hashFiles('package/libraries*', 'package/patches/*') }}
+      - run: sh package/run.sh debian test documents
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        distribution: [debian, ubuntu, fedora, arch]
+        how: [test]
+        include:
+          # The same with the memory checkers.
+          - distribution: debian
+            how: checked
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sh package/card.sh
+      - &libraries
+        name: Keep the libraries
+        if: github.ref_type != 'tag'
+        uses: actions/cache@v6
+        with:
+          path: .libraries
+          key: libraries-${{ matrix.distribution }}-${{ hashFiles('package/libraries*', 'package/patches/*') }}
+      - run: sh package/run.sh ${{ matrix.distribution }} ${{ matrix.how }}
+
+  packages:
+    needs: [documents, tests]
+    strategy:
+      fail-fast: false
+      matrix:
+        distribution: [debian, ubuntu, fedora, arch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sh package/card.sh
+      - *libraries
+      - run: sh package/run.sh ${{ matrix.distribution }} package made
+      - name: Install it in a clean system and open a window
+        run: sh package/run.sh ${{ matrix.distribution }} try made
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.distribution }}
+          path: made/luminus*
+          if-no-files-found: error
+          retention-days: 7
