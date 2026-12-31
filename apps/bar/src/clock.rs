@@ -6,9 +6,9 @@ use std::time::Duration;
 use alovira::text::TextLayout;
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
 use jiff::ZonedDateTime;
-use plumora_look::settings::{self, BAR_DATE, BAR_SECONDS, HOURS, Settings};
+use plumora_look::settings::{BAR_DATE, BAR_SECONDS, Settings};
 use plumora_look::words::{self, Hours, Words};
-use plumora_look::{Desktop, layout};
+use plumora_look::{Desktop, hours, layout};
 
 use crate::rail::{BUTTON, Rail};
 
@@ -96,12 +96,7 @@ struct Now {
 
 impl Now {
     fn at(time: ZonedDateTime, settings: &Settings, words: &Words) -> Self {
-        let hours = match settings.get(&HOURS) {
-            settings::Hours::Usual => words.language().hours(),
-            settings::Hours::Twelve => Hours::Twelve,
-            settings::Hours::TwentyFour => Hours::TwentyFour,
-        };
-        Self { time, seconds: settings.get(&BAR_SECONDS), hours }
+        Self { time, seconds: settings.get(&BAR_SECONDS), hours: hours(settings, words) }
     }
 
     pub fn time(&self, words: &Words) -> String {

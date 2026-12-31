@@ -89,6 +89,12 @@ pub enum NoticeAct {
     Show {
         title: String,
         text: String,
+        /// Then it stays until somebody closes it, and comes also when nobody wants to be disturbed.
+        #[serde(default)]
+        is_urgent: bool,
+        /// A picture of the desktop itself, such as `timer`, or nothing.
+        #[serde(default)]
+        icon: String,
     },
     /// Its program hears that somebody has seen it.
     Close(u32),

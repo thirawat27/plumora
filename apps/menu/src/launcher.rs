@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
-use plumora_look::link::{Act, Leave, State, Ways};
+use plumora_look::link::{Act, Leave, State, Timer, Ways};
 use plumora_look::settings::BARS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};
@@ -20,6 +20,7 @@ use crate::files::{File, Files};
 use crate::found::{find, ways_out};
 use crate::grid::{Grid, Way};
 use crate::kinds::{Part, parts};
+use crate::timers;
 use crate::used::Used;
 use crate::view::{self, Foot, Pressed, ROW, ROWS, Sheet, TILES};
 
@@ -42,9 +43,16 @@ pub struct Launcher {
     has_heard: bool,
     /// When it was used for the last time.
     closed: Option<Instant>,
-    ways: Ways,
+    known: Known,
     /// Somebody wants to leave, and may already know how.
     leaves: Option<Option<Leave>>,
+}
+
+/// What else can be found: how somebody can leave now, and the timers that run.
+#[derive(Default)]
+struct Known {
+    ways: Ways,
+    timers: Vec<Timer>,
 }
 
 /// The menu as long as it is on the screen.
@@ -74,6 +82,7 @@ struct Found {
     files: Vec<File>,
     windows: Vec<Window>,
     programs: usize,
+    timers: Vec<Timer>,
     entries: Vec<Entry>,
 }
 
@@ -96,7 +105,7 @@ impl Launcher {
             disk: Disk::default(),
             echoes: Vec::new(),
             began,
-            ways: Ways::default(),
+            known: Known::default(),
             leaves: None,
             has_heard: false,
             closed: None,
@@ -112,9 +121,13 @@ impl Launcher {
         self.open.is_some()
     }
 
-    /// How somebody can leave now, for what is found.
-    pub fn know(&mut self, ways: &Ways) {
-        self.ways = ways.clone();
+    /// What the daemon has told, for what is found.
+    pub fn know(&mut self, state: &State) {
+        match state {
+            State::Ways(ways) => self.known.ways = ways.clone(),
+            State::Timers(timers) => self.known.timers.clone_from(timers),
+            _ => {}
+        }
     }
 
     /// Whether somebody has just chosen here to leave, once.
@@ -209,7 +222,7 @@ impl Program for Launcher {
         let is_outside = (input.pressed || input.secondary_clicked)
             && input.pointer.is_some_and(|pointer| !sheet.panel.contains(pointer));
         panel(ui, sheet.panel, view::CORNERS);
-        let chosen = open.show(ui, &sheet, (layer, desktop), (&self.used, &self.disk, &self.ways));
+        let chosen = open.show(ui, &sheet, (layer, desktop), (&self.used, &self.disk, &self.known));
         if open.disk.is_some() || open.files.as_ref().is_some_and(Files::looks) {
             ui.ctx.request_repaint_after(AGAIN);
         }
@@ -287,7 +300,7 @@ impl Open {
         ui: &mut Ui,
         sheet: &Sheet,
         (layer, desktop): (&Layer, &mut Desktop),
-        (used, disk, ways): (&Used, &Disk, &Ways),
+        (used, disk, others): (&Used, &Disk, &Known),
     ) -> Option<Chosen> {
         if !std::mem::replace(&mut self.is_begun, true) {
             self.field.begin(ui.ctx.time());
@@ -297,7 +310,7 @@ impl Open {
         self.field.show(ui, sheet.search(), hint, sheet.is_mirrored);
         let is_search = !self.field.text().trim().is_empty();
         let shelves = if is_search {
-            self.search(ui, desktop, (used, disk, ways));
+            self.search(ui, desktop, (used, disk, others));
             vec![Shelf { heading: None, entries: self.found.entries.clone() }]
         } else {
             if !std::mem::take(&mut self.found.text).is_empty() {
@@ -362,7 +375,7 @@ impl Open {
     }
 
     /// Looks for what is in the field, if that or what there is has changed.
-    fn search(&mut self, ui: &mut Ui, desktop: &Desktop, (used, disk, ways): (&Used, &Disk, &Ways)) {
+    fn search(&mut self, ui: &mut Ui, desktop: &Desktop, (used, disk, others): (&Used, &Disk, &Known)) {
         let text = self.field.text().trim().to_string();
         if self.files.is_none() && !disk.places.is_empty() {
             // The home folder has all the others in it, so it comes last.
@@ -379,11 +392,17 @@ impl Open {
         }
         let (windows, programs) = (&desktop.windows, desktop.programs.all().len());
         let known = &self.found;
-        if known.text == text && known.files == files && known.windows == *windows && known.programs == programs {
+        if known.text == text
+            && known.files == files
+            && known.windows == *windows
+            && known.programs == programs
+            && known.timers == others.timers
+        {
             return;
         }
-        let mut entries = find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path));
-        entries.extend(ways_out(&text, &desktop.words, ways));
+        let mut entries = timers::of(&text, &others.timers, desktop);
+        entries.extend(find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path)));
+        entries.extend(ways_out(&text, &desktop.words, &others.ways));
         if known.text == text {
             // Something has come between them: the mark stays with what it was on.
             let marked = self.marked.and_then(|marked| known.entries.get(marked));
@@ -392,7 +411,7 @@ impl Open {
         } else {
             (self.marked, self.rolled, self.is_beside) = (Some(0), 0.0, false);
         }
-        self.found = Found { text, files, windows: windows.clone(), programs, entries };
+        self.found = Found { text, files, windows: windows.clone(), programs, timers: others.timers.clone(), entries };
         ui.ctx.request_repaint();
     }
 

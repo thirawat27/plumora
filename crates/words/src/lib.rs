@@ -12,7 +12,7 @@ mod usual;
 mod words;
 
 pub use language::Language;
-pub use now::now;
+pub use now::{at, now};
 pub use usual::Hours;
 pub use words::{Words, to_say};
 

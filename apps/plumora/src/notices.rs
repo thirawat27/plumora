@@ -20,7 +20,7 @@ pub fn show(title: &str, text: &str) -> Result<(), Failure> {
     if title.trim().is_empty() {
         return Err(Failure::Asked("a notice has to have a title".into()));
     }
-    let act = NoticeAct::Show { title: title.into(), text: text.into() };
+    let act = NoticeAct::Show { title: title.into(), text: text.into(), is_urgent: false, icon: String::new() };
     Ok(talk()?.act(Act::Notice(act))?)
 }
 

@@ -142,6 +142,13 @@ const ALL: [Unit; 78] = [
     unit(Pressure, "psi", 0.068_947_572_931_683, "bar", "ปอนด์ต่อตารางนิ้ว"),
 ];
 
+impl Unit {
+    /// How many of the first unit of its kind it is.
+    pub(crate) fn is(&self) -> f64 {
+        self.is
+    }
+}
+
 /// The unit that somebody has typed. `MB` and `Mb` are two, but `mb` is what most people mean by it.
 pub(crate) fn called(name: &str) -> Option<&'static Unit> {
     let name = name.trim().trim_start_matches('°');

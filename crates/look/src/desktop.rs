@@ -7,11 +7,20 @@ use std::time::{Duration, Instant};
 use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, State, Topic};
 use plumora_programs::Folders;
-use plumora_settings::{ICONS, Settings};
+use plumora_settings::{HOURS, ICONS, Settings};
 use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
-use plumora_words::{Language, Words};
+use plumora_words::{Hours, Language, Words};
 
 use crate::installed::Programs;
+
+/// Whether somebody wants twelve hours or 24. If nobody has chosen, the language says it.
+pub fn hours(settings: &Settings, words: &Words) -> Hours {
+    match settings.get(&HOURS) {
+        plumora_settings::Hours::Usual => words.language().hours(),
+        plumora_settings::Hours::Twelve => Hours::Twelve,
+        plumora_settings::Hours::TwentyFour => Hours::TwentyFour,
+    }
+}
 
 pub struct Desktop {
     /// Nothing when there is no place where a daemon could be.

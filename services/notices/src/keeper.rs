@@ -7,7 +7,7 @@ use std::time::{Duration, Instant, SystemTime};
 
 use plumora_base::plain;
 use plumora_bus::BUS;
-use plumora_link::{Notice, NoticeAct, NoticeStand, State};
+use plumora_link::{Drawn, Notice, NoticeAct, NoticeStand, State, Weight};
 use zbus::{Connection, Message};
 
 use crate::board::{Board, Why};
@@ -167,8 +167,8 @@ impl Keeper<'_> {
 
     fn act(&mut self, does: NoticeAct) {
         let done = match does {
-            NoticeAct::Show { title, text } => {
-                self.come(own(&title, &text), 0);
+            NoticeAct::Show { title, text, is_urgent, icon } => {
+                self.come(own(&title, &text, is_urgent, icon), 0);
                 Ok(())
             }
             NoticeAct::Close(number) => {
@@ -197,8 +197,11 @@ impl Keeper<'_> {
 }
 
 /// One of the desktop itself. No program waits for what becomes of it.
-fn own(title: &str, text: &str) -> Came {
+fn own(title: &str, text: &str, is_urgent: bool, icon: String) -> Came {
     let from = plumora_link::Sender { program: OWN.into(), name: "Plumora".into() };
-    let notice = Notice { from, title: plain(title, 1, 200), text: plain(text, 12, 600), ..Notice::default() };
+    let weight = if is_urgent { Weight::Urgent } else { Weight::default() };
+    let (title, text) = (plain(title, 1, 200), plain(text, 12, 600));
+    let notice =
+        Notice { from, title, text, weight, icon: Drawn { name: icon, ..Drawn::default() }, ..Notice::default() };
     Came { notice, owner: None, stays: Stays::Usual, is_transient: false, is_resident: false }
 }

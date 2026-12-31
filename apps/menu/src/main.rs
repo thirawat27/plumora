@@ -16,6 +16,7 @@ mod menus;
 mod pages;
 mod pictures;
 mod quick;
+mod timers;
 mod used;
 mod view;
 

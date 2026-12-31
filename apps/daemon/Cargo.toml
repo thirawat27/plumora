@@ -20,7 +20,7 @@ plumora-signs.workspace = true
 plumora-sound.workspace = true
 plumora-surface.workspace = true
 plumora-words.workspace = true
-rustix = { workspace = true, features = ["fs"] }
+rustix = { workspace = true, features = ["fs", "time"] }
 
 [lints]
 workspace = true

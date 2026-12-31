@@ -10,7 +10,9 @@ publish = false
 plumora-base.workspace = true
 plumora-link.workspace = true
 plumora-programs.workspace = true
+plumora-search.workspace = true
 plumora-settings.workspace = true
+plumora-words.workspace = true
 serde_json.workspace = true
 
 [lints]

@@ -39,16 +39,14 @@ impl Program for Menus {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Menu, Topic::Leave, Topic::Ways, Topic::Clips]
+        &[Topic::Menu, Topic::Leave, Topic::Ways, Topic::Timers, Topic::Clips]
     }
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
         if let State::Clips(_) = &state {
             return self.quick.hear(state);
         }
-        if let State::Ways(ways) = &state {
-            self.launcher.know(ways);
-        }
+        self.launcher.know(&state);
         let was_open = self.leaving.is_open();
         if !self.leaving.hear(&state, desktop) {
             self.launcher.hear(state, desktop);

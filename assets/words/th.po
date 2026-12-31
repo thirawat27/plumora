@@ -2176,3 +2176,21 @@ msgstr "รหัสผ่าน"
 
 msgid "It is not kept, so that nobody finds it here"
 msgstr "ไม่ได้เก็บไว้ เพื่อไม่ให้ใครมาพบที่นี่"
+
+msgid "Timer: {long}"
+msgstr "จับเวลา: {long}"
+
+msgid "Time is up"
+msgstr "หมดเวลาแล้ว"
+
+msgid "Begins now"
+msgstr "เริ่มนับทันที"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "หมดเวลา {time} เลือกเพื่อหยุด"
+
+msgid "{hours} h"
+msgstr "{hours} ชม."
+
+msgid "{seconds} s"
+msgstr "{seconds} วินาที"

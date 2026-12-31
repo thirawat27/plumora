@@ -2176,3 +2176,21 @@ msgstr "كلمة مرور"
 
 msgid "It is not kept, so that nobody finds it here"
 msgstr "لم تُحفظ حتى لا يجدها أحد هنا"
+
+msgid "Timer: {long}"
+msgstr "مؤقت: {long}"
+
+msgid "Time is up"
+msgstr "انتهى الوقت"
+
+msgid "Begins now"
+msgstr "يبدأ الآن"
+
+msgid "Ends at {time}. Choose it to stop it"
+msgstr "ينتهي في {time}. اختره لإيقافه"
+
+msgid "{hours} h"
+msgstr "{hours} س"
+
+msgid "{seconds} s"
+msgstr "{seconds} ث"

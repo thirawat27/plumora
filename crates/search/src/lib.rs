@@ -5,8 +5,10 @@ mod fold;
 mod number;
 mod query;
 mod sum;
+mod timer;
 mod units;
 
 pub use answer::{Answer, answer};
 pub use fold::fold;
 pub use query::{Field, Query};
+pub use timer::{timer, while_of};

@@ -3,9 +3,9 @@
 use alovira::{ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use jiff::civil::DateTime;
 use jiff::tz::{TimeZone, db};
-use plumora_look::layout;
-use plumora_look::settings::{BAR_DATE, BAR_SECONDS, HOURS, Hours};
+use plumora_look::settings::{BAR_DATE, BAR_SECONDS, HOURS};
 use plumora_look::words::{self, to_say};
+use plumora_look::{hours, layout};
 
 use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
@@ -30,11 +30,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         now = now.with_time_zone(zone);
     }
     let settings = &here.desktop.settings;
-    let hours = match settings.get(&HOURS) {
-        Hours::Usual => here.desktop.words.language().hours(),
-        Hours::Twelve => words::Hours::Twelve,
-        Hours::TwentyFour => words::Hours::TwentyFour,
-    };
+    let hours = hours(settings, &here.desktop.words);
     let with_seconds = settings.get(&BAR_SECONDS);
     let time = here.desktop.words.time(now.time(), hours, with_seconds);
     let date = here.desktop.words.long_date(now.date());

@@ -13,6 +13,7 @@ mod session;
 mod signs;
 mod sound;
 mod talk;
+mod timers;
 mod trace;
 mod wire;
 
@@ -31,5 +32,6 @@ pub use session::{ask_session, hear_session};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
 pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use talk::Talk;
+pub use timers::{Timer, TimerAct};
 pub use trace::Frame;
 pub use wire::{Lines, line};

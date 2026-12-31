@@ -7,6 +7,7 @@ mod leave;
 mod notices;
 mod programs;
 mod setting;
+mod timers;
 mod trace;
 
 use std::io::{self, Write};
@@ -14,7 +15,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
-use plumora_link::ClipAct;
+use plumora_link::{ClipAct, TimerAct};
 
 use failure::Failure;
 
@@ -34,6 +35,10 @@ plumora <command>
   clips                    shows what has been copied, the newest first
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
+  timer <time> [name]      tells you after this time: `10 min`, or `1:30` for minutes and seconds
+  timer stop <number>      ends this one before
+  timers                   shows those that run, the next one first
+  timers clear             ends them all
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
   leave <how>              begins with it at once: log-out, off, restart, sleep or hibernate
@@ -88,6 +93,11 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["clips"] => clips::list(&mut out, json)?,
         ["clips", "clear"] => clips::act(ClipAct::ForgetAll)?,
         ["clips", number] => clips::take(number)?,
+        ["timer", "stop", number] => timers::stop(number)?,
+        ["timer", long] => timers::begin(long, None)?,
+        ["timer", long, name] => timers::begin(long, Some(name))?,
+        ["timers"] => timers::list(&mut out, json)?,
+        ["timers", "clear"] => timers::act(TimerAct::StopAll)?,
         ["check"] => setting::check(&mut out)?,
         ["leave"] => leave::begin(None)?,
         ["leave", how] => leave::begin(Some(how))?,

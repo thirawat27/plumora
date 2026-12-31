@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use plumora_look::link::Leave;
+use plumora_look::link::{Leave, TimerAct};
 use plumora_look::programs::Program;
 use plumora_look::settings::MENU_FAVORITES;
 use plumora_look::surface::WindowId;
@@ -31,6 +31,8 @@ pub enum What {
     /// Copies this text.
     Copy(String),
     Leave(Leave),
+    /// A new timer, or the end of one.
+    Timer(TimerAct),
 }
 
 #[derive(Clone, Debug, PartialEq)]

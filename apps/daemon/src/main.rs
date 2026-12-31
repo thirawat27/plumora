@@ -4,6 +4,7 @@ mod clips;
 mod door;
 mod hub;
 mod keeper;
+mod timers;
 mod ways;
 
 use std::process::{self, ExitCode};
@@ -17,7 +18,7 @@ use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 
 use plumora_leave::Leaving;
-use plumora_link::{Act, State};
+use plumora_link::{Act, NoticeAct, State};
 use plumora_network::Network;
 use plumora_notices::Notices;
 use plumora_power::Power;
@@ -25,6 +26,7 @@ use plumora_screen::Screen;
 use plumora_settings::{CLIPS, Settings};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
+use timers::Timers;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
 const WITH_INPUT: &str = "--with-input";
@@ -70,6 +72,13 @@ fn run() -> Result<(), String> {
     let bluetooth = Bluetooth::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
     let leaving = Leaving::start(None, tell());
+    let by = Arc::clone(&notices);
+    let ring = move |title, text| {
+        if let Err(why) = by.act(NoticeAct::Show { title, text, is_urgent: true, icon: "timer".into() }) {
+            complain!("plumora-daemon: a timer is over, and nobody hears it: {why}");
+        }
+    };
+    let timers = Timers::start(ring, tell());
     let passes = Arc::clone(&hub);
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
     let own = Arc::clone(&hub);
@@ -85,6 +94,7 @@ fn run() -> Result<(), String> {
         Act::Bluetooth(does) => bluetooth.act(does),
         Act::Notice(does) => notices.act(does),
         Act::Clip(does) => clips.act(does),
+        Act::Timer(does) => timers.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.

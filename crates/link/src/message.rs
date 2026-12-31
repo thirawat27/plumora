@@ -11,6 +11,7 @@ use crate::notices::{Notice, NoticeAct, NoticeStand};
 use crate::power::{Light, Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
+use crate::timers::{Timer, TimerAct};
 use crate::trace::Frame;
 
 pub const VERSION: u32 = 2;
@@ -61,6 +62,7 @@ pub enum Act {
     Bluetooth(BluetoothAct),
     Notice(NoticeAct),
     Clip(ClipAct),
+    Timer(TimerAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
     /// Tells whoever follows the frames about this one.
@@ -103,6 +105,7 @@ pub enum Topic {
     Notices,
     NoticeStand,
     Clips,
+    Timers,
     Screen,
     /// Whether anybody follows the frames.
     Traced,
@@ -136,6 +139,8 @@ pub enum State {
     NoticeStand(NoticeStand),
     /// What has been copied, the newest first.
     Clips(Vec<Clip>),
+    /// Those that run, the next one to be over first.
+    Timers(Vec<Timer>),
     /// Nothing for a computer without a screen of its own.
     Screen(Option<Light>),
     Traced(bool),
@@ -165,6 +170,7 @@ impl State {
             Self::Notices(_) => Topic::Notices,
             Self::NoticeStand(_) => Topic::NoticeStand,
             Self::Clips(_) => Topic::Clips,
+            Self::Timers(_) => Topic::Timers,
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
             Self::Frame(_) => Topic::Frames,

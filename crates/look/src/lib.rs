@@ -18,7 +18,7 @@ mod tips;
 mod window;
 
 pub use canvas::{Canvas, Image};
-pub use desktop::Desktop;
+pub use desktop::{Desktop, hours};
 pub use field::Field;
 pub use installed::{Programs, start};
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};

@@ -2280,7 +2280,9 @@ dependencies = [
  "plumora-base",
  "plumora-link",
  "plumora-programs",
+ "plumora-search",
  "plumora-settings",
+ "plumora-words",
  "serde_json",
 ]
 

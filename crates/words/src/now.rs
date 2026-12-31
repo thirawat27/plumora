@@ -11,16 +11,27 @@ const LINK: &str = "/etc/localtime";
 
 /// With the zone that the system has now, and not with that of some minutes ago.
 pub fn now() -> ZonedDateTime {
+    here(Timestamp::now())
+}
+
+/// What time that is here, in seconds since 1970. Nothing if no calendar has it.
+pub fn at(seconds: i64) -> Option<ZonedDateTime> {
+    Timestamp::from_second(seconds).ok().map(here)
+}
+
+fn here(time: Timestamp) -> ZonedDateTime {
     static KNOWN: Mutex<Option<(PathBuf, TimeZone)>> = Mutex::new(None);
     let link = if env::var_os("TZ").is_none() { fs::read_link(LINK).ok() } else { None };
-    let Some(link) = link else { return ZonedDateTime::now() };
+    let Some(link) = link else { return time.to_zoned_datetime(TimeZone::system()) };
     let mut known = KNOWN.lock().unwrap_or_else(PoisonError::into_inner);
     if known.as_ref().is_none_or(|(of, _)| *of != link) {
-        let Some(zone) = name(&link).and_then(|name| TimeZone::get(name).ok()) else { return ZonedDateTime::now() };
+        let Some(zone) = name(&link).and_then(|name| TimeZone::get(name).ok()) else {
+            return time.to_zoned_datetime(TimeZone::system());
+        };
         *known = Some((link, zone));
     }
     let zone = known.as_ref().map_or(TimeZone::UTC, |(_, zone)| zone.clone());
-    Timestamp::now().to_zoned_datetime(zone)
+    time.to_zoned_datetime(zone)
 }
 
 /// `../usr/share/zoneinfo/Asia/Bangkok`, wherever that folder is.

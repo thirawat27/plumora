@@ -34,6 +34,7 @@ const TEXT: TextStyle = TextStyle::new(13.5);
 const WORD: TextStyle = TextStyle::new(13.0).weight(Weight::Medium).max_lines(1);
 
 const WARNING: Picture = picture!("notices", "warning");
+const TIMER: Picture = picture!("notices", "timer");
 const OWN: Picture = picture!("notices", "info");
 
 /// What somebody does with it.
@@ -182,8 +183,10 @@ impl<'a> Card<'a> {
             }
             return;
         }
-        match program(large) {
+        let is_own = notice.from.program == "plumora";
+        match program(large).filter(|_| !is_own) {
             Some(icon) => show_icon(ui, place, &icon),
+            None if is_own && notice.icon.name == "timer" => show_picture(ui, place, TIMER),
             None if notice.weight == Urgency::Urgent => show_picture(ui, place, WARNING),
             None => show_picture(ui, place, OWN),
         }

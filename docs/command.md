@@ -69,6 +69,21 @@ Texts and pictures are kept in the memory of the computer until you log out, and
 be pasted even after its program has ended. Of a password from a program that says that it is one, only that there was one is
 kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
 `secret`.
+
+## Timers
+
+```sh
+plumora timer "10 min"         # tells you when the time is up, also while you do not want to be disturbed
+plumora timer 1:30 Tea         # a minute and a half, and what it is for
+plumora timers                 # those that run, each with a number and what is left
+plumora timer stop 3           # ends this one before
+plumora timers clear           # ends them all
+```
+
+In the start menu `timer 10 min` does the same, and `timer` alone shows those that run. They go on while the computer sleeps,
+and end when you log out. `plumora --json timers` has an object in each line, with `number`, `name`, `end` in seconds since
+1970, and `left`.
+
 ## Leaving
 
 ```sh
