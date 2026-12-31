@@ -5,6 +5,7 @@ mod clips;
 mod door;
 mod hub;
 mod keeper;
+mod reader;
 mod timers;
 mod ways;
 
@@ -29,9 +30,11 @@ use plumora_player::Player;
 use plumora_power::Power;
 use plumora_programs::own_folder;
 use plumora_screen::Screen;
-use plumora_settings::{CLIPS, LID, LOCK_SLEEP, SLEEP_DEEP, Settings};
+use plumora_settings::{CLIPS, LID, LOCK_SLEEP, READER, SLEEP_DEEP, Settings};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
+use plumora_words::{Language, Words, to_say};
+use reader::Reader;
 use timers::Timers;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
@@ -68,10 +71,20 @@ fn run() -> Result<(), String> {
     let sleep_locks = Arc::new(AtomicBool::new(true));
     let leaving = Arc::new(Leaving::start(None, tell()));
     let guests = Arc::new(Guests::start(None, state_folder().join("before")));
+    let by = Arc::clone(&notices);
+    let reader = Arc::new(Reader::start("orca", move |why| {
+        complain!("plumora-daemon: the screen is not read aloud: {why}");
+        let words = Words::of(Language::of_session());
+        let title = words.say(to_say("The screen is not read aloud")).to_string();
+        let text = words.say(to_say("The program Orca is missing, or it does not start.")).to_string();
+        let _ =
+            by.act(NoticeAct::Show { title, text, is_urgent: false, icon: "preferences-desktop-accessibility".into() });
+    }));
     if env::args().any(|word| word == WITH_INPUT) {
-        let guests = Arc::clone(&guests);
+        let (guests, reader) = (Arc::clone(&guests), Arc::clone(&reader));
         thread::spawn(move || {
             let _ = io::copy(&mut io::stdin(), &mut io::sink());
+            reader.end();
             guests.end();
             process::exit(0);
         });
@@ -84,7 +97,8 @@ fn run() -> Result<(), String> {
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
-        guests.set(ways::look(settings));
+        guests.set(ways::look(settings), settings.get(&READER));
+        reader.set(settings.get(&READER));
         // The window manager hears the button, and the system the lid.
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };

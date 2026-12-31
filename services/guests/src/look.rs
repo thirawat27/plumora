@@ -2,6 +2,7 @@
 
 pub(crate) const INTERFACE: &str = "org.gnome.desktop.interface";
 const ACCESS: &str = "org.gnome.desktop.a11y.interface";
+const READERS: &str = "org.gnome.desktop.a11y.applications";
 const WINDOWS: &str = "org.gnome.desktop.wm.preferences";
 
 /// The accents that libadwaita knows. The first one is ours.
@@ -76,6 +77,12 @@ impl Look {
         let accent = if self.accent.0 == ACCENTS[0].0 { String::new() } else { format!("-{}", self.accent.0) };
         format!("Plumora{accent}{}", if self.is_dark { "-dark" } else { "" })
     }
+}
+
+/// With them all programs say what they show, and not only those that begin after the reader.
+pub(crate) fn read_aloud() -> [Wish; 2] {
+    let yes = || "true".to_string();
+    [(INTERFACE, "toolkit-accessibility", yes()), (READERS, "screen-reader-enabled", yes())]
 }
 
 fn quoted(text: &str) -> String {

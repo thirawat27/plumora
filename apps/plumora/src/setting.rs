@@ -3,7 +3,7 @@
 use std::io::{self, Write};
 
 use plumora_link::{Act, Talk};
-use plumora_settings::{ALL, Named, Settings, Value, called};
+use plumora_settings::{ALL, Named, Setting, Settings, Switch, Value, called};
 use serde_json::{Map, json};
 
 use crate::failure::Failure;
@@ -67,6 +67,10 @@ pub fn one(out: &mut impl Write, name: &str, json: bool) -> Result<(), Failure> 
         writeln!(out, "{}", plain(&value))?
     }
     Ok(())
+}
+
+pub fn turn(setting: &'static Setting<Switch>) -> Result<(), Failure> {
+    change(setting.name, if load()?.get(setting) { "off" } else { "on" })
 }
 
 pub fn change(name: &str, word: &str) -> Result<(), Failure> {

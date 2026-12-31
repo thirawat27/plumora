@@ -21,6 +21,7 @@ use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
 use plumora_link::{Act, ClipAct, MusicAct, SoundAct, TimerAct};
+use plumora_settings::READER;
 
 use failure::Failure;
 
@@ -60,6 +61,7 @@ plumora <command>
   pause                    stops it for a while
   microphone               turns all microphones off, or on again
   microphone <on|off>      only does this one of both, for a key that you hold to talk
+  reader [on|off]          reads the screen aloud, or stops that
   next, back               goes to what is played after it, or before it
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
@@ -134,6 +136,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["microphone"] => daemon::act(Act::Sound(SoundAct::Hear(None)))?,
         ["microphone", "on"] => daemon::act(Act::Sound(SoundAct::Hear(Some(true))))?,
         ["microphone", "off"] => daemon::act(Act::Sound(SoundAct::Hear(Some(false))))?,
+        ["reader"] => setting::turn(&READER)?,
+        ["reader", is @ ("on" | "off")] => setting::change(READER.name, is)?,
         ["next"] => daemon::act(Act::Music(MusicAct::Next))?,
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
         ["look", "save", file] => looks::save(file)?,

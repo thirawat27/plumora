@@ -15,11 +15,12 @@ use plumora_base::complain;
 pub use look::Look;
 
 use gnome::Gnome;
+use look::read_aloud;
 use portal::Portal;
 
 enum Event {
-    /// Nothing if they are to look as before.
-    Look(Box<Option<Look>>),
+    /// Nothing if they are to look as before, and whether somebody has the screen read aloud.
+    Look(Box<Option<Look>>, bool),
     End(Sender<()>),
 }
 
@@ -34,9 +35,10 @@ impl Guests {
         Self(events)
     }
 
-    pub fn set(&self, look: Option<Look>) {
+    /// How they look, if they are to follow the desktop, and whether they have to say what they show.
+    pub fn set(&self, look: Option<Look>, is_read: bool) {
         // It only ends with the process.
-        let _ = self.0.send(Event::Look(Box::new(look)));
+        let _ = self.0.send(Event::Look(Box::new(look), is_read));
     }
 
     /// Before the session ends. Afterwards everything is as it was before.
@@ -55,20 +57,21 @@ fn run(address: Option<&str>, mut gnome: Gnome, heard: &Receiver<Event>) {
     let mut last = None;
     while let Ok(event) = heard.recv() {
         match event {
-            Event::Look(look) if last.as_ref() != Some(&*look) => {
+            Event::Look(look, is_read) if last.as_ref().is_none_or(|(was, read)| (was, *read) != (&*look, is_read)) => {
                 if let Ok(portal) = &portal {
                     portal.tell(look.as_ref().as_ref());
                 }
-                let done = match look.as_ref() {
-                    Some(look) => gnome.wish(&look.wishes()),
-                    None => gnome.go_back(),
-                };
+                let mut wishes = look.as_ref().as_ref().map(Look::wishes).unwrap_or_default();
+                if is_read {
+                    wishes.extend(read_aloud());
+                }
+                let done = if wishes.is_empty() { gnome.go_back() } else { gnome.wish(&wishes) };
                 if let Err(error) = done {
                     complain!("plumora-daemon: programs of GTK do not look like the desktop: {error}");
                 }
-                last = Some(*look);
+                last = Some((*look, is_read));
             }
-            Event::Look(_) => {}
+            Event::Look(..) => {}
             Event::End(done) => {
                 if let Err(error) = gnome.go_back() {
                     complain!("plumora-daemon: programs of GTK go on looking like this desktop: {error}");
