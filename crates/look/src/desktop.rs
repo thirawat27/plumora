@@ -1,15 +1,27 @@
-//! What somebody has chosen for the desktop, as it is now, and whatever else the daemon tells.
+//! The desktop as it is now: what somebody has chosen, what else the daemon tells, and the windows.
 
 use std::os::fd::BorrowedFd;
 use std::time::Instant;
 
 use plumora_link::{Act, Follower, State, Topic};
 use plumora_settings::Settings;
+use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, Wish};
 
 pub struct Desktop {
     /// Nothing when there is no place where a daemon could be.
     follower: Option<Follower>,
     pub settings: Settings,
+    pub screens: Vec<Screen>,
+    /// Only for a program that follows them, as the workspaces.
+    pub windows: Vec<Window>,
+    pub spaces: Vec<Space>,
+    wishes: Vec<Asked>,
+}
+
+/// What the window manager has to hear after a picture is drawn.
+enum Asked {
+    Window(WindowId, Wish),
+    Space(SpaceId),
 }
 
 impl Desktop {
@@ -23,6 +35,10 @@ impl Desktop {
         Self {
             follower: plumora_link::socket().map(|place| Follower::new(place, &all)).map_err(told).ok(),
             settings: settings.map_err(told).unwrap_or_default(),
+            screens: Vec::new(),
+            windows: Vec::new(),
+            spaces: Vec::new(),
+            wishes: Vec::new(),
         }
     }
 
@@ -44,6 +60,23 @@ impl Desktop {
             self.settings = Settings::read(text);
         }
         states
+    }
+
+    pub fn wish(&mut self, window: WindowId, wish: Wish) {
+        self.wishes.push(Asked::Window(window, wish));
+    }
+
+    pub fn go_to(&mut self, space: SpaceId) {
+        self.wishes.push(Asked::Space(space));
+    }
+
+    pub(crate) fn tell(&mut self, client: &Client) {
+        for asked in self.wishes.drain(..) {
+            match asked {
+                Asked::Window(window, wish) => client.wish(window, wish),
+                Asked::Space(space) => client.go_to(space),
+            }
+        }
     }
 
     /// Says whether there is a daemon that hears it.

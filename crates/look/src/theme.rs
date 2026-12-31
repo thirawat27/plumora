@@ -5,6 +5,9 @@ use alovira::{Color, Finish, OwnColor, Theme};
 /// The accent in light and in dark surroundings.
 const ACCENT: [Color; 2] = [Color::hex(0x6A57D5), Color::hex(0x8576EA)];
 
+/// For what somebody should look at.
+pub const CALLS: Color = Color::hex(0xFF8A2B);
+
 /// What the bar and all panels are made of. What is behind them shines through, blurred.
 pub(crate) const GROUND: OwnColor = OwnColor::new("ground", LIGHT, DARK);
 const LIGHT: Color = Color::hex(0xFBFBFC);

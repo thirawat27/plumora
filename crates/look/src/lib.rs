@@ -15,8 +15,8 @@ pub use pictures::{Picture, show_picture};
 pub use plumora_link as link;
 pub use plumora_settings as settings;
 pub use plumora_surface as surface;
-pub use stage::{Program, run};
-pub use theme::{TitleColors, theme, title_colors};
+pub use stage::{Popup, Program, run};
+pub use theme::{CALLS, TitleColors, theme, title_colors};
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.
 #[macro_export]

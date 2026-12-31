@@ -1,13 +1,14 @@
 //! Keeps the layers of a program on the screens, and draws them when something changes.
 
+use std::cell::Cell;
 use std::time::{Duration, Instant};
 
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
-use alovira::{Cursor, Ui, vec2};
+use alovira::{Cursor, Rect, Ui, vec2};
 use plumora_link::{State, Topic};
 use plumora_settings::{BLUR, DARK};
-use plumora_surface::{Button, Client, Event, Layer, LayerId, Look, PointerEvent, Screen, Shape};
+use plumora_surface::{Area, Button, Client, Event, Layer, LayerId, Look, PointerEvent, Shape, Side};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
@@ -15,13 +16,34 @@ use crate::theme::theme;
 
 /// What is on the screens, and how it looks.
 pub trait Program {
-    /// The layers that belong on these screens. One is known by its name and its screen.
-    fn layers(&self, screens: &[Screen]) -> Vec<Layer>;
+    /// The layers that belong on the screens now.
+    fn layers(&self, desktop: &Desktop) -> Vec<Layer>;
 
-    /// What a layer of this size in points is like for the window manager.
-    fn look(&self, layer: &Layer, size: (u32, u32)) -> Look;
+    /// Draws a layer and says what it is like for the window manager.
+    fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look;
 
-    fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop);
+    /// How much larger everything on a layer is than usual.
+    fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
+        1.0
+    }
+
+    /// Whether it has to know the windows and the workspaces.
+    fn follows_windows(&self) -> bool {
+        false
+    }
+
+    /// What is open beside a layer now, such as a menu.
+    fn popup(&self) -> Option<Popup> {
+        None
+    }
+
+    /// Draws that popup, whose size is its own.
+    fn draw_popup(&mut self, _: &mut Ui, _: &mut Desktop) -> Look {
+        Look::default()
+    }
+
+    /// Somebody has clicked beside it, or its layer has gone.
+    fn popup_closed(&mut self) {}
 
     /// What the daemon tells has to be known, beside the settings.
     fn topics(&self) -> &[Topic] {
@@ -32,11 +54,27 @@ pub trait Program {
     fn hear(&mut self, _: State) {}
 }
 
+/// Something that opens beside a place on a layer.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Popup {
+    pub on: Layer,
+    pub around: Rect,
+    pub side: Side,
+    pub size: (u32, u32),
+    /// A click beside it closes it. That only works right after a click.
+    pub takes_clicks: bool,
+}
+
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
 
+enum Of {
+    Layer(Layer),
+    Popup(Popup),
+}
+
 struct Shown {
-    layer: Layer,
+    of: Of,
     id: LayerId,
     /// Nothing before its first picture.
     view: Option<View>,
@@ -52,9 +90,15 @@ struct Shown {
 pub fn run(program: &mut impl Program) -> Result<(), String> {
     let mut client = Client::connect().map_err(|error| error.to_string())?;
     let mut stage = Stage { graphics: Graphics::new(), all: Vec::new(), desktop: Desktop::new(program.topics()) };
-    stage.follow_screens(&mut client, program);
+    if program.follows_windows() {
+        client.follow_windows();
+    }
+    stage.desktop.screens = client.screens();
+    stage.follow(&mut client, program);
     loop {
         stage.draw(&mut client, program)?;
+        stage.desktop.tell(&client);
+        stage.follow_popup(&mut client, program);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).min();
         let files: Vec<_> = stage.desktop.file().into_iter().collect();
@@ -62,7 +106,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             stage.take(&mut client, program, event);
         }
         stage.look_at_time(Instant::now());
-        stage.hear(program);
+        stage.hear(&mut client, program);
     }
 }
 
@@ -73,31 +117,92 @@ struct Stage {
 }
 
 impl Stage {
-    fn follow_screens(&mut self, client: &mut Client, program: &impl Program) {
-        let wanted = program.layers(&client.screens());
-        self.all.retain(|shown| {
-            let stays = wanted.contains(&shown.layer);
-            if !stays {
-                client.close(shown.id);
-            }
-            stays
-        });
+    fn follow(&mut self, client: &mut Client, program: &impl Program) {
+        let wanted = program.layers(&self.desktop);
+        let stays = |shown: &Shown| match &shown.of {
+            Of::Layer(layer) => wanted.contains(layer),
+            Of::Popup(popup) => wanted.contains(&popup.on),
+        };
+        // The popup is the last one, and has to go before its layer.
+        while let Some(place) = self.all.iter().rposition(|shown| !stays(shown)) {
+            client.close(self.all.remove(place).id);
+        }
         for layer in wanted {
-            if self.all.iter().all(|shown| shown.layer != layer) {
+            if self.id_of(&layer).is_none() {
                 let id = client.open(&layer);
-                self.all.push(Shown { layer, id, view: None, stale: false, waits: false, due: None });
+                // The layers come before the popup.
+                self.all.insert(0, Shown::new(Of::Layer(layer), id));
             }
         }
     }
 
-    fn take(&mut self, client: &mut Client, program: &impl Program, event: Event) {
+    fn id_of(&self, layer: &Layer) -> Option<LayerId> {
+        self.all.iter().find(|shown| matches!(&shown.of, Of::Layer(known) if known == layer)).map(|shown| shown.id)
+    }
+
+    /// Opens, moves or closes the popup as the program wants it.
+    fn follow_popup(&mut self, client: &mut Client, program: &mut impl Program) {
+        let wanted = program.popup();
+        let place = self.all.iter().position(|shown| matches!(shown.of, Of::Popup(_)));
+        let known = place.and_then(|place| match &self.all[place].of {
+            Of::Popup(popup) => Some(popup),
+            Of::Layer(_) => None,
+        });
+        if known == wanted.as_ref() {
+            return;
+        }
+        let there = wanted.as_ref().and_then(|popup| {
+            let zoom = program.zoom(&popup.on, &self.desktop);
+            let (min, max) = (popup.around.min * zoom, popup.around.max * zoom);
+            let (x, y) = (min.x.round() as i32, min.y.round() as i32);
+            let around = Area::new(x, y, max.x.round() as i32 - x, max.y.round() as i32 - y);
+            let Popup { side, size, takes_clicks, .. } = *popup;
+            Some(plumora_surface::Popup { on: self.id_of(&popup.on)?, around, side, size, takes_clicks })
+        });
+        let is_beside = |known: &Popup, wanted: &Popup| {
+            known.on == wanted.on && known.side == wanted.side && known.takes_clicks == wanted.takes_clicks
+        };
+        if let (Some(place), Some(known), Some(wanted), Some(there)) = (place, known, &wanted, &there)
+            && is_beside(known, wanted)
+            && client.change_popup(self.all[place].id, there)
+        {
+            self.all[place].of = Of::Popup(wanted.clone());
+            return;
+        }
+        if let Some(place) = place {
+            client.close(self.all.remove(place).id);
+        }
+        match wanted.zip(there).and_then(|(popup, there)| Some((popup, client.open_popup(&there)?))) {
+            Some((popup, id)) => self.all.push(Shown::new(Of::Popup(popup), id)),
+            None => program.popup_closed(),
+        }
+    }
+
+    fn take(&mut self, client: &mut Client, program: &mut impl Program, event: Event) {
         let of = |id: LayerId, all: &mut Vec<Shown>| all.iter().position(|shown| shown.id == id);
         match event {
-            Event::Screens => self.follow_screens(client, program),
-            // Nobody has asked for these.
-            Event::Windows | Event::Spaces => {}
+            Event::Screens => {
+                self.desktop.screens = client.screens();
+                self.follow(client, program);
+            }
+            Event::Windows => {
+                self.desktop.windows = client.windows();
+                self.make_stale();
+            }
+            Event::Spaces => {
+                self.desktop.spaces = client.spaces();
+                self.make_stale();
+            }
             Event::Closed(id) => {
-                self.all.retain(|shown| shown.id != id);
+                let Some(place) = of(id, &mut self.all) else { return };
+                let is_on = |shown: &Shown| matches!(&shown.of, Of::Popup(popup) if self.id_of(&popup.on) == Some(id));
+                if let Some(popup) = self.all.iter().position(is_on) {
+                    client.close(self.all.remove(popup).id);
+                    program.popup_closed();
+                }
+                if let Of::Popup(_) = self.all.remove(place).of {
+                    program.popup_closed();
+                }
                 client.close(id);
             }
             Event::Resized(id) => {
@@ -113,7 +218,8 @@ impl Stage {
             }
             Event::Pointer(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
-                    self.all[place].point(told);
+                    let zoom = self.all[place].zoom(program, &self.desktop);
+                    self.all[place].point(told, zoom);
                 }
             }
         }
@@ -127,10 +233,18 @@ impl Stage {
         }
     }
 
-    fn hear(&mut self, program: &mut impl Program) {
+    fn make_stale(&mut self) {
+        self.all.iter_mut().for_each(|shown| shown.stale = true);
+    }
+
+    fn hear(&mut self, client: &mut Client, program: &mut impl Program) {
         for state in self.desktop.take() {
-            self.all.iter_mut().for_each(|shown| shown.stale = true);
+            let is_settings = matches!(state, State::Settings(_));
             program.hear(state);
+            if is_settings {
+                self.follow(client, program);
+            }
+            self.make_stale();
         }
     }
 
@@ -141,6 +255,7 @@ impl Stage {
             let Some((size, scale)) = client.size(shown.id) else { continue };
             let pixels = |points: u32| ((points as f32 * scale).round() as u32).max(1);
             let pixels = (pixels(size.0), pixels(size.1));
+            let zoom = shown.zoom(program, &self.desktop);
             let view = match &mut shown.view {
                 Some(view) => {
                     view.resize(pixels);
@@ -152,15 +267,19 @@ impl Stage {
                     none.insert(self.graphics.view(target, pixels, theme.clone())?)
                 }
             };
-            let mut look = program.look(&shown.layer, size);
-            if !blurs {
-                look.blurred.clear();
-            }
-            client.set_look(shown.id, look);
+            let look = Cell::new(Look::default());
             let painted = view.draw(
-                scale,
-                |ui| program.draw(&shown.layer, ui, &mut self.desktop),
-                || client.ask_for_frame(shown.id),
+                scale * zoom,
+                |ui| {
+                    look.set(match &shown.of {
+                        Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
+                        Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
+                    });
+                },
+                || {
+                    client.set_look(shown.id, enlarged(look.take(), zoom, blurs));
+                    client.ask_for_frame(shown.id);
+                },
             );
             let Some(painted) = painted else {
                 shown.due = Some(Instant::now() + AGAIN);
@@ -180,11 +299,22 @@ impl Stage {
 }
 
 impl Shown {
-    fn point(&mut self, told: PointerEvent) {
+    fn new(of: Of, id: LayerId) -> Self {
+        Self { of, id, view: None, stale: false, waits: false, due: None }
+    }
+
+    fn zoom(&self, program: &impl Program, desktop: &Desktop) -> f32 {
+        match &self.of {
+            Of::Layer(layer) => program.zoom(layer, desktop),
+            Of::Popup(_) => 1.0,
+        }
+    }
+
+    fn point(&mut self, told: PointerEvent, zoom: f32) {
         // Nothing can be pointed at before it is seen.
         let Some(view) = &mut self.view else { return };
         let input = match told {
-            PointerEvent::Moved(x, y) => Input::PointerMoved(vec2(x, y)),
+            PointerEvent::Moved(x, y) => Input::PointerMoved(vec2(x, y) / zoom),
             PointerEvent::Left => Input::PointerLeft,
             PointerEvent::Button { button: Button::Left, down: true } => Input::PointerDown,
             PointerEvent::Button { button: Button::Left, down: false } => Input::PointerUp,
@@ -196,6 +326,17 @@ impl Shown {
         view.ui.event(input);
         self.stale = true;
     }
+}
+
+/// From the points of a program to those of the screen.
+fn enlarged(look: Look, zoom: f32, blurs: bool) -> Look {
+    let end = |at: i32| (at as f32 * zoom).round() as i32;
+    let one = |area: Area| {
+        let (x, y) = (end(area.x), end(area.y));
+        Area::new(x, y, end(area.x + area.width) - x, end(area.y + area.height) - y)
+    };
+    let blurred = if blurs { look.blurred.into_iter().map(one).collect() } else { Vec::new() };
+    Look { input: look.input.map(|areas| areas.into_iter().map(one).collect()), blurred }
 }
 
 fn shape_of(cursor: Cursor) -> Shape {

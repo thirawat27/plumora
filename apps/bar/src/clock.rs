@@ -1,18 +1,83 @@
-//! What the clock of the bar says.
+//! The clock of a bar.
 
+use std::sync::Arc;
 use std::time::Duration;
 
+use alovira::text::TextLayout;
+use alovira::{Rect, TextStyle, Ui, Weight, vec2};
 use jiff::ZonedDateTime;
-use plumora_look::settings::{BAR_SECONDS, HOURS, Hours, Settings};
+use plumora_look::settings::{BAR_DATE, BAR_SECONDS, HOURS, Hours, Settings};
 
-pub struct Now {
+use crate::rail::{BUTTON, Rail};
+
+const BOLD: TextStyle = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
+const DATE: TextStyle = TextStyle::new(12.0).max_lines(1);
+/// In one line on a small bar, where they have to be larger to be read.
+const BOLD_IN_LINE: TextStyle = TextStyle::new(17.0).weight(Weight::Bold).max_lines(1);
+const DATE_IN_LINE: TextStyle = TextStyle::new(16.0).max_lines(1);
+const BESIDE: f32 = 12.0;
+
+/// What a bar shows of the time.
+pub struct Shown {
+    time: Arc<TextLayout>,
+    date: Option<Arc<TextLayout>>,
+    is_upright: bool,
+    in_line: bool,
+}
+
+impl Shown {
+    pub fn new(ui: &mut Ui, settings: &Settings, rail: &Rail, lines: usize) -> Self {
+        let mut now = Now::read(settings);
+        now.seconds &= !rail.is_upright;
+        ui.ctx.request_repaint_after(now.rest());
+        let in_line = lines == 1;
+        let (bold, plain) = if in_line { (BOLD_IN_LINE, DATE_IN_LINE) } else { (BOLD, DATE) };
+        let (time, date) = match (rail.is_upright, in_line) {
+            (true, _) => (now.short_time(), now.day()),
+            (_, true) => (now.time(), now.short_date()),
+            _ => (now.time(), now.date()),
+        };
+        let date = settings.get(&BAR_DATE).then(|| ui.layout_text(&date, &plain, None));
+        Self { time: ui.layout_text(&time, &bold, None), date, is_upright: rail.is_upright, in_line }
+    }
+
+    /// How much of the bar it needs.
+    pub fn long(&self) -> f32 {
+        let date = self.date.as_ref().map_or(vec2(0.0, 0.0), |date| date.size);
+        match (self.is_upright, self.in_line) {
+            (true, _) => (self.time.size.y + date.y).max(BUTTON),
+            (_, true) if date.x > 0.0 => self.time.size.x + BESIDE + date.x + 2.0 * BESIDE,
+            _ => self.time.size.x.max(date.x) + 2.0 * BESIDE,
+        }
+    }
+
+    pub fn show(&self, ui: &mut Ui, place: Rect) {
+        let (text, quiet) = (ui.surface.text(), ui.surface.secondary());
+        let (time, right) = (&self.time, place.max.x - BESIDE);
+        let across = |high: f32| (place.center().y - high / 2.0).round();
+        let Some(date) = &self.date else {
+            let left = if self.is_upright { place.center().x - time.size.x / 2.0 } else { right - time.size.x };
+            return ui.painter().text(vec2(left, across(time.size.y)), time, text);
+        };
+        if self.in_line {
+            ui.painter().text(vec2(place.min.x + BESIDE, across(date.size.y)), date, quiet);
+            return ui.painter().text(vec2(right - time.size.x, across(time.size.y)), time, text);
+        }
+        let top = across(time.size.y + date.size.y);
+        let left = |long: f32| if self.is_upright { place.center().x - long / 2.0 } else { right - long };
+        ui.painter().text(vec2(left(time.size.x), top), time, text);
+        ui.painter().text(vec2(left(date.size.x), top + time.size.y), date, quiet);
+    }
+}
+
+struct Now {
     time: ZonedDateTime,
     seconds: bool,
     twelve: bool,
 }
 
 impl Now {
-    pub fn read(settings: &Settings) -> Self {
+    fn read(settings: &Settings) -> Self {
         Self::at(ZonedDateTime::now(), settings)
     }
 
@@ -33,6 +98,19 @@ impl Now {
 
     pub fn date(&self) -> String {
         self.time.strftime("%A, %-d %B %Y").to_string()
+    }
+
+    /// As narrow as it can be.
+    pub fn short_time(&self) -> String {
+        self.time.strftime(if self.twelve { "%-I:%M" } else { "%H:%M" }).to_string()
+    }
+
+    pub fn short_date(&self) -> String {
+        self.time.strftime("%a %-d %b %Y").to_string()
+    }
+
+    pub fn day(&self) -> String {
+        self.time.strftime("%a %-d").to_string()
     }
 
     /// Until it says something else, and never nothing.
