@@ -1309,3 +1309,84 @@ msgstr "يأتي مع النظام"
 
 msgid "Autostart"
 msgstr "التشغيل التلقائي"
+
+msgid "Easier to use"
+msgstr "تسهيل الاستخدام"
+
+msgid "More contrast"
+msgstr "تباين أكثر"
+
+msgid "Nothing moves by itself"
+msgstr "بلا حركة"
+
+msgid "Wait before a held key repeats"
+msgstr "الانتظار قبل تكرار المفتاح"
+
+msgid "Lines and letters are easier to see"
+msgstr "خطوط وحروف أوضح"
+
+msgid "Menus and windows open at once"
+msgstr "تفتح القوائم والنوافذ فورًا"
+
+msgid "Longer if your hands need more time"
+msgstr "أطول إن احتاجت يداك إلى وقت"
+
+msgid "Keys that show a part of the screen larger can be chosen under Shortcuts."
+msgstr "يمكن اختيار مفاتيح تكبير الشاشة من صفحة الاختصارات."
+
+msgid "Language and region"
+msgstr "اللغة والمنطقة"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Region"
+msgstr "المنطقة"
+
+msgid "Dates, numbers and money as in"
+msgstr "التواريخ والأرقام والعملة كما في"
+
+msgid "As the language"
+msgstr "مثل اللغة"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "يسري هذا من تسجيل الدخول التالي. يجب تثبيت اللغات غير الموجودة هنا أولًا."
+
+msgid "Storage"
+msgstr "التخزين"
+
+msgid "Disks"
+msgstr "الأقراص"
+
+msgid "Free space"
+msgstr "المساحة الحرة"
+
+msgid "The largest folders of yours"
+msgstr "أكبر مجلداتك"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Still counting …"
+msgstr "ما زال العد جاريًا …"
+
+msgid "Home folder"
+msgstr "المجلد الرئيسي"
+
+msgid "{free} of {size} free"
+msgstr "{free} متاحة من {size}"
+
+msgid "Fill the screen or not"
+msgstr "ملء الشاشة أو لا"
+
+msgid "Whole screen without bars"
+msgstr "الشاشة كاملة بلا أشرطة"
+
+msgid "Put the window away"
+msgstr "إخفاء النافذة"
+
+msgid "Show a part of the screen larger"
+msgstr "تكبير جزء من الشاشة"
+
+msgid "Less large"
+msgstr "تكبير أقل"

@@ -1309,3 +1309,84 @@ msgstr "มากับระบบ"
 
 msgid "Autostart"
 msgstr "เปิดอัตโนมัติ"
+
+msgid "Easier to use"
+msgstr "การช่วยการเข้าถึง"
+
+msgid "More contrast"
+msgstr "เพิ่มความต่างของสี"
+
+msgid "Nothing moves by itself"
+msgstr "ปิดภาพเคลื่อนไหว"
+
+msgid "Wait before a held key repeats"
+msgstr "รอก่อนซ้ำเมื่อกดค้าง"
+
+msgid "Lines and letters are easier to see"
+msgstr "เส้นและตัวอักษรเห็นชัดขึ้น"
+
+msgid "Menus and windows open at once"
+msgstr "เมนูและหน้าต่างเปิดทันที"
+
+msgid "Longer if your hands need more time"
+msgstr "เพิ่มเวลาได้ถ้าปล่อยปุ่มไม่ทัน"
+
+msgid "Keys that show a part of the screen larger can be chosen under Shortcuts."
+msgstr "เลือกคีย์สำหรับขยายหน้าจอได้ในหน้าคีย์ลัด"
+
+msgid "Language and region"
+msgstr "ภาษาและภูมิภาค"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Region"
+msgstr "ภูมิภาค"
+
+msgid "Dates, numbers and money as in"
+msgstr "รูปแบบวันที่ ตัวเลข และสกุลเงิน"
+
+msgid "As the language"
+msgstr "ตามภาษา"
+
+msgid "This counts from the next login on. Languages that are missing here have to be installed first."
+msgstr "มีผลเมื่อล็อกอินครั้งถัดไป ภาษาที่ไม่มีในรายการต้องติดตั้งในระบบก่อน"
+
+msgid "Storage"
+msgstr "พื้นที่เก็บข้อมูล"
+
+msgid "Disks"
+msgstr "ดิสก์"
+
+msgid "Free space"
+msgstr "พื้นที่ว่าง"
+
+msgid "The largest folders of yours"
+msgstr "โฟลเดอร์ของคุณที่ใช้พื้นที่มากที่สุด"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Still counting …"
+msgstr "กำลังนับ …"
+
+msgid "Home folder"
+msgstr "โฟลเดอร์บ้าน"
+
+msgid "{free} of {size} free"
+msgstr "ว่าง {free} จาก {size}"
+
+msgid "Fill the screen or not"
+msgstr "ขยายเต็มจอหรือคืนขนาด"
+
+msgid "Whole screen without bars"
+msgstr "เต็มจอไม่มีแถบ"
+
+msgid "Put the window away"
+msgstr "ย่อหน้าต่าง"
+
+msgid "Show a part of the screen larger"
+msgstr "ขยายหน้าจอ"
+
+msgid "Less large"
+msgstr "ลดการขยาย"

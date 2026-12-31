@@ -22,13 +22,14 @@ pub const FINDS: &[&str] = &[
     WINDOWS[0].name,
     WINDOWS[3].name,
     WINDOWS[7].name,
-    WINDOWS[11].name,
+    WINDOWS[14].name,
     PLACES[0].name,
     PLACES[4].name,
     SYSTEM[0].name,
     SYSTEM[1].name,
     SYSTEM[2].name,
     SYSTEM[3].name,
+    SYSTEM[5].name,
 ];
 
 /// How the command of Plumora starts a program, whatever its file says.
@@ -89,10 +90,14 @@ fn usual(ui: &mut Ui, here: &mut Here, lines: &mut Lines, one: &Usual) {
     let now = keys_of(lines, one).map(str::to_string);
     ui.keyed(one.does, |ui| {
         row(ui, here, &name, "", |ui, here| {
-            if now.as_deref() != Some(one.keys) {
+            if now.as_deref().unwrap_or_default() != one.keys {
                 let tip = here.say("Back to the usual");
                 if ui.icon_button(Icon::Undo).tooltip(ui, &tip).clicked {
-                    give(lines, one, one.keys);
+                    if one.keys.is_empty() {
+                        take_away(lines, one)
+                    } else {
+                        give(lines, one, one.keys)
+                    }
                     here.computer.told = None;
                 }
             }

@@ -1,9 +1,11 @@
 //! The pages. Each one names what somebody can look for on it, and a test draws them all.
 
 mod about;
+mod access;
 mod bar;
 mod display;
 mod keyboard;
+mod language;
 mod mouse;
 mod network;
 mod personalize;
@@ -12,6 +14,7 @@ mod programs;
 mod shortcuts;
 mod sound;
 mod startup;
+mod storage;
 mod time;
 mod windows;
 
@@ -37,7 +40,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 14] = [
+pub static PAGES: [Page; 17] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -61,6 +64,14 @@ pub static PAGES: [Page; 14] = [
         icon: picture!("icons", "windows-arranged"),
         finds: windows::FINDS,
         draw: windows::draw,
+    },
+    Page {
+        name: "access",
+        title: to_say("Easier to use"),
+        group: PERSONAL,
+        icon: picture!("icons", "accessibility"),
+        finds: access::FINDS,
+        draw: access::draw,
     },
     Page {
         name: "display",
@@ -141,6 +152,22 @@ pub static PAGES: [Page; 14] = [
         icon: picture!("icons", "clock"),
         finds: time::FINDS,
         draw: time::draw,
+    },
+    Page {
+        name: "language",
+        title: to_say("Language and region"),
+        group: SYSTEM,
+        icon: picture!("icons", "language"),
+        finds: language::FINDS,
+        draw: language::draw,
+    },
+    Page {
+        name: "storage",
+        title: to_say("Storage"),
+        group: SYSTEM,
+        icon: picture!("icons", "disk"),
+        finds: storage::FINDS,
+        draw: storage::draw,
     },
     Page {
         name: "about",

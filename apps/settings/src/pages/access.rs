@@ -1,0 +1,28 @@
+//! What makes the desktop easier to see and to use.
+
+use alovira::Ui;
+use plumora_look::settings::{BLUR, CONTRAST, DELAY, POINTER_SIZE, STILL};
+use plumora_look::words::to_say;
+
+use crate::here::Here;
+use crate::rows::{card, number, switch};
+
+const CONTRAST_NAME: &str = to_say("More contrast");
+const STILL_NAME: &str = to_say("Nothing moves by itself");
+const BLUR_NAME: &str = to_say("See-through panels");
+const POINTER: &str = to_say("Size of the pointer");
+const WAIT: &str = to_say("Wait before a held key repeats");
+
+pub const FINDS: &[&str] = &[CONTRAST_NAME, STILL_NAME, POINTER, WAIT];
+
+pub fn draw(ui: &mut Ui, here: &mut Here) {
+    card(ui, here, |ui, here| {
+        switch(ui, here, CONTRAST_NAME, to_say("Lines and letters are easier to see"), &CONTRAST);
+        switch(ui, here, STILL_NAME, to_say("Menus and windows open at once"), &STILL);
+        switch(ui, here, BLUR_NAME, to_say("What is behind shines through, blurred"), &BLUR);
+        number(ui, here, POINTER, "", &POINTER_SIZE, "");
+    });
+    card(ui, here, |ui, here| number(ui, here, WAIT, to_say("Longer if your hands need more time"), &DELAY, " ms"));
+    let text = here.say("Keys that show a part of the screen larger can be chosen under Shortcuts.");
+    here.note(ui, &text);
+}

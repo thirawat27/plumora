@@ -15,6 +15,7 @@ path = "src/main.rs"
 alovira.workspace = true
 jiff.workspace = true
 plumora-look.workspace = true
+rustix = { workspace = true, features = ["fs"] }
 
 [lints]
 workspace = true

@@ -6,6 +6,7 @@ use plumora_look::words::to_say;
 pub type Lines = Vec<(String, String)>;
 
 pub struct Usual {
+    /// Empty if there are none.
     pub keys: &'static str,
     pub does: &'static str,
     pub name: &'static str,
@@ -28,6 +29,9 @@ pub const WINDOWS: &[Usual] = &[
     usual("super+right", "snap right", to_say("Right half")),
     usual("super+up", "snap up", to_say("Upper half or whole screen")),
     usual("super+down", "snap down", to_say("Lower half or smaller")),
+    usual("", "maximize", to_say("Fill the screen or not")),
+    usual("", "fullscreen", to_say("Whole screen without bars")),
+    usual("", "hide", to_say("Put the window away")),
     usual("super+d", "show-desktop", to_say("Show the desktop")),
     usual("super+ctrl+t", "on-top", to_say("Keep on top")),
     usual("super+ctrl+a", "everywhere", to_say("Show on all workspaces")),
@@ -52,6 +56,8 @@ pub const SYSTEM: &[Usual] = &[
     usual("super", "launcher", to_say("Start menu")),
     usual("super+return", "terminal", to_say("Terminal")),
     usual("super+space", "layout next", to_say("Next language of the keyboard")),
+    usual("", "zoom in", to_say("Show a part of the screen larger")),
+    usual("", "zoom out", to_say("Less large")),
     usual("print", "picture", to_say("Picture of the screen")),
 ];
 
@@ -79,7 +85,8 @@ fn all() -> impl Iterator<Item = &'static Usual> {
 /// The keys for this now. Nothing if somebody has taken them away.
 pub fn keys_of<'a>(lines: &'a [(String, String)], one: &'a Usual) -> Option<&'a str> {
     let own = lines.iter().find(|(_, does)| does == one.does).map(|(keys, _)| keys.as_str());
-    own.or_else(|| lines.iter().all(|(keys, _)| keys != one.keys).then_some(one.keys))
+    let is_free = || !one.keys.is_empty() && lines.iter().all(|(keys, _)| keys != one.keys);
+    own.or_else(|| is_free().then_some(one.keys))
 }
 
 /// The name of what these keys do now, if that is something else than `but`.
@@ -99,7 +106,7 @@ pub fn give(lines: &mut Lines, one: &Usual, keys: &str) {
     if keys == one.keys {
         return;
     }
-    if lines.iter().all(|(known, _)| known != one.keys) {
+    if !one.keys.is_empty() && lines.iter().all(|(known, _)| known != one.keys) {
         lines.push((one.keys.into(), NOTHING.into()));
     }
     lines.push((keys.into(), one.does.into()));
@@ -108,7 +115,7 @@ pub fn give(lines: &mut Lines, one: &Usual, keys: &str) {
 /// No keys do it any more.
 pub fn take_away(lines: &mut Lines, one: &Usual) {
     lines.retain(|(_, does)| does != one.does);
-    if lines.iter().all(|(known, _)| known != one.keys) {
+    if !one.keys.is_empty() && lines.iter().all(|(known, _)| known != one.keys) {
         lines.push((one.keys.into(), NOTHING.into()));
     }
 }

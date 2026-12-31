@@ -7,6 +7,8 @@ use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
 
+use crate::disks::{Disk, Folders};
+
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
 
@@ -45,6 +47,11 @@ pub struct Computer {
     pub told: Option<(String, String)>,
     /// The programs that start with the login, and when that was read.
     pub startup: Option<(f64, Vec<Startup>)>,
+    /// The disks, and when they were read.
+    pub disks: Option<(f64, Vec<Disk>)>,
+    pub folders: Option<Folders>,
+    /// The languages that are installed: their names for the system, and for people.
+    pub languages: Option<Vec<(String, String)>>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 
