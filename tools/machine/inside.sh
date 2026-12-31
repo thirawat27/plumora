@@ -128,7 +128,7 @@ use_programs() {
     ask shot "$1-terminal"
     small=$(cat /tmp/foot.size)
     # Two clicks on its title, and two more: it fills the screen and comes back.
-    click 500 140; click 500 140
+    click 500 180; click 500 180
     until_so 5 sh -c "[ \"\$(cat /tmp/foot.size)\" != '$small' ]" || { ask shot "$1-failed"; fail "the title does not react"; }
     sleep 0.6
     click 500 20; click 500 20
