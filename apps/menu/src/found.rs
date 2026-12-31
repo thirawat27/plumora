@@ -80,7 +80,8 @@ fn pages(query: &Query, words: &Words) -> Ranked {
         title: words.say(title).to_string(),
         about,
     };
-    let whole = PAGES.iter().filter_map(|page| {
+    // One title is enough where a page is about one thing.
+    let whole = PAGES.iter().filter(|page| !THINGS.iter().any(|thing| thing.title == page.title)).filter_map(|page| {
         let fields = [Field::new(words.say(page.title), 80), Field::new(page.title, 75), Field::new(settings, 40)];
         // The word `settings` alone would find all of them.
         if query.rank(&fields[2..]).is_some() {
@@ -172,6 +173,10 @@ mod tests {
         }
         assert_eq!(first("wallpapr").as_deref(), Some(thai.say("Wallpaper")));
         assert_eq!(first("เครือข่าย").as_deref(), Some(thai.say("Network")));
+        assert_eq!(first("เมาส์").as_deref(), Some(thai.say("Mouse and touchpad")));
+        assert_eq!(titles(pages(&Query::new("autostart"), &thai)), [thai.say("Programs at the login")]);
+        let login = titles(pages(&Query::new(thai.say("Programs at the login")), &thai));
+        assert_eq!(login, [thai.say("Programs at the login")]);
         assert!(pages(&Query::new("settings"), &Words::of(Language::from_locale("C"))).is_empty());
     }
 }

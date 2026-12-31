@@ -11,24 +11,34 @@ pub struct Page {
     pub icon: Picture,
 }
 
-pub const PAGES: [Page; 8] = [
+pub const PAGES: [Page; 18] = [
     Page { name: "personalize", title: to_say("Personalize"), icon: picture!("icons", "palette") },
     Page { name: "bar", title: to_say("Bar"), icon: picture!("icons", "bar") },
+    Page { name: "windows", title: to_say("Windows"), icon: picture!("icons", "windows-arranged") },
+    Page { name: "access", title: to_say("Easier to use"), icon: picture!("icons", "accessibility") },
     Page { name: "display", title: to_say("Display"), icon: picture!("icons", "display") },
     Page { name: "sound", title: to_say("Sound"), icon: picture!("icons", "sound") },
+    Page { name: "mouse", title: to_say("Mouse and touchpad"), icon: picture!("icons", "mouse") },
+    Page { name: "keyboard", title: to_say("Keyboard"), icon: picture!("icons", "keyboard") },
+    Page { name: "shortcuts", title: to_say("Shortcuts"), icon: picture!("icons", "shortcuts") },
     Page { name: "network", title: to_say("Network"), icon: picture!("icons", "network") },
+    Page { name: "bluetooth", title: to_say("Bluetooth"), icon: picture!("icons", "bluetooth") },
     Page { name: "power", title: to_say("Power"), icon: picture!("icons", "energy") },
+    Page { name: "programs", title: to_say("Usual programs"), icon: picture!("icons", "program") },
+    Page { name: "startup", title: to_say("Programs at the login"), icon: picture!("icons", "startup") },
     Page { name: "time", title: to_say("Date and time"), icon: picture!("icons", "clock") },
+    Page { name: "language", title: to_say("Language and region"), icon: picture!("icons", "language") },
+    Page { name: "storage", title: to_say("Storage"), icon: picture!("icons", "disk") },
     Page { name: "about", title: to_say("About"), icon: picture!("icons", "computer") },
 ];
 
 /// Something on a page.
 pub struct Thing {
-    /// The setting that it changes, if it is one of [`ALL`](plumora_look::settings::ALL).
+    /// The settings that it changes, if they are among [`ALL`](plumora_look::settings::ALL), with spaces between them.
     pub setting: &'static str,
     pub page: &'static str,
     pub title: &'static str,
-    /// Other words for it, with spaces between them.
+    /// Other words for it, if there are any.
     pub words: &'static str,
 }
 
@@ -36,7 +46,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 22] = [
+pub const THINGS: [Thing; 67] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -59,10 +69,75 @@ pub const THINGS: [Thing; 22] = [
     thing("", "network", to_say("VPN"), to_say("tunnel private network")),
     thing("", "power", to_say("Energy mode"), to_say("battery saver performance fast power plan")),
     thing("", "about", to_say("About this computer"), to_say("version system memory processor information")),
+    thing("look.accent", "personalize", to_say("Accent color"), ""),
+    thing("look.contrast", "access", to_say("More contrast"), ""),
+    thing("look.still", "access", to_say("Nothing moves by itself"), to_say("animations motion effects")),
+    thing(
+        "keyboard.one_by_one",
+        "access",
+        to_say("Press Shift, Ctrl and Alt one after the other"),
+        to_say("sticky keys"),
+    ),
+    thing("keyboard.slow", "access", to_say("Keys count only when they are held"), ""),
+    thing("keyboard.bounce", "access", to_say("Do not count a key twice"), ""),
+    thing("keyboard.pointer", "access", to_say("Move the pointer with the numbers"), ""),
+    thing("mouse.rest_click", "access", to_say("Click when the pointer rests"), ""),
+    thing("windows.gap", "windows", to_say("Room around windows"), ""),
+    thing("windows.corners", "windows", to_say("Round corners"), ""),
+    thing("windows.shadows", "windows", to_say("Shadows"), ""),
+    thing("windows.follow", "windows", to_say("Use the window below the pointer"), ""),
+    thing("windows.raise", "windows", to_say("Bring it to the front too"), ""),
+    thing("windows.remember", "windows", to_say("Open windows where they were the last time"), ""),
+    thing("windows.tearing", "windows", to_say("Games show each picture at once"), ""),
+    thing("windows.spaces", "windows", to_say("Workspaces"), to_say("virtual desktops")),
+    thing(
+        "windows.top_left windows.top_right windows.bottom_left windows.bottom_right",
+        "windows",
+        to_say("Corners of the screen"),
+        "",
+    ),
+    thing("screens.all", "display", to_say("Screens"), to_say("resolution refresh rate scale zoom rotate")),
+    thing(
+        "screens.night screens.night_from screens.night_until screens.night_warmth",
+        "display",
+        to_say("Warmer light for the night"),
+        to_say("blue light filter"),
+    ),
+    thing("mouse.speed touchpad.speed", "mouse", to_say("Speed of the pointer"), ""),
+    thing("mouse.scroll touchpad.scroll", "mouse", to_say("How far it scrolls"), ""),
+    thing(
+        "mouse.natural touchpad.natural",
+        "mouse",
+        to_say("Move the page and not the view"),
+        to_say("scroll direction"),
+    ),
+    thing("mouse.left_handed touchpad.left_handed", "mouse", to_say("For the left hand"), ""),
+    thing("mouse.even", "mouse", to_say("Always as fast as the hand"), ""),
+    thing("mouse.middle", "mouse", to_say("Both buttons are the middle one"), ""),
+    thing("mouse.paste", "mouse", to_say("The middle button writes what is marked"), ""),
+    thing("pointer.size", "mouse", to_say("Size of the pointer"), ""),
+    thing("pointer.theme", "mouse", to_say("Look of the pointer"), ""),
+    thing("pointer.hide_typing", "mouse", to_say("Hide it while you type"), ""),
+    thing("touchpad.tap", "mouse", to_say("Tap to click"), ""),
+    thing("touchpad.drag", "mouse", to_say("Tap and drag"), ""),
+    thing("touchpad.typing", "mouse", to_say("Rest while you type"), ""),
+    thing("keyboard.layouts", "keyboard", to_say("Languages of the keyboard"), to_say("layout input typing")),
+    thing("keyboard.by_window", "keyboard", to_say("Each window keeps its own language"), ""),
+    thing("keyboard.caps", "keyboard", to_say("Caps Lock is"), ""),
+    thing("keyboard.repeat", "keyboard", to_say("How fast a held key repeats"), ""),
+    thing("keyboard.delay", "keyboard", to_say("Wait before it repeats"), ""),
+    thing("keyboard.numbers", "keyboard", to_say("Numbers at the right side are on after the login"), ""),
+    thing("keyboard.keys", "shortcuts", to_say("Keys for a program"), to_say("hotkeys")),
+    thing("language.desktop", "language", to_say("Language"), ""),
+    thing("language.formats", "language", to_say("Dates, numbers and money as in"), ""),
+    thing("", "time", to_say("Time zone"), ""),
+    thing("", "startup", to_say("Programs at the login"), to_say("autostart")),
+    thing("", "programs", to_say("Usual programs"), to_say("default apps")),
+    thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 
 pub fn called(name: &str) -> Option<&'static Page> {
-    static ALL: [Page; 8] = PAGES;
+    static ALL: [Page; 18] = PAGES;
     ALL.iter().find(|page| page.name == name)
 }
 
@@ -74,12 +149,15 @@ mod tests {
 
     #[test]
     fn every_setting_is_found_on_a_page() {
+        let names = || THINGS.iter().flat_map(|thing| thing.setting.split_whitespace());
         for setting in ALL {
-            assert!(THINGS.iter().any(|thing| thing.setting == setting.name()), "{}", setting.name());
+            assert!(names().any(|name| name == setting.name()), "{}", setting.name());
         }
         for thing in &THINGS {
             assert!(called(thing.page).is_some(), "{}", thing.title);
-            assert!(thing.setting.is_empty() || ALL.iter().any(|it| it.name() == thing.setting), "{}", thing.setting);
+        }
+        for name in names() {
+            assert!(ALL.iter().any(|it| it.name() == name), "{name}");
         }
         assert!(called("nothing").is_none());
     }

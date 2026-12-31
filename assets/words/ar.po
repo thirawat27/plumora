@@ -102,8 +102,6 @@ msgstr "يستخدم {program} الميكروفون"
 msgid "{program} uses the camera"
 msgstr "يستخدم {program} الكاميرا"
 
-# Workspaces
-
 msgid "Workspace {number}"
 msgstr "مساحة العمل {number}"
 
@@ -127,8 +125,6 @@ msgstr "إعادة التسمية"
 
 msgid "Save"
 msgstr "حفظ"
-
-# The panel
 
 #. Of a switch
 msgid "On"
@@ -170,8 +166,6 @@ msgstr "الشهر التالي"
 
 msgid "Previous month"
 msgstr "الشهر السابق"
-
-# Networks
 
 msgid "Network"
 msgstr "الشبكة"
@@ -317,8 +311,6 @@ msgstr "لم تعد هذه الشبكة قريبة."
 msgid "The password is wrong. Try again."
 msgstr "كلمة المرور غير صحيحة. حاول مرة أخرى."
 
-# Sound and brightness
-
 msgid "Volume"
 msgstr "مستوى الصوت"
 
@@ -345,8 +337,6 @@ msgstr "السطوع"
 
 msgid "Keyboard light"
 msgstr "إضاءة لوحة المفاتيح"
-
-# The battery and power
 
 msgid "Battery"
 msgstr "البطارية"
@@ -384,8 +374,6 @@ msgstr "حتى {time}."
 
 msgid "{minutes} min"
 msgstr "{minutes} د"
-
-# Leaving
 
 msgid "Lock"
 msgstr "قفل"
@@ -441,8 +429,6 @@ msgstr "إعادة التشغيل إلى إعدادات البرنامج الث�
 
 msgid "Restart into {system}"
 msgstr "إعادة التشغيل إلى {system}"
-
-# The settings
 
 msgid "Personal"
 msgstr "شخصي"
@@ -741,8 +727,6 @@ msgstr "ابحث عن إعداد"
 msgid "Nothing found"
 msgstr "لم يُعثر على شيء"
 
-# Dates and times
-
 #. The long date: Monday, 28 December 2026
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{weekday}، {day} {month} {year}"
@@ -863,10 +847,6 @@ msgstr "مارس"
 msgctxt "short"
 msgid "Apr"
 msgstr "أبريل"
-
-msgctxt "short"
-msgid "May"
-msgstr "مايو"
 
 msgctxt "short"
 msgid "Jun"
@@ -1924,3 +1904,36 @@ msgstr "ابحث عن نوع مثل png"
 
 msgid "No program opens such files."
 msgstr "لا يوجد برنامج يفتح مثل هذه الملفات."
+
+msgid "animations motion effects"
+msgstr "حركة رسوم متحركة تأثيرات"
+
+msgid "sticky keys"
+msgstr "مفاتيح لاصقة"
+
+msgid "virtual desktops"
+msgstr "أسطح مكتب افتراضية"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "دقة معدل التحديث مقياس تكبير تدوير"
+
+msgid "blue light filter"
+msgstr "مرشح الضوء الأزرق"
+
+msgid "scroll direction"
+msgstr "اتجاه التمرير"
+
+msgid "layout input typing"
+msgstr "تخطيط إدخال كتابة"
+
+msgid "hotkeys"
+msgstr "اختصارات"
+
+msgid "autostart"
+msgstr "تشغيل تلقائي"
+
+msgid "default apps"
+msgstr "التطبيقات الافتراضية"
+
+msgid "free space full"
+msgstr "مساحة حرة ممتلئ"

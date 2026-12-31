@@ -102,8 +102,6 @@ msgstr "{program} กำลังใช้ไมโครโฟน"
 msgid "{program} uses the camera"
 msgstr "{program} กำลังใช้กล้อง"
 
-# Workspaces
-
 msgid "Workspace {number}"
 msgstr "พื้นที่ทำงาน {number}"
 
@@ -127,8 +125,6 @@ msgstr "เปลี่ยนชื่อ"
 
 msgid "Save"
 msgstr "บันทึก"
-
-# The panel
 
 #. Of a switch
 msgid "On"
@@ -170,8 +166,6 @@ msgstr "เดือนถัดไป"
 
 msgid "Previous month"
 msgstr "เดือนก่อนหน้า"
-
-# Networks
 
 msgid "Network"
 msgstr "เครือข่าย"
@@ -317,8 +311,6 @@ msgstr "ไม่พบเครือข่ายนี้ในบริเว
 msgid "The password is wrong. Try again."
 msgstr "รหัสผ่านไม่ถูกต้อง ลองอีกครั้ง"
 
-# Sound and brightness
-
 msgid "Volume"
 msgstr "เสียง"
 
@@ -345,8 +337,6 @@ msgstr "ความสว่าง"
 
 msgid "Keyboard light"
 msgstr "ไฟแป้นพิมพ์"
-
-# The battery and power
 
 msgid "Battery"
 msgstr "แบตเตอรี่"
@@ -384,8 +374,6 @@ msgstr "ถึง {time}"
 
 msgid "{minutes} min"
 msgstr "{minutes} นาที"
-
-# Leaving
 
 msgid "Lock"
 msgstr "ล็อกหน้าจอ"
@@ -441,8 +429,6 @@ msgstr "เริ่มใหม่เข้าหน้าตั้งค่า
 
 msgid "Restart into {system}"
 msgstr "เริ่มใหม่เข้า {system}"
-
-# The settings
 
 msgid "Personal"
 msgstr "ส่วนตัว"
@@ -741,8 +727,6 @@ msgstr "ค้นหาการตั้งค่า"
 msgid "Nothing found"
 msgstr "ไม่พบ"
 
-# Dates and times
-
 #. The long date: Monday, 28 December 2026
 msgid "{weekday}, {day} {month} {year}"
 msgstr "วัน{weekday}ที่ {day} {month} {year}"
@@ -863,10 +847,6 @@ msgstr "มี.ค."
 msgctxt "short"
 msgid "Apr"
 msgstr "เม.ย."
-
-msgctxt "short"
-msgid "May"
-msgstr "พ.ค."
 
 msgctxt "short"
 msgid "Jun"
@@ -1924,3 +1904,36 @@ msgstr "ค้นหาชนิดไฟล์ เช่น png"
 
 msgid "No program opens such files."
 msgstr "ไม่มีโปรแกรมที่เปิดไฟล์แบบนี้"
+
+msgid "animations motion effects"
+msgstr "แอนิเมชัน การเคลื่อนไหว เอฟเฟกต์"
+
+msgid "sticky keys"
+msgstr "คีย์ติดค้าง"
+
+msgid "virtual desktops"
+msgstr "เดสก์ท็อปเสมือน"
+
+msgid "resolution refresh rate scale zoom rotate"
+msgstr "ความละเอียด อัตรารีเฟรช ขนาด ซูม หมุน"
+
+msgid "blue light filter"
+msgstr "กรองแสงสีฟ้า ถนอมสายตา"
+
+msgid "scroll direction"
+msgstr "ทิศทางการเลื่อน"
+
+msgid "layout input typing"
+msgstr "ผังแป้นพิมพ์ การป้อนข้อมูล สลับภาษา"
+
+msgid "hotkeys"
+msgstr "คีย์ลัด ปุ่มลัด"
+
+msgid "autostart"
+msgstr "เริ่มอัตโนมัติ"
+
+msgid "default apps"
+msgstr "แอปเริ่มต้น ค่าเริ่มต้น"
+
+msgid "free space full"
+msgstr "พื้นที่ว่าง เต็ม"
