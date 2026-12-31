@@ -91,6 +91,14 @@ echo "$word" > "/tmp/$1.word"
 while :; do sleep 0.1; done
 END
 
+# One of the programs that start with the login.
+as_plum sh -c 'mkdir -p ~plum/.config/autostart; cat > ~plum/.config/autostart/try.desktop' <<'END'
+[Desktop Entry]
+Type=Application
+Name=Try
+Exec=touch /tmp/with-login
+END
+
 # log_in <the window manager that has to come>
 log_in() {
     systemctl start plumora-login.service || fail "the login does not start"
@@ -99,11 +107,14 @@ log_in() {
     until_so 5 on_screen wayland-info || fail "no program can come to it"
     on_screen wayland-info | grep -q "wl_output" || fail "there is no screen"
     until_so 5 knows_screen || fail "the services do not know of the screen"
+    until_so 10 has_started || fail "the programs of the login do not start"
+    rm /tmp/with-login
     # The kernel keeps only the first 15 letters of a name.
     pgrep -x "$(echo "$1" | cut -c 1-15)" > /dev/null || fail "$1 is not at work"
 }
 on_screen() { as_plum env WAYLAND_DISPLAY="$display" "$@"; }
 surroundings() { as_plum systemctl --user show-environment; }
+has_started() { [ -e /tmp/with-login ]; }
 knows_screen() { surroundings | grep -qx "WAYLAND_DISPLAY=$display"; }
 
 log_out() {
