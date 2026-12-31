@@ -17,8 +17,13 @@ pub(crate) fn area(place: Rect) -> Area {
 
 /// A panel that floats: its ground, and the shadow around it.
 pub fn panel(ui: &mut Ui, place: Rect, corners: f32) {
+    let ground = ui.ctx.theme.color(&GROUND);
+    panel_of(ui, place, corners, ground);
+}
+
+pub(crate) fn panel_of(ui: &mut Ui, place: Rect, corners: f32, ground: Color) {
     const SHADOW: Color = Color::rgba(0.0, 0.0, 0.0, 0.22);
-    let (dark, ground) = (ui.ctx.theme.dark, ui.ctx.theme.color(&GROUND));
+    let dark = ui.ctx.theme.dark;
     // The ground lets the light through, so the shadow must not lie below it.
     let around = Mask::outside(Outline::new(place, corners));
     ui.masked(around, |ui| ui.painter().shadow(place.translate(vec2(0.0, 1.5)), corners, 4.0, SHADOW));

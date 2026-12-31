@@ -40,10 +40,15 @@ pub fn card(ui: &mut Ui, here: &mut Here, rows: impl FnOnce(&mut Ui, &mut Here))
     ui.spacing = spacing;
 }
 
-/// Of a card. What is behind the window shines through it too.
+/// Of a card. It is lighter than the window, so that both can be told apart.
 pub fn ground(ui: &mut Ui, place: Rect) {
-    let color = if ui.ctx.theme.dark { Color::WHITE.fade(0.075) } else { Color::hex(0x2A_1E_5C).fade(0.065) };
+    let (color, line) = if ui.ctx.theme.dark {
+        (Color::WHITE.fade(0.06), Color::WHITE.fade(0.05))
+    } else {
+        (Color::WHITE, Color::hex(0x2A_1E_5C).fade(0.09))
+    };
     ui.painter().fill(place, CORNERS, color);
+    ui.painter().stroke(place, CORNERS, 1.0, line);
 }
 
 /// A name with whatever changes it.

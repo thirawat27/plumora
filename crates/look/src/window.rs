@@ -4,8 +4,8 @@ use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, re
 use plumora_surface::{Area, Deed, Edges, Look, SHADOW};
 use plumora_words::Words;
 
-use crate::parts::{area, panel};
-use crate::theme::GROUND;
+use crate::parts::{area, panel_of};
+use crate::theme::WINDOW;
 
 const CORNERS: f32 = 16.0;
 /// So high is the part at the top by which it can be moved.
@@ -41,11 +41,11 @@ pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOn
     let ground = if fills { whole } else { whole.shrink(SHADOW as f32) };
     let corners = if fills { 0.0 } else { CORNERS };
     let mut wanted = None;
+    let color = ui.ctx.theme.color(&WINDOW);
     if fills {
-        let color = ui.ctx.theme.color(&GROUND);
         ui.painter().fill(ground, 0.0, color);
     } else {
-        panel(ui, ground, corners);
+        panel_of(ui, ground, corners, color);
         wanted = edges(ui, ground);
     }
     // What the content has there comes later, and lies above it.
