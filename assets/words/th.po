@@ -2542,3 +2542,71 @@ msgstr "ปิดหรือเปิดไมโครโฟน"
 
 msgid "Hold it to talk"
 msgstr "กดค้างเพื่อพูด"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "เปิดโฟลเดอร์เดสก์ท็อป"
+
+msgid "New folder"
+msgstr "โฟลเดอร์ใหม่"
+
+msgid "Sort by"
+msgstr "เรียงตาม"
+
+msgid "Kind"
+msgstr "ชนิด"
+
+msgid "Last change"
+msgstr "เวลาที่แก้ไขล่าสุด"
+
+msgid "Undo"
+msgstr "เลิกทำ"
+
+msgid "Redo"
+msgstr "ทำซ้ำ"
+
+msgid "Move to the trash"
+msgstr "ย้ายไปถังขยะ"
+
+msgid "Wallpaper and desktop"
+msgstr "ภาพพื้นหลังและเดสก์ท็อป"
+
+msgid "{count} more"
+msgstr "อีก {count} รายการ"
+
+msgid "Something else has this name already"
+msgstr "มีรายการอื่นใช้ชื่อนี้อยู่แล้ว"
+
+msgid "No file can have this name"
+msgstr "ใช้ชื่อนี้กับไฟล์ไม่ได้"
+
+msgid "There is something else called “{name}” now"
+msgstr "ตอนนี้มีรายการอื่นชื่อ “{name}” อยู่แล้ว"
+
+msgid "You may not change “{name}”"
+msgstr "คุณไม่มีสิทธิ์แก้ไข “{name}”"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "ทำไม่สำเร็จ “{name}” ยังเหมือนเดิม"
+
+msgid "“{name}” could not be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+msgid "Files on the desktop"
+msgstr "ไฟล์บนเดสก์ท็อป"
+
+msgid "Shows what is in the desktop folder"
+msgstr "แสดงสิ่งที่อยู่ในโฟลเดอร์เดสก์ท็อป"
+
+msgid "Clock on the desktop"
+msgstr "นาฬิกาบนเดสก์ท็อป"
+
+msgid "Large, with the date"
+msgstr "ขนาดใหญ่ พร้อมวันที่"
+
+msgid "desktop icons folder show hide"
+msgstr "ไอคอน เดสก์ท็อป โฟลเดอร์ แสดง ซ่อน"
+
+msgid "time date widget wallpaper"
+msgstr "เวลา วันที่ วิดเจ็ต พื้นหลัง"

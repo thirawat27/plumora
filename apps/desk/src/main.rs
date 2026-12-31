@@ -1,6 +1,9 @@
 //! `plumora-desk`, what lies behind all windows.
 
+mod clock;
 mod desk;
+mod icons;
+mod ink;
 mod night;
 
 use std::process::ExitCode;

@@ -1,0 +1,82 @@
+//! What the menus of the desktop have, and what they do.
+
+use plumora_look::words::{Words, to_say};
+use plumora_look::{Before, Choice, Item};
+
+use super::files::Order;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Does {
+    Open,
+    /// The desktop itself, in the program for files.
+    OpenFolder,
+    Copy,
+    Rename,
+    Trash,
+    NewFolder,
+    /// Another menu.
+    Orders,
+    Ground,
+    Sort(Order),
+    Undo,
+    Redo,
+    Settings,
+}
+
+/// Of icons that are chosen.
+pub fn of_icons(words: &Words, can_rename: bool) -> Vec<Item<Does>> {
+    let one = |text, does| Item::choice(words.say(text), does);
+    vec![
+        one(to_say("Open"), Does::Open),
+        one(to_say("Open the folder it is in"), Does::OpenFolder),
+        Item::Line,
+        one(to_say("Copy"), Does::Copy),
+        only_if(one(to_say("Rename"), Does::Rename), can_rename),
+        Item::Line,
+        one(to_say("Move to the trash"), Does::Trash),
+    ]
+}
+
+/// What there is beside the icons.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Ground {
+    pub has_folder: bool,
+    pub can_undo: bool,
+    pub can_redo: bool,
+}
+
+pub fn of_ground(words: &Words, ground: Ground) -> Vec<Item<Does>> {
+    let one = |text, does| Item::choice(words.say(text), does);
+    let mut all = Vec::new();
+    if ground.has_folder {
+        let orders = Choice { opens: true, ..plain(words.say("Sort by"), Does::Orders) };
+        all.extend([one(to_say("New folder"), Does::NewFolder), Item::Choice(orders), Item::Line]);
+        all.push(only_if(one(to_say("Undo"), Does::Undo), ground.can_undo));
+        all.push(only_if(one(to_say("Redo"), Does::Redo), ground.can_redo));
+        all.extend([Item::Line, one(to_say("Open the folder of the desktop"), Does::OpenFolder)]);
+    }
+    all.push(one(to_say("Wallpaper and desktop"), Does::Settings));
+    all
+}
+
+pub fn of_orders(words: &Words) -> Vec<Item<Does>> {
+    let back = Choice { before: Some(Before::Back), ..plain(words.say("Sort by"), Does::Ground) };
+    let mut all = vec![Item::Choice(back), Item::Line];
+    for (text, order) in
+        [(to_say("Name"), Order::Name), (to_say("Kind"), Order::Kind), (to_say("Last change"), Order::Time)]
+    {
+        all.push(Item::choice(words.say(text), Does::Sort(order)));
+    }
+    all
+}
+
+fn plain(text: &str, does: Does) -> Choice<Does> {
+    Choice { text: text.into(), before: None, is_off: false, opens: false, does }
+}
+
+fn only_if(item: Item<Does>, can: bool) -> Item<Does> {
+    match item {
+        Item::Choice(choice) => Item::Choice(Choice { is_off: !can, ..choice }),
+        line @ Item::Line => line,
+    }
+}

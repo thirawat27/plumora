@@ -37,6 +37,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   rules for each program keep them out of your way.
 - **A way out** that loses no work: before you log out, restart or shut down, the windows that are still open are named. Sleep
   and hibernation are there where the computer can do them.
+- **Your files on the wallpaper**: move them on a grid with the mouse or a finger, pull them into other programs, give them
+  other names, and take back what you did. A large clock is there for whoever wants it.
 - **The settings**, with one search for all pages: how the desktop looks, the bar, windows, what makes it easier to
   use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, printers, power, the
   usual programs, programs at the login, notifications, the people of the computer, privacy, the time, the language,

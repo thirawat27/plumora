@@ -2542,3 +2542,71 @@ msgstr "إطفاء الميكروفونات أو تشغيلها"
 
 msgid "Hold it to talk"
 msgstr "اضغط باستمرار للتحدث"
+
+# The files on the desktop
+
+msgid "Open the folder of the desktop"
+msgstr "فتح مجلد سطح المكتب"
+
+msgid "New folder"
+msgstr "مجلد جديد"
+
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+msgid "Kind"
+msgstr "النوع"
+
+msgid "Last change"
+msgstr "آخر تعديل"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Redo"
+msgstr "إعادة"
+
+msgid "Move to the trash"
+msgstr "نقل إلى المهملات"
+
+msgid "Wallpaper and desktop"
+msgstr "الخلفية وسطح المكتب"
+
+msgid "{count} more"
+msgstr "{count} أخرى"
+
+msgid "Something else has this name already"
+msgstr "هناك عنصر آخر بهذا الاسم"
+
+msgid "No file can have this name"
+msgstr "لا يمكن أن يحمل ملف هذا الاسم"
+
+msgid "There is something else called “{name}” now"
+msgstr "هناك الآن عنصر آخر باسم «{name}»"
+
+msgid "You may not change “{name}”"
+msgstr "لا يحق لك تغيير «{name}»"
+
+msgid "“{name}” stays as it is: this did not work"
+msgstr "بقي «{name}» كما هو: لم ينجح ذلك"
+
+msgid "“{name}” could not be opened"
+msgstr "تعذّر فتح «{name}»"
+
+msgid "Files on the desktop"
+msgstr "الملفات على سطح المكتب"
+
+msgid "Shows what is in the desktop folder"
+msgstr "يعرض ما في مجلد سطح المكتب"
+
+msgid "Clock on the desktop"
+msgstr "ساعة على سطح المكتب"
+
+msgid "Large, with the date"
+msgstr "كبيرة، مع التاريخ"
+
+msgid "desktop icons folder show hide"
+msgstr "أيقونات سطح المكتب مجلد إظهار إخفاء"
+
+msgid "time date widget wallpaper"
+msgstr "الوقت التاريخ أداة خلفية"
