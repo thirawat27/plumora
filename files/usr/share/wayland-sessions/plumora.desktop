@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Plumora
+Comment=The Plumora desktop
+Exec=plumora-session
+Type=Application
+DesktopNames=Plumora

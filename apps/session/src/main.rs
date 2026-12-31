@@ -1,0 +1,50 @@
+//! `plumora-session`, which the login screen starts. It starts the window manager, tells the rest of the system where it
+//! is, and ends with it.
+
+mod surroundings;
+mod window_manager;
+
+use std::process::ExitCode;
+
+const HELP: &str = "\
+plumora-session
+
+Starts the desktop Plumora on the console on which it runs. A login screen lists it as Plumora.
+
+  --help      shows this
+  --version   shows the version";
+
+fn main() -> ExitCode {
+    let words: Vec<String> = std::env::args().skip(1).collect();
+    let words: Vec<&str> = words.iter().map(String::as_str).collect();
+    match words.as_slice() {
+        [] => {}
+        ["--help"] => {
+            println!("{HELP}");
+            return ExitCode::SUCCESS;
+        }
+        ["--version"] => {
+            println!("plumora {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        }
+        _ => {
+            eprintln!("{HELP}");
+            return ExitCode::from(2);
+        }
+    }
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("plumora-session: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run() -> Result<(), String> {
+    let manager = window_manager::start()?;
+    surroundings::tell(manager.socket());
+    let ended = manager.wait();
+    surroundings::forget();
+    ended
+}
