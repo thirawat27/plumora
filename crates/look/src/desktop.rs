@@ -24,6 +24,13 @@ pub fn hours(settings: &Settings, words: &Words) -> Hours {
     }
 }
 
+/// What a workspace is called: the name that somebody has given it, or its number.
+pub fn space_name(space: &Space, words: &Words) -> String {
+    let number = space.number.to_string();
+    let is_named = !space.name.is_empty() && space.name != number;
+    if is_named { space.name.clone() } else { words.fill("Workspace {number}", &[("number", &number)]) }
+}
+
 pub struct Desktop {
     /// Nothing when there is no place where a daemon could be.
     follower: Option<Follower>,
@@ -258,5 +265,30 @@ impl Desktop {
     /// Says whether there is a daemon that hears it.
     pub fn act(&mut self, act: Act) -> bool {
         self.follower.as_mut().is_some_and(|follower| follower.act(act))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use plumora_surface::{ScreenId, Space, SpaceId};
+    use plumora_words::{Language, Words};
+
+    use super::space_name;
+
+    #[test]
+    fn a_workspace_is_called_by_its_name_if_it_has_one() {
+        let words = Words::of(Language::from_locale("C"));
+        let of = |name: &str| {
+            let space = Space {
+                id: SpaceId(9),
+                screen: ScreenId::default(),
+                number: 2,
+                name: name.into(),
+                active: false,
+                calls: false,
+            };
+            space_name(&space, &words)
+        };
+        assert_eq!([of("2"), of(""), of("Mail")], ["Workspace 2", "Workspace 2", "Mail"]);
     }
 }

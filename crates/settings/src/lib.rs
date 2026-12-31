@@ -3,6 +3,7 @@
 
 mod bars;
 mod file;
+mod fingers;
 mod kinds;
 mod lines;
 mod lock;
@@ -13,12 +14,15 @@ mod rest;
 mod salvage;
 mod sets;
 mod setting;
+mod spaces;
 mod table;
+mod titles;
 
 pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
+pub use fingers::*;
 pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
-pub use lines::{PANEL, TALK, own_lines, tell_manager};
+pub use lines::{OVERVIEW, PANEL, TALK, own_lines, tell_manager};
 pub use lock::*;
 pub use looks::{pack, unpack};
 pub use manager::*;
@@ -26,7 +30,9 @@ pub use notices::*;
 pub use rest::*;
 pub use sets::{PROGRAM_SETS, ProgramSet, Sets, keep};
 pub use setting::{Named, Setting};
+pub use spaces::*;
 pub use table::*;
+pub use titles::*;
 pub use toml_edit::Value;
 
 #[cfg(test)]

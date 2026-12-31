@@ -1,10 +1,11 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
-use plumora_settings::{Bar, Hides};
-use plumora_surface::{Deed, Edges, Layer, Look, OwnWindow, SHADOW, Screen, Side};
+use plumora_settings::{Bar, Click, DOUBLE_CLICK, Hides, MIDDLE_CLICK, RIGHT_CLICK, Settings};
+use plumora_surface::{Deed, Edges, FrameButton, Layer, Look, OwnWindow, SHADOW, Screen, Side};
 use plumora_words::Words;
 
+use crate::buttons::{BESIDE, BUTTON, Buttons};
 use crate::parts::{area, panel_of};
 use crate::theme::WINDOW;
 
@@ -22,11 +23,6 @@ pub struct Popup {
 const CORNERS: f32 = 16.0;
 /// So high is the part at the top by which it can be moved.
 const TITLE: f32 = 62.0;
-const BUTTON: f32 = 32.0;
-/// Between the buttons and the edge.
-const BESIDE: f32 = 14.0;
-/// How much of the end of the top belongs to the buttons.
-pub const TITLE_BUTTONS: f32 = 3.0 * BUTTON + BESIDE;
 /// How far beside an edge it can be taken, and how long a corner is.
 const REACH: f32 = 6.0;
 const CORNER: f32 = 18.0;
@@ -37,18 +33,53 @@ pub(crate) enum Wanted {
     Deed(Deed),
 }
 
-/// What the buttons are called, from the edge on, and at which end they are.
-pub(crate) struct Names([String; 3], bool);
+/// Its buttons with their names, and what clicks beside them do.
+pub(crate) struct Title {
+    buttons: Buttons,
+    names: Vec<(FrameButton, String)>,
+    double: Option<Deed>,
+    middle: Option<Deed>,
+    right: Option<Deed>,
+}
 
-impl Names {
-    pub(crate) fn new(words: &Words, fills: bool) -> Self {
-        let size = words.say(if fills { "As before" } else { "Maximize" });
-        Self([words.say("Close"), size, words.say("Minimize")].map(str::to_string), words.is_from_right())
+impl Title {
+    pub(crate) fn new(settings: &Settings, words: &Words, fills: bool) -> Self {
+        let buttons = Buttons::of(settings, words);
+        let name = |button| match button {
+            FrameButton::Close => words.say("Close"),
+            FrameButton::Fill if fills => words.say("As before"),
+            FrameButton::Fill => words.say("Maximize"),
+            FrameButton::Hide => words.say("Minimize"),
+        };
+        let deed = |setting| deed_of(settings.get(setting));
+        Self {
+            buttons,
+            names: buttons.all().map(|button| (button, name(button).to_string())).collect(),
+            double: deed(&DOUBLE_CLICK),
+            middle: deed(&MIDDLE_CLICK),
+            right: deed(&RIGHT_CLICK),
+        }
     }
 }
 
-/// Draws the content into the window, and says what somebody wants to do with it.
-pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOnce(&mut Ui)) -> (Look, Option<Wanted>) {
+/// The window manager lets a window do only this with itself, and nothing happens for the rest.
+fn deed_of(click: Click) -> Option<Deed> {
+    match click {
+        Click::Fill => Some(Deed::Fill),
+        Click::Hide => Some(Deed::Hide),
+        Click::Menu => Some(Deed::Menu(0, 0)),
+        Click::Down | Click::Roll | Click::Lower | Click::Nothing => None,
+    }
+}
+
+/// Draws the content into the window, and says what somebody wants to do with it. `is_middle` is whether the middle button
+/// was pressed since the last picture.
+pub(crate) fn framed(
+    ui: &mut Ui,
+    names: &Title,
+    (fills, is_middle): (bool, bool),
+    content: impl FnOnce(&mut Ui),
+) -> (Look, Option<Wanted>) {
     let whole = ui.area();
     let ground = if fills { whole } else { whole.shrink(SHADOW as f32) };
     let corners = if fills { 0.0 } else { CORNERS };
@@ -63,8 +94,20 @@ pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOn
     // What the content has there comes later, and lies above it.
     let id = ui.name("title");
     let title = ui.interact(id, rect(ground.min.x, ground.min.y, ground.width(), TITLE), Sense::Drag);
-    if title.double_clicked {
-        wanted = Some(Wanted::Deed(Deed::Fill));
+    let deed = if title.double_clicked {
+        names.double
+    } else if title.secondary_clicked {
+        names.right
+    } else if is_middle && title.hovered {
+        names.middle
+    } else {
+        None
+    };
+    if let Some(deed) = deed {
+        // The menu opens at the pointer, counted from the corner of the window.
+        let at = title.pointer.unwrap_or(ground.min) - ground.min;
+        let deed = if let Deed::Menu(..) = deed { Deed::Menu(at.x.round() as i32, at.y.round() as i32) } else { deed };
+        wanted = Some(Wanted::Deed(deed));
     } else if title.held && title.delta != vec2(0.0, 0.0) {
         wanted = Some(Wanted::Deed(Deed::Move));
     }
@@ -75,25 +118,25 @@ pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOn
     (Look { input: Some(vec![area(input)]), blurred: Vec::new() }, wanted)
 }
 
-fn buttons(ui: &mut Ui, ground: Rect, Names(names, is_mirrored): &Names) -> Option<Wanted> {
-    let all = [
-        (Icon::Close, Wanted::Close),
-        (Icon::Maximize, Wanted::Deed(Deed::Fill)),
-        (Icon::Minus, Wanted::Deed(Deed::Hide)),
-    ];
+fn buttons(ui: &mut Ui, ground: Rect, title: &Title) -> Option<Wanted> {
     let mut wanted = None;
-    for (number, ((icon, wants), name)) in all.into_iter().zip(names).enumerate() {
+    for (number, (button, name)) in title.names.iter().enumerate() {
+        let (icon, wants) = match button {
+            FrameButton::Close => (Icon::Close, Wanted::Close),
+            FrameButton::Fill => (Icon::Maximize, Wanted::Deed(Deed::Fill)),
+            FrameButton::Hide => (Icon::Minus, Wanted::Deed(Deed::Hide)),
+        };
         let away = BESIDE + number as f32 * BUTTON;
-        let left = if *is_mirrored { ground.min.x + away } else { ground.max.x - away - BUTTON };
+        let left = if title.buttons.is_left { ground.min.x + away } else { ground.max.x - away - BUTTON };
         let place = rect(left, ground.min.y + 15.0, BUTTON, BUTTON);
         let id: Id = ui.name(("button", number));
         let response = ui.interact(id, place, Sense::Click);
         let light = ui.ctx.animate(id.with("light"), f32::from(u8::from(response.hovered)), alovira::Motion::SMOOTH);
-        let is_close = number == 0;
+        let is_close = *button == FrameButton::Close;
         let color = if is_close { Color::hex(0xE0_44_4F) } else { ui.surface.fill() };
         ui.painter().fill(place.shrink(1.0), Corners::Capsule, color.fade(light));
         let ink = if is_close { ui.surface.text().lerp(Color::WHITE, light) } else { ui.surface.text() };
-        ui.painter().icon(place.center(), if number == 1 { 15.0 } else { 18.0 }, icon, ink);
+        ui.painter().icon(place.center(), if *button == FrameButton::Fill { 15.0 } else { 18.0 }, icon, ink);
         ui.focusable(&response);
         ui.focus_ring(id, place, 0.5 * BUTTON);
         if response.tooltip(ui, name).clicked {

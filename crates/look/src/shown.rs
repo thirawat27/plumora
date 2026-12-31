@@ -24,6 +24,8 @@ pub(crate) struct Shown {
     pub(crate) view: Option<View>,
     /// Its picture is old.
     pub(crate) stale: bool,
+    /// Whether the middle button was pressed since its last picture.
+    pub(crate) middle: bool,
     /// The window manager has not said yet that the last picture is seen.
     pub(crate) waits: bool,
     /// When it has to be drawn again although nothing happens.
@@ -38,7 +40,18 @@ pub(crate) struct Shown {
 
 impl Shown {
     pub(crate) fn new(of: Of, id: LayerId) -> Self {
-        Self { of, id, view: None, stale: false, waits: false, due: None, moves: None, sent: None, traced: None }
+        Self {
+            of,
+            id,
+            view: None,
+            stale: false,
+            middle: false,
+            waits: false,
+            due: None,
+            moves: None,
+            sent: None,
+            traced: None,
+        }
     }
 
     pub(crate) fn name(&self) -> &'static str {

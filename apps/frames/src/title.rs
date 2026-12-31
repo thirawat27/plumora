@@ -5,7 +5,7 @@ use std::ops::Range;
 use alovira::{Color, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_look::settings::Accent;
 use plumora_look::surface::{FrameButton, FrameStyle};
-use plumora_look::{Icon, TitleColors, layout, show_icon, title_colors};
+use plumora_look::{Buttons, Icon, TitleColors, layout, show_icon, title_colors};
 
 pub const HEIGHT: u32 = 36;
 /// At both ends.
@@ -16,10 +16,32 @@ const BETWEEN: u32 = 2;
 const ROUND: f32 = 8.0;
 pub const ICON: f32 = 21.0;
 
-/// The pieces at the ends of the window: the icon, and the buttons.
-pub const LEFT: u32 = PADDING + BUTTON + BETWEEN;
-pub const RIGHT: u32 = 3 * (BUTTON + BETWEEN) + PADDING;
+/// All that there can be.
 pub const BUTTONS: [FrameButton; 3] = [FrameButton::Hide, FrameButton::Fill, FrameButton::Close];
+
+/// How wide the pieces at both ends of the window are. One has the buttons, and the icon is always on the left.
+pub struct Ends {
+    pub left: u32,
+    pub right: u32,
+}
+
+impl Ends {
+    /// Every tab has its own picture, and so the window has none.
+    pub fn of(buttons: Buttons, has_tabs: bool) -> Self {
+        let wide = buttons_width(buttons) + PADDING;
+        let icon = if has_tabs { 0 } else { BUTTON + BETWEEN };
+        if buttons.is_left {
+            Self { left: wide + icon, right: PADDING }
+        } else {
+            Self { left: PADDING + icon, right: wide }
+        }
+    }
+}
+
+/// Beside each other, and without the room at the end of the window.
+fn buttons_width(buttons: Buttons) -> u32 {
+    u32::try_from(buttons.all().count()).unwrap_or_default() * (BUTTON + BETWEEN)
+}
 
 pub const NAME: TextStyle = TextStyle::new(13.0).max_lines(1);
 
@@ -41,6 +63,7 @@ pub struct Title {
     pub icon: Icon,
     pub dark: bool,
     pub accent: Accent,
+    pub buttons: Buttons,
     pub active: bool,
     pub filled: bool,
     pub calls: bool,
@@ -66,9 +89,9 @@ pub const TAB_ICON: f32 = 16.0;
 /// Beside the tabs there is always a place to hold the whole window.
 const HOLD: u32 = 36;
 
-/// How wide so many tabs are together, on a title as wide as this.
-pub fn tabs_width(count: usize, width: u32) -> u32 {
-    width.saturating_sub(PADDING + HOLD + RIGHT).min(TAB * u32::try_from(count).unwrap_or(u32::MAX))
+/// How wide so many tabs are together, on a title as wide as this with such ends.
+pub fn tabs_width(count: usize, width: u32, ends: u32) -> u32 {
+    width.saturating_sub(HOLD + ends).min(TAB * u32::try_from(count).unwrap_or(u32::MAX))
 }
 
 /// Of the dot on the picture of a window that calls.
@@ -103,29 +126,36 @@ pub fn lights(pointed: Option<(FrameButton, bool)>) -> [f32; BUTTONS.len()] {
 }
 
 impl Title {
-    /// The piece at the left end. Every tab has its own picture.
-    pub fn left(&self) -> u32 {
-        if self.tabs.is_empty() { LEFT } else { PADDING }
+    fn left(&self) -> u32 {
+        Ends::of(self.buttons, !self.tabs.is_empty()).left
+    }
+
+    /// The buttons that are there from the left to the right, and where each of them begins.
+    fn buttons(&self) -> Vec<(FrameButton, u32)> {
+        let mut all: Vec<FrameButton> = self.buttons.all().collect();
+        if !self.buttons.is_left {
+            all.reverse();
+        }
+        let begin = if self.buttons.is_left { PADDING } else { self.left() + self.name_width };
+        all.into_iter().zip((0..).map(|at| begin + at * (BUTTON + BETWEEN))).collect()
     }
 
     /// Where the buttons can be hit. The gaps belong to them, and so does the end of the window.
-    pub fn buttons(&self) -> [(FrameButton, Range<u32>); BUTTONS.len()] {
-        let begin = self.left() + self.name_width;
-        let mut left = begin;
-        BUTTONS.map(|button| {
-            let end = if button == FrameButton::Close { begin + RIGHT } else { left + BUTTON + BETWEEN };
-            let place = left..end;
-            left = end;
-            (button, place)
-        })
+    pub fn button_places(&self) -> Vec<(FrameButton, Range<u32>)> {
+        let place = |(button, left): (FrameButton, u32)| {
+            let is_last = button == FrameButton::Close;
+            let begin = if is_last && self.buttons.is_left { 0 } else { left };
+            let end = left + BUTTON + BETWEEN + if is_last && !self.buttons.is_left { PADDING } else { 0 };
+            (button, begin..end)
+        };
+        self.buttons().into_iter().map(place).collect()
     }
 
     /// Where the tabs can be hit. All of them are as wide as each other.
     pub fn tab_places(&self) -> Vec<Range<u32>> {
         let count = u32::try_from(self.tabs.len()).unwrap_or(u32::MAX);
-        (0..count)
-            .map(|at| PADDING + self.name_width * at / count..PADDING + self.name_width * (at + 1) / count)
-            .collect()
+        let begin = |at: u32| self.left() + self.name_width * at / count;
+        (0..count).map(|at| begin(at)..begin(at + 1)).collect()
     }
 
     fn show_tabs(&self, ui: &mut Ui) {
@@ -162,17 +192,18 @@ impl Title {
         let color = if self.active || self.calls { colors.text } else { colors.quiet };
         let middle = HEIGHT as f32 / 2.0;
         if self.tabs.is_empty() {
-            let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
+            let left = self.left();
+            let icon = vec2((left - BETWEEN - BUTTON / 2) as f32, middle);
             show_program(ui, icon, ICON, &self.icon, self.calls, &colors);
             let name = layout(ui, &self.name, &NAME, Some(self.name_width as f32));
-            ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
+            ui.painter().text(vec2(left as f32, (middle - name.size.y / 2.0).round()), &name, color);
         } else {
             self.show_tabs(ui);
         }
 
-        let mut left = (self.left() + self.name_width) as f32;
-        for (button, light) in BUTTONS.into_iter().zip(self.lights) {
-            let place = rect(left, middle - BUTTON_HEIGHT / 2.0, BUTTON as f32, BUTTON_HEIGHT);
+        for (button, left) in self.buttons() {
+            let light = BUTTONS.iter().zip(self.lights).find(|(it, _)| **it == button).map_or(0.0, |(_, light)| light);
+            let place = rect(left as f32, middle - BUTTON_HEIGHT / 2.0, BUTTON as f32, BUTTON_HEIGHT);
             let (ground, sign) = match button {
                 FrameButton::Close => {
                     let held = (light - POINTED).max(0.0);
@@ -183,7 +214,6 @@ impl Title {
             };
             ui.painter().fill(place, ROUND, ground);
             self.show_sign(ui, button, place, sign);
-            left += (BUTTON + BETWEEN) as f32;
         }
     }
 
@@ -220,10 +250,12 @@ impl Title {
 
 #[cfg(test)]
 mod tests {
-    use super::{LEFT, PADDING, RIGHT, Tab, Title, lights, style, tabs_width};
+    use super::{Ends, PADDING, Tab, Title, lights, style, tabs_width};
     use plumora_look::settings::Accent;
     use plumora_look::surface::FrameButton;
-    use plumora_look::{Icon, PROGRAM};
+    use plumora_look::{Buttons, Icon, PROGRAM};
+
+    const ALL: Buttons = Buttons { is_left: false, hides: true, fills: true };
 
     fn title() -> Title {
         Title {
@@ -235,6 +267,7 @@ mod tests {
             icon: Icon::Drawing(PROGRAM),
             dark: false,
             accent: Accent::Purple,
+            buttons: ALL,
             active: true,
             filled: false,
             calls: false,
@@ -249,14 +282,29 @@ mod tests {
         let tab = Tab { name: "name".to_string(), icon: Icon::Drawing(PROGRAM), calls: false };
         let title = Title { name_width: 100, tabs: vec![tab; 3], ..title() };
         assert_eq!(title.tab_places(), [PADDING..41, 41..74, 74..PADDING + 100]);
-        assert_eq!((tabs_width(2, 1000), tabs_width(9, 1000), tabs_width(2, 50)), (440, 852, 0));
+        let Ends { left, right } = Ends::of(ALL, true);
+        let wide = |count, width| tabs_width(count, width, left + right);
+        assert_eq!((wide(2, 1000), wide(9, 1000), wide(2, 50)), (440, 852, 0));
     }
 
     #[test]
     fn the_buttons_leave_no_gap() {
-        let [hide, fill, close] = title().buttons().map(|(_, place)| place);
-        assert_eq!((hide.start, close.end), (LEFT + 50, LEFT + 50 + RIGHT));
+        let Ends { left, right } = Ends::of(ALL, false);
+        let places: Vec<_> = title().button_places().into_iter().map(|(_, place)| place).collect();
+        let [hide, fill, close] = &places[..] else { panic!("{places:?}") };
+        assert_eq!((hide.start, close.end), (left + 50, left + 50 + right));
         assert_eq!((hide.end, fill.end), (fill.start, close.start));
+    }
+
+    #[test]
+    fn the_buttons_can_be_at_the_other_end_and_fewer() {
+        let buttons = Buttons { is_left: true, hides: true, fills: false };
+        let title = Title { buttons, ..title() };
+        let end = Ends::of(buttons, false);
+        assert_eq!(title.button_places(), [(FrameButton::Close, 0..PADDING + 32), (FrameButton::Hide, 40..72)]);
+        assert_eq!((end.left, end.right), (72 + 32, PADDING));
+        let right = Title { buttons: Buttons { hides: false, fills: false, ..ALL }, ..title };
+        assert_eq!(right.button_places(), [(FrameButton::Close, 40 + 50..40 + 50 + 32 + PADDING)]);
     }
 
     #[test]

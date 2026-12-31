@@ -11,7 +11,7 @@ use plumora_base::complain;
 use plumora_look::link::Frame;
 use plumora_look::settings::{ACCENT, DARK, FONT};
 use plumora_look::surface::{FrameEvent, Frames};
-use plumora_look::{Canvas, Desktop, theme};
+use plumora_look::{Buttons, Canvas, Desktop, theme};
 use shown::Shown;
 
 /// Between two pictures of a button that lights up.
@@ -32,8 +32,11 @@ fn run() -> Result<(), String> {
     let said = |error: plumora_look::surface::Error| error.to_string();
     let mut frames = Frames::connect().map_err(said)?;
     let mut desktop = Desktop::new(&[]);
-    let look = |desktop: &Desktop| (desktop.settings.get(&DARK), desktop.settings.get(&ACCENT));
     let font = |desktop: &Desktop| desktop.settings.get(&FONT);
+    let look = |desktop: &Desktop| {
+        let settings = &desktop.settings;
+        (settings.get(&DARK), settings.get(&ACCENT), Buttons::of(settings, &desktop.words))
+    };
     let mut style = look(&desktop);
     let mut letters = font(&desktop);
     // The first title is drawn as fast as the others.

@@ -8,17 +8,17 @@ use alovira::context::{Command, Repaint};
 use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
 use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, SIMPLE, STILL, Simple};
-use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look};
+use plumora_surface::{Area, Button, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, PointerEvent};
 
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
-use crate::inputs::{pointed, pressed, shape_of, touched, written};
+use crate::inputs::{asked, pointed, pressed, shape_of, touched, written};
 use crate::late::Lateness;
 use crate::parts::area;
 use crate::program::{Ask, Program};
 use crate::shown::{Of, Shown, enlarged};
 use crate::theme::theme;
-use crate::window::{Names, Popup, Wanted, beside_bars, fitting, framed};
+use crate::window::{Popup, Title, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
@@ -301,6 +301,13 @@ impl Stage {
             Event::Pointer(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
                     let zoom = self.all[place].zoom(program, &self.desktop);
+                    if told == (PointerEvent::Button { button: Button::Middle, down: true }) {
+                        (self.all[place].middle, self.all[place].stale) = (true, true);
+                    }
+                    if let Some(what) = asked(told, &self.desktop.settings) {
+                        program.ask_for(what, &mut self.desktop);
+                        self.make_stale();
+                    }
                     self.all[place].feed(pointed(told, zoom));
                 }
             }
@@ -386,9 +393,10 @@ impl Stage {
                         Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
                         Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
                         Of::Window(_) => {
-                            let names = Names::new(&self.desktop.words, fills);
-                            let (look, new) =
-                                framed(ui, &names, fills, |ui| program.draw_window(ui, &mut self.desktop));
+                            let title = Title::new(&self.desktop.settings, &self.desktop.words, fills);
+                            let is_middle = std::mem::take(&mut shown.middle);
+                            let content = |ui: &mut alovira::Ui<'_>| program.draw_window(ui, &mut self.desktop);
+                            let (look, new) = framed(ui, &title, (fills, is_middle), content);
                             wanted.set(new.or(wanted.get()));
                             look
                         }

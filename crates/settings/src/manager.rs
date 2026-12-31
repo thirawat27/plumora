@@ -18,32 +18,37 @@ pub static FOLLOW: Setting<Switch> = Setting { name: "windows.follow", kind: Swi
 /// Whether that window comes to the front as well.
 pub static RAISE: Setting<Switch> = Setting { name: "windows.raise", kind: Switch(false) };
 
-/// How many workspaces there are from the beginning.
-pub static SPACES: Setting<Number> = Setting { name: "windows.spaces", kind: Number { usual: 4, least: 1, most: 12 } };
-
-/// What the pointer does that rests in a corner of the screen.
+/// What a corner of the screen does when the pointer rests in it, or a touchpad when fingers swipe over it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Corner {
+pub enum Does {
     Nothing,
     Desktop,
     Next,
     Previous,
     /// All windows and workspaces small.
     Overview,
+    /// Closes the overview.
+    Leave,
+    /// The windows of the workspace lie side by side, and the next time in another way.
+    Arrange,
+    Fill,
+    Start,
 }
 
-const CORNER: Choice<Corner> = Choice(&[
-    ("nothing", Corner::Nothing),
-    ("desktop", Corner::Desktop),
-    ("next", Corner::Next),
-    ("previous", Corner::Previous),
-    ("overview", Corner::Overview),
+const CORNER: Choice<Does> = Choice(&[
+    ("nothing", Does::Nothing),
+    ("desktop", Does::Desktop),
+    ("next", Does::Next),
+    ("previous", Does::Previous),
+    ("overview", Does::Overview),
+    ("arrange", Does::Arrange),
+    ("start", Does::Start),
 ]);
 
-pub static TOP_LEFT: Setting<Choice<Corner>> = Setting { name: "windows.top_left", kind: CORNER };
-pub static TOP_RIGHT: Setting<Choice<Corner>> = Setting { name: "windows.top_right", kind: CORNER };
-pub static BOTTOM_LEFT: Setting<Choice<Corner>> = Setting { name: "windows.bottom_left", kind: CORNER };
-pub static BOTTOM_RIGHT: Setting<Choice<Corner>> = Setting { name: "windows.bottom_right", kind: CORNER };
+pub static TOP_LEFT: Setting<Choice<Does>> = Setting { name: "windows.top_left", kind: CORNER };
+pub static TOP_RIGHT: Setting<Choice<Does>> = Setting { name: "windows.top_right", kind: CORNER };
+pub static BOTTOM_LEFT: Setting<Choice<Does>> = Setting { name: "windows.bottom_left", kind: CORNER };
+pub static BOTTOM_RIGHT: Setting<Choice<Does>> = Setting { name: "windows.bottom_right", kind: CORNER };
 
 /// The names of XKB, such as `us` or `us(dvorak)`. None is that of the system.
 pub static LAYOUTS: Setting<Names> = Setting { name: "keyboard.layouts", kind: Names(&[]) };
@@ -90,6 +95,30 @@ pub static MOUSE_LEFT_HANDED: Setting<Switch> = Setting { name: "mouse.left_hand
 pub static MOUSE_SCROLL: Setting<Number> = Setting { name: "mouse.scroll", kind: SCROLL };
 pub static MOUSE_MIDDLE: Setting<Switch> = Setting { name: "mouse.middle", kind: Switch(false) };
 
+/// The button that scrolls while somebody holds it and moves the mouse, for those without a wheel.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Button {
+    No,
+    Middle,
+    Right,
+    Back,
+    Forward,
+}
+
+pub static MOUSE_BUTTON: Setting<Choice<Button>> = Setting {
+    name: "mouse.scroll_button",
+    kind: Choice(&[
+        ("no", Button::No),
+        ("middle", Button::Middle),
+        ("right", Button::Right),
+        ("back", Button::Back),
+        ("forward", Button::Forward),
+    ]),
+};
+
+/// Whether it is pressed once and once more, and not held.
+pub static MOUSE_BUTTON_LOCK: Setting<Switch> = Setting { name: "mouse.scroll_lock", kind: Switch(false) };
+
 pub static TOUCHPAD_SPEED: Setting<Number> = Setting { name: "touchpad.speed", kind: SPEED };
 pub static TOUCHPAD_NATURAL: Setting<Switch> = Setting { name: "touchpad.natural", kind: Switch(true) };
 pub static TOUCHPAD_LEFT_HANDED: Setting<Switch> = Setting { name: "touchpad.left_handed", kind: Switch(false) };
@@ -111,6 +140,9 @@ pub static KEEP_LAYOUT: Setting<Switch> = Setting { name: "keyboard.by_window", 
 /// Whether Shift, Ctrl, Alt and Super count for the next key when they are tapped.
 pub static STICKY: Setting<Switch> = Setting { name: "keyboard.one_by_one", kind: Switch(false) };
 
+/// Whether five taps of Shift switch that on and off.
+pub static STICKY_SHIFT: Setting<Switch> = Setting { name: "keyboard.five_shifts", kind: Switch(false) };
+
 /// For how many milliseconds a key has to be held until it counts.
 pub static SLOW: Setting<Number> = Setting { name: "keyboard.slow", kind: Number { usual: 0, least: 0, most: 2000 } };
 
@@ -121,6 +153,10 @@ pub static BOUNCE: Setting<Number> =
 /// Whether the numbers at the right side move the pointer.
 pub static MOUSE_KEYS: Setting<Switch> = Setting { name: "keyboard.pointer", kind: Switch(false) };
 
+/// How many points in a second it goes then, once a key is held for a second.
+pub static MOUSE_KEYS_SPEED: Setting<Number> =
+    Setting { name: "keyboard.pointer_speed", kind: Number { usual: 600, least: 50, most: 3000 } };
+
 /// After how many milliseconds a pointer that rests clicks. 0 is never.
 pub static REST_CLICK: Setting<Number> =
     Setting { name: "mouse.rest_click", kind: Number { usual: 0, least: 0, most: 5000 } };
@@ -130,6 +166,10 @@ pub static MIDDLE_PASTE: Setting<Switch> = Setting { name: "mouse.paste", kind: 
 
 /// Whether the pointer is hidden while somebody types.
 pub static HIDE_POINTER: Setting<Switch> = Setting { name: "pointer.hide_typing", kind: Switch(false) };
+
+/// After how many seconds it is hidden when nobody moves it. 0 is never.
+pub static HIDE_AFTER: Setting<Number> =
+    Setting { name: "pointer.hide_after", kind: Number { usual: 0, least: 0, most: 60 } };
 
 /// Whether a program opens its window again where it was the last time.
 pub static REMEMBER: Setting<Switch> = Setting { name: "windows.remember", kind: Switch(false) };

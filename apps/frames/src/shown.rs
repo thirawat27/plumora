@@ -4,9 +4,9 @@ use std::time::Instant;
 
 use plumora_look::settings::Accent;
 use plumora_look::surface::{FrameId, FrameTab, Frames, TitlePicture};
-use plumora_look::{Canvas, Programs};
+use plumora_look::{Buttons, Canvas, Programs};
 
-use crate::title::{self, BUTTONS, ICON, LEFT, RIGHT, TAB_ICON, Tab, Title};
+use crate::title::{self, BUTTONS, Ends, ICON, TAB_ICON, Tab, Title};
 
 pub struct Shown {
     pub id: FrameId,
@@ -32,7 +32,7 @@ impl Shown {
         frames: &mut Frames,
         canvas: &mut Canvas,
         programs: &Programs,
-        (dark, accent): (bool, Accent),
+        (dark, accent, buttons): (bool, Accent, Buttons),
         now: Instant,
     ) -> Result<bool, String> {
         let Some(frame) = frames.frame(self.id) else { return Ok(false) };
@@ -43,10 +43,11 @@ impl Shown {
         for (light, wanted) in self.lights.iter_mut().zip(title::lights(frame.pointed)) {
             *light = nearer(*light, wanted, since);
         }
+        let Ends { left, right } = Ends::of(buttons, !frame.tabs.is_empty());
         let name_width = if frame.tabs.is_empty() {
-            frame.width.saturating_sub(LEFT + RIGHT).min(canvas.width_of(&frame.title, &title::NAME).ceil() as u32)
+            frame.width.saturating_sub(left + right).min(canvas.width_of(&frame.title, &title::NAME).ceil() as u32)
         } else {
-            title::tabs_width(frame.tabs.len(), frame.width)
+            title::tabs_width(frame.tabs.len(), frame.width, left + right)
         };
         let icon = |program: &str, size: f32| programs.icon_of_window(program, (size * frame.scale).round() as u32);
         let tab =
@@ -60,6 +61,7 @@ impl Shown {
             icon: icon(&frame.program, ICON),
             dark,
             accent,
+            buttons,
             active: frame.active,
             filled: frame.filled,
             calls: frame.calls,
@@ -70,15 +72,15 @@ impl Shown {
         if self.title.as_ref() == Some(&title) {
             return Ok(false);
         }
-        let size = (title.left() + title.name_width + RIGHT, title::HEIGHT);
+        let size = (left + title.name_width + right, title::HEIGHT);
         let image = canvas.draw(size, title.scale, |ui| title.show(ui)).ok_or("the graphics card has failed")?;
         let picture = TitlePicture {
             pixels: &image.pixels,
             size: image.size,
-            left: title.left(),
+            left,
             name: title.name_width,
-            right: RIGHT,
-            buttons: &title.buttons(),
+            right,
+            buttons: &title.button_places(),
             tabs: &title.tab_places(),
         };
         frames.show(self.id, &picture).map_err(|error| error.to_string())?;

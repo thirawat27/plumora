@@ -8,7 +8,7 @@ use alovira::{Rect, Segmented, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use plumora_busy::{Look, Watch};
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Program, TITLE_BUTTONS, around, follow_arrows, layout};
+use plumora_look::{Buttons, Desktop, Program, around, follow_arrows, layout};
 
 use crate::ending::Ending;
 use crate::gauges::{self, Gauges};
@@ -59,9 +59,11 @@ impl Program for Tasks {
         };
         let (start, end) = (AROUND, whole.width() - AROUND);
         let title = desktop.words.say(TITLE);
-        let room = whole.width() - AROUND - TITLE_BUTTONS;
+        let (left, right) = Buttons::of(&desktop.settings, &desktop.words).room();
+        let begin = start.max(if is_mirrored { right } else { left } + GAP);
+        let room = whole.width() - AROUND - left - right;
         let title = layout(ui, title, &TextStyle::new(21.0).weight(Weight::Bold).max_lines(1), Some(room));
-        let at = part(start, start + title.size.x, whole.min.y + 18.0, whole.min.y + TOP);
+        let at = part(begin, begin + title.size.x, whole.min.y + 18.0, whole.min.y + TOP);
         let ink = ui.surface.text();
         ui.painter().text(at.min, &title, ink);
         let mut top = whole.min.y + TOP;

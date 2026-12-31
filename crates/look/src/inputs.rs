@@ -2,7 +2,8 @@
 
 use alovira::input::{self, Event as Input, Modifiers, Touch};
 use alovira::{Cursor, Vec2, vec2};
-use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent, Shape, TouchEvent, Written};
+use plumora_settings::{Does, SWIPES, Settings};
+use plumora_surface::{Button, Held, Key, KeyEvent, PointerEvent, Shape, TouchEvent, Way, Written};
 
 pub(crate) fn pressed(told: KeyEvent) -> impl Iterator<Item = Input> {
     let (first, second) = match told {
@@ -25,7 +26,7 @@ pub(crate) fn pointed(told: PointerEvent, zoom: f32) -> Option<Input> {
         PointerEvent::Button { button: Button::Left, down: true } => Input::PointerDown,
         PointerEvent::Button { button: Button::Left, down: false } => Input::PointerUp,
         PointerEvent::Button { button: Button::Right, down: true } => Input::SecondaryClick,
-        PointerEvent::Button { .. } => return None,
+        PointerEvent::Button { .. } | PointerEvent::Swiped { .. } => return None,
         // Wayland tells how far the finger or the wheel goes, and Alovira wants to know where the page goes.
         PointerEvent::Scrolled(right, down) => Input::Scroll(vec2(-right, -down)),
     })
@@ -47,6 +48,24 @@ pub(crate) fn written(told: Written) -> impl Iterator<Item = Input> {
     let Written { text, composing, caret } = told;
     let text = (!text.is_empty()).then_some(Input::Text(text));
     text.into_iter().chain([Input::Compose(composing, caret)])
+}
+
+/// What fingers ask for that swipe over a layer, in the words of the window manager. It leaves them to a layer that has the
+/// keyboard, such as the overview.
+pub(crate) fn asked(told: PointerEvent, settings: &Settings) -> Option<&'static str> {
+    let PointerEvent::Swiped { fingers, way } = told else { return None };
+    let all = SWIPES.get(usize::try_from(fingers).ok()?.checked_sub(3)?)?;
+    let setting = match way {
+        Way::Left => &all[0],
+        Way::Right => &all[1],
+        Way::Up => &all[2],
+        Way::Down => &all[3],
+    };
+    match settings.get(setting) {
+        Does::Overview => Some("overview open"),
+        Does::Leave => Some("overview close"),
+        _ => None,
+    }
 }
 
 /// The same key for Alovira. It has none for those that write nothing.
@@ -87,9 +106,10 @@ pub(crate) fn shape_of(cursor: Cursor) -> Shape {
 mod tests {
     use alovira::input::{Event, Input, Touch};
     use alovira::vec2;
-    use plumora_surface::{TouchEvent, Written};
+    use plumora_settings::Settings;
+    use plumora_surface::{PointerEvent, TouchEvent, Way, Written};
 
-    use super::{touched, written};
+    use super::{asked, touched, written};
 
     #[test]
     fn a_finger_is_lifted_where_it_was() {
@@ -107,5 +127,16 @@ mod tests {
         let wanted = [Event::Text("日本".into()), Event::Compose("ご".into(), Some(3))];
         assert_eq!(written(told).collect::<Vec<_>>(), wanted);
         assert_eq!(written(Written::default()).collect::<Vec<_>>(), [Event::Compose(String::new(), None)]);
+    }
+
+    #[test]
+    fn fingers_ask_for_what_somebody_has_chosen() {
+        let mut settings = Settings::default();
+        let down = |fingers| PointerEvent::Swiped { fingers, way: Way::Down };
+        assert_eq!(asked(down(3), &settings), Some("overview close"));
+        assert_eq!([2, 4, 5].map(|fingers| asked(down(fingers), &settings)), [None; 3]);
+        settings.set_typed("touchpad.three_down", "desktop").unwrap();
+        settings.set_typed("touchpad.four_down", "leave").unwrap();
+        assert_eq!([3, 4].map(|fingers| asked(down(fingers), &settings)), [None, Some("overview close")]);
     }
 }

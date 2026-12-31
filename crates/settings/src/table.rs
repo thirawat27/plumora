@@ -1,6 +1,7 @@
 //! Every setting there is. One comes here together with what it changes, not before.
 
 use crate::bars::Bars;
+use crate::fingers::*;
 use crate::kinds::{Choice, Names, Number, Switch, Text};
 use crate::lock::*;
 use crate::manager::*;
@@ -8,6 +9,8 @@ use crate::notices::*;
 use crate::rest::*;
 use crate::sets::PROGRAM_SETS;
 use crate::setting::{Named, Setting};
+use crate::spaces::*;
+use crate::titles::*;
 
 /// Light or dark.
 pub static DARK: Setting<Switch> = Setting { name: "look.dark", kind: Switch(false) };
@@ -175,7 +178,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 94] = [
+pub static ALL: [&dyn Named; 125] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -207,7 +210,17 @@ pub static ALL: [&dyn Named; 94] = [
     &SHADOWS,
     &FOLLOW,
     &RAISE,
+    &PLACE,
+    &DOUBLE_CLICK,
+    &MIDDLE_CLICK,
+    &RIGHT_CLICK,
+    &WHEEL_ROLLS,
+    &BUTTONS,
+    &HIDE_BUTTON,
+    &FILL_BUTTON,
+    &OWN_SPACES,
     &SPACES,
+    &SPACE_NAMES,
     &TOP_LEFT,
     &TOP_RIGHT,
     &BOTTOM_LEFT,
@@ -257,6 +270,27 @@ pub static ALL: [&dyn Named; 94] = [
     &TOUCHPAD_TAP,
     &TOUCHPAD_DRAG,
     &TOUCHPAD_TYPING,
+    &MOUSE_BUTTON,
+    &MOUSE_BUTTON_LOCK,
+    &TOUCHPAD_SCROLLS,
+    &TOUCHPAD_CLICK,
+    &TOUCHPAD_ORDER,
+    &TOUCHPAD_LOCK,
+    &TOUCHPAD_FINGERS,
+    &TOUCHPAD_REST,
+    &TOUCHPAD_EVEN,
+    &PENS,
+    &STICKY_SHIFT,
+    &MOUSE_KEYS_SPEED,
+    &HIDE_AFTER,
+    &SWIPES[0][0],
+    &SWIPES[0][1],
+    &SWIPES[0][2],
+    &SWIPES[0][3],
+    &SWIPES[1][0],
+    &SWIPES[1][1],
+    &SWIPES[1][2],
+    &SWIPES[1][3],
     &POINTER_SIZE,
     &POINTER_THEME,
     &KEEP_LAYOUT,

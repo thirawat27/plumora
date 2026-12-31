@@ -3,7 +3,7 @@
 use alovira::{Rect, Scroll, Ui, vec2};
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::surface::OwnWindow;
-use plumora_look::{Desktop, Program, TITLE_BUTTONS};
+use plumora_look::{Buttons, Desktop, Program};
 
 use crate::here::{Computer, Here};
 use crate::pages::{PAGES, called};
@@ -15,6 +15,8 @@ const SIDE: f32 = 208.0;
 const AROUND: f32 = 20.0;
 /// Between the list and the line beside it, and between that and the page.
 const BESIDE: f32 = 14.0;
+/// How far below its buttons the list begins, if they are above it.
+const BELOW: f32 = 54.0;
 const PAGE: f32 = 18.0;
 /// Where a page begins, below its title.
 const TOP: f32 = 70.0;
@@ -92,10 +94,12 @@ impl Program for Control {
             Rect::from_min_max(vec2(left, whole.min.y + top), vec2(right, whole.max.y - bottom))
         };
         let line = AROUND + SIDE + BESIDE;
+        let room = Buttons::of(&desktop.settings, &desktop.words).room();
+        let (start, end) = if is_mirrored { (room.1, room.0) } else { room };
         let color = ui.surface.separator();
         ui.painter().fill(part(line, line + 1.0, AROUND, AROUND), 0.0, color);
         let name = ui.name("side");
-        let side = part(AROUND, AROUND + SIDE, AROUND, 8.0);
+        let side = part(AROUND, AROUND + SIDE, if start > 0.0 { BELOW } else { AROUND }, 8.0);
         let chosen = ui.at(name, side, |ui| side::show(ui, &mut self.side, self.page, desktop)).inner;
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
@@ -109,7 +113,7 @@ impl Program for Control {
         let mut here = Here { desktop, computer, mark: *mark, is_mirrored, is_first: true };
         let title = here.say(page_of.title);
         let name = ui.name("title");
-        ui.at(name, part(from, whole.width() - TITLE_BUTTONS, 16.0, 0.0), |ui| here.title(ui, &title));
+        ui.at(name, part(from, whole.width() - end, 16.0, 0.0), |ui| here.title(ui, &title));
         let name = ui.name(("page", *open));
         ui.at(name, part(from, from + wide, TOP, 0.0), |ui| {
             Scroll::vertical().show(ui, |ui| {

@@ -37,7 +37,7 @@ pub trait Program {
         None
     }
 
-    /// Draws what is in it, in all of its area. At the end of its top lie its [buttons](crate::TITLE_BUTTONS).
+    /// Draws what is in it, in all of its area. At its top lie its [buttons](crate::Buttons).
     fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) {}
 
     /// Whether somebody is to press the keys for something now. Then none of them does anything else.

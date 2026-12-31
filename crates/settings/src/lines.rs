@@ -4,14 +4,18 @@ use std::path::{Path, PathBuf};
 use std::{env, fs, io};
 
 use crate::file::Settings;
+use crate::fingers::*;
+use crate::kinds::Kind;
 use crate::lock::{LOCK_AFTER, SCREENS_OFF};
 use crate::manager::*;
 use crate::rest::{POWER_BUTTON, PowerButton, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN};
 use crate::setting::Named;
+use crate::spaces::*;
 use crate::table::STILL;
+use crate::titles::*;
 
 /// Those that the window manager has too, with their name there.
-static SAME: [(&dyn Named, &str); 27] = [
+static SAME: [(&dyn Named, &str); 37] = [
     (&GAP, "gap"),
     (&CORNERS, "corners"),
     (&SHADOWS, "shadows"),
@@ -37,21 +41,32 @@ static SAME: [(&dyn Named, &str); 27] = [
     (&SLOW, "slow keys"),
     (&BOUNCE, "bounce keys"),
     (&MOUSE_KEYS, "mouse keys"),
+    (&MOUSE_KEYS_SPEED, "mouse keys speed"),
+    (&TOUCHPAD_SCROLLS, "touchpad scroll way"),
+    (&TOUCHPAD_CLICK, "touchpad click"),
+    (&TOUCHPAD_ORDER, "touchpad tap order"),
+    (&TOUCHPAD_LOCK, "touchpad drag lock"),
+    (&TOUCHPAD_FINGERS, "touchpad drag fingers"),
+    (&TOUCHPAD_REST, "touchpad rest"),
+    (&TOUCHPAD_EVEN, "touchpad even"),
+    (&MOUSE_BUTTON_LOCK, "mouse scroll lock"),
+    (&HIDE_AFTER, "cursor hide"),
     (&REST_CLICK, "rest click"),
     (&REMEMBER, "remember"),
 ];
 
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
-/// write other lines for them. Music listens behind a locked screen and beside the open panel too, which closes with the
-/// key that opens it.
-const OF_OURS: [(&str, &str); 14] = [
+/// write other lines for them. Music listens behind a locked screen and beside the open panel too. That one and the
+/// overview close with the keys that open them.
+const OF_OURS: [(&str, &str); 15] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
     ("key ctrl+alt+delete", "ask leave"),
     ("key ctrl+shift+escape", "run plumora tasks"),
     ("key super+l", "run plumora lock"),
-    ("key super+tab", "ask overview"),
+    ("key super+tab always", OVERVIEW),
+    ("key XF86TouchpadToggle", "touchpad"),
     ("swipe 3 up", "ask overview open"),
     ("swipe 3 down", "ask overview close"),
     ("key super+a always", PANEL),
@@ -60,6 +75,9 @@ const OF_OURS: [(&str, &str); 14] = [
     ("key play-next locked always", "run plumora next"),
     ("key play-previous locked always", "run plumora back"),
 ];
+
+/// Opens and closes the overview.
+pub const OVERVIEW: &str = "ask overview";
 
 /// Opens and closes the control panel.
 pub const PANEL: &str = "run plumora panel";
@@ -93,6 +111,15 @@ fn text(settings: &Settings, own: &str) -> String {
             text.push_str(&format!("away {minutes} minutes = {does}\n"));
         }
     }
+    if let Some(place) = match settings.get(&PLACE) {
+        Place::Middle => None,
+        Place::Free => Some("free"),
+        Place::Pointer => Some("pointer"),
+    } {
+        // One that comes alone goes where it was the last time, and rules of a person count more, as they come later.
+        let but = if settings.get(&REMEMBER) { " and not alone" } else { "" };
+        text.push_str(&format!("window * = if not dialog{but} then place {place}\n"));
+    }
     text.push_str(own);
     text.push('\n');
     let mut line = |name: &str, value: &str| {
@@ -105,6 +132,10 @@ fn text(settings: &Settings, own: &str) -> String {
         if is.to_string().trim() != setting.usual().to_string().trim() {
             line(name, is.as_str().unwrap_or(is.to_string().trim()));
         }
+    }
+    if settings.get(&OWN_SPACES) {
+        // The bar makes the others.
+        line("workspaces", "1");
     }
     if settings.get(&FOLLOW) {
         line("focus", "pointer");
@@ -128,20 +159,49 @@ fn text(settings: &Settings, own: &str) -> String {
         (&BOTTOM_LEFT, "bottom-left"),
         (&BOTTOM_RIGHT, "bottom-right"),
     ] {
-        let does = match settings.get(setting) {
-            Corner::Nothing => continue,
-            Corner::Desktop => "show-desktop",
-            Corner::Next => "workspace next",
-            Corner::Previous => "workspace previous",
-            Corner::Overview => "ask overview",
-        };
-        line(&format!("corner {place}"), does);
+        match settings.get(setting) {
+            Does::Nothing => {}
+            Does::Overview => line(&format!("corner {place}"), "ask overview"),
+            does => line(&format!("corner {place}"), done(does)),
+        }
+    }
+    for (fingers, all) in [3, 4].into_iter().zip(&SWIPES) {
+        for (way, setting) in ["left", "right", "up", "down"].into_iter().zip(all) {
+            let does = settings.get(setting);
+            if does != setting.kind.usual() {
+                line(&format!("swipe {fingers} {way}"), done(does));
+            }
+        }
+    }
+    if settings.get(&MOUSE_BUTTON) != Button::No {
+        line("mouse scroll way", "button");
+        line("mouse scroll button", settings.shown(&MOUSE_BUTTON).as_str().unwrap_or("usual"));
+    }
+    if settings.get(&STICKY_SHIFT) && !settings.get(&STICKY) {
+        line("sticky keys", "shift");
+    }
+    for (pen, is) in settings.get(&PENS) {
+        line(&format!("device {pen}"), &is);
+    }
+    for (setting, button) in [(&DOUBLE_CLICK, "double-left"), (&MIDDLE_CLICK, "middle"), (&RIGHT_CLICK, "right")] {
+        let does = settings.get(setting);
+        if does != setting.kind.usual() {
+            line(&format!("mouse title {button}"), does.does());
+        }
+    }
+    if settings.get(&WHEEL_ROLLS) {
+        line("mouse title scroll-up", "roll");
+        line("mouse title scroll-down", "unroll");
+    }
+    for (number, name) in settings.get(&SPACE_NAMES) {
+        line(&format!("workspace {number}"), &name);
     }
     for (screen, is) in settings.get(&SCREENS) {
         line(&format!("screen {screen}"), &is);
     }
     for (keys, does) in settings.get(&KEYS) {
-        let always = if [PANEL, TALK].contains(&does.as_str()) { " always" } else { "" };
+        // The overview and the panel keep the keyboard while they are open, and close with the same keys.
+        let always = if [PANEL, OVERVIEW, TALK].contains(&does.as_str()) { " always" } else { "" };
         line(&format!("key {keys}{always}"), &does);
         if does == TALK {
             line(&format!("key {keys} release always"), HUSH);
@@ -162,6 +222,21 @@ fn text(settings: &Settings, own: &str) -> String {
     };
     line("keyboard options", caps);
     text
+}
+
+/// In the words of the window manager.
+fn done(does: Does) -> &'static str {
+    match does {
+        Does::Nothing => "none",
+        Does::Desktop => "show-desktop",
+        Does::Next => "workspace next",
+        Does::Previous => "workspace previous",
+        Does::Overview => "ask overview open",
+        Does::Leave => "ask overview close",
+        Does::Arrange => "arrange next",
+        Does::Fill => "maximize",
+        Does::Start => "launcher",
+    }
 }
 
 /// Where people write lines for the window manager themselves. Those of the computer come first, and theirs count more.
@@ -204,6 +279,21 @@ mod tests {
             ("mouse.paste", "off"),
             ("windows.follow", "on"),
             ("windows.top_left", "desktop"),
+            ("windows.top_right", "arrange"),
+            ("touchpad.three_left", "nothing"),
+            ("touchpad.three_up", "overview"),
+            ("touchpad.four_up", "overview"),
+            ("touchpad.drag_lock", "short"),
+            ("touchpad.rest", "mouse"),
+            ("mouse.scroll_button", "back"),
+            ("mouse.scroll_lock", "on"),
+            ("pointer.hide_after", "5"),
+            ("keyboard.five_shifts", "on"),
+            ("pen.all", r#"["Wacom Pen = screen DP-1, turn over"]"#),
+            ("windows.double_click", "roll"),
+            ("windows.right_click", "nothing"),
+            ("windows.wheel_rolls", "on"),
+            ("windows.space_names", r#"["2 = Mail", "4 = งาน = 1"]"#),
             ("keyboard.layouts", "us(dvorak), th"),
             ("keyboard.caps", "escape"),
             ("mouse.natural", "on"),
@@ -228,11 +318,27 @@ mod tests {
                 "mouse speed = -30",
                 "mouse natural = true",
                 "cursor theme = Adaend = rm",
+                "touchpad drag lock = short",
+                "touchpad rest = mouse",
+                "mouse scroll lock = true",
+                "cursor hide = 5",
                 "focus = pointer",
                 "focus raise = 0",
                 "sticky keys = yes",
                 "middle paste = no",
                 "corner top-left = show-desktop",
+                "corner top-right = arrange next",
+                "swipe 3 left = none",
+                "swipe 4 up = ask overview open",
+                "mouse scroll way = button",
+                "mouse scroll button = back",
+                "device Wacom Pen = screen DP-1, turn over",
+                "mouse title double-left = if rolled then unroll else roll",
+                "mouse title right = none",
+                "mouse title scroll-up = roll",
+                "mouse title scroll-down = unroll",
+                "workspace 2 = Mail",
+                "workspace 4 = งาน = 1",
                 "screen DP-1 = scale 1.5",
                 "key super+b = run firefox --a=b",
                 "keyboard layout = us,th",
@@ -240,6 +346,20 @@ mod tests {
                 "keyboard options = caps:escape",
             ]
         );
+    }
+
+    #[test]
+    fn new_windows_open_where_somebody_wants_them_unless_they_have_a_place() {
+        let mut settings = Settings::default();
+        assert!(!text(&settings, "").contains("window *"));
+        settings.set_typed("windows.place", "free").unwrap();
+        let mine = "window foot = center";
+        let all = text(&settings, mine);
+        let rule = all.find("\nwindow * = if not dialog then place free\n").unwrap();
+        assert!(rule < all.find(mine).unwrap());
+        settings.set_typed("windows.remember", "on").unwrap();
+        settings.set_typed("windows.place", "pointer").unwrap();
+        assert!(text(&settings, "").contains("\nwindow * = if not dialog and not alone then place pointer\n"));
     }
 
     #[test]

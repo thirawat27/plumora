@@ -2,6 +2,7 @@
 
 mod arrows;
 mod backdrop;
+mod buttons;
 mod canvas;
 pub mod corner;
 mod desktop;
@@ -28,8 +29,9 @@ mod window;
 
 pub use arrows::{follow_arrows, spot};
 pub use backdrop::Backdrop;
+pub use buttons::Buttons;
 pub use canvas::{Canvas, Image};
-pub use desktop::{Desktop, hours};
+pub use desktop::{Desktop, hours, space_name};
 pub use field::Field;
 pub use installed::{Programs, start};
 pub use light::Light;
@@ -50,7 +52,7 @@ pub use stage::run;
 pub use text::{layout, layout_line};
 pub use theme::{CALLS, GROUND, TitleColors, accent_colors, theme, title_colors};
 pub use tips::Tips;
-pub use window::{Popup, TITLE_BUTTONS};
+pub use window::Popup;
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.
 #[macro_export]

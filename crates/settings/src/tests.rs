@@ -65,6 +65,15 @@ fn names_stay_in_their_order_and_none_is_there_twice() {
 }
 
 #[test]
+fn only_workspaces_that_can_be_have_names() {
+    let names = |text: &str| Settings::read(&format!("[windows]\nspace_names = {text}\n")).get(&crate::SPACE_NAMES);
+    assert_eq!(names("[\"2 = Mail\", \"1 = งาน\"]"), [(2, "Mail".to_string()), (1, "งาน".to_string())]);
+    for wrong in ["[\"0 = a\"]", "[\"33 = a\"]", "[\"x = a\"]", "[\"1 = a, b\"]", "[\"1 = \"]", "3"] {
+        assert!(names(wrong).is_empty(), "{wrong}");
+    }
+}
+
+#[test]
 fn lines_that_are_no_toml_become_comments() {
     let settings = Settings::read("[look]\ndark = true\nnonsense here\n[bar\nseconds = true\n[time]\nhours = \"12\"\n");
     assert!(settings.get(&DARK));
