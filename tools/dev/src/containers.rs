@@ -41,8 +41,10 @@ pub fn inside(root: &Path) -> Command {
 }
 
 /// Cargo takes what is newer than the code for a build of it, also when another copy of the project was built there.
-const FORGET_OTHERS: &str = "[ \"$(cat /target/project 2> /dev/null)\" = \"$PROJECT\" ] || \
-    { cargo clean --quiet --workspace && echo \"$PROJECT\" > /target/project; }";
+/// Each call of `cargo clean` knows only one of the two profiles.
+const FORGET_OTHERS: &str = "[ \"$(cat /target/project 2> /dev/null)\" = \"$PROJECT\" ] || { \
+    cargo clean --quiet --workspace && cargo clean --quiet --workspace --release && \
+    echo \"$PROJECT\" > /target/project; }";
 
 /// The same with what Cargo keeps, so that it does not build everything each time. What `more` gives to Docker ends with
 /// the image, and `what` are words for the shell.
