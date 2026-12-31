@@ -8,6 +8,9 @@
 struct window;
 struct wlr_scene_tree;
 
+// How round the corners of a window are, and of everything that stands for one.
+enum { WINDOW_RADIUS = 12 };
+
 // From now on the window looks the way it is to look. What it shows itself is in this tree.
 void frame_follow(struct window *window, struct wlr_scene_tree *inside);
 

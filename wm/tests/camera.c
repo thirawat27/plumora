@@ -1,4 +1,5 @@
 // The pictures that a program of the tests takes: see program.h.
+#include <math.h>
 #include <poll.h>
 
 #include "ext-image-capture-source-v1-client.h"
@@ -125,4 +126,25 @@ bool shot_find(const struct shot *shot, uint32_t color, int box[4]) {
 		}
 	}
 	return found;
+}
+
+bool shot_is_round(const struct shot *shot, uint32_t color, const int box[4], int radius) {
+	for (int corner = 0; corner < 4; corner++) {
+		bool right = corner % 2 == 1, bottom = corner / 2 == 1;
+		int wrong = 0, mixed = 0;
+		for (int at = 0; at < (radius + 1) * (radius + 1); at++) {
+			int across = at % (radius + 1), down = at / (radius + 1);
+			uint32_t dot = shot_dot(shot, right ? box[2] - across : box[0] + across, bottom ? box[3] - down : box[1] + down);
+			double x = radius - across - 0.5, y = radius - down - 0.5;
+			double beyond = across < radius && down < radius ? sqrt(x * x + y * y) - radius : -1;
+			// A dot right on the edge may be either.
+			wrong += beyond > 0.8 ? dot == color : beyond < -0.8 && dot != color;
+			mixed += dot != color && dot != shot_dot(shot, right ? box[2] + 1 : box[0] - 1, bottom ? box[3] : box[1]);
+		}
+		if (wrong > 0 || (radius > 0 && mixed == 0)) {
+			fprintf(stderr, "corner %d: %d dots are wrong, %d are at the edge\n", corner, wrong, mixed);
+			return false;
+		}
+	}
+	return true;
 }

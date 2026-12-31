@@ -104,5 +104,8 @@ struct shot shot_window(struct program *program, struct ext_foreign_toplevel_han
 uint32_t shot_dot(const struct shot *shot, int x, int y);
 // The first and last column and row with this color: left, top, right, bottom. False when there is none.
 bool shot_find(const struct shot *shot, uint32_t color, int box[4]);
+// Whether all four corners of this box are as round as a circle of this radius, and smooth. A radius of 0 is a corner
+// that is not round.
+bool shot_is_round(const struct shot *shot, uint32_t color, const int box[4], int radius);
 
 #endif

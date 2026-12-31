@@ -7,6 +7,7 @@
 #include "xdg-shell-client.h"
 
 #define RED 0xffff0000
+#define GREEN 0xff00ff00
 #define MOST 8
 
 struct head {
@@ -191,6 +192,35 @@ static void one_screen(struct program *program, struct sheet *red) {
 	CHECK(ask(program, &wish, 1, false) && first->turned == 0 && is_at(program, 0, 0, 1280, 720));
 }
 
+// The corners of a window are round on every screen, in dots of the screen.
+static void corners(struct program *program) {
+	program->wants_frames = true;
+	struct sheet *green = NULL;
+	const struct {
+		int turned, radius;
+		double scale;
+	} tries[] = {{0, 12, 1}, {0, 24, 2}, {1, 12, 1}, {3, 24, 2}, {0, 18, 1.5}, {0, 15, 1.25}};
+	for (size_t at = 0; at < sizeof(tries) / sizeof(tries[0]); at++) {
+		struct wish wish = {"HEADLESS-1", true, 0, 0, 1280, 800, tries[at].turned, tries[at].scale};
+		CHECK(ask(program, &wish, 1, false));
+		if (green != NULL) {
+			sheet_close(green);
+		}
+		green = window_open(program, 400, 300, GREEN, "Green");
+		struct shot shot = shot_screen(program);
+		int box[4];
+		CHECK(green->framed && shot_find(&shot, GREEN, box) && shot_is_round(&shot, GREEN, box, tries[at].radius));
+	}
+	// One that fills the screen has none.
+	xdg_toplevel_set_maximized(green->toplevel);
+	struct wish wish = {"HEADLESS-1", true, 0, 0, 1280, 720, 0, 1};
+	CHECK(ask(program, &wish, 1, false));
+	struct shot shot = shot_screen(program);
+	CHECK(shot_is_round(&shot, GREEN, (int[]){0, 0, 1279, 719}, 0));
+	sheet_close(green);
+	program->wants_frames = false;
+}
+
 static void two_screens(struct program *program, struct sheet *red) {
 	CHECK(kill(program->manager, SIGUSR1) == 0);
 	program_settle(program);
@@ -237,6 +267,7 @@ int main(int count, char *words[]) {
 	xdg_toplevel_set_maximized(red->toplevel);
 	program_settle(program);
 	one_screen(program, red);
+	corners(program);
 	two_screens(program, red);
 	program_end(program);
 	return EXIT_SUCCESS;

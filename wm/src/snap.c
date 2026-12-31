@@ -6,6 +6,7 @@
 
 #include "desk.h"
 #include "effects.h"
+#include "frame.h"
 #include "place.h"
 #include "scene.h"
 #include "screen.h"
@@ -16,7 +17,6 @@
 enum {
 	EDGE = 4, // this near to an edge of the screens the pointer means it
 	CORNER = 80, // this near to a corner it means a quarter
-	RADIUS = 12,
 
 	ACROSS = WLR_EDGE_LEFT | WLR_EDGE_RIGHT,
 	ALONG = WLR_EDGE_TOP | WLR_EDGE_BOTTOM,
@@ -138,7 +138,8 @@ void snap_show(struct window *window, double x, double y) {
 		}
 		hint.gone.notify = on_gone;
 		wl_signal_add(&hint.rect->node.events.destroy, &hint.gone);
-		effects_round_rect(hint.rect, (struct corners){RADIUS, RADIUS, RADIUS, RADIUS});
+		const int radius = WINDOW_RADIUS;
+		effects_round_rect(hint.rect, (struct corners){radius, radius, radius, radius});
 		wlr_scene_node_place_below(&hint.rect->node, &window->tree->node);
 	}
 	const struct wlr_box box = place_part(screens_of(server, hint.output)->free, hint.side);

@@ -142,7 +142,7 @@ foreach name : ['drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces',
 		'tests/camera.c',
 		'tests/program.c',
 		test_code,
-		dependencies: [wayland_client, xkbcommon, dependency('xcb')],
+		dependencies: [wayland_client, xkbcommon, math, dependency('xcb')],
 	)
 	if name != 'effects'
 		test(name + ' plain', program, args: wms['plumora-wm-plain'], env: {'WLR_RENDERER': 'pixman'}, timeout: 60)

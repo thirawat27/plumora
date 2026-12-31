@@ -15,7 +15,6 @@
 #include "windows.h"
 
 enum {
-	RADIUS = 12,
 	SHADOW_ACTIVE = 28,
 	SHADOW_OTHER = 18,
 	GRIP = 8, // this far outside a window it can still be held to resize it
@@ -112,7 +111,7 @@ static void update(struct frame *frame) {
 		window->box.height + margins.top + margins.bottom};
 
 	// Inside of the line the corners are a little less round.
-	int radius = loose ? RADIUS - margins.left : 0;
+	int radius = loose ? WINDOW_RADIUS - margins.left : 0;
 	struct rounding rounding = {
 		.box = {0, 0, window->box.width, window->box.height},
 		.corners = {titled ? 0 : radius, titled ? 0 : radius, radius, radius},
@@ -123,13 +122,13 @@ static void update(struct frame *frame) {
 
 	if (frame->shadow != NULL) {
 		wlr_scene_node_set_enabled(frame->shadow, loose);
-		effects_shadow_place(frame->shadow, all, loose ? RADIUS : 0, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
+		effects_shadow_place(frame->shadow, all, loose ? WINDOW_RADIUS : 0, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
 			window->active ? shadow_active : shadow_other);
 	}
 	if (frame->line != NULL) {
 		wlr_scene_node_set_enabled(frame->line, titled && loose);
 		if (titled && loose) {
-			effects_line_place(frame->line, all, RADIUS, titles_line());
+			effects_line_place(frame->line, all, WINDOW_RADIUS, titles_line());
 		}
 	}
 	wlr_scene_node_set_enabled(&frame->grip->node, titled && loose);
