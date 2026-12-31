@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use crate::distributions::{ALL, Distribution};
+use crate::distributions::{ANY, Distribution};
 use crate::steps::{empty, quietly, run};
 
 /// The version of Rust in the containers.
@@ -63,13 +63,13 @@ fn cargo(root: &Path, distribution: Distribution, more: &[&str], what: &str) -> 
 
 /// Builds the programs in Rust for all distributions and says in which folder they are.
 pub fn programs(root: &Path) -> Result<PathBuf, String> {
-    let oldest = ALL[0];
-    let image = image(root, oldest, "rust")?;
+    let image = image(root, ANY, "rust")?;
     let folder = made(root).join("programs");
     empty(&folder)?;
     let build = "cargo build --quiet --release --locked --workspace --exclude plumora-dev && \
-                 find /target/release -maxdepth 1 -name 'plumora*' -type f -executable -exec cp {} /out/ \\;";
-    cargo(root, oldest, &["--volume", &format!("{}:/out", folder.display()), &image], build)?;
+                 find /target/release -maxdepth 1 -name 'plumora*' -type f -executable -exec cp {} /out/ \\; && \
+                 sh package/glibc.sh /out/*";
+    cargo(root, ANY, &["--volume", &format!("{}:/out", folder.display()), &image], build)?;
     Ok(folder)
 }
 

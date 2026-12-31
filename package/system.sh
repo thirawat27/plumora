@@ -5,6 +5,8 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 . /etc/os-release
 case " $ID ${ID_LIKE:-} " in
+# The oldest C library that has everything: what is built here runs on all others.
+*" almalinux "*) kind=any ;;
 *" debian "*) kind=debian ;;
 *" arch "*) kind=arch ;;
 *" fedora "*) kind=fedora ;;
@@ -33,6 +35,15 @@ arch)
     sed -i '/^NoExtract/d' /etc/pacman.conf &&
     pacman -Syu --noconfirm --needed --noprogressbar $needs &&
     rm -rf /var/cache/pacman/pkg/* ;;
+any)
+    dnf --quiet install --assumeyes epel-release dnf-plugins-core &&
+    dnf config-manager --set-enabled crb &&
+    dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs &&
+    # Its own meson is too old.
+    echo "meson==1.13.1 --hash=sha256:a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7" > /tmp/meson &&
+    pip3.12 install --quiet --root-user-action=ignore --require-hashes --requirement /tmp/meson &&
+    rm /tmp/meson &&
+    dnf --quiet clean all ;;
 fedora)
     dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs &&
     dnf --quiet clean all ;;

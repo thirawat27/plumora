@@ -9,8 +9,11 @@ COPY package/system.sh /package/
 COPY package/needs /package/needs
 RUN sh /package/system.sh install build
 COPY package/luminus package/libraries.sh /package/
+COPY package/any/libraries /package/any/
+COPY package/any/patches /package/any/patches
 RUN sh /package/libraries.sh
-ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig
+# Rust looks for the libraries by their names alone.
+ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig LIBRARY_PATH=/usr/lib/plumora/lib
 WORKDIR /work
 
 # The same with Rust and what the tests need. The programs are built once, on the system with the oldest C library.

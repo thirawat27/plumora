@@ -24,7 +24,9 @@ pub fn run(root: &Path) -> Result<(), String> {
         old += 1;
         println!("luminus: {} is there, and here is {version}", shown(&newest));
     }
-    for line in list.lines().filter(|line| !line.starts_with('#')) {
+    let more = root.join("package/any/libraries");
+    let more = std::fs::read_to_string(&more).map_err(|error| format!("{}: {error}", more.display()))?;
+    for line in list.lines().chain(more.lines()).filter(|line| !line.starts_with('#')) {
         let words: Vec<&str> = line.split_whitespace().collect();
         let [name, _, here, home, ..] = words[..] else { return Err(format!("this is no library: {line}")) };
         let here_as_version = version_in(here).ok_or_else(|| format!("{name}: {here} is no version"))?;
@@ -40,7 +42,8 @@ pub fn run(root: &Path) -> Result<(), String> {
         return Ok(());
     }
     Err(format!(
-        "{old} are old. Luminus keeps the list of the libraries, and package/luminus says which version of it is used."
+        "{old} are old. Luminus keeps the list of the libraries, and package/luminus says which version of it is used. \
+         package/any/libraries has those that only the archive for all distributions brings."
     ))
 }
 
@@ -49,10 +52,12 @@ fn newest(tags: &str) -> Option<Version> {
     tags.lines().filter_map(|line| version_in(line.rsplit_once("refs/tags/")?.1)).max()
 }
 
-/// `1.2.3`, also behind a name as in `pixman-1.2.3`. One that is not finished counts as none: `1.2.0-rc1`, and `1.2.91`
+/// `1.2.3`, also behind a name as in `pixman-1.2.3` or `v1.2.3`. One that is not finished counts as none: `1.2.0-rc1`,
+/// and `1.2.91`
 /// of Wayland.
 fn version_in(tag: &str) -> Option<Version> {
     let number = tag.rsplit_once('-').map_or(tag, |(_, number)| number);
+    let number = number.strip_prefix('v').unwrap_or(number);
     let is_name = |name: &str| name.chars().all(|sign| sign.is_ascii_lowercase());
     if !is_name(tag[..tag.len() - number.len()].trim_end_matches('-')) {
         return None;
@@ -73,6 +78,7 @@ mod tests {
     fn only_finished_versions_count() {
         assert_eq!(version_in("0.20.3"), Some(vec![0, 20, 3]));
         assert_eq!(version_in("pixman-0.46.4"), Some(vec![0, 46, 4]));
+        assert_eq!(version_in("v0.5.0"), Some(vec![0, 5, 0]));
         assert_eq!(version_in("1.50"), Some(vec![1, 50]));
         assert_eq!(version_in("libdrm-2.4.134"), Some(vec![2, 4, 134]));
         for other in ["0.21.0-rc1", "xkbcommon-1.14.0-beta2", "1.25.91", "trunk-20030916", "via-1-2-0-2004-merge", ""] {

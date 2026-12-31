@@ -1,0 +1,7 @@
+# The C libraries that the archive for all distributions brings along besides those of Luminus, because the distribution
+# on which it is made has none or an old one. The columns are those of the list of Luminus. The GitLab of libinput packs its
+# code anew each time, not always in the same way, so the file comes from a distribution that keeps it.
+libinput 1.33.1 1.33.1 https://gitlab.freedesktop.org/libinput/libinput.git https://sources.voidlinux.org/libinput-1.33.1/libinput-1.33.1.tar.gz 53639c9cfb7b7d8f61fa9e8e15b741eae8d224e3b819d7aa9ebfd6efda1fec98 -Dtests=false -Ddebug-gui=false -Dzshcompletiondir=no -Dlua-plugins=disabled -Ddatadir=/usr/share
+libliftoff 0.5.0 0.5.0 https://gitlab.freedesktop.org/emersion/libliftoff.git https://gitlab.freedesktop.org/emersion/libliftoff/-/releases/v0.5.0/downloads/libliftoff-0.5.0.tar.gz e29af0c9dc765916c1f192f118efffc947af6600178b04d5bccca1901246f83b
+xcb-proto 1.17.0 1.17.0 https://gitlab.freedesktop.org/xorg/proto/xcbproto.git https://xorg.freedesktop.org/archive/individual/proto/xcb-proto-1.17.0.tar.xz 2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c
+xcb-xfixes 1.15 1.17.0 https://gitlab.freedesktop.org/xorg/lib/libxcb.git https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.xz 599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55

@@ -6,7 +6,10 @@ pub struct Distribution {
     pub image: &'static str,
 }
 
-/// The first one has the oldest C library, so programs that are built there run on all of them.
+/// Has the oldest C library, so the programs that are built there run on all others: package/glibc.sh checks that.
+pub const ANY: Distribution = Distribution { name: "any", image: "almalinux:9" };
+
+/// Those with a package of their own.
 pub const ALL: [Distribution; 4] = [
     Distribution { name: "debian", image: "debian:trixie" },
     Distribution { name: "ubuntu", image: "ubuntu:26.04" },
