@@ -6,6 +6,7 @@
 #include <xkbcommon/xkbcommon.h>
 
 #include "across.h"
+#include "aside.h"
 #include "desk.h"
 #include "rearrange.h"
 #include "screen.h"
@@ -23,9 +24,9 @@ enum {
 	SUPER = WLR_MODIFIER_LOGO,
 };
 
-// Only windows of workspaces that a screen shows, and those that were put away there.
-static bool can_be_used(const struct window *window) {
-	return window->space != NULL && window->space->screen->space == window->space;
+// Only windows of workspaces that a screen shows, and those that were put away there, but not aside.
+static bool can_be_used(struct window *window) {
+	return window->space != NULL && window->space->screen->space == window->space && (window->seen || !window_root(window)->aside);
 }
 
 // Alt+Tab goes to the window that was used before, and with Shift to the one that has waited longest.
@@ -95,6 +96,8 @@ static const struct shortcut {
 	{ALT | SUPER, XKB_KEY_Right, rearrange_look_toward, WLR_EDGE_RIGHT},
 	{ALT | SUPER, XKB_KEY_Up, rearrange_look_toward, WLR_EDGE_TOP},
 	{ALT | SUPER, XKB_KEY_Down, rearrange_look_toward, WLR_EDGE_BOTTOM},
+	{SUPER, XKB_KEY_s, aside_show, 0},
+	{ALT | SUPER, XKB_KEY_s, aside_change, 0},
 	{SUPER, XKB_KEY_g, tabs_change, 0},
 	{SUPER, XKB_KEY_Page_Down, tabs_go, 0},
 	{SUPER, XKB_KEY_Page_Up, tabs_go, 1},

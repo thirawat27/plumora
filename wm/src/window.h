@@ -85,6 +85,7 @@ struct window {
 	struct tile tile;
 	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
 	bool put_away; // to show the desktop
+	bool aside; // it is called from any workspace: see aside.h
 	struct tab *tab; // or NULL while it shares its place with nobody: see tabs.h
 	bool covered; // by another one that has the same place
 	bool framed; // we draw its frame, not the program

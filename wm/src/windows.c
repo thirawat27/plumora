@@ -220,6 +220,7 @@ void windows_follow(struct window *window, const struct window *front) {
 	window->tile.box = front->tile.box;
 	window->before = front->before;
 	window->on_top = front->on_top;
+	window->aside = front->aside;
 	if (window->space != front->space) {
 		struct window *other;
 		desk_put(window, front->space);

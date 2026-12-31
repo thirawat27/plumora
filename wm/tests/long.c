@@ -146,7 +146,7 @@ static void change_window(struct sheet *sheet) {
 static void press_shortcut(struct program *program) {
 	enum { SHIFT = 1, CTRL = 4, ALT = 8, SUPER = 64 };
 	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3,
-		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J, KEY_G, KEY_PAGEUP, KEY_PAGEDOWN};
+		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J, KEY_G, KEY_S, KEY_PAGEUP, KEY_PAGEDOWN};
 	if (any(3) == 0) {
 		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
 		return;

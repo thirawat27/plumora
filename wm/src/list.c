@@ -6,6 +6,7 @@
 #include <wlr/types/wlr_foreign_toplevel_management_v1.h>
 #include <wlr/util/log.h>
 
+#include "aside.h"
 #include "desk.h"
 #include "picture.h"
 #include "server.h"
@@ -81,7 +82,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 
 static void on_request_activate(struct wl_listener *listener, void *data) {
 	struct entry *entry = wl_container_of(listener, entry, request_activate);
-	desk_use(entry->window->server, entry->window);
+	aside_use(entry->window);
 }
 
 static void on_request_maximize(struct wl_listener *listener, void *data) {

@@ -5,7 +5,7 @@
 #include <wlr/types/wlr_xdg_shell.h>
 #include <wlr/util/log.h>
 
-#include "desk.h"
+#include "aside.h"
 #include "server.h"
 #include "window.h"
 
@@ -38,7 +38,7 @@ static void on_request_activate(struct wl_listener *listener, void *data) {
 	}
 	// With a seat it came from a key or a button that the program has seen, which wlroots has looked at.
 	if (event->token->seat != NULL && event->token->data == parts.server->active) {
-		desk_use(parts.server, window);
+		aside_use(window);
 	} else {
 		attention_call(window, true);
 	}
