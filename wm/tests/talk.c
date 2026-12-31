@@ -56,6 +56,37 @@ static void hear(struct program *program, int file) {
 	said[got > 0 ? got : 0] = '\0';
 }
 
+static void save(const char *folder, const char *name, const char *text) {
+	char path[128];
+	snprintf(path, sizeof(path), "%s/%s", folder, name);
+	FILE *file = fopen(path, "w");
+	CHECK(file != NULL && fputs(text, file) >= 0 && fclose(file) == 0);
+	usleep(120000);
+}
+
+// Whoever watches hears of new settings, and not when another file in the same folder has changed.
+static void settings(void) {
+	char folder[] = "/tmp/luminus-talk-XXXXXX", path[64], line[128];
+	CHECK(mkdtemp(folder) != NULL);
+	snprintf(path, sizeof(path), "%s/luminus.conf", folder);
+	save(folder, "luminus.conf", "gap = 8\n");
+	unsetenv("LUMINUS_SOCKET");
+	struct program *program = program_start_with(manager, path);
+	const int watcher = connect_raw();
+	CHECK(write(watcher, "watch\n", 6) == 6);
+	hear(program, watcher);
+	save(folder, "other.conf", "gap = 9\n");
+	hear(program, watcher);
+	CHECK(said[0] == '\0');
+	save(folder, "luminus.conf", "gap = 10\n");
+	hear(program, watcher);
+	CHECK(has("{\"event\":\"settings\"}"));
+	close(watcher);
+	program_end(program);
+	snprintf(line, sizeof(line), "rm -r %s", folder);
+	CHECK(system(line) == 0);
+}
+
 int main(int count, char *words[]) {
 	CHECK(count == 2);
 	manager = words[1];
@@ -140,5 +171,6 @@ int main(int count, char *words[]) {
 	int state;
 	CHECK(waitpid(program->manager, &state, 0) == program->manager && WIFEXITED(state) && WEXITSTATUS(state) == 0);
 	CHECK(rmdir(program->folder) == 0); // It has taken its sockets away.
+	settings();
 	return EXIT_SUCCESS;
 }

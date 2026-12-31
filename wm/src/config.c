@@ -32,6 +32,7 @@ static struct {
 	int count;
 
 	int watch; // inotify, or -1
+	char names[2][NAME_MAX + 1]; // of the file, and of what it is a link to
 	struct wl_event_source *changed;
 	struct wl_event_source *soon;
 	struct wl_listener reload;
@@ -167,16 +168,25 @@ static void on_reload(struct wl_listener *listener, void *data) {
 
 static int on_changed(int file, uint32_t mask, void *data) {
 	char events[4096] __attribute__((aligned(__alignof__(struct inotify_event))));
-	while (read(file, events, sizeof(events)) > 0) {
+	ssize_t got;
+	while ((got = read(file, events, sizeof(events))) > 0) {
+		const struct inotify_event *event;
+		for (const char *at = events; at < events + got; at += sizeof(*event) + event->len) {
+			event = (const struct inotify_event *)at;
+			if (event->len > 0 && (strcmp(event->name, parts.names[0]) == 0 || strcmp(event->name, parts.names[1]) == 0)) {
+				wl_event_source_timer_update(parts.soon, SOON);
+			}
+		}
 	}
-	wl_event_source_timer_update(parts.soon, SOON);
 	return 0;
 }
 
 // The folder, as many editors put a new file in the place of the old one. The file itself may be a link to another
 // folder, where somebody keeps all such files.
-static void watch_folder(const char *path) {
+static void watch_folder(const char *path, char name[]) {
 	char copy[PATH_MAX];
+	const char *slash = strrchr(path, '/');
+	snprintf(name, NAME_MAX + 1, "%s", slash != NULL ? slash + 1 : path);
 	snprintf(copy, sizeof(copy), "%s", path);
 	inotify_add_watch(parts.watch, dirname(copy), IN_CLOSE_WRITE | IN_MOVED_TO);
 }
@@ -188,9 +198,9 @@ static void watch(void) {
 		return;
 	}
 	char real[PATH_MAX];
-	watch_folder(parts.path);
+	watch_folder(parts.path, parts.names[0]);
 	if (realpath(parts.path, real) != NULL) {
-		watch_folder(real);
+		watch_folder(real, parts.names[1]);
 	}
 	parts.changed = wl_event_loop_add_fd(parts.server->loop, parts.watch, WL_EVENT_READABLE, on_changed, NULL);
 }
