@@ -17,11 +17,14 @@ meson setup "$work/wm" "$here/../wm" --prefix=/usr --libexecdir=lib --buildtype=
     -Dc_link_args=-Wl,-rpath,/usr/lib/plumora/lib > "$work/log" 2>&1 &&
     DESTDIR=$root meson install -C "$work/wm" >> "$work/log" 2>&1 || { tail -n 60 "$work/log" >&2; exit 1; }
 cp -r "$here/../files/." "$root/"
-install -m 755 "$programs/plumora-session" "$root/usr/bin/"
-# Only what a program loads, not what it is built with.
-find /usr/lib/plumora/lib -maxdepth 1 -name 'lib*.so.*' -exec cp -P {} "$root/usr/lib/plumora/lib/" \;
-find "$root/usr/lib/plumora" -type f -exec strip --strip-unneeded {} +
 cp -r /usr/lib/plumora/licenses "$here/../LICENSE" "$root/usr/share/doc/plumora/"
+# On a disk of Windows every file looks like a program.
+find "$root/usr/share" -type f -exec chmod 644 {} +
+install -m 755 "$programs/plumora-session" "$root/usr/bin/"
+# Only what a program loads. The links without a number are there to build with, but some libraries have no number.
+find /usr/lib/plumora/lib -maxdepth 1 \( -name 'lib*.so.*' -o -type f -name 'lib*.so' \) \
+    -exec cp -P {} "$root/usr/lib/plumora/lib/" \;
+find "$root/usr/lib/plumora" -type f -exec strip --strip-unneeded {} +
 
 number=$(echo "$version" | sed 's/-/~/')
 case $kind in
@@ -42,7 +45,7 @@ fedora)
         find usr/lib/plumora usr/share/doc/plumora -type d -printf '%%dir "/%p"\n'
     }) > "$work/files"
     # The libraries that it brings are for nobody else.
-    private=$(find "$root/usr/lib/plumora/lib" -name '*.so.*' -printf '%f\n' | sed 's/\.so.*//' | sort -u | paste -sd'|')
+    private=$(find "$root/usr/lib/plumora/lib" -name '*.so*' -printf '%f\n' | sed 's/\.so.*//' | sort -u | paste -sd'|')
     rpmbuild -bb --quiet --define "_topdir $work/rpm" --define "_rpmdir $work/rpms" --define "ready $root" \
         --define "list $work/files" --define "number $number" --define "place fc$VERSION_ID" \
         --define "private $private" "$here/rpm/plumora.spec" > "$work/log" 2>&1 || { tail -n 40 "$work/log" >&2; exit 1; }
