@@ -12,7 +12,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use plumora_programs::{Program, Start, StartError, Target};
+use plumora_programs::{Program, Start, StartError, Target, run};
 
 struct Disk {
     folder: PathBuf,
@@ -248,4 +248,15 @@ fn a_program_without_a_window_gets_a_terminal() {
     disk.script("xdg-terminal-exec", &say("by-chooser"));
     assert_eq!(run(), "started");
     assert_eq!(disk.wait_for("by-chooser"), format!("<{script}><a b>"));
+}
+
+#[test]
+fn a_command_without_a_file_starts_or_says_why_not() {
+    let disk = Disk::new("run");
+    let script = disk.script("tool", "echo \"$1\" > said");
+    run(&[script.into(), "a b".into()]).unwrap();
+    assert!(wait(|| (disk.wait_for("said") == "a b\n").then_some(())).is_some());
+    for wrong in [vec![], vec![OsString::from("no-such-program")]] {
+        assert!(matches!(run(&wrong), Err(StartError::Missing { .. })));
+    }
 }

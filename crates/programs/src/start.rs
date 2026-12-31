@@ -104,6 +104,32 @@ impl Program {
     }
 }
 
+/// Starts something that has no .desktop file, such as a tool of the desktop, and does not wait. It is looked for as a
+/// shell does.
+pub fn run(words: &[OsString]) -> Result<(), StartError> {
+    let name = words.first().map(|word| word.to_string_lossy().into_owned()).unwrap_or_default();
+    let folder = home();
+    let missing = || StartError::Missing { name: name.clone(), program: name.clone() };
+    let place = find_program(&name, &folder).ok_or_else(missing)?;
+    start(&place, words, &folder, None).map_err(|error| StartError::Failed { name: name.clone(), error })
+}
+
+/// Opens a file or a folder with the program that is chosen for it.
+pub fn open(path: &Path) -> Result<(), StartError> {
+    let path = path.as_os_str();
+    // A system can lack any of them.
+    let ways: [&[&str]; 3] = [&["xdg-open"], &["gio", "open"], &["exo-open"]];
+    let mut result = Err(StartError::Missing { name: path.to_string_lossy().into_owned(), program: "xdg-open".into() });
+    for way in ways {
+        let words: Vec<OsString> = way.iter().map(OsString::from).chain([path.into()]).collect();
+        result = run(&words);
+        if !matches!(result, Err(StartError::Missing { .. })) {
+            break;
+        }
+    }
+    result
+}
+
 fn start(place: &PathBuf, words: &[OsString], folder: &Path, token: Option<&str>) -> io::Result<()> {
     let mut command = Command::new(place);
     command.arg0(&words[0]).args(&words[1..]).current_dir(folder);
