@@ -1729,3 +1729,63 @@ msgstr "لم يُجب أحد بعد"
 
 msgid "Year, month, day, hours and minutes"
 msgstr "السنة والشهر واليوم والساعات والدقائق"
+
+msgid "People"
+msgstr "الأشخاص"
+
+msgid "Other people"
+msgstr "أشخاص آخرون"
+
+msgid "Add a person"
+msgstr "إضافة شخص"
+
+msgid "Administrator"
+msgstr "مدير"
+
+msgid "User account"
+msgstr "حساب المستخدم"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Not an administrator"
+msgstr "ليس مديرًا"
+
+msgid "May change the computer for everybody"
+msgstr "يمكنه تغيير الحاسوب للجميع"
+
+msgid "Remove {name}?"
+msgstr "إزالة {name}؟"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "لا يمكن استعادة الملفات التي تُزال"
+
+msgid "Remove the files, too"
+msgstr "إزالة الملفات أيضًا"
+
+msgid "Keep the files"
+msgstr "الاحتفاظ بالملفات"
+
+msgid "Change"
+msgstr "تغيير"
+
+msgid "New password"
+msgstr "كلمة المرور الجديدة"
+
+msgid "Once more"
+msgstr "مرة أخرى"
+
+msgid "Both are not the same"
+msgstr "الاثنتان غير متطابقتين"
+
+msgid "Name for the login"
+msgstr "اسم تسجيل الدخول"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "أحرف صغيرة من a إلى z وأرقام"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "لا يمكن تغيير الحسابات هنا. تلزم خدمة الحسابات accountsservice."

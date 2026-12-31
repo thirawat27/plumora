@@ -3,11 +3,13 @@
 mod always;
 mod files;
 mod programs;
+mod secret;
 mod shape;
 mod text;
 
 pub use always::always;
 pub use files::write_whole;
 pub use programs::place_of;
+pub use secret::forget;
 pub use shape::Area;
 pub use text::clean;

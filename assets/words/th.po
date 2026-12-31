@@ -1729,3 +1729,63 @@ msgstr "ยังไม่มีเครื่องใดตอบ"
 
 msgid "Year, month, day, hours and minutes"
 msgstr "ปี (ค.ศ.) เดือน วัน ชั่วโมง และนาที"
+
+msgid "People"
+msgstr "ผู้ใช้"
+
+msgid "Other people"
+msgstr "คนอื่น"
+
+msgid "Add a person"
+msgstr "เพิ่มผู้ใช้"
+
+msgid "Administrator"
+msgstr "ผู้ดูแลเครื่อง"
+
+msgid "User account"
+msgstr "บัญชีผู้ใช้"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Not an administrator"
+msgstr "ผู้ใช้ทั่วไป"
+
+msgid "May change the computer for everybody"
+msgstr "เปลี่ยนการตั้งค่าของทั้งเครื่องได้"
+
+msgid "Remove {name}?"
+msgstr "ลบ {name} หรือไม่"
+
+msgid "Files that are removed cannot be brought back"
+msgstr "ไฟล์ที่ลบแล้วเอากลับมาไม่ได้"
+
+msgid "Remove the files, too"
+msgstr "ลบไฟล์ด้วย"
+
+msgid "Keep the files"
+msgstr "เก็บไฟล์ไว้"
+
+msgid "Change"
+msgstr "เปลี่ยน"
+
+msgid "New password"
+msgstr "รหัสผ่านใหม่"
+
+msgid "Once more"
+msgstr "พิมพ์อีกครั้ง"
+
+msgid "Both are not the same"
+msgstr "ทั้งสองช่องไม่ตรงกัน"
+
+msgid "Name for the login"
+msgstr "ชื่อสำหรับล็อกอิน"
+
+msgid "Small letters from a to z, and numbers"
+msgstr "ตัวพิมพ์เล็ก a ถึง z และตัวเลข"
+
+msgid "Add"
+msgstr "เพิ่ม"
+
+msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
+msgstr "เปลี่ยนบัญชีจากที่นี่ไม่ได้ ต้องมีบริการบัญชี accountsservice"

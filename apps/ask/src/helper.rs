@@ -6,9 +6,9 @@ use std::net::Shutdown;
 use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
-use std::{hint, thread};
+use std::thread;
 
-use plumora_base::clean;
+use plumora_base::{clean, forget};
 
 const SOCKET: &str = "/run/polkit/agent-helper.socket";
 /// Where the distributions keep it.
@@ -109,13 +109,6 @@ impl Drop for Helper {
             }
         }
     }
-}
-
-/// Writes over a password that is not needed any more.
-pub fn forget(secret: String) {
-    let mut bytes = secret.into_bytes();
-    bytes.fill(0);
-    hint::black_box(&bytes);
 }
 
 fn listen(output: impl Read, tell: impl Fn(Word)) {

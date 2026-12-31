@@ -9,6 +9,7 @@ mod keyboard;
 mod language;
 mod mouse;
 mod network;
+mod people;
 mod personalize;
 mod power;
 mod programs;
@@ -41,7 +42,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 18] = [
+pub static PAGES: [Page; 19] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -153,6 +154,14 @@ pub static PAGES: [Page; 18] = [
         icon: picture!("icons", "startup"),
         finds: startup::FINDS,
         draw: startup::draw,
+    },
+    Page {
+        name: "people",
+        title: to_say("People"),
+        group: SYSTEM,
+        icon: picture!("icons", "users"),
+        finds: people::FINDS,
+        draw: people::draw,
     },
     Page {
         name: "time",

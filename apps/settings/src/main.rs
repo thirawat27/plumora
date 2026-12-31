@@ -6,6 +6,7 @@ mod find;
 mod here;
 mod keys;
 mod pages;
+mod people;
 mod rows;
 mod service;
 mod side;

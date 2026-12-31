@@ -1,6 +1,8 @@
 //! One question: whose password is asked for, and how far that is.
 
-use crate::helper::{Helper, Word, forget};
+use plumora_base::forget;
+
+use crate::helper::{Helper, Word};
 use crate::request::Request;
 use crate::users::User;
 
