@@ -210,6 +210,12 @@ fn everything_is_told_and_can_be_changed() {
     wait(&told, |sound| sound.players[0].level.loud == 130);
     act(SoundAct::Silent(Source::Input("microphone".into()), true));
     wait(&told, |sound| sound.inputs[0].level.is_silent);
+    act(SoundAct::Hear(None));
+    wait(&told, |sound| !sound.is_deaf());
+    act(SoundAct::Hear(None));
+    wait(&told, Sound::is_deaf);
+    act(SoundAct::Hear(Some(true)));
+    wait(&told, |sound| !sound.is_deaf());
     // One that has gone meanwhile does no harm.
     act(SoundAct::Choose(Source::Output("gone".into())));
     act(SoundAct::Loud(Source::Player(99), 10));

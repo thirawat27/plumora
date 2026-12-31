@@ -393,7 +393,8 @@ fn show_parts(
             }
             Part::Programs => {
                 let Some(row) = &row else { continue };
-                let wanted = windows::show(ui, (teller, order), start, (row, &signs.badges), desktop);
+                let wanted =
+                    windows::show(ui, (teller, order), start, (row, &signs.badges, &mut signs.status), desktop);
                 if let Some((entry, place)) = wanted {
                     let items = programs::menu(&entry.program, &entry.windows, desktop);
                     menu = Some((spot(teller, place), all(items, Does::Program)));

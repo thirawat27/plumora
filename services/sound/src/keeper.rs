@@ -70,11 +70,19 @@ fn follow(server: &mut Server, heard: &Receiver<Event>, tell: &dyn Fn(State)) ->
 }
 
 fn act(server: &mut Server, all: &All, does: &SoundAct) -> Result<()> {
+    if let SoundAct::Hear(wanted) = does {
+        let sound = all.told();
+        let hears = wanted.unwrap_or_else(|| sound.is_deaf());
+        for input in sound.inputs {
+            act(server, all, &SoundAct::Silent(Source::Input(input.id), !hears))?;
+        }
+        return Ok(());
+    }
     let text = |id: &str| CString::new(id).map_err(|error| ProtocolError::Invalid(error.to_string()));
     let command = match does {
         SoundAct::Choose(Source::Output(id)) => Command::SetDefaultSink(text(id)?),
         SoundAct::Choose(Source::Input(id)) => Command::SetDefaultSource(text(id)?),
-        SoundAct::Choose(Source::Player(_)) => return Ok(()),
+        SoundAct::Choose(Source::Player(_)) | SoundAct::Hear(_) => return Ok(()),
         SoundAct::Loud(source, loud) => {
             let Some(before) = all.levels(source) else { return Ok(()) };
             let volume = louder(before, *loud);

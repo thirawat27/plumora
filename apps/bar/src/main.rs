@@ -17,6 +17,7 @@ mod spaces;
 mod status;
 mod teller;
 mod tray;
+mod wheel;
 mod windows;
 
 use std::process::ExitCode;

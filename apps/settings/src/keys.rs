@@ -1,6 +1,6 @@
 //! What keys do: the usual ones of the window manager, and what somebody has chosen instead.
 
-use plumora_look::settings::PANEL;
+use plumora_look::settings::{PANEL, TALK};
 use plumora_look::words::to_say;
 
 /// Lines for the window manager: keys, and what they do.
@@ -67,6 +67,8 @@ pub const SYSTEM: &[Usual] = &[
     usual("super+l", "run plumora lock", to_say("Lock the screens")),
     usual("ctrl+alt+delete", "ask leave", to_say("Log out or shut down")),
     usual("super+a", PANEL, to_say("Control panel")),
+    usual("", "run plumora microphone", to_say("Microphones off or on")),
+    usual("", TALK, to_say("Hold it to talk")),
 ];
 
 /// Whether this page lists it with a name.

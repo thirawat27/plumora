@@ -44,7 +44,7 @@ static SAME: [(&dyn Named, &str); 27] = [
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too, which closes with the
 /// key that opens it.
-const OF_OURS: [(&str, &str); 12] = [
+const OF_OURS: [(&str, &str); 13] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
@@ -54,6 +54,7 @@ const OF_OURS: [(&str, &str); 12] = [
     ("swipe 3 up", "ask overview open"),
     ("swipe 3 down", "ask overview close"),
     ("key super+a always", PANEL),
+    ("key microphone-mute locked always", "run plumora microphone"),
     ("key play locked always", "run plumora play"),
     ("key play-next locked always", "run plumora next"),
     ("key play-previous locked always", "run plumora back"),
@@ -61,6 +62,9 @@ const OF_OURS: [(&str, &str); 12] = [
 
 /// Opens and closes the control panel.
 pub const PANEL: &str = "run plumora panel";
+/// The microphones hear as long as somebody holds the key.
+pub const TALK: &str = "run plumora microphone on";
+const HUSH: &str = "run plumora microphone off";
 
 /// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here,
 /// because the last one counts.
@@ -136,8 +140,11 @@ fn text(settings: &Settings, own: &str) -> String {
         line(&format!("screen {screen}"), &is);
     }
     for (keys, does) in settings.get(&KEYS) {
-        let always = if does == PANEL { " always" } else { "" };
+        let always = if [PANEL, TALK].contains(&does.as_str()) { " always" } else { "" };
         line(&format!("key {keys}{always}"), &does);
+        if does == TALK {
+            line(&format!("key {keys} release always"), HUSH);
+        }
     }
     let layouts = settings.get(&LAYOUTS);
     if !layouts.is_empty() {
@@ -250,7 +257,12 @@ mod tests {
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(&own, "key play = run mine\n").unwrap();
         let mut settings = Settings::default();
-        settings.set_typed("keyboard.keys", r#"["super+a = none", "super+q = run plumora panel"]"#).unwrap();
+        settings
+            .set_typed(
+                "keyboard.keys",
+                r#"["super+a = none", "super+q = run plumora panel", "f9 = run plumora microphone on"]"#,
+            )
+            .unwrap();
         write(&settings, &[own], &place).unwrap();
         let text = std::fs::read_to_string(&place).unwrap();
         std::fs::remove_dir_all(folder).unwrap();
@@ -258,6 +270,9 @@ mod tests {
         assert!(at("key play locked always = run plumora play") < at("key play = run mine"));
         assert!(at(&format!("key super+a always = {PANEL}")) < at("key super+a = none"));
         at(&format!("key super+q always = {PANEL}"));
+        assert!(
+            at("key f9 always = run plumora microphone on") < at("key f9 release always = run plumora microphone off")
+        );
     }
 
     #[test]

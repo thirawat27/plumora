@@ -17,8 +17,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
-use plumora_link::{Act, MusicAct};
-use plumora_link::{ClipAct, TimerAct};
+use plumora_link::{Act, ClipAct, MusicAct, SoundAct, TimerAct};
 
 use failure::Failure;
 
@@ -49,6 +48,8 @@ plumora <command>
   panel                    opens the control panel, or closes it
   play                     goes on with the music or the film, or stops it for a while
   pause                    stops it for a while
+  microphone               turns all microphones off, or on again
+  microphone <on|off>      only does this one of both, for a key that you hold to talk
   next, back               goes to what is played after it, or before it
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
@@ -115,6 +116,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["panel"] => daemon::act(Act::Panel)?,
         ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
         ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,
+        ["microphone"] => daemon::act(Act::Sound(SoundAct::Hear(None)))?,
+        ["microphone", "on"] => daemon::act(Act::Sound(SoundAct::Hear(Some(true))))?,
+        ["microphone", "off"] => daemon::act(Act::Sound(SoundAct::Hear(Some(false))))?,
         ["next"] => daemon::act(Act::Music(MusicAct::Next))?,
         ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
         ["sets"] => sets::list(&mut out, json)?,

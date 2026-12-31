@@ -4,9 +4,7 @@ use std::sync::Arc;
 
 use alovira::text::TextLayout;
 use alovira::{Color, Icon, Rect, Response, Sense, TextStyle, Ui, icons, rect, vec2};
-use plumora_look::link::{
-    Act, Battery, Device, Flow, Network, Power, Sound, SoundAct, Source, Stand, State, Trouble, Way,
-};
+use plumora_look::link::{Battery, Device, Flow, Level, Network, Power, Sound, Stand, State, Trouble, Way};
 use plumora_look::programs::Start;
 use plumora_look::settings::BAR_PERCENT;
 use plumora_look::words::Words;
@@ -14,6 +12,7 @@ use plumora_look::{Desktop, layout, start};
 
 use crate::rail::{BUTTON, Rail};
 use crate::teller::Teller;
+use crate::wheel::Wheel;
 
 const BESIDE: f32 = 12.0;
 const BETWEEN: f32 = 8.0;
@@ -21,10 +20,6 @@ const SIGN: f32 = 20.0;
 pub const BATTERY: f32 = 27.0;
 /// One below the other at a side of the screen.
 const HIGH: f32 = 26.0;
-/// How much louder a step of the wheel makes it, and how far such a step is.
-const STEP: f32 = 5.0;
-const WHEEL: f32 = 15.0;
-
 const PERCENT: TextStyle = TextStyle::new(12.5).max_lines(1);
 const PERCENT_IN_LINE: TextStyle = TextStyle::new(15.0).max_lines(1);
 
@@ -47,14 +42,15 @@ pub struct Status {
     pub network: Network,
     pub sound: Sound,
     pub power: Power,
-    /// What the wheel has turned since the last whole step.
-    turned: f32,
+    pub wheel: Wheel,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum What {
     Network,
     Sound,
+    /// No microphone hears anything.
+    Deaf,
     Battery(Battery),
 }
 
@@ -130,6 +126,9 @@ impl Status {
         if self.output().is_some() {
             add(What::Sound, SIGN);
         }
+        if self.sound.is_deaf() {
+            add(What::Deaf, SIGN);
+        }
         if let Some(battery) = self.power.battery {
             add(What::Battery(battery), BATTERY + percent.as_ref().map_or(0.0, |text| text.size.x + 4.0));
         }
@@ -174,6 +173,11 @@ impl Status {
                     ui.painter().icon(place.center(), shown.size, sound_sign(output), color);
                     about_sound(output, words)
                 }
+                What::Deaf => {
+                    let color = ui.surface.text();
+                    ui.painter().icon(place.center(), shown.size, icons::MICROPHONE_OFF, color);
+                    words.say("The microphones are off").to_string()
+                }
                 What::Battery(battery) => {
                     let long = if rail.is_upright { BATTERY } else { place.width() };
                     let place = Rect::from_center_size(place.center(), vec2(long, place.height()));
@@ -184,39 +188,11 @@ impl Status {
             teller.tell(ui, &response, around, &tip);
             opens.add(&response);
             if *what == What::Sound && response.hovered {
-                self.turn(ui.ctx.input.scroll.y, desktop);
+                self.wheel.turn(ui.ctx.input.scroll.y, &mut self.sound, desktop);
             }
         }
         opens
     }
-
-    /// The wheel over the sound makes it louder or quieter.
-    fn turn(&mut self, far: f32, desktop: &mut Desktop) {
-        self.turned += far / WHEEL;
-        let steps = self.turned.trunc();
-        if steps == 0.0 {
-            return;
-        }
-        self.turned -= steps;
-        let Some(output) = self.sound.outputs.iter_mut().find(|output| output.is_chosen) else { return };
-        let source = Source::Output(output.id.clone());
-        let loud = turned(output.level.loud, steps);
-        if output.level.is_silent && steps > 0.0 {
-            output.level.is_silent = false;
-            desktop.act(Act::Sound(SoundAct::Silent(source.clone(), false)));
-        }
-        if loud != output.level.loud {
-            // The next step begins here, also if the answer is not there yet.
-            output.level.loud = loud;
-            desktop.act(Act::Sound(SoundAct::Loud(source, loud)));
-        }
-    }
-}
-
-/// The wheel never makes it louder than the device can do well.
-fn turned(loud: u16, steps: f32) -> u16 {
-    let most = f32::from(loud.max(100));
-    (f32::from(loud) + steps * STEP).clamp(0.0, if steps > 0.0 { most } else { f32::from(loud) }) as u16
 }
 
 fn show_network(ui: &mut Ui, place: Rect, size: f32, network: &Network, is_from_right: bool) {
@@ -302,9 +278,11 @@ fn about_network(network: &Network, words: &Words) -> String {
 }
 
 fn about_sound(output: &Device, words: &Words) -> String {
-    let level = output.level;
-    let how = if level.is_silent { words.say("Silent").to_string() } else { format!("{}%", level.loud) };
-    format!("{} · {how}", output.name)
+    format!("{} · {}", output.name, about_level(output.level, words))
+}
+
+pub fn about_level(level: Level, words: &Words) -> String {
+    if level.is_silent { words.say("Silent").to_string() } else { format!("{}%", level.loud) }
 }
 
 pub fn about_battery(battery: Battery, words: &Words) -> String {
@@ -329,17 +307,10 @@ mod tests {
     use plumora_look::link::{Battery, Device, Flow, Level, Network, Stand, Trouble, Tunnel, Way};
     use plumora_look::words::{Language, Words};
 
-    use super::{about_battery, about_network, about_sound, turned};
+    use super::{about_battery, about_network, about_sound};
 
     fn words() -> Words {
         Words::of(Language::from_locale("en"))
-    }
-
-    #[test]
-    fn the_wheel_stays_between_nothing_and_all() {
-        assert_eq!([turned(40, 1.0), turned(40, -2.0), turned(3, -1.0), turned(98, 1.0)], [45, 30, 0, 100]);
-        // One that is louder than that already only becomes quieter.
-        assert_eq!([turned(130, 1.0), turned(130, -1.0)], [130, 125]);
     }
 
     #[test]

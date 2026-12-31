@@ -2533,3 +2533,12 @@ msgstr "ปิดเครื่อง ปุ่ม"
 
 msgid "suspend disk low charge"
 msgstr "พัก ดิสก์ แบตเตอรี่ต่ำ"
+
+msgid "The microphones are off"
+msgstr "ไมโครโฟนปิดอยู่"
+
+msgid "Microphones off or on"
+msgstr "ปิดหรือเปิดไมโครโฟน"
+
+msgid "Hold it to talk"
+msgstr "กดค้างเพื่อพูด"

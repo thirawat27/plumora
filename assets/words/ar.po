@@ -2533,3 +2533,12 @@ msgstr "إيقاف مفتاح"
 
 msgid "suspend disk low charge"
 msgstr "سكون قرص بطارية منخفضة"
+
+msgid "The microphones are off"
+msgstr "الميكروفونات مطفأة"
+
+msgid "Microphones off or on"
+msgstr "إطفاء الميكروفونات أو تشغيلها"
+
+msgid "Hold it to talk"
+msgstr "اضغط باستمرار للتحدث"

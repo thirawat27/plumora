@@ -144,6 +144,8 @@ Three fingers that go up on a touchpad open the overview too, and down they clos
 
 Super+L [locks the screens](command.md#leaving). It works without the rest of the desktop, so it is `run plumora lock`.
 
+`run plumora microphone on` as the action of a key turns the microphones on only as long as you hold it.
+
 Super+A opens the control panel, and the keys for music reach the program that plays. The lines in here, and those in your own
 `luminus.conf`, count more than all these.
 
@@ -199,7 +201,7 @@ These can stand on a bar, each of them once, but `line` and `space` as often as 
 | `programs` | Your programs, and all windows |
 | `workspaces` | The workspaces |
 | `tray` | The icons of programs that go on without a window |
-| `status` | The network, the sound and the battery |
+| `status` | The network, the sound, whether the microphones are off, and the battery |
 | `clock` | The time and the date |
 | `desktop` | Puts all windows away, and brings them back |
 | `line`, `space` | A line, or some room, between two others |
@@ -212,3 +214,5 @@ any of the three groups has only what you name.
 `bar.programs` has the names of `.desktop` files without their end, such as `"org.gnome.Calculator"`. `files`, `browser`,
 `terminal`, `editor` and `store` stand for the program that you have chosen for that, and need no change when you choose another.
 You can also drag the buttons on the bar, or right-click them.
+
+The wheel over the button of a program that plays makes this program louder or quieter.

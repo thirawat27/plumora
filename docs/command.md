@@ -103,6 +103,8 @@ and end when you log out. `plumora --json timers` has an object in each line, wi
 plumora leave               # asks how: the panel behind the power button of the start menu
 plumora leave off           # begins with it at once
 plumora leave log-out       # also lock, restart, sleep and hibernate
+plumora leave sleep --on-battery    # only if the battery is used, for when nobody is there
+plumora leave sleep --plugged-in    # only if it is not
 plumora lock                # locks the screens, and comes back when they are
 ```
 
@@ -140,6 +142,18 @@ plumora back      # what was played before it
 
 Super+A does the first one, and the keys for music on the keyboard do the others, also while the screen is locked. They reach
 the program that plays, or that played last. It has to speak MPRIS, as most players and browsers do.
+
+## Microphones
+
+```sh
+plumora microphone        # turns all of them off, or on again
+plumora microphone on     # only does this one of both
+plumora microphone off
+```
+
+The key for the microphone on many laptops does the first one, behind the locked screens too. The page "Shortcuts" has it for
+other keys as well, and "Hold it to talk": the microphones hear as long as you hold that key. While all of them are off the bar
+has a sign for it.
 
 ## For scripts
 

@@ -13,6 +13,7 @@ use crate::entries::{Entry, entries, fit};
 use crate::order::{Order, Pulled};
 use crate::programs;
 use crate::rail::{BUTTON, Rail};
+use crate::status::{Status, about_level};
 use crate::teller::Teller;
 
 const BETWEEN: f32 = 4.0;
@@ -103,7 +104,7 @@ pub fn show<'a>(
     ui: &mut Ui,
     (teller, order): (&mut Teller, &mut Order),
     from: f32,
-    (row, badges): (&'a Row, &[Badge]),
+    (row, badges, status): (&'a Row, &[Badge], &mut Status),
     desktop: &mut Desktop,
 ) -> Option<(&'a Entry, Rect)> {
     let (mut left, mut wanted) = (from, None);
@@ -149,7 +150,17 @@ pub fn show<'a>(
                 ui.ctx.request_repaint();
             }
         }
-        teller.tell_windows(ui, &response, place, (&told(entry, &own, desktop), &small(&own)));
+        if response.hovered {
+            status.wheel.turn_program(ui.ctx.input.scroll.y, &entry.program, &mut status.sound, desktop);
+        }
+        match status.wheel.told(&entry.program, &status.sound, desktop).filter(|_| response.hovered) {
+            Some((level, rest)) => {
+                ui.ctx.request_repaint_after(rest);
+                let text = format!("{} · {}", desktop.words.say("Sound"), about_level(level, &desktop.words));
+                teller.tell(ui, &response, place, &text);
+            }
+            None => teller.tell_windows(ui, &response, place, (&told(entry, &own, desktop), &small(&own))),
+        }
         if response.secondary_clicked {
             wanted = Some((entry, place));
         }

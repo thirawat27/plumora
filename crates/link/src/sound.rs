@@ -41,6 +41,13 @@ pub struct Level {
     pub is_silent: bool,
 }
 
+impl Sound {
+    /// Whether there is a microphone, and none of them hears anything.
+    pub fn is_deaf(&self) -> bool {
+        !self.inputs.is_empty() && self.inputs.iter().all(|input| input.level.is_silent)
+    }
+}
+
 /// Something that has a level.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -57,4 +64,6 @@ pub enum SoundAct {
     Choose(Source),
     Loud(Source, u16),
     Silent(Source, bool),
+    /// Whether any microphone hears something. Without a word it is the other way than now.
+    Hear(Option<bool>),
 }
