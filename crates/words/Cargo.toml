@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 jiff.workspace = true
+plumora-base.workspace = true
 
 [lints]
 workspace = true

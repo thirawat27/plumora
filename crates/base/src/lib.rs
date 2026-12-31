@@ -9,7 +9,7 @@ mod text;
 
 pub use always::always;
 pub use files::write_whole;
-pub use programs::place_of;
+pub use programs::{place_of, prefix};
 pub use secret::forget;
 pub use shape::Area;
 pub use text::clean;

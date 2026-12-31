@@ -11,7 +11,8 @@ use crate::po;
 const BUILT_IN: [(&str, &str); 2] =
     [("ar", include_str!("../../../assets/words/ar.po")), ("th", include_str!("../../../assets/words/th.po"))];
 
-/// Files such as `th.po` in these folders come before what is built in, and the first folder before the second.
+/// Files such as `th.po` in these folders come before what is built in, and the first folder before the second. Before
+/// them comes the one that belongs to the program, wherever it was put.
 const FOLDERS: [&str; 2] = ["/usr/local/share/plumora/words", "/usr/share/plumora/words"];
 
 pub struct Words {
@@ -28,7 +29,12 @@ pub const fn to_say(english: &'static str) -> &'static str {
 impl Words {
     /// Reads the files of the language. One that is broken counts as far as it can be read.
     pub fn of(language: Language) -> Self {
-        Self::with(language, &FOLDERS.map(Path::new))
+        let own = plumora_base::prefix().join("share/plumora/words");
+        let mut folders = FOLDERS.map(Path::new).to_vec();
+        if !folders.contains(&own.as_path()) {
+            folders.insert(0, &own);
+        }
+        Self::with(language, &folders)
     }
 
     pub(crate) fn with(language: Language, folders: &[&Path]) -> Self {

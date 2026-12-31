@@ -14,7 +14,7 @@ use signal_hook::iterator::Signals;
 use plumora_base::place_of;
 use plumora_settings::{Settings, tell_manager};
 
-use crate::language;
+use crate::{language, own_place};
 
 /// The second one needs no 3D, and has no blur.
 const ALL: [&str; 2] = ["luminus", "luminus-plain"];
@@ -76,6 +76,8 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
         .args(["--ready", "1", "--trusted", "0"])
         .args(config.iter().flat_map(|config| [OsStr::new("--config"), config.as_os_str()]))
         .envs(language)
+        .envs(own_place::data())
+        .envs(own_place::devices())
         .stdin(door.try_clone().map_err(said)?)
         .stdout(Stdio::piped())
         .spawn()

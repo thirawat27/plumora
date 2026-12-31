@@ -4,6 +4,7 @@
 mod companions;
 mod door;
 mod language;
+mod own_place;
 mod surroundings;
 mod window_manager;
 
@@ -51,8 +52,10 @@ fn run() -> Result<(), String> {
     let manager = window_manager::start(&side_of_manager)?;
     // So that the door notices when the window manager has gone.
     drop(side_of_manager);
-    let surroundings = surroundings::of(manager.places());
+    let mut surroundings = surroundings::of(manager.places());
     surroundings::tell(&surroundings);
+    // This is not for the services of the person, which may outlive the session.
+    surroundings.extend(own_place::data());
     companions::start(&surroundings, door);
     let ended = manager.wait();
     surroundings::forget();
