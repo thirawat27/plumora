@@ -8,12 +8,14 @@ use std::path::{Path, PathBuf};
 pub struct Folders {
     data: Vec<PathBuf>,
     home: Option<PathBuf>,
+    /// With what somebody has chosen, the most important first.
+    choices: Vec<PathBuf>,
 }
 
 impl Folders {
     /// `data` are folders such as `/usr/share`, the most important first. `home` can have icons in `.icons`.
     pub fn new(data: Vec<PathBuf>, home: Option<PathBuf>) -> Self {
-        let mut folders = Self { data: Vec::new(), home };
+        let mut folders = Self { data: Vec::new(), home, choices: Vec::new() };
         for folder in data {
             // The specification says that others do not count.
             if folder.is_absolute() && !folders.data.contains(&folder) {
@@ -30,6 +32,10 @@ impl Folders {
 
     fn from(variable: &dyn Fn(&str) -> Option<PathBuf>) -> Self {
         let home = variable("HOME").filter(|it| it.is_absolute());
+        let chosen = variable("XDG_CONFIG_HOME").filter(|it| it.is_absolute());
+        let chosen = chosen.or_else(|| home.as_ref().map(|it| it.join(".config")));
+        let all = variable("XDG_CONFIG_DIRS").unwrap_or_else(|| "/etc/xdg".into());
+        let choices = chosen.into_iter().chain(split_paths(&all)).filter(|it| it.is_absolute()).collect();
         let own = variable("XDG_DATA_HOME").filter(|it| it.is_absolute());
         let own = own.or_else(|| home.as_ref().map(|it| it.join(".local/share")));
         let system = variable("XDG_DATA_DIRS").unwrap_or_else(|| "/usr/local/share:/usr/share".into());
@@ -38,11 +44,17 @@ impl Folders {
         // Most distributions name these in XDG_DATA_DIRS. Where not, the system has the last word.
         data.extend(own.map(|it| it.join("flatpak/exports/share")));
         data.extend(["/var/lib/flatpak/exports/share", "/var/lib/snapd/desktop"].map(PathBuf::from));
-        Self::new(data, home)
+        Self { choices, ..Self::new(data, home) }
     }
 
     pub(crate) fn applications(&self) -> impl Iterator<Item = PathBuf> {
         self.data.iter().map(|it| it.join("applications"))
+    }
+
+    /// Where a file with choices can be. One for this desktop alone comes before that for all.
+    pub(crate) fn defaults(&self, name: &str) -> Vec<PathBuf> {
+        let folders = self.choices.iter().cloned().chain(self.applications());
+        folders.flat_map(|folder| [folder.join(format!("plumora-{name}")), folder.join(name)]).collect()
     }
 
     /// The folders with themes of icons.
@@ -95,5 +107,10 @@ mod tests {
             "/var/lib/snapd/desktop",
         ];
         assert_eq!(data(&said), folders);
+        let folders = Folders::from(&|name| said.iter().find(|it| it.0 == name).map(|it| it.1.into()));
+        let all = folders.defaults("a.list");
+        let first = ["/home/a/.config/plumora-a.list", "/home/a/.config/a.list", "/etc/xdg/plumora-a.list"];
+        assert_eq!(all[..3], first.map(PathBuf::from));
+        assert_eq!(all.last(), Some(&PathBuf::from("/var/lib/snapd/desktop/applications/a.list")));
     }
 }

@@ -10,6 +10,7 @@ mod program;
 mod start;
 mod terminal;
 mod theme;
+mod usual;
 mod window;
 
 pub use changes::Changes;
@@ -18,4 +19,5 @@ pub use folders::Folders;
 pub use icons::Icons;
 pub use program::{Action, Program, installed};
 pub use start::{Start, StartError};
+pub use usual::{Defaults, Role};
 pub use window::of_window;

@@ -16,6 +16,7 @@ use rustix::time::{
 use crate::files::programs_in;
 use crate::folders::Folders;
 use crate::theme::LAST;
+use crate::usual::FILES;
 
 /// What comes so soon after the first change belongs to it: an installation writes many files.
 const PAUSE: Timespec = Timespec { tv_sec: 0, tv_nsec: 400_000_000 };
@@ -33,6 +34,8 @@ pub struct Changes {
     is_running: bool,
     applications: Vec<PathBuf>,
     icons: Vec<PathBuf>,
+    /// The files in which somebody chooses programs.
+    choices: Vec<PathBuf>,
     watched: HashMap<i32, Interest>,
 }
 
@@ -42,7 +45,7 @@ struct Interest {
     /// The files of programs, and folders with more of them.
     programs: bool,
     everything: bool,
-    /// A folder that is not there yet, or one on the way to it.
+    /// A folder that is not there yet, or one on the way to it. Also files that count here.
     awaited: Vec<Vec<u8>>,
 }
 
@@ -57,7 +60,9 @@ impl Changes {
         // The icons of a program often come after its file. Whoever installs them renews the index in this folder.
         let icons = folders.icons().iter().map(|it| it.join(LAST)).collect();
         let applications = folders.applications().collect();
-        let mut changes = Self { any, watch, timer, is_running: false, applications, icons, watched: HashMap::new() };
+        let choices = FILES.iter().flat_map(|name| folders.defaults(name)).collect();
+        let watched = HashMap::new();
+        let mut changes = Self { any, watch, timer, is_running: false, applications, icons, choices, watched };
         changes.watch()?;
         Ok(changes)
     }
@@ -144,6 +149,13 @@ impl Changes {
                 return Err(error);
             }
             is_whole &= is_there || self.await_folder(&folder)?;
+        }
+        for file in self.choices.clone() {
+            let (Some(folder), Some(name)) = (file.parent(), file.file_name()) else { continue };
+            match self.add(folder)? {
+                Some(interest) => interest.awaited.push(name.as_encoded_bytes().to_vec()),
+                None => is_whole &= self.await_folder(folder)?,
+            }
         }
         for folder in self.icons.clone() {
             match self.add(&folder)? {

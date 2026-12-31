@@ -133,3 +133,17 @@ fn an_installation_that_takes_long_does_not_hide_its_end() {
     writer.join().unwrap();
     assert!((2..=6).contains(&count), "{count}");
 }
+
+#[test]
+fn another_choice_of_programs_is_heard() {
+    let mut waiting = Waiting::new("choice", &["own/applications", "system"]);
+    assert!(!waiting.hears());
+    waiting.write("own/applications/notes.txt");
+    assert!(!waiting.hears());
+    waiting.write("own/applications/mimeapps.list");
+    assert!(waiting.hears());
+    fs::create_dir_all(waiting.root.join("system/applications")).unwrap();
+    assert!(waiting.hears());
+    waiting.write("system/applications/plumora-mimeapps.list");
+    assert!(waiting.hears());
+}
