@@ -40,16 +40,23 @@ pub fn inside(root: &Path) -> Command {
     command
 }
 
-/// The same with what Cargo keeps, so that it does not build everything each time.
-fn cargo(root: &Path, distribution: Distribution) -> Command {
+/// Cargo takes what is newer than the code for a build of it, also when another copy of the project was built there.
+const FORGET_OTHERS: &str = "[ \"$(cat /target/project 2> /dev/null)\" = \"$PROJECT\" ] || \
+    { cargo clean --quiet --workspace && echo \"$PROJECT\" > /target/project; }";
+
+/// The same with what Cargo keeps, so that it does not build everything each time. What `more` gives to Docker ends with
+/// the image, and `what` are words for the shell.
+fn cargo(root: &Path, distribution: Distribution, more: &[&str], what: &str) -> Result<(), String> {
     let mut command = inside(root);
     command.args(["--volume", &format!("plumora-target-{}:/target", distribution.name)]).args([
         "--volume",
         "plumora-registry:/opt/cargo/registry",
         "--env",
         "CARGO_TARGET_DIR=/target",
+        "--env",
+        &format!("PROJECT={}", root.display()),
     ]);
-    command
+    run(command.args(more).args(["sh", "-c", &format!("{FORGET_OTHERS} && {what}")]))
 }
 
 /// Builds the programs in Rust for all distributions and says in which folder they are.
@@ -60,7 +67,7 @@ pub fn programs(root: &Path) -> Result<PathBuf, String> {
     empty(&folder)?;
     let build = "cargo build --quiet --release --locked --workspace --exclude plumora-dev && \
                  find /target/release -maxdepth 1 -name 'plumora*' -type f -executable -exec cp {} /out/ \\;";
-    run(cargo(root, oldest).args(["--volume", &format!("{}:/out", folder.display()), &image, "sh", "-c", build]))?;
+    cargo(root, oldest, &["--volume", &format!("{}:/out", folder.display()), &image], build)?;
     Ok(folder)
 }
 
@@ -70,5 +77,5 @@ pub fn test(root: &Path, distribution: Distribution) -> Result<(), String> {
     let tests = "cmp protocol/luminus-shell-v1.xml /usr/src/luminus/protocol/luminus-shell-v1.xml && \
                  cargo clippy --quiet --locked --workspace --all-targets -- -D warnings && \
                  cargo test --quiet --locked --workspace";
-    run(cargo(root, distribution).args([&image, "sh", "-c", tests]))
+    cargo(root, distribution, &[&image], tests)
 }
