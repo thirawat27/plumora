@@ -64,6 +64,8 @@ pub enum Act {
     Page(String),
     /// Brings the window of this program to the front.
     Raise(String),
+    /// Opens the start menu on the screen of this name, or closes it.
+    Menu(Option<String>),
 }
 
 /// From the daemon.
@@ -93,6 +95,7 @@ pub enum Topic {
     Frames,
     Page,
     Raise,
+    Menu,
 }
 
 /// How something is, always all of it.
@@ -117,6 +120,8 @@ pub enum State {
     Frame(Frame),
     Page(String),
     Raise(String),
+    /// On which screen the start menu is open. The name is empty where nobody knows it.
+    Menu(Option<String>),
 }
 
 impl State {
@@ -135,6 +140,7 @@ impl State {
             Self::Frame(_) => Topic::Frames,
             Self::Page(_) => Topic::Page,
             Self::Raise(_) => Topic::Raise,
+            Self::Menu(_) => Topic::Menu,
         }
     }
 }

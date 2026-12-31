@@ -55,6 +55,7 @@ fn run() -> Result<(), String> {
     let screen = Screen::start(Default::default(), tell());
     let passes = Arc::clone(&hub);
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
+    let own = Arc::clone(&hub);
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Try { name, word, seconds } => keeper.try_out(&name, &word, seconds),
@@ -69,6 +70,10 @@ fn run() -> Result<(), String> {
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.
             let _ = heard(&State::Frame(frame));
+            Ok(())
+        }
+        Act::Menu(screen) => {
+            own.tell(State::Menu(screen));
             Ok(())
         }
         Act::Page(page) => heard(&State::Page(page)),

@@ -148,6 +148,17 @@ fn pictures_are_measured_only_while_somebody_wants_to_know() {
 }
 
 #[test]
+fn the_bar_and_the_menu_know_where_the_menu_is_open() {
+    let daemon = Daemon::start("menu");
+    let (mut menu, mut bar) = (Talk::begin(&daemon.socket()).unwrap(), Talk::begin(&daemon.socket()).unwrap());
+    menu.follow(&[Topic::Menu]).unwrap();
+    for screen in [Some("DP-1".to_string()), None] {
+        bar.act(Act::Menu(screen.clone())).unwrap();
+        assert_eq!(menu.state().unwrap(), State::Menu(screen));
+    }
+}
+
+#[test]
 fn who_follows_finds_the_next_daemon() {
     let mut daemon = Daemon::start("crash");
     let mut follower = Follower::new(daemon.socket(), &[Topic::Settings]);
