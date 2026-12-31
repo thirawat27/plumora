@@ -1,4 +1,5 @@
 dbus
+kbd
 mkinitcpio
 wayland-utils
 xkeyboard-config

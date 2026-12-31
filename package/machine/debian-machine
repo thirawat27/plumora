@@ -2,6 +2,7 @@ dbus
 dbus-user-session
 e2fsprogs
 initramfs-tools
+kbd
 libpam-systemd
 systemd-sysv
 udev
