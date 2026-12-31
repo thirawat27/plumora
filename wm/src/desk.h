@@ -1,0 +1,40 @@
+// What is seen of all windows, which one is in front, and which one has the keyboard.
+#ifndef PLUMORA_DESK_H
+#define PLUMORA_DESK_H
+
+#include <stdbool.h>
+
+struct server;
+struct space;
+struct window;
+struct wlr_surface;
+
+// A window comes to the list and to its workspace, or goes.
+void desk_add(struct window *window);
+void desk_remove(struct window *window);
+
+// Gives it the keyboard and brings it to the front, also when it was put away or is on another workspace. NULL takes
+// the keyboard away.
+void desk_use(struct server *server, struct window *window);
+// The one that was used before, on the same screen.
+void desk_use_next(struct server *server);
+// A layer keeps the keyboard for itself, or with NULL gives it back.
+void desk_hold_keyboard(struct server *server, struct wlr_surface *holder);
+
+void desk_minimize(struct window *window, bool minimized);
+// In front of all other windows, also when it is not used.
+void desk_keep_on_top(struct window *window, bool on_top);
+// Puts all windows away that are seen, or brings those back that were put away so.
+void desk_clear(struct server *server);
+// Which window lies above which, after one of them began or stopped to fill its screen.
+void desk_arrange(struct server *server);
+// Shows and hides windows after screens have come or gone.
+void desk_look(struct server *server);
+
+// The screen of this workspace shows it, and its window that was used last gets the keyboard. A window that the pointer
+// holds comes along.
+void desk_show(struct space *space);
+// Its dialogs come along. This does not change which window has the keyboard.
+void desk_put(struct window *window, struct space *space);
+
+#endif

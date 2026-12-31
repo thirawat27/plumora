@@ -8,6 +8,7 @@
 #include <wlr/xwayland/shell.h>
 #include <wlr/xwayland/xwayland.h>
 
+#include "desk.h"
 #include "frame.h"
 #include "pointer.h"
 #include "scene.h"
@@ -146,7 +147,7 @@ static void show(struct x11_window *own) {
 		}
 		// Such as a program that starts others, which is only a line to type in.
 		if (window->server->holder == NULL && wlr_xwayland_surface_override_redirect_wants_focus(surface)) {
-			windows_hold_keyboard(window->server, surface->surface);
+			desk_hold_keyboard(window->server, surface->surface);
 		}
 		return;
 	}
@@ -167,7 +168,7 @@ static void hide(struct x11_window *own) {
 		own->menu = NULL;
 	}
 	if (server->holder == own->surface->surface) {
-		windows_hold_keyboard(server, NULL);
+		desk_hold_keyboard(server, NULL);
 	}
 	if (own->window.shown) {
 		pointer_let_go(&own->window);
@@ -241,6 +242,7 @@ static void on_request_configure(struct wl_listener *listener, void *data) {
 	} else {
 		struct wlr_box box = {event->x, event->y, event->width, event->height};
 		window_place(window, windows_reachable(window, box));
+		windows_settle(window);
 	}
 }
 
@@ -270,13 +272,13 @@ static void on_request_fullscreen(struct wl_listener *listener, void *data) {
 static void on_request_minimize(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_minimize);
 	const struct wlr_xwayland_minimize_event *event = data;
-	windows_minimize(&own->window, event->minimize);
+	desk_minimize(&own->window, event->minimize);
 }
 
 static void on_request_activate(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_activate);
 	if (own->window.shown) {
-		windows_use(own->window.server, &own->window);
+		desk_use(own->window.server, &own->window);
 	}
 }
 

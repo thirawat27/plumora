@@ -5,10 +5,12 @@
 #include <wlr/util/log.h>
 #include <xkbcommon/xkbcommon.h>
 
+#include "desk.h"
+#include "screen.h"
 #include "server.h"
 #include "snap.h"
+#include "space.h"
 #include "window.h"
-#include "windows.h"
 
 enum {
 	SHIFT = WLR_MODIFIER_SHIFT,
@@ -17,22 +19,29 @@ enum {
 	SUPER = WLR_MODIFIER_LOGO,
 };
 
+// Only windows of workspaces that a screen shows, and those that were put away there.
+static bool can_be_used(const struct window *window) {
+	return window->space != NULL && window->space->screen->space == window->space;
+}
+
 // Alt+Tab goes to the window that was used before, and with Shift to the one that has waited longest.
 static void use_next(struct server *server, uint32_t value) {
-	if (wl_list_empty(&server->windows)) {
-		return;
+	struct window *window;
+	wl_list_for_each(window, &server->windows, link) {
+		if (window != server->active && can_be_used(window)) {
+			desk_use(server, window);
+			return;
+		}
 	}
-	struct window *window = wl_container_of(server->windows.next, window, link);
-	if (server->active == window && window->link.next != &server->windows) {
-		window = wl_container_of(window->link.next, window, link);
-	}
-	windows_use(server, window);
 }
 
 static void use_last(struct server *server, uint32_t value) {
-	if (!wl_list_empty(&server->windows)) {
-		struct window *window = wl_container_of(server->windows.prev, window, link);
-		windows_use(server, window);
+	struct window *window;
+	wl_list_for_each_reverse(window, &server->windows, link) {
+		if (can_be_used(window)) {
+			desk_use(server, window);
+			return;
+		}
 	}
 }
 
@@ -50,12 +59,12 @@ static void snap(struct server *server, uint32_t direction) {
 
 static void keep_on_top(struct server *server, uint32_t value) {
 	if (server->active != NULL) {
-		windows_keep_on_top(server->active, !server->active->on_top);
+		desk_keep_on_top(server->active, !server->active->on_top);
 	}
 }
 
 static void show_desktop(struct server *server, uint32_t value) {
-	windows_show_desktop(server);
+	desk_clear(server);
 }
 
 // The keys of 0.4.0, and others that people know from Windows.
@@ -74,6 +83,12 @@ static const struct shortcut {
 	{SUPER, XKB_KEY_Right, snap, WLR_EDGE_RIGHT},
 	{SUPER, XKB_KEY_Up, snap, WLR_EDGE_TOP},
 	{SUPER, XKB_KEY_Down, snap, WLR_EDGE_BOTTOM},
+	{CTRL | SUPER, XKB_KEY_Left, space_go_left, 0},
+	{CTRL | SUPER, XKB_KEY_Right, space_go_right, 0},
+	{CTRL | SHIFT | SUPER, XKB_KEY_Left, space_take_left, 0},
+	{CTRL | SHIFT | SUPER, XKB_KEY_Right, space_take_right, 0},
+	{CTRL | SUPER, XKB_KEY_d, space_add, 0},
+	{CTRL | SUPER, XKB_KEY_F4, space_remove, 0},
 };
 
 static struct xkb_keymap *english;
@@ -108,6 +123,15 @@ static const struct shortcut *find(uint32_t modifiers, xkb_keysym_t sign) {
 	return NULL;
 }
 
+// Super with a digit goes to that workspace, and with Shift the window comes along.
+static bool use_number(struct server *server, uint32_t modifiers, xkb_keysym_t sign) {
+	if (sign < XKB_KEY_1 || sign > XKB_KEY_9 || (modifiers & ~(uint32_t)SHIFT) != SUPER) {
+		return false;
+	}
+	(modifiers == SUPER ? space_go : space_take)(server, sign - XKB_KEY_1 + 1);
+	return true;
+}
+
 bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t key) {
 	const uint32_t modifiers = wlr_keyboard_get_modifiers(keyboard) & (SHIFT | CTRL | ALT | SUPER);
 	// The numbers of Linux begin 8 below those of XKB.
@@ -121,7 +145,7 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 		shortcut = find(modifiers, sign_of(english, code, 0));
 	}
 	if (shortcut == NULL) {
-		return false;
+		return use_number(server, modifiers, sign_of(english, code, 0));
 	}
 	shortcut->does(server, shortcut->value);
 	return true;

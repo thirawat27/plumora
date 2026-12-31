@@ -8,12 +8,12 @@
 #include <wlr/util/log.h>
 
 #include "background.h"
+#include "desk.h"
 #include "popup.h"
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
 #include "window.h"
-#include "windows.h"
 
 struct layer {
 	enum owner owner; // OWNER_LAYER
@@ -95,7 +95,7 @@ static void share_keyboard(struct server *server) {
 	}
 	struct wlr_surface *surface = holder != NULL ? holder->surface->surface : NULL;
 	if (surface != server->holder) {
-		windows_hold_keyboard(server, surface);
+		desk_hold_keyboard(server, surface);
 	}
 }
 
@@ -172,8 +172,7 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 	struct wlr_layer_surface_v1 *surface = data;
 	if (surface->output == NULL) {
 		// On the screen that is used.
-		struct screen *screen = screens_at(server, server->active != NULL ? server->active->box.x : 0,
-			server->active != NULL ? server->active->box.y : 0);
+		const struct screen *screen = screens_used(server);
 		surface->output = screen != NULL ? screen->output : NULL;
 	}
 	struct layer *layer = surface->output != NULL ? calloc(1, sizeof(*layer)) : NULL;

@@ -6,6 +6,7 @@
 #include <wlr/util/log.h>
 #include <wlr/xcursor.h>
 
+#include "desk.h"
 #include "effects.h"
 #include "scene.h"
 #include "server.h"
@@ -234,7 +235,7 @@ void frame_release(void) {
 	}
 	struct window *window = held.frame->window;
 	if (held.button == TITLE_HIDE) {
-		windows_minimize(window, true);
+		desk_minimize(window, true);
 	} else if (held.button == TITLE_FILL) {
 		windows_maximize(window, !window->maximized);
 	} else {

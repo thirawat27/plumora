@@ -6,6 +6,7 @@
 #include <wlr/types/wlr_foreign_toplevel_management_v1.h>
 #include <wlr/util/log.h>
 
+#include "desk.h"
 #include "picture.h"
 #include "server.h"
 #include "window.h"
@@ -15,6 +16,7 @@ struct entry {
 	struct window *window;
 	struct wlr_foreign_toplevel_handle_v1 *handle;
 	struct wlr_ext_foreign_toplevel_handle_v1 *name;
+	struct wlr_output *output; // where it is, or NULL
 	struct picture *picture; // NULL until somebody asks for it
 
 	struct wl_listener change;
@@ -46,6 +48,16 @@ static void on_change(struct wl_listener *listener, void *data) {
 	wlr_foreign_toplevel_handle_v1_set_maximized(entry->handle, window->maximized);
 	wlr_foreign_toplevel_handle_v1_set_minimized(entry->handle, window->minimized);
 	wlr_foreign_toplevel_handle_v1_set_fullscreen(entry->handle, window->fullscreen);
+	struct wlr_output *output = window->space != NULL ? window->space->screen->output : NULL;
+	if (entry->output != output) {
+		if (entry->output != NULL) {
+			wlr_foreign_toplevel_handle_v1_output_leave(entry->handle, entry->output);
+		}
+		if (output != NULL) {
+			wlr_foreign_toplevel_handle_v1_output_enter(entry->handle, output);
+		}
+		entry->output = output;
+	}
 	const struct wlr_ext_foreign_toplevel_handle_v1_state state = {.title = title, .app_id = program};
 	wlr_ext_foreign_toplevel_handle_v1_update_state(entry->name, &state);
 }
@@ -69,7 +81,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 
 static void on_request_activate(struct wl_listener *listener, void *data) {
 	struct entry *entry = wl_container_of(listener, entry, request_activate);
-	windows_use(entry->window->server, entry->window);
+	desk_use(entry->window->server, entry->window);
 }
 
 static void on_request_maximize(struct wl_listener *listener, void *data) {
@@ -81,7 +93,7 @@ static void on_request_maximize(struct wl_listener *listener, void *data) {
 static void on_request_minimize(struct wl_listener *listener, void *data) {
 	struct entry *entry = wl_container_of(listener, entry, request_minimize);
 	const struct wlr_foreign_toplevel_handle_v1_minimized_event *event = data;
-	windows_minimize(entry->window, event->minimized);
+	desk_minimize(entry->window, event->minimized);
 }
 
 static void on_request_fullscreen(struct wl_listener *listener, void *data) {

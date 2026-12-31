@@ -15,6 +15,7 @@
 #include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 
+#include "desk.h"
 #include "frame.h"
 #include "layer.h"
 #include "scene.h"
@@ -189,7 +190,10 @@ static void stop_work(struct pointer *pointer) {
 		window_place(window, window->wanted);
 		window_tell(window);
 	} else if (pointer->work == WORK_MOVE) {
-		snap_drop(window);
+		window->carried = false;
+		if (!snap_drop(window)) {
+			windows_settle(window);
+		}
 	}
 	pointer->work = WORK_NONE;
 }
@@ -200,6 +204,7 @@ static void start_work(struct window *window, enum work work, const char *shape)
 		return;
 	}
 	pointer->work = work;
+	window->carried = work == WORK_MOVE;
 	pointer->window = window;
 	pointer->from = window->box;
 	pointer->from_x = pointer->cursor->x;
@@ -230,6 +235,7 @@ void pointer_let_go(struct window *window) {
 	struct pointer *pointer = window->server->pointer;
 	if (pointer->window == window) {
 		snap_hide();
+		window->carried = false;
 		window->resized = false;
 		pointer->window = NULL;
 		pointer->work = WORK_NONE;
@@ -262,12 +268,14 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	struct server *server = pointer->server;
 	struct below below = look(pointer);
 	struct window *window = window_of(&below);
+	struct screen *screen = screens_at(server, pointer->cursor->x, pointer->cursor->y);
+	server->screen = screen != NULL ? screen : server->screen;
 	layers_clicked(server, window == NULL ? below.surface : NULL);
 	if (window == NULL) {
 		return false;
 	}
 	if (server->active != window) {
-		windows_use(server, window);
+		desk_use(server, window);
 	}
 	struct wlr_keyboard *keyboard = wlr_seat_get_keyboard(server->seat);
 	bool super = keyboard != NULL && wlr_keyboard_get_modifiers(keyboard) == WLR_MODIFIER_LOGO;

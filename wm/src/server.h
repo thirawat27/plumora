@@ -51,6 +51,7 @@ struct server {
 	struct wl_list windows; // struct window.link, the one used last comes first
 	struct wl_list layers; // struct layer.link
 
+	struct screen *screen; // the one that was used last, or NULL: see screens_used
 	struct window *active; // the window that has the keyboard, or gets it back
 	struct wlr_surface *holder; // a layer that keeps the keyboard for itself, or NULL
 
@@ -59,6 +60,9 @@ struct server {
 
 	struct {
 		struct wl_signal window_shown; // struct window
+		struct wl_signal screen_gone; // struct screen, whose workspaces are still there
+		struct wl_signal space_gone; // struct space, which has no windows any more
+		struct wl_signal spaces_change; // there are others, or a screen shows another one
 		struct wl_signal screen_free; // the free part of the screens has changed
 		struct wl_signal titles_change; // the titles have another height or other colors
 	} events;

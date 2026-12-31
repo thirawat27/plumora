@@ -1,6 +1,8 @@
 #include "screen.h"
 
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 #include <wlr/backend.h>
 #include <wlr/types/wlr_output.h>
@@ -17,6 +19,54 @@ struct screens {
 };
 
 static struct screens parts;
+
+enum {
+	SPACES = 4, // of a new screen
+};
+
+struct space *screens_add_space(struct screen *screen, const char *name) {
+	struct space *space = calloc(1, sizeof(*space));
+	char *copy = name != NULL ? strdup(name) : NULL;
+	if (space == NULL || (name != NULL && copy == NULL)) {
+		wlr_log_errno(WLR_ERROR, "Cannot add a workspace");
+		free(space);
+		free(copy);
+		return NULL;
+	}
+	space->screen = screen;
+	space->name = copy;
+	wl_list_insert(screen->spaces.prev, &space->link);
+	return space;
+}
+
+void screens_remove_space(struct space *space) {
+	wl_signal_emit_mutable(&space->screen->server->events.space_gone, space);
+	wl_list_remove(&space->link);
+	free(space->name);
+	free(space);
+}
+
+struct space *screens_space(const struct screen *screen, unsigned number) {
+	struct space *space;
+	wl_list_for_each(space, &screen->spaces, link) {
+		if (--number == 0) {
+			return space;
+		}
+	}
+	return wl_container_of(screen->spaces.prev, space, link);
+}
+
+unsigned screens_number(const struct space *space) {
+	unsigned number = 1;
+	const struct space *other;
+	wl_list_for_each(other, &space->screen->spaces, link) {
+		if (other == space) {
+			break;
+		}
+		number++;
+	}
+	return number;
+}
 
 static void on_frame(struct wl_listener *listener, void *data) {
 	struct screen *screen = wl_container_of(listener, screen, frame);
@@ -39,6 +89,14 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 	wl_list_remove(&screen->request_state.link);
 	wl_list_remove(&screen->destroy.link);
 	wl_list_remove(&screen->link);
+	if (screen->server->screen == screen) {
+		screen->server->screen = NULL;
+	}
+	wl_signal_emit_mutable(&screen->server->events.screen_gone, screen);
+	struct space *space, *next;
+	wl_list_for_each_safe(space, next, &screen->spaces, link) {
+		screens_remove_space(space);
+	}
 	free(screen);
 }
 
@@ -54,6 +112,17 @@ static bool switch_on(struct wlr_output *output) {
 	bool done = wlr_output_commit_state(output, &state);
 	wlr_output_state_finish(&state);
 	return done;
+}
+
+// Sockets change their numbers, so a screen is known by what it says about itself, if it says enough.
+static void set_name(struct screen *screen) {
+	const struct wlr_output *output = screen->output;
+	if (output->serial != NULL) {
+		snprintf(screen->name, sizeof(screen->name), "%s %s %s", output->make != NULL ? output->make : "",
+			output->model != NULL ? output->model : "", output->serial);
+	} else {
+		snprintf(screen->name, sizeof(screen->name), "%s", output->name);
+	}
 }
 
 static void on_new_output(struct wl_listener *listener, void *data) {
@@ -74,6 +143,17 @@ static void on_new_output(struct wl_listener *listener, void *data) {
 		return;
 	}
 	screen->output = output;
+	screen->server = server;
+	set_name(screen);
+	wl_list_init(&screen->spaces);
+	for (int number = 1; number <= SPACES; number++) {
+		screens_add_space(screen, NULL);
+	}
+	if (wl_list_empty(&screen->spaces)) {
+		free(screen);
+		return;
+	}
+	screen->space = screens_space(screen, 1);
 	screen->frame.notify = on_frame;
 	wl_signal_add(&output->events.frame, &screen->frame);
 	screen->request_state.notify = on_request_state;
@@ -116,6 +196,14 @@ struct screen *screens_of(struct server *server, const struct wlr_output *output
 		}
 	}
 	return NULL;
+}
+
+struct screen *screens_used(struct server *server) {
+	if (server->screen == NULL && !wl_list_empty(&server->screens)) {
+		// The first one that came.
+		server->screen = wl_container_of(server->screens.prev, server->screen, link);
+	}
+	return server->screen;
 }
 
 struct screen *screens_at(struct server *server, double x, double y) {

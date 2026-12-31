@@ -138,6 +138,17 @@ static void change_window(struct sheet *sheet) {
 	program_settle(all.program);
 }
 
+static void press_shortcut(struct program *program) {
+	enum { SHIFT = 1, CTRL = 4, SUPER = 64 };
+	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3};
+	if (any(3) == 0) {
+		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
+		return;
+	}
+	const uint32_t others = SUPER | (any(3) == 0 ? SHIFT : 0) | (any(3) == 0 ? CTRL : 0);
+	keys_press(program, others, keys[any(sizeof(keys) / sizeof(keys[0]))], (uint32_t)any(2));
+}
+
 static void do_something(void) {
 	struct program *program = all.program;
 	struct sheet **sheet = &all.sheets[any(SHEETS)];
@@ -157,7 +168,7 @@ static void do_something(void) {
 			change_window(*sheet);
 		}
 	} else if (what < 93) {
-		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
+		press_shortcut(program);
 	} else if (what < 95) {
 		change_drawer();
 	} else if (what < 97) {

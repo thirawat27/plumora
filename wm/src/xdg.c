@@ -8,6 +8,7 @@
 #include <wlr/util/log.h>
 
 #include "background.h"
+#include "desk.h"
 #include "frame.h"
 #include "pointer.h"
 #include "popup.h"
@@ -77,7 +78,7 @@ static uint32_t tell(struct window *window) {
 	// It has neighbors on all sides, so it draws no shadow and no round corners there.
 	const uint32_t sides = WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT;
 	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 ? sides : 0);
-	wlr_xdg_toplevel_set_suspended(toplevel, window->minimized);
+	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && !window->seen);
 	return wlr_xdg_toplevel_set_resizing(toplevel, window->resized);
 }
 
@@ -117,7 +118,7 @@ static void on_commit(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, commit);
 	struct wlr_xdg_surface *base = own->toplevel->base;
 	if (base->initial_commit) {
-		struct screen *screen = screens_at(own->window.server, 0, 0);
+		struct screen *screen = screens_used(own->window.server);
 		wlr_xdg_toplevel_set_wm_capabilities(own->toplevel, WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MAXIMIZE |
 			WLR_XDG_TOPLEVEL_WM_CAPABILITIES_FULLSCREEN | WLR_XDG_TOPLEVEL_WM_CAPABILITIES_MINIMIZE);
 		if (screen != NULL) {
@@ -177,7 +178,7 @@ static void on_request_fullscreen(struct wl_listener *listener, void *data) {
 
 static void on_request_minimize(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, request_minimize);
-	windows_minimize(&own->window, own->toplevel->requested.minimized);
+	desk_minimize(&own->window, own->toplevel->requested.minimized);
 }
 
 // Only while the pointer is really held down on this window: no program may take hold of the pointer by itself.

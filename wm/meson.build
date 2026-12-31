@@ -52,6 +52,7 @@ endforeach
 sources = files(
 	'src/background.c',
 	'src/card.c',
+	'src/desk.c',
 	'src/effects.c',
 	'src/frame.c',
 	'src/keyboard.c',
@@ -67,6 +68,7 @@ sources = files(
 	'src/shape.c',
 	'src/shortcut.c',
 	'src/snap.c',
+	'src/space.c',
 	'src/title.c',
 	'src/trial.c',
 	'src/trust.c',
@@ -101,6 +103,7 @@ protocols = {
 	'ext-background-effect-v1': background_effect,
 	'plumora-shell-v1': shell,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
+	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
 	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
@@ -126,7 +129,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['drag', 'effects', 'long', 'screens', 'snap', 'titles', 'trust', 'windows', 'x11']
+foreach name : ['drag', 'effects', 'long', 'screens', 'snap', 'spaces', 'titles', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

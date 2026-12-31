@@ -4,6 +4,7 @@
 #include <wlr/types/wlr_output_layout.h>
 #include <wlr/util/edges.h>
 
+#include "desk.h"
 #include "effects.h"
 #include "place.h"
 #include "scene.h"
@@ -34,7 +35,7 @@ static struct {
 // To the half that is nearest on the next screen, if there is one.
 static void go_on(struct window *window, uint32_t direction) {
 	double x = window->box.x + window->box.width / 2.0, y = window->box.y + window->box.height / 2.0;
-	const struct screen *screen = screens_at(window->server, x, y);
+	const struct screen *screen = window->space != NULL ? window->space->screen : NULL;
 	struct wlr_output *next = NULL;
 	if (screen != NULL) {
 		// Both count the edges in the same way.
@@ -69,7 +70,7 @@ void snap_toward(struct window *window, uint32_t direction) {
 	} else if (direction == WLR_EDGE_TOP) {
 		windows_maximize(window, true);
 	} else {
-		windows_minimize(window, true);
+		desk_minimize(window, true);
 	}
 }
 

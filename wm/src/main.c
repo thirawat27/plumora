@@ -28,6 +28,7 @@
 #include "screen.h"
 #include "server.h"
 #include "shortcut.h"
+#include "space.h"
 #include "title.h"
 #include "trial.h"
 #include "trust.h"
@@ -117,6 +118,9 @@ static void trust_all(struct server *server) {
 static bool start(struct server *server) {
 	parts.server = server;
 	wl_signal_init(&server->events.window_shown);
+	wl_signal_init(&server->events.screen_gone);
+	wl_signal_init(&server->events.space_gone);
+	wl_signal_init(&server->events.spaces_change);
 	wl_signal_init(&server->events.screen_free);
 	wl_signal_init(&server->events.titles_change);
 	server->display = wl_display_create();
@@ -171,6 +175,7 @@ static bool start(struct server *server) {
 	wishes_start(server);
 	x11_start(server);
 	list_start(server);
+	spaces_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
 	}
@@ -215,6 +220,7 @@ static void finish(struct server *server) {
 		wl_list_remove(&parts.new_virtual_pointer.link);
 		trial_finish(server);
 	}
+	spaces_finish(server);
 	list_finish(server);
 	wishes_finish(server);
 	xdg_finish(server);

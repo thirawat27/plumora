@@ -50,7 +50,8 @@ static void one_of_two(struct program *program) {
 	CHECK(menu->closed && !bar->closed);
 	int box[4];
 	struct shot shot = shot_screen(program);
-	CHECK(shot_find(&shot, RED, box) && box[1] == 40 && box[2] - box[0] == 399 && box[3] - box[1] == 299);
+	// It keeps its place, which was 230 below the upper edge there and is that far below the bar here.
+	CHECK(shot_find(&shot, RED, box) && box[0] == 440 && box[1] == 40 + 230 && box[2] - box[0] == 399 && box[3] - box[1] == 299);
 	sheet_close(menu);
 
 	// The same for one that fills its screen.
