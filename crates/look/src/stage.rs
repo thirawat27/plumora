@@ -127,7 +127,8 @@ impl Stage {
         };
         // The popup is the last one, and has to go before its layer.
         while let Some(place) = self.all.iter().rposition(|shown| !stays(shown)) {
-            client.close(self.all.remove(place).id);
+            let id = self.all.remove(place).id;
+            client.close(id);
         }
         for layer in wanted {
             if self.id_of(&layer).is_none() {
@@ -172,7 +173,8 @@ impl Stage {
             return;
         }
         if let Some(place) = place {
-            client.close(self.all.remove(place).id);
+            let id = self.all.remove(place).id;
+            client.close(id);
             self.make_stale();
         }
         match wanted.zip(there).and_then(|(popup, there)| Some((popup, client.open_popup(&there)?))) {
@@ -200,7 +202,8 @@ impl Stage {
                 let Some(place) = of(id, &mut self.all) else { return };
                 let is_on = |shown: &Shown| matches!(&shown.of, Of::Popup(popup) if self.id_of(&popup.on) == Some(id));
                 if let Some(popup) = self.all.iter().position(is_on) {
-                    client.close(self.all.remove(popup).id);
+                    let id = self.all.remove(popup).id;
+                    client.close(id);
                     program.popup_closed();
                 }
                 if let Of::Popup(_) = self.all.remove(place).of {

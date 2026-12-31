@@ -120,7 +120,8 @@ impl Client {
         popup::change(&self.state.layers, &self.state.globals, &self.queue.handle(), id, popup)
     }
 
-    /// The popups of a layer have to be closed before it.
+    /// The popups of a layer have to be closed before it, and whoever draws into it has to be gone. Otherwise the keyboard
+    /// does not come back from a popup.
     pub fn close(&mut self, id: LayerId) {
         self.state.layers.remove(id);
     }
@@ -155,7 +156,8 @@ impl Client {
         let until = until.into_iter().chain(self.state.keyboard.due()).min();
         let mut events =
             wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
-        events.extend(self.state.keyboard.again(Instant::now()).map(|(id, told)| Event::Key(id, told)));
+        let again = self.state.keyboard.again(Instant::now());
+        events.extend(again.map(|(id, told)| Event::Key(self.state.layers.keys_for(id), told)));
         Ok(events)
     }
 }

@@ -35,7 +35,7 @@ pub struct Popup {
     pub around: Area,
     pub side: Side,
     pub size: (u32, u32),
-    /// A click beside it closes it. That only works right after a click.
+    /// It has the keyboard, and a click beside it closes it. That only works right after a click.
     pub takes_clicks: bool,
 }
 
@@ -84,6 +84,7 @@ where
 {
     let shell = globals.shell.as_ref()?;
     let on = layers.target(popup.on)?;
+    let keys = popup.takes_clicks.then(|| layers.begin_keys(popup.on));
     let id = layers.next();
     let surface = globals.compositor.create_surface(handle, ());
     let of = shell.get_xdg_surface(&surface, handle, id);
@@ -101,6 +102,9 @@ where
         own.grab(seat, serial);
     }
     layers.add(id, connection, handle, globals, surface, Role::Popup(of, own));
+    if let Some(layer) = keys {
+        layers.give_keys(id, layer);
+    }
     Some(id)
 }
 

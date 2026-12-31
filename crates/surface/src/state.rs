@@ -250,7 +250,7 @@ impl Dispatch<WlKeyboard, ()> for State {
         _: &QueueHandle<Self>,
     ) {
         if let Some((id, told)) = state.keyboard.told(event, |surface| state.layers.of(surface)) {
-            state.events.push(Event::Key(id, told));
+            state.events.push(Event::Key(state.layers.keys_for(id), told));
         }
     }
 }

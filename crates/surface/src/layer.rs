@@ -14,7 +14,9 @@ use wayland_protocols::ext::background_effect::v1::client::ext_background_effect
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::WpFractionalScaleV1;
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1;
-use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{Anchor, ZwlrLayerSurfaceV1};
+use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{
+    Anchor, KeyboardInteractivity, ZwlrLayerSurfaceV1,
+};
 
 use crate::globals::Globals;
 use crate::screens::ScreenId;
@@ -75,6 +77,8 @@ struct Shown {
     /// In parts of 120, as Wayland tells it.
     scale: u32,
     look: Look,
+    /// The layer from which this popup takes the keyboard.
+    keys_of: Option<LayerId>,
 }
 
 #[derive(Debug, Default)]
@@ -97,7 +101,43 @@ impl Layers {
     }
 
     pub(crate) fn remove(&mut self, id: LayerId) {
-        self.all.remove(&id);
+        let gone = self.all.remove(&id).and_then(|shown| shown.keys_of);
+        if let Some(layer) = gone.filter(|layer| self.popup_with_keys(*layer).is_none()) {
+            self.ask_for_keys(layer, KeyboardInteractivity::None);
+        }
+    }
+
+    /// Has to come before the popup takes the clicks: from then on the window manager leaves the keyboard where it is. It
+    /// gives it to layers only, so the layer below asks. Says which one that is.
+    pub(crate) fn begin_keys(&self, on: LayerId) -> LayerId {
+        let layer = self.all.get(&on).and_then(|shown| shown.keys_of).unwrap_or(on);
+        self.ask_for_keys(layer, KeyboardInteractivity::Exclusive);
+        layer
+    }
+
+    pub(crate) fn give_keys(&mut self, popup: LayerId, layer: LayerId) {
+        if let Some(shown) = self.all.get_mut(&popup) {
+            shown.keys_of = Some(layer);
+        }
+    }
+
+    /// Whose the keys of a layer are: the last popup that has taken them, or its own.
+    pub(crate) fn keys_for(&self, layer: LayerId) -> LayerId {
+        self.popup_with_keys(layer).unwrap_or(layer)
+    }
+
+    fn popup_with_keys(&self, layer: LayerId) -> Option<LayerId> {
+        let popups = self.all.iter().filter(|(_, shown)| shown.keys_of == Some(layer));
+        popups.map(|(id, _)| *id).max_by_key(|id| id.0)
+    }
+
+    fn ask_for_keys(&self, layer: LayerId, how: KeyboardInteractivity) {
+        if let Some(Shown { objects, .. }) = self.all.get(&layer)
+            && let Role::Layer(role) = &objects.role
+        {
+            role.set_keyboard_interactivity(how);
+            objects.surface.commit();
+        }
     }
 
     /// The layer or popup to which a surface belongs.
@@ -184,7 +224,8 @@ impl Layers {
         };
         // Without a picture this only asks how large it may be.
         objects.surface.commit();
-        let shown = Shown { objects: Arc::new(objects), size: None, scale: PARTS, look: Look::default() };
+        let shown =
+            Shown { objects: Arc::new(objects), size: None, scale: PARTS, look: Look::default(), keys_of: None };
         self.all.insert(id, shown);
     }
 
