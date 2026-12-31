@@ -8,7 +8,7 @@ use std::process::{Child, Command, Stdio};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Ask, Follower, State, Talk, Topic, line};
+use plumora_link::{Act, Ask, Follower, State, Talk, Topic, VERSION, line};
 
 struct Daemon {
     folder: PathBuf,
@@ -143,7 +143,7 @@ fn who_talks_nonsense_disturbs_nobody() {
     old.write_all(line(&Ask::Hello(0)).as_bytes()).unwrap();
     let mut heard = String::new();
     old.read_to_string(&mut heard).unwrap();
-    assert_eq!(heard, "{\"hello\":1}\n");
+    assert_eq!(heard, format!("{{\"hello\":{VERSION}}}\n"));
     Talk::begin(&daemon.socket()).unwrap().act(set_dark("on")).unwrap();
 }
 
