@@ -51,6 +51,24 @@ pub fn plain(text: &str, lines: usize, longest: usize) -> String {
     clean.take(lines).collect::<Vec<_>>().join("\n")
 }
 
+/// The place in an address such as `file:///a%20b`.
+pub fn file_of(address: &str) -> Option<String> {
+    let place = address.strip_prefix("file://")?;
+    // The name of the computer can stand in front of it.
+    let place = &place[place.find('/')?..];
+    let mut bytes = Vec::with_capacity(place.len());
+    let mut rest = place.bytes();
+    while let Some(byte) = rest.next() {
+        bytes.push(if byte == b'%' {
+            let mut half = || char::from(rest.next()?).to_digit(16);
+            (half()? << 4 | half()?) as u8
+        } else {
+            byte
+        });
+    }
+    String::from_utf8(bytes).ok()
+}
+
 /// These turn the order of all that follows, also of what is not theirs.
 fn is_order(sign: char) -> bool {
     matches!(sign, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
@@ -58,12 +76,21 @@ fn is_order(sign: char) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{clean, plain};
+    use super::{clean, file_of, plain};
 
     #[test]
     fn texts_are_what_people_can_read() {
         assert_eq!(clean(" a\n\tb\u{0}c \u{202e}d"), "a b c d");
         assert_eq!(clean(&"ก".repeat(900)).chars().count(), 200);
+    }
+
+    #[test]
+    fn an_address_can_name_a_file() {
+        assert_eq!(file_of("file:///a%20%E0%B8%81/b").as_deref(), Some("/a ก/b"));
+        assert_eq!(file_of("file://host/a").as_deref(), Some("/a"));
+        for wrong in ["", "/a", "file://", "file://a", "file:///a%2", "file:///%ff", "https://a/b"] {
+            assert_eq!(file_of(wrong), None, "{wrong}");
+        }
     }
 
     #[test]

@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use plumora_base::{clean_to, plain};
+use plumora_base::{clean_to, file_of, plain};
 use plumora_link::{Button, Drawn, Notice, Reply, Sender, Weight};
 use zbus::Variant;
 
@@ -163,29 +163,10 @@ fn named_or_none(name: &str) -> Drawn {
 
 /// The name of an icon, or the place of a file on this computer.
 fn named(name: &str) -> Option<Drawn> {
-    let name = match name.strip_prefix("file://") {
-        // The name of the computer can stand in front of the place.
-        Some(place) => written(&place[place.find('/')?..])?,
-        None => name.to_string(),
-    };
+    let name = if name.starts_with("file://") { file_of(name)? } else { name.to_string() };
     let is_possible =
         !name.is_empty() && name.len() <= 1000 && !name.contains("://") && !name.contains(char::is_control);
     is_possible.then(|| Drawn { name, ..Drawn::default() })
-}
-
-/// `%20` is a space.
-fn written(place: &str) -> Option<String> {
-    let mut bytes = Vec::with_capacity(place.len());
-    let mut rest = place.bytes();
-    while let Some(byte) = rest.next() {
-        bytes.push(if byte == b'%' {
-            let mut half = || char::from(rest.next()?).to_digit(16);
-            (half()? << 4 | half()?) as u8
-        } else {
-            byte
-        });
-    }
-    String::from_utf8(bytes).ok()
 }
 
 #[cfg(test)]

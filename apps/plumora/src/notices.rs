@@ -3,29 +3,25 @@
 use std::io::Write;
 use std::time::{Duration, Instant, SystemTime};
 
-use plumora_link::{Act, Notice, NoticeAct, State, Talk, Topic, Weight};
+use plumora_link::{Act, Notice, NoticeAct, State, Topic, Weight};
 use serde_json::{Value, json};
 
+use crate::daemon::{act, talk};
 use crate::failure::Failure;
 
 /// The daemon tells what it has at once.
 const PATIENCE: Duration = Duration::from_secs(5);
 
-fn talk() -> Result<Talk, Failure> {
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))
-}
-
 pub fn show(title: &str, text: &str) -> Result<(), Failure> {
     if title.trim().is_empty() {
         return Err(Failure::Asked("a notice has to have a title".into()));
     }
-    let act = NoticeAct::Show { title: title.into(), text: text.into(), is_urgent: false, icon: String::new() };
-    Ok(talk()?.act(Act::Notice(act))?)
+    let show = NoticeAct::Show { title: title.into(), text: text.into(), is_urgent: false, icon: String::new() };
+    act(Act::Notice(show))
 }
 
 pub fn clear() -> Result<(), Failure> {
-    Ok(talk()?.act(Act::Notice(NoticeAct::CloseAll))?)
+    act(Act::Notice(NoticeAct::CloseAll))
 }
 
 /// The newest first.

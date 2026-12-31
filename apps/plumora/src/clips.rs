@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 use plumora_link::{Act, Clip, ClipAct, ClipWhat, State, Talk, Topic};
 use serde_json::{Value, json};
 
+use crate::daemon::talk;
 use crate::failure::Failure;
 
 /// The daemon tells what it has at once.
@@ -36,11 +37,6 @@ pub fn list(out: &mut impl Write, json: bool) -> Result<(), Failure> {
         }
     }
     Ok(())
-}
-
-fn talk() -> Result<Talk, Failure> {
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))
 }
 
 fn all(talk: &mut Talk) -> Result<Vec<Clip>, Failure> {

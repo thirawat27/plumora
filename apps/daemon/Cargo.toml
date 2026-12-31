@@ -13,6 +13,7 @@ plumora-leave.workspace = true
 plumora-link.workspace = true
 plumora-network.workspace = true
 plumora-notices.workspace = true
+plumora-player.workspace = true
 plumora-power.workspace = true
 plumora-screen.workspace = true
 plumora-settings.workspace = true

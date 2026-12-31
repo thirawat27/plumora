@@ -22,6 +22,7 @@ plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
 plumora-network = { path = "services/network" }
 plumora-notices = { path = "services/notices" }
+plumora-player = { path = "services/player" }
 plumora-power = { path = "services/power" }
 plumora-programs = { path = "crates/programs" }
 plumora-screen = { path = "services/screen" }

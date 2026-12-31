@@ -159,6 +159,19 @@ fn the_bar_and_the_menu_know_where_the_menu_is_open() {
 }
 
 #[test]
+fn the_command_for_the_panel_reaches_the_bar() {
+    let daemon = Daemon::start("panel");
+    let (mut command, mut bar) = (Talk::begin(&daemon.socket()).unwrap(), Talk::begin(&daemon.socket()).unwrap());
+    assert!(command.act(Act::Panel).is_err());
+    bar.follow(&[Topic::Panel, Topic::Menu]).unwrap();
+    // When it hears this, it is in the list.
+    command.act(Act::Menu(None)).unwrap();
+    assert_eq!(bar.state().unwrap(), State::Menu(None));
+    command.act(Act::Panel).unwrap();
+    assert_eq!(bar.state().unwrap(), State::Panel);
+}
+
+#[test]
 fn who_follows_finds_the_next_daemon() {
     let mut daemon = Daemon::start("crash");
     let mut follower = Follower::new(daemon.socket(), &[Topic::Settings]);
@@ -176,6 +189,21 @@ fn who_follows_finds_the_next_daemon() {
     let begin = Instant::now();
     until(|| follower.take() == [dark(true)]);
     assert!(begin.elapsed() < Duration::from_secs(2), "{:?}", begin.elapsed());
+}
+
+#[test]
+fn who_follows_can_want_to_know_more_and_less() {
+    let daemon = Daemon::start("more");
+    let mut follower = Follower::new(daemon.socket(), &[Topic::Settings]);
+    until(|| !follower.take().is_empty());
+    let all = [Topic::Settings, Topic::Menu];
+    follower.follow(&all);
+    assert!(follower.act(Act::Menu(None)));
+    until(|| follower.take() == [State::Menu(None)]);
+    follower.follow(&[Topic::Settings]);
+    assert!(follower.act(Act::Menu(Some("DP-1".into()))));
+    follower.follow(&all);
+    until(|| follower.take() == [State::Menu(Some("DP-1".into()))]);
 }
 
 #[test]

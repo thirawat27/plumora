@@ -2,16 +2,16 @@
 
 use std::io::Write;
 
-use plumora_link::{State, Talk, Topic};
+use plumora_link::{State, Topic};
 use plumora_settings::{ALL, Settings};
 use serde_json::json;
 
+use crate::daemon::talk;
 use crate::failure::Failure;
 use crate::setting::as_json;
 
 pub fn show(out: &mut impl Write) -> Result<(), Failure> {
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    let mut talk = Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))?;
+    let mut talk = talk()?;
     talk.follow(&[Topic::Settings])?;
     let mut before: Option<Settings> = None;
     loop {

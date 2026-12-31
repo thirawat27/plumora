@@ -142,7 +142,9 @@ impl Hub {
         let mut inside = self.inside();
         let Inside { states, listeners, .. } = &mut *inside;
         let Some(listener) = listeners.get_mut(&own) else { return };
-        for state in topics.iter().filter_map(|topic| states.get(topic)) {
+        // What it follows already it knows.
+        let new = topics.iter().filter(|topic| !listener.topics.contains(topic));
+        for state in new.filter_map(|topic| states.get(topic)) {
             listener.tell(&line(&Told::State(state.clone())).into());
         }
         listener.topics = topics;
@@ -194,6 +196,22 @@ mod tests {
         let _listener = join(&hub);
         assert!(hub.pass(&State::Settings("a = 1".into())));
         assert!(!hub.pass(&State::Page("sound".into())));
+    }
+
+    #[test]
+    fn who_wants_to_know_more_hears_only_what_is_new() {
+        let hub = Arc::new(Hub::default());
+        hub.tell(State::Settings("a = 1".into()));
+        hub.tell(State::Menu(None));
+        let mut listener = join(&hub);
+        let mut follow = |all: &[&[Topic]]| {
+            let asks: String = all.iter().map(|topics| line(&Ask::Follow(topics.to_vec()))).collect();
+            listener.write_all(asks.as_bytes()).unwrap();
+            Lines::default().read::<Told>(&listener).unwrap()
+        };
+        let menu = [Told::State(State::Menu(None))];
+        assert_eq!(follow(&[&[Topic::Settings, Topic::Menu]]), menu);
+        assert_eq!(follow(&[&[Topic::Settings], &[Topic::Settings, Topic::Menu]]), menu);
     }
 
     #[test]

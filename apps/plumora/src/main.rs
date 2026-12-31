@@ -1,6 +1,7 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
 mod clips;
+mod daemon;
 mod events;
 mod failure;
 mod leave;
@@ -15,6 +16,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
+use plumora_link::{Act, MusicAct};
 use plumora_link::{ClipAct, TimerAct};
 
 use failure::Failure;
@@ -39,6 +41,10 @@ plumora <command>
   timer stop <number>      ends this one before
   timers                   shows those that run, the next one first
   timers clear             ends them all
+  panel                    opens the control panel, or closes it
+  play                     goes on with the music or the film, or stops it for a while
+  pause                    stops it for a while
+  next, back               goes to what is played after it, or before it
   check                    looks for mistakes in the file with the settings
   leave                    asks how you want to leave: log out, shut down and so on
   leave <how>              begins with it at once: log-out, off, restart, sleep or hibernate
@@ -98,6 +104,11 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["timer", long, name] => timers::begin(long, Some(name))?,
         ["timers"] => timers::list(&mut out, json)?,
         ["timers", "clear"] => timers::act(TimerAct::StopAll)?,
+        ["panel"] => daemon::act(Act::Panel)?,
+        ["play"] => daemon::act(Act::Music(MusicAct::Play))?,
+        ["pause"] => daemon::act(Act::Music(MusicAct::Pause))?,
+        ["next"] => daemon::act(Act::Music(MusicAct::Next))?,
+        ["back"] => daemon::act(Act::Music(MusicAct::Back))?,
         ["check"] => setting::check(&mut out)?,
         ["leave"] => leave::begin(None)?,
         ["leave", how] => leave::begin(Some(how))?,

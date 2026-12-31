@@ -4,9 +4,10 @@ use std::collections::BTreeMap;
 use std::io::Write;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Frame, State, Talk, Topic};
+use plumora_link::{Frame, State, Topic};
 use serde_json::json;
 
+use crate::daemon::talk;
 use crate::failure::Failure;
 
 /// How long it looks, in seconds.
@@ -18,8 +19,7 @@ const TIME: u32 = 16_667;
 pub fn show(out: &mut impl Write, seconds: &str, json: bool) -> Result<(), Failure> {
     let wrong = || Failure::Asked(format!("the seconds have to be from 1 to {MOST}"));
     let seconds = seconds.parse().ok().filter(|it| (1..=MOST).contains(it)).ok_or_else(wrong)?;
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    let mut talk = Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))?;
+    let mut talk = talk()?;
     talk.follow(&[Topic::Frames])?;
     let end = Instant::now() + Duration::from_secs(seconds);
     let mut parts = BTreeMap::new();

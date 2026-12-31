@@ -21,6 +21,7 @@ use plumora_leave::Leaving;
 use plumora_link::{Act, NoticeAct, State};
 use plumora_network::Network;
 use plumora_notices::Notices;
+use plumora_player::Player;
 use plumora_power::Power;
 use plumora_screen::Screen;
 use plumora_settings::{CLIPS, Settings};
@@ -70,6 +71,7 @@ fn run() -> Result<(), String> {
     let sound = Sound::start(None, tell());
     let network = Network::start(None, tell());
     let bluetooth = Bluetooth::start(None, tell());
+    let player = Player::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
     let leaving = Leaving::start(None, tell());
     let by = Arc::clone(&notices);
@@ -95,6 +97,7 @@ fn run() -> Result<(), String> {
         Act::Notice(does) => notices.act(does),
         Act::Clip(does) => clips.act(does),
         Act::Timer(does) => timers.act(does),
+        Act::Music(does) => player.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.
@@ -109,6 +112,7 @@ fn run() -> Result<(), String> {
         Act::Raise(program) => heard(&State::Raise(program)),
         Act::Leave(leave) => heard(&State::Leave(leave)),
         Act::Leaving(does) => leaving.act(does),
+        Act::Panel => heard(&State::Panel),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

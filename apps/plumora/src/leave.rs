@@ -4,6 +4,7 @@ use std::time::{Duration, Instant};
 
 use plumora_link::{Act, Leave, LeaveAct, SessionAct, State, Talk, Topic, ask_session};
 
+use crate::daemon::talk;
 use crate::failure::Failure;
 
 const HOW: [(&str, Leave); 5] = [
@@ -23,8 +24,7 @@ pub fn begin(how: Option<&str>) -> Result<(), Failure> {
         Some(how) => Some(known(how)?),
         None => None,
     };
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    let mut talk = Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))?;
+    let mut talk = talk()?;
     if let (Some(leave), Some(how)) = (leave, how)
         && leave != Leave::LogOut
         && !can(&mut talk, leave)?

@@ -31,6 +31,15 @@ impl Follower {
         Self { place, topics: topics.to_vec(), link: None, due: Instant::now(), number: 0 }
     }
 
+    /// From now on it wants to hear of these. What is new among them is told as it is now.
+    pub fn follow(&mut self, topics: &[Topic]) {
+        if self.topics == topics {
+            return;
+        }
+        self.topics = topics.to_vec();
+        self.say(&Ask::Follow(self.topics.clone()));
+    }
+
     /// Has something to read when `take` has something to tell.
     pub fn file(&self) -> Option<BorrowedFd<'_>> {
         self.link.as_ref().map(|(socket, _)| socket.as_fd())
@@ -70,7 +79,11 @@ impl Follower {
     /// Says whether there is a daemon that hears it.
     pub fn act(&mut self, act: Act) -> bool {
         self.number += 1;
-        let text = line(&Ask::Act(self.number, act));
+        self.say(&Ask::Act(self.number, act))
+    }
+
+    fn say(&mut self, ask: &Ask) -> bool {
+        let text = line(ask);
         let Some((socket, _)) = &mut self.link else { return false };
         // A daemon that has not read for so long that nothing more fits is as good as gone.
         let is_said = socket.write_all(text.as_bytes()).is_ok();

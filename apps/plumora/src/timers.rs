@@ -7,6 +7,7 @@ use plumora_link::{Act, State, Talk, Timer, TimerAct, Topic};
 use plumora_words::{Language, Words};
 use serde_json::json;
 
+use crate::daemon::talk;
 use crate::failure::Failure;
 
 /// The daemon tells what it has at once.
@@ -51,11 +52,6 @@ pub fn list(out: &mut impl Write, json: bool) -> Result<(), Failure> {
 /// `1:05:00`
 fn clock(seconds: i64) -> String {
     format!("{}:{:02}:{:02}", seconds / 3600, seconds / 60 % 60, seconds % 60)
-}
-
-fn talk() -> Result<Talk, Failure> {
-    let place = plumora_link::socket().map_err(Failure::Failed)?;
-    Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))
 }
 
 fn all(talk: &mut Talk) -> Result<Vec<Timer>, Failure> {

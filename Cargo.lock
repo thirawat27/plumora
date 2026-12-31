@@ -2358,6 +2358,7 @@ dependencies = [
  "plumora-link",
  "plumora-network",
  "plumora-notices",
+ "plumora-player",
  "plumora-power",
  "plumora-screen",
  "plumora-settings",
@@ -2457,6 +2458,17 @@ name = "plumora-notices"
 version = "1.0.0-alpha.0"
 dependencies = [
  "futures-util",
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "serde",
+ "zbus",
+]
+
+[[package]]
+name = "plumora-player"
+version = "1.0.0-alpha.0"
+dependencies = [
  "plumora-base",
  "plumora-bus",
  "plumora-link",

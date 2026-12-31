@@ -14,7 +14,7 @@ pub use files::write_whole;
 pub use programs::{place_of, prefix};
 pub use secret::forget;
 pub use shape::Area;
-pub use text::{clean, clean_to, plain};
+pub use text::{clean, clean_to, file_of, plain};
 
 /// Like `eprintln!`, but goes on when nobody reads it any more, such as after the terminal was closed or while the journal
 /// starts anew. That one ends the program then.

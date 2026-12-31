@@ -5,6 +5,7 @@ mod clips;
 mod follower;
 mod leave;
 mod message;
+mod music;
 mod network;
 mod notices;
 mod place;
@@ -22,6 +23,7 @@ pub use clips::{Clip, ClipAct, ClipWhat};
 pub use follower::Follower;
 pub use leave::{Block, Leave, LeaveAct, NotLeft, SessionAct, WayOut, Ways, WhyNot};
 pub use message::{Act, Ask, State, Told, Topic, VERSION};
+pub use music::{Music, MusicAct, Place};
 pub use network::{
     Failed, Guard, Hotspot, Net, NetId, Network, NetworkAct, Radio, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
 };

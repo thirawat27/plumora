@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::clips::{Clip, ClipAct};
 use crate::leave::{Leave, LeaveAct, Ways};
+use crate::music::{Music, MusicAct};
 use crate::network::{Network, NetworkAct};
 use crate::notices::{Notice, NoticeAct, NoticeStand};
 use crate::power::{Light, Power, PowerAct};
@@ -63,6 +64,7 @@ pub enum Act {
     Notice(NoticeAct),
     Clip(ClipAct),
     Timer(TimerAct),
+    Music(MusicAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
     /// Tells whoever follows the frames about this one.
@@ -76,6 +78,8 @@ pub enum Act {
     /// Shows how somebody can leave, or begins with this one at once.
     Leave(Option<Leave>),
     Leaving(LeaveAct),
+    /// Opens the control panel, or closes it. It fails when there is no bar.
+    Panel,
 }
 
 /// From the daemon.
@@ -115,6 +119,8 @@ pub enum Topic {
     Menu,
     Leave,
     Ways,
+    Music,
+    Panel,
 }
 
 /// How something is, always all of it.
@@ -153,6 +159,10 @@ pub enum State {
     /// Somebody wants to leave.
     Leave(Option<Leave>),
     Ways(Ways),
+    /// Nothing when no program plays.
+    Music(Option<Music>),
+    /// Somebody wants to open the control panel, or to close it.
+    Panel,
 }
 
 impl State {
@@ -179,6 +189,8 @@ impl State {
             Self::Menu(_) => Topic::Menu,
             Self::Leave(_) => Topic::Leave,
             Self::Ways(_) => Topic::Ways,
+            Self::Music(_) => Topic::Music,
+            Self::Panel => Topic::Panel,
         }
     }
 }
