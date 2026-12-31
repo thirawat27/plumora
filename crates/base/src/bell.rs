@@ -6,25 +6,11 @@ use std::os::unix::net::UnixStream;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use crate::helper::Word;
-use crate::request::Request;
+pub struct Bell<E>(Sender<E>, Arc<UnixStream>);
 
-pub enum Event {
-    Begins(Request),
-    /// Nobody waits any longer for the one with this cookie.
-    Ends(String),
-    /// polkit itself has gone, and with it all that it has asked.
-    AllEnd,
-    /// Of the helper with this number.
-    Says(u32, Word),
-}
+pub struct Heard<E>(Receiver<E>, UnixStream);
 
-#[derive(Clone)]
-pub struct Bell(Sender<Event>, Arc<UnixStream>);
-
-pub struct Heard(Receiver<Event>, UnixStream);
-
-pub fn pair() -> io::Result<(Bell, Heard)> {
+pub fn bell<E>() -> io::Result<(Bell<E>, Heard<E>)> {
     let (ring, hear) = UnixStream::pair()?;
     ring.set_nonblocking(true)?;
     hear.set_nonblocking(true)?;
@@ -32,9 +18,9 @@ pub fn pair() -> io::Result<(Bell, Heard)> {
     Ok((Bell(sender, Arc::new(ring)), Heard(receiver, hear)))
 }
 
-impl Bell {
+impl<E> Bell<E> {
     /// Says whether there is still somebody who hears it.
-    pub fn send(&self, event: Event) -> bool {
+    pub fn send(&self, event: E) -> bool {
         let is_heard = self.0.send(event).is_ok();
         // If it is full, it rings already.
         let _ = (&*self.1).write(&[1]);
@@ -42,14 +28,20 @@ impl Bell {
     }
 }
 
-impl Heard {
+impl<E> Heard<E> {
     pub fn file(&self) -> BorrowedFd<'_> {
         self.1.as_fd()
     }
 
-    pub fn take(&mut self) -> Vec<Event> {
+    pub fn take(&mut self) -> Vec<E> {
         let mut rings = [0; 64];
         while matches!(self.1.read(&mut rings), Ok(1..)) {}
         self.0.try_iter().collect()
+    }
+}
+
+impl<E> Clone for Bell<E> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone(), Arc::clone(&self.1))
     }
 }

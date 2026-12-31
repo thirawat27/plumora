@@ -3,15 +3,13 @@
 
 mod agent;
 mod asked;
-mod bell;
 mod helper;
 mod request;
-mod users;
 mod window;
 
 use std::process::ExitCode;
 
-use plumora_base::complain;
+use plumora_base::{bell, complain};
 
 use rustix::process::{DumpableBehavior, set_dumpable_behavior};
 
@@ -21,7 +19,7 @@ fn main() -> ExitCode {
         complain!("plumora-ask: other programs can look into this one: {error}");
     }
     let run = || {
-        let (sender, heard) = bell::pair().map_err(|error| error.to_string())?;
+        let (sender, heard) = bell().map_err(|error| error.to_string())?;
         agent::start(None, sender.clone());
         plumora_look::run(&mut window::Asking::new(sender, heard))
     };

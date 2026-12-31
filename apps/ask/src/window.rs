@@ -6,14 +6,13 @@ use std::os::fd::BorrowedFd;
 use alovira::input::Key;
 use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
-use plumora_base::complain;
+use plumora_base::{Bell, Heard, User, complain};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
-use plumora_look::{CALLS, Desktop, Program, button, layout, panel};
+use plumora_look::{Desktop, Program, button, layout, panel};
 
 use crate::asked::{Asked, Next, Stand};
-use crate::bell::{Bell, Event, Heard};
 use crate::helper;
-use crate::users::User;
+use crate::request::Event;
 
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
 const CORNERS: f32 = 16.0;
@@ -29,8 +28,8 @@ const ABOUT: TextStyle = TextStyle::new(12.0).align(TextAlign::Center).max_lines
 const NAME: TextStyle = TextStyle::new(14.0).max_lines(1);
 
 pub struct Asking {
-    bell: Bell,
-    heard: Heard,
+    bell: Bell<Event>,
+    heard: Heard<Event>,
     asked: Option<Asked>,
     /// Those that came while another one was asked.
     waiting: VecDeque<Asked>,
@@ -52,7 +51,7 @@ enum Does {
 }
 
 impl Asking {
-    pub fn new(bell: Bell, heard: Heard) -> Self {
+    pub fn new(bell: Bell<Event>, heard: Heard<Event>) -> Self {
         Self { bell, heard, asked: None, waiting: VecDeque::new(), number: 0, screen: None, focused: 0, high: 0.0 }
     }
 
@@ -258,7 +257,8 @@ impl Sheet<'_, '_> {
             _ => None,
         };
         if let Some(problem) = problem {
-            self.text(problem, &TEXT, CALLS, 8.0);
+            let ink = self.ui.ctx.theme.danger;
+            self.text(problem, &TEXT, ink, 8.0);
         }
         self.buttons(asked).or(does)
     }

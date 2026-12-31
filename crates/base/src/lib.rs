@@ -1,20 +1,24 @@
 //! What all parts of Plumora share.
 
 mod always;
+mod bell;
 mod complaint;
 mod files;
 mod programs;
 mod secret;
 mod shape;
 mod text;
+mod users;
 
 pub use always::always;
+pub use bell::{Bell, Heard, bell};
 pub use complaint::complain;
 pub use files::write_whole;
 pub use programs::{place_of, prefix};
 pub use secret::forget;
 pub use shape::Area;
 pub use text::{clean, clean_to, file_of, plain};
+pub use users::User;
 
 /// Like `eprintln!`, but goes on when nobody reads it any more, such as after the terminal was closed or while the journal
 /// starts anew. That one ends the program then.

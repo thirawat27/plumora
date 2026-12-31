@@ -5,7 +5,7 @@ use plumora_base::forget;
 
 use crate::helper::{Helper, Word};
 use crate::request::Request;
-use crate::users::User;
+use plumora_base::User;
 
 pub struct Asked {
     pub request: Request,
@@ -141,7 +141,7 @@ mod tests {
     use super::{Asked, Next, Stand};
     use crate::helper::Word;
     use crate::request::Request;
-    use crate::users::User;
+    use plumora_base::User;
 
     fn asked() -> Asked {
         let user = User { number: 1000, login: "emma".into(), name: "Emma".into() };

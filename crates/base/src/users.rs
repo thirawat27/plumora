@@ -1,14 +1,14 @@
-//! Whose password can be asked for.
+//! The people who can log in.
 
 use std::fs;
 use std::process::Command;
 
-use plumora_base::clean;
+use crate::text::clean;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct User {
     pub number: u32,
-    /// For the helper.
+    /// For PAM and for commands.
     pub login: String,
     /// For people.
     pub name: String,

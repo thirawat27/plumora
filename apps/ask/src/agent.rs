@@ -10,9 +10,9 @@ use plumora_bus::{BUS, Later};
 use zbus::message::Header;
 use zbus::{Connection, OwnedObjectPath, OwnedVariant, Variant, connection, fdo};
 
-use crate::bell::{Bell, Event};
+use crate::request::Event;
 use crate::request::Request;
-use crate::users::User;
+use plumora_base::{Bell, User};
 
 const POLKIT: &str = "org.freedesktop.PolicyKit1";
 const AUTHORITY: (&str, &str) = ("/org/freedesktop/PolicyKit1/Authority", "org.freedesktop.PolicyKit1.Authority");
@@ -33,7 +33,7 @@ enum Refused {
     Cancelled(String),
 }
 
-struct Agent(Bell);
+struct Agent(Bell<Event>);
 
 #[zbus::interface(name = "org.freedesktop.PolicyKit1.AuthenticationAgent")]
 impl Agent {
@@ -114,7 +114,7 @@ fn program(details: &HashMap<String, String>) -> Option<String> {
 }
 
 /// Asks polkit for the questions of this session as long as the program runs. `address` is another bus, for tests.
-pub fn start(address: Option<String>, bell: Bell) {
+pub fn start(address: Option<String>, bell: Bell<Event>) {
     thread::spawn(move || {
         // The end of the program ends it.
         let (_sender, never) = channel::<()>();
@@ -122,7 +122,7 @@ pub fn start(address: Option<String>, bell: Bell) {
     });
 }
 
-fn live(address: Option<&str>, bell: &Bell) -> zbus::Result<()> {
+fn live(address: Option<&str>, bell: &Bell<Event>) -> zbus::Result<()> {
     let builder = match address {
         Some(address) => connection::Builder::address(address),
         None => connection::Builder::system(),
@@ -191,8 +191,8 @@ mod tests {
     use zbus::{Connection, OwnedObjectPath, OwnedVariant, Variant, connection, fdo};
 
     use super::{PLACE, POLKIT, start};
-    use crate::bell::{Event, Heard, pair};
-    use crate::users::User;
+    use crate::request::Event;
+    use plumora_base::{Heard, User, bell};
 
     const LONG: Duration = Duration::from_secs(20);
 
@@ -244,7 +244,7 @@ mod tests {
         zbus::block_on(connection::Builder::address(address).build()).unwrap()
     }
 
-    fn event(heard: &mut Heard) -> Event {
+    fn event(heard: &mut Heard<Event>) -> Event {
         let end = Instant::now() + LONG;
         while Instant::now() < end {
             if let Some(event) = heard.take().pop() {
@@ -286,7 +286,7 @@ mod tests {
             .serve_at("/org/freedesktop/login1", Logind)
             .serve_at("/session/c7", Session);
         let polkit = zbus::block_on(polkit.build()).unwrap();
-        let (bell, mut heard) = pair().unwrap();
+        let (bell, mut heard) = bell().unwrap();
         start(Some(bus.address.clone()), bell);
         let agent = registered.recv_timeout(LONG).unwrap();
         assert_eq!((agent.kind.as_str(), agent.path.as_str()), ("unix-session", PLACE));
