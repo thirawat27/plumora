@@ -2185,6 +2185,7 @@ name = "plumora-daemon"
 version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-link",
+ "plumora-network",
  "plumora-power",
  "plumora-settings",
  "plumora-signs",
@@ -2229,6 +2230,17 @@ dependencies = [
  "plumora-words",
  "pollster",
  "resvg",
+]
+
+[[package]]
+name = "plumora-network"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "serde",
+ "zbus",
 ]
 
 [[package]]

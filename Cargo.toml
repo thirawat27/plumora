@@ -18,6 +18,7 @@ plumora-base = { path = "crates/base" }
 plumora-bus = { path = "crates/bus" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
+plumora-network = { path = "services/network" }
 plumora-power = { path = "services/power" }
 plumora-programs = { path = "crates/programs" }
 plumora-settings = { path = "crates/settings" }

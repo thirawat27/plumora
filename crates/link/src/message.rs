@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::network::{Network, NetworkAct};
 use crate::power::{Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
@@ -41,6 +42,7 @@ pub enum Act {
     },
     Power(PowerAct),
     Sound(SoundAct),
+    Network(NetworkAct),
 }
 
 /// From the daemon.
@@ -62,6 +64,7 @@ pub enum Topic {
     Badges,
     Power,
     Sound,
+    Network,
 }
 
 /// How something is, always all of it.
@@ -77,6 +80,7 @@ pub enum State {
     Badges(Vec<Badge>),
     Power(Power),
     Sound(Sound),
+    Network(Network),
 }
 
 impl State {
@@ -88,6 +92,7 @@ impl State {
             Self::Badges(_) => Topic::Badges,
             Self::Power(_) => Topic::Power,
             Self::Sound(_) => Topic::Sound,
+            Self::Network(_) => Topic::Network,
         }
     }
 }

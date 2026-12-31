@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 plumora-link.workspace = true
 plumora-settings.workspace = true
+plumora-network.workspace = true
 plumora-power.workspace = true
 plumora-signs.workspace = true
 plumora-sound.workspace = true
