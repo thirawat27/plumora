@@ -1,3 +1,4 @@
+#define _XOPEN_SOURCE 700 // for realpath
 #include "settings/config.h"
 
 #include <errno.h>
