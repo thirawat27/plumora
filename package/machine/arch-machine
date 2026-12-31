@@ -1,5 +1,6 @@
 dbus
 kbd
 mkinitcpio
+procps-ng
 wayland-utils
 xkeyboard-config

@@ -4,6 +4,7 @@ e2fsprogs
 initramfs-tools
 kbd
 libpam-systemd
+procps
 systemd-sysv
 udev
 wayland-utils

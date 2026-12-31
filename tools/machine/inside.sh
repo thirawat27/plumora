@@ -35,6 +35,11 @@ socket() { as_plum sh -c 'ls "$XDG_RUNTIME_DIR" | grep -x "wayland-[0-9]*" | hea
 has_socket() { [ -n "$(socket)" ]; }
 gone() { ! pgrep -x plumora-wm && ! pgrep -x plumora-session; }
 
+# A check that cannot run must not look like one that has passed.
+for program in chvt find journalctl pgrep pkill runuser systemctl wayland-info; do
+    command -v $program > /dev/null || fail "the machine has no $program"
+done
+
 . /etc/os-release
 step "install on $PRETTY_NAME"
 package=$(ls $given/plumora*.deb $given/plumora*.rpm $given/plumora*.pkg.tar.zst 2> /dev/null)
