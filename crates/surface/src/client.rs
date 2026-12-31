@@ -54,6 +54,7 @@ impl Client {
             windows: Windows::default(),
             spaces: Spaces::default(),
             captures: Captures::default(),
+            can_blur: false,
             events: Vec::new(),
         };
         for global in list.contents().clone_list() {
@@ -63,7 +64,7 @@ impl Client {
         }
         // Without one there is nothing to point with, and no keyboard.
         let seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
-        // The names of the screens, and what the seat has.
+        // The names of the screens, what the seat has, and whether there is blur.
         queue.roundtrip(&mut state)?;
         Ok(Self { connection, offered: list, queue, state, seat })
     }
@@ -119,9 +120,9 @@ impl Client {
         self.state.spaces.go_to(space);
     }
 
-    /// Whether what is behind a layer can be blurred.
+    /// Whether what is behind a layer can be blurred. [`Event::Blur`] says when that changes.
     pub fn can_blur(&self) -> bool {
-        self.state.globals.effects.is_some()
+        self.state.can_blur
     }
 
     /// Its first [`Event::Resized`] says that it can be drawn.

@@ -43,6 +43,14 @@ fn what_is_wrong_counts_as_the_usual_and_stays() {
 }
 
 #[test]
+fn all_settings_are_described() {
+    let page = include_str!("../../../docs/settings.md");
+    for setting in crate::ALL {
+        assert!(page.contains(&format!("\n| `{}` |", setting.name())), "{} is not in docs/settings.md", setting.name());
+    }
+}
+
+#[test]
 fn names_stay_in_their_order_and_none_is_there_twice() {
     let mut settings = Settings::read("[bar]\nprograms = [\"b\", \"\", \"a\", \"b\"]\n[look]\nicons = \" \"\n");
     assert_eq!(settings.get(&BAR_PROGRAMS), ["b", "a"]);

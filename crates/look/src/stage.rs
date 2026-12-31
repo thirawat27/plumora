@@ -70,6 +70,9 @@ pub struct Popup {
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
 
+/// Alovira takes a longer time between two pictures for a rest, and goes on as if none had passed.
+const REST: Duration = Duration::from_millis(100);
+
 enum Of {
     Layer(Layer),
     Popup(Popup),
@@ -86,6 +89,8 @@ struct Shown {
     waits: bool,
     /// When it has to be drawn again although nothing happens.
     due: Option<Instant>,
+    /// When the last picture was begun, as long as something moves in it.
+    moves: Option<Instant>,
     /// How long the last picture took, and when it was sent. Only while somebody wants to know.
     traced: Option<(Frame, Instant)>,
 }
@@ -203,6 +208,7 @@ impl Stage {
                 self.desktop.spaces = client.spaces();
                 self.make_stale();
             }
+            Event::Blur => self.make_stale(),
             Event::Picture(window) => {
                 if let Some(picture) = client.picture(window) {
                     self.desktop.come(window, picture);
@@ -300,6 +306,8 @@ impl Stage {
                     none.insert(self.graphics.view(target, pixels, theme.clone())?)
                 }
             };
+            let now = Instant::now();
+            view.ui.ctx.theme.motion_speed = shown.moves.map_or(1.0, |last| catching_up(now - last));
             let (look, laid) = (Cell::new(Look::default()), Cell::new(Duration::ZERO));
             let painted = view.draw(
                 scale * zoom,
@@ -334,6 +342,7 @@ impl Stage {
             });
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
+            shown.moves = matches!(painted.repaint, Repaint::Now).then_some(now);
             (shown.stale, shown.due) = match painted.repaint {
                 Repaint::Now => (true, None),
                 Repaint::After(wait) => (false, Instant::now().checked_add(wait)),
@@ -344,9 +353,15 @@ impl Stage {
     }
 }
 
+/// How much faster everything has to move for a picture that comes so long after the last one. Otherwise a movement
+/// would take many seconds on a slow computer.
+fn catching_up(since: Duration) -> f32 {
+    if since > REST { since.as_secs_f32() * 60.0 } else { 1.0 }
+}
+
 impl Shown {
     fn new(of: Of, id: LayerId) -> Self {
-        Self { of, id, view: None, stale: false, waits: false, due: None, traced: None }
+        Self { of, id, view: None, stale: false, waits: false, due: None, moves: None, traced: None }
     }
 
     fn name(&self) -> &'static str {

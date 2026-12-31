@@ -11,7 +11,9 @@ use wayland_client::protocol::wl_registry::{self, WlRegistry};
 use wayland_client::protocol::wl_seat::{self, WlSeat};
 use wayland_client::protocol::wl_surface::{self, WlSurface};
 use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop};
-use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::ExtBackgroundEffectManagerV1;
+use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::{
+    self, Capability, ExtBackgroundEffectManagerV1,
+};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_device_v1::WpCursorShapeDeviceV1;
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1::WpCursorShapeManagerV1;
@@ -53,6 +55,8 @@ pub enum Event {
     Picture(WindowId),
     /// Something about [`spaces`](crate::Client::spaces) is new.
     Spaces,
+    /// The window manager blurs again, or not any more, such as when that took too long.
+    Blur,
 }
 
 /// What the events of Wayland change. Each part belongs to the module that knows it, and hears of them from here.
@@ -66,6 +70,7 @@ pub(crate) struct State {
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
     pub(crate) captures: Captures,
+    pub(crate) can_blur: bool,
     pub(crate) events: Vec<Event>,
 }
 
@@ -259,6 +264,24 @@ impl Dispatch<WlKeyboard, ()> for State {
     }
 }
 
+impl Dispatch<ExtBackgroundEffectManagerV1, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &ExtBackgroundEffectManagerV1,
+        event: ext_background_effect_manager_v1::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let ext_background_effect_manager_v1::Event::Capabilities { flags: WEnum::Value(able) } = event {
+            let can_blur = able.contains(Capability::Blur);
+            if std::mem::replace(&mut state.can_blur, can_blur) != can_blur {
+                state.events.push(Event::Blur);
+            }
+        }
+    }
+}
+
 delegate_noop!(State: WlCompositor);
 delegate_noop!(State: WlRegion);
 delegate_noop!(State: XdgPositioner);
@@ -268,5 +291,4 @@ delegate_noop!(State: WpViewport);
 delegate_noop!(State: WpFractionalScaleManagerV1);
 delegate_noop!(State: WpCursorShapeManagerV1);
 delegate_noop!(State: WpCursorShapeDeviceV1);
-delegate_noop!(State: ignore ExtBackgroundEffectManagerV1);
 delegate_noop!(State: ExtBackgroundEffectSurfaceV1);
