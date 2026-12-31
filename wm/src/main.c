@@ -44,6 +44,7 @@
 #include "screen/screen.h"
 #include "screen/space.h"
 #include "screen/stage.h"
+#include "screen/zoom.h"
 #include "session.h"
 #include "settings/command.h"
 #include "settings/config.h"
@@ -214,6 +215,7 @@ static bool start(struct server *server, const char *config) {
 	cursor_start(server);
 	devices_start(server);
 	pointer_start(server);
+	zoom_start(server);
 	follow_start(server);
 	touch_start(server);
 	windows_start(server);
@@ -310,6 +312,7 @@ static void finish(struct server *server) {
 	shortcuts_finish();
 	touch_finish(server);
 	follow_finish(server);
+	zoom_finish(server);
 	pointer_finish(server);
 	devices_finish(server);
 	cursor_finish(server);

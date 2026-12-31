@@ -1,5 +1,6 @@
 #include "programs/list.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <wlr/types/wlr_ext_foreign_toplevel_list_v1.h>
 #include <wlr/types/wlr_ext_image_capture_source_v1.h>
@@ -16,9 +17,10 @@
 
 struct entry {
 	struct window *window;
-	struct wlr_foreign_toplevel_handle_v1 *handle;
+	struct wlr_foreign_toplevel_handle_v1 *handle; // NULL while bars do not hear of it, as the next one
 	struct wlr_ext_foreign_toplevel_handle_v1 *name;
 	struct wlr_output *output; // where it is, or NULL
+	char identifier[64]; // which stays while it is not on the list
 	struct picture *picture; // NULL until somebody asks for it
 
 	struct wl_listener change;
@@ -37,8 +39,7 @@ static struct {
 	struct wl_listener picture_request;
 } parts;
 
-static void on_change(struct wl_listener *listener, void *data) {
-	struct entry *entry = wl_container_of(listener, entry, change);
+static void show(struct entry *entry) {
 	const struct window *window = entry->window;
 	const char *title = window->kind->title(window);
 	const char *program = window->kind->program(window);
@@ -64,21 +65,31 @@ static void on_change(struct wl_listener *listener, void *data) {
 	wlr_ext_foreign_toplevel_handle_v1_update_state(entry->name, &state);
 }
 
-static void on_hidden(struct wl_listener *listener, void *data) {
-	struct entry *entry = wl_container_of(listener, entry, hidden);
-	wl_list_remove(&entry->change.link);
-	wl_list_remove(&entry->hidden.link);
+static void leave(struct entry *entry) {
+	if (entry->handle == NULL) {
+		return;
+	}
 	wl_list_remove(&entry->request_activate.link);
 	wl_list_remove(&entry->request_maximize.link);
 	wl_list_remove(&entry->request_minimize.link);
 	wl_list_remove(&entry->request_fullscreen.link);
 	wl_list_remove(&entry->request_close.link);
+	wlr_foreign_toplevel_handle_v1_destroy(entry->handle);
+	wlr_ext_foreign_toplevel_handle_v1_destroy(entry->name);
+	entry->handle = NULL;
+	entry->name = NULL;
+	entry->output = NULL;
+}
+
+static void on_hidden(struct wl_listener *listener, void *data) {
+	struct entry *entry = wl_container_of(listener, entry, hidden);
+	wl_list_remove(&entry->change.link);
+	wl_list_remove(&entry->hidden.link);
 	if (entry->picture != NULL) {
 		picture_destroy(entry->picture);
 	}
 	entry->window->identifier = NULL;
-	wlr_foreign_toplevel_handle_v1_destroy(entry->handle);
-	wlr_ext_foreign_toplevel_handle_v1_destroy(entry->name);
+	leave(entry);
 	free(entry);
 }
 
@@ -116,30 +127,49 @@ static void listen(struct wl_signal *signal, struct wl_listener *listener, wl_no
 	wl_signal_add(signal, listener);
 }
 
-static void on_window_shown(struct wl_listener *listener, void *data) {
-	struct window *window = data;
-	struct entry *entry = calloc(1, sizeof(*entry));
+static bool enter(struct entry *entry) {
 	const struct wlr_ext_foreign_toplevel_handle_v1_state state = {.title = "", .app_id = ""};
-	if (entry != NULL) {
-		entry->handle = wlr_foreign_toplevel_handle_v1_create(parts.handles);
-		entry->name = wlr_ext_foreign_toplevel_handle_v1_create(parts.names, &state);
-	}
-	if (entry == NULL || entry->handle == NULL || entry->name == NULL) {
+	entry->handle = wlr_foreign_toplevel_handle_v1_create(parts.handles);
+	entry->name = entry->handle != NULL ? wlr_ext_foreign_toplevel_handle_v1_create(parts.names, &state) : NULL;
+	if (entry->name == NULL) {
 		wlr_log_errno(WLR_ERROR, "Cannot put a window on the list");
-		free(entry);
-		return;
+		if (entry->handle != NULL) {
+			wlr_foreign_toplevel_handle_v1_destroy(entry->handle);
+			entry->handle = NULL;
+		}
+		return false;
 	}
-	entry->window = window;
 	entry->name->data = entry;
-	window->identifier = entry->name->identifier;
-	listen(&window->events.change, &entry->change, on_change);
-	listen(&window->events.hidden, &entry->hidden, on_hidden);
+	snprintf(entry->identifier, sizeof(entry->identifier), "%s", entry->name->identifier);
 	listen(&entry->handle->events.request_activate, &entry->request_activate, on_request_activate);
 	listen(&entry->handle->events.request_maximize, &entry->request_maximize, on_request_maximize);
 	listen(&entry->handle->events.request_minimize, &entry->request_minimize, on_request_minimize);
 	listen(&entry->handle->events.request_fullscreen, &entry->request_fullscreen, on_request_fullscreen);
 	listen(&entry->handle->events.request_close, &entry->request_close, on_request_close);
-	on_change(&entry->change, window);
+	return true;
+}
+
+static void on_change(struct wl_listener *listener, void *data) {
+	struct entry *entry = wl_container_of(listener, entry, change);
+	if (entry->window->unlisted) {
+		leave(entry);
+	} else if (entry->handle != NULL || enter(entry)) {
+		show(entry);
+	}
+}
+
+static void on_window_shown(struct wl_listener *listener, void *data) {
+	struct window *window = data;
+	struct entry *entry = calloc(1, sizeof(*entry));
+	if (entry == NULL || !enter(entry)) {
+		free(entry);
+		return;
+	}
+	entry->window = window;
+	window->identifier = entry->identifier;
+	listen(&window->events.change, &entry->change, on_change);
+	listen(&window->events.hidden, &entry->hidden, on_hidden);
+	show(entry);
 }
 
 static void on_picture_request(struct wl_listener *listener, void *data) {

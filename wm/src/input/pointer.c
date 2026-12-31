@@ -20,6 +20,7 @@
 #include "input/follow.h"
 #include "input/grab.h"
 #include "input/press.h"
+#include "input/wheel.h"
 #include "settings/settings.h"
 #include "window/frame.h"
 #include "window/window.h"
@@ -100,6 +101,9 @@ static void on_motion(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, motion);
 	const struct wlr_pointer_motion_event *event = data;
 	cursor_reveal(pointer->server);
+	if (wheel_turn(pointer->server, event)) {
+		return;
+	}
 	wlr_cursor_move(pointer->cursor, &event->pointer->base, event->delta_x, event->delta_y);
 	moved(pointer, event->time_msec);
 }

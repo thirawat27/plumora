@@ -37,7 +37,7 @@ static void on_request_activate(struct wl_listener *listener, void *data) {
 		return;
 	}
 	// With a seat it came from a key or a button that the program has seen, which wlroots has looked at.
-	if (event->token->seat != NULL && event->token->data == parts.server->active) {
+	if (event->token->seat != NULL && event->token->data == parts.server->active && !window->deaf) {
 		aside_use(window);
 	} else {
 		attention_call(window, true);

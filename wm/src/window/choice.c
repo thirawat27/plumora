@@ -10,6 +10,7 @@
 static struct {
 	struct window *window; // or NULL while nobody chooses
 	bool same; // only windows of its program
+	uint32_t where; // CHOICE_ALL, CHOICE_HERE, or neither
 	struct wl_listener hidden;
 } choice;
 
@@ -22,8 +23,12 @@ static bool is_same_program(const struct window *one, const struct window *other
 // dialogs only the one that was used last.
 static bool can_be_chosen(struct window *window) {
 	struct window *other, *root = window_root(window);
-	if (!window->shown || window->space == NULL || window->space->screen->space != window->space ||
-			(root->aside && !window->seen)) {
+	if (!window->shown || window->space == NULL || root->passed_over || (root->aside && !window->seen)) {
+		return false;
+	}
+	const struct screen *screen = window->space->screen;
+	if ((choice.where != CHOICE_ALL && screen->space != window->space) ||
+			(choice.where == CHOICE_HERE && screen != screens_used(window->server))) {
 		return false;
 	}
 	wl_list_for_each(other, &window->server->windows, link) {
@@ -77,11 +82,24 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 
 void choice_step(struct server *server, uint32_t ways) {
 	choice.same = (ways & CHOICE_SAME) != 0;
+	if (choice.window == NULL) {
+		choice.where = ways & (CHOICE_ALL | CHOICE_HERE);
+	}
 	struct window *from = choice.window != NULL ? choice.window : server->active;
 	if (choice.same && from == NULL) {
 		return;
 	}
 	choose(server, beside(server, from, (ways & CHOICE_BACK) != 0));
+}
+
+void choice_go(struct server *server, uint32_t ways) {
+	choice_cancel();
+	choice.same = false;
+	choice.where = 0;
+	struct window *window = beside(server, server->active, (ways & CHOICE_BACK) != 0);
+	if (window != NULL && window != server->active) {
+		aside_use(window);
+	}
 }
 
 bool choice_is_open(void) {

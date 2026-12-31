@@ -4,6 +4,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <sys/types.h>
 #include <wayland-server-core.h>
 #include <wlr/util/box.h>
 
@@ -53,6 +54,8 @@ struct window_kind {
 	uint32_t (*place)(struct window *window, const struct wlr_box *box);
 	uint32_t (*tell)(struct window *window); // that it is active, maximized, fullscreen or being resized
 	void (*close)(struct window *window);
+	// That of its program, or 0 when nobody knows it.
+	pid_t (*process)(const struct window *window);
 	// Puts what it shows into another tree as well.
 	void (*draw)(struct window *window, struct wlr_scene_tree *tree);
 };
@@ -83,8 +86,11 @@ struct window {
 	bool seen; // not minimized, and on a workspace that its screen shows
 	bool carried; // by the pointer, also to another workspace
 	bool on_top; // in front of all windows that are not
+	bool on_bottom; // or behind them
 	struct tile tile;
-	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
+	// enum wlr_edges: the half or the quarter of the screen that it takes, or 0. With both ends it goes from one to the
+	// other, and is as long as before the other way.
+	uint32_t side;
 	bool put_away; // to show the desktop
 	bool aside; // it is called from any workspace: see aside.h
 	bool everywhere; // it comes along to every workspace of its screen, with its dialogs
@@ -93,6 +99,11 @@ struct window {
 	bool covered; // by another one that has the same place
 	bool framed; // we draw its frame, not the program
 	bool resized; // by the pointer, right now
+	bool fixed; // neither the pointer nor a bar moves it
+	bool deaf; // to its program, which wants to be used or to be somewhere else
+	bool unlisted; // bars do not hear of it
+	bool passed_over; // by Alt+Tab
+	bool takes_keys; // also those that belong to the window manager
 	struct frame *frame; // or NULL
 
 	struct {
@@ -115,6 +126,8 @@ void window_move(struct window *window, int x, int y);
 void window_answered(struct window *window, int width, int height, uint32_t number);
 
 void window_tell(struct window *window);
+// The one that an action is about: the one that is used, unless somebody has said another one. It may be NULL.
+struct window *window_meant(const struct server *server);
 // The one that it is a dialog of, or of whose dialog, or itself.
 struct window *window_root(struct window *window);
 // Whether the screen says where it is, and not the window itself.

@@ -88,6 +88,10 @@ static struct limits get_limits(const struct window *window) {
 	return limits;
 }
 
+static pid_t get_process(const struct window *window) {
+	return surface_of(window)->pid;
+}
+
 static uint32_t place(struct window *window, const struct wlr_box *box) {
 	struct x11_window *own = window->own;
 	const struct wlr_surface *picture = own->surface->surface;
@@ -127,6 +131,7 @@ static const struct window_kind kind = {
 	.place = place,
 	.tell = tell,
 	.close = ask_to_close,
+	.process = get_process,
 	.draw = draw,
 };
 
@@ -241,7 +246,7 @@ static void on_request_configure(struct wl_listener *listener, void *data) {
 	struct window *window = &own->window;
 	if (!window->shown) {
 		wlr_xwayland_surface_configure(own->surface, event->x, event->y, event->width, event->height);
-	} else if (window_fills(window) || window->resized) {
+	} else if (window_fills(window) || window->resized || window->deaf) {
 		wlr_xwayland_surface_configure(own->surface, own->surface->x, own->surface->y, own->surface->width,
 			own->surface->height);
 	} else {
@@ -282,7 +287,9 @@ static void on_request_minimize(struct wl_listener *listener, void *data) {
 
 static void on_request_activate(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_activate);
-	if (own->window.shown) {
+	if (own->window.shown && own->window.deaf) {
+		attention_call(&own->window, true);
+	} else if (own->window.shown) {
 		desk_use(own->window.server, &own->window);
 	}
 }

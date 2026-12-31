@@ -57,7 +57,9 @@ static void go_on(struct window *window, uint32_t direction) {
 }
 
 void snap_toward(struct window *window, uint32_t direction) {
-	const uint32_t side = window->side, across = side & ACROSS, along = side & ALONG;
+	// One that goes from one end to the other takes neither half.
+	const uint32_t side = window->side == ACROSS || window->side == ALONG ? 0 : window->side;
+	const uint32_t across = side & ACROSS, along = side & ALONG;
 	if (window->fullscreen) {
 		return;
 	}

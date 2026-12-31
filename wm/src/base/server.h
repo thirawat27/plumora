@@ -10,6 +10,7 @@
 enum depth {
 	DEPTH_BACKGROUND,
 	DEPTH_BOTTOM,
+	DEPTH_WINDOWS_ON_BOTTOM,
 	DEPTH_WINDOWS,
 	DEPTH_WINDOWS_ON_TOP,
 	DEPTH_TOP,
@@ -59,6 +60,7 @@ struct server {
 
 	struct screen *screen; // the one that was used last, or NULL: see screens_used
 	struct window *active; // the window that has the keyboard, or gets it back
+	struct window *meant; // the one that an action is about, or NULL when that is the one that is used
 	struct wlr_surface *holder; // a layer that keeps the keyboard for itself, or NULL
 	bool locked; // the screens: see lock.h
 

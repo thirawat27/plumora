@@ -38,6 +38,7 @@ void state_add_window(struct text *text, struct window *window) {
 	add_flag(text, "maximized", window->maximized);
 	add_flag(text, "fullscreen", window->fullscreen);
 	add_flag(text, "on-top", window->on_top);
+	add_flag(text, "on-bottom", window->on_bottom);
 	add_flag(text, "everywhere", root->everywhere);
 	add_flag(text, "aside", root->aside);
 	add_flag(text, "rolled", window->rolled);

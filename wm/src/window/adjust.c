@@ -56,7 +56,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 void adjust_begin(struct window *window, enum adjust what) {
 	adjust_end();
 	const bool held = window->carried || window->resized;
-	if (!window->active || held || window->fullscreen || window->tile.on ||
+	if (!window->active || held || window->fullscreen || window->tile.on || window->fixed ||
 			(what == ADJUST_SIZE && !window_can_resize(window))) {
 		return;
 	}

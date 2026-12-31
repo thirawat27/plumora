@@ -128,7 +128,7 @@ void grab_end(double x, double y) {
 }
 
 static void start_work(struct window *window, enum work work, const char *shape) {
-	if (grab.work != WORK_NONE || window->fullscreen || !window->shown) {
+	if (grab.work != WORK_NONE || window->fullscreen || window->fixed || !window->shown) {
 		return;
 	}
 	grab.work = work;

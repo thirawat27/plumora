@@ -89,6 +89,10 @@ void window_tell(struct window *window) {
 	wl_signal_emit_mutable(&window->events.change, window);
 }
 
+struct window *window_meant(const struct server *server) {
+	return server->meant != NULL ? server->meant : server->active;
+}
+
 struct window *window_root(struct window *window) {
 	while (window->parent != NULL) {
 		window = window->parent;

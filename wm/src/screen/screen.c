@@ -13,6 +13,7 @@
 #include "draw/scene.h"
 #include "screen/away.h"
 #include "screen/wanted.h"
+#include "screen/zoom.h"
 #include "settings/settings.h"
 
 struct screens {
@@ -40,6 +41,7 @@ struct space *screens_add_space(struct screen *screen, const char *name) {
 
 void screens_remove_space(struct space *space) {
 	wl_signal_emit_mutable(&space->screen->server->events.space_gone, space);
+	space->screen->last = space->screen->last != space ? space->screen->last : NULL;
 	wl_list_remove(&space->link);
 	free(space->name);
 	free(space);
@@ -72,7 +74,9 @@ static void on_frame(struct wl_listener *listener, void *data) {
 	if (screen->scene_output == NULL || screen->held == HELD || !screen->output->enabled) {
 		return;
 	}
-	wlr_scene_output_commit(screen->scene_output, NULL);
+	if (!zoom_draw(screen->scene_output)) {
+		wlr_scene_output_commit(screen->scene_output, NULL);
+	}
 	screen->held = screen->held == HELD_SOON ? HELD : screen->held;
 
 	struct timespec now;

@@ -25,7 +25,7 @@ static struct {
 
 static bool can_be_arranged(const struct window *window) {
 	if (window->space == NULL || window->space->way == WAY_FREE || window->parent != NULL || window->on_top ||
-			window->aside || window->everywhere || window->tile.loose) {
+			window->on_bottom || window->aside || window->everywhere || window->tile.loose) {
 		return false;
 	}
 	const struct limits limits = window->kind->limits(window);

@@ -33,6 +33,11 @@ void desk_wait(struct window *window, bool waits);
 void desk_cover(struct window *window, bool covered);
 // In front of all other windows, also when it is not used.
 void desk_keep_on_top(struct window *window, bool on_top);
+// Behind all other windows, also when it is used.
+void desk_keep_on_bottom(struct window *window, bool on_bottom);
+// In front of the others or behind them, until another one is used. The keyboard stays where it is.
+void desk_raise(struct window *window);
+void desk_lower(struct window *window);
 // It comes along to every workspace of its screen, or stays on the one that is seen now.
 void desk_keep_everywhere(struct window *window, bool everywhere);
 // Only its title is seen, and nothing that somebody types gets to it, until it is unrolled. One that cannot do that

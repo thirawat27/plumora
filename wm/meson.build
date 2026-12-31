@@ -75,6 +75,7 @@ sources = files(
 	'src/input/pointer.c',
 	'src/input/press.c',
 	'src/input/touch.c',
+	'src/input/wheel.c',
 	'src/main.c',
 	'src/programs/desktop.c',
 	'src/programs/idle.c',
@@ -93,13 +94,16 @@ sources = files(
 	'src/programs/xdg.c',
 	'src/screen/arrange.c',
 	'src/screen/away.c',
+	'src/screen/extra.c',
 	'src/screen/mode.c',
 	'src/screen/screen.c',
 	'src/screen/space.c',
 	'src/screen/stage.c',
 	'src/screen/wanted.c',
+	'src/screen/zoom.c',
 	'src/session.c',
 	'src/settings/action.c',
+	'src/settings/bounds.c',
 	'src/settings/command.c',
 	'src/settings/config.c',
 	'src/settings/deed.c',
@@ -108,9 +112,12 @@ sources = files(
 	'src/settings/rule.c',
 	'src/settings/settings.c',
 	'src/settings/shortcut.c',
+	'src/settings/table.c',
+	'src/settings/which.c',
 	'src/window/adjust.c',
 	'src/window/aside.c',
 	'src/window/attention.c',
+	'src/window/begin.c',
 	'src/window/choice.c',
 	'src/window/desk.c',
 	'src/window/frame.c',
@@ -190,7 +197,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'idle', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'deeds', 'desktop', 'drag', 'effects', 'idle', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

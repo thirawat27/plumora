@@ -1,10 +1,12 @@
 #include "window/windows.h"
 
 #include <string.h>
+#include <wlr/util/edges.h>
 
 #include "base/server.h"
 #include "draw/scene.h"
 #include "screen/screen.h"
+#include "window/begin.h"
 #include "window/desk.h"
 #include "window/place.h"
 #include "window/window.h"
@@ -16,39 +18,6 @@ static struct wl_listener titles_change;
 
 static struct screen *screen_of(const struct window *window) {
 	return window->space != NULL ? window->space->screen : NULL;
-}
-
-// In the middle of its parent or of the screen, and a step further down for each window that already begins there.
-static struct wlr_box first_place(struct window *window) {
-	const int step = 32;
-	struct server *server = window->server;
-	struct wlr_box box = window_outside(window, window->box);
-	const struct screen *screen = screen_of(window);
-	if (screen == NULL) {
-		return window_inside(window, box);
-	}
-	struct wlr_box area = window->parent != NULL ? window->parent->box : screen->free;
-	box.x = area.x + (area.width - box.width) / 2;
-	box.y = area.y + (area.height - box.height) / 2;
-	if (window->parent == NULL) {
-		struct window *other;
-		bool taken = true;
-		while (taken && box.x + box.width + step <= area.x + area.width && box.y + box.height + step <= area.y + area.height) {
-			taken = false;
-			wl_list_for_each(other, &server->windows, link) {
-				struct wlr_box its = window_outside(other, other->box);
-				taken = taken || (other != window && other->space == window->space && its.x == box.x && its.y == box.y);
-			}
-			if (taken) {
-				box.x += step;
-				box.y += step;
-			}
-		}
-	}
-	// Its beginning is always seen, also when it is larger than the screen.
-	box.x = box.x < screen->free.x ? screen->free.x : box.x;
-	box.y = box.y < screen->free.y ? screen->free.y : box.y;
-	return window_inside(window, box);
 }
 
 // One that cannot be so small covers others rather than leave the screen.
@@ -65,6 +34,19 @@ static struct wlr_box not_too_small(const struct window *window, struct wlr_box 
 	return (struct wlr_box){box.x, box.y, least.width, least.height};
 }
 
+// The part of the free room that it takes, or all of it only one way.
+static struct wlr_box part_of(const struct window *window, struct wlr_box room) {
+	const uint32_t across = WLR_EDGE_LEFT | WLR_EDGE_RIGHT, along = WLR_EDGE_TOP | WLR_EDGE_BOTTOM;
+	const struct wlr_box before = window_outside(window, window->before);
+	if (window->side == across) {
+		return (struct wlr_box){room.x, before.y, room.width, before.height};
+	}
+	if (window->side == along) {
+		return (struct wlr_box){before.x, room.y, before.width, room.height};
+	}
+	return place_part(room, window->side);
+}
+
 static void fill(struct window *window, struct wlr_output *output) {
 	struct server *server = window->server;
 	struct screen *screen = output != NULL ? screens_of(server, output) : NULL;
@@ -79,7 +61,7 @@ static void fill(struct window *window, struct wlr_output *output) {
 	if (window->fullscreen) {
 		box = screens_box(server, screen);
 	} else if (!window->maximized) {
-		box = window->tile.on ? window->tile.box : place_part(box, window->side);
+		box = window->tile.on ? window->tile.box : part_of(window, box);
 	}
 	box = window_inside(window, box);
 	window_place(window, window->tile.on ? not_too_small(window, box) : box);
@@ -92,7 +74,7 @@ void windows_show(struct window *window) {
 	if (window->parent != NULL) {
 		window->space = window->parent->space;
 	}
-	struct wlr_box box = first_place(window);
+	struct wlr_box box = begin_usual(window);
 	window->shown = true;
 	window->before = box;
 	window_move(window, box.x, box.y);
@@ -224,6 +206,7 @@ void windows_follow(struct window *window, const struct window *front) {
 	window->tile.box = front->tile.box;
 	window->before = front->before;
 	window->on_top = front->on_top;
+	window->on_bottom = front->on_bottom;
 	window->aside = front->aside;
 	window->everywhere = front->everywhere;
 	window->rolled = front->rolled;
@@ -432,6 +415,9 @@ static void find_room(void) {
 	wl_list_for_each(window, &owner->windows, link) {
 		if (window_fills(window)) {
 			fill(window, NULL);
+			continue;
+		}
+		if (window->fixed) {
 			continue;
 		}
 		struct wlr_box box = windows_reachable(window, window->box);

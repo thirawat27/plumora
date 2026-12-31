@@ -78,7 +78,7 @@ static enum depth depth_of(const struct window *window) {
 			return DEPTH_FULLSCREEN;
 		}
 	}
-	return window->on_top ? DEPTH_WINDOWS_ON_TOP : DEPTH_WINDOWS;
+	return window->on_top ? DEPTH_WINDOWS_ON_TOP : window->on_bottom ? DEPTH_WINDOWS_ON_BOTTOM : DEPTH_WINDOWS;
 }
 
 void desk_arrange(struct server *server) {
@@ -91,7 +91,7 @@ void desk_arrange(struct server *server) {
 	}
 }
 
-static void raise(struct window *window) {
+void desk_raise(struct window *window) {
 	desk_arrange(window->server);
 	// Its dialogs stay in front of it, and it comes along with them.
 	struct window *root = window_root(window), *other;
@@ -102,6 +102,17 @@ static void raise(struct window *window) {
 			wlr_scene_node_raise_to_top(&other->tree->node);
 		}
 	}
+}
+
+void desk_lower(struct window *window) {
+	struct window *root = window_root(window), *other;
+	// The dialog that was used last is lowered first, and so it stays in front of the others.
+	wl_list_for_each(other, &window->server->windows, link) {
+		if (other != root && window_root(other) == root) {
+			wlr_scene_node_lower_to_bottom(&other->tree->node);
+		}
+	}
+	wlr_scene_node_lower_to_bottom(&root->tree->node);
 }
 
 void desk_look(struct server *server) {
@@ -116,6 +127,7 @@ void desk_look(struct server *server) {
 static void change_space(struct space *space) {
 	struct server *server = space->screen->server;
 	struct window *window;
+	space->screen->last = space->screen->space;
 	space->screen->space = space;
 	wl_list_for_each(window, &server->windows, link) {
 		const struct window *root = window_root(window);
@@ -150,7 +162,7 @@ static void use(struct server *server, struct window *window, bool in_front) {
 	wl_list_remove(&window->link);
 	wl_list_insert(&server->windows, &window->link);
 	if (in_front) {
-		raise(window);
+		desk_raise(window);
 	}
 	if (server->holder == NULL) {
 		give_to_active(server);
@@ -259,8 +271,18 @@ void desk_cover(struct window *window, bool covered) {
 
 void desk_keep_on_top(struct window *window, bool on_top) {
 	window->on_top = on_top;
+	window->on_bottom = window->on_bottom && !on_top;
 	if (window->shown) {
-		raise(window);
+		desk_raise(window);
+		wl_signal_emit_mutable(&window->events.change, window);
+	}
+}
+
+void desk_keep_on_bottom(struct window *window, bool on_bottom) {
+	window->on_bottom = on_bottom;
+	window->on_top = window->on_top && !on_bottom;
+	if (window->shown) {
+		desk_raise(window);
 		wl_signal_emit_mutable(&window->events.change, window);
 	}
 }

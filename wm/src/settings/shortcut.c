@@ -6,11 +6,13 @@
 #include <wlr/types/wlr_keyboard.h>
 #include <wlr/util/log.h>
 
+#include "base/server.h"
 #include "base/words.h"
 #include "settings/action.h"
 #include "settings/keys.h"
 #include "window/adjust.h"
 #include "window/choice.h"
+#include "window/window.h"
 
 enum {
 	SHIFT = WLR_MODIFIER_SHIFT,
@@ -217,6 +219,11 @@ bool shortcut_repeats(uint32_t key) {
 	return goes_on || (is_step && (choice_is_open() || adjust_is_on()));
 }
 
+// Somebody has given all keys to the window that is used, except for the one that takes them back.
+static bool belongs_to_window(const struct server *server, const struct shortcut *shortcut) {
+	return server->active != NULL && server->active->takes_keys && !orders_give_keys_back(shortcut->orders);
+}
+
 bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t key) {
 	const uint32_t modifiers = wlr_keyboard_get_modifiers(keyboard) & (SHIFT | CTRL | ALT | SUPER);
 	// The numbers of Linux begin 8 below those of XKB.
@@ -238,7 +245,7 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 	if (shortcut == NULL && (sign < XKB_KEY_a || sign > XKB_KEY_z)) {
 		shortcut = find(modifiers, plain);
 	}
-	if (shortcut == NULL) {
+	if (shortcut == NULL || belongs_to_window(server, shortcut)) {
 		return false;
 	}
 	goes_on = shortcut->repeats;
@@ -248,7 +255,7 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 
 void shortcut_tap(struct server *server) {
 	const struct shortcut *shortcut = find(0, XKB_KEY_Super_L);
-	if (shortcut != NULL) {
+	if (shortcut != NULL && !belongs_to_window(server, shortcut)) {
 		orders_do(server, shortcut->orders);
 	}
 }

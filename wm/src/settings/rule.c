@@ -85,8 +85,7 @@ void rule_add(const char *which, const char *orders, char wrong[]) {
 		snprintf(wrong, WORDS_MESSAGE, "It does not say which program. \"window *\" is all of them");
 	}
 	while (wrong[0] == '\0' && rest != NULL) {
-		const char *line;
-		if (words_begin(words_trim(rest), "run", &line)) {
+		if (orders_take_all(words_trim(rest))) {
 			strcat(strcat(others, others[0] != '\0' ? "," : ""), rest);
 			break;
 		}

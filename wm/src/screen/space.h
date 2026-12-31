@@ -13,19 +13,25 @@ void spaces_finish(struct server *server);
 
 enum {
 	SPACES_MOST = 32, // on one screen, so that no program can fill the memory with them
+
+	// What a workspace can be called instead of its number.
+	SPACE_PREVIOUS = 1000,
+	SPACE_NEXT,
+	SPACE_PREVIOUS_USED, // that has windows
+	SPACE_NEXT_USED,
+	SPACE_LAST, // that was shown before this one
 };
 
 // The workspace with this number, from 1 on. Those that are missing up to it are made.
 struct space *spaces_reach(struct screen *screen, unsigned number);
 
-// All of these are about the screen that was used last. The first workspace has the number 1.
-void space_go(struct server *server, uint32_t number);
-void space_go_left(struct server *server, uint32_t value);
-void space_go_right(struct server *server, uint32_t value);
+// All of these are about the screen that was used last. `where` is a number, from 1 on, or one of the names above.
+void space_go(struct server *server, uint32_t where);
 // With the window that is used.
-void space_take(struct server *server, uint32_t number);
-void space_take_left(struct server *server, uint32_t value);
-void space_take_right(struct server *server, uint32_t value);
+void space_take(struct server *server, uint32_t where);
+
+// The window goes, and the person stays here.
+void space_send(struct server *server, uint32_t where);
 
 // A new one at the end, which is shown at once.
 void space_add(struct server *server, uint32_t value);

@@ -65,6 +65,12 @@ static struct limits get_limits(const struct window *window) {
 	return (struct limits){state->min_width, state->min_height, state->max_width, state->max_height};
 }
 
+static pid_t get_process(const struct window *window) {
+	pid_t process = 0;
+	wl_client_get_credentials(toplevel_of(window)->base->client->client, &process, NULL, NULL);
+	return process;
+}
+
 static uint32_t place(struct window *window, const struct wlr_box *box) {
 	return wlr_xdg_toplevel_set_size(toplevel_of(window), box->width, box->height);
 }
@@ -100,6 +106,7 @@ static const struct window_kind kind = {
 	.place = place,
 	.tell = tell,
 	.close = ask_to_close,
+	.process = get_process,
 	.draw = draw,
 };
 

@@ -21,23 +21,47 @@ static struct {
 
 // The keys
 
-static struct space *numbered(struct server *server, uint32_t number) {
-	const struct screen *screen = screens_used(server);
-	return screen != NULL && number <= (uint32_t)wl_list_length(&screen->spaces) ? screens_space(screen, number) : NULL;
+static bool has_windows(const struct space *space) {
+	const struct window *window;
+	wl_list_for_each(window, &space->screen->server->windows, link) {
+		if (window->space == space) {
+			return true;
+		}
+	}
+	return false;
 }
 
 // After the last one comes the first one again.
-static struct space *beside(struct server *server, bool right) {
+static struct space *beside(const struct screen *screen, bool right, bool used) {
+	const struct wl_list *link = &screen->space->link;
+	struct space *space;
+	do {
+		link = right ? link->next : link->prev;
+		if (link == &screen->spaces) {
+			link = right ? link->next : link->prev;
+		}
+		space = wl_container_of(link, space, link);
+	} while (used && space != screen->space && !has_windows(space));
+	return space;
+}
+
+static struct space *find(struct server *server, uint32_t where) {
 	const struct screen *screen = screens_used(server);
 	if (screen == NULL) {
 		return NULL;
 	}
-	const struct wl_list *link = right ? screen->space->link.next : screen->space->link.prev;
-	if (link == &screen->spaces) {
-		link = right ? link->next : link->prev;
+	switch (where) {
+	case SPACE_PREVIOUS:
+	case SPACE_NEXT:
+		return beside(screen, where == SPACE_NEXT, false);
+	case SPACE_PREVIOUS_USED:
+	case SPACE_NEXT_USED:
+		return beside(screen, where == SPACE_NEXT_USED, true);
+	case SPACE_LAST:
+		return screen->last;
+	default:
+		return where <= (uint32_t)wl_list_length(&screen->spaces) ? screens_space(screen, where) : NULL;
 	}
-	struct space *space = wl_container_of(link, space, link);
-	return space;
 }
 
 static void go(struct space *space) {
@@ -54,28 +78,20 @@ static void take(struct server *server, struct space *space) {
 	}
 }
 
-void space_go(struct server *server, uint32_t number) {
-	go(numbered(server, number));
+void space_go(struct server *server, uint32_t where) {
+	go(find(server, where));
 }
 
-void space_go_left(struct server *server, uint32_t value) {
-	go(beside(server, false));
+void space_take(struct server *server, uint32_t where) {
+	take(server, find(server, where));
 }
 
-void space_go_right(struct server *server, uint32_t value) {
-	go(beside(server, true));
-}
-
-void space_take(struct server *server, uint32_t number) {
-	take(server, numbered(server, number));
-}
-
-void space_take_left(struct server *server, uint32_t value) {
-	take(server, beside(server, false));
-}
-
-void space_take_right(struct server *server, uint32_t value) {
-	take(server, beside(server, true));
+void space_send(struct server *server, uint32_t where) {
+	struct window *window = window_meant(server);
+	struct space *space = find(server, where);
+	if (space != NULL && window != NULL && window->space != space) {
+		windows_send(window, space);
+	}
 }
 
 // More and fewer

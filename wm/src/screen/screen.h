@@ -34,6 +34,7 @@ struct screen {
 	double pointer_x, pointer_y; // where the pointer was last, as parts of the size
 	struct wl_list spaces; // struct space.link, never empty
 	struct space *space; // the one that it shows
+	struct space *last; // that it has shown before, or NULL
 	struct wlr_ext_workspace_group_handle_v1 *group; // what programs see of all of them, or NULL
 	char name[SCREEN_NAME]; // the same one whenever this screen is plugged in
 	struct server *server;
