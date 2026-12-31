@@ -252,14 +252,22 @@ impl Dispatch<WlCallback, KeyAgain> for State {
         state: &mut Self,
         _: &WlCallback,
         event: wl_callback::Event,
-        _: &KeyAgain,
-        _: &Connection,
-        _: &QueueHandle<Self>,
+        which: &KeyAgain,
+        connection: &Connection,
+        handle: &QueueHandle<Self>,
     ) {
-        if let wl_callback::Event::Done { .. } = event
-            && let Some((id, told)) = state.keyboard.again(std::time::Instant::now())
-        {
-            state.events.push(Event::Key(state.layers.keys_for(id), told));
+        if !matches!(event, wl_callback::Event::Done { .. }) {
+            return;
+        }
+        match which {
+            KeyAgain::First => {
+                connection.display().sync(handle, KeyAgain::Second);
+            }
+            KeyAgain::Second => {
+                if let Some((id, told)) = state.keyboard.again(std::time::Instant::now()) {
+                    state.events.push(Event::Key(state.layers.keys_for(id), told));
+                }
+            }
         }
     }
 }

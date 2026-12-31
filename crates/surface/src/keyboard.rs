@@ -49,9 +49,13 @@ pub enum KeyEvent {
     },
 }
 
-/// Marks the answer after which a key may come again.
+/// The answers before a key may come again. A window manager that was busy may give the first one before it has looked at
+/// the keyboard itself. Whatever had happened until then comes before the second one.
 #[derive(Debug)]
-pub(crate) struct KeyAgain;
+pub(crate) enum KeyAgain {
+    First,
+    Second,
+}
 
 #[derive(Debug, Default)]
 pub(crate) struct Keyboard {

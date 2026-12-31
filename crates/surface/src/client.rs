@@ -222,7 +222,7 @@ impl Client {
         let until = until.into_iter().chain(self.state.keyboard.due()).min();
         let events = wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
         if self.state.keyboard.asks(Instant::now()) {
-            self.connection.display().sync(&self.queue.handle(), KeyAgain);
+            self.connection.display().sync(&self.queue.handle(), KeyAgain::First);
         }
         Ok(events)
     }
