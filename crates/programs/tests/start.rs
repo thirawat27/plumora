@@ -132,7 +132,8 @@ fn a_program_lives_alone() {
         open = open_files(&process);
         (open == wanted).then_some(())
     });
-    assert!(Command::new("kill").arg(&id).status().unwrap().success());
+    // Not every system has a program for it, but every shell can do it.
+    assert!(Command::new("sh").args(["-c", "kill \"$1\"", "sh", &id]).status().unwrap().success());
     assert!(is_alone.is_some(), "{open:?}");
 
     let env = disk.wait_for("env");
