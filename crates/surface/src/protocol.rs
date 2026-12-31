@@ -1,4 +1,4 @@
-//! Our own words with the window manager, made from protocol/luminus-shell-v1.xml.
+//! Our own words with the window manager, made from protocol/luminus-shell-v1.xml, a copy of the one in Luminus.
 #![allow(unsafe_code, missing_docs, clippy::all, clippy::pedantic, reason = "it is generated")]
 
 use wayland_client;

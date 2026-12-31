@@ -1,4 +1,4 @@
-//! Says which of the C libraries in package/libraries have a newer version. Plumora has to bring their fixes itself.
+//! Says whether Luminus and the C libraries of its list have a newer version. Plumora has to bring their fixes itself.
 
 use std::path::Path;
 use std::process::Command;
@@ -7,10 +7,23 @@ use super::steps::output;
 
 type Version = Vec<u32>;
 
+const LUMINUS: &str = "https://github.com/thirawat27/luminus.git";
+
 pub fn run(root: &Path) -> Result<(), String> {
-    let list = root.join("package/libraries");
-    let list = std::fs::read_to_string(&list).map_err(|error| format!("{}: {error}", list.display()))?;
+    let lock = root.join("package/luminus");
+    let lock = std::fs::read_to_string(&lock).map_err(|error| format!("{}: {error}", lock.display()))?;
+    let lock: Vec<&str> = lock.lines().filter(|line| !line.starts_with('#')).flat_map(str::split_whitespace).collect();
+    let [version, commit, _] = lock[..] else { return Err("package/luminus has no version, commit and sum".into()) };
+    let list = format!("https://raw.githubusercontent.com/thirawat27/luminus/{commit}/package/libraries");
+    let list = output(Command::new("curl").args(["--fail", "--silent", "--show-error", "--location", &list]))?;
+
     let mut old = 0;
+    // One that is not finished is older than any finished one, and there may be none yet.
+    let tags = output(Command::new("git").args(["ls-remote", "--tags", "--refs", LUMINUS]))?;
+    if let Some(newest) = newest(&tags).filter(|newest| version_in(version).is_none_or(|here| *newest > here)) {
+        old += 1;
+        println!("luminus: {} is there, and here is {version}", shown(&newest));
+    }
     for line in list.lines().filter(|line| !line.starts_with('#')) {
         let words: Vec<&str> = line.split_whitespace().collect();
         let [name, _, here, home, ..] = words[..] else { return Err(format!("this is no library: {line}")) };
@@ -27,7 +40,7 @@ pub fn run(root: &Path) -> Result<(), String> {
         return Ok(());
     }
     Err(format!(
-        "{old} of the libraries in package/libraries are old. The new ones may have what is in package/patches."
+        "{old} are old. Luminus keeps the list of the libraries, and package/luminus says which version of it is used."
     ))
 }
 

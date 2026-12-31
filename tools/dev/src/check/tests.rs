@@ -120,25 +120,12 @@ fn tests_and_names_that_are_no_modules_do_not_count() {
 }
 
 #[test]
-fn parts_of_the_window_manager_may_not_need_each_other() {
-    let project = Project::new(
-        "wm",
-        &[
-            ("wm/src/output.c", "#include <math.h>\n#include \"output.h\"\n#include \"window.h\"\n"),
-            ("wm/src/output.h", ""),
-            ("wm/src/window.c", "#include \"output.h\"\n"),
-        ],
-    );
-    assert_eq!(project.found(), ["wm: these parts need each other: output, window"]);
-}
-
-#[test]
 fn long_files_and_unsafe_code_are_found() {
     let long = "// a line\n".repeat(501);
     let project = Project::new(
         "files",
         &[
-            ("wm/src/long.c", &long),
+            ("package/long.sh", &long),
             ("apps/bar/src/emoji_table.rs", &long),
             ("apps/bar/src/main.rs", "fn main() {\n    unsafe { go() }\n}"),
             ("apps/lock/src/pam.rs", "fn ask() { unsafe { go() } }"),
@@ -147,6 +134,6 @@ fn long_files_and_unsafe_code_are_found() {
     );
     assert_eq!(
         project.found(),
-        ["apps/bar/src/main.rs:2: may not be unsafe", "wm/src/long.c: has 501 lines, more than 500"]
+        ["apps/bar/src/main.rs:2: may not be unsafe", "package/long.sh: has 501 lines, more than 500"]
     );
 }

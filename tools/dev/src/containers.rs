@@ -2,7 +2,6 @@
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::thread;
 
 use crate::distributions::{ALL, Distribution};
 use crate::steps::{empty, quietly, run};
@@ -37,8 +36,7 @@ pub fn image(root: &Path, distribution: Distribution, target: &str) -> Result<St
 /// The start of running something in a container with the project at /work.
 pub fn inside(root: &Path) -> Command {
     let mut command = docker();
-    // The screens of the tests lie in shared memory, and the 64 MB that Docker gives are too few for all at once.
-    command.args(["run", "--rm", "--shm-size", "1g", "--volume", &format!("{}:/work:ro", root.display())]);
+    command.args(["run", "--rm", "--volume", &format!("{}:/work:ro", root.display())]);
     command
 }
 
@@ -66,16 +64,11 @@ pub fn programs(root: &Path) -> Result<PathBuf, String> {
     Ok(folder)
 }
 
-/// Runs the tests in C and those in Rust at the same time.
+/// Runs the tests, and compares our copy of the protocol with that of the locked Luminus, which has tests of its own.
 pub fn test(root: &Path, distribution: Distribution) -> Result<(), String> {
     let image = image(root, distribution, "rust")?;
-    let rust = "cargo clippy --quiet --locked --workspace --all-targets -- -D warnings && \
-                cargo test --quiet --locked --workspace";
-    let (c, rust) = thread::scope(|scope| {
-        let c = scope.spawn(|| run(inside(root).args([&image, "sh", "/work/wm/tests/run.sh"])));
-        let rust = run(cargo(root, distribution).args([&image, "sh", "-c", rust]));
-        (c.join().expect("it only waits"), rust)
-    });
-    c.map_err(|error| format!("the window manager: {error}"))?;
-    rust.map_err(|error| format!("the programs in Rust: {error}"))
+    let tests = "cmp protocol/luminus-shell-v1.xml /usr/src/luminus/protocol/luminus-shell-v1.xml && \
+                 cargo clippy --quiet --locked --workspace --all-targets -- -D warnings && \
+                 cargo test --quiet --locked --workspace";
+    run(cargo(root, distribution).args([&image, "sh", "-c", tests]))
 }

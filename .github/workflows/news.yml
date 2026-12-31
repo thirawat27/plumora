@@ -1,5 +1,5 @@
-# Fails when a C library that Plumora brings along has a newer version, and GitHub then writes to the owner. The packages
-# carry these libraries, so nobody else brings their fixes.
+# Fails when Luminus or a C library that it needs has a newer version, and GitHub then writes to the owner. The packages
+# carry them, so nobody else brings their fixes.
 name: News
 
 on:

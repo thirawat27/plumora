@@ -99,9 +99,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "alovira"
-version = "0.13.1"
+version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c4fe17474e1852e08198d5d7ce2d4afc775f0b18bc51dca47422b859af81d44"
+checksum = "dccc8ededd07b28a3975a768d97997eb12f1f2ee700f4560e770e6a314b240d4"
 dependencies = [
  "alovira-core",
  "alovira-shell",
@@ -111,9 +111,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-core"
-version = "0.13.1"
+version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd1f901c5d97f72afda5239f3233625dad937c878e698ad22ab003ff41f7eafe"
+checksum = "d68c8d5c8d6de9d2b4b3d151edfdd63109a802a0ff6e2aad45e48a70ddb3f9f2"
 dependencies = [
  "cosmic-text",
  "icu_segmenter",
@@ -124,9 +124,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-shell"
-version = "0.13.1"
+version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "195d928454422ca1ee6667c7b8254861ec8a49c4e0c8b34f5011bdc29f47cc97"
+checksum = "6c324be3e73367e9b23ccc096109223862453df2b01d05c35f5bf4efb7773252"
 dependencies = [
  "accesskit",
  "alovira-core",
@@ -146,9 +146,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-wgpu"
-version = "0.13.1"
+version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c357135c3fcd5f787fc2b33fe6df60be1a76f9ebdf45f8486459e58414f10939"
+checksum = "e1c84553d54285be0c60a559f27c196e0548a74800099f2fd7afa9323e7b6848"
 dependencies = [
  "alovira-core",
  "bytemuck",
@@ -157,9 +157,9 @@ dependencies = [
 
 [[package]]
 name = "alovira-widgets"
-version = "0.13.1"
+version = "0.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "207e2646870b74c8dfbe5eb347c368c13849953035ed9d7d4bbc741c514638ce"
+checksum = "12413e0adeea559fa1fbdfed30a2f0852b38396ae1ab177ff0091d338cc6bc32"
 dependencies = [
  "alovira-core",
  "unicode-segmentation",

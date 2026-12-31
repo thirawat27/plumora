@@ -17,7 +17,7 @@ const HELP: &str = "\
 cargo plumora <command>
 
   check                       looks for code that breaks the rules of docs/PLAN.md
-  news                        fails when a C library that Plumora brings along has a newer version
+  news                        fails when Luminus or a C library that it needs has a newer version
   test [<distribution>]       runs all tests that need no machine, on debian if nothing else is said
   package <distribution>...   makes the packages, in target/plumora/<distribution>
   machine <distribution>...   makes the packages and uses each one in a virtual machine

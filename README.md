@@ -130,5 +130,5 @@ Plumora up to date later.
 
 ## License
 
-[GPL-3.0-only](LICENSE), as Undora OS. Luminus, the window manager in `wm` and its protocols
-`protocol/luminus-*.xml`, has the [Apache License 2.0](wm/LICENSE).
+[GPL-3.0-only](LICENSE), as Undora OS. [Luminus](https://github.com/thirawat27/luminus), the window manager, is a project of its
+own with the Apache License 2.0, and so is its protocol `protocol/luminus-shell-v1.xml`.

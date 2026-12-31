@@ -13,13 +13,9 @@ chmod 755 "$work"
 root=$work/root
 mkdir -p "$out" "$root/usr/bin" "$root/usr/lib/plumora/lib" "$root/usr/share/doc/plumora"
 
-meson setup "$work/wm" "$here/../wm" --prefix=/usr --libexecdir=lib --buildtype=release -Dsession=false \
-    -Dc_link_args=-Wl,-rpath,/usr/lib/plumora/lib > "$work/log" 2>&1 &&
-    DESTDIR=$root meson install -C "$work/wm" >> "$work/log" 2>&1 || { tail -n 60 "$work/log" >&2; exit 1; }
+cp -r /opt/luminus/. "$root/"
 cp -r "$here/../files/." "$root/"
 cp -r /usr/lib/plumora/licenses "$here/../LICENSE" "$root/usr/share/doc/plumora/"
-mkdir -p "$root/usr/share/doc/plumora/licenses/luminus"
-cp "$here/../wm/LICENSE" "$root/usr/share/doc/plumora/licenses/luminus/"
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"

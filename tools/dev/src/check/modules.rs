@@ -1,4 +1,4 @@
-//! No modules of one crate may need each other in a circle, and neither may the parts of the window manager.
+//! No modules of one crate may need each other in a circle.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -18,9 +18,6 @@ pub fn look(root: &Path) -> Result<Vec<String>, String> {
         for circle in circles(&rust(&folder.join("src"))?) {
             found.push(format!("{own}: these modules need each other: {}", circle.join(", ")));
         }
-    }
-    for circle in circles(&c(&root.join("wm"))?) {
-        found.push(format!("wm: these parts need each other: {}", circle.join(", ")));
     }
     Ok(found)
 }
@@ -55,21 +52,4 @@ fn module(folder: &Path, file: &Path) -> Vec<String> {
         words.pop();
     }
     words
-}
-
-/// `window.c` and `window.h` are one part.
-fn c(folder: &Path) -> Result<Graph, String> {
-    let mut graph = Graph::new();
-    for file in below(folder) {
-        if !file.extension().is_some_and(|it| it == "c" || it == "h") {
-            continue;
-        }
-        let part = |name: &str| Path::new(name).file_stem().unwrap_or_default().to_string_lossy().into_owned();
-        let own = part(&file.to_string_lossy());
-        let text = fs::read_to_string(&file).map_err(|error| format!("{}: {error}", file.display()))?;
-        let used = text.lines().filter_map(|line| line.trim().strip_prefix("#include \"")?.split('"').next().map(part));
-        let used: Vec<String> = used.filter(|used| *used != own).collect();
-        graph.entry(own).or_default().extend(used);
-    }
-    Ok(graph)
 }

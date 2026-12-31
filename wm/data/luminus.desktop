@@ -1,6 +1,0 @@
-[Desktop Entry]
-Name=Luminus
-Comment=A window manager that is easy to set up
-Exec=luminus
-Type=Application
-DesktopNames=Luminus;wlroots

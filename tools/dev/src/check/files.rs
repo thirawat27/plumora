@@ -13,7 +13,7 @@ const LONGEST: usize = 500;
 const UNSAFE: [&str; 2] = ["crates/surface/", "apps/lock/src/pam"];
 
 /// The folders with code of ours.
-const PLACES: [&str; 6] = ["crates", "services", "apps", "tools", "wm", "package"];
+const PLACES: [&str; 5] = ["crates", "services", "apps", "tools", "package"];
 
 pub fn look(root: &Path) -> Result<Vec<String>, String> {
     let mut found = Vec::new();
@@ -21,7 +21,7 @@ pub fn look(root: &Path) -> Result<Vec<String>, String> {
         for file in below(&root.join(place)) {
             let own = name(root, &file);
             let kind = file.extension().and_then(|it| it.to_str()).unwrap_or_default();
-            if !matches!(kind, "rs" | "c" | "h" | "sh") {
+            if !matches!(kind, "rs" | "sh") {
                 continue;
             }
             let text = fs::read_to_string(&file).map_err(|error| format!("{own}: {error}"))?;

@@ -3,13 +3,12 @@
 # `cargo plumora` uses it, from the folder of the project.
 ARG IMAGE
 
-# Everything that the C part needs, with the libraries that Plumora brings along.
+# What the packages are made with, and in it Luminus and the C libraries that Plumora brings along.
 FROM ${IMAGE} AS build
 COPY package/system.sh /package/
 COPY package/needs /package/needs
 RUN sh /package/system.sh install build
-COPY package/libraries package/libraries.sh /package/
-COPY package/patches /package/patches
+COPY package/luminus package/libraries.sh /package/
 RUN sh /package/libraries.sh
 ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig
 WORKDIR /work

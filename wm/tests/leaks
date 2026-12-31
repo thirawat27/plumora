@@ -1,3 +1,0 @@
-# Mesa keeps these until the program ends. Everything else that is not given back is a mistake of ours.
-leak:libEGL_mesa.so
-leak:libgallium
