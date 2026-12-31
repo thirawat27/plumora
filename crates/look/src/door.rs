@@ -1,5 +1,6 @@
 //! What the locked screens and the login screen share: a clock, and a card with whoever is to show who they are.
 
+use crate::told::told_text;
 use std::path::Path;
 use std::time::Duration;
 
@@ -47,10 +48,12 @@ pub fn clock(ui: &mut Ui, desktop: &Desktop, room: Rect, news: &[String]) {
         news.iter().map(|line| layout(ui, line, &NEWS, Some((room.width() - 48.0).min(560.0)))).collect();
     let under: f32 = news.iter().map(|line| line.size.y + 6.0).sum();
     let top = (room.center().y - 0.5 * (time.size.y + date.size.y + under)).max(room.min.y + 4.0).round();
+    told_text(ui, "time", room, &format!("{}, {}", time.text(), date.text()));
     ui.painter().text(vec2(room.min.x, top), &time, Color::WHITE);
     ui.painter().text(vec2(room.min.x, top + time.size.y), &date, Color::WHITE.fade(0.9));
     let mut y = top + time.size.y + date.size.y + 10.0;
-    for line in news {
+    for (number, line) in news.into_iter().enumerate() {
+        told_text(ui, ("news", number), room, line.text());
         ui.painter().text(vec2((room.center().x - 0.5 * line.size.x).round(), y), &line, Color::WHITE.fade(0.9));
         y += line.size.y + 6.0;
     }
@@ -145,6 +148,7 @@ impl<'a, 'b> Card<'a, 'b> {
     fn text(&mut self, text: &str, style: &TextStyle, ink: Color) {
         let wide = self.place.width() - 2.0 * PAD;
         let text = layout(self.ui, text, style, Some(wide));
+        told_text(self.ui, ("text", self.y as i32), self.place, text.text());
         self.ui.painter().text(vec2(self.place.min.x + PAD, self.y), &text, ink);
         self.y += text.size.y.ceil();
     }

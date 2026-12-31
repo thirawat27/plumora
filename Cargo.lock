@@ -2490,7 +2490,9 @@ dependencies = [
 name = "plumora-look"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "accesskit",
  "alovira",
+ "nexaccess-unix",
  "plumora-base",
  "plumora-link",
  "plumora-programs",

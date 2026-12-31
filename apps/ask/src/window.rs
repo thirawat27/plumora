@@ -8,7 +8,7 @@ use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
 use plumora_base::{Bell, Heard, User, complain};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program, button, layout, panel};
+use plumora_look::{Desktop, Program, button, layout, panel, told_choice, told_text};
 
 use crate::asked::{Asked, Next, Stand};
 use crate::helper;
@@ -201,6 +201,7 @@ impl Sheet<'_, '_> {
         let wide = self.place.width() - 2.0 * PAD;
         let text = layout(self.ui, text, style, Some(wide));
         let line = self.line(text.size.y.ceil(), space);
+        told_text(self.ui, ("text", line.min.y as i32), line, text.text());
         self.ui.painter().text(line.min, &text, ink);
     }
 
@@ -272,7 +273,9 @@ impl Sheet<'_, '_> {
         for (number, user) in asked.request.users.iter().enumerate() {
             let line = self.line(USER, 2.0);
             let is = number == asked.user;
-            if button(self.ui, ("user", number), line, is).clicked && !is {
+            let response = button(self.ui, ("user", number), line, is);
+            told_choice(self.ui, &response, line, &user.name, is);
+            if response.clicked && !is {
                 does = Some(Does::User(number));
             }
             let ink = self.ui.surface.text();

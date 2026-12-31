@@ -9,7 +9,9 @@ use plumora_look::corner;
 use plumora_look::link::{Act, Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
-use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture};
+use plumora_look::{
+    Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture, told,
+};
 
 use crate::away::{Away, goes};
 use crate::notices::{self, Notices};
@@ -392,6 +394,8 @@ fn show_parts(
                 let response = button(ui, "clock", place, has_panel);
                 clock.show(ui, place);
                 opens.add(&response);
+                // The first name of a button counts.
+                told(ui, &response, place, &clock.said);
                 teller.tell(ui, &response, place, &clock.whole);
             }
             Part::Programs => {

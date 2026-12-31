@@ -4,7 +4,8 @@ use alovira::{Color, Corners, Cursor, Icon, Motion, Rect, Sense, TextStyle, Ui, 
 use plumora_look::surface::{ScreenId, Window, WindowId};
 use plumora_look::words::to_say;
 use plumora_look::{
-    CALLS, Desktop, Picture, button, layout, panel, picture, show_icon, show_picture, show_window, space_name,
+    CALLS, Desktop, Picture, button, layout, panel, picture, show_icon, show_picture, show_window, space_name, told,
+    told_choice,
 };
 
 use super::plan::plan;
@@ -43,7 +44,7 @@ pub fn draw(
     for number in 0..seen.spaces.len() {
         show_space(ui, (sheet, seen), number, goal, &mut shown, desktop);
     }
-    show_beside(ui, (sheet, seen), goal, &mut shown);
+    show_beside(ui, (sheet, seen), goal, &mut shown, desktop);
     if seen.windows.is_empty() {
         let text = layout(ui, desktop.words.say(to_say("No windows here")), &LARGE, None);
         ui.painter().text_centered(sheet.room, &text, Color::WHITE.fade(0.85), 1.0);
@@ -76,8 +77,9 @@ fn pixels(ui: &Ui, place: Rect) -> (u32, u32) {
     (size.x.ceil().max(1.0) as u32, size.y.ceil().max(1.0) as u32)
 }
 
-fn cross(ui: &mut Ui, name: (&str, u32), place: Rect) -> bool {
+fn cross(ui: &mut Ui, name: (&str, u32), place: Rect, words: &str) -> bool {
     let response = button(ui, name, place, false);
+    told(ui, &response, place, words);
     let ink = ui.surface.text();
     ui.painter().icon(place.center(), 14.0, Icon::Close, ink);
     response.clicked
@@ -114,6 +116,7 @@ fn show_one(
     } else {
         window.title.clone()
     };
+    told_choice(ui, &response, place, &name, is_marked);
     let text = layout(ui, &name, &TITLE, Some((head.width() - size - CROSS - 18.0).max(1.0)));
     let ink = ui.surface.text();
     ui.painter().text(vec2(along(size + 10.0, text.size.x).round(), (middle - text.size.y / 2.0).round()), &text, ink);
@@ -122,7 +125,7 @@ fn show_one(
     shown.sizes.push((window.id, pixels(ui, picture)));
     let end = rect(along(head.width() - CROSS, CROSS), middle - CROSS / 2.0, CROSS, CROSS);
     let is_on_cross = ui.ctx.input.pointer.is_some_and(|pointer| end.contains(pointer));
-    if cross(ui, ("close", window.id.0), end) {
+    if cross(ui, ("close", window.id.0), end, desktop.words.say("Close")) {
         shown.does = Some(Does::End(window.id));
     } else if let Some(at) = response.pointer.filter(|_| response.pressed && !is_on_cross) {
         let pull =
@@ -171,6 +174,7 @@ fn show_space(
     let is_named = space.name != space.number.to_string();
     let name =
         if place.width() < 90.0 && !is_named { space.number.to_string() } else { space_name(space, &desktop.words) };
+    told(ui, &response, place, &space_name(space, &desktop.words));
     below(ui, place, &name);
     let end = Rect::from_center_size(
         vec2(if sheet.is_mirrored { place.min.x + 15.0 } else { place.max.x - 15.0 }, place.min.y + 15.0),
@@ -186,7 +190,7 @@ fn show_space(
         if is_seen {
             panel(ui, end, CROSS / 2.0);
         }
-        if is_seen && cross(ui, ("remove", space.id.0), end) {
+        if is_seen && cross(ui, ("remove", space.id.0), end, desktop.words.say("Remove the workspace")) {
             shown.does = Some(Does::Remove(space.id));
         }
     }
@@ -199,10 +203,11 @@ fn below(ui: &mut Ui, place: Rect, name: &str) {
 }
 
 /// What else a window can be let go on: another screen, or a workspace that is still to be made.
-fn show_beside(ui: &mut Ui, (sheet, seen): (&Sheet, &Seen), goal: Option<Goal>, shown: &mut Shown) {
+fn show_beside(ui: &mut Ui, (sheet, seen): (&Sheet, &Seen), goal: Option<Goal>, shown: &mut Shown, desktop: &Desktop) {
     let accent = ui.ctx.theme.accent;
     if let Some(place) = sheet.add {
         let response = button(ui, "add", place, goal == Some(Goal::Between(seen.spaces.len() as u32 + 1)));
+        told(ui, &response, place, desktop.words.say("New workspace"));
         ui.painter().stroke(place, Corners::Round(CORNERS), 1.5, Color::WHITE.fade(0.45));
         ui.painter().icon(place.center(), 22.0, Icon::Plus, Color::WHITE);
         if response.clicked {

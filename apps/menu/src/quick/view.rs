@@ -2,7 +2,7 @@
 
 use alovira::{Color, Corners, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_look::link::Drawn;
-use plumora_look::{CALLS, Desktop, Picture, button, layout, show_face, show_picture};
+use plumora_look::{CALLS, Desktop, Picture, button, layout, show_face, show_picture, told_choice};
 
 pub const CORNERS: f32 = 16.0;
 /// So many emoji are beside each other.
@@ -118,7 +118,10 @@ pub fn show_rows(
             if place.max.y <= room.min.y || place.min.y >= room.max.y {
                 continue;
             }
-            if button(ui, ("row", row.number), place, number == marked).clicked {
+            let response = button(ui, ("row", row.number), place, number == marked);
+            let name = if row.title.is_empty() { &row.about } else { &row.title };
+            told_choice(ui, &response, place, name, number == marked);
+            if response.clicked {
                 clicked = Some(number);
             }
             show_row(ui, sheet, place, row, desktop);

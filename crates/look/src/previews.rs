@@ -1,5 +1,6 @@
 //! Windows made small, beside the button that stands for them. They show what happens in the window.
 
+use crate::told::told;
 use alovira::text::TextLayout;
 use alovira::{Id, ImageId, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_surface::{Side, WindowId, Wish};
@@ -72,6 +73,7 @@ pub(crate) fn draw(
 
 fn show_one(ui: &mut Ui, place: Rect, small: &Small, desktop: &Desktop, is_from_right: bool) -> Option<Wish> {
     let whole = button(ui, ("window", small.id.0), place, small.active);
+    told(ui, &whole, place, &small.title);
     let row = rect(place.min.x + INNER, place.min.y + INNER, PICTURE.x, ROW);
     let at = |left: f32, wide: f32| if is_from_right { row.max.x - left - wide } else { row.min.x + left };
     let middle = row.center().y;
@@ -84,6 +86,7 @@ fn show_one(ui: &mut Ui, place: Rect, small: &Small, desktop: &Desktop, is_from_
 
     let cross = rect(at(PICTURE.x - CLOSE, CLOSE), middle - CLOSE / 2.0, CLOSE, CLOSE);
     let close = button(ui, ("close", small.id.0), cross, false);
+    told(ui, &close, cross, desktop.words.say("Close"));
     let (center, long) = (cross.center(), 4.0);
     for turn in [vec2(long, long), vec2(long, -long)] {
         ui.painter().line(center - turn, center + turn, 1.4, color);

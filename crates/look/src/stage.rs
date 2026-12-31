@@ -7,11 +7,13 @@ use alovira::Vec2;
 use alovira::context::{Command, Repaint};
 use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
-use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, SIMPLE, STILL, Simple};
+use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, READER, SIMPLE, STILL, Simple};
 use plumora_surface::{Area, Button, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, PointerEvent};
 
+use crate::access::{Listener, Readers, Seen};
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
+use crate::heard::{follow, hear, seen_in, tell};
 use crate::inputs::{asked, pointed, pressed, shape_of, touched, written};
 use crate::late::Lateness;
 use crate::parts::area;
@@ -35,6 +37,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         desktop: Desktop::new(program.topics()),
         ended: false,
         late: Lateness::default(),
+        readers: None,
     };
     if program.locks() {
         client.lock().map_err(|error| error.to_string())?;
@@ -68,7 +71,9 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             Program::rests(program, desktop).filter(|_| !client.has_copied())
         };
         let due = due.chain(stage.desktop.due()).chain(rests(&client, &stage.desktop, program)).min();
-        let files: Vec<_> = stage.desktop.files().into_iter().chain(program.bell()).collect();
+        follow(&mut stage.readers, stage.desktop.settings.get(&READER), &mut stage.all);
+        let files = stage.desktop.files().into_iter().chain(program.bell());
+        let files: Vec<_> = files.chain(stage.readers.as_ref().map(Readers::bell)).collect();
         let events = client.wait(due, &files).map_err(|error| error.to_string())?;
         drop(files);
         if events.contains(&Event::Refused) {
@@ -76,6 +81,9 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         }
         for event in events {
             stage.take(&mut client, program, event);
+        }
+        if stage.readers.as_ref().is_some_and(|readers| hear(readers, &mut stage.all)) {
+            stage.make_stale();
         }
         stage.look_at_time(Instant::now());
         stage.hear(&mut client, program);
@@ -97,6 +105,8 @@ struct Stage {
     desktop: Desktop,
     ended: bool,
     late: Lateness,
+    /// Only while somebody wants them, as they need a thread and the bus.
+    readers: Option<Readers>,
 }
 
 impl Stage {
@@ -283,6 +293,7 @@ impl Stage {
                     self.desktop.typing = client.typing();
                 }
                 if let Some(place) = of(id, &mut self.all) {
+                    self.all[place].hear_of_keys(&told);
                     if program.wants_keys() && matches!(told, KeyEvent::Pressed { .. }) {
                         if let Some(keys) = client.combination() {
                             program.keys(keys);
@@ -384,6 +395,9 @@ impl Stage {
             let now = Instant::now();
             view.ui.ctx.theme.motion_speed = shown.moves.map_or(1.0, |last| catching_up(now - last));
             let (look, laid) = (Cell::new(Look::default()), Cell::new(Duration::ZERO));
+            let is_heard = shown.listener.as_ref().is_some_and(Listener::is_heard);
+            view.ui.ctx.set_accessibility(is_heard);
+            let seen = Cell::new(Seen::default());
             let (wanted, fills) = (Cell::new(None), client.fills(shown.id));
             let painted = view.draw(
                 scale * zoom,
@@ -401,6 +415,9 @@ impl Stage {
                             look
                         }
                     });
+                    if is_heard {
+                        seen.set(seen_in(ui));
+                    }
                     laid.set(laid.get() + begin.map(|begin| begin.elapsed()).unwrap_or_default());
                 },
                 || {
@@ -413,6 +430,9 @@ impl Stage {
                 shown.stale = false;
                 continue;
             };
+            if is_heard {
+                tell(shown, &self.desktop.words, seen.take(), scale * zoom);
+            }
             shown.traced = begin.map(|(start, begin)| {
                 let (now, laid) = (Instant::now(), laid.get());
                 let frame = Frame {

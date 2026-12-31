@@ -1,11 +1,11 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
-use alovira::{TextStyle, Ui, Weight, vec2};
+use alovira::{Rect, TextStyle, Ui, Weight, vec2};
 use plumora_look::link::{Act, Bluetooth, Light, Network, NoticeStand, Power, Sound, State};
 use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
-use plumora_look::{Desktop, layout};
+use plumora_look::{Desktop, layout, told_heading, told_text};
 
 use crate::cleaning::Cleaning;
 use crate::clock::Clock;
@@ -178,21 +178,24 @@ impl Here<'_> {
     /// Above a card.
     pub fn heading(&self, ui: &mut Ui, text: &str) {
         let style = TextStyle::new(14.0).weight(Weight::Semibold).max_lines(1);
-        self.line(ui, text, &style, true, 30.0);
+        let place = self.line(ui, text, &style, true, 30.0);
+        told_heading(ui, ("heading", text), place, text);
     }
 
     /// A few words about a card.
     pub fn note(&self, ui: &mut Ui, text: &str) {
         let style = TextStyle::new(13.0);
-        self.line(ui, text, &style, true, 0.0);
+        let place = self.line(ui, text, &style, true, 0.0);
+        told_text(ui, ("note", text), place, text);
     }
 
-    fn line(&self, ui: &mut Ui, text: &str, style: &TextStyle, is_quiet: bool, high: f32) {
+    fn line(&self, ui: &mut Ui, text: &str, style: &TextStyle, is_quiet: bool, high: f32) -> Rect {
         let wide = ui.available_width();
         let text = layout(ui, text, style, Some(wide));
         let place = ui.allocate(vec2(wide, high.max(text.size.y + 6.0)));
         let left = if self.is_mirrored { place.max.x - text.size.x } else { place.min.x };
         let ink = if is_quiet { ui.surface.secondary() } else { ui.surface.text() };
         ui.painter().text(vec2(left, place.center().y - 0.5 * text.size.y), &text, ink);
+        place
     }
 }

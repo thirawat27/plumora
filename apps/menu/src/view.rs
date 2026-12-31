@@ -1,7 +1,8 @@
 //! Draws the menu.
 
 use alovira::{Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
-use plumora_look::{Desktop, button, layout, show_icon, show_picture};
+use plumora_look::words::{Words, to_say};
+use plumora_look::{Desktop, button, layout, show_icon, show_picture, told, told_choice, told_heading, told_text};
 
 use crate::entries::{Entry, Sign};
 use crate::grid::{Form, Grid, HEADING};
@@ -88,12 +89,14 @@ pub fn show_parts(
             if row.max.y <= room.min.y || row.min.y >= room.max.y {
                 continue;
             }
-            if button(ui, ("part", number), row, chosen == Some(*part)).clicked {
+            let response = button(ui, ("part", number), row, chosen == Some(*part));
+            if response.clicked {
                 clicked = Some(*part);
             }
             let ink = ui.surface.text();
             ui.painter().icon(sheet.inside(row, 11.0, 20.0).center(), 18.0, part.icon(), ink);
             let title = desktop.words.say(part.title());
+            told(ui, &response, row, title);
             sheet.write(ui, sheet.inside(row, 40.0, row.width() - 46.0), title, &TITLE, ink);
         }
     });
@@ -124,6 +127,7 @@ pub fn show_page(
         for (top, heading) in grid.headings.iter().zip(headings) {
             let row = place(rect(0.0, *top, room.width(), HEADING));
             let ink = ui.surface.secondary();
+            told_heading(ui, ("heading", heading), row, heading);
             sheet.write(ui, sheet.inside(row, 10.0, row.width() - 20.0), heading, &HEAD, ink);
         }
         for (number, (cell, entry)) in grid.cells.iter().zip(entries).enumerate() {
@@ -134,6 +138,7 @@ pub fn show_page(
             // The same thing in the same place keeps its light.
             let row = rect(row.min.x, row.min.y, row.width(), row.height() - 2.0);
             let response = button(ui, ("entry", number, &entry.title), row, marked == Some(number));
+            told_choice(ui, &response, row, &entry.title, marked == Some(number));
             if response.clicked {
                 pressed = Some(Pressed::Chosen(number));
             }
@@ -190,6 +195,7 @@ pub fn show_nothing(ui: &mut Ui, sheet: &Sheet, text: &str) {
     let (room, ink) = (sheet.page(), ui.surface.secondary());
     let text = layout(ui, text, &TITLE.max_lines(3), Some(room.width() - 40.0));
     let place = room.center() - text.size / 2.0;
+    told_text(ui, "nothing", room, text.text());
     ui.painter().text(vec2(place.x.round(), place.y.round()), &text, ink);
 }
 
@@ -201,7 +207,7 @@ pub enum Foot {
 }
 
 /// Who is there, and the way to the settings and out. Says which one somebody wants to go.
-pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str) -> Option<Foot> {
+pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str, words: &Words) -> Option<Foot> {
     let wide = sheet.panel.width();
     let line = sheet.at(15.0, sheet.foot(), wide - 30.0, 1.0);
     let color = ui.surface.separator();
@@ -221,7 +227,13 @@ pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str) -> Option<Foot> {
     let all = [(98.0, Foot::Settings, alovira::icons::GEAR), (56.0, Foot::Leave, alovira::icons::POWER)];
     for (from_end, foot, icon) in all {
         let place = sheet.at(wide - from_end, middle - 20.0, 40.0, 40.0);
-        if button(ui, ("foot", from_end as u32), place, false).clicked {
+        let response = button(ui, ("foot", from_end as u32), place, false);
+        let name = match foot {
+            Foot::Settings => to_say("Settings"),
+            Foot::Leave => to_say("Log out or shut down"),
+        };
+        told(ui, &response, place, words.say(name));
+        if response.clicked {
             wanted = Some(foot);
         }
         show_line_icon(ui, place, icon);

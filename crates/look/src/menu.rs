@@ -1,8 +1,9 @@
 //! Menus: a few things to choose from, beside what was clicked.
 
+use alovira::access::{AccessNode, Role};
 use alovira::input::Key;
 use alovira::text::TextLayout;
-use alovira::{Color, Corners, Rect, TextStyle, Ui, Vec2, rect, vec2};
+use alovira::{Color, Corners, Rect, Response, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_surface::{Layer, Look, Side};
 
 use crate::parts::{button, panel};
@@ -165,8 +166,12 @@ impl<T: Clone> Menu<T> {
                     continue;
                 };
                 let is_marked = self.marked == Some(number);
-                if !choice.is_off && button(ui, ("choice", number), row, is_marked).clicked {
-                    answer = Answer::Chosen(choice.does.clone());
+                if !choice.is_off {
+                    let response = button(ui, ("choice", number), row, is_marked);
+                    tell(ui, &response, row, choice, is_marked);
+                    if response.clicked {
+                        answer = Answer::Chosen(choice.does.clone());
+                    }
                 }
                 show_choice(ui, row, choice, has_before, is_from_right);
             }
@@ -223,6 +228,16 @@ impl<T: Clone> Menu<T> {
         // Drawing keeps it within the rows.
         self.rolled = self.rolled.clamp((top + ROW - HIGHEST).max(0.0), top.max(top + ROW - HIGHEST));
     }
+}
+
+fn tell<T>(ui: &mut Ui, response: &Response, row: Rect, choice: &Choice<T>, is_marked: bool) {
+    ui.describe(|| {
+        let node = AccessNode::new(response.id, Role::ListItem, row, &choice.text).selected(is_marked);
+        match choice.before {
+            Some(Before::Check(is_on) | Before::Radio(is_on)) => node.toggled(is_on),
+            _ => node,
+        }
+    });
 }
 
 fn show_choice<T>(ui: &mut Ui, row: Rect, choice: &Choice<T>, has_before: bool, is_from_right: bool) {

@@ -7,7 +7,7 @@ use alovira::{Color, Corners, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::link::{Block, Leave, Ways, WhyNot};
 use plumora_look::surface::Window;
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, Picture, button, layout, picture, show_icon, show_picture};
+use plumora_look::{Desktop, Picture, button, layout, picture, show_icon, show_picture, told_choice, told_text};
 
 use crate::leave::{Does, Leaves, Stage, choices};
 
@@ -151,6 +151,7 @@ impl<'a, 'b> Sheet<'a, 'b> {
         let wide = self.place.width() - 2.0 * PAD;
         let text = layout(self.ui, text, style, Some(wide));
         let line = self.line(text.size.y.ceil(), space);
+        told_text(self.ui, ("text", line.min.y as i32), line, text.text());
         self.ui.painter().text(line.min, &text, ink);
     }
 
@@ -243,6 +244,7 @@ impl<'a, 'b> Sheet<'a, 'b> {
                 let beside = if is_mirrored { row.len() - 1 - number } else { number };
                 let tile = rect((left + beside as f32 * (wide + SPACE)).round(), line.min.y, wide, TILE.1);
                 let response = button(self.ui, ("leave", *leave), tile, marked == Some(*one));
+                told_choice(self.ui, &response, tile, self.desktop.words.say(kind(*leave).name), marked == Some(*one));
                 if response.clicked {
                     does = Some(*one);
                 }
@@ -297,7 +299,7 @@ impl<'a, 'b> Sheet<'a, 'b> {
     fn window(&mut self, window: &Window, is_marked: bool) -> bool {
         const PICTURE: f32 = 32.0;
         let row = self.line(ROW - 2.0, 2.0);
-        let is_clicked = button(self.ui, ("window", window.id), row, is_marked).clicked;
+        let response = button(self.ui, ("window", window.id), row, is_marked);
         let is_mirrored = self.desktop.words.is_from_right();
         let at = |x: f32, wide: f32| if is_mirrored { row.max.x - x - wide } else { row.min.x + x };
         let pixels = (PICTURE * self.ui.ctx.pixels_per_point()).round() as u32;
@@ -306,13 +308,14 @@ impl<'a, 'b> Sheet<'a, 'b> {
         let program = self.desktop.programs.of_window(&window.program).map(|program| program.name.as_str());
         let name = program.unwrap_or(&window.program);
         let title = if window.title.is_empty() { name } else { &window.title };
+        told_choice(self.ui, &response, row, title, is_marked);
         let wide = row.width() - 58.0;
         let (ink, quiet) = (self.ui.surface.text(), self.ui.surface.secondary());
         for (text, style, ink, top) in [(title, &NAME, ink, 3.0), (name, &ABOUT, quiet, 24.0)] {
             let text = layout(self.ui, text, style, Some(wide));
             self.ui.painter().text(vec2(at(50.0, text.size.x).round(), row.min.y + top), &text, ink);
         }
-        is_clicked
+        response.clicked
     }
 
     /// The marked one has the accent, because Enter means it.
@@ -328,7 +331,9 @@ impl<'a, 'b> Sheet<'a, 'b> {
             let is_marked = marked == Some(*own);
             let ground = if is_marked { self.ui.ctx.theme.accent } else { self.ui.surface.fill() };
             self.ui.painter().fill(place, Corners::Round(12.0), ground);
-            if button(self.ui, ("button", number), place, false).clicked {
+            let response = button(self.ui, ("button", number), place, false);
+            told_choice(self.ui, &response, place, name, is_marked);
+            if response.clicked {
                 does = Some(*own);
             }
             let text = layout(self.ui, name, &CHOICE, Some(wide - 12.0));

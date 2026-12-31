@@ -4,7 +4,7 @@ use alovira::text::TextAlign;
 use alovira::{Color, Rect, TextStyle, Ui, Vec2, icons, rect, vec2};
 use plumora_look::door::face;
 use plumora_look::surface::{Layer, Side};
-use plumora_look::{Before, Choice, Desktop, Item, Menu, button, layout, layout_line, panel};
+use plumora_look::{Before, Choice, Desktop, Item, Menu, button, layout, layout_line, panel, told};
 
 use crate::shown::{Does, Shown, Who};
 
@@ -50,7 +50,9 @@ pub fn corners(ui: &mut Ui, desktop: &Desktop, layer: &Layer, shown: &mut Shown)
         let name = layout_line(ui, &session.name, &TEXT, 200.0);
         let place = corner(ui, name.size.x + 62.0, false, is_from_right);
         places[0] = place;
-        if button(ui, "desktop", place, is_open(place)).clicked {
+        let response = button(ui, "desktop", place, is_open(place));
+        told(ui, &response, place, &session.name);
+        if response.clicked {
             let row = |(number, session): (usize, &plumora_look::programs::Session)| {
                 Item::Choice(Choice {
                     text: session.name.clone(),
@@ -72,7 +74,9 @@ pub fn corners(ui: &mut Ui, desktop: &Desktop, layer: &Layer, shown: &mut Shown)
     if !shown.ways.is_empty() {
         let place = corner(ui, INNER, true, is_from_right);
         places[1] = place;
-        if button(ui, "leave", place, is_open(place)).clicked {
+        let response = button(ui, "leave", place, is_open(place));
+        told(ui, &response, place, desktop.words.say("Log out or shut down"));
+        if response.clicked {
             let row = |way: &crate::power::Way| Item::choice(desktop.words.say(way.words()), Does::Way(*way));
             opens = Some((place, shown.ways.iter().map(row).collect()));
         }
@@ -131,7 +135,10 @@ pub fn others(ui: &mut Ui, desktop: &Desktop, room: Rect, shown: &mut Shown) -> 
             Who::Person(who) => who == number,
             Who::Other(_) => person.is_none(),
         };
-        if button(ui, ("person", number), place, is_on).clicked {
+        let name = person.map_or(desktop.words.say("Somebody else"), |person| &person.name);
+        let response = button(ui, ("person", number), place, is_on);
+        told(ui, &response, place, name);
+        if response.clicked {
             does = Some(if person.is_some() { Does::Person(number) } else { Does::Other });
         }
         let round = rect(place.center().x - 0.5 * FACE, place.min.y + 8.0, FACE, FACE);
@@ -143,7 +150,6 @@ pub fn others(ui: &mut Ui, desktop: &Desktop, room: Rect, shown: &mut Shown) -> 
                 ui.painter().icon(round.center(), 20.0, icons::PLUS, ink);
             }
         }
-        let name = person.map_or(desktop.words.say("Somebody else"), |person| &person.name);
         let name = layout(ui, name, &NAME, Some(CELL.x - 8.0));
         ui.painter().text(vec2(place.min.x + 4.0, (round.max.y + 6.0).round()), &name, ink);
     }
@@ -181,9 +187,10 @@ fn one(ui: &mut Ui, desktop: &Desktop, room: Rect, shown: &Shown) -> Option<Does
     let ground = rect((room.center().x - 0.5 * wide).round(), room.min.y, wide, ROW);
     panel(ui, ground, CORNERS);
     let place = ground.shrink(PAD);
-    let is_clicked = button(ui, "other", place, false).clicked;
+    let response = button(ui, "other", place, false);
+    told(ui, &response, place, name);
     let ink: Color = ui.surface.text();
     let at = place.center() - text.size * 0.5;
     ui.painter().text(vec2(at.x.round(), at.y.round()), &text, ink);
-    is_clicked.then_some(does)
+    response.clicked.then_some(does)
 }

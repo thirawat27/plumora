@@ -4,8 +4,10 @@ use std::time::Instant;
 
 use alovira::input::Event as Input;
 use plumora_link::Frame;
-use plumora_surface::{Area, Layer, LayerId, Look, OwnWindow};
+use plumora_surface::{Area, KeyEvent, Layer, LayerId, Look, OwnWindow};
+use plumora_words::to_say;
 
+use crate::access::Listener;
 use crate::desktop::Desktop;
 use crate::graphics::View;
 use crate::program::Program;
@@ -36,6 +38,9 @@ pub(crate) struct Shown {
     pub(crate) sent: Option<Instant>,
     /// How long the last picture took, and when it was sent. Only while somebody wants to know.
     pub(crate) traced: Option<(Frame, Instant)>,
+    /// Only while screen readers are wanted.
+    pub(crate) listener: Option<Listener>,
+    pub(crate) has_keys: bool,
 }
 
 impl Shown {
@@ -51,6 +56,8 @@ impl Shown {
             moves: None,
             sent: None,
             traced: None,
+            listener: None,
+            has_keys: false,
         }
     }
 
@@ -62,10 +69,41 @@ impl Shown {
         }
     }
 
+    /// For somebody who hears it.
+    pub(crate) fn title(&self) -> &str {
+        match &self.of {
+            Of::Window(window) => &window.title,
+            Of::Popup(_) => to_say("Menu"),
+            Of::Layer(layer) => match layer.name {
+                "plumora-bar" => to_say("Bar"),
+                "plumora-desk" => to_say("Desktop"),
+                "plumora-menu" => to_say("Start menu"),
+                "plumora-overview" => to_say("Overview"),
+                "plumora-panel" => to_say("Control panel"),
+                "plumora-notices" => to_say("Notifications"),
+                "plumora-lock" => to_say("Locked screens"),
+                "plumora-leave" => to_say("Log out or shut down"),
+                "plumora-switcher" => to_say("Windows"),
+                _ => "Plumora",
+            },
+        }
+    }
+
     pub(crate) fn zoom(&self, program: &impl Program, desktop: &Desktop) -> f32 {
         match &self.of {
             Of::Layer(layer) => program.zoom(layer, desktop),
             Of::Popup(_) | Of::Window(_) => 1.0,
+        }
+    }
+
+    pub(crate) fn hear_of_keys(&mut self, told: &KeyEvent) {
+        self.has_keys = match told {
+            KeyEvent::Came => true,
+            KeyEvent::Left => false,
+            _ => return,
+        };
+        if let Some(listener) = &mut self.listener {
+            listener.has_keys(self.has_keys);
         }
     }
 

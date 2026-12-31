@@ -3,7 +3,7 @@
 use alovira::input::Key;
 use alovira::{Corners, Icon, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Field, button, layout, panel};
+use plumora_look::{Field, button, layout, panel, told};
 
 const NAME: TextStyle = TextStyle::new(13.5).max_lines(1);
 pub const HIGH: f32 = 36.0;
@@ -71,6 +71,7 @@ pub fn show(
     for ((name, text), place) in sets.iter().zip(&texts).zip(&places[..count]) {
         panel(ui, *place, HIGH / 2.0);
         let whole = button(ui, ("set", name), *place, false);
+        told(ui, &whole, *place, name);
         let along = |from: f32, wide: f32| if is_mirrored { place.max.x - from - wide } else { place.min.x + from };
         let ink = ui.surface.text();
         let at = vec2(along(PAD, text.size.x).round(), (place.center().y - text.size.y / 2.0).round());
@@ -79,6 +80,7 @@ pub fn show(
         let cross = rect(left, place.center().y - CROSS / 2.0, CROSS, CROSS);
         let is_on_cross = ui.ctx.input.pointer.is_some_and(|pointer| cross.contains(pointer));
         let forget = button(ui, ("forget", name), cross, false);
+        told(ui, &forget, cross, words.say("Remove"));
         ui.painter().icon(cross.center(), 13.0, Icon::Close, ink);
         if forget.clicked {
             act = Some(Act::Forget(name.clone()));
@@ -99,7 +101,9 @@ pub fn show(
         field.show(ui, *place, words.say(to_say("Name of the set, then Enter")), is_mirrored);
         return act;
     }
-    if button(ui, "keep", *place, false).clicked {
+    let keep = button(ui, "keep", *place, false);
+    told(ui, &keep, *place, new.text());
+    if keep.clicked {
         act = Some(Act::Name);
     }
     let ink = ui.surface.text();

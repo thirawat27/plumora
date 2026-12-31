@@ -9,7 +9,7 @@ use alovira::{Corners, Id, Rect, TextStyle, Ui, rect, vec2};
 use plumora_look::settings::{SWITCHER, Switcher};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, Window, WindowId, Wish};
 use plumora_look::words::to_say;
-use plumora_look::{Desktop, button, layout, panel, show_icon, show_window};
+use plumora_look::{Desktop, button, layout, panel, show_icon, show_window, told_choice};
 
 use super::plan::{Plan, plan};
 use super::write_centered;
@@ -161,7 +161,9 @@ impl Sheet {
 
 /// Says whether it was clicked.
 fn show_one(ui: &mut Ui, sheet: &Sheet, place: Rect, (window, is_chosen): (&Window, bool), desktop: &Desktop) -> bool {
-    let clicked = button(ui, ("choose", window.id.0), place, is_chosen).clicked;
+    let response = button(ui, ("choose", window.id.0), place, is_chosen);
+    told_choice(ui, &response, place, &title(window, desktop), is_chosen);
+    let clicked = response.clicked;
     if is_chosen {
         let accent = ui.ctx.theme.accent;
         ui.painter().stroke(place.shrink(1.0), Corners::Round(11.0), 2.0, accent);

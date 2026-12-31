@@ -371,7 +371,7 @@ impl Open {
         if let Some((number, around)) = more {
             self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(&entries[number], desktop)));
         }
-        view::show_foot(ui, sheet, &disk.user).map(|foot| match foot {
+        view::show_foot(ui, sheet, &disk.user, &desktop.words).map(|foot| match foot {
             Foot::Settings => Chosen::Settings,
             Foot::Leave => Chosen::Leave,
         })

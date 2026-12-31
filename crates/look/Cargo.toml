@@ -7,7 +7,9 @@ license.workspace = true
 publish = false
 
 [dependencies]
+accesskit.workspace = true
 alovira.workspace = true
+nexaccess-unix.workspace = true
 plumora-base.workspace = true
 plumora-link.workspace = true
 plumora-programs.workspace = true

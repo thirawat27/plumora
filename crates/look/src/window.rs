@@ -1,5 +1,6 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
+use crate::told::told;
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
 use plumora_settings::{Bar, Click, DOUBLE_CLICK, Hides, MIDDLE_CLICK, RIGHT_CLICK, Settings};
 use plumora_surface::{Deed, Edges, FrameButton, Layer, Look, OwnWindow, SHADOW, Screen, Side};
@@ -131,6 +132,7 @@ fn buttons(ui: &mut Ui, ground: Rect, title: &Title) -> Option<Wanted> {
         let place = rect(left, ground.min.y + 15.0, BUTTON, BUTTON);
         let id: Id = ui.name(("button", number));
         let response = ui.interact(id, place, Sense::Click);
+        told(ui, &response, place, name);
         let light = ui.ctx.animate(id.with("light"), f32::from(u8::from(response.hovered)), alovira::Motion::SMOOTH);
         let is_close = *button == FrameButton::Close;
         let color = if is_close { Color::hex(0xE0_44_4F) } else { ui.surface.fill() };

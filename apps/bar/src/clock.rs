@@ -25,6 +25,8 @@ pub struct Shown {
     date: Option<Arc<TextLayout>>,
     /// The whole date, for its tip.
     pub whole: String,
+    /// All of it, for those who hear it.
+    pub said: String,
     is_upright: bool,
     is_mirrored: bool,
     in_line: bool,
@@ -47,6 +49,7 @@ impl Shown {
         Self {
             time: layout(ui, &time, &bold, None),
             date,
+            said: format!("{}, {}", now.time(words), words.long_date(now.time.date())),
             whole: words.long_date(now.time.date()),
             is_upright: rail.is_upright,
             is_mirrored: rail.is_mirrored,

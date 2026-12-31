@@ -1,5 +1,6 @@
 //! What Plumora looks like: its colors, its pictures and its layers on the screen, drawn with Alovira.
 
+mod access;
 mod arrows;
 mod backdrop;
 mod buttons;
@@ -10,6 +11,7 @@ pub mod door;
 mod field;
 pub mod files;
 mod graphics;
+mod heard;
 mod inputs;
 mod installed;
 mod late;
@@ -26,6 +28,7 @@ mod stage;
 mod text;
 mod theme;
 mod tips;
+mod told;
 mod window;
 
 pub use arrows::{follow_arrows, spot};
@@ -53,6 +56,7 @@ pub use stage::run;
 pub use text::{layout, layout_line};
 pub use theme::{CALLS, GROUND, TitleColors, accent_colors, theme, title_colors};
 pub use tips::Tips;
+pub use told::{told, told_choice, told_heading, told_text};
 pub use window::Popup;
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.

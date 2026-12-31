@@ -10,7 +10,7 @@ use alovira::{
 pub use plumora_look::ground;
 use plumora_look::programs::{home, themes};
 use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
-use plumora_look::{around, button, layout};
+use plumora_look::{around, button, layout, told_text};
 
 use crate::here::Here;
 use crate::service::Why;
@@ -89,6 +89,9 @@ pub fn row<R>(
     let free = (0.7 * place.width()).max(used.x);
     let left = if here.is_mirrored { place.min.x } else { place.max.x - used.x };
     let area = Rect::from_min_max(vec2(left, place.center().y - 0.5 * used.y), vec2(left + free, place.max.y));
+    if !note.is_empty() {
+        told_text(ui, ("note", name), place, note);
+    }
     let described = ui.ctx.described();
     let placed = ui.at(id.with("controls"), area, |ui| {
         ui.spacing = APART;
@@ -111,6 +114,7 @@ pub fn fact(ui: &mut Ui, here: &mut Here, name: &str, value: &str) {
         let place = ui.allocate(text.size);
         let ink = ui.surface.secondary();
         ui.painter().text(place.min, &text, ink);
+        told_text(ui, ("fact", name), place, &format!("{name}: {value}"));
     });
 }
 
