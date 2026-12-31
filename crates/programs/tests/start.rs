@@ -1,5 +1,6 @@
 //! Real programs, started from a process that is like the bar: its input is the connection to the window manager.
 
+use std::ffi::OsString;
 use std::fs::{self, File};
 use std::os::fd::OwnedFd;
 use std::os::unix::fs::PermissionsExt;
@@ -62,6 +63,14 @@ fn wait<T>(mut look: impl FnMut() -> Option<T>) -> Option<T> {
     None
 }
 
+fn open_files(process: &Path) -> Vec<(OsString, PathBuf)> {
+    let files = fs::read_dir(process.join("fd")).unwrap().map(|it| it.unwrap());
+    // One may be closed in the meantime.
+    let mut open: Vec<_> = files.filter_map(|it| Some((it.file_name(), fs::read_link(it.path()).ok()?))).collect();
+    open.sort();
+    open
+}
+
 /// Runs one of the tests below as a process of its own.
 fn run_as_bar(test: &str, disk: &Disk, variables: &[(&str, &str)], input: OwnedFd) -> ExitStatus {
     let mut command = Command::new(std::env::current_exe().unwrap());
@@ -116,11 +125,15 @@ fn a_program_lives_alone() {
     let process = Path::new("/proc").join(&id);
     let is_sleep = || fs::read_to_string(process.join("comm")).is_ok_and(|it| it == "sleep\n");
     assert!(wait(|| is_sleep().then_some(())).is_some());
-    let open = fs::read_dir(process.join("fd")).unwrap().map(|it| it.unwrap());
-    let mut open: Vec<_> = open.map(|it| (it.file_name(), fs::read_link(it.path()).unwrap())).collect();
-    open.sort();
+    // While it begins it opens its libraries. What it has from the bar stays open.
+    let wanted = ["0", "1", "2"].map(|it| (it.into(), "/dev/null".into()));
+    let mut open = Vec::new();
+    let is_alone = wait(|| {
+        open = open_files(&process);
+        (open == wanted).then_some(())
+    });
     assert!(Command::new("kill").arg(&id).status().unwrap().success());
-    assert_eq!(open, ["0", "1", "2"].map(|it| (it.into(), "/dev/null".into())));
+    assert!(is_alone.is_some(), "{open:?}");
 
     let env = disk.wait_for("env");
     let has = |line: &str| env.lines().any(|it| it == line);
