@@ -1,0 +1,26 @@
+From 06fb6d8dac68485d1cac075baa60a15408a84666 Mon Sep 17 00:00:00 2001
+From: Elnu <elnu@elnu.com>
+Date: Sat, 1 Aug 2026 07:07:27 -0700
+Subject: [PATCH] blur: clip damage compensation to the output, fixing
+ screencast crashes (#200)
+
+Blur that reaches over two screens reported changes outside of the screen, which
+ended every program that recorded it.
+---
+diff --git a/types/scene/wlr_scene.c b/types/scene/wlr_scene.c
+index 02532b112..0ad632e72 100644
+--- a/types/scene/wlr_scene.c
++++ b/types/scene/wlr_scene.c
+@@ -2920,6 +2920,12 @@ static bool apply_blur_region(struct wlr_scene_node *node, struct blur_data *blu
+ 	pixman_region32_t intersection;
+ 	pixman_region32_init(&intersection);
+ 	if (pixman_region32_intersect(&intersection, &expanded_damage, &node_visible_region)) {
++		struct wlr_output *output = render_data->output->output;
++		pixman_region32_intersect_rect(&intersection, &intersection,
++			0, 0, output->width, output->height);
++	}
++
++	if (!pixman_region32_empty(&intersection)) {
+ 		should_compensate_blur = true;
+ 
+ 		// Expand the render damage to re-render surrounding blur nodes

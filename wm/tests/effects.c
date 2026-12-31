@@ -10,6 +10,46 @@ static bool is_mixed(uint32_t dot) {
 	return red > 40 && blue > 40;
 }
 
+// The blur next to something that changes is drawn again, whatever else changes at the same time.
+static void blurs_again(struct program *program) {
+	enum {
+		LEFT = ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT,
+		RIGHT = ZWLR_LAYER_SURFACE_V1_ANCHOR_RIGHT,
+		TOP = ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP,
+		BOTTOM = ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM,
+	};
+	struct sheet *ground = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM, LEFT | RIGHT | TOP | BOTTOM, 0, 0, -1,
+		0xff0000ff);
+	struct sheet *stain = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM, LEFT, 400, 590, -1, 0xffff0000);
+	struct sheet *corner = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM, LEFT | TOP, 10, 10, -1, 0xff0000ff);
+	struct sheet *other = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_BOTTOM, RIGHT | BOTTOM, 10, 10, -1, 0xff0000ff);
+	struct sheet *bar = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_TOP, LEFT | BOTTOM, 400, 60, -1, 0x10101010);
+	struct ext_background_effect_surface_v1 *effect =
+		ext_background_effect_manager_v1_get_background_effect(program->effects, bar->surface);
+	struct wl_region *region = wl_compositor_create_region(program->compositor);
+	wl_region_add(region, 0, 0, 400, 60);
+	ext_background_effect_surface_v1_set_blur_region(effect, region);
+	wl_region_destroy(region);
+	sheet_paint(bar);
+	program_settle(program);
+	struct shot shot = shot_screen(program);
+	CHECK(is_mixed(shot_dot(&shot, 200, 662)));
+
+	stain->color = 0xff0000ff;
+	sheet_paint(stain);
+	sheet_paint(corner);
+	sheet_paint(other);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(!is_mixed(shot_dot(&shot, 200, 662)));
+
+	ext_background_effect_surface_v1_destroy(effect);
+	struct sheet *all[] = {bar, other, corner, stain, ground};
+	for (size_t at = 0; at < sizeof(all) / sizeof(all[0]); at++) {
+		sheet_close(all[at]);
+	}
+}
+
 static void blurs(struct program *program) {
 	CHECK(program->effects != NULL);
 	const uint32_t left = ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT | ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP |
@@ -141,6 +181,7 @@ int main(int count, char *words[]) {
 	CHECK(count == 2);
 	struct program *program = program_start(words[1]);
 	blurs(program);
+	blurs_again(program);
 	rounds_and_shades(program);
 	program_end(program);
 	return EXIT_SUCCESS;
