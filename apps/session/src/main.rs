@@ -1,8 +1,10 @@
 //! `plumora-session`, which the login screen starts. It starts the window manager, tells the rest of the system where it
 //! is, starts what else belongs to the desktop, and ends with the window manager.
 
+mod asked;
 mod companions;
 mod door;
+mod kept;
 mod language;
 mod own_place;
 mod surroundings;
@@ -18,6 +20,8 @@ const HELP: &str = "\
 plumora-session
 
 Starts the desktop Plumora on the console on which it runs. A login screen lists it as Plumora.
+
+While it runs, `plumora leave` and `plumora restart` tell it what to do.
 
   --help      shows this
   --version   shows the version";
@@ -58,8 +62,10 @@ fn run() -> Result<(), String> {
     surroundings::tell(&surroundings);
     // This is not for the services of the person, which may outlive the session.
     surroundings.extend(own_place::data());
-    companions::start(&surroundings, door);
+    let companions = companions::start(&surroundings, door);
+    let asked = asked::listen(&manager.places().wayland, companions, manager.end());
     let ended = manager.wait();
+    drop(asked);
     surroundings::forget();
     ended
 }

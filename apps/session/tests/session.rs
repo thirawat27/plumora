@@ -1,10 +1,12 @@
 //! Runs the program with a window manager that is only a script.
 
 use std::fs;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
+
+use plumora_link::{SessionAct, ask_session};
 
 struct Folder(PathBuf);
 
@@ -158,4 +160,52 @@ fn a_bar_that_crashes_comes_back() {
         2,
         "{said}"
     );
+}
+
+/// Says it as `plumora` does, as soon as there is somebody to hear it.
+fn ask(folder: &Folder, act: SessionAct) {
+    let socket = folder.0.join("run/plumora/wayland-7.session");
+    assert!((0..500).any(|_| ask_session(&socket, act).is_ok() || {
+        std::thread::sleep(Duration::from_millis(10));
+        false
+    }));
+}
+
+#[test]
+fn all_parts_start_anew_while_the_window_manager_goes_on() {
+    let manager = "echo manager >> \"$0.starts\"; trap 'echo asked >&2; exit 0' TERM; printf 'wayland-7\\n\\n'; \
+                   exec >&-; while :; do sleep 0.05; done";
+    let counts = "echo $$ >> \"$0.starts\"; exec >&- 2>&-; exec sleep 5";
+    let folder = Folder::with_bar("anew", manager, counts);
+    for program in ["plumora-desk", "plumora-menu", "plumora-ask", "plumora-frames", "plumora-daemon"] {
+        write_program(&folder.0.join(program), counts);
+    }
+    let starts = |program: &str| {
+        let starts = fs::read_to_string(folder.0.join(format!("{program}.starts"))).unwrap_or_default();
+        starts.lines().count()
+    };
+    let all = ["plumora-daemon", "plumora-frames", "plumora-desk", "plumora-bar", "plumora-menu", "plumora-ask"];
+    let wait = |count: usize| {
+        let is = || all.iter().all(|program| starts(program) == count);
+        assert!((0..500).any(|_| is() || {
+            std::thread::sleep(Duration::from_millis(10));
+            false
+        }));
+    };
+    let mut child = folder.session().spawn().unwrap();
+    wait(1);
+    // More often than a program that crashes may come back.
+    for count in 2..9 {
+        // A program that has just begun may be as good as new.
+        std::thread::sleep(Duration::from_millis(50));
+        ask(&folder, SessionAct::Restart);
+        wait(count);
+    }
+    assert_eq!(starts("luminus"), 1);
+    ask(&folder, SessionAct::End);
+    let mut said = String::new();
+    child.stderr.take().unwrap().read_to_string(&mut said).unwrap();
+    assert!(child.wait().unwrap().success(), "{said}");
+    assert!(said.contains("\nasked\n") && !said.contains("again and again"), "{said}");
+    assert!(!folder.0.join("run/plumora/wayland-7.session").exists());
 }

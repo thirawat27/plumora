@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 plumora-base.workspace = true
+plumora-link.workspace = true
 plumora-settings.workspace = true
 rustix = { workspace = true, features = ["net", "process"] }
 signal-hook.workspace = true

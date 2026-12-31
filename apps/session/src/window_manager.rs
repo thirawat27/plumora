@@ -24,6 +24,7 @@ const CANNOT_DRAW: i32 = 3;
 
 pub struct WindowManager {
     child: Child,
+    end: Arc<Mutex<End>>,
     places: Places,
 }
 
@@ -49,7 +50,7 @@ pub fn start(door: &OwnedFd) -> Result<WindowManager, String> {
         end.lock().unwrap_or_else(PoisonError::into_inner).belongs_to(&child)?;
         let output = child.stdout.take().expect("it was asked for");
         if let Some(places) = read(output) {
-            return Ok(WindowManager { child, places });
+            return Ok(WindowManager { child, end, places });
         }
         // One that cannot draw ends by itself, and any other one is of no use.
         let _ = child.kill();
@@ -88,6 +89,12 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
 impl WindowManager {
     pub fn places(&self) -> &Places {
         &self.places
+    }
+
+    /// Ends it, whenever that is called.
+    pub fn end(&self) -> impl Fn() + Send + 'static {
+        let end = Arc::clone(&self.end);
+        move || end.lock().unwrap_or_else(PoisonError::into_inner).ask()
     }
 
     pub fn wait(mut self) -> Result<(), String> {
