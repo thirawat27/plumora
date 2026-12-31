@@ -131,4 +131,20 @@ foreach name : ['drag', 'effects', 'windows', 'x11']
 		}
 		test(name, program, args: wms['plumora-wm'], env: software, timeout: 60)
 	endif
+	if name == 'x11'
+		ahead = shared_module(
+			'ahead',
+			'tests/ahead.c',
+			c_args: '-D_GNU_SOURCE',
+			dependencies: dependency('xcb'),
+			override_options: ['b_sanitize=none'],
+		)
+		early = {
+			'WLR_RENDERER': 'pixman',
+			'PLUMORA_PRELOAD': ahead.full_path(),
+			# The memory checkers want to be loaded before everything else.
+			'ASAN_OPTIONS': 'halt_on_error=1:abort_on_error=1:print_summary=1:verify_asan_link_order=0',
+		}
+		test('x11 ahead', program, args: wms['plumora-wm-plain'], env: early, depends: ahead, timeout: 60)
+	endif
 endforeach

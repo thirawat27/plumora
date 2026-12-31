@@ -212,6 +212,10 @@ struct program *program_start(const char *manager) {
 		prctl(PR_SET_PDEATHSIG, SIGKILL); // it does not outlive a test that fails
 		char number[16];
 		snprintf(number, sizeof(number), "%d", ends[1]);
+		const char *preload = getenv("PLUMORA_PRELOAD");
+		if (preload != NULL) {
+			setenv("LD_PRELOAD", preload, 1);
+		}
 		close(ends[0]);
 		execl(manager, manager, "--ready", number, "--trust-all", (char *)NULL);
 		_exit(127);

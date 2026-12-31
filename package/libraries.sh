@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds the libraries of package/libraries that this distribution does not have, into /usr/lib/plumora. Their licenses
-# go to /usr/lib/plumora/licenses. It runs in a container: see package/Dockerfile.
+# go to /usr/lib/plumora/licenses. What a version still lacks is in package/patches/<name>-*.patch. It runs in a
+# container: see package/Dockerfile.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 place=/usr/lib/plumora
@@ -22,6 +23,10 @@ while read -r name enough version address sum options; do
     echo "$sum  $file" | sha256sum --check --quiet
     mkdir "$work/$name"
     tar -xf "$file" -C "$work/$name" --strip-components=1
+    # One that does not fit any more ends the build: the new version may have it already.
+    for patch in "$here/patches/$name"-*.patch; do
+        [ ! -e "$patch" ] || patch --directory="$work/$name" --strip=1 --forward --fuzz=0 --input="$patch"
+    done
     # The options are words without spaces.
     # shellcheck disable=SC2086
     (cd "$work/$name" && {

@@ -9,6 +9,7 @@ COPY package/system.sh /package/
 COPY package/needs /package/needs
 RUN sh /package/system.sh install build
 COPY package/libraries package/libraries.sh /package/
+COPY package/patches /package/patches
 RUN sh /package/libraries.sh
 ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig
 WORKDIR /work

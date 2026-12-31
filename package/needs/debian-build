@@ -37,6 +37,7 @@ libxcb-xinput-dev
 libxcb-xkb-dev
 libxkbcommon-dev
 meson
+patch
 pkg-config
 wayland-protocols
 xkb-data
