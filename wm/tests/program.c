@@ -134,6 +134,7 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&wl_shm_interface, (void **)&program->shm, 1},
 		{&wl_seat_interface, (void **)&program->seat, 1},
 		{&wl_output_interface, (void **)&program->output, 1},
+		{&wl_data_device_manager_interface, (void **)&program->data, 3},
 		{&xdg_wm_base_interface, (void **)&program->shell, 1},
 		{&zwlr_layer_shell_v1_interface, (void **)&program->layers, 4},
 		{&zwlr_virtual_pointer_manager_v1_interface, (void **)&program->pointers, 1},

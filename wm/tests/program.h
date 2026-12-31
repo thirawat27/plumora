@@ -29,6 +29,7 @@ struct program {
 	struct wl_output *output;
 	struct wl_pointer *pointer;
 	struct wl_keyboard *keyboard;
+	struct wl_data_device_manager *data;
 	struct xdg_wm_base *shell;
 	struct zwlr_layer_shell_v1 *layers;
 	struct zwlr_virtual_pointer_manager_v1 *pointers;
