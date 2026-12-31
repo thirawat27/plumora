@@ -1,5 +1,0 @@
-#!/bin/sh
-# Ends the session with its sound: the command that ends it stops the sound system too. Without a sound
-# nobody waits, and a whole song is not heard to its end.
-timeout 3 undora sound service-logout
-exec "$@"

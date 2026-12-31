@@ -1,7 +1,0 @@
-# Lasts as long as a session of Plumora. New portals, through which programs open files, only start inside of
-# graphical-session.target, and nobody can start that one directly.
-[Unit]
-Description=Session of Plumora
-BindsTo=graphical-session.target
-Wants=graphical-session-pre.target
-After=graphical-session-pre.target

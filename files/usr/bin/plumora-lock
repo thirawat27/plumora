@@ -1,4 +1,0 @@
-#!/bin/sh
-# Locks the screen, and comes back once nothing of the desktop can be seen. With --saver the screensaver of
-# the settings comes first. If it fails, the screen is not locked.
-exec plumora lock "$@"

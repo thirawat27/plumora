@@ -1,3 +1,0 @@
-#!/bin/sh
-# The labwc of the system does not know what ours can do beyond it, and would say so above the desktop with this
-# program, at every login. The rest of the settings works. What it said is in its output.
