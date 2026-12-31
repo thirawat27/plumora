@@ -23,6 +23,7 @@ wayland_client = dependency('wayland-client', version: '>=1.24')
 wlroots = dependency('wlroots-0.20', version: ['>=0.20.3', '<0.21'])
 pixman = dependency('pixman-1')
 xkbcommon = dependency('xkbcommon')
+math = meson.get_compiler('c').find_library('m')
 
 scenefx = dependency('scenefx-0.5')
 wayland_protocols = dependency('wayland-protocols', version: '>=1.47').get_variable('pkgdatadir')
@@ -57,6 +58,7 @@ sources = files(
 	'src/popup.c',
 	'src/programs.c',
 	'src/screen.c',
+	'src/shape.c',
 	'src/window.c',
 	'src/windows.c',
 	'src/x11.c',
@@ -73,7 +75,7 @@ foreach name, effects : {'plumora-wm': 1, 'plumora-wm-plain': 0}
 			server_code,
 			c_args: '-DPLUMORA_EFFECTS=@0@'.format(effects),
 			# SceneFX comes first: it takes the place of the scene in wlroots.
-			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, xkbcommon],
+			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, xkbcommon, math],
 			install: true,
 			install_dir: get_option('libexecdir') / 'plumora',
 		),

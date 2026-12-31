@@ -37,11 +37,55 @@ static void blurs(struct program *program) {
 	CHECK(!is_mixed(shot_dot(&shot, 635, 460)) && !is_mixed(shot_dot(&shot, 645, 460)));
 	CHECK(!is_mixed(shot_dot(&shot, 635, 100)) && !is_mixed(shot_dot(&shot, 645, 100)));
 
+	// A circle, whose left edge lies where the colors meet, and then two boxes that lie apart. The pane begins at 440, 160.
+	struct wl_region *circle = wl_compositor_create_region(program->compositor);
+	for (int row = 0; row < 200; row++) {
+		int high = 100 - (row < 100 ? row : 199 - row), away = 0;
+		while ((100 - away) * (100 - away) + high * high > 100 * 100) {
+			away++;
+		}
+		wl_region_add(circle, 190 + away, row, 200 - 2 * away, 1);
+	}
+	ext_background_effect_surface_v1_set_blur_region(effect, circle);
+	wl_region_destroy(circle);
+	sheet_paint(pane);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(is_mixed(shot_dot(&shot, 635, 260)) && is_mixed(shot_dot(&shot, 645, 260)));
+	CHECK(!is_mixed(shot_dot(&shot, 645, 165)) && !is_mixed(shot_dot(&shot, 645, 355)));
+
+	struct wl_region *boxes = wl_compositor_create_region(program->compositor);
+	wl_region_add(boxes, 0, 0, 400, 100);
+	wl_region_add(boxes, 0, 300, 400, 100);
+	ext_background_effect_surface_v1_set_blur_region(effect, boxes);
+	wl_region_destroy(boxes);
+	sheet_paint(pane);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(is_mixed(shot_dot(&shot, 635, 165)) && is_mixed(shot_dot(&shot, 645, 555)));
+	CHECK(!is_mixed(shot_dot(&shot, 635, 360)) && !is_mixed(shot_dot(&shot, 645, 360)));
+
 	ext_background_effect_surface_v1_destroy(effect);
 	sheet_paint(pane);
 	program_settle(program);
 	shot = shot_screen(program);
 	CHECK(!is_mixed(shot_dot(&shot, 635, 260)) && !is_mixed(shot_dot(&shot, 645, 260)));
+
+	// At the edge of the screen there is nothing beyond from which the blur could take colors.
+	struct sheet *bar = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_TOP, ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM, 400, 60, 0,
+		0x10101010);
+	effect = ext_background_effect_manager_v1_get_background_effect(program->effects, bar->surface);
+	region = wl_compositor_create_region(program->compositor);
+	wl_region_add(region, 0, 0, 400, 60);
+	ext_background_effect_surface_v1_set_blur_region(effect, region);
+	wl_region_destroy(region);
+	sheet_paint(bar);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(is_mixed(shot_dot(&shot, 635, 665)) && is_mixed(shot_dot(&shot, 645, 665)));
+	CHECK(is_mixed(shot_dot(&shot, 635, 718)) && is_mixed(shot_dot(&shot, 645, 718)));
+	ext_background_effect_surface_v1_destroy(effect);
+	sheet_close(bar);
 
 	// The surface goes before the wish.
 	effect = ext_background_effect_manager_v1_get_background_effect(program->effects, pane->surface);

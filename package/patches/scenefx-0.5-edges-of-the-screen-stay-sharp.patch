@@ -1,0 +1,178 @@
+From 0070ae510426d0e665d5785129b68f03c7264d62 Mon Sep 17 00:00:00 2001
+From: Lennart Klebl <15572276+alcubierre-drive@users.noreply.github.com>
+Date: Thu, 8 Oct 2026 20:38:22 +0200
+Subject: [PATCH] extrapolate edges instead of reading stale buffer contents
+ (#221)
+
+Co-authored-by: alcubierre-drive <alcubierre-drive>
+---
+ include/render/fx_renderer/shaders.h  |  2 ++
+ render/fx_renderer/fx_pass.c          | 23 +++++++++++++++++++----
+ render/fx_renderer/shaders.c          |  4 ++++
+ render/fx_renderer/shaders/blur1.frag | 18 +++++++++++++-----
+ render/fx_renderer/shaders/blur2.frag | 24 ++++++++++++++++--------
+ 5 files changed, 54 insertions(+), 17 deletions(-)
+
+diff --git a/include/render/fx_renderer/shaders.h b/include/render/fx_renderer/shaders.h
+index f3a2bd50d..e048af726 100644
+--- a/include/render/fx_renderer/shaders.h
++++ b/include/render/fx_renderer/shaders.h
+@@ -157,6 +157,8 @@ struct blur_shader {
+ 	GLint pos_attrib;
+ 	GLint radius;
+ 	GLint halfpixel;
++	GLint uv_min;
++	GLint uv_max;
+ };
+ 
+ bool link_blur1_program(struct blur_shader *shader);
+diff --git a/render/fx_renderer/fx_pass.c b/render/fx_renderer/fx_pass.c
+index bb5a9e9fd..5c602629d 100644
+--- a/render/fx_renderer/fx_pass.c
++++ b/render/fx_renderer/fx_pass.c
+@@ -847,9 +847,12 @@ void fx_render_pass_add_box_shadow(struct fx_gles_render_pass *pass,
+ 	TRACY_BOTH_ZONES_END;
+ }
+ 
+-// Renders the blur for each damaged rect and swaps the buffer
++// Renders the blur for each damaged rect and swaps the buffer.
++// src_level is the downscale level of the current buffer's content, which only
++// occupies the top-left (1 / 2^src_level) part of the buffer.
+ static void render_blur_segments(struct fx_gles_render_pass *pass,
+-		struct fx_render_blur_pass_options *fx_options, struct blur_shader* shader) {
++		struct fx_render_blur_pass_options *fx_options, struct blur_shader* shader,
++		int src_level) {
+ 	struct fx_render_texture_options *tex_options = &fx_options->tex_options;
+ 	struct wlr_render_texture_options *options = &tex_options->base;
+ 	struct fx_renderer *renderer = pass->buffer->renderer;
+@@ -912,6 +915,18 @@ static void render_blur_segments(struct fx_gles_render_pass *pass,
+ 				0.5f / (options->texture->height * 2.0f));
+ 	}
+ 
++	// Clamp samples to the texel centers of the valid source area, so that the
++	// screen edges get extended instead of blending with stale buffer contents.
++	// Matches the rounding of wlr_region_scale, which rounds the damage outwards.
++	float tex_width = options->texture->width;
++	float tex_height = options->texture->height;
++	float level_width = ceilf(tex_width / (1 << src_level));
++	float level_height = ceilf(tex_height / (1 << src_level));
++	glUniform2f(shader->uv_min, 0.5f / tex_width, 0.5f / tex_height);
++	glUniform2f(shader->uv_max,
++			(level_width - 0.5f) / tex_width,
++			(level_height - 0.5f) / tex_height);
++
+ 	set_proj_matrix(shader->proj, pass->projection_matrix, &dst_box);
+ 	set_tex_matrix(shader->tex_proj, options->transform, &src_fbox);
+ 
+@@ -1072,14 +1087,14 @@ static struct fx_framebuffer *get_main_buffer_blur(struct fx_gles_render_pass *p
+ 	// Downscale
+ 	for (int i = 0; i < blur_data.num_passes; ++i) {
+ 		wlr_region_scale(&scaled_damage, &damage, 1.0f / (1 << (i + 1)));
+-		render_blur_segments(pass, fx_options, &renderer->shaders.blur1);
++		render_blur_segments(pass, fx_options, &renderer->shaders.blur1, i);
+ 	}
+ 
+ 	// Upscale
+ 	for (int i = blur_data.num_passes - 1; i >= 0; --i) {
+ 		// when upsampling we make the region twice as big
+ 		wlr_region_scale(&scaled_damage, &damage, 1.0f / (1 << i));
+-		render_blur_segments(pass, fx_options, &renderer->shaders.blur2);
++		render_blur_segments(pass, fx_options, &renderer->shaders.blur2, i + 1);
+ 	}
+ 
+ 	pixman_region32_fini(&scaled_damage);
+diff --git a/render/fx_renderer/shaders.c b/render/fx_renderer/shaders.c
+index 51cfe9079..2f95ea546 100644
+--- a/render/fx_renderer/shaders.c
++++ b/render/fx_renderer/shaders.c
+@@ -322,6 +322,8 @@ bool link_blur1_program(struct blur_shader *shader) {
+ 	shader->tex_proj = glGetUniformLocation(prog, "tex_proj");
+ 	shader->radius = glGetUniformLocation(prog, "radius");
+ 	shader->halfpixel = glGetUniformLocation(prog, "halfpixel");
++	shader->uv_min = glGetUniformLocation(prog, "uv_min");
++	shader->uv_max = glGetUniformLocation(prog, "uv_max");
+ 
+ 	return true;
+ }
+@@ -338,6 +340,8 @@ bool link_blur2_program(struct blur_shader *shader) {
+ 	shader->tex_proj = glGetUniformLocation(prog, "tex_proj");
+ 	shader->radius = glGetUniformLocation(prog, "radius");
+ 	shader->halfpixel = glGetUniformLocation(prog, "halfpixel");
++	shader->uv_min = glGetUniformLocation(prog, "uv_min");
++	shader->uv_max = glGetUniformLocation(prog, "uv_max");
+ 
+ 	return true;
+ }
+diff --git a/render/fx_renderer/shaders/blur1.frag b/render/fx_renderer/shaders/blur1.frag
+index bb276007c..b88763917 100644
+--- a/render/fx_renderer/shaders/blur1.frag
++++ b/render/fx_renderer/shaders/blur1.frag
+@@ -5,15 +5,23 @@ uniform sampler2D tex;
+ 
+ uniform float radius;
+ uniform vec2 halfpixel;
++// Valid (already rendered) area of the source level, in texture coordinates.
++// Samples outside of it would read stale buffer contents.
++uniform vec2 uv_min;
++uniform vec2 uv_max;
++
++vec4 sample_tex(vec2 p) {
++    return texture2D(tex, clamp(p, uv_min, uv_max));
++}
+ 
+ void main() {
+     vec2 uv = v_texcoord * 2.0;
+ 
+-    vec4 sum = texture2D(tex, uv) * 4.0;
+-    sum += texture2D(tex, uv - halfpixel.xy * radius);
+-    sum += texture2D(tex, uv + halfpixel.xy * radius);
+-    sum += texture2D(tex, uv + vec2(halfpixel.x, -halfpixel.y) * radius);
+-    sum += texture2D(tex, uv - vec2(halfpixel.x, -halfpixel.y) * radius);
++    vec4 sum = sample_tex(uv) * 4.0;
++    sum += sample_tex(uv - halfpixel.xy * radius);
++    sum += sample_tex(uv + halfpixel.xy * radius);
++    sum += sample_tex(uv + vec2(halfpixel.x, -halfpixel.y) * radius);
++    sum += sample_tex(uv - vec2(halfpixel.x, -halfpixel.y) * radius);
+ 
+     gl_FragColor = sum / 8.0;
+ }
+diff --git a/render/fx_renderer/shaders/blur2.frag b/render/fx_renderer/shaders/blur2.frag
+index 2c947f221..d1274b5a4 100644
+--- a/render/fx_renderer/shaders/blur2.frag
++++ b/render/fx_renderer/shaders/blur2.frag
+@@ -5,19 +5,27 @@ uniform sampler2D tex;
+ 
+ uniform float radius;
+ uniform vec2 halfpixel;
++// Valid (already rendered) area of the source level, in texture coordinates.
++// Samples outside of it would read stale buffer contents.
++uniform vec2 uv_min;
++uniform vec2 uv_max;
++
++vec4 sample_tex(vec2 p) {
++    return texture2D(tex, clamp(p, uv_min, uv_max));
++}
+ 
+ void main() {
+     vec2 uv = v_texcoord / 2.0;
+ 
+-    vec4 sum = texture2D(tex, uv + vec2(-halfpixel.x * 2.0, 0.0) * radius);
++    vec4 sum = sample_tex(uv + vec2(-halfpixel.x * 2.0, 0.0) * radius);
+ 
+-    sum += texture2D(tex, uv + vec2(-halfpixel.x, halfpixel.y) * radius) * 2.0;
+-    sum += texture2D(tex, uv + vec2(0.0, halfpixel.y * 2.0) * radius);
+-    sum += texture2D(tex, uv + vec2(halfpixel.x, halfpixel.y) * radius) * 2.0;
+-    sum += texture2D(tex, uv + vec2(halfpixel.x * 2.0, 0.0) * radius);
+-    sum += texture2D(tex, uv + vec2(halfpixel.x, -halfpixel.y) * radius) * 2.0;
+-    sum += texture2D(tex, uv + vec2(0.0, -halfpixel.y * 2.0) * radius);
+-    sum += texture2D(tex, uv + vec2(-halfpixel.x, -halfpixel.y) * radius) * 2.0;
++    sum += sample_tex(uv + vec2(-halfpixel.x, halfpixel.y) * radius) * 2.0;
++    sum += sample_tex(uv + vec2(0.0, halfpixel.y * 2.0) * radius);
++    sum += sample_tex(uv + vec2(halfpixel.x, halfpixel.y) * radius) * 2.0;
++    sum += sample_tex(uv + vec2(halfpixel.x * 2.0, 0.0) * radius);
++    sum += sample_tex(uv + vec2(halfpixel.x, -halfpixel.y) * radius) * 2.0;
++    sum += sample_tex(uv + vec2(0.0, -halfpixel.y * 2.0) * radius);
++    sum += sample_tex(uv + vec2(-halfpixel.x, -halfpixel.y) * radius) * 2.0;
+ 
+     gl_FragColor = sum / 12.0;
+ }

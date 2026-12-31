@@ -10,6 +10,7 @@
 #include "ext-background-effect-v1-protocol.h"
 #include "scene.h"
 #include "server.h"
+#include "shape.h"
 
 // What a program has said about a surface.
 struct wish {
@@ -24,7 +25,9 @@ struct wish {
 struct follower {
 	struct wlr_surface *surface;
 	struct wlr_scene_tree *tree;
-	struct wlr_scene_node *blur; // NULL until it is needed
+	// The blurred pieces, behind everything else in the tree. NULL when there are none.
+	struct wlr_scene_tree *blur;
+	pixman_region32_t blurred; // what they show, in the tree
 
 	struct wl_listener commit;
 	struct wl_listener surface_destroy;
@@ -166,6 +169,29 @@ static void look_at(struct wlr_scene_buffer *buffer, int x, int y, void *data) {
 	}
 }
 
+// Another region than one box, or one box with round corners, is rare.
+#define MOST_PIECES 16
+
+static void show_blur(struct follower *follower, const pixman_region32_t *region) {
+	if (pixman_region32_equal(&follower->blurred, region)) {
+		return;
+	}
+	pixman_region32_copy(&follower->blurred, region);
+	if (follower->blur != NULL) {
+		wlr_scene_node_destroy(&follower->blur->node);
+		follower->blur = NULL;
+	}
+	struct piece pieces[MOST_PIECES];
+	int count = shape_pieces(region, pieces, MOST_PIECES);
+	if (count == 0 || (follower->blur = wlr_scene_tree_create(follower->tree)) == NULL) {
+		return;
+	}
+	wlr_scene_node_lower_to_bottom(&follower->blur->node);
+	for (int at = 0; at < count; at++) {
+		effects_blur(follower->blur, pieces[at].box, pieces[at].corners);
+	}
+}
+
 static void on_commit(struct wl_listener *listener, void *data) {
 	struct follower *follower = wl_container_of(listener, follower, commit);
 	struct wlr_surface *surface = follower->surface;
@@ -179,24 +205,13 @@ static void on_commit(struct wl_listener *listener, void *data) {
 	}
 	if (!pixman_region32_empty(&region)) {
 		wlr_scene_node_for_each_buffer(&follower->tree->node, look_at, &search);
-	}
-	if (search.buffer != NULL && follower->blur == NULL) {
-		follower->blur = effects_blur(follower->tree);
-	}
-	if (follower->blur != NULL) {
-		wlr_scene_node_set_enabled(follower->blur, search.buffer != NULL);
-	}
-	if (follower->blur != NULL && search.buffer != NULL) {
 		// The search counts from the place of the tree in its own parent.
-		const pixman_box32_t *all = pixman_region32_extents(&region);
-		struct wlr_box box = {
-			.x = search.x - follower->tree->node.x + all->x1,
-			.y = search.y - follower->tree->node.y + all->y1,
-			.width = all->x2 - all->x1,
-			.height = all->y2 - all->y1,
-		};
-		effects_blur_place(follower->blur, box, search.buffer);
+		pixman_region32_translate(&region, search.x - follower->tree->node.x, search.y - follower->tree->node.y);
 	}
+	if (search.buffer == NULL) {
+		pixman_region32_clear(&region);
+	}
+	show_blur(follower, &region);
 	pixman_region32_fini(&region);
 }
 
@@ -204,13 +219,14 @@ static void stop_following(struct follower *follower) {
 	wl_list_remove(&follower->commit.link);
 	wl_list_remove(&follower->surface_destroy.link);
 	wl_list_remove(&follower->tree_destroy.link);
+	pixman_region32_fini(&follower->blurred);
 	free(follower);
 }
 
 static void on_surface_destroy(struct wl_listener *listener, void *data) {
 	struct follower *follower = wl_container_of(listener, follower, surface_destroy);
 	if (follower->blur != NULL) {
-		wlr_scene_node_destroy(follower->blur);
+		wlr_scene_node_destroy(&follower->blur->node);
 	}
 	stop_following(follower);
 }
@@ -227,6 +243,7 @@ void background_follow(struct wlr_surface *surface, struct wlr_scene_tree *tree)
 	}
 	follower->surface = surface;
 	follower->tree = tree;
+	pixman_region32_init(&follower->blurred);
 	follower->commit.notify = on_commit;
 	wl_signal_add(&surface->events.commit, &follower->commit);
 	follower->surface_destroy.notify = on_surface_destroy;

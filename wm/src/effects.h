@@ -17,14 +17,13 @@ bool effects_exist(void);
 struct wlr_renderer *effects_renderer(struct wlr_backend *backend);
 void effects_start(struct server *server);
 
-// Blurs what is behind this part of the tree, but only where the picture in front of it is not empty. NULL without
-// effects.
-struct wlr_scene_node *effects_blur(struct wlr_scene_tree *tree);
-void effects_blur_place(struct wlr_scene_node *blur, struct wlr_box box, struct wlr_scene_buffer *front);
-
 struct corners {
 	int top_left, top_right, bottom_right, bottom_left;
 };
+
+// Blurs what is behind this box of the tree. It ends with the tree.
+void effects_blur(struct wlr_scene_tree *tree, struct wlr_box box, struct corners corners);
+
 void effects_round(struct wlr_scene_buffer *buffer, struct corners corners);
 
 // The shadow of a box, which reaches this far beyond it. There is none inside of the box, so that glass stays clear.

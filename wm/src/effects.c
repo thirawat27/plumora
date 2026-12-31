@@ -22,25 +22,20 @@ void effects_start(struct server *server) {
 	wlr_scene_set_blur_data(server->scene, 3, 6, 0.02f, 1.0f, 1.0f, 1.2f);
 }
 
-struct wlr_scene_node *effects_blur(struct wlr_scene_tree *tree) {
-	struct wlr_scene_blur *blur = wlr_scene_blur_create(tree, 0, 0);
-	if (blur == NULL) {
-		return NULL;
-	}
-	wlr_scene_node_lower_to_bottom(&blur->node);
-	return &blur->node;
+static struct fx_corner_radii radii(struct corners corners) {
+	return corner_radii_new(corners.top_left, corners.top_right, corners.bottom_right, corners.bottom_left);
 }
 
-void effects_blur_place(struct wlr_scene_node *node, struct wlr_box box, struct wlr_scene_buffer *front) {
-	struct wlr_scene_blur *blur = wlr_scene_blur_from_node(node);
-	wlr_scene_node_set_position(node, box.x, box.y);
-	wlr_scene_blur_set_size(blur, box.width, box.height);
-	wlr_scene_blur_set_transparency_mask_source(blur, front);
+void effects_blur(struct wlr_scene_tree *tree, struct wlr_box box, struct corners corners) {
+	struct wlr_scene_blur *blur = wlr_scene_blur_create(tree, box.width, box.height);
+	if (blur != NULL) {
+		wlr_scene_node_set_position(&blur->node, box.x, box.y);
+		wlr_scene_blur_set_corner_radii(blur, radii(corners));
+	}
 }
 
 void effects_round(struct wlr_scene_buffer *buffer, struct corners corners) {
-	wlr_scene_buffer_set_corner_radii(buffer,
-		corner_radii_new(corners.top_left, corners.top_right, corners.bottom_right, corners.bottom_left));
+	wlr_scene_buffer_set_corner_radii(buffer, radii(corners));
 }
 
 struct wlr_scene_node *effects_shadow(struct wlr_scene_tree *tree) {
@@ -80,11 +75,7 @@ struct wlr_renderer *effects_renderer(struct wlr_backend *backend) {
 void effects_start(struct server *server) {
 }
 
-struct wlr_scene_node *effects_blur(struct wlr_scene_tree *tree) {
-	return NULL;
-}
-
-void effects_blur_place(struct wlr_scene_node *node, struct wlr_box box, struct wlr_scene_buffer *front) {
+void effects_blur(struct wlr_scene_tree *tree, struct wlr_box box, struct corners corners) {
 }
 
 void effects_round(struct wlr_scene_buffer *buffer, struct corners corners) {
