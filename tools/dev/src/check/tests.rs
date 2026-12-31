@@ -137,3 +137,59 @@ fn long_files_and_unsafe_code_are_found() {
         ["apps/bar/src/main.rs:2: may not be unsafe", "package/long.sh: has 501 lines, more than 500"]
     );
 }
+
+#[test]
+fn texts_that_a_language_lacks_are_found() {
+    let entry = |english: &str, own: &str| format!("msgid \"{english}\"\nmsgstr \"{own}\"\n\n");
+    let thai = [
+        "msgctxt \"short\"\nmsgid \"May\"\nmsgstr \"x\"\n",
+        &entry("Close", "ปิด"),
+        &entry("Until {time}.", "ถึง {tiem}"),
+        &entry("Say “{name}”\\nnow", "{name}"),
+        &entry("Empty", ""),
+        "#, fuzzy\n",
+        &entry("Guessed", "x"),
+    ];
+    let arabic = ["Close", "Until {time}.", "Say “{name}”\\nnow", "Empty", "Guessed", "May", "On", "Off", "Many"];
+    let code = r#"
+fn show(words: &Words) {
+    words.say("Close");
+    words.fill("Until {time}.", &[("time", "no text")]);
+    words.fill("Say \u{201c}{name}” \
+        now", &[]);
+    line!(words.say("Empty"), words.say(r"Guessed"));
+    words.say(if way == "no text" { "On" } else { log("no text"); "Off" });
+    words.say(match kind { "no text" => "May", _ => "Many" });
+    words.say(name);
+    say("no text"); painter.fill(dot, "no text"); // .say("no text")
+}
+const ALL: [&str; 1] = [plumora_words::to_say("In a table")];
+#[cfg(test)]
+mod tests { fn it() { words.say("no text"); } }
+"#;
+    let project = Project::new(
+        "texts",
+        &[
+            ("assets/words/th.po", &thai.concat()),
+            ("assets/words/ar.po", &arabic.map(|text| entry(text, text)).concat()),
+            ("apps/bar/src/main.rs", &code.replace(" \\\n", "\\n\\\n")),
+            ("apps/bar/src/tests.rs", "fn it() { words.say(\"no text\"); }"),
+            ("crates/look/src/lib.rs", "fn it() { words.say(\"Close\"); }"),
+        ],
+    );
+    let lacks = |line: u8, text: &str, files: &str| {
+        format!("apps/bar/src/main.rs:{line}: {text:?} has no translation that fits in {files}")
+    };
+    let (both, thai) = ("assets/words/ar.po, assets/words/th.po", "assets/words/th.po");
+    let expected = [
+        lacks(4, "Until {time}.", thai),
+        lacks(7, "Empty", thai),
+        lacks(7, "Guessed", thai),
+        lacks(8, "Off", thai),
+        lacks(8, "On", thai),
+        lacks(9, "Many", thai),
+        lacks(9, "May", thai),
+        lacks(13, "In a table", both),
+    ];
+    assert_eq!(project.found(), expected);
+}

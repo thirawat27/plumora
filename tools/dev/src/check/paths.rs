@@ -130,7 +130,7 @@ fn goes_on(signs: &[TokenTree], at: usize) -> bool {
 }
 
 /// `#[cfg(test)]`
-fn is_for_tests(signs: &[TokenTree]) -> bool {
+pub fn is_for_tests(signs: &[TokenTree]) -> bool {
     let [TokenTree::Punct(hash), TokenTree::Group(group), ..] = signs else { return false };
     hash.as_char() == '#' && group.stream().to_string().replace(' ', "") == "cfg(test)"
 }
@@ -149,7 +149,7 @@ fn is_reach(signs: &[TokenTree]) -> bool {
 }
 
 /// The place after the item that starts at `at`: it ends with `;` or with its body.
-fn after_item(signs: &[TokenTree], at: usize) -> usize {
+pub fn after_item(signs: &[TokenTree], at: usize) -> usize {
     let ends = |sign: &TokenTree| match sign {
         TokenTree::Punct(it) => it.as_char() == ';',
         TokenTree::Group(it) => it.delimiter() == Delimiter::Brace,

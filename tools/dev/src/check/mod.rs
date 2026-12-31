@@ -1,10 +1,11 @@
-//! The rules of docs/PLAN.md that keep the parts apart. Each finding says which file breaks which rule.
+//! The rules of docs/PLAN.md for the code. Each finding says which file breaks which rule.
 
 mod circles;
 mod crates;
 mod files;
 mod modules;
 mod paths;
+mod texts;
 
 use std::path::Path;
 
@@ -22,6 +23,7 @@ fn look(root: &Path) -> Result<Vec<String>, String> {
     let mut found = crates::look(root)?;
     found.extend(files::look(root)?);
     found.extend(modules::look(root)?);
+    found.extend(texts::look(root)?);
     Ok(found)
 }
 
