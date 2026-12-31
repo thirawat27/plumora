@@ -1,7 +1,6 @@
 //! The window manager: starting it, waiting for it, and passing on that the session is to end.
 
 use std::io::Read;
-use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::thread;
 
@@ -9,8 +8,7 @@ use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
-/// Where the programs of Plumora lie that nobody starts by hand.
-const PROGRAMS: &str = "/usr/lib/plumora";
+use crate::programs::place_of;
 
 pub struct WindowManager {
     child: Child,
@@ -30,8 +28,7 @@ pub struct Places {
 pub fn start() -> Result<WindowManager, String> {
     // Before there is a child, so that no signal goes by.
     let signals = Signals::new([SIGTERM, SIGINT, SIGHUP]).map_err(|error| format!("cannot hear signals: {error}"))?;
-    let program = std::env::var_os("PLUMORA_PROGRAMS").map_or_else(|| PathBuf::from(PROGRAMS), PathBuf::from);
-    let program = program.join("plumora-wm");
+    let program = place_of("plumora-wm");
     // It says on its output that it is ready, and what it has to report on the other one.
     let mut child = Command::new(&program)
         .args(["--ready", "1"])

@@ -11,12 +11,19 @@ struct Folder(PathBuf);
 impl Folder {
     /// A folder with a `plumora-wm` that does this, and with the programs that hear of the session.
     fn new(name: &str, manager: &str) -> Self {
+        Self::with_bar(name, manager, "exec 2>&-; sleep 1")
+    }
+
+    fn with_bar(name: &str, manager: &str, bar: &str) -> Self {
         let folder = std::env::temp_dir().join(format!("plumora-session-{}-{name}", std::process::id()));
         fs::create_dir_all(&folder).unwrap();
         let tells = "echo \"$(basename \"$0\") $*\" >&2";
-        for (program, does) in
-            [("plumora-wm", manager), ("dbus-update-activation-environment", tells), ("systemctl", tells)]
-        {
+        for (program, does) in [
+            ("plumora-wm", manager),
+            ("plumora-bar", bar),
+            ("dbus-update-activation-environment", tells),
+            ("systemctl", tells),
+        ] {
             let path = folder.join(program);
             fs::write(&path, format!("#!/bin/sh\n{does}\n")).unwrap();
             fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
@@ -81,4 +88,18 @@ fn it_passes_on_that_it_is_to_end() {
     rustix::process::kill_process(rustix::process::Pid::from_child(&child), rustix::process::Signal::TERM).unwrap();
     assert_eq!(said.next().unwrap().unwrap(), "asked");
     assert!(child.wait().unwrap().success());
+}
+
+#[test]
+fn a_bar_that_crashes_comes_back() {
+    let manager = "printf 'wayland-7\\n\\n'; exec >&-; sleep 1.5";
+    let bar = "echo \"bar $WAYLAND_DISPLAY ${DISPLAY-none}\" >&2; exit 7";
+    let ended = Folder::with_bar("crashes", manager, bar).session().env("DISPLAY", ":9").output().unwrap();
+    let said = String::from_utf8(ended.stderr).unwrap();
+    assert!(ended.status.success(), "{said}");
+    assert_eq!(
+        said.matches("bar wayland-7 none\nplumora-session: plumora-bar has ended: exit status: 7").count(),
+        2,
+        "{said}"
+    );
 }

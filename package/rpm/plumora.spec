@@ -12,6 +12,12 @@ Summary: The Plumora desktop
 License: GPL-3.0-only
 URL: https://github.com/thirawat27/plumora
 Requires: dbus-tools
+Requires: google-noto-sans-fonts
+# The programs look for these two only when they run.
+Requires: libwayland-client
+Requires: mesa-vulkan-drivers
+Requires: vulkan-loader
+Recommends: google-noto-color-emoji-fonts
 # Without it nobody but root may go to another console.
 Requires: polkit
 Requires: systemd-pam

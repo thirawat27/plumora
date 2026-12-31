@@ -20,7 +20,8 @@ cp -r "$here/../files/." "$root/"
 cp -r /usr/lib/plumora/licenses "$here/../LICENSE" "$root/usr/share/doc/plumora/"
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
-install -m 755 "$programs/plumora-session" "$root/usr/bin/"
+install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
+mv "$root/usr/lib/plumora/plumora-session" "$root/usr/bin/"
 # Only what a program loads. The links without a number are there to build with, but some libraries have no number.
 find /usr/lib/plumora/lib -maxdepth 1 \( -name 'lib*.so.*' -o -type f -name 'lib*.so' \) \
     -exec cp -P {} "$root/usr/lib/plumora/lib/" \;

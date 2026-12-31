@@ -1,6 +1,8 @@
 //! `plumora-session`, which the login screen starts. It starts the window manager, tells the rest of the system where it
-//! is, and ends with it.
+//! is, starts what else belongs to the desktop, and ends with the window manager.
 
+mod companions;
+mod programs;
 mod surroundings;
 mod window_manager;
 
@@ -43,7 +45,9 @@ fn main() -> ExitCode {
 
 fn run() -> Result<(), String> {
     let manager = window_manager::start()?;
-    surroundings::tell(manager.places());
+    let surroundings = surroundings::of(manager.places());
+    surroundings::tell(&surroundings);
+    companions::start(&surroundings);
     let ended = manager.wait();
     surroundings::forget();
     ended

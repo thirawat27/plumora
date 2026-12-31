@@ -1,4 +1,5 @@
-//! What the services of the person are told about the session, so that those which show something find it.
+//! What programs have to know about the session. The services of the person are told as well, so that those which show
+//! something find it.
 
 use std::process::{Command, Stdio};
 
@@ -6,9 +7,13 @@ use crate::window_manager::Places;
 
 const NAMES: [&str; 4] = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
 
-pub fn tell(places: &Places) {
+pub fn of(places: &Places) -> Vec<(&'static str, String)> {
     let values = [Some(places.wayland.as_str()), places.x11.as_deref(), Some("Plumora"), Some("wayland")];
-    let set = NAMES.iter().zip(values).filter_map(|(name, value)| Some(format!("{name}={}", value?)));
+    NAMES.into_iter().zip(values).filter_map(|(name, value)| Some((name, value?.to_string()))).collect()
+}
+
+pub fn tell(surroundings: &[(&'static str, String)]) {
+    let set = surroundings.iter().map(|(name, value)| format!("{name}={value}"));
     ask(Command::new("dbus-update-activation-environment").arg("--systemd").args(set));
 }
 
