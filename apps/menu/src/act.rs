@@ -6,15 +6,19 @@ use std::path::Path;
 use plumora_look::link::Act;
 use plumora_look::programs::{Program, Start, StartError, Target, open, run};
 use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
-use plumora_look::surface::Wish;
+use plumora_look::surface::{WindowId, Wish};
 use plumora_look::{Desktop, Item, start};
 
-use crate::entries::What;
+use crate::entries::{Entry, What};
 use crate::used::Used;
 
-/// What the menu of a program does.
+/// What the menu of something in the start menu does.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Does {
+    Choose(What),
+    Close(WindowId),
+    /// An answer, or where a file is.
+    Copy(String),
     Start {
         program: String,
         action: Option<String>,
@@ -85,7 +89,34 @@ fn is_it(name: &str, id: &str, desktop: &Desktop) -> bool {
     desktop.programs.called(name).is_some_and(|program| program.id == id)
 }
 
-pub fn items(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
+pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
+    let words = &desktop.words;
+    let open = |what: &What| Item::choice(words.say("Open"), Does::Choose(what.clone()));
+    let copy = |path: &Path| Item::choice(words.say("Copy where it is"), Does::Copy(path.display().to_string()));
+    let what = &entry.what;
+    match what {
+        What::Program(id) => of_program(id, desktop),
+        What::Window(window) => vec![
+            Item::choice(entry.title.clone(), Does::Choose(what.clone())),
+            Item::Line,
+            Item::choice(words.say("Close the window"), Does::Close(*window)),
+        ],
+        What::Page(_) => vec![open(what)],
+        What::Folder(path) => vec![open(what), Item::Line, copy(path)],
+        What::File(path) => {
+            let mut all = vec![open(what)];
+            if let Some(folder) = path.parent() {
+                let folder = Does::Choose(What::Folder(folder.to_path_buf()));
+                all.push(Item::choice(words.say("Open the folder it is in"), folder));
+            }
+            all.extend([Item::Line, copy(path)]);
+            all
+        }
+        What::Copy(text) => vec![Item::choice(words.say("Copy"), Does::Copy(text.clone()))],
+    }
+}
+
+fn of_program(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
     let Some(program) = installed(id, desktop) else { return Vec::new() };
     let words = &desktop.words;
     let start = |action| Does::Start { program: id.to_string(), action };
@@ -101,9 +132,18 @@ pub fn items(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
     all
 }
 
-/// Says whether the menu has done its work.
+/// Says whether the menu has done its work. A text has to be copied by whoever draws.
 pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
     match does {
+        Does::Choose(what) => {
+            choose(&what, desktop, used);
+            true
+        }
+        Does::Close(window) => {
+            desktop.wish(window, Wish::Close);
+            false
+        }
+        Does::Copy(_) => true,
         Does::Start { program, action } => {
             start_program(&program, action.as_deref(), desktop, used);
             true

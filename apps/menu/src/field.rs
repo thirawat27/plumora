@@ -158,9 +158,10 @@ impl SearchField {
         }
         let id = ui.name("search");
         let response = ui.interact(id, place, Sense::Click);
-        // Tab would have given the keys to a button.
         ui.focusable(&response);
         ui.ctx.set_focus(Some(id));
+        // It opens the menu of what is marked, and gives the keys to no button.
+        ui.ctx.keep_tab(id);
         if response.hovered {
             ui.ctx.set_cursor(Cursor::Text);
         }
@@ -287,9 +288,12 @@ mod tests {
     #[test]
     fn it_keeps_the_keys() {
         let (mut ctx, mut field, mut button) = (Context::new(TextEngine::new()), SearchField::default(), None);
+        let mut tabs = 0;
         for event in [Event::Text("a".into()), Event::Key(Key::Tab), Event::Key(Key::Tab)] {
             ctx.run(Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [event], |ctx| {
                 Ui::root(ctx, |ui| {
+                    // The menu takes it before the field does.
+                    tabs += usize::from(ui.ctx.input.take_key(Key::Tab));
                     field.show(ui, rect(0.0, 0.0, 400.0, 38.0), "Search", false);
                     let id = ui.name("button");
                     let response = ui.interact(id, rect(0.0, 50.0, 100.0, 38.0), Sense::Click);
@@ -299,5 +303,6 @@ mod tests {
             });
             assert!(ctx.focus().is_some() && ctx.focus() != button);
         }
+        assert_eq!(tabs, 2);
     }
 }

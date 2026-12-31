@@ -59,7 +59,7 @@ struct Open {
     disk: Option<Receiver<Disk>>,
     files: Option<Files>,
     found: Found,
-    /// Of a program that was clicked with the other button.
+    /// Of something that was clicked with the other button, or on which Tab was pressed.
     menu: Option<Menu<Does>>,
     is_begun: bool,
 }
@@ -79,6 +79,8 @@ struct Found {
 enum Wanted {
     Go(Way),
     Choose,
+    /// What else can be done with it.
+    More,
     Leave,
 }
 
@@ -215,7 +217,12 @@ impl Program for Launcher {
         let is_done = match answer {
             Answer::Open => return look,
             Answer::Closed => false,
-            Answer::Chosen(does) => act(does, desktop, &mut self.used),
+            Answer::Chosen(does) => {
+                if let Does::Copy(text) = &does {
+                    ui.ctx.copy_text(text.clone());
+                }
+                act(does, desktop, &mut self.used)
+            }
         };
         self.popup_closed();
         if is_done {
@@ -269,6 +276,7 @@ impl Open {
         let entries: Vec<Entry> = shelves.iter().flat_map(|shelf| shelf.entries.iter().cloned()).collect();
         let sides = parts(desktop.programs.all());
 
+        let mut has_more = false;
         for key in keys {
             match key {
                 Wanted::Leave if self.field.text().is_empty() => return Some(Chosen::Nothing),
@@ -279,6 +287,8 @@ impl Open {
                         return Some(Chosen::Entry(entry.what.clone()));
                     }
                 }
+                Wanted::More if self.is_beside => self.enter(),
+                Wanted::More => has_more = true,
                 Wanted::Go(way) => self.go(way, &grid, sheet, (&sides, is_search)),
             }
             ui.ctx.request_repaint();
@@ -298,15 +308,16 @@ impl Open {
             let text = if is_search { words.say("Nothing found") } else { words.say("Nothing here yet") };
             view::show_nothing(ui, sheet, text);
         }
-        match pressed {
+        let more = match pressed {
             Some(Pressed::Chosen(number)) => return Some(Chosen::Entry(entries[number].what.clone())),
-            Some(Pressed::Menu(number)) => {
-                if let (What::Program(id), Some(at)) = (&entries[number].what, ui.ctx.input.pointer) {
-                    let around = rect(at.x, at.y, 1.0, 1.0);
-                    self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(id, desktop)));
-                }
+            Some(Pressed::Menu(number)) => ui.ctx.input.pointer.map(|at| (number, rect(at.x, at.y, 1.0, 1.0))),
+            None => {
+                let marked = marked.filter(|marked| has_more && *marked < entries.len());
+                marked.map(|marked| (marked, view::place_of(sheet, grid.cells[marked], self.rolled)))
             }
-            None => {}
+        };
+        if let Some((number, around)) = more {
+            self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(&entries[number], desktop)));
         }
         view::show_foot(ui, sheet, &disk.user).clicked.then_some(Chosen::Settings)
     }
@@ -401,8 +412,7 @@ fn take_keys(ui: &mut Ui, has_text: bool, is_mirrored: bool) -> Vec<Wanted> {
             Key::End if !has_text => Wanted::Go(Way::Last),
             Key::Enter => Wanted::Choose,
             Key::Escape => Wanted::Leave,
-            // It will go on with what is marked, and must not go to a button until then.
-            Key::Tab => continue,
+            Key::Tab => Wanted::More,
             other => {
                 ui.ctx.input.apply(&alovira::input::Event::Key(other), 0.0);
                 continue;

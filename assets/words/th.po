@@ -75,6 +75,12 @@ msgstr "ปิด"
 msgid "Close the window"
 msgstr "ปิดหน้าต่าง"
 
+msgid "Copy where it is"
+msgstr "คัดลอกที่อยู่"
+
+msgid "Open the folder it is in"
+msgstr "เปิดโฟลเดอร์ที่เก็บ"
+
 msgid "Close all windows"
 msgstr "ปิดทุกหน้าต่าง"
 

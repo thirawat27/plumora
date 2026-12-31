@@ -119,10 +119,7 @@ pub fn show_page(
     let room = sheet.page();
     roll(ui, room, grid.high, rolled);
     let mut pressed = None;
-    let place = |cell: Rect| {
-        let left = if sheet.is_mirrored { room.max.x - cell.min.x - cell.width() } else { room.min.x + cell.min.x };
-        rect(left, room.min.y + cell.min.y - *rolled, cell.width(), cell.height())
-    };
+    let place = |cell: Rect| place_of(sheet, cell, *rolled);
     ui.clipped(room, |ui| {
         for (top, heading) in grid.headings.iter().zip(headings) {
             let row = place(rect(0.0, *top, room.width(), HEADING));
@@ -179,6 +176,13 @@ fn show_entry(ui: &mut Ui, sheet: &Sheet, row: Rect, entry: &Entry, form: Form, 
     let line = |top: f32, high: f32| rect(text.min.x, text.min.y + top, text.width(), high);
     sheet.write(ui, line(4.0, 21.0), &entry.title, &TITLE, ink);
     sheet.write(ui, line(24.0, 17.0), &entry.about, &ABOUT, quiet);
+}
+
+/// Where something of the page is on the screen.
+pub fn place_of(sheet: &Sheet, cell: Rect, rolled: f32) -> Rect {
+    let room = sheet.page();
+    let left = if sheet.is_mirrored { room.max.x - cell.min.x - cell.width() } else { room.min.x + cell.min.x };
+    rect(left, room.min.y + cell.min.y - rolled, cell.width(), cell.height())
 }
 
 /// A few words where nothing is.

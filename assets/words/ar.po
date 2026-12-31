@@ -75,6 +75,12 @@ msgstr "إغلاق"
 msgid "Close the window"
 msgstr "إغلاق النافذة"
 
+msgid "Copy where it is"
+msgstr "نسخ المسار"
+
+msgid "Open the folder it is in"
+msgstr "فتح المجلد الذي يحتويه"
+
 msgid "Close all windows"
 msgstr "إغلاق كل النوافذ"
 
