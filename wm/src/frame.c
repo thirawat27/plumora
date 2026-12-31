@@ -89,7 +89,7 @@ static void forget(struct frame *frame) {
 	}
 }
 
-static void update_title(struct frame *frame, bool wanted, int radius) {
+static void update_title(struct frame *frame, bool wanted, int above, int below) {
 	if (!wanted && frame->title != NULL) {
 		forget(frame);
 		title_destroy(frame->title);
@@ -98,7 +98,7 @@ static void update_title(struct frame *frame, bool wanted, int radius) {
 		frame->title = title_create(frame->window, frame->outside);
 	}
 	if (frame->title != NULL) {
-		title_update(frame->title, radius);
+		title_update(frame->title, above, below);
 	}
 }
 
@@ -109,8 +109,10 @@ static void update(struct frame *frame) {
 	bool titled = window->shown && margins.top > 0;
 	// While the window is fullscreen its title waits, so that it is there at once afterwards.
 	bool keeps_title = window->shown && window_is_titled(window) && window->server->title_height > 0;
+	const bool rolled = window_is_rolled(window);
+	const int height = rolled ? 0 : window->box.height;
 	struct wlr_box all = {-margins.left, -margins.top, window->box.width + margins.left + margins.right,
-		window->box.height + margins.top + margins.bottom};
+		height + margins.top + margins.bottom};
 
 	// Inside of the line the corners are a little less round.
 	int radius = loose ? WINDOW_RADIUS - margins.left : 0;
@@ -120,7 +122,8 @@ static void update(struct frame *frame) {
 	};
 	// The walk begins at the place of the tree in its parent.
 	wlr_scene_node_for_each_buffer(&frame->inside->node, round_buffer, &rounding);
-	update_title(frame, keeps_title, radius);
+	wlr_scene_node_set_enabled(&frame->inside->node, !rolled);
+	update_title(frame, keeps_title, radius, rolled ? radius : 0);
 
 	if (frame->shadow != NULL) {
 		wlr_scene_node_set_enabled(frame->shadow, loose);
@@ -143,7 +146,7 @@ static void update(struct frame *frame) {
 static uint32_t edges_at(const struct window *window, double x, double y) {
 	const struct margins margins = window_margins(window);
 	const struct wlr_box box = window_outside(window, window->box);
-	if (margins.left == 0 || wlr_box_contains_point(&(struct wlr_box){box.x + margins.left, box.y + margins.left,
+	if (margins.left == 0 || window_is_rolled(window) || wlr_box_contains_point(&(struct wlr_box){box.x + margins.left, box.y + margins.left,
 			box.width - 2 * margins.left, box.height - 2 * margins.left}, x, y)) {
 		return 0;
 	}
@@ -219,6 +222,10 @@ struct grip frame_press(uint32_t time) {
 		return (struct grip){.kind = GRIP_TAB, .window = tabs_window(window, spot.tab - 1)};
 	}
 	bool same_place = fabs(spot.x - last.x) <= DOUBLE_CLICK_ROOM && fabs(spot.y - last.y) <= DOUBLE_CLICK_ROOM;
+	if (last.frame == spot.frame && same_place && since < DOUBLE_CLICK && window_is_rolled(window)) {
+		desk_roll(window, false);
+		return (struct grip){0};
+	}
 	if (last.frame == spot.frame && same_place && since < DOUBLE_CLICK) {
 		windows_maximize(window, !window->maximized);
 		return (struct grip){0};

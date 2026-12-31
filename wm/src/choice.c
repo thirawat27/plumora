@@ -84,6 +84,10 @@ void choice_step(struct server *server, uint32_t ways) {
 	choose(beside(server, from, (ways & CHOICE_BACK) != 0));
 }
 
+bool choice_is_open(void) {
+	return choice.window != NULL;
+}
+
 void choice_cancel(void) {
 	forget();
 }

@@ -22,6 +22,13 @@ static void give_keyboard(struct server *server, struct wlr_surface *surface) {
 	}
 }
 
+// Nobody can see what they would type into a window of which there is only the title.
+static void give_to_active(struct server *server) {
+	const struct window *window = server->active;
+	const bool types = window != NULL && !window_is_rolled(window);
+	give_keyboard(server, types ? window->kind->surface(window) : NULL);
+}
+
 static void set_active(struct window *window, bool active) {
 	if (window->active != active) {
 		window->active = active;
@@ -111,8 +118,9 @@ static void change_space(struct space *space) {
 	struct window *window;
 	space->screen->space = space;
 	wl_list_for_each(window, &server->windows, link) {
-		const bool carried = window->carried || (window->parent != NULL && window->parent->carried);
-		if (carried && window->space != NULL && window->space->screen == space->screen) {
+		const struct window *root = window_root(window);
+		const bool comes = window->carried || root->carried || root->everywhere;
+		if (comes && window->space != NULL && window->space->screen == space->screen) {
 			window->space = space;
 		}
 		look(window);
@@ -143,7 +151,7 @@ void desk_use(struct server *server, struct window *window) {
 	wl_list_insert(&server->windows, &window->link);
 	raise(window);
 	if (server->holder == NULL) {
-		give_keyboard(server, window->kind->surface(window));
+		give_to_active(server);
 	}
 }
 
@@ -157,7 +165,7 @@ void desk_hold_keyboard(struct server *server, struct wlr_surface *holder) {
 	if (holder != NULL) {
 		give_keyboard(server, holder);
 	} else {
-		give_keyboard(server, server->active != NULL ? server->active->kind->surface(server->active) : NULL);
+		give_to_active(server);
 	}
 }
 
@@ -236,6 +244,23 @@ void desk_keep_on_top(struct window *window, bool on_top) {
 	if (window->shown) {
 		raise(window);
 		wl_signal_emit_mutable(&window->events.change, window);
+	}
+}
+
+void desk_keep_everywhere(struct window *window, bool everywhere) {
+	struct window *root = window_root(window);
+	root->everywhere = everywhere;
+	wl_signal_emit_mutable(&root->events.change, root);
+}
+
+void desk_roll(struct window *window, bool rolled) {
+	if (window->rolled == rolled) {
+		return;
+	}
+	window->rolled = rolled;
+	wl_signal_emit_mutable(&window->events.change, window);
+	if (window->server->active == window && window->server->holder == NULL) {
+		give_to_active(window->server);
 	}
 }
 

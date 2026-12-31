@@ -6,6 +6,7 @@
 #include <xkbcommon/xkbcommon.h>
 
 #include "across.h"
+#include "adjust.h"
 #include "aside.h"
 #include "choice.h"
 #include "desk.h"
@@ -43,6 +44,24 @@ static void keep_on_top(struct server *server, uint32_t value) {
 	}
 }
 
+static void keep_everywhere(struct server *server, uint32_t value) {
+	if (server->active != NULL) {
+		desk_keep_everywhere(server->active, !window_root(server->active)->everywhere);
+	}
+}
+
+static void roll(struct server *server, uint32_t rolled) {
+	if (server->active != NULL && (rolled == 0 || (window_is_titled(server->active) && !window_fills(server->active)))) {
+		desk_roll(server->active, rolled != 0);
+	}
+}
+
+static void adjust(struct server *server, uint32_t what) {
+	if (server->active != NULL) {
+		adjust_begin(server->active, (enum adjust)what);
+	}
+}
+
 static void show_desktop(struct server *server, uint32_t value) {
 	desk_clear(server);
 }
@@ -59,8 +78,13 @@ static const struct shortcut {
 	{ALT, XKB_KEY_grave, choice_step, CHOICE_SAME},
 	{ALT | SHIFT, XKB_KEY_grave, choice_step, CHOICE_SAME | CHOICE_BACK},
 	{ALT, XKB_KEY_F4, close, 0},
+	{ALT, XKB_KEY_F7, adjust, ADJUST_PLACE},
+	{ALT, XKB_KEY_F8, adjust, ADJUST_SIZE},
 	{SUPER, XKB_KEY_d, show_desktop, 0},
 	{CTRL | SUPER, XKB_KEY_t, keep_on_top, 0},
+	{CTRL | SUPER, XKB_KEY_a, keep_everywhere, 0},
+	{CTRL | SUPER, XKB_KEY_Up, roll, 1},
+	{CTRL | SUPER, XKB_KEY_Down, roll, 0},
 	{SUPER, XKB_KEY_Left, snap, WLR_EDGE_LEFT},
 	{SUPER, XKB_KEY_Right, snap, WLR_EDGE_RIGHT},
 	{SUPER, XKB_KEY_Up, snap, WLR_EDGE_TOP},
@@ -136,11 +160,23 @@ static bool use_number(struct server *server, uint32_t modifiers, xkb_keysym_t s
 	return true;
 }
 
+bool shortcut_repeats(uint32_t key) {
+	static const xkb_keysym_t steps[] = {XKB_KEY_Left, XKB_KEY_Right, XKB_KEY_Up, XKB_KEY_Down, XKB_KEY_Tab, XKB_KEY_grave};
+	const xkb_keysym_t sign = sign_of(english, key + 8, 0);
+	bool is_step = false;
+	for (size_t at = 0; at < sizeof(steps) / sizeof(steps[0]); at++) {
+		is_step = is_step || sign == steps[at];
+	}
+	return is_step && (choice_is_open() || adjust_is_on());
+}
+
 bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t key) {
 	const uint32_t modifiers = wlr_keyboard_get_modifiers(keyboard) & (SHIFT | CTRL | ALT | SUPER);
 	// The numbers of Linux begin 8 below those of XKB.
 	const xkb_keycode_t code = key + 8;
-	if (choice_press(sign_of(english, code, 0), (modifiers & SHIFT) != 0)) {
+	const xkb_keysym_t plain = sign_of(english, code, 0);
+	if (choice_press(plain, (modifiers & SHIFT) != 0) ||
+			adjust_press(plain, (modifiers & (SHIFT | CTRL)) != 0, (modifiers & (ALT | SUPER)) != 0)) {
 		return true;
 	}
 	const xkb_layout_index_t layout = xkb_state_key_get_layout(keyboard->xkb_state, code);
@@ -149,10 +185,10 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 	// Where the key has no Latin letter, as in Thai, it counts as the one at this place of an English keyboard. The same
 	// goes for the digits in France, which need Shift there.
 	if (shortcut == NULL && (sign < XKB_KEY_a || sign > XKB_KEY_z)) {
-		shortcut = find(modifiers, sign_of(english, code, 0));
+		shortcut = find(modifiers, plain);
 	}
 	if (shortcut == NULL) {
-		return use_number(server, modifiers, sign_of(english, code, 0));
+		return use_number(server, modifiers, plain);
 	}
 	shortcut->does(server, shortcut->value);
 	return true;

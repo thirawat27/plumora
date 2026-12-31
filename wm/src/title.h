@@ -30,8 +30,8 @@ const float *titles_line(void);
 // It lies in this tree, and ends before it. NULL when there is no memory for it.
 struct title *title_create(struct window *window, struct wlr_scene_tree *tree);
 void title_destroy(struct title *title);
-// The window has changed. Its upper corners are this round.
-void title_update(struct title *title, int radius);
+// The window has changed. This is how round the corners of the title are, the upper and the lower ones.
+void title_update(struct title *title, int above, int below);
 
 // Counted from the left end of the window.
 enum title_button title_button_at(const struct title *title, double x);

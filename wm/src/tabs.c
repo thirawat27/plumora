@@ -153,6 +153,9 @@ static void remove_tab(struct tab *tab) {
 	free(tab);
 	window->tab = NULL;
 	if (window->shown) {
+		if (!window_is_titled(window)) {
+			desk_roll(window, false);
+		}
 		desk_cover(window, false);
 		windows_fit(window, outside);
 	}

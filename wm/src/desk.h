@@ -29,6 +29,10 @@ void desk_wait(struct window *window, bool waits);
 void desk_cover(struct window *window, bool covered);
 // In front of all other windows, also when it is not used.
 void desk_keep_on_top(struct window *window, bool on_top);
+// It comes along to every workspace of its screen, or stays on the one that is seen now.
+void desk_keep_everywhere(struct window *window, bool everywhere);
+// Only its title is seen, and nothing that somebody types gets to it, until it is unrolled.
+void desk_roll(struct window *window, bool rolled);
 // Puts all windows away that are seen, or brings those back that were put away so.
 void desk_clear(struct server *server);
 // Which window lies above which, after one of them began or stopped to fill its screen.

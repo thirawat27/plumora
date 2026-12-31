@@ -12,7 +12,8 @@ struct window;
 void aside_change(struct server *server, uint32_t value);
 // All of them come to the workspace that is used, or go.
 void aside_show(struct server *server, uint32_t value);
-// Gives this window the keyboard. One that is put aside comes here, and others are looked for where they are.
+// Somebody wants to see this window, and it gets the keyboard. One that is put aside comes here, and others are looked
+// for where they are.
 void aside_use(struct window *window);
 
 #endif

@@ -58,5 +58,6 @@ void aside_use(struct window *window) {
 	if (window_root(window)->aside && !window->seen) {
 		bring(window_root(window));
 	}
+	desk_roll(window, false);
 	desk_use(window->server, window);
 }

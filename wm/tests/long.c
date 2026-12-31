@@ -146,7 +146,7 @@ static void change_window(struct sheet *sheet) {
 
 static void press_shortcut(struct program *program) {
 	enum { SHIFT = 1, CTRL = 4, ALT = 8, SUPER = 64 };
-	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3,
+	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_A, KEY_F4, KEY_1, KEY_2, KEY_3,
 		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J, KEY_G, KEY_S, KEY_PAGEUP, KEY_PAGEDOWN};
 	if (any(8) == 0) {
 		// Alt stays down while other things happen, until the next key.
@@ -157,7 +157,12 @@ static void press_shortcut(struct program *program) {
 		return;
 	}
 	if (any(3) == 0) {
-		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
+		static const uint32_t with_alt[] = {KEY_F4, KEY_F7, KEY_F8, KEY_TAB, KEY_TAB};
+		static const uint32_t after[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_ENTER, KEY_ESC};
+		keys_alt(program, with_alt[any(5)]);
+		for (int left = any(5); left > 0; left--) {
+			keys_press(program, 0, after[any(6)], 0);
+		}
 		return;
 	}
 	const uint32_t others = SUPER | (any(3) == 0 ? SHIFT : 0) | (any(3) == 0 ? CTRL : 0) | (any(6) == 0 ? ALT : 0);

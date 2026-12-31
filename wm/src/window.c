@@ -108,6 +108,10 @@ bool window_is_titled(const struct window *window) {
 	return window->framed || window->tab != NULL;
 }
 
+bool window_is_rolled(const struct window *window) {
+	return window->rolled && window_margins(window).top > 0 && !window_fills(window);
+}
+
 struct margins window_margins(const struct window *window) {
 	int height = window->server->title_height;
 	if (!window_is_titled(window) || window->fullscreen || height == 0) {

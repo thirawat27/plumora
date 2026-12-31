@@ -20,6 +20,8 @@ struct keyboard {
 	struct server *server;
 	struct wlr_keyboard *keyboard;
 	uint32_t taken[TAKEN]; // the keys that are held down and went to us, or 0
+	uint32_t again; // the one of them that goes on as long as it is held
+	struct wl_event_source *timer; // for that one, or NULL
 
 	struct wl_listener key;
 	struct wl_listener modifiers;
@@ -55,12 +57,33 @@ static void take(struct keyboard *keyboard, uint32_t key) {
 	}
 }
 
+// Programs repeat the keys that they get themselves.
+static void repeat(struct keyboard *keyboard, uint32_t key, int after) {
+	const bool goes_on = shortcut_repeats(key) && keyboard->keyboard->repeat_info.rate > 0;
+	keyboard->again = goes_on ? key : 0;
+	if (keyboard->timer != NULL) {
+		wl_event_source_timer_update(keyboard->timer, goes_on ? after : 0);
+	}
+}
+
+static int on_again(void *data) {
+	struct keyboard *keyboard = data;
+	const uint32_t key = keyboard->again;
+	if (key != 0 && shortcut_repeats(key) && shortcut_use(keyboard->server, keyboard->keyboard, key)) {
+		repeat(keyboard, key, 1000 / keyboard->keyboard->repeat_info.rate + 1);
+	}
+	return 0;
+}
+
 static void on_key(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, key);
 	const struct wlr_keyboard_key_event *event = data;
 	struct server *server = keyboard->server;
 
 	if (event->state == WL_KEYBOARD_KEY_STATE_RELEASED) {
+		if (event->keycode == keyboard->again) {
+			keyboard->again = 0;
+		}
 		if (take_back(keyboard, event->keycode)) {
 			return;
 		}
@@ -74,6 +97,7 @@ static void on_key(struct wl_listener *listener, void *data) {
 		}
 		if (ours || (server->holder == NULL && shortcut_use(server, keyboard->keyboard, event->keycode))) {
 			take(keyboard, event->keycode);
+			repeat(keyboard, event->keycode, keyboard->keyboard->repeat_info.delay);
 			return;
 		}
 	}
@@ -93,6 +117,9 @@ static void on_modifiers(struct wl_listener *listener, void *data) {
 static void on_destroy(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, destroy);
 	choice_cancel(); // Perhaps nobody can let go of Alt any more.
+	if (keyboard->timer != NULL) {
+		wl_event_source_remove(keyboard->timer);
+	}
 	wl_list_remove(&keyboard->key.link);
 	wl_list_remove(&keyboard->modifiers.link);
 	wl_list_remove(&keyboard->destroy.link);
@@ -125,6 +152,7 @@ void keyboards_add(struct server *server, struct wlr_input_device *device) {
 	}
 	keyboard->server = server;
 	keyboard->keyboard = wlr_keyboard_from_input_device(device);
+	keyboard->timer = wl_event_loop_add_timer(server->loop, on_again, keyboard);
 	if (!set_layout(keyboard->keyboard)) {
 		wlr_log(WLR_ERROR, "The keyboard %s has no layout", device->name);
 	}

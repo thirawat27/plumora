@@ -451,7 +451,7 @@ void title_destroy(struct title *title) {
 	free(title);
 }
 
-void title_update(struct title *title, int radius) {
+void title_update(struct title *title, int above, int below) {
 	int width = title->window->box.width, height = parts.server->title_height;
 	wlr_scene_node_set_enabled(&title->tree->node, !title->window->fullscreen);
 	if (title->window->fullscreen) {
@@ -459,7 +459,7 @@ void title_update(struct title *title, int radius) {
 	}
 	wlr_scene_node_set_position(&title->tree->node, 0, -height);
 	wlr_scene_rect_set_size(title->ground, width, height);
-	effects_round_rect(title->ground, (struct corners){.top_left = radius, .top_right = radius});
+	effects_round_rect(title->ground, (struct corners){above, above, below, below});
 	put_together(title);
 	tell(title);
 }

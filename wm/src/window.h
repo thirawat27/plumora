@@ -86,6 +86,8 @@ struct window {
 	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
 	bool put_away; // to show the desktop
 	bool aside; // it is called from any workspace: see aside.h
+	bool everywhere; // it comes along to every workspace of its screen, with its dialogs
+	bool rolled; // only its title is seen: see window_is_rolled
 	struct tab *tab; // or NULL while it shares its place with nobody: see tabs.h
 	bool covered; // by another one that has the same place
 	bool framed; // we draw its frame, not the program
@@ -120,6 +122,8 @@ bool window_fills(const struct window *window);
 bool window_is_drawn(const struct window *window);
 // Whether it has a title of ours.
 bool window_is_titled(const struct window *window);
+// Whether only its title is seen now. One without a title, or that fills something, is always seen as a whole.
+bool window_is_rolled(const struct window *window);
 
 // What the frame takes around the window.
 struct margins {

@@ -136,6 +136,7 @@ static void set_filling(struct window *window, struct filling now, struct wlr_ou
 		window->before = window->box;
 	}
 	if (window_fills(window)) {
+		desk_roll(window, false);
 		fill(window, output);
 	} else if (filled) {
 		window_place(window, window->before);
@@ -201,6 +202,7 @@ void windows_tile(struct window *window, const struct wlr_box *box) {
 	window->tile.on = true;
 	window->tile.box = *box;
 	window->side = 0;
+	desk_roll(window, false);
 	const bool held = window->carried || window->resized || window->maximized || window->fullscreen;
 	const struct wlr_box goal = not_too_small(window, window_inside(window, *box));
 	if (!held && !(same && wlr_box_equal(&goal, &window->wanted))) {
@@ -213,7 +215,8 @@ void windows_tile(struct window *window, const struct wlr_box *box) {
 }
 
 void windows_follow(struct window *window, const struct window *front) {
-	const bool news = window->maximized != front->maximized || window->side != front->side || window->tile.on != front->tile.on;
+	const bool news = window->maximized != front->maximized || window->side != front->side ||
+		window->tile.on != front->tile.on || window->rolled != front->rolled;
 	window->maximized = front->maximized;
 	window->side = front->side;
 	window->tile.on = front->tile.on;
@@ -221,6 +224,8 @@ void windows_follow(struct window *window, const struct window *front) {
 	window->before = front->before;
 	window->on_top = front->on_top;
 	window->aside = front->aside;
+	window->everywhere = front->everywhere;
+	window->rolled = front->rolled;
 	if (window->space != front->space) {
 		struct window *other;
 		desk_put(window, front->space);
@@ -253,6 +258,9 @@ void windows_set_framed(struct window *window, bool framed) {
 		return;
 	}
 	window->framed = framed;
+	if (!window_is_titled(window)) {
+		desk_roll(window, false);
+	}
 	if (window->shown && window_fills(window)) {
 		fill(window, NULL);
 	}
@@ -317,6 +325,9 @@ static void send_one(struct window *window, struct space *space) {
 
 void windows_send(struct window *window, struct space *space) {
 	struct window *other;
+	if (window_root(window)->everywhere) {
+		space = space->screen->space;
+	}
 	send_one(window, space);
 	wl_list_for_each(other, &window->server->windows, link) {
 		if (other->parent == window) {
@@ -356,7 +367,8 @@ static void on_screen_gone(struct wl_listener *listener, void *data) {
 			window->home.before = window->before;
 			window->home.seen = window->space == screen->space;
 		}
-		desk_put(window, other != NULL ? screens_space(other, number) : NULL);
+		const struct window *root = window_root(window);
+		desk_put(window, other == NULL ? NULL : root->everywhere ? other->space : screens_space(other, number));
 		if (other != NULL) {
 			window->before = carry_over(window->before, screen, other);
 			struct wlr_box box = carry_over(window->box, screen, other);
@@ -380,7 +392,8 @@ static struct screen *home_of(const struct window *window) {
 }
 
 static void go_home(struct window *window, struct screen *home) {
-	struct space *space = screens_space(home, window->home.number);
+	const bool everywhere = window_root(window)->everywhere;
+	struct space *space = everywhere ? home->space : screens_space(home, window->home.number);
 	if (window->home.seen) {
 		home->space = space;
 	}

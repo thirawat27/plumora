@@ -16,6 +16,7 @@
 #include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 
+#include "adjust.h"
 #include "choice.h"
 #include "desk.h"
 #include "frame.h"
@@ -259,7 +260,7 @@ void pointer_move_window(struct window *window) {
 }
 
 void pointer_resize_window(struct window *window, uint32_t edges) {
-	if (edges == 0 || window->maximized) {
+	if (edges == 0 || window->maximized || window_is_rolled(window)) {
 		return;
 	}
 	start_work(window, WORK_RESIZE, wlr_xcursor_get_resize_name(edges));
@@ -313,6 +314,7 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	struct screen *screen = screens_at(server, pointer->cursor->x, pointer->cursor->y);
 	server->screen = screen != NULL ? screen : server->screen;
 	choice_cancel();
+	adjust_end();
 	layers_clicked(server, window == NULL ? below.surface : NULL);
 	if (window == NULL) {
 		return false;

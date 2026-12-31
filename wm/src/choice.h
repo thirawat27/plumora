@@ -19,6 +19,7 @@ enum {
 void choice_step(struct server *server, uint32_t ways);
 // While somebody chooses, every key means something here. False when nobody does.
 bool choice_press(xkb_keysym_t sign, bool shift);
+bool choice_is_open(void);
 // Alt was let go.
 void choice_end(void);
 // All stays as it was.
