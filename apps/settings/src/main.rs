@@ -4,6 +4,7 @@ mod clock;
 mod command;
 mod disks;
 mod edited;
+mod face;
 mod find;
 mod firewall;
 mod here;

@@ -91,6 +91,11 @@ pub fn set_name(connection: &Connection, place: &str, name: &str) -> zbus::Resul
     call(connection, place, USER, "SetRealName", &(name,)).map(drop)
 }
 
+/// It reads the file as whoever asks for it. An empty name takes the picture away.
+pub fn set_picture(connection: &Connection, place: &str, file: &str) -> zbus::Result<()> {
+    call(connection, place, USER, "SetIconFile", &(file,)).map(drop)
+}
+
 pub fn set_admin(connection: &Connection, place: &str, is: bool) -> zbus::Result<()> {
     call(connection, place, USER, "SetAccountType", &(i32::from(is),)).map(drop)
 }
@@ -143,7 +148,9 @@ mod tests {
     use sha_crypt::{PasswordHashRef, PasswordVerifier, ShaCrypt};
     use zbus::{OwnedObjectPath, connection};
 
-    use super::{ACCOUNTS, PLACE, add, is_login, login_of, read, remove, set_admin, set_name, set_password};
+    use super::{
+        ACCOUNTS, PLACE, add, is_login, login_of, read, remove, set_admin, set_name, set_password, set_picture,
+    };
 
     type Done = Arc<Mutex<Vec<String>>>;
 
@@ -209,6 +216,10 @@ mod tests {
             self.kind = kind;
         }
 
+        fn set_icon_file(&self, file: &str) {
+            self.done.lock().unwrap().push(format!("picture of {} {file}", self.login));
+        }
+
         fn set_password(&self, kept: &str, hint: &str) {
             let kept = PasswordHashRef::new(kept).unwrap();
             ShaCrypt::default().verify_password(b"open sesame", kept).unwrap();
@@ -238,10 +249,17 @@ mod tests {
         set_admin(&us, "/user/2", true).unwrap();
         let bob = read(&us).unwrap().remove(1);
         assert_eq!((bob.name.as_str(), bob.is_admin), ("Bob", true));
+        set_picture(&us, "/user/1", "/home/emma/.face").unwrap();
         set_password(&us, "/user/1", "open sesame").unwrap();
         add(&us, "ann", "Ann", false, "open sesame").unwrap();
         remove(&us, 7, true).unwrap();
-        let wanted = ["password of emma ", "add ann Ann 0", "password of bob ", "remove 7 true"];
+        let wanted = [
+            "picture of emma /home/emma/.face",
+            "password of emma ",
+            "add ann Ann 0",
+            "password of bob ",
+            "remove 7 true",
+        ];
         assert_eq!(*done.lock().unwrap(), wanted);
     }
 

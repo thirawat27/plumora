@@ -30,7 +30,7 @@ pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
 
 pub use backdrop::Backdrop;
 pub use parts::{button, ground, panel};
-pub use pictures::{Icon, PROGRAM, Picture, show_cover, show_face, show_icon, show_picture, show_sign};
+pub use pictures::{Icon, PROGRAM, Picture, portrait, show_cover, show_face, show_icon, show_picture, show_sign};
 pub use plumora_link as link;
 pub use plumora_programs as programs;
 pub use plumora_settings as settings;

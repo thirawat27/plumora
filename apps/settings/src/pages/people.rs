@@ -1,22 +1,26 @@
 //! The people who use the computer, and who of them may change it.
 
-use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
+use alovira::{ResponseExt, TextField, Ui, Widgets, vec2};
 use plumora_base::forget;
 use plumora_look::words::to_say;
+use plumora_look::{Icon, show_face};
 
+use crate::face;
 use crate::here::Here;
 use crate::people::{Form, Person, Twice, add, is_login, login_of, read, remove, set_admin, set_name, set_password};
-use crate::rows::{card, failed, missing, press, row, toggle};
-use crate::service::{Service, change_on_bus, read_on_bus};
+use crate::rows::{card, failed, file as file_row, missing, press, row, toggle};
+use crate::service::{Service, Why, change_on_bus, read_on_bus};
 
 const NAME: &str = to_say("Name");
 const PASSWORD: &str = to_say("Password");
 const OTHERS: &str = to_say("Other people");
 const ADD: &str = to_say("Add a person");
 const ADMIN: &str = to_say("Administrator");
+const PICTURE: &str = to_say("Picture of the account");
 const FIELD: f32 = 220.0;
+const FACE: f32 = 40.0;
 
-pub const FINDS: &[&str] = &[NAME, PASSWORD, OTHERS, ADD, ADMIN, to_say("User account")];
+pub const FINDS: &[&str] = &[NAME, PASSWORD, OTHERS, ADD, ADMIN, PICTURE, to_say("User account")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.people.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
@@ -57,7 +61,7 @@ fn one(ui: &mut Ui, here: &mut Here, person: &Person) {
     card(ui, here, |ui, here| {
         let kind = here.say(if person.is_admin { ADMIN } else { "Not an administrator" });
         row(ui, here, &person.name, &format!("{} · {kind}", person.login), |ui, here| {
-            if !person.is_own && ui.icon_button(Icon::Trash).tooltip(ui, &here.say("Remove")).clicked {
+            if !person.is_own && ui.icon_button(alovira::Icon::Trash).tooltip(ui, &here.say("Remove")).clicked {
                 form = Some(Form::Remove(person.number));
             }
         });
@@ -65,6 +69,7 @@ fn one(ui: &mut Ui, here: &mut Here, person: &Person) {
             removing(ui, here, person, &mut form);
         }
         if person.is_own {
+            picture(ui, here, person);
             naming(ui, here, person, &mut form);
         } else {
             let name = here.say(ADMIN);
@@ -101,6 +106,39 @@ fn removing(ui: &mut Ui, here: &mut Here, person: &Person, form: &mut Option<For
             *form = None;
         }
     });
+}
+
+fn picture(ui: &mut Ui, here: &mut Here, person: &Person) {
+    let (name, open) = (here.say(PICTURE), ui.name("is a picture chosen"));
+    let mut is_open: bool = ui.ctx.get(open);
+    // The one of before stays with its number in the memory of the window.
+    let file = face::place();
+    let changed = file.metadata().and_then(|it| it.modified()).ok();
+    let changed = changed.and_then(|at| at.duration_since(std::time::UNIX_EPOCH).ok());
+    row(ui, here, &name, "", |ui, here| {
+        if let Some(changed) = changed {
+            let place = ui.allocate(vec2(FACE, FACE));
+            show_face(ui, place, 0.5 * FACE, &Icon::File(file.into(), changed.as_millis() as u32));
+            if ui.icon_button(alovira::Icon::Trash).tooltip(ui, &here.say("Remove")).clicked {
+                let place = person.place.clone();
+                change(here, move |connection| face::remove(connection, &place));
+            }
+        }
+        if ui.button(&*here.say("Change")).clicked {
+            is_open = !is_open;
+        }
+    });
+    if is_open && let Some(path) = file_row(ui, here, &here.say("Own picture"), "") {
+        let (place, refused) = (person.place.clone(), here.say("This file is no picture."));
+        if let Some(service) = &here.computer.people {
+            service.change(move || {
+                let png = face::cut(&path).ok_or(Why::Other(refused))?;
+                change_on_bus(|connection| face::keep(connection, &place, &png))
+            });
+        }
+        is_open = false;
+    }
+    ui.ctx.set(open, is_open);
 }
 
 fn naming(ui: &mut Ui, here: &mut Here, person: &Person, form: &mut Option<Form>) {

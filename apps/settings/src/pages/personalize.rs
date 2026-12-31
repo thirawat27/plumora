@@ -1,15 +1,13 @@
 //! Light and dark, the wallpaper and the icons.
 
-use std::path::Path;
-
 use alovira::access::{AccessNode, Role};
-use alovira::{Color, Motion, ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, rect, vec2};
+use alovira::{Color, Motion, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::settings::{ACCENT, BARS, BLUR, DARK, ICONS, WALLPAPER};
 use plumora_look::words::to_say;
 use plumora_look::{accent_colors, button, layout};
 
 use crate::here::Here;
-use crate::rows::{BETWEEN, card, colors, ground, one_of, row, switch, theme};
+use crate::rows::{BETWEEN, card, colors, file as file_row, ground, one_of, row, switch, theme};
 use crate::small;
 
 const LIGHT_NAME: &str = to_say("Light mode");
@@ -139,22 +137,8 @@ fn wallpaper(ui: &mut Ui, here: &mut Here) {
 }
 
 fn file(ui: &mut Ui, here: &mut Here, now: &str) {
-    let id = ui.name("path");
-    let mut path: String = ui.ctx.get(id);
-    if path.is_empty() && now.contains('/') {
-        path = now.to_string();
-    }
     let name = here.say(FILE_NAME);
-    let is_wrong = !path.is_empty() && !Path::new(&path).is_file();
-    let note = if is_wrong { here.say("There is no such file") } else { String::new() };
-    row(ui, here, &name, &note, |ui, here| {
-        let hint = here.say("Where the picture is, such as /home/me/sea.jpg");
-        let field = ui.add(TextField::new(hint.as_str(), &mut path).width(280.0));
-        let use_it = here.say("Use");
-        let is_sent = field.submitted(ui) || ui.button(&*use_it).clicked;
-        if is_sent && Path::new(&path).is_file() {
-            here.set_text(&WALLPAPER, &path);
-        }
-    });
-    ui.ctx.set(id, path);
+    if let Some(path) = file_row(ui, here, &name, if now.contains('/') { now } else { "" }) {
+        here.set_text(&WALLPAPER, &path);
+    }
 }

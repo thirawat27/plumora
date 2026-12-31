@@ -1,12 +1,14 @@
 //! The rows of a page: a name, and at the other end what changes it.
 
+use std::path::Path;
+
 use alovira::access::{AccessNode, Role};
 use alovira::{
-    Banner, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight,
-    Widgets, rect, vec2,
+    Banner, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, ResponseExt, Sense, Slider, TextField, TextStyle,
+    Toggle, Ui, Vec2, Weight, Widgets, rect, vec2,
 };
 pub use plumora_look::ground;
-use plumora_look::programs::themes;
+use plumora_look::programs::{home, themes};
 use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
 use plumora_look::{button, layout};
 
@@ -258,7 +260,7 @@ pub fn colors(ui: &mut Ui, here: &Here, all: &[(Color, String)], chosen: Option<
         ui.focusable(&response);
         ui.focus_ring(id, place, 0.5 * SIZE);
         ui.describe(|| AccessNode::new(id, Role::Radio, place, name.as_str()).toggled(is_chosen));
-        if alovira::ResponseExt::tooltip(response, ui, name).clicked {
+        if response.tooltip(ui, name).clicked {
             wanted = Some(number);
         }
     }
@@ -299,6 +301,28 @@ pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting
             here.set_text(setting, &names[place]);
         }
     });
+}
+
+/// Where a picture is. It says so once somebody wants to use one that is there. `now` is the one that is used.
+pub fn file(ui: &mut Ui, here: &mut Here, name: &str, now: &str) -> Option<String> {
+    let id = ui.name("path");
+    let mut path: String = ui.ctx.get(id);
+    if path.is_empty() {
+        path = now.to_string();
+    }
+    let is_there = |path: &str| match path.strip_prefix("~/") {
+        Some(rest) => home().join(rest).is_file(),
+        None => Path::new(path).is_file(),
+    };
+    let is_wrong = !path.is_empty() && !is_there(&path);
+    let note = if is_wrong { here.say("There is no such file") } else { String::new() };
+    let is_wanted = row(ui, here, name, &note, |ui, here| {
+        let hint = here.say("Where the picture is, such as /home/me/sea.jpg");
+        let field = ui.add(TextField::new(hint.as_str(), &mut path).width(280.0));
+        field.submitted(ui) || ui.button(&*here.say("Use")).clicked
+    });
+    ui.ctx.set(id, path.clone());
+    (is_wanted && is_there(&path)).then_some(path)
 }
 
 /// Why the last change was not made, if it was not.

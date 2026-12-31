@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use alovira::{Color, Id, ImageId, Rect, Ui, vec2};
 use plumora_link::Pixels;
-use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
+use resvg::tiny_skia::{ColorU8, FilterQuality, Pixmap, PixmapPaint, Transform};
 use resvg::usvg::{ImageHrefResolver, Options, Resolvers, Tree};
 
 /// A drawing of ours in SVG, and its name, which no other one has.
@@ -221,6 +221,16 @@ pub(crate) fn photo(path: &Path, size: (u32, u32)) -> Option<Vec<u8>> {
     let is_seen = |pixels: &Vec<u8>| pixels.iter().skip(3).step_by(4).any(|opacity| *opacity > 0);
     let tree = Tree::from_data(around.as_bytes(), &Options::default(), &resolvers).ok()?;
     fill(&tree, size).filter(is_seen)
+}
+
+/// A picture as a small square in PNG, for a person.
+pub fn portrait(path: &Path, side: u32) -> Option<Vec<u8>> {
+    let mut pixels = Pixmap::new(side, side)?;
+    let is = photo(path, (side, side))?;
+    for (pixel, is) in pixels.pixels_mut().iter_mut().zip(is.as_chunks::<4>().0) {
+        *pixel = ColorU8::from_rgba(is[0], is[1], is[2], is[3]).premultiply();
+    }
+    pixels.encode_png().ok()
 }
 
 /// In the middle of a square.

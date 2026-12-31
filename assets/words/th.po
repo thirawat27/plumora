@@ -2404,3 +2404,12 @@ msgstr "จำนวน"
 
 msgid "None"
 msgstr "ไม่บอก"
+
+msgid "Picture of the account"
+msgstr "รูปของบัญชี"
+
+msgid "photo face avatar"
+msgstr "ภาพถ่าย ใบหน้า อวาตาร์ รูปโปรไฟล์"
+
+msgid "This file is no picture."
+msgstr "ไฟล์นี้ไม่ใช่รูปภาพ"

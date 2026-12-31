@@ -2404,3 +2404,12 @@ msgstr "عددها"
 
 msgid "None"
 msgstr "لا شيء"
+
+msgid "Picture of the account"
+msgstr "صورة الحساب"
+
+msgid "photo face avatar"
+msgstr "صورة وجه أفاتار"
+
+msgid "This file is no picture."
+msgstr "هذا الملف ليس صورة."
