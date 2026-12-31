@@ -86,6 +86,16 @@ impl Programs {
         known.or_else(|| self.defaults.of(Role::called(name)?, &self.all))
     }
 
+    /// The one that somebody has chosen for this, or that is usual.
+    pub fn of_role(&self, role: Role) -> Option<&Program> {
+        self.defaults.of(role, &self.all)
+    }
+
+    /// All that could be chosen for it.
+    pub fn for_role(&self, role: Role) -> Vec<&Program> {
+        role.programs(&self.all)
+    }
+
     /// Whose window it is.
     pub fn of_window(&self, app_id: &str) -> Option<&Program> {
         of_window(&self.all, app_id)

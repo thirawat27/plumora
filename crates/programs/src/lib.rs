@@ -1,6 +1,7 @@
 //! The programs that are installed: what they are called, whose windows they are, their icons, and how they start.
 
 mod changes;
+mod choose;
 mod entry;
 mod exec;
 mod files;
@@ -14,9 +15,11 @@ mod usual;
 mod window;
 
 pub use changes::Changes;
+pub use choose::choose;
 pub use exec::Target;
 pub use folders::Folders;
 pub use icons::Icons;
+pub use icons::themes;
 pub use program::{Action, Program, installed};
 pub use start::{Start, StartError};
 pub use usual::{Defaults, Role};

@@ -2320,6 +2320,7 @@ dependencies = [
 name = "plumora-programs"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "rustix 1.1.7",
 ]
 
@@ -2338,6 +2339,7 @@ name = "plumora-session"
 version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-base",
+ "plumora-settings",
  "rustix 1.1.7",
  "signal-hook",
 ]

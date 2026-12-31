@@ -29,6 +29,8 @@ pub struct Program {
     /// In the language of the person, and those without a language.
     pub keywords: Vec<String>,
     pub categories: Vec<String>,
+    /// The kinds of files and addresses that it opens, such as `text/plain`.
+    pub opens: Vec<String>,
     /// For [`Icons::find`](crate::Icons::find). If it is empty, there can be one with the name of the id.
     pub icon: String,
     /// Whether a menu has it. The others can have windows, too.
@@ -112,6 +114,7 @@ fn read(id: &str, path: &Path, languages: &[&str]) -> Option<Program> {
         generic: local(part, "GenericName", languages),
         keywords,
         categories: part.list("Categories"),
+        opens: part.list("MimeType"),
         icon,
         is_shown: !part.yes("NoDisplay") && is_for_us(part),
         actions: actions(&entry, part, languages),

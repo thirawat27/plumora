@@ -110,3 +110,20 @@ fn number(name: &OsStr) -> u64 {
     name.hash(&mut number);
     number.finish()
 }
+/// The names of all themes that have such a file or folder: `index.theme`, or `cursors` for those of the pointer.
+pub fn themes(part: &str) -> Vec<String> {
+    let folders = Folders::of_session().icons();
+    let inside = folders.iter().filter_map(|folder| std::fs::read_dir(folder).ok()).flatten().flatten();
+    let is_one = |folder: &std::path::Path| match part {
+        // One without folders only points to another theme.
+        "index.theme" => std::fs::read_to_string(folder.join(part)).is_ok_and(|text| text.contains("\nDirectories=")),
+        _ => folder.join(part).exists(),
+    };
+    let mut names: Vec<String> =
+        inside.filter(|it| is_one(&it.path())).filter_map(|it| it.file_name().into_string().ok()).collect();
+    // The one that all others build on is no choice of its own.
+    names.retain(|name| name != LAST);
+    names.sort();
+    names.dedup();
+    names
+}

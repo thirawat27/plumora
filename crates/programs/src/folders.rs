@@ -57,6 +57,11 @@ impl Folders {
         folders.flat_map(|folder| [folder.join(format!("plumora-{name}")), folder.join(name)]).collect()
     }
 
+    /// Where this person's own choices are.
+    pub(crate) fn own_choices(&self) -> Option<&Path> {
+        self.choices.first().map(PathBuf::as_path)
+    }
+
     /// The folders with themes of icons.
     pub(crate) fn icons(&self) -> Vec<PathBuf> {
         let old = self.home.iter().map(|it| it.join(".icons"));

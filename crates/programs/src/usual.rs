@@ -14,6 +14,11 @@ pub enum Role {
     Terminal,
     Editor,
     Store,
+    Mail,
+    Documents,
+    Pictures,
+    Music,
+    Videos,
 }
 
 /// What is known of a role.
@@ -32,7 +37,18 @@ pub(crate) const FILES: [&str; 2] = ["mimeapps.list", "xdg-terminals.list"];
 const LARGEST: u64 = 1 << 20;
 
 impl Role {
-    pub const ALL: [Self; 5] = [Self::Files, Self::Browser, Self::Terminal, Self::Editor, Self::Store];
+    pub const ALL: [Self; 10] = [
+        Self::Files,
+        Self::Browser,
+        Self::Terminal,
+        Self::Editor,
+        Self::Store,
+        Self::Mail,
+        Self::Documents,
+        Self::Pictures,
+        Self::Music,
+        Self::Videos,
+    ];
 
     pub fn called(word: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|role| role.about().word == word)
@@ -70,7 +86,52 @@ impl Role {
                 category: "PackageManager",
                 known: &["org.gnome.Software", "org.kde.discover"],
             },
+            Self::Mail => About {
+                word: "mail",
+                opens: &["x-scheme-handler/mailto", "message/rfc822"],
+                category: "Email",
+                known: &["thunderbird", "org.mozilla.Thunderbird", "org.gnome.Geary", "org.gnome.Evolution"],
+            },
+            Self::Documents => About {
+                word: "documents",
+                opens: &["application/pdf"],
+                category: "Viewer",
+                known: &["org.gnome.Papers", "org.gnome.Evince", "org.kde.okular", "xreader"],
+            },
+            Self::Pictures => About {
+                word: "pictures",
+                opens: &["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/svg+xml"],
+                category: "Viewer",
+                known: &["org.gnome.Loupe", "org.gnome.eog", "org.kde.gwenview", "xviewer", "imv"],
+            },
+            Self::Music => About {
+                word: "music",
+                opens: &["audio/mpeg", "audio/flac", "audio/ogg", "audio/mp4", "audio/x-wav"],
+                category: "Audio",
+                known: &["org.gnome.Decibels", "org.kde.elisa", "rhythmbox"],
+            },
+            Self::Videos => About {
+                word: "videos",
+                opens: &["video/mp4", "video/x-matroska", "video/webm", "video/quicktime", "video/x-msvideo"],
+                category: "Video",
+                known: &["org.gnome.Showtime", "org.gnome.Totem", "vlc", "mpv"],
+            },
         }
+    }
+
+    pub(crate) fn kinds(self) -> &'static [&'static str] {
+        self.about().opens
+    }
+
+    /// The programs that a menu shows and that say that they can do it.
+    pub fn programs(self, all: &[Program]) -> Vec<&Program> {
+        let About { opens, category, .. } = self.about();
+        let can = |program: &&Program| match self {
+            // Their category says less than what they open.
+            Self::Files | Self::Terminal | Self::Store => program.categories.iter().any(|it| it == category),
+            _ => program.opens.iter().any(|kind| opens.contains(&kind.as_str())),
+        };
+        all.iter().filter(|program| program.is_shown).filter(can).collect()
     }
 }
 
