@@ -41,12 +41,15 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, printers, power, the
   usual programs, programs at the login, notifications, the people of the computer, privacy, the time, the language,
   storage, and about the computer. What you choose for the desktop is kept [in one file](docs/settings.md).
+- **The overview** (Super+Tab): all windows and workspaces. Pull a window to another workspace, to another screen, or between
+  two workspaces. Keep the programs of a workspace as a set and open them together again. Alt+Tab shows the windows as
+  pictures, icons or names.
 - **A window that asks for the password** when something needs more rights. It shows the command that asks.
 - **The command** [`plumora`](docs/command.md) for scripts and keys.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **English, Thai and Arabic.**
 
-The overview, the lock screen and everything else are still to come. What is done, what is next and
+The lock screen and everything else are still to come. What is done, what is next and
 why is in [the plan](docs/PLAN.md), in Thai.
 
 ## Build it
@@ -60,7 +63,8 @@ cargo plumora package debian    # a package, in target/plumora/debian
 cargo plumora machine debian    # installs it in a virtual machine, uses it there and takes pictures
 ```
 
-Instead of `debian` it can be `ubuntu`, `fedora` or `arch`. The virtual machine needs QEMU, on Windows that of WSL. The CI does
+Instead of `debian` it can be `ubuntu`, `fedora`, `arch` or `opensuse`. `any` is an archive with an installer for every other
+distribution with glibc 2.34 or newer, and `alpine` is for those with musl. Those two are tried in containers. The virtual machine needs QEMU, on Windows that of WSL. The CI does
 the same for every change. [The plan](docs/PLAN.md) has the folders of the source, and which part may use which.
 
 The web page is in `web`. `sh web/make.sh <folder>` puts it together with the pictures and icons.

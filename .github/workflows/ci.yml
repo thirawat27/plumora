@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        distribution: [debian, ubuntu, fedora, arch]
+        distribution: [debian, ubuntu, fedora, arch, opensuse, any, alpine]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
