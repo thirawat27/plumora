@@ -1,23 +1,49 @@
 //! The rows of a page: a name, and at the other end what changes it.
 
-use alovira::{ComboBox, Corners, Icon, Motion, Rect, Slider, TextStyle, Toggle, Ui, Vec2, Widgets, rect, vec2};
-use plumora_look::layout;
+use alovira::access::{AccessNode, Role};
+use alovira::{
+    Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight, Widgets,
+    rect, vec2,
+};
 use plumora_look::settings::{Choice, Kind, Named, Setting, Switch};
+use plumora_look::{button, layout};
 
 use crate::here::Here;
 
-const HIGH: f32 = 46.0;
-const HIGH_WITH_NOTE: f32 = 58.0;
-const NAME: TextStyle = TextStyle::new(15.0);
+const HIGH: f32 = 52.0;
+const HIGH_WITH_NOTE: f32 = 62.0;
+const NAME: TextStyle = TextStyle::new(14.5);
 const NOTE: TextStyle = TextStyle::new(12.5);
-const COMBO: f32 = 190.0;
-const SLIDER: f32 = 220.0;
+const COMBO: f32 = 200.0;
+const SLIDER: f32 = 230.0;
+/// Of a card, and between it and what is in it.
+const CORNERS: f32 = 12.0;
+const PADDING: f32 = 16.0;
+/// Between two cards.
+pub const BETWEEN: f32 = 12.0;
 
 /// Rows that belong together.
 pub fn card(ui: &mut Ui, here: &mut Here, rows: impl FnOnce(&mut Ui, &mut Here)) {
     here.is_first = true;
-    ui.card(|ui| rows(ui, here));
-    ui.space(6.0);
+    let id = ui.name("card");
+    // Its ground comes first, so it is as high as in the last picture.
+    let high: f32 = ui.ctx.get(id);
+    let start = ui.cursor();
+    ground(ui, rect(start.x, start.y, ui.available_width(), high));
+    let spacing = std::mem::replace(&mut ui.spacing, 0.0);
+    let placed = ui.padded(Insets::symmetric(PADDING, 0.0), |ui| rows(ui, here));
+    if (placed.rect.height() - high).abs() > 0.5 {
+        ui.ctx.set(id, placed.rect.height());
+        ui.ctx.request_relayout();
+    }
+    ui.space(BETWEEN);
+    ui.spacing = spacing;
+}
+
+/// Of a card. What is behind the window shines through it too.
+pub fn ground(ui: &mut Ui, place: Rect) {
+    let color = if ui.ctx.theme.dark { Color::WHITE.fade(0.075) } else { Color::hex(0x2A_1E_5C).fade(0.065) };
+    ui.painter().fill(place, CORNERS, color);
 }
 
 /// A name with whatever changes it.
@@ -33,7 +59,7 @@ pub fn row<R>(
     let high = if note.is_empty() { HIGH } else { HIGH_WITH_NOTE };
     let place = ui.allocate(vec2(ui.available_width(), high));
     if !std::mem::take(&mut here.is_first) {
-        let line = rect(place.min.x, place.min.y - 0.5 * ui.ctx.theme.spacing, place.width(), 1.0);
+        let line = rect(place.min.x, place.min.y, place.width(), 1.0);
         let color = ui.surface.separator();
         ui.painter().fill(line, 0.0, color);
     }
@@ -41,7 +67,7 @@ pub fn row<R>(
     let light = ui.ctx.animate(id.with("mark"), if is_marked { 0.14 } else { 0.0 }, Motion::SMOOTH);
     if light > 0.001 {
         let color = ui.ctx.theme.accent.fade(light);
-        ui.painter().fill(place.expand(6.0), Corners::Round(12.0), color);
+        ui.painter().fill(place.expand2(vec2(8.0, -4.0)), Corners::Round(10.0), color);
     }
 
     let used: Vec2 = ui.ctx.get(id);
@@ -97,7 +123,8 @@ fn back(ui: &mut Ui, here: &mut Here, setting: &dyn Named) {
 }
 
 pub fn toggle(ui: &mut Ui, name: &str, mut is: bool) -> Option<bool> {
-    ui.add(Toggle::new(name, &mut is).hide_label()).changed.then_some(is)
+    let accent = ui.ctx.theme.accent;
+    ui.add(Toggle::new(name, &mut is).hide_label().tint(accent).scale(0.86)).changed.then_some(is)
 }
 
 pub fn switch(ui: &mut Ui, here: &mut Here, name: &'static str, note: &str, setting: &Setting<Switch>) {
@@ -128,10 +155,43 @@ where
     });
 }
 
-/// Says whether another one was chosen.
+/// A few short ones lie beside each other. Says whether another one was chosen.
 pub fn one_of(ui: &mut Ui, here: &Here, name: &str, place: &mut usize, names: &[&str]) -> bool {
+    const MOST: usize = 4;
+    const HIGH: f32 = 32.0;
+    const PADDING: f32 = 14.0;
+    const GAP: f32 = 6.0;
     let names: Vec<String> = names.iter().map(|name| here.say(name)).collect();
-    one_of_said(ui, name, place, &names)
+    let style = TextStyle::new(13.5).weight(Weight::Medium).max_lines(1);
+    let texts: Vec<_> = names.iter().map(|name| layout(ui, name, &style, None)).collect();
+    let wide = |text: &Vec2| text.x.ceil() + 2.0 * PADDING;
+    let all = texts.iter().map(|text| wide(&text.size) + GAP).sum::<f32>() - GAP;
+    if names.len() > MOST || all > 0.85 * ui.available_width() {
+        return one_of_said(ui, name, place, &names);
+    }
+    let whole = ui.allocate(vec2(all, HIGH));
+    let mut left = if here.is_mirrored { whole.max.x } else { whole.min.x };
+    let before = *place;
+    for (number, text) in texts.iter().enumerate() {
+        let wide = wide(&text.size);
+        left -= if here.is_mirrored { wide } else { 0.0 };
+        let area = rect(left, whole.min.y, wide, HIGH);
+        left += if here.is_mirrored { -GAP } else { wide + GAP };
+        let is_chosen = number == before;
+        let ground = ui.surface.fill().fade(0.75);
+        ui.painter().fill(area, CORNERS - 2.0, ground);
+        let response = button(ui, (name, number), area, false);
+        let part = ui.ctx.animate(response.id.with("part"), f32::from(u8::from(is_chosen)), Motion::SMOOTH);
+        let accent = ui.ctx.theme.accent.fade(part);
+        ui.painter().fill(area, CORNERS - 2.0, accent);
+        let ink = ui.surface.text().lerp(Color::WHITE, part);
+        ui.painter().text(area.center() - text.size * 0.5, text, ink);
+        ui.describe(|| AccessNode::new(response.id, Role::Radio, area, names[number].as_str()).toggled(is_chosen));
+        if response.clicked {
+            *place = number;
+        }
+    }
+    *place != before
 }
 
 pub fn one_of_said(ui: &mut Ui, name: &str, place: &mut usize, names: &[String]) -> bool {
@@ -144,6 +204,48 @@ pub fn slider(ui: &mut Ui, name: &str, now: u32, least: u32, most: u32) -> Optio
     ui.add(Slider::new(name, &mut to, least..=most).width(SLIDER)).changed.then_some(to)
 }
 
+/// How much something is, beside what changes it. It does not move when there is another number.
+pub fn amount(ui: &mut Ui, text: &str) {
+    let text = layout(ui, text, &TextStyle::new(13.5).max_lines(1), None);
+    let place = ui.allocate(vec2(text.size.x.max(46.0), text.size.y));
+    let ink = ui.surface.secondary();
+    ui.painter().text(vec2(place.max.x - text.size.x, place.min.y), &text, ink);
+}
+
+pub fn percent(now: u32, most: u32) -> String {
+    format!("{} %", (100 * u64::from(now) + u64::from(most) / 2) / u64::from(most.max(1)))
+}
+
+/// Colors to choose from, each with its name. Says which one was.
+pub fn colors(ui: &mut Ui, here: &Here, all: &[(Color, String)], chosen: Option<usize>) -> Option<usize> {
+    const SIZE: f32 = 30.0;
+    const GAP: f32 = 6.0;
+    let whole = ui.allocate(vec2(all.len() as f32 * (SIZE + GAP) - GAP, SIZE));
+    let mut wanted = None;
+    for (number, (color, name)) in all.iter().enumerate() {
+        let from = number as f32 * (SIZE + GAP);
+        let left = if here.is_mirrored { whole.max.x - from - SIZE } else { whole.min.x + from };
+        let place = rect(left, whole.min.y, SIZE, SIZE);
+        let id = ui.name(("color", number));
+        let response = ui.interact(id, place, Sense::Click);
+        let is_chosen = chosen == Some(number);
+        let more = f32::from(u8::from(response.hovered && !is_chosen));
+        let more = ui.ctx.animate(id.with("size"), more, Motion::SMOOTH);
+        ui.painter().fill(place.shrink(4.0 - 1.5 * more), Corners::Capsule, *color);
+        if is_chosen {
+            let ink = ui.surface.text();
+            ui.painter().stroke(place.shrink(1.0), Corners::Capsule, 2.0, ink);
+        }
+        ui.focusable(&response);
+        ui.focus_ring(id, place, 0.5 * SIZE);
+        ui.describe(|| AccessNode::new(id, Role::Radio, place, name.as_str()).toggled(is_chosen));
+        if alovira::ResponseExt::tooltip(response, ui, name).clicked {
+            wanted = Some(number);
+        }
+    }
+    wanted
+}
+
 /// Something that is not there, and why. The daemon may only not have told of it yet, so this waits a moment.
 pub fn missing(ui: &mut Ui, here: &mut Here, text: &str) {
     const WAIT: f64 = 1.0;
@@ -153,7 +255,11 @@ pub fn missing(ui: &mut Ui, here: &mut Here, text: &str) {
     if now - since < WAIT {
         return ui.ctx.request_repaint_after(std::time::Duration::from_secs_f64(WAIT + since - now));
     }
-    card(ui, here, |ui, here| here.note(ui, text));
+    card(ui, here, |ui, here| {
+        ui.space(10.0);
+        here.note(ui, text);
+        ui.space(10.0);
+    });
 }
 
 /// A button of its own between the cards. Says whether it was clicked.

@@ -76,8 +76,8 @@ impl Here<'_> {
     }
 
     pub fn title(&self, ui: &mut Ui, text: &str) {
-        let style = TextStyle::new(24.0).weight(Weight::Bold).max_lines(1);
-        self.line(ui, text, &style, false, 46.0);
+        let style = TextStyle::new(22.0).weight(Weight::Bold).max_lines(1);
+        self.line(ui, text, &style, false, 42.0);
     }
 
     /// Above a card.
@@ -94,9 +94,9 @@ impl Here<'_> {
 
     fn line(&self, ui: &mut Ui, text: &str, style: &TextStyle, is_quiet: bool, high: f32) {
         let wide = ui.available_width();
-        let text = layout(ui, text, style, Some(wide - 8.0));
+        let text = layout(ui, text, style, Some(wide));
         let place = ui.allocate(vec2(wide, high.max(text.size.y + 6.0)));
-        let left = if self.is_mirrored { place.max.x - 4.0 - text.size.x } else { place.min.x + 4.0 };
+        let left = if self.is_mirrored { place.max.x - text.size.x } else { place.min.x };
         let ink = if is_quiet { ui.surface.secondary() } else { ui.surface.text() };
         ui.painter().text(vec2(left, place.center().y - 0.5 * text.size.y), &text, ink);
     }
