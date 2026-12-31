@@ -16,6 +16,7 @@ enum depth {
 	DEPTH_FULLSCREEN,
 	DEPTH_OVERLAY,
 	DEPTH_POPUPS, // of the layers; those of a window belong to the window
+	DEPTH_LOCK, // the only one that is seen while the screens are locked
 	DEPTH_DRAG,
 	DEPTH_COUNT,
 };
@@ -59,6 +60,7 @@ struct server {
 	struct screen *screen; // the one that was used last, or NULL: see screens_used
 	struct window *active; // the window that has the keyboard, or gets it back
 	struct wlr_surface *holder; // a layer that keeps the keyboard for itself, or NULL
+	bool locked; // the screens: see lock.h
 
 	struct wlr_cursor *cursor;
 	struct pointer *pointer;
@@ -73,6 +75,7 @@ struct server {
 		struct wl_signal space_gone; // struct space, which has no windows any more
 		struct wl_signal spaces_change; // there are others, or a screen shows another one
 		struct wl_signal screen_free; // the free part of the screens has changed
+		struct wl_signal lock_change; // the screens were locked or unlocked
 		struct wl_signal choice_change; // somebody chooses another window, or no longer
 		struct wl_signal let_go; // the pointer holds nothing any more, without a button that went up
 		struct wl_signal settings_change; // somebody has written other ones: see settings.h

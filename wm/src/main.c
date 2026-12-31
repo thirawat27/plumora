@@ -30,6 +30,7 @@
 #include "programs/desktop.h"
 #include "programs/layer.h"
 #include "programs/list.h"
+#include "programs/lock.h"
 #include "programs/programs.h"
 #include "programs/talk.h"
 #include "programs/trial.h"
@@ -154,6 +155,7 @@ static bool start(struct server *server, const char *config) {
 	wl_signal_init(&server->events.space_gone);
 	wl_signal_init(&server->events.spaces_change);
 	wl_signal_init(&server->events.screen_free);
+	wl_signal_init(&server->events.lock_change);
 	wl_signal_init(&server->events.choice_change);
 	wl_signal_init(&server->events.let_go);
 	wl_signal_init(&server->events.settings_change);
@@ -227,6 +229,7 @@ static bool start(struct server *server, const char *config) {
 	spaces_start(server);
 	arrange_start(server);
 	stage_start(server);
+	lock_start(server);
 	watch_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
@@ -287,6 +290,7 @@ static void finish(struct server *server) {
 	}
 	talk_finish(server);
 	watch_finish(server);
+	lock_finish(server);
 	stage_finish(server);
 	arrange_finish(server);
 	spaces_finish(server);

@@ -38,6 +38,7 @@ static struct {
 	struct wl_listener layout_change;
 	struct wl_listener screen_gone;
 	struct wl_listener stage_change;
+	struct wl_listener lock_change;
 } parts;
 
 static struct wlr_scene_tree *tree_for(struct server *server, enum zwlr_layer_shell_v1_layer layer) {
@@ -99,6 +100,9 @@ static void arrange(struct server *server, const struct wlr_output *output) {
 // The foremost layer that keeps the keyboard gets it. One that was only clicked keeps it until something else is.
 static void share_keyboard(struct server *server) {
 	struct layer *layer, *holder = NULL;
+	if (server->locked) {
+		return;
+	}
 	wl_list_for_each(layer, &server->layers, link) {
 		const struct wlr_layer_surface_v1_state *state = &layer->surface->current;
 		bool keeps = state->keyboard_interactive == ZWLR_LAYER_SURFACE_V1_KEYBOARD_INTERACTIVITY_EXCLUSIVE &&
@@ -193,6 +197,10 @@ static void on_stage_change(struct wl_listener *listener, void *data) {
 	share_keyboard(parts.server);
 }
 
+static void on_lock_change(struct wl_listener *listener, void *data) {
+	share_keyboard(parts.server);
+}
+
 static void on_new_surface(struct wl_listener *listener, void *data) {
 	struct server *server = parts.server;
 	struct wlr_layer_surface_v1 *surface = data;
@@ -246,6 +254,8 @@ void layers_start(struct server *server) {
 	wl_signal_add(&server->events.screen_gone, &parts.screen_gone);
 	parts.stage_change.notify = on_stage_change;
 	wl_signal_add(&server->events.stage_change, &parts.stage_change);
+	parts.lock_change.notify = on_lock_change;
+	wl_signal_add(&server->events.lock_change, &parts.lock_change);
 	parts.layout_change.notify = on_layout_change;
 	wl_signal_add(&server->layout->events.change, &parts.layout_change);
 }
@@ -255,4 +265,5 @@ void layers_finish(struct server *server) {
 	wl_list_remove(&parts.layout_change.link);
 	wl_list_remove(&parts.screen_gone.link);
 	wl_list_remove(&parts.stage_change.link);
+	wl_list_remove(&parts.lock_change.link);
 }

@@ -78,6 +78,7 @@ sources = files(
 	'src/programs/desktop.c',
 	'src/programs/layer.c',
 	'src/programs/list.c',
+	'src/programs/lock.c',
 	'src/programs/popup.c',
 	'src/programs/programs.c',
 	'src/programs/state.c',
@@ -155,6 +156,7 @@ protocols = {
 	'luminus-shell-v1': shell,
 	'luminus-trial-v1': trial,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
+	'ext-session-lock-v1': wayland_protocols / 'staging/ext-session-lock/ext-session-lock-v1.xml',
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
@@ -183,7 +185,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'lock', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'wanted', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

@@ -22,6 +22,8 @@ void desk_use_behind(struct server *server, struct window *window);
 void desk_use_next(struct server *server);
 // A layer keeps the keyboard for itself, or with NULL gives it back.
 void desk_hold_keyboard(struct server *server, struct wlr_surface *holder);
+// The same while the screens are locked, when nothing else gets it. NULL when there is nothing to type into.
+void desk_lock_keyboard(struct server *server, struct wlr_surface *holder);
 
 // A window and its dialogs are put away together, and come back together.
 void desk_minimize(struct window *window, bool minimized);

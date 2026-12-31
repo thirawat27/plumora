@@ -72,7 +72,7 @@ static void repeat(struct keyboard *keyboard, uint32_t key, int after) {
 static int on_again(void *data) {
 	struct keyboard *keyboard = data;
 	const uint32_t key = keyboard->again;
-	if (key != 0 && shortcut_repeats(key) && shortcut_use(keyboard->server, keyboard->keyboard, key)) {
+	if (key != 0 && !keyboard->server->locked && shortcut_repeats(key) && shortcut_use(keyboard->server, keyboard->keyboard, key)) {
 		repeat(keyboard, key, 1000 / keyboard->keyboard->repeat_info.rate + 1);
 	}
 	return 0;
@@ -85,7 +85,7 @@ static void on_key(struct wl_listener *listener, void *data) {
 	const xkb_keysym_t plain = xkb_state_key_get_one_sym(keyboard->keyboard->xkb_state, event->keycode + 8);
 	const bool tapped = event->state == WL_KEYBOARD_KEY_STATE_RELEASED && tap_end(event->keycode);
 	if (event->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
-		const bool begins = server->holder == NULL && (plain == XKB_KEY_Super_L || plain == XKB_KEY_Super_R) &&
+		const bool begins = server->holder == NULL && !server->locked && (plain == XKB_KEY_Super_L || plain == XKB_KEY_Super_R) &&
 			keyboard->keyboard->num_keycodes == 1;
 		tap_begin(begins ? event->keycode : 0);
 	}
@@ -105,7 +105,7 @@ static void on_key(struct wl_listener *listener, void *data) {
 		for (int at = 0; at < count; at++) {
 			ours = switch_console(server, signs[at]) || ours;
 		}
-		if (ours || (server->holder == NULL && shortcut_use(server, keyboard->keyboard, event->keycode))) {
+		if (ours || (server->holder == NULL && !server->locked && shortcut_use(server, keyboard->keyboard, event->keycode))) {
 			take(keyboard, event->keycode);
 			repeat(keyboard, event->keycode, keyboard->keyboard->repeat_info.delay);
 			return;

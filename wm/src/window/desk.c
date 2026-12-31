@@ -25,7 +25,7 @@ static void give_keyboard(struct server *server, struct wlr_surface *surface) {
 // Nobody can see what they would type into a window of which there is only the title.
 static void give_to_active(struct server *server) {
 	const struct window *window = server->active;
-	const bool types = window != NULL && !window_is_rolled(window);
+	const bool types = window != NULL && !window_is_rolled(window) && !server->locked;
 	give_keyboard(server, types ? window->kind->surface(window) : NULL);
 }
 
@@ -170,7 +170,15 @@ void desk_use_next(struct server *server) {
 	desk_use(server, screen != NULL ? front_of(server, screen->space) : NULL);
 }
 
+void desk_lock_keyboard(struct server *server, struct wlr_surface *holder) {
+	server->holder = holder;
+	give_keyboard(server, holder);
+}
+
 void desk_hold_keyboard(struct server *server, struct wlr_surface *holder) {
+	if (server->locked) {
+		return;
+	}
 	server->holder = holder;
 	if (holder != NULL) {
 		give_keyboard(server, holder);

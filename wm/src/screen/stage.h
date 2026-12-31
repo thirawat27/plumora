@@ -14,4 +14,7 @@ void stage_finish(struct server *server);
 void stage_change(struct server *server, uint32_t value);
 void stage_hold(struct server *server, uint32_t value);
 
+// No picture stands still any more.
+void stage_let_go(struct server *server);
+
 #endif

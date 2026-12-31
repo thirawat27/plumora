@@ -82,6 +82,13 @@ static void on_screens_change(struct wl_listener *listener, void *data) {
 	}
 }
 
+void stage_let_go(struct server *server) {
+	struct screen *screen = find(server);
+	if (screen != NULL) {
+		hold(screen, false);
+	}
+}
+
 void stage_start(struct server *server) {
 	parts.server = server;
 	parts.timer = wl_event_loop_add_timer(server->loop, on_timer, NULL);
