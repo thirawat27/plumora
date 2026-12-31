@@ -2,7 +2,8 @@
 
 use alovira::Ui;
 use plumora_look::settings::{
-    BLUR, BOUNCE, CONTRAST, DELAY, MOUSE_KEYS, POINTER_SIZE, REST_CLICK, SLOW, STICKY, STILL,
+    BLUR, BOUNCE, CONTRAST, DELAY, MOUSE_KEYS, MOUSE_KEYS_SPEED, POINTER_SIZE, REST_CLICK, SLOW, STICKY, STICKY_SHIFT,
+    STILL,
 };
 use plumora_look::words::to_say;
 
@@ -15,14 +16,17 @@ const BLUR_NAME: &str = to_say("See-through panels");
 const POINTER: &str = to_say("Size of the pointer");
 const WAIT: &str = to_say("Wait before a held key repeats");
 const ONE_BY_ONE: &str = to_say("Press Shift, Ctrl and Alt one after the other");
+const SHIFTS: &str = to_say("Five taps of Shift switch that on and off");
 const HELD: &str = to_say("Keys count only when they are held");
 const TWICE: &str = to_say("Do not count a key twice");
 const BY_KEYS: &str = to_say("Move the pointer with the numbers");
+const FAST: &str = to_say("How fast the numbers move it");
 const RESTS: &str = to_say("Click when the pointer rests");
 const SEE: &str = to_say("Seeing");
 const HANDS: &str = to_say("Keyboard and mouse");
 
-pub const FINDS: &[&str] = &[CONTRAST_NAME, STILL_NAME, POINTER, WAIT, ONE_BY_ONE, HELD, TWICE, BY_KEYS, RESTS];
+pub const FINDS: &[&str] =
+    &[CONTRAST_NAME, STILL_NAME, POINTER, WAIT, ONE_BY_ONE, SHIFTS, HELD, TWICE, BY_KEYS, FAST, RESTS];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let heading = here.say(SEE);
@@ -37,10 +41,16 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     here.heading(ui, &heading);
     card(ui, here, |ui, here| {
         switch(ui, here, ONE_BY_ONE, to_say("A tap counts for the next key"), &STICKY);
+        if !here.desktop.settings.get(&STICKY) {
+            switch(ui, here, SHIFTS, to_say("Tap it quickly"), &STICKY_SHIFT);
+        }
         number(ui, here, WAIT, to_say("Longer if your hands need more time"), &DELAY, " ms");
         number(ui, here, HELD, to_say("Against keys that are touched by mistake"), &SLOW, " ms");
         number(ui, here, TWICE, to_say("For hands that tremble"), &BOUNCE, " ms");
         switch(ui, here, BY_KEYS, to_say("Those at the right side of the keyboard"), &MOUSE_KEYS);
+        if here.desktop.settings.get(&MOUSE_KEYS) {
+            number(ui, here, FAST, "", &MOUSE_KEYS_SPEED, "");
+        }
         number(ui, here, RESTS, to_say("0 is never"), &REST_CLICK, " ms");
     });
     let text = here.say("Keys that show a part of the screen larger can be chosen under Shortcuts.");

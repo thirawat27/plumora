@@ -2832,3 +2832,327 @@ msgstr "เริ่มใช้งาน"
 
 msgid "Skip all"
 msgstr "ข้ามทั้งหมด"
+
+msgid "Look"
+msgstr "หน้าตา"
+
+msgid "Titles of windows"
+msgstr "แถบชื่อของหน้าต่าง"
+
+msgid "A double click"
+msgstr "ดับเบิลคลิก"
+
+msgid "The middle button"
+msgstr "ปุ่มกลาง"
+
+msgid "The right button"
+msgstr "ปุ่มขวา"
+
+msgid "The wheel rolls the window up and down"
+msgstr "หมุนล้อเพื่อม้วนหน้าต่างขึ้นลง"
+
+msgid "Where the buttons are"
+msgstr "ปุ่มอยู่ด้านไหน"
+
+msgid "A button to minimize"
+msgstr "มีปุ่มย่อหน้าต่าง"
+
+msgid "A button to maximize"
+msgstr "มีปุ่มขยายหน้าต่าง"
+
+msgid "As high as the screen"
+msgstr "สูงเต็มจอ"
+
+msgid "Show only the title"
+msgstr "เหลือแค่แถบชื่อ"
+
+msgid "Behind the others"
+msgstr "ไปอยู่หลังหน้าต่างอื่น"
+
+msgid "Where lines end"
+msgstr "ตามภาษา"
+
+msgid "Left"
+msgstr "ซ้าย"
+
+msgid "Right"
+msgstr "ขวา"
+
+msgid "title bar titlebar maximize shade"
+msgstr "แถบชื่อ ขยาย ม้วน title bar"
+
+msgid "title bar titlebar"
+msgstr "แถบชื่อ title bar"
+
+msgid "shade title bar"
+msgstr "ม้วน แถบชื่อ"
+
+msgid "title bar left right close"
+msgstr "แถบชื่อ ซ้าย ขวา ปิด"
+
+msgid "title bar buttons minimize maximize"
+msgstr "แถบชื่อ ปุ่ม ย่อ ขยาย"
+
+msgid "New windows open"
+msgstr "หน้าต่างใหม่เปิดที่"
+
+msgid "In the middle"
+msgstr "กลางจอ"
+
+msgid "Where there is room"
+msgstr "ตรงที่ว่าง"
+
+msgid "At the pointer"
+msgstr "ที่ตัวชี้"
+
+msgid "placement position center"
+msgstr "ตำแหน่ง กลางจอ"
+
+msgid "How many there are"
+msgstr "จำนวน"
+
+msgid "Names of the workspaces"
+msgstr "ชื่อของพื้นที่ทำงาน"
+
+msgid "Name of workspace {number}"
+msgstr "ชื่อพื้นที่ทำงาน {number}"
+
+msgid "virtual desktops rename"
+msgstr "เดสก์ท็อปเสมือน เปลี่ยนชื่อ"
+
+msgid "Workspaces come and go by themselves"
+msgstr "เพิ่มและลดพื้นที่ทำงานเอง"
+
+msgid "There is always an empty one at the end"
+msgstr "มีพื้นที่ว่างต่อท้ายหนึ่งแห่งเสมอ"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "เดสก์ท็อปเสมือน อัตโนมัติ"
+
+msgid "Hold a button and move to scroll"
+msgstr "กดปุ่มค้างแล้วขยับเพื่อเลื่อน"
+
+msgid "Press it once in place of holding it"
+msgstr "กดครั้งเดียวแทนการกดค้าง"
+
+msgid "Hide it when nobody moves it"
+msgstr "ซ่อนเมื่อไม่มีใครขยับ"
+
+msgid "More for the touchpad"
+msgstr "ทัชแพดเพิ่มเติม"
+
+msgid "Scroll with"
+msgstr "เลื่อนด้วย"
+
+msgid "The right button when you press it down"
+msgstr "กดลงแล้วเป็นปุ่มขวาเมื่อใช้"
+
+msgid "Two fingers are"
+msgstr "สองนิ้วคือ"
+
+msgid "Lift the finger while you drag"
+msgstr "ยกนิ้วได้ขณะลาก"
+
+msgid "Drag without a tap"
+msgstr "ลากโดยไม่ต้องแตะก่อน"
+
+msgid "Switch the touchpad off"
+msgstr "ปิดทัชแพด"
+
+msgid "Swipes with three fingers"
+msgstr "ปัดสามนิ้ว"
+
+msgid "Swipes with four fingers"
+msgstr "ปัดสี่นิ้ว"
+
+msgid "Pen"
+msgstr "ปากกา"
+
+msgid "Pen: {name}"
+msgstr "ปากกา: {name}"
+
+msgid "The back button"
+msgstr "ปุ่มย้อนกลับ"
+
+msgid "The forward button"
+msgstr "ปุ่มไปข้างหน้า"
+
+msgid "Two fingers are the middle button"
+msgstr "แตะสองนิ้วคือปุ่มกลาง"
+
+msgid "While there is a mouse"
+msgstr "ขณะที่มีเมาส์"
+
+msgid "As usual"
+msgstr "ตามปกติ"
+
+msgid "Two fingers"
+msgstr "สองนิ้ว"
+
+msgid "Three fingers"
+msgstr "สามนิ้ว"
+
+msgid "Four fingers"
+msgstr "สี่นิ้ว"
+
+msgid "The corner at the right"
+msgstr "มุมขวา"
+
+msgid "One finger at the edge"
+msgstr "หนึ่งนิ้วที่ขอบ"
+
+msgid "For a moment"
+msgstr "ชั่วครู่"
+
+msgid "Until the next tap"
+msgstr "จนกว่าจะแตะอีกครั้ง"
+
+msgid "Up"
+msgstr "ขึ้น"
+
+msgid "Down"
+msgstr "ลง"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "นิ้วเหล่านี้ใช้ลากอยู่ จึงไม่ทำอย่างอื่น"
+
+msgid "Close the overview"
+msgstr "ปิดภาพรวม"
+
+msgid "Windows side by side"
+msgstr "หน้าต่างเรียงข้างกัน"
+
+msgid "All screens"
+msgstr "ทุกจอ"
+
+msgid "Writes on"
+msgstr "เขียนบนจอ"
+
+msgid "All of it"
+msgstr "ทั้งหมด"
+
+msgid "The middle"
+msgstr "ตรงกลาง"
+
+msgid "Used part of the tablet"
+msgstr "ส่วนของแผ่นวาดที่ใช้"
+
+msgid "Usual"
+msgstr "ปกติ"
+
+msgid "A light hand"
+msgstr "มือเบา"
+
+msgid "A heavy hand"
+msgstr "มือหนัก"
+
+msgid "How hard you press"
+msgstr "น้ำหนักมือ"
+
+msgid "The tablet lies the other way around"
+msgstr "วางแผ่นวาดกลับด้าน"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} เรียงหน้าต่างของพื้นที่ทำงานไว้ข้างกัน กดอีกครั้งเพื่อเรียงแบบอื่น"
+
+msgid "Tap it quickly"
+msgstr "แตะติดกันเร็ว ๆ"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "แตะ Shift ห้าครั้งเพื่อเปิดและปิดสิ่งนี้"
+
+msgid "How fast the numbers move it"
+msgstr "ตัวเลขเลื่อนตัวชี้เร็วแค่ไหน"
+
+msgid "Another width for a window side by side"
+msgstr "เปลี่ยนความกว้างของหน้าต่างที่เรียงอยู่"
+
+msgid "Let a window go free from the others"
+msgstr "ให้หน้าต่างลอยอิสระจากหน้าต่างอื่น"
+
+msgid "Show the whole window again"
+msgstr "แสดงทั้งหน้าต่างอีกครั้ง"
+
+msgid "mouse keys numpad"
+msgstr "แป้นตัวเลข เลื่อนเมาส์"
+
+msgid "cursor pointer idle"
+msgstr "เคอร์เซอร์ ตัวชี้ ซ่อน"
+
+msgid "trackball trackpoint wheel"
+msgstr "แทร็กบอล ลูกกลิ้ง"
+
+msgid "acceleration touchpad"
+msgstr "ความเร่ง ทัชแพด"
+
+msgid "edge scrolling touchpad"
+msgstr "เลื่อน ขอบ ทัชแพด"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "คลิก ทัชแพด ปุ่มกลาง"
+
+msgid "drag lock touchpad"
+msgstr "ล็อกการลาก ทัชแพด"
+
+msgid "three finger drag touchpad"
+msgstr "ลากสามนิ้ว ทัชแพด"
+
+msgid "disable touchpad external mouse"
+msgstr "ปิดทัชแพด เมาส์ภายนอก"
+
+msgid "gestures touchpad"
+msgstr "ท่าทาง ทัชแพด"
+
+msgid "stylus drawing tablet wacom"
+msgstr "สไตลัส เมาส์ปากกา วาดรูป"
+
+msgid "Hands that know another desktop"
+msgstr "มือที่ชินกับเดสก์ท็อปอื่น"
+
+msgid "Keys and bars as in"
+msgstr "คีย์ลัดและแถบแบบ"
+
+msgid "My own"
+msgstr "แบบของฉันเอง"
+
+msgid "For arranging windows"
+msgstr "เน้นจัดหน้าต่าง"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "แถบเดียวด้านล่าง กับคีย์ลัดปกติ"
+
+msgid "One bar with the programs in its middle"
+msgstr "แถบเดียว โปรแกรมอยู่ตรงกลาง"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "แถบบน โปรแกรมอยู่ล่าง"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "แถบบางด้านบน กด Super เพื่อดูทุกหน้าต่าง"
+
+msgid "A thin bar with the workspaces, and keys as in i3 and Sway"
+msgstr "แถบบางมีพื้นที่ทำงาน คีย์ลัดแบบ i3 และ Sway"
+
+msgid "Not what you wanted?"
+msgstr "ไม่ใช่แบบที่ต้องการหรือ"
+
+msgid "Back to what it was before"
+msgstr "กลับเป็นแบบก่อนหน้า"
+
+msgid "This is what changes"
+msgstr "สิ่งที่จะเปลี่ยน"
+
+msgid "Use it"
+msgstr "ใช้แบบนี้"
+
+msgid "Buttons of the windows"
+msgstr "ปุ่มของหน้าต่าง"
+
+msgid "On the other side"
+msgstr "ย้ายไปอีกด้าน"
+
+msgid "windows macos gnome i3 sway layout switch from"
+msgstr "วินโดวส์ แมค ย้ายจาก แบบเดิม"
+
+msgid "No button"
+msgstr "ไม่ใช้ปุ่ม"

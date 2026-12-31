@@ -6,6 +6,7 @@ use plumora_look::words::to_say;
 
 use crate::here::{Asked, Here};
 use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, is_usual, keys_of, shown, take_away, taken};
+use crate::pages::hands;
 use crate::rows::{amount, card, one_of_said, row};
 
 const OWN: &str = to_say("Your own");
@@ -17,6 +18,7 @@ const OF_SYSTEM: &str = to_say("System");
 
 pub const FINDS: &[&str] = &[
     to_say("Shortcuts"),
+    hands::HAND,
     PROGRAM,
     COMMAND,
     WINDOWS[0].name,
@@ -58,6 +60,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         let text = here.fill("{keys} did something else before: {name}", &[("keys", &shown(&keys)), ("name", &name)]);
         here.note(ui, &text);
         ui.space(8.0);
+    }
+    if here.computer.keys.is_none() {
+        ui.keyed(hands::HAND, |ui| hands::draw(ui, here));
     }
     let heading = here.say(OWN);
     here.heading(ui, &heading);

@@ -2832,3 +2832,327 @@ msgstr "ابدأ"
 
 msgid "Skip all"
 msgstr "تخطي الكل"
+
+msgid "Look"
+msgstr "المظهر"
+
+msgid "Titles of windows"
+msgstr "عناوين النوافذ"
+
+msgid "A double click"
+msgstr "النقر المزدوج"
+
+msgid "The middle button"
+msgstr "الزر الأوسط"
+
+msgid "The right button"
+msgstr "الزر الأيمن"
+
+msgid "The wheel rolls the window up and down"
+msgstr "العجلة تطوي النافذة وتبسطها"
+
+msgid "Where the buttons are"
+msgstr "مكان الأزرار"
+
+msgid "A button to minimize"
+msgstr "زر للتصغير"
+
+msgid "A button to maximize"
+msgstr "زر للتكبير"
+
+msgid "As high as the screen"
+msgstr "بارتفاع الشاشة"
+
+msgid "Show only the title"
+msgstr "إظهار العنوان فقط"
+
+msgid "Behind the others"
+msgstr "خلف النوافذ الأخرى"
+
+msgid "Where lines end"
+msgstr "حسب اللغة"
+
+msgid "Left"
+msgstr "اليسار"
+
+msgid "Right"
+msgstr "اليمين"
+
+msgid "title bar titlebar maximize shade"
+msgstr "شريط العنوان تكبير طي"
+
+msgid "title bar titlebar"
+msgstr "شريط العنوان"
+
+msgid "shade title bar"
+msgstr "طي شريط العنوان"
+
+msgid "title bar left right close"
+msgstr "شريط العنوان يسار يمين إغلاق"
+
+msgid "title bar buttons minimize maximize"
+msgstr "شريط العنوان أزرار تصغير تكبير"
+
+msgid "New windows open"
+msgstr "تفتح النوافذ الجديدة"
+
+msgid "In the middle"
+msgstr "في الوسط"
+
+msgid "Where there is room"
+msgstr "حيث يوجد مكان"
+
+msgid "At the pointer"
+msgstr "عند المؤشر"
+
+msgid "placement position center"
+msgstr "موضع وسط"
+
+msgid "How many there are"
+msgstr "العدد"
+
+msgid "Names of the workspaces"
+msgstr "أسماء مساحات العمل"
+
+msgid "Name of workspace {number}"
+msgstr "اسم مساحة العمل {number}"
+
+msgid "virtual desktops rename"
+msgstr "أسطح مكتب افتراضية إعادة تسمية"
+
+msgid "Workspaces come and go by themselves"
+msgstr "مساحات العمل تأتي وتذهب تلقائيًا"
+
+msgid "There is always an empty one at the end"
+msgstr "توجد دائمًا واحدة فارغة في النهاية"
+
+msgid "virtual desktops dynamic automatic"
+msgstr "أسطح مكتب افتراضية تلقائي"
+
+msgid "Hold a button and move to scroll"
+msgstr "اضغط زرًا وحرّك للتمرير"
+
+msgid "Press it once in place of holding it"
+msgstr "اضغطه مرة بدل إبقائه مضغوطًا"
+
+msgid "Hide it when nobody moves it"
+msgstr "أخفِه عندما لا يحرّكه أحد"
+
+msgid "More for the touchpad"
+msgstr "المزيد للوحة اللمس"
+
+msgid "Scroll with"
+msgstr "التمرير باستخدام"
+
+msgid "The right button when you press it down"
+msgstr "الزر الأيمن عند الضغط لأسفل"
+
+msgid "Two fingers are"
+msgstr "إصبعان هما"
+
+msgid "Lift the finger while you drag"
+msgstr "ارفع الإصبع أثناء السحب"
+
+msgid "Drag without a tap"
+msgstr "السحب دون نقر"
+
+msgid "Switch the touchpad off"
+msgstr "إيقاف لوحة اللمس"
+
+msgid "Swipes with three fingers"
+msgstr "المسح بثلاث أصابع"
+
+msgid "Swipes with four fingers"
+msgstr "المسح بأربع أصابع"
+
+msgid "Pen"
+msgstr "القلم"
+
+msgid "Pen: {name}"
+msgstr "القلم: {name}"
+
+msgid "The back button"
+msgstr "زر الرجوع"
+
+msgid "The forward button"
+msgstr "زر التقدّم"
+
+msgid "Two fingers are the middle button"
+msgstr "إصبعان هما الزر الأوسط"
+
+msgid "While there is a mouse"
+msgstr "عند وجود فأرة"
+
+msgid "As usual"
+msgstr "كالمعتاد"
+
+msgid "Two fingers"
+msgstr "إصبعان"
+
+msgid "Three fingers"
+msgstr "ثلاث أصابع"
+
+msgid "Four fingers"
+msgstr "أربع أصابع"
+
+msgid "The corner at the right"
+msgstr "الزاوية اليمنى"
+
+msgid "One finger at the edge"
+msgstr "إصبع واحد عند الحافة"
+
+msgid "For a moment"
+msgstr "للحظة"
+
+msgid "Until the next tap"
+msgstr "حتى النقرة التالية"
+
+msgid "Up"
+msgstr "إلى الأعلى"
+
+msgid "Down"
+msgstr "إلى الأسفل"
+
+msgid "These fingers drag, so they do nothing else."
+msgstr "هذه الأصابع تسحب، لذلك لا تفعل شيئًا آخر."
+
+msgid "Close the overview"
+msgstr "إغلاق النظرة العامة"
+
+msgid "Windows side by side"
+msgstr "النوافذ جنبًا إلى جنب"
+
+msgid "All screens"
+msgstr "كل الشاشات"
+
+msgid "Writes on"
+msgstr "يكتب على"
+
+msgid "All of it"
+msgstr "كلها"
+
+msgid "The middle"
+msgstr "الوسط"
+
+msgid "Used part of the tablet"
+msgstr "الجزء المستخدم من اللوح"
+
+msgid "Usual"
+msgstr "معتاد"
+
+msgid "A light hand"
+msgstr "يد خفيفة"
+
+msgid "A heavy hand"
+msgstr "يد ثقيلة"
+
+msgid "How hard you press"
+msgstr "قوة الضغط"
+
+msgid "The tablet lies the other way around"
+msgstr "اللوح مقلوب"
+
+msgid "{keys} puts the windows of a workspace side by side, and once more in another way."
+msgstr "{keys} يضع نوافذ مساحة العمل جنبًا إلى جنب، ومرة أخرى بطريقة أخرى."
+
+msgid "Tap it quickly"
+msgstr "انقره بسرعة"
+
+msgid "Five taps of Shift switch that on and off"
+msgstr "خمس نقرات على Shift تشغّل ذلك وتوقفه"
+
+msgid "How fast the numbers move it"
+msgstr "سرعة تحريك المؤشر بالأرقام"
+
+msgid "Another width for a window side by side"
+msgstr "عرض آخر لنافذة مرتبة"
+
+msgid "Let a window go free from the others"
+msgstr "تحرير نافذة من الأخريات"
+
+msgid "Show the whole window again"
+msgstr "إظهار النافذة كاملة من جديد"
+
+msgid "mouse keys numpad"
+msgstr "مفاتيح الفأرة لوحة الأرقام"
+
+msgid "cursor pointer idle"
+msgstr "مؤشر إخفاء خمول"
+
+msgid "trackball trackpoint wheel"
+msgstr "كرة التتبع عجلة"
+
+msgid "acceleration touchpad"
+msgstr "تسارع لوحة اللمس"
+
+msgid "edge scrolling touchpad"
+msgstr "تمرير الحافة لوحة اللمس"
+
+msgid "click areas clickfinger touchpad middle"
+msgstr "نقر مناطق لوحة اللمس الأوسط"
+
+msgid "drag lock touchpad"
+msgstr "قفل السحب لوحة اللمس"
+
+msgid "three finger drag touchpad"
+msgstr "سحب بثلاث أصابع لوحة اللمس"
+
+msgid "disable touchpad external mouse"
+msgstr "تعطيل لوحة اللمس فأرة خارجية"
+
+msgid "gestures touchpad"
+msgstr "إيماءات لوحة اللمس"
+
+msgid "stylus drawing tablet wacom"
+msgstr "قلم لوح رسم"
+
+msgid "Hands that know another desktop"
+msgstr "يدان تعرفان سطح مكتب آخر"
+
+msgid "Keys and bars as in"
+msgstr "المفاتيح والأشرطة كما في"
+
+msgid "My own"
+msgstr "خاص بي"
+
+msgid "For arranging windows"
+msgstr "لترتيب النوافذ"
+
+msgid "One bar at the bottom, and the usual keys"
+msgstr "شريط واحد في الأسفل، والمفاتيح المعتادة"
+
+msgid "One bar with the programs in its middle"
+msgstr "شريط واحد والبرامج في وسطه"
+
+msgid "A bar at the top, the programs at the bottom"
+msgstr "شريط في الأعلى والبرامج في الأسفل"
+
+msgid "A thin bar at the top, and Super shows all windows"
+msgstr "شريط رفيع في الأعلى، وSuper يُظهر كل النوافذ"
+
+msgid "A thin bar with the workspaces, and keys as in i3 and Sway"
+msgstr "شريط رفيع لمساحات العمل، ومفاتيح كما في i3 وSway"
+
+msgid "Not what you wanted?"
+msgstr "ليس ما أردت؟"
+
+msgid "Back to what it was before"
+msgstr "العودة إلى ما كان عليه"
+
+msgid "This is what changes"
+msgstr "هذا ما سيتغير"
+
+msgid "Use it"
+msgstr "استخدامه"
+
+msgid "Buttons of the windows"
+msgstr "أزرار النوافذ"
+
+msgid "On the other side"
+msgstr "على الجانب الآخر"
+
+msgid "windows macos gnome i3 sway layout switch from"
+msgstr "ويندوز ماك تخطيط الانتقال من"
+
+msgid "No button"
+msgstr "دون زر"
