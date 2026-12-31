@@ -1,7 +1,7 @@
 //! The window manager: starting it, waiting for it, and passing on that the session is to end.
 
 use std::ffi::OsStr;
-use std::io::{self, Read};
+use std::io;
 use std::os::fd::OwnedFd;
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -11,30 +11,16 @@ use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
-use plumora_base::complain;
-use plumora_base::place_of;
-use plumora_settings::{Settings, tell_manager};
+use plumora_base::manager::{ALL, CANNOT_DRAW, Places};
+use plumora_base::{complain, place_of};
+use plumora_settings::{Settings, spoken, tell_manager};
 
-use crate::{language, own_place};
-
-/// The second one needs no 3D, and has no blur.
-const ALL: [&str; 2] = ["luminus", "luminus-plain"];
-/// How a window manager ends that cannot draw on this computer.
-const CANNOT_DRAW: i32 = 3;
+use crate::own_place;
 
 pub struct WindowManager {
     child: Child,
     end: Arc<Mutex<End>>,
     places: Places,
-}
-
-/// Where programs find the window manager.
-#[derive(Debug, PartialEq)]
-pub struct Places {
-    /// For `WAYLAND_DISPLAY`.
-    pub wayland: String,
-    /// For `DISPLAY`, if programs for X11 can be shown.
-    pub x11: Option<String>,
 }
 
 /// Starts it and waits until programs may come to it. Those of the desktop come through `door`.
@@ -49,7 +35,7 @@ pub fn start(door: &OwnedFd) -> Result<WindowManager, String> {
         let mut child = begin(name, door)?;
         end.lock().unwrap_or_else(PoisonError::into_inner).belongs_to(&child)?;
         let output = child.stdout.take().expect("it was asked for");
-        if let Some(places) = read(output) {
+        if let Some(places) = Places::read(output) {
             return Ok(WindowManager { child, end, places });
         }
         // One that cannot draw ends by itself, and any other one is of no use.
@@ -69,7 +55,7 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
     let said = |error| format!("cannot start {}: {error}", program.display());
     // Without a file for it, it takes its own.
     let settings = Settings::place().map_err(io::Error::other).and_then(|place| Settings::load(&place));
-    let language = settings.as_ref().map(language::of).unwrap_or_default();
+    let language = settings.as_ref().map(spoken).unwrap_or_default();
     let config = settings.and_then(|settings| tell_manager(&settings));
     let config =
         config.map_err(|error| complain!("plumora-session: the settings of the windows do not count: {error}"));
@@ -134,47 +120,5 @@ impl End {
 fn pass_on(mut signals: Signals, end: &Mutex<End>) {
     for _ in signals.forever() {
         end.lock().unwrap_or_else(PoisonError::into_inner).ask();
-    }
-}
-
-/// Reads the two lines with the places. They are not there if the program ends before.
-fn read(mut output: impl Read) -> Option<Places> {
-    let mut lines = String::new();
-    output.read_to_string(&mut lines).ok()?;
-    let (wayland, x11) = lines.strip_suffix('\n')?.split_once('\n')?;
-    let plain = |sign: char| sign.is_ascii_alphanumeric() || sign == '-' || sign == '_';
-    if wayland.is_empty() || !wayland.chars().all(plain) {
-        return None;
-    }
-    let x11 = match x11.strip_prefix(':') {
-        Some(number) if !number.is_empty() && number.chars().all(|sign| sign.is_ascii_digit()) => Some(x11.to_string()),
-        None if x11.is_empty() => None,
-        _ => return None,
-    };
-    Some(Places { wayland: wayland.to_string(), x11 })
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{Places, read};
-
-    #[test]
-    fn the_places_are_two_plain_lines() {
-        let places = |x11: Option<&str>| Some(Places { wayland: "wayland-1".to_string(), x11: x11.map(String::from) });
-        assert_eq!(read(&b"wayland-1\n:12\n"[..]), places(Some(":12")));
-        assert_eq!(read(&b"wayland-1\n\n"[..]), places(None));
-        for wrong in [
-            "",
-            "\n",
-            "\n\n",
-            "wayland-1\n",
-            "wayland-1\n:1",
-            "../other\n:1\n",
-            "one\ntwo\n",
-            "one\n:\n",
-            "one\n:1\n:2\n",
-        ] {
-            assert_eq!(read(wrong.as_bytes()), None, "{wrong:?}");
-        }
     }
 }

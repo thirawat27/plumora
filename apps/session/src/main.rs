@@ -5,7 +5,6 @@ mod asked;
 mod companions;
 mod door;
 mod kept;
-mod language;
 mod locker;
 mod own_place;
 mod surroundings;

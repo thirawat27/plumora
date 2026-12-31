@@ -122,6 +122,13 @@ fn text(settings: &Settings, own: &str) -> String {
     }
     text.push_str(own);
     text.push('\n');
+    text + &chosen_lines(settings)
+}
+
+/// How windows, keyboards, mice, the pointer and the screens are to be, for its file. The login screen has these alone:
+/// there is no desktop behind it that could do anything else.
+pub fn chosen_lines(settings: &Settings) -> String {
+    let mut text = String::new();
     let mut line = |name: &str, value: &str| {
         // Nothing that somebody chooses here can begin another line.
         let value: String = value.chars().filter(|sign| !sign.is_control()).collect();

@@ -6,6 +6,7 @@ mod buttons;
 mod canvas;
 pub mod corner;
 mod desktop;
+pub mod door;
 mod field;
 pub mod files;
 mod graphics;

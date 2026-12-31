@@ -4,6 +4,7 @@ mod always;
 mod bell;
 mod complaint;
 mod files;
+pub mod manager;
 mod programs;
 mod secret;
 mod shape;

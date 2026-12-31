@@ -5,10 +5,8 @@ use std::io::ErrorKind;
 use std::process::{Command, Stdio};
 
 use plumora_base::complain;
-use plumora_settings::{GUESTS, Settings};
-
-use crate::language;
-use crate::window_manager::Places;
+use plumora_base::manager::Places;
+use plumora_settings::{GUESTS, Settings, spoken};
 
 const NAMES: [&str; 4] = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
 /// Programs of Qt take the colors, the font and the icons of GTK then, and its window to choose files. Where that part of
@@ -22,7 +20,7 @@ pub fn of(places: &Places) -> Vec<(&'static str, String)> {
     let settings = Settings::place().ok().and_then(|place| Settings::load(&place).ok()).unwrap_or_default();
     let is_set = |name: &str| std::env::var_os(name).is_some_and(|is| !is.is_empty());
     let qt = (settings.get(&GUESTS) && !QT.iter().any(|name| is_set(name))).then(|| (QT[0], "gtk3".to_string()));
-    session.chain(language::of(&settings)).chain(qt).collect()
+    session.chain(spoken(&settings)).chain(qt).collect()
 }
 
 pub fn tell(surroundings: &[(&'static str, String)]) {
