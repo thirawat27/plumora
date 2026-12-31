@@ -150,6 +150,38 @@ impl Kind for Names {
     }
 }
 
+/// Lines such as `super+b = run firefox`, each with something on both sides.
+pub struct Lines;
+
+impl Kind for Lines {
+    type Is = Vec<(String, String)>;
+
+    fn usual(&self) -> Self::Is {
+        Vec::new()
+    }
+
+    fn read(&self, value: &Value) -> Option<Self::Is> {
+        let part = |text: &str| Some(text.trim().to_string()).filter(|it| !it.is_empty() && !it.contains(['\n', '\r']));
+        let line = |value: &Value| {
+            let (name, is) = value.as_str()?.split_once('=')?;
+            Some((part(name)?, part(is)?))
+        };
+        value.as_array()?.iter().map(line).collect()
+    }
+
+    fn write(&self, is: &Self::Is) -> Value {
+        is.iter().map(|(name, is)| format!("{name} = {is}")).collect::<toml_edit::Array>().into()
+    }
+
+    fn typed(&self, word: &str) -> Option<Self::Is> {
+        self.read(&word.parse().ok()?)
+    }
+
+    fn allowed(&self) -> String {
+        "a list of lines with a = in each, such as [\"one = two\"]".into()
+    }
+}
+
 /// One of some words, the usual one first. `T` is what they mean in the code.
 pub struct Choice<T: 'static>(pub &'static [(&'static str, T)]);
 

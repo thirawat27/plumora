@@ -53,6 +53,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `keyboard.repeat` | `25` | How often a held key comes again in a second, from 0 to 80 |
 | `keyboard.delay` | `600` | After how many milliseconds that begins, from 150 to 1500 |
 | `keyboard.numbers` | `false` | The keys at the right side write numbers after the login |
+| `keyboard.keys` | `[]` | Keys that do something else than usual, see [below](#keys-and-screens) |
+| `screens.all` | `[]` | The size, the scale and the place of screens, see [below](#keys-and-screens) |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |
@@ -73,6 +75,23 @@ The settings that begin with `windows`, `keyboard`, `mouse`, `touchpad` and `poi
 Lines of your own for it, such as keys and rules, go into `~/.config/luminus/luminus.conf`. What you have chosen here
 counts more than a line for the same thing there, and only what differs from the usual is told to it. From both comes the file
 that it reads, `$XDG_RUNTIME_DIR/plumora/luminus.conf`. Leave that alone, because it is written again after each change.
+
+## Keys and screens
+
+Both are lists of lines, in the words of the window manager. Its guide has [all actions for
+keys](https://github.com/thirawat27/luminus/blob/main/docs/keys.md), and [what a screen can
+be](https://github.com/thirawat27/luminus/blob/main/docs/screens.md).
+
+```toml
+[keyboard]
+keys = ["super+b = run firefox", "super+left = none"]
+
+[screens]
+all = ["eDP-1 = scale 1.5, place 0 0", "HDMI-A-1 = size 2560x1440, rate 144, place 1280 0"]
+```
+
+The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
+What you write into the file yourself has no such way back.
 
 ## What is kept elsewhere
 

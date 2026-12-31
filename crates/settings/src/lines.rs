@@ -68,6 +68,12 @@ fn text(settings: &Settings, own: &str) -> String {
         };
         line(&format!("corner {place}"), does);
     }
+    for (screen, is) in settings.get(&SCREENS) {
+        line(&format!("screen {screen}"), &is);
+    }
+    for (keys, does) in settings.get(&KEYS) {
+        line(&format!("key {keys}"), &does);
+    }
     let layouts = settings.get(&LAYOUTS);
     if !layouts.is_empty() {
         let parts: Vec<_> = layouts.iter().map(|name| name.split_once('(').unwrap_or((name, ""))).collect();
@@ -126,6 +132,8 @@ mod tests {
             ("keyboard.layouts", "us(dvorak), th"),
             ("keyboard.caps", "escape"),
             ("mouse.natural", "on"),
+            ("screens.all", r#"["DP-1 = scale 1.5"]"#),
+            ("keyboard.keys", r#"["super+b = run firefox --a=b"]"#),
             ("mouse.speed", "-30"),
             ("pointer.theme", "Ada\nend = rm"),
         ] {
@@ -143,6 +151,8 @@ mod tests {
                 "focus = pointer",
                 "focus raise = 0",
                 "corner top-left = show-desktop",
+                "screen DP-1 = scale 1.5",
+                "key super+b = run firefox --a=b",
                 "keyboard layout = us,th",
                 "keyboard variant = dvorak,",
                 "keyboard options = caps:escape",

@@ -90,7 +90,7 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 44] = [
+pub static ALL: [&dyn Named; 46] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -115,6 +115,8 @@ pub static ALL: [&dyn Named; 44] = [
     &TOP_RIGHT,
     &BOTTOM_LEFT,
     &BOTTOM_RIGHT,
+    &KEYS,
+    &SCREENS,
     &LAYOUTS,
     &CAPS,
     &REPEAT,

@@ -1,6 +1,6 @@
 //! The settings that the window manager follows: windows, keyboards, mice and the pointer.
 
-use crate::kinds::{Choice, Names, Number, Switch, Text};
+use crate::kinds::{Choice, Lines, Names, Number, Switch, Text};
 use crate::setting::Setting;
 
 /// The room around windows that share a screen, in points.
@@ -69,6 +69,12 @@ pub static DELAY: Setting<Number> =
 
 /// Whether the keys at the right side write numbers from the beginning.
 pub static NUMBERS: Setting<Switch> = Setting { name: "keyboard.numbers", kind: Switch(false) };
+
+/// Keys that do something else than usual, in the words of the window manager: `super+b = run firefox`.
+pub static KEYS: Setting<Lines> = Setting { name: "keyboard.keys", kind: Lines };
+
+/// How screens are used, in the words of the window manager: `HDMI-A-1 = scale 1.5, place 1280 0`.
+pub static SCREENS: Setting<Lines> = Setting { name: "screens.all", kind: Lines };
 
 const SPEED: Number = Number { usual: 0, least: -100, most: 100 };
 /// In percent.

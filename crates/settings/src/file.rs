@@ -73,6 +73,19 @@ impl Settings {
         value
     }
 
+    /// What somebody has chosen for the setting of this name, for [`put_back`](Self::put_back).
+    pub fn chosen(&self, name: &str) -> Option<Value> {
+        self.value(name).cloned()
+    }
+
+    /// As it was when this was [`chosen`](Self::chosen).
+    pub fn put_back(&mut self, name: &str, chosen: Option<Value>) {
+        match chosen {
+            Some(value) => self.put(name, value),
+            None => self.forget(name),
+        }
+    }
+
     /// Sets the one of this name to what somebody typed, and says what is wrong with it if it cannot be that.
     pub fn set_typed(&mut self, name: &str, word: &str) -> Result<(), String> {
         let setting = called(name).ok_or_else(|| format!("there is no setting {name}"))?;
