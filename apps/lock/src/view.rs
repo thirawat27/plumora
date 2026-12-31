@@ -12,6 +12,7 @@ use plumora_look::words::{Words, now};
 use plumora_look::{Desktop, Icon, button, hours, layout, panel, show_face};
 
 use crate::asked::{Asked, Stand};
+use crate::finger;
 
 /// So that white can be read on every wallpaper.
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.32);
@@ -102,6 +103,16 @@ fn notes(desktop: &Desktop, asked: &Asked) -> Vec<(String, bool)> {
     let mut notes = Vec::new();
     if !asked.told.is_empty() {
         notes.push((asked.told.clone(), false));
+    }
+    match asked.finger {
+        Some(finger::Stand::Waits) => notes.push((words.say("Or use your fingerprint.").to_string(), false)),
+        Some(finger::Stand::Wrong) => {
+            notes.push((words.say("That was not the right finger. Try again.").to_string(), true));
+        }
+        Some(finger::Stand::Over) => {
+            notes.push((words.say("Too many wrong fingers. Only the password is left.").to_string(), true));
+        }
+        None => {}
     }
     match &asked.stand {
         Stand::Wrong => notes.push((words.say("That was not right. Try again.").to_string(), true)),

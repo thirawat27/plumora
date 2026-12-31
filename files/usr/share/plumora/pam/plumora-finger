@@ -1,0 +1,4 @@
+# Whoever has locked the screens can lay a finger on the reader at any time, and not only in the first seconds.
+# plumora-lock uses it only where the login of this computer takes fingers, too.
+auth    required pam_fprintd.so max-tries=5 timeout=86400
+account required pam_permit.so

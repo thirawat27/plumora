@@ -3,6 +3,7 @@
 
 mod asked;
 mod checker;
+mod finger;
 mod hint;
 mod lock;
 mod pam;
@@ -25,7 +26,7 @@ fn main() -> ExitCode {
     }
     let words: Vec<String> = std::env::args().skip(1).collect();
     if words.first().is_some_and(|word| word == checker::CHECK) {
-        return checker::serve();
+        return checker::serve(words.get(1).is_some_and(|word| word == checker::FINGER));
     }
     let user = User::of(User::own_number()).ok_or("this user is not known");
     let ready = user.map_err(String::from).and_then(|user| pam::Pam::load().map(|_| user));

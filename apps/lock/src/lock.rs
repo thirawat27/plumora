@@ -16,12 +16,23 @@ use plumora_look::{Backdrop, Desktop, Program};
 
 use crate::asked::{Asked, Next, Stand};
 use crate::checker::{Checker, Word};
+use crate::finger::{self, Finger};
 use crate::hint;
+use crate::pam::takes_fingers;
 use crate::view::{self, Around, Does};
+
+/// So long the password waits for the reader.
+const LATE: Duration = Duration::from_secs(2);
 
 pub enum Event {
     /// Of the checker with this number.
     Says(u32, Word),
+    /// Of the checker that waits for a finger.
+    Finger(Word),
+    /// It is time to look for a reader again.
+    Look,
+    /// The reader had time enough to come first.
+    Late,
     /// Another screen shows the same.
     Typed,
 }
@@ -33,6 +44,7 @@ pub struct Lock {
     heard: Heard<Event>,
     asked: Asked,
     checker: Option<Checker>,
+    finger: Finger,
     /// Of the last checker. An older one may still say something.
     number: u32,
     since: Instant,
@@ -53,6 +65,7 @@ impl Lock {
             heard,
             asked: Asked::default(),
             checker: None,
+            finger: Finger::default(),
             number: 0,
             since: Instant::now(),
             is_locked: false,
@@ -67,10 +80,44 @@ impl Lock {
         self.asked.begin();
         self.number += 1;
         let (number, bell) = (self.number, self.bell.clone());
-        let checker = Checker::begin(move |word| {
+        let checker = Checker::begin(false, move |word| {
             bell.send(Event::Says(number, word));
         });
         self.checker = checker.map_err(|error| self.asked.stand = Stand::Broken(error.to_string())).ok();
+    }
+
+    /// For the password that is to be typed, if nobody has done it.
+    fn begin_first(&mut self) {
+        if self.number == 0 {
+            self.begin();
+        }
+    }
+
+    fn look_for_finger(&mut self) {
+        let bell = self.bell.clone();
+        self.finger.begin(move |word| {
+            bell.send(Event::Finger(word));
+        });
+    }
+
+    fn later(&self, time: Duration, event: Event) {
+        let bell = self.bell.clone();
+        std::thread::spawn(move || {
+            std::thread::sleep(time);
+            bell.send(event);
+        });
+    }
+
+    fn hear_finger(&mut self, word: Word, desktop: &mut Desktop) {
+        let next = self.finger.hear(word);
+        self.asked.finger = self.finger.stand;
+        // The reader is taken now, so that the other one does not wait for it, too.
+        self.begin_first();
+        match next {
+            finger::Next::Nothing => {}
+            finger::Next::Again(time) => self.later(time, Event::Look),
+            finger::Next::Unlock => self.unlock(desktop),
+        }
     }
 
     /// Somebody has typed all of it.
@@ -105,6 +152,7 @@ impl Lock {
 
     fn unlock(&mut self, desktop: &mut Desktop) {
         self.checker = None;
+        self.finger = Finger::default();
         hint::say(false);
         desktop.unlock();
     }
@@ -128,7 +176,12 @@ impl Program for Lock {
             complain!("plumora-lock: nobody hears that the screens are locked: {error}");
         }
         drop(hint::tell(true));
-        self.begin();
+        if takes_fingers() {
+            self.look_for_finger();
+            self.later(LATE, Event::Late);
+        } else {
+            self.begin();
+        }
     }
 
     fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
@@ -164,7 +217,22 @@ impl Program for Lock {
         let events = self.heard.take();
         let is_new = !events.is_empty();
         for event in events {
-            let Event::Says(number, word) = event else { continue };
+            let (number, word) = match event {
+                Event::Says(number, word) => (number, word),
+                Event::Finger(word) => {
+                    self.hear_finger(word, desktop);
+                    continue;
+                }
+                Event::Look => {
+                    self.look_for_finger();
+                    continue;
+                }
+                Event::Late => {
+                    self.begin_first();
+                    continue;
+                }
+                Event::Typed => continue,
+            };
             if number != self.number {
                 continue;
             }

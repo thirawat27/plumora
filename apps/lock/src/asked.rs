@@ -3,6 +3,7 @@
 use plumora_base::forget;
 
 use crate::checker::Word;
+use crate::finger;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Prompt {
@@ -42,6 +43,8 @@ pub struct Asked {
     pub typed: String,
     /// Such as what a reader of fingers wants.
     pub told: String,
+    /// What the reader waits for, where there is one.
+    pub finger: Option<finger::Stand>,
     /// The answer was given before PAM has asked for it, such as while it waits for a finger.
     pub is_given: bool,
 }
@@ -65,7 +68,7 @@ impl Asked {
                 }
                 Next::Nothing
             }
-            Word::Tells(text) => {
+            Word::Tells(text) | Word::Fails(text) => {
                 self.told = text;
                 Next::Nothing
             }

@@ -12,6 +12,8 @@ use crate::pam::{Line, Pam};
 
 /// The same program, as the one that asks PAM.
 pub const CHECK: &str = "check";
+/// And that asks for nothing but a finger.
+pub const FINGER: &str = "finger";
 /// A longer line is none of it.
 const LONGEST: u64 = 16 * 1024;
 
@@ -23,6 +25,8 @@ pub enum Word {
         is_secret: bool,
     },
     Tells(String),
+    /// Something was wrong, and it goes on.
+    Fails(String),
     /// Whether it was right. It is over with this.
     Is(bool),
     /// Nobody can say it, and this is why. It is over with this too.
@@ -30,12 +34,16 @@ pub enum Word {
 }
 
 /// For the process itself.
-pub fn serve() -> ExitCode {
+pub fn serve(is_finger: bool) -> ExitCode {
     let mut input = BufReader::new(io::stdin().lock());
     let is = User::of(User::own_number()).ok_or("this user is not known".to_string()).and_then(|user| {
         let mut talk = |line| match line {
             Line::Tells(text) => {
                 say(&Word::Tells(text));
+                None
+            }
+            Line::Fails(text) => {
+                say(&Word::Fails(text));
                 None
             }
             Line::Asks { text, is_secret } => {
@@ -49,7 +57,8 @@ pub fn serve() -> ExitCode {
                 Some(answer)
             }
         };
-        Pam::load()?.check(&user.login, &mut talk)
+        let pam = if is_finger { Pam::for_finger() } else { Pam::load() };
+        pam?.check(&user.login, &mut talk)
     });
     say(&is.map_or_else(Word::Broken, Word::Is));
     ExitCode::SUCCESS
@@ -69,9 +78,13 @@ pub struct Checker {
 
 impl Checker {
     /// `tell` gets what it says, in another thread, and always one [`Word::Is`] or [`Word::Broken`] at last.
-    pub fn begin(tell: impl Fn(Word) + Send + 'static) -> io::Result<Self> {
+    pub fn begin(is_finger: bool, tell: impl Fn(Word) + Send + 'static) -> io::Result<Self> {
         let mut command = Command::new(std::env::current_exe()?);
-        command.arg(CHECK).env_clear().envs(std::env::vars_os().filter(|(name, _)| name != "WAYLAND_SOCKET"));
+        command
+            .arg(CHECK)
+            .args(is_finger.then_some(FINGER))
+            .env_clear()
+            .envs(std::env::vars_os().filter(|(name, _)| name != "WAYLAND_SOCKET"));
         Self::with(&mut command, tell)
     }
 
@@ -120,6 +133,7 @@ fn listen(output: impl Read, tell: impl Fn(Word)) {
         tell(match word {
             Word::Asks { text, is_secret } => Word::Asks { text: clean(text.trim()), is_secret },
             Word::Tells(text) => Word::Tells(clean(text.trim())),
+            Word::Fails(text) => Word::Fails(clean(text.trim())),
             other => other,
         });
         if is_last {

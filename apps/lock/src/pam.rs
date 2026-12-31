@@ -3,12 +3,17 @@
 #![allow(unsafe_code)]
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
+use std::fs;
+use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
 use std::ptr::null_mut;
 
 /// The first of these that the computer has says what is asked for. The administrator can write the first one, and the
 /// others are there on every distribution with PAM.
 const SERVICES: [&str; 6] = ["plumora-lock", "login", "system-login", "system-auth", "password-auth", "common-auth"];
+/// Ours for fingers alone, and the module that knows them.
+const FINGER: &str = "plumora-finger";
+const FINGERS: &str = "pam_fprintd";
 const FOLDERS: [&str; 3] = ["/etc/pam.d", "/usr/lib/pam.d", "/usr/share/pam.d"];
 
 const SUCCESS: c_int = 0;
@@ -20,6 +25,7 @@ const REFRESH: c_int = 0x10;
 
 const ASKS_SECRET: c_int = 1;
 const ASKS: c_int = 2;
+const FAILS: c_int = 3;
 
 #[repr(C)]
 struct Message {
@@ -41,6 +47,8 @@ struct Conversation {
 }
 
 type Start = unsafe extern "C" fn(*const c_char, *const c_char, *const Conversation, *mut *mut c_void) -> c_int;
+type StartIn =
+    unsafe extern "C" fn(*const c_char, *const c_char, *const Conversation, *const c_char, *mut *mut c_void) -> c_int;
 type Does = unsafe extern "C" fn(*mut c_void, c_int) -> c_int;
 type Says = unsafe extern "C" fn(*mut c_void, c_int) -> *const c_char;
 
@@ -51,6 +59,8 @@ pub enum Line {
     Asks { text: String, is_secret: bool },
     /// Such as "Place your finger on the reader".
     Tells(String),
+    /// Such as that it was another finger.
+    Fails(String),
 }
 
 /// Whoever hears it gives an answer, or nothing to give up.
@@ -59,6 +69,8 @@ type Talk<'a> = &'a mut dyn FnMut(Line) -> Option<String>;
 pub struct Pam {
     service: &'static str,
     start: Start,
+    /// The folder with the service, where it is ours.
+    own: Option<(CString, StartIn)>,
     authenticate: Does,
     credentials: Does,
     end: Does,
@@ -68,8 +80,15 @@ pub struct Pam {
 impl Pam {
     /// It stays loaded as long as the process.
     pub fn load() -> Result<Self, String> {
-        let is_there = |name: &&&str| FOLDERS.iter().any(|folder| Path::new(folder).join(name).is_file());
-        let service = SERVICES.iter().find(is_there).ok_or("PAM is not set up on this computer")?;
+        Self::with(service().ok_or("PAM is not set up on this computer")?, None)
+    }
+
+    /// For nothing but a finger.
+    pub fn for_finger() -> Result<Self, String> {
+        Self::with(FINGER, Some(&plumora_base::prefix().join("share/plumora/pam")))
+    }
+
+    fn with(service: &'static str, own: Option<&Path>) -> Result<Self, String> {
         // SAFETY: the name ends with a zero, and nothing is called here but what libraries do as they are loaded.
         let library = unsafe { libc::dlopen(c"libpam.so.0".as_ptr(), libc::RTLD_NOW) };
         if library.is_null() {
@@ -80,9 +99,16 @@ impl Pam {
             let place = unsafe { libc::dlsym(library, name.as_ptr()) };
             if place.is_null() { Err(format!("libpam.so.0 has no {}", name.to_string_lossy())) } else { Ok(place) }
         };
+        let own = own.map(|folder| -> Result<_, String> {
+            let folder = CString::new(folder.as_os_str().as_bytes()).map_err(|error| error.to_string())?;
+            // SAFETY: this is the type that `pam_appl.h` has for this name.
+            Ok((folder, unsafe { std::mem::transmute::<*mut c_void, StartIn>(find(c"pam_start_confdir")?) }))
+        });
+        let own = own.transpose()?;
         // SAFETY: these are the types that `pam_appl.h` has for these names, the same since the first version.
         unsafe {
             Ok(Self {
+                own,
                 service,
                 start: std::mem::transmute::<*mut c_void, Start>(find(c"pam_start")?),
                 authenticate: std::mem::transmute::<*mut c_void, Does>(find(c"pam_authenticate")?),
@@ -102,7 +128,11 @@ impl Pam {
         // SAFETY: the words and the conversation live until `pam_end`, which comes before this returns, and so does
         // `talk`, to which its data points. Nothing uses the handle after it.
         unsafe {
-            let begun = (self.start)(service.as_ptr(), login.as_ptr(), &raw const conversation, &raw mut handle);
+            let (name, login, conversation) = (service.as_ptr(), login.as_ptr(), &raw const conversation);
+            let begun = match &self.own {
+                None => (self.start)(name, login, conversation, &raw mut handle),
+                Some((folder, start)) => start(name, login, conversation, folder.as_ptr(), &raw mut handle),
+            };
             if begun != SUCCESS {
                 return Err(format!("PAM does not begin: {begun}"));
             }
@@ -117,6 +147,32 @@ impl Pam {
             if BROKEN.contains(&done) { Err(why) } else { Ok(done == SUCCESS) }
         }
     }
+}
+
+fn service() -> Option<&'static str> {
+    let is_there = |name: &&&str| FOLDERS.iter().any(|folder| Path::new(folder).join(name).is_file());
+    SERVICES.iter().find(is_there).copied()
+}
+
+/// Whether somebody has set up this computer so that a finger is enough.
+pub fn takes_fingers() -> bool {
+    let read = |name: &str| FOLDERS.iter().find_map(|folder| fs::read_to_string(Path::new(folder).join(name)).ok());
+    service().is_some_and(|service| names_fingers(service, &read, 0))
+}
+
+/// A service can also have the lines of others.
+fn names_fingers(service: &str, read: &dyn Fn(&str) -> Option<String>, depth: u32) -> bool {
+    const DEEPEST: u32 = 8;
+    let Some(text) = read(service).filter(|_| depth < DEEPEST) else { return false };
+    text.lines().any(|line| {
+        let words: Vec<&str> = line.split('#').next().unwrap_or_default().split_whitespace().collect();
+        match *words.as_slice() {
+            ["@include", other] => names_fingers(other, read, depth + 1),
+            ["auth" | "-auth", "include" | "substack", other, ..] => names_fingers(other, read, depth + 1),
+            ["auth" | "-auth", ref rest @ ..] => rest.iter().any(|word| word.contains(FINGERS)),
+            _ => false,
+        }
+    })
 }
 
 /// What PAM calls. The answers have to be from `malloc`, because it frees them.
@@ -143,7 +199,7 @@ unsafe extern "C" fn hear(
             let text = text.to_string_lossy().into_owned();
             let is_secret = message.style == ASKS_SECRET;
             if !is_secret && message.style != ASKS {
-                talk(Line::Tells(text));
+                talk(if message.style == FAILS { Line::Fails(text) } else { Line::Tells(text) });
                 continue;
             }
             let answer = talk(Line::Asks { text, is_secret }).and_then(copied);
@@ -192,7 +248,9 @@ mod tests {
     use std::ffi::{CStr, CString};
     use std::ptr::null_mut;
 
-    use super::{ASKS, ASKS_SECRET, Conversation, Line, Message, NO_CONVERSATION, SUCCESS, Talk, erase, hear};
+    use super::{
+        ASKS, ASKS_SECRET, Conversation, Line, Message, NO_CONVERSATION, SUCCESS, Talk, erase, hear, names_fingers,
+    };
 
     /// Asks as PAM does, and says what it gets.
     fn asks(messages: &[(i32, &str)], mut talk: Talk) -> Result<Vec<Option<String>>, i32> {
@@ -229,13 +287,40 @@ mod tests {
             match line {
                 Line::Asks { is_secret: true, .. } => Some("รหัส 1".to_string()),
                 Line::Asks { .. } => Some(String::new()),
-                Line::Tells(_) => None,
+                Line::Tells(_) | Line::Fails(_) => None,
             }
         };
-        let said = asks(&[(4, "Hello"), (ASKS_SECRET, "Password: "), (ASKS, "Code: ")], &mut talk).unwrap();
-        assert_eq!(said, [None, Some("รหัส 1".into()), Some(String::new())]);
+        let said = asks(&[(4, "Hello"), (3, "No"), (ASKS_SECRET, "Password: "), (ASKS, "Code: ")], &mut talk).unwrap();
+        assert_eq!(said, [None, None, Some("รหัส 1".into()), Some(String::new())]);
         let asked = |text: &str, is_secret| Line::Asks { text: text.into(), is_secret };
-        assert_eq!(heard, [Line::Tells("Hello".into()), asked("Password: ", true), asked("Code: ", false)]);
+        let (told, failed) = (Line::Tells("Hello".into()), Line::Fails("No".into()));
+        assert_eq!(heard, [told, failed, asked("Password: ", true), asked("Code: ", false)]);
+    }
+
+    #[test]
+    fn fingers_count_where_the_login_takes_them() {
+        let is = |service: &str| {
+            names_fingers(
+                service,
+                &|name| {
+                    let text = match name {
+                        "debian" => "@include common-auth\n",
+                        "common-auth" => "auth [success=2 default=ignore] pam_fprintd.so max-tries=1 # x\n",
+                        "fedora" => "auth       substack     system-auth\n",
+                        "system-auth" => "auth required pam_env.so\nauth sufficient pam_fprintd.so\n",
+                        "without" => {
+                            "# auth pam_fprintd.so\nauth required pam_unix.so\nsession optional pam_fprintd.so\n"
+                        }
+                        "round" => "auth include round\n",
+                        _ => return None,
+                    };
+                    Some(text.to_string())
+                },
+                0,
+            )
+        };
+        assert!(is("debian") && is("fedora"));
+        assert!(!is("without") && !is("round") && !is("nothing"));
     }
 
     #[test]
