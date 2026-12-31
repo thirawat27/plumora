@@ -12,6 +12,7 @@ use wayland_client::protocol::wl_surface::WlSurface;
 use wayland_client::{Dispatch, QueueHandle, WEnum};
 use xkbcommon::xkb::{self, Keycode, Keymap, Keysym};
 
+use crate::combination::{Claim, Held, combination};
 use crate::layer::LayerId;
 
 /// A key by what it does in the layout of the person, and not by where it lies.
@@ -32,15 +33,6 @@ pub enum Key {
     End,
     PageUp,
     PageDown,
-}
-
-/// The keys that are held while others are pressed.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Held {
-    pub shift: bool,
-    pub ctrl: bool,
-    pub alt: bool,
-    pub logo: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -73,6 +65,10 @@ pub(crate) struct Keyboard {
     held: Option<(u32, Instant)>,
     /// The window manager was asked for the rest of its news, before the key comes again.
     is_asked: bool,
+    /// What was pressed last, with what was held.
+    last: Option<String>,
+    /// The window that gets all keys.
+    pub(crate) claim: Option<(LayerId, Claim)>,
 }
 
 struct Layout {
@@ -147,11 +143,17 @@ impl Keyboard {
                 if layout.comes_again(key) {
                     self.held = self.pace.map(|(wait, _)| (key, Instant::now() + wait));
                 }
+                self.last = combination(layout.held(), layout.plain(key));
                 layout.pressed(key)
             }
             _ => return None,
         };
         self.on.map(|id| (id, told))
+    }
+
+    /// Such as `super+shift+left`. Nothing for a key that only counts together with others.
+    pub(crate) fn last(&self) -> Option<&str> {
+        self.last.as_deref()
     }
 
     /// When the key that is held comes again.
@@ -202,6 +204,12 @@ impl Layout {
         // Together with these it is no text.
         let text = text.filter(|_| !held.ctrl && !held.alt && !held.logo);
         KeyEvent::Pressed { key: key_of(self.now.key_get_one_sym(code(key))), text }
+    }
+
+    /// What the key means in the first layout, without Shift. The window manager looks for it there as well.
+    fn plain(&self, key: u32) -> Keysym {
+        let signs = self.keys.key_get_syms_by_level(code(key), 0, 0);
+        signs.first().copied().unwrap_or(Keysym::NoSymbol)
     }
 
     fn held(&self) -> Held {

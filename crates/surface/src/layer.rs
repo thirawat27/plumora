@@ -147,6 +147,10 @@ impl Layers {
         }
     }
 
+    pub(crate) fn surface(&self, id: LayerId) -> Option<&WlSurface> {
+        self.all.get(&id).map(|shown| &shown.objects.surface)
+    }
+
     /// The layer or popup to which a surface belongs.
     pub(crate) fn of(&self, surface: &WlSurface) -> Option<LayerId> {
         self.all.iter().find(|(_, shown)| shown.objects.surface == *surface).map(|(id, _)| *id)

@@ -8,13 +8,13 @@ use alovira::input::Event as Input;
 use alovira::{Rect, Ui};
 use plumora_link::{Frame, State, Topic};
 use plumora_settings::{ACCENT, BLUR, DARK};
-use plumora_surface::{Area, Client, Deed, Event, Layer, LayerId, Look, OwnWindow, Screen, Side};
+use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow, Side};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
 use crate::inputs::{pointed, pressed, shape_of};
 use crate::theme::theme;
-use crate::window::{Names, Wanted, framed};
+use crate::window::{Names, Wanted, fitting, framed};
 
 /// What is on the screens, and how it looks.
 pub trait Program {
@@ -35,6 +35,14 @@ pub trait Program {
 
     /// Draws what is in it, in all of its area. At the end of its top lie its [buttons](crate::TITLE_BUTTONS).
     fn draw_window(&mut self, _: &mut Ui, _: &mut Desktop) {}
+
+    /// Whether somebody is to press the keys for something now. Then none of them does anything else.
+    fn wants_keys(&self) -> bool {
+        false
+    }
+
+    /// Those that were pressed, such as `super+shift+left`.
+    fn keys(&mut self, _: &str) {}
 
     /// How much larger everything on a layer is than usual.
     fn zoom(&self, _: &Layer, _: &Desktop) -> f32 {
@@ -130,6 +138,9 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         if !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
             stage.desktop.watch(Vec::new());
         }
+        if let Some(shown) = stage.all.iter().find(|shown| matches!(shown.of, Of::Window(_))) {
+            client.claim_keys(shown.id, program.wants_keys());
+        }
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         let due = due.chain(stage.desktop.due()).min();
@@ -141,17 +152,6 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.hear(&mut client, program);
     }
     Ok(())
-}
-
-/// Nobody knows on which screen it opens, so it has to fit on the smallest one, with its title and beside a bar.
-fn fitting(window: &OwnWindow, screens: &[Screen]) -> (u32, u32) {
-    const BESIDE: (u32, u32) = (24, 100);
-    let (mut size, least) = (window.size, window.least);
-    for (wide, high) in screens.iter().filter_map(|screen| screen.size) {
-        size.0 = size.0.min(wide.saturating_sub(BESIDE.0)).max(least.0);
-        size.1 = size.1.min(high.saturating_sub(BESIDE.1)).max(least.1);
-    }
-    size
 }
 
 struct Stage {
@@ -296,6 +296,13 @@ impl Stage {
             }
             Event::Key(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
+                    if program.wants_keys() && matches!(told, KeyEvent::Pressed { .. }) {
+                        if let Some(keys) = client.combination() {
+                            program.keys(keys);
+                        }
+                        self.all[place].stale = true;
+                        return;
+                    }
                     self.all[place].feed(pressed(told));
                 }
             }

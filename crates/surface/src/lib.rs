@@ -3,6 +3,7 @@
 
 mod captures;
 mod client;
+mod combination;
 mod desktop;
 mod error;
 mod frames;
@@ -23,9 +24,10 @@ mod windows;
 
 pub use captures::WindowPicture;
 pub use client::Client;
+pub use combination::Held;
 pub use error::Error;
 pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, FrameTab, Frames, TitlePicture};
-pub use keyboard::{Held, Key, KeyEvent};
+pub use keyboard::{Key, KeyEvent};
 pub use layer::{Depth, Edges, Layer, LayerId, Look, SHADOW};
 pub use monitors::{Mode, Monitor, monitors};
 pub use own::{Deed, OwnWindow};

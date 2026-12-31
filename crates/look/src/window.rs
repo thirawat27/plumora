@@ -1,7 +1,7 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
-use plumora_surface::{Deed, Edges, Look, SHADOW};
+use plumora_surface::{Deed, Edges, Look, OwnWindow, SHADOW, Screen};
 use plumora_words::Words;
 
 use crate::parts::{area, panel_of};
@@ -120,4 +120,15 @@ fn edges(ui: &mut Ui, ground: Rect) -> Option<Wanted> {
         }
     }
     wanted
+}
+
+/// Nobody knows on which screen it opens, so it has to fit on the smallest one, with its title and beside a bar.
+pub(crate) fn fitting(window: &OwnWindow, screens: &[Screen]) -> (u32, u32) {
+    const BESIDE: (u32, u32) = (24, 100);
+    let (mut size, least) = (window.size, window.least);
+    for (wide, high) in screens.iter().filter_map(|screen| screen.size) {
+        size.0 = size.0.min(wide.saturating_sub(BESIDE.0)).max(least.0);
+        size.1 = size.1.min(high.saturating_sub(BESIDE.1)).max(least.1);
+    }
+    size
 }

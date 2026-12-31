@@ -10,6 +10,7 @@ use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
 
 use crate::captures::{Captures, WindowPicture};
+use crate::combination::Claim;
 use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, Keyboard};
@@ -191,6 +192,23 @@ impl Client {
     /// Has to come before the picture is shown.
     pub fn ask_for_frame(&self, id: LayerId) {
         self.state.layers.ask_for_frame(id, &self.queue.handle());
+    }
+
+    /// As long as this is so, the window gets the keys of the window manager too.
+    pub fn claim_keys(&mut self, id: LayerId, is: bool) {
+        let State { globals, layers, keyboard, .. } = &mut self.state;
+        if keyboard.claim.as_ref().is_some_and(|(claimed, _)| *claimed == id) == is {
+            return;
+        }
+        let parts = globals.claims.as_ref().zip(layers.surface(id)).zip(self.seat.as_ref());
+        keyboard.claim = parts
+            .filter(|_| is)
+            .map(|((claims, surface), seat)| (id, Claim::new(claims, surface, seat, &self.queue.handle())));
+    }
+
+    /// The keys that were pressed last, such as `super+shift+left`. Nothing if they only count together with others.
+    pub fn combination(&self) -> Option<&str> {
+        self.state.keyboard.last()
     }
 
     /// Of the pointer, while it is on a layer of this program.
