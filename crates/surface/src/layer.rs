@@ -29,6 +29,17 @@ pub const SHADOW: u32 = 14;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct LayerId(u32);
 
+/// When a layer has the keyboard.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Keys {
+    #[default]
+    Never,
+    /// Somebody has clicked on it, and on nothing else since. It may also have been before this was chosen.
+    Clicked,
+    /// As long as it is there, and nothing else has it.
+    Always,
+}
+
 /// What a layer is in front of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Depth {
@@ -62,8 +73,15 @@ pub struct Layer {
     pub size: (u32, u32),
     /// How much windows leave free for it, from the edge on.
     pub keeps: i32,
-    /// It has the keyboard as long as it is there, and nothing else has it.
-    pub takes_keys: bool,
+    pub keys: Keys,
+}
+
+impl Layer {
+    /// Whether one can become the other while it is there. One that takes the keyboard by itself does so as it opens.
+    pub fn is_same(&self, other: &Self) -> bool {
+        self == other
+            || ![self.keys, other.keys].contains(&Keys::Always) && Self { keys: other.keys, ..self.clone() } == *other
+    }
 }
 
 /// What a layer is like for the window manager. It counts with the next picture.
@@ -83,8 +101,7 @@ struct Shown {
     /// In parts of 120, as Wayland tells it.
     scale: u32,
     look: Look,
-    /// It takes the keyboard by itself.
-    takes_keys: bool,
+    keys: Keys,
     /// The layer from which this popup takes the keyboard.
     keys_of: Option<LayerId>,
     /// Whether a window is as large as the screen, and its size without its shadow while it is not.
@@ -101,8 +118,12 @@ pub(crate) struct Layers {
 /// In how many parts Wayland divides a scale.
 const PARTS: u32 = 120;
 
-fn interest(takes_keys: bool) -> KeyboardInteractivity {
-    if takes_keys { KeyboardInteractivity::Exclusive } else { KeyboardInteractivity::None }
+fn interest(keys: Keys) -> KeyboardInteractivity {
+    match keys {
+        Keys::Never => KeyboardInteractivity::None,
+        Keys::Clicked => KeyboardInteractivity::OnDemand,
+        Keys::Always => KeyboardInteractivity::Exclusive,
+    }
 }
 
 impl Layers {
@@ -118,8 +139,8 @@ impl Layers {
     pub(crate) fn remove(&mut self, id: LayerId) {
         let gone = self.all.remove(&id).and_then(|shown| shown.keys_of);
         if let Some(layer) = gone.filter(|layer| self.popup_with_keys(*layer).is_none()) {
-            let takes_keys = self.all.get(&layer).is_some_and(|shown| shown.takes_keys);
-            self.ask_for_keys(layer, interest(takes_keys));
+            let keys = self.all.get(&layer).map(|shown| shown.keys).unwrap_or_default();
+            self.ask_for_keys(layer, interest(keys));
         }
     }
 
@@ -145,6 +166,16 @@ impl Layers {
     fn popup_with_keys(&self, layer: LayerId) -> Option<LayerId> {
         let popups = self.all.iter().filter(|(_, shown)| shown.keys_of == Some(layer));
         popups.map(|(id, _)| *id).max_by_key(|id| id.0)
+    }
+
+    pub(crate) fn set_keys(&mut self, id: LayerId, keys: Keys) {
+        if let Some(shown) = self.all.get_mut(&id) {
+            shown.keys = keys;
+            // A popup gives them back when it goes.
+            if self.popup_with_keys(id).is_none() {
+                self.ask_for_keys(id, interest(keys));
+            }
+        }
     }
 
     fn ask_for_keys(&self, layer: LayerId, how: KeyboardInteractivity) {
@@ -210,10 +241,10 @@ impl Layers {
         role.set_anchor(edges.into_iter().filter(|(is_at, _)| *is_at).map(|(_, edge)| edge).collect());
         role.set_size(layer.size.0, layer.size.1);
         role.set_exclusive_zone(layer.keeps);
-        role.set_keyboard_interactivity(interest(layer.takes_keys));
+        role.set_keyboard_interactivity(interest(layer.keys));
         self.add(id, connection, handle, globals, surface, Role::Layer(role));
         if let Some(shown) = self.all.get_mut(&id) {
-            shown.takes_keys = layer.takes_keys;
+            shown.keys = layer.keys;
         }
         id
     }
@@ -256,7 +287,7 @@ impl Layers {
             keys_of: None,
             fills: false,
             floats: None,
-            takes_keys: false,
+            keys: Keys::Never,
         };
         self.all.insert(id, shown);
     }

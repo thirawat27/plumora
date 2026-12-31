@@ -7,7 +7,7 @@ use alovira::input::Key;
 use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
 use plumora_base::complain;
-use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId};
+use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::{CALLS, Desktop, Program, button, layout, panel};
 
 use crate::asked::{Asked, Next, Stand};
@@ -129,7 +129,7 @@ impl Program for Asking {
             edges: Edges { top: true, bottom: true, left: true, right: true },
             size: (0, 0),
             keeps: 0,
-            takes_keys: chosen.is_none_or(|chosen| chosen == screen),
+            keys: if chosen.is_none_or(|chosen| chosen == screen) { Keys::Always } else { Keys::Never },
         };
         screens.into_iter().map(layer).collect()
     }
@@ -154,7 +154,7 @@ impl Program for Asking {
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
         ui.painter().fill(all, 0.0, DIM);
-        let Some(asked) = self.asked.as_mut().filter(|_| layer.takes_keys) else { return Look::default() };
+        let Some(asked) = self.asked.as_mut().filter(|_| layer.keys == Keys::Always) else { return Look::default() };
         let does = ui.ctx.input.take_key(Key::Escape).then_some(Does::Cancel);
         let wide = WIDE.min(all.width() - 16.0);
         let (left, top) = (all.center().x - 0.5 * wide, all.center().y - 0.5 * self.high);

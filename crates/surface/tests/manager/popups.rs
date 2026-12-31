@@ -3,7 +3,7 @@
 use std::time::{Duration, Instant};
 
 use crate::support::Manager;
-use plumora_surface::{Area, Client, Depth, Edges, Event, Layer, LayerId, Popup, Side};
+use plumora_surface::{Area, Client, Depth, Edges, Event, Keys, Layer, LayerId, Popup, Side};
 
 /// Hears events until one is about this layer or popup and is no pointer.
 fn wait_for(client: &mut Client, id: LayerId) -> Event {
@@ -31,7 +31,7 @@ fn a_popup_opens_and_moves_beside_a_layer() {
         edges,
         size: (0, 76),
         keeps: 66,
-        takes_keys: false,
+        keys: Keys::Never,
     });
     assert_eq!(wait_for(&mut client, layer), Event::Resized(layer));
     let around = Area::new(20, 10, 44, 56);

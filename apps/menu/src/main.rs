@@ -4,7 +4,6 @@ mod act;
 mod corner;
 mod disk;
 mod entries;
-mod field;
 mod files;
 mod found;
 mod grid;

@@ -15,8 +15,9 @@ use crate::combination::Claim;
 use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, Keyboard};
-use crate::layer::{Layer, LayerId, Layers, Look};
+use crate::layer::{Keys, Layer, LayerId, Layers, Look};
 use crate::own::{self, Deed, OwnWindow};
+use crate::passes;
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
 use crate::screens::{Screen, Screens};
@@ -60,6 +61,7 @@ impl Client {
             clipboard: Clipboard::default(),
             last: None,
             can_blur: false,
+            pass: None,
             events: Vec::new(),
         };
         for global in list.contents().clone_list() {
@@ -171,6 +173,24 @@ impl Client {
     /// Whether a window is as large as the screen, and has no shadow.
     pub fn fills(&self, id: LayerId) -> bool {
         self.state.layers.fills(id)
+    }
+
+    /// A word for another program, with which its window may come to the front after the last click. Nothing if the window
+    /// manager has none.
+    pub fn pass(&mut self) -> Option<String> {
+        let State { globals, pointer, pass, .. } = &mut self.state;
+        *pass = None;
+        let (passes, click) = globals.passes.as_ref().zip(self.seat.as_ref().zip(pointer.click))?;
+        let asked = passes::ask(passes, click, &self.queue.handle());
+        let answered = self.queue.roundtrip(&mut self.state);
+        asked.destroy();
+        answered.ok()?;
+        self.state.pass.take()
+    }
+
+    /// From now on a layer gets the keyboard like this.
+    pub fn set_keys(&mut self, id: LayerId, keys: Keys) {
+        self.state.layers.set_keys(id, keys);
     }
 
     /// The popups of a layer have to be closed before it, and whoever draws into it has to be gone. Otherwise the keyboard

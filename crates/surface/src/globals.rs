@@ -8,6 +8,7 @@ use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_manager_v1:
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1;
 use wayland_protocols::wp::keyboard_shortcuts_inhibit::zv1::client::zwp_keyboard_shortcuts_inhibit_manager_v1::ZwpKeyboardShortcutsInhibitManagerV1;
 use wayland_protocols::wp::viewporter::client::wp_viewporter::WpViewporter;
+use wayland_protocols::xdg::activation::v1::client::xdg_activation_v1::XdgActivationV1;
 use wayland_protocols::xdg::decoration::zv1::client::zxdg_decoration_manager_v1::ZxdgDecorationManagerV1;
 use wayland_protocols::xdg::shell::client::xdg_wm_base::XdgWmBase;
 use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_manager_v1::ZxdgOutputManagerV1;
@@ -30,6 +31,8 @@ pub(crate) struct Globals {
     pub(crate) effects: Option<ExtBackgroundEffectManagerV1>,
     /// Gives all keys to a window.
     pub(crate) claims: Option<ZwpKeyboardShortcutsInhibitManagerV1>,
+    /// Lets the window of another program come to the front.
+    pub(crate) passes: Option<XdgActivationV1>,
     pub(crate) shapes: Option<WpCursorShapeManagerV1>,
 }
 
@@ -45,6 +48,7 @@ impl Globals {
             + Dispatch<ZxdgOutputManagerV1, ()>
             + Dispatch<ExtBackgroundEffectManagerV1, ()>
             + Dispatch<ZwpKeyboardShortcutsInhibitManagerV1, ()>
+            + Dispatch<XdgActivationV1, ()>
             + Dispatch<WpCursorShapeManagerV1, ()>
             + 'static,
     {
@@ -61,6 +65,7 @@ impl Globals {
             sizes: list.bind(handle, 2..=3, ()).ok(),
             effects: list.bind(handle, 1..=1, ()).ok(),
             claims: list.bind(handle, 1..=1, ()).ok(),
+            passes: list.bind(handle, 1..=1, ()).ok(),
             shapes: list.bind(handle, 1..=1, ()).ok(),
         })
     }

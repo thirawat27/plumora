@@ -2,6 +2,7 @@
 
 mod canvas;
 mod desktop;
+mod field;
 mod graphics;
 mod inputs;
 mod installed;
@@ -18,10 +19,11 @@ mod window;
 
 pub use canvas::{Canvas, Image};
 pub use desktop::Desktop;
+pub use field::Field;
 pub use installed::{Programs, start};
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
 pub use parts::{button, panel};
-pub use pictures::{Icon, PROGRAM, Picture, show_cover, show_icon, show_picture, show_sign};
+pub use pictures::{Icon, PROGRAM, Picture, show_cover, show_face, show_icon, show_picture, show_sign};
 pub use plumora_link as link;
 pub use plumora_programs as programs;
 pub use plumora_settings as settings;

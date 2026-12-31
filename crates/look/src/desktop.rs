@@ -24,6 +24,8 @@ pub struct Desktop {
     pub windows: Vec<Window>,
     pub spaces: Vec<Space>,
     wishes: Vec<Asked>,
+    /// What the daemon hears together with a word that lets a window come to the front.
+    passed: Vec<Passed>,
     is_traced: bool,
     /// The windows that somebody sees small now, with the size in pixels.
     watched: Vec<(WindowId, (u32, u32))>,
@@ -39,6 +41,8 @@ pub(crate) struct Taken {
     /// When the next one may come, if it was not asked for yet.
     again: Option<Instant>,
 }
+
+type Passed = Box<dyn FnOnce(Option<String>) -> Act>;
 
 /// Between two pictures of a window. Seen small, nobody misses more of them.
 const REST: Duration = Duration::from_millis(80);
@@ -68,6 +72,7 @@ impl Desktop {
             windows: Vec::new(),
             spaces: Vec::new(),
             wishes: Vec::new(),
+            passed: Vec::new(),
             is_traced: false,
             watched: Vec::new(),
             is_other_watched: false,
@@ -116,6 +121,11 @@ impl Desktop {
         (states, is_other)
     }
 
+    /// Tells the daemon something after a click, with a word that lets the window of another program come to the front.
+    pub fn act_with_pass(&mut self, act: impl FnOnce(Option<String>) -> Act + 'static) {
+        self.passed.push(Box::new(act));
+    }
+
     pub fn wish(&mut self, window: WindowId, wish: Wish) {
         self.wishes.push(Asked::Window(window, wish));
     }
@@ -145,6 +155,10 @@ impl Desktop {
     }
 
     pub(crate) fn tell(&mut self, client: &mut Client) {
+        for act in std::mem::take(&mut self.passed) {
+            let act = act(client.pass());
+            self.act(act);
+        }
         if std::mem::take(&mut self.is_other_watched) {
             client.watch(&self.watched);
         }

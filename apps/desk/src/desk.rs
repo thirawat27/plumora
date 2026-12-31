@@ -8,7 +8,7 @@ use std::time::Duration;
 use alovira::{ImageId, Motion, Ui};
 use plumora_base::complain;
 use plumora_look::settings::{DARK, WALLPAPER};
-use plumora_look::surface::{Depth, Edges, Layer, Look, ScreenId};
+use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, ScreenId};
 use plumora_look::{Desktop, Program, words};
 
 use crate::night::Night;
@@ -49,7 +49,7 @@ impl Program for Desk {
             size: (0, 0),
             // It goes on below the bars.
             keeps: -1,
-            takes_keys: false,
+            keys: Keys::Never,
         };
         desktop.screens.iter().map(|screen| layer(screen.id)).collect()
     }

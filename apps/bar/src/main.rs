@@ -3,8 +3,10 @@
 mod away;
 mod badges;
 mod bars;
+mod card;
 mod clock;
 mod entries;
+mod notices;
 mod order;
 mod parts;
 mod programs;

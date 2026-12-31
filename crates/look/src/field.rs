@@ -1,4 +1,4 @@
-//! The field for the search. That of Alovira begins at the left in every language, and loses the number in front of a
+//! A field for one line of text. That of Alovira begins at the left in every language, and loses the number in front of a
 //! word that is read from the right, as in `5 كم`.
 
 use std::sync::Arc;
@@ -9,19 +9,22 @@ use alovira::context::Command;
 use alovira::input::Key;
 use alovira::text::TextLayout;
 use alovira::{Color, Corners, Cursor, Icon, Rect, Sense, TextStyle, Ui, Vec2, rect, vec2};
-use plumora_look::layout;
+
+use crate::text::layout;
 
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
-/// Longer texts find nothing.
-const LONGEST: usize = 200;
 /// How long the caret is there, and how long it is not.
 const BLINK: f64 = 0.55;
-/// Between the ends of the field and its text.
-const BEFORE: f32 = 38.0;
+/// Between the ends of the field and its text, with an icon and without one.
+const BEFORE: [f32; 2] = [38.0, 15.0];
 const AFTER: f32 = 36.0;
 
-#[derive(Debug, Default)]
-pub struct SearchField {
+#[derive(Debug)]
+pub struct Field {
+    /// At its start.
+    icon: Option<Icon>,
+    /// More letters are not taken.
+    longest: usize,
     text: String,
     /// The byte before which the caret stands.
     caret: usize,
@@ -68,7 +71,18 @@ impl Line {
     }
 }
 
-impl SearchField {
+impl Default for Field {
+    /// For a search. Longer texts find nothing.
+    fn default() -> Self {
+        Self::new(Some(Icon::Search), 200)
+    }
+}
+
+impl Field {
+    pub fn new(icon: Option<Icon>, longest: usize) -> Self {
+        Self { icon, longest, text: String::new(), caret: 0, is_chosen: false, typed: 0.0 }
+    }
+
     pub fn text(&self) -> &str {
         &self.text
     }
@@ -81,7 +95,7 @@ impl SearchField {
         if self.is_chosen {
             self.clear();
         }
-        let room = LONGEST.saturating_sub(self.text.chars().count());
+        let room = self.longest.saturating_sub(self.text.chars().count());
         let new: String = new.chars().filter(|sign| !sign.is_control()).take(room).collect();
         self.text.insert_str(self.caret, &new);
         self.caret += new.len();
@@ -117,7 +131,7 @@ impl SearchField {
         }
     }
 
-    /// The keys that the menu has left to it, and what was typed.
+    /// The keys that are left to it, and what was typed.
     fn follow(&mut self, ui: &mut Ui) -> bool {
         let command = ui.ctx.input.modifiers.command;
         let keys = ui.ctx.input.take_keys();
@@ -156,11 +170,11 @@ impl SearchField {
         if self.follow(ui) {
             self.typed = time;
         }
-        let id = ui.name("search");
+        let id = ui.name("field");
         let response = ui.interact(id, place, Sense::Click);
         ui.focusable(&response);
         ui.ctx.set_focus(Some(id));
-        // It opens the menu of what is marked, and gives the keys to no button.
+        // Whoever has the field hears of it, and it gives the keys to no button.
         ui.ctx.keep_tab(id);
         if response.hovered {
             ui.ctx.set_cursor(Cursor::Text);
@@ -179,12 +193,15 @@ impl SearchField {
         }
         let (fill, accent) = (ui.surface.fill(), ui.ctx.theme.accent);
         ui.painter().fill(place, Corners::Capsule, fill);
-        ui.painter().stroke(place.expand(1.0), Corners::Capsule, 2.0, accent.alpha(0.55));
+        let ring = accent.alpha(if ui.ctx.input.focused { 0.55 } else { 0.25 });
+        ui.painter().stroke(place.expand(1.0), Corners::Capsule, 2.0, ring);
         let quiet = ui.surface.secondary();
-        ui.painter().icon(vec2(from_start(23.0), place.center().y), 16.0, Icon::Search, quiet);
+        if let Some(icon) = self.icon {
+            ui.painter().icon(vec2(from_start(23.0), place.center().y), 16.0, icon, quiet);
+        }
 
         let line = Line::new(ui, &self.text);
-        let (one, other) = (from_start(BEFORE), from_start(place.width() - AFTER));
+        let (one, other) = (from_start(BEFORE[usize::from(self.icon.is_none())]), from_start(place.width() - AFTER));
         let inner = rect(one.min(other), place.min.y, (one - other).abs(), place.height());
         let (wide, caret) = (line.layout.size.x, line.x_of(self.caret));
         // Everything that fits begins at the start, and of a longer text one sees where the caret is.
@@ -224,10 +241,14 @@ impl SearchField {
             let ink = if dark { Color::BLACK } else { Color::WHITE };
             ui.painter().icon(cross.center(), 11.0, Icon::Close, ink);
         }
-        ui.describe(|| AccessNode::new(id, Role::SearchInput, place, hint).value(self.text.clone()));
+        let role = if self.icon == Some(Icon::Search) { Role::SearchInput } else { Role::TextInput };
+        ui.describe(|| AccessNode::new(id, role, place, hint).value(self.text.clone()));
     }
 
     fn show_caret(&self, ui: &mut Ui, middle: Vec2, time: f64) {
+        if !ui.ctx.input.focused {
+            return;
+        }
         let since = (time - self.typed).rem_euclid(2.0 * BLINK);
         if since < BLINK && !self.is_chosen {
             let accent = ui.ctx.theme.accent;
@@ -237,7 +258,7 @@ impl SearchField {
         ui.ctx.request_repaint_after(Duration::from_secs_f64(next.max(0.01)));
     }
 
-    /// So that the caret does not blink away while the menu opens.
+    /// So that the caret does not blink away while the field opens.
     pub fn begin(&mut self, time: f64) {
         self.typed = time;
     }
@@ -245,7 +266,7 @@ impl SearchField {
 
 /// Types without a screen, each thing in a picture of its own.
 #[cfg(test)]
-pub fn typed(ctx: &mut alovira::Context, field: &mut SearchField, events: Vec<alovira::input::Event>) {
+fn typed(ctx: &mut alovira::Context, field: &mut Field, events: Vec<alovira::input::Event>) {
     for event in events {
         ctx.run(alovira::context::Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [event], |ctx| {
             Ui::root(ctx, |ui| field.show(ui, rect(0.0, 0.0, 400.0, 38.0), "Search", false));
@@ -260,12 +281,12 @@ mod tests {
     use alovira::text::TextEngine;
     use alovira::{Context, Sense, Ui, rect, vec2};
 
-    use super::{LONGEST, SearchField, typed};
+    use super::{Field, typed};
 
     #[test]
     fn it_writes_what_is_typed() {
         let mut ctx = Context::new(TextEngine::new());
-        let mut field = SearchField::default();
+        let mut field = Field::default();
         let mut keys = |events: Vec<Event>| {
             typed(&mut ctx, &mut field, events);
             field.text().to_string()
@@ -279,7 +300,7 @@ mod tests {
         assert_eq!(keys(vec![command(true), Event::Key(Key::Backspace)]), "7 กิโ fire ");
         assert_eq!(keys(vec![Event::Key(Key::Char('a')), command(false), Event::Text("a".into())]), "a");
         assert_eq!(keys(vec![Event::Paste("b\nc".into())]), "abc");
-        assert_eq!(keys(vec![Event::Text("ก".repeat(1000))]).chars().count(), LONGEST);
+        assert_eq!(keys(vec![Event::Text("ก".repeat(1000))]).chars().count(), 200);
         field.clear();
         typed(&mut ctx, &mut field, vec![Event::Key(Key::Backspace), Event::Key(Key::Delete), Event::Key(Key::Left)]);
         assert_eq!(field.text(), "");
@@ -287,7 +308,7 @@ mod tests {
 
     #[test]
     fn it_keeps_the_keys() {
-        let (mut ctx, mut field, mut button) = (Context::new(TextEngine::new()), SearchField::default(), None);
+        let (mut ctx, mut field, mut button) = (Context::new(TextEngine::new()), Field::default(), None);
         let mut tabs = 0;
         for event in [Event::Text("a".into()), Event::Key(Key::Tab), Event::Key(Key::Tab)] {
             ctx.run(Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [event], |ctx| {

@@ -92,6 +92,8 @@ pub(crate) struct State {
     /// The number of the last click or key.
     pub(crate) last: Option<u32>,
     pub(crate) can_blur: bool,
+    /// The last word that lets a window come to the front.
+    pub(crate) pass: Option<String>,
     pub(crate) events: Vec<Event>,
 }
 

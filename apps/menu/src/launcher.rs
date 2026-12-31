@@ -9,14 +9,13 @@ use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::settings::BARS;
-use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId, Side, Window};
-use plumora_look::{Answer, Desktop, Menu, Popup, Program, panel};
+use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
+use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};
 
 use crate::act::{Does, act, choose, items, open_settings};
 use crate::corner::{bars, free, place};
 use crate::disk::{self, Disk};
 use crate::entries::{Entry, Shelf, What, of_part};
-use crate::field::SearchField;
 use crate::files::{File, Files};
 use crate::found::find;
 use crate::grid::{Grid, Way};
@@ -50,7 +49,7 @@ pub struct Launcher {
 struct Open {
     /// Empty where nobody knows it: then the window manager takes the one that is used.
     screen: String,
-    field: SearchField,
+    field: Field,
     part: Part,
     /// The keys are at the side, and not on the page.
     is_beside: bool,
@@ -127,7 +126,7 @@ impl Program for Launcher {
             edges: Edges { top: true, bottom: true, left: true, right: true },
             size: (0, 0),
             keeps: 0,
-            takes_keys: true,
+            keys: Keys::Always,
         }]
     }
 

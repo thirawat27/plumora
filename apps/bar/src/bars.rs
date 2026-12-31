@@ -7,10 +7,11 @@ use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
 use plumora_base::complain;
 use plumora_look::link::{Act, Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
-use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId, Wish};
+use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel, show_picture};
 
 use crate::away::{Away, goes};
+use crate::notices::{self, Notices};
 use crate::order::Order;
 use crate::parts::{Placed, arrange};
 use crate::programs::{self, DESKTOP, LOGO, OVERVIEW};
@@ -41,6 +42,7 @@ pub struct Bars {
     tips: Tips,
     order: Order,
     signs: Signs,
+    notices: Notices,
     /// Of a program or of a sign.
     menu: Option<Menu<Does>>,
     /// The program whose window somebody wants to see.
@@ -92,10 +94,10 @@ impl Program for Bars {
                 size: if bar.edge.is_upright() { (deep, 0) } else { (0, deep) },
                 // The shadow on the other side lies on the windows. A bar that goes away lies on them as a whole.
                 keeps: if bar.hides == Hides::Never { points(DEPTH + MARGIN).cast_signed() } else { 0 },
-                takes_keys: false,
+                keys: Keys::Never,
             }
         };
-        bars(desktop).into_iter().map(layer).collect()
+        bars(desktop).into_iter().map(layer).chain(self.notices.layer(desktop)).collect()
     }
 
     fn zoom(&self, layer: &Layer, desktop: &Desktop) -> f32 {
@@ -107,6 +109,11 @@ impl Program for Bars {
     }
 
     fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        if layer.name == notices::NAME {
+            let on = |(screen, bar): (&Screen, Bar)| (screen.id == layer.screen).then_some(bar);
+            let bars: Vec<Bar> = bars(desktop).into_iter().filter_map(on).collect();
+            return self.notices.draw(ui, desktop, &bars);
+        }
         // Its layer goes as soon as the window manager has heard it.
         let Some((screen, bar)) = bar_of(layer, desktop) else { return Look::default() };
         if let Some(program) = self.raised.take()
@@ -207,10 +214,11 @@ impl Program for Bars {
             Topic::Power,
             Topic::Raise,
             Topic::Menu,
+            Topic::Popups,
         ]
     }
 
-    fn hear(&mut self, state: State, _: &mut Desktop) {
+    fn hear(&mut self, state: State, desktop: &mut Desktop) {
         match state {
             State::Signs(signs) => self.signs.tray.hear_signs(signs),
             State::SignMenu(menu) => {
@@ -221,6 +229,7 @@ impl Program for Bars {
             State::Badges(badges) => self.signs.badges = badges,
             State::Raise(program) => self.raised = Some(program),
             State::Menu(screen) => self.start_on = screen,
+            State::Popups(popups) => self.notices.hear(popups, desktop),
             other => self.signs.status.hear(other),
         }
     }

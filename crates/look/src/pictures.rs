@@ -130,8 +130,23 @@ pub fn show_icon(ui: &mut Ui, place: Rect, icon: &Icon) {
     }
 }
 
-/// Whether there is something to see.
+/// The same with round corners, such as for the picture of a person. Whether it can be read.
+pub fn show_face(ui: &mut Ui, place: Rect, corners: f32, icon: &Icon) -> bool {
+    show_round(ui, place, corners, ("icon", icon), |size| pixels_of(icon, size))
+}
+
 fn show(ui: &mut Ui, place: Rect, name: impl std::hash::Hash, draw: impl Fn(u32) -> Option<Vec<u8>>) -> bool {
+    show_round(ui, place, 0.0, name, draw)
+}
+
+/// Whether there is something to see.
+fn show_round(
+    ui: &mut Ui,
+    place: Rect,
+    corners: f32,
+    name: impl std::hash::Hash,
+    draw: impl Fn(u32) -> Option<Vec<u8>>,
+) -> bool {
     let pixels = (place.width().min(place.height()) * ui.ctx.pixels_per_point()).round();
     if pixels < 1.0 {
         return true;
@@ -148,7 +163,7 @@ fn show(ui: &mut Ui, place: Rect, name: impl std::hash::Hash, draw: impl Fn(u32)
         }
     };
     if let Some(image) = image {
-        ui.painter().image(place, 0.0, image);
+        ui.painter().image(place, corners, image);
     }
     image.is_some()
 }

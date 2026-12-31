@@ -104,7 +104,7 @@ impl Stage {
     fn follow(&mut self, client: &mut Client, program: &impl Program) {
         let wanted = program.layers(&self.desktop);
         let stays = |shown: &Shown| match &shown.of {
-            Of::Layer(layer) => wanted.contains(layer),
+            Of::Layer(layer) => wanted.iter().any(|it| it.is_same(layer)),
             Of::Popup(popup) => wanted.contains(&popup.on),
             Of::Window(_) => true,
         };
@@ -114,7 +114,15 @@ impl Stage {
             client.close(id);
         }
         for layer in wanted {
-            if self.id_of(&layer).is_none() {
+            let known = self.all.iter_mut().find(|shown| matches!(&shown.of, Of::Layer(it) if it.is_same(&layer)));
+            if let Some(shown) = known {
+                if let Of::Layer(known) = &shown.of
+                    && known.keys != layer.keys
+                {
+                    client.set_keys(shown.id, layer.keys);
+                    shown.of = Of::Layer(layer);
+                }
+            } else {
                 let id = client.open(&layer);
                 // The layers come before the popup.
                 self.all.insert(0, Shown::new(Of::Layer(layer), id));
@@ -134,7 +142,10 @@ impl Stage {
     }
 
     fn id_of(&self, layer: &Layer) -> Option<LayerId> {
-        self.all.iter().find(|shown| matches!(&shown.of, Of::Layer(known) if known == layer)).map(|shown| shown.id)
+        self.all
+            .iter()
+            .find(|shown| matches!(&shown.of, Of::Layer(known) if known.is_same(layer)))
+            .map(|shown| shown.id)
     }
 
     /// Opens, moves or closes the popup as the program wants it.
