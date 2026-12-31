@@ -52,9 +52,12 @@ impl Hub {
         if inside.states.get(&topic) == Some(&state) {
             return;
         }
-        let text: Arc<str> = line(&Told::State(state.clone())).into();
+        // Some states are long, and often nobody follows them.
+        let mut text: Option<Arc<str>> = None;
+        for listener in inside.listeners.values().filter(|it| it.topics.contains(&topic)) {
+            listener.tell(text.get_or_insert_with(|| line(&Told::State(state.clone())).into()));
+        }
         inside.states.insert(topic, state);
-        inside.listeners.values().filter(|it| it.topics.contains(&topic)).for_each(|it| it.tell(&text));
     }
 
     /// Tells those who follow, and forgets it. Says whether there is anybody.

@@ -28,43 +28,7 @@ pub fn best(list: &Variant<'_>) -> Option<Pixels> {
         return None;
     }
     let turned = bytes.as_chunks::<4>().0.iter().flat_map(|&[clear, red, green, blue]| [red, green, blue, clear]);
-    Some(smaller(size, turned.collect()))
-}
-
-/// Every pixel becomes the middle of those that it stands for.
-fn smaller((wide, high): (u32, u32), bytes: Vec<u8>) -> Pixels {
-    let longest = wide.max(high);
-    if longest <= SIDE {
-        return Pixels { size: (wide, high), bytes };
-    }
-    let part = |long: u32| (long * SIDE / longest).max(1);
-    let (new_wide, new_high) = (part(wide), part(high));
-    let ends = |place: u32, new: u32, old: u32| {
-        let start = u64::from(place) * u64::from(old) / u64::from(new);
-        let end = (u64::from(place + 1) * u64::from(old)).div_ceil(u64::from(new));
-        start as usize..end as usize
-    };
-    let mut small = Vec::with_capacity(new_wide as usize * new_high as usize * 4);
-    for y in 0..new_high {
-        for x in 0..new_wide {
-            let (mut all, mut count) = ([0_u64; 4], 0);
-            for row in ends(y, new_high, high) {
-                for column in ends(x, new_wide, wide) {
-                    let at = (row * wide as usize + column) * 4;
-                    let clear = u64::from(bytes[at + 3]);
-                    for (sum, byte) in all.iter_mut().zip(&bytes[at..at + 3]) {
-                        *sum += u64::from(*byte) * clear;
-                    }
-                    all[3] += clear;
-                    count += 1;
-                }
-            }
-            // What is not seen has no part in the color.
-            small.extend([0, 1, 2].map(|color| (all[color] / all[3].max(1)) as u8));
-            small.push((all[3] / count.max(1)) as u8);
-        }
-    }
-    Pixels { size: (new_wide, new_high), bytes: small }
+    Some(Pixels { size, bytes: turned.collect() }.within(SIDE))
 }
 
 #[cfg(test)]

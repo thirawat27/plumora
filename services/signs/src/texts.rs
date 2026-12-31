@@ -4,33 +4,7 @@ use plumora_base::clean;
 
 /// Without marks such as `<b>`, in a few lines.
 pub fn plain(text: &str) -> String {
-    const LINES: usize = 6;
-    let mut rest: String = text.chars().take(4000).collect();
-    for end in ["<br>", "<br/>", "<br />", "</p>", "</tr>", "</div>"] {
-        rest = rest.replace(end, "\n");
-    }
-    let mut all = String::new();
-    let mut left = rest.as_str();
-    while let Some(start) = left.find('<') {
-        all.push_str(&left[..start]);
-        let mark = &left[start..];
-        let is_mark = mark[1..].starts_with(|sign: char| sign.is_ascii_alphabetic() || sign == '/' || sign == '!');
-        left = match mark.find('>').filter(|_| is_mark) {
-            Some(end) => &mark[end + 1..],
-            None => {
-                all.push('<');
-                &mark[1..]
-            }
-        };
-    }
-    all.push_str(left);
-    for (name, sign) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&apos;", "'"), ("&nbsp;", " ")] {
-        all = all.replace(name, sign);
-    }
-    // Last, or it would make new ones.
-    let all = all.replace("&amp;", "&");
-    let lines = all.lines().map(clean).filter(|line| !line.is_empty());
-    lines.take(LINES).collect::<Vec<_>>().join("\n")
+    plumora_base::plain(text, 6, 200)
 }
 
 /// `_Quit` is Quit, and `a__b` is `a_b`.
