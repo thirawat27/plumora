@@ -46,7 +46,7 @@ click() {
 }
 
 # A check that cannot run must not look like one that has passed.
-for program in busctl chvt find foot journalctl loginctl pgrep pkill runuser systemctl systemd-socket-activate wayland-info xterm; do
+for program in busctl chvt find foot journalctl loginctl pgrep pkill ps runuser systemctl systemd-socket-activate wayland-info xterm; do
     command -v $program > /dev/null || fail "the machine has no $program"
 done
 
@@ -172,12 +172,43 @@ on_screen wayland-info > /tmp/offers || fail "no program can come to it"
 step "look at the bar"
 until_so 5 pgrep -x plumora-bar || fail "there is no bar"
 sleep 4 # the first picture takes a while without a graphics card
-bar=$(pgrep -x plumora-bar)
 ask shot plain
-pkill -KILL -x plumora-bar
-until_so 5 sh -c 'pgrep -x plumora-bar | grep -vx "'"$bar"'"' || fail "the bar does not come back"
+
+step "change a setting with the command, and hear of it"
+on_screen plumora events > /tmp/events 2>&1 &
+sleep 0.5
+on_screen plumora setting look.dark on || fail "the command changes nothing"
+until_so 5 grep -qxF '{"event":"setting","name":"look.dark","value":true}' /tmp/events || fail "nobody hears of the change"
+sleep 2
+ask shot dark
+as_plum sed -i 's/^dark = true/dark = false/' /home/plum/.config/plumora/settings.toml
+until_so 5 grep -qF '"value":false}' /tmp/events || fail "nobody hears of the file"
+pkill -f "plumora events"
+on_screen plumora setting look.dark usual
+
+step "measure how long it takes to draw"
+on_screen plumora trace 6 > /tmp/trace 2>&1 &
+sleep 1
+for across in 60 300 150 300 60; do ask move $across 950; sleep 0.6; done
+wait $! || fail "it cannot be measured: $(cat /tmp/trace)"
+cat /tmp/trace
+grep -q "^plumora-bar" /tmp/trace || fail "the bar has not been measured"
+
+# Whatever crashes, the others go on, and it is back within two seconds.
+parts="luminus-plain plumora-frames plumora-bar plumora-daemon"
+pids() { for part in $parts; do [ "$part" = "$1" ] || pgrep -x "$part"; done; }
+for part in plumora-frames plumora-bar plumora-daemon; do
+    step "crash $part"
+    old=$(pgrep -x $part) || fail "$part is not there"
+    others=$(pids $part)
+    pkill -KILL -x $part
+    until_so 2 sh -c "pgrep -x $part | grep -vx '$old'" || fail "$part does not come back"
+    [ "$(pids $part)" = "$others" ] || fail "$part has taken others along"
+done
+until_so 5 on_screen plumora setting look.dark on || fail "the new daemon does not answer"
+on_screen plumora setting look.dark usual
 sleep 3
-! grep -q "left out" /tmp/session.log || fail "the bar or the titles do not stay"
+! grep -q "left out" /tmp/session.log || fail "a part of the desktop does not stay"
 
 step "look for the place where programs put their icons"
 watcher=org.kde.StatusNotifierWatcher
@@ -228,6 +259,20 @@ log_in luminus
 until_so 5 pgrep -x plumora-bar || fail "there is no bar"
 sleep 5
 ask shot effects
+
+# With nothing open: what each process has for itself, and its part of what it shares.
+step "measure the memory"
+until_so 60 sh -c '[ "$(ps -o etimes= -C luminus | tr -d " ")" -ge 45 ]' || fail "the window manager has gone"
+memory=0
+for process in $(pgrep -u plum); do
+    size=$(awk '/^Pss:/ { print $2 }' "/proc/$process/smaps_rollup" 2> /dev/null)
+    [ -n "$size" ] || continue
+    echo "$((size / 1024)) MB $(cat "/proc/$process/comm")"
+    memory=$((memory + size))
+done
+echo "memory of the desktop: $((memory / 1024)) MB"
+
+step "use programs again"
 use_programs effects
 log_out
 
