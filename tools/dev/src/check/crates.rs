@@ -6,9 +6,10 @@ use std::path::{Path, PathBuf};
 use toml::{Table, Value};
 
 /// The crates in `crates/`, each with those that it may use.
-const LAYERS: [(&str, &[&str]); 8] = [
+const LAYERS: [(&str, &[&str]); 9] = [
     ("base", &[]),
     ("bus", &["base"]),
+    ("search", &[]),
     ("words", &["base"]),
     ("settings", &["base", "words"]),
     ("link", &["base", "settings"]),

@@ -1,0 +1,10 @@
+[package]
+name = "plumora-search"
+description = "Finds what somebody means: words in any order, with a mistake, sums and units"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
