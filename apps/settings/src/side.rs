@@ -12,6 +12,8 @@ use crate::rows::around;
 const SEARCH: f32 = 36.0;
 const HIGH: f32 = 34.0;
 const HIGH_FOUND: f32 = 48.0;
+const HIGH_GROUP: f32 = 26.0;
+const BETWEEN: f32 = 2.0;
 const ICON: f32 = 22.0;
 const NAME: TextStyle = TextStyle::new(14.0).max_lines(1);
 const GROUP: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
@@ -19,6 +21,10 @@ const GROUP: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines
 #[derive(Default)]
 pub struct Side {
     wanted: String,
+    /// The list was drawn before, so that it can scroll.
+    is_drawn: bool,
+    /// The open page to which it has scrolled.
+    shown: Option<usize>,
 }
 
 /// Which page to open, and which row on it is looked for.
@@ -31,9 +37,21 @@ pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Cho
     around(ui, rect(place.x, place.y, wide, SEARCH));
     ui.add(TextField::new(hint, &mut side.wanted).search().width(wide));
     ui.space(4.0);
-    ui.spacing = 2.0;
+    ui.spacing = BETWEEN;
     let mut chosen = None;
-    Scroll::vertical().show(ui, |ui| {
+    let scroll = Scroll::vertical();
+    // It may have been opened from elsewhere.
+    if side.wanted.trim().is_empty() && side.shown != Some(open) {
+        if side.is_drawn {
+            side.shown = Some(open);
+            let (now, view) = (scroll.offset(ui), ui.available_height());
+            scroll.scroll_to(ui, vec2(now.x, seen(place_of(open), now.y, view)));
+        } else {
+            side.is_drawn = true;
+            ui.ctx.request_repaint();
+        }
+    }
+    scroll.show(ui, |ui| {
         if side.wanted.trim().is_empty() {
             chosen = all(ui, open, desktop);
             return;
@@ -53,6 +71,18 @@ pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Cho
     chosen
 }
 
+/// Where the entry of a page begins and ends in the list.
+fn place_of(page: usize) -> (f32, f32) {
+    let groups = 1 + PAGES[..=page].windows(2).filter(|two| two[0].group != two[1].group).count();
+    let top = groups as f32 * (HIGH_GROUP + BETWEEN) + page as f32 * (HIGH + BETWEEN);
+    (top, top + HIGH)
+}
+
+/// How far to scroll so that it is seen, with a bit of what is around it. No farther than needed.
+fn seen((top, bottom): (f32, f32), now: f32, view: f32) -> f32 {
+    now.max(bottom + HIGH - view).min((top - HIGH).max(0.0))
+}
+
 fn all(ui: &mut Ui, open: usize, desktop: &Desktop) -> Chosen {
     let mut chosen = None;
     let mut group = "";
@@ -70,7 +100,7 @@ fn all(ui: &mut Ui, open: usize, desktop: &Desktop) -> Chosen {
 
 fn line(ui: &mut Ui, text: &str, desktop: &Desktop) {
     let text = layout(ui, text, &GROUP, Some(ui.available_width() - 20.0));
-    let place = ui.allocate(vec2(ui.available_width(), 26.0));
+    let place = ui.allocate(vec2(ui.available_width(), HIGH_GROUP));
     let left = if desktop.words.is_from_right() { place.max.x - 10.0 - text.size.x } else { place.min.x + 10.0 };
     let ink = ui.surface.secondary();
     ui.painter().text(vec2(left, place.max.y - 4.0 - text.size.y), &text, ink);
@@ -107,4 +137,18 @@ fn entry(
         top += text.size.y;
     }
     response.clicked
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BETWEEN, HIGH, HIGH_GROUP, place_of, seen};
+
+    #[test]
+    fn the_open_page_is_seen_in_the_list() {
+        assert_eq!(place_of(0).0, HIGH_GROUP + BETWEEN);
+        // The fifth is the first of the next group.
+        assert_eq!(place_of(4).0, 2.0 * (HIGH_GROUP + BETWEEN) + 4.0 * (HIGH + BETWEEN));
+        assert_eq!((seen((100.0, 134.0), 0.0, 500.0), seen((100.0, 134.0), 300.0, 500.0)), (0.0, 66.0));
+        assert_eq!(seen((700.0, 734.0), 0.0, 500.0), 268.0);
+    }
 }
