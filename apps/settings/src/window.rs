@@ -47,7 +47,7 @@ impl Program for Control {
         &[Topic::Page, Topic::Network, Topic::Bluetooth, Topic::Sound, Topic::Power, Topic::Screen]
     }
 
-    fn hear(&mut self, state: State) {
+    fn hear(&mut self, state: State, _: &mut Desktop) {
         match state {
             State::Page(page) => {
                 self.page = called(&page).unwrap_or(self.page);

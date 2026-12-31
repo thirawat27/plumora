@@ -7,8 +7,8 @@ use plumora_surface::{Layer, Look, Side};
 
 use crate::parts::{button, panel};
 use crate::pictures::{Icon, show_icon};
-use crate::stage::Popup;
 use crate::text::layout;
+use crate::window::Popup;
 
 const TEXT: TextStyle = TextStyle::new(14.0).max_lines(1);
 const LEAST: f32 = 170.0;

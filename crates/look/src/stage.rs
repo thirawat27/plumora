@@ -3,18 +3,18 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
+use alovira::Ui;
 use alovira::context::Repaint;
 use alovira::input::Event as Input;
-use alovira::{Rect, Ui};
 use plumora_link::{Frame, State, Topic};
 use plumora_settings::{ACCENT, BLUR, CONTRAST, DARK, STILL};
-use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow, Side};
+use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
 use crate::inputs::{pointed, pressed, shape_of};
 use crate::theme::theme;
-use crate::window::{Names, Wanted, fitting, framed};
+use crate::window::{Names, Popup, Wanted, fitting, framed};
 
 /// What is on the screens, and how it looks.
 pub trait Program {
@@ -77,17 +77,6 @@ pub trait Program {
 
     /// Somebody wants the menu, or no longer. Only a program that follows the windows hears it.
     fn ask_for_menu(&mut self, _: &mut Desktop) {}
-}
-
-/// Something that opens beside a place on a layer.
-#[derive(Clone, Debug, PartialEq)]
-pub struct Popup {
-    pub on: Layer,
-    pub around: Rect,
-    pub side: Side,
-    pub size: (u32, u32),
-    /// A click beside it closes it. That only works right after a click.
-    pub takes_clicks: bool,
 }
 
 /// When a layer that could not be drawn is tried again.

@@ -9,7 +9,7 @@ use plumora_surface::{Layer, Look, Side, WindowId, Wish};
 use crate::desktop::Desktop;
 use crate::parts::{area, panel};
 use crate::previews::{self, Small};
-use crate::stage::Popup;
+use crate::window::Popup;
 
 /// So long the pointer rests on a button before its tip comes.
 const REST: Duration = Duration::from_millis(500);

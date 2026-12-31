@@ -27,11 +27,11 @@ pub use plumora_settings as settings;
 pub use plumora_surface as surface;
 pub use plumora_words as words;
 pub use previews::Small;
-pub use stage::{Popup, Program, run};
+pub use stage::{Program, run};
 pub use text::layout;
 pub use theme::{CALLS, GROUND, TitleColors, accent_colors, theme, title_colors};
 pub use tips::Tips;
-pub use window::TITLE_BUTTONS;
+pub use window::{Popup, TITLE_BUTTONS};
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.
 #[macro_export]

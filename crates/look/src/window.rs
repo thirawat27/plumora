@@ -1,11 +1,22 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
-use plumora_surface::{Deed, Edges, Look, OwnWindow, SHADOW, Screen};
+use plumora_surface::{Deed, Edges, Layer, Look, OwnWindow, SHADOW, Screen, Side};
 use plumora_words::Words;
 
 use crate::parts::{area, panel_of};
 use crate::theme::WINDOW;
+
+/// Something that opens beside a place on a layer.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Popup {
+    pub on: Layer,
+    pub around: Rect,
+    pub side: Side,
+    pub size: (u32, u32),
+    /// A click beside it closes it. That only works right after a click.
+    pub takes_clicks: bool,
+}
 
 const CORNERS: f32 = 16.0;
 /// So high is the part at the top by which it can be moved.
