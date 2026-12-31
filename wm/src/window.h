@@ -11,6 +11,7 @@
 #include "server.h"
 
 struct frame;
+struct tab;
 struct window;
 
 struct space;
@@ -25,7 +26,7 @@ struct home {
 
 // How a window lies among those that arrange themselves: see tile.h.
 struct tile {
-	struct wl_list link; // all windows that are shown, in the order of their places
+	struct wl_list link; // server.tiles, while it is shown
 	const struct space *space; // where it has this place
 	unsigned column; // the number of the one that it is in, while they are in a row
 	double width; // the part of the screen that its column takes, or 0 while nobody has said anything
@@ -83,6 +84,8 @@ struct window {
 	struct tile tile;
 	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
 	bool put_away; // to show the desktop
+	struct tab *tab; // or NULL while it shares its place with nobody: see tabs.h
+	bool covered; // by another one that has the same place
 	bool framed; // we draw its frame, not the program
 	bool resized; // by the pointer, right now
 	struct frame *frame; // or NULL
@@ -109,6 +112,10 @@ void window_answered(struct window *window, int width, int height, uint32_t numb
 void window_tell(struct window *window);
 // Whether the screen says where it is, and not the window itself.
 bool window_fills(const struct window *window);
+// Whether its workspace is seen, and it as well.
+bool window_is_drawn(const struct window *window);
+// Whether it has a title of ours.
+bool window_is_titled(const struct window *window);
 
 // What the frame takes around the window.
 struct margins {

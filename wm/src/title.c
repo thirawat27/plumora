@@ -1,6 +1,7 @@
 #include "title.h"
 
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <wlr/types/wlr_buffer.h>
@@ -12,6 +13,7 @@
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
+#include "tabs.h"
 #include "trust.h"
 #include "window.h"
 
@@ -38,12 +40,15 @@ struct title {
 	double scale; // how many of them a point has
 	int widths[PIECES];
 	struct place buttons[TITLE_BUTTONS], next_buttons[TITLE_BUTTONS];
+	struct place tabs[TABS_MOST], next_tabs[TABS_MOST];
 
 	// What the program knows.
 	char *told_title, *told_program;
+	char *told_tabs; // all of them in one text
 	uint32_t told_state, told_scale;
 	int told_width;
 	enum title_button told_button;
+	int told_tab;
 	bool told_down;
 };
 
@@ -105,6 +110,7 @@ static void clear_picture(struct title *title) {
 		wlr_scene_node_set_enabled(&title->pieces[piece]->node, false);
 	}
 	memset(title->buttons, 0, sizeof(title->buttons));
+	memset(title->tabs, 0, sizeof(title->tabs));
 }
 
 enum title_button title_button_at(const struct title *title, double x) {
@@ -124,17 +130,79 @@ enum title_button title_button_at(const struct title *title, double x) {
 	return TITLE_NONE;
 }
 
+int title_tab_at(const struct title *title, double x) {
+	const int width = title->window->box.width;
+	const double end = fmin(title->widths[PIECE_LEFT] + title->widths[PIECE_NAME], width - title->widths[PIECE_RIGHT]);
+	for (int tab = 0; tab < TABS_MOST && tab < tabs_count(title->window); tab++) {
+		const struct place *place = &title->tabs[tab];
+		if (x < end && x >= place->x && x < place->x + place->width) {
+			return tab + 1;
+		}
+	}
+	return 0;
+}
+
 // Telling the program
+
+// Nobody can read more of a name, and a message has only so much room. It ends with a whole letter of UTF-8.
+static int length_of(const char *text) {
+	const int most = 512;
+	int length = (int)strnlen(text, most);
+	while (length > most - 4 && ((unsigned char)text[length] & 0xc0) == 0x80) {
+		length--;
+	}
+	return length;
+}
 
 // Whether it was something else.
 static bool keep(char **told, const char *text) {
 	text = text != NULL ? text : "";
-	if (*told != NULL && strcmp(*told, text) == 0) {
+	const size_t length = (size_t)length_of(text);
+	if (*told != NULL && strlen(*told) == length && strncmp(*told, text, length) == 0) {
 		return false;
 	}
 	free(*told);
-	*told = strdup(text);
+	*told = strndup(text, length);
 	return *told != NULL;
+}
+
+// A line for each of two texts.
+static void write_tabs(FILE *file, const struct window *window) {
+	const struct window *other;
+	fprintf(file, "%d", tabs_number(window));
+	for (int number = 0; (other = tabs_window(window, number)) != NULL; number++) {
+		const char *name = other->kind->title(other), *program = other->kind->program(other);
+		name = name != NULL ? name : "";
+		program = program != NULL ? program : "";
+		fprintf(file, "\n%.*s\n%.*s", length_of(name), name, length_of(program), program);
+	}
+}
+
+static bool tell_tabs(struct title *title) {
+	const struct window *window = title->window, *other;
+	char *now = NULL, *name = NULL, *program = NULL;
+	size_t size;
+	FILE *file = open_memstream(&now, &size);
+	if (file == NULL) {
+		return false;
+	}
+	write_tabs(file, window);
+	if (fclose(file) != 0 || now == NULL || (title->told_tabs != NULL && strcmp(title->told_tabs, now) == 0)) {
+		free(now);
+		return false;
+	}
+	free(title->told_tabs);
+	title->told_tabs = now;
+	const int count = tabs_count(window);
+	plumora_frame_v1_send_tabs(title->resource, (uint32_t)count, count > 0 ? (uint32_t)tabs_number(window) + 1 : 0);
+	for (int number = 0; (other = tabs_window(window, number)) != NULL; number++) {
+		keep(&name, other->kind->title(other));
+		keep(&program, other->kind->program(other));
+		plumora_frame_v1_send_tab(title->resource, name != NULL ? name : "", program != NULL ? program : "");
+	}
+	free(name);
+	free(program);
+	return true;
 }
 
 static void tell(struct title *title) {
@@ -152,6 +220,7 @@ static void tell(struct title *title) {
 		plumora_frame_v1_send_program(resource, title->told_program);
 		news = true;
 	}
+	news = tell_tabs(title) || news;
 	uint32_t state = (window->active ? PLUMORA_FRAME_V1_STATE_ACTIVE : 0) |
 		(window->maximized ? PLUMORA_FRAME_V1_STATE_FILLED : 0);
 	if (state != title->told_state) {
@@ -174,14 +243,15 @@ static void tell(struct title *title) {
 	}
 }
 
-void title_point(struct title *title, enum title_button button, bool down) {
-	if (title->told_button == button && title->told_down == down) {
+void title_point(struct title *title, enum title_button button, int tab, bool down) {
+	if (title->told_button == button && title->told_tab == tab && title->told_down == down) {
 		return;
 	}
 	title->told_button = button;
+	title->told_tab = tab;
 	title->told_down = down;
 	if (title->resource != NULL) {
-		plumora_frame_v1_send_pointer(title->resource, button, down ? 1 : 0);
+		plumora_frame_v1_send_pointer(title->resource, button, down ? 1 : 0, (uint32_t)tab);
 		plumora_frame_v1_send_done(title->resource);
 	}
 }
@@ -199,6 +269,15 @@ static void set_button(struct wl_client *client, struct wl_resource *resource, u
 		wl_resource_post_error(resource, PLUMORA_FRAME_V1_ERROR_BAD_BUTTON, "there is no button %u", button);
 	} else if (title != NULL) {
 		title->next_buttons[button] = (struct place){x, width};
+	}
+}
+
+static void set_tab(struct wl_client *client, struct wl_resource *resource, uint32_t tab, int32_t x, int32_t width) {
+	struct title *title = wl_resource_get_user_data(resource);
+	if (tab == 0) {
+		wl_resource_post_error(resource, PLUMORA_FRAME_V1_ERROR_BAD_TAB, "the first tab is number 1");
+	} else if (title != NULL && tab <= TABS_MOST) {
+		title->next_tabs[tab - 1] = (struct place){x, width};
 	}
 }
 
@@ -222,6 +301,8 @@ static void show(struct wl_client *client, struct wl_resource *resource, struct 
 		title->scale = title->scale < highest ? title->scale : highest;
 		memcpy(title->buttons, title->next_buttons, sizeof(title->buttons));
 		memset(title->next_buttons, 0, sizeof(title->next_buttons));
+		memcpy(title->tabs, title->next_tabs, sizeof(title->tabs));
+		memset(title->next_tabs, 0, sizeof(title->next_tabs));
 		for (int piece = 0; piece < PIECES; piece++) {
 			wlr_scene_buffer_set_buffer(title->pieces[piece], buffer);
 		}
@@ -233,6 +314,7 @@ static void show(struct wl_client *client, struct wl_resource *resource, struct 
 static const struct plumora_frame_v1_interface title_impl = {
 	.destroy = destroy,
 	.set_button = set_button,
+	.set_tab = set_tab,
 	.show = show,
 };
 
@@ -259,12 +341,14 @@ static void ask_for(struct title *title) {
 	// This one knows nothing yet.
 	free(title->told_title);
 	free(title->told_program);
-	title->told_title = title->told_program = NULL;
+	free(title->told_tabs);
+	title->told_title = title->told_program = title->told_tabs = NULL;
 	title->told_state = UINT32_MAX;
 	title->told_scale = 0;
 	title->told_width = -1;
-	if (title->told_button != TITLE_NONE) {
-		plumora_frame_v1_send_pointer(title->resource, title->told_button, title->told_down ? 1 : 0);
+	if (title->told_button != TITLE_NONE || title->told_tab != 0) {
+		plumora_frame_v1_send_pointer(title->resource, title->told_button, title->told_down ? 1 : 0,
+			(uint32_t)title->told_tab);
 	}
 	tell(title);
 }
@@ -362,6 +446,7 @@ void title_destroy(struct title *title) {
 	wl_list_remove(&title->link);
 	free(title->told_title);
 	free(title->told_program);
+	free(title->told_tabs);
 	free(title);
 }
 

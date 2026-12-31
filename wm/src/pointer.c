@@ -19,10 +19,11 @@
 #include "desk.h"
 #include "frame.h"
 #include "layer.h"
+#include "rearrange.h"
 #include "scene.h"
 #include "server.h"
 #include "snap.h"
-#include "tile.h"
+#include "tabs.h"
 #include "window.h"
 #include "windows.h"
 
@@ -30,6 +31,7 @@ enum work {
 	WORK_NONE,
 	WORK_MOVE,
 	WORK_RESIZE,
+	WORK_TAB,
 };
 
 struct pointer {
@@ -174,10 +176,32 @@ static void work_on(struct pointer *pointer) {
 	window_place(window, window_within_limits(window, box, window->edges));
 }
 
+// A tab changes places with others along its title, and leaves them once it is far enough away.
+static void pull_tab(struct pointer *pointer) {
+	const double far = 24;
+	struct window *window = pointer->window;
+	const double x = pointer->cursor->x, y = pointer->cursor->y;
+	const struct wlr_box box = window_outside(window, window->box);
+	if (y > box.y - far && y < window->box.y + far && x > box.x - far && x < box.x + box.width + far) {
+		const struct window *other = frame_tab_at(window, x, y);
+		if (other != NULL && other != window) {
+			tabs_put(window, tabs_number(other));
+		}
+		return;
+	}
+	tabs_leave(window);
+	pointer->work = WORK_MOVE;
+	pointer->from = window->box;
+	window->carried = true;
+	work_on(pointer);
+}
+
 static void moved(struct pointer *pointer, uint32_t time) {
 	if (pointer->work == WORK_NONE) {
 		carry(pointer);
 		pass(pointer, time);
+	} else if (pointer->work == WORK_TAB) {
+		pull_tab(pointer);
 	} else {
 		work_on(pointer);
 	}
@@ -191,13 +215,13 @@ static void stop_work(struct pointer *pointer) {
 		// The last size is on its way, or still has to be sent.
 		window_place(window, window->wanted);
 		window_tell(window);
-		tiles_resized(window);
+		rearrange_resized(window);
 	} else if (pointer->work == WORK_MOVE) {
 		window->carried = false;
 		if (!snap_drop(window, pointer->cursor->x, pointer->cursor->y)) {
 			windows_settle(window);
 		}
-		tiles_let_go(window);
+		rearrange_let_go(window);
 	}
 	pointer->work = WORK_NONE;
 }
@@ -253,7 +277,7 @@ void pointer_let_go(struct window *window) {
 		snap_hide();
 		window->carried = false;
 		window->resized = false;
-		tiles_let_go(window);
+		rearrange_let_go(window);
 		pointer->window = NULL;
 		pointer->work = WORK_NONE;
 		pass(pointer, 0);
@@ -301,11 +325,18 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	} else if (super && button == BTN_RIGHT) {
 		pointer_resize_window(window, nearest_edges(pointer, &window->box));
 	} else if (below.surface == NULL) {
+		struct window *tab = frame_tab_at(window, pointer->cursor->x, pointer->cursor->y);
+		if (button == BTN_MIDDLE && tab != NULL) {
+			tab->kind->close(tab);
+		}
 		struct grip grip = button == BTN_LEFT ? frame_press(time) : (struct grip){0};
 		if (grip.kind == GRIP_MOVE) {
 			pointer_move_window(window);
 		} else if (grip.kind == GRIP_RESIZE) {
 			pointer_resize_window(window, grip.edges);
+		} else if (grip.kind == GRIP_TAB && grip.window != NULL) {
+			desk_use(server, grip.window);
+			start_work(grip.window, WORK_TAB, "default");
 		}
 	} else {
 		return false;

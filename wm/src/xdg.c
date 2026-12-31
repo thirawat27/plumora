@@ -78,7 +78,7 @@ static uint32_t tell(struct window *window) {
 	// It has neighbors on all sides, so it draws no shadow and no round corners there.
 	const uint32_t sides = WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT;
 	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 || window->tile.on ? sides : 0);
-	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && (!window->seen || window->tile.waits));
+	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && !window_is_drawn(window));
 	return wlr_xdg_toplevel_set_resizing(toplevel, window->resized);
 }
 

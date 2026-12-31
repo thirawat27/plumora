@@ -78,6 +78,8 @@ static void on_frame(void *data, struct plumora_frames_v1 *titles, struct plumor
 	for (uint32_t button = PLUMORA_FRAME_V1_BUTTON_HIDE; button <= PLUMORA_FRAME_V1_BUTTON_CLOSE; button++) {
 		plumora_frame_v1_set_button(frame, button, 60 + (int)button * 25, 25);
 	}
+	plumora_frame_v1_set_tab(frame, 1, 30, 25);
+	plumora_frame_v1_set_tab(frame, 2, 55, 25);
 	plumora_frame_v1_show(frame, buffer, 30, 50, 80);
 	wl_buffer_destroy(buffer);
 }
@@ -144,7 +146,7 @@ static void change_window(struct sheet *sheet) {
 static void press_shortcut(struct program *program) {
 	enum { SHIFT = 1, CTRL = 4, ALT = 8, SUPER = 64 };
 	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3,
-		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J};
+		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J, KEY_G, KEY_PAGEUP, KEY_PAGEDOWN};
 	if (any(3) == 0) {
 		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
 		return;
@@ -220,24 +222,10 @@ static long memory_at_rest(pid_t manager) {
 	return memory_of(manager);
 }
 
-int main(int count, char *words[]) {
-	CHECK(count == 2);
-	const char *seconds = getenv("PLUMORA_LONG"), *given = getenv("PLUMORA_SEED");
-	const double lasts = seconds != NULL ? atof(seconds) : 8, begin = now();
-	const unsigned seed = given != NULL ? (unsigned)atoi(given) : (unsigned)time(NULL);
-	fprintf(stderr, "PLUMORA_SEED=%u\n", seed);
-	srand(seed);
-	all.program = program_start(words[1]);
-	all.screens = 1;
-	const pid_t manager = all.program->manager;
-
-	// The renderer keeps what it needed for the most screens there have been.
-	for (; all.screens < MOST_SCREENS; all.screens++) {
-		CHECK(kill(manager, SIGUSR1) == 0);
-		program_settle(all.program);
-	}
-	// At rest it goes up and down by more than a small leak, so it is measured often. By the end not even the least of
-	// it may be far above the most that there was before the middle.
+// How much more it keeps by the end of so many seconds. At rest it goes up and down by more than a small leak, so it is
+// measured often, and by the end not even the least of it may be far above the most that there was before the middle.
+static long growth(pid_t manager, double lasts) {
+	const double begin = now();
 	long most = 0, least = LONG_MAX, steps = 0;
 	for (int part = 1; part <= PARTS; part++) {
 		while (now() - begin < lasts * part / PARTS) {
@@ -253,9 +241,29 @@ int main(int count, char *words[]) {
 			least = rest < least ? rest : least;
 		}
 	}
-	bool checked = is_checked(manager);
 	printf("%ld steps, %ld KiB more\n", steps, least - most);
-	CHECK(checked || least - most < MOST_GROWTH);
+	return least - most;
+}
+
+int main(int count, char *words[]) {
+	CHECK(count == 2);
+	const char *seconds = getenv("PLUMORA_LONG"), *given = getenv("PLUMORA_SEED");
+	const double lasts = seconds != NULL ? atof(seconds) : 8;
+	const unsigned seed = given != NULL ? (unsigned)atoi(given) : (unsigned)time(NULL);
+	fprintf(stderr, "PLUMORA_SEED=%u\n", seed);
+	srand(seed);
+	all.program = program_start(words[1]);
+	all.screens = 1;
+	const pid_t manager = all.program->manager;
+
+	// The renderer keeps what it needed for the most screens there have been.
+	for (; all.screens < MOST_SCREENS; all.screens++) {
+		CHECK(kill(manager, SIGUSR1) == 0);
+		program_settle(all.program);
+	}
+	// In a short time the renderer may still be on its way to what it always keeps. A leak goes on after that.
+	const bool grows = growth(manager, lasts) >= MOST_GROWTH && !is_checked(manager);
+	CHECK(!grows || growth(manager, lasts) < MOST_GROWTH);
 	program_end(all.program);
 	return EXIT_SUCCESS;
 }

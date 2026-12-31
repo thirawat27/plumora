@@ -1,9 +1,10 @@
 // Windows that arrange themselves, on each workspace in a way of its own: see enum way in place.h. Dialogs, windows of a
 // fixed size and those that are always in front stay free, and so does every window that somebody has let loose.
+// rearrange.h has what a person can do about it.
 #ifndef PLUMORA_TILE_H
 #define PLUMORA_TILE_H
 
-#include <stdint.h>
+#include <stdbool.h>
 
 struct server;
 struct window;
@@ -11,25 +12,17 @@ struct window;
 void tiles_start(struct server *server);
 void tiles_finish(struct server *server);
 
-// The workspace that was used last is arranged in the next way.
-void tiles_next_way(struct server *server, uint32_t value);
-// The window that is used is let loose, or takes its place again.
-void tiles_loosen(struct server *server, uint32_t value);
-// In a row the column that is used gets the next width, or the window joins the column on its left, or leaves it.
-void tiles_widen(struct server *server, uint32_t value);
-void tiles_join(struct server *server, uint32_t value);
+// Something has changed that all places depend on.
+void tiles_soon(void);
 
-// The next window in this direction, of enum wlr_edges, gets the keyboard.
-void tiles_look_toward(struct server *server, uint32_t direction);
-// An arranged window changes places with the next one there.
-void tiles_go_toward(struct window *window, uint32_t direction);
+// Columns of a row.
+bool tiles_share_column(const struct window *one, const struct window *other);
+// The part of the screen that its column has.
+double tiles_width(const struct window *window);
+// It gets a column for itself, where it is among all windows.
+void tiles_part(struct window *window);
 
-// The arranged window at this point that another one could change places with, or NULL.
-struct window *tiles_at(const struct window *window, double x, double y);
-void tiles_swap(struct window *window, struct window *other);
-// It is not held any more, and goes to its place.
-void tiles_let_go(struct window *window);
-// Its edges were moved, and the others get what is left.
-void tiles_resized(struct window *window);
+// The window stands behind this one: it would take the same place.
+void tiles_follow(struct window *window, struct window *front);
 
 #endif

@@ -43,11 +43,15 @@
     <description summary="the title of one window">
       The picture of a title has three pieces beside each other: one that stays at the left end of the window, the name
       of the window, and one that stays at the right end. When the window is too narrow the name loses its end.
+
+      Windows can share one place. Then the piece with the name has a tab for each of them. Every one of these windows has
+      a title of its own, but only that of the one in front is seen.
     </description>
 
     <enum name="error">
       <entry name="bad_picture" value="0" summary="the pieces have no size, or the buffer has none"/>
       <entry name="bad_button" value="1" summary="there is no such button"/>
+      <entry name="bad_tab" value="2" summary="there is no tab with the number 0"/>
     </enum>
 
     <enum name="button">
@@ -76,6 +80,16 @@
       <arg name="width" type="int"/>
     </request>
 
+    <request name="set_tab">
+      <description summary="where a tab is in the next picture">
+        Counted from the left end of the picture, in the piece with the name. The first tab has the number 1. One that is
+        not named before a picture is not in it.
+      </description>
+      <arg name="tab" type="uint"/>
+      <arg name="x" type="int"/>
+      <arg name="width" type="int"/>
+    </request>
+
     <request name="show">
       <description summary="shows a picture">
         The widths are those of the pieces, and together that of the picture, which is as high as a title. The buffer
@@ -96,6 +110,20 @@
       <arg name="program" type="string"/>
     </event>
 
+    <event name="tabs">
+      <description summary="the windows that share this place">
+        As many tab events follow, one for each window from the left to the right, also for this one. A window that shares
+        its place with nobody has 0 of them.
+      </description>
+      <arg name="count" type="uint"/>
+      <arg name="own" type="uint" summary="the number of the tab of this window, from 1 on, or 0"/>
+    </event>
+
+    <event name="tab">
+      <arg name="title" type="string"/>
+      <arg name="program" type="string"/>
+    </event>
+
     <event name="state">
       <arg name="state" type="uint" enum="state"/>
     </event>
@@ -111,9 +139,10 @@
     </event>
 
     <event name="pointer">
-      <description summary="the button below the pointer"/>
+      <description summary="the button or the tab below the pointer"/>
       <arg name="button" type="uint" enum="button"/>
       <arg name="down" type="uint" summary="1 while it is held down"/>
+      <arg name="tab" type="uint" summary="its number from 1 on, or 0"/>
     </event>
 
     <event name="done">

@@ -68,12 +68,14 @@ sources = files(
 	'src/pointer.c',
 	'src/popup.c',
 	'src/programs.c',
+	'src/rearrange.c',
 	'src/screen.c',
 	'src/shape.c',
 	'src/shortcut.c',
 	'src/snap.c',
 	'src/space.c',
 	'src/stage.c',
+	'src/tabs.c',
 	'src/tile.c',
 	'src/title.c',
 	'src/trial.c',
@@ -136,7 +138,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tile', 'titles', 'trust', 'windows', 'x11']
+foreach name : ['drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

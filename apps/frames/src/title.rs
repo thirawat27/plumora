@@ -32,13 +32,38 @@ const CLOSE: Color = Color::hex(0xE5484D);
 #[derive(Clone, Debug, PartialEq)]
 pub struct Title {
     pub name: String,
+    /// Of the name, or of all tabs together.
     pub name_width: u32,
+    pub tabs: Vec<Tab>,
+    pub own_tab: usize,
+    pub pointed_tab: Option<usize>,
     pub picture: Picture,
     pub active: bool,
     pub filled: bool,
     pub scale: f32,
     pub pointed: Option<(FrameButton, bool)>,
     pub lights: [f32; BUTTONS.len()],
+}
+
+/// One of the windows that share a place.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tab {
+    pub name: String,
+    pub picture: Picture,
+}
+
+/// A tab is never wider than this, and with more of them each one gets less.
+const TAB: u32 = 220;
+/// Between a tab and its picture, and between that and its name.
+const TAB_PADDING: f32 = 9.0;
+const TAB_ICON: f32 = 16.0;
+
+/// Beside the tabs there is always a place to hold the whole window.
+const HOLD: u32 = 36;
+
+/// How wide so many tabs are together, on a title as wide as this.
+pub fn tabs_width(count: usize, width: u32) -> u32 {
+    width.saturating_sub(PADDING + HOLD + RIGHT).min(TAB * u32::try_from(count).unwrap_or(u32::MAX))
 }
 
 pub fn style(dark: bool) -> FrameStyle {
@@ -60,9 +85,14 @@ pub fn lights(pointed: Option<(FrameButton, bool)>) -> [f32; BUTTONS.len()] {
 }
 
 impl Title {
+    /// The piece at the left end. Every tab has its own picture.
+    pub fn left(&self) -> u32 {
+        if self.tabs.is_empty() { LEFT } else { PADDING }
+    }
+
     /// Where the buttons can be hit. The gaps belong to them, and so does the end of the window.
     pub fn buttons(&self) -> [(FrameButton, Range<u32>); BUTTONS.len()] {
-        let begin = LEFT + self.name_width;
+        let begin = self.left() + self.name_width;
         let mut left = begin;
         BUTTONS.map(|button| {
             let end = if button == FrameButton::Close { begin + RIGHT } else { left + BUTTON + BETWEEN };
@@ -72,17 +102,55 @@ impl Title {
         })
     }
 
+    /// Where the tabs can be hit. All of them are as wide as each other.
+    pub fn tab_places(&self) -> Vec<Range<u32>> {
+        let count = u32::try_from(self.tabs.len()).unwrap_or(u32::MAX);
+        (0..count)
+            .map(|at| PADDING + self.name_width * at / count..PADDING + self.name_width * (at + 1) / count)
+            .collect()
+    }
+
+    fn show_tabs(&self, ui: &mut Ui, dark: bool) {
+        let colors = title_colors(dark);
+        let middle = HEIGHT as f32 / 2.0;
+        for (at, (tab, place)) in self.tabs.iter().zip(self.tab_places()).enumerate() {
+            let own = at == self.own_tab;
+            let place = rect(
+                place.start as f32,
+                middle - BUTTON_HEIGHT / 2.0,
+                place.len() as f32 - BETWEEN as f32,
+                BUTTON_HEIGHT,
+            );
+            let light = if own { 0.10 } else { 0.06 * f32::from(u8::from(self.pointed_tab == Some(at))) };
+            ui.painter().fill(place, ROUND, if dark { Color::WHITE } else { Color::BLACK }.fade(light));
+            let mut left = place.min.x + TAB_PADDING;
+            // A narrow one has only its picture, in its middle.
+            let narrow = place.width() < 3.0 * TAB_PADDING + 2.0 * TAB_ICON;
+            let icon = if narrow { place.center().x } else { left + TAB_ICON / 2.0 };
+            show_picture(ui, Rect::from_center_size(vec2(icon, middle), vec2(TAB_ICON, TAB_ICON)), tab.picture);
+            left += TAB_ICON + TAB_PADDING - 2.0;
+            if !narrow {
+                let name = ui.layout_text(&tab.name, &NAME, Some(place.max.x - TAB_PADDING - left));
+                let color = if own && self.active { colors.text } else { colors.quiet };
+                ui.painter().text(vec2(left, (middle - name.size.y / 2.0).round()), &name, color);
+            }
+        }
+    }
+
     pub fn show(&self, ui: &mut Ui, dark: bool) {
         let colors = title_colors(dark);
         let color = if self.active { colors.text } else { colors.quiet };
         let middle = HEIGHT as f32 / 2.0;
-        let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
-        show_picture(ui, Rect::from_center_size(icon, vec2(ICON, ICON)), self.picture);
+        if self.tabs.is_empty() {
+            let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
+            show_picture(ui, Rect::from_center_size(icon, vec2(ICON, ICON)), self.picture);
+            let name = ui.layout_text(&self.name, &NAME, Some(self.name_width as f32));
+            ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
+        } else {
+            self.show_tabs(ui, dark);
+        }
 
-        let name = ui.layout_text(&self.name, &NAME, Some(self.name_width as f32));
-        ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
-
-        let mut left = (LEFT + self.name_width) as f32;
+        let mut left = (self.left() + self.name_width) as f32;
         for (button, light) in BUTTONS.into_iter().zip(self.lights) {
             let place = rect(left, middle - BUTTON_HEIGHT / 2.0, BUTTON as f32, BUTTON_HEIGHT);
             let (ground, sign) = match button {
@@ -132,23 +200,37 @@ impl Title {
 
 #[cfg(test)]
 mod tests {
-    use super::{LEFT, RIGHT, Title, lights, style};
+    use super::{LEFT, PADDING, RIGHT, Tab, Title, lights, style, tabs_width};
     use crate::programs::picture_of;
     use plumora_look::surface::FrameButton;
 
-    #[test]
-    fn the_buttons_leave_no_gap() {
-        let title = Title {
+    fn title() -> Title {
+        Title {
             name: "name".to_string(),
             name_width: 50,
+            tabs: Vec::new(),
+            own_tab: 0,
+            pointed_tab: None,
             picture: picture_of(""),
             active: true,
             filled: false,
             scale: 1.0,
             pointed: None,
             lights: [0.0; 3],
-        };
-        let [hide, fill, close] = title.buttons().map(|(_, place)| place);
+        }
+    }
+
+    #[test]
+    fn tabs_share_the_room() {
+        let tab = Tab { name: "name".to_string(), picture: picture_of("") };
+        let title = Title { name_width: 100, tabs: vec![tab; 3], ..title() };
+        assert_eq!(title.tab_places(), [PADDING..41, 41..74, 74..PADDING + 100]);
+        assert_eq!((tabs_width(2, 1000), tabs_width(9, 1000), tabs_width(2, 50)), (440, 852, 0));
+    }
+
+    #[test]
+    fn the_buttons_leave_no_gap() {
+        let [hide, fill, close] = title().buttons().map(|(_, place)| place);
         assert_eq!((hide.start, close.end), (LEFT + 50, LEFT + 50 + RIGHT));
         assert_eq!((hide.end, fill.end), (fill.start, close.start));
     }

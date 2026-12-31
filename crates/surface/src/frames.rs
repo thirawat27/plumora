@@ -48,6 +48,19 @@ pub struct Frame {
     pub scale: f32,
     /// The button below the pointer, and whether it is held down.
     pub pointed: Option<(FrameButton, bool)>,
+    /// All windows that share its place, from the left to the right, or none.
+    pub tabs: Vec<FrameTab>,
+    /// Which one of them this window is.
+    pub own_tab: usize,
+    /// The tab below the pointer.
+    pub pointed_tab: Option<usize>,
+}
+
+/// A window that shares its place with others.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct FrameTab {
+    pub title: String,
+    pub program: String,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -86,6 +99,8 @@ pub struct TitlePicture<'a> {
     pub right: u32,
     /// Where the buttons are, in points from the left end of the picture.
     pub buttons: &'a [(FrameButton, Range<u32>)],
+    /// Where the tabs are in the piece with the name, counted in the same way.
+    pub tabs: &'a [Range<u32>],
 }
 
 #[derive(Debug, Default)]
@@ -143,6 +158,10 @@ impl Frames {
             let width = place.end.saturating_sub(place.start);
             known.object.set_button(button, place.start.cast_signed(), width.cast_signed());
         }
+        for (number, place) in (1..).zip(picture.tabs) {
+            let width = place.end.saturating_sub(place.start);
+            known.object.set_tab(number, place.start.cast_signed(), width.cast_signed());
+        }
         let points = |points: u32| points.cast_signed();
         known.object.show(&buffer, points(picture.left), points(picture.name), points(picture.right));
         buffer.destroy();
@@ -181,6 +200,9 @@ impl Dispatch<PlumoraFramesV1, ()> for State {
             width: 0,
             scale: 1.0,
             pointed: None,
+            tabs: Vec::new(),
+            own_tab: 0,
+            pointed_tab: None,
         };
         state.all.push(Known { id: FrameId(state.last), object, frame });
     }
@@ -209,7 +231,13 @@ impl Dispatch<PlumoraFrameV1, ()> for State {
             }
             plumora_frame_v1::Event::Width { width } => frame.width = u32::try_from(width).unwrap_or(0),
             plumora_frame_v1::Event::Scale { scale } => frame.scale = scale as f32 / 120.0,
-            plumora_frame_v1::Event::Pointer { button, down } => {
+            plumora_frame_v1::Event::Tabs { own, .. } => {
+                frame.tabs.clear();
+                frame.own_tab = own.saturating_sub(1) as usize;
+            }
+            plumora_frame_v1::Event::Tab { title, program } => frame.tabs.push(FrameTab { title, program }),
+            plumora_frame_v1::Event::Pointer { button, down, tab } => {
+                frame.pointed_tab = tab.checked_sub(1).map(|tab| tab as usize);
                 let button = match button {
                     WEnum::Value(plumora_frame_v1::Button::Hide) => Some(FrameButton::Hide),
                     WEnum::Value(plumora_frame_v1::Button::Fill) => Some(FrameButton::Fill),

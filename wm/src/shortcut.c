@@ -7,12 +7,13 @@
 
 #include "across.h"
 #include "desk.h"
+#include "rearrange.h"
 #include "screen.h"
 #include "server.h"
 #include "snap.h"
 #include "space.h"
 #include "stage.h"
-#include "tile.h"
+#include "tabs.h"
 #include "window.h"
 
 enum {
@@ -86,14 +87,19 @@ static const struct shortcut {
 	{SUPER, XKB_KEY_Right, snap, WLR_EDGE_RIGHT},
 	{SUPER, XKB_KEY_Up, snap, WLR_EDGE_TOP},
 	{SUPER, XKB_KEY_Down, snap, WLR_EDGE_BOTTOM},
-	{SUPER, XKB_KEY_t, tiles_next_way, 0},
-	{SUPER, XKB_KEY_f, tiles_loosen, 0},
-	{SUPER, XKB_KEY_w, tiles_widen, 0},
-	{SUPER, XKB_KEY_j, tiles_join, 0},
-	{ALT | SUPER, XKB_KEY_Left, tiles_look_toward, WLR_EDGE_LEFT},
-	{ALT | SUPER, XKB_KEY_Right, tiles_look_toward, WLR_EDGE_RIGHT},
-	{ALT | SUPER, XKB_KEY_Up, tiles_look_toward, WLR_EDGE_TOP},
-	{ALT | SUPER, XKB_KEY_Down, tiles_look_toward, WLR_EDGE_BOTTOM},
+	{SUPER, XKB_KEY_t, rearrange_next_way, 0},
+	{SUPER, XKB_KEY_f, rearrange_loosen, 0},
+	{SUPER, XKB_KEY_w, rearrange_widen, 0},
+	{SUPER, XKB_KEY_j, rearrange_join, 0},
+	{ALT | SUPER, XKB_KEY_Left, rearrange_look_toward, WLR_EDGE_LEFT},
+	{ALT | SUPER, XKB_KEY_Right, rearrange_look_toward, WLR_EDGE_RIGHT},
+	{ALT | SUPER, XKB_KEY_Up, rearrange_look_toward, WLR_EDGE_TOP},
+	{ALT | SUPER, XKB_KEY_Down, rearrange_look_toward, WLR_EDGE_BOTTOM},
+	{SUPER, XKB_KEY_g, tabs_change, 0},
+	{SUPER, XKB_KEY_Page_Down, tabs_go, 0},
+	{SUPER, XKB_KEY_Page_Up, tabs_go, 1},
+	{SHIFT | SUPER, XKB_KEY_Page_Down, tabs_carry, 0},
+	{SHIFT | SUPER, XKB_KEY_Page_Up, tabs_carry, 1},
 	{CTRL | SUPER, XKB_KEY_Left, space_go_left, 0},
 	{CTRL | SUPER, XKB_KEY_Right, space_go_right, 0},
 	{CTRL | SHIFT | SUPER, XKB_KEY_Left, space_take_left, 0},

@@ -26,6 +26,10 @@ void windows_snap(struct window *window, uint32_t side, struct wlr_output *outpu
 // Gives it a place among those that arrange themselves, or with NULL takes it away again. While somebody holds it, or it
 // fills the screen, it goes there afterwards.
 void windows_tile(struct window *window, const struct wlr_box *box);
+// It takes the same place as this one, and fills the screen in the same way.
+void windows_follow(struct window *window, const struct window *front);
+// Its frame has changed. Together with it the window takes this place, or the one that the screen gives it.
+void windows_fit(struct window *window, struct wlr_box outside);
 // Whether we draw its frame.
 void windows_set_framed(struct window *window, bool framed);
 

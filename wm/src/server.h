@@ -51,6 +51,7 @@ struct server {
 	struct wl_list screens_off;
 	struct wl_list keyboards; // struct keyboard.link
 	struct wl_list windows; // struct window.link, the one used last comes first
+	struct wl_list tiles; // struct window.tile.link, in the order of their places
 	struct wl_list layers; // struct layer.link
 
 	struct screen *screen; // the one that was used last, or NULL: see screens_used

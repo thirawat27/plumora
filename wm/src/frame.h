@@ -23,10 +23,14 @@ struct grip {
 		GRIP_NONE,
 		GRIP_MOVE,
 		GRIP_RESIZE,
+		GRIP_TAB,
 	} kind;
 	uint32_t edges;
+	struct window *window; // of the tab
 };
 struct grip frame_press(uint32_t time);
+// The window whose tab is here on the title of this one, or NULL.
+struct window *frame_tab_at(const struct window *window, double x, double y);
 // The window of which a button is held down, or NULL.
 struct window *frame_held(void);
 // The button does what it says if the pointer is still on it.

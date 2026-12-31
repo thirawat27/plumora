@@ -35,6 +35,8 @@ void title_update(struct title *title, int radius);
 
 // Counted from the left end of the window.
 enum title_button title_button_at(const struct title *title, double x);
-void title_point(struct title *title, enum title_button button, bool down);
+// The number of a tab from 1 on, or 0.
+int title_tab_at(const struct title *title, double x);
+void title_point(struct title *title, enum title_button button, int tab, bool down);
 
 #endif

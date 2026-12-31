@@ -10,6 +10,7 @@
 #include "effects.h"
 #include "scene.h"
 #include "server.h"
+#include "tabs.h"
 #include "title.h"
 #include "window.h"
 #include "windows.h"
@@ -47,6 +48,7 @@ struct spot {
 	struct frame *frame; // or NULL
 	uint32_t edges; // on the outside
 	enum title_button button;
+	int tab; // from 1 on, or 0
 	double x, y; // on the screen
 };
 
@@ -102,11 +104,11 @@ static void update_title(struct frame *frame, bool wanted, int radius) {
 
 static void update(struct frame *frame) {
 	const struct window *window = frame->window;
-	bool loose = window->framed && !window->maximized && !window->fullscreen;
+	bool loose = window_is_titled(window) && !window->maximized && !window->fullscreen;
 	const struct margins margins = window_margins(window);
 	bool titled = window->shown && margins.top > 0;
 	// While the window is fullscreen its title waits, so that it is there at once afterwards.
-	bool keeps_title = window->shown && window->framed && window->server->title_height > 0;
+	bool keeps_title = window->shown && window_is_titled(window) && window->server->title_height > 0;
 	struct wlr_box all = {-margins.left, -margins.top, window->box.width + margins.left + margins.right,
 		window->box.height + margins.top + margins.bottom};
 
@@ -173,14 +175,15 @@ static void show_pointed(void) {
 		// Another button does not react while one is held.
 		bool counts = hand.held.frame == NULL ||
 			(hand.held.frame == spot->frame && hand.held.button == spot->button);
-		title_point(spot->frame->title, counts ? spot->button : TITLE_NONE, counts && hand.held.frame != NULL);
+		title_point(spot->frame->title, counts ? spot->button : TITLE_NONE, counts ? spot->tab : 0,
+			counts && hand.held.frame != NULL);
 	}
 }
 
 const char *frame_point(struct window *window, double x, double y) {
 	struct frame *frame = window != NULL ? window->frame : NULL;
 	if (hand.pointed.frame != NULL && hand.pointed.frame != frame && hand.pointed.frame->title != NULL) {
-		title_point(hand.pointed.frame->title, TITLE_NONE, false);
+		title_point(hand.pointed.frame->title, TITLE_NONE, 0, false);
 	}
 	hand.pointed = (struct spot){.frame = frame, .x = x, .y = y};
 	if (frame == NULL) {
@@ -190,6 +193,7 @@ const char *frame_point(struct window *window, double x, double y) {
 	bool on_title = y >= window->box.y - window->server->title_height && y < window->box.y;
 	if (frame->title != NULL && hand.pointed.edges == 0 && on_title) {
 		hand.pointed.button = title_button_at(frame->title, x - window->box.x);
+		hand.pointed.tab = title_tab_at(frame->title, x - window->box.x);
 	}
 	show_pointed();
 	return hand.pointed.edges != 0 ? wlr_xcursor_get_resize_name(hand.pointed.edges) : "default";
@@ -211,6 +215,9 @@ struct grip frame_press(uint32_t time) {
 		return (struct grip){0};
 	}
 	struct window *window = spot.frame->window;
+	if (spot.tab != 0) {
+		return (struct grip){.kind = GRIP_TAB, .window = tabs_window(window, spot.tab - 1)};
+	}
 	bool same_place = fabs(spot.x - last.x) <= DOUBLE_CLICK_ROOM && fabs(spot.y - last.y) <= DOUBLE_CLICK_ROOM;
 	if (last.frame == spot.frame && same_place && since < DOUBLE_CLICK) {
 		windows_maximize(window, !window->maximized);
@@ -219,6 +226,15 @@ struct grip frame_press(uint32_t time) {
 	hand.clicked = spot;
 	hand.clicked_at = time;
 	return (struct grip){.kind = GRIP_MOVE};
+}
+
+struct window *frame_tab_at(const struct window *window, double x, double y) {
+	const bool on_title = y >= window->box.y - window->server->title_height && y < window->box.y;
+	if (window->frame == NULL || window->frame->title == NULL || !on_title) {
+		return NULL;
+	}
+	const int tab = title_tab_at(window->frame->title, x - window->box.x);
+	return tab != 0 ? tabs_window(window, tab - 1) : NULL;
 }
 
 struct window *frame_held(void) {

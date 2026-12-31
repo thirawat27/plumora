@@ -212,6 +212,41 @@ void windows_tile(struct window *window, const struct wlr_box *box) {
 	}
 }
 
+void windows_follow(struct window *window, const struct window *front) {
+	const bool news = window->maximized != front->maximized || window->side != front->side || window->tile.on != front->tile.on;
+	window->maximized = front->maximized;
+	window->side = front->side;
+	window->tile.on = front->tile.on;
+	window->tile.box = front->tile.box;
+	window->before = front->before;
+	window->on_top = front->on_top;
+	if (window->space != front->space) {
+		struct window *other;
+		desk_put(window, front->space);
+		wl_list_for_each(other, &window->server->windows, link) {
+			if (other->parent == window) {
+				desk_put(other, front->space);
+			}
+		}
+	}
+	window->home = front->home;
+	if (!window->fullscreen && !front->fullscreen && !wlr_box_equal(&window->wanted, &front->wanted)) {
+		window_place(window, front->wanted);
+	}
+	if (news) {
+		window_tell(window);
+	}
+}
+
+void windows_fit(struct window *window, struct wlr_box outside) {
+	if (window_fills(window)) {
+		fill(window, NULL);
+	} else {
+		window_place(window, window_inside(window, outside));
+	}
+	wl_signal_emit_mutable(&window->events.change, window);
+}
+
 void windows_set_framed(struct window *window, bool framed) {
 	if (window->framed == framed) {
 		return;

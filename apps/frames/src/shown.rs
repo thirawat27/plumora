@@ -3,9 +3,9 @@
 use std::time::Instant;
 
 use plumora_look::Canvas;
-use plumora_look::surface::{FrameId, Frames, TitlePicture};
+use plumora_look::surface::{FrameId, FrameTab, Frames, TitlePicture};
 
-use crate::title::{self, BUTTONS, LEFT, RIGHT, Title};
+use crate::title::{self, BUTTONS, LEFT, RIGHT, Tab, Title};
 
 pub struct Shown {
     pub id: FrameId,
@@ -35,12 +35,20 @@ impl Shown {
         for (light, wanted) in self.lights.iter_mut().zip(title::lights(frame.pointed)) {
             *light = nearer(*light, wanted, since);
         }
-        let room = frame.width.saturating_sub(LEFT + RIGHT);
-        let whole = canvas.width_of(&frame.title, &title::NAME).ceil() as u32;
+        let name_width = if frame.tabs.is_empty() {
+            frame.width.saturating_sub(LEFT + RIGHT).min(canvas.width_of(&frame.title, &title::NAME).ceil() as u32)
+        } else {
+            title::tabs_width(frame.tabs.len(), frame.width)
+        };
+        let picture_of = crate::programs::picture_of;
+        let tab = |tab: &FrameTab| Tab { name: tab.title.clone(), picture: picture_of(&tab.program) };
         let title = Title {
             name: frame.title.clone(),
-            name_width: whole.min(room),
-            picture: crate::programs::picture_of(&frame.program),
+            name_width,
+            tabs: frame.tabs.iter().map(tab).collect(),
+            own_tab: frame.own_tab,
+            pointed_tab: frame.pointed_tab,
+            picture: picture_of(&frame.program),
             active: frame.active,
             filled: frame.filled,
             scale: frame.scale,
@@ -50,15 +58,16 @@ impl Shown {
         if self.title.as_ref() == Some(&title) {
             return Ok(());
         }
-        let size = (LEFT + title.name_width + RIGHT, title::HEIGHT);
+        let size = (title.left() + title.name_width + RIGHT, title::HEIGHT);
         let image = canvas.draw(size, title.scale, |ui| title.show(ui, dark)).ok_or("the graphics card has failed")?;
         let picture = TitlePicture {
             pixels: &image.pixels,
             size: image.size,
-            left: LEFT,
+            left: title.left(),
             name: title.name_width,
             right: RIGHT,
             buttons: &title.buttons(),
+            tabs: &title.tab_places(),
         };
         frames.show(self.id, &picture).map_err(|error| error.to_string())?;
         self.title = Some(title);

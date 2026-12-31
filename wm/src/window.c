@@ -48,6 +48,9 @@ void window_place(struct window *window, struct wlr_box box) {
 }
 
 void window_move(struct window *window, int x, int y) {
+	if (window->waiting == 0) {
+		window->wanted = window->box;
+	}
 	window->wanted.x = x;
 	window->wanted.y = y;
 	window->waiting = 0;
@@ -56,6 +59,10 @@ void window_move(struct window *window, int x, int y) {
 
 void window_answered(struct window *window, int width, int height, uint32_t number) {
 	bool answers = window->waiting != 0 && (int32_t)(number - window->waiting) >= 0;
+	if (window->waiting == 0 && !window->resized && (width != window->box.width || height != window->box.height)) {
+		// It has chosen this size itself.
+		window->wanted = (struct wlr_box){window->box.x, window->box.y, width, height};
+	}
 	window->box.width = width;
 	window->box.height = height;
 	if (window->resized || answers) {
@@ -86,9 +93,17 @@ bool window_fills(const struct window *window) {
 	return window->maximized || window->fullscreen || window->tile.on || window->side != 0;
 }
 
+bool window_is_drawn(const struct window *window) {
+	return window->seen && !window->tile.waits && !window->covered;
+}
+
+bool window_is_titled(const struct window *window) {
+	return window->framed || window->tab != NULL;
+}
+
 struct margins window_margins(const struct window *window) {
 	int height = window->server->title_height;
-	if (!window->framed || window->fullscreen || height == 0) {
+	if (!window_is_titled(window) || window->fullscreen || height == 0) {
 		return (struct margins){0};
 	}
 	// The line only goes around a window that does not fill the screen.

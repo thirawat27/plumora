@@ -1,10 +1,12 @@
 // The titles of windows, with a program that draws them in plain colors: titles <plumora-wm>
+#include <linux/input-event-codes.h>
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
 #include "plumora-shell-v1-client.h"
 #include "program.h"
+#include "wlr-virtual-pointer-unstable-v1-client.h"
 #include "xdg-shell-client.h"
 
 enum {
@@ -24,12 +26,17 @@ enum {
 	NAME = 100,
 	RIGHT = 96,
 	BUTTON = 32,
+	TAB = 80, // each of them instead of the name
 };
 
 struct told { // about a window
 	struct plumora_frame_v1 *frame;
 	char title[64], program[64];
-	uint32_t state, scale, button, down;
+	size_t title_length, tab_length; // in bytes
+	uint32_t state, scale, button, down, tab;
+	uint32_t tabs, own; // how many tabs, and which one is this
+	uint32_t named; // of them
+	char names[4][64];
 	int width;
 	unsigned done;
 	bool gone;
@@ -44,6 +51,7 @@ struct drawer {
 };
 
 static void on_title(void *data, struct plumora_frame_v1 *frame, const char *title) {
+	((struct told *)data)->title_length = strlen(title);
 	snprintf(((struct told *)data)->title, 64, "%s", title);
 }
 static void on_program(void *data, struct plumora_frame_v1 *frame, const char *program) {
@@ -58,9 +66,22 @@ static void on_width(void *data, struct plumora_frame_v1 *frame, int32_t width) 
 static void on_scale(void *data, struct plumora_frame_v1 *frame, uint32_t scale) {
 	((struct told *)data)->scale = scale;
 }
-static void on_pointer(void *data, struct plumora_frame_v1 *frame, uint32_t button, uint32_t down) {
+static void on_pointer(void *data, struct plumora_frame_v1 *frame, uint32_t button, uint32_t down, uint32_t tab) {
+	((struct told *)data)->tab = tab;
 	((struct told *)data)->button = button;
 	((struct told *)data)->down = down;
+}
+static void on_tabs(void *data, struct plumora_frame_v1 *frame, uint32_t tabs, uint32_t own) {
+	struct told *told = data;
+	told->tabs = tabs;
+	told->own = own;
+	told->named = 0;
+}
+static void on_tab(void *data, struct plumora_frame_v1 *frame, const char *title, const char *program) {
+	struct told *told = data;
+	CHECK(told->named < 4);
+	told->tab_length = strlen(title);
+	snprintf(told->names[told->named++], 64, "%s", title);
 }
 static void on_done(void *data, struct plumora_frame_v1 *frame) {
 	((struct told *)data)->done++;
@@ -75,6 +96,8 @@ static const struct plumora_frame_v1_listener frame_listener = {
 	.width = on_width,
 	.scale = on_scale,
 	.pointer = on_pointer,
+	.tabs = on_tabs,
+	.tab = on_tab,
 	.done = on_done,
 	.gone = on_gone,
 };
@@ -119,6 +142,24 @@ static void draw(struct drawer *drawer, struct told *told) {
 		plumora_frame_v1_set_button(told->frame, button, LEFT + NAME + ((int)button - 1) * BUTTON, BUTTON);
 	}
 	plumora_frame_v1_show(told->frame, buffer, LEFT, NAME, RIGHT);
+	wl_buffer_destroy(buffer);
+	settle(drawer);
+}
+
+// The first tab is yellow and the second one white.
+static void draw_tabs(struct drawer *drawer, struct told *told) {
+	const int width = LEFT + 2 * TAB + RIGHT;
+	uint32_t *dots;
+	struct wl_buffer *buffer = program_buffer(drawer->program, width, HIGH, WL_SHM_FORMAT_ARGB8888, &dots);
+	for (int at = 0; at < width * HIGH; at++) {
+		int x = at % width;
+		dots[at] = x < LEFT ? BLUE : x < LEFT + TAB ? YELLOW : x < LEFT + 2 * TAB ? WHITE : GROUND;
+	}
+	munmap(dots, (size_t)(width * HIGH) * 4);
+	for (uint32_t tab = 1; tab <= 2; tab++) {
+		plumora_frame_v1_set_tab(told->frame, tab, LEFT + ((int)tab - 1) * TAB, TAB);
+	}
+	plumora_frame_v1_show(told->frame, buffer, LEFT, 2 * TAB, RIGHT);
 	wl_buffer_destroy(buffer);
 	settle(drawer);
 }
@@ -272,6 +313,79 @@ static void clicked(struct program *program, struct drawer *drawer) {
 	drawer->count = 0;
 }
 
+static void with_tabs(struct program *program, struct drawer *drawer) {
+	const int SUPER = 64, first = 440 + LEFT + 10, second = first + TAB;
+	struct sheet *red = window_open(program, 400, 300, RED, "Red");
+	program->wants_frames = false;
+	// One that draws its frame itself has a title of ours while it needs tabs.
+	struct sheet *green = window_open(program, 400, 300, GREEN, "Green");
+	program->wants_frames = true;
+	settle(drawer);
+	CHECK(drawer->count == 1 && drawer->all[0].tabs == 0);
+	keys_press(program, SUPER, KEY_G, 0);
+	settle(drawer);
+	settle(drawer);
+	struct told *one = &drawer->all[0], *other = &drawer->all[1];
+	CHECK(drawer->count == 2 && one->tabs == 2 && one->own == 1 && other->tabs == 2 && other->own == 2);
+	CHECK(strcmp(one->names[0], "Red") == 0 && strcmp(other->names[1], "Green") == 0 && other->width == 400);
+	draw_tabs(drawer, one);
+	draw_tabs(drawer, other);
+	CHECK(is(program, GREEN, 440, 228, 400, 300) && is(program, YELLOW, 470, 192, 80, 36) && is_away(program, RED));
+	xdg_toplevel_set_title(red->toplevel, "Another");
+	settle(drawer);
+	CHECK(strcmp(other->names[0], "Another") == 0);
+	// A name that nobody can read to its end is cut between two letters. In Thai each one has three bytes.
+	char long_name[3 * 200 + 1] = "";
+	for (int letter = 0; letter < 200; letter++) {
+		memcpy(long_name + letter * 3, "ก", 4);
+	}
+	xdg_toplevel_set_title(green->toplevel, long_name);
+	settle(drawer);
+	CHECK(other->title_length == 3 * 170 && other->tab_length == 3 * 170);
+
+	hand_move(program, first, 210);
+	settle(drawer);
+	CHECK(other->tab == 1 && other->button == PLUMORA_FRAME_V1_BUTTON_NONE);
+	click(program, first, 210);
+	settle(drawer);
+	CHECK(red->active && !green->active && is(program, RED, 440, 228, 400, 300) && is_away(program, GREEN));
+	// Along the title it changes places, and further away it leaves.
+	hand_press(program, true);
+	hand_move(program, second, 215);
+	settle(drawer);
+	CHECK(one->own == 2 && other->own == 1 && is(program, RED, 440, 228, 400, 300));
+	hand_move(program, second + 20, 410);
+	hand_press(program, false);
+	settle(drawer);
+	settle(drawer);
+	CHECK(red->active && is(program, RED, 440 + TAB + 20, 428, 400, 292) && one->tabs == 0);
+	CHECK(other->gone && !is_away(program, GREEN));
+	plumora_frame_v1_destroy(other->frame);
+
+	// The middle button closes the one below it.
+	keys_press(program, SUPER, KEY_G, 0);
+	settle(drawer);
+	settle(drawer);
+	CHECK(drawer->count == 3 && drawer->all[2].own == 1 && one->own == 2 && one->tabs == 2);
+	draw_tabs(drawer, one);
+	struct shot shot = shot_screen(program);
+	int box[4];
+	CHECK(shot_find(&shot, YELLOW, box));
+	hand_move(program, box[0] + 10, box[1] + 10);
+	zwlr_virtual_pointer_v1_button(program->hand, 0, BTN_MIDDLE, WL_POINTER_BUTTON_STATE_PRESSED);
+	zwlr_virtual_pointer_v1_frame(program->hand);
+	zwlr_virtual_pointer_v1_button(program->hand, 0, BTN_MIDDLE, WL_POINTER_BUTTON_STATE_RELEASED);
+	zwlr_virtual_pointer_v1_frame(program->hand);
+	settle(drawer);
+	CHECK(green->closed && !red->closed);
+	sheet_close(green);
+	sheet_close(red);
+	settle(drawer);
+	plumora_frame_v1_destroy(one->frame);
+	plumora_frame_v1_destroy(drawer->all[2].frame);
+	drawer->count = 0;
+}
+
 // What was drawn stays, and works, until another program goes on.
 static void crashed(struct program *program, struct drawer *drawer) {
 	struct sheet *red = window_open(program, 400, 300, RED, "Red");
@@ -314,6 +428,7 @@ int main(int count, char *words[]) {
 	struct drawer *drawer = put_together(program);
 	moved_and_resized(program, drawer);
 	clicked(program, drawer);
+	with_tabs(program, drawer);
 	crashed(program, drawer);
 	program_end(program);
 	return EXIT_SUCCESS;
