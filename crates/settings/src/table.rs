@@ -7,6 +7,31 @@ use crate::setting::{Named, Setting};
 /// Light or dark.
 pub static DARK: Setting<Switch> = Setting { name: "look.dark", kind: Switch(false) };
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Accent {
+    Purple,
+    Blue,
+    Teal,
+    Green,
+    Orange,
+    Pink,
+    Gray,
+}
+
+/// The color of what is chosen, switched on or open.
+pub static ACCENT: Setting<Choice<Accent>> = Setting {
+    name: "look.accent",
+    kind: Choice(&[
+        ("purple", Accent::Purple),
+        ("blue", Accent::Blue),
+        ("teal", Accent::Teal),
+        ("green", Accent::Green),
+        ("orange", Accent::Orange),
+        ("pink", Accent::Pink),
+        ("gray", Accent::Gray),
+    ]),
+};
+
 /// Whether what is behind the bar and the panels is blurred.
 pub static BLUR: Setting<Switch> = Setting { name: "look.blur", kind: Switch(true) };
 
@@ -64,8 +89,9 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 13] = [
+pub static ALL: [&dyn Named; 14] = [
     &DARK,
+    &ACCENT,
     &BLUR,
     &WALLPAPER,
     &ICONS,
