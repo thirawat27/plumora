@@ -8,6 +8,7 @@ mod news;
 mod package;
 mod steps;
 
+use std::env;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -81,5 +82,8 @@ fn each(names: &[&str], does: impl Fn(Distribution) -> Result<(), String>) -> Re
 
 /// The folder of the project. Cargo says where this package lies, so it works from every folder in it.
 fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).expect("tools/dev lies in the project").to_path_buf()
+    // Cargo says it to what it runs. What was built in may be another copy of the project, because copies can share the
+    // folder in which they are built.
+    let own = env::var_os("CARGO_MANIFEST_DIR").unwrap_or_else(|| env!("CARGO_MANIFEST_DIR").into());
+    Path::new(&own).ancestors().nth(2).expect("tools/dev lies in the project").to_path_buf()
 }
