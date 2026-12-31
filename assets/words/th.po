@@ -21,6 +21,36 @@ msgstr "หน้าต่างทั้งหมด"
 msgid "More icons"
 msgstr "ไอคอนอื่นๆ"
 
+msgid "Cable"
+msgstr "สายเครือข่าย"
+
+msgid "Mobile network"
+msgstr "เครือข่ายมือถือ"
+
+msgid "No network"
+msgstr "ไม่ได้เชื่อมต่อเครือข่าย"
+
+msgid "A web page wants something first"
+msgstr "ต้องลงชื่อในหน้าเว็บก่อน"
+
+msgid "VPN is on"
+msgstr "เปิด VPN อยู่"
+
+msgid "Silent"
+msgstr "ปิดเสียง"
+
+msgid "UPS"
+msgstr "เครื่องสำรองไฟ"
+
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "เต็มใน {hours}:{minutes} ชม."
+
+msgid "{hours}:{minutes} h left"
+msgstr "เหลือ {hours}:{minutes} ชม."
+
 msgid "Show the desktop"
 msgstr "แสดงเดสก์ท็อป"
 

@@ -14,6 +14,7 @@ use crate::order::Order;
 use crate::parts::{Placed, arrange};
 use crate::programs::{self, DESKTOP, LOGO, OVERVIEW};
 use crate::rail::{BUTTON, CORNERS, DEPTH, MARGIN, Rail, area, edges, place, reach};
+use crate::status::Status;
 use crate::teller::{Teller, side};
 use crate::tray::{self, Spot, Tray};
 use crate::windows::Row;
@@ -43,11 +44,12 @@ pub struct Bars {
     menu: Option<Menu<Does>>,
 }
 
-/// What programs show on the bar beside their windows.
+/// What programs and the computer itself show on the bar beside the windows.
 #[derive(Default)]
 struct Signs {
     tray: Tray,
     badges: Vec<Badge>,
+    status: Status,
 }
 
 /// Which bars each screen has. The first one at an edge counts, and somewhere there is always one.
@@ -178,7 +180,7 @@ impl Program for Bars {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Signs, Topic::SignMenu, Topic::Badges]
+        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power]
     }
 
     fn hear(&mut self, state: State) {
@@ -190,8 +192,7 @@ impl Program for Bars {
                 }
             }
             State::Badges(badges) => self.signs.badges = badges,
-            // It has not asked for the others.
-            _ => {}
+            other => self.signs.status.hear(other),
         }
     }
 }
@@ -214,6 +215,7 @@ fn show_parts(
     // A small bar has no room for a second line.
     let lines = if rail.is_upright || bar.zoom() >= 0.9 { 2 } else { 1 };
     let clock = clock::Shown::new(ui, desktop, rail, lines);
+    let status = signs.status.measure(ui, rail, lines, desktop);
     let mut row: Option<Row> = None;
     let placed = arrange(&bar.parts, rail.long(), |part, most| match part {
         Part::Start => START,
@@ -221,10 +223,11 @@ fn show_parts(
         Part::Line | Part::Space => GROUP,
         Part::Workspaces => spaces::long(screen.id, desktop),
         Part::Tray => signs.tray.long(ui, rail),
+        Part::Status => status.long(rail),
         Part::Clock => clock.long(),
         Part::Programs => row.insert(windows::row(ui, order, screen, desktop, (most, rail.is_upright))).long(),
     });
-    for Placed { part, start, long } in placed {
+    for (number, Placed { part, start, long }) in placed.iter().copied().enumerate() {
         let place = rail.place(start, long);
         match part {
             // What these two open does not exist yet.
@@ -243,16 +246,19 @@ fn show_parts(
                     windows::show_desktop(screen, desktop, hidden);
                 }
             }
-            Part::Line => {
-                let ((from, to), color) = (rail.line(start + long / 2.0), ui.surface.separator());
-                ui.painter().line(from, to, 1.0, color);
-            }
+            Part::Line => line(ui, rail, start + long / 2.0),
             Part::Space => {}
             Part::Workspaces => spaces::show(ui, teller, start, screen.id, desktop),
             Part::Tray => {
                 if let Some(place) = signs.tray.show(ui, teller, start, desktop) {
                     let pixels = (20.0 * ui.ctx.pixels_per_point()).round() as u32;
                     menu = Some((spot(teller, place), all(signs.tray.others(rail, pixels, desktop), Does::Tray)));
+                }
+            }
+            Part::Status => {
+                signs.status.show(ui, teller, &status, start, desktop);
+                if let Some(Placed { part: Part::Clock, start: next, .. }) = placed.get(number + 1) {
+                    line(ui, rail, (start + long + next) / 2.0);
                 }
             }
             Part::Clock => {
@@ -272,6 +278,11 @@ fn show_parts(
         }
     }
     menu
+}
+
+fn line(ui: &mut Ui, rail: &Rail, at: f32) {
+    let ((from, to), color) = (rail.line(at), ui.surface.separator());
+    ui.painter().line(from, to, 1.0, color);
 }
 
 /// Beside a button.

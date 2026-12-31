@@ -131,7 +131,7 @@ fn a_bridge_is_a_cable_but_a_vpn_is_not() {
     put(&mut world, "/bridge", ACTIVE, [("Type", "bridge".into()), ("State", 2_u32.into())]);
     assert_eq!(world.told().way, Some(Way::Cable));
     set(&mut world, "/bridge", ACTIVE, "Type", "wireguard".into());
-    assert_eq!(world.told(), Network::default());
+    assert_eq!(world.told(), Network { is_there: true, ..Network::default() });
 }
 
 #[test]

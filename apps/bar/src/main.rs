@@ -10,6 +10,7 @@ mod parts;
 mod programs;
 mod rail;
 mod spaces;
+mod status;
 mod teller;
 mod tray;
 mod windows;

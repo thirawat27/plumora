@@ -45,6 +45,9 @@ pub static BAR_SECONDS: Setting<Switch> = Setting { name: "bar.seconds", kind: S
 
 pub static BAR_DATE: Setting<Switch> = Setting { name: "bar.date", kind: Switch(true) };
 
+/// How full the battery is, beside its sign.
+pub static BAR_PERCENT: Setting<Switch> = Setting { name: "bar.percent", kind: Switch(true) };
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Hours {
     /// As in the language of the desktop.
@@ -58,7 +61,7 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 11] = [
+pub static ALL: [&dyn Named; 12] = [
     &DARK,
     &BLUR,
     &ICONS,
@@ -69,6 +72,7 @@ pub static ALL: [&dyn Named; 11] = [
     &BAR_JOINS,
     &BAR_SECONDS,
     &BAR_DATE,
+    &BAR_PERCENT,
     &HOURS,
 ];
 

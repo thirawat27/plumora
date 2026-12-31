@@ -40,6 +40,8 @@ pub enum Part {
     Workspaces,
     /// The icons of programs that go on without a window.
     Tray,
+    /// The network, the sound and the battery.
+    Status,
     Clock,
     /// Puts all windows away, and brings them back.
     Desktop,
@@ -69,7 +71,7 @@ pub struct Bar {
 impl Default for Bar {
     fn default() -> Self {
         let start = vec![Part::Start, Part::Overview, Part::Line, Part::Programs];
-        let parts = [start, Vec::new(), vec![Part::Tray, Part::Clock]];
+        let parts = [start, Vec::new(), vec![Part::Tray, Part::Status, Part::Clock]];
         Self { edge: Edge::Bottom, hides: Hides::Never, size: SIZE.usual, screen: None, parts }
     }
 }
@@ -95,6 +97,7 @@ const PART: Choice<Part> = Choice(&[
     ("programs", Part::Programs),
     ("workspaces", Part::Workspaces),
     ("tray", Part::Tray),
+    ("status", Part::Status),
     ("clock", Part::Clock),
     ("desktop", Part::Desktop),
     ("line", Part::Line),

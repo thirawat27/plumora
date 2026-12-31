@@ -152,6 +152,7 @@ impl World {
         let way = self.way(manager);
         let begins = |kind| self.devices(kind).any(|(_, device)| (PREPARES..IS_ON).contains(&device.number("State")));
         Network {
+            is_there: manager.0.is_some(),
             begins: way.is_none() && [CABLE, WIFI, MODEM].into_iter().any(begins),
             trouble: way.as_ref().and(match manager.number("Connectivity") {
                 2 => Some(Trouble::Portal),

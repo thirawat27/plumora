@@ -104,6 +104,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dccc8ededd07b28a3975a768d97997eb12f1f2ee700f4560e770e6a314b240d4"
 dependencies = [
  "alovira-core",
+ "alovira-icons",
  "alovira-shell",
  "alovira-wgpu",
  "alovira-widgets",
@@ -120,6 +121,15 @@ dependencies = [
  "sys-locale",
  "unicode-segmentation",
  "zeno",
+]
+
+[[package]]
+name = "alovira-icons"
+version = "0.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "888e49d15a0bd2975e2d9bc5d999011135bcd9ccf8b818575761b9e2e17a8318"
+dependencies = [
+ "alovira-core",
 ]
 
 [[package]]

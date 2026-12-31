@@ -21,6 +21,36 @@ msgstr "كل النوافذ"
 msgid "More icons"
 msgstr "أيقونات أخرى"
 
+msgid "Cable"
+msgstr "كابل"
+
+msgid "Mobile network"
+msgstr "شبكة الجوّال"
+
+msgid "No network"
+msgstr "لا توجد شبكة"
+
+msgid "A web page wants something first"
+msgstr "يلزم تسجيل الدخول في صفحة ويب أولًا"
+
+msgid "VPN is on"
+msgstr "VPN مُشغَّل"
+
+msgid "Silent"
+msgstr "صامت"
+
+msgid "UPS"
+msgstr "مزوّد الطاقة الاحتياطي"
+
+msgid "Charging"
+msgstr "قيد الشحن"
+
+msgid "Full in {hours}:{minutes} h"
+msgstr "يمتلئ خلال {hours}:{minutes} س"
+
+msgid "{hours}:{minutes} h left"
+msgstr "يتبقى {hours}:{minutes} س"
+
 msgid "Show the desktop"
 msgstr "إظهار سطح المكتب"
 

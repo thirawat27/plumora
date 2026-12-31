@@ -6,6 +6,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Network {
+    /// Whether anybody knows how the networks are.
+    pub is_there: bool,
     pub way: Option<Way>,
     /// Nothing connects the computer yet, but something is about to.
     pub begins: bool,
