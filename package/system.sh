@@ -10,6 +10,7 @@ case " $ID ${ID_LIKE:-} " in
 *" debian "*) kind=debian ;;
 *" arch "*) kind=arch ;;
 *" fedora "*) kind=fedora ;;
+*" suse "*) kind=suse ;;
 *) echo "there is no package for $ID yet" >&2; exit 1 ;;
 esac
 
@@ -47,5 +48,8 @@ any)
 fedora)
     dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs &&
     dnf --quiet clean all ;;
+suse)
+    zypper --non-interactive install --no-recommends $needs &&
+    zypper clean --all ;;
 esac > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log >&2; exit 1; }
 rm /tmp/install.log

@@ -61,7 +61,9 @@ debian)
     sed -e "s/@version@/$number+$place/" -e "s/@architecture@/$architecture/" -e "s/@size@/$size/" \
         -e "s/@libraries@/$libraries/" "$here/debian/control" > "$root/DEBIAN/control"
     dpkg-deb --root-owner-group -Zxz --build "$root" "$out/plumora_$version-${place}_$architecture.deb" > /dev/null ;;
-fedora)
+fedora | suse)
+    place=fc$VERSION_ID
+    [ $kind = fedora ] || place=tw
     (cd "$root" && {
         find usr ! -type d -printf '"/%p"\n'
         # A folder that is not here stays behind, empty, when the package is removed.
@@ -70,7 +72,7 @@ fedora)
     # The libraries that it brings are for nobody else.
     private=$(find "$root/usr/lib/plumora/lib" -name '*.so*' -printf '%f\n' | sed 's/\.so.*//' | sort -u | paste -sd'|')
     rpmbuild -bb --quiet --define "_topdir $work/rpm" --define "_rpmdir $work/rpms" --define "ready $root" \
-        --define "list $work/files" --define "number $number" --define "place fc$VERSION_ID" \
+        --define "list $work/files" --define "number $number" --define "place $place" \
         --define "private $private" "$here/rpm/plumora.spec" > "$work/log" 2>&1 || { tail -n 40 "$work/log" >&2; exit 1; }
     cp "$work"/rpms/*/*.rpm "$out/" ;;
 arch)

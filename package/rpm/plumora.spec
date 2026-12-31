@@ -11,18 +11,30 @@ Release: 1.%{place}
 Summary: The Plumora desktop
 License: GPL-3.0-only AND Apache-2.0
 URL: https://github.com/thirawat27/plumora
-Requires: dbus-tools
 Requires: google-noto-sans-fonts
-# The programs look for these two only when they run.
-Requires: libwayland-client
-Requires: mesa-vulkan-drivers
-Requires: vulkan-loader
-Recommends: google-noto-color-emoji-fonts
 # Without it nobody but root may go to another console.
 Requires: polkit
-Requires: systemd-pam
 Requires: xkeyboard-config
+# The programs look for the library of Wayland and the loader of Vulkan only when they run.
+%if 0%{?suse_version}
+Requires: Mesa-dri
+Requires: dbus-1-tools
+Requires: libvulkan1
+# This one draws with the processor. Those for the graphics cards come by themselves.
+Requires: libvulkan_lvp
+Requires: libwayland-client0
+Requires: systemd
+Requires: xwayland
+Recommends: google-noto-coloremoji-fonts
+%else
+Requires: dbus-tools
+Requires: libwayland-client
+Requires: mesa-vulkan-drivers
+Requires: systemd-pam
+Requires: vulkan-loader
 Requires: xorg-x11-server-Xwayland
+Recommends: google-noto-color-emoji-fonts
+%endif
 
 %description
 A desktop for Wayland with its own window manager.

@@ -34,7 +34,9 @@ esac
 modules=$(ls /usr/lib/modules | sort -V | tail -n 1)
 case $ID in
 debian | ubuntu) cp "/boot/initrd.img-$modules" /machine/initrd ;;
-fedora) dracut --quiet --force --no-hostonly --add-drivers "virtio_pci virtio_blk ext4" /machine/initrd "$modules" ;;
+fedora | opensuse-tumbleweed)
+    dracut --quiet --force --no-hostonly --add-drivers "virtio_pci virtio_blk ext4" /machine/initrd "$modules"
+    ;;
 arch) mkinitcpio -k "$modules" -g /machine/initrd ;;
 esac
 for file in "/usr/lib/modules/$modules/vmlinuz" "/boot/vmlinuz-$modules"; do

@@ -20,11 +20,12 @@ pub const OTHERS: [&str; 5] = [
 ];
 
 /// Those with a package of their own.
-pub const ALL: [Distribution; 4] = [
+pub const ALL: [Distribution; 5] = [
     Distribution { name: "debian", image: "debian:trixie" },
     Distribution { name: "ubuntu", image: "ubuntu:26.04" },
     Distribution { name: "fedora", image: "registry.fedoraproject.org/fedora:45" },
     Distribution { name: "arch", image: "archlinux:base" },
+    Distribution { name: "opensuse", image: "opensuse/tumbleweed" },
 ];
 
 impl Distribution {
