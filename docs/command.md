@@ -26,6 +26,10 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 
 [All settings](settings.md) are described on a page of their own.
 
+`plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
+it shows that page and comes to the front. The pages are `personalize`, `bar`, `display`, `sound`, `network`, `power`, `time`
+and `about`.
+
 ## For scripts
 
 `--json` in front of a command shows the same for a program:

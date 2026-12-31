@@ -1,0 +1,103 @@
+//! What every page needs: the words, the settings, and how the computer is.
+
+use alovira::{TextStyle, Ui, Weight, vec2};
+use plumora_look::link::{Act, Light, Network, Power, Sound, State};
+use plumora_look::settings::{Choice, Setting, Switch, Text};
+use plumora_look::{Desktop, layout};
+
+/// Nothing of that what the daemon has not told yet.
+#[derive(Default)]
+pub struct Computer {
+    pub network: Option<Network>,
+    pub sound: Option<Sound>,
+    pub power: Option<Power>,
+    pub screen: Option<Light>,
+    /// The Wi-Fi network whose password somebody types, and what is typed.
+    pub asked: Option<(plumora_look::link::NetId, String)>,
+    pub about: Option<Vec<(&'static str, String)>>,
+}
+
+impl Computer {
+    pub fn hear(&mut self, state: State) {
+        match state {
+            State::Network(network) => self.network = Some(network),
+            State::Sound(sound) => self.sound = Some(sound),
+            State::Power(power) => self.power = Some(power),
+            State::Screen(light) => self.screen = light,
+            _ => {}
+        }
+    }
+}
+
+pub struct Here<'a> {
+    pub desktop: &'a mut Desktop,
+    pub computer: &'a mut Computer,
+    pub mark: Option<&'static str>,
+    pub is_mirrored: bool,
+    /// The next row is the first one of its card.
+    pub is_first: bool,
+}
+
+impl Here<'_> {
+    pub fn say(&self, english: &str) -> String {
+        self.desktop.words.say(english).to_string()
+    }
+
+    pub fn fill(&self, english: &str, values: &[(&str, &str)]) -> String {
+        self.desktop.words.fill(english, values)
+    }
+
+    pub fn act(&mut self, act: Act) {
+        self.desktop.act(act);
+    }
+
+    fn set(&mut self, name: &str, word: String) {
+        self.act(Act::Set { name: name.into(), word });
+    }
+
+    pub fn set_switch(&mut self, setting: &Setting<Switch>, is: bool) {
+        self.set(setting.name, is.to_string());
+    }
+
+    pub fn set_text(&mut self, setting: &Setting<Text>, is: &str) {
+        self.set(setting.name, is.into());
+    }
+
+    /// `place` is one of the words that the setting can be.
+    pub fn set_choice<T>(&mut self, setting: &Setting<Choice<T>>, place: usize) {
+        if let Some((word, _)) = setting.kind.0.get(place) {
+            self.set(setting.name, (*word).into());
+        }
+    }
+
+    /// `word` is as in the file with the settings.
+    pub fn set_written(&mut self, name: &str, word: String) {
+        self.set(name, word);
+    }
+
+    pub fn title(&self, ui: &mut Ui, text: &str) {
+        let style = TextStyle::new(24.0).weight(Weight::Bold).max_lines(1);
+        self.line(ui, text, &style, false, 46.0);
+    }
+
+    /// Above a card.
+    pub fn heading(&self, ui: &mut Ui, text: &str) {
+        let style = TextStyle::new(14.0).weight(Weight::Semibold).max_lines(1);
+        self.line(ui, text, &style, true, 30.0);
+    }
+
+    /// A few words about a card.
+    pub fn note(&self, ui: &mut Ui, text: &str) {
+        let style = TextStyle::new(13.0);
+        self.line(ui, text, &style, true, 0.0);
+    }
+
+    fn line(&self, ui: &mut Ui, text: &str, style: &TextStyle, is_quiet: bool, high: f32) {
+        let wide = ui.available_width();
+        let text = layout(ui, text, style, Some(wide - 8.0));
+        let place = ui.allocate(vec2(wide, high.max(text.size.y + 6.0)));
+        let left = if self.is_mirrored { place.max.x - 4.0 - text.size.x } else { place.min.x + 4.0 };
+        let ink = if is_quiet { ui.surface.secondary() } else { ui.surface.text() };
+        ui.painter().text(vec2(left, place.center().y - 0.5 * text.size.y), &text, ink);
+    }
+}

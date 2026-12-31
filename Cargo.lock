@@ -2195,6 +2195,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 name = "plumora"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "plumora-link",
  "plumora-settings",
  "serde_json",
@@ -2220,6 +2221,15 @@ dependencies = [
  "futures-util",
  "serde",
  "zbus",
+]
+
+[[package]]
+name = "plumora-control"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "jiff",
+ "plumora-look",
 ]
 
 [[package]]
@@ -2327,6 +2337,7 @@ dependencies = [
 name = "plumora-session"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "rustix 1.1.7",
  "signal-hook",
 ]

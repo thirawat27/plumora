@@ -28,7 +28,7 @@ pub use plumora_words as words;
 pub use previews::Small;
 pub use stage::{Popup, Program, run};
 pub use text::layout;
-pub use theme::{CALLS, TitleColors, theme, title_colors};
+pub use theme::{CALLS, GROUND, TitleColors, theme, title_colors};
 pub use tips::Tips;
 
 /// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.

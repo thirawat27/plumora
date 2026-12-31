@@ -3,7 +3,6 @@
 
 mod companions;
 mod door;
-mod programs;
 mod surroundings;
 mod window_manager;
 

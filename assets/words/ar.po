@@ -442,6 +442,311 @@ msgstr "إعادة التشغيل إلى إعدادات البرنامج الث�
 msgid "Restart into {system}"
 msgstr "إعادة التشغيل إلى {system}"
 
+# The settings
+
+msgid "Personal"
+msgstr "شخصي"
+
+msgid "Devices"
+msgstr "الأجهزة"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "Personalize"
+msgstr "التخصيص"
+
+msgid "Bar"
+msgstr "الشريط"
+
+msgid "Display"
+msgstr "الشاشة"
+
+msgid "Sound"
+msgstr "الصوت"
+
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+msgid "Operating system"
+msgstr "نظام التشغيل"
+
+msgid "Kernel"
+msgstr "النواة"
+
+msgid "Processor"
+msgstr "المعالج"
+
+msgid "Memory"
+msgstr "الذاكرة"
+
+msgid "Graphics"
+msgstr "بطاقة الرسوم"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Edge of the screen"
+msgstr "حافة الشاشة"
+
+msgid "Hide the bar"
+msgstr "إخفاء الشريط"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Titles beside the windows"
+msgstr "العناوين بجانب النوافذ"
+
+msgid "Windows of all workspaces"
+msgstr "نوافذ كل مساحات العمل"
+
+msgid "Join the windows of a program"
+msgstr "دمج نوافذ البرنامج"
+
+msgid "Battery in percent"
+msgstr "البطارية بالنسبة المئوية"
+
+msgid "Seconds"
+msgstr "الثواني"
+
+msgid "Date below the time"
+msgstr "التاريخ تحت الوقت"
+
+msgid "Add a bar"
+msgstr "إضافة شريط"
+
+msgid "At the bottom"
+msgstr "في الأسفل"
+
+msgid "At the top"
+msgstr "في الأعلى"
+
+msgid "At the left"
+msgstr "على اليسار"
+
+msgid "At the right"
+msgstr "على اليمين"
+
+msgid "Never"
+msgstr "أبدًا"
+
+msgid "While it is not used"
+msgstr "عندما لا يُستخدم"
+
+msgid "While a window fills the screen"
+msgstr "عندما تملأ نافذة الشاشة"
+
+msgid "Bar {number}"
+msgstr "الشريط {number}"
+
+msgid "As long as there is room"
+msgstr "ما دام هناك متسع"
+
+msgid "Always"
+msgstr "دائمًا"
+
+msgid "When there is no room"
+msgstr "عندما لا يوجد متسع"
+
+msgid "Remove this bar"
+msgstr "إزالة هذا الشريط"
+
+msgid "Screens"
+msgstr "الشاشات"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "لا يمكن تغيير سطوع هذه الشاشة من هنا."
+
+msgid "Screen {number}"
+msgstr "الشاشة {number}"
+
+msgid "Networks nearby"
+msgstr "الشبكات القريبة"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "لا توجد خدمة تدير الشبكات. يلزم وجود NetworkManager."
+
+msgid "No network can be heard."
+msgstr "لم يُعثر على أي شبكة."
+
+msgid "Connecting"
+msgstr "جارٍ الاتصال"
+
+msgid "A switch at the computer keeps it off"
+msgstr "مفتاح في الجهاز يبقيها مغلقة"
+
+msgid "Forget this network"
+msgstr "نسيان هذه الشبكة"
+
+msgid "Used before"
+msgstr "استُخدمت من قبل"
+
+msgid "Open: everybody can read along"
+msgstr "مفتوحة: يمكن للجميع قراءة ما يُرسل"
+
+msgid "Protected by WEP, which is broken"
+msgstr "محمية بـ WEP وهو غير آمن"
+
+msgid "Needs an account"
+msgstr "تحتاج إلى حساب"
+
+msgid "Needs a password"
+msgstr "تحتاج إلى كلمة مرور"
+
+msgid "The password is wrong."
+msgstr "كلمة المرور غير صحيحة."
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "لم تسمح الشبكة بالدخول. قد تكون كلمة المرور خاطئة."
+
+msgid "The network gave the computer no address."
+msgstr "لم تعطِ الشبكة هذا الجهاز عنوانًا."
+
+msgid "The network is too far away."
+msgstr "الشبكة بعيدة جدًا."
+
+msgid "You are not allowed to change the network."
+msgstr "لا يُسمح لك بتغيير الشبكة."
+
+msgid "This network needs more than a password."
+msgstr "تحتاج هذه الشبكة إلى أكثر من كلمة مرور."
+
+msgid "The network did not connect."
+msgstr "تعذر الاتصال بالشبكة."
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Dark"
+msgstr "داكن"
+
+msgid "See-through panels"
+msgstr "لوحات شفافة"
+
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+msgid "Color of the wallpaper"
+msgstr "لون الخلفية"
+
+msgid "Picture"
+msgstr "صورة"
+
+msgid "What is behind shines through, blurred"
+msgstr "يظهر ما خلفها مموهًا"
+
+msgid "One color"
+msgstr "لون واحد"
+
+msgid "Own picture"
+msgstr "صورتك"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "السماء حسب وقت اليوم"
+
+msgid "There is no such file"
+msgstr "لا يوجد ملف كهذا"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "مكان الصورة، مثل /home/me/sea.jpg"
+
+msgid "Use"
+msgstr "استخدام"
+
+msgid "Energy mode"
+msgstr "وضع الطاقة"
+
+msgid "Light of the keyboard"
+msgstr "إضاءة لوحة المفاتيح"
+
+msgid "Batteries of other devices"
+msgstr "بطاريات الأجهزة الأخرى"
+
+msgid "Beside its sign on the bar"
+msgstr "بجانب رمزها على الشريط"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "لا يمكن اختيار وضع الطاقة على هذا الجهاز. يلزم وجود power-profiles-daemon."
+
+msgid "Device without a name"
+msgstr "جهاز بلا اسم"
+
+msgid "Save energy"
+msgstr "توفير الطاقة"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} س {minutes} د"
+
+msgid "{time} left"
+msgstr "متبقٍ {time}"
+
+msgid "Full in {time}"
+msgstr "تمتلئ خلال {time}"
+
+msgid "Hear with"
+msgstr "الاستماع عبر"
+
+msgid "Sensitivity"
+msgstr "الحساسية"
+
+msgid "Programs"
+msgstr "البرامج"
+
+msgid "Speaker"
+msgstr "مكبر الصوت"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "نظام الصوت لا يستجيب. يلزم وجود PipeWire أو PulseAudio."
+
+msgid "There is nothing to play on."
+msgstr "لا يوجد جهاز لتشغيل الصوت."
+
+msgid "There is no microphone."
+msgstr "لا يوجد ميكروفون."
+
+msgid "Listens now: {programs}"
+msgstr "يستمع الآن: {programs}"
+
+msgid "Turn the sound on"
+msgstr "تشغيل الصوت"
+
+msgid "Turn the sound off"
+msgstr "إيقاف الصوت"
+
+msgid "Hours"
+msgstr "الساعات"
+
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+msgid "12 hours"
+msgstr "12 ساعة"
+
+msgid "24 hours"
+msgstr "24 ساعة"
+
+msgid "As in the language"
+msgstr "حسب اللغة"
+
+msgid "Back to the usual"
+msgstr "العودة إلى المعتاد"
+
+msgid "Find a setting"
+msgstr "ابحث عن إعداد"
+
+msgid "Nothing found"
+msgstr "لم يُعثر على شيء"
+
 # Dates and times
 
 #. The long date: Monday, 28 December 2026

@@ -1,0 +1,97 @@
+//! The batteries, and what counts more: that they last, or a fast computer.
+
+use alovira::{Progress, Ui, Widgets};
+use plumora_look::link::{Act, Battery, Flow, Plan, PowerAct, Thing};
+use plumora_look::settings::BAR_PERCENT;
+use plumora_look::words::to_say;
+
+use crate::here::Here;
+use crate::rows::{card, missing, one_of, row, slider, switch};
+
+const PLAN: &str = to_say("Energy mode");
+const BATTERY: &str = to_say("Battery");
+const PERCENT: &str = to_say("Battery in percent");
+const KEYS: &str = to_say("Light of the keyboard");
+const THINGS: &str = to_say("Batteries of other devices");
+
+pub const FINDS: &[&str] = &[PLAN, BATTERY, PERCENT, KEYS, THINGS];
+
+pub fn draw(ui: &mut Ui, here: &mut Here) {
+    let power = here.computer.power.clone().unwrap_or_default();
+    if let Some(battery) = power.battery {
+        card(ui, here, |ui, here| {
+            let (name, note) = (here.say(BATTERY), said(here, battery));
+            level(ui, here, &name, &note, battery.level);
+            switch(ui, here, PERCENT, to_say("Beside its sign on the bar"), &BAR_PERCENT);
+        });
+    }
+    if power.plans.is_empty() {
+        let text = here.say("The energy mode cannot be chosen on this computer. It needs power-profiles-daemon.");
+        missing(ui, here, &text);
+    } else {
+        card(ui, here, |ui, here| {
+            let name = here.say(PLAN);
+            let names: Vec<&str> = power.plans.iter().map(|plan| name_of(*plan)).collect();
+            let mut place = power.plans.iter().position(|plan| Some(*plan) == power.plan).unwrap_or_default();
+            row(ui, here, &name, "", |ui, here| {
+                if one_of(ui, here, &name, &mut place, &names) {
+                    here.act(Act::Power(PowerAct::Plan(power.plans[place])));
+                }
+            });
+        });
+    }
+    if let Some(keys) = power.keys {
+        card(ui, here, |ui, here| {
+            let name = here.say(KEYS);
+            row(ui, here, &name, "", |ui, here| {
+                if let Some(now) = slider(ui, &name, keys.now, 0, keys.most) {
+                    if let Some(light) = here.computer.power.as_mut().and_then(|power| power.keys.as_mut()) {
+                        light.now = now;
+                    }
+                    here.act(Act::Power(PowerAct::Keys(now)));
+                }
+            });
+        });
+    }
+    if !power.things.is_empty() {
+        let heading = here.say(THINGS);
+        here.heading(ui, &heading);
+        card(ui, here, |ui, here| {
+            for (number, Thing { name, level: is, fills, .. }) in power.things.iter().enumerate() {
+                let note = if *fills { here.say("Charging") } else { String::new() };
+                let name = if name.is_empty() { here.say("Device without a name") } else { name.clone() };
+                ui.keyed(number, |ui| level(ui, here, &name, &note, *is));
+            }
+        });
+    }
+}
+
+fn level(ui: &mut Ui, here: &mut Here, name: &str, note: &str, level: u8) {
+    row(ui, here, name, note, |ui, _| {
+        ui.add(Progress::new(name, f32::from(level) / 100.0).width(160.0));
+        let percent = format!("{level} %");
+        ui.secondary(percent.as_str());
+    });
+}
+
+fn name_of(plan: Plan) -> &'static str {
+    match plan {
+        Plan::Saver => to_say("Save energy"),
+        Plan::Balanced => to_say("Balanced"),
+        Plan::Fast => to_say("Fast"),
+    }
+}
+
+fn said(here: &Here, battery: Battery) -> String {
+    let time = battery.minutes.map(|all| {
+        let (hours, minutes) = ((all / 60).to_string(), (all % 60).to_string());
+        here.fill("{hours} h {minutes} min", &[("hours", &hours), ("minutes", &minutes)])
+    });
+    match (battery.flow, time) {
+        (Flow::Drains, Some(time)) => here.fill("{time} left", &[("time", &time)]),
+        (Flow::Drains, None) => here.say("On battery"),
+        (Flow::Fills, Some(time)) => here.fill("Full in {time}", &[("time", &time)]),
+        (Flow::Fills, None) => here.say("Charging"),
+        (Flow::Rests, _) => here.say("Plugged in"),
+    }
+}

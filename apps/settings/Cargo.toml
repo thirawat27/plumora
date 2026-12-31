@@ -1,0 +1,20 @@
+[package]
+name = "plumora-control"
+description = "The settings of Plumora and of the computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# The library with this name says which settings there are.
+[[bin]]
+name = "plumora-settings"
+path = "src/main.rs"
+
+[dependencies]
+alovira.workspace = true
+jiff.workspace = true
+plumora-look.workspace = true
+
+[lints]
+workspace = true

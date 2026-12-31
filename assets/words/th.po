@@ -442,6 +442,311 @@ msgstr "เริ่มใหม่เข้าหน้าตั้งค่า
 msgid "Restart into {system}"
 msgstr "เริ่มใหม่เข้า {system}"
 
+# The settings
+
+msgid "Personal"
+msgstr "ส่วนตัว"
+
+msgid "Devices"
+msgstr "อุปกรณ์"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Personalize"
+msgstr "ปรับแต่ง"
+
+msgid "Bar"
+msgstr "แถบ"
+
+msgid "Display"
+msgstr "จอภาพ"
+
+msgid "Sound"
+msgstr "เสียง"
+
+msgid "Date and time"
+msgstr "วันที่และเวลา"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgid "Desktop"
+msgstr "เดสก์ท็อป"
+
+msgid "Operating system"
+msgstr "ระบบปฏิบัติการ"
+
+msgid "Kernel"
+msgstr "เคอร์เนล"
+
+msgid "Processor"
+msgstr "หน่วยประมวลผล"
+
+msgid "Memory"
+msgstr "หน่วยความจำ"
+
+msgid "Graphics"
+msgstr "การ์ดจอ"
+
+msgid "Version"
+msgstr "รุ่น"
+
+msgid "Edge of the screen"
+msgstr "ขอบจอ"
+
+msgid "Hide the bar"
+msgstr "ซ่อนแถบ"
+
+msgid "Size"
+msgstr "ขนาด"
+
+msgid "Titles beside the windows"
+msgstr "ชื่อข้างหน้าต่าง"
+
+msgid "Windows of all workspaces"
+msgstr "หน้าต่างของทุกพื้นที่ทำงาน"
+
+msgid "Join the windows of a program"
+msgstr "รวมหน้าต่างของโปรแกรมเดียวกัน"
+
+msgid "Battery in percent"
+msgstr "แบตเตอรี่เป็นเปอร์เซ็นต์"
+
+msgid "Seconds"
+msgstr "วินาที"
+
+msgid "Date below the time"
+msgstr "วันที่ใต้เวลา"
+
+msgid "Add a bar"
+msgstr "เพิ่มแถบ"
+
+msgid "At the bottom"
+msgstr "ด้านล่าง"
+
+msgid "At the top"
+msgstr "ด้านบน"
+
+msgid "At the left"
+msgstr "ด้านซ้าย"
+
+msgid "At the right"
+msgstr "ด้านขวา"
+
+msgid "Never"
+msgstr "ไม่เลย"
+
+msgid "While it is not used"
+msgstr "เมื่อไม่ได้ใช้"
+
+msgid "While a window fills the screen"
+msgstr "เมื่อหน้าต่างเต็มจอ"
+
+msgid "Bar {number}"
+msgstr "แถบที่ {number}"
+
+msgid "As long as there is room"
+msgstr "เท่าที่มีที่ว่าง"
+
+msgid "Always"
+msgstr "เสมอ"
+
+msgid "When there is no room"
+msgstr "เมื่อที่ไม่พอ"
+
+msgid "Remove this bar"
+msgstr "เอาแถบนี้ออก"
+
+msgid "Screens"
+msgstr "จอ"
+
+msgid "The brightness of this screen cannot be changed from here."
+msgstr "ปรับความสว่างของจอนี้จากที่นี่ไม่ได้"
+
+msgid "Screen {number}"
+msgstr "จอที่ {number}"
+
+msgid "Networks nearby"
+msgstr "เครือข่ายใกล้เคียง"
+
+msgid "Nobody looks after the networks. It needs NetworkManager."
+msgstr "ไม่มีบริการดูแลเครือข่าย ต้องมี NetworkManager"
+
+msgid "No network can be heard."
+msgstr "ไม่พบเครือข่าย"
+
+msgid "Connecting"
+msgstr "กำลังเชื่อมต่อ"
+
+msgid "A switch at the computer keeps it off"
+msgstr "สวิตช์ที่ตัวเครื่องปิดอยู่"
+
+msgid "Forget this network"
+msgstr "ลืมเครือข่ายนี้"
+
+msgid "Used before"
+msgstr "เคยใช้แล้ว"
+
+msgid "Open: everybody can read along"
+msgstr "เครือข่ายเปิด: คนอื่นแอบอ่านได้"
+
+msgid "Protected by WEP, which is broken"
+msgstr "ป้องกันด้วย WEP ซึ่งไม่ปลอดภัยแล้ว"
+
+msgid "Needs an account"
+msgstr "ต้องใช้บัญชี"
+
+msgid "Needs a password"
+msgstr "ต้องใช้รหัสผ่าน"
+
+msgid "The password is wrong."
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+msgid "The network did not let the computer in. The password may be wrong."
+msgstr "เครือข่ายไม่ยอมให้เชื่อมต่อ รหัสผ่านอาจไม่ถูกต้อง"
+
+msgid "The network gave the computer no address."
+msgstr "เครือข่ายไม่ได้ให้ที่อยู่กับเครื่องนี้"
+
+msgid "The network is too far away."
+msgstr "เครือข่ายอยู่ไกลเกินไป"
+
+msgid "You are not allowed to change the network."
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนเครือข่าย"
+
+msgid "This network needs more than a password."
+msgstr "เครือข่ายนี้ต้องใช้มากกว่ารหัสผ่าน"
+
+msgid "The network did not connect."
+msgstr "เชื่อมต่อเครือข่ายไม่ได้"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "See-through panels"
+msgstr "แผงโปร่งแสง"
+
+msgid "Wallpaper"
+msgstr "ภาพพื้นหลัง"
+
+msgid "Color of the wallpaper"
+msgstr "สีพื้นหลัง"
+
+msgid "Picture"
+msgstr "รูปภาพ"
+
+msgid "What is behind shines through, blurred"
+msgstr "มองเห็นสิ่งที่อยู่ข้างหลังแบบเบลอ"
+
+msgid "One color"
+msgstr "สีเดียว"
+
+msgid "Own picture"
+msgstr "รูปของคุณเอง"
+
+msgid "Plumora"
+msgstr "Plumora"
+
+msgid "Sky by the time of day"
+msgstr "ท้องฟ้าตามเวลา"
+
+msgid "There is no such file"
+msgstr "ไม่มีไฟล์นี้"
+
+msgid "Where the picture is, such as /home/me/sea.jpg"
+msgstr "ที่อยู่ของรูป เช่น /home/me/sea.jpg"
+
+msgid "Use"
+msgstr "ใช้"
+
+msgid "Energy mode"
+msgstr "โหมดพลังงาน"
+
+msgid "Light of the keyboard"
+msgstr "ไฟแป้นพิมพ์"
+
+msgid "Batteries of other devices"
+msgstr "แบตเตอรี่ของอุปกรณ์อื่น"
+
+msgid "Beside its sign on the bar"
+msgstr "ข้างไอคอนบนแถบ"
+
+msgid "The energy mode cannot be chosen on this computer. It needs power-profiles-daemon."
+msgstr "เครื่องนี้เลือกโหมดพลังงานไม่ได้ ต้องมี power-profiles-daemon"
+
+msgid "Device without a name"
+msgstr "อุปกรณ์ไม่มีชื่อ"
+
+msgid "Save energy"
+msgstr "ประหยัดพลังงาน"
+
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+msgid "{time} left"
+msgstr "เหลือ {time}"
+
+msgid "Full in {time}"
+msgstr "เต็มในอีก {time}"
+
+msgid "Hear with"
+msgstr "รับเสียงจาก"
+
+msgid "Sensitivity"
+msgstr "ความไว"
+
+msgid "Programs"
+msgstr "โปรแกรม"
+
+msgid "Speaker"
+msgstr "ลำโพง"
+
+msgid "The sound does not answer. It needs PipeWire or PulseAudio."
+msgstr "ระบบเสียงไม่ตอบ ต้องมี PipeWire หรือ PulseAudio"
+
+msgid "There is nothing to play on."
+msgstr "ไม่มีอุปกรณ์สำหรับเล่นเสียง"
+
+msgid "There is no microphone."
+msgstr "ไม่มีไมโครโฟน"
+
+msgid "Listens now: {programs}"
+msgstr "กำลังฟังอยู่: {programs}"
+
+msgid "Turn the sound on"
+msgstr "เปิดเสียง"
+
+msgid "Turn the sound off"
+msgstr "ปิดเสียง"
+
+msgid "Hours"
+msgstr "รูปแบบชั่วโมง"
+
+msgid "Time zone"
+msgstr "เขตเวลา"
+
+msgid "12 hours"
+msgstr "12 ชั่วโมง"
+
+msgid "24 hours"
+msgstr "24 ชั่วโมง"
+
+msgid "As in the language"
+msgstr "ตามภาษา"
+
+msgid "Back to the usual"
+msgstr "กลับเป็นค่าเดิม"
+
+msgid "Find a setting"
+msgstr "ค้นหาการตั้งค่า"
+
+msgid "Nothing found"
+msgstr "ไม่พบ"
+
 # Dates and times
 
 #. The long date: Monday, 28 December 2026

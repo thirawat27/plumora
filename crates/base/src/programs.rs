@@ -23,7 +23,7 @@ mod tests {
     #[test]
     fn programs_are_found_wherever_the_desktop_was_put() {
         let folder = std::env::temp_dir().join(format!("plumora-place-{}", std::process::id()));
-        let own = folder.join("bin/plumora-session");
+        let own = folder.join("bin/plumora");
         assert_eq!(beside(Some(&own)), Path::new(USUAL));
         std::fs::create_dir_all(folder.join("lib/plumora")).unwrap();
         assert_eq!(beside(Some(&own)), folder.join("lib/plumora"));

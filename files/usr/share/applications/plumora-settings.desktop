@@ -1,0 +1,43 @@
+[Desktop Entry]
+Name=Settings
+Name[th]=การตั้งค่า
+Name[ar]=الإعدادات
+Comment=Change how the desktop and the computer work
+Comment[th]=เปลี่ยนการทำงานของเดสก์ท็อปและคอมพิวเตอร์
+Comment[ar]=تغيير طريقة عمل سطح المكتب والحاسوب
+Exec=plumora settings
+Icon=preferences-system
+Type=Application
+Categories=Settings;DesktopSettings;
+OnlyShowIn=Plumora;
+Actions=personalize;display;sound;network;power;
+
+[Desktop Action personalize]
+Name=Personalize
+Name[th]=ปรับแต่ง
+Name[ar]=التخصيص
+Exec=plumora settings personalize
+
+[Desktop Action display]
+Name=Display
+Name[th]=จอภาพ
+Name[ar]=الشاشة
+Exec=plumora settings display
+
+[Desktop Action sound]
+Name=Sound
+Name[th]=เสียง
+Name[ar]=الصوت
+Exec=plumora settings sound
+
+[Desktop Action network]
+Name=Network
+Name[th]=เครือข่าย
+Name[ar]=الشبكة
+Exec=plumora settings network
+
+[Desktop Action power]
+Name=Power
+Name[th]=พลังงาน
+Name[ar]=الطاقة
+Exec=plumora settings power

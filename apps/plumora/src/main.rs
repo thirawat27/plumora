@@ -6,7 +6,8 @@ mod setting;
 mod trace;
 
 use std::io::{self, Write};
-use std::process::ExitCode;
+use std::os::unix::process::CommandExt;
+use std::process::{Command, ExitCode};
 
 use failure::Failure;
 
@@ -16,6 +17,7 @@ plumora <command>
   setting                  shows all settings
   setting <name>           shows this one
   setting <name> <value>   changes it, and the desktop follows at once. `usual` sets it back
+  settings [page]          opens the settings, at this page
   check                    looks for mistakes in the file with the settings
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
@@ -36,6 +38,13 @@ fn main() -> ExitCode {
     ExitCode::from(code)
 }
 
+/// Becomes the program with the window, so that its word about a wrong page is the word of the command.
+fn settings(page: &[&str]) -> Result<(), Failure> {
+    let program = plumora_base::place_of("plumora-settings");
+    let error = Command::new(&program).args(page).exec();
+    Err(Failure::Failed(format!("cannot start {}: {error}", program.display())))
+}
+
 fn run(words: &[&str]) -> Result<(), Failure> {
     let (json, words) = match words {
         ["--json", rest @ ..] => (true, rest),
@@ -48,6 +57,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["setting"] => setting::all(&mut out, json)?,
         ["setting", name] => setting::one(&mut out, name, json)?,
         ["setting", name, value] => setting::change(name, value)?,
+        ["settings"] => settings(&[])?,
+        ["settings", page] => settings(&[page])?,
         ["check"] => setting::check(&mut out)?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,

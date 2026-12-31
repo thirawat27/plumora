@@ -10,7 +10,7 @@ use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
-use crate::programs::place_of;
+use plumora_base::place_of;
 
 /// The second one needs no 3D, and has no blur.
 const ALL: [&str; 2] = ["luminus", "luminus-plain"];

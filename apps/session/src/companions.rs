@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use std::{io, thread};
 
 use crate::door::Door;
-use crate::programs::place_of;
+use plumora_base::place_of;
 
 /// Knows how everything is, and shows nothing.
 const DAEMON: &str = "plumora-daemon";
