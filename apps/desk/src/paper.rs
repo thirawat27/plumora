@@ -46,6 +46,11 @@ impl Paper {
             }
         }
     }
+
+    /// A file that is not there.
+    pub fn has_gone(&self) -> bool {
+        matches!(self, Self::File(path) if !path.is_file())
+    }
 }
 
 /// Such as `#6A57D5`.
@@ -142,7 +147,8 @@ mod tests {
         let seen = seen.unwrap();
         let dot = |x: usize, y: usize| &seen[(y * 50 + x) * 4..][..4];
         assert_eq!((dot(5, 0), dot(45, 49)), (&[255, 0, 0, 255][..], &[0, 0, 255, 255][..]));
-        assert!(pixels(&Paper::File(file), (50, 50)).is_none(), "it has gone");
+        assert!(!Paper::File(std::env::current_exe().unwrap()).has_gone());
+        assert!(Paper::File(file.clone()).has_gone() && pixels(&Paper::File(file), (50, 50)).is_none());
         assert!(pixels(&paper("/"), (50, 50)).is_none());
     }
 }

@@ -17,6 +17,10 @@ use crate::sky::NEXT;
 /// How often it looks whether a picture is ready.
 const READY: Duration = Duration::from_millis(30);
 
+/// More dots than this take a while, and so many times smaller is the picture before.
+const LARGE: u64 = 1600 * 900;
+const SMALLER: u32 = 4;
+
 #[derive(Default)]
 pub struct Desk {
     shown: HashMap<ScreenId, Shown>,
@@ -26,7 +30,7 @@ pub struct Desk {
 #[derive(Default)]
 struct Shown {
     wanted: Option<(Paper, (u32, u32))>,
-    comes: Option<Receiver<Option<Pixels>>>,
+    comes: Option<Receiver<((u32, u32), Pixels)>>,
     image: Option<ImageId>,
     /// Fades out below the new one.
     old: Option<ImageId>,
@@ -52,6 +56,8 @@ impl Program for Desk {
         let dark = desktop.settings.get(&DARK);
         let now = ZonedDateTime::now();
         let paper = Paper::of(&desktop.settings.get(&WALLPAPER), dark, (now.hour(), now.minute()));
+        // Such as a photo on a disk that is not there today.
+        let paper = if paper.has_gone() { Paper::Own { dark } } else { paper };
         if matches!(paper, Paper::Sky(_)) {
             ui.ctx.request_repaint_after(NEXT);
         }
@@ -73,9 +79,9 @@ impl Shown {
             self.comes = wanted.map(|(paper, size)| begin(paper, size));
         }
         match self.comes.as_ref().map(Receiver::try_recv) {
-            Some(Ok(pixels)) => {
-                self.comes = None;
-                let image = pixels.and_then(|it| ui.ctx.add_image(size.0, size.1, it));
+            Some(Ok((size, pixels))) => {
+                ui.ctx.request_repaint_after(READY);
+                let image = ui.ctx.add_image(size.0, size.1, pixels);
                 if let Some(old) = std::mem::replace(&mut self.old, self.image.take()) {
                     ui.ctx.remove_image(old);
                 }
@@ -108,15 +114,24 @@ impl Shown {
     }
 }
 
-fn begin(paper: Paper, size: (u32, u32)) -> Receiver<Option<Pixels>> {
+/// A large screen gets a small picture first, for which nobody has to wait.
+fn begin(paper: Paper, size: (u32, u32)) -> Receiver<((u32, u32), Pixels)> {
     let (gives, comes) = channel();
     thread::spawn(move || {
-        let pixels = pixels(&paper, size);
-        if pixels.is_none() && !matches!(paper, Paper::Color(_)) {
-            eprintln!("plumora-desk: this is no picture: {paper:?}");
+        let is_large = u64::from(size.0) * u64::from(size.1) > LARGE && !matches!(paper, Paper::File(_));
+        let small = is_large.then_some((size.0.div_ceil(SMALLER), size.1.div_ceil(SMALLER)));
+        for size in small.into_iter().chain([size]) {
+            let Some(pixels) = pixels(&paper, size) else {
+                if !matches!(paper, Paper::Color(_)) {
+                    eprintln!("plumora-desk: this is no picture: {paper:?}");
+                }
+                return;
+            };
+            // Nobody waits for it any more when another one is wanted.
+            if gives.send((size, pixels)).is_err() {
+                return;
+            }
         }
-        // Nobody waits for it any more when another one is wanted.
-        let _ = gives.send(pixels);
     });
     comes
 }
