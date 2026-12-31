@@ -124,6 +124,7 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | --- | --- | --- |
 | `alt+f2` | `ask run` | A field for a command. Enter runs it, and Tab runs it in a terminal |
 | `super+v` | `ask clips` | What you have copied, to paste it again |
+| `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.

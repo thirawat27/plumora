@@ -1,8 +1,9 @@
-//! A field and a list in the middle of the screen, for something that is quickly done: to run a command, or to take
-//! something again that was copied before.
+//! A field and a list in the middle of the screen, for something that is quickly done: to run a command, to take
+//! something again that was copied before, or to find one of the small pictures for a text.
 
 mod clips;
 mod commands;
+mod emoji;
 mod view;
 
 use std::time::Instant;
@@ -24,6 +25,7 @@ pub enum Kind {
     /// What was typed is given to a shell. It is not written down anywhere, because there can be a password in it.
     Run(Commands),
     Clips,
+    Emoji,
 }
 
 #[derive(Default)]
@@ -49,6 +51,8 @@ struct Open {
 enum Wanted {
     Up(usize),
     Down(usize),
+    /// To the one before or after, where they stand beside each other.
+    Beside(bool),
     Choose,
     Terminal,
     Forget,
@@ -79,6 +83,7 @@ impl Quick {
         let kind = match what {
             "run" => Kind::Run(Commands::read()),
             "clips" => Kind::Clips,
+            "emoji" => Kind::Emoji,
             _ => return false,
         };
         let is_same = |open: &Open| std::mem::discriminant(&open.kind) == std::mem::discriminant(&kind);
@@ -132,15 +137,17 @@ impl Open {
             self.field.begin(ui.ctx.time());
         }
         let before = self.field.text().to_string();
-        let mut keys = take_keys(ui, before.is_empty());
+        let is_grid = matches!(self.kind, Kind::Emoji);
+        let mut keys = take_keys(ui, before.is_empty(), is_grid);
         let rows = self.rows(clips, desktop);
         let (hint, foot) = match self.kind {
             Kind::Run(_) => (to_say("Type a command"), to_say("Enter runs it, and Tab runs it in a terminal")),
             Kind::Clips => {
                 (to_say("Search what you have copied"), to_say("Enter takes it again, to paste it. Delete forgets it"))
             }
+            Kind::Emoji => (to_say("Search emoji"), to_say("Enter copies it, to paste it")),
         };
-        let sheet = Sheet::new(all, rows.len(), desktop.words.is_from_right());
+        let sheet = Sheet::new(all, (rows.len(), is_grid), desktop.words.is_from_right());
         panel(ui, sheet.panel, view::CORNERS);
         self.field.show(ui, sheet.search(), desktop.words.say(hint), sheet.is_mirrored);
         self.marked = self.marked.min(rows.len().saturating_sub(1));
@@ -153,21 +160,24 @@ impl Open {
                 Kind::Clips if before.is_empty() => to_say("Nothing is copied yet"),
                 Kind::Run(_) if before.trim().is_empty() => "",
                 Kind::Run(_) => to_say("There is no such command"),
-                Kind::Clips => to_say("Nothing found"),
+                Kind::Clips | Kind::Emoji => to_say("Nothing found"),
             };
             view::show_nothing(ui, &sheet, desktop.words.say(text));
         }
-        view::show_foot(ui, &sheet, self.why.as_deref().unwrap_or_else(|| desktop.words.say(foot)), self.why.is_some());
+        let name = rows.get(self.marked).filter(|_| is_grid).map(|row| row.title.as_str());
+        view::show_foot(ui, &sheet, self.why.as_deref().unwrap_or(desktop.words.say(foot)), self.why.is_some(), name);
         let mut is_done = false;
         for key in keys {
             ui.ctx.request_repaint();
             let last = rows.len().saturating_sub(1);
             match key {
-                Wanted::Up(by) => self.marked = self.marked.saturating_sub(by),
-                Wanted::Down(by) => self.marked = (self.marked + by).min(last),
+                Wanted::Up(by) => self.marked = self.marked.saturating_sub(by * sheet.columns()),
+                Wanted::Down(by) => self.marked = (self.marked + by * sheet.columns()).min(last),
+                Wanted::Beside(is_right) if is_right != sheet.is_mirrored => self.marked = (self.marked + 1).min(last),
+                Wanted::Beside(_) => self.marked = self.marked.saturating_sub(1),
                 Wanted::Leave => is_done = true,
                 Wanted::Choose | Wanted::Terminal | Wanted::Forget => {
-                    is_done |= rows.get(self.marked).is_some_and(|row| self.act(key, row, desktop));
+                    is_done |= rows.get(self.marked).is_some_and(|row| self.act(key, row, ui, desktop));
                 }
             }
             self.rolled = sheet.roll_to(self.marked, self.rolled);
@@ -183,11 +193,12 @@ impl Open {
         match &mut self.kind {
             Kind::Run(commands) => commands.rows(self.field.text().trim(), &desktop.words),
             Kind::Clips => clips::rows(clips, self.field.text(), &desktop.words),
+            Kind::Emoji => emoji::rows(self.field.text(), &desktop.words),
         }
     }
 
     /// Says whether that was all.
-    fn act(&mut self, wanted: Wanted, row: &Row, desktop: &mut Desktop) -> bool {
+    fn act(&mut self, wanted: Wanted, row: &Row, ui: &mut Ui, desktop: &mut Desktop) -> bool {
         match (&self.kind, wanted) {
             (Kind::Run(_), Wanted::Choose | Wanted::Terminal) => {
                 match run_line(&row.title, wanted == Wanted::Terminal) {
@@ -204,18 +215,24 @@ impl Open {
                 desktop.act(Act::Clip(ClipAct::Forget(row.number)));
                 false
             }
+            (Kind::Emoji, Wanted::Choose) => {
+                ui.ctx.copy_text(row.about.clone());
+                true
+            }
             _ => false,
         }
     }
 }
 
 /// Takes the keys of the list before the field sees them.
-fn take_keys(ui: &mut Ui, is_empty: bool) -> Vec<Wanted> {
+fn take_keys(ui: &mut Ui, is_empty: bool, is_grid: bool) -> Vec<Wanted> {
     let mut wanted = Vec::new();
     for key in ui.ctx.input.take_keys() {
         wanted.push(match key {
             Key::Up => Wanted::Up(1),
             Key::Down => Wanted::Down(1),
+            Key::Left if is_grid => Wanted::Beside(false),
+            Key::Right if is_grid => Wanted::Beside(true),
             Key::PageUp => Wanted::Up(view::MOST),
             Key::PageDown => Wanted::Down(view::MOST),
             Key::Enter => Wanted::Choose,

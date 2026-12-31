@@ -40,8 +40,8 @@ static SAME: [(&dyn Named, &str); 27] = [
 ];
 
 /// Keys that the window manager does not have on its own.
-const KEYS_OF_OURS: [(&str, &str); 3] =
-    [("alt+f2", "ask run"), ("super+v", "ask clips"), ("ctrl+alt+delete", "ask leave")];
+const KEYS_OF_OURS: [(&str, &str); 4] =
+    [("alt+f2", "ask run"), ("super+v", "ask clips"), ("super+.", "ask emoji"), ("ctrl+alt+delete", "ask leave")];
 
 /// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
 /// What nobody has chosen here is left to those lines.
