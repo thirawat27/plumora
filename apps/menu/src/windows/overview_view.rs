@@ -3,7 +3,9 @@
 use alovira::{Color, Corners, Cursor, Icon, Motion, Rect, Sense, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::surface::{ScreenId, Window, WindowId};
 use plumora_look::words::to_say;
-use plumora_look::{CALLS, Desktop, Picture, button, layout, panel, picture, show_icon, show_picture, show_window};
+use plumora_look::{
+    CALLS, Desktop, Picture, button, layout, panel, picture, show_icon, show_picture, show_window, space_name,
+};
 
 use super::plan::plan;
 use super::sheet::{Does, Goal, HEAD, INNER, LINE, Pull, Seen, Sheet, pulled};
@@ -166,11 +168,9 @@ fn show_space(
             shown.sizes.push((window.id, pixels(ui, small)));
         }
     }
-    let name = if place.width() < 90.0 {
-        space.number.to_string()
-    } else {
-        desktop.words.fill("Workspace {number}", &[("number", &space.number.to_string())])
-    };
+    let is_named = space.name != space.number.to_string();
+    let name =
+        if place.width() < 90.0 && !is_named { space.number.to_string() } else { space_name(space, &desktop.words) };
     below(ui, place, &name);
     let end = Rect::from_center_size(
         vec2(if sheet.is_mirrored { place.min.x + 15.0 } else { place.max.x - 15.0 }, place.min.y + 15.0),

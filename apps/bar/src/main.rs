@@ -14,6 +14,7 @@ mod parts;
 mod programs;
 mod rail;
 mod spaces;
+mod spare;
 mod status;
 mod teller;
 mod tray;

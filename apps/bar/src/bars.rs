@@ -18,6 +18,7 @@ use crate::panel::{self, Panel};
 use crate::parts::{Placed, arrange};
 use crate::programs::{self, DESKTOP, LOGO, OVERVIEW};
 use crate::rail::{BUTTON, CORNERS, DEPTH, MARGIN, Rail, area, edges, place, reach};
+use crate::spare::Spare;
 use crate::status::{Opens, Status};
 use crate::teller::{Teller, side};
 use crate::tray::{self, Spot, Tray};
@@ -41,6 +42,7 @@ pub struct Bars {
     away: HashMap<(String, Edge), Away>,
     /// The windows of each screen that were put away together.
     hidden: HashMap<String, Vec<WindowId>>,
+    spare: Spare,
     tips: Tips,
     order: Order,
     signs: Signs,
@@ -142,6 +144,7 @@ impl Program for Bars {
         {
             desktop.wish(window.id, Wish::Use);
         }
+        self.spare.follow(desktop);
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.

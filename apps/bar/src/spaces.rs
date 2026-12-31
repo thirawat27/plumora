@@ -2,7 +2,7 @@
 
 use alovira::{Color, Corners, Rect, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::surface::{ScreenId, Space};
-use plumora_look::{Desktop, layout};
+use plumora_look::{Desktop, layout, space_name};
 
 use crate::rail::BUTTON;
 use crate::teller::Teller;
@@ -40,7 +40,7 @@ pub fn show(ui: &mut Ui, teller: &mut Teller, start: f32, screen: ScreenId, desk
         let place = rail.place(start + PADDING + index as f32 * LONG, LONG);
         let response = plumora_look::button(ui, ("workspace", index), around(place).shrink(2.0), false);
         show_one(ui, place, space);
-        let name = desktop.words.fill("Workspace {number}", &[("number", &space.number.to_string())]);
+        let name = space_name(space, &desktop.words);
         teller.tell(ui, &response, place, &name);
         if response.clicked && !space.active {
             chosen = Some(space.id);

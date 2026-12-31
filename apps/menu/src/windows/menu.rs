@@ -7,7 +7,7 @@ use plumora_look::surface::{
     Area, Can, Depth, Edges, Keys, Layer, Look, MenuWanted, Part, Screen, ScreenId, Side, Window, Wish,
 };
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Answer, Before, Choice, Desktop, Item, Menu};
+use plumora_look::{Answer, Before, Choice, Desktop, Item, Menu, space_name};
 
 pub const NAME: &str = "plumora-window-menu";
 
@@ -70,8 +70,9 @@ impl WindowMenu {
             self.close();
             return nothing;
         };
-        let count = desktop.spaces.iter().filter(|space| space.screen == wanted.screen).count() as u32;
-        let list = |page| items(page, &window, count, &desktop.screens, &desktop.words);
+        let here = desktop.spaces.iter().filter(|space| space.screen == wanted.screen);
+        let spaces: Vec<String> = here.map(|space| space_name(space, &desktop.words)).collect();
+        let list = |page| items(page, &window, &spaces, &desktop.screens, &desktop.words);
         let menu = open.menu.get_or_insert_with(|| {
             let around = rect(wanted.at.0 as f32, wanted.at.1 as f32, 0.0, 0.0);
             Menu::new(ui, (&layer(wanted.screen), Side::Below), around, list(Page::Main))
@@ -125,8 +126,8 @@ fn beside(all: Rect, at: Vec2, size: Vec2, is_mirrored: bool) -> Rect {
     rect(left.round(), top.round(), size.x, size.y)
 }
 
-/// `spaces` is how many workspaces its screen has.
-fn items(page: Page, window: &Window, spaces: u32, screens: &[Screen], words: &Words) -> Vec<Item<Does>> {
+/// `spaces` is what the workspaces of its screen are called.
+fn items(page: Page, window: &Window, spaces: &[String], screens: &[Screen], words: &Words) -> Vec<Item<Does>> {
     let choice = |text: &str, wish| Item::choice(words.say(text), Does::Wish(wish));
     let check = |text: &str, is_on, wish: fn(bool) -> Wish| {
         let before = Some(Before::Check(is_on));
@@ -178,7 +179,7 @@ fn items(page: Page, window: &Window, spaces: u32, screens: &[Screen], words: &W
             if resize && (!loosen || window.loose) {
                 items.push(opens(to_say("Part of the screen"), Page::Parts));
             }
-            if spaces > 1 {
+            if spaces.len() > 1 {
                 items.push(opens(to_say("To another workspace"), Page::Spaces));
             }
             if others().next().is_some() {
@@ -205,18 +206,17 @@ fn items(page: Page, window: &Window, spaces: u32, screens: &[Screen], words: &W
             [back("Part of the screen"), Item::Line].into_iter().chain(parts).collect()
         }
         Page::Spaces => {
-            let one = |number: u32| {
-                let text = words.fill("Workspace {number}", &[("number", &number.to_string())]);
+            let one = |(number, text): (u32, &String)| {
                 let is_here = window.space == number && !window.everywhere;
                 Item::Choice(Choice {
-                    text,
+                    text: text.clone(),
                     before: Some(Before::Radio(is_here)),
                     is_off: false,
                     opens: false,
                     does: Does::Wish(Wish::ToSpace(number)),
                 })
             };
-            [back("To another workspace"), Item::Line].into_iter().chain((1..=spaces).map(one)).collect()
+            [back("To another workspace"), Item::Line].into_iter().chain((1..).zip(spaces).map(one)).collect()
         }
         Page::Screens => {
             let one = |screen: &Screen| Item::choice(screen.name.clone(), Does::Wish(Wish::ToScreen(screen.id)));
@@ -240,7 +240,8 @@ mod tests {
             Item::Choice(Choice { text, .. }) => text,
             Item::Line => "-".into(),
         };
-        items(page, window, spaces, screens, &words).into_iter().map(text).collect()
+        let spaces: Vec<String> = (1..=spaces).map(|number| format!("Workspace {number}")).collect();
+        items(page, window, &spaces, screens, &words).into_iter().map(text).collect()
     }
 
     fn screen(name: &str) -> Screen {
@@ -284,8 +285,9 @@ mod tests {
         assert_eq!(texts(Page::Screens)[2..], ["DP-2"]);
         assert_eq!(texts(Page::Parts).len(), 10);
         let words = Words::of(Language::from_locale("C"));
-        let second = items(Page::Spaces, &window, 3, &[], &words).swap_remove(3);
-        assert!(matches!(second, Item::Choice(Choice { does: Does::Wish(Wish::ToSpace(2)), .. })));
+        let second = items(Page::Spaces, &window, &["1", "Mail", "3"].map(String::from), &[], &words).swap_remove(3);
+        assert!(matches!(&second, Item::Choice(Choice { does: Does::Wish(Wish::ToSpace(2)), .. })));
+        assert!(matches!(second, Item::Choice(Choice { text, .. }) if text == "Mail"));
     }
 
     #[test]
