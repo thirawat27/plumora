@@ -5,7 +5,7 @@ use std::io::Read;
 use std::path::Path;
 use std::sync::Arc;
 
-use alovira::{Id, ImageId, Rect, Ui};
+use alovira::{Color, Id, ImageId, Rect, Ui, vec2};
 use plumora_link::Pixels;
 use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 use resvg::usvg::{Options, Resolvers, Tree};
@@ -32,6 +32,24 @@ pub enum Icon {
 /// Draws it as large as there is room, in the middle.
 pub fn show_picture(ui: &mut Ui, place: Rect, picture: Picture) {
     show(ui, place, ("picture", picture.name), |size| draw(picture.svg, size));
+}
+
+/// Fills the place with it, cut where it is too long. It is drawn once, so this is only for small places.
+pub fn show_cover(ui: &mut Ui, place: Rect, corners: f32, picture: Picture) {
+    const SIZE: (u32, u32) = (640, 360);
+    let id = Id::new(("cover", picture.name));
+    let known: Option<ImageId> = ui.ctx.get(id);
+    let image = known.or_else(|| {
+        let image = cover(picture.svg, SIZE).and_then(|rgba| ui.ctx.add_image(SIZE.0, SIZE.1, rgba));
+        ui.ctx.set(id, image);
+        image
+    });
+    if let Some(image) = image {
+        let (wide, high) = (place.width() / SIZE.0 as f32, place.height() / SIZE.1 as f32);
+        let most = wide.max(high);
+        let part = Rect::from_center_size(vec2(0.5, 0.5), vec2(wide / most, high / most));
+        ui.painter().image_part(place, corners, image, part, Color::WHITE);
+    }
 }
 
 /// The icon of a sign. It can become another one at any time, so each `slot` has only one image. What has a single color
@@ -185,6 +203,17 @@ fn halved(picture: &Pixmap) -> Option<Pixmap> {
         }
     }
     Some(half)
+}
+
+fn cover(svg: &[u8], (width, height): (u32, u32)) -> Option<Vec<u8>> {
+    let tree = Tree::from_data(svg, &Options::default(), &Resolvers::default()).ok()?;
+    let mut pixels = Pixmap::new(width, height)?;
+    let (width, height, own) = (width as f32, height as f32, tree.size());
+    let scale = (width / own.width()).max(height / own.height());
+    let away = |room: f32, long: f32| (room - long * scale) / 2.0;
+    let place = Transform::from_translate(away(width, own.width()), away(height, own.height()));
+    resvg::render(&tree, place.pre_scale(scale, scale), &mut pixels.as_mut());
+    Some(pixels.take_demultiplied())
 }
 
 /// The pixels of a square: red, green, blue and opacity. Nothing when it is no drawing.
