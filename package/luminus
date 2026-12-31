@@ -1,4 +1,4 @@
 # Luminus, the window manager that Plumora brings along: its version, its commit, and the SHA-256 of
 # https://github.com/thirawat27/luminus/archive/<commit>.tar.gz. Its repository also says which C libraries it needs, and
-# has the patches for them. protocol/luminus-shell-v1.xml has to be the one of this version: the tests compare them.
+# has the patches for them. protocol/luminus-shell.xml has to be the one of this version: the tests compare them.
 1.0.0-alpha.0 5986b1d85dd1f0e8172eb0697b7ee59814fd0850 fc7290fd61f8b531c2eed53cdfd8e9d4d0e07ab45e4162a8325b5a8c0ef51309
