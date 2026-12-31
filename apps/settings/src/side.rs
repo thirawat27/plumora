@@ -1,15 +1,16 @@
 //! The list of the pages, and what was looked for.
 
-use alovira::{Scroll, TextField, TextStyle, Ui, Weight, rect, vec2};
+use alovira::access::{AccessNode, Role};
+use alovira::{Motion, Scroll, TextField, TextStyle, Ui, Weight, rect, vec2};
 use plumora_look::{Desktop, button, layout, show_picture};
 
 use crate::find::find;
 use crate::pages::PAGES;
 
-const HIGH: f32 = 36.0;
+const HIGH: f32 = 34.0;
 const HIGH_FOUND: f32 = 48.0;
 const ICON: f32 = 22.0;
-const NAME: TextStyle = TextStyle::new(14.5).max_lines(1);
+const NAME: TextStyle = TextStyle::new(14.0).max_lines(1);
 const GROUP: TextStyle = TextStyle::new(12.5).weight(Weight::Semibold).max_lines(1);
 
 #[derive(Default)]
@@ -25,6 +26,7 @@ pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Cho
     let hint = desktop.words.say("Find a setting");
     ui.add(TextField::new(hint, &mut side.wanted).search().width(wide));
     ui.space(4.0);
+    ui.spacing = 2.0;
     let mut chosen = None;
     Scroll::vertical().show(ui, |ui| {
         if side.wanted.trim().is_empty() {
@@ -80,7 +82,12 @@ fn entry(
 ) -> bool {
     let high = if texts.len() > 1 { HIGH_FOUND } else { HIGH };
     let place = ui.allocate(vec2(ui.available_width(), high));
-    let response = button(ui, name, place, is_open);
+    let response = button(ui, name, place, false);
+    let dark = ui.ctx.theme.dark;
+    let light = ui.ctx.animate(response.id.with("open"), f32::from(u8::from(is_open)), Motion::SMOOTH);
+    let accent = ui.ctx.theme.accent.fade(light * if dark { 0.55 } else { 0.13 });
+    ui.painter().fill(place, 10.0, accent);
+    ui.describe(|| AccessNode::new(response.id, Role::Tab, place, texts[0]).toggled(is_open));
     let is_mirrored = desktop.words.is_from_right();
     let icon = if is_mirrored { place.max.x - 10.0 - ICON } else { place.min.x + 10.0 };
     show_picture(ui, rect(icon, place.center().y - 0.5 * ICON, ICON, ICON), PAGES[page].icon);

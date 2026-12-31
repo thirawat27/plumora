@@ -2,8 +2,8 @@
 
 use alovira::{Rect, Scroll, Ui, vec2};
 use plumora_look::link::{Act, State, Topic};
-use plumora_look::surface::{Look, OwnWindow};
-use plumora_look::{Desktop, Program};
+use plumora_look::surface::OwnWindow;
+use plumora_look::{Desktop, Program, TITLE_BUTTONS};
 
 use crate::here::{Computer, Here};
 use crate::pages::{PAGES, called};
@@ -11,8 +11,13 @@ use crate::side::{self, Side};
 
 /// The name of its .desktop file.
 const NAME: &str = "plumora-settings";
-const SIDE: f32 = 228.0;
-const AROUND: f32 = 16.0;
+const SIDE: f32 = 208.0;
+const AROUND: f32 = 20.0;
+/// Between the list and the line beside it, and between that and the page.
+const BESIDE: f32 = 14.0;
+const PAGE: f32 = 18.0;
+/// Where a page begins, below its title.
+const TOP: f32 = 70.0;
 /// Wider lines are hard to follow with the eyes.
 const WIDEST: f32 = 760.0;
 
@@ -35,7 +40,7 @@ impl Control {
 impl Program for Control {
     fn window(&self, desktop: &Desktop) -> Option<OwnWindow> {
         let title = desktop.words.say(PAGES[self.page].title).to_string();
-        Some(OwnWindow { program: NAME, title, size: (920, 560), least: (560, 360) })
+        Some(OwnWindow { program: NAME, title, size: (920, 620), least: (600, 360) })
     }
 
     fn topics(&self) -> &[Topic] {
@@ -52,49 +57,45 @@ impl Program for Control {
         }
     }
 
-    fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+    fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
         if std::mem::take(&mut self.is_called) {
             desktop.act(Act::Raise(NAME.into()));
         }
         let whole = ui.area();
-        let ground = ui.ctx.theme.color(&plumora_look::GROUND);
-        ui.painter().fill(whole, 0.0, ground);
         let is_mirrored = desktop.words.is_from_right();
-        let inner = whole.shrink(AROUND);
-        let (side, page) = if is_mirrored {
-            let line = inner.max.x - SIDE;
-            (
-                Rect::from_min_max(vec2(line, inner.min.y), inner.max),
-                Rect::from_min_max(inner.min, vec2(line - AROUND, inner.max.y)),
-            )
-        } else {
-            let line = inner.min.x + SIDE;
-            (
-                Rect::from_min_max(inner.min, vec2(line, inner.max.y)),
-                Rect::from_min_max(vec2(line + AROUND, inner.min.y), inner.max),
-            )
+        // A place that is told from the side at which the lines begin.
+        let part = |from: f32, to: f32, top: f32, bottom: f32| {
+            let (left, right) = if is_mirrored {
+                (whole.max.x - to, whole.max.x - from)
+            } else {
+                (whole.min.x + from, whole.min.x + to)
+            };
+            Rect::from_min_max(vec2(left, whole.min.y + top), vec2(right, whole.max.y - bottom))
         };
+        let line = AROUND + SIDE + BESIDE;
+        let color = ui.surface.separator();
+        ui.painter().fill(part(line, line + 1.0, AROUND, AROUND), 0.0, color);
         let name = ui.name("side");
+        let side = part(AROUND, AROUND + SIDE, AROUND, 8.0);
         let chosen = ui.at(name, side, |ui| side::show(ui, &mut self.side, self.page, desktop)).inner;
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
         }
         let Self { page: open, computer, mark, .. } = self;
         let page_of = &PAGES[*open];
-        let wide = page.width().min(WIDEST);
-        let left = page.min.x + 0.5 * (page.width() - wide);
-        let page = Rect::from_min_max(vec2(left, page.min.y), vec2(left + wide, page.max.y));
+        let room = whole.width() - line - 2.0 * PAGE;
+        let wide = room.min(WIDEST);
+        let from = line + PAGE + 0.5 * (room - wide);
+        let mut here = Here { desktop, computer, mark: *mark, is_mirrored, is_first: true };
+        let title = here.say(page_of.title);
+        let name = ui.name("title");
+        ui.at(name, part(from, whole.width() - TITLE_BUTTONS, 16.0, 0.0), |ui| here.title(ui, &title));
         let name = ui.name(("page", *open));
-        ui.at(name, page, |ui| {
-            let mut here = Here { desktop, computer, mark: *mark, is_mirrored, is_first: true };
-            let title = here.say(page_of.title);
-            here.title(ui, &title);
+        ui.at(name, part(from, from + wide, TOP, 0.0), |ui| {
             Scroll::vertical().show(ui, |ui| {
                 (page_of.draw)(ui, &mut here);
                 ui.space(AROUND);
             });
         });
-        let all = plumora_look::surface::Area::new(0, 0, whole.width() as i32, whole.height() as i32);
-        Look { input: None, blurred: vec![all] }
     }
 }
