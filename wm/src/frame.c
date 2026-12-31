@@ -11,6 +11,7 @@
 #include "effects.h"
 #include "scene.h"
 #include "server.h"
+#include "settings.h"
 #include "tabs.h"
 #include "title.h"
 #include "window.h"
@@ -116,7 +117,8 @@ static void update(struct frame *frame) {
 		height + margins.top + margins.bottom};
 
 	// Inside of the line the corners are a little less round.
-	int radius = loose ? WINDOW_RADIUS - margins.left : 0;
+	const int whole = loose ? settings()->corners : 0;
+	int radius = whole > margins.left ? whole - margins.left : 0;
 	struct rounding rounding = {
 		.box = {0, 0, window->box.width, window->box.height},
 		.corners = {titled ? 0 : radius, titled ? 0 : radius, radius, radius},
@@ -127,14 +129,14 @@ static void update(struct frame *frame) {
 	update_title(frame, keeps_title, radius, rolled ? radius : 0);
 
 	if (frame->shadow != NULL) {
-		wlr_scene_node_set_enabled(frame->shadow, loose);
-		effects_shadow_place(frame->shadow, all, loose ? WINDOW_RADIUS : 0, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
+		wlr_scene_node_set_enabled(frame->shadow, loose && settings()->shadows);
+		effects_shadow_place(frame->shadow, all, whole, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
 			window->active ? shadow_active : shadow_other);
 	}
 	if (frame->line != NULL) {
 		wlr_scene_node_set_enabled(frame->line, titled && loose);
 		if (titled && loose) {
-			effects_line_place(frame->line, all, WINDOW_RADIUS, titles_line());
+			effects_line_place(frame->line, all, whole, titles_line());
 		}
 	}
 	wlr_scene_node_set_enabled(&frame->grip->node, titled && loose);

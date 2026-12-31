@@ -4,10 +4,19 @@
 
 #include <stdint.h>
 
+struct screen;
 struct server;
+struct space;
 
 void spaces_start(struct server *server);
 void spaces_finish(struct server *server);
+
+enum {
+	SPACES_MOST = 32, // on one screen, so that no program can fill the memory with them
+};
+
+// The workspace with this number, from 1 on. Those that are missing up to it are made.
+struct space *spaces_reach(struct screen *screen, unsigned number);
 
 // All of these are about the screen that was used last. The first workspace has the number 1.
 void space_go(struct server *server, uint32_t number);

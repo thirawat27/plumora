@@ -1,6 +1,7 @@
 #include "pointer.h"
 
 #include <linux/input-event-codes.h>
+#include <math.h>
 #include <stdlib.h>
 #include <time.h>
 #include <wlr/types/wlr_cursor.h>
@@ -13,11 +14,14 @@
 
 #include "below.h"
 #include "cursor.h"
+#include "follow.h"
 #include "frame.h"
 #include "grab.h"
 #include "press.h"
 #include "scene.h"
 #include "server.h"
+#include "settings.h"
+#include "tap.h"
 #include "window.h"
 #include "windows.h"
 
@@ -46,7 +50,7 @@ static void carry(struct pointer *pointer) {
 		(int)pointer->cursor->y);
 }
 
-static void pass(struct pointer *pointer, uint32_t time) {
+static void pass(struct pointer *pointer, uint32_t time, bool by_hand) {
 	struct wlr_seat *seat = pointer->server->seat;
 	const struct wlr_seat_pointer_state *state = &seat->pointer_state;
 	// While a button is held, all belongs to the surface where it went down. Menus and what is dragged have ways of
@@ -58,6 +62,9 @@ static void pass(struct pointer *pointer, uint32_t time) {
 	}
 	struct below below = below_at(pointer->server, pointer->cursor->x, pointer->cursor->y);
 	struct window *held = frame_held();
+	if (by_hand && held == NULL && !wlr_seat_pointer_has_grab(seat)) {
+		follow_pointer(pointer->server, below_window(&below));
+	}
 	if (below.surface == NULL || held != NULL) {
 		struct window *window = held != NULL ? held : below_window(&below);
 		cursor_show(pointer->server, frame_point(window, pointer->cursor->x, pointer->cursor->y));
@@ -74,7 +81,7 @@ static void pass(struct pointer *pointer, uint32_t time) {
 static void moved(struct pointer *pointer, uint32_t time) {
 	if (!grab_moved(pointer->cursor->x, pointer->cursor->y)) {
 		carry(pointer);
-		pass(pointer, time);
+		pass(pointer, time, true);
 	}
 }
 
@@ -112,13 +119,13 @@ void pointer_button(struct server *server, uint32_t button, bool down, uint32_t 
 		grab_end(pointer->cursor->x, pointer->cursor->y);
 		// The program has seen the button go down, so it has to see it go up.
 		wlr_seat_pointer_notify_button(server->seat, time, button, state);
-		pass(pointer, time);
+		pass(pointer, time, false);
 		return;
 	}
 	if (!down && frame_held() != NULL) {
 		if (button == BTN_LEFT) {
 			frame_release();
-			pass(pointer, time);
+			pass(pointer, time, false);
 		}
 		return;
 	}
@@ -127,7 +134,7 @@ void pointer_button(struct server *server, uint32_t button, bool down, uint32_t 
 	}
 	wlr_seat_pointer_notify_button(server->seat, time, button, state);
 	if (!down) {
-		pass(pointer, time);
+		pass(pointer, time, false);
 	}
 }
 
@@ -135,14 +142,18 @@ static void on_button(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, button);
 	const struct wlr_pointer_button_event *event = data;
 	cursor_reveal(pointer->server);
+	tap_spoil();
 	pointer_button(pointer->server, event->button, event->state == WL_POINTER_BUTTON_STATE_PRESSED, event->time_msec);
 }
 
 static void on_axis(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, axis);
 	const struct wlr_pointer_axis_event *event = data;
-	wlr_seat_pointer_notify_axis(pointer->server->seat, event->time_msec, event->orientation, event->delta,
-		event->delta_discrete, event->source, event->relative_direction);
+	tap_spoil();
+	const bool by_fingers = event->source == WL_POINTER_AXIS_SOURCE_FINGER;
+	const double times = (by_fingers ? settings()->touchpad_scroll : settings()->mouse_scroll) / 100.0;
+	wlr_seat_pointer_notify_axis(pointer->server->seat, event->time_msec, event->orientation, event->delta * times,
+		(int32_t)lround(event->delta_discrete * times), event->source, event->relative_direction);
 }
 
 static void on_frame(struct wl_listener *listener, void *data) {
@@ -200,7 +211,7 @@ static void on_start_drag(struct wl_listener *listener, void *data) {
 
 static void on_let_go(struct wl_listener *listener, void *data) {
 	struct pointer *pointer = wl_container_of(listener, pointer, let_go);
-	pass(pointer, 0);
+	pass(pointer, 0, false);
 }
 
 static void listen(struct wl_signal *signal, struct wl_listener *listener, wl_notify_func_t notify) {

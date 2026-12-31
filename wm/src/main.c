@@ -23,13 +23,18 @@
 #include "background.h"
 #include "desktop.h"
 #include "cursor.h"
+#include "command.h"
+#include "config.h"
 #include "device.h"
 #include "effects.h"
+#include "follow.h"
 #include "keyboard.h"
 #include "layer.h"
+#include "layout.h"
 #include "list.h"
 #include "pointer.h"
 #include "programs.h"
+#include "rule.h"
 #include "screen.h"
 #include "server.h"
 #include "shortcut.h"
@@ -46,13 +51,18 @@
 #include "xdg.h"
 
 static const char help[] =
-	"luminus [--ready <number>] [--trusted <number>] [--trust-all]\n"
+	"luminus                          is a window manager, from a console or in a window of another one\n"
+	"luminus check [file]             says what is wrong with the settings\n"
+	"luminus actions                  lists everything that a key can do\n"
+	"luminus example                  shows a file with all settings\n"
 	"\n"
-	"The window manager of Plumora. To start the desktop, use plumora-session.\n"
+	"The settings are in ~/.config/luminus/luminus.conf. As a window manager it also takes:\n"
 	"\n"
+	"  --config <file>     has other settings. \"none\" is no file\n"
 	"  --ready <number>    writes what programs need in WAYLAND_DISPLAY and in DISPLAY to this open file, each\n"
 	"                      in a line, once they may come. The second line is empty when there is no Xwayland\n"
-	"  --trusted <number>  the socket through which the programs of the desktop come, each as an open file\n"
+	"  --trusted <number>  the socket through which the programs of a desktop come, each as an open file. Such a\n"
+	"                      desktop has settings of its own, so there is no file unless --config names one\n"
 	"  --trust-all         lets every program type, click and look at the screen: only for tests\n";
 
 // How it ends when another window manager may still be able to draw on this computer.
@@ -127,9 +137,10 @@ static void trust_all(struct server *server) {
 	trial_start(server);
 }
 
-static bool start(struct server *server) {
+static bool start(struct server *server, const char *config) {
 	parts.server = server;
 	wl_signal_init(&server->events.window_shown);
+	wl_signal_init(&server->events.window_ready);
 	wl_signal_init(&server->events.screen_gone);
 	wl_signal_init(&server->events.screens_change);
 	wl_signal_init(&server->events.stage_change);
@@ -138,6 +149,8 @@ static bool start(struct server *server) {
 	wl_signal_init(&server->events.screen_free);
 	wl_signal_init(&server->events.choice_change);
 	wl_signal_init(&server->events.let_go);
+	wl_signal_init(&server->events.settings_change);
+	wl_signal_init(&server->events.reload);
 	wl_signal_init(&server->events.titles_change);
 	server->display = wl_display_create();
 	if (server->display == NULL) {
@@ -175,9 +188,10 @@ static bool start(struct server *server) {
 	server->compositor = wlr_compositor_create(server->display, 6, server->renderer);
 	server->seat = wlr_seat_create(server->display, "seat0");
 
-	if (!shortcuts_start()) {
+	if (!shortcuts_start() || !config_start(server, config)) {
 		return false;
 	}
+	layouts_start(server);
 	screens_start(server);
 	effects_start(server);
 	background_start(server);
@@ -186,6 +200,7 @@ static bool start(struct server *server) {
 	cursor_start(server);
 	devices_start(server);
 	pointer_start(server);
+	follow_start(server);
 	touch_start(server);
 	windows_start(server);
 	tiles_start(server);
@@ -197,6 +212,7 @@ static bool start(struct server *server) {
 	attention_start(server);
 	list_start(server);
 	desktop_start(server);
+	rules_start(server);
 	spaces_start(server);
 	arrange_start(server);
 	stage_start(server);
@@ -230,6 +246,14 @@ static bool run(struct server *server, int ready) {
 		return false;
 	}
 	wlr_log(WLR_INFO, "Programs may come to %s", socket);
+	// For those that are started from here.
+	setenv("WAYLAND_DISPLAY", socket, 1);
+	if (x11_display() != NULL) {
+		setenv("DISPLAY", x11_display(), 1);
+	} else {
+		unsetenv("DISPLAY");
+	}
+	config_begin();
 	wl_display_run(server->display);
 	return true;
 }
@@ -248,6 +272,7 @@ static void finish(struct server *server) {
 	stage_finish(server);
 	arrange_finish(server);
 	spaces_finish(server);
+	rules_finish(server);
 	desktop_finish(server);
 	list_finish(server);
 	attention_finish(server);
@@ -256,12 +281,15 @@ static void finish(struct server *server) {
 	layers_finish(server);
 	tiles_finish(server);
 	windows_finish(server);
+	config_finish(server);
 	shortcuts_finish();
 	touch_finish(server);
+	follow_finish(server);
 	pointer_finish(server);
 	devices_finish(server);
 	cursor_finish(server);
 	programs_finish(server);
+	layouts_finish(server);
 	screens_finish(server);
 	wl_list_remove(&parts.backend_destroy.link);
 	// The keyboards and screens leave with it, while what they lie in is still there.
@@ -285,15 +313,21 @@ static bool read_number(const char *word, int *number) {
 }
 
 int main(int count, char *words[]) {
-	int ready = -1, trusted = -1;
+	int ready = -1, trusted = -1, code;
+	const char *config = NULL;
 	struct server server = {0};
 	if (count == 2 && strcmp(words[1], "--help") == 0) {
 		fputs(help, stdout);
 		return EXIT_SUCCESS;
 	}
+	if (command_do(count, words, &code)) {
+		return code;
+	}
 	for (int at = 1; at < count; at++) {
 		if (strcmp(words[at], "--trust-all") == 0) {
 			server.trusts_all = true;
+		} else if (strcmp(words[at], "--config") == 0 && at + 1 < count) {
+			config = words[++at];
 		} else if (strcmp(words[at], "--ready") == 0 && at + 1 < count && read_number(words[at + 1], &ready)) {
 			at++;
 		} else if (strcmp(words[at], "--trusted") == 0 && at + 1 < count && read_number(words[at + 1], &trusted)) {
@@ -307,7 +341,10 @@ int main(int count, char *words[]) {
 	signal(SIGPIPE, SIG_IGN);
 
 	// Without a start there is nothing worth cleaning up: the program ends here.
-	if (!start(&server) || !trust_start(&server, trusted)) {
+	if (config == NULL) {
+		config = trusted >= 0 || server.trusts_all ? "none" : "";
+	}
+	if (!start(&server, strcmp(config, "none") == 0 ? NULL : config) || !trust_start(&server, trusted)) {
 		return EXIT_FAILURE;
 	}
 	bool done = run(&server, ready);

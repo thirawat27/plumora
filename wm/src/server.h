@@ -64,6 +64,7 @@ struct server {
 
 	struct {
 		struct wl_signal window_shown; // struct window
+		struct wl_signal window_ready; // the same, once it has its place and perhaps the keyboard
 		struct wl_signal screen_gone; // struct screen, whose workspaces are still there
 		struct wl_signal screens_change; // one came, went, moved or was set up
 		struct wl_signal stage_change; // struct screen, which became a stage or ended to be one
@@ -72,6 +73,8 @@ struct server {
 		struct wl_signal screen_free; // the free part of the screens has changed
 		struct wl_signal choice_change; // somebody chooses another window, or no longer
 		struct wl_signal let_go; // the pointer holds nothing any more, without a button that went up
+		struct wl_signal settings_change; // somebody has written other ones: see settings.h
+		struct wl_signal reload; // somebody wants them to be read again
 		struct wl_signal titles_change; // the titles have another height or other colors
 	} events;
 };

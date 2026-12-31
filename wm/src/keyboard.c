@@ -8,8 +8,10 @@
 #include <xkbcommon/xkbcommon.h>
 
 #include "choice.h"
+#include "layout.h"
 #include "server.h"
 #include "shortcut.h"
+#include "tap.h"
 
 enum {
 	TAKEN = 8, // more keys than are held at once
@@ -19,6 +21,7 @@ struct keyboard {
 	struct wl_list link; // server.keyboards
 	struct server *server;
 	struct wlr_keyboard *keyboard;
+	struct layout layout;
 	uint32_t taken[TAKEN]; // the keys that are held down and went to us, or 0
 	uint32_t again; // the one of them that goes on as long as it is held
 	struct wl_event_source *timer; // for that one, or NULL
@@ -79,6 +82,13 @@ static void on_key(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, key);
 	const struct wlr_keyboard_key_event *event = data;
 	struct server *server = keyboard->server;
+	const xkb_keysym_t plain = xkb_state_key_get_one_sym(keyboard->keyboard->xkb_state, event->keycode + 8);
+	const bool tapped = event->state == WL_KEYBOARD_KEY_STATE_RELEASED && tap_end(event->keycode);
+	if (event->state == WL_KEYBOARD_KEY_STATE_PRESSED) {
+		const bool begins = server->holder == NULL && (plain == XKB_KEY_Super_L || plain == XKB_KEY_Super_R) &&
+			keyboard->keyboard->num_keycodes == 1;
+		tap_begin(begins ? event->keycode : 0);
+	}
 
 	if (event->state == WL_KEYBOARD_KEY_STATE_RELEASED) {
 		if (event->keycode == keyboard->again) {
@@ -103,6 +113,9 @@ static void on_key(struct wl_listener *listener, void *data) {
 	}
 	wlr_seat_set_keyboard(server->seat, keyboard->keyboard);
 	wlr_seat_keyboard_notify_key(server->seat, event->time_msec, event->keycode, event->state);
+	if (tapped) {
+		shortcut_tap(server);
+	}
 }
 
 static void on_modifiers(struct wl_listener *listener, void *data) {
@@ -120,24 +133,12 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 	if (keyboard->timer != NULL) {
 		wl_event_source_remove(keyboard->timer);
 	}
+	layout_remove(&keyboard->layout);
 	wl_list_remove(&keyboard->key.link);
 	wl_list_remove(&keyboard->modifiers.link);
 	wl_list_remove(&keyboard->destroy.link);
 	wl_list_remove(&keyboard->link);
 	free(keyboard);
-}
-
-// The layout of the variables XKB_DEFAULT_*, or that of the system.
-static bool set_layout(struct wlr_keyboard *keyboard) {
-	struct xkb_context *context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
-	struct xkb_keymap *keymap = NULL;
-	if (context != NULL) {
-		keymap = xkb_keymap_new_from_names(context, NULL, XKB_KEYMAP_COMPILE_NO_FLAGS);
-	}
-	bool done = keymap != NULL && wlr_keyboard_set_keymap(keyboard, keymap);
-	xkb_keymap_unref(keymap);
-	xkb_context_unref(context);
-	return done;
 }
 
 void keyboards_start(struct server *server) {
@@ -153,10 +154,7 @@ void keyboards_add(struct server *server, struct wlr_input_device *device) {
 	keyboard->server = server;
 	keyboard->keyboard = wlr_keyboard_from_input_device(device);
 	keyboard->timer = wl_event_loop_add_timer(server->loop, on_again, keyboard);
-	if (!set_layout(keyboard->keyboard)) {
-		wlr_log(WLR_ERROR, "The keyboard %s has no layout", device->name);
-	}
-	wlr_keyboard_set_repeat_info(keyboard->keyboard, 25, 600);
+	layout_add(&keyboard->layout, keyboard->keyboard);
 
 	keyboard->key.notify = on_key;
 	wl_signal_add(&keyboard->keyboard->events.key, &keyboard->key);

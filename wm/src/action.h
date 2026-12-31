@@ -4,14 +4,25 @@
 #define LUMINUS_ACTION_H
 
 #include <stdbool.h>
+#include <stdio.h>
 
-struct action;
+struct near;
 struct server;
 
-// Such as "workspace next", or with a number "workspace 3". NULL when the window manager knows nothing of that name.
-const struct action *action_find(const char *name);
-void action_do(struct server *server, const struct action *action);
-// Does it, or asks the desktop for what the window manager does not know, such as "overview".
-void action_ask(struct server *server, const char *name);
+// One or more things to do after each other.
+struct orders;
+
+// Such as "workspace next" or "tabs, maximize". What stands behind "run" is a line for the shell, to its end. NULL when
+// there is something wrong with it, and then `wrong` says what.
+struct orders *orders_read(const char *text, char wrong[]);
+// Whether this one thing has a name.
+bool orders_known(const char *text);
+void orders_free(struct orders *orders);
+void orders_do(struct server *server, const struct orders *orders);
+// The same for a window that has just come: "maximize" makes it so, also when it already is.
+void orders_do_new(struct server *server, const struct orders *orders);
+
+// A list of all of them for people, with what they do.
+void actions_print(FILE *file);
 
 #endif

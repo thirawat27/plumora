@@ -53,6 +53,7 @@ struct program {
 	int pointed_x, pointed_y; // the place in it
 	struct wl_surface *typed; // the surface with the keyboard
 	unsigned keys_heard; // how often a key went down or up
+	uint32_t layout; // of the keyboard, the first one is 0
 	uint32_t serial, button; // of the last button
 	unsigned clicks; // how often a button went down
 	struct ext_foreign_toplevel_handle_v1 *last_name;
@@ -81,6 +82,8 @@ struct shot {
 };
 
 struct program *program_start(const char *manager);
+// With this file of settings.
+struct program *program_start_with(const char *manager, const char *config);
 struct program *program_join(const struct program *other); // a second program with the same window manager
 void program_end(struct program *program);
 void program_settle(struct program *program);
@@ -88,6 +91,9 @@ void program_settle(struct program *program);
 struct wl_buffer *program_buffer(struct program *program, int width, int height, uint32_t format, uint32_t **dots);
 
 struct sheet *window_open(struct program *program, int width, int height, uint32_t color, const char *title);
+// Of a program with this name.
+struct sheet *window_open_as(struct program *program, const char *name, int width, int height, uint32_t color,
+	const char *title);
 struct sheet *layer_open(struct program *program, uint32_t layer, uint32_t edges, int width, int height, int keeps,
 	uint32_t color);
 void sheet_paint(struct sheet *sheet);

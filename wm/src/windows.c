@@ -105,6 +105,7 @@ void windows_show(struct window *window) {
 	if (window->space == NULL || window->space->screen->space == window->space) {
 		desk_use(server, window);
 	}
+	wl_signal_emit_mutable(&server->events.window_ready, window);
 }
 
 void windows_hide(struct window *window) {

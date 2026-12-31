@@ -6,10 +6,6 @@
 #include <stdint.h>
 #include <wlr/util/box.h>
 
-enum {
-	PLACE_GAP = 8, // around windows that share a screen
-};
-
 // How the windows of a workspace are arranged.
 enum way {
 	WAY_FREE, // each one where it was put

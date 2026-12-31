@@ -10,10 +10,6 @@
 #include "window.h"
 #include "windows.h"
 
-enum {
-	MOST = 32, // on one screen, so that no program can fill the memory with them
-};
-
 static struct {
 	struct server *server;
 	struct wlr_ext_workspace_manager_v1 *manager;
@@ -85,7 +81,18 @@ void space_take_right(struct server *server, uint32_t value) {
 // More and fewer
 
 static struct space *add(struct screen *screen, const char *name) {
-	return wl_list_length(&screen->spaces) < MOST ? screens_add_space(screen, name) : NULL;
+	return wl_list_length(&screen->spaces) < SPACES_MOST ? screens_add_space(screen, name) : NULL;
+}
+
+struct space *spaces_reach(struct screen *screen, unsigned number) {
+	bool more = false;
+	while ((unsigned)wl_list_length(&screen->spaces) < number && add(screen, NULL) != NULL) {
+		more = true;
+	}
+	if (more) {
+		wl_signal_emit_mutable(&parts.server->events.spaces_change, NULL);
+	}
+	return screens_space(screen, number);
 }
 
 static void drop(struct space *space) {

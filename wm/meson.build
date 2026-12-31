@@ -25,6 +25,7 @@ wlroots = dependency('wlroots-0.20', version: ['>=0.20.3', '<0.21'])
 pixman = dependency('pixman-1')
 open_gl = [dependency('egl'), dependency('gbm'), dependency('glesv2')]
 xkbcommon = dependency('xkbcommon')
+libinput = dependency('libinput')
 math = meson.get_compiler('c').find_library('m')
 
 scenefx = dependency('scenefx-0.5')
@@ -63,18 +64,25 @@ sources = files(
 	'src/below.c',
 	'src/card.c',
 	'src/choice.c',
+	'src/command.c',
+	'src/config.c',
 	'src/cursor.c',
+	'src/deed.c',
 	'src/desk.c',
 	'src/desktop.c',
 	'src/device.c',
 	'src/effects.c',
+	'src/follow.c',
 	'src/frame.c',
 	'src/grab.c',
 	'src/keyboard.c',
+	'src/keys.c',
 	'src/layer.c',
+	'src/layout.c',
 	'src/list.c',
 	'src/main.c',
 	'src/mode.c',
+	'src/near.c',
 	'src/picture.c',
 	'src/place.c',
 	'src/pointer.c',
@@ -82,13 +90,17 @@ sources = files(
 	'src/press.c',
 	'src/programs.c',
 	'src/rearrange.c',
+	'src/rule.c',
+	'src/run.c',
 	'src/screen.c',
+	'src/settings.c',
 	'src/shape.c',
 	'src/shortcut.c',
 	'src/snap.c',
 	'src/space.c',
 	'src/stage.c',
 	'src/tabs.c',
+	'src/tap.c',
 	'src/tile.c',
 	'src/title.c',
 	'src/touch.c',
@@ -97,6 +109,7 @@ sources = files(
 	'src/window.c',
 	'src/windows.c',
 	'src/wish.c',
+	'src/words.c',
 	'src/x11.c',
 	'src/xdg.c',
 )
@@ -111,7 +124,7 @@ foreach name, effects : {'luminus': 1, 'luminus-plain': 0}
 			server_code,
 			c_args: '-DLUMINUS_EFFECTS=@0@'.format(effects),
 			# SceneFX comes first: it takes the place of the scene in wlroots.
-			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, open_gl, xkbcommon, math],
+			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, open_gl, xkbcommon, libinput, math],
 			install: true,
 			install_dir: get_option('libexecdir') / 'plumora',
 		),
@@ -154,7 +167,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'desktop', 'drag', 'effects', 'long', 'roll', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'touch', 'trust', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'long', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'touch', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

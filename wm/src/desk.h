@@ -16,6 +16,8 @@ void desk_remove(struct window *window);
 // Gives it the keyboard and brings it to the front, also when it was put away or is on another workspace. NULL takes
 // the keyboard away.
 void desk_use(struct server *server, struct window *window);
+// It only gets the keyboard, and stays behind others.
+void desk_use_behind(struct server *server, struct window *window);
 // The one that was used before, on the same screen.
 void desk_use_next(struct server *server);
 // A layer keeps the keyboard for itself, or with NULL gives it back.

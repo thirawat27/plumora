@@ -23,12 +23,6 @@ void aside_put(struct window *window, bool aside) {
 	wl_signal_emit_mutable(&window->events.change, window);
 }
 
-void aside_change(struct server *server, uint32_t value) {
-	if (server->active != NULL) {
-		aside_put(server->active, !window_root(server->active)->aside);
-	}
-}
-
 void aside_show(struct server *server, uint32_t value) {
 	struct window *window, *last = NULL;
 	bool any = false;

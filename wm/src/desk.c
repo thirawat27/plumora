@@ -128,7 +128,7 @@ static void change_space(struct space *space) {
 	wl_signal_emit_mutable(&server->events.spaces_change, NULL);
 }
 
-void desk_use(struct server *server, struct window *window) {
+static void use(struct server *server, struct window *window, bool in_front) {
 	struct window *last = server->active;
 	server->active = window;
 	if (last != NULL && last != window) {
@@ -149,10 +149,20 @@ void desk_use(struct server *server, struct window *window) {
 	set_active(window, true);
 	wl_list_remove(&window->link);
 	wl_list_insert(&server->windows, &window->link);
-	raise(window);
+	if (in_front) {
+		raise(window);
+	}
 	if (server->holder == NULL) {
 		give_to_active(server);
 	}
+}
+
+void desk_use(struct server *server, struct window *window) {
+	use(server, window, true);
+}
+
+void desk_use_behind(struct server *server, struct window *window) {
+	use(server, window, false);
 }
 
 void desk_use_next(struct server *server) {

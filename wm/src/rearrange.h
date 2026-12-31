@@ -12,8 +12,6 @@ struct window;
 void rearrange_next_way(struct server *server, uint32_t value);
 // It lies where somebody puts it, or takes its place again.
 void rearrange_let_loose(struct window *window, bool loose);
-// The same with the window that is used, whatever it is not yet.
-void rearrange_loosen(struct server *server, uint32_t value);
 // In a row the column that is used gets the next width, or the window joins the column on its left, or leaves it.
 void rearrange_widen(struct server *server, uint32_t value);
 void rearrange_join(struct server *server, uint32_t value);

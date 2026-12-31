@@ -1,7 +1,9 @@
 #include "device.h"
 
+#include <libinput.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wlr/backend/libinput.h>
 #include <wlr/types/wlr_cursor.h>
 #include <wlr/types/wlr_input_device.h>
 #include <wlr/types/wlr_output.h>
@@ -10,6 +12,7 @@
 
 #include "screen.h"
 #include "server.h"
+#include "settings.h"
 
 struct device {
 	struct wl_list link; // parts.devices
@@ -21,6 +24,7 @@ static struct {
 	struct server *server;
 	struct wl_list devices;
 	struct wl_listener screens_change;
+	struct wl_listener settings_change;
 } parts;
 
 // Whether a screen is a part of the computer.
@@ -52,6 +56,49 @@ static void lay(const struct device *device) {
 	wlr_cursor_map_input_to_output(parts.server->cursor, device->device, output_of(device->device));
 }
 
+static void feel(struct libinput_device *device, int speed, bool even, bool natural, bool left) {
+	if (libinput_device_config_accel_is_available(device)) {
+		libinput_device_config_accel_set_speed(device, speed / 100.0);
+		libinput_device_config_accel_set_profile(device,
+			even ? LIBINPUT_CONFIG_ACCEL_PROFILE_FLAT : LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE);
+	}
+	if (libinput_device_config_scroll_has_natural_scroll(device)) {
+		libinput_device_config_scroll_set_natural_scroll_enabled(device, natural);
+	}
+	if (libinput_device_config_left_handed_is_available(device)) {
+		libinput_device_config_left_handed_set(device, left);
+	}
+}
+
+// What a device cannot do is left out: libinput says so, and changes nothing.
+static void tune(const struct device *own) {
+	if (!wlr_input_device_is_libinput(own->device) || own->device->type != WLR_INPUT_DEVICE_POINTER) {
+		return;
+	}
+	struct libinput_device *device = wlr_libinput_get_device_handle(own->device);
+	const struct settings *now = settings();
+	const bool is_touchpad = libinput_device_config_tap_get_finger_count(device) > 0;
+	if (!is_touchpad) {
+		feel(device, now->mouse_speed, now->mouse_even, now->mouse_natural, now->mouse_left);
+		libinput_device_config_middle_emulation_set_enabled(device,
+			now->middle ? LIBINPUT_CONFIG_MIDDLE_EMULATION_ENABLED : LIBINPUT_CONFIG_MIDDLE_EMULATION_DISABLED);
+		return;
+	}
+	feel(device, now->touchpad_speed, now->touchpad_even, now->touchpad_natural, now->touchpad_left);
+	libinput_device_config_tap_set_enabled(device, now->tap ? LIBINPUT_CONFIG_TAP_ENABLED : LIBINPUT_CONFIG_TAP_DISABLED);
+	libinput_device_config_tap_set_drag_enabled(device,
+		now->tap_drag ? LIBINPUT_CONFIG_DRAG_ENABLED : LIBINPUT_CONFIG_DRAG_DISABLED);
+	libinput_device_config_dwt_set_enabled(device,
+		now->still_while_typing ? LIBINPUT_CONFIG_DWT_ENABLED : LIBINPUT_CONFIG_DWT_DISABLED);
+}
+
+static void on_settings_change(struct wl_listener *listener, void *data) {
+	const struct device *device;
+	wl_list_for_each(device, &parts.devices, link) {
+		tune(device);
+	}
+}
+
 static void on_screens_change(struct wl_listener *listener, void *data) {
 	const struct device *device;
 	wl_list_for_each(device, &parts.devices, link) {
@@ -71,10 +118,13 @@ void devices_start(struct server *server) {
 	wl_list_init(&parts.devices);
 	parts.screens_change.notify = on_screens_change;
 	wl_signal_add(&server->events.screens_change, &parts.screens_change);
+	parts.settings_change.notify = on_settings_change;
+	wl_signal_add(&server->events.settings_change, &parts.settings_change);
 }
 
 void devices_finish(struct server *server) {
 	wl_list_remove(&parts.screens_change.link);
+	wl_list_remove(&parts.settings_change.link);
 }
 
 void devices_add(struct server *server, struct wlr_input_device *input) {
@@ -89,4 +139,5 @@ void devices_add(struct server *server, struct wlr_input_device *input) {
 	wl_list_insert(&parts.devices, &device->link);
 	wlr_cursor_attach_input_device(server->cursor, input);
 	lay(device);
+	tune(device);
 }

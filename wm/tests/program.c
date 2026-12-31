@@ -82,6 +82,7 @@ static void on_key(void *data, struct wl_keyboard *keyboard, uint32_t serial, ui
 }
 static void on_modifiers(void *data, struct wl_keyboard *keyboard, uint32_t serial, uint32_t down, uint32_t latched,
 		uint32_t locked, uint32_t group) {
+	((struct program *)data)->layout = group;
 }
 static const struct wl_keyboard_listener keyboard_listener = {
 	.keymap = on_keymap,
@@ -224,6 +225,10 @@ static void connect_to(struct program *program, const char *socket) {
 }
 
 struct program *program_start(const char *manager) {
+	return program_start_with(manager, "none");
+}
+
+struct program *program_start_with(const char *manager, const char *config) {
 	struct program *program = memory(sizeof(*program));
 	strcpy(program->folder, "/tmp/luminus-XXXXXX");
 	CHECK(mkdtemp(program->folder) != NULL && chmod(program->folder, 0700) == 0);
@@ -243,7 +248,7 @@ struct program *program_start(const char *manager) {
 			setenv("LD_PRELOAD", preload, 1);
 		}
 		close(ends[0]);
-		execl(manager, manager, "--ready", number, "--trust-all", (char *)NULL);
+		execl(manager, manager, "--ready", number, "--trust-all", "--config", config, (char *)NULL);
 		_exit(127);
 	}
 	close(ends[1]);
@@ -361,6 +366,11 @@ static void on_frame(void *data, struct zxdg_toplevel_decoration_v1 *frame, uint
 static const struct zxdg_toplevel_decoration_v1_listener frame_listener = {.configure = on_frame};
 
 struct sheet *window_open(struct program *program, int width, int height, uint32_t color, const char *title) {
+	return window_open_as(program, NULL, width, height, color, title);
+}
+
+struct sheet *window_open_as(struct program *program, const char *name, int width, int height, uint32_t color,
+		const char *title) {
 	struct sheet *sheet = memory(sizeof(*sheet));
 	sheet->program = program;
 	sheet->color = color;
@@ -372,6 +382,9 @@ struct sheet *window_open(struct program *program, int width, int height, uint32
 	sheet->toplevel = xdg_surface_get_toplevel(sheet->xdg);
 	xdg_toplevel_add_listener(sheet->toplevel, &toplevel_listener, sheet);
 	xdg_toplevel_set_title(sheet->toplevel, title);
+	if (name != NULL) {
+		xdg_toplevel_set_app_id(sheet->toplevel, name);
+	}
 	if (program->wants_frames) {
 		sheet->frame = zxdg_decoration_manager_v1_get_toplevel_decoration(program->frames, sheet->toplevel);
 		zxdg_toplevel_decoration_v1_add_listener(sheet->frame, &frame_listener, sheet);

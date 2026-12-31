@@ -12,6 +12,7 @@
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
+#include "settings.h"
 #include "tabs.h"
 #include "window.h"
 #include "windows.h"
@@ -165,7 +166,7 @@ static void show(struct window *window, struct wlr_box box, bool in_front) {
 		}
 		hint.gone.notify = on_gone;
 		wl_signal_add(&hint.rect->node.events.destroy, &hint.gone);
-		const int radius = WINDOW_RADIUS;
+		const int radius = settings()->corners;
 		effects_round_rect(hint.rect, (struct corners){radius, radius, radius, radius});
 	}
 	if (in_front) {

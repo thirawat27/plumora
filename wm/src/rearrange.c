@@ -8,6 +8,7 @@
 #include "place.h"
 #include "screen.h"
 #include "server.h"
+#include "settings.h"
 #include "tile.h"
 #include "window.h"
 
@@ -124,13 +125,6 @@ void rearrange_let_loose(struct window *window, bool loose) {
 	tiles_soon();
 }
 
-void rearrange_loosen(struct server *server, uint32_t value) {
-	struct window *window = server->active;
-	if (window != NULL && (window->tile.on || window->tile.loose)) {
-		rearrange_let_loose(window, !window->tile.loose);
-	}
-}
-
 static struct window *used_in_row(const struct server *server) {
 	struct window *window = server->active;
 	return window != NULL && window->tile.on && window->space->way == WAY_ROW ? window : NULL;
@@ -225,11 +219,12 @@ void rearrange_resized(struct window *window) {
 		first = is_beside(other, window) || other == window ? other : first;
 	}
 	const bool wide = place_is_wide(room);
+	const int gap = settings()->gap;
 	const int begin = wide ? now.x : now.y, end = begin + (wide ? now.width : now.height);
 	const int border = wide ? first->tile.box.x + first->tile.box.width : first->tile.box.y + first->tile.box.height;
 	if (first == window && end != border) {
 		space->first = place_first(room, end);
-	} else if (first != window && (wide ? last.x : last.y) == border + PLACE_GAP && begin != border + PLACE_GAP) {
-		space->first = place_first(room, begin - PLACE_GAP);
+	} else if (first != window && (wide ? last.x : last.y) == border + gap && begin != border + gap) {
+		space->first = place_first(room, begin - gap);
 	}
 }
