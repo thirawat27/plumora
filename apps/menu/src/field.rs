@@ -158,6 +158,9 @@ impl SearchField {
         }
         let id = ui.name("search");
         let response = ui.interact(id, place, Sense::Click);
+        // Tab would have given the keys to a button.
+        ui.focusable(&response);
+        ui.ctx.set_focus(Some(id));
         if response.hovered {
             ui.ctx.set_cursor(Cursor::Text);
         }
@@ -208,7 +211,8 @@ impl SearchField {
             painter.text(origin, &line.layout, ink);
         } else {
             let hint = layout(ui, hint, &TEXT, Some(inner.width()));
-            let left = if is_mirrored { inner.max.x - hint.size.x } else { inner.min.x };
+            // Beside the caret.
+            let left = if is_mirrored { inner.max.x - hint.size.x - 3.0 } else { inner.min.x + 4.0 };
             let ink = ui.surface.secondary().fade(0.85);
             ui.painter().text(vec2(left, (place.center().y - hint.size.y / 2.0).round()), &hint, ink);
         }
@@ -250,9 +254,10 @@ pub fn typed(ctx: &mut alovira::Context, field: &mut SearchField, events: Vec<al
 
 #[cfg(test)]
 mod tests {
-    use alovira::Context;
+    use alovira::context::Viewport;
     use alovira::input::{Event, Key, Modifiers};
     use alovira::text::TextEngine;
+    use alovira::{Context, Sense, Ui, rect, vec2};
 
     use super::{LONGEST, SearchField, typed};
 
@@ -277,5 +282,22 @@ mod tests {
         field.clear();
         typed(&mut ctx, &mut field, vec![Event::Key(Key::Backspace), Event::Key(Key::Delete), Event::Key(Key::Left)]);
         assert_eq!(field.text(), "");
+    }
+
+    #[test]
+    fn it_keeps_the_keys() {
+        let (mut ctx, mut field, mut button) = (Context::new(TextEngine::new()), SearchField::default(), None);
+        for event in [Event::Text("a".into()), Event::Key(Key::Tab), Event::Key(Key::Tab)] {
+            ctx.run(Viewport::new(vec2(400.0, 100.0), 1.0), 0.0, [event], |ctx| {
+                Ui::root(ctx, |ui| {
+                    field.show(ui, rect(0.0, 0.0, 400.0, 38.0), "Search", false);
+                    let id = ui.name("button");
+                    let response = ui.interact(id, rect(0.0, 50.0, 100.0, 38.0), Sense::Click);
+                    ui.focusable(&response);
+                    button = Some(id);
+                });
+            });
+            assert!(ctx.focus().is_some() && ctx.focus() != button);
+        }
     }
 }

@@ -197,7 +197,16 @@ impl Program for Bars {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power, Topic::Raise, Topic::Menu]
+        &[
+            Topic::Signs,
+            Topic::SignMenu,
+            Topic::Badges,
+            Topic::Network,
+            Topic::Sound,
+            Topic::Power,
+            Topic::Raise,
+            Topic::Menu,
+        ]
     }
 
     fn hear(&mut self, state: State, _: &mut Desktop) {
