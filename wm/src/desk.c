@@ -37,7 +37,7 @@ static void look(struct window *window) {
 	const bool seen = window->shown && !window->minimized && is_there(window->space);
 	if (window->seen != seen) {
 		window->seen = seen;
-		wlr_scene_node_set_enabled(&window->tree->node, seen);
+		wlr_scene_node_set_enabled(&window->tree->node, seen && !window->tile.waits);
 		window_tell(window);
 	}
 }
@@ -193,10 +193,19 @@ void desk_minimize(struct window *window, bool minimized) {
 	}
 }
 
+void desk_wait(struct window *window, bool waits) {
+	if (window->tile.waits != waits) {
+		window->tile.waits = waits;
+		wlr_scene_node_set_enabled(&window->tree->node, window->seen && !waits);
+		window_tell(window);
+	}
+}
+
 void desk_keep_on_top(struct window *window, bool on_top) {
 	window->on_top = on_top;
 	if (window->shown) {
 		raise(window);
+		wl_signal_emit_mutable(&window->events.change, window);
 	}
 }
 

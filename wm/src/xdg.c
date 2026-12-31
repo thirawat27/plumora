@@ -77,8 +77,8 @@ static uint32_t tell(struct window *window) {
 	wlr_xdg_toplevel_set_fullscreen(toplevel, window->fullscreen);
 	// It has neighbors on all sides, so it draws no shadow and no round corners there.
 	const uint32_t sides = WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT;
-	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 ? sides : 0);
-	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && !window->seen);
+	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 || window->tile.on ? sides : 0);
+	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && (!window->seen || window->tile.waits));
 	return wlr_xdg_toplevel_set_resizing(toplevel, window->resized);
 }
 
@@ -209,6 +209,7 @@ static void on_set_parent(struct wl_listener *listener, void *data) {
 	struct xdg_window *own = wl_container_of(listener, own, set_parent);
 	struct wlr_xdg_toplevel *parent = own->toplevel->parent;
 	own->window.parent = parent != NULL ? parent->base->data : NULL;
+	wl_signal_emit_mutable(&own->window.events.change, &own->window);
 }
 
 static void on_set_title(struct wl_listener *listener, void *data) {

@@ -31,6 +31,7 @@
 #include "shortcut.h"
 #include "space.h"
 #include "stage.h"
+#include "tile.h"
 #include "title.h"
 #include "trial.h"
 #include "trust.h"
@@ -173,6 +174,7 @@ static bool start(struct server *server) {
 	keyboards_start(server);
 	pointer_start(server);
 	windows_start(server);
+	tiles_start(server);
 	titles_start(server);
 	layers_start(server);
 	xdg_start(server);
@@ -234,6 +236,7 @@ static void finish(struct server *server) {
 	wishes_finish(server);
 	xdg_finish(server);
 	layers_finish(server);
+	tiles_finish(server);
 	windows_finish(server);
 	shortcuts_finish();
 	pointer_finish(server);

@@ -22,6 +22,8 @@ void desk_use_next(struct server *server);
 void desk_hold_keyboard(struct server *server, struct wlr_surface *holder);
 
 void desk_minimize(struct window *window, bool minimized);
+// It has no room on the screen while its workspace is seen, or has room again.
+void desk_wait(struct window *window, bool waits);
 // In front of all other windows, also when it is not used.
 void desk_keep_on_top(struct window *window, bool on_top);
 // Puts all windows away that are seen, or brings those back that were put away so.

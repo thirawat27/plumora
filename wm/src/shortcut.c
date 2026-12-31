@@ -12,6 +12,7 @@
 #include "snap.h"
 #include "space.h"
 #include "stage.h"
+#include "tile.h"
 #include "window.h"
 
 enum {
@@ -85,6 +86,14 @@ static const struct shortcut {
 	{SUPER, XKB_KEY_Right, snap, WLR_EDGE_RIGHT},
 	{SUPER, XKB_KEY_Up, snap, WLR_EDGE_TOP},
 	{SUPER, XKB_KEY_Down, snap, WLR_EDGE_BOTTOM},
+	{SUPER, XKB_KEY_t, tiles_next_way, 0},
+	{SUPER, XKB_KEY_f, tiles_loosen, 0},
+	{SUPER, XKB_KEY_w, tiles_widen, 0},
+	{SUPER, XKB_KEY_j, tiles_join, 0},
+	{ALT | SUPER, XKB_KEY_Left, tiles_look_toward, WLR_EDGE_LEFT},
+	{ALT | SUPER, XKB_KEY_Right, tiles_look_toward, WLR_EDGE_RIGHT},
+	{ALT | SUPER, XKB_KEY_Up, tiles_look_toward, WLR_EDGE_TOP},
+	{ALT | SUPER, XKB_KEY_Down, tiles_look_toward, WLR_EDGE_BOTTOM},
 	{CTRL | SUPER, XKB_KEY_Left, space_go_left, 0},
 	{CTRL | SUPER, XKB_KEY_Right, space_go_right, 0},
 	{CTRL | SHIFT | SUPER, XKB_KEY_Left, space_take_left, 0},

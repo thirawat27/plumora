@@ -11,6 +11,7 @@
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
+#include "tile.h"
 #include "window.h"
 #include "windows.h"
 
@@ -49,6 +50,14 @@ static void go_on(struct window *window, uint32_t direction) {
 void snap_toward(struct window *window, uint32_t direction) {
 	const uint32_t side = window->side, across = side & ACROSS, along = side & ALONG;
 	if (window->fullscreen) {
+		return;
+	}
+	if (window->tile.on) {
+		if (window->maximized) {
+			windows_maximize(window, direction == WLR_EDGE_TOP);
+		} else {
+			tiles_go_toward(window, direction);
+		}
 		return;
 	}
 	if ((direction & ACROSS) != 0) {
@@ -127,7 +136,9 @@ static bool find(struct server *server, double x, double y) {
 
 void snap_show(struct window *window, double x, double y) {
 	struct server *server = window->server;
-	if (!find(server, x, y)) {
+	// Among those that arrange themselves it changes places with another one.
+	const struct window *other = window->tile.on ? tiles_at(window, x, y) : NULL;
+	if (window->tile.on ? other == NULL : !find(server, x, y)) {
 		snap_hide();
 		return;
 	}
@@ -142,16 +153,24 @@ void snap_show(struct window *window, double x, double y) {
 		effects_round_rect(hint.rect, (struct corners){radius, radius, radius, radius});
 		wlr_scene_node_place_below(&hint.rect->node, &window->tree->node);
 	}
-	const struct wlr_box box = place_part(screens_of(server, hint.output)->free, hint.side);
+	const struct wlr_box box =
+		other != NULL ? other->tile.box : place_part(screens_of(server, hint.output)->free, hint.side);
 	wlr_scene_rect_set_size(hint.rect, box.width, box.height);
 	wlr_scene_node_set_position(&hint.rect->node, box.x, box.y);
 }
 
-bool snap_drop(struct window *window) {
+bool snap_drop(struct window *window, double x, double y) {
 	if (hint.rect == NULL) {
 		return false;
 	}
 	snap_hide();
+	if (window->tile.on) {
+		struct window *other = tiles_at(window, x, y);
+		if (other != NULL) {
+			tiles_swap(window, other);
+		}
+		return other != NULL;
+	}
 	// The screen may have gone meanwhile.
 	struct wlr_output *output = screens_of(window->server, hint.output) != NULL ? hint.output : NULL;
 	if (hint.side != 0) {

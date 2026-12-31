@@ -4,6 +4,8 @@
 
 #include <wayland-server-core.h>
 
+#include "place.h"
+
 struct screen;
 struct wlr_ext_workspace_handle_v1;
 
@@ -12,6 +14,10 @@ struct space {
 	struct screen *screen;
 	char *name; // or NULL, when it is called by its number
 	struct wlr_ext_workspace_handle_v1 *handle; // what programs see of it, or NULL
+
+	enum way way; // how its windows are arranged
+	double first; // the part of the first window, or 0 while nobody has said anything
+	int along; // where the screen begins in a row
 };
 
 #endif

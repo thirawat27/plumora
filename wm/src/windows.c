@@ -51,6 +51,20 @@ static struct wlr_box first_place(struct window *window) {
 	return window_inside(window, box);
 }
 
+// One that cannot be so small covers others rather than leave the screen.
+static struct wlr_box not_too_small(const struct window *window, struct wlr_box box) {
+	const struct wlr_box least = window_within_limits(window, box, 0), room = window_inside(window, screen_of(window)->free);
+	if (least.width > box.width && least.x + least.width > room.x + room.width) {
+		box.x = room.x + room.width - least.width;
+		box.x = box.x < room.x ? room.x : box.x;
+	}
+	if (least.height > box.height && least.y + least.height > room.y + room.height) {
+		box.y = room.y + room.height - least.height;
+		box.y = box.y < room.y ? room.y : box.y;
+	}
+	return (struct wlr_box){box.x, box.y, least.width, least.height};
+}
+
 static void fill(struct window *window, struct wlr_output *output) {
 	struct server *server = window->server;
 	struct screen *screen = output != NULL ? screens_of(server, output) : NULL;
@@ -65,14 +79,10 @@ static void fill(struct window *window, struct wlr_output *output) {
 	if (window->fullscreen) {
 		box = screens_box(server, screen);
 	} else if (!window->maximized) {
-		box = place_part(box, window->side);
+		box = window->tile.on ? window->tile.box : place_part(box, window->side);
 	}
-	window_place(window, window_inside(window, box));
-}
-
-// Whether the screen says where it is, and not the window itself.
-static bool fills(const struct window *window) {
-	return window->maximized || window->fullscreen || window->side != 0;
+	box = window_inside(window, box);
+	window_place(window, window->tile.on ? not_too_small(window, box) : box);
 }
 
 void windows_show(struct window *window) {
@@ -87,7 +97,7 @@ void windows_show(struct window *window) {
 	window->before = box;
 	window_move(window, box.x, box.y);
 	desk_add(window);
-	if (fills(window)) {
+	if (window_fills(window)) {
 		fill(window, NULL);
 	}
 	wl_signal_emit_mutable(&server->events.window_shown, window);
@@ -114,7 +124,7 @@ static struct filling filling_of(const struct window *window) {
 }
 
 static void set_filling(struct window *window, struct filling now, struct wlr_output *output) {
-	const bool filled = fills(window);
+	const bool filled = window_fills(window);
 	window->maximized = now.maximized;
 	window->fullscreen = now.fullscreen;
 	window->side = now.side;
@@ -122,10 +132,10 @@ static void set_filling(struct window *window, struct filling now, struct wlr_ou
 		window_tell(window);
 		return;
 	}
-	if (!filled && fills(window)) {
+	if (!filled && window_fills(window)) {
 		window->before = window->box;
 	}
-	if (fills(window)) {
+	if (window_fills(window)) {
 		fill(window, output);
 	} else if (filled) {
 		window_place(window, window->before);
@@ -150,12 +160,64 @@ void windows_snap(struct window *window, uint32_t side, struct wlr_output *outpu
 	set_filling(window, (struct filling){.fullscreen = window->fullscreen, .side = side}, output);
 }
 
+// Its dialogs stay in front of the same part of it.
+static void take_along(const struct window *window, struct wlr_box from) {
+	const int across = window->wanted.x + window->wanted.width / 2 - from.x - from.width / 2;
+	const int down = window->wanted.y + window->wanted.height / 2 - from.y - from.height / 2;
+	struct window *other;
+	wl_list_for_each(other, &window->server->windows, link) {
+		if (other->parent == window && !window_fills(other) && !other->carried && !other->resized) {
+			struct wlr_box box = other->wanted;
+			box.x += across;
+			box.y += down;
+			window_place(other, box);
+		}
+	}
+}
+
+void windows_tile(struct window *window, const struct wlr_box *box) {
+	const struct wlr_box from = window->wanted;
+	if (box == NULL) {
+		if (!window->tile.on) {
+			return;
+		}
+		window->tile.on = false;
+		if (window->carried) {
+			window->before.x = window->box.x;
+			window->before.y = window->box.y;
+		}
+		if (!window_fills(window)) {
+			window_place(window, window->before);
+			take_along(window, from);
+		}
+		window_tell(window);
+		return;
+	}
+	const bool same = window->tile.on && wlr_box_equal(&window->tile.box, box);
+	const bool begins = !window->tile.on;
+	if (begins && !window_fills(window)) {
+		window->before = window->box;
+	}
+	window->tile.on = true;
+	window->tile.box = *box;
+	window->side = 0;
+	const bool held = window->carried || window->resized || window->maximized || window->fullscreen;
+	const struct wlr_box goal = not_too_small(window, window_inside(window, *box));
+	if (!held && !(same && wlr_box_equal(&goal, &window->wanted))) {
+		window_place(window, goal);
+		take_along(window, from);
+	}
+	if (begins) {
+		window_tell(window);
+	}
+}
+
 void windows_set_framed(struct window *window, bool framed) {
 	if (window->framed == framed) {
 		return;
 	}
 	window->framed = framed;
-	if (window->shown && fills(window)) {
+	if (window->shown && window_fills(window)) {
 		fill(window, NULL);
 	}
 	wl_signal_emit_mutable(&window->events.change, window);
@@ -182,6 +244,11 @@ void windows_settle(struct window *window) {
 		screens_at(window->server, window->wanted.x + box->width / 2.0, window->wanted.y + box->height / 2.0);
 	window->home.screen[0] = '\0';
 	if (screen != NULL && screen != screen_of(window)) {
+		if (window->tile.on) {
+			// Where it stays when the windows there are free.
+			window->before.x = window->box.x;
+			window->before.y = window->box.y;
+		}
 		desk_put(window, screen->space);
 		if (window->active) {
 			window->server->screen = screen;
@@ -204,7 +271,7 @@ static void send_one(struct window *window, struct space *space) {
 		return;
 	}
 	window->before = carry_over(window->before, from, to);
-	if (fills(window)) {
+	if (window_fills(window)) {
 		fill(window, NULL);
 	} else {
 		struct wlr_box box = windows_reachable(window, carry_over(window->box, from, to));
@@ -283,7 +350,7 @@ static void go_home(struct window *window, struct screen *home) {
 	}
 	desk_put(window, space);
 	window->before = window->home.before;
-	if (!fills(window)) {
+	if (!window_fills(window)) {
 		window_move(window, window->home.box.x, window->home.box.y);
 	}
 	window->home.screen[0] = '\0';
@@ -313,7 +380,7 @@ static void find_spaces(void) {
 static void find_room(void) {
 	struct window *window;
 	wl_list_for_each(window, &owner->windows, link) {
-		if (fills(window)) {
+		if (window_fills(window)) {
 			fill(window, NULL);
 			continue;
 		}

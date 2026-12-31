@@ -22,6 +22,7 @@
 #include "scene.h"
 #include "server.h"
 #include "snap.h"
+#include "tile.h"
 #include "window.h"
 #include "windows.h"
 
@@ -190,11 +191,13 @@ static void stop_work(struct pointer *pointer) {
 		// The last size is on its way, or still has to be sent.
 		window_place(window, window->wanted);
 		window_tell(window);
+		tiles_resized(window);
 	} else if (pointer->work == WORK_MOVE) {
 		window->carried = false;
-		if (!snap_drop(window)) {
+		if (!snap_drop(window, pointer->cursor->x, pointer->cursor->y)) {
 			windows_settle(window);
 		}
+		tiles_let_go(window);
 	}
 	pointer->work = WORK_NONE;
 }
@@ -250,6 +253,7 @@ void pointer_let_go(struct window *window) {
 		snap_hide();
 		window->carried = false;
 		window->resized = false;
+		tiles_let_go(window);
 		pointer->window = NULL;
 		pointer->work = WORK_NONE;
 		pass(pointer, 0);

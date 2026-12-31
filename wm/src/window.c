@@ -82,6 +82,10 @@ void window_tell(struct window *window) {
 	wl_signal_emit_mutable(&window->events.change, window);
 }
 
+bool window_fills(const struct window *window) {
+	return window->maximized || window->fullscreen || window->tile.on || window->side != 0;
+}
+
 struct margins window_margins(const struct window *window) {
 	int height = window->server->title_height;
 	if (!window->framed || window->fullscreen || height == 0) {

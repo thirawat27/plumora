@@ -23,6 +23,9 @@ void windows_maximize(struct window *window, bool maximized);
 void windows_fullscreen(struct window *window, bool fullscreen, struct wlr_output *output);
 // Takes a part of a screen: see place.h. With 0 it goes back to where it was before.
 void windows_snap(struct window *window, uint32_t side, struct wlr_output *output);
+// Gives it a place among those that arrange themselves, or with NULL takes it away again. While somebody holds it, or it
+// fills the screen, it goes there afterwards.
+void windows_tile(struct window *window, const struct wlr_box *box);
 // Whether we draw its frame.
 void windows_set_framed(struct window *window, bool framed);
 

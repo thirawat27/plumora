@@ -23,6 +23,20 @@ struct home {
 	bool seen; // whether that workspace was the one that the screen showed
 };
 
+// How a window lies among those that arrange themselves: see tile.h.
+struct tile {
+	struct wl_list link; // all windows that are shown, in the order of their places
+	const struct space *space; // where it has this place
+	unsigned column; // the number of the one that it is in, while they are in a row
+	double width; // the part of the screen that its column takes, or 0 while nobody has said anything
+	bool on; // it is arranged
+	bool loose; // somebody has let it loose
+	bool waits; // it has no room on the screen now
+	struct wlr_box box; // its place, with its frame
+	struct wl_listener change;
+	struct wl_listener hidden;
+};
+
 struct limits {
 	int least_width, least_height;
 	int most_width, most_height; // 0 is no limit
@@ -66,6 +80,7 @@ struct window {
 	bool seen; // not minimized, and on a workspace that its screen shows
 	bool carried; // by the pointer, also to another workspace
 	bool on_top; // in front of all windows that are not
+	struct tile tile;
 	uint32_t side; // enum wlr_edges: the half or the quarter of the screen that it takes, or 0
 	bool put_away; // to show the desktop
 	bool framed; // we draw its frame, not the program
@@ -92,6 +107,8 @@ void window_move(struct window *window, int x, int y);
 void window_answered(struct window *window, int width, int height, uint32_t number);
 
 void window_tell(struct window *window);
+// Whether the screen says where it is, and not the window itself.
+bool window_fills(const struct window *window);
 
 // What the frame takes around the window.
 struct margins {

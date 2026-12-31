@@ -17,6 +17,6 @@ void snap_show(struct window *window, double x, double y);
 // It goes nowhere any more.
 void snap_hide(void);
 // It is let go there. False when it stays where it is.
-bool snap_drop(struct window *window);
+bool snap_drop(struct window *window, double x, double y);
 
 #endif
