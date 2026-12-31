@@ -185,6 +185,13 @@ impl Kind for Lines {
 /// One of some words, the usual one first. `T` is what they mean in the code.
 pub struct Choice<T: 'static>(pub &'static [(&'static str, T)]);
 
+impl<T: PartialEq> Choice<T> {
+    /// As it stands in the file.
+    pub fn name(&self, is: &T) -> &'static str {
+        self.0.iter().find(|(_, one)| one == is).unwrap_or(&self.0[0]).0
+    }
+}
+
 impl<T: Copy + PartialEq + std::fmt::Debug + Sync> Kind for Choice<T> {
     type Is = T;
 
@@ -197,7 +204,7 @@ impl<T: Copy + PartialEq + std::fmt::Debug + Sync> Kind for Choice<T> {
     }
 
     fn write(&self, is: &T) -> Value {
-        self.0.iter().find(|(_, one)| one == is).unwrap_or(&self.0[0]).0.into()
+        self.name(is).into()
     }
 
     fn typed(&self, word: &str) -> Option<T> {

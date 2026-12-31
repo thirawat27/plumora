@@ -3,18 +3,9 @@
 use alovira::{Color, Finish, OwnColor, Theme};
 use plumora_settings::Accent;
 
-/// An accent in light and in dark surroundings. White can be read on all of them.
+/// An accent in light and in dark surroundings.
 pub fn accent_colors(accent: Accent) -> [Color; 2] {
-    match accent {
-        Accent::Purple => [0x6A57D5, 0x8576EA],
-        Accent::Blue => [0x2F6FE4, 0x5A8FEE],
-        Accent::Teal => [0x0E8080, 0x2F9C98],
-        Accent::Green => [0x2A8745, 0x48A062],
-        Accent::Orange => [0xC2560C, 0xD9742E],
-        Accent::Pink => [0xC4377A, 0xD95F98],
-        Accent::Gray => [0x5C6470, 0x848C99],
-    }
-    .map(Color::hex)
+    accent.colors().map(Color::hex)
 }
 
 /// For what somebody should look at.
@@ -33,12 +24,11 @@ pub const WINDOW: OwnColor = OwnColor::new("window", LIGHT_WINDOW, DARK_WINDOW);
 const LIGHT_WINDOW: Color = Color::hex(0xF7F6FB);
 const DARK_WINDOW: Color = Color::hex(0x2A2B33);
 
-const FONT: &str = "Noto Sans";
 /// Else an old font draws many of them in black and white.
 const EMOJI: &str = "Noto Color Emoji";
 
 /// `blurs` says whether the window manager can blur what is behind a panel.
-pub fn theme(dark: bool, accent: Accent, blurs: bool) -> Theme {
+pub fn theme(dark: bool, accent: Accent, font: &str, blurs: bool) -> Theme {
     let solid = if blurs { SOLID } else { SOLID_WITHOUT_BLUR };
     let (light, dark_one) = (LIGHT.fade(solid), DARK.fade(solid));
     let mut theme = if dark { Theme::dark() } else { Theme::default() };
@@ -46,7 +36,7 @@ pub fn theme(dark: bool, accent: Accent, blurs: bool) -> Theme {
     theme.set_color(GROUND.name(), light, dark_one);
     theme.set_color(WINDOW.name(), LIGHT_WINDOW, DARK_WINDOW);
     theme.accent = accent_colors(accent)[usize::from(dark)];
-    theme.font = Some(FONT.to_string());
+    theme.font = Some(font.to_string());
     theme.fallback_fonts = vec![EMOJI.to_string()];
     theme
 }

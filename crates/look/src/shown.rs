@@ -30,13 +30,15 @@ pub(crate) struct Shown {
     pub(crate) due: Option<Instant>,
     /// When the last picture was begun, as long as something moves in it.
     pub(crate) moves: Option<Instant>,
+    /// When that was sent, if something is blurred.
+    pub(crate) sent: Option<Instant>,
     /// How long the last picture took, and when it was sent. Only while somebody wants to know.
     pub(crate) traced: Option<(Frame, Instant)>,
 }
 
 impl Shown {
     pub(crate) fn new(of: Of, id: LayerId) -> Self {
-        Self { of, id, view: None, stale: false, waits: false, due: None, moves: None, traced: None }
+        Self { of, id, view: None, stale: false, waits: false, due: None, moves: None, sent: None, traced: None }
     }
 
     pub(crate) fn name(&self) -> &'static str {

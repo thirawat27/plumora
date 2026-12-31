@@ -10,6 +10,7 @@ pub mod files;
 mod graphics;
 mod inputs;
 mod installed;
+mod late;
 mod light;
 mod menu;
 mod opens;

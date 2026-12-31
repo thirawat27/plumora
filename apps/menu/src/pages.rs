@@ -50,11 +50,20 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 101] = [
+pub const THINGS: [Thing; 105] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
+    thing(
+        "look.simple",
+        "personalize",
+        to_say("Draw less, for slow computers"),
+        to_say("fast performance old light lag effects"),
+    ),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
     thing("look.icons", "personalize", to_say("Icons"), to_say("icon theme symbols")),
+    thing("look.font", "personalize", to_say("Font"), to_say("letters typeface text")),
+    thing("look.programs", "personalize", to_say("Programs look like the desktop"), to_say("gtk qt theme style apps")),
+    thing("", "personalize", to_say("The look as a file"), to_say("theme save open share export import")),
     thing("desktop.icons", "personalize", to_say("Files on the desktop"), to_say("desktop icons folder show hide")),
     thing("desktop.clock", "personalize", to_say("Clock on the desktop"), to_say("time date widget wallpaper")),
     thing("bar.all", "bar", to_say("Place and size of the bar"), to_say("taskbar dock panel edge hide position")),

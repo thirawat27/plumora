@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use plumora_base::complain;
 use plumora_look::link::Frame;
-use plumora_look::settings::{ACCENT, DARK};
+use plumora_look::settings::{ACCENT, DARK, FONT};
 use plumora_look::surface::{FrameEvent, Frames};
 use plumora_look::{Canvas, Desktop, theme};
 use shown::Shown;
@@ -33,9 +33,11 @@ fn run() -> Result<(), String> {
     let mut frames = Frames::connect().map_err(said)?;
     let mut desktop = Desktop::new(&[]);
     let look = |desktop: &Desktop| (desktop.settings.get(&DARK), desktop.settings.get(&ACCENT));
+    let font = |desktop: &Desktop| desktop.settings.get(&FONT);
     let mut style = look(&desktop);
+    let mut letters = font(&desktop);
     // The first title is drawn as fast as the others.
-    let mut canvas = Canvas::new(theme(style.0, style.1, false))?;
+    let mut canvas = Canvas::new(theme(style.0, style.1, &letters, false))?;
     frames.set_style(title::style(style.0));
     let mut all: Vec<Shown> = Vec::new();
     loop {
@@ -59,9 +61,9 @@ fn run() -> Result<(), String> {
             }
         }
         desktop.take();
-        if style != look(&desktop) {
-            style = look(&desktop);
-            canvas.set_theme(theme(style.0, style.1, false));
+        if style != look(&desktop) || letters != font(&desktop) {
+            (style, letters) = (look(&desktop), font(&desktop));
+            canvas.set_theme(theme(style.0, style.1, &letters, false));
             frames.set_style(title::style(style.0));
         }
     }

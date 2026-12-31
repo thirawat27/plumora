@@ -5,9 +5,9 @@ use std::os::fd::BorrowedFd;
 use std::time::{Duration, Instant};
 
 use plumora_base::complain;
-use plumora_link::{Act, Follower, Frame, State, Topic};
+use plumora_link::{Act, Follower, Frame, NoticeAct, State, Topic};
 use plumora_programs::Folders;
-use plumora_settings::{HOURS, ICONS, Settings};
+use plumora_settings::{HOURS, ICONS, SIMPLE, Settings, Simple};
 use plumora_surface::{
     Choosing, Client, Screen, ScreenId, Space, SpaceId, Typing, Window, WindowId, WindowPicture, Wish,
 };
@@ -239,6 +239,20 @@ impl Desktop {
         let own = std::env::args().next().unwrap_or_default();
         let program = own.rsplit('/').next().unwrap_or_default().to_string();
         self.act(Act::Frame(Frame { program, ..frame }));
+    }
+
+    /// Somebody hears why it looks a little different, and may have it as before.
+    pub(crate) fn draw_less(&mut self) {
+        if self.settings.get(&SIMPLE) != Simple::Auto {
+            return;
+        }
+        self.settings.set(&SIMPLE, &Simple::On);
+        self.act(Act::Set { name: SIMPLE.name.into(), word: SIMPLE.kind.name(&Simple::On).into() });
+        let title = self.words.say("Panels are not see-through any more").to_string();
+        let text =
+            self.words.say("This computer is faster like that. The settings can undo it on the page Personalize.");
+        let show = NoticeAct::Show { title, text: text.to_string(), is_urgent: false, icon: String::new() };
+        self.act(Act::Notice(show));
     }
 
     /// Says whether there is a daemon that hears it.

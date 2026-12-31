@@ -92,7 +92,7 @@ pub trait Program {
     fn ask_for_menu(&mut self, _: &mut Desktop) {}
 
     /// When it ends because nobody needs it, for the session to start a fresh one. That one takes less memory.
-    fn rests(&self) -> Option<Instant> {
+    fn rests(&self, _: &Desktop) -> Option<Instant> {
         None
     }
 

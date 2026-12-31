@@ -9,7 +9,7 @@ use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
 use plumora_look::corner::{bars, free, place};
 use plumora_look::link::{Act, Leave, State, Timer, Ways};
-use plumora_look::settings::{self, BARS};
+use plumora_look::settings::{self, BARS, SIMPLE, Simple};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel};
 
@@ -31,7 +31,9 @@ const AGAIN: Duration = Duration::from_millis(40);
 const BEFORE: Duration = Duration::from_secs(1);
 /// After it was used, what the card and the pictures took stays with the program. A fresh one needs a fraction of it, and
 /// the session starts that at once.
-pub const REST: Duration = Duration::from_secs(60);
+pub fn rest(desktop: &Desktop) -> Duration {
+    Duration::from_secs(if desktop.settings.get(&SIMPLE) == Simple::On { 5 } else { 60 })
+}
 
 pub struct Launcher {
     open: Option<Open>,

@@ -37,8 +37,35 @@ pub static ACCENT: Setting<Choice<Accent>> = Setting {
     ]),
 };
 
+impl Accent {
+    /// In light and in dark surroundings: red, green and blue. White can be read on all of them.
+    pub fn colors(self) -> [u32; 2] {
+        match self {
+            Self::Purple => [0x6A57D5, 0x8576EA],
+            Self::Blue => [0x2F6FE4, 0x5A8FEE],
+            Self::Teal => [0x0E8080, 0x2F9C98],
+            Self::Green => [0x2A8745, 0x48A062],
+            Self::Orange => [0xC2560C, 0xD9742E],
+            Self::Pink => [0xC4377A, 0xD95F98],
+            Self::Gray => [0x5C6470, 0x848C99],
+        }
+    }
+}
+
 /// Whether what is behind the bar and the panels is blurred.
 pub static BLUR: Setting<Switch> = Setting { name: "look.blur", kind: Switch(true) };
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Simple {
+    /// It is switched on when the pictures come too late, and somebody is told.
+    Auto,
+    On,
+    Off,
+}
+
+/// Whether less is drawn, for slow computers: nothing is blurred, and what nobody uses goes sooner.
+pub static SIMPLE: Setting<Choice<Simple>> =
+    Setting { name: "look.simple", kind: Choice(&[("auto", Simple::Auto), ("on", Simple::On), ("off", Simple::Off)]) };
 
 /// Lines and letters stand out more.
 pub static CONTRAST: Setting<Switch> = Setting { name: "look.contrast", kind: Switch(false) };
@@ -48,6 +75,12 @@ pub static STILL: Setting<Switch> = Setting { name: "look.still", kind: Switch(f
 
 /// `Plumora`, `Sky`, a color such as `#6A57D5`, or a file with a picture.
 pub static WALLPAPER: Setting<Text> = Setting { name: "look.wallpaper", kind: Text("Plumora") };
+
+/// The font of everything that the desktop writes.
+pub static FONT: Setting<Text> = Setting { name: "look.font", kind: Text("Noto Sans") };
+
+/// Whether programs of other toolkits, such as GTK and Qt, look like the desktop.
+pub static GUESTS: Setting<Switch> = Setting { name: "look.programs", kind: Switch(true) };
 
 /// The theme of the icons of programs and files.
 pub static ICONS: Setting<Text> = Setting { name: "look.icons", kind: Text("Plumora") };
@@ -142,15 +175,18 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 91] = [
+pub static ALL: [&dyn Named; 94] = [
     &DARK,
     &ACCENT,
     &BLUR,
+    &SIMPLE,
     &CONTRAST,
     &STILL,
     &CLIPS,
     &WALLPAPER,
     &ICONS,
+    &FONT,
+    &GUESTS,
     &DESKTOP_ICONS,
     &DESKTOP_CLOCK,
     &BARS,

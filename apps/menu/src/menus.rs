@@ -8,7 +8,7 @@ use plumora_look::link::{State, Topic};
 use plumora_look::surface::{Layer, Look, MenuWanted};
 use plumora_look::{Desktop, Popup, Program};
 
-use crate::launcher::{Launcher, REST};
+use crate::launcher::{Launcher, rest};
 use crate::leaving::{self, Leaving};
 use crate::quick::{self, Quick};
 use crate::windows::menu::{self as window_menu, WindowMenu};
@@ -146,7 +146,7 @@ impl Program for Menus {
         look
     }
 
-    fn rests(&self) -> Option<Instant> {
+    fn rests(&self, desktop: &Desktop) -> Option<Instant> {
         let own = [
             (self.launcher.is_open(), self.launcher.closed()),
             (self.leaving.is_open(), self.leaving.closed()),
@@ -157,7 +157,7 @@ impl Program for Menus {
         if own.iter().any(|(is_open, _)| *is_open) {
             return None;
         }
-        own.iter().filter_map(|(_, closed)| *closed).max().map(|closed| closed + REST)
+        own.iter().filter_map(|(_, closed)| *closed).max().map(|closed| closed + rest(desktop))
     }
 
     fn popup(&self) -> Option<Popup> {

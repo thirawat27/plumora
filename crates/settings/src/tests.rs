@@ -138,3 +138,14 @@ fn a_file_is_kept() {
     assert!(Settings::load(&path).unwrap().get(&DARK));
     fs::remove_dir_all(folder).unwrap();
 }
+
+#[test]
+fn the_themes_for_gtk_have_the_same_accents() {
+    let list = include_str!("../../../package/accents");
+    let told: Vec<_> = list.lines().filter(|line| !line.starts_with('#')).collect();
+    let ours = crate::ACCENT.kind.0.iter().map(|(name, accent)| {
+        let [light, dark] = accent.colors();
+        format!("{name} {light:06X} {dark:06X}")
+    });
+    assert_eq!(told, ours.collect::<Vec<_>>());
+}

@@ -7,12 +7,13 @@ use alovira::Vec2;
 use alovira::context::{Command, Repaint};
 use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
-use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, STILL};
+use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, FONT, SIMPLE, STILL, Simple};
 use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look};
 
 use crate::desktop::Desktop;
 use crate::graphics::Graphics;
 use crate::inputs::{pointed, pressed, shape_of, touched, written};
+use crate::late::Lateness;
 use crate::parts::area;
 use crate::program::{Ask, Program};
 use crate::shown::{Of, Shown, enlarged};
@@ -28,8 +29,13 @@ const REST: Duration = Duration::from_millis(100);
 /// Runs until the window manager ends, somebody closes the window, or the program rests.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
     let mut client = Client::connect().map_err(|error| error.to_string())?;
-    let mut stage =
-        Stage { graphics: Graphics::new(), all: Vec::new(), desktop: Desktop::new(program.topics()), ended: false };
+    let mut stage = Stage {
+        graphics: Graphics::new(),
+        all: Vec::new(),
+        desktop: Desktop::new(program.topics()),
+        ended: false,
+        late: Lateness::default(),
+    };
     if program.locks() {
         client.lock().map_err(|error| error.to_string())?;
     }
@@ -58,8 +64,10 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
         // What was copied in it would go with it.
-        let rests = |client: &Client, program: &mut _| Program::rests(program).filter(|_| !client.has_copied());
-        let due = due.chain(stage.desktop.due()).chain(rests(&client, program)).min();
+        let rests = |client: &Client, desktop: &Desktop, program: &mut _| {
+            Program::rests(program, desktop).filter(|_| !client.has_copied())
+        };
+        let due = due.chain(stage.desktop.due()).chain(rests(&client, &stage.desktop, program)).min();
         let files: Vec<_> = stage.desktop.files().into_iter().chain(program.bell()).collect();
         let events = client.wait(due, &files).map_err(|error| error.to_string())?;
         drop(files);
@@ -78,7 +86,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         if stage.desktop.unlocks {
             return client.unlock().map_err(|error| error.to_string());
         }
-        stage.ended |= rests(&client, program).is_some_and(|rests| rests <= Instant::now());
+        stage.ended |= rests(&client, &stage.desktop, program).is_some_and(|rests| rests <= Instant::now());
     }
     Ok(())
 }
@@ -88,6 +96,7 @@ struct Stage {
     all: Vec<Shown>,
     desktop: Desktop,
     ended: bool,
+    late: Lateness,
 }
 
 impl Stage {
@@ -260,6 +269,10 @@ impl Stage {
             Event::Frame(id) => {
                 if let Some(place) = of(id, &mut self.all) {
                     self.all[place].waits = false;
+                    let sent = self.all[place].sent.take();
+                    if sent.is_some_and(|sent| self.late.hear(sent.elapsed())) {
+                        self.desktop.draw_less();
+                    }
                     if let Some((frame, sent)) = self.all[place].traced.take() {
                         self.desktop.trace(Frame { seen: Frame::micros(sent.elapsed()), ..frame });
                     }
@@ -338,8 +351,9 @@ impl Stage {
 
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
         let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
+        let blurs = blurs && self.desktop.settings.get(&SIMPLE) != Simple::On;
         let settings = &self.desktop.settings;
-        let mut theme = theme(settings.get(&DARK), settings.get(&ACCENT), blurs);
+        let mut theme = theme(settings.get(&DARK), settings.get(&ACCENT), &settings.get(&FONT), blurs);
         theme.reduce_motion = settings.get(&STILL);
         theme.increase_contrast = settings.get(&CONTRAST);
         let start = self.desktop.is_traced().then(Instant::now);
@@ -439,6 +453,7 @@ impl Stage {
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
             shown.moves = matches!(painted.repaint, Repaint::Now).then_some(now);
+            shown.sent = shown.moves.filter(|_| blurs).map(|_| Instant::now());
             (shown.stale, shown.due) = match painted.repaint {
                 Repaint::Now => (true, None),
                 Repaint::After(wait) => (false, Instant::now().checked_add(wait)),
