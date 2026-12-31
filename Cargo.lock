@@ -2216,6 +2216,17 @@ name = "plumora-base"
 version = "1.0.0-alpha.0"
 
 [[package]]
+name = "plumora-bluetooth"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "serde",
+ "zbus",
+]
+
+[[package]]
 name = "plumora-bus"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2238,6 +2249,7 @@ dependencies = [
 name = "plumora-daemon"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-bluetooth",
  "plumora-link",
  "plumora-network",
  "plumora-power",

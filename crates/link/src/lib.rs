@@ -1,5 +1,6 @@
 //! How the parts of the desktop talk with the daemon: lines of JSON through a socket that only the same person can reach.
 
+mod bluetooth;
 mod follower;
 mod message;
 mod network;
@@ -11,6 +12,7 @@ mod talk;
 mod trace;
 mod wire;
 
+pub use bluetooth::{BlueDevice, BlueWhy, Bluetooth, BluetoothAct, Question};
 pub use follower::Follower;
 pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use network::{

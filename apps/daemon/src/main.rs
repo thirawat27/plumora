@@ -10,6 +10,7 @@ use std::{io, thread};
 
 use hub::Hub;
 use keeper::Keeper;
+use plumora_bluetooth::Bluetooth;
 use plumora_link::{Act, State};
 use plumora_network::Network;
 use plumora_power::Power;
@@ -50,6 +51,7 @@ fn run() -> Result<(), String> {
     let power = Power::start(None, tell());
     let sound = Sound::start(None, tell());
     let network = Network::start(None, tell());
+    let bluetooth = Bluetooth::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
     let passes = Arc::clone(&hub);
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
@@ -62,6 +64,7 @@ fn run() -> Result<(), String> {
         Act::Power(does) => power.act(does),
         Act::Sound(does) => sound.act(does),
         Act::Network(does) => network.act(does),
+        Act::Bluetooth(does) => bluetooth.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.

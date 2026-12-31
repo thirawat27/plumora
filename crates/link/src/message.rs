@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::network::{Network, NetworkAct};
 use crate::power::{Light, Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
@@ -54,6 +55,7 @@ pub enum Act {
     Power(PowerAct),
     Sound(SoundAct),
     Network(NetworkAct),
+    Bluetooth(BluetoothAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
     /// Tells whoever follows the frames about this one.
@@ -84,6 +86,7 @@ pub enum Topic {
     Power,
     Sound,
     Network,
+    Bluetooth,
     Screen,
     /// Whether anybody follows the frames.
     Traced,
@@ -106,6 +109,7 @@ pub enum State {
     Power(Power),
     Sound(Sound),
     Network(Network),
+    Bluetooth(Bluetooth),
     /// Nothing for a computer without a screen of its own.
     Screen(Option<Light>),
     Traced(bool),
@@ -125,6 +129,7 @@ impl State {
             Self::Power(_) => Topic::Power,
             Self::Sound(_) => Topic::Sound,
             Self::Network(_) => Topic::Network,
+            Self::Bluetooth(_) => Topic::Bluetooth,
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
             Self::Frame(_) => Topic::Frames,
