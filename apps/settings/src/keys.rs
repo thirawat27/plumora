@@ -66,6 +66,7 @@ pub const SYSTEM: &[Usual] = &[
     usual("super+.", "ask emoji", to_say("Emoji")),
     usual("super+l", "run plumora lock", to_say("Lock the screens")),
     usual("ctrl+alt+delete", "ask leave", to_say("Log out or shut down")),
+    usual("ctrl+shift+escape", "run plumora tasks", to_say("Task manager")),
     usual("super+a", PANEL, to_say("Control panel")),
     usual("", "run plumora microphone", to_say("Microphones off or on")),
     usual("", TALK, to_say("Hold it to talk")),

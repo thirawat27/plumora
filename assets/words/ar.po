@@ -2661,3 +2661,60 @@ msgstr "تنظيف حذف قديم مهملات أيام"
 
 msgid "clean up cache temporary days"
 msgstr "تنظيف ذاكرة مؤقتة ملفات أيام"
+
+msgid "Task manager"
+msgstr "مدير المهام"
+
+msgid "Disk"
+msgstr "القرص"
+
+msgid "{used} of {all}"
+msgstr "{used} من {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/ث · {out}/ث"
+
+msgid "The desktop"
+msgstr "سطح المكتب"
+
+msgid "The system"
+msgstr "النظام"
+
+msgid "{count} processes"
+msgstr "العمليات: {count}"
+
+msgid "Processes"
+msgstr "العمليات"
+
+msgid "Find a program"
+msgstr "ابحث عن برنامج"
+
+msgid "End"
+msgstr "إنهاء"
+
+msgid "End at once"
+msgstr "إنهاء فورًا"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "تعذّر إنهاء {name}: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} لا يستجيب. سيُفقد ما لم يُحفظ فيه"
+
+msgid "{name} is asked to end …"
+msgstr "طُلب من {name} الإغلاق …"
+
+msgid "{name} is needed here"
+msgstr "{name} ضروري هنا"
+
+msgid "What needs the most now"
+msgstr "الأكثر استهلاكًا الآن"
+
+msgid "slow busy memory processor programs"
+msgstr "بطيء مشغول ذاكرة معالج برامج"
+
+msgid "{processor} of the processor"
+msgstr "{processor} من المعالج"
+
+msgid "{size}/s"
+msgstr "{size}/ث"

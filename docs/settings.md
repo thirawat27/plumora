@@ -142,6 +142,7 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 | `alt+f2` | `ask run` | A field for a command. Enter runs it, and Tab runs it in a terminal |
 | `super+v` | `ask clips` | What you have copied, to paste it again |
 | `super+.` | `ask emoji` | Emoji by their names in English, Thai and Arabic. Enter copies one |
+| `ctrl+shift+escape` | `run plumora tasks` | The task manager |
 | `ctrl+alt+delete` | `ask leave` | The panel for logging out and switching off |
 | `super+tab` | `ask overview` | All windows and workspaces. Pull a window to another workspace, or between two of them for one of its own |
 

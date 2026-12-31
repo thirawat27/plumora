@@ -44,11 +44,12 @@ static SAME: [(&dyn Named, &str); 27] = [
 /// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
 /// write other lines for them. Music listens behind a locked screen and beside the open panel too, which closes with the
 /// key that opens it.
-const OF_OURS: [(&str, &str); 13] = [
+const OF_OURS: [(&str, &str); 14] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
     ("key ctrl+alt+delete", "ask leave"),
+    ("key ctrl+shift+escape", "run plumora tasks"),
     ("key super+l", "run plumora lock"),
     ("key super+tab", "ask overview"),
     ("swipe 3 up", "ask overview open"),

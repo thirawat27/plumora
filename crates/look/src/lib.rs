@@ -33,8 +33,8 @@ pub use field::Field;
 pub use installed::{Programs, start};
 pub use light::Light;
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
-pub use opens::{open_folder, open_settings};
-pub use parts::{button, ground, panel};
+pub use opens::{open_folder, open_settings, open_tasks};
+pub use parts::{around, button, ground, panel};
 pub use pictures::{
     Icon, PROGRAM, Picture, icon_pixels, portrait, show_cover, show_face, show_icon, show_picture, show_sign,
 };

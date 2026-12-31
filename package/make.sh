@@ -67,7 +67,7 @@ fedora | suse)
     (cd "$root" && {
         find usr ! -type d -printf '"/%p"\n'
         # A folder that is not here stays behind, empty, when the package is removed.
-        find usr/lib/plumora usr/share/doc/plumora usr/share/icons/Plumora -type d -printf '%%dir "/%p"\n'
+        find usr/lib/plumora usr/share/doc/plumora usr/share/icons/Plumora usr/share/plumora -type d -printf '%%dir "/%p"\n'
         # Others need it too, but not every system has a package for it.
         echo '%dir "/usr/share/wayland-sessions"'
         # openSUSE makes it by itself for all icons.

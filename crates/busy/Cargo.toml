@@ -1,0 +1,14 @@
+[package]
+name = "plumora-busy"
+description = "What runs on the computer, and how much each program needs of it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-programs.workspace = true
+rustix = { workspace = true, features = ["param", "process"] }
+
+[lints]
+workspace = true

@@ -10,7 +10,7 @@ use alovira::{
 pub use plumora_look::ground;
 use plumora_look::programs::{home, themes};
 use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
-use plumora_look::{button, layout};
+use plumora_look::{around, button, layout};
 
 use crate::here::Here;
 use crate::service::Why;
@@ -123,13 +123,6 @@ fn back(ui: &mut Ui, here: &mut Here, setting: &dyn Named) {
         if alovira::ResponseExt::tooltip(button, ui, &tip).clicked {
             here.act(plumora_look::link::Act::Forget { name: setting.name().into() });
         }
-    }
-}
-
-/// A thin line around something white that lies on the window itself.
-pub fn around(ui: &mut Ui, place: Rect) {
-    if !ui.ctx.theme.dark {
-        ui.painter().fill(place.expand(1.0), Corners::Capsule, Color::hex(0x2A_1E_5C).fade(0.13));
     }
 }
 

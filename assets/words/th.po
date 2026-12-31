@@ -2661,3 +2661,60 @@ msgstr "เก็บกวาด ลบ ของเก่า ถังขยะ
 
 msgid "clean up cache temporary days"
 msgstr "เก็บกวาด แคช ไฟล์ชั่วคราว วัน"
+
+msgid "Task manager"
+msgstr "ตัวจัดการงาน"
+
+msgid "Disk"
+msgstr "ดิสก์"
+
+msgid "{used} of {all}"
+msgstr "{used} จาก {all}"
+
+msgid "{in}/s · {out}/s"
+msgstr "{in}/วิ · {out}/วิ"
+
+msgid "The desktop"
+msgstr "เดสก์ท็อป"
+
+msgid "The system"
+msgstr "ระบบ"
+
+msgid "{count} processes"
+msgstr "{count} โปรเซส"
+
+msgid "Processes"
+msgstr "โปรเซส"
+
+msgid "Find a program"
+msgstr "ค้นหาโปรแกรม"
+
+msgid "End"
+msgstr "จบโปรแกรม"
+
+msgid "End at once"
+msgstr "บังคับจบ"
+
+msgid "{name} cannot be ended: {why}"
+msgstr "จบ {name} ไม่ได้: {why}"
+
+msgid "{name} does not answer. What is not saved in it is lost"
+msgstr "{name} ไม่ตอบสนอง งานที่ยังไม่บันทึกจะหายไป"
+
+msgid "{name} is asked to end …"
+msgstr "กำลังขอให้ {name} ปิดตัว …"
+
+msgid "{name} is needed here"
+msgstr "{name} จำเป็นต่อเครื่องนี้"
+
+msgid "What needs the most now"
+msgstr "โปรแกรมที่ใช้เครื่องมากตอนนี้"
+
+msgid "slow busy memory processor programs"
+msgstr "ช้า อืด แรม หน่วยประมวลผล โปรแกรม ทรัพยากร"
+
+msgid "{processor} of the processor"
+msgstr "หน่วยประมวลผล {processor}"
+
+msgid "{size}/s"
+msgstr "{size}/วิ"

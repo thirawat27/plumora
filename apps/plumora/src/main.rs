@@ -1,5 +1,6 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
+mod busy;
 mod clean;
 mod clips;
 mod daemon;
@@ -38,6 +39,8 @@ plumora <command>
   clips                    shows what has been copied, the newest first
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
+  tasks                    opens the task manager: what runs, how much it needs, and a way to end it
+  busy                     lists the programs that run, and what each of them needs now
   clean                    shows what is old in the trash, the downloads and what programs keep
   clean now                takes it away. Downloads go into the trash
   timer <time> [name]      tells you after this time: `10 min`, or `1:30` for minutes and seconds
@@ -81,9 +84,9 @@ fn main() -> ExitCode {
 }
 
 /// Becomes the program with the window, so that its word about a wrong page is the word of the command.
-fn settings(page: &[&str]) -> Result<(), Failure> {
-    let program = plumora_base::place_of("plumora-settings");
-    let error = Command::new(&program).args(page).exec();
+fn window(name: &str, words: &[&str]) -> Result<(), Failure> {
+    let program = plumora_base::place_of(name);
+    let error = Command::new(&program).args(words).exec();
     Err(Failure::Failed(format!("cannot start {}: {error}", program.display())))
 }
 
@@ -99,8 +102,10 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["setting"] => setting::all(&mut out, json)?,
         ["setting", name] => setting::one(&mut out, name, json)?,
         ["setting", name, value] => setting::change(name, value)?,
-        ["settings"] => settings(&[])?,
-        ["settings", page] => settings(&[page])?,
+        ["settings"] => window("plumora-settings", &[])?,
+        ["settings", page] => window("plumora-settings", &[page])?,
+        ["tasks"] => window("plumora-tasks", &[])?,
+        ["busy"] => busy::list(&mut out, json)?,
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,
         ["startup", "run"] => programs::startup_run(),

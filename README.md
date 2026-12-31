@@ -49,12 +49,13 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   two workspaces. Keep the programs of a workspace as a set and open them together again. Alt+Tab shows the windows as
   pictures, icons or names.
 - **A window that asks for the password** when something needs more rights. It shows the command that asks.
+- **The task manager** (Ctrl+Shift+Esc): what runs, how much each program needs, and a way to end one that hangs.
 - **The command** [`plumora`](docs/command.md) for scripts and keys.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **English, Thai and Arabic.**
 
-Icons on the desktop, a login screen and more are still to come. What is done, what is next and
-why is in [the plan](docs/PLAN.md), in Thai.
+A login screen, a file manager and more are still to come. What is done, what is next and why is in
+[the plan](docs/PLAN.md), in Thai.
 
 ## Build it
 

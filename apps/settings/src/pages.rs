@@ -4,6 +4,7 @@ mod about;
 mod access;
 mod bar;
 mod bluetooth;
+mod busy;
 mod cleaning;
 mod display;
 mod entries;

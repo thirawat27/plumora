@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Task manager
+Name[th]=ตัวจัดการงาน
+Name[ar]=مدير المهام
+Comment=See what runs and how much it needs, and end it
+Comment[th]=ดูว่าโปรแกรมใดทำงานอยู่ ใช้เครื่องเท่าไร และจบโปรแกรมนั้น
+Comment[ar]=اعرض ما يعمل ومقدار ما يستهلكه، وأنهِه
+Keywords=processes;memory;processor;system monitor;end;kill;
+Keywords[th]=โปรเซส;แรม;หน่วยประมวลผล;ค้าง;ปิดโปรแกรม;
+Keywords[ar]=عمليات;ذاكرة;معالج;إنهاء;
+Exec=plumora tasks
+Icon=utilities-system-monitor
+Type=Application
+Categories=System;Monitor;
+OnlyShowIn=Plumora;

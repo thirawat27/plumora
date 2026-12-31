@@ -83,6 +83,17 @@ be pasted even after its program has ended. Of a password from a program that sa
 kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
 `secret`.
 
+## What runs
+
+```sh
+plumora tasks    # opens the task manager, as Ctrl+Shift+Esc does
+plumora busy     # lists the programs that run, the busiest first
+```
+
+All processes of a program count together, and so do those of the desktop and those of the system. `plumora --json busy` has
+an object in each line, with `name`, `id`, `processor` in percent of the whole computer, `memory`, `read` and `written` in
+bytes, and `processes`.
+
 ## Old files
 
 ```sh

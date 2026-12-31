@@ -46,6 +46,13 @@ pub fn ground(ui: &mut Ui, place: Rect) {
     ui.painter().stroke(place, ROUND, 1.0, line);
 }
 
+/// A thin line around something white that lies on the window itself.
+pub fn around(ui: &mut Ui, place: Rect) {
+    if !ui.ctx.theme.dark {
+        ui.painter().fill(place.expand(1.0), Corners::Capsule, Color::hex(0x2A_1E_5C).fade(0.13));
+    }
+}
+
 /// A place that can be clicked. It shows when the pointer is over it, and stays lit while it is `on`.
 pub fn button(ui: &mut Ui, name: impl std::hash::Hash, place: Rect, on: bool) -> Response {
     let id = ui.name(name);

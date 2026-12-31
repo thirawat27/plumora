@@ -76,6 +76,8 @@ pub struct Computer {
     pub folders: Option<Folders>,
     /// What is old, by the days that are chosen now.
     pub cleaning: Option<Cleaning>,
+    /// What runs.
+    pub busy: Option<plumora_busy::Watch>,
     pub clock: Option<Service<Clock>>,
     /// What somebody types for the time.
     pub typed_time: Option<String>,

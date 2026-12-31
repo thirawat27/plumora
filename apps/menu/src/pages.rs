@@ -50,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 100] = [
+pub const THINGS: [Thing; 101] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -200,6 +200,7 @@ pub const THINGS: [Thing; 100] = [
         to_say("Forget what programs keep to be faster after"),
         to_say("clean up cache temporary days"),
     ),
+    thing("", "storage", to_say("What needs the most now"), to_say("slow busy memory processor programs")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 

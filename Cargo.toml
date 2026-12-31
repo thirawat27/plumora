@@ -17,6 +17,7 @@ jiff = "1.1.1"
 libc = "0.2.192"
 plumora-base = { path = "crates/base" }
 plumora-bluetooth = { path = "services/bluetooth" }
+plumora-busy = { path = "crates/busy" }
 plumora-bus = { path = "crates/bus" }
 plumora-files = { path = "crates/files" }
 plumora-leave = { path = "services/leave" }

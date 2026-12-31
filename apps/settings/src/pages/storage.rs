@@ -8,14 +8,22 @@ use plumora_look::words::to_say;
 
 use crate::disks::{Disk, Folders, disks};
 use crate::here::Here;
-use crate::pages::cleaning;
+use crate::pages::{busy, cleaning};
 use crate::rows::{amount, card, row};
 
 const DISKS: &str = to_say("Disks");
 const FOLDERS: &str = to_say("The largest folders of yours");
 
-pub const FINDS: &[&str] =
-    &[DISKS, FOLDERS, to_say("Free space"), cleaning::CLEANING, cleaning::TRASH, cleaning::DOWNLOADS, cleaning::KEPT];
+pub const FINDS: &[&str] = &[
+    DISKS,
+    FOLDERS,
+    to_say("Free space"),
+    cleaning::CLEANING,
+    cleaning::TRASH,
+    cleaning::DOWNLOADS,
+    cleaning::KEPT,
+    busy::BUSY,
+];
 
 /// More of them say nothing any more.
 const MOST: usize = 8;
@@ -32,6 +40,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         ui.keyed(&disk.place, |ui| card(ui, here, |ui, here| one(ui, here, disk)));
     }
     cleaning::draw(ui, here);
+    busy::draw(ui, here);
     let heading = here.say(FOLDERS);
     here.heading(ui, &heading);
     let counted = here.computer.folders.get_or_insert_with(Folders::count).now();
