@@ -231,7 +231,8 @@ case $package in
 esac > /tmp/remove.log 2>&1 || { cat /tmp/remove.log; fail "the package does not go"; }
 after=$(find /usr /etc -xdev | sort)
 [ "$before" = "$after" ] || {
-    echo "$before" > /tmp/before; echo "$after" > /tmp/after; diff /tmp/before /tmp/after
+    # Not every distribution has diff. What is gone stands at the left, what is new further right.
+    echo "$before" > /tmp/before; echo "$after" > /tmp/after; comm -3 /tmp/before /tmp/after
     fail "removing leaves something behind, or takes something along"
 }
 step "everything has passed"
