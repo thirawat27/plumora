@@ -53,3 +53,25 @@ unused_must_use = "deny"
 [profile.release]
 lto = "thin"
 strip = "symbols"
+
+# Without this a wallpaper takes minutes in the tests.
+[profile.dev.package.fearless_simd]
+opt-level = 3
+
+[profile.dev.package.filtra_kernels]
+opt-level = 3
+
+[profile.dev.package.filtra]
+opt-level = 3
+
+[profile.dev.package.resvg]
+opt-level = 3
+
+[profile.dev.package.tiny-skia]
+opt-level = 3
+
+[profile.dev.package.tiny-skia-path]
+opt-level = 3
+
+[profile.dev.package.usvg]
+opt-level = 3
