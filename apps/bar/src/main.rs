@@ -8,6 +8,7 @@ mod parts;
 mod programs;
 mod rail;
 mod spaces;
+mod teller;
 mod windows;
 
 use std::process::ExitCode;

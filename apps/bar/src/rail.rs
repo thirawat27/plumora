@@ -54,11 +54,14 @@ pub fn area(place: Rect) -> Area {
 pub struct Rail {
     bar: Rect,
     pub is_upright: bool,
+    /// Its start is at the right, for a language that is read from there.
+    pub is_mirrored: bool,
 }
 
 impl Rail {
-    pub fn new(bar: Rect, edge: Edge) -> Self {
-        Self { bar, is_upright: edge.is_upright() }
+    pub fn new(bar: Rect, edge: Edge, is_from_right: bool) -> Self {
+        let is_upright = edge.is_upright();
+        Self { bar, is_upright, is_mirrored: is_from_right && !is_upright }
     }
 
     /// How much room there is along it.
@@ -73,8 +76,20 @@ impl Rail {
         let min = self.bar.min;
         if self.is_upright {
             rect(min.x + beside, min.y + PADDING + start, BUTTON, long)
+        } else if self.is_mirrored {
+            rect(self.bar.max.x - PADDING - start - long, min.y + beside, long, BUTTON)
         } else {
             rect(min.x + PADDING + start, min.y + beside, long, BUTTON)
+        }
+    }
+
+    /// The place of a button with all of the bar above and below it, or beside it.
+    pub fn across(&self, place: Rect) -> Rect {
+        let (min, max) = (self.bar.min, self.bar.max);
+        if self.is_upright {
+            Rect::from_min_max(vec2(min.x, place.min.y), vec2(max.x, place.max.y))
+        } else {
+            Rect::from_min_max(vec2(place.min.x, min.y), vec2(place.max.x, max.y))
         }
     }
 
@@ -114,10 +129,13 @@ mod tests {
 
     #[test]
     fn parts_stand_along_the_bar() {
-        let below = Rail::new(rect(10.0, 10.0, 980.0, 56.0), Edge::Bottom);
+        let below = Rail::new(rect(10.0, 10.0, 980.0, 56.0), Edge::Bottom, false);
         assert_eq!((below.long(), below.place(20.0, 48.0)), (964.0, rect(38.0, 16.0, 48.0, 44.0)));
-        let left = Rail::new(rect(10.0, 10.0, 56.0, 680.0), Edge::Left);
+        let left = Rail::new(rect(10.0, 10.0, 56.0, 680.0), Edge::Left, true);
         assert_eq!((left.long(), left.place(20.0, 48.0)), (664.0, rect(16.0, 38.0, 44.0, 48.0)));
+        let mirrored = Rail::new(rect(10.0, 10.0, 980.0, 56.0), Edge::Top, true);
+        assert_eq!(mirrored.place(20.0, 48.0), rect(914.0, 16.0, 48.0, 44.0));
+        assert_eq!(mirrored.across(mirrored.place(20.0, 48.0)), rect(914.0, 10.0, 48.0, 56.0));
         let (from, to) = left.line(0.0);
         assert!(from.y == to.y && to.x - from.x == 26.0);
     }

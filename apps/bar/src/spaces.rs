@@ -1,10 +1,11 @@
 //! The workspaces of a screen on its bar: one little screen for each.
 
 use alovira::{Color, Corners, Rect, TextStyle, Ui, Weight, rect, vec2};
-use plumora_look::Desktop;
 use plumora_look::surface::{ScreenId, Space};
+use plumora_look::{Desktop, layout};
 
-use crate::rail::{BUTTON, Rail};
+use crate::rail::BUTTON;
+use crate::teller::Teller;
 
 const NUMBER: TextStyle = TextStyle::new(15.0).weight(Weight::Bold).max_lines(1);
 /// Of one workspace, along the bar.
@@ -21,11 +22,12 @@ fn here(screen: ScreenId, desktop: &Desktop) -> impl Iterator<Item = &Space> {
     desktop.spaces.iter().filter(move |space| space.screen == screen)
 }
 
-pub fn show(ui: &mut Ui, rail: &Rail, start: f32, screen: ScreenId, desktop: &mut Desktop) {
+pub fn show(ui: &mut Ui, teller: &mut Teller, start: f32, screen: ScreenId, desktop: &mut Desktop) {
     let long = long(screen, desktop);
     if long == 0.0 {
         return;
     }
+    let rail = teller.rail;
     let around = |place: Rect| {
         let size = place.size() * HEIGHT / BUTTON;
         let size = if rail.is_upright { vec2(size.x, place.height()) } else { vec2(place.width(), size.y) };
@@ -38,6 +40,8 @@ pub fn show(ui: &mut Ui, rail: &Rail, start: f32, screen: ScreenId, desktop: &mu
         let place = rail.place(start + PADDING + index as f32 * LONG, LONG);
         let response = plumora_look::button(ui, ("workspace", index), around(place).shrink(2.0), false);
         show_one(ui, place, space);
+        let name = desktop.words.fill("Workspace {number}", &[("number", &space.number.to_string())]);
+        teller.tell(ui, &response, place, &name);
         if response.clicked && !space.active {
             chosen = Some(space.id);
         }
@@ -68,6 +72,6 @@ fn show_one(ui: &mut Ui, place: Rect, space: &Space) {
     } else {
         ui.painter().stroke(screen, 5.0, 1.6, line);
     }
-    let number = ui.layout_text(&space.number.to_string(), &NUMBER, None);
+    let number = layout(ui, &space.number.to_string(), &NUMBER, None);
     ui.painter().text_centered(screen, &number, ink, 1.0);
 }

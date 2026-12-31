@@ -1,14 +1,15 @@
 //! The programs and the windows on a bar.
 
-use alovira::{Corners, Id, Motion, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Corners, Id, Motion, Rect, Response, TextStyle, Ui, rect, vec2};
 use plumora_look::settings::{BAR_EVERYWHERE, BAR_JOINS, BAR_TITLES, Joins};
 use plumora_look::surface::{Screen, Window, WindowId, Wish};
-use plumora_look::{Desktop, button, show_picture};
+use plumora_look::{Desktop, button, layout, show_picture};
 
 use crate::away::is_seen;
 use crate::entries::{Entry, entries, fit};
 use crate::programs;
 use crate::rail::{BUTTON, Rail};
+use crate::teller::Teller;
 
 const BETWEEN: f32 = 4.0;
 const ICON: f32 = 30.0;
@@ -52,7 +53,7 @@ pub fn row(ui: &mut Ui, screen: &Screen, desktop: &Desktop, room: f32, is_uprigh
     let mut row = Row { titles: vec![0.0; entries.len()], entries };
     if desktop.settings.get(&BAR_TITLES) && !is_upright {
         let titles = row.entries.iter().map(|entry| match title(entry, &windows) {
-            Some(title) => ui.layout_text(title, &TITLE, Some(LONGEST)).size.x + 14.0,
+            Some(title) => layout(ui, title, &TITLE, Some(LONGEST)).size.x + 14.0,
             None => 0.0,
         });
         let titles: Vec<f32> = titles.collect();
@@ -63,13 +64,19 @@ pub fn row(ui: &mut Ui, screen: &Screen, desktop: &Desktop, room: f32, is_uprigh
     row
 }
 
+/// Of all windows of a button, for its tip.
+fn titles(windows: &[Window]) -> String {
+    let titles: Vec<&str> = windows.iter().map(|window| window.title.as_str()).filter(|it| !it.is_empty()).collect();
+    titles.join("\n")
+}
+
 /// Of the window that a button stands for.
 fn title<'a>(entry: &Entry, windows: &'a [Window]) -> Option<&'a str> {
     let window = windows.iter().find(|window| entry.windows.first() == Some(&window.id))?;
     Some(if window.title.is_empty() { &window.program } else { &window.title })
 }
 
-pub fn show(ui: &mut Ui, rail: &Rail, start: f32, row: &Row, desktop: &mut Desktop) {
+pub fn show(ui: &mut Ui, teller: &mut Teller, start: f32, row: &Row, desktop: &mut Desktop) {
     let mut left = start;
     for (entry, title) in row.entries.iter().zip(&row.titles) {
         let own: Vec<Window> =
@@ -77,7 +84,9 @@ pub fn show(ui: &mut Ui, rail: &Rail, start: f32, row: &Row, desktop: &mut Deskt
         let id = ui.name(("program", entry.chosen, &entry.program, entry.windows.first()));
         // What is there makes room when a window comes or goes.
         let at = ui.ctx.animate(id.with("place"), left, Motion::SMOOTH);
-        show_one(ui, id, rail.place(at, BUTTON + title), rail.is_upright, (entry, &own), desktop);
+        let place = teller.rail.place(at, BUTTON + title);
+        let response = show_one(ui, id, place, teller.rail, (entry, &own), desktop);
+        teller.tell(ui, &response, place, &titles(&own));
         left += BUTTON + title + BETWEEN;
     }
 }
@@ -86,28 +95,31 @@ fn show_one(
     ui: &mut Ui,
     id: Id,
     place: Rect,
-    is_upright: bool,
+    rail: Rail,
     (entry, windows): (&Entry, &[Window]),
     desktop: &mut Desktop,
-) {
+) -> Response {
     let is_active = windows.iter().any(|window| window.active);
     let calls = windows.iter().any(|window| window.calls);
     let light = ui.ctx.animate(id.with("calls"), if calls { 1.0 } else { 0.0 }, Motion::SMOOTH);
     ui.painter().fill(place, 12.0, plumora_look::CALLS.fade(0.24 * light));
     let response = button(ui, id, place, is_active);
     let program = entry.chosen.map(|number| &programs::ALL[number]);
-    let icon = rect(place.min.x + (BUTTON - ICON) / 2.0, place.min.y + (BUTTON - ICON) / 2.0, ICON, ICON);
+    // The title follows the icon as the language is read.
+    let first = if rail.is_mirrored { place.max.x - BUTTON } else { place.min.x };
+    let icon = rect(first + (BUTTON - ICON) / 2.0, place.min.y + (BUTTON - ICON) / 2.0, ICON, ICON);
     show_picture(ui, icon, program.map_or(programs::OTHER, |program| program.picture));
     let rest = place.width() - BUTTON;
     if rest > 0.0
         && let Some(title) = title(entry, windows)
     {
         let color = ui.surface.text();
-        let text = ui.layout_text(title, &TITLE, Some(rest - 10.0));
+        let text = layout(ui, title, &TITLE, Some(rest - 10.0));
         let top = (place.center().y - text.size.y / 2.0).round();
-        ui.painter().text(vec2(place.min.x + BUTTON, top), &text, color);
+        let left = if rail.is_mirrored { first - text.size.x } else { first + BUTTON };
+        ui.painter().text(vec2(left, top), &text, color);
     }
-    show_marks(ui, id, place, is_upright, windows);
+    show_marks(ui, id, place, rail.is_upright, windows);
     if response.clicked {
         match (next(windows), program) {
             (Some((window, wish)), _) => desktop.wish(window, wish),
@@ -115,6 +127,7 @@ fn show_one(
             (None, None) => {}
         }
     }
+    response
 }
 
 /// A line below the window that is used, and a dot for each other one.
