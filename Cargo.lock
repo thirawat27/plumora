@@ -2430,6 +2430,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-greeter"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-look",
+ "rustix 1.1.7",
+ "serde",
+ "serde_json",
+ "signal-hook",
+ "zbus",
+]
+
+[[package]]
 name = "plumora-guests"
 version = "1.0.0-alpha.0"
 dependencies = [

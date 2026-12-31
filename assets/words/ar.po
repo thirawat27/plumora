@@ -3207,3 +3207,47 @@ msgstr "قاعدة توصيل كابل أمان أجهزة"
 
 msgid "android iphone kde connect mobile ring"
 msgstr "أندرويد آيفون جوال kde connect رنين"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "شخص آخر"
+
+msgid "Old password"
+msgstr "كلمة المرور القديمة"
+
+msgid "New password again"
+msgstr "كلمة المرور الجديدة مرة أخرى"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "انتهت صلاحية كلمة المرور. اختر كلمة جديدة."
+
+msgid "The new passwords are not the same. Try again."
+msgstr "كلمتا المرور الجديدتان غير متطابقتين. حاول مرة أخرى."
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "لا حاجة إلى كلمة مرور. اضغط Enter لتسجيل الدخول."
+
+msgid "The desktop is starting…"
+msgstr "يجري تشغيل سطح المكتب…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "انتهت صلاحية كلمة المرور. سجّل الدخول من طرفية بالضغط على Ctrl+Alt+F3 لاختيار كلمة جديدة، ثم ارجع إلى هنا."
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "انتهت صلاحية هذا الحساب. اسأل المسؤول عن هذا الحاسوب."
+
+msgid "This account may not log in here now."
+msgstr "لا يُسمح لهذا الحساب بتسجيل الدخول هنا الآن."
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "خدمة تسجيل الدخول لا تستجيب. اضغط Enter للمحاولة مرة أخرى، أو سجّل الدخول من طرفية بالضغط على Ctrl+Alt+F3."
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "لا يوجد على هذا الحاسوب سطح مكتب يمكن تشغيله."
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "تعذّر تشغيل سطح المكتب. اختر غيره أو حاول مرة أخرى."
+
+msgid "This did not work. Press Enter to try again."
+msgstr "لم ينجح ذلك. اضغط Enter للمحاولة مرة أخرى."

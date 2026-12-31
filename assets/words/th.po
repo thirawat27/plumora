@@ -3207,3 +3207,47 @@ msgstr "แท่นต่อ สาย ความปลอดภัย อุ
 
 msgid "android iphone kde connect mobile ring"
 msgstr "มือถือ แอนดรอยด์ ไอโฟน kde connect ส่งเสียง"
+
+# The login screen
+
+msgid "Somebody else"
+msgstr "คนอื่น"
+
+msgid "Old password"
+msgstr "รหัสผ่านเดิม"
+
+msgid "New password again"
+msgstr "รหัสผ่านใหม่อีกครั้ง"
+
+msgid "Your password has expired. Choose a new one."
+msgstr "รหัสผ่านหมดอายุแล้ว ตั้งรหัสใหม่"
+
+msgid "The new passwords are not the same. Try again."
+msgstr "รหัสผ่านใหม่สองครั้งไม่ตรงกัน ลองอีกครั้ง"
+
+msgid "No password is needed. Press Enter to log in."
+msgstr "ไม่ต้องใช้รหัสผ่าน กด Enter เพื่อเข้าสู่ระบบ"
+
+msgid "The desktop is starting…"
+msgstr "กำลังเปิดเดสก์ท็อป…"
+
+msgid "Your password has expired. Log in on a console with Ctrl+Alt+F3 to choose a new one, then come back."
+msgstr "รหัสผ่านหมดอายุแล้ว กด Ctrl+Alt+F3 เพื่อเข้าสู่ระบบบนคอนโซลและตั้งรหัสใหม่ แล้วกลับมาที่นี่"
+
+msgid "This account has expired. Ask whoever looks after this computer."
+msgstr "บัญชีนี้หมดอายุแล้ว สอบถามผู้ดูแลเครื่องนี้"
+
+msgid "This account may not log in here now."
+msgstr "ตอนนี้บัญชีนี้เข้าสู่ระบบที่นี่ไม่ได้"
+
+msgid "The login service does not answer. Press Enter to try again, or log in on a console with Ctrl+Alt+F3."
+msgstr "บริการล็อกอินไม่ตอบ กด Enter เพื่อลองอีกครั้ง หรือกด Ctrl+Alt+F3 เพื่อเข้าสู่ระบบบนคอนโซล"
+
+msgid "There is no desktop on this computer that could be started."
+msgstr "เครื่องนี้ไม่มีเดสก์ท็อปที่เปิดได้"
+
+msgid "The desktop could not be started. Choose another one, or try again."
+msgstr "เปิดเดสก์ท็อปไม่ได้ เลือกตัวอื่น หรือลองอีกครั้ง"
+
+msgid "This did not work. Press Enter to try again."
+msgstr "ไม่สำเร็จ กด Enter เพื่อลองอีกครั้ง"

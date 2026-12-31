@@ -1,0 +1,20 @@
+[package]
+name = "plumora-greeter"
+description = "The login screen of Plumora, for greetd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-look.workspace = true
+rustix = { workspace = true, features = ["process"] }
+serde.workspace = true
+serde_json.workspace = true
+signal-hook.workspace = true
+zbus.workspace = true
+
+[lints]
+workspace = true
