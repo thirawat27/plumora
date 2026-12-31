@@ -20,8 +20,11 @@
 #include "server.h"
 #include "space.h"
 #include "stage.h"
+#include "state.h"
 #include "tabs.h"
 #include "words.h"
+
+#define ELSE " else "
 
 static void show_desktop(struct server *server, uint32_t value) {
 	desk_clear(server);
@@ -38,6 +41,30 @@ static void end(struct server *server, uint32_t value) {
 
 static void do_run(struct server *server, const char *text) {
 	run(text);
+}
+
+// "firefox", or "firefox else run firefox"
+static void do_use(struct server *server, const char *text) {
+	const char *other = strstr(text, ELSE);
+	char *which = other != NULL ? strndup(text, (size_t)(other - text)) : strdup(text);
+	const bool found = which != NULL && state_use(server, which);
+	free(which);
+	if (!found && other != NULL) {
+		char wrong[WORDS_MESSAGE];
+		struct orders *orders = orders_read(other + strlen(ELSE), wrong);
+		if (orders != NULL) {
+			orders_do(server, orders);
+			orders_free(orders);
+		}
+	}
+}
+
+static bool can_use(const char *text) {
+	const char *other = strstr(text, ELSE);
+	char wrong[WORDS_MESSAGE];
+	struct orders *orders = other != NULL ? orders_read(other + strlen(ELSE), wrong) : NULL;
+	orders_free(orders);
+	return other != text && (other == NULL || orders != NULL);
 }
 
 static void do_ask(struct server *server, const char *text) {
@@ -123,6 +150,8 @@ static const struct action {
 	{"fullscreen", .turns = deed_fullscreen, .help = "Without the bars and its title, or not"},
 	{"hide", .turns = deed_hide, .help = "Put the window away"},
 	{"title", .turns = deed_title, .help = "Let the window have a title, or none"},
+	{"use", .says = do_use, .can_say = can_use,
+		.help = "Go to a window of this program. \"use firefox else run firefox\" starts it when there is none"},
 	{"center", .does = deed_center, .help = "Put the window into the middle of the screen"},
 	{"size", .says = deed_size, .can_say = deed_can_size,
 		.help = "Give the window a size, such as \"size 800x600\" or \"size 50%x100%\""},
@@ -249,7 +278,9 @@ struct orders *orders_read(const char *text, char wrong[]) {
 		const char *after;
 		char *part = words_trim(rest);
 		// The shell also knows commas.
-		if (words_begin(part, "run", &after)) {
+		const char *comma = strchr(part, ','), *other = strstr(part, ELSE);
+		if (words_begin(part, "run", &after) ||
+				(words_begin(part, "use", &after) && other != NULL && (comma == NULL || other < comma))) {
 			rest = NULL;
 		} else {
 			part = words_tidy(words_next(&rest));

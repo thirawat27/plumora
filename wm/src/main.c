@@ -40,12 +40,14 @@
 #include "shortcut.h"
 #include "space.h"
 #include "stage.h"
+#include "talk.h"
 #include "tile.h"
 #include "title.h"
 #include "touch.h"
 #include "trial.h"
 #include "trust.h"
 #include "windows.h"
+#include "watch.h"
 #include "wish.h"
 #include "x11.h"
 #include "xdg.h"
@@ -55,6 +57,9 @@ static const char help[] =
 	"luminus check [file]             says what is wrong with the settings\n"
 	"luminus actions                  lists everything that a key can do\n"
 	"luminus example                  shows a file with all settings\n"
+	"luminus do <what>                does one of the actions now, such as: luminus do workspace next, maximize\n"
+	"luminus get windows|screens      tells what there is, as JSON\n"
+	"luminus watch                    goes on to tell what changes, a line of JSON for each thing\n"
 	"\n"
 	"The settings are in ~/.config/luminus/luminus.conf. As a window manager it also takes:\n"
 	"\n"
@@ -216,6 +221,7 @@ static bool start(struct server *server, const char *config) {
 	spaces_start(server);
 	arrange_start(server);
 	stage_start(server);
+	watch_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
 	}
@@ -253,6 +259,9 @@ static bool run(struct server *server, int ready) {
 	} else {
 		unsetenv("DISPLAY");
 	}
+	if (!server->has_desktop) {
+		talk_start(server);
+	}
 	config_begin();
 	wl_display_run(server->display);
 	return true;
@@ -269,6 +278,8 @@ static void finish(struct server *server) {
 		wl_list_remove(&parts.new_virtual_pointer.link);
 		trial_finish(server);
 	}
+	talk_finish(server);
+	watch_finish(server);
 	stage_finish(server);
 	arrange_finish(server);
 	spaces_finish(server);
@@ -341,6 +352,7 @@ int main(int count, char *words[]) {
 	signal(SIGPIPE, SIG_IGN);
 
 	// Without a start there is nothing worth cleaning up: the program ends here.
+	server.has_desktop = trusted >= 0;
 	if (config == NULL) {
 		config = trusted >= 0 || server.trusts_all ? "none" : "";
 	}

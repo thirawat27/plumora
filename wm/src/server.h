@@ -32,6 +32,7 @@ struct server {
 	struct wl_event_source *asked_to_end[2]; // SIGTERM and SIGINT
 
 	bool ends; // it cleans up, and nothing new is begun
+	bool has_desktop; // which was started before, and has settings and commands of its own
 	bool trusts_all; // every program may type, click and look at the screen: only for tests
 
 	struct wlr_backend *backend;
