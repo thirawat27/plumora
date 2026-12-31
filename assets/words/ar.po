@@ -2413,3 +2413,87 @@ msgstr "صورة وجه أفاتار"
 
 msgid "This file is no picture."
 msgstr "هذا الملف ليس صورة."
+
+msgid "Fingerprints"
+msgstr "بصمات الأصابع"
+
+msgid "finger touch reader login"
+msgstr "إصبع لمس قارئ دخول"
+
+msgid "Right index finger"
+msgstr "السبابة اليمنى"
+
+msgid "Left index finger"
+msgstr "السبابة اليسرى"
+
+msgid "Right thumb"
+msgstr "الإبهام الأيمن"
+
+msgid "Left thumb"
+msgstr "الإبهام الأيسر"
+
+msgid "Right middle finger"
+msgstr "الوسطى اليمنى"
+
+msgid "Left middle finger"
+msgstr "الوسطى اليسرى"
+
+msgid "Right ring finger"
+msgstr "البنصر الأيمن"
+
+msgid "Left ring finger"
+msgstr "البنصر الأيسر"
+
+msgid "Right little finger"
+msgstr "الخنصر الأيمن"
+
+msgid "Left little finger"
+msgstr "الخنصر الأيسر"
+
+msgid "That was too short. Once more."
+msgstr "كان ذلك قصيرًا جدًا. مرة أخرى."
+
+msgid "Lay the finger in the middle, once more."
+msgstr "ضع الإصبع في المنتصف، مرة أخرى."
+
+msgid "Lift the finger, and once more."
+msgstr "ارفع الإصبع، ثم مرة أخرى."
+
+msgid "That was not clear. Once more."
+msgstr "لم يكن ذلك واضحًا. مرة أخرى."
+
+msgid "The reader knows this finger already."
+msgstr "القارئ يعرف هذا الإصبع بالفعل."
+
+msgid "The reader has no room for another finger."
+msgstr "لا مكان في القارئ لإصبع آخر."
+
+msgid "The reader is no longer there."
+msgstr "لم يعد القارئ موجودًا."
+
+msgid "The reader could not learn the finger."
+msgstr "لم يتمكن القارئ من حفظ الإصبع."
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "تفتح أيضًا الشاشات المقفلة وتسجيل الدخول إذا كان النظام معدًا لذلك."
+
+msgid "Add a finger"
+msgstr "إضافة إصبع"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "مرر الإصبع على القارئ مرارًا"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "ضع الإصبع على القارئ ثم ارفعه مرارًا"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen} من {times})"
+
+msgid "Or use your fingerprint."
+msgstr "أو استخدم إصبعك."
+
+msgid "That was not the right finger. Try again."
+msgstr "لم يكن هذا الإصبع الصحيح. حاول مرة أخرى."
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "أصابع خاطئة كثيرة. لم تبق إلا كلمة المرور."

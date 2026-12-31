@@ -5,6 +5,7 @@ use plumora_base::forget;
 use plumora_look::words::to_say;
 use plumora_look::{Icon, show_face};
 
+use super::fingers;
 use crate::face;
 use crate::here::Here;
 use crate::people::{Form, Person, Twice, add, is_login, login_of, read, remove, set_admin, set_name, set_password};
@@ -20,7 +21,7 @@ const PICTURE: &str = to_say("Picture of the account");
 const FIELD: f32 = 220.0;
 const FACE: f32 = 40.0;
 
-pub const FINDS: &[&str] = &[NAME, PASSWORD, OTHERS, ADD, ADMIN, PICTURE, to_say("User account")];
+pub const FINDS: &[&str] = &[NAME, PASSWORD, OTHERS, ADD, ADMIN, PICTURE, fingers::HEADING, to_say("User account")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let told = here.computer.people.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
@@ -32,6 +33,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     for person in people.iter().filter(|person| person.is_own) {
         one(ui, here, person);
     }
+    fingers::draw(ui, here);
     if people.iter().any(|person| !person.is_own) {
         let heading = here.say(OTHERS);
         here.heading(ui, &heading);

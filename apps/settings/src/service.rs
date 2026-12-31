@@ -14,7 +14,7 @@ const AGAIN: Duration = Duration::from_secs(5);
 const SOON: Duration = Duration::from_millis(100);
 const PATIENCE: Duration = Duration::from_secs(5);
 /// Somebody may have to look for the password first.
-const LONG_PATIENCE: Duration = Duration::from_secs(300);
+pub const LONG_PATIENCE: Duration = Duration::from_secs(300);
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Why {
@@ -124,7 +124,7 @@ fn on_bus<R>(patience: Duration, job: impl FnOnce(&Connection) -> zbus::Result<R
     connection.and_then(|connection| job(&connection)).map_err(|error| why(&error))
 }
 
-fn why(error: &Error) -> Why {
+pub fn why(error: &Error) -> Why {
     let Some((name, text)) = plumora_bus::refusal(error) else {
         // There is no bus.
         let is_missing = matches!(error, Error::InputOutput(_) | Error::Address(_));

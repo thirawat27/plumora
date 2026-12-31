@@ -2413,3 +2413,87 @@ msgstr "ภาพถ่าย ใบหน้า อวาตาร์ รูป
 
 msgid "This file is no picture."
 msgstr "ไฟล์นี้ไม่ใช่รูปภาพ"
+
+msgid "Fingerprints"
+msgstr "ลายนิ้วมือ"
+
+msgid "finger touch reader login"
+msgstr "นิ้ว แตะ สแกน เครื่องอ่าน ล็อกอิน"
+
+msgid "Right index finger"
+msgstr "นิ้วชี้ขวา"
+
+msgid "Left index finger"
+msgstr "นิ้วชี้ซ้าย"
+
+msgid "Right thumb"
+msgstr "นิ้วโป้งขวา"
+
+msgid "Left thumb"
+msgstr "นิ้วโป้งซ้าย"
+
+msgid "Right middle finger"
+msgstr "นิ้วกลางขวา"
+
+msgid "Left middle finger"
+msgstr "นิ้วกลางซ้าย"
+
+msgid "Right ring finger"
+msgstr "นิ้วนางขวา"
+
+msgid "Left ring finger"
+msgstr "นิ้วนางซ้าย"
+
+msgid "Right little finger"
+msgstr "นิ้วก้อยขวา"
+
+msgid "Left little finger"
+msgstr "นิ้วก้อยซ้าย"
+
+msgid "That was too short. Once more."
+msgstr "สั้นเกินไป ลองอีกครั้ง"
+
+msgid "Lay the finger in the middle, once more."
+msgstr "วางนิ้วตรงกลาง แล้วลองอีกครั้ง"
+
+msgid "Lift the finger, and once more."
+msgstr "ยกนิ้วขึ้น แล้วลองอีกครั้ง"
+
+msgid "That was not clear. Once more."
+msgstr "อ่านไม่ชัด ลองอีกครั้ง"
+
+msgid "The reader knows this finger already."
+msgstr "เครื่องอ่านรู้จักนิ้วนี้แล้ว"
+
+msgid "The reader has no room for another finger."
+msgstr "เครื่องอ่านไม่มีที่ให้นิ้วเพิ่มแล้ว"
+
+msgid "The reader is no longer there."
+msgstr "ไม่พบเครื่องอ่านแล้ว"
+
+msgid "The reader could not learn the finger."
+msgstr "เครื่องอ่านจำนิ้วนี้ไม่ได้"
+
+msgid "They also open the locked screens and the login, where the system is set up for that."
+msgstr "ใช้ปลดล็อกหน้าจอและล็อกอินได้ด้วย ถ้าระบบตั้งไว้ให้ใช้ลายนิ้วมือ"
+
+msgid "Add a finger"
+msgstr "เพิ่มนิ้ว"
+
+msgid "Draw the finger over the reader, again and again"
+msgstr "ลากนิ้วผ่านเครื่องอ่านซ้ำๆ"
+
+msgid "Lay the finger on the reader and lift it, again and again"
+msgstr "แตะเครื่องอ่านแล้วยกขึ้นซ้ำๆ"
+
+msgid "{note} ({seen} of {times})"
+msgstr "{note} ({seen} จาก {times})"
+
+msgid "Or use your fingerprint."
+msgstr "หรือใช้ลายนิ้วมือ"
+
+msgid "That was not the right finger. Try again."
+msgstr "ลายนิ้วมือไม่ตรง ลองอีกครั้ง"
+
+msgid "Too many wrong fingers. Only the password is left."
+msgstr "ลายนิ้วมือไม่ตรงหลายครั้งเกินไป ต้องใช้รหัสผ่าน"

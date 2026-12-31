@@ -31,7 +31,18 @@ pub fn begin<E: Send + 'static>(
     events: &Sender<E>,
     event: impl Fn(Option<Message>) -> E + Send + 'static,
 ) -> zbus::Result<Connection> {
-    let connection = zbus::block_on(builder.method_timeout(PATIENCE).build())?;
+    begin_within(PATIENCE, builder, rules, events, event)
+}
+
+/// The same for whoever may need longer for an answer, such as while somebody types a password.
+pub fn begin_within<E: Send + 'static>(
+    patience: Duration,
+    builder: connection::Builder<'_>,
+    rules: &[String],
+    events: &Sender<E>,
+    event: impl Fn(Option<Message>) -> E + Send + 'static,
+) -> zbus::Result<Connection> {
+    let connection = zbus::block_on(builder.method_timeout(patience).build())?;
     let (mut heard, events) = (MessageStream::from(&connection), events.clone());
     thread::spawn(move || {
         zbus::block_on(async {

@@ -6,6 +6,7 @@ mod disks;
 mod edited;
 mod face;
 mod find;
+mod fingers;
 mod firewall;
 mod here;
 mod invite;

@@ -10,6 +10,7 @@ use plumora_look::{Desktop, layout};
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
 use crate::edited::Entries;
+use crate::fingers::{Fingers, Learning};
 use crate::firewall::Firewall;
 use crate::invite::Invite;
 use crate::people::{Form, Person};
@@ -76,6 +77,11 @@ pub struct Computer {
     pub zones: Option<Vec<String>>,
     pub people: Option<Service<Vec<Person>>>,
     pub form: Option<Form>,
+    /// Nothing without a reader.
+    pub fingers: Option<Service<Option<Fingers>>>,
+    /// The finger that is shown to it now, and the place of the one that somebody chooses.
+    pub learning: Option<Learning>,
+    pub finger: usize,
     pub firewall: Option<Service<Firewall>>,
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
