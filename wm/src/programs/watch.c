@@ -1,5 +1,6 @@
 #include "programs/watch.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -12,6 +13,7 @@ struct seen {
 	struct wl_list link;
 	struct window *window;
 	char *last; // what was told of it, or NULL
+	char id[64]; // as it was told. The window itself has none any more once it is gone
 	struct wl_listener change;
 	struct wl_listener placed;
 	struct wl_listener hidden;
@@ -60,6 +62,7 @@ static void look(void) {
 	tell(&parts.last_screens, &text);
 	struct seen *seen;
 	wl_list_for_each_reverse(seen, &parts.windows, link) {
+		snprintf(seen->id, sizeof(seen->id), "%s", seen->window->identifier != NULL ? seen->window->identifier : "");
 		add_window(&text, seen->window);
 		tell(&seen->last, &text);
 	}
@@ -101,7 +104,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 	if (parts.hear != NULL && seen->last != NULL) {
 		struct text text = {0};
 		text_add(&text, "{\"event\":\"gone\",\"id\":");
-		text_add_quoted(&text, seen->window->identifier);
+		text_add_quoted(&text, seen->id);
 		text_add(&text, "}");
 		if (!text.failed) {
 			parts.hear(text.bytes);

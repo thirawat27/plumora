@@ -124,7 +124,7 @@ int main(int count, char *words[]) {
 	CHECK(has("\"title\":\"a new one\"") && strstr(said, "\"program\":\"red\"") == NULL);
 	sheet_close(green);
 	hear(program, watcher);
-	CHECK(has("{\"event\":\"gone\",\"id\":\""));
+	CHECK(has("{\"event\":\"gone\",\"id\":\"") && !has("\"id\":\"\""));
 
 	// Those who say nothing, too much or something else, or leave in the middle, disturb nobody.
 	char much[8192];
