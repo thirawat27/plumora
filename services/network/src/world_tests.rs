@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 
-use plumora_link::{Guard, Network, Radio, Stand, Trouble, Way, Why};
+use plumora_link::{Guard, Hotspot, Network, Radio, Stand, Trouble, Way, Why};
 use zbus::{ObjectPath, Variant};
 
-use super::{ACTIVE, CABLE, DEVICE, MANAGER, MOST, PLACE, POINT, VETH, WIFI, WIRELESS, World};
+use super::{ACTIVE, CABLE, DEVICE, HOTSPOT, MANAGER, MOST, PLACE, POINT, VETH, WIFI, WIRELESS, World};
 use crate::know::{Known, Values};
 
 const RADIO: &str = "/radio";
@@ -70,6 +70,10 @@ pub fn at_home() -> World {
     world.learn("/known/3", known("Grandma", Guard::Password));
     put(&mut world, "/active", ACTIVE, [("Connection", path("/known/1")), ("State", 2_u32.into())]);
     world
+}
+
+pub fn can_share(world: &mut World) {
+    set(world, RADIO, WIRELESS, "WirelessCapabilities", 0x40_u32.into());
 }
 
 #[test]
@@ -143,6 +147,24 @@ fn a_hidden_network_that_is_used_is_told() {
     let told = world.told();
     assert_eq!((told.nets[0].name.as_str(), told.nets[0].stand), ("Cellar", Stand::On));
     assert_eq!(told.way, Some(Way::Radio { name: "Cellar".into(), step: 3 }));
+}
+
+#[test]
+fn a_hotspot_is_told_where_there_can_be_one() {
+    let mut world = at_home();
+    assert_eq!(world.told().hotspot, None);
+    can_share(&mut world);
+    assert_eq!(world.told().hotspot, Some(Hotspot { name: None, stand: Stand::Off }));
+    let own = Known { name: HOTSPOT.into(), is_hotspot: true, ..known("Mine", Guard::Password) };
+    world.learn("/known/1", own.clone());
+    let hotspot = |stand| Some(Hotspot { name: Some("Mine".into()), stand });
+    assert_eq!(world.told().hotspot, hotspot(Stand::On));
+    set(&mut world, RADIO, DEVICE, "State", 70_u32.into());
+    let told = world.told();
+    assert_eq!((told.hotspot, told.begins), (hotspot(Stand::Begins), false));
+    world.learn("/known/1", known("Home", Guard::Password));
+    world.learn("/known/8", own);
+    assert_eq!(world.told().hotspot, hotspot(Stand::Off));
 }
 
 #[test]

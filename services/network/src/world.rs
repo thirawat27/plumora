@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, HashMap};
 
-use plumora_link::{Guard, Net, NetId, Network, Radio, Stand, Trouble, Tunnel, Way, Why};
+use plumora_link::{Guard, Hotspot, Net, NetId, Network, Radio, Stand, Trouble, Tunnel, Way, Why};
 
 use crate::know::{Interfaces, Known, Said, Values, is_tunnel, readable};
 
@@ -27,9 +27,13 @@ const VETH: u32 = 20;
 const UNMANAGED: u32 = 10;
 const PREPARES: u32 = 40;
 const IS_ON: u32 = 100;
+/// By this name the connection for others is found again.
+pub const HOTSPOT: &str = "Plumora hotspot";
 const HAS_FAILED: u32 = 120;
 const IS_ACTIVE: u32 = 2;
 const HAS_ENDED: u32 = 4;
+/// Of a radio that others can join.
+const CAN_SHARE: u32 = 0x40;
 
 #[derive(Default)]
 pub struct World {
@@ -90,6 +94,7 @@ impl World {
                 7 => Why::WrongPassword,
                 8 | 10 | 11 => Why::Refused,
                 5 | 6 | 15..=17 => Why::NoAddress,
+                18 | 19 => Why::CannotShare,
                 53 => Why::TooFar,
                 _ => Why::Other,
             };
@@ -150,7 +155,11 @@ impl World {
     pub fn told(&self) -> Network {
         let manager = self.said(PLACE, MANAGER);
         let way = self.way(manager);
-        let begins = |kind| self.devices(kind).any(|(_, device)| (PREPARES..IS_ON).contains(&device.number("State")));
+        let begins = |kind| {
+            let mut begin =
+                self.devices(kind).filter(|(_, device)| (PREPARES..IS_ON).contains(&device.number("State")));
+            begin.any(|(_, device)| !self.is_shared(device))
+        };
         Network {
             is_there: manager.0.is_some(),
             begins: way.is_none() && [CABLE, WIFI, MODEM].into_iter().any(begins),
@@ -166,6 +175,7 @@ impl World {
             }),
             nets: self.nets().into_iter().take(MOST_NETS).map(|heard| heard.net).collect(),
             tunnels: self.tunnels(),
+            hotspot: self.hotspot(),
             failed: None,
         }
     }
@@ -295,6 +305,33 @@ impl World {
             .collect();
         tunnels.sort_by_cached_key(|tunnel| tunnel.name.to_lowercase());
         tunnels
+    }
+
+    /// One that somebody has made elsewhere counts while it is on.
+    fn hotspot(&self) -> Option<Hotspot> {
+        self.sharer()?;
+        let on = self.shared().map(|(active, device)| (self.known_of(active), self.stand(device)));
+        let (known, stand) = on.unwrap_or_else(|| (self.own_hotspot().map(|(_, known)| known), Stand::Off));
+        Some(Hotspot { name: known.map(|known| readable(&known.net)), stand })
+    }
+
+    /// The active connection through which others go online, and its device.
+    pub fn shared(&self) -> Option<(&str, &str)> {
+        let (path, device) = self.devices(WIFI).find(|(_, device)| self.is_shared(*device))?;
+        Some((device.word("ActiveConnection"), path))
+    }
+
+    /// The radio that others could join, rather one that is not in use.
+    pub fn sharer(&self) -> Option<&str> {
+        let can = |path: &str| self.said(path, WIRELESS).number("WirelessCapabilities") & CAN_SHARE != 0;
+        let radios = self.devices(WIFI).filter(|(path, _)| can(path));
+        radios.min_by_key(|(_, device)| device.number("State") == IS_ON).map(|(path, _)| path)
+    }
+
+    /// The saved one that this desktop has made.
+    pub fn own_hotspot(&self) -> Option<(&str, &Known)> {
+        let own = self.known.iter().find(|(_, known)| known.is_hotspot && known.name == HOTSPOT);
+        own.map(|(path, known)| (path.as_str(), known))
     }
 
     /// The path of the VPN with this id.

@@ -16,7 +16,7 @@ pub use bluetooth::{BlueDevice, BlueWhy, Bluetooth, BluetoothAct, Question};
 pub use follower::Follower;
 pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use network::{
-    Failed, Guard, Net, NetId, Network, NetworkAct, Radio, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
+    Failed, Guard, Hotspot, Net, NetId, Network, NetworkAct, Radio, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
 };
 pub use place::socket;
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};

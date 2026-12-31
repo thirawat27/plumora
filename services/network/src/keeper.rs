@@ -181,6 +181,7 @@ impl Keeper<'_> {
         let what = match &does {
             NetworkAct::Join { net, .. } => Some(Target::Net(net.clone())),
             NetworkAct::Tunnel(id) => Some(Target::Tunnel(id.clone())),
+            NetworkAct::Share(_) => Some(Target::Hotspot),
             _ => None,
         };
         // To look for networks changes nothing about what was wanted before.

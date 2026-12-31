@@ -1876,3 +1876,24 @@ msgstr "لا يصل الآخرون في الشبكة إلا إلى المسمو�
 
 msgid "Others in the network can reach every open program"
 msgstr "يمكن للآخرين في الشبكة الوصول إلى كل برنامج مفتوح"
+
+msgid "Others go online through this computer"
+msgstr "يتصل الآخرون بالإنترنت عبر هذا الحاسوب"
+
+msgid "Starting"
+msgstr "يبدأ"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "يتيح للآخرين الاتصال بالإنترنت عبر هذا الحاسوب. قد ينقطع Wi-Fi الخاص به أثناء ذلك."
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "8 رموز على الأقل. يحتاجها الآخرون للانضمام."
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "لا يمكن للآخرين الاتصال بالإنترنت عبر هذا الحاسوب. قد يلزم dnsmasq."
+
+msgid "The hotspot did not start."
+msgstr "لم تبدأ نقطة الاتصال."

@@ -7,13 +7,14 @@ use plumora_look::link::{
 use plumora_look::words::to_say;
 
 use crate::here::Here;
+use crate::pages::hotspot;
 use crate::rows::{card, missing, press, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
 const NETS: &str = to_say("Networks nearby");
 const VPN: &str = to_say("VPN");
 
-pub const FINDS: &[&str] = &[RADIO, NETS, VPN, to_say("Cable"), to_say("Password")];
+pub const FINDS: &[&str] = &[RADIO, NETS, VPN, hotspot::HOTSPOT, to_say("Cable"), to_say("Password")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let Some(network) = here.computer.network.clone().filter(|network| network.is_there) else {
@@ -45,6 +46,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             here.act(Act::Network(NetworkAct::Search));
         }
     }
+    hotspot::draw(ui, here, &network);
     if !network.tunnels.is_empty() {
         let heading = here.say(VPN);
         here.heading(ui, &heading);
@@ -167,6 +169,8 @@ fn why(failed: &Failed) -> &'static str {
         Why::TooFar => to_say("The network is too far away."),
         Why::NotAllowed => to_say("You are not allowed to change the network."),
         Why::NeedsSettings => to_say("This network needs more than a password."),
+        Why::CannotShare => to_say("Others cannot go online through this computer. It may need dnsmasq."),
+        Why::Other if failed.what == Target::Hotspot => to_say("The hotspot did not start."),
         Why::Other => to_say("The network did not connect."),
     }
 }

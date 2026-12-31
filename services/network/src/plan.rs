@@ -8,6 +8,9 @@ use crate::world::World;
 pub const NONE: &str = "/";
 /// A shorter password is none, but for the newest networks.
 const SHORTEST: usize = 8;
+/// What Wi-Fi allows for those that others join.
+const LONGEST: usize = 63;
+const LONGEST_NAME: usize = 32;
 
 #[derive(Debug, PartialEq)]
 pub enum Job {
@@ -27,6 +30,13 @@ pub enum Job {
         connection: String,
         device: String,
         password: Option<Secret>,
+    },
+    /// Others can join `net`, with the saved connection that is changed for it, by its path and its number.
+    Share {
+        net: String,
+        password: Secret,
+        device: String,
+        saved: Option<(String, String)>,
     },
     /// Ends an active connection.
     End(String),
@@ -56,6 +66,8 @@ pub fn plan(world: &World, does: NetworkAct) -> Result<Option<Job>, Failed> {
             Some(path) => Some(Job::Use { connection: path.to_string(), device: NONE.to_string(), password: None }),
             None => return Err(Failed { what: Target::Tunnel(id), why: Why::Other }),
         },
+        NetworkAct::Share(with) => Some(share(world, with).map_err(|why| Failed { what: Target::Hotspot, why })?),
+        NetworkAct::Leave(Target::Hotspot) => world.shared().map(|(active, _)| Job::End(active.to_string())),
         NetworkAct::Leave(Target::Net(net)) => {
             let used = world.nets().into_iter().find(|heard| heard.net.id == net);
             used.filter(|heard| !heard.active.is_empty() && heard.active != NONE).map(|heard| Job::End(heard.active))
@@ -66,6 +78,23 @@ pub fn plan(world: &World, does: NetworkAct) -> Result<Option<Job>, Failed> {
         }
         NetworkAct::Forget(net) => Some(world.known_for(&net)).filter(|known| !known.is_empty()).map(Job::Delete),
     })
+}
+
+fn share(world: &World, with: Option<(String, Secret)>) -> Result<Job, Why> {
+    let device = world.sharer().ok_or(Why::Other)?.to_string();
+    let saved = world.own_hotspot();
+    let Some((net, password)) = with else {
+        let (connection, _) = saved.ok_or(Why::WrongPassword)?;
+        return Ok(Job::Use { connection: connection.to_string(), device, password: None });
+    };
+    if net.is_empty() || net.len() > LONGEST_NAME {
+        return Err(Why::Other);
+    }
+    if !(SHORTEST..=LONGEST).contains(&password.0.len()) || !password.0.is_ascii() {
+        return Err(Why::WrongPassword);
+    }
+    let saved = saved.map(|(path, known)| (path.to_string(), known.uuid.clone()));
+    Ok(Job::Share { net, password, device, saved })
 }
 
 fn join(world: &World, id: &NetId, password: Option<Secret>) -> Result<Job, Why> {
@@ -99,7 +128,8 @@ mod tests {
 
     use super::{Job, Key, NONE, plan};
     use crate::know::Known;
-    use crate::world::tests::{at_home, known};
+    use crate::world::HOTSPOT;
+    use crate::world::tests::{at_home, can_share, known};
 
     fn id(name: &str, guard: Guard) -> NetId {
         NetId { name: name.into(), guard }
@@ -138,6 +168,28 @@ mod tests {
         assert_eq!(why(join(id("Work", Guard::Company), None)), Why::NeedsSettings);
         let gone = plan(&at_home(), NetworkAct::Tunnel("gone".into()));
         assert_eq!(gone, Err(Failed { what: Target::Tunnel("gone".into()), why: Why::Other }));
+    }
+
+    #[test]
+    fn others_can_join_if_the_radio_can_do_it() {
+        let mut world = at_home();
+        let share = |password: &str| NetworkAct::Share(Some(("Mine".into(), Secret(password.into()))));
+        let failed = |why| Err(Failed { what: Target::Hotspot, why });
+        assert_eq!(plan(&world, share("correct horse")), failed(Why::Other));
+        can_share(&mut world);
+        assert_eq!(plan(&world, share("short")), failed(Why::WrongPassword));
+        assert_eq!(plan(&world, NetworkAct::Share(None)), failed(Why::WrongPassword));
+        let job = |saved| {
+            let password = Secret("correct horse".into());
+            Ok(Some(Job::Share { net: "Mine".into(), password, device: "/radio".into(), saved }))
+        };
+        assert_eq!(plan(&world, share("correct horse")), job(None));
+        assert_eq!(plan(&world, NetworkAct::Leave(Target::Hotspot)), Ok(None));
+        let own = Known { name: HOTSPOT.into(), uuid: "h".into(), is_hotspot: true, ..known("Mine", Guard::Password) };
+        world.learn("/known/7", own);
+        assert_eq!(plan(&world, share("correct horse")), job(Some(("/known/7".into(), "h".into()))));
+        let again = Job::Use { connection: "/known/7".into(), device: "/radio".into(), password: None };
+        assert_eq!(plan(&world, NetworkAct::Share(None)), Ok(Some(again)));
     }
 
     #[test]

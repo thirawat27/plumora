@@ -17,7 +17,7 @@ jiff.workspace = true
 plumora-base.workspace = true
 plumora-bus.workspace = true
 plumora-look.workspace = true
-rustix = { workspace = true, features = ["fs", "process"] }
+rustix = { workspace = true, features = ["fs", "process", "system"] }
 serde.workspace = true
 sha-crypt.workspace = true
 zbus.workspace = true

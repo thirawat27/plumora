@@ -1876,3 +1876,24 @@ msgstr "เครื่องอื่นในเครือข่ายเข
 
 msgid "Others in the network can reach every open program"
 msgstr "เครื่องอื่นในเครือข่ายเข้าถึงทุกโปรแกรมที่เปิดรับได้"
+
+msgid "Others go online through this computer"
+msgstr "เครื่องอื่นใช้อินเทอร์เน็ตผ่านเครื่องนี้"
+
+msgid "Starting"
+msgstr "กำลังเริ่ม"
+
+msgid "Lets others go online through this computer. Its own Wi-Fi may end meanwhile."
+msgstr "ให้เครื่องอื่นใช้อินเทอร์เน็ตผ่านเครื่องนี้ ระหว่างนั้น Wi-Fi ของเครื่องนี้อาจหลุด"
+
+msgid "At least 8 signs. Others need it to join."
+msgstr "อย่างน้อย 8 ตัว คนอื่นต้องใช้รหัสนี้เพื่อเชื่อมต่อ"
+
+msgid "Start"
+msgstr "เริ่ม"
+
+msgid "Others cannot go online through this computer. It may need dnsmasq."
+msgstr "เครื่องอื่นใช้อินเทอร์เน็ตผ่านเครื่องนี้ไม่ได้ อาจต้องติดตั้ง dnsmasq"
+
+msgid "The hotspot did not start."
+msgstr "เปิดฮอตสปอตไม่สำเร็จ"

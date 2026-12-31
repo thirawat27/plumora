@@ -10,7 +10,7 @@ use zbus::{Connection, DynamicType, Error, Message, OwnedObjectPath, Variant, co
 
 use crate::know::{Interfaces, readable};
 use crate::plan::{Job, Key, NONE};
-use crate::world::{MANAGER, PLACE, WIRELESS};
+use crate::world::{HOTSPOT, MANAGER, PLACE, WIRELESS};
 
 pub const SAVED: &str = "org.freedesktop.NetworkManager.Settings.Connection";
 const PROPERTIES: &str = "org.freedesktop.DBus.Properties";
@@ -75,20 +75,22 @@ impl Worker {
             }
             Job::Add { net, key, is_hidden, device, point } => {
                 let parts = connection(net, key, *is_hidden, self.owner());
-                let about = (parts, path(device)?, path(point)?);
-                let answer = self.call(PLACE, MANAGER, "AddAndActivateConnection", &about)?;
-                let (made, active): (OwnedObjectPath, OwnedObjectPath) = answer.body().deserialize()?;
-                let (active, made) = (active.as_str().to_string(), Some(made.as_str().to_string()));
-                return Ok(Some(Begun { active, device: device.clone(), made }));
+                return self.add(parts, device, point).map(Some);
             }
             Job::Use { connection, device, password } => {
                 if let Some(password) = password {
                     self.change_password(connection, password)?;
                 }
-                let about = (path(connection)?, path(device)?, path(NONE)?);
-                let answer = self.call(PLACE, MANAGER, "ActivateConnection", &about)?;
-                let active: OwnedObjectPath = answer.body().deserialize()?;
-                return Ok(Some(Begun { active: active.as_str().to_string(), device: device.clone(), made: None }));
+                return self.activate(connection, device).map(Some);
+            }
+            Job::Share { net, password, device, saved } => {
+                let uuid = saved.as_ref().map(|(_, uuid)| uuid.as_str());
+                let parts = hotspot(net, password, uuid, self.owner());
+                let Some((saved, _)) = saved else {
+                    return self.add(parts, device, NONE).map(Some);
+                };
+                self.call(saved, SAVED, "Update", &(parts,))?;
+                return self.activate(saved, device).map(Some);
             }
             Job::End(active) => {
                 self.call(PLACE, MANAGER, "DeactivateConnection", &(path(active)?,))?;
@@ -100,6 +102,21 @@ impl Worker {
             }
         }
         Ok(None)
+    }
+
+    fn add(&self, parts: HashMap<&str, Part<'_>>, device: &str, point: &str) -> zbus::Result<Begun> {
+        let about = (parts, path(device)?, path(point)?);
+        let answer = self.call(PLACE, MANAGER, "AddAndActivateConnection", &about)?;
+        let (made, active): (OwnedObjectPath, OwnedObjectPath) = answer.body().deserialize()?;
+        let (active, made) = (active.as_str().to_string(), Some(made.as_str().to_string()));
+        Ok(Begun { active, device: device.to_string(), made })
+    }
+
+    fn activate(&self, connection: &str, device: &str) -> zbus::Result<Begun> {
+        let about = (path(connection)?, path(device)?, path(NONE)?);
+        let answer = self.call(PLACE, MANAGER, "ActivateConnection", &about)?;
+        let active: OwnedObjectPath = answer.body().deserialize()?;
+        Ok(Begun { active: active.as_str().to_string(), device: device.to_string(), made: None })
     }
 
     /// New connections are for everybody at this computer. Who may not do that can still have some of their own.
@@ -156,12 +173,45 @@ fn connection<'a>(net: &'a [u8], key: &'a Key, is_hidden: bool, owner: Option<St
     parts
 }
 
+/// What NetworkManager has to know so that others can join. It is never on by itself.
+fn hotspot<'a>(
+    net: &'a str,
+    Secret(password): &'a Secret,
+    uuid: Option<&'a str>,
+    owner: Option<String>,
+) -> HashMap<&'a str, Part<'a>> {
+    let mut own =
+        Part::from([("id", HOTSPOT.into()), ("type", "802-11-wireless".into()), ("autoconnect", false.into())]);
+    if let Some(uuid) = uuid {
+        own.insert("uuid", uuid.into());
+    }
+    if let Some(owner) = owner {
+        own.insert("permissions", vec![format!("user:{owner}:")].into());
+    }
+    let radio = Part::from([("ssid", net.as_bytes().into()), ("mode", "ap".into())]);
+    // Without the older ways, which protect little.
+    let guard = Part::from([
+        ("key-mgmt", "wpa-psk".into()),
+        ("psk", password.as_str().into()),
+        ("proto", vec!["rsn"].into()),
+        ("pairwise", vec!["ccmp"].into()),
+        ("group", vec!["ccmp"].into()),
+    ]);
+    HashMap::from([
+        ("connection", own),
+        ("802-11-wireless", radio),
+        (GUARD, guard),
+        ("ipv4", Part::from([("method", "shared".into())])),
+        ("ipv6", Part::from([("method", "ignore".into())])),
+    ])
+}
+
 #[cfg(test)]
 mod tests {
     use plumora_link::{Secret, Why};
     use zbus::Variant;
 
-    use super::{GUARD, connection, why};
+    use super::{GUARD, connection, hotspot, why};
     use crate::plan::Key;
 
     #[test]
@@ -178,6 +228,16 @@ mod tests {
         assert_eq!(guard(&Key::Nothing), None);
         let parts = connection(b"Home", &Key::Nothing, true, Some("me".into()));
         assert!(parts["802-11-wireless"].contains_key("hidden") && parts["connection"].contains_key("permissions"));
+    }
+
+    #[test]
+    fn others_join_with_a_password_only() {
+        let secret = Secret("correct horse".into());
+        let parts = hotspot("Mine", &secret, Some("u"), None);
+        assert_eq!(parts["802-11-wireless"]["mode"], Variant::from("ap"));
+        assert_eq!(parts["ipv4"]["method"], Variant::from("shared"));
+        assert_eq!((&parts[GUARD]["key-mgmt"], &parts["connection"]["uuid"]), (&"wpa-psk".into(), &"u".into()));
+        assert!(!hotspot("Mine", &secret, None, None)["connection"].contains_key("uuid"));
     }
 
     #[test]

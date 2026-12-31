@@ -45,6 +45,8 @@ pub struct Computer {
     pub screen: Option<Light>,
     /// The Wi-Fi network whose password somebody types, and what is typed.
     pub asked: Option<(plumora_look::link::NetId, String)>,
+    /// The name and the password of a new hotspot.
+    pub hotspot: Option<[String; 2]>,
     /// The layouts of keyboards that there are, and the themes by what they have.
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,

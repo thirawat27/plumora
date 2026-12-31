@@ -17,6 +17,8 @@ pub struct Network {
     /// Those that can be heard, the one that is used first.
     pub nets: Vec<Net>,
     pub tunnels: Vec<Tunnel>,
+    /// There is none where the radio cannot do it.
+    pub hotspot: Option<Hotspot>,
     /// What somebody wanted last, if it did not work.
     pub failed: Option<Failed>,
 }
@@ -98,6 +100,14 @@ pub struct Tunnel {
     pub stand: Stand,
 }
 
+/// Others go online through this computer.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Hotspot {
+    /// Nothing before the first time.
+    pub name: Option<String>,
+    pub stand: Stand,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Failed {
     pub what: Target,
@@ -109,6 +119,7 @@ pub struct Failed {
 pub enum Target {
     Net(NetId),
     Tunnel(String),
+    Hotspot,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -122,6 +133,8 @@ pub enum Why {
     NotAllowed,
     /// It needs more than a password.
     NeedsSettings,
+    /// Others would get no address from this computer.
+    CannotShare,
     Other,
 }
 
@@ -138,6 +151,8 @@ pub enum NetworkAct {
         password: Option<Secret>,
     },
     Tunnel(String),
+    /// Lets others go online through this computer, with a new name and password or with those from before.
+    Share(Option<(String, Secret)>),
     /// What is on is on no longer.
     Leave(Target),
     /// Its password is not kept any more.
