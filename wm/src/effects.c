@@ -1,7 +1,10 @@
 #include "effects.h"
 
+#include <stdlib.h>
+#include <wlr/render/pixman.h>
 #include <wlr/render/wlr_renderer.h>
 
+#include "card.h"
 #include "scene.h"
 #include "server.h"
 
@@ -14,7 +17,7 @@ bool effects_exist(void) {
 }
 
 struct wlr_renderer *effects_renderer(struct wlr_backend *backend) {
-	return fx_renderer_create(backend);
+	return card_draws(backend) ? fx_renderer_create(backend) : NULL;
 }
 
 void effects_start(struct server *server) {
@@ -91,6 +94,10 @@ bool effects_exist(void) {
 }
 
 struct wlr_renderer *effects_renderer(struct wlr_backend *backend) {
+	// Without 3D its own drawing is faster than OpenGL.
+	if (getenv("WLR_RENDERER") == NULL && !card_draws(backend)) {
+		return wlr_pixman_renderer_create();
+	}
 	return wlr_renderer_autocreate(backend);
 }
 

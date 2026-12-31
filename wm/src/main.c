@@ -45,6 +45,11 @@ static const char help[] =
 	"  --trusted <number>  the socket through which the programs of the desktop come, each as an open file\n"
 	"  --trust-all         lets every program type, click and look at the screen: only for tests\n";
 
+// How it ends when another window manager may still be able to draw on this computer.
+enum {
+	EXIT_CANNOT_DRAW = 3,
+};
+
 static struct {
 	struct server *server;
 	struct wl_listener backend_destroy;
@@ -133,8 +138,11 @@ static bool start(struct server *server) {
 	wl_signal_add(&server->backend->events.destroy, &parts.backend_destroy);
 
 	server->renderer = effects_renderer(server->backend);
-	if (server->renderer == NULL || !wlr_renderer_init_wl_display(server->renderer, server->display)) {
+	if (server->renderer == NULL) {
 		wlr_log(WLR_ERROR, "Cannot draw on this computer");
+		exit(EXIT_CANNOT_DRAW);
+	}
+	if (!wlr_renderer_init_wl_display(server->renderer, server->display)) {
 		return false;
 	}
 	server->allocator = wlr_allocator_autocreate(server->backend, server->renderer);

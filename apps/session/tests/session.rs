@@ -65,11 +65,11 @@ fn it_tells_the_system_and_ends_with_the_window_manager() {
 
 #[test]
 fn it_says_when_the_window_manager_does_not_start_or_breaks() {
-    let folder = Folder::new("fails", "exit 3");
+    let folder = Folder::new("fails", "exit 5");
     let ended = folder.session().output().unwrap();
     assert_eq!(ended.status.code(), Some(1));
     let said = String::from_utf8(ended.stderr).unwrap();
-    assert_eq!(said, "plumora-session: the window manager did not start: exit status: 3\n");
+    assert_eq!(said, "plumora-session: the window manager did not start: exit status: 5\n");
 
     let folder = Folder::new("breaks", "printf 'wayland-7\\n:7\\n'; exec >&-; sleep 0.1; exit 4");
     let ended = folder.session().output().unwrap();
@@ -77,6 +77,23 @@ fn it_says_when_the_window_manager_does_not_start_or_breaks() {
     let said = String::from_utf8(ended.stderr).unwrap();
     assert!(said.contains("systemctl --user unset-environment"), "{said}");
     assert!(said.ends_with("the window manager has ended: exit status: 4\n"), "{said}");
+}
+
+#[test]
+fn a_computer_without_3d_gets_the_plain_window_manager() {
+    let folder = Folder::new("plain", "echo one >&2; exit 3");
+    let plain = folder.0.join("plumora-wm-plain");
+    fs::copy(folder.0.join("plumora-wm"), &plain).unwrap();
+    let ended = folder.session().output().unwrap();
+    let said = String::from_utf8(ended.stderr).unwrap();
+    assert_eq!(said, "one\none\nplumora-session: the window manager did not start: exit status: 3\n");
+
+    fs::write(&plain, "#!/bin/sh\n[ -S /dev/stdin ] || exit 9; printf 'wayland-7\\n\\n'; exec >&-; sleep 0.2\n")
+        .unwrap();
+    let ended = folder.session().output().unwrap();
+    let said = String::from_utf8(ended.stderr).unwrap();
+    assert!(ended.status.success(), "{said}");
+    assert!(said.starts_with("one\ndbus-update-activation-environment --systemd WAYLAND_DISPLAY=wayland-7"), "{said}");
 }
 
 #[test]

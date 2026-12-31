@@ -15,6 +15,7 @@ struct wlr_scene_rect;
 struct wlr_scene_tree;
 
 bool effects_exist(void);
+// NULL when this window manager cannot draw on this computer, or only too slowly.
 struct wlr_renderer *effects_renderer(struct wlr_backend *backend);
 void effects_start(struct server *server);
 

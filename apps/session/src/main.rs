@@ -48,7 +48,9 @@ fn main() -> ExitCode {
 
 fn run() -> Result<(), String> {
     let (door, side_of_manager) = Door::new().map_err(|error| format!("cannot make a socket: {error}"))?;
-    let manager = window_manager::start(side_of_manager)?;
+    let manager = window_manager::start(&side_of_manager)?;
+    // So that the door notices when the window manager has gone.
+    drop(side_of_manager);
     let surroundings = surroundings::of(manager.places());
     surroundings::tell(&surroundings);
     companions::start(&surroundings, door);

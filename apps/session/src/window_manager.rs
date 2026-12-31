@@ -3,6 +3,7 @@
 use std::io::Read;
 use std::os::fd::OwnedFd;
 use std::process::{Child, Command, Stdio};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 
 use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
@@ -10,6 +11,11 @@ use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
 use crate::programs::place_of;
+
+/// The second one needs no 3D, and has no blur.
+const ALL: [&str; 2] = ["plumora-wm", "plumora-wm-plain"];
+/// How a window manager ends that cannot draw on this computer.
+const CANNOT_DRAW: i32 = 3;
 
 pub struct WindowManager {
     child: Child,
@@ -26,27 +32,42 @@ pub struct Places {
 }
 
 /// Starts it and waits until programs may come to it. Those of the desktop come through `door`.
-pub fn start(door: OwnedFd) -> Result<WindowManager, String> {
+pub fn start(door: &OwnedFd) -> Result<WindowManager, String> {
     // Before there is a child, so that no signal goes by.
     let signals = Signals::new([SIGTERM, SIGINT, SIGHUP]).map_err(|error| format!("cannot hear signals: {error}"))?;
-    let program = place_of("plumora-wm");
-    // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
-    let mut child = Command::new(&program)
-        .args(["--ready", "1", "--trusted", "0"])
-        .stdin(door)
-        .stdout(Stdio::piped())
-        .spawn()
-        .map_err(|error| format!("cannot start {}: {error}", program.display()))?;
-    pass_on(signals, &child)?;
-    let output = child.stdout.take().expect("it was asked for");
-    match read(output) {
-        Some(places) => Ok(WindowManager { child, places }),
-        None => {
-            let _ = child.kill();
-            let ended = child.wait().map_err(|error| format!("cannot wait for the window manager: {error}"))?;
-            Err(format!("the window manager did not start: {ended}"))
+    let end = Arc::new(Mutex::new(End::default()));
+    let asks = Arc::clone(&end);
+    thread::spawn(move || pass_on(signals, &asks));
+    let mut ended = None;
+    for name in ALL {
+        let mut child = begin(name, door)?;
+        end.lock().unwrap_or_else(PoisonError::into_inner).belongs_to(&child)?;
+        let output = child.stdout.take().expect("it was asked for");
+        if let Some(places) = read(output) {
+            return Ok(WindowManager { child, places });
+        }
+        // One that cannot draw ends by itself, and any other one is of no use.
+        let _ = child.kill();
+        let how = child.wait().map_err(|error| format!("cannot wait for the window manager: {error}"))?;
+        ended = Some(how);
+        if how.code() != Some(CANNOT_DRAW) {
+            break;
         }
     }
+    let how = ended.map(|how| how.to_string()).unwrap_or_default();
+    Err(format!("the window manager did not start: {how}"))
+}
+
+fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
+    let program = place_of(name);
+    let said = |error| format!("cannot start {}: {error}", program.display());
+    // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
+    Command::new(&program)
+        .args(["--ready", "1", "--trusted", "0"])
+        .stdin(door.try_clone().map_err(said)?)
+        .stdout(Stdio::piped())
+        .spawn()
+        .map_err(said)
 }
 
 impl WindowManager {
@@ -61,17 +82,37 @@ impl WindowManager {
 }
 
 /// Whoever ends the session ends the window manager, and with it all windows.
-fn pass_on(mut signals: Signals, child: &Child) -> Result<(), String> {
-    // This stays with the program that it was made for, even when its number is given to another one.
-    let manager = pidfd_open(Pid::from_child(child), PidfdFlags::empty())
-        .map_err(|error| format!("cannot watch the window manager: {error}"))?;
-    thread::spawn(move || {
-        for _ in signals.forever() {
-            // It has ended already if this does not work.
-            let _ = pidfd_send_signal(&manager, Signal::TERM);
+#[derive(Default)]
+struct End {
+    manager: Option<OwnedFd>,
+    is_asked: bool,
+}
+
+impl End {
+    fn belongs_to(&mut self, child: &Child) -> Result<(), String> {
+        // This stays with the program that it was made for, even when its number is given to another one.
+        let manager = pidfd_open(Pid::from_child(child), PidfdFlags::empty())
+            .map_err(|error| format!("cannot watch the window manager: {error}"))?;
+        self.manager = Some(manager);
+        if self.is_asked {
+            self.ask();
         }
-    });
-    Ok(())
+        Ok(())
+    }
+
+    fn ask(&mut self) {
+        self.is_asked = true;
+        if let Some(manager) = &self.manager {
+            // It has ended already if this does not work.
+            let _ = pidfd_send_signal(manager, Signal::TERM);
+        }
+    }
+}
+
+fn pass_on(mut signals: Signals, end: &Mutex<End>) {
+    for _ in signals.forever() {
+        end.lock().unwrap_or_else(PoisonError::into_inner).ask();
+    }
 }
 
 /// Reads the two lines with the places. They are not there if the program ends before.

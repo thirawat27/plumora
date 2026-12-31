@@ -22,6 +22,7 @@ wayland_server = dependency('wayland-server', version: '>=1.24')
 wayland_client = dependency('wayland-client', version: '>=1.24')
 wlroots = dependency('wlroots-0.20', version: ['>=0.20.3', '<0.21'])
 pixman = dependency('pixman-1')
+open_gl = [dependency('egl'), dependency('gbm'), dependency('glesv2')]
 xkbcommon = dependency('xkbcommon')
 math = meson.get_compiler('c').find_library('m')
 
@@ -50,6 +51,7 @@ endforeach
 
 sources = files(
 	'src/background.c',
+	'src/card.c',
 	'src/effects.c',
 	'src/frame.c',
 	'src/keyboard.c',
@@ -82,7 +84,7 @@ foreach name, effects : {'plumora-wm': 1, 'plumora-wm-plain': 0}
 			server_code,
 			c_args: '-DPLUMORA_EFFECTS=@0@'.format(effects),
 			# SceneFX comes first: it takes the place of the scene in wlroots.
-			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, xkbcommon, math],
+			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, open_gl, xkbcommon, math],
 			install: true,
 			install_dir: get_option('libexecdir') / 'plumora',
 		),
