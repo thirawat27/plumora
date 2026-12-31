@@ -6,12 +6,16 @@
 
 ![Half a minute with Plumora: the start menu, windows that arrange themselves, the overview, the panel, dark mode, the accent color and the bar at another edge](docs/screenshots/tour.webp)
 
-> [!NOTE]
-> Plumora has been tested in virtual machines only, never on a real computer.
+> [!IMPORTANT]
+> There are two Plumoras at the moment. **0.4.0** is the one that you can install and try, and the one that these pictures
+> and this page tell of. **1.0.0** is being written anew on this branch, and is not ready to be used:
+> [how far it is](#the-new-one-100).
+>
+> Both have been tested in virtual machines only, never on a real computer.
 
 ## Showcase
 
-All pictures are of the running desktop, in English unless they say something else.
+All pictures are of the running 0.4.0, in English unless they say something else.
 
 <table>
 <tr>
@@ -82,7 +86,7 @@ All pictures are of the running desktop, in English unless they say something el
 - **Add more with extensions.** Each one runs in a closed room, and gets only what you allowed. The weather, breaks and the time
   elsewhere come with Plumora.
 
-[The desktop](docs/desktop.md) has every page of the settings and all keys.
+[The desktop](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/desktop.md) has every page of the settings and all keys.
 
 ## What is different here
 
@@ -90,11 +94,30 @@ All pictures are of the running desktop, in English unless they say something el
 - A screen that others look at, such as a projector, can be a stage: the bar and the messages leave it, and its picture can be
   held while you prepare the next window.
 - Text typed in the wrong keyboard layout is repaired with one shortcut.
-- The bar, the menu, the panel, the lock and the settings are one program, written in Rust, so they look and behave alike.
-- It speaks 128 languages. 114 of them were translated by a machine, and [every correction is welcome](docs/desktop.md#languages).
+- The bar, the menu, the panel, the lock and the settings are of one kind, written in Rust, so they look and behave alike.
+- It speaks 128 languages. 114 of them were translated by a machine, and [every correction is welcome](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/desktop.md#languages).
 - It stands beside the desktops that are there already, and changes nothing for them.
 
-What it does not have yet, and what is left out on purpose, is in [the plan](docs/ROADMAP.md).
+What 0.4.0 does not have, and what is left out on purpose, is in [its plan](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/ROADMAP.md).
+
+## The new one, 1.0.0
+
+Everything is written anew, so that it can grow: each part of the desktop is a program of its own, and one that crashes comes
+back while the others go on. It is meant to look and to work as 0.4.0 does, with more in it. Of that, there are already:
+
+- **The window manager**, [Luminus](https://github.com/thirawat27/luminus): windows that arrange themselves, tabs, real blur
+  behind the bar, and round corners. It is a project of its own now.
+- **The bar**, one or several at any edge, with your programs, small live pictures of the windows, the icons and numbers of
+  programs, the network, the sound, the battery and the clock. It goes away while a window fills the screen.
+- **The settings**, with a search and twelve pages: how the desktop looks, the bar, windows, displays, sound, the mouse and the
+  touchpad, the keyboard, the network, power, the usual programs, the time, and about the computer. What you choose
+  for the desktop is kept [in one file](docs/settings.md).
+- **The command** [`plumora`](docs/command.md) for scripts and keys.
+- **New icons, cursors and wallpapers**, light and dark.
+- **English, Thai and Arabic.** The other languages of 0.4.0 follow.
+
+The start menu, the messages, the panel, the overview, the lock screen and everything else are still to come. What is done, what
+is next and why is in [the plan](docs/PLAN.md), in Thai.
 
 ## Try it with Docker
 
@@ -102,12 +125,13 @@ What it does not have yet, and what is left out on purpose, is in [the plan](doc
 docker run --rm -p 127.0.0.1:6080:6080 ghcr.io/thirawat27/plumora
 ```
 
-Then open http://localhost:6080: that is the real desktop, in a page. Nothing on your computer changes, and nothing stays when
-you stop it. [More about the container](docs/installing.md#try-it-in-a-container).
+Then open http://localhost:6080: that is the real desktop, 0.4.0, in a page. Nothing on your computer changes, and nothing stays when
+you stop it. [More about the container](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/installing.md#try-it-in-a-container).
 
 ## Install it
 
-One command, the same on Debian 13 and testing, Ubuntu 26.04 and 26.10, Arch, Fedora 44 and 45, openSUSE Tumbleweed and Leap 16:
+One command installs 0.4.0, the same on Debian 13 and testing, Ubuntu 26.04 and 26.10, Arch, Fedora 44 and 45, openSUSE
+Tumbleweed and Leap 16:
 
 ```sh
 curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh
@@ -116,17 +140,30 @@ curl -fsSL https://thirawat27.github.io/plumora/install.sh | sh
 Then log out and choose "Plumora" at the login screen. Your other desktops stay as they are. The same command brings
 Plumora up to date later.
 
-[What the command does](web/install.sh) is short to read. [Installing Plumora](docs/installing.md) has the files to
+[What the command does](https://github.com/thirawat27/plumora/blob/v0.4.0/web/install.sh) is short to read. [Installing Plumora](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/installing.md) has the files to
 [download yourself](https://github.com/thirawat27/plumora/releases/latest), and tells how to remove it again.
 
 ## Take part
 
 - **Tell what is wrong** in [an issue](https://github.com/thirawat27/plumora/issues). "About" in the settings has a report
   about your computer to copy, without names, addresses and serial numbers.
-- **Better a word** in your language: [how that works](docs/desktop.md#languages).
-- **Write an extension**, in any language: [a first one](docs/extensions.md) has two short files.
-- **Build it:** [what it needs, and the commands](docs/installing.md#build-it). [What Plumora asks of the
-  system](docs/plumora.md) has the folders of the source, and the contract with the rest of Undora OS.
+- **Better a word** in your language: [how that works](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/desktop.md#languages).
+- **Write an extension**, in any language: [a first one](https://github.com/thirawat27/plumora/blob/v0.4.0/docs/extensions.md) has two short files.
+- **Build the new one**, as below.
+
+## Build the new one
+
+You need [Rust](https://rustup.rs) and Docker, on Linux or Windows. All that Plumora itself needs is in the containers.
+
+```sh
+cargo plumora check             # the rules that the code keeps to
+cargo plumora test debian       # all tests, with the window manager
+cargo plumora package debian    # a package, in target/plumora/debian
+cargo plumora machine debian    # installs it in a virtual machine, uses it there and takes pictures
+```
+
+Instead of `debian` it can be `ubuntu`, `fedora` or `arch`. The virtual machine needs QEMU, on Windows that of WSL. The CI does
+the same for every change. [The plan](docs/PLAN.md) has the folders of the source, and which part may use which.
 
 ## License
 
