@@ -11,6 +11,7 @@ use rustix::process::{Pid, PidfdFlags, Signal, pidfd_open, pidfd_send_signal};
 use signal_hook::consts::{SIGHUP, SIGINT, SIGTERM};
 use signal_hook::iterator::Signals;
 
+use plumora_base::complain;
 use plumora_base::place_of;
 use plumora_settings::{Settings, tell_manager};
 
@@ -70,7 +71,7 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
     let language = settings.as_ref().map(language::of).unwrap_or_default();
     let config = settings.and_then(|settings| tell_manager(&settings));
     let config =
-        config.map_err(|error| eprintln!("plumora-session: the settings of the windows do not count: {error}"));
+        config.map_err(|error| complain!("plumora-session: the settings of the windows do not count: {error}"));
     // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
     Command::new(&program)
         .args(["--ready", "1", "--trusted", "0"])

@@ -2302,6 +2302,7 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
  "jiff",
+ "plumora-base",
  "plumora-look",
 ]
 
@@ -2348,6 +2349,7 @@ dependencies = [
 name = "plumora-daemon"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "plumora-bluetooth",
  "plumora-link",
  "plumora-network",
@@ -2365,6 +2367,7 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
  "jiff",
+ "plumora-base",
  "plumora-look",
  "resvg",
 ]
@@ -2383,6 +2386,7 @@ name = "plumora-frames"
 version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
+ "plumora-base",
  "plumora-look",
 ]
 
@@ -2390,6 +2394,7 @@ dependencies = [
 name = "plumora-link"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "serde",
  "serde_json",
 ]
@@ -2399,6 +2404,7 @@ name = "plumora-look"
 version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
+ "plumora-base",
  "plumora-link",
  "plumora-programs",
  "plumora-settings",
@@ -2451,6 +2457,7 @@ dependencies = [
 name = "plumora-screen"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "plumora-base",
  "plumora-bus",
  "plumora-link",
  "rustix 1.1.7",

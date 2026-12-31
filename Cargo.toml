@@ -51,6 +51,10 @@ zbus = "6.11.1"
 unsafe_code = "deny"
 unused_must_use = "deny"
 
+[workspace.lints.clippy]
+# It ends the program when nobody reads it any more: `plumora_base::complain!` does not.
+print_stderr = "deny"
+
 [profile.release]
 lto = "thin"
 strip = "symbols"

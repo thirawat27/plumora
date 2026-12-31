@@ -6,6 +6,8 @@ use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
+
 use crate::message::{Act, Ask, State, Told, Topic, VERSION};
 use crate::wire::{Lines, line};
 
@@ -52,7 +54,7 @@ impl Follower {
                     for told in told {
                         match told {
                             Told::State(state) => states.push(state),
-                            Told::Answer(_, Err(why)) => eprintln!("the daemon did not do it: {why}"),
+                            Told::Answer(_, Err(why)) => complain!("the daemon did not do it: {why}"),
                             Told::Hello(_) | Told::Answer(_, Ok(())) => {}
                         }
                     }

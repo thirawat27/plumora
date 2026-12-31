@@ -8,6 +8,7 @@ use std::sync::mpsc::{Receiver, SyncSender, sync_channel};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 
+use plumora_base::complain;
 use plumora_link::{Act, Ask, Lines, State, Told, Topic, VERSION, line};
 
 /// So many lines may wait for somebody. One who does not read is left behind, and the others do not notice.
@@ -76,7 +77,7 @@ impl Hub {
                 Ok(socket) => socket,
                 Err(error) => {
                     // Such as too many open files: somebody has to go first.
-                    eprintln!("plumora-daemon: {error}");
+                    complain!("plumora-daemon: {error}");
                     thread::sleep(std::time::Duration::from_millis(100));
                     continue;
                 }

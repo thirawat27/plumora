@@ -21,7 +21,7 @@ pub fn always<E, Why: Display>(what: &str, events: &Receiver<E>, mut live: impl 
             Err(error) => error.to_string(),
         };
         if why != before {
-            eprintln!("plumora-daemon: {what}: {why}");
+            crate::complaint::complain(format_args!("plumora-daemon: {what}: {why}"));
             before = why;
         }
         let until = Instant::now() + pause;

@@ -5,6 +5,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_bus::{BUS, is_refused};
 use plumora_link::{Failed, Network, NetworkAct, State, Target, Why};
 use zbus::{Connection, Message, OwnedObjectPath};
@@ -119,7 +120,7 @@ impl Keeper<'_> {
                     }
                 }
             }
-            Err(error) => eprintln!("plumora-daemon: NetworkManager does not say what it has: {error}"),
+            Err(error) => complain!("plumora-daemon: NetworkManager does not say what it has: {error}"),
         }
     }
 

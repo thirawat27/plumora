@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use std::{io, thread};
 
 use crate::door::Door;
+use plumora_base::complain;
 use plumora_base::place_of;
 
 /// Knows how everything is, and shows nothing.
@@ -32,7 +33,7 @@ pub fn start(surroundings: &[(&'static str, String)], door: Door) {
     thread::spawn(move || {
         thread::sleep(SETTLED);
         if let Err(error) = startup.status() {
-            eprintln!("plumora-session: the programs of the login do not start: {error}");
+            complain!("plumora-session: the programs of the login do not start: {error}");
         }
     });
     let door = Arc::new(door);
@@ -57,15 +58,15 @@ fn keep(name: &str, mut run: impl FnMut() -> io::Result<ExitStatus>) {
         match run() {
             // It wants to begin afresh, and nobody is to notice.
             Ok(ended) if ended.success() => continue,
-            Ok(ended) => eprintln!("plumora-session: {name} has ended: {ended}"),
+            Ok(ended) => complain!("plumora-session: {name} has ended: {ended}"),
             Err(error) => {
-                eprintln!("plumora-session: cannot start {name}: {error}");
+                complain!("plumora-session: cannot start {name}: {error}");
                 return;
             }
         }
         thread::sleep(PAUSE);
     }
-    eprintln!("plumora-session: {name} ends again and again, and is left out");
+    complain!("plumora-session: {name} ends again and again, and is left out");
 }
 
 /// When a program was started. One that never gets far must not keep the computer busy.

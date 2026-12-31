@@ -10,6 +10,7 @@ use std::thread;
 
 use lamp::Lamp;
 use logind::Logind;
+use plumora_base::complain;
 use plumora_link::{Light, State};
 
 /// Where the kernel has the lamps.
@@ -69,7 +70,7 @@ fn follow(lamp: &Lamp, mut before: Option<Light>, mut logind: Logind, heard: &Re
         if let Some(light) = wanted
             && let Err(error) = logind.set(lamp.name(), lamp.seen(light))
         {
-            eprintln!("plumora-daemon: the light of the screen stays as it is: {error}");
+            complain!("plumora-daemon: the light of the screen stays as it is: {error}");
         }
         let now = lamp.light();
         if now != before {

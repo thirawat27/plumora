@@ -6,6 +6,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_link::{Sound, SoundAct, Source, State};
 use pulseaudio::protocol::{
     Command, ProtocolError, SetDeviceMuteParams, SetDeviceVolumeParams, SetStreamMuteParams, SetStreamVolumeParams,
@@ -55,7 +56,7 @@ fn follow(server: &mut Server, heard: &Receiver<Event>, tell: &dyn Fn(State)) ->
             Ok(Event::Does(does)) => match act(server, &all, &does) {
                 // It has gone, or this is not possible with it.
                 Err(ProtocolError::ServerError(why)) => {
-                    eprintln!("plumora-daemon: {does:?} is not possible: {why:?}");
+                    complain!("plumora-daemon: {does:?} is not possible: {why:?}");
                 }
                 done => done?,
             },

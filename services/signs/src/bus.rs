@@ -3,6 +3,7 @@
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex, PoisonError};
 
+use plumora_base::complain;
 use plumora_bus::{BUS, ask};
 use zbus::message::Header;
 use zbus::{Connection, connection};
@@ -88,6 +89,6 @@ pub fn say(connection: &Connection, what: &str, about: Option<&str>) {
         }
     });
     if let Err(error) = told {
-        eprintln!("plumora-daemon: {what}: {error}");
+        complain!("plumora-daemon: {what}: {error}");
     }
 }

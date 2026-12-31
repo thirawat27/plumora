@@ -11,12 +11,14 @@ mod window;
 
 use std::process::ExitCode;
 
+use plumora_base::complain;
+
 use rustix::process::{DumpableBehavior, set_dumpable_behavior};
 
 fn main() -> ExitCode {
     // So that no other program of this user can look for the password in its memory, and no crash writes it down.
     if let Err(error) = set_dumpable_behavior(DumpableBehavior::NotDumpable) {
-        eprintln!("plumora-ask: other programs can look into this one: {error}");
+        complain!("plumora-ask: other programs can look into this one: {error}");
     }
     let run = || {
         let (sender, heard) = bell::pair().map_err(|error| error.to_string())?;
@@ -26,7 +28,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-ask: {error}");
+            complain!("plumora-ask: {error}");
             ExitCode::FAILURE
         }
     }

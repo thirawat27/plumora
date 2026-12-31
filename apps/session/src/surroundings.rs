@@ -4,6 +4,7 @@
 use std::io::ErrorKind;
 use std::process::{Command, Stdio};
 
+use plumora_base::complain;
 use plumora_settings::Settings;
 
 use crate::language;
@@ -35,8 +36,8 @@ fn ask(command: &mut Command) {
     let program = command.get_program().to_string_lossy().into_owned();
     match command.stdin(Stdio::null()).status() {
         Ok(ended) if ended.success() => {}
-        Ok(ended) => eprintln!("plumora-session: {program}: {ended}"),
+        Ok(ended) => complain!("plumora-session: {program}: {ended}"),
         Err(error) if program == SYSTEMD && error.kind() == ErrorKind::NotFound => {}
-        Err(error) => eprintln!("plumora-session: cannot start {program}: {error}"),
+        Err(error) => complain!("plumora-session: cannot start {program}: {error}"),
     }
 }

@@ -17,11 +17,13 @@ mod windows;
 
 use std::process::ExitCode;
 
+use plumora_base::complain;
+
 fn main() -> ExitCode {
     match plumora_look::run(&mut bars::Bars::default()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-bar: {error}");
+            complain!("plumora-bar: {error}");
             ExitCode::FAILURE
         }
     }

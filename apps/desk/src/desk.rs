@@ -6,6 +6,7 @@ use std::thread;
 use std::time::Duration;
 
 use alovira::{ImageId, Motion, Ui};
+use plumora_base::complain;
 use plumora_look::settings::{DARK, WALLPAPER};
 use plumora_look::surface::{Depth, Edges, Layer, Look, ScreenId};
 use plumora_look::{Desktop, Program, words};
@@ -126,7 +127,7 @@ fn begin(paper: Paper, size: (u32, u32)) -> Receiver<((u32, u32), Pixels)> {
         for size in small.into_iter().chain([size]) {
             let Some(pixels) = pixels(&paper, size) else {
                 if !matches!(paper, Paper::Color(_)) {
-                    eprintln!("plumora-desk: this is no picture: {paper:?}");
+                    complain!("plumora-desk: this is no picture: {paper:?}");
                 }
                 return;
             };

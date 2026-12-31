@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
+use plumora_base::complain;
 use plumora_look::link::{Act, State, Topic};
 use plumora_look::settings::BARS;
 use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId, Side, Window};
@@ -192,7 +193,7 @@ impl Program for Launcher {
             }
             Some(Chosen::Settings) => {
                 if let Err(error) = open_settings("") {
-                    eprintln!("plumora-menu: {error}");
+                    complain!("plumora-menu: {error}");
                 }
                 self.close(desktop);
             }

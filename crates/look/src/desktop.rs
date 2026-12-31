@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{ICONS, Settings};
@@ -55,7 +56,7 @@ impl Desktop {
         let settings = Settings::place().and_then(|place| Settings::load(&place).map_err(|error| error.to_string()));
         let mut all = vec![Topic::Settings, Topic::Traced];
         all.extend(topics);
-        let told = |error: String| eprintln!("plumora: {error}");
+        let told = |error: String| complain!("plumora: {error}");
         let settings = settings.map_err(told).unwrap_or_default();
         let words = Words::of(Language::of_session());
         Self {

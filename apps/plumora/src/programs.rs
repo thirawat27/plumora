@@ -2,6 +2,7 @@
 
 use std::io::Write;
 
+use plumora_base::complain;
 use plumora_programs::{Defaults, Folders, Role, Start, installed, startup};
 use serde_json::json;
 
@@ -32,7 +33,7 @@ pub fn startup_list(out: &mut impl Write, json: bool) -> Result<(), Failure> {
 pub fn startup_run() {
     for one in startup(&Folders::of_session(), &[]).into_iter().filter(|one| one.is_on) {
         if let Err(error) = one.program.start(&Start::default()) {
-            eprintln!("plumora: {error}");
+            complain!("plumora: {error}");
         }
     }
 }

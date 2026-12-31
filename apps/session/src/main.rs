@@ -10,6 +10,8 @@ mod window_manager;
 
 use std::process::ExitCode;
 
+use plumora_base::complain;
+
 use door::Door;
 
 const HELP: &str = "\
@@ -34,14 +36,14 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         _ => {
-            eprintln!("{HELP}");
+            complain!("{HELP}");
             return ExitCode::from(2);
         }
     }
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-session: {error}");
+            complain!("plumora-session: {error}");
             ExitCode::FAILURE
         }
     }

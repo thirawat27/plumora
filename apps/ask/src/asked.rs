@@ -1,5 +1,6 @@
 //! One question: whose password is asked for, and how far that is.
 
+use plumora_base::complain;
 use plumora_base::forget;
 
 use crate::helper::{Helper, Word};
@@ -115,7 +116,7 @@ impl Asked {
         let Some(helper) = &mut self.helper else { return };
         self.stand = Stand::Waits;
         if let Err(error) = helper.answer(std::mem::take(&mut self.typed)) {
-            eprintln!("plumora-ask: the helper of polkit does not listen: {error}");
+            complain!("plumora-ask: the helper of polkit does not listen: {error}");
         }
     }
 

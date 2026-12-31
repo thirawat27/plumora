@@ -10,6 +10,8 @@ use std::io::{self, Write};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
+use plumora_base::complain;
+
 use failure::Failure;
 
 const HELP: &str = "\
@@ -38,7 +40,7 @@ fn main() -> ExitCode {
         Err(Failure::Failed(why)) => (1, why),
         Err(Failure::Asked(why)) => (2, why),
     };
-    eprintln!("plumora: {why}");
+    complain!("plumora: {why}");
     ExitCode::from(code)
 }
 

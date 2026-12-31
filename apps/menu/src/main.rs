@@ -17,11 +17,13 @@ mod view;
 
 use std::process::ExitCode;
 
+use plumora_base::complain;
+
 fn main() -> ExitCode {
     match plumora_look::run(&mut launcher::Launcher::new()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-menu: {error}");
+            complain!("plumora-menu: {error}");
             ExitCode::FAILURE
         }
     }

@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use std::env;
 use std::time::Duration;
 
+use plumora_base::complain;
 use plumora_link::{Secret, Why};
 use zbus::{Connection, DynamicType, Message, OwnedObjectPath, Variant, connection};
 
@@ -39,7 +40,7 @@ pub fn work(address: Option<&str>, job: &Job) -> Result<Option<Begun>, Why> {
     done.map_err(|error| {
         // Its words may tell more than belongs into a log.
         let name = plumora_bus::refusal(&error).map_or_else(|| "no answer".to_string(), |(name, _)| name);
-        eprintln!("plumora-daemon: NetworkManager: {name}");
+        complain!("plumora-daemon: NetworkManager: {name}");
         why(&name)
     })
 }

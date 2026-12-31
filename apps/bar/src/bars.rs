@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::time::Instant;
 
 use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
+use plumora_base::complain;
 use plumora_look::link::{Act, Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId, Wish};
@@ -264,7 +265,7 @@ fn show_parts(
                 if response.clicked {
                     let screen = (!has_start).then(|| screen.name.clone());
                     if !desktop.act(Act::Menu(screen)) {
-                        eprintln!("plumora-bar: the menu cannot open without plumora-daemon");
+                        complain!("plumora-bar: the menu cannot open without plumora-daemon");
                     }
                 } else if has_start && !response.hovered && is_pressed(ui) {
                     // Everything else on the bar is beside the menu.

@@ -52,6 +52,16 @@ fn settings_can_be_seen_and_changed() {
 }
 
 #[test]
+fn it_ends_as_it_should_when_nobody_reads_its_words() {
+    let home = Home::new("unread");
+    let (reader, writer) = std::io::pipe().unwrap();
+    drop(reader);
+    let mut command = Command::new(env!("CARGO_BIN_EXE_plumora"));
+    command.env("XDG_CONFIG_HOME", &home.0).env("XDG_RUNTIME_DIR", &home.0).arg("dance").stderr(writer);
+    assert_eq!(command.status().unwrap().code(), Some(2));
+}
+
+#[test]
 fn mistakes_are_told() {
     let home = Home::new("mistakes");
     let blue = "plumora: look.dark has to be true or false, or usual";

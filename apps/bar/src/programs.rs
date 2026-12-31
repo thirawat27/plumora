@@ -1,5 +1,6 @@
 //! The programs that are always on the bar, and the menu of each program.
 
+use plumora_base::complain;
 use plumora_look::link::Act;
 use plumora_look::programs::{Program, Start};
 use plumora_look::settings::BAR_PROGRAMS;
@@ -114,6 +115,6 @@ pub fn arrange(order: &[String], desktop: &mut Desktop) {
 
 fn set(names: &[String], desktop: &mut Desktop) {
     if !desktop.act(Act::Set { name: BAR_PROGRAMS.name.into(), word: names.join(",") }) {
-        eprintln!("plumora-bar: nothing can be changed without plumora-daemon");
+        complain!("plumora-bar: nothing can be changed without plumora-daemon");
     }
 }

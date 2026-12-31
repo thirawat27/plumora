@@ -7,6 +7,7 @@ use std::os::fd::{AsFd, BorrowedFd};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use plumora_base::complain;
 use plumora_link::{Drawn, Sign};
 use plumora_programs::{Changes, Defaults, Folders, Icons, Kind, Program, Role, Start, installed, kinds, of_window};
 use plumora_words::Language;
@@ -35,7 +36,7 @@ impl Programs {
     pub(crate) fn new(folders: Folders, language: &Language, theme: String) -> Self {
         // Before the first look, so that nothing is missed.
         let changes = Changes::new(&folders);
-        let changes = changes.map_err(|error| eprintln!("plumora: new programs are not seen: {error}")).ok();
+        let changes = changes.map_err(|error| complain!("plumora: new programs are not seen: {error}")).ok();
         let languages = language.names();
         Self {
             all: read(&folders, &languages),
@@ -58,7 +59,7 @@ impl Programs {
     pub(crate) fn take(&mut self, theme: String) -> bool {
         let changed = self.changes.as_mut().map(Changes::changed).unwrap_or(Ok(false));
         let is_new = changed.unwrap_or_else(|error| {
-            eprintln!("plumora: new programs are not seen any more: {error}");
+            complain!("plumora: new programs are not seen any more: {error}");
             self.changes = None;
             false
         });
@@ -191,7 +192,7 @@ fn inside(folder: &Path, names: &[String], deepest: usize) -> Option<PathBuf> {
 /// Starts it, and says in the log why it does not.
 pub fn start(program: &Program, how: &Start) {
     if let Err(error) = program.start(how) {
-        eprintln!("plumora: {error}");
+        complain!("plumora: {error}");
     }
 }
 

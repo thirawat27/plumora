@@ -5,6 +5,8 @@ use std::io::{Seek, Write};
 use std::os::fd::{AsFd, BorrowedFd};
 use std::time::Instant;
 
+use plumora_base::complain;
+
 use rustix::fs::{MemfdFlags, memfd_create};
 use wayland_client::globals::{GlobalList, GlobalListContents, registry_queue_init};
 use wayland_client::protocol::wl_output::WlOutput;
@@ -170,7 +172,7 @@ impl Dispatch<ZwlrGammaControlV1, u32> for Lights {
             zwlr_gamma_control_v1::Event::Failed => {
                 control.destroy();
                 light.control = None;
-                eprintln!("plumora: a screen cannot be warmer, or another program does it already");
+                complain!("plumora: a screen cannot be warmer, or another program does it already");
             }
             _ => {}
         }

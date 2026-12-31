@@ -5,6 +5,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_bus::{BUS, Later};
 use plumora_link::{BlueWhy, Bluetooth, BluetoothAct, Question, State};
 use zbus::{Connection, Message, OwnedObjectPath};
@@ -118,7 +119,7 @@ impl Keeper<'_> {
             .and_then(|answer| answer.body().deserialize::<HashMap<OwnedObjectPath, Interfaces>>());
         match all {
             Ok(all) => all.into_iter().for_each(|(path, it)| self.world.come(path.as_str(), it)),
-            Err(error) => eprintln!("plumora-daemon: BlueZ does not say what it has: {error}"),
+            Err(error) => complain!("plumora-daemon: BlueZ does not say what it has: {error}"),
         }
     }
 
@@ -200,7 +201,7 @@ impl Keeper<'_> {
         let done = self.call(adapter, ADAPTER, if on { "StartDiscovery" } else { "StopDiscovery" });
         self.searches_until = (on && done.is_ok()).then(|| Instant::now() + SEARCH);
         if let (true, Err(error)) = (on, done) {
-            eprintln!("plumora-daemon: BlueZ does not search: {error}");
+            complain!("plumora-daemon: BlueZ does not search: {error}");
             self.failed = Some(BlueWhy::Other);
         }
     }

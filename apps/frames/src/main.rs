@@ -7,6 +7,7 @@ mod title;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_look::link::Frame;
 use plumora_look::settings::{ACCENT, DARK};
 use plumora_look::surface::{FrameEvent, Frames};
@@ -20,7 +21,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-frames: {error}");
+            complain!("plumora-frames: {error}");
             ExitCode::FAILURE
         }
     }

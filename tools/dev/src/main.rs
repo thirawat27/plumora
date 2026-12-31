@@ -1,5 +1,8 @@
 //! `cargo plumora`: builds, checks and tries Plumora.
 
+// Somebody sits in front of it.
+#![allow(clippy::print_stderr)]
+
 mod check;
 mod containers;
 mod distributions;

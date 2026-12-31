@@ -6,6 +6,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_bus::{BUS, ask, is_refused};
 use plumora_link::{Line, Sign, SignAct, SignMenu, State};
 use zbus::message::Flags;
@@ -363,7 +364,7 @@ impl Keeper<'_> {
     fn send(&self, message: zbus::Result<Message>) {
         let sent = message.and_then(|message| zbus::block_on(self.connection.send(&message)));
         if let Err(error) = sent {
-            eprintln!("plumora-daemon: a program does not hear what was done with its icon: {error}");
+            complain!("plumora-daemon: a program does not hear what was done with its icon: {error}");
         }
     }
 }

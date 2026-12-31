@@ -3,6 +3,7 @@
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_bus::BUS;
 use plumora_link::{Light, Power, PowerAct, State};
 use zbus::{Connection, Message, connection};
@@ -114,7 +115,7 @@ impl Keeper {
         };
         // Whoever does not have it does not show it either.
         if let Some(Err(error)) = done {
-            eprintln!("plumora-daemon: {does:?} is not possible: {error}");
+            complain!("plumora-daemon: {does:?} is not possible: {error}");
         }
     }
 }

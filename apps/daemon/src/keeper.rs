@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread;
 use std::time::Duration;
 
+use plumora_base::complain;
 use plumora_link::{Act, State};
 use plumora_settings::{Settings, Value, own_lines, tell_manager};
 use rustix::fs::inotify::{self, CreateFlags, Reader, WatchFlags};
@@ -42,7 +43,7 @@ impl Keeper {
         let watcher = Arc::clone(&keeper);
         thread::spawn(move || {
             if let Err(error) = watcher.watch() {
-                eprintln!("plumora-daemon: a change in {} counts at the next start: {error}", watcher.path.display());
+                complain!("plumora-daemon: a change in {} counts at the next start: {error}", watcher.path.display());
             }
         });
         keeper
@@ -92,7 +93,7 @@ impl Keeper {
         thread::spawn(move || {
             thread::sleep(Duration::from_secs(seconds.into()));
             if let Err(error) = keeper.go_back(Some(number)) {
-                eprintln!("plumora-daemon: {error}");
+                complain!("plumora-daemon: {error}");
             }
         });
         Ok(())
@@ -119,7 +120,7 @@ impl Keeper {
     fn tell(&self, settings: &Settings) {
         // Without a session nobody reads it.
         if let Err(error) = tell_manager(settings) {
-            eprintln!("plumora-daemon: the window manager does not hear of the settings: {error}");
+            complain!("plumora-daemon: the window manager does not hear of the settings: {error}");
         }
         self.hub.tell(State::Settings(settings.text()));
     }
@@ -129,11 +130,11 @@ impl Keeper {
         match Settings::load(&self.path) {
             Ok(settings) => {
                 for wrong in settings.wrong() {
-                    eprintln!("plumora-daemon: {}: {} {}", self.path.display(), wrong.place, wrong.why);
+                    complain!("plumora-daemon: {}: {} {}", self.path.display(), wrong.place, wrong.why);
                 }
                 self.tell(&settings);
             }
-            Err(error) => eprintln!("plumora-daemon: {}: {error}", self.path.display()),
+            Err(error) => complain!("plumora-daemon: {}: {error}", self.path.display()),
         }
     }
 

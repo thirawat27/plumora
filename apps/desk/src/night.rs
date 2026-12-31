@@ -8,6 +8,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_base::complain;
 use plumora_look::settings::{NIGHT, NIGHT_FROM, NIGHT_UNTIL, NIGHT_WARMTH, Night as When, Settings};
 use plumora_look::surface::{DAY, Error, Warmth};
 use plumora_look::words;
@@ -68,7 +69,7 @@ impl Night {
             let (tells, told) = channel();
             thread::spawn(move || {
                 if let Err(error) = keep(&told, wakened) {
-                    eprintln!("plumora-desk: the light for the night: {error}");
+                    complain!("plumora-desk: the light for the night: {error}");
                 }
             });
             self.thread = Some((tells, wakes));

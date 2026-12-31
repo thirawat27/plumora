@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::mpsc::channel;
 use std::{env, fs, thread};
 
+use plumora_base::complain;
 use plumora_base::{always, clean};
 use plumora_bus::{BUS, Later};
 use zbus::message::Header;
@@ -138,7 +139,7 @@ fn live(address: Option<&str>, bell: &Bell) -> zbus::Result<()> {
             if !new.is_empty()
                 && let Err(error) = register(&connection)
             {
-                eprintln!("plumora-ask: polkit is new, but does not take this program: {error}");
+                complain!("plumora-ask: polkit is new, but does not take this program: {error}");
                 break;
             }
         }

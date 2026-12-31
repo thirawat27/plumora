@@ -6,6 +6,7 @@ use std::os::fd::BorrowedFd;
 use alovira::input::Key;
 use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
+use plumora_base::complain;
 use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId};
 use plumora_look::{CALLS, Desktop, Program, button, layout, panel};
 
@@ -73,7 +74,7 @@ impl Asking {
             bell.send(Event::Says(number, word));
         };
         let helper = helper::begin(&asked.user().login, &asked.request.cookie, tell);
-        let helper = helper.map_err(|error| eprintln!("plumora-ask: nobody can check a password: {error}")).ok();
+        let helper = helper.map_err(|error| complain!("plumora-ask: nobody can check a password: {error}")).ok();
         asked.begin(number, helper);
     }
 

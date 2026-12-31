@@ -10,6 +10,7 @@ use std::{io, thread};
 
 use hub::Hub;
 use keeper::Keeper;
+use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 use plumora_link::{Act, State};
 use plumora_network::Network;
@@ -32,7 +33,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-daemon: {error}");
+            complain!("plumora-daemon: {error}");
             ExitCode::FAILURE
         }
     }

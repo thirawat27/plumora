@@ -4,6 +4,7 @@ use std::env::var_os;
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use plumora_base::complain;
 use plumora_base::write_whole;
 use plumora_look::programs::text_of;
 
@@ -67,7 +68,7 @@ impl Used {
         let text: String =
             self.lines.iter().map(|line| format!("{} {} {}\n", line.last, line.count, line.id)).collect();
         if let Some(Err(error)) = self.file.as_ref().map(|file| write_whole(file, text.as_bytes())) {
-            eprintln!("plumora-menu: what was started is not kept: {error}");
+            complain!("plumora-menu: what was started is not kept: {error}");
             // Once is enough to say it.
             self.file = None;
         }

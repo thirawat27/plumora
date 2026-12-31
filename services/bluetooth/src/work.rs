@@ -4,6 +4,7 @@
 use std::sync::mpsc::Sender;
 use std::time::Duration;
 
+use plumora_base::complain;
 use plumora_bus::Later;
 use plumora_link::BlueWhy;
 use zbus::{Connection, DynamicType, Error, Message, ObjectPath, Variant, connection};
@@ -45,7 +46,7 @@ pub fn work(
     let done = zbus::block_on(builder.build()).and_then(|connection| Worker(connection).work(job));
     done.map_err(|error| {
         let (name, more) = plumora_bus::refusal(&error).unwrap_or_else(|| ("no answer".into(), String::new()));
-        eprintln!("plumora-daemon: BlueZ: {name} {}", plumora_base::clean(&more));
+        complain!("plumora-daemon: BlueZ: {name} {}", plumora_base::clean(&more));
         why(&name, &more)
     })
 }
@@ -91,7 +92,7 @@ impl Worker {
                 self.call(device, PROPERTIES, "Set", &(DEVICE, "Trusted", Variant::from(true)))?;
                 // Some have nothing to connect for: a phone that is known is as good as that gets.
                 if let Err(error) = self.call(device, DEVICE, "Connect", &()) {
-                    eprintln!("plumora-daemon: BlueZ: it is known but not connected: {error}");
+                    complain!("plumora-daemon: BlueZ: it is known but not connected: {error}");
                 }
             }
             Job::Leave(device) => {
