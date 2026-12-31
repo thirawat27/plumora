@@ -25,6 +25,8 @@ use crate::globals::Globals;
 use crate::layer::{LayerId, Layers};
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
+use crate::spaces::Spaces;
+use crate::windows::Windows;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Event {
@@ -37,6 +39,10 @@ pub enum Event {
     /// The window manager does not show it any more, such as when its screen has gone.
     Closed(LayerId),
     Pointer(LayerId, PointerEvent),
+    /// Something about [`windows`](crate::Client::windows) is new.
+    Windows,
+    /// Something about [`spaces`](crate::Client::spaces) is new.
+    Spaces,
 }
 
 /// What the events of Wayland change. Each part belongs to the module that knows it, and hears of them from here.
@@ -46,6 +52,8 @@ pub(crate) struct State {
     pub(crate) screens: Screens,
     pub(crate) layers: Layers,
     pub(crate) pointer: Pointer,
+    pub(crate) windows: Windows,
+    pub(crate) spaces: Spaces,
     pub(crate) events: Vec<Event>,
 }
 

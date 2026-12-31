@@ -94,6 +94,8 @@ impl Stage {
         let of = |id: LayerId, all: &mut Vec<Shown>| all.iter().position(|shown| shown.id == id);
         match event {
             Event::Screens => self.follow_screens(client, program),
+            // Nobody has asked for these.
+            Event::Windows | Event::Spaces => {}
             Event::Closed(id) => {
                 self.all.retain(|shown| shown.id != id);
                 client.close(id);

@@ -1,9 +1,10 @@
 //! The connection with the window manager, and waiting for what it tells.
 
 use std::os::fd::BorrowedFd;
+use std::os::unix::net::UnixStream;
 use std::time::Instant;
 
-use wayland_client::globals::registry_queue_init;
+use wayland_client::globals::{GlobalList, registry_queue_init};
 use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
@@ -13,20 +14,31 @@ use crate::globals::Globals;
 use crate::layer::{Layer, LayerId, Layers, Look};
 use crate::pointer::{Pointer, Shape};
 use crate::screens::{Screen, Screens};
+use crate::spaces::{Space, SpaceId, Spaces};
 use crate::state::{Event, State};
 use crate::target::Target;
 use crate::waiting::wait;
+use crate::windows::{Window, WindowId, Windows, Wish};
 
 #[derive(Debug)]
 pub struct Client {
     connection: Connection,
+    offered: GlobalList,
     queue: EventQueue<State>,
     state: State,
 }
 
 impl Client {
     pub fn connect() -> Result<Self, Error> {
-        let connection = Connection::connect_to_env()?;
+        Self::begin(Connection::connect_to_env()?)
+    }
+
+    /// Not with the window manager of this session, but with the one behind this socket.
+    pub fn over(socket: UnixStream) -> Result<Self, Error> {
+        Self::begin(Connection::from_socket(socket)?)
+    }
+
+    fn begin(connection: Connection) -> Result<Self, Error> {
         let (list, mut queue) = registry_queue_init::<State>(&connection)?;
         let handle = queue.handle();
         let mut state = State {
@@ -34,6 +46,8 @@ impl Client {
             screens: Screens::default(),
             layers: Layers::default(),
             pointer: Pointer::default(),
+            windows: Windows::default(),
+            spaces: Spaces::default(),
             events: Vec::new(),
         };
         for global in list.contents().clone_list() {
@@ -45,11 +59,36 @@ impl Client {
         let _seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
         // The names of the screens, and what the seat has.
         queue.roundtrip(&mut state)?;
-        Ok(Self { connection, queue, state })
+        Ok(Self { connection, offered: list, queue, state })
     }
 
     pub fn screens(&self) -> Vec<Screen> {
         self.state.screens.known().cloned().collect()
+    }
+
+    /// From now on [`Event::Windows`] and [`Event::Spaces`] come. Only the programs of the desktop hear of windows.
+    pub fn follow_windows(&mut self) {
+        let handle = self.queue.handle();
+        self.state.windows.follow(&self.offered, &handle);
+        self.state.spaces.follow(&self.offered, &handle);
+    }
+
+    /// In the order in which they came.
+    pub fn windows(&self) -> Vec<Window> {
+        self.state.windows.all().collect()
+    }
+
+    pub fn wish(&self, window: WindowId, wish: Wish) {
+        self.state.windows.wish(window, wish);
+    }
+
+    /// One screen after the other, and there from the first to the last.
+    pub fn spaces(&self) -> Vec<Space> {
+        self.state.spaces.all()
+    }
+
+    pub fn go_to(&self, space: SpaceId) {
+        self.state.spaces.go_to(space);
     }
 
     /// Whether what is behind a layer can be blurred.
