@@ -5,15 +5,22 @@ use plumora_look::link::{Act, BlueDevice, BlueWhy, Bluetooth, BluetoothAct, Ques
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, missing, percent, press, row, toggle};
+use crate::pages::phones;
+use crate::rows::{BETWEEN, card, missing, percent, press, row, toggle};
 
 const RADIO: &str = to_say("Bluetooth");
 const OWN: &str = to_say("Your devices");
 const NEAR: &str = to_say("Devices nearby");
 
-pub const FINDS: &[&str] = &[RADIO, OWN, NEAR, to_say("Headphones")];
+pub const FINDS: &[&str] = &[RADIO, OWN, NEAR, to_say("Headphones"), phones::HEADING];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
+    radio(ui, here);
+    ui.space(BETWEEN);
+    phones::draw(ui, here);
+}
+
+fn radio(ui: &mut Ui, here: &mut Here) {
     let bluetooth = here.computer.bluetooth.clone().unwrap_or_default();
     let Some(is_on) = bluetooth.is_on else {
         let why = if bluetooth.is_there {

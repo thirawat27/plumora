@@ -3156,3 +3156,54 @@ msgstr "วินโดวส์ แมค ย้ายจาก แบบเด
 
 msgid "No button"
 msgstr "ไม่ใช้ปุ่ม"
+
+msgid "When pressed"
+msgstr "เมื่อกด"
+
+msgid "When let go"
+msgstr "เมื่อปล่อย"
+
+msgid "Phones and other computers"
+msgstr "โทรศัพท์และคอมพิวเตอร์เครื่องอื่น"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "ต้องมี KDE Connect ทั้งในเครื่องนี้และในโทรศัพท์"
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "ไม่มีเครื่องอยู่ใกล้ เปิด KDE Connect ในโทรศัพท์ที่อยู่ในเครือข่ายเดียวกัน"
+
+msgid "Say yes there, if it shows {code}"
+msgstr "ตอบตกลงที่เครื่องนั้น ถ้าแสดง {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "เครื่องนี้ขอเชื่อมต่อ ต้องแสดง {code} เหมือนกัน"
+
+msgid "Not near"
+msgstr "ไม่อยู่ใกล้"
+
+msgid "Let it ring"
+msgstr "ให้ส่งเสียง"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt และ USB4"
+
+msgid "Nothing is connected."
+msgstr "ไม่มีอุปกรณ์เชื่อมต่ออยู่"
+
+msgid "Waits until you allow it"
+msgstr "รอคุณอนุญาต"
+
+msgid "Not connected now"
+msgstr "ตอนนี้ไม่ได้เชื่อมต่อ"
+
+msgid "Allow always"
+msgstr "อนุญาตเสมอ"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "อุปกรณ์แบบนี้เข้าถึงหน่วยความจำของเครื่องได้ อนุญาตเฉพาะเครื่องที่คุณรู้จัก"
+
+msgid "dock cable security devices"
+msgstr "แท่นต่อ สาย ความปลอดภัย อุปกรณ์"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "มือถือ แอนดรอยด์ ไอโฟน kde connect ส่งเสียง"

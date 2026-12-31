@@ -3156,3 +3156,54 @@ msgstr "ويندوز ماك تخطيط الانتقال من"
 
 msgid "No button"
 msgstr "دون زر"
+
+msgid "When pressed"
+msgstr "عند الضغط"
+
+msgid "When let go"
+msgstr "عند الإفلات"
+
+msgid "Phones and other computers"
+msgstr "الهواتف وأجهزة الكمبيوتر الأخرى"
+
+msgid "They need KDE Connect, here and on the phone."
+msgstr "تحتاج إلى KDE Connect هنا وعلى الهاتف."
+
+msgid "None is near. Open KDE Connect on the phone, in the same network."
+msgstr "لا يوجد جهاز قريب. افتح KDE Connect على الهاتف في الشبكة نفسها."
+
+msgid "Say yes there, if it shows {code}"
+msgstr "وافق هناك إذا ظهر {code}"
+
+msgid "It wants to join. It has to show {code}"
+msgstr "يريد الاتصال. يجب أن يظهر عليه {code}"
+
+msgid "Not near"
+msgstr "ليس قريبًا"
+
+msgid "Let it ring"
+msgstr "اجعله يرن"
+
+msgid "Thunderbolt and USB4"
+msgstr "Thunderbolt و USB4"
+
+msgid "Nothing is connected."
+msgstr "لا يوجد شيء متصل."
+
+msgid "Waits until you allow it"
+msgstr "ينتظر موافقتك"
+
+msgid "Not connected now"
+msgstr "غير متصل الآن"
+
+msgid "Allow always"
+msgstr "السماح دائمًا"
+
+msgid "Such a device can reach the memory of the computer. Only allow those that you know."
+msgstr "يمكن لمثل هذا الجهاز الوصول إلى ذاكرة الكمبيوتر. اسمح فقط لما تعرفه."
+
+msgid "dock cable security devices"
+msgstr "قاعدة توصيل كابل أمان أجهزة"
+
+msgid "android iphone kde connect mobile ring"
+msgstr "أندرويد آيفون جوال kde connect رنين"

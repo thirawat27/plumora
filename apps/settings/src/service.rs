@@ -119,8 +119,25 @@ pub fn change_on_bus(job: impl FnOnce(&Connection) -> zbus::Result<()>) -> Resul
     on_bus(LONG_PATIENCE, job)
 }
 
+/// Asks a program of the person, on the bus of the session.
+pub fn read_on_session<R>(read: impl FnOnce(&Connection) -> zbus::Result<R>) -> Result<R, Why> {
+    on(connection::Builder::session(), PATIENCE, read)
+}
+
+pub fn change_on_session(job: impl FnOnce(&Connection) -> zbus::Result<()>) -> Result<(), Why> {
+    on(connection::Builder::session(), PATIENCE, job)
+}
+
 fn on_bus<R>(patience: Duration, job: impl FnOnce(&Connection) -> zbus::Result<R>) -> Result<R, Why> {
-    let connection = zbus::block_on(connection::Builder::system().method_timeout(patience).build());
+    on(connection::Builder::system(), patience, job)
+}
+
+fn on<R>(
+    bus: connection::Builder,
+    patience: Duration,
+    job: impl FnOnce(&Connection) -> zbus::Result<R>,
+) -> Result<R, Why> {
+    let connection = zbus::block_on(bus.method_timeout(patience).build());
     connection.and_then(|connection| job(&connection)).map_err(|error| why(&error))
 }
 

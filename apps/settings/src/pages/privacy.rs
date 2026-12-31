@@ -12,6 +12,7 @@ use plumora_look::words::to_say;
 
 use crate::firewall::{Kind, read, set};
 use crate::here::Here;
+use crate::pages::thunder;
 use crate::rows::{card, choice, failed, missing, number, row, switch, toggle};
 use crate::service::{Service, Why};
 
@@ -26,11 +27,13 @@ const GRACE: &str = to_say("Without a password for");
 const SLEEP: &str = to_say("Lock the screens before the computer sleeps");
 const NEWS: &str = to_say("New notifications on locked screens");
 
-pub const FINDS: &[&str] = &[AFTER, GRACE, SLEEP, NEWS, FIREWALL, FILES, PROGRAMS, COPIED, MOST, to_say("Security")];
+pub const FINDS: &[&str] =
+    &[AFTER, GRACE, SLEEP, NEWS, FIREWALL, FILES, PROGRAMS, COPIED, MOST, thunder::HEADING, to_say("Security")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     lock(ui, here);
     firewall(ui, here);
+    thunder::draw(ui, here);
     let heading = here.say("What the computer remembers");
     here.heading(ui, &heading);
     let places = [

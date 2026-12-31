@@ -17,11 +17,13 @@ mod looks;
 mod pages;
 mod pens;
 mod people;
+mod phones;
 mod printers;
 mod rows;
 mod service;
 mod side;
 mod small;
+mod thunder;
 mod welcome;
 mod window;
 

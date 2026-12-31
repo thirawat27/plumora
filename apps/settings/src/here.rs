@@ -15,8 +15,10 @@ use crate::fingers::{Fingers, Learning};
 use crate::firewall::Firewall;
 use crate::invite::Invite;
 use crate::people::{Form, Person};
+use crate::phones::Phone;
 use crate::printers::Printers;
 use crate::service::Service;
+use crate::thunder::Thing;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
@@ -94,6 +96,9 @@ pub struct Computer {
     pub learning: Option<Learning>,
     pub finger: usize,
     pub firewall: Option<Service<Firewall>>,
+    /// Nothing without such a socket.
+    pub thunder: Option<Service<Option<Vec<Thing>>>>,
+    pub phones: Option<Service<Vec<Phone>>>,
     pub printers: Option<Service<Printers>>,
     /// The name and the address of a new one.
     pub new_printer: Option<[String; 2]>,

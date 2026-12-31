@@ -20,6 +20,7 @@ mod notices;
 mod pens;
 mod people;
 pub mod personalize;
+pub mod phones;
 mod power;
 mod printers;
 mod privacy;
@@ -30,6 +31,7 @@ mod sound;
 mod startup;
 mod storage;
 mod swipes;
+pub mod thunder;
 mod time;
 mod windows;
 

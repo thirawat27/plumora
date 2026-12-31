@@ -169,6 +169,9 @@ keys = ["super+b = run firefox", "super+left = none"]
 all = ["eDP-1 = scale 1.5, place 0 0", "HDMI-A-1 = size 2560x1440, rate 144, place 1280 0"]
 ```
 
+With `release` behind them, keys do it when they go up: `"super+b release = run firefox"`. So the same keys can begin something
+and end it again.
+
 Some keys ask the desktop itself for something. These are the usual ones, and `none` takes one away:
 
 | Keys | Action | What opens |
@@ -258,6 +261,12 @@ plan are kept by the services of the computer.
 
 The programs that start with the login are files in `~/.config/autostart`, as on other desktops. Those of the system are in
 `/etc/xdg/autostart`. Turning one of them off puts a file of your own in front of it, and the system stays as it is.
+
+## Phones and Thunderbolt
+
+The page "Bluetooth" also shows the phones and computers that KDE Connect knows, with their battery, and lets a phone ring. It
+needs KDE Connect on both. The page "Privacy and security" shows what hangs on Thunderbolt and USB4, by `bolt`, and which of it
+may reach the computer. Both are kept by those programs and not in this file.
 
 ## Programs of others
 
