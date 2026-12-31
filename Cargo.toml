@@ -15,12 +15,14 @@ bitflags = "2.13.4"
 jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
 plumora-look = { path = "crates/look" }
+plumora-settings = { path = "crates/settings" }
 plumora-surface = { path = "crates/surface" }
 pollster = "1.0.3"
 raw-window-handle = "0.6.2"
 resvg = { version = "0.51.0", default-features = false }
 rustix = "1.1.7"
 signal-hook = "0.4"
+toml_edit = "0.25.22"
 wayland-backend = { version = "0.3.17", features = ["client_system", "dlopen"] }
 wayland-client = "0.31.15"
 wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }

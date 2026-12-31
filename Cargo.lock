@@ -2117,6 +2117,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-settings"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "toml_edit",
+]
+
+[[package]]
 name = "plumora-surface"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2940,6 +2948,7 @@ dependencies = [
  "indexmap",
  "toml_datetime",
  "toml_parser",
+ "toml_writer",
  "winnow",
 ]
 

@@ -1,0 +1,14 @@
+[package]
+name = "plumora-settings"
+description = "All settings of Plumora, and the file in which they are kept"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+toml_edit.workspace = true
+
+[lints]
+workspace = true

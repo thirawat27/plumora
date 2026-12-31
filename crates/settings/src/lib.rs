@@ -1,0 +1,16 @@
+//! All settings of Plumora: each one is described once, in `table`, and everything else comes from there. What somebody
+//! has chosen is kept in one file that people can read and change.
+
+mod file;
+mod kinds;
+mod salvage;
+mod setting;
+mod table;
+
+pub use file::{Settings, Wrong};
+pub use kinds::{Choice, Kind, Number, Switch};
+pub use setting::{Named, Setting};
+pub use table::*;
+
+#[cfg(test)]
+mod tests;
