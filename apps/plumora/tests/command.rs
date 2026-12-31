@@ -40,7 +40,9 @@ fn settings_can_be_seen_and_changed() {
     assert_eq!(home.run("--json setting time.hours"), is("\"24\""));
     let all: serde_json::Value = serde_json::from_str(&home.run("--json setting").1).unwrap();
     assert_eq!((&all["look.dark"], &all["bar.date"]), (&true.into(), &true.into()));
-    assert!(home.run("setting").1.contains("time.hours   24     one of usual, 12, 24"), "{}", home.run("setting").1);
+    let table = home.run("setting").1;
+    let is_hours = |line: &str| line.split_whitespace().eq("time.hours 24 one of usual, 12, 24".split(' '));
+    assert!(table.lines().any(is_hours), "{table}");
     assert_eq!(home.run("setting look.dark usual"), is(""));
     assert_eq!(fs::read_to_string(home.0.join("plumora/settings.toml")).unwrap(), "[time]\nhours = \"24\"\n");
 }
