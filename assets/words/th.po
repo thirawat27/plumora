@@ -1189,3 +1189,123 @@ msgstr "เลื่อนไปทางซ้าย"
 
 msgid "Further to the right"
 msgstr "เลื่อนไปทางขวา"
+
+msgid "Shortcuts"
+msgstr "คีย์ลัด"
+
+msgid "Your own"
+msgstr "ของคุณเอง"
+
+msgid "Keys for a program"
+msgstr "คีย์สำหรับเปิดโปรแกรม"
+
+msgid "Keys for a command"
+msgstr "คีย์สำหรับรันคำสั่ง"
+
+msgid "Workspaces and screens"
+msgstr "พื้นที่ทำงานและจอ"
+
+msgid "Next window"
+msgstr "หน้าต่างถัดไป"
+
+msgid "Window before"
+msgstr "หน้าต่างก่อนหน้า"
+
+msgid "Next window of the same program"
+msgstr "หน้าต่างถัดไปของโปรแกรมเดียวกัน"
+
+msgid "Menu of the window"
+msgstr "เมนูของหน้าต่าง"
+
+msgid "Move with the arrows"
+msgstr "ย้ายด้วยปุ่มลูกศร"
+
+msgid "Change the size with the arrows"
+msgstr "ปรับขนาดด้วยปุ่มลูกศร"
+
+msgid "Left half"
+msgstr "ครึ่งซ้าย"
+
+msgid "Right half"
+msgstr "ครึ่งขวา"
+
+msgid "Upper half or whole screen"
+msgstr "ครึ่งบนหรือเต็มจอ"
+
+msgid "Lower half or smaller"
+msgstr "ครึ่งล่างหรือย่อลง"
+
+msgid "Keep on top"
+msgstr "ให้อยู่บนสุด"
+
+msgid "Show on all workspaces"
+msgstr "แสดงทุกพื้นที่ทำงาน"
+
+msgid "Arrange the windows by themselves"
+msgstr "จัดเรียงหน้าต่างอัตโนมัติ"
+
+msgid "Put windows into tabs"
+msgstr "รวมหน้าต่างเป็นแท็บ"
+
+msgid "Put the window aside"
+msgstr "พักหน้าต่างไว้ก่อน"
+
+msgid "Show what was put aside"
+msgstr "แสดงหน้าต่างที่พักไว้"
+
+msgid "Workspace to the left"
+msgstr "พื้นที่ทำงานทางซ้าย"
+
+msgid "Workspace to the right"
+msgstr "พื้นที่ทำงานทางขวา"
+
+msgid "Take the window to the left workspace"
+msgstr "พาหน้าต่างไปพื้นที่ทำงานทางซ้าย"
+
+msgid "Take the window to the right workspace"
+msgstr "พาหน้าต่างไปพื้นที่ทำงานทางขวา"
+
+msgid "New workspace"
+msgstr "เพิ่มพื้นที่ทำงาน"
+
+msgid "Remove the workspace"
+msgstr "ลบพื้นที่ทำงาน"
+
+msgid "Next screen"
+msgstr "จอถัดไป"
+
+msgid "Take the window to the next screen"
+msgstr "พาหน้าต่างไปจอถัดไป"
+
+msgid "Next language of the keyboard"
+msgstr "ภาษาแป้นพิมพ์ถัดไป"
+
+msgid "Picture of the screen"
+msgstr "จับภาพหน้าจอ"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} เดิมใช้กับ: {name}"
+
+msgid "Take the keys away"
+msgstr "ไม่ใช้คีย์นี้"
+
+msgid "Press the keys"
+msgstr "กดคีย์ที่ต้องการ"
+
+msgid "Choose other keys"
+msgstr "เลือกคีย์อื่น"
+
+msgid "Choose keys"
+msgstr "เลือกคีย์"
+
+msgid "Programs at the login"
+msgstr "โปรแกรมที่เปิดตอนล็อกอิน"
+
+msgid "Add a program"
+msgstr "เพิ่มโปรแกรม"
+
+msgid "Comes with the system"
+msgstr "มากับระบบ"
+
+msgid "Autostart"
+msgstr "เปิดอัตโนมัติ"

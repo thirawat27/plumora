@@ -1189,3 +1189,123 @@ msgstr "أبعد إلى اليسار"
 
 msgid "Further to the right"
 msgstr "أبعد إلى اليمين"
+
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+msgid "Your own"
+msgstr "اختصاراتك"
+
+msgid "Keys for a program"
+msgstr "مفاتيح لبرنامج"
+
+msgid "Keys for a command"
+msgstr "مفاتيح لأمر"
+
+msgid "Workspaces and screens"
+msgstr "مساحات العمل والشاشات"
+
+msgid "Next window"
+msgstr "النافذة التالية"
+
+msgid "Window before"
+msgstr "النافذة السابقة"
+
+msgid "Next window of the same program"
+msgstr "النافذة التالية للبرنامج نفسه"
+
+msgid "Menu of the window"
+msgstr "قائمة النافذة"
+
+msgid "Move with the arrows"
+msgstr "التحريك بالأسهم"
+
+msgid "Change the size with the arrows"
+msgstr "تغيير الحجم بالأسهم"
+
+msgid "Left half"
+msgstr "النصف الأيسر"
+
+msgid "Right half"
+msgstr "النصف الأيمن"
+
+msgid "Upper half or whole screen"
+msgstr "النصف العلوي أو الشاشة كاملة"
+
+msgid "Lower half or smaller"
+msgstr "النصف السفلي أو أصغر"
+
+msgid "Keep on top"
+msgstr "إبقاء في المقدمة"
+
+msgid "Show on all workspaces"
+msgstr "إظهار في كل مساحات العمل"
+
+msgid "Arrange the windows by themselves"
+msgstr "ترتيب النوافذ تلقائيًا"
+
+msgid "Put windows into tabs"
+msgstr "جمع النوافذ في ألسنة"
+
+msgid "Put the window aside"
+msgstr "وضع النافذة جانبًا"
+
+msgid "Show what was put aside"
+msgstr "إظهار ما وُضع جانبًا"
+
+msgid "Workspace to the left"
+msgstr "مساحة العمل إلى اليسار"
+
+msgid "Workspace to the right"
+msgstr "مساحة العمل إلى اليمين"
+
+msgid "Take the window to the left workspace"
+msgstr "نقل النافذة إلى مساحة العمل اليسرى"
+
+msgid "Take the window to the right workspace"
+msgstr "نقل النافذة إلى مساحة العمل اليمنى"
+
+msgid "New workspace"
+msgstr "مساحة عمل جديدة"
+
+msgid "Remove the workspace"
+msgstr "إزالة مساحة العمل"
+
+msgid "Next screen"
+msgstr "الشاشة التالية"
+
+msgid "Take the window to the next screen"
+msgstr "نقل النافذة إلى الشاشة التالية"
+
+msgid "Next language of the keyboard"
+msgstr "لغة لوحة المفاتيح التالية"
+
+msgid "Picture of the screen"
+msgstr "صورة للشاشة"
+
+msgid "{keys} did something else before: {name}"
+msgstr "{keys} كان لشيء آخر: {name}"
+
+msgid "Take the keys away"
+msgstr "إزالة المفاتيح"
+
+msgid "Press the keys"
+msgstr "اضغط المفاتيح"
+
+msgid "Choose other keys"
+msgstr "اختيار مفاتيح أخرى"
+
+msgid "Choose keys"
+msgstr "اختيار المفاتيح"
+
+msgid "Programs at the login"
+msgstr "برامج عند تسجيل الدخول"
+
+msgid "Add a program"
+msgstr "إضافة برنامج"
+
+msgid "Comes with the system"
+msgstr "يأتي مع النظام"
+
+msgid "Autostart"
+msgstr "التشغيل التلقائي"

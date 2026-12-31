@@ -99,6 +99,9 @@ The programs that open web pages, mail, pictures and so on are the same for all 
 into `~/.config/mimeapps.list`, and the terminal into `~/.config/xdg-terminals.list`. How loud it is, the networks and the power
 plan are kept by the services of the computer.
 
+The programs that start with the login are files in `~/.config/autostart`, as on other desktops. Those of the system are in
+`/etc/xdg/autostart`. Turning one of them off puts a file of your own in front of it, and the system stays as it is.
+
 ## Bars
 
 `bar.all` is a list with one bar or more. Each has these parts, and what you leave out is as usual.

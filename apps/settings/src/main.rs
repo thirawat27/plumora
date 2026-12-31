@@ -2,6 +2,7 @@
 
 mod find;
 mod here;
+mod keys;
 mod pages;
 mod rows;
 mod side;

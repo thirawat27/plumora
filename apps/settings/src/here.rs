@@ -2,6 +2,7 @@
 
 use alovira::{TextStyle, Ui, Weight, vec2};
 use plumora_look::link::{Act, Light, Network, Power, Sound, State};
+use plumora_look::programs::Startup;
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
@@ -18,6 +19,13 @@ pub struct Screens {
     pub until: Option<f64>,
 }
 
+/// Keys that are to be pressed, for something that the window manager does.
+#[derive(Clone)]
+pub struct Asked {
+    pub does: String,
+    pub keys: Option<String>,
+}
+
 /// Nothing of that what the daemon has not told yet.
 #[derive(Default)]
 pub struct Computer {
@@ -31,6 +39,12 @@ pub struct Computer {
     pub layouts: Option<Layouts>,
     pub themes: std::collections::HashMap<String, Vec<String>>,
     pub monitors: Screens,
+    /// What somebody presses keys for now.
+    pub keys: Option<Asked>,
+    /// The keys that were taken from something else last, and from what.
+    pub told: Option<(String, String)>,
+    /// The programs that start with the login, and when that was read.
+    pub startup: Option<(f64, Vec<Startup>)>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 

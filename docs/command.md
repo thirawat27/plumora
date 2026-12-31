@@ -30,7 +30,18 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
 it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `display`, `sound`, `mouse`,
-`keyboard`, `network`, `power`, `programs`, `time` and `about`.
+`keyboard`, `shortcuts`, `network`, `power`, `programs`, `startup`, `time` and `about`.
+
+## Programs
+
+```sh
+plumora program firefox     # starts it: the name of its .desktop file
+plumora program browser     # the one that you have chosen for this
+plumora startup             # the programs that start with the login
+```
+
+A key for a program, as the page "Shortcuts" makes it, uses the first one. `plumora startup run` starts the programs of the
+login once more. The session does that by itself.
 
 ## For scripts
 

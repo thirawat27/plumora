@@ -57,6 +57,16 @@ impl Program for Control {
         }
     }
 
+    fn wants_keys(&self) -> bool {
+        self.computer.keys.is_some()
+    }
+
+    fn keys(&mut self, keys: &str) {
+        if let Some(asked) = &mut self.computer.keys {
+            asked.keys = Some(keys.into());
+        }
+    }
+
     fn draw_window(&mut self, ui: &mut Ui, desktop: &mut Desktop) {
         if std::mem::take(&mut self.is_called) {
             desktop.act(Act::Raise(NAME.into()));
@@ -80,6 +90,7 @@ impl Program for Control {
         let chosen = ui.at(name, side, |ui| side::show(ui, &mut self.side, self.page, desktop)).inner;
         if let Some((page, mark)) = chosen {
             (self.page, self.mark) = (page, mark);
+            self.computer.keys = None;
         }
         let Self { page: open, computer, mark, .. } = self;
         let page_of = &PAGES[*open];

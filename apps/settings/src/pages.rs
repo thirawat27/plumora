@@ -9,7 +9,9 @@ mod network;
 mod personalize;
 mod power;
 mod programs;
+mod shortcuts;
 mod sound;
+mod startup;
 mod time;
 mod windows;
 
@@ -35,7 +37,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 12] = [
+pub static PAGES: [Page; 14] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -93,6 +95,14 @@ pub static PAGES: [Page; 12] = [
         draw: keyboard::draw,
     },
     Page {
+        name: "shortcuts",
+        title: to_say("Shortcuts"),
+        group: DEVICES,
+        icon: picture!("icons", "shortcuts"),
+        finds: shortcuts::FINDS,
+        draw: shortcuts::draw,
+    },
+    Page {
         name: "network",
         title: to_say("Network"),
         group: DEVICES,
@@ -115,6 +125,14 @@ pub static PAGES: [Page; 12] = [
         icon: picture!("icons", "program"),
         finds: programs::FINDS,
         draw: programs::draw,
+    },
+    Page {
+        name: "startup",
+        title: to_say("Programs at the login"),
+        group: SYSTEM,
+        icon: picture!("icons", "startup"),
+        finds: startup::FINDS,
+        draw: startup::draw,
     },
     Page {
         name: "time",
