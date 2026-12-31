@@ -10,8 +10,8 @@ install-*)
     set -- "$2"
     { case $kind in
     debian)
-        apt-get --quiet=2 update
-        DEBIAN_FRONTEND=noninteractive apt-get --quiet=2 --yes --no-install-recommends satisfy "$(paste -sd, "$1")"
+        apt-get --quiet=2 update &&
+        DEBIAN_FRONTEND=noninteractive apt-get --quiet=2 --yes --no-install-recommends satisfy "$(paste -sd, "$1")" &&
         rm -rf /var/lib/apt/lists/* ;;
     fedora) tr '\n' '\0' < "$1" | xargs -0 dnf --quiet install --assumeyes --setopt=install_weak_deps=False ;;
     arch) xargs pacman -S --noconfirm --needed --noprogressbar < "$1" ;;

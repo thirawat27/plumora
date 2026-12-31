@@ -20,21 +20,21 @@ for purpose; do
         [ ! -e "$list" ] || needs="$needs $(grep -v '^#' "$list")"
     done
 done
-# The names are words without spaces.
+# The names are words without spaces. Each line hangs on the one before it: `set -e` does not count in front of `||`.
 # shellcheck disable=SC2086
 case $kind in
 debian)
     export DEBIAN_FRONTEND=noninteractive
-    apt-get --quiet=2 update
-    apt-get --quiet=2 --yes --no-install-recommends install $needs
+    apt-get --quiet=2 update &&
+    apt-get --quiet=2 --yes --no-install-recommends install $needs &&
     rm -rf /var/lib/apt/lists/* ;;
 arch)
     # The container leaves the languages away.
-    sed -i '/^NoExtract/d' /etc/pacman.conf
-    pacman -Syu --noconfirm --needed --noprogressbar $needs
+    sed -i '/^NoExtract/d' /etc/pacman.conf &&
+    pacman -Syu --noconfirm --needed --noprogressbar $needs &&
     rm -rf /var/cache/pacman/pkg/* ;;
 fedora)
-    dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs
+    dnf --quiet install --assumeyes --setopt=install_weak_deps=False $needs &&
     dnf --quiet clean all ;;
 esac > /tmp/install.log 2>&1 || { tail -n 40 /tmp/install.log >&2; exit 1; }
 rm /tmp/install.log
