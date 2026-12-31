@@ -27,6 +27,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.dark` | `false` | Dark or light, for the desktop and the titles of the windows |
 | `look.accent` | `"purple"` | The color of what is chosen, switched on or open: `"purple"`, `"blue"`, `"teal"`, `"green"`, `"orange"`, `"pink"` or `"gray"` |
 | `look.blur` | `true` | Blurs what is behind the bar and the panels. Without it they are solid |
+| `look.contrast` | `false` | Lines and letters are easier to see |
+| `look.still` | `false` | Everything is at its place at once, and nothing glides there |
 | `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG. As long as that is not there, it is the usual one |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
@@ -38,6 +40,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.date` | `true` | Shows the date below the time |
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
+| `language.desktop` | `"system"` | The language of all programs from the next login on, such as `"th_TH.UTF-8"`. It has to be installed |
+| `language.formats` | `"system"` | The language whose dates, numbers and money they write |
 | `windows.gap` | `8` | The room around windows that share a screen, from 0 to 48 |
 | `windows.corners` | `12` | How round their corners are, from 0 to 24 |
 | `windows.shadows` | `true` | Windows have shadows |

@@ -4,6 +4,9 @@
 use std::io::ErrorKind;
 use std::process::{Command, Stdio};
 
+use plumora_settings::Settings;
+
+use crate::language;
 use crate::window_manager::Places;
 
 const NAMES: [&str; 4] = ["WAYLAND_DISPLAY", "DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
@@ -11,7 +14,9 @@ const SYSTEMD: &str = "systemctl";
 
 pub fn of(places: &Places) -> Vec<(&'static str, String)> {
     let values = [Some(places.wayland.as_str()), places.x11.as_deref(), Some("Plumora"), Some("wayland")];
-    NAMES.into_iter().zip(values).filter_map(|(name, value)| Some((name, value?.to_string()))).collect()
+    let session = NAMES.into_iter().zip(values).filter_map(|(name, value)| Some((name, value?.to_string())));
+    let settings = Settings::place().ok().and_then(|place| Settings::load(&place).ok()).unwrap_or_default();
+    session.chain(language::of(&settings)).collect()
 }
 
 pub fn tell(surroundings: &[(&'static str, String)]) {

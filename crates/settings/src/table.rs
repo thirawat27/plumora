@@ -36,6 +36,12 @@ pub static ACCENT: Setting<Choice<Accent>> = Setting {
 /// Whether what is behind the bar and the panels is blurred.
 pub static BLUR: Setting<Switch> = Setting { name: "look.blur", kind: Switch(true) };
 
+/// Lines and letters stand out more.
+pub static CONTRAST: Setting<Switch> = Setting { name: "look.contrast", kind: Switch(false) };
+
+/// Everything is at its place at once, and nothing glides there.
+pub static STILL: Setting<Switch> = Setting { name: "look.still", kind: Switch(false) };
+
 /// `Plumora`, `Sky`, a color such as `#6A57D5`, or a file with a picture.
 pub static WALLPAPER: Setting<Text> = Setting { name: "look.wallpaper", kind: Text("Plumora") };
 
@@ -90,10 +96,18 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 46] = [
+/// The language of all programs, such as `th_TH.UTF-8`, from the next login on. `system` leaves it to the computer.
+pub static LANGUAGE: Setting<Text> = Setting { name: "language.desktop", kind: Text("system") };
+
+/// The one whose dates, numbers and money they write.
+pub static FORMATS: Setting<Text> = Setting { name: "language.formats", kind: Text("system") };
+
+pub static ALL: [&dyn Named; 50] = [
     &DARK,
     &ACCENT,
     &BLUR,
+    &CONTRAST,
+    &STILL,
     &WALLPAPER,
     &ICONS,
     &BARS,
@@ -105,6 +119,8 @@ pub static ALL: [&dyn Named; 46] = [
     &BAR_DATE,
     &BAR_PERCENT,
     &HOURS,
+    &LANGUAGE,
+    &FORMATS,
     &GAP,
     &CORNERS,
     &SHADOWS,

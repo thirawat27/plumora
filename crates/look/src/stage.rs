@@ -7,7 +7,7 @@ use alovira::context::Repaint;
 use alovira::input::Event as Input;
 use alovira::{Rect, Ui};
 use plumora_link::{Frame, State, Topic};
-use plumora_settings::{ACCENT, BLUR, DARK};
+use plumora_settings::{ACCENT, BLUR, CONTRAST, DARK, STILL};
 use plumora_surface::{Area, Client, Deed, Event, KeyEvent, Layer, LayerId, Look, OwnWindow, Side};
 
 use crate::desktop::Desktop;
@@ -344,7 +344,9 @@ impl Stage {
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
         let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
         let settings = &self.desktop.settings;
-        let theme = theme(settings.get(&DARK), settings.get(&ACCENT), blurs);
+        let mut theme = theme(settings.get(&DARK), settings.get(&ACCENT), blurs);
+        theme.reduce_motion = settings.get(&STILL);
+        theme.increase_contrast = settings.get(&CONTRAST);
         let start = self.desktop.is_traced().then(Instant::now);
         for shown in self.all.iter_mut().filter(|shown| shown.stale && !shown.waits) {
             let Some((size, scale)) = client.size(shown.id) else { continue };

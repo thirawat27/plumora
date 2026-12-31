@@ -3,6 +3,7 @@
 
 mod companions;
 mod door;
+mod language;
 mod surroundings;
 mod window_manager;
 

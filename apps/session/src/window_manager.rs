@@ -14,6 +14,8 @@ use signal_hook::iterator::Signals;
 use plumora_base::place_of;
 use plumora_settings::{Settings, tell_manager};
 
+use crate::language;
+
 /// The second one needs no 3D, and has no blur.
 const ALL: [&str; 2] = ["luminus", "luminus-plain"];
 /// How a window manager ends that cannot draw on this computer.
@@ -64,14 +66,16 @@ fn begin(name: &str, door: &OwnedFd) -> Result<Child, String> {
     let program = place_of(name);
     let said = |error| format!("cannot start {}: {error}", program.display());
     // Without a file for it, it takes its own.
-    let config = Settings::place().map_err(io::Error::other).and_then(|place| Settings::load(&place));
-    let config = config.and_then(|settings| tell_manager(&settings));
+    let settings = Settings::place().map_err(io::Error::other).and_then(|place| Settings::load(&place));
+    let language = settings.as_ref().map(language::of).unwrap_or_default();
+    let config = settings.and_then(|settings| tell_manager(&settings));
     let config =
         config.map_err(|error| eprintln!("plumora-session: the settings of the windows do not count: {error}"));
     // It says on its output that it is ready, and what it has to report on the other one. The socket is its input.
     Command::new(&program)
         .args(["--ready", "1", "--trusted", "0"])
         .args(config.iter().flat_map(|config| [OsStr::new("--config"), config.as_os_str()]))
+        .envs(language)
         .stdin(door.try_clone().map_err(said)?)
         .stdout(Stdio::piped())
         .spawn()
