@@ -49,6 +49,7 @@ impl Program for Desk {
             size: (0, 0),
             // It goes on below the bars.
             keeps: -1,
+            takes_keys: false,
         };
         desktop.screens.iter().map(|screen| layer(screen.id)).collect()
     }

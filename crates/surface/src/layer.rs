@@ -62,6 +62,8 @@ pub struct Layer {
     pub size: (u32, u32),
     /// How much windows leave free for it, from the edge on.
     pub keeps: i32,
+    /// It has the keyboard as long as it is there, and nothing else has it.
+    pub takes_keys: bool,
 }
 
 /// What a layer is like for the window manager. It counts with the next picture.
@@ -81,6 +83,8 @@ struct Shown {
     /// In parts of 120, as Wayland tells it.
     scale: u32,
     look: Look,
+    /// It takes the keyboard by itself.
+    takes_keys: bool,
     /// The layer from which this popup takes the keyboard.
     keys_of: Option<LayerId>,
     /// Whether a window is as large as the screen, and its size without its shadow while it is not.
@@ -97,6 +101,10 @@ pub(crate) struct Layers {
 /// In how many parts Wayland divides a scale.
 const PARTS: u32 = 120;
 
+fn interest(takes_keys: bool) -> KeyboardInteractivity {
+    if takes_keys { KeyboardInteractivity::Exclusive } else { KeyboardInteractivity::None }
+}
+
 impl Layers {
     pub(crate) fn target(&self, id: LayerId) -> Option<Target> {
         self.all.get(&id).map(|shown| Target(shown.objects.clone()))
@@ -110,7 +118,8 @@ impl Layers {
     pub(crate) fn remove(&mut self, id: LayerId) {
         let gone = self.all.remove(&id).and_then(|shown| shown.keys_of);
         if let Some(layer) = gone.filter(|layer| self.popup_with_keys(*layer).is_none()) {
-            self.ask_for_keys(layer, KeyboardInteractivity::None);
+            let takes_keys = self.all.get(&layer).is_some_and(|shown| shown.takes_keys);
+            self.ask_for_keys(layer, interest(takes_keys));
         }
     }
 
@@ -201,7 +210,11 @@ impl Layers {
         role.set_anchor(edges.into_iter().filter(|(is_at, _)| *is_at).map(|(_, edge)| edge).collect());
         role.set_size(layer.size.0, layer.size.1);
         role.set_exclusive_zone(layer.keeps);
+        role.set_keyboard_interactivity(interest(layer.takes_keys));
         self.add(id, connection, handle, globals, surface, Role::Layer(role));
+        if let Some(shown) = self.all.get_mut(&id) {
+            shown.takes_keys = layer.takes_keys;
+        }
         id
     }
 
@@ -243,6 +256,7 @@ impl Layers {
             keys_of: None,
             fills: false,
             floats: None,
+            takes_keys: false,
         };
         self.all.insert(id, shown);
     }

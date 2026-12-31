@@ -36,6 +36,9 @@ use crate::protocol::luminus_window_v1::{self as window, LuminusWindowV1 as Wind
 use crate::state::{Event, State};
 use crate::windows::WindowId;
 
+/// How Luminus calls the menu.
+const MENU: &str = "launcher";
+
 impl Dispatch<List, ()> for State {
     fn event(state: &mut Self, _: &List, event: list::Event, (): &(), _: &Connection, _: &QueueHandle<Self>) {
         if let list::Event::Toplevel { toplevel } = event {
@@ -56,8 +59,10 @@ impl Dispatch<Listed, ()> for State {
 
 impl Dispatch<Desktop, ()> for State {
     fn event(state: &mut Self, _: &Desktop, event: desktop::Event, (): &(), _: &Connection, _: &QueueHandle<Self>) {
-        if let desktop::Event::Window { id } = event {
-            state.windows.add(id);
+        match event {
+            desktop::Event::Window { id } => state.windows.add(id),
+            desktop::Event::Ask { action } if action == MENU => state.events.push(Event::Menu),
+            _ => {}
         }
     }
 

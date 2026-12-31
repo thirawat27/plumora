@@ -69,6 +69,10 @@ pub(crate) struct Keyboard {
     last: Option<String>,
     /// The window that gets all keys.
     pub(crate) claim: Option<(LayerId, Claim)>,
+    /// The key with the logo is held, and nothing was pressed after it.
+    logo: bool,
+    /// It was pressed and let go alone. While a layer has the keyboard the window manager leaves that to it.
+    tapped: bool,
 }
 
 struct Layout {
@@ -118,7 +122,7 @@ impl Keyboard {
                 KeyEvent::Came
             }
             wl_keyboard::Event::Leave { .. } => {
-                self.held = None;
+                (self.held, self.logo) = (None, false);
                 return self.on.take().map(|id| (id, KeyEvent::Left));
             }
             wl_keyboard::Event::Modifiers { mods_depressed, mods_latched, mods_locked, group, .. } => {
@@ -134,6 +138,9 @@ impl Keyboard {
                 return None;
             }
             wl_keyboard::Event::Key { key, state: WEnum::Value(is), .. } => {
+                let is_logo = self.layout.as_ref().is_some_and(|layout| layout.is_logo(key));
+                self.tapped |= is_logo && self.logo && is == KeyState::Released;
+                self.logo = is_logo && is == KeyState::Pressed;
                 if is != KeyState::Pressed {
                     self.held = self.held.filter(|(held, _)| *held != key);
                     return None;
@@ -149,6 +156,11 @@ impl Keyboard {
             _ => return None,
         };
         self.on.map(|id| (id, told))
+    }
+
+    /// Whether somebody has tapped the key with the logo since the last time.
+    pub(crate) fn was_tapped(&mut self) -> bool {
+        std::mem::take(&mut self.tapped)
     }
 
     /// Such as `super+shift+left`. Nothing for a key that only counts together with others.
@@ -196,6 +208,10 @@ impl Layout {
 
     fn comes_again(&self, key: u32) -> bool {
         self.keys.key_repeats(code(key))
+    }
+
+    fn is_logo(&self, key: u32) -> bool {
+        matches!(self.now.key_get_one_sym(code(key)), Keysym::Super_L | Keysym::Super_R)
     }
 
     fn pressed(&self, key: u32) -> KeyEvent {
@@ -304,6 +320,25 @@ mod tests {
         // The news of it comes before the answer.
         keyboard.told(key(KeyState::Released), |_| None);
         assert!(keyboard.again(later).is_none() && keyboard.due().is_none());
+    }
+
+    #[test]
+    fn the_key_with_the_logo_counts_only_alone() {
+        const LOGO: u32 = 125;
+        let mut keyboard = Keyboard { layout: Some(layout("us")), ..Keyboard::default() };
+        let mut taps = |keys: &[(u32, KeyState)]| {
+            for (key, state) in keys.iter().copied() {
+                let event = wl_keyboard::Event::Key { serial: 0, time: 0, key, state: WEnum::Value(state) };
+                keyboard.told(event, |_| None);
+            }
+            keyboard.was_tapped()
+        };
+        let (down, up) = (KeyState::Pressed, KeyState::Released);
+        assert!(taps(&[(LOGO, down), (LOGO, up)]));
+        assert!(!taps(&[(LOGO, down), (KEYS[2], down), (KEYS[2], up), (LOGO, up)]));
+        // It was already held when the layer came.
+        assert!(!taps(&[(LOGO, up)]));
+        assert!(!taps(&[(KEYS[2], down), (KEYS[2], up)]));
     }
 
     #[test]

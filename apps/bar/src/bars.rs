@@ -89,6 +89,7 @@ impl Program for Bars {
                 size: if bar.edge.is_upright() { (deep, 0) } else { (0, deep) },
                 // The shadow on the other side lies on the windows. A bar that goes away lies on them as a whole.
                 keeps: if bar.hides == Hides::Never { points(DEPTH + MARGIN).cast_signed() } else { 0 },
+                takes_keys: false,
             }
         };
         bars(desktop).into_iter().map(layer).collect()
@@ -190,7 +191,7 @@ impl Program for Bars {
         &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power, Topic::Raise]
     }
 
-    fn hear(&mut self, state: State) {
+    fn hear(&mut self, state: State, _: &mut Desktop) {
         match state {
             State::Signs(signs) => self.signs.tray.hear_signs(signs),
             State::SignMenu(menu) => {

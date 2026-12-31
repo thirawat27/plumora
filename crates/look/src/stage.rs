@@ -73,7 +73,10 @@ pub trait Program {
     }
 
     /// Something of that is new. Everything is drawn again after it.
-    fn hear(&mut self, _: State) {}
+    fn hear(&mut self, _: State, _: &mut Desktop) {}
+
+    /// Somebody wants the menu, or no longer. Only a program that follows the windows hears it.
+    fn ask_for_menu(&mut self, _: &mut Desktop) {}
 }
 
 /// Something that opens beside a place on a layer.
@@ -134,6 +137,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
     while !stage.ended {
         stage.follow_title(&mut client, program);
         stage.draw(&mut client, program)?;
+        stage.follow(&mut client, program);
         stage.follow_popup(&mut client, program);
         if !stage.all.iter().any(|shown| matches!(shown.of, Of::Popup(_))) {
             stage.desktop.watch(Vec::new());
@@ -254,6 +258,11 @@ impl Stage {
                 self.make_stale();
             }
             Event::Blur => self.make_stale(),
+            Event::Menu => {
+                program.ask_for_menu(&mut self.desktop);
+                self.follow(client, program);
+                self.make_stale();
+            }
             Event::Picture(window) => {
                 if let Some(picture) = client.picture(window) {
                     self.desktop.come(window, picture);
@@ -330,13 +339,10 @@ impl Stage {
     fn hear(&mut self, client: &mut Client, program: &mut impl Program) {
         let (states, is_other) = self.desktop.take();
         for state in states {
-            let is_settings = matches!(state, State::Settings(_));
-            program.hear(state);
-            if is_settings {
-                self.follow(client, program);
-            }
+            program.hear(state, &mut self.desktop);
         }
         if is_other {
+            self.follow(client, program);
             self.make_stale();
         }
     }

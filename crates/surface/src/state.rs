@@ -65,6 +65,9 @@ pub enum Event {
     Spaces,
     /// The window manager blurs again, or not any more, such as when that took too long.
     Blur,
+    /// Somebody wants the menu, mostly by the key with the logo. Only after
+    /// [`follow_windows`](crate::Client::follow_windows), or while a layer has the keyboard.
+    Menu,
 }
 
 /// What the events of Wayland change. Each part belongs to the module that knows it, and hears of them from here.
@@ -321,6 +324,9 @@ impl Dispatch<WlKeyboard, ()> for State {
     ) {
         if let Some((id, told)) = state.keyboard.told(event, |surface| state.layers.of(surface)) {
             state.events.push(Event::Key(state.layers.keys_for(id), told));
+        }
+        if state.keyboard.was_tapped() {
+            state.events.push(Event::Menu);
         }
     }
 }

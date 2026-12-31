@@ -24,7 +24,15 @@ fn a_popup_opens_and_moves_beside_a_layer() {
     let mut client = manager.connect();
     let edges = Edges { bottom: true, left: true, right: true, top: false };
     let screen = client.screens()[0].id;
-    let layer = client.open(&Layer { name: "bar", screen, depth: Depth::Top, edges, size: (0, 76), keeps: 66 });
+    let layer = client.open(&Layer {
+        name: "bar",
+        screen,
+        depth: Depth::Top,
+        edges,
+        size: (0, 76),
+        keeps: 66,
+        takes_keys: false,
+    });
     assert_eq!(wait_for(&mut client, layer), Event::Resized(layer));
     let around = Area::new(20, 10, 44, 56);
     let mut popup = Popup { on: layer, around, side: Side::Above, size: (300, 200), takes_clicks: true };
