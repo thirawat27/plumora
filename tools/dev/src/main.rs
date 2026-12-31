@@ -38,6 +38,10 @@ fn main() -> ExitCode {
 }
 
 fn run(words: &[&str]) -> Result<(), String> {
+    // Only for `machine`, which starts itself again in WSL, where the folder of the project has another name.
+    if let ["start-machine", folder] = words {
+        return machine::start(Path::new(folder));
+    }
     let root = root();
     match words {
         ["check"] => check::run(&root),
@@ -55,8 +59,6 @@ fn run(words: &[&str]) -> Result<(), String> {
                 machine::tries(&root, distribution, &package)
             })
         }
-        // Only for `machine`, which starts itself again on Linux.
-        ["start-machine", folder] => machine::start(Path::new(folder)),
         ["help" | "--help" | "-h"] => {
             println!("{HELP}");
             Ok(())
