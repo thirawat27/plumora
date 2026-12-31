@@ -125,7 +125,7 @@ static void save(struct program *program, const char *text) {
 static void used(const char *manager) {
 	char text[1024], other[80];
 	snprintf(text, sizeof(text),
-		"gap = 20\nstart = touch %s/started\nenvironment WORD = heard\nkey super+b = run touch %s/$WORD\n"
+		"titles = no\ngap = 20\nstart = touch %s/started\nenvironment WORD = heard\nkey super+b = run touch %s/$WORD\n"
 		"key super+left = none\nkey super+x = snap right, snap up\nkey super = maximize\nnothing = 1\n", folder, folder);
 	write_to(path, text);
 	struct program *program = program_start_with(manager, path);
@@ -140,7 +140,7 @@ static void used(const char *manager) {
 	CHECK(is(program, 650, 20, 610, 330));
 
 	// What is saved counts at once.
-	save(program, "gap = 0\nusual keys = no\nkey super+m = maximize\n");
+	save(program, "titles = no\ngap = 0\nusual keys = no\nkey super+m = maximize\n");
 	CHECK(is(program, 640, 0, 640, 360));
 	keys_press(program, SUPER, KEY_DOWN, 0); // One of the usual keys.
 	CHECK(is(program, 640, 0, 640, 360));
@@ -150,7 +150,7 @@ static void used(const char *manager) {
 
 	// Another file takes its place, as many editors do it.
 	snprintf(other, sizeof(other), "%s/other", folder);
-	write_to(other, "gap = 10\nkey super = maximize\n");
+	write_to(other, "titles = no\ngap = 10\nkey super = maximize\n");
 	CHECK(rename(other, path) == 0);
 	usleep(120000);
 	CHECK(is(program, 645, 10, 625, 345) && !red->maximized);
@@ -184,7 +184,7 @@ static void used(const char *manager) {
 	// The window below the pointer has the keyboard, and only comes to the front when somebody wants that as well.
 	keys_press(program, 0, KEY_LEFTMETA, 0); // Not maximized any more.
 	struct sheet *blue = window_open(program, 400, 400, 0xff0000ff, "blue");
-	save(program, "focus = pointer\ngap = 10\nkey super = maximize\n");
+	save(program, "titles = no\nfocus = pointer\ngap = 10\nkey super = maximize\n");
 	hand_move(program, 1000, 100);
 	CHECK(red->active && !blue->active && program->typed == red->surface);
 	hand_move(program, 640, 360);
@@ -194,7 +194,7 @@ static void used(const char *manager) {
 	hand_move(program, 1000, 100);
 	struct shot shot = shot_screen(program);
 	CHECK(red->active && shot_dot(&shot, 700, 300) == 0xff0000ff);
-	save(program, "focus = pointer\nfocus raise = 50\ngap = 10\nkey super = maximize\n");
+	save(program, "titles = no\nfocus = pointer\nfocus raise = 50\ngap = 10\nkey super = maximize\n");
 	hand_move(program, 640, 360);
 	hand_move(program, 1000, 100);
 	usleep(100000);

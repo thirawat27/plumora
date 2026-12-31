@@ -62,6 +62,7 @@ sources = files(
 	'src/away.c',
 	'src/background.c',
 	'src/below.c',
+	'src/canvas.c',
 	'src/card.c',
 	'src/choice.c',
 	'src/command.c',
@@ -85,6 +86,7 @@ sources = files(
 	'src/near.c',
 	'src/picture.c',
 	'src/place.c',
+	'src/plain.c',
 	'src/pointer.c',
 	'src/popup.c',
 	'src/press.c',
@@ -93,6 +95,7 @@ sources = files(
 	'src/rule.c',
 	'src/run.c',
 	'src/screen.c',
+	'src/session.c',
 	'src/settings.c',
 	'src/shape.c',
 	'src/shortcut.c',
@@ -100,6 +103,7 @@ sources = files(
 	'src/space.c',
 	'src/stage.c',
 	'src/state.c',
+	'src/strip.c',
 	'src/tabs.c',
 	'src/talk.c',
 	'src/tap.c',
@@ -118,6 +122,12 @@ sources = files(
 	'src/xdg.c',
 )
 
+# A desktop that starts Luminus itself keeps it to itself.
+place = get_option('session') ? get_option('bindir') : get_option('libexecdir') / 'plumora'
+if get_option('session')
+	install_data('data/luminus.desktop', install_dir: get_option('datadir') / 'wayland-sessions')
+endif
+
 # One draws with OpenGL and has blur, round corners and shadows. The plain one is for computers that cannot do that.
 wms = {}
 foreach name, effects : {'luminus': 1, 'luminus-plain': 0}
@@ -130,7 +140,7 @@ foreach name, effects : {'luminus': 1, 'luminus-plain': 0}
 			# SceneFX comes first: it takes the place of the scene in wlroots.
 			dependencies: [effects == 1 ? [scenefx] : [], wlroots, wayland_server, pixman, open_gl, xkbcommon, libinput, math],
 			install: true,
-			install_dir: get_option('libexecdir') / 'plumora',
+			install_dir: place,
 		),
 	}
 endforeach
@@ -171,7 +181,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'long', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'windows', 'x11']
+foreach name : ['adjust', 'aside', 'attention', 'choice', 'config', 'desktop', 'drag', 'effects', 'long', 'plain', 'roll', 'rules', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'talk', 'tile', 'titles', 'touch', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

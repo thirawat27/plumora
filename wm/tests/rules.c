@@ -35,7 +35,8 @@ int main(int count, char *words[]) {
 	char path[] = "/tmp/luminus-rules-XXXXXX";
 	FILE *file = fdopen(mkstemp(path), "w");
 	CHECK(file != NULL);
-	fputs("window Web = workspace 2, maximize\n"
+	fputs("titles = no\n"
+		"window Web = workspace 2, maximize\n"
 		"window * title *Small* = size 200x100, place 100% 0%\n"
 		"window title half = size 50%x50%, center\n"
 		"window quiet = behind\n"

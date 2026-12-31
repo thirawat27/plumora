@@ -17,6 +17,9 @@ struct settings {
 	int gap; // around windows that share a screen
 	int corners; // how round they are
 	bool shadows;
+	bool titles; // as long as no program of a desktop draws them
+	int title_height;
+	unsigned title_color, title_signs, line_color; // 0xrrggbb
 	enum focus focus;
 	int raise; // milliseconds until a window that has the keyboard by the pointer alone comes to the front, or 0
 

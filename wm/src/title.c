@@ -10,23 +10,15 @@
 
 #include "effects.h"
 #include "luminus-shell-v1-protocol.h"
+#include "plain.h"
 #include "scene.h"
 #include "screen.h"
 #include "server.h"
+#include "settings.h"
+#include "strip.h"
 #include "tabs.h"
 #include "trust.h"
 #include "window.h"
-
-enum piece {
-	PIECE_LEFT,
-	PIECE_NAME,
-	PIECE_RIGHT,
-	PIECES,
-};
-
-struct place {
-	int x, width;
-};
 
 struct title {
 	struct wl_list link; // parts.titles
@@ -34,13 +26,7 @@ struct title {
 	struct wl_resource *resource; // NULL while nobody draws it
 	struct wlr_scene_tree *tree;
 	struct wlr_scene_rect *ground;
-	struct wlr_scene_buffer *pieces[PIECES];
-
-	int pixels[2]; // the size of the picture
-	double scale; // how many of them a point has
-	int widths[PIECES];
-	struct place buttons[TITLE_BUTTONS], next_buttons[TITLE_BUTTONS];
-	struct place tabs[TABS_MOST], next_tabs[TABS_MOST];
+	struct strip strip;
 
 	// What the program knows.
 	char *told_title, *told_program;
@@ -50,6 +36,7 @@ struct title {
 	enum title_button told_button;
 	int told_tab;
 	bool told_down;
+	struct plain_look look; // of the picture that is our own, with a height of 0 for none
 };
 
 static struct {
@@ -58,6 +45,7 @@ static struct {
 	struct wl_resource *drawer; // of the program that draws them, or NULL
 	struct wl_list titles;
 	float ground[4], line[4];
+	struct wl_listener settings_change;
 } parts;
 
 const float *titles_line(void) {
@@ -68,78 +56,62 @@ bool titles_hides(const struct wl_client *client, const struct wl_global *global
 	return global == parts.global && !parts.server->trusts_all && !trust_has(client);
 }
 
-// Putting it together
-
-static int total(const struct title *title) {
-	return title->widths[PIECE_LEFT] + title->widths[PIECE_NAME] + title->widths[PIECE_RIGHT];
-}
-
-static void show_piece(struct title *title, enum piece piece, int x, int width) {
-	struct wlr_scene_buffer *buffer = title->pieces[piece];
-	wlr_scene_node_set_enabled(&buffer->node, width > 0 && title->window->box.width >= x + width && x >= 0);
-	if (width <= 0) {
-		return;
-	}
-	int begin = 0;
-	for (int before = 0; before < (int)piece; before++) {
-		begin += title->widths[before];
-	}
-	// No rounding may lead beyond its end.
-	struct wlr_fbox part = {.x = begin * title->scale};
-	part.width = fmin(width * title->scale, title->pixels[0] - part.x);
-	part.height = fmin(parts.server->title_height * title->scale, title->pixels[1]);
-	wlr_scene_buffer_set_source_box(buffer, &part);
-	wlr_scene_buffer_set_dest_size(buffer, width, parts.server->title_height);
-	wlr_scene_node_set_position(&buffer->node, x, 0);
-}
-
-static void put_together(struct title *title) {
-	int width = title->window->box.width;
-	int left = title->widths[PIECE_LEFT], right = title->widths[PIECE_RIGHT], name = title->widths[PIECE_NAME];
-	int room = width - left - right;
-	// The buttons at the right are the last ones to go.
-	show_piece(title, PIECE_LEFT, 0, room >= 0 ? left : 0);
-	show_piece(title, PIECE_NAME, left, name < room ? name : room);
-	show_piece(title, PIECE_RIGHT, width - right, right);
-}
-
-static void clear_picture(struct title *title) {
-	for (int piece = 0; piece < PIECES; piece++) {
-		title->widths[piece] = 0;
-		wlr_scene_buffer_set_buffer(title->pieces[piece], NULL);
-		wlr_scene_node_set_enabled(&title->pieces[piece]->node, false);
-	}
-	memset(title->buttons, 0, sizeof(title->buttons));
-	memset(title->tabs, 0, sizeof(title->tabs));
-}
-
 enum title_button title_button_at(const struct title *title, double x) {
-	int width = title->window->box.width;
-	int left = title->widths[PIECE_LEFT], right = title->widths[PIECE_RIGHT];
-	if (x >= width - right) {
-		x += total(title) - width;
-	} else if (x >= left) {
-		return TITLE_NONE;
-	}
-	for (int button = TITLE_NONE + 1; button < TITLE_BUTTONS; button++) {
-		const struct place *place = &title->buttons[button];
-		if (x >= place->x && x < place->x + place->width) {
-			return (enum title_button)button;
-		}
-	}
-	return TITLE_NONE;
+	return (enum title_button)strip_button_at(&title->strip, title->window->box.width, x);
 }
 
 int title_tab_at(const struct title *title, double x) {
-	const int width = title->window->box.width;
-	const double end = fmin(title->widths[PIECE_LEFT] + title->widths[PIECE_NAME], width - title->widths[PIECE_RIGHT]);
-	for (int tab = 0; tab < TABS_MOST && tab < tabs_count(title->window); tab++) {
-		const struct place *place = &title->tabs[tab];
-		if (x < end && x >= place->x && x < place->x + place->width) {
-			return tab + 1;
-		}
+	const int tab = strip_tab_at(&title->strip, title->window->box.width, x);
+	return tab <= tabs_count(title->window) ? tab : 0;
+}
+
+static void show_picture(struct title *title, struct wlr_buffer *buffer, int left, int name, int right) {
+	strip_show(&title->strip, buffer, (const int[STRIP_PIECES]){left, name, right}, parts.server->title_height);
+	strip_put(&title->strip, title->window->box.width);
+}
+
+// Of the screen on which it is, or 0.
+static double scale_of(const struct title *title) {
+	const struct wlr_box *box = &title->window->box;
+	const struct screen *screen = screens_at(title->window->server, box->x + box->width / 2.0, box->y);
+	return screen != NULL ? screen->output->scale : 0;
+}
+
+// Our own picture
+
+static bool draws_itself(void) {
+	return parts.server->draws_titles && settings()->titles && parts.drawer == NULL;
+}
+
+static void draw(struct title *title) {
+	const struct window *window = title->window, *other;
+	const double scale = scale_of(title);
+	if (!draws_itself() || scale <= 0) {
+		return;
 	}
-	return 0;
+	struct plain_look look = {.width = window->box.width, .height = parts.server->title_height, .scale = scale,
+		.signs = settings()->title_signs, .active = window->active, .filled = window->maximized, .calls = window->calls,
+		.tabs = tabs_count(window), .own = tabs_number(window), .button = title->told_button, .tab = title->told_tab,
+		.down = title->told_down};
+	for (int tab = 0; (other = tabs_window(window, tab)) != NULL; tab++) {
+		look.calling |= other->calls ? 1u << tab : 0;
+	}
+	if (plain_same(&look, &title->look)) {
+		return;
+	}
+	title->look = look;
+	const struct plain_picture picture = plain_draw(&look);
+	if (picture.buffer == NULL) {
+		return;
+	}
+	for (int button = TITLE_HIDE; button <= TITLE_CLOSE; button++) {
+		title->strip.next_buttons[button] = picture.buttons[button - 1];
+	}
+	for (int tab = 0; tab < look.tabs && tab < TABS_MOST; tab++) {
+		title->strip.next_tabs[tab] = (struct strip_place){picture.left + tab * picture.tab, picture.tab};
+	}
+	show_picture(title, picture.buffer, picture.left, picture.name, picture.right);
+	wlr_buffer_drop(picture.buffer);
 }
 
 // Telling the program
@@ -232,9 +204,8 @@ static void tell(struct title *title) {
 		luminus_frame_v1_send_width(resource, title->told_width = window->box.width);
 		news = true;
 	}
-	const struct screen *screen =
-		screens_at(window->server, window->box.x + window->box.width / 2.0, window->box.y);
-	uint32_t scale = screen != NULL ? (uint32_t)lround(screen->output->scale * 120.0) : title->told_scale;
+	const double real = scale_of(title);
+	const uint32_t scale = real > 0 ? (uint32_t)lround(real * 120.0) : title->told_scale;
 	if (scale != title->told_scale && scale != 0) {
 		luminus_frame_v1_send_scale(resource, title->told_scale = scale);
 		news = true;
@@ -255,6 +226,7 @@ void title_point(struct title *title, enum title_button button, int tab, bool do
 		luminus_frame_v1_send_pointer(title->resource, button, down ? 1 : 0, (uint32_t)tab);
 		luminus_frame_v1_send_done(title->resource);
 	}
+	draw(title);
 }
 
 // What the program says about one title
@@ -269,7 +241,7 @@ static void set_button(struct wl_client *client, struct wl_resource *resource, u
 	if (button <= TITLE_NONE || button >= TITLE_BUTTONS) {
 		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_BUTTON, "there is no button %u", button);
 	} else if (title != NULL) {
-		title->next_buttons[button] = (struct place){x, width};
+		title->strip.next_buttons[button] = (struct strip_place){x, width};
 	}
 }
 
@@ -278,7 +250,7 @@ static void set_tab(struct wl_client *client, struct wl_resource *resource, uint
 	if (tab == 0) {
 		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_TAB, "the first tab is number 1");
 	} else if (title != NULL && tab <= TABS_MOST) {
-		title->next_tabs[tab - 1] = (struct place){x, width};
+		title->strip.next_tabs[tab - 1] = (struct strip_place){x, width};
 	}
 }
 
@@ -291,23 +263,7 @@ static void show(struct wl_client *client, struct wl_resource *resource, struct 
 	if (buffer == NULL || !fits || left + name + right == 0) {
 		wl_resource_post_error(resource, LUMINUS_FRAME_V1_ERROR_BAD_PICTURE, "the picture has no size");
 	} else if (title != NULL) {
-		title->widths[PIECE_LEFT] = left;
-		title->widths[PIECE_NAME] = name;
-		title->widths[PIECE_RIGHT] = right;
-		title->pixels[0] = buffer->width;
-		title->pixels[1] = buffer->height;
-		title->scale = (double)buffer->width / total(title);
-		// A picture for another height would reach beyond its end.
-		double highest = (double)buffer->height / parts.server->title_height;
-		title->scale = title->scale < highest ? title->scale : highest;
-		memcpy(title->buttons, title->next_buttons, sizeof(title->buttons));
-		memset(title->next_buttons, 0, sizeof(title->next_buttons));
-		memcpy(title->tabs, title->next_tabs, sizeof(title->tabs));
-		memset(title->next_tabs, 0, sizeof(title->next_tabs));
-		for (int piece = 0; piece < PIECES; piece++) {
-			wlr_scene_buffer_set_buffer(title->pieces[piece], buffer);
-		}
-		put_together(title);
+		show_picture(title, buffer, left, name, right);
 	}
 	wlr_buffer_unlock(buffer);
 }
@@ -363,19 +319,15 @@ static void read_color(uint32_t color, float parts_of_it[4]) {
 	parts_of_it[3] = 1.0f;
 }
 
-static void set_style(struct wl_client *client, struct wl_resource *resource, int32_t height, uint32_t ground,
-		uint32_t line) {
+static void use_style(int height, uint32_t ground, uint32_t line) {
 	struct server *server = parts.server;
-	if (height < 1 || height > 200) {
-		wl_resource_post_error(resource, LUMINUS_FRAMES_V1_ERROR_BAD_STYLE, "no title is %d high", height);
-		return;
-	}
 	read_color(ground, parts.ground);
 	read_color(line, parts.line);
 	struct title *title;
 	wl_list_for_each(title, &parts.titles, link) {
 		if (height != server->title_height) {
-			clear_picture(title);
+			strip_clear(&title->strip);
+			title->look.height = 0;
 		}
 		wlr_scene_rect_set_color(title->ground, parts.ground);
 	}
@@ -383,14 +335,37 @@ static void set_style(struct wl_client *client, struct wl_resource *resource, in
 	wl_signal_emit_mutable(&server->events.titles_change, NULL);
 }
 
+static void set_style(struct wl_client *client, struct wl_resource *resource, int32_t height, uint32_t ground,
+		uint32_t line) {
+	if (height < 1 || height > 200) {
+		wl_resource_post_error(resource, LUMINUS_FRAMES_V1_ERROR_BAD_STYLE, "no title is %d high", height);
+		return;
+	}
+	use_style(height, ground, line);
+}
+
 static const struct luminus_frames_v1_interface drawer_impl = {
 	.destroy = destroy,
 	.set_style = set_style,
 };
 
+static void use_own_style(void) {
+	const struct settings *now = settings();
+	if (draws_itself()) {
+		use_style(now->title_height, now->title_color, now->line_color);
+	} else if (parts.server->draws_titles && parts.drawer == NULL) {
+		use_style(0, 0, 0);
+	}
+}
+
+static void on_settings_change(struct wl_listener *listener, void *data) {
+	use_own_style();
+}
+
 static void on_drawer_destroy(struct wl_resource *resource) {
 	if (parts.drawer == resource) {
 		parts.drawer = NULL;
+		use_own_style();
 	}
 }
 
@@ -408,6 +383,7 @@ static void on_bind(struct wl_client *client, void *data, uint32_t version, uint
 	parts.drawer = resource;
 	struct title *title;
 	wl_list_for_each(title, &parts.titles, link) {
+		title->look.height = 0;
 		ask_for(title);
 	}
 }
@@ -416,6 +392,9 @@ void titles_start(struct server *server) {
 	parts.server = server;
 	wl_list_init(&parts.titles);
 	parts.global = wl_global_create(server->display, &luminus_frames_v1_interface, 1, NULL, on_bind);
+	parts.settings_change.notify = on_settings_change;
+	wl_signal_add(&server->events.settings_change, &parts.settings_change);
+	use_own_style();
 }
 
 // The title of one window
@@ -429,10 +408,7 @@ struct title *title_create(struct window *window, struct wlr_scene_tree *tree) {
 	title->window = window;
 	title->tree = wlr_scene_tree_create(tree);
 	title->ground = wlr_scene_rect_create(title->tree, 0, 0, parts.ground);
-	for (int piece = 0; piece < PIECES; piece++) {
-		title->pieces[piece] = wlr_scene_buffer_create(title->tree, NULL);
-		wlr_scene_node_set_enabled(&title->pieces[piece]->node, false);
-	}
+	strip_create(&title->strip, title->tree);
 	wl_list_insert(&parts.titles, &title->link);
 	ask_for(title);
 	return title;
@@ -460,6 +436,7 @@ void title_update(struct title *title, int above, int below) {
 	wlr_scene_node_set_position(&title->tree->node, 0, -height);
 	wlr_scene_rect_set_size(title->ground, width, height);
 	effects_round_rect(title->ground, (struct corners){above, above, below, below});
-	put_together(title);
+	strip_put(&title->strip, width);
+	draw(title);
 	tell(title);
 }

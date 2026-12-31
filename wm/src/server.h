@@ -33,6 +33,7 @@ struct server {
 
 	bool ends; // it cleans up, and nothing new is begun
 	bool has_desktop; // which was started before, and has settings and commands of its own
+	bool draws_titles; // those of its own, as long as no program does and the settings want them
 	bool trusts_all; // every program may type, click and look at the screen: only for tests
 
 	struct wlr_backend *backend;

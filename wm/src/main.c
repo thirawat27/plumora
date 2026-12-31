@@ -37,6 +37,7 @@
 #include "rule.h"
 #include "screen.h"
 #include "server.h"
+#include "session.h"
 #include "shortcut.h"
 #include "space.h"
 #include "stage.h"
@@ -76,6 +77,7 @@ enum {
 };
 
 static struct {
+	char **words; // with which the program was started
 	struct server *server;
 	struct wl_listener backend_destroy;
 	struct wl_listener new_input;
@@ -179,6 +181,10 @@ static bool start(struct server *server, const char *config) {
 	server->renderer = effects_renderer(server->backend);
 	if (server->renderer == NULL) {
 		wlr_log(WLR_ERROR, "Cannot draw on this computer");
+		if (!server->has_desktop) {
+			wlr_backend_destroy(server->backend);
+			session_become_plain(parts.words);
+		}
 		exit(EXIT_CANNOT_DRAW);
 	}
 	if (!wlr_renderer_init_wl_display(server->renderer, server->display)) {
@@ -261,6 +267,7 @@ static bool run(struct server *server, int ready) {
 	}
 	if (!server->has_desktop) {
 		talk_start(server);
+		session_tell(server);
 	}
 	config_begin();
 	wl_display_run(server->display);
@@ -356,6 +363,8 @@ int main(int count, char *words[]) {
 	if (config == NULL) {
 		config = trusted >= 0 || server.trusts_all ? "none" : "";
 	}
+	parts.words = words;
+	server.draws_titles = !server.has_desktop && strcmp(config, "none") != 0;
 	if (!start(&server, strcmp(config, "none") == 0 ? NULL : config) || !trust_start(&server, trusted)) {
 		return EXIT_FAILURE;
 	}

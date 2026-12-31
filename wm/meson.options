@@ -1,0 +1,1 @@
+option('session', type: 'boolean', value: true, description: 'Luminus is a desktop of its own, that can be chosen at the login screen')

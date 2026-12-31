@@ -12,6 +12,7 @@ enum type {
 	TYPE_NUMBER,
 	TYPE_YES,
 	TYPE_WORD, // one of some words
+	TYPE_COLOR,
 	TYPE_TEXT,
 };
 
@@ -30,6 +31,14 @@ static const struct row {
 		"The room around windows that share a screen, in points"},
 	{"corners", TYPE_NUMBER, offsetof(struct settings, corners), "12", 0, 40, {0}, "How round the corners of windows are"},
 	{"shadows", TYPE_YES, offsetof(struct settings, shadows), "yes", 0, 0, {0}, "Whether windows have shadows"},
+	{"titles", TYPE_YES, offsetof(struct settings, titles), "yes", 0, 0, {0},
+		"Whether windows that do not draw a title themselves get one, with buttons to hide, fill and close"},
+	{"title height", TYPE_NUMBER, offsetof(struct settings, title_height), "36", 20, 80, {0}, "How high they are"},
+	{"title color", TYPE_COLOR, offsetof(struct settings, title_color), "#42434e", 0, 0, {0}, "What they are made of"},
+	{"title buttons", TYPE_COLOR, offsetof(struct settings, title_signs), "#f7f7fa", 0, 0, {0},
+		"The color of the buttons and tabs on them"},
+	{"line color", TYPE_COLOR, offsetof(struct settings, line_color), "#565866", 0, 0, {0},
+		"The color of the thin line around windows with a title"},
 	{"focus", TYPE_WORD, offsetof(struct settings, focus), "click", 0, 0, {"click", "pointer"},
 		"Which window has the keyboard: the one that was clicked, or the one below the pointer"},
 	{"focus raise", TYPE_NUMBER, offsetof(struct settings, raise), "0", 0, 10000, {0},
@@ -114,6 +123,11 @@ static void set(const struct row *row, const char *value, char wrong[]) {
 			}
 		}
 		snprintf(wrong, WORDS_MESSAGE, "\"%s\" is either %s or %s", row->name, row->words[0], row->words[1]);
+		break;
+	case TYPE_COLOR:
+		if (!words_color(value, place)) {
+			snprintf(wrong, WORDS_MESSAGE, "\"%s\" has to be a color such as #1e90ff", row->name);
+		}
 		break;
 	case TYPE_TEXT:
 		set_text(place, value);

@@ -13,7 +13,7 @@ chmod 755 "$work"
 root=$work/root
 mkdir -p "$out" "$root/usr/bin" "$root/usr/lib/plumora/lib" "$root/usr/share/doc/plumora"
 
-meson setup "$work/wm" "$here/../wm" --prefix=/usr --libexecdir=lib --buildtype=release \
+meson setup "$work/wm" "$here/../wm" --prefix=/usr --libexecdir=lib --buildtype=release -Dsession=false \
     -Dc_link_args=-Wl,-rpath,/usr/lib/plumora/lib > "$work/log" 2>&1 &&
     DESTDIR=$root meson install -C "$work/wm" >> "$work/log" 2>&1 || { tail -n 60 "$work/log" >&2; exit 1; }
 cp -r "$here/../files/." "$root/"
