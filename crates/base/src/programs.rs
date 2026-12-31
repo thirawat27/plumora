@@ -4,11 +4,17 @@ use std::path::{Path, PathBuf};
 
 const USUAL: &str = "/usr";
 const PROGRAMS: &str = "lib/plumora";
+const COMMAND: &str = "plumora";
 
 /// `PLUMORA_PROGRAMS` names another folder, to try out what has just been built.
 pub fn place_of(program: &str) -> PathBuf {
     let named = std::env::var_os("PLUMORA_PROGRAMS").map(PathBuf::from);
-    named.unwrap_or_else(|| prefix().join(PROGRAMS)).join(program)
+    named.map_or_else(|| place_in(&prefix(), program), |folder| folder.join(program))
+}
+
+/// The one that people start by hand lies where they find it.
+fn place_in(prefix: &Path, program: &str) -> PathBuf {
+    prefix.join(if program == COMMAND { "bin" } else { PROGRAMS }).join(program)
 }
 
 /// The folder like `/usr` in which this program lies with the rest of Plumora.
@@ -25,7 +31,7 @@ fn around(own: Option<&Path>) -> PathBuf {
 
 #[cfg(test)]
 mod tests {
-    use super::{Path, USUAL, around};
+    use super::{Path, USUAL, around, place_in};
 
     #[test]
     fn programs_are_found_wherever_the_desktop_was_put() {
@@ -36,5 +42,12 @@ mod tests {
         assert!(own.iter().all(|own| around(Some(own)) == folder));
         std::fs::remove_dir_all(&folder).unwrap();
         assert_eq!(around(None), Path::new(USUAL));
+    }
+
+    #[test]
+    fn the_command_lies_beside_those_of_others() {
+        let place = |program: &str| place_in(Path::new("/opt/p"), program);
+        assert_eq!(place("plumora"), Path::new("/opt/p/bin/plumora"));
+        assert_eq!(place("plumora-bar"), Path::new("/opt/p/lib/plumora/plumora-bar"));
     }
 }
