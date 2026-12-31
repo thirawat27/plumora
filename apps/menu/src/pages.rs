@@ -11,7 +11,7 @@ pub struct Page {
     pub icon: Picture,
 }
 
-pub const PAGES: [Page; 18] = [
+pub const PAGES: [Page; 21] = [
     Page { name: "personalize", title: to_say("Personalize"), icon: picture!("icons", "palette") },
     Page { name: "bar", title: to_say("Bar"), icon: picture!("icons", "bar") },
     Page { name: "windows", title: to_say("Windows"), icon: picture!("icons", "windows-arranged") },
@@ -23,9 +23,12 @@ pub const PAGES: [Page; 18] = [
     Page { name: "shortcuts", title: to_say("Shortcuts"), icon: picture!("icons", "shortcuts") },
     Page { name: "network", title: to_say("Network"), icon: picture!("icons", "network") },
     Page { name: "bluetooth", title: to_say("Bluetooth"), icon: picture!("icons", "bluetooth") },
+    Page { name: "printers", title: to_say("Printers"), icon: picture!("icons", "printer") },
     Page { name: "power", title: to_say("Power"), icon: picture!("icons", "energy") },
     Page { name: "programs", title: to_say("Usual programs"), icon: picture!("icons", "program") },
     Page { name: "startup", title: to_say("Programs at the login"), icon: picture!("icons", "startup") },
+    Page { name: "people", title: to_say("People"), icon: picture!("icons", "users") },
+    Page { name: "privacy", title: to_say("Privacy and security"), icon: picture!("icons", "security") },
     Page { name: "time", title: to_say("Date and time"), icon: picture!("icons", "clock") },
     Page { name: "language", title: to_say("Language and region"), icon: picture!("icons", "language") },
     Page { name: "storage", title: to_say("Storage"), icon: picture!("icons", "disk") },
@@ -46,7 +49,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 67] = [
+pub const THINGS: [Thing; 74] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -133,11 +136,18 @@ pub const THINGS: [Thing; 67] = [
     thing("", "time", to_say("Time zone"), ""),
     thing("", "startup", to_say("Programs at the login"), to_say("autostart")),
     thing("", "programs", to_say("Usual programs"), to_say("default apps")),
+    thing("", "programs", to_say("Kinds of files"), to_say("open with file types")),
+    thing("", "network", to_say("Hotspot"), to_say("share internet tethering")),
+    thing("", "printers", to_say("Add a printer"), to_say("print paper")),
+    thing("", "people", to_say("User account"), to_say("name password login")),
+    thing("", "people", to_say("Add a person"), to_say("new user account")),
+    thing("", "privacy", to_say("Firewall"), to_say("security network protection")),
+    thing("", "privacy", to_say("What the computer remembers"), to_say("history recent files clear")),
     thing("", "storage", to_say("Disks"), to_say("free space full")),
 ];
 
 pub fn called(name: &str) -> Option<&'static Page> {
-    static ALL: [Page; 18] = PAGES;
+    static ALL: [Page; 21] = PAGES;
     ALL.iter().find(|page| page.name == name)
 }
 

@@ -102,6 +102,8 @@ msgstr "يستخدم {program} الميكروفون"
 msgid "{program} uses the camera"
 msgstr "يستخدم {program} الكاميرا"
 
+# Workspaces
+
 msgid "Workspace {number}"
 msgstr "مساحة العمل {number}"
 
@@ -125,6 +127,8 @@ msgstr "إعادة التسمية"
 
 msgid "Save"
 msgstr "حفظ"
+
+# The panel
 
 #. Of a switch
 msgid "On"
@@ -166,6 +170,8 @@ msgstr "الشهر التالي"
 
 msgid "Previous month"
 msgstr "الشهر السابق"
+
+# Networks
 
 msgid "Network"
 msgstr "الشبكة"
@@ -311,6 +317,8 @@ msgstr "لم تعد هذه الشبكة قريبة."
 msgid "The password is wrong. Try again."
 msgstr "كلمة المرور غير صحيحة. حاول مرة أخرى."
 
+# Sound and brightness
+
 msgid "Volume"
 msgstr "مستوى الصوت"
 
@@ -337,6 +345,8 @@ msgstr "السطوع"
 
 msgid "Keyboard light"
 msgstr "إضاءة لوحة المفاتيح"
+
+# The battery and power
 
 msgid "Battery"
 msgstr "البطارية"
@@ -374,6 +384,8 @@ msgstr "حتى {time}."
 
 msgid "{minutes} min"
 msgstr "{minutes} د"
+
+# Leaving
 
 msgid "Lock"
 msgstr "قفل"
@@ -429,6 +441,8 @@ msgstr "إعادة التشغيل إلى إعدادات البرنامج الث�
 
 msgid "Restart into {system}"
 msgstr "إعادة التشغيل إلى {system}"
+
+# The settings
 
 msgid "Personal"
 msgstr "شخصي"
@@ -727,6 +741,8 @@ msgstr "ابحث عن إعداد"
 msgid "Nothing found"
 msgstr "لم يُعثر على شيء"
 
+# Dates and times
+
 #. The long date: Monday, 28 December 2026
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{weekday}، {day} {month} {year}"
@@ -847,6 +863,10 @@ msgstr "مارس"
 msgctxt "short"
 msgid "Apr"
 msgstr "أبريل"
+
+msgctxt "short"
+msgid "May"
+msgstr "مايو"
 
 msgctxt "short"
 msgid "Jun"
@@ -1937,3 +1957,24 @@ msgstr "التطبيقات الافتراضية"
 
 msgid "free space full"
 msgstr "مساحة حرة ممتلئ"
+
+msgid "open with file types"
+msgstr "فتح بواسطة أنواع الملفات"
+
+msgid "share internet tethering"
+msgstr "مشاركة الإنترنت"
+
+msgid "print paper"
+msgstr "طباعة ورق"
+
+msgid "name password login"
+msgstr "اسم كلمة المرور دخول"
+
+msgid "new user account"
+msgstr "مستخدم جديد حساب"
+
+msgid "security network protection"
+msgstr "أمان الشبكة حماية"
+
+msgid "history recent files clear"
+msgstr "السجل الملفات الأخيرة مسح"
