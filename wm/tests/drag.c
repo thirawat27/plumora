@@ -162,6 +162,23 @@ int main(int count, char *words[]) {
 	CHECK(seen.cancelled && !seen.dropped);
 	hand_move(program, 300, 360);
 	CHECK(program->pointed == green->surface);
+
+	// While a button is held, all belongs to the window where it went down, also far outside of it.
+	hand_move(program, 640, 360);
+	hand_press(program, true);
+	hand_move(program, 300, 360);
+	CHECK(program->pointed == red->surface && program->pointed_x == -240 && program->pointed_y == 100);
+	hand_move(program, 5, 5);
+	CHECK(program->pointed == red->surface && program->pointed_x == -535 && program->pointed_y == -255);
+	hand_press(program, false);
+	CHECK(program->pointed == NULL);
+	// But not when the window goes away meanwhile.
+	hand_move(program, 640, 360);
+	hand_press(program, true);
+	sheet_close(red);
+	hand_move(program, 300, 360);
+	CHECK(program->pointed == green->surface);
+	hand_press(program, false);
 	program_end(program);
 	return EXIT_SUCCESS;
 }

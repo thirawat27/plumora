@@ -36,14 +36,17 @@ static void *memory(size_t size) {
 
 // The seat
 
+static void on_pointer_motion(void *data, struct wl_pointer *pointer, uint32_t time, wl_fixed_t x, wl_fixed_t y) {
+	((struct program *)data)->pointed_x = wl_fixed_to_int(x);
+	((struct program *)data)->pointed_y = wl_fixed_to_int(y);
+}
 static void on_pointer_enter(void *data, struct wl_pointer *pointer, uint32_t serial, struct wl_surface *surface,
 		wl_fixed_t x, wl_fixed_t y) {
 	((struct program *)data)->pointed = surface;
+	on_pointer_motion(data, pointer, 0, x, y);
 }
 static void on_pointer_leave(void *data, struct wl_pointer *pointer, uint32_t serial, struct wl_surface *surface) {
 	((struct program *)data)->pointed = NULL;
-}
-static void on_pointer_motion(void *data, struct wl_pointer *pointer, uint32_t time, wl_fixed_t x, wl_fixed_t y) {
 }
 static void on_pointer_button(void *data, struct wl_pointer *pointer, uint32_t serial, uint32_t time, uint32_t button,
 		uint32_t state) {

@@ -37,6 +37,7 @@ struct pointer {
 	struct window *window; // that is moved or resized
 	double from_x, from_y; // where the pointer was then
 	struct wlr_box from; // where the window was then
+	double origin_x, origin_y; // of the surface that has the pointer
 
 	struct wl_listener motion;
 	struct wl_listener motion_absolute;
@@ -99,6 +100,14 @@ static void carry(struct pointer *pointer) {
 
 static void pass(struct pointer *pointer, uint32_t time) {
 	struct wlr_seat *seat = pointer->server->seat;
+	const struct wlr_seat_pointer_state *state = &seat->pointer_state;
+	// While a button is held, all belongs to the surface where it went down. Menus and what is dragged have ways of
+	// their own.
+	if (state->button_count > 0 && state->focused_surface != NULL && !wlr_seat_pointer_has_grab(seat)) {
+		wlr_seat_pointer_notify_motion(seat, time, pointer->cursor->x - pointer->origin_x,
+			pointer->cursor->y - pointer->origin_y);
+		return;
+	}
 	struct below below = look(pointer);
 	struct window *held = frame_held();
 	if (below.surface == NULL || held != NULL) {
@@ -108,6 +117,8 @@ static void pass(struct pointer *pointer, uint32_t time) {
 		return;
 	}
 	frame_point(NULL, 0, 0);
+	pointer->origin_x = pointer->cursor->x - below.x;
+	pointer->origin_y = pointer->cursor->y - below.y;
 	wlr_seat_pointer_notify_enter(seat, below.surface, below.x, below.y);
 	wlr_seat_pointer_notify_motion(seat, time, below.x, below.y);
 }
@@ -283,6 +294,9 @@ static void on_button(struct wl_listener *listener, void *data) {
 		return;
 	}
 	wlr_seat_pointer_notify_button(pointer->server->seat, event->time_msec, event->button, event->state);
+	if (event->state == WL_POINTER_BUTTON_STATE_RELEASED) {
+		pass(pointer, event->time_msec);
+	}
 }
 
 static void on_axis(struct wl_listener *listener, void *data) {

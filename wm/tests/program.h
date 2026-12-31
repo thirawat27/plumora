@@ -48,6 +48,7 @@ struct program {
 	bool wants_frames; // for the windows that it opens from now on
 
 	struct wl_surface *pointed; // the surface below the pointer
+	int pointed_x, pointed_y; // the place in it
 	struct wl_surface *typed; // the surface with the keyboard
 	uint32_t serial; // of the last button
 	struct ext_foreign_toplevel_handle_v1 *last_name;
