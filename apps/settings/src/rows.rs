@@ -208,7 +208,17 @@ pub fn one_of(ui: &mut Ui, here: &Here, name: &str, place: &mut usize, names: &[
 }
 
 pub fn one_of_said(ui: &mut Ui, name: &str, place: &mut usize, names: &[String]) -> bool {
-    ComboBox::new(name, place, names).width(COMBO).show(ui).changed
+    if *place < names.len() {
+        return ComboBox::new(name, place, names).width(COMBO).show(ui).changed;
+    }
+    // Nothing is chosen yet, and an empty field would look broken.
+    let all: Vec<&str> = ["—"].into_iter().chain(names.iter().map(String::as_str)).collect();
+    let mut chosen = 0;
+    let is_new = ComboBox::new(name, &mut chosen, &all).width(COMBO).show(ui).changed && chosen > 0;
+    if is_new {
+        *place = chosen - 1;
+    }
+    is_new
 }
 
 /// Says to what it was moved.
@@ -220,7 +230,7 @@ pub fn slider(ui: &mut Ui, name: &str, now: u32, least: u32, most: u32) -> Optio
 /// How much something is, beside what changes it. It does not move when there is another number.
 pub fn amount(ui: &mut Ui, text: &str) {
     let text = layout(ui, text, &TextStyle::new(13.5).max_lines(1), None);
-    let place = ui.allocate(vec2(text.size.x.max(46.0), text.size.y));
+    let place = ui.allocate(vec2(text.size.x.max(58.0), text.size.y));
     let ink = ui.surface.secondary();
     ui.painter().text(vec2(place.max.x - text.size.x, place.min.y), &text, ink);
 }

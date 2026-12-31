@@ -2,12 +2,12 @@
 
 use std::path::Path;
 
-use alovira::{ComboBox, Icon, ResponseExt, TextField, Ui, Widgets};
+use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
 use plumora_look::settings::{CAPS, DELAY, LAYOUTS, NUMBERS, Named, REPEAT};
 use plumora_look::words::to_say;
 
 use crate::here::{Here, Layouts};
-use crate::rows::{card, choice, number, row, switch};
+use crate::rows::{card, choice, number, one_of_said, row, switch};
 
 const LANGUAGES: &str = to_say("Languages of the keyboard");
 const ADD: &str = to_say("Add a language");
@@ -78,9 +78,9 @@ fn layouts(ui: &mut Ui, here: &mut Here) {
     if now.len() < 4 {
         let name = here.say(ADD);
         row(ui, here, &name, "", |ui, _| {
-            let names: Vec<&str> = known.iter().map(|(_, name)| name.as_str()).collect();
+            let names: Vec<String> = known.iter().map(|(_, name)| name.clone()).collect();
             let mut place = usize::MAX;
-            if ComboBox::new(name.as_str(), &mut place, &names).width(230.0).show(ui).changed
+            if one_of_said(ui, &name, &mut place, &names)
                 && let Some((id, _)) = known.get(place)
                 && !now.contains(id)
             {
