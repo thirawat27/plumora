@@ -180,6 +180,37 @@ static void put_away(struct program *program) {
 	sheet_close(green);
 }
 
+// A window goes together with its dialogs, whichever of them is put away.
+static void dialogs_go_along(struct program *program) {
+	struct sheet *green = window_open(program, 300, 200, GREEN, "Green"), *red = window_open(program, 400, 300, RED, "Red");
+	struct zwlr_foreign_toplevel_handle_v1 *of_window = program->last_handle;
+	struct sheet *blue = window_open(program, 200, 100, BLUE, "Dialog");
+	struct zwlr_foreign_toplevel_handle_v1 *of_dialog = program->last_handle;
+	xdg_toplevel_set_parent(blue->toplevel, red->toplevel);
+	wl_surface_commit(blue->surface);
+	program_settle(program);
+	struct zwlr_foreign_toplevel_handle_v1 *all[] = {of_window, of_dialog};
+	for (int at = 0; at < 2; at++) {
+		CHECK(blue->active);
+		zwlr_foreign_toplevel_handle_v1_set_minimized(all[at]);
+		program_settle(program);
+		CHECK(find(program, RED).width == 0 && find(program, BLUE).width == 0 && green->active);
+		zwlr_foreign_toplevel_handle_v1_activate(all[1], program->seat);
+		program_settle(program);
+		CHECK(find(program, RED).width == 400 && find(program, BLUE).width == 200);
+	}
+	// And to show the desktop.
+	for (int times = 0; times < 2; times++) {
+		keys_press(program, 64, KEY_D, 0);
+		program_settle(program);
+		CHECK((find(program, RED).width == 0) == (times == 0) && (find(program, BLUE).width == 0) == (times == 0));
+	}
+	CHECK(blue->active);
+	sheet_close(blue);
+	sheet_close(red);
+	sheet_close(green);
+}
+
 static void keyboard_of_layers(struct program *program) {
 	struct sheet *red = window_open(program, 400, 300, RED, "Red");
 	struct sheet *menu = layer_open(program, ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY, 0, 200, 200, 0, WHITE);
@@ -219,6 +250,7 @@ int main(int count, char *words[]) {
 	moved_and_resized(program);
 	filled(program);
 	put_away(program);
+	dialogs_go_along(program);
 	keyboard_of_layers(program);
 	// A program that ends without closing anything.
 	struct program *second = program_join(program);

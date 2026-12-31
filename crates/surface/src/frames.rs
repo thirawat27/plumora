@@ -42,6 +42,8 @@ pub struct Frame {
     pub active: bool,
     /// It fills the screen, but still has its title.
     pub filled: bool,
+    /// Somebody should look at it.
+    pub calls: bool,
     /// Of the title, in points.
     pub width: u32,
     /// How many pixels a point has.
@@ -61,6 +63,8 @@ pub struct Frame {
 pub struct FrameTab {
     pub title: String,
     pub program: String,
+    /// Somebody should look at it.
+    pub calls: bool,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -197,6 +201,7 @@ impl Dispatch<PlumoraFramesV1, ()> for State {
             program: String::new(),
             active: false,
             filled: false,
+            calls: false,
             width: 0,
             scale: 1.0,
             pointed: None,
@@ -228,6 +233,7 @@ impl Dispatch<PlumoraFrameV1, ()> for State {
             plumora_frame_v1::Event::Program { program } => frame.program = program,
             plumora_frame_v1::Event::State { state: WEnum::Value(flags) } => {
                 (frame.active, frame.filled) = (flags.contains(Flags::Active), flags.contains(Flags::Filled));
+                frame.calls = flags.contains(Flags::Calls);
             }
             plumora_frame_v1::Event::Width { width } => frame.width = u32::try_from(width).unwrap_or(0),
             plumora_frame_v1::Event::Scale { scale } => frame.scale = scale as f32 / 120.0,
@@ -235,7 +241,9 @@ impl Dispatch<PlumoraFrameV1, ()> for State {
                 frame.tabs.clear();
                 frame.own_tab = own.saturating_sub(1) as usize;
             }
-            plumora_frame_v1::Event::Tab { title, program } => frame.tabs.push(FrameTab { title, program }),
+            plumora_frame_v1::Event::Tab { title, program, calls } => {
+                frame.tabs.push(FrameTab { title, program, calls: calls != 0 });
+            }
             plumora_frame_v1::Event::Pointer { button, down, tab } => {
                 frame.pointed_tab = tab.checked_sub(1).map(|tab| tab as usize);
                 let button = match button {

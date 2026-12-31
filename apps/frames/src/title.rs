@@ -2,7 +2,7 @@
 
 use std::ops::Range;
 
-use alovira::{Color, Rect, TextStyle, Ui, rect, vec2};
+use alovira::{Color, Rect, TextStyle, Ui, Vec2, rect, vec2};
 use plumora_look::surface::{FrameButton, FrameStyle};
 use plumora_look::{Picture, TitleColors, show_picture, title_colors};
 
@@ -40,6 +40,7 @@ pub struct Title {
     pub picture: Picture,
     pub active: bool,
     pub filled: bool,
+    pub calls: bool,
     pub scale: f32,
     pub pointed: Option<(FrameButton, bool)>,
     pub lights: [f32; BUTTONS.len()],
@@ -50,6 +51,7 @@ pub struct Title {
 pub struct Tab {
     pub name: String,
     pub picture: Picture,
+    pub calls: bool,
 }
 
 /// A tab is never wider than this, and with more of them each one gets less.
@@ -64,6 +66,19 @@ const HOLD: u32 = 36;
 /// How wide so many tabs are together, on a title as wide as this.
 pub fn tabs_width(count: usize, width: u32) -> u32 {
     width.saturating_sub(PADDING + HOLD + RIGHT).min(TAB * u32::try_from(count).unwrap_or(u32::MAX))
+}
+
+/// Of the dot on the picture of a window that calls.
+const DOT: f32 = 8.0;
+
+/// The picture of a program. A dot says that somebody should look at its window.
+fn show_icon(ui: &mut Ui, middle: Vec2, size: f32, picture: Picture, calls: bool, colors: &TitleColors) {
+    let place = Rect::from_center_size(middle, vec2(size, size));
+    show_picture(ui, place, picture);
+    if calls {
+        let dot = Rect::from_center_size(vec2(place.max.x - 1.0, place.min.y + 1.0), vec2(DOT, DOT));
+        ui.painter().fill(dot, DOT / 2.0, colors.accent);
+    }
 }
 
 pub fn style(dark: bool) -> FrameStyle {
@@ -127,11 +142,11 @@ impl Title {
             // A narrow one has only its picture, in its middle.
             let narrow = place.width() < 3.0 * TAB_PADDING + 2.0 * TAB_ICON;
             let icon = if narrow { place.center().x } else { left + TAB_ICON / 2.0 };
-            show_picture(ui, Rect::from_center_size(vec2(icon, middle), vec2(TAB_ICON, TAB_ICON)), tab.picture);
+            show_icon(ui, vec2(icon, middle), TAB_ICON, tab.picture, tab.calls, &colors);
             left += TAB_ICON + TAB_PADDING - 2.0;
             if !narrow {
                 let name = ui.layout_text(&tab.name, &NAME, Some(place.max.x - TAB_PADDING - left));
-                let color = if own && self.active { colors.text } else { colors.quiet };
+                let color = if own && self.active || tab.calls { colors.text } else { colors.quiet };
                 ui.painter().text(vec2(left, (middle - name.size.y / 2.0).round()), &name, color);
             }
         }
@@ -139,11 +154,11 @@ impl Title {
 
     pub fn show(&self, ui: &mut Ui, dark: bool) {
         let colors = title_colors(dark);
-        let color = if self.active { colors.text } else { colors.quiet };
+        let color = if self.active || self.calls { colors.text } else { colors.quiet };
         let middle = HEIGHT as f32 / 2.0;
         if self.tabs.is_empty() {
             let icon = vec2((PADDING + BUTTON / 2) as f32, middle);
-            show_picture(ui, Rect::from_center_size(icon, vec2(ICON, ICON)), self.picture);
+            show_icon(ui, icon, ICON, self.picture, self.calls, &colors);
             let name = ui.layout_text(&self.name, &NAME, Some(self.name_width as f32));
             ui.painter().text(vec2(LEFT as f32, (middle - name.size.y / 2.0).round()), &name, color);
         } else {
@@ -214,6 +229,7 @@ mod tests {
             picture: picture_of(""),
             active: true,
             filled: false,
+            calls: false,
             scale: 1.0,
             pointed: None,
             lights: [0.0; 3],
@@ -222,7 +238,7 @@ mod tests {
 
     #[test]
     fn tabs_share_the_room() {
-        let tab = Tab { name: "name".to_string(), picture: picture_of("") };
+        let tab = Tab { name: "name".to_string(), picture: picture_of(""), calls: false };
         let title = Title { name_width: 100, tabs: vec![tab; 3], ..title() };
         assert_eq!(title.tab_places(), [PADDING..41, 41..74, 74..PADDING + 100]);
         assert_eq!((tabs_width(2, 1000), tabs_width(9, 1000), tabs_width(2, 50)), (440, 852, 0));

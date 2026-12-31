@@ -41,7 +41,7 @@ impl Shown {
             title::tabs_width(frame.tabs.len(), frame.width)
         };
         let picture_of = crate::programs::picture_of;
-        let tab = |tab: &FrameTab| Tab { name: tab.title.clone(), picture: picture_of(&tab.program) };
+        let tab = |tab: &FrameTab| Tab { name: tab.title.clone(), picture: picture_of(&tab.program), calls: tab.calls };
         let title = Title {
             name: frame.title.clone(),
             name_width,
@@ -51,6 +51,7 @@ impl Shown {
             picture: picture_of(&frame.program),
             active: frame.active,
             filled: frame.filled,
+            calls: frame.calls,
             scale: frame.scale,
             pointed: frame.pointed,
             lights: self.lights,

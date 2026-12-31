@@ -25,6 +25,7 @@ static void give_keyboard(struct server *server, struct wlr_surface *surface) {
 static void set_active(struct window *window, bool active) {
 	if (window->active != active) {
 		window->active = active;
+		window->calls = window->calls && !active;
 		window_tell(window);
 	}
 }
@@ -33,8 +34,16 @@ static bool is_there(const struct space *space) {
 	return space != NULL && space->screen->space == space;
 }
 
+// Itself, or a window that it is a dialog of.
+static bool is_minimized(const struct window *window) {
+	while (window != NULL && !window->minimized) {
+		window = window->parent;
+	}
+	return window != NULL;
+}
+
 static void look(struct window *window) {
-	const bool seen = window->shown && !window->minimized && is_there(window->space);
+	const bool seen = window->shown && !is_minimized(window) && is_there(window->space);
 	if (window->seen != seen) {
 		window->seen = seen;
 		wlr_scene_node_set_enabled(&window->tree->node, window_is_drawn(window));
@@ -77,12 +86,12 @@ void desk_arrange(struct server *server) {
 
 static void raise(struct window *window) {
 	desk_arrange(window->server);
-	wlr_scene_node_raise_to_top(&window->tree->node);
-	// Its dialogs stay in front of it.
-	struct window *other;
+	// Its dialogs stay in front of it, and it comes along with them.
+	struct window *root = window_root(window), *other;
+	wlr_scene_node_raise_to_top(&root->tree->node);
 	wl_list_for_each_reverse(other, &window->server->windows, link) {
-		if (other->parent == window) {
-			wlr_scene_node_reparent(&other->tree->node, window->tree->node.parent);
+		if (other != root && window_root(other) == root) {
+			wlr_scene_node_reparent(&other->tree->node, root->tree->node.parent);
 			wlr_scene_node_raise_to_top(&other->tree->node);
 		}
 	}
@@ -180,17 +189,30 @@ void desk_remove(struct window *window) {
 	}
 }
 
-void desk_minimize(struct window *window, bool minimized) {
-	if (!window->shown || window->minimized == minimized) {
+static void minimize(struct window *window, bool minimized) {
+	struct server *server = window->server;
+	struct window *root = window_root(window), *other;
+	if (!window->shown || root->minimized == minimized) {
 		return;
 	}
-	window->minimized = minimized;
-	window->put_away = false;
-	look(window);
-	window_tell(window);
-	if (minimized && window->server->active == window) {
-		desk_use_next(window->server);
+	root->minimized = minimized;
+	wl_list_for_each(other, &server->windows, link) {
+		if (window_root(other) == root) {
+			look(other);
+		}
 	}
+	window_tell(root);
+	if (minimized && server->active != NULL && window_root(server->active) == root) {
+		desk_use_next(server);
+	}
+}
+
+void desk_minimize(struct window *window, bool minimized) {
+	struct window *root = window_root(window), *other;
+	wl_list_for_each(other, &window->server->windows, link) {
+		other->put_away = other->put_away && window_root(other) != root;
+	}
+	minimize(window, minimized);
 }
 
 void desk_wait(struct window *window, bool waits) {
@@ -223,16 +245,20 @@ void desk_clear(struct server *server) {
 	wl_list_for_each(window, &server->windows, link) {
 		any = any || window->seen;
 	}
+	wl_list_for_each(window, &server->windows, link) {
+		// Those that are away already come back together with these.
+		window->put_away = window->put_away || window->seen;
+	}
 	if (any) {
 		desk_use(server, NULL);
 	}
 	// From the back to the front, so that the one that was used last is used again.
 	wl_list_for_each_reverse(window, &server->windows, link) {
-		if (any && window->seen) {
-			desk_minimize(window, true);
-			window->put_away = true;
+		if (any && window->put_away) {
+			minimize(window, true);
 		} else if (!any && window->put_away && is_there(window->space)) {
-			desk_minimize(window, false);
+			window->put_away = false;
+			minimize(window, false);
 			first = window;
 		}
 	}

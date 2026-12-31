@@ -89,6 +89,13 @@ void window_tell(struct window *window) {
 	wl_signal_emit_mutable(&window->events.change, window);
 }
 
+struct window *window_root(struct window *window) {
+	while (window->parent != NULL) {
+		window = window->parent;
+	}
+	return window;
+}
+
 bool window_fills(const struct window *window) {
 	return window->maximized || window->fullscreen || window->tile.on || window->side != 0;
 }

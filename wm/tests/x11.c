@@ -4,8 +4,8 @@
 #include <time.h>
 #include <xcb/xcb.h>
 
-#include "plumora-shell-v1-client.h"
 #include "program.h"
+#include "told.h"
 
 #define RED 0xffff0000
 #define GREEN 0xff00ff00
@@ -155,13 +155,30 @@ int main(int count, char *words[]) {
 
 	// Once windows have titles, a program that wants to be in the corner of the screen gets one that can be reached.
 	const uint32_t corner[] = {0, 0};
-	struct plumora_frames_v1 *titles =
-		wl_registry_bind(program->registry, program->titles_name, &plumora_frames_v1_interface, 1);
-	plumora_frames_v1_set_style(titles, 36, 0x00ffff, 0xff00ff);
-	program_settle(program);
+	xcb_change_property(x, XCB_PROP_MODE_REPLACE, red, XCB_ATOM_WM_NAME, XCB_ATOM_STRING, 8, 3, "Red");
+	told_start(program);
 	xcb_configure_window(x, red, XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_Y, corner);
 	xcb_flush(x);
 	UNTIL(is_seen(program, RED, 0, 37, 500, 320));
+
+	// It calls in both ways, and somebody looks at it.
+	const uint32_t urgent[9] = {256}, calm[9] = {0};
+	for (int way = 0; way < 2; way++) {
+		keys_alt(program, KEY_TAB);
+		UNTIL(blue->active && !has_keyboard(red) && !told_calls("Red"));
+		if (way == 0) {
+			ask_state(red, 1, "_NET_WM_STATE_DEMANDS_ATTENTION", NULL);
+		} else {
+			xcb_change_property(x, XCB_PROP_MODE_REPLACE, red, XCB_ATOM_WM_HINTS, XCB_ATOM_WM_HINTS, 32, 9, urgent);
+			xcb_flush(x);
+		}
+		UNTIL((program_settle(program), told_calls("Red")));
+		CHECK(blue->active && !has_keyboard(red));
+		keys_alt(program, KEY_TAB);
+		UNTIL(has_keyboard(red) && (program_settle(program), !told_calls("Red")));
+	}
+	xcb_change_property(x, XCB_PROP_MODE_REPLACE, red, XCB_ATOM_WM_HINTS, XCB_ATOM_WM_HINTS, 32, 9, calm);
+	keys_alt(program, KEY_TAB);
 
 	// All its windows go with a program that ends.
 	open_window(0, 0, 100, 100, GREEN, true);

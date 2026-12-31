@@ -19,6 +19,7 @@
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
 #include "wlr-virtual-pointer-unstable-v1-client.h"
+#include "xdg-activation-v1-client.h"
 #include "xdg-decoration-unstable-v1-client.h"
 #include "xdg-shell-client.h"
 
@@ -148,6 +149,7 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&ext_foreign_toplevel_image_capture_source_manager_v1_interface, (void **)&program->pictures, 1},
 		{&ext_image_copy_capture_manager_v1_interface, (void **)&program->cameras, 1},
 		{&zxdg_decoration_manager_v1_interface, (void **)&program->frames, 1},
+		{&xdg_activation_v1_interface, (void **)&program->activation, 1},
 		{&ext_background_effect_manager_v1_interface, (void **)&program->effects, 1},
 		{&ext_foreign_toplevel_list_v1_interface, (void **)&program->names, 1},
 		{&zwlr_foreign_toplevel_manager_v1_interface, (void **)&program->handles, 3},

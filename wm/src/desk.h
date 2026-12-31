@@ -21,6 +21,7 @@ void desk_use_next(struct server *server);
 // A layer keeps the keyboard for itself, or with NULL gives it back.
 void desk_hold_keyboard(struct server *server, struct wlr_surface *holder);
 
+// A window and its dialogs are put away together, and come back together.
 void desk_minimize(struct window *window, bool minimized);
 // It has no room on the screen while its workspace is seen, or has room again.
 void desk_wait(struct window *window, bool waits);

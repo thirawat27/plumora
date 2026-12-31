@@ -75,9 +75,10 @@ struct window {
 
 	bool shown;
 	bool active;
+	bool calls; // somebody should look at it: see attention.h
 	bool maximized;
 	bool fullscreen;
-	bool minimized;
+	bool minimized; // and with it all of its dialogs
 	bool seen; // not minimized, and on a workspace that its screen shows
 	bool carried; // by the pointer, also to another workspace
 	bool on_top; // in front of all windows that are not
@@ -110,6 +111,8 @@ void window_move(struct window *window, int x, int y);
 void window_answered(struct window *window, int width, int height, uint32_t number);
 
 void window_tell(struct window *window);
+// The one that it is a dialog of, or of whose dialog, or itself.
+struct window *window_root(struct window *window);
 // Whether the screen says where it is, and not the window itself.
 bool window_fills(const struct window *window);
 // Whether its workspace is seen, and it as well.

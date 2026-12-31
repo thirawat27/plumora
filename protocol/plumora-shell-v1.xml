@@ -64,6 +64,7 @@
     <enum name="state" bitfield="true">
       <entry name="active" value="1" summary="the window has the keyboard"/>
       <entry name="filled" value="2" summary="the window fills the screen"/>
+      <entry name="calls" value="4" summary="somebody should look at the window"/>
     </enum>
 
     <request name="destroy" type="destructor">
@@ -122,6 +123,7 @@
     <event name="tab">
       <arg name="title" type="string"/>
       <arg name="program" type="string"/>
+      <arg name="calls" type="uint" summary="1 while somebody should look at this window"/>
     </event>
 
     <event name="state">

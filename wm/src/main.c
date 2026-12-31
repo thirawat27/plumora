@@ -19,6 +19,7 @@
 #include <wlr/util/log.h>
 
 #include "arrange.h"
+#include "attention.h"
 #include "background.h"
 #include "effects.h"
 #include "keyboard.h"
@@ -180,6 +181,7 @@ static bool start(struct server *server) {
 	xdg_start(server);
 	wishes_start(server);
 	x11_start(server);
+	attention_start(server);
 	list_start(server);
 	spaces_start(server);
 	arrange_start(server);
@@ -233,6 +235,7 @@ static void finish(struct server *server) {
 	arrange_finish(server);
 	spaces_finish(server);
 	list_finish(server);
+	attention_finish(server);
 	wishes_finish(server);
 	xdg_finish(server);
 	layers_finish(server);

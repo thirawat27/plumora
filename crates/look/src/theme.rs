@@ -39,10 +39,18 @@ pub struct TitleColors {
     pub text: Color,
     /// The text of a window that is not used now.
     pub quiet: Color,
+    /// For what somebody should look at.
+    pub accent: Color,
 }
 
 pub fn title_colors(dark: bool) -> TitleColors {
     let [ground, line, text, quiet] =
         if dark { [0x42434E, 0x565866, 0xF7F7FA, 0xC3C5D0] } else { [0xF0F0F3, 0xDCDCE3, 0x26272C, 0x6B6E78] };
-    TitleColors { ground: Color::hex(ground), line: Color::hex(line), text: Color::hex(text), quiet: Color::hex(quiet) }
+    TitleColors {
+        ground: Color::hex(ground),
+        line: Color::hex(line),
+        text: Color::hex(text),
+        quiet: Color::hex(quiet),
+        accent: ACCENT[usize::from(dark)],
+    }
 }

@@ -52,6 +52,7 @@ endforeach
 sources = files(
 	'src/across.c',
 	'src/arrange.c',
+	'src/attention.c',
 	'src/away.c',
 	'src/background.c',
 	'src/card.c',
@@ -114,6 +115,7 @@ protocols = {
 	'ext-workspace-v1': wayland_protocols / 'staging/ext-workspace/ext-workspace-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
+	'xdg-activation-v1': wayland_protocols / 'staging/xdg-activation/xdg-activation-v1.xml',
 	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
 	'virtual-keyboard-unstable-v1': files('../protocol/virtual-keyboard-unstable-v1.xml'),
 	'wlr-foreign-toplevel-management-unstable-v1': files('../protocol/wlr-foreign-toplevel-management-unstable-v1.xml'),
@@ -138,12 +140,13 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'trust', 'windows', 'x11']
+foreach name : ['attention', 'drag', 'effects', 'long', 'screens', 'setup', 'snap', 'spaces', 'stage', 'tabs', 'tile', 'titles', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',
 		'tests/camera.c',
 		'tests/program.c',
+		'tests/told.c',
 		test_code,
 		dependencies: [wayland_client, xkbcommon, math, dependency('xcb')],
 	)

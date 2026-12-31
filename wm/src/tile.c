@@ -38,18 +38,11 @@ static bool takes_room(const struct window *window, const struct space *space) {
 	return window->space == space && !window->minimized && !window->covered && can_be_arranged(window);
 }
 
-static const struct window *root_of(const struct window *window) {
-	while (window->parent != NULL) {
-		window = window->parent;
-	}
-	return window;
-}
-
 // The one that was used last, itself or its dialog. It is seen in any case.
 static const struct window *used_on(const struct space *space, const struct window *except) {
-	const struct window *window;
+	struct window *window;
 	wl_list_for_each(window, &parts.server->windows, link) {
-		const struct window *root = root_of(window);
+		const struct window *root = window_root(window);
 		if (root != except && takes_room(root, space)) {
 			return root;
 		}
@@ -204,7 +197,7 @@ static void arrange_all(void *data) {
 	free(windows);
 	wl_list_for_each(window, &parts.server->tiles, tile.link) {
 		if (window->parent != NULL) {
-			desk_wait(window, root_of(window)->tile.waits || root_of(window)->covered);
+			desk_wait(window, window_root(window)->tile.waits || window_root(window)->covered);
 		}
 	}
 }

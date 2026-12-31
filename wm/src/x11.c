@@ -8,6 +8,7 @@
 #include <wlr/xwayland/shell.h>
 #include <wlr/xwayland/xwayland.h>
 
+#include "attention.h"
 #include "desk.h"
 #include "frame.h"
 #include "pointer.h"
@@ -38,6 +39,8 @@ struct x11_window {
 	struct wl_listener request_fullscreen;
 	struct wl_listener request_minimize;
 	struct wl_listener request_activate;
+	struct wl_listener request_attention;
+	struct wl_listener set_hints;
 	struct wl_listener request_close;
 	struct wl_listener set_geometry;
 	struct wl_listener set_override_redirect;
@@ -100,6 +103,7 @@ static uint32_t tell(struct window *window) {
 	wlr_xwayland_surface_set_fullscreen(surface, window->fullscreen);
 	wlr_xwayland_surface_activate(surface, window->active);
 	if (window->active) {
+		wlr_xwayland_surface_set_demands_attention(surface, false);
 		// Xwayland itself looks for the window below the pointer.
 		wlr_xwayland_surface_restack(surface, NULL, XCB_STACK_MODE_ABOVE);
 	}
@@ -282,6 +286,18 @@ static void on_request_activate(struct wl_listener *listener, void *data) {
 	}
 }
 
+// There are two ways to call: an older one, and that of today.
+static void on_request_attention(struct wl_listener *listener, void *data) {
+	struct x11_window *own = wl_container_of(listener, own, request_attention);
+	attention_call(&own->window, own->surface->demands_attention);
+}
+
+static void on_set_hints(struct wl_listener *listener, void *data) {
+	struct x11_window *own = wl_container_of(listener, own, set_hints);
+	const xcb_icccm_wm_hints_t *hints = own->surface->hints;
+	attention_call(&own->window, hints != NULL && (hints->flags & XCB_ICCCM_WM_HINT_X_URGENCY) != 0);
+}
+
 static void on_request_close(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, request_close);
 	wlr_xwayland_surface_close(own->surface);
@@ -329,7 +345,8 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, destroy);
 	struct wl_listener *all[] = {&own->associate, &own->dissociate, &own->destroy, &own->placed,
 		&own->request_configure, &own->request_move, &own->request_resize, &own->request_maximize,
-		&own->request_fullscreen, &own->request_minimize, &own->request_activate, &own->request_close,
+		&own->request_fullscreen, &own->request_minimize, &own->request_activate, &own->request_attention,
+		&own->set_hints, &own->request_close,
 		&own->set_geometry, &own->set_override_redirect, &own->set_decorations, &own->set_parent, &own->set_title,
 		&own->set_class};
 	for (size_t i = 0; i < sizeof(all) / sizeof(all[0]); i++) {
@@ -363,6 +380,8 @@ static void on_new_surface(struct wl_listener *listener, void *data) {
 	listen(&surface->events.request_fullscreen, &own->request_fullscreen, on_request_fullscreen);
 	listen(&surface->events.request_minimize, &own->request_minimize, on_request_minimize);
 	listen(&surface->events.request_activate, &own->request_activate, on_request_activate);
+	listen(&surface->events.request_demands_attention, &own->request_attention, on_request_attention);
+	listen(&surface->events.set_hints, &own->set_hints, on_set_hints);
 	listen(&surface->events.request_close, &own->request_close, on_request_close);
 	listen(&surface->events.set_geometry, &own->set_geometry, on_set_geometry);
 	listen(&surface->events.set_override_redirect, &own->set_override_redirect, on_set_override_redirect);

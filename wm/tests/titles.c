@@ -36,6 +36,7 @@ struct told { // about a window
 	uint32_t state, scale, button, down, tab;
 	uint32_t tabs, own; // how many tabs, and which one is this
 	uint32_t named; // of them
+	uint32_t calling; // the number of the last one that calls
 	char names[4][64];
 	int width;
 	unsigned done;
@@ -76,12 +77,15 @@ static void on_tabs(void *data, struct plumora_frame_v1 *frame, uint32_t tabs, u
 	told->tabs = tabs;
 	told->own = own;
 	told->named = 0;
+	told->calling = 0;
 }
-static void on_tab(void *data, struct plumora_frame_v1 *frame, const char *title, const char *program) {
+static void on_tab(void *data, struct plumora_frame_v1 *frame, const char *title, const char *program,
+		uint32_t calls) {
 	struct told *told = data;
 	CHECK(told->named < 4);
 	told->tab_length = strlen(title);
 	snprintf(told->names[told->named++], 64, "%s", title);
+	told->calling = calls != 0 ? told->named : told->calling;
 }
 static void on_done(void *data, struct plumora_frame_v1 *frame) {
 	((struct told *)data)->done++;

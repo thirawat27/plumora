@@ -174,7 +174,7 @@ static void write_tabs(FILE *file, const struct window *window) {
 		const char *name = other->kind->title(other), *program = other->kind->program(other);
 		name = name != NULL ? name : "";
 		program = program != NULL ? program : "";
-		fprintf(file, "\n%.*s\n%.*s", length_of(name), name, length_of(program), program);
+		fprintf(file, "\n%d%.*s\n%.*s", other->calls, length_of(name), name, length_of(program), program);
 	}
 }
 
@@ -198,7 +198,8 @@ static bool tell_tabs(struct title *title) {
 	for (int number = 0; (other = tabs_window(window, number)) != NULL; number++) {
 		keep(&name, other->kind->title(other));
 		keep(&program, other->kind->program(other));
-		plumora_frame_v1_send_tab(title->resource, name != NULL ? name : "", program != NULL ? program : "");
+		plumora_frame_v1_send_tab(title->resource, name != NULL ? name : "", program != NULL ? program : "",
+			other->calls ? 1 : 0);
 	}
 	free(name);
 	free(program);
@@ -222,7 +223,7 @@ static void tell(struct title *title) {
 	}
 	news = tell_tabs(title) || news;
 	uint32_t state = (window->active ? PLUMORA_FRAME_V1_STATE_ACTIVE : 0) |
-		(window->maximized ? PLUMORA_FRAME_V1_STATE_FILLED : 0);
+		(window->maximized ? PLUMORA_FRAME_V1_STATE_FILLED : 0) | (window->calls ? PLUMORA_FRAME_V1_STATE_CALLS : 0);
 	if (state != title->told_state) {
 		plumora_frame_v1_send_state(resource, title->told_state = state);
 		news = true;
