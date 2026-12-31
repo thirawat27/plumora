@@ -68,6 +68,10 @@ fedora | suse)
         find usr ! -type d -printf '"/%p"\n'
         # A folder that is not here stays behind, empty, when the package is removed.
         find usr/lib/plumora usr/share/doc/plumora usr/share/icons/Plumora -type d -printf '%%dir "/%p"\n'
+        # Others need it too, but not every system has a package for it.
+        echo '%dir "/usr/share/wayland-sessions"'
+        # openSUSE makes it by itself for all icons.
+        echo '%ghost "/usr/share/icons/Plumora/icon-theme.cache"'
     }) > "$work/files"
     # The libraries that it brings are for nobody else.
     private=$(find "$root/usr/lib/plumora/lib" -name '*.so*' -printf '%f\n' | sed 's/\.so.*//' | sort -u | paste -sd'|')

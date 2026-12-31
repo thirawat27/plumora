@@ -53,7 +53,9 @@ done
 . /etc/os-release
 step "install on $PRETTY_NAME"
 package=$(ls $given/plumora*.deb $given/plumora*.rpm $given/plumora*.pkg.tar.zst 2> /dev/null)
-before=$(find /usr /etc -xdev | sort)
+# What is there. systemd itself writes beside its keys, under another name first, whenever it likes.
+files() { find /usr /etc -xdev ! -path '/etc/systemd/.import-pubring.*' | sort; }
+before=$(files)
 case $package in
 *.deb) dpkg --install "$package" ;;
 # rpm 6 takes no package without a signature. Only a release has one.
@@ -295,7 +297,7 @@ case $package in
 *.rpm) rpm --erase plumora ;;
 *) pacman --remove --noconfirm plumora ;;
 esac > /tmp/remove.log 2>&1 || { cat /tmp/remove.log; fail "the package does not go"; }
-after=$(find /usr /etc -xdev | sort)
+after=$(files)
 [ "$before" = "$after" ] || {
     # Not every distribution has diff. What is gone stands at the left, what is new further right.
     echo "$before" > /tmp/before; echo "$after" > /tmp/after; comm -3 /tmp/before /tmp/after
