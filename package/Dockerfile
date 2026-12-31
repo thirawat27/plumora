@@ -20,6 +20,9 @@ WORKDIR /work
 FROM build AS rust
 RUN sh /package/system.sh install test
 ARG RUST
+# Alpine: programs for musl are static if nothing else is said, and those cannot load the driver of the screen.
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=cc \
+    CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS=-Ctarget-feature=-crt-static
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 RUN curl --fail --silent --show-error --location https://sh.rustup.rs | \
     sh -s -- -y --profile minimal --component clippy --default-toolchain "$RUST"

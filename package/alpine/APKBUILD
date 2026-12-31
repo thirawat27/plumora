@@ -1,0 +1,20 @@
+# The files are ready: package/make.sh says where they lie.
+pkgname=plumora
+pkgver=$PLUMORA_VERSION
+pkgrel=0
+pkgdesc="The Plumora desktop"
+url="https://github.com/thirawat27/plumora"
+arch="x86_64"
+license="GPL-3.0-only AND Apache-2.0"
+# abuild finds the libraries by itself. The programs look for that of Wayland and the loader of Vulkan when they run.
+depends="dbus font-noto mesa-dri-gallium mesa-vulkan-swrast polkit vulkan-loader wayland-libs-client xkeyboard-config
+	xwayland"
+options="!check !strip"
+# The libraries that it brings are for nobody else.
+ldpath="/usr/lib/plumora/lib"
+sonameprefix="plumora:"
+
+package() {
+	mkdir -p "$pkgdir"
+	cp -r "$PLUMORA_ROOT/." "$pkgdir/"
+}

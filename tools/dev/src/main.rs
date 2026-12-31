@@ -27,8 +27,8 @@ cargo plumora <command>
   machine <distribution>...   makes the packages and uses each one in a virtual machine
 
 The distributions are debian, ubuntu, fedora, arch and opensuse, or all. There is also any: an archive with an installer for
-every other distribution with glibc, which `machine` uses in containers of some of them. Everything but check and news
-needs Docker, and machine needs QEMU: on Windows that of WSL.";
+every other distribution with glibc, which `machine` uses in containers of some of them. And alpine, whose package it
+uses in a container too. Everything but check and news needs Docker, and machine needs QEMU: on Windows that of WSL.";
 
 fn main() -> ExitCode {
     let words: Vec<String> = std::env::args().skip(1).collect();
@@ -54,13 +54,13 @@ fn run(words: &[&str]) -> Result<(), String> {
         ["test"] => containers::test(&root, distributions::ALL[0]),
         ["test", name] => containers::test(&root, Distribution::called(name)?),
         ["package", names @ ..] if !names.is_empty() => {
-            let programs = containers::programs(&root)?;
-            each(names, |distribution| package::make(&root, &programs, distribution).map(|_| ()))
+            programs(&root, names)?;
+            each(names, |distribution| package::make(&root, distribution).map(|_| ()))
         }
         ["machine", names @ ..] if !names.is_empty() => {
-            let programs = containers::programs(&root)?;
+            programs(&root, names)?;
             each(names, |distribution| {
-                let package = package::make(&root, &programs, distribution)?;
+                let package = package::make(&root, distribution)?;
                 machine::tries(&root, distribution, &package)
             })
         }
@@ -70,6 +70,17 @@ fn run(words: &[&str]) -> Result<(), String> {
         }
         _ => Err(HELP.to_string()),
     }
+}
+
+/// Builds what these distributions share, once.
+fn programs(root: &Path, names: &[&str]) -> Result<(), String> {
+    let mut bases: Vec<Distribution> = Vec::new();
+    for distribution in distributions::called(names)? {
+        if !bases.contains(&distribution.base()) {
+            bases.push(distribution.base());
+        }
+    }
+    bases.into_iter().try_for_each(|base| containers::programs(root, base))
 }
 
 /// Goes on with the others when one fails, and says at the end which ones did.

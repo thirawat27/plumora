@@ -10,6 +10,9 @@ pub struct Distribution {
 /// package is an archive for every distribution with glibc.
 pub const ANY: Distribution = Distribution { name: "any", image: "almalinux:9" };
 
+/// Has another C library than all others, so the programs in Rust are built there once more.
+pub const ALPINE: Distribution = Distribution { name: "alpine", image: "alpine:3.25" };
+
 /// Where the archive is tried: old and new, with and without systemd.
 pub const OTHERS: [&str; 5] = [
     "almalinux:9",
@@ -29,9 +32,14 @@ pub const ALL: [Distribution; 5] = [
 ];
 
 impl Distribution {
+    /// Where the programs in Rust are built for this one.
+    pub fn base(self) -> Self {
+        if self == ALPINE { ALPINE } else { ANY }
+    }
+
     pub fn called(name: &str) -> Result<Self, String> {
         ALL.into_iter()
-            .chain([ANY])
+            .chain([ANY, ALPINE])
             .find(|it| it.name == name)
             .ok_or_else(|| format!("there is no distribution called {name}"))
     }
@@ -43,13 +51,15 @@ pub fn called(names: &[&str]) -> Result<Vec<Distribution>, String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{ALL, ANY, called};
+    use super::{ALL, ALPINE, ANY, called};
 
     #[test]
     fn names_are_known_or_refused() {
         assert_eq!(called(&["all"]).unwrap(), ALL);
         assert_eq!(called(&["arch", "debian"]).unwrap(), [ALL[3], ALL[0]]);
         assert_eq!(called(&["any"]).unwrap(), [ANY]);
+        assert_eq!(called(&["alpine"]).unwrap(), [ALPINE]);
+        assert_eq!([ALL[3], ANY, ALPINE].map(|it| it.base()), [ANY, ANY, ALPINE]);
         assert!(called(&["debian", "windows"]).is_err());
     }
 }

@@ -3,8 +3,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use crate::containers::{image, inside, made};
-use crate::distributions::{ANY, Distribution};
+use crate::containers::{folder_of_programs, image, inside, made};
+use crate::distributions::{ALPINE, ANY, Distribution};
 use crate::steps::{empty, output, run};
 
 /// What `make` leaves behind.
@@ -18,19 +18,20 @@ pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
-pub fn make(root: &Path, programs: &Path, distribution: Distribution) -> Result<Package, String> {
+/// The programs have to be there already.
+pub fn make(root: &Path, distribution: Distribution) -> Result<Package, String> {
     println!("{}: making the package", distribution.name);
     let image = image(root, distribution, "build")?;
     let folder = made(root).join(distribution.name);
     empty(&folder)?;
     run(inside(root)
-        .args(["--volume", &format!("{}:/programs:ro", programs.display())])
+        .args(["--volume", &format!("{}:/programs:ro", folder_of_programs(root, distribution).display())])
         .args(["--volume", &format!("{}:/out", folder.display())])
         .args([&image, "sh", "/work/package/make.sh", version(), "/programs", "/out"]))?;
     let file = only_file(&folder)?;
     println!("{}: {}", distribution.name, file.display());
     // Only a machine without a network has to know what else is needed.
-    if distribution == ANY {
+    if distribution == ANY || distribution == ALPINE {
         return Ok(Package { folder, file });
     }
     let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();

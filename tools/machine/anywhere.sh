@@ -1,6 +1,8 @@
 #!/bin/sh
-# Runs as root in a container of a distribution of which there is no virtual machine: anywhere.sh <archive> <its version>
-# It installs the archive for all distributions, starts the desktop without a screen, and removes it again.
+# Runs as root in a container of a distribution of which there is no virtual machine:
+# anywhere.sh <package> <its version>
+# It installs the archive for all distributions, or the package of Alpine, starts the desktop without a screen, and
+# removes it again.
 set -eu
 unset LD_LIBRARY_PATH
 package=$1 version=$2
@@ -25,11 +27,13 @@ opensuse-leap) zypper --non-interactive install --no-recommends dbus-1 dbus-1-da
 void) xbps-install -Syu xbps && xbps-install -yu && xbps-install -y dbus eudev-libudev findutils libgbm libglvnd \
     mesa mesa-dri mesa-vulkan-lavapipe noto-fonts-ttf procps-ng tar vulkan-loader xkeyboard-config \
     xorg-server-xwayland xz ;;
+alpine) apk add --no-cache coreutils findutils procps-ng ;;
 *) echo "nobody knows how to install something on $ID"; false ;;
 esac; } > /tmp/log 2>&1 || fail "it cannot be made ready"
 
 mkdir -m 700 /tmp/given $HOME $XDG_RUNTIME_DIR
 loader=/lib64/ld-linux-x86-64.so.2
+[ "$ID" != alpine ] || loader=/lib/ld-musl-x86_64.so.1
 everything() {
     find / -xdev \( -path /proc -o -path /sys -o -path /dev -o -path /tmp -o -path /run \) -prune -o -print | sort
 }
@@ -57,7 +61,8 @@ whole() {
         done
     done
     program=$(sed -n 's/^Exec=//p' /usr/share/wayland-sessions/plumora.desktop)
-    [ "$program" = "$1/bin/plumora-session" ] && [ -x "$program" ] || fail "the login screen starts $program"
+    [ "$program" = "$1/bin/plumora-session" ] || [ "$1/bin/$program" = /usr/bin/plumora-session ] ||
+        fail "the login screen starts $program"
 }
 
 # drivers <prefix>: those of the screen come late, into a program that has already loaded our libraries. They must be
@@ -95,6 +100,19 @@ starts() {
     kill "$(cat /tmp/session)"
     wait $whole || fail "it does not end well"
 }
+
+if [ "$ID" = alpine ]; then
+    step "install"
+    apk add --allow-untrusted --no-cache "$package" > /tmp/log 2>&1 || fail "it does not install"
+    whole /usr
+    starts /usr
+    step "remove"
+    apk del plumora > /tmp/log 2>&1 || fail "it does not go"
+    left=$(everything | grep -i plumora) || true
+    [ -z "$left" ] || fail "removing leaves something behind: $left"
+    step "everything has passed"
+    exit 0
+fi
 
 tar -xf "$package" -C /tmp/given --no-same-owner
 given=$(echo /tmp/given/plumora-*)

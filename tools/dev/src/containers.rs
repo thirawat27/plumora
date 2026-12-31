@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use crate::distributions::{ANY, Distribution};
+use crate::distributions::Distribution;
 use crate::steps::{empty, quietly, run};
 
 /// The version of Rust in the containers.
@@ -61,16 +61,20 @@ fn cargo(root: &Path, distribution: Distribution, more: &[&str], what: &str) -> 
     run(command.args(more).args(["sh", "-c", &format!("{FORGET_OTHERS} && {what}")]))
 }
 
-/// Builds the programs in Rust for all distributions and says in which folder they are.
-pub fn programs(root: &Path) -> Result<PathBuf, String> {
-    let image = image(root, ANY, "rust")?;
-    let folder = made(root).join("programs");
+/// Where `programs` puts those for this distribution.
+pub fn folder_of_programs(root: &Path, distribution: Distribution) -> PathBuf {
+    made(root).join("programs").join(distribution.base().name)
+}
+
+/// Builds the programs in Rust. Nearly all distributions take the same ones.
+pub fn programs(root: &Path, base: Distribution) -> Result<(), String> {
+    let image = image(root, base, "rust")?;
+    let folder = folder_of_programs(root, base);
     empty(&folder)?;
     let build = "cargo build --quiet --release --locked --workspace --exclude plumora-dev && \
                  find /target/release -maxdepth 1 -name 'plumora*' -type f -executable -exec cp {} /out/ \\; && \
                  sh package/glibc.sh /out/*";
-    cargo(root, ANY, &["--volume", &format!("{}:/out", folder.display()), &image], build)?;
-    Ok(folder)
+    cargo(root, base, &["--volume", &format!("{}:/out", folder.display()), &image], build)
 }
 
 /// Runs the tests, and compares our copy of the protocol with that of the locked Luminus, which has tests of its own.

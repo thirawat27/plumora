@@ -84,5 +84,15 @@ arch)
         setpriv --reuid builder --regid builder --init-groups env HOME=/home/builder makepkg --nodeps > "$work/log" 2>&1) ||
         { tail -n 40 "$work/log" >&2; exit 1; }
     cp "$work"/arch/*.pkg.tar.zst "$out/" ;;
+alpine)
+    # abuild does not work as root either, and signs what it makes: the key is a new one each time.
+    id builder > /dev/null 2>&1 || adduser -D builder
+    cp -r "$here/alpine" "$work/alpine"
+    chown -R builder "$work"
+    (cd "$work/alpine" && setpriv --reuid builder --regid builder --init-groups env HOME=/home/builder \
+        PLUMORA_ROOT="$root" PLUMORA_VERSION="$(echo "$version" | sed 's/-\([a-z]*\)\./_\1/')" REPODEST="$work/made" \
+        sh -c 'abuild-keygen -a -n -q && abuild -d -m rootpkg') > "$work/log" 2>&1 ||
+        { tail -n 40 "$work/log" >&2; exit 1; }
+    find "$work/made" -name 'plumora-*.apk' -exec cp {} "$out/" \; ;;
 esac
 rm -rf "$work"
