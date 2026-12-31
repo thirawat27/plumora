@@ -100,14 +100,6 @@ impl Launcher {
     }
 }
 
-/// The name of the screen that somebody uses, as far as the windows say it.
-fn used_screen(desktop: &Desktop) -> String {
-    if let [only] = desktop.screens.as_slice() {
-        return only.name.clone();
-    }
-    desktop.windows.iter().find(|window| window.active).map(|window| window.screen.clone()).unwrap_or_default()
-}
-
 impl Program for Launcher {
     fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
         let Some(open) = &self.open else { return Vec::new() };
@@ -153,7 +145,7 @@ impl Program for Launcher {
         if self.open.is_some() {
             return self.close(desktop);
         }
-        self.show(used_screen(desktop));
+        self.show(desktop.used_screen().map(|screen| screen.name.clone()).unwrap_or_default());
         self.tell(desktop);
     }
 

@@ -1681,3 +1681,24 @@ msgstr "حول هذا الحاسوب"
 
 msgid "version system memory processor information"
 msgstr "إصدار نظام ذاكرة معالج معلومات"
+
+msgid "Your password is needed"
+msgstr "مطلوب كلمة مرورك"
+
+msgid "The password of {name} is needed"
+msgstr "مطلوب كلمة مرور {name}"
+
+msgid "Asked by {program}"
+msgstr "بطلب من {program}"
+
+msgid "That was not right. Try again."
+msgstr "لم يكن ذلك صحيحًا. حاول مرة أخرى."
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "لا يستطيع هذا الحاسوب التحقق من كلمة المرور: polkit غير مكتمل."
+
+msgid "Allow"
+msgstr "السماح"
+
+msgid "Try again"
+msgstr "حاول مرة أخرى"

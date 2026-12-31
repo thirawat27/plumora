@@ -1,0 +1,21 @@
+[package]
+name = "plumora-ask"
+description = "Asks for the password when something needs more rights"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-base.workspace = true
+plumora-bus.workspace = true
+plumora-look.workspace = true
+rustix = { workspace = true, features = ["process"] }
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true

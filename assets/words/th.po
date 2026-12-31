@@ -1681,3 +1681,24 @@ msgstr "เกี่ยวกับคอมพิวเตอร์นี้"
 
 msgid "version system memory processor information"
 msgstr "รุ่น ระบบ หน่วยความจำ แรม ตัวประมวลผล ข้อมูล"
+
+msgid "Your password is needed"
+msgstr "ต้องใช้รหัสผ่านของคุณ"
+
+msgid "The password of {name} is needed"
+msgstr "ต้องใช้รหัสผ่านของ {name}"
+
+msgid "Asked by {program}"
+msgstr "ขอโดย {program}"
+
+msgid "That was not right. Try again."
+msgstr "รหัสไม่ถูกต้อง ลองอีกครั้ง"
+
+msgid "This computer cannot check a password: polkit is not complete."
+msgstr "เครื่องนี้ตรวจรหัสผ่านไม่ได้ เพราะ polkit ติดตั้งไม่ครบ"
+
+msgid "Allow"
+msgstr "อนุญาต"
+
+msgid "Try again"
+msgstr "ลองอีกครั้ง"

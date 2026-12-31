@@ -2203,6 +2203,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-ask"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-base",
+ "plumora-bus",
+ "plumora-look",
+ "rustix 1.1.7",
+ "zbus",
+]
+
+[[package]]
 name = "plumora-bar"
 version = "1.0.0-alpha.0"
 dependencies = [

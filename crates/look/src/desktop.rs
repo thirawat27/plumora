@@ -74,6 +74,13 @@ impl Desktop {
         }
     }
 
+    /// The screen that somebody uses, as far as the windows say it. Only for a program that follows them.
+    pub fn used_screen(&self) -> Option<&Screen> {
+        let used = self.windows.iter().find(|window| window.active);
+        let of_window = used.and_then(|window| self.screens.iter().find(|screen| screen.name == window.screen));
+        of_window.or(if self.screens.len() == 1 { self.screens.first() } else { None })
+    }
+
     /// One of them has something to read when `take` has something to tell.
     pub fn files(&self) -> Vec<BorrowedFd<'_>> {
         let link = self.follower.as_ref().and_then(Follower::file);
