@@ -1,0 +1,53 @@
+//! Makes the package of a distribution, in a container of it.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use crate::containers::{image, inside, made};
+use crate::distributions::Distribution;
+use crate::steps::{empty, output, run};
+
+/// What `make` leaves behind.
+pub struct Package {
+    /// The folder with everything for this distribution.
+    pub folder: PathBuf,
+    pub file: PathBuf,
+}
+
+pub fn version() -> &'static str {
+    env!("CARGO_PKG_VERSION")
+}
+
+pub fn make(root: &Path, programs: &Path, distribution: Distribution) -> Result<Package, String> {
+    println!("{}: making the package", distribution.name);
+    let image = image(root, distribution, "build")?;
+    let folder = made(root).join(distribution.name);
+    empty(&folder)?;
+    run(inside(root)
+        .args(["--volume", &format!("{}:/programs:ro", programs.display())])
+        .args(["--volume", &format!("{}:/out", folder.display())])
+        .args([&image, "sh", "/work/package/make.sh", version(), "/programs", "/out"]))?;
+    let file = only_file(&folder)?;
+    let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    let needs = output(inside(root).args(["--volume", &format!("{}:/out:ro", folder.display())]).args([
+        &image,
+        "sh",
+        "/work/package/depends.sh",
+        "list",
+        &format!("/out/{name}"),
+    ]))?;
+    let given = folder.join("given");
+    empty(&given)?;
+    fs::write(given.join("depends"), needs + "\n").map_err(|error| format!("{}: {error}", given.display()))?;
+    println!("{}: {}", distribution.name, file.display());
+    Ok(Package { folder, file })
+}
+
+fn only_file(folder: &Path) -> Result<PathBuf, String> {
+    let entries = fs::read_dir(folder).map_err(|error| format!("{}: {error}", folder.display()))?;
+    let files: Vec<PathBuf> = entries.flatten().map(|entry| entry.path()).filter(|path| path.is_file()).collect();
+    match files.as_slice() {
+        [file] => Ok(file.clone()),
+        files => Err(format!("{} packages were made instead of one", files.len())),
+    }
+}

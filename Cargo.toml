@@ -2,7 +2,7 @@
 resolver = "3"
 members = ["apps/*", "tools/dev"]
 # The rest runs on Linux only.
-default-members = ["apps/*", "tools/dev"]
+default-members = ["tools/dev"]
 
 [workspace.package]
 version = "1.0.0-alpha.0"

@@ -1,0 +1,37 @@
+//! The distributions on which every stage of docs/PLAN.md has to work.
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Distribution {
+    pub name: &'static str,
+    pub image: &'static str,
+}
+
+/// The first one has the oldest C library, so programs that are built there run on all of them.
+pub const ALL: [Distribution; 4] = [
+    Distribution { name: "debian", image: "debian:trixie" },
+    Distribution { name: "ubuntu", image: "ubuntu:26.04" },
+    Distribution { name: "fedora", image: "registry.fedoraproject.org/fedora:45" },
+    Distribution { name: "arch", image: "archlinux:base" },
+];
+
+impl Distribution {
+    pub fn called(name: &str) -> Result<Self, String> {
+        ALL.into_iter().find(|it| it.name == name).ok_or_else(|| format!("there is no distribution called {name}"))
+    }
+}
+
+pub fn called(names: &[&str]) -> Result<Vec<Distribution>, String> {
+    if names == ["all"] { Ok(ALL.to_vec()) } else { names.iter().map(|name| Distribution::called(name)).collect() }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ALL, called};
+
+    #[test]
+    fn names_are_known_or_refused() {
+        assert_eq!(called(&["all"]).unwrap(), ALL);
+        assert_eq!(called(&["arch", "debian"]).unwrap(), [ALL[3], ALL[0]]);
+        assert!(called(&["debian", "windows"]).is_err());
+    }
+}

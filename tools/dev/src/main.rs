@@ -1,33 +1,77 @@
 //! `cargo plumora`: builds, checks and tries Plumora.
 
 mod check;
+mod containers;
+mod distributions;
+mod machine;
+mod package;
+mod steps;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use distributions::Distribution;
+
 const HELP: &str = "\
 cargo plumora <command>
 
-  check                 look for code that breaks the rules of docs/PLAN.md";
+  check                       looks for code that breaks the rules of docs/PLAN.md
+  test [<distribution>]       runs all tests that need no machine, on debian if nothing else is said
+  package <distribution>...   makes the packages, in target/plumora/<distribution>
+  machine <distribution>...   makes the packages and uses each one in a virtual machine
+
+The distributions are debian, ubuntu, fedora and arch, or all. Everything but check needs Docker, and machine needs
+QEMU: on Windows that of WSL.";
 
 fn main() -> ExitCode {
     let words: Vec<String> = std::env::args().skip(1).collect();
     let words: Vec<&str> = words.iter().map(String::as_str).collect();
-    let done = match words.as_slice() {
-        ["check"] => check::run(&root()),
-        ["help" | "--help" | "-h"] => {
-            println!("{HELP}");
-            Ok(())
-        }
-        _ => Err(HELP.to_string()),
-    };
-    match done {
+    match run(&words) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("{error}");
             ExitCode::FAILURE
         }
     }
+}
+
+fn run(words: &[&str]) -> Result<(), String> {
+    let root = root();
+    match words {
+        ["check"] => check::run(&root),
+        ["test"] => containers::test(&root, distributions::ALL[0]),
+        ["test", name] => containers::test(&root, Distribution::called(name)?),
+        ["package", names @ ..] if !names.is_empty() => {
+            let programs = containers::programs(&root)?;
+            each(names, |distribution| package::make(&root, &programs, distribution).map(|_| ()))
+        }
+        ["machine", names @ ..] if !names.is_empty() => {
+            let programs = containers::programs(&root)?;
+            each(names, |distribution| {
+                let package = package::make(&root, &programs, distribution)?;
+                machine::tries(&root, distribution, &package)
+            })
+        }
+        // Only for `machine`, which starts itself again on Linux.
+        ["start-machine", folder] => machine::start(Path::new(folder)),
+        ["help" | "--help" | "-h"] => {
+            println!("{HELP}");
+            Ok(())
+        }
+        _ => Err(HELP.to_string()),
+    }
+}
+
+/// Goes on with the others when one fails, and says at the end which ones did.
+fn each(names: &[&str], does: impl Fn(Distribution) -> Result<(), String>) -> Result<(), String> {
+    let mut failed = Vec::new();
+    for distribution in distributions::called(names)? {
+        if let Err(error) = does(distribution) {
+            eprintln!("{}: {error}", distribution.name);
+            failed.push(distribution.name);
+        }
+    }
+    if failed.is_empty() { Ok(()) } else { Err(format!("failed: {}", failed.join(", "))) }
 }
 
 /// The folder of the project. Cargo says where this package lies, so it works from every folder in it.
