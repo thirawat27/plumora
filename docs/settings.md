@@ -118,6 +118,8 @@ keys = ["super+b = run firefox", "super+left = none"]
 all = ["eDP-1 = scale 1.5, place 0 0", "HDMI-A-1 = size 2560x1440, rate 144, place 1280 0"]
 ```
 
+A key that opens the panel for logging out and switching off has the action `ask leave`, as in `"ctrl+alt+delete = ask leave"`.
+
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
 What you write into the file yourself has no such way back.
 

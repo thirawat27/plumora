@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 
 use plumora_look::Desktop;
+use plumora_look::link::Ways;
 use plumora_look::programs::Program;
 use plumora_look::surface::Window;
 use plumora_look::words::Words;
@@ -10,6 +11,8 @@ use plumora_search::{Field, Query, answer};
 
 use crate::entries::{Entry, Sign, What, of_file_at, of_program};
 use crate::files::File;
+use crate::leave::choices;
+use crate::leave_view::KINDS;
 use crate::pages::{PAGES, THINGS, called};
 use crate::pictures::ANSWER;
 use crate::used::Used;
@@ -38,6 +41,26 @@ pub fn find(text: &str, desktop: &Desktop, used: &Used, files: &[File], home: Op
         Entry { what: What::Copy(answer.number), sign: Sign::Picture(ANSWER), title, about }
     });
     answer.into_iter().chain(all.into_iter().map(|(_, entry)| entry)).collect()
+}
+
+/// The ways to leave come last: nobody is to press Enter for one of them by mistake.
+pub fn ways_out(text: &str, words: &Words, ways: &Ways) -> Vec<Entry> {
+    let query = Query::new(text);
+    let known = choices(ways);
+    let found = KINDS.iter().filter(|kind| known.contains(&kind.leave)).filter_map(|kind| {
+        let fields = [
+            Field::new(words.say(kind.name), 80),
+            Field::new(kind.name, 75),
+            Field::new(words.say(kind.words), 60),
+            Field::new(kind.words, 55),
+        ];
+        let (title, about) = (words.say(kind.name).to_string(), String::new());
+        Some((
+            query.rank(&fields)?,
+            Entry { what: What::Leave(kind.leave), sign: Sign::Picture(kind.picture), title, about },
+        ))
+    });
+    best(found.collect(), KINDS.len()).into_iter().map(|(_, entry)| entry).collect()
 }
 
 fn best(mut found: Ranked, most: usize) -> Ranked {
@@ -110,12 +133,14 @@ mod tests {
     use std::fs;
     use std::path::PathBuf;
 
+    use plumora_look::link::{Leave, WayOut, Ways};
     use plumora_look::programs::Program;
     use plumora_look::surface::{Window, WindowId};
     use plumora_look::words::{Language, Words};
     use plumora_search::Query;
 
-    use super::{pages, programs, windows};
+    use super::{pages, programs, ways_out, windows};
+    use crate::entries::What;
     use crate::used::Used;
 
     fn titles(found: super::Ranked) -> Vec<String> {
@@ -149,6 +174,20 @@ mod tests {
         // What somebody uses every day comes first.
         (0..10).for_each(|_| used.add("a"));
         assert_eq!(find("fi", &used)[0], "ไฟล์");
+    }
+
+    #[test]
+    fn the_ways_out_are_found_as_people_call_them() {
+        let thai = Words::of(Language::from_locale("th_TH.UTF-8"));
+        let all = [Leave::Sleep, Leave::Restart, Leave::Off].map(|leave| WayOut { leave, asks: false }).to_vec();
+        let ways = Ways { all, ..Ways::default() };
+        let first = |text: &str| ways_out(text, &thai, &ways).into_iter().next().map(|entry| entry.what);
+        for (text, leave) in
+            [("ปิดเครื่อง", Leave::Off), ("shut", Leave::Off), ("reboot", Leave::Restart), ("logo", Leave::LogOut)]
+        {
+            assert_eq!(first(text), Some(What::Leave(leave)), "{text}");
+        }
+        assert_eq!(first("hibernate"), None);
     }
 
     #[test]

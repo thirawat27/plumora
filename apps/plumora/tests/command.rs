@@ -77,3 +77,13 @@ fn mistakes_are_told() {
     let said = "line 3 cannot be understood\nlook.dark has to be true or false\nplumora: these 2 do not count";
     assert_eq!(home.run("check"), (1, said.into()));
 }
+
+#[test]
+fn nobody_leaves_without_a_desktop() {
+    let home = Home::new("leave");
+    assert_eq!(home.run("leave away").0, 2);
+    for words in ["leave", "leave off", "restart"] {
+        let (code, said) = home.run(words);
+        assert_eq!((code, said.contains("answers")), (1, true), "{words}: {said}");
+    }
+}

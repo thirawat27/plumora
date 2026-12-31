@@ -77,6 +77,9 @@ pub trait Program {
         None
     }
 
+    /// A key asks for something else, by its name. Many hear it, and only one of them knows it.
+    fn ask_for(&mut self, _: &str, _: &mut Desktop) {}
+
     /// Something else that it waits for, beside the window manager and the daemon.
     fn bell(&self) -> Option<BorrowedFd<'_>> {
         None

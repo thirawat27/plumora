@@ -1,6 +1,6 @@
 //! Draws the menu.
 
-use alovira::{Corners, Icon, Rect, Response, TextStyle, Ui, Vec2, Weight, rect, vec2};
+use alovira::{Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_look::{Desktop, button, layout, show_icon, show_picture};
 
 use crate::entries::{Entry, Sign};
@@ -193,8 +193,15 @@ pub fn show_nothing(ui: &mut Ui, sheet: &Sheet, text: &str) {
     ui.painter().text(vec2(place.x.round(), place.y.round()), &text, ink);
 }
 
-/// Who is there, and the way to the settings. Says whether somebody wants to go there.
-pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str) -> Response {
+/// Where the buttons in the last line lead.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Foot {
+    Settings,
+    Leave,
+}
+
+/// Who is there, and the way to the settings and out. Says which one somebody wants to go.
+pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str) -> Option<Foot> {
     let wide = sheet.panel.width();
     let line = sheet.at(15.0, sheet.foot(), wide - 30.0, 1.0);
     let color = ui.surface.separator();
@@ -208,12 +215,18 @@ pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str) -> Response {
         let at = place.center() - letter.size / 2.0;
         ui.painter().text(vec2(at.x.round(), at.y.round()), &letter, alovira::Color::WHITE);
         let ink = ui.surface.text();
-        sheet.write(ui, sheet.at(62.0, middle - 16.0, (wide - 62.0 - 70.0).max(1.0), 32.0), user, &NAME, ink);
+        sheet.write(ui, sheet.at(62.0, middle - 16.0, (wide - 62.0 - 112.0).max(1.0), 32.0), user, &NAME, ink);
     }
-    let gear = sheet.at(wide - 56.0, middle - 20.0, 40.0, 40.0);
-    let response = button(ui, "settings", gear, false);
-    show_line_icon(ui, gear, alovira::icons::GEAR);
-    response
+    let mut wanted = None;
+    let all = [(98.0, Foot::Settings, alovira::icons::GEAR), (56.0, Foot::Leave, alovira::icons::POWER)];
+    for (from_end, foot, icon) in all {
+        let place = sheet.at(wide - from_end, middle - 20.0, 40.0, 40.0);
+        if button(ui, ("foot", from_end as u32), place, false).clicked {
+            wanted = Some(foot);
+        }
+        show_line_icon(ui, place, icon);
+    }
+    wanted
 }
 
 fn show_line_icon(ui: &mut Ui, place: Rect, icon: Icon) {

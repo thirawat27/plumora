@@ -448,6 +448,69 @@ msgstr "إعادة التشغيل إلى إعدادات البرنامج الث�
 msgid "Restart into {system}"
 msgstr "إعادة التشغيل إلى {system}"
 
+msgid "How do you want to leave?"
+msgstr "كيف تريد المغادرة؟"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "يبقى كل شيء مفتوحًا، ولا تُستهلك طاقة تُذكر."
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "يبقى كل شيء مفتوحًا ولا تُستهلك أي طاقة، لكن العودة تستغرق وقتًا أطول."
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "تُغلق برامجك، ويمكن لشخص آخر تسجيل الدخول."
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "تُغلق برامجك، ثم يبدأ الحاسوب من جديد."
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "تُغلق برامجك، ثم ينطفئ الحاسوب."
+
+msgid "suspend standby"
+msgstr "تعليق استعداد"
+
+msgid "suspend to disk"
+msgstr "تعليق إلى القرص"
+
+msgid "sign out quit leave"
+msgstr "خروج مغادرة إنهاء"
+
+msgid "reboot"
+msgstr "إعادة إقلاع"
+
+msgid "power off switch off"
+msgstr "إطفاء إغلاق الحاسوب"
+
+msgid "One moment…"
+msgstr "لحظة من فضلك…"
+
+msgid "Not saved?"
+msgstr "ألم تحفظ عملك؟"
+
+msgid "and {count} more"
+msgstr "و{count} غيرها"
+
+msgid "The computer does not go to sleep"
+msgstr "لم يدخل الحاسوب في السكون"
+
+msgid "You are still logged in"
+msgstr "ما زلت مسجّل الدخول"
+
+msgid "The computer stays on"
+msgstr "ما زال الحاسوب يعمل"
+
+msgid "It was not allowed."
+msgstr "لم يُسمح بذلك."
+
+msgid "This computer cannot do that."
+msgstr "لا يستطيع هذا الحاسوب ذلك."
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "لم يستجب الجزء المسؤول عن ذلك في النظام كما ينبغي."
+
+msgid "Log out or shut down"
+msgstr "تسجيل الخروج أو إيقاف التشغيل"
+
 # The settings
 
 msgid "Personal"

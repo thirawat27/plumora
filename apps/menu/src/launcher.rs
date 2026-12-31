@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
-use plumora_look::link::{Act, State, Topic};
+use plumora_look::link::{Act, Leave, State, Topic, Ways};
 use plumora_look::settings::BARS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};
@@ -17,11 +17,11 @@ use crate::corner::{bars, free, place};
 use crate::disk::{self, Disk};
 use crate::entries::{Entry, Shelf, What, of_part};
 use crate::files::{File, Files};
-use crate::found::find;
+use crate::found::{find, ways_out};
 use crate::grid::{Grid, Way};
 use crate::kinds::{Part, parts};
 use crate::used::Used;
-use crate::view::{self, Pressed, ROW, ROWS, Sheet, TILES};
+use crate::view::{self, Foot, Pressed, ROW, ROWS, Sheet, TILES};
 
 /// How often it looks whether the disk has answered.
 const AGAIN: Duration = Duration::from_millis(40);
@@ -29,7 +29,7 @@ const AGAIN: Duration = Duration::from_millis(40);
 const BEFORE: Duration = Duration::from_secs(1);
 /// After it was used, what the card and the pictures took stays with the program. A fresh one needs a fraction of it, and
 /// the session starts that at once.
-const REST: Duration = Duration::from_secs(60);
+pub const REST: Duration = Duration::from_secs(60);
 
 pub struct Launcher {
     open: Option<Open>,
@@ -42,6 +42,9 @@ pub struct Launcher {
     has_heard: bool,
     /// When it was used for the last time.
     closed: Option<Instant>,
+    ways: Ways,
+    /// Somebody wants to leave, and may already know how.
+    leaves: Option<Option<Leave>>,
 }
 
 /// The menu as long as it is on the screen.
@@ -87,7 +90,43 @@ enum Wanted {
 impl Launcher {
     pub fn new() -> Self {
         let (used, began) = (Used::of_session(), Instant::now());
-        Self { open: None, used, disk: Disk::default(), echoes: Vec::new(), began, has_heard: false, closed: None }
+        Self {
+            open: None,
+            used,
+            disk: Disk::default(),
+            echoes: Vec::new(),
+            began,
+            ways: Ways::default(),
+            leaves: None,
+            has_heard: false,
+            closed: None,
+        }
+    }
+
+    /// When it was used for the last time.
+    pub fn closed(&self) -> Option<Instant> {
+        self.closed
+    }
+
+    pub fn is_open(&self) -> bool {
+        self.open.is_some()
+    }
+
+    /// How somebody can leave now, for what is found.
+    pub fn know(&mut self, ways: &Ways) {
+        self.ways = ways.clone();
+    }
+
+    /// Whether somebody has just chosen here to leave, once.
+    pub fn wants_to_leave(&mut self) -> Option<Option<Leave>> {
+        self.leaves.take()
+    }
+
+    /// Something else is on the screen now.
+    pub fn give_way(&mut self, desktop: &mut Desktop) {
+        if self.open.is_some() {
+            self.close(desktop);
+        }
     }
 
     fn show(&mut self, screen: String) {
@@ -130,14 +169,6 @@ impl Program for Launcher {
         }]
     }
 
-    fn follows_windows(&self) -> bool {
-        true
-    }
-
-    fn topics(&self) -> &[Topic] {
-        &[Topic::Menu]
-    }
-
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
         let State::Menu(wanted) = state else { return };
         let is_old = !std::mem::replace(&mut self.has_heard, true) && self.began.elapsed() < BEFORE;
@@ -178,11 +209,19 @@ impl Program for Launcher {
         let is_outside = (input.pressed || input.secondary_clicked)
             && input.pointer.is_some_and(|pointer| !sheet.panel.contains(pointer));
         panel(ui, sheet.panel, view::CORNERS);
-        let chosen = open.show(ui, &sheet, (layer, desktop), (&self.used, &self.disk));
+        let chosen = open.show(ui, &sheet, (layer, desktop), (&self.used, &self.disk, &self.ways));
         if open.disk.is_some() || open.files.as_ref().is_some_and(Files::looks) {
             ui.ctx.request_repaint_after(AGAIN);
         }
         match chosen {
+            Some(Chosen::Entry(What::Leave(leave))) => {
+                self.leaves = Some(Some(leave));
+                self.close(desktop);
+            }
+            Some(Chosen::Leave) => {
+                self.leaves = Some(None);
+                self.close(desktop);
+            }
             Some(Chosen::Entry(what)) => {
                 if let What::Copy(text) = &what {
                     ui.ctx.copy_text(text.clone());
@@ -201,10 +240,6 @@ impl Program for Launcher {
             None => {}
         }
         look
-    }
-
-    fn rests(&self) -> Option<Instant> {
-        self.closed.filter(|_| self.open.is_none()).map(|closed| closed + REST)
     }
 
     fn popup(&self) -> Option<Popup> {
@@ -242,6 +277,7 @@ impl Program for Launcher {
 enum Chosen {
     Entry(What),
     Settings,
+    Leave,
     Nothing,
 }
 
@@ -251,7 +287,7 @@ impl Open {
         ui: &mut Ui,
         sheet: &Sheet,
         (layer, desktop): (&Layer, &mut Desktop),
-        (used, disk): (&Used, &Disk),
+        (used, disk, ways): (&Used, &Disk, &Ways),
     ) -> Option<Chosen> {
         if !std::mem::replace(&mut self.is_begun, true) {
             self.field.begin(ui.ctx.time());
@@ -261,7 +297,7 @@ impl Open {
         self.field.show(ui, sheet.search(), hint, sheet.is_mirrored);
         let is_search = !self.field.text().trim().is_empty();
         let shelves = if is_search {
-            self.search(ui, desktop, used, disk);
+            self.search(ui, desktop, (used, disk, ways));
             vec![Shelf { heading: None, entries: self.found.entries.clone() }]
         } else {
             if !std::mem::take(&mut self.found.text).is_empty() {
@@ -319,11 +355,14 @@ impl Open {
         if let Some((number, around)) = more {
             self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(&entries[number], desktop)));
         }
-        view::show_foot(ui, sheet, &disk.user).clicked.then_some(Chosen::Settings)
+        view::show_foot(ui, sheet, &disk.user).map(|foot| match foot {
+            Foot::Settings => Chosen::Settings,
+            Foot::Leave => Chosen::Leave,
+        })
     }
 
     /// Looks for what is in the field, if that or what there is has changed.
-    fn search(&mut self, ui: &mut Ui, desktop: &Desktop, used: &Used, disk: &Disk) {
+    fn search(&mut self, ui: &mut Ui, desktop: &Desktop, (used, disk, ways): (&Used, &Disk, &Ways)) {
         let text = self.field.text().trim().to_string();
         if self.files.is_none() && !disk.places.is_empty() {
             // The home folder has all the others in it, so it comes last.
@@ -343,7 +382,8 @@ impl Open {
         if known.text == text && known.files == files && known.windows == *windows && known.programs == programs {
             return;
         }
-        let entries = find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path));
+        let mut entries = find(&text, desktop, used, &files, disk.places.first().map(|place| &place.path));
+        entries.extend(ways_out(&text, &desktop.words, ways));
         if known.text == text {
             // Something has come between them: the mark stays with what it was on.
             let marked = self.marked.and_then(|marked| known.entries.get(marked));

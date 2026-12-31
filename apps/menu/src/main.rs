@@ -1,4 +1,4 @@
-//! `plumora-menu`, the start menu. It waits without anything on the screen until somebody wants it.
+//! `plumora-menu`, the start menu and the panel on which somebody leaves. It waits without anything on the screen until somebody wants it.
 
 mod act;
 mod corner;
@@ -9,6 +9,10 @@ mod found;
 mod grid;
 mod kinds;
 mod launcher;
+mod leave;
+mod leave_view;
+mod leaving;
+mod menus;
 mod pages;
 mod pictures;
 mod used;
@@ -19,7 +23,7 @@ use std::process::ExitCode;
 use plumora_base::complain;
 
 fn main() -> ExitCode {
-    match plumora_look::run(&mut launcher::Launcher::new()) {
+    match plumora_look::run(&mut menus::Menus::new()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             complain!("plumora-menu: {error}");

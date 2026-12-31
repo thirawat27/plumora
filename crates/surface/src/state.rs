@@ -50,7 +50,7 @@ use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
 use crate::windows::{WindowId, Windows};
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 pub enum Event {
     /// One has come or gone.
     Screens,
@@ -75,6 +75,8 @@ pub enum Event {
     /// Somebody wants the menu, mostly by the key with the logo. Only after
     /// [`follow_windows`](crate::Client::follow_windows), or while a layer has the keyboard.
     Menu,
+    /// A key asks the desktop for something else, by the name that somebody has given it in the settings.
+    Asked(String),
 }
 
 /// What the events of Wayland change. Each part belongs to the module that knows it, and hears of them from here.

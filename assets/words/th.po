@@ -448,6 +448,69 @@ msgstr "เริ่มใหม่เข้าหน้าตั้งค่า
 msgid "Restart into {system}"
 msgstr "เริ่มใหม่เข้า {system}"
 
+msgid "How do you want to leave?"
+msgstr "ต้องการออกอย่างไร"
+
+msgid "Everything stays open, and hardly any energy is used."
+msgstr "ทุกอย่างยังเปิดค้างไว้ และแทบไม่ใช้พลังงาน"
+
+msgid "Everything stays open, and no energy is used. It takes longer to come back."
+msgstr "ทุกอย่างยังเปิดค้างไว้ และไม่ใช้พลังงานเลย แต่ใช้เวลาเปิดกลับมานานกว่า"
+
+msgid "Your programs are closed, and somebody else can log in."
+msgstr "ปิดโปรแกรมทั้งหมด แล้วคนอื่นเข้าสู่ระบบได้"
+
+msgid "Your programs are closed, and the computer starts anew."
+msgstr "ปิดโปรแกรมทั้งหมด แล้วเปิดเครื่องขึ้นมาใหม่"
+
+msgid "Your programs are closed, and the computer goes off."
+msgstr "ปิดโปรแกรมทั้งหมด แล้วปิดเครื่อง"
+
+msgid "suspend standby"
+msgstr "สลีป หลับ สแตนด์บาย"
+
+msgid "suspend to disk"
+msgstr "ไฮเบอร์เนต บันทึกลงดิสก์"
+
+msgid "sign out quit leave"
+msgstr "ล็อกเอาต์ ออก เลิกใช้"
+
+msgid "reboot"
+msgstr "รีบูต รีสตาร์ต เริ่มเครื่องใหม่"
+
+msgid "power off switch off"
+msgstr "ชัตดาวน์ ดับเครื่อง"
+
+msgid "One moment…"
+msgstr "รอสักครู่…"
+
+msgid "Not saved?"
+msgstr "ยังไม่ได้บันทึกหรือเปล่า"
+
+msgid "and {count} more"
+msgstr "และอีก {count} หน้าต่าง"
+
+msgid "The computer does not go to sleep"
+msgstr "เครื่องไม่เข้าสู่โหมดพัก"
+
+msgid "You are still logged in"
+msgstr "คุณยังอยู่ในระบบ"
+
+msgid "The computer stays on"
+msgstr "เครื่องยังเปิดอยู่"
+
+msgid "It was not allowed."
+msgstr "ไม่ได้รับอนุญาต"
+
+msgid "This computer cannot do that."
+msgstr "เครื่องนี้ทำไม่ได้"
+
+msgid "The part of the system that does it has not answered as it should."
+msgstr "ส่วนของระบบที่ทำหน้าที่นี้ไม่ตอบกลับอย่างที่ควร"
+
+msgid "Log out or shut down"
+msgstr "ออกจากระบบหรือปิดเครื่อง"
+
 # The settings
 
 msgid "Personal"

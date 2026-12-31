@@ -1,0 +1,263 @@
+//! The panel on which somebody leaves: when it is open, what the keys do on it, and who is told what comes of it.
+
+use std::time::Instant;
+
+use alovira::input::Key;
+use alovira::{Color, Rect, Ui, rect};
+use plumora_look::link::{Act, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session};
+use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId, Wish};
+use plumora_look::{Desktop, panel};
+
+use crate::leave::{Does, Stage, Step, choices, way};
+use crate::leave_view::{self as view, CORNERS, Sheet};
+
+pub const NAME: &str = "plumora-leave";
+const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.45);
+
+#[derive(Default)]
+pub struct Leaving {
+    open: Option<Open>,
+    ways: Ways,
+    /// The number of the last look for them.
+    look: u32,
+    /// What the computer was asked for. It may still say no.
+    goes: Option<Leave>,
+    /// When it was on the screen for the last time.
+    closed: Option<Instant>,
+}
+
+struct Open {
+    screen: Option<ScreenId>,
+    stage: Stage,
+    /// By the arrow keys, counted over everything that can be chosen now.
+    marked: usize,
+    /// Of the panel, as it was drawn the last time.
+    high: f32,
+}
+
+impl Leaving {
+    pub fn is_open(&self) -> bool {
+        self.open.is_some()
+    }
+
+    /// Lets somebody choose, with the mark on this one.
+    pub fn show(&mut self, marked: Option<Leave>, screen: Option<ScreenId>, desktop: &mut Desktop) {
+        // Another disc may be written since the last time.
+        self.look = self.look.wrapping_add(1).max(1);
+        self.goes = None;
+        desktop.act(Act::Leaving(LeaveAct::Look(self.look)));
+        let marked = marked.and_then(|leave| choices(&self.ways).iter().position(|it| *it == leave)).unwrap_or(0);
+        let screen = screen.or(desktop.used_screen().or(desktop.screens.first()).map(|screen| screen.id));
+        self.open = Some(Open { screen, stage: Stage::Choose, marked, high: 0.0 });
+    }
+
+    /// Begins with it at once.
+    fn begin(&mut self, leave: Leave, desktop: &mut Desktop) {
+        self.show(None, None, desktop);
+        self.choose(leave, desktop);
+    }
+
+    pub fn close(&mut self) {
+        self.closed = self.open.take().map(|_| Instant::now()).or(self.closed);
+    }
+
+    pub fn closed(&self) -> Option<Instant> {
+        self.closed
+    }
+
+    /// Says whether it was for this panel.
+    pub fn hear(&mut self, state: &State, desktop: &mut Desktop) -> bool {
+        match state {
+            State::Leave(None) if self.is_open() => self.close(),
+            State::Leave(None) => self.show(None, None, desktop),
+            State::Leave(Some(leave)) => self.begin(*leave, desktop),
+            State::Ways(ways) => {
+                self.ways = ways.clone();
+                if let Some(failed) = ways.failed.filter(|failed| self.goes == Some(failed.leave)) {
+                    self.fail(failed, desktop);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn fail(&mut self, failed: NotLeft, desktop: &mut Desktop) {
+        if self.open.is_none() {
+            self.show(None, None, desktop);
+        }
+        self.goes = None;
+        if let Some(open) = &mut self.open {
+            (open.stage, open.marked) = (Stage::Failed(failed), 0);
+        }
+    }
+
+    fn is_known(&self) -> bool {
+        self.ways.look == self.look
+    }
+
+    fn choose(&mut self, leave: Leave, desktop: &mut Desktop) {
+        let is_known = self.is_known();
+        let Some(open) = &mut self.open else { return };
+        let step = open.stage.choose(leave, (&self.ways, is_known), &desktop.windows, Instant::now());
+        // Whoever presses Enter without a thought stays.
+        open.marked = 0;
+        self.take(step, desktop);
+    }
+
+    fn take(&mut self, step: Option<Step>, desktop: &mut Desktop) {
+        match step {
+            None => {}
+            Some(Step::Close(windows)) => windows.into_iter().for_each(|window| desktop.wish(window, Wish::Close)),
+            Some(Step::Go { leave: Leave::LogOut, .. }) => {
+                let asked = own_session()
+                    .and_then(|place| ask_session(&place, SessionAct::End).map_err(|error| error.to_string()));
+                if let Err(error) = asked {
+                    eprintln!("plumora-menu: the session does not end: {error}");
+                    self.fail(NotLeft { leave: Leave::LogOut, why: WhyNot::Other }, desktop);
+                }
+            }
+            Some(Step::Go { leave, anyway }) => {
+                if !desktop.act(Act::Leaving(LeaveAct::Go { leave, anyway })) {
+                    return self.fail(NotLeft { leave, why: WhyNot::Other }, desktop);
+                }
+                self.goes = Some(leave);
+                // Nothing may lie over the window that asks for a password, and nobody wants to see it after the sleep.
+                if !leave.ends_programs() || anyway || way(&self.ways, leave) != Some(false) {
+                    self.close();
+                }
+            }
+        }
+    }
+
+    pub fn layers(&self, desktop: &Desktop) -> Vec<Layer> {
+        let Some(open) = &self.open else { return Vec::new() };
+        let mut screens: Vec<ScreenId> = desktop.screens.iter().map(|screen| screen.id).collect();
+        // The one with the panel may have been unplugged.
+        let chosen = open.screen.filter(|chosen| screens.contains(chosen)).or(screens.first().copied());
+        if screens.is_empty() {
+            screens.push(ScreenId::default());
+        }
+        let layer = |screen| Layer {
+            name: NAME,
+            screen,
+            depth: Depth::Overlay,
+            edges: Edges { top: true, bottom: true, left: true, right: true },
+            size: (0, 0),
+            // It also lies over the bars.
+            keeps: -1,
+            takes_keys: chosen.is_none_or(|chosen| chosen == screen),
+        };
+        screens.into_iter().map(layer).collect()
+    }
+
+    pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
+        let all = ui.area();
+        ui.painter().fill(all, 0.0, DIM);
+        if !layer.takes_keys {
+            if ui.ctx.input.pressed && self.open.as_ref().is_some_and(|open| open.stage == Stage::Choose) {
+                self.close();
+            }
+            return Look::default();
+        }
+        let (now, is_known) = (Instant::now(), self.is_known());
+        let step = self.open.as_mut().and_then(|open| open.stage.go_on((&self.ways, is_known), &desktop.windows, now));
+        self.take(step, desktop);
+        let Some(open) = &mut self.open else { return Look::default() };
+        if let Some(due) = open.stage.due().filter(|due| *due > now) {
+            ui.ctx.request_repaint_after(due - now);
+        }
+        let place = view::place(all, open.high, &open.stage, choices(&self.ways).len());
+        let does = open.act(ui, place, &self.ways, desktop);
+        match does {
+            None => {}
+            Some(Does::Stay) => self.close(),
+            Some(Does::Leave(leave)) => self.choose(leave, desktop),
+            Some(Does::Window(window)) => {
+                let stage = self.open.as_ref().map(|open| &open.stage);
+                let window = stage.map_or(window, |stage| stage.question(window, &desktop.windows));
+                desktop.wish(window, Wish::Use);
+                self.close();
+            }
+            Some(Does::Anyway) => {
+                let step = self.open.as_mut().and_then(|open| open.stage.anyway(&desktop.windows, now));
+                self.take(step, desktop);
+            }
+        }
+        if does.is_some() {
+            ui.ctx.request_repaint();
+        }
+        Look { input: None, blurred: area(place).rounded(CORNERS as i32) }
+    }
+}
+
+impl Open {
+    /// Draws the panel, and says what somebody has chosen on it.
+    fn act(&mut self, ui: &mut Ui, place: Rect, ways: &Ways, desktop: &Desktop) -> Option<Does> {
+        let is_mirrored = desktop.words.is_from_right();
+        let all = view::all(&self.stage, ways, &desktop.windows);
+        let columns = if self.stage == Stage::Choose { view::columns(place.width(), all.len()) } else { 1 };
+        self.marked = self.marked.min(all.len().saturating_sub(1));
+        let mut does = None;
+        for key in ui.ctx.input.take_keys() {
+            match key {
+                Key::Escape => does = Some(Does::Stay),
+                Key::Enter | Key::Space => does = all.get(self.marked).copied(),
+                key => self.marked = go(self.marked, key, (all.len(), columns), is_mirrored),
+            }
+        }
+        let is_outside = ui.ctx.input.pressed && ui.ctx.input.pointer.is_some_and(|pointer| !place.contains(pointer));
+        if is_outside && self.stage == Stage::Choose {
+            does = Some(Does::Stay);
+        }
+        panel(ui, place, CORNERS);
+        let mut sheet = Sheet::new(ui, desktop, place);
+        let clicked = sheet.show(&self.stage, &all, self.marked);
+        let high = sheet.high();
+        if (high - self.high).abs() > 0.5 {
+            self.high = high;
+            ui.ctx.request_relayout();
+        }
+        does.or(clicked)
+    }
+}
+
+/// Where the mark is after this key.
+fn go(marked: usize, key: Key, (count, columns): (usize, usize), is_mirrored: bool) -> usize {
+    let last = count.saturating_sub(1);
+    let (on, back) = if is_mirrored { (Key::Left, Key::Right) } else { (Key::Right, Key::Left) };
+    match key {
+        Key::Tab => (marked + 1) % count.max(1),
+        Key::Home => 0,
+        Key::End => last,
+        Key::Down => (marked + columns).min(last),
+        Key::Up => marked.checked_sub(columns).unwrap_or(marked % columns.max(1)),
+        key if key == on => (marked + 1).min(last),
+        key if key == back => marked.saturating_sub(1),
+        _ => marked,
+    }
+}
+
+fn area(place: Rect) -> Area {
+    let place = rect(place.min.x.round(), place.min.y.round(), place.width().round(), place.height().round());
+    Area::new(place.min.x as i32, place.min.y as i32, place.width() as i32, place.height() as i32)
+}
+
+#[cfg(test)]
+mod tests {
+    use alovira::input::Key;
+
+    use super::go;
+
+    #[test]
+    fn the_arrows_go_as_people_read() {
+        let row = |marked, key, is_mirrored| go(marked, key, (4, 4), is_mirrored);
+        assert_eq!([row(0, Key::Right, false), row(3, Key::Right, false), row(0, Key::Left, false)], [1, 3, 0]);
+        assert_eq!([row(0, Key::Left, true), row(1, Key::Right, true)], [1, 0]);
+        // Two rows: three, and two below them.
+        let grid = |marked, key| go(marked, key, (5, 3), false);
+        assert_eq!([grid(1, Key::Down), grid(2, Key::Down), grid(4, Key::Up), grid(1, Key::Up)], [4, 4, 1, 1]);
+        assert_eq!([grid(4, Key::Tab), grid(2, Key::Home), grid(2, Key::End)], [0, 0, 4]);
+        assert_eq!(go(0, Key::Tab, (0, 1), false), 0);
+    }
+}

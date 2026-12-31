@@ -62,6 +62,7 @@ impl Dispatch<Desktop, ()> for State {
         match event {
             desktop::Event::Window { id } => state.windows.add(id),
             desktop::Event::Ask { action } if action == MENU => state.events.push(Event::Menu),
+            desktop::Event::Ask { action } => state.events.push(Event::Asked(action)),
             _ => {}
         }
     }

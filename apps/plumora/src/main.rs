@@ -3,6 +3,7 @@
 mod clips;
 mod events;
 mod failure;
+mod leave;
 mod notices;
 mod programs;
 mod setting;
@@ -34,6 +35,9 @@ plumora <command>
   clips <number>           takes that one again, to paste it
   clips clear              forgets it all
   check                    looks for mistakes in the file with the settings
+  leave                    asks how you want to leave: log out, shut down and so on
+  leave <how>              begins with it at once: log-out, off, restart, sleep or hibernate
+  restart                  starts the desktop anew. Your windows stay as they are
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
 
@@ -85,6 +89,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["clips", "clear"] => clips::act(ClipAct::ForgetAll)?,
         ["clips", number] => clips::take(number)?,
         ["check"] => setting::check(&mut out)?,
+        ["leave"] => leave::begin(None)?,
+        ["leave", how] => leave::begin(Some(how))?,
+        ["restart"] => leave::restart()?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,
         ["trace", seconds] => trace::show(&mut out, seconds, json)?,

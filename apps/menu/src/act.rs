@@ -31,7 +31,6 @@ pub enum Does {
     Hide(String),
 }
 
-/// An answer has to be copied by whoever draws.
 pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
     let done = match what {
         What::Program(id) => {
@@ -45,7 +44,8 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
         What::Page(name) => open_settings(name),
         What::Folder(path) => open_folder(path, desktop),
         What::File(path) => open(path),
-        What::Copy(_) => Ok(()),
+        // Whoever draws does these.
+        What::Copy(_) | What::Leave(_) => Ok(()),
     };
     if let Err(error) = done {
         complain!("plumora-menu: {error}");

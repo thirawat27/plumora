@@ -69,6 +69,23 @@ Texts and pictures are kept in the memory of the computer until you log out, and
 be pasted even after its program has ended. Of a password from a program that says that it is one, only that there was one is
 kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
 `secret`.
+## Leaving
+
+```sh
+plumora leave               # asks how: the panel behind the power button of the start menu
+plumora leave off           # begins with it at once
+plumora leave log-out       # also restart, sleep and hibernate
+```
+
+Before you are logged out, and before the computer goes off or starts anew, all windows are asked to close. What stays open,
+mostly because it asks whether to save something, is named, and nothing happens until you say so. A program that asks the
+computer to wait, such as one that installs updates, is named with its reason.
+
+Sleeping, starting anew and switching off are done by logind or elogind. Without them, and where the computer cannot do it, the
+panel does not offer them. You can always log out.
+
+`plumora restart` starts the desktop itself anew: the bar, the start menu, the background, the title bars and the service behind
+them. The window manager goes on, so your programs, their windows and the workspaces stay as they are.
 
 ## For scripts
 

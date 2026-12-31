@@ -2,6 +2,7 @@
 
 use std::path::PathBuf;
 
+use plumora_look::link::Leave;
 use plumora_look::programs::Program;
 use plumora_look::settings::MENU_FAVORITES;
 use plumora_look::surface::WindowId;
@@ -29,6 +30,7 @@ pub enum What {
     File(PathBuf),
     /// Copies this text.
     Copy(String),
+    Leave(Leave),
 }
 
 #[derive(Clone, Debug, PartialEq)]

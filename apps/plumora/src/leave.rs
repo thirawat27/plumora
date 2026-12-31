@@ -1,0 +1,58 @@
+//! Logging out, switching off, and starting the desktop anew.
+
+use std::time::{Duration, Instant};
+
+use plumora_link::{Act, Leave, SessionAct, State, Talk, Topic, ask_session};
+
+use crate::failure::Failure;
+
+const HOW: [(&str, Leave); 5] = [
+    ("log-out", Leave::LogOut),
+    ("off", Leave::Off),
+    ("restart", Leave::Restart),
+    ("sleep", Leave::Sleep),
+    ("hibernate", Leave::Hibernate),
+];
+
+/// The daemon says at its start what the computer can do, and may still be about to.
+const PATIENCE: Duration = Duration::from_secs(6);
+
+/// Shows the choice, or begins with this one. What is not saved is asked for either way.
+pub fn begin(how: Option<&str>) -> Result<(), Failure> {
+    let leave = match how {
+        Some(how) => Some(known(how)?),
+        None => None,
+    };
+    let place = plumora_link::socket().map_err(Failure::Failed)?;
+    let mut talk = Talk::begin(&place).map_err(|error| Failure::Failed(format!("no desktop answers: {error}")))?;
+    if let (Some(leave), Some(how)) = (leave, how)
+        && leave != Leave::LogOut
+        && !can(&mut talk, leave)?
+    {
+        return Err(Failure::Failed(format!("this computer does not let you do that: {how}")));
+    }
+    Ok(talk.act(Act::Leave(leave))?)
+}
+
+fn known(how: &str) -> Result<Leave, Failure> {
+    let known = HOW.iter().find(|(name, _)| *name == how).map(|(_, leave)| *leave);
+    known.ok_or_else(|| Failure::Asked("one can leave with log-out, off, restart, sleep or hibernate".into()))
+}
+
+fn can(talk: &mut Talk, leave: Leave) -> Result<bool, Failure> {
+    talk.follow(&[Topic::Ways])?;
+    let end = Instant::now() + PATIENCE;
+    while let Some(state) = talk.state_until(end)? {
+        if let State::Ways(ways) = state {
+            return Ok(ways.all.iter().any(|way| way.leave == leave));
+        }
+    }
+    Ok(false)
+}
+
+/// The session does it, because the daemon starts anew as well, and may be what is broken.
+pub fn restart() -> Result<(), Failure> {
+    let place = plumora_link::own_session().map_err(Failure::Failed)?;
+    ask_session(&place, SessionAct::Restart)
+        .map_err(|error| Failure::Failed(format!("no session of Plumora answers: {error}")))
+}

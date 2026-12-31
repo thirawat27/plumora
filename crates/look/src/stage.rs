@@ -209,6 +209,11 @@ impl Stage {
                 self.follow(client, program);
                 self.make_stale();
             }
+            Event::Asked(what) => {
+                program.ask_for(&what, &mut self.desktop);
+                self.follow(client, program);
+                self.make_stale();
+            }
             Event::Picture(window) => {
                 if let Some(picture) = client.picture(window) {
                     self.desktop.come(window, picture);
