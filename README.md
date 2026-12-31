@@ -31,10 +31,11 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   programs, the network, the sound, the battery and the clock. It goes away while a window fills the screen.
 - **The start menu**, with your favorites, all programs, your folders and the last files. Type to find a program, a window, a
   file or a setting, or to do a sum.
-- **The settings**, with a search and eighteen pages: how the desktop looks, the bar, windows, what makes it easier to
-  use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, power, the usual
-  programs, programs at the login, the time, the language, storage, and about the computer. What you choose for the
-  desktop is kept [in one file](docs/settings.md).
+- **The settings**, with one search for all pages: how the desktop looks, the bar, windows, what makes it easier to
+  use, displays, sound, the mouse and the touchpad, the keyboard, shortcuts, the network, Bluetooth, printers, power, the
+  usual programs, programs at the login, the people of the computer, the time, the language, storage, and about the
+  computer. What you choose for the desktop is kept [in one file](docs/settings.md).
+- **A window that asks for the password** when something needs more rights. It shows the command that asks.
 - **The command** [`plumora`](docs/command.md) for scripts and keys.
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **English, Thai and Arabic.**
