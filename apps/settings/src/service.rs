@@ -128,9 +128,12 @@ fn why(error: &Error) -> Why {
         let is_missing = matches!(error, Error::InputOutput(_) | Error::Address(_));
         return if is_missing { Why::Missing } else { Why::Other(error.to_string()) };
     };
+    // It is known here, but does not start, as one for systemd does not without that.
+    if name.contains(".Error.Spawn") {
+        return Why::Missing;
+    }
     match name.rsplit('.').next().unwrap_or_default() {
         "ServiceUnknown" | "NameHasNoOwner" | "UnknownMethod" | "UnknownObject" | "UnknownInterface" => Why::Missing,
-        name if name.starts_with("Spawn") => Why::Missing,
         "AccessDenied" | "PermissionDenied" | "NotAuthorized" | "InteractiveAuthorizationRequired" => Why::NotAllowed,
         _ if text.is_empty() => Why::Other(name),
         _ => Why::Other(text),
@@ -152,6 +155,9 @@ mod tests {
         assert_eq!(why(&asked.unwrap_err()), Why::Missing);
         let error = |error| why(&Error::FDO(Box::new(error)));
         assert_eq!(error(fdo::Error::AccessDenied("no".into())), Why::NotAllowed);
+        // What the bus says when that which should start it ends.
+        assert_eq!(error(fdo::Error::SpawnChildExited("Launch helper exited".into())), Why::Missing);
+        assert_eq!(error(fdo::Error::SpawnServiceNotFound("no file".into())), Why::Missing);
         assert_eq!(error(fdo::Error::Failed("it is full".into())), Why::Other("it is full".into()));
     }
 }
