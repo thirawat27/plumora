@@ -2017,3 +2017,51 @@ msgstr "أمان الشبكة حماية"
 
 msgid "history recent files clear"
 msgstr "السجل الملفات الأخيرة مسح"
+
+msgid "Send"
+msgstr "إرسال"
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Write an answer"
+msgstr "اكتب ردًا"
+
+msgid "silent focus messages quiet hours"
+msgstr "صامت تركيز رسائل ساعات الهدوء"
+
+msgid "Where they pop up"
+msgstr "مكان ظهورها"
+
+msgid "messages popups banners"
+msgstr "رسائل منبثقة لافتات"
+
+msgid "How long they stay"
+msgstr "مدة بقائها"
+
+msgid "Also over a window that fills the screen"
+msgstr "فوق النوافذ التي تملأ الشاشة أيضًا"
+
+msgid "Programs with notifications"
+msgstr "البرامج التي ترسل إشعارات"
+
+msgid "Every day between two hours"
+msgstr "كل يوم بين ساعتين"
+
+msgid "Below, where lines end"
+msgstr "في الأسفل، حيث تنتهي السطور"
+
+msgid "As all others"
+msgstr "مثل غيره"
+
+msgid "Without popping up"
+msgstr "من دون ظهور"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "يعرض برنامج آخر الإشعارات الآن. عندما ينتهي سيعرضها Plumora."
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "لا يظهر إلا العاجل، ويُحفظ الباقي"
+
+msgid "Urgent ones stay until you close them"
+msgstr "يبقى العاجل حتى تغلقه"

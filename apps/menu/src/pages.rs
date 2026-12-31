@@ -11,7 +11,7 @@ pub struct Page {
     pub icon: Picture,
 }
 
-pub const PAGES: [Page; 21] = [
+pub const PAGES: [Page; 22] = [
     Page { name: "personalize", title: to_say("Personalize"), icon: picture!("icons", "palette") },
     Page { name: "bar", title: to_say("Bar"), icon: picture!("icons", "bar") },
     Page { name: "windows", title: to_say("Windows"), icon: picture!("icons", "windows-arranged") },
@@ -27,6 +27,7 @@ pub const PAGES: [Page; 21] = [
     Page { name: "power", title: to_say("Power"), icon: picture!("icons", "energy") },
     Page { name: "programs", title: to_say("Usual programs"), icon: picture!("icons", "program") },
     Page { name: "startup", title: to_say("Programs at the login"), icon: picture!("icons", "startup") },
+    Page { name: "notices", title: to_say("Notifications"), icon: picture!("icons", "message") },
     Page { name: "people", title: to_say("People"), icon: picture!("icons", "users") },
     Page { name: "privacy", title: to_say("Privacy and security"), icon: picture!("icons", "security") },
     Page { name: "time", title: to_say("Date and time"), icon: picture!("icons", "clock") },
@@ -49,7 +50,7 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 75] = [
+pub const THINGS: [Thing; 80] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
@@ -99,6 +100,16 @@ pub const THINGS: [Thing; 75] = [
         to_say("Corners of the screen"),
         "",
     ),
+    thing(
+        "notices.quiet notices.quiet_hours notices.quiet_from notices.quiet_until",
+        "notices",
+        to_say("Do not disturb"),
+        to_say("silent focus messages quiet hours"),
+    ),
+    thing("notices.corner", "notices", to_say("Where they pop up"), to_say("messages popups banners")),
+    thing("notices.seconds", "notices", to_say("How long they stay"), to_say("messages popups banners")),
+    thing("notices.fullscreen", "notices", to_say("Also over a window that fills the screen"), ""),
+    thing("notices.programs", "notices", to_say("Programs with notifications"), to_say("messages popups banners")),
     thing("screens.all", "display", to_say("Screens"), to_say("resolution refresh rate scale zoom rotate")),
     thing(
         "screens.night screens.night_from screens.night_until screens.night_warmth",
@@ -148,7 +159,7 @@ pub const THINGS: [Thing; 75] = [
 ];
 
 pub fn called(name: &str) -> Option<&'static Page> {
-    static ALL: [Page; 21] = PAGES;
+    static ALL: [Page; 22] = PAGES;
     ALL.iter().find(|page| page.name == name)
 }
 

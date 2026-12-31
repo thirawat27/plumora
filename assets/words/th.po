@@ -2017,3 +2017,51 @@ msgstr "ความปลอดภัย เครือข่าย ป้อ�
 
 msgid "history recent files clear"
 msgstr "ประวัติ ไฟล์ล่าสุด ล้าง"
+
+msgid "Send"
+msgstr "ส่ง"
+
+msgid "Reply"
+msgstr "ตอบ"
+
+msgid "Write an answer"
+msgstr "เขียนคำตอบ"
+
+msgid "silent focus messages quiet hours"
+msgstr "เงียบ โฟกัส ข้อความ ช่วงเวลาเงียบ"
+
+msgid "Where they pop up"
+msgstr "ตำแหน่งที่แสดง"
+
+msgid "messages popups banners"
+msgstr "ข้อความ ป๊อปอัป แบนเนอร์"
+
+msgid "How long they stay"
+msgstr "แสดงนานเท่าไร"
+
+msgid "Also over a window that fills the screen"
+msgstr "แสดงทับหน้าต่างเต็มจอด้วย"
+
+msgid "Programs with notifications"
+msgstr "โปรแกรมที่แจ้งเตือน"
+
+msgid "Every day between two hours"
+msgstr "ทุกวันระหว่างสองเวลา"
+
+msgid "Below, where lines end"
+msgstr "ด้านล่าง ฝั่งท้ายบรรทัด"
+
+msgid "As all others"
+msgstr "เหมือนโปรแกรมอื่น"
+
+msgid "Without popping up"
+msgstr "ไม่เด้งขึ้นมา"
+
+msgid "Another program shows the notifications now. When it ends, Plumora does."
+msgstr "ตอนนี้มีโปรแกรมอื่นแสดงการแจ้งเตือนอยู่ เมื่อโปรแกรมนั้นปิด Plumora จะแสดงแทน"
+
+msgid "Only urgent ones pop up. The others are kept"
+msgstr "แสดงเฉพาะเรื่องด่วน ที่เหลือเก็บไว้ให้"
+
+msgid "Urgent ones stay until you close them"
+msgstr "เรื่องด่วนอยู่จนกว่าคุณจะปิด"

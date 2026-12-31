@@ -1,7 +1,7 @@
 //! What every page needs: the words, the settings, and how the computer is.
 
 use alovira::{TextStyle, Ui, Weight, vec2};
-use plumora_look::link::{Act, Bluetooth, Light, Network, Power, Sound, State};
+use plumora_look::link::{Act, Bluetooth, Light, Network, NoticeStand, Power, Sound, State};
 use plumora_look::programs::{Kind, Startup};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
@@ -45,6 +45,8 @@ pub struct Computer {
     pub sound: Option<Sound>,
     pub power: Option<Power>,
     pub screen: Option<Light>,
+    /// Who sends notices, and who shows them.
+    pub notices: Option<NoticeStand>,
     /// The Wi-Fi network whose password somebody types, and what is typed.
     pub asked: Option<(plumora_look::link::NetId, String)>,
     /// The network whose code is shown.
@@ -90,6 +92,7 @@ impl Computer {
             State::Bluetooth(bluetooth) => self.bluetooth = Some(bluetooth),
             State::Sound(sound) => self.sound = Some(sound),
             State::Power(power) => self.power = Some(power),
+            State::NoticeStand(stand) => self.notices = Some(stand),
             State::Screen(light) => self.screen = light,
             _ => {}
         }

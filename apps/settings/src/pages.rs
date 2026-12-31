@@ -12,6 +12,7 @@ mod keyboard;
 mod language;
 mod mouse;
 mod network;
+mod notices;
 mod people;
 mod personalize;
 mod power;
@@ -47,7 +48,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 21] = [
+pub static PAGES: [Page; 22] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -169,6 +170,14 @@ pub static PAGES: [Page; 21] = [
         draw: startup::draw,
     },
     Page {
+        name: "notices",
+        title: to_say("Notifications"),
+        group: SYSTEM,
+        icon: picture!("icons", "message"),
+        finds: notices::FINDS,
+        draw: notices::draw,
+    },
+    Page {
         name: "people",
         title: to_say("People"),
         group: SYSTEM,
@@ -233,8 +242,8 @@ mod tests {
     use alovira::{Context, Ui, vec2};
     use plumora_look::Desktop;
     use plumora_look::link::{
-        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Hotspot, Kind, Level, Light, Net, NetId, Network, Plan,
-        Power, Question, Radio, Sound, Stand,
+        Battery, BlueDevice, Bluetooth, Device, Flow, Guard, Hotspot, Kind, Level, Light, Net, NetId, Network,
+        NoticeStand, Plan, Power, Question, Radio, Sender, Sound, Stand,
     };
     use plumora_look::words::{Language, Words};
 
@@ -272,6 +281,10 @@ mod tests {
             }),
             screen: Some(Light { now: 50, most: 100 }),
             asked: Some((id, "secret".into())),
+            notices: Some(NoticeStand {
+                senders: vec![Sender { program: "org.a.Mail".into(), name: "Mail".into() }],
+                ..NoticeStand::default()
+            }),
             hotspot: Some(["Mine".into(), "secret".into()]),
             ..Computer::default()
         }
