@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Leave, SessionAct, State, Talk, Topic, ask_session};
+use plumora_link::{Act, Leave, LeaveAct, SessionAct, State, Talk, Topic, ask_session};
 
 use crate::failure::Failure;
 
@@ -14,7 +14,7 @@ const HOW: [(&str, Leave); 5] = [
     ("hibernate", Leave::Hibernate),
 ];
 
-/// The daemon says at its start what the computer can do, and may still be about to.
+/// The daemon looks what the computer can do now, and may have only just begun.
 const PATIENCE: Duration = Duration::from_secs(6);
 
 /// Shows the choice, or begins with this one. What is not saved is asked for either way.
@@ -40,10 +40,15 @@ fn known(how: &str) -> Result<Leave, Failure> {
 }
 
 fn can(talk: &mut Talk, leave: Leave) -> Result<bool, Failure> {
+    // What it has known since its start may be old. The number tells the answer from that.
+    let number = std::process::id();
+    talk.act(Act::Leaving(LeaveAct::Look(number)))?;
     talk.follow(&[Topic::Ways])?;
     let end = Instant::now() + PATIENCE;
     while let Some(state) = talk.state_until(end)? {
-        if let State::Ways(ways) = state {
+        if let State::Ways(ways) = state
+            && ways.look == number
+        {
             return Ok(ways.all.iter().any(|way| way.leave == leave));
         }
     }

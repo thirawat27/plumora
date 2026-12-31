@@ -160,7 +160,9 @@ impl<'a, 'b> Sheet<'a, 'b> {
             Stage::Looks(leave, _) | Stage::Goes(Leaves { leave, .. }) => {
                 self.sign(*leave);
                 self.text(words.say("One moment…"), &TITLE, ink, 16.0);
-                self.buttons(&[(words.say("Stay"), Does::Stay)], marked)
+                // Once it was asked for, nobody can promise that the computer stays on.
+                let name = if matches!(stage, Stage::Goes(_)) { "Close" } else { "Stay" };
+                self.buttons(&[(words.say(name), Does::Stay)], marked)
             }
             Stage::Blocked(leave, blocks) => {
                 self.sign(*leave);
