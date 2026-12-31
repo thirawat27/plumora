@@ -14,6 +14,7 @@ ask() {
 fail() {
     echo "FAILED: $*"
     echo "--- the session:"; tail -n 60 /tmp/session.log
+    echo "--- what one can type and click with:"; grep '^[NH]:' /proc/bus/input/devices
     echo "--- the system:"; journalctl --boot --no-pager --lines 60 --priority warning
     echo "failed $*" >&3
     read -r answer <&3
@@ -33,10 +34,19 @@ until_so() {
 as_plum() { runuser -u plum -- env XDG_RUNTIME_DIR="/run/user/$(id -u plum)" "$@"; }
 socket() { as_plum sh -c 'ls "$XDG_RUNTIME_DIR" | grep -x "wayland-[0-9]*" | head -n 1'; }
 has_socket() { [ -n "$(socket)" ]; }
-gone() { ! pgrep -x plumora-wm && ! pgrep -x plumora-session && ! pgrep -x plumora-bar && ! pgrep -x plumora-frames; }
+gone() { ! pgrep plumora; }
+# Login screens wait for this too: the driver of the screen may come after everything else.
+has_screen() { [ "$(loginctl show-seat seat0 --property=CanGraphical --value)" = yes ]; }
+# click <across> <down>: in thousandths of the screen, and as slowly as a hand. Libinput takes a button that goes up and
+# down again within a few milliseconds for a worn out one.
+click() {
+    ask move "$1" "$2"; sleep 0.04
+    ask down left; sleep 0.04
+    ask up left; sleep 0.04
+}
 
 # A check that cannot run must not look like one that has passed.
-for program in chvt find journalctl pgrep pkill runuser systemctl wayland-info; do
+for program in chvt find foot journalctl loginctl pgrep pkill runuser systemctl systemd-socket-activate wayland-info xterm; do
     command -v $program > /dev/null || fail "the machine has no $program"
 done
 
@@ -52,29 +62,125 @@ case $package in
 esac > /tmp/install.log 2>&1 || { cat /tmp/install.log; fail "the package does not install"; }
 [ "$(plumora-session --version)" = "plumora $(cat $given/version)" ] || fail "it has another version"
 
+# A page that tells what happens to it. No other server is on every distribution.
+cat > /tmp/page.sh <<'END'
+read -r _ path _
+while read -r line && [ "${#line}" -gt 1 ]; do :; done
+[ "$path" = / ] || echo "$path" >> /tmp/page.log
+answer='<!doctype html><title>A page</title><body style="background: #dff5e3; font: 24px sans-serif"><p>It works.
+<script>const tell = what => fetch("/" + what); tell("open"); onclick = () => tell("click"); onkeydown = event => tell(event.key)</script>'
+printf 'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s' "${#answer}" "$answer"
+END
+systemd-socket-activate --listen=127.0.0.1:8000 --accept --inetd sh /tmp/page.sh 2> /dev/null &
+mkdir /tmp/profile
+cat > /tmp/profile/user.js <<'END'
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("browser.preonboarding.enabled", false);
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("datareporting.policy.dataSubmissionEnabled", false);
+user_pref("termsofuse.bypassNotification", true);
+END
+chown -R plum /tmp/profile
+# This runs in a terminal: it writes down what is typed, and how large the terminal is whenever that changes.
+cat > /tmp/typed.sh <<'END'
+trap 'stty size > "/tmp/$1.size"' WINCH
+stty size > "/tmp/$1.size"
+printf 'Type a word: '
+while ! read -r word; do :; done
+echo "$word" > "/tmp/$1.word"
+while :; do sleep 0.1; done
+END
+
+# log_in <the window manager that has to come>
+log_in() {
+    systemctl start plumora-login.service || fail "the login does not start"
+    until_so 20 has_socket || fail "there is no Wayland socket"
+    display=$(socket)
+    until_so 5 on_screen wayland-info || fail "no program can come to it"
+    on_screen wayland-info | grep -q "wl_output" || fail "there is no screen"
+    until_so 5 knows_screen || fail "the services do not know of the screen"
+    # The kernel keeps only the first 15 letters of a name.
+    pgrep -x "$(echo "$1" | cut -c 1-15)" > /dev/null || fail "$1 is not at work"
+}
+on_screen() { as_plum env WAYLAND_DISPLAY="$display" "$@"; }
+surroundings() { as_plum systemctl --user show-environment; }
+knows_screen() { surroundings | grep -qx "WAYLAND_DISPLAY=$display"; }
+
+log_out() {
+    pkill -TERM -x plumora-session
+    until_so 10 gone || fail "it does not end"
+    [ -z "$(socket)" ] || fail "its socket is still there"
+    until_so 5 sh -c '! systemctl is-active --quiet plumora-login.service'
+    [ "$(systemctl show --property=ExecMainStatus --value plumora-login.service)" = 0 ] || fail "it did not end well"
+}
+
+# use_programs <name of the pictures>: programs for Wayland and for X11, each with the keyboard and the mouse.
+use_programs() {
+    x11=$(surroundings | sed -n 's/^DISPLAY=//p')
+    [ -n "$x11" ] || fail "programs for X11 have no place"
+    rm -f /tmp/*.size /tmp/*.word /tmp/page.log
+
+    on_screen foot --window-size-pixels=700x500 sh /tmp/typed.sh foot > /tmp/foot.log 2>&1 &
+    until_so 20 test -s /tmp/foot.size || fail "the terminal does not start: $(cat /tmp/foot.log)"
+    sleep 1
+    for key in p l u m ret; do ask key $key; done
+    until_so 5 grep -qx plum /tmp/foot.word || fail "nothing can be typed in the terminal"
+    ask shot "$1-terminal"
+    small=$(cat /tmp/foot.size)
+    # Two clicks on its title, and two more: it fills the screen and comes back.
+    click 500 140; click 500 140
+    until_so 5 sh -c "[ \"\$(cat /tmp/foot.size)\" != '$small' ]" || { ask shot "$1-failed"; fail "the title does not react"; }
+    sleep 0.6
+    click 500 20; click 500 20
+    until_so 5 sh -c "[ \"\$(cat /tmp/foot.size)\" = '$small' ]" || { ask shot "$1-failed"; fail "the window does not come back"; }
+
+    as_plum env DISPLAY="$x11" xterm -geometry 80x24+0+0 -e sh /tmp/typed.sh xterm > /tmp/xterm.log 2>&1 &
+    until_so 20 test -s /tmp/xterm.size || fail "a program for X11 does not start: $(cat /tmp/xterm.log)"
+    sleep 1
+    for key in x 1 1 ret; do ask key $key; done
+    until_so 5 grep -qx x11 /tmp/xterm.word || fail "nothing can be typed in a program for X11"
+
+    browser=$(command -v firefox || command -v firefox-esr) || fail "the machine has no Firefox"
+    on_screen "$browser" --new-instance --profile /tmp/profile --width 900 --height 600 http://127.0.0.1:8000/ \
+        > /tmp/firefox.log 2>&1 &
+    until_so 90 grep -qx /open /tmp/page.log || fail "Firefox shows no page: $(tail -n 5 /tmp/firefox.log)"
+    sleep 3
+    click 500 500
+    until_so 10 grep -qx /click /tmp/page.log || { ask shot "$1-failed"; fail "Firefox does not hear the mouse"; }
+    ask key w
+    until_so 10 grep -qx /w /tmp/page.log || fail "Firefox does not hear the keyboard"
+    ask shot "$1-programs"
+
+    # Each time the next one below gets the keyboard.
+    for program in firefox xterm foot; do
+        ask key alt-f4
+        until_so 15 sh -c "! pgrep $program" || { ask shot "$1-failed"; fail "$program does not close"; }
+        sleep 0.5
+    done
+}
+
+# Nothing draws in three dimensions here, so the plain window manager has to come by itself.
 step "log in"
-systemctl start plumora-login.service || fail "the login does not start"
-until_so 20 has_socket || fail "there is no Wayland socket"
-display=$(socket)
-until_so 5 as_plum env WAYLAND_DISPLAY="$display" wayland-info || fail "no program can come to it"
-as_plum env WAYLAND_DISPLAY="$display" wayland-info | grep -q "wl_output" || fail "there is no screen"
-until_so 5 sh -c 'runuser -u plum -- env XDG_RUNTIME_DIR=/run/user/$(id -u plum) systemctl --user show-environment |
-    grep -qx "WAYLAND_DISPLAY='"$display"'"' || fail "the services do not know of the screen"
+until_so 20 has_screen || fail "the computer has no screen"
+log_in plumora-wm-plain
 
 step "look at the titles"
 until_so 5 pgrep -x plumora-frames || fail "nobody draws the titles"
-as_plum env WAYLAND_DISPLAY="$display" wayland-info > /tmp/offers || fail "no program can come to it"
+on_screen wayland-info > /tmp/offers || fail "no program can come to it"
 ! grep -q plumora_frames /tmp/offers || fail "every program may draw titles"
 
 step "look at the bar"
 until_so 5 pgrep -x plumora-bar || fail "there is no bar"
 sleep 4 # the first picture takes a while without a graphics card
 bar=$(pgrep -x plumora-bar)
-ask shot session
+ask shot plain
 pkill -KILL -x plumora-bar
 until_so 5 sh -c 'pgrep -x plumora-bar | grep -vx "'"$bar"'"' || fail "the bar does not come back"
 sleep 3
 ! grep -q "left out" /tmp/session.log || fail "the bar or the titles do not stay"
+
+step "use programs"
+use_programs plain
 
 step "go to another console and back"
 ask key ctrl-alt-f2
@@ -82,14 +188,19 @@ until_so 5 sh -c '[ "$(cat /sys/class/tty/tty0/active)" = tty2 ]' || fail "Ctrl+
 chvt 1
 until_so 5 sh -c '[ "$(cat /sys/class/tty/tty0/active)" = tty1 ]' || fail "it does not come back"
 sleep 0.5
-as_plum env WAYLAND_DISPLAY="$display" wayland-info > /dev/null || fail "it has not lived through it"
+on_screen wayland-info > /dev/null || fail "it has not lived through it"
 
 step "log out"
-pkill -TERM -x plumora-session
-until_so 10 gone || fail "it does not end"
-[ -z "$(socket)" ] || fail "its socket is still there"
-until_so 5 sh -c '! systemctl is-active --quiet plumora-login.service'
-[ "$(systemctl show --property=ExecMainStatus --value plumora-login.service)" = 0 ] || fail "it did not end well"
+log_out
+
+step "log in again, with blur and shadows drawn by the processor"
+systemctl set-environment WLR_RENDERER_ALLOW_SOFTWARE=1
+log_in plumora-wm
+until_so 5 pgrep -x plumora-bar || fail "there is no bar"
+sleep 5
+ask shot effects
+use_programs effects
+log_out
 
 step "remove"
 case $package in

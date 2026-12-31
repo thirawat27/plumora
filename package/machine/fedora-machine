@@ -2,9 +2,12 @@ dbus-broker
 dbus-tools
 dracut
 e2fsprogs
+firefox
+foot
 kbd
 procps-ng
 systemd-pam
 systemd-udev
 wayland-utils
 xkeyboard-config
+xterm

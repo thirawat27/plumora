@@ -1,7 +1,11 @@
 dbus
+firefox
+foot
 kbd
 mkinitcpio
 procps-ng
+ttf-dejavu
 vulkan-swrast
 wayland-utils
 xkeyboard-config
+xterm

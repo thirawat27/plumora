@@ -1,6 +1,7 @@
 dbus
 dbus-user-session
 e2fsprogs
+foot
 initramfs-tools
 kbd
 libpam-systemd
@@ -9,3 +10,4 @@ systemd-sysv
 udev
 wayland-utils
 xkb-data
+xterm

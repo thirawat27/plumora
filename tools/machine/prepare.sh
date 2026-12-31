@@ -10,7 +10,17 @@ debian | ubuntu)
     kernel=linux-image-generic
     [ "$ID" = ubuntu ] || kernel=linux-image-amd64
     apt-get --quiet=2 update
-    DEBIAN_FRONTEND=noninteractive apt-get --quiet=2 --yes --no-install-recommends install $kernel
+    if [ "$ID" = ubuntu ]; then
+        # Its own Firefox is a snap, which needs the network at its first start. Mozilla has a real one.
+        browser=firefox place=/etc/apt/keyrings/mozilla.asc
+        curl --fail --silent --show-error --location --output $place https://packages.mozilla.org/apt/repo-signing-key.gpg
+        echo "deb [signed-by=$place] https://packages.mozilla.org/apt mozilla main" > /etc/apt/sources.list.d/mozilla.list
+        printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' > /etc/apt/preferences.d/mozilla
+        apt-get --quiet=2 update
+    else
+        browser=firefox-esr
+    fi
+    DEBIAN_FRONTEND=noninteractive apt-get --quiet=2 --yes --no-install-recommends install $kernel $browser
     rm -rf /var/lib/apt/lists/*
     [ -n "$(ls /boot/initrd.img-* 2> /dev/null)" ] || update-initramfs -c -k all ;;
 fedora)

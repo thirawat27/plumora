@@ -54,7 +54,7 @@ impl Drop for Machine {
 fn qemu(folder: &Path, sockets: &Path) -> Command {
     let mut command = Command::new("qemu-system-x86_64");
     command.current_dir(folder).stdin(Stdio::null());
-    command.args(["-machine", "q35", "-accel", "kvm", "-accel", "tcg", "-cpu", "max", "-smp", "2", "-m", "2048"]);
+    command.args(["-machine", "q35", "-accel", "kvm", "-accel", "tcg", "-cpu", "max", "-smp", "2", "-m", "3072"]);
     command.args(["-no-reboot", "-display", "none", "-monitor", "none", "-serial", "stdio", "-nic", "none"]);
     command.args(["-device", "virtio-vga,xres=1366,yres=768", "-device", "qemu-xhci"]);
     command.args(["-device", "usb-kbd", "-device", "usb-tablet", "-device", "virtio-rng-pci"]);
