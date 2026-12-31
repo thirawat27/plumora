@@ -101,3 +101,35 @@ pub static POINTER_SIZE: Setting<Number> =
 
 /// The theme of the pointer. `default` is that of the system.
 pub static POINTER_THEME: Setting<Text> = Setting { name: "pointer.theme", kind: Text("default") };
+
+/// Whether each window keeps the language that somebody has written in it last.
+pub static KEEP_LAYOUT: Setting<Switch> = Setting { name: "keyboard.by_window", kind: Switch(false) };
+
+/// Whether Shift, Ctrl, Alt and Super count for the next key when they are tapped.
+pub static STICKY: Setting<Switch> = Setting { name: "keyboard.one_by_one", kind: Switch(false) };
+
+/// For how many milliseconds a key has to be held until it counts.
+pub static SLOW: Setting<Number> = Setting { name: "keyboard.slow", kind: Number { usual: 0, least: 0, most: 2000 } };
+
+/// For how many milliseconds the same key does not count again.
+pub static BOUNCE: Setting<Number> =
+    Setting { name: "keyboard.bounce", kind: Number { usual: 0, least: 0, most: 2000 } };
+
+/// Whether the numbers at the right side move the pointer.
+pub static MOUSE_KEYS: Setting<Switch> = Setting { name: "keyboard.pointer", kind: Switch(false) };
+
+/// After how many milliseconds a pointer that rests clicks. 0 is never.
+pub static REST_CLICK: Setting<Number> =
+    Setting { name: "mouse.rest_click", kind: Number { usual: 0, least: 0, most: 5000 } };
+
+/// Whether the middle button writes what was marked last.
+pub static MIDDLE_PASTE: Setting<Switch> = Setting { name: "mouse.paste", kind: Switch(true) };
+
+/// Whether the pointer is hidden while somebody types.
+pub static HIDE_POINTER: Setting<Switch> = Setting { name: "pointer.hide_typing", kind: Switch(false) };
+
+/// Whether a program opens its window again where it was the last time.
+pub static REMEMBER: Setting<Switch> = Setting { name: "windows.remember", kind: Switch(false) };
+
+/// Whether a game that fills the screen may show each picture at once.
+pub static TEARING: Setting<Switch> = Setting { name: "windows.tearing", kind: Switch(false) };

@@ -48,6 +48,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `windows.follow` | `false` | The window below the pointer has the keyboard, without a click |
 | `windows.raise` | `false` | That window comes to the front as well, after a moment |
 | `windows.spaces` | `4` | How many workspaces there are after the login, from 1 to 12 |
+| `windows.remember` | `false` | A program opens its window again where it was the last time, and as large |
+| `windows.tearing` | `false` | A game that fills the screen may show each picture at once, which can tear it in two |
 | `windows.top_left` | `"nothing"` | What the pointer does that rests in the corner at the top left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
 | `windows.top_right` | `"nothing"` | What the pointer does that rests in the corner at the top right: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
 | `windows.bottom_left` | `"nothing"` | What the pointer does that rests in the corner at the bottom left: `"desktop"` puts all windows away, `"next"` and `"previous"` go to another workspace |
@@ -57,6 +59,11 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `keyboard.repeat` | `25` | How often a held key comes again in a second, from 0 to 80 |
 | `keyboard.delay` | `600` | After how many milliseconds that begins, from 150 to 1500 |
 | `keyboard.numbers` | `false` | The keys at the right side write numbers after the login |
+| `keyboard.by_window` | `false` | Each window keeps the language that you have written in it last |
+| `keyboard.one_by_one` | `false` | Shift, Ctrl, Alt and Super count for the next key when you tap them |
+| `keyboard.slow` | `0` | For how many milliseconds a key has to be held until it counts, up to 2000 |
+| `keyboard.bounce` | `0` | For how many milliseconds the same key does not count again, up to 2000 |
+| `keyboard.pointer` | `false` | The numbers at the right side of the keyboard move the pointer and click |
 | `keyboard.keys` | `[]` | Keys that do something else than usual, see [below](#keys-and-screens) |
 | `screens.all` | `[]` | The size, the scale and the place of screens, see [below](#keys-and-screens) |
 | `mouse.speed` | `0` | From -100 to 100 |
@@ -65,6 +72,8 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `mouse.left_handed` | `false` | Changes the buttons with each other |
 | `mouse.scroll` | `100` | How far the wheel scrolls, from 25 to 400 percent |
 | `mouse.middle` | `false` | Both buttons at once are the middle one |
+| `mouse.paste` | `true` | The middle button writes what you have marked last |
+| `mouse.rest_click` | `0` | After how many milliseconds a pointer that rests clicks, up to 5000. 0 is never |
 | `touchpad.speed` | `0` | From -100 to 100 |
 | `touchpad.natural` | `true` | Two fingers move the page and not the view |
 | `touchpad.left_handed` | `false` | Changes the buttons with each other |
@@ -74,6 +83,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `touchpad.typing` | `true` | The touchpad rests while you type |
 | `pointer.size` | `24` | How large the pointer is, from 16 to 96. Programs that are open follow when you start them again |
 | `pointer.theme` | `"default"` | The look of the pointer. `"default"` is that of the system |
+| `pointer.hide_typing` | `false` | The pointer is hidden while you type |
 
 The settings that begin with `windows`, `keyboard`, `mouse`, `touchpad` and `pointer` are for the window manager, Luminus.
 Lines of your own for it, such as keys and rules, go into `~/.config/luminus/luminus.conf`. What you have chosen here

@@ -6,9 +6,10 @@ use std::{env, fs, io};
 use crate::file::Settings;
 use crate::manager::*;
 use crate::setting::Named;
+use crate::table::STILL;
 
 /// Those that the window manager has too, with their name there.
-static SAME: [(&dyn Named, &str); 22] = [
+static SAME: [(&dyn Named, &str); 27] = [
     (&GAP, "gap"),
     (&CORNERS, "corners"),
     (&SHADOWS, "shadows"),
@@ -31,6 +32,11 @@ static SAME: [(&dyn Named, &str); 22] = [
     (&TOUCHPAD_TYPING, "touchpad typing"),
     (&POINTER_SIZE, "cursor size"),
     (&POINTER_THEME, "cursor theme"),
+    (&SLOW, "slow keys"),
+    (&BOUNCE, "bounce keys"),
+    (&MOUSE_KEYS, "mouse keys"),
+    (&REST_CLICK, "rest click"),
+    (&REMEMBER, "remember"),
 ];
 
 /// Its file: the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
@@ -53,6 +59,18 @@ fn text(settings: &Settings, own: &str) -> String {
     if settings.get(&FOLLOW) {
         line("focus", "pointer");
         line("focus raise", if settings.get(&RAISE) { "300" } else { "0" });
+    }
+    for (setting, usual, name, value) in [
+        (&STILL, false, "animations", "no"),
+        (&KEEP_LAYOUT, false, "keyboard remember", "window"),
+        (&STICKY, false, "sticky keys", "yes"),
+        (&MIDDLE_PASTE, true, "middle paste", "no"),
+        (&HIDE_POINTER, false, "cursor hide typing", "yes"),
+        (&TEARING, false, "tearing", "fullscreen"),
+    ] {
+        if settings.get(setting) != usual {
+            line(name, value);
+        }
     }
     for (setting, place) in [
         (&TOP_LEFT, "top-left"),
@@ -127,6 +145,8 @@ mod tests {
         let mut settings = Settings::default();
         for (name, word) in [
             ("windows.gap", "20"),
+            ("keyboard.one_by_one", "on"),
+            ("mouse.paste", "off"),
             ("windows.follow", "on"),
             ("windows.top_left", "desktop"),
             ("keyboard.layouts", "us(dvorak), th"),
@@ -150,6 +170,8 @@ mod tests {
                 "cursor theme = Adaend = rm",
                 "focus = pointer",
                 "focus raise = 0",
+                "sticky keys = yes",
+                "middle paste = no",
                 "corner top-left = show-desktop",
                 "screen DP-1 = scale 1.5",
                 "key super+b = run firefox --a=b",

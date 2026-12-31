@@ -102,7 +102,7 @@ pub static LANGUAGE: Setting<Text> = Setting { name: "language.desktop", kind: T
 /// The one whose dates, numbers and money they write.
 pub static FORMATS: Setting<Text> = Setting { name: "language.formats", kind: Text("system") };
 
-pub static ALL: [&dyn Named; 50] = [
+pub static ALL: [&dyn Named; 60] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -153,6 +153,16 @@ pub static ALL: [&dyn Named; 50] = [
     &TOUCHPAD_TYPING,
     &POINTER_SIZE,
     &POINTER_THEME,
+    &KEEP_LAYOUT,
+    &STICKY,
+    &SLOW,
+    &BOUNCE,
+    &MOUSE_KEYS,
+    &REST_CLICK,
+    &MIDDLE_PASTE,
+    &HIDE_POINTER,
+    &REMEMBER,
+    &TEARING,
 ];
 
 pub fn called(name: &str) -> Option<&'static dyn Named> {
