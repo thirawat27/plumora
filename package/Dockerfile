@@ -11,6 +11,8 @@ RUN sh /package/system.sh install build
 COPY package/luminus package/libraries.sh /package/
 COPY package/any/libraries /package/any/
 COPY package/any/patches /package/any/patches
+COPY package/alpine/musl.h /package/alpine/
+COPY package/alpine/patches /package/alpine/patches
 RUN sh /package/libraries.sh
 # Rust looks for the libraries by their names alone.
 ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig LIBRARY_PATH=/usr/lib/plumora/lib
@@ -23,7 +25,7 @@ ARG RUST
 # Alpine: programs for musl are static if nothing else is said, and those cannot load the driver of the screen.
 ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=cc \
     CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS=-Ctarget-feature=-crt-static
-ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN curl --fail --silent --show-error --location https://sh.rustup.rs | \
     sh -s -- -y --profile minimal --component clippy --default-toolchain "$RUST"
 

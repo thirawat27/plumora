@@ -71,6 +71,7 @@ while read -r name enough version _ address sum options; do
     [ -s "$(find "$place/licenses/$name" -type f | head -n 1)" ] || { echo "$name: has no license" >&2; exit 1; }
 done < "$work/list"
 
+[ ! -e "$own/musl.h" ] || export CFLAGS="-include $own/musl.h"
 {
     # An old compiler warns of what it does not know yet.
     meson setup "$work/luminus" $luminus --prefix=/usr --libexecdir=lib --buildtype=release \

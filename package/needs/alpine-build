@@ -23,6 +23,7 @@ meson
 pango-dev
 patch
 pixman-dev
+setpriv
 tar
 vulkan-headers
 vulkan-loader-dev
