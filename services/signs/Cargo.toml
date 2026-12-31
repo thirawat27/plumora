@@ -7,10 +7,13 @@ license.workspace = true
 publish = false
 
 [dependencies]
-futures-util.workspace = true
+plumora-bus.workspace = true
 plumora-link.workspace = true
 serde.workspace = true
 zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
 
 [lints]
 workspace = true

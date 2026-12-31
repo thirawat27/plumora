@@ -1,11 +1,10 @@
 //! With a real bus, and a program on it that has an icon, a menu and a number.
 
 use std::collections::HashMap;
-use std::io::{BufRead, BufReader};
-use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant};
 
+use plumora_bus::Trial;
 use plumora_link::{SignAct, SignMenu, State};
 use plumora_signs::Signs;
 use zbus::{Connection, ObjectPath, Variant, connection};
@@ -13,37 +12,6 @@ use zbus::{Connection, ObjectPath, Variant, connection};
 const WATCHER: &str = "org.kde.StatusNotifierWatcher";
 const ITEM: &str = "/StatusNotifierItem";
 const MENU: &str = "/Menu";
-
-struct Bus {
-    daemon: Child,
-    address: String,
-}
-
-impl Bus {
-    fn new() -> Self {
-        Self::at(None)
-    }
-
-    /// Where another one was before.
-    fn at(address: Option<&str>) -> Self {
-        let mut daemon = Command::new("dbus-daemon")
-            .args(["--session", "--nofork", "--print-address"])
-            .args(address.map(|address| format!("--address={address}")))
-            .stdout(Stdio::piped())
-            .spawn()
-            .expect("the tests need dbus-daemon");
-        let mut address = String::new();
-        BufReader::new(daemon.stdout.take().unwrap()).read_line(&mut address).unwrap();
-        Self { daemon, address: address.trim().to_string() }
-    }
-}
-
-impl Drop for Bus {
-    fn drop(&mut self) {
-        self.daemon.kill().unwrap();
-        self.daemon.wait().unwrap();
-    }
-}
 
 struct Item {
     icon: String,
@@ -107,7 +75,7 @@ impl Menu {
     }
 }
 
-fn program(bus: &Bus, done: &Sender<String>) -> Connection {
+fn program(bus: &Trial, done: &Sender<String>) -> Connection {
     let item = Item { icon: "mail-read".into(), done: done.clone() };
     let menu = Menu { is_filled: false, done: done.clone() };
     let builder = connection::Builder::address(bus.address.as_str()).serve_at(ITEM, item).serve_at(MENU, menu);
@@ -158,7 +126,7 @@ fn icons(state: State) -> Option<Vec<(u32, String)>> {
 
 #[test]
 fn a_sign_comes_changes_and_goes_with_its_program() {
-    let bus = Bus::new();
+    let bus = Trial::new();
     let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
@@ -182,7 +150,7 @@ fn a_sign_comes_changes_and_goes_with_its_program() {
 
 #[test]
 fn a_click_opens_the_menu_of_a_program_that_knows_no_click() {
-    let bus = Bus::new();
+    let bus = Trial::new();
     let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
@@ -206,7 +174,7 @@ fn a_click_opens_the_menu_of_a_program_that_knows_no_click() {
 
 #[test]
 fn a_number_stays_until_its_program_goes() {
-    let bus = Bus::new();
+    let bus = Trial::new();
     let (_signs, told) = start(&bus.address);
     let (sender, _done) = channel();
     let program = program(&bus, &sender);
@@ -225,7 +193,7 @@ fn a_number_stays_until_its_program_goes() {
 #[test]
 fn the_wheel_goes_the_way_that_a_program_counts() {
     const AYATANA: &str = "/org/ayatana/NotificationItem/mail";
-    let bus = Bus::new();
+    let bus = Trial::new();
     let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
@@ -242,7 +210,7 @@ fn the_wheel_goes_the_way_that_a_program_counts() {
 
 #[test]
 fn a_bus_can_end_and_come_again() {
-    let bus = Bus::new();
+    let bus = Trial::new();
     // Without the number that only this one has.
     let place = bus.address.split(',').next().unwrap().to_string();
     let (_signs, told) = start(&place);
@@ -252,7 +220,7 @@ fn a_bus_can_end_and_come_again() {
     wait(&told, |state| icons(state).filter(|all| all.len() == 1));
     drop(bus);
     wait(&told, |state| icons(state)?.is_empty().then_some(()));
-    let bus = Bus::at(Some(&place));
+    let bus = Trial::at(Some(&place));
     let program = self::program(&bus, &sender);
     show(&program);
     wait(&told, |state| icons(state).filter(|all| all.len() == 1));
@@ -260,7 +228,7 @@ fn a_bus_can_end_and_come_again() {
 
 #[test]
 fn a_program_that_never_answers_holds_nobody_up() {
-    let bus = Bus::new();
+    let bus = Trial::new();
     let (_signs, told) = start(&bus.address);
     let (sender, _done) = channel();
     let other = zbus::block_on(connection::Builder::address(bus.address.as_str()).build()).unwrap();

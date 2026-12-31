@@ -15,6 +15,7 @@ bitflags = "2.13.4"
 futures-util = { version = "0.3", default-features = false }
 jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
+plumora-bus = { path = "crates/bus" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
 plumora-programs = { path = "crates/programs" }

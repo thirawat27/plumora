@@ -6,8 +6,9 @@ use std::path::{Path, PathBuf};
 use toml::{Table, Value};
 
 /// The crates in `crates/`, each with those that it may use.
-const LAYERS: [(&str, &[&str]); 7] = [
+const LAYERS: [(&str, &[&str]); 8] = [
     ("base", &[]),
+    ("bus", &["base"]),
     ("words", &["base"]),
     ("settings", &["base", "words"]),
     ("link", &["base", "settings"]),
@@ -42,7 +43,7 @@ fn allowed(own: &str, used: &str) -> bool {
         Some(("crates", own)) => {
             layer.is_some_and(|used| LAYERS.iter().any(|(name, may)| *name == own && may.contains(&used)))
         }
-        Some(("services", _)) => matches!(layer, Some("base" | "link")),
+        Some(("services", _)) => matches!(layer, Some("base" | "bus" | "link")),
         Some(("apps", "daemon")) => layer.is_some() || used.starts_with("services/"),
         Some(("apps", _)) => layer.is_some(),
         _ => false,

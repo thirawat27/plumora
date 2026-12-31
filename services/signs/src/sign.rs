@@ -2,12 +2,13 @@
 
 use std::collections::HashMap;
 
+use plumora_bus::{clean, is_refused};
 use plumora_link::{Drawn, Sign};
 use zbus::{Connection, Variant};
 
 use crate::calls::{self, LONGEST, Silence};
 use crate::pixels;
-use crate::texts::{clean, plain};
+use crate::texts::plain;
 
 /// The names of the interface: that of KDE, which all use, and the one of the standard.
 pub const NAMES: [&str; 2] = ["org.kde.StatusNotifierItem", "org.freedesktop.StatusNotifierItem"];
@@ -76,7 +77,7 @@ pub async fn ask(connection: &Connection, place: &Place) -> Result<Told, Silence
                     return Ok(read(&values, program, interface));
                 }
             }
-            Err(error) if calls::is_refused(&error) => {}
+            Err(error) if is_refused(&error) => {}
             // It does not answer, and would not answer the other question.
             Err(_) => return Err(Silence::Busy),
         }

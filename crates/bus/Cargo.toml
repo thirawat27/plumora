@@ -1,0 +1,19 @@
+[package]
+name = "plumora-bus"
+description = "How the services of Plumora talk on D-Bus"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+futures-util.workspace = true
+serde.workspace = true
+zbus.workspace = true
+
+[features]
+# A bus for tests.
+trial = []
+
+[lints]
+workspace = true

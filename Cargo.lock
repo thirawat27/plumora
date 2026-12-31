@@ -2108,6 +2108,15 @@ name = "plumora-base"
 version = "1.0.0-alpha.0"
 
 [[package]]
+name = "plumora-bus"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "futures-util",
+ "serde",
+ "zbus",
+]
+
+[[package]]
 name = "plumora-daemon"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2183,7 +2192,7 @@ dependencies = [
 name = "plumora-signs"
 version = "1.0.0-alpha.0"
 dependencies = [
- "futures-util",
+ "plumora-bus",
  "plumora-link",
  "serde",
  "zbus",

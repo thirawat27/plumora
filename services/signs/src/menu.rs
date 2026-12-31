@@ -4,7 +4,7 @@ use plumora_link::{Drawn, Line, Mark};
 use zbus::message::Flags;
 use zbus::{Connection, Message, Structure, Variant};
 
-use crate::calls::{self, LONGEST};
+use crate::calls::LONGEST;
 use crate::texts::label;
 
 pub const NAME: &str = "com.canonical.dbusmenu";
@@ -27,7 +27,7 @@ pub async fn ask(connection: &Connection, place: &Place, opens: Option<i32>) -> 
     // Some fill it only now. Not all know the question.
     if let Some(line) = opens
         && let Err(error) = connection.call_method(owner, path, Some(NAME), "AboutToShow", &(line,)).await
-        && !calls::is_refused(&error)
+        && !plumora_bus::is_refused(&error)
     {
         return None;
     }

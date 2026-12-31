@@ -6,13 +6,14 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use plumora_bus::{BUS, ask, is_refused};
 use plumora_link::{Line, Sign, SignAct, SignMenu, State};
 use zbus::message::Flags;
 use zbus::{Connection, Message, Variant};
 
 use crate::badges::{self, Badges};
 use crate::bus::{self, Listed};
-use crate::calls::{self, BUS, Silence};
+use crate::calls::Silence;
 use crate::events::Event;
 use crate::menu;
 use crate::sign::{self, NAMES, Place, Told};
@@ -30,9 +31,6 @@ const OFTEN: u32 = 20;
 const TOGETHER: Duration = Duration::from_millis(50);
 /// A program that has never answered may be busy with its start.
 const TRIES: u32 = 5;
-/// How long until the bus is looked for again.
-const AGAIN: Duration = Duration::from_secs(2);
-const LONG_AGAIN: Duration = Duration::from_secs(60);
 
 struct Item {
     number: u32,
@@ -76,45 +74,28 @@ struct Keeper<'a> {
 }
 
 pub fn run(address: Option<&str>, events: &Sender<Event>, heard: &Receiver<Event>, tell: &dyn Fn(State)) {
-    let (listed, mut last, mut pause) = (Listed::default(), (0, 0), AGAIN);
-    let mut before = String::new();
-    loop {
+    let (listed, mut last) = (Listed::default(), (0, 0));
+    plumora_bus::always("the bus of the session", heard, || {
         // Whoever starts later hears that there is nothing.
         tell(State::Signs(Vec::new()));
         tell(State::SignMenu(None));
         tell(State::Badges(Vec::new()));
-        let why = match bus::begin(address, events, &listed) {
-            Ok(connection) => {
-                let (items, badges) = (Vec::new(), Badges::default());
-                let mut keeper =
-                    Keeper { connection, events, tell, listed: &listed, items, badges, open: None, last, news: None };
-                keeper.look_around();
-                keeper.follow(heard);
-                (last, pause) = (keeper.last, AGAIN);
-                listed.lock().unwrap_or_else(PoisonError::into_inner).clear();
-                "it has ended".to_string()
-            }
-            Err(error) => error.to_string(),
-        };
-        if why != before {
-            eprintln!("plumora-daemon: the bus of the session: {why}");
-            before = why;
-        }
-        let until = Instant::now() + pause;
-        pause = (pause * 2).min(LONG_AGAIN);
-        // What comes meanwhile is for nobody.
-        while let Some(left) = until.checked_duration_since(Instant::now()) {
-            if matches!(heard.recv_timeout(left), Err(RecvTimeoutError::Disconnected)) {
-                return;
-            }
-        }
-    }
+        let connection = bus::begin(address, events, &listed)?;
+        let (items, badges) = (Vec::new(), Badges::default());
+        let mut keeper =
+            Keeper { connection, events, tell, listed: &listed, items, badges, open: None, last, news: None };
+        keeper.look_around();
+        keeper.follow(heard);
+        last = keeper.last;
+        listed.lock().unwrap_or_else(PoisonError::into_inner).clear();
+        Ok(())
+    });
 }
 
 impl Keeper<'_> {
     /// Finds the signs of programs that were there before.
     fn look_around(&mut self) {
-        let names = bus::ask(&self.connection, "ListNames", &());
+        let names = ask(&self.connection, "ListNames", &());
         let names = names.and_then(|answer| answer.body().deserialize::<Vec<String>>()).unwrap_or_default();
         let is_sign = |name: &&String| NAMES.iter().any(|start| name.starts_with(&format!("{start}-")));
         for name in names.iter().filter(is_sign) {
@@ -147,7 +128,7 @@ impl Keeper<'_> {
         let Some(mut place) = Place::read(text, sender) else { return };
         let mut name = None;
         if !place.owner.starts_with(':') {
-            let owner = bus::ask(&self.connection, "GetNameOwner", &(&place.owner,));
+            let owner = ask(&self.connection, "GetNameOwner", &(&place.owner,));
             let Ok(owner) = owner.and_then(|answer| answer.body().deserialize::<String>()) else { return };
             name = Some(std::mem::replace(&mut place.owner, owner));
         }
@@ -332,7 +313,7 @@ impl Keeper<'_> {
         thread::spawn(move || {
             let (owner, nowhere) = (Some(place.owner.as_str()), (0_i32, 0_i32));
             let call = connection.call_method(owner, place.path.as_str(), Some(interface), what, &nowhere);
-            if has_other && zbus::block_on(call).is_err_and(|error| calls::is_refused(&error)) {
+            if has_other && zbus::block_on(call).is_err_and(|error| is_refused(&error)) {
                 let _ = events.send(Event::Does(number, SignAct::Menu));
             }
         });

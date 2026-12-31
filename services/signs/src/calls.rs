@@ -2,12 +2,9 @@
 
 use std::fs;
 
-use zbus::{Connection, Error, fdo};
+use plumora_bus::{BUS, clean};
+use zbus::Connection;
 
-use crate::texts::clean;
-
-/// The bus itself.
-pub const BUS: &str = "org.freedesktop.DBus";
 /// The longest message that is looked at. No sign needs more.
 pub const LONGEST: usize = 48 << 20;
 
@@ -17,15 +14,6 @@ pub enum Silence {
     /// There is no such sign.
     Gone,
     Busy,
-}
-
-/// Whether the other side has answered that it does not know this, and not only been silent.
-pub fn is_refused(error: &Error) -> bool {
-    match error {
-        Error::MethodError(..) => true,
-        Error::FDO(error) => !matches!(**error, fdo::Error::NoReply(_) | fdo::Error::Timeout(_)),
-        _ => false,
-    }
 }
 
 /// What the kernel calls the program behind a connection. One in a container speaks through another.
