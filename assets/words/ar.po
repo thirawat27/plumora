@@ -1,7 +1,5 @@
 # The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
-
 # What stands in braces, such as {time}, is filled in by the program and keeps its English name.
-
 msgid ""
 msgstr ""
 "Language: ar\n"
@@ -133,10 +131,10 @@ msgstr "حفظ"
 # The panel
 
 #. Of a switch
-
 msgid "On"
 msgstr "تشغيل"
 
+#. Of a switch
 msgid "Off"
 msgstr "إيقاف"
 
@@ -381,7 +379,6 @@ msgid "Stay awake"
 msgstr "البقاء مستيقظًا"
 
 #. How long the computer stays awake
-
 msgid "Until {time}."
 msgstr "حتى {time}."
 
@@ -421,7 +418,6 @@ msgid "Shut the computer down?"
 msgstr "هل تريد إيقاف تشغيل الحاسوب؟"
 
 #. What was asked is done when these seconds are over
-
 msgid "By itself in {seconds} s"
 msgstr "تلقائيًا خلال {seconds} ث"
 
@@ -748,27 +744,22 @@ msgstr "لم يُعثر على شيء"
 # Dates and times
 
 #. The long date: Monday, 28 December 2026
-
 msgid "{weekday}, {day} {month} {year}"
 msgstr "{weekday}، {day} {month} {year}"
 
 #. A day where there is little room: Mon 28
-
 msgid "{weekday} {day}"
 msgstr "{weekday} {day}"
 
 #. The short date: Mon 28 Dec 2026
-
 msgid "{weekday} {day} {month} {year}"
 msgstr "{weekday} {day} {month} {year}"
 
 #. Before noon
-
 msgid "{time} AM"
 msgstr "{time} ص"
 
 #. After noon
-
 msgid "{time} PM"
 msgstr "{time} م"
 
@@ -830,92 +821,78 @@ msgid "December"
 msgstr "ديسمبر"
 
 msgctxt "short"
-
 msgid "Mon"
 msgstr "الاثنين"
 
 msgctxt "short"
-
 msgid "Tue"
 msgstr "الثلاثاء"
 
 msgctxt "short"
-
 msgid "Wed"
 msgstr "الأربعاء"
 
 msgctxt "short"
-
 msgid "Thu"
 msgstr "الخميس"
 
 msgctxt "short"
-
 msgid "Fri"
 msgstr "الجمعة"
 
 msgctxt "short"
-
 msgid "Sat"
 msgstr "السبت"
 
 msgctxt "short"
-
 msgid "Sun"
 msgstr "الأحد"
 
 msgctxt "short"
-
 msgid "Jan"
 msgstr "يناير"
 
 msgctxt "short"
-
 msgid "Feb"
 msgstr "فبراير"
 
 msgctxt "short"
-
 msgid "Mar"
 msgstr "مارس"
 
 msgctxt "short"
-
 msgid "Apr"
 msgstr "أبريل"
 
 msgctxt "short"
+msgid "May"
+msgstr "مايو"
 
+msgctxt "short"
 msgid "Jun"
 msgstr "يونيو"
 
 msgctxt "short"
-
 msgid "Jul"
 msgstr "يوليو"
 
 msgctxt "short"
-
 msgid "Aug"
 msgstr "أغسطس"
 
 msgctxt "short"
-
 msgid "Sep"
 msgstr "سبتمبر"
 
 msgctxt "short"
-
 msgid "Oct"
 msgstr "أكتوبر"
 
 msgctxt "short"
-
 msgid "Nov"
 msgstr "نوفمبر"
 
 msgctxt "short"
-
 msgid "Dec"
 msgstr "ديسمبر"
 
@@ -1393,53 +1370,6 @@ msgstr "فتح"
 msgid "Still counting …"
 msgstr "ما زال العد جاريًا …"
 
-# The start menu
-
-msgid "Search apps, files and settings"
-msgstr "ابحث في التطبيقات والملفات والإعدادات"
-
-msgid "Favorites"
-msgstr "المفضلة"
-
-msgid "All apps"
-msgstr "كل التطبيقات"
-
-msgid "Last used"
-msgstr "المستخدمة مؤخرًا"
-
-msgid "Games"
-msgstr "ألعاب"
-
-msgid "Programming"
-msgstr "برمجة"
-
-msgid "Office"
-msgstr "مكتب"
-
-msgid "Design"
-msgstr "رسوميات"
-
-msgid "Media"
-msgstr "وسائط"
-
-msgid "Internet"
-msgstr "إنترنت"
-
-msgid "Learning"
-msgstr "تعليم"
-
-msgid "Tools"
-msgstr "أدوات"
-
-msgid "Others"
-msgstr "أخرى"
-
-msgid "Places"
-msgstr "الأماكن"
-
-msgid "Recent files"
-msgstr "الملفات الأخيرة"
-
 msgid "Home folder"
 msgstr "المجلد الرئيسي"
 
@@ -1593,6 +1523,51 @@ msgstr "حتى"
 msgid "Less is warmer. Some screens cannot do this"
 msgstr "الأقل أدفأ. بعض الشاشات لا تدعم ذلك"
 
+msgid "Search apps, files and settings"
+msgstr "ابحث في التطبيقات والملفات والإعدادات"
+
+msgid "Favorites"
+msgstr "المفضلة"
+
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+msgid "Last used"
+msgstr "المستخدمة مؤخرًا"
+
+msgid "Games"
+msgstr "ألعاب"
+
+msgid "Programming"
+msgstr "برمجة"
+
+msgid "Office"
+msgstr "مكتب"
+
+msgid "Design"
+msgstr "رسوميات"
+
+msgid "Media"
+msgstr "وسائط"
+
+msgid "Internet"
+msgstr "إنترنت"
+
+msgid "Learning"
+msgstr "تعليم"
+
+msgid "Tools"
+msgstr "أدوات"
+
+msgid "Others"
+msgstr "أخرى"
+
+msgid "Places"
+msgstr "الأماكن"
+
+msgid "Recent files"
+msgstr "الملفات الأخيرة"
+
 msgid "Nothing here yet"
 msgstr "لا شيء هنا بعد"
 
@@ -1604,8 +1579,6 @@ msgstr "إضافة إلى المفضلة"
 
 msgid "Remove from the favorites"
 msgstr "إزالة من المفضلة"
-
-# The settings, as the search of the menu finds them. Those with small letters are other words for the one before
 
 msgid "night light theme colors black"
 msgstr "ليل فاتح سمة ألوان أسود"

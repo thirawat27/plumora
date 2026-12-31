@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::time::Instant;
 
 use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
-use plumora_look::link::{Badge, State, Topic};
+use plumora_look::link::{Act, Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Layer, Look, Screen, WindowId, Wish};
 use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel, show_picture};
@@ -44,6 +44,8 @@ pub struct Bars {
     menu: Option<Menu<Does>>,
     /// The program whose window somebody wants to see.
     raised: Option<String>,
+    /// The screen on which the start menu is open. Without a name it can be any.
+    start_on: Option<String>,
 }
 
 /// What programs and the computer itself show on the bar beside the windows.
@@ -114,7 +116,9 @@ impl Program for Bars {
         let whole = ui.area();
         let away = self.away.entry((screen.name.clone(), bar.edge)).or_default();
         // It stays as long as its menu is open, or its windows are looked at.
+        let has_start = self.start_on.as_ref().is_some_and(|name| name.is_empty() || *name == screen.name);
         let is_used = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer) || self.tips.holds(layer);
+        let is_used = is_used || has_start;
         let goes = !is_used && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
         let (is_away, rest) = away.follow(goes, ui.ctx.input.pointer.is_some(), Instant::now());
         if let Some(rest) = rest {
@@ -133,9 +137,14 @@ impl Program for Bars {
         let mut teller = Teller { tips: &mut self.tips, on: layer, rail, edge: bar.edge };
         let hidden = self.hidden.entry(screen.name.clone()).or_default();
         self.signs.tray.tell(desktop);
-        let shown = (&mut self.order, &mut self.signs);
+        let shown = (&mut self.order, &mut self.signs, has_start);
         let mut opened = show_parts(ui, &mut teller, shown, (&screen, &bar), desktop, hidden);
         self.tips.end(layer);
+        // Its button does that by itself.
+        let has_button = bar.parts.iter().flatten().any(|part| *part == Part::Start);
+        if has_start && !has_button && is_pressed(ui) {
+            desktop.act(Act::Menu(None));
+        }
         if self.menu.is_none() && opened.is_none() {
             // The program has only now told what is in it.
             opened = self.signs.tray.open(layer, desktop).map(|(spot, items)| (spot, all(items, Does::Tray)));
@@ -188,7 +197,7 @@ impl Program for Bars {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power, Topic::Raise]
+        &[Topic::Signs, Topic::SignMenu, Topic::Badges, Topic::Network, Topic::Sound, Topic::Power, Topic::Raise, Topic::Menu]
     }
 
     fn hear(&mut self, state: State, _: &mut Desktop) {
@@ -201,6 +210,7 @@ impl Program for Bars {
             }
             State::Badges(badges) => self.signs.badges = badges,
             State::Raise(program) => self.raised = Some(program),
+            State::Menu(screen) => self.start_on = screen,
             other => self.signs.status.hear(other),
         }
     }
@@ -214,7 +224,7 @@ fn all<T>(items: Vec<Item<T>>, does: impl Fn(T) -> Does) -> Vec<Item<Does>> {
 fn show_parts(
     ui: &mut Ui,
     teller: &mut Teller,
-    (order, signs): (&mut Order, &mut Signs),
+    (order, signs, has_start): (&mut Order, &mut Signs, bool),
     (screen, bar): (&Screen, &Bar),
     desktop: &mut Desktop,
     hidden: &mut Vec<WindowId>,
@@ -239,17 +249,26 @@ fn show_parts(
     for (number, Placed { part, start, long }) in placed.iter().copied().enumerate() {
         let place = rail.place(start, long);
         match part {
-            // What these two open does not exist yet.
             Part::Start => {
-                let response = show_button(ui, LOGO, place, 32.0);
+                let response = show_button(ui, LOGO, place, 32.0, has_start);
                 teller.tell(ui, &response, place, desktop.words.say("Start menu"));
+                if response.clicked {
+                    let screen = (!has_start).then(|| screen.name.clone());
+                    if !desktop.act(Act::Menu(screen)) {
+                        eprintln!("plumora-bar: the menu cannot open without plumora-daemon");
+                    }
+                } else if has_start && !response.hovered && is_pressed(ui) {
+                    // Everything else on the bar is beside the menu.
+                    desktop.act(Act::Menu(None));
+                }
             }
+            // What this opens does not exist yet.
             Part::Overview => {
-                let response = show_button(ui, OVERVIEW, place, 30.0);
+                let response = show_button(ui, OVERVIEW, place, 30.0, false);
                 teller.tell(ui, &response, place, desktop.words.say("All windows"));
             }
             Part::Desktop => {
-                let response = show_button(ui, DESKTOP, place, 30.0);
+                let response = show_button(ui, DESKTOP, place, 30.0, false);
                 teller.tell(ui, &response, place, desktop.words.say("Show the desktop"));
                 if response.clicked {
                     windows::show_desktop(screen, desktop, hidden);
@@ -289,6 +308,10 @@ fn show_parts(
     menu
 }
 
+fn is_pressed(ui: &Ui) -> bool {
+    ui.ctx.input.pressed || ui.ctx.input.secondary_clicked
+}
+
 fn line(ui: &mut Ui, rail: &Rail, at: f32) {
     let ((from, to), color) = (rail.line(at), ui.surface.separator());
     ui.painter().line(from, to, 1.0, color);
@@ -299,8 +322,8 @@ fn spot(teller: &Teller, place: Rect) -> Spot {
     Spot { on: teller.on.clone(), side: side(teller.edge), around: teller.rail.across(place) }
 }
 
-fn show_button(ui: &mut Ui, picture: Picture, place: Rect, size: f32) -> Response {
-    let response = button(ui, picture.name, place, false);
+fn show_button(ui: &mut Ui, picture: Picture, place: Rect, size: f32, on: bool) -> Response {
+    let response = button(ui, picture.name, place, on);
     show_picture(ui, Rect::from_center_size(place.center(), vec2(size, size)), picture);
     response
 }
