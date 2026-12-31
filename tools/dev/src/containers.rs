@@ -37,7 +37,8 @@ pub fn image(root: &Path, distribution: Distribution, target: &str) -> Result<St
 /// The start of running something in a container with the project at /work.
 pub fn inside(root: &Path) -> Command {
     let mut command = docker();
-    command.args(["run", "--rm", "--volume", &format!("{}:/work:ro", root.display())]);
+    // The screens of the tests lie in shared memory, and the 64 MB that Docker gives are too few for all at once.
+    command.args(["run", "--rm", "--shm-size", "1g", "--volume", &format!("{}:/work:ro", root.display())]);
     command
 }
 
