@@ -1,0 +1,18 @@
+//! What the desktop says, in the language of the person. The code has the English texts, so it reads as the screen does,
+//! and a text without a translation is still said. The other languages are the files in `assets/words`.
+//!
+//! `cargo plumora check` finds every text in `say("...")`, `fill("...", ...)` and `to_say("...")` that such a file
+//! lacks. A text that stands anywhere else, as in a table, goes through `to_say`.
+
+mod dates;
+mod language;
+mod po;
+mod usual;
+mod words;
+
+pub use language::Language;
+pub use usual::Hours;
+pub use words::{Words, to_say};
+
+#[cfg(test)]
+mod tests;

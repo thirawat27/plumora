@@ -1,0 +1,553 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "قائمة البدء"
+
+msgid "Panel with switches and calendar"
+msgstr "لوحة المفاتيح والتقويم"
+
+msgid "All windows"
+msgstr "كل النوافذ"
+
+msgid "Show the desktop"
+msgstr "إظهار سطح المكتب"
+
+msgid "Minimized"
+msgstr "مصغّرة"
+
+msgid "New window"
+msgstr "نافذة جديدة"
+
+msgid "Open with the other graphics card"
+msgstr "فتح ببطاقة الرسوميات الأخرى"
+
+msgid "Keep on the bar"
+msgstr "تثبيت في الشريط"
+
+msgid "Remove from the bar"
+msgstr "إزالة من الشريط"
+
+#. A window, or all windows of a program
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "No open windows"
+msgstr "لا نوافذ مفتوحة"
+
+msgid "Arrange the bar"
+msgstr "ترتيب الشريط"
+
+msgid "Settings of the bar"
+msgstr "إعدادات الشريط"
+
+msgid "Programs in the background"
+msgstr "البرامج في الخلفية"
+
+msgid "This program does not answer"
+msgstr "هذا البرنامج لا يستجيب"
+
+msgid "There is nothing in this menu"
+msgstr "لا شيء في هذه القائمة"
+
+msgid "{program} uses the microphone"
+msgstr "يستخدم {program} الميكروفون"
+
+msgid "{program} uses the camera"
+msgstr "يستخدم {program} الكاميرا"
+
+# Workspaces
+
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+msgid "Next workspace"
+msgstr "مساحة العمل التالية"
+
+msgid "Previous workspace"
+msgstr "مساحة العمل السابقة"
+
+msgid "Add a workspace"
+msgstr "إضافة مساحة عمل"
+
+msgid "Remove this workspace"
+msgstr "إزالة مساحة العمل هذه"
+
+msgid "Rename"
+msgstr "إعادة التسمية"
+
+msgid "Save"
+msgstr "حفظ"
+
+# The panel
+
+#. Of a switch
+msgid "On"
+msgstr "تشغيل"
+
+#. Of a switch
+msgid "Off"
+msgstr "إيقاف"
+
+msgid "Not available"
+msgstr "غير متاح"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Dark mode"
+msgstr "الوضع الداكن"
+
+msgid "Night light"
+msgstr "ضوء ليلي"
+
+msgid "Do not disturb"
+msgstr "عدم الإزعاج"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "No notifications"
+msgstr "لا إشعارات"
+
+msgid "Next month"
+msgstr "الشهر التالي"
+
+msgid "Previous month"
+msgstr "الشهر السابق"
+
+# Networks
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "شبكة سلكية"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "بيانات الهاتف"
+
+msgid "Hotspot"
+msgstr "نقطة اتصال"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "تتصل الأجهزة الأخرى بالإنترنت عبر هذا الحاسوب، ويترك هو شبكة Wi-Fi الخاصة به في هذه الأثناء."
+
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+msgid "Airplane mode"
+msgstr "وضع الطيران"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Not connected"
+msgstr "غير متصل"
+
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Almost there…"
+msgstr "أوشك على الانتهاء…"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+msgid "Forget"
+msgstr "نسيان"
+
+msgid "Saved"
+msgstr "محفوظة"
+
+msgid "Hidden network"
+msgstr "شبكة مخفية"
+
+msgid "Name of the network"
+msgstr "اسم الشبكة"
+
+msgid "Network details"
+msgstr "تفاصيل الشبكة"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Show the password"
+msgstr "إظهار كلمة المرور"
+
+msgid "Private key"
+msgstr "المفتاح الخاص"
+
+msgid "Password of the certificate"
+msgstr "كلمة مرور الشهادة"
+
+msgid "All networks"
+msgstr "كل الشبكات"
+
+msgid "Search again"
+msgstr "البحث مجددًا"
+
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+msgid "No networks nearby"
+msgstr "لا شبكات قريبة"
+
+msgid "No internet"
+msgstr "لا يوجد إنترنت"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "هذا الحاسوب متصل، لكن الشبكة لا تصل إلى الإنترنت."
+
+msgid "No cable"
+msgstr "لا يوجد كابل"
+
+msgid "This computer has no Wi-Fi."
+msgstr "لا يحتوي هذا الحاسوب على Wi-Fi."
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "أوقف مفتاح أو زر في الحاسوب شبكة Wi-Fi."
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "لا يمكن اختيار الشبكات هنا لأن NetworkManager لا يعمل على هذا الحاسوب."
+
+msgid "Open the login page"
+msgstr "فتح صفحة الدخول"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "تطلب هذه الشبكة تسجيل الدخول في صفحة ويب أولًا."
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "لا كلمة مرور لهذه الشبكة. قد يتمكن من حولك من قراءة ما يُرسل."
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "حماية هذه الشبكة قديمة وسهلة الكسر. لا يمكن إعدادها إلا في تفاصيل الشبكة."
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "تحتاج هذه الشبكة إلى حساب شركة أو مدرسة. أدخله في تفاصيل الشبكة."
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "تطلب شبكة VPN هذه كلمة المرور بطريقة لا يمكن عرضها هنا. احفظ كلمة المرور في تفاصيل الشبكة ثم شغّلها من جديد."
+
+msgid "The connection did not work. Try again."
+msgstr "لم ينجح الاتصال. حاول مرة أخرى."
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "خدمة الشبكة لا تستجيب. حاول بعد قليل."
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "الشبكة لا تستجيب. قد تفيد إعادة تشغيل الموجّه."
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "لا يُسمح لك بتغيير هذا. اسأل من يدير هذا الحاسوب."
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "رفضت الشبكة هذا الحاسوب. قد تكون كلمة المرور خاطئة أو الشبكة بعيدة جدًا."
+
+msgid "The password has at least 8 characters."
+msgstr "تتكون كلمة المرور من 8 أحرف على الأقل."
+
+msgid "This network is not nearby any more."
+msgstr "لم تعد هذه الشبكة قريبة."
+
+msgid "The password is wrong. Try again."
+msgstr "كلمة المرور غير صحيحة. حاول مرة أخرى."
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+msgid "Mute"
+msgstr "كتم الصوت"
+
+msgid "Volume of each app"
+msgstr "صوت كل تطبيق"
+
+msgid "Play on"
+msgstr "التشغيل على"
+
+msgid "Listen with"
+msgstr "الاستماع عبر"
+
+msgid "Microphone"
+msgstr "الميكروفون"
+
+msgid "The sound system does not answer"
+msgstr "نظام الصوت لا يستجيب"
+
+msgid "Brightness"
+msgstr "السطوع"
+
+msgid "Keyboard light"
+msgstr "إضاءة لوحة المفاتيح"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "البطارية"
+
+msgid "Plugged in"
+msgstr "موصول بالكهرباء"
+
+msgid "On battery"
+msgstr "على البطارية"
+
+msgid "The battery is almost empty"
+msgstr "البطارية على وشك النفاد"
+
+msgid "Plug the computer in soon."
+msgstr "وصّل الشاحن قريبًا."
+
+msgid "Power"
+msgstr "الطاقة"
+
+msgid "Saving"
+msgstr "توفير"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "Fast"
+msgstr "أداء عال"
+
+msgid "Stay awake"
+msgstr "البقاء مستيقظًا"
+
+#. How long the computer stays awake
+msgid "Until {time}."
+msgstr "حتى {time}."
+
+msgid "{minutes} min"
+msgstr "{minutes} د"
+
+# Leaving
+
+msgid "Lock"
+msgstr "قفل"
+
+msgid "Switch person"
+msgstr "تبديل المستخدم"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Sleep"
+msgstr "سكون"
+
+msgid "Hibernate"
+msgstr "إسبات"
+
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Shut down"
+msgstr "إيقاف التشغيل"
+
+msgid "Log out?"
+msgstr "هل تريد تسجيل الخروج؟"
+
+msgid "Restart the computer?"
+msgstr "هل تريد إعادة تشغيل الحاسوب؟"
+
+msgid "Shut the computer down?"
+msgstr "هل تريد إيقاف تشغيل الحاسوب؟"
+
+#. What was asked is done when these seconds are over
+msgid "By itself in {seconds} s"
+msgstr "تلقائيًا خلال {seconds} ث"
+
+msgid "Stay"
+msgstr "البقاء"
+
+msgid "Do it anyway"
+msgstr "المتابعة رغم ذلك"
+
+msgid "The programs are closing…"
+msgstr "يجري إغلاق البرامج…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "ما زال هناك عمل جارٍ يطلب الانتظار."
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "ما زالت هذه مفتوحة. قد يكون فيها ما لم يُحفظ."
+
+msgid "Restart into the settings of the firmware"
+msgstr "إعادة التشغيل إلى إعدادات البرنامج الثابت"
+
+msgid "Restart into {system}"
+msgstr "إعادة التشغيل إلى {system}"
+
+# Dates and times
+
+#. The long date: Monday, 28 December 2026
+msgid "{weekday}, {day} {month} {year}"
+msgstr "{weekday}، {day} {month} {year}"
+
+#. The short date: Mon 28 Dec 2026
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday} {day} {month} {year}"
+
+#. Before noon
+msgid "{time} AM"
+msgstr "{time} ص"
+
+#. After noon
+msgid "{time} PM"
+msgstr "{time} م"
+
+msgid "Monday"
+msgstr "الاثنين"
+
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Thursday"
+msgstr "الخميس"
+
+msgid "Friday"
+msgstr "الجمعة"
+
+msgid "Saturday"
+msgstr "السبت"
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid "January"
+msgstr "يناير"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "December"
+msgstr "ديسمبر"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "الاثنين"
+
+msgctxt "short"
+msgid "Tue"
+msgstr "الثلاثاء"
+
+msgctxt "short"
+msgid "Wed"
+msgstr "الأربعاء"
+
+msgctxt "short"
+msgid "Thu"
+msgstr "الخميس"
+
+msgctxt "short"
+msgid "Fri"
+msgstr "الجمعة"
+
+msgctxt "short"
+msgid "Sat"
+msgstr "السبت"
+
+msgctxt "short"
+msgid "Sun"
+msgstr "الأحد"
+
+msgctxt "short"
+msgid "Jan"
+msgstr "يناير"
+
+msgctxt "short"
+msgid "Feb"
+msgstr "فبراير"
+
+msgctxt "short"
+msgid "Mar"
+msgstr "مارس"
+
+msgctxt "short"
+msgid "Apr"
+msgstr "أبريل"
+
+msgctxt "short"
+msgid "May"
+msgstr "مايو"
+
+msgctxt "short"
+msgid "Jun"
+msgstr "يونيو"
+
+msgctxt "short"
+msgid "Jul"
+msgstr "يوليو"
+
+msgctxt "short"
+msgid "Aug"
+msgstr "أغسطس"
+
+msgctxt "short"
+msgid "Sep"
+msgstr "سبتمبر"
+
+msgctxt "short"
+msgid "Oct"
+msgstr "أكتوبر"
+
+msgctxt "short"
+msgid "Nov"
+msgstr "نوفمبر"
+
+msgctxt "short"
+msgid "Dec"
+msgstr "ديسمبر"

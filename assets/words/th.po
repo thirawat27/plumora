@@ -1,0 +1,553 @@
+# The texts of Plumora. A file with this name in /usr/local/share/plumora/words adds to these or replaces them.
+# What stands in braces, such as {time}, is filled in by the program and keeps its English name.
+msgid ""
+msgstr ""
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# The bar, its menus and its tips
+
+msgid "Start menu"
+msgstr "เมนูเริ่ม"
+
+msgid "Panel with switches and calendar"
+msgstr "แผงปุ่มลัดและปฏิทิน"
+
+msgid "All windows"
+msgstr "หน้าต่างทั้งหมด"
+
+msgid "Show the desktop"
+msgstr "แสดงเดสก์ท็อป"
+
+msgid "Minimized"
+msgstr "ย่อเก็บอยู่"
+
+msgid "New window"
+msgstr "เปิดหน้าต่างใหม่"
+
+msgid "Open with the other graphics card"
+msgstr "เปิดด้วยการ์ดจออีกตัว"
+
+msgid "Keep on the bar"
+msgstr "ปักหมุดบนแถบ"
+
+msgid "Remove from the bar"
+msgstr "เลิกปักหมุด"
+
+#. A window, or all windows of a program
+msgid "Close"
+msgstr "ปิดหน้าต่าง"
+
+msgid "No open windows"
+msgstr "ไม่มีหน้าต่างที่เปิดอยู่"
+
+msgid "Arrange the bar"
+msgstr "จัดแถบงาน"
+
+msgid "Settings of the bar"
+msgstr "การตั้งค่าแถบงาน"
+
+msgid "Programs in the background"
+msgstr "โปรแกรมที่ทำงานเบื้องหลัง"
+
+msgid "This program does not answer"
+msgstr "โปรแกรมนี้ไม่ตอบสนอง"
+
+msgid "There is nothing in this menu"
+msgstr "ไม่มีอะไรในเมนูนี้"
+
+msgid "{program} uses the microphone"
+msgstr "{program} กำลังใช้ไมโครโฟน"
+
+msgid "{program} uses the camera"
+msgstr "{program} กำลังใช้กล้อง"
+
+# Workspaces
+
+msgid "Workspaces"
+msgstr "พื้นที่ทำงาน"
+
+msgid "Next workspace"
+msgstr "พื้นที่ทำงานถัดไป"
+
+msgid "Previous workspace"
+msgstr "พื้นที่ทำงานก่อนหน้า"
+
+msgid "Add a workspace"
+msgstr "เพิ่มพื้นที่ทำงาน"
+
+msgid "Remove this workspace"
+msgstr "ลบพื้นที่ทำงานนี้"
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+msgid "Save"
+msgstr "บันทึก"
+
+# The panel
+
+#. Of a switch
+msgid "On"
+msgstr "เปิด"
+
+#. Of a switch
+msgid "Off"
+msgstr "ปิด"
+
+msgid "Not available"
+msgstr "ไม่มีในเครื่องนี้"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Dark mode"
+msgstr "โหมดมืด"
+
+msgid "Night light"
+msgstr "แสงกลางคืน"
+
+msgid "Do not disturb"
+msgstr "ห้ามรบกวน"
+
+msgid "Notifications"
+msgstr "การแจ้งเตือน"
+
+msgid "No notifications"
+msgstr "ไม่มีการแจ้งเตือน"
+
+msgid "Next month"
+msgstr "เดือนถัดไป"
+
+msgid "Previous month"
+msgstr "เดือนก่อนหน้า"
+
+# Networks
+
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wired network"
+msgstr "เครือข่ายแบบใช้สาย"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Mobile data"
+msgstr "อินเทอร์เน็ตมือถือ"
+
+msgid "Hotspot"
+msgstr "แชร์อินเทอร์เน็ต"
+
+msgid "Other devices go online through this computer. Meanwhile it leaves its own Wi-Fi network."
+msgstr "ให้อุปกรณ์อื่นใช้อินเทอร์เน็ตผ่านเครื่องนี้ ระหว่างนั้นเครื่องนี้จะออกจาก Wi-Fi ที่ใช้อยู่"
+
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+msgid "Airplane mode"
+msgstr "โหมดเครื่องบิน"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
+
+msgid "Almost there…"
+msgstr "ใกล้เสร็จแล้ว…"
+
+msgid "Connect"
+msgstr "เชื่อมต่อ"
+
+msgid "Disconnect"
+msgstr "ตัดการเชื่อมต่อ"
+
+msgid "Forget"
+msgstr "ลืม"
+
+msgid "Saved"
+msgstr "บันทึกไว้แล้ว"
+
+msgid "Hidden network"
+msgstr "เครือข่ายที่ซ่อนอยู่"
+
+msgid "Name of the network"
+msgstr "ชื่อเครือข่าย"
+
+msgid "Network details"
+msgstr "รายละเอียดเครือข่าย"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Show the password"
+msgstr "แสดงรหัสผ่าน"
+
+msgid "Private key"
+msgstr "คีย์ส่วนตัว"
+
+msgid "Password of the certificate"
+msgstr "รหัสผ่านของใบรับรอง"
+
+msgid "All networks"
+msgstr "เครือข่ายทั้งหมด"
+
+msgid "Search again"
+msgstr "ค้นหาอีกครั้ง"
+
+msgid "Searching…"
+msgstr "กำลังค้นหา…"
+
+msgid "No networks nearby"
+msgstr "ไม่พบเครือข่ายใกล้เคียง"
+
+msgid "No internet"
+msgstr "ไม่มีอินเทอร์เน็ต"
+
+msgid "This computer is connected, but the network does not reach the internet."
+msgstr "เชื่อมต่อแล้ว แต่เครือข่ายนี้ออกอินเทอร์เน็ตไม่ได้"
+
+msgid "No cable"
+msgstr "ไม่ได้เสียบสาย"
+
+msgid "This computer has no Wi-Fi."
+msgstr "เครื่องนี้ไม่มี Wi-Fi"
+
+msgid "A key or a switch on the computer has turned Wi-Fi off."
+msgstr "Wi-Fi ถูกปิดด้วยปุ่มหรือสวิตช์บนเครื่อง"
+
+msgid "Networks cannot be chosen here, because NetworkManager does not run on this computer."
+msgstr "เลือกเครือข่ายที่นี่ไม่ได้ เพราะเครื่องนี้ไม่ได้เปิดใช้ NetworkManager"
+
+msgid "Open the login page"
+msgstr "เปิดหน้าเข้าสู่ระบบ"
+
+msgid "This network wants you to log in on a web page first."
+msgstr "เครือข่ายนี้ต้องเข้าสู่ระบบบนหน้าเว็บก่อน"
+
+msgid "This network has no password. Others nearby may be able to read what is sent."
+msgstr "เครือข่ายนี้ไม่มีรหัสผ่าน คนใกล้เคียงอาจอ่านสิ่งที่ส่งได้"
+
+msgid "The protection of this network is outdated and easy to break. It can only be set up in the network details."
+msgstr "การป้องกันของเครือข่ายนี้ล้าสมัยและเจาะได้ง่าย ตั้งค่าได้ในรายละเอียดเครือข่ายเท่านั้น"
+
+msgid "This network needs an account of a company or a school. Enter it in the network details."
+msgstr "เครือข่ายนี้ต้องใช้บัญชีของบริษัทหรือสถานศึกษา กรอกได้ในรายละเอียดเครือข่าย"
+
+msgid "This VPN asks for its password in a way that cannot be shown here. Save the password in the network details, and then turn the VPN on again."
+msgstr "VPN นี้ถามรหัสผ่านด้วยวิธีที่แสดงที่นี่ไม่ได้ ให้บันทึกรหัสผ่านในรายละเอียดเครือข่าย แล้วเปิด VPN อีกครั้ง"
+
+msgid "The connection did not work. Try again."
+msgstr "เชื่อมต่อไม่สำเร็จ ลองอีกครั้ง"
+
+msgid "The network service does not answer. Try again in a moment."
+msgstr "บริการเครือข่ายไม่ตอบสนอง รอสักครู่แล้วลองอีกครั้ง"
+
+msgid "The network does not answer. Restarting its router can help."
+msgstr "เครือข่ายไม่ตอบสนอง ลองปิดแล้วเปิดเราเตอร์อีกครั้ง"
+
+msgid "You are not allowed to change this. Ask the person who looks after this computer."
+msgstr "บัญชีนี้ไม่มีสิทธิ์เปลี่ยนส่วนนี้ โปรดติดต่อผู้ดูแลเครื่อง"
+
+msgid "The network turned this computer away. The password may be wrong, or the network is too far away."
+msgstr "เครือข่ายไม่รับการเชื่อมต่อ รหัสผ่านอาจไม่ถูกต้อง หรือเครื่องอยู่ไกลเกินไป"
+
+msgid "The password has at least 8 characters."
+msgstr "รหัสผ่านต้องมีอย่างน้อย 8 ตัว"
+
+msgid "This network is not nearby any more."
+msgstr "ไม่พบเครือข่ายนี้ในบริเวณนี้แล้ว"
+
+msgid "The password is wrong. Try again."
+msgstr "รหัสผ่านไม่ถูกต้อง ลองอีกครั้ง"
+
+# Sound and brightness
+
+msgid "Volume"
+msgstr "เสียง"
+
+msgid "Mute"
+msgstr "ปิดเสียง"
+
+msgid "Volume of each app"
+msgstr "ความดังแยกตามแอป"
+
+msgid "Play on"
+msgstr "ลำโพงที่ใช้"
+
+msgid "Listen with"
+msgstr "ไมโครโฟนที่ใช้"
+
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+msgid "The sound system does not answer"
+msgstr "ระบบเสียงไม่ตอบสนอง"
+
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+msgid "Keyboard light"
+msgstr "ไฟแป้นพิมพ์"
+
+# The battery and power
+
+msgid "Battery"
+msgstr "แบตเตอรี่"
+
+msgid "Plugged in"
+msgstr "เสียบปลั๊ก"
+
+msgid "On battery"
+msgstr "ใช้แบตเตอรี่"
+
+msgid "The battery is almost empty"
+msgstr "แบตเตอรี่ใกล้หมด"
+
+msgid "Plug the computer in soon."
+msgstr "เสียบสายชาร์จโดยเร็ว"
+
+msgid "Power"
+msgstr "พลังงาน"
+
+msgid "Saving"
+msgstr "ประหยัด"
+
+msgid "Balanced"
+msgstr "สมดุล"
+
+msgid "Fast"
+msgstr "เร็วสุด"
+
+msgid "Stay awake"
+msgstr "ไม่พักเครื่อง"
+
+#. How long the computer stays awake
+msgid "Until {time}."
+msgstr "ถึง {time}"
+
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+# Leaving
+
+msgid "Lock"
+msgstr "ล็อกหน้าจอ"
+
+msgid "Switch person"
+msgstr "สลับผู้ใช้"
+
+msgid "Log out"
+msgstr "ออกจากระบบ"
+
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+msgid "Hibernate"
+msgstr "จำศีล"
+
+msgid "Restart"
+msgstr "เริ่มใหม่"
+
+msgid "Shut down"
+msgstr "ปิดเครื่อง"
+
+msgid "Log out?"
+msgstr "ออกจากระบบไหม"
+
+msgid "Restart the computer?"
+msgstr "เริ่มเครื่องใหม่ไหม"
+
+msgid "Shut the computer down?"
+msgstr "ปิดเครื่องไหม"
+
+#. What was asked is done when these seconds are over
+msgid "By itself in {seconds} s"
+msgstr "จะทำโดยอัตโนมัติใน {seconds} วินาที"
+
+msgid "Stay"
+msgstr "ใช้เครื่องต่อ"
+
+msgid "Do it anyway"
+msgstr "ทำเลยโดยไม่รอ"
+
+msgid "The programs are closing…"
+msgstr "กำลังปิดโปรแกรม…"
+
+msgid "Something is still working and asks you to wait."
+msgstr "มีโปรแกรมที่ยังทำงานไม่เสร็จและขอให้รอก่อน"
+
+msgid "These are still open. They may have something that is not saved."
+msgstr "โปรแกรมเหล่านี้ยังเปิดอยู่ อาจมีงานที่ยังไม่ได้บันทึก"
+
+msgid "Restart into the settings of the firmware"
+msgstr "เริ่มใหม่เข้าหน้าตั้งค่าเฟิร์มแวร์"
+
+msgid "Restart into {system}"
+msgstr "เริ่มใหม่เข้า {system}"
+
+# Dates and times
+
+#. The long date: Monday, 28 December 2026
+msgid "{weekday}, {day} {month} {year}"
+msgstr "วัน{weekday}ที่ {day} {month} {year}"
+
+#. The short date: Mon 28 Dec 2026
+msgid "{weekday} {day} {month} {year}"
+msgstr "{weekday} {day} {month} {year}"
+
+#. Before noon
+msgid "{time} AM"
+msgstr "{time} AM"
+
+#. After noon
+msgid "{time} PM"
+msgstr "{time} PM"
+
+msgid "Monday"
+msgstr "จันทร์"
+
+msgid "Tuesday"
+msgstr "อังคาร"
+
+msgid "Wednesday"
+msgstr "พุธ"
+
+msgid "Thursday"
+msgstr "พฤหัสบดี"
+
+msgid "Friday"
+msgstr "ศุกร์"
+
+msgid "Saturday"
+msgstr "เสาร์"
+
+msgid "Sunday"
+msgstr "อาทิตย์"
+
+msgid "January"
+msgstr "มกราคม"
+
+msgid "February"
+msgstr "กุมภาพันธ์"
+
+msgid "March"
+msgstr "มีนาคม"
+
+msgid "April"
+msgstr "เมษายน"
+
+msgid "May"
+msgstr "พฤษภาคม"
+
+msgid "June"
+msgstr "มิถุนายน"
+
+msgid "July"
+msgstr "กรกฎาคม"
+
+msgid "August"
+msgstr "สิงหาคม"
+
+msgid "September"
+msgstr "กันยายน"
+
+msgid "October"
+msgstr "ตุลาคม"
+
+msgid "November"
+msgstr "พฤศจิกายน"
+
+msgid "December"
+msgstr "ธันวาคม"
+
+msgctxt "short"
+msgid "Mon"
+msgstr "จ."
+
+msgctxt "short"
+msgid "Tue"
+msgstr "อ."
+
+msgctxt "short"
+msgid "Wed"
+msgstr "พ."
+
+msgctxt "short"
+msgid "Thu"
+msgstr "พฤ."
+
+msgctxt "short"
+msgid "Fri"
+msgstr "ศ."
+
+msgctxt "short"
+msgid "Sat"
+msgstr "ส."
+
+msgctxt "short"
+msgid "Sun"
+msgstr "อา."
+
+msgctxt "short"
+msgid "Jan"
+msgstr "ม.ค."
+
+msgctxt "short"
+msgid "Feb"
+msgstr "ก.พ."
+
+msgctxt "short"
+msgid "Mar"
+msgstr "มี.ค."
+
+msgctxt "short"
+msgid "Apr"
+msgstr "เม.ย."
+
+msgctxt "short"
+msgid "May"
+msgstr "พ.ค."
+
+msgctxt "short"
+msgid "Jun"
+msgstr "มิ.ย."
+
+msgctxt "short"
+msgid "Jul"
+msgstr "ก.ค."
+
+msgctxt "short"
+msgid "Aug"
+msgstr "ส.ค."
+
+msgctxt "short"
+msgid "Sep"
+msgstr "ก.ย."
+
+msgctxt "short"
+msgid "Oct"
+msgstr "ต.ค."
+
+msgctxt "short"
+msgid "Nov"
+msgstr "พ.ย."
+
+msgctxt "short"
+msgid "Dec"
+msgstr "ธ.ค."

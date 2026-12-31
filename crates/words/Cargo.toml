@@ -1,0 +1,13 @@
+[package]
+name = "plumora-words"
+description = "The language of the desktop: its texts, its dates and its times"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jiff.workspace = true
+
+[lints]
+workspace = true
