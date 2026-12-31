@@ -25,14 +25,13 @@ pub const GROUND: OwnColor = OwnColor::new("ground", LIGHT, DARK);
 const LIGHT: Color = Color::hex(0xFBFBFC);
 const DARK: Color = Color::hex(0x42434E);
 const SOLID: f32 = 0.72;
-/// The same where nothing can be blurred: what is behind must not disturb the letters.
-const SOLID_WITHOUT_BLUR: f32 = 0.95;
+/// The same where nothing is blurred: what is behind must not disturb the letters.
+const SOLID_WITHOUT_BLUR: f32 = 1.0;
 
-/// What windows are made of. People read in them for long, so hardly anything shines through.
+/// What windows are made of. People read in them for long, so nothing shines through.
 pub const WINDOW: OwnColor = OwnColor::new("window", LIGHT_WINDOW, DARK_WINDOW);
-const LIGHT_WINDOW: Color = Color::hex(0xF3F2F8);
+const LIGHT_WINDOW: Color = Color::hex(0xF7F6FB);
 const DARK_WINDOW: Color = Color::hex(0x2A2B33);
-const SOLID_WINDOW: f32 = 0.97;
 
 const FONT: &str = "Noto Sans";
 /// Else an old font draws many of them in black and white.
@@ -45,8 +44,7 @@ pub fn theme(dark: bool, accent: Accent, blurs: bool) -> Theme {
     let mut theme = if dark { Theme::dark() } else { Theme::default() };
     theme = theme.made_of(Finish::flat(light, dark_one));
     theme.set_color(GROUND.name(), light, dark_one);
-    let window = if blurs { SOLID_WINDOW } else { 1.0 };
-    theme.set_color(WINDOW.name(), LIGHT_WINDOW.fade(window), DARK_WINDOW.fade(window));
+    theme.set_color(WINDOW.name(), LIGHT_WINDOW, DARK_WINDOW);
     theme.accent = accent_colors(accent)[usize::from(dark)];
     theme.font = Some(FONT.to_string());
     theme.fallback_fonts = vec![EMOJI.to_string()];

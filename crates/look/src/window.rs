@@ -1,7 +1,7 @@
 //! What is around the content of a window: its ground and its shadow, its buttons, and the edges that can be pulled.
 
 use alovira::{Color, Corners, Cursor, Icon, Id, Rect, ResponseExt, Sense, Ui, rect, vec2};
-use plumora_surface::{Area, Deed, Edges, Look, SHADOW};
+use plumora_surface::{Deed, Edges, Look, SHADOW};
 use plumora_words::Words;
 
 use crate::parts::{area, panel_of};
@@ -60,7 +60,7 @@ pub(crate) fn framed(ui: &mut Ui, names: &Names, fills: bool, content: impl FnOn
     ui.at(id, ground, content);
     let wanted = buttons(ui, ground, names).or(wanted);
     let input = if fills { ground } else { ground.expand(REACH) };
-    (Look { input: Some(vec![area(input)]), blurred: Area::rounded(area(ground), corners as i32) }, wanted)
+    (Look { input: Some(vec![area(input)]), blurred: Vec::new() }, wanted)
 }
 
 fn buttons(ui: &mut Ui, ground: Rect, Names(names, is_mirrored): &Names) -> Option<Wanted> {
