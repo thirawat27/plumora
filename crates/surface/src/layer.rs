@@ -22,6 +22,10 @@ use crate::globals::Globals;
 use crate::screens::ScreenId;
 use crate::target::{Objects, Role, Target};
 
+/// How much room there is around a window for its shadow, in points. There is none while it [fills](crate::Client::fills)
+/// the screen.
+pub const SHADOW: u32 = 14;
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct LayerId(u32);
 
@@ -79,6 +83,9 @@ struct Shown {
     look: Look,
     /// The layer from which this popup takes the keyboard.
     keys_of: Option<LayerId>,
+    /// Whether a window is as large as the screen, and its size without its shadow while it is not.
+    fills: bool,
+    floats: Option<(u32, u32)>,
 }
 
 #[derive(Debug, Default)]
@@ -224,8 +231,15 @@ impl Layers {
         };
         // Without a picture this only asks how large it may be.
         objects.surface.commit();
-        let shown =
-            Shown { objects: Arc::new(objects), size: None, scale: PARTS, look: Look::default(), keys_of: None };
+        let shown = Shown {
+            objects: Arc::new(objects),
+            size: None,
+            scale: PARTS,
+            look: Look::default(),
+            keys_of: None,
+            fills: false,
+            floats: None,
+        };
         self.all.insert(id, shown);
     }
 
@@ -250,12 +264,26 @@ impl Layers {
         shown.look = look;
     }
 
-    /// The same for a window. It has the size of its own choice while the window manager wants none.
-    pub(crate) fn set_window_size(&mut self, id: LayerId, (width, height): (u32, u32)) {
-        let Some(Shown { objects, size: now, .. }) = self.all.get(&id) else { return };
-        let Role::Window { size: own, .. } = objects.role else { return };
-        let own = now.unwrap_or(own);
-        self.set_size(id, (if width == 0 { own.0 } else { width }, if height == 0 { own.1 } else { height }));
+    /// The same for a window, whose size is told without its shadow. It has that of its own choice while the window
+    /// manager wants none.
+    pub(crate) fn set_window_size(&mut self, id: LayerId, (width, height): (u32, u32), fills: bool) {
+        let Some(shown) = self.all.get_mut(&id) else { return };
+        let Role::Window { size, of, .. } = &shown.objects.role else { return };
+        let own = shown.floats.unwrap_or(*size);
+        let now = (if width == 0 { own.0 } else { width }, if height == 0 { own.1 } else { height });
+        if !fills {
+            shown.floats = Some(now);
+        }
+        let around = if fills { 0 } else { SHADOW };
+        shown.fills = fills;
+        let place = around.cast_signed();
+        of.set_window_geometry(place, place, now.0.cast_signed(), now.1.cast_signed());
+        self.set_size(id, (now.0 + 2 * around, now.1 + 2 * around));
+    }
+
+    /// Whether a window is as large as the screen, and has no shadow.
+    pub(crate) fn fills(&self, id: LayerId) -> bool {
+        self.all.get(&id).is_some_and(|shown| shown.fills)
     }
 
     /// The window manager has said how large it is. Says whether that is new.

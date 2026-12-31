@@ -14,7 +14,7 @@ use crate::error::Error;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, Keyboard};
 use crate::layer::{Layer, LayerId, Layers, Look};
-use crate::own::{self, OwnWindow};
+use crate::own::{self, Deed, OwnWindow};
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
 use crate::screens::{Screen, Screens};
@@ -156,6 +156,16 @@ impl Client {
     /// Says whether it could be moved. Otherwise it has to be closed and opened again.
     pub fn change_popup(&mut self, id: LayerId, popup: &Popup) -> bool {
         popup::change(&self.state.layers, &self.state.globals, &self.queue.handle(), id, popup)
+    }
+
+    /// Moving and pulling need the button of the pointer to be down.
+    pub fn act(&self, id: LayerId, deed: Deed) {
+        own::act(&self.state.layers, id, deed, self.seat.as_ref().zip(self.state.pointer.click));
+    }
+
+    /// Whether a window is as large as the screen, and has no shadow.
+    pub fn fills(&self, id: LayerId) -> bool {
+        self.state.layers.fills(id)
     }
 
     /// The popups of a layer have to be closed before it, and whoever draws into it has to be gone. Otherwise the keyboard

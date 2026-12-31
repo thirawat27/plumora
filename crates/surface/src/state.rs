@@ -37,6 +37,7 @@ use crate::captures::Captures;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
+use crate::own;
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
@@ -201,8 +202,8 @@ impl Dispatch<XdgToplevel, LayerId> for State {
         _: &QueueHandle<Self>,
     ) {
         match event {
-            xdg_toplevel::Event::Configure { width, height, .. } => {
-                state.layers.set_window_size(*id, (width.unsigned_abs(), height.unsigned_abs()));
+            xdg_toplevel::Event::Configure { width, height, states } => {
+                own::configured(&mut state.layers, *id, (width, height), &states);
             }
             xdg_toplevel::Event::Close => state.events.push(Event::Closed(*id)),
             _ => {}

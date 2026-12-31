@@ -41,6 +41,12 @@ pub enum Shape {
     /// Something can be taken, or is held.
     Grab,
     Grabbing,
+    /// An edge of a window can be pulled.
+    Wider,
+    Higher,
+    /// The corner at the top left and that at the bottom right.
+    Falling,
+    Rising,
 }
 
 #[derive(Debug, Default)]
@@ -71,6 +77,10 @@ impl Pointer {
                 Shape::Text => wp_cursor_shape_device_v1::Shape::Text,
                 Shape::Grab => wp_cursor_shape_device_v1::Shape::Grab,
                 Shape::Grabbing => wp_cursor_shape_device_v1::Shape::Grabbing,
+                Shape::Wider => wp_cursor_shape_device_v1::Shape::EwResize,
+                Shape::Higher => wp_cursor_shape_device_v1::Shape::NsResize,
+                Shape::Falling => wp_cursor_shape_device_v1::Shape::NwseResize,
+                Shape::Rising => wp_cursor_shape_device_v1::Shape::NeswResize,
             },
         );
     }
