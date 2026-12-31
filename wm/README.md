@@ -105,6 +105,8 @@ After the installation `man luminus` and `man luminus.conf` have the short form.
 
 ## License
 
-[Apache License 2.0](LICENSE). Luminus stands on [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots) and
+[Apache License 2.0](LICENSE). Copyright 2026 Thirawat Sinlapasomsak.
+
+Luminus stands on [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots) and
 [SceneFX](https://github.com/wlrfx/scenefx), which both have the MIT license. The patches for them keep their license,
 and so does each protocol in `protocol/` that comes from somewhere else.
