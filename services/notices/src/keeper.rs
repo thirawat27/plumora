@@ -57,7 +57,7 @@ pub fn run(
         tell_all(&board, is_ours, tell);
         let (connection, _) = begun?;
         if !is_ours {
-            eprintln!("plumora-daemon: another program shows the notices. When it ends, Plumora does");
+            plumora_base::complain!("plumora-daemon: another program shows the notices. When it ends, Plumora does");
         }
         let mut keeper = Keeper {
             connection,
@@ -127,7 +127,9 @@ impl Keeper<'_> {
         self.board.look(now);
         for (owner, word) in self.board.take_words() {
             if let Err(error) = bus::say(&self.connection, &owner, &word) {
-                eprintln!("plumora-daemon: a program does not hear what was done with its notice: {error}");
+                plumora_base::complain!(
+                    "plumora-daemon: a program does not hear what was done with its notice: {error}"
+                );
             }
         }
         if self.board.take_new() {
@@ -155,7 +157,7 @@ impl Keeper<'_> {
                 let is_ours = what == "NameAcquired";
                 if std::mem::replace(&mut self.is_ours, is_ours) != is_ours {
                     let who = if is_ours { "Plumora shows" } else { "another program shows" };
-                    eprintln!("plumora-daemon: from now on {who} the notices");
+                    plumora_base::complain!("plumora-daemon: from now on {who} the notices");
                     self.news.get_or_insert_with(Instant::now);
                 }
             }
@@ -189,7 +191,7 @@ impl Keeper<'_> {
             NoticeAct::Reply { number, text } => self.board.reply(number, text.chars().take(LONGEST).collect()),
         };
         if let Err(why) = done {
-            eprintln!("plumora-daemon: {why}");
+            plumora_base::complain!("plumora-daemon: {why}");
         }
     }
 }
