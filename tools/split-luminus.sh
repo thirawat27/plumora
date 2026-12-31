@@ -1,5 +1,5 @@
 #!/bin/sh
-# Makes the repository `luminus` out of that of Plumora: split.sh <repository of Plumora> <new folder>
+# Makes the repository `luminus` out of that of Plumora: split-luminus.sh <repository of Plumora> <new folder>
 # It has wm/ as its root, with protocol/ and, in package/, the patches and the list of the libraries. Their history
 # comes along, with its messages, names and dates as they are. Everything else, such as the tags, stays behind. What is
 # committed there counts. It works on a clone that it makes itself, changes nothing in the first repository and never

@@ -5,7 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-find src tests package tools -type f \( -name '*.c' -o -name '*.h' -o -name '*.sh' \) > "$work/files"
+find src tests package -type f \( -name '*.c' -o -name '*.h' -o -name '*.sh' \) > "$work/files"
 xargs awk 'FNR == 501 { print FILENAME ": has more than 500 lines"; long = 1 } END { exit long }' < "$work/files"
 grep '\.[ch]$' "$work/files" | xargs awk '
     function part(path) { sub(/.*\//, "", path); sub(/\.[ch]$/, "", path); return path }
