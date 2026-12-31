@@ -44,12 +44,9 @@ pub fn work(
     let builder = builder(address).method_timeout(PATIENCE).serve_at(PLACE, agent);
     let done = zbus::block_on(builder.build()).and_then(|connection| Worker(connection).work(job));
     done.map_err(|error| {
-        let (name, more) = match &error {
-            Error::MethodError(name, more, _) => (name.as_str(), more.as_deref().unwrap_or_default()),
-            _ => ("no answer", ""),
-        };
-        eprintln!("plumora-daemon: BlueZ: {name} {}", plumora_base::clean(more));
-        why(name, more)
+        let (name, more) = plumora_bus::refusal(&error).unwrap_or_else(|| ("no answer".into(), String::new()));
+        eprintln!("plumora-daemon: BlueZ: {name} {}", plumora_base::clean(&more));
+        why(&name, &more)
     })
 }
 

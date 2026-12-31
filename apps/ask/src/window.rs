@@ -219,7 +219,9 @@ impl Sheet<'_, '_> {
         self.text(&title, &TITLE, ink, 8.0);
         self.text(&asked.request.message, &TEXT, ink, 8.0);
         if let Some(program) = &asked.request.program {
-            self.text(&words.fill("Asked by {program}", &[("program", program)]), &ABOUT, quiet, 2.0);
+            // As it is, also in a language that is written from the right.
+            let program = format!("\u{2066}{program}\u{2069}");
+            self.text(&words.fill("Asked by {program}", &[("program", &program)]), &ABOUT, quiet, 2.0);
         }
         self.text(&asked.request.action, &ABOUT, quiet, 14.0);
         let mut does = self.users(asked);

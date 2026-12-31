@@ -123,11 +123,10 @@ fn on_bus<R>(patience: Duration, job: impl FnOnce(&Connection) -> zbus::Result<R
 }
 
 fn why(error: &Error) -> Why {
-    let (name, text) = match error {
-        Error::MethodError(name, text, _) => (name.to_string(), text.clone().unwrap_or_default()),
+    let Some((name, text)) = plumora_bus::refusal(error) else {
         // There is no bus.
-        Error::InputOutput(_) | Error::Address(_) => return Why::Missing,
-        other => return Why::Other(other.to_string()),
+        let is_missing = matches!(error, Error::InputOutput(_) | Error::Address(_));
+        return if is_missing { Why::Missing } else { Why::Other(error.to_string()) };
     };
     match name.rsplit('.').next().unwrap_or_default() {
         "ServiceUnknown" | "NameHasNoOwner" | "UnknownMethod" | "UnknownObject" | "UnknownInterface" => Why::Missing,
@@ -135,5 +134,24 @@ fn why(error: &Error) -> Why {
         "AccessDenied" | "PermissionDenied" | "NotAuthorized" | "InteractiveAuthorizationRequired" => Why::NotAllowed,
         _ if text.is_empty() => Why::Other(name),
         _ => Why::Other(text),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use plumora_bus::Trial;
+    use zbus::{Error, connection, fdo};
+
+    use super::{Why, why};
+
+    #[test]
+    fn a_service_that_is_not_there_is_missing() {
+        let bus = Trial::new();
+        let us = zbus::block_on(connection::Builder::address(bus.address.as_str()).build()).unwrap();
+        let asked = zbus::block_on(us.call_method(Some("org.example.Nobody"), "/", Some("org.example.A"), "B", &()));
+        assert_eq!(why(&asked.unwrap_err()), Why::Missing);
+        let error = |error| why(&Error::FDO(Box::new(error)));
+        assert_eq!(error(fdo::Error::AccessDenied("no".into())), Why::NotAllowed);
+        assert_eq!(error(fdo::Error::Failed("it is full".into())), Why::Other("it is full".into()));
     }
 }

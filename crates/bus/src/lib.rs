@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use futures_util::StreamExt;
 use zbus::message::Type;
-use zbus::{Connection, Error, Message, MessageStream, connection, fdo};
+use zbus::{Connection, DBusError, Error, Message, MessageStream, connection, fdo};
 
 pub use later::Later;
 #[cfg(feature = "trial")]
@@ -67,6 +67,18 @@ where
     B: serde::Serialize + zbus::DynamicType,
 {
     zbus::block_on(connection.call_method(Some(BUS), "/org/freedesktop/DBus", Some(BUS), what, about))
+}
+
+/// The name of the error with which the other side has answered, and what it says about it. The usual ones of D-Bus come in
+/// another way than those of a service.
+pub fn refusal(error: &Error) -> Option<(String, String)> {
+    match error {
+        Error::MethodError(name, text, _) => Some((name.to_string(), text.clone().unwrap_or_default())),
+        Error::FDO(error) if !matches!(**error, fdo::Error::ZBus(_)) => {
+            Some((error.name().to_string(), error.description().unwrap_or_default().to_string()))
+        }
+        _ => None,
+    }
 }
 
 /// Whether the other side has answered that it does not know this, and not only been silent.

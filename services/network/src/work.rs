@@ -6,7 +6,7 @@ use std::env;
 use std::time::Duration;
 
 use plumora_link::{Secret, Why};
-use zbus::{Connection, DynamicType, Error, Message, OwnedObjectPath, Variant, connection};
+use zbus::{Connection, DynamicType, Message, OwnedObjectPath, Variant, connection};
 
 use crate::know::{Interfaces, readable};
 use crate::plan::{Job, Key, NONE};
@@ -38,9 +38,9 @@ pub fn work(address: Option<&str>, job: &Job) -> Result<Option<Begun>, Why> {
         .and_then(|connection| Worker(connection).work(job));
     done.map_err(|error| {
         // Its words may tell more than belongs into a log.
-        let name = if let Error::MethodError(name, ..) = &error { name.as_str() } else { "no answer" };
+        let name = plumora_bus::refusal(&error).map_or_else(|| "no answer".to_string(), |(name, _)| name);
         eprintln!("plumora-daemon: NetworkManager: {name}");
-        why(name)
+        why(&name)
     })
 }
 
