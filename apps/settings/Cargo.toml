@@ -14,8 +14,14 @@ path = "src/main.rs"
 [dependencies]
 alovira.workspace = true
 jiff.workspace = true
+plumora-bus.workspace = true
 plumora-look.workspace = true
 rustix = { workspace = true, features = ["fs"] }
+serde.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
 
 [lints]
 workspace = true

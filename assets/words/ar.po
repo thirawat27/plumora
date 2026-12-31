@@ -1702,3 +1702,30 @@ msgstr "السماح"
 
 msgid "Try again"
 msgstr "حاول مرة أخرى"
+
+msgid "Time from the internet"
+msgstr "الوقت من الإنترنت"
+
+msgid "Set the time"
+msgstr "ضبط الوقت"
+
+msgid "Set"
+msgstr "ضبط"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "لم يتغير شيء لأنه لم يُسمح بذلك."
+
+msgid "The clock cannot be set here. It needs systemd or openrc-settingsd."
+msgstr "لا يمكن ضبط الساعة هنا. يلزم systemd أو openrc-settingsd."
+
+msgid "This computer has no program that asks for it"
+msgstr "لا يوجد في هذا الحاسوب برنامج يطلبه"
+
+msgid "The clock is right"
+msgstr "الساعة صحيحة"
+
+msgid "Nobody has answered yet"
+msgstr "لم يُجب أحد بعد"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "السنة والشهر واليوم والساعات والدقائق"

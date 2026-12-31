@@ -1,23 +1,34 @@
 //! How the time is written.
 
-use alovira::{TextStyle, Ui, Weight, vec2};
-use jiff::ZonedDateTime;
+use alovira::{Banner, ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
+use jiff::civil::DateTime;
+use jiff::tz::{TimeZone, db};
 use plumora_look::layout;
 use plumora_look::settings::{BAR_DATE, BAR_SECONDS, HOURS, Hours};
 use plumora_look::words::{self, to_say};
 
+use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
-use crate::rows::{card, choice, fact, switch};
+use crate::rows::{card, choice, fact, one_of_said, row, switch, toggle};
+use crate::service::{Service, Why};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
 const DATE: &str = to_say("Date below the time");
 const ZONE: &str = to_say("Time zone");
+const NETWORK: &str = to_say("Time from the internet");
+const BY_HAND: &str = to_say("Set the time");
+/// As it is typed.
+const FORM: &str = "%Y-%m-%d %H:%M";
 
-pub const FINDS: &[&str] = &[CLOCK, SECONDS, DATE, ZONE];
+pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    let now = ZonedDateTime::now();
+    let told = here.computer.clock.get_or_insert_with(|| Service::new(None, read)).look(ui);
+    let mut now = words::now();
+    if let Some(zone) = told.is.as_ref().and_then(|clock| TimeZone::get(&clock.zone).ok()) {
+        now = now.with_time_zone(zone);
+    }
     let settings = &here.desktop.settings;
     let hours = match settings.get(&HOURS) {
         Hours::Usual => here.desktop.words.language().hours(),
@@ -46,9 +57,119 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, SECONDS, "", &BAR_SECONDS);
         switch(ui, here, DATE, "", &BAR_DATE);
     });
+    match &told.why {
+        Some(Why::NotAllowed) => problem(ui, here, to_say("Nothing was changed, as it was not allowed.")),
+        Some(Why::Other(text)) => {
+            ui.add(Banner::warning(text.as_str()));
+            ui.space(6.0);
+        }
+        _ => {}
+    }
+    let Some(clock) = &told.is else {
+        card(ui, here, |ui, here| {
+            let name = here.say(ZONE);
+            let zone = now.time_zone().iana_name().unwrap_or("UTC").replace('_', " ");
+            fact(ui, here, &name, &zone);
+        });
+        if told.why == Some(Why::Missing) {
+            let text = here.say("The clock cannot be set here. It needs systemd or openrc-settingsd.");
+            here.note(ui, &text);
+        }
+        return;
+    };
     card(ui, here, |ui, here| {
-        let name = here.say(ZONE);
-        let zone = now.time_zone().iana_name().unwrap_or("UTC").replace('_', " ");
-        fact(ui, here, &name, &zone);
+        network(ui, here, clock);
+        if !clock.is_from_network {
+            by_hand(ui, here, &now);
+        }
+        zones(ui, here, clock);
     });
 }
+
+fn problem(ui: &mut Ui, here: &Here, text: &str) {
+    let text = here.say(text);
+    ui.add(Banner::warning(text.as_str()));
+    ui.space(6.0);
+}
+
+fn change(here: &Here, job: impl FnOnce(&zbus::Connection) -> zbus::Result<()> + Send + 'static) {
+    if let Some(service) = &here.computer.clock {
+        service.change(job);
+    }
+}
+
+fn network(ui: &mut Ui, here: &mut Here, clock: &Clock) {
+    let name = here.say(NETWORK);
+    let note = match (clock.can_be, clock.is_from_network, clock.is_right) {
+        (false, ..) => to_say("This computer has no program that asks for it"),
+        (_, true, true) => to_say("The clock is right"),
+        (_, true, false) => to_say("Nobody has answered yet"),
+        _ => "",
+    };
+    let note = if note.is_empty() { String::new() } else { here.say(note) };
+    row(ui, here, &name, &note, |ui, here| {
+        if clock.can_be
+            && let Some(is) = toggle(ui, &name, clock.is_from_network)
+        {
+            change(here, move |connection| set_from_network(connection, is));
+        }
+    });
+}
+
+fn by_hand(ui: &mut Ui, here: &mut Here, now: &jiff::ZonedDateTime) {
+    let name = here.say(BY_HAND);
+    let mut typed = here.computer.typed_time.take().unwrap_or_else(|| now.strftime(FORM).to_string());
+    let before = typed.clone();
+    let time = DateTime::strptime(FORM, typed.trim()).ok();
+    let time = time.and_then(|time| time.to_zoned_datetime(now.time_zone().clone()).ok());
+    let mut is_set = false;
+    row(ui, here, &name, &here.say("Year, month, day, hours and minutes"), |ui, here| {
+        let field = ui.add(TextField::new(name.as_str(), &mut typed).width(170.0));
+        let set = here.say("Set");
+        is_set = (field.submitted(ui) || ui.button(&*set).clicked) && time.is_some();
+    });
+    if let Some(time) = time.filter(|_| is_set) {
+        let time = time.timestamp().as_microsecond();
+        change(here, move |connection| set_time(connection, time));
+    } else if typed != before || typed != now.strftime(FORM).to_string() {
+        // Else it goes on with the clock.
+        here.computer.typed_time = Some(typed);
+    }
+}
+
+fn zones(ui: &mut Ui, here: &mut Here, clock: &Clock) {
+    let name = here.say(ZONE);
+    let known = here.computer.zones.get_or_insert_with(|| {
+        let mut all: Vec<String> = db().available().map(|name| name.to_string()).collect();
+        // The others are old names of the same ones.
+        all.retain(|name| name == "UTC" || name.contains('/') && !OLD.iter().any(|old| name.starts_with(old)));
+        all.sort();
+        all.dedup();
+        all
+    });
+    let known = known.clone();
+    let names: Vec<String> = known.iter().map(|name| name.replace('_', " ")).collect();
+    let mut place = known.iter().position(|name| *name == clock.zone).unwrap_or(usize::MAX);
+    row(ui, here, &name, "", |ui, here| {
+        if one_of_said(ui, &name, &mut place, &names) {
+            let zone = known[place].clone();
+            change(here, move |connection| set_zone(connection, &zone));
+        }
+    });
+}
+
+const OLD: [&str; 13] = [
+    "Brazil/",
+    "Canada/",
+    "Chile/",
+    "Etc/",
+    "Mexico/",
+    "SystemV/",
+    "US/",
+    "posix/",
+    "right/",
+    "posixrules",
+    "localtime",
+    "Mideast/",
+    "leap",
+];

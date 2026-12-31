@@ -6,10 +6,9 @@ use std::thread;
 use std::time::Duration;
 
 use alovira::{ImageId, Motion, Ui};
-use jiff::ZonedDateTime;
 use plumora_look::settings::{DARK, WALLPAPER};
 use plumora_look::surface::{Depth, Edges, Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program};
+use plumora_look::{Desktop, Program, words};
 
 use crate::night::Night;
 use crate::paper::{Paper, Pixels, ground, pixels};
@@ -58,7 +57,7 @@ impl Program for Desk {
         self.shown.retain(|id, _| desktop.screens.iter().any(|screen| screen.id == *id));
         self.night.follow(&desktop.settings);
         let dark = desktop.settings.get(&DARK);
-        let now = ZonedDateTime::now();
+        let now = words::now();
         let paper = Paper::of(&desktop.settings.get(&WALLPAPER), dark, (now.hour(), now.minute()));
         // Such as a photo on a disk that is not there today.
         let paper = if paper.has_gone() { Paper::Own { dark } } else { paper };

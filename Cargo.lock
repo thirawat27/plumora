@@ -2253,8 +2253,11 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "alovira",
  "jiff",
+ "plumora-bus",
  "plumora-look",
  "rustix 1.1.7",
+ "serde",
+ "zbus",
 ]
 
 [[package]]

@@ -7,7 +7,9 @@ use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::surface::Monitor;
 use plumora_look::{Desktop, layout};
 
+use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
+use crate::service::Service;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
 pub type Layouts = Vec<(String, String)>;
@@ -53,6 +55,10 @@ pub struct Computer {
     /// The disks, and when they were read.
     pub disks: Option<(f64, Vec<Disk>)>,
     pub folders: Option<Folders>,
+    pub clock: Option<Service<Clock>>,
+    /// What somebody types for the time.
+    pub typed_time: Option<String>,
+    pub zones: Option<Vec<String>>,
     /// The languages that are installed: their names for the system, and for people.
     pub languages: Option<Vec<(String, String)>>,
     pub about: Option<Vec<(&'static str, String)>>,

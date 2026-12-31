@@ -7,7 +7,7 @@ use alovira::text::TextLayout;
 use alovira::{Rect, TextStyle, Ui, Weight, vec2};
 use jiff::ZonedDateTime;
 use plumora_look::settings::{self, BAR_DATE, BAR_SECONDS, HOURS, Settings};
-use plumora_look::words::{Hours, Words};
+use plumora_look::words::{self, Hours, Words};
 use plumora_look::{Desktop, layout};
 
 use crate::rail::{BUTTON, Rail};
@@ -33,7 +33,7 @@ pub struct Shown {
 impl Shown {
     pub fn new(ui: &mut Ui, desktop: &Desktop, rail: &Rail, lines: usize) -> Self {
         let Desktop { settings, words, .. } = desktop;
-        let mut now = Now::at(ZonedDateTime::now(), settings, words);
+        let mut now = Now::at(words::now(), settings, words);
         now.seconds &= !rail.is_upright;
         ui.ctx.request_repaint_after(now.rest());
         let in_line = lines == 1;

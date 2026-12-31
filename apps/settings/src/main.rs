@@ -1,11 +1,13 @@
 //! `plumora-settings`, the settings of the desktop and of the computer. `plumora settings <page>` opens it.
 
+mod clock;
 mod disks;
 mod find;
 mod here;
 mod keys;
 mod pages;
 mod rows;
+mod service;
 mod side;
 mod small;
 mod window;

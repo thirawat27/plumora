@@ -1702,3 +1702,30 @@ msgstr "อนุญาต"
 
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
+
+msgid "Time from the internet"
+msgstr "เวลาจากอินเทอร์เน็ต"
+
+msgid "Set the time"
+msgstr "ตั้งเวลา"
+
+msgid "Set"
+msgstr "ตั้ง"
+
+msgid "Nothing was changed, as it was not allowed."
+msgstr "ไม่มีอะไรเปลี่ยน เพราะไม่ได้รับอนุญาต"
+
+msgid "The clock cannot be set here. It needs systemd or openrc-settingsd."
+msgstr "ตั้งนาฬิกาจากที่นี่ไม่ได้ ต้องมี systemd หรือ openrc-settingsd"
+
+msgid "This computer has no program that asks for it"
+msgstr "เครื่องนี้ไม่มีโปรแกรมที่ขอเวลา"
+
+msgid "The clock is right"
+msgstr "นาฬิกาตรงแล้ว"
+
+msgid "Nobody has answered yet"
+msgstr "ยังไม่มีเครื่องใดตอบ"
+
+msgid "Year, month, day, hours and minutes"
+msgstr "ปี (ค.ศ.) เดือน วัน ชั่วโมง และนาที"

@@ -8,9 +8,9 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use jiff::ZonedDateTime;
 use plumora_look::settings::{NIGHT, NIGHT_FROM, NIGHT_UNTIL, NIGHT_WARMTH, Night as When, Settings};
 use plumora_look::surface::{DAY, Error, Warmth};
+use plumora_look::words;
 
 /// How often it looks at the clock. The computer may have slept, or be somewhere else.
 const CLOCK: Duration = Duration::from_secs(60);
@@ -88,7 +88,7 @@ fn keep(told: &Receiver<Rule>, mut wakened: UnixStream) -> Result<(), Error> {
     let Ok(mut rule) = told.recv() else { return Ok(()) };
     let mut now = DAY;
     loop {
-        let wanted = rule.at(ZonedDateTime::now().hour().into());
+        let wanted = rule.at(words::now().hour().into());
         if now != wanted {
             now = if now < wanted { (now + KELVINS).min(wanted) } else { now.saturating_sub(KELVINS).max(wanted) };
             warmth.set(now)?;
