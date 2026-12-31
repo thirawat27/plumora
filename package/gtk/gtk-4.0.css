@@ -1,0 +1,54 @@
+/* The colors and the round edges of Plumora, on top of the theme that is in every GTK 4. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-@kind@.css");
+
+@define-color accent #@accent@;
+@define-color accent_bg_color #@accent@;
+@define-color theme_selected_bg_color #@accent@;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color ground #@ground@;
+@define-color view #@view@;
+@define-color line #@line@;
+@define-color control #@control@;
+@define-color link #@link@;
+
+window.background, headerbar, .titlebar, actionbar > revealer > box { background-color: @ground; }
+headerbar, .titlebar:not(headerbar) { background-image: none; border-color: transparent; box-shadow: none; }
+window.csd { border-radius: 12px; }
+window.csd > .titlebar { border-radius: 12px 12px 0 0; }
+window.maximized, window.fullscreen, window.maximized > .titlebar, window.fullscreen > .titlebar { border-radius: 0; }
+.view, textview text, textview.view text, list, listview, gridview, columnview { background-color: @view; }
+
+button, entry, spinbutton { border-radius: 9px; }
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked) {
+    background-image: none; background-color: @control; border-color: @line; box-shadow: none; }
+windowcontrols > button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked) {
+    border-radius: 99px; background-image: none; background-color: transparent; border-color: transparent; }
+windowcontrols > button:not(.flat):not(.suggested-action):not(.destructive-action):not(:checked):hover {
+    background-color: alpha(currentColor, 0.1); }
+.linked:not(.vertical) > button:not(:first-child):not(:last-child),
+.linked:not(.vertical) > entry:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked:not(.vertical) > button:first-child:not(:last-child),
+.linked:not(.vertical) > entry:first-child:not(:last-child) { border-radius: 9px 0 0 9px; }
+.linked:not(.vertical) > button:last-child:not(:first-child),
+.linked:not(.vertical) > entry:last-child:not(:first-child) { border-radius: 0 9px 9px 0; }
+.linked.vertical > *:not(:first-child):not(:last-child) { border-radius: 0; }
+.linked.vertical > *:first-child:not(:last-child) { border-radius: 9px 9px 0 0; }
+.linked.vertical > *:last-child:not(:first-child) { border-radius: 0 0 9px 9px; }
+notebook > header { background-color: @ground; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @accent; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @accent; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -3px 0 @accent; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 3px 0 @accent; }
+notebook > stack:not(:only-child), entry, columnview > header > button { background-color: @view; }
+popover > contents { border-radius: 12px; }
+
+button:checked:not(.flat), headerbar button:checked:not(.flat), button.suggested-action, check:checked, check:indeterminate, radio:checked,
+radio:indeterminate, switch:checked, scale > trough > highlight, progressbar > trough > progress,
+levelbar > trough > block.filled {
+    background-image: none; background-color: @accent; border-color: @accent; color: #FFFFFF; box-shadow: none; }
+entry:focus-within, spinbutton:focus-within { border-color: @accent; outline-color: alpha(@accent, 0.5); }
+.view:selected, row:selected, listview > row:selected, columnview row:selected, gridview > child:selected,
+treeview.view:selected, iconview:selected, flowboxchild:selected, calendar > grid > label.day-number:selected,
+modelbutton.flat:hover, selection, text > selection, entry > text > selection, textview text > selection, label > selection {
+    background-color: @accent; background-image: none; color: #FFFFFF; }
+link, button.link { color: @link; }

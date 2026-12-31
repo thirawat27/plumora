@@ -2370,12 +2370,14 @@ dependencies = [
  "plumora-base",
  "plumora-bluetooth",
  "plumora-files",
+ "plumora-guests",
  "plumora-leave",
  "plumora-link",
  "plumora-network",
  "plumora-notices",
  "plumora-player",
  "plumora-power",
+ "plumora-programs",
  "plumora-screen",
  "plumora-settings",
  "plumora-signs",
@@ -2425,6 +2427,15 @@ dependencies = [
  "alovira",
  "plumora-base",
  "plumora-look",
+]
+
+[[package]]
+name = "plumora-guests"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "zbus",
 ]
 
 [[package]]

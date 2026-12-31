@@ -1,10 +1,11 @@
-//! What the settings say about the notices, and about what is old.
+//! What the settings say about the notices, about what is old, and about how programs of others look.
 
 use plumora_files::Rules;
+use plumora_guests::Look;
 use plumora_notices::{Way, Ways};
 use plumora_settings::{
-    CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, NOTICE_PROGRAMS, NOTICE_SECONDS, QUIET, QUIET_FROM, QUIET_HOURS,
-    QUIET_UNTIL, Rule, Settings,
+    ACCENT, CLEAN_DOWNLOADS, CLEAN_KEPT, CLEAN_TRASH, CONTRAST, DARK, FONT, GUESTS, ICONS, NOTICE_PROGRAMS,
+    NOTICE_SECONDS, POINTER_SIZE, POINTER_THEME, QUIET, QUIET_FROM, QUIET_HOURS, QUIET_UNTIL, Rule, STILL, Settings,
 };
 
 pub fn ways(settings: &Settings) -> Ways {
@@ -28,12 +29,38 @@ pub fn old(settings: &Settings) -> Rules {
     Rules { trash: days(&CLEAN_TRASH), downloads: days(&CLEAN_DOWNLOADS), kept: days(&CLEAN_KEPT) }
 }
 
+/// Nothing if they are to look as they do elsewhere.
+pub fn look(settings: &Settings) -> Option<Look> {
+    let accent = settings.get(&ACCENT);
+    let is_dark = settings.get(&DARK);
+    let color = accent.colors()[usize::from(is_dark)];
+    let part = |place: u32| f64::from(color >> place & 0xFF) / 255.0;
+    let pointer = settings.get(&POINTER_THEME);
+    settings.get(&GUESTS).then(|| Look {
+        is_dark,
+        accent: (ACCENT.kind.name(&accent), [part(16), part(8), part(0)]),
+        contrast: settings.get(&CONTRAST),
+        is_still: settings.get(&STILL),
+        font: settings.get(&FONT),
+        icons: settings.get(&ICONS),
+        pointer: (pointer != POINTER_THEME.kind.0).then_some(pointer),
+        pointer_size: settings.get(&POINTER_SIZE),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use plumora_notices::{Way, Ways};
     use plumora_settings::Settings;
 
-    use super::ways;
+    use super::{look, ways};
+
+    #[test]
+    fn programs_of_others_look_the_same() {
+        let look = look(&Settings::read("[look]\naccent = \"blue\"\n")).unwrap();
+        assert_eq!((look.accent.0, look.accent.1[2], look.pointer), ("blue", 228.0 / 255.0, None));
+        assert_eq!(super::look(&Settings::read("[look]\nprograms = false\n")), None);
+    }
 
     #[test]
     fn nothing_chosen_is_as_usual() {

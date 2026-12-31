@@ -26,6 +26,7 @@ grep -v '^#' "$here/icons" | while read -r folder drawing names; do
         ln -s "../../drawings/$drawing.svg" "$icons/scalable/$folder/$name.svg"
     done
 done
+sh "$here/themes.sh" "$root/usr/share/themes"
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
@@ -67,9 +68,11 @@ fedora | suse)
     (cd "$root" && {
         find usr ! -type d -printf '"/%p"\n'
         # A folder that is not here stays behind, empty, when the package is removed.
-        find usr/lib/plumora usr/share/doc/plumora usr/share/icons/Plumora usr/share/plumora -type d -printf '%%dir "/%p"\n'
+        find usr/lib/plumora usr/share/doc/plumora usr/share/icons/Plumora usr/share/plumora usr/share/themes/* \
+            -type d -printf '%%dir "/%p"\n'
         # Others need it too, but not every system has a package for it.
         echo '%dir "/usr/share/wayland-sessions"'
+        printf '%%dir "/usr/share/xdg-desktop-portal%s"\n' '' /portals
         # openSUSE makes it by itself for all icons.
         echo '%ghost "/usr/share/icons/Plumora/icon-theme.cache"'
     }) > "$work/files"

@@ -1,0 +1,101 @@
+//! How the desktop looks, in the words of others.
+
+pub(crate) const INTERFACE: &str = "org.gnome.desktop.interface";
+const ACCESS: &str = "org.gnome.desktop.a11y.interface";
+
+/// The accents that libadwaita knows. The first one is ours.
+const ACCENTS: [(&str, &str); 7] = [
+    ("purple", "purple"),
+    ("blue", "blue"),
+    ("teal", "teal"),
+    ("green", "green"),
+    ("orange", "orange"),
+    ("pink", "pink"),
+    ("gray", "slate"),
+];
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Look {
+    pub is_dark: bool,
+    /// Its name in our settings, and the color itself: red, green and blue from 0 to 1.
+    pub accent: (&'static str, [f64; 3]),
+    /// Lines and letters stand out more.
+    pub contrast: bool,
+    pub is_still: bool,
+    pub font: String,
+    pub icons: String,
+    /// Nothing for that of the system.
+    pub pointer: Option<String>,
+    pub pointer_size: i64,
+}
+
+/// A setting of GNOME: where it is, its name, and what it should be, as `gsettings` writes it.
+pub(crate) type Wish = (&'static str, &'static str, String);
+
+impl Look {
+    pub(crate) fn wishes(&self) -> Vec<Wish> {
+        let mut wishes = vec![
+            (INTERFACE, "color-scheme", quoted(if self.is_dark { "prefer-dark" } else { "prefer-light" })),
+            (INTERFACE, "gtk-theme", quoted(&self.theme())),
+            (INTERFACE, "icon-theme", quoted(&self.icons)),
+            (INTERFACE, "font-name", quoted(&format!("{} 10.5", self.font))),
+            (INTERFACE, "enable-animations", (!self.is_still).to_string()),
+            (INTERFACE, "cursor-size", self.pointer_size.to_string()),
+            (ACCESS, "high-contrast", self.contrast.to_string()),
+        ];
+        if let Some((_, theirs)) = ACCENTS.iter().find(|(ours, _)| *ours == self.accent.0) {
+            wishes.push((INTERFACE, "accent-color", quoted(theirs)));
+        }
+        if let Some(pointer) = &self.pointer {
+            wishes.push((INTERFACE, "cursor-theme", quoted(pointer)));
+        }
+        wishes
+    }
+
+    /// As package/themes.sh names them. GTK itself has the ones that stand out more.
+    fn theme(&self) -> String {
+        if self.contrast {
+            return if self.is_dark { "HighContrastInverse" } else { "HighContrast" }.into();
+        }
+        let accent = if self.accent.0 == ACCENTS[0].0 { String::new() } else { format!("-{}", self.accent.0) };
+        format!("Plumora{accent}{}", if self.is_dark { "-dark" } else { "" })
+    }
+}
+
+fn quoted(text: &str) -> String {
+    format!("'{}'", text.replace('\\', "\\\\").replace('\'', "\\'"))
+}
+
+#[cfg(test)]
+pub(crate) mod tests {
+    use super::{Look, quoted};
+
+    pub fn look() -> Look {
+        Look {
+            is_dark: true,
+            accent: ("gray", [0.5, 0.25, 1.0]),
+            contrast: false,
+            is_still: false,
+            font: "Noto Sans".into(),
+            icons: "Plumora".into(),
+            pointer: None,
+            pointer_size: 24,
+        }
+    }
+
+    #[test]
+    fn a_look_has_a_theme() {
+        assert_eq!(look().theme(), "Plumora-gray-dark");
+        assert_eq!(Look { is_dark: false, accent: ("purple", [0.0; 3]), ..look() }.theme(), "Plumora");
+        assert_eq!(Look { contrast: true, ..look() }.theme(), "HighContrastInverse");
+        let wishes = look().wishes();
+        let of = |key: &str| wishes.iter().find(|wish| wish.1 == key).map(|wish| wish.2.as_str());
+        assert_eq!((of("accent-color"), of("cursor-theme")), (Some("'slate'"), None));
+        assert_eq!(of("font-name"), Some("'Noto Sans 10.5'"));
+    }
+
+    #[test]
+    fn a_name_cannot_end_its_quotes() {
+        assert_eq!(quoted(r"a'b\"), r"'a\'b\\'");
+    }
+}

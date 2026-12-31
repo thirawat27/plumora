@@ -1,0 +1,8 @@
+# The accents, as in crates/look/src/theme.rs: the name, the color in light and in dark surroundings.
+purple 6A57D5 8576EA
+blue 2F6FE4 5A8FEE
+teal 0E8080 2F9C98
+green 2A8745 48A062
+orange C2560C D9742E
+pink C4377A D95F98
+gray 5C6470 848C99

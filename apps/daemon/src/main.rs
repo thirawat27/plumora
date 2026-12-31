@@ -8,10 +8,11 @@ mod keeper;
 mod timers;
 mod ways;
 
+use std::path::PathBuf;
 use std::process::{self, ExitCode};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::{io, thread};
+use std::{env, io, thread};
 
 use cleaner::Cleaner;
 use clips::Clips;
@@ -19,12 +20,14 @@ use hub::Hub;
 use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
+use plumora_guests::Guests;
 use plumora_leave::{Buttons, Leaving, Own, Reason};
 use plumora_link::{Act, NoticeAct, SessionAct, State, ask_session};
 use plumora_network::Network;
 use plumora_notices::Notices;
 use plumora_player::Player;
 use plumora_power::Power;
+use plumora_programs::own_folder;
 use plumora_screen::Screen;
 use plumora_settings::{CLIPS, LID, LOCK_SLEEP, SLEEP_DEEP, Settings};
 use plumora_signs::Signs;
@@ -35,12 +38,6 @@ use timers::Timers;
 const WITH_INPUT: &str = "--with-input";
 
 fn main() -> ExitCode {
-    if std::env::args().any(|word| word == WITH_INPUT) {
-        thread::spawn(|| {
-            let _ = io::copy(&mut io::stdin(), &mut io::sink());
-            process::exit(0);
-        });
-    }
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
@@ -48,6 +45,12 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// For what has to be there after a crash.
+fn state_folder() -> PathBuf {
+    let folder = own_folder(&|name| env::var_os(name), "XDG_STATE_HOME", ".local/state");
+    folder.unwrap_or_else(env::temp_dir).join("plumora")
 }
 
 fn run() -> Result<(), String> {
@@ -64,6 +67,15 @@ fn run() -> Result<(), String> {
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
     let sleep_locks = Arc::new(AtomicBool::new(true));
     let leaving = Arc::new(Leaving::start(None, tell()));
+    let guests = Arc::new(Guests::start(None, state_folder().join("before")));
+    if env::args().any(|word| word == WITH_INPUT) {
+        let guests = Arc::clone(&guests);
+        thread::spawn(move || {
+            let _ = io::copy(&mut io::stdin(), &mut io::sink());
+            guests.end();
+            process::exit(0);
+        });
+    }
     let own = (Arc::clone(&notices), Arc::clone(&clips), Arc::clone(&sleep_locks));
     let (leaves, buttons, cleaner) = (Arc::clone(&leaving), Buttons::start(None), Cleaner::start());
     let follow = move |settings: &Settings| {
@@ -72,6 +84,7 @@ fn run() -> Result<(), String> {
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
+        guests.set(ways::look(settings));
         // The window manager hears the button, and the system the lid.
         buttons.set(Own { power: true, lid: !settings.get(&LID) });
     };

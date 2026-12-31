@@ -82,8 +82,9 @@ fn it_tells_the_system_and_ends_with_the_window_manager() {
     assert_eq!(
         said,
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY=wayland-7 DISPLAY=:7 XDG_CURRENT_DESKTOP=Plumora \
-         XDG_SESSION_TYPE=wayland\n\
-         systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE\n"
+         XDG_SESSION_TYPE=wayland QT_QPA_PLATFORMTHEME=gtk3\n\
+         systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+         QT_QPA_PLATFORMTHEME\n"
     );
 }
 
