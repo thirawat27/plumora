@@ -14,16 +14,19 @@ static void bring(struct window *window) {
 	desk_minimize(window, false);
 }
 
-void aside_change(struct server *server, uint32_t value) {
-	struct window *window = server->active != NULL ? window_root(server->active) : NULL;
-	if (window == NULL) {
-		return;
-	}
-	window->aside = !window->aside;
-	if (window->aside) {
+void aside_put(struct window *window, bool aside) {
+	window = window_root(window);
+	window->aside = aside;
+	if (aside) {
 		desk_minimize(window, true);
 	}
 	wl_signal_emit_mutable(&window->events.change, window);
+}
+
+void aside_change(struct server *server, uint32_t value) {
+	if (server->active != NULL) {
+		aside_put(server->active, !window_root(server->active)->aside);
+	}
 }
 
 void aside_show(struct server *server, uint32_t value) {

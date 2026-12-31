@@ -1,5 +1,5 @@
 // Alt+Tab: as long as Alt is held one window after the other can be chosen, and the one that is chosen in the end is
-// used. Nothing moves before that, so that Escape leaves all as it was.
+// used. Nothing moves before that, so that Escape leaves all as it was. server.events.choice_change tells of it.
 #ifndef PLUMORA_CHOICE_H
 #define PLUMORA_CHOICE_H
 
@@ -20,6 +20,9 @@ void choice_step(struct server *server, uint32_t ways);
 // While somebody chooses, every key means something here. False when nobody does.
 bool choice_press(xkb_keysym_t sign, bool shift);
 bool choice_is_open(void);
+// The one that is chosen now, or NULL while nobody chooses, and those that it can be.
+struct window *choice_window(void);
+bool choice_has(struct window *window);
 // Alt was let go.
 void choice_end(void);
 // All stays as it was.

@@ -10,6 +10,7 @@
 #include "aside.h"
 #include "choice.h"
 #include "desk.h"
+#include "desktop.h"
 #include "rearrange.h"
 #include "screen.h"
 #include "server.h"
@@ -51,7 +52,7 @@ static void keep_everywhere(struct server *server, uint32_t value) {
 }
 
 static void roll(struct server *server, uint32_t rolled) {
-	if (server->active != NULL && (rolled == 0 || (window_is_titled(server->active) && !window_fills(server->active)))) {
+	if (server->active != NULL) {
 		desk_roll(server->active, rolled != 0);
 	}
 }
@@ -59,6 +60,12 @@ static void roll(struct server *server, uint32_t rolled) {
 static void adjust(struct server *server, uint32_t what) {
 	if (server->active != NULL) {
 		adjust_begin(server->active, (enum adjust)what);
+	}
+}
+
+static void ask_menu(struct server *server, uint32_t value) {
+	if (server->active != NULL) {
+		desktop_ask_menu(server->active, server->active->box.x, server->active->box.y);
 	}
 }
 
@@ -78,6 +85,7 @@ static const struct shortcut {
 	{ALT, XKB_KEY_grave, choice_step, CHOICE_SAME},
 	{ALT | SHIFT, XKB_KEY_grave, choice_step, CHOICE_SAME | CHOICE_BACK},
 	{ALT, XKB_KEY_F4, close, 0},
+	{ALT, XKB_KEY_space, ask_menu, 0},
 	{ALT, XKB_KEY_F7, adjust, ADJUST_PLACE},
 	{ALT, XKB_KEY_F8, adjust, ADJUST_SIZE},
 	{SUPER, XKB_KEY_d, show_desktop, 0},

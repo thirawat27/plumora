@@ -7,6 +7,7 @@
 #include <wlr/xcursor.h>
 
 #include "desk.h"
+#include "desktop.h"
 #include "effects.h"
 #include "scene.h"
 #include "server.h"
@@ -143,6 +144,10 @@ static void update(struct frame *frame) {
 
 // The pointer
 
+static bool is_on_title(const struct window *window, double y) {
+	return y >= window->box.y - window->server->title_height && y < window->box.y;
+}
+
 static uint32_t edges_at(const struct window *window, double x, double y) {
 	const struct margins margins = window_margins(window);
 	const struct wlr_box box = window_outside(window, window->box);
@@ -193,8 +198,7 @@ const char *frame_point(struct window *window, double x, double y) {
 		return "default";
 	}
 	hand.pointed.edges = edges_at(window, x, y);
-	bool on_title = y >= window->box.y - window->server->title_height && y < window->box.y;
-	if (frame->title != NULL && hand.pointed.edges == 0 && on_title) {
+	if (frame->title != NULL && hand.pointed.edges == 0 && is_on_title(window, y)) {
 		hand.pointed.button = title_button_at(frame->title, x - window->box.x);
 		hand.pointed.tab = title_tab_at(frame->title, x - window->box.x);
 	}
@@ -236,12 +240,22 @@ struct grip frame_press(uint32_t time) {
 }
 
 struct window *frame_tab_at(const struct window *window, double x, double y) {
-	const bool on_title = y >= window->box.y - window->server->title_height && y < window->box.y;
-	if (window->frame == NULL || window->frame->title == NULL || !on_title) {
+	if (window->frame == NULL || window->frame->title == NULL || !is_on_title(window, y)) {
 		return NULL;
 	}
 	const int tab = title_tab_at(window->frame->title, x - window->box.x);
 	return tab != 0 ? tabs_window(window, tab - 1) : NULL;
+}
+
+void frame_ask_menu(struct window *window, double x, double y) {
+	struct window *tab = frame_tab_at(window, x, y);
+	if (tab != NULL && tab != window) {
+		desk_use(window->server, tab);
+		window = tab;
+	}
+	if (window->frame != NULL && window->frame->title != NULL && is_on_title(window, y)) {
+		desktop_ask_menu(window, x, y);
+	}
 }
 
 struct window *frame_held(void) {

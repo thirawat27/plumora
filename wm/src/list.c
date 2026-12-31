@@ -7,6 +7,7 @@
 #include <wlr/util/log.h>
 
 #include "aside.h"
+#include "choice.h"
 #include "desk.h"
 #include "picture.h"
 #include "server.h"
@@ -75,6 +76,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 	if (entry->picture != NULL) {
 		picture_destroy(entry->picture);
 	}
+	entry->window->identifier = NULL;
 	wlr_foreign_toplevel_handle_v1_destroy(entry->handle);
 	wlr_ext_foreign_toplevel_handle_v1_destroy(entry->name);
 	free(entry);
@@ -82,6 +84,7 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 
 static void on_request_activate(struct wl_listener *listener, void *data) {
 	struct entry *entry = wl_container_of(listener, entry, request_activate);
+	choice_cancel();
 	aside_use(entry->window);
 }
 
@@ -128,6 +131,7 @@ static void on_window_shown(struct wl_listener *listener, void *data) {
 	}
 	entry->window = window;
 	entry->name->data = entry;
+	window->identifier = entry->name->identifier;
 	listen(&window->events.change, &entry->change, on_change);
 	listen(&window->events.hidden, &entry->hidden, on_hidden);
 	listen(&entry->handle->events.request_activate, &entry->request_activate, on_request_activate);

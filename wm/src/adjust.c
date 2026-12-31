@@ -55,11 +55,9 @@ static void on_hidden(struct wl_listener *listener, void *data) {
 
 void adjust_begin(struct window *window, enum adjust what) {
 	adjust_end();
-	const struct limits limits = window->kind->limits(window);
-	const bool one_size = limits.most_width > 0 && limits.most_width <= limits.least_width && limits.most_height > 0 &&
-		limits.most_height <= limits.least_height;
 	const bool held = window->carried || window->resized;
-	if (!window->active || held || window->fullscreen || window->tile.on || (what == ADJUST_SIZE && one_size)) {
+	if (!window->active || held || window->fullscreen || window->tile.on ||
+			(what == ADJUST_SIZE && !window_can_resize(window))) {
 		return;
 	}
 	work.maximized = window->maximized;

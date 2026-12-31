@@ -21,6 +21,7 @@
 #include "arrange.h"
 #include "attention.h"
 #include "background.h"
+#include "desktop.h"
 #include "effects.h"
 #include "keyboard.h"
 #include "layer.h"
@@ -128,6 +129,7 @@ static bool start(struct server *server) {
 	wl_signal_init(&server->events.space_gone);
 	wl_signal_init(&server->events.spaces_change);
 	wl_signal_init(&server->events.screen_free);
+	wl_signal_init(&server->events.choice_change);
 	wl_signal_init(&server->events.titles_change);
 	server->display = wl_display_create();
 	if (server->display == NULL) {
@@ -183,6 +185,7 @@ static bool start(struct server *server) {
 	x11_start(server);
 	attention_start(server);
 	list_start(server);
+	desktop_start(server);
 	spaces_start(server);
 	arrange_start(server);
 	stage_start(server);
@@ -234,6 +237,7 @@ static void finish(struct server *server) {
 	stage_finish(server);
 	arrange_finish(server);
 	spaces_finish(server);
+	desktop_finish(server);
 	list_finish(server);
 	attention_finish(server);
 	wishes_finish(server);

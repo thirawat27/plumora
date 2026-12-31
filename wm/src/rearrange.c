@@ -119,11 +119,15 @@ void rearrange_next_way(struct server *server, uint32_t value) {
 	}
 }
 
+void rearrange_let_loose(struct window *window, bool loose) {
+	window->tile.loose = loose;
+	tiles_soon();
+}
+
 void rearrange_loosen(struct server *server, uint32_t value) {
 	struct window *window = server->active;
 	if (window != NULL && (window->tile.on || window->tile.loose)) {
-		window->tile.loose = !window->tile.loose;
-		tiles_soon();
+		rearrange_let_loose(window, !window->tile.loose);
 	}
 }
 

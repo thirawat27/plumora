@@ -313,8 +313,10 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	struct window *window = window_of(&below);
 	struct screen *screen = screens_at(server, pointer->cursor->x, pointer->cursor->y);
 	server->screen = screen != NULL ? screen : server->screen;
-	choice_cancel();
 	adjust_end();
+	if (window != NULL || below.surface == NULL) {
+		choice_cancel();
+	}
 	layers_clicked(server, window == NULL ? below.surface : NULL);
 	if (window == NULL) {
 		return false;
@@ -332,6 +334,9 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 		struct window *tab = frame_tab_at(window, pointer->cursor->x, pointer->cursor->y);
 		if (button == BTN_MIDDLE && tab != NULL) {
 			tab->kind->close(tab);
+		}
+		if (button == BTN_RIGHT) {
+			frame_ask_menu(window, pointer->cursor->x, pointer->cursor->y);
 		}
 		struct grip grip = button == BTN_LEFT ? frame_press(time) : (struct grip){0};
 		if (grip.kind == GRIP_MOVE) {

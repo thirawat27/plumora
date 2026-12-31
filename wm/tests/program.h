@@ -45,7 +45,7 @@ struct program {
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
 	struct zxdg_decoration_manager_v1 *frames;
 	struct xdg_activation_v1 *activation;
-	uint32_t titles_name; // of plumora_frames_v1, which only one program may bind
+	uint32_t titles_name, desktop_name; // of plumora_frames_v1, which only one program may bind, and plumora_desktop_v1
 	bool wants_frames; // for the windows that it opens from now on
 
 	struct wl_surface *pointed; // the surface below the pointer

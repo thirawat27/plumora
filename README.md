@@ -68,6 +68,8 @@ All pictures are of the running desktop, in English unless they say something el
   changes between these.
 - **Keep windows that belong together in one place.** Rest a window on the title of another one, or press Super+G, and they
   become tabs, whatever programs they are of.
+- **Keep a player or your notes at hand.** Super+Alt+S puts a window aside, and Super+S shows it on whatever workspace you are.
+- **Go on typing.** A window that wants something gets a dot, and does not take the keyboard from the one that you use.
 - **Type to find.** Press Super and type for a program, a file, an open window or a setting, for a sum or for a timer.
 - **Answer messages** where they appear. Each program has its own rules, and "Do not disturb" can begin and end by itself.
 - **See your appointments** in the calendar, your own and those from the web, with a reminder before they begin.

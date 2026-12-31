@@ -18,6 +18,7 @@
 #include <wlr/types/wlr_xdg_foreign_v2.h>
 #include <wlr/types/wlr_xdg_output_v1.h>
 
+#include "desktop.h"
 #include "server.h"
 #include "title.h"
 #include "x11.h"
@@ -39,7 +40,7 @@ static void on_request_primary(struct wl_listener *listener, void *data) {
 }
 
 static bool may_see(const struct wl_client *client, const struct wl_global *global, void *data) {
-	return !x11_hides(client, global) && !titles_hides(client, global);
+	return !x11_hides(client, global) && !titles_hides(client, global) && !desktop_hides(client, global);
 }
 
 void programs_start(struct server *server) {

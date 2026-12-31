@@ -3,12 +3,15 @@
 #ifndef PLUMORA_ASIDE_H
 #define PLUMORA_ASIDE_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 struct server;
 struct window;
 
-// The window that is used is put aside, or stays here from now on.
+// It is put aside, or stays here from now on.
+void aside_put(struct window *window, bool aside);
+// The same with the window that is used, whatever it is not yet.
 void aside_change(struct server *server, uint32_t value);
 // All of them come to the workspace that is used, or go.
 void aside_show(struct server *server, uint32_t value);

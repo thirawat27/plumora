@@ -17,6 +17,7 @@
 
 enum {
 	SHEETS = 8,
+	KNOWN = 8,
 	HIGH = 36,
 	MOST_SCREENS = 3,
 	PARTS = 10, // of the time
@@ -25,9 +26,10 @@ enum {
 
 static struct {
 	struct program *program;
-	struct program *drawer; // of titles, or NULL
+	struct program *drawer; // of titles and menus, or NULL
 	struct plumora_frames_v1 *titles;
 	struct sheet *sheets[SHEETS]; // each may be NULL
+	struct plumora_window_v1 *known[KNOWN]; // to the drawer. Each may be NULL, or of a window that is gone
 	int screens;
 	bool down;
 } all;
@@ -86,7 +88,61 @@ static void on_frame(void *data, struct plumora_frames_v1 *titles, struct plumor
 }
 static const struct plumora_frames_v1_listener titles_listener = {.frame = on_frame};
 
+static void on_window(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window) {
+	struct plumora_window_v1 **known = &all.known[any(KNOWN)];
+	if (*known != NULL) {
+		plumora_window_v1_destroy(*known);
+	}
+	*known = window;
+}
+static void on_menu(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window,
+		const char *output, int32_t x, int32_t y) {
+}
+static void on_choice(void *data, struct plumora_desktop_v1 *desktop, struct plumora_window_v1 *window) {
+}
+static void on_choice_end(void *data, struct plumora_desktop_v1 *desktop) {
+}
+static const struct plumora_desktop_v1_listener desktop_listener = {
+	.window = on_window,
+	.menu = on_menu,
+	.can_choose = on_choice,
+	.chosen = on_choice,
+	.choice_end = on_choice_end,
+};
+
+static void use_menu(void) {
+	static const uint32_t sides[] = {1, 2, 4, 8, 5, 6, 9, 10};
+	struct plumora_window_v1 *window = all.known[any(KNOWN)];
+	if (all.drawer == NULL || window == NULL) {
+		return;
+	}
+	switch (any(8)) {
+	case 0:
+		plumora_window_v1_use(window);
+		break;
+	case 1:
+		plumora_window_v1_take_side(window, sides[any(8)]);
+		break;
+	case 2:
+		plumora_window_v1_go_to_space(window, (uint32_t)any(6));
+		break;
+	case 3:
+		plumora_window_v1_go_to_output(window, any(2) == 0 ? "HEADLESS-1" : "HEADLESS-2");
+		break;
+	case 4:
+		(any(2) == 0 ? plumora_window_v1_move : plumora_window_v1_resize)(window);
+		break;
+	default: {
+		uint32_t state = 1u << any(10);
+		if (state != PLUMORA_WINDOW_V1_STATE_ACTIVE && state != PLUMORA_WINDOW_V1_STATE_CALLS) {
+			plumora_window_v1_set(window, state, (uint32_t)any(2));
+		}
+	}
+	}
+}
+
 static void change_drawer(void) {
+	memset(all.known, 0, sizeof(all.known));
 	if (all.drawer != NULL) {
 		// As when it crashes.
 		wl_display_disconnect(all.drawer->display);
@@ -98,6 +154,9 @@ static void change_drawer(void) {
 	all.titles = wl_registry_bind(all.drawer->registry, all.drawer->titles_name, &plumora_frames_v1_interface, 1);
 	plumora_frames_v1_add_listener(all.titles, &titles_listener, NULL);
 	plumora_frames_v1_set_style(all.titles, any(8) == 0 ? 20 : HIGH, 0xf0f0f3, 0xdcdce3);
+	struct plumora_desktop_v1 *desktop =
+		wl_registry_bind(all.drawer->registry, all.drawer->desktop_name, &plumora_desktop_v1_interface, 1);
+	plumora_desktop_v1_add_listener(desktop, &desktop_listener, NULL);
 	program_settle(all.drawer);
 }
 
@@ -187,8 +246,10 @@ static void do_something(void) {
 		} else {
 			change_window(*sheet);
 		}
-	} else if (what < 93) {
+	} else if (what < 91) {
 		press_shortcut(program);
+	} else if (what < 93) {
+		use_menu();
 	} else if (what < 95) {
 		change_drawer();
 	} else if (what < 97) {

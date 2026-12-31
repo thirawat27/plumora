@@ -31,7 +31,8 @@ void desk_cover(struct window *window, bool covered);
 void desk_keep_on_top(struct window *window, bool on_top);
 // It comes along to every workspace of its screen, or stays on the one that is seen now.
 void desk_keep_everywhere(struct window *window, bool everywhere);
-// Only its title is seen, and nothing that somebody types gets to it, until it is unrolled.
+// Only its title is seen, and nothing that somebody types gets to it, until it is unrolled. One that cannot do that
+// stays as it is.
 void desk_roll(struct window *window, bool rolled);
 // Puts all windows away that are seen, or brings those back that were put away so.
 void desk_clear(struct server *server);

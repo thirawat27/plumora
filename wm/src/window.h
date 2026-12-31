@@ -73,6 +73,7 @@ struct window {
 	uint32_t waiting; // the number of the answer, or 0
 	uint32_t edges; // enum wlr_edges that move while it is resized
 
+	const char *identifier; // on the list of windows, or NULL
 	bool shown;
 	bool active;
 	bool calls; // somebody should look at it: see attention.h
@@ -122,6 +123,10 @@ bool window_fills(const struct window *window);
 bool window_is_drawn(const struct window *window);
 // Whether it has a title of ours.
 bool window_is_titled(const struct window *window);
+// Whether it can have more than one size.
+bool window_can_resize(const struct window *window);
+// Whether it has a title that would be left, and does not fill anything.
+bool window_can_roll(const struct window *window);
 // Whether only its title is seen now. One without a title, or that fills something, is always seen as a whole.
 bool window_is_rolled(const struct window *window);
 

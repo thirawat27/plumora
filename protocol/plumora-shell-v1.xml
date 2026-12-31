@@ -155,4 +155,144 @@
       <description summary="the window needs no title any more">The object only waits to be destroyed.</description>
     </event>
   </interface>
+
+  <interface name="plumora_desktop_v1" version="1">
+    <description summary="what the desktop shows of windows">
+      Whoever binds this hears of all windows, and shows what the window manager itself cannot draw: the menu of a window,
+      and the windows that somebody chooses from while Alt is held. Several programs may bind it at the same time. Each of
+      them shows only what is its own.
+    </description>
+
+    <request name="destroy" type="destructor">
+      <description summary="hears of nothing new">The windows that it knows have to be destroyed on their own.</description>
+    </request>
+
+    <event name="window">
+      <description summary="there is a window">
+        What it is like follows, and then its done event. Those that are there already come first, the one that was used
+        last at the end.
+      </description>
+      <arg name="id" type="new_id" interface="plumora_window_v1"/>
+    </event>
+
+    <event name="menu">
+      <description summary="somebody wants the menu of a window">
+        By a click with the right button on its title, or by a key. The place is counted from the corner of the screen.
+      </description>
+      <arg name="window" type="object" interface="plumora_window_v1"/>
+      <arg name="output" type="string" summary="the name of the screen, as in wl_output"/>
+      <arg name="x" type="int"/>
+      <arg name="y" type="int"/>
+    </event>
+
+    <event name="can_choose">
+      <description summary="one of the windows to choose from">
+        They come in the order of their use, the last one first, and then a chosen event. What came before the last chosen
+        event does not count any more.
+      </description>
+      <arg name="window" type="object" interface="plumora_window_v1"/>
+    </event>
+
+    <event name="chosen">
+      <description summary="the window that Alt would lead to now"/>
+      <arg name="window" type="object" interface="plumora_window_v1"/>
+    </event>
+
+    <event name="choice_end">
+      <description summary="nobody chooses any more"/>
+    </event>
+  </interface>
+
+  <interface name="plumora_window_v1" version="1">
+    <description summary="a window, and what the desktop can do with it">
+      Its name, its program and its picture come with ext_foreign_toplevel_list_v1. The same identifier says which one it
+      is there.
+    </description>
+
+    <enum name="error">
+      <entry name="bad_state" value="0" summary="there is no such state, or nobody can ask for it"/>
+      <entry name="bad_side" value="1" summary="there is no such part of the screen"/>
+    </enum>
+
+    <enum name="state" bitfield="true">
+      <entry name="active" value="1" summary="the window has the keyboard, and nobody can ask for that here"/>
+      <entry name="filled" value="2" summary="it fills the screen beside the bars"/>
+      <entry name="calls" value="4" summary="somebody should look at it, and nobody can ask for that here"/>
+      <entry name="hidden" value="8" summary="it was put away"/>
+      <entry name="fullscreen" value="16"/>
+      <entry name="on_top" value="32" summary="it lies in front of all windows that do not"/>
+      <entry name="everywhere" value="64" summary="it is on all workspaces"/>
+      <entry name="rolled" value="128" summary="only its title is seen"/>
+      <entry name="aside" value="256" summary="it was put aside, and a key calls it from any workspace"/>
+      <entry name="loose" value="512" summary="it does not take part when the windows arrange themselves"/>
+    </enum>
+
+    <enum name="can" bitfield="true">
+      <entry name="resize" value="1" summary="it can have other sizes"/>
+      <entry name="roll" value="2" summary="it has a title that would be left"/>
+      <entry name="loosen" value="4" summary="the windows of its workspace arrange themselves"/>
+    </enum>
+
+    <request name="destroy" type="destructor"/>
+
+    <request name="use">
+      <description summary="somebody wants to see it">It gets the keyboard, wherever it is.</description>
+    </request>
+
+    <request name="close"/>
+
+    <request name="set">
+      <description summary="changes one state">What cannot be done now is not done.</description>
+      <arg name="state" type="uint" enum="state"/>
+      <arg name="on" type="uint" summary="1 or 0"/>
+    </request>
+
+    <request name="take_side">
+      <description summary="takes a half or a quarter of the screen">
+        The sides are those that it touches: 1 above, 2 below, 4 on the left, 8 on the right, or two of them that meet.
+      </description>
+      <arg name="sides" type="uint"/>
+    </request>
+
+    <request name="go_to_space">
+      <description summary="goes to a workspace of its screen">The first one has the number 1.</description>
+      <arg name="number" type="uint"/>
+    </request>
+
+    <request name="go_to_output">
+      <description summary="goes to the workspace that another screen shows"/>
+      <arg name="name" type="string" summary="as in wl_output"/>
+    </request>
+
+    <request name="move">
+      <description summary="the arrow keys move it from now on"/>
+    </request>
+
+    <request name="resize">
+      <description summary="the arrow keys change its size from now on"/>
+    </request>
+
+    <event name="identifier">
+      <arg name="identifier" type="string"/>
+    </event>
+
+    <event name="state">
+      <arg name="state" type="uint" enum="state"/>
+      <arg name="can" type="uint" enum="can"/>
+    </event>
+
+    <event name="place">
+      <description summary="where it is"/>
+      <arg name="output" type="string" summary="the name of the screen, or nothing while there is none"/>
+      <arg name="space" type="uint" summary="the number of the workspace there, or 0"/>
+    </event>
+
+    <event name="done">
+      <description summary="all that has changed is told"/>
+    </event>
+
+    <event name="gone">
+      <description summary="the window is closed">The object only waits to be destroyed.</description>
+    </event>
+  </interface>
 </protocol>

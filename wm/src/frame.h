@@ -29,6 +29,8 @@ struct grip {
 	struct window *window; // of the tab
 };
 struct grip frame_press(uint32_t time);
+// Asks for the menu of the window, or of the one whose tab is here. Beside the title nothing happens.
+void frame_ask_menu(struct window *window, double x, double y);
 // The window whose tab is here on the title of this one, or NULL.
 struct window *frame_tab_at(const struct window *window, double x, double y);
 // The window of which a button is held down, or NULL.

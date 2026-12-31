@@ -157,6 +157,9 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 	if (strcmp(interface, plumora_frames_v1_interface.name) == 0) {
 		program->titles_name = name;
 	}
+	if (strcmp(interface, plumora_desktop_v1_interface.name) == 0) {
+		program->desktop_name = name;
+	}
 	for (unsigned at = 0; at < sizeof(known) / sizeof(known[0]); at++) {
 		if (strcmp(interface, known[at].interface->name) == 0 && *known[at].place == NULL) {
 			*known[at].place = wl_registry_bind(registry, name, known[at].interface, known[at].version);

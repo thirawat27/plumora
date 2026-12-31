@@ -108,8 +108,18 @@ bool window_is_titled(const struct window *window) {
 	return window->framed || window->tab != NULL;
 }
 
+bool window_can_resize(const struct window *window) {
+	const struct limits limits = window->kind->limits(window);
+	return limits.most_width == 0 || limits.most_width > limits.least_width || limits.most_height == 0 ||
+		limits.most_height > limits.least_height;
+}
+
+bool window_can_roll(const struct window *window) {
+	return window_margins(window).top > 0 && !window_fills(window);
+}
+
 bool window_is_rolled(const struct window *window) {
-	return window->rolled && window_margins(window).top > 0 && !window_fills(window);
+	return window->rolled && window_can_roll(window);
 }
 
 struct margins window_margins(const struct window *window) {

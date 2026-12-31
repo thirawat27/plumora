@@ -9,7 +9,7 @@
 
 static struct {
 	struct window *window; // or NULL while nobody chooses
-	bool same;
+	bool same; // only windows of its program
 	struct wl_listener hidden;
 } choice;
 
@@ -22,7 +22,8 @@ static bool is_same_program(const struct window *one, const struct window *other
 // dialogs only the one that was used last.
 static bool can_be_chosen(struct window *window) {
 	struct window *other, *root = window_root(window);
-	if (window->space == NULL || window->space->screen->space != window->space || (root->aside && !window->seen)) {
+	if (!window->shown || window->space == NULL || window->space->screen->space != window->space ||
+			(root->aside && !window->seen)) {
 		return false;
 	}
 	wl_list_for_each(other, &window->server->windows, link) {
@@ -36,21 +37,20 @@ static bool can_be_chosen(struct window *window) {
 	return false;
 }
 
-static void forget(void) {
-	if (choice.window != NULL) {
-		wl_list_remove(&choice.hidden.link);
-	}
-	choice.window = NULL;
-}
-
 static void on_hidden(struct wl_listener *listener, void *data);
 
-static void choose(struct window *window) {
-	forget();
+static void choose(struct server *server, struct window *window) {
+	const bool was_open = choice.window != NULL;
+	if (was_open) {
+		wl_list_remove(&choice.hidden.link);
+	}
 	choice.window = window;
 	if (window != NULL) {
 		choice.hidden.notify = on_hidden;
 		wl_signal_add(&window->events.hidden, &choice.hidden);
+	}
+	if (window != NULL || was_open) {
+		wl_signal_emit_mutable(&server->events.choice_change, NULL);
 	}
 }
 
@@ -72,7 +72,7 @@ static struct window *beside(struct server *server, struct window *window, bool 
 
 static void on_hidden(struct wl_listener *listener, void *data) {
 	struct window *window = choice.window, *next = beside(window->server, window, false);
-	choose(next != window ? next : NULL);
+	choose(window->server, next != window ? next : NULL);
 }
 
 void choice_step(struct server *server, uint32_t ways) {
@@ -81,20 +81,30 @@ void choice_step(struct server *server, uint32_t ways) {
 	if (choice.same && from == NULL) {
 		return;
 	}
-	choose(beside(server, from, (ways & CHOICE_BACK) != 0));
+	choose(server, beside(server, from, (ways & CHOICE_BACK) != 0));
 }
 
 bool choice_is_open(void) {
 	return choice.window != NULL;
 }
 
+struct window *choice_window(void) {
+	return choice.window;
+}
+
+bool choice_has(struct window *window) {
+	return choice.window != NULL && can_be_chosen(window) && (!choice.same || is_same_program(window, choice.window));
+}
+
 void choice_cancel(void) {
-	forget();
+	if (choice.window != NULL) {
+		choose(choice.window->server, NULL);
+	}
 }
 
 void choice_end(void) {
 	struct window *window = choice.window;
-	forget();
+	choice_cancel();
 	if (window != NULL) {
 		aside_use(window);
 	}

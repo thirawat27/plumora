@@ -254,11 +254,11 @@ void desk_keep_everywhere(struct window *window, bool everywhere) {
 }
 
 void desk_roll(struct window *window, bool rolled) {
-	if (window->rolled == rolled) {
+	if (window->rolled == rolled || (rolled && !window_can_roll(window))) {
 		return;
 	}
 	window->rolled = rolled;
-	wl_signal_emit_mutable(&window->events.change, window);
+	window_tell(window);
 	if (window->server->active == window && window->server->holder == NULL) {
 		give_to_active(window->server);
 	}

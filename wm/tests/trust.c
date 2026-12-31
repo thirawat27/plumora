@@ -1,4 +1,4 @@
-// Only programs of the desktop may draw titles: trust <plumora-wm>
+// Only programs of the desktop may draw titles and hear of all windows: trust <plumora-wm>
 #include <signal.h>
 #include <string.h>
 #include <sys/prctl.h>
@@ -9,15 +9,16 @@
 #include "program.h"
 
 static void on_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version) {
-	bool *seen = data;
-	*seen = *seen || strcmp(interface, "plumora_frames_v1") == 0;
+	int *seen = data;
+	*seen += strcmp(interface, "plumora_frames_v1") == 0 || strcmp(interface, "plumora_desktop_v1") == 0;
 }
 static void on_global_remove(void *data, struct wl_registry *registry, uint32_t name) {
 }
 static const struct wl_registry_listener listener = {.global = on_global, .global_remove = on_global_remove};
 
-static bool sees_titles(struct wl_display *display) {
-	bool seen = false;
+// How much of what is only for the desktop it sees.
+static int sees(struct wl_display *display) {
+	int seen = 0;
 	CHECK(display != NULL);
 	struct wl_registry *registry = wl_display_get_registry(display);
 	wl_registry_add_listener(registry, &listener, &seen);
@@ -70,14 +71,14 @@ int main(int count, char *words[]) {
 	CHECK(read(ready[0], socket, sizeof(socket) - 1) > 0);
 	*strchr(socket, '\n') = '\0';
 
-	CHECK(!sees_titles(wl_display_connect(socket)));
-	CHECK(sees_titles(come_through(door[0])) && sees_titles(come_through(door[0])));
+	CHECK(sees(wl_display_connect(socket)) == 0);
+	CHECK(sees(come_through(door[0])) == 2 && sees(come_through(door[0])) == 2);
 	// Something that is no connection does not disturb it.
 	CHECK(write(door[0], "abc", 3) == 3);
-	CHECK(sees_titles(come_through(door[0])));
-	CHECK(!sees_titles(wl_display_connect(socket)));
+	CHECK(sees(come_through(door[0])) == 2);
+	CHECK(sees(wl_display_connect(socket)) == 0);
 	close(door[0]);
-	CHECK(!sees_titles(wl_display_connect(socket)));
+	CHECK(sees(wl_display_connect(socket)) == 0);
 
 	int state;
 	CHECK(kill(manager, SIGTERM) == 0 && waitpid(manager, &state, 0) == manager);

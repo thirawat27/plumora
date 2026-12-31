@@ -9,6 +9,7 @@
 
 #include "background.h"
 #include "desk.h"
+#include "desktop.h"
 #include "frame.h"
 #include "pointer.h"
 #include "popup.h"
@@ -32,6 +33,7 @@ struct xdg_window {
 	struct wl_listener request_minimize;
 	struct wl_listener request_move;
 	struct wl_listener request_resize;
+	struct wl_listener request_menu;
 	struct wl_listener set_parent;
 	struct wl_listener set_title;
 	struct wl_listener set_app_id;
@@ -78,7 +80,7 @@ static uint32_t tell(struct window *window) {
 	// It has neighbors on all sides, so it draws no shadow and no round corners there.
 	const uint32_t sides = WLR_EDGE_TOP | WLR_EDGE_BOTTOM | WLR_EDGE_LEFT | WLR_EDGE_RIGHT;
 	wlr_xdg_toplevel_set_tiled(toplevel, window->side != 0 || window->tile.on ? sides : 0);
-	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && !window_is_drawn(window));
+	wlr_xdg_toplevel_set_suspended(toplevel, window->shown && (!window_is_drawn(window) || window_is_rolled(window)));
 	return wlr_xdg_toplevel_set_resizing(toplevel, window->resized);
 }
 
@@ -157,6 +159,7 @@ static void on_destroy(struct wl_listener *listener, void *data) {
 	wl_list_remove(&own->request_minimize.link);
 	wl_list_remove(&own->request_move.link);
 	wl_list_remove(&own->request_resize.link);
+	wl_list_remove(&own->request_menu.link);
 	wl_list_remove(&own->set_parent.link);
 	wl_list_remove(&own->set_title.link);
 	wl_list_remove(&own->set_app_id.link);
@@ -202,6 +205,15 @@ static void on_request_resize(struct wl_listener *listener, void *data) {
 	const struct wlr_xdg_toplevel_resize_event *event = data;
 	if (is_held(own, event->serial)) {
 		pointer_resize_window(&own->window, event->edges);
+	}
+}
+
+// Programs that draw their titles themselves have no menu of their own there.
+static void on_request_menu(struct wl_listener *listener, void *data) {
+	struct xdg_window *own = wl_container_of(listener, own, request_menu);
+	const struct wlr_xdg_toplevel_show_window_menu_event *event = data;
+	if (own->window.active) {
+		desktop_ask_menu(&own->window, own->window.box.x + event->x, own->window.box.y + event->y);
 	}
 }
 
@@ -253,6 +265,7 @@ static void on_new_toplevel(struct wl_listener *listener, void *data) {
 	listen(&toplevel->events.request_minimize, &own->request_minimize, on_request_minimize);
 	listen(&toplevel->events.request_move, &own->request_move, on_request_move);
 	listen(&toplevel->events.request_resize, &own->request_resize, on_request_resize);
+	listen(&toplevel->events.request_show_window_menu, &own->request_menu, on_request_menu);
 	listen(&toplevel->events.set_parent, &own->set_parent, on_set_parent);
 	listen(&toplevel->events.set_title, &own->set_title, on_set_title);
 	listen(&toplevel->events.set_app_id, &own->set_app_id, on_set_app_id);
