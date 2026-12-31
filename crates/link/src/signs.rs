@@ -1,0 +1,142 @@
+//! What programs show on the bar beside their windows: icons, their menus, and numbers on their buttons.
+
+use serde::{Deserialize, Serialize};
+
+/// The icon of a program that goes on without a window.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Sign {
+    /// It has this one as long as it is there, and no other gets it later.
+    pub number: u32,
+    /// Its name for settings, which is the same at every start of the program.
+    pub id: String,
+    /// Its name for people.
+    pub name: String,
+    /// What stands beside the pointer.
+    pub tip: String,
+    /// A few words beside the icon.
+    pub label: String,
+    pub icon: Drawn,
+    /// A small one in the corner of the other.
+    pub corner: Option<Drawn>,
+    /// Somebody should look at it.
+    pub calls: bool,
+}
+
+/// How a program gives a picture: one that everybody has, or its own.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Drawn {
+    /// In a theme or in the folder, or the place of a file.
+    pub name: String,
+    /// Where the program keeps its own pictures.
+    pub folder: String,
+    pub pixels: Option<Pixels>,
+}
+
+impl Drawn {
+    pub fn is_empty(&self) -> bool {
+        self.name.is_empty() && self.pixels.is_none()
+    }
+}
+
+/// Four bytes for each: red, green, blue and opacity.
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Pixels {
+    pub size: (u32, u32),
+    #[serde(with = "hex")]
+    pub bytes: Vec<u8>,
+}
+
+/// The menu of a sign, which its program describes.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SignMenu {
+    pub sign: u32,
+    /// Another one each time that it opens.
+    pub turn: u32,
+    pub lines: Vec<Line>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Line {
+    pub number: i32,
+    /// Without one it only stands between two groups.
+    pub text: String,
+    pub is_off: bool,
+    pub mark: Option<Mark>,
+    pub icon: Option<Drawn>,
+    /// Another menu is behind it.
+    pub opens: bool,
+    /// What is in that one, as far as the program has said it.
+    pub lines: Vec<Line>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Mark {
+    Check(bool),
+    /// One of several, of which one is on.
+    Radio(bool),
+}
+
+/// What somebody does with a sign.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SignAct {
+    /// What a click means. That can be its menu.
+    Use,
+    Menu,
+    /// The menu behind a line opens.
+    Open(i32),
+    Choose(i32),
+    /// The menu has closed.
+    Leave,
+    /// How far the wheel has gone, upright and across. A step is 120, and up is more than nothing.
+    Scroll(i32, i32),
+}
+
+/// What a program puts on its button.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Badge {
+    /// The name of its desktop file without the end.
+    pub program: String,
+    /// How many of something are new.
+    pub count: Option<u32>,
+    /// How far something is, in percent.
+    pub done: Option<u8>,
+    pub calls: bool,
+}
+
+/// Bytes as text, which is half as long as a list of numbers.
+mod hex {
+    use serde::{Deserialize, Deserializer, Serializer, de::Error};
+
+    pub fn serialize<S: Serializer>(bytes: &[u8], serializer: S) -> Result<S::Ok, S::Error> {
+        const SIGNS: &[u8; 16] = b"0123456789abcdef";
+        let sign = |half: u8| char::from(SIGNS[usize::from(half)]);
+        let text: String = bytes.iter().flat_map(|byte| [sign(byte >> 4), sign(byte & 15)]).collect();
+        serializer.serialize_str(&text)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<u8>, D::Error> {
+        let text = String::deserialize(deserializer)?;
+        let half = |sign: u8| char::from(sign).to_digit(16).map(|half| half as u8);
+        let (pairs, rest) = text.as_bytes().as_chunks::<2>();
+        let bytes: Option<Vec<u8>> = pairs.iter().map(|[one, two]| Some(half(*one)? << 4 | half(*two)?)).collect();
+        bytes.filter(|_| rest.is_empty()).ok_or_else(|| D::Error::custom("these are no bytes"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Pixels;
+
+    #[test]
+    fn pixels_stay_what_they_are() {
+        let pixels = Pixels { size: (1, 2), bytes: vec![0, 15, 16, 255, 1, 2, 3, 171] };
+        let text = serde_json::to_string(&pixels).unwrap();
+        assert_eq!(text, r#"{"size":[1,2],"bytes":"000f10ff010203ab"}"#);
+        assert_eq!(serde_json::from_str::<Pixels>(&text).unwrap(), pixels);
+        for wrong in ["0", "0g", "é"] {
+            assert!(serde_json::from_str::<Pixels>(&format!(r#"{{"size":[1,1],"bytes":"{wrong}"}}"#)).is_err());
+        }
+    }
+}

@@ -89,8 +89,9 @@ impl Desktop {
     pub fn take(&mut self) -> (Vec<State>, bool) {
         let states = self.follower.as_mut().map(Follower::take).unwrap_or_default();
         for state in &states {
-            let State::Settings(text) = state;
-            self.settings = Settings::read(text);
+            if let State::Settings(text) = state {
+                self.settings = Settings::read(text);
+            }
         }
         let is_new = self.programs.take(self.settings.get(&ICONS));
         let is_other = is_new || !states.is_empty();

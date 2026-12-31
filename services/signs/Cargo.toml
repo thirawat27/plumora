@@ -1,0 +1,16 @@
+[package]
+name = "plumora-signs"
+description = "The icons, menus and numbers that programs show on the bar of Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+futures-util.workspace = true
+plumora-link.workspace = true
+serde.workspace = true
+zbus.workspace = true
+
+[lints]
+workspace = true

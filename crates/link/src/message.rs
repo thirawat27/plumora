@@ -3,7 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
-pub const VERSION: u32 = 1;
+use crate::signs::{Badge, Sign, SignAct, SignMenu};
+
+pub const VERSION: u32 = 2;
 
 /// To the daemon.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -25,6 +27,8 @@ pub enum Act {
     Set { name: String, word: String },
     /// Back to the usual.
     Forget { name: String },
+    /// With the sign that has this number.
+    Sign { number: u32, does: SignAct },
 }
 
 /// From the daemon.
@@ -41,6 +45,9 @@ pub enum Told {
 #[serde(rename_all = "kebab-case")]
 pub enum Topic {
     Settings,
+    Signs,
+    SignMenu,
+    Badges,
 }
 
 /// How something is, always all of it.
@@ -49,12 +56,20 @@ pub enum Topic {
 pub enum State {
     /// The file with the settings as it is now.
     Settings(String),
+    /// In the order in which they came.
+    Signs(Vec<Sign>),
+    /// The one that is open.
+    SignMenu(Option<SignMenu>),
+    Badges(Vec<Badge>),
 }
 
 impl State {
     pub const fn topic(&self) -> Topic {
         match self {
             Self::Settings(_) => Topic::Settings,
+            Self::Signs(_) => Topic::Signs,
+            Self::SignMenu(_) => Topic::SignMenu,
+            Self::Badges(_) => Topic::Badges,
         }
     }
 }

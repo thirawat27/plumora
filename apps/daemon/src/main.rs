@@ -10,7 +10,9 @@ use std::{io, thread};
 
 use hub::Hub;
 use keeper::Keeper;
+use plumora_link::Act;
 use plumora_settings::Settings;
+use plumora_signs::Signs;
 
 /// Then it ends when nobody holds the other side of its input any more, which is how the session takes it along.
 const WITH_INPUT: &str = "--with-input";
@@ -36,5 +38,11 @@ fn run() -> Result<(), String> {
     let listener = door::open(&place).map_err(|error| format!("{}: {error}", place.display()))?;
     let hub = Arc::new(Hub::default());
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub));
-    hub.serve(&listener, move |act| keeper.act(act)).map_err(|error| error.to_string())
+    let teller = Arc::clone(&hub);
+    let signs = Signs::start(None, move |state| teller.tell(state));
+    let act = move |act| match act {
+        Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
+        Act::Sign { number, does } => signs.act(number, does),
+    };
+    hub.serve(&listener, act).map_err(|error| error.to_string())
 }

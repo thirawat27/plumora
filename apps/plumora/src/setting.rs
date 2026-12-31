@@ -83,9 +83,10 @@ pub fn change(name: &str, word: &str) -> Result<(), Failure> {
         // Without a desktop it counts when there is one.
         Err(_) => {
             let mut settings = load()?;
-            match act {
-                Act::Set { name, word } => settings.set_typed(&name, &word).map_err(Failure::Failed)?,
-                Act::Forget { name } => settings.forget(&name),
+            if word == USUAL {
+                settings.forget(name);
+            } else {
+                settings.set_typed(name, word).map_err(Failure::Failed)?;
             }
             Ok(settings.save(&Settings::place().map_err(Failure::Failed)?)?)
         }

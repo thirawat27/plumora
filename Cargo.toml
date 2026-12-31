@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/*", "crates/*", "tools/dev"]
+members = ["apps/*", "crates/*", "services/*", "tools/dev"]
 # The rest runs on Linux only.
 default-members = ["tools/dev"]
 
@@ -12,12 +12,14 @@ license = "GPL-3.0-only"
 [workspace.dependencies]
 alovira = { version = "0.13.2", features = ["unstable"] }
 bitflags = "2.13.4"
+futures-util = { version = "0.3", default-features = false }
 jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
 plumora-programs = { path = "crates/programs" }
 plumora-settings = { path = "crates/settings" }
+plumora-signs = { path = "services/signs" }
 plumora-surface = { path = "crates/surface" }
 plumora-words = { path = "crates/words" }
 pollster = "1.0.3"
@@ -34,6 +36,7 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging", "uns
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 wayland-scanner = "0.31.11"
 xkbcommon = { version = "0.9.0", default-features = false }
+zbus = "6.11.1"
 
 [workspace.lints.rust]
 unsafe_code = "deny"

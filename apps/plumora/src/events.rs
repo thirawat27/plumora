@@ -15,7 +15,7 @@ pub fn show(out: &mut impl Write) -> Result<(), Failure> {
     talk.follow(&[Topic::Settings])?;
     let mut before: Option<Settings> = None;
     loop {
-        let State::Settings(text) = talk.state()?;
+        let State::Settings(text) = talk.state()? else { continue };
         let now = Settings::read(&text);
         if let Some(before) = &before {
             for setting in ALL {
