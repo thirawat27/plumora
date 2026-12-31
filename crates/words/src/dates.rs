@@ -41,6 +41,12 @@ impl Words {
         self.date(to_say("{weekday} {day} {month} {year}"), date, weekday, month)
     }
 
+    /// `Mon 28`, for where there is little room.
+    pub fn day(&self, date: Date) -> String {
+        let weekday = self.say_as(SHORT, &names(date).0[..3]);
+        self.fill("{weekday} {day}", &[("weekday", weekday), ("day", &date.day().to_string())])
+    }
+
     fn date(&self, form: &str, date: Date, weekday: &str, month: &str) -> String {
         let since = if self.language().code() == "th" { SINCE_BUDDHA } else { 0 };
         let (day, year) = (date.day().to_string(), (i32::from(date.year()) + since).to_string());

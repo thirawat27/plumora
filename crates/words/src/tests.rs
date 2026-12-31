@@ -195,6 +195,7 @@ fn dates_are_those_of_the_language() {
     assert_eq!(short("C", monday), "Mon 28 Dec 2026");
     assert_eq!(short("th_TH", monday), "จ. 28 ธ.ค. 2569");
     assert_eq!(short("ar_EG", monday), "الاثنين 28 ديسمبر 2026");
+    assert_eq!(["C", "th"].map(|locale| words(locale).day(monday)), ["Mon 28", "จ. 28"]);
     // Only Thai counts since the Buddha, also where nothing is translated.
     assert_eq!(long("lo_LA", monday), "Monday, 28 December 2026");
     // The year 2571 has no such day.
