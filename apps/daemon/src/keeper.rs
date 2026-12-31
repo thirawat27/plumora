@@ -16,9 +16,13 @@ use rustix::fs::inotify::{self, CreateFlags, Reader, WatchFlags};
 
 use crate::hub::Hub;
 
+type Follow = Box<dyn Fn(&Settings) + Send + Sync>;
+
 pub struct Keeper {
     path: PathBuf,
     hub: Arc<Hub>,
+    /// Parts of the daemon itself that go by the settings.
+    follow: Follow,
     /// Two who change something at the same time go one after the other.
     turn: Mutex<()>,
     tried: Mutex<Option<Tried>>,
@@ -36,9 +40,15 @@ struct Tried {
 }
 
 impl Keeper {
-    pub fn start(path: PathBuf, hub: Arc<Hub>) -> Arc<Self> {
-        let keeper =
-            Arc::new(Self { path, hub, turn: Mutex::new(()), tried: Mutex::default(), times: AtomicU64::new(0) });
+    pub fn start(path: PathBuf, hub: Arc<Hub>, follow: Follow) -> Arc<Self> {
+        let keeper = Arc::new(Self {
+            path,
+            hub,
+            follow,
+            turn: Mutex::new(()),
+            tried: Mutex::default(),
+            times: AtomicU64::new(0),
+        });
         keeper.read_again();
         let watcher = Arc::clone(&keeper);
         thread::spawn(move || {
@@ -122,6 +132,7 @@ impl Keeper {
         if let Err(error) = tell_manager(settings) {
             complain!("plumora-daemon: the window manager does not hear of the settings: {error}");
         }
+        (self.follow)(settings);
         self.hub.tell(State::Settings(settings.text()));
     }
 

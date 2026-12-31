@@ -71,6 +71,14 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `screens.night_from` | `19` | The hour at which that begins, from 0 to 23 |
 | `screens.night_until` | `6` | The hour at which it ends |
 | `screens.night_warmth` | `4000` | How warm they are then, from 1500 to 6000 kelvins. Less is warmer |
+| `notices.quiet` | `false` | Do not disturb: messages are only kept, and only urgent ones pop up |
+| `notices.quiet_hours` | `false` | The same every day between the two hours below |
+| `notices.quiet_from` | `22` | The hour at which that begins, from 0 to 23 |
+| `notices.quiet_until` | `7` | The hour at which it ends |
+| `notices.corner` | `"usual"` | Where messages pop up: `"top-left"`, `"top-right"`, `"bottom-left"`, `"bottom-right"`, or `"usual"` for below where lines end in your language |
+| `notices.seconds` | `6` | How long they stay, from 2 to 60 seconds. Urgent ones stay until you close them |
+| `notices.fullscreen` | `false` | They show also over a window that fills the screen. Urgent ones always do |
+| `notices.programs` | `[]` | Programs with a way of their own, see [below](#messages-of-programs) |
 | `mouse.speed` | `0` | From -100 to 100 |
 | `mouse.even` | `false` | The pointer goes the same way however fast the hand is |
 | `mouse.natural` | `false` | The wheel moves the page and not the view |
@@ -111,6 +119,23 @@ all = ["eDP-1 = scale 1.5, place 0 0", "HDMI-A-1 = size 2560x1440, rate 144, pla
 
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
 What you write into the file yourself has no such way back.
+
+## Messages of programs
+
+Each line of `notices.programs` is a program and what becomes of its messages. The program is the name of its `.desktop` file
+without the end, or what it calls itself.
+
+```toml
+[notices]
+programs = ["org.gnome.Geary = list", "org.gnome.clocks = always"]
+```
+
+| Word | What it does |
+| --- | --- |
+| `usual` | As for all others |
+| `always` | They pop up also while you do not want to be disturbed |
+| `list` | They are only kept, and never pop up |
+| `never` | They are thrown away |
 
 ## What is kept elsewhere
 

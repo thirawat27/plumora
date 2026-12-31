@@ -3,6 +3,7 @@
 use crate::bars::Bars;
 use crate::kinds::{Choice, Names, Number, Switch, Text};
 use crate::manager::*;
+use crate::notices::*;
 use crate::setting::{Named, Setting};
 
 /// Light or dark.
@@ -129,7 +130,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 65] = [
+pub static ALL: [&dyn Named; 73] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -165,6 +166,14 @@ pub static ALL: [&dyn Named; 65] = [
     &NIGHT_FROM,
     &NIGHT_UNTIL,
     &NIGHT_WARMTH,
+    &QUIET,
+    &QUIET_HOURS,
+    &QUIET_FROM,
+    &QUIET_UNTIL,
+    &NOTICE_CORNER,
+    &NOTICE_SECONDS,
+    &NOTICE_FULLSCREEN,
+    &NOTICE_PROGRAMS,
     &LAYOUTS,
     &CAPS,
     &REPEAT,

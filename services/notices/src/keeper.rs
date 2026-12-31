@@ -10,7 +10,6 @@ use plumora_bus::BUS;
 use plumora_link::{Notice, NoticeAct, NoticeStand, State};
 use zbus::{Connection, Message};
 
-use crate::Clock;
 use crate::board::{Board, Why};
 use crate::bus::{self, NAME};
 use crate::events::Event;
@@ -25,6 +24,9 @@ const CLOCK: Duration = Duration::from_secs(60);
 const OWN: &str = "plumora";
 /// Longer answers are cut.
 const LONGEST: usize = 4000;
+
+/// The hour that it is now.
+pub type Clock = Box<dyn Fn() -> u8 + Send>;
 
 struct Keeper<'a> {
     connection: Connection,
@@ -96,7 +98,7 @@ impl Keeper<'_> {
     }
 
     fn come(&mut self, came: Came, replaces: u32) -> u32 {
-        self.board.set_hour((self.clock)().0);
+        self.board.set_hour((self.clock)());
         let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap_or_default();
         self.board.come(came, replaces, Instant::now(), time.as_secs().cast_signed())
     }
@@ -109,7 +111,7 @@ impl Keeper<'_> {
 
     fn look(&mut self, now: Instant) {
         if self.has_hours {
-            self.board.set_hour((self.clock)().0);
+            self.board.set_hour((self.clock)());
         }
         self.board.look(now);
         for (owner, word) in self.board.take_words() {

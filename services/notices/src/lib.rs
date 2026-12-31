@@ -16,11 +16,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 
 use events::Event;
+pub use keeper::Clock;
 use plumora_link::{NoticeAct, State};
 pub use ways::{Way, Ways};
-
-/// The hour and the minute that it is now.
-pub type Clock = Box<dyn Fn() -> (u8, u8) + Send>;
 
 pub struct Notices {
     events: Sender<Event>,

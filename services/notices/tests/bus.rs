@@ -17,7 +17,7 @@ type Hints<'a> = HashMap<&'a str, Variant<'a>>;
 
 fn start(bus: &Trial) -> (Notices, Receiver<State>) {
     let (teller, told) = channel();
-    let clock = Box::new(|| (12, 0));
+    let clock = Box::new(|| 12);
     (Notices::start(Some(bus.address.clone()), clock, move |state| teller.send(state).unwrap()), told)
 }
 
@@ -203,7 +203,7 @@ fn another_program_can_have_them_until_it_ends() {
 fn without_a_bus_nothing_is_promised() {
     let (teller, told) = channel();
     let nowhere = "unix:path=/nowhere/bus".to_string();
-    let notices = Notices::start(Some(nowhere), Box::new(|| (0, 0)), move |state| teller.send(state).unwrap());
+    let notices = Notices::start(Some(nowhere), Box::new(|| 0), move |state| teller.send(state).unwrap());
     assert_eq!(wait(&told, stand), NoticeStand::default());
     assert!(notices.act(NoticeAct::CloseAll).is_err());
 }

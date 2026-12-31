@@ -3,6 +3,7 @@
 mod door;
 mod hub;
 mod keeper;
+mod ways;
 
 use std::process::{self, ExitCode};
 use std::sync::Arc;
@@ -14,6 +15,7 @@ use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 use plumora_link::{Act, State};
 use plumora_network::Network;
+use plumora_notices::Notices;
 use plumora_power::Power;
 use plumora_screen::Screen;
 use plumora_settings::Settings;
@@ -43,11 +45,15 @@ fn run() -> Result<(), String> {
     let place = plumora_link::socket()?;
     let listener = door::open(&place).map_err(|error| format!("{}: {error}", place.display()))?;
     let hub = Arc::new(Hub::default());
-    let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub));
     let tell = || {
         let hub = Arc::clone(&hub);
         move |state| hub.tell(state)
     };
+    let clock = || plumora_words::now().hour() as u8;
+    let notices = Arc::new(Notices::start(None, Box::new(clock), tell()));
+    let own = Arc::clone(&notices);
+    let follow = move |settings: &Settings| own.set_ways(ways::ways(settings));
+    let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub), Box::new(follow));
     let signs = Signs::start(None, tell());
     let power = Power::start(None, tell());
     let sound = Sound::start(None, tell());
@@ -67,6 +73,7 @@ fn run() -> Result<(), String> {
         Act::Sound(does) => sound.act(does),
         Act::Network(does) => network.act(does),
         Act::Bluetooth(does) => bluetooth.act(does),
+        Act::Notice(does) => notices.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.
