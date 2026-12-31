@@ -1,16 +1,16 @@
-// Blurs what is behind a surface, as the program asks for: effects <plumora-wm>
+// Blur, shadows and round corners: effects <plumora-wm>
 #include "ext-background-effect-v1-client.h"
 #include "program.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
+#include "xdg-decoration-unstable-v1-client.h"
+#include "xdg-shell-client.h"
 
 static bool is_mixed(uint32_t dot) {
 	unsigned red = dot >> 16 & 0xff, blue = dot & 0xff;
 	return red > 40 && blue > 40;
 }
 
-int main(int count, char *words[]) {
-	CHECK(count == 2);
-	struct program *program = program_start(words[1]);
+static void blurs(struct program *program) {
 	CHECK(program->effects != NULL);
 	const uint32_t left = ZWLR_LAYER_SURFACE_V1_ANCHOR_LEFT | ZWLR_LAYER_SURFACE_V1_ANCHOR_TOP |
 		ZWLR_LAYER_SURFACE_V1_ANCHOR_BOTTOM;
@@ -48,6 +48,56 @@ int main(int count, char *words[]) {
 	sheet_close(pane);
 	ext_background_effect_surface_v1_destroy(effect);
 	program_settle(program);
+}
+
+static unsigned blue_of(uint32_t dot) {
+	return dot & 0xff;
+}
+
+// The background is blue here.
+static void rounds_and_shades(struct program *program) {
+	const uint32_t green = 0xff00ff00;
+	struct sheet *own = window_open(program, 400, 300, green, "with a frame of its own");
+	struct shot shot = shot_screen(program);
+	int box[4];
+	CHECK(shot_find(&shot, green, box));
+	CHECK(shot_dot(&shot, box[0], box[1]) == green && shot_dot(&shot, box[2], box[3]) == green);
+	CHECK(blue_of(shot_dot(&shot, box[2] + 3, 360)) == 0xff);
+	sheet_close(own);
+
+	program->wants_frames = true;
+	struct sheet *framed = window_open(program, 400, 300, green, "with our frame");
+	CHECK(framed->framed);
+	shot = shot_screen(program);
+	CHECK(shot_find(&shot, green, box) && box[2] - box[0] == 399 && box[3] - box[1] == 299);
+	CHECK(shot_dot(&shot, box[0], box[1]) != green && shot_dot(&shot, box[2], box[1]) != green);
+	CHECK(shot_dot(&shot, box[0], box[3]) != green && shot_dot(&shot, box[2], box[3]) != green);
+	// The shadow gets lighter with every step, and it is behind the window only.
+	unsigned near = blue_of(shot_dot(&shot, box[2] + 3, 360)), far = blue_of(shot_dot(&shot, box[2] + 14, 360));
+	CHECK(near < far && far < 0xff && blue_of(shot_dot(&shot, box[2] + 40, 360)) == 0xff);
+	CHECK(shot_dot(&shot, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2) == green);
+
+	xdg_toplevel_set_maximized(framed->toplevel);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(shot_dot(&shot, 0, 0) == green && shot_dot(&shot, shot.width - 1, shot.height - 1) == green);
+	xdg_toplevel_unset_maximized(framed->toplevel);
+	program_settle(program);
+	shot = shot_screen(program);
+	CHECK(shot_dot(&shot, box[0], box[1]) != green && shot_dot(&shot, box[0] + 20, box[1]) == green);
+
+	zxdg_toplevel_decoration_v1_set_mode(framed->frame, ZXDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE);
+	program_settle(program);
+	CHECK(!framed->framed);
+	shot = shot_screen(program);
+	CHECK(shot_dot(&shot, box[0], box[1]) == green && blue_of(shot_dot(&shot, box[2] + 3, 360)) == 0xff);
+}
+
+int main(int count, char *words[]) {
+	CHECK(count == 2);
+	struct program *program = program_start(words[1]);
+	blurs(program);
+	rounds_and_shades(program);
 	program_end(program);
 	return EXIT_SUCCESS;
 }

@@ -11,6 +11,7 @@ void window_init(struct window *window, struct server *server, const struct wind
 	wlr_scene_node_set_enabled(&window->tree->node, false);
 	wl_list_init(&window->link);
 	wl_signal_init(&window->events.change);
+	wl_signal_init(&window->events.placed);
 	wl_signal_init(&window->events.hidden);
 }
 
@@ -22,6 +23,7 @@ static void put(struct window *window, int x, int y) {
 	window->box.x = x;
 	window->box.y = y;
 	wlr_scene_node_set_position(&window->tree->node, x, y);
+	wl_signal_emit_mutable(&window->events.placed, window);
 }
 
 static bool same_size(const struct wlr_box *one, const struct wlr_box *other) {
@@ -61,6 +63,8 @@ void window_answered(struct window *window, int width, int height, uint32_t numb
 		const struct wlr_box *wanted = &window->wanted;
 		put(window, (window->edges & WLR_EDGE_LEFT) != 0 ? wanted->x + wanted->width - width : wanted->x,
 			(window->edges & WLR_EDGE_TOP) != 0 ? wanted->y + wanted->height - height : wanted->y);
+	} else {
+		wl_signal_emit_mutable(&window->events.placed, window);
 	}
 	if (!answers) {
 		return;

@@ -22,4 +22,14 @@ void effects_start(struct server *server);
 struct wlr_scene_node *effects_blur(struct wlr_scene_tree *tree);
 void effects_blur_place(struct wlr_scene_node *blur, struct wlr_box box, struct wlr_scene_buffer *front);
 
+struct corners {
+	int top_left, top_right, bottom_right, bottom_left;
+};
+void effects_round(struct wlr_scene_buffer *buffer, struct corners corners);
+
+// The shadow of a box, which reaches this far beyond it. There is none inside of the box, so that glass stays clear.
+struct wlr_scene_node *effects_shadow(struct wlr_scene_tree *tree);
+void effects_shadow_place(struct wlr_scene_node *shadow, struct wlr_box box, int radius, int reach,
+	const float color[4]);
+
 #endif

@@ -47,6 +47,7 @@ server_code += custom_target(
 sources = files(
 	'src/background.c',
 	'src/effects.c',
+	'src/frame.c',
 	'src/keyboard.c',
 	'src/layer.c',
 	'src/list.c',
@@ -86,6 +87,7 @@ protocols = {
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
+	'xdg-decoration-unstable-v1': wayland_protocols / 'unstable/xdg-decoration/xdg-decoration-unstable-v1.xml',
 	'virtual-keyboard-unstable-v1': files('../protocol/virtual-keyboard-unstable-v1.xml'),
 	'wlr-foreign-toplevel-management-unstable-v1': files('../protocol/wlr-foreign-toplevel-management-unstable-v1.xml'),
 	'wlr-layer-shell-unstable-v1': files('../protocol/wlr-layer-shell-unstable-v1.xml'),

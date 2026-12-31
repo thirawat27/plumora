@@ -18,6 +18,7 @@
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
 #include "wlr-virtual-pointer-unstable-v1-client.h"
+#include "xdg-decoration-unstable-v1-client.h"
 #include "xdg-shell-client.h"
 
 // This program keeps what it has until it ends. The window manager gets no such leave.
@@ -139,6 +140,7 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&ext_output_image_capture_source_manager_v1_interface, (void **)&program->screens, 1},
 		{&ext_foreign_toplevel_image_capture_source_manager_v1_interface, (void **)&program->pictures, 1},
 		{&ext_image_copy_capture_manager_v1_interface, (void **)&program->cameras, 1},
+		{&zxdg_decoration_manager_v1_interface, (void **)&program->frames, 1},
 		{&ext_background_effect_manager_v1_interface, (void **)&program->effects, 1},
 		{&ext_foreign_toplevel_list_v1_interface, (void **)&program->names, 1},
 		{&zwlr_foreign_toplevel_manager_v1_interface, (void **)&program->handles, 3},
@@ -317,6 +319,11 @@ static void on_xdg_configure(void *data, struct xdg_surface *xdg, uint32_t seria
 }
 static const struct xdg_surface_listener xdg_listener = {.configure = on_xdg_configure};
 
+static void on_frame(void *data, struct zxdg_toplevel_decoration_v1 *frame, uint32_t mode) {
+	((struct sheet *)data)->framed = mode == ZXDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE;
+}
+static const struct zxdg_toplevel_decoration_v1_listener frame_listener = {.configure = on_frame};
+
 struct sheet *window_open(struct program *program, int width, int height, uint32_t color, const char *title) {
 	struct sheet *sheet = memory(sizeof(*sheet));
 	sheet->program = program;
@@ -329,6 +336,10 @@ struct sheet *window_open(struct program *program, int width, int height, uint32
 	sheet->toplevel = xdg_surface_get_toplevel(sheet->xdg);
 	xdg_toplevel_add_listener(sheet->toplevel, &toplevel_listener, sheet);
 	xdg_toplevel_set_title(sheet->toplevel, title);
+	if (program->wants_frames) {
+		sheet->frame = zxdg_decoration_manager_v1_get_toplevel_decoration(program->frames, sheet->toplevel);
+		zxdg_toplevel_decoration_v1_add_listener(sheet->frame, &frame_listener, sheet);
+	}
 	wl_surface_commit(sheet->surface);
 	program_settle(program);
 	CHECK(sheet->configured > 0);

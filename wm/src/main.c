@@ -20,6 +20,7 @@
 
 #include "background.h"
 #include "effects.h"
+#include "frame.h"
 #include "keyboard.h"
 #include "layer.h"
 #include "list.h"
@@ -146,6 +147,7 @@ static bool start(struct server *server) {
 	windows_start(server);
 	layers_start(server);
 	xdg_start(server);
+	frames_start(server);
 	list_start(server);
 	if (server->trusts_all) {
 		trust_all(server);
@@ -188,6 +190,7 @@ static void finish(struct server *server) {
 		wl_list_remove(&parts.new_virtual_pointer.link);
 	}
 	list_finish(server);
+	frames_finish(server);
 	xdg_finish(server);
 	layers_finish(server);
 	windows_finish(server);

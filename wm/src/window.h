@@ -49,10 +49,12 @@ struct window {
 	bool maximized;
 	bool fullscreen;
 	bool minimized;
+	bool framed; // we draw its frame, not the program
 	bool resized; // by the pointer, right now
 
 	struct {
 		struct wl_signal change; // its title, its program or its state
+		struct wl_signal placed; // it has another place or a new picture
 		struct wl_signal hidden;
 	} events;
 	struct window *parent; // for a dialog, or NULL

@@ -41,6 +41,8 @@ struct program {
 	struct ext_foreign_toplevel_list_v1 *names;
 	struct ext_background_effect_manager_v1 *effects; // NULL in the plain window manager
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
+	struct zxdg_decoration_manager_v1 *frames;
+	bool wants_frames; // for the windows that it opens from now on
 
 	struct wl_surface *pointed; // the surface below the pointer
 	struct wl_surface *typed; // the surface with the keyboard
@@ -54,6 +56,8 @@ struct sheet { // a window or a layer
 	struct wl_surface *surface;
 	struct xdg_surface *xdg;
 	struct xdg_toplevel *toplevel;
+	struct zxdg_toplevel_decoration_v1 *frame; // or NULL
+	bool framed;
 	struct zwlr_layer_surface_v1 *layer;
 	uint32_t color; // 0xAARRGGBB
 	int own_width, own_height; // when it may choose
