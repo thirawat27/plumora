@@ -16,6 +16,16 @@ mkdir -p "$out" "$root/usr/bin" "$root/usr/lib/plumora/lib" "$root/usr/share/doc
 cp -r /opt/luminus/. "$root/"
 cp -r "$here/../files/." "$root/"
 cp -r /usr/lib/plumora/licenses "$here/../LICENSE" "$root/usr/share/doc/plumora/"
+# The icons of the basic tools. Each drawing is there once, and has many names.
+icons=$root/usr/share/icons/Plumora
+mkdir "$icons/drawings"
+grep -v '^#' "$here/icons" | while read -r folder drawing names; do
+    mkdir -p "$icons/scalable/$folder"
+    cp "$here/../assets/icons/$drawing.svg" "$icons/drawings/"
+    for name in $names; do
+        ln -s "../../drawings/$drawing.svg" "$icons/scalable/$folder/$name.svg"
+    done
+done
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
