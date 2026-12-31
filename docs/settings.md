@@ -131,6 +131,9 @@ Some keys ask the desktop itself for something. These are the usual ones, and `n
 
 Three fingers that go up on a touchpad open the overview too, and down they close it: `swipe 3 up = ask overview open`.
 
+Super+A opens the control panel, and the keys for music reach the program that plays. The lines in here, and those in your own
+`luminus.conf`, count more than all these.
+
 The page "Display" of the settings asks whether you can see the screen. Without an answer it goes back after 15 seconds.
 What you write into the file yourself has no such way back.
 

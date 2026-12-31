@@ -31,6 +31,8 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   programs, the network, the sound, the battery and the clock. It goes away while a window fills the screen.
 - **The start menu**, with your favorites, all programs, your folders and the last files. Type to find a program, a window, a
   file or a setting, or to do a sum.
+- **The control panel** at the end of the bar, or with Super+A: the network, Bluetooth, do not disturb, dark mode, the sound,
+  the brightness, the battery, the music that plays, a calendar, and the notifications that you have not closed yet.
 - **Notifications** in the corner you choose, with their buttons and an answer in place. Do not disturb, quiet hours and
   rules for each program keep them out of your way.
 - **A way out** that loses no work: before you log out, restart or shut down, the windows that are still open are named. Sleep
@@ -44,7 +46,7 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **English, Thai and Arabic.**
 
-The panel, the overview, the lock screen and everything else are still to come. What is done, what is next and
+The overview, the lock screen and everything else are still to come. What is done, what is next and
 why is in [the plan](docs/PLAN.md), in Thai.
 
 ## Build it

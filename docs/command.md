@@ -102,6 +102,19 @@ panel does not offer them. You can always log out.
 `plumora restart` starts the desktop itself anew: the bar, the start menu, the background, the title bars and the service behind
 them. The window manager goes on, so your programs, their windows and the workspaces stay as they are.
 
+## The control panel and music
+
+```sh
+plumora panel     # opens the panel at the end of the bar, or closes it
+plumora play      # goes on with the music or the film, or stops it for a while
+plumora pause     # stops it for a while
+plumora next      # what is played after it
+plumora back      # what was played before it
+```
+
+Super+A does the first one, and the keys for music on the keyboard do the others, also while the screen is locked. They reach
+the program that plays, or that played last. It has to speak MPRIS, as most players and browsers do.
+
 ## For scripts
 
 `--json` in front of a command shows the same for a program:
