@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::bluetooth::{Bluetooth, BluetoothAct};
 use crate::clips::{Clip, ClipAct};
+use crate::leave::{Leave, LeaveAct, Ways};
 use crate::network::{Network, NetworkAct};
 use crate::notices::{Notice, NoticeAct, NoticeStand};
 use crate::power::{Light, Power, PowerAct};
@@ -70,6 +71,9 @@ pub enum Act {
     Raise(String),
     /// Opens the start menu on the screen of this name, or closes it.
     Menu(Option<String>),
+    /// Shows how somebody can leave, or begins with this one at once.
+    Leave(Option<Leave>),
+    Leaving(LeaveAct),
 }
 
 /// From the daemon.
@@ -106,6 +110,8 @@ pub enum Topic {
     Page,
     Raise,
     Menu,
+    Leave,
+    Ways,
 }
 
 /// How something is, always all of it.
@@ -139,6 +145,9 @@ pub enum State {
     Raise(String),
     /// On which screen the start menu is open. The name is empty where nobody knows it.
     Menu(Option<String>),
+    /// Somebody wants to leave.
+    Leave(Option<Leave>),
+    Ways(Ways),
 }
 
 impl State {
@@ -162,6 +171,8 @@ impl State {
             Self::Page(_) => Topic::Page,
             Self::Raise(_) => Topic::Raise,
             Self::Menu(_) => Topic::Menu,
+            Self::Leave(_) => Topic::Leave,
+            Self::Ways(_) => Topic::Ways,
         }
     }
 }

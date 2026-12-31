@@ -16,6 +16,7 @@ use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 
+use plumora_leave::Leaving;
 use plumora_link::{Act, State};
 use plumora_network::Network;
 use plumora_notices::Notices;
@@ -68,6 +69,7 @@ fn run() -> Result<(), String> {
     let network = Network::start(None, tell());
     let bluetooth = Bluetooth::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
+    let leaving = Leaving::start(None, tell());
     let passes = Arc::clone(&hub);
     let heard = move |state: &State| if passes.pass(state) { Ok(()) } else { Err("nobody hears it".to_string()) };
     let own = Arc::clone(&hub);
@@ -95,6 +97,8 @@ fn run() -> Result<(), String> {
         }
         Act::Page(page) => heard(&State::Page(page)),
         Act::Raise(program) => heard(&State::Raise(program)),
+        Act::Leave(leave) => heard(&State::Leave(leave)),
+        Act::Leaving(does) => leaving.act(does),
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

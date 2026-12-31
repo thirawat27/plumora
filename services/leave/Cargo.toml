@@ -1,0 +1,19 @@
+[package]
+name = "plumora-leave"
+description = "Switching the computer off and letting it sleep, for Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+plumora-base.workspace = true
+plumora-bus.workspace = true
+plumora-link.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+plumora-bus = { workspace = true, features = ["trial"] }
+
+[lints]
+workspace = true

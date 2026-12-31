@@ -1,0 +1,96 @@
+//! Logging out, switching off and sleeping.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Leave {
+    Sleep,
+    /// What is open goes to the disk, and the computer off.
+    Hibernate,
+    LogOut,
+    Restart,
+    Off,
+}
+
+impl Leave {
+    /// Whether all programs end with it.
+    pub const fn ends_programs(self) -> bool {
+        matches!(self, Self::LogOut | Self::Restart | Self::Off)
+    }
+}
+
+/// How somebody can leave now.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Ways {
+    /// The number of the last [`LeaveAct::Look`] that this answers, or 0.
+    pub look: u32,
+    /// What the computer can do. Logging out is not among them, because it needs nobody.
+    pub all: Vec<WayOut>,
+    /// Who does not want it.
+    pub blocks: Vec<Block>,
+    pub failed: Option<NotLeft>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WayOut {
+    pub leave: Leave,
+    /// Somebody may be asked for a password first.
+    pub asks: bool,
+}
+
+/// A program that is at work, such as one that writes a disc.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Block {
+    /// Its name, and what it does, as it says it.
+    pub who: String,
+    pub why: String,
+    pub sleep: bool,
+    pub off: bool,
+}
+
+impl Block {
+    pub const fn is_against(&self, leave: Leave) -> bool {
+        match leave {
+            Leave::Sleep | Leave::Hibernate => self.sleep,
+            Leave::Restart | Leave::Off => self.off,
+            Leave::LogOut => false,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NotLeft {
+    pub leave: Leave,
+    pub why: WhyNot,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum WhyNot {
+    NotAllowed,
+    /// A program has begun something meanwhile.
+    Blocked,
+    /// The computer has no such thing.
+    Unable,
+    Other,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum LeaveAct {
+    /// Looks once more how somebody can leave, and says it with this number.
+    Look(u32),
+    /// Does it now, without a look at what is open. `anyway` is also against those who block it.
+    Go { leave: Leave, anyway: bool },
+}
+
+/// To `plumora-session`, which has a socket of its own: it also hears when the daemon does not run.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SessionAct {
+    /// Ends the session, and with it all windows.
+    End,
+    /// Starts all parts of the desktop anew. The window manager goes on, and with it all windows.
+    Restart,
+}

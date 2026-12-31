@@ -3,11 +3,13 @@
 mod bluetooth;
 mod clips;
 mod follower;
+mod leave;
 mod message;
 mod network;
 mod notices;
 mod place;
 mod power;
+mod session;
 mod signs;
 mod sound;
 mod talk;
@@ -17,13 +19,15 @@ mod wire;
 pub use bluetooth::{BlueDevice, BlueWhy, Bluetooth, BluetoothAct, Question};
 pub use clips::{Clip, ClipAct, ClipWhat};
 pub use follower::Follower;
+pub use leave::{Block, Leave, LeaveAct, NotLeft, SessionAct, WayOut, Ways, WhyNot};
 pub use message::{Act, Ask, State, Told, Topic, VERSION};
 pub use network::{
     Failed, Guard, Hotspot, Net, NetId, Network, NetworkAct, Radio, Secret, Stand, Target, Trouble, Tunnel, Way, Why,
 };
 pub use notices::{Button, Notice, NoticeAct, NoticeStand, Reply, Sender, Weight};
-pub use place::socket;
+pub use place::{own_session, session_socket, socket};
 pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
+pub use session::{ask_session, hear_session};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
 pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use talk::Talk;

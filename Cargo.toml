@@ -17,6 +17,7 @@ jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
 plumora-bluetooth = { path = "services/bluetooth" }
 plumora-bus = { path = "crates/bus" }
+plumora-leave = { path = "services/leave" }
 plumora-link = { path = "crates/link" }
 plumora-look = { path = "crates/look" }
 plumora-network = { path = "services/network" }

@@ -2352,6 +2352,7 @@ version = "1.0.0-alpha.0"
 dependencies = [
  "plumora-base",
  "plumora-bluetooth",
+ "plumora-leave",
  "plumora-link",
  "plumora-network",
  "plumora-notices",
@@ -2392,6 +2393,16 @@ dependencies = [
  "alovira",
  "plumora-base",
  "plumora-look",
+]
+
+[[package]]
+name = "plumora-leave"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "plumora-base",
+ "plumora-bus",
+ "plumora-link",
+ "zbus",
 ]
 
 [[package]]
