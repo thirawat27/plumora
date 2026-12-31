@@ -316,9 +316,10 @@ impl Keeper<'_> {
             SignAct::Leave if is_open => self.close(),
             SignAct::Open(_) | SignAct::Choose(_) | SignAct::Leave => {}
             SignAct::Scroll(up, across) => {
+                let sign = if place.counts_down() { -1 } else { 1 };
                 for (far, way) in [(up, "vertical"), (across, "horizontal")] {
                     if far != 0 {
-                        self.send(scroll(&place, told.interface, far, way));
+                        self.send(scroll(&place, told.interface, far.saturating_mul(sign), way));
                     }
                 }
             }

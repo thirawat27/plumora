@@ -33,6 +33,11 @@ impl Place {
             && zbus::ObjectPath::try_from(path).is_ok();
         is_possible.then(|| Self { owner: owner.to_string(), path: path.to_string() })
     }
+
+    /// Whether down is more than nothing for it when the wheel turns. All that use the library of Ayatana have this path.
+    pub fn counts_down(&self) -> bool {
+        self.path.starts_with("/org/ayatana/NotificationItem/")
+    }
 }
 
 /// A sign as its program describes it.

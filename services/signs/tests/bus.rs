@@ -116,6 +116,10 @@ fn program(bus: &Bus, done: &Sender<String>) -> Connection {
 
 /// Waits until the watcher is there, as programs do.
 fn show(program: &Connection) {
+    show_at(program, ITEM);
+}
+
+fn show_at(program: &Connection, path: &str) {
     let until = Instant::now() + Duration::from_secs(10);
     let call = || {
         zbus::block_on(program.call_method(
@@ -123,7 +127,7 @@ fn show(program: &Connection) {
             "/StatusNotifierWatcher",
             Some(WATCHER),
             "RegisterStatusNotifierItem",
-            &(ITEM,),
+            &(path,),
         ))
     };
     while let Err(error) = call() {
@@ -216,6 +220,24 @@ fn a_number_stays_until_its_program_goes() {
     assert_eq!((badge.program.as_str(), badge.count), ("org.example.Mail", Some(7)));
     zbus::block_on(program.close()).unwrap();
     wait(&told, |state| badges(state)?.is_empty().then_some(()));
+}
+
+#[test]
+fn the_wheel_goes_the_way_that_a_program_counts() {
+    const AYATANA: &str = "/org/ayatana/NotificationItem/mail";
+    let bus = Bus::new();
+    let (signs, told) = start(&bus.address);
+    let (sender, done) = channel();
+    let program = program(&bus, &sender);
+    let item = Item { icon: "mail-read".into(), done: sender.clone() };
+    zbus::block_on(program.object_server().at(AYATANA, item)).unwrap();
+    show_at(&program, AYATANA);
+    let number = wait(&told, |state| Some(icons(state)?.first()?.0));
+
+    signs.act(number, SignAct::Scroll(120, 0)).unwrap();
+    assert_eq!(done.recv_timeout(Duration::from_secs(5)).unwrap(), "scroll -120 vertical");
+    signs.act(number, SignAct::Scroll(0, 120)).unwrap();
+    assert_eq!(done.recv_timeout(Duration::from_secs(5)).unwrap(), "scroll -120 horizontal");
 }
 
 #[test]
