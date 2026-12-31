@@ -35,7 +35,7 @@ pub struct Popup {
     pub around: Area,
     pub side: Side,
     pub size: (u32, u32),
-    /// It has the keyboard, and a click beside it closes it. That only works right after a click.
+    /// It has the keyboard, and a click beside it closes it. That only works right after a click or a key.
     pub takes_clicks: bool,
 }
 
@@ -63,7 +63,7 @@ impl Popup {
 }
 
 /// Nothing if its layer has gone, or the window manager knows no popups. `click` is the seat with the number of the last
-/// click.
+/// click or key.
 pub(crate) fn open<S>(
     layers: &mut Layers,
     connection: &Connection,

@@ -3,6 +3,7 @@
 
 mod captures;
 mod client;
+mod clipboard;
 mod combination;
 mod desktop;
 mod error;

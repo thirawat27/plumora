@@ -1,6 +1,6 @@
 //! The connection with the window manager, and waiting for what it tells.
 
-use std::os::fd::BorrowedFd;
+use std::os::fd::{AsFd, BorrowedFd};
 use std::os::unix::net::UnixStream;
 use std::time::Instant;
 
@@ -10,6 +10,7 @@ use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
 
 use crate::captures::{Captures, WindowPicture};
+use crate::clipboard::Clipboard;
 use crate::combination::Claim;
 use crate::error::Error;
 use crate::globals::Globals;
@@ -56,6 +57,8 @@ impl Client {
             windows: Windows::default(),
             spaces: Spaces::default(),
             captures: Captures::default(),
+            clipboard: Clipboard::default(),
+            last: None,
             can_blur: false,
             events: Vec::new(),
         };
@@ -67,6 +70,7 @@ impl Client {
         }
         // Without one there is nothing to point with, and no keyboard.
         let seat: Option<WlSeat> = list.bind(&handle, 5..=9, ()).ok();
+        state.clipboard = Clipboard::new(&list, seat.as_ref(), &handle);
         // The names of the screens, what the seat has, and whether there is blur.
         queue.roundtrip(&mut state)?;
         Ok(Self { connection, offered: list, queue, state, seat })
@@ -149,8 +153,8 @@ impl Client {
 
     /// Its first [`Event::Resized`] says that it can be drawn. There is none if its layer has gone.
     pub fn open_popup(&mut self, popup: &Popup) -> Option<LayerId> {
-        let State { globals, layers, pointer, .. } = &mut self.state;
-        let click = self.seat.as_ref().zip(pointer.click);
+        let State { globals, layers, last, .. } = &mut self.state;
+        let click = self.seat.as_ref().zip(*last);
         popup::open(layers, &self.connection, &self.queue.handle(), globals, popup, click)
     }
 
@@ -211,6 +215,28 @@ impl Client {
         self.state.keyboard.last()
     }
 
+    /// For every program, until somebody copies something else or this program ends. Only after a click or a key.
+    pub fn copy(&mut self, text: &str) {
+        let State { clipboard, last, .. } = &mut self.state;
+        clipboard.copy(text, *last, &self.queue.handle());
+    }
+
+    /// Whether others can still have what was copied here.
+    pub fn has_copied(&self) -> bool {
+        self.state.clipboard.is_own()
+    }
+
+    /// Asks for the text that was copied last. [`Event::Pasted`] says that it is there.
+    pub fn paste(&mut self, to: LayerId) {
+        if self.state.clipboard.paste(to) {
+            self.state.events.push(Event::Pasted(to));
+        }
+    }
+
+    pub fn pasted(&mut self) -> Option<String> {
+        self.state.clipboard.take()
+    }
+
     /// Of the pointer, while it is on a layer of this program.
     pub fn set_shape(&mut self, shape: Shape) {
         self.state.pointer.set_shape(shape);
@@ -219,8 +245,13 @@ impl Client {
     /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
-        let until = until.into_iter().chain(self.state.keyboard.due()).min();
-        let events = wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
+        let until = until.into_iter().chain(self.state.keyboard.due()).chain(self.state.clipboard.due()).min();
+        // Of its own, as the state changes while this waits.
+        let pipe = self.state.clipboard.pipe().and_then(|pipe| pipe.try_clone_to_owned().ok());
+        let files: Vec<_> = files.iter().copied().chain(pipe.as_ref().map(AsFd::as_fd)).collect();
+        let mut events =
+            wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, &files)?;
+        events.extend(self.state.clipboard.read(Instant::now()).map(Event::Pasted));
         if self.state.keyboard.asks(Instant::now()) {
             self.connection.display().sync(&self.queue.handle(), KeyAgain::First);
         }

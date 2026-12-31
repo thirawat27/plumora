@@ -3,14 +3,18 @@
 use wayland_client::globals::GlobalListContents;
 use wayland_client::protocol::wl_callback::{self, WlCallback};
 use wayland_client::protocol::wl_compositor::WlCompositor;
-use wayland_client::protocol::wl_keyboard::{self, WlKeyboard};
+use wayland_client::protocol::wl_data_device::{self, WlDataDevice};
+use wayland_client::protocol::wl_data_device_manager::WlDataDeviceManager;
+use wayland_client::protocol::wl_data_offer::{self, WlDataOffer};
+use wayland_client::protocol::wl_data_source::{self, WlDataSource};
+use wayland_client::protocol::wl_keyboard::{self, KeyState, WlKeyboard};
 use wayland_client::protocol::wl_output::{self, WlOutput};
-use wayland_client::protocol::wl_pointer::{self, WlPointer};
+use wayland_client::protocol::wl_pointer::{self, ButtonState, WlPointer};
 use wayland_client::protocol::wl_region::WlRegion;
 use wayland_client::protocol::wl_registry::{self, WlRegistry};
 use wayland_client::protocol::wl_seat::{self, WlSeat};
 use wayland_client::protocol::wl_surface::{self, WlSurface};
-use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop};
+use wayland_client::{Connection, Dispatch, Proxy, QueueHandle, WEnum, delegate_noop, event_created_child};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_manager_v1::{
     self, Capability, ExtBackgroundEffectManagerV1,
 };
@@ -36,6 +40,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLay
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
 
 use crate::captures::Captures;
+use crate::clipboard::Clipboard;
 use crate::globals::Globals;
 use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
@@ -57,6 +62,8 @@ pub enum Event {
     Closed(LayerId),
     Pointer(LayerId, PointerEvent),
     Key(LayerId, KeyEvent),
+    /// The text that this layer has asked for is there: [`pasted`](crate::Client::pasted) has it.
+    Pasted(LayerId),
     /// Something about [`windows`](crate::Client::windows) is new.
     Windows,
     /// There is a new [`picture`](crate::Client::picture) of a window.
@@ -81,6 +88,9 @@ pub(crate) struct State {
     pub(crate) windows: Windows,
     pub(crate) spaces: Spaces,
     pub(crate) captures: Captures,
+    pub(crate) clipboard: Clipboard,
+    /// The number of the last click or key.
+    pub(crate) last: Option<u32>,
     pub(crate) can_blur: bool,
     pub(crate) events: Vec<Event>,
 }
@@ -315,6 +325,9 @@ impl Dispatch<WlPointer, ()> for State {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        if let wl_pointer::Event::Button { serial, state: WEnum::Value(ButtonState::Pressed), .. } = event {
+            state.last = Some(serial);
+        }
         if let Some((id, told)) = state.pointer.told(event, |surface| state.layers.of(surface)) {
             state.events.push(Event::Pointer(id, told));
         }
@@ -330,6 +343,9 @@ impl Dispatch<WlKeyboard, ()> for State {
         _: &Connection,
         _: &QueueHandle<Self>,
     ) {
+        if let wl_keyboard::Event::Key { serial, state: WEnum::Value(KeyState::Pressed), .. } = event {
+            state.last = Some(serial);
+        }
         if let Some((id, told)) = state.keyboard.told(event, |surface| state.layers.of(surface)) {
             state.events.push(Event::Key(state.layers.keys_for(id), told));
         }
@@ -357,7 +373,49 @@ impl Dispatch<ExtBackgroundEffectManagerV1, ()> for State {
     }
 }
 
+impl Dispatch<WlDataDevice, ()> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlDataDevice,
+        event: wl_data_device::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        state.clipboard.device_told(event);
+    }
+
+    event_created_child!(State, WlDataDevice, [wl_data_device::EVT_DATA_OFFER_OPCODE => (WlDataOffer, ())]);
+}
+
+impl Dispatch<WlDataOffer, ()> for State {
+    fn event(
+        state: &mut Self,
+        object: &WlDataOffer,
+        event: wl_data_offer::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        state.clipboard.offer_told(object, event);
+    }
+}
+
+impl Dispatch<WlDataSource, ()> for State {
+    fn event(
+        state: &mut Self,
+        object: &WlDataSource,
+        event: wl_data_source::Event,
+        (): &(),
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        state.clipboard.source_told(object, event);
+    }
+}
+
 delegate_noop!(State: WlCompositor);
+delegate_noop!(State: WlDataDeviceManager);
 delegate_noop!(State: WlRegion);
 delegate_noop!(State: ignore ZxdgOutputManagerV1);
 delegate_noop!(State: XdgPositioner);

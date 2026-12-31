@@ -3,7 +3,7 @@
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
-use alovira::context::Repaint;
+use alovira::context::{Command, Repaint};
 use alovira::input::Event as Input;
 use plumora_link::Frame;
 use plumora_settings::{ACCENT, BARS, BLUR, CONTRAST, DARK, STILL};
@@ -73,7 +73,9 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         }
         stage.desktop.tell(&mut client);
         let due = stage.all.iter().filter(|shown| !shown.waits).filter_map(|shown| shown.due);
-        let due = due.chain(stage.desktop.due()).chain(program.rests()).min();
+        // What was copied in it would go with it.
+        let rests = |client: &Client, program: &mut _| Program::rests(program).filter(|_| !client.has_copied());
+        let due = due.chain(stage.desktop.due()).chain(rests(&client, program)).min();
         let files: Vec<_> = stage.desktop.files().into_iter().chain(program.bell()).collect();
         let events = client.wait(due, &files).map_err(|error| error.to_string())?;
         drop(files);
@@ -86,7 +88,7 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
             stage.follow(&mut client, program);
             stage.make_stale();
         }
-        stage.ended |= program.rests().is_some_and(|rests| rests <= Instant::now());
+        stage.ended |= rests(&client, program).is_some_and(|rests| rests <= Instant::now());
     }
     Ok(())
 }
@@ -248,6 +250,11 @@ impl Stage {
                     self.all[place].feed(pressed(told));
                 }
             }
+            Event::Pasted(id) => {
+                if let (Some(place), Some(text)) = (of(id, &mut self.all), client.pasted()) {
+                    self.all[place].feed([Input::Paste(text)]);
+                }
+            }
             Event::Pointer(id, told) => {
                 if let Some(place) = of(id, &mut self.all) {
                     let zoom = self.all[place].zoom(program, &self.desktop);
@@ -356,6 +363,13 @@ impl Stage {
                     }
                 }
                 None => {}
+            }
+            for command in painted.commands {
+                match command {
+                    Command::Copy(text) => client.copy(&text),
+                    Command::Paste => client.paste(shown.id),
+                    _ => {}
+                }
             }
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
