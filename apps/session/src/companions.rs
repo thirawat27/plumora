@@ -9,8 +9,8 @@ use std::time::Duration;
 use std::{io, thread};
 
 use crate::door::Door;
-use plumora_base::complain;
 use crate::kept::{Kept, Running};
+use plumora_base::complain;
 use plumora_base::place_of;
 
 /// Knows how everything is, and shows nothing.

@@ -5,7 +5,7 @@ use std::time::Instant;
 use alovira::input::Key;
 use alovira::{Color, Rect, Ui, rect};
 use plumora_look::link::{Act, Leave, LeaveAct, NotLeft, SessionAct, State, Ways, WhyNot, ask_session, own_session};
-use plumora_look::surface::{Area, Depth, Edges, Layer, Look, ScreenId, Wish};
+use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Wish};
 use plumora_look::{Desktop, panel};
 
 use crate::leave::{Does, Stage, Step, choices, way};
@@ -113,7 +113,7 @@ impl Leaving {
                 let asked = own_session()
                     .and_then(|place| ask_session(&place, SessionAct::End).map_err(|error| error.to_string()));
                 if let Err(error) = asked {
-                    eprintln!("plumora-menu: the session does not end: {error}");
+                    plumora_base::complain!("plumora-menu: the session does not end: {error}");
                     self.fail(NotLeft { leave: Leave::LogOut, why: WhyNot::Other }, desktop);
                 }
             }
@@ -146,7 +146,7 @@ impl Leaving {
             size: (0, 0),
             // It also lies over the bars.
             keeps: -1,
-            takes_keys: chosen.is_none_or(|chosen| chosen == screen),
+            keys: if chosen.is_none_or(|chosen| chosen == screen) { Keys::Always } else { Keys::Never },
         };
         screens.into_iter().map(layer).collect()
     }
@@ -154,7 +154,7 @@ impl Leaving {
     pub fn draw(&mut self, layer: &Layer, ui: &mut Ui, desktop: &mut Desktop) -> Look {
         let all = ui.area();
         ui.painter().fill(all, 0.0, DIM);
-        if !layer.takes_keys {
+        if layer.keys == Keys::Never {
             if ui.ctx.input.pressed && self.open.as_ref().is_some_and(|open| open.stage == Stage::Choose) {
                 self.close();
             }

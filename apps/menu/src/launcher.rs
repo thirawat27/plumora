@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
-use plumora_look::link::{Act, Leave, State, Topic, Ways};
+use plumora_look::link::{Act, Leave, State, Ways};
 use plumora_look::settings::BARS;
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
 use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};

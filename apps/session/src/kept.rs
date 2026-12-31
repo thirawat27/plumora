@@ -80,10 +80,10 @@ impl Kept {
                     if ended.success() {
                         continue;
                     }
-                    eprintln!("plumora-session: {} has ended: {ended}", self.name);
+                    plumora_base::complain!("plumora-session: {} has ended: {ended}", self.name);
                 }
                 Err(error) => {
-                    eprintln!("plumora-session: cannot start {}: {error}", self.name);
+                    plumora_base::complain!("plumora-session: cannot start {}: {error}", self.name);
                     return;
                 }
             }
@@ -93,7 +93,7 @@ impl Kept {
                 return;
             }
         }
-        eprintln!("plumora-session: {} ends again and again, and is left out", self.name);
+        plumora_base::complain!("plumora-session: {} ends again and again, and is left out", self.name);
     }
 
     fn run(&self, Running { mut child, input }: Running) -> io::Result<ExitStatus> {

@@ -65,7 +65,7 @@ fn look(address: Option<&str>, number: u32) -> Ways {
         Err(error) => {
             // The desktop starts with a look, and it is enough to say it once.
             if number == 0 {
-                eprintln!("plumora-daemon: nobody can switch the computer off: {error}");
+                plumora_base::complain!("plumora-daemon: nobody can switch the computer off: {error}");
             }
             Default::default()
         }
@@ -83,7 +83,7 @@ fn go(address: Option<&str>, leave: Leave, anyway: bool, events: Sender<Event>) 
             done
         });
         if let Err(error) = done {
-            eprintln!("plumora-daemon: {leave:?} is not possible: {error}");
+            plumora_base::complain!("plumora-daemon: {leave:?} is not possible: {error}");
             // Whoever does not hear it any more has gone with the session.
             let _ = events.send(Event::Failed(NotLeft { leave, why: why(&error) }));
         }

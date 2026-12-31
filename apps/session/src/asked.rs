@@ -18,7 +18,9 @@ pub fn listen(display: &str, companions: Companions, end: impl Fn() + Send + 'st
     let opened = session_socket(display.as_ref())
         .and_then(|place| open(&place).map(|listener| (listener, place)).map_err(|error| error.to_string()));
     let (listener, place) = opened
-        .map_err(|error| eprintln!("plumora-session: `plumora leave` and `plumora restart` do not work: {error}"))
+        .map_err(|error| {
+            plumora_base::complain!("plumora-session: `plumora leave` and `plumora restart` do not work: {error}")
+        })
         .ok()?;
     thread::spawn(move || {
         for socket in listener.incoming() {
@@ -30,7 +32,7 @@ pub fn listen(display: &str, companions: Companions, end: impl Fn() + Send + 'st
             });
             // Somebody who says nothing, or something else.
             if let Err(error) = done {
-                eprintln!("plumora-session: {error}");
+                plumora_base::complain!("plumora-session: {error}");
             }
         }
     });

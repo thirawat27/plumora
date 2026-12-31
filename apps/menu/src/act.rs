@@ -115,6 +115,7 @@ pub fn items(entry: &Entry, desktop: &Desktop) -> Vec<Item<Does>> {
             all.extend([Item::Line, copy(path)]);
             all
         }
+        What::Leave(_) => vec![Item::choice(entry.title.clone(), Does::Choose(what.clone()))],
         What::Copy(text) => vec![Item::choice(words.say("Copy"), Does::Copy(text.clone()))],
     }
 }
