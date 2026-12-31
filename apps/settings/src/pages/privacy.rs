@@ -4,6 +4,7 @@ use std::path::PathBuf;
 use std::{fs, io};
 
 use alovira::{Ui, Widgets};
+use plumora_base::complain;
 use plumora_look::programs::home;
 use plumora_look::words::to_say;
 
@@ -36,7 +37,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                 if is_there && ui.button(&*here.say("Forget them")).clicked {
                     match fs::remove_file(&file) {
                         Err(error) if error.kind() != io::ErrorKind::NotFound => {
-                            eprintln!("plumora-settings: {} stays: {error}", file.display());
+                            complain!("plumora-settings: {} stays: {error}", file.display());
                         }
                         _ => {}
                     }

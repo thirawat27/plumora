@@ -79,6 +79,11 @@ pub fn plain(value: &str) -> String {
     text
 }
 
+/// The other way round, for a value in one line.
+pub fn written(text: &str) -> String {
+    text.replace('\\', "\\\\")
+}
+
 /// The same in one line, for people.
 pub fn shown(value: &str) -> String {
     plain(value).replace(char::is_control, " ").trim().to_string()

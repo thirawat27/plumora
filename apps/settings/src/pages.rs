@@ -5,6 +5,7 @@ mod access;
 mod bar;
 mod bluetooth;
 mod display;
+mod entries;
 mod hotspot;
 mod invite;
 mod keyboard;

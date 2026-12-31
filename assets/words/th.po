@@ -1925,6 +1925,36 @@ msgstr "คุณไม่มีสิทธิ์ดูรหัสผ่าน
 msgid "The system does not keep a password for it."
 msgstr "ระบบไม่ได้เก็บรหัสผ่านของเครือข่ายนี้ไว้"
 
+msgid "Programs in the start menu"
+msgstr "โปรแกรมในเมนูเริ่ม"
+
+msgid "hide rename edit command launcher"
+msgstr "ซ่อน เปลี่ยนชื่อ แก้ คำสั่ง รายการโปรแกรม"
+
+msgid "Hide in the start menu"
+msgstr "ซ่อนจากเมนูเริ่ม"
+
+msgid "Show it in the start menu"
+msgstr "แสดงในเมนูเริ่ม"
+
+msgid "Command"
+msgstr "คำสั่ง"
+
+msgid "Hidden"
+msgstr "ซ่อนอยู่"
+
+msgid "As it was"
+msgstr "กลับเป็นแบบเดิม"
+
+msgid "Look for a program"
+msgstr "ค้นหาโปรแกรม"
+
+msgid "No program is called like that."
+msgstr "ไม่มีโปรแกรมชื่อนี้"
+
+msgid "Nothing can start with this command."
+msgstr "คำสั่งนี้เปิดอะไรไม่ได้"
+
 msgid "Kinds of files"
 msgstr "ชนิดไฟล์"
 

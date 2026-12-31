@@ -9,6 +9,7 @@ use plumora_look::{Desktop, layout};
 
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
+use crate::edited::Entries;
 use crate::firewall::Firewall;
 use crate::invite::Invite;
 use crate::people::{Form, Person};
@@ -63,6 +64,7 @@ pub struct Computer {
     /// The kinds of files that programs open, and what somebody types to find one.
     pub kinds: Option<Vec<Kind>>,
     pub wanted_kind: String,
+    pub entries: Entries,
     /// The disks, and when they were read.
     pub disks: Option<(f64, Vec<Disk>)>,
     pub folders: Option<Folders>,

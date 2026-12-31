@@ -1,9 +1,11 @@
 //! Which program opens what.
 
 use alovira::{TextField, Ui};
+use plumora_base::complain;
 use plumora_look::programs::{Kind, Role, choose, choose_kind};
 use plumora_look::words::to_say;
 
+use super::entries;
 use crate::here::Here;
 use crate::rows::{at_start, card, missing, one_of_said, row};
 
@@ -25,8 +27,18 @@ const KINDS: &str = to_say("Kinds of files");
 const MOST: usize = 20;
 
 pub const FINDS: &[&str] = &[
-    ROLES[0].1, ROLES[1].1, ROLES[2].1, ROLES[3].1, ROLES[4].1, ROLES[5].1, ROLES[6].1, ROLES[7].1, ROLES[8].1,
-    ROLES[9].1, KINDS,
+    ROLES[0].1,
+    ROLES[1].1,
+    ROLES[2].1,
+    ROLES[3].1,
+    ROLES[4].1,
+    ROLES[5].1,
+    ROLES[6].1,
+    ROLES[7].1,
+    ROLES[8].1,
+    ROLES[9].1,
+    KINDS,
+    entries::TITLE,
 ];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
@@ -60,9 +72,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         }
     });
     if let Some(error) = failed {
-        eprintln!("plumora-settings: the choice was not kept: {error}");
+        complain!("plumora-settings: the choice was not kept: {error}");
     }
     kinds(ui, here);
+    entries::draw(ui, here);
 }
 
 /// Each kind of files on its own. There are hundreds, so that somebody has to look for one.
@@ -103,7 +116,7 @@ fn is_sought(kind: &Kind, sought: &str) -> bool {
 
 fn one(ui: &mut Ui, here: &mut Here, kind: &Kind) {
     let all = here.desktop.programs.all();
-    let can = all.iter().filter(|program| program.is_shown && program.opens.contains(&kind.id));
+    let can = all.iter().filter(|program| program.is_for_people && program.opens.contains(&kind.id));
     let (ids, names): (Vec<_>, Vec<_>) = can.map(|program| (program.id.clone(), program.name.clone())).unzip();
     let now = here.desktop.programs.of_kind(&kind.id).map(|program| &program.id);
     let mut place = ids.iter().position(|id| Some(id) == now).unwrap_or(usize::MAX);
@@ -112,7 +125,7 @@ fn one(ui: &mut Ui, here: &mut Here, kind: &Kind) {
         if one_of_said(ui, &kind.name, &mut place, &names)
             && let Err(error) = choose_kind(&kind.id, &ids[place])
         {
-            eprintln!("plumora-settings: the choice was not kept: {error}");
+            complain!("plumora-settings: the choice was not kept: {error}");
         }
     });
 }

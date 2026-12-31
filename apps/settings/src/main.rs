@@ -3,6 +3,7 @@
 mod clock;
 mod command;
 mod disks;
+mod edited;
 mod find;
 mod firewall;
 mod here;
@@ -19,12 +20,13 @@ mod window;
 
 use std::process::ExitCode;
 
+use plumora_base::complain;
 use plumora_look::link::{Act, Talk, socket};
 
 fn main() -> ExitCode {
     let page = std::env::args().nth(1).unwrap_or_default();
     if !page.is_empty() && pages::called(&page).is_none() {
-        eprintln!("plumora-settings: there is no page {page}, only {}", pages::names());
+        complain!("plumora-settings: there is no page {page}, only {}", pages::names());
         return ExitCode::from(2);
     }
     // One window is enough. It shows the page, and comes to the front.
@@ -35,7 +37,7 @@ fn main() -> ExitCode {
     match plumora_look::run(&mut window::Control::new(&page)) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("plumora-settings: {error}");
+            complain!("plumora-settings: {error}");
             ExitCode::FAILURE
         }
     }

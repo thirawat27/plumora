@@ -11,7 +11,9 @@ use crate::folders::Folders;
 /// How files call this desktop.
 const DESKTOP: &str = "Plumora";
 /// No file of a program is larger, not even with a hundred languages.
-const LARGEST: u64 = 1 << 20;
+pub(crate) const LARGEST: u64 = 1 << 20;
+/// What the file said before somebody hid the program: see `edit`.
+const WAS_HIDDEN: &str = "X-Plumora-Was-NoDisplay";
 /// They run the programs of others, so their name says nothing about a window.
 const RUNNERS: [&str; 10] = ["sh", "bash", "python", "python3", "perl", "java", "flatpak", "snap", "steam", "wine"];
 
@@ -35,6 +37,8 @@ pub struct Program {
     pub icon: String,
     /// Whether a menu has it. The others can have windows, too.
     pub is_shown: bool,
+    /// Whether people use it: also one that somebody only does not want to see in the menu.
+    pub is_for_people: bool,
     pub actions: Vec<Action>,
     pub(crate) in_terminal: bool,
     /// How it starts, as in the file.
@@ -127,6 +131,7 @@ fn of_entry(id: &str, path: &Path, entry: &Entry, languages: &[&str]) -> Option<
         opens: part.list("MimeType"),
         icon,
         is_shown: !part.yes("NoDisplay") && is_for_us(part),
+        is_for_people: (!part.yes("NoDisplay") || is_hidden_by_somebody(part)) && is_for_us(part),
         actions: actions(entry, part, languages),
         in_terminal: part.yes("Terminal"),
         folder: part.text("Path").map(PathBuf::from).filter(|it| it.is_absolute()),
@@ -142,6 +147,10 @@ fn of_entry(id: &str, path: &Path, entry: &Entry, languages: &[&str]) -> Option<
 
 fn local(part: &Part, key: &str, languages: &[&str]) -> String {
     part.local(key, languages).map(shown).unwrap_or_default()
+}
+
+fn is_hidden_by_somebody(part: &Part) -> bool {
+    part.raw(WAS_HIDDEN).is_some() && !part.yes(WAS_HIDDEN)
 }
 
 /// Whether its file is there without the program.

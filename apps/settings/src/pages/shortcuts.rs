@@ -168,7 +168,7 @@ fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
             .programs
             .all()
             .iter()
-            .filter(|program| program.is_shown)
+            .filter(|program| program.is_for_people)
             .map(|program| (program.name.clone(), program.id.clone()))
             .collect();
         all.sort_by_key(|(name, _)| name.to_lowercase());

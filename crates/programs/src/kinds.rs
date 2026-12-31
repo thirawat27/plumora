@@ -24,7 +24,7 @@ pub struct Kind {
 
 /// Those that a program in a menu opens, by their names.
 pub fn kinds(folders: &Folders, programs: &[Program], languages: &[&str]) -> Vec<Kind> {
-    let opens = programs.iter().filter(|program| program.is_shown).flat_map(|program| &program.opens);
+    let opens = programs.iter().filter(|program| program.is_for_people).flat_map(|program| &program.opens);
     let all: BTreeSet<&str> = opens.map(String::as_str).filter(|id| is_file(id)).collect();
     let mut endings: HashMap<String, Vec<String>> = HashMap::new();
     for file in folders.kinds("globs2") {

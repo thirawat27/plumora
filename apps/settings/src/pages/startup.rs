@@ -1,6 +1,7 @@
 //! The programs that start with the login.
 
 use alovira::{Icon, ResponseExt, Ui, Widgets};
+use plumora_base::complain;
 use plumora_look::programs::{Folders, add_startup, startup};
 use plumora_look::words::to_say;
 
@@ -44,7 +45,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         row(ui, here, &name, "", |ui, here| {
             let is_free = |id: &str| all.iter().all(|one| one.program.id != id);
             let mut programs: Vec<_> =
-                here.desktop.programs.all().iter().filter(|it| it.is_shown && is_free(&it.id)).collect();
+                here.desktop.programs.all().iter().filter(|it| it.is_for_people && is_free(&it.id)).collect();
             programs.sort_by_key(|program| program.name.to_lowercase());
             let names: Vec<String> = programs.iter().map(|program| program.name.clone()).collect();
             let mut place = usize::MAX;
@@ -59,6 +60,6 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         here.computer.startup = None;
     }
     if let Err(error) = done {
-        eprintln!("plumora-settings: the programs of the login stay as they were: {error}");
+        complain!("plumora-settings: the programs of the login stay as they were: {error}");
     }
 }

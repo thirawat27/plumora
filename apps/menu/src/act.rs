@@ -3,8 +3,9 @@
 use std::ffi::OsString;
 use std::path::Path;
 
+use plumora_base::complain;
 use plumora_look::link::Act;
-use plumora_look::programs::{Program, Start, StartError, Target, open, run};
+use plumora_look::programs::{Edit, Folders, Program, Start, StartError, Target, open, run};
 use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
 use plumora_look::surface::{WindowId, Wish};
 use plumora_look::{Desktop, Item, start};
@@ -26,6 +27,8 @@ pub enum Does {
     /// Whether it is among the favorites, or on the bar.
     Favorite(String, bool),
     OnBar(String, bool),
+    /// Takes it out of the menu. The settings can bring it back.
+    Hide(String),
 }
 
 /// An answer has to be copied by whoever draws.
@@ -45,7 +48,7 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
         What::Copy(_) => Ok(()),
     };
     if let Err(error) = done {
-        eprintln!("plumora-menu: {error}");
+        complain!("plumora-menu: {error}");
     }
 }
 
@@ -129,6 +132,7 @@ fn of_program(id: &str, desktop: &Desktop) -> Vec<Item<Does>> {
     let is_on_bar = has(&BAR_PROGRAMS, id, desktop);
     let text = if is_on_bar { words.say("Remove from the bar") } else { words.say("Keep on the bar") };
     all.push(Item::choice(text, Does::OnBar(id.to_string(), !is_on_bar)));
+    all.push(Item::choice(words.say("Hide in the start menu"), Does::Hide(id.to_string())));
     all
 }
 
@@ -156,6 +160,20 @@ pub fn act(does: Does, desktop: &mut Desktop, used: &mut Used) -> bool {
             set(&BAR_PROGRAMS, &id, is, desktop);
             false
         }
+        Does::Hide(id) => {
+            hide(&id, desktop);
+            false
+        }
+    }
+}
+
+fn hide(id: &str, desktop: &Desktop) {
+    let Some(program) = installed(id, desktop) else { return };
+    let languages = desktop.words.language().names();
+    let languages: Vec<&str> = languages.iter().map(String::as_str).collect();
+    let to = Edit { is_shown: false, ..program.edit() };
+    if let Err(error) = program.change(&Folders::of_session(), &languages, &to) {
+        complain!("plumora-menu: {id} stays in the menu: {error}");
     }
 }
 
@@ -166,6 +184,6 @@ fn set(setting: &Setting<Names>, id: &str, is: bool, desktop: &mut Desktop) {
         names.push(id.to_string());
     }
     if !desktop.act(Act::Set { name: setting.name.into(), word: names.join(",") }) {
-        eprintln!("plumora-menu: nothing can be changed without plumora-daemon");
+        complain!("plumora-menu: nothing can be changed without plumora-daemon");
     }
 }

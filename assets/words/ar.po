@@ -1925,6 +1925,36 @@ msgstr "لا يُسمح لك برؤية كلمة المرور."
 msgid "The system does not keep a password for it."
 msgstr "لا يحتفظ النظام بكلمة مرور لها."
 
+msgid "Programs in the start menu"
+msgstr "البرامج في قائمة البدء"
+
+msgid "hide rename edit command launcher"
+msgstr "إخفاء إعادة تسمية تحرير أمر"
+
+msgid "Hide in the start menu"
+msgstr "إخفاء من قائمة البدء"
+
+msgid "Show it in the start menu"
+msgstr "إظهاره في قائمة البدء"
+
+msgid "Command"
+msgstr "الأمر"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "As it was"
+msgstr "كما كان"
+
+msgid "Look for a program"
+msgstr "ابحث عن برنامج"
+
+msgid "No program is called like that."
+msgstr "لا يوجد برنامج بهذا الاسم."
+
+msgid "Nothing can start with this command."
+msgstr "لا يمكن بدء أي شيء بهذا الأمر."
+
 msgid "Kinds of files"
 msgstr "أنواع الملفات"
 

@@ -131,7 +131,7 @@ impl Role {
             Self::Files | Self::Terminal | Self::Store => program.categories.iter().any(|it| it == category),
             _ => program.opens.iter().any(|kind| opens.contains(&kind.as_str())),
         };
-        all.iter().filter(|program| program.is_shown).filter(can).collect()
+        all.iter().filter(|program| program.is_for_people).filter(can).collect()
     }
 }
 
@@ -166,7 +166,7 @@ impl Defaults {
             // A word in front of the name says how, and not which.
             lines.filter_map(|line| line.trim().split_once(".desktop")).find_map(|(id, _)| called(id))
         };
-        let shown = |program: &&Program| program.is_shown;
+        let shown = |program: &&Program| program.is_for_people;
         let is_such = |program: &&Program| program.categories.iter().any(|category| category == about.category);
         about
             .opens
