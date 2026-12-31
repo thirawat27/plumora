@@ -78,6 +78,18 @@ pub fn begin(address: Option<&str>, events: &Sender<Event>, listed: &Listed) -> 
             let _ = events.send(Event::Ended);
         });
     });
+    match join(&connection) {
+        Ok(()) => Ok(connection),
+        Err(error) => {
+            // Or the thread would go on with it.
+            let _ = zbus::block_on(connection.close());
+            Err(error)
+        }
+    }
+}
+
+/// Asks to hear what programs say of their signs, and lets them find us.
+fn join(connection: &Connection) -> zbus::Result<()> {
     let signs = NAMES.map(|name| format!("type='signal',interface='{name}'"));
     let others = [
         // Somebody has gone.
@@ -87,16 +99,16 @@ pub fn begin(address: Option<&str>, events: &Sender<Event>, listed: &Listed) -> 
         format!("type='signal',interface='{}',member='Update'", badges::NAME),
     ];
     for rule in signs.iter().chain(&others) {
-        ask(&connection, "AddMatch", &(rule,))?;
+        ask(connection, "AddMatch", &(rule,))?;
     }
     // Some programs count only when there is a launcher, and some look for the host of the signs.
     let host = format!("org.kde.StatusNotifierHost-{}", std::process::id());
     for name in [badges::LAUNCHER, &host, WATCHER] {
         // If another program has it, ours comes next.
-        ask(&connection, "RequestName", &(name, 0_u32))?;
+        ask(connection, "RequestName", &(name, 0_u32))?;
     }
-    say(&connection, "StatusNotifierHostRegistered", None);
-    Ok(connection)
+    say(connection, "StatusNotifierHostRegistered", None);
+    Ok(())
 }
 
 /// Asks the bus itself.

@@ -21,8 +21,14 @@ struct Bus {
 
 impl Bus {
     fn new() -> Self {
+        Self::at(None)
+    }
+
+    /// Where another one was before.
+    fn at(address: Option<&str>) -> Self {
         let mut daemon = Command::new("dbus-daemon")
             .args(["--session", "--nofork", "--print-address"])
+            .args(address.map(|address| format!("--address={address}")))
             .stdout(Stdio::piped())
             .spawn()
             .expect("the tests need dbus-daemon");
@@ -136,9 +142,9 @@ fn wait<T>(told: &Receiver<State>, wanted: impl Fn(State) -> Option<T>) -> T {
     }
 }
 
-fn start(bus: &Bus) -> (Signs, Receiver<State>) {
+fn start(address: &str) -> (Signs, Receiver<State>) {
     let (teller, told) = channel();
-    (Signs::start(Some(bus.address.clone()), move |state| teller.send(state).unwrap()), told)
+    (Signs::start(Some(address.to_string()), move |state| teller.send(state).unwrap()), told)
 }
 
 fn icons(state: State) -> Option<Vec<(u32, String)>> {
@@ -149,7 +155,7 @@ fn icons(state: State) -> Option<Vec<(u32, String)>> {
 #[test]
 fn a_sign_comes_changes_and_goes_with_its_program() {
     let bus = Bus::new();
-    let (signs, told) = start(&bus);
+    let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
     show(&program);
@@ -173,7 +179,7 @@ fn a_sign_comes_changes_and_goes_with_its_program() {
 #[test]
 fn a_click_opens_the_menu_of_a_program_that_knows_no_click() {
     let bus = Bus::new();
-    let (signs, told) = start(&bus);
+    let (signs, told) = start(&bus.address);
     let (sender, done) = channel();
     let program = program(&bus, &sender);
     show(&program);
@@ -197,7 +203,7 @@ fn a_click_opens_the_menu_of_a_program_that_knows_no_click() {
 #[test]
 fn a_number_stays_until_its_program_goes() {
     let bus = Bus::new();
-    let (_signs, told) = start(&bus);
+    let (_signs, told) = start(&bus.address);
     let (sender, _done) = channel();
     let program = program(&bus, &sender);
     show(&program);
@@ -213,9 +219,27 @@ fn a_number_stays_until_its_program_goes() {
 }
 
 #[test]
+fn a_bus_can_end_and_come_again() {
+    let bus = Bus::new();
+    // Without the number that only this one has.
+    let place = bus.address.split(',').next().unwrap().to_string();
+    let (_signs, told) = start(&place);
+    let (sender, _done) = channel();
+    let program = program(&bus, &sender);
+    show(&program);
+    wait(&told, |state| icons(state).filter(|all| all.len() == 1));
+    drop(bus);
+    wait(&told, |state| icons(state)?.is_empty().then_some(()));
+    let bus = Bus::at(Some(&place));
+    let program = self::program(&bus, &sender);
+    show(&program);
+    wait(&told, |state| icons(state).filter(|all| all.len() == 1));
+}
+
+#[test]
 fn a_program_that_never_answers_holds_nobody_up() {
     let bus = Bus::new();
-    let (_signs, told) = start(&bus);
+    let (_signs, told) = start(&bus.address);
     let (sender, _done) = channel();
     let other = zbus::block_on(connection::Builder::address(bus.address.as_str()).build()).unwrap();
     // There is no such sign.
