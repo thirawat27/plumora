@@ -46,7 +46,7 @@ click() {
 }
 
 # A check that cannot run must not look like one that has passed.
-for program in chvt find foot journalctl loginctl pgrep pkill runuser systemctl systemd-socket-activate wayland-info xterm; do
+for program in busctl chvt find foot journalctl loginctl pgrep pkill runuser systemctl systemd-socket-activate wayland-info xterm; do
     command -v $program > /dev/null || fail "the machine has no $program"
 done
 
@@ -178,6 +178,14 @@ pkill -KILL -x plumora-bar
 until_so 5 sh -c 'pgrep -x plumora-bar | grep -vx "'"$bar"'"' || fail "the bar does not come back"
 sleep 3
 ! grep -q "left out" /tmp/session.log || fail "the bar or the titles do not stay"
+
+step "look for the place where programs put their icons"
+watcher=org.kde.StatusNotifierWatcher
+has_place() {
+    as_plum busctl --user get-property $watcher /StatusNotifierWatcher $watcher IsStatusNotifierHostRegistered |
+        grep -qx "b true"
+}
+until_so 5 has_place || fail "programs find no place for their icons"
 
 step "use the bar"
 # has_programs <names>: which ones the bar always has.

@@ -13,8 +13,9 @@ RUN sh /package/libraries.sh
 ENV PKG_CONFIG_PATH=/usr/lib/plumora/lib/pkgconfig:/usr/lib/plumora/share/pkgconfig
 WORKDIR /work
 
-# The same with Rust. The programs are built once, on the system with the oldest C library.
+# The same with Rust and what the tests need. The programs are built once, on the system with the oldest C library.
 FROM build AS rust
+RUN sh /package/system.sh install test
 ARG RUST
 ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo PATH=/opt/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 RUN curl --fail --silent --show-error --location https://sh.rustup.rs | \

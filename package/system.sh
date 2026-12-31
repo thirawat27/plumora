@@ -1,5 +1,5 @@
 #!/bin/sh
-# What differs between the distributions: system.sh kind | system.sh install <build | run | machine>...
+# What differs between the distributions: system.sh kind | system.sh install <build | test | machine>...
 # `kind` says how the one in which this runs makes its packages. `install` installs what package/needs lists for it.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
