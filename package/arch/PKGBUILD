@@ -10,7 +10,6 @@ depends=(dbus gcc-libs glibc hwdata lcms2 libdisplay-info libdrm libglvnd libinp
     noto-fonts pango pixman polkit seatd systemd-libs vulkan-driver vulkan-icd-loader wayland xcb-util-errors
     xcb-util-renderutil xcb-util-wm xkeyboard-config xorg-xwayland)
 optdepends=('noto-fonts-emoji: emoji in color')
-conflicts=(undora)
 options=(!strip !debug)
 
 package() {

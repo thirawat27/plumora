@@ -1,4 +1,4 @@
-//! The bars as docs/screenshots/desktop-light.png and bars.png show them.
+//! The bars.
 
 use std::collections::HashMap;
 use std::time::Instant;

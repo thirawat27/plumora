@@ -1,4 +1,4 @@
-//! Draws the menu as docs/screenshots/menu.png and search.png show it.
+//! Draws the menu.
 
 use alovira::{Corners, Icon, Rect, Response, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_look::{Desktop, button, layout, show_icon, show_picture};

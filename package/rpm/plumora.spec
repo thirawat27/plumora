@@ -23,7 +23,6 @@ Requires: polkit
 Requires: systemd-pam
 Requires: xkeyboard-config
 Requires: xorg-x11-server-Xwayland
-Conflicts: undora
 
 %description
 A desktop for Wayland with its own window manager.

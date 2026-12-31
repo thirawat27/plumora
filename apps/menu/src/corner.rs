@@ -73,7 +73,6 @@ mod tests {
     #[test]
     fn it_stands_beside_the_button() {
         let small = (1366.0, 768.0);
-        // As in docs/screenshots/menu.png.
         assert_eq!(at(small, Bar::default(), false), rect(10.0, 192.0, 620.0, 500.0));
         assert_eq!(at(small, Bar::default(), true), rect(736.0, 192.0, 620.0, 500.0));
         let top = Bar { edge: Edge::Top, ..Bar::default() };

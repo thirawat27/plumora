@@ -1,4 +1,4 @@
-//! A title as docs/screenshots/tiled.png shows it. All lengths are in points.
+//! The title of a window. All lengths are in points.
 
 use std::ops::Range;
 
