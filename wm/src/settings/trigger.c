@@ -27,8 +27,8 @@ static const struct {
 	const char *words[WORDS];
 	bool counts; // the fingers
 } kinds[] = {
-	[TRIGGER_MOUSE] = {"mouse", {"left", "middle", "right", "back", "forward", "scroll-up", "scroll-down", "scroll-left",
-		"scroll-right"}, false},
+	[TRIGGER_MOUSE] = {"mouse", {"left", "middle", "right", "back", "forward", "scroll-up", "scroll-down",
+		"scroll-left", "scroll-right"}, false},
 	[TRIGGER_SWIPE] = {"swipe", {"left", "right", "up", "down"}, true},
 	[TRIGGER_PINCH] = {"pinch", {"in", "out"}, true},
 	[TRIGGER_CORNER] = {"corner", {"top-left", "top-right", "bottom-left", "bottom-right"}, false},
@@ -98,7 +98,8 @@ static void complain(const char *text, enum trigger_kind kind, const char *word,
 	if (is_setting && (near.best == NULL || whole.away <= near.away)) {
 		snprintf(wrong, WORDS_MESSAGE, "There is no setting \"%.60s\". Perhaps it is \"%s\"", text, whole.best);
 	} else if (near.best != NULL) {
-		snprintf(wrong, WORDS_MESSAGE, "\"%s\" knows no \"%.40s\". Perhaps it is \"%s\"", kinds[kind].name, word, near.best);
+		snprintf(wrong, WORDS_MESSAGE, "\"%s\" knows no \"%.40s\". Perhaps it is \"%s\"", kinds[kind].name, word,
+			near.best);
 	} else {
 		snprintf(wrong, WORDS_MESSAGE, "\"%s\" knows no \"%.40s\", only %s", kinds[kind].name, word, list);
 	}

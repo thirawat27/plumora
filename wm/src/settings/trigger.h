@@ -19,7 +19,8 @@ enum trigger_kind {
 };
 
 // Each in the order of its words in trigger.c.
-enum { MOUSE_LEFT, MOUSE_MIDDLE, MOUSE_RIGHT, MOUSE_BACK, MOUSE_FORWARD, MOUSE_UP, MOUSE_DOWN, MOUSE_TO_LEFT, MOUSE_TO_RIGHT };
+enum { MOUSE_LEFT, MOUSE_MIDDLE, MOUSE_RIGHT, MOUSE_BACK, MOUSE_FORWARD, MOUSE_UP, MOUSE_DOWN, MOUSE_TO_LEFT,
+	MOUSE_TO_RIGHT };
 enum { SWIPE_LEFT, SWIPE_RIGHT, SWIPE_UP, SWIPE_DOWN };
 enum { PINCH_IN, PINCH_OUT };
 enum { CORNER_TOP_LEFT, CORNER_TOP_RIGHT, CORNER_BOTTOM_LEFT, CORNER_BOTTOM_RIGHT };
@@ -35,8 +36,8 @@ struct trigger {
 // Back to the usual ones.
 void triggers_reset(void);
 void triggers_finish(void);
-// Such as "swipe 3 left" with "workspace next". "none" gives it back to the programs. False when the text begins with none
-// of these kinds. Otherwise `wrong` says what is wrong, or is empty.
+// Such as "swipe 3 left" with "workspace next". "none" gives it back to the programs. False when the text begins with
+// none of these kinds. Otherwise `wrong` says what is wrong, or is empty.
 bool trigger_set(const char *text, const char *orders, char wrong[]);
 // Those that nobody has written down go.
 void triggers_drop_usual(void);

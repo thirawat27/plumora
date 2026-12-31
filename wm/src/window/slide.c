@@ -160,7 +160,7 @@ void slide_let_go(bool cancelled) {
 	const bool next = slide.across < 0;
 	struct space *space = !cancelled && fabs(slide.across) >= ENOUGH ? space_beside(next) : NULL;
 	if (space != NULL) {
-		// It is used from now on, and what is left of the way is only to look at. The one before lies on its other side.
+		// It is used from now on, and what is left of the way is only to look at. The one before is on its other side.
 		struct space *last = slide.here;
 		last->passes = !slide.still;
 		slide.goes = true;

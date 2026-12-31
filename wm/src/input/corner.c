@@ -47,7 +47,8 @@ static int corner_at(const struct screen *screen, double x, double y) {
 
 static bool is_busy(void) {
 	const struct server *server = parts.server;
-	return server->holder != NULL || server->locked || server->seat->pointer_state.button_count > 0 || server->seat->drag != NULL ||
+	return server->holder != NULL || server->locked || server->seat->pointer_state.button_count > 0 ||
+		server->seat->drag != NULL ||
 		grab_is_on() || frame_held() != NULL;
 }
 

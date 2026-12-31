@@ -122,7 +122,8 @@ static const struct zwp_pointer_gesture_hold_v1_listener hold_listener = {.begin
 
 static struct zwp_pointer_gestures_v1 *gestures;
 
-static void on_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version) {
+static void on_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface,
+		uint32_t version) {
 	if (strcmp(interface, zwp_pointer_gestures_v1_interface.name) == 0) {
 		gestures = wl_registry_bind(registry, name, &zwp_pointer_gestures_v1_interface, 3);
 	}
