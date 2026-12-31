@@ -15,6 +15,7 @@
 #include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 
+#include "frame.h"
 #include "layer.h"
 #include "scene.h"
 #include "server.h"
@@ -99,11 +100,14 @@ static void carry(struct pointer *pointer) {
 static void pass(struct pointer *pointer, uint32_t time) {
 	struct wlr_seat *seat = pointer->server->seat;
 	struct below below = look(pointer);
-	if (below.surface == NULL) {
-		show_shape(pointer, "default");
+	struct window *held = frame_held();
+	if (below.surface == NULL || held != NULL) {
+		struct window *window = held != NULL ? held : window_of(&below);
+		show_shape(pointer, frame_point(window, pointer->cursor->x, pointer->cursor->y));
 		wlr_seat_pointer_notify_clear_focus(seat);
 		return;
 	}
+	frame_point(NULL, 0, 0);
 	wlr_seat_pointer_notify_enter(seat, below.surface, below.x, below.y);
 	wlr_seat_pointer_notify_motion(seat, time, below.x, below.y);
 }
@@ -228,7 +232,7 @@ static uint32_t nearest_edges(const struct pointer *pointer, const struct wlr_bo
 }
 
 // Whether the button is only for the window manager.
-static bool pressed(struct pointer *pointer, uint32_t button) {
+static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	struct server *server = pointer->server;
 	struct below below = look(pointer);
 	struct window *window = window_of(&below);
@@ -245,6 +249,13 @@ static bool pressed(struct pointer *pointer, uint32_t button) {
 		pointer_move_window(window);
 	} else if (super && button == BTN_RIGHT) {
 		pointer_resize_window(window, nearest_edges(pointer, &window->box));
+	} else if (below.surface == NULL) {
+		struct grip grip = button == BTN_LEFT ? frame_press(time) : (struct grip){0};
+		if (grip.kind == GRIP_MOVE) {
+			pointer_move_window(window);
+		} else if (grip.kind == GRIP_RESIZE) {
+			pointer_resize_window(window, grip.edges);
+		}
 	} else {
 		return false;
 	}
@@ -261,7 +272,14 @@ static void on_button(struct wl_listener *listener, void *data) {
 		pass(pointer, event->time_msec);
 		return;
 	}
-	if (event->state == WL_POINTER_BUTTON_STATE_PRESSED && pressed(pointer, event->button)) {
+	if (event->state == WL_POINTER_BUTTON_STATE_RELEASED && frame_held() != NULL) {
+		if (event->button == BTN_LEFT) {
+			frame_release();
+			pass(pointer, event->time_msec);
+		}
+		return;
+	}
+	if (event->state == WL_POINTER_BUTTON_STATE_PRESSED && pressed(pointer, event->button, event->time_msec)) {
 		return;
 	}
 	wlr_seat_pointer_notify_button(pointer->server->seat, event->time_msec, event->button, event->state);

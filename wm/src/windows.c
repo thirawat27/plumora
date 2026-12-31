@@ -10,6 +10,7 @@
 
 static struct server *owner;
 static struct wl_listener screen_free;
+static struct wl_listener titles_change;
 
 static struct screen *screen_of(const struct window *window) {
 	return screens_at(window->server, window->box.x + window->box.width / 2.0, window->box.y + window->box.height / 2.0);
@@ -108,10 +109,10 @@ void windows_hold_keyboard(struct server *server, struct wlr_surface *holder) {
 static struct wlr_box first_place(struct window *window) {
 	const int step = 32;
 	struct server *server = window->server;
-	struct wlr_box box = window->box;
+	struct wlr_box box = window_outside(window, window->box);
 	struct screen *screen = server->active != NULL ? screen_of(server->active) : screens_at(server, 0, 0);
 	if (screen == NULL) {
-		return box;
+		return window_inside(window, box);
 	}
 	struct wlr_box area = window->parent != NULL ? window->parent->box : screen->free;
 	box.x = area.x + (area.width - box.width) / 2;
@@ -122,7 +123,8 @@ static struct wlr_box first_place(struct window *window) {
 		while (taken && box.x + box.width + step <= area.x + area.width && box.y + box.height + step <= area.y + area.height) {
 			taken = false;
 			wl_list_for_each(other, &server->windows, link) {
-				taken = taken || (other != window && other->box.x == box.x && other->box.y == box.y);
+				struct wlr_box its = window_outside(other, other->box);
+				taken = taken || (other != window && its.x == box.x && its.y == box.y);
 			}
 			if (taken) {
 				box.x += step;
@@ -133,7 +135,7 @@ static struct wlr_box first_place(struct window *window) {
 	// Its beginning is always seen, also when it is larger than the screen.
 	box.x = box.x < screen->free.x ? screen->free.x : box.x;
 	box.y = box.y < screen->free.y ? screen->free.y : box.y;
-	return box;
+	return window_inside(window, box);
 }
 
 static void fill(struct window *window, struct wlr_output *output) {
@@ -141,7 +143,7 @@ static void fill(struct window *window, struct wlr_output *output) {
 	struct screen *screen = output != NULL ? screens_of(server, output) : NULL;
 	screen = screen != NULL ? screen : screen_of(window);
 	if (screen != NULL) {
-		window_place(window, window->fullscreen ? screens_box(server, screen) : screen->free);
+		window_place(window, window_inside(window, window->fullscreen ? screens_box(server, screen) : screen->free));
 	}
 }
 
@@ -193,7 +195,7 @@ static void set_filling(struct window *window, bool *what, bool on, struct wlr_o
 	bool filled = fills(window);
 	*what = on;
 	if (!window->shown) {
-		window->kind->tell(window);
+		window_tell(window);
 		return;
 	}
 	if (!filled && on) {
@@ -228,21 +230,54 @@ void windows_minimize(struct window *window, bool minimized) {
 	}
 }
 
-// A screen came or went, or a bar took a part of it. No window may stay where nobody can reach it.
-static void on_screen_free(struct wl_listener *listener, void *data) {
+void windows_set_framed(struct window *window, bool framed) {
+	if (window->framed == framed) {
+		return;
+	}
+	window->framed = framed;
+	if (window->shown && fills(window)) {
+		fill(window, NULL);
+	}
+	wl_signal_emit_mutable(&window->events.change, window);
+}
+
+struct wlr_box windows_reachable(struct window *window, struct wlr_box box) {
+	struct screen *screen = screens_at(window->server, box.x + box.width / 2.0, box.y + box.height / 2.0);
+	struct wlr_box all = window_outside(window, box), seen;
+	if (screen == NULL) {
+		return box;
+	}
+	if (!wlr_box_intersection(&seen, &all, &screen->free)) {
+		all.x = screen->free.x + (screen->free.width - all.width) / 2;
+		all.y = screen->free.y;
+	} else if (all.y < screen->free.y) {
+		all.y = screen->free.y;
+	}
+	return window_inside(window, all);
+}
+
+// A screen came or went, a bar took a part of it, or windows have titles now. No window may stay where nobody can
+// reach it.
+static void find_room(void) {
 	struct window *window;
 	wl_list_for_each(window, &owner->windows, link) {
-		struct screen *screen = screen_of(window);
-		if (screen == NULL) {
-			continue;
-		}
-		struct wlr_box seen;
 		if (fills(window)) {
 			fill(window, NULL);
-		} else if (!wlr_box_intersection(&seen, &window->box, &screen->free) || window->box.y < screen->free.y) {
-			window_move(window, screen->free.x + (screen->free.width - window->box.width) / 2, screen->free.y);
+			continue;
+		}
+		struct wlr_box box = windows_reachable(window, window->box);
+		if (box.x != window->box.x || box.y != window->box.y) {
+			window_move(window, box.x, box.y);
 		}
 	}
+}
+
+static void on_screen_free(struct wl_listener *listener, void *data) {
+	find_room();
+}
+
+static void on_titles_change(struct wl_listener *listener, void *data) {
+	find_room();
 }
 
 void windows_start(struct server *server) {
@@ -250,8 +285,11 @@ void windows_start(struct server *server) {
 	wl_list_init(&server->windows);
 	screen_free.notify = on_screen_free;
 	wl_signal_add(&server->events.screen_free, &screen_free);
+	titles_change.notify = on_titles_change;
+	wl_signal_add(&server->events.titles_change, &titles_change);
 }
 
 void windows_finish(struct server *server) {
 	wl_list_remove(&screen_free.link);
+	wl_list_remove(&titles_change.link);
 }

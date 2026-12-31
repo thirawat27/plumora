@@ -44,6 +44,7 @@ struct program {
 	struct ext_background_effect_manager_v1 *effects; // NULL in the plain window manager
 	struct zwlr_foreign_toplevel_manager_v1 *handles;
 	struct zxdg_decoration_manager_v1 *frames;
+	uint32_t titles_name; // of plumora_frames_v1, which only one program may bind
 	bool wants_frames; // for the windows that it opens from now on
 
 	struct wl_surface *pointed; // the surface below the pointer

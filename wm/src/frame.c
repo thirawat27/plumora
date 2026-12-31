@@ -1,21 +1,26 @@
 #include "frame.h"
 
+#include <math.h>
 #include <stdlib.h>
-#include <wlr/types/wlr_compositor.h>
-#include <wlr/types/wlr_server_decoration.h>
-#include <wlr/types/wlr_xdg_decoration_v1.h>
-#include <wlr/types/wlr_xdg_shell.h>
+#include <wlr/util/edges.h>
 #include <wlr/util/log.h>
+#include <wlr/xcursor.h>
 
 #include "effects.h"
 #include "scene.h"
 #include "server.h"
+#include "title.h"
 #include "window.h"
+#include "windows.h"
 
 enum {
 	RADIUS = 12,
 	SHADOW_ACTIVE = 28,
 	SHADOW_OTHER = 18,
+	GRIP = 8, // this far outside a window it can still be held to resize it
+	CORNER = 20, // this far from a corner both edges are held
+	DOUBLE_CLICK = 400, // milliseconds
+	DOUBLE_CLICK_ROOM = 4, // between both clicks
 };
 static const float shadow_active[4] = {0x1e / 255.0f, 0x1c / 255.0f, 0x3c / 255.0f, 0x60 / 255.0f};
 static const float shadow_other[4] = {0x1e / 255.0f, 0x1c / 255.0f, 0x3c / 255.0f, 0x40 / 255.0f};
@@ -23,31 +28,38 @@ static const float shadow_other[4] = {0x1e / 255.0f, 0x1c / 255.0f, 0x3c / 255.0
 struct frame {
 	struct window *window;
 	struct wlr_scene_tree *inside;
+	struct wlr_scene_tree *outside; // behind it
+	struct wlr_scene_rect *grip; // cannot be seen, only held
 	struct wlr_scene_node *shadow; // NULL without effects
+	struct wlr_scene_node *line;
+	struct title *title; // NULL while there is none
 
 	struct wl_listener change;
 	struct wl_listener placed;
+	struct wl_listener hidden;
+	struct wl_listener titles_change;
+	struct wl_listener screen_free;
 	struct wl_listener destroy;
 };
 
-// What a program has said about who draws the frame. There are two protocols for it: GTK 3 knows only the older one.
-struct wish {
-	struct wlr_xdg_toplevel_decoration_v1 *decoration; // one of both is NULL
-	struct wlr_server_decoration *older;
-
-	struct wl_listener commit;
-	struct wl_listener mode;
-	struct wl_listener destroy;
+// Where the pointer is on a frame.
+struct spot {
+	struct frame *frame; // or NULL
+	uint32_t edges; // on the outside
+	enum title_button button;
+	double x, y; // on the screen
 };
 
 static struct {
-	struct wl_listener new_decoration;
-	struct wl_listener new_older;
-} parts;
+	struct spot pointed;
+	struct spot held; // of a button
+	struct spot clicked; // the last title that was clicked, and when
+	uint32_t clicked_at;
+} hand;
 
 struct rounding {
 	struct wlr_box box;
-	int radius;
+	struct corners corners;
 };
 
 // Only the corners of the window are round, and not those of a video in its middle.
@@ -57,29 +69,180 @@ static void round_buffer(struct wlr_scene_buffer *buffer, int x, int y, void *da
 	int width = buffer->dst_width, height = buffer->dst_height;
 	bool left = x <= box->x, right = x + width >= box->x + box->width;
 	bool top = y <= box->y, bottom = y + height >= box->y + box->height;
-	int radius = rounding->radius;
 	struct corners corners = {
-		.top_left = top && left ? radius : 0,
-		.top_right = top && right ? radius : 0,
-		.bottom_right = bottom && right ? radius : 0,
-		.bottom_left = bottom && left ? radius : 0,
+		.top_left = top && left ? rounding->corners.top_left : 0,
+		.top_right = top && right ? rounding->corners.top_right : 0,
+		.bottom_right = bottom && right ? rounding->corners.bottom_right : 0,
+		.bottom_left = bottom && left ? rounding->corners.bottom_left : 0,
 	};
 	effects_round(buffer, corners);
+}
+
+static void forget(struct frame *frame) {
+	struct spot *all[] = {&hand.pointed, &hand.held, &hand.clicked};
+	for (size_t at = 0; at < sizeof(all) / sizeof(all[0]); at++) {
+		if (all[at]->frame == frame) {
+			*all[at] = (struct spot){0};
+		}
+	}
+}
+
+static void update_title(struct frame *frame, bool wanted, int radius) {
+	if (!wanted && frame->title != NULL) {
+		forget(frame);
+		title_destroy(frame->title);
+		frame->title = NULL;
+	} else if (wanted && frame->title == NULL) {
+		frame->title = title_create(frame->window, frame->outside);
+	}
+	if (frame->title != NULL) {
+		title_update(frame->title, radius);
+	}
 }
 
 static void update(struct frame *frame) {
 	const struct window *window = frame->window;
 	bool loose = window->framed && !window->maximized && !window->fullscreen;
-	int radius = loose ? RADIUS : 0;
-	struct rounding rounding = {.box = {0, 0, window->box.width, window->box.height}, .radius = radius};
+	const struct margins margins = window_margins(window);
+	bool titled = window->shown && margins.top > 0;
+	// While the window is fullscreen its title waits, so that it is there at once afterwards.
+	bool keeps_title = window->shown && window->framed && window->server->title_height > 0;
+	struct wlr_box all = {-margins.left, -margins.top, window->box.width + margins.left + margins.right,
+		window->box.height + margins.top + margins.bottom};
+
+	// Inside of the line the corners are a little less round.
+	int radius = loose ? RADIUS - margins.left : 0;
+	struct rounding rounding = {
+		.box = {0, 0, window->box.width, window->box.height},
+		.corners = {titled ? 0 : radius, titled ? 0 : radius, radius, radius},
+	};
 	// The walk begins at the place of the tree in its parent.
 	wlr_scene_node_for_each_buffer(&frame->inside->node, round_buffer, &rounding);
+	update_title(frame, keeps_title, radius);
+
 	if (frame->shadow != NULL) {
 		wlr_scene_node_set_enabled(frame->shadow, loose);
-		effects_shadow_place(frame->shadow, rounding.box, radius, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
+		effects_shadow_place(frame->shadow, all, loose ? RADIUS : 0, window->active ? SHADOW_ACTIVE : SHADOW_OTHER,
 			window->active ? shadow_active : shadow_other);
 	}
+	if (frame->line != NULL) {
+		wlr_scene_node_set_enabled(frame->line, titled && loose);
+		if (titled && loose) {
+			effects_line_place(frame->line, all, RADIUS, titles_line());
+		}
+	}
+	wlr_scene_node_set_enabled(&frame->grip->node, titled && loose);
+	wlr_scene_node_set_position(&frame->grip->node, all.x - GRIP, all.y - GRIP);
+	wlr_scene_rect_set_size(frame->grip, all.width + 2 * GRIP, all.height + 2 * GRIP);
 }
+
+// The pointer
+
+static uint32_t edges_at(const struct window *window, double x, double y) {
+	const struct margins margins = window_margins(window);
+	const struct wlr_box box = window_outside(window, window->box);
+	if (margins.left == 0 || wlr_box_contains_point(&(struct wlr_box){box.x + margins.left, box.y + margins.left,
+			box.width - 2 * margins.left, box.height - 2 * margins.left}, x, y)) {
+		return 0;
+	}
+	uint32_t edges = 0;
+	if (x < box.x + CORNER) {
+		edges |= WLR_EDGE_LEFT;
+	} else if (x >= box.x + box.width - CORNER) {
+		edges |= WLR_EDGE_RIGHT;
+	}
+	if (y < box.y + CORNER) {
+		edges |= WLR_EDGE_TOP;
+	} else if (y >= box.y + box.height - CORNER) {
+		edges |= WLR_EDGE_BOTTOM;
+	}
+	// Some windows have only one size.
+	const struct limits limits = window->kind->limits(window);
+	if (limits.most_width > 0 && limits.least_width >= limits.most_width) {
+		edges &= ~(uint32_t)(WLR_EDGE_LEFT | WLR_EDGE_RIGHT);
+	}
+	if (limits.most_height > 0 && limits.least_height >= limits.most_height) {
+		edges &= ~(uint32_t)(WLR_EDGE_TOP | WLR_EDGE_BOTTOM);
+	}
+	return edges;
+}
+
+static void show_pointed(void) {
+	const struct spot *spot = &hand.pointed;
+	if (spot->frame != NULL && spot->frame->title != NULL) {
+		// Another button does not react while one is held.
+		bool counts = hand.held.frame == NULL ||
+			(hand.held.frame == spot->frame && hand.held.button == spot->button);
+		title_point(spot->frame->title, counts ? spot->button : TITLE_NONE, counts && hand.held.frame != NULL);
+	}
+}
+
+const char *frame_point(struct window *window, double x, double y) {
+	struct frame *frame = window != NULL ? window->frame : NULL;
+	if (hand.pointed.frame != NULL && hand.pointed.frame != frame && hand.pointed.frame->title != NULL) {
+		title_point(hand.pointed.frame->title, TITLE_NONE, false);
+	}
+	hand.pointed = (struct spot){.frame = frame, .x = x, .y = y};
+	if (frame == NULL) {
+		return "default";
+	}
+	hand.pointed.edges = edges_at(window, x, y);
+	bool on_title = y >= window->box.y - window->server->title_height && y < window->box.y;
+	if (frame->title != NULL && hand.pointed.edges == 0 && on_title) {
+		hand.pointed.button = title_button_at(frame->title, x - window->box.x);
+	}
+	show_pointed();
+	return hand.pointed.edges != 0 ? wlr_xcursor_get_resize_name(hand.pointed.edges) : "default";
+}
+
+struct grip frame_press(uint32_t time) {
+	const struct spot spot = hand.pointed, last = hand.clicked;
+	uint32_t since = time - hand.clicked_at;
+	hand.clicked = (struct spot){0};
+	if (spot.frame == NULL) {
+		return (struct grip){0};
+	}
+	if (spot.edges != 0) {
+		return (struct grip){.kind = GRIP_RESIZE, .edges = spot.edges};
+	}
+	if (spot.button != TITLE_NONE) {
+		hand.held = spot;
+		show_pointed();
+		return (struct grip){0};
+	}
+	struct window *window = spot.frame->window;
+	bool same_place = fabs(spot.x - last.x) <= DOUBLE_CLICK_ROOM && fabs(spot.y - last.y) <= DOUBLE_CLICK_ROOM;
+	if (last.frame == spot.frame && same_place && since < DOUBLE_CLICK) {
+		windows_maximize(window, !window->maximized);
+		return (struct grip){0};
+	}
+	hand.clicked = spot;
+	hand.clicked_at = time;
+	return (struct grip){.kind = GRIP_MOVE};
+}
+
+struct window *frame_held(void) {
+	return hand.held.frame != NULL ? hand.held.frame->window : NULL;
+}
+
+void frame_release(void) {
+	const struct spot held = hand.held;
+	hand.held = (struct spot){0};
+	show_pointed();
+	if (held.frame == NULL || hand.pointed.frame != held.frame || hand.pointed.button != held.button) {
+		return;
+	}
+	struct window *window = held.frame->window;
+	if (held.button == TITLE_HIDE) {
+		windows_minimize(window, true);
+	} else if (held.button == TITLE_FILL) {
+		windows_maximize(window, !window->maximized);
+	} else {
+		window->kind->close(window);
+	}
+}
+
+// Following the window
 
 static void on_change(struct wl_listener *listener, void *data) {
 	struct frame *frame = wl_container_of(listener, frame, change);
@@ -91,11 +254,34 @@ static void on_placed(struct wl_listener *listener, void *data) {
 	update(frame);
 }
 
+static void on_hidden(struct wl_listener *listener, void *data) {
+	struct frame *frame = wl_container_of(listener, frame, hidden);
+	update(frame);
+}
+
+static void on_titles_change(struct wl_listener *listener, void *data) {
+	struct frame *frame = wl_container_of(listener, frame, titles_change);
+	update(frame);
+}
+
+static void on_screen_free(struct wl_listener *listener, void *data) {
+	struct frame *frame = wl_container_of(listener, frame, screen_free);
+	update(frame);
+}
+
 static void on_destroy(struct wl_listener *listener, void *data) {
 	struct frame *frame = wl_container_of(listener, frame, destroy);
+	forget(frame);
+	if (frame->title != NULL) {
+		title_destroy(frame->title);
+	}
 	wl_list_remove(&frame->change.link);
 	wl_list_remove(&frame->placed.link);
+	wl_list_remove(&frame->hidden.link);
+	wl_list_remove(&frame->titles_change.link);
+	wl_list_remove(&frame->screen_free.link);
 	wl_list_remove(&frame->destroy.link);
+	frame->window->frame = NULL;
 	free(frame);
 }
 
@@ -105,106 +291,25 @@ static void listen(struct wl_signal *signal, struct wl_listener *listener, wl_no
 }
 
 void frame_follow(struct window *window, struct wlr_scene_tree *inside) {
+	const float none[4] = {0};
 	struct frame *frame = calloc(1, sizeof(*frame));
 	if (frame == NULL) {
 		wlr_log_errno(WLR_ERROR, "Cannot keep the frame of a window");
 		return;
 	}
+	window->frame = frame;
 	frame->window = window;
 	frame->inside = inside;
-	frame->shadow = effects_shadow(window->tree);
+	frame->outside = wlr_scene_tree_create(window->tree);
+	wlr_scene_node_lower_to_bottom(&frame->outside->node);
+	frame->grip = wlr_scene_rect_create(frame->outside, 0, 0, none);
+	frame->shadow = effects_shadow(frame->outside);
+	frame->line = effects_line(frame->outside);
 	listen(&window->events.change, &frame->change, on_change);
 	listen(&window->events.placed, &frame->placed, on_placed);
+	listen(&window->events.hidden, &frame->hidden, on_hidden);
+	listen(&window->server->events.titles_change, &frame->titles_change, on_titles_change);
+	listen(&window->server->events.screen_free, &frame->screen_free, on_screen_free);
 	listen(&window->tree->node.events.destroy, &frame->destroy, on_destroy);
 	update(frame);
-}
-
-static void set_framed(struct wlr_surface *surface, bool framed) {
-	struct wlr_xdg_toplevel *toplevel = wlr_xdg_toplevel_try_from_wlr_surface(surface);
-	struct window *window = toplevel != NULL ? toplevel->base->data : NULL;
-	if (window != NULL && window->framed != framed) {
-		window->framed = framed;
-		wl_signal_emit_mutable(&window->events.change, window);
-	}
-}
-
-// Whoever does not say what it wants gets a frame from us.
-static void answer(struct wish *wish) {
-	if (wish->older != NULL) {
-		set_framed(wish->older->surface, wish->older->mode == WLR_SERVER_DECORATION_MANAGER_MODE_SERVER);
-		return;
-	}
-	struct wlr_xdg_toplevel_decoration_v1 *decoration = wish->decoration;
-	bool framed = decoration->requested_mode != WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE;
-	set_framed(decoration->toplevel->base->surface, framed);
-	// Before its first commit nothing may be sent.
-	if (decoration->toplevel->base->initialized) {
-		wlr_xdg_toplevel_decoration_v1_set_mode(decoration, framed ?
-			WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_SERVER_SIDE : WLR_XDG_TOPLEVEL_DECORATION_V1_MODE_CLIENT_SIDE);
-	}
-}
-
-static void on_mode(struct wl_listener *listener, void *data) {
-	struct wish *wish = wl_container_of(listener, wish, mode);
-	answer(wish);
-}
-
-static void on_wish_commit(struct wl_listener *listener, void *data) {
-	struct wish *wish = wl_container_of(listener, wish, commit);
-	// The older protocol may speak of a surface before it is a window.
-	if (wish->older != NULL || wish->decoration->toplevel->base->initial_commit) {
-		answer(wish);
-	}
-}
-
-static void on_wish_destroy(struct wl_listener *listener, void *data) {
-	struct wish *wish = wl_container_of(listener, wish, destroy);
-	wl_list_remove(&wish->commit.link);
-	wl_list_remove(&wish->mode.link);
-	wl_list_remove(&wish->destroy.link);
-	free(wish);
-}
-
-static struct wish *new_wish(struct wlr_surface *surface, struct wl_signal *mode, struct wl_signal *destroy) {
-	struct wish *wish = calloc(1, sizeof(*wish));
-	if (wish == NULL) {
-		wlr_log_errno(WLR_ERROR, "Cannot keep who draws a frame");
-		return NULL;
-	}
-	listen(&surface->events.commit, &wish->commit, on_wish_commit);
-	listen(mode, &wish->mode, on_mode);
-	listen(destroy, &wish->destroy, on_wish_destroy);
-	return wish;
-}
-
-static void on_new_decoration(struct wl_listener *listener, void *data) {
-	struct wlr_xdg_toplevel_decoration_v1 *decoration = data;
-	struct wish *wish = new_wish(decoration->toplevel->base->surface, &decoration->events.request_mode,
-		&decoration->events.destroy);
-	if (wish != NULL) {
-		wish->decoration = decoration;
-		answer(wish);
-	}
-}
-
-static void on_new_older(struct wl_listener *listener, void *data) {
-	struct wlr_server_decoration *older = data;
-	struct wish *wish = new_wish(older->surface, &older->events.mode, &older->events.destroy);
-	if (wish != NULL) {
-		wish->older = older;
-		answer(wish);
-	}
-}
-
-void frames_start(struct server *server) {
-	struct wlr_xdg_decoration_manager_v1 *manager = wlr_xdg_decoration_manager_v1_create(server->display);
-	listen(&manager->events.new_toplevel_decoration, &parts.new_decoration, on_new_decoration);
-	struct wlr_server_decoration_manager *older = wlr_server_decoration_manager_create(server->display);
-	wlr_server_decoration_manager_set_default_mode(older, WLR_SERVER_DECORATION_MANAGER_MODE_SERVER);
-	listen(&older->events.new_decoration, &parts.new_older, on_new_older);
-}
-
-void frames_finish(struct server *server) {
-	wl_list_remove(&parts.new_decoration.link);
-	wl_list_remove(&parts.new_older.link);
 }

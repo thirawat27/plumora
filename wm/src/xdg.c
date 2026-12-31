@@ -124,7 +124,7 @@ static void on_commit(struct wl_listener *listener, void *data) {
 		if (screen != NULL && own->window.fullscreen) {
 			box = screens_box(own->window.server, screen);
 		} else if (screen != NULL && own->window.maximized) {
-			box = screen->free;
+			box = window_inside(&own->window, screen->free);
 		}
 		wlr_xdg_toplevel_set_size(own->toplevel, box.width, box.height);
 		tell(&own->window);

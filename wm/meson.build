@@ -32,18 +32,21 @@ scanner = find_program(dependency('wayland-scanner', native: true).get_variable(
 # Some headers of wlroots need these.
 server_code = []
 background_effect = wayland_protocols / 'staging/ext-background-effect/ext-background-effect-v1.xml'
-foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect]
+shell = files('../protocol/plumora-shell-v1.xml')
+foreach file : [files('../protocol/wlr-layer-shell-unstable-v1.xml'), background_effect, shell]
 	server_code += custom_target(
 		input: file,
 		output: '@BASENAME@-protocol.h',
 		command: [scanner, 'server-header', '@INPUT@', '@OUTPUT@'],
 	)
 endforeach
-server_code += custom_target(
-	input: background_effect,
-	output: '@BASENAME@-protocol.c',
-	command: [scanner, 'private-code', '@INPUT@', '@OUTPUT@'],
-)
+foreach file : [background_effect, shell]
+	server_code += custom_target(
+		input: file,
+		output: '@BASENAME@-protocol.c',
+		command: [scanner, 'private-code', '@INPUT@', '@OUTPUT@'],
+	)
+endforeach
 
 sources = files(
 	'src/background.c',
@@ -59,9 +62,12 @@ sources = files(
 	'src/programs.c',
 	'src/screen.c',
 	'src/shape.c',
+	'src/title.c',
 	'src/trial.c',
+	'src/trust.c',
 	'src/window.c',
 	'src/windows.c',
+	'src/wish.c',
 	'src/x11.c',
 	'src/xdg.c',
 )
@@ -88,6 +94,7 @@ test_code = []
 protocols = {
 	'xdg-shell': wayland_protocols / 'stable/xdg-shell/xdg-shell.xml',
 	'ext-background-effect-v1': background_effect,
+	'plumora-shell-v1': shell,
 	'ext-foreign-toplevel-list-v1': wayland_protocols / 'staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml',
 	'ext-image-capture-source-v1': wayland_protocols / 'staging/ext-image-capture-source/ext-image-capture-source-v1.xml',
 	'ext-image-copy-capture-v1': wayland_protocols / 'staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml',
@@ -114,7 +121,7 @@ endforeach
 
 # Without a graphics card, and with one where there is one: that of the module vgem is enough.
 card = import('fs').exists('/dev/dri/renderD128')
-foreach name : ['drag', 'effects', 'screens', 'windows', 'x11']
+foreach name : ['drag', 'effects', 'screens', 'titles', 'trust', 'windows', 'x11']
 	program = executable(
 		'test-' + name,
 		'tests' / name + '.c',

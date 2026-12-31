@@ -82,6 +82,28 @@ void window_tell(struct window *window) {
 	wl_signal_emit_mutable(&window->events.change, window);
 }
 
+struct margins window_margins(const struct window *window) {
+	int height = window->server->title_height;
+	if (!window->framed || window->fullscreen || height == 0) {
+		return (struct margins){0};
+	}
+	// The line only goes around a window that does not fill the screen.
+	int line = window->maximized ? 0 : 1;
+	return (struct margins){line, height + line, line, line};
+}
+
+struct wlr_box window_outside(const struct window *window, struct wlr_box box) {
+	const struct margins margins = window_margins(window);
+	return (struct wlr_box){box.x - margins.left, box.y - margins.top, box.width + margins.left + margins.right,
+		box.height + margins.top + margins.bottom};
+}
+
+struct wlr_box window_inside(const struct window *window, struct wlr_box box) {
+	const struct margins margins = window_margins(window);
+	return (struct wlr_box){box.x + margins.left, box.y + margins.top, box.width - margins.left - margins.right,
+		box.height - margins.top - margins.bottom};
+}
+
 static int between(int value, int least, int most) {
 	if (value < least) {
 		return least;

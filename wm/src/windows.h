@@ -3,6 +3,7 @@
 #define PLUMORA_WINDOWS_H
 
 #include <stdbool.h>
+#include <wlr/util/box.h>
 
 struct server;
 struct window;
@@ -27,5 +28,10 @@ void windows_maximize(struct window *window, bool maximized);
 // On this screen, or with NULL on the one where the window is.
 void windows_fullscreen(struct window *window, bool fullscreen, struct wlr_output *output);
 void windows_minimize(struct window *window, bool minimized);
+// Whether we draw its frame.
+void windows_set_framed(struct window *window, bool framed);
+
+// The place next to this one where it can be seen and held, as X11 lets programs choose their place.
+struct wlr_box windows_reachable(struct window *window, struct wlr_box box);
 
 #endif

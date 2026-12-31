@@ -1,15 +1,32 @@
-// The outside of a window: who draws its frame, its shadow and its round corners.
+// The outside of a window: its shadow, its round corners, its line and its title, and what the pointer does there.
 #ifndef PLUMORA_FRAME_H
 #define PLUMORA_FRAME_H
 
-struct server;
+#include <stdbool.h>
+#include <stdint.h>
+
 struct window;
 struct wlr_scene_tree;
 
-void frames_start(struct server *server);
-void frames_finish(struct server *server);
-
 // From now on the window looks the way it is to look. What it shows itself is in this tree.
 void frame_follow(struct window *window, struct wlr_scene_tree *inside);
+
+// The pointer is on the frame of this window, or with NULL on no frame. Returns the name of its shape.
+const char *frame_point(struct window *window, double x, double y);
+
+// What begins when the button goes down where the pointer is.
+struct grip {
+	enum {
+		GRIP_NONE,
+		GRIP_MOVE,
+		GRIP_RESIZE,
+	} kind;
+	uint32_t edges;
+};
+struct grip frame_press(uint32_t time);
+// The window of which a button is held down, or NULL.
+struct window *frame_held(void);
+// The button does what it says if the pointer is still on it.
+void frame_release(void);
 
 #endif

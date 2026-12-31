@@ -14,6 +14,7 @@
 #include "ext-foreign-toplevel-list-v1-client.h"
 #include "ext-image-capture-source-v1-client.h"
 #include "ext-image-copy-capture-v1-client.h"
+#include "plumora-shell-v1-client.h"
 #include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
@@ -147,6 +148,9 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 		{&ext_foreign_toplevel_list_v1_interface, (void **)&program->names, 1},
 		{&zwlr_foreign_toplevel_manager_v1_interface, (void **)&program->handles, 3},
 	};
+	if (strcmp(interface, plumora_frames_v1_interface.name) == 0) {
+		program->titles_name = name;
+	}
 	for (unsigned at = 0; at < sizeof(known) / sizeof(known[0]); at++) {
 		if (strcmp(interface, known[at].interface->name) == 0 && *known[at].place == NULL) {
 			*known[at].place = wl_registry_bind(registry, name, known[at].interface, known[at].version);
@@ -398,6 +402,9 @@ struct sheet *layer_open(struct program *program, uint32_t layer, uint32_t edges
 
 void sheet_close(struct sheet *sheet) {
 	struct program *program = sheet->program;
+	if (sheet->frame != NULL) {
+		zxdg_toplevel_decoration_v1_destroy(sheet->frame);
+	}
 	if (sheet->toplevel != NULL) {
 		xdg_toplevel_destroy(sheet->toplevel);
 		xdg_surface_destroy(sheet->xdg);

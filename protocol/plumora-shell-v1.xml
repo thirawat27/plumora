@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="plumora_shell_v1">
+  <description summary="what no other protocol has">
+    What the programs of the desktop Plumora and its window manager say to each other, where there is no protocol that
+    others know as well. Only programs that plumora-session has started see any of it. All lengths are in points, as
+    in the rest of Wayland.
+  </description>
+
+  <interface name="plumora_frames_v1" version="1">
+    <description summary="draws the titles of windows">
+      One program draws the titles of all windows for which the window manager has to do it, and says what is where on
+      them. The window manager itself puts them together, moves them and does what the buttons say, so that a title
+      never lags behind its window, and still works when the program has crashed. The next one that binds this takes
+      over from there.
+    </description>
+
+    <enum name="error">
+      <entry name="taken" value="0" summary="another program draws the titles"/>
+      <entry name="bad_style" value="1" summary="the height is not between 1 and 200"/>
+    </enum>
+
+    <request name="destroy" type="destructor">
+      <description summary="stops drawing">What was shown stays there. The titles have to be destroyed before.</description>
+    </request>
+
+    <request name="set_style">
+      <description summary="how titles look before they are drawn">
+        Without this no window has a title. The ground lies behind the picture. It is there at once, whatever size the
+        window takes. A line of one point goes around windows that do not fill the screen. The colors are 0xRRGGBB.
+      </description>
+      <arg name="height" type="int"/>
+      <arg name="ground" type="uint"/>
+      <arg name="line" type="uint"/>
+    </request>
+
+    <event name="frame">
+      <description summary="a window needs a title">What it is like follows, and then its done event.</description>
+      <arg name="id" type="new_id" interface="plumora_frame_v1"/>
+    </event>
+  </interface>
+
+  <interface name="plumora_frame_v1" version="1">
+    <description summary="the title of one window">
+      The picture of a title has three pieces beside each other: one that stays at the left end of the window, the name
+      of the window, and one that stays at the right end. When the window is too narrow the name loses its end.
+    </description>
+
+    <enum name="error">
+      <entry name="bad_picture" value="0" summary="the pieces have no size, or the buffer has none"/>
+      <entry name="bad_button" value="1" summary="there is no such button"/>
+    </enum>
+
+    <enum name="button">
+      <entry name="none" value="0"/>
+      <entry name="hide" value="1"/>
+      <entry name="fill" value="2"/>
+      <entry name="close" value="3"/>
+    </enum>
+
+    <enum name="state" bitfield="true">
+      <entry name="active" value="1" summary="the window has the keyboard"/>
+      <entry name="filled" value="2" summary="the window fills the screen"/>
+    </enum>
+
+    <request name="destroy" type="destructor">
+      <description summary="stops drawing this one">What was shown stays there while the window does.</description>
+    </request>
+
+    <request name="set_button">
+      <description summary="where a button is in the next picture">
+        Counted from the left end of the picture. A button is as high as the title, so that it is easy to hit. One that
+        is not named before a picture is not in it.
+      </description>
+      <arg name="button" type="uint" enum="button"/>
+      <arg name="x" type="int"/>
+      <arg name="width" type="int"/>
+    </request>
+
+    <request name="show">
+      <description summary="shows a picture">
+        The widths are those of the pieces, and together that of the picture, which is as high as a title. The buffer
+        may be destroyed right away, but nobody may write into it any more.
+      </description>
+      <arg name="picture" type="object" interface="wl_buffer"/>
+      <arg name="left" type="int"/>
+      <arg name="name" type="int"/>
+      <arg name="right" type="int"/>
+    </request>
+
+    <event name="title">
+      <arg name="title" type="string"/>
+    </event>
+
+    <event name="program">
+      <description summary="which program it is">The app_id, or the class of a window for X11.</description>
+      <arg name="program" type="string"/>
+    </event>
+
+    <event name="state">
+      <arg name="state" type="uint" enum="state"/>
+    </event>
+
+    <event name="width">
+      <description summary="how wide the title is now"/>
+      <arg name="width" type="int"/>
+    </event>
+
+    <event name="scale">
+      <description summary="how many pixels a point has">In 120ths, as in fractional_scale_v1.</description>
+      <arg name="scale" type="uint"/>
+    </event>
+
+    <event name="pointer">
+      <description summary="the button below the pointer"/>
+      <arg name="button" type="uint" enum="button"/>
+      <arg name="down" type="uint" summary="1 while it is held down"/>
+    </event>
+
+    <event name="done">
+      <description summary="all that has changed is told"/>
+    </event>
+
+    <event name="gone">
+      <description summary="the window needs no title any more">The object only waits to be destroyed.</description>
+    </event>
+  </interface>
+</protocol>

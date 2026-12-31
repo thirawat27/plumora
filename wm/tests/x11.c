@@ -4,6 +4,7 @@
 #include <time.h>
 #include <xcb/xcb.h>
 
+#include "plumora-shell-v1-client.h"
 #include "program.h"
 
 #define RED 0xffff0000
@@ -151,6 +152,16 @@ int main(int count, char *words[]) {
 	UNTIL(has_keyboard(red));
 	keys_alt(program, KEY_F4);
 	UNTIL(was_asked_to_close());
+
+	// Once windows have titles, a program that wants to be in the corner of the screen gets one that can be reached.
+	const uint32_t corner[] = {0, 0};
+	struct plumora_frames_v1 *titles =
+		wl_registry_bind(program->registry, program->titles_name, &plumora_frames_v1_interface, 1);
+	plumora_frames_v1_set_style(titles, 36, 0x00ffff, 0xff00ff);
+	program_settle(program);
+	xcb_configure_window(x, red, XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_Y, corner);
+	xcb_flush(x);
+	UNTIL(is_seen(program, RED, 0, 37, 500, 320));
 
 	// All its windows go with a program that ends.
 	open_window(0, 0, 100, 100, GREEN, true);

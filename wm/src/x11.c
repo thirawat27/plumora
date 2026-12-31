@@ -155,7 +155,7 @@ static void show(struct x11_window *own) {
 	window->box.height = surface->surface->current.height;
 	window->maximized = surface->maximized_horz && surface->maximized_vert;
 	window->fullscreen = surface->fullscreen;
-	window->framed = surface->decorations == WLR_XWAYLAND_SURFACE_DECORATIONS_ALL;
+	windows_set_framed(window, surface->decorations == WLR_XWAYLAND_SURFACE_DECORATIONS_ALL);
 	find_parent(own);
 	windows_show(window);
 }
@@ -239,7 +239,8 @@ static void on_request_configure(struct wl_listener *listener, void *data) {
 		wlr_xwayland_surface_configure(own->surface, own->surface->x, own->surface->y, own->surface->width,
 			own->surface->height);
 	} else {
-		window_place(window, (struct wlr_box){event->x, event->y, event->width, event->height});
+		struct wlr_box box = {event->x, event->y, event->width, event->height};
+		window_place(window, windows_reachable(window, box));
 	}
 }
 
@@ -302,8 +303,7 @@ static void on_set_override_redirect(struct wl_listener *listener, void *data) {
 
 static void on_set_decorations(struct wl_listener *listener, void *data) {
 	struct x11_window *own = wl_container_of(listener, own, set_decorations);
-	own->window.framed = own->surface->decorations == WLR_XWAYLAND_SURFACE_DECORATIONS_ALL;
-	wl_signal_emit_mutable(&own->window.events.change, &own->window);
+	windows_set_framed(&own->window, own->surface->decorations == WLR_XWAYLAND_SURFACE_DECORATIONS_ALL);
 }
 
 static void on_set_parent(struct wl_listener *listener, void *data) {

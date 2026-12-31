@@ -9,6 +9,7 @@
 
 #include "server.h"
 
+struct frame;
 struct window;
 
 struct limits {
@@ -51,6 +52,7 @@ struct window {
 	bool minimized;
 	bool framed; // we draw its frame, not the program
 	bool resized; // by the pointer, right now
+	struct frame *frame; // or NULL
 
 	struct {
 		struct wl_signal change; // its title, its program or its state
@@ -72,6 +74,16 @@ void window_move(struct window *window, int x, int y);
 void window_answered(struct window *window, int width, int height, uint32_t number);
 
 void window_tell(struct window *window);
+
+// What the frame takes around the window.
+struct margins {
+	int left, top, right, bottom;
+};
+struct margins window_margins(const struct window *window);
+// From the place of the window to that of its frame, and back.
+struct wlr_box window_outside(const struct window *window, struct wlr_box box);
+struct wlr_box window_inside(const struct window *window, struct wlr_box box);
+
 struct wlr_box window_within_limits(const struct window *window, struct wlr_box box, uint32_t edges);
 
 #endif

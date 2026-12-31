@@ -38,6 +38,28 @@ void effects_round(struct wlr_scene_buffer *buffer, struct corners corners) {
 	wlr_scene_buffer_set_corner_radii(buffer, radii(corners));
 }
 
+void effects_round_rect(struct wlr_scene_rect *rect, struct corners corners) {
+	wlr_scene_rect_set_corner_radii(rect, radii(corners));
+}
+
+struct wlr_scene_node *effects_line(struct wlr_scene_tree *tree) {
+	const float none[4] = {0};
+	struct wlr_scene_rect *line = wlr_scene_rect_create(tree, 0, 0, none);
+	return line != NULL ? &line->node : NULL;
+}
+
+void effects_line_place(struct wlr_scene_node *node, struct wlr_box box, int radius, const float color[4]) {
+	struct wlr_scene_rect *line = wlr_scene_rect_from_node(node);
+	wlr_scene_node_set_position(node, box.x, box.y);
+	wlr_scene_rect_set_size(line, box.width, box.height);
+	wlr_scene_rect_set_corner_radius(line, radius);
+	wlr_scene_rect_set_clipped_region(line, (struct clipped_region){
+		.area = {1, 1, box.width - 2, box.height - 2},
+		.corners = corner_radii_all(radius - 1),
+	});
+	wlr_scene_rect_set_color(line, color);
+}
+
 struct wlr_scene_node *effects_shadow(struct wlr_scene_tree *tree) {
 	const float none[4] = {0};
 	struct wlr_scene_shadow *shadow = wlr_scene_shadow_create(tree, 0, 0, 0, 1, none);
@@ -79,6 +101,38 @@ void effects_blur(struct wlr_scene_tree *tree, struct wlr_box box, struct corner
 }
 
 void effects_round(struct wlr_scene_buffer *buffer, struct corners corners) {
+}
+
+void effects_round_rect(struct wlr_scene_rect *rect, struct corners corners) {
+}
+
+// One for each side.
+struct wlr_scene_node *effects_line(struct wlr_scene_tree *tree) {
+	const float none[4] = {0};
+	struct wlr_scene_tree *line = wlr_scene_tree_create(tree);
+	for (int side = 0; line != NULL && side < 4; side++) {
+		wlr_scene_rect_create(line, 0, 0, none);
+	}
+	return line != NULL ? &line->node : NULL;
+}
+
+void effects_line_place(struct wlr_scene_node *node, struct wlr_box box, int radius, const float color[4]) {
+	const struct wlr_box sides[] = {
+		{0, 0, box.width, 1},
+		{0, box.height - 1, box.width, 1},
+		{0, 1, 1, box.height - 2},
+		{box.width - 1, 1, 1, box.height - 2},
+	};
+	const struct wlr_box *side = sides;
+	struct wlr_scene_node *child;
+	wlr_scene_node_set_position(node, box.x, box.y);
+	wl_list_for_each(child, &wlr_scene_tree_from_node(node)->children, link) {
+		struct wlr_scene_rect *rect = wlr_scene_rect_from_node(child);
+		wlr_scene_node_set_position(child, side->x, side->y);
+		wlr_scene_rect_set_size(rect, side->width, side->height);
+		wlr_scene_rect_set_color(rect, color);
+		side++;
+	}
 }
 
 struct wlr_scene_node *effects_shadow(struct wlr_scene_tree *tree) {

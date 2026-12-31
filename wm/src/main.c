@@ -20,7 +20,6 @@
 
 #include "background.h"
 #include "effects.h"
-#include "frame.h"
 #include "keyboard.h"
 #include "layer.h"
 #include "list.h"
@@ -28,19 +27,23 @@
 #include "programs.h"
 #include "screen.h"
 #include "server.h"
+#include "title.h"
 #include "trial.h"
+#include "trust.h"
 #include "windows.h"
+#include "wish.h"
 #include "x11.h"
 #include "xdg.h"
 
 static const char help[] =
-	"plumora-wm [--ready <number>] [--trust-all]\n"
+	"plumora-wm [--ready <number>] [--trusted <number>] [--trust-all]\n"
 	"\n"
 	"The window manager of Plumora. To start the desktop, use plumora-session.\n"
 	"\n"
-	"  --ready <number>  writes what programs need in WAYLAND_DISPLAY and in DISPLAY to this open file, each in\n"
-	"                    a line, once they may come. The second line is empty when there is no Xwayland\n"
-	"  --trust-all       lets every program type, click and look at the screen: only for tests\n";
+	"  --ready <number>    writes what programs need in WAYLAND_DISPLAY and in DISPLAY to this open file, each\n"
+	"                      in a line, once they may come. The second line is empty when there is no Xwayland\n"
+	"  --trusted <number>  the socket through which the programs of the desktop come, each as an open file\n"
+	"  --trust-all         lets every program type, click and look at the screen: only for tests\n";
 
 static struct {
 	struct server *server;
@@ -109,6 +112,7 @@ static bool start(struct server *server) {
 	parts.server = server;
 	wl_signal_init(&server->events.window_shown);
 	wl_signal_init(&server->events.screen_free);
+	wl_signal_init(&server->events.titles_change);
 	server->display = wl_display_create();
 	if (server->display == NULL) {
 		return false;
@@ -149,9 +153,10 @@ static bool start(struct server *server) {
 	keyboards_start(server);
 	pointer_start(server);
 	windows_start(server);
+	titles_start(server);
 	layers_start(server);
 	xdg_start(server);
-	frames_start(server);
+	wishes_start(server);
 	x11_start(server);
 	list_start(server);
 	if (server->trusts_all) {
@@ -189,6 +194,7 @@ static bool run(struct server *server, int ready) {
 }
 
 static void finish(struct server *server) {
+	trust_finish(server);
 	x11_finish(server);
 	wl_display_destroy_clients(server->display);
 	wl_list_remove(&parts.new_input.link);
@@ -198,7 +204,7 @@ static void finish(struct server *server) {
 		trial_finish(server);
 	}
 	list_finish(server);
-	frames_finish(server);
+	wishes_finish(server);
 	xdg_finish(server);
 	layers_finish(server);
 	windows_finish(server);
@@ -227,7 +233,7 @@ static bool read_number(const char *word, int *number) {
 }
 
 int main(int count, char *words[]) {
-	int ready = -1;
+	int ready = -1, trusted = -1;
 	struct server server = {0};
 	if (count == 2 && strcmp(words[1], "--help") == 0) {
 		fputs(help, stdout);
@@ -238,6 +244,8 @@ int main(int count, char *words[]) {
 			server.trusts_all = true;
 		} else if (strcmp(words[at], "--ready") == 0 && at + 1 < count && read_number(words[at + 1], &ready)) {
 			at++;
+		} else if (strcmp(words[at], "--trusted") == 0 && at + 1 < count && read_number(words[at + 1], &trusted)) {
+			at++;
 		} else {
 			fputs(help, stderr);
 			return 2;
@@ -247,7 +255,7 @@ int main(int count, char *words[]) {
 	signal(SIGPIPE, SIG_IGN);
 
 	// Without a start there is nothing worth cleaning up: the program ends here.
-	if (!start(&server)) {
+	if (!start(&server) || !trust_start(&server, trusted)) {
 		return EXIT_FAILURE;
 	}
 	bool done = run(&server, ready);

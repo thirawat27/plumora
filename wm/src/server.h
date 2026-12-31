@@ -54,10 +54,12 @@ struct server {
 	struct wlr_surface *holder; // a layer that keeps the keyboard for itself, or NULL
 
 	struct pointer *pointer;
+	int title_height; // of the windows whose title we draw, or 0 while nobody draws any
 
 	struct {
 		struct wl_signal window_shown; // struct window
 		struct wl_signal screen_free; // the free part of the screens has changed
+		struct wl_signal titles_change; // the titles have another height or other colors
 	} events;
 };
 
