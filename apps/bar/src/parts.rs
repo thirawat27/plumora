@@ -15,11 +15,12 @@ pub struct Placed {
 }
 
 /// `length` says how long a part is that has so much room at most. The programs come last: they take what the others
-/// leave. A part for which there is no room is not there.
+/// leave. A part for which there is no room is not there, nor is one without a length.
 pub fn arrange(groups: &[Vec<Part>; 3], long: f32, mut length: impl FnMut(Part, f32) -> f32) -> Vec<Placed> {
     let mut all: Vec<Vec<(Part, f32)>> = Vec::new();
     for parts in groups {
-        all.push(parts.iter().map(|part| (*part, length_without_programs(*part, long, &mut length))).collect());
+        let parts = parts.iter().map(|part| (*part, length_without_programs(*part, long, &mut length)));
+        all.push(parts.filter(|(part, own)| *part == Part::Programs || *own > 0.0).collect());
     }
     let groups_there = all.iter().filter(|group| !group.is_empty()).count();
     let taken: f32 =
@@ -62,7 +63,7 @@ fn between(one: Part, other: Part) -> f32 {
 
 #[cfg(test)]
 mod tests {
-    use plumora_look::settings::Part::{self, Clock, Line, Overview, Programs, Start};
+    use plumora_look::settings::Part::{self, Clock, Line, Overview, Programs, Start, Tray};
 
     use super::{Placed, arrange};
 
@@ -71,6 +72,7 @@ mod tests {
         match part {
             Programs => most.min(300.0),
             Line => 16.0,
+            Tray => 0.0,
             Clock => 100.0,
             _ => 44.0,
         }
@@ -97,6 +99,12 @@ mod tests {
         // The middle makes room for both ends.
         let placed = arrange(&[vec![Start, Overview], vec![Clock], vec![Overview, Start, Clock]], 420.0, length);
         assert_eq!(placed[2].start, 112.0);
+    }
+
+    #[test]
+    fn a_part_with_nothing_in_it_leaves_no_gap() {
+        let placed = arrange(&[vec![Start], vec![Tray], vec![Tray, Clock]], 1000.0, length);
+        assert_eq!(starts(&placed), [(Start, 0.0), (Clock, 900.0)]);
     }
 
     #[test]

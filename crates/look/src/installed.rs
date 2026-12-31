@@ -2,12 +2,19 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::fs;
 use std::os::fd::{AsFd, BorrowedFd};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
+use plumora_link::{Drawn, Sign};
 use plumora_programs::{Changes, Defaults, Folders, Icons, Program, Role, Start, installed, of_window};
 use plumora_words::Language;
 
 use crate::pictures::{Icon, PROGRAM};
+
+/// More icons are not remembered.
+const MOST_KNOWN: usize = 4000;
 
 pub struct Programs {
     folders: Folders,
@@ -97,6 +104,37 @@ impl Programs {
         }
     }
 
+    /// What its program says, or else the icon of the program itself.
+    pub fn icon_of_sign(&self, sign: &Sign, pixels: u32) -> Icon {
+        self.icon_drawn(&sign.icon, pixels).unwrap_or_else(|| self.icon_of_window(&sign.id, pixels))
+    }
+
+    /// The theme of the person comes before the folder of the program.
+    pub fn icon_drawn(&self, drawn: &Drawn, pixels: u32) -> Option<Icon> {
+        let Drawn { name, folder, pixels: own } = drawn;
+        let named = Some(name).filter(|name| !name.is_empty()).and_then(|name| {
+            let found = self.icon_called(name, pixels);
+            if found != Icon::Drawing(PROGRAM) {
+                return Some(found);
+            }
+            if !folder.starts_with('/') || name.contains('/') {
+                return None;
+            }
+            let key = (format!("{folder}/{name}"), pixels);
+            let find = || {
+                let file = inside(Path::new(folder), &["png", "svg"].map(|end| format!("{name}.{end}")), 4);
+                file.map_or(Icon::Drawing(PROGRAM), |file| Icon::File(file.into(), self.age))
+            };
+            let mut known = self.known.borrow_mut();
+            // Some programs make a new file for each change.
+            if known.len() > MOST_KNOWN {
+                known.clear();
+            }
+            Some(known.entry(key).or_insert_with(find).clone()).filter(|icon| *icon != Icon::Drawing(PROGRAM))
+        });
+        named.or_else(|| own.clone().map(|own| Icon::Pixels(Arc::new(own))))
+    }
+
     pub fn icon_called(&self, name: &str, pixels: u32) -> Icon {
         let mut known = self.known.borrow_mut();
         let key = (name.to_string(), pixels);
@@ -107,6 +145,26 @@ impl Programs {
         };
         known.entry(key).or_insert_with(find).clone()
     }
+}
+
+/// Below the folder in which a program keeps its own icons. Some have the whole tree of a theme there.
+fn inside(folder: &Path, names: &[String], deepest: usize) -> Option<PathBuf> {
+    /// Nobody needs more for a few icons.
+    const MOST: usize = 200;
+    let here = names.iter().map(|name| folder.join(name)).find(|file| file.is_file());
+    if here.is_some() || deepest == 0 {
+        return here;
+    }
+    let mut folders: Vec<PathBuf> =
+        fs::read_dir(folder).ok()?.take(MOST).flatten().map(|it| it.path()).filter(|it| it.is_dir()).collect();
+    // `scalable` and the large sizes come last.
+    let size = |path: &PathBuf| {
+        let name = path.file_name().and_then(|name| name.to_str()).unwrap_or_default();
+        let digits: String = name.chars().take_while(char::is_ascii_digit).collect();
+        digits.parse::<u32>().unwrap_or(u32::MAX)
+    };
+    folders.sort_by_key(size);
+    folders.iter().rev().find_map(|folder| inside(folder, names, deepest - 1))
 }
 
 /// Starts it, and says in the log why it does not.
@@ -125,11 +183,41 @@ fn read(folders: &Folders, languages: &[String]) -> Vec<Program> {
 mod tests {
     use std::fs;
 
+    use plumora_link::{Drawn, Pixels, Sign};
     use plumora_programs::Folders;
     use plumora_words::Language;
 
     use super::Programs;
     use crate::pictures::{Icon, PROGRAM};
+
+    #[test]
+    fn a_sign_has_the_icon_that_its_program_says() {
+        let data = std::env::temp_dir().join(format!("plumora-signs-{}", std::process::id()));
+        let (own, deep) = (data.join("own"), data.join("own/hicolor/22x22/apps"));
+        for folder in [&data.join("pixmaps"), &deep] {
+            fs::create_dir_all(folder).unwrap();
+        }
+        for file in [data.join("pixmaps/known.svg"), own.join("known.png"), own.join("flat.png"), deep.join("deep.svg")]
+        {
+            fs::write(file, "").unwrap();
+        }
+        let programs =
+            Programs::new(Folders::new(vec![data.clone()], None), &Language::from_locale("C"), "none".into());
+        let pixels = Pixels { size: (1, 1), bytes: vec![1; 4] };
+        let icon = |name: &str, pixels: Option<Pixels>| {
+            let folder = own.to_str().unwrap().to_string();
+            programs.icon_drawn(&Drawn { name: name.into(), folder, pixels }, 22)
+        };
+        let file = |path: std::path::PathBuf| Some(Icon::File(path.into(), 0));
+        assert_eq!(icon("known", None), file(data.join("pixmaps/known.svg")));
+        assert_eq!(icon("flat", None), file(own.join("flat.png")));
+        assert_eq!(icon("deep", None), file(deep.join("deep.svg")));
+        assert_eq!(icon("../own/flat", None), None);
+        assert_eq!(icon("none", Some(pixels.clone())), Some(Icon::Pixels(pixels.into())));
+        let sign = Sign { id: "known".into(), ..Sign::default() };
+        assert_eq!(Some(programs.icon_of_sign(&sign, 22)), file(data.join("pixmaps/known.svg")));
+        fs::remove_dir_all(&data).unwrap();
+    }
 
     #[test]
     fn a_window_has_the_icon_and_the_name_of_its_program() {

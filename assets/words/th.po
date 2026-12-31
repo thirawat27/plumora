@@ -18,6 +18,9 @@ msgstr "แผงปุ่มลัดและปฏิทิน"
 msgid "All windows"
 msgstr "หน้าต่างทั้งหมด"
 
+msgid "More icons"
+msgstr "ไอคอนอื่นๆ"
+
 msgid "Show the desktop"
 msgstr "แสดงเดสก์ท็อป"
 

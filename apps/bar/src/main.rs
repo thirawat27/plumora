@@ -1,6 +1,7 @@
 //! `plumora-bar`, the bars at the edges of the screens.
 
 mod away;
+mod badges;
 mod bars;
 mod clock;
 mod entries;
@@ -10,6 +11,7 @@ mod programs;
 mod rail;
 mod spaces;
 mod teller;
+mod tray;
 mod windows;
 
 use std::process::ExitCode;

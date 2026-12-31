@@ -1,12 +1,14 @@
 //! The programs and the windows on a bar.
 
 use alovira::{Corners, Id, Motion, Rect, Response, Spring, TextStyle, Ui, rect, vec2};
+use plumora_look::link::Badge;
 use plumora_look::programs::Start;
 use plumora_look::settings::{BAR_EVERYWHERE, BAR_JOINS, BAR_TITLES, Joins};
 use plumora_look::surface::{Screen, Window, WindowId, Wish};
 use plumora_look::{Desktop, Small, button, layout, show_icon, start};
 
 use crate::away::is_seen;
+use crate::badges;
 use crate::entries::{Entry, entries, fit};
 use crate::order::{Order, Pulled};
 use crate::programs;
@@ -101,7 +103,7 @@ pub fn show<'a>(
     ui: &mut Ui,
     (teller, order): (&mut Teller, &mut Order),
     from: f32,
-    row: &'a Row,
+    (row, badges): (&'a Row, &[Badge]),
     desktop: &mut Desktop,
 ) -> Option<(&'a Entry, Rect)> {
     let (mut left, mut wanted) = (from, None);
@@ -128,6 +130,11 @@ pub fn show<'a>(
         };
         let place = teller.rail.place(at, BUTTON + title);
         let response = show_one(ui, id, (place, title), teller.rail, (entry, &own), desktop);
+        // Only the first button of a program has it.
+        let first = row.entries.iter().find(|other| other.program == entry.program);
+        if let Some(badge) = badges::of(&entry.program, badges, desktop).filter(|_| first == Some(entry)) {
+            badges::show(ui, icon_of(place, teller.rail), badge, teller.rail.is_mirrored);
+        }
         let pointer = response.pointer.map_or(at, |pointer| teller.rail.along(pointer));
         match order.follow((id, &response), (entry, at), pointer, &middles) {
             Pulled::No if response.clicked => click(entry, &own, desktop),
@@ -165,7 +172,7 @@ fn show_one(
     let response = button(ui, id, place, is_active);
     // The title follows the icon as the language is read.
     let first = if rail.is_mirrored { place.max.x - BUTTON } else { place.min.x };
-    let icon = rect(first + (BUTTON - ICON) / 2.0, place.min.y + (BUTTON - ICON) / 2.0, ICON, ICON);
+    let icon = icon_of(place, rail);
     let pixels = (ICON * ui.ctx.pixels_per_point()).round() as u32;
     let picture = match programs::installed(&entry.program, desktop) {
         Some(program) => desktop.programs.icon(program, pixels),
@@ -183,6 +190,12 @@ fn show_one(
     }
     show_marks(ui, id, place, rail.is_upright, windows);
     response
+}
+
+/// Where the icon of a button is.
+fn icon_of(place: Rect, rail: Rail) -> Rect {
+    let first = if rail.is_mirrored { place.max.x - BUTTON } else { place.min.x };
+    rect(first + (BUTTON - ICON) / 2.0, place.min.y + (BUTTON - ICON) / 2.0, ICON, ICON)
 }
 
 fn click(entry: &Entry, windows: &[Window], desktop: &mut Desktop) {

@@ -18,6 +18,9 @@ msgstr "لوحة المفاتيح والتقويم"
 msgid "All windows"
 msgstr "كل النوافذ"
 
+msgid "More icons"
+msgstr "أيقونات أخرى"
+
 msgid "Show the desktop"
 msgstr "إظهار سطح المكتب"
 

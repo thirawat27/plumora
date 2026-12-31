@@ -6,11 +6,12 @@ use std::path::Path;
 use std::sync::Arc;
 
 use alovira::{Id, ImageId, Rect, Ui};
+use plumora_link::Pixels;
 use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 use resvg::usvg::{Options, Resolvers, Tree};
 
 /// A drawing of ours in SVG, and its name, which no other one has.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Picture {
     pub name: &'static str,
     pub svg: &'static [u8],
@@ -19,11 +20,13 @@ pub struct Picture {
 /// For a program that has no icon.
 pub const PROGRAM: Picture = Picture { name: "program", svg: include_bytes!("../../../assets/icons/program.svg") };
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub enum Icon {
     Drawing(Picture),
     /// A PNG or SVG on the disk. The number is another one when there may be something else in it.
     File(Arc<Path>, u32),
+    /// What a program has sent.
+    Pixels(Arc<Pixels>),
 }
 
 /// Draws it as large as there is room, in the middle.
@@ -31,16 +34,78 @@ pub fn show_picture(ui: &mut Ui, place: Rect, picture: Picture) {
     show(ui, place, ("picture", picture.name), |size| draw(picture.svg, size));
 }
 
+/// The icon of a sign. It can become another one at any time, so each `slot` has only one image. What has a single color
+/// was made for bars of one color, and gets that of the texts.
+pub fn show_sign(ui: &mut Ui, place: Rect, slot: impl std::hash::Hash, icon: &Icon) {
+    let size = (place.width().min(place.height()) * ui.ctx.pixels_per_point()).round().max(1.0) as u32;
+    let ink = ui.surface.text();
+    let bytes = [ink.r, ink.g, ink.b].map(|part| (part * 255.0).round() as u8);
+    let (id, is) = (Id::new(("sign", slot)), Id::new((icon, size, bytes)));
+    let known: Option<(ImageId, Id)> = ui.ctx.get(id);
+    let image = match known {
+        Some((image, shown)) if shown == is => image,
+        _ => {
+            let Some(mut rgba) = pixels_of(icon, size).or_else(|| draw(PROGRAM.svg, size)) else { return };
+            paint(&mut rgba, bytes);
+            let image = match known {
+                Some((image, _)) if ui.ctx.update_image(image, size, size, rgba.clone()) => Some(image),
+                _ => ui.ctx.add_image(size, size, rgba),
+            };
+            let Some(image) = image else { return };
+            ui.ctx.set(id, Some((image, is)));
+            image
+        }
+    };
+    ui.painter().image(place, 0.0, image);
+}
+
+/// Gives a picture this color, if it has only one, and no other than a gray.
+fn paint(rgba: &mut [u8], ink: [u8; 3]) {
+    const NEAR: u8 = 24;
+    let (mut least, mut most) = (u8::MAX, 0);
+    // The color of what is hardly seen is not exact.
+    for [colors @ .., _] in rgba.as_chunks::<4>().0.iter().filter(|pixel| pixel[3] > 64) {
+        let (low, high) = (colors.iter().min(), colors.iter().max());
+        let (low, high) = (low.map_or(0, |it| *it), high.map_or(0, |it| *it));
+        if high - low > NEAR {
+            return;
+        }
+        (least, most) = (least.min(low), most.max(high));
+    }
+    if most.saturating_sub(least) <= NEAR {
+        rgba.as_chunks_mut::<4>().0.iter_mut().for_each(|pixel| pixel[..3].copy_from_slice(&ink));
+    }
+}
+
+fn pixels_of(icon: &Icon, size: u32) -> Option<Vec<u8>> {
+    match icon {
+        Icon::Drawing(picture) => draw(picture.svg, size),
+        Icon::File(path, _) => {
+            let bytes = read(path)?;
+            if bytes.starts_with(PNG) { shrink(&bytes, size) } else { draw(&bytes, size) }
+        }
+        Icon::Pixels(pixels) => {
+            let (wide, high) = pixels.size;
+            let mut picture = Pixmap::new(wide, high)?;
+            if picture.data().len() != pixels.bytes.len() {
+                return None;
+            }
+            picture.data_mut().copy_from_slice(&pixels.bytes);
+            for [colors @ .., clear] in picture.data_mut().as_chunks_mut::<4>().0 {
+                let part = |color: u8| ((u16::from(color) * u16::from(*clear) + 127) / 255) as u8;
+                *colors = colors.map(part);
+            }
+            fit(picture, size)
+        }
+    }
+}
+
 /// The same with an icon. One that cannot be read becomes that of any program.
 pub fn show_icon(ui: &mut Ui, place: Rect, icon: &Icon) {
     match icon {
         Icon::Drawing(picture) => show_picture(ui, place, *picture),
-        Icon::File(path, age) => {
-            let is_there = show(ui, place, ("icon", path, age), |size| {
-                let bytes = read(path)?;
-                if bytes.starts_with(PNG) { shrink(&bytes, size) } else { draw(&bytes, size) }
-            });
-            if !is_there {
+        Icon::File(..) | Icon::Pixels(_) => {
+            if !show(ui, place, ("icon", icon), |size| pixels_of(icon, size)) {
                 show_picture(ui, place, PROGRAM);
             }
         }
@@ -88,7 +153,11 @@ fn shrink(png: &[u8], size: u32) -> Option<Vec<u8>> {
     if long(16)?.max(long(20)?) > LONGEST {
         return None;
     }
-    let mut picture = Pixmap::decode_png(png).ok()?;
+    fit(Pixmap::decode_png(png).ok()?, size)
+}
+
+/// In the middle of a square.
+fn fit(mut picture: Pixmap, size: u32) -> Option<Vec<u8>> {
     // Going down in one step would leave most pixels out.
     while picture.width().max(picture.height()) >= 2 * size && picture.width().min(picture.height()) > 1 {
         picture = halved(&picture)?;
@@ -136,7 +205,9 @@ fn draw(svg: &[u8], size: u32) -> Option<Vec<u8>> {
 mod tests {
     use resvg::tiny_skia::Pixmap;
 
-    use super::{draw, shrink};
+    use plumora_link::Pixels;
+
+    use super::{Icon, draw, paint, pixels_of, shrink};
 
     #[test]
     fn a_drawing_lies_in_the_middle() {
@@ -156,6 +227,30 @@ mod tests {
         assert!(draw(b"<svg xmlns='http://www.w3.org/2000/svg' width='0' height='0'/>", 16).is_none());
         let letters = b"<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><text y='9'>X</text></svg>";
         assert!(draw(letters, 16).is_none());
+    }
+
+    #[test]
+    fn what_has_one_color_gets_that_of_the_texts() {
+        let one = [250, 250, 250, 255, 0, 0, 0, 3, 240, 240, 240, 90];
+        let mut painted = one;
+        paint(&mut painted, [1, 2, 3]);
+        assert_eq!(painted, [1, 2, 3, 255, 1, 2, 3, 3, 1, 2, 3, 90]);
+        for colorful in [[250, 0, 0, 255, 250, 0, 0, 255], [0, 0, 0, 255, 255, 255, 255, 255]] {
+            let mut same = colorful;
+            paint(&mut same, [1, 2, 3]);
+            assert_eq!(same, colorful);
+        }
+    }
+
+    #[test]
+    fn the_pixels_of_a_program_are_an_icon() {
+        let pixels = |bytes: Vec<u8>| Icon::Pixels(Pixels { size: (2, 2), bytes }.into());
+        let shown = pixels_of(&pixels([200, 100, 50, 128].repeat(4)), 2).unwrap();
+        assert!(
+            shown.iter().zip([200, 100, 50, 128].repeat(4)).all(|(is, wanted)| is.abs_diff(wanted) < 3),
+            "{shown:?}"
+        );
+        assert!(pixels_of(&pixels(vec![1; 5]), 2).is_none());
     }
 
     #[test]
