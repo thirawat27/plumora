@@ -62,5 +62,6 @@ jobs:
           name: ${{ matrix.distribution }}
           path: |
             target/plumora/${{ matrix.distribution }}/plumora*
+            target/plumora/${{ matrix.distribution }}/greeter
             target/plumora/${{ matrix.distribution }}/machine/pictures
           retention-days: 7

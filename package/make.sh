@@ -30,6 +30,8 @@ sh "$here/themes.sh" "$root/usr/share/themes"
 # On a disk of Windows every file looks like a program.
 find "$root/usr/share" -type f -exec chmod 644 {} +
 install -m 755 "$programs"/plumora-* "$root/usr/lib/plumora/"
+# The login screen has a package of its own.
+rm "$root/usr/lib/plumora/plumora-greeter"
 mv "$root/usr/lib/plumora/plumora-session" "$root/usr/bin/"
 install -m 755 "$programs/plumora" "$root/usr/bin/"
 [ $kind != any ] || {
@@ -102,4 +104,5 @@ alpine)
         { tail -n 40 "$work/log" >&2; exit 1; }
     find "$work/made" -name 'plumora-*.apk' -exec cp {} "$out/" \; ;;
 esac
+sh "$here/greeter/make.sh" "$version" "$programs" "$out/greeter"
 rm -rf "$work"

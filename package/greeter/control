@@ -1,0 +1,12 @@
+Package: plumora-greeter
+Version: @version@
+Architecture: @architecture@
+Maintainer: Thirawat27 <96830223+thirawat27@users.noreply.github.com>
+Installed-Size: @size@
+Depends: plumora (= @version@), greetd
+Section: x11
+Priority: optional
+Homepage: https://github.com/thirawat27/plumora
+Description: The login screen of the Plumora desktop, for greetd
+ It does not switch itself on: /usr/share/doc/plumora-greeter/greeter.md says
+ how to do that.

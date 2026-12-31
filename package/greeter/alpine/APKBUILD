@@ -1,0 +1,15 @@
+# The files are ready: package/greeter/make.sh says where they lie.
+pkgname=plumora-greeter
+pkgver=$PLUMORA_VERSION
+pkgrel=0
+pkgdesc="The login screen of the Plumora desktop, for greetd"
+url="https://github.com/thirawat27/plumora"
+arch="x86_64"
+license="GPL-3.0-only"
+depends="plumora=$pkgver-r$pkgrel greetd"
+options="!check !strip"
+
+package() {
+	mkdir -p "$pkgdir"
+	cp -r "$PLUMORA_ROOT/." "$pkgdir/"
+}

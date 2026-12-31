@@ -1,0 +1,10 @@
+# An example for /etc/greetd/config.toml. greeter.md beside this file says how to switch the login screen on.
+
+[terminal]
+# The console on which the login screen lies.
+vt = 1
+
+[default_session]
+command = "plumora-greeter"
+# The user that your distribution has made for greetd: `_greetd` on Debian and Ubuntu, `greeter` on most others.
+user = "greeter"

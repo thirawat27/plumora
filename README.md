@@ -45,6 +45,7 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   storage, and about the computer. What you choose for the desktop is kept [in one file](docs/settings.md).
 - **Locked screens** (Super+L): your password, or whatever else PAM asks for, opens them. They also lock before the computer
   sleeps and when nobody is there, and stay locked whatever breaks.
+- **A login screen** for greetd, in a package of its own that [you switch on yourself](docs/greeter.md).
 - **The overview** (Super+Tab): all windows and workspaces. Pull a window to another workspace, to another screen, or between
   two workspaces. Keep the programs of a workspace as a set and open them together again. Alt+Tab shows the windows as
   pictures, icons or names.
@@ -56,8 +57,7 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
 - **Icons, cursors and wallpapers** of one kind, light and dark.
 - **English, Thai and Arabic.**
 
-A login screen, a file manager and more are still to come. What is done, what is next and why is in
-[the plan](docs/PLAN.md), in Thai.
+A file manager and more are still to come. What is done, what is next and why is in [the plan](docs/PLAN.md), in Thai.
 
 ## Build it
 
