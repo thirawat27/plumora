@@ -56,6 +56,20 @@ plumora setting notices.quiet on            # nobody disturbs you
 They are kept until you close them or log out, and never written to the disk. `plumora --json notices` has an object in each
 line, with `program`, `name`, `title`, `text`, `time` in seconds since 1970, and `urgent`.
 
+## What you have copied
+
+```sh
+plumora clips           # the last things that you have copied, each with a number
+plumora clips 12        # takes that one again, to paste it
+plumora clips clear     # forgets them all
+plumora setting clipboard.most 0    # keeps nothing from now on
+```
+
+Texts and pictures are kept in the memory of the computer until you log out, and never written to the disk. The last one can
+be pasted even after its program has ended. Of a password from a program that says that it is one, only that there was one is
+kept. `plumora --json clips` has an object in each line, with `number`, `time`, and `text` and `letters`, `size` and `file`, or
+`secret`.
+
 ## For scripts
 
 `--json` in front of a command shows the same for a program:

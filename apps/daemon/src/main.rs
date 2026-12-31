@@ -1,5 +1,6 @@
 //! `plumora-daemon`: keeps the settings, and tells the parts of the desktop how everything is. It shows nothing itself.
 
+mod clips;
 mod door;
 mod hub;
 mod keeper;
@@ -9,16 +10,18 @@ use std::process::{self, ExitCode};
 use std::sync::Arc;
 use std::{io, thread};
 
+use clips::Clips;
 use hub::Hub;
 use keeper::Keeper;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
+
 use plumora_link::{Act, State};
 use plumora_network::Network;
 use plumora_notices::Notices;
 use plumora_power::Power;
 use plumora_screen::Screen;
-use plumora_settings::Settings;
+use plumora_settings::{CLIPS, Settings};
 use plumora_signs::Signs;
 use plumora_sound::Sound;
 
@@ -51,8 +54,13 @@ fn run() -> Result<(), String> {
     };
     let clock = || plumora_words::now().hour() as u8;
     let notices = Arc::new(Notices::start(None, Box::new(clock), tell()));
-    let own = Arc::clone(&notices);
-    let follow = move |settings: &Settings| own.set_ways(ways::ways(settings));
+    // Beside the socket, which is in the memory of the computer too.
+    let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
+    let own = (Arc::clone(&notices), Arc::clone(&clips));
+    let follow = move |settings: &Settings| {
+        own.0.set_ways(ways::ways(settings));
+        own.1.set_most(settings.get(&CLIPS) as usize);
+    };
     let keeper = Keeper::start(Settings::place()?, Arc::clone(&hub), Box::new(follow));
     let signs = Signs::start(None, tell());
     let power = Power::start(None, tell());
@@ -74,6 +82,7 @@ fn run() -> Result<(), String> {
         Act::Network(does) => network.act(does),
         Act::Bluetooth(does) => bluetooth.act(does),
         Act::Notice(does) => notices.act(does),
+        Act::Clip(does) => clips.act(does),
         Act::Screen(light) => screen.act(light),
         Act::Frame(frame) => {
             // They still come for a moment after the last one who followed them has gone.

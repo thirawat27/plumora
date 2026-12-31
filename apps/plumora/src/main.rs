@@ -1,5 +1,6 @@
 //! `plumora`, for the terminal, for scripts and for keys.
 
+mod clips;
 mod events;
 mod failure;
 mod notices;
@@ -12,6 +13,7 @@ use std::os::unix::process::CommandExt;
 use std::process::{Command, ExitCode};
 
 use plumora_base::complain;
+use plumora_link::ClipAct;
 
 use failure::Failure;
 
@@ -28,6 +30,9 @@ plumora <command>
   notice <title> [text]    shows a notification
   notices                  shows those that nobody has closed yet, the newest first
   notices clear            closes them all
+  clips                    shows what has been copied, the newest first
+  clips <number>           takes that one again, to paste it
+  clips clear              forgets it all
   check                    looks for mistakes in the file with the settings
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
@@ -76,6 +81,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["notice", title, text] => notices::show(title, text)?,
         ["notices"] => notices::list(&mut out, json)?,
         ["notices", "clear"] => notices::clear()?,
+        ["clips"] => clips::list(&mut out, json)?,
+        ["clips", "clear"] => clips::act(ClipAct::ForgetAll)?,
+        ["clips", number] => clips::take(number)?,
         ["check"] => setting::check(&mut out)?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,

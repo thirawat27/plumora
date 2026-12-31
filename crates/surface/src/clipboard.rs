@@ -1,13 +1,12 @@
 //! The text that somebody has copied, here or in another program.
 
 use std::fs::File;
-use std::io::{self, Read, Write};
-use std::os::fd::{AsFd, BorrowedFd, OwnedFd};
+use std::io::Write;
+use std::os::fd::{AsFd, BorrowedFd};
 use std::sync::Arc;
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
-use rustix::io::ioctl_fionbio;
 use wayland_client::globals::GlobalList;
 use wayland_client::protocol::wl_data_device::{self, WlDataDevice};
 use wayland_client::protocol::wl_data_device_manager::WlDataDeviceManager;
@@ -16,14 +15,13 @@ use wayland_client::protocol::wl_data_source::{self, WlDataSource};
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Dispatch, QueueHandle};
 
+use crate::coming::{Coming, Reading};
 use crate::layer::LayerId;
 
 /// How programs call a text, with the best first. The others are from programs for X11.
-const TEXTS: [&str; 5] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING", "TEXT"];
+pub(crate) const TEXTS: [&str; 5] = ["text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "STRING", "TEXT"];
 /// A field takes no more, whatever another program sends.
 const MOST: u64 = 1 << 20;
-/// For another program to send all of it.
-const PATIENCE: Duration = Duration::from_secs(3);
 
 #[derive(Debug, Default)]
 pub(crate) struct Clipboard {
@@ -34,16 +32,9 @@ pub(crate) struct Clipboard {
     /// With each, the best way in which it is a text.
     offers: Vec<(WlDataOffer, Option<usize>)>,
     chosen: Option<WlDataOffer>,
-    coming: Option<Coming>,
+    /// With the layer that wants it.
+    coming: Option<(LayerId, Coming)>,
     come: Option<String>,
-}
-
-#[derive(Debug)]
-struct Coming {
-    to: LayerId,
-    pipe: File,
-    bytes: Vec<u8>,
-    until: Instant,
 }
 
 impl Clipboard {
@@ -85,12 +76,9 @@ impl Clipboard {
         let Some((offer, kind)) = self.chosen.as_ref().and_then(|offer| Some((offer, kind(&offer)?))) else {
             return false;
         };
-        if let Ok((pipe, end)) = io::pipe()
-            && ioctl_fionbio(&pipe, true).is_ok()
-        {
+        if let Ok((coming, end)) = Coming::new(MOST) {
             offer.receive(TEXTS[kind].into(), end.as_fd());
-            let until = Instant::now() + PATIENCE;
-            self.coming = Some(Coming { to, pipe: OwnedFd::from(pipe).into(), bytes: Vec::new(), until });
+            self.coming = Some((to, coming));
         }
         false
     }
@@ -101,27 +89,22 @@ impl Clipboard {
 
     /// Has something to read when more of the text has come.
     pub(crate) fn pipe(&self) -> Option<BorrowedFd<'_>> {
-        Some(self.coming.as_ref()?.pipe.as_fd())
+        Some(self.coming.as_ref()?.1.pipe())
     }
 
     pub(crate) fn due(&self) -> Option<Instant> {
-        Some(self.coming.as_ref()?.until)
+        Some(self.coming.as_ref()?.1.due())
     }
 
     /// Reads what has come, and says for whom it is when that was all.
     pub(crate) fn read(&mut self, now: Instant) -> Option<LayerId> {
-        let coming = self.coming.as_mut()?;
-        let left = MOST.saturating_sub(coming.bytes.len() as u64);
-        match (&coming.pipe).take(left).read_to_end(&mut coming.bytes) {
-            Err(error) if error.kind() == io::ErrorKind::WouldBlock && now < coming.until => return None,
-            // Half of a text would be worse than none.
-            Err(_) => {
-                self.coming = None;
-                return None;
-            }
-            Ok(_) => {}
+        let (to, coming) = self.coming.as_mut()?;
+        let (to, read) = (*to, coming.read(now));
+        if read == Reading::Waiting {
+            return None;
         }
-        let Coming { to, bytes, .. } = self.coming.take()?;
+        self.coming = None;
+        let Reading::Done(bytes) = read else { return None };
         self.come = Some(String::from_utf8_lossy(&bytes).into_owned());
         Some(to)
     }
@@ -173,49 +156,22 @@ impl Clipboard {
 
 #[cfg(test)]
 mod tests {
-    use std::io::{self, Write};
-    use std::os::fd::OwnedFd;
-    use std::time::{Duration, Instant};
+    use std::fs::File;
+    use std::io::Write;
+    use std::time::Instant;
 
-    use rustix::io::ioctl_fionbio;
-
-    use super::{Clipboard, Coming, MOST};
+    use super::{Clipboard, MOST};
+    use crate::coming::Coming;
     use crate::layer::LayerId;
 
-    /// A text on its way, and the end where the other program writes it.
-    fn coming(until: Instant) -> (Clipboard, io::PipeWriter) {
-        let (pipe, end) = io::pipe().unwrap();
-        ioctl_fionbio(&pipe, true).unwrap();
-        let pipe = OwnedFd::from(pipe).into();
-        let coming = Some(Coming { to: LayerId::default(), pipe, bytes: Vec::new(), until });
-        (Clipboard { coming, ..Clipboard::default() }, end)
-    }
-
     #[test]
-    fn a_text_comes_in_parts() {
-        let now = Instant::now();
-        let (mut clipboard, mut end) = coming(now + Duration::from_secs(60));
-        assert_eq!(clipboard.read(now), None);
-        end.write_all("สวัส".as_bytes()).unwrap();
-        assert_eq!((clipboard.read(now), clipboard.take()), (None, None), "there may be more");
-        end.write_all("ดี".as_bytes()).unwrap();
-        drop(end);
-        assert_eq!(clipboard.read(now), Some(LayerId::default()));
+    fn a_text_is_for_the_layer_that_wants_it() {
+        let (coming, end) = Coming::new(MOST).unwrap();
+        let mut clipboard = Clipboard { coming: Some((LayerId::default(), coming)), ..Clipboard::default() };
+        assert_eq!(clipboard.read(Instant::now()), None);
+        File::from(end).write_all("สวัสดี".as_bytes()).unwrap();
+        assert_eq!(clipboard.read(Instant::now()), Some(LayerId::default()));
         assert_eq!((clipboard.take().as_deref(), clipboard.take()), (Some("สวัสดี"), None));
         assert!(clipboard.pipe().is_none() && clipboard.due().is_none());
-    }
-
-    #[test]
-    fn a_program_that_never_ends_its_text_is_left_alone() {
-        let now = Instant::now();
-        let (mut clipboard, mut end) = coming(now);
-        end.write_all(b"half").unwrap();
-        assert_eq!((clipboard.read(now), clipboard.take()), (None, None));
-        assert!(clipboard.pipe().is_none());
-        let (mut clipboard, mut end) = coming(now + Duration::from_secs(60));
-        let writer = std::thread::spawn(move || while end.write_all(&[b'a'; 1 << 16]).is_ok() {});
-        while clipboard.read(now).is_none() {}
-        assert_eq!(clipboard.take().unwrap().len() as u64, MOST);
-        writer.join().unwrap();
     }
 }

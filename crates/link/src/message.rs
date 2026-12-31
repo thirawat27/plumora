@@ -4,6 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::bluetooth::{Bluetooth, BluetoothAct};
+use crate::clips::{Clip, ClipAct};
 use crate::network::{Network, NetworkAct};
 use crate::notices::{Notice, NoticeAct, NoticeStand};
 use crate::power::{Light, Power, PowerAct};
@@ -58,6 +59,7 @@ pub enum Act {
     Network(NetworkAct),
     Bluetooth(BluetoothAct),
     Notice(NoticeAct),
+    Clip(ClipAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
     /// Tells whoever follows the frames about this one.
@@ -96,6 +98,7 @@ pub enum Topic {
     /// All that are kept.
     Notices,
     NoticeStand,
+    Clips,
     Screen,
     /// Whether anybody follows the frames.
     Traced,
@@ -125,6 +128,8 @@ pub enum State {
     /// Those that nobody has closed yet, also when they are on the screen, the oldest first.
     Notices(Vec<Notice>),
     NoticeStand(NoticeStand),
+    /// What has been copied, the newest first.
+    Clips(Vec<Clip>),
     /// Nothing for a computer without a screen of its own.
     Screen(Option<Light>),
     Traced(bool),
@@ -150,6 +155,7 @@ impl State {
             Self::Popups(_) => Topic::Popups,
             Self::Notices(_) => Topic::Notices,
             Self::NoticeStand(_) => Topic::NoticeStand,
+            Self::Clips(_) => Topic::Clips,
             Self::Screen(_) => Topic::Screen,
             Self::Traced(_) => Topic::Traced,
             Self::Frame(_) => Topic::Frames,

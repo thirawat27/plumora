@@ -5,19 +5,23 @@ use std::{fs, io};
 
 use alovira::{Ui, Widgets};
 use plumora_base::complain;
+use plumora_look::link::{Act, ClipAct};
 use plumora_look::programs::home;
+use plumora_look::settings::CLIPS;
 use plumora_look::words::to_say;
 
 use crate::firewall::{Kind, read, set};
 use crate::here::Here;
-use crate::rows::{card, failed, missing, row, toggle};
+use crate::rows::{card, failed, missing, number, row, toggle};
 use crate::service::{Service, Why};
 
 const FIREWALL: &str = to_say("Firewall");
 const FILES: &str = to_say("Last files");
+const COPIED: &str = to_say("What you have copied");
+const MOST: &str = to_say("How many copied things are kept");
 const PROGRAMS: &str = to_say("Last programs");
 
-pub const FINDS: &[&str] = &[FIREWALL, FILES, PROGRAMS, to_say("Security")];
+pub const FINDS: &[&str] = &[FIREWALL, FILES, PROGRAMS, COPIED, MOST, to_say("Security")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     firewall(ui, here);
@@ -44,6 +48,13 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                 }
             });
         }
+        let (name, note) = (here.say(COPIED), here.say("Never written to the disk, and without passwords"));
+        row(ui, here, &name, &note, |ui, here| {
+            if ui.button(&*here.say("Forget them")).clicked {
+                here.act(Act::Clip(ClipAct::ForgetAll));
+            }
+        });
+        number(ui, here, MOST, "", &CLIPS, "");
     });
 }
 

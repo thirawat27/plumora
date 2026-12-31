@@ -31,6 +31,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `look.still` | `false` | Everything is at its place at once, and nothing glides there |
 | `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG. As long as that is not there, it is the usual one |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
+| `clipboard.most` | `25` | How many of the things that you have copied are kept, up to 100. With `0` it is none, and what you copy goes with the program from which it is |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
 | `bar.titles` | `false` | Shows the titles of the windows beside their icons, as long as there is room |

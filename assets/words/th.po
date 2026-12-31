@@ -2071,3 +2071,15 @@ msgstr "โปรแกรมหนึ่ง"
 
 msgid " s"
 msgstr " วินาที"
+
+msgid "What you have copied"
+msgstr "สิ่งที่คุณคัดลอก"
+
+msgid "How many copied things are kept"
+msgstr "เก็บสิ่งที่คัดลอกกี่รายการ"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "ไม่เขียนลงดิสก์ และไม่เก็บรหัสผ่าน"
+
+msgid "clipboard history paste"
+msgstr "คลิปบอร์ด ประวัติ วาง คัดลอก"

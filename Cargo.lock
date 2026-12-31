@@ -2360,6 +2360,7 @@ dependencies = [
  "plumora-settings",
  "plumora-signs",
  "plumora-sound",
+ "plumora-surface",
  "plumora-words",
  "rustix 1.1.7",
 ]

@@ -49,6 +49,9 @@ pub static WALLPAPER: Setting<Text> = Setting { name: "look.wallpaper", kind: Te
 /// The theme of the icons of programs and files.
 pub static ICONS: Setting<Text> = Setting { name: "look.icons", kind: Text("Plumora") };
 
+/// How many of the things that somebody has copied are kept.
+pub static CLIPS: Setting<Number> = Setting { name: "clipboard.most", kind: Number { usual: 25, least: 0, most: 100 } };
+
 /// Which bars there are.
 pub static BARS: Setting<Bars> = Setting { name: "bar.all", kind: Bars };
 
@@ -130,12 +133,13 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 73] = [
+pub static ALL: [&dyn Named; 74] = [
     &DARK,
     &ACCENT,
     &BLUR,
     &CONTRAST,
     &STILL,
+    &CLIPS,
     &WALLPAPER,
     &ICONS,
     &BARS,

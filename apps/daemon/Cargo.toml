@@ -17,6 +17,7 @@ plumora-screen.workspace = true
 plumora-settings.workspace = true
 plumora-signs.workspace = true
 plumora-sound.workspace = true
+plumora-surface.workspace = true
 plumora-words.workspace = true
 rustix = { workspace = true, features = ["fs"] }
 

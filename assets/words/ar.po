@@ -2071,3 +2071,15 @@ msgstr "برنامج"
 
 msgid " s"
 msgstr " ث"
+
+msgid "What you have copied"
+msgstr "ما نسخته"
+
+msgid "How many copied things are kept"
+msgstr "عدد العناصر المنسوخة المحفوظة"
+
+msgid "Never written to the disk, and without passwords"
+msgstr "لا يُكتب على القرص، ودون كلمات المرور"
+
+msgid "clipboard history paste"
+msgstr "الحافظة سجل لصق نسخ"
