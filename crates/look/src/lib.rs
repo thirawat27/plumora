@@ -1,6 +1,7 @@
 //! What Plumora looks like: its colors, its pictures and its layers on the screen, drawn with Alovira.
 
 mod arrows;
+mod backdrop;
 mod canvas;
 pub mod corner;
 mod desktop;
@@ -9,6 +10,7 @@ mod graphics;
 mod inputs;
 mod installed;
 mod menu;
+mod paper;
 mod parts;
 mod pictures;
 mod previews;
@@ -25,6 +27,8 @@ pub use desktop::{Desktop, hours};
 pub use field::Field;
 pub use installed::{Programs, start};
 pub use menu::{Answer, Before, Choice, Item, Menu, arrow};
+
+pub use backdrop::Backdrop;
 pub use parts::{button, ground, panel};
 pub use pictures::{Icon, PROGRAM, Picture, show_cover, show_face, show_icon, show_picture, show_sign};
 pub use plumora_link as link;

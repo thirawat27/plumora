@@ -1,19 +1,19 @@
 //! What a wallpaper is, and its pixels.
 
-use std::fs;
 use std::path::PathBuf;
 
 use alovira::Color;
-use plumora_look::{Picture, picture};
-use resvg::tiny_skia::{Pixmap, Transform};
-use resvg::usvg::{Options, Resolvers, Tree};
 
-use crate::sky;
+use crate::pictures::{Picture, cover, photo};
 
-const LIGHT: Picture = picture!("wallpaper", "plumora-light");
-const DARK: Picture = picture!("wallpaper", "plumora-dark");
-/// Nobody has a larger photo, but a film has the name of a picture sometimes.
-const LARGEST: u64 = 128 << 20;
+mod sky;
+
+pub use sky::NEXT;
+
+const LIGHT: Picture =
+    Picture { name: "plumora-light", svg: include_bytes!("../../../assets/wallpaper/plumora-light.svg") };
+const DARK: Picture =
+    Picture { name: "plumora-dark", svg: include_bytes!("../../../assets/wallpaper/plumora-dark.svg") };
 
 /// Red, green, blue and opacity, row by row.
 pub type Pixels = Vec<u8>;
@@ -71,35 +71,11 @@ pub fn ground(paper: &Paper, dark: bool) -> Color {
 /// As large as the screen. Nothing for a color, and for what is no picture.
 pub fn pixels(paper: &Paper, size: (u32, u32)) -> Option<Pixels> {
     match paper {
-        Paper::Own { dark } => draw(if *dark { DARK.svg } else { LIGHT.svg }, size),
-        Paper::Sky(part) => draw(sky::drawing(*part).as_bytes(), size),
+        Paper::Own { dark } => cover(if *dark { DARK.svg } else { LIGHT.svg }, size),
+        Paper::Sky(part) => cover(sky::drawing(*part).as_bytes(), size),
         Paper::Color(_) => None,
-        Paper::File(path) => {
-            let is_file = fs::metadata(path).is_ok_and(|it| it.is_file() && it.len() <= LARGEST);
-            let path = path.to_str().filter(|_| is_file)?;
-            let escaped = path.replace('&', "&amp;").replace('<', "&lt;").replace('"', "&quot;");
-            // As a part of a drawing it is cut to the screen, whatever kind of picture it is.
-            let (width, height) = size;
-            let around = format!(
-                "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'><image width='{width}' \
-                 height='{height}' preserveAspectRatio='xMidYMid slice' href=\"{escaped}\"/></svg>"
-            );
-            let is_seen = |pixels: &Pixels| pixels.iter().skip(3).step_by(4).any(|opacity| *opacity > 0);
-            draw(around.as_bytes(), size).filter(is_seen)
-        }
+        Paper::File(path) => photo(path, size),
     }
-}
-
-/// So large that nothing of the screen stays free, with its middle in the middle.
-fn draw(svg: &[u8], (width, height): (u32, u32)) -> Option<Pixels> {
-    let tree = Tree::from_data(svg, &Options::default(), &Resolvers::default()).ok()?;
-    let mut pixels = Pixmap::new(width, height)?;
-    let (width, height, own) = (width as f32, height as f32, tree.size());
-    let scale = (width / own.width()).max(height / own.height());
-    let away = |room: f32, long: f32| (room - long * scale) / 2.0;
-    let place = Transform::from_translate(away(width, own.width()), away(height, own.height()));
-    resvg::render(&tree, place.pre_scale(scale, scale), &mut pixels.as_mut());
-    Some(pixels.take_demultiplied())
 }
 
 #[cfg(test)]
@@ -142,6 +118,10 @@ mod tests {
             *pixel = if at % 400 < 200 { [255, 0, 0, 255] } else { [0, 0, 255, 255] };
         }
         photo.save_png(&file).unwrap();
+        let face = file.with_extension("");
+        std::fs::copy(&file, &face).unwrap();
+        assert!(pixels(&Paper::File(face.clone()), (50, 50)).is_some(), "its name says nothing");
+        std::fs::remove_file(face).unwrap();
         let seen = pixels(&Paper::File(file.clone()), (50, 50));
         std::fs::remove_file(&file).unwrap();
         let seen = seen.unwrap();

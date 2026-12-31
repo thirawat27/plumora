@@ -2,8 +2,6 @@
 
 mod desk;
 mod night;
-mod paper;
-mod sky;
 
 use std::process::ExitCode;
 

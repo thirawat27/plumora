@@ -8,7 +8,7 @@ use std::sync::Arc;
 use alovira::{Color, Id, ImageId, Rect, Ui, vec2};
 use plumora_link::Pixels;
 use resvg::tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
-use resvg::usvg::{Options, Resolvers, Tree};
+use resvg::usvg::{ImageHrefResolver, Options, Resolvers, Tree};
 
 /// A drawing of ours in SVG, and its name, which no other one has.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -132,7 +132,12 @@ pub fn show_icon(ui: &mut Ui, place: Rect, icon: &Icon) {
 
 /// The same with round corners, such as for the picture of a person. Whether it can be read.
 pub fn show_face(ui: &mut Ui, place: Rect, corners: f32, icon: &Icon) -> bool {
-    show_round(ui, place, corners, ("icon", icon), |size| pixels_of(icon, size))
+    // A photo is cut to it. The others are read as icons are, because that is as small as they are.
+    let own = |size| match icon {
+        Icon::File(path, _) => photo(path, (size, size)),
+        _ => None,
+    };
+    show_round(ui, place, corners, ("face", icon), |size| pixels_of(icon, size).or_else(|| own(size)))
 }
 
 fn show(ui: &mut Ui, place: Rect, name: impl std::hash::Hash, draw: impl Fn(u32) -> Option<Vec<u8>>) -> bool {
@@ -189,6 +194,35 @@ fn shrink(png: &[u8], size: u32) -> Option<Vec<u8>> {
     fit(Pixmap::decode_png(png).ok()?, size)
 }
 
+/// Nobody has a larger photo, but a film has the name of a picture sometimes.
+const LARGEST_PHOTO: u64 = 128 << 20;
+
+/// Cut to this size, whatever kind of picture it is. Its name does not count: the one of a person is called `.face`.
+pub(crate) fn photo(path: &Path, size: (u32, u32)) -> Option<Vec<u8>> {
+    // Another kind of file, such as a pipe, could never end.
+    path.metadata().ok().filter(|it| it.is_file() && it.len() <= LARGEST_PHOTO)?;
+    let bytes = Arc::new(std::fs::read(path).ok()?);
+    let look = ImageHrefResolver::default_data_resolver();
+    let resolvers = Resolvers {
+        image_href: ImageHrefResolver {
+            // With this word it looks what it is.
+            resolve_string: Box::new(move |_, options, resolvers| {
+                look("text/plain", bytes.clone(), options, resolvers)
+            }),
+            ..ImageHrefResolver::default()
+        },
+    };
+    // As a part of a drawing it is cut to it.
+    let (width, height) = size;
+    let around = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'><image width='{width}' \
+         height='{height}' preserveAspectRatio='xMidYMid slice' href='photo'/></svg>"
+    );
+    let is_seen = |pixels: &Vec<u8>| pixels.iter().skip(3).step_by(4).any(|opacity| *opacity > 0);
+    let tree = Tree::from_data(around.as_bytes(), &Options::default(), &resolvers).ok()?;
+    fill(&tree, size).filter(is_seen)
+}
+
 /// In the middle of a square.
 fn fit(mut picture: Pixmap, size: u32) -> Option<Vec<u8>> {
     // Going down in one step would leave most pixels out.
@@ -220,14 +254,18 @@ fn halved(picture: &Pixmap) -> Option<Pixmap> {
     Some(half)
 }
 
-fn cover(svg: &[u8], (width, height): (u32, u32)) -> Option<Vec<u8>> {
-    let tree = Tree::from_data(svg, &Options::default(), &Resolvers::default()).ok()?;
+/// So large that nothing of the place stays free, with its middle in the middle.
+pub(crate) fn cover(svg: &[u8], size: (u32, u32)) -> Option<Vec<u8>> {
+    fill(&Tree::from_data(svg, &Options::default(), &Resolvers::default()).ok()?, size)
+}
+
+fn fill(tree: &Tree, (width, height): (u32, u32)) -> Option<Vec<u8>> {
     let mut pixels = Pixmap::new(width, height)?;
     let (width, height, own) = (width as f32, height as f32, tree.size());
     let scale = (width / own.width()).max(height / own.height());
     let away = |room: f32, long: f32| (room - long * scale) / 2.0;
     let place = Transform::from_translate(away(width, own.width()), away(height, own.height()));
-    resvg::render(&tree, place.pre_scale(scale, scale), &mut pixels.as_mut());
+    resvg::render(tree, place.pre_scale(scale, scale), &mut pixels.as_mut());
     Some(pixels.take_demultiplied())
 }
 

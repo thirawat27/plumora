@@ -20,7 +20,7 @@ const HOURS: [(f32, [u32; 3]); 9] = [
 ];
 
 /// The sky stays the same within one.
-pub fn part_of_day((hour, minute): (i8, i8)) -> u32 {
+pub(super) fn part_of_day((hour, minute): (i8, i8)) -> u32 {
     let minutes = u32::from(hour.unsigned_abs()) * 60 + u32::from(minute.unsigned_abs());
     minutes.min(24 * 60 - 1) / MINUTES
 }
@@ -40,7 +40,7 @@ fn colors(hour: f32) -> [String; 3] {
 }
 
 /// In the night there are stars, and between six and six there is a sun.
-pub fn drawing(part: u32) -> String {
+pub(super) fn drawing(part: u32) -> String {
     let hour = (part * MINUTES) as f32 / 60.0;
     let [above, middle, below] = colors(hour);
     let night = if hour < 12.0 { (6.0 - hour) / 1.5 } else { (hour - 18.5) / 1.5 }.clamp(0.0, 1.0);
