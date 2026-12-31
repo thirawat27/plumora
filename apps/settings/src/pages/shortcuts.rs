@@ -5,7 +5,9 @@ use plumora_look::settings::{KEYS, Kind};
 use plumora_look::words::to_say;
 
 use crate::here::{Asked, Here};
-use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, is_usual, keys_of, shown, take_away, taken};
+use crate::keys::{
+    LET_GO, Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, is_usual, keys_of, shown, take_away, taken,
+};
 use crate::pages::hands;
 use crate::rows::{amount, card, one_of_said, row};
 
@@ -85,8 +87,10 @@ fn set(lines: &mut Lines, does: &str, keys: &str) {
     match WINDOWS.iter().chain(PLACES).chain(SYSTEM).find(|one| one.does == does) {
         Some(one) => give(lines, one, keys),
         None => {
-            lines.retain(|(known, is)| known != keys && is != does);
-            lines.push((keys.into(), does.into()));
+            let is_late = lines.iter().any(|(known, is)| is == does && known.ends_with(LET_GO));
+            let keys = if is_late { format!("{keys}{LET_GO}") } else { keys.into() };
+            lines.retain(|(known, is)| *known != keys && is != does);
+            lines.push((keys, does.into()));
         }
     }
 }
@@ -139,7 +143,8 @@ fn press(ui: &mut Ui, here: &mut Here, does: &str, now: Option<&str>) {
 }
 
 fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
-    let mut gone = None;
+    let (mut gone, mut turned) = (None, None);
+    let when = ["When pressed", "When let go"].map(|text| here.say(text));
     let is_own = |does: &str| does.starts_with(RUN) && !is_usual(does);
     let mine: Vec<_> = lines.iter().enumerate().filter(|(_, (_, does))| is_own(does)).collect();
     for (place, (keys, does)) in mine {
@@ -151,12 +156,19 @@ fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
                 if ui.icon_button(Icon::Trash).tooltip(ui, &tip).clicked {
                     gone = Some(place);
                 }
-                press(ui, here, does, Some(keys));
+                let mut is_late = usize::from(keys.ends_with(LET_GO));
+                if one_of_said(ui, &name, &mut is_late, &when) {
+                    turned = Some(place);
+                }
+                press(ui, here, does, Some(keys.trim_end_matches(LET_GO)));
             });
         });
     }
     if let Some(place) = gone {
         lines.remove(place);
+    }
+    if let Some((keys, _)) = turned.and_then(|place| lines.get_mut(place)) {
+        *keys = keys.strip_suffix(LET_GO).map_or_else(|| format!("{keys}{LET_GO}"), str::to_string);
     }
     let waits = here.computer.keys.clone().filter(|asked| lines.iter().all(|(_, does)| *does != asked.does));
     let new = |start: &str, but: Option<&str>| {

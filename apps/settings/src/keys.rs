@@ -6,6 +6,9 @@ use plumora_look::words::to_say;
 /// Lines for the window manager: keys, and what they do.
 pub type Lines = Vec<(String, String)>;
 
+/// Behind keys that do something when they go up.
+pub const LET_GO: &str = " release";
+
 pub struct Usual {
     /// Empty if there are none.
     pub keys: &'static str,
