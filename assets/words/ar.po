@@ -2065,3 +2065,6 @@ msgstr "لا يظهر إلا العاجل، ويُحفظ الباقي"
 
 msgid "Urgent ones stay until you close them"
 msgstr "يبقى العاجل حتى تغلقه"
+
+msgid "A program"
+msgstr "برنامج"

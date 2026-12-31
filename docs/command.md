@@ -30,8 +30,8 @@ plumora setting bar.all '[{ edge = "left", size = 72 }]'
 
 `plumora settings` opens the window with the settings, and `plumora settings sound` opens it at a page. If it is open already,
 it shows that page and comes to the front. The pages are `personalize`, `bar`, `windows`, `access`, `display`, `sound`,
-`mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `printers`, `power`, `programs`, `startup`, `people`, `privacy`, `time`, `language`, `storage`
-and `about`.
+`mouse`, `keyboard`, `shortcuts`, `network`, `bluetooth`, `printers`, `power`, `programs`, `startup`, `notices`, `people`,
+`privacy`, `time`, `language`, `storage` and `about`.
 
 ## Programs
 
@@ -43,6 +43,18 @@ plumora startup             # the programs that start with the login
 
 A key for a program, as the page "Shortcuts" makes it, uses the first one. `plumora startup run` starts the programs of the
 login once more. The session does that by itself.
+
+## Notifications
+
+```sh
+plumora notice "Ready" "The film is cut"    # shows one, such as at the end of a long script
+plumora notices                             # those that nobody has closed yet, the newest first
+plumora notices clear                       # closes them all
+plumora setting notices.quiet on            # nobody disturbs you
+```
+
+They are kept until you close them or log out, and never written to the disk. `plumora --json notices` has an object in each
+line, with `program`, `name`, `title`, `text`, `time` in seconds since 1970, and `urgent`.
 
 ## For scripts
 

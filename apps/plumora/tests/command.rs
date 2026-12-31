@@ -69,6 +69,7 @@ fn mistakes_are_told() {
     assert_eq!(home.run("setting look.light").0, 2);
     assert_eq!(home.run("dance").0, 2);
     assert_eq!(home.run("events").0, 1);
+    assert_eq!((home.run("notices").0, home.run("notice Hello").0, home.run("notice").0), (1, 1, 2));
     assert_eq!((home.run("trace").0, home.run("trace soon").0, home.run("trace 0").0), (1, 2, 2));
     assert_eq!(home.run("check"), (0, "everything counts".into()));
     fs::create_dir_all(home.0.join("plumora")).unwrap();

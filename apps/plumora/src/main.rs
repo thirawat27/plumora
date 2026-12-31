@@ -2,6 +2,7 @@
 
 mod events;
 mod failure;
+mod notices;
 mod programs;
 mod setting;
 mod trace;
@@ -24,6 +25,9 @@ plumora <command>
   program <name>           starts a program: the name of its .desktop file, or a word such as `browser`
   startup                  shows the programs that start with the login
   startup run              starts them, which the session does by itself
+  notice <title> [text]    shows a notification
+  notices                  shows those that nobody has closed yet, the newest first
+  notices clear            closes them all
   check                    looks for mistakes in the file with the settings
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
@@ -68,6 +72,10 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["program", name] => programs::start(name)?,
         ["startup"] => programs::startup_list(&mut out, json)?,
         ["startup", "run"] => programs::startup_run(),
+        ["notice", title] => notices::show(title, "")?,
+        ["notice", title, text] => notices::show(title, text)?,
+        ["notices"] => notices::list(&mut out, json)?,
+        ["notices", "clear"] => notices::clear()?,
         ["check"] => setting::check(&mut out)?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,

@@ -133,6 +133,12 @@ impl Notices {
                 continue;
             }
             let y = if is_above { at } else { at - card.high };
+            // On a low screen it waits until there is room. The first one is always there.
+            let is_beyond = if is_above { y + card.high > bottom } else { y < top };
+            if is_beyond && !shown.goes && !places.is_empty() {
+                shown.is_new = true;
+                continue;
+            }
             // The others move up as soon as one goes.
             if !shown.goes {
                 at = if is_above { y + card.high + GAP } else { y - GAP };
@@ -298,6 +304,19 @@ mod tests {
         assert_eq!(seen.draw(&mut notices, &mut desktop, Vec::new()).input, Some(Vec::new()));
         seen.rest(&mut notices, &mut desktop);
         assert!(notices.layer(&desktop).is_none());
+    }
+
+    #[test]
+    fn those_without_room_wait() {
+        let (mut notices, mut desktop, mut seen) = (Notices::default(), desktop("en_US.UTF-8"), seen());
+        let button = |number: u32| Button { name: number.to_string(), text: "Something".into() };
+        let high = |number| Notice { buttons: (0..4).map(button).collect(), ..notice(number) };
+        notices.hear(vec![high(1), high(2), high(3)], &mut desktop);
+        let there = seen.rest(&mut notices, &mut desktop).input.unwrap();
+        assert!(there.len() == 2 && there.iter().all(|area| area.y >= 10), "{there:?}");
+        notices.hear(vec![high(2), high(3)], &mut desktop);
+        let there = seen.rest(&mut notices, &mut desktop).input.unwrap();
+        assert_eq!((there.len(), there[0].y + there[0].height), (2, 600 - 76));
     }
 
     #[test]

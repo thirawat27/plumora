@@ -68,7 +68,11 @@ impl<'a> Card<'a> {
         let wide = WIDTH - 2.0 * PAD - FACE - SPACE;
         // Many programs call themselves by the name of their file.
         let known = desktop.programs.called(&notice.from.program).map(|program| program.name.as_str());
-        let name = layout(ui, known.unwrap_or(&notice.from.name), &NAME, Some(wide - CLOSE));
+        let name = match known.unwrap_or(&notice.from.name) {
+            "" => words.say("A program"),
+            name => name,
+        };
+        let name = layout(ui, name, &NAME, Some(wide - CLOSE));
         let title = layout(ui, &notice.title, &TITLE, Some(wide));
         let text = (!notice.text.is_empty()).then(|| layout(ui, &notice.text, &TEXT.max_lines(lines), Some(wide)));
         let mut buttons: Vec<(Does, &str)> = Vec::new();
@@ -83,8 +87,16 @@ impl<'a> Card<'a> {
         } else {
             buttons.extend(notice.buttons.iter().map(choice));
         }
-        let words = buttons.into_iter().map(|(does, text)| (does, layout(ui, text, &WORD, Some(WIDTH / 3.0 - 30.0))));
-        let words: Vec<_> = words.collect();
+        let count = buttons.len();
+        let word = |(number, (does, text)): (usize, (Does, &str))| {
+            // The last row can have fewer, and then each has more room.
+            let beside = (count - number / BESIDE * BESIDE).min(BESIDE);
+            let room = if replies { 0.4 * WIDTH } else { width_of(beside) } - 20.0;
+            // One that is read from the right would be as wide as its room.
+            let whole = layout(ui, text, &WORD, None);
+            (does, if whole.size.x > room { layout(ui, text, &WORD, Some(room)) } else { whole })
+        };
+        let words: Vec<_> = buttons.into_iter().enumerate().map(word).collect();
         let mut high = PAD + name.size.y + 2.0 + title.size.y;
         high += text.as_ref().map_or(0.0, |text| 3.0 + text.size.y);
         high += if notice.done.is_some() { 10.0 + BAR } else { 0.0 };
@@ -205,7 +217,7 @@ impl<'a> Card<'a> {
         }
         let mut does = None;
         for (row, words) in self.words.chunks(BESIDE).enumerate() {
-            let own = (wide - BETWEEN * (words.len() - 1) as f32) / words.len() as f32;
+            let own = width_of(words.len());
             for (column, (does_it, text)) in words.iter().enumerate() {
                 let from = PAD + column as f32 * (own + BETWEEN);
                 let y = first + row as f32 * (BUTTON + BETWEEN);
@@ -220,6 +232,11 @@ impl<'a> Card<'a> {
         }
         does
     }
+}
+
+/// Of each of so many buttons in a row.
+fn width_of(beside: usize) -> f32 {
+    (WIDTH - 2.0 * PAD - BETWEEN * (beside - 1) as f32) / beside as f32
 }
 
 fn choice(button: &Button) -> (Does, &str) {

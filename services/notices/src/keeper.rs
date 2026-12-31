@@ -16,7 +16,7 @@ use crate::events::Event;
 use crate::read::{Came, Stays};
 use crate::ways::Ways;
 
-/// Between two times that all is told: programs often send several at once.
+/// At least between two times that all is told: programs often send several at once.
 const TOGETHER: Duration = Duration::from_millis(30);
 /// How often it looks at the clock while there are hours to look for. The computer may have slept.
 const CLOCK: Duration = Duration::from_secs(60);
@@ -37,8 +37,9 @@ struct Keeper<'a> {
     /// Whether programs send them to us.
     is_ours: bool,
     has_hours: bool,
-    /// When to tell how it is.
+    /// When to tell how it is, and when that was done last.
     news: Option<Instant>,
+    told: Instant,
 }
 
 pub fn run(
@@ -58,7 +59,17 @@ pub fn run(
         if !is_ours {
             eprintln!("plumora-daemon: another program shows the notices. When it ends, Plumora does");
         }
-        let mut keeper = Keeper { connection, board: &mut board, ways, clock, tell, is_ours, has_hours, news: None };
+        let mut keeper = Keeper {
+            connection,
+            board: &mut board,
+            ways,
+            clock,
+            tell,
+            is_ours,
+            has_hours,
+            news: None,
+            told: Instant::now(),
+        };
         keeper.follow_ways();
         is_there.store(true, Ordering::Relaxed);
         keeper.follow(heard);
@@ -120,10 +131,11 @@ impl Keeper<'_> {
             }
         }
         if self.board.take_new() {
-            self.news.get_or_insert(now + TOGETHER);
+            // The first one at once: somebody may ask right after it.
+            self.news.get_or_insert(now.max(self.told + TOGETHER));
         }
         if self.news.is_some_and(|news| news <= now) {
-            self.news = None;
+            (self.news, self.told) = (None, now);
             tell_all(self.board, self.is_ours, self.tell);
         }
     }

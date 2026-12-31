@@ -2065,3 +2065,6 @@ msgstr "แสดงเฉพาะเรื่องด่วน ที่เ�
 
 msgid "Urgent ones stay until you close them"
 msgstr "เรื่องด่วนอยู่จนกว่าคุณจะปิด"
+
+msgid "A program"
+msgstr "โปรแกรมหนึ่ง"
