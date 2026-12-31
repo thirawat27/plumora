@@ -57,6 +57,10 @@ pub enum KeyEvent {
     },
 }
 
+/// Marks the answer after which a key may come again.
+#[derive(Debug)]
+pub(crate) struct KeyAgain;
+
 #[derive(Debug, Default)]
 pub(crate) struct Keyboard {
     device: Option<WlKeyboard>,
@@ -67,6 +71,8 @@ pub(crate) struct Keyboard {
     pace: Option<(Duration, Duration)>,
     /// The key that is held, and when it comes again.
     held: Option<(u32, Instant)>,
+    /// The window manager was asked for the rest of its news, before the key comes again.
+    is_asked: bool,
 }
 
 struct Layout {
@@ -150,10 +156,20 @@ impl Keyboard {
 
     /// When the key that is held comes again.
     pub(crate) fn due(&self) -> Option<Instant> {
-        self.on.and(self.held).map(|(_, due)| due)
+        self.on.and(self.held).filter(|_| !self.is_asked).map(|(_, due)| due)
     }
 
+    /// Whether the window manager is to be asked now. Somebody may have let go of the key long ago, and only the news of
+    /// it still waits because a picture took its time.
+    pub(crate) fn asks(&mut self, now: Instant) -> bool {
+        let asks = self.due().is_some_and(|due| due <= now);
+        self.is_asked |= asks;
+        asks
+    }
+
+    /// After the answer to that.
     pub(crate) fn again(&mut self, now: Instant) -> Option<(LayerId, KeyEvent)> {
+        self.is_asked = false;
         let (key, _) = self.held.filter(|(_, due)| *due <= now)?;
         // What was missed while the program was busy does not come all at once.
         self.held = self.pace.map(|(_, step)| (key, now + step));
@@ -230,7 +246,8 @@ fn key_of(sign: Keysym) -> Option<Key> {
 mod tests {
     use xkbcommon::xkb::{self, Keymap};
 
-    use super::{Held, Key, KeyEvent, Layout};
+    use super::{Duration, Held, Instant, Key, KeyEvent, KeyState, Keyboard, Layout, WEnum, wl_keyboard};
+    use crate::layer::LayerId;
 
     /// The layout as the window manager gives it.
     fn layout(name: &str) -> Layout {
@@ -261,6 +278,24 @@ mod tests {
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), None));
         both.now.update_mask(0, 0, 0, 0, 0, 1);
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('ฟ')), Some('ฟ')));
+    }
+
+    #[test]
+    fn a_key_that_was_let_go_meanwhile_does_not_come_again() {
+        let key = |state| wl_keyboard::Event::Key { serial: 0, time: 0, key: KEYS[2], state: WEnum::Value(state) };
+        let pace = Some((Duration::ZERO, Duration::from_secs(60)));
+        let mut keyboard =
+            Keyboard { on: Some(LayerId::default()), layout: Some(layout("us")), pace, ..Keyboard::default() };
+        keyboard.told(key(KeyState::Pressed), |_| None);
+        let now = Instant::now();
+        assert!(keyboard.asks(now) && !keyboard.asks(now) && keyboard.due().is_none());
+        assert!(keyboard.again(now).is_some(), "it is still held");
+        assert!(keyboard.due().is_some() && !keyboard.asks(now), "not before its time");
+        let later = now + Duration::from_secs(61);
+        assert!(keyboard.asks(later));
+        // The news of it comes before the answer.
+        keyboard.told(key(KeyState::Released), |_| None);
+        assert!(keyboard.again(later).is_none() && keyboard.due().is_none());
     }
 
     #[test]

@@ -9,6 +9,7 @@ use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_man
 use wayland_protocols::wp::viewporter::client::wp_viewporter::WpViewporter;
 use wayland_protocols::xdg::decoration::zv1::client::zxdg_decoration_manager_v1::ZxdgDecorationManagerV1;
 use wayland_protocols::xdg::shell::client::xdg_wm_base::XdgWmBase;
+use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_manager_v1::ZxdgOutputManagerV1;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLayerShellV1;
 
 use crate::error::Error;
@@ -21,6 +22,8 @@ pub(crate) struct Globals {
     pub(crate) scales: WpFractionalScaleManagerV1,
     /// For popups and windows.
     pub(crate) shell: Option<XdgWmBase>,
+    /// Knows how large the screens are in points.
+    pub(crate) sizes: Option<ZxdgOutputManagerV1>,
     /// They draw the title of a window.
     pub(crate) frames: Option<ZxdgDecorationManagerV1>,
     pub(crate) effects: Option<ExtBackgroundEffectManagerV1>,
@@ -36,6 +39,7 @@ impl Globals {
             + Dispatch<WpFractionalScaleManagerV1, ()>
             + Dispatch<XdgWmBase, ()>
             + Dispatch<ZxdgDecorationManagerV1, ()>
+            + Dispatch<ZxdgOutputManagerV1, ()>
             + Dispatch<ExtBackgroundEffectManagerV1, ()>
             + Dispatch<WpCursorShapeManagerV1, ()>
             + 'static,
@@ -50,6 +54,7 @@ impl Globals {
             scales: needed(list.bind(handle, 1..=1, ()))?,
             shell: list.bind(handle, 1..=6, ()).ok(),
             frames: list.bind(handle, 1..=1, ()).ok(),
+            sizes: list.bind(handle, 2..=3, ()).ok(),
             effects: list.bind(handle, 1..=1, ()).ok(),
             shapes: list.bind(handle, 1..=1, ()).ok(),
         })

@@ -12,7 +12,7 @@ use wayland_client::{Connection, EventQueue, Proxy};
 use crate::captures::{Captures, WindowPicture};
 use crate::error::Error;
 use crate::globals::Globals;
-use crate::keyboard::Keyboard;
+use crate::keyboard::{KeyAgain, Keyboard};
 use crate::layer::{Layer, LayerId, Layers, Look};
 use crate::own::{self, OwnWindow};
 use crate::pointer::{Pointer, Shape};
@@ -60,7 +60,8 @@ impl Client {
         };
         for global in list.contents().clone_list() {
             if global.interface == WlOutput::interface().name {
-                state.screens.add(list.registry(), global.name, &handle);
+                let sizes = state.globals.sizes.as_ref();
+                state.screens.add(list.registry(), global.name, sizes, &handle);
             }
         }
         // Without one there is nothing to point with, and no keyboard.
@@ -191,10 +192,10 @@ impl Client {
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
         let until = until.into_iter().chain(self.state.keyboard.due()).min();
-        let mut events =
-            wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
-        let again = self.state.keyboard.again(Instant::now());
-        events.extend(again.map(|(id, told)| Event::Key(self.state.layers.keys_for(id), told)));
+        let events = wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)?;
+        if self.state.keyboard.asks(Instant::now()) {
+            self.connection.display().sync(&self.queue.handle(), KeyAgain);
+        }
         Ok(events)
     }
 }

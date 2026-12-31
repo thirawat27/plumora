@@ -8,7 +8,7 @@ use alovira::input::Event as Input;
 use alovira::{Cursor, Rect, Ui};
 use plumora_link::{Frame, State, Topic};
 use plumora_settings::{BLUR, DARK};
-use plumora_surface::{Area, Client, Event, Layer, LayerId, Look, OwnWindow, Shape, Side};
+use plumora_surface::{Area, Client, Event, Layer, LayerId, Look, OwnWindow, Screen, Shape, Side};
 
 use crate::desktop::Desktop;
 use crate::graphics::{Graphics, View};
@@ -118,7 +118,8 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
     }
     stage.desktop.screens = client.screens();
     stage.follow(&mut client, program);
-    if let Some(window) = program.window(&stage.desktop) {
+    if let Some(mut window) = program.window(&stage.desktop) {
+        window.size = fitting(&window, &stage.desktop.screens);
         let id = client.open_window(&window).ok_or("the window manager has no windows")?;
         stage.all.push(Shown::new(Of::Window(window), id));
     }
@@ -140,6 +141,17 @@ pub fn run(program: &mut impl Program) -> Result<(), String> {
         stage.hear(&mut client, program);
     }
     Ok(())
+}
+
+/// Nobody knows on which screen it opens, so it has to fit on the smallest one, with its title and beside a bar.
+fn fitting(window: &OwnWindow, screens: &[Screen]) -> (u32, u32) {
+    const BESIDE: (u32, u32) = (24, 130);
+    let (mut size, least) = (window.size, window.least);
+    for (wide, high) in screens.iter().filter_map(|screen| screen.size) {
+        size.0 = size.0.min(wide.saturating_sub(BESIDE.0)).max(least.0);
+        size.1 = size.1.min(high.saturating_sub(BESIDE.1)).max(least.1);
+    }
+    size
 }
 
 struct Stage {
@@ -444,5 +456,24 @@ fn shape_of(cursor: Cursor) -> Shape {
         Cursor::Text => Shape::Text,
         Cursor::Grab => Shape::Grab,
         _ => Shape::Arrow,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use plumora_surface::{OwnWindow, Screen, ScreenId};
+
+    use super::fitting;
+
+    #[test]
+    fn a_window_fits_on_the_smallest_screen() {
+        let window = OwnWindow { program: "one", title: String::new(), size: (920, 560), least: (560, 360) };
+        let screen = |size| Screen { id: ScreenId::default(), name: "DP-1".into(), size };
+        let of =
+            |sizes: &[Option<(u32, u32)>]| fitting(&window, &sizes.iter().copied().map(screen).collect::<Vec<_>>());
+        assert_eq!(of(&[None]), (920, 560));
+        assert_eq!(of(&[Some((1920, 1080))]), (920, 560));
+        assert_eq!(of(&[Some((1920, 1080)), Some((800, 600))]), (776, 470));
+        assert_eq!(of(&[Some((320, 240))]), (560, 360));
     }
 }

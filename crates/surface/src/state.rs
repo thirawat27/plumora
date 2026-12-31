@@ -28,12 +28,14 @@ use wayland_protocols::xdg::shell::client::xdg_positioner::XdgPositioner;
 use wayland_protocols::xdg::shell::client::xdg_surface::{self, XdgSurface};
 use wayland_protocols::xdg::shell::client::xdg_toplevel::{self, XdgToplevel};
 use wayland_protocols::xdg::shell::client::xdg_wm_base::{self, XdgWmBase};
+use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_manager_v1::ZxdgOutputManagerV1;
+use wayland_protocols::xdg::xdg_output::zv1::client::zxdg_output_v1::{self, ZxdgOutputV1};
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_shell_v1::ZwlrLayerShellV1;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::{self, ZwlrLayerSurfaceV1};
 
 use crate::captures::Captures;
 use crate::globals::Globals;
-use crate::keyboard::{KeyEvent, Keyboard};
+use crate::keyboard::{KeyAgain, KeyEvent, Keyboard};
 use crate::layer::{LayerId, Layers};
 use crate::pointer::{Pointer, PointerEvent};
 use crate::screens::{ScreenId, Screens};
@@ -88,7 +90,7 @@ impl Dispatch<WlRegistry, GlobalListContents> for State {
     ) {
         match event {
             wl_registry::Event::Global { name, interface, .. } if interface == WlOutput::interface().name => {
-                state.screens.add(registry, name, handle);
+                state.screens.add(registry, name, state.globals.sizes.as_ref(), handle);
             }
             wl_registry::Event::GlobalRemove { name } if state.screens.remove(name) => {
                 state.events.push(Event::Screens);
@@ -109,6 +111,23 @@ impl Dispatch<WlOutput, ScreenId> for State {
     ) {
         if let wl_output::Event::Name { name } = event {
             state.screens.set_name(*id, name);
+            state.events.push(Event::Screens);
+        }
+    }
+}
+
+impl Dispatch<ZxdgOutputV1, ScreenId> for State {
+    fn event(
+        state: &mut Self,
+        _: &ZxdgOutputV1,
+        event: zxdg_output_v1::Event,
+        id: &ScreenId,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let zxdg_output_v1::Event::LogicalSize { width, height } = event
+            && state.screens.set_size(*id, (width.max(0).unsigned_abs(), height.max(0).unsigned_abs()))
+        {
             state.events.push(Event::Screens);
         }
     }
@@ -222,6 +241,23 @@ impl Dispatch<WpFractionalScaleV1, LayerId> for State {
     }
 }
 
+impl Dispatch<WlCallback, KeyAgain> for State {
+    fn event(
+        state: &mut Self,
+        _: &WlCallback,
+        event: wl_callback::Event,
+        _: &KeyAgain,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+    ) {
+        if let wl_callback::Event::Done { .. } = event
+            && let Some((id, told)) = state.keyboard.again(std::time::Instant::now())
+        {
+            state.events.push(Event::Key(state.layers.keys_for(id), told));
+        }
+    }
+}
+
 impl Dispatch<WlCallback, LayerId> for State {
     fn event(
         state: &mut Self,
@@ -306,6 +342,7 @@ impl Dispatch<ExtBackgroundEffectManagerV1, ()> for State {
 
 delegate_noop!(State: WlCompositor);
 delegate_noop!(State: WlRegion);
+delegate_noop!(State: ignore ZxdgOutputManagerV1);
 delegate_noop!(State: XdgPositioner);
 delegate_noop!(State: ZxdgDecorationManagerV1);
 delegate_noop!(State: ignore ZxdgToplevelDecorationV1);

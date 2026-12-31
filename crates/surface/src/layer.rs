@@ -22,7 +22,7 @@ use crate::globals::Globals;
 use crate::screens::ScreenId;
 use crate::target::{Objects, Role, Target};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct LayerId(u32);
 
 /// What a layer is in front of.

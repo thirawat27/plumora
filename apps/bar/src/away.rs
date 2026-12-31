@@ -55,7 +55,7 @@ mod tests {
 
     #[test]
     fn a_window_that_fills_the_screen_sends_a_bar_away() {
-        let screen = Screen { id: ScreenId::default(), name: "DP-1".into() };
+        let screen = Screen { id: ScreenId::default(), name: "DP-1".into(), size: None };
         let small = Window { everywhere: true, screen: "DP-1".into(), ..Window::default() };
         let full = Window { filled: true, ..small.clone() };
         let goes = |windows: &[Window]| goes(Bar::default().hides, &screen, windows, &[]);
