@@ -41,7 +41,7 @@ impl Keeper {
         match act {
             Act::Set { name, word } => settings.set_typed(&name, &word)?,
             Act::Forget { name } => settings.forget(&name),
-            Act::Sign { .. } | Act::Power(_) | Act::Sound(_) | Act::Network(_) | Act::Screen(_) => {
+            _ => {
                 return Err("that is no setting".into());
             }
         }

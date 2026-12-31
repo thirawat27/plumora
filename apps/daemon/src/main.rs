@@ -10,7 +10,7 @@ use std::{io, thread};
 
 use hub::Hub;
 use keeper::Keeper;
-use plumora_link::Act;
+use plumora_link::{Act, State};
 use plumora_network::Network;
 use plumora_power::Power;
 use plumora_screen::Screen;
@@ -51,6 +51,7 @@ fn run() -> Result<(), String> {
     let sound = Sound::start(None, tell());
     let network = Network::start(None, tell());
     let screen = Screen::start(Default::default(), tell());
+    let frames = Arc::clone(&hub);
     let act = move |act| match act {
         Act::Set { .. } | Act::Forget { .. } => keeper.act(act),
         Act::Sign { number, does } => signs.act(number, does),
@@ -58,6 +59,10 @@ fn run() -> Result<(), String> {
         Act::Sound(does) => sound.act(does),
         Act::Network(does) => network.act(does),
         Act::Screen(light) => screen.act(light),
+        Act::Frame(frame) => {
+            frames.pass(&State::Frame(frame));
+            Ok(())
+        }
     };
     hub.serve(&listener, act).map_err(|error| error.to_string())
 }

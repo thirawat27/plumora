@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 use std::io::{self, Write};
 use std::os::unix::net::UnixStream;
 use std::path::Path;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use crate::message::{Act, Ask, State, Told, Topic, VERSION};
 use crate::wire::{Lines, line};
@@ -53,6 +53,25 @@ impl Talk {
         loop {
             if let Told::State(state) = self.hear()? {
                 return Ok(state);
+            }
+        }
+    }
+
+    /// The same, but nothing when nothing has changed until `end`.
+    pub fn state_until(&mut self, end: Instant) -> io::Result<Option<State>> {
+        loop {
+            if self.heard.is_empty() {
+                let rest = end.saturating_duration_since(Instant::now());
+                if rest.is_zero() {
+                    return Ok(None);
+                }
+                self.socket.set_read_timeout(Some(rest))?;
+            }
+            match self.hear() {
+                Ok(Told::State(state)) => return Ok(Some(state)),
+                Ok(_) => {}
+                Err(error) if matches!(error.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => {}
+                Err(error) => return Err(error),
             }
         }
     }

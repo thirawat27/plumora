@@ -7,6 +7,7 @@ mod title;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
+use plumora_look::link::Frame;
 use plumora_look::settings::DARK;
 use plumora_look::surface::{FrameEvent, Frames};
 use plumora_look::{Canvas, Desktop, theme};
@@ -38,7 +39,12 @@ fn run() -> Result<(), String> {
     loop {
         let now = Instant::now();
         for shown in &mut all {
-            shown.draw(&mut frames, &mut canvas, &desktop.programs, dark, now)?;
+            let begin = desktop.is_traced().then(Instant::now);
+            let is_new = shown.draw(&mut frames, &mut canvas, &desktop.programs, dark, now)?;
+            if let Some(begin) = begin.filter(|_| is_new) {
+                let (waited, drawn) = (Frame::micros(begin - now), Frame::micros(begin.elapsed()));
+                desktop.trace(Frame { part: "title".into(), waited, drawn, ..Frame::default() });
+            }
         }
         let due = all.iter().any(Shown::is_moving).then(|| now + PICTURE);
         let due = due.into_iter().chain(desktop.due()).min();

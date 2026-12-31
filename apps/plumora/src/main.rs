@@ -3,6 +3,7 @@
 mod events;
 mod failure;
 mod setting;
+mod trace;
 
 use std::io::{self, Write};
 use std::process::ExitCode;
@@ -17,6 +18,7 @@ plumora <command>
   setting <name> <value>   changes it, and the desktop follows at once. `usual` sets it back
   check                    looks for mistakes in the file with the settings
   events                   says what changes, as long as it runs
+  trace [seconds]          looks whether the desktop draws in time, and what takes the longest
 
   --json      in front of a command: shows it for a program. `events` always does
   --help      shows this
@@ -48,6 +50,8 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["setting", name, value] => setting::change(name, value)?,
         ["check"] => setting::check(&mut out)?,
         ["events"] => events::show(&mut out)?,
+        ["trace"] => trace::show(&mut out, trace::USUAL, json)?,
+        ["trace", seconds] => trace::show(&mut out, seconds, json)?,
         [word, ..] => {
             return Err(Failure::Asked(format!("cannot do `{word}` like that: `plumora --help` shows what it can do")));
         }

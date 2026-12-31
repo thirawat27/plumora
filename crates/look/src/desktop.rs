@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Follower, State, Topic};
+use plumora_link::{Act, Follower, Frame, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{ICONS, Settings};
 use plumora_surface::{Client, Screen, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
@@ -23,6 +23,7 @@ pub struct Desktop {
     pub windows: Vec<Window>,
     pub spaces: Vec<Space>,
     wishes: Vec<Asked>,
+    is_traced: bool,
     /// The windows that somebody sees small now, with the size in pixels.
     watched: Vec<(WindowId, (u32, u32))>,
     is_other_watched: bool,
@@ -52,7 +53,7 @@ impl Desktop {
     /// told them.
     pub fn new(topics: &[Topic]) -> Self {
         let settings = Settings::place().and_then(|place| Settings::load(&place).map_err(|error| error.to_string()));
-        let mut all = vec![Topic::Settings];
+        let mut all = vec![Topic::Settings, Topic::Traced];
         all.extend(topics);
         let told = |error: String| eprintln!("plumora: {error}");
         let settings = settings.map_err(told).unwrap_or_default();
@@ -66,6 +67,7 @@ impl Desktop {
             windows: Vec::new(),
             spaces: Vec::new(),
             wishes: Vec::new(),
+            is_traced: false,
             watched: Vec::new(),
             is_other_watched: false,
             pictures: HashMap::new(),
@@ -87,7 +89,15 @@ impl Desktop {
     /// What has changed since the last time, and whether something is to be drawn again. The settings and the programs are
     /// already in their place.
     pub fn take(&mut self) -> (Vec<State>, bool) {
-        let states = self.follower.as_mut().map(Follower::take).unwrap_or_default();
+        let mut states = self.follower.as_mut().map(Follower::take).unwrap_or_default();
+        // Nothing looks different after it.
+        states.retain(|state| match state {
+            State::Traced(is) => {
+                self.is_traced = *is;
+                false
+            }
+            _ => true,
+        });
         for state in &states {
             if let State::Settings(text) = state {
                 self.settings = Settings::read(text);
@@ -143,6 +153,18 @@ impl Desktop {
                 Asked::Space(space) => client.go_to(space),
             }
         }
+    }
+
+    /// Whether somebody wants to know how long each picture takes.
+    pub fn is_traced(&self) -> bool {
+        self.is_traced
+    }
+
+    /// Tells them about one. The name of the program is not needed.
+    pub fn trace(&mut self, frame: Frame) {
+        let own = std::env::args().next().unwrap_or_default();
+        let program = own.rsplit('/').next().unwrap_or_default().to_string();
+        self.act(Act::Frame(Frame { program, ..frame }));
     }
 
     /// Says whether there is a daemon that hears it.

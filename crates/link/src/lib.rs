@@ -8,6 +8,7 @@ mod power;
 mod signs;
 mod sound;
 mod talk;
+mod trace;
 mod wire;
 
 pub use follower::Follower;
@@ -20,4 +21,5 @@ pub use power::{Battery, Flow, Kind, Light, Plan, Power, PowerAct, Thing};
 pub use signs::{Badge, Drawn, Line, Mark, Pixels, Sign, SignAct, SignMenu};
 pub use sound::{Device, Level, Player, Sound, SoundAct, Source};
 pub use talk::Talk;
+pub use trace::Frame;
 pub use wire::{Lines, line};

@@ -1,0 +1,67 @@
+# The command `plumora`
+
+For the terminal, for scripts and for keys. `plumora --help` lists what it can do.
+
+## Settings
+
+```sh
+plumora setting                     # all of them, and what they can be
+plumora setting look.dark           # only this one
+plumora setting look.dark on        # changes it at once
+plumora setting look.dark usual     # sets it back
+plumora check                       # looks for mistakes in the file
+```
+
+`on`, `yes` and `true` are the same, and so are `off`, `no` and `false`. A list of names has commas between them:
+
+```sh
+plumora setting bar.programs files,firefox,terminal
+```
+
+Bars are written as in the file. The quotes keep the shell away from them:
+
+```sh
+plumora setting bar.all '[{ edge = "left", size = 72 }]'
+```
+
+[All settings](settings.md) are described on a page of their own.
+
+## For scripts
+
+`--json` in front of a command shows the same for a program:
+
+```sh
+plumora --json setting look.dark    # true or false
+plumora --json setting              # an object with all of them
+```
+
+`plumora events` runs until you stop it, and writes a line for each setting that changes:
+
+```sh
+plumora events | while read -r line; do echo "$line"; done
+```
+
+```json
+{"event":"setting","name":"look.dark","value":true}
+```
+
+The command ends with 0 when all went well, with 1 when something failed, and with 2 when it was not asked properly.
+
+## When something is slow
+
+`plumora trace` looks for five seconds how long the desktop takes to draw, or for as many seconds as you say. Move something in
+that time: a desktop that rests draws nothing.
+
+```sh
+plumora trace 10
+```
+
+It has a line for each part that was drawn: how many pictures there were, how many were late for a screen with 60 pictures in a
+second, and how long the usual and the slowest one took. The last line says what the slowest one lost its time with:
+
+- `waited`: the same program drew something else first.
+- `laid`: deciding what is where.
+- `drawn`: everything else, such as handing it to the graphics card.
+
+`plumora --json trace` writes a line for each picture as it is drawn, with the times in microseconds. Its `seen` is how long it
+then took until the window manager asked for the next picture. Nothing is measured while nobody asks.

@@ -25,7 +25,7 @@ impl Shown {
         self.title.as_ref().is_some_and(|title| title.lights != title::lights(title.pointed))
     }
 
-    /// Draws it when it does not look like that any more.
+    /// Draws it when it does not look like that any more, and says whether it did.
     pub fn draw(
         &mut self,
         frames: &mut Frames,
@@ -33,8 +33,8 @@ impl Shown {
         programs: &Programs,
         dark: bool,
         now: Instant,
-    ) -> Result<(), String> {
-        let Some(frame) = frames.frame(self.id) else { return Ok(()) };
+    ) -> Result<bool, String> {
+        let Some(frame) = frames.frame(self.id) else { return Ok(false) };
         let since = now.duration_since(self.lit_at).as_secs_f32();
         self.lit_at = now;
         // After a rest it begins to move now, and not when it stopped.
@@ -66,7 +66,7 @@ impl Shown {
             lights: self.lights,
         };
         if self.title.as_ref() == Some(&title) {
-            return Ok(());
+            return Ok(false);
         }
         let size = (title.left() + title.name_width + RIGHT, title::HEIGHT);
         let image = canvas.draw(size, title.scale, |ui| title.show(ui)).ok_or("the graphics card has failed")?;
@@ -81,7 +81,7 @@ impl Shown {
         };
         frames.show(self.id, &picture).map_err(|error| error.to_string())?;
         self.title = Some(title);
-        Ok(())
+        Ok(true)
     }
 }
 

@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use alovira::context::Repaint;
 use alovira::input::{self, Event as Input, Modifiers};
 use alovira::{Cursor, Rect, Ui, vec2};
-use plumora_link::{State, Topic};
+use plumora_link::{Frame, State, Topic};
 use plumora_settings::{BLUR, DARK};
 use plumora_surface::{
     Area, Button, Client, Event, Held, Key, KeyEvent, Layer, LayerId, Look, PointerEvent, Shape, Side,
@@ -86,6 +86,8 @@ struct Shown {
     waits: bool,
     /// When it has to be drawn again although nothing happens.
     due: Option<Instant>,
+    /// How long the last picture took, and when it was sent. Only while somebody wants to know.
+    traced: Option<(Frame, Instant)>,
 }
 
 /// Runs until the window manager ends.
@@ -232,6 +234,9 @@ impl Stage {
             Event::Frame(id) => {
                 if let Some(place) = of(id, &mut self.all) {
                     self.all[place].waits = false;
+                    if let Some((frame, sent)) = self.all[place].traced.take() {
+                        self.desktop.trace(Frame { seen: Frame::micros(sent.elapsed()), ..frame });
+                    }
                 }
             }
             Event::Key(id, told) => {
@@ -277,8 +282,10 @@ impl Stage {
     fn draw(&mut self, client: &mut Client, program: &mut impl Program) -> Result<(), String> {
         let blurs = client.can_blur() && self.desktop.settings.get(&BLUR);
         let theme = theme(self.desktop.settings.get(&DARK), blurs);
+        let start = self.desktop.is_traced().then(Instant::now);
         for shown in self.all.iter_mut().filter(|shown| shown.stale && !shown.waits) {
             let Some((size, scale)) = client.size(shown.id) else { continue };
+            let begin = start.map(|start| (start, Instant::now()));
             let pixels = |points: u32| ((points as f32 * scale).round() as u32).max(1);
             let pixels = (pixels(size.0), pixels(size.1));
             let zoom = shown.zoom(program, &self.desktop);
@@ -293,14 +300,16 @@ impl Stage {
                     none.insert(self.graphics.view(target, pixels, theme.clone())?)
                 }
             };
-            let look = Cell::new(Look::default());
+            let (look, laid) = (Cell::new(Look::default()), Cell::new(Duration::ZERO));
             let painted = view.draw(
                 scale * zoom,
                 |ui| {
+                    let begin = begin.map(|_| Instant::now());
                     look.set(match &shown.of {
                         Of::Layer(layer) => program.draw(layer, ui, &mut self.desktop),
                         Of::Popup(_) => program.draw_popup(ui, &mut self.desktop),
                     });
+                    laid.set(laid.get() + begin.map(|begin| begin.elapsed()).unwrap_or_default());
                 },
                 || {
                     client.set_look(shown.id, enlarged(look.take(), zoom, blurs));
@@ -312,6 +321,17 @@ impl Stage {
                 shown.stale = false;
                 continue;
             };
+            shown.traced = begin.map(|(start, begin)| {
+                let (now, laid) = (Instant::now(), laid.get());
+                let frame = Frame {
+                    part: shown.name().into(),
+                    waited: Frame::micros(begin - start),
+                    laid: Frame::micros(laid),
+                    drawn: Frame::micros((now - begin).saturating_sub(laid)),
+                    ..Frame::default()
+                };
+                (frame, now)
+            });
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
             (shown.stale, shown.due) = match painted.repaint {
@@ -326,7 +346,14 @@ impl Stage {
 
 impl Shown {
     fn new(of: Of, id: LayerId) -> Self {
-        Self { of, id, view: None, stale: false, waits: false, due: None }
+        Self { of, id, view: None, stale: false, waits: false, due: None, traced: None }
+    }
+
+    fn name(&self) -> &'static str {
+        match &self.of {
+            Of::Layer(layer) => layer.name,
+            Of::Popup(_) => "popup",
+        }
     }
 
     fn zoom(&self, program: &impl Program, desktop: &Desktop) -> f32 {

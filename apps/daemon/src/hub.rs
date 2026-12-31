@@ -56,6 +56,13 @@ impl Hub {
         inside.listeners.values().filter(|it| it.topics.contains(&topic)).for_each(|it| it.tell(&text));
     }
 
+    /// Tells those who follow, and forgets it.
+    pub fn pass(&self, state: &State) {
+        let (inside, topic) = (self.inside(), state.topic());
+        let text: Arc<str> = line(&Told::State(state.clone())).into();
+        inside.listeners.values().filter(|it| it.topics.contains(&topic)).for_each(|it| it.tell(&text));
+    }
+
     /// Runs as long as the daemon.
     pub fn serve(
         self: &Arc<Self>,
@@ -95,6 +102,7 @@ impl Hub {
         };
         let ended = self.listen(own, socket, act);
         self.inside().listeners.remove(&own);
+        self.look_for_tracers();
         ended
     }
 
@@ -110,7 +118,10 @@ impl Hub {
                             return socket.shutdown(Shutdown::Read);
                         }
                     }
-                    Ask::Follow(topics) => self.follow(own, topics),
+                    Ask::Follow(topics) => {
+                        self.follow(own, topics);
+                        self.look_for_tracers();
+                    }
                     Ask::Act(number, what) => self.answer(own, &Told::Answer(number, act(what))),
                 }
             }
@@ -131,6 +142,12 @@ impl Hub {
             listener.tell(&line(&Told::State(state.clone())).into());
         }
         listener.topics = topics;
+    }
+
+    /// The programs measure their pictures only while somebody follows them.
+    fn look_for_tracers(&self) {
+        let is_traced = self.inside().listeners.values().any(|it| it.topics.contains(&Topic::Frames));
+        self.tell(State::Traced(is_traced));
     }
 }
 

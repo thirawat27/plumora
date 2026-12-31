@@ -7,6 +7,7 @@ use crate::network::{Network, NetworkAct};
 use crate::power::{Light, Power, PowerAct};
 use crate::signs::{Badge, Sign, SignAct, SignMenu};
 use crate::sound::{Sound, SoundAct};
+use crate::trace::Frame;
 
 pub const VERSION: u32 = 2;
 
@@ -45,6 +46,8 @@ pub enum Act {
     Network(NetworkAct),
     /// The screen of the computer itself, so bright.
     Screen(u32),
+    /// Tells whoever follows the frames about this one.
+    Frame(Frame),
 }
 
 /// From the daemon.
@@ -68,6 +71,9 @@ pub enum Topic {
     Sound,
     Network,
     Screen,
+    /// Whether anybody follows the frames.
+    Traced,
+    Frames,
 }
 
 /// How something is, always all of it.
@@ -86,6 +92,9 @@ pub enum State {
     Network(Network),
     /// Nothing for a computer without a screen of its own.
     Screen(Option<Light>),
+    Traced(bool),
+    /// Only this one: nobody keeps those before.
+    Frame(Frame),
 }
 
 impl State {
@@ -99,6 +108,8 @@ impl State {
             Self::Sound(_) => Topic::Sound,
             Self::Network(_) => Topic::Network,
             Self::Screen(_) => Topic::Screen,
+            Self::Traced(_) => Topic::Traced,
+            Self::Frame(_) => Topic::Frames,
         }
     }
 }

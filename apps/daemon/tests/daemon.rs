@@ -8,7 +8,7 @@ use std::process::{Child, Command, Stdio};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use plumora_link::{Act, Ask, Follower, State, Talk, Topic, VERSION, line};
+use plumora_link::{Act, Ask, Follower, Frame, State, Talk, Topic, VERSION, line};
 
 struct Daemon {
     folder: PathBuf,
@@ -103,6 +103,26 @@ fn a_file_that_somebody_writes_counts_at_once() {
     fs::write(&new, "[look]\ndark = false\n").unwrap();
     fs::rename(new, daemon.file()).unwrap();
     assert_eq!(talk.state().unwrap(), dark(false));
+}
+
+#[test]
+fn pictures_are_measured_only_while_somebody_wants_to_know() {
+    let daemon = Daemon::start("trace");
+    let mut bar = Talk::begin(&daemon.socket()).unwrap();
+    bar.follow(&[Topic::Traced]).unwrap();
+    assert_eq!(bar.state().unwrap(), State::Traced(false));
+    let mut tracer = Talk::begin(&daemon.socket()).unwrap();
+    tracer.follow(&[Topic::Frames]).unwrap();
+    assert_eq!(bar.state().unwrap(), State::Traced(true));
+    let frame = Frame { program: "bar".into(), drawn: 7, ..Frame::default() };
+    let mut other = Talk::begin(&daemon.socket()).unwrap();
+    // The same one twice is two pictures.
+    (0..2).for_each(|_| other.act(Act::Frame(frame.clone())).unwrap());
+    let end = Instant::now() + Duration::from_secs(5);
+    (0..2).for_each(|_| assert_eq!(tracer.state_until(end).unwrap(), Some(State::Frame(frame.clone()))));
+    assert_eq!(tracer.state_until(Instant::now() + Duration::from_millis(30)).unwrap(), None);
+    drop(tracer);
+    assert_eq!(bar.state().unwrap(), State::Traced(false));
 }
 
 #[test]
