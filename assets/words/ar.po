@@ -621,12 +621,6 @@ msgstr "تحتاج هذه الشبكة إلى أكثر من كلمة مرور."
 msgid "The network did not connect."
 msgstr "تعذر الاتصال بالشبكة."
 
-msgid "Light"
-msgstr "فاتح"
-
-msgid "Dark"
-msgstr "داكن"
-
 msgid "See-through panels"
 msgstr "لوحات شفافة"
 
@@ -901,3 +895,39 @@ msgstr "نوفمبر"
 msgctxt "short"
 msgid "Dec"
 msgstr "ديسمبر"
+
+msgid "As before"
+msgstr "الحجم السابق"
+
+msgid "Maximize"
+msgstr "تكبير"
+
+msgid "Minimize"
+msgstr "تصغير"
+
+msgid "Accent color"
+msgstr "اللون الأساسي"
+
+msgid "Light mode"
+msgstr "الوضع الفاتح"
+
+msgid "Purple"
+msgstr "بنفسجي"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+msgid "Green"
+msgstr "أخضر"
+
+msgid "Orange"
+msgstr "برتقالي"
+
+msgid "Pink"
+msgstr "وردي"
+
+msgid "Gray"
+msgstr "رمادي"

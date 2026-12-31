@@ -621,12 +621,6 @@ msgstr "เครือข่ายนี้ต้องใช้มากกว
 msgid "The network did not connect."
 msgstr "เชื่อมต่อเครือข่ายไม่ได้"
 
-msgid "Light"
-msgstr "สว่าง"
-
-msgid "Dark"
-msgstr "มืด"
-
 msgid "See-through panels"
 msgstr "แผงโปร่งแสง"
 
@@ -901,3 +895,39 @@ msgstr "พ.ย."
 msgctxt "short"
 msgid "Dec"
 msgstr "ธ.ค."
+
+msgid "As before"
+msgstr "ขนาดเดิม"
+
+msgid "Maximize"
+msgstr "ขยายเต็มจอ"
+
+msgid "Minimize"
+msgstr "ย่อเก็บ"
+
+msgid "Accent color"
+msgstr "สีหลัก"
+
+msgid "Light mode"
+msgstr "โหมดสว่าง"
+
+msgid "Purple"
+msgstr "ม่วง"
+
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+msgid "Teal"
+msgstr "เขียวอมฟ้า"
+
+msgid "Green"
+msgstr "เขียว"
+
+msgid "Orange"
+msgstr "ส้ม"
+
+msgid "Pink"
+msgstr "ชมพู"
+
+msgid "Gray"
+msgstr "เทา"
