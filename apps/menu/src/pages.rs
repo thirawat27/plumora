@@ -50,11 +50,13 @@ const fn thing(setting: &'static str, page: &'static str, title: &'static str, w
     Thing { setting, page, title, words }
 }
 
-pub const THINGS: [Thing; 95] = [
+pub const THINGS: [Thing; 97] = [
     thing("look.dark", "personalize", to_say("Dark mode"), to_say("night light theme colors black")),
     thing("look.blur", "personalize", to_say("Blur behind panels"), to_say("transparent glass see through")),
     thing("look.wallpaper", "personalize", to_say("Wallpaper"), to_say("background picture desktop image")),
     thing("look.icons", "personalize", to_say("Icons"), to_say("icon theme symbols")),
+    thing("desktop.icons", "personalize", to_say("Files on the desktop"), to_say("desktop icons folder show hide")),
+    thing("desktop.clock", "personalize", to_say("Clock on the desktop"), to_say("time date widget wallpaper")),
     thing("bar.all", "bar", to_say("Place and size of the bar"), to_say("taskbar dock panel edge hide position")),
     thing("bar.programs", "bar", to_say("Programs on the bar"), to_say("pinned taskbar dock apps")),
     thing("bar.titles", "bar", to_say("Titles of windows on the bar"), to_say("names labels taskbar")),

@@ -1,14 +1,13 @@
 //! What happens when something in the menu is chosen, and the menu of a program in it.
 
-use std::ffi::OsString;
 use std::path::Path;
 
 use plumora_base::complain;
 use plumora_look::link::Act;
-use plumora_look::programs::{Edit, Folders, Program, Start, StartError, Target, open, run};
+use plumora_look::programs::{Edit, Folders, Program, Start, open};
 use plumora_look::settings::{BAR_PROGRAMS, MENU_FAVORITES, Names, Setting};
 use plumora_look::surface::{WindowId, Wish};
-use plumora_look::{Desktop, Item, start};
+use plumora_look::{Desktop, Item, open_folder, open_settings, start};
 
 use crate::entries::{Entry, What};
 use crate::sets::{forget_set, open_set};
@@ -49,7 +48,7 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
             Ok(())
         }
         What::Page(name) => open_settings(name),
-        What::Folder(path) => open_folder(path, desktop),
+        What::Folder(path) => open_folder(path, &desktop.programs),
         What::File(path) => open(path),
         What::Timer(does) => {
             if !desktop.act(Act::Timer(does.clone())) {
@@ -62,26 +61,6 @@ pub fn choose(what: &What, desktop: &mut Desktop, used: &mut Used) {
     };
     if let Err(error) = done {
         complain!("plumora-menu: {error}");
-    }
-}
-
-pub fn open_settings(page: &str) -> Result<(), StartError> {
-    // It can be installed in a folder that no shell looks into: then it is beside this program.
-    let own = std::env::current_exe().ok();
-    let beside = own.as_deref().and_then(Path::parent).into_iter().flat_map(|folder| {
-        [folder.join("plumora"), folder.join("../../bin/plumora")].into_iter().filter(|path| path.is_file())
-    });
-    let command = beside.map(OsString::from).next().unwrap_or_else(|| "plumora".into());
-    let mut words = vec![command, "settings".into()];
-    words.extend(Some(page).filter(|page| !page.is_empty()).map(OsString::from));
-    run(&words)
-}
-
-fn open_folder(path: &Path, desktop: &Desktop) -> Result<(), StartError> {
-    let targets = [Target::File(path.to_path_buf())];
-    match desktop.programs.called("files").filter(|program| program.opens_files()) {
-        Some(program) => program.start(&Start { targets: &targets, ..Start::default() }),
-        None => open(path),
     }
 }
 

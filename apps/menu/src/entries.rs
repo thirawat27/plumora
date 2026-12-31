@@ -2,6 +2,7 @@
 
 use std::path::PathBuf;
 
+use plumora_look::files::{FOLDER, of_file};
 use plumora_look::link::{Leave, TimerAct};
 use plumora_look::programs::Program;
 use plumora_look::settings::MENU_FAVORITES;
@@ -12,7 +13,6 @@ use plumora_look::{Desktop, Picture};
 use crate::disk::Disk;
 use crate::files::folder_of;
 use crate::kinds::{Part, kind_of};
-use crate::pictures::of_file;
 use crate::used::Used;
 
 /// So many of the programs that were started last are below the favorites.
@@ -75,7 +75,7 @@ pub fn of_file_at(path: PathBuf, is_folder: bool, home: Option<&PathBuf>) -> Ent
     let title = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
     let (about, picture) = (folder_of(&path, home.map(PathBuf::as_path)), of_file(&path));
     let (what, picture) = match is_folder {
-        true => (What::Folder(path), crate::pictures::FOLDER),
+        true => (What::Folder(path), FOLDER),
         false => (What::File(path), picture),
     };
     Entry { what, sign: Sign::Picture(picture), title, about }

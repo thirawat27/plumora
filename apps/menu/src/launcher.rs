@@ -11,9 +11,9 @@ use plumora_look::corner::{bars, free, place};
 use plumora_look::link::{Act, Leave, State, Timer, Ways};
 use plumora_look::settings::{self, BARS};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId, Side, Window};
-use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, panel};
+use plumora_look::{Answer, Desktop, Field, Menu, Popup, Program, open_settings, panel};
 
-use crate::act::{Does, act, choose, items, open_settings};
+use crate::act::{Does, act, choose, items};
 use crate::disk::{self, Disk};
 use crate::entries::{Entry, Shelf, What, of_part};
 use crate::files::{File, Files};

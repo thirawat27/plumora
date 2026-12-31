@@ -6,9 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use plumora_base::complain;
 use plumora_base::write_whole;
-use plumora_look::programs::text_of;
-
-use crate::disk::own_folder;
+use plumora_look::programs::{own_folder, text_of};
 
 const MOST: usize = 200;
 const LARGEST: u64 = 1 << 20;

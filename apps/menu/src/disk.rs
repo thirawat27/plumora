@@ -3,15 +3,17 @@
 
 use std::env::var_os;
 use std::ffi::OsString;
-use std::os::unix::ffi::OsStringExt;
+use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
 
+use plumora_base::unescaped;
 use plumora_look::Picture;
-use plumora_look::programs::text_of;
+use plumora_look::files::{FOLDER, FOLDERS};
+use plumora_look::programs::{named_folder, own_folder, text_of};
 
-use crate::pictures::{FOLDER, FOLDERS, HOME};
+use crate::pictures::HOME;
 
 /// No list of files is longer.
 const LARGEST: u64 = 8 << 20;
@@ -43,12 +45,6 @@ pub fn read() -> Option<Receiver<Disk>> {
     // Nobody waits for it when the menu is closed again.
     beside.spawn(move || _ = tell.send(Disk::read(&|name| var_os(name)))).ok()?;
     Some(told)
-}
-
-/// A folder of the person that a variable names, or else this one in the home folder.
-pub fn own_folder(variable: &dyn Fn(&str) -> Option<OsString>, name: &str, usual: &str) -> Option<PathBuf> {
-    let path = |name| variable(name).map(PathBuf::from).filter(|path| path.is_absolute());
-    path(name).or_else(|| Some(path("HOME")?.join(usual)))
 }
 
 impl Disk {
@@ -93,34 +89,12 @@ fn whole_name(users: &str, user: &str) -> Option<String> {
     (!name.is_empty()).then(|| name.to_string())
 }
 
-/// From a line such as `XDG_MUSIC_DIR="$HOME/Music"`.
-fn named_folder(text: &str, word: &str, home: &Path) -> Option<PathBuf> {
-    let is_it = |line: &&str| line.trim_start().strip_prefix("XDG_").is_some_and(|it| it.starts_with(word));
-    let line = text.lines().find(is_it)?;
-    let (name, folder) = line.split_once('=')?;
-    let folder = folder.trim().trim_matches('"');
-    if name.trim() != format!("XDG_{word}_DIR") {
-        return None;
-    }
-    match folder.strip_prefix("$HOME") {
-        Some(inside) => Some(home.join(inside.trim_start_matches('/'))),
-        None => Some(PathBuf::from(folder)).filter(|path| path.is_absolute()),
-    }
-}
-
 /// The file of an address such as `file:///home/a%20b`.
 fn path_of(address: &str) -> Option<PathBuf> {
     let path = address.strip_prefix("file://")?;
     // The name of a computer can stand before it.
     let path = &path[path.find('/')?..];
-    let (mut bytes, mut rest) = (Vec::new(), path.as_bytes());
-    while let [first, after @ ..] = rest {
-        let sign = after.get(..2).filter(|_| *first == b'%');
-        let sign = sign.and_then(|two| u8::from_str_radix(std::str::from_utf8(two).ok()?, 16).ok());
-        bytes.push(sign.unwrap_or(*first));
-        rest = if sign.is_some() { &after[2..] } else { after };
-    }
-    (!bytes.contains(&0)).then(|| OsString::from_vec(bytes).into())
+    Some(unescaped(path)).filter(|path| !path.as_bytes().contains(&0)).map(PathBuf::from)
 }
 
 /// The files in the list that all programs share, the last one first.
@@ -132,7 +106,7 @@ fn recently_used(text: &str) -> Vec<PathBuf> {
             let (_, after) = mark.split_once(name)?;
             after.split_once('"').map(|(value, _)| value)
         };
-        let Some(path) = value(" href=\"").and_then(|address| path_of(&unescaped(address))) else { continue };
+        let Some(path) = value(" href=\"").and_then(|address| path_of(&without_signs(address))) else { continue };
         // The times are written so that a later one is also the larger text.
         let time = [" visited=\"", " modified=\""].into_iter().filter_map(value).max().unwrap_or_default();
         found.push((time, path));
@@ -141,7 +115,7 @@ fn recently_used(text: &str) -> Vec<PathBuf> {
     found.into_iter().map(|(_, path)| path).collect()
 }
 
-fn unescaped(text: &str) -> String {
+fn without_signs(text: &str) -> String {
     let text = text.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"");
     text.replace("&apos;", "'").replace("&#39;", "'").replace("&amp;", "&")
 }
