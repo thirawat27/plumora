@@ -1,0 +1,16 @@
+[package]
+name = "plumora-desk"
+description = "What lies behind all windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+jiff.workspace = true
+plumora-look.workspace = true
+resvg = { workspace = true, features = ["raster-images"] }
+
+[lints]
+workspace = true

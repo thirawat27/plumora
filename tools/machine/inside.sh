@@ -195,9 +195,9 @@ cat /tmp/trace
 grep -q "^plumora-bar" /tmp/trace || fail "the bar has not been measured"
 
 # Whatever crashes, the others go on, and it is back within two seconds.
-parts="luminus-plain plumora-frames plumora-bar plumora-daemon"
+parts="luminus-plain plumora-frames plumora-desk plumora-bar plumora-daemon"
 pids() { for part in $parts; do [ "$part" = "$1" ] || pgrep -x "$part"; done; }
-for part in plumora-frames plumora-bar plumora-daemon; do
+for part in plumora-frames plumora-desk plumora-bar plumora-daemon; do
     step "crash $part"
     old=$(pgrep -x $part) || fail "$part is not there"
     others=$(pids $part)

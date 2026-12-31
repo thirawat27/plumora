@@ -10,6 +10,9 @@ pub static DARK: Setting<Switch> = Setting { name: "look.dark", kind: Switch(fal
 /// Whether what is behind the bar and the panels is blurred.
 pub static BLUR: Setting<Switch> = Setting { name: "look.blur", kind: Switch(true) };
 
+/// `Plumora`, `Sky`, a color such as `#6A57D5`, or a file with a picture.
+pub static WALLPAPER: Setting<Text> = Setting { name: "look.wallpaper", kind: Text("Plumora") };
+
 /// The theme of the icons of programs and files.
 pub static ICONS: Setting<Text> = Setting { name: "look.icons", kind: Text("Plumora") };
 
@@ -61,9 +64,10 @@ pub static HOURS: Setting<Choice<Hours>> = Setting {
     kind: Choice(&[("usual", Hours::Usual), ("12", Hours::Twelve), ("24", Hours::TwentyFour)]),
 };
 
-pub static ALL: [&dyn Named; 12] = [
+pub static ALL: [&dyn Named; 13] = [
     &DARK,
     &BLUR,
+    &WALLPAPER,
     &ICONS,
     &BARS,
     &BAR_PROGRAMS,

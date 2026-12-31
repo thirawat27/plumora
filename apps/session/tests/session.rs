@@ -29,6 +29,7 @@ impl Folder {
         for (program, does) in [
             ("luminus", manager),
             ("plumora-bar", bar),
+            ("plumora-desk", "exec >&- 2>&-; exec sleep 5"),
             ("plumora-frames", "exec >&- 2>&-; exec sleep 5"),
             // Its input ends with the session.
             (
@@ -77,6 +78,21 @@ fn it_tells_the_system_and_ends_with_the_window_manager() {
          XDG_SESSION_TYPE=wayland\n\
          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE\n"
     );
+}
+
+#[test]
+fn it_works_without_systemd() {
+    let folder = Folder::new("other-init", "printf 'wayland-7\\n\\n'; exec >&-; sleep 0.2");
+    fs::remove_file(folder.0.join("systemctl")).unwrap();
+    // Not even the one of the system, but the scripts need these.
+    for tool in ["sh", "sleep", "basename", "cat"] {
+        write_program(&folder.0.join(tool), &format!("exec /usr/bin/{tool} \"$@\""));
+    }
+    let ended = folder.session().env("PATH", &folder.0).output().unwrap();
+    let said = String::from_utf8(ended.stderr).unwrap();
+    assert!(ended.status.success(), "{said}");
+    assert_eq!(said.lines().count(), 1, "{said}");
+    assert!(said.starts_with("dbus-update-activation-environment"), "{said}");
 }
 
 #[test]

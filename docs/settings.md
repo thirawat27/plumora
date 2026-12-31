@@ -26,6 +26,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | --- | --- | --- |
 | `look.dark` | `false` | Dark or light, for the desktop and the titles of the windows |
 | `look.blur` | `true` | Blurs what is behind the bar and the panels. Without it they shine through less |
+| `look.wallpaper` | `"Plumora"` | The picture behind the windows, light or dark as the desktop. `"Sky"` follows the time of the day, `"#6A57D5"` is a color, and `"~/Pictures/sea.jpg"` is a picture of yours: JPEG, PNG, WebP, GIF or SVG |
 | `look.icons` | `"Plumora"` | The theme of the icons of programs and files |
 | `bar.all` | one bar below | Which bars there are, see [below](#bars) |
 | `bar.programs` | `["files", "browser", "terminal", "editor", "store"]` | The programs that are always on the bar, see [below](#programs-on-the-bar) |
