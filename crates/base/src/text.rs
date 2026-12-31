@@ -1,5 +1,9 @@
 //! Texts of other programs, which can be anything.
 
+use std::ffi::{OsStr, OsString};
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
+use std::path::Path;
+
 /// Longer names are cut.
 const LONGEST: usize = 200;
 
@@ -69,6 +73,36 @@ pub fn file_of(address: &str) -> Option<String> {
     String::from_utf8(bytes).ok()
 }
 
+/// The address of a place, such as `file:///a%20b`. The other way round of [`file_of`], for every name that a file can
+/// have.
+pub fn address_of(place: &Path) -> String {
+    format!("file://{}", escaped(place.as_os_str()))
+}
+
+/// Writes a place or a name so that only letters without marks, digits and few signs are in it.
+pub fn escaped(name: &OsStr) -> String {
+    let mut text = String::with_capacity(name.len());
+    for byte in name.as_bytes() {
+        match byte {
+            b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9' | b'/' | b'-' | b'_' | b'.' | b'~' => text.push(char::from(*byte)),
+            _ => text += &format!("%{byte:02X}"),
+        }
+    }
+    text
+}
+
+/// The name that [`escaped`] has written, also one that is no text. A sign that is broken stays as it is.
+pub fn unescaped(text: &str) -> OsString {
+    let (mut bytes, mut rest) = (Vec::with_capacity(text.len()), text.as_bytes());
+    while let [first, after @ ..] = rest {
+        let sign = after.get(..2).filter(|_| *first == b'%');
+        let sign = sign.and_then(|two| u8::from_str_radix(std::str::from_utf8(two).ok()?, 16).ok());
+        bytes.push(sign.unwrap_or(*first));
+        rest = if sign.is_some() { &after[2..] } else { after };
+    }
+    OsString::from_vec(bytes)
+}
+
 /// These turn the order of all that follows, also of what is not theirs.
 fn is_order(sign: char) -> bool {
     matches!(sign, '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
@@ -76,7 +110,11 @@ fn is_order(sign: char) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{clean, file_of, plain};
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+    use std::path::Path;
+
+    use super::{address_of, clean, escaped, file_of, plain, unescaped};
 
     #[test]
     fn texts_are_what_people_can_read() {
@@ -91,6 +129,16 @@ mod tests {
         for wrong in ["", "/a", "file://", "file://a", "file:///a%2", "file:///%ff", "https://a/b"] {
             assert_eq!(file_of(wrong), None, "{wrong}");
         }
+    }
+
+    #[test]
+    fn every_name_of_a_file_can_be_written() {
+        assert_eq!(address_of(Path::new("/a ก/50%.txt")), "file:///a%20%E0%B8%81/50%25.txt");
+        for name in [&b"a b\n%41"[..], "日本語".as_bytes(), b"\xff\xfe", b""] {
+            let name = OsStr::from_bytes(name);
+            assert_eq!(unescaped(&escaped(name)), name);
+        }
+        assert_eq!(unescaped("a%zz%4"), "a%zz%4");
     }
 
     #[test]

@@ -1,0 +1,49 @@
+//! The folders of the person, by their names in the specifications.
+
+use std::ffi::OsString;
+use std::path::{Path, PathBuf};
+
+/// A folder of the person that a variable names, or else this one in the home folder.
+pub fn own_folder(variable: &dyn Fn(&str) -> Option<OsString>, name: &str, usual: &str) -> Option<PathBuf> {
+    let path = |name| variable(name).map(PathBuf::from).filter(|path| path.is_absolute());
+    path(name).or_else(|| Some(path("HOME")?.join(usual)))
+}
+
+/// The folder for something in the text of `user-dirs.dirs`, from a line such as `XDG_MUSIC_DIR="$HOME/Music"`.
+pub fn named_folder(text: &str, word: &str, home: &Path) -> Option<PathBuf> {
+    let is_it = |line: &&str| line.trim_start().strip_prefix("XDG_").is_some_and(|it| it.starts_with(word));
+    let line = text.lines().find(is_it)?;
+    let (name, folder) = line.split_once('=')?;
+    let folder = folder.trim().trim_matches('"');
+    if name.trim() != format!("XDG_{word}_DIR") {
+        return None;
+    }
+    match folder.strip_prefix("$HOME") {
+        Some(inside) => Some(home.join(inside.trim_start_matches('/'))),
+        None => Some(PathBuf::from(folder)).filter(|path| path.is_absolute()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::{Path, PathBuf};
+
+    use super::{named_folder, own_folder};
+
+    #[test]
+    fn folders_are_where_the_person_wants_them() {
+        let text = "# x\nXDG_DESKTOP_DIR=\"$HOME/โต๊ะ\"\nXDG_MUSIC_DIR=\"/music\"\nXDG_VIDEOS_DIR=\"videos\"\n";
+        let named = |word: &str| named_folder(text, word, Path::new("/home/a"));
+        assert_eq!(named("DESKTOP"), Some(PathBuf::from("/home/a/โต๊ะ")));
+        assert_eq!((named("MUSIC"), named("VIDEOS"), named("DESK")), (Some("/music".into()), None, None));
+        let variable = |name: &str| match name {
+            "HOME" => Some("/home/a".into()),
+            "XDG_DATA_HOME" => Some("/data".into()),
+            "XDG_STATE_HOME" => Some("state".into()),
+            _ => None,
+        };
+        assert_eq!(own_folder(&variable, "XDG_DATA_HOME", ".local/share"), Some("/data".into()));
+        assert_eq!(own_folder(&variable, "XDG_STATE_HOME", ".local/state"), Some("/home/a/.local/state".into()));
+        assert_eq!(own_folder(&|_| None, "XDG_DATA_HOME", ".local/share"), None);
+    }
+}
