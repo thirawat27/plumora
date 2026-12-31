@@ -57,6 +57,16 @@ impl Folders {
         folders.flat_map(|folder| [folder.join(format!("plumora-{name}")), folder.join(name)]).collect()
     }
 
+    /// Folders with files that somebody has chosen or that a distribution has chosen for them, the own one first.
+    pub(crate) fn all_choices(&self) -> &[PathBuf] {
+        &self.choices
+    }
+
+    #[cfg(test)]
+    pub(crate) fn with_choices(choices: Vec<PathBuf>) -> Self {
+        Self { choices, ..Self::new(Vec::new(), None) }
+    }
+
     /// Where this person's own choices are.
     pub(crate) fn own_choices(&self) -> Option<&Path> {
         self.choices.first().map(PathBuf::as_path)

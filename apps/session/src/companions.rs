@@ -3,7 +3,7 @@
 use std::collections::VecDeque;
 use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
-use std::process::{Command, ExitStatus};
+use std::process::{Command, ExitStatus, Stdio};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use std::{io, thread};
@@ -19,11 +19,22 @@ const SHOWN: [&str; 3] = ["plumora-frames", "plumora-desk", "plumora-bar"];
 /// Before it is started again. A window manager that ends takes them along, and then so does the session.
 const PAUSE: Duration = Duration::from_secs(1);
 
+/// For the programs that start with the login: their icons need the bar.
+const SETTLED: Duration = Duration::from_secs(2);
+
 /// `surroundings` is what they find the window manager with.
 pub fn start(surroundings: &[(&'static str, String)], door: Door) {
     let mut daemon = Command::new(place_of(DAEMON));
     daemon.arg("--with-input").env_remove("DISPLAY").envs(surroundings.iter().cloned());
     thread::spawn(move || keep(DAEMON, || run_with_session(&mut daemon)));
+    let mut startup = Command::new(place_of("plumora"));
+    startup.args(["startup", "run"]).stdin(Stdio::null()).envs(surroundings.iter().cloned());
+    thread::spawn(move || {
+        thread::sleep(SETTLED);
+        if let Err(error) = startup.status() {
+            eprintln!("plumora-session: the programs of the login do not start: {error}");
+        }
+    });
     let door = Arc::new(door);
     for name in SHOWN {
         let mut command = Command::new(place_of(name));

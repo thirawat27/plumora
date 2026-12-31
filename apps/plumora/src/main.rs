@@ -2,6 +2,7 @@
 
 mod events;
 mod failure;
+mod programs;
 mod setting;
 mod trace;
 
@@ -18,6 +19,9 @@ plumora <command>
   setting <name>           shows this one
   setting <name> <value>   changes it, and the desktop follows at once. `usual` sets it back
   settings [page]          opens the settings, at this page
+  program <name>           starts a program: the name of its .desktop file, or a word such as `browser`
+  startup                  shows the programs that start with the login
+  startup run              starts them, which the session does by itself
   check                    looks for mistakes in the file with the settings
   events                   says what changes, as long as it runs
   trace [seconds]          looks whether the desktop draws in time, and what takes the longest
@@ -59,6 +63,9 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["setting", name, value] => setting::change(name, value)?,
         ["settings"] => settings(&[])?,
         ["settings", page] => settings(&[page])?,
+        ["program", name] => programs::start(name)?,
+        ["startup"] => programs::startup_list(&mut out, json)?,
+        ["startup", "run"] => programs::startup_run(),
         ["check"] => setting::check(&mut out)?,
         ["events"] => events::show(&mut out)?,
         ["trace"] => trace::show(&mut out, trace::USUAL, json)?,

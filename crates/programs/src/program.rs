@@ -77,6 +77,11 @@ impl Program {
         read(file.file_stem()?.to_str()?, file, languages)
     }
 
+    /// The program of a file with this text, also if somebody has hidden it.
+    pub(crate) fn of_text(id: &str, file: &Path, text: &str, languages: &[&str]) -> Option<Self> {
+        of_entry(id, file, &Entry::read(text), languages)
+    }
+
     /// Whether it opens files or addresses.
     pub fn opens_files(&self) -> bool {
         Line::read(&self.line).is_ok_and(|it| it.opens())
@@ -91,7 +96,12 @@ fn read(id: &str, path: &Path, languages: &[&str]) -> Option<Program> {
     let text = text_of(path, LARGEST)?;
     let entry = Entry::read(&text);
     let part = entry.part("Desktop Entry")?;
-    if part.raw("Type") != Some("Application") || part.yes("Hidden") || is_gone(part) {
+    if part.yes("Hidden") || is_gone(part) { None } else { of_entry(id, path, &entry, languages) }
+}
+
+fn of_entry(id: &str, path: &Path, entry: &Entry, languages: &[&str]) -> Option<Program> {
+    let part = entry.part("Desktop Entry")?;
+    if part.raw("Type") != Some("Application") {
         return None;
     }
     let name = local(part, "Name", languages);
@@ -117,7 +127,7 @@ fn read(id: &str, path: &Path, languages: &[&str]) -> Option<Program> {
         opens: part.list("MimeType"),
         icon,
         is_shown: !part.yes("NoDisplay") && is_for_us(part),
-        actions: actions(&entry, part, languages),
+        actions: actions(entry, part, languages),
         in_terminal: part.yes("Terminal"),
         folder: part.text("Path").map(PathBuf::from).filter(|it| it.is_absolute()),
         window: part.text("StartupWMClass").unwrap_or_default(),
@@ -135,11 +145,11 @@ fn local(part: &Part, key: &str, languages: &[&str]) -> String {
 }
 
 /// Whether its file is there without the program.
-fn is_gone(part: &Part) -> bool {
+pub(crate) fn is_gone(part: &Part) -> bool {
     part.text("TryExec").is_some_and(|it| find_program(&it, Path::new("/")).is_none())
 }
 
-fn is_for_us(part: &Part) -> bool {
+pub(crate) fn is_for_us(part: &Part) -> bool {
     let names_us = |key: &str| part.list(key).iter().any(|it| it == DESKTOP);
     (part.raw("OnlyShowIn").is_none() || names_us("OnlyShowIn")) && !names_us("NotShowIn")
 }
