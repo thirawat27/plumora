@@ -150,10 +150,16 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 	for (unsigned at = 0; at < sizeof(known) / sizeof(known[0]); at++) {
 		if (strcmp(interface, known[at].interface->name) == 0 && *known[at].place == NULL) {
 			*known[at].place = wl_registry_bind(registry, name, known[at].interface, known[at].version);
+			program->output_name = known[at].interface == &wl_output_interface ? name : program->output_name;
 		}
 	}
 }
 static void on_global_remove(void *data, struct wl_registry *registry, uint32_t name) {
+	struct program *program = data;
+	if (program->output != NULL && name == program->output_name) {
+		wl_output_destroy(program->output);
+		program->output = NULL;
+	}
 }
 static const struct wl_registry_listener registry_listener = {
 	.global = on_global,

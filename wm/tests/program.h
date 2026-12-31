@@ -26,7 +26,8 @@ struct program {
 	struct wl_compositor *compositor;
 	struct wl_shm *shm;
 	struct wl_seat *seat;
-	struct wl_output *output;
+	struct wl_output *output; // the first one, or NULL
+	uint32_t output_name;
 	struct wl_pointer *pointer;
 	struct wl_keyboard *keyboard;
 	struct wl_data_device_manager *data;

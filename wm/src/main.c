@@ -28,6 +28,7 @@
 #include "programs.h"
 #include "screen.h"
 #include "server.h"
+#include "trial.h"
 #include "windows.h"
 #include "x11.h"
 #include "xdg.h"
@@ -101,6 +102,7 @@ static void trust_all(struct server *server) {
 	wlr_screencopy_manager_v1_create(server->display);
 	wlr_ext_output_image_capture_source_manager_v1_create(server->display, 1);
 	wlr_ext_image_copy_capture_manager_v1_create(server->display, 1);
+	trial_start(server);
 }
 
 static bool start(struct server *server) {
@@ -193,6 +195,7 @@ static void finish(struct server *server) {
 	if (server->trusts_all) {
 		wl_list_remove(&parts.new_virtual_keyboard.link);
 		wl_list_remove(&parts.new_virtual_pointer.link);
+		trial_finish(server);
 	}
 	list_finish(server);
 	frames_finish(server);
