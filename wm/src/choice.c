@@ -1,0 +1,136 @@
+#include "choice.h"
+
+#include <string.h>
+
+#include "aside.h"
+#include "screen.h"
+#include "server.h"
+#include "window.h"
+
+static struct {
+	struct window *window; // or NULL while nobody chooses
+	bool same;
+	struct wl_listener hidden;
+} choice;
+
+static bool is_same_program(const struct window *one, const struct window *other) {
+	const char *names[] = {one->kind->program(one), other->kind->program(other)};
+	return names[0] != NULL && names[1] != NULL && strcmp(names[0], names[1]) == 0;
+}
+
+// Windows of the workspaces that a screen shows, and those that were put away there, but not aside. Of a window and its
+// dialogs only the one that was used last.
+static bool can_be_chosen(struct window *window) {
+	struct window *other, *root = window_root(window);
+	if (window->space == NULL || window->space->screen->space != window->space || (root->aside && !window->seen)) {
+		return false;
+	}
+	wl_list_for_each(other, &window->server->windows, link) {
+		if (other == window) {
+			return true;
+		}
+		if (window_root(other) == root) {
+			return false;
+		}
+	}
+	return false;
+}
+
+static void forget(void) {
+	if (choice.window != NULL) {
+		wl_list_remove(&choice.hidden.link);
+	}
+	choice.window = NULL;
+}
+
+static void on_hidden(struct wl_listener *listener, void *data);
+
+static void choose(struct window *window) {
+	forget();
+	choice.window = window;
+	if (window != NULL) {
+		choice.hidden.notify = on_hidden;
+		wl_signal_add(&window->events.hidden, &choice.hidden);
+	}
+}
+
+// The windows are in the order of their use, and stay in it while somebody chooses.
+static struct window *beside(struct server *server, struct window *window, bool back) {
+	struct wl_list *all = &server->windows, *link = window != NULL ? &window->link : all;
+	for (int left = wl_list_length(all) + 1; left > 0; left--) {
+		link = back ? link->prev : link->next;
+		if (link == all) {
+			continue;
+		}
+		struct window *next = wl_container_of(link, next, link);
+		if (can_be_chosen(next) && (!choice.same || window == NULL || is_same_program(next, window))) {
+			return next;
+		}
+	}
+	return NULL;
+}
+
+static void on_hidden(struct wl_listener *listener, void *data) {
+	struct window *window = choice.window, *next = beside(window->server, window, false);
+	choose(next != window ? next : NULL);
+}
+
+void choice_step(struct server *server, uint32_t ways) {
+	choice.same = (ways & CHOICE_SAME) != 0;
+	struct window *from = choice.window != NULL ? choice.window : server->active;
+	if (choice.same && from == NULL) {
+		return;
+	}
+	choose(beside(server, from, (ways & CHOICE_BACK) != 0));
+}
+
+void choice_cancel(void) {
+	forget();
+}
+
+void choice_end(void) {
+	struct window *window = choice.window;
+	forget();
+	if (window != NULL) {
+		aside_use(window);
+	}
+}
+
+bool choice_press(xkb_keysym_t sign, bool shift) {
+	struct window *window = choice.window;
+	if (window == NULL) {
+		return false;
+	}
+	struct server *server = window->server;
+	switch (sign) {
+	case XKB_KEY_Tab:
+	case XKB_KEY_ISO_Left_Tab:
+		choice_step(server, shift ? CHOICE_BACK : 0);
+		break;
+	case XKB_KEY_grave:
+		choice_step(server, CHOICE_SAME | (shift ? CHOICE_BACK : 0));
+		break;
+	case XKB_KEY_Right:
+	case XKB_KEY_Down:
+		choice_step(server, 0);
+		break;
+	case XKB_KEY_Left:
+	case XKB_KEY_Up:
+		choice_step(server, CHOICE_BACK);
+		break;
+	case XKB_KEY_Return:
+	case XKB_KEY_space:
+		choice_end();
+		break;
+	case XKB_KEY_F4:
+	case XKB_KEY_Delete:
+		window->kind->close(window);
+		break;
+	case XKB_KEY_Escape:
+		choice_cancel();
+		break;
+	default:
+		break;
+	}
+	return true;
+}

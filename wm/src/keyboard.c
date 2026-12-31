@@ -7,6 +7,7 @@
 #include <wlr/util/log.h>
 #include <xkbcommon/xkbcommon.h>
 
+#include "choice.h"
 #include "server.h"
 #include "shortcut.h"
 
@@ -84,10 +85,14 @@ static void on_modifiers(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, modifiers);
 	wlr_seat_set_keyboard(keyboard->server->seat, keyboard->keyboard);
 	wlr_seat_keyboard_notify_modifiers(keyboard->server->seat, &keyboard->keyboard->modifiers);
+	if ((wlr_keyboard_get_modifiers(keyboard->keyboard) & WLR_MODIFIER_ALT) == 0) {
+		choice_end();
+	}
 }
 
 static void on_destroy(struct wl_listener *listener, void *data) {
 	struct keyboard *keyboard = wl_container_of(listener, keyboard, destroy);
+	choice_cancel(); // Perhaps nobody can let go of Alt any more.
 	wl_list_remove(&keyboard->key.link);
 	wl_list_remove(&keyboard->modifiers.link);
 	wl_list_remove(&keyboard->destroy.link);

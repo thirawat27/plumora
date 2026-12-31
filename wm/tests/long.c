@@ -10,6 +10,7 @@
 
 #include "plumora-shell-v1-client.h"
 #include "program.h"
+#include "virtual-keyboard-unstable-v1-client.h"
 #include "wlr-foreign-toplevel-management-unstable-v1-client.h"
 #include "wlr-layer-shell-unstable-v1-client.h"
 #include "xdg-shell-client.h"
@@ -147,6 +148,14 @@ static void press_shortcut(struct program *program) {
 	enum { SHIFT = 1, CTRL = 4, ALT = 8, SUPER = 64 };
 	static const uint32_t keys[] = {KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_D, KEY_T, KEY_F4, KEY_1, KEY_2, KEY_3,
 		KEY_GRAVE, KEY_O, KEY_P, KEY_F, KEY_W, KEY_J, KEY_G, KEY_S, KEY_PAGEUP, KEY_PAGEDOWN};
+	if (any(8) == 0) {
+		// Alt stays down while other things happen, until the next key.
+		zwp_virtual_keyboard_v1_modifiers(program->keys, ALT, 0, 0, 0);
+		zwp_virtual_keyboard_v1_key(program->keys, 0, KEY_TAB, 1);
+		zwp_virtual_keyboard_v1_key(program->keys, 0, KEY_TAB, 0);
+		program_settle(program);
+		return;
+	}
 	if (any(3) == 0) {
 		keys_alt(program, any(5) == 0 ? KEY_F4 : KEY_TAB);
 		return;

@@ -16,6 +16,7 @@
 #include <wlr/util/edges.h>
 #include <wlr/util/log.h>
 
+#include "choice.h"
 #include "desk.h"
 #include "frame.h"
 #include "layer.h"
@@ -311,6 +312,7 @@ static bool pressed(struct pointer *pointer, uint32_t button, uint32_t time) {
 	struct window *window = window_of(&below);
 	struct screen *screen = screens_at(server, pointer->cursor->x, pointer->cursor->y);
 	server->screen = screen != NULL ? screen : server->screen;
+	choice_cancel();
 	layers_clicked(server, window == NULL ? below.surface : NULL);
 	if (window == NULL) {
 		return false;

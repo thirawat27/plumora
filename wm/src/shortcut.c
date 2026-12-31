@@ -7,6 +7,7 @@
 
 #include "across.h"
 #include "aside.h"
+#include "choice.h"
 #include "desk.h"
 #include "rearrange.h"
 #include "screen.h"
@@ -23,32 +24,6 @@ enum {
 	ALT = WLR_MODIFIER_ALT,
 	SUPER = WLR_MODIFIER_LOGO,
 };
-
-// Only windows of workspaces that a screen shows, and those that were put away there, but not aside.
-static bool can_be_used(struct window *window) {
-	return window->space != NULL && window->space->screen->space == window->space && (window->seen || !window_root(window)->aside);
-}
-
-// Alt+Tab goes to the window that was used before, and with Shift to the one that has waited longest.
-static void use_next(struct server *server, uint32_t value) {
-	struct window *window;
-	wl_list_for_each(window, &server->windows, link) {
-		if (window != server->active && can_be_used(window)) {
-			desk_use(server, window);
-			return;
-		}
-	}
-}
-
-static void use_last(struct server *server, uint32_t value) {
-	struct window *window;
-	wl_list_for_each_reverse(window, &server->windows, link) {
-		if (can_be_used(window)) {
-			desk_use(server, window);
-			return;
-		}
-	}
-}
 
 static void close(struct server *server, uint32_t value) {
 	if (server->active != NULL) {
@@ -79,8 +54,10 @@ static const struct shortcut {
 	void (*does)(struct server *server, uint32_t value);
 	uint32_t value;
 } all[] = {
-	{ALT, XKB_KEY_Tab, use_next, 0},
-	{ALT | SHIFT, XKB_KEY_Tab, use_last, 0},
+	{ALT, XKB_KEY_Tab, choice_step, 0},
+	{ALT | SHIFT, XKB_KEY_Tab, choice_step, CHOICE_BACK},
+	{ALT, XKB_KEY_grave, choice_step, CHOICE_SAME},
+	{ALT | SHIFT, XKB_KEY_grave, choice_step, CHOICE_SAME | CHOICE_BACK},
 	{ALT, XKB_KEY_F4, close, 0},
 	{SUPER, XKB_KEY_d, show_desktop, 0},
 	{CTRL | SUPER, XKB_KEY_t, keep_on_top, 0},
@@ -163,6 +140,9 @@ bool shortcut_use(struct server *server, struct wlr_keyboard *keyboard, uint32_t
 	const uint32_t modifiers = wlr_keyboard_get_modifiers(keyboard) & (SHIFT | CTRL | ALT | SUPER);
 	// The numbers of Linux begin 8 below those of XKB.
 	const xkb_keycode_t code = key + 8;
+	if (choice_press(sign_of(english, code, 0), (modifiers & SHIFT) != 0)) {
+		return true;
+	}
 	const xkb_layout_index_t layout = xkb_state_key_get_layout(keyboard->xkb_state, code);
 	const xkb_keysym_t sign = sign_of(keyboard->keymap, code, layout);
 	const struct shortcut *shortcut = find(modifiers, sign);

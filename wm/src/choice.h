@@ -1,0 +1,27 @@
+// Alt+Tab: as long as Alt is held one window after the other can be chosen, and the one that is chosen in the end is
+// used. Nothing moves before that, so that Escape leaves all as it was.
+#ifndef PLUMORA_CHOICE_H
+#define PLUMORA_CHOICE_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include <xkbcommon/xkbcommon.h>
+
+struct server;
+struct window;
+
+enum {
+	CHOICE_BACK = 1, // to the one that has waited longest
+	CHOICE_SAME = 2, // only windows of the program that is used
+};
+
+// Begins to choose, or goes on to the next window.
+void choice_step(struct server *server, uint32_t ways);
+// While somebody chooses, every key means something here. False when nobody does.
+bool choice_press(xkb_keysym_t sign, bool shift);
+// Alt was let go.
+void choice_end(void);
+// All stays as it was.
+void choice_cancel(void);
+
+#endif
