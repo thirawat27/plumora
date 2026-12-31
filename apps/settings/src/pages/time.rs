@@ -1,6 +1,6 @@
 //! How the time is written.
 
-use alovira::{Banner, ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
+use alovira::{ResponseExt, TextField, TextStyle, Ui, Weight, Widgets, vec2};
 use jiff::civil::DateTime;
 use jiff::tz::{TimeZone, db};
 use plumora_look::layout;
@@ -9,8 +9,8 @@ use plumora_look::words::{self, to_say};
 
 use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
-use crate::rows::{card, choice, fact, one_of_said, row, switch, toggle};
-use crate::service::{Service, Why};
+use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
+use crate::service::{Service, Why, change_on_bus, read_on_bus};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
@@ -24,7 +24,7 @@ const FORM: &str = "%Y-%m-%d %H:%M";
 pub const FINDS: &[&str] = &[NETWORK, BY_HAND, ZONE, CLOCK, SECONDS, DATE];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    let told = here.computer.clock.get_or_insert_with(|| Service::new(None, read)).look(ui);
+    let told = here.computer.clock.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
     let mut now = words::now();
     if let Some(zone) = told.is.as_ref().and_then(|clock| TimeZone::get(&clock.zone).ok()) {
         now = now.with_time_zone(zone);
@@ -57,14 +57,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, SECONDS, "", &BAR_SECONDS);
         switch(ui, here, DATE, "", &BAR_DATE);
     });
-    match &told.why {
-        Some(Why::NotAllowed) => problem(ui, here, to_say("Nothing was changed, as it was not allowed.")),
-        Some(Why::Other(text)) => {
-            ui.add(Banner::warning(text.as_str()));
-            ui.space(6.0);
-        }
-        _ => {}
-    }
+    failed(ui, here, told.why.as_ref());
     let Some(clock) = &told.is else {
         card(ui, here, |ui, here| {
             let name = here.say(ZONE);
@@ -86,15 +79,9 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
 }
 
-fn problem(ui: &mut Ui, here: &Here, text: &str) {
-    let text = here.say(text);
-    ui.add(Banner::warning(text.as_str()));
-    ui.space(6.0);
-}
-
 fn change(here: &Here, job: impl FnOnce(&zbus::Connection) -> zbus::Result<()> + Send + 'static) {
     if let Some(service) = &here.computer.clock {
-        service.change(job);
+        service.change(|| change_on_bus(job));
     }
 }
 

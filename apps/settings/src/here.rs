@@ -10,6 +10,7 @@ use plumora_look::{Desktop, layout};
 use crate::clock::Clock;
 use crate::disks::{Disk, Folders};
 use crate::people::{Form, Person};
+use crate::printers::Printers;
 use crate::service::Service;
 
 /// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
@@ -62,6 +63,9 @@ pub struct Computer {
     pub zones: Option<Vec<String>>,
     pub people: Option<Service<Vec<Person>>>,
     pub form: Option<Form>,
+    pub printers: Option<Service<Printers>>,
+    /// The name and the address of a new one.
+    pub new_printer: Option<[String; 2]>,
     /// The languages that are installed: their names for the system, and for people.
     pub languages: Option<Vec<(String, String)>>,
     pub about: Option<Vec<(&'static str, String)>>,

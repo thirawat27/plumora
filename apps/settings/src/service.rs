@@ -1,4 +1,4 @@
-//! A service of the system that only a page needs. It is asked while the page is open, in threads of their own, as it
+//! Something of the system that only a page needs. It is asked while the page is open, in threads of their own, as it
 //! may wait until somebody has typed a password.
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -35,8 +35,7 @@ pub struct Told<T> {
 }
 
 pub struct Service<T> {
-    address: Option<String>,
-    read: fn(&Connection) -> zbus::Result<T>,
+    read: fn() -> Result<T, Why>,
     now: Arc<Mutex<Now<T>>>,
 }
 
@@ -47,10 +46,10 @@ struct Now<T> {
 }
 
 impl<T: Clone + Send + 'static> Service<T> {
-    /// `read` asks for everything that the page shows. Without an address it is the bus of the system.
-    pub fn new(address: Option<String>, read: fn(&Connection) -> zbus::Result<T>) -> Self {
+    /// `read` asks for everything that the page shows.
+    pub fn new(read: fn() -> Result<T, Why>) -> Self {
         let told = Told { is: None, why: None, is_busy: false };
-        Self { address, read, now: Arc::new(Mutex::new(Now { told, read: None, is_read: false })) }
+        Self { read, now: Arc::new(Mutex::new(Now { told, read: None, is_read: false })) }
     }
 
     /// For each picture of the page.
@@ -58,29 +57,27 @@ impl<T: Clone + Send + 'static> Service<T> {
         let mut now = lock(&self.now);
         if !now.is_read && !now.told.is_busy && now.read.is_none_or(|read| read.elapsed() > AGAIN) {
             now.is_read = true;
-            self.ask(|_| Ok(()), PATIENCE);
+            self.ask(None::<fn() -> Result<(), Why>>);
         }
         ui.ctx.request_repaint_after(if now.is_read || now.told.is_busy { SOON } else { AGAIN });
         now.told.clone()
     }
 
     /// Changes something, and reads all of it again.
-    pub fn change(&self, job: impl FnOnce(&Connection) -> zbus::Result<()> + Send + 'static) {
+    pub fn change(&self, job: impl FnOnce() -> Result<(), Why> + Send + 'static) {
         let mut now = lock(&self.now);
         if now.told.is_busy {
             return;
         }
         (now.told.is_busy, now.told.why) = (true, None);
-        self.ask(job, LONG_PATIENCE);
+        self.ask(Some(job));
     }
 
-    fn ask(&self, job: impl FnOnce(&Connection) -> zbus::Result<()> + Send + 'static, patience: Duration) {
-        let (address, read, kept) = (self.address.clone(), self.read, Arc::clone(&self.now));
-        let is_change = patience == LONG_PATIENCE;
+    fn ask(&self, job: Option<impl FnOnce() -> Result<(), Why> + Send + 'static>) {
+        let (read, kept, is_change) = (self.read, Arc::clone(&self.now), job.is_some());
         thread::spawn(move || {
-            let connection = connect(address.as_deref(), patience);
-            let done = connection.as_ref().map_err(why).and_then(|it| job(it).map_err(|error| why(&error)));
-            let is = connection.as_ref().map_err(why).and_then(|it| read(it).map_err(|error| why(&error)));
+            let done = job.map_or(Ok(()), |job| job());
+            let is = read();
             let mut now = lock(&kept);
             if is_change {
                 (now.told.is_busy, now.told.why) = (false, done.err());
@@ -105,12 +102,19 @@ fn lock<T>(now: &Mutex<Now<T>>) -> MutexGuard<'_, Now<T>> {
     now.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-fn connect(address: Option<&str>, patience: Duration) -> zbus::Result<Connection> {
-    let builder = match address {
-        Some(address) => connection::Builder::address(address),
-        None => connection::Builder::system(),
-    };
-    zbus::block_on(builder.method_timeout(patience).build())
+/// Asks somebody on the bus of the system.
+pub fn read_on_bus<R>(read: impl FnOnce(&Connection) -> zbus::Result<R>) -> Result<R, Why> {
+    on_bus(PATIENCE, read)
+}
+
+/// The same for what needs rights.
+pub fn change_on_bus(job: impl FnOnce(&Connection) -> zbus::Result<()>) -> Result<(), Why> {
+    on_bus(LONG_PATIENCE, job)
+}
+
+fn on_bus<R>(patience: Duration, job: impl FnOnce(&Connection) -> zbus::Result<R>) -> Result<R, Why> {
+    let connection = zbus::block_on(connection::Builder::system().method_timeout(patience).build());
+    connection.and_then(|connection| job(&connection)).map_err(|error| why(&error))
 }
 
 fn why(error: &Error) -> Why {

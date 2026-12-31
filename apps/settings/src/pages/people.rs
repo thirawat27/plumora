@@ -1,13 +1,13 @@
 //! The people who use the computer, and who of them may change it.
 
-use alovira::{Banner, Icon, ResponseExt, TextField, Ui, Widgets};
+use alovira::{Icon, ResponseExt, TextField, Ui, Widgets};
 use plumora_base::forget;
 use plumora_look::words::to_say;
 
 use crate::here::Here;
 use crate::people::{Form, Person, Twice, add, is_login, login_of, read, remove, set_admin, set_name, set_password};
-use crate::rows::{card, missing, press, row, toggle};
-use crate::service::{Service, Why};
+use crate::rows::{card, failed, missing, press, row, toggle};
+use crate::service::{Service, change_on_bus, read_on_bus};
 
 const NAME: &str = to_say("Name");
 const PASSWORD: &str = to_say("Password");
@@ -19,16 +19,8 @@ const FIELD: f32 = 220.0;
 pub const FINDS: &[&str] = &[NAME, PASSWORD, OTHERS, ADD, ADMIN, to_say("User account")];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    let told = here.computer.people.get_or_insert_with(|| Service::new(None, read)).look(ui);
-    let problem = match &told.why {
-        Some(Why::NotAllowed) => Some(here.say("Nothing was changed, as it was not allowed.")),
-        Some(Why::Other(text)) => Some(text.clone()),
-        _ => None,
-    };
-    if let Some(problem) = problem {
-        ui.add(Banner::warning(problem.as_str()));
-        ui.space(6.0);
-    }
+    let told = here.computer.people.get_or_insert_with(|| Service::new(|| read_on_bus(read))).look(ui);
+    failed(ui, here, told.why.as_ref());
     let Some(people) = &told.is else {
         let text = here.say("The accounts cannot be changed here. It needs the accounts service, accountsservice.");
         return missing(ui, here, &text);
@@ -56,7 +48,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
 
 fn change(here: &Here, job: impl FnOnce(&zbus::Connection) -> zbus::Result<()> + Send + 'static) {
     if let Some(service) = &here.computer.people {
-        service.change(job);
+        service.change(|| change_on_bus(job));
     }
 }
 

@@ -1789,3 +1789,48 @@ msgstr "إضافة"
 
 msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
 msgstr "لا يمكن تغيير الحسابات هنا. تلزم خدمة الحسابات accountsservice."
+
+msgid "Printers"
+msgstr "الطابعات"
+
+msgid "Printer"
+msgstr "طابعة"
+
+msgid "Print on"
+msgstr "الطباعة على"
+
+msgid "Add a printer"
+msgstr "إضافة طابعة"
+
+msgid "Waiting to be printed"
+msgstr "في انتظار الطباعة"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "لا يوجد ما يُطبع به. يلزم CUPS ويجب أن تعمل خدمته."
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "لا توجد طابعة. طابعات الشبكة تظهر وحدها عند تشغيلها."
+
+msgid "Do not print it"
+msgstr "عدم طباعته"
+
+msgid "If a program does not ask"
+msgstr "إذا لم يسأل البرنامج"
+
+msgid "Ready"
+msgstr "جاهزة"
+
+msgid "Prints now"
+msgstr "تطبع الآن"
+
+msgid "Stopped"
+msgstr "متوقفة"
+
+msgid "Go on"
+msgstr "متابعة"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "اسمها أو رقمها في الشبكة مثل 192.168.1.9"

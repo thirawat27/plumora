@@ -1789,3 +1789,48 @@ msgstr "เพิ่ม"
 
 msgid "The accounts cannot be changed here. It needs the accounts service, accountsservice."
 msgstr "เปลี่ยนบัญชีจากที่นี่ไม่ได้ ต้องมีบริการบัญชี accountsservice"
+
+msgid "Printers"
+msgstr "เครื่องพิมพ์"
+
+msgid "Printer"
+msgstr "เครื่องพิมพ์"
+
+msgid "Print on"
+msgstr "พิมพ์ด้วย"
+
+msgid "Add a printer"
+msgstr "เพิ่มเครื่องพิมพ์"
+
+msgid "Waiting to be printed"
+msgstr "รอพิมพ์"
+
+msgid "There is nothing to print with. It needs CUPS, and its service has to run."
+msgstr "เครื่องนี้พิมพ์ไม่ได้ ต้องมี CUPS และเปิดบริการของมัน"
+
+msgid "There is no printer. Those in the network come by themselves when they are on."
+msgstr "ไม่มีเครื่องพิมพ์ เครื่องในเครือข่ายจะขึ้นมาเองเมื่อเปิดอยู่"
+
+msgid "Do not print it"
+msgstr "ยกเลิกการพิมพ์"
+
+msgid "If a program does not ask"
+msgstr "เมื่อโปรแกรมไม่ได้ถาม"
+
+msgid "Ready"
+msgstr "พร้อมใช้"
+
+msgid "Prints now"
+msgstr "กำลังพิมพ์"
+
+msgid "Stopped"
+msgstr "หยุดอยู่"
+
+msgid "Go on"
+msgstr "ทำต่อ"
+
+msgid "Address"
+msgstr "ที่อยู่"
+
+msgid "Its name or number in the network, such as 192.168.1.9"
+msgstr "ชื่อหรือหมายเลขในเครือข่าย เช่น 192.168.1.9"

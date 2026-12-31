@@ -2,14 +2,15 @@
 
 use alovira::access::{AccessNode, Role};
 use alovira::{
-    Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight, Widgets,
-    rect, vec2,
+    Banner, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight,
+    Widgets, rect, vec2,
 };
 use plumora_look::programs::themes;
 use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
 use plumora_look::{button, layout};
 
 use crate::here::Here;
+use crate::service::Why;
 
 const HIGH: f32 = 52.0;
 const HIGH_WITH_NOTE: f32 = 62.0;
@@ -303,6 +304,17 @@ pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting
             here.set_text(setting, &names[place]);
         }
     });
+}
+
+/// Why the last change was not made, if it was not.
+pub fn failed(ui: &mut Ui, here: &Here, why: Option<&Why>) {
+    let text = match why {
+        Some(Why::NotAllowed) => here.say("Nothing was changed, as it was not allowed."),
+        Some(Why::Other(text)) => text.clone(),
+        Some(Why::Missing) | None => return,
+    };
+    ui.add(Banner::warning(text.as_str()));
+    ui.space(6.0);
 }
 
 /// Something that is not there, and why. The daemon may only not have told of it yet, so this waits a moment.

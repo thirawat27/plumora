@@ -7,6 +7,7 @@ mod here;
 mod keys;
 mod pages;
 mod people;
+mod printers;
 mod rows;
 mod service;
 mod side;
