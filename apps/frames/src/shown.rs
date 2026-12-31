@@ -1,0 +1,90 @@
+//! What is shown of a window now, and when it has to be drawn again.
+
+use std::time::Instant;
+
+use plumora_look::Canvas;
+use plumora_look::surface::{FrameId, Frames, TitlePicture};
+
+use crate::title::{self, BUTTONS, LEFT, RIGHT, Title};
+
+pub struct Shown {
+    pub id: FrameId,
+    /// In the last picture. Nothing before the first one.
+    title: Option<Title>,
+    lights: [f32; BUTTONS.len()],
+    lit_at: Instant,
+}
+
+impl Shown {
+    pub fn new(id: FrameId) -> Self {
+        Self { id, title: None, lights: [0.0; BUTTONS.len()], lit_at: Instant::now() }
+    }
+
+    /// Whether a button is still on its way to be lit or dark.
+    pub fn is_moving(&self) -> bool {
+        self.title.as_ref().is_some_and(|title| title.lights != title::lights(title.pointed))
+    }
+
+    /// Draws it when it does not look like that any more.
+    pub fn draw(&mut self, frames: &mut Frames, canvas: &mut Canvas, dark: bool, now: Instant) -> Result<(), String> {
+        let Some(frame) = frames.frame(self.id) else { return Ok(()) };
+        let since = now.duration_since(self.lit_at).as_secs_f32();
+        self.lit_at = now;
+        // After a rest it begins to move now, and not when it stopped.
+        let since = if self.is_moving() { since } else { 0.016 };
+        for (light, wanted) in self.lights.iter_mut().zip(title::lights(frame.pointed)) {
+            *light = nearer(*light, wanted, since);
+        }
+        let room = frame.width.saturating_sub(LEFT + RIGHT);
+        let whole = canvas.width_of(&frame.title, &title::NAME).ceil() as u32;
+        let title = Title {
+            name: frame.title.clone(),
+            name_width: whole.min(room),
+            picture: crate::programs::picture_of(&frame.program),
+            active: frame.active,
+            filled: frame.filled,
+            scale: frame.scale,
+            pointed: frame.pointed,
+            lights: self.lights,
+        };
+        if self.title.as_ref() == Some(&title) {
+            return Ok(());
+        }
+        let size = (LEFT + title.name_width + RIGHT, title::HEIGHT);
+        let image = canvas.draw(size, title.scale, |ui| title.show(ui, dark)).ok_or("the graphics card has failed")?;
+        let picture = TitlePicture {
+            pixels: &image.pixels,
+            size: image.size,
+            left: LEFT,
+            name: title.name_width,
+            right: RIGHT,
+            buttons: &title.buttons(),
+        };
+        frames.show(self.id, &picture).map_err(|error| error.to_string())?;
+        self.title = Some(title);
+        Ok(())
+    }
+}
+
+/// Fast at first, and there after about a sixth of a second.
+fn nearer(light: f32, wanted: f32, seconds: f32) -> f32 {
+    let light = wanted + (light - wanted) * (-seconds / 0.04).exp();
+    if (light - wanted).abs() < 0.02 { wanted } else { light }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::nearer;
+
+    #[test]
+    fn a_light_arrives() {
+        let mut light = 0.0;
+        let steps = (1..100).find(|_| {
+            light = nearer(light, 1.0, 0.016);
+            light == 1.0
+        });
+        assert!(steps.is_some_and(|steps| (5..12).contains(&steps)), "{steps:?}");
+        assert_eq!(nearer(0.3, 0.3, 0.016), 0.3);
+        assert_eq!(nearer(1.0, 0.0, 10.0), 0.0);
+    }
+}

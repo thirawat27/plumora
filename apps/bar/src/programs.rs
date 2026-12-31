@@ -3,18 +3,12 @@
 use std::process::{Command, Stdio};
 use std::thread;
 
-use plumora_look::Picture;
+use plumora_look::{Picture, picture};
 
 pub struct Program {
     pub picture: Picture,
     /// The first of these that is installed is started.
     commands: &'static [&'static [&'static str]],
-}
-
-macro_rules! picture {
-    ($folder:literal, $name:literal) => {
-        Picture { name: $name, svg: include_bytes!(concat!("../../../assets/", $folder, "/", $name, ".svg")) }
-    };
 }
 
 pub const LOGO: Picture = picture!("logo", "plumora");

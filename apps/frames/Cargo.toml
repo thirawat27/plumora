@@ -1,0 +1,14 @@
+[package]
+name = "plumora-frames"
+description = "Draws the titles of windows for the window manager of Plumora"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+alovira.workspace = true
+plumora-look.workspace = true
+
+[lints]
+workspace = true

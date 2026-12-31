@@ -3,15 +3,19 @@
 
 mod client;
 mod error;
+mod frames;
 mod globals;
 mod layer;
 mod pointer;
+mod protocol;
 mod screens;
 mod state;
 mod target;
+mod waiting;
 
 pub use client::Client;
 pub use error::Error;
+pub use frames::{Frame, FrameButton, FrameEvent, FrameId, FrameStyle, Frames, TitlePicture};
 pub use layer::{Depth, Edges, Layer, LayerId, Look};
 pub use plumora_base::Area;
 pub use pointer::{Button, PointerEvent, Shape};

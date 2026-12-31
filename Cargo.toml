@@ -11,6 +11,7 @@ license = "GPL-3.0-only"
 
 [workspace.dependencies]
 alovira = { version = "0.13.1", features = ["unstable"] }
+bitflags = "2.13.4"
 jiff = "1.1.1"
 plumora-base = { path = "crates/base" }
 plumora-look = { path = "crates/look" }
@@ -24,6 +25,7 @@ wayland-backend = { version = "0.3.17", features = ["client_system", "dlopen"] }
 wayland-client = "0.31.15"
 wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
+wayland-scanner = "0.31.11"
 
 [workspace.lints.rust]
 unsafe_code = "deny"

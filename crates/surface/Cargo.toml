@@ -7,13 +7,15 @@ license.workspace = true
 publish = false
 
 [dependencies]
+bitflags.workspace = true
 plumora-base.workspace = true
 raw-window-handle.workspace = true
-rustix = { workspace = true, features = ["event"] }
+rustix = { workspace = true, features = ["event", "fs"] }
 wayland-backend.workspace = true
 wayland-client.workspace = true
 wayland-protocols.workspace = true
 wayland-protocols-wlr.workspace = true
+wayland-scanner.workspace = true
 
 [lints]
 workspace = true

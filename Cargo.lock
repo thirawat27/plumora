@@ -2091,6 +2091,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "plumora-frames"
+version = "1.0.0-alpha.0"
+dependencies = [
+ "alovira",
+ "plumora-look",
+]
+
+[[package]]
 name = "plumora-look"
 version = "1.0.0-alpha.0"
 dependencies = [
@@ -2112,6 +2120,7 @@ dependencies = [
 name = "plumora-surface"
 version = "1.0.0-alpha.0"
 dependencies = [
+ "bitflags 2.13.4",
  "plumora-base",
  "raw-window-handle",
  "rustix 1.1.7",
@@ -2119,6 +2128,7 @@ dependencies = [
  "wayland-client",
  "wayland-protocols",
  "wayland-protocols-wlr",
+ "wayland-scanner",
 ]
 
 [[package]]

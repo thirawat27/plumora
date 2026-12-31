@@ -1,13 +1,26 @@
 //! What Plumora looks like: its colors, its pictures and its layers on the screen, drawn with Alovira.
 
+mod canvas;
 mod graphics;
 mod parts;
 mod pictures;
 mod stage;
 mod theme;
 
+pub use canvas::{Canvas, Image};
 pub use parts::{button, panel};
 pub use pictures::{Picture, show_picture};
 pub use plumora_surface as surface;
 pub use stage::{Program, run};
-pub use theme::theme;
+pub use theme::{TitleColors, theme, title_colors};
+
+/// A drawing of the folder `assets`, by its folder in there and its name. Only for crates in `apps`.
+#[macro_export]
+macro_rules! picture {
+    ($folder:literal, $name:literal) => {
+        $crate::Picture {
+            name: $name,
+            svg: include_bytes!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/", $folder, "/", $name, ".svg")),
+        }
+    };
+}

@@ -1,11 +1,8 @@
 //! The connection with the window manager, and waiting for what it tells.
 
-use std::io;
 use std::os::fd::BorrowedFd;
 use std::time::Instant;
 
-use rustix::event::{PollFd, PollFlags, Timespec, poll};
-use wayland_client::backend::WaylandError;
 use wayland_client::globals::registry_queue_init;
 use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_seat::WlSeat;
@@ -18,6 +15,7 @@ use crate::pointer::{Pointer, Shape};
 use crate::screens::{Screen, Screens};
 use crate::state::{Event, State};
 use crate::target::Target;
+use crate::waiting::wait;
 
 #[derive(Debug)]
 pub struct Client {
@@ -98,46 +96,6 @@ impl Client {
     /// Waits until something happens, but not longer than `until`, and not when one of the files has something to
     /// read. Then there may be no events.
     pub fn wait(&mut self, until: Option<Instant>, files: &[BorrowedFd<'_>]) -> Result<Vec<Event>, Error> {
-        loop {
-            self.queue.dispatch_pending(&mut self.state)?;
-            if !self.state.events.is_empty() {
-                return Ok(std::mem::take(&mut self.state.events));
-            }
-            // A window manager that is busy takes the rest later.
-            let is_sent = match self.connection.flush() {
-                Ok(()) => true,
-                Err(WaylandError::Io(error)) if error.kind() == io::ErrorKind::WouldBlock => false,
-                Err(error) => return Err(error.into()),
-            };
-            let Some(guard) = self.queue.prepare_read() else { continue };
-            let wanted = if is_sent { PollFlags::IN } else { PollFlags::IN | PollFlags::OUT };
-            let connection = guard.connection_fd();
-            let mut all = vec![PollFd::from_borrowed_fd(connection, wanted)];
-            all.extend(files.iter().map(|file| PollFd::from_borrowed_fd(*file, PollFlags::IN)));
-            let left = until.map(|until| {
-                let left = until.saturating_duration_since(Instant::now());
-                Timespec { tv_sec: left.as_secs().cast_signed(), tv_nsec: left.subsec_nanos().into() }
-            });
-            let ready = match poll(&mut all, left.as_ref()) {
-                Ok(ready) => ready,
-                Err(rustix::io::Errno::INTR) => continue,
-                Err(error) => return Err(io::Error::from(error).into()),
-            };
-            let is_told = !all[0].revents().difference(PollFlags::OUT).is_empty();
-            let is_other = all[1..].iter().any(|file| !file.revents().is_empty());
-            drop(all);
-            if is_told {
-                match guard.read() {
-                    Ok(_) => {}
-                    // Another thread, such as one of the graphics driver, was faster.
-                    Err(WaylandError::Io(error)) if error.kind() == io::ErrorKind::WouldBlock => {}
-                    Err(error) => return Err(error.into()),
-                }
-            }
-            if ready == 0 || is_other {
-                self.queue.dispatch_pending(&mut self.state)?;
-                return Ok(std::mem::take(&mut self.state.events));
-            }
-        }
+        wait(&self.connection, &mut self.queue, &mut self.state, |state| &mut state.events, until, files)
     }
 }
