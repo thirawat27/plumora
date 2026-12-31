@@ -195,8 +195,10 @@ cat /tmp/trace
 grep -q "^plumora-bar" /tmp/trace || fail "the bar has not been measured"
 
 # Whatever crashes, the others go on, and it is back within two seconds.
+# Only the oldest of a name counts: a new one of the window manager is on its way to become another program, such as
+# Xwayland.
 parts="luminus-plain plumora-frames plumora-desk plumora-bar plumora-daemon"
-pids() { for part in $parts; do [ "$part" = "$1" ] || pgrep -x "$part"; done; }
+pids() { for part in $parts; do [ "$part" = "$1" ] || pgrep -o -x "$part"; done; }
 for part in plumora-frames plumora-desk plumora-bar plumora-daemon; do
     step "crash $part"
     old=$(pgrep -x $part) || fail "$part is not there"
