@@ -5,6 +5,7 @@ use alovira::{
     Banner, Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight,
     Widgets, rect, vec2,
 };
+pub use plumora_look::ground;
 use plumora_look::programs::themes;
 use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
 use plumora_look::{button, layout};
@@ -42,17 +43,6 @@ pub fn card(ui: &mut Ui, here: &mut Here, rows: impl FnOnce(&mut Ui, &mut Here))
     }
     ui.space(BETWEEN);
     ui.spacing = spacing;
-}
-
-/// Of a card. White buttons and thumbs can be seen on it.
-pub fn ground(ui: &mut Ui, place: Rect) {
-    let (color, line) = if ui.ctx.theme.dark {
-        (Color::WHITE.fade(0.06), Color::WHITE.fade(0.05))
-    } else {
-        (Color::hex(0x2A_1E_5C).fade(0.065), Color::hex(0x2A_1E_5C).fade(0.045))
-    };
-    ui.painter().fill(place, CORNERS, color);
-    ui.painter().stroke(place, CORNERS, 1.0, line);
 }
 
 /// A name with whatever changes it.

@@ -1,5 +1,6 @@
 //! `plumora-bar`, the bars at the edges of the screens.
 
+mod answers;
 mod away;
 mod badges;
 mod bars;
@@ -8,6 +9,7 @@ mod clock;
 mod entries;
 mod notices;
 mod order;
+mod panel;
 mod parts;
 mod programs;
 mod rail;

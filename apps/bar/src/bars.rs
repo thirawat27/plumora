@@ -3,20 +3,22 @@
 use std::collections::HashMap;
 use std::time::Instant;
 
-use alovira::{Motion, Rect, Response, Sense, Ui, vec2};
+use alovira::{Motion, Rect, Response, Ui, vec2};
 use plumora_base::complain;
+use plumora_look::corner;
 use plumora_look::link::{Act, Badge, State, Topic};
 use plumora_look::settings::{BARS, Bar, Edge, Hides, Part};
 use plumora_look::surface::{Depth, Keys, Layer, Look, Screen, WindowId, Wish};
-use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel, show_picture};
+use plumora_look::{Answer, Desktop, Item, Menu, Picture, Popup, Program, Tips, button, panel as ground, show_picture};
 
 use crate::away::{Away, goes};
 use crate::notices::{self, Notices};
 use crate::order::Order;
+use crate::panel::{self, Panel};
 use crate::parts::{Placed, arrange};
 use crate::programs::{self, DESKTOP, LOGO, OVERVIEW};
 use crate::rail::{BUTTON, CORNERS, DEPTH, MARGIN, Rail, area, edges, place, reach};
-use crate::status::Status;
+use crate::status::{Opens, Status};
 use crate::teller::{Teller, side};
 use crate::tray::{self, Spot, Tray};
 use crate::windows::Row;
@@ -49,7 +51,12 @@ pub struct Bars {
     raised: Option<String>,
     /// The screen on which the start menu is open. Without a name it can be any.
     start_on: Option<String>,
+    /// The control panel, as long as it is open.
+    panel: Option<Panel>,
 }
+
+/// Where somebody has opened a menu, and what is in it.
+type Opened = (Spot, Vec<Item<Does>>);
 
 /// What programs and the computer itself show on the bar beside the windows.
 #[derive(Default)]
@@ -97,7 +104,12 @@ impl Program for Bars {
                 keys: Keys::Never,
             }
         };
-        bars(desktop).into_iter().map(layer).chain(self.notices.layer(desktop)).collect()
+        // The panel has all of the notices in it.
+        let more = match &self.panel {
+            Some(panel) => Some(panel.layer(desktop)),
+            None => self.notices.layer(desktop),
+        };
+        bars(desktop).into_iter().map(layer).chain(more).collect()
     }
 
     fn zoom(&self, layer: &Layer, desktop: &Desktop) -> f32 {
@@ -114,6 +126,15 @@ impl Program for Bars {
             let bars: Vec<Bar> = bars(desktop).into_iter().filter_map(on).collect();
             return self.notices.draw(ui, desktop, &bars);
         }
+        if layer.name == panel::NAME {
+            let Some(panel) = &mut self.panel else { return Look { input: Some(Vec::new()), blurred: Vec::new() } };
+            let bars = corner::bars(desktop.settings.get(&BARS), &panel.screen);
+            let (look, is_done) = panel.draw(ui, desktop, &bars, &mut self.signs.status);
+            if is_done {
+                self.close_panel(ui);
+            }
+            return look;
+        }
         // Its layer goes as soon as the window manager has heard it.
         let Some((screen, bar)) = bar_of(layer, desktop) else { return Look::default() };
         if let Some(program) = self.raised.take()
@@ -126,7 +147,8 @@ impl Program for Bars {
         // It stays as long as its menu is open, or its windows are looked at.
         let has_start = self.start_on.as_ref().is_some_and(|name| name.is_empty() || *name == screen.name);
         let is_used = self.menu.as_ref().is_some_and(|menu| menu.popup().on == *layer) || self.tips.holds(layer);
-        let is_used = is_used || has_start;
+        let has_panel = self.panel.as_ref().is_some_and(|it| it.screen.is_empty() || it.screen == screen.name);
+        let is_used = is_used || has_start || has_panel;
         let goes = !is_used && goes(bar.hides, &screen, &desktop.windows, &desktop.spaces);
         let (is_away, rest) = away.follow(goes, ui.ctx.input.pointer.is_some(), Instant::now());
         if let Some(rest) = rest {
@@ -140,18 +162,23 @@ impl Program for Bars {
             return Look { input, blurred: Vec::new() };
         }
         let ground = place(whole, bar.edge, far);
-        panel(ui, ground, CORNERS);
+        self::ground(ui, ground, CORNERS);
         let rail = Rail::new(ground, bar.edge, desktop.words.is_from_right());
         let mut teller = Teller { tips: &mut self.tips, on: layer, rail, edge: bar.edge };
         let hidden = self.hidden.entry(screen.name.clone()).or_default();
         self.signs.tray.tell(desktop);
-        let shown = (&mut self.order, &mut self.signs, has_start);
-        let mut opened = show_parts(ui, &mut teller, shown, (&screen, &bar), desktop, hidden);
+        let shown = (&mut self.order, &mut self.signs, (has_start, has_panel));
+        let (mut opened, opens) = show_parts(ui, &mut teller, shown, (&screen, &bar), desktop, hidden);
         self.tips.end(layer);
         // Its button does that by itself.
         let has_button = bar.parts.iter().flatten().any(|part| *part == Part::Start);
         if has_start && !has_button && is_pressed(ui) {
             desktop.act(Act::Menu(None));
+        }
+        if opens.is_clicked {
+            if self.panel.is_some() { self.close_panel(ui) } else { self.open_panel(screen.name, desktop) }
+        } else if self.panel.is_some() && !opens.is_hovered && is_pressed(ui) {
+            self.close_panel(ui);
         }
         if self.menu.is_none() && opened.is_none() {
             // The program has only now told what is in it.
@@ -205,17 +232,8 @@ impl Program for Bars {
     }
 
     fn topics(&self) -> &[Topic] {
-        &[
-            Topic::Signs,
-            Topic::SignMenu,
-            Topic::Badges,
-            Topic::Network,
-            Topic::Sound,
-            Topic::Power,
-            Topic::Raise,
-            Topic::Menu,
-            Topic::Popups,
-        ]
+        // What only the panel shows costs nothing while it is closed.
+        if self.panel.is_some() { &WITH_PANEL } else { &WITH_PANEL[..USUAL.len()] }
     }
 
     fn hear(&mut self, state: State, desktop: &mut Desktop) {
@@ -228,10 +246,65 @@ impl Program for Bars {
             }
             State::Badges(badges) => self.signs.badges = badges,
             State::Raise(program) => self.raised = Some(program),
-            State::Menu(screen) => self.start_on = screen,
-            State::Popups(popups) => self.notices.hear(popups, desktop),
-            other => self.signs.status.hear(other),
+            State::Menu(screen) => {
+                if screen.is_some() {
+                    self.panel = None;
+                }
+                self.start_on = screen;
+            }
+            State::Panel if self.panel.is_some() => self.panel = None,
+            State::Panel => {
+                let screen = desktop.used_screen().map(|screen| screen.name.clone());
+                self.open_panel(screen.unwrap_or_default(), desktop);
+            }
+            State::Popups(popups) => self.notices.hear(popups, self.panel.is_some(), desktop),
+            other => {
+                if let Some(panel) = &mut self.panel {
+                    panel.hear(&other);
+                }
+                self.signs.status.hear(other);
+            }
         }
+    }
+}
+
+const USUAL: [Topic; 10] = [
+    Topic::Signs,
+    Topic::SignMenu,
+    Topic::Badges,
+    Topic::Network,
+    Topic::Sound,
+    Topic::Power,
+    Topic::Raise,
+    Topic::Menu,
+    Topic::Popups,
+    Topic::Panel,
+];
+
+const WITH_PANEL: [Topic; USUAL.len() + panel::TOPICS.len()] = {
+    let mut all = [Topic::Panel; USUAL.len() + panel::TOPICS.len()];
+    let mut at = 0;
+    while at < all.len() {
+        all[at] = if at < USUAL.len() { USUAL[at] } else { panel::TOPICS[at - USUAL.len()] };
+        at += 1;
+    }
+    all
+};
+
+impl Bars {
+    fn open_panel(&mut self, screen: String, desktop: &mut Desktop) {
+        self.popup_closed();
+        self.notices.leave(desktop);
+        if self.start_on.is_some() {
+            desktop.act(Act::Menu(None));
+        }
+        self.panel = Some(Panel::new(screen));
+    }
+
+    fn close_panel(&mut self, ui: &mut Ui) {
+        self.panel = None;
+        // Its layer goes, and the bar no longer lights the way to it.
+        ui.ctx.request_repaint();
     }
 }
 
@@ -239,16 +312,16 @@ fn all<T>(items: Vec<Item<T>>, does: impl Fn(T) -> Does) -> Vec<Item<Does>> {
     items.into_iter().map(|item| item.map(&does)).collect()
 }
 
-/// Says which menu somebody has opened, and where.
+/// Says which menu somebody has opened and where, and what happens with the parts that open the panel.
 fn show_parts(
     ui: &mut Ui,
     teller: &mut Teller,
-    (order, signs, has_start): (&mut Order, &mut Signs, bool),
+    (order, signs, (has_start, has_panel)): (&mut Order, &mut Signs, (bool, bool)),
     (screen, bar): (&Screen, &Bar),
     desktop: &mut Desktop,
     hidden: &mut Vec<WindowId>,
-) -> Option<(Spot, Vec<Item<Does>>)> {
-    let mut menu = None;
+) -> (Option<Opened>, Opens) {
+    let (mut menu, mut opens) = (None, Opens::default());
     let rail = &teller.rail.clone();
     // A small bar has no room for a second line.
     let lines = if rail.is_upright || bar.zoom() >= 0.9 { 2 } else { 1 };
@@ -303,15 +376,19 @@ fn show_parts(
                 }
             }
             Part::Status => {
-                signs.status.show(ui, teller, &status, start, desktop);
+                if has_panel && long > 0.0 {
+                    let light = ui.surface.fill();
+                    ui.painter().fill(place, 12.0, light);
+                }
+                opens.join(signs.status.show(ui, teller, &status, start, desktop));
                 if let Some(Placed { part: Part::Clock, start: next, .. }) = placed.get(number + 1) {
                     line(ui, rail, (start + long + next) / 2.0);
                 }
             }
             Part::Clock => {
+                let response = button(ui, "clock", place, has_panel);
                 clock.show(ui, place);
-                let id = ui.name("clock");
-                let response = ui.interact(id, place, Sense::Hover);
+                opens.add(&response);
                 teller.tell(ui, &response, place, &clock.whole);
             }
             Part::Programs => {
@@ -324,7 +401,7 @@ fn show_parts(
             }
         }
     }
-    menu
+    (menu, opens)
 }
 
 fn is_pressed(ui: &Ui) -> bool {

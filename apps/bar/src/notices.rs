@@ -1,13 +1,13 @@
 //! The messages of programs that pop up: cards in a corner of the screen.
 
-use alovira::input::Key;
 use alovira::{Id, Motion, Rect, Ui, rect};
+use plumora_look::Desktop;
 use plumora_look::link::{Act, Notice, NoticeAct, Weight};
 use plumora_look::settings::{Bar, Edge, Hides, NOTICE_CORNER, NOTICE_FULLSCREEN, NoticeCorner};
-use plumora_look::surface::{Depth, Edges, Keys, Layer, Look, Wish};
-use plumora_look::{Desktop, Field};
+use plumora_look::surface::{Depth, Edges, Keys, Layer, Look};
 
-use crate::card::{self, CORNERS, Card, Does, WIDTH};
+use crate::answers::{self, Reply};
+use crate::card::{CORNERS, Card, WIDTH};
 use crate::rail::{DEPTH, MARGIN, area};
 
 pub const NAME: &str = "plumora-notices";
@@ -26,6 +26,8 @@ pub struct Notices {
     reply: Option<Reply>,
     /// Somebody looks at them, and so none goes. The daemon knows it.
     is_held: bool,
+    /// Those that somebody has seen in the panel, with their time. They do not pop up again.
+    seen: Vec<(u32, i64)>,
 }
 
 struct Shown {
@@ -34,13 +36,6 @@ struct Shown {
     goes: bool,
     /// Where it is on the layer.
     y: f32,
-}
-
-/// What somebody writes to one of them.
-struct Reply {
-    number: u32,
-    field: Field,
-    had_keys: bool,
 }
 
 /// Which side of the screen, and whether above. Lines end at the left where they are read from the right.
@@ -54,8 +49,19 @@ fn corner(desktop: &Desktop) -> (bool, bool) {
     }
 }
 
+/// A new one can have the number of an old one.
+fn mark(notice: &Notice) -> (u32, i64) {
+    (notice.number, notice.time)
+}
+
 impl Notices {
-    pub fn hear(&mut self, popups: Vec<Notice>, desktop: &mut Desktop) {
+    /// In the panel they can all be seen already.
+    pub fn hear(&mut self, mut popups: Vec<Notice>, has_panel: bool, desktop: &mut Desktop) {
+        self.seen.retain(|seen| popups.iter().any(|notice| mark(notice) == *seen));
+        if has_panel {
+            self.see(popups.iter());
+        }
+        popups.retain(|notice| !self.seen.contains(&mark(notice)));
         if self.cards.is_empty() {
             self.screen = desktop.used_screen().map(|screen| screen.name.clone());
         }
@@ -77,6 +83,19 @@ impl Notices {
         }
         // It may have begun anew, and know nothing of it.
         desktop.act(Act::Notice(NoticeAct::Hold(self.is_held)));
+    }
+
+    /// The panel shows them all now. Only an urgent one still stands there after it.
+    pub fn leave(&mut self, desktop: &mut Desktop) {
+        self.reply = None;
+        let all = std::mem::take(&mut self.cards);
+        self.see(all.iter().map(|shown| &shown.notice));
+        self.cards.extend(all.into_iter().filter(|shown| shown.notice.weight == Weight::Urgent && !shown.goes));
+        self.hold(false, desktop);
+    }
+
+    fn see<'a>(&mut self, notices: impl Iterator<Item = &'a Notice>) {
+        self.seen.extend(notices.filter(|notice| notice.weight != Weight::Urgent).map(mark));
     }
 
     /// None as long as there is nothing to see.
@@ -116,11 +135,11 @@ impl Notices {
         let mut at = if is_above { top } else { bottom };
         let (mut does, mut places) = (Vec::new(), Vec::new());
         let mut gone = Vec::new();
-        self.follow_keys(ui, &mut does);
+        does.extend(answers::follow_keys(ui, &mut self.reply));
         for shown in &mut self.cards {
             let number = shown.notice.number;
             let mut reply = self.reply.as_mut().filter(|reply| reply.number == number);
-            let card = Card::new(ui, &shown.notice, desktop, lines, reply.is_some());
+            let card = Card::new(ui, &shown.notice, desktop, (lines, None), reply.is_some());
             let id = Id::new(("notice", number));
             let far = &mut |to| ui.ctx.animate(id.with("far"), to, Motion::SMOOTH);
             if std::mem::take(&mut shown.is_new) {
@@ -158,7 +177,8 @@ impl Notices {
         }
         self.cards.retain(|shown| !gone.contains(&shown.notice.number));
         for (number, done) in does {
-            self.act(ui, number, done, desktop);
+            let from = self.cards.iter().find(|shown| shown.notice.number == number).map(|it| &it.notice.from);
+            answers::act(ui, &mut self.reply, (number, from), done, desktop);
         }
         let pointer = ui.ctx.input.pointer;
         let is_looked_at = pointer.is_some_and(|at| places.iter().any(|(place, goes)| !goes && place.contains(at)));
@@ -169,61 +189,10 @@ impl Notices {
         Look { input: Some(areas(&places)), blurred }
     }
 
-    /// Enter sends the answer, and Escape leaves it. So does a click elsewhere as long as nothing is written.
-    fn follow_keys(&mut self, ui: &mut Ui, does: &mut Vec<(u32, Does)>) {
-        let Some(reply) = &mut self.reply else { return };
-        let is_focused = ui.ctx.input.focused;
-        reply.had_keys |= is_focused;
-        let is_left = reply.had_keys && !is_focused && reply.field.text().is_empty();
-        if ui.ctx.input.take_key(Key::Escape) || is_left {
-            does.push((reply.number, Does::Leave));
-        } else if ui.ctx.input.take_key(Key::Enter) {
-            does.push((reply.number, Does::Send));
-        }
-    }
-
     fn hold(&mut self, is: bool, desktop: &mut Desktop) {
         if self.is_held != is {
             self.is_held = is;
             desktop.act(Act::Notice(NoticeAct::Hold(is)));
-        }
-    }
-
-    fn act(&mut self, ui: &mut Ui, number: u32, does: Does, desktop: &mut Desktop) {
-        match does {
-            Does::Close => {
-                desktop.act(Act::Notice(NoticeAct::Close(number)));
-            }
-            Does::Choose(button) => {
-                desktop.act_with_pass(move |token| Act::Notice(NoticeAct::Choose { number, button, token }));
-            }
-            Does::Raise => {
-                let from = self.cards.iter().find(|shown| shown.notice.number == number).map(|it| &it.notice.from);
-                let is_its = |window: &str| {
-                    let program = desktop.programs.of_window(window).map_or(window, |program| program.id.as_str());
-                    from.is_some_and(|from| program.eq_ignore_ascii_case(&from.program))
-                };
-                let window = desktop.windows.iter().find(|window| is_its(&window.program)).map(|window| window.id);
-                if let Some(window) = window {
-                    desktop.wish(window, Wish::Use);
-                }
-                desktop.act(Act::Notice(NoticeAct::Close(number)));
-            }
-            Does::Reply => {
-                let mut field = Field::new(None, card::LONGEST);
-                field.begin(ui.ctx.time());
-                self.reply = Some(Reply { number, field, had_keys: false });
-                ui.ctx.request_repaint();
-            }
-            Does::Send => {
-                let Some(reply) = self.reply.take_if(|reply| !reply.field.text().trim().is_empty()) else { return };
-                let text = reply.field.text().trim().to_string();
-                desktop.act(Act::Notice(NoticeAct::Reply { number, text }));
-            }
-            Does::Leave => {
-                self.reply = None;
-                ui.ctx.request_repaint();
-            }
         }
     }
 }
@@ -283,10 +252,25 @@ mod tests {
     }
 
     #[test]
+    fn what_was_seen_in_the_panel_does_not_pop_up_again() {
+        let (mut notices, mut desktop) = (Notices::default(), desktop("en_US.UTF-8"));
+        let urgent = Notice { weight: Weight::Urgent, ..notice(2) };
+        notices.hear(vec![notice(1), urgent.clone()], false, &mut desktop);
+        notices.leave(&mut desktop);
+        notices.hear(vec![notice(1), urgent.clone(), notice(3)], true, &mut desktop);
+        let shown = |notices: &Notices| notices.cards.iter().map(|shown| shown.notice.number).collect::<Vec<_>>();
+        assert_eq!(shown(&notices), [2]);
+        // The panel has closed, and the first one says something else.
+        let other = Notice { time: 5, ..notice(1) };
+        notices.hear(vec![other, urgent, notice(3), notice(4)], false, &mut desktop);
+        assert_eq!(shown(&notices), [2, 1, 4]);
+    }
+
+    #[test]
     fn they_glide_in_and_out_and_leave_nothing_behind() {
         let (mut notices, mut desktop, mut seen) = (Notices::default(), desktop("en_US.UTF-8"), seen());
         assert!(notices.layer(&desktop).is_none());
-        notices.hear(vec![notice(1), notice(2)], &mut desktop);
+        notices.hear(vec![notice(1), notice(2)], false, &mut desktop);
         let layer = notices.layer(&desktop).unwrap();
         assert!(layer.edges.right && !layer.edges.left && layer.depth == Depth::Top && layer.keys == Keys::Never);
         let first = seen.draw(&mut notices, &mut desktop, Vec::new()).input.unwrap()[0];
@@ -296,10 +280,10 @@ mod tests {
         // The bar is below, and the newer one above.
         assert_eq!(there[0].y + there[0].height, 600 - 76);
         assert!(there[1].y + there[1].height + 8 == there[0].y && there[1].y > 10, "{there:?}");
-        notices.hear(vec![notice(2)], &mut desktop);
+        notices.hear(vec![notice(2)], false, &mut desktop);
         let there = seen.rest(&mut notices, &mut desktop).input.unwrap();
         assert_eq!((there.len(), there[0].y + there[0].height), (1, 600 - 76));
-        notices.hear(Vec::new(), &mut desktop);
+        notices.hear(Vec::new(), false, &mut desktop);
         assert!(notices.layer(&desktop).is_some(), "it still glides away");
         assert_eq!(seen.draw(&mut notices, &mut desktop, Vec::new()).input, Some(Vec::new()));
         seen.rest(&mut notices, &mut desktop);
@@ -311,10 +295,10 @@ mod tests {
         let (mut notices, mut desktop, mut seen) = (Notices::default(), desktop("en_US.UTF-8"), seen());
         let button = |number: u32| Button { name: number.to_string(), text: "Something".into() };
         let high = |number| Notice { buttons: (0..4).map(button).collect(), ..notice(number) };
-        notices.hear(vec![high(1), high(2), high(3)], &mut desktop);
+        notices.hear(vec![high(1), high(2), high(3)], false, &mut desktop);
         let there = seen.rest(&mut notices, &mut desktop).input.unwrap();
         assert!(there.len() == 2 && there.iter().all(|area| area.y >= 10), "{there:?}");
-        notices.hear(vec![high(2), high(3)], &mut desktop);
+        notices.hear(vec![high(2), high(3)], false, &mut desktop);
         let there = seen.rest(&mut notices, &mut desktop).input.unwrap();
         assert_eq!((there.len(), there[0].y + there[0].height), (2, 600 - 76));
     }
@@ -325,7 +309,7 @@ mod tests {
         let mut at = |corner: &str| {
             desktop.settings.set_typed("notices.corner", corner).unwrap();
             let (mut notices, mut seen) = (Notices::default(), seen());
-            notices.hear(vec![notice(1)], &mut desktop);
+            notices.hear(vec![notice(1)], false, &mut desktop);
             let layer = notices.layer(&desktop).unwrap();
             let area = seen.rest(&mut notices, &mut desktop).input.unwrap()[0];
             (layer.edges.left, area.x, area.y)
@@ -338,7 +322,7 @@ mod tests {
     #[test]
     fn an_answer_has_the_keyboard_and_then_nobody() {
         let (mut notices, mut desktop, mut seen) = (Notices::default(), desktop("en_US.UTF-8"), seen());
-        notices.hear(vec![notice(1)], &mut desktop);
+        notices.hear(vec![notice(1)], false, &mut desktop);
         let there = seen.rest(&mut notices, &mut desktop).input.unwrap()[0];
         // The last of its buttons.
         let at = vec2((there.x + there.width - 40) as f32, (there.y + there.height - 28) as f32);
@@ -359,7 +343,7 @@ mod tests {
     #[test]
     fn an_urgent_one_is_over_everything() {
         let (mut notices, mut desktop) = (Notices::default(), desktop("en_US.UTF-8"));
-        notices.hear(vec![Notice { weight: Weight::Urgent, ..notice(1) }], &mut desktop);
+        notices.hear(vec![Notice { weight: Weight::Urgent, ..notice(1) }], false, &mut desktop);
         assert_eq!(notices.layer(&desktop).unwrap().depth, Depth::Overlay);
     }
 }

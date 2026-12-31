@@ -177,6 +177,57 @@ msgstr "الشهر التالي"
 msgid "Previous month"
 msgstr "الشهر السابق"
 
+msgid "Control panel"
+msgstr "لوحة التحكم"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Back to today"
+msgstr "العودة إلى اليوم"
+
+msgid "Open in the settings"
+msgstr "فتح في الإعدادات"
+
+msgid "Settings of the notifications"
+msgstr "إعدادات الإشعارات"
+
+msgid "Close all"
+msgstr "إغلاق الكل"
+
+msgid "just now"
+msgstr "الآن"
+
+msgid "{count} min ago"
+msgstr "قبل {count} د"
+
+msgid "{count} h ago"
+msgstr "قبل {count} س"
+
+msgid "{count} d ago"
+msgstr "قبل {count} ي"
+
+msgid "Until its hour ends"
+msgstr "حتى انتهاء وقته"
+
+msgid "{count} devices"
+msgstr "الأجهزة: {count}"
+
+msgid "Play"
+msgstr "تشغيل"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Play the one before"
+msgstr "تشغيل السابق"
+
+msgid "Play the next one"
+msgstr "تشغيل التالي"
+
+msgid "Place in what is played"
+msgstr "موضع التشغيل"
+
 # Networks
 
 msgid "Network"

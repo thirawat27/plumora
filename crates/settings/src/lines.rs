@@ -39,8 +39,10 @@ static SAME: [(&dyn Named, &str); 27] = [
     (&REMEMBER, "remember"),
 ];
 
-/// Keys and fingers that do something which the window manager does not know, or does without a desktop.
-const OF_OURS: [(&str, &str); 7] = [
+/// Keys and fingers that do something which the window manager does not know, or does without a desktop. Everybody can
+/// write other lines for them. Music listens behind a locked screen and beside the open panel too, which closes with the
+/// key that opens it.
+const OF_OURS: [(&str, &str); 11] = [
     ("key alt+f2", "ask run"),
     ("key super+v", "ask clips"),
     ("key super+.", "ask emoji"),
@@ -48,9 +50,17 @@ const OF_OURS: [(&str, &str); 7] = [
     ("key super+tab", "ask overview"),
     ("swipe 3 up", "ask overview open"),
     ("swipe 3 down", "ask overview close"),
+    ("key super+a always", PANEL),
+    ("key play locked always", "run plumora play"),
+    ("key play-next locked always", "run plumora next"),
+    ("key play-previous locked always", "run plumora back"),
 ];
 
-/// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here, because the last one counts.
+/// Opens and closes the control panel.
+pub const PANEL: &str = "run plumora panel";
+
+/// Its file: the keys of ours, the lines that somebody has written for it, and below them what was chosen here,
+/// because the last one counts.
 /// What nobody has chosen here is left to those lines.
 fn text(settings: &Settings, own: &str) -> String {
     let mut text = String::from("# Written by Plumora from its settings. A change in here does not stay.\n");
@@ -105,7 +115,8 @@ fn text(settings: &Settings, own: &str) -> String {
         line(&format!("screen {screen}"), &is);
     }
     for (keys, does) in settings.get(&KEYS) {
-        line(&format!("key {keys}"), &does);
+        let always = if does == PANEL { " always" } else { "" };
+        line(&format!("key {keys}{always}"), &does);
     }
     let layouts = settings.get(&LAYOUTS);
     if !layouts.is_empty() {
@@ -150,7 +161,7 @@ fn write(settings: &Settings, own: &[PathBuf], place: &Path) -> io::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{SAME, text};
+    use super::{PANEL, SAME, text, write};
     use crate::Settings;
 
     #[test]
@@ -196,6 +207,23 @@ mod tests {
                 "keyboard options = caps:escape",
             ]
         );
+    }
+
+    #[test]
+    fn the_keys_of_the_desktop_give_way_to_those_of_a_person() {
+        let folder = std::env::temp_dir().join(format!("plumora-lines-{}", std::process::id()));
+        let (own, place) = (folder.join("own.conf"), folder.join("run/luminus.conf"));
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(&own, "key play = run mine\n").unwrap();
+        let mut settings = Settings::default();
+        settings.set_typed("keyboard.keys", r#"["super+a = none", "super+q = run plumora panel"]"#).unwrap();
+        write(&settings, &[own], &place).unwrap();
+        let text = std::fs::read_to_string(&place).unwrap();
+        std::fs::remove_dir_all(folder).unwrap();
+        let at = |line: &str| text.find(&format!("\n{line}\n")).unwrap_or_else(|| panic!("{line}: {text}"));
+        assert!(at("key play locked always = run plumora play") < at("key play = run mine"));
+        assert!(at(&format!("key super+a always = {PANEL}")) < at("key super+a = none"));
+        at(&format!("key super+q always = {PANEL}"));
     }
 
     #[test]

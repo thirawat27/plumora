@@ -1,5 +1,6 @@
 //! What keys do: the usual ones of the window manager, and what somebody has chosen instead.
 
+use plumora_look::settings::PANEL;
 use plumora_look::words::to_say;
 
 /// Lines for the window manager: keys, and what they do.
@@ -64,7 +65,13 @@ pub const SYSTEM: &[Usual] = &[
     usual("super+v", "ask clips", to_say("What you have copied")),
     usual("super+.", "ask emoji", to_say("Emoji")),
     usual("ctrl+alt+delete", "ask leave", to_say("Log out or shut down")),
+    usual("super+a", PANEL, to_say("Control panel")),
 ];
+
+/// Whether this page lists it with a name.
+pub fn is_usual(does: &str) -> bool {
+    all().any(|one| one.does == does)
+}
 
 /// The name of a usual key that this page does not list, but that does something as well.
 const OTHERS: &[(&str, &str)] = &[

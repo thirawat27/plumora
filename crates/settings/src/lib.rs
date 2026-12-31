@@ -14,7 +14,7 @@ mod table;
 pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
 pub use kinds::{Choice, Kind, Names, Number, Switch, Text};
-pub use lines::{own_lines, tell_manager};
+pub use lines::{PANEL, own_lines, tell_manager};
 pub use manager::*;
 pub use notices::*;
 pub use setting::{Named, Setting};

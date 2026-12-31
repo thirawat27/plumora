@@ -3,15 +3,18 @@
 use std::sync::Arc;
 
 use alovira::access::{AccessNode, Role};
+use alovira::input::Key;
 use alovira::text::TextLayout;
 use alovira::{Color, Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_look::link::{Button, Notice, Weight as Urgency};
 use plumora_look::{
-    CALLS, Desktop, Field, Picture, button, layout, panel, picture, show_face, show_icon, show_picture,
+    CALLS, Desktop, Field, Picture, button, ground, layout, panel, picture, show_face, show_icon, show_picture, spot,
 };
 
 pub const WIDTH: f32 = 372.0;
 pub const CORNERS: f32 = 16.0;
+/// The same in a list.
+const FLAT: f32 = 12.0;
 /// An answer is one line, and ends here.
 pub const LONGEST: usize = 2000;
 
@@ -60,11 +63,20 @@ pub struct Card<'a> {
     words: Vec<(Does, Arc<TextLayout>)>,
     is_mirrored: bool,
     replies: bool,
+    /// It lies in a list, and not on the windows.
+    is_flat: bool,
     pub high: f32,
 }
 
 impl<'a> Card<'a> {
-    pub fn new(ui: &mut Ui, notice: &'a Notice, desktop: &Desktop, lines: usize, replies: bool) -> Self {
+    /// The texts have so many lines. In a list it says how old it is.
+    pub fn new(
+        ui: &mut Ui,
+        notice: &'a Notice,
+        desktop: &Desktop,
+        (lines, age): (usize, Option<&str>),
+        replies: bool,
+    ) -> Self {
         let words = &desktop.words;
         let wide = WIDTH - 2.0 * PAD - FACE - SPACE;
         // Many programs call themselves by the name of their file.
@@ -73,7 +85,8 @@ impl<'a> Card<'a> {
             "" => words.say("A program"),
             name => name,
         };
-        let name = layout(ui, name, &NAME, Some(wide - CLOSE));
+        let named = age.map(|age| format!("{name} · {age}"));
+        let name = layout(ui, named.as_deref().unwrap_or(name), &NAME, Some(wide - CLOSE));
         let title = layout(ui, &notice.title, &TITLE, Some(wide));
         let text = (!notice.text.is_empty()).then(|| layout(ui, &notice.text, &TEXT.max_lines(lines), Some(wide)));
         let mut buttons: Vec<(Does, &str)> = Vec::new();
@@ -105,7 +118,17 @@ impl<'a> Card<'a> {
         let rows = words.len().div_ceil(BESIDE) as f32;
         high += if rows > 0.0 { SPACE + rows * (BUTTON + BETWEEN) - BETWEEN } else { 0.0 };
         let is_mirrored = desktop.words.is_from_right();
-        Self { notice, name, title, text, words, is_mirrored, replies, high: (high + PAD).ceil() }
+        Self {
+            notice,
+            name,
+            title,
+            text,
+            words,
+            is_mirrored,
+            replies,
+            is_flat: age.is_some(),
+            high: (high + PAD).ceil(),
+        }
     }
 
     /// Something that begins so far from the side where lines begin.
@@ -122,17 +145,29 @@ impl<'a> Card<'a> {
             let name = format!("{}: {}", notice.from.name, notice.title);
             AccessNode::new(id, Role::Group, card, &name).value(notice.text.clone())
         });
-        panel(ui, card, CORNERS);
+        let corners = if self.is_flat { FLAT } else { CORNERS };
+        if self.is_flat {
+            ground(ui, card)
+        } else {
+            panel(ui, card, CORNERS)
+        }
         let whole = ui.interact(id, card, alovira::Sense::Click);
-        if whole.clicked && !self.replies {
+        let mut is_chosen = whole.clicked;
+        if self.is_flat {
+            ui.focusable(&whole);
+            spot(ui, &whole, false);
+            ui.focus_ring(id, card, corners);
+            is_chosen |= whole.focused && (ui.ctx.input.take_key(Key::Enter) || ui.ctx.input.take_key(Key::Space));
+        }
+        if is_chosen && !self.replies {
             does = Some(if notice.opens { Does::Choose(Button::WHOLE.into()) } else { Does::Raise });
         }
         if whole.hovered && !self.replies {
             let light = ui.surface.fill().fade(0.35);
-            ui.painter().fill(card, Corners::Round(CORNERS), light);
+            ui.painter().fill(card, Corners::Round(corners), light);
         }
         if notice.weight == Urgency::Urgent {
-            ui.painter().stroke(card, CORNERS, 2.0, CALLS);
+            ui.painter().stroke(card, corners, 2.0, CALLS);
         }
         self.show_face(ui, card, desktop);
         let (ink, quiet) = (ui.surface.text(), ui.surface.secondary());

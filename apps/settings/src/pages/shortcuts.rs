@@ -5,7 +5,7 @@ use plumora_look::settings::{KEYS, Kind};
 use plumora_look::words::to_say;
 
 use crate::here::{Asked, Here};
-use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, keys_of, shown, take_away, taken};
+use crate::keys::{Lines, PLACES, SYSTEM, Usual, WINDOWS, can_be, give, is_usual, keys_of, shown, take_away, taken};
 use crate::rows::{amount, card, one_of_said, row};
 
 const OWN: &str = to_say("Your own");
@@ -30,6 +30,7 @@ pub const FINDS: &[&str] = &[
     SYSTEM[2].name,
     SYSTEM[3].name,
     SYSTEM[5].name,
+    SYSTEM[6].name,
 ];
 
 /// How the command of Plumora starts a program, whatever its file says.
@@ -134,7 +135,8 @@ fn press(ui: &mut Ui, here: &mut Here, does: &str, now: Option<&str>) {
 
 fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
     let mut gone = None;
-    let mine: Vec<_> = lines.iter().enumerate().filter(|(_, (_, does))| does.starts_with(RUN)).collect();
+    let is_own = |does: &str| does.starts_with(RUN) && !is_usual(does);
+    let mine: Vec<_> = lines.iter().enumerate().filter(|(_, (_, does))| is_own(does)).collect();
     for (place, (keys, does)) in mine {
         let program = does.strip_prefix(START).and_then(|id| here.desktop.programs.called(id));
         let name = program.map_or_else(|| does[RUN.len()..].to_string(), |program| program.name.clone());
@@ -154,7 +156,7 @@ fn own(ui: &mut Ui, here: &mut Here, lines: &mut Lines) {
     let waits = here.computer.keys.clone().filter(|asked| lines.iter().all(|(_, does)| *does != asked.does));
     let new = |start: &str, but: Option<&str>| {
         let does = waits.as_ref().map(|asked| asked.does.as_str())?;
-        let is_it = does.starts_with(start) && but.is_none_or(|but| !does.starts_with(but));
+        let is_it = is_own(does) && does.starts_with(start) && but.is_none_or(|but| !does.starts_with(but));
         is_it.then(|| does.to_string())
     };
 

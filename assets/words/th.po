@@ -177,6 +177,57 @@ msgstr "เดือนถัดไป"
 msgid "Previous month"
 msgstr "เดือนก่อนหน้า"
 
+msgid "Control panel"
+msgstr "แผงควบคุม"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Back to today"
+msgstr "กลับไปวันนี้"
+
+msgid "Open in the settings"
+msgstr "เปิดในการตั้งค่า"
+
+msgid "Settings of the notifications"
+msgstr "ตั้งค่าการแจ้งเตือน"
+
+msgid "Close all"
+msgstr "ปิดทั้งหมด"
+
+msgid "just now"
+msgstr "เมื่อครู่"
+
+msgid "{count} min ago"
+msgstr "{count} นาทีที่แล้ว"
+
+msgid "{count} h ago"
+msgstr "{count} ชั่วโมงที่แล้ว"
+
+msgid "{count} d ago"
+msgstr "{count} วันที่แล้ว"
+
+msgid "Until its hour ends"
+msgstr "จนกว่าจะหมดเวลา"
+
+msgid "{count} devices"
+msgstr "{count} อุปกรณ์"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Play the one before"
+msgstr "เล่นรายการก่อนหน้า"
+
+msgid "Play the next one"
+msgstr "เล่นรายการถัดไป"
+
+msgid "Place in what is played"
+msgstr "ตำแหน่งที่เล่นอยู่"
+
 # Networks
 
 msgid "Network"

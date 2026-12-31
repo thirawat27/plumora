@@ -3,8 +3,10 @@
 use std::sync::Arc;
 
 use alovira::text::TextLayout;
-use alovira::{Color, Icon, Rect, Sense, TextStyle, Ui, icons, rect, vec2};
-use plumora_look::link::{Act, Battery, Device, Flow, Network, Sound, SoundAct, Source, Stand, State, Trouble, Way};
+use alovira::{Color, Icon, Rect, Response, Sense, TextStyle, Ui, icons, rect, vec2};
+use plumora_look::link::{
+    Act, Battery, Device, Flow, Network, Power, Sound, SoundAct, Source, Stand, State, Trouble, Way,
+};
 use plumora_look::programs::Start;
 use plumora_look::settings::BAR_PERCENT;
 use plumora_look::words::Words;
@@ -16,7 +18,7 @@ use crate::teller::Teller;
 const BESIDE: f32 = 12.0;
 const BETWEEN: f32 = 8.0;
 const SIGN: f32 = 20.0;
-const BATTERY: f32 = 27.0;
+pub const BATTERY: f32 = 27.0;
 /// One below the other at a side of the screen.
 const HIGH: f32 = 26.0;
 /// How much louder a step of the wheel makes it, and how far such a step is.
@@ -42,9 +44,9 @@ const MARK: Icon = Icon::line("Warning", "M12 5V13.5M12 18.6H12.1").weight(1.9);
 
 #[derive(Default)]
 pub struct Status {
-    network: Network,
-    sound: Sound,
-    battery: Option<Battery>,
+    pub network: Network,
+    pub sound: Sound,
+    pub power: Power,
     /// What the wheel has turned since the last whole step.
     turned: f32,
 }
@@ -56,20 +58,29 @@ enum What {
     Battery(Battery),
 }
 
-impl What {
-    fn page(self) -> &'static str {
-        match self {
-            Self::Network => "network",
-            Self::Sound => "sound",
-            Self::Battery(_) => "power",
-        }
+/// Each page is an action of the program, so that the menu of its button has them too.
+pub fn open_settings(page: &str, desktop: &Desktop) {
+    if let Some(program) = desktop.programs.called("plumora-settings") {
+        start(program, &Start { action: Some(page), ..Start::default() });
     }
 }
 
-/// Each page is an action of the program, so that the menu of its button has them too.
-fn open_settings(page: &str, desktop: &Desktop) {
-    if let Some(program) = desktop.programs.called("plumora-settings") {
-        start(program, &Start { action: Some(page), ..Start::default() });
+/// What somebody does with a part that opens the panel.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Opens {
+    pub is_hovered: bool,
+    pub is_clicked: bool,
+}
+
+impl Opens {
+    pub fn add(&mut self, response: &Response) {
+        self.is_hovered |= response.hovered;
+        self.is_clicked |= response.clicked;
+    }
+
+    pub fn join(&mut self, other: Self) {
+        self.is_hovered |= other.is_hovered;
+        self.is_clicked |= other.is_clicked;
     }
 }
 
@@ -99,7 +110,7 @@ impl Status {
         match state {
             State::Network(network) => self.network = network,
             State::Sound(sound) => self.sound = sound,
-            State::Power(power) => self.battery = power.battery,
+            State::Power(power) => self.power = power,
             _ => {}
         }
     }
@@ -109,7 +120,7 @@ impl Status {
         let is_large = lines == 1 && !rail.is_upright;
         let shows_percent = !rail.is_upright && desktop.settings.get(&BAR_PERCENT);
         let style = if is_large { PERCENT_IN_LINE } else { PERCENT };
-        let text = self.battery.filter(|_| shows_percent).map(|battery| format!("{}%", battery.level));
+        let text = self.power.battery.filter(|_| shows_percent).map(|battery| format!("{}%", battery.level));
         let percent = text.map(|text| layout(ui, &text, &style, None));
         let mut signs = Vec::new();
         let mut add = |what, long| signs.push((what, if rail.is_upright { HIGH } else { long }));
@@ -119,17 +130,27 @@ impl Status {
         if self.output().is_some() {
             add(What::Sound, SIGN);
         }
-        if let Some(battery) = self.battery {
+        if let Some(battery) = self.power.battery {
             add(What::Battery(battery), BATTERY + percent.as_ref().map_or(0.0, |text| text.size.x + 4.0));
         }
         Shown { signs, percent, size: if is_large { 21.0 } else { 18.0 } }
     }
 
-    fn output(&self) -> Option<&Device> {
+    /// The one that plays.
+    pub fn output(&self) -> Option<&Device> {
         self.sound.outputs.iter().find(|output| output.is_chosen).or(self.sound.outputs.first())
     }
 
-    pub fn show(&mut self, ui: &mut Ui, teller: &mut Teller, shown: &Shown, start: f32, desktop: &mut Desktop) {
+    /// Says for each sign whether somebody points at it, and has clicked it.
+    pub fn show(
+        &mut self,
+        ui: &mut Ui,
+        teller: &mut Teller,
+        shown: &Shown,
+        start: f32,
+        desktop: &mut Desktop,
+    ) -> Opens {
+        let mut opens = Opens::default();
         let rail = teller.rail;
         let all: f32 = shown.signs.iter().map(|(_, long)| long).sum();
         let (mut at, gap) =
@@ -154,18 +175,19 @@ impl Status {
                     about_sound(output, words)
                 }
                 What::Battery(battery) => {
-                    show_battery(ui, place, &rail, *battery, shown.percent.as_ref());
+                    let long = if rail.is_upright { BATTERY } else { place.width() };
+                    let place = Rect::from_center_size(place.center(), vec2(long, place.height()));
+                    show_battery(ui, place, *battery, rail.is_mirrored, shown.percent.as_ref());
                     about_battery(*battery, words)
                 }
             };
             teller.tell(ui, &response, around, &tip);
-            if response.clicked {
-                open_settings(what.page(), desktop);
-            }
+            opens.add(&response);
             if *what == What::Sound && response.hovered {
                 self.turn(ui.ctx.input.scroll.y, desktop);
             }
         }
+        opens
     }
 
     /// The wheel over the sound makes it louder or quieter.
@@ -226,7 +248,7 @@ fn has_tunnel(network: &Network) -> bool {
     network.tunnels.iter().any(|tunnel| tunnel.stand == Stand::On)
 }
 
-fn sound_sign(output: &Device) -> Icon {
+pub fn sound_sign(output: &Device) -> Icon {
     match output.level.loud {
         _ if output.level.is_silent => icons::SPEAKER_MUTE,
         0 => icons::SPEAKER_MUTE,
@@ -236,11 +258,10 @@ fn sound_sign(output: &Device) -> Icon {
 }
 
 /// One that is as full as the real one.
-fn show_battery(ui: &mut Ui, place: Rect, rail: &Rail, battery: Battery, percent: Option<&Arc<TextLayout>>) {
+pub fn show_battery(ui: &mut Ui, place: Rect, battery: Battery, is_mirrored: bool, percent: Option<&Arc<TextLayout>>) {
     let line = ui.surface.text();
     let fills = battery.flow == Flow::Fills;
-    let left = if rail.is_mirrored { place.max.x - BATTERY } else { place.min.x };
-    let left = if rail.is_upright { place.center().x - BATTERY / 2.0 } else { left };
+    let left = if is_mirrored { place.max.x - BATTERY } else { place.min.x };
     let middle = place.center().y;
     let case = rect(left + 0.5, middle - 6.5, 23.0, 13.0);
     ui.painter().stroke(case, 4.0, 1.4, line);
@@ -258,7 +279,7 @@ fn show_battery(ui: &mut Ui, place: Rect, rail: &Rail, battery: Battery, percent
         ui.painter().icon(case.center(), 11.0, icons::BOLT, line);
     }
     if let Some(text) = percent {
-        let left = if rail.is_mirrored { place.min.x } else { place.max.x - text.size.x };
+        let left = if is_mirrored { place.min.x } else { place.max.x - text.size.x };
         ui.painter().text(vec2(left.round(), (middle - text.size.y / 2.0).round()), text, line);
     }
 }
@@ -286,7 +307,7 @@ fn about_sound(output: &Device, words: &Words) -> String {
     format!("{} · {how}", output.name)
 }
 
-fn about_battery(battery: Battery, words: &Words) -> String {
+pub fn about_battery(battery: Battery, words: &Words) -> String {
     let what = if battery.is_ups { words.say("UPS") } else { words.say("Battery") };
     let level = format!("{what} · {}%", battery.level);
     let Some(minutes) = battery.minutes else {
