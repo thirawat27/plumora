@@ -5,6 +5,9 @@ use plumora_look::link::{Act, Light, Network, Power, Sound, State};
 use plumora_look::settings::{Choice, Setting, Switch, Text};
 use plumora_look::{Desktop, layout};
 
+/// Layouts of keyboards: their names for the system, such as `us(dvorak)`, and for people.
+pub type Layouts = Vec<(String, String)>;
+
 /// Nothing of that what the daemon has not told yet.
 #[derive(Default)]
 pub struct Computer {
@@ -14,6 +17,9 @@ pub struct Computer {
     pub screen: Option<Light>,
     /// The Wi-Fi network whose password somebody types, and what is typed.
     pub asked: Option<(plumora_look::link::NetId, String)>,
+    /// The layouts of keyboards that there are, and the themes by what they have.
+    pub layouts: Option<Layouts>,
+    pub themes: std::collections::HashMap<String, Vec<String>>,
     pub about: Option<Vec<(&'static str, String)>>,
 }
 

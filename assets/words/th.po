@@ -931,3 +931,204 @@ msgstr "ชมพู"
 
 msgid "Gray"
 msgstr "เทา"
+
+msgid "Windows"
+msgstr "หน้าต่าง"
+
+msgid "Mouse and touchpad"
+msgstr "เมาส์และทัชแพด"
+
+msgid "Keyboard"
+msgstr "แป้นพิมพ์"
+
+msgid "Usual programs"
+msgstr "โปรแกรมหลัก"
+
+msgid "Languages of the keyboard"
+msgstr "ภาษาของแป้นพิมพ์"
+
+msgid "Add a language"
+msgstr "เพิ่มภาษา"
+
+msgid "Caps Lock is"
+msgstr "ปุ่ม Caps Lock ทำหน้าที่"
+
+msgid "How fast a held key repeats"
+msgstr "ความเร็วเมื่อกดปุ่มค้าง"
+
+msgid "Wait before it repeats"
+msgstr "รอก่อนเริ่มซ้ำ"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "เปิดปุ่มตัวเลขฝั่งขวาตั้งแต่เข้าระบบ"
+
+msgid "Try it here"
+msgstr "ลองพิมพ์ตรงนี้"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "ไม่ทำอะไร"
+
+msgid "Times in a second"
+msgstr "ครั้งต่อวินาที"
+
+msgid "Add one to choose for yourself"
+msgstr "เพิ่มภาษาเพื่อเลือกเอง"
+
+msgid "That of the system"
+msgstr "ตามระบบ"
+
+msgid "Super+Space goes to the next one"
+msgstr "กด Super+Space เพื่อสลับภาษา"
+
+msgid "Further up"
+msgstr "เลื่อนขึ้น"
+
+msgid "Remove"
+msgstr "เอาออก"
+
+msgid "Mouse"
+msgstr "เมาส์"
+
+msgid "Touchpad"
+msgstr "ทัชแพด"
+
+msgid "Pointer"
+msgstr "ตัวชี้"
+
+msgid "Speed of the pointer"
+msgstr "ความเร็วตัวชี้"
+
+msgid "How far it scrolls"
+msgstr "ระยะเลื่อน"
+
+msgid "Move the page and not the view"
+msgstr "เลื่อนตามนิ้ว"
+
+msgid "For the left hand"
+msgstr "สำหรับคนถนัดซ้าย"
+
+msgid "Always as fast as the hand"
+msgstr "ความเร็วคงที่ตามมือ"
+
+msgid "Both buttons are the middle one"
+msgstr "กดสองปุ่มแทนปุ่มกลาง"
+
+msgid "Tap to click"
+msgstr "แตะเพื่อคลิก"
+
+msgid "Tap and drag"
+msgstr "แตะแล้วลาก"
+
+msgid "Rest while you type"
+msgstr "พักขณะพิมพ์"
+
+msgid "Size of the pointer"
+msgstr "ขนาดตัวชี้"
+
+msgid "Look of the pointer"
+msgstr "แบบของตัวชี้"
+
+msgid "Good for games"
+msgstr "เหมาะกับการเล่นเกม"
+
+msgid "As on a phone"
+msgstr "เหมือนบนโทรศัพท์"
+
+msgid "Changes the buttons with each other"
+msgstr "สลับปุ่มซ้ายกับขวา"
+
+msgid "When they are pressed at once"
+msgstr "เมื่อกดพร้อมกัน"
+
+msgid "Two fingers are the right button"
+msgstr "แตะสองนิ้วแทนคลิกขวา"
+
+msgid "Open programs follow after a restart"
+msgstr "โปรแกรมที่เปิดอยู่จะเปลี่ยนตามเมื่อเปิดใหม่"
+
+msgid "Icons"
+msgstr "ไอคอน"
+
+msgid "Web"
+msgstr "เว็บ"
+
+msgid "Mail"
+msgstr "อีเมล"
+
+msgid "Files and folders"
+msgstr "ไฟล์และโฟลเดอร์"
+
+msgid "Texts"
+msgstr "ข้อความ"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "รูปภาพ"
+
+msgid "Music"
+msgstr "เพลง"
+
+msgid "Videos"
+msgstr "วิดีโอ"
+
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+msgid "Store"
+msgstr "ร้านโปรแกรม"
+
+msgid "No programs are installed that could be chosen."
+msgstr "ยังไม่ได้ติดตั้งโปรแกรมให้เลือก"
+
+msgid "Room around windows"
+msgstr "ระยะห่างรอบหน้าต่าง"
+
+msgid "Round corners"
+msgstr "ความโค้งของมุม"
+
+msgid "Shadows"
+msgstr "เงา"
+
+msgid "Use the window below the pointer"
+msgstr "ใช้หน้าต่างที่ตัวชี้อยู่"
+
+msgid "Bring it to the front too"
+msgstr "ยกขึ้นมาข้างหน้าด้วย"
+
+msgid "Corners of the screen"
+msgstr "มุมจอ"
+
+msgid "Where they share the screen"
+msgstr "เมื่อวางหลายหน้าต่างบนจอเดียว"
+
+msgid "Without a click"
+msgstr "ไม่ต้องคลิก"
+
+msgid "As many as there are after the login"
+msgstr "จำนวนเมื่อเข้าระบบ"
+
+msgid "Workspace before"
+msgstr "พื้นที่ทำงานก่อนหน้า"
+
+msgid "At the top left"
+msgstr "บนซ้าย"
+
+msgid "At the top right"
+msgstr "บนขวา"
+
+msgid "At the bottom left"
+msgstr "ล่างซ้าย"
+
+msgid "At the bottom right"
+msgstr "ล่างขวา"

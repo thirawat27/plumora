@@ -5,7 +5,8 @@ use alovira::{
     Color, ComboBox, Corners, Icon, Insets, Motion, Rect, Sense, Slider, TextStyle, Toggle, Ui, Vec2, Weight, Widgets,
     rect, vec2,
 };
-use plumora_look::settings::{Choice, Kind, Named, Setting, Switch};
+use plumora_look::programs::themes;
+use plumora_look::settings::{Choice, Kind, Named, Number, Setting, Switch, Text};
 use plumora_look::{button, layout};
 
 use crate::here::Here;
@@ -40,12 +41,12 @@ pub fn card(ui: &mut Ui, here: &mut Here, rows: impl FnOnce(&mut Ui, &mut Here))
     ui.spacing = spacing;
 }
 
-/// Of a card. It is lighter than the window, so that both can be told apart.
+/// Of a card. White buttons and thumbs can be seen on it.
 pub fn ground(ui: &mut Ui, place: Rect) {
     let (color, line) = if ui.ctx.theme.dark {
         (Color::WHITE.fade(0.06), Color::WHITE.fade(0.05))
     } else {
-        (Color::WHITE, Color::hex(0x2A_1E_5C).fade(0.09))
+        (Color::hex(0x2A_1E_5C).fade(0.065), Color::hex(0x2A_1E_5C).fade(0.045))
     };
     ui.painter().fill(place, CORNERS, color);
     ui.painter().stroke(place, CORNERS, 1.0, line);
@@ -124,6 +125,13 @@ fn back(ui: &mut Ui, here: &mut Here, setting: &dyn Named) {
         if alovira::ResponseExt::tooltip(button, ui, &tip).clicked {
             here.act(plumora_look::link::Act::Forget { name: setting.name().into() });
         }
+    }
+}
+
+/// A thin line around something white that lies on the window itself.
+pub fn around(ui: &mut Ui, place: Rect) {
+    if !ui.ctx.theme.dark {
+        ui.painter().fill(place.expand(1.0), Corners::Capsule, Color::hex(0x2A_1E_5C).fade(0.13));
     }
 }
 
@@ -251,6 +259,42 @@ pub fn colors(ui: &mut Ui, here: &Here, all: &[(Color, String)], chosen: Option<
     wanted
 }
 
+/// A number to choose with a slider, and what it counts.
+pub fn number(ui: &mut Ui, here: &mut Here, name: &'static str, note: &str, setting: &Setting<Number>, unit: &str) {
+    let name = here.say(name);
+    let note = if note.is_empty() { String::new() } else { here.say(note) };
+    let now = here.desktop.settings.get(setting);
+    let (least, most) = (setting.kind.least, setting.kind.most);
+    row(ui, here, &name, &note, |ui, here| {
+        back(ui, here, setting);
+        let mut to = now;
+        if ui.add(Slider::new(name.as_str(), &mut to, least..=most).width(SLIDER)).changed && to != now {
+            here.set_written(setting.name, to.to_string());
+        }
+        amount(ui, &format!("{now}{unit}"));
+    });
+}
+
+/// One of the themes in the folders with icons. `part` is the folder or the file that such a theme has.
+pub fn theme(ui: &mut Ui, here: &mut Here, name: &'static str, setting: &Setting<Text>, part: &str, usual: &str) {
+    let name = here.say(name);
+    let now = here.desktop.settings.get(setting);
+    let known = here.computer.themes.entry(part.to_string()).or_insert_with(|| themes(part)).clone();
+    let mut names = vec![usual.to_string()];
+    names.extend(known.into_iter().filter(|known| known != usual));
+    let mut place = names.iter().position(|name| *name == now).unwrap_or(usize::MAX);
+    let mut said = names.clone();
+    if usual == "default" {
+        said[0] = here.say("That of the system");
+    }
+    row(ui, here, &name, "", |ui, here| {
+        back(ui, here, setting);
+        if one_of_said(ui, &name, &mut place, &said) {
+            here.set_text(setting, &names[place]);
+        }
+    });
+}
+
 /// Something that is not there, and why. The daemon may only not have told of it yet, so this waits a moment.
 pub fn missing(ui: &mut Ui, here: &mut Here, text: &str) {
     const WAIT: f64 = 1.0;
@@ -274,6 +318,7 @@ pub fn press(ui: &mut Ui, here: &Here, name: &str) -> bool {
     let place = ui.allocate(vec2(ui.available_width(), used.y));
     let left = if here.is_mirrored { place.max.x - used.x } else { place.min.x };
     let area = Rect::from_min_max(vec2(left, place.min.y), place.max + vec2(place.width(), 0.0));
+    around(ui, rect(left, place.min.y, used.x, used.y));
     let placed = ui.at(id.with("button"), area, |ui| ui.row(|ui| ui.button(name).clicked)).inner;
     if placed.rect.size() != used {
         ui.ctx.set(id, placed.rect.size());

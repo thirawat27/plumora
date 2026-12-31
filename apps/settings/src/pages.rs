@@ -3,11 +3,15 @@
 mod about;
 mod bar;
 mod display;
+mod keyboard;
+mod mouse;
 mod network;
 mod personalize;
 mod power;
+mod programs;
 mod sound;
 mod time;
+mod windows;
 
 use alovira::Ui;
 use plumora_look::words::to_say;
@@ -31,7 +35,7 @@ const DEVICES: &str = to_say("Devices");
 const SYSTEM: &str = to_say("System");
 
 /// Those of a group come one after the other.
-pub static PAGES: [Page; 8] = [
+pub static PAGES: [Page; 12] = [
     Page {
         name: "personalize",
         title: to_say("Personalize"),
@@ -47,6 +51,14 @@ pub static PAGES: [Page; 8] = [
         icon: picture!("icons", "bar"),
         finds: bar::FINDS,
         draw: bar::draw,
+    },
+    Page {
+        name: "windows",
+        title: to_say("Windows"),
+        group: PERSONAL,
+        icon: picture!("icons", "windows-arranged"),
+        finds: windows::FINDS,
+        draw: windows::draw,
     },
     Page {
         name: "display",
@@ -65,6 +77,22 @@ pub static PAGES: [Page; 8] = [
         draw: sound::draw,
     },
     Page {
+        name: "mouse",
+        title: to_say("Mouse and touchpad"),
+        group: DEVICES,
+        icon: picture!("icons", "mouse"),
+        finds: mouse::FINDS,
+        draw: mouse::draw,
+    },
+    Page {
+        name: "keyboard",
+        title: to_say("Keyboard"),
+        group: DEVICES,
+        icon: picture!("icons", "keyboard"),
+        finds: keyboard::FINDS,
+        draw: keyboard::draw,
+    },
+    Page {
         name: "network",
         title: to_say("Network"),
         group: DEVICES,
@@ -79,6 +107,14 @@ pub static PAGES: [Page; 8] = [
         icon: picture!("icons", "energy"),
         finds: power::FINDS,
         draw: power::draw,
+    },
+    Page {
+        name: "programs",
+        title: to_say("Usual programs"),
+        group: SYSTEM,
+        icon: picture!("icons", "program"),
+        finds: programs::FINDS,
+        draw: programs::draw,
     },
     Page {
         name: "time",
@@ -139,7 +175,7 @@ mod tests {
             }),
             screen: Some(Light { now: 50, most: 100 }),
             asked: Some((id, "secret".into())),
-            about: None,
+            ..Computer::default()
         }
     }
 

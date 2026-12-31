@@ -6,7 +6,10 @@ use plumora_look::{Desktop, button, layout, show_picture};
 
 use crate::find::find;
 use crate::pages::PAGES;
+use crate::rows::around;
 
+/// The field for that.
+const SEARCH: f32 = 36.0;
 const HIGH: f32 = 34.0;
 const HIGH_FOUND: f32 = 48.0;
 const ICON: f32 = 22.0;
@@ -24,6 +27,8 @@ type Chosen = Option<(usize, Option<&'static str>)>;
 pub fn show(ui: &mut Ui, side: &mut Side, open: usize, desktop: &Desktop) -> Chosen {
     let wide = ui.available_width();
     let hint = desktop.words.say("Find a setting");
+    let place = ui.cursor();
+    around(ui, rect(place.x, place.y, wide, SEARCH));
     ui.add(TextField::new(hint, &mut side.wanted).search().width(wide));
     ui.space(4.0);
     ui.spacing = 2.0;

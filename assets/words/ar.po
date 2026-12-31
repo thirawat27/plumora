@@ -931,3 +931,204 @@ msgstr "وردي"
 
 msgid "Gray"
 msgstr "رمادي"
+
+msgid "Windows"
+msgstr "النوافذ"
+
+msgid "Mouse and touchpad"
+msgstr "الفأرة ولوحة اللمس"
+
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+msgid "Usual programs"
+msgstr "البرامج المعتادة"
+
+msgid "Languages of the keyboard"
+msgstr "لغات لوحة المفاتيح"
+
+msgid "Add a language"
+msgstr "إضافة لغة"
+
+msgid "Caps Lock is"
+msgstr "مفتاح Caps Lock يعمل كـ"
+
+msgid "How fast a held key repeats"
+msgstr "سرعة تكرار المفتاح المضغوط"
+
+msgid "Wait before it repeats"
+msgstr "الانتظار قبل التكرار"
+
+msgid "Numbers at the right side are on after the login"
+msgstr "تشغيل الأرقام الجانبية عند الدخول"
+
+msgid "Try it here"
+msgstr "جرّب هنا"
+
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Nothing"
+msgstr "لا شيء"
+
+msgid "Times in a second"
+msgstr "مرات في الثانية"
+
+msgid "Add one to choose for yourself"
+msgstr "أضف لغة لتختار بنفسك"
+
+msgid "That of the system"
+msgstr "حسب النظام"
+
+msgid "Super+Space goes to the next one"
+msgstr "ينتقل Super+Space إلى التالية"
+
+msgid "Further up"
+msgstr "إلى الأعلى"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Mouse"
+msgstr "الفأرة"
+
+msgid "Touchpad"
+msgstr "لوحة اللمس"
+
+msgid "Pointer"
+msgstr "المؤشر"
+
+msgid "Speed of the pointer"
+msgstr "سرعة المؤشر"
+
+msgid "How far it scrolls"
+msgstr "مسافة التمرير"
+
+msgid "Move the page and not the view"
+msgstr "تحريك الصفحة لا العرض"
+
+msgid "For the left hand"
+msgstr "لليد اليسرى"
+
+msgid "Always as fast as the hand"
+msgstr "بسرعة اليد دائمًا"
+
+msgid "Both buttons are the middle one"
+msgstr "الزران معًا هما الزر الأوسط"
+
+msgid "Tap to click"
+msgstr "النقر باللمس"
+
+msgid "Tap and drag"
+msgstr "اللمس والسحب"
+
+msgid "Rest while you type"
+msgstr "التوقف أثناء الكتابة"
+
+msgid "Size of the pointer"
+msgstr "حجم المؤشر"
+
+msgid "Look of the pointer"
+msgstr "شكل المؤشر"
+
+msgid "Good for games"
+msgstr "مناسب للألعاب"
+
+msgid "As on a phone"
+msgstr "كما في الهاتف"
+
+msgid "Changes the buttons with each other"
+msgstr "يبدّل الزرين"
+
+msgid "When they are pressed at once"
+msgstr "عند ضغطهما معًا"
+
+msgid "Two fingers are the right button"
+msgstr "إصبعان للزر الأيمن"
+
+msgid "Open programs follow after a restart"
+msgstr "تتبعه البرامج المفتوحة بعد إعادة تشغيلها"
+
+msgid "Icons"
+msgstr "الأيقونات"
+
+msgid "Web"
+msgstr "الويب"
+
+msgid "Mail"
+msgstr "البريد"
+
+msgid "Files and folders"
+msgstr "الملفات والمجلدات"
+
+msgid "Texts"
+msgstr "النصوص"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pictures"
+msgstr "الصور"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "Videos"
+msgstr "الفيديو"
+
+msgid "Terminal"
+msgstr "الطرفية"
+
+msgid "Store"
+msgstr "المتجر"
+
+msgid "No programs are installed that could be chosen."
+msgstr "لا توجد برامج مثبتة للاختيار."
+
+msgid "Room around windows"
+msgstr "المساحة حول النوافذ"
+
+msgid "Round corners"
+msgstr "استدارة الزوايا"
+
+msgid "Shadows"
+msgstr "الظلال"
+
+msgid "Use the window below the pointer"
+msgstr "استخدام النافذة تحت المؤشر"
+
+msgid "Bring it to the front too"
+msgstr "إحضارها إلى الأمام أيضًا"
+
+msgid "Corners of the screen"
+msgstr "زوايا الشاشة"
+
+msgid "Where they share the screen"
+msgstr "حيث تتقاسم الشاشة"
+
+msgid "Without a click"
+msgstr "دون نقر"
+
+msgid "As many as there are after the login"
+msgstr "العدد عند الدخول"
+
+msgid "Workspace before"
+msgstr "مساحة العمل السابقة"
+
+msgid "At the top left"
+msgstr "أعلى اليسار"
+
+msgid "At the top right"
+msgstr "أعلى اليمين"
+
+msgid "At the bottom left"
+msgstr "أسفل اليسار"
+
+msgid "At the bottom right"
+msgstr "أسفل اليمين"
