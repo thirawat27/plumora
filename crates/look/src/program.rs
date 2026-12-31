@@ -43,6 +43,15 @@ pub trait Program {
         1.0
     }
 
+    /// Whether it locks the screens as it begins. Then its layers are those of [`Depth::Lock`](plumora_surface::Depth), and
+    /// only [`unlock`](Desktop::unlock) shows everything again and ends it.
+    fn locks(&self) -> bool {
+        false
+    }
+
+    /// Nobody sees anything else any more.
+    fn locked(&mut self) {}
+
     /// Whether it has to know the windows and the workspaces.
     fn follows_windows(&self) -> bool {
         false

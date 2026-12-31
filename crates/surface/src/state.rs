@@ -50,6 +50,17 @@ use crate::screens::{ScreenId, Screens};
 use crate::spaces::Spaces;
 use crate::windows::{MenuWanted, WindowId, Windows};
 
+/// Of a program that wants to lock the screens.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum Stand {
+    #[default]
+    Waits,
+    /// Nobody sees anything else any more.
+    Locked,
+    /// Another program has locked them.
+    Refused,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Event {
     /// One has come or gone.
@@ -77,6 +88,10 @@ pub enum Event {
     Spaces,
     /// The window manager blurs again, or not any more, such as when that took too long.
     Blur,
+    /// The screens are [locked](crate::Client::lock), and nobody sees anything else any more.
+    Locked,
+    /// They are not, because another program has locked them.
+    Refused,
     /// Somebody wants the menu, mostly by the key with the logo. Only after
     /// [`follow_windows`](crate::Client::follow_windows), or while a layer has the keyboard.
     Menu,
@@ -99,6 +114,7 @@ pub(crate) struct State {
     /// The number of the last click or key.
     pub(crate) last: Option<u32>,
     pub(crate) can_blur: bool,
+    pub(crate) lock: Stand,
     /// The last word that lets a window come to the front.
     pub(crate) pass: Option<String>,
     pub(crate) events: Vec<Event>,

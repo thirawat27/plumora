@@ -11,6 +11,7 @@ use raw_window_handle::{
 use wayland_client::protocol::wl_surface::WlSurface;
 use wayland_client::{Connection, Proxy};
 use wayland_protocols::ext::background_effect::v1::client::ext_background_effect_surface_v1::ExtBackgroundEffectSurfaceV1;
+use wayland_protocols::ext::session_lock::v1::client::ext_session_lock_surface_v1::ExtSessionLockSurfaceV1;
 use wayland_protocols::wp::fractional_scale::v1::client::wp_fractional_scale_v1::WpFractionalScaleV1;
 use wayland_protocols::wp::viewporter::client::wp_viewport::WpViewport;
 use wayland_protocols::xdg::decoration::zv1::client::zxdg_toplevel_decoration_v1::ZxdgToplevelDecorationV1;
@@ -23,6 +24,7 @@ use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1::ZwlrL
 #[derive(Debug)]
 pub(crate) enum Role {
     Layer(ZwlrLayerSurfaceV1),
+    Lock(ExtSessionLockSurfaceV1),
     Popup(XdgSurface, XdgPopup),
     Window {
         of: XdgSurface,
@@ -54,6 +56,7 @@ impl Drop for Objects {
         self.viewport.destroy();
         match &self.role {
             Role::Layer(layer) => layer.destroy(),
+            Role::Lock(lock) => lock.destroy(),
             Role::Popup(surface, popup) => {
                 popup.destroy();
                 surface.destroy();

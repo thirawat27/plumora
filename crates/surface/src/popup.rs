@@ -84,19 +84,20 @@ where
 {
     let shell = globals.shell.as_ref()?;
     let on = layers.target(popup.on)?;
+    let parent = match &on.0.role {
+        Role::Layer(_) => None,
+        Role::Popup(parent, _) | Role::Window { of: parent, .. } => Some(parent),
+        Role::Lock(_) => return None,
+    };
     let keys = popup.takes_clicks.then(|| layers.begin_keys(popup.on));
     let id = layers.next();
     let surface = globals.compositor.create_surface(handle, ());
     let of = shell.get_xdg_surface(&surface, handle, id);
     let place = popup.place(shell, handle);
-    let own = match &on.0.role {
-        Role::Layer(layer) => {
-            let own = of.get_popup(None, &place, handle, id);
-            layer.get_popup(&own);
-            own
-        }
-        Role::Popup(parent, _) | Role::Window { of: parent, .. } => of.get_popup(Some(parent), &place, handle, id),
-    };
+    let own = of.get_popup(parent, &place, handle, id);
+    if let Role::Layer(layer) = &on.0.role {
+        layer.get_popup(&own);
+    }
     place.destroy();
     if let Some((seat, serial)) = click.filter(|_| popup.takes_clicks) {
         own.grab(seat, serial);

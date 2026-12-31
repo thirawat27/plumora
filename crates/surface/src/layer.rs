@@ -51,6 +51,9 @@ pub enum Depth {
     Top,
     /// Everything, also a window that fills the screen.
     Overlay,
+    /// Everything, and nothing else is seen: [`Client::lock`](crate::Client::lock) has to come before. It lies on all of
+    /// its screen, whatever else the layer says.
+    Lock,
 }
 
 /// The edges of the screen at which a layer lies. Between two that face each other it is as long as they are apart.
@@ -227,7 +230,7 @@ impl Layers {
             Depth::Background => zwlr_layer_shell_v1::Layer::Background,
             Depth::Bottom => zwlr_layer_shell_v1::Layer::Bottom,
             Depth::Top => zwlr_layer_shell_v1::Layer::Top,
-            Depth::Overlay => zwlr_layer_shell_v1::Layer::Overlay,
+            Depth::Overlay | Depth::Lock => zwlr_layer_shell_v1::Layer::Overlay,
         };
         let edges = [
             (layer.edges.top, Anchor::Top),
@@ -277,8 +280,10 @@ impl Layers {
             role,
             surface,
         };
-        // Without a picture this only asks how large it may be.
-        objects.surface.commit();
+        // Without a picture this only asks how large it may be. What locks a screen hears it at once, and has to have one.
+        if !matches!(objects.role, Role::Lock(_)) {
+            objects.surface.commit();
+        }
         let shown = Shown {
             objects: Arc::new(objects),
             size: None,

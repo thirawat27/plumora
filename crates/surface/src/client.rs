@@ -8,21 +8,23 @@ use wayland_client::globals::{GlobalList, registry_queue_init};
 use wayland_client::protocol::wl_output::WlOutput;
 use wayland_client::protocol::wl_seat::WlSeat;
 use wayland_client::{Connection, EventQueue, Proxy};
+use wayland_protocols::ext::session_lock::v1::client::ext_session_lock_v1::ExtSessionLockV1;
 
 use crate::captures::{Captures, WindowPicture};
 use crate::clipboard::Clipboard;
 use crate::combination::Claim;
 use crate::error::Error;
 use crate::globals::Globals;
-use crate::keyboard::{KeyAgain, Keyboard};
-use crate::layer::{Keys, Layer, LayerId, Layers, Look};
+use crate::keyboard::{KeyAgain, Keyboard, Typing};
+use crate::layer::{Depth, Keys, Layer, LayerId, Layers, Look};
+use crate::lock;
 use crate::own::{self, Deed, OwnWindow};
 use crate::passes;
 use crate::pointer::{Pointer, Shape};
 use crate::popup::{self, Popup};
 use crate::screens::{Screen, ScreenId, Screens};
 use crate::spaces::{Space, SpaceId, Spaces};
-use crate::state::{Event, State};
+use crate::state::{Event, Stand, State};
 use crate::target::Target;
 use crate::waiting::wait;
 use crate::windows::{Choosing, Window, WindowId, Windows, Wish};
@@ -34,6 +36,7 @@ pub struct Client {
     queue: EventQueue<State>,
     state: State,
     seat: Option<WlSeat>,
+    lock: Option<ExtSessionLockV1>,
 }
 
 impl Client {
@@ -61,6 +64,7 @@ impl Client {
             clipboard: Clipboard::default(),
             last: None,
             can_blur: false,
+            lock: Stand::default(),
             pass: None,
             events: Vec::new(),
         };
@@ -75,7 +79,7 @@ impl Client {
         state.clipboard = Clipboard::new(&list, seat.as_ref(), &handle);
         // The names of the screens, what the seat has, and whether there is blur.
         queue.roundtrip(&mut state)?;
-        Ok(Self { connection, offered: list, queue, state, seat })
+        Ok(Self { connection, offered: list, queue, state, seat, lock: None })
     }
 
     pub fn screens(&self) -> Vec<Screen> {
@@ -156,7 +160,34 @@ impl Client {
         let State { globals, screens, layers, .. } = &mut self.state;
         // On a screen that has just gone the window manager closes it at once, and says so.
         let output = screens.output(layer.screen);
+        if layer.depth == Depth::Lock {
+            return match self.lock.as_ref().zip(output) {
+                Some((lock, output)) => {
+                    lock::open(layers, &self.connection, &self.queue.handle(), globals, lock, output)
+                }
+                None => layers.next(),
+            };
+        }
         layers.open(&self.connection, &self.queue.handle(), globals, output, layer)
+    }
+
+    /// Locks the screens. [`Event::Locked`] or [`Event::Refused`] says how it went.
+    pub fn lock(&mut self) -> Result<(), Error> {
+        self.lock = Some(lock::begin(&self.offered, &self.queue.handle())?);
+        Ok(())
+    }
+
+    /// Shows everything again, and waits until the window manager has heard it. Without this they stay locked, whatever
+    /// becomes of this program.
+    pub fn unlock(&mut self) -> Result<(), Error> {
+        while self.lock.is_some() && self.state.lock == Stand::Waits {
+            self.queue.blocking_dispatch(&mut self.state)?;
+        }
+        if let Some(lock) = self.lock.take().filter(|_| self.state.lock == Stand::Locked) {
+            lock.unlock_and_destroy();
+            self.queue.roundtrip(&mut self.state)?;
+        }
+        Ok(())
     }
 
     /// Its first [`Event::Resized`] says that it can be drawn. [`Event::Closed`] says that somebody wants to close it, and
@@ -245,6 +276,11 @@ impl Client {
         keyboard.claim = parts
             .filter(|_| is)
             .map(|((claims, surface), seat)| (id, Claim::new(claims, surface, seat, &self.queue.handle())));
+    }
+
+    /// How the keyboard writes now. Another one comes with [`KeyEvent::Held`](crate::KeyEvent).
+    pub fn typing(&self) -> Typing {
+        self.state.keyboard.typing()
     }
 
     /// The keys that were pressed last, such as `super+shift+left`. Nothing if they only count together with others.

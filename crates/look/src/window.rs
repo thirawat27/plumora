@@ -161,3 +161,35 @@ pub(crate) fn fitting(window: &OwnWindow, screens: &[Screen]) -> (u32, u32) {
     }
     size
 }
+
+#[cfg(test)]
+mod tests {
+    use plumora_settings::{Bar, Edge, Hides};
+    use plumora_surface::{OwnWindow, Screen, ScreenId};
+
+    use super::{beside_bars, fitting};
+
+    #[test]
+    fn a_window_fits_on_the_smallest_screen() {
+        let window = OwnWindow { program: "one", title: String::new(), size: (920, 620), least: (560, 360) };
+        let screen = |size| Screen { id: ScreenId::default(), name: "DP-1".into(), size };
+        let of =
+            |sizes: &[Option<(u32, u32)>]| fitting(&window, &sizes.iter().copied().map(screen).collect::<Vec<_>>());
+        assert_eq!(of(&[None]), (920, 620));
+        assert_eq!(of(&[Some((1920, 1080))]), (920, 620));
+        assert_eq!(of(&[Some((1920, 1080)), Some((800, 600))]), (776, 500));
+        assert_eq!(of(&[Some((320, 240))]), (560, 360));
+    }
+
+    #[test]
+    fn a_bar_hides_no_part_of_a_new_window() {
+        let screens = [Screen { id: ScreenId::default(), name: "DP-1".into(), size: Some((1024, 600)) }];
+        let free = |bar: Bar| beside_bars(&screens, &[bar])[0].size;
+        assert_eq!(free(Bar::default()), Some((1024, 544)));
+        assert_eq!(free(Bar { edge: Edge::Left, ..Bar::default() }), Some((912, 600)));
+        // One that keeps room, that goes away, or that is on another screen hides nothing.
+        assert_eq!(free(Bar { hides: Hides::Never, ..Bar::default() }), Some((1024, 600)));
+        assert_eq!(free(Bar { hides: Hides::Unused, ..Bar::default() }), Some((1024, 600)));
+        assert_eq!(free(Bar { screen: Some("DP-2".into()), ..Bar::default() }), Some((1024, 600)));
+    }
+}

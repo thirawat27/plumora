@@ -49,6 +49,14 @@ pub enum KeyEvent {
     },
 }
 
+/// What somebody who types a password has to know, because they do not see it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Typing {
+    /// The name of the layout, if there is more than one.
+    pub layout: Option<String>,
+    pub caps: bool,
+}
+
 /// The answers before a key may come again. A window manager that was busy may give the first one before it has looked at
 /// the keyboard itself. Whatever had happened until then comes before the second one.
 #[derive(Debug)]
@@ -167,6 +175,10 @@ impl Keyboard {
         std::mem::take(&mut self.tapped)
     }
 
+    pub(crate) fn typing(&self) -> Typing {
+        self.layout.as_ref().map(Layout::typing).unwrap_or_default()
+    }
+
     /// Such as `super+shift+left`. Nothing for a key that only counts together with others.
     pub(crate) fn last(&self) -> Option<&str> {
         self.last.as_deref()
@@ -243,6 +255,14 @@ impl Layout {
         signs.first().copied().unwrap_or(Keysym::NoSymbol)
     }
 
+    fn typing(&self) -> Typing {
+        let is_now = |number: &u32| self.now.layout_index_is_active(*number, xkb::STATE_LAYOUT_EFFECTIVE);
+        let count = self.keys.num_layouts();
+        let now = (0..count).find(is_now).filter(|_| count > 1);
+        let layout = now.map(|number| self.keys.layout_get_name(number).to_string()).filter(|name| !name.is_empty());
+        Typing { layout, caps: self.now.mod_name_is_active(xkb::MOD_NAME_CAPS, xkb::STATE_MODS_EFFECTIVE) }
+    }
+
     fn held(&self) -> Held {
         let is_held = |name: &str| self.now.mod_name_is_active(name, xkb::STATE_MODS_EFFECTIVE);
         Held {
@@ -285,7 +305,7 @@ fn key_of(sign: Keysym) -> Option<Key> {
 mod tests {
     use xkbcommon::xkb::{self, Keymap};
 
-    use super::{Duration, Held, Instant, Key, KeyEvent, KeyState, Keyboard, Layout, WEnum, wl_keyboard};
+    use super::{Duration, Held, Instant, Key, KeyEvent, KeyState, Keyboard, Layout, Typing, WEnum, wl_keyboard};
     use crate::layer::LayerId;
 
     /// The layout as the window manager gives it.
@@ -317,6 +337,16 @@ mod tests {
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('a')), None));
         both.now.update_mask(0, 0, 0, 0, 0, 1);
         assert_eq!(both.pressed(a), pressed(Some(Key::Char('ฟ')), Some('ฟ')));
+    }
+
+    #[test]
+    fn who_types_a_password_hears_how_the_keyboard_writes() {
+        let mut both = layout("us,th");
+        assert_eq!(both.typing(), Typing { layout: Some("English (US)".into()), caps: false });
+        let caps = 1 << both.keys.mod_get_index("Lock");
+        both.now.update_mask(0, 0, caps, 0, 0, 1);
+        assert_eq!(both.typing(), Typing { layout: Some("Thai".into()), caps: true });
+        assert_eq!(layout("us").typing(), Typing::default());
     }
 
     #[test]

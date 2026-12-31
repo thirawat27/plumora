@@ -8,7 +8,9 @@ use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, State, Topic};
 use plumora_programs::Folders;
 use plumora_settings::{HOURS, ICONS, Settings};
-use plumora_surface::{Choosing, Client, Screen, ScreenId, Space, SpaceId, Window, WindowId, WindowPicture, Wish};
+use plumora_surface::{
+    Choosing, Client, Screen, ScreenId, Space, SpaceId, Typing, Window, WindowId, WindowPicture, Wish,
+};
 use plumora_words::{Hours, Language, Words};
 
 use crate::installed::Programs;
@@ -34,6 +36,8 @@ pub struct Desktop {
     pub spaces: Vec<Space>,
     /// The windows from which somebody chooses while Alt is held.
     pub choosing: Option<Choosing>,
+    /// How the keyboard writes, as far as this program has had it.
+    pub typing: Typing,
     wishes: Vec<Asked>,
     /// What the daemon hears together with a word that lets a window come to the front.
     passed: Vec<Passed>,
@@ -42,6 +46,7 @@ pub struct Desktop {
     watched: Vec<(WindowId, (u32, u32))>,
     is_other_watched: bool,
     pictures: HashMap<WindowId, Taken>,
+    pub(crate) unlocks: bool,
 }
 
 /// A picture of a window.
@@ -98,12 +103,14 @@ impl Desktop {
             windows: Vec::new(),
             spaces: Vec::new(),
             choosing: None,
+            typing: Typing::default(),
             wishes: Vec::new(),
             passed: Vec::new(),
             is_traced: false,
             watched: Vec::new(),
             is_other_watched: false,
             pictures: HashMap::new(),
+            unlocks: false,
         }
     }
 
@@ -151,6 +158,11 @@ impl Desktop {
     /// Tells the daemon something after a click, with a word that lets the window of another program come to the front.
     pub fn act_with_pass(&mut self, act: impl FnOnce(Option<String>) -> Act + 'static) {
         self.passed.push(Box::new(act));
+    }
+
+    /// Only for a program that [locks](crate::Program::locks) the screens, after somebody has shown who they are.
+    pub fn unlock(&mut self) {
+        self.unlocks = true;
     }
 
     pub fn wish(&mut self, window: WindowId, wish: Wish) {
