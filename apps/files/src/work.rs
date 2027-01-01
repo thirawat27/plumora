@@ -176,11 +176,14 @@ impl Voice {
         loop {
             match self.hears.recv_timeout(Duration::from_millis(200)) {
                 Ok(reply) => return Some(reply),
-                Err(RecvTimeoutError::Timeout) if !self.control.is_stopped() => {}
-                Err(_) => {
+                Err(_) if self.control.is_stopped() => {
                     self.told.lock().unwrap_or_else(PoisonError::into_inner).question = None;
                     return None;
                 }
+                Err(RecvTimeoutError::Timeout) => {}
+                // The window has gone, and the program ends in a moment. Nobody has stopped this, so its journal has to
+                // stay for the next window.
+                Err(RecvTimeoutError::Disconnected) => thread::sleep(Duration::from_millis(200)),
             }
         }
     }
@@ -355,6 +358,21 @@ mod tests {
         begin();
         assert!(disk.path("to/a").exists());
         begin();
+        assert_eq!(fs::read_dir(disk.path("journals")).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn what_asks_is_not_stopped_because_the_window_has_gone() {
+        let disk = Disk::new("gone");
+        fs::create_dir(disk.path("to")).unwrap();
+        for name in ["a", "to/a"] {
+            fs::write(disk.path(name), name).unwrap();
+        }
+        let mut works = Works::new(Bell::new().unwrap(), Some(disk.path("journals")));
+        works.begin(copy(&disk), Is::New);
+        works.finish();
+        // More than it takes to hear that nobody is there, as the program does not end at once.
+        std::thread::sleep(Duration::from_millis(300));
         assert_eq!(fs::read_dir(disk.path("journals")).unwrap().count(), 1);
     }
 }
