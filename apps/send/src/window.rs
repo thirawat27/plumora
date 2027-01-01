@@ -8,7 +8,7 @@ use alovira::{Button, Progress, QrCode, Rect, TextStyle, Ui, Weight, rect, vec2}
 use plumora_base::{Bell, Heard, bell, complain};
 use plumora_look::surface::OwnWindow;
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Ask, Buttons, Desktop, Program, layout, rolls, told_heading, told_text};
+use plumora_look::{Ask, Buttons, Desktop, Program, around, layout, rolls, told_heading, told_text};
 
 use crate::address::near;
 use crate::page::Said;
@@ -280,6 +280,9 @@ fn foot(ui: &mut Ui, words: &Words, whole: Rect, has_address: bool, is_copied: b
         let (id, place) = (ui.name(("button", at)), rect(left, whole.max.y - PAD - BUTTON, wide, BUTTON));
         let button = Button::new(name).width(wide);
         let button = if at == 0 { button.prominent() } else { button };
+        if at > 0 {
+            around(ui, place);
+        }
         if ui.at(id, place, |ui| ui.add(button)).inner.clicked {
             pressed = Some(at);
         }

@@ -6,7 +6,7 @@ use alovira::input::Key;
 use alovira::text::TextAlign;
 use alovira::{Button, Color, TextStyle, Ui, Weight, icons, rect, vec2};
 use plumora_look::surface::{Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program, layout, panel};
+use plumora_look::{Desktop, Program, around, layout, panel};
 
 use crate::shot::{called, cover};
 
@@ -86,6 +86,9 @@ impl Program for Question {
             let id = ui.name(("answer", is_yes));
             let answer = Button::new(name).width(half);
             let answer = if is_yes { answer.prominent() } else { answer };
+            if !is_yes {
+                around(ui, rect(x, y, half, HIGH));
+            }
             if ui.at(id, rect(x, y, half, HIGH), |ui| ui.add(answer)).inner.clicked && (!is_yes || is_read) {
                 self.is_allowed = Some(is_yes);
             }

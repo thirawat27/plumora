@@ -8,7 +8,7 @@ use alovira::text::TextAlign;
 use alovira::{Button, Color, Rect, ResponseExt, TextField, TextStyle, Ui, Weight, icons, rect, vec2};
 use plumora_base::{Bell, Heard, User, complain};
 use plumora_look::surface::{Area, Depth, Edges, Keys, Layer, Look, ScreenId};
-use plumora_look::{Desktop, Program, arrives, button, layout, panel, rise, told_choice, told_text};
+use plumora_look::{Desktop, Program, around, arrives, button, layout, panel, rise, told_choice, told_text};
 
 use crate::asked::{Asked, Next, Stand};
 use crate::helper;
@@ -310,6 +310,7 @@ impl Sheet<'_, '_> {
         let mut does = None;
         let id = self.ui.name("cancel");
         let cancel = Button::new(words.say("Cancel")).width(half);
+        around(self.ui, parts[0]);
         if self.ui.at(id, parts[0], |ui| ui.add(cancel)).inner.clicked {
             does = Some(Does::Cancel);
         }
