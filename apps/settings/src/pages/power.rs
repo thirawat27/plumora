@@ -3,7 +3,7 @@
 use alovira::{Progress, Ui};
 use plumora_look::link::{Act, Battery, Flow, Plan, Power, PowerAct, Thing};
 use plumora_look::settings::{
-    AWAKE, BAR_PERCENT, LID, POWER_BUTTON, SCREENS_OFF, SLEEP_DEEP, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN,
+    AWAKE, BAR_PERCENT, BEFORE_EVENTS, LID, POWER_BUTTON, SCREENS_OFF, SLEEP_DEEP, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN,
 };
 use plumora_look::words::to_say;
 
@@ -13,6 +13,7 @@ use crate::rows::{amount, card, choice, missing, number, one_of, percent, row, s
 const PLAN: &str = to_say("Energy mode");
 const BATTERY: &str = to_say("Battery");
 const PERCENT: &str = to_say("Battery in percent");
+const EVENTS: &str = to_say("Say when it will not last for an event");
 const KEYS: &str = to_say("Light of the keyboard");
 const THINGS: &str = to_say("Batteries of other devices");
 
@@ -25,7 +26,7 @@ const SLEEPS: &str = to_say("Sleep when the lid is closed");
 const BUTTON: &str = to_say("Power button");
 
 pub const FINDS: &[&str] =
-    &[PLAN, STAYS, SCREENS, ALONE, ON_BATTERY, DEEP, SLEEPS, BUTTON, BATTERY, PERCENT, KEYS, THINGS];
+    &[PLAN, STAYS, SCREENS, ALONE, ON_BATTERY, DEEP, SLEEPS, BUTTON, BATTERY, PERCENT, EVENTS, KEYS, THINGS];
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let power = here.computer.power.clone().unwrap_or_default();
@@ -78,6 +79,7 @@ fn energy(ui: &mut Ui, here: &mut Here, power: &Power) {
         let (name, note) = (here.say(BATTERY), said(here, battery));
         level(ui, here, &name, &note, battery.level);
         switch(ui, here, PERCENT, to_say("Beside its sign on the bar"), &BAR_PERCENT);
+        switch(ui, here, EVENTS, to_say("The next one of today in your calendar"), &BEFORE_EVENTS);
     }
     if !power.plans.is_empty() {
         let name = here.say(PLAN);

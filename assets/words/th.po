@@ -4782,6 +4782,18 @@ msgstr "ภาษาที่เครื่องพิมพ์เข้าใ
 msgid "Most office printers know PCL"
 msgstr "เครื่องพิมพ์สำนักงานส่วนใหญ่รู้จัก PCL"
 
+msgid "Say when it will not last for an event"
+msgstr "บอกเมื่อแบตจะไม่พอสำหรับนัด"
+
+msgid "The next one of today in your calendar"
+msgstr "นัดถัดไปของวันนี้ในปฏิทินของคุณ"
+
+msgid "Say when the battery will not last for an event"
+msgstr "บอกเมื่อแบตเตอรี่จะไม่พอสำหรับนัด"
+
+msgid "charge calendar meeting warning empty plug"
+msgstr "ชาร์จ ปฏิทิน นัด ประชุม เตือน แบตหมด เสียบปลั๊ก"
+
 msgid "The battery will not last for “{event}” at {time}"
 msgstr "แบตเตอรี่จะไม่พอสำหรับ “{event}” เวลา {time}"
 
