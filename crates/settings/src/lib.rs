@@ -1,6 +1,7 @@
 //! All settings of Plumora: each one is described once, in `table`, and everything else comes from there. What somebody
 //! has chosen is kept in one file that people can read and change.
 
+mod alarms;
 mod bars;
 mod file;
 mod fingers;
@@ -20,6 +21,7 @@ mod spoken;
 mod table;
 mod titles;
 
+pub use alarms::*;
 pub use bars::{Bar, Bars, Edge, Hides, Part};
 pub use file::{Settings, Wrong};
 pub use fingers::*;

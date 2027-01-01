@@ -1,5 +1,6 @@
 //! Every setting there is. One comes here together with what it changes, not before.
 
+use crate::alarms::{ALARM_LATER, ALARMS};
 use crate::bars::Bars;
 use crate::fingers::*;
 use crate::kinds::{Choice, Names, Number, Switch, Text};
@@ -163,6 +164,9 @@ pub static BAR_SECONDS: Setting<Switch> = Setting { name: "bar.seconds", kind: S
 
 pub static BAR_DATE: Setting<Switch> = Setting { name: "bar.date", kind: Switch(true) };
 
+/// The next event of the day in the place of the date.
+pub static BAR_EVENT: Setting<Switch> = Setting { name: "bar.event", kind: Switch(false) };
+
 /// How full the battery is, beside its sign.
 pub static BAR_PERCENT: Setting<Switch> = Setting { name: "bar.percent", kind: Switch(true) };
 
@@ -212,7 +216,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 134] = [
+pub static ALL: [&dyn Named; 139] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -239,10 +243,13 @@ pub static ALL: [&dyn Named; 134] = [
     &BAR_JOINS,
     &BAR_SECONDS,
     &BAR_DATE,
+    &BAR_EVENT,
     &BAR_PERCENT,
     &MENU_FAVORITES,
     &PROGRAM_SETS,
     &HOURS,
+    &ALARMS,
+    &ALARM_LATER,
     &LANGUAGE,
     &FORMATS,
     &GAP,
@@ -271,6 +278,8 @@ pub static ALL: [&dyn Named; 134] = [
     &NIGHT_FROM,
     &NIGHT_UNTIL,
     &NIGHT_WARMTH,
+    &USAGE_COUNT,
+    &USAGE_BREAK,
     &QUIET,
     &QUIET_HOURS,
     &QUIET_FROM,

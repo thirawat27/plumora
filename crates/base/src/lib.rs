@@ -11,6 +11,7 @@ mod secret;
 mod shape;
 mod text;
 mod users;
+mod waits;
 
 pub use always::always;
 pub use bell::{Bell, Heard, bell};
@@ -21,6 +22,7 @@ pub use secret::forget;
 pub use shape::Area;
 pub use text::{address_of, clean, clean_to, escaped, file_of, plain, unescaped};
 pub use users::User;
+pub use waits::wait_until;
 
 /// Like `eprintln!`, but goes on when nobody reads it any more, such as after the terminal was closed or while the journal
 /// starts anew. That one ends the program then.

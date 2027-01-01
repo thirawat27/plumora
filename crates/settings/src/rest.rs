@@ -46,3 +46,9 @@ const fn days() -> Number {
 pub static CLEAN_TRASH: Setting<Number> = Setting { name: "clean.trash", kind: days() };
 pub static CLEAN_DOWNLOADS: Setting<Number> = Setting { name: "clean.downloads", kind: days() };
 pub static CLEAN_KEPT: Setting<Number> = Setting { name: "clean.kept", kind: days() };
+
+/// Whether it counts how long somebody uses the screen today.
+pub static USAGE_COUNT: Setting<Switch> = Setting { name: "screen_time.count", kind: Switch(false) };
+
+/// After how many minutes without a break it reminds of one. 0 is never.
+pub static USAGE_BREAK: Setting<Number> = Setting { name: "screen_time.break", kind: minutes(0) };
