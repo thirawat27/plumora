@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use alovira::input::Key as Press;
 use alovira::{Rect, Segmented, TextField, TextStyle, Ui, Weight, Widgets, vec2};
-use plumora_busy::{Look, Watch};
+use plumora_busy::{Look, Wants, Watch};
 use plumora_look::link::{Act, Spent, State, Topic};
 use plumora_look::surface::{self, OwnWindow};
 use plumora_look::words::{at, now, to_say};
@@ -161,7 +161,7 @@ impl Tasks {
             self.installed = installed.len();
             watch.set_programs(installed.to_vec());
         }
-        watch.want_sensors(self.tab == SENSORS);
+        watch.want(Wants { sensors: self.tab == SENSORS, ..Wants::default() });
         let (number, look) = watch.now();
         if let Some(look) = look
             && self.look.as_ref().is_none_or(|(known, _)| *known != number)
