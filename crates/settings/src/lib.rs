@@ -11,6 +11,7 @@ mod lines;
 mod lock;
 mod looks;
 mod manager;
+mod moving;
 mod notices;
 mod rest;
 mod salvage;
@@ -32,6 +33,7 @@ pub use lines::{KEYPAD, OVERVIEW, PANEL, READ_ALOUD, TALK, chosen_lines, layouts
 pub use lock::*;
 pub use looks::{pack, unpack};
 pub use manager::*;
+pub use moving::{Arrival, Change, Parcel, can_move_back, move_back, move_in, pack_all};
 pub use notices::*;
 pub use rest::*;
 pub use sets::{PROGRAM_SETS, ProgramSet, Sets, Work, keep};
