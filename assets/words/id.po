@@ -4163,7 +4163,7 @@ msgid "Move to the other side"
 msgstr "Pindahkan ke sisi lain"
 
 msgid "New"
-msgstr "Berkas baru"
+msgstr "File baru"
 
 msgid "New name"
 msgstr "Nama baru"
@@ -4283,7 +4283,7 @@ msgid "This computer"
 msgstr "Komputer ini"
 
 msgid "There already"
-msgstr "Berkas yang ada"
+msgstr "File yang ada"
 
 msgid "There are only hidden files here"
 msgstr "Hanya ada file tersembunyi di sini"

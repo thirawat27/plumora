@@ -106,6 +106,20 @@ that means for others in the same network is told [with the command](command.md#
 
 Whatever can be set is also [in one file](settings.md), and scripts use [the command](command.md).
 
+## Its languages
+
+Plumora speaks English, Thai, Arabic, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Japanese,
+Korean, Portuguese (of Brazil), Russian, Spanish and Vietnamese. Choose one under Settings, Language: the desktop uses it from
+the next login on. Chinese, Japanese, Korean and Hindi need a font of your distribution with their signs, such as Noto.
+
+Most of these texts have not been read by somebody who grew up with the language. To mend one, or to add a language, copy a file from
+[assets/words](../assets/words) to `/usr/local/share/plumora/words/`, such as `de.po` or `pt_BR.po`, and change it there. Only the texts
+in it count, all others stay as they are, and a program reads it when it starts. Send it to the project and everybody has it.
+
+- What stands in braces, such as `{time}`, keeps its name and has to be there. A text without it is not used.
+- The search finds emoji by their names in English, Thai and Arabic only, and events typed as a sentence are understood in English and
+  Thai, and partly in Arabic.
+
 ## When something is wrong
 
 - **The computer is slow, has no internet or no sound, or its battery empties fast:** the page "Problems" in the settings

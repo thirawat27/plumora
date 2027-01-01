@@ -84,7 +84,9 @@ Each part of the desktop is a program of its own, and one that crashes comes bac
   change their names and icons. Files can be pulled onto the desktop and into folders on it, and cut, copied and pasted there.
 - **A file manager** with tabs, two sides, the trash, archives and a look at a file with Space or beside the others. What you do can be undone,
   a copy that was cut off goes on where it was, and no old file is replaced without a question.
-- **English, Thai and Arabic.**
+- **Things on the desktop:** the month, your next events, what is playing, how busy the computer is, and notes.
+- **15 languages:** English, Thai, Arabic, Chinese (simplified and traditional), French, German, Hindi, Indonesian, Japanese,
+  Korean, Portuguese, Russian, Spanish and Vietnamese. [Better words are welcome](docs/guide.md#its-languages).
 
 How to install, use and remove it is in [the guide](docs/guide.md).
 
