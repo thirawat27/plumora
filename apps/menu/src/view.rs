@@ -2,10 +2,13 @@
 
 use alovira::{Corners, Icon, Rect, TextStyle, Ui, Vec2, Weight, rect, vec2};
 use plumora_look::words::{Words, to_say};
-use plumora_look::{Desktop, button, layout, show_icon, show_picture, told, told_choice, told_heading, told_text};
+use plumora_look::{
+    Desktop, button, layout, show_face, show_icon, show_picture, told, told_choice, told_heading, told_text,
+};
 
+use crate::disk::Disk;
 use crate::entries::{Entry, Sign};
-use crate::grid::{Form, Grid, HEADING};
+use crate::grid::{Form, Grid, HEADING, Way};
 use crate::kinds::Part;
 
 pub const CORNERS: f32 = 16.0;
@@ -206,8 +209,21 @@ pub enum Foot {
     Leave,
 }
 
+impl Foot {
+    /// Nothing when this way leads out of the line.
+    pub fn after(self, way: Way) -> Option<Self> {
+        match way {
+            Way::Up | Way::PageUp => None,
+            Way::Back | Way::First => Some(Self::Settings),
+            Way::On | Way::Last => Some(Self::Leave),
+            Way::Down | Way::PageDown => Some(self),
+        }
+    }
+}
+
 /// Who is there, and the way to the settings and out. Says which one somebody wants to go.
-pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str, words: &Words) -> Option<Foot> {
+pub fn show_foot(ui: &mut Ui, sheet: &Sheet, disk: &Disk, marked: Option<Foot>, words: &Words) -> Option<Foot> {
+    let user = disk.user.as_str();
     let wide = sheet.panel.width();
     let line = sheet.at(15.0, sheet.foot(), wide - 30.0, 1.0);
     let color = ui.surface.separator();
@@ -215,11 +231,13 @@ pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str, words: &Words) -> Optio
     let middle = sheet.foot() + 31.0;
     if let Some(first) = user.chars().find(|sign| sign.is_alphanumeric()) {
         let place = sheet.at(18.0, middle - 16.0, 32.0, 32.0);
-        let accent = ui.ctx.theme.accent;
-        ui.painter().fill(place, Corners::Capsule, accent);
-        let letter = layout(ui, &first.to_uppercase().to_string(), &LETTER, None);
-        let at = place.center() - letter.size / 2.0;
-        ui.painter().text(vec2(at.x.round(), at.y.round()), &letter, alovira::Color::WHITE);
+        if !disk.face.as_ref().is_some_and(|face| show_face(ui, place, 0.5 * place.width(), face)) {
+            let accent = ui.ctx.theme.accent;
+            ui.painter().fill(place, Corners::Capsule, accent);
+            let letter = layout(ui, &first.to_uppercase().to_string(), &LETTER, None);
+            let at = place.center() - letter.size / 2.0;
+            ui.painter().text(vec2(at.x.round(), at.y.round()), &letter, alovira::Color::WHITE);
+        }
         let ink = ui.surface.text();
         sheet.write(ui, sheet.at(62.0, middle - 16.0, (wide - 62.0 - 112.0).max(1.0), 32.0), user, &NAME, ink);
     }
@@ -227,12 +245,12 @@ pub fn show_foot(ui: &mut Ui, sheet: &Sheet, user: &str, words: &Words) -> Optio
     let all = [(98.0, Foot::Settings, alovira::icons::GEAR), (56.0, Foot::Leave, alovira::icons::POWER)];
     for (from_end, foot, icon) in all {
         let place = sheet.at(wide - from_end, middle - 20.0, 40.0, 40.0);
-        let response = button(ui, ("foot", from_end as u32), place, false);
+        let response = button(ui, ("foot", from_end as u32), place, marked == Some(foot));
         let name = match foot {
             Foot::Settings => to_say("Settings"),
             Foot::Leave => to_say("Log out or shut down"),
         };
-        told(ui, &response, place, words.say(name));
+        told_choice(ui, &response, place, words.say(name), marked == Some(foot));
         if response.clicked {
             wanted = Some(foot);
         }

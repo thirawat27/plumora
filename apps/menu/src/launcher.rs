@@ -4,7 +4,6 @@ use std::path::PathBuf;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
-use alovira::input::Key;
 use alovira::{Rect, Ui, rect};
 use plumora_base::complain;
 use plumora_look::corner::{bars, free, place};
@@ -19,6 +18,7 @@ use crate::entries::{Entry, Shelf, What, of_part};
 use crate::files::{File, Files};
 use crate::found::{find, ways_out};
 use crate::grid::{Grid, Way};
+use crate::keys::{Wanted, take_keys};
 use crate::kinds::{Part, parts};
 use crate::timers;
 use crate::used::Used;
@@ -67,6 +67,8 @@ struct Open {
     part: Part,
     /// The keys are at the side, and not on the page.
     is_beside: bool,
+    /// The keys are in the last line, on this button.
+    foot: Option<Foot>,
     marked: Option<usize>,
     rolled: f32,
     parts_rolled: f32,
@@ -87,16 +89,6 @@ struct Found {
     programs: usize,
     timers: Vec<Timer>,
     entries: Vec<Entry>,
-}
-
-/// The keys that belong to the menu, and not to the field.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Wanted {
-    Go(Way),
-    Choose,
-    /// What else can be done with it.
-    More,
-    Leave,
 }
 
 impl Launcher {
@@ -297,6 +289,15 @@ enum Chosen {
     Nothing,
 }
 
+impl Chosen {
+    fn of(foot: Foot) -> Self {
+        match foot {
+            Foot::Settings => Self::Settings,
+            Foot::Leave => Self::Leave,
+        }
+    }
+}
+
 impl Open {
     fn show(
         &mut self,
@@ -308,7 +309,8 @@ impl Open {
         if !std::mem::replace(&mut self.is_begun, true) {
             self.field.begin(ui.ctx.time());
         }
-        let keys = take_keys(ui, !self.field.text().is_empty(), sheet.is_mirrored);
+        // In the last line the arrows go from button to button, whatever is in the field.
+        let keys = take_keys(ui, !self.field.text().is_empty() && self.foot.is_none(), sheet.is_mirrored);
         let hint = desktop.words.say("Search apps, files and settings");
         self.field.show(ui, sheet.search(), hint, sheet.is_mirrored);
         let is_search = !self.field.text().trim().is_empty();
@@ -317,7 +319,7 @@ impl Open {
             vec![Shelf { heading: None, entries: self.found.entries.clone() }]
         } else {
             if !std::mem::take(&mut self.found.text).is_empty() {
-                (self.marked, self.rolled, self.is_beside) = (None, 0.0, false);
+                (self.marked, self.rolled, self.is_beside, self.foot) = (None, 0.0, false, None);
             }
             of_part(self.part, desktop, used, disk)
         };
@@ -333,6 +335,8 @@ impl Open {
             match key {
                 Wanted::Leave if self.field.text().is_empty() => return Some(Chosen::Nothing),
                 Wanted::Leave => self.field.clear(),
+                Wanted::Choose if self.foot.is_some() => return self.foot.map(Chosen::of),
+                Wanted::More if self.foot.is_some() => {}
                 Wanted::Choose if self.is_beside => self.enter(),
                 Wanted::Choose => {
                     if let Some(entry) = self.marked.and_then(|marked| entries.get(marked)) {
@@ -352,7 +356,7 @@ impl Open {
             self.turn_to(part);
             ui.ctx.request_repaint();
         }
-        let marked = self.marked.filter(|_| !self.is_beside);
+        let marked = self.marked.filter(|_| !self.is_beside && self.foot.is_none());
         let page = (marked, &mut self.rolled);
         let pressed = view::show_page(ui, sheet, (&grid, form), (&entries, &headings), page, desktop);
         if entries.is_empty() && !self.files.as_ref().is_some_and(Files::looks) {
@@ -371,10 +375,7 @@ impl Open {
         if let Some((number, around)) = more {
             self.menu = Some(Menu::new(ui, (layer, Side::Below), around, items(&entries[number], desktop)));
         }
-        view::show_foot(ui, sheet, &disk.user, &desktop.words).map(|foot| match foot {
-            Foot::Settings => Chosen::Settings,
-            Foot::Leave => Chosen::Leave,
-        })
+        view::show_foot(ui, sheet, disk, self.foot, &desktop.words).map(Chosen::of)
     }
 
     /// Looks for what is in the field, if that or what there is has changed.
@@ -412,14 +413,14 @@ impl Open {
             let marked = marked.and_then(|entry| entries.iter().position(|it| it.what == entry.what));
             self.marked = if self.marked == Some(0) { Some(0) } else { marked.or(Some(0)) };
         } else {
-            (self.marked, self.rolled, self.is_beside) = (Some(0), 0.0, false);
+            (self.marked, self.rolled, self.is_beside, self.foot) = (Some(0), 0.0, false, None);
         }
         self.found = Found { text, files, windows: windows.clone(), programs, timers: others.timers.clone(), entries };
         ui.ctx.request_repaint();
     }
 
     fn turn_to(&mut self, part: Part) {
-        (self.part, self.marked, self.rolled) = (part, None, 0.0);
+        (self.part, self.marked, self.rolled, self.foot) = (part, None, 0.0, None);
     }
 
     /// From the side to the page.
@@ -428,10 +429,14 @@ impl Open {
     }
 
     fn go(&mut self, way: Way, grid: &Grid, sheet: &Sheet, (sides, is_search): (&[Part], bool)) {
+        if let Some(foot) = self.foot {
+            return self.foot = foot.after(way);
+        }
         if self.is_beside {
             let last = sides.len() - 1;
             let own = sides.iter().position(|part| *part == self.part).unwrap_or(0);
             let next = match way {
+                Way::Down if own == last => return self.foot = Some(Foot::Settings),
                 Way::Up => own.saturating_sub(1),
                 Way::Down => (own + 1).min(last),
                 Way::First | Way::PageUp => 0,
@@ -451,40 +456,41 @@ impl Open {
                 self.marked = Some(next);
                 self.rolled = grid.roll_to(next, self.rolled, seen);
             }
+            None if way == Way::Down => self.foot = Some(Foot::Settings),
             None if way == Way::Back && !is_search => self.is_beside = true,
             None => {}
         }
     }
 }
 
-/// Takes the keys of the menu before the field sees them. While there is a text, the arrows go through that.
-fn take_keys(ui: &mut Ui, has_text: bool, is_mirrored: bool) -> Vec<Wanted> {
-    let has_text = has_text || !ui.ctx.input.text.is_empty();
-    let (on, back) = if is_mirrored { (Way::Back, Way::On) } else { (Way::On, Way::Back) };
-    let mut wanted = Vec::new();
-    for key in ui.ctx.input.take_keys() {
-        wanted.push(match key {
-            Key::Up => Wanted::Go(Way::Up),
-            Key::Down => Wanted::Go(Way::Down),
-            Key::PageUp => Wanted::Go(Way::PageUp),
-            Key::PageDown => Wanted::Go(Way::PageDown),
-            Key::Right if !has_text => Wanted::Go(on),
-            Key::Left if !has_text => Wanted::Go(back),
-            Key::Home if !has_text => Wanted::Go(Way::First),
-            Key::End if !has_text => Wanted::Go(Way::Last),
-            Key::Enter => Wanted::Choose,
-            Key::Escape => Wanted::Leave,
-            Key::Tab => Wanted::More,
-            other => {
-                ui.ctx.input.apply(&alovira::input::Event::Key(other), 0.0);
-                continue;
-            }
-        });
-    }
-    wanted
-}
-
 fn area(place: Rect) -> Area {
     let (x, y) = (place.min.x.round(), place.min.y.round());
     Area::new(x as i32, y as i32, (place.max.x.round() - x) as i32, (place.max.y.round() - y) as i32)
+}
+
+#[cfg(test)]
+mod tests {
+    use alovira::rect;
+
+    use super::{Foot, Grid, Open, Part, Sheet, TILES, Way};
+
+    #[test]
+    fn the_keys_reach_the_last_line_and_come_back() {
+        let sheet = Sheet { panel: rect(0.0, 0.0, 620.0, 500.0), is_mirrored: false };
+        let grid = Grid::new(TILES, 400.0, &[(3, false)]);
+        let mut open = Open { marked: Some(2), ..Open::default() };
+        let mut go = |way| {
+            open.go(way, &grid, &sheet, (&[Part::default()], false));
+            (open.foot, open.marked)
+        };
+        assert_eq!(go(Way::Down), (Some(Foot::Settings), Some(2)));
+        assert_eq!(go(Way::On), (Some(Foot::Leave), Some(2)));
+        assert_eq!(go(Way::Down), (Some(Foot::Leave), Some(2)));
+        assert_eq!(go(Way::Back), (Some(Foot::Settings), Some(2)));
+        assert_eq!(go(Way::Up), (None, Some(2)));
+        // From the parts at the side it is the same.
+        let mut open = Open { is_beside: true, ..Open::default() };
+        open.go(Way::Down, &grid, &sheet, (&[Part::default()], false));
+        assert_eq!((open.foot, open.is_beside), (Some(Foot::Settings), true));
+    }
 }

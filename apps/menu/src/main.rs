@@ -6,6 +6,7 @@ mod entries;
 mod files;
 mod found;
 mod grid;
+mod keys;
 mod kinds;
 mod launcher;
 mod leave;

@@ -7,11 +7,12 @@ use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
+use std::time::UNIX_EPOCH;
 
 use plumora_base::unescaped;
-use plumora_look::Picture;
 use plumora_look::files::{FOLDER, FOLDERS};
 use plumora_look::programs::{named_folder, own_folder, text_of};
+use plumora_look::{Icon, Picture};
 
 use crate::pictures::HOME;
 
@@ -25,6 +26,8 @@ const MOST_MARKS: usize = 40;
 pub struct Disk {
     /// The person, as the computer calls them.
     pub user: String,
+    /// The picture that they have chosen.
+    pub face: Option<Icon>,
     pub places: Vec<Place>,
     /// The last one first.
     pub recent: Vec<PathBuf>,
@@ -71,8 +74,15 @@ impl Disk {
         }
         let recent = text_of(&data.join("recently-used.xbel"), LARGEST).unwrap_or_default();
         let recent = recently_used(&recent).into_iter().filter(|path| path.exists()).take(MOST_RECENT).collect();
-        Self { user, places, recent }
+        Self { user, face: face(&home.join(".face")), places, recent }
     }
+}
+
+/// It has another number when there is another picture in the same file.
+fn face(file: &Path) -> Option<Icon> {
+    let about = file.metadata().ok().filter(|about| about.is_file())?;
+    let age = about.modified().ok()?.duration_since(UNIX_EPOCH).unwrap_or_default();
+    Some(Icon::File(file.into(), age.as_millis() as u32))
 }
 
 fn add(places: &mut Vec<Place>, path: PathBuf, title: Option<String>, picture: Picture) {
