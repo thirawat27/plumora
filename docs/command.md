@@ -228,6 +228,15 @@ where it was: the next window asks. Old files are never replaced without a quest
 Commands of your own stand in the menu of files. They are kept in `~/.config/plumora/file-commands`, one in each line, such
 as `Make smaller = mogrify -resize 50% %F`. `%F` are all chosen files, `%f` is the first one.
 
+### Shortcuts on the desktop
+
+```sh
+plumora shortcut                            # a window that puts a program, a file or a web page onto the desktop
+plumora shortcut ~/Desktop/Work.desktop     # changes the name, the icon or the goal of this one
+```
+
+The menus of the desktop, the start menu and the file manager do the same.
+
 ### To and from a phone
 
 ```sh

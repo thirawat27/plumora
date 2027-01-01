@@ -102,6 +102,7 @@ plumora <command>
   calendar sync            looks at once whether a server has something new
   send <file>...           shows a code with which a phone in the same network gets these files. Not encrypted
   receive                  the same the other way round: files of the phone come into the folder for downloads
+  shortcut [file]          makes a shortcut on the desktop, or changes this one
   page ask <title> [text]  asks yes or no in a window, and ends with 0 or 1. For scripts
   page tell <title> [text]     only tells it
   page write <title> [text]    asks for a line, and writes it. `page secret` does not show it
@@ -184,6 +185,7 @@ fn run(words: &[&str]) -> Result<(), Failure> {
         ["files", rest @ ..] => window("plumora-files", rest)?,
         ["tasks"] => window("plumora-tasks", &[])?,
         ["send", files @ ..] => window("plumora-send", &[&["give"], files].concat())?,
+        ["shortcut", file @ ..] if file.len() < 2 => window("plumora-shortcut", file)?,
         ["receive"] => window("plumora-send", &["take"])?,
         ["page", rest @ ..] => window("plumora-page", rest)?,
         ["shot", how @ ..] => shots::take(&mut out, how)?,
