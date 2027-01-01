@@ -4499,3 +4499,36 @@ msgstr "เว้นว่างไว้ถ้าเครือข่ายไ
 
 msgid "wifi wireless ssid name join"
 msgstr "ไวไฟ ไร้สาย ชื่อ ซ่อน เข้าร่วม"
+
+msgid "Screen and sleep"
+msgstr "หน้าจอและการพักเครื่อง"
+
+msgid "Buttons and lid"
+msgstr "ปุ่มและฝาเครื่อง"
+
+msgid "Speakers"
+msgstr "ลำโพง"
+
+msgid "Colors"
+msgstr "สี"
+
+msgid "Wallpaper, icons and font"
+msgstr "ภาพพื้นหลัง ไอคอน และฟอนต์"
+
+msgid "Place and time on the screen"
+msgstr "ตำแหน่งและเวลาที่แสดง"
+
+msgid "Clock on the bar"
+msgstr "นาฬิกาบนแถบ"
+
+msgid "Special keys"
+msgstr "ปุ่มพิเศษ"
+
+msgid "While a key is held"
+msgstr "เมื่อกดแป้นค้าง"
+
+msgid "Clock and battery"
+msgstr "นาฬิกาและแบตเตอรี่"
+
+msgid "Is yours not here?"
+msgstr "ไม่เจอเครือข่ายที่ต้องการ"

@@ -49,12 +49,14 @@ const COLORS: [&str; 6] = ["#6A57D5", "#2F6FE4", "#0E8A8A", "#2A8C4A", "#C4377A"
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     modes(ui, here);
     ui.space(BETWEEN - ui.spacing);
+    here.part(ui, to_say("Colors"));
     card(ui, here, |ui, here| {
         accents(ui, here);
         switch(ui, here, BLUR_NAME, to_say("What is behind shines through, blurred"), &BLUR);
         let names = [to_say("By itself"), to_say("Always"), to_say("Never")];
         choice(ui, here, SIMPLE_NAME, &SIMPLE, &names);
     });
+    here.part(ui, to_say("Wallpaper, icons and font"));
     card(ui, here, |ui, here| {
         wallpaper(ui, here);
         theme(ui, here, ICONS_NAME, &ICONS, "index.theme", "Plumora");
@@ -66,6 +68,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         };
         switch(ui, here, GUESTS_NAME, note, &GUESTS);
     });
+    here.part(ui, to_say("Desktop"));
     card(ui, here, |ui, here| {
         switch(ui, here, DESKTOP_NAME, to_say("Shows what is in the desktop folder"), &DESKTOP_ICONS);
         switch(ui, here, CLOCK_NAME, to_say("Large, with the date"), &DESKTOP_CLOCK);

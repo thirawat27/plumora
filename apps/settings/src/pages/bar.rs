@@ -63,12 +63,14 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     if now != bars {
         here.set_written(BARS.name, BARS.kind.write(&now).to_string());
     }
+    here.part(ui, to_say("Windows"));
     card(ui, here, |ui, here| {
         switch(ui, here, TITLES, to_say("As long as there is room"), &BAR_TITLES);
         let joins = [to_say("When there is no room"), to_say("Always"), to_say("Never")];
         choice(ui, here, JOINS, &BAR_JOINS, &joins);
         switch(ui, here, EVERYWHERE, "", &BAR_EVERYWHERE);
     });
+    here.part(ui, to_say("Clock and battery"));
     card(ui, here, |ui, here| {
         switch(ui, here, PERCENT, "", &BAR_PERCENT);
         switch(ui, here, SECONDS, "", &BAR_SECONDS);

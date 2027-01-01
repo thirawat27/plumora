@@ -1,7 +1,7 @@
 //! The batteries, and what counts more: that they last, or a fast computer.
 
 use alovira::{Progress, Ui};
-use plumora_look::link::{Act, Battery, Flow, Plan, PowerAct, Thing};
+use plumora_look::link::{Act, Battery, Flow, Plan, Power, PowerAct, Thing};
 use plumora_look::settings::{
     AWAKE, BAR_PERCENT, LID, POWER_BUTTON, SCREENS_OFF, SLEEP_DEEP, SLEEP_ON_BATTERY, SLEEP_PLUGGED_IN,
 };
@@ -29,14 +29,15 @@ pub const FINDS: &[&str] =
 
 pub fn draw(ui: &mut Ui, here: &mut Here) {
     let power = here.computer.power.clone().unwrap_or_default();
-    if let Some(battery) = power.battery {
-        card(ui, here, |ui, here| {
-            let (name, note) = (here.say(BATTERY), said(here, battery));
-            level(ui, here, &name, &note, battery.level);
-            switch(ui, here, PERCENT, to_say("Beside its sign on the bar"), &BAR_PERCENT);
-        });
+    if power.battery.is_some() || !power.plans.is_empty() || power.keys.is_some() {
+        card(ui, here, |ui, here| energy(ui, here, &power));
+    }
+    if power.plans.is_empty() {
+        let text = here.say("The energy mode cannot be chosen on this computer. It needs power-profiles-daemon.");
+        missing(ui, here, &text);
     }
     let minutes = format!(" {}", here.say("min"));
+    here.part(ui, to_say("Screen and sleep"));
     card(ui, here, |ui, here| {
         switch(ui, here, STAYS, to_say("For a film or a talk. It does not lock, darken or sleep by itself"), &AWAKE);
         number(ui, here, SCREENS, to_say("When nobody uses the computer. 0 is never"), &SCREENS_OFF, &minutes);
@@ -50,6 +51,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             switch(ui, here, DEEP, to_say("What is open goes to the disk while the computer sleeps"), &SLEEP_DEEP);
         }
     });
+    here.part(ui, to_say("Buttons and lid"));
     card(ui, here, |ui, here| {
         let does = [to_say("Ask what to do"), to_say("Sleep"), to_say("Shut down"), to_say("Nothing")];
         choice(ui, here, BUTTON, &POWER_BUTTON, &does);
@@ -57,35 +59,6 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             switch(ui, here, SLEEPS, "", &LID);
         }
     });
-    if power.plans.is_empty() {
-        let text = here.say("The energy mode cannot be chosen on this computer. It needs power-profiles-daemon.");
-        missing(ui, here, &text);
-    } else {
-        card(ui, here, |ui, here| {
-            let name = here.say(PLAN);
-            let names: Vec<&str> = power.plans.iter().map(|plan| name_of(*plan)).collect();
-            let mut place = power.plans.iter().position(|plan| Some(*plan) == power.plan).unwrap_or_default();
-            row(ui, here, &name, "", |ui, here| {
-                if one_of(ui, here, &name, &mut place, &names) {
-                    here.act(Act::Power(PowerAct::Plan(power.plans[place])));
-                }
-            });
-        });
-    }
-    if let Some(keys) = power.keys {
-        card(ui, here, |ui, here| {
-            let name = here.say(KEYS);
-            row(ui, here, &name, "", |ui, here| {
-                if let Some(now) = slider(ui, &name, keys.now, 0, keys.most) {
-                    if let Some(light) = here.computer.power.as_mut().and_then(|power| power.keys.as_mut()) {
-                        light.now = now;
-                    }
-                    here.act(Act::Power(PowerAct::Keys(now)));
-                }
-                amount(ui, &percent(keys.now, keys.most));
-            });
-        });
-    }
     if !power.things.is_empty() {
         let heading = here.say(THINGS);
         here.heading(ui, &heading);
@@ -95,6 +68,37 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
                 let name = if name.is_empty() { here.say("Device without a name") } else { name.clone() };
                 ui.keyed(number, |ui| level(ui, here, &name, &note, *is));
             }
+        });
+    }
+}
+
+/// What there is, and what it is used for.
+fn energy(ui: &mut Ui, here: &mut Here, power: &Power) {
+    if let Some(battery) = power.battery {
+        let (name, note) = (here.say(BATTERY), said(here, battery));
+        level(ui, here, &name, &note, battery.level);
+        switch(ui, here, PERCENT, to_say("Beside its sign on the bar"), &BAR_PERCENT);
+    }
+    if !power.plans.is_empty() {
+        let name = here.say(PLAN);
+        let names: Vec<&str> = power.plans.iter().map(|plan| name_of(*plan)).collect();
+        let mut place = power.plans.iter().position(|plan| Some(*plan) == power.plan).unwrap_or_default();
+        row(ui, here, &name, "", |ui, here| {
+            if one_of(ui, here, &name, &mut place, &names) {
+                here.act(Act::Power(PowerAct::Plan(power.plans[place])));
+            }
+        });
+    }
+    if let Some(keys) = power.keys {
+        let name = here.say(KEYS);
+        row(ui, here, &name, "", |ui, here| {
+            if let Some(now) = slider(ui, &name, keys.now, 0, keys.most) {
+                if let Some(light) = here.computer.power.as_mut().and_then(|power| power.keys.as_mut()) {
+                    light.now = now;
+                }
+                here.act(Act::Power(PowerAct::Keys(now)));
+            }
+            amount(ui, &percent(keys.now, keys.most));
         });
     }
 }

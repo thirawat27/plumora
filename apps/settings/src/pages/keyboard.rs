@@ -24,12 +24,14 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     let heading = here.say(LANGUAGES);
     here.heading(ui, &heading);
     card(ui, here, layouts);
+    here.part(ui, to_say("Special keys"));
     card(ui, here, |ui, here| {
         let is = [to_say("Caps Lock"), to_say("Escape"), to_say("Ctrl"), to_say("Nothing")];
         switch(ui, here, OWN, "", &KEEP_LAYOUT);
         choice(ui, here, CAPS_LOCK, &CAPS, &is);
         switch(ui, here, NUMBER, "", &NUMBERS);
     });
+    here.part(ui, to_say("While a key is held"));
     card(ui, here, |ui, here| {
         number(ui, here, FAST, to_say("Times in a second"), &REPEAT, "");
         number(ui, here, WAIT, "", &DELAY, " ms");

@@ -201,9 +201,16 @@ impl Here<'_> {
 
     /// Above a card.
     pub fn heading(&self, ui: &mut Ui, text: &str) {
-        let style = TextStyle::new(14.0).weight(Weight::Semibold).max_lines(1);
-        let place = self.line(ui, text, &style, true, 30.0);
+        let style = TextStyle::new(15.5).weight(Weight::Bold).max_lines(1);
+        // Nearer to what it is about than to what is above it.
+        ui.space(10.0);
+        let place = self.line(ui, text, &style, false, 30.0);
         told_heading(ui, ("heading", text), place, text);
+    }
+
+    /// The same in the language of the desktop.
+    pub fn part(&self, ui: &mut Ui, english: &str) {
+        self.heading(ui, self.desktop.words.say(english));
     }
 
     /// A few words about a card.

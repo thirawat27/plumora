@@ -54,6 +54,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             number(ui, here, to_say("Until"), "", &QUIET_UNTIL, ":00");
         }
     });
+    here.part(ui, to_say("Place and time on the screen"));
     preview(ui, here);
     card(ui, here, |ui, here| {
         choice(ui, here, CORNER, &NOTICE_CORNER, CORNERS);

@@ -5,7 +5,7 @@ use plumora_look::link::{Act, Guard, NetId, NetworkAct, Secret};
 use plumora_look::words::to_say;
 
 use crate::here::Here;
-use crate::rows::{card, press, row};
+use crate::rows::{card, row};
 
 pub const HIDDEN: &str = to_say("Hidden network");
 const FIELD: f32 = 220.0;
@@ -13,13 +13,15 @@ const FIELD: f32 = 220.0;
 const LONGEST_NAME: usize = 32;
 const PASSWORD: std::ops::RangeInclusive<usize> = 8..=63;
 
+/// The button that opens the form.
+pub fn way(ui: &mut Ui, here: &mut Here) {
+    if here.computer.veiled.is_none() && ui.button(&*here.say(HIDDEN)).clicked {
+        here.computer.veiled = Some(Default::default());
+    }
+}
+
 pub fn draw(ui: &mut Ui, here: &mut Here) {
-    let Some([mut name, mut password]) = here.computer.veiled.take() else {
-        if press(ui, here, &here.say(HIDDEN)) {
-            here.computer.veiled = Some(Default::default());
-        }
-        return;
-    };
+    let Some([mut name, mut password]) = here.computer.veiled.take() else { return };
     let heading = here.say(HIDDEN);
     here.heading(ui, &heading);
     let mut wanted = None;

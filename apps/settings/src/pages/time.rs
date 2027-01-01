@@ -49,6 +49,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
     let next = if with_seconds { 1 } else { 60 - u64::from(now.second().unsigned_abs()).min(59) };
     ui.ctx.request_repaint_after(std::time::Duration::from_secs(next));
+    here.part(ui, to_say("Clock on the bar"));
     card(ui, here, |ui, here| {
         let hours = [to_say("As in the language"), to_say("12 hours"), to_say("24 hours")];
         choice(ui, here, CLOCK, &HOURS, &hours);
@@ -57,6 +58,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         switch(ui, here, EVENT, to_say("Those of today, from your calendar"), &BAR_EVENT);
     });
     alarms::draw(ui, here);
+    here.part(ui, to_say("Date and time"));
     failed(ui, here, told.why.as_ref());
     let Some(clock) = &told.is else {
         card(ui, here, |ui, here| {

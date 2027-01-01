@@ -31,18 +31,21 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
         let text = here.say("There is nothing to play on.");
         missing(ui, here, &text);
     } else {
+        here.part(ui, to_say("Speakers"));
         card(ui, here, |ui, here| devices(ui, here, &outputs, [PLAY, LOUD], MOST, Source::Output));
     }
     if inputs.is_empty() {
         let text = here.say("There is no microphone.");
         missing(ui, here, &text);
     } else {
+        here.part(ui, to_say("Microphone"));
         card(ui, here, |ui, here| devices(ui, here, &inputs, [HEAR, HEARS], MOST_INPUT, Source::Input));
     }
     if !listeners.is_empty() {
         let text = here.fill("Listens now: {programs}", &[("programs", &listeners.join(", "))]);
         here.note(ui, &text);
     }
+    here.part(ui, to_say("Desktop"));
     card(ui, here, |ui, here| {
         switch(ui, here, EVENTS, to_say("For messages, the charger and another volume"), &SOUND_EVENTS);
     });

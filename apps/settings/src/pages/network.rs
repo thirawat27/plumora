@@ -12,7 +12,7 @@ use plumora_look::words::to_say;
 
 use crate::here::Here;
 use crate::pages::{hotspot, invite, veiled};
-use crate::rows::{card, missing, press, row, toggle};
+use crate::rows::{card, missing, row, toggle};
 
 const RADIO: &str = to_say("Wi-Fi");
 const AIRPLANE: &str = to_say("Airplane mode");
@@ -46,11 +46,13 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
             for net in &network.nets {
                 ui.keyed((&net.id.name, net.id.guard as u8), |ui| one(ui, here, net));
             }
+            row(ui, here, &here.say("Is yours not here?"), "", |ui, here| {
+                if ui.button(&*here.say("Search again")).clicked {
+                    here.act(Act::Network(NetworkAct::Search));
+                }
+                veiled::way(ui, here);
+            });
         });
-        let search = here.say("Search again");
-        if press(ui, here, &search) {
-            here.act(Act::Network(NetworkAct::Search));
-        }
         veiled::draw(ui, here);
     }
     hotspot::draw(ui, here, &network);

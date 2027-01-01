@@ -63,6 +63,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     spaces(ui, here);
     look(ui, here);
     corners(ui, here);
+    here.part(ui, to_say("Games"));
     card(ui, here, |ui, here| {
         switch(ui, here, GAMES, to_say("Faster, but the picture can tear"), &TEARING);
     });

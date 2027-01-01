@@ -4499,3 +4499,36 @@ msgstr "اتركها فارغة إن لم تكن للشبكة كلمة مرور"
 
 msgid "wifi wireless ssid name join"
 msgstr "واي فاي لاسلكي اسم مخفي انضمام"
+
+msgid "Screen and sleep"
+msgstr "الشاشة والسكون"
+
+msgid "Buttons and lid"
+msgstr "الأزرار والغطاء"
+
+msgid "Speakers"
+msgstr "مكبرات الصوت"
+
+msgid "Colors"
+msgstr "الألوان"
+
+msgid "Wallpaper, icons and font"
+msgstr "الخلفية والأيقونات والخط"
+
+msgid "Place and time on the screen"
+msgstr "المكان والمدة على الشاشة"
+
+msgid "Clock on the bar"
+msgstr "الساعة على الشريط"
+
+msgid "Special keys"
+msgstr "المفاتيح الخاصة"
+
+msgid "While a key is held"
+msgstr "أثناء الضغط المطوّل على مفتاح"
+
+msgid "Clock and battery"
+msgstr "الساعة والبطارية"
+
+msgid "Is yours not here?"
+msgstr "ألا تجد شبكتك؟"
