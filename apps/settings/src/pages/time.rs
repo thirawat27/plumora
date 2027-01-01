@@ -11,7 +11,7 @@ use crate::clock::{Clock, read, set_from_network, set_time, set_zone};
 use crate::here::Here;
 use crate::pages::{alarms, servers};
 use crate::rows::{card, choice, fact, failed, one_of_said, row, switch, toggle};
-use crate::service::{Service, Why};
+use crate::service::{Service, Told, Why};
 
 const CLOCK: &str = to_say("Hours");
 const SECONDS: &str = to_say("Seconds");
@@ -50,6 +50,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
     let next = if with_seconds { 1 } else { 60 - u64::from(now.second().unsigned_abs()).min(59) };
     ui.ctx.request_repaint_after(std::time::Duration::from_secs(next));
+    system(ui, here, &told, &now);
     here.part(ui, to_say("Clock on the bar"));
     card(ui, here, |ui, here| {
         let hours = [to_say("As in the language"), to_say("12 hours"), to_say("24 hours")];
@@ -60,6 +61,10 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     });
     alarms::draw(ui, here);
     servers::draw(ui, here);
+}
+
+/// The clock of the whole computer.
+fn system(ui: &mut Ui, here: &mut Here, told: &Told<Clock>, now: &jiff::ZonedDateTime) {
     here.part(ui, to_say("Date and time"));
     failed(ui, here, told.why.as_ref());
     let Some(clock) = &told.is else {
@@ -73,7 +78,7 @@ pub fn draw(ui: &mut Ui, here: &mut Here) {
     card(ui, here, |ui, here| {
         network(ui, here, clock);
         if !clock.is_from_network {
-            by_hand(ui, here, &now);
+            by_hand(ui, here, now);
         }
         zones(ui, here, clock);
     });
