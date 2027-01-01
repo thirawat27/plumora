@@ -172,7 +172,9 @@ impl Live {
             all: self.chosen.all.iter().filter_map(|of| source_of(&self.work.desktop, *of)).collect(),
             uses,
         });
-        Began { streams: self.all.iter().filter_map(stream).collect(), uses, remembers }
+        let keys = self.distant.as_ref().filter(|_| uses.keys).map(|distant| distant.keys().to_string());
+        let keys = keys.unwrap_or_default();
+        Began { streams: self.all.iter().filter_map(stream).collect(), uses, remembers, keys }
     }
 
     /// For the bar.

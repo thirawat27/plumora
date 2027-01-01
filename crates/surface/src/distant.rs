@@ -75,6 +75,11 @@ impl Distant {
         Ok(own)
     }
 
+    /// What each of them writes, in the words of XKB.
+    pub fn keys(&self) -> &str {
+        &self.keys.text
+    }
+
     fn show_keys(&self) -> Result<(), Error> {
         let mut file = File::from(memfd_create("plumora-keys", MemfdFlags::CLOEXEC).map_err(std::io::Error::from)?);
         file.write_all(self.keys.text.as_bytes())?;

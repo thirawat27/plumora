@@ -109,6 +109,9 @@ pub struct Began {
     pub uses: Uses,
     /// For the next time, if somebody allowed it for that.
     pub remembers: Option<Remembered>,
+    /// What each key writes, in the words of XKB, if they can be used.
+    #[serde(default)]
+    pub keys: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
