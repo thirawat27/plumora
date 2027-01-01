@@ -2285,6 +2285,7 @@ dependencies = [
  "plumora-search",
  "plumora-settings",
  "plumora-words",
+ "serde",
  "serde_json",
 ]
 

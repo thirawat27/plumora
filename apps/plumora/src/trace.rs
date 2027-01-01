@@ -2,9 +2,13 @@
 
 use std::collections::BTreeMap;
 use std::io::Write;
+use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use plumora_base::manager::ALL;
+use plumora_base::place_of;
 use plumora_link::{Frame, State, Topic};
+use serde::Deserialize;
 use serde_json::json;
 
 use crate::daemon::talk;
@@ -32,7 +36,44 @@ pub fn show(out: &mut impl Write, seconds: &str, json: bool) -> Result<(), Failu
             parts.entry((frame.program.clone(), frame.part.clone())).or_insert_with(Part::default).add(frame);
         }
     }
-    if json { Ok(()) } else { tell(out, &parts) }
+    if json {
+        return Ok(());
+    }
+    tell(out, &parts)?;
+    tell_screens(out, &screens())
+}
+
+/// What the window manager says of a screen. All times are in milliseconds.
+#[derive(Debug, Deserialize)]
+struct Screen {
+    name: String,
+    room: f64,
+    mean: f64,
+    longest: f64,
+    late: u32,
+    #[serde(default)]
+    blur: bool,
+}
+
+/// It measures its own work itself. Another window manager, or an older one, says nothing.
+fn screens() -> Vec<Screen> {
+    let ask = |name: &&str| {
+        let asked = Command::new(place_of(name)).args(["get", "frames"]).stderr(Stdio::null()).output().ok()?;
+        serde_json::from_slice(&asked.stdout).ok().filter(|_| asked.status.success())
+    };
+    ALL.iter().find_map(ask).unwrap_or_default()
+}
+
+fn tell_screens(out: &mut impl Write, all: &[Screen]) -> Result<(), Failure> {
+    for it in all {
+        let blur = if it.blur { "with blur" } else { "without blur" };
+        writeln!(
+            out,
+            "screen {}, {blur}, in ms: usual {:.1}, slowest {:.1}, and {:.1} until the next picture. Late: {} of 120",
+            it.name, it.mean, it.longest, it.room, it.late
+        )?;
+    }
+    Ok(())
 }
 
 #[derive(Default)]
@@ -83,7 +124,20 @@ mod tests {
 
     use plumora_link::Frame;
 
-    use super::{Part, tell};
+    use super::{Part, Screen, tell, tell_screens};
+
+    #[test]
+    fn a_screen_says_how_long_its_pictures_take() {
+        let said = r#"[{"name": "DP-1", "drawn": 5120, "room": 6.944, "last": 1.2, "mean": 1.187,
+            "longest": 3.018, "late": 2, "blur": true, "direct": false, "why": "front"}]"#;
+        let all: Vec<Screen> = serde_json::from_str(said).unwrap();
+        let mut out = Vec::new();
+        assert!(tell_screens(&mut out, &all).is_ok());
+        assert_eq!(
+            String::from_utf8(out).unwrap(),
+            "screen DP-1, with blur, in ms: usual 1.2, slowest 3.0, and 6.9 until the next picture. Late: 2 of 120\n"
+        );
+    }
 
     #[test]
     fn the_slowest_picture_says_what_took_so_long() {
