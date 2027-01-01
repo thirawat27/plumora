@@ -112,6 +112,10 @@ pub trait Program {
         None
     }
 
+    /// Somebody writes in any program from now on, or no longer. Only after
+    /// [`follow_writing`](Desktop::follow_writing).
+    fn writes(&mut self, _: bool, _: &mut Desktop) {}
+
     /// About the files that it carries, or that lie over its layer.
     fn carried(&mut self, _: &Layer, _: CarryEvent, _: &mut Desktop) {}
 

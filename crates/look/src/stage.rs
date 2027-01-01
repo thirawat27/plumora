@@ -15,7 +15,7 @@ use crate::desktop::Desktop;
 use crate::graphics::Graphics;
 use crate::heard::{follow, hear, seen_in, tell};
 use crate::inputs::{asked, pointed, pressed, shape_of, touched, written};
-use crate::late::Lateness;
+use crate::late::{Lateness, catching_up};
 use crate::parts::area;
 use crate::program::{Ask, Program};
 use crate::shown::{Of, Shown, enlarged};
@@ -24,9 +24,6 @@ use crate::window::{Popup, Title, Wanted, beside_bars, fitting, framed};
 
 /// When a layer that could not be drawn is tried again.
 const AGAIN: Duration = Duration::from_millis(500);
-
-/// Alovira takes a longer time between two pictures for a rest, and goes on as if none had passed.
-const REST: Duration = Duration::from_millis(100);
 
 /// Runs until the window manager ends, somebody closes the window, or the program rests.
 pub fn run(program: &mut impl Program) -> Result<(), String> {
@@ -333,6 +330,11 @@ impl Stage {
                     self.all[place].feed(written(told));
                 }
             }
+            Event::Writes(is) => {
+                program.writes(is, &mut self.desktop);
+                self.follow(client, program);
+                self.make_stale();
+            }
             Event::Carried(id, told) => {
                 if let Some(shown) = self.all.iter_mut().find(|shown| shown.id == id)
                     && let Of::Layer(layer) = &shown.of
@@ -480,20 +482,15 @@ impl Stage {
             }
             client.set_shape(shape_of(painted.cursor));
             shown.waits = true;
+            let is_more = shown.go_on();
             shown.moves = matches!(painted.repaint, Repaint::Now).then_some(now);
             shown.sent = shown.moves.filter(|_| blurs).map(|_| Instant::now());
             (shown.stale, shown.due) = match painted.repaint {
                 Repaint::Now => (true, None),
-                Repaint::After(wait) => (false, Instant::now().checked_add(wait)),
-                Repaint::Wait => (false, None),
+                Repaint::After(wait) => (is_more, Instant::now().checked_add(wait)),
+                Repaint::Wait => (is_more, None),
             };
         }
         Ok(())
     }
-}
-
-/// How much faster everything has to move for a picture that comes so long after the last one. Otherwise a movement
-/// would take many seconds on a slow computer.
-fn catching_up(since: Duration) -> f32 {
-    if since > REST { since.as_secs_f32() * 60.0 } else { 1.0 }
 }

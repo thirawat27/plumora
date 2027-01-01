@@ -2,7 +2,7 @@
 
 use std::time::Instant;
 
-use alovira::input::Event as Input;
+use alovira::input::{Event as Input, Touch};
 use plumora_link::Frame;
 use plumora_surface::{Area, KeyEvent, Layer, LayerId, Look, OwnWindow};
 use plumora_words::to_say;
@@ -41,6 +41,10 @@ pub(crate) struct Shown {
     /// Only while screen readers are wanted.
     pub(crate) listener: Option<Listener>,
     pub(crate) has_keys: bool,
+    /// A finger or a button came up since the last picture. The next press belongs to the next picture, or the first one
+    /// would never be seen on a slow computer.
+    is_up: bool,
+    later: Vec<Input>,
 }
 
 impl Shown {
@@ -58,6 +62,8 @@ impl Shown {
             traced: None,
             listener: None,
             has_keys: false,
+            is_up: false,
+            later: Vec::new(),
         }
     }
 
@@ -83,6 +89,7 @@ impl Shown {
                 "plumora-notices" => to_say("Notifications"),
                 "plumora-lock" => to_say("Locked screens"),
                 "plumora-leave" => to_say("Log out or shut down"),
+                "plumora-keypad" => to_say("Keyboard on the screen"),
                 "plumora-switcher" => to_say("Windows"),
                 _ => "Plumora",
             },
@@ -111,9 +118,24 @@ impl Shown {
         // Nothing can be pointed at before it is seen.
         let Some(view) = &mut self.view else { return };
         for input in inputs {
+            let is_down = matches!(input, Input::PointerDown | Input::Touch(Touch::Down, _));
+            if !self.later.is_empty() || (is_down && self.is_up) {
+                self.later.push(input);
+                continue;
+            }
+            self.is_up |= matches!(input, Input::PointerUp | Input::Touch(Touch::Up, _));
             view.ui.event(input);
         }
         self.stale = true;
+    }
+
+    /// After a picture, with what had to wait for it. Says whether there is something for another one.
+    pub(crate) fn go_on(&mut self) -> bool {
+        self.is_up = false;
+        let later = std::mem::take(&mut self.later);
+        let is_more = !later.is_empty();
+        self.feed(later);
+        is_more
     }
 }
 

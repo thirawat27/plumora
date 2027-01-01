@@ -33,6 +33,15 @@ impl Lateness {
     }
 }
 
+/// Alovira takes a longer time between two pictures for a rest, and goes on as if none had passed.
+const REST: Duration = Duration::from_millis(100);
+
+/// How much faster everything has to move for a picture that comes so long after the last one. Otherwise a movement
+/// would take many seconds on a slow computer.
+pub(crate) fn catching_up(since: Duration) -> f32 {
+    if since > REST { since.as_secs_f32() * 60.0 } else { 1.0 }
+}
+
 #[cfg(test)]
 mod tests {
     use std::time::Duration;

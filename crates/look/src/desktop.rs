@@ -2,14 +2,15 @@
 
 use std::collections::HashMap;
 use std::os::fd::BorrowedFd;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use plumora_base::complain;
 use plumora_link::{Act, Follower, Frame, NoticeAct, State, Topic};
 use plumora_programs::Folders;
-use plumora_settings::{HOURS, ICONS, SIMPLE, Settings, Simple};
+use plumora_settings::{BARS, Bar, HOURS, ICONS, SIMPLE, Settings, Simple};
 use plumora_surface::{
-    Choosing, Client, Screen, ScreenId, Space, SpaceId, Typing, Window, WindowId, WindowPicture, Wish,
+    Board, Choosing, Client, Screen, ScreenId, Space, SpaceId, Stroke, Typing, Window, WindowId, WindowPicture, Wish,
 };
 use plumora_words::{Hours, Language, Words};
 
@@ -45,6 +46,8 @@ pub struct Desktop {
     pub choosing: Option<Choosing>,
     /// How the keyboard writes, as far as this program has had it.
     pub typing: Typing,
+    /// It is used with fingers and without a keyboard.
+    pub is_tablet: bool,
     wishes: Vec<Asked>,
     /// What the daemon hears together with a word that lets a window come to the front.
     passed: Vec<Passed>,
@@ -76,12 +79,15 @@ enum Asked {
     Space(SpaceId),
     Add(ScreenId),
     Remove(SpaceId),
+    Board(Option<Arc<Board>>),
+    Press(Stroke, bool),
+    Writing(bool),
 }
 
 impl Desktop {
     /// Beside the settings and what everybody hears.
     fn topics(own: &[Topic]) -> Vec<Topic> {
-        [&[Topic::Settings, Topic::Traced], own].concat()
+        [&[Topic::Settings, Topic::Traced, Topic::Tablet], own].concat()
     }
 
     /// From now on it wants to hear of these.
@@ -111,6 +117,7 @@ impl Desktop {
             spaces: Vec::new(),
             choosing: None,
             typing: Typing::default(),
+            is_tablet: false,
             wishes: Vec::new(),
             passed: Vec::new(),
             is_traced: false,
@@ -119,6 +126,12 @@ impl Desktop {
             pictures: HashMap::new(),
             unlocks: false,
         }
+    }
+
+    /// Those that somebody has chosen, but large enough for fingers when there is no mouse.
+    pub fn bars(&self) -> Vec<Bar> {
+        let bars = self.settings.get(&BARS);
+        if self.is_tablet { bars.into_iter().map(Bar::for_fingers).collect() } else { bars }
     }
 
     /// The screen that somebody uses, as far as the windows say it. Only for a program that follows them.
@@ -153,8 +166,10 @@ impl Desktop {
             _ => true,
         });
         for state in &states {
-            if let State::Settings(text) = state {
-                self.settings = Settings::read(text);
+            match state {
+                State::Settings(text) => self.settings = Settings::read(text),
+                State::Tablet(is) => self.is_tablet = *is,
+                _ => {}
             }
         }
         let is_new = self.programs.take(self.settings.get(&ICONS));
@@ -188,6 +203,20 @@ impl Desktop {
     /// Its windows go to the one before it.
     pub fn remove_space(&mut self, space: SpaceId) {
         self.wishes.push(Asked::Remove(space));
+    }
+
+    /// The keys that [`press`](Self::press) presses for other programs. Nobody presses any without them.
+    pub(crate) fn take_board(&mut self, board: Option<Arc<Board>>) {
+        self.wishes.push(Asked::Board(board));
+    }
+
+    pub(crate) fn press(&mut self, stroke: Stroke, down: bool) {
+        self.wishes.push(Asked::Press(stroke, down));
+    }
+
+    /// Whether a program has to [hear](crate::Program::writes) when somebody begins to write anywhere.
+    pub fn follow_writing(&mut self, is: bool) {
+        self.wishes.push(Asked::Writing(is));
     }
 
     /// From now on there are pictures of these windows, and of no others. With each is how large it is shown, in pixels.
@@ -232,6 +261,13 @@ impl Desktop {
                 Asked::Space(space) => client.go_to(space),
                 Asked::Add(screen) => client.add_space(screen),
                 Asked::Remove(space) => client.remove_space(space),
+                Asked::Board(board) => {
+                    if let Err(error) = client.take_board(board.as_deref()) {
+                        complain!("plumora: nobody can type on the screen: {error}");
+                    }
+                }
+                Asked::Press(stroke, down) => client.press(stroke, down),
+                Asked::Writing(is) => client.follow_writing(is),
             }
         }
     }

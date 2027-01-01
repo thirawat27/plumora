@@ -16,6 +16,8 @@ use crate::text::layout;
 
 /// So that white can be read on every wallpaper.
 const DIM: Color = Color::rgba(0.0, 0.0, 0.0, 0.32);
+/// The clock gives way where there is no more room than this.
+const LEAST: f32 = 92.0;
 const CORNERS: f32 = 16.0;
 const WIDE: f32 = 340.0;
 const PAD: f32 = 20.0;
@@ -38,6 +40,9 @@ pub fn clock(ui: &mut Ui, desktop: &Desktop, room: Rect, news: &[String]) {
     let now = plumora_words::now();
     let gone = Duration::new(now.second().unsigned_abs().into(), now.subsec_nanosecond().unsigned_abs());
     ui.ctx.request_repaint_after(Duration::from_secs(60).saturating_sub(gone).max(Duration::from_millis(1)));
+    if room.height() < LEAST {
+        return;
+    }
     let words = &desktop.words;
     let time = words.time(now.time(), hours(&desktop.settings, words), false);
     let size = (0.34 * room.height()).clamp(40.0, 104.0);
