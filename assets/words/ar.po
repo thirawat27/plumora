@@ -5074,3 +5074,60 @@ msgstr "لا صوت صامت مكتوم سماعات مساعدة خلل"
 
 msgid "battery drains charge short help wrong"
 msgstr "بطارية تفرغ شحن قصير مساعدة خلل"
+
+msgid "You are in the network “{name}”"
+msgstr "أنت في الشبكة “{name}”"
+
+msgid "Put it back"
+msgstr "أعِده كما كان"
+
+msgid "The sound comes out of {name}"
+msgstr "يخرج الصوت من {name}"
+
+msgid "The volume is {name}"
+msgstr "مستوى الصوت {name}"
+
+msgid "The usual printer is {name}"
+msgstr "الطابعة المعتادة هي {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "تُفتح برامج “{name}”"
+
+msgid "Nothing disturbs you"
+msgstr "لا شيء يزعجك"
+
+msgid "Notifications pop up again"
+msgstr "تظهر الإشعارات من جديد"
+
+msgid "What changes in your networks"
+msgstr "ما يتغير في شبكاتك"
+
+msgid "How loud it is there"
+msgstr "مستوى الصوت هناك"
+
+msgid "Play sound on"
+msgstr "تشغيل الصوت على"
+
+msgid "Print there on"
+msgstr "الطباعة هناك على"
+
+msgid "Open a set of programs"
+msgstr "فتح مجموعة برامج"
+
+msgid "Hide what changes here"
+msgstr "إخفاء ما يتغير هنا"
+
+msgid "What changes here"
+msgstr "ما يتغير هنا"
+
+msgid "Leave it as it is"
+msgstr "اتركه كما هو"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "ترس الشبكة التي تعرفها يضبط مستوى الصوت هناك وما يُفتح."
+
+msgid "Change nothing there"
+msgstr "لا تغيّر شيئًا هناك"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "مكتب منزل مكان واي فاي موقع كتم طابعة تلقائي"

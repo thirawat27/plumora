@@ -51,6 +51,7 @@ A mistake in the file costs only what is wrong: all other settings count, and `p
 | `bar.percent` | `true` | Shows how full the battery is, beside its sign |
 | `menu.favorites` | `["browser", "files", "terminal", "editor", "store"]` | The programs that the start menu shows first, by the same names as `bar.programs` |
 | `programs.sets` | `[]` | Programs that are opened together: `["Work = firefox, org.gnome.Geary"]`. The overview makes them. A set of work is a table: `{ name = "Work", programs = ["firefox"], spaces = [2], wallpaper = "Sky", quiet = true }`, where all but the name can be missing. `ask sets` keeps how everything is now as one |
+| `network.places` | `[]` | What changes when the computer comes into a Wi-Fi network, see [below](#places) |
 | `time.hours` | `"usual"` | `"12"` or `"24"` hours, or `"usual"` for what your language does |
 | `time.second_calendar` | `"none"` | Another calendar beside the usual one in the control panel: `"chinese"`, `"thai"` with the Buddhist holy days, or `"islamic"` (Umm al-Qura), see [below](#second-calendar) |
 | `alarms.all` | `[]` | Alarms, such as `["07:30 mon tue wed thu fri = Work"]`, see [below](#alarms) |
@@ -309,6 +310,32 @@ stands behind the `=` is its name.
 
 An alarm rings for five minutes at the most, as loud as the computer is, and stays on the screen until you choose "Later" or
 "Stop". It cannot wake up a computer that sleeps or is off. What you have missed then is said once, when you are back.
+
+## Places
+
+`network.places` has a table for each Wi-Fi network in which something is to be otherwise:
+
+```toml
+[network]
+places = [
+    { network = "Office", volume = 0, printer = "Big_Laser", open = "Work", quiet = true },
+    { network = "Home", volume = 60, output = "alsa_output.pci-0000_00_1f.3.analog-stereo", quiet = false },
+]
+```
+
+| Word | What it does |
+| --- | --- |
+| `network` | The name of the network |
+| `volume` | How loud the sound is, in percent. `0` switches it off |
+| `output` | What plays the sound, by its id. If it is not there, the sound stays where it is |
+| `printer` | The usual printer, by its name for CUPS |
+| `open` | The name of one of your [sets of programs](#all-of-them), whose programs open |
+| `quiet` | Whether nothing pops up, as `notices.quiet` |
+
+What is missing stays as it is. It happens once, when the computer comes into another network than before, and after the login
+when the desktop is there. The same network once more, such as after a sleep, changes nothing, so that it does not undo what you
+have chosen since. A notification says what has changed, and "Put it back" makes it as it was. Programs that have opened stay. On
+the page "Network", the gear of a network that you know does all of that.
 
 ## Second calendar
 

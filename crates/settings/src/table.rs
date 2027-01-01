@@ -8,6 +8,7 @@ use crate::kinds::{Choice, Names, Number, Switch, Text};
 use crate::lock::*;
 use crate::manager::*;
 use crate::notices::*;
+use crate::places::NETWORK_PLACES;
 use crate::rest::*;
 use crate::sets::PROGRAM_SETS;
 use crate::setting::{Named, Setting};
@@ -236,7 +237,7 @@ pub static NIGHT_UNTIL: Setting<Number> =
 pub static NIGHT_WARMTH: Setting<Number> =
     Setting { name: "screens.night_warmth", kind: Number { usual: 4000, least: 1500, most: 6000 } };
 
-pub static ALL: [&dyn Named; 149] = [
+pub static ALL: [&dyn Named; 150] = [
     &DARK,
     &ACCENT,
     &BLUR,
@@ -267,6 +268,7 @@ pub static ALL: [&dyn Named; 149] = [
     &BAR_PERCENT,
     &MENU_FAVORITES,
     &PROGRAM_SETS,
+    &NETWORK_PLACES,
     &HOURS,
     &SECOND_CALENDAR,
     &ALARMS,

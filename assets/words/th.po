@@ -5074,3 +5074,60 @@ msgstr "ไม่มีเสียง เงียบ ไม่ได้ยิ�
 
 msgid "battery drains charge short help wrong"
 msgstr "แบตหมดเร็ว แบตเตอรี่ ชาร์จ ช่วย มีปัญหา"
+
+msgid "You are in the network “{name}”"
+msgstr "คุณอยู่ในเครือข่าย “{name}”"
+
+msgid "Put it back"
+msgstr "เปลี่ยนกลับ"
+
+msgid "The sound comes out of {name}"
+msgstr "เสียงออกทาง {name}"
+
+msgid "The volume is {name}"
+msgstr "ระดับเสียง {name}"
+
+msgid "The usual printer is {name}"
+msgstr "เครื่องพิมพ์ประจำคือ {name}"
+
+msgid "The programs of “{name}” open"
+msgstr "เปิดโปรแกรมของ “{name}”"
+
+msgid "Nothing disturbs you"
+msgstr "ไม่มีอะไรรบกวนคุณ"
+
+msgid "Notifications pop up again"
+msgstr "การแจ้งเตือนเด้งขึ้นอีกครั้ง"
+
+msgid "What changes in your networks"
+msgstr "สิ่งที่เปลี่ยนตามเครือข่ายของคุณ"
+
+msgid "How loud it is there"
+msgstr "ระดับเสียงที่นั่น"
+
+msgid "Play sound on"
+msgstr "เล่นเสียงทาง"
+
+msgid "Print there on"
+msgstr "พิมพ์ที่นั่นด้วย"
+
+msgid "Open a set of programs"
+msgstr "เปิดชุดโปรแกรม"
+
+msgid "Hide what changes here"
+msgstr "ซ่อนสิ่งที่เปลี่ยนที่นี่"
+
+msgid "What changes here"
+msgstr "สิ่งที่เปลี่ยนที่นี่"
+
+msgid "Leave it as it is"
+msgstr "ปล่อยไว้ตามเดิม"
+
+msgid "The gear of a network that you know sets how loud it is there, and what opens."
+msgstr "รูปเฟืองของเครือข่ายที่คุณรู้จักใช้ตั้งระดับเสียงที่นั่น และสิ่งที่จะเปิด"
+
+msgid "Change nothing there"
+msgstr "ไม่ต้องเปลี่ยนอะไรที่นั่น"
+
+msgid "office home place wi-fi location profile mute printer automatic"
+msgstr "ที่ทำงาน บ้าน สถานที่ ไวไฟ โปรไฟล์ ปิดเสียง เครื่องพิมพ์ อัตโนมัติ"

@@ -13,6 +13,7 @@ mod hub;
 mod keeper;
 mod lasts;
 mod login;
+mod places;
 mod reader;
 mod reminders;
 mod servers;
@@ -40,6 +41,7 @@ use hub::Hub;
 use keeper::Keeper;
 use lasts::Lasts;
 use login::Login;
+use places::Places;
 use plumora_base::complain;
 use plumora_bluetooth::Bluetooth;
 use plumora_calendar::Calendar;
@@ -134,6 +136,7 @@ fn run() -> Result<(), String> {
     };
     let notices = Arc::new(Notices::start(None, Box::new(clock), popups));
     // Beside the socket, which is in the memory of the computer too.
+    let known = place.with_extension("place");
     let clips = Arc::new(Clips::start(place.with_extension("clips"), 0, tell()));
     let sleep_locks = Arc::new(AtomicBool::new(true));
     let leaving = Arc::new(Leaving::start(None, tell()));
@@ -174,10 +177,13 @@ fn run() -> Result<(), String> {
     let (rings, breaks) = (Arc::clone(&alarms), Arc::clone(&crashes));
     let login = Login::new(Arc::clone(&notices));
     let pages = Arc::clone(&login);
+    let places = Places::new(Arc::clone(&notices), known);
+    let back = Arc::clone(&places);
     notices.on_answer(move |tag, button| {
         if !breaks.answer(&tag, button.as_deref()) {
             rings.answer(&tag, button.as_deref());
             pages.answer(&tag, button.as_deref());
+            back.answer(&tag, button.as_deref());
         }
     });
     let usage = Usage::start(state_folder().join("usage"), Arc::clone(&notices), Arc::clone(&says), tell());
@@ -191,7 +197,7 @@ fn run() -> Result<(), String> {
     camera::start(tell());
     let tells = tell();
     let lasts = Arc::new(Lasts::new(Arc::clone(&notices), Arc::clone(&says)));
-    let before = Arc::clone(&lasts);
+    let (before, rooms) = (Arc::clone(&lasts), Arc::clone(&places));
     let tablets = Tablets::start(move |is| tells(State::Tablet(is)));
     let follow = move |settings: &Settings| {
         own.2.store(settings.get(&LOCK_SLEEP), Ordering::Relaxed);
@@ -201,6 +207,7 @@ fn run() -> Result<(), String> {
         counts.follow(settings);
         breaks.follow(settings);
         before.follow(settings);
+        rooms.follow(settings);
         own.1.set_most(settings.get(&CLIPS) as usize);
         leaves.sleep_deep(settings.get(&SLEEP_DEEP));
         cleaner.set(ways::old(settings));
@@ -226,17 +233,22 @@ fn run() -> Result<(), String> {
         heard.hear(&state);
         tells(state);
     });
-    let tells = tell();
-    let sound = Sound::start(None, move |state| {
+    let (tells, rooms) = (tell(), Arc::clone(&places));
+    let sound = Arc::new(Sound::start(None, move |state| {
         chimes.hear(&state);
+        rooms.hear(&state);
         tells(state);
-    });
+    }));
+    let (sounds, keeps) = (Arc::clone(&sound), Arc::clone(&keeper));
+    places.begin(move |act| if let Act::Sound(does) = act { sounds.act(does) } else { keeps.act(act) });
     let airplane = Arc::new(Airplane::new(state_folder().join("airplane"), tell()));
     let (tells, flies, servers) = (tell(), Arc::clone(&airplane), calendar.clone());
+    let rooms = Arc::clone(&places);
     let network = Network::start(None, move |state| {
         servers.iter().for_each(|servers| servers.hear(&state));
         login.hear(&state);
         flies.hear(&state);
+        rooms.hear(&state);
         tells(state);
     });
     let (tells, flies) = (tell(), Arc::clone(&airplane));
@@ -299,6 +311,7 @@ fn run() -> Result<(), String> {
         Act::Start(name) => starter::start(&name),
         Act::Startup => {
             starter::begin(&spends);
+            places.ready();
             Ok(())
         }
         Act::Spend => {
